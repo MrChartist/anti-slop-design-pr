@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anti-slop design pro: the guide</title>
+<title>On Purpose: a design guide that wears any look</title>
 <meta name="claude:search" content="A working guide to interface design: colour, fonts, buttons, navigation bars, forms, content blocks, motion and UX. Pick a look, one of nine original themes or a company style, and the whole page puts it on. Lazy and better versions sit side by side, and every component works. A style guide, component gallery and theme picker in one.">
 <meta name="description" content="Colour, type, buttons, navigation, forms, blocks, motion and UX, each shown working, in any look you pick.">
 <!-- antislop-allow: count-up — the motion chapter shows the lazy version on purpose, beside the better one -->
@@ -15,11 +15,12 @@
 </style>
 </head>
 <body>
-<a class="g-skip" href="#colour">Skip to the guide</a>
+<a class="g-skip" href="#uses">Skip to the guide</a>
 <header class="g-top" id="top">
   <div class="g-say">
-    <h1>Pick a look and this whole guide puts it on.</h1>
-    <p>How to make interfaces that do not look generated: colour, fonts, buttons, navbar, forms, blocks, motion and UX. Everything below works, and everything below wears what you choose here.</p>
+    <div><p class="g-name">On Purpose</p>
+    <h1>Pick a look and this whole guide puts it on.</h1></div>
+    <p>A design guide for people who build with AI. First what a page is for, then colour, fonts, buttons, navbar, forms, blocks, motion and UX. Everything below works, and everything below wears what you choose here.</p>
   </div>
   <div class="g-racks">
     <div><h2>Our own</h2><ul id="own" class="g-rack"></ul></div>
@@ -29,7 +30,7 @@
 
 <div class="g-bar" id="bar">
   <nav aria-label="Chapters"><ul>
-    <li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
+    <li><a href="#uses">Uses</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
   </ul></nav>
   <details class="g-tune" id="tune"><summary><span id="worn">Look</span></summary>
     <form class="g-dials" aria-label="Change the look">
@@ -45,6 +46,20 @@
 </div>
 
 <main>
+<section class="g-chapter" id="uses">
+  <header><h2>Uses</h2><p>Before any colour: who comes, what do they want to know, and what does the first screen owe them? Pick what you are making.</p></header>
+  <div class="g-uses">
+    <ul id="kinds" class="g-kinds"></ul>
+    <label class="g-kindpick">What are you making?<select id="kindpick"></select></label>
+    <div id="kind" class="g-kind" aria-live="polite"></div>
+  </div>
+  <div class="g-rules g-three">
+    <div><h3>Name what you like</h3><p>One to three sites, apps or pictures: Apple, Google, YouTube, a rival, a poster. Then say which part: the colour, the type, the shapes, the movement, the layout or the feel.</p></div>
+    <div><h3>Take the idea</h3><p>What would you still recognise with the logo covered? That is the part worth learning. The logo, the words and the pictures are theirs.</p></div>
+    <div><h3>One from outside</h3><p>A clinic that studies only clinics becomes another clinic site. Study one from your trade and one from far away.</p></div>
+  </div>
+</section>
+
 <section class="g-chapter" id="colour">
   <header><h2>Colour</h2><p>First how many, then what each one is for. A colour belongs to a kind of thing, everywhere it appears.</p></header>
   <div id="palette" class="g-palette"></div>

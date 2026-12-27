@@ -3,6 +3,7 @@ import { VOICES, fontUrl } from '../../skills/anti-slop-design-pro/scripts/lib/v
 import { GROUNDS } from '../../skills/anti-slop-design-pro/scripts/lib/grounds.mjs';
 import { SCHEMES, colours } from '../../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
 import { HOUSES } from '../../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
+import { USES } from '../../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 import { contrast } from '../../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -71,6 +72,19 @@ function paint() {
   $('#worn').textContent = `Wearing: ${now.name}`; $('#cmd').textContent = command(); $('#d-hue').value = d.ground.hue; $('#hue-out').textContent = `${d.ground.hue}°`;
   if (!now.house) for (const k of ['colours', 'ground', 'voice', 'shape']) $(`#d-${k}`).value = now.pins[k] ?? d[k]?.id;
 }
+
+/* ---- uses: the questions are set in the order and at the size they matter, down to the fold */
+const SURE = { tested: 'Tested in studies with numbers.', guidance: 'Mostly expert advice, little of it measured.', thin: 'Little proper research exists. Your own look at real examples counts for more.' };
+function kind(u) {
+  for (const b of $$('#kinds button')) b.ariaPressed = String(b.dataset.kind === u.id); $('#kindpick').value = u.id;
+  const ask = el('ol', { className: 'g-asks' }, ...u.asks.map((q, i) => { const l = el('li', { textContent: q }); l.style.setProperty('--n', i); return l; }));
+  const part = (title, ...kids) => el('section', {}, el('h4', { textContent: title }), ...kids), p = (t) => el('p', { textContent: t }), take = el('button', { type: 'button', className: 'g-take', textContent: 'Copy the command' }); take.dataset.take = `antislop research ${u.id}`;
+  $('#kind').replaceChildren(el('div', { className: 'g-first' }, el('h3', { textContent: u.name }), ask, el('p', { className: 'g-owe' }, el('b', { textContent: 'So the first screen has ' }), `${u.first}.`)), el('p', { className: 'g-later' }, el('b', { textContent: 'Below the fold: ' }), `${u.later}.`),
+    part('Three good ways', el('ol', { className: 'g-ways' }, ...u.ways.map((w) => el('li', { textContent: w })))),
+    el('div', { className: 'g-pair' }, part('What the best do', p(u.best)), part('The look to leave', p(u.leave)), part('What goes wrong', el('ul', {}, ...u.trips.map(([t, l]) => el('li', {}, `${t}. `, el('a', { href: l, target: '_blank', rel: 'noopener', textContent: 'Source', ariaLabel: `Source: ${t}` }))))), part('States people forget', p(`${u.states.join('; ').replace(/^./, (x) => x.toUpperCase())}.`)), part('Whose work to study', p(`${u.study.join(', ').replace(/^./, (x) => x.toUpperCase())}.`)), part('How sure this is', p(SURE[u.sure]), take)));
+}
+$('#kinds').append(...USES.map((u) => { const b = el('button', { type: 'button', textContent: u.name }); b.dataset.kind = u.id; b.onclick = () => kind(u); return el('li', {}, b); }));
+$('#kindpick').append(...USES.map((u) => el('option', { value: u.id, textContent: u.name }))); $('#kindpick').onchange = (e) => kind(USES.find((u) => u.id === e.target.value)); kind(USES.find((u) => u.id === 'booking'));
 
 /* ---- fonts: each loads when it comes near */
 const WORDS = ['Weight 12.5 kg', 'KICK OFF 19:45', 'Punctures ₹120', 'Stretch', 'Council votes tonight', 'Ink on cheap paper', 'Two good chairs', 'Build passed, 41s', 'Here is the 6 o’clock', 'Load 88 of 120', 'Bid 1,204.50', 'ALT 11,250', 'git push', 'Soup of the day', 'Extra cheese?', 'YUM', 'नमस्ते, hello', 'Mangoes ₹80 a kilo', 'One hundred pounds', 'Est. price £240', 'She closed the book and', 'River bursts its banks', 'Curtain up', 'Death of a salesman', 'Plum jam', 'Let x be a point', 'Il1 O0 rn m', 'Open an account', 'Leaning in', 'NEXT TRAIN 4 MIN', 'Exit 14B', 'Room 3, new works'];

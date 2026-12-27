@@ -117,3 +117,14 @@ test('research comes before the deal, and says what is missing or guessed', asyn
   writeFileSync(join(cwd, '.antislop/research.md'), '## Users\n- A daughter choosing a home for her father, on her phone at night (told by the owner)\n## Uses\n- See the price and book a visit (assumed)\n## Questions, in order\n- Is it safe?\n## What good ones do\n- Price first https://example.com\n## So we will\n- Put the price on the first screen\n');
   const r = readResearch(cwd); assert.deepEqual([r.empty, r.assumed, r.bare, r.lines], [[], 1, 1, 4]); assert.match(researchText(r), /1 of 4 lines are assumptions/); assert.match(researchBrief(r), /^For: A daughter[\s\S]*Decided: Put the price/);
 });
+
+test('references: each lends only the part asked for, and pins still win', async () => {
+  const { partsIn, worn, askText, doorOf } = await import('../skills/anti-slop-design-pro/scripts/lib/like.mjs'), { direct } = await import('../skills/anti-slop-design-pro/scripts/lib/direct.mjs'), { USES, useOf, use, useText } = await import('../skills/anti-slop-design-pro/scripts/lib/uses.mjs'), { house } = await import('../skills/anti-slop-design-pro/scripts/lib/houses.mjs');
+  assert.deepEqual(partsIn('fonts and colors'), ['type', 'colour']); assert.equal(partsIn('').length, 6); assert.throws(() => partsIn('logo'), /not something to take/); assert.match(doorOf('YouTube'), /youtube\.com/); assert.throws(() => doorOf('some shop'), /address/);
+  const likes = worn([{ id: 'google', take: ['colour'], system: 'google' }, { id: 'apple', take: ['motion'], system: 'apple' }, { id: 'pic', take: ['type'], system: null }]); assert.deepEqual(Object.keys(likes), ['colour', 'motion']);
+  const subject = 'A map museum on a river', plain = direct({ subject }), d = direct({ subject, likes }); assert.deepEqual(d.lent, { colour: 'google', motion: 'apple' });
+  d.directions.forEach((x, i) => { assert.equal(x.ground.tokens.accent, house('google').light.accent); assert.equal(x.motion.id, 'house-apple'); assert.equal(x.voice.id, plain.directions[i].voice.id); assert.equal(x.shape.id, plain.directions[i].shape.id); });
+  assert.deepEqual(direct({ subject, likes, pins: { ground: 'deep' } }).lent, { motion: 'apple' }); assert.deepEqual(direct({ subject, likes, house: 'ibm' }).lent, {});
+  assert.equal(useOf('A trading dashboard for options').id, 'dashboard'); assert.equal(useOf('A shop selling lamps').id, 'product'); assert.equal(useOf('a cat'), null); assert.match(askText(use('video')), /YouTube/);
+  for (const u of USES) { assert.equal(u.ways.length, 3); assert.ok(u.trips.every(([, l]) => /^https:/.test(l)) && u.asks.length >= 3 && u.study.length, u.id); assert.match(useText(u), /first screen/); }
+});

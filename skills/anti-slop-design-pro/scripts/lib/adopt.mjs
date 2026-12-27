@@ -74,7 +74,7 @@ export async function adopt(target, { name, timeout = 30000 } = {}) {
       set: { weight: head.w, tracking: `${+head.tr.toFixed(3)}em`, leading: +Math.max(0.95, Math.min(1.3, head.lh)).toFixed(2) }, text: [rem(Math.max(12, body - 3)), rem(body), rem(Math.round(body * 1.35)), `clamp(${rem(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem(big)})`],
       shape: { id: 'as measured', r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? '1px' : '0', base: gap % 5 === 0 && gap % 4 ? 5 : 4 },
       motion: { press: Math.min(130, small), small, panel, out: curve, move: 'cubic-bezier(0.4, 0, 0.2, 1)', spring: [450, 1] },
-      known: 'look at the page and say, in one sentence, what you would recognise with the logo covered', lazy: 'the same colours on a page that could belong to anyone',
+      known: 'Say, in one sentence, what you would recognise on their page with the logo covered.', lazy: 'the same colours on a page that could belong to anyone',
       better: ['Keep their colour roles and corners. Take the idea and the layout from your own subject.', 'Ask what their page does badly, and do that well.'], moves: `${small}ms for small answers, ${panel}ms for panels, as measured`,
       never: 'the name, logo, pictures, words or font files, unless they are yours. If this is not your company, change the hue: --pin hue=…', ours: one.notes.join('; ') || 'nothing', from: [`${url}, ${new Date().toISOString().slice(0, 10)}`],
     };

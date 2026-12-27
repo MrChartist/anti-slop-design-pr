@@ -14,6 +14,9 @@ Done once for the project, before any design, and added to as things are learned
 ## What good ones do
 <!-- At least five real, current examples for the same use, from different companies, with links. What all of them do (people expect it: keep it). What the best one does that the rest do not. The look they all share (avoid it). -->
 
+## References
+<!-- The one to three the person named, or you chose: which part to take, and what you would still recognise with the logo covered. -->
+
 ## What is proven
 <!-- Tested findings about this kind of page or task: number and link. Leave empty rather than guess. -->
 

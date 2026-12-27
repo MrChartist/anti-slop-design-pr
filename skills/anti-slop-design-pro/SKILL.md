@@ -3,7 +3,9 @@ name: anti-slop-design-pro
 description: Direction, craft and measurement for anything a person will look at. Use when designing, building, restyling, reviewing or fixing a website, landing page, app screen, dashboard, form, component, email or HTML artifact, and whenever someone says a design looks generic, templated, AI-made, "like every other site", or asks for it to be bolder, better or more distinctive. Deals concrete directions, then measures the built page for both generated defaults and the "anti-slop" costume that replaced them.
 ---
 
-# Anti-slop design pro
+# On Purpose
+
+*Anti-slop design pro.*
 
 There are three ways to look generated. **The default:** indigo gradient, Inter, icon cards; what comes out when nobody decides. **The costume:** cream paper, tasteful serif, terracotta italics, tiny tracked capitals, 01 02 03; what comes out when told to avoid the first. **The poster:** flat blocks of bright colour, one very wide heavy sans, nothing else; what comes out of kits like this one when followed without thinking.
 
@@ -30,14 +32,19 @@ And which mode. *Persuade*: one claim they believe and one action; the most room
 
 ## 1. Research, then material
 
-**No design before you know who it is for and what they come to do.** This holds in every project this skill is used in. Run `antislop research`: it starts `.antislop/research.md`, or shows what an earlier page already found, and then you only add what is new.
+**No design before you know who it is for, what they come to do, and what good looks like to the person asking.** This holds in every project.
 
-1. *Users and uses.* From the person, the project, its data and its reviews. The most frequent use of the most important user is what the design serves.
-2. *Five real examples* of the same use, current, from different companies. Open them. What do all of them do? People expect that, so keep it. What does only the best one do? What look do they share? That is the look to leave.
-3. *What is proven* about this kind of page or task. Search for tested findings, with a number and a link.
+```
+antislop research booking        starts .antislop/research.md, or shows what an earlier page found, with what this kind of page needs
+antislop like youtube --for "colour, layout"        photographs a reference and reads its system
+```
+
+1. *Users and uses.* From the person, the project, its data and reviews. The most frequent use of the most important user is what the design serves.
+2. *References.* Ask, in one message with anything else you need: one to three sites, apps or pictures they like (Apple, Google, YouTube, a rival, anything), and **which part** of each: colour, type, shape, motion, layout or feel. None in mind? Offer three from `antislop use <kind>`, and one from outside their trade. No one to ask? Choose them yourself and say which.
+3. *Look at five real ones* for the same use, references included. Open the pictures. What do all of them do? People expect that, so keep it. What does only the best do? What look do they share? Leave that.
 4. *So we will:* three to five decisions that follow.
 
-Every line says where it came from: a link, who told you, or `(assumed)`. Nothing invented. Match the effort: none for a fix, minutes for one more page in a known product, properly for anything new. Gathering suits a cheaper model or a sub-agent; deciding does not. No web access? Use what the person and project give you, mark the rest assumed, and say so at the end.
+Every line says where it came from: a link, who told you, or `(assumed)`. Nothing invented. Match the effort: none for a fix, minutes for one more page in a known product, properly for anything new. A cheaper model or sub-agent can gather; you decide. No web? Say so at the end.
 
 **Material.** List what truly exists: facts, prices, photographs, screenshots, data, names. If nothing does, ask for the one most useful thing, or draw the product and say so. Never invent proof, customers, quotes or statistics; mark the gap instead.
 
@@ -65,7 +72,7 @@ Choose by these, then commit:
 
 Colours: as many as the subject needs. Several kinds of thing want several; one object in one mood wants one. Each means one thing everywhere, including in charts and tables.
 
-**"Make it like Apple", "Google style", "like this site":** do not work from memory. `antislop house apple` gives the system, its lazy copy and what to do instead; `direct … --house apple` deals inside it (apple, ios, macos, google, microsoft, ibm, github, atlassian, adobe). For any other site, `antislop adopt <url> --save name`. Take the grammar; never the logo, name, words, pictures, or a page that could be mistaken for theirs.
+**References in the design.** `direct` uses them by itself: colours from one, motion from another. One leads, the others lend a part each. Take the idea behind the page (how it arranges, answers, stays quiet), never the logo, name, words, pictures or a page that could be mistaken for theirs. For Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe, `antislop house apple` also gives the lazy copy everyone makes and what to do instead.
 
 If the person is there and the stakes are high, draw the choices (`--board board.html --shot board.png`) and let them pick. Otherwise choose, say why in a sentence, and build.
 
@@ -129,6 +136,7 @@ What you chose and the one reason, what you checked and what it showed, what is 
 
 - `references/craft.md` type, colour, space, imagery, other scripts, with numbers
 - `references/motion.md` curves, durations, springs, and the lazy version of each move
+- `references/uses.md` twenty kinds of page: what each owes its visitor, three good ways, what goes wrong
 - `references/ux.md` flows, errors, waiting, undo, choices, trust
 - `references/copy.md` headlines, buttons, proof, what gives generated copy away
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces

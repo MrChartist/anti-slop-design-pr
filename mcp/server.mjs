@@ -6,6 +6,7 @@ import * as z from 'zod/v4';
 import { direct, tokensFile, MODES, MATERIALS } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
+import { USES, use, useText, usesList } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 import { HOUSES, house, houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { components, component, listText } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
@@ -23,6 +24,7 @@ const GUIDES = {
   copy: ['references/copy.md', 'Words: headlines, buttons, proof, errors, and what gives generated copy away.'],
   motion: ['references/motion.md', 'Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each.'],
   ux: ['references/ux.md', 'UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test.'],
+  uses: ['references/uses.md', 'Twenty kinds of page and screen: the visitor’s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources.'],
   houses: ['references/houses.md', 'Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy.'],
   apple: ['references/apple.md', 'SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers.'],
   product: ['references/product.md', 'Apps, dashboards, tables, forms, states, AI and agent interfaces.'],
@@ -54,7 +56,7 @@ const Brief = {
 
 export function createServer({ local = false, project } = {}) {
   const server = new McpServer({ name: 'anti-slop-design-pro', version: '1.0.0' }, {
-    instructions: 'Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
+    instructions: 'Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
 
@@ -64,11 +66,15 @@ export function createServer({ local = false, project } = {}) {
     inputSchema: z.object({ ...Brief, css: z.number().int().min(1).max(5).optional().describe('Return this direction as CSS tokens instead. Send the same brief as before'), used: z.array(z.object({ voice: z.string().optional(), ground: z.string().optional(), colours: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional() })).max(6).optional().describe('What recent pages used, newest first, so it is not dealt again') }),
     annotations: readOnly,
   }, async ({ css, used, ...b }) => {
-    const r = direct(b, used ?? project?.readLog() ?? []);
+    const r = direct({ ...b, likes: project?.worn() }, used ?? project?.readLog() ?? []);
     if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(tokensFile(d)); }
     return text((project ? project.researchBrief() : '') + directText(r));
   });
 
+  server.registerTool('antislop_use', {
+    title: 'What a kind of page needs', description: `For ${USES.map((u) => u.name.toLowerCase()).join(', ')}: the visitor’s questions, what the first screen owes them, three good ways to do it, what goes wrong with evidence, states people forget, and whose work to study. Use before designing any of these.`,
+    inputSchema: z.object({ kind: z.string().max(200).optional().describe('An id such as booking, or a sentence about the page. Leave out for the list') }), annotations: readOnly,
+  }, async ({ kind }) => text(kind ? useText(use(kind)) : usesList()));
   server.registerTool('antislop_house', {
     title: 'Look up a company’s design language', description: `The design systems of ${HOUSES.map((h) => h.name.split(',')[0]).join(', ')}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for “Apple style”, “like Google” and so on, then pass the id as house to antislop_direct.`,
     inputSchema: z.object({ id: z.enum(HOUSES.map((h) => h.id)).optional().describe('Leave out to list them') }), annotations: readOnly,
@@ -124,6 +130,10 @@ export function createServer({ local = false, project } = {}) {
       description: 'Opens a file or address in a real browser at desktop and phone size, measures it, and returns the report with screenshots. Finds what source cannot show: real contrast, sideways scroll, text touching the edge, repeated layouts, colours as painted. Look at the pictures before the report. Needs Playwright.',
       inputSchema: z.object({ target: z.string().describe('File path or http(s) address, such as http://localhost:3000'), pictures: z.boolean().default(true), plain: z.string().max(4000).optional().describe('The facts a stranger needs, one a line: what it is, for whom, what they get, the price, the action. The report then says which cannot be seen without scrolling') }), annotations: { readOnlyHint: true, openWorldHint: true },
     }, async ({ target, pictures, plain }) => project.look(target, pictures, plain));
+    server.registerTool('antislop_like', {
+      title: 'Keep a reference', description: 'Keeps a site, company or picture the person likes: photographs it at desktop and phone size, reads its colours, type, corners and motion, and remembers which part to take. antislop_direct then uses it. With no name, lists what is kept, or what to ask the person. Needs Playwright.',
+      inputSchema: z.object({ what: z.string().max(400).optional().describe('apple, youtube, an address, or a path to a picture'), take: z.string().max(80).optional().describe('colour, type, shape, motion, layout, feel; several with commas. Leave out for all'), why: z.string().max(300).optional().describe('What they said they like') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    }, async (e) => project.like(e));
     server.registerTool('antislop_adopt', {
       title: 'Read a site’s theme', description: 'Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.',
       inputSchema: z.object({ target: z.string(), save: z.string().max(40).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },

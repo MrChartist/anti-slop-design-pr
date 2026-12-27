@@ -1,28 +1,2860 @@
 #!/usr/bin/env node
 import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);
 var __defProp = Object.defineProperty;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
+};
 var __export = (target, all3) => {
   for (var name in all3)
     __defProp(target, name, { get: all3[name], enumerable: true });
 };
 
+// skills/anti-slop-design-pro/scripts/lib/voices.mjs
+function fontUrl(voice) {
+  const seen = /* @__PURE__ */ new Set();
+  const q = [voice.display, voice.body].filter((x) => !seen.has(x.family) && seen.add(x.family)).map((x) => `family=${x.family.replace(/ /g, "+")}${x.axes ? ":" + x.axes : ""}`);
+  return `https://fonts.googleapis.com/css2?${q.join("&")}&display=swap`;
+}
+var V, f, HANKEN, PUBLIC, PLEX, ONEST, LITERATA, NEWSREADER, LOOSE_FIGURES, NO_RUPEE, VOICES, REFLEX_FACES, WORN_FACES;
+var init_voices = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/voices.mjs"() {
+    V = (id, cls, display, body, voice, tags2, set = {}) => ({ id, class: cls, display, body, voice, tags: tags2, set });
+    f = (family2, axes, fallback = "sans-serif") => ({ family: family2, axes, fallback });
+    HANKEN = f("Hanken Grotesk", "wght@400..700");
+    PUBLIC = f("Public Sans", "wght@400..700");
+    PLEX = f("IBM Plex Sans", "wght@400..700");
+    ONEST = f("Onest", "wght@400..700");
+    LITERATA = f("Literata", "opsz,wght@7..72,400..700", "serif");
+    NEWSREADER = f("Newsreader", "opsz,wght@6..72,400..700", "serif");
+    LOOSE_FIGURES = /* @__PURE__ */ new Set(["Rokkitt", "Bagel Fat One", "Gloock", "Wix Madefor Display", "Wix Madefor Text", "Archivo Narrow", "Rozha One", "Hind", "Big Shoulders"]);
+    NO_RUPEE = /* @__PURE__ */ new Set(["Sofia Sans Extra Condensed", "Sofia Sans", "Bagel Fat One", "Martian Mono", "M PLUS Rounded 1c", "Radio Canada Big", "Gabarito", "B612", "Besley", "Doto", "Young Serif"]);
+    VOICES = [
+      V(
+        "wide-plate",
+        "grotesk-wide",
+        f("Archivo", "wdth,wght@62..125,400..900"),
+        f("Archivo", "wdth,wght@62..125,400..900"),
+        "a machine plate: broad, flat, sure of its weight",
+        ["trade", "industrial", "transport", "bold", "hardware"],
+        { weight: 800, stretch: "125%", tracking: "-0.03em", leading: 0.96 }
+      ),
+      V(
+        "tall-shout",
+        "condensed",
+        f("Sofia Sans Extra Condensed", "wght@400..900"),
+        f("Sofia Sans", "wght@400..700"),
+        "a stadium board: tall, close, loud from across a road",
+        ["sport", "event", "food", "transport", "bold", "trade"],
+        { weight: 800, tracking: "-0.01em", leading: 0.96, scale: 1.45 }
+      ),
+      V(
+        "shopfront",
+        "condensed",
+        f("Big Shoulders", "opsz,wght@10..72,400..900"),
+        PUBLIC,
+        "painted on brick by someone paid by the letter",
+        ["trade", "local", "industrial", "food", "music"],
+        { weight: 800, tracking: "-0.005em", leading: 0.96, scale: 1.3 }
+      ),
+      V(
+        "elastic",
+        "variable-width",
+        f("Anybody", "wdth,wght@50..150,400..900"),
+        ONEST,
+        "one word that can squeeze or sprawl: the width axis is the idea",
+        ["motion", "music", "play", "tech", "event"],
+        { weight: 800, stretch: "140%", tracking: "-0.04em", leading: 0.96, scale: 0.82 }
+      ),
+      V(
+        "plain-dealer",
+        "grotesk",
+        f("Schibsted Grotesk", "wght@400..900"),
+        f("Schibsted Grotesk", "wght@400..900"),
+        "a newsroom sans: direct, a little blunt, no charm offensive",
+        ["news", "finance", "civic", "plain", "tool"],
+        { weight: 700, tracking: "-0.03em", leading: 1 }
+      ),
+      V(
+        "ink-trap",
+        "grotesk",
+        f("Bricolage Grotesque", "opsz,wdth,wght@12..96,75..100,400..800"),
+        f("Bricolage Grotesque", "opsz,wdth,wght@12..96,75..100,400..800"),
+        "uneven on purpose, notched like type cut for cheap paper",
+        ["culture", "food", "community", "craft", "warm"],
+        { weight: 700, stretch: "88%", tracking: "-0.035em", leading: 0.96 }
+      ),
+      V(
+        "nordic-shop",
+        "grotesk",
+        f("Familjen Grotesk", "wght@400..700"),
+        f("Familjen Grotesk", "wght@400..700"),
+        "neighbourly and compact; reads like a good label",
+        ["retail", "home", "community", "plain", "warm"],
+        { weight: 600, tracking: "-0.03em", leading: 1 }
+      ),
+      V(
+        "host",
+        "grotesk",
+        f("Host Grotesk", "wght@400..800"),
+        f("Host Grotesk", "wght@400..800"),
+        "dry software voice with slightly odd shoulders",
+        ["tech", "tool", "product", "plain"],
+        { weight: 600, tracking: "-0.035em", leading: 0.98 }
+      ),
+      V(
+        "signal",
+        "grotesk",
+        f("Radio Canada Big", "wght@400..700"),
+        f("Radio Canada Big", "wght@400..700"),
+        "a broadcaster: open, legible, at ease with numbers",
+        ["news", "audio", "civic", "education", "data"],
+        { weight: 700, tracking: "-0.025em", leading: 1.02 }
+      ),
+      V(
+        "compressed-plex",
+        "grotesk-condensed",
+        f("IBM Plex Sans Condensed", "wght@400;500;600;700"),
+        PLEX,
+        "an instrument panel: narrow, even, made for figures",
+        ["finance", "data", "tool", "engineering", "science"],
+        { weight: 600, tracking: "-0.015em", leading: 1.02 }
+      ),
+      V(
+        "narrow-desk",
+        "grotesk-condensed",
+        f("Archivo Narrow", "wght@400..700"),
+        f("Archivo", "wdth,wght@62..125,400..900"),
+        "a trading sheet: dense without shouting",
+        ["finance", "data", "tool", "logistics", "news"],
+        { weight: 700, tracking: "-0.015em", leading: 1 }
+      ),
+      V(
+        "cockpit",
+        "technical",
+        f("B612", "wght@400;700"),
+        f("B612", "wght@400;700"),
+        "drawn for aircraft displays: every figure unmistakable",
+        ["data", "engineering", "transport", "tool", "science"],
+        { weight: 700, tracking: "-0.02em", leading: 1.05, scale: 0.9 }
+      ),
+      V(
+        "field-manual",
+        "mono",
+        f("Martian Mono", "wdth,wght@75..112.5,400..800", "monospace"),
+        PLEX,
+        "a wide mono with real weight; for things that are literally code",
+        ["code", "tech", "engineering"],
+        { weight: 700, stretch: "75%", tracking: "-0.05em", leading: 1.05, scale: 0.74, needs: "code" }
+      ),
+      V(
+        "round-counter",
+        "rounded",
+        f("M PLUS Rounded 1c", "wght@400;700;800;900"),
+        f("M PLUS Rounded 1c", "wght@400;500;700"),
+        "soft terminals, firm weight: friendly without baby talk",
+        ["kids", "food", "health", "play", "warm"],
+        { weight: 800, tracking: "-0.03em", leading: 1 }
+      ),
+      V(
+        "gum",
+        "rounded",
+        f("Gabarito", "wght@400..900"),
+        f("Figtree", "wght@400..700"),
+        "chewy, quick, slightly comic",
+        ["kids", "play", "education", "food", "community"],
+        { weight: 800, tracking: "-0.03em", leading: 0.96 }
+      ),
+      V(
+        "fat-bagel",
+        "display-heavy",
+        f("Bagel Fat One", "", "sans-serif"),
+        ONEST,
+        "a sticker the size of a wall",
+        ["food", "kids", "play", "event", "music"],
+        { weight: 400, tracking: "-0.02em", leading: 0.96 }
+      ),
+      V(
+        "devanagari-pair",
+        "grotesk-variable",
+        f("Anek Latin", "wdth,wght@75..125,400..800"),
+        f("Anek Latin", "wdth,wght@75..125,400..800"),
+        "an Indian superfamily: set the second script in Anek Devanagari at the same weight",
+        ["india", "civic", "community", "plain"],
+        { weight: 700, stretch: "112%", tracking: "-0.03em", leading: 0.98 }
+      ),
+      V(
+        "news-ticker",
+        "condensed",
+        f("Khand", "wght@400;500;600;700"),
+        f("Hind", "wght@400;500;600;700"),
+        "a Hindi news channel at full volume: narrow, square, urgent",
+        ["india", "news", "sport", "transport", "logistics", "data"],
+        { weight: 700, tracking: "-0.005em", leading: 0.92, scale: 1.2 }
+      ),
+      V(
+        "sign-painter",
+        "display-heavy",
+        f("Yatra One", "", "serif"),
+        f("Mukta", "wght@400;500;600;700"),
+        "the hand that letters railway stations and lorries",
+        ["india", "transport", "travel", "food", "trade", "culture"],
+        { weight: 400, tracking: "0", leading: 1 }
+      ),
+      V(
+        "two-script-book",
+        "serif-text",
+        f("Tiro Devanagari Hindi", "", "serif"),
+        f("Mukta", "wght@400;500;600;700"),
+        "a literary page set in Latin and Devanagari by the same hand",
+        ["india", "culture", "education", "craft", "legal"],
+        { weight: 400, tracking: "-0.015em", leading: 1.05 }
+      ),
+      V(
+        "ladoo",
+        "rounded",
+        f("Baloo 2", "wght@400..800"),
+        f("Mukta", "wght@400;500;600;700"),
+        "soft, full and cheerful, in ten Indian scripts",
+        ["india", "kids", "food", "play", "education", "community"],
+        { weight: 800, tracking: "-0.02em", leading: 0.98 }
+      ),
+      V(
+        "bazaar-slab",
+        "slab",
+        f("Rokkitt", "wght@400..900", "serif"),
+        f("Mukta", "wght@400;500;600;700"),
+        "a slab with a poster past; Mukta carries Hindi and Marathi beside it",
+        ["india", "trade", "food", "retail", "local"],
+        { weight: 800, tracking: "-0.005em", leading: 0.96, scale: 1.15 }
+      ),
+      V(
+        "ledger-slab",
+        "slab",
+        f("Besley", "wght@400..900", "serif"),
+        PUBLIC,
+        "a Clarendon: bank notes, seed packets, ship tickets",
+        ["heritage", "craft", "food", "finance", "publishing"],
+        { weight: 700, tracking: "-0.025em", leading: 1 }
+      ),
+      V(
+        "hinge",
+        "slab",
+        f("Hepta Slab", "wght@400..900", "serif"),
+        HANKEN,
+        "antique, square-shouldered, a bit stubborn",
+        ["trade", "craft", "heritage", "industrial"],
+        { weight: 700, tracking: "-0.04em", leading: 0.98, scale: 0.9 }
+      ),
+      V(
+        "book-room",
+        "serif-text",
+        LITERATA,
+        LITERATA,
+        "made for long reading; trust the paragraph",
+        ["publishing", "education", "read", "law", "health"],
+        { weight: 600, tracking: "-0.02em", leading: 1.08 }
+      ),
+      V(
+        "broadsheet",
+        "serif-text",
+        NEWSREADER,
+        NEWSREADER,
+        "news serif with a real display cut",
+        ["news", "publishing", "read", "culture"],
+        { weight: 500, tracking: "-0.03em", leading: 1 }
+      ),
+      V(
+        "fat-face",
+        "serif-contrast",
+        f("Gloock", "", "serif"),
+        f("Schibsted Grotesk", "wght@400..700"),
+        "heavy, black, theatrical: a serif that is not polite",
+        ["culture", "fashion", "event", "music", "publishing"],
+        { weight: 400, tracking: "-0.025em", leading: 0.96 }
+      ),
+      V(
+        "playbill",
+        "serif-contrast",
+        f("Rozha One", "", "serif"),
+        f("Hind", "wght@400;500;600;700"),
+        "extreme contrast from a Devanagari poster cut",
+        ["india", "culture", "fashion", "event", "food"],
+        { weight: 400, tracking: "-0.02em", leading: 0.98 }
+      ),
+      V(
+        "young",
+        "serif-heavy",
+        f("Young Serif", "", "serif"),
+        f("Karla", "wght@400..700"),
+        "one weight, all belly: old-style without the lace",
+        ["food", "home", "craft", "retail", "warm"],
+        { weight: 400, tracking: "-0.03em", leading: 1 }
+      ),
+      V(
+        "stix-proof",
+        "serif-text",
+        f("STIX Two Text", "wght@400..700", "serif"),
+        f("STIX Two Text", "wght@400..700", "serif"),
+        "a paper with equations in it",
+        ["science", "education", "read", "engineering"],
+        { weight: 600, tracking: "-0.02em", leading: 1.05 }
+      ),
+      V(
+        "hyperlegible",
+        "humanist",
+        f("Atkinson Hyperlegible Next", "wght@400..800"),
+        f("Atkinson Hyperlegible Next", "wght@400..800"),
+        "every letter told apart; the reason is the reader",
+        ["health", "civic", "education", "tool", "plain"],
+        { weight: 700, tracking: "-0.02em", leading: 1.05 }
+      ),
+      V(
+        "madefor",
+        "humanist",
+        f("Wix Madefor Display", "wght@400..800"),
+        f("Wix Madefor Text", "wght@400..700"),
+        "warm geometry with a matching text cut",
+        ["retail", "health", "product", "home"],
+        { weight: 700, tracking: "-0.035em", leading: 1 }
+      ),
+      V(
+        "flux",
+        "humanist",
+        f("Afacad Flux", "slnt,wght@-14..14,400..900"),
+        f("Afacad Flux", "slnt,wght@-14..14,400..900"),
+        "a slant axis that leans both ways: movement without animation",
+        ["motion", "sport", "travel", "health", "play"],
+        { weight: 800, tracking: "-0.03em", leading: 0.96, scale: 1.1 }
+      ),
+      V(
+        "dot-board",
+        "pixel",
+        f("Doto", "ROND,wght@0..100,400..900"),
+        f("Host Grotesk", "wght@400..700"),
+        "lit dots; only when the subject really has a display",
+        ["transport", "music", "hardware", "game"],
+        { weight: 900, tracking: "-0.05em", leading: 0.96, needs: "display" }
+      ),
+      V(
+        "expanded-sign",
+        "grotesk-wide",
+        f("Encode Sans Expanded", "wght@400;500;600;700;800"),
+        f("Encode Sans", "wdth,wght@75..125,400..800"),
+        "road-sign calm, wide stance",
+        ["transport", "property", "engineering", "civic", "travel"],
+        { weight: 700, tracking: "-0.045em", leading: 1, scale: 0.82 }
+      ),
+      V(
+        "epi",
+        "grotesk",
+        f("Epilogue", "wght@400..900"),
+        f("Epilogue", "wght@400..900"),
+        "heavy geometric with a gallery accent",
+        ["culture", "portfolio", "fashion", "property"],
+        { weight: 800, tracking: "-0.045em", leading: 0.96 }
+      )
+    ];
+    REFLEX_FACES = ["inter", "roboto", "open sans", "lato", "poppins", "montserrat", "nunito", "raleway", "work sans", "source sans pro", "arial", "helvetica", "helvetica neue", "segoe ui", "system-ui", "-apple-system", "ui-sans-serif", "blinkmacsystemfont"];
+    WORN_FACES = ["space grotesk", "plus jakarta sans", "dm sans", "outfit", "sora", "manrope", "geist", "instrument serif", "fraunces", "playfair display", "cormorant garamond", "cormorant", "dm serif display", "unbounded", "syne", "bebas neue"];
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/color.mjs
+function oklchToRgbRaw({ l, c, h }) {
+  const a = c * Math.cos(h * Math.PI / 180);
+  const b = c * Math.sin(h * Math.PI / 180);
+  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S,
+    -1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S,
+    -0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S
+  ];
+}
+function oklchToRgb({ l, c, h }) {
+  let raw = oklchToRgbRaw({ l, c, h });
+  if (!inGamut(raw)) {
+    let lo = 0;
+    let hi = c;
+    for (let i = 0; i < 24; i++) {
+      const mid = (lo + hi) / 2;
+      if (inGamut(oklchToRgbRaw({ l, c: mid, h }))) lo = mid;
+      else hi = mid;
+    }
+    raw = oklchToRgbRaw({ l, c: lo, h });
+  }
+  return raw.map((v) => toGam(clamp(v)));
+}
+function rgbToOklch([r, g, b]) {
+  const [R2, G, B2] = [toLin(r), toLin(g), toLin(b)];
+  const L = Math.cbrt(0.4122214708 * R2 + 0.5363325363 * G + 0.0514459929 * B2);
+  const M = Math.cbrt(0.2119034982 * R2 + 0.6806995451 * G + 0.1073969566 * B2);
+  const S = Math.cbrt(0.0883024619 * R2 + 0.2817188376 * G + 0.6299787005 * B2);
+  const l = 0.2104542553 * L + 0.793617785 * M - 0.0040720468 * S;
+  const a = 1.9779984951 * L - 2.428592205 * M + 0.4505937099 * S;
+  const bb = 0.0259040371 * L + 0.7827717662 * M - 0.808675766 * S;
+  const c = Math.hypot(a, bb);
+  let h = Math.atan2(bb, a) * 180 / Math.PI;
+  if (h < 0) h += 360;
+  return { l, c, h: c < 2e-3 ? 0 : h };
+}
+function luminance([r, g, b]) {
+  return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+}
+function contrast(a, b) {
+  const x = luminance(typeof a === "string" ? parse2(a).rgb : a);
+  const y = luminance(typeof b === "string" ? parse2(b).rgb : b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+function parse2(input) {
+  if (!input) return null;
+  const s = String(input).trim().toLowerCase();
+  if (NAMED[s]) return parse2(NAMED[s]);
+  let m = /^#([0-9a-f]{3,8})$/.exec(s);
+  if (m) {
+    let x = m[1];
+    if (x.length === 3 || x.length === 4) x = [...x].map((c) => c + c).join("");
+    if (x.length !== 6 && x.length !== 8) return null;
+    return {
+      rgb: [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255),
+      a: x.length === 8 ? parseInt(x.slice(6), 16) / 255 : 1
+    };
+  }
+  m = /^(rgba?|hsla?|oklch|oklab)\(([^)]+)\)$/.exec(s);
+  if (!m) return null;
+  const parts = m[2].replace(/\//g, " ").split(/[\s,]+/).filter(Boolean);
+  if (parts.length < 3 || parts.slice(0, 3).some((p2) => p2 !== "none" && Number.isNaN(parseFloat(p2)))) return null;
+  const p = parts.map((x) => x === "none" ? "0" : x);
+  const a = p[3] === void 0 ? 1 : num(p[3]);
+  if (m[1].startsWith("rgb")) return { rgb: p.slice(0, 3).map((v) => clamp(num(v, 255) / 255)), a };
+  if (m[1].startsWith("hsl")) {
+    const h = (parseFloat(p[0]) % 360 + 360) % 360;
+    const sat = parseFloat(p[1]) / 100;
+    const l = parseFloat(p[2]) / 100;
+    const f3 = (n) => {
+      const k = (n + h / 30) % 12;
+      return l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    };
+    return { rgb: [f3(0), f3(8), f3(4)], a };
+  }
+  if (m[1] === "oklch") return { rgb: oklchToRgb({ l: num(p[0]), c: num(p[1], 0.4), h: parseFloat(p[2]) }), a };
+  const A = num(p[1], 0.4);
+  const B2 = num(p[2], 0.4);
+  return {
+    rgb: oklchToRgb({ l: num(p[0]), c: Math.hypot(A, B2), h: (Math.atan2(B2, A) * 180 / Math.PI + 360) % 360 }),
+    a
+  };
+}
+function solve(color, bgHex, target, dir) {
+  const bg = parse2(bgHex).rgb;
+  const ok2 = (l) => {
+    const rgb = oklchToRgb({ ...color, l });
+    return contrast(rgb.map((v) => Math.round(v * 255) / 255), bg) >= target;
+  };
+  if (ok2(color.l) && !dir) return { ...color };
+  let best2 = null;
+  for (const sign of dir ? [dir] : [-1, 1]) {
+    for (let step = 0; step <= 200; step++) {
+      const l = color.l + sign * step * 5e-3;
+      if (l < 0 || l > 1) break;
+      if (ok2(l)) {
+        if (best2 === null || Math.abs(l - color.l) < Math.abs(best2 - color.l)) best2 = l;
+        break;
+      }
+    }
+  }
+  return best2 === null ? null : { ...color, l: best2 };
+}
+function hueName(h) {
+  const t2 = [
+    [12, "pink-red"],
+    [35, "red"],
+    [55, "clay / orange"],
+    [80, "amber"],
+    [108, "yellow"],
+    [132, "lime"],
+    [158, "green"],
+    [185, "jade"],
+    [212, "teal / cyan"],
+    [245, "sky blue"],
+    [272, "blue"],
+    [292, "indigo"],
+    [318, "violet / purple"],
+    [345, "magenta"],
+    [361, "pink-red"]
+  ];
+  return t2.find(([max]) => h < max)[1];
+}
+var clamp, toLin, toGam, inGamut, toHex, hex, NAMED, num, lch, hueDist;
+var init_color = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/color.mjs"() {
+    clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    toLin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    toGam = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+    inGamut = (rgb) => rgb.every((v) => v >= -5e-4 && v <= 1.0005);
+    toHex = (rgb) => "#" + rgb.map((v) => Math.round(clamp(v) * 255).toString(16).padStart(2, "0")).join("");
+    hex = (lch2) => toHex(oklchToRgb(lch2));
+    NAMED = {
+      black: "#000000",
+      white: "#ffffff",
+      red: "#ff0000",
+      blue: "#0000ff",
+      green: "#008000",
+      purple: "#800080",
+      violet: "#ee82ee",
+      indigo: "#4b0082",
+      gray: "#808080",
+      grey: "#808080",
+      orange: "#ffa500",
+      yellow: "#ffff00",
+      beige: "#f5f5dc",
+      ivory: "#fffff0",
+      cream: "#fffdd0",
+      linen: "#faf0e6",
+      navy: "#000080",
+      teal: "#008080",
+      hotpink: "#ff69b4",
+      cyan: "#00ffff",
+      magenta: "#ff00ff",
+      lime: "#00ff00",
+      silver: "#c0c0c0"
+    };
+    num = (s, scale = 1) => s.endsWith("%") ? parseFloat(s) / 100 * scale : parseFloat(s);
+    lch = (css) => {
+      const p = parse2(css);
+      return p && rgbToOklch(p.rgb);
+    };
+    hueDist = (a, b) => {
+      const d = Math.abs(a - b) % 360;
+      return d > 180 ? 360 - d : d;
+    };
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/grounds.mjs
+function palette(ground, hue, accentHue) {
+  const raw = ground.make(hue, accentHue);
+  raw.accent = unmud(raw.accent);
+  raw.field = unmud(raw.field);
+  const g = hex(raw.ground);
+  const s = hex(raw.surface);
+  const worst = (col, target) => {
+    const dir = col.l > 0.6 ? 1 : -1;
+    let out = solve(col, g, target) ?? solve(col, g, target, -dir) ?? { ...col, l: dir > 0 ? 1 : 0, c: 0 };
+    if (contrast(hex(out), s) < target) out = solve(out, s, target, dir) ?? out;
+    if (contrast(hex(out), g) < target || contrast(hex(out), s) < target) {
+      out = solve({ ...col, l: dir > 0 ? 1 : 0, c: 0 }, g, target) ?? out;
+    }
+    return out;
+  };
+  const on = (bgHex, h) => {
+    const light = { l: 0.99, c: 0.01, h };
+    const dark2 = { l: 0.16, c: 0.03, h };
+    return contrast(hex(light), bgHex) >= contrast(hex(dark2), bgHex) ? light : dark2;
+  };
+  const inkC = worst(raw.ink, 7);
+  const dark = contrast("#ffffff", g) > contrast("#000000", g);
+  const muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
+  let accent = raw.accent;
+  if (Math.min(contrast(hex(accent), g), contrast(hex(accent), s)) < 3) accent = worst(accent, 3.05);
+  const accentHex = hex(accent);
+  let accentInk = on(accentHex, hue);
+  if (contrast(hex(accentInk), accentHex) < 4.6) {
+    accent = solve(accent, hex(accentInk), 4.6) ?? accent;
+    accentInk = on(hex(accent), hue);
+  }
+  const field = hex(raw.field);
+  const fieldInk = solve(on(field, hue), field, 4.6) ?? on(field, hue);
+  const line = solve({ ...raw.ink, c: raw.ink.c * 0.5, l: raw.ground.l + (dark ? 0.14 : -0.14) }, g, 1.25) ?? muted;
+  const tokens = {
+    ground: g,
+    surface: s,
+    ink: hex(inkC),
+    muted: hex(muted),
+    line: hex(line),
+    accent: hex(accent),
+    "accent-ink": hex(accentInk),
+    field,
+    "field-ink": hex(fieldInk)
+  };
+  const pairs = {
+    "ink/ground": contrast(tokens.ink, tokens.ground),
+    "ink/surface": contrast(tokens.ink, tokens.surface),
+    "muted/ground": contrast(tokens.muted, tokens.ground),
+    "muted/surface": contrast(tokens.muted, tokens.surface),
+    "accent-ink/accent": contrast(tokens["accent-ink"], tokens.accent),
+    "accent/ground": contrast(tokens.accent, tokens.ground),
+    "field-ink/field": contrast(tokens["field-ink"], tokens.field)
+  };
+  const floor = { "accent/ground": 3 };
+  const failing = Object.entries(pairs).filter(([k, v]) => v < (floor[k] ?? 4.5));
+  if (failing.length) throw new Error(`palette ${ground.id} h${hue}/${accentHue} fails: ${failing.map(([k, v]) => `${k} ${v.toFixed(2)}`).join(", ")}`);
+  return { tokens, pairs: Object.fromEntries(Object.entries(pairs).map(([k, v]) => [k, +v.toFixed(2)])) };
+}
+var ink, sun, GROUNDS, isCream, isClay, isAiViolet, unmud;
+var init_grounds = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/grounds.mjs"() {
+    init_color();
+    ink = (h, l = 0.2, c = 0.03) => ({ l, c, h });
+    sun = (h) => Math.max(0, Math.cos(Math.min(1, hueDist(h, 95) / 55) * (Math.PI / 2)));
+    GROUNDS = [
+      {
+        id: "field",
+        name: "Colour field",
+        surface: "saturated",
+        tags: ["bold", "event", "food", "trade", "culture", "play", "sport"],
+        say: "One saturated colour is the page. White is what you place on it, sparingly.",
+        make: (h, a) => ({ ground: { l: 0.72 + 0.15 * sun(h), c: 0.17, h }, surface: { l: 0.985, c: 6e-3, h }, ink: ink(h, 0.17, 0.04), accent: { l: 0.2, c: 0.05, h }, field: { l: 0.93, c: 0.06, h: a } })
+      },
+      {
+        id: "deep",
+        name: "Deep hue",
+        surface: "dark",
+        tags: ["culture", "music", "travel", "property", "night", "heritage"],
+        say: "A dark you can name (bottle, oxblood, ink blue), never tinted near-black.",
+        make: (h, a) => ({ ground: { l: 0.31, c: 0.085, h }, surface: { l: 0.37, c: 0.09, h }, ink: { l: 0.95, c: 0.03, h }, accent: { l: 0.83, c: 0.14, h: a }, field: { l: 0.83, c: 0.14, h: a } })
+      },
+      {
+        id: "white-ink",
+        name: "White, coloured ink",
+        surface: "white",
+        tags: ["plain", "civic", "retail", "health", "tool", "news", "product", "finance"],
+        say: "Pure white paper. All type is one strong hue instead of black, so even the small print has colour.",
+        make: (h, a) => ({ ground: { l: 1, c: 0, h }, surface: { l: 0.965, c: 0.014, h }, ink: { l: 0.36, c: 0.15, h }, accent: { l: 0.5, c: 0.2, h }, field: { l: 0.88, c: 0.09, h: a } })
+      },
+      {
+        id: "mid",
+        name: "Middle tone",
+        surface: "mid",
+        tags: ["craft", "home", "food", "fashion", "culture", "warm", "publishing"],
+        say: "The lightness nobody uses: dense like coloured card stock. Black and white both work on it.",
+        make: (h, a) => ({ ground: { l: 0.77 + 0.07 * sun(h), c: 0.115, h }, surface: { l: 0.85 + 0.06 * sun(h), c: 0.08, h }, ink: ink(h, 0.2, 0.04), accent: { l: 0.36, c: 0.13, h: a }, field: { l: 0.36, c: 0.13, h: a } })
+      },
+      {
+        id: "two-ground",
+        name: "Two grounds",
+        surface: "split",
+        tags: ["bold", "product", "retail", "property", "trade", "education"],
+        say: "Two colours of equal weight share the screen; the seam between them is the composition.",
+        make: (h, a) => ({ ground: { l: 0.95, c: 0.03, h }, surface: { l: 0.99, c: 8e-3, h }, ink: ink(h, 0.22, 0.06), accent: { l: 0.45, c: 0.16, h: a }, field: { l: 0.45, c: 0.16, h: a } })
+      },
+      {
+        id: "grey-card",
+        name: "Grey card",
+        surface: "grey",
+        tags: ["engineering", "science", "data", "tool", "portfolio", "fashion", "industrial"],
+        modes: ["operate", "experience"],
+        say: "True neutral at the photographer\u2019s mid-light. The objects bring all the colour.",
+        make: (h, a) => ({ ground: { l: 0.885, c: 0, h }, surface: { l: 0.95, c: 0, h }, ink: { l: 0.18, c: 0, h }, accent: { l: 0.52, c: 0.2, h: a }, field: { l: 0.18, c: 0, h } })
+      },
+      {
+        id: "pale",
+        name: "Pale tint",
+        surface: "tint",
+        tags: ["health", "home", "kids", "education", "community", "finance", "tool"],
+        say: "Enough chroma that you would name the colour; a tint that needs squinting is the cream reflex in disguise.",
+        make: (h, a) => ({ ground: { l: 0.945, c: 0.042, h }, surface: { l: 0.99, c: 0.01, h }, ink: ink(h, 0.25, 0.07), accent: { l: 0.5, c: 0.17, h: a }, field: { l: 0.86, c: 0.09, h } })
+      },
+      {
+        id: "black-stage",
+        name: "Black stage",
+        surface: "black",
+        tags: ["film", "music", "game", "photo", "event", "hardware"],
+        say: "Actual black, because pictures or light sit on it. Text stays small and out of the way.",
+        make: (h, a) => ({ ground: { l: 0, c: 0, h }, surface: { l: 0.22, c: 0.012, h }, ink: { l: 0.96, c: 5e-3, h }, accent: { l: 0.96, c: 5e-3, h }, field: { l: 0.6, c: 0.19, h: a } })
+      },
+      {
+        id: "console",
+        name: "Working console",
+        surface: "dark",
+        tags: ["data", "tool", "night", "finance", "engineering", "code"],
+        modes: ["operate"],
+        say: "Mid-dark surfaces that step up in lightness; colour is spent on state and nothing else.",
+        make: (h, a) => ({ ground: { l: 0.27, c: 0.022, h }, surface: { l: 0.325, c: 0.026, h }, ink: { l: 0.95, c: 0.012, h }, accent: { l: 0.82, c: 0.12, h: a }, field: { l: 0.39, c: 0.032, h } })
+      },
+      {
+        id: "daylight",
+        name: "Daylight desk",
+        surface: "white",
+        tags: ["data", "tool", "finance", "health", "logistics", "plain"],
+        modes: ["operate", "read"],
+        say: "Neutral, bright, undecorated; built for hours of use in a lit room.",
+        make: (h, a) => ({ ground: { l: 0.972, c: sun(h) > 0.1 ? 0 : 4e-3, h }, surface: { l: 1, c: 0, h }, ink: { l: 0.24, c: 0.02, h }, accent: { l: 0.48, c: 0.15, h: a }, field: { l: 0.93, c: 0.05 + 0.09 * sun(h), h } })
+      }
+    ];
+    isCream = (c) => c && c.l > 0.9 && c.c >= 6e-3 && c.c < 0.05 && c.h > 50 && c.h < 112;
+    isClay = (c) => c && c.c > 0.07 && c.h >= 25 && c.h <= 65 && c.l > 0.4 && c.l < 0.78;
+    isAiViolet = (c) => c && c.c > 0.09 && c.h >= 268 && c.h <= 318;
+    unmud = (c) => c.l > 0.28 && c.l < 0.62 && c.c > 0.05 && c.h > 52 && c.h < 128 ? { ...c, h: c.h < 88 ? 30 : 148 } : c;
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/houses.mjs
+import { existsSync, readFileSync } from "node:fs";
+function spring(k, z, n = 22) {
+  const w = Math.sqrt(k), end = (z < 1 ? 5.4 / z : 7.2) / w, wd = Math.sqrt(Math.max(0, 1 - z * z));
+  const at3 = (s) => {
+    const t2 = w * s;
+    return z < 1 ? 1 - Math.exp(-z * t2) * (Math.cos(wd * t2) + z / wd * Math.sin(wd * t2)) : 1 - Math.exp(-t2) * (1 + t2);
+  };
+  const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at3(end * i / n).toFixed(3));
+  return { curve: `linear(${pts.join(", ")})`, ms: Math.round(end * 1e3 / 10) * 10 };
+}
+function houseIn(text2) {
+  for (const h of [...HOUSES].sort((a, b) => (a.id === "apple") - (b.id === "apple"))) {
+    if (PLAIN[h.id]?.test(text2)) return h.id;
+    if (new RegExp(`\\b(?:${h.aka})(?:['\u2019]s)?[ -](?:inspired|style|styled|like|theme|themed|look|feel|design|aesthetic)\\b|\\b(?:like|inspired by|in the (?:style|manner|look) of|(?:look|feel|theme|style)s? (?:of|like|from))\\s+(?:the\\s+)?(?:${h.aka})\\b(?!\\s+(?:orchard|pie|juice|tree|farm|cider))`, "i").test(text2)) return h.id;
+  }
+  return null;
+}
+function house(id) {
+  const q = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q));
+  if (hit) return hit;
+  for (const p of [String(id), `.antislop/houses/${q}.json`]) if (/\.json$/.test(p) && existsSync(p)) return JSON.parse(readFileSync(p, "utf8"));
+  throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(", ")}. For any other company, read its site: antislop adopt https://\u2026 --save ${q.replace(/\W+/g, "-") || "name"}`);
+}
+function recolour(h, hue) {
+  const turn = (t2) => {
+    const out = { ...t2 }, swap = (k, to = hue) => {
+      const c = lch(t2[k]);
+      out[k] = hex({ ...c, h: to });
+    };
+    swap("accent");
+    const fix = (a, b, min) => {
+      const c = lch(out[a]);
+      if (contrast(out[a], out[b]) < min) {
+        const s = solve(c, out[b], min) ?? solve(c, out[b], min, c.l > 0.5 ? 1 : -1);
+        if (s) out[a] = hex(s);
+      }
+    };
+    if (h.tintable) for (const k of ["surface", "line", "field", "field-ink", "accent-ink", ...lch(t2.ground).l < 0.5 ? ["ground", "ink", "muted"] : []]) {
+      const c = lch(t2[k]);
+      if (c.c > 4e-3) swap(k);
+    }
+    else if (lch(t2.field).c > 0.02) {
+      swap("field");
+      swap("field-ink");
+    }
+    const light = lch(t2.ground).l < 0.5;
+    if (contrast(out["accent-ink"], out.accent) < 4.6) out["accent-ink"] = contrast("#ffffff", out.accent) >= 4.6 ? "#ffffff" : light ? "#0b0b0c" : out["accent-ink"];
+    fix("accent", "accent-ink", 4.6);
+    fix("field-ink", "field", 4.6);
+    return out;
+  };
+  return { ...h, light: turn(h.light), ...h.dark && { dark: turn(h.dark) } };
+}
+function asDirection(h) {
+  const c = lch(h.light.accent), css = [...new Set([h.display.css, h.body.css].filter(Boolean))];
+  return {
+    voice: { id: `house-${h.id}`, class: "house", says: h.says.replace(/\.$/, ""), display: h.display.family, body: h.body.family, loose: [], set: h.set, css: css.length ? `https://fonts.googleapis.com/css2?${css.join("&")}&display=swap` : "", face: { display: h.display, body: h.body, set: h.set } },
+    ground: { id: `house-${h.id}`, name: h.name, says: h.known || "", surface: "house", hue: Math.round(c.h), hueName: hueName(c.h), accentHue: Math.round(c.h), tokens: h.light, dark: h.dark, pairs: pairsOf(h.light), moved: [] },
+    motion: { id: `house-${h.id}`, says: h.moves || "", ...h.motion },
+    shape: h.shape,
+    text: h.text
+  };
+}
+var T, F, APPLE, HOUSES, PLAIN, PAIRS, pairsOf, houseText;
+var init_houses = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/houses.mjs"() {
+    init_color();
+    T = (ground, surface, ink2, muted, line, accent, accentInk, field, fieldInk) => ({ ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk });
+    F = (family2, fallback, css) => ({ family: family2, fallback, css });
+    APPLE = F("-apple-system", 'BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif');
+    HOUSES = [
+      {
+        id: "apple",
+        name: "Apple, the website",
+        aka: "apple(?:\\.com)?",
+        modes: ["persuade", "experience"],
+        says: "One object, very large, on nothing. Few words, plain claims, numbers with footnotes.",
+        light: T("#ffffff", "#f5f5f7", "#1d1d1f", "#6b6b70", "#d2d2d7", "#0071e3", "#ffffff", "#000000", "#f5f5f7"),
+        dark: T("#000000", "#1d1d1f", "#f5f5f7", "#a1a1a6", "#424245", "#2997ff", "#000000", "#2c2c2e", "#f5f5f7"),
+        display: APPLE,
+        body: APPLE,
+        set: { weight: 600, tracking: "-0.015em", leading: 1.05 },
+        text: ["0.875rem", "1.0625rem", "clamp(1.3rem, 1.6vw, 1.75rem)", "clamp(2rem, 3.6vw, 3.5rem)", "clamp(2.75rem, 6.4vw, 6rem)"],
+        shape: { id: "capsule and plate", r1: "980px", r2: "28px", border: "0", base: 4 },
+        motion: { press: 100, small: 240, panel: 320, out: "cubic-bezier(0, 0, 0.5, 1)", move: "cubic-bezier(0.4, 0, 0.6, 1)", spring: [260, 1] },
+        colours: [["#0071e3", "#2997ff"], ["#ff383c", "#ff4245"], ["#ff8d28", "#ff9230"], ["#34c759", "#30d158"]],
+        colourUse: "The product brings the colour. Each finish or model may own one screen, edge to edge.",
+        known: "Size. Silence around the object. A sentence of four words, then a paragraph that proves it.",
+        lazy: "Pale grey bands, a centred giant headline over a grey subtitle, a blue pill beside a text link, gradient text, a grid of rounded tiles. It has the packaging and nothing in the box.",
+        better: ["Give one object the whole screen and let scrolling turn it, open it or change its light. Use the `stage` part. If there is no object worth that, choose another house.", "One claim per screen, and the figure that proves it, with its footnote.", "Vary the screens: full bleed, then a close crop, then a quiet table. Apple repeats a mood; copies repeat a template."],
+        moves: "Scroll drives the object and nothing else. Text is simply there. Controls answer in a quarter of a second with no bounce.",
+        never: "The logo, the product names, SF Pro as a web font (the licence does not allow it; the system stack shows it on Apple devices), SF Symbols on the web, or apple.com\u2019s own pictures.",
+        ours: "muted is a shade darker than theirs so it clears 4.5:1 on the grey",
+        from: ["measured at apple.com/iphone, December 2026"]
+      },
+      {
+        id: "ios",
+        name: "iOS",
+        aka: "ios|iphone app|ipad app|ipados|liquid glass|swiftui",
+        modes: ["operate", "read"],
+        says: "The content is the screen; controls float over it and get out of the way.",
+        light: T("#f2f2f7", "#ffffff", "#000000", "#68686c", "#d1d1d6", "#1e6ef4", "#ffffff", "#e5e5ea", "#000000"),
+        dark: T("#000000", "#1c1c1e", "#ffffff", "#aeaeb2", "#3a3a3c", "#5cb8ff", "#000000", "#2c2c2e", "#ffffff"),
+        display: APPLE,
+        body: APPLE,
+        set: { weight: 700, tracking: "0.01em", leading: 1.2 },
+        text: ["0.8125rem", "1.0625rem", "1.25rem", "1.75rem", "2.125rem"],
+        shape: { id: "capsule and grouped list", r1: "999px", r2: "24px", border: "0", base: 4 },
+        motion: { press: 100, small: 200, panel: 350, out: "cubic-bezier(0.32, 0.72, 0, 1)", move: "cubic-bezier(0.32, 0.72, 0, 1)", spring: [220, 0.86] },
+        colours: [["#0088ff", "#0091ff"], ["#34c759", "#30d158"], ["#ff8d28", "#ff9230"], ["#ff383c", "#ff4245"]],
+        colourUse: "System colours, one kind each (a calendar, a list, a transit line), beside the tint that means \u201Ctap\u201D.",
+        known: "A large title that shrinks into the bar. Grouped rows. A sheet that follows the finger. The tab bar floating over what scrolls beneath.",
+        lazy: "A two-colour gradient card on top, three coloured stat tiles, glass on everything, a row of icons in tinted squares, and a drawn phone around it.",
+        better: ["Rows, not cards. A row says one thing, opens one thing, and can be swiped or held.", "Glass only on the layer that floats: tab bar, toolbar, one or two controls over content. Never on rows, never on glass.", "Read `references/apple.md` before writing Swift. On the web, get the behaviour right (sheet, large title, safe areas, 16px fields) and skip the drawn status bar."],
+        moves: "Springs that can be caught mid-way. A sheet leaves the way it came. Pushing goes sideways, asking comes from below. Bounce only when a finger threw it.",
+        never: "SF Symbols or Apple\u2019s icons outside Apple platforms, a fake status bar, the Apple logo.",
+        ours: "the 24px plate and the motion numbers: Apple publishes behaviour here and not values. Blue is the increased-contrast blue, because white on the standard one (0, 136, 255) is only 3.5:1",
+        from: ["developer.apple.com/design/human-interface-guidelines/color, read December 2026"]
+      },
+      {
+        id: "macos",
+        name: "macOS",
+        aka: "mac ?os|mac app|mac desktop|mac(?=\\W+(?:style|like|theme|look|design))",
+        modes: ["operate", "read"],
+        says: "Dense, quiet and fast. Everything is also in a menu and on a key.",
+        light: T("#ffffff", "#f2f2f7", "#1d1d1f", "#68686c", "#d8d8dc", "#1e6ef4", "#ffffff", "#e5e5ea", "#000000"),
+        dark: T("#1e1e20", "#2a2a2d", "#f5f5f7", "#aeaeb2", "#444448", "#5cb8ff", "#000000", "#3a3a3c", "#ffffff"),
+        display: APPLE,
+        body: APPLE,
+        set: { weight: 700, tracking: "0", leading: 1.2 },
+        text: ["0.75rem", "0.875rem", "1.0625rem", "1.375rem", "1.625rem"],
+        shape: { id: "small control, concentric plate", r1: "8px", r2: "14px", border: "0", base: 3 },
+        motion: { press: 60, small: 120, panel: 220, out: "cubic-bezier(0.25, 0.8, 0.3, 1)", move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [420, 1] },
+        colours: [["#0088ff", "#0091ff"], ["#34c759", "#30d158"], ["#ff8d28", "#ff9230"], ["#ff383c", "#ff4245"]],
+        colourUse: "Tags, calendars and folders carry colour. The window stays neutral.",
+        known: "Sidebar, list, detail. Selection that is a full row of colour. A toolbar of few things. Panels that open where they are used.",
+        lazy: "A window with three coloured dots drawn around a web page, blur behind everything, a Dock.",
+        better: ["Three panes that people can resize, with selection that survives going away and coming back.", "Arrow keys, type to select, Command K, and a context menu on everything that has actions. Use `command-palette` and `menu`.", "13 to 14px text, 28 to 32px rows. Density is the point; do not space it out like a landing page."],
+        moves: "Almost none. Panels appear, selection is instant, only a window or sheet travels.",
+        never: "Fake window buttons, the Apple logo, macOS icons.",
+        ours: "window greys, corners and motion numbers; text is 14px where the system uses 13pt, because the web is read further away",
+        from: ["developer.apple.com/design/human-interface-guidelines/color, read December 2026"]
+      },
+      {
+        id: "google",
+        name: "Google, Material 3 Expressive",
+        aka: "google|material(?: design| ?3| ?you)|android app|android",
+        modes: ["operate", "persuade", "read"],
+        tintable: true,
+        says: "Friendly and plain. Colour comes from the content, shapes carry the mood, motion has weight.",
+        light: T("#ffffff", "#f3f5fa", "#191c1d", "#444748", "#c4c6d0", "#0b57d0", "#ffffff", "#d3e3fd", "#0842a0"),
+        dark: T("#111318", "#1e1f25", "#e2e2e9", "#c4c6d0", "#44474f", "#adc6ff", "#102f60", "#2b4678", "#d8e2ff"),
+        display: F("Google Sans Flex", "Roboto, sans-serif", "family=Google+Sans+Flex:wght@400..800"),
+        body: F("Google Sans Flex", "Roboto, sans-serif", "family=Google+Sans+Flex:wght@400..800"),
+        set: { weight: 500, tracking: "-0.01em", leading: 1.1 },
+        text: ["0.875rem", "1rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.5rem)", "clamp(2.5rem, 5.6vw, 4.75rem)"],
+        shape: { id: "full button, 28px plate", r1: "999px", r2: "28px", border: "0", base: 4 },
+        motion: { press: 100, small: 150, panel: 300, out: "cubic-bezier(0.05, 0.7, 0.1, 1)", move: "cubic-bezier(0.2, 0, 0, 1)", spring: [700, 0.9] },
+        colours: [["#4285f4", "#8ab4f8"], ["#ea4335", "#f28b82"], ["#fbbc04", "#fdd663"], ["#34a853", "#81c995"]],
+        colourUse: "Large flat shapes in full colour, one per subject. Never four dots in a row.",
+        known: "A filled button that is fully round. Large soft plates. One big figure or shape. Tonal colour: container, and ink made from the same hue.",
+        lazy: "The baseline purple nobody changed, four coloured dots, a round plus button floating over everything, a shadow on every card.",
+        better: ["Take the seed hue from the subject (`--pin hue=\u2026`) and let every surface follow it. Material without its own colour is an unfinished Material.", "Let shape answer: a button\u2019s corners tighten as it is pressed, a selected item changes shape as well as colour. Then most tick marks can go.", "Tone separates layers. A shadow only on what really floats."],
+        moves: "Springs. Position and shape move on a spring of stiffness 700, damping 0.9, a small overshoot; colour and opacity never overshoot (damping 1). Lists answer the neighbour too.",
+        never: "The Google logo, the four-colour G or product icons, \u201CGoogle\u201D in your name.",
+        ours: "the marketing display size",
+        from: ["@material/web 2.5.0 (Apache-2.0)", "@material/material-color-utilities 0.4.0", "measured at store.google.com and about.google, December 2026"]
+      },
+      {
+        id: "microsoft",
+        name: "Microsoft, Fluent 2",
+        aka: "microsoft|fluent(?: ui| design| ?2)|windows (?:11|app)",
+        modes: ["operate", "persuade", "read"],
+        says: "Calm office daylight. Made to be looked at for eight hours.",
+        light: T("#ffffff", "#f5f5f5", "#242424", "#616161", "#e0e0e0", "#0f6cbd", "#ffffff", "#ebf3fc", "#115ea3"),
+        dark: T("#1f1f1f", "#292929", "#ffffff", "#adadad", "#525252", "#62abf5", "#082338", "#082338", "#62abf5"),
+        display: F("Segoe UI Variable Display", '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif'),
+        body: F("Segoe UI Variable Text", '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif'),
+        set: { weight: 600, tracking: "-0.02em", leading: 1.16 },
+        text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 2.4vw, 2.5rem)", "clamp(2.25rem, 4.4vw, 3.875rem)"],
+        shape: { id: "small control, 8px plate", r1: "4px", r2: "8px", border: "1px", base: 4 },
+        motion: { press: 100, small: 150, panel: 250, out: "cubic-bezier(0, 0, 0, 1)", move: "cubic-bezier(0.33, 0, 0.67, 1)", spring: [500, 1] },
+        colours: [["#0f6cbd", "#62abf5"], ["#c239b3", "#da7ed0"], ["#eaa300", "#f2c661"], ["#038387", "#4cb4b7"], ["#ca5010", "#df8e64"]],
+        colourUse: "One colour per app, person or project, always with its name.",
+        known: "A thin border and a two-part shadow. Dense commands in one bar. Blue on what you can act on, and nowhere else.",
+        lazy: "A blue header bar, frosted panels on frosted panels, a grid of app tiles.",
+        better: ["One command bar per task, most used first; the rest under one menu with its keys shown.", "Neutral layers do the grouping: page, then panel. Blue stays for the next step and for selection.", "Say what changed and who changed it. Office work is other people\u2019s work."],
+        moves: "Fast start, long soft landing. Things arrive from the direction of what called them. 100 to 250ms.",
+        never: "The four-square logo, Office icons, Segoe as a web font (it is licensed with Windows; the stack shows it there).",
+        ours: "dark puts the page below the panels",
+        from: ["@fluentui/tokens 1.0.0-alpha.25 (MIT)", "measured at microsoft.com, December 2026"]
+      },
+      {
+        id: "ibm",
+        name: "IBM, Carbon",
+        aka: "ibm|carbon(?: design| ui)",
+        modes: ["operate", "persuade", "read"],
+        says: "An engineer\u2019s drawing. Square, exact, large light type on a strict grid.",
+        light: T("#ffffff", "#f4f4f4", "#161616", "#525252", "#e0e0e0", "#0f62fe", "#ffffff", "#d0e2ff", "#001d6c"),
+        dark: T("#161616", "#262626", "#f4f4f4", "#c6c6c6", "#393939", "#78a9ff", "#161616", "#001d6c", "#d0e2ff"),
+        display: F("IBM Plex Sans", '"Helvetica Neue", Arial, sans-serif', "family=IBM+Plex+Sans:wght@300..700"),
+        body: F("IBM Plex Sans", '"Helvetica Neue", Arial, sans-serif', "family=IBM+Plex+Sans:wght@300..700"),
+        set: { weight: 300, tracking: "0", leading: 1.17 },
+        text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 3vw, 2.625rem)", "clamp(2.625rem, 5.4vw, 4.75rem)"],
+        shape: { id: "square", r1: "0px", r2: "0px", border: "0", base: 4 },
+        motion: { press: 70, small: 110, panel: 240, out: "cubic-bezier(0, 0, 0.38, 0.9)", move: "cubic-bezier(0.2, 0, 0.38, 0.9)", spring: [900, 1] },
+        colours: [["#6929c4", "#8a3ffc"], ["#1192e8", "#33b1ff"], ["#005d5d", "#007d79"], ["#9f1853", "#ff7eb6"], ["#fa4d56", "#fa4d56"]],
+        colourUse: "Series colours for data, used in this order.",
+        known: "Light weight at large size. Square corners everywhere. Buttons with the label at the left and room at the right. Everything on a 16-column grid.",
+        lazy: "Mono labels over every heading, a blue button on grey, hairlines round every box.",
+        better: ["Set one very large light headline on the grid and hang everything else from its left edge.", "Data is the picture. A real chart with named series at its line ends does more than any illustration.", "Two motions: productive (short, nearly straight) for work, expressive for the one moment that matters."],
+        moves: "Productive: 70 to 110ms, precise. Expressive, once: 400ms on cubic-bezier(0.4, 0.14, 0.3, 1). Nothing springs.",
+        never: "The eight-bar logo, the rebus, IBM product names.",
+        ours: "nothing; every value is theirs",
+        from: ["@carbon/themes 11.88.0, @carbon/type 11.73.0, @carbon/motion 11.59.0 (Apache-2.0)"]
+      },
+      {
+        id: "github",
+        name: "GitHub, Primer",
+        aka: "github|primer(?: design| css)",
+        modes: ["operate", "read"],
+        says: "A workbench for text. Everything has an address, a state and an author.",
+        light: T("#ffffff", "#f6f8fa", "#1f2328", "#59636e", "#d1d9e0", "#0969da", "#ffffff", "#ddf4ff", "#0550ae"),
+        dark: T("#0d1117", "#151b23", "#f0f6fc", "#9198a1", "#3d444d", "#4493f8", "#0d1117", "#121d2f", "#9ecbff"),
+        display: F("Mona Sans", '-apple-system, "Segoe UI", "Noto Sans", sans-serif', "family=Mona+Sans:wdth,wght@75..125,400..800"),
+        body: F("Mona Sans", '-apple-system, "Segoe UI", "Noto Sans", sans-serif', "family=Mona+Sans:wdth,wght@75..125,400..800"),
+        set: { weight: 600, tracking: "-0.01em", leading: 1.25 },
+        text: ["0.75rem", "0.875rem", "1rem", "1.25rem", "2rem"],
+        shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
+        motion: { press: 50, small: 100, panel: 200, out: "cubic-bezier(0.3, 0.8, 0.6, 1)", move: "cubic-bezier(0.6, 0, 0.2, 1)", spring: [700, 1] },
+        colours: [["#0969da", "#4493f8"], ["#30a147", "#30a147"], ["#eb670f", "#eb670f"], ["#ce2c85", "#ce2c85"], ["#894ceb", "#894ceb"]],
+        colourUse: "Labels and chart series. The page itself stays neutral.",
+        known: "Lists of links with quiet facts under them. State shown by a word and a colour. Green for the one thing that changes the world.",
+        lazy: "A dark page with a glowing globe, a grid of green squares, everything in mono.",
+        better: ["Every row answers: what, state, who, when. Then stop.", "Everything has a URL, including the filter and the comment.", "Colour is state. If nothing changed state, the screen is black, white and one blue."],
+        moves: "Barely any: 100ms for colour, 200ms for a menu. People are typing.",
+        never: "The Octocat or the mark, GitHub\u2019s name for your product.",
+        ours: "field ink",
+        from: ["@primer/primitives 11.10.1 (MIT)"]
+      },
+      {
+        id: "atlassian",
+        name: "Atlassian",
+        aka: "atlassian|jira|confluence|trello",
+        modes: ["operate", "read"],
+        says: "Work laid out where a team can see it. Practical, a little cheerful.",
+        light: T("#ffffff", "#f8f8f8", "#292a2e", "#505258", "#dddee1", "#1868db", "#ffffff", "#e9f2fe", "#1558bc"),
+        dark: T("#1f1f21", "#242528", "#cecfd2", "#a9abaf", "#37383c", "#669df1", "#1f1f21", "#1c2b42", "#8fb8f6"),
+        display: F("Atlassian Sans", 'ui-sans-serif, -apple-system, "Segoe UI", Ubuntu, sans-serif'),
+        body: F("Atlassian Sans", 'ui-sans-serif, -apple-system, "Segoe UI", Ubuntu, sans-serif'),
+        set: { weight: 650, tracking: "-0.005em", leading: 1.14 },
+        text: ["0.75rem", "0.875rem", "1.25rem", "1.75rem", "2rem"],
+        shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
+        motion: { press: 50, small: 150, panel: 250, out: "cubic-bezier(0.4, 1, 0.6, 1)", move: "cubic-bezier(0.4, 0, 0, 1)", spring: [300, 0.77] },
+        colours: [["#357de8", "#4688ec"], ["#82b536", "#94c748"], ["#bf63f3", "#c97cf4"], ["#f68909", "#fca700"], ["#42b2d7", "#42b2d7"]],
+        colourUse: "A colour per project or team, as a cover or a tag.",
+        known: "Boards and issues. Dragging that feels physical. A person\u2019s face on every piece of work.",
+        lazy: "Three columns of white cards with coloured tags and stacked avatars, and nothing overdue.",
+        better: ["Show what is stuck, and for how long, before what is moving.", "Dragging is the main verb: lift, make room, drop, and a keyboard way to do the same. Use `reorder-list`.", "Write the empty column. It is where the next person starts."],
+        moves: "A lifted card has weight; neighbours step aside on a spring. Everything else is 150ms.",
+        never: "The logos, product names, Atlassian Sans as a web font.",
+        ours: "line is their translucent border, flattened",
+        from: ["@atlaskit/tokens 20.17.0 (Apache-2.0)"]
+      },
+      {
+        id: "adobe",
+        name: "Adobe, Spectrum 2",
+        aka: "adobe|spectrum(?: ?2| design)",
+        modes: ["operate", "persuade", "experience"],
+        says: "A studio with the lights right. The interface goes grey so the work can have colour.",
+        light: T("#ffffff", "#f3f3f3", "#292929", "#505050", "#dadada", "#3b63fb", "#ffffff", "#e9e9e9", "#131313"),
+        dark: T("#111111", "#222222", "#dbdbdb", "#afafaf", "#393939", "#5681ff", "#111111", "#2c2c2c", "#f2f2f2"),
+        display: F("Source Sans 3", '"Adobe Clean", "Segoe UI", sans-serif', "family=Source+Sans+3:wght@400..900"),
+        body: F("Source Sans 3", '"Adobe Clean", "Segoe UI", sans-serif', "family=Source+Sans+3:wght@400..900"),
+        set: { weight: 800, tracking: "-0.015em", leading: 1.08 },
+        text: ["0.8125rem", "0.9375rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.75rem)", "clamp(2.75rem, 6vw, 5.5rem)"],
+        shape: { id: "capsule control, 16px plate", r1: "999px", r2: "16px", border: "0", base: 4 },
+        motion: { press: 130, small: 160, panel: 250, out: "cubic-bezier(0, 0, 0.4, 1)", move: "cubic-bezier(0.45, 0, 0.4, 1)", spring: [450, 1] },
+        colours: [["#3b63fb", "#5681ff"], ["#d92361", "#ff3377"], ["#fc7d00", "#fc7d00"], ["#079355", "#068850"], ["#b539c8", "#d549eb"]],
+        colourUse: "The work brings the colour. These mark kinds of file, comment or layer.",
+        known: "Heavy headlines, neutral greys, tools at the edges and the work in the middle.",
+        lazy: "A rainbow gradient because it is \u201Ccreative\u201D.",
+        better: ["The person\u2019s work, or a real piece of work, is the only colour on the screen.", "Tools appear beside what they change and keep their last setting.", "Always show before and after. Use `compare-wipe`."],
+        moves: "130ms for a control, 250ms for a panel, both on an even ease. The work itself changes live under the hand.",
+        never: "The logo, product icons, Adobe Clean (Source Sans is Adobe\u2019s open face and stands in for it).",
+        ours: "Source Sans 3 in place of Adobe Clean",
+        from: ["@adobe/spectrum-tokens 15.9.1 (Apache-2.0)", "@spectrum-css/tokens 16.0.2"]
+      }
+    ];
+    PLAIN = { ios: /\b(?:ios|iphone|ipad) (?:app|screen)\b|\bswiftui\b|\bliquid glass\b/i, macos: /\bmac(?:os)? app\b/i, google: /\bmaterial (?:design|3|you)\b|\bandroid app\b/i, microsoft: /\bfluent (?:ui|design|2)\b|\bwindows 11 app\b/i, ibm: /\bcarbon design\b/i, github: /\bprimer (?:css|design)\b/i };
+    PAIRS = [["ink", "ground", 7], ["ink", "surface", 7], ["muted", "ground", 4.5], ["muted", "surface", 4.5], ["accent-ink", "accent", 4.5], ["accent", "ground", 3], ["accent", "surface", 3], ["field-ink", "field", 4.5]];
+    pairsOf = (t2) => Object.fromEntries(PAIRS.map(([a, b]) => [`${a}/${b}`, +contrast(t2[a], t2[b]).toFixed(2)]));
+    houseText = (h) => [`${h.name}`, `  ${h.says}`, "", `  known for   ${h.known}`, `  lazy copy   ${h.lazy}`, ...(h.better || []).map((b, i) => `  ${i ? "           " : "do instead "} ${b}`), `  motion      ${h.moves}`, `  type        ${h.display.family}, weight ${h.set.weight}; corners ${h.shape.r1} and ${h.shape.r2}`, `  colour      light ${h.light.ground} ${h.light.surface} ${h.light.ink} ${h.light.accent}${h.dark ? `; dark ${h.dark.ground} ${h.dark.surface} ${h.dark.ink} ${h.dark.accent}` : ""}`, `  never take  ${h.never}`, `  kit\u2019s own   ${h.ours}`, `  from        ${(h.from || []).join("; ")}`].join("\n");
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/stranger.mjs
+function says(text2, fact) {
+  const have = new Set(figures(text2)), need = figures(fact);
+  if (need.some((n) => !have.has(n))) return false;
+  const body = wordsOf(text2).map(stem), want = wordsOf(fact).map(stem);
+  if (!want.length) return need.length > 0;
+  const hit = want.filter((w) => body.some((b) => b.startsWith(w) || w.startsWith(b))).length;
+  return hit / want.length >= (need.length ? 0.4 : 0.6);
+}
+function firstRead(m) {
+  const joined = [];
+  for (const t2 of [...m.texts].sort((a, b) => a.y - b.y || a.x - b.x)) {
+    const u = joined.findLast((k) => k.size === t2.size && k.weight === t2.weight && t2.size >= 24 && Math.abs(k.x - t2.x) < 6 && t2.y - k.last > t2.size * 0.6 && t2.y - k.last < t2.size * 1.5);
+    if (u) {
+      u.t = `${u.t} ${t2.t}`;
+      u.h += t2.h;
+      u.last = t2.y;
+    } else joined.push({ ...t2, last: t2.y });
+  }
+  const seen = /* @__PURE__ */ new Set(), list = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
+  return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
+}
+function stranger(desk, phone, plain) {
+  const d = firstRead(desk), p = firstRead(phone), out = { desktop: { loud: d.loud, acts: d.acts }, phone: { loud: p.loud, acts: p.acts } };
+  if (!plain) return out;
+  const later = (m, fact) => {
+    const hit = m.texts.filter((t2) => t2.y >= m.H).sort((a, b) => a.y - b.y).find((t2) => says(t2.t, fact));
+    if (hit) return `${(hit.y / m.H).toFixed(1).replace(".0", "")} screens down`;
+    return says(m.texts.map((t2) => t2.t).join(" "), fact) ? "in pieces further down" : "nowhere on the page";
+  };
+  out.facts = factsIn(plain).map((fact) => ({ fact, desktop: says(d.all, fact) ? "yes" : later(desk, fact), phone: says(p.all, fact) ? "yes" : later(phone, fact) }));
+  return out;
+}
+function strangerText(s) {
+  const view = (name, v) => `  ${name}: ${v.loud.map((x) => `${x.size} \u201C${x.t.length > 90 ? `${x.t.slice(0, 88)}\u2026` : x.t}\u201D`).join("  >  ") || "no text at all"}${v.acts.length ? `
+  ${" ".repeat(name.length)}  to press: ${v.acts.map((a) => `\u201C${a}\u201D`).join(", ")}` : ""}`;
+  const miss = s.facts?.filter((f3) => f3.desktop !== "yes" || f3.phone !== "yes") || [];
+  return `A stranger\u2019s first screen, loudest first. Read only this: what is it, for whom, what do I do?
+${view("desktop", s.desktop)}
+${view("phone", s.phone)}${s.facts ? miss.length ? `
+  From your plain version, not on the first screen:
+${miss.map((f3) => `    - ${f3.fact}: ${f3.desktop === "yes" ? "on desktop yes" : `desktop, ${f3.desktop}`}; ${f3.phone === "yes" ? "on phone yes" : `phone, ${f3.phone}`}`).join("\n")}` : `
+  All ${s.facts.length} lines of your plain version are on the first screen, on both.` : ""}`;
+}
+var STOP, fold, NUM, figures, wordsOf, stem, factsIn, clean;
+var init_stranger = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/stranger.mjs"() {
+    STOP = new Set("about after also and any are but can does for from get has have her him his how into its just more most much need not off one only our out over she some than that the their them then there they this those too use very was way were what when where which who will with would you your".split(" "));
+    fold = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'");
+    NUM = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", twenty: "20", thirty: "30" };
+    figures = (s) => (fold(s).replace(/(\d)[,\u00a0\u202f ](?=\d{2,3}\b)/g, "$1").match(/\d+(?:[.:]\d+)?/g) || []).concat((fold(s).match(/[a-z]+/g) || []).map((w) => NUM[w]).filter(Boolean));
+    wordsOf = (s) => [...new Set((fold(s).match(/[\p{L}]{3,}/gu) || []).filter((w) => !STOP.has(w) && !NUM[w]))];
+    stem = (w) => w.length > 5 ? w.slice(0, Math.max(4, w.length - 3)) : w.replace(/s$/, "");
+    factsIn = (plain) => plain.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|#+)\s*/, "").trim()).filter((l) => l && figures(l).length + wordsOf(l).length);
+    clean = (t2) => t2.replace(/\s+/g, " ").trim();
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/rules.mjs
+var R, RULES, RULE, FAMILY;
+var init_rules = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/rules.mjs"() {
+    R = (id, family2, weight, by, layer, tell, why, fix, earned, from) => ({ id, family: family2, weight, by, layer, tell, why, fix, earned, from });
+    RULES = [
+      // ---- first wave: surface
+      R("ai-gradient", "default", 3, "both", "surface", "A gradient running through indigo, violet or purple", "The best known signature of generated UI, inherited from Tailwind\u2019s demo colour.", "One flat colour with a reason. If the brand is about light or spectrum, use its real hues on one surface.", "the brand already owns violet, or the gradient encodes a value", ["design-anti-slop", "no-slop-design", "hallmark"]),
+      R("stock-swatch", "default", 2, "both", "surface", "A framework\u2019s demo palette used as the brand (indigo-500, violet-600, shadcn\u2019s untouched primary)", "It is a placeholder that shipped.", "Mix the colour for this project and put it in a token.", "the project\u2019s own design system already uses it", ["no-slop-design", "hallmark"]),
+      R("gradient-text", "default", 2, "both", "surface", "Text filled with a gradient", "Emphasis with no meaning, and it hurts reading.", "Solid ink. Get emphasis from size, weight or position.", "a brand wordmark that is drawn this way", ["design-anti-slop", "impeccable", "hallmark"]),
+      R("glow-orb", "default", 2, "both", "surface", "Blurred colour blobs or a soft coloured glow behind content", "Filler for a composition with nothing in it.", "Remove it. If the screen now looks empty, the missing thing is content.", "the subject is light or atmosphere and the form is specific to it", ["design-anti-slop", "no-slop-design", "hallmark"]),
+      R("glow-shadow", "default", 2, "both", "surface", "Coloured zero-offset glow around boxes or buttons", "Nothing in the scene emits light.", "Lightness steps for elevation; a shadow with offset if it really floats.", "an actual lit thing: a recording lamp, a device LED", ["impeccable", "hallmark"]),
+      R("glass-card", "default", 1, "both", "surface", "Translucent blurred panels as ordinary cards", "Transparency with nothing behind it worth seeing.", "Opaque surface.", "a bar or sheet floating over content the reader still needs", ["design-anti-slop", "no-slop-design", "no-slop-ui"]),
+      R("side-stripe", "default", 2, "both", "surface", "A coloured bar down one side of a card or callout", "Reached for whenever a box should feel important.", "Say why it matters in the first words; use a full tint or an icon with a label.", "a real quotation mark-up or a calendar event colour key", ["no-slop-design", "impeccable", "hallmark"]),
+      R("uniform-radius", "default", 1, "render", "surface", "The same large radius on nearly every box", "Radius stops carrying information.", "Decide by role: control, plate, sheet. An inner corner is the outer one minus the padding.", "a declared one-radius system", ["design-anti-slop", "no-slop-design", "anthropic"]),
+      R("neon-on-black", "default", 2, "render", "surface", "Near-black page with one acid or neon accent", "The \u201Cdeveloper tool\u201D costume, whatever is being sold.", "A dark you can name, or a light page. Pick from where and when people use it.", "used at night, or pictures and light are the content", ["anthropic", "no-slop-design", "hallmark"]),
+      // ---- first wave: type
+      R("reflex-face", "default", 2, "both", "type", "Inter, Roboto, Poppins, Montserrat, a system stack or similar as the display face", "It says no one chose the type.", "Choose by how the page should speak. `direct` deals 36 voices.", "product UI where the platform face is right, or the brand uses it", ["no-slop-design", "hallmark", "design-anti-slop"]),
+      // ---- first wave: structure
+      R("card-trio", "default", 3, "both", "structure", "Three equal cards, each an icon over a short title over a line of text", "The most repeated layout on the generated web. It lets a page avoid saying which thing matters.", "Show the strongest one properly, with the product or a picture. Set the others as a sentence or a list.", "three true peers, each with its own evidence", ["design-anti-slop", "no-slop-design", "hallmark", "impeccable"]),
+      R("icon-tile", "default", 2, "both", "structure", "An icon in a tinted rounded square above a heading", "Decoration standing where evidence should be.", "Drop it, or put a small icon in line with the text it helps find.", "app launchers and real pictogram systems", ["no-slop-design", "hallmark"]),
+      R("nested-cards", "default", 2, "render", "structure", "Cards inside cards", "Layout by boxing instead of by spacing.", "One level of containment. Separate inside it with space, then alignment, then a line.", null, ["no-slop-design", "impeccable", "hallmark", "no-slop-ui"]),
+      R("kpi-row", "default", 2, "render", "structure", "A row of equal metric cards opening a dashboard", "Four fit in a row; that is usually the only reason there are four.", "Lead with the number that changes a decision, with its limit or comparison. Demote the rest.", "the numbers are read together for one decision", ["design-anti-slop", "no-slop-ui", "no-slop-design"]),
+      R("hero-pill", "default", 2, "both", "structure", "A small pill or badge above the headline", "Fake news. It delays the claim.", "Delete it, or link one real announcement from the nav.", "one announcement that goes somewhere", ["no-slop-design", "hallmark"]),
+      R("centred-stack", "default", 1, "render", "structure", "Centred headline, centred line, two centred buttons", "The universal skeleton.", "Compose the first screen: see the 18 compositions.", "a single short statement with something real directly under it", ["design-anti-slop", "no-slop-design", "hallmark"]),
+      R("two-cta", "default", 1, "both", "copy", "A stock pair of actions (Get started, Learn more, Book a demo)", "Neither says what happens next.", "One action named by its result: \u201CBook Thursday 9:00\u201D, \u201CUpload the letter\u201D.", "the product really has two routes", ["hallmark", "no-slop-design", "anthropic"]),
+      R("fake-chrome", "default", 2, "both", "structure", "A hand-drawn browser or terminal window with traffic lights", "A frame that proves nothing.", "A real capture, or the interface with no frame.", null, ["hallmark"]),
+      R("logo-strip", "default", 1, "both", "structure", "\u201CTrusted by\u201D over a row of logos", "Usually invented, and skipped when real.", "One named customer and what they use it for, or nothing.", "real customers who agreed", ["design-anti-slop", "hallmark", "no-slop-design"]),
+      // ---- first wave: copy
+      R("hype-copy", "default", 2, "both", "copy", "Seamless, effortless, unlock, supercharge, elevate, next-generation", "Each word stands where a fact should be.", "Replace the word with the fact it covers: setup steps, minutes, the failure case.", "the word is literal in the trade (a climbing harness, a seamless knit)", ["taste-skill", "hallmark", "no-slop-design", "design-anti-slop"]),
+      R("proof-figure", "default", 2, "both", "copy", "Round, unsourced proof: 10,000+ teams, 99.9%, 3x faster, 4.9 stars", "Readers assume it is made up, and in generated pages it is.", "Only figures you were given, with a unit and a source. Otherwise cut.", "supplied and sourced", ["design-anti-slop", "taste-skill", "hallmark"]),
+      R("stock-cast", "default", 2, "both", "copy", "Sarah Chen, Jane Doe, Acme, Northwind and friends", "The default cast. A quote from one of them is a fabricated testimonial.", "Real names or no names. In sample data use names from the place.", "clearly labelled sample data", ["taste-skill", "hallmark", "design-anti-slop"]),
+      R("emoji-icon", "default", 2, "both", "surface", "Emoji used as icons or bullets", "Changes on every system, cannot be styled, gets read aloud.", "One drawn icon set, or words.", "user content and chat", ["no-slop-design", "hallmark", "impeccable"]),
+      R("ai-sparkle", "default", 2, "both", "surface", "A sparkle to mean \u201CAI\u201D", "It names nothing the feature does.", "Name the result: \u201CDraft reply\u201D.", null, ["no-slop-design"]),
+      // ---- first wave: motion
+      R("reveal-everything", "default", 2, "both", "motion", "Every section fades up on scroll", "Holds content back from people who scroll, and says nothing.", "One authored entrance at most. Then move only what the visitor touches.", null, ["emil", "anthropic", "no-slop-design", "impeccable"]),
+      R("hover-lift", "default", 1, "static", "motion", "Cards that lift or grow on hover", "Promises a click that often is not there.", "Change one thing (ink, underline, ground) and only on things that act.", "a grid where each card is a link", ["emil", "hallmark", "no-slop-ui"]),
+      R("transition-all", "default", 1, "both", "motion", "`transition: all`", "Animates things nobody meant to animate, including layout.", "Name the properties.", null, ["emil", "hallmark", "no-slop-design"]),
+      R("ambient-loop", "default", 1, "static", "motion", "Endless marquee, pulse or float", "It pulls the eye for as long as the page is open, and moving words are hard to read or hit.", "Hold still. Loop only while something is really in progress.", "live progress or recording", ["emil", "hallmark", "no-slop-design"]),
+      R("grid-backdrop", "default", 1, "both", "surface", "A faint grid or dot pattern behind the hero", "Graph paper with nothing plotted on it.", "Remove it, or plot something.", "maps, plans, drawing tools", ["AntiSlopUI"]),
+      R("pill-nav", "default", 1, "render", "structure", "A floating rounded bar for navigation, often frosted", "It covers the page to save nothing, and it is on every template.", "A plain bar in the page, or none. Fix it to the top only if people need it halfway down.", "an app where the bar holds tools in constant use", ["AntiSlopUI"]),
+      R("zigzag", "default", 1, "render", "structure", "Picture left, text right, then the reverse, down the page", "A rhythm that treats every point as equal.", "Give the strongest point the most room, and join or cut the others.", "steps that really take turns", ["ux-skill", "AntiSlopUI"]),
+      R("stock-pricing", "default", 1, "render", "structure", "Three price columns with the middle one lit and marked \u201CMost popular\u201D", "It answers what the template asks, and seldom what the buyer asks.", "Ask one question that decides the price, or show one table people can read across.", "three plans that really exist, compared on what differs", ["AntiSlopUI", "unslop-anything", "ux-skill"]),
+      R("count-up", "default", 1, "static", "motion", "Figures that count up from zero", "It delays the fact to perform it.", "Print the figure. Animate only a figure that changes because of the reader.", null, ["unslop-anything", "unslop-ui"]),
+      R("stand-in-picture", "default", 2, "both", "surface", "Placeholder picture services left in the page (picsum, pravatar, dicebear, placehold.co)", "A random picture is a claim about nothing.", "A real picture, or a marked space that says what to shoot.", null, ["unslop-anything", "ux-skill", "unslop"]),
+      // ---- second wave: the costume
+      R("cream-serif-clay", "costume", 3, "both", "surface", "Cream paper, a high-contrast serif and a terracotta accent", "What a model makes when told not to look like AI. It is now as recognisable as the purple.", "Keep at most one of the three. Change the accent first, then the paper.", "the brief names this look, or the subject is made of paper or clay", ["anthropic", "hallmark", "no-slop-design"]),
+      R("cream-paper", "costume", 1, "render", "surface", "An off-white, faintly yellow page", "A tint too weak to name is a hedge.", "Real white, or enough chroma that you would name the colour.", "printed matter", ["anthropic", "hallmark", "taste-skill"]),
+      R("worn-face", "costume", 2, "both", "type", "Space Grotesk, Instrument Serif, Fraunces, Geist, Playfair and the rest of the \u201CI tried\u201D tier", "The first answer to \u201Cavoid Inter\u201D, so everyone gave it.", "A face from the class the idea needs; judge it on your real headline.", "the brand already uses it", ["no-slop-design", "hallmark"]),
+      R("eyebrow", "costume", 2, "both", "type", "A small label over a heading", "Announces the heading that is about to speak for itself. On every section it is wallpaper.", "Delete it. If a fact is lost, put it in the heading.", "a breadcrumb, a date, a category the reader filters by", ["anthropic", "impeccable", "hallmark", "taste-skill", "no-slop-ui"]),
+      R("tracked-caps", "costume", 1, "both", "type", "Tiny wide-tracked capitals for labels", "Looks designed, reads slowly.", "The body face, one step down, sentence case, no tracking.", "a wordmark, or signage the subject really uses", ["anthropic", "hallmark", "no-slop-design"]),
+      R("mono-costume", "costume", 2, "both", "type", "Monospace labels on things that are not code or figures", "Borrowed engineering.", "The body face. Use tabular figures where digits must line up.", "the content is code, or the whole voice is mono", ["anthropic", "impeccable", "hallmark", "no-slop-design"]),
+      R("accent-word", "costume", 2, "both", "type", "One word of the headline in italics or colour", "A headline that needs one word dressed up has not found its words.", "Set it one way. Use a line break for emphasis.", "the changed word is the live value or control", ["anthropic", "hallmark", "no-slop-design", "taste-skill"]),
+      R("dot-meta", "costume", 1, "both", "copy", "Facts strung on middle dots: A \xB7 B \xB7 C", "Separates without relating.", "A sentence, columns or line breaks.", "one dot in a byline", ["anthropic", "hallmark", "no-slop-ui"]),
+      R("glued-arrow", "costume", 1, "both", "copy", "An arrow typed after link or button text", "Repeated until it means nothing.", "A verb that says where it goes.", "one directional control", ["anthropic", "hallmark", "taste-skill"]),
+      R("false-numbering", "costume", 2, "both", "structure", "01, 02, 03 on things with no order", "Editorial furniture.", "Number only steps that depend on each other.", "a real sequence", ["anthropic", "impeccable", "no-slop-design", "taste-skill"]),
+      R("invented-trivia", "costume", 2, "both", "copy", "Coordinates, \u201CVol. 01\u201D, \u201CEst.\u201D, batch numbers, edition marks", "Detail made up because detail persuades.", "Facts you were given, or none.", "supplied by the client", ["taste-skill", "no-slop-design", "hallmark"]),
+      R("two-beat-heading", "costume", 1, "both", "copy", "Clipped pairs: \u201CFewer tabs. More work.\u201D", "The house cadence of generated copy.", "One whole sentence with a subject.", "one, used once", ["taste-skill", "hallmark", "no-slop-design"]),
+      R("contrast-frame", "costume", 1, "both", "copy", "\u201CNot a X. A Y.\u201D, \u201CX, not Y\u201D, \u201Cwithout the Z\u201D", "Argues with someone who is not in the room.", "State the positive half and stop.", "a real rival practice, named", ["taste-skill", "hallmark", "no-slop-design"]),
+      R("virtue-copy", "costume", 1, "both", "copy", "Honest, quiet, calm, thoughtful, considered, crafted", "The modest replacement for hype. Still an adjective where a fact goes.", "Give the evidence and let the reader pick the adjective.", "a customer said it", ["taste-skill"]),
+      R("footer-signoff", "costume", 1, "both", "copy", "\u201CMade with care in \u2026\u201D", "A closing line for a page that already closed.", "End on the last useful thing.", "where it is made is the product", ["taste-skill"]),
+      R("paper-grain", "costume", 2, "both", "surface", "Noise, grain or paper texture over the page", "Fakes a material.", "A real photograph of the material, or a flat surface.", "printed or analogue subject", ["no-slop-design", "impeccable", "design-anti-slop"]),
+      R("ruled-ledger", "costume", 2, "render", "structure", "Hairlines over every row and section, facts as label and value", "The \u201Chonest spec sheet\u201D used as a layout for everything.", "Space first. Rules only inside a table that people scan.", "a datasheet, timetable or price list", ["anthropic", "no-slop-design", "hallmark"]),
+      R("kit-brutalism", "costume", 2, "both", "surface", "Thick black borders and hard offset shadows", "A personality from a kit.", "If the subject is loud, let scale and colour be loud.", "the brief names it, or a counter-culture subject with a point of view", ["impeccable", "no-slop-design", "hallmark"]),
+      R("status-dot", "costume", 1, "both", "surface", "A small coloured dot before a label", "Pretends something is live.", "Remove it, or connect it to a real state and name the state.", "a real status", ["hallmark", "no-slop-design", "no-slop-ui"]),
+      // ---- floor
+      R("low-contrast", "floor", 0, "render", "access", "Text under WCAG AA against what is behind it", "Some people cannot read it.", "Solve the pair with `contrast`; do not nudge by eye.", null, ["all ten"]),
+      R("sideways-scroll", "floor", 0, "render", "access", "The page scrolls sideways", "Broken on phones.", "Find the wide element; use minmax(0, 1fr) and let long words wrap.", null, ["hallmark", "impeccable", "ui-ux-pro-max"]),
+      R("text-on-edge", "floor", 0, "render", "access", "Running text touching the edge of the window", "A lost margin, usually one section missing its wrapper.", "Give every section the same side padding; only pictures and one big word may bleed.", null, ["this kit"]),
+      R("script-crash", "floor", 0, "render", "access", "A script on the page throws while it loads", "Whatever it was meant to draw is missing, and a missing thing raises no other alarm.", "Read the error and fix it before judging anything else on the page.", null, ["this kit"]),
+      R("hidden-at-rest", "floor", 0, "render", "access", "Content invisible until a script runs", "A failed script ships a blank page.", "Visible by default; animate from visible.", null, ["hallmark", "no-slop-design", "impeccable"]),
+      R("focus-removed", "floor", 0, "both", "access", "Nothing visible changes when a control takes keyboard focus", "Keyboard users lose their position.", "A `:focus-visible` ring at 3:1, instant.", null, ["no-slop-design", "hallmark", "ui-ux-pro-max"]),
+      R("no-reduced-motion", "floor", 0, "both", "motion", "Movement with no reduced-motion path", "Makes some people ill.", "Under `prefers-reduced-motion`, keep fades and drop travel.", null, ["emil", "hallmark", "no-slop-design", "impeccable"]),
+      R("layout-animation", "floor", 0, "static", "motion", "Animating width, height, top, left, margin or padding", "Runs layout on every frame.", "Transform and opacity. A measured height on an accordion is the exception; allow it with a reason.", "accordion height", ["emil", "hallmark", "no-slop-design"]),
+      R("zoom-locked", "floor", 0, "static", "access", "Pinch zoom disabled", "Low-vision users need it.", "Remove user-scalable=no and maximum-scale.", null, ["no-slop-design", "ui-ux-pro-max"]),
+      R("unlabelled-field", "floor", 0, "both", "access", "An input with no label (a placeholder is not one)", "The question vanishes when you answer it.", "A visible label above the field.", null, ["ui-ux-pro-max", "no-slop-ui", "no-slop-design"]),
+      R("unnamed-button", "floor", 0, "render", "access", "An icon button or link with no accessible name", "Read aloud as \u201Cbutton\u201D.", "aria-label with the action.", null, ["no-slop-design", "ui-ux-pro-max"]),
+      R("fake-control", "floor", 0, "static", "access", "A div or span with a click handler", "No keyboard, no role.", "Use a button or a link.", null, ["ui-ux-pro-max", "impeccable"]),
+      R("missing-alt", "floor", 0, "static", "access", "An image without an alt attribute", "Announced as a file name.", 'Describe it, or alt="" if it is decoration.', null, ["ui-ux-pro-max"]),
+      R("page-basics", "floor", 0, "static", "access", "No lang, title or viewport", "Breaks screen readers, tabs and phones.", "Add all three.", null, ["hallmark"]),
+      R("residue", "floor", 0, "both", "copy", "Residue on the page: lorem ipsum, [Your name], {{token}}, raw markdown, undefined, NaN, PENDING_REVIEW", "Proof that nobody read it.", "Write it or cut it. Turn machine values into words, and decide what an empty value says.", null, ["taste-skill", "no-slop-design"]),
+      R("tiny-text", "floor", 0, "render", "access", "Working text under 11px", "Unreadable for many.", "12px is the least for a label, 16px for reading.", null, ["hallmark", "no-slop-design", "ui-ux-pro-max"]),
+      R("small-target", "floor", 0, "render", "access", "A control under 24 by 24px on a phone", "Fails WCAG 2.2 and most thumbs.", "Pad it to 44px; 24px is the legal minimum.", null, ["ui-ux-pro-max", "no-slop-design"]),
+      // ---- SwiftUI source
+      R("swift-gradient-hero", "default", 3, "swift", "apple", "A card or header filled with a gradient between two hues", "Drawn when there was no content to put first.", "Put the real object there, or a plain Section.", "the gradient is data: sky, heat, depth", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-stat-trio", "default", 3, "swift", "apple", "Three equal stat boxes in a row", "Ranks nothing and leads nowhere.", "LabeledContent rows, or one figure that leads to an action.", "three measures people compare every day", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-emoji", "default", 2, "swift", "apple", "Emoji standing in for icons or decoration", "VoiceOver reads each one aloud, and they ignore tint and weight.", "A symbol in a Label, or nothing.", "reactions and the person\u2019s own words", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-tinted-tile", "default", 2, "swift", "apple", "A symbol on a pale square of its own colour", "The icon tile, gone native.", "The bare symbol with the tint.", "a settings list with solid tiles, or a selected state", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-painted-button", "default", 3, "swift", "apple", "A button painted by hand: full width, padding, colour, corner", "Loses pressed, disabled, tint and Increase Contrast.", ".buttonStyle(.borderedProminent).controlSize(.large).", "one brand ButtonStyle that handles isPressed and isEnabled", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-no-app", "default", 2, "swift", "apple", "A large title typed into a scroll view, with no navigation around it", "No collapsing title, no toolbar, nowhere to go.", "NavigationStack with .navigationTitle.", "onboarding, a game, a camera, or a title set by the parent", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-grey-rows", "default", 2, "swift", "apple", "Rows in their own grey rounded boxes", "A list without separators, swipes or selection.", "List with .insetGrouped.", "chat bubbles or code blocks", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-shadow", "default", 1, "swift", "apple", "Shadows on ordinary content", "iOS separates with ground and space.", "Delete it.", "something that floats or is being dragged", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-greeting", "default", 1, "swift", "apple", "A greeting over the content", "Takes the best place on the screen to say nothing.", "Open on the thing they came to do.", "it carries information", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-kerned-label", "costume", 3, "swift", "apple", "Spaced-out small labels over values", "The eyebrow, gone native.", "A Section header, or nothing.", "a wordmark or one instrument legend", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-forced-dark", "costume", 2, "swift", "apple", "The whole app forced dark", "Overrides the person\u2019s own setting to buy mood.", "Semantic colours in both schemes.", "photo, video or night use", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-giant-numeral", "costume", 2, "swift", "apple", "One huge rounded numeral", "Suits any subject, so it says nothing.", ".largeTitle with .monospacedDigit().", "read at arm\u2019s length: a timer, a running pace", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-lit-line", "costume", 2, "swift", "apple", "A line or marker glowing in its own colour", "Nothing in it gives light.", "Contrast.", "it depicts light", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-middots", "costume", 1, "swift", "apple", "Facts strung together with dots, again and again", "A list pretending to be a sentence.", "A second line, or LabeledContent.", "one short line of facts", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-glass-content", "default", 2, "swift", "apple", "Glass on rows or cards", "Glass is for controls that float over content.", "Plain rows; leave glass to bars and sheets.", "controls over photographs or video", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+      R("swift-unnamed-button", "floor", 0, "swift", "apple", "An icon button with no name", "VoiceOver says \u201Cbutton\u201D and nothing else.", 'Button("Add", systemImage: "plus") with .labelStyle(.iconOnly), or an accessibilityLabel.', null, ["apple-hig-skills", "SwiftUI-Agent-Skill"]),
+      R("swift-tap-gesture", "default", 1, "swift", "apple", "onTapGesture used as a button", "VoiceOver, Switch Control and keyboards cannot tell it can be pressed.", "Button, or .accessibilityAddTraits(.isButton).", "a second gesture beside a real button", ["eminence", "ada-swiftui-design", "swiftui-design-skill"])
+    ];
+    RULE = Object.fromEntries(RULES.map((r) => [r.id, r]));
+    FAMILY = {
+      default: "generated default",
+      costume: "anti-slop costume",
+      floor: "floor"
+    };
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/copy.mjs
+function proseFindings(text2) {
+  const out = [];
+  const scale = Math.max(1, text2.split(/\s+/).length / 1500);
+  const add = (id, hits, min = 1) => {
+    if (hits.length >= (id === "residue" ? 1 : min * scale)) out.push({ id, count: hits.length, sample: [...new Set(hits)].slice(0, 4).join(" | ") });
+  };
+  add("hype-copy", all2(HYPE, text2));
+  add("proof-figure", all2(PROOF, text2));
+  add("stock-cast", all2(CAST2, text2));
+  add("residue", all2(RESIDUE, text2));
+  add("invented-trivia", all2(TRIVIA, text2));
+  add("virtue-copy", all2(VIRTUE, text2), 2);
+  add("contrast-frame", all2(CONTRAST, text2), 2);
+  const s = SIGNOFF.exec(text2);
+  if (s) out.push({ id: "footer-signoff", count: 1, sample: s[0].trim() });
+  return out;
+}
+var HYPE, PROOF, CAST2, RESIDUE, TRIVIA, VIRTUE, SIGNOFF, CONTRAST, CTA, EMOJI, all2, isStockCta, hasGluedArrow, dotChain, isFalseNumber, isTwoBeat, leadsWithEmoji, onlyEmoji, hasSparkle;
+var init_copy = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/copy.mjs"() {
+    HYPE = /\b(seamless(?:ly)?|effortless(?:ly)?|supercharg\w+|turbocharg\w+|unleash\w*|game[- ]chang\w+|next[- ]generation|next[- ]level|revolutioni[sz]\w+|world[- ]class|best[- ]in[- ]class|industry[- ]leading|state[- ]of[- ]the[- ]art|future[- ]proof|blazing(?:ly)?[- ]fast|lightning[- ]fast|unlock (?:the|your|new|insights|growth|potential)|elevate your|empower(?:s|ing)? (?:your|teams?|people|businesses|you)|harness the|transform (?:the way|your|how)|take your [\w ]{2,30} to the next level|all[- ]in[- ]one (?:platform|solution|workspace)|in today['’]s (?:fast[- ]paced|digital)|say goodbye to|built for the modern|reimagined?|powered by ai)\b/gi;
+    PROOF = /(?:\b(?:trusted|loved|used) by (?:over |more than )?[\d,.]+\s?[km]?\+?)|\b\d[\d,.]*\s?[km]?\+\s+(?:happy |active )?(?:teams|users|customers|companies|developers|businesses|creators|members|meetings|downloads)\b|\b99\.9+\s?%|\b\d+(?:\.\d)?x (?:faster|more|better|productiv\w+)\b|\b4\.[789](?:\s?\/\s?5|\s?(?:stars?|★)|\s+(?:average )?rating)/gi;
+    CAST2 = /\b(jane doe|john doe|sarah chen|sarah johnson|sarah j\.|marcus (?:chen|johnson|rivera|webb)|alex (?:rivera|chen|morgan)|priya (?:sharma|patel|nair|raman|shah)|emily (?:chen|rodriguez)|david kim|michael chen|amara okafor|daniel okafor|elena (?:rodriguez|vasquez))\b|\b(acme(?: (?:inc|corp|co))?|globex|initech|northwind|hooli|contoso|umbrella corp|brightloop|halcyon)\b/gi;
+    RESIDUE = /lorem ipsum dolor|\[(?:your|company|insert|name|placeholder|todo)[^\]]{0,40}\]|\{\{\s*[\w.]+\s*\}\}|(?:^|\s)\*\*[^*\n]{2,60}\*\*(?=\s|$)|\bTODO:|i hope this helps|as an ai language model/gi;
+    TRIVIA = /\b(?:vol(?:ume)?\.?\s?0?\d{1,2}\b(?!\s?(?:ml|l)\b)|est(?:\.|d\.?|ablished)\s(?:in\s)?(?:1[89]|20)\d\d|batch (?:no\.?|#|n[°º])\s?\d+|edition (?:no\.?|n[°º]|0\d))|\bn[°º]\s?0\d\b|\d{1,2}(?:\.\d+)?°\s?(?:\d{1,2}['′]\s?)?[NS]\b[\s,·]+\d{1,3}(?:\.\d+)?°/gi;
+    VIRTUE = /\b(honest(?:ly)?|quietly|thoughtful(?:ly)?|considered|intentional(?:ly)?|genuinely|lovingly|with (?:care|intention|love)|obsessively|calm(?:er)?)\b/gi;
+    SIGNOFF = /\b(?:made|built|crafted|designed|coded|brewed) (?:with (?:care|love|♥|❤️?|coffee|\w+ )|by hand )\s?.{0,24}\b(?:in|by)\b/i;
+    CONTRAST = /\bnot (?:just |only )?an? [\w ]{2,24}[.,;:—–-]+\s?(?:it['’]s |but )?an? [\w ]{2,24}|\bit['’]s not (?:just )?[\w ]{2,30}[,;.—–-]+\s?it['’]s\b|\b(?:without|minus) the (?:hassle|noise|clutter|fluff|friction|guesswork|busywork|chaos|headache|bloat|drama|jargon)\b|\bno (?:\w+ ){1,3}(?:, |\. )no (?:\w+ ?){1,3}(?:, |\. )(?:just|no)\b/gi;
+    CTA = /^(get started(?: (?:for )?free|today|now)?|start (?:for )?free(?: trial)?|learn more|book a demo|request a demo|see how it works|try (?:it )?(?:for )?free|sign up(?: free)?|watch (?:the )?demo|explore(?: more)?|discover more|join (?:the )?waitlist)[\s→›>↗]*$/i;
+    EMOJI = /[\u{1F300}-\u{1FAFF}\u{2728}\u{26A1}\u{2B50}\u{2705}\u{274C}\u{1F680}]/u;
+    all2 = (re2, s) => [...s.matchAll(re2)].map((m) => m[0].trim());
+    isStockCta = (s) => CTA.test(s.trim());
+    hasGluedArrow = (s) => /\S\s?[→➔➜↗›»]\s*$/.test(s.trim());
+    dotChain = (s) => (s.match(/\s[·•]\s/g) || []).length >= 2 && s.length < 160;
+    isFalseNumber = (s) => /^(?:0\d|no\.? ?0?\d|step 0?\d)[.\s/—–-]*$/i.test(s.trim());
+    isTwoBeat = (s) => /^[A-Z][^.!?]{2,34}[.!]\s+[A-Z][^.!?]{2,34}[.!]$/.test(s.trim());
+    leadsWithEmoji = (s) => {
+      const t2 = s.trim();
+      return EMOJI.test([...t2].slice(0, 2).join(""));
+    };
+    onlyEmoji = (s) => {
+      const t2 = s.trim();
+      return t2.length > 0 && t2.length <= 4 && EMOJI.test(t2);
+    };
+    hasSparkle = (s) => /\u2728/.test(s);
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/swift.mjs
+function close(s, i) {
+  const o = s[i], c = { "(": ")", "{": "}", "[": "]" }[o];
+  let n = 0;
+  for (let k = i; k < s.length; k++) {
+    if (s[k] === o) n++;
+    else if (s[k] === c && !--n) return k;
+  }
+  return s.length - 1;
+}
+function chain(s, i) {
+  let k = i;
+  while (/[\w.]/.test(s[k] || "")) k++;
+  for (; ; ) {
+    const m = /^\s*(?=[({])/.exec(s.slice(k, k + 400));
+    if (m) {
+      k = close(s, k + m[0].length) + 1;
+      continue;
+    }
+    const t2 = /^\s*(?:\.\w+|\w+:(?=\s*\{))/.exec(s.slice(k, k + 400));
+    if (t2) {
+      k += t2[0].length;
+      continue;
+    }
+    return s.slice(i, k);
+  }
+}
+function lintSwift(src, hit) {
+  const bare = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[^:"])\/\/[^\n]*/g, (m, a) => a + blank(m.slice(a.length)));
+  const code = bare.replace(/#Preview[^{]*\{/g, (m) => m), s = code.replace(/"(?:\\.|[^"\\\n])*"/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`);
+  if (!/import SwiftUI|:\s*(?:some )?View\b/.test(s)) return;
+  const previews = [];
+  each2(s, /#Preview[^{]*\{|PreviewProvider\s*\{/g, (m, i) => previews.push([i, close(s, i + m[0].length - 1)]));
+  const live = (i) => !previews.some(([a, b]) => i > a && i < b);
+  const line = (i) => src.slice(src.lastIndexOf("\n", i) + 1, src.indexOf("\n", i) < 0 ? void 0 : src.indexOf("\n", i)).trim();
+  const on = (id, re2, ok2 = () => true) => each2(s, re2, (m, i) => {
+    if (live(i) && ok2(m, i)) hit(id, i, line(i));
+  });
+  on("swift-gradient-hero", /Gradient\([^)\]]*?colors:\s*\[\s*(?:Color)?\.(?!black|white|clear)(\w+)[^,\]]*,\s*(?:Color)?\.(?!black|white|clear|\1\b)\w+/g);
+  each2(s, /\bHStack\b[^{\n]*\{/g, (m, i) => {
+    const a = i + m[0].length - 1, kids = [...s.slice(a + 1, close(s, a)).matchAll(/^\s*([A-Za-z]\w+)\(/gm)].map((k) => k[1]);
+    if (live(i) && kids.length >= 3 && kids.some((k, n) => k === kids[n + 1] && k === kids[n + 2] && !/^(?:Text|Spacer|Image|Label|Button|Divider|Circle|Rectangle|Capsule|Color|Link|Toggle|withAnimation|print|if|for|switch)$/.test(k))) hit("swift-stat-trio", i, `${kids[0]} three times in a row`);
+  });
+  each2(code, /"[^"\n]*[\u{1F300}-\u{1FAFF}\u2B50\u2728][^"\n]*"/gu, (m, i) => {
+    if (live(i)) hit("swift-emoji", i, m[0]);
+  });
+  on("swift-tinted-tile", /\.background\((?:\w+\.)*\w+\.opacity\(0?\.(?:0[89]|1\d?|2\d?)\)(?:,\s*in:|\)\s*\.(?:cornerRadius|clipShape))/g);
+  each2(s, /\bButton\b\s*[({]/g, (m, i) => {
+    const c = chain(s, i), label = c.replace(/^Button\s*\([^)]*\)\s*\{[^{}]*\}\s*(?=label:)/, "");
+    if (live(i) && /\.frame\(maxWidth:\s*\.infinity/.test(label) && /\.background\([^\n]*(?:in:|\)\s*\.(?:cornerRadius|clipShape)\()/.test(label) && !/\.buttonStyle\(\s*(?!\.plain)/.test(c)) hit("swift-painted-button", i, line(i));
+  });
+  if (/\bScrollView\b/.test(s) && !/navigationTitle|\.toolbar\b|navigationBarTitle/.test(s)) on("swift-no-app", /\.font\(\.largeTitle/g);
+  on("swift-grey-rows", /\.background\(Color\(\.(?:systemGray[56]|secondarySystemBackground)\)\)\s*\.(?:cornerRadius|clipShape)/g);
+  {
+    const n = [];
+    on("swift-shadow", /\.shadow\(/g, (m, i) => (n.push(i), n.length === 2));
+  }
+  each2(code, /"(?:Good (?:morning|afternoon|evening)\b|Welcome back\b)[^"\n]*"/g, (m, i) => {
+    if (live(i)) hit("swift-greeting", i, m[0]);
+  });
+  on("swift-kerned-label", /\.(?:kerning|tracking)\(\s*(?:0?\.[6-9]|[1-9])/g);
+  on("swift-forced-dark", /\.preferredColorScheme\(\s*\.dark\s*\)/g);
+  on("swift-giant-numeral", /\.system\(\s*size:\s*(?:4[89]|[5-9]\d|1\d\d)[^)]*design:\s*\.rounded/g);
+  on("swift-lit-line", /\.shadow\(\s*color:\s*(?!\.?(?:Color\.)?(?:black|white|gray|primary|clear))[^\n]*?radius:\s*\d+\s*\)/g);
+  {
+    const all3 = [...code.matchAll(/"[^"\n]*\S · \S[^\n]*"/g)].filter((m) => live(m.index));
+    if (all3.length >= 3) hit("swift-middots", all3[0].index, `${all3[0][0]}, and ${all3.length - 1} more`);
+  }
+  each2(s, /\b(?:List|ForEach|LazyVStack|LazyVGrid|LazyHStack)\b[^{\n]*\{/g, (m, i) => {
+    const a = i + m[0].length - 1, body = s.slice(a, close(s, a)), g = body.indexOf(".glassEffect(");
+    if (g >= 0 && live(i)) hit("swift-glass-content", a + g, line(a + g));
+  });
+  each2(s, /\bButton\b\s*[({]/g, (m, i) => {
+    const c = chain(s, i), rest = bare.slice(i, i + c.length);
+    if (!live(i) || !/\bImage\(\s*systemName:/.test(c) || /\bText\(|\bLabel\(|accessibilityLabel|accessibilityHidden|\bButton\(\s*(?:"|LocalizedStringKey|String|\w+(?:\.\w+)*\s*,)/.test(c)) return;
+    if (/\b(?!Image|Button|Circle|Rectangle|RoundedRectangle|Capsule|ZStack|HStack|VStack|Group|Color|Spacer|Task|Font|Animation|UIImpactFeedbackGenerator|Edge|EdgeInsets)[A-Z]\w+\(/.test(c.replace(/^Button\s*\([^)]*\)|^Button\s*\{[^{}]*\}/, ""))) return;
+    hit("swift-unnamed-button", i, (/systemName:\s*("[^"]*"|\w+)/.exec(rest) || [])[1]);
+  });
+  on("swift-tap-gesture", /\.onTapGesture\s*(?:\(\s*\)\s*)?\{/g, (m, i) => {
+    const near2 = s.slice(i, Math.min(s.length, close(s, i + m[0].length - 1) + 500));
+    return !/^\s*\{?[^{}]*(?:resignFirstResponder|[fF]ocus\w*\s*=\s*(?:nil|false))/.test(s.slice(i + m[0].length)) && !/accessibility(?:AddTraits|Action|Hidden|Element)/.test(near2) && !/accessibility(?:AddTraits|Action|Hidden)/.test(s.slice(Math.max(0, i - 400), i));
+  });
+}
+var blank, each2;
+var init_swift = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/swift.mjs"() {
+    blank = (s) => s.replace(/[^\n]/g, " ");
+    each2 = (s, re2, fn) => {
+      for (const m of s.matchAll(re2)) fn(m, m.index);
+    };
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/lint.mjs
+function split(src, name) {
+  if (/\.(css|scss|less)$/i.test(name)) return { css: src, markup: blank2(src), script: blank2(src) };
+  let css = blank2(src), script = blank2(src), markup = src;
+  const put = (s, i, t2) => s.slice(0, i) + t2 + s.slice(i + t2.length);
+  markup = markup.replace(/<!--[\s\S]*?-->/g, blank2);
+  markup = markup.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, b, c, i) => {
+    css = put(css, i + a.length, b);
+    return blank2(m);
+  });
+  if (/\.[jt]sx$/i.test(name)) {
+    script = markup;
+    markup = markup.replace(/\/\*[\s\S]*?\*\//g, blank2).replace(/^\s*\/\/.*$/gm, blank2);
+  } else {
+    markup = markup.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, b, c, i) => {
+      script = put(script, i + a.length, b);
+      return a + blank2(b) + c;
+    });
+    if (/\.astro$/i.test(name)) markup = markup.replace(/^---[\s\S]*?\n---/, blank2);
+  }
+  for (const m of markup.matchAll(/\sstyle\s*=\s*"([^"]*)"/gi)) css = put(css, m.index, `x{${m[1]}}`.padEnd(m[0].length).slice(0, m[0].length));
+  return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank2), markup, script };
+}
+function tags(markup) {
+  const out = [], stack2 = [];
+  const re2 = /<(\/?)([A-Za-z][\w.:-]*)((?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^<>"'{}])*?)(\/?)>/g;
+  let m;
+  while (m = re2.exec(markup)) {
+    const [, close2, name, attrs, self2] = m;
+    if (close2) {
+      for (let i = stack2.length - 1; i >= 0; i--) if (stack2[i].name === name) {
+        while (stack2.length > i) {
+          const t3 = stack2.pop();
+          t3.end = m.index;
+        }
+        break;
+      }
+      continue;
+    }
+    const cls = /\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^]*?)\}(?=\s|$))/.exec(attrs);
+    const t2 = { name, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
+    if (t2.parent) t2.parent.kids.push(t2);
+    out.push(t2);
+    if (!self2 && !VOID.has(name.toLowerCase())) stack2.push(t2);
+  }
+  while (stack2.length) stack2.pop().end = markup.length;
+  for (const t2 of out) t2.text = textOf(markup.slice(t2.start, t2.end));
+  return out;
+}
+function cssRules(css) {
+  const out = [], stack2 = [];
+  let buf = 0;
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i];
+    if (c === '"' || c === "'") {
+      const j = css.indexOf(c, i + 1);
+      if (j > 0 && j - i < 5e3) i = j;
+      continue;
+    }
+    if (c === ";") {
+      if (!stack2.length) buf = i + 1;
+      else stack2.at(-1).segStart = i + 1;
+    } else if (c === "{") {
+      const from = stack2.length ? stack2.at(-1).segStart : buf;
+      stack2.push({ sel: css.slice(from, i).trim(), at: from + (css.slice(from, i).length - css.slice(from, i).trimStart().length), open: i + 1, segStart: i + 1, nested: [] });
+    } else if (c === "}") {
+      const r = stack2.pop();
+      if (!r) {
+        buf = i + 1;
+        continue;
+      }
+      let body = css.slice(r.open, i);
+      for (const n of r.nested) body = body.slice(0, n[0] - r.open) + " ".repeat(n[1] - n[0]) + body.slice(n[1] - r.open);
+      out.push({ sel: r.sel, body, at: r.at, open: r.open, ctx: stack2.map((s) => s.sel).join(" ") });
+      if (stack2.length) {
+        stack2.at(-1).nested.push([r.at, i + 1]);
+        stack2.at(-1).segStart = i + 1;
+      } else buf = i + 1;
+    }
+  }
+  return out;
+}
+function lintSource(src, name = "input.html", opts = {}) {
+  const at3 = lineAt(src);
+  const found = /* @__PURE__ */ new Map();
+  const hit = (id, index, sample) => {
+    if (!RULE[id]) throw new Error(`unknown rule ${id}`);
+    const f3 = found.get(id);
+    const s = sample ? String(sample).replace(/\s+/g, " ").trim().slice(0, 90) : void 0;
+    if (f3) {
+      f3.count++;
+      if (s && f3.samples.length < 3 && !f3.samples.includes(s)) f3.samples.push(s);
+    } else found.set(id, { id, line: at3(index), count: 1, samples: s ? [s] : [] });
+  };
+  if (/\.swift$/i.test(name)) {
+    lintSwift(src, hit);
+    return finish([...found.values()], src, at3, opts.config);
+  }
+  const { css, markup, script } = split(src, name);
+  const T2 = tags(markup);
+  const rules = cssRules(css);
+  const vars = {};
+  for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
+  const resolve6 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve6(vars[k] ?? d ?? "", n + 1)) : v || "";
+  const isDoc = /<html\b|<!doctype/i.test(markup);
+  const cls = T2.filter((t2) => t2.cls);
+  for (const r of rules) {
+    const bg = resolve6(decl(r.body, "background(?:-image)?"));
+    if (/gradient\(/i.test(bg)) {
+      const violet2 = colours2(bg).filter(isAiViolet);
+      if (violet2.length && colours2(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
+      if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
+    }
+    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
+    const sh = resolve6(decl(r.body, "box-shadow"));
+    if (sh) {
+      for (const part of sh.split(/,(?![^(]*\))/)) {
+        const px2 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
+        const col = colours2(part)[0];
+        if (px2[0] === 0 && px2[1] === 0 && px2[2] >= 12 && col && col.c > 0.08) hit("glow-shadow", r.at, `${r.sel} ${part}`);
+        if (Math.abs(px2[0]) >= 3 && Math.abs(px2[1]) >= 3 && (px2[2] ?? 0) === 0 && !/inset/.test(part)) hit("kit-brutalism", r.at, `${r.sel} ${part}`);
+      }
+    }
+    const blur = /filter\s*:[^;]*blur\((\d+)px\)/i.exec(r.body);
+    if (blur && +blur[1] >= 40 && !/backdrop-filter/i.test(blur[0])) hit("glow-orb", r.at, r.sel);
+    if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit("glass-card", r.at, r.sel);
+    const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
+    if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
+      const c = colours2(resolve6(side[2]))[0];
+      if (!c || c.c > 0.05) hit("side-stripe", r.at, r.sel);
+    }
+    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve6(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
+    if (/feTurbulence|(?:grain|noise)[\w-]*\.(?:png|svg|webp|jpe?g)/i.test(r.body)) hit("paper-grain", r.at, r.sel);
+    const ff = resolve6(decl(r.body, "font-family") || decl(r.body, "font") || "");
+    if (ff && /^(?:|.*[\s,>])(?:h1|h2)\b|display|headline|hero-title|\.h1\b/i.test(r.sel)) faceCheck(ff, r.at, r.sel);
+    const tr = decl(r.body, "transition(?:-property)?");
+    if (tr && /(?:^|,|\s)all(?:\s|,|$)/.test(tr)) hit("transition-all", r.at, r.sel);
+    if (tr && /(?:^|[\s,])(?:width|height|max-height|top|left|right|bottom|margin[\w-]*|padding[\w-]*)(?=[\s,]|$)/.test(tr)) hit("layout-animation", r.at, `${r.sel} ${tr}`);
+    if (/animation(?:-iteration-count)?\s*:[^;]*\binfinite\b/i.test(r.body) && !/spin|load|progress|skeleton|shimmer|busy|record|typing|caret|cursor|busy|pending/i.test(r.sel + r.body)) hit("ambient-loop", r.at, r.sel);
+    if (/:hover/.test(r.sel) && /card|tile|feature|item|panel/i.test(r.sel) && /translate(?:Y|3d)?\([^)]*-\d|scale\(1\.\d/i.test(r.body)) hit("hover-lift", r.at, r.sel);
+    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ""))) {
+      const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
+      const stem2 = r.sel.split(/:focus/)[0].trim(), root = stem2.split(/\s/)[0];
+      const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && (q.sel.startsWith(stem2) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel) || /:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root));
+      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem2) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
+    }
+    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
+  }
+  for (const m of css.matchAll(STOCK)) hit("stock-swatch", m.index, m[0]);
+  if (/feTurbulence/i.test(markup)) hit("paper-grain", markup.search(/feTurbulence/i), "feTurbulence");
+  function faceCheck(stack2, i, where) {
+    const first = stack2.replace(/^[^"'a-z-]*(?:\d[\w./%]*\s+)*/i, "").split(",")[0].replace(/["']|\s*!important/g, "").trim().toLowerCase().replace(/ variable$/, "");
+    if (REFLEX_FACES.includes(first)) hit("reflex-face", i, `${where}: ${first}`);
+    else if (WORN_FACES.includes(first)) hit("worn-face", i, `${where}: ${first}`);
+  }
+  const headed = rules.some((r) => /(?:^|[\s,])h1\b|display|headline/i.test(r.sel) && /font-family|(?:^|[;\s])font\s*:/i.test(r.body));
+  if (!headed) {
+    const body = rules.find((r) => /(?:^|[\s,])(?:body|html|:root)\b/.test(r.sel) && /font(?:-family)?\s*:/.test(r.body));
+    if (body) faceCheck(resolve6(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
+  }
+  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve6(v), src.indexOf(k), k);
+  for (const m of (script + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
+    const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
+    if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
+  }
+  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve6(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve6(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
+  if (pageBg && isCream(pageBg)) {
+    const clay = colours2(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
+    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve6(decl(r.body, "font-family") || decl(r.body, "font") || "")));
+    if (clay && serif) hit("cream-serif-clay", 0, "cream page, serif headings, clay accent");
+  }
+  for (const t2 of cls) {
+    const c = t2.cls;
+    if (/bg-gradient-|bg-linear-/.test(c) || /\bfrom-/.test(c)) {
+      if (new RegExp(`\\b(?:from|via|to)-(?:${VIOLET_NAMES})-`).test(c)) hit("ai-gradient", t2.at, c);
+      if (/bg-clip-text/.test(c)) hit("gradient-text", t2.at, c);
+    }
+    if (new RegExp(`(?:^|\\s)(?:bg|text|border|ring)-(?:indigo|violet|purple)-(?:[4-7]00)\\b`).test(c)) hit("stock-swatch", t2.at, c);
+    if (/\bblur-(?:2xl|3xl|\[\d{2,}px\])/.test(c) && /\babsolute|fixed\b/.test(c)) hit("glow-orb", t2.at, c);
+    if (/\bbackdrop-blur/.test(c) && /\brounded/.test(c) && !/\b(?:fixed|sticky)\b/.test(c) && !/^(?:nav|header|dialog)$/i.test(t2.name)) hit("glass-card", t2.at, c);
+    if (/\bborder-[lr]-(?:2|4|8)\b/.test(c) && !/blockquote/i.test(t2.name) && /\bborder-(?:[lr]-)?(?!gray|slate|zinc|neutral|stone|border|muted|transparent)[a-z]+-\d00\b|border-(?:primary|accent)/.test(c)) hit("side-stripe", t2.at, c);
+    if (/\btransition-all\b/.test(c)) hit("transition-all", t2.at, c);
+    if (/hover:-translate-y-|hover:scale-1/.test(c) && /\brounded/.test(c) && !/^(?:a|button|Link|Button)$/.test(t2.name)) hit("hover-lift", t2.at, c);
+    if (/\banimate-(?:pulse|bounce|ping)\b/.test(c) && !/skeleton|loading|bg-(?:muted|gray-200|neutral-200)/i.test(c)) hit("ambient-loop", t2.at, c);
+    if (/\b(?:focus:)?outline-none\b/.test(c) && !/focus(?:-visible)?:(?:ring|outline-(?!none)|border|bg|shadow|underline)/.test(c) && /^(?:button|a|input|select|textarea)$/i.test(t2.name)) hit("focus-removed", t2.at, c);
+    if (/shadow-\[\s*-?\d+px_-?\d+px_0/.test(c)) hit("kit-brutalism", t2.at, c);
+    if (/^h1$/i.test(t2.name) && /font-\[?['"]?(?:Inter|Space_Grotesk|Instrument_Serif)/.test(c)) hit(/Inter/.test(c) ? "reflex-face" : "worn-face", t2.at, c);
+  }
+  const isIcon = (t2) => /^(?:svg|i|img)$/i.test(t2.name) || /icon/i.test(t2.name + t2.cls) || t2.text && [...t2.text].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(t2.text);
+  const headed3 = (t2) => t2.kids.find((k) => /^h[3-5]$/i.test(k.name));
+  for (const p of T2) {
+    const cards = p.kids.filter((k) => headed3(k) && k.kids.some((x) => /^p$/i.test(x.name)) && k.text.length < 260 && !/^t[rdh]$/i.test(k.name));
+    if (cards.length === 3 || cards.length === 6) {
+      const iconed = cards.filter((k) => k.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.some(isIcon)));
+      if (iconed.length >= 3) hit("card-trio", p.at, cards.slice(0, 3).map((k) => headed3(k).text).join(" / "));
+    }
+    if (/\{[^{}]*\.map\(/.test(markup.slice(p.start, Math.min(p.end, p.start + 400))) && /grid-cols-3|repeat\(3/.test(p.cls + (/style=\{?[^>]*/.exec(p.attrs) || "")) && p.kids.some((k) => headed3(k) && k.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.length))) hit("card-trio", p.at, p.cls);
+  }
+  for (const t2 of T2) {
+    if (!isIcon(t2) || !t2.parent || t2.parent.kids.length !== 1) continue;
+    const box = t2.parent.cls;
+    if (/\brounded/.test(box) && /\bbg-/.test(box) && /\b(?:w|size|h)-(?:8|9|10|11|12|14|16)\b/.test(box)) hit("icon-tile", t2.parent.at, box);
+    else if (/icon/i.test(box) && t2.parent.parent && headed3(t2.parent.parent)) {
+      const cl = box.split(/\s+/)[0];
+      const r = rules.find((x) => x.sel.split(",").some((s) => s.trim().endsWith(`.${cl}`)));
+      if (r && /border-radius/.test(r.body) && /background/.test(r.body)) hit("icon-tile", t2.parent.at, `.${cl}`);
+    }
+  }
+  const h1 = T2.find((t2) => /^h1$/i.test(t2.name));
+  const caps = (t2) => {
+    if (/\buppercase\b/.test(t2.cls) && /\btracking-(?:wide|wider|widest|\[)/.test(t2.cls)) return true;
+    return t2.cls && t2.cls.split(/\s+/).some((c) => /^[\w-]+$/.test(c) && rules.some((r) => r.sel.split(",").some((s) => s.trim().endsWith(`.${c}`)) && /text-transform\s*:\s*uppercase/i.test(r.body) && /letter-spacing\s*:\s*(?:0?\.(?:0[4-9]|[1-9])\d*em|[1-9]\d*(?:\.\d+)?px)/i.test(r.body)));
+  };
+  for (const t2 of T2) {
+    if (!/^h[1-3]$/i.test(t2.name) || !t2.parent) continue;
+    const sib = t2.parent.kids, i = sib.indexOf(t2), prev = sib[i - 1];
+    if (prev && !/^h\d|nav|img|svg|a|button|time|figure$/i.test(prev.name) && prev.text && prev.text.length <= 48 && prev.end < t2.at) {
+      const small = caps(prev) || /eyebrow|kicker|overline|pretitle|section-(?:label|tag)|tagline/i.test(prev.cls) || /\btext-(?:xs|sm)\b/.test(prev.cls);
+      const pill = /pill|badge|chip/i.test(prev.cls) || /\brounded-full\b/.test(prev.cls);
+      if (t2 === h1 && pill) hit("hero-pill", prev.at, prev.text);
+      else if (small) hit("eyebrow", prev.at, prev.text);
+      if (isFalseNumber(prev.text)) hit("false-numbering", prev.at, prev.text);
+    }
+    const em = t2.kids.filter((k) => /^(?:em|i|span|mark)$/i.test(k.name) && k.text && k.text.length < t2.text.length * 0.7);
+    if (/^h1$/i.test(t2.name) && em.some((k) => {
+      if (/^(?:em|i)$/i.test(k.name)) return true;
+      if (/\bitalic\b|\btext-(?:primary|accent|[a-z]+-\d00)\b|bg-clip-text/.test(k.cls)) return true;
+      return k.cls.split(/\s+/).some((c) => c && rules.some((r) => r.sel.includes(`.${c}`) && /(?:^|[;\s])color\s*:|font-style\s*:\s*italic|background/i.test(r.body)));
+    })) hit("accent-word", t2.at, em[0].text);
+    if (isTwoBeat(t2.text)) hit("two-beat-heading", t2.at, t2.text);
+    if (/^h[1-6]$/i.test(t2.name) && leadsWithEmoji(t2.text)) hit("emoji-icon", t2.at, t2.text);
+  }
+  const nums = T2.filter((t2) => t2.kids.length === 0 && isFalseNumber(t2.text));
+  if (new Set(nums.map((t2) => t2.text)).size >= 2) nums.forEach((t2) => hit("false-numbering", t2.at, t2.text));
+  if (T2.filter((t2) => t2.kids.length === 0 && caps(t2)).length >= 3) {
+    const c = T2.filter((t2) => t2.kids.length === 0 && caps(t2));
+    c.forEach((t2) => hit("tracked-caps", t2.at, t2.text));
+  }
+  const cta = T2.filter((t2) => /^(?:a|button|Link|Button)$/.test(t2.name));
+  const stock = cta.filter((t2) => isStockCta(t2.text));
+  if (new Set(stock.map((t2) => t2.text.toLowerCase().replace(/\W+$/, ""))).size >= 2) stock.forEach((t2) => hit("two-cta", t2.at, t2.text));
+  const arrows = cta.filter((t2) => hasGluedArrow(t2.text) && t2.text.length > 2);
+  if (arrows.length >= 2) arrows.forEach((t2) => hit("glued-arrow", t2.at, t2.text));
+  const leaf = T2.filter((t2) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t2.name) && t2.text && !t2.kids.some((k) => /^(?:p|div|ul|li|section|h\d)$/i.test(k.name)));
+  const dots = leaf.filter((t2) => dotChain(t2.text) && !(t2.parent && leaf.includes(t2.parent) && dotChain(t2.parent.text)));
+  dots.forEach((t2) => hit("dot-meta", t2.at, t2.text));
+  for (const t2 of leaf) {
+    const s = t2.text;
+    if (hasSparkle(s) || /^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, s);
+    if (t2.kids.length === 0 && [...s].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(s) && !/[©®™↗→←✓✕]/.test(s)) hit("emoji-icon", t2.at, s);
+  }
+  for (const t2 of T2) if (/^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, `<${t2.name}>`);
+  const reveal = [...markup.matchAll(/data-aos\b|whileInView|\b(?:fade-?up|fade-in-up|reveal|animate-on-scroll|scroll-reveal)\b(?=[^<>]*>)/gi)];
+  if (reveal.length >= 4) reveal.forEach((m) => hit("reveal-everything", m.index, m[0]));
+  for (const t2 of T2) if (t2.kids.length === 3 && t2.kids.every((k) => !k.text && !k.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k.cls)) && t2.kids.length === t2.kids.filter((k) => /^(?:span|div|i)$/i.test(k.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t2.cls + (t2.parent?.cls || ""))) hit("fake-chrome", t2.at, t2.cls);
+  for (const m of markup.matchAll(/https?:\/\/(?:[\w-]+\.)?(?:picsum\.photos|i\.pravatar\.cc|pravatar\.cc|api\.dicebear\.com|avatars\.dicebear\.com|placehold\.co|via\.placeholder\.com|placekitten\.com|randomuser\.me|loremflickr\.com|source\.unsplash\.com|ui-avatars\.com)[^\s"'`)]*/gi)) hit("stand-in-picture", m.index, m[0]);
+  for (const m of (script + "\n" + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit("count-up", Math.min(m.index, src.length - 1), m[0]);
+  const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank2));
+  const prose = /\.(css|scss|less)$/i.test(name) ? "" : visible;
+  for (const p of proseFindings(prose)) {
+    const first = p.sample.split(" | ")[0];
+    found.set(p.id, { id: p.id, line: at3(Math.max(0, markup.indexOf(first))), count: p.count, samples: [p.sample] });
+  }
+  const tb = /\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.exec(prose);
+  if (tb) hit("logo-strip", Math.max(0, markup.indexOf(tb[0].slice(0, 10))), tb[0]);
+  if (isDoc) {
+    const miss = [!/<html[^>]*\blang=/i.test(markup) && "lang", !/<title>\s*\S/i.test(src) && "title", !/name=["']viewport/i.test(markup) && "viewport"].filter(Boolean);
+    if (miss.length) hit("page-basics", 0, `missing ${miss.join(", ")}`);
+  }
+  const vp = /<meta[^>]+viewport[^>]*>/i.exec(markup);
+  if (vp && /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(vp[0])) hit("zoom-locked", vp.index, vp[0]);
+  const labels = new Set([...markup.matchAll(/\b(?:for|htmlFor)=["'{]*([\w-]+)/g)].map((m) => m[1]));
+  for (const t2 of T2) {
+    const n = t2.name.toLowerCase();
+    if (n === "img" && t2.name === "img" && !/\balt\b/.test(t2.attrs) && !/\{\s*\.\.\./.test(t2.attrs)) hit("missing-alt", t2.at, t2.attrs.trim());
+    if (/^(?:div|span|li|section|article)$/.test(t2.name) && /\bon(?:c|C)lick\s*=/.test(t2.attrs) && !/role=|tabindex/i.test(t2.attrs) && !/stopPropagation|aria-hidden|backdrop|overlay/i.test(t2.attrs)) hit("fake-control", t2.at, t2.cls || t2.text);
+    if (/^(?:input|select|textarea)$/.test(t2.name) && !/type=["'](?:hidden|submit|button|reset|image)/i.test(t2.attrs) && !/aria-label|\btitle=|\{\s*\.\.\./.test(t2.attrs)) {
+      const id = /\bid=["'{]*([\w-]+)/.exec(t2.attrs)?.[1];
+      let up = t2.parent, inLabel = false;
+      while (up) {
+        if (/^(?:label|Label|Field|FormItem|FormField)$/.test(up.name)) inLabel = true;
+        up = up.parent;
+      }
+      if (!inLabel && !(id && labels.has(id))) hit("unlabelled-field", t2.at, t2.attrs.trim());
+    }
+  }
+  if (!opts.fragment || /@keyframes/.test(css)) {
+    const moves = /@keyframes[\s\S]{0,600}?(?:translate|scale|rotate|\btop\b|\bleft\b)/i.test(css) && /animation(?:-name)?\s*:/i.test(css);
+    if (moves && !/prefers-reduced-motion/i.test(css + script)) hit("no-reduced-motion", Math.max(0, css.search(/@keyframes/)), "@keyframes");
+  }
+  for (const r of rules) if (/@keyframes/.test(r.ctx) && /(?:^|[;\s])(?:width|height|top|left|margin[\w-]*|padding[\w-]*)\s*:/i.test(r.body)) hit("layout-animation", r.at, `${r.ctx.trim()} ${r.sel}`);
+  return finish([...found.values()], src, at3, opts.config);
+}
+function waivers(src) {
+  const out = {};
+  for (const m of src.matchAll(/antislop-allow:\s*([\w-]+)\s*(?:—|--|-|:)\s*([^\n]*?)\s*(?:-->|\*\/|\*\/\}|$)/gm)) out[m[1]] = m[2].trim();
+  return out;
+}
+function applyWaivers(findings, given) {
+  return findings.map((f3) => {
+    const why = given[f3.id];
+    if (why === void 0) return f3;
+    if (RULE[f3.id].family === "floor" && !WAIVABLE_FLOOR.has(f3.id)) return { ...f3, note: "the floor cannot be waived" };
+    if (why.length < 20) return { ...f3, note: "waiver ignored: say why, in a sentence" };
+    return { ...f3, waived: why };
+  });
+}
+function finish(list, src, at3, config2 = {}) {
+  const out = list.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
+  return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
+}
+var hardEdge, EXT, STOCK, VIOLET_NAMES, VOID, lineAt, blank2, textOf, decl, COLOR, colours2, WAIVABLE_FLOOR;
+var init_lint = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/lint.mjs"() {
+    init_rules();
+    init_copy();
+    init_voices();
+    init_grounds();
+    init_swift();
+    init_color();
+    hardEdge = (bg) => {
+      const m = [...bg.matchAll(/(\d*\.?\d+)(px|%|em|rem|vw)\s*,\s*(?:transparent|#0000|rgba?\([^)]*[,/]\s*0\s*\))\s*(\d*\.?\d+)?/g)];
+      return m.length > 0 && m.every((x) => x[3] === void 0 ? false : +x[3] - +x[1] <= (x[2] === "px" ? 1.5 : 1));
+    };
+    EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx|swift)$/i;
+    STOCK = /#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a78bfa|a855f7|9333ea|c084fc|667eea|764ba2|d946ef)\b/gi;
+    VIOLET_NAMES = "indigo|violet|purple|fuchsia";
+    VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line polyline polygon ellipse stop use".split(" "));
+    lineAt = (src) => {
+      const starts = [0];
+      for (let i = 0; i < src.length; i++) if (src[i] === "\n") starts.push(i + 1);
+      return (i) => {
+        let a = 0, b = starts.length - 1;
+        while (a < b) {
+          const m = a + b + 1 >> 1;
+          if (starts[m] <= i) a = m;
+          else b = m - 1;
+        }
+        return a + 1;
+      };
+    };
+    blank2 = (s) => s.replace(/[^\n]/g, " ");
+    textOf = (html) => html.replace(/<(script|style|code|pre|textarea)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[A-Za-z/](?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ").replace(/\{\/\*[\s\S]*?\*\/\}/g, " ").replace(/\{\s*["'`]([^"'`{}]*)["'`]\s*\}/g, "$1").replace(/\{(?!\{)[^{}]*\}(?!\})/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&middot;/g, "\xB7").replace(/&rarr;/g, "\u2192").replace(/&[a-z#\d]+;/gi, " ").replace(/\s+/g, " ").trim();
+    decl = (body, prop) => {
+      const m = new RegExp(`(?:^|[;{\\s])${prop}\\s*:\\s*([^;]+)`, "i").exec(body);
+      return m ? m[1].trim() : null;
+    };
+    COLOR = /#[0-9a-f]{3,8}\b|(?:rgb|hsl|oklch|oklab|lch)a?\([^)]*\)/gi;
+    colours2 = (s) => (s.match(COLOR) || []).map((c) => {
+      try {
+        return lch(c);
+      } catch {
+        return null;
+      }
+    }).filter(Boolean);
+    WAIVABLE_FLOOR = /* @__PURE__ */ new Set(["layout-animation"]);
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/look.mjs
+var look_exports = {};
+__export(look_exports, {
+  boldness: () => boldness,
+  findPlaywright: () => findPlaywright,
+  fingerprint: () => fingerprint,
+  halfDone: () => halfDone,
+  judge: () => judge,
+  look: () => look
+});
+import { createRequire } from "node:module";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import { existsSync as existsSync4, mkdirSync as mkdirSync2, readFileSync as readFileSync5 } from "node:fs";
+import { resolve as resolve2, join as join2 } from "node:path";
+async function findPlaywright() {
+  for (const base of [join2(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
+    for (const name of ["playwright", "playwright-core", "@playwright/test"]) {
+      try {
+        const p = createRequire(base)(name);
+        if (p.chromium) return p;
+      } catch {
+      }
+    }
+  }
+  throw new Error("`look` needs Playwright, which this kit does not bundle.\n  npm i -D playwright && npx playwright install chromium");
+}
+function measure() {
+  const probe = document.createElement("canvas");
+  probe.width = probe.height = 1;
+  const cx = probe.getContext("2d", { willReadFrequently: true });
+  const memo3 = /* @__PURE__ */ new Map();
+  const rgba = (c) => {
+    if (!c || c === "transparent") return [0, 0, 0, 0];
+    if (memo3.has(c)) return memo3.get(c);
+    cx.clearRect(0, 0, 1, 1);
+    cx.fillStyle = "#000";
+    cx.fillStyle = c;
+    cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data, v = [d[0], d[1], d[2], d[3] / 255];
+    memo3.set(c, v);
+    return v;
+  };
+  const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+  const W = innerWidth, H = innerHeight;
+  const els = [...document.body.querySelectorAll("*")].filter((e) => !e.closest("script,style,noscript,template,head")).slice(0, 6e3);
+  const cs = /* @__PURE__ */ new Map(), box = /* @__PURE__ */ new Map();
+  for (const e of els) {
+    cs.set(e, getComputedStyle(e));
+    const r = e.getBoundingClientRect();
+    box.set(e, { x: r.x, y: r.y + scrollY, w: r.width, h: r.height });
+  }
+  const shown = (e) => {
+    const b = box.get(e);
+    if (!b || b.w < 2 || b.h < 2) return false;
+    return e.checkVisibility ? e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : cs.get(e).visibility !== "hidden";
+  };
+  const srOnly = (e) => {
+    for (let n = e; n && cs.has(n); n = n.parentElement) {
+      const b = box.get(n), s = cs.get(n);
+      if ((b.w <= 2 || b.h <= 2) && s.overflow !== "visible") return true;
+      if (/inset\(50%|rect\((?:0px|1px)/.test(s.clipPath + s.clip)) return true;
+      if (b.x + b.w < 0 || b.y + b.h < 0) return true;
+    }
+    return false;
+  };
+  const say = (e) => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim();
+  const own2 = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
+  const name = (e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""}`;
+  const rootBg = (() => {
+    const h = rgba(getComputedStyle(document.documentElement).backgroundColor), b = rgba(getComputedStyle(document.body).backgroundColor);
+    return b[3] > 0 ? over(b, h[3] ? h : [255, 255, 255, 1]) : h[3] ? h : [255, 255, 255, 1];
+  })();
+  const face = (s) => s.fontFamily.split(",")[0].replace(/["']/g, "").trim().toLowerCase();
+  const window_ = (p) => {
+    const s = getComputedStyle(p), b = p.getBoundingClientRect();
+    let o = null;
+    if (s.overflow !== "visible") o = { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
+    if (s.clipPath && s.clipPath !== "none") {
+      const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
+      if (m) {
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w.top += px2(at3(0), b.height);
+        w.right -= px2(at3(1), b.width);
+        w.bottom -= px2(at3(2), b.height);
+        w.left += px2(at3(3), b.width);
+      }
+      o = w;
+    }
+    return o;
+  };
+  const inkBox = (e) => {
+    const n = [...e.childNodes].find((k) => k.nodeType === 3 && k.textContent.trim());
+    if (!n) return null;
+    const r = document.createRange();
+    r.selectNodeContents(n);
+    const q = [...r.getClientRects()].sort((a, b) => b.width - a.width)[0];
+    if (!q) return null;
+    let x0 = q.left, x1 = q.right, y0 = q.top, y1 = q.bottom;
+    for (let p = e; p && cs.has(p); p = p.parentElement) {
+      const c = window_(p);
+      if (!c) continue;
+      x0 = Math.max(x0, c.left);
+      x1 = Math.min(x1, c.right);
+      y0 = Math.max(y0, c.top);
+      y1 = Math.min(y1, c.bottom);
+    }
+    x0 = Math.max(x0, 0);
+    x1 = Math.min(x1, W);
+    if (x1 - x0 < 3 || y1 - y0 < 3) return null;
+    if (y0 >= 0 && y1 <= H) {
+      const top = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
+      if (top && !e.contains(top) && !top.contains(e) && getComputedStyle(e).pointerEvents !== "none") return null;
+    }
+    return [x0, y0 + scrollY, x1 - x0, y1 - y0].map(Math.round);
+  };
+  const twins = els.filter((e) => e.closest('[aria-hidden="true"]') && own2(e)).slice(0, 200).map((e) => ({ e, t: own2(e) })), texts = [];
+  for (const e of els) {
+    if (e.closest("svg") || /^(?:option|select)$/i.test(e.tagName)) continue;
+    const t2 = own2(e);
+    if (!t2 || !shown(e) || srOnly(e)) continue;
+    const s = cs.get(e), b = box.get(e);
+    let op = 1;
+    for (let n = e; n && cs.has(n); n = n.parentElement) op *= +cs.get(n).opacity;
+    const clip = s.webkitBackgroundClip === "text" || s.backgroundClip === "text";
+    const c = rgba(s.webkitTextFillColor || s.color);
+    const ink2 = clip ? null : inkBox(e), twin = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t2 && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink2[0]) < 3 && Math.abs(k.b[1] - ink2[1]) < 3 && Math.abs(k.b[2] - ink2[2]) < 4);
+    texts.push({
+      t: t2.slice(0, 200),
+      n: name(e),
+      tag: e.tagName.toLowerCase(),
+      size: parseFloat(s.fontSize),
+      weight: +s.fontWeight,
+      face: face(s),
+      serif: /(?<!sans-)\bserif\b/.test(s.fontFamily),
+      stack: s.fontFamily,
+      caps: s.textTransform === "uppercase" || t2.length > 3 && t2 === t2.toUpperCase() && /[A-Z]{3}/.test(t2),
+      cssCaps: s.textTransform === "uppercase",
+      track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
+      align: s.textAlign,
+      raw: [c[0], c[1], c[2], c[3] * op],
+      ink: twin ? null : ink2,
+      clip,
+      bgImage: clip ? s.backgroundImage : "",
+      y: b.y,
+      x: b.x,
+      w: b.w,
+      h: b.h,
+      off: !!e.closest('[disabled],[aria-disabled="true"]') || !!e.closest('[aria-hidden="true"]') || !!e.closest("label")?.control?.disabled,
+      code: !!e.closest('code,pre,kbd,samp,table,time,[role="table"]'),
+      italic: s.fontStyle === "italic",
+      chars: t2.length
+    });
+  }
+  const boxes = els.filter((e) => shown(e) && !e.closest("svg"));
+  const plate = (e) => {
+    const s = cs.get(e), b = box.get(e);
+    if (b.w < 120 || b.h < 60 || b.w > W * 0.96) return false;
+    if (/^(?:button|a|input|select|textarea|img|video|canvas|table|tr|td|th|pre|iframe)$/i.test(e.tagName)) return false;
+    const sides = ["Top", "Right", "Bottom", "Left"].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && rgba(s[`border${k}Color`])[3] > 0.04).length;
+    return sides === 4 || s.boxShadow !== "none" || parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02;
+  };
+  const plates = boxes.filter(plate);
+  const says2 = (e) => !!e.querySelector("h2,h3,h4,h5,p") && !e.closest('[aria-hidden="true"],[role="img"],figure');
+  const nested = plates.filter((e) => {
+    if (!says2(e)) return false;
+    let n = e.parentElement;
+    while (n) {
+      if (plates.includes(n)) return !/^(?:dialog|fieldset|form)$/i.test(n.tagName) && box.get(n).h < H * 1.2 && box.get(e).w * box.get(e).h > 0.06 * box.get(n).w * box.get(n).h;
+      n = n.parentElement;
+    }
+    return false;
+  });
+  const heads = [...document.querySelectorAll("h1,h2,h3,h4")].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
+  const above = heads.filter((h) => /H[12]/.test(h.tagName)).map((h) => {
+    const b = box.get(h), hs = parseFloat(cs.get(h).fontSize);
+    let c = null;
+    let p = h.previousElementSibling;
+    for (let n = h; !p && n.parentElement && box.has(n.parentElement) && box.get(n.parentElement).h < H; n = n.parentElement) p = n.previousElementSibling;
+    if (p && cs.has(p) && shown(p) && !srOnly(p) && !/^(?:nav|header|img|svg|picture|figure|video|button|time)$/i.test(p.tagName) && !p.querySelector("img,video,input,h1,h2,h3")) {
+      const t2 = say(p), pb = box.get(p);
+      const leafish = p.querySelector("*") ? [...p.querySelectorAll("*")].find((k) => own2(k)) || p : p;
+      const s = cs.get(leafish) || cs.get(p);
+      if (t2 && t2.length <= 60 && parseFloat(s.fontSize) <= Math.min(18, hs * 0.6) && b.y - (pb.y + pb.h) < 48 && b.y >= pb.y + pb.h - 4 && Math.abs(pb.x - b.x) < b.w) {
+        const pill = [p, leafish, ...p.children].some((k) => {
+          const q = cs.get(k);
+          return q && parseFloat(q.borderTopLeftRadius) >= box.get(k).h / 2 - 1 && (rgba(q.backgroundColor)[3] > 0.02 || parseFloat(q.borderTopWidth) > 0) && box.get(k).h > 16 && box.get(k).w < 480;
+        });
+        c = { t: t2, pill, h: say(h).slice(0, 60), link: !!p.closest("a") || !!p.querySelector("a,time") };
+      }
+    }
+    return c && { ...c, first: h === heads[0] };
+  }).filter(Boolean);
+  const trios = [], kpis = [];
+  let tiles = [];
+  const iconish = (e) => {
+    if (!e) return false;
+    const b = box.get(e);
+    if (!b || b.w > 72 || b.h > 72 || b.w < 12) return false;
+    return /^(?:svg|img|i)$/i.test(e.tagName) || !!e.querySelector("svg,img,i") || new RegExp("^\\p{Extended_Pictographic}", "u").test(say(e)) && say(e).length <= 4;
+  };
+  for (const p of boxes) {
+    const k = [...p.children].filter((e) => box.has(e) && shown(e));
+    if (k.length < 3 || k.length > 6) continue;
+    const b = k.map((e) => box.get(e));
+    const row = b.filter((q) => Math.abs(q.y - b[0].y) < 6);
+    if (row.length < 3 || row.length > 5 || Math.max(...row.map((q) => q.w)) - Math.min(...row.map((q) => q.w)) > 8 || row[0].w < 130) continue;
+    const kin = k.slice(0, row.length);
+    if (kin.every((e) => {
+      const h = e.querySelector("h2,h3,h4,h5,strong,b");
+      return h && iconish([...e.querySelectorAll("*")].find((x) => box.has(x) && (x.tagName === "svg" || iconish(x)))) && e.querySelector("p") && say(e).length < 240 && !e.querySelector("img[width],video,input,table");
+    })) trios.push(kin.map((e) => say(e.querySelector("h2,h3,h4,h5,strong,b")).slice(0, 30)));
+    if (kin.length === 3 && kin.every((e) => /[$€£₹]\s?\d|\bfree\b/i.test(say(e)) && e.querySelectorAll("li").length >= 3 && e.querySelector("a,button")) && kin.some((e) => /most popular|recommended|best value/i.test(say(e)))) tiers.push(kin.map((e) => say(e).slice(0, 24)));
+    const figure = (e) => [...e.querySelectorAll("*")].concat(e).some((x) => cs.has(x) && parseFloat(cs.get(x).fontSize) >= 20 && /^[^\w]{0,3}[\d,.]+[^\s]{0,3}(\s\w{1,6})?$/.test(own2(x)));
+    if (row.length >= 3 && kin.filter(figure).length >= Math.max(3, kin.length * 0.75) && kin.every((e) => say(e).length < 110 && box.get(e).h < 260)) kpis.push({ y: b[0].y, n: row.length, t: kin.map((e) => say(e).slice(0, 26)) });
+  }
+  for (const e of boxes) {
+    const b = box.get(e), s = cs.get(e);
+    if (b.w >= 28 && b.w <= 80 && Math.abs(b.w - b.h) < 4 && parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02 && e.children.length === 1 && /^(?:svg|i|img)$/i.test(e.children[0].tagName) && !e.closest("a,button,nav")) {
+      const next = heads.find((h) => {
+        const q = box.get(h);
+        return q.y >= b.y + b.h - 2 && q.y - (b.y + b.h) < 40 && Math.abs(q.x - b.x) < 60;
+      });
+      if (next) tiles.push(say(next).slice(0, 30));
+    }
+  }
+  const grids = [], pillNav = [], tiers = [];
+  const surf = { gradients: [], glow: [], hard: [], orbs: [], stripes: [], glass: 0, radii: {}, hairlines: 0, dots: 0 };
+  for (const e of boxes) {
+    const s = cs.get(e), b = box.get(e);
+    const cellOf = s.backgroundSize.match(/(\d+(?:\.\d+)?)px/);
+    if (/gradient\(/.test(s.backgroundImage) && cellOf && +cellOf[1] >= 6 && +cellOf[1] <= 100 && b.w > W * 0.5 && b.h > 260 && /[12](?:\.\d+)?px/.test(s.backgroundImage)) grids.push(name(e));
+    if (/^(?:fixed|sticky)$/.test(s.position) && b.w > W * 0.3 && b.w < W * 0.94 && b.h < 90 && b.y < 60 && b.y > 4 && parseFloat(s.borderTopLeftRadius) >= b.h / 2 - 6 && e.querySelector("a")) pillNav.push(name(e));
+    if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8e3) surf.gradients.push({ n: name(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === "text", area: b.w * b.h });
+    for (const part of s.boxShadow === "none" ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
+      const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ["rgba(0,0,0,0)"])[0]), px2 = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
+      if (c[3] > 0.1 && px2[0] === 0 && Math.abs(px2[1]) <= 1 && px2[2] >= 12) surf.glow.push({ n: name(e), c });
+      if (c[3] > 0.8 && Math.abs(px2[0]) >= 3 && Math.abs(px2[1]) >= 3 && px2[2] === 0 && !/inset/.test(part)) surf.hard.push(name(e));
+    }
+    const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter);
+    if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
+    if (/blur/.test(s.backdropFilter || "") && !/fixed|sticky/.test(s.position) && !e.closest("nav,header,dialog") && b.w > 160 && b.h > 80) surf.glass++;
+    const lw = parseFloat(s.borderLeftWidth);
+    if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
+    if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) {
+      const r = Math.round(parseFloat(s.borderTopLeftRadius));
+      surf.radii[r] = (surf.radii[r] || 0) + 1;
+      if (plates.includes(e) && !/^(?:button|input|select|textarea|a)$/i.test(e.tagName)) surf.boxes = (surf.boxes || 0) + 1;
+    }
+    if (!/^t(?:able|r|d|h|body|head)$/i.test(e.tagName) && !e.closest("table") && b.w > 240) {
+      const top = parseFloat(s.borderTopWidth), bot = parseFloat(s.borderBottomWidth), l = parseFloat(s.borderLeftWidth);
+      if (l === 0 && (top > 0 && top <= 2 || bot > 0 && bot <= 2 || e.tagName === "HR")) surf.hairlines++;
+    }
+    if (b.w >= 4 && b.w <= 12 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && rgba(s.backgroundColor)[3] > 0.5 && !say(e) && e.parentElement && say(e.parentElement).length > 2 && say(e.parentElement).length < 60) surf.dots++;
+  }
+  const soft = (s, w, h) => {
+    if (!/radial-gradient\(/.test(s.backgroundImage) || w * h < 4e4) return false;
+    const st = (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/g) || []).map(rgba);
+    return st.some((c) => c[3] === 0) && st.some((c) => c[3] > 0.05 && Math.max(...c.slice(0, 3)) - Math.min(...c.slice(0, 3)) > 50);
+  };
+  for (const e of [document.body, ...boxes].filter((k) => k === document.body || box.get(k).w > 200 && box.get(k).h > 200)) {
+    const r = e.getBoundingClientRect();
+    if (soft(getComputedStyle(e), r.width, r.height)) surf.orbs.push(name(e));
+    for (const q of ["::before", "::after"]) {
+      const s = getComputedStyle(e, q);
+      if (s.content === "none") continue;
+      const w = parseFloat(s.width) || 0, h = parseFloat(s.height) || 0;
+      const bl = /blur\((\d+)/.exec(s.filter);
+      if (soft(s, w, h) || bl && +bl[1] >= 40 && w > 100) surf.orbs.push(name(e) + q);
+    }
+  }
+  const chrome = boxes.some((e) => {
+    const k = [...e.children].filter((x) => box.has(x));
+    if (k.length !== 3) return false;
+    return k.every((x) => {
+      const b = box.get(x), s = cs.get(x);
+      return b.w >= 6 && b.w <= 16 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && !say(x);
+    }) && box.get(k[2]).x - box.get(k[0]).x < 60;
+  });
+  const act = [...document.querySelectorAll('a[href],button,[role="button"],input,select,textarea,summary')].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
+  const accName = (e) => (e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map((i) => document.getElementById(i)?.textContent || "").join(" ") || e.title || e.textContent || "").trim() || [...e.querySelectorAll("img[alt],svg title")].map((x) => x.alt || x.textContent).join(" ").trim() || (e.tagName === "INPUT" && /submit|button|reset|image/.test(e.type) ? e.value || e.alt : "");
+  const unnamed = act.filter((e) => /^(?:a|button|summary)$/i.test(e.tagName) || e.getAttribute("role") === "button").filter((e) => !accName(e) && e.tabIndex >= 0 && !e.closest('[aria-hidden="true"]')).map(name);
+  const fields = act.filter((e) => /^(?:input|select|textarea)$/i.test(e.tagName) && !/submit|button|reset|image|hidden/.test(e.type) && !(e.labels && e.labels.length) && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby") && !e.title).map((e) => `${name(e)} ${e.placeholder || ""}`.trim());
+  const small = act.filter((e) => {
+    let b = box.get(e);
+    if (e.labels?.length) {
+      const l = e.labels[0].getBoundingClientRect();
+      b = { w: Math.max(b.w, l.width), h: Math.max(b.h, l.height) };
+    }
+    if (b.w >= 24 && b.h >= 24) return false;
+    if (e.tagName === "A" && cs.get(e).display === "inline") return false;
+    if (/range|checkbox|radio/.test(e.type || "") && e.labels?.length) return false;
+    const q = box.get(e);
+    return act.some((o) => {
+      if (o === e || e.contains(o) || o.contains(e)) return false;
+      const c = box.get(o);
+      return Math.hypot(c.x + c.w / 2 - q.x - q.w / 2, c.y + c.h / 2 - q.y - q.h / 2) < 24;
+    }) || b.h < 16;
+  }).map((e) => `${name(e)} ${Math.round(box.get(e).w)}x${Math.round(box.get(e).h)}`);
+  const de = document.documentElement;
+  const wide = de.scrollWidth > W + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX) ? boxes.filter((e) => box.get(e).x + box.get(e).w > W + 1 && !(function s(n) {
+    for (n = n.parentElement; n && cs.has(n); n = n.parentElement) if (/auto|scroll|hidden|clip/.test(cs.get(n).overflowX)) return true;
+    return false;
+  })(e)).sort((a, b) => box.get(b).w - box.get(a).w).slice(0, 3).map(name) : null;
+  const pics = [...document.querySelectorAll("img,video,canvas,svg,figure")].filter((e) => box.has(e) && box.get(e).w > W * 0.22 && box.get(e).w < W * 0.7 && box.get(e).h > 160 && shown(e)).slice(0, 80);
+  const beside = (h) => {
+    const b = box.get(h), p = pics.find((e) => {
+      const q = box.get(e);
+      return !e.contains(h) && q.y < b.y + b.h + 160 && q.y + q.h > b.y - 40 && (q.x + q.w <= b.x + 4 || q.x >= b.x + Math.min(b.w, W * 0.3));
+    });
+    return p && (box.get(p).x < b.x ? "left" : "right");
+  };
+  const h1 = heads.find((h) => h.tagName === "H1") || heads.sort((a, b) => parseFloat(cs.get(b).fontSize) - parseFloat(cs.get(a).fontSize))[0];
+  const h1b = h1 && box.get(h1);
+  const fills = {};
+  for (const e of boxes) {
+    const c = rgba(cs.get(e).backgroundColor);
+    if (c[3] > 0.6) {
+      const k = c.slice(0, 3).join();
+      fills[k] = (fills[k] || 0) + box.get(e).w * box.get(e).h;
+    }
+  }
+  let shown2 = 0;
+  const object2 = (e) => {
+    const b = box.get(e);
+    if (b.w * b.h < 0.08 * W * H || b.h > H * 1.2) return false;
+    if (/^figure$/i.test(e.tagName) || e.getAttribute("role") === "img") return true;
+    return plates.includes(e) && !e.closest("form,dialog,nav,header,footer") && !e.querySelector("form,input:not([type=checkbox]),select,textarea") && e.querySelectorAll("*").length >= 8 && ![...e.parentElement?.children || []].some((k) => k !== e && plates.includes(k));
+  };
+  const objects = boxes.filter(object2);
+  for (const e of objects) if (!objects.some((o) => o !== e && o.contains(e)) && !e.querySelector("img,video,canvas,svg")) shown2 += box.get(e).w * box.get(e).h;
+  const drawn = boxes.concat([...document.querySelectorAll("svg")].filter((e) => cs.has(e) && shown(e)));
+  for (const e of new Set(drawn)) if (/^(?:img|video|canvas|svg)$/i.test(e.tagName) || /url\(/.test(cs.get(e).backgroundImage)) {
+    const b = box.get(e);
+    if (b.w * b.h > 25e3) shown2 += b.w * b.h;
+  }
+  let vis = 0;
+  for (const e of boxes) if (/^(?:img|video|canvas|picture|svg)$/i.test(e.tagName)) {
+    const b = box.get(e);
+    if (b.y < H && b.w * b.h > 2e4) vis += b.w * Math.min(b.h, H - b.y);
+  }
+  return {
+    W,
+    H,
+    height: de.scrollHeight,
+    grids,
+    pillNav,
+    tiers,
+    title: document.title,
+    page: rootBg.slice(0, 3),
+    texts,
+    heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === "H2" ? beside(h) : void 0 })),
+    above,
+    trios,
+    kpis,
+    tiles,
+    nested: nested.map(name),
+    plates: plates.length,
+    surf,
+    chrome,
+    unnamed,
+    fields,
+    small,
+    wide,
+    wideBy: de.scrollWidth - W,
+    h1: h1 && {
+      t: say(h1),
+      x: h1b.x,
+      y: h1b.y,
+      w: h1b.w,
+      h: h1b.h,
+      align: cs.get(h1).textAlign,
+      size: parseFloat(cs.get(h1).fontSize),
+      face: face(cs.get(h1)),
+      serif: /(?<!sans-)\bserif\b/.test(cs.get(h1).fontFamily),
+      stack: cs.get(h1).fontFamily,
+      color: rgba(cs.get(h1).color).slice(0, 3),
+      odd: [...h1.querySelectorAll("*")].filter((k) => cs.has(k) && say(k) && say(k).length < say(h1).length * 0.7 && (cs.get(k).color !== cs.get(h1).color || cs.get(k).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k)) !== face(cs.get(h1)) || cs.get(k).backgroundImage !== "none" || rgba(cs.get(k).backgroundColor)[3] > 0.1)).map(say)
+    },
+    bodyFace: (() => {
+      const n = {};
+      for (const t2 of texts) if (t2.size >= 13 && t2.size <= 22) n[t2.face] = (n[t2.face] || 0) + t2.chars;
+      return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0];
+    })(),
+    fills: Object.entries(fills).map(([k, a]) => ({ c: k.split(",").map(Number), a })),
+    picture: vis / (W * H),
+    pictureAll: shown2 / (W * H),
+    h1words: h1 ? say(h1).split(" ").length : 0,
+    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: [e, ...e.children].some((k) => cs.has(k) && rgba(cs.get(k).backgroundColor)[3] > 0.3) })),
+    words: say(document.body),
+    cardLinks: boxes.length,
+    transAll: boxes.filter((e) => cs.get(e).transitionProperty === "all" && parseFloat(cs.get(e).transitionDuration) > 0).length,
+    sample: boxes.length,
+    table: !!document.querySelector("table")
+  };
+}
+async function readBehind({ png, boxes, top }) {
+  const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
+  const c = document.createElement("canvas");
+  c.width = img.width;
+  c.height = img.height;
+  const cx = c.getContext("2d", { willReadFrequently: true });
+  cx.drawImage(img, 0, 0);
+  const all3 = cx.getImageData(0, 0, c.width, c.height).data, W = c.width;
+  let seen = 0, vivid = 0;
+  for (let i = 0; i < all3.length; i += 4 * 97) {
+    seen++;
+    const hi = Math.max(all3[i], all3[i + 1], all3[i + 2]);
+    if (hi > 60 && hi - Math.min(all3[i], all3[i + 1], all3[i + 2]) > hi * 0.22) vivid++;
+  }
+  const px2 = boxes.map((box) => {
+    const [x, y, w, h] = [Math.max(0, Math.round(box[0])), box[1], Math.max(1, Math.round(box[2])), Math.max(1, Math.round(box[3]))];
+    if (y - top + h > img.height || y < top) return null;
+    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px3 = [];
+    for (let i = 0; i < n; i += step) {
+      const k = ((y0 + Math.floor(i / w)) * W + x + i % w) * 4;
+      if (k + 2 < all3.length) px3.push([all3[k], all3[k + 1], all3[k + 2]]);
+    }
+    return px3;
+  });
+  return { px: px2, seen, vivid };
+}
+async function paint(page, m) {
+  const list = m.texts.filter((t2) => t2.ink);
+  if (!list.length) return;
+  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
+  const blank3 = await page.context().newPage();
+  let seen = 0, vivid = 0;
+  const slices = [];
+  for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
+  for (const top of slices) {
+    const mine = list.filter((t2) => !t2.px && t2.ink[1] >= top && t2.ink[1] + t2.ink[3] <= top + SLICE);
+    if (!mine.length) continue;
+    const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: top, width: m.W, height: Math.min(SLICE, m.height - top) } })).toString("base64");
+    const got = await blank3.evaluate(readBehind, { png, top, boxes: mine.map((t2) => t2.ink) });
+    mine.forEach((t2, i) => {
+      t2.px = got.px[i];
+    });
+    seen += got.seen;
+    vivid += got.vivid;
+  }
+  if (seen) m.vivid = vivid / seen;
+  for (const t2 of list) {
+    if (!t2.px) continue;
+    const row = t2.px.map((bg) => {
+      const fg = bg.map((v, i) => t2.raw[i] * t2.raw[3] + v * (1 - t2.raw[3]));
+      return { r: contrast(unit(fg), unit(bg)), fg, bg };
+    }).sort((a, b) => a.r - b.r);
+    Object.assign(t2, row[Math.floor(row.length * 0.2)]);
+    delete t2.px;
+  }
+}
+function judge(m, phone, bare) {
+  const out = [];
+  const hit = (id, sample, count = 1, view) => out.push({ id, count, sample: sample && String(sample).slice(0, 260), ...view ? { view } : {} });
+  const list = (a) => [...new Set(a)].slice(0, 3).join(" | ");
+  for (const [v, x] of [["desktop", m], ["phone", phone]]) {
+    if (!x) continue;
+    const bad = x.texts.filter((t2) => t2.fg && !t2.off && t2.raw[3] > 0.02 && /[\p{L}\p{N}]/u.test(t2.t)).map((t2) => ({ t: t2, r: t2.r })).filter(({ t: t2, r }) => r < (large(t2) ? 3 : 4.5) - 0.05);
+    if (bad.length) hit("low-contrast", list(bad.sort((a, b) => a.r - b.r).map(({ t: t2, r }) => `${t2.n} \u201C${t2.t.slice(0, 28)}\u201D ${r.toFixed(2)}:1 ${hx(t2.fg)} on ${hx(t2.bg)}`)), bad.length, v);
+    if (x.wide) hit("sideways-scroll", `${x.wideBy}px too wide: ${x.wide.join(", ")}`, 1, v);
+    const tiny = x.texts.filter((t2) => t2.size >= 2 && t2.size < 10.9 && t2.chars > 2 && !t2.off && new RegExp("\\p{L}{2}", "u").test(t2.t));
+    if (tiny.length) hit("tiny-text", list(tiny.map((t2) => `\u201C${t2.t.slice(0, 24)}\u201D ${t2.size.toFixed(1)}px`)), tiny.length, v);
+  }
+  for (const [v, x] of [["desktop", m], ["phone", phone]]) {
+    const edge = (x?.texts || []).filter((t2) => t2.ink && !t2.off && t2.chars > 12 && t2.size <= 40 && t2.ink[0] <= 3 && t2.w > 60 && !/^skip to/i.test(t2.t));
+    if (edge.length >= 3) hit("text-on-edge", list(edge.map((t2) => `\u201C${t2.t.slice(0, 28)}\u201D`)), edge.length, v);
+  }
+  if (phone?.small.length) hit("small-target", list(phone.small), phone.small.length, "phone");
+  if (m.unnamed.length) hit("unnamed-button", list(m.unnamed), m.unnamed.length);
+  if (m.fields.length) hit("unlabelled-field", list(m.fields), m.fields.length);
+  if (bare && bare.all > 200 && bare.unseen > bare.all * 0.25) hit("hidden-at-rest", `${Math.round(100 * bare.unseen / bare.all)}% of the text on the page is transparent with scripts off`);
+  const { surf } = m;
+  const vio = surf.gradients.filter((g) => g.stops.length > 1 && g.stops.some((c) => c[3] > 0.3 && isAiViolet(ok(c))));
+  if (vio.length) hit("ai-gradient", list(vio.map((g) => g.n)), vio.length);
+  const clip = m.texts.filter((t2) => t2.clip && /gradient/.test(t2.bgImage));
+  if (clip.length) hit("gradient-text", list(clip.map((t2) => t2.t)), clip.length);
+  if (surf.orbs.length) hit("glow-orb", list(surf.orbs), surf.orbs.length);
+  const glow = surf.glow.filter((g) => ok(g.c).c > 0.09);
+  if (glow.length) hit("glow-shadow", list(glow.map((g) => g.n)), glow.length);
+  if (surf.glass >= 2) hit("glass-card", void 0, surf.glass);
+  const st = surf.stripes.filter((s) => s.c[3] > 0.5 && ok(s.c).c > 0.06);
+  if (st.length) hit("side-stripe", list(st.map((s) => s.n)), st.length);
+  if (surf.hard.length >= 2) hit("kit-brutalism", list(surf.hard), surf.hard.length);
+  const rad = Object.entries(surf.radii).map(([r, n]) => [+r, n]).sort((a, b) => b[1] - a[1]);
+  const nr = rad.reduce((a, [, n]) => a + n, 0);
+  if (nr >= 8 && surf.boxes >= 3 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit("uniform-radius", `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
+  const page = ok(m.page), area = m.W * m.height;
+  const spots = m.fills.filter((f3) => f3.a < area * 0.25).map((f3) => ({ ...f3, k: ok(f3.c) })).filter((f3) => f3.k.c > 0.07);
+  const inks = m.texts.map((t2) => ok(t2.raw)).filter((k) => k.c > 0.07);
+  if (page.l < 0.24) {
+    const neon = [...spots.map((s) => s.k), ...inks].filter((k) => k.l > 0.75 && k.c > 0.13 && (k.h > 90 && k.h < 215));
+    const hues = new Set([...spots.map((s) => s.k), ...inks].map((k) => Math.round(k.h / 40)));
+    if (neon.length >= 2 && hues.size <= 2 && m.picture < 0.2) hit("neon-on-black", `${hx(m.page)} with ${hueName(neon[0].h)}`, 1);
+  }
+  const cream = isCream(page) && page.c < 0.035;
+  if (cream) {
+    const clay = [...spots.map((s) => s.k), ...inks].some(isClay);
+    if (clay && m.h1?.serif) hit("cream-serif-clay", `${hx(m.page)}, ${m.h1.face}, clay accent`);
+    else hit("cream-paper", hx(m.page));
+  }
+  if (m.h1) {
+    const f3 = m.h1.face.replace(/ variable$|-variable$/, "").replace(/^__|_[0-9a-f]{6}$/g, "").replace(/_/g, " ");
+    if (REFLEX_FACES.includes(f3)) hit("reflex-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
+    else if (WORN_FACES.includes(f3)) hit("worn-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
+    if (m.h1.odd.length) hit("accent-word", list(m.h1.odd));
+  }
+  const brows = m.above.filter((a) => !a.link || a.pill);
+  const pill = brows.find((a) => a.pill && a.first);
+  if (pill) hit("hero-pill", pill.t);
+  const eb = brows.filter((a) => a !== pill);
+  if (eb.length >= 2 || eb.some((a) => a.first)) hit("eyebrow", list(eb.map((a) => `\u201C${a.t}\u201D over \u201C${a.h}\u201D`)), eb.length);
+  const caps = m.texts.filter((t2) => t2.caps && t2.track >= 0.04 && t2.size <= 15 && t2.chars > 2);
+  if (caps.length >= 3) hit("tracked-caps", list(caps.map((t2) => t2.t.slice(0, 30))), caps.length);
+  const mono = m.texts.filter((t2) => /mono|courier|consol|menlo/.test(t2.face) && !t2.code && t2.size < 18 && /[a-z]{3}/i.test(t2.t) && !/^[\d\s.,:%$€£₹+−-]+\w{0,4}$/.test(t2.t));
+  if (mono.length >= 4 && !/mono|courier|consol|menlo/.test(m.bodyFace || "")) hit("mono-costume", list(mono.map((t2) => t2.t.slice(0, 30))), mono.length);
+  if (m.trios.length) hit("card-trio", list(m.trios.map((t2) => t2.join(" / "))), m.trios.length);
+  if (m.tiles.length >= 2) hit("icon-tile", list(m.tiles), m.tiles.length);
+  if (m.nested.length >= 2) hit("nested-cards", list(m.nested), m.nested.length);
+  const kpi = m.kpis.find((k) => k.y < m.H * 0.6 && k.n >= 3);
+  if (kpi) hit("kpi-row", kpi.t.join(" / "));
+  if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit("ruled-ledger", `${surf.hairlines} hairline rows outside a table`, 1);
+  if (surf.dots >= 2) hit("status-dot", void 0, surf.dots);
+  if (m.chrome) hit("fake-chrome");
+  if (m.grids.length) hit("grid-backdrop", list(m.grids), m.grids.length);
+  if (m.pillNav.length) hit("pill-nav", list(m.pillNav), m.pillNav.length);
+  if (m.tiers.length) hit("stock-pricing", m.tiers[0].join(" / "));
+  const side = m.heads.filter((x) => x.tag === "H2").map((x, i, all3) => !x.pic || i && x.y - all3[i - 1].y < 200 ? null : x.pic === "left" ? 1 : 0);
+  let run = 1, best2 = 1;
+  for (let i = 1; i < side.length; i++) {
+    run = side[i] !== null && side[i - 1] !== null && side[i] !== side[i - 1] ? run + 1 : 1;
+    best2 = Math.max(best2, run);
+  }
+  if (best2 >= 4) hit("zigzag", `${best2} sections in a row swap sides`, best2);
+  if (m.loops?.length) hit("no-reduced-motion", `still moving with reduced motion on: ${list(m.loops)}`, m.loops.length);
+  if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list(m.unseen)}`, m.unseen.length);
+  const h = m.h1;
+  if (h && /center/.test(h.align) && h.y < m.H * 0.6) {
+    const near2 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
+    if (near2.length >= 2) hit("centred-stack", near2.slice(0, 2).map((a) => a.t).join(" + "));
+  }
+  const seen = /* @__PURE__ */ new Set();
+  const stock = m.actions.filter((a) => isStockCta(a.t));
+  for (const a of stock) seen.add(a.t.toLowerCase().replace(/\W+$/, ""));
+  if (seen.size >= 2) hit("two-cta", [...seen].slice(0, 4).join(" | "), stock.length);
+  const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2);
+  if (arr.length >= 2) hit("glued-arrow", list(arr.map((a) => a.t)), arr.length);
+  const lines2 = m.texts;
+  const dots = lines2.filter((t2) => dotChain(t2.t));
+  if (dots.length) hit("dot-meta", list(dots.map((t2) => t2.t)), dots.length);
+  const num2 = lines2.filter((t2) => isFalseNumber(t2.t));
+  if (new Set(num2.map((t2) => t2.t)).size >= 2) hit("false-numbering", list(num2.map((t2) => t2.t)), num2.length);
+  const two = m.heads.filter((x) => isTwoBeat(x.t));
+  if (two.length) hit("two-beat-heading", list(two.map((x) => x.t)), two.length);
+  const raw = lines2.filter((t2) => !t2.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t2.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t2.t)));
+  if (raw.length) hit("residue", list(raw.map((t2) => t2.t)), raw.length);
+  const em = lines2.filter((t2) => onlyEmoji(t2.t) || /^h\d$/.test(t2.tag) && leadsWithEmoji(t2.t));
+  if (em.length) hit("emoji-icon", list(em.map((t2) => t2.t)), em.length);
+  if (lines2.some((t2) => hasSparkle(t2.t))) hit("ai-sparkle");
+  if (/\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.test(m.words)) hit("logo-strip", /\b(?:trusted|loved|used) by\b.{0,60}/i.exec(m.words)[0]);
+  for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
+  if (m.transAll >= 5) hit("transition-all", void 0, m.transAll);
+  return out;
+}
+function halfDone({ prop, dur, delay, ease }) {
+  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at3 = (l, i) => l[i % l.length];
+  let worst = 0;
+  cut(prop).forEach((p, i) => {
+    if (!/^(?:all|transform|translate|scale|rotate|opacity|background|background-color|color|box-shadow|border-color|filter)$/.test(p)) return;
+    const d = time3(at3(D, i)), e = at3(E, i);
+    if (!d) return;
+    let t2 = 0.5, m;
+    if (m = /cubic-bezier\(([^)]+)\)/.exec(e)) {
+      const [x1, y1, x2, y2] = m[1].split(",").map(Number), f3 = (a, b, u) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+      for (let u = 0; u <= 1; u += 5e-3) if (f3(y1, y2, u) >= 0.5) {
+        t2 = f3(x1, x2, u);
+        break;
+      }
+    } else if (m = /linear\((.+)\)/.exec(e)) {
+      const v = m[1].split(",").map((x) => parseFloat(x)), k = v.findIndex((x) => x >= 0.5);
+      if (k > 0) t2 = (k - 1 + (0.5 - v[k - 1]) / (v[k] - v[k - 1])) / (v.length - 1);
+    } else t2 = { ease: 0.29, "ease-in": 0.68, "ease-out": 0.32, "ease-in-out": 0.5 }[e] ?? 0.5;
+    worst = Math.max(worst, Math.max(0, time3(at3(W, i))) + d * t2);
+  });
+  return Math.round(worst);
+}
+function fingerprint(m) {
+  const page = ok(m.page);
+  const acc = page.c > 0.08 ? page : m.fills.map((f3) => ({ k: ok(f3.c), a: f3.a })).filter((f3) => f3.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
+  return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? "white" : page.l > 0.5 && page.c > 0.1 ? "saturated" : page.l > 0.85 ? "light tint" : page.l < 0.35 ? "dark" : "mid", display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : "none", hero: m.h1 ? /center/.test(m.h1.align) ? "centred" : m.h1.x > m.W * 0.4 ? "right" : "left" : "none", headline: m.h1 ? Math.round(m.h1.size) : 0 };
+}
+function boldness(m) {
+  const body = m.texts.filter((t2) => t2.size >= 13 && t2.size <= 20).map((t2) => t2.size).sort((a, b) => a - b);
+  const mid = body[body.length >> 1] || 16;
+  const top = m.texts.filter((t2) => t2.y < m.H).reduce((a, t2) => Math.max(a, t2.size), 0);
+  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.max(m.vivid || 0, Math.min(1, m.fills.filter((f3) => ok(f3.c).c > 0.06).reduce((a, f3) => a + f3.a, 0) / (m.W * m.height))).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
+  const thin = [];
+  if (m.pictureAll < 0.15 && !m.table) thin.push("nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)");
+  if (page_quiet(m, r)) thin.push("almost no colour");
+  if (r.typeRatio < 4.5) thin.push(`the largest type is only ${r.typeRatio}x the text`);
+  const same = {};
+  for (const h of m.heads.filter((x) => x.tag === "H2")) {
+    const k = `${Math.round(h.x / 40)}|${Math.round(h.s)}`;
+    same[k] = (same[k] || 0) + 1;
+  }
+  const rep = Math.max(0, ...Object.values(same));
+  if (rep >= 4) thin.push(`${rep} sections open the same way: same heading, same size, same place`);
+  return { ...r, thin };
+}
+function finish2() {
+  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const els = [...document.body.querySelectorAll("*")].filter((e) => !e.closest('script,style,noscript,template,[aria-hidden="true"]')).slice(0, 6e3);
+  const on = (e) => {
+    const b = e.getBoundingClientRect();
+    return b.width > 2 && b.height > 2 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  };
+  const words = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+  const q = (e) => `\u201C${(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 36)}\u201D`;
+  const cell = 20, cols = Math.ceil(W / cell), full = document.documentElement.scrollHeight, rows = Math.ceil(full / cell), grid = new Uint8Array(cols * rows);
+  const mark = (r) => {
+    for (let y = Math.max(0, Math.floor((r.top + scrollY) / cell)); y < Math.min(rows, Math.ceil((r.bottom + scrollY) / cell)); y++) for (let x = Math.max(0, Math.floor(r.left / cell)); x < Math.min(cols, Math.ceil(r.right / cell)); x++) grid[y * cols + x] = 1;
+  };
+  const tight = [], clash = [], jam = [], cut = [];
+  for (const e of document.querySelectorAll("h1,h2,h3,p,span,b,strong,div,a")) {
+    const s = getComputedStyle(e), size = parseFloat(s.fontSize);
+    if (size < 28 || e.closest("svg") || !words(e).length || !on(e)) continue;
+    const font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`;
+    cx.font = font;
+    const g = [], r = document.createRange();
+    for (const n2 of words(e)) for (let i = 0; i < Math.min(n2.length, 160); i++) {
+      const ch = n2.data[i];
+      if (!ch.trim()) continue;
+      r.setStart(n2, i);
+      r.setEnd(n2, i + 1);
+      const b = r.getBoundingClientRect();
+      if (!b.width) continue;
+      const up = s.textTransform === "uppercase" ? ch.toUpperCase() : ch, m = cx.measureText(up), k = m.width ? (b.width - (parseFloat(s.letterSpacing) || 0)) / m.width : 1;
+      g.push([b.left, b.right, b.top, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent, up, 0, 0, k]);
+    }
+    const meet = (a, c) => {
+      if (a[8] < 0.96 || a[8] > 1.04) return false;
+      const w = Math.ceil(size * 2.4), h = Math.ceil(size * 1.6);
+      cx.canvas.width = w;
+      cx.canvas.height = h;
+      cx.font = font;
+      const x = size * 0.2, y = size * 1.15;
+      cx.fillText(a[5], x, y);
+      cx.globalCompositeOperation = "source-in";
+      cx.fillText(c[5], x + c[0] - a[0], y);
+      cx.globalCompositeOperation = "source-over";
+      const d = cx.getImageData(0, 0, w, h).data;
+      let n2 = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 70) n2++;
+      return n2 >= size * 0.06;
+    };
+    const n = g.filter((a, i) => {
+      const c = g[i + 1];
+      return c && c[2] === a[2] && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(a[5]) && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(c[5]) && !/^(?:f|r|t)$/.test(a[5]) && c[0] - a[1] < size * 0.05 && meet(a, c);
+    }).length;
+    if (n >= 2 && s.fontStyle === "normal" && !/script|cursive/i.test(s.fontFamily)) clash.push(q(e));
+    const hit = g.find((a) => a[4] > size * 0.08 && g.some((b) => b[2] > a[2] + size * 0.5 && b[2] < a[2] + size * 1.6 && b[0] < a[1] - 1 && b[1] > a[0] + 1 && a[4] + b[3] > b[2] - a[2] + 1));
+    if (hit) tight.push(q(e));
+  }
+  for (const e of els) {
+    if (!on(e)) continue;
+    const s = getComputedStyle(e), b = e.getBoundingClientRect();
+    const none = (c) => /^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(c);
+    let under = e.parentElement;
+    while (under && none(getComputedStyle(under).backgroundColor)) under = under.parentElement;
+    const clear = none(s.backgroundColor) || s.backgroundColor === (under ? getComputedStyle(under).backgroundColor : "rgb(255, 255, 255)"), rim = ["Left", "Right"].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none").length;
+    const own2 = words(e), rects = own2.flatMap((n) => {
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      return [...r.getClientRects()];
+    });
+    rects.forEach(mark);
+    if (/^(?:img|svg|canvas|video|input|select|textarea|button|iframe|picture)$/i.test(e.tagName) || (!clear || rim) && b.width < W * 0.9) mark(b);
+    if (rects.length && (!clear || rim === 2) && !/^inline/.test(s.display) && b.width < W * 0.9 && !e.closest("svg,code,pre,input") && !/^skip /i.test(e.textContent.trim())) {
+      const l = Math.min(...rects.map((r) => r.left)) - b.left, rt = b.right - Math.max(...rects.map((r) => r.right));
+      if (own2.map((n) => n.data).join("").trim().length > 5 && Math.min(l, rt) < 5 && Math.min(l, rt) > -2 && (l < 5 || /right|end/.test(s.textAlign))) jam.push(q(e));
+    }
+    if (/^(?:a|button|input|select)$/i.test(e.tagName) && b.left < W - 4 && b.right > W + 4 && b.width < W) {
+      let roll = false;
+      for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) && p !== document.body && p !== document.documentElement) roll = true;
+      if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
+    }
+  }
+  if (W >= 1200) for (const box of document.querySelectorAll("*")) {
+    if (box.scrollWidth <= box.clientWidth + 8 || box.clientWidth < 300) continue;
+    const s = getComputedStyle(box);
+    if (!/auto|scroll/.test(s.overflowX) || s.scrollSnapType !== "none" || !on(box)) continue;
+    const edge = box.getBoundingClientRect().right, lost2 = [...box.querySelectorAll("td a,td button,th button,td input,td select")].filter((e) => on(e) && e.getBoundingClientRect().right > edge + 4);
+    if (lost2.length) {
+      out.push(`${lost2.length} control${lost2.length > 1 ? "s" : ""} in a table sit${lost2.length > 1 ? "" : "s"} past the edge of the box it scrolls in: \u201C${(lost2[0].innerText || lost2[0].getAttribute("aria-label") || lost2[0].tagName).trim().slice(0, 30)}\u201D. On a screen this wide, make the table fit`);
+      break;
+    }
+  }
+  const slim = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < (e.matches("select") || e.maxLength > 0 && e.maxLength < 5 ? 40 : 72)).map((e) => e.name || e.id || e.type);
+  if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(", ")}`);
+  const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute("src") && on(i)).map((i) => i.getAttribute("src").slice(0, 60));
+  if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(", ")}`);
+  for (const e of document.querySelectorAll('[aria-hidden="true"],[aria-hidden="true"] *')) {
+    const s = getComputedStyle(e), b = e.getBoundingClientRect();
+    if (on(e) && b.width < W * 0.9 && (!/^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(s.backgroundColor) || s.backgroundImage !== "none" || /^(?:svg|img|canvas|video)$/i.test(e.tagName))) mark(b);
+  }
+  for (const e of els) if (getComputedStyle(e).position === "sticky" && e.offsetHeight > H * 0.5 && e.parentElement.offsetHeight > e.offsetHeight * 1.3) {
+    const b = e.parentElement.getBoundingClientRect();
+    mark({ top: b.top, bottom: b.bottom, left: Math.max(0, b.left), right: b.right });
+  }
+  const links = [...document.querySelectorAll("a[href]")].filter(on), dead = links.filter((a) => {
+    const h = a.getAttribute("href");
+    if (h === "#" || /^javascript:/i.test(h)) return true;
+    return /^#./.test(h) && h !== "#top" && !/^#[!/]/.test(h) && !document.getElementById(decodeURIComponent(h.slice(1))) && !document.getElementsByName(h.slice(1)).length;
+  });
+  if (dead.length) out.push(`${dead.length} link${dead.length > 1 ? "s go" : " goes"} nowhere: ${[...new Set(dead.map(q))].slice(0, 3).join(", ")}`);
+  if (W < 500) {
+    const wrap = [...document.querySelectorAll("a,button")].filter((e) => {
+      if (!on(e) || e.children.length > 1 || e.closest("p,li p")) return false;
+      const t2 = e.textContent.trim();
+      if (!t2 || t2.split(/\s+/).length > 3 || t2.length > 22) return false;
+      const w = document.createTreeWalker(e, 4);
+      let two = false;
+      while (w.nextNode()) {
+        if (!w.currentNode.data.trim() || !on(w.currentNode.parentElement)) continue;
+        const r = document.createRange();
+        r.selectNodeContents(w.currentNode);
+        const k = [...r.getClientRects()].filter((z) => z.width > 4);
+        if (k.length > 1 && k.at(-1).top > k[0].top + 8 && k.every((z) => z.left >= 0 && z.right <= W + 4)) two = true;
+      }
+      return two;
+    }).map(q);
+    if (wrap.length) out.push(`a short label breaks onto two lines: ${[...new Set(wrap)].slice(0, 3).join(", ")}`);
+    const zoom = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|submit|button|image|reset)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16);
+    if (zoom.length) out.push(`an iPhone will zoom in when ${zoom.length > 1 ? `these ${zoom.length} fields are` : "this field is"} tapped, because the text in ${zoom.length > 1 ? "them" : "it"} is under 16px: ${zoom.slice(0, 3).map((e) => e.name || e.id || e.type).join(", ")}`);
+  }
+  for (const t2 of document.querySelectorAll("table")) {
+    const body = [...t2.querySelectorAll("tbody tr")];
+    if (body.length < 6 || !on(t2)) continue;
+    for (let c = 0; c < (body[0].cells?.length || 0); c++) {
+      const v = body.map((r) => r.cells[c]?.textContent.trim());
+      if (v[0] && v.every((x) => x === v[0])) {
+        out.push(`a table column says \u201C${v[0].slice(0, 24)}\u201D in all ${v.length} rows; say it once above the table`);
+        break;
+      }
+    }
+  }
+  const lum = (c) => {
+    const m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(c);
+    return m && m[4] !== "0" ? (0.21 * m[1] + 0.72 * m[2] + 0.07 * m[3]) / 255 : null;
+  }, ground = lum(getComputedStyle(document.body).backgroundColor) ?? lum(getComputedStyle(document.documentElement).backgroundColor);
+  if (ground !== null && ground < 0.2 && /^(?:normal|light)$/.test(getComputedStyle(document.documentElement).colorScheme) && [...document.querySelectorAll("input,select,textarea")].some(on)) out.push("the page is dark but does not say so: add color-scheme: dark, or fields and scrollbars may be drawn light");
+  const span = Math.min(rows, Math.floor(H * 0.85 / cell));
+  let gap = null;
+  for (let y = 0; y + span <= rows; y += 2) {
+    let n = 0;
+    for (let i = y * cols; i < (y + span) * cols; i++) n += grid[i];
+    const share = n / (span * cols);
+    if (!gap || share < gap[0]) gap = [share, y * cell];
+  }
+  const say = (a) => [...new Set(a)].slice(0, 3).join(", ");
+  if (tight.length) out.push(`lines of a heading touch each other: ${say(tight)}. Open the line height a little, or re-break the line`);
+  if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
+  if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
+  if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
+  const label = (e) => `\u201C${(e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, faint = (e) => {
+    for (let n = e; n && n !== document.body; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) < 0.05) return n;
+    return null;
+  };
+  const rules = [];
+  const walk = (list) => {
+    for (const r of list) {
+      if (r.selectorText) rules.push(r);
+      if (r.cssRules?.length) walk(r.cssRules);
+    }
+  };
+  for (const sh of document.styleSheets) try {
+    walk(sh.cssRules);
+  } catch {
+  }
+  const shows = rules.filter((r) => {
+    const o = r.style?.opacity, v = r.style?.visibility;
+    return o && parseFloat(o) > 0.05 || v === "visible";
+  }).flatMap((r) => r.selectorText.split(/,(?![^(]*\))/).map((x) => x.trim()));
+  const reach = (e, re2) => shows.some((sel) => {
+    if (!re2.test(sel)) return false;
+    try {
+      return e.matches(sel.replace(/:(?:hover|focus-within|focus-visible|focus|active)/g, "") || "*");
+    } catch {
+      return false;
+    }
+  });
+  const ghost = [], hover = [];
+  for (const e of document.querySelectorAll('a[href],button,summary,select,textarea,input:not([type=hidden]),[tabindex="0"]')) {
+    if (e.closest("[inert]") || e.disabled || e.tabIndex < 0) continue;
+    const b = e.getBoundingClientRect(), st = getComputedStyle(e);
+    if (b.width < 8 || b.height < 8 || st.visibility === "hidden" || b.right < 0 || b.bottom + scrollY < 0) continue;
+    const f3 = faint(e);
+    if (!f3 || /^input$/i.test(e.tagName) && (e.labels?.length || e.parentElement.children.length > 1)) continue;
+    const kin = [f3, e];
+    if (kin.some((x) => reach(x, /:focus/))) continue;
+    (kin.some((x) => reach(x, /:hover/)) ? hover : ghost).push(label(e));
+  }
+  if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
+  if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
+  const torn = els.filter((e) => words(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words(e).map((n) => n.data).join("")));
+  if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q))}. Set it to 0 for this language`);
+  if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
+  return out;
+}
+function moving() {
+  const travel = /^(?:transform|translate|scale|rotate|left|right|top|bottom|offsetDistance|marginLeft|marginTop|backgroundPosition(?:X|Y)?)$/;
+  return [...new Set((document.getAnimations?.() || []).filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && !/spin|load|progress|busy/i.test(`${a.animationName || ""} ${a.effect.target.className?.baseVal ?? a.effect.target.className}`) && a.effect.getKeyframes().some((k) => Object.keys(k).some((p) => travel.test(p)))).map((a) => `${a.effect.target.tagName.toLowerCase()} (${a.animationName || a.id || "script"})`))];
+}
+async function blindFocus(page, max = 14) {
+  await page.evaluate(() => {
+    document.activeElement?.blur?.();
+    scrollTo(0, 0);
+  });
+  const bad = [], seen = /* @__PURE__ */ new Set();
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(25);
+    const at3 = await page.evaluate(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body || e.tagName === "IFRAME") return null;
+      let b2 = e.getBoundingClientRect();
+      const l = e.labels?.[0]?.getBoundingClientRect();
+      if (l && (b2.width < 4 || getComputedStyle(e).opacity === "0")) b2 = l;
+      window.__at = e;
+      const near2 = 14, x = Math.max(0, b2.x - near2), y = Math.max(0, b2.y - near2);
+      return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near2 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near2 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
+    });
+    if (!at3) break;
+    if (seen.has(at3.key)) break;
+    seen.add(at3.key);
+    if (at3.clip.width < 8 || at3.clip.height < 8) continue;
+    const opts = { clip: at3.clip, animations: "disabled", caret: "hide", scale: "css" };
+    const a = await page.screenshot(opts);
+    await page.evaluate(() => window.__at.blur());
+    await page.waitForTimeout(25);
+    const b = await page.screenshot(opts);
+    await page.evaluate(() => window.__at.focus({ preventScroll: true }));
+    if (a.equals(b)) bad.push(at3.n);
+  }
+  await page.evaluate(() => {
+    document.activeElement?.blur?.();
+    scrollTo({ top: 0, behavior: "instant" });
+  });
+  await page.waitForTimeout(120);
+  return bad;
+}
+async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync4(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
+  if (!url2) throw new Error(`Nothing to open at ${target}`);
+  const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
+  const { chromium } = await findPlaywright();
+  const browser = await chromium.launch();
+  try {
+    const open2 = async (width, height, extra = {}) => {
+      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? "no-preference" : "reduce", ...extra });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(timeout);
+      await page.addInitScript(() => {
+        try {
+          window.__shift = 0;
+          let quiet = false;
+          addEventListener("scroll", () => {
+            quiet = true;
+          }, { once: true });
+          new PerformanceObserver((l) => {
+            if (!quiet) {
+              for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value;
+            }
+          }).observe({ type: "layout-shift", buffered: true });
+        } catch {
+        }
+      });
+      page.on("pageerror", (e) => crashes.add(String(e.message || e).split("\n")[0].slice(0, 160)));
+      await page.goto(url2, { waitUntil: "load", timeout }).catch((e) => {
+        if (mine && /Timeout/.test(e.message)) throw new Error(`${target} never finished loading in ${timeout / 1e3}s. Most often a script on it never ends (a loop whose condition never turns false), or a file it asks for never answers.`);
+        throw e;
+      });
+      await page.waitForLoadState("networkidle", { timeout: 6e3 }).catch(() => {
+      });
+      if (extra.javaScriptEnabled !== false) {
+        await page.addStyleTag({ content: "*{content-visibility:visible!important}" }).catch(() => {
+        });
+        await page.evaluate(async () => {
+          await document.fonts?.ready;
+          const h = Math.min(document.documentElement.scrollHeight, 2e4);
+          for (let y = 0; y < h; y += innerHeight * 0.8) {
+            scrollTo(0, y);
+            await new Promise((r) => setTimeout(r, 60));
+          }
+          scrollTo(0, 0);
+          for (const a of document.getAnimations?.() || []) {
+            try {
+              if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish();
+            } catch {
+            }
+          }
+          await new Promise((r) => setTimeout(r, 500));
+        });
+      }
+      return { page, ctx };
+    };
+    const said = {}, faults = [];
+    const shots = [];
+    if (out) mkdirSync2(out, { recursive: true });
+    const snap = async (page, name, fullPage) => {
+      if (out) {
+        const p = join2(resolve2(out), name);
+        await page.screenshot({ path: p, fullPage, animations: "disabled" });
+        shots.push(p);
+      }
+    };
+    const view = async (label, w, h, extra) => {
+      const { page, ctx } = await open2(w, h, extra);
+      const m2 = await page.evaluate(measure);
+      m2.loops = await page.evaluate(moving);
+      if (label === "desktop") {
+        m2.shift = await page.evaluate(() => window.__shift || 0);
+        if (m2.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m2.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`);
+      }
+      Object.assign(said, waivers(await page.evaluate(notes)));
+      for (const f3 of await page.evaluate(finish2)) faults.push(`${f3} [${label}]`);
+      await snap(page, `${label}.png`, true);
+      await snap(page, label === "desktop" ? "first-screen.png" : "phone-top.png", false);
+      if (label === "desktop") m2.unseen = await blindFocus(page).catch(() => []);
+      await paint(page, m2);
+      await ctx.close();
+      return m2;
+    };
+    const atRest = async () => {
+      const { page, ctx } = await open2(1440, 900, { javaScriptEnabled: false });
+      const r = await page.evaluate(() => {
+        let all3 = 0, unseen = 0;
+        const w = document.createTreeWalker(document.body, 4);
+        while (w.nextNode()) {
+          const e = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length;
+          if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"]')) continue;
+          let gone = false, off = false;
+          for (let p = e; p; p = p.parentElement) {
+            const s = getComputedStyle(p);
+            if (s.display === "none") off = true;
+            if (+s.opacity < 0.05) gone = true;
+          }
+          if (off) continue;
+          all3 += n;
+          if (gone) unseen += n;
+        }
+        return { all: all3, unseen };
+      }).catch(() => null);
+      const list = await page.evaluate(() => [...document.querySelectorAll("a,button,[role=button],summary,input,select")].slice(0, 400).map((e) => [e, getComputedStyle(e)]).filter(([e, s]) => s.transitionDuration !== "0s" && e.getBoundingClientRect().width > 8).map(([e, s]) => ({ n: (e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).trim().replace(/\s+/g, " ").slice(0, 28), prop: s.transitionProperty, dur: s.transitionDuration, delay: s.transitionDelay, ease: s.transitionTimingFunction }))).catch(() => []);
+      const late = list.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms);
+      if (late.length) faults.push(`${late.length === 1 ? "a control answers" : `${late.length} controls answer`} late: \u201C${late[0].n}\u201D is only half way after ${late[0].ms}ms. Aim for 70; start fast and land softly`);
+      await ctx.close();
+      return r;
+    };
+    const [m, ph, bare] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
+    if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
+    const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
+    const source = url2.startsWith("file:") ? lintSource(readFileSync5(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
+    const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
+    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
+  } finally {
+    await browser.close();
+  }
+}
+var large, unit, ok, hx, SLICE, page_quiet, SOURCE_TOO, notes;
+var init_look = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/look.mjs"() {
+    init_rules();
+    init_copy();
+    init_voices();
+    init_stranger();
+    init_grounds();
+    init_color();
+    init_lint();
+    large = (t2) => t2.size >= 24 || t2.size >= 18.66 && t2.weight >= 700;
+    unit = (rgb) => rgb.slice(0, 3).map((v) => v / 255);
+    ok = (rgb) => rgbToOklch(unit(rgb));
+    hx = (rgb) => toHex(unit(rgb));
+    SLICE = 8e3;
+    page_quiet = (m, r) => {
+      const big = m.texts.filter((t2) => t2.size >= 22).map((t2) => ok(t2.raw).c).sort((a, b) => a - b);
+      return r.colourShare < 0.06 && ok(m.page).c < 0.03 && (big[big.length >> 1] || 0) < 0.08;
+    };
+    SOURCE_TOO = /* @__PURE__ */ new Set(["no-reduced-motion", "focus-removed"]);
+    notes = () => {
+      const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
+      while (w.nextNode()) out.push(w.currentNode.data);
+      return [...out, ...[...document.querySelectorAll("style,script:not([src])")].map((e) => e.textContent)].filter((t2) => t2.includes("antislop-allow")).join("\n");
+    };
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/adopt.mjs
+var adopt_exports = {};
+__export(adopt_exports, {
+  adopt: () => adopt,
+  roles: () => roles
+});
+import { existsSync as existsSync6 } from "node:fs";
+import { resolve as resolve4 } from "node:path";
+import { pathToFileURL as pathToFileURL3 } from "node:url";
+function read() {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 1;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  const px2 = (c) => {
+    cx.clearRect(0, 0, 1, 1);
+    cx.fillStyle = "#000";
+    cx.fillStyle = c;
+    cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    return d[3] < 128 ? null : `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  };
+  const add = (o, k, v) => {
+    if (k) o[k] = (o[k] || 0) + v;
+  }, W = innerWidth, H = Math.min(document.documentElement.scrollHeight, innerHeight * 8);
+  const fills = {}, inks = {}, lines2 = {}, acts = {}, faces = {}, heads = [], sizes = {}, r1 = {}, r2 = {}, dur = {}, ease = {}, gaps = {}, shadows = {};
+  for (const e of [document.body, ...document.body.querySelectorAll("*")].slice(0, 9e3)) {
+    if (e.closest("svg,script,style,noscript,iframe")) continue;
+    const s = getComputedStyle(e), b = e.getBoundingClientRect();
+    if (b.width < 2 || b.height < 2 || b.top + scrollY > H || s.visibility === "hidden" || +s.opacity < 0.1) continue;
+    const talk = e.closest('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i]');
+    if (talk && !/^(?:BODY|HTML|MAIN)$/.test(talk.tagName) && talk.offsetHeight < innerHeight * 1.1) continue;
+    const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px2(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
+    if (bg && b.width > 60) add(fills, bg, area);
+    const t2 = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act = e.closest("a,button,[role=button]");
+    if (t2 && size >= 22) add(inks, px2(s.color), t2.length * 3);
+    if (t2) {
+      const fam = s.fontFamily;
+      if (!act || e.closest("p,li")) add(inks, px2(s.color), t2.length);
+      add(faces, fam, t2.length);
+      add(sizes, size, t2.length);
+      if (size >= 22 && b.width > 40) heads.push({ size, fam, w: +s.fontWeight, tr: (parseFloat(s.letterSpacing) || 0) / size, lh: (parseFloat(s.lineHeight) || size * 1.2) / size, n: t2.length });
+      if (e.closest("a") && !bg) {
+        const c = px2(s.color);
+        add(acts, `link|${c}|${c}`, t2.length);
+      }
+    }
+    if (/^(?:A|BUTTON)$/.test(e.tagName) && b.height >= 26 && b.height <= 80 && b.width >= 44 && b.width < 420) {
+      if (bg) add(acts, `fill|${bg}|${px2(s.color)}`, 30);
+      if (bg || parseFloat(s.borderTopWidth)) add(r1, parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 ? 999 : Math.round(parseFloat(s.borderTopLeftRadius)), 1);
+    } else if (b.width > 160 && b.height > 90 && b.width < W * 0.9 && (bg || parseFloat(s.borderTopWidth) || s.boxShadow !== "none" || s.overflow !== "visible")) add(r2, Math.round(parseFloat(s.borderTopLeftRadius)), 1);
+    if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines2, px2(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
+    if (s.transitionDuration !== "0s") {
+      const d = parseFloat(s.transitionDuration) * (/ms/.test(s.transitionDuration.split(",")[0]) ? 1 : 1e3);
+      if (d) {
+        add(dur, Math.round(d), 1);
+        add(ease, s.transitionTimingFunction.split(/,(?![^(]*\))/)[0], 1);
+      }
+    }
+    if (s.boxShadow !== "none") add(shadows, s.boxShadow.slice(0, 120), 1);
+    if (/flex|grid/.test(s.display) && parseFloat(s.columnGap)) add(gaps, parseFloat(s.columnGap), 1);
+  }
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
+  return { title: document.title, page: px2(getComputedStyle(document.body).backgroundColor) || px2(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines2).slice(0, 5), acts: [...top(acts).filter(([k]) => k[0] === "f").slice(0, 12), ...top(acts).filter(([k]) => k[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
+}
+async function painted(page, ctx) {
+  const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: 0, width: 1440, height: Math.min(3600, await page.evaluate(() => document.documentElement.scrollHeight)) } })).toString("base64"), blank3 = await ctx.newPage();
+  return blank3.evaluate(async (d) => {
+    const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), c = document.createElement("canvas");
+    c.width = 240;
+    c.height = Math.round(240 * i.height / i.width);
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.imageSmoothingEnabled = false;
+    x.drawImage(i, 0, 0, c.width, c.height);
+    const p = x.getImageData(0, 0, c.width, c.height).data, n = {};
+    for (let k = 0; k < p.length; k += 4) {
+      const h2 = `#${[p[k], p[k + 1], p[k + 2]].map((v2) => v2.toString(16).padStart(2, "0")).join("")}`;
+      n[h2] = (n[h2] || 0) + 1;
+    }
+    const [h, v] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+    return v > p.length / 4 * 0.3 ? h : null;
+  }, png);
+}
+function roles(m) {
+  const notes2 = [], L = (c) => lch(c), area = m.fills.reduce((a, [, n]) => a + n, 0) || 1, ground = m.painted || (m.fills[0] && m.fills[0][1] > area * 0.5 ? m.fills[0][0] : m.page), dark = L(ground).l < 0.5;
+  const inks = m.inks.map(([c]) => c).filter(Boolean), seen = inks.filter((c) => contrast(c, ground) >= 7), ink2 = seen.slice(0, 3).sort((p, q) => contrast(q, ground) - contrast(p, ground))[0] || (dark ? "#f5f5f5" : "#1a1a1a");
+  const muted = inks.find((c) => c !== ink2 && contrast(c, ground) < contrast(ink2, ground) * 0.8 && contrast(c, ground) >= 3 && L(c).c < 0.09) || hex({ ...L(ink2), l: L(ink2).l + (dark ? -0.22 : 0.24) });
+  const surface = m.fills.map(([c]) => c).find((c) => c !== ground && Math.abs(L(c).l - L(ground).l) < 0.14 && L(c).c < 0.06) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.06 : -0.03) });
+  const score = {};
+  for (const [k, n] of m.acts) {
+    const [how, c] = k.split("|");
+    if (c && c !== "null" && c !== "#0000ee" && L(c).c > 0.07) score[c] = (score[c] || 0) + n * (how === "fill" ? 3 : 0.4) * L(c).c;
+  }
+  const solid = m.acts.find(([k]) => k.startsWith("fill|") && contrast(k.split("|")[1], ground) > 6)?.[0].split("|")[1];
+  const accent = Object.entries(score).sort((a, b) => b[1] - a[1])[0]?.[0] || solid || ink2;
+  const given = m.acts.find(([k]) => k.startsWith(`fill|${accent}|`))?.[0].split("|")[2];
+  const accentInk = given && given !== "null" && contrast(given, accent) >= 4.5 ? given : contrast("#ffffff", accent) >= contrast("#111111", accent) ? "#ffffff" : "#111111";
+  const field = m.fills.find(([c, n]) => c !== ground && c !== surface && n > area * 0.01 && (L(c).c > 0.05 || Math.abs(L(c).l - L(ground).l) > 0.4))?.[0] || accent, fieldInk = contrast("#ffffff", field) >= contrast("#111111", field) ? "#ffffff" : "#111111";
+  const line = m.lines.map(([c]) => c).find((c) => c && contrast(c, ground) > 1.08 && contrast(c, ground) < 3) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.14 : -0.12), c: Math.min(0.02, L(ground).c) });
+  const t2 = { ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk };
+  for (const [a, b, min] of PAIRS) if (contrast(t2[a], t2[b]) < min) {
+    const was = t2[a], c = L(was), up = L(t2[b]).l < 0.55 ? 1 : -1, s = solve(c, t2[b], min + 0.05, up) ?? solve(c, t2[b], min + 0.05, -up);
+    if (s) {
+      t2[a] = hex(s);
+      notes2.push(`${a} was ${was}, ${contrast(was, t2[b]).toFixed(1)}:1 on ${b}; now ${t2[a]}`);
+    }
+  }
+  return { tokens: t2, notes: notes2 };
+}
+async function adopt(target, { name, timeout = 3e4 } = {}) {
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
+  if (!url2) throw new Error(`Nothing to open at ${target}`);
+  const { chromium } = await findPlaywright(), browser = await chromium.launch();
+  try {
+    const see = async (colorScheme) => {
+      const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "no-preference" }), p = await c.newPage();
+      p.setDefaultTimeout(timeout);
+      await p.goto(url2, { waitUntil: "load", timeout });
+      await p.waitForLoadState("networkidle", { timeout: 4e3 }).catch(() => {
+      });
+      await p.evaluate(async () => {
+        await document.fonts?.ready;
+        for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 7e3); y += 800) {
+          scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        scrollTo(0, 0);
+      });
+      const m = await p.evaluate(read);
+      m.painted = await painted(p, c).catch(() => null);
+      await c.close();
+      return m;
+    };
+    const [a, b] = await Promise.all([see("light"), see("dark")]);
+    if (a.words < 200) throw new Error(`${url2} showed almost no text, so it is probably a login wall or it blocked this browser (\u201C${a.title.slice(0, 60)}\u201D). Save the page and give the file instead.`);
+    const one = roles(a), two = roles(b), l1 = lch(one.tokens.ground).l, own2 = Math.abs(l1 - lch(two.tokens.ground).l) > 0.4;
+    const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
+    const body = near(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near(a.r1, () => true) ?? 4, c2 = near(a.r2, (n) => n > 0) ?? 0;
+    const small = near(a.dur, (n) => n <= 260) || 160, panel = near(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k]) => k).find((k) => /cubic|linear\(/.test(k)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
+    const label = name || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near(a.gaps, (n) => n >= 4 && n <= 40) || 16;
+    return {
+      id: label.toLowerCase().replace(/[^a-z\d]+/g, "-"),
+      name: `${label}, as read from its page`,
+      says: `Adopted from ${new URL(url2).hostname || "a local file"}`,
+      modes: ["persuade", "operate", "read", "experience"],
+      light: one.tokens,
+      ...own2 ? { dark: two.tokens } : {},
+      display: stack(head.fam, "sans-serif"),
+      body: stack(a.faces[0][0], "sans-serif"),
+      set: { weight: head.w, tracking: `${+head.tr.toFixed(3)}em`, leading: +Math.max(0.95, Math.min(1.3, head.lh)).toFixed(2) },
+      text: [rem(Math.max(12, body - 3)), rem(body), rem(Math.round(body * 1.35)), `clamp(${rem(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem(big)})`],
+      shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap % 5 === 0 && gap % 4 ? 5 : 4 },
+      motion: { press: Math.min(130, small), small, panel, out: curve, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
+      known: "Say, in one sentence, what you would recognise on their page with the logo covered.",
+      lazy: "the same colours on a page that could belong to anyone",
+      better: ["Keep their colour roles and corners. Take the idea and the layout from your own subject.", "Ask what their page does badly, and do that well."],
+      moves: `${small}ms for small answers, ${panel}ms for panels, as measured`,
+      never: "the name, logo, pictures, words or font files, unless they are yours. If this is not your company, change the hue: --pin hue=\u2026",
+      ours: one.notes.join("; ") || "nothing",
+      from: [`${url2}, ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}`]
+    };
+  } finally {
+    await browser.close();
+  }
+}
+var GENERIC, stack, near;
+var init_adopt = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/adopt.mjs"() {
+    init_look();
+    init_color();
+    init_houses();
+    GENERIC = /^(?:-apple-system|blinkmacsystemfont|system-ui|ui-[\w-]+|sans-serif|serif|monospace)$/i;
+    stack = (s, fallback) => {
+      const p = s.split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+      return { family: p[0], fallback: [...p.slice(1, 5).map((x) => /\s|\d/.test(x) && !GENERIC.test(x) ? `"${x}"` : x), ...p.some((x) => /^(?:sans-)?serif$/.test(x)) ? [] : [fallback]].filter((x, i, a) => a.indexOf(x) === i).join(", ") };
+    };
+    near = (list, ok2) => list.map(([k, n]) => [+k, n]).filter(([k]) => ok2(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
+  }
+});
+
 // mcp/stdio.mjs
-import { readFileSync as readFileSync7, writeFileSync as writeFileSync3, mkdirSync as mkdirSync4, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { readFileSync as readFileSync8, writeFileSync as writeFileSync4, mkdirSync as mkdirSync5, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join as join4 } from "node:path";
+import { join as join5 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
 var __create = Object.create;
 var __defProp2 = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getOwnPropNames2 = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
+    for (var keys = __getOwnPropNames2(from), i = 0, n = keys.length, key; i < n; i++) {
       key = keys[i];
       if (!__hasOwnProp.call(to, key) && key !== except) {
         __defProp2(to, key, {
@@ -3550,7 +6382,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack2, resolve5) {
+function isRecursive(inst, stack2, resolve6) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -3560,7 +6392,7 @@ function isRecursive(inst, stack2, resolve5) {
   let result = NONE;
   const check = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack2, resolve5);
+      const answer = isRecursive(child, stack2, resolve6);
       if (answer > result)
         result = answer;
     }
@@ -3571,7 +6403,7 @@ function isRecursive(inst, stack2, resolve5) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve5) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve6) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -3635,7 +6467,7 @@ function isRecursive(inst, stack2, resolve5) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve5 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve6 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack2, false) : ASSUMED);
       break;
     }
@@ -11895,14 +14727,14 @@ function inputRequiredRoundsExceededMessage(method, maxRounds) {
   return `Multi-round-trip request '${method}' still required input after ${maxRounds} rounds (inputRequired.maxRounds)`;
 }
 function sleep(ms, signal) {
-  return new Promise((resolve5, reject) => {
+  return new Promise((resolve6, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof SdkError ? signal.reason : new SdkError(SdkErrorCode.RequestTimeout, String(signal.reason)));
       return;
     }
     const timer = setTimeout(() => {
       signal?.removeEventListener("abort", onAbort);
-      resolve5();
+      resolve6();
     }, ms);
     const onAbort = () => {
       clearTimeout(timer);
@@ -12659,7 +15491,7 @@ var Protocol = class {
     const flowStartedAt = Date.now();
     let onAbort;
     let cleanupMessageId;
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve6, reject) => {
       const earlyReject = (error2) => {
         reject(error2);
       };
@@ -12734,7 +15566,7 @@ var Protocol = class {
             return;
           }
           validateStandardSchema(resultSchema, response.result).then((parseResult) => {
-            if (parseResult.success) resolve5(parseResult.data);
+            if (parseResult.success) resolve6(parseResult.data);
             else reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
           }, reject);
           return;
@@ -12762,7 +15594,7 @@ var Protocol = class {
             type: "result",
             result: response.result
           });
-          if (options?.allowInputRequired === true) return resolve5(manualInputRequiredValue(decoded));
+          if (options?.allowInputRequired === true) return resolve6(manualInputRequiredValue(decoded));
           const flow = {
             codec,
             request,
@@ -12775,7 +15607,7 @@ var Protocol = class {
             }, resultSchema, legOptions, acceptExtensionResultTypes)
           };
           const inputRequired$1 = decoded;
-          return resolve5(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
+          return resolve6(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
         }
         const result = decoded.result;
         validateStandardSchema(resultSchema, result).then((parseResult) => {
@@ -12784,7 +15616,7 @@ var Protocol = class {
               type: "result",
               result: response.result
             });
-            resolve5(parseResult.data);
+            resolve6(parseResult.data);
           } else {
             const error2 = new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`);
             scope?.end({
@@ -13705,15 +16537,15 @@ var PerRequestHTTPServerTransport = class {
     };
     if (isJSONRPCRequest(message)) {
       this._requestId = message.id;
-      let resolve5;
+      let resolve6;
       let reject;
       const promise = new Promise((promiseResolve, promiseReject) => {
-        resolve5 = promiseResolve;
+        resolve6 = promiseResolve;
         reject = promiseReject;
       });
       this._deferredResponse = {
         promise,
-        resolve: resolve5,
+        resolve: resolve6,
         reject,
         settled: false
       };
@@ -13858,10 +16690,10 @@ var PerRequestHTTPServerTransport = class {
   drained() {
     if (this.backlog() === 0) return Promise.resolve();
     if (this._drained === void 0) {
-      let resolve5;
+      let resolve6;
       this._drained = {
-        promise: new Promise((settle2) => resolve5 = settle2),
-        resolve: resolve5
+        promise: new Promise((settle2) => resolve6 = settle2),
+        resolve: resolve6
       };
     }
     return this._drained.promise;
@@ -16486,7 +19318,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, ref);
     const schOrFunc = root.refs[ref];
     if (schOrFunc) return schOrFunc;
-    let _sch = resolve5.call(this, root, ref);
+    let _sch = resolve6.call(this, root, ref);
     if (_sch === void 0) {
       const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
       const { schemaId } = this.opts;
@@ -16512,7 +19344,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
   function sameSchemaEnv(s1, s2) {
     return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
   }
-  function resolve5(root, ref) {
+  function resolve6(root, ref) {
     let sch;
     while (typeof (sch = this.refs[ref]) == "string") ref = sch;
     return sch || this.schemas[ref] || resolveSchema.call(this, root, ref);
@@ -17228,7 +20060,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     else if (typeof uri === "object") uri = parse3(serialize(uri, options), options);
     return uri;
   }
-  function resolve5(baseURI, relativeURI, options) {
+  function resolve6(baseURI, relativeURI, options) {
     const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
     const { parsed: baseParsed, malformedAuthorityOrPort: baseMalformed, malformedPercentEncoding: baseMalformedPercentEncoding, malformedSchemeSpecific: baseMalformedSchemeSpecific, malformedHost: baseMalformedHost, malformedScheme: baseMalformedScheme } = parseWithStatus(baseURI, schemelessOptions);
     const { parsed: relativeParsed, malformedAuthorityOrPort: relativeMalformed, malformedPercentEncoding: relativeMalformedPercentEncoding, malformedSchemeSpecific: relativeMalformedSchemeSpecific, malformedHost: relativeMalformedHost, malformedScheme: relativeMalformedScheme } = parseWithStatus(relativeURI, schemelessOptions);
@@ -17244,42 +20076,42 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     schemelessOptions.skipEscape = true;
     return serialize(resolved, schemelessOptions);
   }
-  function resolveComponent(base, relative2, options, skipNormalization) {
+  function resolveComponent(base, relative3, options, skipNormalization) {
     const target = {};
     if (!skipNormalization) {
       base = parse3(serialize(base, options), options);
-      relative2 = parse3(serialize(relative2, options), options);
+      relative3 = parse3(serialize(relative3, options), options);
     }
     options = options || {};
-    if (!options.tolerant && relative2.scheme) {
-      target.scheme = relative2.scheme;
-      target.userinfo = relative2.userinfo;
-      target.host = relative2.host;
-      target.port = relative2.port;
-      target.path = removeDotSegments(relative2.path || "");
-      target.query = relative2.query;
+    if (!options.tolerant && relative3.scheme) {
+      target.scheme = relative3.scheme;
+      target.userinfo = relative3.userinfo;
+      target.host = relative3.host;
+      target.port = relative3.port;
+      target.path = removeDotSegments(relative3.path || "");
+      target.query = relative3.query;
     } else {
-      if (relative2.userinfo !== void 0 || relative2.host !== void 0 || relative2.port !== void 0) {
-        target.userinfo = relative2.userinfo;
-        target.host = relative2.host;
-        target.port = relative2.port;
-        target.path = removeDotSegments(relative2.path || "");
-        target.query = relative2.query;
+      if (relative3.userinfo !== void 0 || relative3.host !== void 0 || relative3.port !== void 0) {
+        target.userinfo = relative3.userinfo;
+        target.host = relative3.host;
+        target.port = relative3.port;
+        target.path = removeDotSegments(relative3.path || "");
+        target.query = relative3.query;
       } else {
-        if (!relative2.path) {
+        if (!relative3.path) {
           target.path = base.path;
-          if (relative2.query !== void 0) target.query = relative2.query;
+          if (relative3.query !== void 0) target.query = relative3.query;
           else target.query = base.query;
         } else {
-          if (relative2.path[0] === "/") target.path = removeDotSegments(relative2.path);
+          if (relative3.path[0] === "/") target.path = removeDotSegments(relative3.path);
           else {
             const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
-            if (baseHasAuthority && !base.path) target.path = "/" + relative2.path;
-            else if (!base.path) target.path = relative2.path;
-            else target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative2.path;
+            if (baseHasAuthority && !base.path) target.path = "/" + relative3.path;
+            else if (!base.path) target.path = relative3.path;
+            else target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative3.path;
             target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
           }
-          target.query = relative2.query;
+          target.query = relative3.query;
         }
         target.userinfo = base.userinfo;
         target.host = base.host;
@@ -17287,7 +20119,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       }
       target.scheme = base.scheme;
     }
-    target.fragment = relative2.fragment;
+    target.fragment = relative3.fragment;
     return target;
   }
   function equal(uriA, uriB, options) {
@@ -17528,7 +20360,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   const fastUri = {
     SCHEMES: SCHEMES2,
     normalize,
-    resolve: resolve5,
+    resolve: resolve6,
     resolveComponent,
     equal,
     serialize,
@@ -23073,7 +25905,7 @@ var StdioServerTransport = class {
   }
   send(message) {
     if (this._closed) return Promise.reject(/* @__PURE__ */ new Error("StdioServerTransport is closed"));
-    return new Promise((resolve5, reject) => {
+    return new Promise((resolve6, reject) => {
       const json = serializeMessage(message);
       let settled = false;
       const onError = (error2) => {
@@ -23088,14 +25920,14 @@ var StdioServerTransport = class {
         settled = true;
         this._stdout.off("error", onError);
         this._stdout.off("drain", onDrain);
-        resolve5();
+        resolve6();
       };
       this._stdout.once("error", onError);
       if (this._stdout.write(json)) {
         if (settled) return;
         settled = true;
         this._stdout.off("error", onError);
-        resolve5();
+        resolve6();
       } else if (!settled) this._stdout.once("drain", onDrain);
     });
   }
@@ -23149,14 +25981,14 @@ var StdioConnectionChannel = class {
   */
   async whenRequestsAnswered(timeoutMs) {
     if (this._closed || this._pendingRequests.size === 0) return true;
-    return await new Promise((resolve5) => {
+    return await new Promise((resolve6) => {
       const waiter = () => {
         clearTimeout(timer);
-        resolve5(true);
+        resolve6(true);
       };
       const timer = setTimeout(() => {
         this._drainWaiters = this._drainWaiters.filter((pending) => pending !== waiter);
-        resolve5(false);
+        resolve6(false);
       }, timeoutMs);
       this._drainWaiters.push(waiter);
     });
@@ -23504,670 +26336,9 @@ import { readFileSync as readFileSync3 } from "node:fs";
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
-// skills/anti-slop-design-pro/scripts/lib/voices.mjs
-var V = (id, cls, display, body, voice, tags2, set = {}) => ({ id, class: cls, display, body, voice, tags: tags2, set });
-var f = (family2, axes, fallback = "sans-serif") => ({ family: family2, axes, fallback });
-var HANKEN = f("Hanken Grotesk", "wght@400..700");
-var PUBLIC = f("Public Sans", "wght@400..700");
-var PLEX = f("IBM Plex Sans", "wght@400..700");
-var ONEST = f("Onest", "wght@400..700");
-var LITERATA = f("Literata", "opsz,wght@7..72,400..700", "serif");
-var NEWSREADER = f("Newsreader", "opsz,wght@6..72,400..700", "serif");
-var LOOSE_FIGURES = /* @__PURE__ */ new Set(["Rokkitt", "Bagel Fat One", "Gloock", "Wix Madefor Display", "Wix Madefor Text", "Archivo Narrow", "Rozha One", "Hind", "Big Shoulders"]);
-var NO_RUPEE = /* @__PURE__ */ new Set(["Sofia Sans Extra Condensed", "Sofia Sans", "Bagel Fat One", "Martian Mono", "M PLUS Rounded 1c", "Radio Canada Big", "Gabarito", "B612", "Besley", "Doto", "Young Serif"]);
-var VOICES = [
-  V(
-    "wide-plate",
-    "grotesk-wide",
-    f("Archivo", "wdth,wght@62..125,400..900"),
-    f("Archivo", "wdth,wght@62..125,400..900"),
-    "a machine plate: broad, flat, sure of its weight",
-    ["trade", "industrial", "transport", "bold", "hardware"],
-    { weight: 800, stretch: "125%", tracking: "-0.03em", leading: 0.96 }
-  ),
-  V(
-    "tall-shout",
-    "condensed",
-    f("Sofia Sans Extra Condensed", "wght@400..900"),
-    f("Sofia Sans", "wght@400..700"),
-    "a stadium board: tall, close, loud from across a road",
-    ["sport", "event", "food", "transport", "bold", "trade"],
-    { weight: 800, tracking: "-0.01em", leading: 0.96, scale: 1.45 }
-  ),
-  V(
-    "shopfront",
-    "condensed",
-    f("Big Shoulders", "opsz,wght@10..72,400..900"),
-    PUBLIC,
-    "painted on brick by someone paid by the letter",
-    ["trade", "local", "industrial", "food", "music"],
-    { weight: 800, tracking: "-0.005em", leading: 0.96, scale: 1.3 }
-  ),
-  V(
-    "elastic",
-    "variable-width",
-    f("Anybody", "wdth,wght@50..150,400..900"),
-    ONEST,
-    "one word that can squeeze or sprawl: the width axis is the idea",
-    ["motion", "music", "play", "tech", "event"],
-    { weight: 800, stretch: "140%", tracking: "-0.04em", leading: 0.96, scale: 0.82 }
-  ),
-  V(
-    "plain-dealer",
-    "grotesk",
-    f("Schibsted Grotesk", "wght@400..900"),
-    f("Schibsted Grotesk", "wght@400..900"),
-    "a newsroom sans: direct, a little blunt, no charm offensive",
-    ["news", "finance", "civic", "plain", "tool"],
-    { weight: 700, tracking: "-0.03em", leading: 1 }
-  ),
-  V(
-    "ink-trap",
-    "grotesk",
-    f("Bricolage Grotesque", "opsz,wdth,wght@12..96,75..100,400..800"),
-    f("Bricolage Grotesque", "opsz,wdth,wght@12..96,75..100,400..800"),
-    "uneven on purpose, notched like type cut for cheap paper",
-    ["culture", "food", "community", "craft", "warm"],
-    { weight: 700, stretch: "88%", tracking: "-0.035em", leading: 0.96 }
-  ),
-  V(
-    "nordic-shop",
-    "grotesk",
-    f("Familjen Grotesk", "wght@400..700"),
-    f("Familjen Grotesk", "wght@400..700"),
-    "neighbourly and compact; reads like a good label",
-    ["retail", "home", "community", "plain", "warm"],
-    { weight: 600, tracking: "-0.03em", leading: 1 }
-  ),
-  V(
-    "host",
-    "grotesk",
-    f("Host Grotesk", "wght@400..800"),
-    f("Host Grotesk", "wght@400..800"),
-    "dry software voice with slightly odd shoulders",
-    ["tech", "tool", "product", "plain"],
-    { weight: 600, tracking: "-0.035em", leading: 0.98 }
-  ),
-  V(
-    "signal",
-    "grotesk",
-    f("Radio Canada Big", "wght@400..700"),
-    f("Radio Canada Big", "wght@400..700"),
-    "a broadcaster: open, legible, at ease with numbers",
-    ["news", "audio", "civic", "education", "data"],
-    { weight: 700, tracking: "-0.025em", leading: 1.02 }
-  ),
-  V(
-    "compressed-plex",
-    "grotesk-condensed",
-    f("IBM Plex Sans Condensed", "wght@400;500;600;700"),
-    PLEX,
-    "an instrument panel: narrow, even, made for figures",
-    ["finance", "data", "tool", "engineering", "science"],
-    { weight: 600, tracking: "-0.015em", leading: 1.02 }
-  ),
-  V(
-    "narrow-desk",
-    "grotesk-condensed",
-    f("Archivo Narrow", "wght@400..700"),
-    f("Archivo", "wdth,wght@62..125,400..900"),
-    "a trading sheet: dense without shouting",
-    ["finance", "data", "tool", "logistics", "news"],
-    { weight: 700, tracking: "-0.015em", leading: 1 }
-  ),
-  V(
-    "cockpit",
-    "technical",
-    f("B612", "wght@400;700"),
-    f("B612", "wght@400;700"),
-    "drawn for aircraft displays: every figure unmistakable",
-    ["data", "engineering", "transport", "tool", "science"],
-    { weight: 700, tracking: "-0.02em", leading: 1.05, scale: 0.9 }
-  ),
-  V(
-    "field-manual",
-    "mono",
-    f("Martian Mono", "wdth,wght@75..112.5,400..800", "monospace"),
-    PLEX,
-    "a wide mono with real weight; for things that are literally code",
-    ["code", "tech", "engineering"],
-    { weight: 700, stretch: "75%", tracking: "-0.05em", leading: 1.05, scale: 0.74, needs: "code" }
-  ),
-  V(
-    "round-counter",
-    "rounded",
-    f("M PLUS Rounded 1c", "wght@400;700;800;900"),
-    f("M PLUS Rounded 1c", "wght@400;500;700"),
-    "soft terminals, firm weight: friendly without baby talk",
-    ["kids", "food", "health", "play", "warm"],
-    { weight: 800, tracking: "-0.03em", leading: 1 }
-  ),
-  V(
-    "gum",
-    "rounded",
-    f("Gabarito", "wght@400..900"),
-    f("Figtree", "wght@400..700"),
-    "chewy, quick, slightly comic",
-    ["kids", "play", "education", "food", "community"],
-    { weight: 800, tracking: "-0.03em", leading: 0.96 }
-  ),
-  V(
-    "fat-bagel",
-    "display-heavy",
-    f("Bagel Fat One", "", "sans-serif"),
-    ONEST,
-    "a sticker the size of a wall",
-    ["food", "kids", "play", "event", "music"],
-    { weight: 400, tracking: "-0.02em", leading: 0.96 }
-  ),
-  V(
-    "devanagari-pair",
-    "grotesk-variable",
-    f("Anek Latin", "wdth,wght@75..125,400..800"),
-    f("Anek Latin", "wdth,wght@75..125,400..800"),
-    "an Indian superfamily: set the second script in Anek Devanagari at the same weight",
-    ["india", "civic", "community", "plain"],
-    { weight: 700, stretch: "112%", tracking: "-0.03em", leading: 0.98 }
-  ),
-  V(
-    "news-ticker",
-    "condensed",
-    f("Khand", "wght@400;500;600;700"),
-    f("Hind", "wght@400;500;600;700"),
-    "a Hindi news channel at full volume: narrow, square, urgent",
-    ["india", "news", "sport", "transport", "logistics", "data"],
-    { weight: 700, tracking: "-0.005em", leading: 0.92, scale: 1.2 }
-  ),
-  V(
-    "sign-painter",
-    "display-heavy",
-    f("Yatra One", "", "serif"),
-    f("Mukta", "wght@400;500;600;700"),
-    "the hand that letters railway stations and lorries",
-    ["india", "transport", "travel", "food", "trade", "culture"],
-    { weight: 400, tracking: "0", leading: 1 }
-  ),
-  V(
-    "two-script-book",
-    "serif-text",
-    f("Tiro Devanagari Hindi", "", "serif"),
-    f("Mukta", "wght@400;500;600;700"),
-    "a literary page set in Latin and Devanagari by the same hand",
-    ["india", "culture", "education", "craft", "legal"],
-    { weight: 400, tracking: "-0.015em", leading: 1.05 }
-  ),
-  V(
-    "ladoo",
-    "rounded",
-    f("Baloo 2", "wght@400..800"),
-    f("Mukta", "wght@400;500;600;700"),
-    "soft, full and cheerful, in ten Indian scripts",
-    ["india", "kids", "food", "play", "education", "community"],
-    { weight: 800, tracking: "-0.02em", leading: 0.98 }
-  ),
-  V(
-    "bazaar-slab",
-    "slab",
-    f("Rokkitt", "wght@400..900", "serif"),
-    f("Mukta", "wght@400;500;600;700"),
-    "a slab with a poster past; Mukta carries Hindi and Marathi beside it",
-    ["india", "trade", "food", "retail", "local"],
-    { weight: 800, tracking: "-0.005em", leading: 0.96, scale: 1.15 }
-  ),
-  V(
-    "ledger-slab",
-    "slab",
-    f("Besley", "wght@400..900", "serif"),
-    PUBLIC,
-    "a Clarendon: bank notes, seed packets, ship tickets",
-    ["heritage", "craft", "food", "finance", "publishing"],
-    { weight: 700, tracking: "-0.025em", leading: 1 }
-  ),
-  V(
-    "hinge",
-    "slab",
-    f("Hepta Slab", "wght@400..900", "serif"),
-    HANKEN,
-    "antique, square-shouldered, a bit stubborn",
-    ["trade", "craft", "heritage", "industrial"],
-    { weight: 700, tracking: "-0.04em", leading: 0.98, scale: 0.9 }
-  ),
-  V(
-    "book-room",
-    "serif-text",
-    LITERATA,
-    LITERATA,
-    "made for long reading; trust the paragraph",
-    ["publishing", "education", "read", "law", "health"],
-    { weight: 600, tracking: "-0.02em", leading: 1.08 }
-  ),
-  V(
-    "broadsheet",
-    "serif-text",
-    NEWSREADER,
-    NEWSREADER,
-    "news serif with a real display cut",
-    ["news", "publishing", "read", "culture"],
-    { weight: 500, tracking: "-0.03em", leading: 1 }
-  ),
-  V(
-    "fat-face",
-    "serif-contrast",
-    f("Gloock", "", "serif"),
-    f("Schibsted Grotesk", "wght@400..700"),
-    "heavy, black, theatrical: a serif that is not polite",
-    ["culture", "fashion", "event", "music", "publishing"],
-    { weight: 400, tracking: "-0.025em", leading: 0.96 }
-  ),
-  V(
-    "playbill",
-    "serif-contrast",
-    f("Rozha One", "", "serif"),
-    f("Hind", "wght@400;500;600;700"),
-    "extreme contrast from a Devanagari poster cut",
-    ["india", "culture", "fashion", "event", "food"],
-    { weight: 400, tracking: "-0.02em", leading: 0.98 }
-  ),
-  V(
-    "young",
-    "serif-heavy",
-    f("Young Serif", "", "serif"),
-    f("Karla", "wght@400..700"),
-    "one weight, all belly: old-style without the lace",
-    ["food", "home", "craft", "retail", "warm"],
-    { weight: 400, tracking: "-0.03em", leading: 1 }
-  ),
-  V(
-    "stix-proof",
-    "serif-text",
-    f("STIX Two Text", "wght@400..700", "serif"),
-    f("STIX Two Text", "wght@400..700", "serif"),
-    "a paper with equations in it",
-    ["science", "education", "read", "engineering"],
-    { weight: 600, tracking: "-0.02em", leading: 1.05 }
-  ),
-  V(
-    "hyperlegible",
-    "humanist",
-    f("Atkinson Hyperlegible Next", "wght@400..800"),
-    f("Atkinson Hyperlegible Next", "wght@400..800"),
-    "every letter told apart; the reason is the reader",
-    ["health", "civic", "education", "tool", "plain"],
-    { weight: 700, tracking: "-0.02em", leading: 1.05 }
-  ),
-  V(
-    "madefor",
-    "humanist",
-    f("Wix Madefor Display", "wght@400..800"),
-    f("Wix Madefor Text", "wght@400..700"),
-    "warm geometry with a matching text cut",
-    ["retail", "health", "product", "home"],
-    { weight: 700, tracking: "-0.035em", leading: 1 }
-  ),
-  V(
-    "flux",
-    "humanist",
-    f("Afacad Flux", "slnt,wght@-14..14,400..900"),
-    f("Afacad Flux", "slnt,wght@-14..14,400..900"),
-    "a slant axis that leans both ways: movement without animation",
-    ["motion", "sport", "travel", "health", "play"],
-    { weight: 800, tracking: "-0.03em", leading: 0.96, scale: 1.1 }
-  ),
-  V(
-    "dot-board",
-    "pixel",
-    f("Doto", "ROND,wght@0..100,400..900"),
-    f("Host Grotesk", "wght@400..700"),
-    "lit dots; only when the subject really has a display",
-    ["transport", "music", "hardware", "game"],
-    { weight: 900, tracking: "-0.05em", leading: 0.96, needs: "display" }
-  ),
-  V(
-    "expanded-sign",
-    "grotesk-wide",
-    f("Encode Sans Expanded", "wght@400;500;600;700;800"),
-    f("Encode Sans", "wdth,wght@75..125,400..800"),
-    "road-sign calm, wide stance",
-    ["transport", "property", "engineering", "civic", "travel"],
-    { weight: 700, tracking: "-0.045em", leading: 1, scale: 0.82 }
-  ),
-  V(
-    "epi",
-    "grotesk",
-    f("Epilogue", "wght@400..900"),
-    f("Epilogue", "wght@400..900"),
-    "heavy geometric with a gallery accent",
-    ["culture", "portfolio", "fashion", "property"],
-    { weight: 800, tracking: "-0.045em", leading: 0.96 }
-  )
-];
-var REFLEX_FACES = ["inter", "roboto", "open sans", "lato", "poppins", "montserrat", "nunito", "raleway", "work sans", "source sans pro", "arial", "helvetica", "helvetica neue", "segoe ui", "system-ui", "-apple-system", "ui-sans-serif", "blinkmacsystemfont"];
-var WORN_FACES = ["space grotesk", "plus jakarta sans", "dm sans", "outfit", "sora", "manrope", "geist", "instrument serif", "fraunces", "playfair display", "cormorant garamond", "cormorant", "dm serif display", "unbounded", "syne", "bebas neue"];
-function fontUrl(voice) {
-  const seen = /* @__PURE__ */ new Set();
-  const q = [voice.display, voice.body].filter((x) => !seen.has(x.family) && seen.add(x.family)).map((x) => `family=${x.family.replace(/ /g, "+")}${x.axes ? ":" + x.axes : ""}`);
-  return `https://fonts.googleapis.com/css2?${q.join("&")}&display=swap`;
-}
-
-// skills/anti-slop-design-pro/scripts/lib/color.mjs
-var clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-var toLin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-var toGam = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
-function oklchToRgbRaw({ l, c, h }) {
-  const a = c * Math.cos(h * Math.PI / 180);
-  const b = c * Math.sin(h * Math.PI / 180);
-  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S,
-    -1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S,
-    -0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S
-  ];
-}
-var inGamut = (rgb) => rgb.every((v) => v >= -5e-4 && v <= 1.0005);
-function oklchToRgb({ l, c, h }) {
-  let raw = oklchToRgbRaw({ l, c, h });
-  if (!inGamut(raw)) {
-    let lo = 0;
-    let hi = c;
-    for (let i = 0; i < 24; i++) {
-      const mid = (lo + hi) / 2;
-      if (inGamut(oklchToRgbRaw({ l, c: mid, h }))) lo = mid;
-      else hi = mid;
-    }
-    raw = oklchToRgbRaw({ l, c: lo, h });
-  }
-  return raw.map((v) => toGam(clamp(v)));
-}
-function rgbToOklch([r, g, b]) {
-  const [R2, G, B] = [toLin(r), toLin(g), toLin(b)];
-  const L = Math.cbrt(0.4122214708 * R2 + 0.5363325363 * G + 0.0514459929 * B);
-  const M = Math.cbrt(0.2119034982 * R2 + 0.6806995451 * G + 0.1073969566 * B);
-  const S = Math.cbrt(0.0883024619 * R2 + 0.2817188376 * G + 0.6299787005 * B);
-  const l = 0.2104542553 * L + 0.793617785 * M - 0.0040720468 * S;
-  const a = 1.9779984951 * L - 2.428592205 * M + 0.4505937099 * S;
-  const bb = 0.0259040371 * L + 0.7827717662 * M - 0.808675766 * S;
-  const c = Math.hypot(a, bb);
-  let h = Math.atan2(bb, a) * 180 / Math.PI;
-  if (h < 0) h += 360;
-  return { l, c, h: c < 2e-3 ? 0 : h };
-}
-var toHex = (rgb) => "#" + rgb.map((v) => Math.round(clamp(v) * 255).toString(16).padStart(2, "0")).join("");
-var hex = (lch2) => toHex(oklchToRgb(lch2));
-function luminance([r, g, b]) {
-  return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
-}
-function contrast(a, b) {
-  const x = luminance(typeof a === "string" ? parse2(a).rgb : a);
-  const y = luminance(typeof b === "string" ? parse2(b).rgb : b);
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}
-var NAMED = {
-  black: "#000000",
-  white: "#ffffff",
-  red: "#ff0000",
-  blue: "#0000ff",
-  green: "#008000",
-  purple: "#800080",
-  violet: "#ee82ee",
-  indigo: "#4b0082",
-  gray: "#808080",
-  grey: "#808080",
-  orange: "#ffa500",
-  yellow: "#ffff00",
-  beige: "#f5f5dc",
-  ivory: "#fffff0",
-  cream: "#fffdd0",
-  linen: "#faf0e6",
-  navy: "#000080",
-  teal: "#008080",
-  hotpink: "#ff69b4",
-  cyan: "#00ffff",
-  magenta: "#ff00ff",
-  lime: "#00ff00",
-  silver: "#c0c0c0"
-};
-var num = (s, scale = 1) => s.endsWith("%") ? parseFloat(s) / 100 * scale : parseFloat(s);
-function parse2(input) {
-  if (!input) return null;
-  const s = String(input).trim().toLowerCase();
-  if (NAMED[s]) return parse2(NAMED[s]);
-  let m = /^#([0-9a-f]{3,8})$/.exec(s);
-  if (m) {
-    let x = m[1];
-    if (x.length === 3 || x.length === 4) x = [...x].map((c) => c + c).join("");
-    if (x.length !== 6 && x.length !== 8) return null;
-    return {
-      rgb: [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255),
-      a: x.length === 8 ? parseInt(x.slice(6), 16) / 255 : 1
-    };
-  }
-  m = /^(rgba?|hsla?|oklch|oklab)\(([^)]+)\)$/.exec(s);
-  if (!m) return null;
-  const parts = m[2].replace(/\//g, " ").split(/[\s,]+/).filter(Boolean);
-  if (parts.length < 3 || parts.slice(0, 3).some((p2) => p2 !== "none" && Number.isNaN(parseFloat(p2)))) return null;
-  const p = parts.map((x) => x === "none" ? "0" : x);
-  const a = p[3] === void 0 ? 1 : num(p[3]);
-  if (m[1].startsWith("rgb")) return { rgb: p.slice(0, 3).map((v) => clamp(num(v, 255) / 255)), a };
-  if (m[1].startsWith("hsl")) {
-    const h = (parseFloat(p[0]) % 360 + 360) % 360;
-    const sat = parseFloat(p[1]) / 100;
-    const l = parseFloat(p[2]) / 100;
-    const f3 = (n) => {
-      const k = (n + h / 30) % 12;
-      return l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-    };
-    return { rgb: [f3(0), f3(8), f3(4)], a };
-  }
-  if (m[1] === "oklch") return { rgb: oklchToRgb({ l: num(p[0]), c: num(p[1], 0.4), h: parseFloat(p[2]) }), a };
-  const A = num(p[1], 0.4);
-  const B = num(p[2], 0.4);
-  return {
-    rgb: oklchToRgb({ l: num(p[0]), c: Math.hypot(A, B), h: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 }),
-    a
-  };
-}
-var lch = (css) => {
-  const p = parse2(css);
-  return p && rgbToOklch(p.rgb);
-};
-var hueDist = (a, b) => {
-  const d = Math.abs(a - b) % 360;
-  return d > 180 ? 360 - d : d;
-};
-function solve(color, bgHex, target, dir) {
-  const bg = parse2(bgHex).rgb;
-  const ok2 = (l) => {
-    const rgb = oklchToRgb({ ...color, l });
-    return contrast(rgb.map((v) => Math.round(v * 255) / 255), bg) >= target;
-  };
-  if (ok2(color.l) && !dir) return { ...color };
-  let best2 = null;
-  for (const sign of dir ? [dir] : [-1, 1]) {
-    for (let step = 0; step <= 200; step++) {
-      const l = color.l + sign * step * 5e-3;
-      if (l < 0 || l > 1) break;
-      if (ok2(l)) {
-        if (best2 === null || Math.abs(l - color.l) < Math.abs(best2 - color.l)) best2 = l;
-        break;
-      }
-    }
-  }
-  return best2 === null ? null : { ...color, l: best2 };
-}
-function hueName(h) {
-  const t2 = [
-    [12, "pink-red"],
-    [35, "red"],
-    [55, "clay / orange"],
-    [80, "amber"],
-    [108, "yellow"],
-    [132, "lime"],
-    [158, "green"],
-    [185, "jade"],
-    [212, "teal / cyan"],
-    [245, "sky blue"],
-    [272, "blue"],
-    [292, "indigo"],
-    [318, "violet / purple"],
-    [345, "magenta"],
-    [361, "pink-red"]
-  ];
-  return t2.find(([max]) => h < max)[1];
-}
-
-// skills/anti-slop-design-pro/scripts/lib/grounds.mjs
-var ink = (h, l = 0.2, c = 0.03) => ({ l, c, h });
-var sun = (h) => Math.max(0, Math.cos(Math.min(1, hueDist(h, 95) / 55) * (Math.PI / 2)));
-var GROUNDS = [
-  {
-    id: "field",
-    name: "Colour field",
-    surface: "saturated",
-    tags: ["bold", "event", "food", "trade", "culture", "play", "sport"],
-    say: "One saturated colour is the page. White is what you place on it, sparingly.",
-    make: (h, a) => ({ ground: { l: 0.72 + 0.15 * sun(h), c: 0.17, h }, surface: { l: 0.985, c: 6e-3, h }, ink: ink(h, 0.17, 0.04), accent: { l: 0.2, c: 0.05, h }, field: { l: 0.93, c: 0.06, h: a } })
-  },
-  {
-    id: "deep",
-    name: "Deep hue",
-    surface: "dark",
-    tags: ["culture", "music", "travel", "property", "night", "heritage"],
-    say: "A dark you can name (bottle, oxblood, ink blue), never tinted near-black.",
-    make: (h, a) => ({ ground: { l: 0.31, c: 0.085, h }, surface: { l: 0.37, c: 0.09, h }, ink: { l: 0.95, c: 0.03, h }, accent: { l: 0.83, c: 0.14, h: a }, field: { l: 0.83, c: 0.14, h: a } })
-  },
-  {
-    id: "white-ink",
-    name: "White, coloured ink",
-    surface: "white",
-    tags: ["plain", "civic", "retail", "health", "tool", "news", "product", "finance"],
-    say: "Pure white paper. All type is one strong hue instead of black, so even the small print has colour.",
-    make: (h, a) => ({ ground: { l: 1, c: 0, h }, surface: { l: 0.965, c: 0.014, h }, ink: { l: 0.36, c: 0.15, h }, accent: { l: 0.5, c: 0.2, h }, field: { l: 0.88, c: 0.09, h: a } })
-  },
-  {
-    id: "mid",
-    name: "Middle tone",
-    surface: "mid",
-    tags: ["craft", "home", "food", "fashion", "culture", "warm", "publishing"],
-    say: "The lightness nobody uses: dense like coloured card stock. Black and white both work on it.",
-    make: (h, a) => ({ ground: { l: 0.77 + 0.07 * sun(h), c: 0.115, h }, surface: { l: 0.85 + 0.06 * sun(h), c: 0.08, h }, ink: ink(h, 0.2, 0.04), accent: { l: 0.36, c: 0.13, h: a }, field: { l: 0.36, c: 0.13, h: a } })
-  },
-  {
-    id: "two-ground",
-    name: "Two grounds",
-    surface: "split",
-    tags: ["bold", "product", "retail", "property", "trade", "education"],
-    say: "Two colours of equal weight share the screen; the seam between them is the composition.",
-    make: (h, a) => ({ ground: { l: 0.95, c: 0.03, h }, surface: { l: 0.99, c: 8e-3, h }, ink: ink(h, 0.22, 0.06), accent: { l: 0.45, c: 0.16, h: a }, field: { l: 0.45, c: 0.16, h: a } })
-  },
-  {
-    id: "grey-card",
-    name: "Grey card",
-    surface: "grey",
-    tags: ["engineering", "science", "data", "tool", "portfolio", "fashion", "industrial"],
-    modes: ["operate", "experience"],
-    say: "True neutral at the photographer\u2019s mid-light. The objects bring all the colour.",
-    make: (h, a) => ({ ground: { l: 0.885, c: 0, h }, surface: { l: 0.95, c: 0, h }, ink: { l: 0.18, c: 0, h }, accent: { l: 0.52, c: 0.2, h: a }, field: { l: 0.18, c: 0, h } })
-  },
-  {
-    id: "pale",
-    name: "Pale tint",
-    surface: "tint",
-    tags: ["health", "home", "kids", "education", "community", "finance", "tool"],
-    say: "Enough chroma that you would name the colour; a tint that needs squinting is the cream reflex in disguise.",
-    make: (h, a) => ({ ground: { l: 0.945, c: 0.042, h }, surface: { l: 0.99, c: 0.01, h }, ink: ink(h, 0.25, 0.07), accent: { l: 0.5, c: 0.17, h: a }, field: { l: 0.86, c: 0.09, h } })
-  },
-  {
-    id: "black-stage",
-    name: "Black stage",
-    surface: "black",
-    tags: ["film", "music", "game", "photo", "event", "hardware"],
-    say: "Actual black, because pictures or light sit on it. Text stays small and out of the way.",
-    make: (h, a) => ({ ground: { l: 0, c: 0, h }, surface: { l: 0.22, c: 0.012, h }, ink: { l: 0.96, c: 5e-3, h }, accent: { l: 0.96, c: 5e-3, h }, field: { l: 0.6, c: 0.19, h: a } })
-  },
-  {
-    id: "console",
-    name: "Working console",
-    surface: "dark",
-    tags: ["data", "tool", "night", "finance", "engineering", "code"],
-    modes: ["operate"],
-    say: "Mid-dark surfaces that step up in lightness; colour is spent on state and nothing else.",
-    make: (h, a) => ({ ground: { l: 0.27, c: 0.022, h }, surface: { l: 0.325, c: 0.026, h }, ink: { l: 0.95, c: 0.012, h }, accent: { l: 0.82, c: 0.12, h: a }, field: { l: 0.39, c: 0.032, h } })
-  },
-  {
-    id: "daylight",
-    name: "Daylight desk",
-    surface: "white",
-    tags: ["data", "tool", "finance", "health", "logistics", "plain"],
-    modes: ["operate", "read"],
-    say: "Neutral, bright, undecorated; built for hours of use in a lit room.",
-    make: (h, a) => ({ ground: { l: 0.972, c: sun(h) > 0.1 ? 0 : 4e-3, h }, surface: { l: 1, c: 0, h }, ink: { l: 0.24, c: 0.02, h }, accent: { l: 0.48, c: 0.15, h: a }, field: { l: 0.93, c: 0.05 + 0.09 * sun(h), h } })
-  }
-];
-var isCream = (c) => c && c.l > 0.9 && c.c >= 6e-3 && c.c < 0.05 && c.h > 50 && c.h < 112;
-var isClay = (c) => c && c.c > 0.07 && c.h >= 25 && c.h <= 65 && c.l > 0.4 && c.l < 0.78;
-var isAiViolet = (c) => c && c.c > 0.09 && c.h >= 268 && c.h <= 318;
-var unmud = (c) => c.l > 0.28 && c.l < 0.62 && c.c > 0.05 && c.h > 52 && c.h < 128 ? { ...c, h: c.h < 88 ? 30 : 148 } : c;
-function palette(ground, hue, accentHue) {
-  const raw = ground.make(hue, accentHue);
-  raw.accent = unmud(raw.accent);
-  raw.field = unmud(raw.field);
-  const g = hex(raw.ground);
-  const s = hex(raw.surface);
-  const worst = (col, target) => {
-    const dir = col.l > 0.6 ? 1 : -1;
-    let out = solve(col, g, target) ?? solve(col, g, target, -dir) ?? { ...col, l: dir > 0 ? 1 : 0, c: 0 };
-    if (contrast(hex(out), s) < target) out = solve(out, s, target, dir) ?? out;
-    if (contrast(hex(out), g) < target || contrast(hex(out), s) < target) {
-      out = solve({ ...col, l: dir > 0 ? 1 : 0, c: 0 }, g, target) ?? out;
-    }
-    return out;
-  };
-  const on = (bgHex, h) => {
-    const light = { l: 0.99, c: 0.01, h };
-    const dark2 = { l: 0.16, c: 0.03, h };
-    return contrast(hex(light), bgHex) >= contrast(hex(dark2), bgHex) ? light : dark2;
-  };
-  const inkC = worst(raw.ink, 7);
-  const dark = contrast("#ffffff", g) > contrast("#000000", g);
-  const muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
-  let accent = raw.accent;
-  if (Math.min(contrast(hex(accent), g), contrast(hex(accent), s)) < 3) accent = worst(accent, 3.05);
-  const accentHex = hex(accent);
-  let accentInk = on(accentHex, hue);
-  if (contrast(hex(accentInk), accentHex) < 4.6) {
-    accent = solve(accent, hex(accentInk), 4.6) ?? accent;
-    accentInk = on(hex(accent), hue);
-  }
-  const field = hex(raw.field);
-  const fieldInk = solve(on(field, hue), field, 4.6) ?? on(field, hue);
-  const line = solve({ ...raw.ink, c: raw.ink.c * 0.5, l: raw.ground.l + (dark ? 0.14 : -0.14) }, g, 1.25) ?? muted;
-  const tokens = {
-    ground: g,
-    surface: s,
-    ink: hex(inkC),
-    muted: hex(muted),
-    line: hex(line),
-    accent: hex(accent),
-    "accent-ink": hex(accentInk),
-    field,
-    "field-ink": hex(fieldInk)
-  };
-  const pairs = {
-    "ink/ground": contrast(tokens.ink, tokens.ground),
-    "ink/surface": contrast(tokens.ink, tokens.surface),
-    "muted/ground": contrast(tokens.muted, tokens.ground),
-    "muted/surface": contrast(tokens.muted, tokens.surface),
-    "accent-ink/accent": contrast(tokens["accent-ink"], tokens.accent),
-    "accent/ground": contrast(tokens.accent, tokens.ground),
-    "field-ink/field": contrast(tokens["field-ink"], tokens.field)
-  };
-  const floor = { "accent/ground": 3 };
-  const failing = Object.entries(pairs).filter(([k, v]) => v < (floor[k] ?? 4.5));
-  if (failing.length) throw new Error(`palette ${ground.id} h${hue}/${accentHue} fails: ${failing.map(([k, v]) => `${k} ${v.toFixed(2)}`).join(", ")}`);
-  return { tokens, pairs: Object.fromEntries(Object.entries(pairs).map(([k, v]) => [k, +v.toFixed(2)])) };
-}
+// skills/anti-slop-design-pro/scripts/lib/direct.mjs
+init_voices();
+init_grounds();
 
 // skills/anti-slop-design-pro/scripts/lib/compositions.mjs
 var pic = (what, extra = "") => `<div class="pic" ${extra}><span>${what}</span></div>`;
@@ -24375,7 +26546,11 @@ var COMPOSITIONS = [
 ];
 var compositionById = (id) => COMPOSITIONS.find((c) => c.id === id);
 
+// skills/anti-slop-design-pro/scripts/lib/direct.mjs
+init_color();
+
 // skills/anti-slop-design-pro/scripts/lib/scheme.mjs
+init_color();
 var SCHEMES = [
   {
     id: "one",
@@ -24454,298 +26629,273 @@ function states2(tokens) {
 }
 var colourTokens = (list, st) => Object.fromEntries([...list.flatMap((c, i) => [[`color-${i + 1}`, c.fill], [`color-${i + 1}-ink`, c.ink], [`color-${i + 1}-text`, c.text]]), ...Object.entries(st)]);
 
-// skills/anti-slop-design-pro/scripts/lib/houses.mjs
-import { existsSync, readFileSync } from "node:fs";
-function spring(k, z, n = 22) {
-  const w = Math.sqrt(k), end = (z < 1 ? 5.4 / z : 7.2) / w, wd = Math.sqrt(Math.max(0, 1 - z * z));
-  const at2 = (s) => {
-    const t2 = w * s;
-    return z < 1 ? 1 - Math.exp(-z * t2) * (Math.cos(wd * t2) + z / wd * Math.sin(wd * t2)) : 1 - Math.exp(-t2) * (1 + t2);
-  };
-  const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at2(end * i / n).toFixed(3));
-  return { curve: `linear(${pts.join(", ")})`, ms: Math.round(end * 1e3 / 10) * 10 };
-}
-var T = (ground, surface, ink2, muted, line, accent, accentInk, field, fieldInk) => ({ ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk });
-var F = (family2, fallback, css) => ({ family: family2, fallback, css });
-var APPLE = F("-apple-system", 'BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif');
-var HOUSES = [
-  {
-    id: "apple",
-    name: "Apple, the website",
-    aka: "apple(?:\\.com)?",
-    modes: ["persuade", "experience"],
-    says: "One object, very large, on nothing. Few words, plain claims, numbers with footnotes.",
-    light: T("#ffffff", "#f5f5f7", "#1d1d1f", "#6b6b70", "#d2d2d7", "#0071e3", "#ffffff", "#000000", "#f5f5f7"),
-    dark: T("#000000", "#1d1d1f", "#f5f5f7", "#a1a1a6", "#424245", "#2997ff", "#000000", "#2c2c2e", "#f5f5f7"),
-    display: APPLE,
-    body: APPLE,
-    set: { weight: 600, tracking: "-0.015em", leading: 1.05 },
-    text: ["0.875rem", "1.0625rem", "clamp(1.3rem, 1.6vw, 1.75rem)", "clamp(2rem, 3.6vw, 3.5rem)", "clamp(2.75rem, 6.4vw, 6rem)"],
-    shape: { id: "capsule and plate", r1: "980px", r2: "28px", border: "0", base: 4 },
-    motion: { press: 100, small: 240, panel: 320, out: "cubic-bezier(0, 0, 0.5, 1)", move: "cubic-bezier(0.4, 0, 0.6, 1)", spring: [260, 1] },
-    colours: [["#0071e3", "#2997ff"], ["#ff383c", "#ff4245"], ["#ff8d28", "#ff9230"], ["#34c759", "#30d158"]],
-    colourUse: "The product brings the colour. Each finish or model may own one screen, edge to edge.",
-    known: "Size. Silence around the object. A sentence of four words, then a paragraph that proves it.",
-    lazy: "Pale grey bands, a centred giant headline over a grey subtitle, a blue pill beside a text link, gradient text, a grid of rounded tiles. It has the packaging and nothing in the box.",
-    better: ["Give one object the whole screen and let scrolling turn it, open it or change its light. Use the `stage` part. If there is no object worth that, choose another house.", "One claim per screen, and the figure that proves it, with its footnote.", "Vary the screens: full bleed, then a close crop, then a quiet table. Apple repeats a mood; copies repeat a template."],
-    moves: "Scroll drives the object and nothing else. Text is simply there. Controls answer in a quarter of a second with no bounce.",
-    never: "The logo, the product names, SF Pro as a web font (the licence does not allow it; the system stack shows it on Apple devices), SF Symbols on the web, or apple.com\u2019s own pictures.",
-    ours: "muted is a shade darker than theirs so it clears 4.5:1 on the grey",
-    from: ["measured at apple.com/iphone, December 2026"]
-  },
-  {
-    id: "ios",
-    name: "iOS",
-    aka: "ios|iphone app|ipad app|ipados|liquid glass|swiftui",
-    modes: ["operate", "read"],
-    says: "The content is the screen; controls float over it and get out of the way.",
-    light: T("#f2f2f7", "#ffffff", "#000000", "#68686c", "#d1d1d6", "#1e6ef4", "#ffffff", "#e5e5ea", "#000000"),
-    dark: T("#000000", "#1c1c1e", "#ffffff", "#aeaeb2", "#3a3a3c", "#5cb8ff", "#000000", "#2c2c2e", "#ffffff"),
-    display: APPLE,
-    body: APPLE,
-    set: { weight: 700, tracking: "0.01em", leading: 1.2 },
-    text: ["0.8125rem", "1.0625rem", "1.25rem", "1.75rem", "2.125rem"],
-    shape: { id: "capsule and grouped list", r1: "999px", r2: "24px", border: "0", base: 4 },
-    motion: { press: 100, small: 200, panel: 350, out: "cubic-bezier(0.32, 0.72, 0, 1)", move: "cubic-bezier(0.32, 0.72, 0, 1)", spring: [220, 0.86] },
-    colours: [["#0088ff", "#0091ff"], ["#34c759", "#30d158"], ["#ff8d28", "#ff9230"], ["#ff383c", "#ff4245"]],
-    colourUse: "System colours, one kind each (a calendar, a list, a transit line), beside the tint that means \u201Ctap\u201D.",
-    known: "A large title that shrinks into the bar. Grouped rows. A sheet that follows the finger. The tab bar floating over what scrolls beneath.",
-    lazy: "A two-colour gradient card on top, three coloured stat tiles, glass on everything, a row of icons in tinted squares, and a drawn phone around it.",
-    better: ["Rows, not cards. A row says one thing, opens one thing, and can be swiped or held.", "Glass only on the layer that floats: tab bar, toolbar, one or two controls over content. Never on rows, never on glass.", "Read `references/apple.md` before writing Swift. On the web, get the behaviour right (sheet, large title, safe areas, 16px fields) and skip the drawn status bar."],
-    moves: "Springs that can be caught mid-way. A sheet leaves the way it came. Pushing goes sideways, asking comes from below. Bounce only when a finger threw it.",
-    never: "SF Symbols or Apple\u2019s icons outside Apple platforms, a fake status bar, the Apple logo.",
-    ours: "the 24px plate and the motion numbers: Apple publishes behaviour here and not values. Blue is the increased-contrast blue, because white on the standard one (0, 136, 255) is only 3.5:1",
-    from: ["developer.apple.com/design/human-interface-guidelines/color, read December 2026"]
-  },
-  {
-    id: "macos",
-    name: "macOS",
-    aka: "mac ?os|mac app|mac desktop|mac(?=\\W+(?:style|like|theme|look|design))",
-    modes: ["operate", "read"],
-    says: "Dense, quiet and fast. Everything is also in a menu and on a key.",
-    light: T("#ffffff", "#f2f2f7", "#1d1d1f", "#68686c", "#d8d8dc", "#1e6ef4", "#ffffff", "#e5e5ea", "#000000"),
-    dark: T("#1e1e20", "#2a2a2d", "#f5f5f7", "#aeaeb2", "#444448", "#5cb8ff", "#000000", "#3a3a3c", "#ffffff"),
-    display: APPLE,
-    body: APPLE,
-    set: { weight: 700, tracking: "0", leading: 1.2 },
-    text: ["0.75rem", "0.875rem", "1.0625rem", "1.375rem", "1.625rem"],
-    shape: { id: "small control, concentric plate", r1: "8px", r2: "14px", border: "0", base: 3 },
-    motion: { press: 60, small: 120, panel: 220, out: "cubic-bezier(0.25, 0.8, 0.3, 1)", move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [420, 1] },
-    colours: [["#0088ff", "#0091ff"], ["#34c759", "#30d158"], ["#ff8d28", "#ff9230"], ["#ff383c", "#ff4245"]],
-    colourUse: "Tags, calendars and folders carry colour. The window stays neutral.",
-    known: "Sidebar, list, detail. Selection that is a full row of colour. A toolbar of few things. Panels that open where they are used.",
-    lazy: "A window with three coloured dots drawn around a web page, blur behind everything, a Dock.",
-    better: ["Three panes that people can resize, with selection that survives going away and coming back.", "Arrow keys, type to select, Command K, and a context menu on everything that has actions. Use `command-palette` and `menu`.", "13 to 14px text, 28 to 32px rows. Density is the point; do not space it out like a landing page."],
-    moves: "Almost none. Panels appear, selection is instant, only a window or sheet travels.",
-    never: "Fake window buttons, the Apple logo, macOS icons.",
-    ours: "window greys, corners and motion numbers; text is 14px where the system uses 13pt, because the web is read further away",
-    from: ["developer.apple.com/design/human-interface-guidelines/color, read December 2026"]
-  },
-  {
-    id: "google",
-    name: "Google, Material 3 Expressive",
-    aka: "google|material(?: design| ?3| ?you)|android app|android",
-    modes: ["operate", "persuade", "read"],
-    tintable: true,
-    says: "Friendly and plain. Colour comes from the content, shapes carry the mood, motion has weight.",
-    light: T("#ffffff", "#f3f5fa", "#191c1d", "#444748", "#c4c6d0", "#0b57d0", "#ffffff", "#d3e3fd", "#0842a0"),
-    dark: T("#111318", "#1e1f25", "#e2e2e9", "#c4c6d0", "#44474f", "#adc6ff", "#102f60", "#2b4678", "#d8e2ff"),
-    display: F("Google Sans Flex", "Roboto, sans-serif", "family=Google+Sans+Flex:wght@400..800"),
-    body: F("Google Sans Flex", "Roboto, sans-serif", "family=Google+Sans+Flex:wght@400..800"),
-    set: { weight: 500, tracking: "-0.01em", leading: 1.1 },
-    text: ["0.875rem", "1rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.5rem)", "clamp(2.5rem, 5.6vw, 4.75rem)"],
-    shape: { id: "full button, 28px plate", r1: "999px", r2: "28px", border: "0", base: 4 },
-    motion: { press: 100, small: 150, panel: 300, out: "cubic-bezier(0.05, 0.7, 0.1, 1)", move: "cubic-bezier(0.2, 0, 0, 1)", spring: [700, 0.9] },
-    colours: [["#4285f4", "#8ab4f8"], ["#ea4335", "#f28b82"], ["#fbbc04", "#fdd663"], ["#34a853", "#81c995"]],
-    colourUse: "Large flat shapes in full colour, one per subject. Never four dots in a row.",
-    known: "A filled button that is fully round. Large soft plates. One big figure or shape. Tonal colour: container, and ink made from the same hue.",
-    lazy: "The baseline purple nobody changed, four coloured dots, a round plus button floating over everything, a shadow on every card.",
-    better: ["Take the seed hue from the subject (`--pin hue=\u2026`) and let every surface follow it. Material without its own colour is an unfinished Material.", "Let shape answer: a button\u2019s corners tighten as it is pressed, a selected item changes shape as well as colour. Then most tick marks can go.", "Tone separates layers. A shadow only on what really floats."],
-    moves: "Springs. Position and shape move on a spring of stiffness 700, damping 0.9, a small overshoot; colour and opacity never overshoot (damping 1). Lists answer the neighbour too.",
-    never: "The Google logo, the four-colour G or product icons, \u201CGoogle\u201D in your name.",
-    ours: "the marketing display size",
-    from: ["@material/web 2.5.0 (Apache-2.0)", "@material/material-color-utilities 0.4.0", "measured at store.google.com and about.google, December 2026"]
-  },
-  {
-    id: "microsoft",
-    name: "Microsoft, Fluent 2",
-    aka: "microsoft|fluent(?: ui| design| ?2)|windows (?:11|app)",
-    modes: ["operate", "persuade", "read"],
-    says: "Calm office daylight. Made to be looked at for eight hours.",
-    light: T("#ffffff", "#f5f5f5", "#242424", "#616161", "#e0e0e0", "#0f6cbd", "#ffffff", "#ebf3fc", "#115ea3"),
-    dark: T("#1f1f1f", "#292929", "#ffffff", "#adadad", "#525252", "#62abf5", "#082338", "#082338", "#62abf5"),
-    display: F("Segoe UI Variable Display", '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif'),
-    body: F("Segoe UI Variable Text", '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif'),
-    set: { weight: 600, tracking: "-0.02em", leading: 1.16 },
-    text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 2.4vw, 2.5rem)", "clamp(2.25rem, 4.4vw, 3.875rem)"],
-    shape: { id: "small control, 8px plate", r1: "4px", r2: "8px", border: "1px", base: 4 },
-    motion: { press: 100, small: 150, panel: 250, out: "cubic-bezier(0, 0, 0, 1)", move: "cubic-bezier(0.33, 0, 0.67, 1)", spring: [500, 1] },
-    colours: [["#0f6cbd", "#62abf5"], ["#c239b3", "#da7ed0"], ["#eaa300", "#f2c661"], ["#038387", "#4cb4b7"], ["#ca5010", "#df8e64"]],
-    colourUse: "One colour per app, person or project, always with its name.",
-    known: "A thin border and a two-part shadow. Dense commands in one bar. Blue on what you can act on, and nowhere else.",
-    lazy: "A blue header bar, frosted panels on frosted panels, a grid of app tiles.",
-    better: ["One command bar per task, most used first; the rest under one menu with its keys shown.", "Neutral layers do the grouping: page, then panel. Blue stays for the next step and for selection.", "Say what changed and who changed it. Office work is other people\u2019s work."],
-    moves: "Fast start, long soft landing. Things arrive from the direction of what called them. 100 to 250ms.",
-    never: "The four-square logo, Office icons, Segoe as a web font (it is licensed with Windows; the stack shows it there).",
-    ours: "dark puts the page below the panels",
-    from: ["@fluentui/tokens 1.0.0-alpha.25 (MIT)", "measured at microsoft.com, December 2026"]
-  },
-  {
-    id: "ibm",
-    name: "IBM, Carbon",
-    aka: "ibm|carbon(?: design| ui)",
-    modes: ["operate", "persuade", "read"],
-    says: "An engineer\u2019s drawing. Square, exact, large light type on a strict grid.",
-    light: T("#ffffff", "#f4f4f4", "#161616", "#525252", "#e0e0e0", "#0f62fe", "#ffffff", "#d0e2ff", "#001d6c"),
-    dark: T("#161616", "#262626", "#f4f4f4", "#c6c6c6", "#393939", "#78a9ff", "#161616", "#001d6c", "#d0e2ff"),
-    display: F("IBM Plex Sans", '"Helvetica Neue", Arial, sans-serif', "family=IBM+Plex+Sans:wght@300..700"),
-    body: F("IBM Plex Sans", '"Helvetica Neue", Arial, sans-serif', "family=IBM+Plex+Sans:wght@300..700"),
-    set: { weight: 300, tracking: "0", leading: 1.17 },
-    text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 3vw, 2.625rem)", "clamp(2.625rem, 5.4vw, 4.75rem)"],
-    shape: { id: "square", r1: "0px", r2: "0px", border: "0", base: 4 },
-    motion: { press: 70, small: 110, panel: 240, out: "cubic-bezier(0, 0, 0.38, 0.9)", move: "cubic-bezier(0.2, 0, 0.38, 0.9)", spring: [900, 1] },
-    colours: [["#6929c4", "#8a3ffc"], ["#1192e8", "#33b1ff"], ["#005d5d", "#007d79"], ["#9f1853", "#ff7eb6"], ["#fa4d56", "#fa4d56"]],
-    colourUse: "Series colours for data, used in this order.",
-    known: "Light weight at large size. Square corners everywhere. Buttons with the label at the left and room at the right. Everything on a 16-column grid.",
-    lazy: "Mono labels over every heading, a blue button on grey, hairlines round every box.",
-    better: ["Set one very large light headline on the grid and hang everything else from its left edge.", "Data is the picture. A real chart with named series at its line ends does more than any illustration.", "Two motions: productive (short, nearly straight) for work, expressive for the one moment that matters."],
-    moves: "Productive: 70 to 110ms, precise. Expressive, once: 400ms on cubic-bezier(0.4, 0.14, 0.3, 1). Nothing springs.",
-    never: "The eight-bar logo, the rebus, IBM product names.",
-    ours: "nothing; every value is theirs",
-    from: ["@carbon/themes 11.88.0, @carbon/type 11.73.0, @carbon/motion 11.59.0 (Apache-2.0)"]
-  },
-  {
-    id: "github",
-    name: "GitHub, Primer",
-    aka: "github|primer(?: design| css)",
-    modes: ["operate", "read"],
-    says: "A workbench for text. Everything has an address, a state and an author.",
-    light: T("#ffffff", "#f6f8fa", "#1f2328", "#59636e", "#d1d9e0", "#0969da", "#ffffff", "#ddf4ff", "#0550ae"),
-    dark: T("#0d1117", "#151b23", "#f0f6fc", "#9198a1", "#3d444d", "#4493f8", "#0d1117", "#121d2f", "#9ecbff"),
-    display: F("Mona Sans", '-apple-system, "Segoe UI", "Noto Sans", sans-serif', "family=Mona+Sans:wdth,wght@75..125,400..800"),
-    body: F("Mona Sans", '-apple-system, "Segoe UI", "Noto Sans", sans-serif', "family=Mona+Sans:wdth,wght@75..125,400..800"),
-    set: { weight: 600, tracking: "-0.01em", leading: 1.25 },
-    text: ["0.75rem", "0.875rem", "1rem", "1.25rem", "2rem"],
-    shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
-    motion: { press: 50, small: 100, panel: 200, out: "cubic-bezier(0.3, 0.8, 0.6, 1)", move: "cubic-bezier(0.6, 0, 0.2, 1)", spring: [700, 1] },
-    colours: [["#0969da", "#4493f8"], ["#30a147", "#30a147"], ["#eb670f", "#eb670f"], ["#ce2c85", "#ce2c85"], ["#894ceb", "#894ceb"]],
-    colourUse: "Labels and chart series. The page itself stays neutral.",
-    known: "Lists of links with quiet facts under them. State shown by a word and a colour. Green for the one thing that changes the world.",
-    lazy: "A dark page with a glowing globe, a grid of green squares, everything in mono.",
-    better: ["Every row answers: what, state, who, when. Then stop.", "Everything has a URL, including the filter and the comment.", "Colour is state. If nothing changed state, the screen is black, white and one blue."],
-    moves: "Barely any: 100ms for colour, 200ms for a menu. People are typing.",
-    never: "The Octocat or the mark, GitHub\u2019s name for your product.",
-    ours: "field ink",
-    from: ["@primer/primitives 11.10.1 (MIT)"]
-  },
-  {
-    id: "atlassian",
-    name: "Atlassian",
-    aka: "atlassian|jira|confluence|trello",
-    modes: ["operate", "read"],
-    says: "Work laid out where a team can see it. Practical, a little cheerful.",
-    light: T("#ffffff", "#f8f8f8", "#292a2e", "#505258", "#dddee1", "#1868db", "#ffffff", "#e9f2fe", "#1558bc"),
-    dark: T("#1f1f21", "#242528", "#cecfd2", "#a9abaf", "#37383c", "#669df1", "#1f1f21", "#1c2b42", "#8fb8f6"),
-    display: F("Atlassian Sans", 'ui-sans-serif, -apple-system, "Segoe UI", Ubuntu, sans-serif'),
-    body: F("Atlassian Sans", 'ui-sans-serif, -apple-system, "Segoe UI", Ubuntu, sans-serif'),
-    set: { weight: 650, tracking: "-0.005em", leading: 1.14 },
-    text: ["0.75rem", "0.875rem", "1.25rem", "1.75rem", "2rem"],
-    shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
-    motion: { press: 50, small: 150, panel: 250, out: "cubic-bezier(0.4, 1, 0.6, 1)", move: "cubic-bezier(0.4, 0, 0, 1)", spring: [300, 0.77] },
-    colours: [["#357de8", "#4688ec"], ["#82b536", "#94c748"], ["#bf63f3", "#c97cf4"], ["#f68909", "#fca700"], ["#42b2d7", "#42b2d7"]],
-    colourUse: "A colour per project or team, as a cover or a tag.",
-    known: "Boards and issues. Dragging that feels physical. A person\u2019s face on every piece of work.",
-    lazy: "Three columns of white cards with coloured tags and stacked avatars, and nothing overdue.",
-    better: ["Show what is stuck, and for how long, before what is moving.", "Dragging is the main verb: lift, make room, drop, and a keyboard way to do the same. Use `reorder-list`.", "Write the empty column. It is where the next person starts."],
-    moves: "A lifted card has weight; neighbours step aside on a spring. Everything else is 150ms.",
-    never: "The logos, product names, Atlassian Sans as a web font.",
-    ours: "line is their translucent border, flattened",
-    from: ["@atlaskit/tokens 20.17.0 (Apache-2.0)"]
-  },
-  {
-    id: "adobe",
-    name: "Adobe, Spectrum 2",
-    aka: "adobe|spectrum(?: ?2| design)",
-    modes: ["operate", "persuade", "experience"],
-    says: "A studio with the lights right. The interface goes grey so the work can have colour.",
-    light: T("#ffffff", "#f3f3f3", "#292929", "#505050", "#dadada", "#3b63fb", "#ffffff", "#e9e9e9", "#131313"),
-    dark: T("#111111", "#222222", "#dbdbdb", "#afafaf", "#393939", "#5681ff", "#111111", "#2c2c2c", "#f2f2f2"),
-    display: F("Source Sans 3", '"Adobe Clean", "Segoe UI", sans-serif', "family=Source+Sans+3:wght@400..900"),
-    body: F("Source Sans 3", '"Adobe Clean", "Segoe UI", sans-serif', "family=Source+Sans+3:wght@400..900"),
-    set: { weight: 800, tracking: "-0.015em", leading: 1.08 },
-    text: ["0.8125rem", "0.9375rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.75rem)", "clamp(2.75rem, 6vw, 5.5rem)"],
-    shape: { id: "capsule control, 16px plate", r1: "999px", r2: "16px", border: "0", base: 4 },
-    motion: { press: 130, small: 160, panel: 250, out: "cubic-bezier(0, 0, 0.4, 1)", move: "cubic-bezier(0.45, 0, 0.4, 1)", spring: [450, 1] },
-    colours: [["#3b63fb", "#5681ff"], ["#d92361", "#ff3377"], ["#fc7d00", "#fc7d00"], ["#079355", "#068850"], ["#b539c8", "#d549eb"]],
-    colourUse: "The work brings the colour. These mark kinds of file, comment or layer.",
-    known: "Heavy headlines, neutral greys, tools at the edges and the work in the middle.",
-    lazy: "A rainbow gradient because it is \u201Ccreative\u201D.",
-    better: ["The person\u2019s work, or a real piece of work, is the only colour on the screen.", "Tools appear beside what they change and keep their last setting.", "Always show before and after. Use `compare-wipe`."],
-    moves: "130ms for a control, 250ms for a panel, both on an even ease. The work itself changes live under the hand.",
-    never: "The logo, product icons, Adobe Clean (Source Sans is Adobe\u2019s open face and stands in for it).",
-    ours: "Source Sans 3 in place of Adobe Clean",
-    from: ["@adobe/spectrum-tokens 15.9.1 (Apache-2.0)", "@spectrum-css/tokens 16.0.2"]
-  }
+// skills/anti-slop-design-pro/scripts/lib/uses.mjs
+var N = "https://www.nngroup.com/articles/";
+var B = "https://baymard.com/";
+var U = (id, name, re2, o) => ({ id, name, re: re2, ...o });
+var USES = [
+  U("landing", "Software or product landing page", /\b(landing|saas|homepage|home page|launch|waitlist|marketing (?:site|page))\b|\b(app|tool|software|platform|plugin|extension|api) (?:for|that|which)\b/i, {
+    asks: ["What is it?", "Is it for me?", "What does it do? Show me", "What does it cost?", "Can I trust it?", "How do I try it?"],
+    first: "what it does in plain words, who for, the product itself doing it, one action, and the price or the way to it",
+    later: "depth, integrations, questions and answers",
+    ways: ["The product is the argument: they use a small piece of it, or copy the install line, right there.", "Words one side, one large real picture of the product the other.", "Tabs by the visitor\u2019s job, each swapping the picture."],
+    best: "The product picture holds believable, dated data. The second action is a quiet link, never a second filled button.",
+    leave: "Gradient behind a centred headline, a pill above it, two equal buttons, a row of logos.",
+    trips: [["No price: people buying for work put it first, and some leave", `${N}show-price/`], ["The answer is below the fold, or the fold looks like the end. 57% of viewing time is spent above it", `${N}scrolling-and-attention/`], ["\u201CGet started\u201D drops them into a sign-up before they know what it is", `${N}get-started/`]],
+    states: ["someone already signed in", "slow or missing hero picture", "not available where they are"],
+    study: ["Linear", "Stripe", "Framer", "Vercel", "Notion"],
+    sure: "guidance"
+  }),
+  U("local", "Local business", /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|florist|hotel|care home|nursery|tailor)\b/i, {
+    asks: ["Do you do what I need?", "Where are you?", "Are you open now?", "What does it cost?", "How do I book or call?"],
+    first: "name and trade, area, today\u2019s hours, price or menu, and call or book",
+    later: "the story, the people, the gallery",
+    ways: ["Lead with the thing made or served, priced, as a list people can read.", "Lead with now: open until, next free time, what is left today.", "Lead with the place: map, door, parking, how to find it."],
+    best: "The phone number is a button on a phone, with the hours beside it.",
+    leave: "A stock photo under a dark layer, \u201CWelcome to\u201D, three icons, a carousel of praise.",
+    trips: [["The menu or price list is a PDF", `${N}pdf-unfit-for-human-consumption/`], ["The phone number is hard to find; most people in the contact page study wanted to ring", `${N}contact-us-pages/`]],
+    states: ["closed now, and when it opens", "holiday hours", "fully booked", "moved"],
+    study: ["Fresha", "Zocdoc", "OpenTable", "three good ones in the same town"],
+    sure: "thin"
+  }),
+  U("product", "Product page in a shop", /\b(product page|shop|store|e-?commerce|buy|sell(?:s|ing)?|merch|sneakers?|lamps?|furniture)\b/i, {
+    asks: ["What is it exactly, and how big?", "What does it cost in all?", "When does it arrive?", "Can I send it back?", "What did others find?"],
+    first: "a large picture, name, price, the options as buttons, add to bag, delivery and returns in a line",
+    later: "specifications, all reviews",
+    ways: ["A dense buying column: every option, date and stock figure in view.", "Almost nothing but the photograph, details behind small links.", "How to buy is the choice: once or regularly, each with its saving."],
+    best: "Sold-out sizes stay, struck through. Delivery is a date, not \u201Cfast\u201D. The chosen option is also written in words.",
+    leave: "Countdown, stacked trust badges, tabs that hide the returns.",
+    trips: [["No buttons for size: 57% of shops", `${B}research-articles/current-state-ecommerce-product-page-ux`], ["Nothing shows how big it is, though 42% of people tried to tell from the pictures", `${B}research-articles/current-state-ecommerce-product-page-ux`], ["No total cost near Buy: 67% of shops", `${B}research-articles/current-state-ecommerce-product-page-ux`]],
+    states: ["sold out, and when it returns", "this combination does not exist", "no reviews yet"],
+    study: ["Nike", "Selfridges", "Zara", "Apple"],
+    sure: "tested"
+  }),
+  U("listing", "Listing with filters", /\b(listing|catalogue|catalog|collection|browse|marketplace|directory|filters?)\b/i, {
+    asks: ["Is what I want here?", "Can I narrow it?", "How do these differ?"],
+    first: "what this is a list of, how many, sort, filters, and the first real items",
+    later: "everything about each item",
+    ways: ["Filters in a rail that stays.", "Filters in a drawer whose button says how many results are left.", "A row of filter buttons with the applied ones beneath."],
+    best: "Each option has its count; empty ones are grey, not gone; each applied filter can be taken off by itself.",
+    leave: "A badge on every card, an Apply button with no number.",
+    trips: [["Essential filters missing: 51% of shops", `${B}research-articles/current-state-product-list-and-filtering`], ["No list of what is applied: 20%", `${B}research-articles/current-state-product-list-and-filtering`]],
+    states: ["nothing matches", "filters kept on going back", "one item", "thousands"],
+    study: ["Klarna", "Faire", "lululemon", "Airbnb"],
+    sure: "tested"
+  }),
+  U("checkout", "Checkout", /\b(checkout|cart|basket|payment page|pay(?:ing)?)\b/i, {
+    asks: ["What is the total?", "Must I register?", "When will it come?", "Is it safe?", "Did it work?"],
+    first: "the total with every cost in it, buying as a guest, where they are in the steps",
+    later: "making an account, after the order",
+    ways: ["One page of stacked parts, saved choices first.", "Steps that fold into a line with Edit when done.", "One confirm: everything filled in, the sum, Pay."],
+    best: "The button says the act and the sum. A field that seems nosy says why.",
+    leave: "A wall of padlocks, a promo box fighting the Pay button.",
+    trips: [["Extra costs: 40% of those who gave up for a reason; a forced account, 18%", `${B}blog/cart-abandonment-rate`], ["14.9 fields on average where 7 or 8 would do", `${B}blog/cart-abandonment-rate`], ["Only optional fields marked: 32% missed a required one", `${B}research-articles/current-state-of-checkout-ux`]],
+    states: ["card declined, everything kept", "pressed twice", "price or stock changed", "was I charged?"],
+    study: ["Shop", "Uber Eats", "Depop", "Stripe"],
+    sure: "tested"
+  }),
+  U("booking", "Booking a time", /\b(book(?:ing|s)?|appointment|reserv\w*|schedule a|slots?|lessons?)\b/i, {
+    asks: ["Which service?", "When is there room?", "How much, how long, with whom?", "Can I change it?", "Is it confirmed?"],
+    first: "what is booked, the price, how long, and the next free times",
+    later: "their details, asked last",
+    ways: ["A month with that day\u2019s times beside it.", "A strip of days over times grouped by morning and afternoon.", "When there are few, no calendar: list the three free times."],
+    best: "Only days with room look pressable. The chosen time is said in words beside the button, with the cancelling rule.",
+    leave: "A date field, then a menu that says nothing is free.",
+    trips: [["The calendar hides which days are free, so people press many before finding one", `${B}blog/tours-and-experiences-launch`]],
+    states: ["nothing free: the next one, a waiting list, a phone number", "taken while they typed", "another time zone", "change and cancel"],
+    study: ["Calendly", "Airbnb", "Fresha", "Zocdoc"],
+    sure: "guidance"
+  }),
+  U("pricing", "Pricing page", /\b(pricing|plans?|subscription tiers?)\b/i, {
+    asks: ["What would I pay?", "What do I get?", "Which one is mine?", "What else will be added?", "Can I stop?"],
+    first: "the prices, how often they are paid, the main difference between plans, an action for each",
+    later: "the full comparison",
+    ways: ["Ask how much they use and show the price of that.", "One table: plans across, differences down, nothing repeated.", "One plan, large, and the exceptions in a line."],
+    best: "How often it is paid sits right under the number; the trial terms sit beside the button.",
+    leave: "Three equal cards with a glowing middle and \u201CMost popular\u201D.",
+    trips: [["No price, or \u201Ccontact us\u201D", `${N}show-price/`], ["The plans do not say how they differ", `${N}explicit-differences/`], ["More than about five options in one comparison", `${N}comparison-tables/`]],
+    states: ["their currency and tax", "the plan they are on", "over the limit", "going down a plan"],
+    study: ["Vercel", "Framer", "Webflow", "OpenTable"],
+    sure: "guidance"
+  }),
+  U("signup", "Sign-up, sign-in and first run", /\b(sign[- ]?(?:up|in)|log[- ]?in|onboarding|register|welcome flow)\b/i, {
+    asks: ["Why now?", "What must I give?", "How soon do I get what I came for?", "Can I skip this?"],
+    first: "the fewest fields, the other way in, and what happens next",
+    later: "profile, preferences, any tour",
+    ways: ["Email first; the system knows whether they are new.", "Let them use it, and ask when there is something to save.", "One question a screen, each with \u201Cnot sure\u201D."],
+    best: "Password rules show while typing. The code screen says where the code went and when they can ask again.",
+    leave: "A mascot, confetti and twenty questions before any use.",
+    trips: [["App tutorials did not help: 91% finished after reading, 94% after skipping", `${N}mobile-tutorials/`], ["Rules shown only after the mistake", `${N}checklist-registration-login/`]],
+    states: ["already has an account", "the code never came", "the link ran out", "half finished yesterday"],
+    study: ["Duolingo", "Mimo", "YNAB", "Coursera"],
+    sure: "tested"
+  }),
+  U("dashboard", "Dashboard", /\b(dashboard|analytics|metrics|kpis?|monitor(?:ing)?|overview screen|positions)\b/i, {
+    asks: ["Is anything wrong?", "Compared with what?", "Why?", "What do I do?"],
+    first: "what needs them, the few numbers that matter each with its comparison, and how fresh it is",
+    later: "exploring",
+    ways: ["The numbers are tabs over one large chart.", "No cards: hairlines, one row of figures, one chart, ranked lists.", "A list of what needs doing, worst first, each with its evidence and its button."],
+    best: "An unfinished day is drawn dashed. A sentence says what the number means. \u201CNot known\u201D is said, not shown as zero.",
+    leave: "Four equal cards, a ring and a gauge; curves smoothed past the data.",
+    trips: [["Rings, gauges and areas are read less exactly than lengths", `${N}dashboards-preattentive/`], ["An empty panel that could mean none, loading or broken", `${N}empty-state-interface-design/`]],
+    states: ["stale", "partly loaded", "first day, no data", "not allowed to see it"],
+    study: ["Plausible", "Mixpanel", "Amplitude", "Vercel"],
+    sure: "guidance"
+  }),
+  U("table", "Dense table or admin tool", /\b(admin|back ?office|table of|crm|inventory|orders? (?:list|screen)|internal tool|spreadsheet)\b/i, {
+    asks: ["Where is the one I need?", "How do these compare?", "Change this one", "Change all of these"],
+    first: "the name column first, filters and what is applied, how many rows",
+    later: "rare columns",
+    ways: ["Saved views, or counts by status that act as filters.", "Rows grouped with totals for what is filtered.", "A tight expert grid with a query line."],
+    best: "Editing opens beside the table, so the other rows stay in view. Numbers line up right. \u201CSelect all 340\u201D is offered after selecting the page.",
+    leave: "A coloured pill in every column; stripes, borders and shadows together.",
+    trips: [["Editing in a box over the rows people need to look at", `${N}data-tables/`], ["Filters or hidden columns that do not announce themselves", `${N}data-tables/`]],
+    states: ["half of a bulk change failed", "someone else changed it", "very long values", "nothing matches"],
+    study: ["Stripe", "Mercury", "YNAB", "Neon"],
+    sure: "guidance"
+  }),
+  U("settings", "Settings and long forms", /\b(settings|preferences|profile page|application form|forms?|survey|questionnaire)\b/i, {
+    asks: ["Why do you ask?", "What is required?", "Did it save?", "Can I undo it?"],
+    first: "what this is for, what they will need, the first question",
+    later: "advanced things",
+    ways: ["One question a page, for something done once.", "Rows that show the current value with Edit at the end.", "Edit in place, with Save and Cancel beside the field."],
+    best: "It says who a change affects and shows an example inside the choice.",
+    leave: "One Save for ten unrelated things; a long column of switches.",
+    trips: [["Checking before they have finished typing", `${B}research-articles/inline-form-validation`], ["A switch that also needs Save", `${N}toggle-switch-guidelines/`], ["Optional questions slowed each step by 5 to 30%", `${B}research-articles/current-state-of-checkout-ux`]],
+    states: ["saving, saved, not saved", "leaving with changes", "disabled, and why"],
+    study: ["GOV.UK", "WeTransfer", "Coda", "Airbnb"],
+    sure: "tested"
+  }),
+  U("mobile", "Home screen of a phone app", /\b(mobile app|phone app|ios app|android app|app home|companion app)\b/i, {
+    asks: ["What needs me?", "Where is the thing I always do?", "How do I get elsewhere?"],
+    first: "one number, question or task that leads, and labelled tabs",
+    later: "offers, features",
+    ways: ["Status first: how things stand, then what to do.", "Place and time first: where you are, what is near, how soon.", "A grid of the few things people come for."],
+    best: "A notice sits where it changes the decision, not in a stack at the top.",
+    leave: "Banner on banner, floating badges, a pop-up over the feed.",
+    trips: [["Main places hidden behind a menu button", `${N}hamburger-menus/`], ["A tour before any use", `${N}mobile-app-onboarding/`]],
+    states: ["offline", "first run", "very large text", "permission refused"],
+    study: ["Apple Health", "Monarch", "Wolt", "Swiggy"],
+    sure: "thin"
+  }),
+  U("agent", "AI chat or agent", /\b(chat ?bot|chat|assistant|agent|copilot|prompt|llm|ai (?:tool|app|that|which))\b/i, {
+    asks: ["What can it do?", "How do I ask?", "Is it working?", "Can I trust this?", "What will it do for me, and can I stop it?"],
+    first: "the box, a few real things to ask, and what it can reach",
+    later: "the full trace",
+    ways: ["Work folded into one-line steps, results in a panel beside.", "The plan first, with Edit and Start.", "No chat: the result in the page, changed by controls."],
+    best: "Questions back come as choices with Skip. \u201CWaiting for you\u201D looks unlike \u201Cworking\u201D. Send becomes Stop.",
+    leave: "Sparkles, joking loading lines, a spinner that says nothing.",
+    trips: [["An explanation makes people accept wrong answers more (83% against 78% with none); sources alone, less (68%)", "https://arxiv.org/html/2502.08554v1"], ["People do not know what to type", `${N}prompt-controls-genai/`]],
+    states: ["stopped halfway", "a tool failed", "refused", "cannot be undone: ask first"],
+    study: ["Claude", "Perplexity", "Gemini", "n8n"],
+    sure: "thin"
+  }),
+  U("docs", "Documentation", /\b(docs|documentation|api reference|manual|help cent(?:er|re)|knowledge base)\b/i, {
+    asks: ["Is this my version?", "How do I do this?", "Show me the code", "Why does it fail?"],
+    first: "search, version, the shortest working start, tasks by name",
+    later: "concepts, linked where they matter",
+    ways: ["By task, with the finished code first.", "By object, with everything about it on one page.", "Side by side: the words and the running example."],
+    best: "Copied code runs as it is.",
+    leave: "A hero and three cards in front of the search box.",
+    trips: [["Placeholders that break the copied example", "https://sigdoc.acm.org/cdq/how-developers-use-api-documentation-an-observation-study/"], ["Two sections that sound alike", "https://sigdoc.acm.org/cdq/how-developers-use-api-documentation-an-observation-study/"]],
+    states: ["nothing found", "an old version", "withdrawn"],
+    study: ["Stripe", "MDN", "Vercel", "GOV.UK Design System"],
+    sure: "tested"
+  }),
+  U("portfolio", "Portfolio", /\b(portfolio|freelanc\w*|photographer|illustrator|architect|personal (?:site|website))\b/i, {
+    asks: ["What do you do?", "Show me work like mine", "Which part was yours?", "How do I reach you?"],
+    first: "what they do, three to five pieces large, how to reach them",
+    later: "the life story",
+    ways: ["One piece fills the screen; the next is one step away.", "An index: everything as a list, each line opening its picture.", "The site is itself a piece of the work."],
+    best: "Every piece says what the person did and what came of it.",
+    leave: "A cursor that follows, a giant name, \u201Ccrafting digital experiences\u201D.",
+    trips: [["Final pictures with no role or reasons", `${N}ux-design-portfolios/`], ["The template is louder than the work", `${N}ux-design-portfolios/`]],
+    states: ["a locked project", "a missing picture", "seen on a phone"],
+    study: ["three people in the same trade, one of them outside software"],
+    sure: "guidance"
+  }),
+  U("article", "Article or story", /\b(article|blog|magazine|essay|story|newsletter|journal|news)\b/i, {
+    asks: ["Is this what I came for?", "What is the answer?", "Where is my part?", "Can I trust it?"],
+    first: "headline, the answer in a sentence, who and when, and the text beginning",
+    later: "everything not the text",
+    ways: ["Text first, pictures where they prove something.", "One picture leads and the words walk through it.", "Short parts, each with its own finding as the heading."],
+    best: "Headings that say the finding, so someone skimming still learns it.",
+    leave: "A giant stock photo, reading time, a progress bar, a sign-up box over line three.",
+    trips: [["People read about a fifth of the words", `${N}how-little-do-users-read/`], ["A contents list that follows along often goes unseen", `${N}table-of-contents/`]],
+    states: ["coming back to where they were", "updated, and when", "printed"],
+    study: ["The New York Times", "The Pudding", "Medium"],
+    sure: "tested"
+  }),
+  U("event", "Event page", /\b(event|festival|conference|concert|meet-?up|exhibition|tickets?|workshop day)\b/i, {
+    asks: ["What is it?", "When, and where?", "What does it cost in all?", "Is there room?", "How do I get there?"],
+    first: "name, date, time, place, the full price, and the way in",
+    later: "biographies, sponsors",
+    ways: ["The programme is the page: times down, places across.", "The poster, then the facts as a ticket.", "By night or day: choose when, see who."],
+    best: "The price has the fees in it from the start.",
+    leave: "A countdown clock and round portraits.",
+    trips: [["Fees that appear late annoy and cost trust. One large experiment found that hiding them sold more; do not", `${B}research-articles/event-ticketing-ux-research-launch`]],
+    states: ["sold out", "moved or cancelled", "already over", "finding the ticket again"],
+    study: ["Eventbrite", "Posh", "one festival outside your country"],
+    sure: "guidance"
+  }),
+  U("service", "Charity or public service", /\b(charity|donat\w*|non-?profit|ngo|council|government|public service|benefit claim|library)\b/i, {
+    asks: ["Is this for me?", "What do I need?", "How long will it take?", "Where does the money go?", "What happens next?"],
+    first: "what it does, for whom, what they need, start or give",
+    later: "history, full rules",
+    ways: ["Ask two questions and tell them whether it applies.", "One thing done, shown in full, and what the next gift does.", "The task as a plain numbered list."],
+    best: "Not eligible still leads somewhere.",
+    leave: "A sad photograph, a round of statistics, a pulsing heart.",
+    trips: [["Only 4% of charities said how gifts are used; on 17% people could not find how to give (2009)", `${N}donation-usability/`], ["Long rules up front instead of questions", "https://design-system.service.gov.uk/patterns/check-a-service-is-suitable"]],
+    states: ["not eligible, and where to go", "save and return", "the reference number", "by phone or on paper"],
+    study: ["GOV.UK", "charity: water", "a small local one"],
+    sure: "guidance"
+  }),
+  U("video", "Video, music or a feed", /\b(video|stream(?:ing)?|music|podcast|playlist|channel|feed|social|watch(?:ing)?)\b/i, {
+    asks: ["Is there something I want?", "How long is it?", "Who made it?", "What is next?"],
+    first: "the things themselves, each with its picture, title, maker and length",
+    later: "comments, details",
+    ways: ["A wall of equal pictures and almost no interface.", "One thing playing, the next beside it.", "Shelves by reason: carry on, new, because you liked."],
+    best: "The interface has no colour of its own, so the pictures have it all. The player answers the keyboard.",
+    leave: "Dark glass, neon edges and a fake waveform.",
+    trips: [["Anything that plays by itself for over five seconds needs a way to stop", `${N}homepage-design-principles/`]],
+    states: ["nothing watched yet", "removed", "slow connection", "where they stopped"],
+    study: ["YouTube", "Spotify", "Netflix", "Tubi"],
+    sure: "thin"
+  }),
+  U("done", "Success, empty and error states", /\b(confirmation|receipt|empty state|error (?:page|state)|404|success (?:page|screen))\b/i, {
+    asks: ["Did it work?", "What exactly?", "What happens now?", "Can I undo it?"],
+    first: "the state in words, the details repeated, the reference, the next thing to do",
+    later: "anything you want to sell",
+    ways: ["A receipt to keep.", "A list of next things: calendar, way there, change, cancel.", "A line of stages: paid, being checked, ready."],
+    best: "It says \u201Csent\u201D, not \u201Cconfirmed\u201D, when that is the truth. A money error says whether they were charged.",
+    leave: "Confetti and a tick with no details; \u201CSomething went wrong\u201D and OK.",
+    trips: [["Losing what they typed", `${N}errors-forms-design-guidelines/`]],
+    states: ["partly worked", "still pending", "worked twice"],
+    study: ["Airbnb", "Trip.com", "Cash App", "Attio"],
+    sure: "guidance"
+  })
 ];
-var PLAIN = { ios: /\b(?:ios|iphone|ipad) (?:app|screen)\b|\bswiftui\b|\bliquid glass\b/i, macos: /\bmac(?:os)? app\b/i, google: /\bmaterial (?:design|3|you)\b|\bandroid app\b/i, microsoft: /\bfluent (?:ui|design|2)\b|\bwindows 11 app\b/i, ibm: /\bcarbon design\b/i, github: /\bprimer (?:css|design)\b/i };
-function houseIn(text2) {
-  for (const h of [...HOUSES].sort((a, b) => (a.id === "apple") - (b.id === "apple"))) {
-    if (PLAIN[h.id]?.test(text2)) return h.id;
-    if (new RegExp(`\\b(?:${h.aka})(?:['\u2019]s)?[ -](?:inspired|style|styled|like|theme|themed|look|feel|design|aesthetic)\\b|\\b(?:like|inspired by|in the (?:style|manner|look) of|(?:look|feel|theme|style)s? (?:of|like|from))\\s+(?:the\\s+)?(?:${h.aka})\\b(?!\\s+(?:orchard|pie|juice|tree|farm|cider))`, "i").test(text2)) return h.id;
+function useOf(text2) {
+  const own2 = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text2);
+  if (own2) {
+    const hit = USES.find((u) => u.re.test(own2[0]));
+    if (hit) return hit;
   }
-  return null;
+  return USES.map((u) => [text2.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
 }
-function house(id) {
-  const q = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q));
+function use(id) {
+  const q = String(id).toLowerCase().trim(), hit = USES.find((u) => u.id === q) || useOf(q);
   if (hit) return hit;
-  for (const p of [String(id), `.antislop/houses/${q}.json`]) if (/\.json$/.test(p) && existsSync(p)) return JSON.parse(readFileSync(p, "utf8"));
-  throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(", ")}. For any other company, read its site: antislop adopt https://\u2026 --save ${q.replace(/\W+/g, "-") || "name"}`);
+  throw new Error(`No use called "${id}". Known: ${USES.map((u) => u.id).join(", ")}.`);
 }
-function recolour(h, hue) {
-  const turn = (t2) => {
-    const out = { ...t2 }, swap = (k, to = hue) => {
-      const c = lch(t2[k]);
-      out[k] = hex({ ...c, h: to });
-    };
-    swap("accent");
-    const fix = (a, b, min) => {
-      const c = lch(out[a]);
-      if (contrast(out[a], out[b]) < min) {
-        const s = solve(c, out[b], min) ?? solve(c, out[b], min, c.l > 0.5 ? 1 : -1);
-        if (s) out[a] = hex(s);
-      }
-    };
-    if (h.tintable) for (const k of ["surface", "line", "field", "field-ink", "accent-ink", ...lch(t2.ground).l < 0.5 ? ["ground", "ink", "muted"] : []]) {
-      const c = lch(t2[k]);
-      if (c.c > 4e-3) swap(k);
-    }
-    else if (lch(t2.field).c > 0.02) {
-      swap("field");
-      swap("field-ink");
-    }
-    const light = lch(t2.ground).l < 0.5;
-    if (contrast(out["accent-ink"], out.accent) < 4.6) out["accent-ink"] = contrast("#ffffff", out.accent) >= 4.6 ? "#ffffff" : light ? "#0b0b0c" : out["accent-ink"];
-    fix("accent", "accent-ink", 4.6);
-    fix("field-ink", "field", 4.6);
-    return out;
-  };
-  return { ...h, light: turn(h.light), ...h.dark && { dark: turn(h.dark) } };
-}
-var PAIRS = [["ink", "ground", 7], ["ink", "surface", 7], ["muted", "ground", 4.5], ["muted", "surface", 4.5], ["accent-ink", "accent", 4.5], ["accent", "ground", 3], ["accent", "surface", 3], ["field-ink", "field", 4.5]];
-var pairsOf = (t2) => Object.fromEntries(PAIRS.map(([a, b]) => [`${a}/${b}`, +contrast(t2[a], t2[b]).toFixed(2)]));
-function asDirection(h) {
-  const c = lch(h.light.accent), css = [...new Set([h.display.css, h.body.css].filter(Boolean))];
-  return {
-    voice: { id: `house-${h.id}`, class: "house", says: h.says.replace(/\.$/, ""), display: h.display.family, body: h.body.family, loose: [], set: h.set, css: css.length ? `https://fonts.googleapis.com/css2?${css.join("&")}&display=swap` : "", face: { display: h.display, body: h.body, set: h.set } },
-    ground: { id: `house-${h.id}`, name: h.name, says: h.known || "", surface: "house", hue: Math.round(c.h), hueName: hueName(c.h), accentHue: Math.round(c.h), tokens: h.light, dark: h.dark, pairs: pairsOf(h.light), moved: [] },
-    motion: { id: `house-${h.id}`, says: h.moves || "", ...h.motion },
-    shape: h.shape,
-    text: h.text
-  };
-}
-var houseText = (h) => [`${h.name}`, `  ${h.says}`, "", `  known for   ${h.known}`, `  lazy copy   ${h.lazy}`, ...(h.better || []).map((b, i) => `  ${i ? "           " : "do instead "} ${b}`), `  motion      ${h.moves}`, `  type        ${h.display.family}, weight ${h.set.weight}; corners ${h.shape.r1} and ${h.shape.r2}`, `  colour      light ${h.light.ground} ${h.light.surface} ${h.light.ink} ${h.light.accent}${h.dark ? `; dark ${h.dark.ground} ${h.dark.surface} ${h.dark.ink} ${h.dark.accent}` : ""}`, `  never take  ${h.never}`, `  kit\u2019s own   ${h.ours}`, `  from        ${(h.from || []).join("; ")}`].join("\n");
+var SURE = { tested: "Tested: studies with numbers.", guidance: "Guidance: mostly expert advice, little of it measured. Check it with a real user.", thin: "Thin: little proper research exists. Your own look at real examples counts for more." };
+var useText = (u) => [`${u.name}`, `  they ask       ${u.asks.join("  ")}`, `  first screen   ${u.first}`, `  can wait       ${u.later}`, "", "  three good ways, all different", ...u.ways.map((w, i) => `    ${i + 1}. ${w}`), `  what the best do   ${u.best}`, `  the look to leave  ${u.leave}`, "", "  what goes wrong", ...u.trips.map(([t2, l]) => `    - ${t2} (${l})`), `  states people forget   ${u.states.join("; ")}`, `  study          ${u.study.join(", ")}`, "", `  ${SURE[u.sure]}`].join("\n");
+var usesList = () => `${USES.map((u) => `${u.id.padEnd(10)} ${u.name}`).join("\n")}
+
+One in full: antislop use booking`;
 
 // skills/anti-slop-design-pro/scripts/lib/direct.mjs
+init_houses();
 var MODES = {
   persuade: "The visitor decides and acts: landing, marketing, pricing, a local business.",
   operate: "The visitor completes a task: app, dashboard, admin, tool.",
@@ -24923,6 +27073,22 @@ function direct(b, log = [], habits = null) {
       shape
     });
   }
+  const lent = !asked && b.likes ? Object.fromEntries(Object.entries(b.likes).filter(([p]) => !{ colour: pins.ground || pins.colours, type: pins.voice, shape: pins.shape }[p])) : {};
+  for (const [part, { house: g }] of Object.entries(lent)) {
+    const h = part === "colour" && (pins.accent ?? pins.hue) !== void 0 ? recolour(g, pins.accent ?? pins.hue) : g, w = asDirection(h);
+    for (const d of out) {
+      if (part === "colour") {
+        d.ground = w.ground;
+        d.colours = { id: "house", name: "Their set", says: h.colourUse || "Their accent, on their ground.", set: (h.colours || []).map((c) => triple(c[0], h.light)), dark: h.dark && (h.colours || []).map((c) => triple(c[1] ?? c[0], h.dark)) };
+      }
+      if (part === "type") {
+        d.voice = w.voice;
+        d.text = w.text;
+      }
+      if (part === "shape") d.shape = w.shape;
+      if (part === "motion") d.motion = w.motion;
+    }
+  }
   if (home) for (const d of out) {
     const own2 = home.colours || [], n = pins.colours ? { one: 1, pair: 2, neighbours: 3, chord: 3, full: 5 }[pins.colours] ?? Number(pins.colours) : own2.length;
     d.colours = { id: "house", name: "Their set", says: home.colourUse || "Their colours, one kind of thing each.", set: own2.slice(0, n).map((c) => triple(c[0], home.light)), dark: home.dark && own2.slice(0, n).map((c) => triple(c[1] ?? c[0], home.dark)) };
@@ -24942,6 +27108,8 @@ function direct(b, log = [], habits = null) {
     material,
     round,
     tags: [...tags2],
+    use: useOf(subject),
+    lent: Object.fromEntries(Object.entries(lent).map(([p, v]) => [p, v.id])),
     ...home && { house: { id: home.id, name: home.name, how: b.house || pins.house ? "asked for" : "named in the brief", recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } },
     rut: home ? [`the lazy ${home.name.split(",")[0]}: ${home.lazy}`] : ruts.length ? ruts.map((r) => r.say) : ["no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing"],
     directions: out,
@@ -25006,166 +27174,11 @@ ${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states2
 ` : isDark(ground.tokens.ground) ? ":root { color-scheme: dark; }\n" : ""}`;
 }
 
-// skills/anti-slop-design-pro/scripts/lib/stranger.mjs
-var STOP = new Set("about after also and any are but can does for from get has have her him his how into its just more most much need not off one only our out over she some than that the their them then there they this those too use very was way were what when where which who will with would you your".split(" "));
-var fold = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'");
-var NUM = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", twenty: "20", thirty: "30" };
-var figures = (s) => (fold(s).replace(/(\d)[,\u00a0\u202f ](?=\d{2,3}\b)/g, "$1").match(/\d+(?:[.:]\d+)?/g) || []).concat((fold(s).match(/[a-z]+/g) || []).map((w) => NUM[w]).filter(Boolean));
-var wordsOf = (s) => [...new Set((fold(s).match(/[\p{L}]{3,}/gu) || []).filter((w) => !STOP.has(w) && !NUM[w]))];
-var stem = (w) => w.length > 5 ? w.slice(0, Math.max(4, w.length - 3)) : w.replace(/s$/, "");
-function says(text2, fact) {
-  const have = new Set(figures(text2)), need = figures(fact);
-  if (need.some((n) => !have.has(n))) return false;
-  const body = wordsOf(text2).map(stem), want = wordsOf(fact).map(stem);
-  if (!want.length) return need.length > 0;
-  const hit = want.filter((w) => body.some((b) => b.startsWith(w) || w.startsWith(b))).length;
-  return hit / want.length >= (need.length ? 0.4 : 0.6);
-}
-var factsIn = (plain) => plain.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|#+)\s*/, "").trim()).filter((l) => l && figures(l).length + wordsOf(l).length);
-var clean = (t2) => t2.replace(/\s+/g, " ").trim();
-function firstRead(m) {
-  const joined = [];
-  for (const t2 of [...m.texts].sort((a, b) => a.y - b.y || a.x - b.x)) {
-    const u = joined.findLast((k) => k.size === t2.size && k.weight === t2.weight && t2.size >= 24 && Math.abs(k.x - t2.x) < 6 && t2.y - k.last > t2.size * 0.6 && t2.y - k.last < t2.size * 1.5);
-    if (u) {
-      u.t = `${u.t} ${t2.t}`;
-      u.h += t2.h;
-      u.last = t2.y;
-    } else joined.push({ ...t2, last: t2.y });
-  }
-  const seen = /* @__PURE__ */ new Set(), list = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
-  return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
-}
-function stranger(desk, phone, plain) {
-  const d = firstRead(desk), p = firstRead(phone), out = { desktop: { loud: d.loud, acts: d.acts }, phone: { loud: p.loud, acts: p.acts } };
-  if (!plain) return out;
-  const later = (m, fact) => {
-    const hit = m.texts.filter((t2) => t2.y >= m.H).sort((a, b) => a.y - b.y).find((t2) => says(t2.t, fact));
-    if (hit) return `${(hit.y / m.H).toFixed(1).replace(".0", "")} screens down`;
-    return says(m.texts.map((t2) => t2.t).join(" "), fact) ? "in pieces further down" : "nowhere on the page";
-  };
-  out.facts = factsIn(plain).map((fact) => ({ fact, desktop: says(d.all, fact) ? "yes" : later(desk, fact), phone: says(p.all, fact) ? "yes" : later(phone, fact) }));
-  return out;
-}
-function strangerText(s) {
-  const view = (name, v) => `  ${name}: ${v.loud.map((x) => `${x.size} \u201C${x.t.length > 90 ? `${x.t.slice(0, 88)}\u2026` : x.t}\u201D`).join("  >  ") || "no text at all"}${v.acts.length ? `
-  ${" ".repeat(name.length)}  to press: ${v.acts.map((a) => `\u201C${a}\u201D`).join(", ")}` : ""}`;
-  const miss = s.facts?.filter((f3) => f3.desktop !== "yes" || f3.phone !== "yes") || [];
-  return `A stranger\u2019s first screen, loudest first. Read only this: what is it, for whom, what do I do?
-${view("desktop", s.desktop)}
-${view("phone", s.phone)}${s.facts ? miss.length ? `
-  From your plain version, not on the first screen:
-${miss.map((f3) => `    - ${f3.fact}: ${f3.desktop === "yes" ? "on desktop yes" : `desktop, ${f3.desktop}`}; ${f3.phone === "yes" ? "on phone yes" : `phone, ${f3.phone}`}`).join("\n")}` : `
-  All ${s.facts.length} lines of your plain version are on the first screen, on both.` : ""}`;
-}
-
-// skills/anti-slop-design-pro/scripts/lib/rules.mjs
-var R = (id, family2, weight, by, layer, tell, why, fix, earned, from) => ({ id, family: family2, weight, by, layer, tell, why, fix, earned, from });
-var RULES = [
-  // ---- first wave: surface
-  R("ai-gradient", "default", 3, "both", "surface", "A gradient running through indigo, violet or purple", "The best known signature of generated UI, inherited from Tailwind\u2019s demo colour.", "One flat colour with a reason. If the brand is about light or spectrum, use its real hues on one surface.", "the brand already owns violet, or the gradient encodes a value", ["design-anti-slop", "no-slop-design", "hallmark"]),
-  R("stock-swatch", "default", 2, "both", "surface", "A framework\u2019s demo palette used as the brand (indigo-500, violet-600, shadcn\u2019s untouched primary)", "It is a placeholder that shipped.", "Mix the colour for this project and put it in a token.", "the project\u2019s own design system already uses it", ["no-slop-design", "hallmark"]),
-  R("gradient-text", "default", 2, "both", "surface", "Text filled with a gradient", "Emphasis with no meaning, and it hurts reading.", "Solid ink. Get emphasis from size, weight or position.", "a brand wordmark that is drawn this way", ["design-anti-slop", "impeccable", "hallmark"]),
-  R("glow-orb", "default", 2, "both", "surface", "Blurred colour blobs or a soft coloured glow behind content", "Filler for a composition with nothing in it.", "Remove it. If the screen now looks empty, the missing thing is content.", "the subject is light or atmosphere and the form is specific to it", ["design-anti-slop", "no-slop-design", "hallmark"]),
-  R("glow-shadow", "default", 2, "both", "surface", "Coloured zero-offset glow around boxes or buttons", "Nothing in the scene emits light.", "Lightness steps for elevation; a shadow with offset if it really floats.", "an actual lit thing: a recording lamp, a device LED", ["impeccable", "hallmark"]),
-  R("glass-card", "default", 1, "both", "surface", "Translucent blurred panels as ordinary cards", "Transparency with nothing behind it worth seeing.", "Opaque surface.", "a bar or sheet floating over content the reader still needs", ["design-anti-slop", "no-slop-design", "no-slop-ui"]),
-  R("side-stripe", "default", 2, "both", "surface", "A coloured bar down one side of a card or callout", "Reached for whenever a box should feel important.", "Say why it matters in the first words; use a full tint or an icon with a label.", "a real quotation mark-up or a calendar event colour key", ["no-slop-design", "impeccable", "hallmark"]),
-  R("uniform-radius", "default", 1, "render", "surface", "The same large radius on nearly every box", "Radius stops carrying information.", "Decide by role: control, plate, sheet. An inner corner is the outer one minus the padding.", "a declared one-radius system", ["design-anti-slop", "no-slop-design", "anthropic"]),
-  R("neon-on-black", "default", 2, "render", "surface", "Near-black page with one acid or neon accent", "The \u201Cdeveloper tool\u201D costume, whatever is being sold.", "A dark you can name, or a light page. Pick from where and when people use it.", "used at night, or pictures and light are the content", ["anthropic", "no-slop-design", "hallmark"]),
-  // ---- first wave: type
-  R("reflex-face", "default", 2, "both", "type", "Inter, Roboto, Poppins, Montserrat, a system stack or similar as the display face", "It says no one chose the type.", "Choose by how the page should speak. `direct` deals 36 voices.", "product UI where the platform face is right, or the brand uses it", ["no-slop-design", "hallmark", "design-anti-slop"]),
-  // ---- first wave: structure
-  R("card-trio", "default", 3, "both", "structure", "Three equal cards, each an icon over a short title over a line of text", "The most repeated layout on the generated web. It lets a page avoid saying which thing matters.", "Show the strongest one properly, with the product or a picture. Set the others as a sentence or a list.", "three true peers, each with its own evidence", ["design-anti-slop", "no-slop-design", "hallmark", "impeccable"]),
-  R("icon-tile", "default", 2, "both", "structure", "An icon in a tinted rounded square above a heading", "Decoration standing where evidence should be.", "Drop it, or put a small icon in line with the text it helps find.", "app launchers and real pictogram systems", ["no-slop-design", "hallmark"]),
-  R("nested-cards", "default", 2, "render", "structure", "Cards inside cards", "Layout by boxing instead of by spacing.", "One level of containment. Separate inside it with space, then alignment, then a line.", null, ["no-slop-design", "impeccable", "hallmark", "no-slop-ui"]),
-  R("kpi-row", "default", 2, "render", "structure", "A row of equal metric cards opening a dashboard", "Four fit in a row; that is usually the only reason there are four.", "Lead with the number that changes a decision, with its limit or comparison. Demote the rest.", "the numbers are read together for one decision", ["design-anti-slop", "no-slop-ui", "no-slop-design"]),
-  R("hero-pill", "default", 2, "both", "structure", "A small pill or badge above the headline", "Fake news. It delays the claim.", "Delete it, or link one real announcement from the nav.", "one announcement that goes somewhere", ["no-slop-design", "hallmark"]),
-  R("centred-stack", "default", 1, "render", "structure", "Centred headline, centred line, two centred buttons", "The universal skeleton.", "Compose the first screen: see the 18 compositions.", "a single short statement with something real directly under it", ["design-anti-slop", "no-slop-design", "hallmark"]),
-  R("two-cta", "default", 1, "both", "copy", "A stock pair of actions (Get started, Learn more, Book a demo)", "Neither says what happens next.", "One action named by its result: \u201CBook Thursday 9:00\u201D, \u201CUpload the letter\u201D.", "the product really has two routes", ["hallmark", "no-slop-design", "anthropic"]),
-  R("fake-chrome", "default", 2, "both", "structure", "A hand-drawn browser or terminal window with traffic lights", "A frame that proves nothing.", "A real capture, or the interface with no frame.", null, ["hallmark"]),
-  R("logo-strip", "default", 1, "both", "structure", "\u201CTrusted by\u201D over a row of logos", "Usually invented, and skipped when real.", "One named customer and what they use it for, or nothing.", "real customers who agreed", ["design-anti-slop", "hallmark", "no-slop-design"]),
-  // ---- first wave: copy
-  R("hype-copy", "default", 2, "both", "copy", "Seamless, effortless, unlock, supercharge, elevate, next-generation", "Each word stands where a fact should be.", "Replace the word with the fact it covers: setup steps, minutes, the failure case.", "the word is literal in the trade (a climbing harness, a seamless knit)", ["taste-skill", "hallmark", "no-slop-design", "design-anti-slop"]),
-  R("proof-figure", "default", 2, "both", "copy", "Round, unsourced proof: 10,000+ teams, 99.9%, 3x faster, 4.9 stars", "Readers assume it is made up, and in generated pages it is.", "Only figures you were given, with a unit and a source. Otherwise cut.", "supplied and sourced", ["design-anti-slop", "taste-skill", "hallmark"]),
-  R("stock-cast", "default", 2, "both", "copy", "Sarah Chen, Jane Doe, Acme, Northwind and friends", "The default cast. A quote from one of them is a fabricated testimonial.", "Real names or no names. In sample data use names from the place.", "clearly labelled sample data", ["taste-skill", "hallmark", "design-anti-slop"]),
-  R("emoji-icon", "default", 2, "both", "surface", "Emoji used as icons or bullets", "Changes on every system, cannot be styled, gets read aloud.", "One drawn icon set, or words.", "user content and chat", ["no-slop-design", "hallmark", "impeccable"]),
-  R("ai-sparkle", "default", 2, "both", "surface", "A sparkle to mean \u201CAI\u201D", "It names nothing the feature does.", "Name the result: \u201CDraft reply\u201D.", null, ["no-slop-design"]),
-  // ---- first wave: motion
-  R("reveal-everything", "default", 2, "both", "motion", "Every section fades up on scroll", "Holds content back from people who scroll, and says nothing.", "One authored entrance at most. Then move only what the visitor touches.", null, ["emil", "anthropic", "no-slop-design", "impeccable"]),
-  R("hover-lift", "default", 1, "static", "motion", "Cards that lift or grow on hover", "Promises a click that often is not there.", "Change one thing (ink, underline, ground) and only on things that act.", "a grid where each card is a link", ["emil", "hallmark", "no-slop-ui"]),
-  R("transition-all", "default", 1, "both", "motion", "`transition: all`", "Animates things nobody meant to animate, including layout.", "Name the properties.", null, ["emil", "hallmark", "no-slop-design"]),
-  R("ambient-loop", "default", 1, "static", "motion", "Endless marquee, pulse or float", "It pulls the eye for as long as the page is open, and moving words are hard to read or hit.", "Hold still. Loop only while something is really in progress.", "live progress or recording", ["emil", "hallmark", "no-slop-design"]),
-  R("grid-backdrop", "default", 1, "both", "surface", "A faint grid or dot pattern behind the hero", "Graph paper with nothing plotted on it.", "Remove it, or plot something.", "maps, plans, drawing tools", ["AntiSlopUI"]),
-  R("pill-nav", "default", 1, "render", "structure", "A floating rounded bar for navigation, often frosted", "It covers the page to save nothing, and it is on every template.", "A plain bar in the page, or none. Fix it to the top only if people need it halfway down.", "an app where the bar holds tools in constant use", ["AntiSlopUI"]),
-  R("zigzag", "default", 1, "render", "structure", "Picture left, text right, then the reverse, down the page", "A rhythm that treats every point as equal.", "Give the strongest point the most room, and join or cut the others.", "steps that really take turns", ["ux-skill", "AntiSlopUI"]),
-  R("stock-pricing", "default", 1, "render", "structure", "Three price columns with the middle one lit and marked \u201CMost popular\u201D", "It answers what the template asks, and seldom what the buyer asks.", "Ask one question that decides the price, or show one table people can read across.", "three plans that really exist, compared on what differs", ["AntiSlopUI", "unslop-anything", "ux-skill"]),
-  R("count-up", "default", 1, "static", "motion", "Figures that count up from zero", "It delays the fact to perform it.", "Print the figure. Animate only a figure that changes because of the reader.", null, ["unslop-anything", "unslop-ui"]),
-  R("stand-in-picture", "default", 2, "both", "surface", "Placeholder picture services left in the page (picsum, pravatar, dicebear, placehold.co)", "A random picture is a claim about nothing.", "A real picture, or a marked space that says what to shoot.", null, ["unslop-anything", "ux-skill", "unslop"]),
-  // ---- second wave: the costume
-  R("cream-serif-clay", "costume", 3, "both", "surface", "Cream paper, a high-contrast serif and a terracotta accent", "What a model makes when told not to look like AI. It is now as recognisable as the purple.", "Keep at most one of the three. Change the accent first, then the paper.", "the brief names this look, or the subject is made of paper or clay", ["anthropic", "hallmark", "no-slop-design"]),
-  R("cream-paper", "costume", 1, "render", "surface", "An off-white, faintly yellow page", "A tint too weak to name is a hedge.", "Real white, or enough chroma that you would name the colour.", "printed matter", ["anthropic", "hallmark", "taste-skill"]),
-  R("worn-face", "costume", 2, "both", "type", "Space Grotesk, Instrument Serif, Fraunces, Geist, Playfair and the rest of the \u201CI tried\u201D tier", "The first answer to \u201Cavoid Inter\u201D, so everyone gave it.", "A face from the class the idea needs; judge it on your real headline.", "the brand already uses it", ["no-slop-design", "hallmark"]),
-  R("eyebrow", "costume", 2, "both", "type", "A small label over a heading", "Announces the heading that is about to speak for itself. On every section it is wallpaper.", "Delete it. If a fact is lost, put it in the heading.", "a breadcrumb, a date, a category the reader filters by", ["anthropic", "impeccable", "hallmark", "taste-skill", "no-slop-ui"]),
-  R("tracked-caps", "costume", 1, "both", "type", "Tiny wide-tracked capitals for labels", "Looks designed, reads slowly.", "The body face, one step down, sentence case, no tracking.", "a wordmark, or signage the subject really uses", ["anthropic", "hallmark", "no-slop-design"]),
-  R("mono-costume", "costume", 2, "both", "type", "Monospace labels on things that are not code or figures", "Borrowed engineering.", "The body face. Use tabular figures where digits must line up.", "the content is code, or the whole voice is mono", ["anthropic", "impeccable", "hallmark", "no-slop-design"]),
-  R("accent-word", "costume", 2, "both", "type", "One word of the headline in italics or colour", "A headline that needs one word dressed up has not found its words.", "Set it one way. Use a line break for emphasis.", "the changed word is the live value or control", ["anthropic", "hallmark", "no-slop-design", "taste-skill"]),
-  R("dot-meta", "costume", 1, "both", "copy", "Facts strung on middle dots: A \xB7 B \xB7 C", "Separates without relating.", "A sentence, columns or line breaks.", "one dot in a byline", ["anthropic", "hallmark", "no-slop-ui"]),
-  R("glued-arrow", "costume", 1, "both", "copy", "An arrow typed after link or button text", "Repeated until it means nothing.", "A verb that says where it goes.", "one directional control", ["anthropic", "hallmark", "taste-skill"]),
-  R("false-numbering", "costume", 2, "both", "structure", "01, 02, 03 on things with no order", "Editorial furniture.", "Number only steps that depend on each other.", "a real sequence", ["anthropic", "impeccable", "no-slop-design", "taste-skill"]),
-  R("invented-trivia", "costume", 2, "both", "copy", "Coordinates, \u201CVol. 01\u201D, \u201CEst.\u201D, batch numbers, edition marks", "Detail made up because detail persuades.", "Facts you were given, or none.", "supplied by the client", ["taste-skill", "no-slop-design", "hallmark"]),
-  R("two-beat-heading", "costume", 1, "both", "copy", "Clipped pairs: \u201CFewer tabs. More work.\u201D", "The house cadence of generated copy.", "One whole sentence with a subject.", "one, used once", ["taste-skill", "hallmark", "no-slop-design"]),
-  R("contrast-frame", "costume", 1, "both", "copy", "\u201CNot a X. A Y.\u201D, \u201CX, not Y\u201D, \u201Cwithout the Z\u201D", "Argues with someone who is not in the room.", "State the positive half and stop.", "a real rival practice, named", ["taste-skill", "hallmark", "no-slop-design"]),
-  R("virtue-copy", "costume", 1, "both", "copy", "Honest, quiet, calm, thoughtful, considered, crafted", "The modest replacement for hype. Still an adjective where a fact goes.", "Give the evidence and let the reader pick the adjective.", "a customer said it", ["taste-skill"]),
-  R("footer-signoff", "costume", 1, "both", "copy", "\u201CMade with care in \u2026\u201D", "A closing line for a page that already closed.", "End on the last useful thing.", "where it is made is the product", ["taste-skill"]),
-  R("paper-grain", "costume", 2, "both", "surface", "Noise, grain or paper texture over the page", "Fakes a material.", "A real photograph of the material, or a flat surface.", "printed or analogue subject", ["no-slop-design", "impeccable", "design-anti-slop"]),
-  R("ruled-ledger", "costume", 2, "render", "structure", "Hairlines over every row and section, facts as label and value", "The \u201Chonest spec sheet\u201D used as a layout for everything.", "Space first. Rules only inside a table that people scan.", "a datasheet, timetable or price list", ["anthropic", "no-slop-design", "hallmark"]),
-  R("kit-brutalism", "costume", 2, "both", "surface", "Thick black borders and hard offset shadows", "A personality from a kit.", "If the subject is loud, let scale and colour be loud.", "the brief names it, or a counter-culture subject with a point of view", ["impeccable", "no-slop-design", "hallmark"]),
-  R("status-dot", "costume", 1, "both", "surface", "A small coloured dot before a label", "Pretends something is live.", "Remove it, or connect it to a real state and name the state.", "a real status", ["hallmark", "no-slop-design", "no-slop-ui"]),
-  // ---- floor
-  R("low-contrast", "floor", 0, "render", "access", "Text under WCAG AA against what is behind it", "Some people cannot read it.", "Solve the pair with `contrast`; do not nudge by eye.", null, ["all ten"]),
-  R("sideways-scroll", "floor", 0, "render", "access", "The page scrolls sideways", "Broken on phones.", "Find the wide element; use minmax(0, 1fr) and let long words wrap.", null, ["hallmark", "impeccable", "ui-ux-pro-max"]),
-  R("text-on-edge", "floor", 0, "render", "access", "Running text touching the edge of the window", "A lost margin, usually one section missing its wrapper.", "Give every section the same side padding; only pictures and one big word may bleed.", null, ["this kit"]),
-  R("script-crash", "floor", 0, "render", "access", "A script on the page throws while it loads", "Whatever it was meant to draw is missing, and a missing thing raises no other alarm.", "Read the error and fix it before judging anything else on the page.", null, ["this kit"]),
-  R("hidden-at-rest", "floor", 0, "render", "access", "Content invisible until a script runs", "A failed script ships a blank page.", "Visible by default; animate from visible.", null, ["hallmark", "no-slop-design", "impeccable"]),
-  R("focus-removed", "floor", 0, "both", "access", "Nothing visible changes when a control takes keyboard focus", "Keyboard users lose their position.", "A `:focus-visible` ring at 3:1, instant.", null, ["no-slop-design", "hallmark", "ui-ux-pro-max"]),
-  R("no-reduced-motion", "floor", 0, "both", "motion", "Movement with no reduced-motion path", "Makes some people ill.", "Under `prefers-reduced-motion`, keep fades and drop travel.", null, ["emil", "hallmark", "no-slop-design", "impeccable"]),
-  R("layout-animation", "floor", 0, "static", "motion", "Animating width, height, top, left, margin or padding", "Runs layout on every frame.", "Transform and opacity. A measured height on an accordion is the exception; allow it with a reason.", "accordion height", ["emil", "hallmark", "no-slop-design"]),
-  R("zoom-locked", "floor", 0, "static", "access", "Pinch zoom disabled", "Low-vision users need it.", "Remove user-scalable=no and maximum-scale.", null, ["no-slop-design", "ui-ux-pro-max"]),
-  R("unlabelled-field", "floor", 0, "both", "access", "An input with no label (a placeholder is not one)", "The question vanishes when you answer it.", "A visible label above the field.", null, ["ui-ux-pro-max", "no-slop-ui", "no-slop-design"]),
-  R("unnamed-button", "floor", 0, "render", "access", "An icon button or link with no accessible name", "Read aloud as \u201Cbutton\u201D.", "aria-label with the action.", null, ["no-slop-design", "ui-ux-pro-max"]),
-  R("fake-control", "floor", 0, "static", "access", "A div or span with a click handler", "No keyboard, no role.", "Use a button or a link.", null, ["ui-ux-pro-max", "impeccable"]),
-  R("missing-alt", "floor", 0, "static", "access", "An image without an alt attribute", "Announced as a file name.", 'Describe it, or alt="" if it is decoration.', null, ["ui-ux-pro-max"]),
-  R("page-basics", "floor", 0, "static", "access", "No lang, title or viewport", "Breaks screen readers, tabs and phones.", "Add all three.", null, ["hallmark"]),
-  R("residue", "floor", 0, "both", "copy", "Residue on the page: lorem ipsum, [Your name], {{token}}, raw markdown, undefined, NaN, PENDING_REVIEW", "Proof that nobody read it.", "Write it or cut it. Turn machine values into words, and decide what an empty value says.", null, ["taste-skill", "no-slop-design"]),
-  R("tiny-text", "floor", 0, "render", "access", "Working text under 11px", "Unreadable for many.", "12px is the least for a label, 16px for reading.", null, ["hallmark", "no-slop-design", "ui-ux-pro-max"]),
-  R("small-target", "floor", 0, "render", "access", "A control under 24 by 24px on a phone", "Fails WCAG 2.2 and most thumbs.", "Pad it to 44px; 24px is the legal minimum.", null, ["ui-ux-pro-max", "no-slop-design"]),
-  // ---- SwiftUI source
-  R("swift-gradient-hero", "default", 3, "swift", "apple", "A card or header filled with a gradient between two hues", "Drawn when there was no content to put first.", "Put the real object there, or a plain Section.", "the gradient is data: sky, heat, depth", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-stat-trio", "default", 3, "swift", "apple", "Three equal stat boxes in a row", "Ranks nothing and leads nowhere.", "LabeledContent rows, or one figure that leads to an action.", "three measures people compare every day", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-emoji", "default", 2, "swift", "apple", "Emoji standing in for icons or decoration", "VoiceOver reads each one aloud, and they ignore tint and weight.", "A symbol in a Label, or nothing.", "reactions and the person\u2019s own words", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-tinted-tile", "default", 2, "swift", "apple", "A symbol on a pale square of its own colour", "The icon tile, gone native.", "The bare symbol with the tint.", "a settings list with solid tiles, or a selected state", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-painted-button", "default", 3, "swift", "apple", "A button painted by hand: full width, padding, colour, corner", "Loses pressed, disabled, tint and Increase Contrast.", ".buttonStyle(.borderedProminent).controlSize(.large).", "one brand ButtonStyle that handles isPressed and isEnabled", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-no-app", "default", 2, "swift", "apple", "A large title typed into a scroll view, with no navigation around it", "No collapsing title, no toolbar, nowhere to go.", "NavigationStack with .navigationTitle.", "onboarding, a game, a camera, or a title set by the parent", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-grey-rows", "default", 2, "swift", "apple", "Rows in their own grey rounded boxes", "A list without separators, swipes or selection.", "List with .insetGrouped.", "chat bubbles or code blocks", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-shadow", "default", 1, "swift", "apple", "Shadows on ordinary content", "iOS separates with ground and space.", "Delete it.", "something that floats or is being dragged", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-greeting", "default", 1, "swift", "apple", "A greeting over the content", "Takes the best place on the screen to say nothing.", "Open on the thing they came to do.", "it carries information", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-kerned-label", "costume", 3, "swift", "apple", "Spaced-out small labels over values", "The eyebrow, gone native.", "A Section header, or nothing.", "a wordmark or one instrument legend", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-forced-dark", "costume", 2, "swift", "apple", "The whole app forced dark", "Overrides the person\u2019s own setting to buy mood.", "Semantic colours in both schemes.", "photo, video or night use", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-giant-numeral", "costume", 2, "swift", "apple", "One huge rounded numeral", "Suits any subject, so it says nothing.", ".largeTitle with .monospacedDigit().", "read at arm\u2019s length: a timer, a running pace", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-lit-line", "costume", 2, "swift", "apple", "A line or marker glowing in its own colour", "Nothing in it gives light.", "Contrast.", "it depicts light", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-middots", "costume", 1, "swift", "apple", "Facts strung together with dots, again and again", "A list pretending to be a sentence.", "A second line, or LabeledContent.", "one short line of facts", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-glass-content", "default", 2, "swift", "apple", "Glass on rows or cards", "Glass is for controls that float over content.", "Plain rows; leave glass to bars and sheets.", "controls over photographs or video", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
-  R("swift-unnamed-button", "floor", 0, "swift", "apple", "An icon button with no name", "VoiceOver says \u201Cbutton\u201D and nothing else.", 'Button("Add", systemImage: "plus") with .labelStyle(.iconOnly), or an accessibilityLabel.', null, ["apple-hig-skills", "SwiftUI-Agent-Skill"]),
-  R("swift-tap-gesture", "default", 1, "swift", "apple", "onTapGesture used as a button", "VoiceOver, Switch Control and keyboards cannot tell it can be pressed.", "Button, or .accessibilityAddTraits(.isButton).", "a second gesture beside a real button", ["eminence", "ada-swiftui-design", "swiftui-design-skill"])
-];
-var RULE = Object.fromEntries(RULES.map((r) => [r.id, r]));
-var FAMILY = {
-  default: "generated default",
-  costume: "anti-slop costume",
-  floor: "floor"
-};
+// skills/anti-slop-design-pro/scripts/lib/text.mjs
+init_stranger();
 
 // skills/anti-slop-design-pro/scripts/lib/verdict.mjs
+init_rules();
 var LIMIT = { default: 7, costume: 7, total: 10 };
 function verdict(findings, limit = LIMIT) {
   const open2 = findings.filter((f3) => !f3.waived);
@@ -25180,9 +27193,9 @@ function verdict(findings, limit = LIMIT) {
 function report(findings, name, v = verdict(findings)) {
   const line = (f3) => {
     const r = RULE[f3.id];
-    const at2 = f3.line ? `:${f3.line}` : "";
+    const at3 = f3.line ? `:${f3.line}` : "";
     const n = f3.count > 1 ? ` (${f3.count})` : "";
-    return `  ${f3.id}${n}${at2}${f3.view ? ` [${f3.view}]` : ""}
+    return `  ${f3.id}${n}${at3}${f3.view ? ` [${f3.view}]` : ""}
     ${r.tell}${f3.sample ? `
     found: ${f3.sample}` : ""}
     fix: ${r.fix}${r.earned ? `
@@ -25206,7 +27219,7 @@ Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.cos
 // skills/anti-slop-design-pro/scripts/lib/text.mjs
 function directText(r) {
   const h = r.house, house2 = h ? [`House: ${h.name} (${h.how}${h.recoloured ? ", in your colour" : ""})`, `  known for: ${h.known}`, `  motion: ${h.moves}`, "  do instead of copying:", ...h.better.map((x) => `    - ${x}`), `  never take: ${h.never}`, ""] : [];
-  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
+  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...r.use ? [`This is a ${r.use.name.toLowerCase()} (antislop use ${r.use.id}). The first screen owes them: ${r.use.first}.`, `Any of these must fit inside that. The look to leave: ${r.use.leave}`, ""] : [], ...Object.keys(r.lent || {}).length ? [`From your references: ${Object.entries(r.lent).map(([p, id]) => `${p} from ${id}`).join(", ")}. Take the idea, never the page.`, ""] : [], ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
   for (const d of r.directions) out.push(
     "",
     h ? `${d.n}. ${d.composition.name}` : `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
@@ -25248,6 +27261,9 @@ Look at these before acting on the report:
 }
 var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  ${c.name}${c.broken.map((b) => `
           ${b}`).join("")}`).join("\n");
+
+// mcp/server.mjs
+init_houses();
 
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
 import { existsSync as existsSync2, readFileSync as readFileSync2, readdirSync } from "node:fs";
@@ -25394,487 +27410,11 @@ document.fonts.ready.then(() => {
 `;
 }
 
-// skills/anti-slop-design-pro/scripts/lib/copy.mjs
-var HYPE = /\b(seamless(?:ly)?|effortless(?:ly)?|supercharg\w+|turbocharg\w+|unleash\w*|game[- ]chang\w+|next[- ]generation|next[- ]level|revolutioni[sz]\w+|world[- ]class|best[- ]in[- ]class|industry[- ]leading|state[- ]of[- ]the[- ]art|future[- ]proof|blazing(?:ly)?[- ]fast|lightning[- ]fast|unlock (?:the|your|new|insights|growth|potential)|elevate your|empower(?:s|ing)? (?:your|teams?|people|businesses|you)|harness the|transform (?:the way|your|how)|take your [\w ]{2,30} to the next level|all[- ]in[- ]one (?:platform|solution|workspace)|in today['’]s (?:fast[- ]paced|digital)|say goodbye to|built for the modern|reimagined?|powered by ai)\b/gi;
-var PROOF = /(?:\b(?:trusted|loved|used) by (?:over |more than )?[\d,.]+\s?[km]?\+?)|\b\d[\d,.]*\s?[km]?\+\s+(?:happy |active )?(?:teams|users|customers|companies|developers|businesses|creators|members|meetings|downloads)\b|\b99\.9+\s?%|\b\d+(?:\.\d)?x (?:faster|more|better|productiv\w+)\b|\b4\.[789](?:\s?\/\s?5|\s?(?:stars?|★)|\s+(?:average )?rating)/gi;
-var CAST2 = /\b(jane doe|john doe|sarah chen|sarah johnson|sarah j\.|marcus (?:chen|johnson|rivera|webb)|alex (?:rivera|chen|morgan)|priya (?:sharma|patel|nair|raman|shah)|emily (?:chen|rodriguez)|david kim|michael chen|amara okafor|daniel okafor|elena (?:rodriguez|vasquez))\b|\b(acme(?: (?:inc|corp|co))?|globex|initech|northwind|hooli|contoso|umbrella corp|brightloop|halcyon)\b/gi;
-var RESIDUE = /lorem ipsum dolor|\[(?:your|company|insert|name|placeholder|todo)[^\]]{0,40}\]|\{\{\s*[\w.]+\s*\}\}|(?:^|\s)\*\*[^*\n]{2,60}\*\*(?=\s|$)|\bTODO:|i hope this helps|as an ai language model/gi;
-var TRIVIA = /\b(?:vol(?:ume)?\.?\s?0?\d{1,2}\b(?!\s?(?:ml|l)\b)|est(?:\.|d\.?|ablished)\s(?:in\s)?(?:1[89]|20)\d\d|batch (?:no\.?|#|n[°º])\s?\d+|edition (?:no\.?|n[°º]|0\d))|\bn[°º]\s?0\d\b|\d{1,2}(?:\.\d+)?°\s?(?:\d{1,2}['′]\s?)?[NS]\b[\s,·]+\d{1,3}(?:\.\d+)?°/gi;
-var VIRTUE = /\b(honest(?:ly)?|quietly|thoughtful(?:ly)?|considered|intentional(?:ly)?|genuinely|lovingly|with (?:care|intention|love)|obsessively|calm(?:er)?)\b/gi;
-var SIGNOFF = /\b(?:made|built|crafted|designed|coded|brewed) (?:with (?:care|love|♥|❤️?|coffee|\w+ )|by hand )\s?.{0,24}\b(?:in|by)\b/i;
-var CONTRAST = /\bnot (?:just |only )?an? [\w ]{2,24}[.,;:—–-]+\s?(?:it['’]s |but )?an? [\w ]{2,24}|\bit['’]s not (?:just )?[\w ]{2,30}[,;.—–-]+\s?it['’]s\b|\b(?:without|minus) the (?:hassle|noise|clutter|fluff|friction|guesswork|busywork|chaos|headache|bloat|drama|jargon)\b|\bno (?:\w+ ){1,3}(?:, |\. )no (?:\w+ ?){1,3}(?:, |\. )(?:just|no)\b/gi;
-var CTA = /^(get started(?: (?:for )?free|today|now)?|start (?:for )?free(?: trial)?|learn more|book a demo|request a demo|see how it works|try (?:it )?(?:for )?free|sign up(?: free)?|watch (?:the )?demo|explore(?: more)?|discover more|join (?:the )?waitlist)[\s→›>↗]*$/i;
-var EMOJI = /[\u{1F300}-\u{1FAFF}\u{2728}\u{26A1}\u{2B50}\u{2705}\u{274C}\u{1F680}]/u;
-var all2 = (re2, s) => [...s.matchAll(re2)].map((m) => m[0].trim());
-function proseFindings(text2) {
-  const out = [];
-  const scale = Math.max(1, text2.split(/\s+/).length / 1500);
-  const add = (id, hits, min = 1) => {
-    if (hits.length >= (id === "residue" ? 1 : min * scale)) out.push({ id, count: hits.length, sample: [...new Set(hits)].slice(0, 4).join(" | ") });
-  };
-  add("hype-copy", all2(HYPE, text2));
-  add("proof-figure", all2(PROOF, text2));
-  add("stock-cast", all2(CAST2, text2));
-  add("residue", all2(RESIDUE, text2));
-  add("invented-trivia", all2(TRIVIA, text2));
-  add("virtue-copy", all2(VIRTUE, text2), 2);
-  add("contrast-frame", all2(CONTRAST, text2), 2);
-  const s = SIGNOFF.exec(text2);
-  if (s) out.push({ id: "footer-signoff", count: 1, sample: s[0].trim() });
-  return out;
-}
-var isStockCta = (s) => CTA.test(s.trim());
-var hasGluedArrow = (s) => /\S\s?[→➔➜↗›»]\s*$/.test(s.trim());
-var dotChain = (s) => (s.match(/\s[·•]\s/g) || []).length >= 2 && s.length < 160;
-var isFalseNumber = (s) => /^(?:0\d|no\.? ?0?\d|step 0?\d)[.\s/—–-]*$/i.test(s.trim());
-var isTwoBeat = (s) => /^[A-Z][^.!?]{2,34}[.!]\s+[A-Z][^.!?]{2,34}[.!]$/.test(s.trim());
-var leadsWithEmoji = (s) => {
-  const t2 = s.trim();
-  return EMOJI.test([...t2].slice(0, 2).join(""));
-};
-var onlyEmoji = (s) => {
-  const t2 = s.trim();
-  return t2.length > 0 && t2.length <= 4 && EMOJI.test(t2);
-};
-var hasSparkle = (s) => /\u2728/.test(s);
-
-// skills/anti-slop-design-pro/scripts/lib/swift.mjs
-var blank = (s) => s.replace(/[^\n]/g, " ");
-function close(s, i) {
-  const o = s[i], c = { "(": ")", "{": "}", "[": "]" }[o];
-  let n = 0;
-  for (let k = i; k < s.length; k++) {
-    if (s[k] === o) n++;
-    else if (s[k] === c && !--n) return k;
-  }
-  return s.length - 1;
-}
-function chain(s, i) {
-  let k = i;
-  while (/[\w.]/.test(s[k] || "")) k++;
-  for (; ; ) {
-    const m = /^\s*(?=[({])/.exec(s.slice(k, k + 400));
-    if (m) {
-      k = close(s, k + m[0].length) + 1;
-      continue;
-    }
-    const t2 = /^\s*(?:\.\w+|\w+:(?=\s*\{))/.exec(s.slice(k, k + 400));
-    if (t2) {
-      k += t2[0].length;
-      continue;
-    }
-    return s.slice(i, k);
-  }
-}
-var each2 = (s, re2, fn) => {
-  for (const m of s.matchAll(re2)) fn(m, m.index);
-};
-function lintSwift(src, hit) {
-  const bare = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[^:"])\/\/[^\n]*/g, (m, a) => a + blank(m.slice(a.length)));
-  const code = bare.replace(/#Preview[^{]*\{/g, (m) => m), s = code.replace(/"(?:\\.|[^"\\\n])*"/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`);
-  if (!/import SwiftUI|:\s*(?:some )?View\b/.test(s)) return;
-  const previews = [];
-  each2(s, /#Preview[^{]*\{|PreviewProvider\s*\{/g, (m, i) => previews.push([i, close(s, i + m[0].length - 1)]));
-  const live = (i) => !previews.some(([a, b]) => i > a && i < b);
-  const line = (i) => src.slice(src.lastIndexOf("\n", i) + 1, src.indexOf("\n", i) < 0 ? void 0 : src.indexOf("\n", i)).trim();
-  const on = (id, re2, ok2 = () => true) => each2(s, re2, (m, i) => {
-    if (live(i) && ok2(m, i)) hit(id, i, line(i));
-  });
-  on("swift-gradient-hero", /Gradient\([^)\]]*?colors:\s*\[\s*(?:Color)?\.(?!black|white|clear)(\w+)[^,\]]*,\s*(?:Color)?\.(?!black|white|clear|\1\b)\w+/g);
-  each2(s, /\bHStack\b[^{\n]*\{/g, (m, i) => {
-    const a = i + m[0].length - 1, kids = [...s.slice(a + 1, close(s, a)).matchAll(/^\s*([A-Za-z]\w+)\(/gm)].map((k) => k[1]);
-    if (live(i) && kids.length >= 3 && kids.some((k, n) => k === kids[n + 1] && k === kids[n + 2] && !/^(?:Text|Spacer|Image|Label|Button|Divider|Circle|Rectangle|Capsule|Color|Link|Toggle|withAnimation|print|if|for|switch)$/.test(k))) hit("swift-stat-trio", i, `${kids[0]} three times in a row`);
-  });
-  each2(code, /"[^"\n]*[\u{1F300}-\u{1FAFF}\u2B50\u2728][^"\n]*"/gu, (m, i) => {
-    if (live(i)) hit("swift-emoji", i, m[0]);
-  });
-  on("swift-tinted-tile", /\.background\((?:\w+\.)*\w+\.opacity\(0?\.(?:0[89]|1\d?|2\d?)\)(?:,\s*in:|\)\s*\.(?:cornerRadius|clipShape))/g);
-  each2(s, /\bButton\b\s*[({]/g, (m, i) => {
-    const c = chain(s, i), label = c.replace(/^Button\s*\([^)]*\)\s*\{[^{}]*\}\s*(?=label:)/, "");
-    if (live(i) && /\.frame\(maxWidth:\s*\.infinity/.test(label) && /\.background\([^\n]*(?:in:|\)\s*\.(?:cornerRadius|clipShape)\()/.test(label) && !/\.buttonStyle\(\s*(?!\.plain)/.test(c)) hit("swift-painted-button", i, line(i));
-  });
-  if (/\bScrollView\b/.test(s) && !/navigationTitle|\.toolbar\b|navigationBarTitle/.test(s)) on("swift-no-app", /\.font\(\.largeTitle/g);
-  on("swift-grey-rows", /\.background\(Color\(\.(?:systemGray[56]|secondarySystemBackground)\)\)\s*\.(?:cornerRadius|clipShape)/g);
-  {
-    const n = [];
-    on("swift-shadow", /\.shadow\(/g, (m, i) => (n.push(i), n.length === 2));
-  }
-  each2(code, /"(?:Good (?:morning|afternoon|evening)\b|Welcome back\b)[^"\n]*"/g, (m, i) => {
-    if (live(i)) hit("swift-greeting", i, m[0]);
-  });
-  on("swift-kerned-label", /\.(?:kerning|tracking)\(\s*(?:0?\.[6-9]|[1-9])/g);
-  on("swift-forced-dark", /\.preferredColorScheme\(\s*\.dark\s*\)/g);
-  on("swift-giant-numeral", /\.system\(\s*size:\s*(?:4[89]|[5-9]\d|1\d\d)[^)]*design:\s*\.rounded/g);
-  on("swift-lit-line", /\.shadow\(\s*color:\s*(?!\.?(?:Color\.)?(?:black|white|gray|primary|clear))[^\n]*?radius:\s*\d+\s*\)/g);
-  {
-    const all3 = [...code.matchAll(/"[^"\n]*\S · \S[^\n]*"/g)].filter((m) => live(m.index));
-    if (all3.length >= 3) hit("swift-middots", all3[0].index, `${all3[0][0]}, and ${all3.length - 1} more`);
-  }
-  each2(s, /\b(?:List|ForEach|LazyVStack|LazyVGrid|LazyHStack)\b[^{\n]*\{/g, (m, i) => {
-    const a = i + m[0].length - 1, body = s.slice(a, close(s, a)), g = body.indexOf(".glassEffect(");
-    if (g >= 0 && live(i)) hit("swift-glass-content", a + g, line(a + g));
-  });
-  each2(s, /\bButton\b\s*[({]/g, (m, i) => {
-    const c = chain(s, i), rest = bare.slice(i, i + c.length);
-    if (!live(i) || !/\bImage\(\s*systemName:/.test(c) || /\bText\(|\bLabel\(|accessibilityLabel|accessibilityHidden|\bButton\(\s*(?:"|LocalizedStringKey|String|\w+(?:\.\w+)*\s*,)/.test(c)) return;
-    if (/\b(?!Image|Button|Circle|Rectangle|RoundedRectangle|Capsule|ZStack|HStack|VStack|Group|Color|Spacer|Task|Font|Animation|UIImpactFeedbackGenerator|Edge|EdgeInsets)[A-Z]\w+\(/.test(c.replace(/^Button\s*\([^)]*\)|^Button\s*\{[^{}]*\}/, ""))) return;
-    hit("swift-unnamed-button", i, (/systemName:\s*("[^"]*"|\w+)/.exec(rest) || [])[1]);
-  });
-  on("swift-tap-gesture", /\.onTapGesture\s*(?:\(\s*\)\s*)?\{/g, (m, i) => {
-    const near2 = s.slice(i, Math.min(s.length, close(s, i + m[0].length - 1) + 500));
-    return !/^\s*\{?[^{}]*(?:resignFirstResponder|[fF]ocus\w*\s*=\s*(?:nil|false))/.test(s.slice(i + m[0].length)) && !/accessibility(?:AddTraits|Action|Hidden|Element)/.test(near2) && !/accessibility(?:AddTraits|Action|Hidden)/.test(s.slice(Math.max(0, i - 400), i));
-  });
-}
-
-// skills/anti-slop-design-pro/scripts/lib/lint.mjs
-var hardEdge = (bg) => {
-  const m = [...bg.matchAll(/(\d*\.?\d+)(px|%|em|rem|vw)\s*,\s*(?:transparent|#0000|rgba?\([^)]*[,/]\s*0\s*\))\s*(\d*\.?\d+)?/g)];
-  return m.length > 0 && m.every((x) => x[3] === void 0 ? false : +x[3] - +x[1] <= (x[2] === "px" ? 1.5 : 1));
-};
-var EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx|swift)$/i;
-var STOCK = /#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a78bfa|a855f7|9333ea|c084fc|667eea|764ba2|d946ef)\b/gi;
-var VIOLET_NAMES = "indigo|violet|purple|fuchsia";
-var VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line polyline polygon ellipse stop use".split(" "));
-var lineAt = (src) => {
-  const starts = [0];
-  for (let i = 0; i < src.length; i++) if (src[i] === "\n") starts.push(i + 1);
-  return (i) => {
-    let a = 0, b = starts.length - 1;
-    while (a < b) {
-      const m = a + b + 1 >> 1;
-      if (starts[m] <= i) a = m;
-      else b = m - 1;
-    }
-    return a + 1;
-  };
-};
-var blank2 = (s) => s.replace(/[^\n]/g, " ");
-function split(src, name) {
-  if (/\.(css|scss|less)$/i.test(name)) return { css: src, markup: blank2(src), script: blank2(src) };
-  let css = blank2(src), script = blank2(src), markup = src;
-  const put = (s, i, t2) => s.slice(0, i) + t2 + s.slice(i + t2.length);
-  markup = markup.replace(/<!--[\s\S]*?-->/g, blank2);
-  markup = markup.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, b, c, i) => {
-    css = put(css, i + a.length, b);
-    return blank2(m);
-  });
-  if (/\.[jt]sx$/i.test(name)) {
-    script = markup;
-    markup = markup.replace(/\/\*[\s\S]*?\*\//g, blank2).replace(/^\s*\/\/.*$/gm, blank2);
-  } else {
-    markup = markup.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, b, c, i) => {
-      script = put(script, i + a.length, b);
-      return a + blank2(b) + c;
-    });
-    if (/\.astro$/i.test(name)) markup = markup.replace(/^---[\s\S]*?\n---/, blank2);
-  }
-  for (const m of markup.matchAll(/\sstyle\s*=\s*"([^"]*)"/gi)) css = put(css, m.index, `x{${m[1]}}`.padEnd(m[0].length).slice(0, m[0].length));
-  return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank2), markup, script };
-}
-function tags(markup) {
-  const out = [], stack2 = [];
-  const re2 = /<(\/?)([A-Za-z][\w.:-]*)((?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^<>"'{}])*?)(\/?)>/g;
-  let m;
-  while (m = re2.exec(markup)) {
-    const [, close2, name, attrs, self2] = m;
-    if (close2) {
-      for (let i = stack2.length - 1; i >= 0; i--) if (stack2[i].name === name) {
-        while (stack2.length > i) {
-          const t3 = stack2.pop();
-          t3.end = m.index;
-        }
-        break;
-      }
-      continue;
-    }
-    const cls = /\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^]*?)\}(?=\s|$))/.exec(attrs);
-    const t2 = { name, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
-    if (t2.parent) t2.parent.kids.push(t2);
-    out.push(t2);
-    if (!self2 && !VOID.has(name.toLowerCase())) stack2.push(t2);
-  }
-  while (stack2.length) stack2.pop().end = markup.length;
-  for (const t2 of out) t2.text = textOf(markup.slice(t2.start, t2.end));
-  return out;
-}
-var textOf = (html) => html.replace(/<(script|style|code|pre|textarea)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[A-Za-z/](?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ").replace(/\{\/\*[\s\S]*?\*\/\}/g, " ").replace(/\{\s*["'`]([^"'`{}]*)["'`]\s*\}/g, "$1").replace(/\{(?!\{)[^{}]*\}(?!\})/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&middot;/g, "\xB7").replace(/&rarr;/g, "\u2192").replace(/&[a-z#\d]+;/gi, " ").replace(/\s+/g, " ").trim();
-function cssRules(css) {
-  const out = [], stack2 = [];
-  let buf = 0;
-  for (let i = 0; i < css.length; i++) {
-    const c = css[i];
-    if (c === '"' || c === "'") {
-      const j = css.indexOf(c, i + 1);
-      if (j > 0 && j - i < 5e3) i = j;
-      continue;
-    }
-    if (c === ";") {
-      if (!stack2.length) buf = i + 1;
-      else stack2.at(-1).segStart = i + 1;
-    } else if (c === "{") {
-      const from = stack2.length ? stack2.at(-1).segStart : buf;
-      stack2.push({ sel: css.slice(from, i).trim(), at: from + (css.slice(from, i).length - css.slice(from, i).trimStart().length), open: i + 1, segStart: i + 1, nested: [] });
-    } else if (c === "}") {
-      const r = stack2.pop();
-      if (!r) {
-        buf = i + 1;
-        continue;
-      }
-      let body = css.slice(r.open, i);
-      for (const n of r.nested) body = body.slice(0, n[0] - r.open) + " ".repeat(n[1] - n[0]) + body.slice(n[1] - r.open);
-      out.push({ sel: r.sel, body, at: r.at, open: r.open, ctx: stack2.map((s) => s.sel).join(" ") });
-      if (stack2.length) {
-        stack2.at(-1).nested.push([r.at, i + 1]);
-        stack2.at(-1).segStart = i + 1;
-      } else buf = i + 1;
-    }
-  }
-  return out;
-}
-var decl = (body, prop) => {
-  const m = new RegExp(`(?:^|[;{\\s])${prop}\\s*:\\s*([^;]+)`, "i").exec(body);
-  return m ? m[1].trim() : null;
-};
-var COLOR = /#[0-9a-f]{3,8}\b|(?:rgb|hsl|oklch|oklab|lch)a?\([^)]*\)/gi;
-var colours2 = (s) => (s.match(COLOR) || []).map((c) => {
-  try {
-    return lch(c);
-  } catch {
-    return null;
-  }
-}).filter(Boolean);
-function lintSource(src, name = "input.html", opts = {}) {
-  const at2 = lineAt(src);
-  const found = /* @__PURE__ */ new Map();
-  const hit = (id, index, sample) => {
-    if (!RULE[id]) throw new Error(`unknown rule ${id}`);
-    const f3 = found.get(id);
-    const s = sample ? String(sample).replace(/\s+/g, " ").trim().slice(0, 90) : void 0;
-    if (f3) {
-      f3.count++;
-      if (s && f3.samples.length < 3 && !f3.samples.includes(s)) f3.samples.push(s);
-    } else found.set(id, { id, line: at2(index), count: 1, samples: s ? [s] : [] });
-  };
-  if (/\.swift$/i.test(name)) {
-    lintSwift(src, hit);
-    return finish([...found.values()], src, at2, opts.config);
-  }
-  const { css, markup, script } = split(src, name);
-  const T2 = tags(markup);
-  const rules = cssRules(css);
-  const vars = {};
-  for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
-  const resolve5 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve5(vars[k] ?? d ?? "", n + 1)) : v || "";
-  const isDoc = /<html\b|<!doctype/i.test(markup);
-  const cls = T2.filter((t2) => t2.cls);
-  for (const r of rules) {
-    const bg = resolve5(decl(r.body, "background(?:-image)?"));
-    if (/gradient\(/i.test(bg)) {
-      const violet2 = colours2(bg).filter(isAiViolet);
-      if (violet2.length && colours2(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
-      if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
-    }
-    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
-    const sh = resolve5(decl(r.body, "box-shadow"));
-    if (sh) {
-      for (const part of sh.split(/,(?![^(]*\))/)) {
-        const px2 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
-        const col = colours2(part)[0];
-        if (px2[0] === 0 && px2[1] === 0 && px2[2] >= 12 && col && col.c > 0.08) hit("glow-shadow", r.at, `${r.sel} ${part}`);
-        if (Math.abs(px2[0]) >= 3 && Math.abs(px2[1]) >= 3 && (px2[2] ?? 0) === 0 && !/inset/.test(part)) hit("kit-brutalism", r.at, `${r.sel} ${part}`);
-      }
-    }
-    const blur = /filter\s*:[^;]*blur\((\d+)px\)/i.exec(r.body);
-    if (blur && +blur[1] >= 40 && !/backdrop-filter/i.test(blur[0])) hit("glow-orb", r.at, r.sel);
-    if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit("glass-card", r.at, r.sel);
-    const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
-    if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
-      const c = colours2(resolve5(side[2]))[0];
-      if (!c || c.c > 0.05) hit("side-stripe", r.at, r.sel);
-    }
-    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve5(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
-    if (/feTurbulence|(?:grain|noise)[\w-]*\.(?:png|svg|webp|jpe?g)/i.test(r.body)) hit("paper-grain", r.at, r.sel);
-    const ff = resolve5(decl(r.body, "font-family") || decl(r.body, "font") || "");
-    if (ff && /^(?:|.*[\s,>])(?:h1|h2)\b|display|headline|hero-title|\.h1\b/i.test(r.sel)) faceCheck(ff, r.at, r.sel);
-    const tr = decl(r.body, "transition(?:-property)?");
-    if (tr && /(?:^|,|\s)all(?:\s|,|$)/.test(tr)) hit("transition-all", r.at, r.sel);
-    if (tr && /(?:^|[\s,])(?:width|height|max-height|top|left|right|bottom|margin[\w-]*|padding[\w-]*)(?=[\s,]|$)/.test(tr)) hit("layout-animation", r.at, `${r.sel} ${tr}`);
-    if (/animation(?:-iteration-count)?\s*:[^;]*\binfinite\b/i.test(r.body) && !/spin|load|progress|skeleton|shimmer|busy|record|typing|caret|cursor|busy|pending/i.test(r.sel + r.body)) hit("ambient-loop", r.at, r.sel);
-    if (/:hover/.test(r.sel) && /card|tile|feature|item|panel/i.test(r.sel) && /translate(?:Y|3d)?\([^)]*-\d|scale\(1\.\d/i.test(r.body)) hit("hover-lift", r.at, r.sel);
-    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ""))) {
-      const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
-      const stem2 = r.sel.split(/:focus/)[0].trim(), root = stem2.split(/\s/)[0];
-      const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && (q.sel.startsWith(stem2) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel) || /:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root));
-      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem2) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
-    }
-    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
-  }
-  for (const m of css.matchAll(STOCK)) hit("stock-swatch", m.index, m[0]);
-  if (/feTurbulence/i.test(markup)) hit("paper-grain", markup.search(/feTurbulence/i), "feTurbulence");
-  function faceCheck(stack2, i, where) {
-    const first = stack2.replace(/^[^"'a-z-]*(?:\d[\w./%]*\s+)*/i, "").split(",")[0].replace(/["']|\s*!important/g, "").trim().toLowerCase().replace(/ variable$/, "");
-    if (REFLEX_FACES.includes(first)) hit("reflex-face", i, `${where}: ${first}`);
-    else if (WORN_FACES.includes(first)) hit("worn-face", i, `${where}: ${first}`);
-  }
-  const headed = rules.some((r) => /(?:^|[\s,])h1\b|display|headline/i.test(r.sel) && /font-family|(?:^|[;\s])font\s*:/i.test(r.body));
-  if (!headed) {
-    const body = rules.find((r) => /(?:^|[\s,])(?:body|html|:root)\b/.test(r.sel) && /font(?:-family)?\s*:/.test(r.body));
-    if (body) faceCheck(resolve5(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
-  }
-  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve5(v), src.indexOf(k), k);
-  for (const m of (script + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
-    const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
-    if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
-  }
-  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve5(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve5(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
-  if (pageBg && isCream(pageBg)) {
-    const clay = colours2(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
-    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve5(decl(r.body, "font-family") || decl(r.body, "font") || "")));
-    if (clay && serif) hit("cream-serif-clay", 0, "cream page, serif headings, clay accent");
-  }
-  for (const t2 of cls) {
-    const c = t2.cls;
-    if (/bg-gradient-|bg-linear-/.test(c) || /\bfrom-/.test(c)) {
-      if (new RegExp(`\\b(?:from|via|to)-(?:${VIOLET_NAMES})-`).test(c)) hit("ai-gradient", t2.at, c);
-      if (/bg-clip-text/.test(c)) hit("gradient-text", t2.at, c);
-    }
-    if (new RegExp(`(?:^|\\s)(?:bg|text|border|ring)-(?:indigo|violet|purple)-(?:[4-7]00)\\b`).test(c)) hit("stock-swatch", t2.at, c);
-    if (/\bblur-(?:2xl|3xl|\[\d{2,}px\])/.test(c) && /\babsolute|fixed\b/.test(c)) hit("glow-orb", t2.at, c);
-    if (/\bbackdrop-blur/.test(c) && /\brounded/.test(c) && !/\b(?:fixed|sticky)\b/.test(c) && !/^(?:nav|header|dialog)$/i.test(t2.name)) hit("glass-card", t2.at, c);
-    if (/\bborder-[lr]-(?:2|4|8)\b/.test(c) && !/blockquote/i.test(t2.name) && /\bborder-(?:[lr]-)?(?!gray|slate|zinc|neutral|stone|border|muted|transparent)[a-z]+-\d00\b|border-(?:primary|accent)/.test(c)) hit("side-stripe", t2.at, c);
-    if (/\btransition-all\b/.test(c)) hit("transition-all", t2.at, c);
-    if (/hover:-translate-y-|hover:scale-1/.test(c) && /\brounded/.test(c) && !/^(?:a|button|Link|Button)$/.test(t2.name)) hit("hover-lift", t2.at, c);
-    if (/\banimate-(?:pulse|bounce|ping)\b/.test(c) && !/skeleton|loading|bg-(?:muted|gray-200|neutral-200)/i.test(c)) hit("ambient-loop", t2.at, c);
-    if (/\b(?:focus:)?outline-none\b/.test(c) && !/focus(?:-visible)?:(?:ring|outline-(?!none)|border|bg|shadow|underline)/.test(c) && /^(?:button|a|input|select|textarea)$/i.test(t2.name)) hit("focus-removed", t2.at, c);
-    if (/shadow-\[\s*-?\d+px_-?\d+px_0/.test(c)) hit("kit-brutalism", t2.at, c);
-    if (/^h1$/i.test(t2.name) && /font-\[?['"]?(?:Inter|Space_Grotesk|Instrument_Serif)/.test(c)) hit(/Inter/.test(c) ? "reflex-face" : "worn-face", t2.at, c);
-  }
-  const isIcon = (t2) => /^(?:svg|i|img)$/i.test(t2.name) || /icon/i.test(t2.name + t2.cls) || t2.text && [...t2.text].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(t2.text);
-  const headed3 = (t2) => t2.kids.find((k) => /^h[3-5]$/i.test(k.name));
-  for (const p of T2) {
-    const cards = p.kids.filter((k) => headed3(k) && k.kids.some((x) => /^p$/i.test(x.name)) && k.text.length < 260 && !/^t[rdh]$/i.test(k.name));
-    if (cards.length === 3 || cards.length === 6) {
-      const iconed = cards.filter((k) => k.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.some(isIcon)));
-      if (iconed.length >= 3) hit("card-trio", p.at, cards.slice(0, 3).map((k) => headed3(k).text).join(" / "));
-    }
-    if (/\{[^{}]*\.map\(/.test(markup.slice(p.start, Math.min(p.end, p.start + 400))) && /grid-cols-3|repeat\(3/.test(p.cls + (/style=\{?[^>]*/.exec(p.attrs) || "")) && p.kids.some((k) => headed3(k) && k.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.length))) hit("card-trio", p.at, p.cls);
-  }
-  for (const t2 of T2) {
-    if (!isIcon(t2) || !t2.parent || t2.parent.kids.length !== 1) continue;
-    const box = t2.parent.cls;
-    if (/\brounded/.test(box) && /\bbg-/.test(box) && /\b(?:w|size|h)-(?:8|9|10|11|12|14|16)\b/.test(box)) hit("icon-tile", t2.parent.at, box);
-    else if (/icon/i.test(box) && t2.parent.parent && headed3(t2.parent.parent)) {
-      const cl = box.split(/\s+/)[0];
-      const r = rules.find((x) => x.sel.split(",").some((s) => s.trim().endsWith(`.${cl}`)));
-      if (r && /border-radius/.test(r.body) && /background/.test(r.body)) hit("icon-tile", t2.parent.at, `.${cl}`);
-    }
-  }
-  const h1 = T2.find((t2) => /^h1$/i.test(t2.name));
-  const caps = (t2) => {
-    if (/\buppercase\b/.test(t2.cls) && /\btracking-(?:wide|wider|widest|\[)/.test(t2.cls)) return true;
-    return t2.cls && t2.cls.split(/\s+/).some((c) => /^[\w-]+$/.test(c) && rules.some((r) => r.sel.split(",").some((s) => s.trim().endsWith(`.${c}`)) && /text-transform\s*:\s*uppercase/i.test(r.body) && /letter-spacing\s*:\s*(?:0?\.(?:0[4-9]|[1-9])\d*em|[1-9]\d*(?:\.\d+)?px)/i.test(r.body)));
-  };
-  for (const t2 of T2) {
-    if (!/^h[1-3]$/i.test(t2.name) || !t2.parent) continue;
-    const sib = t2.parent.kids, i = sib.indexOf(t2), prev = sib[i - 1];
-    if (prev && !/^h\d|nav|img|svg|a|button|time|figure$/i.test(prev.name) && prev.text && prev.text.length <= 48 && prev.end < t2.at) {
-      const small = caps(prev) || /eyebrow|kicker|overline|pretitle|section-(?:label|tag)|tagline/i.test(prev.cls) || /\btext-(?:xs|sm)\b/.test(prev.cls);
-      const pill = /pill|badge|chip/i.test(prev.cls) || /\brounded-full\b/.test(prev.cls);
-      if (t2 === h1 && pill) hit("hero-pill", prev.at, prev.text);
-      else if (small) hit("eyebrow", prev.at, prev.text);
-      if (isFalseNumber(prev.text)) hit("false-numbering", prev.at, prev.text);
-    }
-    const em = t2.kids.filter((k) => /^(?:em|i|span|mark)$/i.test(k.name) && k.text && k.text.length < t2.text.length * 0.7);
-    if (/^h1$/i.test(t2.name) && em.some((k) => {
-      if (/^(?:em|i)$/i.test(k.name)) return true;
-      if (/\bitalic\b|\btext-(?:primary|accent|[a-z]+-\d00)\b|bg-clip-text/.test(k.cls)) return true;
-      return k.cls.split(/\s+/).some((c) => c && rules.some((r) => r.sel.includes(`.${c}`) && /(?:^|[;\s])color\s*:|font-style\s*:\s*italic|background/i.test(r.body)));
-    })) hit("accent-word", t2.at, em[0].text);
-    if (isTwoBeat(t2.text)) hit("two-beat-heading", t2.at, t2.text);
-    if (/^h[1-6]$/i.test(t2.name) && leadsWithEmoji(t2.text)) hit("emoji-icon", t2.at, t2.text);
-  }
-  const nums = T2.filter((t2) => t2.kids.length === 0 && isFalseNumber(t2.text));
-  if (new Set(nums.map((t2) => t2.text)).size >= 2) nums.forEach((t2) => hit("false-numbering", t2.at, t2.text));
-  if (T2.filter((t2) => t2.kids.length === 0 && caps(t2)).length >= 3) {
-    const c = T2.filter((t2) => t2.kids.length === 0 && caps(t2));
-    c.forEach((t2) => hit("tracked-caps", t2.at, t2.text));
-  }
-  const cta = T2.filter((t2) => /^(?:a|button|Link|Button)$/.test(t2.name));
-  const stock = cta.filter((t2) => isStockCta(t2.text));
-  if (new Set(stock.map((t2) => t2.text.toLowerCase().replace(/\W+$/, ""))).size >= 2) stock.forEach((t2) => hit("two-cta", t2.at, t2.text));
-  const arrows = cta.filter((t2) => hasGluedArrow(t2.text) && t2.text.length > 2);
-  if (arrows.length >= 2) arrows.forEach((t2) => hit("glued-arrow", t2.at, t2.text));
-  const leaf = T2.filter((t2) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t2.name) && t2.text && !t2.kids.some((k) => /^(?:p|div|ul|li|section|h\d)$/i.test(k.name)));
-  const dots = leaf.filter((t2) => dotChain(t2.text) && !(t2.parent && leaf.includes(t2.parent) && dotChain(t2.parent.text)));
-  dots.forEach((t2) => hit("dot-meta", t2.at, t2.text));
-  for (const t2 of leaf) {
-    const s = t2.text;
-    if (hasSparkle(s) || /^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, s);
-    if (t2.kids.length === 0 && [...s].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(s) && !/[©®™↗→←✓✕]/.test(s)) hit("emoji-icon", t2.at, s);
-  }
-  for (const t2 of T2) if (/^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, `<${t2.name}>`);
-  const reveal = [...markup.matchAll(/data-aos\b|whileInView|\b(?:fade-?up|fade-in-up|reveal|animate-on-scroll|scroll-reveal)\b(?=[^<>]*>)/gi)];
-  if (reveal.length >= 4) reveal.forEach((m) => hit("reveal-everything", m.index, m[0]));
-  for (const t2 of T2) if (t2.kids.length === 3 && t2.kids.every((k) => !k.text && !k.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k.cls)) && t2.kids.length === t2.kids.filter((k) => /^(?:span|div|i)$/i.test(k.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t2.cls + (t2.parent?.cls || ""))) hit("fake-chrome", t2.at, t2.cls);
-  for (const m of markup.matchAll(/https?:\/\/(?:[\w-]+\.)?(?:picsum\.photos|i\.pravatar\.cc|pravatar\.cc|api\.dicebear\.com|avatars\.dicebear\.com|placehold\.co|via\.placeholder\.com|placekitten\.com|randomuser\.me|loremflickr\.com|source\.unsplash\.com|ui-avatars\.com)[^\s"'`)]*/gi)) hit("stand-in-picture", m.index, m[0]);
-  for (const m of (script + "\n" + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit("count-up", Math.min(m.index, src.length - 1), m[0]);
-  const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank2));
-  const prose = /\.(css|scss|less)$/i.test(name) ? "" : visible;
-  for (const p of proseFindings(prose)) {
-    const first = p.sample.split(" | ")[0];
-    found.set(p.id, { id: p.id, line: at2(Math.max(0, markup.indexOf(first))), count: p.count, samples: [p.sample] });
-  }
-  const tb = /\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.exec(prose);
-  if (tb) hit("logo-strip", Math.max(0, markup.indexOf(tb[0].slice(0, 10))), tb[0]);
-  if (isDoc) {
-    const miss = [!/<html[^>]*\blang=/i.test(markup) && "lang", !/<title>\s*\S/i.test(src) && "title", !/name=["']viewport/i.test(markup) && "viewport"].filter(Boolean);
-    if (miss.length) hit("page-basics", 0, `missing ${miss.join(", ")}`);
-  }
-  const vp = /<meta[^>]+viewport[^>]*>/i.exec(markup);
-  if (vp && /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(vp[0])) hit("zoom-locked", vp.index, vp[0]);
-  const labels = new Set([...markup.matchAll(/\b(?:for|htmlFor)=["'{]*([\w-]+)/g)].map((m) => m[1]));
-  for (const t2 of T2) {
-    const n = t2.name.toLowerCase();
-    if (n === "img" && t2.name === "img" && !/\balt\b/.test(t2.attrs) && !/\{\s*\.\.\./.test(t2.attrs)) hit("missing-alt", t2.at, t2.attrs.trim());
-    if (/^(?:div|span|li|section|article)$/.test(t2.name) && /\bon(?:c|C)lick\s*=/.test(t2.attrs) && !/role=|tabindex/i.test(t2.attrs) && !/stopPropagation|aria-hidden|backdrop|overlay/i.test(t2.attrs)) hit("fake-control", t2.at, t2.cls || t2.text);
-    if (/^(?:input|select|textarea)$/.test(t2.name) && !/type=["'](?:hidden|submit|button|reset|image)/i.test(t2.attrs) && !/aria-label|\btitle=|\{\s*\.\.\./.test(t2.attrs)) {
-      const id = /\bid=["'{]*([\w-]+)/.exec(t2.attrs)?.[1];
-      let up = t2.parent, inLabel = false;
-      while (up) {
-        if (/^(?:label|Label|Field|FormItem|FormField)$/.test(up.name)) inLabel = true;
-        up = up.parent;
-      }
-      if (!inLabel && !(id && labels.has(id))) hit("unlabelled-field", t2.at, t2.attrs.trim());
-    }
-  }
-  if (!opts.fragment || /@keyframes/.test(css)) {
-    const moves = /@keyframes[\s\S]{0,600}?(?:translate|scale|rotate|\btop\b|\bleft\b)/i.test(css) && /animation(?:-name)?\s*:/i.test(css);
-    if (moves && !/prefers-reduced-motion/i.test(css + script)) hit("no-reduced-motion", Math.max(0, css.search(/@keyframes/)), "@keyframes");
-  }
-  for (const r of rules) if (/@keyframes/.test(r.ctx) && /(?:^|[;\s])(?:width|height|top|left|margin[\w-]*|padding[\w-]*)\s*:/i.test(r.body)) hit("layout-animation", r.at, `${r.ctx.trim()} ${r.sel}`);
-  return finish([...found.values()], src, at2, opts.config);
-}
-var WAIVABLE_FLOOR = /* @__PURE__ */ new Set(["layout-animation"]);
-function waivers(src) {
-  const out = {};
-  for (const m of src.matchAll(/antislop-allow:\s*([\w-]+)\s*(?:—|--|-|:)\s*([^\n]*?)\s*(?:-->|\*\/|\*\/\}|$)/gm)) out[m[1]] = m[2].trim();
-  return out;
-}
-function applyWaivers(findings, given) {
-  return findings.map((f3) => {
-    const why = given[f3.id];
-    if (why === void 0) return f3;
-    if (RULE[f3.id].family === "floor" && !WAIVABLE_FLOOR.has(f3.id)) return { ...f3, note: "the floor cannot be waived" };
-    if (why.length < 20) return { ...f3, note: "waiver ignored: say why, in a sentence" };
-    return { ...f3, waived: why };
-  });
-}
-function finish(list, src, at2, config2 = {}) {
-  const out = list.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
-  return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
-}
-
 // mcp/server.mjs
+init_rules();
+init_lint();
+init_voices();
+init_grounds();
 var SKILL = new URL("../skills/anti-slop-design-pro/", import.meta.url);
 var GUIDES = {
   workflow: ["SKILL.md", "The whole method, start to finish. Read this first."],
@@ -25882,6 +27422,7 @@ var GUIDES = {
   copy: ["references/copy.md", "Words: headlines, buttons, proof, errors, and what gives generated copy away."],
   motion: ["references/motion.md", "Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each."],
   ux: ["references/ux.md", "UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test."],
+  uses: ["references/uses.md", "Twenty kinds of page and screen: the visitor\u2019s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources."],
   houses: ["references/houses.md", "Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy."],
   apple: ["references/apple.md", "SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers."],
   product: ["references/product.md", "Apps, dashboards, tables, forms, states, AI and agent interfaces."],
@@ -25915,7 +27456,7 @@ var Brief = {
 };
 function createServer({ local = false, project: project2 } = {}) {
   const server = new McpServer({ name: "anti-slop-design-pro", version: "1.0.0" }, {
-    instructions: "Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
+    instructions: "Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
   server.registerTool("antislop_direct", {
@@ -25924,7 +27465,7 @@ function createServer({ local = false, project: project2 } = {}) {
     inputSchema: object({ ...Brief, css: number2().int().min(1).max(5).optional().describe("Return this direction as CSS tokens instead. Send the same brief as before"), used: array(object({ voice: string2().optional(), ground: string2().optional(), colours: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional() })).max(6).optional().describe("What recent pages used, newest first, so it is not dealt again") }),
     annotations: readOnly
   }, async ({ css, used, ...b }) => {
-    const r = direct(b, used ?? project2?.readLog() ?? []);
+    const r = direct({ ...b, likes: project2?.worn() }, used ?? project2?.readLog() ?? []);
     if (css) {
       const d = r.directions[css - 1];
       if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`);
@@ -25932,6 +27473,12 @@ function createServer({ local = false, project: project2 } = {}) {
     }
     return text((project2 ? project2.researchBrief() : "") + directText(r));
   });
+  server.registerTool("antislop_use", {
+    title: "What a kind of page needs",
+    description: `For ${USES.map((u) => u.name.toLowerCase()).join(", ")}: the visitor\u2019s questions, what the first screen owes them, three good ways to do it, what goes wrong with evidence, states people forget, and whose work to study. Use before designing any of these.`,
+    inputSchema: object({ kind: string2().max(200).optional().describe("An id such as booking, or a sentence about the page. Leave out for the list") }),
+    annotations: readOnly
+  }, async ({ kind }) => text(kind ? useText(use(kind)) : usesList()));
   server.registerTool("antislop_house", {
     title: "Look up a company\u2019s design language",
     description: `The design systems of ${HOUSES.map((h) => h.name.split(",")[0]).join(", ")}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for \u201CApple style\u201D, \u201Clike Google\u201D and so on, then pass the id as house to antislop_direct.`,
@@ -25998,12 +27545,18 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       inputSchema: object({ target: string2().describe("File path or http(s) address, such as http://localhost:3000"), pictures: boolean2().default(true), plain: string2().max(4e3).optional().describe("The facts a stranger needs, one a line: what it is, for whom, what they get, the price, the action. The report then says which cannot be seen without scrolling") }),
       annotations: { readOnlyHint: true, openWorldHint: true }
     }, async ({ target, pictures, plain }) => project2.look(target, pictures, plain));
+    server.registerTool("antislop_like", {
+      title: "Keep a reference",
+      description: "Keeps a site, company or picture the person likes: photographs it at desktop and phone size, reads its colours, type, corners and motion, and remembers which part to take. antislop_direct then uses it. With no name, lists what is kept, or what to ask the person. Needs Playwright.",
+      inputSchema: object({ what: string2().max(400).optional().describe("apple, youtube, an address, or a path to a picture"), take: string2().max(80).optional().describe("colour, type, shape, motion, layout, feel; several with commas. Leave out for all"), why: string2().max(300).optional().describe("What they said they like") }),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
+    }, async (e) => project2.like(e));
     server.registerTool("antislop_adopt", {
       title: "Read a site\u2019s theme",
       description: "Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.",
       inputSchema: object({ target: string2(), save: string2().max(40).optional() }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
-    }, async ({ target, save }) => text(await project2.adopt(target, save)));
+    }, async ({ target, save: save2 }) => text(await project2.adopt(target, save2)));
     server.registerTool("antislop_stress", {
       title: "Stress the page",
       description: "Opens the page from 320 to 1920px, with long words, and with text at 200%, and lists what overflows, is cut off or collides. Run before calling a page done. Needs Playwright.",
@@ -26050,6 +27603,8 @@ Read antislop_guide chapter "improve" and follow it. Change one thing, prove it 
 }
 
 // skills/anti-slop-design-pro/scripts/lib/project.mjs
+init_lint();
+init_rules();
 import { readFileSync as readFileSync4, writeFileSync, readdirSync as readdirSync2, statSync, existsSync as existsSync3, mkdirSync } from "node:fs";
 import { join, relative, resolve, dirname } from "node:path";
 var SKIP = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", "out", "coverage", "vendor", ".next", ".nuxt", ".svelte-kit", ".astro", ".antislop", ".claude", ".agents", ".cursor", "anti-slop-design-pro"]);
@@ -26106,982 +27661,11 @@ function addLog(entry, cwd = process.cwd()) {
   return e;
 }
 
-// skills/anti-slop-design-pro/scripts/lib/look.mjs
-import { createRequire } from "node:module";
-import { pathToFileURL, fileURLToPath } from "node:url";
-import { existsSync as existsSync4, mkdirSync as mkdirSync2, readFileSync as readFileSync5 } from "node:fs";
-import { resolve as resolve2, join as join2 } from "node:path";
-async function findPlaywright() {
-  for (const base of [join2(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
-    for (const name of ["playwright", "playwright-core", "@playwright/test"]) {
-      try {
-        const p = createRequire(base)(name);
-        if (p.chromium) return p;
-      } catch {
-      }
-    }
-  }
-  throw new Error("`look` needs Playwright, which this kit does not bundle.\n  npm i -D playwright && npx playwright install chromium");
-}
-function measure() {
-  const probe = document.createElement("canvas");
-  probe.width = probe.height = 1;
-  const cx = probe.getContext("2d", { willReadFrequently: true });
-  const memo3 = /* @__PURE__ */ new Map();
-  const rgba = (c) => {
-    if (!c || c === "transparent") return [0, 0, 0, 0];
-    if (memo3.has(c)) return memo3.get(c);
-    cx.clearRect(0, 0, 1, 1);
-    cx.fillStyle = "#000";
-    cx.fillStyle = c;
-    cx.fillRect(0, 0, 1, 1);
-    const d = cx.getImageData(0, 0, 1, 1).data, v = [d[0], d[1], d[2], d[3] / 255];
-    memo3.set(c, v);
-    return v;
-  };
-  const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
-  const W = innerWidth, H = innerHeight;
-  const els = [...document.body.querySelectorAll("*")].filter((e) => !e.closest("script,style,noscript,template,head")).slice(0, 6e3);
-  const cs = /* @__PURE__ */ new Map(), box = /* @__PURE__ */ new Map();
-  for (const e of els) {
-    cs.set(e, getComputedStyle(e));
-    const r = e.getBoundingClientRect();
-    box.set(e, { x: r.x, y: r.y + scrollY, w: r.width, h: r.height });
-  }
-  const shown = (e) => {
-    const b = box.get(e);
-    if (!b || b.w < 2 || b.h < 2) return false;
-    return e.checkVisibility ? e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : cs.get(e).visibility !== "hidden";
-  };
-  const srOnly = (e) => {
-    for (let n = e; n && cs.has(n); n = n.parentElement) {
-      const b = box.get(n), s = cs.get(n);
-      if ((b.w <= 2 || b.h <= 2) && s.overflow !== "visible") return true;
-      if (/inset\(50%|rect\((?:0px|1px)/.test(s.clipPath + s.clip)) return true;
-      if (b.x + b.w < 0 || b.y + b.h < 0) return true;
-    }
-    return false;
-  };
-  const say = (e) => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim();
-  const own2 = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
-  const name = (e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""}`;
-  const rootBg = (() => {
-    const h = rgba(getComputedStyle(document.documentElement).backgroundColor), b = rgba(getComputedStyle(document.body).backgroundColor);
-    return b[3] > 0 ? over(b, h[3] ? h : [255, 255, 255, 1]) : h[3] ? h : [255, 255, 255, 1];
-  })();
-  const face = (s) => s.fontFamily.split(",")[0].replace(/["']/g, "").trim().toLowerCase();
-  const window_ = (p) => {
-    const s = getComputedStyle(p), b = p.getBoundingClientRect();
-    let o = null;
-    if (s.overflow !== "visible") o = { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
-    if (s.clipPath && s.clipPath !== "none") {
-      const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
-      if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at2 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w.top += px2(at2(0), b.height);
-        w.right -= px2(at2(1), b.width);
-        w.bottom -= px2(at2(2), b.height);
-        w.left += px2(at2(3), b.width);
-      }
-      o = w;
-    }
-    return o;
-  };
-  const inkBox = (e) => {
-    const n = [...e.childNodes].find((k) => k.nodeType === 3 && k.textContent.trim());
-    if (!n) return null;
-    const r = document.createRange();
-    r.selectNodeContents(n);
-    const q = [...r.getClientRects()].sort((a, b) => b.width - a.width)[0];
-    if (!q) return null;
-    let x0 = q.left, x1 = q.right, y0 = q.top, y1 = q.bottom;
-    for (let p = e; p && cs.has(p); p = p.parentElement) {
-      const c = window_(p);
-      if (!c) continue;
-      x0 = Math.max(x0, c.left);
-      x1 = Math.min(x1, c.right);
-      y0 = Math.max(y0, c.top);
-      y1 = Math.min(y1, c.bottom);
-    }
-    x0 = Math.max(x0, 0);
-    x1 = Math.min(x1, W);
-    if (x1 - x0 < 3 || y1 - y0 < 3) return null;
-    if (y0 >= 0 && y1 <= H) {
-      const top = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
-      if (top && !e.contains(top) && !top.contains(e) && getComputedStyle(e).pointerEvents !== "none") return null;
-    }
-    return [x0, y0 + scrollY, x1 - x0, y1 - y0].map(Math.round);
-  };
-  const twins = els.filter((e) => e.closest('[aria-hidden="true"]') && own2(e)).slice(0, 200).map((e) => ({ e, t: own2(e) })), texts = [];
-  for (const e of els) {
-    if (e.closest("svg") || /^(?:option|select)$/i.test(e.tagName)) continue;
-    const t2 = own2(e);
-    if (!t2 || !shown(e) || srOnly(e)) continue;
-    const s = cs.get(e), b = box.get(e);
-    let op = 1;
-    for (let n = e; n && cs.has(n); n = n.parentElement) op *= +cs.get(n).opacity;
-    const clip = s.webkitBackgroundClip === "text" || s.backgroundClip === "text";
-    const c = rgba(s.webkitTextFillColor || s.color);
-    const ink2 = clip ? null : inkBox(e), twin = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t2 && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink2[0]) < 3 && Math.abs(k.b[1] - ink2[1]) < 3 && Math.abs(k.b[2] - ink2[2]) < 4);
-    texts.push({
-      t: t2.slice(0, 200),
-      n: name(e),
-      tag: e.tagName.toLowerCase(),
-      size: parseFloat(s.fontSize),
-      weight: +s.fontWeight,
-      face: face(s),
-      serif: /(?<!sans-)\bserif\b/.test(s.fontFamily),
-      stack: s.fontFamily,
-      caps: s.textTransform === "uppercase" || t2.length > 3 && t2 === t2.toUpperCase() && /[A-Z]{3}/.test(t2),
-      cssCaps: s.textTransform === "uppercase",
-      track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
-      align: s.textAlign,
-      raw: [c[0], c[1], c[2], c[3] * op],
-      ink: twin ? null : ink2,
-      clip,
-      bgImage: clip ? s.backgroundImage : "",
-      y: b.y,
-      x: b.x,
-      w: b.w,
-      h: b.h,
-      off: !!e.closest('[disabled],[aria-disabled="true"]') || !!e.closest('[aria-hidden="true"]') || !!e.closest("label")?.control?.disabled,
-      code: !!e.closest('code,pre,kbd,samp,table,time,[role="table"]'),
-      italic: s.fontStyle === "italic",
-      chars: t2.length
-    });
-  }
-  const boxes = els.filter((e) => shown(e) && !e.closest("svg"));
-  const plate = (e) => {
-    const s = cs.get(e), b = box.get(e);
-    if (b.w < 120 || b.h < 60 || b.w > W * 0.96) return false;
-    if (/^(?:button|a|input|select|textarea|img|video|canvas|table|tr|td|th|pre|iframe)$/i.test(e.tagName)) return false;
-    const sides = ["Top", "Right", "Bottom", "Left"].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && rgba(s[`border${k}Color`])[3] > 0.04).length;
-    return sides === 4 || s.boxShadow !== "none" || parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02;
-  };
-  const plates = boxes.filter(plate);
-  const says2 = (e) => !!e.querySelector("h2,h3,h4,h5,p") && !e.closest('[aria-hidden="true"],[role="img"],figure');
-  const nested = plates.filter((e) => {
-    if (!says2(e)) return false;
-    let n = e.parentElement;
-    while (n) {
-      if (plates.includes(n)) return !/^(?:dialog|fieldset|form)$/i.test(n.tagName) && box.get(n).h < H * 1.2 && box.get(e).w * box.get(e).h > 0.06 * box.get(n).w * box.get(n).h;
-      n = n.parentElement;
-    }
-    return false;
-  });
-  const heads = [...document.querySelectorAll("h1,h2,h3,h4")].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
-  const above = heads.filter((h) => /H[12]/.test(h.tagName)).map((h) => {
-    const b = box.get(h), hs = parseFloat(cs.get(h).fontSize);
-    let c = null;
-    let p = h.previousElementSibling;
-    for (let n = h; !p && n.parentElement && box.has(n.parentElement) && box.get(n.parentElement).h < H; n = n.parentElement) p = n.previousElementSibling;
-    if (p && cs.has(p) && shown(p) && !srOnly(p) && !/^(?:nav|header|img|svg|picture|figure|video|button|time)$/i.test(p.tagName) && !p.querySelector("img,video,input,h1,h2,h3")) {
-      const t2 = say(p), pb = box.get(p);
-      const leafish = p.querySelector("*") ? [...p.querySelectorAll("*")].find((k) => own2(k)) || p : p;
-      const s = cs.get(leafish) || cs.get(p);
-      if (t2 && t2.length <= 60 && parseFloat(s.fontSize) <= Math.min(18, hs * 0.6) && b.y - (pb.y + pb.h) < 48 && b.y >= pb.y + pb.h - 4 && Math.abs(pb.x - b.x) < b.w) {
-        const pill = [p, leafish, ...p.children].some((k) => {
-          const q = cs.get(k);
-          return q && parseFloat(q.borderTopLeftRadius) >= box.get(k).h / 2 - 1 && (rgba(q.backgroundColor)[3] > 0.02 || parseFloat(q.borderTopWidth) > 0) && box.get(k).h > 16 && box.get(k).w < 480;
-        });
-        c = { t: t2, pill, h: say(h).slice(0, 60), link: !!p.closest("a") || !!p.querySelector("a,time") };
-      }
-    }
-    return c && { ...c, first: h === heads[0] };
-  }).filter(Boolean);
-  const trios = [], kpis = [];
-  let tiles = [];
-  const iconish = (e) => {
-    if (!e) return false;
-    const b = box.get(e);
-    if (!b || b.w > 72 || b.h > 72 || b.w < 12) return false;
-    return /^(?:svg|img|i)$/i.test(e.tagName) || !!e.querySelector("svg,img,i") || new RegExp("^\\p{Extended_Pictographic}", "u").test(say(e)) && say(e).length <= 4;
-  };
-  for (const p of boxes) {
-    const k = [...p.children].filter((e) => box.has(e) && shown(e));
-    if (k.length < 3 || k.length > 6) continue;
-    const b = k.map((e) => box.get(e));
-    const row = b.filter((q) => Math.abs(q.y - b[0].y) < 6);
-    if (row.length < 3 || row.length > 5 || Math.max(...row.map((q) => q.w)) - Math.min(...row.map((q) => q.w)) > 8 || row[0].w < 130) continue;
-    const kin = k.slice(0, row.length);
-    if (kin.every((e) => {
-      const h = e.querySelector("h2,h3,h4,h5,strong,b");
-      return h && iconish([...e.querySelectorAll("*")].find((x) => box.has(x) && (x.tagName === "svg" || iconish(x)))) && e.querySelector("p") && say(e).length < 240 && !e.querySelector("img[width],video,input,table");
-    })) trios.push(kin.map((e) => say(e.querySelector("h2,h3,h4,h5,strong,b")).slice(0, 30)));
-    if (kin.length === 3 && kin.every((e) => /[$€£₹]\s?\d|\bfree\b/i.test(say(e)) && e.querySelectorAll("li").length >= 3 && e.querySelector("a,button")) && kin.some((e) => /most popular|recommended|best value/i.test(say(e)))) tiers.push(kin.map((e) => say(e).slice(0, 24)));
-    const figure = (e) => [...e.querySelectorAll("*")].concat(e).some((x) => cs.has(x) && parseFloat(cs.get(x).fontSize) >= 20 && /^[^\w]{0,3}[\d,.]+[^\s]{0,3}(\s\w{1,6})?$/.test(own2(x)));
-    if (row.length >= 3 && kin.filter(figure).length >= Math.max(3, kin.length * 0.75) && kin.every((e) => say(e).length < 110 && box.get(e).h < 260)) kpis.push({ y: b[0].y, n: row.length, t: kin.map((e) => say(e).slice(0, 26)) });
-  }
-  for (const e of boxes) {
-    const b = box.get(e), s = cs.get(e);
-    if (b.w >= 28 && b.w <= 80 && Math.abs(b.w - b.h) < 4 && parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02 && e.children.length === 1 && /^(?:svg|i|img)$/i.test(e.children[0].tagName) && !e.closest("a,button,nav")) {
-      const next = heads.find((h) => {
-        const q = box.get(h);
-        return q.y >= b.y + b.h - 2 && q.y - (b.y + b.h) < 40 && Math.abs(q.x - b.x) < 60;
-      });
-      if (next) tiles.push(say(next).slice(0, 30));
-    }
-  }
-  const grids = [], pillNav = [], tiers = [];
-  const surf = { gradients: [], glow: [], hard: [], orbs: [], stripes: [], glass: 0, radii: {}, hairlines: 0, dots: 0 };
-  for (const e of boxes) {
-    const s = cs.get(e), b = box.get(e);
-    const cellOf = s.backgroundSize.match(/(\d+(?:\.\d+)?)px/);
-    if (/gradient\(/.test(s.backgroundImage) && cellOf && +cellOf[1] >= 6 && +cellOf[1] <= 100 && b.w > W * 0.5 && b.h > 260 && /[12](?:\.\d+)?px/.test(s.backgroundImage)) grids.push(name(e));
-    if (/^(?:fixed|sticky)$/.test(s.position) && b.w > W * 0.3 && b.w < W * 0.94 && b.h < 90 && b.y < 60 && b.y > 4 && parseFloat(s.borderTopLeftRadius) >= b.h / 2 - 6 && e.querySelector("a")) pillNav.push(name(e));
-    if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8e3) surf.gradients.push({ n: name(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === "text", area: b.w * b.h });
-    for (const part of s.boxShadow === "none" ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
-      const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ["rgba(0,0,0,0)"])[0]), px2 = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
-      if (c[3] > 0.1 && px2[0] === 0 && Math.abs(px2[1]) <= 1 && px2[2] >= 12) surf.glow.push({ n: name(e), c });
-      if (c[3] > 0.8 && Math.abs(px2[0]) >= 3 && Math.abs(px2[1]) >= 3 && px2[2] === 0 && !/inset/.test(part)) surf.hard.push(name(e));
-    }
-    const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter);
-    if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
-    if (/blur/.test(s.backdropFilter || "") && !/fixed|sticky/.test(s.position) && !e.closest("nav,header,dialog") && b.w > 160 && b.h > 80) surf.glass++;
-    const lw = parseFloat(s.borderLeftWidth);
-    if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
-    if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) {
-      const r = Math.round(parseFloat(s.borderTopLeftRadius));
-      surf.radii[r] = (surf.radii[r] || 0) + 1;
-      if (plates.includes(e) && !/^(?:button|input|select|textarea|a)$/i.test(e.tagName)) surf.boxes = (surf.boxes || 0) + 1;
-    }
-    if (!/^t(?:able|r|d|h|body|head)$/i.test(e.tagName) && !e.closest("table") && b.w > 240) {
-      const top = parseFloat(s.borderTopWidth), bot = parseFloat(s.borderBottomWidth), l = parseFloat(s.borderLeftWidth);
-      if (l === 0 && (top > 0 && top <= 2 || bot > 0 && bot <= 2 || e.tagName === "HR")) surf.hairlines++;
-    }
-    if (b.w >= 4 && b.w <= 12 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && rgba(s.backgroundColor)[3] > 0.5 && !say(e) && e.parentElement && say(e.parentElement).length > 2 && say(e.parentElement).length < 60) surf.dots++;
-  }
-  const soft = (s, w, h) => {
-    if (!/radial-gradient\(/.test(s.backgroundImage) || w * h < 4e4) return false;
-    const st = (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/g) || []).map(rgba);
-    return st.some((c) => c[3] === 0) && st.some((c) => c[3] > 0.05 && Math.max(...c.slice(0, 3)) - Math.min(...c.slice(0, 3)) > 50);
-  };
-  for (const e of [document.body, ...boxes].filter((k) => k === document.body || box.get(k).w > 200 && box.get(k).h > 200)) {
-    const r = e.getBoundingClientRect();
-    if (soft(getComputedStyle(e), r.width, r.height)) surf.orbs.push(name(e));
-    for (const q of ["::before", "::after"]) {
-      const s = getComputedStyle(e, q);
-      if (s.content === "none") continue;
-      const w = parseFloat(s.width) || 0, h = parseFloat(s.height) || 0;
-      const bl = /blur\((\d+)/.exec(s.filter);
-      if (soft(s, w, h) || bl && +bl[1] >= 40 && w > 100) surf.orbs.push(name(e) + q);
-    }
-  }
-  const chrome = boxes.some((e) => {
-    const k = [...e.children].filter((x) => box.has(x));
-    if (k.length !== 3) return false;
-    return k.every((x) => {
-      const b = box.get(x), s = cs.get(x);
-      return b.w >= 6 && b.w <= 16 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && !say(x);
-    }) && box.get(k[2]).x - box.get(k[0]).x < 60;
-  });
-  const act = [...document.querySelectorAll('a[href],button,[role="button"],input,select,textarea,summary')].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
-  const accName = (e) => (e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map((i) => document.getElementById(i)?.textContent || "").join(" ") || e.title || e.textContent || "").trim() || [...e.querySelectorAll("img[alt],svg title")].map((x) => x.alt || x.textContent).join(" ").trim() || (e.tagName === "INPUT" && /submit|button|reset|image/.test(e.type) ? e.value || e.alt : "");
-  const unnamed = act.filter((e) => /^(?:a|button|summary)$/i.test(e.tagName) || e.getAttribute("role") === "button").filter((e) => !accName(e) && e.tabIndex >= 0 && !e.closest('[aria-hidden="true"]')).map(name);
-  const fields = act.filter((e) => /^(?:input|select|textarea)$/i.test(e.tagName) && !/submit|button|reset|image|hidden/.test(e.type) && !(e.labels && e.labels.length) && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby") && !e.title).map((e) => `${name(e)} ${e.placeholder || ""}`.trim());
-  const small = act.filter((e) => {
-    let b = box.get(e);
-    if (e.labels?.length) {
-      const l = e.labels[0].getBoundingClientRect();
-      b = { w: Math.max(b.w, l.width), h: Math.max(b.h, l.height) };
-    }
-    if (b.w >= 24 && b.h >= 24) return false;
-    if (e.tagName === "A" && cs.get(e).display === "inline") return false;
-    if (/range|checkbox|radio/.test(e.type || "") && e.labels?.length) return false;
-    const q = box.get(e);
-    return act.some((o) => {
-      if (o === e || e.contains(o) || o.contains(e)) return false;
-      const c = box.get(o);
-      return Math.hypot(c.x + c.w / 2 - q.x - q.w / 2, c.y + c.h / 2 - q.y - q.h / 2) < 24;
-    }) || b.h < 16;
-  }).map((e) => `${name(e)} ${Math.round(box.get(e).w)}x${Math.round(box.get(e).h)}`);
-  const de = document.documentElement;
-  const wide = de.scrollWidth > W + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX) ? boxes.filter((e) => box.get(e).x + box.get(e).w > W + 1 && !(function s(n) {
-    for (n = n.parentElement; n && cs.has(n); n = n.parentElement) if (/auto|scroll|hidden|clip/.test(cs.get(n).overflowX)) return true;
-    return false;
-  })(e)).sort((a, b) => box.get(b).w - box.get(a).w).slice(0, 3).map(name) : null;
-  const pics = [...document.querySelectorAll("img,video,canvas,svg,figure")].filter((e) => box.has(e) && box.get(e).w > W * 0.22 && box.get(e).w < W * 0.7 && box.get(e).h > 160 && shown(e)).slice(0, 80);
-  const beside = (h) => {
-    const b = box.get(h), p = pics.find((e) => {
-      const q = box.get(e);
-      return !e.contains(h) && q.y < b.y + b.h + 160 && q.y + q.h > b.y - 40 && (q.x + q.w <= b.x + 4 || q.x >= b.x + Math.min(b.w, W * 0.3));
-    });
-    return p && (box.get(p).x < b.x ? "left" : "right");
-  };
-  const h1 = heads.find((h) => h.tagName === "H1") || heads.sort((a, b) => parseFloat(cs.get(b).fontSize) - parseFloat(cs.get(a).fontSize))[0];
-  const h1b = h1 && box.get(h1);
-  const fills = {};
-  for (const e of boxes) {
-    const c = rgba(cs.get(e).backgroundColor);
-    if (c[3] > 0.6) {
-      const k = c.slice(0, 3).join();
-      fills[k] = (fills[k] || 0) + box.get(e).w * box.get(e).h;
-    }
-  }
-  let shown2 = 0;
-  const object2 = (e) => {
-    const b = box.get(e);
-    if (b.w * b.h < 0.08 * W * H || b.h > H * 1.2) return false;
-    if (/^figure$/i.test(e.tagName) || e.getAttribute("role") === "img") return true;
-    return plates.includes(e) && !e.closest("form,dialog,nav,header,footer") && !e.querySelector("form,input:not([type=checkbox]),select,textarea") && e.querySelectorAll("*").length >= 8 && ![...e.parentElement?.children || []].some((k) => k !== e && plates.includes(k));
-  };
-  const objects = boxes.filter(object2);
-  for (const e of objects) if (!objects.some((o) => o !== e && o.contains(e)) && !e.querySelector("img,video,canvas,svg")) shown2 += box.get(e).w * box.get(e).h;
-  const drawn = boxes.concat([...document.querySelectorAll("svg")].filter((e) => cs.has(e) && shown(e)));
-  for (const e of new Set(drawn)) if (/^(?:img|video|canvas|svg)$/i.test(e.tagName) || /url\(/.test(cs.get(e).backgroundImage)) {
-    const b = box.get(e);
-    if (b.w * b.h > 25e3) shown2 += b.w * b.h;
-  }
-  let vis = 0;
-  for (const e of boxes) if (/^(?:img|video|canvas|picture|svg)$/i.test(e.tagName)) {
-    const b = box.get(e);
-    if (b.y < H && b.w * b.h > 2e4) vis += b.w * Math.min(b.h, H - b.y);
-  }
-  return {
-    W,
-    H,
-    height: de.scrollHeight,
-    grids,
-    pillNav,
-    tiers,
-    title: document.title,
-    page: rootBg.slice(0, 3),
-    texts,
-    heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === "H2" ? beside(h) : void 0 })),
-    above,
-    trios,
-    kpis,
-    tiles,
-    nested: nested.map(name),
-    plates: plates.length,
-    surf,
-    chrome,
-    unnamed,
-    fields,
-    small,
-    wide,
-    wideBy: de.scrollWidth - W,
-    h1: h1 && {
-      t: say(h1),
-      x: h1b.x,
-      y: h1b.y,
-      w: h1b.w,
-      h: h1b.h,
-      align: cs.get(h1).textAlign,
-      size: parseFloat(cs.get(h1).fontSize),
-      face: face(cs.get(h1)),
-      serif: /(?<!sans-)\bserif\b/.test(cs.get(h1).fontFamily),
-      stack: cs.get(h1).fontFamily,
-      color: rgba(cs.get(h1).color).slice(0, 3),
-      odd: [...h1.querySelectorAll("*")].filter((k) => cs.has(k) && say(k) && say(k).length < say(h1).length * 0.7 && (cs.get(k).color !== cs.get(h1).color || cs.get(k).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k)) !== face(cs.get(h1)) || cs.get(k).backgroundImage !== "none" || rgba(cs.get(k).backgroundColor)[3] > 0.1)).map(say)
-    },
-    bodyFace: (() => {
-      const n = {};
-      for (const t2 of texts) if (t2.size >= 13 && t2.size <= 22) n[t2.face] = (n[t2.face] || 0) + t2.chars;
-      return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0];
-    })(),
-    fills: Object.entries(fills).map(([k, a]) => ({ c: k.split(",").map(Number), a })),
-    picture: vis / (W * H),
-    pictureAll: shown2 / (W * H),
-    h1words: h1 ? say(h1).split(" ").length : 0,
-    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: [e, ...e.children].some((k) => cs.has(k) && rgba(cs.get(k).backgroundColor)[3] > 0.3) })),
-    words: say(document.body),
-    cardLinks: boxes.length,
-    transAll: boxes.filter((e) => cs.get(e).transitionProperty === "all" && parseFloat(cs.get(e).transitionDuration) > 0).length,
-    sample: boxes.length,
-    table: !!document.querySelector("table")
-  };
-}
-var large = (t2) => t2.size >= 24 || t2.size >= 18.66 && t2.weight >= 700;
-var unit = (rgb) => rgb.slice(0, 3).map((v) => v / 255);
-var ok = (rgb) => rgbToOklch(unit(rgb));
-var hx = (rgb) => toHex(unit(rgb));
-async function readBehind({ png, boxes, top }) {
-  const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
-  const c = document.createElement("canvas");
-  c.width = img.width;
-  c.height = img.height;
-  const cx = c.getContext("2d", { willReadFrequently: true });
-  cx.drawImage(img, 0, 0);
-  const all3 = cx.getImageData(0, 0, c.width, c.height).data, W = c.width;
-  let seen = 0, vivid = 0;
-  for (let i = 0; i < all3.length; i += 4 * 97) {
-    seen++;
-    const hi = Math.max(all3[i], all3[i + 1], all3[i + 2]);
-    if (hi > 60 && hi - Math.min(all3[i], all3[i + 1], all3[i + 2]) > hi * 0.22) vivid++;
-  }
-  const px2 = boxes.map((box) => {
-    const [x, y, w, h] = [Math.max(0, Math.round(box[0])), box[1], Math.max(1, Math.round(box[2])), Math.max(1, Math.round(box[3]))];
-    if (y - top + h > img.height || y < top) return null;
-    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px3 = [];
-    for (let i = 0; i < n; i += step) {
-      const k = ((y0 + Math.floor(i / w)) * W + x + i % w) * 4;
-      if (k + 2 < all3.length) px3.push([all3[k], all3[k + 1], all3[k + 2]]);
-    }
-    return px3;
-  });
-  return { px: px2, seen, vivid };
-}
-var SLICE = 8e3;
-async function paint(page, m) {
-  const list = m.texts.filter((t2) => t2.ink);
-  if (!list.length) return;
-  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
-  const blank3 = await page.context().newPage();
-  let seen = 0, vivid = 0;
-  const slices = [];
-  for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
-  for (const top of slices) {
-    const mine = list.filter((t2) => !t2.px && t2.ink[1] >= top && t2.ink[1] + t2.ink[3] <= top + SLICE);
-    if (!mine.length) continue;
-    const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: top, width: m.W, height: Math.min(SLICE, m.height - top) } })).toString("base64");
-    const got = await blank3.evaluate(readBehind, { png, top, boxes: mine.map((t2) => t2.ink) });
-    mine.forEach((t2, i) => {
-      t2.px = got.px[i];
-    });
-    seen += got.seen;
-    vivid += got.vivid;
-  }
-  if (seen) m.vivid = vivid / seen;
-  for (const t2 of list) {
-    if (!t2.px) continue;
-    const row = t2.px.map((bg) => {
-      const fg = bg.map((v, i) => t2.raw[i] * t2.raw[3] + v * (1 - t2.raw[3]));
-      return { r: contrast(unit(fg), unit(bg)), fg, bg };
-    }).sort((a, b) => a.r - b.r);
-    Object.assign(t2, row[Math.floor(row.length * 0.2)]);
-    delete t2.px;
-  }
-}
-function judge(m, phone, bare) {
-  const out = [];
-  const hit = (id, sample, count = 1, view) => out.push({ id, count, sample: sample && String(sample).slice(0, 260), ...view ? { view } : {} });
-  const list = (a) => [...new Set(a)].slice(0, 3).join(" | ");
-  for (const [v, x] of [["desktop", m], ["phone", phone]]) {
-    if (!x) continue;
-    const bad = x.texts.filter((t2) => t2.fg && !t2.off && t2.raw[3] > 0.02 && /[\p{L}\p{N}]/u.test(t2.t)).map((t2) => ({ t: t2, r: t2.r })).filter(({ t: t2, r }) => r < (large(t2) ? 3 : 4.5) - 0.05);
-    if (bad.length) hit("low-contrast", list(bad.sort((a, b) => a.r - b.r).map(({ t: t2, r }) => `${t2.n} \u201C${t2.t.slice(0, 28)}\u201D ${r.toFixed(2)}:1 ${hx(t2.fg)} on ${hx(t2.bg)}`)), bad.length, v);
-    if (x.wide) hit("sideways-scroll", `${x.wideBy}px too wide: ${x.wide.join(", ")}`, 1, v);
-    const tiny = x.texts.filter((t2) => t2.size >= 2 && t2.size < 10.9 && t2.chars > 2 && !t2.off && new RegExp("\\p{L}{2}", "u").test(t2.t));
-    if (tiny.length) hit("tiny-text", list(tiny.map((t2) => `\u201C${t2.t.slice(0, 24)}\u201D ${t2.size.toFixed(1)}px`)), tiny.length, v);
-  }
-  for (const [v, x] of [["desktop", m], ["phone", phone]]) {
-    const edge = (x?.texts || []).filter((t2) => t2.ink && !t2.off && t2.chars > 12 && t2.size <= 40 && t2.ink[0] <= 3 && t2.w > 60 && !/^skip to/i.test(t2.t));
-    if (edge.length >= 3) hit("text-on-edge", list(edge.map((t2) => `\u201C${t2.t.slice(0, 28)}\u201D`)), edge.length, v);
-  }
-  if (phone?.small.length) hit("small-target", list(phone.small), phone.small.length, "phone");
-  if (m.unnamed.length) hit("unnamed-button", list(m.unnamed), m.unnamed.length);
-  if (m.fields.length) hit("unlabelled-field", list(m.fields), m.fields.length);
-  if (bare && bare.all > 200 && bare.unseen > bare.all * 0.25) hit("hidden-at-rest", `${Math.round(100 * bare.unseen / bare.all)}% of the text on the page is transparent with scripts off`);
-  const { surf } = m;
-  const vio = surf.gradients.filter((g) => g.stops.length > 1 && g.stops.some((c) => c[3] > 0.3 && isAiViolet(ok(c))));
-  if (vio.length) hit("ai-gradient", list(vio.map((g) => g.n)), vio.length);
-  const clip = m.texts.filter((t2) => t2.clip && /gradient/.test(t2.bgImage));
-  if (clip.length) hit("gradient-text", list(clip.map((t2) => t2.t)), clip.length);
-  if (surf.orbs.length) hit("glow-orb", list(surf.orbs), surf.orbs.length);
-  const glow = surf.glow.filter((g) => ok(g.c).c > 0.09);
-  if (glow.length) hit("glow-shadow", list(glow.map((g) => g.n)), glow.length);
-  if (surf.glass >= 2) hit("glass-card", void 0, surf.glass);
-  const st = surf.stripes.filter((s) => s.c[3] > 0.5 && ok(s.c).c > 0.06);
-  if (st.length) hit("side-stripe", list(st.map((s) => s.n)), st.length);
-  if (surf.hard.length >= 2) hit("kit-brutalism", list(surf.hard), surf.hard.length);
-  const rad = Object.entries(surf.radii).map(([r, n]) => [+r, n]).sort((a, b) => b[1] - a[1]);
-  const nr = rad.reduce((a, [, n]) => a + n, 0);
-  if (nr >= 8 && surf.boxes >= 3 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit("uniform-radius", `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
-  const page = ok(m.page), area = m.W * m.height;
-  const spots = m.fills.filter((f3) => f3.a < area * 0.25).map((f3) => ({ ...f3, k: ok(f3.c) })).filter((f3) => f3.k.c > 0.07);
-  const inks = m.texts.map((t2) => ok(t2.raw)).filter((k) => k.c > 0.07);
-  if (page.l < 0.24) {
-    const neon = [...spots.map((s) => s.k), ...inks].filter((k) => k.l > 0.75 && k.c > 0.13 && (k.h > 90 && k.h < 215));
-    const hues = new Set([...spots.map((s) => s.k), ...inks].map((k) => Math.round(k.h / 40)));
-    if (neon.length >= 2 && hues.size <= 2 && m.picture < 0.2) hit("neon-on-black", `${hx(m.page)} with ${hueName(neon[0].h)}`, 1);
-  }
-  const cream = isCream(page) && page.c < 0.035;
-  if (cream) {
-    const clay = [...spots.map((s) => s.k), ...inks].some(isClay);
-    if (clay && m.h1?.serif) hit("cream-serif-clay", `${hx(m.page)}, ${m.h1.face}, clay accent`);
-    else hit("cream-paper", hx(m.page));
-  }
-  if (m.h1) {
-    const f3 = m.h1.face.replace(/ variable$|-variable$/, "").replace(/^__|_[0-9a-f]{6}$/g, "").replace(/_/g, " ");
-    if (REFLEX_FACES.includes(f3)) hit("reflex-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
-    else if (WORN_FACES.includes(f3)) hit("worn-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
-    if (m.h1.odd.length) hit("accent-word", list(m.h1.odd));
-  }
-  const brows = m.above.filter((a) => !a.link || a.pill);
-  const pill = brows.find((a) => a.pill && a.first);
-  if (pill) hit("hero-pill", pill.t);
-  const eb = brows.filter((a) => a !== pill);
-  if (eb.length >= 2 || eb.some((a) => a.first)) hit("eyebrow", list(eb.map((a) => `\u201C${a.t}\u201D over \u201C${a.h}\u201D`)), eb.length);
-  const caps = m.texts.filter((t2) => t2.caps && t2.track >= 0.04 && t2.size <= 15 && t2.chars > 2);
-  if (caps.length >= 3) hit("tracked-caps", list(caps.map((t2) => t2.t.slice(0, 30))), caps.length);
-  const mono = m.texts.filter((t2) => /mono|courier|consol|menlo/.test(t2.face) && !t2.code && t2.size < 18 && /[a-z]{3}/i.test(t2.t) && !/^[\d\s.,:%$€£₹+−-]+\w{0,4}$/.test(t2.t));
-  if (mono.length >= 4 && !/mono|courier|consol|menlo/.test(m.bodyFace || "")) hit("mono-costume", list(mono.map((t2) => t2.t.slice(0, 30))), mono.length);
-  if (m.trios.length) hit("card-trio", list(m.trios.map((t2) => t2.join(" / "))), m.trios.length);
-  if (m.tiles.length >= 2) hit("icon-tile", list(m.tiles), m.tiles.length);
-  if (m.nested.length >= 2) hit("nested-cards", list(m.nested), m.nested.length);
-  const kpi = m.kpis.find((k) => k.y < m.H * 0.6 && k.n >= 3);
-  if (kpi) hit("kpi-row", kpi.t.join(" / "));
-  if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit("ruled-ledger", `${surf.hairlines} hairline rows outside a table`, 1);
-  if (surf.dots >= 2) hit("status-dot", void 0, surf.dots);
-  if (m.chrome) hit("fake-chrome");
-  if (m.grids.length) hit("grid-backdrop", list(m.grids), m.grids.length);
-  if (m.pillNav.length) hit("pill-nav", list(m.pillNav), m.pillNav.length);
-  if (m.tiers.length) hit("stock-pricing", m.tiers[0].join(" / "));
-  const side = m.heads.filter((x) => x.tag === "H2").map((x, i, all3) => !x.pic || i && x.y - all3[i - 1].y < 200 ? null : x.pic === "left" ? 1 : 0);
-  let run = 1, best2 = 1;
-  for (let i = 1; i < side.length; i++) {
-    run = side[i] !== null && side[i - 1] !== null && side[i] !== side[i - 1] ? run + 1 : 1;
-    best2 = Math.max(best2, run);
-  }
-  if (best2 >= 4) hit("zigzag", `${best2} sections in a row swap sides`, best2);
-  if (m.loops?.length) hit("no-reduced-motion", `still moving with reduced motion on: ${list(m.loops)}`, m.loops.length);
-  if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list(m.unseen)}`, m.unseen.length);
-  const h = m.h1;
-  if (h && /center/.test(h.align) && h.y < m.H * 0.6) {
-    const near2 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
-    if (near2.length >= 2) hit("centred-stack", near2.slice(0, 2).map((a) => a.t).join(" + "));
-  }
-  const seen = /* @__PURE__ */ new Set();
-  const stock = m.actions.filter((a) => isStockCta(a.t));
-  for (const a of stock) seen.add(a.t.toLowerCase().replace(/\W+$/, ""));
-  if (seen.size >= 2) hit("two-cta", [...seen].slice(0, 4).join(" | "), stock.length);
-  const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2);
-  if (arr.length >= 2) hit("glued-arrow", list(arr.map((a) => a.t)), arr.length);
-  const lines2 = m.texts;
-  const dots = lines2.filter((t2) => dotChain(t2.t));
-  if (dots.length) hit("dot-meta", list(dots.map((t2) => t2.t)), dots.length);
-  const num2 = lines2.filter((t2) => isFalseNumber(t2.t));
-  if (new Set(num2.map((t2) => t2.t)).size >= 2) hit("false-numbering", list(num2.map((t2) => t2.t)), num2.length);
-  const two = m.heads.filter((x) => isTwoBeat(x.t));
-  if (two.length) hit("two-beat-heading", list(two.map((x) => x.t)), two.length);
-  const raw = lines2.filter((t2) => !t2.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t2.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t2.t)));
-  if (raw.length) hit("residue", list(raw.map((t2) => t2.t)), raw.length);
-  const em = lines2.filter((t2) => onlyEmoji(t2.t) || /^h\d$/.test(t2.tag) && leadsWithEmoji(t2.t));
-  if (em.length) hit("emoji-icon", list(em.map((t2) => t2.t)), em.length);
-  if (lines2.some((t2) => hasSparkle(t2.t))) hit("ai-sparkle");
-  if (/\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.test(m.words)) hit("logo-strip", /\b(?:trusted|loved|used) by\b.{0,60}/i.exec(m.words)[0]);
-  for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
-  if (m.transAll >= 5) hit("transition-all", void 0, m.transAll);
-  return out;
-}
-function halfDone({ prop, dur, delay, ease }) {
-  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at2 = (l, i) => l[i % l.length];
-  let worst = 0;
-  cut(prop).forEach((p, i) => {
-    if (!/^(?:all|transform|translate|scale|rotate|opacity|background|background-color|color|box-shadow|border-color|filter)$/.test(p)) return;
-    const d = time3(at2(D, i)), e = at2(E, i);
-    if (!d) return;
-    let t2 = 0.5, m;
-    if (m = /cubic-bezier\(([^)]+)\)/.exec(e)) {
-      const [x1, y1, x2, y2] = m[1].split(",").map(Number), f3 = (a, b, u) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
-      for (let u = 0; u <= 1; u += 5e-3) if (f3(y1, y2, u) >= 0.5) {
-        t2 = f3(x1, x2, u);
-        break;
-      }
-    } else if (m = /linear\((.+)\)/.exec(e)) {
-      const v = m[1].split(",").map((x) => parseFloat(x)), k = v.findIndex((x) => x >= 0.5);
-      if (k > 0) t2 = (k - 1 + (0.5 - v[k - 1]) / (v[k] - v[k - 1])) / (v.length - 1);
-    } else t2 = { ease: 0.29, "ease-in": 0.68, "ease-out": 0.32, "ease-in-out": 0.5 }[e] ?? 0.5;
-    worst = Math.max(worst, Math.max(0, time3(at2(W, i))) + d * t2);
-  });
-  return Math.round(worst);
-}
-function fingerprint(m) {
-  const page = ok(m.page);
-  const acc = page.c > 0.08 ? page : m.fills.map((f3) => ({ k: ok(f3.c), a: f3.a })).filter((f3) => f3.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
-  return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? "white" : page.l > 0.5 && page.c > 0.1 ? "saturated" : page.l > 0.85 ? "light tint" : page.l < 0.35 ? "dark" : "mid", display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : "none", hero: m.h1 ? /center/.test(m.h1.align) ? "centred" : m.h1.x > m.W * 0.4 ? "right" : "left" : "none", headline: m.h1 ? Math.round(m.h1.size) : 0 };
-}
-var page_quiet = (m, r) => {
-  const big = m.texts.filter((t2) => t2.size >= 22).map((t2) => ok(t2.raw).c).sort((a, b) => a - b);
-  return r.colourShare < 0.06 && ok(m.page).c < 0.03 && (big[big.length >> 1] || 0) < 0.08;
-};
-function boldness(m) {
-  const body = m.texts.filter((t2) => t2.size >= 13 && t2.size <= 20).map((t2) => t2.size).sort((a, b) => a - b);
-  const mid = body[body.length >> 1] || 16;
-  const top = m.texts.filter((t2) => t2.y < m.H).reduce((a, t2) => Math.max(a, t2.size), 0);
-  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.max(m.vivid || 0, Math.min(1, m.fills.filter((f3) => ok(f3.c).c > 0.06).reduce((a, f3) => a + f3.a, 0) / (m.W * m.height))).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
-  const thin = [];
-  if (m.pictureAll < 0.15 && !m.table) thin.push("nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)");
-  if (page_quiet(m, r)) thin.push("almost no colour");
-  if (r.typeRatio < 4.5) thin.push(`the largest type is only ${r.typeRatio}x the text`);
-  const same = {};
-  for (const h of m.heads.filter((x) => x.tag === "H2")) {
-    const k = `${Math.round(h.x / 40)}|${Math.round(h.s)}`;
-    same[k] = (same[k] || 0) + 1;
-  }
-  const rep = Math.max(0, ...Object.values(same));
-  if (rep >= 4) thin.push(`${rep} sections open the same way: same heading, same size, same place`);
-  return { ...r, thin };
-}
-function finish2() {
-  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-  const els = [...document.body.querySelectorAll("*")].filter((e) => !e.closest('script,style,noscript,template,[aria-hidden="true"]')).slice(0, 6e3);
-  const on = (e) => {
-    const b = e.getBoundingClientRect();
-    return b.width > 2 && b.height > 2 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
-  };
-  const words = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
-  const q = (e) => `\u201C${(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 36)}\u201D`;
-  const cell = 20, cols = Math.ceil(W / cell), full = document.documentElement.scrollHeight, rows = Math.ceil(full / cell), grid = new Uint8Array(cols * rows);
-  const mark = (r) => {
-    for (let y = Math.max(0, Math.floor((r.top + scrollY) / cell)); y < Math.min(rows, Math.ceil((r.bottom + scrollY) / cell)); y++) for (let x = Math.max(0, Math.floor(r.left / cell)); x < Math.min(cols, Math.ceil(r.right / cell)); x++) grid[y * cols + x] = 1;
-  };
-  const tight = [], clash = [], jam = [], cut = [];
-  for (const e of document.querySelectorAll("h1,h2,h3,p,span,b,strong,div,a")) {
-    const s = getComputedStyle(e), size = parseFloat(s.fontSize);
-    if (size < 28 || e.closest("svg") || !words(e).length || !on(e)) continue;
-    const font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`;
-    cx.font = font;
-    const g = [], r = document.createRange();
-    for (const n2 of words(e)) for (let i = 0; i < Math.min(n2.length, 160); i++) {
-      const ch = n2.data[i];
-      if (!ch.trim()) continue;
-      r.setStart(n2, i);
-      r.setEnd(n2, i + 1);
-      const b = r.getBoundingClientRect();
-      if (!b.width) continue;
-      const up = s.textTransform === "uppercase" ? ch.toUpperCase() : ch, m = cx.measureText(up), k = m.width ? (b.width - (parseFloat(s.letterSpacing) || 0)) / m.width : 1;
-      g.push([b.left, b.right, b.top, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent, up, 0, 0, k]);
-    }
-    const meet = (a, c) => {
-      if (a[8] < 0.96 || a[8] > 1.04) return false;
-      const w = Math.ceil(size * 2.4), h = Math.ceil(size * 1.6);
-      cx.canvas.width = w;
-      cx.canvas.height = h;
-      cx.font = font;
-      const x = size * 0.2, y = size * 1.15;
-      cx.fillText(a[5], x, y);
-      cx.globalCompositeOperation = "source-in";
-      cx.fillText(c[5], x + c[0] - a[0], y);
-      cx.globalCompositeOperation = "source-over";
-      const d = cx.getImageData(0, 0, w, h).data;
-      let n2 = 0;
-      for (let i = 3; i < d.length; i += 4) if (d[i] > 70) n2++;
-      return n2 >= size * 0.06;
-    };
-    const n = g.filter((a, i) => {
-      const c = g[i + 1];
-      return c && c[2] === a[2] && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(a[5]) && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(c[5]) && !/^(?:f|r|t)$/.test(a[5]) && c[0] - a[1] < size * 0.05 && meet(a, c);
-    }).length;
-    if (n >= 2 && s.fontStyle === "normal" && !/script|cursive/i.test(s.fontFamily)) clash.push(q(e));
-    const hit = g.find((a) => a[4] > size * 0.08 && g.some((b) => b[2] > a[2] + size * 0.5 && b[2] < a[2] + size * 1.6 && b[0] < a[1] - 1 && b[1] > a[0] + 1 && a[4] + b[3] > b[2] - a[2] + 1));
-    if (hit) tight.push(q(e));
-  }
-  for (const e of els) {
-    if (!on(e)) continue;
-    const s = getComputedStyle(e), b = e.getBoundingClientRect();
-    const none = (c) => /^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(c);
-    let under = e.parentElement;
-    while (under && none(getComputedStyle(under).backgroundColor)) under = under.parentElement;
-    const clear = none(s.backgroundColor) || s.backgroundColor === (under ? getComputedStyle(under).backgroundColor : "rgb(255, 255, 255)"), rim = ["Left", "Right"].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== "none").length;
-    const own2 = words(e), rects = own2.flatMap((n) => {
-      const r = document.createRange();
-      r.selectNodeContents(n);
-      return [...r.getClientRects()];
-    });
-    rects.forEach(mark);
-    if (/^(?:img|svg|canvas|video|input|select|textarea|button|iframe|picture)$/i.test(e.tagName) || (!clear || rim) && b.width < W * 0.9) mark(b);
-    if (rects.length && (!clear || rim === 2) && !/^inline/.test(s.display) && b.width < W * 0.9 && !e.closest("svg,code,pre,input") && !/^skip /i.test(e.textContent.trim())) {
-      const l = Math.min(...rects.map((r) => r.left)) - b.left, rt = b.right - Math.max(...rects.map((r) => r.right));
-      if (own2.map((n) => n.data).join("").trim().length > 5 && Math.min(l, rt) < 5 && Math.min(l, rt) > -2 && (l < 5 || /right|end/.test(s.textAlign))) jam.push(q(e));
-    }
-    if (/^(?:a|button|input|select)$/i.test(e.tagName) && b.left < W - 4 && b.right > W + 4 && b.width < W) {
-      let roll = false;
-      for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) && p !== document.body && p !== document.documentElement) roll = true;
-      if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
-    }
-  }
-  if (W >= 1200) for (const box of document.querySelectorAll("*")) {
-    if (box.scrollWidth <= box.clientWidth + 8 || box.clientWidth < 300) continue;
-    const s = getComputedStyle(box);
-    if (!/auto|scroll/.test(s.overflowX) || s.scrollSnapType !== "none" || !on(box)) continue;
-    const edge = box.getBoundingClientRect().right, lost2 = [...box.querySelectorAll("td a,td button,th button,td input,td select")].filter((e) => on(e) && e.getBoundingClientRect().right > edge + 4);
-    if (lost2.length) {
-      out.push(`${lost2.length} control${lost2.length > 1 ? "s" : ""} in a table sit${lost2.length > 1 ? "" : "s"} past the edge of the box it scrolls in: \u201C${(lost2[0].innerText || lost2[0].getAttribute("aria-label") || lost2[0].tagName).trim().slice(0, 30)}\u201D. On a screen this wide, make the table fit`);
-      break;
-    }
-  }
-  const slim = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < (e.matches("select") || e.maxLength > 0 && e.maxLength < 5 ? 40 : 72)).map((e) => e.name || e.id || e.type);
-  if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(", ")}`);
-  const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute("src") && on(i)).map((i) => i.getAttribute("src").slice(0, 60));
-  if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(", ")}`);
-  for (const e of document.querySelectorAll('[aria-hidden="true"],[aria-hidden="true"] *')) {
-    const s = getComputedStyle(e), b = e.getBoundingClientRect();
-    if (on(e) && b.width < W * 0.9 && (!/^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(s.backgroundColor) || s.backgroundImage !== "none" || /^(?:svg|img|canvas|video)$/i.test(e.tagName))) mark(b);
-  }
-  for (const e of els) if (getComputedStyle(e).position === "sticky" && e.offsetHeight > H * 0.5 && e.parentElement.offsetHeight > e.offsetHeight * 1.3) {
-    const b = e.parentElement.getBoundingClientRect();
-    mark({ top: b.top, bottom: b.bottom, left: Math.max(0, b.left), right: b.right });
-  }
-  const links = [...document.querySelectorAll("a[href]")].filter(on), dead = links.filter((a) => {
-    const h = a.getAttribute("href");
-    if (h === "#" || /^javascript:/i.test(h)) return true;
-    return /^#./.test(h) && h !== "#top" && !/^#[!/]/.test(h) && !document.getElementById(decodeURIComponent(h.slice(1))) && !document.getElementsByName(h.slice(1)).length;
-  });
-  if (dead.length) out.push(`${dead.length} link${dead.length > 1 ? "s go" : " goes"} nowhere: ${[...new Set(dead.map(q))].slice(0, 3).join(", ")}`);
-  if (W < 500) {
-    const wrap = [...document.querySelectorAll("a,button")].filter((e) => {
-      if (!on(e) || e.children.length > 1 || e.closest("p,li p")) return false;
-      const t2 = e.textContent.trim();
-      if (!t2 || t2.split(/\s+/).length > 3 || t2.length > 22) return false;
-      const w = document.createTreeWalker(e, 4);
-      let two = false;
-      while (w.nextNode()) {
-        if (!w.currentNode.data.trim() || !on(w.currentNode.parentElement)) continue;
-        const r = document.createRange();
-        r.selectNodeContents(w.currentNode);
-        const k = [...r.getClientRects()].filter((z) => z.width > 4);
-        if (k.length > 1 && k.at(-1).top > k[0].top + 8 && k.every((z) => z.left >= 0 && z.right <= W + 4)) two = true;
-      }
-      return two;
-    }).map(q);
-    if (wrap.length) out.push(`a short label breaks onto two lines: ${[...new Set(wrap)].slice(0, 3).join(", ")}`);
-    const zoom = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|submit|button|image|reset)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16);
-    if (zoom.length) out.push(`an iPhone will zoom in when ${zoom.length > 1 ? `these ${zoom.length} fields are` : "this field is"} tapped, because the text in ${zoom.length > 1 ? "them" : "it"} is under 16px: ${zoom.slice(0, 3).map((e) => e.name || e.id || e.type).join(", ")}`);
-  }
-  for (const t2 of document.querySelectorAll("table")) {
-    const body = [...t2.querySelectorAll("tbody tr")];
-    if (body.length < 6 || !on(t2)) continue;
-    for (let c = 0; c < (body[0].cells?.length || 0); c++) {
-      const v = body.map((r) => r.cells[c]?.textContent.trim());
-      if (v[0] && v.every((x) => x === v[0])) {
-        out.push(`a table column says \u201C${v[0].slice(0, 24)}\u201D in all ${v.length} rows; say it once above the table`);
-        break;
-      }
-    }
-  }
-  const lum = (c) => {
-    const m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(c);
-    return m && m[4] !== "0" ? (0.21 * m[1] + 0.72 * m[2] + 0.07 * m[3]) / 255 : null;
-  }, ground = lum(getComputedStyle(document.body).backgroundColor) ?? lum(getComputedStyle(document.documentElement).backgroundColor);
-  if (ground !== null && ground < 0.2 && /^(?:normal|light)$/.test(getComputedStyle(document.documentElement).colorScheme) && [...document.querySelectorAll("input,select,textarea")].some(on)) out.push("the page is dark but does not say so: add color-scheme: dark, or fields and scrollbars may be drawn light");
-  const span = Math.min(rows, Math.floor(H * 0.85 / cell));
-  let gap = null;
-  for (let y = 0; y + span <= rows; y += 2) {
-    let n = 0;
-    for (let i = y * cols; i < (y + span) * cols; i++) n += grid[i];
-    const share = n / (span * cols);
-    if (!gap || share < gap[0]) gap = [share, y * cell];
-  }
-  const say = (a) => [...new Set(a)].slice(0, 3).join(", ");
-  if (tight.length) out.push(`lines of a heading touch each other: ${say(tight)}. Open the line height a little, or re-break the line`);
-  if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
-  if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
-  if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
-  const label = (e) => `\u201C${(e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, faint = (e) => {
-    for (let n = e; n && n !== document.body; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) < 0.05) return n;
-    return null;
-  };
-  const rules = [];
-  const walk = (list) => {
-    for (const r of list) {
-      if (r.selectorText) rules.push(r);
-      if (r.cssRules?.length) walk(r.cssRules);
-    }
-  };
-  for (const sh of document.styleSheets) try {
-    walk(sh.cssRules);
-  } catch {
-  }
-  const shows = rules.filter((r) => {
-    const o = r.style?.opacity, v = r.style?.visibility;
-    return o && parseFloat(o) > 0.05 || v === "visible";
-  }).flatMap((r) => r.selectorText.split(/,(?![^(]*\))/).map((x) => x.trim()));
-  const reach = (e, re2) => shows.some((sel) => {
-    if (!re2.test(sel)) return false;
-    try {
-      return e.matches(sel.replace(/:(?:hover|focus-within|focus-visible|focus|active)/g, "") || "*");
-    } catch {
-      return false;
-    }
-  });
-  const ghost = [], hover = [];
-  for (const e of document.querySelectorAll('a[href],button,summary,select,textarea,input:not([type=hidden]),[tabindex="0"]')) {
-    if (e.closest("[inert]") || e.disabled || e.tabIndex < 0) continue;
-    const b = e.getBoundingClientRect(), st = getComputedStyle(e);
-    if (b.width < 8 || b.height < 8 || st.visibility === "hidden" || b.right < 0 || b.bottom + scrollY < 0) continue;
-    const f3 = faint(e);
-    if (!f3 || /^input$/i.test(e.tagName) && (e.labels?.length || e.parentElement.children.length > 1)) continue;
-    const kin = [f3, e];
-    if (kin.some((x) => reach(x, /:focus/))) continue;
-    (kin.some((x) => reach(x, /:hover/)) ? hover : ghost).push(label(e));
-  }
-  if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
-  if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
-  const torn = els.filter((e) => words(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words(e).map((n) => n.data).join("")));
-  if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q))}. Set it to 0 for this language`);
-  if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
-  return out;
-}
-var SOURCE_TOO = /* @__PURE__ */ new Set(["no-reduced-motion", "focus-removed"]);
-function moving() {
-  const travel = /^(?:transform|translate|scale|rotate|left|right|top|bottom|offsetDistance|marginLeft|marginTop|backgroundPosition(?:X|Y)?)$/;
-  return [...new Set((document.getAnimations?.() || []).filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && !/spin|load|progress|busy/i.test(`${a.animationName || ""} ${a.effect.target.className?.baseVal ?? a.effect.target.className}`) && a.effect.getKeyframes().some((k) => Object.keys(k).some((p) => travel.test(p)))).map((a) => `${a.effect.target.tagName.toLowerCase()} (${a.animationName || a.id || "script"})`))];
-}
-async function blindFocus(page, max = 14) {
-  await page.evaluate(() => {
-    document.activeElement?.blur?.();
-    scrollTo(0, 0);
-  });
-  const bad = [], seen = /* @__PURE__ */ new Set();
-  for (let i = 0; i < max; i++) {
-    await page.keyboard.press("Tab");
-    await page.waitForTimeout(25);
-    const at2 = await page.evaluate(() => {
-      const e = document.activeElement;
-      if (!e || e === document.body || e.tagName === "IFRAME") return null;
-      let b2 = e.getBoundingClientRect();
-      const l = e.labels?.[0]?.getBoundingClientRect();
-      if (l && (b2.width < 4 || getComputedStyle(e).opacity === "0")) b2 = l;
-      window.__at = e;
-      const near2 = 14, x = Math.max(0, b2.x - near2), y = Math.max(0, b2.y - near2);
-      return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near2 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near2 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
-    });
-    if (!at2) break;
-    if (seen.has(at2.key)) break;
-    seen.add(at2.key);
-    if (at2.clip.width < 8 || at2.clip.height < 8) continue;
-    const opts = { clip: at2.clip, animations: "disabled", caret: "hide", scale: "css" };
-    const a = await page.screenshot(opts);
-    await page.evaluate(() => window.__at.blur());
-    await page.waitForTimeout(25);
-    const b = await page.screenshot(opts);
-    await page.evaluate(() => window.__at.focus({ preventScroll: true }));
-    if (a.equals(b)) bad.push(at2.n);
-  }
-  await page.evaluate(() => {
-    document.activeElement?.blur?.();
-    scrollTo({ top: 0, behavior: "instant" });
-  });
-  await page.waitForTimeout(120);
-  return bad;
-}
-var notes = () => {
-  const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
-  while (w.nextNode()) out.push(w.currentNode.data);
-  return [...out, ...[...document.querySelectorAll("style,script:not([src])")].map((e) => e.textContent)].filter((t2) => t2.includes("antislop-allow")).join("\n");
-};
-async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync4(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
-  if (!url2) throw new Error(`Nothing to open at ${target}`);
-  const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
-  const { chromium } = await findPlaywright();
-  const browser = await chromium.launch();
-  try {
-    const open2 = async (width, height, extra = {}) => {
-      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? "no-preference" : "reduce", ...extra });
-      const page = await ctx.newPage();
-      page.setDefaultTimeout(timeout);
-      await page.addInitScript(() => {
-        try {
-          window.__shift = 0;
-          let quiet = false;
-          addEventListener("scroll", () => {
-            quiet = true;
-          }, { once: true });
-          new PerformanceObserver((l) => {
-            if (!quiet) {
-              for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value;
-            }
-          }).observe({ type: "layout-shift", buffered: true });
-        } catch {
-        }
-      });
-      page.on("pageerror", (e) => crashes.add(String(e.message || e).split("\n")[0].slice(0, 160)));
-      await page.goto(url2, { waitUntil: "load", timeout }).catch((e) => {
-        if (mine && /Timeout/.test(e.message)) throw new Error(`${target} never finished loading in ${timeout / 1e3}s. Most often a script on it never ends (a loop whose condition never turns false), or a file it asks for never answers.`);
-        throw e;
-      });
-      await page.waitForLoadState("networkidle", { timeout: 6e3 }).catch(() => {
-      });
-      if (extra.javaScriptEnabled !== false) {
-        await page.addStyleTag({ content: "*{content-visibility:visible!important}" }).catch(() => {
-        });
-        await page.evaluate(async () => {
-          await document.fonts?.ready;
-          const h = Math.min(document.documentElement.scrollHeight, 2e4);
-          for (let y = 0; y < h; y += innerHeight * 0.8) {
-            scrollTo(0, y);
-            await new Promise((r) => setTimeout(r, 60));
-          }
-          scrollTo(0, 0);
-          for (const a of document.getAnimations?.() || []) {
-            try {
-              if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish();
-            } catch {
-            }
-          }
-          await new Promise((r) => setTimeout(r, 500));
-        });
-      }
-      return { page, ctx };
-    };
-    const said = {}, faults = [];
-    const shots = [];
-    if (out) mkdirSync2(out, { recursive: true });
-    const snap = async (page, name, fullPage) => {
-      if (out) {
-        const p = join2(resolve2(out), name);
-        await page.screenshot({ path: p, fullPage, animations: "disabled" });
-        shots.push(p);
-      }
-    };
-    const view = async (label, w, h, extra) => {
-      const { page, ctx } = await open2(w, h, extra);
-      const m2 = await page.evaluate(measure);
-      m2.loops = await page.evaluate(moving);
-      if (label === "desktop") {
-        m2.shift = await page.evaluate(() => window.__shift || 0);
-        if (m2.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m2.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`);
-      }
-      Object.assign(said, waivers(await page.evaluate(notes)));
-      for (const f3 of await page.evaluate(finish2)) faults.push(`${f3} [${label}]`);
-      await snap(page, `${label}.png`, true);
-      await snap(page, label === "desktop" ? "first-screen.png" : "phone-top.png", false);
-      if (label === "desktop") m2.unseen = await blindFocus(page).catch(() => []);
-      await paint(page, m2);
-      await ctx.close();
-      return m2;
-    };
-    const atRest = async () => {
-      const { page, ctx } = await open2(1440, 900, { javaScriptEnabled: false });
-      const r = await page.evaluate(() => {
-        let all3 = 0, unseen = 0;
-        const w = document.createTreeWalker(document.body, 4);
-        while (w.nextNode()) {
-          const e = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length;
-          if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"]')) continue;
-          let gone = false, off = false;
-          for (let p = e; p; p = p.parentElement) {
-            const s = getComputedStyle(p);
-            if (s.display === "none") off = true;
-            if (+s.opacity < 0.05) gone = true;
-          }
-          if (off) continue;
-          all3 += n;
-          if (gone) unseen += n;
-        }
-        return { all: all3, unseen };
-      }).catch(() => null);
-      const list = await page.evaluate(() => [...document.querySelectorAll("a,button,[role=button],summary,input,select")].slice(0, 400).map((e) => [e, getComputedStyle(e)]).filter(([e, s]) => s.transitionDuration !== "0s" && e.getBoundingClientRect().width > 8).map(([e, s]) => ({ n: (e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).trim().replace(/\s+/g, " ").slice(0, 28), prop: s.transitionProperty, dur: s.transitionDuration, delay: s.transitionDelay, ease: s.transitionTimingFunction }))).catch(() => []);
-      const late = list.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms);
-      if (late.length) faults.push(`${late.length === 1 ? "a control answers" : `${late.length} controls answer`} late: \u201C${late[0].n}\u201D is only half way after ${late[0].ms}ms. Aim for 70; start fast and land softly`);
-      await ctx.close();
-      return r;
-    };
-    const [m, ph, bare] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
-    if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
-    const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync5(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
-    const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
-    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
-  } finally {
-    await browser.close();
-  }
-}
+// mcp/stdio.mjs
+init_look();
 
 // skills/anti-slop-design-pro/scripts/lib/stress.mjs
+init_look();
 import { pathToFileURL as pathToFileURL2 } from "node:url";
 import { existsSync as existsSync5 } from "node:fs";
 import { resolve as resolve3 } from "node:path";
@@ -27110,11 +27694,11 @@ function breakage() {
     if (s.clipPath && s.clipPath !== "none") {
       const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
       if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at2 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w.top += px2(at2(0), b.height);
-        w.right -= px2(at2(1), b.width);
-        w.bottom -= px2(at2(2), b.height);
-        w.left += px2(at2(3), b.width);
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w.top += px2(at3(0), b.height);
+        w.right -= px2(at3(1), b.width);
+        w.bottom -= px2(at3(2), b.height);
+        w.left += px2(at3(3), b.width);
       }
       o = w;
     }
@@ -27213,183 +27797,142 @@ async function stress(target) {
   }
 }
 
-// skills/anti-slop-design-pro/scripts/lib/adopt.mjs
-import { existsSync as existsSync6 } from "node:fs";
-import { resolve as resolve4 } from "node:path";
-import { pathToFileURL as pathToFileURL3 } from "node:url";
-function read() {
-  const cv = document.createElement("canvas");
-  cv.width = cv.height = 1;
-  const cx = cv.getContext("2d", { willReadFrequently: true });
-  const px2 = (c) => {
-    cx.clearRect(0, 0, 1, 1);
-    cx.fillStyle = "#000";
-    cx.fillStyle = c;
-    cx.fillRect(0, 0, 1, 1);
-    const d = cx.getImageData(0, 0, 1, 1).data;
-    return d[3] < 128 ? null : `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-  };
-  const add = (o, k, v) => {
-    if (k) o[k] = (o[k] || 0) + v;
-  }, W = innerWidth, H = Math.min(document.documentElement.scrollHeight, innerHeight * 8);
-  const fills = {}, inks = {}, lines2 = {}, acts = {}, faces = {}, heads = [], sizes = {}, r1 = {}, r2 = {}, dur = {}, ease = {}, gaps = {}, shadows = {};
-  for (const e of [document.body, ...document.body.querySelectorAll("*")].slice(0, 9e3)) {
-    if (e.closest("svg,script,style,noscript,iframe")) continue;
-    const s = getComputedStyle(e), b = e.getBoundingClientRect();
-    if (b.width < 2 || b.height < 2 || b.top + scrollY > H || s.visibility === "hidden" || +s.opacity < 0.1) continue;
-    const talk = e.closest('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i]');
-    if (talk && !/^(?:BODY|HTML|MAIN)$/.test(talk.tagName) && talk.offsetHeight < innerHeight * 1.1) continue;
-    const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px2(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
-    if (bg && b.width > 60) add(fills, bg, area);
-    const t2 = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act = e.closest("a,button,[role=button]");
-    if (t2 && size >= 22) add(inks, px2(s.color), t2.length * 3);
-    if (t2) {
-      const fam = s.fontFamily;
-      if (!act || e.closest("p,li")) add(inks, px2(s.color), t2.length);
-      add(faces, fam, t2.length);
-      add(sizes, size, t2.length);
-      if (size >= 22 && b.width > 40) heads.push({ size, fam, w: +s.fontWeight, tr: (parseFloat(s.letterSpacing) || 0) / size, lh: (parseFloat(s.lineHeight) || size * 1.2) / size, n: t2.length });
-      if (e.closest("a") && !bg) {
-        const c = px2(s.color);
-        add(acts, `link|${c}|${c}`, t2.length);
-      }
-    }
-    if (/^(?:A|BUTTON)$/.test(e.tagName) && b.height >= 26 && b.height <= 80 && b.width >= 44 && b.width < 420) {
-      if (bg) add(acts, `fill|${bg}|${px2(s.color)}`, 30);
-      if (bg || parseFloat(s.borderTopWidth)) add(r1, parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 ? 999 : Math.round(parseFloat(s.borderTopLeftRadius)), 1);
-    } else if (b.width > 160 && b.height > 90 && b.width < W * 0.9 && (bg || parseFloat(s.borderTopWidth) || s.boxShadow !== "none" || s.overflow !== "visible")) add(r2, Math.round(parseFloat(s.borderTopLeftRadius)), 1);
-    if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines2, px2(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
-    if (s.transitionDuration !== "0s") {
-      const d = parseFloat(s.transitionDuration) * (/ms/.test(s.transitionDuration.split(",")[0]) ? 1 : 1e3);
-      if (d) {
-        add(dur, Math.round(d), 1);
-        add(ease, s.transitionTimingFunction.split(/,(?![^(]*\))/)[0], 1);
-      }
-    }
-    if (s.boxShadow !== "none") add(shadows, s.boxShadow.slice(0, 120), 1);
-    if (/flex|grid/.test(s.display) && parseFloat(s.columnGap)) add(gaps, parseFloat(s.columnGap), 1);
-  }
-  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
-  return { title: document.title, page: px2(getComputedStyle(document.body).backgroundColor) || px2(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines2).slice(0, 5), acts: [...top(acts).filter(([k]) => k[0] === "f").slice(0, 12), ...top(acts).filter(([k]) => k[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
-}
-async function painted(page, ctx) {
-  const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: 0, width: 1440, height: Math.min(3600, await page.evaluate(() => document.documentElement.scrollHeight)) } })).toString("base64"), blank3 = await ctx.newPage();
-  return blank3.evaluate(async (d) => {
-    const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), c = document.createElement("canvas");
-    c.width = 240;
-    c.height = Math.round(240 * i.height / i.width);
-    const x = c.getContext("2d", { willReadFrequently: true });
-    x.imageSmoothingEnabled = false;
-    x.drawImage(i, 0, 0, c.width, c.height);
-    const p = x.getImageData(0, 0, c.width, c.height).data, n = {};
-    for (let k = 0; k < p.length; k += 4) {
-      const h2 = `#${[p[k], p[k + 1], p[k + 2]].map((v2) => v2.toString(16).padStart(2, "0")).join("")}`;
-      n[h2] = (n[h2] || 0) + 1;
-    }
-    const [h, v] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
-    return v > p.length / 4 * 0.3 ? h : null;
-  }, png);
-}
-function roles(m) {
-  const notes2 = [], L = (c) => lch(c), area = m.fills.reduce((a, [, n]) => a + n, 0) || 1, ground = m.painted || (m.fills[0] && m.fills[0][1] > area * 0.5 ? m.fills[0][0] : m.page), dark = L(ground).l < 0.5;
-  const inks = m.inks.map(([c]) => c).filter(Boolean), seen = inks.filter((c) => contrast(c, ground) >= 7), ink2 = seen.slice(0, 3).sort((p, q) => contrast(q, ground) - contrast(p, ground))[0] || (dark ? "#f5f5f5" : "#1a1a1a");
-  const muted = inks.find((c) => c !== ink2 && contrast(c, ground) < contrast(ink2, ground) * 0.8 && contrast(c, ground) >= 3 && L(c).c < 0.09) || hex({ ...L(ink2), l: L(ink2).l + (dark ? -0.22 : 0.24) });
-  const surface = m.fills.map(([c]) => c).find((c) => c !== ground && Math.abs(L(c).l - L(ground).l) < 0.14 && L(c).c < 0.06) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.06 : -0.03) });
-  const score = {};
-  for (const [k, n] of m.acts) {
-    const [how, c] = k.split("|");
-    if (c && c !== "null" && c !== "#0000ee" && L(c).c > 0.07) score[c] = (score[c] || 0) + n * (how === "fill" ? 3 : 0.4) * L(c).c;
-  }
-  const solid = m.acts.find(([k]) => k.startsWith("fill|") && contrast(k.split("|")[1], ground) > 6)?.[0].split("|")[1];
-  const accent = Object.entries(score).sort((a, b) => b[1] - a[1])[0]?.[0] || solid || ink2;
-  const given = m.acts.find(([k]) => k.startsWith(`fill|${accent}|`))?.[0].split("|")[2];
-  const accentInk = given && given !== "null" && contrast(given, accent) >= 4.5 ? given : contrast("#ffffff", accent) >= contrast("#111111", accent) ? "#ffffff" : "#111111";
-  const field = m.fills.find(([c, n]) => c !== ground && c !== surface && n > area * 0.01 && (L(c).c > 0.05 || Math.abs(L(c).l - L(ground).l) > 0.4))?.[0] || accent, fieldInk = contrast("#ffffff", field) >= contrast("#111111", field) ? "#ffffff" : "#111111";
-  const line = m.lines.map(([c]) => c).find((c) => c && contrast(c, ground) > 1.08 && contrast(c, ground) < 3) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.14 : -0.12), c: Math.min(0.02, L(ground).c) });
-  const t2 = { ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk };
-  for (const [a, b, min] of PAIRS) if (contrast(t2[a], t2[b]) < min) {
-    const was = t2[a], c = L(was), up = L(t2[b]).l < 0.55 ? 1 : -1, s = solve(c, t2[b], min + 0.05, up) ?? solve(c, t2[b], min + 0.05, -up);
-    if (s) {
-      t2[a] = hex(s);
-      notes2.push(`${a} was ${was}, ${contrast(was, t2[b]).toFixed(1)}:1 on ${b}; now ${t2[a]}`);
-    }
-  }
-  return { tokens: t2, notes: notes2 };
-}
-var GENERIC = /^(?:-apple-system|blinkmacsystemfont|system-ui|ui-[\w-]+|sans-serif|serif|monospace)$/i;
-var stack = (s, fallback) => {
-  const p = s.split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
-  return { family: p[0], fallback: [...p.slice(1, 5).map((x) => /\s|\d/.test(x) && !GENERIC.test(x) ? `"${x}"` : x), ...p.some((x) => /^(?:sans-)?serif$/.test(x)) ? [] : [fallback]].filter((x, i, a) => a.indexOf(x) === i).join(", ") };
+// mcp/stdio.mjs
+init_adopt();
+
+// skills/anti-slop-design-pro/scripts/lib/like.mjs
+init_houses();
+import { copyFileSync, existsSync as existsSync7, mkdirSync as mkdirSync3, readFileSync as readFileSync6, writeFileSync as writeFileSync2 } from "node:fs";
+import { basename, dirname as dirname2, extname, join as join3, relative as relative2, resolve as resolve5 } from "node:path";
+var PARTS = { colour: "colours and their jobs", type: "typefaces and sizes", shape: "corners, lines and spacing", motion: "how things move and answer", layout: "how the first screen is arranged", feel: "the mood, the voice, the nerve" };
+var MEASURED = ["colour", "type", "shape", "motion"];
+var FILE = ".antislop/references.json";
+var PICS = ".antislop/references";
+var DOORS = { youtube: "https://www.youtube.com/@YouTube/videos", spotify: "https://www.spotify.com", netflix: "https://www.netflix.com", airbnb: "https://www.airbnb.com", stripe: "https://stripe.com", linear: "https://linear.app", notion: "https://www.notion.com", figma: "https://www.figma.com", duolingo: "https://www.duolingo.com", vercel: "https://vercel.com", framer: "https://www.framer.com", nike: "https://www.nike.com", govuk: "https://www.gov.uk", "gov.uk": "https://www.gov.uk", apple: "https://www.apple.com", ios: "https://www.apple.com/ios/", macos: "https://www.apple.com/macos/", google: "https://about.google", microsoft: "https://www.microsoft.com", ibm: "https://www.ibm.com", github: "https://github.com", atlassian: "https://www.atlassian.com", adobe: "https://www.adobe.com" };
+var at = (cwd, f3 = FILE) => join3(cwd, f3);
+var PICTURE = /\.(?:png|jpe?g|webp)$/i;
+var known = (what) => {
+  const q = what.toLowerCase().trim();
+  return HOUSES.find((h) => h.id === q || new RegExp(`^(?:${h.aka})$`, "i").test(q));
 };
-var near = (list, ok2) => list.map(([k, n]) => [+k, n]).filter(([k]) => ok2(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
-async function adopt(target, { name, timeout = 3e4 } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
-  if (!url2) throw new Error(`Nothing to open at ${target}`);
-  const { chromium } = await findPlaywright(), browser = await chromium.launch();
+var readLikes = (cwd = process.cwd()) => {
   try {
-    const see = async (colorScheme) => {
-      const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "no-preference" }), p = await c.newPage();
-      p.setDefaultTimeout(timeout);
-      await p.goto(url2, { waitUntil: "load", timeout });
-      await p.waitForLoadState("networkidle", { timeout: 4e3 }).catch(() => {
-      });
-      await p.evaluate(async () => {
-        await document.fonts?.ready;
-        for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 7e3); y += 800) {
-          scrollTo(0, y);
-          await new Promise((r) => setTimeout(r, 50));
-        }
-        scrollTo(0, 0);
-      });
-      const m = await p.evaluate(read);
-      m.painted = await painted(p, c).catch(() => null);
-      await c.close();
-      return m;
-    };
-    const [a, b] = await Promise.all([see("light"), see("dark")]);
-    if (a.words < 200) throw new Error(`${url2} showed almost no text, so it is probably a login wall or it blocked this browser (\u201C${a.title.slice(0, 60)}\u201D). Save the page and give the file instead.`);
-    const one = roles(a), two = roles(b), l1 = lch(one.tokens.ground).l, own2 = Math.abs(l1 - lch(two.tokens.ground).l) > 0.4;
-    const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
-    const body = near(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near(a.r1, () => true) ?? 4, c2 = near(a.r2, (n) => n > 0) ?? 0;
-    const small = near(a.dur, (n) => n <= 260) || 160, panel = near(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k]) => k).find((k) => /cubic|linear\(/.test(k)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
-    const label = name || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near(a.gaps, (n) => n >= 4 && n <= 40) || 16;
-    return {
-      id: label.toLowerCase().replace(/[^a-z\d]+/g, "-"),
-      name: `${label}, as read from its page`,
-      says: `Adopted from ${new URL(url2).hostname || "a local file"}`,
-      modes: ["persuade", "operate", "read", "experience"],
-      light: one.tokens,
-      ...own2 ? { dark: two.tokens } : {},
-      display: stack(head.fam, "sans-serif"),
-      body: stack(a.faces[0][0], "sans-serif"),
-      set: { weight: head.w, tracking: `${+head.tr.toFixed(3)}em`, leading: +Math.max(0.95, Math.min(1.3, head.lh)).toFixed(2) },
-      text: [rem(Math.max(12, body - 3)), rem(body), rem(Math.round(body * 1.35)), `clamp(${rem(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem(big)})`],
-      shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap % 5 === 0 && gap % 4 ? 5 : 4 },
-      motion: { press: Math.min(130, small), small, panel, out: curve, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
-      known: "look at the page and say, in one sentence, what you would recognise with the logo covered",
-      lazy: "the same colours on a page that could belong to anyone",
-      better: ["Keep their colour roles and corners. Take the idea and the layout from your own subject.", "Ask what their page does badly, and do that well."],
-      moves: `${small}ms for small answers, ${panel}ms for panels, as measured`,
-      never: "the name, logo, pictures, words or font files, unless they are yours. If this is not your company, change the hue: --pin hue=\u2026",
-      ours: one.notes.join("; ") || "nothing",
-      from: [`${url2}, ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}`]
-    };
-  } finally {
-    await browser.close();
+    const l = JSON.parse(readFileSync6(at(cwd), "utf8"));
+    return Array.isArray(l) ? l : [];
+  } catch {
+    return [];
   }
+};
+var save = (l, cwd) => {
+  mkdirSync3(dirname2(at(cwd)), { recursive: true });
+  writeFileSync2(at(cwd), `${JSON.stringify(l, null, 2)}
+`);
+};
+function partsIn(text2) {
+  if (!text2 || /^(?:all|everything|the look)$/i.test(text2.trim())) return Object.keys(PARTS);
+  const want = text2.toLowerCase().split(/[\s,+&]+|\band\b/).filter(Boolean).map((w) => ({ color: "colour", colors: "colour", colours: "colour", font: "type", fonts: "type", typography: "type", corners: "shape", spacing: "shape", animation: "motion", animations: "motion", movement: "motion", composition: "layout", structure: "layout", mood: "feel", vibe: "feel", tone: "feel" })[w] || w), bad = want.filter((w) => !PARTS[w]);
+  if (bad.length) throw new Error(`"${bad.join(", ")}" is not something to take. Use: ${Object.keys(PARTS).join(", ")}, or all.`);
+  return [...new Set(want)];
+}
+function doorOf(what) {
+  if (/^(?:https?|file):/.test(what)) return what;
+  if (existsSync7(resolve5(what))) return resolve5(what);
+  const q = what.toLowerCase().trim(), h = known(what), key = h?.id || q.replace(/^www\./, "").replace(/\.com$/, "");
+  if (DOORS[key]) return DOORS[key];
+  if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q)) return `https://${q}`;
+  throw new Error(`I do not know where to see "${what}". Give the address, or a picture of it.`);
+}
+async function photograph(url2, base) {
+  const { findPlaywright: findPlaywright2 } = await Promise.resolve().then(() => (init_look(), look_exports)), pw = await findPlaywright2(), b = await pw.chromium.launch();
+  try {
+    return (await Promise.all([["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { ...pw.devices?.["Pixel 7"] || {}, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]].map(async ([n, o]) => {
+      try {
+        const p = await (await b.newContext(o)).newPage();
+        await p.goto(url2, { waitUntil: "load", timeout: 25e3 });
+        await p.waitForTimeout(1500);
+        const f3 = `${base}-${n}.png`;
+        await p.screenshot({ path: f3 });
+        return f3;
+      } catch {
+        return null;
+      }
+    }))).filter(Boolean);
+  } finally {
+    await b.close();
+  }
+}
+async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
+  const take = partsIn(parts), door = doorOf(what), h = known(what);
+  mkdirSync3(at(cwd, PICS), { recursive: true });
+  const local = !/^\w+:/.test(door), id = h?.id || (local ? basename(door, extname(door)) : /^[\w .-]+$/.test(what) && !what.includes(".") ? what : new URL(door).hostname.replace(/^www\./, "").split(".")[0] || "page").toLowerCase().replace(/[^a-z\d]+/g, "-");
+  const e = { id, from: door, take, ...why && { why }, added: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, notes2 = [];
+  if (PICTURE.test(door)) {
+    const f3 = at(cwd, `${PICS}/${id}${extname(door)}`);
+    if (resolve5(f3) !== door) copyFileSync(door, f3);
+    e.shots = [f3];
+    e.system = null;
+  } else {
+    const jobs = [photograph(/^\w+:/.test(door) ? door : new URL(`file://${door}`).href, at(cwd, `${PICS}/${id}`))];
+    if (h) e.system = h.id;
+    else jobs.push(Promise.resolve().then(() => (init_adopt(), adopt_exports)).then(({ adopt: adopt2 }) => adopt2(door, { name: id })).then((g) => {
+      const f3 = `.antislop/houses/${g.id}.json`;
+      mkdirSync3(dirname2(at(cwd, f3)), { recursive: true });
+      writeFileSync2(at(cwd, f3), `${JSON.stringify(g, null, 2)}
+`);
+      e.system = f3;
+    }, (x) => {
+      e.system = null;
+      notes2.push(x.message);
+    }));
+    [e.shots] = await Promise.all(jobs);
+    if (!e.shots.length) {
+      if (!e.system) throw new Error(`Could not open ${door}. ${notes2[0] || ""} Save a picture of it and give that instead.`);
+      notes2.push("No picture could be taken. Open the site yourself.");
+    }
+  }
+  e.shots = (e.shots || []).map((f3) => relative2(cwd, f3));
+  save([e, ...readLikes(cwd).filter((x) => x.id !== id)].slice(0, 8), cwd);
+  return { ...e, notes: notes2 };
+}
+function worn(likes, cwd = process.cwd()) {
+  const out = {};
+  for (const part of MEASURED) {
+    const l = likes.find((x) => x.take.includes(part) && x.system && x.take.length < 6) || likes.find((x) => x.take.includes(part) && x.system);
+    if (l) out[part] = { id: l.id, house: house(/\.json$/.test(l.system) ? at(cwd, l.system) : l.system) };
+  }
+  return Object.keys(out).length ? out : null;
+}
+var askText = (use2) => `No references yet. Ask before designing, in one message:
+
+  "Name one to three sites, apps or pictures you like: Apple, Google, YouTube, a competitor, anything. For each, what do you like: the colours, the type, the shapes, the way it moves, the layout, or the feel?"
+${use2 ? `
+If they have none, offer these for this kind of page (${use2.name.toLowerCase()}): ${use2.study.join(", ")}. Say what is good in each, and let them choose.` : "\nIf they have none, `antislop use <kind>` names good ones to offer."}
+Also offer one from outside their trade. The best ideas usually come from there.
+
+  antislop like apple --for motion
+  antislop like youtube --for "colour, layout" --why "the pictures do the talking"
+  antislop like https://a-site-they-love.com
+  antislop like ./a-screenshot.png --for feel`;
+function likeText(l) {
+  return `${l.map((e) => `${e.id}  take: ${e.take.length === 6 ? "the whole look" : e.take.map((p) => PARTS[p]).join("; ")}${e.why ? `
+  they said: ${e.why}` : ""}
+  from ${e.from}${e.system ? "" : "  (picture only: read the colours and type off it by eye)"}
+  look at: ${(e.shots || []).join("  ") || "open it yourself"}`).join("\n\n")}
+
+Open every picture before designing, and write one line for each: what would you still recognise with the logo covered? Take that idea, not the page. ${l.length > 1 ? "One of them leads; the others lend one part each. " : ""}Never their logo, name, words, photographs or fonts, and never a page someone could take for theirs.`;
 }
 
 // skills/anti-slop-design-pro/scripts/lib/research.mjs
-import { existsSync as existsSync7, mkdirSync as mkdirSync3, readFileSync as readFileSync6, writeFileSync as writeFileSync2 } from "node:fs";
-import { dirname as dirname2, join as join3 } from "node:path";
+import { existsSync as existsSync8, mkdirSync as mkdirSync4, readFileSync as readFileSync7, writeFileSync as writeFileSync3 } from "node:fs";
+import { dirname as dirname3, join as join4 } from "node:path";
 var RESEARCH = ".antislop/research.md";
 var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
-var at = (cwd) => join3(cwd, RESEARCH);
+var at2 = (cwd) => join4(cwd, RESEARCH);
 function readResearch(cwd = process.cwd()) {
-  if (!existsSync7(at(cwd))) return null;
+  if (!existsSync8(at2(cwd))) return null;
   const sections = {};
   let now = null;
-  for (const l of readFileSync6(at(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+  for (const l of readFileSync7(at2(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     const h = /^##\s+(.+?)\s*$/.exec(l);
     if (h) sections[now = h[1]] = [];
     else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
@@ -27410,6 +27953,7 @@ ${r.sections["So we will"]?.length ? `Decided: ${r.sections["So we will"].slice(
 }
 
 // mcp/stdio.mjs
+init_houses();
 var project = {
   researchBrief: () => researchBrief(readResearch()),
   readLog: () => readLog(),
@@ -27422,26 +27966,35 @@ var project = {
   },
   async look(target, pictures, plain) {
     const c = readConfig();
-    const out = pictures ? mkdtempSync(join4(tmpdir(), "antislop-")) : void 0;
+    const out = pictures ? mkdtempSync(join5(tmpdir(), "antislop-")) : void 0;
     try {
       const r = await look(target, { out, allow: c.allow, plain });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync7(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync8(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
     }
   },
-  async adopt(target, save) {
-    const h = await adopt(target, { name: save });
-    if (save) {
-      mkdirSync4(".antislop/houses", { recursive: true });
-      writeFileSync3(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
+  worn: () => worn(readLikes()),
+  async like({ what, take, why }) {
+    if (!what) {
+      const l = readLikes();
+      return { content: [{ type: "text", text: l.length ? likeText(l) : askText(null) }] };
+    }
+    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync8(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
+    return { content: [...pics, { type: "text", text: [likeText([e]), ...e.notes].join("\n\n") }] };
+  },
+  async adopt(target, save2) {
+    const h = await adopt(target, { name: save2 });
+    if (save2) {
+      mkdirSync5(".antislop/houses", { recursive: true });
+      writeFileSync4(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
 `);
     }
     return `${houseText(h)}
 
-${save ? `Saved as ${h.id}.` : "Not saved."}
+${save2 ? `Saved as ${h.id}.` : "Not saved."}
 ${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion })}`;
   },
   async stress(target) {

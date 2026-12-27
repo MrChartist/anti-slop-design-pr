@@ -11,6 +11,7 @@ import { look, findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib
 import { stress } from '../skills/anti-slop-design-pro/scripts/lib/stress.mjs';
 import { report, verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
 import { adopt } from '../skills/anti-slop-design-pro/scripts/lib/adopt.mjs';
+import { readLikes, addLike, worn, likeText, askText } from '../skills/anti-slop-design-pro/scripts/lib/like.mjs';
 import { readResearch, researchBrief } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
 import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
@@ -25,6 +26,12 @@ const project = {
       const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: 'image', data: readFileSync(p).toString('base64'), mimeType: 'image/png' }));
       return { content: [...pics, { type: 'text', text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally { if (out) rmSync(out, { recursive: true, force: true }); }
+  },
+  worn: () => worn(readLikes()),
+  async like({ what, take, why }) {
+    if (!what) { const l = readLikes(); return { content: [{ type: 'text', text: l.length ? likeText(l) : askText(null) }] }; }
+    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f) => ({ type: 'image', data: readFileSync(f).toString('base64'), mimeType: /\.jpe?g$/i.test(f) ? 'image/jpeg' : /\.webp$/i.test(f) ? 'image/webp' : 'image/png' }));
+    return { content: [...pics, { type: 'text', text: [likeText([e]), ...e.notes].join('\n\n') }] };
   },
   async adopt(target, save) { const h = await adopt(target, { name: save }); if (save) { mkdirSync('.antislop/houses', { recursive: true }); writeFileSync(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}\n`); } return `${houseText(h)}\n\n${save ? `Saved as ${h.id}.` : 'Not saved.'}\n${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion })}`; },
   async stress(target) { return stressText(await stress(target)); },

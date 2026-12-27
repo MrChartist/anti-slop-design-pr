@@ -9,6 +9,8 @@ import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
 import { components, component, componentsPage, listText } from './lib/components.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
+import { USES, use, useOf, useText, usesList } from './lib/uses.mjs';
+import { readLikes, addLike, dropLike, worn, likeText, askText } from './lib/like.mjs';
 import { readResearch, startResearch, researchText, researchBrief, RESEARCH } from './lib/research.mjs';
 import { learn, saveCalibration, calibrationText, briefsText, knownText, readCalibration, readLessons, addLesson, dropLesson, runName } from './lib/improve.mjs';
 import { HOUSES, house, houseText } from './lib/houses.mjs';
@@ -28,8 +30,11 @@ const HELP = `antislop <command>
       --board out.html    also draw them as real first screens; --shot out.png takes the picture too
       --content file.json { name, claim[], lede, action, picture, facts[[label,value]] } for the board
       --css n             print direction n as CSS tokens
-  research                who uses this, for what, and what good ones do: starts the file, or shows it.
+  research [kind]         who uses this, for what, and what good ones do: starts the file, or shows it.
                           Comes before direct, once per project
+  use [kind]              what a kind of page owes its visitor, three good ways to do it, what goes wrong (booking, dashboard…)
+  like <name|url|picture> a reference: photographs it and reads its system; --for "colour, type, shape, motion, layout, feel"
+                          says which part to take. Several can each lend one. No name shows them, or what to ask
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
   look <file|url>         open it in Chromium and measure it; --out dir saves screenshots;
                           --plain facts.txt says which of those facts a stranger cannot see without scrolling
@@ -48,7 +53,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -62,7 +67,7 @@ const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] 
 
 const commands = {
   async direct() {
-    const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins() }, readLog(), readCalibration());
+    const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), likes: worn(readLikes()) }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
     print(o.json ? r : researchBrief(readResearch()) + knownText(r.mode) + directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`);
@@ -107,9 +112,16 @@ const commands = {
     catch (e) { if (!/playwright/i.test(e.message)) throw e; console.error('No browser here, so this reads the source only and sees less.'); runs = files.map((f) => ({ name: runName(f), findings: lintFiles([f], readConfig()).results[0].findings })); }
     const c = learn(runs), was = saveCalibration(c); print(o.json ? c : `${calibrationText(c, was)}\n\nSaved in antislop.calibration.json. direct now steers away from these.`);
   },
+  use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
+  async like() {
+    if (rest[0] === 'drop') return print(`Dropped ${dropLike(rest[1]).id}.`);
+    if (!rest.length) { const l = readLikes(); return print(o.json ? l : l.length ? likeText(l) : askText(o.for ? useOf(o.for) : null)); }
+    const e = await addLike(rest.join(' '), { parts: o.for, why: o.why }); print(o.json ? e : `${likeText([e])}${e.notes.length ? `\n\n${e.notes.join('\n')}` : ''}`);
+  },
   research() {
+    const kind = rest.length ? use(rest.join(' ')) : null;
     const made = startResearch(readFileSync(new URL('../assets/research.md', import.meta.url), 'utf8')), r = readResearch();
-    print(o.json ? r : made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r));
+    print(o.json ? r : (kind ? `${useText(kind)}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
   },
   lesson() {
     if (rest[0] === 'add') { addLesson(rest.slice(1).join(' '), { when: o.when, proof: o.why }); return print('Kept. It is shown before every deal in this project.'); }

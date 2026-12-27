@@ -1,15 +1,21 @@
-# Anti-slop design pro
+# On Purpose
+
+**Was this chosen, or did it just happen?** That is the question behind every page here, and the only cure for work that looks generated.
+
+*Formerly Anti-slop design pro. Commands, the plugin and the repository keep the old name, so nothing you installed breaks.*
 
 Direction, working parts and measurement for anything a coding agent draws, and a guide to colour, type, UX and motion you can put on and try. Works as a **skill**, an **MCP server**, a **connector** and a **kit inside your project**, all running the same engine.
 
 ![Nine dealt first screens with real words: a ferry timetable, a bakery price list, a map museum, a dance festival, a metro plan, a tutoring page, a repair desk in Google’s system, a ceramics market and a hill weather page. Each has a different number of colours](docs/img/directions.png)
 
-There are two ways to look generated.
+There are three ways to look generated.
 
 1. **The default.** Indigo gradient, Inter, three icon cards. What a model makes when nobody decides.
 2. **The costume.** Cream paper, a tasteful serif, one terracotta italic word, tiny capitals over every heading, 01 02 03. What a model makes when told not to look like AI.
 
-Most advice pushes you from the first into the second. This kit measures both, separately, so you can see it happening. And it notices the third failure, a page with every tell removed and nothing left to look at.
+3. **The poster.** Flat blocks of bright colour, one very wide heavy sans, nothing else. What a model makes when told to be bold.
+
+Most advice pushes you from one into the next. This kit starts somewhere else: with who the page is for, what they come to do, and what you like.
 
 ## See it
 
@@ -60,6 +66,8 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 | Step | Command | MCP tool | |
 |---|---|---|---|
 | Research | `research` | in the workflow | A rule in every project that uses the kit: who uses this, for what, and what five real examples do, each line with its source, before any design. Kept in one file, so later pages start from it |
+| Uses | `use booking` | `antislop_use` | Twenty kinds of page: the visitor's questions, what the first screen owes them, three good ways, what goes wrong, with sources |
+| References | `like youtube --for "colour, layout"` | `antislop_like` | Name Apple, Google, YouTube, any address or a picture, and which part you like. Several can each lend one: colours from one, motion from another |
 | Direct | `direct` | `antislop_direct` | Deals three directions far apart: 36 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
 | Draw | `direct --board` | `antislop_board` | Draws them as real first screens with your words |
 | Company style | `house`, `adopt` | `antislop_house`, `antislop_adopt` | Nine company systems with colours, type, corners, motion, the lazy copy of each and what to do instead. `adopt` reads the theme of any other site. The grammar only, never logos, names or proprietary fonts |

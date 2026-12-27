@@ -5,6 +5,7 @@ import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
 import { COMPOSITIONS } from './compositions.mjs';
 import { hueName, lch } from './color.mjs';
 import { SCHEMES, colours, colourTokens, states, triple } from './scheme.mjs';
+import { useOf } from './uses.mjs';
 import { house, houseIn, asDirection, recolour, pairsOf, spring } from './houses.mjs';
 
 export const MODES = {
@@ -203,6 +204,12 @@ export function direct(b, log = [], habits = null) {
       move: { id: move.id, says: move.say, failsWhen: move.fails }, motion: { id: motion.id, says: motion.say }, shape,
     });
   }
+  // Parts borrowed from named references: colour from one, motion from another. The rest is still dealt.
+  const lent = !asked && b.likes ? Object.fromEntries(Object.entries(b.likes).filter(([p]) => !{ colour: pins.ground || pins.colours, type: pins.voice, shape: pins.shape }[p])) : {};
+  for (const [part, { house: g }] of Object.entries(lent)) {
+    const h = part === 'colour' && (pins.accent ?? pins.hue) !== undefined ? recolour(g, pins.accent ?? pins.hue) : g, w = asDirection(h);
+    for (const d of out) { if (part === 'colour') { d.ground = w.ground; d.colours = { id: 'house', name: 'Their set', says: h.colourUse || 'Their accent, on their ground.', set: (h.colours || []).map((c) => triple(c[0], h.light)), dark: h.dark && (h.colours || []).map((c) => triple(c[1] ?? c[0], h.dark)) }; } if (part === 'type') { d.voice = w.voice; d.text = w.text; } if (part === 'shape') d.shape = w.shape; if (part === 'motion') d.motion = w.motion; }
+  }
   if (home) for (const d of out) {
     const own = home.colours || [], n = pins.colours ? { one: 1, pair: 2, neighbours: 3, chord: 3, full: 5 }[pins.colours] ?? Number(pins.colours) : own.length;
     d.colours = { id: 'house', name: 'Their set', says: home.colourUse || 'Their colours, one kind of thing each.', set: own.slice(0, n).map((c) => triple(c[0], home.light)), dark: home.dark && own.slice(0, n).map((c) => triple(c[1] ?? c[0], home.dark)) };
@@ -210,7 +217,7 @@ export function direct(b, log = [], habits = null) {
     if (home.dark && pins.theme === 'dark') { d.ground = { ...lived.ground, tokens: home.dark, dark: undefined, pairs: pairsOf(home.dark) }; d.colours = { ...d.colours, set: d.colours.dark, dark: undefined }; }
   }
   return {
-    subject, mode, material, round, tags: [...tags],
+    subject, mode, material, round, tags: [...tags], use: useOf(subject), lent: Object.fromEntries(Object.entries(lent).map(([p, v]) => [p, v.id])),
     ...(home && { house: { id: home.id, name: home.name, how: b.house || pins.house ? 'asked for' : 'named in the brief', recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } }),
     rut: home ? [`the lazy ${home.name.split(',')[0]}: ${home.lazy}`] : ruts.length ? ruts.map((r) => r.say) : ['no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing'],
     directions: out,

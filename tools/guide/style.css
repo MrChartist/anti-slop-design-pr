@@ -49,7 +49,7 @@ body{margin:0;background:var(--ground);color:var(--ink);font:var(--text-2)/1.5 v
 main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 .g-chapter{padding-top:clamp(3rem,6vw,5.5rem)}
 .g-chapter>header{margin-inline:calc(-1*clamp(1.25rem,3.4vw,3.5rem));padding:clamp(1.5rem,3vw,3rem) clamp(1.25rem,3.4vw,3.5rem);background:var(--b,var(--color-1));color:var(--bi,var(--color-1-ink))}
-#fonts,#blocks{--b:var(--color-2,var(--color-1));--bi:var(--color-2-ink,var(--color-1-ink))}#buttons,#live{--b:var(--color-3,var(--color-1));--bi:var(--color-3-ink,var(--color-1-ink))}
+#uses{--b:var(--ink);--bi:var(--ground)}#fonts,#blocks{--b:var(--color-2,var(--color-1));--bi:var(--color-2-ink,var(--color-1-ink))}#buttons,#live{--b:var(--color-3,var(--color-1));--bi:var(--color-3-ink,var(--color-1-ink))}
 #navbar,#motion{--b:var(--color-4,var(--color-2,var(--color-1)));--bi:var(--color-4-ink,var(--color-2-ink,var(--color-1-ink)))}#forms,#ux{--b:var(--color-5,var(--color-3,var(--color-1)));--bi:var(--color-5-ink,var(--color-3-ink,var(--color-1-ink)))}
 .g-chapter>header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem clamp(1.25rem,3.4vw,3.5rem);align-items:end;margin-bottom:clamp(1.75rem,3.6vw,3.25rem)}
 .g-chapter>header h2{font-size:min(var(--text-5),13vw);min-width:0;overflow-wrap:anywhere}
@@ -121,3 +121,18 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
   .g-pair{grid-template-columns:minmax(0,1fr)}.g-racks h2{padding-inline:1.25rem .6rem}.g-racks>div+div h2{padding-left:.8rem}.g-rack button{font-size:1.1rem;min-height:3.6rem}.g-rack .g-chips i,.g-rack button[aria-pressed=true] .g-chips i{width:.45rem}
   .g-voices button{grid-template-columns:minmax(0,1fr)}.g-race div{grid-template-columns:1fr auto}.g-race .g-track{grid-column:1/-1;grid-row:2}.g-tune summary{padding:0 .9rem;max-width:42vw;overflow:hidden}.g-bar{gap:.2rem;padding-left:.45rem}
 }
+
+.g-name{font-weight:700;margin-bottom:1.4rem!important}
+.g-uses{display:grid;grid-template-columns:minmax(12rem,3fr) minmax(0,9fr);gap:clamp(1.25rem,3.4vw,3.5rem);align-items:start}
+.g-kinds{border-top:1px solid var(--line)}.g-kinds button{width:100%;min-height:2.6rem;padding:.35rem .7rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;line-height:1.25}
+.g-kinds button[aria-pressed=true]{background:var(--ink);color:var(--ground);font-weight:600}@media (hover:hover){.g-kinds button:not([aria-pressed=true]):hover{background:var(--surface);text-decoration:underline;text-underline-offset:.2em}}
+.g-kindpick{display:none;font-weight:600;gap:.4rem}.g-kindpick select{width:100%;min-height:3rem;padding:.5rem .7rem;font-size:1rem;background:var(--surface);border:1px solid var(--muted);border-radius:min(var(--radius-control),12px)}
+.g-first{background:var(--color-1);color:var(--color-1-ink);padding:clamp(1.1rem,2.4vw,2.25rem);display:grid;gap:clamp(1.25rem,2.4vw,2rem)}
+.g-first h3{font-size:var(--text-2);font-weight:600}.g-asks{list-style:none;margin:0;padding:0;font-family:var(--font-display);font-weight:var(--display-weight);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);line-height:1.08}
+.g-asks li{font-size:clamp(1.15rem,calc((4.1vw) - var(--n)*.58vw),calc(3.7rem - var(--n)*.5rem));margin-bottom:.28em;text-wrap:balance}
+.g-owe{max-width:60ch;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.45}
+.g-later{padding:.9rem clamp(1.1rem,2.4vw,2.25rem)!important;border:1px dashed var(--muted);border-top:0}
+.g-kind h4{margin:0 0 .5rem;font-size:var(--text-3);line-height:1.2}.g-kind>section{margin-top:2.5rem}
+.g-ways{margin:0;padding:0;list-style:none;counter-reset:w;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1rem,2vw,2rem)}.g-ways li{border-top:4px solid var(--accent);padding-top:.7rem;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.4}
+.g-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem clamp(1.25rem,3vw,3rem);margin-top:2.5rem}.g-pair p,.g-pair li{max-width:52ch}.g-pair li+li{margin-top:.6rem}.g-pair a{color:inherit;font-weight:600;display:inline-block;padding:.15rem 0}.g-pair .g-take{margin-top:.9rem}
+@media (max-width:50rem){.g-uses{grid-template-columns:minmax(0,1fr)}.g-kinds{display:none}.g-kindpick{display:grid}.g-ways,.g-pair{grid-template-columns:minmax(0,1fr);gap:1.5rem}.g-asks li{font-size:calc(1.9rem - var(--n)*.17rem)}}
