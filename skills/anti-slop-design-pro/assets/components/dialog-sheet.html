@@ -23,7 +23,7 @@ picture: your own, wide; a second one for the whole plan
 .c-sheet{border:0;padding:0;color:var(--ink);background:var(--surface);border-radius:var(--r-l);corner-shape:var(--corner);box-shadow:var(--frost-edge);width:min(30rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:hidden;overscroll-behavior:contain;opacity:0;scale:.9;transform-origin:var(--from,50% 50%);transition:opacity var(--t-small) var(--ease-out),scale var(--t-panel) var(--ease-out),translate var(--t-panel) var(--ease-out),overlay var(--t-panel) allow-discrete,display var(--t-panel) allow-discrete}
 .c-sheet[open]{display:flex;flex-direction:column;opacity:1;scale:1}
 @starting-style{.c-sheet[open]{opacity:0;scale:.9}}
-.c-sheet::backdrop{background:rgb(0 0 0/.45);opacity:0;transition:opacity var(--t-panel) var(--ease-out),overlay var(--t-panel) allow-discrete,display var(--t-panel) allow-discrete}
+.c-sheet::backdrop{background:rgb(0 0 0/.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity var(--t-panel) var(--ease-out),overlay var(--t-panel) allow-discrete,display var(--t-panel) allow-discrete}
 .c-sheet[open]::backdrop{opacity:1}
 @starting-style{.c-sheet[open]::backdrop{opacity:0}}
 .c-sheet[data-size=large]{width:min(42rem,calc(100vw - 2rem))}

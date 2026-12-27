@@ -23,7 +23,7 @@ picture: your own, behind the shop window
 .c-float-drawer dialog{position:fixed;inset:8px 8px 8px auto;box-sizing:border-box;display:none;flex-direction:column;margin:0;width:min(26rem,calc(100vw - 16px));max-width:none;height:calc(100dvh - 16px);max-height:none;padding:0;border:0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--frost-edge);translate:calc(100% + 16px) 0;transition:translate .45s var(--spring),overlay .45s allow-discrete,display .45s allow-discrete;touch-action:pan-y}
 .c-float-drawer dialog[open]{display:flex;translate:var(--drag,0px) 0}@starting-style{.c-float-drawer dialog[open]{translate:calc(100% + 16px) 0}}
 .c-float-drawer dialog.held{transition:none;user-select:none}
-.c-float-drawer dialog::backdrop{background:rgb(0 0 0/.28)}
+.c-float-drawer dialog::backdrop{background:rgb(0 0 0/.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .c-float-drawer .top{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 8px 26px;cursor:grab;touch-action:none}
 .c-float-drawer h3{margin:0;font:var(--display-weight) var(--text-4)/1.1 var(--font-display);letter-spacing:var(--display-tracking)}
 .c-float-drawer .x{width:46px;background:var(--well);color:var(--ink);font-size:1.3rem}
