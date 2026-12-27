@@ -203,7 +203,9 @@ async function readBehind({ png, boxes, top }) {
   const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
   const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0); const all = cx.getImageData(0, 0, c.width, c.height).data, W = c.width;
-  return boxes.map((box) => {
+  // How much of the picture is plainly coloured, however the colour got there: a fill, a gradient, a canvas or a photo.
+  let seen = 0, vivid = 0; for (let i = 0; i < all.length; i += 4 * 97) { seen++; const hi = Math.max(all[i], all[i + 1], all[i + 2]); if (hi > 60 && hi - Math.min(all[i], all[i + 1], all[i + 2]) > hi * 0.22) vivid++; }
+  const px = boxes.map((box) => {
     const [x, y, w, h] = [Math.max(0, Math.round(box[0])), box[1], Math.max(1, Math.round(box[2])), Math.max(1, Math.round(box[3]))];
     if (y - top + h > img.height || y < top) return null;
     // One read of the whole strip, sampled per box: a read per box took minutes on long articles.
@@ -211,18 +213,20 @@ async function readBehind({ png, boxes, top }) {
     for (let i = 0; i < n; i += step) { const k = ((y0 + Math.floor(i / w)) * W + x + (i % w)) * 4; if (k + 2 < all.length) px.push([all[k], all[k + 1], all[k + 2]]); }
     return px;
   });
+  return { px, seen, vivid };
 }
 const SLICE = 8000;
 async function paint(page, m) {
   const list = m.texts.filter((t) => t.ink); if (!list.length) return;
   await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' });
   const blank = await page.context().newPage();
-  const slices = []; for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
+  let seen = 0, vivid = 0; const slices = []; for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
   for (const top of slices) {
     const mine = list.filter((t) => !t.px && t.ink[1] >= top && t.ink[1] + t.ink[3] <= top + SLICE); if (!mine.length) continue;
     const png = (await page.screenshot({ fullPage: true, scale: 'css', animations: 'disabled', clip: { x: 0, y: top, width: m.W, height: Math.min(SLICE, m.height - top) } })).toString('base64');
-    const got = await blank.evaluate(readBehind, { png, top, boxes: mine.map((t) => t.ink) }); mine.forEach((t, i) => { t.px = got[i]; });
+    const got = await blank.evaluate(readBehind, { png, top, boxes: mine.map((t) => t.ink) }); mine.forEach((t, i) => { t.px = got.px[i]; }); seen += got.seen; vivid += got.vivid;
   }
+  if (seen) m.vivid = vivid / seen;
   for (const t of list) {
     if (!t.px) continue;
     // Judge on the poorer fifth of the backdrop, so a line crossing a bright patch in a photo is caught and an edge pixel is not.
@@ -343,7 +347,7 @@ const page_quiet = (m, r) => { const big = m.texts.filter((t) => t.size >= 22).m
 export function boldness(m) {
   const body = m.texts.filter((t) => t.size >= 13 && t.size <= 20).map((t) => t.size).sort((a, b) => a - b); const mid = body[body.length >> 1] || 16;
   const top = m.texts.filter((t) => t.y < m.H).reduce((a, t) => Math.max(a, t.size), 0);
-  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.min(1, m.fills.filter((f) => ok(f.c).c > 0.06).reduce((a, f) => a + f.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
+  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.max(m.vivid || 0, Math.min(1, m.fills.filter((f) => ok(f.c).c > 0.06).reduce((a, f) => a + f.a, 0) / (m.W * m.height))).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
   // Correct and forgettable is the failure left once the tells are gone. Tables and tools are excused.
   const thin = []; if (m.pictureAll < 0.15 && !m.table) thin.push('nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)'); if (page_quiet(m, r)) thin.push('almost no colour'); if (r.typeRatio < 4.5) thin.push(`the largest type is only ${r.typeRatio}x the text`);
   const same = {}; for (const h of m.heads.filter((x) => x.tag === 'H2')) { const k = `${Math.round(h.x / 40)}|${Math.round(h.s)}`; same[k] = (same[k] || 0) + 1; } const rep = Math.max(0, ...Object.values(same)); if (rep >= 4) thin.push(`${rep} sections open the same way: same heading, same size, same place`);
@@ -390,7 +394,9 @@ function finish() {
       if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
     }
   }
-  const slim = [...document.querySelectorAll('input,select,textarea')].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < 72).map((e) => e.name || e.id || e.type); if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(', ')}`);
+  // On a wide screen a table's last buttons can sit past the edge of the box it scrolls in, with nothing to say so. A carousel that snaps is meant to run on.
+  if (W >= 1200) for (const box of document.querySelectorAll('*')) { if (box.scrollWidth <= box.clientWidth + 8 || box.clientWidth < 300) continue; const s = getComputedStyle(box); if (!/auto|scroll/.test(s.overflowX) || s.scrollSnapType !== 'none' || !on(box)) continue; const edge = box.getBoundingClientRect().right, lost = [...box.querySelectorAll('td a,td button,th button,td input,td select')].filter((e) => on(e) && e.getBoundingClientRect().right > edge + 4); if (lost.length) { out.push(`${lost.length} control${lost.length > 1 ? 's' : ''} in a table sit${lost.length > 1 ? '' : 's'} past the edge of the box it scrolls in: “${(lost[0].innerText || lost[0].getAttribute('aria-label') || lost[0].tagName).trim().slice(0, 30)}”. On a screen this wide, make the table fit`); break; } }
+  const slim = [...document.querySelectorAll('input,select,textarea')].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < (e.matches('select') || (e.maxLength > 0 && e.maxLength < 5) ? 40 : 72)).map((e) => e.name || e.id || e.type); if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(', ')}`);
   const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute('src') && on(i)).map((i) => i.getAttribute('src').slice(0, 60)); if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(', ')}`);
   for (const e of document.querySelectorAll('[aria-hidden="true"],[aria-hidden="true"] *')) { const s = getComputedStyle(e), b = e.getBoundingClientRect(); if (on(e) && b.width < W * 0.9 && (!/^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(s.backgroundColor) || s.backgroundImage !== 'none' || /^(?:svg|img|canvas|video)$/i.test(e.tagName))) mark(b); }
   // A held scene fills every screen it is held for, which a full-page picture cannot show.
@@ -462,7 +468,7 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
   try {
     const open = async (width, height, extra = {}) => {
       const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); await page.addInitScript(() => { try { window.__shift = 0; let quiet = false; addEventListener('scroll', () => { quiet = true; }, { once: true }); new PerformanceObserver((l) => { if (!quiet) for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* not this browser */ } }); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
-      await page.goto(url, { waitUntil: 'load', timeout }); await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+      await page.goto(url, { waitUntil: 'load', timeout }).catch((e) => { if (mine && /Timeout/.test(e.message)) throw new Error(`${target} never finished loading in ${timeout / 1000}s. Most often a script on it never ends (a loop whose condition never turns false), or a file it asks for never answers.`); throw e; }); await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
       if (extra.javaScriptEnabled !== false) {
         await page.addStyleTag({ content: '*{content-visibility:visible!important}' }).catch(() => {}); await page.evaluate(async () => { await document.fonts?.ready; const h = Math.min(document.documentElement.scrollHeight, 20000); for (let y = 0; y < h; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); for (const a of document.getAnimations?.() || []) { try { if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish(); } catch { /* a paused or odd one: leave it */ } } await new Promise((r) => setTimeout(r, 500)); });
       }

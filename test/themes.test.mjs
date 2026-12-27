@@ -93,3 +93,8 @@ test('fit makes a face likelier, not certain: one trade is not always dealt the 
   const seen = {}; for (let round = 0; round < 20; round++) for (const d of direct({ subject: 'A shop selling lamps', round, count: 3 }).directions) seen[d.voice.display] = (seen[d.voice.display] || 0) + 1;
   assert.ok(Object.keys(seen).length >= 18, `${Object.keys(seen).length} faces`); assert.ok(Math.max(...Object.values(seen)) <= 9, JSON.stringify(seen));
 });
+
+test('a ring removed from something only a script can focus is no fault', () => {
+  const lost = (css) => lintSource(`<!doctype html><html lang="en"><style>${css}</style><h2 tabindex="-1">Booked</h2><button>Pay</button>`, 'a.html').some((f) => f.id === 'focus-removed');
+  assert.ok(!lost('.done h2:focus{outline:none}')); assert.ok(!lost('[tabindex="-1"]:focus{outline:none}')); assert.ok(lost('.pay:focus{outline:none}'));
+});

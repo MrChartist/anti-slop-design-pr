@@ -44,10 +44,13 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot'].map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
+for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'briefs', 'http', 'help'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
+if (cmd === 'stress' && o.out) console.error('stress saves no pictures. Use look --out for those.');
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
 

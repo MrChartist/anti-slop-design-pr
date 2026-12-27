@@ -41,7 +41,7 @@ keys: native inputs, so Space ticks and flips and arrows move between radios; Ta
 .c-pick [type=radio]::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor;scale:.3;opacity:0;transition:scale var(--t-press) var(--ease-out),opacity var(--t-press)}
 .c-pick [type=radio]:checked{border-color:currentColor}
 .c-pick [type=radio]:checked::before{scale:1;opacity:1}
-.c-pick .one label:has(:checked){background:var(--color-4,var(--color-2,var(--field)));color:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
+.c-pick .one label:has(:checked){background:var(--field);color:var(--field-ink)}
 .c-pick .one label:has(:disabled){background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .c-pick .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-small) var(--ease-out),visibility var(--t-small)}
 .c-pick .more>small{min-height:0;overflow:hidden}

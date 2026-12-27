@@ -25650,7 +25650,7 @@ function lintSource(src, name = "input.html", opts = {}) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
       const stem = r.sel.split(/:focus/)[0].trim(), root = stem.split(/\s/)[0];
       const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && (q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel) || /:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root));
-      if (!drawn && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
+      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
     }
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
   }
@@ -25860,7 +25860,7 @@ var Brief = {
 };
 function createServer({ local = false, project: project2 } = {}) {
   const server = new McpServer({ name: "anti-slop-design-pro", version: "1.0.0" }, {
-    instructions: "Design direction and checks for anything a person will look at. New page: antislop_guide workflow, then antislop_direct, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. If you can see a direction further from the ordinary than those dealt, use it; the rules record old habits, not a limit. Two looks to avoid: the generated default, and the cream-serif-terracotta costume that replaced it. The person's own wishes beat every rule here except the floor."
+    instructions: "Design direction and checks for anything a person will look at. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
   server.registerTool("antislop_direct", {
@@ -26449,16 +26449,23 @@ async function readBehind({ png, boxes, top }) {
   const cx = c.getContext("2d", { willReadFrequently: true });
   cx.drawImage(img, 0, 0);
   const all3 = cx.getImageData(0, 0, c.width, c.height).data, W = c.width;
-  return boxes.map((box) => {
+  let seen = 0, vivid = 0;
+  for (let i = 0; i < all3.length; i += 4 * 97) {
+    seen++;
+    const hi = Math.max(all3[i], all3[i + 1], all3[i + 2]);
+    if (hi > 60 && hi - Math.min(all3[i], all3[i + 1], all3[i + 2]) > hi * 0.22) vivid++;
+  }
+  const px2 = boxes.map((box) => {
     const [x, y, w, h] = [Math.max(0, Math.round(box[0])), box[1], Math.max(1, Math.round(box[2])), Math.max(1, Math.round(box[3]))];
     if (y - top + h > img.height || y < top) return null;
-    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px2 = [];
+    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px3 = [];
     for (let i = 0; i < n; i += step) {
       const k = ((y0 + Math.floor(i / w)) * W + x + i % w) * 4;
-      if (k + 2 < all3.length) px2.push([all3[k], all3[k + 1], all3[k + 2]]);
+      if (k + 2 < all3.length) px3.push([all3[k], all3[k + 1], all3[k + 2]]);
     }
-    return px2;
+    return px3;
   });
+  return { px: px2, seen, vivid };
 }
 var SLICE = 8e3;
 async function paint(page, m) {
@@ -26466,6 +26473,7 @@ async function paint(page, m) {
   if (!list.length) return;
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
   const blank3 = await page.context().newPage();
+  let seen = 0, vivid = 0;
   const slices = [];
   for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
   for (const top of slices) {
@@ -26474,9 +26482,12 @@ async function paint(page, m) {
     const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: top, width: m.W, height: Math.min(SLICE, m.height - top) } })).toString("base64");
     const got = await blank3.evaluate(readBehind, { png, top, boxes: mine.map((t2) => t2.ink) });
     mine.forEach((t2, i) => {
-      t2.px = got[i];
+      t2.px = got.px[i];
     });
+    seen += got.seen;
+    vivid += got.vivid;
   }
+  if (seen) m.vivid = vivid / seen;
   for (const t2 of list) {
     if (!t2.px) continue;
     const row = t2.px.map((bg) => {
@@ -26634,7 +26645,7 @@ function boldness(m) {
   const body = m.texts.filter((t2) => t2.size >= 13 && t2.size <= 20).map((t2) => t2.size).sort((a, b) => a - b);
   const mid = body[body.length >> 1] || 16;
   const top = m.texts.filter((t2) => t2.y < m.H).reduce((a, t2) => Math.max(a, t2.size), 0);
-  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.min(1, m.fills.filter((f3) => ok(f3.c).c > 0.06).reduce((a, f3) => a + f3.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
+  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.max(m.vivid || 0, Math.min(1, m.fills.filter((f3) => ok(f3.c).c > 0.06).reduce((a, f3) => a + f3.a, 0) / (m.W * m.height))).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
   const thin = [];
   if (m.pictureAll < 0.15 && !m.table) thin.push("nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)");
   if (page_quiet(m, r)) thin.push("almost no colour");
@@ -26726,7 +26737,17 @@ function finish2() {
       if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
     }
   }
-  const slim = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < 72).map((e) => e.name || e.id || e.type);
+  if (W >= 1200) for (const box of document.querySelectorAll("*")) {
+    if (box.scrollWidth <= box.clientWidth + 8 || box.clientWidth < 300) continue;
+    const s = getComputedStyle(box);
+    if (!/auto|scroll/.test(s.overflowX) || s.scrollSnapType !== "none" || !on(box)) continue;
+    const edge = box.getBoundingClientRect().right, lost2 = [...box.querySelectorAll("td a,td button,th button,td input,td select")].filter((e) => on(e) && e.getBoundingClientRect().right > edge + 4);
+    if (lost2.length) {
+      out.push(`${lost2.length} control${lost2.length > 1 ? "s" : ""} in a table sit${lost2.length > 1 ? "" : "s"} past the edge of the box it scrolls in: \u201C${(lost2[0].innerText || lost2[0].getAttribute("aria-label") || lost2[0].tagName).trim().slice(0, 30)}\u201D. On a screen this wide, make the table fit`);
+      break;
+    }
+  }
+  const slim = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < (e.matches("select") || e.maxLength > 0 && e.maxLength < 5 ? 40 : 72)).map((e) => e.name || e.id || e.type);
   if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(", ")}`);
   const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute("src") && on(i)).map((i) => i.getAttribute("src").slice(0, 60));
   if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(", ")}`);
@@ -26913,7 +26934,10 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
         }
       });
       page.on("pageerror", (e) => crashes.add(String(e.message || e).split("\n")[0].slice(0, 160)));
-      await page.goto(url2, { waitUntil: "load", timeout });
+      await page.goto(url2, { waitUntil: "load", timeout }).catch((e) => {
+        if (mine && /Timeout/.test(e.message)) throw new Error(`${target} never finished loading in ${timeout / 1e3}s. Most often a script on it never ends (a loop whose condition never turns false), or a file it asks for never answers.`);
+        throw e;
+      });
       await page.waitForLoadState("networkidle", { timeout: 6e3 }).catch(() => {
       });
       if (extra.javaScriptEnabled !== false) {
@@ -27113,6 +27137,8 @@ async function stress(target) {
     return await Promise.all(CASES.map(async ([name, width, height, change]) => {
       const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", bypassCSP: true });
       const page = await ctx.newPage();
+      const threw = /* @__PURE__ */ new Set();
+      if (/^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2)) page.on("pageerror", (e) => threw.add(`a script threw: ${e.message.split("\n")[0]}`));
       await page.goto(url2, { waitUntil: "load" });
       await page.evaluate(() => document.fonts?.ready.then(() => 0));
       await page.addStyleTag({ content: "*{content-visibility:visible!important}" }).catch(() => {
@@ -27123,7 +27149,7 @@ async function stress(target) {
         await page.evaluate(change, LONG);
         await page.waitForTimeout(150);
       }
-      const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x));
+      const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)).concat([...threw]);
       await ctx.close();
       return { name, broken: found };
     }));

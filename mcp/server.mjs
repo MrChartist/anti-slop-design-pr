@@ -54,7 +54,7 @@ const Brief = {
 
 export function createServer({ local = false, project } = {}) {
   const server = new McpServer({ name: 'anti-slop-design-pro', version: '1.0.0' }, {
-    instructions: 'Design direction and checks for anything a person will look at. New page: antislop_guide workflow, then antislop_direct, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. If you can see a direction further from the ordinary than those dealt, use it; the rules record old habits, not a limit. Two looks to avoid: the generated default, and the cream-serif-terracotta costume that replaced it. The person\'s own wishes beat every rule here except the floor.',
+    instructions: 'Design direction and checks for anything a person will look at. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
 

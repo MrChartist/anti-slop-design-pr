@@ -61,3 +61,10 @@ test('controls that hide from touch and keyboard are named, and their sound vers
   for (const re of [/only while the pointer.*Archive this/, /Tab key.*Closed menu link/, /joined script/]) { assert.ok(has(bad, re), `${re}: ${bad.faults}`); assert.ok(!has(good, re), `${re}: ${good.faults}`); }
   assert.ok(!has(bad, /Remember|checkbox/), 'a checkbox drawn by its label is fine');
 });
+
+test('colour is measured in the picture, and controls lost past a table edge are named', { skip }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'as-')), p = join(dir, 'a.html');
+  writeFileSync(p, `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Boats</title><style>body{margin:0;font:18px/1.5 Georgia}main{width:900px;max-width:100%;padding:40px;box-sizing:border-box}.top{background:linear-gradient(#0b4aa2,#0b4aa2);color:#fff;padding:120px 40px}.s{overflow-x:auto}td{min-width:180px}</style><div class="top"><h1>Six boats to repair today</h1></div><main><div class="s"><table><tr><td>Pike<td>Canoe<td>Hull<td>Red<td>Tuesday<td><button>Buy back</button></table></div><label>Currency <select style="width:60px"><option>EUR</select></label></main></html>`);
+  const r = await look(p); assert.ok(r.boldness.colourShare > 0.25, String(r.boldness.colourShare)); assert.ok(r.faults.some((x) => /past the edge.*Buy back/.test(x)), r.faults.join()); assert.ok(!r.faults.some((x) => /collapsed/.test(x)), r.faults.join());
+  writeFileSync(p, '<!doctype html><html lang="en"><title>x</title><h1>Boats</h1><script>boat.repair()</script></html>'); assert.ok((await stress(p)).every((c) => c.broken.some((x) => /a script threw/.test(x))));
+});

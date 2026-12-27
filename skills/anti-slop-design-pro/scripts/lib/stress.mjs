@@ -57,11 +57,11 @@ export async function stress(target) {
   const { chromium } = await findPlaywright(); const browser = await chromium.launch();
   try {
     return await Promise.all(CASES.map(async ([name, width, height, change]) => {
-      const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', bypassCSP: true }); const page = await ctx.newPage();
+      const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', bypassCSP: true }); const page = await ctx.newPage(); const threw = new Set(); if (/^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url)) page.on('pageerror', (e) => threw.add(`a script threw: ${e.message.split('\n')[0]}`));
       await page.goto(url, { waitUntil: 'load' }); await page.evaluate(() => document.fonts?.ready.then(() => 0)); await page.addStyleTag({ content: '*{content-visibility:visible!important}' }).catch(() => {}); await page.waitForTimeout(500);
       const before = change ? await page.evaluate(breakage) : [];
       if (change) { await page.evaluate(change, LONG); await page.waitForTimeout(150); }
-      const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)); await ctx.close();
+      const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)).concat([...threw]); await ctx.close();
       return { name, broken: found };
     }));
   } finally { await browser.close(); }

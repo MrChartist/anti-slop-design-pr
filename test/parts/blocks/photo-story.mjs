@@ -3,7 +3,7 @@ const home = (p) => p.$$eval('.c-story figure button', (b) => b.every((x) => x.q
 export default {
   async mouse(p, ok) {
     const a = await p.$$eval('.c-story figure button', (b) => b.map((x) => Math.round(x.getBoundingClientRect().height))); ok(`rows level ${a}`, Math.abs(a[0] - a[1]) < 2 && Math.abs(a[2] - a[3]) < 2 && Math.abs(a[3] - a[4]) < 2);
-    const h0 = await R(p, '.c-story figure:nth-child(2) button svg'); await p.locator('.c-story figure button').nth(1).click(); const s1 = await R(p, '.c-story li:nth-child(2) svg'); ok(`starts where it was ${h0} ${s1}`, Math.abs(s1[0] - h0[0]) < 150 && s1[2] < 900);
+    const h0 = await R(p, '.c-story figure:nth-child(2) button svg'); const s1 = await p.evaluate(() => { document.querySelectorAll('.c-story figure button')[1].click(); const r = document.querySelector('.c-story li:nth-child(2) svg').getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }); ok(`starts where it was ${h0} ${s1}`, Math.abs(s1[0] - h0[0]) < 150 && s1[2] < 900);
     await p.waitForTimeout(40); await p.waitForTimeout(400); ok('one of each picture', await p.locator('.c-story li svg').count() === 5 && await p.locator('.c-story figure svg').count() === 0);
     const r = await R(p, '.c-story li:nth-child(2) svg'); ok(`keeps shape, fits ${r}`, Math.abs(r[2] / r[3] - 400 / 600) < .01 && r[1] >= 0 && r[3] <= 700);
     await p.click('[data-by="1"]'); await p.click('[data-by="1"]'); await p.waitForTimeout(900); ok(`next twice fast: ${await N(p)}`, await N(p) === '4 of 5'); ok('fourth in view', Math.abs((await R(p, '.c-story li:nth-child(4)'))[0]) < 2);
@@ -18,7 +18,7 @@ export default {
   async 'phone touch'(p, ok) {
     await p.locator('.c-story figure button').nth(0).tap(); await p.waitForTimeout(450);
     const c = await p.context().newCDPSession(p), t = (type, x) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 300 }] });
-    await t('touchStart', 330); for (let x = 320; x >= 120; x -= 20) { await t('touchMove', x); await p.waitForTimeout(12); } const l = (await R(p, '.c-story li:nth-child(1)'))[0]; ok(`follows the finger ${l}`, l < -120); await t('touchEnd'); await p.waitForTimeout(900); ok(`swiped: ${await N(p)}`, await N(p) === '2 of 5');
+    await t('touchStart', 330); for (let x = 320; x >= 120; x -= 20) { await t('touchMove', x); await p.waitForTimeout(12); } const l = (await R(p, '.c-story li:nth-child(1)'))[0]; ok(`follows the finger ${l}`, l < -120); await t('touchEnd'); await p.waitForFunction(() => /^2 of/.test(document.querySelector('.c-story .bar span').textContent), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(500); ok(`swiped: ${await N(p)}`, await N(p) === '2 of 5');
     await p.setViewportSize({ width: 780, height: 390 }); await p.waitForTimeout(300); ok(`turned: ${await N(p)}`, await N(p) === '2 of 5' && Math.abs((await R(p, '.c-story li:nth-child(2)'))[0]) < 2);
     await p.locator('.c-story .x').tap(); await p.waitForTimeout(400); ok('home', await home(p) && await F(p) === 1);
   },

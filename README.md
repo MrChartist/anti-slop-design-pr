@@ -62,7 +62,7 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 | Direct | `direct` | `antislop_direct` | Deals three directions far apart: 36 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
 | Draw | `direct --board` | `antislop_board` | Draws them as real first screens with your words |
 | Company style | `house`, `adopt` | `antislop_house`, `antislop_adopt` | Nine company systems with colours, type, corners, motion, the lazy copy of each and what to do instead. `adopt` reads the theme of any other site. The grammar only, never logos, names or proprietary fonts |
-| Parts | `component` | `antislop_component` | 36 working parts, from navbars and buttons to tables and sheets. One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
+| Parts | `component` | `antislop_component` | 42 working parts, from navbars and buttons to tables and sheets. One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
 | Look | `look` | `antislop_look` | Opens the page on desktop and phone, measures what is painted, names unfinished work (colliding lines, jammed text, cut-off controls), returns pictures |
 | Stress | `stress` | `antislop_stress` | 320 to 1920px, long words, text at 200% |
 | Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro, SwiftUI |
@@ -78,6 +78,8 @@ Nothing is banned. A tell is a weak signal alone, so each has a weight and a pag
 
 Only the floor cannot be argued with: contrast, keyboard, phone width, reduced motion, text that exists without scripts.
 
+![Nine of the working parts, each in a different look: boats for hire, a photo story, a swim price picker, lost property, an empty tool library, seats sold, checkboxes and choices, a quote, a sidebar](docs/img/parts.png)
+
 ## It should not hold a better model back
 
 Rules record the habits of the model they were written for. So the kit measures yours:
@@ -92,7 +94,16 @@ Build those pages plainly, run `calibrate` on the folder, and the deal steers aw
 
 The meters separate well. Of twenty real sites, three are flagged, among them stripe.com and tailwindcss.com, which the default look was copied from. A model told "it must not look AI-generated" scored 0 to 1 on *default* and 12 on *costume*.
 
-The design advice took a second try. In a blind comparison of six briefs, the first version of the kit made the more distinctive page five times and the clearer page once. Clarity now outranks boldness throughout the kit, and `look` names unfinished work.
+The design advice took four tries, judged blind each time against pages by the same model without the kit. The latest round, six verdicts:
+
+| | Kit won | Kit lost | Tie |
+|---|---|---|---|
+| Would ship it | 4 | 2 | 0 |
+| More distinctive | 6 | 0 | 0 |
+| Better made | 2 | 2 | 2 |
+| Clearer to a stranger | 2 | 4 | 0 |
+
+The round before, it lost 2 to 4: the method had been written for an older model and was holding a newer one back, so it was cut by a third and rebuilt around the model's own ideas. Clarity is still the weak side. The judges were AI agents and the sample is small.
 
 Method, every score, and the limits of this evidence: [eval/RESULTS.md](eval/RESULTS.md).
 
@@ -106,8 +117,9 @@ Twenty-eight public design skills, studied and rewritten rather than copied, and
 
 ```bash
 npm ci && npm run build && npm test
+npm run test:parts
 ```
 
-Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
+`test:parts` uses every part with mouse, keyboard and touch in a real browser. Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
 
 MIT. Credits in [NOTICE.md](NOTICE.md).

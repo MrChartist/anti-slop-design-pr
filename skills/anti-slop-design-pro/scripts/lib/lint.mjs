@@ -156,7 +156,8 @@ export function lintSource(src, name = 'input.html', opts = {}) {
       // The ring may be drawn on a part (a slider thumb, a pseudo-element) or on a neighbour of the focused control.
       const stem = r.sel.split(/:focus/)[0].trim(), root = stem.split(/\s/)[0];
       const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && ((q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel)) || (/:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root)));
-      if (!drawn && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit('focus-removed', r.at, r.sel);
+      // A heading or panel that only a script can focus needs no ring: nobody tabs to it.
+      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit('focus-removed', r.at, r.sel);
     }
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit('focus-removed', r.at, r.sel);
   }

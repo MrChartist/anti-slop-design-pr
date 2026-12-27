@@ -89,3 +89,22 @@ By now the model working without the kit had become very good. Two subjects the 
 A loss, and the most useful result here. Advice written for a weaker model was holding a stronger one back. The kit's pages had turned into flat blocks of colour with one wide heavy typeface, a third way to look generated. The plain pages took their surface from the subject: engraving from stamp paper, light through pool water. Every kit page also used the same font as every plain page, because the model reaches for it whenever a subject is Indian and the kit offered nothing else.
 
 What changed: the method is a third shorter. The model finds its own direction first, from physical things in the subject's world, and the deal is a challenger. Finishing is a pass of its own, with the faults these judges named. Four more Indian voices, and faces without a ₹ sign are no longer dealt to subjects priced in rupees.
+
+### Round four: the rewritten method
+
+The dashboard once more, and two subjects never used before: a care home and an invoicing app. Fresh builders on both sides, two judges, six verdicts.
+
+| Question | Kit won | Kit lost | Tie |
+|---|---|---|---|
+| Which is more distinctive | 6 | 0 | 0 |
+| Which is clearer to a stranger | 2 | 4 | 0 |
+| Which is better made | 2 | 2 | 2 |
+| Which would you ship | 4 | 2 | 0 |
+
+The first round where the kit was chosen more often than not, and the first where the dashboard won a vote (one of two). The clearest win was the invoicing page: each word underlined in pencil and tallied beside its line, so the counting explained itself.
+
+It still loses on clarity, and both judges gave the same reasons. The care home's headline changed with the hour, and at noon said "You can visit in the middle of the day", which sounds like a restriction. The dashboard's slide rule carried too many scales, with its glass parked over the numbers. Both are now named in the finishing pass; whether that helps has not been tested.
+
+### How much this proves
+
+Little on its own: six verdicts from two judges, who are AI agents and not people, looking at screenshots and not using the pages. Differences of one or two votes are noise. What the four rounds do show is a direction: the kit reliably makes pages more distinctive, and that advice for an older model can make a newer one worse. That is why `calibrate` and the `anti-slop-improve` skill exist. Run your own round before trusting a change to the method.

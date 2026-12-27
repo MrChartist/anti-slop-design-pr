@@ -298,7 +298,7 @@ for (const job of document.querySelectorAll('.c-job')) {
 <style>
 .c-split{container-type:inline-size;display:grid;gap:var(--space-3);max-width:34rem}
 .c-split p{margin:0}
-.c-split .what{display:flex;flex-wrap:wrap;align-items:last baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);padding:var(--space-4);border-radius:var(--radius-plate);background:var(--color-4,var(--color-2,var(--field)));color:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
+.c-split .what{display:flex;flex-wrap:wrap;align-items:last baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);padding:var(--space-4);border-radius:var(--radius-plate);background:var(--color-2,var(--color-1,var(--field)));color:var(--color-2-ink,var(--color-1-ink,var(--field-ink)))}
 .c-split .what b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
 .c-split .what strong{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;justify-self:start;max-width:100%}
@@ -1374,7 +1374,7 @@ for (const f of document.querySelectorAll('.c-form')) {
 .c-pick [type=radio]::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor;scale:.3;opacity:0;transition:scale var(--t-press) var(--ease-out),opacity var(--t-press)}
 .c-pick [type=radio]:checked{border-color:currentColor}
 .c-pick [type=radio]:checked::before{scale:1;opacity:1}
-.c-pick .one label:has(:checked){background:var(--color-4,var(--color-2,var(--field)));color:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
+.c-pick .one label:has(:checked){background:var(--field);color:var(--field-ink)}
 .c-pick .one label:has(:disabled){background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .c-pick .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-small) var(--ease-out),visibility var(--t-small)}
 .c-pick .more>small{min-height:0;overflow:hidden}

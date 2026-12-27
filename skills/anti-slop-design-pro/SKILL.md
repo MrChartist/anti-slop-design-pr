@@ -78,13 +78,15 @@ antislop look page.html --out .antislop/shots
 
 **First your eyes.** Open the pictures before reading any score.
 
-1. *The stranger.* From the first screen alone: what is this, for whom, what do I do? Then hold it against the plain version. Whatever the list says sooner or plainer, fix, even at the cost of boldness.
+1. *The stranger.* From the first screen alone: what is this, for whom, what do I do? Then hold it against the plain version. Whatever the list says sooner or plainer, fix, even at the cost of boldness. Then read the headline alone, in every state it can take: does it say what this is, and is it still true? "You can visit in the middle of the day" sold short a home open at any hour. This is where pages made with this skill lose most often.
 2. *The eye.* What does it hit first, and is that what matters most? If a second thing is as serious, is it as loud as it should be?
 3. *The finish.* Judges comparing pages blind chose the better finished one over the more original one. Go down both full pages a screen at a time and write down what you find:
    - a button, label or picture that lines up with nothing
    - an empty column or half beside something long; a heading stranded over a void
    - something cut by the edge that looks like a mistake
-   - text running over busy drawing, or touching a neighbour
+   - text running over busy drawing, touching a neighbour, or with a marker parked on its numbers
+   - an instrument with too many scales at once, or trim that says nothing (metal caps, screws, frames)
+   - the weakest section, usually a price chart or a last illustration: remake it or cut it
    - one colour meaning two things
    - small pale notes carrying something important
    - drawings of different quality on one page; figures with stiff or odd limbs

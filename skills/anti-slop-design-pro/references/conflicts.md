@@ -1,6 +1,6 @@
 # Where good sources disagree, and what was chosen
 
-This kit was distilled from ten public design skills. They agree on the floor and on most first-wave tells. Where they pull apart, someone had to decide.
+This kit was distilled from twenty-eight public design skills. They agree on the floor and on most first-wave tells. Where they pull apart, someone had to decide.
 
 | Question | The positions | Chosen here, and why |
 |---|---|---|
@@ -8,7 +8,7 @@ This kit was distilled from ten public design skills. They agree on the floor an
 | Cream, serif, terracotta | Several offer it as the tasteful way out. Others list it as a cluster. | It is a tell. Keep at most one of the three unless asked. |
 | Small label over headings | Some build it into their templates. Most of the later ones forbid it. | A tell when it repeats or sits over the main headline. A date or filterable category is fine. |
 | Style by industry | One maps each industry to a look (fintech is navy, wellness is sage). | Refused. That mapping is how categories come to look alike. The kit tells you the category look so you can avoid it. |
-| Choosing | Trust judgement, or draw at random with memory. | Random first, judgement after. Judgement alone converges; dice alone do not know the subject. |
+| Choosing | Trust judgement, or draw at random with memory. | Your own ideas first, from things in the subject's world, then the draw as a challenger. It used to be the other way round; blind tests showed that held newer models back. |
 | Motion | Rich entrance choreography, or almost none. | Frequency decides. One authored moment on a page seen once, none on what is used all day. |
 | Boldness | Go maximal, or practise restraint. | By mode. One bold thing on persuade and experience, taken all the way. Restraint on operate and read. |
 | Dark mode | Always ship both, or only with cause. | With cause: where and when it is used. |
@@ -22,6 +22,7 @@ Every correction has its own rut. If you notice the middle column, apply the rig
 
 | Rule | The habit it breeds | Counter |
 |---|---|---|
+| be bold, use colour | the poster: flat bright blocks and one wide heavy sans | make it of something: a surface, an object, a drawing from the subject's world |
 | no purple | cream and clay, or black and acid green | take the hue from an object in the subject |
 | no Inter | Space Grotesk, Instrument Serif, Fraunces | pick by voice, look at the real headline |
 | no cards | hairlines above and below everything | use space; rules only in tables |
