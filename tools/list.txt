@@ -1,5 +1,6 @@
+# A group: code. Name | anchor in the guide | short name | what holds for it
 # One line a part: Name | what kinds or states it has | part ids. A part that wears the new finish has * before its id.
-## A. Finish: what everything is made of
+## A. Finish: what everything is made of | finish | Finish | What everything is made of. Glass where there is something worth seeing behind it, soft touch where hands go all day, light where something is alive. One light for the whole page.
 Clear glass | over a picture, over a film, over colour; text stays readable | *glass-set
 Frosted glass | light, dark, tinted | *glass-set
 Glass edge | the bright rim, the bend at the edge, the shadow under it | *glass-set
@@ -14,7 +15,7 @@ Spacing and grid | phone, tablet, laptop, wide |
 Focus ring | on every surface |
 Text selection and cursor | colour, custom cursor for one place |
 Motion set | springs, speeds, still version |
-## B. Buttons
+## B. Buttons | buttons | Buttons | A button is a promise about what happens next. One main action in a view, named by its result; the rest step back.
 Main button | rest, hover, press, focus, working, done, off | buttons
 Second button | outline, soft, glass | buttons
 Text button | with and without a line | buttons
@@ -35,7 +36,7 @@ Copy button | proves it copied |
 Magnetic button | leans to the pointer |
 App store buttons | own drawing, no copied badge |
 Button that follows the page | sticky buy or book bar |
-## C. Switches and small controls
+## C. Switches and small controls | controls | Controls | Small things people touch all day. Show the answer while the hand is still moving, and let every one of them be worked without a mouse.
 Switch | plain, glass, with icon | thumb-switch
 Checkbox and radio | plain, card, picture | choice
 Two or three choices in a row | sliding thumb | *glass-set *soft-set
@@ -47,7 +48,7 @@ Colour picker | swatches, wheel |
 Light and dark switch | |
 Volume and brightness | thick phone-style bars | *soft-set
 Chips | choose, remove, add | status-chip
-## D. Navbars for the web
+## D. Navbars for the web | navbar | Navbar | It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.
 Simple bar | logo, links, one button | nav-site
 Floating glass bar | |
 Bar that shrinks to a pill | on scroll | nav-pill
@@ -64,7 +65,7 @@ Logo in the middle | |
 Bar with account and notices | |
 Announcement strip | above the bar, can be closed |
 Dock | icons grow under the pointer |
-## E. Navbars for the phone
+## E. Navbars for the phone | phonebar | Phone bars | Within reach of a thumb, and clear of the edge the phone keeps for itself. Five places at most.
 Tab bar | five places | nav-thumb
 Glass tab bar | floats, shrinks on scroll |
 Tab bar with a raised middle button | |
@@ -74,7 +75,7 @@ Bar with one action | | nav-one
 Large title that becomes small | |
 Menu button that turns into a cross | |
 Side drawer | swipe to close |
-## F. Sub navbars and moving through a page
+## F. Sub navbars and moving through a page | moving | Moving through | The quiet parts that tell people how far they are, what is next, and how to get back.
 Sub navbar | sticks under the main bar, product name and buy |
 Tabs | line, pill, glass, folder | tabs
 Contents that follow | | nav-contents
@@ -90,7 +91,7 @@ Own scrollbar | |
 Edge that says there is more | |
 Skip to content | |
 Command search | everything from the keyboard | command-palette
-## G. Dropdowns and floating things
+## G. Dropdowns and floating things | dropdowns | Dropdowns | What opens has to come from where the hand is, land on the line that matters, and give the place back when it shuts.
 Dropdown menu | | menu
 Menu inside a menu | | drop-levels
 Dropdown with pictures | | drop-picture
@@ -106,7 +107,7 @@ Dialog | small, large, full screen | dialog-sheet
 Sheet from below | stops at halves | dialog-sheet
 Drawer from the side | |
 Cookie notice | fair, two equal buttons |
-## H. First screens, or heroes
+## H. First screens, or heroes | first | First screens | A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.
 Full picture with type behind the subject | | hero-peak
 Cut-out people or things | | hero-cast
 Pictures in a curved wall | | hero-ring
@@ -131,7 +132,7 @@ Soft gradient and light | |
 Search and booking | |
 Portrait and huge name | |
 Bento first screen | |
-## I. Call-to-action parts
+## I. Call-to-action parts | asks | Calls to action | One ask. The best ones let people do the thing right there: sit down, make it, tear it off, write back.
 Band with one button | |
 Picture with a glass card | |
 Card with a form | |
@@ -145,7 +146,7 @@ Letter | | ask-letter
 Download the app | |
 Sticky bar at the bottom | |
 Two-way choice | |
-## J. Feature parts
+## J. Feature parts | features | Features | Three boxes with an icon, a word and two lines say nothing. Show the one thing: let people do it, look into it, count it.
 Bento grid | five to eight tiles, mixed |
 Works inside the card | | feature-works
 One picture, close | | feature-close
@@ -159,7 +160,7 @@ Scenes that change on scroll | | stage
 Feature tabs | |
 Comparison with others | |
 Things that connect | lines and logos |
-## K. Cards
+## K. Cards | cards | Cards | A card is a thing you can pick up. If it cannot be opened, moved or bought, it is a paragraph.
 Plain card | | cards
 Glass card | over a picture |
 Soft card | |
@@ -175,7 +176,7 @@ Place card | |
 Price card | | plans
 Number card | | figures
 Bank or member card | |
-## L. Team, people and proof
+## L. Team, people and proof | people | People | Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.
 Team grid | |
 Faces and what to ask them | | team-ask
 Whole team in one picture | | team-picture
@@ -187,7 +188,7 @@ Film of a customer | |
 Row of logos | still, moving |
 Awards and press | |
 Case study | |
-## M. Page sections
+## M. Page sections | blocks | Sections | The shape of a section comes from what is in it. A price list is a list, a comparison is a table, a place is a map.
 Questions and answers | | disclosure
 Price table | month or year | plans
 Numbers | | figures
@@ -205,7 +206,7 @@ Gallery | even, uneven, wall |
 Carousel | |
 Moving strip of words | |
 Code with copy | |
-## N. Footers
+## N. Footers | footers | Footers | People who reach the end did not find it, or want more. Give them the way to a person, the full list, or a name to remember.
 Simple footer | | footer
 Huge word | | foot-word
 Everything in order | | foot-all
@@ -215,7 +216,7 @@ Glass footer over a landscape | |
 Footer that is uncovered as the page ends | |
 Footer with email box | |
 App footer, one line | |
-## O. Backgrounds
+## O. Backgrounds | backgrounds | Backgrounds | A ground should come from what the page is about, and leave the words alone. One to a page.
 Real landscape | day, dusk, fog |
 Soft gradient that moves | |
 Light from one side | |
@@ -232,7 +233,7 @@ Letters | | ground-letters
 Water and reflection | |
 Film loop | |
 Light that follows the pointer | |
-## P. Fillers
+## P. Fillers | waiting | Fillers | Nobody minds waiting as much as not knowing. Show the thing that is coming, say how long in round numbers, and offer the next step when it goes wrong.
 Loading placeholder | text, picture, card, table | loading
 Picture that is nearly there | | wait-picture
 Spinner | small, large, glass |
@@ -246,7 +247,7 @@ Pull to refresh | |
 Picture placeholder | when there is no picture yet |
 Face placeholder | initials, shape |
 Divider and ornament | |
-## Q. Filters and search
+## Q. Filters and search | filters | Filters | A filter is a question. Ask it in words people use, say how many are behind each answer, and never leave them with nothing and no way back.
 Search box | small, large, with voice |
 Search answers as you type | |
 Filter chips | | find-chips
@@ -257,7 +258,7 @@ Price range | with small bars |
 Date filter | |
 Active filters | remove one, clear all |
 Nothing found | |
-## R. Forms
+## R. Forms | forms | Forms | Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.
 Text field | plain, glass, soft | field
 Long text | grows |
 Password | show, strength |
@@ -275,7 +276,7 @@ Edit in place | |
 Signature | |
 Save bar | |
 Field errors | |
-## S. Messages from the page
+## S. Messages from the page | messages | Messages | Say what happened, whether anything was lost, and what to do now. Then go away.
 Toast | one, stack | toast-undo
 Notice in the page | | notice
 Notice list | |
@@ -285,7 +286,7 @@ Permission question | |
 It worked | |
 Something went wrong | |
 Coach mark | |
-## T. Clocks and time
+## T. Clocks and time | clocks | Clocks | A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.
 Four faces | | clock-faces
 Flaps | | clock-flap
 Filling digits | | clock-digits
@@ -301,7 +302,7 @@ From when to when | | clock-hours
 Glass clock over a picture | |
 Alarm | |
 Calendar | month, week, day |
-## U. Share and social
+## U. Share and social | social | Share | Let people take a thing with them in the way they already share, and show them exactly what the other person will see.
 Share button | opens into places |
 Share sheet | |
 Copy link | |
@@ -316,7 +317,7 @@ Quote card | |
 Story, tall | |
 Comments | |
 Vote | |
-## V. Pictures, sound and film
+## V. Pictures, sound and film | media | Media | Play, hold, look closer. The controls stay out of the picture until a hand comes near.
 Music player | small, full |
 Voice message | |
 Film player | |
@@ -324,7 +325,7 @@ Picture, full screen | |
 Now playing | |
 Picture with places to press | | marked-up
 Reorder pictures | | reorder-list
-## W. Chat and assistants
+## W. Chat and assistants | chat | Chat | What was asked, what came back, where it came from, and how to stop it.
 Message box | |
 Chat bubbles | |
 Answer as it is written | | answer-stream
@@ -332,7 +333,7 @@ Review a change | | review-change
 Suggestions | |
 Sources | |
 Chat button in the corner | |
-## X. Data
+## X. Data | data | Data | Start from the question. The answer is the title, the chart is the proof, and the numbers are one press away.
 Table | sort, choose, act | sort-table
 Line chart | |
 Area chart | |
@@ -346,7 +347,7 @@ Board with columns | |
 Plan over time | |
 Tree of folders | |
 Two panes, one handle | |
-## Y. Dashboards
+## Y. Dashboards | dashboards | Dashboards | What needs me now, then the rest. A dashboard that shows everything has decided nothing.
 Overview | |
 Sales and shop | |
 Money | |
@@ -360,7 +361,7 @@ Widgets | small, medium, large |
 Dashboard on a phone | |
 First day, empty | |
 Date range for the page | |
-## Z. Shop
+## Z. Shop | shop | Shop | See it closely, know it fits, know what it costs in all, and know when it comes.
 Product page | |
 Product pictures | |
 Choose size and colour | |
@@ -371,7 +372,7 @@ Compare | |
 Size guide | |
 Order on its way | |
 Receipt | |
-## AA. Accounts and settings
+## AA. Accounts and settings | accounts | Accounts | The shortest way in, and an easy way out.
 Sign in | |
 Make an account | |
 Forgotten password | |
@@ -379,7 +380,7 @@ Settings | |
 Profile | |
 Plan and payments | |
 First visit | |
-## AB. Motion
+## AB. Motion | live | Motion parts | Whole behaviours, ready to take. Each move says where something came from or where it went.
 Words that arrive | line, word, letter | type-acts
 Digits that roll | |
 Things arrive on scroll | |
@@ -392,7 +393,7 @@ Follow the pointer | |
 Press and release | |
 Drag and throw | |
 Look here | |
-## AC. Small things
+## AC. Small things | small | Small things | The ones nobody notices until they are wrong.
 Face | picture, initials, status |
 Badge and count | |
 Tag | |
@@ -402,7 +403,7 @@ Link in text | |
 List | |
 Logo | big, small, one colour |
 Picture frame for a phone or laptop | |
-## AD. Whole pages
+## AD. Whole pages | pages | Whole pages | Parts put together, with one idea in charge.
 Home | |
 Product or app | |
 Price | |

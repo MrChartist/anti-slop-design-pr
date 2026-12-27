@@ -2,15 +2,10 @@
 //   node tools/build-list.mjs    writes docs/COMPONENTS.md
 // A part that is on no line stops the build, and so does a line that names a part that is not there.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { groups } from './list.mjs';
 import { components } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 
-const G = [];
-for (const l of readFileSync(new URL('list.txt', import.meta.url), 'utf8').split('\n')) {
-  if (l.startsWith('## ')) { const [, code, name] = /^## (\w+)\. (.+)$/.exec(l); G.push({ code, name, rows: [] }); } else if (l && !l.startsWith('#')) {
-    const [name, kinds = '', ids = ''] = l.split('|').map((x) => x.trim()), list = ids.split(/[ ,]+/).filter(Boolean);
-    G.at(-1).rows.push({ name, kinds, ids: list.map((i) => i.replace('*', '')), state: !list.length ? 'to make' : list.every((i) => i[0] === '*') ? 'finished' : 'works, new finish next' });
-  }
-}
+const G = groups();
 const all = G.flatMap((g) => g.rows), have = new Set(components().map((c) => c.id)), listed = new Set(all.flatMap((r) => r.ids));
 const lost = [...have].filter((id) => !listed.has(id)), wrong = [...listed].filter((id) => !have.has(id));
 if (lost.length || wrong.length) { console.error(`tools/list.txt: ${lost.length ? `on no line: ${lost.join(', ')}. ` : ''}${wrong.length ? `no such part: ${wrong.join(', ')}` : ''}`); process.exit(1); }

@@ -1,5 +1,6 @@
 // Deals directions. The point of a dealer is that a model asked to "be distinctive" converges on whatever it
 // thinks distinctive looks like. Dice plus memory break that; the brief and the agent's judgement take over after.
+import { finishCss, corners } from './finish.mjs';
 import { MAKES, HOUSE_MAKE, makeVars } from './makes.mjs';
 import { VOICES, LOOSE_FIGURES, NO_RUPEE, fontUrl } from './voices.mjs';
 import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
@@ -267,6 +268,9 @@ ${d.text ? d.text.map((x, i) => `  --text-${i + 1}: ${x};`).join('\n') : `  --te
   --radius-control: ${shape.r1};
   --radius-plate: ${shape.r2};
   --border: ${shape.border};
+${corners(shape).plain}
+  /* the finish */
+${finishCss()}
 ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base)};`).join('\n')}
   --ease-out: ${beat?.out ?? 'cubic-bezier(0.23, 1, 0.32, 1)'};
   --ease-move: ${beat?.move ?? 'cubic-bezier(0.77, 0, 0.175, 1)'};
@@ -276,6 +280,7 @@ ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base
   --t-panel: ${beat?.panel ?? 260}ms;
   --t-spring: ${sp?.ms ?? 380}ms;
 ${d.make && d.make.id !== 'flat' ? `  /* buttons: ${d.make.name.toLowerCase()} */\n${makeVars(MAKES.find((m) => m.id === d.make.id))}\n` : ''}}
+${corners(shape).smooth}@media (prefers-reduced-transparency: reduce) { :root { --glass: rgb(0 0 0/.84); --glass-blur: none; --frost: var(--surface); --frost-blur: none; } }
 @media (prefers-reduced-motion: reduce) {
   :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; --t-spring: 0ms; }
 }
