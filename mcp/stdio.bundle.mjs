@@ -26617,7 +26617,7 @@ var MAKES = [
   M("lacquer", "Lacquer", {
     tags: ["fashion", "property", "music", "night", "culture", "product"],
     deal: true,
-    says: "The main button is the darkest, shiniest thing on the page: one coat of the ink colour, with a window reflected in it.",
+    says: "The main button is the shiniest thing on the page: one coat of the ink colour, with a window reflected in it.",
     use: "Calm pages where the accent is busy elsewhere, in the pictures or the chart.",
     fails: "There are three of them. One lacquered thing in a tray of pale ones is the whole idea.",
     set: {
@@ -27879,8 +27879,8 @@ function sheet() {
   return `<style>
 ${css}
 .c-states{overflow-x:auto;padding:4px 4px 12px}
-.c-states .c-btn{max-width:none}
-.c-states .face{min-width:max-content}
+.c-states td .c-btn{max-width:none}
+.c-states td .c-btn .face{min-width:max-content}
 .c-states table{border-collapse:separate;border-spacing:0 var(--space-3)}
 .c-states :is(th,td){padding:0 var(--space-4) 0 0;text-align:left;vertical-align:middle;white-space:nowrap}
 .c-states thead th{color:var(--muted);font-size:var(--text-1);font-weight:500}

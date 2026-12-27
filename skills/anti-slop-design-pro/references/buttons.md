@@ -42,7 +42,7 @@ You can see how thick it is. Pressing pushes it in until the side is gone.
 
 ### Lacquer (`lacquer`)
 
-The main button is the darkest, shiniest thing on the page: one coat of the ink colour, with a window reflected in it.
+The main button is the shiniest thing on the page: one coat of the ink colour, with a window reflected in it.
 
 - For: Calm pages where the accent is busy elsewhere, in the pictures or the chart.
 - Goes wrong: There are three of them. One lacquered thing in a tray of pale ones is the whole idea.

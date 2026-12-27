@@ -42,7 +42,7 @@ export const MAKES = [
       'key-bg': 'var(--surface)', 'key-edge': mix('var(--surface)', 34, 'var(--ink)'),
       'key-rest': `0 5px 0 ${mix('var(--surface)', 34, 'var(--ink)')}`, 'key-over': `0 5px 0 ${mix('var(--surface)', 34, 'var(--ink)')}`, 'key-down': `0 1px 0 ${mix('var(--surface)', 34, 'var(--ink)')}` } }),
   M('lacquer', 'Lacquer', { tags: ['fashion', 'property', 'music', 'night', 'culture', 'product'], deal: true,
-    says: 'The main button is the darkest, shiniest thing on the page: one coat of the ink colour, with a window reflected in it.',
+    says: 'The main button is the shiniest thing on the page: one coat of the ink colour, with a window reflected in it.',
     use: 'Calm pages where the accent is busy elsewhere, in the pictures or the chart.',
     fails: 'There are three of them. One lacquered thing in a tray of pale ones is the whole idea.',
     set: { 'btn-clip': 'none', 'btn-in': '-1px', 'btn-drop': '1.5px', 'btn-bg': 'var(--ink)', 'btn-ink': 'var(--ground)',

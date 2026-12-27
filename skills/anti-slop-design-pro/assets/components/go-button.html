@@ -33,6 +33,7 @@ keys: they are links: Tab reaches them, Enter follows
 .c-go .plain svg .tip{stroke-dasharray:none;translate:-18px 0;transition:translate var(--t-panel) var(--ease-out)}
 .c-go .plain:is(:hover,:focus-visible) svg{stroke-dashoffset:0}
 .c-go .plain:is(:hover,:focus-visible) .tip{translate:0 0}
+.c-go dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-2) var(--space-4);margin:var(--space-4) 0 0}.c-go dt{font-weight:650;scroll-margin-top:6rem}.c-go dd{margin:0;color:var(--muted)}.c-go dt:target{text-decoration:underline;text-decoration-thickness:.14em;text-underline-offset:.2em}
 @media (hover:none){.c-go .two:hover>:last-child{translate:0 0}.c-go .coin:hover .over{clip-path:circle(22px at calc(100% - 29px) 50%)}}
 @media (prefers-reduced-motion:reduce){.c-go *{transition:none!important}.c-go .two:is(:hover,:focus-visible)>:last-child{translate:0 0}}
 </style>
@@ -40,4 +41,5 @@ keys: they are links: Tab reaches them, Enter follows
   <a class="two" href="#looms"><span>See the looms working</span><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <a class="coin" href="#saturday"><span>Book a Saturday<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="over" aria-hidden="true">Book a Saturday<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <a class="plain" href="#blue"><span>How we get this blue</span><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M3 12h34"/><path class="tip" d="M31 6l6 6-6 6"/></svg></a>
+  <dl><dt id="looms">The looms</dt><dd>Run on weekdays from 10:00 to 13:00.</dd><dt id="saturday">Saturdays</dt><dd>Six places, two hours, ₹900.</dd><dt id="blue">The blue</dt><dd>Eleven dips in the vat, with air between each.</dd></dl>
 </div>

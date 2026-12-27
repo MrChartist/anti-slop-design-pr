@@ -10,8 +10,8 @@ export function sheet() {
   return `<style>
 ${css}
 .c-states{overflow-x:auto;padding:4px 4px 12px}
-.c-states .c-btn{max-width:none}
-.c-states .face{min-width:max-content}
+.c-states td .c-btn{max-width:none}
+.c-states td .c-btn .face{min-width:max-content}
 .c-states table{border-collapse:separate;border-spacing:0 var(--space-3)}
 .c-states :is(th,td){padding:0 var(--space-4) 0 0;text-align:left;vertical-align:middle;white-space:nowrap}
 .c-states thead th{color:var(--muted);font-size:var(--text-1);font-weight:500}
