@@ -6,7 +6,7 @@
 
 Direction, working parts and measurement for anything a coding agent draws, and a guide to colour, type, UX and motion you can put on and try. Works as a **skill**, an **MCP server**, a **connector** and a **kit inside your project**, all running the same engine.
 
-![Nine dealt first screens with real words: a ferry timetable, a bakery price list, a map museum, a dance festival, a metro plan, a tutoring page, a repair desk in Google’s system, a ceramics market and a hill weather page. Each has a different number of colours](docs/img/directions.png)
+![Twelve of the working parts: a widget board under glass, a footprint on a ruler, a lock screen in a poppy’s colours, a dyed shoe, a ring of sleep over a night sky, a shop whose bars carry their goods, islands as tiles, a clock behind a mountain, four materials to press, a shoal to like, a printer’s footer and a house at night](docs/img/parts.webp)
 
 There are three ways to look generated.
 
@@ -75,7 +75,7 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 | Company style | `house`, `adopt` | `antislop_house`, `antislop_adopt` | Nine company systems with colours, type, corners, motion, the lazy copy of each and what to do instead. `adopt` reads the theme of any other site. The grammar only, never logos, names or proprietary fonts |
 | First screens | `hero`, `hero new` | `antislop_hero` | Fourteen ideas that are not a centred headline with two buttons: why each works, what it needs, how it fails. Eleven are built and working, from real photographs, museum objects and one planet. `hero new` is the way to make one nobody has |
 | Real pictures | `pictures "lighthouse"` | `antislop_pictures` | Searches six open collections for photographs, sculpture, prints and space pictures that are free to use, lays them side by side to look at, saves the one you choose with its credit, and cuts the subject out |
-| Parts | `component` | `antislop_component` | 358 working parts, from navbars and buttons to clocks and tables, out of the 387 a website can need: the full numbered list is [docs/COMPONENTS.md](docs/COMPONENTS.md). One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
+| Parts | `component` | `antislop_component` | 364 working parts, from navbars and buttons to clocks and tables, together covering all 387 things on our list of what a website can need: [docs/COMPONENTS.md](docs/COMPONENTS.md). One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
 | Look | `look` | `antislop_look` | Opens the page on desktop and phone, measures what is painted, names unfinished work (colliding lines, jammed text, cut-off controls), returns pictures |
 | Stress | `stress` | `antislop_stress` | 320 to 1920px, long words, text at 200% |
 | Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro, SwiftUI |
@@ -91,11 +91,11 @@ Nothing is banned. A tell is a weak signal alone, so each has a weight and a pag
 
 Only the floor cannot be argued with: contrast, keyboard, phone width, reduced motion, text that exists without scripts.
 
-![Nine of the working first screens: a word behind a mountain, a Roman head between two words, a jellyfish through the letters, a room of botanical plates, a counting app standing in a poppy field, a painting to walk into, auction lots around a headline, nine doors to nine places, and Muybridge’s horse running through a title](docs/img/first-screens.webp)
+![Nine of the working first screens: a word behind a mountain, a night train window, a vase between two words, a hand holding a bus app, a painting to walk into, auction lots around a headline, a counting app in a poppy field, a chair as a letter, and a ring of botanical plates](docs/img/first-screens.webp)
 
 Every picture is real and free to use: photographs, museum objects, prints. Who made them: [CREDITS.md](skills/anti-slop-design-pro/assets/pictures/CREDITS.md).
 
-![Nine of the working parts, each in a different look: boats for hire, a photo story, a swim price picker, lost property, an empty tool library, seats sold, checkboxes and choices, a quote, a sidebar](docs/img/parts.png)
+![Five of the thirteen whole pages, each with its phone: a tide app, a supper with its table, a price page that does the sum, an article about the weight of a cloud, and a chair mender](docs/img/pages.webp)
 
 ## It should not hold a better model back
 
@@ -137,6 +137,6 @@ npm ci && npm run build && npm test
 npm run test:parts
 ```
 
-`test:parts` uses every part with mouse, keyboard and touch in a real browser. Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
+`node tools/build-pictures.mjs` retakes the pictures above. `test:parts` uses every part with mouse, keyboard and touch in a real browser. Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
 
 MIT. Credits in [NOTICE.md](NOTICE.md).

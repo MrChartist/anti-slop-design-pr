@@ -411,9 +411,9 @@ About | | *page-about
 Contact | | *page-contact
 Article | | *page-article
 Event | | *page-event
-Restaurant | |
-Hotel | |
-Portfolio | |
-Not found | |
-Back soon | |
-Coming soon | |
+Restaurant | | *page-table
+Hotel | | *page-stay
+Portfolio | | *page-work
+Not found | | *page-lost
+Back soon | | *page-back
+Coming soon | | *page-soon

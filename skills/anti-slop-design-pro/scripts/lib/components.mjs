@@ -36,7 +36,7 @@ export function componentsPage(ids, brief = {}) {
 ${tokensFile(d)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font:var(--text-2)/1.5 var(--font-body);padding:var(--space-4) max(var(--space-3),4vw) var(--space-6)}
-main{display:grid;gap:var(--space-6);max-width:68rem}
+main{display:grid;gap:var(--space-6);max-width:68rem}main:has(>.whole){margin-inline:auto}
 main>section{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);align-content:start}
 .about{margin:0;color:var(--muted);max-width:60ch}
 main>.whole{margin-inline:calc(50% - 50vw)}main>.whole>.about{padding-inline:max(var(--space-3),4vw)}

@@ -12,7 +12,7 @@ if (lost.length || wrong.length) { console.error(`tools/list.txt: ${lost.length 
 const n = (s) => all.filter((r) => r.state === s).length;
 const text = `# Every part of a website or an app
 
-**${all.length} parts in ${G.length} groups.** ${n('finished')} finished, ${n('works, new finish next')} work and get the new finish next, ${n('to make')} still to make. Each has a number, so "do B5" is enough.
+**${all.length} parts in ${G.length} groups.** ${n('finished') === all.length ? 'All of them work and wear the same finish.' : `${n('finished')} finished, ${n('works, new finish next')} work and get the new finish next, ${n('to make')} still to make.`} Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. \`antislop component <id>\` prints a part that is made; all of them, working, are in \`docs/guide.html\`. The lines are in \`tools/list.txt\`.
 
