@@ -1,0 +1,103 @@
+<!--
+id: form-dates
+title: From and to, on one calendar
+use: stays, hire, leave: anything with a first and a last day
+not: a single day; or a birthday, which is faster typed
+motion: the band between the two days flows with the pointer; the months slide 260ms
+keys: arrows move by day and week, Page Up and Down by month, Enter picks the first and then the last day, Escape starts again
+picture: a lake with a boathouse
+-->
+<style>
+.c-form-dates{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-dates *{box-sizing:border-box}
+.c-form-dates [hidden]{display:none!important}
+.c-form-dates :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-dates svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-dates button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-dates .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-dates .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-dates .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-dates .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-form-dates .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-dates .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-form-dates .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-form-dates .card{width:min(100%,27rem);padding:8px;gap:0}
+.c-form-dates figure{position:relative;margin:0;height:11.5rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-form-dates figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.c-form-dates .ends{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.c-form-dates .ends span{padding:8px 14px 10px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:var(--text-1);font-weight:500}
+.c-form-dates .ends b{display:block;font-size:var(--text-2);font-weight:700;white-space:nowrap}
+.c-form-dates .in{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px clamp(2px,2cqi,14px) 10px}
+.c-form-dates .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.c-form-dates .head h2{margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-form-dates .head .soft{width:44px;padding:0}
+.c-form-dates .soft:disabled{opacity:.4;box-shadow:none;cursor:default}
+.c-form-dates table{width:100%;border-collapse:collapse;table-layout:fixed;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-form-dates th{height:30px;font-size:var(--text-1);font-weight:600;color:var(--muted)}
+.c-form-dates td{padding:2px 0;height:48px;text-align:center}
+.c-form-dates td.in-range{background:linear-gradient(var(--well),var(--well)) 0 50%/100% 44px no-repeat}
+.c-form-dates td.a.has{background:linear-gradient(var(--well),var(--well)) 100% 50%/50% 44px no-repeat}
+.c-form-dates td.b.has{background:linear-gradient(var(--well),var(--well)) 0 50%/50% 44px no-repeat}
+.c-form-dates td button{display:grid;place-items:center;width:44px;max-width:100%;height:44px;margin:0 auto;border-radius:min(var(--radius-control),99px);font-weight:600;font-variant-numeric:tabular-nums;transition:scale .35s var(--spring)}
+.c-form-dates td button:active{scale:.9}
+.c-form-dates td:is(.a,.b) button{background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}
+.c-form-dates td button[aria-disabled=true]{color:var(--muted);font-weight:400;opacity:.75;cursor:default}
+.c-form-dates td.today button:not([aria-disabled=true]){box-shadow:inset 0 0 0 2px var(--line)}
+.c-form-dates td.today:is(.a,.b) button{box-shadow:var(--shine-edge)}
+@media (hover:hover){.c-form-dates td:not(.a,.b) button:not([aria-disabled=true]):hover{background:var(--soft);box-shadow:var(--soft-edge)}}
+.c-form-dates .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.c-form-dates .nights{margin:0;font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch)}
+.c-form-dates .nights small{display:block;font:500 var(--text-1)/1.4 var(--font-body);color:var(--muted)}
+.c-form-dates .go{flex:1 0 9rem;max-width:100%}
+.c-form-dates .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+@media (prefers-reduced-motion:reduce){.c-form-dates *,.c-form-dates *::before,.c-form-dates *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-dates :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-form-dates td.in-range{text-decoration:underline}.c-form-dates td:is(.a,.b) button{border:3px solid Highlight}}
+</style>
+<form class="c-form-dates" data-price="86">
+  <div class="card">
+    <figure><img src="pictures/place-5.webp" alt="A wooden boathouse on a green lake under mountains"><p class="ends"><span>Arrive<b class="from"></b></span><span>Leave<b class="to"></b></span></p></figure>
+    <div class="in">
+      <div class="head"><button type="button" class="soft prev" aria-label="Month before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><h2 id="form-dates-h" aria-live="polite"></h2><button type="button" class="soft next" aria-label="Month after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div>
+      <table role="grid" aria-labelledby="form-dates-h"><thead><tr></tr></thead><tbody></tbody></table>
+      <div class="foot"><p class="nights" role="status"></p><button class="go" aria-disabled="true">Hold nights</button></div>
+    </div>
+  </div>
+</form>
+<script type="module">
+for (const f of document.querySelectorAll('.c-form-dates')) {
+  const $ = (s) => f.querySelector(s), body = $('tbody'), h = $('h2'), nights = $('.nights'), go = $('.go'), prev = $('.prev'), PRICE = +f.dataset.price, lang = document.documentElement.lang || undefined, fmt = (o) => new Intl.DateTimeFormat(lang, o);
+  const day = (y, m, d) => new Date(y, m, d), add = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n), now = new Date(), today = day(now.getFullYear(), now.getMonth(), now.getDate()), gap = (a, b) => Math.round((b - a) / 864e5), short = fmt({ weekday: 'short', day: 'numeric', month: 'short' });
+  let a = null, b = null, over = null, focus = add(today, 1), drag = null;
+  $('thead tr').innerHTML = Array.from({ length: 7 }, (_, i) => `<th scope="col" abbr="${fmt({ weekday: 'long' }).format(day(2024, 0, 1 + i))}">${fmt({ weekday: 'narrow' }).format(day(2024, 0, 1 + i))}</th>`).join('');
+  const paint = () => {
+    const end = b || (a && over > a ? over : null);
+    for (const btn of body.querySelectorAll('button')) { const d = new Date(+btn.value), td = btn.parentElement, isA = +d === +a, isB = !!end && +d === +end; td.className = [isA && 'a', isB && 'b', (isA || isB) && end && 'has', a && end && d > a && d < end && 'in-range', +d === +today && 'today'].filter(Boolean).join(' '); td.setAttribute('aria-selected', !!(isA || isB || (a && end && d > a && d < end))); }
+    $('.from').textContent = a ? short.format(a) : 'Pick a day'; $('.to').textContent = end ? short.format(end) : 'Pick a day';
+    const n = a && end ? gap(a, end) : 0; nights.innerHTML = n ? `${n} night${n > 1 ? 's' : ''}<small>€${n * PRICE} at €${PRICE} a night</small>` : a ? 'And leaving?<small>Pick your last morning</small>' : 'When?<small>Pick the day you arrive</small>'; go.setAttribute('aria-disabled', !(a && b));
+  };
+  const draw = (move) => {
+    const y = focus.getFullYear(), m = focus.getMonth(), lead = (day(y, m, 1).getDay() + 6) % 7, len = day(y, m + 1, 0).getDate(); h.textContent = fmt({ month: 'long', year: 'numeric' }).format(focus); prev.disabled = day(y, m, 1) <= today;
+    body.innerHTML = Array.from({ length: 6 }, (_, r) => `<tr>${Array.from({ length: 7 }, (_, c) => { const n = r * 7 + c - lead + 1; if (n < 1 || n > len) return '<td></td>'; const d = day(y, m, n); return `<td><button type="button" value="${+d}" tabindex="${n === focus.getDate() ? 0 : -1}" aria-label="${fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(d)}"${d < today ? ' aria-disabled="true"' : ''}>${n}</button></td>`; }).join('')}</tr>`).join(''); paint();
+    if (move && !matchMedia('(prefers-reduced-motion:reduce)').matches) body.animate([{ opacity: 0, translate: `${move * 24}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' });
+  };
+  const month = (n) => { const t = day(focus.getFullYear(), focus.getMonth() + n, 1), last = day(t.getFullYear(), t.getMonth() + 1, 0).getDate(), d = day(t.getFullYear(), t.getMonth(), Math.min(focus.getDate(), last)); focus = d < today ? today : d; draw(n); };
+  const choose = (d) => { if (d < today) return; if (!a || b || d <= a) { a = d; b = null; } else b = d; over = null; focus = d; go.textContent = 'Hold nights'; paint(); };
+  const at = (e) => { const x = document.elementFromPoint(e.clientX, e.clientY)?.closest('button'); return x && body.contains(x) ? new Date(+x.value) : null; };
+  body.addEventListener('click', (e) => { const x = e.target.closest('button'); if (x && !f.dataset.dragged) choose(new Date(+x.value)); });
+  // Press on the first day and drag to the last; a plain tap still works.
+  body.addEventListener('pointerdown', (e) => { const d = at(e); delete f.dataset.dragged; if (d && d >= today && e.pointerType === 'mouse') drag = d; });
+  body.addEventListener('pointermove', (e) => { const d = at(e); if (drag && d && +d !== +drag) { f.dataset.dragged = '1'; a = d < drag ? d : drag; b = d < drag ? drag : d; if (a < today) a = today; paint(); } else if (!drag && a && !b && e.pointerType === 'mouse' && +d !== +over) { over = d; paint(); } });
+  addEventListener('pointerup', () => { drag = null; setTimeout(() => delete f.dataset.dragged); });
+  body.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (e.key === 'Escape') { a = b = over = null; return paint(); }
+    if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); month(e.key === 'PageUp' ? -1 : 1); return body.querySelector('[tabindex="0"]').focus(); }
+    if (!step) return; e.preventDefault(); let d = add(focus, step); if (d < today) d = today; const turned = d.getMonth() !== focus.getMonth(), dir = d > focus ? 1 : -1; focus = d; if (a && !b) over = d;
+    if (turned) draw(dir); else { for (const x of body.querySelectorAll('button')) x.tabIndex = +x.value === +d ? 0 : -1; paint(); } body.querySelector('[tabindex="0"]').focus();
+  });
+  prev.onclick = () => month(-1); $('.next').onclick = () => month(1);
+  f.addEventListener('submit', (e) => { e.preventDefault(); if (go.ariaDisabled === 'true') return body.querySelector('[tabindex="0"]').focus(); /* send a and b here */ go.textContent = 'Held for you'; });
+  draw();
+}
+</script>

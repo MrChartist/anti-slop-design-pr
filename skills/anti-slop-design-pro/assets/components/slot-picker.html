@@ -3,39 +3,58 @@ id: slot-picker
 title: Pick a day and an hour
 use: booking anything with opening hours: a repair, a table, a visit
 not: dates far away; use a native date input for those
-motion: none on the choice itself; the summary line changes at once
+motion: the chosen day and hour rise on a spring; the summary line changes at once
 keys: arrows move inside a group, Tab moves between groups (native radios)
 -->
 <style>
-.c-slot{display:grid;gap:var(--space-4);max-width:44rem}
+.c-slot{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-slot *{box-sizing:border-box}
+.c-slot [hidden]{display:none!important}
+.c-slot :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-slot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-slot button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-slot .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-slot .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-slot h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-slot .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-slot .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-slot .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-slot .card{width:min(100%,38rem);gap:24px}
 .c-slot fieldset{border:0;padding:0;margin:0;min-width:0}
-.c-slot{container-type:inline-size}
-.c-slot [data-days]{grid-template-columns:repeat(4,minmax(0,1fr))}
-@container (min-width:32rem){.c-slot [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.c-slot legend{font-weight:650;margin-bottom:var(--space-2);padding:0}
-.c-slot .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.25rem,1fr));gap:var(--space-1)}
-.c-slot label{position:relative;display:grid;place-items:center;min-height:48px;padding:var(--space-1);text-align:center;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--radius-control);font-variant-numeric:tabular-nums;cursor:pointer}
+.c-slot legend{font-weight:600;margin-bottom:10px;padding:0}
+.c-slot .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:8px}
+.c-slot [data-days]{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+@container (min-width:36rem){.c-slot [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.c-slot label{position:relative;display:grid;place-items:center;min-height:52px;padding:6px 2px;text-align:center;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;transition:scale .4s var(--spring),box-shadow var(--t-small),background-color var(--t-small)}
+.c-slot [data-hours] label{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-slot [data-days] label{min-height:62px;border-radius:var(--r-s)}
 .c-slot input{position:absolute;inset:0;opacity:0;cursor:inherit;margin:0;width:100%;height:100%}
-.c-slot label:has(:checked){background:var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:none;font-weight:650}
+.c-slot label:active:not(:has(:disabled)){scale:.95}
+.c-slot [data-days] label:has(:checked),.c-slot [data-hours] label:has(:checked){background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}
+.c-slot label:has(:checked) small{color:inherit}
 .c-slot label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-.c-slot label:has(:disabled){background:none;color:var(--muted);text-decoration:line-through;cursor:not-allowed}
-.c-slot small{display:block;font-size:var(--text-1)}
-.c-slot .sum{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center;justify-content:space-between}
-.c-slot output{font-size:var(--text-3);line-height:1.25}
-.c-slot button{font:inherit;font-weight:650;min-height:48px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-slot button:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
-.c-slot button:active{scale:.97}
-.c-slot button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.c-slot button{transition:none}}
+.c-slot [data-hours] label:has(:disabled),.c-slot [data-days] label:has(:disabled){background:none;box-shadow:none;color:var(--muted);cursor:not-allowed}
+.c-slot [data-hours] label:has(:disabled){box-shadow:inset 0 0 0 1px var(--line);text-decoration:line-through}
+.c-slot small{display:block;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-slot .sum{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--line)}
+.c-slot output{flex:1 1 13rem;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-slot .sum .go{flex:1 0 11rem}
+@media (prefers-reduced-motion:reduce){.c-slot *,.c-slot *::before,.c-slot *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-slot :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-slot label:has(:checked){outline:3px solid Highlight}}
 </style>
 <form class="c-slot">
-  <fieldset><legend>Day</legend><div class="opts" data-days></div></fieldset>
-  <fieldset><legend>Hour you will bring it</legend><div class="opts" data-hours></div></fieldset>
-  <div class="sum"><output aria-live="polite"></output><button>Book this slot</button></div>
+  <div class="card">
+    <div><h2>Bring the bike in</h2><p class="sub">The workshop opens nine to eight and shuts on Mondays.</p></div>
+    <fieldset><legend>Day</legend><div class="opts" data-days></div></fieldset>
+    <fieldset><legend>Hour you will bring it</legend><div class="opts" data-hours></div></fieldset>
+    <div class="sum"><output aria-live="polite"></output><button class="go">Book this slot</button></div>
+  </div>
 </form>
 <script type="module">
 // Replace `open` and `taken` with real data. Shut days and gone hours stay visible: people learn the pattern from them.
-const root = document.querySelector('.c-slot'), open = { from: 9, to: 20, shut: [1] }, taken = (d, h) => (d.getDate() * 7 + h) % 5 === 0;
+const open = { from: 9, to: 20, shut: [1] }, taken = (d, h) => (d.getDate() * 7 + h) % 5 === 0;
+for (const root of document.querySelectorAll('.c-slot')) {
 const now = new Date(), days = Array.from({ length: 7 }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + i));
 const fmt = (o) => new Intl.DateTimeFormat(document.documentElement.lang || undefined, o), hour = (h) => fmt({ hour: 'numeric' }).format(new Date(2000, 0, 1, h));
 const free = (d, h) => !open.shut.includes(d.getDay()) && !taken(d, h) && (d > now || h > now.getHours());
@@ -46,7 +65,8 @@ root.querySelector('[data-days]').innerHTML = days.map((d, i) => radio('day', i,
 root.querySelector('[name=day]:not(:disabled)').checked = true;
 const drawHours = () => { const keep = pick('hour'), d = days[pick('day')]; root.querySelector('[data-hours]').innerHTML = hours.map((h) => radio('hour', h, hour(h), !free(d, h))).join(''); const same = root.querySelector(`[name=hour][value="${keep}"]:not(:disabled)`) || root.querySelector('[name=hour]:not(:disabled)'); if (same) same.checked = true; };
 const say = () => { root.querySelector('output').textContent = `${fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(days[pick('day')])}, ${hour(pick('hour'))}`; };
-root.addEventListener('change', (e) => { if (e.target.name === 'day') drawHours(); say(); });
-root.addEventListener('submit', (e) => { e.preventDefault(); root.dispatchEvent(new CustomEvent('book', { bubbles: true, detail: { day: days[pick('day')], hour: +pick('hour') } })); });
+root.addEventListener('change', (e) => { root.querySelector('.go').textContent = 'Book this slot'; if (e.target.name === 'day') drawHours(); say(); });
+root.addEventListener('submit', (e) => { e.preventDefault(); root.dispatchEvent(new CustomEvent('book', { bubbles: true, detail: { day: days[pick('day')], hour: +pick('hour') } })); root.querySelector('.go').textContent = 'Booked'; });
 drawHours(); say();
+}
 </script>

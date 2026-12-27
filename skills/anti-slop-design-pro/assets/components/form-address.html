@@ -1,0 +1,91 @@
+<!--
+id: form-address
+title: An address found as you type, or written by hand
+use: delivery, a visit, anywhere a parcel or a person has to arrive
+not: a city or a country alone; ask that with one field
+motion: the suggestions grow from the field, 200ms; the parcel label writes itself as you go
+keys: arrows move through suggestions, Enter picks, Escape closes; one button swaps to typing each line
+-->
+<style>
+.c-form-address{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-address *{box-sizing:border-box}
+.c-form-address [hidden]{display:none!important}
+.c-form-address :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-address svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-address button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-address .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-address .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-address h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-form-address .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-form-address .l{display:block;margin:0 0 8px;font-weight:600}
+.c-form-address .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-form-address .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-form-address .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-form-address .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-form-address .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-address .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-form-address .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-address .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-form-address .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-form-address .card{width:min(100%,29rem)}
+.c-form-address .label{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;margin:0;padding:18px 20px;min-height:8.75rem;border-radius:var(--r-m);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),oklch(.72 .09 70) 24%);box-shadow:var(--soft-edge);rotate:-1deg}
+.c-form-address .label address{font-style:normal;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.c-form-address .label address:empty::before{content:"Your address appears on the label";color:var(--muted);font-weight:500}
+.c-form-address .label img{width:56px;height:68px;object-fit:cover;border:4px solid var(--surface);border-radius:6px;box-shadow:var(--soft-edge);rotate:3deg}
+.c-form-address .find{position:relative}
+.c-form-address ul{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 8px);list-style:none;margin:0;padding:6px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);transform-origin:50% 0;transition:opacity .15s var(--ease-out),scale .2s var(--ease-out)}
+@starting-style{.c-form-address ul{opacity:0;scale:.95}}
+.c-form-address li{display:grid;align-content:center;min-height:56px;padding:6px 14px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-weight:600}
+.c-form-address li small{font-weight:500;font-size:var(--text-1);color:var(--muted)}
+.c-form-address li mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.c-form-address li[aria-selected=true]{background:var(--ink);color:var(--ground)}
+.c-form-address li[aria-selected=true] small{color:inherit}
+.c-form-address .none{margin:10px 0 0;font-weight:500}
+.c-form-address .hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c-form-address .hand .full{grid-column:1/-1}
+@container (max-width:26rem){.c-form-address .hand>div{grid-column:1/-1}}
+.c-form-address .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.c-form-address .go{flex:1 1 10rem}
+.c-form-address .err{margin:0;min-height:1.45em;color:var(--wrong);font-weight:600;font-size:var(--text-1)}
+@media (prefers-reduced-motion:reduce){.c-form-address *,.c-form-address *::before,.c-form-address *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-address :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-form-address ul,.c-form-address .label{border:1px solid ButtonText}.c-form-address li[aria-selected=true]{background:Highlight;color:HighlightText}}
+</style>
+<form class="c-form-address" novalidate>
+  <div class="card">
+    <div><h2>Where should it go?</h2><p class="sub">Seed potatoes, one small box.</p></div>
+    <div class="label"><address aria-label="Parcel label"></address><img src="pictures/plate-9.webp" alt=""></div>
+    <div class="find">
+      <label class="l" for="form-address-q">Find your address</label>
+      <div class="well"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-5.500-6.500-11a6.500 6.500 0 0 1 13 0c0 5.500-6.500 11-6.500 11Z"/><circle cx="12" cy="10" r="2.500"/></svg><input id="form-address-q" type="text" role="combobox" aria-expanded="false" aria-controls="form-address-l" aria-autocomplete="list" autocomplete="off" placeholder="Start with the street, try Quay"></div>
+      <ul id="form-address-l" role="listbox" aria-label="Addresses" hidden></ul>
+      <p class="none" hidden>Not in the list. Type it by hand below.</p>
+    </div>
+    <div class="hand" hidden>
+      <div class="full"><label class="l" for="form-address-1">Street and number</label><div class="well"><input id="form-address-1" name="line" autocomplete="address-line1"></div></div>
+      <div><label class="l" for="form-address-2">Town</label><div class="well"><input id="form-address-2" name="town" autocomplete="address-level2"></div></div>
+      <div><label class="l" for="form-address-3">Postcode</label><div class="well"><input id="form-address-3" name="code" autocomplete="postal-code"></div></div>
+    </div>
+    <p class="err" role="status"></p>
+    <div class="row"><button type="button" class="soft swap" aria-pressed="false">Type it by hand</button><button class="go">Send it here</button></div>
+  </div>
+</form>
+<script type="module">
+// Sample addresses, made up. Put your own look-up in `search`.
+const HAS = [['4 Quay Street', 'Porthwen', 'PW1 4QS'], ['18 Quay Street', 'Porthwen', 'PW1 4QT'], ['2 Old Quay Court', 'Lannick', 'LN3 8AD'], ['27 Orchard Lane', 'Lannick', 'LN3 2OL'], ['9 Chapel Row', 'Porthwen', 'PW2 7CR'], ['51 Station Road', 'Ebbsworth', 'EB5 1SR'], ['Flat 3, 12 Market Hill', 'Ebbsworth', 'EB5 6MH'], ['6 Mill Meadow', 'Lannick', 'LN4 9MM']];
+const search = (q) => { const w = q.toLowerCase().split(/[\s,]+/).filter(Boolean); return HAS.filter((a) => w.every((x) => a.join(' ').toLowerCase().includes(x))).slice(0, 4); };
+for (const f of document.querySelectorAll('.c-form-address')) {
+  const $ = (s) => f.querySelector(s), q = $('[role=combobox]'), ul = $('ul'), label = $('address'), hand = $('.hand'), find = $('.find'), swap = $('.swap'), err = $('.err'), go = $('.go'), lines = [...hand.querySelectorAll('input')]; let list = [], at = 0;
+  const write = () => { label.textContent = ''; lines.map((i) => i.value.trim()).filter(Boolean).forEach((t, i) => { if (i) label.append(document.createElement('br')); label.append(t); }); err.textContent = ''; go.textContent = 'Send it here'; };
+  const shut = () => { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); };
+  const mark = (t, w) => { const i = t.toLowerCase().indexOf(w); return w && i > -1 ? `${t.slice(0, i)}<mark>${t.slice(i, i + w.length)}</mark>${t.slice(i + w.length)}` : t; };
+  const draw = () => { const typed = q.value.trim(); list = typed.length > 1 ? search(typed) : []; at = Math.min(at, Math.max(0, list.length - 1)); ul.innerHTML = list.map((a, i) => `<li id="form-address-o${i}" role="option" aria-selected="${i === at}" data-i="${i}">${mark(a[0], typed.toLowerCase().split(' ')[0])}<small>${a[1]}, ${a[2]}</small></li>`).join(''); ul.hidden = !list.length; q.setAttribute('aria-expanded', !!list.length); if (list.length) q.setAttribute('aria-activedescendant', `form-address-o${at}`); else q.removeAttribute('aria-activedescendant'); $('.none').hidden = !(typed.length > 1 && !list.length); };
+  const pick = (a) => { if (!a) return; lines.forEach((i, k) => { i.value = a[k]; }); q.value = a.join(', '); shut(); write(); };
+  q.addEventListener('input', () => { at = 0; for (const i of lines) i.value = ''; write(); draw(); });
+  q.addEventListener('keydown', (e) => { if (ul.hidden) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length; draw(); } else if (e.key === 'Enter') { e.preventDefault(); pick(list[at]); } else if (e.key === 'Escape') { e.preventDefault(); shut(); } });
+  q.addEventListener('blur', shut); ul.addEventListener('pointerdown', (e) => e.preventDefault()); ul.onclick = (e) => { const li = e.target.closest('li'); if (li) pick(list[li.dataset.i]); };
+  swap.onclick = () => { const on = hand.hidden; hand.hidden = !on; find.hidden = on; swap.setAttribute('aria-pressed', on); swap.textContent = on ? 'Search instead' : 'Type it by hand'; err.textContent = ''; if (on) lines[0].focus(); else q.focus(); };
+  hand.addEventListener('input', () => { q.value = ''; write(); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); const miss = lines.find((i) => !i.value.trim()); if (miss) { err.textContent = hand.hidden ? 'Pick one from the list, or type it by hand.' : `${miss.labels[0].textContent} is still missing.`; return (hand.hidden ? q : miss).focus(); } /* send new FormData(f) here */ go.textContent = 'Address saved'; err.textContent = ''; });
+}
+</script>

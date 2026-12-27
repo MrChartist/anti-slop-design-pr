@@ -1,0 +1,87 @@
+<!--
+id: find-price
+title: A price range that shows where the prices are
+use: narrowing by price when people do not know what things cost here
+not: a handful of things; show their prices and let people look
+motion: bars light and dim as the ends are dragged; the thumbs follow the hand 1:1
+keys: each end is a slider with its own name, arrows move by five euros, Page keys by more; or type the figures
+picture: a white mountain under a violet sky
+-->
+<style>
+.c-find-price{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-find-price *{box-sizing:border-box}
+.c-find-price [hidden]{display:none!important}
+.c-find-price :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-find-price svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-find-price button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-find-price .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-find-price .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-find-price .l{display:block;margin:0 0 8px;font-weight:600}
+.c-find-price .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-find-price .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-find-price .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-find-price .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-find-price .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-find-price .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-find-price .card{width:min(100%,31rem);padding:8px;gap:0}
+.c-find-price figure{position:relative;margin:0;height:11rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-find-price figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-find-price figcaption{position:absolute;left:10px;bottom:10px;padding:10px 18px 12px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500}
+.c-find-price h2{margin:0;font:var(--display-weight) clamp(1.5rem,6cqi,2rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-find-price .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:22px clamp(8px,3cqi,20px) 12px}
+.c-find-price .graph{position:relative;margin:0 15px}
+.c-find-price .bars{display:flex;align-items:flex-end;gap:3px;height:96px}
+.c-find-price .bars i{flex:1;min-height:3px;height:var(--h);border-radius:5px 5px 2px 2px;background:var(--well);box-shadow:var(--well-edge);transition:background-color .15s}
+.c-find-price .bars i.in-range{background:var(--ink);box-shadow:none}
+.c-find-price .track{position:relative;height:44px;margin-top:14px}
+.c-find-price .track::before{content:"";position:absolute;left:0;right:0;top:4px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--well) var(--a),var(--ink) var(--a) var(--b),var(--well) var(--b));box-shadow:var(--well-edge)}
+.c-find-price input[type=range]{position:absolute;left:-15px;top:-15px;width:calc(100% + 30px);height:44px;margin:0;appearance:none;background:none;pointer-events:none}
+.c-find-price input[type=range]::-webkit-slider-thumb{appearance:none;pointer-events:auto;width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);cursor:grab}
+.c-find-price input[type=range]::-moz-range-thumb{pointer-events:auto;width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);cursor:grab}
+.c-find-price input[type=range]::-moz-range-track{background:none}
+.c-find-price input[type=range]:focus-visible{outline:0}
+.c-find-price input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:3px}
+.c-find-price input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--ink);outline-offset:3px}
+@media (pointer:coarse){.c-find-price .track{margin-top:20px}.c-find-price input[type=range]::-webkit-slider-thumb{width:40px;height:40px}.c-find-price input[type=range]{left:-20px;top:-15px;width:calc(100% + 40px)}}
+.c-find-price .figs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c-find-price .figs .well span{color:var(--muted);font-weight:600}
+.c-find-price .figs input{font-variant-numeric:tabular-nums;font-weight:600}
+.c-find-price .go{width:100%}
+@media (prefers-reduced-motion:reduce){.c-find-price *,.c-find-price *::before,.c-find-price *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-find-price :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-find-price .bars i{background:GrayText}.c-find-price .bars i.in-range,.c-find-price .track::before{background:Highlight}}
+</style>
+<form class="c-find-price" novalidate>
+  <div class="card">
+    <figure><img src="pictures/place-8.webp" alt="A white mountain under a violet sky"><figcaption><h2 class="range"></h2>a night, in the mountain cabins</figcaption></figure>
+    <div class="in">
+      <div class="graph"><div class="bars" aria-hidden="true"></div><div class="track"><input type="range" class="lo" min="20" max="200" step="5" value="45" aria-label="Lowest price"><input type="range" class="hi" min="20" max="200" step="5" value="125" aria-label="Highest price"></div></div>
+      <div class="figs"><div><label class="l" for="find-price-a">From</label><div class="well"><span>€</span><input id="find-price-a" inputmode="numeric" autocomplete="off"></div></div><div><label class="l" for="find-price-b">To</label><div class="well"><span>€</span><input id="find-price-b" inputmode="numeric" autocomplete="off"></div></div></div>
+      <button class="go"></button><p class="vh" role="status"></p>
+    </div>
+  </div>
+</form>
+<script type="module">
+// Sample prices, one per cabin. Put yours here; the bars and the counts are worked out from them.
+const PRICES = [28, 32, 38, 42, 44, 48, 52, 55, 55, 58, 58, 62, 64, 66, 68, 72, 72, 74, 76, 78, 82, 84, 88, 88, 92, 95, 96, 104, 108, 112, 118, 124, 132, 140, 155, 168, 190];
+for (const f of document.querySelectorAll('.c-find-price')) {
+  const $ = (s) => f.querySelector(s), lo = $('.lo'), hi = $('.hi'), a = $('#find-price-a'), b = $('#find-price-b'), go = $('.go'), live = $('[role=status]'), MIN = +lo.min, MAX = +lo.max, STEP = 10, N = (MAX - MIN) / STEP; let timer;
+  const counts = Array.from({ length: N }, (_, k) => PRICES.filter((p) => Math.min(N - 1, Math.floor((p - MIN) / STEP)) === k).length), top = Math.max(...counts);
+  $('.bars').innerHTML = counts.map((c) => `<i style="--h:${c / top * 100}%"></i>`).join(''); const bars = [...$('.bars').children];
+  const show = (typed) => {
+    const from = +lo.value, to = +hi.value, open = to === MAX, n = PRICES.filter((p) => p >= from && (open || p <= to)).length;
+    if (typed !== a) a.value = from; if (typed !== b) b.value = to;
+    bars.forEach((e, k) => { const s = MIN + k * STEP; e.classList.toggle('in-range', s + STEP > from && s < (open ? MAX + 1 : to)); });
+    const pct = (v) => (v - MIN) / (MAX - MIN) * 100; $('.track').style.setProperty('--a', `${pct(from)}%`); $('.track').style.setProperty('--b', `${pct(to)}%`); lo.style.zIndex = from > (MIN + MAX) / 2 ? 2 : '';
+    $('.range').textContent = `€${from} to €${to}${open ? ' and up' : ''}`; lo.setAttribute('aria-valuetext', `${from} euros`); hi.setAttribute('aria-valuetext', open ? 'no upper limit' : `${to} euros`);
+    go.textContent = n ? `Show ${n} cabin${n > 1 ? 's' : ''}` : 'No cabin at that price'; clearTimeout(timer); timer = setTimeout(() => { live.textContent = go.textContent; }, 400);
+  };
+  // The two ends may meet, not cross.
+  lo.oninput = () => { if (+lo.value > +hi.value) lo.value = hi.value; show(); }; hi.oninput = () => { if (+hi.value < +lo.value) hi.value = lo.value; show(); };
+  for (const i of [a, b]) { i.addEventListener('input', () => { const v = +i.value.replace(/\D/g, ''); if (i === a && v >= MIN && v <= +hi.value) { lo.value = v; show(a); } if (i === b && v >= +lo.value && v <= MAX) { hi.value = v; show(b); } });
+    // What was typed is settled on leaving: kept inside the ends and said back.
+    i.addEventListener('change', () => { const v = +i.value.replace(/\D/g, '') || (i === a ? MIN : MAX); if (i === a) lo.value = Math.min(Math.max(v, MIN), +hi.value); else hi.value = Math.max(Math.min(v, MAX), +lo.value); show(); }); }
+  f.addEventListener('submit', (e) => { e.preventDefault(); f.dispatchEvent(new CustomEvent('price', { bubbles: true, detail: { from: +lo.value, to: +hi.value } })); live.textContent = go.textContent; });
+  show();
+}
+</script>

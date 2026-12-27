@@ -1,0 +1,99 @@
+<!--
+id: form-crop
+title: Pick a picture and crop it
+use: a picture that must be a certain shape: a profile, a listing, a cover
+not: documents and receipts, which should be kept whole
+motion: the picture follows the hand 1:1 and settles back on a spring if let go past an edge
+keys: the frame is focusable; arrows move the picture, plus and minus zoom; the slider zooms too
+picture: a lake with red kayaks, as the sample
+-->
+<style>
+.c-form-crop{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-crop *{box-sizing:border-box}
+.c-form-crop [hidden]{display:none!important}
+.c-form-crop :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-crop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-crop button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-crop .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-crop .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-crop h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-form-crop .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-form-crop .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-crop .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-form-crop .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-crop .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-form-crop .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-form-crop .card{width:min(100%,30rem)}
+.c-form-crop .shape{display:flex;gap:4px;padding:5px;margin:0;border:0;border-radius:99px;background:var(--well);box-shadow:var(--well-edge);min-width:0}
+.c-form-crop .shape label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:99px;font-weight:600;color:var(--muted);cursor:pointer}
+.c-form-crop .shape input{position:absolute;inset:0;opacity:0;margin:0;cursor:inherit}
+.c-form-crop .shape label:has(:checked){color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-form-crop .shape label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.c-form-crop .stage-box{display:grid;place-items:center;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);padding:12px}
+.c-form-crop .frame{position:relative;width:100%;aspect-ratio:var(--ar,1);max-width:calc(20rem*var(--ar,1));overflow:hidden;border-radius:var(--r-s);corner-shape:var(--corner);cursor:grab;touch-action:none;box-shadow:var(--soft-edge)}
+.c-form-crop .frame.round{border-radius:50%;corner-shape:round}
+.c-form-crop .frame:active{cursor:grabbing}
+.c-form-crop .frame img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;transform-origin:0 0}
+.c-form-crop .frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px rgb(255 255 255/.85);background:linear-gradient(90deg,#0000 33.2%,rgb(255 255 255/.6) 33.2% 33.5%,#0000 33.5% 66.5%,rgb(255 255 255/.6) 66.5% 66.8%,#0000 66.8%),linear-gradient(#0000 33.2%,rgb(255 255 255/.6) 33.2% 33.5%,#0000 33.5% 66.5%,rgb(255 255 255/.6) 66.5% 66.8%,#0000 66.8%);opacity:0;transition:opacity .2s}
+.c-form-crop .frame:is(:active,:focus-visible)::after{opacity:1}
+.c-form-crop .zoom{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px}
+.c-form-crop .zoom button{width:44px;padding:0}
+.c-form-crop .zoom input{width:100%;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+.c-form-crop .zoom input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--ink) var(--p,0%),var(--well) var(--p,0%));box-shadow:var(--well-edge)}
+.c-form-crop .zoom input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-form-crop .zoom input::-moz-range-track{height:10px;border-radius:99px;background:var(--well)}
+.c-form-crop .zoom input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-form-crop .done{display:flex;align-items:center;gap:14px;min-height:64px}
+.c-form-crop .done canvas{width:64px;height:64px;object-fit:contain;flex:none;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well)}
+.c-form-crop .done canvas.round{border-radius:50%;corner-shape:round}
+.c-form-crop .done p{margin:0;font-weight:600;line-height:1.35}
+.c-form-crop .done small{display:block;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-form-crop .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.c-form-crop .row .go{flex:1 1 9rem}
+@media (prefers-reduced-motion:reduce){.c-form-crop *,.c-form-crop *::before,.c-form-crop *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-crop :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-form-crop .frame{border:2px solid ButtonText}.c-form-crop .shape label:has(:checked){outline:2px solid Highlight}}
+</style>
+<form class="c-form-crop">
+  <div class="card">
+    <div><h2>A picture for your listing</h2><p class="sub">The kayak hire page shows it in the shape you choose.</p></div>
+    <fieldset class="shape"><legend class="vh">Shape</legend><label><input type="radio" name="c-form-crop" value="1" checked>Square</label><label><input type="radio" name="c-form-crop" value="1.7778">Wide</label><label><input type="radio" name="c-form-crop" value="round">Round</label></fieldset>
+    <div class="stage-box"><div class="frame" tabindex="0" role="application" aria-label="Picture. Arrows move it, plus and minus zoom."><img src="pictures/place-1.webp" alt="Red kayaks on a jetty by a mountain lake" draggable="false"></div></div>
+    <div class="zoom"><button type="button" class="soft out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><input type="range" min="100" max="300" value="100" aria-label="Zoom"><button type="button" class="soft more" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div class="done"><canvas width="128" height="128" aria-label="How it will look" role="img"></canvas><p role="status">Drag the picture to place it<small></small></p></div>
+    <div class="row"><button type="button" class="soft pick">Choose another</button><button class="go">Use this crop</button></div>
+    <input type="file" accept="image/*" hidden aria-label="Picture file">
+  </div>
+</form>
+<script type="module">
+for (const f of document.querySelectorAll('.c-form-crop')) {
+  const $ = (s) => f.querySelector(s), frame = $('.frame'), img = $('.frame img'), range = $('.zoom input'), file = $('[type=file]'), cv = $('canvas'), status = $('[role=status]'), note = status.firstChild, size = status.querySelector('small');
+  let z = 1, cx = .5, cy = .5, ar = 1, round = false;
+  // cx and cy are the middle of the crop, as a share of the picture, so a resize keeps it.
+  const box = () => { const W = frame.clientWidth, H = frame.clientHeight, s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * z; return { W, H, s, w: img.naturalWidth * s, h: img.naturalHeight * s }; };
+  const rect = () => { const b = box(), sw = b.W / b.s, sh = b.H / b.s; return { sx: cx * img.naturalWidth - sw / 2, sy: cy * img.naturalHeight - sh / 2, sw, sh }; };
+  const show = () => {
+    if (!img.naturalWidth || !frame.clientWidth) return; const b = box(), mx = b.W / 2 / b.w, my = b.H / 2 / b.h; cx = Math.min(1 - mx, Math.max(mx, cx)); cy = Math.min(1 - my, Math.max(my, cy));
+    img.style.width = `${b.w}px`; img.style.height = `${b.h}px`; img.style.translate = `${b.W / 2 - cx * b.w}px ${b.H / 2 - cy * b.h}px`; range.value = Math.round(z * 100); range.style.setProperty('--p', `${(z - 1) * 50}%`); range.setAttribute('aria-valuetext', `${Math.round(z * 100)} percent`);
+    const r = rect(), k = 128 / Math.max(r.sw, r.sh); cv.width = Math.round(r.sw * k); cv.height = Math.round(r.sh * k); cv.getContext('2d').drawImage(img, r.sx, r.sy, r.sw, r.sh, 0, 0, cv.width, cv.height); cv.classList.toggle('round', round);
+    size.textContent = `${Math.round(r.sw)} by ${Math.round(r.sh)} pixels`;
+  };
+  const say = (t) => { note.textContent = t; };
+  const move = (dx, dy) => { const b = box(); cx -= dx / b.w; cy -= dy / b.h; show(); say('Placed by you'); };
+  const zoom = (v) => { z = Math.min(3, Math.max(1, v)); show(); say(`Zoomed to ${Math.round(z * 100)}%`); };
+  const pts = new Map(); let spread = 0;
+  frame.addEventListener('pointerdown', (e) => { frame.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); spread = 0; });
+  frame.addEventListener('pointermove', (e) => { const was = pts.get(e.pointerId); if (!was) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 1) return move(e.clientX - was[0], e.clientY - was[1]); const [p, q] = [...pts.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (spread) zoom(z * d / spread); spread = d; });
+  for (const n of ['pointerup', 'pointercancel']) frame.addEventListener(n, (e) => { pts.delete(e.pointerId); spread = 0; });
+  frame.addEventListener('wheel', (e) => { if (document.activeElement !== frame && !e.ctrlKey) return; e.preventDefault(); zoom(z - e.deltaY / 500); }, { passive: false });
+  frame.addEventListener('keydown', (e) => { const k = e.shiftKey ? 40 : 10, d = { ArrowLeft: [k, 0], ArrowRight: [-k, 0], ArrowUp: [0, k], ArrowDown: [0, -k] }[e.key]; if (d) { e.preventDefault(); move(...d); } else if (e.key === '+' || e.key === '=') zoom(z + .1); else if (e.key === '-') zoom(z - .1); });
+  range.addEventListener('input', () => zoom(range.value / 100)); $('.out').onclick = () => zoom(z - .2); $('.more').onclick = () => zoom(z + .2);
+  f.addEventListener('change', (e) => { if (e.target.name !== 'c-form-crop') return; round = e.target.value === 'round'; ar = round ? 1 : +e.target.value; frame.style.setProperty('--ar', ar); frame.classList.toggle('round', round); show(); say('Shape changed'); });
+  $('.pick').onclick = () => file.click();
+  file.addEventListener('change', () => { const x = file.files[0]; if (!x) return; if (!x.type.startsWith('image/')) return say('That is not a picture.'); const u = URL.createObjectURL(x), t = new Image(); t.onload = () => { img.src = u; img.alt = 'Your picture'; z = 1; cx = cy = .5; say(`${x.name} is in`); }; t.onerror = () => say('That picture could not be opened.'); t.src = u; file.value = ''; });
+  img.addEventListener('load', show); new ResizeObserver(show).observe(frame);
+  // The crop is cut at full size and handed on as a `crop` event with a blob.
+  f.addEventListener('submit', (e) => { e.preventDefault(); const r = rect(), c = document.createElement('canvas'); c.width = Math.round(r.sw); c.height = Math.round(r.sh); c.getContext('2d').drawImage(img, r.sx, r.sy, r.sw, r.sh, 0, 0, c.width, c.height); const done = (blob) => { f.dispatchEvent(new CustomEvent('crop', { bubbles: true, detail: { blob, width: c.width, height: c.height } })); say('Crop kept'); }; try { c.toBlob(done, 'image/jpeg', .9); } catch { done(null); } });
+  show();
+}
+</script>

@@ -1,0 +1,81 @@
+<!--
+id: form-inline
+title: Change it where it is written
+use: settings, a profile, the details of one thing, changed one at a time
+not: a new record with several empty fields; give that a form
+motion: the line becomes a field in place without moving; a tick shows for a moment when it is kept
+keys: Enter or Space on a line opens it, Enter keeps, Escape gives back what was there
+-->
+<style>
+.c-form-inline{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-inline *{box-sizing:border-box}
+.c-form-inline [hidden]{display:none!important}
+.c-form-inline :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-inline svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-inline button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-inline .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-inline .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-inline .l{display:block;margin:0 0 8px;font-weight:600}
+.c-form-inline .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-form-inline .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-form-inline .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-form-inline .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-form-inline .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-inline .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-form-inline .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-form-inline .card{width:min(100%,29rem);padding:8px;gap:4px}
+.c-form-inline figure{position:relative;margin:0 0 6px;height:12rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-form-inline figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-form-inline figcaption{position:absolute;left:10px;bottom:10px;padding:8px 16px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600}
+.c-form-inline dl{margin:0;display:grid}
+.c-form-inline dl>div{padding:6px 0}
+.c-form-inline dl>div+div{border-top:1px solid var(--line)}
+.c-form-inline dt{padding:6px 14px 0;color:var(--muted);font-weight:600;font-size:var(--text-1)}
+.c-form-inline dd{margin:0;display:flex;align-items:center;gap:8px;min-height:56px}
+.c-form-inline .show{flex:1;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;min-height:52px;padding:6px 14px;text-align:left;border-radius:var(--r-s);corner-shape:var(--corner);font-size:var(--text-2);font-weight:600;overflow-wrap:anywhere}
+.c-form-inline .show svg{width:18px;height:18px;color:var(--muted)}
+.c-form-inline .show.kept svg{color:var(--good);stroke-width:2.6}
+@media (hover:hover){.c-form-inline .show:hover{background:var(--well)}}
+.c-form-inline .edit{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.c-form-inline .edit .well{flex:1;padding:0 14px;min-height:52px}
+.c-form-inline .edit .soft{width:44px;padding:0}
+.c-form-inline .edit .keep{background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}
+.c-form-inline .msg{margin:0;padding:0 14px;color:var(--wrong);font-weight:600;font-size:var(--text-1)}
+.c-form-inline .msg:empty{display:none}
+.c-form-inline .foot{margin:0;padding:12px 14px 10px;color:var(--muted);font-weight:500;font-size:var(--text-1);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.c-form-inline *,.c-form-inline *::before,.c-form-inline *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-inline :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-form-inline .show{border:1px solid ButtonText}}
+</style>
+<section class="c-form-inline" aria-label="The cabin listing">
+  <div class="card">
+    <figure><img src="pictures/place-3.webp" alt="A turquoise lake ringed by pine forest"><figcaption>Your listing, as guests see it</figcaption></figure>
+    <dl>
+      <div><dt>Name</dt><dd data-label="Name" data-max="40">Round Lake cabin</dd></div>
+      <div><dt>Price a night, in euros</dt><dd data-label="Price a night" data-type="number" data-wrong="Give a whole number from 10 to 900.">58</dd></div>
+      <div><dt>Where the key is</dt><dd data-label="Where the key is" data-max="80">In the tin under the second step</dd></div>
+    </dl>
+    <p class="foot" role="status">Press a line to change it. Enter keeps, Escape gives back.</p>
+  </div>
+</section>
+<script type="module">
+const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L9 18l-4 1ZM14.500 6.500l3 3"/></svg>', TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>', CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>';
+for (const r of document.querySelectorAll('.c-form-inline')) {
+  const live = r.querySelector('[role=status]');
+  for (const dd of r.querySelectorAll('dd')) {
+    let value = dd.textContent.trim(); const label = dd.dataset.label, num = dd.dataset.type === 'number';
+    const msg = Object.assign(document.createElement('p'), { className: 'msg', role: 'alert' }); dd.after(msg);
+    const rest = (kept, focus) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: `show${kept ? ' kept' : ''}` }); b.append(value); b.insertAdjacentHTML('beforeend', kept ? TICK : PEN); b.setAttribute('aria-label', `${label}: ${value}. Change`); b.onclick = open; dd.replaceChildren(b); msg.textContent = ''; if (focus) b.focus(); if (kept) setTimeout(() => { if (b.isConnected) { b.classList.remove('kept'); b.querySelector('svg').outerHTML = PEN; } }, 1800); };
+    const open = () => {
+      const f = document.createElement('form'); f.className = 'edit'; f.noValidate = true; f.innerHTML = `<div class="well"><input ${num ? 'type="text" inputmode="numeric"' : `maxlength="${dd.dataset.max}"`}></div><button class="soft keep" aria-label="Keep">${TICK}</button><button type="button" class="soft" aria-label="Give back the old one">${CROSS}</button>`;
+      const i = f.querySelector('input'); i.value = value; i.setAttribute('aria-label', label); let done = false;
+      const end = (keep, focus) => { if (done) return true; const v = i.value.trim(); if (keep && v !== value) { if (!v || (num && !(/^\d+$/.test(v) && v >= 10 && v <= 900))) { msg.textContent = v ? dd.dataset.wrong : 'It cannot be empty.'; i.setAttribute('aria-invalid', 'true'); i.focus(); return false; } value = v; done = true; rest(true, focus); live.textContent = `${label} kept: ${value}`; dd.dispatchEvent(new CustomEvent('keep', { bubbles: true, detail: { label, value } })); return true; } done = true; rest(false, focus); return true; };
+      f.onsubmit = (e) => { e.preventDefault(); end(true, true); }; f.lastElementChild.onclick = () => end(false, true); f.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); end(false, true); } });
+      // Leaving keeps a good value; a bad one stays open and says why.
+      f.addEventListener('focusout', (e) => { if (!f.contains(e.relatedTarget) && f.isConnected) setTimeout(() => { if (f.isConnected && !f.contains(document.activeElement)) end(true, false); }); });
+      dd.replaceChildren(f); i.focus(); i.select();
+    };
+    rest(false, false);
+  }
+}
+</script>

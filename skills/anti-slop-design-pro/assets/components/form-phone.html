@@ -1,0 +1,100 @@
+<!--
+id: form-phone
+title: A phone number with its country
+use: any number that will be rung or texted
+not: one country only, where the code can be fixed text
+motion: the country list grows from its button, 220ms; the number groups itself and the caret stays where it was
+keys: the country button opens a search; arrows move, Enter picks, Escape closes; type or paste the number, with its plus and code if you like
+-->
+<style>
+.c-form-phone{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-form-phone *{box-sizing:border-box}
+.c-form-phone [hidden]{display:none!important}
+.c-form-phone :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form-phone svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-form-phone button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-form-phone .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-form-phone .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-form-phone h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-form-phone .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-form-phone .l{display:block;margin:0 0 8px;font-weight:600}
+.c-form-phone .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-form-phone .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-form-phone .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-form-phone .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-form-phone .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-phone .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-form-phone .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-form-phone .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-form-phone .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-form-phone .card{width:min(100%,28rem)}
+.c-form-phone .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.c-form-phone .top img{width:84px;height:96px;padding:8px;object-fit:contain;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-form-phone .row{position:relative}
+.c-form-phone .well{padding-left:6px}
+.c-form-phone .country{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px 0 12px;flex:none;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-variant-numeric:tabular-nums}
+.c-form-phone .country svg{width:16px;height:16px}
+.c-form-phone .well input{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.c-form-phone .pop{position:absolute;z-index:3;left:0;right:0;top:calc(100% + 8px);padding:8px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);transform-origin:40px 0;transition:opacity .15s var(--ease-out),scale .22s var(--ease-out)}
+@starting-style{.c-form-phone .pop{opacity:0;scale:.92}}
+.c-form-phone .pop .well{min-height:48px;padding:0 14px}
+.c-form-phone .pop input{min-height:44px}
+.c-form-phone ul{list-style:none;margin:8px 0 0;padding:0;max-height:15rem;overflow:auto;overscroll-behavior:contain}
+.c-form-phone li{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-weight:500}
+.c-form-phone li b{width:2.4em;font-size:var(--text-1);color:var(--muted)}
+.c-form-phone li span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted)}
+.c-form-phone li[aria-selected=true]{background:var(--ink);color:var(--ground)}
+.c-form-phone li[aria-selected=true] :is(b,span){color:inherit}
+.c-form-phone .none{margin:0;padding:12px}
+.c-form-phone .says{min-height:2.9em;margin:10px 0 0;color:var(--muted);font-weight:500}
+.c-form-phone .says.bad{color:var(--wrong);font-weight:600}
+@media (prefers-reduced-motion:reduce){.c-form-phone *,.c-form-phone *::before,.c-form-phone *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-form-phone :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-form-phone .pop{border:1px solid ButtonText}.c-form-phone li[aria-selected=true]{background:Highlight;color:HighlightText}}
+</style>
+<form class="c-form-phone" novalidate>
+  <div class="card">
+    <div class="top"><img src="pictures/thing-7.webp" alt="A green velvet armchair with a gilded frame"><div><h2>Delivery call</h2><p class="sub">The driver rings an hour before the armchair arrives.</p></div></div>
+    <div>
+      <label class="l" for="form-phone-n">Phone number</label>
+      <div class="row">
+        <div class="well"><button type="button" class="country" aria-haspopup="listbox" aria-expanded="false"></button><input id="form-phone-n" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="form-phone-s"></div>
+        <div class="pop" hidden><div class="well"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="form-phone-l" aria-label="Search countries" autocomplete="off" placeholder="Country or code"></div><ul id="form-phone-l" role="listbox" aria-label="Countries"></ul><p class="none" hidden>No country by that name.</p></div>
+      </div>
+      <p class="says" id="form-phone-s" role="status"></p>
+    </div>
+    <button class="go">Use this number</button>
+  </div>
+</form>
+<script type="module">
+// [code, name, dial, groups, example]: a short list. Put yours here; groups say where the spaces fall.
+const ALL = [['GB', 'United Kingdom', '44', [4, 6], '7700 900123'], ['IN', 'India', '91', [5, 5], '98200 12345'], ['US', 'United States', '1', [3, 3, 4], '202 555 0143'], ['FR', 'France', '33', [1, 2, 2, 2, 2], '6 12 34 56 78'], ['DE', 'Germany', '49', [3, 4, 4], '151 2345 6789'], ['ES', 'Spain', '34', [3, 3, 3], '612 345 678'], ['IT', 'Italy', '39', [3, 3, 4], '312 345 6789'], ['IE', 'Ireland', '353', [2, 3, 4], '85 123 4567'], ['NL', 'Netherlands', '31', [1, 4, 4], '6 1234 5678'], ['PT', 'Portugal', '351', [3, 3, 3], '912 345 678'], ['SE', 'Sweden', '46', [2, 3, 4], '70 123 4567'], ['NO', 'Norway', '47', [3, 2, 3], '412 34 567'], ['JP', 'Japan', '81', [2, 4, 4], '90 1234 5678'], ['AU', 'Australia', '61', [3, 3, 3], '412 345 678'], ['BR', 'Brazil', '55', [2, 5, 4], '11 91234 5678'], ['ZA', 'South Africa', '27', [2, 3, 4], '82 123 4567'], ['KE', 'Kenya', '254', [3, 6], '712 345678'], ['AE', 'United Arab Emirates', '971', [2, 3, 4], '50 123 4567']];
+for (const f of document.querySelectorAll('.c-form-phone')) {
+  const $ = (q) => f.querySelector(q), num = $('#form-phone-n'), btn = $('.country'), pop = $('.pop'), find = $('.pop input'), ul = $('ul'), says = $('.says'), go = $('.go'); let cur = ALL[0], list = ALL, at = 0, before = '';
+  const max = () => cur[3].reduce((a, b) => a + b), group = (d) => { const out = []; let k = 0; for (const n of cur[3]) { if (k >= d.length) break; out.push(d.slice(k, k + n)); k += n; } if (k < d.length) out.push(d.slice(k)); return out.join(' '); };
+  const say = (loud) => { const d = num.value.replace(/\D/g, ''), n = max() - d.length, bad = !!loud && n !== 0; says.classList.toggle('bad', bad); num.setAttribute('aria-invalid', bad); says.textContent = !d ? (loud ? 'We need a number to ring.' : `Like ${cur[4]}`) : n > 0 ? `${n} more digit${n > 1 ? 's' : ''} for ${cur[1]}` : n < 0 ? `${-n} too many for ${cur[1]}` : `The driver will ring +${cur[2]} ${num.value}`; go.textContent = 'Use this number'; };
+  const country = (c) => { cur = c; btn.innerHTML = `${c[0]} +${c[2]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>`; btn.setAttribute('aria-label', `Country: ${c[1]}, plus ${c[2]}`); num.placeholder = c[4]; num.value = group(num.value.replace(/\D/g, '')); say(); };
+  // The caret is kept after the same number of digits, wherever the spaces have moved to.
+  const format = () => {
+    let v = num.value, caret = num.selectionStart, digits = v.replace(/\D/g, ''), left = v.slice(0, caret).replace(/\D/g, '').length;
+    if (/^\s*(\+|00)/.test(v)) { const rest = v.trim().startsWith('+') ? digits : digits.slice(2), c = [...ALL].sort((a, b) => b[2].length - a[2].length).find((x) => rest.startsWith(x[2])); if (!c) return say(); cur = c; num.value = ''; country(c); digits = rest.slice(c[2].length).replace(/^0/, ''); left = digits.length; }
+    else if (digits.startsWith('0') && cur[0] !== 'IT') { digits = digits.slice(1); left = Math.max(0, left - 1); }
+    num.value = group(digits.slice(0, max() + 2)); let p = 0; for (let n = 0; p < num.value.length && n < left; p++) if (/\d/.test(num.value[p])) n++;
+    num.setSelectionRange(p, p); say();
+  };
+  num.addEventListener('beforeinput', () => { before = num.value; });
+  // Deleting a space takes the digit beside it, or the key would seem dead.
+  num.addEventListener('input', (e) => { const d = (s) => s.replace(/\D/g, ''); if (/^delete/.test(e.inputType) && d(before) === d(num.value) && before !== num.value) { let p = num.selectionStart; const v = num.value; if (e.inputType === 'deleteContentBackward' && p) { num.value = v.slice(0, p - 1) + v.slice(p); num.setSelectionRange(p - 1, p - 1); } else if (e.inputType === 'deleteContentForward') { num.value = v.slice(0, p) + v.slice(p + 1); num.setSelectionRange(p, p); } } format(); });
+  num.addEventListener('blur', () => { if (num.value) say(true); });
+  const draw = () => { const q = find.value.trim().toLowerCase().replace(/^\+/, ''); list = ALL.filter((c) => !q || c[1].toLowerCase().includes(q) || c[0].toLowerCase() === q || c[2].startsWith(q)); at = Math.max(0, Math.min(at, list.length - 1)); ul.innerHTML = list.map((c, i) => `<li id="form-phone-o-${c[0]}" role="option" aria-selected="${i === at}" data-i="${i}"><b>${c[0]}</b>${c[1]}<span>+${c[2]}</span></li>`).join(''); $('.none').hidden = !!list.length; find.setAttribute('aria-activedescendant', list[at] ? `form-phone-o-${list[at][0]}` : ''); ul.children[at]?.scrollIntoView({ block: 'nearest' }); };
+  const shut = (back) => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); };
+  const pick = (c) => { if (!c) return; shut(); country(c); num.focus(); };
+  btn.onclick = () => { if (!pop.hidden) return shut(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); find.value = ''; at = ALL.indexOf(cur); draw(); find.focus({ preventScroll: true }); };
+  find.addEventListener('input', () => { at = 0; draw(); });
+  find.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % (list.length || 1); draw(); } else if (e.key === 'Enter') { e.preventDefault(); pick(list[at]); } else if (e.key === 'Escape') { e.preventDefault(); shut(true); } else if (e.key === 'Tab') shut(); });
+  ul.onclick = (e) => { const li = e.target.closest('li'); if (li) pick(list[li.dataset.i]); };
+  document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !$('.row').contains(e.target)) shut(); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); say(true); if (num.value.replace(/\D/g, '').length !== max()) return num.focus(); /* send `+${cur[2]}${digits}` here */ go.textContent = 'Number saved'; });
+  country(cur);
+}
+</script>

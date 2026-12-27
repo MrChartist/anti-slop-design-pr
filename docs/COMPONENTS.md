@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 20 finished, 130 work and get the new finish next, 237 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 47 finished, 122 work and get the new finish next, 218 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -319,38 +319,38 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| Q1 | Search box | small, large, with voice | to make |  |
-| Q2 | Search answers as you type |  | to make |  |
-| Q3 | Filter chips |  | works, new finish next | `find-chips` |
-| Q4 | Filter panel |  | works, new finish next | `find-panel` |
-| Q5 | Filter sentence |  | works, new finish next | `find-sentence` |
-| Q6 | Sort and view |  | works, new finish next | `find-sort` |
-| Q7 | Price range | with small bars | to make |  |
-| Q8 | Date filter |  | to make |  |
-| Q9 | Active filters | remove one, clear all | to make |  |
-| Q10 | Nothing found |  | to make |  |
+| Q1 | Search box | small, large, with voice | finished | `find-box` |
+| Q2 | Search answers as you type |  | finished | `find-live` |
+| Q3 | Filter chips |  | finished | `find-chips` |
+| Q4 | Filter panel |  | finished | `find-panel` |
+| Q5 | Filter sentence |  | finished | `find-sentence` |
+| Q6 | Sort and view |  | finished | `find-sort` |
+| Q7 | Price range | with small bars | finished | `find-price` |
+| Q8 | Date filter |  | finished | `find-date` |
+| Q9 | Active filters | remove one, clear all | finished | `find-active` |
+| Q10 | Nothing found |  | finished | `find-none` |
 
 ## R. Forms
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| R1 | Text field | plain, glass, soft | works, new finish next | `field` |
-| R2 | Long text | grows | to make |  |
-| R3 | Password | show, strength | to make |  |
-| R4 | Six-figure code |  | to make |  |
-| R5 | Phone with country |  | to make |  |
-| R6 | Address |  | to make |  |
-| R7 | Card number |  | to make |  |
-| R8 | Several, as tokens |  | to make |  |
-| R9 | Day and time |  | works, new finish next | `slot-picker` |
-| R10 | From and to dates |  | to make |  |
-| R11 | Drop a file |  | works, new finish next | `drop-file` |
-| R12 | Picture upload and crop |  | to make |  |
-| R13 | Form in steps |  | works, new finish next | `steps-form` |
-| R14 | Edit in place |  | to make |  |
-| R15 | Signature |  | to make |  |
-| R16 | Save bar |  | to make |  |
-| R17 | Field errors |  | to make |  |
+| R1 | Text field | plain, glass, soft | finished | `field` |
+| R2 | Long text | grows | finished | `form-long` |
+| R3 | Password | show, strength | finished | `form-password` |
+| R4 | Six-figure code |  | finished | `form-code` |
+| R5 | Phone with country |  | finished | `form-phone` |
+| R6 | Address |  | finished | `form-address` |
+| R7 | Card number |  | finished | `form-card` |
+| R8 | Several, as tokens |  | finished | `form-tokens` |
+| R9 | Day and time |  | finished | `slot-picker` |
+| R10 | From and to dates |  | finished | `form-dates` |
+| R11 | Drop a file |  | finished | `drop-file` |
+| R12 | Picture upload and crop |  | finished | `form-crop` |
+| R13 | Form in steps |  | finished | `steps-form` |
+| R14 | Edit in place |  | finished | `form-inline` |
+| R15 | Signature |  | finished | `form-sign` |
+| R16 | Save bar |  | finished | `form-save` |
+| R17 | Field errors |  | finished | `form-errors` |
 
 ## S. Messages from the page
 

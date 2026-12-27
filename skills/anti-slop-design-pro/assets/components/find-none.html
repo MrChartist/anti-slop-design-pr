@@ -1,0 +1,75 @@
+<!--
+id: find-none
+title: Nothing found, with the way out
+use: any search or filter that can come up empty
+not: a list that is empty because nothing was ever added; say how to add the first one
+motion: the answer fades up in 240ms when it changes
+keys: the filters are buttons that are on or off; the way out is one button and focus stays with it
+-->
+<style>
+.c-find-none{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-find-none *{box-sizing:border-box}
+.c-find-none [hidden]{display:none!important}
+.c-find-none :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-find-none svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-find-none button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-find-none .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-find-none .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-find-none h2{margin:0;font:var(--display-weight) clamp(1.6rem,6.4cqi,2.15rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-find-none .sub{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-find-none .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-find-none .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-find-none .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-find-none .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 1.6em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-find-none .go:active{scale:.97;box-shadow:var(--dim-down);transition-duration:var(--t-press)}
+.c-find-none .card{width:min(100%,30rem);align-content:start;justify-items:center;text-align:center;min-height:38rem}
+.c-find-none .asked{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.c-find-none .asked button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:var(--muted)}
+.c-find-none .asked [aria-pressed=true]{background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}
+.c-find-none .asked [aria-pressed=true]::before{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;rotate:42deg;translate:0 -2px}
+.c-find-none .out{display:grid;justify-items:center;gap:16px;width:100%;animation:c-find-none-in .24s var(--ease-out)}
+@keyframes c-find-none-in{from{opacity:0;translate:0 8px}}
+.c-find-none .lens{position:relative;width:128px;height:128px;margin-top:8px;border-radius:50%;background:var(--well);box-shadow:var(--well-edge)}
+.c-find-none .lens svg{position:absolute;inset:32px;width:64px;height:64px;stroke-width:1.2;color:var(--muted)}
+.c-find-none h3{margin:0;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-find-none .why{margin:-8px 0 0;max-width:34ch;color:var(--muted);font-weight:500;text-wrap:balance}
+.c-find-none .near{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;width:100%;margin:0;padding:8px;text-align:left;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;line-height:1.35}
+.c-find-none .near img{width:88px;height:88px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
+.c-find-none .near small{display:block;font-weight:500;color:var(--muted)}
+.c-find-none .near em{font-style:normal;color:var(--wrong)}
+.c-find-none .found{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:12px}
+.c-find-none .found .near{display:grid}
+@media (prefers-reduced-motion:reduce){.c-find-none *,.c-find-none *::before,.c-find-none *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-find-none :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
+@media (forced-colors:active){.c-find-none .asked [aria-pressed=true]{background:Highlight;color:HighlightText}.c-find-none .asked button{border:1px solid ButtonText}}
+</style>
+<section class="c-find-none" aria-label="Search results">
+  <div class="card">
+    <div><h2>A hut for Saturday</h2><p class="sub">Two people, one night.</p></div>
+    <div class="asked" role="group" aria-label="What you asked for"></div>
+    <div class="out"></div>
+    <p class="vh" role="status"></p>
+  </div>
+</section>
+<script type="module">
+// Sample huts: [name, price, what is true of it, picture]. Each wish says how a hut misses it.
+const HUTS = [['Jetty hut', 74, 'water dog', 'pictures/place-1.webp'], ['Round lake', 58, 'water stove', 'pictures/place-3.webp'], ['Last hut', 32, 'stove dog', 'pictures/place-8.webp']];
+const WISH = [['By the water', (h) => h[2].includes('water'), () => 'not by the water'], ['With a stove', (h) => h[2].includes('stove'), () => 'no stove'], ['Dog comes too', (h) => h[2].includes('dog'), () => 'no dogs'], ['Under €50', (h) => h[1] < 50, (h) => `€${h[1] - 49} over`]];
+for (const r of document.querySelectorAll('.c-find-none')) {
+  const asked = r.querySelector('.asked'), out = r.querySelector('.out'), live = r.querySelector('[role=status]'), on = new Set([0, 1, 3]);
+  asked.innerHTML = WISH.map((w, i) => `<button type="button" value="${i}">${w[0]}</button>`).join('');
+  const fits = (h, set) => [...set].every((i) => WISH[i][1](h)), card = (h, note) => `<img src="${h[3]}" alt=""><span>${h[0]}<small>€${h[1]} a night${note ? `. <em>${note}</em>` : ''}</small></span>`;
+  const show = () => {
+    for (const b of asked.children) b.setAttribute('aria-pressed', on.has(+b.value));
+    const l = HUTS.filter((h) => fits(h, on)); out.getAnimations().forEach((x) => { x.currentTime = 0; x.play(); });
+    if (l.length) { out.innerHTML = `<h3>${l.length === 1 ? 'One hut fits' : `${l.length} huts fit`}</h3><ul class="found">${l.map((h) => `<li class="near">${card(h)}</li>`).join('')}</ul>`; live.textContent = out.querySelector('h3').textContent; return; }
+    // The one wish whose going brings most back, and the hut that misses fewest.
+    const drop = [...on].map((i) => [i, HUTS.filter((h) => fits(h, [...on].filter((k) => k !== i))).length]).sort((x, y) => y[1] - x[1])[0], miss = (h) => [...on].filter((i) => !WISH[i][1](h)), near = drop[1] ? HUTS.find((h) => fits(h, [...on].filter((k) => k !== drop[0]))) : [...HUTS].sort((x, y) => miss(x).length - miss(y).length)[0];
+    out.innerHTML = `<span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4M8.500 11h5"/></svg></span><h3>No hut is all of that</h3><p class="why">${drop[1] ? `Without “${WISH[drop[0]][0]}” there ${drop[1] === 1 ? 'is one' : `are ${drop[1]}`}.` : 'No single wish is to blame. Take off more than one.'}</p><p class="near">${card(near, miss(near).map((i) => WISH[i][2](near)).join(', '))}</p><button type="button" class="go">${drop[1] ? `Drop “${WISH[drop[0]][0]}” and see ${drop[1]}` : 'Clear every wish'}</button>`;
+    out.querySelector('.go').onclick = () => { if (drop[1]) on.delete(drop[0]); else on.clear(); show(); asked.children[drop[0]].focus({ preventScroll: true }); };
+    live.textContent = `No hut is all of that. ${out.querySelector('.why').textContent}`;
+  };
+  asked.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; on.has(+b.value) ? on.delete(+b.value) : on.add(+b.value); show(); };
+  show();
+}
+</script>

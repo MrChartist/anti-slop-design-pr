@@ -248,34 +248,34 @@ Picture placeholder | when there is no picture yet |
 Face placeholder | initials, shape |
 Divider and ornament | |
 ## Q. Filters and search | filters | Filters | A filter is a question. Ask it in words people use, say how many are behind each answer, and never leave them with nothing and no way back.
-Search box | small, large, with voice |
-Search answers as you type | |
-Filter chips | | find-chips
-Filter panel | | find-panel
-Filter sentence | | find-sentence
-Sort and view | | find-sort
-Price range | with small bars |
-Date filter | |
-Active filters | remove one, clear all |
-Nothing found | |
+Search box | small, large, with voice | *find-box
+Search answers as you type | | *find-live
+Filter chips | | *find-chips
+Filter panel | | *find-panel
+Filter sentence | | *find-sentence
+Sort and view | | *find-sort
+Price range | with small bars | *find-price
+Date filter | | *find-date
+Active filters | remove one, clear all | *find-active
+Nothing found | | *find-none
 ## R. Forms | forms | Forms | Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.
-Text field | plain, glass, soft | field
-Long text | grows |
-Password | show, strength |
-Six-figure code | |
-Phone with country | |
-Address | |
-Card number | |
-Several, as tokens | |
-Day and time | | slot-picker
-From and to dates | |
-Drop a file | | drop-file
-Picture upload and crop | |
-Form in steps | | steps-form
-Edit in place | |
-Signature | |
-Save bar | |
-Field errors | |
+Text field | plain, glass, soft | *field
+Long text | grows | *form-long
+Password | show, strength | *form-password
+Six-figure code | | *form-code
+Phone with country | | *form-phone
+Address | | *form-address
+Card number | | *form-card
+Several, as tokens | | *form-tokens
+Day and time | | *slot-picker
+From and to dates | | *form-dates
+Drop a file | | *drop-file
+Picture upload and crop | | *form-crop
+Form in steps | | *steps-form
+Edit in place | | *form-inline
+Signature | | *form-sign
+Save bar | | *form-save
+Field errors | | *form-errors
 ## S. Messages from the page | messages | Messages | Say what happened, whether anything was lost, and what to do now. Then go away.
 Toast | one, stack | toast-undo
 Notice in the page | | notice

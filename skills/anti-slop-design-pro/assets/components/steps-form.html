@@ -3,62 +3,83 @@ id: steps-form
 title: A form that folds into its own summary
 use: four to ten questions that build on each other: a booking, a claim, an application
 not: three fields or fewer, which fit on one screen; or a form people fill in every day, where steps are in the way
-motion: the answered step folds to one line while the next opens under it, 260ms; nothing slides sideways
+motion: the answered step folds to one line while the next opens under it, 260ms; its tick springs in; nothing slides sideways
 keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s own Back goes back a step and nothing is lost
 -->
 <style>
-.c-steps{container-type:inline-size;max-width:34rem}
-.c-steps form{display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--radius-plate);overflow:clip;background:var(--surface);color:var(--ink)}
-.c-steps section{--bg:var(--color-1,var(--field));--fg:var(--color-1-ink,var(--field-ink))}
-.c-steps section:nth-of-type(2){--bg:var(--color-3,var(--color-2,var(--field)));--fg:var(--color-3-ink,var(--color-2-ink,var(--field-ink)))}
-.c-steps section:nth-of-type(3){--bg:var(--color-4,var(--field));--fg:var(--color-4-ink,var(--field-ink))}
-.c-steps section+section{border-top:1px solid var(--line)}
-.c-steps section.set,.c-steps section.set+section{border-top-color:transparent}
-.c-steps section:last-of-type:not(.on){border-top-width:0}
+.c-steps{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
+.c-steps *{box-sizing:border-box}
+.c-steps [hidden]{display:none!important}
+.c-steps :is(button,input,textarea,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-steps svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c-steps button{font:inherit;font-weight:600;border:0;margin:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-steps .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-steps .card{position:relative;width:min(100%,29rem);min-width:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,5cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-steps .l{display:block;margin:0 0 8px;font-weight:600}
+.c-steps .well{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:0 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:box-shadow var(--t-small),background-color var(--t-small)}
+.c-steps .well:has(input:focus-visible,textarea:focus-visible,select:focus-visible){outline:3px solid var(--ink);outline-offset:2px;background:var(--plate)}
+.c-steps .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
+.c-steps .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
+.c-steps .soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 1.1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow var(--t-press)}
+.c-steps .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
+@media (hover:hover){.c-steps .soft:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-steps .card{width:min(100%,34rem);display:block;padding:8px}
+.c-steps header{position:relative;display:grid;align-items:end;min-height:9.5rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-steps header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.c-steps header div{position:relative;margin:10px;justify-self:start;padding:12px 18px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-steps h2{margin:0;font:var(--display-weight) clamp(1.45rem,5.6cqi,1.9rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-steps header p{margin:2px 0 0;font-weight:500}
+.c-steps section{margin-top:8px}
 /* A step is one line and one body. Exactly one of the two is open. */
 .c-steps .line,.c-steps .body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-panel) var(--ease-out),visibility var(--t-panel)}
 .c-steps :is(.line,.body)>*{min-height:0;overflow:clip}
-.c-steps .line{background:var(--bg);color:var(--fg)}
 /* Visible at once when it opens, or focus could not go in. */
 .c-steps .set>.line,.c-steps .on>.body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--t-panel) var(--ease-out)}
-.c-steps .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3)}
-.c-steps .bar p{margin:0;padding:var(--space-2) 0 var(--space-2) var(--space-4);line-height:1.35;overflow-wrap:anywhere}
-.c-steps .bar b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700;text-wrap:balance}
-.c-steps .bar button{min-height:64px;padding:0 var(--space-4);border-radius:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px}
-.c-steps .bar button:focus-visible{outline:3px solid currentColor;outline-offset:-6px;border-radius:min(var(--radius-control),14px)}
-.c-steps .next{margin:0;padding:var(--space-3) var(--space-4);color:var(--muted)}
+.c-steps .bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 10px 10px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well)}
+.c-steps .bar::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--good) linear-gradient(#0000,#0000);box-shadow:var(--soft-edge);scale:0;transition:scale .45s var(--spring)}
+.c-steps .set .bar::before{scale:1}
+.c-steps .bar{position:relative}
+.c-steps section:not(.set) .bar{padding-block:0}
+.c-steps .bar::after{content:"";position:absolute;left:25px;top:50%;width:7px;height:13px;margin-top:-9px;border:solid var(--surface);border-width:0 2.5px 2.5px 0;rotate:42deg}
+.c-steps .bar p{margin:0;line-height:1.3;overflow-wrap:anywhere;color:var(--muted);font-size:var(--text-1);font-weight:600}
+.c-steps .bar b{display:block;color:var(--ink);font-size:var(--text-2);text-wrap:balance}
+.c-steps .bar button{min-height:44px;padding:0 1em;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-steps .next{margin:0;display:flex;align-items:center;gap:14px;padding:12px 14px;color:var(--muted);font-weight:600}
+.c-steps .next::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--well);box-shadow:var(--well-edge)}
 .c-steps .on>.next,.c-steps .set>.next{display:none}
 .c-steps fieldset{border:0;margin:0;padding:0;min-width:0}
-.c-steps .in{padding:var(--space-4)}
-.c-steps legend,.c-steps h3{margin:0 0 var(--space-3);padding:0;font:var(--display-weight) var(--text-4)/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-steps .opts{display:grid;gap:var(--space-2)}
-@container (min-width:26rem){.c-steps .two{grid-template-columns:1fr 1fr}}
-.c-steps .opts label{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--space-3);min-height:52px;padding:var(--space-2) var(--space-3);border-radius:min(var(--radius-control),16px);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-steps .in{padding:clamp(14px,4cqi,24px) clamp(6px,3cqi,18px) 24px}
+.c-steps legend,.c-steps h3{float:left;width:100%;margin:0 0 16px;padding:0;font:var(--display-weight) clamp(1.3rem,5cqi,1.65rem)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-steps legend+*{clear:both}
+.c-steps h3{float:none}
+.c-steps .opts{display:grid;gap:10px}
+@container (min-width:28rem){.c-steps .two{grid-template-columns:1fr 1fr}}
+.c-steps .opts label{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;min-height:56px;padding:10px 18px;font-weight:600;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);cursor:pointer;transition:scale .4s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-steps .opts label:active{scale:.98}
 .c-steps .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
-.c-steps .opts label:has(:checked){background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg);font-weight:650}
+.c-steps .opts label:has(:checked){background:var(--ink);color:var(--ground);box-shadow:var(--shine-edge)}
 .c-steps .opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-.c-steps .opts label:has(:disabled){box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);cursor:not-allowed}
-.c-steps .opts small{font-size:var(--text-1);font-weight:400}
-.c-steps .f{display:grid;gap:4px;margin-bottom:var(--space-1)}
-.c-steps .f label{font-weight:650}
-.c-steps .f input{box-sizing:border-box;width:100%;min-height:52px;padding:0 max(var(--space-3),min(var(--radius-control),20px));border:0;border-radius:var(--radius-control);background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);font:inherit;font-size:max(16px,var(--text-2))}
-.c-steps .f input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.c-steps .opts label:has(:disabled){background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);cursor:not-allowed}
+.c-steps .opts small{font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-steps .opts label:has(:checked) small{color:inherit}
+.c-steps .f{display:grid;margin-bottom:4px}
+.c-steps .f label{font-weight:600;margin-bottom:8px}
+.c-steps .f input{width:100%;min-width:0;min-height:56px;padding:0 18px;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);color:var(--ink);box-shadow:var(--well-edge);font:inherit;font-weight:500;font-size:max(16px,1.0625rem)}
 .c-steps .f [aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--wrong)}
-.c-steps .err{min-height:1.5em;margin:0;padding:4px 0 var(--space-1);color:var(--wrong);font-size:var(--text-1);font-weight:600}
-.c-steps .go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
-.c-steps .go span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
-.c-steps button{font:inherit;font-weight:650;border:0;border-radius:var(--radius-control);cursor:pointer;touch-action:manipulation}
-.c-steps .go button{min-height:52px;padding:0 var(--space-4);background:none;color:inherit;transition:scale var(--t-press) var(--ease-out)}
+.c-steps .err{min-height:1.75em;margin:0;padding:6px 0;color:var(--wrong);font-size:var(--text-1);font-weight:600}
+.c-steps .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.c-steps .go span{margin-left:auto;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.c-steps .go button{min-height:54px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);transition:scale .35s var(--spring)}
 .c-steps .go button:active,.c-steps .go [aria-busy=true]{scale:.97;transition-duration:40ms}
-.c-steps .go button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.c-steps .go .main{min-width:min(9.5rem,100%);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000)}
-.c-steps .go .main:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
-.c-steps .sum{margin:0 0 var(--space-4);max-width:46ch}
+.c-steps .go .main{min-width:min(10rem,100%);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-steps .go .prev{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-steps .sum{margin:0 0 24px;max-width:46ch;font-weight:500}
 .c-steps .sum:last-child{margin:0}
-@media (hover:hover){.c-steps .go .main:hover{background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 16%);box-shadow:var(--btn-over,0 0 #0000)}.c-steps .go .prev:hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-steps .bar button:hover{text-decoration-thickness:3px}.c-steps .opts label:hover:not(:has(:checked,:disabled)){box-shadow:inset 0 0 0 2px var(--ink)}}
-@media (prefers-reduced-motion:reduce){.c-steps *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.c-steps *,.c-steps *::before,.c-steps *::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-steps :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 </style>
-<div class="c-steps"><form novalidate>
+<div class="c-steps"><form class="card" novalidate>
+  <header><img src="pictures/place-6.webp" alt="One person walking a sand dune under a pale sky"><div><h2>Book a repair</h2><p>Three answers, then look it over.</p></div></header>
   <section data-name="Repair"><div class="body"><div><div class="in">
     <fieldset><legend>What is wrong with the bike?</legend><div class="opts two">
       <label><input type="radio" name="what" value="Puncture" data-say="about ₹120, 40 minutes"><span>Puncture</span><small>₹120</small></label><label><input type="radio" name="what" value="Brakes rub or slip" data-say="about ₹260, an hour"><span>Brakes rub or slip</span><small>₹260</small></label><label><input type="radio" name="what" value="Gears jump" data-say="about ₹300, an hour"><span>Gears jump</span><small>₹300</small></label><label><input type="radio" name="what" value="Not sure" data-say="we look first and call you, free"><span>Not sure</span><small>We look, free</small></label>
