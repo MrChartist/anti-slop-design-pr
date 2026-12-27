@@ -1,0 +1,58 @@
+<!--
+id: ground-near
+title: A lamp over steel, copper and paper
+use: something made of a material you want people to feel: plates, tools, print, jewellery
+not: a glow that follows the pointer over a flat colour. There has to be a surface that answers
+motion: the light follows the hand with a little weight and goes back to its place when the hand is gone; nothing moves by itself
+keys: the materials are radio buttons; arrows on them change it, and the light rests where the surface shows best
+scene: metal and paper have their own colours; the page gives the type
+-->
+<style>
+.c-gnear{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--in:#14110f;display:grid;align-content:space-between;gap:40px;min-height:clamp(36rem,62cqi,44rem);padding:clamp(18px,3cqi,32px);color:var(--in);background:linear-gradient(120deg,#c9ccd0,#9fa4aa);touch-action:pan-y}
+.c-gnear[data-of=copper]{background:linear-gradient(120deg,#e0a886,#b0714c)}.c-gnear[data-of=paper]{background:linear-gradient(120deg,#f6f3ec,#dcd7cc)}
+.c-gnear canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+/* Cut into it: dark inside, and the lower edge catches the light */
+.c-gnear h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,7.4rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:9ch;text-shadow:0 1.5px .5px rgb(255 255 255/.55)}.c-gnear p{margin:18px 0 0;max-width:30ch;font-size:var(--text-3);font-weight:550;line-height:1.36}
+.c-gnear .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.c-gnear fieldset{position:relative;display:flex;min-width:0;margin:0;padding:4px;border:0;border-radius:99px;background:rgb(255 255 255/.22);box-shadow:inset 0 1px 3px rgb(0 0 0/.42),inset 0 6px 12px -4px rgb(0 0 0/.24),0 1px 0 rgb(255 255 255/.5)}.c-gnear legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-gnear label{position:relative;flex:1;display:grid;place-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-gnear input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-gnear label:has(:checked){background:linear-gradient(rgb(255 255 255/.94),rgb(255 255 255/.8));box-shadow:inset 0 1px 1px #fff,0 1px 2px rgb(0 0 0/.3),0 6px 12px -5px rgb(0 0 0/.5)}
+.c-gnear .go{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);background:linear-gradient(#3b3734,#14110f);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 12px 22px -10px rgb(0 0 0/.8)}.c-gnear .go:active{scale:.965}
+.c-gnear .go:focus-visible,.c-gnear label:has(:focus-visible){outline:3px solid #14110f;outline-offset:3px}
+@container (max-width:34rem){.c-gnear :is(fieldset,.go){flex:1 1 100%}.c-gnear h2{font-size:14.500cqi}}
+@media (prefers-reduced-motion:reduce){.c-gnear *{transition:none!important}}
+</style>
+<section class="c-gnear" data-of="steel" aria-label="Name plates">
+  <canvas aria-hidden="true"></canvas>
+  <div><h2>Your name, for good</h2><p>Steel for the gate, copper for the door, paper for the table. Cut or pressed by hand.</p></div>
+  <div class="row"><fieldset><legend>Made of</legend><label><input type="radio" name="ground-near" value="steel" checked>Steel</label><label><input type="radio" name="ground-near" value="copper">Copper</label><label><input type="radio" name="ground-near" value="paper">Paper</label></fieldset><button type="button" class="go">Send us the name</button></div>
+</section>
+<script type="module">
+const FRAG = `#version 300 es
+precision highp float;uniform vec2 r;uniform vec3 l;uniform float a,b,f,k;out vec4 o;
+float R(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float N(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(R(i),R(i+vec2(1,0)),q.x),mix(R(i+vec2(0,1)),R(i+vec2(1,1)),q.x),q.y);}
+/* height of the hammered sheet: every blow leaves a shallow bowl */
+float C(vec2 p){p/=46.;vec2 i=floor(p),q=fract(p);float m=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y);vec2 d=g+vec2(R(i+g),R(i+g+7.7))*.8+.1-q;m=-log(exp(-9.*m)+exp(-9.*dot(d,d)))/9.;}return m*15.;}
+/* a flower pressed into cotton paper */
+float E(vec2 p,vec2 c){vec2 d=p-c;float s=length(d),n=atan(d.y,d.x),h=0.;for(float i=1.;i<4.;i++){float R0=i*r.y/k*.2,w=R0*(.62+.38*pow(abs(cos(n*4.+i*.785)),.7));h+=smoothstep(5.,-5.,s-w)*5.;h-=smoothstep(3.,0.,abs(s-w+9.))*1.2;}return h+smoothstep(16.,8.,s)*3.+N(p*.9)*.5+N(p*.23)*.7;}
+vec3 M(float m,vec2 p){vec2 L=l.xy-p;float d=length(L)/l.z,fall=1./(1.+d*d*.55);vec3 T=normalize(vec3(L,l.z));
+if(m<.5){float s=N(vec2(p.x*.012,p.y*1.1))*.6+N(vec2(p.x*.05+9.,p.y*2.3))*.4;vec3 t=normalize(vec3(1.,(s-.5)*.02,(s-.5)*.16)),h=normalize(T+vec3(0,0,1));float an=pow(max(0.,1.-pow(dot(t,h),2.)),70.);vec2 u=p*k/r;float sky=pow(max(0.,1.-abs(u.x-.06+(s-.5)*.05)*2.6),2.)*.16+pow(max(0.,1.-abs(u.x-.94+(s-.5)*.06)*3.2),2.)*.2;return vec3(.7,.72,.755)*(.66+.34*fall+(s-.5)*.34+.16*u.y)+sky+an*(.2+.8*fall)*vec3(.46,.45,.42);}
+if(m<1.5){float e=1.5,h=C(p);vec3 n=normalize(vec3(h-C(p+vec2(e,0)),h-C(p+vec2(0,e)),e*1.7)),H=normalize(T+vec3(0,0,1));float s=pow(max(0.,dot(n,H)),26.),g=max(0.,dot(n,T)),up=dot(n,normalize(vec3(-.3,.75,.58)));vec3 c=mix(vec3(.56,.29,.18),vec3(.9,.62,.47),smoothstep(-.35,.95,up))*(.86+.3*g*fall);return c+pow(max(0.,up),22.)*vec3(.12,.12,.12)+s*fall*vec3(.5,.46,.42)+N(p*.7)*.02;}
+vec2 c=r/k*(r.x>r.y?vec2(.76,.52):vec2(.62,.42));float e=1.2,h=E(p,c);vec3 n=normalize(vec3(h-E(p+vec2(e,0),c),h-E(p+vec2(0,e),c),e*2.2));return vec3(.97,.955,.925)*(.6+.44*max(0.,dot(n,T))*(.45+.55*fall));}
+void main(){vec2 p=gl_FragCoord.xy/k;vec3 c=mix(M(a,p),M(b,p),f);/* dark words need a floor to stand on */float y=dot(pow(c,vec3(2.2)),vec3(.2126,.7152,.0722));c*=pow(.5*(y+.26+sqrt((y-.26)*(y-.26)+.0016))/max(y,.004),.4545);o=vec4(c+(R(gl_FragCoord.xy)-.5)/200.,1);}`;
+const OF = ['steel', 'copper', 'paper'], REST = [[.7, .24], [.66, .3], [.5, .06]];
+for (const s of document.querySelectorAll('.c-gnear')) {
+  const cv = s.querySelector('canvas'); s.querySelector('fieldset').addEventListener('change', (e) => { s.dataset.of = e.target.value; });
+  const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl) { cv.remove(); s.classList.add('plain'); continue; }
+  const P = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); gl.attachShader(P, h); } gl.linkProgram(P); gl.useProgram(P); const U = (n) => gl.getUniformLocation(P, n);
+  const u = Object.fromEntries(['r', 'l', 'a', 'b', 'f', 'k'].map((n) => [n, U(n)])), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 1, H = 1, was = 0, now = 0, mix = 1, [x, y] = REST[0], vx = 0, vy = 0, tx = x, ty = y, raf = 0, last = 0, t;
+  const draw = () => { gl.uniform3f(u.l, x * W, (1 - y) * H, Math.min(W, H) * .42); gl.uniform1f(u.a, was); gl.uniform1f(u.b, now); gl.uniform1f(u.f, mix); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  /* A spring that is asked for another place in the middle of its way keeps its speed */
+  const step = (n) => { let dt = Math.min(.05, (n - last) / 1000); last = n; mix = Math.min(1, mix + dt * 3); if (calm.matches) { x = tx; y = ty; mix = 1; } else for (; dt > 0; dt -= .008) { const h = Math.min(.008, dt); vx += ((tx - x) * 90 - vx * 17) * h; vy += ((ty - y) * 90 - vy * 17) * h; x += vx * h; y += vy * h; } draw(); raf = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) + Math.abs(vy) > .002 || mix < 1 ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }, home = () => { clearTimeout(t); t = setTimeout(() => { [tx, ty] = REST[now]; go(); }, 700); };
+  s.addEventListener('pointermove', (e) => { clearTimeout(t); const b = s.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width; ty = (e.clientY - b.top) / b.height; go(); if (e.pointerType !== 'mouse') home(); }); s.addEventListener('pointerleave', home);
+  s.querySelector('fieldset').addEventListener('change', (e) => { was = now; now = OF.indexOf(e.target.value); mix = 0; if (!s.matches(':hover')) [tx, ty] = REST[now]; go(); });
+  new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; const k = Math.min(1.5, devicePixelRatio); cv.width = W * k; cv.height = H * k; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.r, cv.width, cv.height); gl.uniform1f(u.k, k); draw(); }).observe(s);
+}
+</script>

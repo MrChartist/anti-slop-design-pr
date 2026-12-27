@@ -1,0 +1,63 @@
+<!--
+id: dat-tree
+title: Folders, with what they weigh
+use: things inside things, three or four deep, when somebody looks for one of them or for the heaviest
+not: under about ten things; use a plain list. Choosing a place on a phone; go down one level at a time
+motion: a folder opens in 260ms and its weight stays beside its name; when something is taken off, the bars shrink on a spring
+keys: up and down go through what is open, right opens or goes in, left shuts or goes out, Home, End, letters find a name, star opens everything beside it
+-->
+<style>
+.c-dat-tree{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-dat-tree :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-tree :is(ul,ol){list-style:none}.c-dat-tree [hidden]{display:none!important}.c-dat-tree .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-tree button{touch-action:manipulation}
+.c-dat-tree .card{padding:clamp(20px,3.4cqi,38px) clamp(12px,2.2cqi,26px) clamp(14px,2.2cqi,26px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-dat-tree .head{padding-inline:clamp(8px,1.2cqi,12px)}.c-dat-tree .q{color:var(--muted);font-weight:500}.c-dat-tree h3{font:var(--display-weight) clamp(1.9rem,4.9cqi,3.1rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;margin:6px 0 22px;max-width:22ch;min-height:1.04em}
+.c-dat-tree .disk{display:flex;gap:3px;height:52px;padding:5px;border-radius:min(var(--r-s),18px);background:var(--well);box-shadow:var(--well-edge)}
+.c-dat-tree .disk i{flex:var(--n) 1 0;min-width:0;border-radius:4px;background:linear-gradient(rgb(255 255 255/.24),#0000 60%),color-mix(in oklab,var(--accent) 38%,var(--t));box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.18);transition:flex-grow .5s var(--ease-move),background-color .2s}.c-dat-tree .disk i:first-child{border-radius:min(var(--r-s),14px) 4px 4px min(var(--r-s),14px)}.c-dat-tree .disk i.on{background:linear-gradient(rgb(255 255 255/.24),#0000 60%),var(--accent)}.c-dat-tree .disk i.free{background:none;box-shadow:none}
+.c-dat-tree .cap{display:flex;justify-content:space-between;margin:8px 4px 20px;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-dat-tree [role=treeitem]{outline:none}
+.c-dat-tree .row{position:relative;display:grid;grid-template-columns:28px 26px minmax(6rem,1fr) minmax(0,15rem) 4.600rem;align-items:center;gap:0 10px;min-height:48px;padding:0 14px 0 calc(6px + var(--l)*26px);border-radius:min(var(--radius-control),16px);cursor:pointer;font-weight:500;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-dat-tree .row svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-dat-tree .row .turn{width:18px;height:18px;stroke-width:2.2;color:var(--muted);transition:rotate .26s var(--spring);justify-self:center}.c-dat-tree [aria-expanded=true]>.row .turn{rotate:90deg}
+.c-dat-tree .row .kind{color:color-mix(in oklab,var(--accent) 70%,var(--ink))}
+.c-dat-tree .row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.c-dat-tree .row>i{height:8px;border-radius:5px;background:var(--well);overflow:hidden}.c-dat-tree .row>i::before{content:"";display:block;height:100%;width:calc(var(--v)*100%);min-width:3px;border-radius:5px;background:color-mix(in oklab,var(--accent) 52%,var(--t));transition:width .5s var(--ease-move)}
+.c-dat-tree [aria-selected=true]>.row{background:var(--soft);box-shadow:var(--soft-edge);font-weight:600}.c-dat-tree [aria-selected=true]>.row>i::before{background:var(--accent)}
+.c-dat-tree [role=treeitem]:focus-visible>.row{outline:3px solid var(--ink);outline-offset:3px;outline-offset:-1px}
+.c-dat-tree [role=group]{overflow:hidden;interpolate-size:allow-keywords;margin:0 -8px;padding:0 8px;transition:height .26s var(--ease-out),opacity .2s}.c-dat-tree [aria-expanded=false]>[role=group]{height:0;opacity:0;visibility:hidden;transition:height .22s var(--ease-out),opacity .12s,visibility 0s .22s}
+.c-dat-tree .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;min-height:64px;margin-top:16px;padding:7px 7px 7px 22px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}.c-dat-tree .foot p{font-weight:500}
+.c-dat-tree .foot button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dat-tree .foot button:active{scale:.965;box-shadow:var(--soft-down)}.c-dat-tree .foot button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-dat-tree .foot button:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-dat-tree .foot button{min-height:50px;padding:0 24px}
+@container (max-width:38rem){.c-dat-tree .row{grid-template-columns:22px 24px minmax(0,1fr) auto;gap:0 8px;padding:6px 12px 6px calc(2px + var(--l)*16px);min-height:54px}.c-dat-tree .row>i{grid-area:2/3/3/5;height:5px;margin-top:3px}.c-dat-tree .foot{padding:16px}.c-dat-tree .foot button{width:100%}}
+@media (hover:hover){.c-dat-tree .row:hover{background-color:color-mix(in srgb,var(--ink) 5%,#0000)}}
+@media (forced-colors:active){.c-dat-tree .row>i::before,.c-dat-tree .disk i{forced-color-adjust:none}.c-dat-tree [aria-selected=true]>.row{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-dat-tree *,.c-dat-tree ::before{transition:none!important}}
+</style>
+<section class="c-dat-tree"><div class="card">
+  <div class="head"><p class="q" id="dat-tree-q">What is filling this computer?</p><h3 role="status"></h3><div class="disk" aria-hidden="true"></div><div class="cap" aria-hidden="true"><span></span><span></span></div></div>
+  <ul role="tree" aria-label="Folders, with their size"></ul>
+  <div class="foot"><p></p><button type="button"></button></div>
+</div></section>
+<script type="module">
+// Sample disk, in gigabytes. Only the last things have a size; a folder weighs what is in it.
+const DISK = 750, HOME = [['Films', [['The island, raw', 214], ['Eightieth birthday', 37]]], ['Pictures', [['2023', 48], ['2024', 71], ['2025', 96]]], ['Old phone', 64], ['Music', [['Records', 22], ['Voice notes', 3]]], ['Work', [['Invoices', 1], ['Archive', [['2019', 4], ['2020', 6]]]]]];
+const FOLDER = '<path d="M3.500 7.500a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>', FILE = '<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 15l4.500-4 4 3.500 2.500-2 5 4"/>';
+for (const s of document.querySelectorAll('.c-dat-tree')) {
+  const $ = (q) => s.querySelector(q), tree = $('[role=tree]'), away = new Set(), nodes = [];
+  const build = ([name, inside], level, up) => { const n = { name, up, el: document.createElement('li'), kids: [], own: Array.isArray(inside) ? 0 : inside }; nodes.push(n); n.el.role = 'treeitem'; n.el.ariaLevel = level + 1; n.el.tabIndex = -1; const folder = Array.isArray(inside); n.el.innerHTML = `<div class="row" style="--l:${level}">${folder ? '<svg class="turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.500l6.500 6.500L9 18.500"/></svg>' : '<span></span>'}<svg class="kind" viewBox="0 0 24 24" aria-hidden="true">${folder ? FOLDER : FILE}</svg><span class="name"></span><i></i><b></b></div>`; n.row = n.el.firstChild; n.row.querySelector('.name').textContent = name; if (folder) { n.el.ariaExpanded = String(name === 'Films'); const g = document.createElement('ul'); g.role = 'group'; n.el.append(g); for (const k of inside) { const c = build(k, level + 1, n); n.kids.push(c); g.append(c.el); } } return n; };
+  const top = HOME.map((h) => build(h, 0)); tree.append(...top.map((n) => n.el)); const weigh = (n) => away.has(n) ? 0 : n.kids.length ? n.kids.reduce((t, k) => t + weigh(k), 0) : n.own, leaves = () => nodes.filter((n) => !n.kids.length); let on = nodes.find((n) => n.own === 214);
+  $('.disk').innerHTML = top.map(() => '<i></i>').join('') + '<i class="free"></i>';
+  const paint = () => {
+    const all = top.reduce((t, n) => t + weigh(n), 0), big = leaves().reduce((a, b) => weigh(b) > weigh(a) ? b : a); let root = on; while (root.up) root = root.up;
+    $('h3').textContent = `${big.name}: ${weigh(big)} of ${all} GB.`; [...$('.disk').children].forEach((i, k) => { i.style.setProperty('--n', top[k] ? Math.max(weigh(top[k]), .01) : DISK - all); i.classList.toggle('on', top[k] === root); }); $('.cap span').textContent = `${root.name}, ${weigh(root)} GB`; $('.cap span+span').textContent = `${DISK - all} GB free`;
+    for (const n of nodes) { const w = weigh(n), gone = away.has(n) || (n.up && away.has(n.up)); n.row.style.setProperty('--v', w / all); n.row.querySelector('b').textContent = gone && !w ? 'Away' : `${w} GB`; n.el.ariaSelected = String(n === on); n.el.tabIndex = n === on ? 0 : -1; n.el.ariaLabel = `${n.name}, ${w ? `${w} gigabytes` : 'moved to the shelf drive'}`; }
+    const w = on.kids.length ? on.kids.reduce((t, k) => t + (k.own || weigh(k)), 0) : on.own; $('.foot p').textContent = away.has(on) ? `${on.name} is on the shelf drive.` : `Without ${on.name}: ${DISK - all + weigh(on)} GB free.`; $('.foot button').textContent = away.has(on) ? 'Bring it back' : 'Move it to the shelf drive'; $('.foot button').disabled = !w;
+  };
+  const pick = (n, focus = true) => { on = n; paint(); if (focus) n.el.focus({ preventScroll: false }); }, open = (n, v) => { if (n.kids.length) n.el.ariaExpanded = String(v); }, isOpen = (n) => n.el.ariaExpanded === 'true', seen = () => nodes.filter((n) => { for (let u = n.up; u; u = u.up) if (!isOpen(u)) return false; return true; });
+  tree.addEventListener('click', (e) => { const n = nodes.find((x) => x.row === e.target.closest('.row')); if (!n) return; if (n.kids.length && (e.target.closest('.turn') || n === on || !isOpen(n))) open(n, !isOpen(n)); pick(n); });
+  tree.addEventListener('keydown', (e) => { const l = seen(), i = l.indexOf(on), k = e.key; if (e.ctrlKey || e.metaKey || e.altKey) return; let to;
+    if (k === 'ArrowDown') to = l[i + 1]; else if (k === 'ArrowUp') to = l[i - 1]; else if (k === 'Home') to = l[0]; else if (k === 'End') to = l.at(-1); else if (k === 'ArrowRight') { if (on.kids.length && !isOpen(on)) open(on, true); else to = on.kids[0]; } else if (k === 'ArrowLeft') { if (on.kids.length && isOpen(on)) open(on, false); else to = on.up; } else if (k === 'Enter' || k === ' ') { if (on.kids.length) open(on, !isOpen(on)); } else if (k === '*') { for (const n of on.up ? on.up.kids : top) open(n, true); } else if (/^\S$/.test(k)) to = [...l.slice(i + 1), ...l.slice(0, i + 1)].find((n) => n.name.toLowerCase().startsWith(k.toLowerCase())); else return;
+    e.preventDefault(); if (to) pick(to); });
+  $('.foot button').onclick = () => { away.has(on) ? away.delete(on) : away.add(on); paint(); }; paint();
+}
+</script>

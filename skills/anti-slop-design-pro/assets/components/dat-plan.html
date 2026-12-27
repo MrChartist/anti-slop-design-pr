@@ -1,0 +1,88 @@
+<!--
+id: dat-plan
+title: A plan that answers while you move it
+use: five to fifteen jobs over weeks that wait for one another, with a day everything must be ready by
+not: one person's appointments; use a day. Jobs whose length nobody knows; use a board
+motion: a bar follows the hand, clicks to whole days and settles on a spring in 380ms; the answer changes as it moves
+keys: arrows up and down go through the jobs; left and right move one by a day, with Shift they change its length; the four buttons below do the same
+-->
+<style>
+.c-dat-plan{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-dat-plan :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-plan :is(ul,ol){list-style:none}.c-dat-plan [hidden]{display:none!important}.c-dat-plan .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-plan button{touch-action:manipulation}
+.c-dat-plan .card{padding:clamp(20px,3.4cqi,38px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-dat-plan .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}.c-dat-plan .top>.as{grid-area:1/2}.c-dat-plan .top>:is(h2,h3){grid-column:1/-1}
+.c-dat-plan .q{color:var(--muted);font-weight:500;text-wrap:balance}
+.c-dat-plan h3{font:var(--display-weight) clamp(1.9rem,4.9cqi,3.1rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;min-height:1.04em}
+.c-dat-plan .as{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dat-plan .as:active{scale:.965;box-shadow:var(--soft-down)}.c-dat-plan .as:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-dat-plan .as:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-dat-plan .as{font-size:var(--text-1);padding:0 16px 0 13px;flex:none}.c-dat-plan .as svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-dat-plan .tbl{overflow:auto;overscroll-behavior:contain;border-radius:12px}.c-dat-plan .tbl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-dat-plan .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--text-1);font-weight:500}.c-dat-plan .tbl caption{text-align:left;color:var(--muted);padding:12px 0 8px}
+.c-dat-plan .tbl :is(th,td){padding:0 10px;height:38px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,#0000)}.c-dat-plan .tbl :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-plan .tbl thead th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted)}.c-dat-plan .tbl tbody th{font-weight:600}
+.c-dat-plan .fig{margin-top:22px}
+.c-dat-plan .time{position:relative;--w:9.500rem}
+.c-dat-plan .weeks{display:grid;grid-template-columns:repeat(5,1fr);margin-left:var(--w);font-size:var(--text-1);font-weight:600;color:var(--muted)}.c-dat-plan .weeks span{padding:0 0 8px 6px;border-left:1px solid color-mix(in srgb,var(--ink) 16%,#0000);white-space:nowrap}
+.c-dat-plan .field{position:absolute;inset:26px 0 0 var(--w);pointer-events:none}.c-dat-plan .field i{position:absolute;inset-block:0;left:calc(var(--d)/35*100%);width:calc(var(--n,2)/35*100%);background:color-mix(in srgb,var(--ink) 4.500%,#0000)}
+.c-dat-plan .field .wk{width:0;border-left:1px solid color-mix(in srgb,var(--ink) 12%,#0000);background:none}
+.c-dat-plan .now,.c-dat-plan .goal{position:absolute;inset-block:0;width:0;border-left:2px solid var(--ink)}.c-dat-plan .goal{border-left:2px dashed color-mix(in oklab,var(--ink) 62%,#0000)}
+.c-dat-plan .now{left:calc(7/35*100%)}.c-dat-plan .goal{left:calc(29/35*100%)}.c-dat-plan :is(.now,.goal) span{position:absolute;bottom:-30px;left:0;translate:-50% 0;padding:3px 10px;font-size:var(--text-1);font-weight:600;white-space:nowrap;border-radius:min(var(--radius-control),99px)}.c-dat-plan .now span{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-dat-plan .goal span{background:var(--surface);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 50%,#0000)}
+.c-dat-plan .row{position:relative;display:grid;grid-template-columns:var(--w) minmax(0,1fr);align-items:center;height:54px;font-weight:600}
+.c-dat-plan .row>span{padding-right:12px;line-height:1.2}
+.c-dat-plan .lane{position:relative;height:100%}
+.c-dat-plan .bar{all:unset;box-sizing:border-box;position:absolute;top:8px;height:38px;left:calc(var(--s)/35*100%);width:calc(var(--n)/35*100%);cursor:grab;touch-action:none;transition:left var(--t-spring) var(--spring),width var(--t-spring) var(--spring);-webkit-tap-highlight-color:transparent}
+.c-dat-plan .bar{isolation:isolate}.c-dat-plan .bar::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;width:max(100%,44px);height:46px}
+.c-dat-plan .bar::before{content:"";position:absolute;inset:0 1px;border-radius:min(var(--radius-control),13px);--done:calc((7 - var(--s))/var(--n)*100%);background:linear-gradient(rgb(255 255 255/.3),#0000 60%),linear-gradient(90deg,color-mix(in oklab,var(--ink) 58%,var(--surface)) var(--done),color-mix(in oklab,var(--accent) 40%,var(--t)) var(--done));box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.22),0 6px 10px -5px rgb(0 0 0/.3);transition:box-shadow .2s}
+.c-dat-plan .bar.on::before{background:linear-gradient(rgb(255 255 255/.22),#0000 60%),linear-gradient(90deg,color-mix(in oklab,var(--ink) 72%,var(--surface)) var(--done),var(--accent) var(--done))}
+.c-dat-plan .bar.held{cursor:grabbing;z-index:2}.c-dat-plan .bar.held::before{box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 2px 4px rgb(0 0 0/.22),0 16px 22px -8px rgb(0 0 0/.42)}
+.c-dat-plan .bar:focus-visible::before{outline:3px solid var(--ink);outline-offset:3px}
+.c-dat-plan .bar.clash::after{content:"";position:absolute;inset:0 1px;border-radius:min(var(--radius-control),13px);box-shadow:inset 0 0 0 2.5px var(--wrong)}
+.c-dat-plan .bar i{position:absolute;inset-block:-3px;width:22px;cursor:ew-resize;z-index:1}.c-dat-plan .bar i::before{content:"";position:absolute;top:14px;bottom:14px;left:9px;width:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 55%,#0000)}.c-dat-plan .bar.on i::before{background:var(--accent-ink);opacity:.8}.c-dat-plan .bar i.l{left:-4px}.c-dat-plan .bar i.r{right:-4px}.c-dat-plan .bar.short i::before,.c-dat-plan .bar.begun .l,.c-dat-plan .bar.over i{display:none}.c-dat-plan .bar.over{cursor:default}
+.c-dat-plan .desk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 22px;margin-top:58px;padding:10px 10px 10px 22px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-dat-plan .desk p{font-weight:600;min-width:11rem}.c-dat-plan .desk small{display:block;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-dat-plan .desk div{display:flex;flex-wrap:wrap;gap:8px 18px}.c-dat-plan .desk .pair{flex-wrap:nowrap;align-items:center;gap:8px!important;font-size:var(--text-1);font-weight:600}
+.c-dat-plan .desk button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dat-plan .desk button:active{scale:.965;box-shadow:var(--soft-down)}.c-dat-plan .desk button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-dat-plan .desk button:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-dat-plan .pair button{width:44px;padding:0}.c-dat-plan .desk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-dat-plan .desk button:disabled{opacity:.45;cursor:default}
+@container (max-width:44rem){.c-dat-plan .time{--w:0px}.c-dat-plan .row{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:66px;font-size:var(--text-1)}.c-dat-plan .row>span{justify-self:start;margin:4px 0 0 calc(var(--s)/35*100%);padding:0 4px 0 2px;z-index:1;background:color-mix(in oklab,var(--surface) 84%,#0000);border-radius:5px}.c-dat-plan h3{min-height:2.08em}.c-dat-plan .bar{top:3px;height:34px}.c-dat-plan .bar i{width:16px}.c-dat-plan .weeks span{padding-left:4px;font-size:.8125rem}.c-dat-plan .desk{padding:16px}.c-dat-plan .desk p{width:100%}.c-dat-plan .desk .pair{flex:1 1 40%;display:grid;grid-template-columns:1fr 1fr;row-gap:4px!important}.c-dat-plan .pair span{grid-row:1;grid-column:1/-1;text-align:center}.c-dat-plan .pair button{width:100%}.c-dat-plan .desk>div{width:100%}.c-dat-plan .desk .back{width:100%}}
+@media (forced-colors:active){.c-dat-plan .bar::before{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-dat-plan *{transition:none!important}}
+</style>
+<figure class="c-dat-plan"><div class="card">
+  <div class="top"><p class="q">Can the café open on Tuesday 31 March?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3 role="status"></h3></div>
+  <div class="fig"><div class="time"><div class="weeks" aria-hidden="true"></div><div class="field" aria-hidden="true"><div class="goal"><span>Opening</span></div><div class="now"><span>Today</span></div></div><div class="rows" role="group" aria-label="Jobs. Left and right move one by a day, with Shift they change its length."></div></div>
+    <div class="desk"><p></p><div><div class="pair"><button type="button" data-m="-1" aria-label="A day earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7l-5 5 5 5"/></svg></button><span>Start</span><button type="button" data-m="1" aria-label="A day later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5"/></svg></button></div><div class="pair"><button type="button" data-n="-1" aria-label="A day shorter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><span>Length</span><button type="button" data-n="1" aria-label="A day longer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div><button type="button" class="back">Put it all back</button></div></div></div>
+  <div class="tbl" tabindex="0" role="region" aria-label="The plan, as a table" hidden></div>
+</div></figure>
+<script type="module">
+const table = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const flip = (s, get) => { const b = s.querySelector('.as'), f = s.querySelector('.fig'), t = s.querySelector('.tbl'), draw = () => { if (!t.hidden) t.innerHTML = get(); }; b.onclick = () => { const on = t.hidden; if (on) t.style.height = `${Math.max(f.offsetHeight, 320)}px`; t.hidden = !on; f.hidden = on; b.lastChild.textContent = on ? 'Chart' : 'Table'; draw(); }; return draw; };
+// Sample plan. Day 0 is Monday 2 March 2026; each job has its first day, its length, and the job it waits for.
+const JOBS = [['The floor', 0, 5, -1], ['Wiring', 3, 6, -1], ['Paint', 9, 4, 1], ['The counter', 13, 7, 2], ['The oven', 20, 2, 3], ['A trial week', 22, 5, 4]], DAYS = 35, TODAY = 7, OPEN = 29, WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const day = (d, o = { day: 'numeric', month: 'short' }) => new Date(Date.UTC(2026, 2, 2 + d)).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }), word = (n) => WORD[n] || n, days = (n) => `${word(n)} day${n === 1 ? '' : 's'}`;
+for (const s of document.querySelectorAll('.c-dat-plan')) {
+  const $ = (q) => s.querySelector(q), rows = $('.rows'); let jobs = JOBS.map((j) => [...j]), on = 2;
+  $('.weeks').innerHTML = [0, 7, 14, 21, 28].map((d) => `<span>${day(d)}</span>`).join(''); $('.field').insertAdjacentHTML('afterbegin', [0, 7, 14, 21, 28].map((d) => `<i style="--d:${d + 5}"></i><i class="wk" style="--d:${d}"></i>`).join(''));
+  rows.innerHTML = JOBS.map(([n]) => `<div class="row"><span>${n}</span><div class="lane"><button type="button" class="bar"><i class="l"></i><i class="r"></i></button></div></div>`).join(''); const bars = [...s.querySelectorAll('.bar')];
+  const draw = flip(s, () => table('Six jobs before the café opens on 31 March.', ['Job', 'Begins', 'Ends', 'Days', 'Waits for'], jobs.map(([n, a, l, w]) => [n, day(a), day(a + l - 1), l, w < 0 ? 'Nothing' : jobs[w][0]])));
+  // The answer: first whether anything starts before what it waits for, then how the last day lies against the opening.
+  const paint = () => {
+    const clash = jobs.findIndex(([, a, , w]) => w >= 0 && a < jobs[w][1] + jobs[w][2]), last = jobs.reduce((m, j) => j[1] + j[2] > m[1] + m[2] ? j : m), spare = OPEN - last[1] - last[2], low = (n) => n[0].toLowerCase() + n.slice(1);
+    const say = clash >= 0 ? `No. ${jobs[clash][0]} begins before ${low(jobs[jobs[clash][3]][0])} is done.` : spare > 0 ? `Yes, with ${days(spare)} to spare.` : spare === 0 ? 'Yes, but without a day to spare.' : `No. ${last[0]} ends ${days(-spare)} too late.`; if ($('h3').textContent !== say) $('h3').textContent = say;
+    bars.forEach((b, i) => { const [n, a, l] = jobs[i]; b.style.setProperty('--s', a); b.closest('.row').style.setProperty('--s', a); b.classList.toggle('over', JOBS[i][1] + JOBS[i][2] <= TODAY); b.style.setProperty('--n', l); b.classList.toggle('on', i === on); b.classList.toggle('clash', i === clash); b.classList.toggle('short', l < 3); b.classList.toggle('begun', a < TODAY); b.tabIndex = i === on ? 0 : -1; b.ariaLabel = `${n}: ${day(a)} to ${day(a + l - 1)}, ${l} day${l > 1 ? 's' : ''}`; b.ariaCurrent = i === on ? 'true' : null; });
+    const [n, a, l] = jobs[on], set = (q, v) => { $(q).disabled = v; }; $('.desk p').innerHTML = `${n}<small>${day(a, { weekday: 'short', day: 'numeric', month: 'short' })} to ${day(a + l - 1, { weekday: 'short', day: 'numeric', month: 'short' })}, ${days(l)}</small>`;
+    set('[data-m="-1"]', !can(on, a - 1, l)); set('[data-m="1"]', !can(on, a + 1, l)); set('[data-n="-1"]', !can(on, a, l - 1)); set('[data-n="1"]', !can(on, a, l + 1)); set('.back', String(jobs) === String(JOBS)); draw();
+  };
+  // What has begun cannot begin on another day, and nothing can end before today.
+  const can = (i, a, l) => { const j = jobs[i], begun = JOBS[i][1] < TODAY; return JOBS[i][1] + JOBS[i][2] > TODAY && l >= 1 && a >= 0 && a + l <= DAYS && (begun ? a === j[1] && a + l >= TODAY : a >= TODAY); };
+  const move = (a, l) => { if (can(on, a, l) && (jobs[on][1] !== a || jobs[on][2] !== l)) { jobs[on][1] = a; jobs[on][2] = l; paint(); } };
+  for (const b of s.querySelectorAll('[data-m],[data-n]')) b.onclick = () => { const [, a, l] = jobs[on]; b.dataset.m ? move(a + +b.dataset.m, l) : move(a, l + +b.dataset.n); }; $('.back').onclick = () => { jobs = JOBS.map((j) => [...j]); paint(); bars[on].focus({ preventScroll: true, focusVisible: false }); };
+  bars.forEach((b, i) => { let hold;
+    b.addEventListener('focus', () => { if (on !== i) { on = i; paint(); } });
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); on = i; b.focus({ preventScroll: true, focusVisible: false }); b.setPointerCapture(e.pointerId); const [, a, l] = jobs[i]; hold = { x: e.clientX, a, l, w: b.parentNode.offsetWidth / DAYS, end: e.target.className }; b.classList.add('held'); paint(); });
+    b.addEventListener('pointermove', (e) => { if (!hold) return; let d = Math.round((e.clientX - hold.x) / hold.w); const { a, l, end } = hold, begun = JOBS[i][1] < TODAY; if (end === 'r' || begun) { d = Math.max(1 - l, Math.min(DAYS - a - l, d)); move(a, l + d); } else if (end === 'l') { d = Math.max(TODAY - a, Math.min(l - 1, d)); move(a + d, l - d); } else { d = Math.max(TODAY - a, Math.min(DAYS - a - l, d)); move(a + d, l); } });
+    b.addEventListener('lostpointercapture', () => { hold = null; b.classList.remove('held'); });
+    b.addEventListener('keydown', (e) => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key], to = { ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: bars.length - 1 }[e.key]; if (by) { e.preventDefault(); const [, a, l] = jobs[i]; e.shiftKey ? move(a, l + by) : move(a + by, l); } else if (bars[to]) { e.preventDefault(); bars[to].focus(); } }); });
+  paint();
+}
+</script>

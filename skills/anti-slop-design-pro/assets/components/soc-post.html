@@ -1,0 +1,61 @@
+<!--
+id: soc-post
+title: A post on your own page
+use: news in a few lines with a picture, where people may answer under it
+not: long writing, which wants a page to itself; or hundreds of answers
+motion: your answer slides in at the end of the list, 380ms; taking it back closes the gap again
+keys: Tab to the field, Ctrl or Cmd with Enter sends; the new answer can be reached and taken back
+picture: taken by whoever wrote it, large enough to look at
+-->
+<style>
+.c-soc-post{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-post article{display:grid;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-soc-post figure{position:relative;margin:0;min-height:clamp(22rem,96cqi,30rem);overflow:hidden;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:#000}
+.c-soc-post figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-soc-post figcaption{position:absolute;left:16px;bottom:16px;padding:9px 18px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500;font-size:var(--text-1)}
+.c-soc-post .w{display:grid;align-content:start;gap:16px;padding:clamp(22px,4cqi,44px) clamp(10px,4cqi,44px) clamp(12px,3cqi,32px)}
+.c-soc-post p{margin:0}.c-soc-post .when{font-weight:500;color:var(--muted)}
+.c-soc-post h2{margin:0;font:var(--display-weight) clamp(2.1rem,5.4cqi,3.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-post .text{display:grid;gap:.8em;max-width:46ch;font-size:clamp(1.0625rem,1.9cqi,1.1875rem);line-height:1.55;text-wrap:pretty}
+.c-soc-post h3{margin:14px 0 0;font-size:var(--text-2);font-weight:600}
+.c-soc-post ol{display:grid;margin:0;padding:0;list-style:none}
+.c-soc-post li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;transition:opacity .26s,translate .38s var(--spring)}
+.c-soc-post .me{display:grid;place-items:center;width:44px;height:44px;border-radius:min(var(--radius-control),50%);background:linear-gradient(rgb(255 255 255/.26),#0000),var(--p,var(--color-1));color:var(--pi,var(--color-1-ink));box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 3px 6px -2px rgb(0 0 0/.4);font-weight:600;font-size:1.0625rem}
+.c-soc-post li:nth-child(even) .me{--p:var(--color-2,var(--accent));--pi:var(--color-2-ink,var(--accent-ink))}.c-soc-post .own .me{--p:var(--ink);--pi:var(--ground)}
+.c-soc-post li>div{line-height:1.45;overflow-wrap:anywhere}.c-soc-post li b{font-weight:600}.c-soc-post li small{font-size:var(--text-1);color:var(--muted);font-weight:500;margin-left:6px}
+.c-soc-post button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;place-items:center;min-height:48px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;transition:scale .35s var(--spring),box-shadow .18s}
+.c-soc-post button:active{scale:.96}
+.c-soc-post li button{min-height:44px;padding:0 16px;background:var(--soft);box-shadow:var(--soft-edge);font-size:var(--text-1);align-self:center}
+.c-soc-post form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;padding:6px;border-radius:min(var(--radius-control),31px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-post form:focus-within{box-shadow:var(--well-edge),inset 0 0 0 2px var(--ink)}
+.c-soc-post textarea{box-sizing:border-box;width:100%;min-height:50px;max-height:9rem;padding:13px 10px 11px 18px;border:0;resize:none;background:none;color:var(--ink);font:500 1.0625rem/1.5 var(--font-body);field-sizing:content;outline:0}
+.c-soc-post textarea::placeholder{color:var(--muted);opacity:1}
+.c-soc-post form button{min-height:50px;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-soc-post form button:active{box-shadow:var(--dim-down)}
+.c-soc-post [role=status]{min-height:1.5em;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-soc-post button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-soc-post li button:hover{box-shadow:var(--soft-over)}}
+@starting-style{.c-soc-post .own{opacity:0;translate:0 18px}}
+@container (min-width:52rem){.c-soc-post article{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.c-soc-post figure{min-height:42rem}}
+@media (forced-colors:active){.c-soc-post :is(button,.me){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-soc-post :is(li,button){transition:none}}
+</style>
+<section class="c-soc-post"><article aria-labelledby="soc-post-h">
+  <figure><img src="pictures/green-1.webp" alt="A straight path between tall pines, running into mist"><figcaption>The pine walk, this morning</figcaption></figure>
+  <div class="w"><p class="when"><time></time></p><h2 id="soc-post-h">The path is open again</h2>
+    <div class="text"><p>The storm put eleven trees across it, and the last one went yesterday at four. You can walk the whole round again, about fifty minutes.</p><p>Take boots. The low end is still a stream that thinks it is a path.</p></div>
+    <h3></h3>
+    <ol><li><span class="me" aria-hidden="true">T</span><div><b>Tove</b><small>2 hours ago</small><br>Is the little bridge still there?</div></li><li><span class="me" aria-hidden="true">B</span><div><b>Bram</b><small>1 hour ago</small><br>It is. Crossed it at nine, with a very wet dog.</div></li></ol>
+    <form><textarea rows="1" maxlength="280" aria-label="Your answer" placeholder="Say something back"></textarea><button type="submit">Send</button></form><p role="status"></p></div>
+</article></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-soc-post')) {
+  const $ = (q) => s.querySelector(q), list = $('ol'), text = $('textarea'), say = $('[role=status]'), lang = document.documentElement.lang || undefined, calm = matchMedia('(prefers-reduced-motion:reduce)'), WORDS = ['Nobody has answered yet', 'One answer', 'Two answers', 'Three answers', 'Four answers'];
+  const now = new Date(); $('time').dateTime = now.toISOString().slice(0, 10); $('time').textContent = now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+  const count = () => { const n = list.children.length; $('h3').textContent = WORDS[n] ?? `${n} answers`; }; count();
+  const send = () => { const t = text.value.trim(); if (!t) { say.textContent = 'There is nothing in it yet.'; return text.focus(); }
+    const li = document.createElement('li'); li.className = 'own'; li.innerHTML = '<span class="me" aria-hidden="true">Y</span><div><b>You</b><small>just now</small><br></div><button type="button">Take back</button>'; li.querySelector('div').append(t); list.append(li); text.value = ''; count(); say.textContent = 'It is under the post now.'; li.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); s.dispatchEvent(new CustomEvent('answered', { bubbles: true, detail: t }));
+    // Taken back means back in the field: words are not thrown away.
+    li.querySelector('button').addEventListener('click', async () => { const h = li.offsetHeight; if (!calm.matches) await li.animate([{ height: `${h}px`, opacity: 1, overflow: 'hidden' }, { height: 0, paddingBlock: 0, opacity: 0, overflow: 'hidden' }], { duration: 260, easing: 'cubic-bezier(.3,.7,.1,1)' }).finished.catch(() => {}); li.remove(); count(); if (!text.value) text.value = t; text.focus(); say.textContent = 'Taken back. Your words are in the field again.'; }); };
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); send(); }); text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+}
+</script>

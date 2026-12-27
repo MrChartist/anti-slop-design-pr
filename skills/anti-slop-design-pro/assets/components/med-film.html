@@ -1,0 +1,65 @@
+<!--
+id: med-film
+title: A film with its own controls, in chapters
+use: one film worth watching, on a page of your own
+not: a film that plays behind words by itself; that needs one stop button and nothing more
+motion: the controls leave after two and a half seconds without a move and return at once with the hand, a key or a finger
+keys: Space or K plays and stops, arrows five seconds, up and down go to the next chapter, F fills the screen, P puts it in a small window
+picture: a still from the film, shown until it plays
+-->
+<style>
+.c-med-film{container-type:inline-size;font-family:var(--font-body)}
+.c-med-film .in{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9.500;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;outline:0}
+.c-med-film video{position:absolute;inset:0;width:100%;height:104%;object-fit:cover;z-index:-2}
+.c-med-film .in::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.42),#0000 34%,#0000 56%,rgb(0 0 0/.6))}
+.c-med-film .in::after,.c-med-film :is(h2,.dock){transition:opacity .25s,translate .35s var(--ease-out)}
+.c-med-film .gone::after,.c-med-film .gone :is(h2,.dock){opacity:0}.c-med-film .gone .dock{translate:0 14px}.c-med-film .gone h2{translate:0 -10px}.c-med-film .gone{cursor:none}
+.c-med-film h2{position:absolute;left:clamp(20px,4cqi,44px);top:clamp(20px,4cqi,40px);margin:0;max-width:10ch;font:var(--display-weight) clamp(2.1rem,7cqi,5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.5);pointer-events:none}
+.c-med-film button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:grid;place-items:center;border-radius:min(var(--radius-control),50%);transition:scale .35s var(--spring),background-color .15s}.c-med-film button:active{scale:.92}
+.c-med-film svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-med-film svg.s{fill:currentColor;stroke:none}
+.c-med-film .dock{position:absolute;left:clamp(10px,2cqi,22px);right:clamp(10px,2cqi,22px);bottom:clamp(10px,2cqi,22px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.6cqi,18px);align-items:center;padding:clamp(8px,1cqi,12px);border-radius:min(var(--r-l),46px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-med-film .play{width:60px;height:60px;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}.c-med-film .play .b,.c-med-film .on .play .a{display:none}.c-med-film .on .play .b{display:block}
+.c-med-film .dock .o{width:48px;height:48px}.c-med-film .ways{display:flex}
+.c-med-film .mid{display:grid;gap:0;min-width:0}.c-med-film .say{display:flex;justify-content:space-between;gap:16px;margin:0;font-weight:600;font-variant-numeric:tabular-nums}.c-med-film .say span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* The line is cut where a chapter begins. */
+.c-med-film .line{position:relative;display:flex;gap:4px;height:32px;align-items:center}.c-med-film .line i{position:relative;height:7px;overflow:hidden;border-radius:9px;background:rgb(255 255 255/.32);transition:height .2s var(--ease-out)}.c-med-film .line i::before{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;scale:var(--p,0) 1}
+.c-med-film .line input{position:absolute;inset:-6px 0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer;touch-action:none}.c-med-film .line:has(:focus-visible){outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.c-med-film .tip{position:absolute;bottom:calc(100% + 16px);left:var(--x,0);translate:-50% 0;padding:7px 15px;border-radius:99px;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5);font-weight:600;font-size:var(--text-1);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.c-med-film [hidden]{display:none}.c-med-film button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover){.c-med-film .dock .o:hover{background:rgb(255 255 255/.18)}.c-med-film .line:hover i{height:11px}.c-med-film .line:hover .tip{opacity:1}}
+.c-med-film .in:fullscreen{border-radius:0}.c-med-film .in:fullscreen video{height:100%;object-fit:contain}
+@container (max-width:40rem){.c-med-film .in{aspect-ratio:4/5}.c-med-film video{object-position:62% 50%}.c-med-film .dock{grid-template-columns:auto minmax(0,1fr)}.c-med-film .mid{grid-column:1/-1;grid-row:1;padding:4px 10px 0}.c-med-film .ways{justify-self:end}}
+@media (forced-colors:active){.c-med-film button{border:1px solid ButtonText}.c-med-film .line i::before{background:Highlight;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-med-film .in::after,.c-med-film :is(h2,.dock,button,.line i,.tip){transition:none}.c-med-film .gone :is(h2,.dock){translate:none}}
+</style>
+<section class="c-med-film" aria-labelledby="med-film-h"><div class="in">
+  <video src="pictures/earth.mp4" poster="pictures/earth.webp" playsinline muted preload="metadata" aria-label="The edge of the Earth from the space station, cloud and land passing below"></video>
+  <h2 id="med-film-h">From the station window</h2>
+  <div class="dock"><button class="play" type="button" aria-label="Play"><svg class="a s" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.500v15l12-7.500z"/></svg><svg class="b s" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.200" height="14" rx="1.400"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.400"/></svg></button>
+    <div class="mid"><p class="say"><span></span><span class="t"></span></p><div class="line"><input type="range" min="0" step="any" value="0" aria-label="Time"><span class="tip" aria-hidden="true"></span></div></div>
+    <div class="ways"><button class="o pip" type="button" aria-label="Small window" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11V7.500A2.500 2.500 0 0 0 18 5H6a2.500 2.500 0 0 0-2.500 2.500v8A2.500 2.500 0 0 0 6 18h3.500"/><rect x="12.500" y="13.500" width="8.500" height="6" rx="1.500"/></svg></button><button class="o full" type="button" aria-label="Fill the screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 9V6.500a2 2 0 0 1 2-2H9M15 4.500h2.500a2 2 0 0 1 2 2V9M19.500 15v2.500a2 2 0 0 1-2 2H15M9 19.500H6.500a2 2 0 0 1-2-2V15"/></svg></button></div></div>
+</div></section>
+<script type="module">
+// The second each chapter begins, and its name. This film has no sound; for one that has, take `muted` away and add a sound button and captions.
+const PARTS = [[0, 'Snow below'], [5, 'Cloud over dry land'], [10.5, 'Back where it began']], clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+for (const s of document.querySelectorAll('.c-med-film')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), v = $('video'), line = $('.line input'), rail = $('.line'), tip = $('.tip'); let timer, frame, all = 16; const segs = PARTS.map(() => rail.appendChild(document.createElement('i')));
+  const part = (t) => PARTS.findLastIndex(([a]) => t >= a - .05), end = (i) => PARTS[i + 1]?.[0] ?? all;
+  const show = () => { const t = v.currentTime, i = part(t); segs.forEach((x, k) => { x.style.flex = `${end(k) - PARTS[k][0]} 1 0`; x.style.setProperty('--p', Math.max(0, Math.min(1, (t - PARTS[k][0]) / (end(k) - PARTS[k][0]))).toFixed(4)); }); line.max = all; line.value = t; line.ariaValueText = `${clock(t)} of ${clock(all)}, ${PARTS[i][1]}`; $('.say span').textContent = PARTS[i][1]; $('.t').textContent = `${clock(t)} of ${clock(all)}`; };
+  // Gone only while it plays, nothing in the dock is held, and the keyboard is not on it.
+  const wake = () => { box.classList.remove('gone'); clearTimeout(timer); timer = setTimeout(() => { if (!v.paused && !box.querySelector('.dock :is(:active,:focus-visible)')) box.classList.add('gone'); else if (!v.paused) wake(); }, 2500); };
+  const tick = () => { show(); frame = requestAnimationFrame(tick); }, state = () => { const on = !v.paused; box.classList.toggle('on', on); $('.play').ariaLabel = on ? 'Stop' : 'Play'; cancelAnimationFrame(frame); if (on) tick(); else show(); wake(); };
+  const turn = () => { v.paused ? v.play().catch(() => {}) : v.pause(); }, go = (t) => { v.currentTime = Math.max(0, Math.min(all - .02, t)); wake(); };
+  for (const e of ['play', 'pause', 'ended']) v.addEventListener(e, state); for (const e of ['seeked', 'loadedmetadata']) v.addEventListener(e, () => { if (Number.isFinite(v.duration)) all = v.duration; show(); }); if (v.readyState) all = v.duration || all;
+  $('.play').addEventListener('click', turn); line.addEventListener('input', () => go(+line.value));
+  // A finger first brings the controls back; a mouse plays and stops at once.
+  let touch = false; box.addEventListener('pointerdown', (e) => { touch = e.pointerType === 'touch'; }); box.addEventListener('click', (e) => { if (e.target.closest('.dock')) return wake(); if (touch && box.matches('.gone')) return wake(); if (touch && !v.paused) { clearTimeout(timer); return box.classList.add('gone'); } turn(); });
+  box.addEventListener('pointermove', wake); box.addEventListener('focusin', wake);
+  rail.addEventListener('pointermove', (e) => { const r = rail.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), t = x * all; rail.style.setProperty('--x', `${x * 100}%`); tip.textContent = `${PARTS[part(t)][1]}, ${clock(t)}`; });
+  const pip = $('.pip'), full = $('.full'); pip.hidden = !(document.pictureInPictureEnabled && v.requestPictureInPicture); full.hidden = !(document.fullscreenEnabled || v.webkitEnterFullscreen);
+  const small = async () => { try { document.pictureInPictureElement === v ? await document.exitPictureInPicture() : await v.requestPictureInPicture(); } catch { /* it stays where it is */ } }, whole = () => { document.fullscreenElement ? document.exitFullscreen() : box.requestFullscreen ? box.requestFullscreen().catch(() => {}) : v.webkitEnterFullscreen?.(); };
+  pip.addEventListener('click', small); full.addEventListener('click', whole); document.addEventListener('fullscreenchange', () => { const on = document.fullscreenElement === box; full.ariaLabel = on ? 'Leave the full screen' : 'Fill the screen'; });
+  s.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; wake(); const k = e.key, i = part(v.currentTime), f = { ArrowRight: () => go(v.currentTime + 5), ArrowLeft: () => go(v.currentTime - 5), ArrowDown: () => go(PARTS[i + 1]?.[0] ?? v.currentTime), ArrowUp: () => go(PARTS[v.currentTime - PARTS[i][0] > 1.5 ? i : Math.max(0, i - 1)][0]), k: turn, f: () => !full.hidden && whole(), p: () => !pip.hidden && small(), ' ': e.target.closest('button') ? null : turn }[k]; if (f) { e.preventDefault(); f(); } });
+  show();
+}
+</script>

@@ -1,0 +1,58 @@
+<!--
+id: soc-sizes
+title: One message in three shapes, each composed for itself
+use: news that goes out as a square, a tall one and a wide one, where the words change every week
+not: one picture cut three ways; that loses a head or a date each time
+motion: none in the cards; the cover of the apps fades in over them, 200ms
+keys: Tab through the words and the switch; the cards follow as you type
+picture: one thing on a dark ground, so it can be placed anew in every shape
+-->
+<style>
+.c-soc-sizes{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-sizes .in{display:grid;grid-template-columns:minmax(0,1.066fr) minmax(0,1fr) minmax(0,.55fr);grid-template-areas:"t w w" "t s f";gap:clamp(12px,2cqi,20px);align-items:end}
+.c-soc-sizes .t{grid-area:t}.c-soc-sizes .s{grid-area:s}.c-soc-sizes .w{grid-area:w}.c-soc-sizes form{grid-area:f}
+.c-soc-sizes .card{container-type:size;position:relative;isolation:isolate;overflow:hidden;margin:0;border-radius:min(var(--r-m),30px);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 40px 60px -40px rgb(0 0 0/.8)}
+.c-soc-sizes .t{aspect-ratio:9/16}.c-soc-sizes .s{aspect-ratio:1}.c-soc-sizes .w{aspect-ratio:1200/630}
+.c-soc-sizes .card img{position:absolute;z-index:-1;max-width:none}
+.c-soc-sizes .card b{position:absolute;font:var(--display-weight) var(--z)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;overflow-wrap:break-word;white-space:pre-line}
+.c-soc-sizes .card i{position:absolute;font-style:normal;font-weight:600;line-height:1.25;letter-spacing:-.01em;white-space:pre-line}
+/* Tall: it hangs over you. The words stand in the middle, clear of what the apps lay at both ends. */
+.c-soc-sizes .t img{width:215cqw;left:-86cqw;top:-7cqh;rotate:-24deg}
+.c-soc-sizes .t b{--z:calc(17.5cqw*var(--k,1));left:8cqw;right:8cqw;top:49cqh}.c-soc-sizes .t i{left:8cqw;right:8cqw;bottom:16cqh;font-size:6cqw}
+/* Square: one thing in the middle, as a stamp. */
+.c-soc-sizes .s img{width:104cqw;left:-2cqw;top:30cqh;rotate:-12deg}
+.c-soc-sizes .s b{--z:calc(12.5cqw*var(--k,1));left:7cqw;right:7cqw;top:7cqw}.c-soc-sizes .s i{left:7cqw;right:7cqw;bottom:7cqw;font-size:5.2cqw}
+/* Wide: words left, the thing leaving on the right. */
+.c-soc-sizes .w img{width:92cqw;left:33cqw;top:-3cqh;rotate:-16deg}
+.c-soc-sizes .w b{--z:calc(9.4cqw*var(--k,1));left:6cqw;width:54cqw;top:12cqh}.c-soc-sizes .w i{left:6cqw;width:44cqw;bottom:12cqh;font-size:3.2cqw}
+.c-soc-sizes .w::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#000 22%,#0000 62%)}.c-soc-sizes .s::before,.c-soc-sizes .t::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#0000 58%,rgb(0 0 0/.75))}.c-soc-sizes .s::before{background:linear-gradient(#000 26%,#0000 52%,#0000 60%,rgb(0 0 0/.86) 88%)}
+.c-soc-sizes .card::after{position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none}
+.c-soc-sizes .t::after{content:"";background:linear-gradient(rgb(255 255 255/.3) 14%,#0000 14% 86%,rgb(255 255 255/.3) 86%)}.c-soc-sizes.cover .t::after{opacity:1}
+.c-soc-sizes form{display:grid;gap:14px;min-width:0}
+.c-soc-sizes label{display:grid;gap:7px;font-weight:600}
+.c-soc-sizes :is(textarea,.x input){box-sizing:border-box;width:100%;min-height:50px;padding:13px 16px;border:0;resize:none;border-radius:min(var(--r-s),22px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 1rem/1.4 var(--font-body);field-sizing:content}
+.c-soc-sizes .cov{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:44px;line-height:1.25;cursor:pointer}
+.c-soc-sizes .cov input{appearance:none;position:relative;width:54px;height:32px;margin:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s}.c-soc-sizes .cov input::before{content:"";position:absolute;inset:3px auto 3px 3px;width:26px;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge);transition:translate .35s var(--spring)}
+.c-soc-sizes .cov input:checked{background:var(--good)}.c-soc-sizes .cov input:checked::before{translate:22px 0}
+.c-soc-sizes :is(textarea,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (max-width:52rem){.c-soc-sizes .in{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"w w" "t s" "f f"}.c-soc-sizes form{margin-top:10px}}
+@media (forced-colors:active){.c-soc-sizes .cov input{border:1px solid}.c-soc-sizes .cov input:checked{background:Highlight;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-soc-sizes :is(.card::after,.cov input,.cov input::before){transition:none}}
+</style>
+<section class="c-soc-sizes" aria-label="One message in three shapes"><div class="in">
+  <figure class="card t" aria-label="Tall"><img src="pictures/saturn.webp" alt="Saturn and its rings, lit from one side"><b></b><i></i></figure>
+  <figure class="card w" aria-label="Wide"><img src="pictures/saturn.webp" alt=""><b></b><i></i></figure>
+  <figure class="card s" aria-label="Square"><img src="pictures/saturn.webp" alt=""><b></b><i></i></figure>
+  <form><label>Message<textarea rows="2" maxlength="60">Come and see the rings</textarea></label><label class="x">When and where<textarea rows="2" maxlength="70">Friday, from half past nine
+The dome on Kerk hill</textarea></label><label class="cov"><input type="checkbox" role="switch">What apps lay over the tall one</label></form>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-soc-sizes')) {
+  const [head, line] = s.querySelectorAll('textarea'), cards = [...s.querySelectorAll('.card')];
+  // Long words get smaller in each card by themselves, until they fit in the room that card has for them.
+  const ROOM = { t: .25, s: .3, w: .56 };
+  const draw = () => { for (const c of cards) { const b = c.querySelector('b'), i = c.querySelector('i'); b.textContent = head.value.trim(); i.textContent = line.value.trim(); let k = 1; b.style.setProperty('--k', k); while (k > .4 && (b.offsetHeight > c.clientHeight * ROOM[c.classList[1]] || b.scrollWidth > b.clientWidth + 1)) b.style.setProperty('--k', (k -= .04).toFixed(2)); } };
+  s.addEventListener('input', draw); s.querySelector('.cov input').addEventListener('change', (e) => s.classList.toggle('cover', e.target.checked)); s.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+  new ResizeObserver(draw).observe(s); document.fonts.ready.then(draw); draw();
+}
+</script>

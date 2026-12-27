@@ -76,20 +76,28 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `city-4.webp` | Bridge Water photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/bridge-water-8M9JCURKM9) | made smaller |
 | `city-5.webp` | Cobblestone Street photo | Hannah MacLean | CC0 | [page](https://stocksnap.io/photo/cobblestone-street-CURXEHYDN4) | made smaller |
 | `sky-1.webp` | Abovetheclouds Sky photo | Liane Metzler | CC0 | [page](https://stocksnap.io/photo/abovetheclouds-sky-H8PITPPTFK) | made smaller |
+| `sky-2.webp` | Cloud Cloudscape photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/cloud-cloudscape-W9JMAUN9DM) | made smaller |
+| `sky-3.webp` | Waves Crashing photo | Bonnie Moreland | CC0 | [page](https://stocksnap.io/photo/waves-crashing-YZW03NQVXH) | made smaller |
 | `sky-4.webp` | Milkyway Galaxy photo | Free Nature Stock | CC0 | [page](https://stocksnap.io/photo/milkyway-galaxy-ZBYYSDXC8O) | made smaller |
 | `sea-3.webp` | Dock Lake photo | Burst | CC0 | [page](https://stocksnap.io/photo/dock-lake-U94B4HVBAO) | made smaller |
+| `sea-4.webp` | Tropical Fish photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/tropical-fish-EV03CBMZIP) | made smaller |
 | `made-4.webp` | Sneakers Shoes photo | Kristin Hardwick | CC0 | [page](https://stocksnap.io/photo/sneakers-shoes-U20YIXFQBC) | made smaller |
 | `made-5.webp` | Empty Chair photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/empty-chair-FA9DQJTALM) | made smaller |
 | `room-5.webp` | Window View photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/window-view-VTNNBQLDPH) | made smaller |
+| `room-6.webp` | Home Office photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/home-office-TTSZNHYKJD) | made smaller |
+| `made-6.webp` | Coffee Pen photo | Healthy Living | CC0 | [page](https://stocksnap.io/photo/coffee-pen-2XLHY4WPE8) | made smaller |
 | `made-7.webp` | Bag Leather photo | Álvaro Serrano | CC0 | [page](https://stocksnap.io/photo/bag-leather-DQCQ6W96UC) | made smaller |
 | `made-8.webp` | Bicycle Road photo | donterase | CC0 | [page](https://stocksnap.io/photo/bicycle-road-MWL2LBZHBB) | made smaller |
 | `green-3.webp` | Winding Misty photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/winding-misty-EKMZFZZPMC) | made smaller |
 | `green-4.webp` | Purple Flower photo | Mary | CC0 | [page](https://stocksnap.io/photo/purple-flower-ZCF1OSGZR5) | made smaller |
 | `room-3.webp` | Bed Bedroom photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/bed-bedroom-NNZ04PGNFD) | made smaller |
+| `room-4.webp` | Farmhouse Kitchen photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/farmhouse-kitchen-QSX4WH8BDB) | made smaller |
 | `food-4.webp` | Flatlay Tomato photo | The World is a Stage | CC0 | [page](https://stocksnap.io/photo/flatlay-tomato-LU11OEKZEZ) | made smaller |
 | `food-5.webp` | Cake Cafe photo | Pawel Kadysz | CC0 | [page](https://stocksnap.io/photo/cake-cafe-AZXYL6J19E) | made smaller |
+| `food-6.webp` | Bowl Soup photo | Foodie Girl | CC0 | [page](https://stocksnap.io/photo/bowl-soup-WOZ7PQGMMI) | made smaller |
 | `work-3.webp` | Workspace Office photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/workspace-office-PJN9GAS0FE) | made smaller |
 | `work-4.webp` | Outdoor Vegetable photo | Lisa Fotios | CC0 | [page](https://stocksnap.io/photo/outdoor-vegetable-37DTDTYBW5) | made smaller |
+| `city-3.webp` | Train Station photo | Mike Moloney | CC0 | [page](https://stocksnap.io/photo/train-station-RENDOEWMCM) | made smaller |
 | `green-2.webp` | Plant Leaves photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/plant-leaves-LCH2CFHNDM) | made smaller |
 | `work-2.webp` | Carpenter Workshop photo | James Frid | CC0 | [page](https://stocksnap.io/photo/carpenter-workshop-YPM6VH3FCW) | made smaller |
 | `green-1.webp` | Tree Forest photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/tree-forest-KAWZSNQIWW) | made smaller |

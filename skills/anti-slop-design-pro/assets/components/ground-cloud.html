@@ -1,0 +1,48 @@
+<!--
+id: ground-cloud
+title: Clouds, from above and from below
+use: flying, weather, sleep, a view from high up; a page that wants to feel light
+not: for software that lives "in the cloud"; nobody needs to see it
+motion: near clouds pass faster than far ones, always the same way, and change shape as they go. It can be stopped
+keys: above and below are radio buttons; the round button stops the clouds
+picture: sky-1.webp and sky-2.webp. Each lies there twice, and one is always coming in while the other goes out, so there is no seam
+-->
+<style>
+.c-gcloud{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--in:#fff;display:grid;grid-template-rows:auto 1fr auto;min-height:clamp(38rem,66cqi,46rem);padding:clamp(18px,3cqi,32px);color:var(--in);background:#7d8a94}
+.c-gcloud[data-at=below]{--in:#26100f}
+.c-gcloud .side{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity .5s linear}.c-gcloud[data-at=above] .above,.c-gcloud[data-at=below] .below{opacity:1}
+.c-gcloud .layer{position:absolute;inset:0;overflow:hidden}.c-gcloud .layer img{position:absolute;inset:-4% -12%;width:124%;height:108%;object-fit:cover;will-change:transform;animation:c-gcloud-go var(--t) linear infinite;animation-delay:calc(var(--t)*-.5)}
+/* The one on top fades in and out; the one below jumps back to its start only while it is covered */
+.c-gcloud .layer img+img{animation:c-gcloud-go var(--t) linear infinite,c-gcloud-fade var(--t) linear infinite;animation-delay:0s}
+.c-gcloud .far{--t:96s;--go:3%}.c-gcloud .near{--t:52s;--go:11%;-webkit-mask:linear-gradient(#0000 56%,#000 78%);mask:linear-gradient(#0000 56%,#000 78%)}.c-gcloud .near img{inset:14% -34% -46%;width:168%;height:132%;object-position:40% 100%}
+.c-gcloud .below .far{--t:84s;--go:5%}.c-gcloud .below .near{-webkit-mask:radial-gradient(70% 70% at 78% 74%,#000 20%,#0000);mask:radial-gradient(70% 70% at 78% 74%,#000 20%,#0000);mix-blend-mode:soft-light}.c-gcloud .below .near img{inset:-30% -40%;width:180%;height:160%}
+@keyframes c-gcloud-go{from{transform:translateX(var(--go))}to{transform:translateX(calc(var(--go)*-1))}}@keyframes c-gcloud-fade{0%,100%{opacity:0}50%{opacity:1}}
+.c-gcloud .above::after{content:"";position:absolute;inset:0;background:radial-gradient(46% 54% at 98% 34%,rgb(255 214 170/.5),#0000),linear-gradient(104deg,rgb(8 32 44/.72),rgb(8 32 44/.54) 44%,#0000 70%)}
+.c-gcloud .below::after{content:"";position:absolute;inset:0;background:linear-gradient(104deg,rgb(255 214 196/.62),rgb(255 214 196/.4) 42%,#0000 68%)}
+.c-gcloud.still *,.c-gcloud.rest *{animation-play-state:paused!important}
+.c-gcloud .say{padding-top:clamp(20px,4cqi,48px)}.c-gcloud h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,7.4rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:9ch}.c-gcloud p{margin:18px 0 0;max-width:30ch;font-size:var(--text-3);font-weight:500;line-height:1.36}
+.c-gcloud .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.c-gcloud .hand{display:flex;gap:10px;align-items:center}
+.c-gcloud fieldset{position:relative;display:flex;min-width:0;margin:0;padding:4px;border:0;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);background:linear-gradient(rgb(0 0 0/.45),rgb(0 0 0/.45)),var(--glass)}.c-gcloud legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.c-gcloud fieldset label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;padding:0 clamp(12px,2cqi,20px);border-radius:99px;font-weight:600;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-gcloud fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-gcloud fieldset label:has(:checked){background:rgb(255 255 255/.26);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 0 rgb(255 255 255/.6)}
+.c-gcloud .go{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);background:linear-gradient(#fff,#ececee);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 26px -8px rgb(0 0 0/.55)}.c-gcloud .go:active{scale:.965}
+.c-gcloud .stop{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gcloud .stop:active{scale:.93}.c-gcloud .stop svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-gcloud .stop .p,.c-gcloud.still .stop .s{display:none}.c-gcloud.still .stop .p{display:block;fill:currentColor}
+.c-gcloud :is(.go,.stop):focus-visible,.c-gcloud label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@container (max-width:34rem){.c-gcloud .hand,.c-gcloud fieldset{flex:1 1 100%}.c-gcloud .go{flex:1}.c-gcloud h2{font-size:14.500cqi}.c-gcloud .above::after{background:linear-gradient(rgb(8 32 44/.66),rgb(8 32 44/.46) 52%,#0000 74%)}.c-gcloud .below::after{background:linear-gradient(rgb(255 214 196/.6),rgb(255 214 196/.4) 50%,#0000 74%)}}
+@media (prefers-reduced-motion:reduce){.c-gcloud *{animation:none!important;transition:none!important}.c-gcloud .layer img+img,.c-gcloud .stop{display:none}}
+</style>
+<section class="c-gcloud" data-at="above" aria-label="Flights to the north">
+  <div class="side above"><div class="layer far"><img src="pictures/sky-1.webp" alt="A deck of clouds from above, low sun on the right"><img src="pictures/sky-1.webp" alt=""></div><div class="layer near"><img src="pictures/sky-1.webp" alt=""><img src="pictures/sky-1.webp" alt=""></div></div>
+  <div class="side below"><div class="layer far"><img src="pictures/sky-2.webp" alt="Peach and grey clouds from below"><img src="pictures/sky-2.webp" alt=""></div><div class="layer near"><img src="pictures/sky-2.webp" alt=""><img src="pictures/sky-2.webp" alt=""></div></div>
+  <b>North by Night</b>
+  <div class="say"><h2></h2><p role="status"></p></div>
+  <div class="row"><fieldset><legend>Where you look from</legend><label><input type="radio" name="ground-cloud" value="above" checked>Above</label><label><input type="radio" name="ground-cloud" value="below">Below</label></fieldset><div class="hand"><button type="button" class="go">Sit by the window</button><button type="button" class="stop" aria-label="Stop the movement"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M8.500 6v12M15.500 6v12"/><path class="p" d="M8.500 5.500 18 12l-9.500 6.500z"/></svg></button></div></div>
+</section>
+<script type="module">
+const SAY = { above: ['Sunny since take-off', 'Sit on the left going north and it stays with you until supper.'], below: ['Going your way', 'The evening flight leaves at ten past eight, under exactly this.'] };
+for (const s of document.querySelectorAll('.c-gcloud')) {
+  const show = () => { const v = s.querySelector(':checked').value; s.dataset.at = v; [s.querySelector('h2').textContent, s.querySelector('p').textContent] = SAY[v]; };
+  s.querySelector('fieldset').addEventListener('change', show); show();
+  const stop = s.querySelector('.stop'); let seen = true; const live = () => s.classList.toggle('rest', !seen || document.hidden);
+  stop.onclick = () => { const still = s.classList.toggle('still'); stop.ariaLabel = still ? 'Let it move again' : 'Stop the movement'; };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; live(); }).observe(s); document.addEventListener('visibilitychange', live);
+}
+</script>

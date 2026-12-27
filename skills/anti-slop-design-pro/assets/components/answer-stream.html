@@ -3,40 +3,52 @@ id: answer-stream
 title: An answer as it is written
 use: a model or agent answering in a product
 not: an answer that comes whole; show it whole
-motion: words fade in as groups and are never typed out letter by letter; the page follows only if the reader is at the end
+motion: words fade in as groups and are never typed out letter by letter; a thing the answer speaks of changes when the words reach it; the page follows only if the reader is at the end
 keys: Escape stops it; what was written stays
+picture: the things the answer is about, cut out
 -->
 <style>
-.c-ans{display:grid;gap:var(--space-2);max-width:44rem}
-.c-ans details{color:var(--muted)}
-.c-ans summary{min-height:44px;display:flex;align-items:center;gap:var(--space-1);cursor:pointer;width:fit-content}
-.c-ans summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.c-ans details ol{margin:0 0 var(--space-2);padding-left:1.4em}
-.c-ans .text{min-height:9.5em;font-size:var(--text-2);line-height:1.6}
-.c-ans .text span{animation:c-word 260ms var(--ease-out) backwards}
-@keyframes c-word{from{opacity:.15}}
-.c-ans .text a{color:inherit;font-weight:650;text-underline-offset:.2em}
-.c-ans .acts{display:flex;flex-wrap:wrap;gap:var(--space-1);align-items:center;min-height:44px}
-.c-ans button{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer}
-.c-ans button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.c-ans .text span{animation:none}}
-.c-sr2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ans{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-ans .in{display:grid;gap:clamp(20px,3cqi,36px);padding:clamp(14px,2.6cqi,30px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-ans .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4cqi,16px);margin:0;padding:0;list-style:none}
+.c-ans .shelf li{position:relative;display:grid;grid-template-rows:clamp(7.5rem,22cqi,15rem) auto;gap:14px;padding:clamp(14px,2.2cqi,26px) clamp(10px,2cqi,24px) clamp(12px,1.8cqi,20px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-ans .shelf img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 16px 12px rgb(0 0 0/.3))}
+.c-ans .shelf div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;font-weight:500;font-size:var(--text-1);color:var(--muted)}
+.c-ans .shelf b{position:relative;display:grid;min-height:36px;align-items:center;padding:0 14px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--soft);box-shadow:var(--soft-edge)}.c-ans .shelf .late b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-ans .late.come b{animation:c-answer-stream-turn .42s var(--spring)}@keyframes c-answer-stream-turn{from{scale:.7;opacity:.2}}
+.c-ans .talk{display:grid;gap:clamp(16px,2.4cqi,26px);padding:0 clamp(6px,2cqi,24px) clamp(6px,1.4cqi,18px)}
+.c-ans .q{justify-self:end;margin:0;padding:13px 21px;border-radius:min(var(--r-m),26px) min(var(--r-m),26px) min(var(--r-m),9px) min(var(--r-m),26px);font-weight:500;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-ans .text{min-height:4.4em;max-width:32em;font:var(--display-weight) clamp(1.35rem,3cqi,2rem)/1.4 var(--font-display);letter-spacing:-.022em;text-wrap:pretty}
+.c-ans .text span{animation:c-answer-stream-word 280ms var(--ease-out) backwards}@keyframes c-answer-stream-word{from{opacity:.1}}
+.c-ans .acts{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:start;justify-content:space-between;color:var(--muted)}
+.c-ans summary{display:flex;align-items:center;gap:10px;min-height:50px;width:fit-content;font-weight:500;cursor:pointer;list-style:none}.c-ans summary::-webkit-details-marker{display:none}.c-ans summary svg,.c-ans button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.c-ans summary svg{transition:rotate .3s var(--spring)}.c-ans [open] summary svg{rotate:180deg}
+.c-ans details ol{margin:2px 0 8px;padding-left:1.3em;line-height:1.6}
+.c-ans button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring),box-shadow .18s}.c-ans button:active{scale:.96;box-shadow:var(--soft-down)}.c-ans [data-stop] svg{fill:currentColor;stroke:none}
+.c-ans [hidden]{display:none}.c-ans .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ans :is(button,summary):focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-ans summary:focus-visible{border-radius:12px}
+@media (hover:hover){.c-ans button:hover{box-shadow:var(--soft-over)}}
+@container (max-width:36rem){.c-ans .shelf div{display:grid;justify-items:center;justify-content:center}.c-ans .shelf b{padding:0 11px}.c-ans .shelf li{gap:10px}.c-ans .talk{padding:0 8px 6px}.c-ans .text{min-height:8.6em}}
+@media (forced-colors:active){.c-ans :is(button,.shelf b){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ans .text span,.c-ans .late.come b{animation:none}.c-ans :is(button,summary svg){transition:none}}
 </style>
-<section class="c-ans" aria-label="Answer">
-  <details><summary>Reading three orders</summary><ol><li>Opened orders 8841, 8852 and 8860</li><li>Checked stock in bay 3</li><li>Compared with the 16:00 truck</li></ol></details>
-  <div class="text" aria-busy="true"></div>
-  <div class="acts"><button data-stop>Stop</button><button data-again hidden>Ask again</button></div>
-  <p class="c-sr2" role="status"></p>
-</section>
+<section class="c-ans" aria-label="Answer"><div class="in">
+  <ul class="shelf" aria-label="Orders and their truck"><li data-order="8841"><img src="pictures/thing-5.webp" alt="A pink glass vase"><div>8841<b>16:00</b></div></li><li data-order="8852"><img src="pictures/thing-2.webp" alt="A teapot with a painted landscape"><div>8852<b>16:00</b></div></li><li data-order="8860"><img src="pictures/thing-7.webp" alt="A gilded armchair with green velvet"><div>8860<b>16:00</b></div></li></ul>
+  <div class="talk"><p class="q">Will all three make the 16:00?</p><div class="text" aria-busy="true"></div>
+    <div class="acts"><details><summary><span>Reading three orders</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></summary><ol><li>Opened orders 8841, 8852 and 8860</li><li>Checked stock in bay 3</li><li>Compared with the 16:00 truck</li></ol></details><button type="button" data-stop><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>Stop</button><button type="button" data-again hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.200-5.100M19 4v4h-4"/></svg>Ask again</button></div></div>
+  <p class="sr" role="status"></p>
+</div></section>
 <script type="module">
-const root = document.querySelector('.c-ans'), box = root.querySelector('.text'), stop = root.querySelector('[data-stop]'), again = root.querySelector('[data-again]'), said = root.querySelector('[role=status]'), head = root.querySelector('summary'); let ctl;
-async function* source(signal) { for (const w of 'Two orders will miss the 16:00. Order 8841 is three cartons short, and the cartons are on the shelf in bay 5. Order 8852 has not been picked. Moving both to the 18:30 keeps every promised date.'.split(/(?<= )/)) { if (signal.aborted) return; await new Promise((ok) => setTimeout(ok, 45)); yield w; } } // your stream
-export async function ask() {
-  ctl = new AbortController(); const { signal } = ctl; box.replaceChildren(); box.ariaBusy = 'true'; stop.hidden = false; again.hidden = true; said.textContent = 'Answering'; head.textContent = 'Reading three orders';
-  let hold = ''; const flush = () => { if (!hold) return; const s = document.createElement('span'); s.textContent = hold; hold = ''; const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 80; box.append(s); if (end && document.documentElement.scrollHeight > innerHeight && scrollY > 0) scrollTo(0, document.documentElement.scrollHeight); };
-  const beat = setInterval(flush, 90); try { for await (const w of source(signal)) hold += w; } finally { clearInterval(beat); flush(); }
-  // Announce the whole answer once. Reading it out word by word is unusable.
-  box.ariaBusy = 'false'; const focus = document.activeElement === stop; stop.hidden = true; again.hidden = false; if (focus) again.focus(); head.textContent = signal.aborted ? 'Stopped' : 'Read three orders'; said.textContent = signal.aborted ? 'Stopped' : box.textContent;
+// Your stream: words as they come. `turn` says which orders change, and at which words.
+async function* source(signal) { for (const w of 'Two orders will miss the 16:00. Order 8841 is three cartons short, and the cartons are on the shelf in bay 5. Order 8852 has not been picked. Moving both to the 18:30 keeps every promised date.'.split(/(?<= )/)) { if (signal.aborted) return; await new Promise((ok) => setTimeout(ok, 45)); yield w; } }
+const turn = [[/both to the 18:30/, ['8841', '8852'], '18:30']];
+for (const root of document.querySelectorAll('.c-ans')) {
+  const $ = (q) => root.querySelector(q), box = $('.text'), stop = $('[data-stop]'), again = $('[data-again]'), said = $('[role=status]'), head = $('summary span'); let ctl;
+  const ask = async () => {
+    ctl = new AbortController(); const { signal } = ctl; box.replaceChildren(); box.ariaBusy = 'true'; const had = document.activeElement === again; stop.hidden = false; again.hidden = true; if (had) stop.focus({ preventScroll: true }); said.textContent = 'Answering'; head.textContent = 'Reading three orders'; for (const l of root.querySelectorAll('.shelf li')) { l.className = ''; l.querySelector('b').textContent = '16:00'; }
+    let hold = ''; const flush = () => { if (!hold) return; const s = document.createElement('span'); s.textContent = hold; hold = ''; const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 80; box.append(s); for (const [at, l, time] of turn) if (at.test(box.textContent)) for (const id of l) { const c = $(`[data-order="${id}"]`); if (!c.matches('.late')) { c.className = 'late come'; c.querySelector('b').textContent = time; } } if (end && document.documentElement.scrollHeight > innerHeight && scrollY > 0) scrollTo(0, document.documentElement.scrollHeight); };
+    const beat = setInterval(flush, 90); try { for await (const w of source(signal)) hold += w; } finally { clearInterval(beat); flush(); }
+    // Announce the whole answer once. Reading it out word by word is unusable.
+    box.ariaBusy = 'false'; const focus = document.activeElement === stop; stop.hidden = true; again.hidden = false; if (focus) again.focus({ preventScroll: true }); head.textContent = signal.aborted ? 'Stopped, so nothing was moved' : 'Read three orders'; said.textContent = signal.aborted ? 'Stopped' : box.textContent;
+  };
+  stop.addEventListener('click', () => ctl.abort()); again.addEventListener('click', ask); addEventListener('keydown', (e) => { if (e.key === 'Escape' && !stop.hidden) ctl.abort(); }); ask();
 }
-stop.addEventListener('click', () => ctl.abort()); again.addEventListener('click', ask); addEventListener('keydown', (e) => { if (e.key === 'Escape' && !stop.hidden) ctl.abort(); }); ask();
 </script>

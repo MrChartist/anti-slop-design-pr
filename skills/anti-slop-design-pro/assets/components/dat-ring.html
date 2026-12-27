@@ -1,0 +1,71 @@
+<!--
+id: dat-ring
+title: A ring whose middle says the number
+use: one whole in two to four parts, looked at one part at a time: a night, a day, a budget
+not: five parts or more, or parts that are nearly the same; use bars
+motion: from one night to the next the ring turns to its new parts in 520ms with a small overshoot; the part you choose thickens
+keys: arrows go through the parts, and in the other group through the nights; both are ordinary choices to a screen reader
+picture: the time or place the numbers belong to, dark
+-->
+<style>
+.c-dat-ring{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-dat-ring :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-ring :is(ul,ol){list-style:none}.c-dat-ring [hidden]{display:none!important}.c-dat-ring .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-ring button{touch-action:manipulation}
+.c-dat-ring .card{--p0:#fff;--p1:oklch(from var(--accent) .8 .14 66);--p2:oklch(from var(--accent) .66 .12 262);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(22px,4cqi,56px);padding:clamp(22px,4cqi,46px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;box-shadow:var(--plate-edge)}
+.c-dat-ring .card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.c-dat-ring .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.5),rgb(0 0 0/.18))}
+.c-dat-ring .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px}.c-dat-ring .top h3{grid-column:1/-1;font:var(--display-weight) clamp(2.1rem,5cqi,3.3rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;min-height:2.08em;max-width:15ch}.c-dat-ring .q{font-weight:500}
+.c-dat-ring .as{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dat-ring .as:active{scale:.965;box-shadow:var(--soft-down)}.c-dat-ring .as:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-dat-ring .as:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-dat-ring .as{font-size:var(--text-1);padding:0 16px 0 13px;flex:none}.c-dat-ring .as svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-dat-ring .tbl{overflow:auto;overscroll-behavior:contain;border-radius:12px}.c-dat-ring .tbl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-dat-ring .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--text-1);font-weight:500}.c-dat-ring .tbl caption{text-align:left;color:var(--muted);padding:12px 0 8px}
+.c-dat-ring .tbl :is(th,td){padding:0 10px;height:38px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,#0000)}.c-dat-ring .tbl :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-ring .tbl thead th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted)}.c-dat-ring .tbl tbody th{font-weight:600}
+.c-dat-ring .as{background:var(--glass)!important;color:#fff!important;box-shadow:var(--glass-edge)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-dat-ring .as:focus-visible{outline-color:#fff!important}
+.c-dat-ring .fig,.c-dat-ring .tbl{grid-column:1/-1}.c-dat-ring .tbl{padding:16px 20px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-dat-ring .tbl caption{color:#fff!important}.c-dat-ring .tbl thead th{background:none!important;color:#fff!important;position:static!important}.c-dat-ring .tbl :is(th,td){border-color:rgb(255 255 255/.2)!important}.c-dat-ring .tbl:focus-visible{outline-color:#fff!important}
+.c-dat-ring .fig{display:grid;gap:clamp(20px,3cqi,40px);align-items:center;justify-items:center}
+.c-dat-ring .ring{position:relative;width:min(20rem,74cqi);aspect-ratio:1}
+.c-dat-ring .ring svg{width:100%;height:100%;rotate:-90deg;overflow:visible;fill:none}
+.c-dat-ring .ring circle{stroke:var(--k);stroke-width:11;stroke-linecap:round;stroke-dasharray:var(--d) 100;stroke-dashoffset:var(--o);transition:stroke-dasharray .52s var(--ease-move),stroke-dashoffset .52s var(--ease-move),stroke-width .35s var(--spring),opacity .2s;cursor:pointer;pointer-events:stroke}
+.c-dat-ring .ring .track{stroke:rgb(0 0 0/.3);stroke-dasharray:none;pointer-events:none}.c-dat-ring .ring .dim{opacity:.62}.c-dat-ring .ring .on{stroke-width:15}
+.c-dat-ring .mid{position:absolute;inset:18%;display:grid;place-content:center;text-align:center;pointer-events:none}.c-dat-ring .mid b{font:var(--display-weight) clamp(2.5rem,7cqi,3.6rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;white-space:nowrap}.c-dat-ring .mid span{font-weight:600}
+.c-dat-ring .k0{--k:var(--p0)}.c-dat-ring .k1{--k:var(--p1)}.c-dat-ring .k2{--k:var(--p2)}
+.c-dat-ring fieldset{margin:0;padding:0;border:0;min-width:0}
+.c-dat-ring .parts{width:100%;display:grid;gap:2px}.c-dat-ring .parts label{position:relative;display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:14px;min-height:60px;padding:6px 18px;border-radius:min(var(--r-s),18px);font-weight:600;cursor:pointer}
+.c-dat-ring .parts label::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--k)}.c-dat-ring .parts small{display:block;font-size:var(--text-1);font-weight:500}.c-dat-ring .parts b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-dat-ring .parts label:has(:checked){background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-dat-ring label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-dat-ring label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-dat-ring .nights{grid-column:1/-1;width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:5px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-dat-ring .nights label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:600;font-size:var(--text-1);border-radius:min(var(--radius-control),99px);cursor:pointer;transition:background-color .2s}.c-dat-ring .nights label:has(:checked){background:linear-gradient(#fff,rgb(255 255 255/.88));color:#000;box-shadow:0 2px 6px rgb(0 0 0/.3)}
+@container (min-width:46rem){.c-dat-ring .fig{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-columns:auto minmax(0,1fr)}.c-dat-ring .ring{width:21rem}.c-dat-ring .card{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:26rem){.c-dat-ring .nights label{font-size:.8125rem}}
+@container (max-width:30rem){.c-dat-ring .tbl{padding:10px 12px}.c-dat-ring .tbl :is(th,td){padding:0 5px;font-size:.8125rem}}
+@media (forced-colors:active){.c-dat-ring .ring circle,.c-dat-ring .parts label::before{forced-color-adjust:none}.c-dat-ring label:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-dat-ring *{transition:none!important}}
+</style>
+<figure class="c-dat-ring"><div class="card"><img src="pictures/sky-4.webp" alt="A clear night sky over bare trees">
+  <div class="top"><p class="q">Did I sleep well?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3 role="status"></h3></div>
+  <div class="fig"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="42" pathLength="100"/></svg><div class="mid" aria-hidden="true"><b></b><span></span></div></div><fieldset class="parts"><legend class="off">Part of the night</legend></fieldset></div>
+  <div class="tbl" tabindex="0" role="region" aria-label="Seven nights, as a table" hidden></div>
+  <fieldset class="nights"><legend class="off">Night before</legend></fieldset>
+</div></figure>
+<script type="module">
+const table = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const flip = (s, get) => { const b = s.querySelector('.as'), f = s.querySelector('.fig'), t = s.querySelector('.tbl'), draw = () => { if (!t.hidden) t.innerHTML = get(); }; b.onclick = () => { const on = t.hidden; if (on) t.style.height = `${Math.max(f.offsetHeight, 320)}px`; t.hidden = !on; f.hidden = on; b.lastChild.textContent = on ? 'Chart' : 'Table'; draw(); }; return draw; };
+// Sample week, in minutes: deep, dreaming, light. The middle, the list and the answer all come from these.
+const NIGHTS = [['Mon', 78, 96, 238], ['Tue', 64, 88, 221], ['Wed', 92, 104, 246], ['Thu', 101, 99, 240], ['Fri', 55, 70, 205], ['Sat', 88, 121, 262], ['Sun', 112, 108, 230]], PARTS = [['Deep', 'The body mends'], ['Dreaming', 'The day is put away'], ['Light', 'In between, easily woken']], hm = (m) => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`, usual = Math.round(NIGHTS.reduce((t, n) => t + n[1], 0) / 7);
+document.querySelectorAll('.c-dat-ring').forEach((s, nth) => {
+  const $ = (q) => s.querySelector(q); let night = 6, part = 0;
+  $('.ring svg').insertAdjacentHTML('beforeend', PARTS.map((_, k) => `<circle class="k${k}" data-k="${k}" cx="50" cy="50" r="42" pathLength="100"/>`).join('')); const arcs = [...s.querySelectorAll('[data-k]')];
+  $('.parts').insertAdjacentHTML('beforeend', PARTS.map(([n, w], k) => `<label class="k${k}"><span>${n}<small>${w}</small></span><b></b><input type="radio" name="dat-ring-part-${nth}" value="${k}"${k ? '' : ' checked'}></label>`).join(''));
+  $('.nights').insertAdjacentHTML('beforeend', NIGHTS.map(([n], i) => `<label>${n}<input type="radio" name="dat-ring-night-${nth}" value="${i}"${i === 6 ? ' checked' : ''}></label>`).join(''));
+  const paint = () => {
+    const m = NIGHTS[night].slice(1), all = m[0] + m[1] + m[2]; let from = 0;
+    // Round ends reach past the arc, so each arc is drawn shorter by its two ends and a little air.
+    arcs.forEach((a, k) => { const share = m[k] / all * 100; a.style.setProperty('--d', (share - 5.6).toFixed(2)); a.style.setProperty('--o', -(from + 2.8).toFixed(2)); a.classList.toggle('on', k === part); a.classList.toggle('dim', k !== part); from += share; });
+    s.querySelectorAll('.parts b').forEach((b, k) => { b.textContent = hm(m[k]); }); $('.mid b').textContent = hm(m[part]); $('.mid span').textContent = `${PARTS[part][0].toLowerCase()}, ${Math.round(m[part] / all * 100)}%`;
+    $('h3').textContent = all < 420 ? `No. ${hm(all)} is ${hm(480 - all).replace('0 h ', '')}${480 - all < 60 ? ' minutes' : ''} short of eight hours.` : m[0] >= usual ? `Yes. ${hm(all)}, and ${m[0] - usual} minutes more deep sleep than usual.` : `Long enough at ${hm(all)}, but not very deep.`;
+  };
+  s.addEventListener('change', (e) => { if (e.target.name.includes('night')) night = +e.target.value; else part = +e.target.value; paint(); });
+  for (const a of arcs) a.addEventListener('click', () => { part = +a.dataset.k; s.querySelectorAll('.parts input')[part].checked = true; paint(); });
+  flip(s, () => table(`Hours and minutes. Usual deep sleep: ${hm(usual)}.`, ['Night', 'Deep', 'Dreaming', 'Light', 'Together'], NIGHTS.map(([n, ...m]) => [n, ...m.map(hm), hm(m[0] + m[1] + m[2])]))); paint();
+});
+</script>

@@ -1,0 +1,56 @@
+<!--
+id: soc-profile
+title: A profile that shows the work, not a face and three numbers
+use: a person, a room or a small house whose work can be seen: prints, pots, photographs, dishes
+not: a list of people; make those small and all alike
+motion: the chosen piece comes forward and the whole room takes its colours, 420ms
+keys: Tab to the pieces, arrows go through them; Follow is a button that can be pressed back
+picture: four pieces, each with its true name and year
+-->
+<style>
+.c-soc-profile{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-profile .in{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(24px,5cqi,64px);align-items:center;padding:clamp(20px,5cqi,60px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+/* The room is the piece itself, far out of focus. */
+.c-soc-profile .room,.c-soc-profile .room img{position:absolute;inset:0;width:100%;height:100%}.c-soc-profile .room{z-index:-1;overflow:hidden}.c-soc-profile .room img{object-fit:cover;scale:1.4;filter:blur(38px) saturate(1.35) brightness(.5)}
+.c-soc-profile .show{position:relative;justify-self:center;width:min(100%,25rem);aspect-ratio:640/831}
+.c-soc-profile .show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:min(var(--r-s),14px);box-shadow:0 0 0 .5px rgb(0 0 0/.4),0 2px 4px rgb(0 0 0/.3),0 44px 70px -26px rgb(0 0 0/.9)}
+.c-soc-profile .come{animation:c-soc-profile-come .42s var(--ease-out)}@keyframes c-soc-profile-come{from{opacity:0;scale:.95}}.c-soc-profile .room .come{animation-name:c-soc-profile-room}@keyframes c-soc-profile-room{from{opacity:0}}
+.c-soc-profile .w{position:relative;display:grid;gap:18px;min-width:0}
+.c-soc-profile h2{margin:0;font:var(--display-weight) clamp(2.75rem,8cqi,5.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-profile p{margin:0}.c-soc-profile .of{max-width:32ch;font-size:clamp(1.0625rem,2cqi,1.3rem);line-height:1.45;font-weight:500;text-wrap:pretty}
+.c-soc-profile .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.c-soc-profile .follow{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;place-items:center;min-height:56px;padding:0 30px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring),box-shadow .18s}
+.c-soc-profile .follow>*{grid-area:1/1}.c-soc-profile .follow:active{scale:.96}.c-soc-profile .follow[aria-pressed=true]{background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-soc-profile .follow[aria-pressed=false] b:last-child,.c-soc-profile .follow[aria-pressed=true] b:first-child{visibility:hidden}.c-soc-profile .follow b{font-weight:600}
+.c-soc-profile .n{font-weight:500;font-variant-numeric:tabular-nums}
+.c-soc-profile .pieces{all:unset;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:25rem;padding:10px;border-radius:min(var(--r-m),30px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-soc-profile label{position:relative;display:block;aspect-ratio:640/780;border-radius:min(var(--r-s),16px);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-soc-profile label:active{scale:.95}
+.c-soc-profile label img{width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:.72;transition:opacity .2s}.c-soc-profile label:has(:checked) img{opacity:1}.c-soc-profile label:has(:checked){box-shadow:0 0 0 2.5px #fff}
+.c-soc-profile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-soc-profile .cap{min-height:3.1em;font-weight:500;line-height:1.5}.c-soc-profile .cap b{display:block;font-weight:600}
+.c-soc-profile .follow:focus-visible,.c-soc-profile label:has(:focus-visible){outline:3px solid #fff;outline-offset:4px}
+@media (hover:hover){.c-soc-profile label:hover img{opacity:1}}
+@container (min-width:48rem){.c-soc-profile .in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+@container (max-width:48rem){.c-soc-profile .show{width:min(72%,19rem)}.c-soc-profile .follow{flex:1 1 11rem}}
+@media (forced-colors:active){.c-soc-profile .follow{border:1px solid ButtonText}.c-soc-profile label:has(:checked){outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-soc-profile .come{animation:none}.c-soc-profile :is(.follow,label,label img){transition:none}}
+</style>
+<section class="c-soc-profile" aria-labelledby="soc-profile-h"><div class="in">
+  <div class="room" aria-hidden="true"><img src="pictures/plate-12.webp" alt=""></div>
+  <div class="show"><img src="pictures/plate-12.webp" alt="A mauve rhododendron painted in front of a pale mountain sky"></div>
+  <div class="w"><h2 id="soc-profile-h">The Plate Room</h2><p class="of">One hand-coloured flower a day, from books older than the camera.</p>
+    <div class="acts"><button class="follow" type="button" aria-pressed="false" aria-label="Follow the Plate Room"><b aria-hidden="true">Follow</b><b aria-hidden="true">Following</b></button><p class="n" role="status"></p></div>
+    <fieldset class="pieces" aria-label="Four of them"></fieldset><p class="cap"></p></div>
+</div></section>
+<script type="module">
+const PIECES = [['pictures/plate-12.webp', 'The Pontic Rhododendron', '1799 to 1807, from The Temple of Flora', 'A mauve rhododendron painted in front of a pale mountain sky'], ['pictures/plate-9.webp', 'The Blue Passion-flower', '1799 to 1807, from the same book', 'White and blue passion-flowers climbing past a dark column'], ['pictures/plate-14.webp', 'Large Flowering Sensitive Plant', '1799, engraved by Joseph Constantine Stadler', 'A tall plant with pink thread-like flowers and two hummingbirds'], ['pictures/plate-5.webp', 'The American Cowslip', '1801, engraved by Thomas Warner', 'Pale pink cowslips on one stem against dark rocks']];
+for (const [n, s] of [...document.querySelectorAll('.c-soc-profile')].entries()) {
+  const $ = (q) => s.querySelector(q), others = 2316, follow = $('.follow'), num = (v) => new Intl.NumberFormat(document.documentElement.lang || undefined).format(v), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  $('.pieces').innerHTML = PIECES.map(([src, name], i) => `<label><input type="radio" name="soc-profile-${n}" value="${i}" aria-label="${name}"${i ? '' : ' checked'}><img src="${src}" alt=""></label>`).join('');
+  const put = (box, src, alt) => { const old = [...box.children], next = Object.assign(new Image(), { src, alt, className: 'come' }); box.append(next); const done = () => old.forEach((o) => o.remove()); if (calm.matches) return done(); next.addEventListener('animationend', done, { once: true }); setTimeout(done, 700); };
+  const words = (i) => $('.cap').replaceChildren(Object.assign(document.createElement('b'), { textContent: PIECES[i][1] }), PIECES[i][2]); words(0);
+  s.addEventListener('change', (e) => { const i = +e.target.value, [src, , , alt] = PIECES[i]; put($('.show'), src, alt); put($('.room'), src, ''); words(i); });
+  const count = () => { $('.n').textContent = `${num(others + (follow.ariaPressed === 'true'))} follow it${follow.ariaPressed === 'true' ? ', you among them' : ''}`; }; count();
+  follow.addEventListener('click', () => { follow.ariaPressed = String(follow.ariaPressed !== 'true'); count(); s.dispatchEvent(new CustomEvent('follow', { bubbles: true, detail: follow.ariaPressed === 'true' })); });
+}
+</script>

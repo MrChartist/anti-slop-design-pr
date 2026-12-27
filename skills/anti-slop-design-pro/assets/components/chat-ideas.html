@@ -1,0 +1,56 @@
+<!--
+id: chat-ideas
+title: Things to ask, that fit where you are
+use: an empty talk where people do not know what it can do: a stay, a journey, a course, a new machine
+not: the same four examples for everybody at every hour; those are read once and never again
+motion: when the moment changes the picture and the ideas change with it, one after the other, 380ms; the idea you press flies down into the box
+keys: arrows choose the moment, Tab goes through the ideas, Enter puts one in the box, where it can still be changed
+picture: one for each moment
+-->
+<style>
+.c-chat-ideas{container-type:inline-size;font-family:var(--font-body)}
+.c-chat-ideas .in{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(18px,3cqi,30px);min-height:min(46rem,90vh);padding:clamp(16px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-chat-ideas .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:var(--o,50%) 50%}.c-chat-ideas .in>.come{animation:c-chat-ideas-see .5s var(--ease-out)}@keyframes c-chat-ideas-see{from{opacity:0;scale:1.04}}
+.c-chat-ideas .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.56),rgb(0 0 0/.2) 50%,rgb(0 0 0/.58))}
+.c-chat-ideas .top{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:18px}
+.c-chat-ideas h2{margin:0;max-width:10ch;font:var(--display-weight) clamp(2.6rem,8cqi,5.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.5)}
+.c-chat-ideas fieldset{all:unset;position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-chat-ideas fieldset::before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:0 1px 2px rgb(0 0 0/.3),0 6px 14px -3px rgb(0 0 0/.5);translate:calc(var(--n,0)*100%) 0;transition:translate .42s var(--spring)}
+.c-chat-ideas label{position:relative;display:grid;place-items:center;min-height:46px;padding:0 18px;font-weight:600;text-align:center;cursor:pointer;transition:color .15s}.c-chat-ideas label:has(:checked){color:#000}.c-chat-ideas label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-chat-ideas fieldset:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.c-chat-ideas ul{align-self:end;display:flex;flex-wrap:wrap;gap:10px;max-width:46rem;margin:0;padding:0;list-style:none}
+.c-chat-ideas button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}.c-chat-ideas button:active{scale:.96}
+.c-chat-ideas ul button{display:grid;grid-template-columns:24px auto;gap:12px;align-items:center;min-height:58px;padding:10px 22px 10px 18px;border-radius:min(var(--radius-control),29px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;line-height:1.3}
+.c-chat-ideas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-chat-ideas li{animation:c-chat-ideas-in .42s var(--spring) backwards;animation-delay:calc(var(--i)*45ms)}@keyframes c-chat-ideas-in{from{opacity:0;translate:0 22px}}
+.c-chat-ideas form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;padding:8px;border-radius:min(var(--radius-control),38px);background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}.c-chat-ideas form:focus-within{outline:3px solid #fff;outline-offset:3px}
+.c-chat-ideas textarea{box-sizing:border-box;width:100%;min-height:54px;max-height:9rem;padding:15px 8px 12px 20px;border:0;outline:0;resize:none;background:none;color:#000;font:500 1.0625rem/1.5 var(--font-body);field-sizing:content}.c-chat-ideas textarea::placeholder{color:rgb(0 0 0/.66);opacity:1}
+.c-chat-ideas .send{display:grid;place-items:center;width:54px;height:54px;border-radius:min(var(--radius-control),50%);background:#000;color:#fff}.c-chat-ideas .send svg{stroke-width:2.2}
+.c-chat-ideas [role=status]{min-height:1.4em;margin:10px 0 0;text-align:center;font-weight:500;font-size:var(--text-1);text-shadow:0 1px 10px #000}
+.c-chat-ideas .fly{position:absolute;z-index:3;left:0;top:0;padding:14px 22px;border-radius:min(var(--r-m),29px);background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5);font-weight:600;white-space:nowrap;pointer-events:none}
+.c-chat-ideas button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-chat-ideas .send:focus-visible{outline-color:#000}
+@media (hover:hover){.c-chat-ideas ul button:hover{background:rgb(0 0 0/.5)}}
+@container (max-width:40rem){.c-chat-ideas fieldset{width:100%;box-sizing:border-box}.c-chat-ideas label{padding:0 4px;font-size:var(--text-1)}.c-chat-ideas ul{display:grid}.c-chat-ideas ul button{width:100%}}
+@media (forced-colors:active){.c-chat-ideas button,.c-chat-ideas form{border:1px solid ButtonText}.c-chat-ideas fieldset::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-chat-ideas li,.c-chat-ideas .in>.come{animation:none}.c-chat-ideas :is(button,label),.c-chat-ideas fieldset::before{transition:none}}
+</style>
+<section class="c-chat-ideas" aria-labelledby="chat-ideas-h"><div class="in">
+  <div class="top"><h2 id="chat-ideas-h">Ask the house</h2><fieldset aria-label="When"><label><input type="radio" name="chat-ideas-w" value="0">On the way</label><label><input type="radio" name="chat-ideas-w" value="1">Here tonight</label><label><input type="radio" name="chat-ideas-w" value="2">Leaving</label></fieldset></div>
+  <ul aria-label="You could ask"></ul>
+  <div><form><textarea rows="1" maxlength="400" placeholder="Or in your own words" aria-label="Your question"></textarea><button class="send" type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></svg></button></form><p role="status"></p></div>
+</div></section>
+<script type="module">
+const I = { way: '<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>', key: '<circle cx="8" cy="15.500" r="4"/><path d="m11 12.500 8.500-8.500M16 7.500l2.500 2.500"/>', eat: '<path d="M7 3.500v6a2.500 2.500 0 0 0 5 0v-6M9.500 12v8.500M17 3.500c-2 1.500-2.500 4-2.500 7H17zm0 7v10"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>', warm: '<path d="M12 21a6 6 0 0 0 6-6c0-4-3.500-5.500-4-10-3 1.500-4 4-3.700 6.500C9 11 8.500 10 8.500 9 7 10.500 6 12.500 6 15a6 6 0 0 0 6 6z"/>', star: '<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>', bag: '<rect x="4.500" y="8" width="15" height="12" rx="3"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', bus: '<rect x="5" y="4.500" width="14" height="13" rx="3"/><path d="M5 11.500h14M8 17.500V20M16 17.500V20M8.500 14.500h.01M15.500 14.500h.01"/>', bed: '<path d="M3.500 19V7M3.500 16h17v3M20.500 16v-2.500a3 3 0 0 0-3-3H10V16"/><circle cx="6.800" cy="12.500" r="1.600"/>' };
+// The moment, its picture, and what people really ask then. Take these from your own letters, not from what you hope they ask.
+const WHEN = [['pictures/green-3.webp', '46%', [['way', 'Which way after the last tree?'], ['key', 'We arrive after ten. Where is the key?'], ['eat', 'Is there still a shop open on the way?'], ['bed', 'Can the third bed be made up?']]], ['pictures/room-3.webp', '50%', [['warm', 'How do I light the stove?'], ['star', 'Which lamp stays on outside?'], ['clock', 'When is it quiet here?'], ['eat', 'What may we take from the garden?']]], ['pictures/city-4.webp', '30%', [['clock', 'Can we stay until noon?'], ['bus', 'Next bus to the station?'], ['bag', 'We left something. What now?']]]];
+// If you know when they stay, begin with the right moment. Here the hour of the day decides.
+const now = () => { const h = new Date().getHours(); return h < 11 ? 2 : h < 17 ? 0 : 1; };
+for (const s of document.querySelectorAll('.c-chat-ideas')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), text = $('textarea'), say = $('[role=status]'), radio = [...s.querySelectorAll('[type=radio]')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = -1;
+  const pick = (n) => { if (n === at) return; const old = box.querySelector(':scope>img'), [src, o, ideas] = WHEN[n], next = Object.assign(new Image(), { src, alt: '' }); next.style.setProperty('--o', o); at = n; $('fieldset').style.setProperty('--n', n); old ? old.after(next) : box.prepend(next); if (old) { const done = () => old.remove(); if (calm.matches) done(); else { next.className = 'come'; next.addEventListener('animationend', done, { once: true }); setTimeout(done, 800); } } $('ul').innerHTML = ideas.map(([i, t], k) => `<li style="--i:${k}"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg><span>${t}</span></button></li>`).join(''); };
+  s.addEventListener('change', (e) => { if (e.target.type === 'radio') pick(+e.target.value); });
+  // An idea is a beginning, so it lands in the box and is not sent.
+  $('ul').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const t = b.textContent, end = () => { text.value = t; text.focus({ preventScroll: true }); text.setSelectionRange(t.length, t.length); say.textContent = 'Change it if you like, then ask.'; }; if (calm.matches) return end(); const o = box.getBoundingClientRect(), a = b.getBoundingClientRect(), z = text.getBoundingClientRect(), f = Object.assign(document.createElement('span'), { className: 'fly', textContent: t }); box.append(f); f.animate([{ translate: `${a.left - o.left}px ${a.top - o.top}px` }, { translate: `${z.left - o.left}px ${z.top - o.top}px`, opacity: 1, offset: .85 }, { translate: `${z.left - o.left}px ${z.top - o.top}px`, opacity: 0 }], { duration: 400, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.catch(() => {}).then(() => f.remove()); setTimeout(end, 300); });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); const t = text.value.trim(); if (!t) { say.textContent = 'Choose one, or write your own.'; return text.focus(); } s.dispatchEvent(new CustomEvent('ask', { bubbles: true, detail: t })); text.value = ''; say.textContent = `Asked: ${t}`; }); text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } });
+  const n = now(); for (const r of radio) r.name += [...document.querySelectorAll('.c-chat-ideas')].indexOf(s) || ''; radio[n].checked = true; pick(n);
+}
+</script>

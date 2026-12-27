@@ -1,0 +1,88 @@
+<!--
+id: dat-line
+title: Lines with a limit you can move
+use: two or three things measured over the same days, when somebody wants to know which has passed a limit, and when
+not: more than four lines; give each its own small chart
+motion: the reading follows the pointer with no delay; the limit follows the hand and the answer above changes with it
+keys: Tab to the lines, arrows read them week by week, Home and End the ends, Escape back to today; Tab to the limit, arrows raise and lower it
+-->
+<style>
+.c-dat-line{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-dat-line :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-line :is(ul,ol){list-style:none}.c-dat-line [hidden]{display:none!important}.c-dat-line .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-line button{touch-action:manipulation}
+.c-dat-line .card{padding:clamp(20px,3.4cqi,38px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-dat-line .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}.c-dat-line .top>.as{grid-area:1/2}.c-dat-line .top>:is(h2,h3){grid-column:1/-1}
+.c-dat-line .q{color:var(--muted);font-weight:500;text-wrap:balance}
+.c-dat-line h3{font:var(--display-weight) clamp(1.9rem,4.9cqi,3.1rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:19ch;min-height:2.08em}
+.c-dat-line .as{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-dat-line .as:active{scale:.965;box-shadow:var(--soft-down)}.c-dat-line .as:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-dat-line .as:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-dat-line .as{font-size:var(--text-1);padding:0 16px 0 13px;flex:none}.c-dat-line .as svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-dat-line .tbl{overflow:auto;overscroll-behavior:contain;border-radius:12px}.c-dat-line .tbl:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-dat-line .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--text-1);font-weight:500}.c-dat-line .tbl caption{text-align:left;color:var(--muted);padding:12px 0 8px}
+.c-dat-line .tbl :is(th,td){padding:0 10px;height:38px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,#0000)}.c-dat-line .tbl :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-line .tbl thead th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted)}.c-dat-line .tbl tbody th{font-weight:600}
+.c-dat-line .fig{position:relative;margin-top:26px;display:grid;grid-template-columns:62px minmax(0,1fr) 8.5rem;grid-template-rows:21rem auto}
+.c-dat-line .plot{position:relative;grid-area:1/2}
+.c-dat-line svg.l{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none}
+.c-dat-line .l path{stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.c-dat-line .l .a{stroke:var(--a)}.c-dat-line .l .b{stroke:var(--b)}.c-dat-line .l .c{stroke:var(--c)}
+.c-dat-line .grid i{position:absolute;inset-inline:0;bottom:var(--y);border-top:1px solid color-mix(in srgb,var(--ink) 11%,#0000)}
+.c-dat-line .grid span{position:absolute;right:calc(100% + 14px);bottom:var(--y);translate:0 50%;font-size:var(--text-1);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;transition:opacity .15s}
+.c-dat-line .over{position:absolute;inset:0 0 var(--t);border-radius:min(var(--r-s),10px) min(var(--r-s),10px) 0 0;background:linear-gradient(color-mix(in oklab,var(--a) 4%,#0000),color-mix(in oklab,var(--a) 13%,#0000))}
+.c-dat-line .lim{position:absolute;inset-inline:-6px 0;bottom:var(--t);border-top:1.5px dashed color-mix(in oklab,var(--ink) 70%,#0000);pointer-events:none}
+.c-dat-line .over b{position:absolute;left:14px;top:22px;white-space:nowrap;font-size:var(--text-1);font-weight:600}
+.c-dat-line .plot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;cursor:crosshair;appearance:none;touch-action:pan-y}
+.c-dat-line .plot:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px;outline-offset:6px;border-radius:min(var(--r-s),10px)}
+.c-dat-line .knob{position:absolute;left:-60px;bottom:var(--t);z-index:2;width:54px;height:44px;margin-bottom:-22px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;font-variant-numeric:tabular-nums;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring),box-shadow .18s}
+.c-dat-line .knob.held{scale:1.08;box-shadow:var(--soft-over)}.c-dat-line .knob:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-dat-line .x{grid-area:2/2;position:relative;height:30px;font-size:var(--text-1);font-weight:500;color:var(--muted)}.c-dat-line .x span{position:absolute;left:var(--x);top:10px}
+.c-dat-line .ends{grid-area:1/3;position:relative}.c-dat-line .ends span{position:absolute;left:18px;bottom:var(--y);translate:0 50%;font-weight:500;line-height:1.15;font-size:var(--text-1);color:var(--muted)}.c-dat-line .ends b{display:block;font-size:1.125rem;letter-spacing:-.02em;font-weight:600;color:var(--ink)}
+.c-dat-line .at{position:absolute;inset:0;pointer-events:none}.c-dat-line .reading .at::before{content:"";position:absolute;inset-block:0;left:var(--x);border-left:1px solid color-mix(in srgb,var(--ink) 45%,#0000)}
+.c-dat-line .at i{position:absolute;left:var(--x);bottom:var(--y);width:12px;height:12px;translate:-50% 50%;border-radius:50%;background:var(--k);box-shadow:0 0 0 2.5px var(--surface),0 3px 6px rgb(0 0 0/.3)}
+.c-dat-line .say{position:absolute;top:-8px;left:clamp(0px,calc(var(--x) - 6rem),calc(100% - 12rem));width:12rem;padding:12px 16px 13px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--frost);color:var(--ink);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);font-size:var(--text-1);opacity:0;scale:.95;transition:opacity .14s,scale .3s var(--spring)}
+.c-dat-line .reading .say{opacity:1;scale:1}.c-dat-line .say p{color:var(--muted);font-weight:500;margin-bottom:5px}
+.c-dat-line .say div{display:grid;grid-template-columns:14px auto 1fr;gap:8px;align-items:center;font-weight:500;line-height:1.6}.c-dat-line .say u{height:3px;border-radius:3px;background:var(--k)}.c-dat-line .say b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-dat-line .k0{--k:var(--a)}.c-dat-line .k1{--k:var(--b)}.c-dat-line .k2{--k:var(--c)}
+@container (max-width:36rem){.c-dat-line .fig{grid-template-columns:54px minmax(0,1fr) 5.6rem;grid-template-rows:20rem auto}.c-dat-line .knob{left:-55px;width:48px}.c-dat-line .ends span{left:12px;white-space:nowrap}.c-dat-line .ends b{font-size:1rem}.c-dat-line .say{font-size:.8125rem}.c-dat-line .grid span{right:calc(100% + 12px)}}
+@media (forced-colors:active){.c-dat-line .at i,.c-dat-line .say u,.c-dat-line .l path{forced-color-adjust:none}.c-dat-line .knob{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-dat-line *{transition:none!important}}
+</style>
+<figure class="c-dat-line"><div class="card">
+  <div class="top"><p class="q">Which lake is warm enough to swim in?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3 role="status"></h3></div>
+  <div class="fig">
+    <div class="plot"><div class="grid" aria-hidden="true"></div><div class="over" aria-hidden="true"><b>Warm enough for me</b></div><svg class="l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="lim" aria-hidden="true"></div><div class="at" aria-hidden="true"></div><div class="say" aria-hidden="true"></div><input type="range" min="0" step="1" aria-label="Water, week by week"><div class="knob" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Warm enough for me"></div></div>
+    <div class="ends" aria-hidden="true"></div><div class="x" aria-hidden="true"></div>
+  </div>
+  <div class="tbl" tabindex="0" role="region" aria-label="Water, as a table" hidden></div>
+</div></figure>
+<script type="module">
+const table = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
+const flip = (s, get) => { const b = s.querySelector('.as'), f = s.querySelector('.fig'), t = s.querySelector('.tbl'), draw = () => { if (!t.hidden) t.innerHTML = get(); }; b.onclick = () => { const on = t.hidden; if (on) t.style.height = `${Math.max(f.offsetHeight, 320)}px`; t.hidden = !on; f.hidden = on; b.lastChild.textContent = on ? 'Chart' : 'Table'; draw(); }; return draw; };
+// Sample readings, taken at seven on Monday mornings from 4 May to 20 July.
+const LAKES = [['Mill pond', [13, 14.2, 15.6, 17.1, 18.4, 19.6, 20.9, 21.8, 22.9, 23.4, 23.8, 23.6]], ['North shore', [10.1, 11, 12.2, 13.4, 14.8, 16.1, 17.2, 18.3, 19.4, 20.2, 20.9, 21.3]], ['The quarry', [7.4, 8, 8.9, 9.9, 11, 12.3, 13.5, 14.7, 15.9, 16.8, 17.6, 18.2]]], LOW = 6, HIGH = 26, LAST = 11;
+const day = (i) => new Date(Date.UTC(2026, 4, 4 + i * 7)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }), y = (v) => (v - LOW) / (HIGH - LOW) * 100, x = (i) => i / LAST * 100;
+for (const s of document.querySelectorAll('.c-dat-line')) {
+  const $ = (q) => s.querySelector(q), knob = $('.knob'), plot = $('.plot'), read = $('.plot input'); let limit = 18;
+  $('.grid').innerHTML = [10, 15, 20, 25].map((v) => `<i style="--y:${y(v)}%"></i><span data-v="${v}" style="--y:${y(v)}%">${v}°</span>`).join('');
+  $('svg.l').innerHTML = LAKES.map(([, v], k) => `<path class="${'abc'[k]}" d="${v.map((n, i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)} ${(100 - y(n)).toFixed(2)}`).join('')}"/>`).join('');
+  $('.ends').innerHTML = LAKES.map(([n, v]) => `<span style="--y:${y(v[LAST])}%"><b>${v[LAST].toFixed(1)}°</b>${n}</span>`).join(''); $('.x').innerHTML = [['May', 0], ['June', 4], ['July', 57 / 7]].map(([n, i]) => `<span style="--x:${x(i)}%">${n}</span>`).join('');
+  $('.at').innerHTML = LAKES.map((_, k) => `<i class="k${k}"></i>`).join(''); read.max = LAST;
+  const draw = flip(s, () => table(`Degrees in the water on Monday mornings. Enough for you: ${limit}°.`, ['Week of', ...LAKES.map((l) => l[0])], Array.from({ length: LAST + 1 }, (_, i) => [day(i), ...LAKES.map((l) => `${l[1][i].toFixed(1)}°`)])));
+  // The answer is worked out from the readings and the limit, never written by hand.
+  const answer = () => {
+    const warm = LAKES.map(([n, v]) => ({ n: n.replace('The q', 'the q').replace('Mill', 'the mill').replace('North', 'the north'), now: v[LAST], since: v.findIndex((t) => t >= limit) })), ok = warm.filter((l) => l.now >= limit).sort((a, b) => a.since - b.since), cap = (t) => t[0].toUpperCase() + t.slice(1);
+    $('h3').textContent = !ok.length ? `None of them yet. ${cap(warm[0].n)} is closest, at ${warm[0].now}°.` : ok.length === 1 ? `Only ${ok[0].n}, since ${day(ok[0].since)}.` : `${ok.length === 3 ? 'All three' : cap(`${ok[0].n} and ${ok[1].n}`)}. ${ok.length === 3 ? cap(ok[0].n) : 'The first'} was ready on ${day(ok[0].since)}.`;
+    s.style.setProperty('--t', `${y(limit)}%`); knob.textContent = `${limit}°`; for (const [k, v] of [['aria-valuemin', 12], ['aria-valuemax', 25], ['aria-valuenow', limit], ['aria-valuetext', `${limit} degrees. ${$('h3').textContent}`]]) knob.setAttribute(k, v);
+    for (const t of s.querySelectorAll('.grid span')) t.style.opacity = Math.abs(y(+t.dataset.v) - y(limit)) < 7 ? 0 : 1; draw();
+  };
+  const set = (v) => { v = Math.max(12, Math.min(25, Math.round(v))); if (v !== limit) { limit = v; answer(); } };
+  knob.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); knob.focus({ preventScroll: true, focusVisible: false }); knob.setPointerCapture(e.pointerId); knob.classList.add('held'); });
+  knob.addEventListener('pointermove', (e) => { if (!knob.hasPointerCapture(e.pointerId)) return; const r = plot.getBoundingClientRect(); set(LOW + (r.bottom - e.clientY) / r.height * (HIGH - LOW)); });
+  knob.addEventListener('lostpointercapture', () => knob.classList.remove('held'));
+  knob.addEventListener('keydown', (e) => { const to = { ArrowUp: limit + 1, ArrowRight: limit + 1, ArrowDown: limit - 1, ArrowLeft: limit - 1, PageUp: limit + 3, PageDown: limit - 3, Home: 12, End: 25 }[e.key]; if (to) { e.preventDefault(); set(to); } });
+  const at = (i, on = true) => { read.value = i; $('.at').style.setProperty('--x', `${x(i)}%`); $('.say').style.setProperty('--x', `${x(i)}%`); [...$('.at').children].forEach((d, k) => d.style.setProperty('--y', `${y(LAKES[k][1][i])}%`)); plot.classList.toggle('reading', on);
+    $('.say').innerHTML = `<p>${i === LAST ? `Today, ${day(i)}` : day(i)}</p>${LAKES.map(([n, v], k) => `<div class="k${k}"><u></u><b>${v[i].toFixed(1)}°</b><span>${n}</span></div>`).join('')}`; read.setAttribute('aria-valuetext', `${day(i)}: ${LAKES.map(([n, v]) => `${n} ${v[i]} degrees`).join(', ')}`); };
+  read.addEventListener('input', () => at(+read.value)); read.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const r = read.getBoundingClientRect(); at(Math.max(0, Math.min(LAST, Math.round((e.clientX - r.left) / r.width * LAST)))); } });
+  const back = () => at(LAST, false); read.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && back()); read.addEventListener('blur', back); read.addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); }); read.addEventListener('focus', () => read.matches(':focus-visible') && at(+read.value));
+  back(); answer();
+}
+</script>

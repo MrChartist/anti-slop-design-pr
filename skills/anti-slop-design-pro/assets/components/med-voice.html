@@ -1,0 +1,64 @@
+<!--
+id: med-voice
+title: A voice message you can see and move through
+use: a sound of a few seconds to a few minutes from one person: a hummed tune, a hello, directions
+not: anything people must be able to read; put the words under it, always, if there are words
+motion: the line fills from the left with what has been heard, in time with the sound; dragging moves it with no delay
+keys: Space plays and stops, arrows on the wave go two seconds, the speed is one button that goes round
+picture: where it was recorded
+-->
+<style>
+.c-med-voice{container-type:inline-size;font-family:var(--font-body)}
+.c-med-voice .in{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;gap:24px;min-height:min(40rem,84vh);padding:clamp(16px,3.4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-med-voice .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:38% 50%;filter:brightness(1.03)}
+.c-med-voice h2{margin:0;padding:clamp(4px,1cqi,10px);max-width:12ch;color:#000;font:var(--display-weight) clamp(2.5rem,8cqi,5.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-med-voice .pill{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2.4cqi,26px);align-items:center;padding:clamp(12px,2cqi,20px);border-radius:min(var(--r-l),52px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-med-voice button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:grid;place-items:center;font-weight:600;transition:scale .35s var(--spring)}.c-med-voice button:active{scale:.93}
+.c-med-voice .play{width:clamp(64px,9cqi,88px);height:clamp(64px,9cqi,88px);border-radius:min(var(--radius-control),50%);background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}.c-med-voice .play svg{width:42%;height:42%;fill:currentColor}
+.c-med-voice .play .b{display:none}.c-med-voice .on .play .a{display:none}.c-med-voice .on .play .b{display:block}
+.c-med-voice .wave{position:relative;display:block;height:clamp(64px,9cqi,96px);min-width:0}
+/* The same drawing twice: what is to come, and over it what has been heard. */
+.c-med-voice .wave svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor}.c-med-voice .wave .rest{opacity:.42}.c-med-voice .wave .done{clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0)}
+.c-med-voice .wave::after{content:"";position:absolute;top:-4px;bottom:-4px;left:calc(var(--p,0)*100%);width:2.5px;margin-left:-1px;border-radius:9px;background:#fff;opacity:0;transition:opacity .15s}.c-med-voice .wave:has(:active,:focus-visible)::after,.c-med-voice .on .wave::after{opacity:1}
+.c-med-voice input{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
+.c-med-voice .wave:has(:focus-visible){outline:3px solid #fff;outline-offset:8px;border-radius:12px}
+.c-med-voice .fast{min-width:64px;min-height:52px;padding:0 14px;border-radius:min(var(--radius-control),26px);background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3);font-variant-numeric:tabular-nums}
+.c-med-voice .who{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin:0;padding:0 8px;font-weight:500;font-variant-numeric:tabular-nums}.c-med-voice .who b{font-weight:600}
+.c-med-voice button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (hover:hover){.c-med-voice .fast:hover{background:rgb(255 255 255/.26)}}
+@container (max-width:40rem){.c-med-voice .pill{grid-template-columns:auto minmax(0,1fr)}.c-med-voice .wave{grid-column:1/-1;grid-row:1;height:84px;margin:4px 6px 6px}.c-med-voice .fast{justify-self:end}.c-med-voice .who{grid-row:3}}
+@media (forced-colors:active){.c-med-voice button{border:1px solid ButtonText}.c-med-voice .wave .done{fill:Highlight;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-med-voice button,.c-med-voice .wave::after{transition:none}}
+</style>
+<section class="c-med-voice" aria-labelledby="med-voice-h"><div class="in"><img src="pictures/room-2.webp" alt="A wooden chair with a cushion beside a bright curtained window">
+  <h2 id="med-voice-h">What was that tune again?</h2>
+  <div class="pill"><button class="play" type="button" aria-label="Play"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.500v15l12-7.500z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.200" height="14" rx="1.400"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.400"/></svg></button>
+    <label class="wave"><svg class="rest" preserveAspectRatio="none" aria-hidden="true"></svg><svg class="done" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" min="0" max="1" step="any" value="0" aria-label="Place in the message"></label>
+    <button class="fast" type="button"></button>
+    <p class="who"><span><b>Ada</b>, humming by the window</span><span class="t" role="timer" aria-live="off"></span></p></div><audio></audio>
+</div></section>
+<script type="module">
+// Stands in for a recording: a hummed tune, made here, with breath, slides and a little shake. Give your own address in `src` instead and the wave is drawn from that.
+const HUM = [[0, .7, 62], [.75, .35, 65], [1.15, .9, 69], [2.2, .4, 67], [2.65, .4, 65], [3.1, 1.2, 67], [5, .7, 62], [5.75, .35, 65], [6.15, .9, 69], [7.2, .4, 72], [7.65, .5, 70], [8.2, 1.5, 69], [10.3, .5, 67], [10.85, .5, 65], [11.4, 1.7, 62]], LONG = 13.6, RATE = 24000;
+const hum = async () => {
+  const o = new OfflineAudioContext(1, LONG * RATE, RATE), out = o.createGain(), v = o.createOscillator(), g = o.createGain(), shake = o.createOscillator(), deep = o.createGain(), air = o.createBufferSource(), ab = o.createBuffer(1, LONG * RATE, RATE), ag = o.createGain(), af = o.createBiquadFilter(), hz = (k) => 440 * 2 ** ((k - 69) / 12); out.connect(o.destination);
+  v.type = 'sawtooth'; shake.frequency.value = 5.3; deep.gain.value = 0; shake.connect(deep).connect(v.detune); g.gain.value = 0; v.connect(g); for (const [f, q, a] of [[290, 5, 1], [980, 9, .16], [2300, 10, .05]]) { const b = o.createBiquadFilter(), m = o.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; m.gain.value = a; g.connect(b).connect(m).connect(out); }
+  ab.getChannelData(0).forEach((_, i, d) => { d[i] = Math.random() * 2 - 1; }); air.buffer = ab; af.type = 'bandpass'; af.frequency.value = 1500; af.Q.value = .7; ag.gain.value = .004; air.connect(af).connect(ag).connect(out);
+  HUM.forEach(([t, l, k], i) => { const loud = .62 + .38 * Math.sin(i * 2.1 + 1) ** 2; v.frequency.setTargetAtTime(hz(k), t, i ? .045 : .001); g.gain.setTargetAtTime(loud, t, .05); g.gain.setTargetAtTime(loud * .72, t + l * .45, l * .3); g.gain.setTargetAtTime(HUM[i + 1]?.[0] - t - l < .1 ? .2 : 0, t + l, .06); deep.gain.setTargetAtTime(l > .8 ? 24 : 6, t + l * .3, .15); deep.gain.setTargetAtTime(4, t + l, .05); });
+  for (const t of [4.45, 9.8]) { ag.gain.setTargetAtTime(.05, t, .08); ag.gain.setTargetAtTime(.004, t + .3, .07); } for (const x of [v, shake, air]) x.start(); return o.startRendering();
+};
+const file = (b) => { const d = b.getChannelData(0), v = new DataView(new ArrayBuffer(44 + d.length * 2)), w = (at, t) => [...t].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0))); w(0, 'RIFF'); v.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, d.length * 2, true); let top = 0; for (const x of d) top = Math.max(top, Math.abs(x)); d.forEach((x, i) => v.setInt16(44 + i * 2, x / top * 26000, true)); return URL.createObjectURL(new Blob([v], { type: 'audio/wav' })); };
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, SPEED = [1, 1.5, 2, .75]; let sound;
+for (const s of document.querySelectorAll('.c-med-voice')) {
+  const $ = (q) => s.querySelector(q), audio = $('audio'), line = $('input'), play = $('.play'), fast = $('.fast'), box = $('.in'); let buf, n = 0, frame;
+  const all = () => audio.duration || LONG, show = () => { const t = line.matches(':active') ? line.value * all() : audio.currentTime; if (!line.matches(':active')) line.value = t / all(); $('.wave').style.setProperty('--p', line.value); line.ariaValueText = `${clock(t)} of ${clock(all())}`; $('.t').textContent = audio.paused && !t ? `${clock(all())}` : `${clock(t)} of ${clock(all())}`; };
+  // As many bars as there is room for, each one the loudness of its own piece of the sound.
+  const draw = () => { if (!buf) return; const w = $('.wave').clientWidth, h = $('.wave').clientHeight, c = Math.max(24, Math.floor(w / 8)), d = buf.getChannelData(0), step = d.length / c, v = Array.from({ length: c }, (_, i) => { let q = 0; const a = Math.floor(i * step), b = Math.floor((i + 1) * step); for (let k = a; k < b; k += 4) q += d[k] * d[k]; return Math.sqrt(q / (b - a) * 4); }), top = Math.max(...v), x = w / c, path = v.map((a, i) => { const y = Math.max(4, (a / top) ** .8 * h); return `<rect x="${(i * x + x / 2 - 2).toFixed(1)}" y="${((h - y) / 2).toFixed(1)}" width="4" height="${y.toFixed(1)}" rx="2"/>`; }).join(''); for (const g of s.querySelectorAll('.wave svg')) { g.setAttribute('viewBox', `0 0 ${w} ${h}`); g.innerHTML = path; } };
+  const tick = () => { show(); frame = requestAnimationFrame(tick); }, state = () => { const on = !audio.paused; box.classList.toggle('on', on); play.ariaLabel = on ? 'Stop' : 'Play'; cancelAnimationFrame(frame); if (on) tick(); else show(); };
+  const speed = () => { audio.preservesPitch = true; audio.playbackRate = SPEED[n]; fast.textContent = `${SPEED[n]}×`; fast.ariaLabel = `Speed, ${SPEED[n]} times`; };
+  play.addEventListener('click', () => { if (!audio.src) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); }); fast.addEventListener('click', () => { n = (n + 1) % SPEED.length; speed(); });
+  line.addEventListener('input', () => { audio.currentTime = line.value * all(); show(); }); line.addEventListener('change', show); line.addEventListener('keydown', (e) => { const d = { ArrowRight: 2, ArrowUp: 2, ArrowLeft: -2, ArrowDown: -2 }[e.key]; if (e.key === ' ') { e.preventDefault(); play.click(); } if (d) { e.preventDefault(); audio.currentTime = Math.max(0, Math.min(all(), audio.currentTime + d)); show(); } });
+  audio.addEventListener('play', () => { for (const o of document.querySelectorAll('audio,video')) if (o !== audio && !o.muted) o.pause(); state(); }); audio.addEventListener('pause', state); audio.addEventListener('ended', () => { audio.currentTime = 0; state(); }); audio.addEventListener('loadedmetadata', () => { speed(); show(); });
+  speed(); show(); sound ??= hum(); sound.then((b) => { buf = b; audio.src = file(b); draw(); new ResizeObserver(draw).observe($('.wave')); });
+}
+</script>

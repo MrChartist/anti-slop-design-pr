@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 293 finished, 14 work and get the new finish next, 80 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 375 finished, 0 work and get the new finish next, 12 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -280,22 +280,22 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| O1 | Real landscape | day, dusk, fog | to make |  |
-| O2 | Soft gradient that moves |  | to make |  |
-| O3 | Light from one side |  | to make |  |
-| O4 | Glass and ribbon shapes |  | to make |  |
-| O5 | Grain and dust |  | to make |  |
-| O6 | Clouds |  | to make |  |
-| O7 | Dots and grid |  | works, new finish next | `ground-dots` |
-| O8 | Contour lines |  | works, new finish next | `ground-contour` |
-| O9 | Woven cloth |  | works, new finish next | `ground-cloth` |
-| O10 | Cut paper |  | works, new finish next | `ground-paper` |
-| O11 | Graph paper |  | works, new finish next | `ground-graph` |
-| O12 | Sky at this hour |  | works, new finish next | `ground-sky` |
-| O13 | Letters |  | works, new finish next | `ground-letters` |
-| O14 | Water and reflection |  | to make |  |
-| O15 | Film loop |  | to make |  |
-| O16 | Light that follows the pointer |  | to make |  |
+| O1 | Real landscape | day, dusk, fog | finished | `ground-land` |
+| O2 | Soft gradient that moves |  | finished | `ground-silk` |
+| O3 | Light from one side |  | finished | `ground-beam` |
+| O4 | Glass and ribbon shapes |  | finished | `ground-glass` |
+| O5 | Grain and dust |  | finished | `ground-dust` |
+| O6 | Clouds |  | finished | `ground-cloud` |
+| O7 | Dots and grid |  | finished | `ground-dots` |
+| O8 | Contour lines |  | finished | `ground-contour` |
+| O9 | Woven cloth |  | finished | `ground-cloth` |
+| O10 | Cut paper |  | finished | `ground-paper` |
+| O11 | Graph paper |  | finished | `ground-graph` |
+| O12 | Sky at this hour |  | finished | `ground-sky` |
+| O13 | Letters |  | finished | `ground-letters` |
+| O14 | Water and reflection |  | finished | `ground-water` |
+| O15 | Film loop |  | finished | `ground-loop` |
+| O16 | Light that follows the pointer |  | finished | `ground-near` |
 
 ## P. Fillers
 
@@ -390,80 +390,80 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| U1 | Share button | opens into places | to make |  |
-| U2 | Share sheet |  | to make |  |
-| U3 | Copy link |  | to make |  |
-| U4 | Like, save, follow |  | to make |  |
-| U5 | Small answers | faces, marks | to make |  |
-| U6 | Social links row |  | to make |  |
-| U7 | Post on your own page |  | to make |  |
-| U8 | Profile card |  | to make |  |
-| U9 | Picture for a link |  | to make |  |
-| U10 | Square, tall and wide card |  | to make |  |
-| U11 | Quote card |  | to make |  |
-| U12 | Story, tall |  | to make |  |
-| U13 | Comments |  | to make |  |
-| U14 | Vote |  | to make |  |
+| U1 | Share button | opens into places | finished | `soc-share` |
+| U2 | Share sheet |  | finished | `soc-sheet` |
+| U3 | Copy link |  | finished | `soc-link` |
+| U4 | Like, save, follow |  | finished | `soc-like` |
+| U5 | Small answers | faces, marks | finished | `soc-faces` |
+| U6 | Social links row |  | finished | `soc-row` |
+| U7 | Post on your own page |  | finished | `soc-post` |
+| U8 | Profile card |  | finished | `soc-profile` |
+| U9 | Picture for a link |  | finished | `soc-og` |
+| U10 | Square, tall and wide card |  | finished | `soc-sizes` |
+| U11 | Quote card |  | finished | `soc-quote` |
+| U12 | Story, tall |  | finished | `soc-story` |
+| U13 | Comments |  | finished | `soc-talk` |
+| U14 | Vote |  | finished | `soc-vote` |
 
 ## V. Pictures, sound and film
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| V1 | Music player | small, full | to make |  |
-| V2 | Voice message |  | to make |  |
-| V3 | Film player |  | to make |  |
-| V4 | Picture, full screen |  | to make |  |
-| V5 | Now playing |  | to make |  |
-| V6 | Picture with places to press |  | works, new finish next | `marked-up` |
-| V7 | Reorder pictures |  | works, new finish next | `reorder-list` |
+| V1 | Music player | small, full | finished | `med-music` |
+| V2 | Voice message |  | finished | `med-voice` |
+| V3 | Film player |  | finished | `med-film` |
+| V4 | Picture, full screen |  | finished | `med-look` |
+| V5 | Now playing |  | finished | `med-now` |
+| V6 | Picture with places to press |  | finished | `marked-up` |
+| V7 | Reorder pictures |  | finished | `reorder-list` |
 
 ## W. Chat and assistants
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| W1 | Message box |  | to make |  |
-| W2 | Chat bubbles |  | to make |  |
-| W3 | Answer as it is written |  | works, new finish next | `answer-stream` |
-| W4 | Review a change |  | works, new finish next | `review-change` |
-| W5 | Suggestions |  | to make |  |
-| W6 | Sources |  | to make |  |
-| W7 | Chat button in the corner |  | to make |  |
+| W1 | Message box |  | finished | `chat-box` |
+| W2 | Chat bubbles |  | finished | `chat-talk` |
+| W3 | Answer as it is written |  | finished | `answer-stream` |
+| W4 | Review a change |  | finished | `review-change` |
+| W5 | Suggestions |  | finished | `chat-ideas` |
+| W6 | Sources |  | finished | `chat-from` |
+| W7 | Chat button in the corner |  | finished | `chat-corner` |
 
 ## X. Data
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| X1 | Table | sort, choose, act | works, new finish next | `sort-table` |
-| X2 | Line chart |  | to make |  |
-| X3 | Area chart |  | to make |  |
-| X4 | Bar chart |  | to make |  |
-| X5 | Ring |  | to make |  |
-| X6 | Small charts in rows |  | to make |  |
-| X7 | Year of days |  | to make |  |
-| X8 | Gauge |  | to make |  |
-| X9 | Map with numbers |  | to make |  |
-| X10 | Board with columns |  | to make |  |
-| X11 | Plan over time |  | to make |  |
-| X12 | Tree of folders |  | to make |  |
-| X13 | Two panes, one handle |  | to make |  |
+| X1 | Table | sort, choose, act | finished | `sort-table` |
+| X2 | Line chart |  | finished | `dat-line` |
+| X3 | Area chart |  | finished | `dat-area` |
+| X4 | Bar chart |  | finished | `dat-bar` |
+| X5 | Ring |  | finished | `dat-ring` |
+| X6 | Small charts in rows |  | finished | `dat-small` |
+| X7 | Year of days |  | finished | `dat-year` |
+| X8 | Gauge |  | finished | `dat-gauge` |
+| X9 | Map with numbers |  | finished | `dat-map` |
+| X10 | Board with columns |  | finished | `dat-board` |
+| X11 | Plan over time |  | finished | `dat-plan` |
+| X12 | Tree of folders |  | finished | `dat-tree` |
+| X13 | Two panes, one handle |  | finished | `dat-panes` |
 
 ## Y. Dashboards
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| Y1 | Overview |  | to make |  |
-| Y2 | Sales and shop |  | to make |  |
-| Y3 | Money |  | to make |  |
-| Y4 | Health and training |  | to make |  |
-| Y5 | Machines and servers |  | to make |  |
-| Y6 | Team and projects |  | to make |  |
-| Y7 | Home controls |  | to make |  |
-| Y8 | Weather |  | to make |  |
-| Y9 | Travel |  | to make |  |
-| Y10 | Widgets | small, medium, large | to make |  |
-| Y11 | Dashboard on a phone |  | to make |  |
-| Y12 | First day, empty |  | to make |  |
-| Y13 | Date range for the page |  | to make |  |
+| Y1 | Overview |  | finished | `dash-day` |
+| Y2 | Sales and shop |  | finished | `dash-shop` |
+| Y3 | Money |  | finished | `dash-money` |
+| Y4 | Health and training |  | finished | `dash-body` |
+| Y5 | Machines and servers |  | finished | `dash-machines` |
+| Y6 | Team and projects |  | finished | `dash-team` |
+| Y7 | Home controls |  | finished | `dash-home` |
+| Y8 | Weather |  | finished | `dash-sky` |
+| Y9 | Travel |  | finished | `dash-trip` |
+| Y10 | Widgets | small, medium, large | finished | `dash-widgets` |
+| Y11 | Dashboard on a phone |  | finished | `dash-phone` |
+| Y12 | First day, empty |  | finished | `dash-first` |
+| Y13 | Date range for the page |  | finished | `dash-range` |
 
 ## Z. Shop
 
@@ -496,18 +496,18 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| AB1 | Words that arrive | line, word, letter | works, new finish next | `type-acts` |
-| AB2 | Digits that roll |  | to make |  |
-| AB3 | Things arrive on scroll |  | to make |  |
-| AB4 | Depth on scroll | layers | to make |  |
-| AB5 | Picture grows to full screen |  | to make |  |
-| AB6 | One thing becomes another |  | works, new finish next | `shared-element` |
-| AB7 | List makes room |  | to make |  |
-| AB8 | Page to page |  | to make |  |
-| AB9 | Follow the pointer |  | to make |  |
-| AB10 | Press and release |  | to make |  |
-| AB11 | Drag and throw |  | to make |  |
-| AB12 | Look here |  | to make |  |
+| AB1 | Words that arrive | line, word, letter | finished | `type-acts` |
+| AB2 | Digits that roll |  | finished | `move-digits` |
+| AB3 | Things arrive on scroll |  | finished | `move-arrive` |
+| AB4 | Depth on scroll | layers | finished | `move-depth` |
+| AB5 | Picture grows to full screen |  | finished | `move-grow` |
+| AB6 | One thing becomes another |  | finished | `shared-element` |
+| AB7 | List makes room |  | finished | `move-room` |
+| AB8 | Page to page |  | finished | `move-page` |
+| AB9 | Follow the pointer |  | finished | `move-follow` |
+| AB10 | Press and release |  | finished | `move-press` |
+| AB11 | Drag and throw |  | finished | `move-throw` |
+| AB12 | Look here |  | finished | `move-look` |
 
 ## AC. Small things
 

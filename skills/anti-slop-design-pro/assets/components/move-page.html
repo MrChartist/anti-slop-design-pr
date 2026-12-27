@@ -1,0 +1,47 @@
+<!--
+id: move-page
+title: The next page comes from its side
+use: a few pages that lie next to each other: rooms, days, chapters; and whole websites, with the two lines below
+not: pages that have nothing to do with each other, or a move people make forty times a day
+motion: 420ms. The new page slides over the old one, which falls back a third of the way and darkens; back is the same, mirrored. The bar stays where it is
+keys: the pages are links in a bar; the name of the new page is read out
+picture: one for each page
+-->
+<!-- Between real pages of one site no script is needed. In the style sheet of both pages:
+  @view-transition { navigation: auto }
+  .bar { view-transition-name: bar }
+and the rules for ::view-transition-old(root) and ::view-transition-new(root) as they stand here for mpage-view. -->
+<style>
+.c-mpage{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);height:clamp(36rem,64cqi,45rem);background:#14100c;color:#fff}
+.c-mpage .view{position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;overflow:clip;isolation:isolate}
+.c-mpage article{position:absolute;inset:0;display:grid;align-content:end;justify-items:start;padding:clamp(20px,3.6cqi,40px);background:#14100c}.c-mpage article[hidden]{display:none}
+.c-mpage article img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}.c-mpage article{isolation:isolate}.c-mpage article::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(76% 66% at 12% 100%,rgb(10 6 2/.74) 24%,#0000),linear-gradient(rgb(0 0 0/.5),#0000 26% 50%,rgb(10 6 2/.7))}
+.c-mpage h2{margin:0;font:var(--display-weight) clamp(3.2rem,11cqi,8.4rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-mpage article p{margin:16px 0 0;max-width:34ch;font-size:var(--text-3);font-weight:500;line-height:1.4}
+.c-mpage nav{position:absolute;inset:clamp(12px,2cqi,20px) 0 auto;margin:auto;width:fit-content;display:flex;padding:4px;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-mpage nav a{display:grid;place-items:center;min-height:46px;padding:0 clamp(16px,2.6cqi,26px);border-radius:99px;color:inherit;text-decoration:none;font-weight:600;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s}.c-mpage nav a[aria-current]{background:#fff;color:#14100c}.c-mpage nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}.c-mpage .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The pictures of the old and the new page live in one box with the same corners, so nothing slides over the rest of the page */
+::view-transition-group(mpage-view){overflow:clip;border-radius:var(--mpage-r,28px);corner-shape:var(--corner)}::view-transition-image-pair(mpage-view){isolation:auto}
+::view-transition-old(mpage-view),::view-transition-new(mpage-view){animation:420ms cubic-bezier(.3,.05,.1,1) both;mix-blend-mode:normal}::view-transition-old(mpage-view){animation-name:c-mpage-under}::view-transition-new(mpage-view){animation-name:c-mpage-over}
+:root[data-mpage]::view-transition-old(root),:root[data-mpage]::view-transition-new(root){animation:none}:root[data-mpage]::view-transition-old(root){display:none}
+@keyframes c-mpage-over{from{transform:translateX(calc(var(--mpage-d,1)*100%))}}@keyframes c-mpage-under{to{transform:translateX(calc(var(--mpage-d,1)*-33%));filter:brightness(.45)}}
+@container (max-width:30rem){.c-mpage h2{font-size:17cqi}}
+@media (prefers-reduced-motion:reduce){.c-mpage nav a{transition:none}::view-transition-old(mpage-view),::view-transition-new(mpage-view){animation:none!important}}
+</style>
+<section class="c-mpage" aria-label="A house by the water"><div class="view">
+  <article id="move-page-sleep"><img src="pictures/room-3.webp" alt="Timber bedroom with two lamps lit and a woven hanging over the bed" style="--at:50% 62%"><h2>Sleep</h2><p>Six rooms, all timber. The lamps are on when you come in from the dark.</p></article>
+  <article id="move-page-eat" hidden><img src="pictures/food-6.webp" alt="Tomato soup with croutons in a white bowl, bread beside it" style="--at:60% 40%"><h2>Eat</h2><p>One pot, one long table, at seven. Say in the morning if you are coming.</p></article>
+  <article id="move-page-swim" hidden><img src="pictures/sea-3.webp" alt="A wooden jetty running out into a still lake"><h2>Swim</h2><p>Forty steps from the door. The water is sixteen degrees in June.</p></article></div>
+  <nav aria-label="Pages"><a href="#move-page-sleep" aria-current="page">Sleep</a><a href="#move-page-eat">Eat</a><a href="#move-page-swim">Swim</a></nav><p class="say" role="status"></p>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-mpage')) {
+  const view = s.querySelector('.view'), nav = s.querySelector('nav'), links = [...nav.children], pages = [...view.children], calm = matchMedia('(prefers-reduced-motion:reduce)'), top = document.documentElement; let at = 0, live = null, moves = [];
+  const set = (i) => { pages.forEach((p, n) => { p.hidden = n !== i; }); links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); };
+  const go = (i) => { if (i === at) return; const from = pages[at], to = pages[i], d = i > at ? 1 : -1; at = i; s.querySelector('.say').textContent = to.querySelector('h2').textContent; if (calm.matches) return set(i);
+    /* A second press on the way: the first one is finished at once, the new one starts from there */
+    live?.skipTransition(); moves.forEach((a) => a.finish()); moves = [];
+    if (document.startViewTransition) { view.style.viewTransitionName = 'mpage-view'; nav.style.viewTransitionName = 'mpage-bar'; top.dataset.mpage = ''; top.style.setProperty('--mpage-d', d); top.style.setProperty('--mpage-r', getComputedStyle(s).borderTopLeftRadius); const v = live = document.startViewTransition(() => set(i)); v.ready.catch(() => {}); v.finished.finally(() => { if (live !== v) return; live = null; view.style.viewTransitionName = nav.style.viewTransitionName = ''; delete top.dataset.mpage; }); return; }
+    set(i); from.hidden = false; to.style.zIndex = 1; const o = { duration: 420, easing: 'cubic-bezier(.3,.05,.1,1)' }; moves = [to.animate([{ transform: `translateX(${d * 100}%)` }, { transform: 'none' }], o), from.animate([{ transform: 'none', filter: 'none' }, { transform: `translateX(${d * -33}%)`, filter: 'brightness(.45)' }], o)]; moves[0].onfinish = () => { to.style.zIndex = ''; pages.forEach((p, n) => { p.hidden = n !== at; }); }; };
+  nav.addEventListener('click', (e) => { const i = links.indexOf(e.target.closest('a')); if (i < 0) return; e.preventDefault(); go(i); });
+}
+</script>

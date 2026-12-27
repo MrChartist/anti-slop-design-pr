@@ -217,22 +217,22 @@ Footer that is uncovered as the page ends | | *foot-under
 Footer with email box | | *foot-post
 App footer, one line | | *foot-app
 ## O. Backgrounds | backgrounds | Backgrounds | A ground should come from what the page is about, and leave the words alone. One to a page.
-Real landscape | day, dusk, fog |
-Soft gradient that moves | |
-Light from one side | |
-Glass and ribbon shapes | |
-Grain and dust | |
-Clouds | |
-Dots and grid | | ground-dots
-Contour lines | | ground-contour
-Woven cloth | | ground-cloth
-Cut paper | | ground-paper
-Graph paper | | ground-graph
-Sky at this hour | | ground-sky
-Letters | | ground-letters
-Water and reflection | |
-Film loop | |
-Light that follows the pointer | |
+Real landscape | day, dusk, fog | *ground-land
+Soft gradient that moves | | *ground-silk
+Light from one side | | *ground-beam
+Glass and ribbon shapes | | *ground-glass
+Grain and dust | | *ground-dust
+Clouds | | *ground-cloud
+Dots and grid | | *ground-dots
+Contour lines | | *ground-contour
+Woven cloth | | *ground-cloth
+Cut paper | | *ground-paper
+Graph paper | | *ground-graph
+Sky at this hour | | *ground-sky
+Letters | | *ground-letters
+Water and reflection | | *ground-water
+Film loop | | *ground-loop
+Light that follows the pointer | | *ground-near
 ## P. Fillers | waiting | Fillers | Nobody minds waiting as much as not knowing. Show the thing that is coming, say how long in round numbers, and offer the next step when it goes wrong.
 Loading placeholder | text, picture, card, table | *loading
 Picture that is nearly there | | *wait-picture
@@ -303,64 +303,64 @@ Glass clock over a picture | | *clock-glass
 Alarm | | *clock-alarm
 Calendar | month, week, day | *cal-month *cal-week *cal-day
 ## U. Share and social | social | Share | Let people take a thing with them in the way they already share, and show them exactly what the other person will see.
-Share button | opens into places |
-Share sheet | |
-Copy link | |
-Like, save, follow | |
-Small answers | faces, marks |
-Social links row | |
-Post on your own page | |
-Profile card | |
-Picture for a link | |
-Square, tall and wide card | |
-Quote card | |
-Story, tall | |
-Comments | |
-Vote | |
+Share button | opens into places | *soc-share
+Share sheet | | *soc-sheet
+Copy link | | *soc-link
+Like, save, follow | | *soc-like
+Small answers | faces, marks | *soc-faces
+Social links row | | *soc-row
+Post on your own page | | *soc-post
+Profile card | | *soc-profile
+Picture for a link | | *soc-og
+Square, tall and wide card | | *soc-sizes
+Quote card | | *soc-quote
+Story, tall | | *soc-story
+Comments | | *soc-talk
+Vote | | *soc-vote
 ## V. Pictures, sound and film | media | Media | Play, hold, look closer. The controls stay out of the picture until a hand comes near.
-Music player | small, full |
-Voice message | |
-Film player | |
-Picture, full screen | |
-Now playing | |
-Picture with places to press | | marked-up
-Reorder pictures | | reorder-list
+Music player | small, full | *med-music
+Voice message | | *med-voice
+Film player | | *med-film
+Picture, full screen | | *med-look
+Now playing | | *med-now
+Picture with places to press | | *marked-up
+Reorder pictures | | *reorder-list
 ## W. Chat and assistants | chat | Chat | What was asked, what came back, where it came from, and how to stop it.
-Message box | |
-Chat bubbles | |
-Answer as it is written | | answer-stream
-Review a change | | review-change
-Suggestions | |
-Sources | |
-Chat button in the corner | |
+Message box | | *chat-box
+Chat bubbles | | *chat-talk
+Answer as it is written | | *answer-stream
+Review a change | | *review-change
+Suggestions | | *chat-ideas
+Sources | | *chat-from
+Chat button in the corner | | *chat-corner
 ## X. Data | data | Data | Start from the question. The answer is the title, the chart is the proof, and the numbers are one press away.
-Table | sort, choose, act | sort-table
-Line chart | |
-Area chart | |
-Bar chart | |
-Ring | |
-Small charts in rows | |
-Year of days | |
-Gauge | |
-Map with numbers | |
-Board with columns | |
-Plan over time | |
-Tree of folders | |
-Two panes, one handle | |
+Table | sort, choose, act | *sort-table
+Line chart | | *dat-line
+Area chart | | *dat-area
+Bar chart | | *dat-bar
+Ring | | *dat-ring
+Small charts in rows | | *dat-small
+Year of days | | *dat-year
+Gauge | | *dat-gauge
+Map with numbers | | *dat-map
+Board with columns | | *dat-board
+Plan over time | | *dat-plan
+Tree of folders | | *dat-tree
+Two panes, one handle | | *dat-panes
 ## Y. Dashboards | dashboards | Dashboards | What needs me now, then the rest. A dashboard that shows everything has decided nothing.
-Overview | |
-Sales and shop | |
-Money | |
-Health and training | |
-Machines and servers | |
-Team and projects | |
-Home controls | |
-Weather | |
-Travel | |
-Widgets | small, medium, large |
-Dashboard on a phone | |
-First day, empty | |
-Date range for the page | |
+Overview | | *dash-day
+Sales and shop | | *dash-shop
+Money | | *dash-money
+Health and training | | *dash-body
+Machines and servers | | *dash-machines
+Team and projects | | *dash-team
+Home controls | | *dash-home
+Weather | | *dash-sky
+Travel | | *dash-trip
+Widgets | small, medium, large | *dash-widgets
+Dashboard on a phone | | *dash-phone
+First day, empty | | *dash-first
+Date range for the page | | *dash-range
 ## Z. Shop | shop | Shop | See it closely, know it fits, know what it costs in all, and know when it comes.
 Product page | | *shop-page
 Product pictures | | *shop-look
@@ -381,18 +381,18 @@ Profile | | *acc-me
 Plan and payments | | *acc-pay
 First visit | | *acc-first
 ## AB. Motion | live | Motion parts | Whole behaviours, ready to take. Each move says where something came from or where it went.
-Words that arrive | line, word, letter | type-acts
-Digits that roll | |
-Things arrive on scroll | |
-Depth on scroll | layers |
-Picture grows to full screen | |
-One thing becomes another | | shared-element
-List makes room | |
-Page to page | |
-Follow the pointer | |
-Press and release | |
-Drag and throw | |
-Look here | |
+Words that arrive | line, word, letter | *type-acts
+Digits that roll | | *move-digits
+Things arrive on scroll | | *move-arrive
+Depth on scroll | layers | *move-depth
+Picture grows to full screen | | *move-grow
+One thing becomes another | | *shared-element
+List makes room | | *move-room
+Page to page | | *move-page
+Follow the pointer | | *move-follow
+Press and release | | *move-press
+Drag and throw | | *move-throw
+Look here | | *move-look
 ## AC. Small things | small | Small things | The ones nobody notices until they are wrong.
 Face | picture, initials, status | *bit-face
 Badge and count | | *bit-count

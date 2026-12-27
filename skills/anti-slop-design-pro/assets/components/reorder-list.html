@@ -3,39 +3,63 @@ id: reorder-list
 title: Put them in your order
 use: a short list whose order means something: stops, priorities, chapters
 not: long lists; offer "move to top" and a number
-motion: the lifted row follows the hand; the others step aside on a spring you can interrupt
+motion: the lifted row follows the hand, the others step aside on a spring you can interrupt; the way on the map is drawn anew at every step
 keys: Space lifts, arrows move, Space drops, Escape puts it back; every step is announced
 -->
 <style>
-.c-order{list-style:none;margin:0;padding:0;max-width:30rem;counter-reset:o;position:relative}
-.c-order li{counter-increment:o;display:flex;align-items:center;gap:var(--space-2);height:56px;margin-bottom:var(--space-1);background:var(--surface);border-radius:var(--radius-control);transform:translateY(var(--y,0px));transition:transform 380ms var(--spring,var(--ease-out)),box-shadow var(--t-small) var(--ease-out)}
-.c-order li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.c-order button{flex:none;width:48px;height:56px;border:0;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) center/7px 7px content-box;padding:17px 17px;color:var(--muted);cursor:grab;touch-action:none;border-radius:inherit}
-.c-order button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-.c-order li.up{z-index:1;box-shadow:0 10px 28px rgb(0 0 0/.22);background:var(--field);color:var(--field-ink)}
-.c-order li.up button{color:inherit;cursor:grabbing}
-.c-order li.drag{transition:box-shadow var(--t-small) var(--ease-out)}
-.c-order.still li{transition:none}
-.c-sr3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.c-order li{transition:none}}
+.c-order{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-order .in{position:relative;isolation:isolate;overflow:hidden;min-height:min(46rem,90vh);border-radius:var(--r-l);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface) 82%,var(--good))}
+.c-order .map{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.c-order .land{fill:color-mix(in oklab,var(--surface) 82%,var(--good))}.c-order .wood{fill:color-mix(in oklab,var(--surface) 62%,var(--good))}.c-order .water{fill:none;stroke:color-mix(in oklab,var(--surface) 66%,var(--color-1));stroke-linejoin:round;stroke-linecap:round}.c-order .road{fill:none;stroke:color-mix(in oklab,var(--surface) 90%,var(--ink));stroke-width:9;stroke-linecap:round}.c-order .road.big{stroke-width:16}
+.c-order .way{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}.c-order .way.new{animation:c-reorder-list-way .5s var(--ease-out)}@keyframes c-reorder-list-way{from{stroke-dashoffset:1}}
+.c-order .pin circle{fill:var(--ink);stroke:var(--surface);stroke-width:5}.c-order .pin.on circle{fill:var(--accent)}.c-order .pin .c,.c-order .home{fill:var(--surface)}.c-order .pin.on .c{fill:var(--accent-ink)}.c-order .pin text{font:600 23px var(--font-body);text-anchor:middle}.c-order .pin .t{font-size:19px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}.c-order .home{stroke:var(--ink);stroke-width:7}
+.c-order .side{position:relative;box-sizing:border-box;width:min(27rem,48%);margin:clamp(12px,2.4cqi,28px);padding:clamp(20px,2.8cqi,32px) clamp(12px,1.6cqi,18px) 14px;border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-order h2{margin:0 10px;font:var(--display-weight) clamp(2rem,4.4cqi,3.1rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-order .sum{display:flex;align-items:baseline;gap:10px;margin:10px 10px 20px;font-weight:500;color:var(--muted)}.c-order .sum em{font-style:normal}.c-order .sum b{white-space:nowrap;font:var(--display-weight) 1.6rem/1 var(--font-display);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-order .how{margin:4px 10px 6px;font-size:var(--text-1);font-weight:500;color:var(--muted)}.c-order ol{list-style:none;margin:0;padding:0;position:relative}
+.c-order li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto 52px;align-items:center;height:60px;margin-bottom:8px;padding-left:6px;border-radius:min(var(--radius-control),22px);background:var(--soft);box-shadow:var(--soft-edge);transform:translateY(var(--y,0px));transition:transform 380ms var(--spring),box-shadow .18s,scale .3s var(--spring)}
+.c-order li::before{content:attr(data-n);grid-column:1;grid-row:1;justify-self:center;display:grid;place-items:center;width:32px;height:32px;border-radius:min(var(--radius-control),50%);background:var(--ink);color:var(--surface);font-weight:600;font-variant-numeric:tabular-nums}
+.c-order li>span{grid-column:2;grid-row:1;padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:1.0625rem}
+.c-order li>small{grid-column:3;grid-row:1;font-size:var(--text-1);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-order button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;grid-column:4;grid-row:1;display:grid;place-items:center;width:52px;height:60px;color:var(--muted);cursor:grab;touch-action:none;border-radius:inherit}.c-order button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2;pointer-events:none}
+.c-order button:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}
+.c-order li.up{z-index:1;scale:1.03;box-shadow:var(--soft-over),0 18px 34px -8px rgb(0 0 0/.4)}.c-order li.up::before{background:var(--accent);color:var(--accent-ink)}.c-order li.up button{color:inherit;cursor:grabbing}
+.c-order li.drag{transition:box-shadow .18s,scale .3s var(--spring)}.c-order .still li{transition:none}
+.c-order .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.c-order li:hover{box-shadow:var(--soft-over)}.c-order li.up:hover{box-shadow:var(--soft-over),0 18px 34px -8px rgb(0 0 0/.4)}}
+@container (max-width:46rem){.c-order .in{padding-top:24.500rem}.c-order .map{height:26rem;width:auto;left:auto;right:-14px;aspect-ratio:1000/700}.c-order .side{width:auto;margin:0 8px 8px}.c-order .pin .t{font-size:24px}.c-order .pin .c{font-size:27px}.c-order .pin circle{r:25px}}
+@media (forced-colors:active){.c-order li{border:1px solid ButtonText}.c-order li.up{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-order li{transition:none}.c-order .way.new{animation:none}}
 </style>
-<p class="c-sr3" id="order-help">Space lifts a stop. Arrows move it. Space drops it.</p>
-<ol class="c-order" aria-label="Stops, in order">
-  <li><button aria-label="Move Hallam Road" aria-describedby="order-help"></button><span>Hallam Road</span></li><li><button aria-label="Move Station Yard" aria-describedby="order-help"></button><span>Station Yard</span></li>
-  <li><button aria-label="Move Mill Lane" aria-describedby="order-help"></button><span>Mill Lane</span></li><li><button aria-label="Move The Old Dairy" aria-describedby="order-help"></button><span>The Old Dairy</span></li>
-</ol>
-<p class="c-sr3" role="status" id="order-say"></p>
+<section class="c-order" aria-labelledby="reorder-list-h"><div class="in">
+  <svg class="map" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path class="land" d="M-900 0H1000V700H-900z"/><path class="wood" d="M560-10c40 60 120 70 190 40s70-30 70-40zM840 560c-60 10-90 70-80 150h250V540c-60-20-110 10-170 20zM250 420c70-30 150 10 150 80s-60 110-150 90-90-130 0-170z"/>
+    <path class="water" stroke-width="58" d="M330-40c40 130 200 150 250 260s-20 190 90 250 260 0 400-70"/><path class="water" stroke-width="120" d="M960-60c-10 50 30 80 80 90"/>
+    <path class="road" d="M420 720c10-150 130-200 160-330S700 90 760-20M1010 210C860 260 700 250 460 330S120 430-60 400M620 720c40-110 170-160 210-280s20-330 40-460"/><path class="road big" d="M380 60c160 40 330 110 430 240s140 240 220 300"/>
+    <path class="way" pathLength="1"/><rect class="home" x="451" y="600" width="38" height="38" rx="10"/><g class="pins"></g></svg>
+  <div class="side"><h2 id="reorder-list-h">Thursday’s round</h2><p class="sum"><b></b><i class="sr">kilometres</i><em></em></p>
+    <p class="sr" id="reorder-list-help">Space lifts a stop. Arrows move it. Space drops it.</p><ol aria-label="Stops, in order"></ol><p class="how">In straight lines, from the depot and back to it.</p><p class="sr" role="status"></p></div>
+</div></section>
 <script type="module">
-const ol = document.querySelector('.c-order'), say = (t) => { document.getElementById('order-say').textContent = t; }, items = () => [...ol.children]; let s = null;
-const step = () => items()[1].offsetTop - items()[0].offsetTop, name = (li) => li.querySelector('span').textContent;
-const show = () => { const h = step(); s.all.forEach((li, i) => { if (li !== s.li) li.style.setProperty('--y', `${i > s.from && i <= s.to ? -h : i < s.from && i >= s.to ? h : 0}px`); }); if (!s.pointer) s.li.style.setProperty('--y', `${(s.to - s.from) * h}px`); };
-const lift = (li, pointer, y) => { const all = items(); s = { li, all, from: all.indexOf(li), to: all.indexOf(li), pointer, y }; li.classList.add('up'); li.classList.toggle('drag', pointer); if (!pointer) say(`${name(li)} lifted, place ${s.from + 1} of ${all.length}`); };
-const drop = (keep = true) => { if (!s) return; const { li, all, from, to } = s; const target = (to - from) * step(); li.classList.remove('drag');
-  const settle = () => { ol.classList.add('still'); const rest = all.filter((x) => x !== li); if (keep) { rest.splice(to, 0, li); const focus = document.activeElement; ol.append(...rest); focus?.focus?.(); } for (const x of all) x.style.removeProperty('--y'); void ol.offsetHeight; ol.classList.remove('still'); li.classList.remove('up'); };
-  const moved = keep && to !== from; s = null; if (!keep) for (const x of all) x.style.setProperty('--y', '0px'); else li.style.setProperty('--y', `${target}px`); if (matchMedia('(prefers-reduced-motion: reduce)').matches) settle(); else setTimeout(settle, 380);
-  say(keep ? `${name(li)} dropped, place ${to + 1} of ${all.length}` : `${name(li)} put back`); if (moved) ol.dispatchEvent(new CustomEvent('reorder', { bubbles: true, detail: { from, to } })); };
-ol.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (!b || s || ol.querySelector('.up')) return; b.setPointerCapture(e.pointerId); lift(b.closest('li'), true, e.clientY); });
-ol.addEventListener('pointermove', (e) => { if (!s?.pointer) return; const dy = e.clientY - s.y; s.li.style.setProperty('--y', `${dy}px`); s.to = Math.max(0, Math.min(s.all.length - 1, s.from + Math.round(dy / step()))); show(); });
-ol.addEventListener('pointerup', () => s?.pointer && drop()); ol.addEventListener('pointercancel', () => s?.pointer && drop(false));
-ol.addEventListener('keydown', (e) => { const li = e.target.closest('li'); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (s) drop(); else if (!ol.querySelector('.up')) lift(li, false); } else if (s && !s.pointer && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); s.to = Math.max(0, Math.min(s.all.length - 1, s.to + (e.key === 'ArrowUp' ? -1 : 1))); show(); say(`Place ${s.to + 1} of ${s.all.length}`); } else if (s && e.key === 'Escape') drop(false); });
+// name and place on the map; one unit is 0.02 km. The van starts and ends at the square mark. With a real map, put its own distances in `far`.
+const STOPS = [['Hallam Road', 880, 470], ['Station Yard', 560, 440], ['Mill Lane', 640, 170], ['The Old Dairy', 880, 235]], HOME = [470, 619], UNIT = .02, far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) * UNIT, km = (n) => `${n.toFixed(1)} km`;
+const round = (l) => l.reduce((d, p, i) => d + far(p, l[i + 1] ?? HOME), far(HOME, l[0])), every = (l) => l.length < 2 ? [l] : l.flatMap((x, i) => every(l.toSpliced(i, 1)).map((r) => [x, ...r]));
+for (const root of document.querySelectorAll('.c-order')) {
+  const $ = (q) => root.querySelector(q), ol = $('ol'), pins = $('.pins'), way = $('.way'), calm = matchMedia('(prefers-reduced-motion: reduce)'), say = (t) => { $('[role=status]').textContent = t; }, items = () => [...ol.children], best = STOPS.length < 8 ? Math.min(...every(STOPS.map((x) => x.slice(1))).map(round)) : 0; let s = null, seen = '';
+  ol.innerHTML = STOPS.map(([n]) => `<li><button type="button" aria-label="Move ${n}" aria-describedby="reorder-list-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button><span>${n}</span><small></small></li>`).join(''); pins.innerHTML = STOPS.map(([n, x, y]) => `<g class="pin" transform="translate(${x} ${y})"><circle r="21"/><text class="c" y="8"></text><text class="t" y="-32">${n}</text></g>`).join('');
+  const li = items(), place = new Map(li.map((x, i) => [x, STOPS[i].slice(1)])), pin = new Map(li.map((x, i) => [x, pins.children[i]]));
+  // The numbers, the way and the sum follow every step, so you see what an order costs before you let go.
+  const draw = (l) => { const p = l.map((x) => place.get(x)), d = round(p); l.forEach((x, i) => { x.dataset.n = i + 1; pin.get(x).querySelector('.c').textContent = i + 1; pin.get(x).classList.toggle('on', x === s?.li); x.querySelector('small').textContent = km(far(p[i - 1] ?? HOME, p[i])); }); $('.sum b').textContent = km(d); $('.sum em').textContent = d < best + .05 ? 'No order is shorter' : `${km(d - best)} over the shortest`; const path = `M${[HOME, ...p, HOME].map((q) => q.join(' ')).join('L')}`; if (path !== seen) { way.setAttribute('d', path); if (seen) { way.classList.remove('new'); void way.getBoundingClientRect(); way.classList.add('new'); } seen = path; } return d; };
+  const step = () => items()[1].offsetTop - items()[0].offsetTop, name = (x) => x.querySelector('span').textContent, order = () => { const l = s.all.filter((x) => x !== s.li); l.splice(s.to, 0, s.li); return l; };
+  const show = () => { const h = step(); s.all.forEach((x, i) => { if (x !== s.li) x.style.setProperty('--y', `${i > s.from && i <= s.to ? -h : i < s.from && i >= s.to ? h : 0}px`); }); if (!s.pointer) s.li.style.setProperty('--y', `${(s.to - s.from) * h}px`); draw(order()); };
+  const lift = (x, pointer, y) => { const all = items(); s = { li: x, all, from: all.indexOf(x), to: all.indexOf(x), pointer, y }; x.classList.add('up'); x.classList.toggle('drag', pointer); draw(all); if (!pointer) say(`${name(x)} lifted, place ${s.from + 1} of ${all.length}`); };
+  const drop = (keep = true) => { if (!s) return; const { li: x, all, from, to } = s, target = (to - from) * step(), l = keep ? order() : all; x.classList.remove('drag');
+    const settle = () => { ol.classList.add('still'); if (keep && to !== from) { const focus = document.activeElement; ol.append(...l); if (ol.contains(focus)) focus.focus({ preventScroll: true }); } for (const v of all) v.style.removeProperty('--y'); void ol.offsetHeight; ol.classList.remove('still'); x.classList.remove('up'); };
+    s = null; const d = draw(l); if (keep) x.style.setProperty('--y', `${target}px`); else for (const v of all) v.style.setProperty('--y', '0px'); if (calm.matches) settle(); else setTimeout(settle, 380);
+    say(keep ? `${name(x)} dropped, place ${to + 1} of ${all.length}, ${km(d)} in all` : `${name(x)} put back`); if (keep && to !== from) root.dispatchEvent(new CustomEvent('reorder', { bubbles: true, detail: { from, to } })); };
+  ol.addEventListener('pointerdown', (e) => { const x = e.target.closest('li'), b = e.target.closest('button') || (e.pointerType === 'mouse' && x?.querySelector('button')); if (!b || e.button || s || $('.up')) return; e.preventDefault(); b.focus({ preventScroll: true, focusVisible: false }); b.setPointerCapture(e.pointerId); lift(x, true, e.clientY); });
+  ol.addEventListener('pointermove', (e) => { if (!s?.pointer) return; const dy = e.clientY - s.y; s.li.style.setProperty('--y', `${dy}px`); const to = Math.max(0, Math.min(s.all.length - 1, s.from + Math.round(dy / step()))); if (to !== s.to) { s.to = to; show(); } });
+  ol.addEventListener('pointerup', () => s?.pointer && drop()); ol.addEventListener('pointercancel', () => s?.pointer && drop(false));
+  ol.addEventListener('keydown', (e) => { const x = e.target.closest('li'); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (s) drop(); else if (!$('.up')) lift(x, false); } else if (s && !s.pointer && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); s.to = Math.max(0, Math.min(s.all.length - 1, s.to + (e.key === 'ArrowUp' ? -1 : 1))); show(); say(`Place ${s.to + 1} of ${s.all.length}, ${$('.sum b').textContent} in all`); } else if (s && e.key === 'Escape') { e.preventDefault(); drop(false); } }); ol.addEventListener('focusout', () => { if (s && !s.pointer) setTimeout(() => { if (s && !ol.contains(document.activeElement)) drop(false); }); });
+  draw(li);
+}
 </script>

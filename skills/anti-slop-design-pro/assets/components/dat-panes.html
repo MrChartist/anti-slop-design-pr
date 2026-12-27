@@ -1,0 +1,56 @@
+<!--
+id: dat-panes
+title: Two panes and the line between them
+use: a list and what it opens, side by side, when people want more of one or the other
+not: a list that is only passed through; open the thing over it. More than two panes at once on a small screen
+motion: the line follows the hand 1:1 and gives a little past its ends; put back, it goes home on a spring in 420ms
+keys: Tab to the line, arrows move it, Home and End the ends, Enter puts it back; arrows go through the pictures
+picture: a small collection worth looking at large
+-->
+<style>
+.c-dat-panes{--a:var(--accent);--b:oklch(from var(--accent) .66 .15 calc(h + 172));--c:color-mix(in oklab,var(--ink) 90%,var(--surface));--t:oklch(from var(--accent) calc(.36 + .61*clamp(0,(.65 - l)*999,1)) calc(.07 - .05*clamp(0,(.65 - l)*999,1)) h);margin:0;container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-dat-panes :is(h2,h3,h4,p,figure,ul,ol,dl,dd){margin:0;padding:0}.c-dat-panes :is(ul,ol){list-style:none}.c-dat-panes [hidden]{display:none!important}.c-dat-panes .off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-panes button{touch-action:manipulation}
+.c-dat-panes .card{--at:36%;display:grid;grid-template-columns:var(--at) 14px minmax(0,1fr);height:38rem;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);overflow:hidden}
+.c-dat-panes .card.home{transition:grid-template-columns .42s var(--spring),grid-template-rows .42s var(--spring)}
+.c-dat-panes .list{container-type:inline-size;min-width:0;overflow:auto;overscroll-behavior:contain;border-radius:calc(var(--r-l) - 12px) min(var(--r-s),14px) min(var(--r-s),14px) calc(var(--r-l) - 12px);corner-shape:var(--corner);scrollbar-width:thin}
+.c-dat-panes .list h3{font:var(--display-weight) clamp(1.4rem,7cqi,2rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;padding:20px 12px 2px 18px;white-space:nowrap}.c-dat-panes .list>p{padding:0 12px 14px 18px;color:var(--muted);font-weight:500;font-size:var(--text-1);white-space:nowrap}
+.c-dat-panes .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(7.200rem,44%),1fr));gap:6px;padding:4px}
+.c-dat-panes .grid button{all:unset;box-sizing:border-box;position:relative;aspect-ratio:1;border-radius:min(var(--r-s),16px);corner-shape:var(--corner);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-dat-panes .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .4s var(--ease-out)}
+.c-dat-panes .grid [aria-pressed=true]{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent);margin:5px;border-radius:min(var(--r-s),12px)}.c-dat-panes .grid button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-dat-panes .line{position:relative;z-index:2;cursor:col-resize;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}.c-dat-panes .line::before{content:"";position:absolute;inset:0 -15px}
+.c-dat-panes .line i{position:absolute;top:50%;left:50%;width:6px;height:58px;translate:-50% -50%;border-radius:99px;background:color-mix(in oklab,var(--ink) 42%,var(--surface));box-shadow:inset 0 1px 2px rgb(0 0 0/.2),0 1px 0 rgb(255 255 255/.3);transition:scale .35s var(--spring),background-color .2s}.c-dat-panes .line.held i{scale:1.5 1.15;background:var(--ink)}.c-dat-panes .line:focus-visible i{outline:3px solid var(--ink);outline-offset:3px}
+.c-dat-panes .show{position:relative;isolation:isolate;min-width:0;overflow:hidden;container-type:inline-size;border-radius:min(var(--r-s),14px) calc(var(--r-l) - 12px) calc(var(--r-l) - 12px) min(var(--r-s),14px);corner-shape:var(--corner);background:#000}
+.c-dat-panes .show>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.c-dat-panes .show>img.in{animation:c-dat-panes-in .35s var(--ease-out)}@keyframes c-dat-panes-in{from{opacity:0}}
+.c-dat-panes .note{position:absolute;left:14px;right:14px;bottom:14px;width:max-content;max-width:calc(100% - 28px);padding:14px 22px 16px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-dat-panes .note b{display:block;font:600 1.25rem/1.25 var(--font-body);letter-spacing:-.02em}.c-dat-panes .note span{font-size:var(--text-1);font-weight:500}
+@container (max-width:9rem){.c-dat-panes .list>:is(h3,p){display:none}}
+@container (max-width:15rem){.c-dat-panes .note span{display:none}.c-dat-panes .note{padding:10px 16px}.c-dat-panes .note b{font-size:1rem}}
+@container (max-width:40rem){.c-dat-panes .card{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--at) 14px minmax(0,1fr);height:42rem}.c-dat-panes .list{order:3;border-radius:min(var(--r-s),14px) min(var(--r-s),14px) calc(var(--r-l) - 12px) calc(var(--r-l) - 12px)}.c-dat-panes .line{order:2;cursor:row-resize}.c-dat-panes .line::before{inset:-15px 0}.c-dat-panes .line i{width:58px;height:6px}.c-dat-panes .line.held i{scale:1.15 1.5}.c-dat-panes .show{order:1;border-radius:calc(var(--r-l) - 12px) calc(var(--r-l) - 12px) min(var(--r-s),14px) min(var(--r-s),14px)}.c-dat-panes .list h3{padding-top:14px}}
+@media (hover:hover){.c-dat-panes .line:hover i{background:var(--ink)}.c-dat-panes .grid button:hover img{scale:1.05}}
+@media (forced-colors:active){.c-dat-panes .line i{background:ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-dat-panes *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-dat-panes" aria-label="Pictures from the winter"><div class="card">
+  <div class="list"><h3>By the water</h3><p>Nine pictures</p><div class="grid"></div></div>
+  <div class="line" role="separator" tabindex="0" aria-label="The line between the pictures and the large one" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <div class="show"><img alt=""><div class="note" role="status"><b></b><span></span></div></div>
+</div></section>
+<script type="module">
+const SHOTS = [['pictures/sea-3.webp', 'The long jetty', 'Seven in the morning, no wind at all'], ['pictures/sea-2.webp', 'Low tide', 'You could walk out for ten minutes'], ['pictures/city-4.webp', 'The bridge at dawn', 'From the first ferry'], ['pictures/sky-3.webp', 'Before the storm', 'We ran for the car after this one'], ['pictures/sea-1.webp', 'From the cliff', 'Straight down, holding the rail'], ['pictures/place-3.webp', 'The round lake', 'An hour up from the road'], ['pictures/room-5.webp', 'The shelter', 'Where we ate lunch, out of the rain'], ['pictures/peak.webp', 'The hill, twice', 'The water held still for a minute'], ['pictures/sea-4.webp', 'Under the kelp', 'Borrowed camera, cold hands']];
+for (const s of document.querySelectorAll('.c-dat-panes')) {
+  const $ = (q) => s.querySelector(q), card = $('.card'), line = $('.line'), grid = $('.grid'), big = $('.show>img'); let at, hold = null, down = () => getComputedStyle(card).gridTemplateColumns.split(' ').length === 1;
+  grid.innerHTML = SHOTS.map(([f, n], i) => `<button type="button" aria-pressed="${!i}" tabindex="${i ? -1 : 0}" aria-label="${n}"><img src="${f}" alt="" loading="lazy"></button>`).join(''); const keys = [...grid.children];
+  const pick = (i) => { keys.forEach((b, k) => { b.ariaPressed = String(k === i); b.tabIndex = k === i ? 0 : -1; }); big.src = SHOTS[i][0]; big.alt = SHOTS[i][1]; big.classList.remove('in'); void big.offsetWidth; big.classList.add('in'); $('.note b').textContent = SHOTS[i][1]; $('.note span').textContent = SHOTS[i][2]; };
+  grid.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(keys.indexOf(b)); });
+  grid.addEventListener('keydown', (e) => { const i = keys.indexOf(document.activeElement), n = keys.filter((k) => k.offsetTop === keys[0].offsetTop).length || 1, to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + n, ArrowUp: i - n, Home: 0, End: keys.length - 1 }[e.key]; if (keys[to]) { e.preventDefault(); pick(to); keys[to].focus(); } });
+  // Percent of the way. The first pane is the list when they stand side by side, the picture when one is over the other.
+  const START = () => down() ? 52 : 36, LOW = () => down() ? 26 : 14, HIGH = () => down() ? 82 : 72;
+  const set = (v, smooth) => { at = v; card.classList.toggle('home', !!smooth); card.style.setProperty('--at', `${v.toFixed(2)}%`); line.ariaValueNow = Math.round(v); line.ariaOrientation = down() ? 'horizontal' : 'vertical'; line.ariaValueText = `${down() ? 'Picture' : 'List'} ${Math.round(v)} percent`; }, keep = (v) => Math.max(LOW(), Math.min(HIGH(), v)), give = (v) => v < LOW() ? LOW() - (LOW() - v) * .25 : v > HIGH() ? HIGH() + (v - HIGH()) * .25 : v;
+  line.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); line.focus({ preventScroll: true, focusVisible: false }); line.setPointerCapture(e.pointerId); hold = { p: down() ? e.clientY : e.clientX, at, size: down() ? card.clientHeight - 24 : card.clientWidth - 24 }; line.classList.add('held'); });
+  line.addEventListener('pointermove', (e) => { if (hold) set(give(hold.at + ((down() ? e.clientY : e.clientX) - hold.p) / hold.size * 100)); });
+  line.addEventListener('lostpointercapture', () => { hold = null; line.classList.remove('held'); if (keep(at) !== at) set(keep(at), true); });
+  let last = 0; line.addEventListener('pointerup', (e) => { if (e.timeStamp - last < 400) set(START(), true); last = e.timeStamp; });
+  line.addEventListener('keydown', (e) => { const by = { ArrowLeft: at - 4, ArrowUp: at - 4, ArrowRight: at + 4, ArrowDown: at + 4, Home: LOW(), End: HIGH(), Enter: START() }[e.key]; if (by !== undefined) { e.preventDefault(); set(keep(by), true); } });
+  let was; new ResizeObserver(() => { if (was !== down()) { was = down(); set(START()); } }).observe(card); pick(0);
+}
+</script>
