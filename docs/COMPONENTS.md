@@ -1,6 +1,6 @@
 # Every part of a site or an app
 
-Written by `tools/build-list.mjs`; change it there. **72 parts are made**, tested with mouse, keyboard, touch and reduced motion. 157 lines are still to be made, one group at a time.
+Written by `tools/build-list.mjs`; change it there. **78 parts are made**, tested with mouse, keyboard, touch and reduced motion. 151 lines are still to be made, one group at a time.
 
 `antislop component <id>` prints one in your tokens. All of them, working: `docs/guide.html`.
 
@@ -113,14 +113,14 @@ Written by `tools/build-list.mjs`; change it there. **72 parts are made**, teste
 - [ ] Sentence you edit
 - [ ] Sort and view
 
-## Cards that ask (0 of 6)
+## Cards that ask (6 of 6)
 
-- [ ] One seat left at the table
-- [ ] Try it right here. From tools
-- [ ] Ticket
-- [ ] Before you go
-- [ ] Phone number, large
-- [ ] Letter from a person
+- [x] One seat left at the table: `ask-table`
+- [x] Make yours right here: `ask-number`. From tools
+- [x] Ticket: `ask-ticket`
+- [x] Before you go: how long have you got: `ask-minutes`
+- [x] Phone number, large: `ask-phone`
+- [x] Letter from a person: `ask-letter`
 
 ## Cards that show a feature (1 of 6)
 

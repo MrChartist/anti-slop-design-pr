@@ -21,6 +21,8 @@ export const listText = () => components().map((c) => `${c.id}  ${c.title}\n  us
 
 /** The picture files a part needs, by name, and where they are on this disk. */
 export const picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.webp/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
+/** Where the pictures of a part lie, said once, for whoever takes only its markup. */
+export const picturesNote = (c) => { const l = PICTURES ? picturesOf(c) : []; return l.length ? `<!-- Its pictures are free to use (credits.json beside them). Copy into ./pictures/, or put your own there:\n${l.map((p) => `     ${p.path}`).join('\n')}\n-->` : ''; };
 /** The same markup with its pictures inside it, for a page that has to stand alone. */
 export const withPictures = (html) => html.replace(/pictures\/([\w-]+\.webp)/g, (all, f) => `data:image/webp;base64,${readFileSync(new URL(f, PICTURES)).toString('base64')}`);
 

@@ -13,6 +13,7 @@ const GROUPS = [
   ['navbar', 'Navbar', 'It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.', ['nav-site', 'nav-big-menu', 'nav-side', 'nav-thumb', 'nav-path', 'nav-contents', 'tabs', 'menu', 'command-palette', 'footer']],
   ['forms', 'Forms', 'Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.', ['field', 'choice', 'pick-one', 'slot-picker', 'live-answer', 'drop-file', 'steps-form', 'dialog-sheet']],
   ['blocks', 'Blocks', 'The shape of a block comes from what is in it. A price list is a list, a comparison is a table, a place is a map.', ['cards', 'rows', 'plans', 'figures', 'voices', 'photo-story', 'compare-wipe', 'marked-up', 'day-strip', 'sort-table', 'disclosure', 'notice', 'empty', 'loading']],
+  ['asks', 'Cards that ask', 'One card, one ask. The best ones let people do the thing right there: sit down, make it, tear it off, write back. Say how much it takes and when they will hear from you.', ['ask-table', 'ask-ticket', 'ask-number', 'ask-minutes', 'ask-phone', 'ask-letter']],
   ['clocks', 'Clocks', 'Every phone shows the time already. A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.', ['clock-daylight', 'clock-world', 'clock-timer', 'clock-until', 'clock-faces', 'clock-flap', 'clock-digits', 'clock-words', 'clock-hours', 'clock-stopwatch', 'clock-segments', 'clock-sundial']],
   ['live', 'Things that move for a reason', 'Whole behaviours, ready to take.', ['stage', 'shared-element', 'reorder-list', 'type-acts', 'answer-stream', 'review-change']],
 ];
@@ -21,7 +22,7 @@ const here = new URL('./guide/', import.meta.url), read = (f) => readFileSync(ne
 // Big pictures stay beside the page. The two that the page draws over have to travel inside it: a browser will not let a page opened from disk read them.
 const beside = (html) => html.replace(/pictures\/(?:head-\d|jelly)\.webp/g, (m) => withPictures(m)).replace(/(["'(])pictures\/(?=[\w-]+\.webp)/g, '$1../skills/anti-slop-design-pro/assets/pictures/');
 // The page has its own h1, so theirs step down.
-const inside = (c) => (c.id.startsWith('hero-') ? beside(c.html).replace(/<(\/?)h1/g, '<$1h4').replace(/\bh1\b/g, 'h4').replace(/100svh/g, 'calc(100svh - 3.2rem)') : c.html);
+const inside = (c) => (c.id.startsWith('hero-') ? beside(c.html).replace(/<(\/?)h1/g, '<$1h4').replace(/\bh1\b/g, 'h4').replace(/100svh/g, 'calc(100svh - 3.2rem)') : beside(c.html));
 const makes = `<h3>Make one nobody has</h3><p class="g-lead">${DEFAULT_HERO}</p><ol class="g-make">${MAKE.map(([a, b]) => `<li><h4>${a}</h4><p>${b.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/<(the thing)>/g, '&lt;$1&gt;')}</p></li>`).join('')}</ol>`;
 // Each material where it belongs, doing a real job, in the colours being worn.
 const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, btn = (level, word, name = '') => `<button class="c-btn ${level}" type="button"${name ? ` aria-label="${name}"` : ''}><span class="face">${word}</span></button>`;

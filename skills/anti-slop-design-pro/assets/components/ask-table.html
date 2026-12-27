@@ -1,0 +1,58 @@
+<!--
+id: ask-table
+title: One chair left at the table
+use: a small number of real places with people already in them: a supper, a class, a walk, a boat
+not: a webinar for thousands, or an empty table; “only 1 left” that is always 1 is a lie people learn
+motion: the chair that stands out slides in, 320ms, and your plate is laid; giving it back pulls it out again
+keys: the empty chair is a button; then write your name, Enter sits you down, Escape gives the chair back
+-->
+<style>
+.c-seats{container-type:inline-size}
+.c-seats form{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.5rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
+.c-seats h3{margin:0;max-width:16ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-seats p{margin:0}.c-seats .say{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);min-height:48px}
+.c-seats ol{--p:clamp(3.9rem,19cqi,5.5rem);position:relative;list-style:none;margin:0 auto;padding:0;width:min(100%,21rem);display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:.7rem 0}
+.c-seats ol::before{content:"";position:absolute;inset:-.5rem calc(var(--p)*.34);background:var(--surface);border-radius:1.4rem;box-shadow:0 .5rem 0 color-mix(in oklab,var(--field),#000 22%)}
+.c-seats li{position:relative;display:flex;align-items:center;gap:.5rem;height:var(--p)}.c-seats li:nth-child(n+6){flex-direction:row-reverse}
+.c-seats .chair{flex:none;width:calc(var(--p)*.44);height:calc(var(--p)*.6);background:var(--color-2,var(--field-ink));border-radius:.5rem;border-left:.4rem solid color-mix(in oklab,var(--color-2,var(--field-ink)),#000 30%);transition:translate .32s var(--ease-move),rotate .32s var(--ease-move)}
+.c-seats li:nth-child(n+6) .chair{border-width:0 .4rem 0 0;border-style:solid;border-color:color-mix(in oklab,var(--color-2,var(--field-ink)),#000 30%)}
+.c-seats .plate{position:relative;flex:none;display:grid;place-items:center;width:var(--p);height:var(--p);border-radius:50%;background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink));box-shadow:inset 0 0 0 .3rem var(--color-1,var(--accent)),inset 0 0 0 calc(.3rem + 1.5px) currentColor;font-weight:650;font-size:var(--text-2)}
+.c-seats .free .chair{translate:-18% 12%;rotate:-14deg}.c-seats li:nth-child(n+6).free .chair{translate:18% 12%;rotate:14deg}
+.c-seats .free .plate,.c-seats .mine .plate{background:var(--surface);color:var(--ink);box-shadow:none;outline:2px dashed currentColor;outline-offset:-5px}.c-seats .mine .plate{outline-style:solid}
+.c-seats button.seat{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:1rem}.c-seats .mine .seat,.c-seats .sat .seat{display:none}
+.c-seats .seat:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media (hover:hover){.c-seats .free:has(.seat:hover) .chair{translate:-8% 6%;rotate:-7deg}.c-seats li:nth-child(n+6).free:has(.seat:hover) .chair{translate:8% 6%;rotate:7deg}}
+.c-seats .free:has(.seat:active) .plate{outline-offset:-8px}
+.c-seats .sat .plate{background:var(--accent);color:var(--accent-ink);outline:0}
+.c-seats input{width:88%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:max(16px,var(--text-2));text-align:center;outline:0}.c-seats .plate:focus-within{outline:3px solid var(--ink)}
+.c-seats .do{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--field-ink);color:var(--field);font:inherit;font-weight:650;cursor:pointer}.c-seats .back{min-height:44px;padding:0 .2em;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.c-seats :is(.do,.back):focus-visible{outline:3px solid currentColor;outline-offset:3px}.c-seats .do:active{translate:0 1px}.c-seats [hidden]{display:none}
+@container (min-width:44rem){
+  .c-seats form{grid-template-columns:minmax(0,1fr) auto;align-items:end}.c-seats h3{max-width:none}
+  .c-seats ol{--p:clamp(5rem,12.5cqi,7rem);grid-column:1/-1;width:100%;grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto;grid-auto-flow:row;gap:.4rem 0;padding-block:.6rem;order:-1}
+  .c-seats ol::before{inset:calc(var(--p)*.36) 0}.c-seats li,.c-seats li:nth-child(n+6){height:auto;flex-direction:column;gap:.4rem}.c-seats li:nth-child(n+6){flex-direction:column-reverse}
+  .c-seats .chair{width:calc(var(--p)*.62);height:calc(var(--p)*.42);border-left:0;border-top:.4rem solid color-mix(in oklab,var(--color-2,var(--field-ink)),#000 30%)}.c-seats li:nth-child(n+6) .chair{border-width:0 0 .4rem}
+  .c-seats li:nth-child(n+6).free .chair{translate:10% 24%;rotate:12deg}.c-seats .free .chair{translate:10% -24%;rotate:-12deg}
+}
+@media (prefers-reduced-motion:reduce){.c-seats .chair{transition:none}}
+</style>
+<div class="c-seats"><form>
+  <div><h3>Thursday’s soup supper has one chair left</h3></div>
+  <ol aria-label="Places at the table"><li>Ruth</li><li>Omar</li><li>Ines</li><li>Tom</li><li>Wen</li><li>Ada</li><li>Piet</li><li></li><li>Sol</li><li>Mara</li></ol>
+  <div class="say"><p role="status">31 December, 19:00, €8 a head, bread included.</p><button class="do" hidden>Sit down</button><button type="button" class="back" hidden>Give it back</button></div>
+</form></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-seats')) {
+  const $ = (s) => r.querySelector(s), form = $('form'), all = [...r.querySelectorAll('li')], names = all.map((l) => l.textContent), i = names.indexOf(''), me = all[i], say = $('[role=status]'), first = say.textContent, h = $('h3'), title = h.textContent;
+  for (const [n, l] of all.entries()) l.innerHTML = `<span class="chair"></span><span class="plate">${names[n]}</span>`;
+  const seat = Object.assign(document.createElement('button'), { type: 'button', className: 'seat' }); seat.setAttribute('aria-label', `Take the empty chair between ${names[i - 1]} and ${names[i + 1]}`); me.append(seat);
+  const plate = me.querySelector('.plate'), show = (k) => { me.className = k; $('.do').hidden = k !== 'mine'; $('.back').hidden = k === 'free'; };
+  const free = () => { show('free'); plate.textContent = 'You?'; say.textContent = first; h.textContent = title; };
+  free();
+  seat.onclick = () => { show('mine'); plate.innerHTML = '<input required maxlength="12" autocomplete="given-name" aria-label="Your first name">'; plate.firstChild.focus(); say.textContent = 'Write your name on the plate.'; };
+  $('.back').onclick = () => { free(); seat.focus(); };
+  form.onkeydown = (e) => { if (e.key === 'Escape' && me.className === 'mine') { free(); seat.focus(); } };
+  form.onsubmit = (e) => { e.preventDefault(); const name = plate.querySelector('input')?.value.trim(); if (!name) return plate.querySelector('input')?.focus();
+    // Send it here, and only say yes once the answer is yes.
+    show('sat'); plate.textContent = name; h.textContent = `See you on Thursday, ${name}`; say.textContent = `You sit between ${names[i - 1]} and ${names[i + 1]}. 31 December, 19:00.`; $('.back').focus(); };
+}
+</script>

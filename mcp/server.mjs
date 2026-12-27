@@ -11,7 +11,7 @@ import { MAKES, make, makesList, makeText as buttonText } from '../skills/anti-s
 import { sheet } from '../skills/anti-slop-design-pro/scripts/lib/sheet.mjs';
 import { HEROES, hero, heroText, heroesList, makeText } from '../skills/anti-slop-design-pro/scripts/lib/heroes.mjs';
 import { HOUSES, house, houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
-import { components, component, listText } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
+import { components, component, listText, picturesNote } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
 import { RULES, FAMILY } from '../skills/anti-slop-design-pro/scripts/lib/rules.mjs';
 import { lintSource } from '../skills/anti-slop-design-pro/scripts/lib/lint.mjs';
@@ -97,7 +97,7 @@ export function createServer({ local = false, project } = {}) {
   server.registerTool('antislop_component', {
     title: 'Get a finished part', description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints: ${components().map((c) => c.id).join(', ')}. Take one before writing your own; replace its sample content.`,
     inputSchema: z.object({ id: z.enum(components().map((c) => c.id)).optional().describe('Leave out to list them with when to use each') }), annotations: readOnly,
-  }, async ({ id }) => text(id ? component(id).src : listText()));
+  }, async ({ id }) => text(id ? component(id).src + picturesNote(component(id)) : listText()));
 
   server.registerTool('antislop_board', {
     title: 'Draw the directions',

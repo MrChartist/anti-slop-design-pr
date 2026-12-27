@@ -1,0 +1,50 @@
+<!--
+id: ask-number
+title: Make yours on the card
+use: anything people order with their own name, number or size on it: signs, labels, cakes, shirts, stamps
+not: a product nobody can judge from a drawing, or a drawing that flatters what arrives
+motion: a new figure presses in from above, 180ms; the colour changes at once
+keys: type in the field, arrows change the colour, Enter orders
+-->
+<style>
+.c-number{container-type:inline-size}
+.c-number form{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-number .wall{--b:color-mix(in oklab,var(--color-3,var(--muted)) 55%,var(--surface));--j:color-mix(in oklab,var(--b),#000 16%);display:grid;place-items:center;min-height:19rem;padding:2rem 1rem}
+.c-number .wall{background:repeating-linear-gradient(var(--j) 0 3px,#0000 0 28px),conic-gradient(from 0deg at 3px 50%,#0000 0 75%,var(--j) 0 100%) 0 0/76px 56px,conic-gradient(from 0deg at 3px 50%,#0000 0 75%,var(--j) 0 100%) 38px 28px/76px 56px,var(--b)}
+.c-number .sign{--bg:var(--field);--fg:var(--field-ink);position:relative;display:grid;place-items:center;min-width:9.5rem;max-width:88%;height:9.5rem;padding:0 1.6rem;background:radial-gradient(120% 90% at 22% 0,color-mix(in oklab,var(--bg),#fff 26%),#0000 55%),var(--bg);color:var(--fg);border-radius:14px;box-shadow:inset 0 0 0 7px var(--bg),inset 0 0 0 10px var(--fg),inset 0 0 0 1px #fff,0 2px 1px color-mix(in oklab,#000 45%,#0000),0 12px 22px -8px color-mix(in oklab,#000 60%,#0000)}
+.c-number .sign::before,.c-number .sign::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:linear-gradient(135deg,transparent 44%,var(--ink) 44% 56%,transparent 56%),color-mix(in oklab,var(--ground),var(--ink) 34%);left:16px}.c-number .sign::after{left:auto;right:16px}
+.c-number output{display:flex;padding:0 .12em;font:var(--display-weight) 6.4rem/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums;text-box:trim-both cap alphabetic;white-space:pre}
+.c-number .long output{font-size:min(5rem,17cqi)}.c-number output b{font-weight:inherit;transition:translate .18s var(--ease-out),opacity .12s linear}@starting-style{.c-number output b{translate:0 -.12em;opacity:0}}
+.c-number .s1{--bg:var(--color-1,var(--accent));--fg:var(--color-1-ink,var(--accent-ink))}.c-number .s2{--bg:var(--color-2,var(--surface));--fg:var(--color-2-ink,var(--ink))}.c-number .s3{--bg:#fff;--fg:#000}
+.c-number .side{display:grid;align-content:center;gap:var(--space-3);padding:clamp(1.1rem,4cqi,2.5rem)}
+.c-number h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-number p{margin:0}
+.c-number .n{display:grid;gap:.35rem;font-weight:650;justify-items:start}.c-number .n input{width:6em;min-height:48px;padding:0 .7em;border:1.5px solid var(--muted);border-radius:min(var(--radius-control),14px);background:var(--ground);color:var(--ink);font:inherit;font-size:max(16px,var(--text-3))}
+.c-number fieldset{margin:0;padding:0;border:0;display:flex;gap:.5rem}.c-number legend{padding:0;margin-bottom:.35rem;font-weight:650}.c-number .dot{position:relative;width:44px;height:44px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}.c-number .dot:first-of-type{--bg:var(--field)}.c-number .dot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-number .dot:has(:checked){box-shadow:inset 0 0 0 1.5px var(--ink),inset 0 0 0 6px var(--surface),inset 0 0 0 7.5px var(--ink)}.c-number :is(.n input,.go):focus-visible,.c-number .dot:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-number .go{justify-self:start;min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer}.c-number .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}
+@container (min-width:44rem){.c-number form{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.c-number .wall{min-height:27rem}.c-number .sign{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.c-number output b{transition:none}}
+</style>
+<div class="c-number"><form>
+  <div class="wall"><div class="sign" aria-hidden="true"><output></output></div></div>
+  <div class="side"><h3>Your number, in enamel</h3>
+    <label class="n">House number<input value="27" maxlength="5" required autocomplete="off" pattern="[0-9A-Za-z\-\/ ]+"></label>
+    <fieldset><legend>Colour</legend><label class="dot"><input type="radio" name="c" value="" checked aria-label="House colour"></label><label class="dot s1"><input type="radio" name="c" value="s1" aria-label="Second colour"></label><label class="dot s2"><input type="radio" name="c" value="s2" aria-label="Third colour"></label><label class="dot s3"><input type="radio" name="c" value="s3" aria-label="Black on white"></label></fieldset>
+    <p role="status"></p><button class="go"></button></div>
+</form></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-number')) {
+  const form = r.querySelector('form'), n = r.querySelector('.n input'), sign = r.querySelector('.sign'), out = r.querySelector('output'), say = r.querySelector('[role=status]'), go = r.querySelector('.go'), lang = document.documentElement.lang || undefined;
+  const money = (v) => v.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  // Nine working days: made, fired twice, sent.
+  const day = new Date(); for (let k = 9; k;) { day.setDate(day.getDate() + 1); if (day.getDay() % 6) k--; }
+  const when = day.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+  const draw = () => {
+    const t = n.value.trim(), had = [...out.children]; sign.className = `sign ${form.elements.c.value} ${t.length > 3 ? 'long' : ''}`;
+    [...t].forEach((ch, i) => { if (had[i]?.textContent !== ch) { const b = document.createElement('b'); b.textContent = ch; had[i] ? had[i].replaceWith(b) : out.append(b); } }); while (out.children.length > t.length) out.lastChild.remove();
+    say.textContent = t ? `On your wall by ${when}. Two screws come with it.` : 'Type the number on your door.'; go.textContent = t ? `Make ${t}, ${money(32 + 6 * Math.max(1, t.replace(/\W/g, '').length))}` : 'Make it';
+  };
+  form.oninput = draw; draw();
+  form.onsubmit = (e) => { e.preventDefault(); say.textContent = `Number ${n.value.trim()} is in your basket.`; };
+}
+</script>

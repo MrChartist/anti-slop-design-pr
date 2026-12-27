@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { components } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 
 const css = (h) => [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -21,4 +22,11 @@ test('parts take every colour and face from the tokens', () => {
     const loose = css(c.html).match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)|\bfont-family:(?!\s*(?:var|inherit|ui-monospace))[^;}]+/gi) || [];
     assert.deepEqual(loose.filter((x) => !/^#(?:0000?|fff)$/i.test(x) && !(c.picture && x[0] === '#')), [], c.id);
   }
+});
+
+test('every picture in the guide is really there', () => {
+  const page = readFileSync(new URL('../docs/guide.html', import.meta.url), 'utf8');
+  assert.deepEqual(page.match(/["'(]pictures\/[\w-]+\.webp/g) || [], []);
+  const paths = new Set(page.match(/\.\.\/skills\/[\w/-]+\.webp/g)); assert.ok(paths.size > 30);
+  for (const p of paths) assert.ok(existsSync(new URL(p, new URL('../docs/', import.meta.url))), p);
 });

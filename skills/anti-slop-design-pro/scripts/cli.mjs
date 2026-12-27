@@ -7,7 +7,7 @@ import { direct, tokensFile, MODES, MATERIALS } from './lib/direct.mjs';
 import { boardHtml } from './lib/board.mjs';
 import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
-import { components, component, componentsPage, listText } from './lib/components.mjs';
+import { components, component, componentsPage, listText, picturesNote } from './lib/components.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
 import { match, matchText } from './lib/match.mjs';
 import { toDesign, designHere } from './lib/designmd.mjs';
@@ -119,7 +119,7 @@ const commands = {
   component() {
     if (!rest.length && !o.out) return print(o.json ? components().map(({ src, html, ...c }) => c) : listText());
     const list = rest.map(component);
-    if (!o.out) return print(o.json ? list : list.map((c) => c.src).join('\n'));
+    if (!o.out) return print(o.json ? list : list.map((c) => c.src + picturesNote(c)).join('\n'));
     mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(o.out, componentsPage(rest, { house: o.house, pins: pins(), ...(o.mode && { mode: o.mode }) })); print(`Wrote ${resolve(o.out)}`);
   },
   async calibrate() {

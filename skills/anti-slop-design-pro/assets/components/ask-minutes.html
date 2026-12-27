@@ -1,0 +1,38 @@
+<!--
+id: ask-minutes
+title: Three ways to help, by the minutes they take
+use: a cause or a project people can help in small and large ways, at the end of a story
+not: a shop, or when only one of the three ever gets an answer; then ask for that one
+motion: the length under the picture grows to the time you chose, 300ms; the words change at once
+keys: arrows choose the time, Tab goes to the one thing to do
+-->
+<style>
+.c-minutes{container-type:inline-size}
+.c-minutes .m{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-minutes .pic{display:block;width:100%;height:clamp(13rem,44cqi,25rem);object-fit:cover;object-position:50% 72%}
+.c-minutes .len{height:14px;background:color-mix(in oklab,var(--ink) 12%,var(--surface))}.c-minutes .len i{display:block;height:100%;width:100%;transform-origin:0 0;scale:var(--w,.012) 1;background:var(--accent);transition:scale .3s var(--ease-move)}
+.c-minutes .in{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.5rem)}
+.c-minutes h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-minutes fieldset{display:grid;gap:0;margin:0;padding:0;border:0}.c-minutes legend{padding:0;margin-bottom:var(--space-2)}
+.c-minutes label{position:relative;display:flex;align-items:center;min-height:48px;padding:.3rem 0;border-top:1.5px solid color-mix(in oklab,var(--ink) 28%,var(--surface));cursor:pointer;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch);color:var(--muted)}
+.c-minutes label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-minutes label:has(:checked){color:var(--ink);border-top-color:var(--ink);box-shadow:inset 0 3px var(--ink)}.c-minutes label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.c-minutes p{margin:0;max-width:44ch}.c-minutes .do{display:grid;gap:var(--space-3);align-content:start;justify-items:start}.c-minutes .do p{min-height:4.6em}
+.c-minutes .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.c-minutes .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}.c-minutes .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (min-width:44rem){.c-minutes .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c-minutes fieldset{grid-template-columns:repeat(3,1fr);grid-column:1/-1;gap:var(--space-3)}.c-minutes legend{float:left;grid-column:1/-1}.c-minutes .do{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center}.c-minutes .do p{min-height:3.1em}}
+@media (prefers-reduced-motion:reduce){.c-minutes .len i{transition:none}}
+</style>
+<div class="c-minutes"><div class="m"><img class="pic" src="pictures/poppies.webp" alt="A field of red poppies in low morning sun"><div class="len" aria-hidden="true"><i></i></div><div class="in">
+  <fieldset><legend><h3>This field was mown flat until 2019. How long have you got?</h3></legend>
+    <label><input type="radio" name="min" value="1" checked>One minute</label><label><input type="radio" name="min" value="10">Ten minutes</label><label><input type="radio" name="min" value="240">An afternoon</label></fieldset>
+  <div class="do"><p id="sign" aria-live="polite"></p><a class="go" href="#sign"></a></div>
+</div></div></div>
+<script type="module">
+// The three addresses are stand-ins; give each its own page.
+const WAYS = { 1: ['Put your name to the letter asking the council to leave the verge on Mill Road until August.', 'Sign the letter', '#sign'], 10: ['Count the flowers in one square metre near your door and send us the number. Nought is worth knowing too.', 'Get the counting sheet', '#count'], 240: ['Come and sow with us on Sunday 14 March. We bring seed, rakes and soup; you bring boots.', 'Come on 14 March', '#sow'] };
+for (const r of document.querySelectorAll('.c-minutes')) {
+  const p = r.querySelector('.do p'), a = r.querySelector('.go'), len = r.querySelector('.len');
+  // The length is the true share of an afternoon, so a minute really is that small.
+  const draw = () => { const v = r.querySelector(':checked').value, [t, b, h] = WAYS[v]; p.textContent = t; a.textContent = b; a.href = h; p.id = h.slice(1); len.style.setProperty('--w', Math.max(.006, v / 240)); };
+  r.addEventListener('change', draw); draw();
+}
+</script>

@@ -27666,6 +27666,13 @@ var listText = () => components().map((c) => `${c.id}  ${c.title}
   use:    ${c.use}
   not:    ${c.not}
   motion: ${c.motion}`).join("\n\n");
+var picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.webp/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
+var picturesNote = (c) => {
+  const l = PICTURES ? picturesOf(c) : [];
+  return l.length ? `<!-- Its pictures are free to use (credits.json beside them). Copy into ./pictures/, or put your own there:
+${l.map((p) => `     ${p.path}`).join("\n")}
+-->` : "";
+};
 
 // skills/anti-slop-design-pro/scripts/lib/heroes.mjs
 var H = (id, name, o) => ({ id, name, ...o });
@@ -28111,7 +28118,7 @@ function createServer({ local = false, project: project2 } = {}) {
     description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints: ${components().map((c) => c.id).join(", ")}. Take one before writing your own; replace its sample content.`,
     inputSchema: object({ id: _enum(components().map((c) => c.id)).optional().describe("Leave out to list them with when to use each") }),
     annotations: readOnly
-  }, async ({ id }) => text(id ? component(id).src : listText()));
+  }, async ({ id }) => text(id ? component(id).src + picturesNote(component(id)) : listText()));
   server.registerTool("antislop_board", {
     title: "Draw the directions",
     description: `Draws the same dealt directions as real first screens with your real words, so they can be compared by eye. Send the same brief as antislop_direct. ${local ? "Returns a picture when a browser is available, otherwise HTML." : "Returns one HTML document to save or show."}`,

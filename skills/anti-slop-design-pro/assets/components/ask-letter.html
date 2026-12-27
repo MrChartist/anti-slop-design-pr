@@ -1,0 +1,44 @@
+<!--
+id: ask-letter
+title: A letter you answer on the same sheet
+use: one person writing to a few: an editor, a founder with real news, a teacher, a neighbour
+not: a company pretending to be a person, or a letter nobody reads the answers to
+motion: the postmark comes down on the stamp once when you send, 160ms
+keys: the lines are one text field; Tab to Send
+-->
+<style>
+.c-letter{container-type:inline-size}
+.c-letter form{position:relative;display:grid;gap:var(--space-3);max-width:46rem;padding:clamp(1.3rem,6cqi,3.5rem);background:linear-gradient(#0000 calc(33.3% - 9px),color-mix(in oklab,var(--ink) 7%,#0000) 33.3%,#0000 calc(33.3% + 1px) calc(66.6% - 9px),color-mix(in oklab,var(--ink) 7%,#0000) 66.6%,#0000 calc(66.6% + 1px)),var(--surface);color:var(--ink);box-shadow:0 1px 1px color-mix(in oklab,#000 25%,#0000),0 14px 26px -14px color-mix(in oklab,#000 45%,#0000)}
+.c-letter .top{display:flex;justify-content:space-between;align-items:start;gap:var(--space-3)}
+.c-letter .stamp{position:relative;flex:none;width:7.4rem;padding:9px;background:#fff;color:#000;--r:4px;mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle at center,#0000 var(--r),#000 calc(var(--r) + .4px)) calc(var(--r)*-1.5) calc(var(--r)*-1.5)/calc(var(--r)*3) calc(var(--r)*3)}
+.c-letter .stamp img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}.c-letter .stamp b{position:absolute;left:13px;bottom:12px;padding:0 .25em;background:#fff;font-size:var(--text-1)}
+.c-letter .post{position:relative;flex:none;filter:drop-shadow(0 1px 1px color-mix(in oklab,#000 50%,#0000))}.c-letter .mark{position:absolute;left:-2.6rem;top:1.3rem;width:5.6rem;height:5.6rem;display:grid;place-content:center;text-align:center;border:2px solid var(--ink);border-radius:50%;box-shadow:inset 0 0 0 7px var(--surface-0,#0000),inset 0 0 0 8.5px var(--ink);color:var(--ink);font-weight:700;font-size:var(--text-1);line-height:1.15;rotate:-14deg;mix-blend-mode:multiply;transition:scale .16s var(--ease-out),opacity .06s linear}
+.c-letter .mark[hidden]{display:none}@starting-style{.c-letter .mark{scale:1.35;opacity:0}}
+.c-letter h3{margin:0;font:var(--display-weight) var(--text-4)/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-letter p{margin:0;max-width:58ch;line-height:1.6}.c-letter .name{font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch)}
+.c-letter label{font-weight:650}.c-letter textarea{--l:2.15rem;display:block;width:100%;min-height:calc(var(--l)*3);field-sizing:content;margin-top:.2rem;padding:0;border:0;resize:none;color:inherit;font:inherit;font-size:max(16px,1em);line-height:var(--l);background:repeating-linear-gradient(#0000 0 calc(var(--l) - 1.5px),var(--muted) 0 var(--l)) local;border-radius:0}.c-letter textarea:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.c-letter .end{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}.c-letter .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer}.c-letter .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}.c-letter .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-letter .mine{white-space:pre-wrap;line-height:2.15rem;padding-left:1rem;box-shadow:inset 3px 0 var(--accent)}.c-letter [hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.c-letter .mark{transition:none}}
+</style>
+<div class="c-letter"><form>
+  <div class="top"><h3>We are stopping the spring list, unless you still want it</h3><div class="post"><div class="stamp"><img src="pictures/plate-5.webp" alt="American cowslip, engraved in 1801"><b>8</b></div><div class="mark" aria-hidden="true" hidden></div></div></div>
+  <p>I have written the plant list by hand every February since 2009. Last year forty people used it and I spent three weeks on it. If you plant from it, tell me what you would miss and I will do it once more. If not, I will grow more cowslips.</p>
+  <p class="name">Ilse, at the nursery</p>
+  <div class="reply"><label for="ask-letter-t">Write back</label><textarea id="ask-letter-t" name="reply" required maxlength="1200"></textarea></div>
+  <div class="end"><button class="go">Send to Ilse</button><p role="status">She reads post on Tuesdays and Fridays.</p></div>
+</form></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-letter')) {
+  const $ = (s) => r.querySelector(s), lang = document.documentElement.lang || undefined;
+  // Where the browser cannot size a field by its text, do it by hand.
+  if (!CSS.supports('field-sizing', 'content')) $('textarea').oninput = (e) => { e.target.style.height = 'auto'; e.target.style.height = `${e.target.scrollHeight}px`; };
+  $('form').onsubmit = (e) => {
+    e.preventDefault(); const text = $('textarea').value.trim(); if (!text) return $('textarea').focus();
+    const now = new Date(), next = new Date(now); do next.setDate(next.getDate() + 1); while (![2, 5].includes(next.getDay()));
+    const mine = Object.assign(document.createElement('p'), { className: 'mine', textContent: text, tabIndex: -1 }); $('.reply').replaceChildren(mine);
+    $('.go').hidden = true; $('[role=status]').textContent = `Sent. She will have read it by ${next.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}.`;
+    const m = $('.mark'); m.innerHTML = `${now.toLocaleDateString(lang, { day: 'numeric', month: 'short' })}<br>${now.getFullYear()}`; m.hidden = false; mine.focus();
+  };
+}
+</script>
