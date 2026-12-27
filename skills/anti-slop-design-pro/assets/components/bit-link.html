@@ -5,11 +5,12 @@ use: in running text, where some links stay, some leave and some are files
 not: for actions, which are buttons; and never "click here"
 motion: the underline thickens under the pointer, 150ms
 keys: Tab to each; what leaves or downloads says so in its name, not only with a mark
+picture: the place the words are about, with the files lying on it
 -->
 <style>
 .c-bit-link{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
 .c-bit-link .sheet{display:grid;gap:clamp(20px,4cqi,44px);padding:clamp(20px,6cqi,64px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-@container (min-width:48rem){.c-bit-link .sheet{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+@container (min-width:48rem){.c-bit-link .sheet{grid-template-columns:minmax(0,3fr) minmax(0,2.4fr);align-items:stretch;padding:clamp(12px,2cqi,20px)}.c-bit-link .sheet>div:first-child{padding:clamp(16px,4cqi,44px)}}
 .c-bit-link h2{margin:0 0 18px;font:var(--display-weight) clamp(2rem,6cqi,3.4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-bit-link p{margin:0 0 1em;max-width:48ch;font-size:clamp(1.0625rem,2.4cqi,1.3rem);line-height:1.6;text-wrap:pretty}
 .c-bit-link a{color:var(--color-1-text,var(--accent));font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000);border-radius:4px;transition:text-decoration-thickness .15s,text-decoration-color .15s;overflow-wrap:anywhere}
@@ -18,9 +19,10 @@ keys: Tab to each; what leaves or downloads says so in its name, not only with a
 @media (hover:hover){.c-bit-link a:hover{text-decoration-thickness:3px;text-decoration-color:currentColor}}
 .c-bit-link .out::after{content:"\2197" / "";display:inline-block;margin-left:.12em;font-size:.85em}
 .c-bit-link .tel{white-space:nowrap}
-.c-bit-link ul{margin:0;padding:6px;list-style:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-bit-link .side{position:relative;isolation:isolate;display:grid;align-items:start;min-height:22rem;padding:12px;border-radius:min(var(--r-l),40px);corner-shape:var(--corner)}.c-bit-link .side img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:84% 100%;border-radius:inherit;corner-shape:var(--corner)}
+.c-bit-link ul{--muted:color-mix(in oklab,var(--ink) 80%,#0000);margin:0;padding:6px;list-style:none;border-radius:min(var(--r-m),32px);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
 .c-bit-link li+li{margin-top:6px}
-.c-bit-link .file{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center;padding:12px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--soft-edge);color:var(--ink);text-decoration:none;transition:scale .35s var(--spring),box-shadow .18s}
+.c-bit-link .file{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center;padding:12px;border-radius:min(var(--r-m),26px);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);text-decoration:none;transition:scale .35s var(--spring),box-shadow .18s}
 .c-bit-link .file:visited,.c-bit-link .file.been{color:var(--muted)}
 .c-bit-link .file:active{scale:.98;box-shadow:var(--soft-down)}
 .c-bit-link .kind{grid-row:span 2;display:grid;place-items:center;height:54px;border-radius:8px 16px 8px 8px;background:var(--soft);box-shadow:var(--soft-edge);font-size:.6875rem;font-weight:700;letter-spacing:.02em}
@@ -33,10 +35,10 @@ keys: Tab to each; what leaves or downloads says so in its name, not only with a
     <p>The boat leaves from the north jetty. Times change with the season, so look at <a href="#bit-link-times">this week’s crossings</a> the day before.</p>
     <p>Weather on the lake turns quickly. The <a class="out" href="https://www.metoffice.gov.uk/">mountain forecast</a> is the one we go by.</p>
     <p id="bit-link-times">This week: 09:10, 12:40 and 17:40, every day. Fog can hold the first one; ring <a class="tel" href="tel:+441632960417">01632 960 417</a> if you cannot see the far shore.</p></div>
-  <ul aria-label="To take with you">
+  <div class="side"><img src="pictures/sea-3.webp" alt="A long wooden jetty reaching out over a still lake between dark woods"><ul aria-label="To take with you">
     <li><a class="file" data-file="map" download="walking-map.txt"><span class="kind" aria-hidden="true">TXT</span><span>Walking directions</span><small></small></a></li>
     <li><a class="file" data-file="packing" download="what-to-bring.txt"><span class="kind" aria-hidden="true">TXT</span><span>What to bring</span><small></small></a></li>
-  </ul>
+  </ul></div>
 </div></article>
 <script type="module">
 // Sample files, made here so that the sizes are the true ones. Point the links at your own and write their real size.

@@ -64,7 +64,8 @@ for (const s of document.querySelectorAll('.c-dat-line')) {
   const $ = (q) => s.querySelector(q), knob = $('.knob'), plot = $('.plot'), read = $('.plot input'); let limit = 18;
   $('.grid').innerHTML = [10, 15, 20, 25].map((v) => `<i style="--y:${y(v)}%"></i><span data-v="${v}" style="--y:${y(v)}%">${v}°</span>`).join('');
   $('svg.l').innerHTML = LAKES.map(([, v], k) => `<path class="${'abc'[k]}" d="${v.map((n, i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)} ${(100 - y(n)).toFixed(2)}`).join('')}"/>`).join('');
-  $('.ends').innerHTML = LAKES.map(([n, v]) => `<span style="--y:${y(v[LAST])}%"><b>${v[LAST].toFixed(1)}°</b>${n}</span>`).join(''); $('.x').innerHTML = [['May', 0], ['June', 4], ['July', 57 / 7]].map(([n, i]) => `<span style="--x:${x(i)}%">${n}</span>`).join('');
+  const at0 = LAKES.map(([, v]) => y(v[LAST])); for (let k = 1; k < at0.length; k++) { const less = 15 - (at0[k - 1] - at0[k]); if (less > 0) { at0[k - 1] += less * .6; at0[k] -= less * .4; } } // two names never sit on each other
+  $('.ends').innerHTML = LAKES.map(([n, v], k) => `<span style="--y:${at0[k]}%"><b>${v[LAST].toFixed(1)}°</b>${n}</span>`).join(''); $('.x').innerHTML = [['May', 0], ['June', 4], ['July', 57 / 7]].map(([n, i]) => `<span style="--x:${x(i)}%">${n}</span>`).join('');
   $('.at').innerHTML = LAKES.map((_, k) => `<i class="k${k}"></i>`).join(''); read.max = LAST;
   const draw = flip(s, () => table(`Degrees in the water on Monday mornings. Enough for you: ${limit}°.`, ['Week of', ...LAKES.map((l) => l[0])], Array.from({ length: LAST + 1 }, (_, i) => [day(i), ...LAKES.map((l) => `${l[1][i].toFixed(1)}°`)])));
   // The answer is worked out from the readings and the limit, never written by hand.

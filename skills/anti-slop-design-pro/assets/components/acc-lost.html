@@ -5,9 +5,12 @@ use: getting back in by a code sent to the address: ask, check the post, type it
 not: telling anyone whether an address has an account here
 motion: the letter lifts out of its envelope when it is sent, 600ms; each step rises in
 keys: Enter goes on; in the code, type or paste the six figures, Backspace goes back a box
+picture: a night with a light in it; dark enough by itself that white words need little help
 -->
 <style>
-.c-acc-lost{container-type:inline-size;overflow:clip;display:grid;justify-items:center;align-content:start;gap:var(--space-4);min-height:42rem;padding:clamp(24px,7cqi,64px) clamp(14px,4cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(120% 90% at 50% 0,oklch(from var(--accent) .42 calc(c*.55) h),oklch(from var(--accent) .17 calc(c*.35) h) 80%);color:#fff;text-align:center}
+.c-acc-lost{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:grid;justify-items:center;align-content:start;gap:var(--space-4);min-height:42rem;padding:clamp(24px,7cqi,64px) clamp(14px,4cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;text-align:center}
+.c-acc-lost .bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-acc-lost::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(40rem 34rem at 50% 56%,rgb(0 0 0/.5),#0000),linear-gradient(rgb(0 0 0/.12),rgb(0 0 0/.3))}
 .c-acc-lost [hidden]{display:none!important}
 .c-acc-lost .env{position:relative;width:11rem;height:7.2rem;margin-top:2.2rem;filter:drop-shadow(0 22px 22px rgb(0 0 0/.4))}
 .c-acc-lost .env i{position:absolute;inset:0;display:block;border-radius:14px}
@@ -31,6 +34,7 @@ keys: Enter goes on; in the code, type or paste the six figures, Backspace goes 
 @media (forced-colors:active){.c-acc-lost input,.c-acc-lost button{border:1px solid}}
 </style>
 <div class="c-acc-lost">
+  <img class="bg" src="pictures/place-26.webp" alt="Northern lights over a dark lake and a snowy rock">
   <div class="env" aria-hidden="true"><i class="bk"></i><i class="note">482915</i><i class="fr"></i></div>
   <div class="step" data-s="ask"><h2>Forgotten it? That happens.</h2><p>Tell us your email and we send six figures to it.</p>
     <form novalidate><label for="acc-lost-e">Email</label><input id="acc-lost-e" type="email" autocomplete="email" placeholder="name@example.com"><span class="err" role="status"></span><button>Send me a code</button></form></div>

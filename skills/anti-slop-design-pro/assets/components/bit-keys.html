@@ -5,27 +5,28 @@ use: showing a shortcut where it can be tried: help, a tour, a settings page
 not: on a phone with no keyboard, or for a shortcut that does nothing here
 motion: a cap sinks in 60ms while its real key is held and rises on a spring
 keys: press the real keys; the caps show Mac or Windows names to suit, and either can be chosen
+picture: a desk, dimmed; the caps are the brightest thing on it
 -->
 <style>
 .c-bit-keys{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
-.c-bit-keys .desk{padding:clamp(16px,5cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(170deg,var(--plate),var(--well))}
-.c-bit-keys .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(20px,4cqi,36px)}
-.c-bit-keys h2{margin:0;font:var(--display-weight) clamp(2rem,6cqi,3.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-bit-keys fieldset{display:flex;gap:4px;margin:0;padding:4px;border:0;border-radius:99px;background:var(--well);box-shadow:var(--well-edge)}
+.c-bit-keys .desk{position:relative;isolation:isolate;padding:clamp(22px,5cqi,52px) clamp(10px,2.4cqi,26px) clamp(10px,2.4cqi,26px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-bit-keys .desk>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner)}.c-bit-keys .desk::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;corner-shape:var(--corner);background:linear-gradient(rgb(0 0 0/.62),rgb(0 0 0/.35) 60%,rgb(0 0 0/.3))}
+.c-bit-keys .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(20px,4cqi,36px);padding-inline:clamp(2px,2cqi,22px)}
+.c-bit-keys h2{margin:0;color:#fff;font:var(--display-weight) clamp(2rem,6cqi,3.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-bit-keys fieldset{display:flex;gap:4px;margin:0;padding:4px;border:0;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-bit-keys legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.c-bit-keys label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;color:var(--muted);cursor:pointer}.c-bit-keys label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink)}.c-bit-keys fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-bit-keys label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-.c-bit-keys ul{margin:0;padding:6px clamp(10px,2.4cqi,22px);list-style:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-bit-keys label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;color:var(--glass-ink);cursor:pointer}.c-bit-keys label:has(:checked){background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:0 1px 2px rgb(0 0 0/.3);color:#000}.c-bit-keys fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-bit-keys label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-bit-keys ul{--muted:color-mix(in oklab,var(--ink) 80%,#0000);margin:0;padding:6px clamp(10px,2.4cqi,22px);list-style:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
 .c-bit-keys li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;min-height:5.5rem;padding:10px 0;font-weight:600;font-size:1.0625rem}.c-bit-keys li+li{border-top:1px solid color-mix(in oklab,var(--ink) 9%,#0000)}
 .c-bit-keys li small{display:block;font-weight:500;font-size:.875rem;color:var(--muted)}
 .c-bit-keys .combo{display:flex;gap:8px}
-.c-bit-keys kbd{display:grid;place-items:center;box-sizing:border-box;min-width:56px;height:56px;padding:0 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge),0 3px 0 color-mix(in oklab,var(--ink) 18%,var(--surface));font:600 1.0625rem var(--font-body);transition:translate .35s var(--spring),box-shadow .2s}
-.c-bit-keys kbd.down{translate:0 3px;box-shadow:var(--soft-down),0 0 0 .5px color-mix(in oklab,var(--ink) 24%,#0000);color:var(--color-1-text,var(--accent));transition-duration:.06s}
-.c-bit-keys li.hit{color:var(--color-1-text,var(--accent))}
-.c-bit-keys .say{margin:18px 4px 0;min-height:1.5em;font-weight:600}
+.c-bit-keys kbd{display:grid;place-items:center;box-sizing:border-box;min-width:clamp(52px,7.4cqi,76px);height:clamp(52px,7.4cqi,76px);padding:0 clamp(10px,1.8cqi,20px);border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge),0 3px 0 color-mix(in oklab,var(--ink) 18%,var(--surface));font:600 clamp(1.0625rem,2cqi,1.3rem) var(--font-body);transition:translate .35s var(--spring),box-shadow .2s}
+.c-bit-keys kbd.down{translate:0 3px;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);transition-duration:.06s}
+.c-bit-keys .say{margin:14px clamp(2px,2cqi,22px) 0;min-height:1.5em;font-weight:600;color:#fff}
 @media (forced-colors:active){.c-bit-keys kbd{border:1px solid ButtonText}.c-bit-keys kbd.down,.c-bit-keys label:has(:checked){border:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-bit-keys kbd{transition:none}}
 </style>
-<section class="c-bit-keys" aria-label="Shortcuts"><div class="desk">
+<section class="c-bit-keys" aria-label="Shortcuts"><div class="desk"><img class="bg" src="pictures/work-3.webp" alt="A laptop, a phone and a camera lens on a wooden desk">
   <div class="head"><h2>Three keys worth knowing</h2><fieldset><legend>Keyboard</legend><label><input type="radio" name="c-bit-keys" value="mac">Mac</label><label><input type="radio" name="c-bit-keys" value="win">Windows</label></fieldset></div>
   <ul>
     <li data-k="mod k" data-say="Search would open now."><span>Search<small>Anywhere in the book</small></span><span class="combo"><kbd>mod</kbd><kbd>k</kbd></span></li>

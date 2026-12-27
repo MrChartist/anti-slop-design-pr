@@ -5,10 +5,14 @@ use: a long read, a route or a day, where the break between two parts has a mean
 not: between every row; space already does that. A drawing that says nothing is litter
 motion: the walking times change as the pace does; nothing else moves
 keys: the pace is three radio buttons; each line is a separator with its meaning as its name
+picture: the way itself, beside the words that describe it
 -->
 <style>
-.c-fill-rule{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
-.c-fill-rule .sheet{max-width:46rem;margin:0 auto;padding:clamp(20px,6cqi,64px) clamp(18px,7cqi,72px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-fill-rule{container-type:inline-size;position:relative;isolation:isolate;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink)}
+.c-fill-rule>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:inherit;corner-shape:var(--corner)}
+.c-fill-rule .in{padding:clamp(120px,34cqi,220px) clamp(8px,2cqi,22px) clamp(8px,2cqi,22px)}
+.c-fill-rule .sheet{--muted:color-mix(in oklab,var(--ink) 80%,#0000);padding:clamp(20px,5cqi,48px) clamp(18px,5cqi,52px);border-radius:min(var(--r-l),44px);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-fill-rule .in{padding-top:clamp(8px,2cqi,22px)}.c-fill-rule .sheet{width:min(38rem,62cqi);box-sizing:border-box;margin-left:auto}}
 .c-fill-rule h2{margin:0 0 20px;font:var(--display-weight) clamp(2.2rem,8cqi,4rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-fill-rule p{margin:0;max-width:52ch;text-wrap:pretty}
 .c-fill-rule .facts{display:flex;margin:22px 0 0;font-weight:500;color:var(--muted);font-size:.875rem}.c-fill-rule .facts>span{flex:1;padding:0 clamp(8px,2.4cqi,20px)}.c-fill-rule .facts>span:first-child{padding-left:0}.c-fill-rule .facts b{display:block;color:var(--ink);font:600 1.35rem var(--font-display);letter-spacing:-.02em;white-space:nowrap}
@@ -30,7 +34,7 @@ keys: the pace is three radio buttons; each line is a separator with its meaning
 @media (forced-colors:active){.c-fill-rule label:has(:checked){border:2px solid Highlight}.c-fill-rule .rule::before,.c-fill-rule .rule::after{background:CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-fill-rule label{transition:none}}
 </style>
-<article class="c-fill-rule" aria-label="The way to the far hut"><div class="sheet">
+<article class="c-fill-rule" aria-label="The way to the far hut"><img class="bg" src="pictures/place-17.webp" alt="A road winding down a brown valley towards water"><div class="in"><div class="sheet">
   <h2>The long way to the far hut</h2>
   <p>Start at the post office. The road runs out after the second farm and the path takes over.</p>
   <div class="facts"><span><b>9.4 km</b>on foot</span><span><b>310 m</b>of climb</span><span><b>One</b>boat</span></div>
@@ -46,7 +50,7 @@ keys: the pace is three radio buttons; each line is a separator with its meaning
   <div class="rule hair" role="separator"></div>
   <p class="total" role="status"></p>
   <div class="rule end" role="separator" aria-label="End"><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M14 30V18L28 7l14 11v12M10 21 28 7l18 14M24 30v-8h8v8M36 10V6h4v7M6 35q5.500-4 11 0t11 0 11 0 11 0"/></svg></div>
-</div></article>
+</div></div></article>
 <script type="module">
 for (const r of document.querySelectorAll('.c-fill-rule')) {
   const set = r.querySelector('fieldset');
