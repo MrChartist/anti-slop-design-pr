@@ -27717,7 +27717,7 @@ Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.cos
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
 import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync } from "node:fs";
 var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync3(u));
-var FIELDS = ["id", "title", "use", "not", "motion", "keys", "picture"];
+var FIELDS = ["id", "title", "use", "not", "motion", "keys", "picture", "scene"];
 var PICTURES = DIR && new URL("../pictures/", DIR);
 var all;
 function components() {
@@ -27737,7 +27737,7 @@ var listText = () => components().map((c) => `${c.id}  ${c.title}
   use:    ${c.use}
   not:    ${c.not}
   motion: ${c.motion}`).join("\n\n");
-var picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.webp/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
+var picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.(?:webp|mp4)/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
 var picturesNote = (c) => {
   const l = PICTURES ? picturesOf(c) : [];
   return l.length ? `<!-- Its pictures are free to use (credits.json beside them). Copy into ./pictures/, or put your own there:

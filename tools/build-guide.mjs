@@ -13,7 +13,7 @@ const all = components(), shown = new Set(), GROUPS = groups().map((g) => [g.anc
 const FIRST = GROUPS.find((g) => g[0] === 'first'), nav = GROUPS.map((g) => `<li><a href="#${g[0]}">${g[4]}</a></li>`).join('');
 const here = new URL('./guide/', import.meta.url), read = (f) => readFileSync(new URL(f, here), 'utf8');
 // Big pictures stay beside the page. The two that the page draws over have to travel inside it: a browser will not let a page opened from disk read them.
-const beside = (html) => html.replace(/pictures\/(?:head-\d|jelly)\.webp/g, (m) => withPictures(m)).replace(/(["'(])pictures\/(?=[\w-]+\.webp)/g, '$1../skills/anti-slop-design-pro/assets/pictures/');
+const beside = (html) => html.replace(/pictures\/(?:head-\d|jelly)\.webp/g, (m) => withPictures(m)).replace(/(["'(])pictures\/(?=[\w-]+\.(?:webp|mp4))/g, '$1../skills/anti-slop-design-pro/assets/pictures/');
 // The page has its own h1, so theirs step down.
 const inside = (c) => (c.id.startsWith('hero-') ? beside(c.html).replace(/<(\/?)h1/g, '<$1h4').replace(/\bh1\b/g, 'h4').replace(/100svh/g, 'calc(100svh - 3.2rem)') : beside(c.html));
 const makes = `<h3>Make one nobody has</h3><p class="g-lead">${DEFAULT_HERO}</p><ol class="g-make">${MAKE.map(([a, b]) => `<li><h4>${a}</h4><p>${b.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/<(the thing)>/g, '&lt;$1&gt;')}</p></li>`).join('')}</ol>`;

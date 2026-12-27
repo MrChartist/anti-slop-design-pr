@@ -1,0 +1,74 @@
+<!--
+id: ctl-switch
+title: On or off, and you can see that it is
+use: anything that is true or not true and happens the moment it is moved: a light, a pump, a reminder
+not: a form with a Save button, which wants a checkbox; or two choices that both need a name
+motion: the thumb stretches under the finger, follows it and springs across in 420ms; what it controls changes with it
+keys: Tab to each one, Space turns it
+picture: anything that can be lit; the glass ones only make sense lying on it
+-->
+<style>
+/* The water takes its blue from the animal, not from the page. */
+.c-ctl-switch{--deep:oklch(from var(--accent) .17 .055 258);--water:oklch(from var(--accent) .56 .135 252);container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-ctl-switch .all{display:grid;gap:clamp(12px,2cqi,20px)}
+@container (min-width:48rem){.c-ctl-switch .all{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.c-ctl-switch .tank{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-height:min(35rem,80vh);padding:clamp(14px,2.4cqi,24px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--deep);color:#fff}
+/* Water in two layers: the dark is always there, the light comes in over it from above. */
+.c-ctl-switch .tank::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 80% at 50% -8%,color-mix(in oklab,var(--water),#fff 46%),var(--water) 34%,color-mix(in oklab,var(--water),var(--deep) 74%) 84%,var(--deep));opacity:0;transition:opacity .9s var(--ease-out)}
+.c-ctl-switch .tank:has([data-of=light] :checked)::before{opacity:1}
+.c-ctl-switch .jelly{position:absolute;z-index:-1;left:50%;top:5%;width:min(78%,27rem);translate:-50% 0;filter:brightness(.2) saturate(.8);transition:filter .9s var(--ease-out)}
+.c-ctl-switch .tank:has([data-of=light] :checked) .jelly{filter:drop-shadow(0 24px 40px rgb(0 0 0/.35))}
+/* antislop-allow: ambient-loop — it moves only while the current is switched on */
+.c-ctl-switch .tank:has([data-of=pump] :checked) .jelly{animation:c-ctl-switch-drift 7s ease-in-out infinite alternate}
+@keyframes c-ctl-switch-drift{from{transform:translate(-5%,-1%) rotate(-4deg)}to{transform:translate(5%,4%) rotate(5deg)}}
+.c-ctl-switch .pane{display:grid;padding:6px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+@container (min-width:34rem){.c-ctl-switch .pane{grid-template-columns:1fr 1fr}}
+.c-ctl-switch .plate{display:grid;grid-template-rows:auto 1fr;gap:4px;padding:clamp(22px,3cqi,32px) clamp(12px,1.8cqi,20px) clamp(12px,1.8cqi,20px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-ctl-switch h2{margin:0 12px 4px;font:var(--display-weight) clamp(1.75rem,4cqi,2.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ctl-switch .now{margin:0 12px 14px;min-height:3em;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-ctl-switch label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;min-height:64px;padding:8px 12px;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600;letter-spacing:-.01em;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.c-ctl-switch label small{display:block;margin-top:2px;font-size:var(--text-1);font-weight:500;letter-spacing:0;color:var(--muted)}
+.c-ctl-switch .pane small{color:rgb(255 255 255/.86)}
+/* The switch: a well, and a thumb lying in it. The input is the whole of it, so it is as native as a checkbox. */
+.c-ctl-switch .sw{--at:0;--r:min(var(--radius-control),99px);position:relative;width:68px;height:40px;border-radius:var(--r);background:var(--well);box-shadow:var(--well-edge),inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 34%,#0000);transition:background-color .25s;touch-action:pan-y}
+.c-ctl-switch .sw input{appearance:none;position:absolute;inset:0;margin:0;border-radius:inherit;cursor:inherit;outline-offset:3px}
+.c-ctl-switch .sw input:focus-visible{outline:3px solid var(--ink)}
+.c-ctl-switch .sw i{position:absolute;top:4px;left:4px;display:grid;place-items:center;width:32px;height:32px;border-radius:calc(var(--r) - 4px);background:linear-gradient(#fff,rgb(255 255 255/.94));box-shadow:inset 0 -1px 2px rgb(0 0 0/.1),0 0 0 .5px rgb(0 0 0/.14),0 2px 5px rgb(0 0 0/.28);translate:calc(var(--at)*28px) 0;pointer-events:none;transition:translate .42s var(--spring),width .2s var(--ease-out)}
+.c-ctl-switch .sw:has(:checked){--at:1;background:var(--hot);box-shadow:inset 0 2px 4px rgb(0 0 0/.24),inset 0 0 0 .5px rgb(0 0 0/.2)}
+.c-ctl-switch label:active .sw i{width:38px}
+.c-ctl-switch label:active .sw:has(:checked) i{translate:calc(var(--at)*22px) 0}
+.c-ctl-switch .sw.held i{transition-duration:0s,.2s}
+.c-ctl-switch .pane .sw{background:rgb(0 0 0/.34);box-shadow:inset 0 2px 5px rgb(0 0 0/.4),inset 0 0 0 1px rgb(255 255 255/.34)}
+.c-ctl-switch .pane .sw:has(:checked){background:rgb(255 255 255/.42)}
+.c-ctl-switch .pane .sw input:focus-visible{outline-color:#fff}
+.c-ctl-switch .sw svg{grid-area:1/1;width:19px;height:19px;fill:none;stroke:#000;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,rotate .4s var(--spring)}
+.c-ctl-switch .sw :is(:checked~i .no,:not(:checked)~i .yes){opacity:0;rotate:-60deg}
+@media (hover:hover){.c-ctl-switch .plate label:hover{background:color-mix(in oklab,var(--ink) 5%,#0000)}.c-ctl-switch .pane label:hover{background:rgb(255 255 255/.1)}}
+@media (forced-colors:active){.c-ctl-switch .sw{border:1px solid ButtonText;forced-color-adjust:none;background:Canvas}.c-ctl-switch .sw:has(:checked){background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ctl-switch *,.c-ctl-switch .tank::before{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ctl-switch" aria-labelledby="ctl-switch-h"><div class="all">
+  <div class="tank"><img class="jelly" src="pictures/jelly.webp" alt="A white-spotted jellyfish, pale blue">
+    <div class="pane">
+      <label data-of="light"><span>Tank light<small>Daylight, from above</small></span><span class="sw"><input type="checkbox" role="switch" checked data-on="The light is on. She comes up to it." data-off="Dark. She sinks a little and rests."><i><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.500A7.500 7.500 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500Z"/></svg></i></span></label>
+      <label data-of="pump"><span>Current<small>Slow, side to side</small></span><span class="sw"><input type="checkbox" role="switch" data-on="The water is moving, and she goes with it." data-off="The water is still."><i><svg class="yes" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c2.700-2.500 5.300-2.500 8 0s5.300 2.500 8 0M4 15c2.700-2.500 5.300-2.500 8 0s5.300 2.500 8 0"/></svg><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></i></span></label>
+    </div></div>
+  <div class="plate"><h2 id="ctl-switch-h">Jellyfish, tank 3</h2><p class="now" role="status">The light is on. She comes up to it.</p>
+    <label><span>Feed at six<small>Both evenings and mornings</small></span><span class="sw"><input type="checkbox" role="switch" checked data-on="Next feed at six." data-off="Nobody is fed until you turn this on."><i></i></span></label>
+    <label><span>Warn me above 26°<small>A message, day or night</small></span><span class="sw"><input type="checkbox" role="switch" checked data-on="You will hear from us above 26 degrees." data-off="No warnings. Look in on her yourself."><i></i></span></label>
+    <label><span>Show her to visitors<small>On the screen by the door</small></span><span class="sw"><input type="checkbox" role="switch" data-on="She is on the screen by the door." data-off="The screen by the door is dark."><i></i></span></label></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ctl-switch')) {
+  const now = s.querySelector('.now');
+  s.addEventListener('change', (e) => { const i = e.target; now.textContent = i.checked ? i.dataset.on : i.dataset.off; });
+  // The finger may push the thumb as well as press it. The click that follows makes the change, unless the thumb was brought back.
+  for (const w of s.querySelectorAll('.sw')) {
+    const i = w.querySelector('input'); let x0 = null, moved = false, at, back = false;
+    i.addEventListener('pointerdown', (e) => { if (e.button) return; x0 = e.clientX; moved = back = false; i.setPointerCapture(e.pointerId); });
+    i.addEventListener('pointermove', (e) => { if (x0 === null || (!moved && Math.abs(e.clientX - x0) < 4)) return; moved = true; at = Math.max(0, Math.min(1, +i.checked + (e.clientX - x0) / 28)); w.classList.add('held'); w.style.setProperty('--at', at); });
+    for (const t of ['pointerup', 'pointercancel']) i.addEventListener(t, () => { if (moved) back = (at > .5) === i.checked; x0 = null; moved = false; w.classList.remove('held'); w.style.removeProperty('--at'); });
+    i.addEventListener('click', (e) => { if (back) e.preventDefault(); back = false; });
+  }
+}
+</script>

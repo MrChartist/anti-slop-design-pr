@@ -1,0 +1,52 @@
+<!--
+id: hero-glow
+title: The light of this hour
+use: anything that lives by the day: a lamp, an alarm, a café, sleep, weather; a page that wants light instead of a picture
+not: a purple blur behind software. This light means something: it is the sky at a time you can turn
+motion: the sun goes where it is dragged and the whole sky changes with it; it opens at the visitor's own hour and stands still
+keys: arrows move the sun by a quarter of an hour, Home is midnight, End is just before the next
+scene: the sky; its colours are the subject, so they do not come from the page
+-->
+<style>
+.c-glow{--a:#8fc0ec;--b:#cfe2f2;--c:#f3e6d4;--sun:#fff3d2;--ink:#10243a;--night:0;position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:clamp(40rem,100svh,60rem);padding:clamp(18px,2.4cqi,32px);overflow:clip;color:var(--ink);background:linear-gradient(var(--a),var(--b) 56%,var(--c) 88%);font-family:var(--font-body)}
+.c-glow .air{position:absolute;inset:0;z-index:-2;background:radial-gradient(circle 62cqi at calc(var(--x)*1%) calc(var(--y)*1%),color-mix(in oklab,var(--sun) 72%,#0000),#0000 70%),radial-gradient(90cqi 30cqi at calc(var(--x)*1%) 104%,color-mix(in oklab,var(--sun) 60%,var(--c)),#0000 74%)}
+/* A little unevenness, so that a slow change of colour does not show steps */
+.c-glow .air::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.c-glow .stars{position:absolute;inset:0 0 34%;z-index:-2;opacity:var(--night);fill:#fff;width:100%;height:66%}
+.c-glow .sun{all:unset;position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);z-index:2;width:clamp(104px,12.5cqi,184px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;cursor:grab;touch-action:none;background:radial-gradient(circle at 40% 34%,#fff,var(--sun) 58%,color-mix(in oklab,var(--sun),#e8763a 24%));box-shadow:0 0 34px color-mix(in srgb,var(--sun) 80%,#0000),0 0 130px 26px color-mix(in srgb,var(--sun) 60%,#0000)}
+.c-glow .sun:active{cursor:grabbing}.c-glow .sun::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:var(--night);background:radial-gradient(circle at 32% 40%,rgb(150 160 185/.5) 0 9%,#0000 10%),radial-gradient(circle at 62% 62%,rgb(150 160 185/.42) 0 13%,#0000 14%),radial-gradient(circle at 60% 26%,rgb(150 160 185/.4) 0 6%,#0000 7%),#eef1f8}
+.c-glow :is(.sun,a):focus-visible{outline:3px solid var(--ink);outline-offset:5px;border-radius:99px}
+.c-glow .path{position:absolute;inset:0;z-index:-1;width:100%;height:100%;fill:none;stroke:var(--ink);opacity:.34;stroke-dasharray:1 9;stroke-linecap:round;stroke-width:2}
+.c-glow header{display:flex;justify-content:space-between;align-items:center;font-weight:600}.c-glow a{color:inherit;text-decoration:none}.c-glow header a{display:grid;place-items:center;min-height:44px}
+.c-glow .words{align-self:end;padding-bottom:clamp(14px,3cqi,40px)}
+.c-glow h1{margin:0;font:var(--display-weight) clamp(3.2rem,10.6cqi,10rem)/.93 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-glow .foot{display:flex;justify-content:space-between;align-items:end;gap:20px}.c-glow .foot p{margin:0;max-width:33ch;font-size:var(--text-3);line-height:1.38;font-weight:500}
+.c-glow .foot a{display:grid;place-items:center;min-height:58px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--in);font-weight:600;box-shadow:inset 0 1px .5px color-mix(in srgb,var(--in) 46%,#0000),0 14px 26px -12px rgb(0 0 0/.5);transition:scale .35s var(--spring)}.c-glow .foot a:active{scale:.96}
+.c-glow output{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% 0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.c-glow *{transition:none!important}}
+@container (max-width:40rem){.c-glow .foot{display:grid;gap:16px;align-items:stretch}.c-glow .foot p{max-width:none}.c-glow h1{font-size:16cqi}}
+</style>
+<section class="c-glow" aria-label="Light by the hour">
+  <div class="air"></div><svg class="stars" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke"/></svg>
+  <header><b>Halfpast</b><a href="#/lamps">All lamps</a></header>
+  <button class="sun" type="button" role="slider" aria-label="Hour of the day" aria-valuemin="0" aria-valuemax="1425"><output></output></button>
+  <div class="words"><h1></h1></div><div class="foot"><p></p><a href="#/lamp">Bring it indoors</a></div>
+</section>
+<script type="module">
+/* hour, top, middle, horizon, sun, ink, words, why */
+const SKY = [[0, '#050a1c', '#0f1a3a', '#22305a', '#dfe6f7', '#eef2ff'], [4.6, '#101a3c', '#2f3a6b', '#76608e', '#e9e3f2', '#eef2ff'], [6.2, '#4e6aa8', '#c08fae', '#f7b38a', '#ffd9a0', '#1b1430'], [8, '#7db2e4', '#c5dcef', '#fbe3c4', '#fff0c4', '#10243a'], [12.5, '#59a6e8', '#a9d2f3', '#e4f1f8', '#fffbe6', '#0b2238'], [16.5, '#76b0df', '#cfdce4', '#fbdcae', '#ffedb4', '#10243a'], [19, '#4c5c9c', '#cf7f86', '#ffa765', '#ffc079', '#1c1026'], [20.6, '#1f2a5c', '#6a4a80', '#d0726c', '#f3dccb', '#fff3ec'], [22, '#0a1130', '#1b2550', '#3a3f72', '#dfe6f7', '#eef2ff'], [24, '#050a1c', '#0f1a3a', '#22305a', '#dfe6f7', '#eef2ff']];
+const SAY = [[4.5, 'Still night', 'Almost nothing. A lamp at this hour should be the colour of a candle and as quiet.'], [6.8, 'First light', 'It starts before the sun does, blue at the top and warm at the edge. Waking to it takes twenty minutes.'], [11, 'Clear morning', 'Cool and bright, from one side. Good for hands, bread and difficult letters.'], [14.5, 'Middle of the day', 'White, from above, no mercy. Close the curtain or go outside.'], [17.6, 'Long afternoon', 'It turns to honey without telling anyone. Leave the lamp off a little longer.'], [20, 'Going down', 'Twelve minutes of the best light there is. The lamp follows it all the way.'], [21.6, 'Blue hour', 'The street lamps come on and the sky wins anyway.'], [25, 'Good night', 'Almost nothing. A lamp at this hour should be the colour of a candle and as quiet.']];
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), lin = (v) => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), gam = (v) => Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055));
+const mix = (a, b, t) => { const x = rgb(a).map(lin), y = rgb(b).map(lin); return `rgb(${x.map((v, i) => gam(v + (y[i] - v) * t)).join()})`; };
+for (const s of document.querySelectorAll('.c-glow')) {
+  const sun = s.querySelector('.sun'), out = s.querySelector('output'), h1 = s.querySelector('h1'), p = s.querySelector('.foot p'), R = 'abc'; let m = 0, held;
+  s.querySelector('.stars').innerHTML = Array.from({ length: 90 }, (_, i) => { const a = Math.sin(i * 127.1) * 43758.5, b = Math.sin(i * 311.7) * 24634.6; return `<circle cx="${((a - Math.floor(a)) * 1000).toFixed(1)}" cy="${((b - Math.floor(b)) ** 1.3 * 420).toFixed(1)}" r="${(.5 + (i % 5) * .22).toFixed(2)}" opacity="${(.4 + (i % 4) * .2).toFixed(1)}"/>`; }).join('');
+  /* The path: up from the left edge at midnight, highest at noon */
+  const arc = (h) => [8 + h / 24 * 84, 52 - 33 * Math.sin(Math.PI * h / 24) ** 1.2]; s.querySelector('.path path').setAttribute('d', `M${Array.from({ length: 49 }, (_, i) => arc(i / 2).map((v) => v.toFixed(2)).join(' ')).join('L')}`);
+  const set = (min) => { m = Math.max(0, Math.min(1425, Math.round(min / 15) * 15)); const h = m / 60, i = SKY.findIndex((k, n) => n && h <= k[0]), A = SKY[i - 1], B = SKY[i], t = (h - A[0]) / (B[0] - A[0]), [x, y] = arc(h); for (let n = 0; n < 3; n++) s.style.setProperty(`--${R[n]}`, mix(A[n + 1], B[n + 1], t)); s.style.setProperty('--sun', mix(A[4], B[4], t)); const lum = (c) => c.map((v, i) => lin(v) * [.2126, .7152, .0722][i]).reduce((p, v) => p + v), low = lum(mix(A[3], B[3], t).match(/\d+/g).map(Number)), far = (k) => { const v = lum(rgb(k)); return (Math.max(v, low) + .05) / (Math.min(v, low) + .05); }, ink = far(A[5]) > far(B[5]) ? A[5] : B[5]; s.style.setProperty('--ink', ink); s.style.setProperty('--in', lin(rgb(ink)[0]) > .4 ? '#0f1734' : '#ffffff'); s.style.setProperty('--x', x.toFixed(2)); s.style.setProperty('--y', y.toFixed(2)); s.style.setProperty('--night', Math.max(0, Math.min(1, h < 12 ? (5.4 - h) / 1.2 : (h - 20.2) / 1.2)).toFixed(2));
+    const w = SAY.find((k) => h < k[0]), clock = `${String(Math.floor(h)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; if (h1.textContent !== w[1]) { h1.textContent = w[1]; p.textContent = w[2]; } out.textContent = clock; sun.ariaValueNow = String(m); sun.ariaValueText = `${clock}, ${w[1]}`; };
+  sun.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); sun.focus({ preventScroll: true }); sun.setPointerCapture(e.pointerId); held = { x: e.clientX, m }; }); sun.addEventListener('pointermove', (e) => { if (held) set(held.m + (e.clientX - held.x) / (s.clientWidth * .84) * 1440); }); for (const t of ['pointerup', 'pointercancel']) sun.addEventListener(t, () => { held = null; });
+  sun.addEventListener('keydown', (e) => { const d = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 120, PageDown: -120 }[e.key]; if (d) set(m + d); else if (e.key === 'Home') set(0); else if (e.key === 'End') set(1425); else return; e.preventDefault(); });
+  const n = new Date(); set(n.getHours() * 60 + n.getMinutes());
+}
+</script>

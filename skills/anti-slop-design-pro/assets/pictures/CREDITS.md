@@ -56,3 +56,11 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `person-paint.webp` | Laboratory worker examining paint samples, 40th Street yard, Chicago, December 1942 | Jack Delano | Public domain (US government photograph, no known restrictions) | [page](https://www.loc.gov/item/2017877998/) | cut to the person |
 | `person-wing.webp` | Mrs. Irma Lee McElroy painting the insignia on airplane wings, Naval Air Base, Corpus Christi, August 1942 | Howard R. Hollem | Public domain (US government photograph, no known restrictions) | [page](https://www.loc.gov/item/2017878261/) | the film edge cut away |
 | `syndics.webp` | The Sampling Officials of the Amsterdam Drapers’ Guild, known as The Syndics, 1662 | Rembrandt van Rijn, Rijksmuseum | Public domain | [page](https://commons.wikimedia.org/wiki/File:Rembrandt_-_De_Staalmeesters-_het_college_van_staalmeesters_(waardijns)_van_het_Amsterdamse_lakenbereidersgilde_-_Google_Art_Project.jpg) | cut at the top and bottom |
+| `vincent.webp` | Self-Portrait, 1887 | Vincent van Gogh | CC0 | [page](https://www.artic.edu/artworks/80607) | background cut away |
+| `vase.webp` | Vase, after 1885 | American, unknown maker | CC0 | [page](https://www.metmuseum.org/art/collection/search/9513) | background cut away |
+| `chair.webp` | Armchair, ca. 1860 | A. M. E. Fournier | CC0 | [page](https://www.metmuseum.org/art/collection/search/209222) | background cut away |
+| `hand.webp` | Phone Hand | Design by Matt | CC0 | [page](https://stocksnap.io/photo/phone-hand-1FFGX7HQDE) | made smaller |
+| `earth.mp4` | 4K Earth Views, Extended Cut for Earth Day 2021 | NASA Johnson Space Center | Public domain | [page](https://images.nasa.gov/details/jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_%202021_210422-4KMP4) | sixteen seconds of it, twice the speed, made to loop; `earth.webp` is one frame |
+| `room-1.webp` | Ali Inay 2015-02-25 (Unsplash) | Ali Inay inayali | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62122014) | made smaller |
+| `room-2.webp` | House Home | Kari Shea | CC0 | [page](https://stocksnap.io/photo/house-home-6M49G7YDLK) | made smaller |
+| `red-chair.webp` | Free red armchair image | rawpixel | CC0 | [page](https://www.rawpixel.com/image/5924936/free-red-armchair-image-public-domain-cc0-photo) | made smaller |

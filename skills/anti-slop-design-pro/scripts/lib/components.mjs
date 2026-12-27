@@ -4,7 +4,7 @@ import { direct, tokensFile } from './direct.mjs';
 
 // Two places, because the MCP server is bundled into one file that sits elsewhere.
 const DIR = ['../../assets/components/', '../skills/anti-slop-design-pro/assets/components/'].map((p) => new URL(p, import.meta.url)).find((u) => existsSync(u));
-const FIELDS = ['id', 'title', 'use', 'not', 'motion', 'keys', 'picture'];
+const FIELDS = ['id', 'title', 'use', 'not', 'motion', 'keys', 'picture', 'scene'];
 const PICTURES = DIR && new URL('../pictures/', DIR);
 let all;
 /** Every part with its header fields and its html (header comment removed). */
@@ -20,11 +20,11 @@ export const component = (id) => { const c = components().find((x) => x.id === i
 export const listText = () => components().map((c) => `${c.id}  ${c.title}\n  use:    ${c.use}\n  not:    ${c.not}\n  motion: ${c.motion}`).join('\n\n');
 
 /** The picture files a part needs, by name, and where they are on this disk. */
-export const picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.webp/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
+export const picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.(?:webp|mp4)/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
 /** Where the pictures of a part lie, said once, for whoever takes only its markup. */
 export const picturesNote = (c) => { const l = PICTURES ? picturesOf(c) : []; return l.length ? `<!-- Its pictures are free to use (credits.json beside them). Copy into ./pictures/, or put your own there:\n${l.map((p) => `     ${p.path}`).join('\n')}\n-->` : ''; };
 /** The same markup with its pictures inside it, for a page that has to stand alone. */
-export const withPictures = (html) => html.replace(/pictures\/([\w-]+\.webp)/g, (all, f) => `data:image/webp;base64,${readFileSync(new URL(f, PICTURES)).toString('base64')}`);
+export const withPictures = (html) => html.replace(/pictures\/([\w-]+\.(webp|mp4))/g, (all, f, t) => `data:${t === 'mp4' ? 'video/mp4' : 'image/webp'};base64,${readFileSync(new URL(f, PICTURES)).toString('base64')}`);
 
 /** One page holding the chosen parts, dressed in one dealt direction. */
 export function componentsPage(ids, brief = {}) {

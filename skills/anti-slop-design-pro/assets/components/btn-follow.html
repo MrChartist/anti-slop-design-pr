@@ -1,0 +1,67 @@
+<!--
+id: btn-follow
+title: The booking bar that comes along when the button is gone
+use: a long page with one thing to buy or book, where the button at the top is soon out of sight
+not: short pages, or pages with several things to buy; and never two bars at the foot of one screen
+motion: when the first button leaves at the top, it drops into a bar at the foot, 420ms; when it comes back into view the bar folds into it again
+keys: Tab reaches whichever of the two is showing; if the bar folds away while it holds the focus, the focus goes to the first button
+picture: the thing being booked; the bar carries a small copy of it
+-->
+<style>
+.c-btn-follow{--r:min(var(--radius-control),99px);container-type:inline-size;position:relative;color:var(--ink);font-family:var(--font-body)}
+.c-btn-follow .top{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;gap:20px;min-height:min(34rem,72vh);padding:clamp(20px,4.4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-btn-follow .top img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-btn-follow .top::after{content:"";position:absolute;inset:20% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.42) 55%,rgb(0 0 0/.68))}
+.c-btn-follow h2{margin:0;max-width:13ch;font:var(--display-weight) clamp(2.3rem,7.4cqi,4.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.4)}
+.c-btn-follow .ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.7)}
+.c-btn-follow .go{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:56px;padding:0 28px;border-radius:var(--r);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;white-space:nowrap;text-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}
+.c-btn-follow .go:active{scale:.96}
+.c-btn-follow .top .go,.c-btn-follow .flying{background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-btn-follow .top .go:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 9px rgb(0 0 0/.5)}
+.c-btn-follow .rest{display:grid;gap:clamp(36px,6cqi,64px);padding:clamp(36px,6cqi,72px) clamp(4px,4.4cqi,48px) clamp(48px,7cqi,80px)}
+.c-btn-follow .rest div{display:grid;gap:8px clamp(20px,5cqi,64px)}
+.c-btn-follow figure{margin:0}
+.c-btn-follow figure img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-btn-follow figcaption{margin-top:12px;color:var(--muted);font-weight:500}
+@container (min-width:42rem){.c-btn-follow .rest div{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+.c-btn-follow h3{margin:0;font:var(--display-weight) clamp(1.5rem,3.4cqi,2.125rem)/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-btn-follow .rest p{margin:0;max-width:52ch;font-size:clamp(1.0625rem,1.9cqi,1.25rem);line-height:1.55;text-wrap:pretty}
+/* The bar. Wide enough to say what it books, and one press away from booking it. */
+.c-btn-follow .bar{position:sticky;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:min(36rem,100%);margin:0 auto;padding:8px;border-radius:min(var(--r),34px);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);visibility:hidden;clip-path:inset(0 0 0 calc(100% - 170px) round 34px);opacity:0;transition:clip-path .42s var(--ease-out),opacity .2s,visibility 0s .42s}
+.c-btn-follow .bar.on{visibility:visible;opacity:1;clip-path:inset(-60px -40px -60px -40px round 34px);transition:clip-path .42s var(--ease-out),opacity .2s,visibility 0s}
+.c-btn-follow .bar img{width:52px;height:52px;object-fit:cover;border-radius:min(var(--r),26px)}
+.c-btn-follow .bar span{min-width:0;line-height:1.25;font-weight:600}
+.c-btn-follow .bar span>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.c-btn-follow .bar small{font-size:var(--text-1);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-btn-follow .bar .go{min-height:52px;padding:0 24px;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-btn-follow .bar .go:active{box-shadow:var(--dim-down)}
+.c-btn-follow .bar .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-btn-follow .flying{position:absolute;z-index:6;left:0;top:0;pointer-events:none}
+.c-btn-follow .away{opacity:0}
+.c-btn-follow [data-is=held]{cursor:default}
+@media (forced-colors:active){.c-btn-follow :is(.bar,.go){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-follow :is(.bar,.bar.on,.go){transition:none}}
+</style>
+<article class="c-btn-follow" aria-labelledby="btn-follow-h">
+  <header class="top"><img src="pictures/place-3.webp" alt="A turquoise lake ringed by dark fir trees, seen from above"><h2 id="btn-follow-h">A tent above the green lake</h2><div class="ask"><button class="go first" type="button">Book two nights</button><span class="told" role="status">€168 for two people, breakfast in a basket</span></div></header>
+  <div class="rest">
+    <div><h3>Getting there</h3><p>Forty minutes on foot from the last bus stop, and the path is marked with blue stones. We carry the heavy bags up at five, so you only need what fits in your hands.</p></div>
+    <div><h3>What is up there</h3><p>One canvas tent on a wooden floor, a real bed, a stove and enough wood for two evenings. The lake is a hundred steps below and stays cold all summer.</p></div>
+    <figure><img src="pictures/place-4.webp" alt="Mist lying between wooded hills at first light" loading="lazy"><figcaption>Seven in the morning, from the tent door</figcaption></figure>
+    <div><h3>If the weather turns</h3><p>We ring you before noon. You can move to another week, or have all of it back. Rain alone is no reason to stay away: it is loud on the canvas, and then it is quiet.</p></div>
+  </div>
+  <div class="bar" inert><img src="pictures/place-3.webp" alt=""><span><b>The green lake</b><small>€168, two nights</small></span><button class="go" type="button">Book</button></div>
+</article>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-follow')) {
+  const first = s.querySelector('.first'), bar = s.querySelector('.bar'), second = bar.querySelector('.go'), told = s.querySelector('.told'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let on = false, held = false;
+  // One button seen to travel: a copy goes from the place it leaves to the place it is needed.
+  const fly = (from, to) => { if (calm.matches) return; s.querySelector('.flying')?.remove(); const o = s.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), g = document.createElement('span'); g.className = 'go flying'; g.ariaHidden = 'true'; g.textContent = to.textContent; s.append(g);
+    const at = (r) => ({ translate: `${r.left - o.left}px ${r.top - o.top}px`, width: `${r.width}px`, minHeight: `${r.height}px`, paddingInline: '0px' }); to.classList.add('away'); g.animate([at(a), at(b)], { duration: 420, easing: 'cubic-bezier(.3,.9,.3,1)', fill: 'both' }).finished.catch(() => {}).then(() => { g.remove(); to.classList.remove('away'); }); };
+  const set = (v) => { if (v === on) return; on = v; const f = bar.contains(document.activeElement); bar.classList.toggle('on', v); bar.inert = !v; if (f && !v) first.focus({ preventScroll: true }); if (v) fly(first, second); else fly(second, first); };
+  // Above the window, not below it: before the button has been seen there is nothing to follow.
+  new IntersectionObserver(([e]) => set(!e.isIntersecting && e.boundingClientRect.top < (e.rootBounds?.top ?? 0) + 1), { threshold: 0 }).observe(first);
+  const book = () => { held = !held; for (const b of [first, second]) b.dataset.is = held ? 'held' : ''; first.textContent = held ? 'Let it go again' : 'Book two nights'; second.textContent = held ? 'Let go' : 'Book'; told.textContent = held ? 'Held for you for 15 minutes. Next: choose the day.' : '€168 for two people, breakfast in a basket'; bar.querySelector('small').textContent = held ? 'Held for 15 minutes' : '€168, two nights'; };
+  first.addEventListener('click', book); second.addEventListener('click', book);
+}
+</script>

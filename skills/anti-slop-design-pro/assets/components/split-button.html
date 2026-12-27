@@ -3,59 +3,82 @@ id: split-button
 title: One action, with its other ways behind it
 use: something done one way most days and another way now and then: send now or later, save or save as
 not: different actions in one button; those are a menu, or two buttons
-motion: the list grows from the small half in under 170ms and leaves at once; the new label comes in from the side of the list
+motion: the list grows from the small half in under 170ms and leaves at once; the new label comes in from the side of the list, and the picture of what will happen changes with it
 keys: Down on either half opens it; arrows, Home, End and letters move; Enter chooses and goes back to the main half, Escape goes back to the half it was opened from
 -->
 <style>
-.c-split{container-type:inline-size;display:grid;gap:var(--space-3);max-width:34rem}
+.c-split{--r:min(var(--radius-control),29px);container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-split .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:46rem){.c-split .all{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}}
 .c-split p{margin:0}
-.c-split .what{display:flex;flex-wrap:wrap;align-items:last baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);padding:var(--space-4);border-radius:var(--radius-plate);background:var(--color-2,var(--color-1,var(--field)));color:var(--color-2-ink,var(--color-1-ink,var(--field-ink)))}
-.c-split .what b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
-.c-split .what strong{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
-.c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;justify-self:start;max-width:100%}
-.c-split .pair>button{--in:min(var(--radius-control),4px);--r:min(var(--radius-control),26px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
-.c-split .pair>button:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
-.c-split .pair>.more{width:52px;padding:0;border-radius:var(--in) var(--r) var(--r) var(--in)}
-.c-split .pair>button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
-.c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 34%);box-shadow:var(--btn-down,0 0 #0000);transition-duration:0s}
+.c-split .side{display:grid;align-content:space-between;gap:clamp(22px,3.4cqi,36px);padding:clamp(22px,4.4cqi,48px)}
+.c-split h2{margin:0 0 6px;font:var(--display-weight) clamp(1.75rem,4cqi,2.5rem)/1.04 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-split dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;margin:22px 0 0;font-weight:500}
+.c-split dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.c-split .sum{align-self:last baseline;padding-top:12px;font-weight:600}
+.c-split dd.sum{font:var(--display-weight) clamp(2rem,4.8cqi,3rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-split .send{display:grid;gap:14px}
+.c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;justify-self:start;max-width:100%}
+.c-split .pair>button{--in:min(var(--radius-control),7px);appearance:none;display:grid;place-items:center;min-height:58px;padding:.4em 26px;border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-radius .38s var(--spring),box-shadow .2s}
+.c-split .pair>.more{width:58px;padding:0;border-radius:var(--in) var(--r) var(--r) var(--in)}
+.c-split .pair>.more[aria-expanded=true]{border-radius:var(--r)}
+.c-split .pair>button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;z-index:1}
+.c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){box-shadow:var(--dim-down)}
 .c-split .pair>[aria-busy=true]{cursor:progress}
-.c-split .pair>button span,.c-split .pair svg{transition:translate var(--t-spring) var(--spring),rotate var(--t-small) var(--ease-out)}
+.c-split .pair>button span,.c-split .pair svg{transition:translate .38s var(--spring),rotate .3s var(--spring)}
 .c-split .pair>button:is(:active,[aria-busy=true])>*{translate:0 1.5px;transition-duration:40ms}
-.c-split svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.c-split .pair svg,.c-split [popover] svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .c-split [aria-expanded=true] svg{rotate:180deg}
 /* Every label lies in the same place, so the small half never moves away from the finger that uses it. */
 .c-split .say{display:grid;align-items:center;min-width:0;overflow-wrap:anywhere}
 .c-split .say>*{grid-area:1/1;visibility:hidden}
 .c-split .say>.on{visibility:visible}
-.c-split .told{min-height:1.5em;color:var(--muted)}
-.c-split [popover]{position:fixed;inset:auto;margin:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:var(--space-1);border:0;border-radius:min(var(--radius-plate),20px);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 14px 34px rgb(0 0 0/.2);opacity:0;scale:.96;transition:opacity var(--t-small) var(--ease-out),scale var(--t-small) var(--ease-out)}
+.c-split .told{min-height:1.5em;color:var(--muted);font-weight:500}
+/* What will happen, shown before it does: three pictures of the same estimate, and the chosen way decides which one stands in front. */
+.c-split .stage{position:relative;isolation:isolate;overflow:hidden;min-height:19rem;background:radial-gradient(70% 60% at 40% 0,color-mix(in oklab,var(--field),#fff 44%),#0000),var(--field);color:var(--field-ink)}
+.c-split .stage>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:26px;opacity:0;translate:0 26px;scale:.94;transition:opacity .2s,translate .42s var(--spring),scale .42s var(--spring)}
+.c-split[data-way=now] .now,.c-split[data-way=later] .later,.c-split[data-way=file] .file{opacity:1;translate:0 0;scale:1}
+.c-split .bubble{position:relative;max-width:18.500rem;padding:16px 20px;border-radius:26px 26px 26px 8px;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over);font-weight:500;line-height:1.4;transition:border-radius .4s var(--spring)}
+.c-split[data-is=done] .bubble{border-radius:26px 26px 8px 26px;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-split .stage small{font-size:var(--text-1);font-weight:600}
+.c-split .stage svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-split .clock{width:168px;height:168px;border-radius:50%;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over)}
+.c-split .clock .h{transform-origin:50% 50%;rotate:-120deg;transition:rotate .5s var(--spring)}.c-split[data-way=later] .clock .h{rotate:0deg}
+.c-split .sheet{display:grid;align-content:start;gap:9px;width:11.500rem;aspect-ratio:.76;padding:22px 20px;border-radius:14px;background:#fff;color:#000;box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 2px 4px rgb(0 0 0/.1),0 30px 44px -20px rgb(0 0 0/.5);font-weight:600;font-size:var(--text-1)}
+.c-split .sheet i{height:5px;border-radius:9px;background:rgb(0 0 0/.14)}.c-split .sheet i:nth-of-type(2n){width:62%}
+.c-split .sheet b{margin-top:14px;font:var(--display-weight) 1.6rem/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-split [popover]{position:fixed;inset:auto;margin:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:6px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);color:var(--ink);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);opacity:0;scale:.94;transition:opacity .16s var(--ease-out),scale .3s var(--spring)}
 .c-split [popover]:popover-open{opacity:1;scale:1}
-@starting-style{.c-split [popover]:popover-open{opacity:0;scale:.96}}
-.c-split [role=menuitemradio]{display:grid;grid-template-columns:1.2em minmax(0,1fr);gap:0 var(--space-2);width:100%;min-height:56px;align-content:center;padding:var(--space-2) var(--space-3);border:0;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;line-height:1.35;text-align:left;cursor:pointer}
-.c-split [role=menuitemradio] b{font-weight:650}
-.c-split [role=menuitemradio] small{grid-column:2;font-size:var(--text-1);color:var(--muted)}
-.c-split [role=menuitemradio] svg{align-self:center;visibility:hidden}
+@starting-style{.c-split [popover]:popover-open{opacity:0;scale:.94}}
+.c-split [role=menuitemradio]{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:0 12px;width:100%;min-height:60px;align-content:center;padding:8px 14px;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:none;color:inherit;font:inherit;line-height:1.35;text-align:left;cursor:pointer}
+.c-split [role=menuitemradio] b{font-weight:600;letter-spacing:-.01em}
+.c-split [role=menuitemradio] small{grid-column:2;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-split [role=menuitemradio] svg{grid-row:1/3;align-self:center;visibility:hidden}
 .c-split [aria-checked=true] svg{visibility:visible}
 .c-split [role=menuitemradio]:is(:hover,:focus-visible){background:color-mix(in oklab,var(--ink) 9%,transparent);outline:none}
 .c-split [role=menuitemradio]:is(:hover,:focus-visible) small{color:inherit}
 .c-split [role=menuitemradio]:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .c-split [role=menuitemradio][aria-disabled=true]{cursor:not-allowed}
-.c-split [role=menuitemradio][aria-disabled=true] b{color:var(--muted);font-weight:400}
-@media (hover:hover){.c-split .pair>button:hover{background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 16%);box-shadow:var(--btn-over,0 0 #0000)}}
-@container (max-width:26rem){.c-split .pair{width:100%}}
-@media (prefers-reduced-motion:reduce){.c-split :is(.pair *,.pair>button,[popover]){transition:none}}
+.c-split [role=menuitemradio][aria-disabled=true] b{color:var(--muted);font-weight:500}
+@container (max-width:45.900rem){.c-split .stage{order:-1}.c-split .pair{width:100%}}
+@media (forced-colors:active){.c-split :is(.pair>button,[popover]){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-split *{transition:none!important}}
 </style>
-<div class="c-split" data-key="estimate-way">
-  <p class="what"><span><b>Estimate for Rustom Irani</b>New rear wheel and a chain</span><strong>₹1,840</strong></p>
-  <div class="pair">
+<div class="c-split" data-key="estimate-way"><div class="all">
+  <div class="side"><div><h2>Estimate for Rustom Irani</h2><p class="told" role="status">Not sent yet.</p>
+    <dl><dt>Rear wheel, 28 inch</dt><dd>₹1,190</dd><dt>Chain</dt><dd>₹380</dd><dt>Fitting, one hour</dt><dd>₹270</dd><dt class="sum">Together</dt><dd class="sum">₹1,840</dd></dl></div>
+  <div class="send"><div class="pair">
     <button class="do" type="button"><span class="say"></span></button>
     <button class="more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="c-split-ways" aria-label="Other ways to send it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
-  </div>
-  <p class="told" role="status">Not sent yet.</p>
+  </div></div></div>
+  <div class="stage" aria-hidden="true">
+    <div class="now"><p class="bubble">Hello Rustom, a rear wheel and a chain come to ₹1,840. Shall we start?</p><small>To Rustom, by text</small></div>
+    <div class="later"><svg class="clock" viewBox="0 0 112 112"><path d="M56 16v5M56 91v5M16 56h5M91 56h5" stroke-width="2.500"/><g stroke-width="5"><path class="h" d="M56 56 39 65.800"/><path d="M56 56V28" stroke-width="3.500"/></g><circle cx="56" cy="56" r="3.500" fill="currentColor"/></svg><small>08:00 tomorrow, by text</small></div>
+    <div class="file"><div class="sheet"><span>Estimate</span><i></i><i></i><i></i><i></i><b>₹1,840</b></div><small>Rustom Irani.pdf</small></div></div></div>
   <div popover role="menu" id="c-split-ways" aria-label="Ways to send it">
-    <button type="button" role="menuitemradio" tabindex="-1" data-done="Texted to Rustom"><b>Text it now</b><small>He has it in a few seconds</small></button>
-    <button type="button" role="menuitemradio" tabindex="-1" data-done="Set for 08:00 tomorrow"><b>Text it at 08:00 tomorrow</b><small>You can still change it tonight</small></button>
-    <button type="button" role="menuitemradio" tabindex="-1" data-done="Saved in Downloads"><b>Save it as a PDF</b><small>Nothing is sent</small></button>
+    <button type="button" role="menuitemradio" tabindex="-1" data-way="now" data-done="Texted to Rustom"><b>Text it now</b><small>He has it in a few seconds</small></button>
+    <button type="button" role="menuitemradio" tabindex="-1" data-way="later" data-done="Set for 08:00 tomorrow"><b>Text it at 08:00 tomorrow</b><small>You can still change it tonight</small></button>
+    <button type="button" role="menuitemradio" tabindex="-1" data-way="file" data-done="Saved in Downloads"><b>Save it as a PDF</b><small>Nothing is sent</small></button>
     <button type="button" role="menuitemradio" tabindex="-1" aria-disabled="true"><b>Email it</b><small>There is no email address for Rustom</small></button>
   </div>
 </div>
@@ -64,7 +87,7 @@ for (const s of document.querySelectorAll('.c-split')) {
   const act = s.querySelector('.do'), more = s.querySelector('.more'), menu = s.querySelector('[popover]'), items = [...menu.querySelectorAll('[role=menuitemradio]')], told = s.querySelector('.told'), say = act.querySelector('.say'), key = `split:${s.dataset.key}`;
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), name = (i) => i.querySelector('b').textContent, usable = (i) => i && i.ariaDisabled !== 'true';
   for (const i of items) { if (usable(i)) say.append(Object.assign(document.createElement('span'), { textContent: name(i) })); i.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>'); }
-  let now; const set = (i) => { now = i; for (const x of items) x.ariaChecked = String(x === i); for (const l of say.children) l.classList.toggle('on', l.textContent === name(i)); };
+  let now; const set = (i) => { now = i; for (const x of items) x.ariaChecked = String(x === i); for (const l of say.children) l.classList.toggle('on', l.textContent === name(i)); s.dataset.way = i.dataset.way; };
   // The way chosen last time, by its words, so reordering the list later does no harm.
   let last; try { last = localStorage.getItem(key); } catch { /* storage can be off */ } set(items.find((i) => name(i) === last && usable(i)) || items[0]);
   const place = () => { const r = s.querySelector('.pair').getBoundingClientRect(); menu.style.width = `${Math.max(r.width, Math.min(300, innerWidth - 16))}px`; const h = menu.offsetHeight, w = menu.offsetWidth, up = r.bottom + h + 14 > innerHeight && r.top > innerHeight - r.bottom, x = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)), left = r.left + w <= innerWidth - 8 ? r.left : x;
@@ -77,9 +100,9 @@ for (const s of document.querySelectorAll('.c-split')) {
   menu.addEventListener('keydown', (e) => { const n = items.length, i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1 + n, Home: 0, End: n - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); items[to % n].focus(); } else if (e.key === 'Tab') menu.hidePopover(); else if (/^\S$/.test(e.key)) [...items.slice(i + 1), ...items.slice(0, i + 1)].find((x) => name(x).toLowerCase().startsWith(e.key.toLowerCase()))?.focus(); });
   // Choosing changes what the button says and nothing else. The press that acts is always on the words that say what will happen.
   menu.addEventListener('click', (e) => { const i = e.target.closest('[role=menuitemradio]'); if (!usable(i)) return; const other = i !== now; set(i); act.focus(); menu.hidePopover(); try { localStorage.setItem(key, name(i)); } catch { /* it still works, it only forgets */ }
-    if (other) { told.textContent = 'Changed. Nothing has gone out yet.'; if (!calm.matches) say.querySelector('.on').animate([{ opacity: 0, translate: `0 ${s.dataset.up === 'true' ? -10 : 10}px` }, { opacity: 1, translate: '0 0' }], { duration: 160, easing: 'cubic-bezier(.23,1,.32,1)' }); } });
-  act.addEventListener('click', async () => { if (act.ariaBusy === 'true') return; const i = now; act.ariaBusy = 'true'; told.textContent = 'Working…';
-    try { await new Promise((ok) => setTimeout(ok, 900)); /* do it here, by i */ told.textContent = `${i.dataset.done}.`; s.dispatchEvent(new CustomEvent('done', { bubbles: true, detail: name(i) })); } catch { told.textContent = 'That did not work. Nothing was sent; try once more.'; } finally { act.ariaBusy = 'false'; } });
+    if (other) { told.textContent = 'Changed. Nothing has gone out yet.'; s.dataset.is = ''; if (!calm.matches) say.querySelector('.on').animate([{ opacity: 0, translate: `0 ${s.dataset.up === 'true' ? -10 : 10}px` }, { opacity: 1, translate: '0 0' }], { duration: 160, easing: 'cubic-bezier(.23,1,.32,1)' }); } });
+  act.addEventListener('click', async () => { if (act.ariaBusy === 'true') return; const i = now; act.ariaBusy = 'true'; s.dataset.is = 'work'; told.textContent = 'Working…';
+    try { await new Promise((ok) => setTimeout(ok, 900)); /* do it here, by i */ told.textContent = `${i.dataset.done}.`; s.dataset.is = 'done'; s.dispatchEvent(new CustomEvent('done', { bubbles: true, detail: name(i) })); } catch { s.dataset.is = ''; told.textContent = 'That did not work. Nothing was sent; try once more.'; } finally { act.ariaBusy = 'false'; } });
   for (const t of ['scroll', 'resize']) addEventListener(t, () => isOpen() && place(), { passive: true, capture: true });
 }
 </script>

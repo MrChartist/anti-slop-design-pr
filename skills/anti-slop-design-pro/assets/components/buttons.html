@@ -55,31 +55,70 @@ keys: Enter and Space press; a blocked button can still be reached, and pressing
 @media (prefers-reduced-motion:reduce){.c-btn .face{transition:none!important}.c-btn[aria-busy=true] .face::after{animation:none;background-size:100%}}
 
 /* The situation */
-.c-job{container-type:inline-size;max-width:38rem;background:var(--surface);color:var(--ink);border-radius:var(--radius-plate);overflow:clip}
-.c-job .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2);align-items:start;padding:var(--space-4);background:var(--color-3,var(--color-2,var(--field)));color:var(--color-3-ink,var(--color-2-ink,var(--field-ink)))}
-.c-job h3{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
-.c-job .top p{margin:var(--space-1) 0 0}
-.c-job ul{list-style:none;margin:0;padding:var(--space-3) var(--space-4) var(--space-4)}
-.c-job li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);min-height:48px}
+/* Here the buttons are made of the finish. Take this block away and they are made of whatever your tokens say. */
+.c-job{--btn-clip:none;--btn-in:-1px;--btn-drop:1.5px;--btn-bg:var(--accent);--btn-ink:var(--hot-ink);--btn-sheen:linear-gradient(rgb(255 255 255/.2),#0000 46%,rgb(0 0 0/.07));--btn-rest:var(--hot-edge);--btn-over:var(--hot-edge);--btn-down:var(--dim-down);--key-bg:var(--surface);--key-ink:var(--ink);--key-edge:#0000;--key-sheen:var(--soft);--key-rest:var(--soft-edge);--key-over:var(--soft-over);--key-down:var(--soft-down);
+  container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-job .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:48rem){.c-job .all{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+.c-job .c-btn{font-weight:600;letter-spacing:-.01em}
+.c-job .c-btn[aria-disabled=true]:not(.over) .face{background:var(--well);box-shadow:var(--well-edge);outline:none}
+.c-job .c-btn.over .face{box-shadow:none}
+.c-job .line .face{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000)}
+.c-job .art{position:relative;display:grid;place-items:center;padding:clamp(24px,4cqi,44px) clamp(16px,3cqi,36px);background:radial-gradient(60% 60% at 38% 14%,color-mix(in oklab,var(--field),#fff 46%),#0000),linear-gradient(var(--field) 78%,color-mix(in oklab,var(--field),var(--field-ink) 8%) 78%,color-mix(in oklab,var(--field),var(--field-ink) 15%));color:var(--field-ink)}
+.c-job .bike{position:relative;width:min(100%,31rem);transition:opacity .4s,filter .4s}
+.c-job .bike>svg{display:block;width:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.c-job .bike .tube{stroke:oklch(from var(--accent) .5 .15 255);stroke-width:9}.c-job .bike .shine{stroke:#fff;stroke-width:2;opacity:.6}
+.c-job .bike .tyre{stroke-width:8}.c-job .bike .spoke{stroke-width:.8;opacity:.5}
+.c-job .bike .wire{stroke-width:2.6;stroke-dasharray:3 6;transition:stroke-dasharray .3s}
+.c-job .priced .wire{stroke-dasharray:3 0}
+/* A price hangs on the part it is for. */
+.c-job .tag{position:absolute;display:grid;place-items:center;min-width:42px;height:34px;padding:0 12px;border-radius:min(var(--radius-control),17px);translate:-50% -50%;background:var(--soft);color:var(--ink);box-shadow:var(--soft-over);font-weight:600;font-size:var(--text-1);font-variant-numeric:tabular-nums;transition:scale .4s var(--spring)}
+.c-job .tag.ask{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-job .priced .tag.ask{background:var(--soft);color:var(--ink);box-shadow:var(--soft-over)}
+.c-job .tag.hop{scale:1.2}
+.c-job .side{display:grid;padding:clamp(20px,4cqi,40px) clamp(18px,3.6cqi,38px) clamp(14px,2.4cqi,24px)}
+.c-job .live{display:grid;gap:clamp(16px,2.2cqi,24px);align-content:space-between}
+.c-job .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.c-job h3{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:0;font:var(--display-weight) clamp(1.9rem,4.4cqi,2.75rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-job h3 .c-btn{font-size:1.0625rem}
+.c-job .top p{margin:6px 0 0;color:var(--muted);font-weight:500;text-wrap:balance}
+.c-job ul{list-style:none;margin:0;padding:0}
+.c-job li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:50px;font-weight:500}
 .c-job li>:first-child{flex:1 1 6rem}
-.c-job li>b{font-variant-numeric:tabular-nums}
-.c-job .acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);padding:0 var(--space-4) var(--space-4)}
-.c-job .why,.c-job .told{margin:0;color:var(--muted);font-size:var(--text-1);flex:1 1 12rem}
-.c-job .foot{display:flex;flex-wrap:wrap;gap:0 var(--space-2);align-items:center;padding:var(--space-2) calc(var(--space-4) - .7em);border-top:1px solid var(--line)}
+.c-job li>b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-job .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.c-job .pay,.c-job .pay .face{width:100%}
+.c-job .pay{font-size:1.1875rem}
+.c-job .why,.c-job .told{margin:0;color:var(--muted);font-weight:500;font-size:var(--text-1);flex:1 1 9rem;min-height:1.5em}
+.c-job .why{flex-basis:100%;text-align:center}
+.c-job .foot{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;margin-inline:-.7em}
 .c-job .foot .destroy{margin-left:auto}
-.c-job .gone{padding:var(--space-4);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center}
+.c-job .gone{display:grid;align-content:center;justify-items:start;gap:20px;min-height:20rem}
+.c-job .gone p{margin:0;color:var(--muted);font-weight:500}
+.c-job .ring{width:22px;height:22px;stroke-width:3;rotate:-90deg}
+.c-job .ring circle:last-child{stroke-dasharray:calc(var(--left,1)*100) 100;transition:stroke-dashoffset 1s linear,stroke-dasharray 1s linear}
+.c-job .ring circle:first-child{opacity:.22}
+.c-job .off .bike{opacity:.3;filter:grayscale(1)}
 .c-job [hidden]{display:none}
-@container (max-width:30rem){.c-job .acts .c-btn,.c-job .acts .face{width:100%}.c-job .acts p{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.c-job :is(.bike,.wire,.tag,.ring circle){transition:none}}
 </style>
-<div class="c-job">
-  <div class="live">
+<div class="c-job"><div class="all">
+  <div class="art"><div class="bike"><svg viewBox="16 26 432 236" role="img" aria-label="A blue city bike. The front brake and the rear cable are marked."><path class="spoke" d="M112 102v156M34 180h156M57 125l110 110M167 125 57 235M40 150l144 60M40 210l144-60M82 108l60 144M142 108l-60 144"/><path class="spoke" d="M352 102v156M274 180h156M297 125l110 110M407 125 297 235M280 150l144 60M280 210l144-60M322 108l60 144M382 108l-60 144"/>
+    <circle class="tyre" cx="112" cy="180" r="78"/><circle class="tyre" cx="352" cy="180" r="78"/><path d="M40 146A80 80 0 0 1 176 118" stroke-width="5" transform="translate(-3 -9)"/>
+    <path class="tube" d="M112 180l80-78 118-10M192 102l22 82-102-4M214 184 316 112"/><path class="tube" d="M308 72l9 38q14 46 35 70"/><path class="shine" d="M196 99l112-9.500M224 173l84-59"/>
+    <path d="M192 102l-6-24" stroke-width="6"/><path d="M160 76q24-8 50-3-10 11-26 10-14 0-24-7Z" fill="currentColor"/><path d="M308 72l-4-20q-14-8-34 2" stroke-width="5"/><path d="M286 48 266 57" stroke-width="10"/>
+    <path class="wire" d="M294 47c22-24 40 4 18 34C262 92 220 90 194 94c-22 6-36 12-46 22"/><path d="M338 98l22 6M342 90l4 12" stroke-width="5"/>
+    <circle cx="214" cy="184" r="20" fill="none"/><path d="M212 164 112 171M212 204l-100-14" stroke-width="1.800"/><circle cx="112" cy="180" r="10" fill="currentColor"/><circle cx="352" cy="180" r="6" fill="currentColor"/><circle cx="214" cy="184" r="6" fill="currentColor"/><path d="M214 184l22 34M228 219h18" stroke-width="5"/></svg>
+    <span class="tag" style="left:86%;top:22%" aria-hidden="true">₹260</span><span class="tag ask" style="left:27%;top:28%" aria-hidden="true">?</span></div></div>
+  <div class="side"><div class="live">
     <div class="top">
-      <div><h3>Ticket 2217<button class="c-btn icon small quiet" type="button" data-copy="2217" aria-label="Copy the ticket number"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span></button></h3><p>Asha Menon’s blue city bike, ready since 14:10</p></div>
-      <button class="c-btn icon second" type="button" aria-label="Call Asha Menon"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span></button>
+      <div><h3>Ticket 2217<button class="c-btn icon small quiet" type="button" data-copy="2217" aria-label="Copy the ticket number"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></span></button></h3><p><span>Asha Menon’s blue city bike,</span> <span class="when">ready since 14:10</span></p></div>
+      <button class="c-btn icon second call" type="button" aria-label="Call Asha Menon"><span class="face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span></button>
     </div>
     <ul>
       <li><span>Brake pads, front pair</span><b>₹260</b></li>
       <li class="open"><span>Rear cable</span><button class="c-btn small second" type="button" data-price="90"><span class="face">Charge the usual ₹90</span></button><b hidden>₹90</b></li>
+      <li class="less" hidden><span>A tenth off, for a regular</span><b></b></li>
     </ul>
     <div class="acts">
       <button class="c-btn main large pay" type="button" aria-disabled="true" aria-describedby="c-job-why"><span class="face"><span class="say"><span class="on">Take payment</span><span>Waiting for the card…</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Paid</span></span></span></button>
@@ -90,11 +129,11 @@ keys: Enter and Space press; a blocked button can still be reached, and pressing
       <p class="told" role="status">She has not been told yet.</p>
     </div>
     <div class="foot">
-      <button class="c-btn quiet" type="button"><span class="face">Print the ticket</span></button><button class="c-btn destroy" type="button"><span class="face">Delete ticket</span></button>
+      <button class="c-btn quiet line cut" type="button" aria-pressed="false"><span class="face">Take a tenth off</span></button><button class="c-btn destroy" type="button"><span class="face">Delete ticket</span></button>
     </div>
   </div>
-  <div class="gone" hidden><span>Ticket 2217 is deleted.</span><button class="c-btn second" type="button"><span class="face">Put it back</span></button></div>
-</div>
+  <div class="gone" hidden><div><h3>Ticket 2217</h3><p class="left" role="status"></p></div><button class="c-btn second" type="button"><span class="face"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9" pathLength="100"/></svg>Put it back</span></button></div></div>
+</div></div>
 <script type="module">
 // Press, stay down until `work` settles, say the result, then become ready again (or stay finished, if it can only happen `once`).
 // Labels in order: rest, busy, done.
@@ -105,13 +144,18 @@ async function run(b, work, once) {
 }
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), clock = () => new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
 for (const job of document.querySelectorAll('.c-job')) {
-  const $ = (s) => job.querySelector(s), pay = $('.pay'), price = $('[data-price]'), why = $('.why'), live = $('.live'), gone = $('.gone');
-  price.addEventListener('click', () => { price.hidden = true; price.nextElementSibling.hidden = false; pay.ariaDisabled = 'false'; pay.querySelector('.on').textContent = 'Take ₹350'; why.textContent = 'Two parts, fitting included.'; pay.focus(); });
+  const $ = (s) => job.querySelector(s), all = $('.all'), pay = $('.pay'), price = $('[data-price]'), why = $('.why'), live = $('.live'), gone = $('.gone'), cut = $('.cut'), tag = $('.tag.ask');
+  const sum = () => { const off = cut.ariaPressed === 'true' ? 35 : 0; $('.less').hidden = !off; $('.less b').textContent = `−₹${off}`; if (price.hidden) { pay.querySelector('.say>*').textContent = `Take ₹${350 - off}`; why.textContent = `Two parts, fitting included${off ? ', a tenth taken off' : ''}.`; } return 350 - off; };
+  price.addEventListener('click', () => { price.hidden = true; price.nextElementSibling.hidden = false; pay.ariaDisabled = 'false'; all.classList.add('priced'); tag.textContent = '₹90'; tag.classList.add('hop'); setTimeout(() => tag.classList.remove('hop'), 160); sum(); pay.focus(); });
+  cut.addEventListener('click', () => { const on = cut.ariaPressed !== 'true'; cut.ariaPressed = String(on); sum(); });
   // Blocked is not dead: it leads to the thing that unblocks it.
-  pay.addEventListener('click', async () => { if (pay.matches('.over')) return; if (pay.ariaDisabled === 'true') return price.focus({ focusVisible: true }); if (await run(pay, () => wait(1600), true)) { pay.classList.add('over'); pay.ariaDisabled = 'true'; why.textContent = `₹350 by card at ${clock()}.`; } });
+  pay.addEventListener('click', async () => { if (pay.matches('.over')) return; if (pay.ariaDisabled === 'true') return price.focus({ focusVisible: true }); cut.hidden = true; if (await run(pay, () => wait(1600), true)) { pay.classList.add('over'); pay.ariaDisabled = 'true'; why.textContent = `₹${sum()} by card at ${clock()}.`; } else cut.hidden = false; });
   $('.text').addEventListener('click', async (e) => { const ok = await run(e.currentTarget, () => wait(1100)); $('.told').textContent = ok ? `She was told at ${clock()}.` : 'That did not go out. Try once more.'; });
+  $('.call').addEventListener('click', () => { $('.told').textContent = 'Calling on the shop phone. Pick it up.'; });
   $('[data-copy]').addEventListener('click', async (e) => { const b = e.currentTarget, p = b.querySelector('path'), was = (b.was ??= p.getAttribute('d')); try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; } p.setAttribute('d', 'M5 12.500l4.500 4.500L19 7'); b.ariaLabel = 'Copied'; clearTimeout(b.back); b.back = setTimeout(() => { p.setAttribute('d', was); b.ariaLabel = 'Copy the ticket number'; }, 1600); });
-  const swap = (off) => { live.hidden = off; gone.hidden = !off; (off ? gone.querySelector('button') : $('.destroy')).focus(); };
+  // Deleting waits eight seconds before it means it. The ring is the time that is left, and the same button takes it all back.
+  const left = $('.left'), ring = $('.ring'), WAIT = 8; let tick;
+  const swap = (off) => { live.hidden = off; gone.hidden = !off; all.classList.toggle('off', off); clearInterval(tick); if (off) { let n = WAIT; const say = () => { ring.style.setProperty('--left', n / WAIT); }; ring.style.display = ''; say(); left.textContent = `Goes in ${WAIT} seconds.`; tick = setInterval(() => { n--; say(); if (n < 1 || !job.isConnected) { clearInterval(tick); ring.style.display = 'none'; left.textContent = 'Deleted. It lies in the bin for thirty days.'; job.dispatchEvent(new CustomEvent('deleted', { bubbles: true })); } }, 1000); } (off ? gone.querySelector('button') : $('.destroy')).focus(); };
   $('.destroy').addEventListener('click', () => swap(true)); gone.querySelector('button').addEventListener('click', () => swap(false));
 }
 </script>

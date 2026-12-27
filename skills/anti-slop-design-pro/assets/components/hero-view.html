@@ -1,0 +1,54 @@
+<!--
+id: hero-view
+title: A place, and a pane of glass to book it on
+use: a stay, a lake, a hall, a boat: one place, three nights, a price
+not: a glass card that repeats the headline; put the thing people came to do on it
+motion: choosing another house changes the light of the whole screen in 700ms; the glass takes the new colours by itself
+keys: Tab to the houses, arrows change them; plus and minus are buttons
+picture: place-5.webp, place-7.webp, place-1.webp
+-->
+<style>
+.c-view{position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-rows:auto 1fr;gap:20px;min-height:clamp(42rem,100svh,60rem);padding:clamp(14px,2cqi,28px);overflow:clip;color:#fff;background:#0b1512;font-family:var(--font-body)}
+.c-view>.sky{position:absolute;inset:0;z-index:-1}.c-view .sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.04;transition:opacity .7s var(--ease-out),scale 1.4s var(--ease-out)}.c-view .sky .on{opacity:1;scale:1}
+.c-view>.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.3),transparent 24%),linear-gradient(76deg,rgb(0 0 0/.66),rgb(0 0 0/.2) 48%,transparent 66%)}
+.c-view .pane{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-view header{justify-self:center;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 22px;border-radius:99px;font-weight:600}.c-view header b{margin-right:18px;letter-spacing:-.01em}
+.c-view header a{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;color:inherit;text-decoration:none}.c-view header a:last-child{background:#fff;color:#111}
+.c-view .low{align-self:end;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:28px;align-items:end}
+.c-view h1{margin:0;max-width:9ch;font:var(--display-weight) clamp(3rem,8.6cqi,7.5rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-view .say{margin:18px 0 24px;max-width:36ch;font-size:var(--text-3);line-height:1.4}
+.c-view fieldset{display:flex;gap:10px;margin:0;padding:0;border:0;min-width:0}.c-view legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-view .pick label{position:relative;width:84px;height:64px;border-radius:20px;corner-shape:var(--corner);overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgb(255 255 255/.4);transition:scale .35s var(--spring)}.c-view .pick label:active{scale:.95}
+.c-view .pick img{width:100%;height:100%;object-fit:cover}.c-view input[type=radio]{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-view .pick :checked~img{opacity:1}.c-view .pick label:has(:checked){box-shadow:0 0 0 3px #fff}
+.c-view :is(label:has(:focus-visible),a:focus-visible,button:focus-visible){outline:3px solid #fff;outline-offset:4px}
+.c-view .card{display:grid;gap:18px;padding:22px;border-radius:34px;corner-shape:var(--corner)}
+.c-view .card h2{margin:0;font:var(--display-weight) 1.6rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-view .when{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:4px;border-radius:20px;corner-shape:var(--corner);background:rgb(0 0 0/.26);box-shadow:inset 0 1px 3px rgb(0 0 0/.4),0 .5px 0 rgb(255 255 255/.2)}
+.c-view .when label{position:relative;display:grid;place-content:center;justify-items:center;min-height:58px;border-radius:16px;corner-shape:var(--corner);font-weight:600;line-height:1.25;cursor:pointer}.c-view .when small{font-size:.875rem;font-weight:500}
+.c-view .when label:has(:checked){background:rgb(255 255 255/.24);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 0 rgb(255 255 255/.6),0 4px 12px -4px rgb(0 0 0/.5)}
+.c-view .row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}.c-view .row span{display:flex;align-items:center;gap:6px}
+.c-view button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-width:46px;height:46px;border-radius:99px;cursor:pointer;font-weight:600;background:rgb(255 255 255/.18);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.36),inset 0 1px 0 rgb(255 255 255/.46);transition:scale .35s var(--spring);user-select:none;-webkit-user-select:none}.c-view button:active{scale:.94}.c-view button[aria-disabled=true]{opacity:.45}
+.c-view button svg{width:20px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}.c-view output{min-width:5.6em;text-align:center;font-variant-numeric:tabular-nums}
+.c-view .go{height:58px;padding:0 24px;background:linear-gradient(#fff,#ececef);color:#111;box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 10px 24px -8px rgb(0 0 0/.5)}
+@container (max-width:52rem){.c-view .low{grid-template-columns:minmax(0,1fr)}.c-view header a:not(:last-child){display:none}.c-view header{justify-self:stretch;justify-content:space-between}.c-view>.sky::after{background:linear-gradient(rgb(0 0 0/.34),transparent 20%,rgb(0 0 0/.1) 34%,rgb(0 0 0/.72) 66%)}.c-view .say{margin:12px 0 16px}.c-view h1{font-size:clamp(2.75rem,13cqi,5rem)}}
+@media (prefers-reduced-motion:reduce){.c-view *{transition:none!important}}
+</style>
+<section class="c-view" aria-label="Stay by the lake">
+  <div class="sky"><img class="on" src="pictures/place-5.webp" alt="A wooden boathouse on a green mountain lake"><img src="pictures/place-7.webp" alt="A lake between mountains at dusk"><img src="pictures/place-1.webp" alt="A red canoe on a jetty in morning mist"></div>
+  <header class="pane"><b>Stillwater</b><a href="#/houses">Houses</a><a href="#/lake">The lake</a><a href="#/way">Getting here</a><a href="#/mine">My stay</a></header>
+  <div class="low"><div><h1>The boathouse is free</h1><p class="say">One room over the water, a stove, and a ladder down from the bed.</p>
+    <fieldset class="pick"><legend>Which house</legend><label><input type="radio" name="view-house" value="0" checked aria-label="The boathouse"><img src="pictures/place-5.webp" alt=""></label><label><input type="radio" name="view-house" value="1" aria-label="The far shore"><img src="pictures/place-7.webp" alt=""></label><label><input type="radio" name="view-house" value="2" aria-label="The canoe dock"><img src="pictures/place-1.webp" alt=""></label></fieldset></div>
+  <form class="card pane"><h2>Three nights in May</h2>
+    <fieldset class="when"><legend>Which weekend</legend><label><input type="radio" name="view-when" value="1" data-d="8 May" checked>8–11<small>Fri–Mon</small></label><label><input type="radio" name="view-when" value="1" data-d="15 May">15–18<small>Fri–Mon</small></label><label><input type="radio" name="view-when" value=".8" data-d="18 May">18–21<small>Mon–Thu</small></label></fieldset>
+    <div class="row">Who comes<span><button type="button" data-by="-1" aria-label="One fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output>2 people</output><button type="button" data-by="1" aria-label="One more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></span></div>
+    <button class="go">Keep it, €540</button></form></div>
+</section>
+<script type="module">
+const HOUSE = [['The boathouse is free', 'One room over the water, a stove, and a ladder down from the bed.', 180, 2], ['The far shore, at dusk', 'Reached by boat only. The boat is yours for the three nights.', 210, 4], ['Wake up by the canoes', 'Two red canoes at the door, and the lake to yourselves until ten.', 150, 6]];
+for (const s of document.querySelectorAll('.c-view')) {
+  const im = [...s.querySelectorAll('.sky img')], out = s.querySelector('output'), go = s.querySelector('.go'), val = (n) => s.querySelector(`[name=${n}]:checked`); let n = 2, kept = false;
+  const put = () => { const h = HOUSE[val('view-house').value]; n = Math.min(n, h[3]); im.forEach((e, i) => { const on = i === +val('view-house').value; e.classList.toggle('on', on); e.ariaHidden = String(!on); }); s.querySelector('h1').textContent = h[0]; s.querySelector('.say').textContent = h[1]; out.textContent = n === 1 ? '1 person' : `${n} people`; for (const b of s.querySelectorAll('[data-by]')) b.setAttribute('aria-disabled', String(b.dataset.by > 0 ? n >= h[3] : n <= 1)); const w = val('view-when'); go.textContent = kept ? `Kept from ${w.dataset.d}. Undo` : `Keep it, €${Math.round(h[2] * 3 * w.value) + Math.max(0, n - 2) * 60}`; };
+  s.addEventListener('change', () => { kept = false; put(); }); s.addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (b && b.getAttribute('aria-disabled') !== 'true') { n += +b.dataset.by; kept = false; put(); } });
+  s.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); kept = !kept; put(); }); put();
+}
+</script>

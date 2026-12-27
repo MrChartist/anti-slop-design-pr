@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 47 finished, 122 work and get the new finish next, 218 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 85 finished, 106 work and get the new finish next, 196 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -27,42 +27,42 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| B1 | Main button | rest, hover, press, focus, working, done, off | works, new finish next | `buttons` |
-| B2 | Second button | outline, soft, glass | works, new finish next | `buttons` |
-| B3 | Text button | with and without a line | works, new finish next | `buttons` |
-| B4 | Danger button | with a pause before it | works, new finish next | `buttons` |
+| B1 | Main button | rest, hover, press, focus, working, done, off | finished | `buttons` |
+| B2 | Second button | outline, soft, glass | finished | `buttons` |
+| B3 | Text button | with and without a line | finished | `buttons` |
+| B4 | Danger button | with a pause before it | finished | `buttons` |
 | B5 | Glass button | clear, frosted, over a picture | finished | `glass-set` |
 | B6 | Soft button | raised, pressed in, light under the finger | finished | `soft-set` |
 | B7 | Lit button | light inside, light round the edge | finished | `lit-set` |
-| B8 | Button with an arrow | the arrow moves, turns or changes place | works, new finish next | `go-button` |
-| B9 | Button with an icon | before, after, icon only | works, new finish next | `tool-row` |
-| B10 | Split button | action and menu | works, new finish next | `split-button` |
-| B11 | Button group | joined, apart | works, new finish next | `tool-row` |
-| B12 | Floating button | opens into actions | works, new finish next | `plus-actions` |
-| B13 | Hold to confirm | fills while held | works, new finish next | `hold-to-confirm` |
-| B14 | Slide to confirm | with the thumb | to make |  |
-| B15 | Working button | spinner, bar, tick | works, new finish next | `work-mark` |
-| B16 | Upload and download button | shows how far | to make |  |
-| B17 | Copy button | proves it copied | to make |  |
-| B18 | Magnetic button | leans to the pointer | to make |  |
-| B19 | App store buttons | own drawing, no copied badge | to make |  |
-| B20 | Button that follows the page | sticky buy or book bar | to make |  |
+| B8 | Button with an arrow | the arrow moves, turns or changes place | finished | `go-button` |
+| B9 | Button with an icon | before, after, icon only | finished | `tool-row` |
+| B10 | Split button | action and menu | finished | `split-button` |
+| B11 | Button group | joined, apart | finished | `tool-row` |
+| B12 | Floating button | opens into actions | finished | `plus-actions` |
+| B13 | Hold to confirm | fills while held | finished | `hold-to-confirm` |
+| B14 | Slide to confirm | with the thumb | finished | `btn-slide` |
+| B15 | Working button | spinner, bar, tick | finished | `work-mark` |
+| B16 | Upload and download button | shows how far | finished | `btn-load` |
+| B17 | Copy button | proves it copied | finished | `btn-copy` |
+| B18 | Magnetic button | leans to the pointer | finished | `btn-magnet` |
+| B19 | App store buttons | own drawing, no copied badge | finished | `btn-store` |
+| B20 | Button that follows the page | sticky buy or book bar | finished | `btn-follow` |
 
 ## C. Switches and small controls
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| C1 | Switch | plain, glass, with icon | works, new finish next | `thumb-switch` |
-| C2 | Checkbox and radio | plain, card, picture | works, new finish next | `choice` |
-| C3 | Two or three choices in a row | sliding thumb | finished | `glass-set` `soft-set` |
-| C4 | Slider | plain, with answer, two ends | works, new finish next | `live-answer` |
-| C5 | Knob | turn, scroll, keys | works, new finish next | `dial` |
+| C1 | Switch | plain, glass, with icon | finished | `ctl-switch` |
+| C2 | Checkbox and radio | plain, card, picture | finished | `choice` |
+| C3 | Two or three choices in a row | sliding thumb | finished | `glass-set` `soft-set` `thumb-switch` |
+| C4 | Slider | plain, with answer, two ends | finished | `live-answer` |
+| C5 | Knob | turn, scroll, keys | finished | `dial` |
 | C6 | Minus and plus | with limits | finished | `glass-set` |
-| C7 | Stars | half steps | to make |  |
-| C8 | Colour picker | swatches, wheel | to make |  |
-| C9 | Light and dark switch |  | to make |  |
+| C7 | Stars | half steps | finished | `ctl-stars` |
+| C8 | Colour picker | swatches, wheel | finished | `ctl-colour` |
+| C9 | Light and dark switch |  | finished | `ctl-theme` |
 | C10 | Volume and brightness | thick phone-style bars | finished | `soft-set` |
-| C11 | Chips | choose, remove, add | works, new finish next | `status-chip` |
+| C11 | Chips | choose, remove, add | finished | `status-chip` |
 
 ## D. Navbars for the web
 
@@ -154,19 +154,19 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | H9 | Picture in strips |  | works, new finish next | `hero-strips` |
 | H10 | Moving frames |  | works, new finish next | `hero-gallop` |
 | H11 | Question or prompt box |  | works, new finish next | `hero-ask` |
-| H12 | Landscape with a glass panel |  | to make |  |
-| H13 | Window you look through | train, plane, car | to make |  |
-| H14 | Product in the middle, light around it |  | to make |  |
-| H15 | App screen rising from below |  | to make |  |
-| H16 | Phone in a hand |  | to make |  |
-| H17 | Fan of cards |  | to make |  |
-| H18 | Half picture, half words |  | to make |  |
-| H19 | Huge word cut by a subject |  | to make |  |
-| H20 | Film behind | with pause | to make |  |
-| H21 | Soft gradient and light |  | to make |  |
-| H22 | Search and booking |  | to make |  |
-| H23 | Portrait and huge name |  | to make |  |
-| H24 | Bento first screen |  | to make |  |
+| H12 | Landscape with a glass panel |  | finished | `hero-view` |
+| H13 | Window you look through | train, plane, car | finished | `hero-window` |
+| H14 | Product in the middle, light around it |  | finished | `hero-light` |
+| H15 | App screen rising from below |  | finished | `hero-rise` |
+| H16 | Phone in a hand |  | finished | `hero-hand` |
+| H17 | Fan of cards |  | finished | `hero-fan` |
+| H18 | Half picture, half words |  | finished | `hero-half` |
+| H19 | Huge word cut by a subject |  | finished | `hero-cut` |
+| H20 | Film behind | with pause | finished | `hero-film` |
+| H21 | Soft gradient and light |  | finished | `hero-glow` |
+| H22 | Search and booking |  | finished | `hero-book` |
+| H23 | Portrait and huge name |  | finished | `hero-name` |
+| H24 | Bento first screen |  | finished | `hero-bento` |
 
 ## I. Call-to-action parts
 

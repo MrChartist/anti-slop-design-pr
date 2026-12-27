@@ -16,38 +16,38 @@ Focus ring | on every surface | *focus-set
 Text selection and cursor | colour, custom cursor for one place | *focus-set
 Motion set | springs, speeds, still version | *motion-set
 ## B. Buttons | buttons | Buttons | A button is a promise about what happens next. One main action in a view, named by its result; the rest step back.
-Main button | rest, hover, press, focus, working, done, off | buttons
-Second button | outline, soft, glass | buttons
-Text button | with and without a line | buttons
-Danger button | with a pause before it | buttons
+Main button | rest, hover, press, focus, working, done, off | *buttons
+Second button | outline, soft, glass | *buttons
+Text button | with and without a line | *buttons
+Danger button | with a pause before it | *buttons
 Glass button | clear, frosted, over a picture | *glass-set
 Soft button | raised, pressed in, light under the finger | *soft-set
 Lit button | light inside, light round the edge | *lit-set
-Button with an arrow | the arrow moves, turns or changes place | go-button
-Button with an icon | before, after, icon only | tool-row
-Split button | action and menu | split-button
-Button group | joined, apart | tool-row
-Floating button | opens into actions | plus-actions
-Hold to confirm | fills while held | hold-to-confirm
-Slide to confirm | with the thumb |
-Working button | spinner, bar, tick | work-mark
-Upload and download button | shows how far |
-Copy button | proves it copied |
-Magnetic button | leans to the pointer |
-App store buttons | own drawing, no copied badge |
-Button that follows the page | sticky buy or book bar |
+Button with an arrow | the arrow moves, turns or changes place | *go-button
+Button with an icon | before, after, icon only | *tool-row
+Split button | action and menu | *split-button
+Button group | joined, apart | *tool-row
+Floating button | opens into actions | *plus-actions
+Hold to confirm | fills while held | *hold-to-confirm
+Slide to confirm | with the thumb | *btn-slide
+Working button | spinner, bar, tick | *work-mark
+Upload and download button | shows how far | *btn-load
+Copy button | proves it copied | *btn-copy
+Magnetic button | leans to the pointer | *btn-magnet
+App store buttons | own drawing, no copied badge | *btn-store
+Button that follows the page | sticky buy or book bar | *btn-follow
 ## C. Switches and small controls | controls | Controls | Small things people touch all day. Show the answer while the hand is still moving, and let every one of them be worked without a mouse.
-Switch | plain, glass, with icon | thumb-switch
-Checkbox and radio | plain, card, picture | choice
-Two or three choices in a row | sliding thumb | *glass-set *soft-set
-Slider | plain, with answer, two ends | live-answer
-Knob | turn, scroll, keys | dial
+Switch | plain, glass, with icon | *ctl-switch
+Checkbox and radio | plain, card, picture | *choice
+Two or three choices in a row | sliding thumb | *glass-set *soft-set *thumb-switch
+Slider | plain, with answer, two ends | *live-answer
+Knob | turn, scroll, keys | *dial
 Minus and plus | with limits | *glass-set
-Stars | half steps |
-Colour picker | swatches, wheel |
-Light and dark switch | |
+Stars | half steps | *ctl-stars
+Colour picker | swatches, wheel | *ctl-colour
+Light and dark switch | | *ctl-theme
 Volume and brightness | thick phone-style bars | *soft-set
-Chips | choose, remove, add | status-chip
+Chips | choose, remove, add | *status-chip
 ## D. Navbars for the web | navbar | Navbar | It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.
 Simple bar | logo, links, one button | nav-site
 Floating glass bar | |
@@ -119,19 +119,19 @@ Planet that turns | | hero-planet
 Picture in strips | | hero-strips
 Moving frames | | hero-gallop
 Question or prompt box | | hero-ask
-Landscape with a glass panel | |
-Window you look through | train, plane, car |
-Product in the middle, light around it | |
-App screen rising from below | |
-Phone in a hand | |
-Fan of cards | |
-Half picture, half words | |
-Huge word cut by a subject | |
-Film behind | with pause |
-Soft gradient and light | |
-Search and booking | |
-Portrait and huge name | |
-Bento first screen | |
+Landscape with a glass panel | | *hero-view
+Window you look through | train, plane, car | *hero-window
+Product in the middle, light around it | | *hero-light
+App screen rising from below | | *hero-rise
+Phone in a hand | | *hero-hand
+Fan of cards | | *hero-fan
+Half picture, half words | | *hero-half
+Huge word cut by a subject | | *hero-cut
+Film behind | with pause | *hero-film
+Soft gradient and light | | *hero-glow
+Search and booking | | *hero-book
+Portrait and huge name | | *hero-name
+Bento first screen | | *hero-bento
 ## I. Call-to-action parts | asks | Calls to action | One ask. The best ones let people do the thing right there: sit down, make it, tear it off, write back.
 Band with one button | |
 Picture with a glass card | |

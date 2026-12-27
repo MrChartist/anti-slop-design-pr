@@ -3,38 +3,51 @@ id: work-mark
 title: A small lamp board that says what kind of work it is
 use: an assistant or a long job that goes through different kinds of work: reading, searching, adding up, writing
 not: waits under a second, or work with a known end; show a bar or a count for those
-motion: forty-nine dots, one pattern for each kind of work, so a change is noticed from the corner of the eye; the words say the rest
+motion: forty-nine dots, one pattern for each kind of work, so a change is noticed from the corner of the eye; the words say the rest; the button turns its ring while it can be stopped
 keys: Enter starts it; Enter again, or Escape, stops it
 -->
 <style>
-.c-work{container-type:inline-size;max-width:40rem;padding:var(--space-4);border-radius:var(--radius-plate);background:var(--surface);color:var(--ink)}
-.c-work .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center}
-.c-work .m{--d:1.5s;display:grid;grid-template-columns:repeat(7,5px);gap:3px;padding:9px;border-radius:min(var(--radius-control),14px);background:var(--ink);color:var(--color-1,var(--accent))}
-.c-work .m i{width:5px;height:5px;border-radius:50%;background:color-mix(in oklab,var(--ground) 22%,transparent)}
-.c-work .m i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--ground);opacity:0;transition:opacity var(--t-small)}
+.c-work{--glow:var(--color-1,var(--field));container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-work .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:44rem){.c-work .all{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}}
+.c-work .case{display:grid;place-items:center;padding:clamp(22px,4.4cqi,48px);background:radial-gradient(80% 60% at 50% 0,rgb(255 255 255/.13),#0000),color-mix(in oklab,var(--ink) 24%,#000)}
+/* Forty-nine lamps behind glass */
+.c-work .m{--d:1.5s;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4%;width:min(100%,21rem);aspect-ratio:1;padding:6%;border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(150deg,rgb(255 255 255/.1),#0000 34%),#000;box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),inset 0 2px 10px #000,0 1px 0 rgb(255 255 255/.1),0 24px 40px -18px #000}
+.c-work .m i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 32%,rgb(255 255 255/.2),rgb(255 255 255/.09) 60%)}
+.c-work .m i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 42% 36%,#fff,color-mix(in oklab,var(--glow),#fff 30%) 38%,var(--glow) 78%);opacity:0;transition:opacity .2s}
 .c-work .m .on::after{opacity:1}
 /* antislop-allow: ambient-loop — it runs only while something is being worked on */
 .c-work .m .go::after{animation:c-work var(--d) linear infinite;animation-delay:calc((var(--p) - 1)*var(--d))}
 @keyframes c-work{0%{opacity:0}4%{opacity:1}14%{opacity:1}50%{opacity:0}}
-.c-work .now{margin:0;font-weight:650;line-height:1.3}
-.c-work .now small{display:block;color:var(--muted);font-size:var(--text-1);font-weight:400}
-.c-work button{min-height:46px;padding:.3em 1.1em;border:0;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;transition:translate var(--t-spring) var(--spring),box-shadow var(--t-press)}
-.c-work button .say{display:grid}
-.c-work button .say>*{grid-area:1/1;visibility:hidden}
+.c-work .side{display:grid;align-content:space-between;gap:28px;padding:clamp(22px,4.4cqi,48px)}
+.c-work .now{margin:0;min-height:calc(2.04*clamp(1.9rem,4.8cqi,3rem) + 12px + 1lh)}
+.c-work .now span{display:block;font:var(--display-weight) clamp(1.9rem,4.8cqi,3rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-work .now small{display:block;margin-top:12px;color:var(--muted);font-size:1rem;font-weight:500}
+.c-work button{justify-self:start;min-height:58px;padding:.3em 26px;border:0;border-radius:min(var(--radius-control),29px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale .38s var(--spring),box-shadow .2s}
+.c-work.busy button{background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-work button .say{display:grid;justify-items:center}
+.c-work button .say>*{grid-area:1/1;display:flex;align-items:center;gap:10px;visibility:hidden}
 .c-work button .say>.on{visibility:visible}
-.c-work button:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,1px);transition-duration:40ms}
+.c-work button:active{scale:.97;box-shadow:var(--dim-down);transition-duration:40ms}
 .c-work button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-work ol{list-style:none;margin:var(--space-3) 0 0;padding:var(--space-2) 0 0;border-top:1px solid var(--line)}
-.c-work ol:empty{display:none}
-.c-work li{display:flex;justify-content:space-between;gap:var(--space-3);padding:3px 0;color:var(--muted);font-size:var(--text-1)}
-.c-work li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-@container (max-width:26rem){.c-work .top{grid-template-columns:auto minmax(0,1fr)}.c-work button{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){.c-work .m .go::after{animation:none;opacity:calc(1 - var(--p)*.85)}.c-work button{transition:none}}
+.c-work svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.c-work.busy .turn{animation:c-work-turn .9s linear infinite}
+@keyframes c-work-turn{to{rotate:360deg}}
+.c-work ol{list-style:none;min-height:7.500rem;margin:0;padding:0;display:grid;align-content:start}
+.c-work li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:38px;font-weight:500}
+.c-work li svg{color:var(--good)}
+.c-work li b{font-weight:600;font-variant-numeric:tabular-nums}
+@container (max-width:43.900rem){.c-work .m{width:min(100%,15rem)}.c-work button{width:100%}}
+@media (hover:hover){.c-work.busy button:hover{box-shadow:var(--soft-over)}}
+@media (forced-colors:active){.c-work .m i::after{background:Highlight;forced-color-adjust:none}.c-work button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-work .m .go::after{animation:none;opacity:calc(1 - var(--p)*.85)}.c-work .m i::after,.c-work button{transition:none}.c-work.busy .turn{animation:none}}
 </style>
-<div class="c-work">
-  <div class="top"><div class="m" aria-hidden="true"></div><p class="now" role="status"><span>Fourteen invoices to check</span><small>Against what the bank says came in</small></p><button type="button"><span class="say"><span class="on">Check them</span><span>Stop</span><span>Check again</span></span></button></div>
+<div class="c-work"><div class="all">
+  <div class="case"><div class="m" aria-hidden="true"></div></div>
+  <div class="side"><p class="now" role="status"><span>Fourteen invoices to check</span><small>Against what the bank says came in</small></p>
   <ol></ol>
-</div>
+  <button type="button"><span class="say"><span class="on">Check them</span><span><svg class="turn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>Stop</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>Check again</span><span>Start again</span></span></button></div>
+</div></div>
 <script type="module">
 // Each kind of work is one rule: when, between 0 and 1, does the dot at x, y light up?
 const hyp = (x, y) => Math.hypot(x - 3, y - 3) / 4.25;
@@ -50,11 +63,11 @@ for (const w of document.querySelectorAll('.c-work')) {
   const m = w.querySelector('.m'), b = w.querySelector('button'), [head, sub] = w.querySelector('.now').children, list = w.querySelector('ol'), dots = Array.from({ length: 49 }, () => document.createElement('i')); m.append(...dots); let stop;
   const mark = (k) => dots.forEach((d, i) => { const x = i % 7, y = Math.floor(i / 7), f = WORK[k]; d.className = f ? 'go' : STILL[k][y][x] === '#' ? 'on' : ''; if (f) d.style.setProperty('--p', f(x, y).toFixed(3)); });
   const say = (n) => [...b.querySelectorAll('.say>*')].forEach((x, i) => x.classList.toggle('on', i === n)); let last;
-  const step = (kind, words, found) => { if (last) { const l = document.createElement('li'); l.append(last, Object.assign(document.createElement('b'), { textContent: found })); list.append(l); } last = words; mark(kind); head.textContent = words; sub.textContent = 'You can stop it; nothing is sent by itself'; };
+  const step = (kind, words, found) => { if (last) { const l = document.createElement('li'); l.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>'; l.append(Object.assign(document.createElement('span'), { textContent: last }), Object.assign(document.createElement('b'), { textContent: found })); list.append(l); } last = words; mark(kind); head.textContent = words; sub.textContent = 'You can stop it; nothing is sent by itself'; };
   b.addEventListener('click', async () => {
-    if (stop) return stop.abort(new Error('stopped')); stop = new AbortController(); last = null; list.replaceChildren(); say(1);
-    try { const [a, c] = await job(step, stop.signal); mark('done'); head.textContent = a; sub.textContent = c; } catch (e) { const by = stop.signal.aborted; mark('stopped'); head.textContent = by ? 'Stopped' : 'It could not finish'; sub.textContent = by ? 'What it had found is still below.' : e.message; }
-    stop = null; say(2);
+    if (stop) return stop.abort(new Error('stopped')); stop = new AbortController(); last = null; list.replaceChildren(); say(1); w.classList.add('busy'); let end = 2;
+    try { const [a, c] = await job(step, stop.signal); mark('done'); head.textContent = a; sub.textContent = c; } catch (e) { const by = stop.signal.aborted; end = 3; mark('stopped'); head.textContent = by ? 'Stopped' : 'It could not finish'; sub.textContent = by ? 'What it had found is still below.' : e.message; }
+    stop = null; say(end); w.classList.remove('busy');
   });
   w.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stop) stop.abort(new Error('stopped')); }); mark('rest');
 }

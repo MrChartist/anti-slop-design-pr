@@ -1,0 +1,44 @@
+<!--
+id: hero-half
+title: Half picture, half quiet
+use: a few things of one kind that people choose by looking: rooms, colours, dishes, dogs
+not: one picture and a paragraph; without the choice this is only a page cut in two
+motion: the next picture is drawn over the last like a curtain, from the side the choice came from; the words change at once
+keys: Tab to the choice, arrows change the room
+picture: red-chair, room-1, room-2
+-->
+<style>
+.c-half{position:relative;isolation:isolate;container-type:inline-size;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);height:clamp(42rem,100svh,60rem);padding:clamp(10px,1.2cqi,16px);gap:clamp(20px,4.4cqi,72px);background:#efeae3;color:#251b16;font-family:var(--font-body)}
+.c-half .see{position:relative;overflow:hidden;border-radius:clamp(30px,3.6cqi,52px);corner-shape:var(--corner);background:#d8d0c6;box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 30px 60px -30px rgb(60 36 20/.6)}
+.c-half .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}.c-half .see img.on{visibility:visible;z-index:2}.c-half .see img.was{visibility:visible;z-index:1}.c-half .see img.come{animation:c-half-come .7s cubic-bezier(.3,.7,.1,1)}
+@keyframes c-half-come{from{clip-path:inset(0 0 0 var(--from));object-position:var(--drift) 50%}to{clip-path:inset(0 0 0 0)}}.c-half .see img.come.back{animation-name:c-half-back}@keyframes c-half-back{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}.c-half .see img.come{--from:100%;--drift:80%}
+.c-half .pane{position:absolute;z-index:3;left:clamp(14px,1.6cqi,22px);bottom:clamp(14px,1.6cqi,22px);display:flex;align-items:baseline;gap:8px;margin:0;padding:12px 22px;border-radius:99px;color:#fff;font-weight:600;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-half .pane b{font-size:1.375rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.c-half .say{display:grid;grid-template-rows:auto 1fr auto;min-width:0;padding:clamp(8px,1cqi,16px) clamp(8px,1.4cqi,20px) clamp(10px,1.6cqi,24px) 0}
+.c-half header{display:flex;justify-content:space-between;align-items:center;font-weight:600}.c-half a{color:inherit;text-decoration:none}.c-half header a{display:grid;place-items:center;min-height:44px}
+.c-half .words{align-self:center}.c-half h1{margin:0;font:var(--display-weight) clamp(3rem,7cqi,7rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-half .words p{margin:clamp(16px,2cqi,26px) 0 0;max-width:30ch;min-height:4.2em;font-size:var(--text-3);line-height:1.4}
+.c-half fieldset{all:unset;position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:99px;background:#e0d9cf;box-shadow:inset 0 2px 5px rgb(70 46 26/.24),inset 0 0 0 .5px rgb(70 46 26/.14),0 1px 0 #fff}
+.c-half fieldset::before{content:"";position:absolute;inset:6px auto 6px 6px;width:calc((100% - 12px)/3);border-radius:99px;background:linear-gradient(#fffefc,#f4efe8);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(70 46 26/.16),0 6px 14px -4px rgb(70 46 26/.4);transform:translateX(calc(var(--n,0)*100%));transition:transform .5s var(--spring)}
+.c-half label{position:relative;display:grid;place-items:center;min-height:54px;padding:0 6px;text-align:center;font-weight:600;cursor:pointer;color:#5b4c42;transition:color .15s}.c-half label:has(:checked){color:#251b16}.c-half label input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.c-half fieldset:has(:focus-visible){outline:3px solid #251b16;outline-offset:3px}
+.c-half .do{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px}.c-half .do span{font-weight:600}.c-half .do small{display:block;font-size:.9375rem;font-weight:500;color:#5b4c42}
+.c-half .go{display:grid;place-items:center;min-height:58px;padding:0 28px;border-radius:99px;color:#fff;font-weight:600;background:linear-gradient(#4a372d,#251b16);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),0 14px 26px -12px rgb(40 20 8/.8);transition:scale .35s var(--spring)}.c-half .go:active{scale:.96}
+.c-half a:focus-visible{outline:3px solid #251b16;outline-offset:4px;border-radius:99px}
+@media (max-width:52rem){.c-half{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:auto;min-height:clamp(44rem,100svh,64rem)}}
+@container (max-width:52rem){.c-half .see{min-height:21rem}.c-half .say{padding:0 8px 8px}.c-half .say header{position:absolute;z-index:3;inset:18px 30px auto;color:#fff;text-shadow:0 1px 12px rgb(0 0 0/.6)}.c-half .words p{min-height:4.2em;margin-bottom:20px}.c-half .see::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:96px;background:linear-gradient(rgb(0 0 0/.44),#0000)}.c-half h1{font-size:13.4cqi}}
+@media (prefers-reduced-motion:reduce){.c-half .see img.come{animation:none}.c-half fieldset::before{transition:none}}
+</style>
+<section class="c-half" aria-label="Three rooms to stay in">
+  <div class="see"><img class="on" src="pictures/red-chair.webp" alt="A high red armchair, yellow tulips and two lit candles"><img src="pictures/room-1.webp" alt="A white bedroom with tall windows"><img src="pictures/room-2.webp" alt="A wooden chair by a curtained window"><p class="pane"><b></b> a night</p></div>
+  <div class="say"><header><b>Three Rooms</b><a href="#/find">How to find us</a></header>
+    <div class="words"><h1></h1><p></p></div>
+    <div><fieldset><legend hidden>Room</legend><label><input type="radio" name="c-half" checked>Red</label><label><input type="radio" name="c-half">White</label><label><input type="radio" name="c-half">Quiet</label></fieldset>
+      <div class="do"><span></span><a class="go" href="#/stay">Stay here</a></div></div></div>
+</section>
+<script type="module">
+const ROOM = [['The red chair', 'Ground floor, next to the kitchen. Eleven hundred discs, and you may play any of them.', '€92', 'Thursday'], ['The white one', 'Morning sun until ten. The bed is narrow, the window is not.', '€84', 'Tonight'], ['The quiet one', 'At the back, over the garden. No telephone, no clock, a very good chair.', '€78', 'Sunday']];
+for (const s of document.querySelectorAll('.c-half')) {
+  const img = [...s.querySelectorAll('.see img')], box = [...s.querySelectorAll('input')]; let at = 0;
+  const words = (i) => { const [t, p, e, f] = ROOM[i]; s.querySelector('h1').textContent = t; s.querySelector('.words p').textContent = p; s.querySelector('.pane b').textContent = e; s.querySelector('.do span').innerHTML = `<small>Next night open</small>${f}`; s.querySelector('fieldset').style.setProperty('--n', i); };
+  box.forEach((b, i) => { b.addEventListener('change', () => { if (i === at) return; img.forEach((m, n) => { m.className = n === i ? `on come${i < at ? ' back' : ''}` : n === at ? 'was' : ''; }); at = i; words(i); }); }); words(0);
+}
+</script>

@@ -1,0 +1,56 @@
+<!--
+id: hero-window
+title: A seat by the train window
+use: a journey: night trains, buses, boats, planes; anything where the going is the point
+not: as a frame round a picture that has nothing to do with travelling
+motion: hills pass slowly, trees near the track pass fast; the blind follows the hand and stays where it is let go. The train can be stopped, and stands still for reduced motion
+keys: Tab to the blind, arrows pull it, Home up, End down; the stop button is a button
+picture: place-4.webp, or any wide landscape; it is mirrored so it never ends
+-->
+<style>
+.c-window{--b:0;position:relative;container-type:inline-size;display:grid;grid-template-rows:minmax(0,1fr) auto;height:clamp(42rem,100svh,58rem);padding:clamp(12px,2.4cqi,34px) clamp(12px,3cqi,44px) 0;overflow:clip;color:#fff;font-family:var(--font-body);
+  background:radial-gradient(90% 60% at 50% 20%,#0000 60%,rgb(0 0 0/.34)),repeating-linear-gradient(90deg,rgb(255 255 255/.018) 0 1px,#0000 1px 5px),linear-gradient(#5b2f22,#472218 70%,#2c140e)}
+.c-window .glass{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(44px,7cqi,104px);background:#c9b9a6;box-shadow:0 0 0 7px #1a1210,0 0 0 8px rgb(255 255 255/.16),0 0 0 22px #6d3b2c,0 1px 0 22px rgb(255 255 255/.2),0 0 0 23px rgb(0 0 0/.35),0 26px 50px 16px rgb(0 0 0/.4)}
+.c-window .far{position:absolute;inset:0 auto 0 0;z-index:-3;display:flex;height:100%;width:max-content;animation:c-window-go 120s linear infinite}
+.c-window .far img{height:100%;width:auto;min-width:100cqi;object-fit:cover;object-position:50% 60%;flex:none;margin-right:-1px}.c-window .far img:nth-child(even){transform:scaleX(-1)}
+.c-window .near{position:absolute;inset:auto auto 0 0;height:74%;z-index:-2;display:flex;filter:blur(3px);opacity:.92;animation:c-window-by 4.4s linear infinite}.c-window .near svg{height:100%;width:max(1500px,170cqi);flex:none;fill:#16241f;margin-right:-1px}
+.c-window .glass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(24 18 22/.62),rgb(24 18 22/.46) 34%,rgb(24 18 22/.1) 58%,#0000 70%)}
+/* The pane itself: a reflection of the lamp behind you, and the light on the rubber */
+.c-window .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,#0000 30%,rgb(255 255 255/.12) 38% 44%,#0000 45% 48%,rgb(255 255 255/.07) 49% 52%,#0000 53%);box-shadow:inset 0 3px 10px rgb(0 0 0/.6),inset 0 -1px 1px rgb(255 255 255/.4),inset 0 0 60px rgb(0 0 0/.34)}
+.c-window .words{position:absolute;inset:0;display:grid;justify-items:center;align-content:start;padding:clamp(54px,9cqi,120px) 24px 0;text-align:center}
+.c-window h1{margin:0;font:var(--display-weight) clamp(2.9rem,8.4cqi,7.4rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:11ch}
+.c-window p{margin:18px 0 0;max-width:38ch;font-size:var(--text-3);line-height:1.4;text-wrap:balance}
+.c-window .blind{position:absolute;inset:0 0 auto;height:100%;transform:translateY(calc(-100% + 34px + (100% - 34px)*var(--b)));background:repeating-linear-gradient(90deg,rgb(0 0 0/.12) 0 2px,rgb(255 255 255/.05) 3px 9px,#0000 10px 15px),linear-gradient(#c79a5b,#b48547);box-shadow:0 10px 24px rgb(0 0 0/.5);will-change:transform}
+.c-window .blind b{position:absolute;inset:auto 0 72px;text-align:center;color:#4a2b12;font:var(--display-weight) clamp(1.6rem,4cqi,3.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-window .bar{position:absolute;inset:auto 0 0;height:58px;display:grid;place-items:end center;cursor:grab;touch-action:none}.c-window .bar:active{cursor:grabbing}
+.c-window .bar::before{content:"";position:absolute;inset:auto 0 0;height:16px;background:linear-gradient(#e9e4dc,#9d948a 60%,#6f675f);box-shadow:0 1px 0 rgb(255 255 255/.4)}
+.c-window .bar i{position:relative;width:104px;height:26px;margin-bottom:-5px;border-radius:9px;background:linear-gradient(#f6f2ec,#b7afa5);box-shadow:inset 0 1px 0 #fff,0 3px 7px rgb(0 0 0/.5)}
+.c-window .sill{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:44px clamp(4px,1cqi,16px) clamp(16px,2.4cqi,30px)}
+.c-window .sill p{margin:0;font-size:1.0625rem}.c-window .sill b{display:block;font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
+.c-window :is(.sill button,.sill a){all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:56px;padding:0 24px;border-radius:99px;font-weight:600;cursor:pointer;transition:scale .35s var(--spring);background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.34)}
+.c-window .sill a{background:linear-gradient(#fff,#efe9e2);color:#2c140e;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 10px 22px -8px rgb(0 0 0/.6)}.c-window .sill :active{scale:.96}
+.c-window :is(button,a,.bar):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-window .bar:focus-visible{outline-offset:-4px;border-radius:12px}
+.c-window.still :is(.far,.near){animation-play-state:paused}
+@keyframes c-window-go{to{transform:translateX(-50%)}}@keyframes c-window-by{to{transform:translateX(-50%)}}
+@container (max-width:44rem){.c-window .sill{grid-template-columns:1fr 1fr;padding-top:38px}.c-window .sill p{grid-column:1/-1}.c-window .glass{border-radius:60px;box-shadow:0 0 0 6px #1a1210,0 0 0 14px #6d3b2c,0 0 0 15px rgb(0 0 0/.35)}}
+@media (prefers-reduced-motion:reduce){.c-window :is(.far,.near){animation:none}.c-window .near{opacity:0}.c-window .stop{display:none}}
+@media (max-width:44rem){.c-window{padding-inline:18px;padding-top:18px}}
+</style>
+<section class="c-window" aria-label="The night train">
+  <div class="glass"><div class="far"><img src="pictures/place-4.webp" alt="Hills in morning fog, seen from the train"><img src="pictures/place-4.webp" alt=""><img src="pictures/place-4.webp" alt=""><img src="pictures/place-4.webp" alt=""></div><div class="near"><svg viewBox="0 0 1500 460" preserveAspectRatio="none" aria-hidden="true"><path d="M240 40h12v420h-12zM206 66h80v9h-80zM216 92h60v8h-60zM1010 40h12v420h-12zM976 66h80v9h-80zM986 92h60v8h-60z"/><path fill="none" stroke="#16241f" stroke-width="2" d="M0 104Q130 128 216 68Q600 176 986 68Q1300 150 1500 104M0 112Q130 138 276 68Q640 186 1046 68Q1340 158 1500 112" opacity=".7"/><path d="M0 428Q90 404 170 420T360 414Q470 392 560 418T790 422Q880 398 990 416T1220 410Q1330 396 1400 420T1500 428V460H0z"/></svg><svg viewBox="0 0 1500 460" preserveAspectRatio="none" aria-hidden="true"><path d="M240 40h12v420h-12zM206 66h80v9h-80zM216 92h60v8h-60zM1010 40h12v420h-12zM976 66h80v9h-80zM986 92h60v8h-60z"/><path fill="none" stroke="#16241f" stroke-width="2" d="M0 104Q130 128 216 68Q600 176 986 68Q1300 150 1500 104M0 112Q130 138 276 68Q640 186 1046 68Q1340 158 1500 112" opacity=".7"/><path d="M0 428Q90 404 170 420T360 414Q470 392 560 418T790 422Q880 398 990 416T1220 410Q1330 396 1400 420T1500 428V460H0z"/></svg></div>
+    <div class="words"><h1>Nine hours of window</h1><p>Leave after supper, wake up in the mountains. No belt, no queue, no small bottles.</p></div>
+    <div class="blind"><b aria-hidden="true">Good night</b><div class="bar" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Blind" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="up"><i></i></div></div></div>
+  <div class="sill"><p><b>Carriage 6, seat 41, facing forward</b>21:40 to 06:52, €49 with a bed</p><button type="button" class="stop" aria-pressed="false">Stop the train</button><a href="#/seat">Take this seat</a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-window')) {
+  const bar = s.querySelector('.bar'), stop = s.querySelector('.stop'); let at = 0, held;
+  const set = (v) => { at = Math.max(0, Math.min(1, v)); s.style.setProperty('--b', at); bar.ariaValueNow = String(Math.round(at * 100)); bar.ariaValueText = at < .02 ? 'up' : at > .98 ? 'down' : `${Math.round(at * 100)}% down`; };
+  bar.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); bar.focus({ preventScroll: true }); bar.setPointerCapture(e.pointerId); held = { y: e.clientY, at }; });
+  bar.addEventListener('pointermove', (e) => { if (held) set(held.at + (e.clientY - held.y) / (s.querySelector('.glass').clientHeight - 34)); });
+  for (const t of ['pointerup', 'pointercancel']) bar.addEventListener(t, () => { held = null; });
+  bar.addEventListener('keydown', (e) => { const d = { ArrowDown: .1, ArrowRight: .1, ArrowUp: -.1, ArrowLeft: -.1 }[e.key]; if (d) set(at + d); else if (e.key === 'Home') set(0); else if (e.key === 'End') set(1); else return; e.preventDefault(); });
+  stop.onclick = () => { const on = s.classList.toggle('still'); for (const a of s.getAnimations({ subtree: true })) on ? a.pause() : a.play(); stop.ariaPressed = String(on); stop.textContent = on ? 'Let it run' : 'Stop the train'; };
+  new IntersectionObserver(([e]) => { for (const a of s.getAnimations({ subtree: true })) if (!s.classList.contains('still')) e.isIntersecting ? a.play() : a.pause(); }).observe(s);
+}
+</script>

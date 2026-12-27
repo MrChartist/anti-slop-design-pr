@@ -2,87 +2,101 @@
 id: choice
 title: Checkbox, radio and switch, each where it belongs
 use: any number of things (checkbox), exactly one of a few (radio), and something that happens the moment it is moved (switch); three controls in one file, so take the one you need
-not: lists past seven or so; use a picker
+not: lists past seven or so; use a picker. A switch in a form with a Save button would lie; there, a checkbox says not yet
 motion: marks change in under 130ms; a switch that has to ask something else waits half way until it is answered
 keys: native inputs, so Space ticks and flips and arrows move between radios; Tab goes from group to group
 -->
 <style>
-.c-pick{container-type:inline-size;max-width:56rem}
-.c-pick .all{display:grid;gap:var(--space-5)}
-@container (min-width:44rem){.c-pick .all{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:var(--space-6)}.c-pick .now{grid-column:1/-1}}
+.c-pick{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-pick .all{display:grid;gap:14px}
+@container (min-width:44rem){.c-pick .all{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.c-pick .now{grid-column:1/-1}}
 .c-pick fieldset{border:0;margin:0;padding:0;min-width:0}
-.c-pick legend{padding:0;margin-bottom:var(--space-2);font-size:var(--text-3);font-weight:700;line-height:1.25}
-.c-pick label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--space-3);align-items:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-pick :is(.many,.one){display:grid;align-content:start;padding:clamp(20px,3.4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-pick legend{float:left;width:100%;padding:0;margin-bottom:18px;font:var(--display-weight) clamp(1.5rem,3.2cqi,2.125rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-pick label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-pick label:has(:disabled){cursor:not-allowed}
-.c-pick small{font-size:var(--text-1)}
-.c-pick .not{margin:var(--space-3) 0 0;color:var(--muted);font-size:var(--text-1);max-width:44ch}
+.c-pick small{font-size:var(--text-1);font-weight:500}
 .c-pick input{appearance:none;box-sizing:border-box;flex:none;margin:0;font:inherit;color:inherit;cursor:inherit}
-.c-pick input+span{padding-top:max(0px,(24px - 1lh)/2)}
-.c-pick input:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.c-pick input+span{padding-top:max(0px,(26px - 1lh)/2)}
+.c-pick input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 /* Checkbox. One shape folds from a bar (some) into a tick (all), so "some" is plainly on the way to "all". */
-.c-pick .many label{padding:10px 0}
-.c-pick .many label+div{padding-left:calc(24px + var(--space-3))}
-.c-pick [type=checkbox]:not([role]){display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--muted);border-radius:min(var(--radius-control),6px);transition:background-color var(--t-press),border-color var(--t-press)}
-.c-pick [type=checkbox]:not([role])::before{content:"";width:16px;height:16px;background:var(--accent-ink);clip-path:polygon(10% 40%,40% 40%,90% 40%,90% 60%,40% 60%,10% 60%);opacity:0;transition:clip-path var(--t-press) var(--ease-out),opacity var(--t-press)}
-.c-pick [type=checkbox]:not([role]):is(:checked,:indeterminate){background:var(--accent);border-color:var(--accent)}
+.c-pick .many label{padding:11px 0;font-weight:500}
+.c-pick .many label+div{padding-left:40px}
+.c-pick [type=checkbox]:not([role]){display:grid;place-items:center;width:26px;height:26px;border-radius:min(var(--radius-control),8px);background:var(--well);box-shadow:var(--well-edge),inset 0 0 0 1.5px var(--muted);transition:box-shadow .13s,scale .35s var(--spring)}
+.c-pick [type=checkbox]:not([role]):active{scale:.88}
+.c-pick [type=checkbox]:not([role])::before{content:"";width:16px;height:16px;background:var(--hot-ink);clip-path:polygon(10% 40%,40% 40%,90% 40%,90% 60%,40% 60%,10% 60%);opacity:0;transition:clip-path .13s var(--ease-out),opacity .13s}
+.c-pick [type=checkbox]:not([role]):is(:checked,:indeterminate){background:var(--hot);box-shadow:var(--hot-edge)}
 .c-pick [type=checkbox]:not([role]):is(:checked,:indeterminate)::before{opacity:1}
 .c-pick [type=checkbox]:not([role]):checked:not(:indeterminate)::before{clip-path:polygon(18% 44%,40% 63%,82% 14%,97% 28%,42% 91%,4% 59%)}
-.c-pick .many>label{font-weight:650}
-.c-pick output{margin-left:.35em;font-weight:400;font-variant-numeric:tabular-nums}
+.c-pick .many>label{font-weight:600}
+.c-pick output{margin-left:.35em;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
 
-/* Radio. The chosen row says what comes with it. */
-.c-pick .one label{padding:14px var(--space-3);background:var(--surface);transition:background-color var(--t-press),color var(--t-press)}
-.c-pick .one label:first-of-type{border-radius:min(var(--radius-plate),18px) min(var(--radius-plate),18px) 0 0}
-.c-pick .one label:last-of-type{border-radius:0 0 min(var(--radius-plate),18px) min(var(--radius-plate),18px)}
-.c-pick .one label+label{margin-top:2px}
-.c-pick .one b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-3);font-weight:600}
-.c-pick [type=radio]{display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--muted);border-radius:50%}
-.c-pick [type=radio]::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor;scale:.3;opacity:0;transition:scale var(--t-press) var(--ease-out),opacity var(--t-press)}
-.c-pick [type=radio]:checked{border-color:currentColor}
-.c-pick [type=radio]:checked::before{scale:1;opacity:1}
-.c-pick .one label:has(:checked){background:var(--field);color:var(--field-ink)}
+/* Radio, as cards. The chosen one is raised and says what comes with it. */
+.c-pick .one label{padding:17px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);transition:background-color .13s,box-shadow .2s}
+.c-pick .one label+label{margin-top:8px}
+.c-pick .one b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}
+.c-pick .one [type=radio]{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--muted)}
+.c-pick .one [type=radio]::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--hot-ink);scale:.3;opacity:0;transition:scale .3s var(--spring),opacity .13s}
+.c-pick .one [type=radio]:checked{background:var(--hot);box-shadow:var(--hot-edge)}
+.c-pick .one [type=radio]:checked::before{scale:1;opacity:1}
+.c-pick .one label:has(:checked){background:var(--soft);box-shadow:inset 0 0 0 2px var(--accent),var(--soft-over)}
 .c-pick .one label:has(:disabled){background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
-.c-pick .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-small) var(--ease-out),visibility var(--t-small)}
+.c-pick .one :disabled{opacity:.5}
+.c-pick .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .2s var(--ease-out),visibility .2s}
 .c-pick .more>small{min-height:0;overflow:hidden}
 .c-pick label:has(:checked) .more,.c-pick label:has(:disabled) .more{grid-template-rows:1fr;visibility:visible}
+@container (max-width:61rem){.c-pick label:not(:has(:disabled)) .more i{display:block;min-height:2lh}}
+.c-pick .more i{font-style:normal}
 
-/* Switch. It is the sign itself: the whole block says what is true now. */
-.c-pick .now{display:grid;gap:var(--space-2)}
-.c-pick .now label{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-2) var(--space-4);padding:var(--space-4);border-radius:var(--radius-plate);background:var(--surface);transition:background-color var(--t-small),color var(--t-small)}
-.c-pick .now label:has(:checked){background:var(--color-1,var(--field));color:var(--color-1-ink,var(--field-ink))}
-.c-pick .now b{display:grid;font-weight:700;font-size:var(--text-3);line-height:1.25}
-.c-pick .now .sign b{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
-.c-pick .now b span{grid-area:1/1;visibility:hidden}
-.c-pick .now label:has(:checked) .if-on,.c-pick .now label:not(:has(:checked)) .if-off{visibility:visible}
-.c-pick .now small{display:block;margin-top:4px;min-height:1.5em}
-.c-pick [role=switch]{--at:0;position:relative;width:68px;height:40px;border:2px solid currentColor;border-radius:var(--radius-control);touch-action:pan-y;transition:background-color var(--t-press)}
-.c-pick [role=switch]::before{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:max(0px,var(--radius-control) - 6px);background:currentColor;translate:calc(var(--at)*28px) 0;transition:translate var(--t-small) var(--ease-out),background-color var(--t-press)}
-.c-pick [role=switch]:checked{--at:1;background:currentColor}
-.c-pick [role=switch]:checked::before{background:var(--color-1,var(--field))}
+/* The sign as the street sees it. The switch turns the sign itself; the small pictures choose what hangs behind it. */
+.c-pick .now{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;gap:clamp(90px,15cqi,190px);padding:clamp(14px,2.4cqi,26px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-pick .back{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:opacity .35s,filter .4s}
+.c-pick .now::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),#0000 45%,rgb(0 0 0/.34));pointer-events:none}
+.c-pick .now:has(.sign input:not(:checked)) .back{filter:brightness(.42) saturate(.5)}
+.c-pick .views{justify-self:end;display:flex;gap:10px}
+.c-pick .views legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-pick .views label{position:relative;display:block;width:72px;height:54px;border-radius:min(var(--r-s),18px);corner-shape:var(--corner);transition:scale .38s var(--spring)}
+.c-pick .views img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 1.5px rgb(255 255 255/.55),0 8px 16px -6px rgb(0 0 0/.6)}
+.c-pick .views input{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:1}
+.c-pick .views label:has(:checked){scale:1.1}
+.c-pick .views :checked{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.500px rgb(0 0 0/.5)}
+.c-pick .now input:focus-visible{outline-color:#fff;outline-offset:3px}
+.c-pick .pane{display:grid;border-radius:min(var(--r-m),40px);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-pick .pane label{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding:clamp(16px,2.4cqi,26px)}
+.c-pick .pane label+label{margin:0 clamp(16px,2.4cqi,26px);padding-inline:0;box-shadow:0 -1px 0 rgb(255 255 255/.24)}
+.c-pick .pane b{display:grid;font-weight:600;font-size:1.125rem;letter-spacing:-.01em;line-height:1.25}
+.c-pick .pane .sign b{font:var(--display-weight) clamp(2rem,6.6cqi,4.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-pick .pane b span{grid-area:1/1;visibility:hidden;opacity:0;translate:0 .3em;transition:translate .4s var(--spring),opacity .15s}
+.c-pick .pane label:has(:checked) .if-on,.c-pick .pane label:not(:has(:checked)) .if-off{visibility:visible;opacity:1;translate:0 0}
+.c-pick .pane small{display:block;margin-top:6px;min-height:1.5em}
+.c-pick [role=switch]{--at:0;position:relative;width:68px;height:40px;border-radius:min(var(--radius-control),20px);background:rgb(0 0 0/.36);box-shadow:inset 0 2px 5px rgb(0 0 0/.4),inset 0 0 0 1px rgb(255 255 255/.5);touch-action:pan-y;transition:background-color .2s}
+.c-pick [role=switch]::after{content:"";position:absolute;inset:-4px}
+.c-pick [role=switch]::before{content:"";position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:min(max(0px,var(--radius-control) - 4px),16px);background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 3px rgb(0 0 0/.12),0 1px 2px rgb(0 0 0/.3),0 5px 10px -3px rgb(0 0 0/.5);translate:calc(var(--at)*28px) 0;transition:translate .2s var(--ease-out)}
+.c-pick [role=switch]:checked{--at:1;background:var(--good)}
 .c-pick [role=switch][aria-busy=true]{--at:.5;cursor:progress}
 .c-pick [role=switch].held::before{transition:none}
-@media (hover:hover){.c-pick .many label:hover input:not(:checked,:indeterminate),.c-pick .one label:hover input:enabled:not(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}}
-@media (forced-colors:active){.c-pick input:not([role]){appearance:auto}.c-pick [role=switch]::before{background:ButtonText}.c-pick [role=switch]:checked::before{background:Highlight}}
+@container (max-width:30rem){.c-pick .one label{padding:15px 14px}.c-pick .pane label{gap:8px 14px}}
+@media (hover:hover){.c-pick .many label:hover input:not(:checked,:indeterminate),.c-pick .one label:hover input:enabled:not(:checked){box-shadow:inset 0 0 0 2.500px var(--ink)}.c-pick .views label:hover{scale:1.1}}
+@media (forced-colors:active){.c-pick :is(.many,.one) input{appearance:auto}.c-pick [role=switch]{border:1px solid ButtonText}.c-pick [role=switch]::before{background:ButtonText;forced-color-adjust:none}.c-pick [role=switch]:checked{background:Highlight;forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-pick *,.c-pick *::before{transition:none!important}}
 </style>
 <div class="c-pick"><div class="all">
   <fieldset class="many"><legend>Checked before it leaves</legend>
     <label><input type="checkbox" data-all><span>Everything <output>2 of 5</output></span></label>
     <div><label><input type="checkbox" checked><span>Both brakes stop the wheel</span></label><label><input type="checkbox" checked><span>Tyres hold air</span></label><label><input type="checkbox"><span>Wheels run straight</span></label><label><input type="checkbox"><span>Bolts are tight</span></label><label><input type="checkbox"><span>Lights come on</span></label></div>
-    <p class="not">Not for something that happens at once. That is a switch.</p>
   </fieldset>
   <fieldset class="one"><legend>How it goes back</legend>
-    <label><input type="radio" name="c-pick-back" checked><span><b><span>She collects it</span><span>Free</span></b><span class="more"><small>We are here until 20:00, and the bike waits up to a week.</small></span></span></label>
-    <label><input type="radio" name="c-pick-back"><span><b><span>We ride it to her</span><span>₹60</span></b><span class="more"><small>Between 18:00 and 20:00 today, to 14 Mill Lane.</small></span></span></label>
-    <label><input type="radio" name="c-pick-back" disabled><span><b><span>In the night locker</span></b><span class="more"><small>Both lockers are full until tomorrow morning.</small></span></span></label>
-    <p class="not">Not for yes or no, which is one checkbox, and not past seven or so, which is a picker.</p>
+    <label><input type="radio" name="c-pick-back" checked><span><b><span>She collects it</span><span>Free</span></b><span class="more"><small><i>We are here until 20:00, and the bike waits up to a week.</i></small></span></span></label>
+    <label><input type="radio" name="c-pick-back"><span><b><span>We ride it to her</span><span>₹60</span></b><span class="more"><small><i>Between 18:00 and 20:00 today, to 14 Mill Lane.</i></small></span></span></label>
+    <label><input type="radio" name="c-pick-back" disabled><span><b><span>In the night locker</span></b><span class="more"><small><i>Both lockers are full until tomorrow morning.</i></small></span></span></label>
   </fieldset>
-  <div class="now">
+  <div class="now"><img class="back" src="pictures/place-7.webp" alt="">
+    <fieldset class="views"><legend>The picture behind the sign</legend><label><input type="radio" name="c-pick-view" aria-label="Lake in fog" checked><img src="pictures/place-7.webp" alt=""></label><label><input type="radio" name="c-pick-view" aria-label="Poppies"><img src="pictures/poppies.webp" alt=""></label><label><input type="radio" name="c-pick-view" aria-label="Dunes"><img src="pictures/place-9.webp" alt=""></label></fieldset>
+    <div class="pane">
     <label class="sign"><span><b><span class="if-on">Walk-ins welcome</span><span class="if-off">Booked bikes only</span></b><small class="then" role="status" data-on="The website says so now." data-off="The website says so now.">Shown on the website since 09:00.</small></span><input type="checkbox" role="switch" aria-label="Take walk-ins" checked></label>
     <label data-ask><span><b><span class="if-on">Night alarm is on</span><span class="if-off">Night alarm is off</span></b><small class="then" role="status" data-on="The box answered. It arms at 20:15." data-off="The box answered. The shop is not watched.">Last on yesterday at 20:15.</small></span><input type="checkbox" role="switch" aria-label="Night alarm"></label>
-    <p class="not">Not in a form that has a Save button. There, a checkbox says “not yet” and a switch would lie.</p>
-  </div>
+    </div></div>
 </div></div>
 <script type="module">
 for (const c of document.querySelectorAll('.c-pick')) {
@@ -92,6 +106,9 @@ for (const c of document.querySelectorAll('.c-pick')) {
   const keep = () => { read(); mix = state === 'some' ? kids.map((k) => k.checked) : null; };
   for (const k of kids) k.addEventListener('change', keep); keep();
   all.addEventListener('change', () => { const next = state === 'some' ? 'all' : state === 'all' ? 'none' : mix ? 'mix' : 'all'; kids.forEach((k, i) => { k.checked = next === 'mix' ? mix[i] : next === 'all'; }); read(); });
+
+  // A picture as a radio: what you see is what you choose.
+  const back = c.querySelector('.back'); for (const v of c.querySelectorAll('.views input')) v.addEventListener('change', () => { back.src = v.nextElementSibling.src; });
 
   // Switch: `ask` is whatever has to agree. This one fails the first time, to show that a switch must not claim what is not so.
   let tries = 0; const ask = () => new Promise((ok, no) => setTimeout(() => (tries++ ? ok() : no()), 900));

@@ -3,54 +3,74 @@ id: tool-row
 title: Small tools in a row, and the thing they change
 use: an editor, a camera, a label or a ticket: many small settings used again and again on one thing in view
 not: settings that are changed once; those are a form
-motion: the thing itself changes at once; a tool that is on stays lit; holding plus or minus runs on, faster after a second
+motion: the thing itself changes at once, and the board swings a little on its cord when it is changed for good; a tool that is on stays lit; holding plus or minus runs on, faster after a second
 keys: Tab goes from tool to tool, arrows inside alignment and colour; the size can be typed; Ctrl or Cmd Z takes back
 -->
 <style>
-.c-tools{--in:max(0px,min(var(--radius-control),24px) - 4px);container-type:inline-size;max-width:52rem;display:grid;gap:var(--space-3)}
-.c-tools .sign{--b:var(--color-1,var(--field));--i:var(--color-1-ink,var(--field-ink));display:grid;align-content:center;min-height:15rem;padding:var(--space-4);border-radius:var(--radius-plate);background:var(--b);color:var(--i);overflow:clip}
-.c-tools .c2{--b:var(--color-2,var(--accent));--i:var(--color-2-ink,var(--accent-ink))}.c-tools .c3{--b:var(--color-3,var(--ink));--i:var(--color-3-ink,var(--ground))}.c-tools .c4{--b:var(--ink);--i:var(--ground)}
+.c-tools{--rt:min(var(--radius-control),26px);--in:max(0px,var(--rt) - 5px);container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-tools .all{isolation:isolate;overflow:hidden;display:grid;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+/* The wall, with the light of a window on it, and the board on its cord */
+.c-tools .wall{position:relative;display:grid;place-items:center;min-height:clamp(20rem,46cqi,30rem);padding:clamp(64px,9cqi,96px) clamp(18px,7cqi,84px) clamp(28px,5cqi,56px);background:linear-gradient(112deg,#0000 22%,color-mix(in oklab,var(--surface),#fff 24%) 24.500% 39%,#0000 41.500% 43%,color-mix(in oklab,var(--surface),#fff 24%) 45.500% 59%,#0000 62%),color-mix(in oklab,var(--surface),var(--ink) 11%)}
+.c-tools .hang{position:relative;width:100%;max-width:44rem;transform-origin:50% -58px}
+.c-tools .hang>svg{position:absolute;left:50%;bottom:calc(100% - 9px);width:56%;height:67px;translate:-50% 0;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2}
+.c-tools .sign{--b:var(--color-1,var(--field));--i:var(--color-1-ink,var(--field-ink));display:grid;align-content:center;min-height:clamp(11rem,26cqi,16rem);padding:clamp(20px,4cqi,44px);border-radius:var(--r-s);background:linear-gradient(rgb(255 255 255/.16),#0000 40%,rgb(0 0 0/.06)),var(--b);color:var(--i);box-shadow:inset 0 1px 1px rgb(255 255 255/.5),inset 0 -2px 2px rgb(0 0 0/.18),inset 0 0 0 9px var(--b),inset 0 0 0 10.500px color-mix(in oklab,var(--i) 62%,var(--b)),0 2px 3px rgb(0 0 0/.24),0 26px 34px -14px rgb(0 0 0/.46);overflow:clip}
+.c-tools .c2{--b:var(--color-2,var(--accent));--i:var(--color-2-ink,var(--accent-ink))}.c-tools .c3{--b:var(--color-3,var(--surface));--i:var(--color-3-ink,var(--ink))}.c-tools .c4{--b:var(--ink);--i:var(--ground)}
 .c-tools .c1{--b:var(--color-1,var(--field));--i:var(--color-1-ink,var(--field-ink))}
-.c-tools .sign p{margin:0;font-family:var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-size:min(calc(var(--size)*1px),16.5cqi);line-height:1.08;font-weight:400;overflow-wrap:break-word;text-wrap:balance;outline:none}
-.c-tools .sign:focus-within{outline:3px solid var(--ink);outline-offset:3px}
-.c-tools .row{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
-.c-tools .tray{display:inline-flex;align-items:center;gap:2px;margin:0;padding:4px;border:0;min-width:0;border-radius:min(var(--radius-control),24px);background:color-mix(in oklab,var(--surface),var(--ink) 9%);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 13%,transparent)}
-.c-tools :is(button,label){position:relative;display:grid;place-items:center;min-width:44px;height:44px;margin:0;padding:0 .4em;border:0;border-radius:var(--in);background:none;color:var(--ink);font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color var(--t-press),translate var(--t-spring) var(--spring)}
-.c-tools :is(button,label):active>*{translate:0 1px}
-.c-tools :is([aria-pressed=true],label:has(:checked):not(.dot)){background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000)}
+.c-tools .sign p{margin:0;font-family:var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-size:min(calc(var(--size)*1px),12cqi);line-height:1.06;font-weight:400;overflow-wrap:break-word;text-wrap:balance;outline:none}
+.c-tools .sign:focus-within{outline:3px solid var(--ink);outline-offset:4px}
+.c-tools .wall:fullscreen{min-height:0;padding:12vh 7vw 7vh}.c-tools .wall:fullscreen .hang{max-width:none}.c-tools .wall:fullscreen .sign{min-height:56vh}.c-tools .wall:fullscreen p{font-size:min(calc(var(--size)*.17vw),12cqi)}
+.c-tools .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:clamp(12px,1.8cqi,18px)}
+/* Joined tools lie in one hollow; tools that stand alone are raised. */
+.c-tools .tray{display:inline-flex;align-items:center;gap:2px;margin:0;padding:5px;border:0;min-width:0;border-radius:var(--rt);background:var(--well);box-shadow:var(--well-edge)}
+.c-tools :is(button,label){position:relative;display:grid;place-items:center;min-width:44px;height:44px;margin:0;padding:0 .4em;border:0;border-radius:var(--in);background:none;color:var(--ink);font:inherit;font-weight:600;letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .12s,box-shadow .2s,scale .35s var(--spring)}
+.c-tools :is(button,label)>*{transition:scale .35s var(--spring)}
+.c-tools :is(button,label):active>svg{scale:.86;transition-duration:40ms}
+.c-tools :is([aria-pressed=true],label:has(:checked):not(.dot)){background:var(--soft);box-shadow:var(--soft-edge);color:var(--color-1-text,var(--accent))}
 .c-tools :is(button,label):has(:focus-visible),.c-tools :is(button,.size input):focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:1}
 .c-tools label input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
 .c-tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.c-tools .size input{appearance:textfield;width:3.6ch;height:40px;margin:2px;padding:0;border:0;border-radius:min(var(--in),10px);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,inherit);box-shadow:var(--key-rest,0 0 0 1px var(--line));font:inherit;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.c-tools .size input{appearance:textfield;width:3.6ch;height:44px;margin:0;padding:0;border:0;border-radius:min(var(--in),12px);background:none;color:inherit;font:inherit;font-weight:600;font-size:1.125rem;text-align:center;font-variant-numeric:tabular-nums}
 .c-tools .size input::-webkit-inner-spin-button{display:none}
 .c-tools [aria-disabled=true]{color:var(--muted);cursor:not-allowed}
 .c-tools [aria-disabled=true] svg{stroke-dasharray:2 4}
-.c-tools .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--b);box-shadow:0 0 0 1px color-mix(in oklab,var(--ink) 40%,transparent)}
+.c-tools .dot::before{content:"";width:28px;height:28px;border-radius:50%;background:linear-gradient(rgb(255 255 255/.24),#0000 55%,rgb(0 0 0/.1)),var(--b);box-shadow:inset 0 1px 1px rgb(255 255 255/.5),0 0 0 1px color-mix(in oklab,var(--ink) 34%,#0000),0 2px 4px rgb(0 0 0/.2);transition:scale .4s var(--spring)}
+.c-tools .dot:has(:checked)::before{scale:1.18}
 .c-tools .dot svg{position:absolute;inset:0;margin:auto;color:var(--i);opacity:0;stroke-width:3;width:18px}
 .c-tools .dot:has(:checked) svg{opacity:1}
-.c-tools .back{margin-left:auto;padding:0 .8em}
+.c-tools .apart{display:inline-flex;align-items:center;gap:9px;height:54px;padding:0 20px 0 16px;border-radius:var(--rt);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-tools .up{padding:0 16px 0 20px}
+.c-tools .apart:not([aria-disabled=true]):active{scale:.97;box-shadow:var(--soft-down)}
+.c-tools .apart[aria-disabled=true]{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 16%,#0000)}
+.c-tools .back{margin-left:auto}
 .c-tools .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (hover:hover){.c-tools :is(button,label):not([aria-pressed=true],[aria-disabled=true],.dot,:has(:checked)):hover{background:color-mix(in oklab,var(--ink) 11%,transparent)}}
-@media (forced-colors:active){.c-tools :is([aria-pressed=true],label:has(:checked)){outline:2px solid Highlight}}
-@media (prefers-reduced-motion:reduce){.c-tools *{transition:none!important}}
+.c-tools [hidden]{display:none}
+@container (max-width:44rem){.c-tools .row{justify-content:center}.c-tools .back{margin-left:0}}
+@media (hover:hover){.c-tools :is(button,label):not([aria-pressed=true],[aria-disabled=true],.dot,.apart,:has(:checked)):hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-tools .apart:not([aria-disabled=true]):hover{box-shadow:var(--soft-over)}}
+@media (forced-colors:active){.c-tools :is([aria-pressed=true],label:has(:checked)){outline:2px solid Highlight}.c-tools :is(.tray,.apart){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-tools *,.c-tools ::before{transition:none!important}}
 </style>
-<div class="c-tools">
-  <div class="sign c1" style="--size:64"><p contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="What the sign says" spellcheck="false">Alphonso, ₹120 a kilo</p></div>
+<div class="c-tools"><div class="all">
+  <div class="wall"><div class="hang"><svg viewBox="0 0 200 67" preserveAspectRatio="none" aria-hidden="true"><path d="M2 67 100 3l98 64" vector-effect="non-scaling-stroke"/></svg><div class="sign c1" style="--size:64"><p contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="What the sign says" spellcheck="false">Alphonso, ₹120 a kilo</p></div></div></div>
   <div class="row">
     <div class="tray" role="group" aria-label="Letters"><button type="button" aria-pressed="true" data-do="bold" aria-label="Bold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h6a3.500 3.500 0 0 1 0 7H7zM7 12h7a3.500 3.500 0 0 1 0 7H7z"/></svg></button><button type="button" aria-pressed="false" data-do="slant" aria-label="Slanted"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h8M6 19h8M14.500 5l-5 14"/></svg></button><button type="button" aria-pressed="false" data-do="caps" aria-label="Capitals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 18 7 6l4.500 12M4 14h6M13.500 18 18 6l4.500 12M15 14h6"/></svg></button></div>
     <div class="tray size" role="group" aria-label="Size"><button type="button" data-step="-4" aria-label="Smaller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><input type="number" inputmode="numeric" min="24" max="120" value="64" aria-label="Size of the letters"><button type="button" data-step="4" aria-label="Larger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
     <fieldset class="tray"><legend class="hid">Where the words stand</legend><label><input type="radio" name="c-tools-a" value="left" aria-label="Left" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h9M4 18h13"/></svg></label><label><input type="radio" name="c-tools-a" value="center" aria-label="Middle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7.500 12h9M5.500 18h13"/></svg></label><label><input type="radio" name="c-tools-a" value="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M11 12h9M7 18h13"/></svg></label></fieldset>
     <fieldset class="tray"><legend class="hid">Colour of the board</legend><label class="dot c1"><input type="radio" name="c-tools-c" value="c1" aria-label="First colour" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label><label class="dot c2"><input type="radio" name="c-tools-c" value="c2" aria-label="Second colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label><label class="dot c3"><input type="radio" name="c-tools-c" value="c3" aria-label="Third colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label><label class="dot c4"><input type="radio" name="c-tools-c" value="c4" aria-label="Ink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg></label></fieldset>
-    <button class="back" type="button" aria-disabled="true">Take back</button>
+    <button class="apart back" type="button" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></svg>Take back</button>
+    <button class="apart up" type="button">Hold it up<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
-</div>
+</div></div>
 <script type="module">
 for (const t of document.querySelectorAll('.c-tools')) {
   const sign = t.querySelector('.sign'), words = sign.querySelector('p'), size = t.querySelector('.size input'), back = t.querySelector('.back'), past = [], $ = (s) => t.querySelector(s), min = +size.min, max = +size.max;
   const read = () => ({ bold: $('[data-do=bold]').ariaPressed, slant: $('[data-do=slant]').ariaPressed, caps: $('[data-do=caps]').ariaPressed, size: sign.style.getPropertyValue('--size'), side: $('[name$="-a"]:checked').value, colour: $('[name$="-c"]:checked').value, text: words.textContent });
   const show = (v) => { for (const k of ['bold', 'slant', 'caps']) $(`[data-do=${k}]`).ariaPressed = v[k]; sign.style.setProperty('--size', v.size); size.value = v.size; $(`[value=${v.side}]`).checked = true; $(`[value=${v.colour}]`).checked = true; if (words.textContent !== v.text) words.textContent = v.text; paint(); };
   const paint = () => { const v = read(); words.style.fontWeight = v.bold === 'true' ? 'var(--display-weight)' : '400'; words.style.fontSynthesis = 'style weight'; words.style.fontStyle = v.slant === 'true' ? 'italic' : ''; words.style.textTransform = v.caps === 'true' ? 'uppercase' : ''; words.style.textAlign = v.side; sign.className = `sign ${v.colour}`; for (const b of t.querySelectorAll('[data-step]')) b.ariaDisabled = String(+b.dataset.step < 0 ? +v.size <= min : +v.size >= max); back.ariaDisabled = String(!past.length); };
-  let was = read(); const keep = () => { const v = read(); if (JSON.stringify(v) === JSON.stringify(was)) return; past.push(was); if (past.length > 50) past.shift(); was = v; paint(); };
+  let was = read(); const keep = () => { const v = read(); if (JSON.stringify(v) === JSON.stringify(was)) return; past.push(was); if (past.length > 50) past.shift(); was = v; paint(); swing(); };
+  const hang = $('.hang'), wall = $('.wall'), up = $('.up'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const swing = () => { if (!calm.matches) hang.animate([{ rotate: '0deg' }, { rotate: '.9deg' }, { rotate: '-.5deg' }, { rotate: '.2deg' }, { rotate: '0deg' }], { duration: 480, easing: 'ease-out' }); };
+  // The board alone on the whole screen, to show it across a counter. Escape comes back.
+  up.hidden = !wall.requestFullscreen; up.addEventListener('click', () => wall.requestFullscreen().catch(() => {}));
   const undo = () => { if (!past.length) return; was = past.pop(); show(was); };
   t.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) { b.ariaPressed = String(b.ariaPressed !== 'true'); paint(); keep(); } }); back.addEventListener('click', undo);
   t.addEventListener('change', (e) => { if (e.target === size) set(+size.value || min); paint(); keep(); });
