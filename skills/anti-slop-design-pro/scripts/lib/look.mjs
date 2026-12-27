@@ -320,19 +320,26 @@ export function boldness(m) {
 
 /** Runs in the page. Faults of execution: nothing here is a style, so nothing here counts toward drift. */
 function finish() {
-  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement('canvas').getContext('2d');
+  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const els = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('script,style,noscript,template,[aria-hidden="true"]')).slice(0, 6000);
   const on = (e) => { const b = e.getBoundingClientRect(); return b.width > 2 && b.height > 2 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); };
   const words = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
   const q = (e) => `“${(e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 36)}”`;
   const cell = 20, cols = Math.ceil(W / cell), full = document.documentElement.scrollHeight, rows = Math.ceil(full / cell), grid = new Uint8Array(cols * rows);
   const mark = (r) => { for (let y = Math.max(0, Math.floor((r.top + scrollY) / cell)); y < Math.min(rows, Math.ceil((r.bottom + scrollY) / cell)); y++) for (let x = Math.max(0, Math.floor(r.left / cell)); x < Math.min(cols, Math.ceil(r.right / cell)); x++) grid[y * cols + x] = 1; };
-  const tight = [], jam = [], cut = [];
+  const tight = [], clash = [], jam = [], cut = [];
   for (const e of document.querySelectorAll('h1,h2,h3,p,span,b,strong,div,a')) {
     const s = getComputedStyle(e), size = parseFloat(s.fontSize); if (size < 28 || e.closest('svg') || !words(e).length || !on(e)) continue;
     // Glyph by glyph: does a tail on one line touch a tall letter on the next?
-    cx.font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`; const g = [], r = document.createRange();
-    for (const n of words(e)) for (let i = 0; i < Math.min(n.length, 160); i++) { const ch = n.data[i]; if (!ch.trim()) continue; r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (!b.width) continue; const m = cx.measureText(s.textTransform === 'uppercase' ? ch.toUpperCase() : ch); g.push([b.left, b.right, b.top, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent, ch]); }
+    const font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`; cx.font = font; const g = [], r = document.createRange();
+    for (const n of words(e)) for (let i = 0; i < Math.min(n.length, 160); i++) { const ch = n.data[i]; if (!ch.trim()) continue; r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (!b.width) continue; const up = s.textTransform === 'uppercase' ? ch.toUpperCase() : ch, m = cx.measureText(up), k = m.width ? (b.width - (parseFloat(s.letterSpacing) || 0)) / m.width : 1; g.push([b.left, b.right, b.top, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent, up, 0, 0, k]); }
+    // Neighbouring letters whose ink really overlaps: draw one, keep only where the other covers it. AV may sit close without touching.
+    const meet = (a, c) => {
+      if (a[8] < 0.96 || a[8] > 1.04) return false; const w = Math.ceil(size * 2.4), h = Math.ceil(size * 1.6); cx.canvas.width = w; cx.canvas.height = h; cx.font = font; const x = size * 0.2, y = size * 1.15;
+      cx.fillText(a[5], x, y); cx.globalCompositeOperation = 'source-in'; cx.fillText(c[5], x + c[0] - a[0], y); cx.globalCompositeOperation = 'source-over';
+      const d = cx.getImageData(0, 0, w, h).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 70) n++; return n >= size * 0.06;
+    };
+    const n = g.filter((a, i) => { const c = g[i + 1]; return c && c[2] === a[2] && /\p{Lu}|\p{Ll}/u.test(a[5]) && /\p{Lu}|\p{Ll}/u.test(c[5]) && !/^(?:f|r|t)$/.test(a[5]) && c[0] - a[1] < size * 0.05 && meet(a, c); }).length; if (n >= 2 && s.fontStyle === 'normal' && !/script|cursive/i.test(s.fontFamily)) clash.push(q(e));
     const hit = g.find((a) => a[4] > size * 0.08 && g.some((b) => b[2] > a[2] + size * 0.5 && b[2] < a[2] + size * 1.6 && b[0] < a[1] - 1 && b[1] > a[0] + 1 && a[4] + b[3] > b[2] - a[2] + 1));
     if (hit) tight.push(q(e));
   }
@@ -357,6 +364,7 @@ function finish() {
   for (let y = 0; y + span <= rows; y += 2) { let n = 0; for (let i = y * cols; i < (y + span) * cols; i++) n += grid[i]; const share = n / (span * cols); if (!gap || share < gap[0]) gap = [share, y * cell]; }
   const say = (a) => [...new Set(a)].slice(0, 3).join(', ');
   if (tight.length) out.push(`lines of a heading touch each other: ${say(tight)}. Open the line height a little, or re-break the line`);
+  if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
   if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
   if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
   if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);

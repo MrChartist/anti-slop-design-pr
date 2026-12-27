@@ -172,7 +172,7 @@ The page is its own contents list, set large. Hover or focus an entry and its pi
 
 ### triage
 
-The one thing that needs a decision takes most of the screen, with the decision’s buttons. Everything healthy is a compact list.
+The one thing that needs a decision comes first, with its reason and its buttons, in no more than two fifths of the screen. Every other row, the totals and the limits stay in view below it.
 
 - Modes: operate. Needs: data.
 - Phone: The urgent item is the whole first screen; the rest is one tap away with a count.

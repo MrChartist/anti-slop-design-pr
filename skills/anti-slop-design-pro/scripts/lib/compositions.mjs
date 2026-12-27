@@ -122,11 +122,11 @@ export const COMPOSITIONS = [
   },
   {
     id: 'triage', name: 'Triage', modes: ['operate'], needs: ['data'],
-    say: 'The one thing that needs a decision takes most of the screen, with the decision’s buttons. Everything healthy is a compact list.',
+    say: 'The one thing that needs a decision comes first, with its reason and its buttons, in no more than two fifths of the screen. Every other row, the totals and the limits stay in view below it.',
     phone: 'The urgent item is the whole first screen; the rest is one tap away with a count.',
     fails: 'nothing is ever urgent. Then lead with the list.',
-    css: `.k{display:grid;grid-template-columns:8fr 5fr;gap:.6cqw;padding:.6cqw}.k .u{background:var(--field);color:var(--field-ink);padding:3cqw;display:flex;flex-direction:column;justify-content:space-between}.k .u b{font-size:calc(11cqw*var(--fit));line-height:.9;font-variant-numeric:tabular-nums}.k h1{font-size:calc(3cqw*var(--fit))}.k .l{background:var(--surface);padding:2cqw;font-size:1.5cqw}.k .l div{display:flex;justify-content:space-between;padding:1cqw 0}.k .l span+span{font-variant-numeric:tabular-nums}`,
-    render: (c) => `<div class="u on-field"><h1 class="d">${c.claim.join(' ')}</h1><div><b class="d">${facts(c)[0][1]}</b><p style="font-size:1.7cqw">${facts(c)[0][0]}. ${c.lede}</p></div><a class="act">${c.action}</a></div><div class="l">${facts(c, 9).slice(1).map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('')}</div>`,
+    css: `.k{display:grid;grid-template-rows:auto 1fr;gap:1cqw;padding:1.4cqw}.k .u{background:var(--field);color:var(--field-ink);padding:2.2cqw 2.4cqw;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1cqw 3cqw}.k h1{font-size:calc(5cqw*var(--fit))}.k .u p{font-size:1.6cqw;margin-top:.8cqw}.k table{width:100%;border-collapse:collapse;background:var(--surface);font-size:1.6cqw}.k td{padding:.7cqw 2.4cqw;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.k td+td{text-align:right}.k tr:last-child td{font-weight:700}`,
+    render: (c) => `<div class="u on-field"><div><h1 class="d">${c.claim.join(' ')}</h1><p>${facts(c)[0][0]}: ${facts(c)[0][1]}. ${c.lede}</p></div><a class="act">${c.action}</a></div><table>${facts(c, 9).map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`,
   },
   {
     id: 'one-table', name: 'One table', modes: ['operate', 'read'], needs: ['data'],

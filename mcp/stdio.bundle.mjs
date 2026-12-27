@@ -23675,7 +23675,7 @@ var VOICES = [
     f("Mukta", "wght@400;500;600;700"),
     "a slab with a poster past; Mukta carries Hindi and Marathi beside it",
     ["india", "trade", "food", "retail", "local"],
-    { weight: 800, tracking: "-0.03em", leading: 0.96, scale: 1.15 }
+    { weight: 800, tracking: "-0.005em", leading: 0.96, scale: 1.15 }
   ),
   V(
     "ledger-slab",
@@ -24296,11 +24296,11 @@ var COMPOSITIONS = [
     name: "Triage",
     modes: ["operate"],
     needs: ["data"],
-    say: "The one thing that needs a decision takes most of the screen, with the decision\u2019s buttons. Everything healthy is a compact list.",
+    say: "The one thing that needs a decision comes first, with its reason and its buttons, in no more than two fifths of the screen. Every other row, the totals and the limits stay in view below it.",
     phone: "The urgent item is the whole first screen; the rest is one tap away with a count.",
     fails: "nothing is ever urgent. Then lead with the list.",
-    css: `.k{display:grid;grid-template-columns:8fr 5fr;gap:.6cqw;padding:.6cqw}.k .u{background:var(--field);color:var(--field-ink);padding:3cqw;display:flex;flex-direction:column;justify-content:space-between}.k .u b{font-size:calc(11cqw*var(--fit));line-height:.9;font-variant-numeric:tabular-nums}.k h1{font-size:calc(3cqw*var(--fit))}.k .l{background:var(--surface);padding:2cqw;font-size:1.5cqw}.k .l div{display:flex;justify-content:space-between;padding:1cqw 0}.k .l span+span{font-variant-numeric:tabular-nums}`,
-    render: (c) => `<div class="u on-field"><h1 class="d">${c.claim.join(" ")}</h1><div><b class="d">${facts(c)[0][1]}</b><p style="font-size:1.7cqw">${facts(c)[0][0]}. ${c.lede}</p></div><a class="act">${c.action}</a></div><div class="l">${facts(c, 9).slice(1).map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join("")}</div>`
+    css: `.k{display:grid;grid-template-rows:auto 1fr;gap:1cqw;padding:1.4cqw}.k .u{background:var(--field);color:var(--field-ink);padding:2.2cqw 2.4cqw;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1cqw 3cqw}.k h1{font-size:calc(5cqw*var(--fit))}.k .u p{font-size:1.6cqw;margin-top:.8cqw}.k table{width:100%;border-collapse:collapse;background:var(--surface);font-size:1.6cqw}.k td{padding:.7cqw 2.4cqw;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.k td+td{text-align:right}.k tr:last-child td{font-weight:700}`,
+    render: (c) => `<div class="u on-field"><div><h1 class="d">${c.claim.join(" ")}</h1><p>${facts(c)[0][0]}: ${facts(c)[0][1]}. ${c.lede}</p></div><a class="act">${c.action}</a></div><table>${facts(c, 9).map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>`
   },
   {
     id: "one-table",
@@ -25944,7 +25944,7 @@ function boldness(m) {
   return { ...r, thin };
 }
 function finish2() {
-  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement("canvas").getContext("2d");
+  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   const els = [...document.body.querySelectorAll("*")].filter((e) => !e.closest('script,style,noscript,template,[aria-hidden="true"]')).slice(0, 6e3);
   const on = (e) => {
     const b = e.getBoundingClientRect();
@@ -25956,22 +25956,44 @@ function finish2() {
   const mark = (r) => {
     for (let y = Math.max(0, Math.floor((r.top + scrollY) / cell)); y < Math.min(rows, Math.ceil((r.bottom + scrollY) / cell)); y++) for (let x = Math.max(0, Math.floor(r.left / cell)); x < Math.min(cols, Math.ceil(r.right / cell)); x++) grid[y * cols + x] = 1;
   };
-  const tight = [], jam = [], cut = [];
+  const tight = [], clash = [], jam = [], cut = [];
   for (const e of document.querySelectorAll("h1,h2,h3,p,span,b,strong,div,a")) {
     const s = getComputedStyle(e), size = parseFloat(s.fontSize);
     if (size < 28 || e.closest("svg") || !words(e).length || !on(e)) continue;
-    cx.font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`;
+    const font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`;
+    cx.font = font;
     const g = [], r = document.createRange();
-    for (const n of words(e)) for (let i = 0; i < Math.min(n.length, 160); i++) {
-      const ch = n.data[i];
+    for (const n2 of words(e)) for (let i = 0; i < Math.min(n2.length, 160); i++) {
+      const ch = n2.data[i];
       if (!ch.trim()) continue;
-      r.setStart(n, i);
-      r.setEnd(n, i + 1);
+      r.setStart(n2, i);
+      r.setEnd(n2, i + 1);
       const b = r.getBoundingClientRect();
       if (!b.width) continue;
-      const m = cx.measureText(s.textTransform === "uppercase" ? ch.toUpperCase() : ch);
-      g.push([b.left, b.right, b.top, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent, ch]);
+      const up = s.textTransform === "uppercase" ? ch.toUpperCase() : ch, m = cx.measureText(up), k = m.width ? (b.width - (parseFloat(s.letterSpacing) || 0)) / m.width : 1;
+      g.push([b.left, b.right, b.top, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent, up, 0, 0, k]);
     }
+    const meet = (a, c) => {
+      if (a[8] < 0.96 || a[8] > 1.04) return false;
+      const w = Math.ceil(size * 2.4), h = Math.ceil(size * 1.6);
+      cx.canvas.width = w;
+      cx.canvas.height = h;
+      cx.font = font;
+      const x = size * 0.2, y = size * 1.15;
+      cx.fillText(a[5], x, y);
+      cx.globalCompositeOperation = "source-in";
+      cx.fillText(c[5], x + c[0] - a[0], y);
+      cx.globalCompositeOperation = "source-over";
+      const d = cx.getImageData(0, 0, w, h).data;
+      let n2 = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 70) n2++;
+      return n2 >= size * 0.06;
+    };
+    const n = g.filter((a, i) => {
+      const c = g[i + 1];
+      return c && c[2] === a[2] && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(a[5]) && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(c[5]) && !/^(?:f|r|t)$/.test(a[5]) && c[0] - a[1] < size * 0.05 && meet(a, c);
+    }).length;
+    if (n >= 2 && s.fontStyle === "normal" && !/script|cursive/i.test(s.fontFamily)) clash.push(q(e));
     const hit = g.find((a) => a[4] > size * 0.08 && g.some((b) => b[2] > a[2] + size * 0.5 && b[2] < a[2] + size * 1.6 && b[0] < a[1] - 1 && b[1] > a[0] + 1 && a[4] + b[3] > b[2] - a[2] + 1));
     if (hit) tight.push(q(e));
   }
@@ -26013,6 +26035,7 @@ function finish2() {
   }
   const say = (a) => [...new Set(a)].slice(0, 3).join(", ");
   if (tight.length) out.push(`lines of a heading touch each other: ${say(tight)}. Open the line height a little, or re-break the line`);
+  if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
   if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
   if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
   if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);

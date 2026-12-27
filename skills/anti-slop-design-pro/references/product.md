@@ -8,7 +8,13 @@ Read a neighbouring screen, the tokens and the component list first. Reuse a com
 
 ## What goes first
 
-Ask what decision this screen serves, then put the thing that changes the decision at the top at a size that shows it. "Which position needs me now?" gets the first and largest place, with the action beside it. Totals that change no decision go small or go away.
+Ask what decision this screen serves, then put the thing that changes the decision at the top at a size that shows it. "Which position needs me now?" gets the first place, with the action beside it. Totals that change no decision go small or go away.
+
+**First is not the same as most.** The urgent thing takes at most two fifths of the first screen. The rest of the picture, every row of a short list, the totals and the limits, must still be visible at 1440 by 900 without scrolling. In blind tests, dashboards that gave the screen to one alarm lost to ordinary ones that showed the whole book: people who watch a system need to see that everything else is fine.
+
+- Draw at most one explanation inside an alert. The sentence, the number, the button. A chart belongs beside or below it, on a plain ground.
+- A bar must not lie: longer always means the same thing, on one scale, and the label says which end is bad.
+- Sample data has to agree with itself. Rows match the totals, the sort arrow matches the order, the clock matches the market, and the item flagged worst is the worst.
 
 - A row of equal number cards means nobody ranked them. Rank them.
 - Every number needs its companion: a limit, yesterday, a target. Alone it is trivia.

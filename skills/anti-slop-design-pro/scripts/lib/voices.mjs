@@ -69,7 +69,7 @@ export const VOICES = [
     { weight: 700, stretch: '112%', tracking: '-0.03em', leading: 0.98 }),
   V('bazaar-slab', 'slab', f('Rokkitt', 'wght@400..900', 'serif'), f('Mukta', 'wght@400;500;600;700'),
     'a slab with a poster past; Mukta carries Hindi and Marathi beside it', ['india', 'trade', 'food', 'retail', 'local'],
-    { weight: 800, tracking: '-0.03em', leading: 0.96, scale: 1.15 }),
+    { weight: 800, tracking: '-0.005em', leading: 0.96, scale: 1.15 }),
   V('ledger-slab', 'slab', f('Besley', 'wght@400..900', 'serif'), PUBLIC,
     'a Clarendon: bank notes, seed packets, ship tickets', ['heritage', 'craft', 'food', 'finance', 'publishing'],
     { weight: 700, tracking: '-0.025em', leading: 1.0 }),
