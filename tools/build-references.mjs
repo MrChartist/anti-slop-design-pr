@@ -1,3 +1,4 @@
+import { buttonsDoc } from '../skills/anti-slop-design-pro/scripts/lib/makes.mjs';
 import { heroesDoc } from '../skills/anti-slop-design-pro/scripts/lib/heroes.mjs';
 import { usesDoc } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 // Writes the two generated references from the engine, so the prose can never disagree with the code.
@@ -100,7 +101,7 @@ ${h.better.map((x) => `- **Better:** ${x}`).join('\n')}
 | dark | ${list(h.dark)} |
 `).join('\n')}`;
 let stale = 0;
-for (const [name, text] of [['tells.md', tells], ['hand.md', hand], ['houses.md', houses], ['uses.md', usesDoc()], ['heroes.md', heroesDoc()]]) {
+for (const [name, text] of [['tells.md', tells], ['hand.md', hand], ['houses.md', houses], ['uses.md', usesDoc()], ['heroes.md', heroesDoc()], ['buttons.md', buttonsDoc()]]) {
   const p = new URL(name, dir); let was = ''; try { was = readFileSync(p, 'utf8'); } catch { /* first build */ }
   if (was === text) continue;
   if (process.argv.includes('--check')) { console.error(`${name} is out of date: npm run build`); stale = 1; } else { writeFileSync(p, text); console.log(`wrote ${name}`); }

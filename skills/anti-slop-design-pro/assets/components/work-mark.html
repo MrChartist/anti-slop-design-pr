@@ -1,0 +1,60 @@
+<!--
+id: work-mark
+title: A small lamp board that says what kind of work it is
+use: an assistant or a long job that goes through different kinds of work: reading, searching, adding up, writing
+not: waits under a second, or work with a known end; show a bar or a count for those
+motion: forty-nine dots, one pattern for each kind of work, so a change is noticed from the corner of the eye; the words say the rest
+keys: Enter starts it; Enter again, or Escape, stops it
+-->
+<style>
+.c-work{container-type:inline-size;max-width:40rem;padding:var(--space-4);border-radius:var(--radius-plate);background:var(--surface);color:var(--ink)}
+.c-work .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center}
+.c-work .m{--d:1.5s;display:grid;grid-template-columns:repeat(7,5px);gap:3px;padding:9px;border-radius:min(var(--radius-control),14px);background:var(--ink);color:var(--color-1,var(--accent))}
+.c-work .m i{width:5px;height:5px;border-radius:50%;background:color-mix(in oklab,var(--ground) 22%,transparent)}
+.c-work .m i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--ground);opacity:0;transition:opacity var(--t-small)}
+.c-work .m .on::after{opacity:1}
+.c-work .m .go::after{animation:c-work var(--d) linear infinite;animation-delay:calc((var(--p) - 1)*var(--d))}
+@keyframes c-work{0%{opacity:0}4%{opacity:1}14%{opacity:1}50%{opacity:0}}
+.c-work .now{margin:0;font-weight:650;line-height:1.3}
+.c-work .now small{display:block;color:var(--muted);font-size:var(--text-1);font-weight:400}
+.c-work button{min-height:46px;padding:.3em 1.1em;border:0;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer;touch-action:manipulation;transition:translate var(--t-spring) var(--spring),box-shadow var(--t-press)}
+.c-work button .say{display:grid}
+.c-work button .say>*{grid-area:1/1;visibility:hidden}
+.c-work button .say>.on{visibility:visible}
+.c-work button:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,1px);transition-duration:40ms}
+.c-work button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-work ol{list-style:none;margin:var(--space-3) 0 0;padding:var(--space-2) 0 0;border-top:1px solid var(--line)}
+.c-work ol:empty{display:none}
+.c-work li{display:flex;justify-content:space-between;gap:var(--space-3);padding:3px 0;color:var(--muted);font-size:var(--text-1)}
+.c-work li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+@container (max-width:26rem){.c-work .top{grid-template-columns:auto minmax(0,1fr)}.c-work button{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.c-work .m .go::after{animation:none;opacity:calc(1 - var(--p)*.85)}.c-work button{transition:none}}
+</style>
+<div class="c-work">
+  <div class="top"><div class="m" aria-hidden="true"></div><p class="now" role="status"><span>Fourteen invoices to check</span><small>Against what the bank says came in</small></p><button type="button"><span class="say"><span class="on">Check them</span><span>Stop</span><span>Check again</span></span></button></div>
+  <ol></ol>
+</div>
+<script type="module">
+// Each kind of work is one rule: when, between 0 and 1, does the dot at x, y light up?
+const hyp = (x, y) => Math.hypot(x - 3, y - 3) / 4.25;
+const WORK = { read: (x, y) => (y + x / 7) / 7, look: hyp, add: (x, y) => ((6 - y) + x) / 13, write: (x, y) => ((y * 3 + x) % 7) / 7 };
+const STILL = { rest: ['', '', '', '..#.#.#', '', '', ''], done: ['', '......#', '.....#.', '#...#..', '.#.#...', '..#....', ''], stopped: ['', '.#####.', '.#####.', '.#####.', '.#####.', '.#####.', ''] };
+// The job. Give it your own: an async function that calls step(kind, words, found) and stops when signal.aborted.
+const wait = (ms, signal) => new Promise((ok, no) => { const t = setTimeout(ok, ms); signal.addEventListener('abort', () => { clearTimeout(t); no(signal.reason); }, { once: true }); });
+async function job(step, signal) {
+  step('read', 'Reading the invoices', 'page 1 of 14'); await wait(1900, signal); step('look', 'Looking for the payments', '14 read'); await wait(1900, signal);
+  step('add', 'Adding up what is missing', '12 found'); await wait(1600, signal); step('write', 'Writing two reminders', '₹4,180 missing'); await wait(1700, signal); return ['Two have not paid', 'Reminders are written. Nothing has been sent.'];
+}
+for (const w of document.querySelectorAll('.c-work')) {
+  const m = w.querySelector('.m'), b = w.querySelector('button'), [head, sub] = w.querySelector('.now').children, list = w.querySelector('ol'), dots = Array.from({ length: 49 }, () => document.createElement('i')); m.append(...dots); let stop;
+  const mark = (k) => dots.forEach((d, i) => { const x = i % 7, y = Math.floor(i / 7), f = WORK[k]; d.className = f ? 'go' : STILL[k][y][x] === '#' ? 'on' : ''; if (f) d.style.setProperty('--p', f(x, y).toFixed(3)); });
+  const say = (n) => [...b.querySelectorAll('.say>*')].forEach((x, i) => x.classList.toggle('on', i === n)); let last;
+  const step = (kind, words, found) => { if (last) { const l = document.createElement('li'); l.append(last, Object.assign(document.createElement('b'), { textContent: found })); list.append(l); } last = words; mark(kind); head.textContent = words; sub.textContent = 'You can stop it; nothing is sent by itself'; };
+  b.addEventListener('click', async () => {
+    if (stop) return stop.abort(new Error('stopped')); stop = new AbortController(); last = null; list.replaceChildren(); say(1);
+    try { const [a, c] = await job(step, stop.signal); mark('done'); head.textContent = a; sub.textContent = c; } catch (e) { const by = stop.signal.aborted; mark('stopped'); head.textContent = by ? 'Stopped' : 'It could not finish'; sub.textContent = by ? 'What it had found is still below.' : e.message; }
+    stop = null; say(2);
+  });
+  w.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stop) stop.abort(new Error('stopped')); }); mark('rest');
+}
+</script>

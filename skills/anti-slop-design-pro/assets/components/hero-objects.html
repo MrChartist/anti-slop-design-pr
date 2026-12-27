@@ -18,7 +18,8 @@ picture: thing-1.webp to thing-9.webp
 .c-objects .words>*{pointer-events:auto}
 .c-objects h1{margin:0 auto var(--space-3);font:var(--display-weight) min(5.9cqi,9svh)/.94 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-objects p{margin:0 auto var(--space-4);max-width:34ch;font-size:var(--text-3);line-height:1.35}
-.c-objects a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-objects a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-objects a:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
 .c-objects a:active{scale:.97}.c-objects a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .c-objects .label{position:absolute;inset:auto auto 0 0;margin:0;padding:var(--space-4);max-width:18rem;text-align:left;pointer-events:none}.c-objects .label b{display:block}.c-objects .label span{color:var(--muted)}
 @container (max-width:47.99rem){.c-objects>*{--R:min(96cqi,28rem);--top:20%;--lim:66}.c-objects .words{top:calc(var(--top) + var(--R)*.46);width:calc(100% - 2*var(--space-4))}.c-objects h1{font-size:12.4cqi}.c-objects .label{inset-inline:0;max-width:none;text-align:center}}

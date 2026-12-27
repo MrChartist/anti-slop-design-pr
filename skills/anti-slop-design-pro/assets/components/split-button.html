@@ -13,10 +13,11 @@ keys: Down on either half opens it; arrows, Home, End and letters move; Enter ch
 .c-split .what b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
 .c-split .what strong{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;justify-self:start;max-width:100%}
-.c-split .pair>button{--in:min(var(--radius-control),4px);--r:min(var(--radius-control),26px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
+.c-split .pair>button{--in:min(var(--radius-control),4px);--r:min(var(--radius-control),26px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
+.c-split .pair>button:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
 .c-split .pair>.more{width:52px;padding:0;border-radius:var(--in) var(--r) var(--r) var(--in)}
 .c-split .pair>button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
-.c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){background:color-mix(in oklab,var(--accent),var(--ink) 34%);transition-duration:0s}
+.c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 34%);box-shadow:var(--btn-down,0 0 #0000);transition-duration:0s}
 .c-split .pair>[aria-busy=true]{cursor:progress}
 .c-split .pair>button span,.c-split .pair svg{transition:translate var(--t-spring) var(--spring),rotate var(--t-small) var(--ease-out)}
 .c-split .pair>button:is(:active,[aria-busy=true])>*{translate:0 1.5px;transition-duration:40ms}
@@ -40,7 +41,7 @@ keys: Down on either half opens it; arrows, Home, End and letters move; Enter ch
 .c-split [role=menuitemradio]:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .c-split [role=menuitemradio][aria-disabled=true]{cursor:not-allowed}
 .c-split [role=menuitemradio][aria-disabled=true] b{color:var(--muted);font-weight:400}
-@media (hover:hover){.c-split .pair>button:hover{background:color-mix(in oklab,var(--accent),var(--ink) 16%)}}
+@media (hover:hover){.c-split .pair>button:hover{background-color:color-mix(in oklab,var(--btn-bg,var(--accent)),var(--btn-ink,var(--ink)) 16%);box-shadow:var(--btn-over,0 0 #0000)}}
 @container (max-width:26rem){.c-split .pair{width:100%}}
 @media (prefers-reduced-motion:reduce){.c-split :is(.pair *,.pair>button,[popover]){transition:none}}
 </style>

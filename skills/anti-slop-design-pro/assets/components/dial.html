@@ -1,0 +1,51 @@
+<!--
+id: dial
+title: A knob that turns, and says what the number means
+use: one number people set by feel: heat, volume, speed, brightness
+not: an exact number, such as money or a date; give a field. Two numbers; use two sliders
+motion: it turns with the finger and the marks light up behind it; it settles on whole steps
+keys: it is a slider: arrows one step, Page Up and Down five, Home and End the ends; a press on the ring goes straight there
+-->
+<style>
+.c-dial{container-type:inline-size;max-width:44rem}
+.c-dial .all{display:grid;gap:var(--space-4) var(--space-5);justify-items:center}
+@container (min-width:34rem){.c-dial .all{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}}
+.c-dial .ring{--at:0;position:relative;width:min(17rem,100cqi);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-dial .ring.held{cursor:grabbing}
+.c-dial .marks{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-dial .marks line{stroke:color-mix(in oklab,var(--ink) 34%,transparent);stroke-width:1.4;stroke-linecap:round;transition:stroke var(--t-press)}
+.c-dial .marks .on{stroke:var(--accent);stroke-width:2.4}
+.c-dial .knob{position:absolute;inset:15%;border-radius:50%;background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px color-mix(in oklab,var(--ink) 62%,transparent));transition:box-shadow var(--t-small)}
+.c-dial .held .knob{box-shadow:var(--key-over,inset 0 0 0 3px var(--ink))}
+.c-dial .hand{position:absolute;inset:0;rotate:calc(-135deg + var(--at)*270deg);transition:rotate var(--t-small) var(--ease-out)}
+.c-dial .held .hand{transition-duration:0s}
+.c-dial .hand::after{content:"";position:absolute;top:7%;left:calc(50% - 3px);width:6px;height:15%;border-radius:3px;background:var(--accent);box-shadow:0 0 0 1px color-mix(in oklab,var(--ink) 30%,transparent)}
+.c-dial .n{position:absolute;inset:0;display:grid;place-items:center;font:var(--display-weight) calc(var(--text-4)*1.25)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;pointer-events:none}
+.c-dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-dial .ring:has(:focus-visible) .knob{outline:3px solid var(--ink);outline-offset:4px}
+.c-dial .means{max-width:32ch}
+.c-dial .means label{color:var(--muted)}
+.c-dial .means h3{margin:var(--space-1) 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-dial .means p{margin:0;min-height:4.5em}
+@media (prefers-reduced-motion:reduce){.c-dial :is(.hand,.knob,line){transition:none}}
+</style>
+<div class="c-dial"><div class="all">
+  <div class="ring"><svg class="marks" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="knob"><div class="hand"></div><div class="n" aria-hidden="true">80°</div></div><input type="range" id="c-dial-heat" min="60" max="100" step="1" value="80"></div>
+  <div class="means"><label for="c-dial-heat">Water for the tea</label><h3>Green tea</h3><p>Two minutes. Hotter than this and it turns bitter.</p></div>
+</div></div>
+<script type="module">
+// What the number means, from this value up. A knob that only shows a number leaves the thinking to the person.
+const MEANS = [[60, 'The best shaded green', 'Ninety seconds, little water, and the same leaves twice more.'], [70, 'White tea', 'Four minutes. It is hard to spoil.'], [76, 'Green tea', 'Two minutes. Hotter than this and it turns bitter.'], [86, 'Oolong', 'Three minutes, and up to five more cups from the same leaves.'], [94, 'Black tea, or with milk', 'Just off the boil. Four minutes, five with milk.'], [99, 'Herbs and ginger', 'A full boil, and ten minutes with the lid on.']];
+for (const d of document.querySelectorAll('.c-dial')) {
+  const ring = d.querySelector('.ring'), input = d.querySelector('input'), n = d.querySelector('.n'), svg = d.querySelector('svg'), h = d.querySelector('h3'), p = d.querySelector('.means p'), min = +input.min, max = +input.max, count = max - min + 1;
+  svg.innerHTML = Array.from({ length: count }, (_, i) => `<line x1="50" y1="${(min + i) % 10 ? 4.500 : 1}" x2="50" y2="9.500" transform="rotate(${-135 + 270 * i / (count - 1)} 50 50)"/>`).join(''); const lines = [...svg.children];
+  const paint = () => { const v = +input.value, m = MEANS.findLast((x) => v >= x[0]); ring.style.setProperty('--at', (v - min) / (max - min)); n.textContent = `${v}°`; lines.forEach((l, i) => l.classList.toggle('on', i <= v - min)); h.textContent = m[1]; p.textContent = m[2]; input.ariaValueText = `${v} degrees, ${m[1]}`; };
+  input.addEventListener('input', paint); input.addEventListener('keydown', (e) => { const by = { PageUp: 5, PageDown: -5 }[e.key]; if (by) { e.preventDefault(); input.value = +input.value + by; paint(); } }); paint();
+  // The angle under the finger. In the gap at the bottom it stays at whichever end it came from.
+  const turn = (e, first) => { const r = ring.getBoundingClientRect(), a = Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI, was = +input.value; let to = Math.abs(a) > 135 ? (was - min < (max - min) / 2 ? 0 : 1) : (a + 135) / 270; if (first && Math.abs(a) > 135) to = a < 0 ? 0 : 1; if (!first && Math.abs(to - (was - min) / (max - min)) > 0.6) return; input.value = Math.round(min + to * (max - min)); paint(); };
+  let grab = 0, held = false;
+  ring.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); held = true; ring.setPointerCapture(e.pointerId); const r = ring.getBoundingClientRect(); grab = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) > r.width * 0.36; if (grab) turn(e, true); ring.classList.add('held'); input.focus({ focusVisible: false }); });
+  ring.addEventListener('pointermove', (e) => { if (held) turn(e); });
+  for (const t of ['pointerup', 'pointercancel']) ring.addEventListener(t, () => { if (!held) return; held = false; ring.classList.remove('held'); input.dispatchEvent(new Event('change', { bubbles: true })); });
+}
+</script>

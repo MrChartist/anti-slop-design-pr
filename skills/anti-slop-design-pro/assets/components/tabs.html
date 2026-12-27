@@ -11,7 +11,7 @@ keys: arrows, Home and End move and select; Tab goes into the panel
 .c-tabs [role=tab],.c-tabs .over span{flex:none;display:grid;place-items:center;min-height:44px;padding:0 var(--space-3);border:0;background:none;color:inherit;font:inherit;font-weight:600;white-space:nowrap}
 .c-tabs [role=tab]{cursor:pointer}
 .c-tabs [role=tab]:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:var(--radius-control)}
-.c-tabs .over{position:absolute;top:0;left:0;display:flex;background:var(--accent);color:var(--accent-ink);pointer-events:none;clip-path:inset(4px var(--r,100%) 4px var(--l,0) round var(--radius-control));transition:clip-path var(--t-panel) var(--ease-move)}
+.c-tabs .over{position:absolute;top:0;left:0;display:flex;background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));pointer-events:none;clip-path:inset(4px var(--r,100%) 4px var(--l,0) round var(--radius-control));transition:clip-path var(--t-panel) var(--ease-move)}
 .c-tabs [role=tabpanel]{padding:var(--space-3) 0;max-width:60ch}
 .c-tabs [role=tabpanel]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.c-tabs .over{transition:none}}

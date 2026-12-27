@@ -370,12 +370,12 @@ function oklchToRgbRaw({ l, c, h }) {
   const a = c * Math.cos(h * Math.PI / 180);
   const b = c * Math.sin(h * Math.PI / 180);
   const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const M2 = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
   return [
-    4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S,
-    -1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S,
-    -0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S
+    4.0767416621 * L - 3.3077115913 * M2 + 0.2309699292 * S,
+    -1.2684380046 * L + 2.6097574011 * M2 - 0.3413193965 * S,
+    -0.0041960863 * L - 0.7034186147 * M2 + 1.707614701 * S
   ];
 }
 function oklchToRgb({ l, c, h }) {
@@ -395,11 +395,11 @@ function oklchToRgb({ l, c, h }) {
 function rgbToOklch([r, g, b]) {
   const [R2, G, B2] = [toLin(r), toLin(g), toLin(b)];
   const L = Math.cbrt(0.4122214708 * R2 + 0.5363325363 * G + 0.0514459929 * B2);
-  const M = Math.cbrt(0.2119034982 * R2 + 0.6806995451 * G + 0.1073969566 * B2);
+  const M2 = Math.cbrt(0.2119034982 * R2 + 0.6806995451 * G + 0.1073969566 * B2);
   const S = Math.cbrt(0.0883024619 * R2 + 0.2817188376 * G + 0.6299787005 * B2);
-  const l = 0.2104542553 * L + 0.793617785 * M - 0.0040720468 * S;
-  const a = 1.9779984951 * L - 2.428592205 * M + 0.4505937099 * S;
-  const bb = 0.0259040371 * L + 0.7827717662 * M - 0.808675766 * S;
+  const l = 0.2104542553 * L + 0.793617785 * M2 - 0.0040720468 * S;
+  const a = 1.9779984951 * L - 2.428592205 * M2 + 0.4505937099 * S;
+  const bb = 0.0259040371 * L + 0.7827717662 * M2 - 0.808675766 * S;
   const c = Math.hypot(a, bb);
   let h = Math.atan2(bb, a) * 180 / Math.PI;
   if (h < 0) h += 360;
@@ -572,13 +572,13 @@ function palette(ground, hue, accentHue) {
   }
   const field = hex(raw.field);
   const fieldInk = solve(on(field, hue), field, 4.6) ?? on(field, hue);
-  const line = solve({ ...raw.ink, c: raw.ink.c * 0.5, l: raw.ground.l + (dark ? 0.14 : -0.14) }, g, 1.25) ?? muted;
+  const line2 = solve({ ...raw.ink, c: raw.ink.c * 0.5, l: raw.ground.l + (dark ? 0.14 : -0.14) }, g, 1.25) ?? muted;
   const tokens = {
     ground: g,
     surface: s,
     ink: hex(inkC),
     muted: hex(muted),
-    line: hex(line),
+    line: hex(line2),
     accent: hex(accent),
     "accent-ink": hex(accentInk),
     field,
@@ -702,17 +702,17 @@ function yaml(text2, odd = []) {
   const root = {}, stack2 = [[-1, root]];
   for (const raw of text2.split(/\r?\n/)) {
     if (!raw.trim() || /^\s*#/.test(raw)) continue;
-    const at3 = raw.search(/\S/), line = raw.trim();
+    const at3 = raw.search(/\S/), line2 = raw.trim();
     while (stack2.at(-1)[0] >= at3) stack2.pop();
     const top = stack2.at(-1)[1];
-    if (line.startsWith("- ")) {
+    if (line2.startsWith("- ")) {
       const list2 = stack2.at(-1)[2] ||= [];
-      list2.push(bare(line.slice(2)));
+      list2.push(bare(line2.slice(2)));
       continue;
     }
-    const m = /^("[^"]+"|'[^']+'|[^:\s][^:]*):(?:\s+(.*))?$/.exec(line);
+    const m = /^("[^"]+"|'[^']+'|[^:\s][^:]*):(?:\s+(.*))?$/.exec(line2);
     if (!m) {
-      odd.push(line.slice(0, 60));
+      odd.push(line2.slice(0, 60));
       continue;
     }
     const k = bare(m[1]);
@@ -721,7 +721,7 @@ function yaml(text2, odd = []) {
       const o = {};
       top[k] = o;
       stack2.push([at3, o]);
-    } else if (/^[{[|>&*]/.test(m[2])) odd.push(line.slice(0, 60));
+    } else if (/^[{[|>&*]/.test(m[2])) odd.push(line2.slice(0, 60));
     else top[k] = bare(m[2]);
   }
   return root;
@@ -908,7 +908,7 @@ var init_houses = __esm({
   "skills/anti-slop-design-pro/scripts/lib/houses.mjs"() {
     init_designmd();
     init_color();
-    T = (ground, surface, ink2, muted, line, accent, accentInk, field, fieldInk) => ({ ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk });
+    T = (ground, surface, ink2, muted, line2, accent, accentInk, field, fieldInk) => ({ ground, surface, ink: ink2, muted, line: line2, accent, "accent-ink": accentInk, field, "field-ink": fieldInk });
     F = (family2, fallback, css) => ({ family: family2, fallback, css });
     APPLE = F("-apple-system", 'BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif');
     HOUSES = [
@@ -1383,15 +1383,15 @@ function chain(s, i) {
   }
 }
 function lintSwift(src, hit) {
-  const bare2 = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[^:"])\/\/[^\n]*/g, (m, a) => a + blank(m.slice(a.length)));
-  const code = bare2.replace(/#Preview[^{]*\{/g, (m) => m), s = code.replace(/"(?:\\.|[^"\\\n])*"/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`);
+  const bare3 = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[^:"])\/\/[^\n]*/g, (m, a) => a + blank(m.slice(a.length)));
+  const code = bare3.replace(/#Preview[^{]*\{/g, (m) => m), s = code.replace(/"(?:\\.|[^"\\\n])*"/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`);
   if (!/import SwiftUI|:\s*(?:some )?View\b/.test(s)) return;
   const previews = [];
   each2(s, /#Preview[^{]*\{|PreviewProvider\s*\{/g, (m, i) => previews.push([i, close(s, i + m[0].length - 1)]));
   const live = (i) => !previews.some(([a, b]) => i > a && i < b);
-  const line = (i) => src.slice(src.lastIndexOf("\n", i) + 1, src.indexOf("\n", i) < 0 ? void 0 : src.indexOf("\n", i)).trim();
+  const line2 = (i) => src.slice(src.lastIndexOf("\n", i) + 1, src.indexOf("\n", i) < 0 ? void 0 : src.indexOf("\n", i)).trim();
   const on = (id, re2, ok2 = () => true) => each2(s, re2, (m, i) => {
-    if (live(i) && ok2(m, i)) hit(id, i, line(i));
+    if (live(i) && ok2(m, i)) hit(id, i, line2(i));
   });
   on("swift-gradient-hero", /Gradient\([^)\]]*?colors:\s*\[\s*(?:Color)?\.(?!black|white|clear)(\w+)[^,\]]*,\s*(?:Color)?\.(?!black|white|clear|\1\b)\w+/g);
   each2(s, /\bHStack\b[^{\n]*\{/g, (m, i) => {
@@ -1404,7 +1404,7 @@ function lintSwift(src, hit) {
   on("swift-tinted-tile", /\.background\((?:\w+\.)*\w+\.opacity\(0?\.(?:0[89]|1\d?|2\d?)\)(?:,\s*in:|\)\s*\.(?:cornerRadius|clipShape))/g);
   each2(s, /\bButton\b\s*[({]/g, (m, i) => {
     const c = chain(s, i), label = c.replace(/^Button\s*\([^)]*\)\s*\{[^{}]*\}\s*(?=label:)/, "");
-    if (live(i) && /\.frame\(maxWidth:\s*\.infinity/.test(label) && /\.background\([^\n]*(?:in:|\)\s*\.(?:cornerRadius|clipShape)\()/.test(label) && !/\.buttonStyle\(\s*(?!\.plain)/.test(c)) hit("swift-painted-button", i, line(i));
+    if (live(i) && /\.frame\(maxWidth:\s*\.infinity/.test(label) && /\.background\([^\n]*(?:in:|\)\s*\.(?:cornerRadius|clipShape)\()/.test(label) && !/\.buttonStyle\(\s*(?!\.plain)/.test(c)) hit("swift-painted-button", i, line2(i));
   });
   if (/\bScrollView\b/.test(s) && !/navigationTitle|\.toolbar\b|navigationBarTitle/.test(s)) on("swift-no-app", /\.font\(\.largeTitle/g);
   on("swift-grey-rows", /\.background\(Color\(\.(?:systemGray[56]|secondarySystemBackground)\)\)\s*\.(?:cornerRadius|clipShape)/g);
@@ -1425,10 +1425,10 @@ function lintSwift(src, hit) {
   }
   each2(s, /\b(?:List|ForEach|LazyVStack|LazyVGrid|LazyHStack)\b[^{\n]*\{/g, (m, i) => {
     const a = i + m[0].length - 1, body = s.slice(a, close(s, a)), g = body.indexOf(".glassEffect(");
-    if (g >= 0 && live(i)) hit("swift-glass-content", a + g, line(a + g));
+    if (g >= 0 && live(i)) hit("swift-glass-content", a + g, line2(a + g));
   });
   each2(s, /\bButton\b\s*[({]/g, (m, i) => {
-    const c = chain(s, i), rest = bare2.slice(i, i + c.length);
+    const c = chain(s, i), rest = bare3.slice(i, i + c.length);
     if (!live(i) || !/\bImage\(\s*systemName:/.test(c) || /\bText\(|\bLabel\(|accessibilityLabel|accessibilityHidden|\bButton\(\s*(?:"|LocalizedStringKey|String|\w+(?:\.\w+)*\s*,)/.test(c)) return;
     if (/\b(?!Image|Button|Circle|Rectangle|RoundedRectangle|Capsule|ZStack|HStack|VStack|Group|Color|Spacer|Task|Font|Animation|UIImpactFeedbackGenerator|Edge|EdgeInsets)[A-Z]\w+\(/.test(c.replace(/^Button\s*\([^)]*\)|^Button\s*\{[^{}]*\}/, ""))) return;
     hit("swift-unnamed-button", i, (/systemName:\s*("[^"]*"|\w+)/.exec(rest) || [])[1]);
@@ -1562,10 +1562,10 @@ function lintSource(src, name = "input.html", opts = {}) {
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
     }
     if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
-    const sh = resolve9(decl(r.body, "box-shadow"));
-    if (sh) {
-      for (const part of sh.split(/,(?![^(]*\))/)) {
-        const px3 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
+    const sh2 = resolve9(decl(r.body, "box-shadow"));
+    if (sh2) {
+      for (const part of layers(sh2)) {
+        const px3 = (bare2(part).match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
         const col = colours2(part)[0];
         if (px3[0] === 0 && px3[1] === 0 && px3[2] >= 12 && col && col.c > 0.08) hit("glow-shadow", r.at, `${r.sel} ${part}`);
         if (Math.abs(px3[0]) >= 3 && Math.abs(px3[1]) >= 3 && (px3[2] ?? 0) === 0 && !/inset/.test(part)) hit("kit-brutalism", r.at, `${r.sel} ${part}`);
@@ -1759,7 +1759,7 @@ function finish(list2, src, at3, config2 = {}) {
   const out = list2.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
   return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
 }
-var hardEdge, EXT, STOCK, VIOLET_NAMES, VOID, lineAt, blank2, textOf, decl, COLOR, colours2, WAIVABLE_FLOOR;
+var hardEdge, EXT, STOCK, VIOLET_NAMES, VOID, lineAt, blank2, textOf, decl, COLOR, colours2, layers, bare2, WAIVABLE_FLOOR;
 var init_lint = __esm({
   "skills/anti-slop-design-pro/scripts/lib/lint.mjs"() {
     init_rules();
@@ -1803,6 +1803,25 @@ var init_lint = __esm({
         return null;
       }
     }).filter(Boolean);
+    layers = (v) => {
+      const out = [""];
+      let deep = 0;
+      for (const ch of v) {
+        if (ch === "(") deep++;
+        else if (ch === ")") deep--;
+        if (ch === "," && !deep) out.push("");
+        else out[out.length - 1] += ch;
+      }
+      return out;
+    };
+    bare2 = (v) => {
+      let was;
+      do {
+        was = v;
+        v = v.replace(/[a-z-]+\([^()]*\)/gi, "");
+      } while (v !== was);
+      return v.replace(COLOR, "");
+    };
     WAIVABLE_FLOOR = /* @__PURE__ */ new Set(["layout-animation"]);
   }
 });
@@ -2292,7 +2311,7 @@ async function paint(page, m) {
     });
   }
 }
-function judge(m, phone, bare2) {
+function judge(m, phone, bare3) {
   const out = [];
   const hit = (id, sample, count = 1, view) => out.push({ id, count, sample: sample && String(sample).slice(0, 260), ...view ? { view } : {} });
   const list2 = (a) => [...new Set(a)].slice(0, 3).join(" | ");
@@ -2311,7 +2330,7 @@ function judge(m, phone, bare2) {
   if (phone?.small.length) hit("small-target", list2(phone.small), phone.small.length, "phone");
   if (m.unnamed.length) hit("unnamed-button", list2(m.unnamed), m.unnamed.length);
   if (m.fields.length) hit("unlabelled-field", list2(m.fields), m.fields.length);
-  if (bare2 && bare2.all > 200 && bare2.unseen > bare2.all * 0.25) hit("hidden-at-rest", `${Math.round(100 * bare2.unseen / bare2.all)}% of the text on the page is transparent with scripts off`);
+  if (bare3 && bare3.all > 200 && bare3.unseen > bare3.all * 0.25) hit("hidden-at-rest", `${Math.round(100 * bare3.unseen / bare3.all)}% of the text on the page is transparent with scripts off`);
   const { surf } = m;
   const vio = surf.gradients.filter((g) => g.stops.length > 1 && g.stops.some((c) => c[3] > 0.3 && isAiViolet(ok(c))));
   if (vio.length) hit("ai-gradient", list2(vio.map((g) => g.n)), vio.length);
@@ -2615,8 +2634,8 @@ function finish2() {
       if (r.cssRules?.length) walk(r.cssRules);
     }
   };
-  for (const sh of document.styleSheets) try {
-    walk(sh.cssRules);
+  for (const sh2 of document.styleSheets) try {
+    walk(sh2.cssRules);
   } catch {
   }
   const shows = rules.filter((r) => {
@@ -2799,11 +2818,11 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
       await ctx.close();
       return r;
     };
-    const [m, ph, bare2] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
+    const [m, ph, bare3] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
     const source = url2.startsWith("file:") ? lintSource(readFileSync6(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
-    const findings = applyWaivers([...crash, ...judge(m, ph, bare2), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
+    const findings = applyWaivers([...crash, ...judge(m, ph, bare3), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
     return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
   } finally {
     await browser.close();
@@ -2939,8 +2958,8 @@ function roles(m) {
   const given = m.acts.find(([k]) => k.startsWith(`fill|${accent}|`))?.[0].split("|")[2];
   const accentInk = given && given !== "null" && contrast(given, accent) >= 4.5 ? given : contrast("#ffffff", accent) >= contrast("#111111", accent) ? "#ffffff" : "#111111";
   const field = m.fills.find(([c, n]) => c !== ground && c !== surface && n > area * 0.01 && (L(c).c > 0.05 || Math.abs(L(c).l - L(ground).l) > 0.4))?.[0] || accent, fieldInk = contrast("#ffffff", field) >= contrast("#111111", field) ? "#ffffff" : "#111111";
-  const line = m.lines.map(([c]) => c).find((c) => c && contrast(c, ground) > 1.08 && contrast(c, ground) < 3) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.14 : -0.12), c: Math.min(0.02, L(ground).c) });
-  const t2 = { ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk };
+  const line2 = m.lines.map(([c]) => c).find((c) => c && contrast(c, ground) > 1.08 && contrast(c, ground) < 3) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.14 : -0.12), c: Math.min(0.02, L(ground).c) });
+  const t2 = { ground, surface, ink: ink2, muted, line: line2, accent, "accent-ink": accentInk, field, "field-ink": fieldInk };
   for (const [a, b, min] of PAIRS) if (contrast(t2[a], t2[b]) < min) {
     const was = t2[a], c = L(was), up = L(t2[b]).l < 0.55 ? 1 : -1, s = solve(c, t2[b], min + 0.05, up) ?? solve(c, t2[b], min + 0.05, -up);
     if (s) {
@@ -3919,7 +3938,7 @@ function defineLazyInternal(inst, key, compute) {
     }
   });
 }
-function installLazyProp(inst, key, make, enumerable) {
+function installLazyProp(inst, key, make2, enumerable) {
   const proto = claim(inst, key);
   if (!proto)
     return;
@@ -3928,7 +3947,7 @@ function installLazyProp(inst, key, make, enumerable) {
     get() {
       const desc = { configurable: true, writable: true, enumerable, value: void 0 };
       Object.defineProperty(this, key, desc);
-      desc.value = make(this);
+      desc.value = make2(this);
       Object.defineProperty(this, key, desc);
       return desc.value;
     },
@@ -4106,12 +4125,12 @@ var $ZodError = $constructor("$ZodError", initializer);
 var $ZodRealError = $constructor("$ZodError", initializer, void 0, {
   Parent: Error
 });
-function node(obj, key, make) {
+function node(obj, key, make2) {
   if (!Object.prototype.hasOwnProperty.call(obj, key)) {
     if (key === "__proto__") {
-      Object.defineProperty(obj, key, { value: make(), writable: true, enumerable: true, configurable: true });
+      Object.defineProperty(obj, key, { value: make2(), writable: true, enumerable: true, configurable: true });
     } else {
-      obj[key] = make();
+      obj[key] = make2();
     }
   }
   return obj[key];
@@ -4731,8 +4750,8 @@ var Doc = class {
     const lines2 = content2.split("\n").filter((x) => x);
     const minIndent = Math.min(...lines2.map((x) => x.length - x.trimStart().length));
     const dedented = lines2.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
-    for (const line of dedented) {
-      this.content.push(line);
+    for (const line2 of dedented) {
+      this.content.push(line2);
     }
   }
   compile() {
@@ -5499,15 +5518,15 @@ function handleCatchall(proms, input, payload, ctx, def, inst, abortEarly) {
 var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   $ZodType.init(inst, def);
   const desc = Object.getOwnPropertyDescriptor(def, "shape");
-  const sh = desc?.get ? desc.get.raw : def.shape ?? {};
-  if (sh) {
+  const sh2 = desc?.get ? desc.get.raw : def.shape ?? {};
+  if (sh2) {
     const get2 = () => {
-      const newSh = { ...sh };
+      const newSh = { ...sh2 };
       Object.defineProperty(def, "shape", { value: newSh });
       get2.raw = newSh;
       return newSh;
     };
-    get2.raw = sh;
+    get2.raw = sh2;
     Object.defineProperty(def, "shape", { get: get2 });
   }
   const _normalized = cached(() => normalizeDef(def));
@@ -6597,10 +6616,10 @@ function isRecursive(inst, stack2, resolve9) {
         result = answer;
     }
   };
-  const shape = (sh, spread) => {
+  const shape = (sh2, spread) => {
     let answer = NONE;
-    for (const key of Reflect.ownKeys(sh)) {
-      const desc = Object.getOwnPropertyDescriptor(sh, key);
+    for (const key of Reflect.ownKeys(sh2)) {
+      const desc = Object.getOwnPropertyDescriptor(sh2, key);
       if (spread && !desc.enumerable)
         continue;
       const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve9) : NONE;
@@ -8811,12 +8830,12 @@ function toJSONSchema(input, params) {
 
 // node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
-function _lazyMethod(proto, key, make) {
+function _lazyMethod(proto, key, make2) {
   Object.defineProperty(proto, key, {
     configurable: true,
     enumerable: false,
     get() {
-      const value = make(this);
+      const value = make2(this);
       Object.defineProperty(this, key, { value, configurable: true, writable: true });
       return value;
     },
@@ -16571,9 +16590,9 @@ var ReadBuffer = class {
       this._length -= index + 1;
       this._scanned = 0;
       this._buffer = this._length > 0 ? this._buffer.subarray(index + 1) : void 0;
-      const line = bytes2.toString("utf8", 0, index).replace(/\r$/, "");
+      const line2 = bytes2.toString("utf8", 0, index).replace(/\r$/, "");
       try {
-        return deserializeMessage(line);
+        return deserializeMessage(line2);
       } catch (error2) {
         if (error2 instanceof SyntaxError) continue;
         throw error2;
@@ -16587,8 +16606,8 @@ var ReadBuffer = class {
     this._scanned = 0;
   }
 };
-function deserializeMessage(line) {
-  return JSONRPCMessageSchema.parse(JSON.parse(line));
+function deserializeMessage(line2) {
+  return JSONRPCMessageSchema.parse(JSON.parse(line2));
 }
 function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
@@ -16810,7 +16829,7 @@ var PerRequestHTTPServerTransport = class {
   */
   writeCommentFrame(comment) {
     if (this._closed || this._sse === void 0 || this._sse.closed) return;
-    const frame = comment.split("\n").map((line) => `: ${line}`).join("\n");
+    const frame = comment.split("\n").map((line2) => `: ${line2}`).join("\n");
     this.writeFrame(`${frame}
 
 `);
@@ -17137,7 +17156,7 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
   };
   exports.ValueScopeName = ValueScopeName;
-  const line = (0, code_1._)`\n`;
+  const line2 = (0, code_1._)`\n`;
   var ValueScope = class extends Scope {
     constructor(opts) {
       super(opts);
@@ -17145,7 +17164,7 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
       this._scope = opts.scope;
       this.opts = {
         ...opts,
-        _n: opts.lines ? line : code_1.nil
+        _n: opts.lines ? line2 : code_1.nil
       };
     }
     get() {
@@ -26536,6 +26555,204 @@ import { readFileSync as readFileSync4 } from "node:fs";
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
+// skills/anti-slop-design-pro/scripts/lib/makes.mjs
+var mix = (a, n, b) => `color-mix(in oklab,${a},${b} ${n}%)`;
+var sh = (n) => `color-mix(in srgb,color-mix(in oklab,var(--ground) 22%,#000) ${n}%,transparent)`;
+var li = (n) => `rgb(255 255 255/${n / 100})`;
+var line = `0 0 0 1px color-mix(in oklab,var(--ink) 20%,transparent)`;
+var lift = (n) => `oklch(from var(--surface) min(1,calc(l + ${n})) c h)`;
+var MAKE_VARS = ["btn-clip", "btn-in", "btn-drop", "btn-bg", "btn-ink", "btn-sheen", "btn-rest", "btn-over", "btn-down", "btn-blur", "key-bg", "key-sheen", "key-rest", "key-over", "key-down", "key-edge", "key-ink", "bare-bg"];
+var M = (id, name, o) => ({ id, name, ...o, set: { ...o.set["key-bg"] && { "key-ink": "var(--ink)" }, ...o.set } });
+var MAKES = [
+  M("flat", "Printed flat", {
+    tags: ["civic", "news", "publishing", "plain"],
+    deal: true,
+    says: "Ink on the page. The colour alone says press me; the press shrinks it.",
+    use: "Pages with few buttons and strong colour. Most big companies are here.",
+    fails: "The second button is a thin outline among other outlines. Then nobody finds it: give it a make that stands up.",
+    set: {}
+  }),
+  M("key", "A key", {
+    tags: ["tool", "product", "retail", "home", "service"],
+    deal: true,
+    says: "Stands a little off the page, lit from above. It goes down when pressed and its shadow goes with it.",
+    use: "Apps used all day, toolbars, anything with several second buttons on one screen.",
+    fails: "Cards and panels get the same shadow. Then everything looks pressable, and nothing does.",
+    set: {
+      "btn-clip": "none",
+      "btn-in": "-1px",
+      "btn-drop": "1.5px",
+      "btn-sheen": `linear-gradient(${li(17)},transparent 26%,transparent 74%,rgb(0 0 0/.12))`,
+      "btn-rest": `inset 0 1px 0 ${li(34)},inset 0 -1px 0 rgb(0 0 0/.2),0 1px 1px ${sh(30)},0 3px 5px -1px ${sh(24)},0 9px 14px -8px ${sh(38)}`,
+      "btn-over": `inset 0 1px 0 ${li(44)},inset 0 -1px 0 rgb(0 0 0/.2),0 1px 1px ${sh(30)},0 5px 9px -2px ${sh(28)},0 14px 20px -9px ${sh(42)}`,
+      "btn-down": `inset 0 2px 5px rgb(0 0 0/.34),inset 0 0 0 1px rgb(0 0 0/.14),0 0 0 ${sh(0)}`,
+      "key-bg": "var(--surface)",
+      "key-edge": "transparent",
+      "key-sheen": `linear-gradient(${lift(0.05)},transparent 30%,transparent 72%,${sh(5)})`,
+      "key-rest": `inset 0 1px 0 ${lift(0.14)},${line},0 1px 1px ${sh(16)},0 3px 5px -1px ${sh(15)},0 9px 14px -8px ${sh(26)}`,
+      "key-over": `inset 0 1px 0 ${lift(0.2)},${line},0 1px 1px ${sh(16)},0 5px 9px -2px ${sh(18)},0 14px 20px -9px ${sh(30)}`,
+      "key-down": `inset 0 2px 5px ${sh(26)},${line}`
+    }
+  }),
+  M("block", "A block with a side", {
+    tags: ["play", "food", "event", "kids", "sport", "bold"],
+    deal: true,
+    says: "You can see how thick it is. Pressing pushes it in until the side is gone.",
+    use: "Games, learning, food, a till: places where pressing is the fun part, and thumbs are quick.",
+    fails: "The side is black instead of a darker shade of the face, or it is offset to one corner. That is a costume.",
+    set: {
+      "btn-clip": "none",
+      "btn-in": "-1px",
+      "btn-drop": "4px",
+      "btn-rest": `0 5px 0 ${mix("var(--accent)", 34, "#000")}`,
+      "btn-over": `0 5px 0 ${mix("var(--accent)", 34, "#000")}`,
+      "btn-down": `0 1px 0 ${mix("var(--accent)", 34, "#000")}`,
+      "key-bg": "var(--surface)",
+      "key-edge": mix("var(--surface)", 34, "var(--ink)"),
+      "key-rest": `0 5px 0 ${mix("var(--surface)", 34, "var(--ink)")}`,
+      "key-over": `0 5px 0 ${mix("var(--surface)", 34, "var(--ink)")}`,
+      "key-down": `0 1px 0 ${mix("var(--surface)", 34, "var(--ink)")}`
+    }
+  }),
+  M("lacquer", "Lacquer", {
+    tags: ["fashion", "property", "music", "night", "culture", "product"],
+    deal: true,
+    says: "The main button is the darkest, shiniest thing on the page: one coat of the ink colour, with a window reflected in it.",
+    use: "Calm pages where the accent is busy elsewhere, in the pictures or the chart.",
+    fails: "There are three of them. One lacquered thing in a tray of pale ones is the whole idea.",
+    set: {
+      "btn-clip": "none",
+      "btn-in": "-1px",
+      "btn-drop": "1.5px",
+      "btn-bg": "var(--ink)",
+      "btn-ink": "var(--ground)",
+      "btn-sheen": `radial-gradient(120% 60% at 50% -22%,color-mix(in oklab,var(--ground) 46%,transparent),transparent 72%)`,
+      "btn-rest": `inset 0 1px 0 color-mix(in oklab,var(--ground) 42%,transparent),inset 0 -2px 3px rgb(0 0 0/.35),0 2px 3px ${sh(30)},0 8px 14px -5px ${sh(44)}`,
+      "btn-over": `inset 0 1px 0 color-mix(in oklab,var(--ground) 60%,transparent),inset 0 -2px 3px rgb(0 0 0/.35),0 2px 3px ${sh(30)},0 12px 20px -6px ${sh(50)}`,
+      "btn-down": `inset 0 3px 6px rgb(0 0 0/.6),0 1px 0 ${sh(10)}`,
+      "key-bg": "var(--surface)",
+      "key-edge": "transparent",
+      "key-rest": `${line},0 1px 2px ${sh(12)}`,
+      "key-over": `${line},0 3px 7px -1px ${sh(20)}`,
+      "key-down": `${line},inset 0 2px 4px ${sh(22)}`
+    }
+  }),
+  M("lit", "Lit from below", {
+    tags: ["night", "music", "event", "travel", "tech"],
+    deal: true,
+    says: "Light comes up from the lower edge in the button\u2019s own colour, and floods when it is pressed.",
+    use: "Dark pages, a player, a camera, a game lobby. One button, the one that starts it.",
+    fails: "The light is a second hue, or it leaks out as a glow around the button. Light stays inside the glass.",
+    set: {
+      "btn-clip": "none",
+      "btn-in": "-1px",
+      "btn-drop": "1px",
+      "btn-sheen": `radial-gradient(64% 46% at 50% 108%,${mix("var(--accent)", 78, "#fff")},transparent)`,
+      "btn-rest": `inset 0 0 0 1px ${mix("var(--accent)", 22, "#fff")},inset 0 1px 0 ${li(26)},0 6px 14px -8px ${sh(70)}`,
+      "btn-over": `inset 0 0 0 1.5px ${mix("var(--accent)", 55, "#fff")},inset 0 1px 0 ${li(40)},0 8px 18px -8px ${sh(76)}`,
+      "btn-down": `inset 0 0 0 1.5px ${mix("var(--accent)", 70, "#fff")},inset 0 -7px 8px -5px ${mix("var(--accent)", 80, "#fff")}`,
+      "key-bg": `color-mix(in oklab,var(--surface),var(--ink) 5%)`,
+      "key-edge": "transparent",
+      "key-rest": `inset 0 0 0 1px color-mix(in oklab,var(--ink) 26%,transparent),inset 0 -5px 7px -6px color-mix(in oklab,var(--ink) 60%,transparent)`,
+      "key-over": `inset 0 0 0 1px color-mix(in oklab,var(--ink) 55%,transparent),inset 0 -6px 8px -5px color-mix(in oklab,var(--ink) 80%,transparent)`,
+      "key-down": `inset 0 0 0 1.5px var(--ink)`
+    }
+  }),
+  M("moulded", "Moulded from the page", {
+    tags: ["home", "health", "audio"],
+    says: "Same material as what it lies in, pushed up from behind. Only light and shade draw it.",
+    use: "One small set of controls on one calm mid-light surface: a thermostat, a player, a remote.",
+    fails: "A whole page of it, or a pure white page, where the light side cannot show. The shape alone is faint, so the label must be full strength.",
+    set: {
+      "btn-clip": "none",
+      "btn-in": "-1px",
+      "btn-drop": "0px",
+      "btn-sheen": `linear-gradient(145deg,${li(14)},transparent 40%,transparent 62%,rgb(0 0 0/.1))`,
+      "btn-rest": `inset 1px 1px 1px ${li(38)},inset -1px -1px 1px rgb(0 0 0/.18),-3px -3px 7px ${lift(0.075)},4px 5px 10px ${sh(30)}`,
+      "btn-over": `inset 1px 1px 1px ${li(46)},inset -1px -1px 1px rgb(0 0 0/.18),-4px -4px 9px ${lift(0.075)},6px 7px 14px ${sh(34)}`,
+      "btn-down": `inset 3px 3px 7px rgb(0 0 0/.34),inset -2px -2px 5px ${li(16)}`,
+      "key-bg": `color-mix(in oklab,var(--surface),var(--ink) 3%)`,
+      "key-edge": "color-mix(in oklab,var(--ink) 12%,transparent)",
+      "key-rest": `inset 1px 1px 1px ${lift(0.12)},-3px -3px 7px ${lift(0.075)},4px 5px 10px ${sh(22)}`,
+      "key-over": `inset 1px 1px 1px ${lift(0.16)},-4px -4px 9px ${lift(0.075)},6px 7px 14px ${sh(28)}`,
+      "key-down": `inset 3px 3px 7px ${sh(28)},inset -3px -3px 6px ${lift(0.07)}`
+    }
+  }),
+  M("glass", "Glass", {
+    tags: [],
+    says: "You see what is behind, bent and softened, and a bright rim where the edge catches light.",
+    use: "Only floating over a picture, a map or a video, where covering it would be a loss. Few, and round.",
+    fails: "There is nothing behind it. On a plain page glass is a grey button with extra steps.",
+    set: {
+      "btn-clip": "none",
+      "btn-in": "-1px",
+      "btn-drop": "1px",
+      "btn-blur": "blur(14px) saturate(1.5)",
+      "bare-bg": "color-mix(in srgb,var(--surface) 95%,transparent)",
+      "btn-bg": "color-mix(in srgb,var(--accent) 90%,transparent)",
+      "btn-sheen": `linear-gradient(${li(20)},transparent 24%)`,
+      "btn-rest": `inset 0 1px 1px ${li(70)},inset 0 0 0 1px ${li(24)},inset 0 -5px 8px -6px ${li(50)},0 4px 14px -4px ${sh(40)}`,
+      "btn-over": `inset 0 1px 1px ${li(85)},inset 0 0 0 1px ${li(40)},inset 0 -6px 9px -5px ${li(65)},0 6px 18px -4px ${sh(46)}`,
+      "btn-down": `inset 0 2px 5px rgb(0 0 0/.3),inset 0 0 0 1px ${li(40)}`,
+      "key-bg": "color-mix(in srgb,var(--surface) 80%,transparent)",
+      "key-edge": "transparent",
+      "key-sheen": `linear-gradient(${li(26)},transparent 26%)`,
+      "key-rest": `inset 0 1px 1px ${li(85)},inset 0 0 0 1px ${li(34)},inset 0 -5px 8px -6px ${li(70)},0 4px 14px -4px ${sh(36)}`,
+      "key-over": `inset 0 1px 1px #fff,inset 0 0 0 1px ${li(55)},inset 0 -6px 9px -5px ${li(85)},0 6px 18px -4px ${sh(42)}`,
+      "key-down": `inset 0 2px 5px ${sh(30)},inset 0 0 0 1px ${li(50)}`
+    }
+  }),
+  M("metal", "Turned metal", {
+    tags: ["hardware", "audio", "watch", "transport"],
+    says: "Brushed, with a cut edge that catches the light. Heavy, exact, and the same in every theme.",
+    use: "Instruments, audio, cameras, machines: where the real thing has metal knobs.",
+    fails: "The product has never been near metal. Then it is a skin.",
+    set: {
+      "btn-clip": "none",
+      "btn-in": "-1px",
+      "btn-drop": "1px",
+      "btn-bg": "#c9cccf",
+      "btn-ink": "#16181a",
+      "btn-sheen": `linear-gradient(97deg,rgb(255 255 255/.6),transparent 22%,rgb(0 0 0/.07) 38%,rgb(255 255 255/.5) 56%,transparent 74%,rgb(0 0 0/.1)),repeating-linear-gradient(90deg,rgb(0 0 0/.035) 0 1px,transparent 1px 3px)`,
+      "btn-rest": `inset 0 1px 0 #fff,inset 0 0 0 1px rgb(0 0 0/.26),0 1px 0 ${li(30)},0 3px 6px -1px ${sh(44)}`,
+      "btn-over": `inset 0 1px 0 #fff,inset 0 0 0 1px rgb(0 0 0/.4),0 1px 0 ${li(30)},0 5px 10px -2px ${sh(50)}`,
+      "btn-down": `inset 0 2px 4px rgb(0 0 0/.42),inset 0 0 0 1px rgb(0 0 0/.36)`,
+      "key-bg": "#35383b",
+      "key-edge": "transparent",
+      "key-sheen": `linear-gradient(${li(10)},transparent 30%)`,
+      "key-rest": `inset 0 1px 0 ${li(28)},inset 0 0 0 1px rgb(0 0 0/.6),0 3px 6px -1px ${sh(44)}`,
+      "key-over": `inset 0 1px 0 ${li(44)},inset 0 0 0 1px rgb(0 0 0/.6),0 5px 10px -2px ${sh(50)}`,
+      "key-down": `inset 0 3px 6px rgb(0 0 0/.7),inset 0 0 0 1px rgb(0 0 0/.6)`,
+      "key-ink": "#f3f4f5"
+    }
+  })
+];
+var HOUSE_MAKE = { macos: "key" };
+var make = (id) => {
+  const m = MAKES.find((x) => x.id === id);
+  if (!m) throw new Error(`No make called \u201C${id}\u201D. There are: ${MAKES.map((x) => x.id).join(", ")}.`);
+  return m;
+};
+var makeVars = (m, all3) => MAKE_VARS.filter((v) => all3 || m.set[v]).map((v) => `  --${v}: ${m.set[v] ?? "initial"};`).join("\n");
+var makeCss = (m, where = ":root") => `/* Buttons: ${m.name.toLowerCase()} */
+${where} {
+${makeVars(m, where !== ":root")}
+}`;
+var makesList = () => `${MAKES.map((m) => `${m.id.padEnd(9)} ${m.says}`).join("\n")}
+
+One in full, with its CSS: antislop buttons key     Every state on one page: antislop buttons sheet
+In a direction: antislop direct "\u2026" --pin make=key`;
+var makeText = (m) => [m.name, `  ${m.says}`, `  for          ${m.use}`, `  goes wrong   ${m.fails}`, "", m.id === "flat" ? "Nothing to add: this is what every part does by itself." : `Add after your tokens. Parts from \`antislop component\` wear it; your own button needs the lines below.
+
+${makeCss(m)}
+
+${OWN}`].join("\n");
+var OWN = `/* your own button */
+.button { background: var(--btn-sheen, linear-gradient(#0000, #0000)) var(--btn-bg, var(--accent)); color: var(--btn-ink, var(--accent-ink)); box-shadow: var(--btn-rest, none); backdrop-filter: var(--btn-blur, none); }
+.button:hover { box-shadow: var(--btn-over, none); }
+.button:active { box-shadow: var(--btn-down, none); translate: 0 var(--btn-drop, 1px); }
+/* second buttons, switches and trays: the same with --key-bg, --key-ink, --key-sheen, --key-rest, --key-over, --key-down */`;
+
 // skills/anti-slop-design-pro/scripts/lib/direct.mjs
 init_voices();
 init_grounds();
@@ -27217,7 +27434,7 @@ function direct(b, log = [], habits = null) {
   const comps = COMPOSITIONS.filter((c) => c.modes.includes(mode) && c.needs.some((n) => material.includes(n)));
   const moves = MOVES.filter((m) => m.modes.includes(mode) && m.needs.some((n) => material.includes(n)));
   if (!comps.length) throw new Error(`No composition works in ${mode} with only ${material.join(", ")}.`);
-  const taken = { voice: /* @__PURE__ */ new Set(), cls: /* @__PURE__ */ new Set(), ground: /* @__PURE__ */ new Set(), surface: /* @__PURE__ */ new Set(), comp: /* @__PURE__ */ new Set(), move: /* @__PURE__ */ new Set(), shape: /* @__PURE__ */ new Set(), motion: /* @__PURE__ */ new Set(), scheme: /* @__PURE__ */ new Set() };
+  const taken = { voice: /* @__PURE__ */ new Set(), cls: /* @__PURE__ */ new Set(), ground: /* @__PURE__ */ new Set(), surface: /* @__PURE__ */ new Set(), comp: /* @__PURE__ */ new Set(), move: /* @__PURE__ */ new Set(), shape: /* @__PURE__ */ new Set(), motion: /* @__PURE__ */ new Set(), scheme: /* @__PURE__ */ new Set(), make: /* @__PURE__ */ new Set() };
   const rutFaces = new Set((habits?.same || []).filter((s) => /display|body/.test(s.trait)).map((s) => s.value)), rutHue = (habits?.same || []).find((s) => s.trait === "hue")?.value;
   const hues = [];
   const out = [];
@@ -27259,6 +27476,9 @@ function direct(b, log = [], habits = null) {
     const { tokens, pairs } = palette(ground, hue, accent);
     roll(`scheme${i}`);
     const scheme = pins.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins.colours] ?? pins.colours), "colours") : pick2(SCHEMES, "colours", taken.scheme);
+    roll(`make${i}`);
+    const made = pins.make ? pinned(MAKES, pins.make, "make") : pick2(MAKES.filter((m) => m.deal), "make", taken.make, (m) => m.id === "lit" ? lch(tokens.ground).l < 0.5 ? 1.5 : -9 : 0);
+    taken.make.add(made.id);
     taken.scheme.add(scheme.id);
     const set = colours(scheme, hue, accent, tokens, rand);
     const raw = ground.make(hue, accent), was = [["accent", raw.accent], ["field", raw.field]].filter(([, c]) => c && unmud(c).h !== c.h).map(([n, c]) => `${n} asked for hue ${Math.round(c.h)}; dark enough to read, that is olive or mud, so it became ${unmud(c).h}. For real yellow or amber use it as a bright ground: --pin ground=field,hue=${Math.round(c.h)}`);
@@ -27270,7 +27490,8 @@ function direct(b, log = [], habits = null) {
       composition: { id: comp.id, name: comp.name, says: comp.say, phone: comp.phone, failsWhen: comp.fails },
       move: { id: move.id, says: move.say, failsWhen: move.fails },
       motion: { id: motion.id, says: motion.say },
-      shape
+      shape,
+      make: { id: made.id, name: made.name, says: made.says }
     });
   }
   const lent = !asked && b.likes ? Object.fromEntries(Object.entries(b.likes).filter(([p]) => !{ colour: pins.ground || pins.colours, type: pins.voice, shape: pins.shape }[p])) : {};
@@ -27297,6 +27518,10 @@ function direct(b, log = [], habits = null) {
     d.motion = lived.motion;
     d.shape = lived.shape;
     d.text = lived.text;
+    if (!pins.make) {
+      const m = MAKES.find((x) => x.id === (HOUSE_MAKE[home.id] || "flat"));
+      d.make = { id: m.id, name: m.name, says: m.says };
+    }
     if (home.dark && pins.theme === "dark") {
       d.ground = { ...lived.ground, tokens: home.dark, dark: void 0, pairs: pairsOf(home.dark) };
       d.colours = { ...d.colours, set: d.colours.dark, dark: void 0 };
@@ -27361,7 +27586,9 @@ ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px2(m * shape.bas
   --t-small: ${beat?.small ?? 170}ms;
   --t-panel: ${beat?.panel ?? 260}ms;
   --t-spring: ${sp?.ms ?? 380}ms;
-}
+${d.make && d.make.id !== "flat" ? `  /* buttons: ${d.make.name.toLowerCase()} */
+${makeVars(MAKES.find((m) => m.id === d.make.id))}
+` : ""}}
 @media (prefers-reduced-motion: reduce) {
   :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; --t-spring: 0ms; }
 }
@@ -27391,7 +27618,7 @@ function verdict(findings, limit = LIMIT) {
   return { pass: floor.length === 0 && over.length === 0, floor, drift: drift2, limit, over };
 }
 function report(findings, name, v = verdict(findings)) {
-  const line = (f3) => {
+  const line2 = (f3) => {
     const r = RULE[f3.id];
     const at3 = f3.line ? `:${f3.line}` : "";
     const n = f3.count > 1 ? ` (${f3.count})` : "";
@@ -27406,7 +27633,7 @@ function report(findings, name, v = verdict(findings)) {
   for (const fam of ["floor", "default", "costume"]) {
     const hits = live.filter((f3) => RULE[f3.id].family === fam).sort((a, b) => RULE[b.id].weight - RULE[a.id].weight);
     if (hits.length) out.push(`
-${{ floor: "Broken for someone (fix all)", default: "Generated-default tells", costume: "Anti-slop-costume tells" }[fam]}`, ...hits.map(line));
+${{ floor: "Broken for someone (fix all)", default: "Generated-default tells", costume: "Anti-slop-costume tells" }[fam]}`, ...hits.map(line2));
   }
   const waived = findings.filter((f3) => f3.waived);
   if (waived.length) out.push("\nAllowed on purpose", ...waived.map((f3) => `  ${f3.id}: ${f3.waived}`));
@@ -27593,7 +27820,7 @@ var MAKE = [
   ["Look, at both sizes", "`antislop look`. On the phone it is a different picture, not a smaller one: crop again, move the words, check nothing covers a face or a whole letter."],
   ["Ask the hard question", "Cover the name. Could a competitor use this tomorrow? Then change the thing, not the styling, and go round again. Two rounds is normal."]
 ];
-var makeText = () => [`A first screen nobody else has`, "", ...MAKE.map(([a, b], i) => `${i + 1}. ${a}
+var makeText2 = () => [`A first screen nobody else has`, "", ...MAKE.map(([a, b], i) => `${i + 1}. ${a}
    ${b}`), "", DEFAULT_HERO].join("\n");
 
 // skills/anti-slop-design-pro/scripts/lib/text.mjs
@@ -27611,7 +27838,8 @@ function directText(r) {
     `   one move     ${d.move.id}: ${d.move.says}`,
     `                fails when: ${d.move.failsWhen}`,
     ...h ? [] : [`   motion       ${d.motion.id}: ${d.motion.says}`, `   shape        ${d.shape.id}`],
-    `   to keep it   ${h ? `--house ${h.id} --pin ` : `--pin voice=${d.voice.id},ground=${d.ground.id},`}composition=${d.composition.id},move=${d.move.id}${d.colours.id === "house" ? "" : `,colours=${d.colours.id}`}${h && !h.recoloured ? "" : `,hue=${d.ground.hue}`}${h ? "" : `,accent=${d.ground.accentHue}`}`
+    `   buttons      ${d.make.id}: ${d.make.says} antislop buttons ${d.make.id}`,
+    `   to keep it   ${h ? `--house ${h.id} --pin ` : `--pin voice=${d.voice.id},ground=${d.ground.id},`}composition=${d.composition.id},move=${d.move.id}${h ? "" : `,make=${d.make.id}`}${d.colours.id === "house" ? "" : `,colours=${d.colours.id}`}${h && !h.recoloured ? "" : `,hue=${d.ground.hue}`}${h ? "" : `,accent=${d.ground.accentHue}`}`
   );
   out.push("", "Before building:", ...r.makeItTheirs.map((x) => `  - ${x}`));
   return out.join("\n");
@@ -27641,6 +27869,27 @@ Look at these before acting on the report:
 }
 var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  ${c.name}${c.broken.map((b) => `
           ${b}`).join("")}`).join("\n");
+
+// skills/anti-slop-design-pro/scripts/lib/sheet.mjs
+var STATES = [["Ready", ""], ["Under the pointer", "is-over"], ["Going down", "is-down"], ["Reached by keyboard", "is-focus"], ["Working", "busy"], ["Not yet", "off"]];
+var LEVELS = [["main", "Take \u20B9350", "Taking\u2026"], ["second", "Text Asha", "Sending\u2026"], ["quiet", "Print", "Printing\u2026"], ["destroy", "Delete", "Deleting\u2026"]];
+function sheet() {
+  const css = component("buttons").html.match(/<style>([\s\S]*?)\/\* The situation \*\//)[1].trim();
+  const cell = ([level, word, busy], [name, s]) => `<td><button class="c-btn ${level}${/^is-/.test(s) ? ` ${s}` : ""}" type="button"${s === "busy" ? ' aria-busy="true"' : s === "off" ? ' aria-disabled="true"' : ""}><span class="face">${s === "busy" ? busy : word}</span></button></td>`;
+  return `<style>
+${css}
+.c-states{overflow-x:auto;padding:4px 4px 12px}
+.c-states .c-btn{max-width:none}
+.c-states .face{min-width:max-content}
+.c-states table{border-collapse:separate;border-spacing:0 var(--space-3)}
+.c-states :is(th,td){padding:0 var(--space-4) 0 0;text-align:left;vertical-align:middle;white-space:nowrap}
+.c-states thead th{color:var(--muted);font-size:var(--text-1);font-weight:500}
+.c-states tbody th{font-weight:650}
+</style>
+<div class="c-states" role="region" aria-label="Every button in every state" tabindex="0"><table><thead><tr><td></td>${STATES.map(([n]) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody>
+${LEVELS.map((l, i) => `<tr><th scope="row">${["Main", "Second", "Quiet", "Destroys"][i]}</th>${STATES.map((s) => cell(l, s)).join("")}</tr>`).join("\n")}
+</tbody></table></div>`;
+}
 
 // mcp/server.mjs
 init_houses();
@@ -27782,6 +28031,7 @@ var GUIDES = {
   feedback: ["references/feedback.md", "What people mean by \u201Cmake it pop\u201D, \u201Ccleaner\u201D, \u201Cmore premium\u201D: what to change first and what not to."],
   uses: ["references/uses.md", "Twenty kinds of page and screen: the visitor\u2019s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources."],
   heroes: ["references/heroes.md", "First screens: fourteen ideas, what each needs, how it is built, how it fails, and the steps to make one nobody has."],
+  buttons: ["references/buttons.md", "Buttons: what holds for all of them, with evidence, and eight things a button can be made of."],
   houses: ["references/houses.md", "Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy."],
   apple: ["references/apple.md", "SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers."],
   product: ["references/product.md", "Apps, dashboards, tables, forms, states, AI and agent interfaces."],
@@ -27843,7 +28093,13 @@ function createServer({ local = false, project: project2 } = {}) {
     description: "Ideas for a first screen that is not the centred headline with two buttons: why each works, what it needs, how to build it, how it fails, and a working one to take apart. Use before drawing any landing page or hero. \u201Cnew\u201D gives the steps for making one nobody has.",
     inputSchema: object({ name: _enum(["new", ...HEROES.map((h) => h.id)]).optional().describe("Leave out for the list") }),
     annotations: readOnly
-  }, async ({ name }) => text(!name ? heroesList() : name === "new" ? makeText() : heroText(hero(name))));
+  }, async ({ name }) => text(!name ? heroesList() : name === "new" ? makeText2() : heroText(hero(name))));
+  server.registerTool("antislop_buttons", {
+    title: "What a button is made of",
+    description: `Eight makes for buttons, switches and thumbs (${MAKES.map((m) => m.id).join(", ")}), each as CSS worked out from the project\u2019s own tokens: when it suits, how it goes wrong, and the code. \u201Csheet\u201D gives every level in every state as HTML, to put on a page and check. Use when buttons look plain, unfinished or unclear, or when someone asks for glass, soft, 3D or glossy buttons.`,
+    inputSchema: object({ name: _enum(["sheet", ...MAKES.map((m) => m.id)]).optional().describe("Leave out for the list") }),
+    annotations: readOnly
+  }, async ({ name }) => text(!name ? makesList() : name === "sheet" ? sheet() : makeText(make(name))));
   server.registerTool("antislop_house", {
     title: "Look up a company\u2019s design language",
     description: `The design systems of ${HOUSES.map((h) => h.name.split(",")[0]).join(", ")}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for \u201CApple style\u201D, \u201Clike Google\u201D and so on, then pass the id as house to antislop_direct.`,
@@ -28034,7 +28290,7 @@ function readLog(cwd = process.cwd()) {
     return [];
   }
 }
-var KEYS = ["voice", "ground", "colours", "composition", "move", "motion", "shape", "hue", "why"];
+var KEYS = ["voice", "ground", "colours", "composition", "move", "motion", "shape", "make", "hue", "why"];
 function addLog(entry, cwd = process.cwd()) {
   const e = { date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), page: String(entry.page || "untitled") };
   for (const k of KEYS) if (entry[k] !== void 0 && entry[k] !== "") e[k] = k === "hue" ? Number(entry[k]) : String(entry[k]);
@@ -28215,9 +28471,9 @@ function worn() {
       put("colour", c.color, e);
       put("face", c.fontFamily.split(",")[0].replace(/["']/g, "").trim(), e);
     }
-    const solid = !/, 0\)$|\/ 0\)$/.test(c.backgroundColor), line = parseFloat(c.borderTopWidth) > 0;
+    const solid = !/, 0\)$|\/ 0\)$/.test(c.backgroundColor), line2 = parseFloat(c.borderTopWidth) > 0;
     if (solid) put("colour", c.backgroundColor, e);
-    if ((solid || line) && parseFloat(c.borderTopLeftRadius) > 0) put("corner", c.borderTopLeftRadius, e);
+    if ((solid || line2) && parseFloat(c.borderTopLeftRadius) > 0) put("corner", c.borderTopLeftRadius, e);
   }
   return out;
 }

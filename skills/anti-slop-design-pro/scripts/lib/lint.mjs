@@ -93,6 +93,11 @@ const decl = (body, prop) => { const m = new RegExp(`(?:^|[;{\\s])${prop}\\s*:\\
 const COLOR = /#[0-9a-f]{3,8}\b|(?:rgb|hsl|oklch|oklab|lch)a?\([^)]*\)/gi;
 const colours = (s) => (s.match(COLOR) || []).map((c) => { try { return lch(c); } catch { return null; } }).filter(Boolean);
 
+/** A list such as a box-shadow, cut at its own commas and not at those inside a colour, however deep. */
+const layers = (v) => { const out = ['']; let deep = 0; for (const ch of v) { if (ch === '(') deep++; else if (ch === ')') deep--; if (ch === ',' && !deep) out.push(''); else out[out.length - 1] += ch; } return out; };
+/** The same without its colours, so that only lengths are left to read. */
+const bare = (v) => { let was; do { was = v; v = v.replace(/[a-z-]+\([^()]*\)/gi, ''); } while (v !== was); return v.replace(COLOR, ''); };
+
 export function lintSource(src, name = 'input.html', opts = {}) {
   const at = lineAt(src);
   const found = new Map();
@@ -124,8 +129,8 @@ export function lintSource(src, name = 'input.html', opts = {}) {
     if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit('glow-orb', r.at, r.sel);
     const sh = resolve(decl(r.body, 'box-shadow'));
     if (sh) {
-      for (const part of sh.split(/,(?![^(]*\))/)) {
-        const px = (part.replace(COLOR, '').match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
+      for (const part of layers(sh)) {
+        const px = (bare(part).match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
         const col = colours(part)[0];
         if (px[0] === 0 && px[1] === 0 && px[2] >= 12 && col && col.c > 0.08) hit('glow-shadow', r.at, `${r.sel} ${part}`);
         if (Math.abs(px[0]) >= 3 && Math.abs(px[1]) >= 3 && (px[2] ?? 0) === 0 && !/inset/.test(part)) hit('kit-brutalism', r.at, `${r.sel} ${part}`);

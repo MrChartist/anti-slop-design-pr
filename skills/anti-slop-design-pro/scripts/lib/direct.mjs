@@ -1,5 +1,6 @@
 // Deals directions. The point of a dealer is that a model asked to "be distinctive" converges on whatever it
 // thinks distinctive looks like. Dice plus memory break that; the brief and the agent's judgement take over after.
+import { MAKES, HOUSE_MAKE, makeVars } from './makes.mjs';
 import { VOICES, LOOSE_FIGURES, NO_RUPEE, fontUrl } from './voices.mjs';
 import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
 import { COMPOSITIONS } from './compositions.mjs';
@@ -148,7 +149,7 @@ export function direct(b, log = [], habits = null) {
   const moves = MOVES.filter((m) => m.modes.includes(mode) && m.needs.some((n) => material.includes(n)));
   if (!comps.length) throw new Error(`No composition works in ${mode} with only ${material.join(', ')}.`);
 
-  const taken = { voice: new Set(), cls: new Set(), ground: new Set(), surface: new Set(), comp: new Set(), move: new Set(), shape: new Set(), motion: new Set(), scheme: new Set() };
+  const taken = { voice: new Set(), cls: new Set(), ground: new Set(), surface: new Set(), comp: new Set(), move: new Set(), shape: new Set(), motion: new Set(), scheme: new Set(), make: new Set() };
   // Measured habits of the model in use: its favourite face and colour are not dealt back to it.
   const rutFaces = new Set((habits?.same || []).filter((s) => /display|body/.test(s.trait)).map((s) => s.value)), rutHue = (habits?.same || []).find((s) => s.trait === 'hue')?.value;
   const hues = [];
@@ -193,6 +194,8 @@ export function direct(b, log = [], habits = null) {
     // How many colours is dealt too: an equal chance for few and many, and never the same answer three times.
     roll(`scheme${i}`);
     const scheme = pins.colours ? pinned(SCHEMES, String({ 1: 'one', 2: 'pair', 3: 'chord', 5: 'full' }[pins.colours] ?? pins.colours), 'colours') : pick(SCHEMES, 'colours', taken.scheme);
+    roll(`make${i}`);
+    const made = pins.make ? pinned(MAKES, pins.make, 'make') : pick(MAKES.filter((m) => m.deal), 'make', taken.make, (m) => (m.id === 'lit' ? (lch(tokens.ground).l < 0.5 ? 1.5 : -9) : 0)); taken.make.add(made.id);
     taken.scheme.add(scheme.id); const set = colours(scheme, hue, accent, tokens, rand);
     const raw = ground.make(hue, accent), was = [['accent', raw.accent], ['field', raw.field]].filter(([, c]) => c && unmud(c).h !== c.h).map(([n, c]) => `${n} asked for hue ${Math.round(c.h)}; dark enough to read, that is olive or mud, so it became ${unmud(c).h}. For real yellow or amber use it as a bright ground: --pin ground=field,hue=${Math.round(c.h)}`);
     out.push({
@@ -201,7 +204,7 @@ export function direct(b, log = [], habits = null) {
       ground: { id: ground.id, name: ground.name, says: ground.say, surface: ground.surface, hue, hueName: hueName(hue), accentHue: accent, tokens, pairs, moved: was },
       colours: { id: scheme.id, name: scheme.name, says: scheme.say, set },
       composition: { id: comp.id, name: comp.name, says: comp.say, phone: comp.phone, failsWhen: comp.fails },
-      move: { id: move.id, says: move.say, failsWhen: move.fails }, motion: { id: motion.id, says: motion.say }, shape,
+      move: { id: move.id, says: move.say, failsWhen: move.fails }, motion: { id: motion.id, says: motion.say }, shape, make: { id: made.id, name: made.name, says: made.says },
     });
   }
   // Parts borrowed from named references: colour from one, motion from another. The rest is still dealt.
@@ -213,7 +216,7 @@ export function direct(b, log = [], habits = null) {
   if (home) for (const d of out) {
     const own = home.colours || [], n = pins.colours ? { one: 1, pair: 2, neighbours: 3, chord: 3, full: 5 }[pins.colours] ?? Number(pins.colours) : own.length;
     d.colours = { id: 'house', name: 'Their set', says: home.colourUse || 'Their colours, one kind of thing each.', set: own.slice(0, n).map((c) => triple(c[0], home.light)), dark: home.dark && own.slice(0, n).map((c) => triple(c[1] ?? c[0], home.dark)) };
-    d.voice = lived.voice; d.ground = lived.ground; d.motion = lived.motion; d.shape = lived.shape; d.text = lived.text;
+    d.voice = lived.voice; d.ground = lived.ground; d.motion = lived.motion; d.shape = lived.shape; d.text = lived.text; if (!pins.make) { const m = MAKES.find((x) => x.id === (HOUSE_MAKE[home.id] || 'flat')); d.make = { id: m.id, name: m.name, says: m.says }; }
     if (home.dark && pins.theme === 'dark') { d.ground = { ...lived.ground, tokens: home.dark, dark: undefined, pairs: pairsOf(home.dark) }; d.colours = { ...d.colours, set: d.colours.dark, dark: undefined }; }
   }
   return {
@@ -271,7 +274,7 @@ ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base
   --t-small: ${beat?.small ?? 170}ms;
   --t-panel: ${beat?.panel ?? 260}ms;
   --t-spring: ${sp?.ms ?? 380}ms;
-}
+${d.make && d.make.id !== 'flat' ? `  /* buttons: ${d.make.name.toLowerCase()} */\n${makeVars(MAKES.find((m) => m.id === d.make.id))}\n` : ''}}
 @media (prefers-reduced-motion: reduce) {
   :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; --t-spring: 0ms; }
 }

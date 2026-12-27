@@ -22,7 +22,8 @@ picture: plate-1.webp to plate-14.webp
 .c-ring .foot p{grid-column:1/-1;margin:0;min-height:2.8em;font-size:var(--text-3);line-height:1.35}.c-ring .foot b{display:block}
 .c-ring .foot span{color:var(--muted)}
 .c-ring button,.c-ring a{display:inline-grid;place-items:center;min-height:54px;min-width:54px;border:1px solid var(--line);border-radius:var(--radius-control);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-ring a{padding:0 1.7em;border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
+.c-ring a{padding:0 1.7em;border-color:var(--btn-bg,var(--accent));background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font-weight:700;text-decoration:none}
+.c-ring a:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
 .c-ring :is(button,a):active{scale:.97}.c-ring :is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .c-ring svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @container (min-width:48rem){.c-ring .top{grid-template-columns:minmax(0,1fr) 22rem}.c-ring h1{font-size:min(8.6cqi,14svh)}.c-ring .room{--w:min(24cqi,37svh)}.c-ring .foot{grid-template-columns:1fr auto auto auto}.c-ring .foot p{grid-column:auto}}

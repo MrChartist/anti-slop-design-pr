@@ -8,7 +8,8 @@ keys: Enter or Down opens on the first item; arrows, Home, End and letters move;
 -->
 <style>
 .c-menu{position:relative;display:inline-block}
-.c-menu>button{anchor-name:--menu;font:inherit;font-weight:600;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer}
+.c-menu>button{anchor-name:--menu;font:inherit;font-weight:600;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1px var(--muted));cursor:pointer}
+.c-menu>button:is(:active,[aria-expanded=true]){box-shadow:var(--key-down,inset 0 0 0 2px var(--ink))}
 .c-menu>button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .c-menu [popover]{position:fixed;inset:auto;margin:0;min-width:14rem;padding:var(--space-1);border:0;border-radius:var(--radius-plate);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 12px 32px rgb(0 0 0/.18);transform-origin:top left;opacity:0;scale:.95;transition:opacity 150ms var(--ease-out),scale 150ms var(--ease-out)}
 .c-menu [popover]:popover-open{opacity:1;scale:1}

@@ -4,8 +4,8 @@ export default {
     await p.click('.pay', { force: true }); ok('blocked press leads to the missing price', await p.evaluate(() => document.activeElement.dataset.price === '90'));
     const w0 = await w(p, '.pay'); await p.keyboard.press('Enter'); ok('unblocked, focus on it', await p.evaluate(() => document.activeElement.matches('.pay') && document.activeElement.ariaDisabled === 'false'));
     const w1 = await w(p, '.pay'); await p.keyboard.press('Enter'); await p.waitForTimeout(100); ok('busy', await p.getAttribute('.pay', 'aria-busy') === 'true'); const w2 = await w(p, '.pay');
-    ok('stays pressed while busy', /inset\(2px/.test(await p.$eval('.pay .face', (e) => getComputedStyle(e).clipPath))); await p.keyboard.press('Enter'); await p.keyboard.press('Enter');
-    await p.waitForTimeout(2100); ok('done, width same ' + [w0, w1, w2, await w(p, '.pay')], await p.textContent('.pay .on') === 'Paid' && new Set([w0, w1, w2, await w(p, '.pay')]).size === 1); ok('up again', /inset\(0px/.test(await p.$eval('.pay .face', (e) => getComputedStyle(e).clipPath)));
+    ok('stays pressed while busy', await p.$eval('.pay .face', (e) => parseFloat(getComputedStyle(e).translate.split(' ')[1])) > 0); await p.keyboard.press('Enter'); await p.keyboard.press('Enter');
+    await p.waitForTimeout(2100); ok('done, width same ' + [w0, w1, w2, await w(p, '.pay')], await p.textContent('.pay .on') === 'Paid' && new Set([w0, w1, w2, await w(p, '.pay')]).size === 1); ok('up again', !(await p.$eval('.pay .face', (e) => parseFloat(getComputedStyle(e).translate.split(' ')[1]))));
     await p.click('.pay', { force: true }); await p.waitForTimeout(100); ok('cannot be paid twice', await p.getAttribute('.pay', 'aria-busy') === 'false');
     await p.dblclick('.text'); await p.waitForTimeout(1300); ok('text sent once', await p.textContent('.text .on') === 'Sent' && /told at/.test(await p.textContent('.told'))); await p.waitForTimeout(2300); ok('back', await p.textContent('.text .on') === 'Text Asha');
     // edge press: 1px inside the edge still clicks although the face has shrunk

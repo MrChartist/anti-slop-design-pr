@@ -3,6 +3,7 @@ import { VOICES, fontUrl } from '../../skills/anti-slop-design-pro/scripts/lib/v
 import { GROUNDS } from '../../skills/anti-slop-design-pro/scripts/lib/grounds.mjs';
 import { SCHEMES, colours } from '../../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
 import { HOUSES } from '../../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
+import { MAKES } from '../../skills/anti-slop-design-pro/scripts/lib/makes.mjs';
 import { USES } from '../../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 import { contrast } from '../../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 
@@ -11,15 +12,15 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const OWN = [
-  ['Ferry timetable', { voice: 'news-ticker', ground: 'daylight', hue: 215, accent: 25, colours: 'full', shape: 'square' }],
-  ['Bread by seven', { voice: 'bazaar-slab', ground: 'white-ink', hue: 28, accent: 205, colours: 'full', shape: 'thick' }],
-  ['Twelve nights', { voice: 'fat-face', ground: 'field', hue: 350, accent: 145, colours: 'chord', shape: 'square' }],
-  ['River maps', { voice: 'broadsheet', ground: 'pale', hue: 155, accent: 250, colours: 'neighbours', shape: 'eased' }],
-  ['Bike repair', { voice: 'shopfront', ground: 'two-ground', hue: 240, accent: 32, colours: 'pair', shape: 'thick' }],
-  ['Late radio', { voice: 'expanded-sign', ground: 'deep', hue: 18, accent: 85, colours: 'neighbours', shape: 'pill-and-plate' }],
-  ['Toy library', { voice: 'round-counter', ground: 'pale', hue: 232, accent: 45, colours: 'full', shape: 'soft' }],
-  ['Object study', { voice: 'epi', ground: 'grey-card', hue: 150, accent: 35, colours: 'one', shape: 'square' }],
-  ['Spice trade', { voice: 'playbill', ground: 'mid', hue: 135, accent: 20, colours: 'chord', shape: 'eased' }],
+  ['Ferry timetable', { voice: 'news-ticker', ground: 'daylight', hue: 215, accent: 25, colours: 'full', shape: 'square', make: 'flat' }],
+  ['Bread by seven', { voice: 'bazaar-slab', ground: 'white-ink', hue: 28, accent: 205, colours: 'full', shape: 'thick', make: 'block' }],
+  ['Twelve nights', { voice: 'fat-face', ground: 'field', hue: 350, accent: 145, colours: 'chord', shape: 'square', make: 'lacquer' }],
+  ['River maps', { voice: 'broadsheet', ground: 'pale', hue: 155, accent: 250, colours: 'neighbours', shape: 'eased', make: 'key' }],
+  ['Bike repair', { voice: 'shopfront', ground: 'two-ground', hue: 240, accent: 32, colours: 'pair', shape: 'thick', make: 'block' }],
+  ['Late radio', { voice: 'expanded-sign', ground: 'deep', hue: 18, accent: 85, colours: 'neighbours', shape: 'pill-and-plate', make: 'lit' }],
+  ['Toy library', { voice: 'round-counter', ground: 'pale', hue: 232, accent: 45, colours: 'full', shape: 'soft', make: 'block' }],
+  ['Object study', { voice: 'epi', ground: 'grey-card', hue: 150, accent: 35, colours: 'one', shape: 'square', make: 'flat' }],
+  ['Spice trade', { voice: 'playbill', ground: 'mid', hue: 135, accent: 20, colours: 'chord', shape: 'eased', make: 'lacquer' }],
 ];
 const SUBJECT = 'A guide to interface design for people who build with agents and want it to look like theirs';
 const deal = (pins, house) => direct({ subject: SUBJECT, mode: 'persuade', material: ['words', 'data'], count: 1, house, pins: { composition: 'index', move: 'type-acts', ...pins } }).directions[0];
@@ -53,9 +54,12 @@ for (const h of HOUSES) { const name = h.name.split(',')[0]; $('#houses').append
 /* ---- dials */
 const fill = (id, list) => $(id).append(...list.map(([v, t]) => el('option', { value: v, textContent: t })));
 fill('#d-colours', SCHEMES.map((s) => [s.id, s.name])); fill('#d-ground', GROUNDS.map((g) => [g.id, g.name])); fill('#d-voice', VOICES.map((v) => [v.id, v.display.family])); fill('#d-shape', SHAPES.map((s) => [s.id, { square: 'Square', eased: 'Just eased', tool: 'Small', soft: 'Soft', 'pill-and-plate': 'Round controls, crisp plates', thick: 'Square with a heavy line' }[s.id]]));
+fill('#d-make', MAKES.map((m) => [m.id, m.name])); $('#d-make').onchange = (e) => tune({ make: e.target.value });
+for (const b of $$('[data-wear-make]')) b.onclick = (e) => { tune({ make: b.dataset.wearMake }, e); say(`Buttons are ${MAKES.find((m) => m.id === b.dataset.wearMake).name.toLowerCase()} now`); };
+for (const b of $$('[data-mark-to]')) b.onclick = () => { b.closest('.g-live').querySelector('.c-thumb').dataset.mark = b.dataset.markTo; for (const x of b.parentNode.children) x.ariaPressed = String(x === b); };
 $('#d-hue').oninput = (e) => tune({ hue: +e.target.value, ...(now.house ? {} : { accent: (+e.target.value + 150) % 360 }) });
 for (const [id, k] of [['#d-colours', 'colours'], ['#d-ground', 'ground'], ['#d-voice', 'voice'], ['#d-shape', 'shape']]) $(id).onchange = (e) => { if (now.house && k !== 'colours') wear({ name: 'Your own', pins: { voice: 'epi', ground: 'daylight', colours: 'chord', shape: 'eased', hue: d.ground.hue, accent: d.ground.accentHue, [k]: e.target.value } }); else tune({ [k]: e.target.value }); };
-let round = 1; $('#roll').onclick = (e) => { const r = direct({ subject: SUBJECT, mode: 'persuade', material: ['words', 'data'], count: 1, round: round++ }).directions[0]; wear({ name: r.voice.display, pins: { voice: r.voice.id, ground: r.ground.id, hue: r.ground.hue, accent: Math.round(r.ground.accentHue), colours: r.colours.id, shape: r.shape.id } }, e); };
+let round = 1; $('#roll').onclick = (e) => { const r = direct({ subject: SUBJECT, mode: 'persuade', material: ['words', 'data'], count: 1, round: round++ }).directions[0]; wear({ name: r.voice.display, pins: { voice: r.voice.id, ground: r.ground.id, hue: r.ground.hue, accent: Math.round(r.ground.accentHue), colours: r.colours.id, shape: r.shape.id, make: r.make.id } }, e); };
 $('#copy-css').onclick = () => copy(tokensFile(d), 'Tokens'); $('#copy-cmd').onclick = () => copy(command(), 'Command');
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-take]'); if (b) copy(b.dataset.take, 'Command'); if (!e.target.closest('#tune')) $('#tune').open = false; });
 $('#tune').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#tune').open = false; $('#tune summary').focus(); } });
@@ -70,6 +74,7 @@ function paint() {
   $('#schemes').replaceChildren(...SCHEMES.map((s) => { const c = s.id === now.pins.colours ? d.colours.set : colours(s, d.ground.hue, d.ground.accentHue, t, () => 0.2), b = el('button', { type: 'button', ariaPressed: String(d.colours.id === s.id) }); b.innerHTML = `${poster(t, c)}<b>${s.name}</b><small>${s.say}</small>`; b.onclick = (e) => tune({ colours: s.id }, e); return el('li', {}, b); }));
   for (const b of $$('[data-look]')) b.ariaPressed = String(b.dataset.look === now.name); for (const b of $$('[data-voice]')) b.ariaPressed = String(b.dataset.voice === d.voice.id);
   $('#worn').textContent = `Wearing: ${now.name}`; $('#cmd').textContent = command(); $('#d-hue').value = d.ground.hue; $('#hue-out').textContent = `${d.ground.hue}°`;
+  $('#d-make').value = d.make.id; for (const b of $$('[data-wear-make]')) { const on = b.dataset.wearMake === d.make.id; b.textContent = on ? 'You are wearing it' : 'Use it everywhere'; b.ariaPressed = String(on); }
   if (!now.house) for (const k of ['colours', 'ground', 'voice', 'shape']) $(`#d-${k}`).value = now.pins[k] ?? d[k]?.id;
 }
 

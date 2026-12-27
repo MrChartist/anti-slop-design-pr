@@ -150,6 +150,7 @@ What you chose and the one reason, what you checked and what it showed, what is 
 
 ## Read when you need it
 
+- `references/buttons.md` buttons: ten rules with evidence, eight materials (flat, key, block, lacquer, lit, moulded, glass, metal)
 - `references/heroes.md` first screens: fourteen ideas, how each is built and fails, and how to make your own
 - `references/craft.md` type, colour, space, imagery, other scripts, with numbers
 - `references/motion.md` curves, durations, springs, and the lazy version of each move

@@ -13,6 +13,8 @@ import { match, matchText } from './lib/match.mjs';
 import { toDesign, designHere } from './lib/designmd.mjs';
 import { keep, kept, keepText, keptText } from './lib/keep.mjs';
 import { USES, use, useOf, useText, usesList } from './lib/uses.mjs';
+import { MAKES, make, makesList, makeText as buttonText } from './lib/makes.mjs';
+import { sheet } from './lib/sheet.mjs';
 import { HEROES, hero, heroText, heroesList, makeText } from './lib/heroes.mjs';
 import { readLikes, addLike, dropLike, worn, likeText, askText } from './lib/like.mjs';
 import { readResearch, startResearch, researchText, researchBrief, RESEARCH } from './lib/research.mjs';
@@ -26,7 +28,7 @@ const HELP = `antislop <command>
       --mode ${Object.keys(MODES).join('|')}
       --material ${MATERIALS.join(',')}     what really exists, most important first
       --tags a,b  --round n  --count 1-5
-      --pin voice=…,ground=…,composition=…,move=…,shape=…,hue=0-360,accent=0-360
+      --pin voice=…,ground=…,composition=…,move=…,shape=…,make=…,hue=0-360,accent=0-360
       --colours one|pair|neighbours|chord|full     how many colours the page has; dealt when left out
       --house ${HOUSES.map((h) => h.id).join('|')}
                           in that company’s system: its colours, type, corners and motion.
@@ -44,6 +46,8 @@ const HELP = `antislop <command>
   use [kind]              what a kind of page owes its visitor, three good ways to do it, what goes wrong (booking, dashboard…)
   hero [name|new]         ideas for a first screen that is not the usual one: why each works, how it is built, what it
                           needs, how it fails. new: the steps to make one nobody has
+  buttons [make|sheet]    what a button is made of: flat, a key, a block, lacquer, light, glass… each as CSS from your tokens.
+                          sheet: every level in every state, to put on a page and look at
   pictures "mountain lake" real pictures that are free to use, laid out to look at. --from photos|commons|met|chicago|cleveland|nasa
       take <id> --as name     save the large one in ./pictures (or --out dir) with its credit beside it
       cut <file>              cut the subject from its background, so something can pass behind
@@ -67,7 +71,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -136,6 +140,7 @@ const commands = {
   async match() { const r = await match(rest[0], rest[1]); print(o.json ? r : matchText(r)); if (r.strays.length) process.exitCode = 1; },
   use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
   hero() { const n = rest[0]; print(o.json ? (n && n !== 'new' ? hero(n) : HEROES) : !n ? heroesList() : n === 'new' ? makeText() : heroText(hero(n))); },
+  buttons() { const n = rest[0]; print(n === 'sheet' ? sheet() : o.json ? (n ? make(n) : MAKES) : n ? buttonText(make(n)) : makesList()); },
   async pictures() {
     const { searchPictures, takePicture, cutPicture, picturesText, SOURCES } = await import('./lib/pictures.mjs'), [what, ...more] = rest;
     if (!what) return void print(`antislop pictures "mountain lake" [--from ${Object.keys(SOURCES).join('|')}]\nantislop pictures take <id> --as peak\nantislop pictures cut pictures/peak.jpg\n\nEverything found is public domain or CC0: free to use, change and sell with. The credit is kept anyway.`);

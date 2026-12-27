@@ -7,6 +7,8 @@ import { direct, tokensFile, MODES, MATERIALS } from '../skills/anti-slop-design
 import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
 import { USES, use, useText, usesList } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
+import { MAKES, make, makesList, makeText as buttonText } from '../skills/anti-slop-design-pro/scripts/lib/makes.mjs';
+import { sheet } from '../skills/anti-slop-design-pro/scripts/lib/sheet.mjs';
 import { HEROES, hero, heroText, heroesList, makeText } from '../skills/anti-slop-design-pro/scripts/lib/heroes.mjs';
 import { HOUSES, house, houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { components, component, listText } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
@@ -28,6 +30,7 @@ const GUIDES = {
   feedback: ['references/feedback.md', 'What people mean by “make it pop”, “cleaner”, “more premium”: what to change first and what not to.'],
   uses: ['references/uses.md', 'Twenty kinds of page and screen: the visitor’s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources.'],
   heroes: ['references/heroes.md', 'First screens: fourteen ideas, what each needs, how it is built, how it fails, and the steps to make one nobody has.'],
+  buttons: ['references/buttons.md', 'Buttons: what holds for all of them, with evidence, and eight things a button can be made of.'],
   houses: ['references/houses.md', 'Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy.'],
   apple: ['references/apple.md', 'SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers.'],
   product: ['references/product.md', 'Apps, dashboards, tables, forms, states, AI and agent interfaces.'],
@@ -82,6 +85,10 @@ export function createServer({ local = false, project } = {}) {
     title: 'First screens worth making', description: 'Ideas for a first screen that is not the centred headline with two buttons: why each works, what it needs, how to build it, how it fails, and a working one to take apart. Use before drawing any landing page or hero. “new” gives the steps for making one nobody has.',
     inputSchema: z.object({ name: z.enum(['new', ...HEROES.map((h) => h.id)]).optional().describe('Leave out for the list') }), annotations: readOnly,
   }, async ({ name }) => text(!name ? heroesList() : name === 'new' ? makeText() : heroText(hero(name))));
+  server.registerTool('antislop_buttons', {
+    title: 'What a button is made of', description: `Eight makes for buttons, switches and thumbs (${MAKES.map((m) => m.id).join(', ')}), each as CSS worked out from the project’s own tokens: when it suits, how it goes wrong, and the code. “sheet” gives every level in every state as HTML, to put on a page and check. Use when buttons look plain, unfinished or unclear, or when someone asks for glass, soft, 3D or glossy buttons.`,
+    inputSchema: z.object({ name: z.enum(['sheet', ...MAKES.map((m) => m.id)]).optional().describe('Leave out for the list') }), annotations: readOnly,
+  }, async ({ name }) => text(!name ? makesList() : name === 'sheet' ? sheet() : buttonText(make(name))));
   server.registerTool('antislop_house', {
     title: 'Look up a company’s design language', description: `The design systems of ${HOUSES.map((h) => h.name.split(',')[0]).join(', ')}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for “Apple style”, “like Google” and so on, then pass the id as house to antislop_direct.`,
     inputSchema: z.object({ id: z.enum(HOUSES.map((h) => h.id)).optional().describe('Leave out to list them') }), annotations: readOnly,

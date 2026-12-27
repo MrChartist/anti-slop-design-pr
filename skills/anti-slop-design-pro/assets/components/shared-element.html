@@ -20,7 +20,8 @@ keys: items are buttons; focus lands on the opened item, and returns to where it
 .c-shelf .one h3:focus{outline:none}
 .c-shelf .one h3:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .c-shelf .one p{margin:var(--space-2) 0 var(--space-3);max-width:36ch}
-.c-shelf .back{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.c-shelf .back{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);cursor:pointer}
+.c-shelf .back:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
 .c-shelf .back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 ::view-transition-group(pick-art),::view-transition-group(pick-name){animation-duration:380ms;animation-timing-function:cubic-bezier(.77,0,.175,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}

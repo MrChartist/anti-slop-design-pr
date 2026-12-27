@@ -32,7 +32,7 @@ test('near misses do not fire', () => {
   const no = [
     ['ai-gradient', page('.a{background:linear-gradient(#0a7,#fc0)}')], ['ai-gradient', page('.a{background:#6b2fa0}')],
     ['side-stripe', page('blockquote{border-left:4px solid #c33}')], ['glow-shadow', page('.a{box-shadow:0 8px 24px rgba(0,0,0,.2)}')], ['glow-shadow', page('a:focus{box-shadow:0 0 0 3px #06c}')],
-    ['kit-brutalism', page('.a{box-shadow:inset 4px 4px 0 #000}')], ['cream-serif-clay', page('body{background:#f5f0e6}h1{font-family:"Public Sans",sans-serif}')],
+    ['kit-brutalism', page('.a{box-shadow:inset 4px 4px 0 #000}')], ['kit-brutalism', page('.a{box-shadow:0 1px 1px color-mix(in srgb,color-mix(in oklab,#0bc 22%,#000) 30%,transparent)}')], ['cream-serif-clay', page('body{background:#f5f0e6}h1{font-family:"Public Sans",sans-serif}')],
     ['reflex-face', page('body{font-family:Inter}h1{font-family:Rokkitt,serif}')], ['ambient-loop', page('.spinner{animation:spin 1s linear infinite}')],
     ['focus-removed', page(':focus:not(:focus-visible){outline:none}')], ['focus-removed', page('a:focus-visible{outline:none;box-shadow:0 0 0 3px #06c}')],
     ['transition-all', page('.a{transition:opacity .2s, transform .2s}')], ['layout-animation', page('.a{transition:border-top-color .2s}')],

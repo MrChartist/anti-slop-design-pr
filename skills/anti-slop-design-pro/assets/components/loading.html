@@ -16,7 +16,8 @@ keys: the region says when it is busy; retry is a button
 @keyframes c-wait{to{opacity:.45}}
 .c-load .msg{display:grid;gap:var(--space-2);align-content:center;justify-items:start;min-height:10rem;max-width:40ch}
 .c-load p{margin:0}
-.c-load button{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.c-load button{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);cursor:pointer}
+.c-load button:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
 .c-load .try{display:flex;flex-wrap:wrap;gap:var(--space-1)}
 .c-load .try button{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted)}
 .c-load button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}

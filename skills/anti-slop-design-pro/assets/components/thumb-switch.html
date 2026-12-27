@@ -1,0 +1,55 @@
+<!--
+id: thumb-switch
+title: One of a few, with a thumb you can drag
+use: two to four answers to one question, where seeing the other answers helps: day or week, list or map
+not: more than four, or long labels; use a list. For views of a page use tabs
+motion: the thumb follows the finger and settles on the nearest one; a label changes colour exactly where the thumb covers it
+keys: it is a set of radio buttons, so Tab goes in and arrows choose
+-->
+<style>
+.c-slide{container-type:inline-size;max-width:34rem;margin:0;padding:0;border:0;min-width:0}
+.c-slide legend{padding:0;margin-bottom:var(--space-3);font-size:var(--text-3);font-weight:700;line-height:1.25}
+.c-slide .track{--n:3;--at:0;--r:min(var(--radius-control),27px);position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-radius:var(--r);background:color-mix(in oklab,var(--surface),var(--ink) 10%);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--ink) 14%,transparent),inset 0 2px 4px color-mix(in oklab,var(--ink) 12%,transparent);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.c-slide label{position:relative;display:grid;cursor:inherit;-webkit-tap-highlight-color:transparent}
+.c-slide input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-slide :is(label span,.over span){display:grid;place-items:center;min-height:54px;padding:4px var(--space-2);font-weight:650;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.c-slide .thumb{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));translate:calc(var(--at)*100%) 0;border-radius:max(0px,calc(var(--r) - 4px));background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));box-shadow:var(--btn-rest,0 0 #0000);transition:translate var(--t-spring) var(--spring),box-shadow var(--t-small)}
+/* The words again, in the colour that reads on the thumb, cut to exactly where the thumb is. */
+.c-slide .over{position:absolute;inset:0 4px;display:grid;grid-template-columns:inherit;color:var(--btn-ink,var(--accent-ink));pointer-events:none;clip-path:inset(4px calc(100% - (var(--at) + 1)*100%/var(--n)) 4px calc(var(--at)*100%/var(--n)) round max(0px,calc(var(--r) - 4px)));transition:clip-path var(--t-spring) var(--spring)}
+.c-slide .held :is(.thumb,.over){transition-duration:0s}
+.c-slide .held .thumb{box-shadow:var(--btn-over,0 0 #0000)}
+.c-slide .held{cursor:grabbing}
+.c-slide .track:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}
+.c-slide .so{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-3);margin:var(--space-4) 0 0}
+.c-slide .so b{display:inline-block;font:var(--display-weight) var(--text-5)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-slide .so span{flex:1 1 12rem;max-width:34ch}
+@media (forced-colors:active){.c-slide .thumb{background:Highlight}.c-slide .over{color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-slide :is(.thumb,.over){transition:none}}
+</style>
+<fieldset class="c-slide">
+  <legend>How long do you need the bike?</legend>
+  <div class="track">
+    <label><input type="radio" name="c-slide" value="day" data-price="₹250" data-why="Back by eight the same evening. A lock is included." checked><span>A day</span></label>
+    <label><input type="radio" name="c-slide" value="week" data-price="₹950" data-why="Seven nights. We come out to you if it breaks."><span>A week</span></label>
+    <label><input type="radio" name="c-slide" value="month" data-price="₹2,400" data-why="A service in the middle, and you may swap it for another."><span>A month</span></label>
+  </div>
+  <p class="so" role="status"><b>₹250</b><span>Back by eight the same evening. A lock is included.</span></p>
+</fieldset>
+<script type="module">
+for (const s of document.querySelectorAll('.c-slide')) {
+  const track = s.querySelector('.track'), all = [...track.querySelectorAll('input')], over = Object.assign(document.createElement('div'), { className: 'over', ariaHidden: 'true' }), price = s.querySelector('.so b'), why = s.querySelector('.so span');
+  over.append(...all.map((i) => Object.assign(document.createElement('span'), { textContent: i.parentNode.textContent.trim() }))); track.style.setProperty('--n', all.length); track.append(Object.assign(document.createElement('i'), { className: 'thumb' }), over);
+  for (const i of all) i.nextElementSibling.style.position = 'relative'; // words above, thumb between, copy on top
+  const at = (v) => track.style.setProperty('--at', v), now = () => all.findIndex((i) => i.checked); let was = now();
+  const settle = () => { const n = now(); at(n); if (n === was) return; const up = n > was ? 1 : -1; was = n; price.textContent = all[n].dataset.price; why.textContent = all[n].dataset.why;
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) price.animate([{ translate: `${up * 0.5}em 0`, opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' }); };
+  s.addEventListener('change', settle); at(was);
+  // Dragging: nothing is chosen until the finger lets go, so passing over the middle one does not ask for its price.
+  let from = null, moved = false; const where = (e) => { const r = track.getBoundingClientRect(); return Math.max(0, Math.min(all.length - 1, (e.clientX - r.left) / r.width * all.length - 0.5)); };
+  track.addEventListener('pointerdown', (e) => { if (e.button) return; from = e.clientX; moved = false; });
+  track.addEventListener('pointermove', (e) => { if (from === null) return; if (!moved && Math.abs(e.clientX - from) < 6) return; if (!moved) { moved = true; track.setPointerCapture(e.pointerId); track.classList.add('held'); } at(where(e)); });
+  const end = (e) => { if (from === null) return; from = null; if (!moved) return; track.classList.remove('held'); if (e.type === 'pointerup') { const i = all[Math.round(where(e))]; i.checked = true; i.focus({ focusVisible: false }); } settle(); setTimeout(() => { moved = false; }); };
+  for (const t of ['pointerup', 'pointercancel']) track.addEventListener(t, end);
+  track.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
+}
+</script>
