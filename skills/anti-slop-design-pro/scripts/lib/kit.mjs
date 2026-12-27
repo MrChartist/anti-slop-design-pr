@@ -1,0 +1,33 @@
+// `init`: drops the kit into a project as an asset, for whichever agents it uses.
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const asset = (n) => readFileSync(join(SKILL_DIR, 'assets', n), 'utf8');
+const OPEN = '<!-- anti-slop-design-pro:start -->', CLOSE = '<!-- anti-slop-design-pro:end -->';
+export const PARTS = ['skill', 'agents', 'cursor', 'ci', 'config'];
+
+export function init(cwd = process.cwd(), parts = ['skill', 'agents', 'config']) {
+  const bad = parts.filter((p) => !PARTS.includes(p)); if (bad.length) throw new Error(`Unknown part "${bad[0]}". Use: ${PARTS.join(', ')}.`);
+  const done = [];
+  const put = (rel, text, { keep = true } = {}) => {
+    const p = join(cwd, rel);
+    if (keep && existsSync(p)) { done.push(`kept     ${rel} (already there)`); return; }
+    mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text); done.push(`wrote    ${rel}`);
+  };
+  if (parts.includes('skill')) {
+    const to = join(cwd, '.claude/skills/anti-slop-design-pro');
+    if (resolve(to) === SKILL_DIR || SKILL_DIR.startsWith(resolve(to) + sep)) done.push('kept     .claude/skills/anti-slop-design-pro (this copy)');
+    else { cpSync(SKILL_DIR, to, { recursive: true, filter: (s) => !/node_modules|\.antislop/.test(s.slice(SKILL_DIR.length)) }); done.push('wrote    .claude/skills/anti-slop-design-pro/'); }
+  }
+  if (parts.includes('agents')) {
+    const p = join(cwd, 'AGENTS.md'); const block = `${OPEN}\n${asset('agents.md').trim()}\n${CLOSE}`; const was = existsSync(p) ? readFileSync(p, 'utf8') : '';
+    const next = was.includes(OPEN) && was.includes(CLOSE) ? was.slice(0, was.indexOf(OPEN)) + block + was.slice(was.indexOf(CLOSE) + CLOSE.length) : `${was.trimEnd()}${was.trim() ? '\n\n' : ''}${block}\n`;
+    writeFileSync(p, next); done.push(`${was ? 'updated ' : 'wrote   '} AGENTS.md`);
+  }
+  if (parts.includes('cursor')) put('.cursor/rules/anti-slop-design-pro.mdc', `---\ndescription: Direction and checks for anything a person will look at\nglobs: ["**/*.html","**/*.css","**/*.tsx","**/*.jsx","**/*.vue","**/*.svelte","**/*.astro"]\nalwaysApply: false\n---\n\n${asset('agents.md').trim()}\n`);
+  if (parts.includes('ci')) put('.github/workflows/anti-slop.yml', asset('ci.yml'));
+  if (parts.includes('config')) put('antislop.json', asset('antislop.json'));
+  return done;
+}

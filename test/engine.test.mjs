@@ -1,0 +1,96 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { lintSource } from '../skills/anti-slop-design-pro/scripts/lib/lint.mjs';
+import { verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
+import { RULES, RULE } from '../skills/anti-slop-design-pro/scripts/lib/rules.mjs';
+import { direct, MODES, MATERIALS, tokensCss } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
+import { GROUNDS, palette } from '../skills/anti-slop-design-pro/scripts/lib/grounds.mjs';
+import { contrast } from '../skills/anti-slop-design-pro/scripts/lib/color.mjs';
+import { VOICES, WORN_FACES, REFLEX_FACES } from '../skills/anti-slop-design-pro/scripts/lib/voices.mjs';
+
+const fx = (n) => new URL(`./fixtures/${n}.html`, import.meta.url);
+const lint = (n) => lintSource(readFileSync(fx(n), 'utf8'), `${n}.html`);
+const ids = (f) => f.map((x) => x.id);
+const page = (css, body = '<h1>Hi</h1>') => `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"><title>t</title><style>${css}</style></head><body>${body}</body></html>`;
+const has = (src, id, name = 'a.html') => ids(lintSource(src, name)).includes(id);
+const CLI = new URL('../skills/anti-slop-design-pro/scripts/cli.mjs', import.meta.url).pathname;
+
+test('the generated default is caught as default, not as costume', () => {
+  const v = verdict(lint('default')); assert.equal(v.pass, false); assert.ok(v.drift.default >= 14, `default ${v.drift.default}`); assert.ok(v.drift.costume <= 3, `costume ${v.drift.costume}`);
+});
+test('the costume is caught as costume, not as default', () => {
+  const v = verdict(lint('costume')); assert.equal(v.pass, false); assert.ok(v.drift.costume >= 12, `costume ${v.drift.costume}`); assert.ok(v.drift.default <= 2, `default ${v.drift.default}`);
+});
+test('a designed page is left alone', () => assert.deepEqual(ids(lint('clean')), []));
+test('floor problems in source are found', () => { const got = ids(lint('broken')); for (const id of ['page-basics', 'zoom-locked', 'no-reduced-motion', 'layout-animation', 'unlabelled-field', 'fake-control', 'missing-alt', 'focus-removed', 'residue']) assert.ok(got.includes(id), id); });
+
+test('near misses do not fire', () => {
+  const no = [
+    ['ai-gradient', page('.a{background:linear-gradient(#0a7,#fc0)}')], ['ai-gradient', page('.a{background:#6b2fa0}')],
+    ['side-stripe', page('blockquote{border-left:4px solid #c33}')], ['glow-shadow', page('.a{box-shadow:0 8px 24px rgba(0,0,0,.2)}')], ['glow-shadow', page('a:focus{box-shadow:0 0 0 3px #06c}')],
+    ['kit-brutalism', page('.a{box-shadow:inset 4px 4px 0 #000}')], ['cream-serif-clay', page('body{background:#f5f0e6}h1{font-family:"Public Sans",sans-serif}')],
+    ['reflex-face', page('body{font-family:Inter}h1{font-family:Rokkitt,serif}')], ['ambient-loop', page('.spinner{animation:spin 1s linear infinite}')],
+    ['focus-removed', page(':focus:not(:focus-visible){outline:none}')], ['focus-removed', page('a:focus-visible{outline:none;box-shadow:0 0 0 3px #06c}')],
+    ['transition-all', page('.a{transition:opacity .2s, transform .2s}')], ['layout-animation', page('.a{transition:border-top-color .2s}')],
+    ['hype-copy', page('', '<p>The harness fits every climber. Elevate the saddle by 4 mm.</p>')], ['proof-figure', page('', '<p>Seats 12 people. Opens at 9.</p>')],
+    ['accent-word', page('', '<h1>We fix bikes on Karve Road</h1>')], ['eyebrow', page('', '<p>We have been closed since Monday because of the rain, sorry.</p><h2>Open again</h2>')],
+    ['two-beat-heading', page('', '<h2>Punctures cost ₹120 and take ten minutes</h2>')], ['glued-arrow', page('', '<a href="#">Next →</a>')], ['false-numbering', page('', '<p>10</p><p>25</p>')],
+    ['dot-meta', page('', '<p>By Asha · 4 March</p>')], ['unlabelled-field', page('', '<label>Name <input></label><label for="e">Email</label><input id="e">')], ['residue', page('', '<p>Lorem Ipsum is a printing term.</p>')],
+    ['invented-trivia', page('', '<p>Add 250 ml, vol. 5 ml more</p>')], ['card-trio', page('', '<ul><li>One</li><li>Two</li><li>Three</li></ul>')],
+  ];
+  for (const [id, src] of no) assert.equal(has(src, id), false, `${id} fired on: ${src.slice(110, 230)}`);
+});
+
+test('utility classes and JSX are read', () => {
+  const src = `export default function P(){return <main><div className="rounded-full bg-indigo-50 text-sm">New</div><h1 className="bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text">Ship</h1>
+    <div className="grid grid-cols-3">{items.map((i) => <div className="rounded-xl hover:-translate-y-1 transition-all"><div className="w-12 h-12 rounded-lg bg-indigo-100"><Icon /></div><h3>{i.t}</h3><p>{i.d}</p></div>)}</div><div onClick={() => go()}>x</div></main>}`;
+  const got = ids(lintSource(src, 'page.tsx')); for (const id of ['ai-gradient', 'gradient-text', 'hero-pill', 'card-trio', 'icon-tile', 'transition-all', 'hover-lift', 'fake-control']) assert.ok(got.includes(id), `${id} missing from ${got}`);
+});
+test('broken input does not throw', () => { for (const s of ['', '<', '<div', '</div></div>', '{{{', '<style>a{b', '<p>"\'</p>', '}}}}', '<a href="x>', '\u0000']) for (const n of ['a.html', 'a.css', 'a.tsx']) lintSource(s, n); });
+test('a very long file is read quickly', () => { const t = Date.now(); lintSource(page('.a{color:red}'.repeat(3000), '<div class="a"><p>word</p></div>'.repeat(6000)), 'big.html'); assert.ok(Date.now() - t < 5000, `${Date.now() - t}ms`); });
+
+test('an exception needs a reason, and the floor has none', () => {
+  const eyebrow = '<p class="eyebrow">March 2026</p><h1>Spring programme</h1>';
+  const f = (c) => lintSource(page('', c + eyebrow), 'a.html').find((x) => x.id === 'eyebrow');
+  assert.ok(f('').waived === undefined); assert.ok(f('<!-- antislop-allow: eyebrow — dates are what readers filter this page by -->').waived); assert.ok(!f('<!-- antislop-allow: eyebrow — looks nice -->').waived);
+  const alt = lintSource(page('', '<!-- antislop-allow: missing-alt — we decided that this is fine for us --><img src="a.png">'), 'a.html').find((x) => x.id === 'missing-alt'); assert.ok(!alt.waived);
+});
+
+test('every rule is complete and unique', () => { assert.equal(new Set(RULES.map((r) => r.id)).size, RULES.length); for (const r of RULES) { assert.ok(r.tell && r.why && r.fix && r.from.length, r.id); assert.ok(['static', 'render', 'both'].includes(r.by)); assert.equal(r.family === 'floor', r.weight === 0, r.id); } });
+test('every rule id used by an engine exists', () => { for (const n of ['lint', 'look', 'copy']) { const s = readFileSync(new URL(`../skills/anti-slop-design-pro/scripts/lib/${n}.mjs`, import.meta.url), 'utf8'); for (const m of s.matchAll(/(?:hit|add)\('([a-z-]+)'/g)) assert.ok(RULE[m[1]], `${n}: ${m[1]}`); } });
+
+test('every ground solves its contrast at every hue', () => { let n = 0; for (const g of GROUNDS) for (let h = 0; h < 360; h += 15) for (const a of [90, 180, 270]) { const { tokens, pairs } = palette(g, h, (h + a) % 360); assert.ok(contrast(tokens.ink, tokens.ground) >= 7, `${g.id} ${h}`); assert.ok(pairs); n++; } assert.equal(n, GROUNDS.length * 24 * 3); });
+test('a deal is repeatable, varied, and remembers', () => {
+  const b = { subject: 'A bicycle repair workshop in Pune where people book a slot', mode: 'persuade', material: ['data', 'words'] }; const a = direct(b); assert.deepEqual(a, direct(b)); assert.notDeepEqual(a.directions, direct({ ...b, round: 1 }).directions);
+  for (const k of ['voice', 'ground', 'composition', 'move']) assert.equal(new Set(a.directions.map((d) => d[k].id)).size, 3, k);
+  const log = a.directions.map((d) => ({ voice: d.voice.id, ground: d.ground.id, composition: d.composition.id })); const used = new Set(log.map((l) => l.voice)); for (const d of direct(b, log).directions) assert.ok(!used.has(d.voice.id));
+});
+test('no deal lands on a worn face, violet, or cream', () => {
+  const worn = new Set([...WORN_FACES, ...REFLEX_FACES]); for (const v of VOICES) assert.ok(!worn.has(v.display.family.toLowerCase()), v.id);
+  for (const mode of Object.keys(MODES)) for (let round = 0; round < 60; round++) for (const d of direct({ subject: 'An unusual small business with a story to tell', mode, material: MATERIALS, round }).directions) { assert.ok(!(d.ground.hue >= 268 && d.ground.hue <= 322)); assert.equal(has(page(`${tokensCss(d)} body{background:var(--ground)} h1{font-family:var(--font-display)}`), 'cream-serif-clay'), false); }
+});
+test('pins are obeyed and bad input explains itself', () => {
+  const d = direct({ subject: 'A bicycle repair workshop in Pune', pins: { hue: 28, voice: 'shopfront' } }).directions[0]; assert.equal(d.ground.hue, 28); assert.equal(d.voice.id, 'shopfront');
+  assert.throws(() => direct({ subject: 'a site' }), /sentence/); assert.throws(() => direct({ subject: 'A bicycle workshop in Pune', mode: 'x' }), /Unknown mode/); assert.throws(() => direct({ subject: 'A bicycle workshop in Pune', pins: { voice: 'nope' } }), /Known/);
+});
+
+test('command line: exit codes, init and log', () => {
+  const run = (args, cwd) => spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8' }); const dir = mkdtempSync(join(tmpdir(), 'antislop-test-'));
+  assert.equal(run(['lint', fx('clean').pathname], dir).status, 0); assert.equal(run(['lint', fx('default').pathname], dir).status, 1); assert.equal(run(['lint', 'nothing-here'], dir).status, 2); assert.equal(run(['wat'], dir).status, 2); assert.equal(run([], dir).status, 0);
+  writeFileSync(join(dir, 'AGENTS.md'), '# Ours\n\nKeep this line.\n'); assert.equal(run(['init', '--parts', 'skill,agents,cursor,ci,config'], dir).status, 0); run(['init'], dir);
+  const agents = readFileSync(join(dir, 'AGENTS.md'), 'utf8'); assert.match(agents, /Keep this line/); assert.equal(agents.split('anti-slop-design-pro:start').length, 2, 'added once');
+  for (const f of ['.claude/skills/anti-slop-design-pro/SKILL.md', '.cursor/rules/anti-slop-design-pro.mdc', '.github/workflows/anti-slop.yml', 'antislop.json']) assert.ok(existsSync(join(dir, f)), f);
+  const own = join(dir, '.claude/skills/anti-slop-design-pro/scripts/cli.mjs'); mkdirSync(join(dir, 'src')); writeFileSync(join(dir, 'src/a.css'), '.x{transition:all .2s}');
+  const out = execFileSync(process.execPath, [own, 'lint', '.'], { cwd: dir, encoding: 'utf8' }); assert.match(out, /transition-all/); assert.match(out, /1 file\./, 'skips its own copy');
+  assert.equal(run(['log', 'add', '--page', 'home', '--voice', 'shopfront', '--hue', '28'], dir).status, 0); assert.match(run(['log'], dir).stdout, /shopfront/);
+  writeFileSync(join(dir, 'antislop.json'), '{"allow":{"not-a-rule":"x"}}'); assert.match(run(['lint', 'src'], dir).stderr, /not a rule/);
+});
+
+test('the hook speaks only when needed', () => {
+  const hook = (file) => spawnSync(process.execPath, [new URL('../hooks/after-edit.mjs', import.meta.url).pathname], { input: JSON.stringify({ tool_input: { file_path: file }, cwd: tmpdir() }), encoding: 'utf8' });
+  assert.equal(hook(fx('clean').pathname).stdout, ''); const r = hook(fx('costume').pathname); assert.equal(r.status, 0); assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/); assert.equal(hook('/nowhere.html').status, 0);
+});

@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { look, findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib/look.mjs';
+import { stress } from '../skills/anti-slop-design-pro/scripts/lib/stress.mjs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { RULE } from '../skills/anti-slop-design-pro/scripts/lib/rules.mjs';
+import { direct } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
+import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
+import { verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
+
+const fx = (n) => new URL(`./fixtures/${n}.html`, import.meta.url).href;
+const skip = await findPlaywright().then(() => false, () => 'Playwright is not installed');
+
+test('rendered pages are judged', { skip }, async () => {
+  const [d, c, k, b] = await Promise.all(['default', 'costume', 'clean', 'broken'].map((n) => look(fx(n))));
+  const vd = verdict(d.findings); assert.ok(vd.drift.default >= 12, `default ${vd.drift.default}`);
+  const vc = verdict(c.findings); assert.ok(vc.drift.costume >= 12, `costume ${vc.drift.costume}`);
+  assert.deepEqual(k.findings.map((f) => f.id), [], 'the designed page has no findings');
+  const got = b.findings.map((f) => f.id); for (const id of ['low-contrast', 'sideways-scroll', 'hidden-at-rest', 'unnamed-button', 'unlabelled-field', 'tiny-text', 'small-target', 'text-on-edge', 'residue']) assert.ok(got.includes(id), `${id} missing from ${got}`);
+});
+test('stress finds the wide element', { skip }, async () => {
+  const [bad, good] = await Promise.all([stress(fx('broken')), stress(fx('clean'))]); assert.ok(bad.find((r) => r.name === '390px phone').broken.some((x) => /sideways/.test(x)));
+  for (const r of good.slice(0, 5)) assert.deepEqual(r.broken, [], r.name);
+});
+test('text cut away by a clip-path is not judged', { skip }, async () => {
+  const [l, s] = await Promise.all([look(fx('wipe')), stress(fx('wipe'))]); assert.deepEqual(l.findings.map((f) => f.id), []); assert.deepEqual(s[4].broken, []);
+});
+test('a reason written beside a tell is honoured in the browser too', { skip }, async () => {
+  const f = (await look(fx('waived'))).findings.find((x) => x.id === 'eyebrow'); assert.match(f.waived, /issue dates/);
+});
+test('the board it draws passes its own floor on a phone', { skip }, async () => {
+  const p = join(mkdtempSync(join(tmpdir(), 'antislop-')), 'board.html');
+  writeFileSync(p, boardHtml(direct({ subject: 'A bakery in Leeds selling bread by weight to people on their way to work' })));
+  assert.deepEqual((await look(p)).findings.filter((f) => RULE[f.id].family === 'floor').map((f) => [f.id, f.sample]), []);
+});
+test('a page whose script crashed does not pass', { skip }, async () => {
+  const p = join(mkdtempSync(join(tmpdir(), 'antislop-')), 'c.html'); writeFileSync(p, '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>t</title><h1>Orders</h1><p>The list is below.</p><script>const top = 1; draw();</script></html>');
+  const f = (await look(p)).findings.find((x) => x.id === 'script-crash'); assert.match(f.sample, /top|draw/);
+});
+test('a missing file is explained', { skip }, async () => { await assert.rejects(look('nope.html'), /Nothing to open/); });
+test('finish faults are named, and a sound page has none', { skip }, async () => {
+  const p = join(mkdtempSync(join(tmpdir(), 'antislop-')), 'p.html');
+  writeFileSync(p, `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>t</title><style>body{margin:0;font:18px/1.5 Georgia;color:#111}h1{font-size:90px;line-height:.7;width:600px}.j{background:#ffd94a;width:200px}.c{position:absolute;left:calc(100vw - 60px);white-space:nowrap}body{overflow-x:hidden}</style><h1>Typing gladly pathology belt</h1><p class="j">Jammed words here</p><a class="c" href="#x">Leave the call now</a><div style="height:2000px"></div><p>End of the page</p></html>`);
+  const [bad, good] = await Promise.all([look(p), look(fx('clean'))]);
+  for (const w of [/touch each other/, /jammed/, /cut off/, /almost nothing/]) assert.ok(bad.faults.some((f) => w.test(f)), `${w}: ${bad.faults}`);
+  assert.deepEqual(good.faults, []);
+});

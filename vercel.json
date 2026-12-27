@@ -1,0 +1,4 @@
+{
+  "functions": { "api/mcp.mjs": { "includeFiles": "skills/anti-slop-design-pro/**" } },
+  "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }]
+}

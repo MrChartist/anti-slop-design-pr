@@ -1,0 +1,68 @@
+// Puts a finished page through the content and sizes it will meet in use.
+import { findPlaywright } from './look.mjs';
+import { pathToFileURL } from 'node:url';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+/** Runs in the page: what overflows, what is cut, which words sit on other words. */
+function breakage() {
+  const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''} “${(e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32)}”`;
+  const de = document.documentElement, out = [];
+  if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
+    const w = [...document.body.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).pop();
+    out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w ? `, from ${name(w)}` : ''}`);
+  }
+  function* ancestors(e) { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) yield p; }
+  function srOnly(e) { for (let n = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n), b = n.getBoundingClientRect(); if ((b.width <= 2 || b.height <= 2) && s.overflow !== 'visible') return true; if (/inset\(50%|rect\((?:0px|1px)/.test(s.clipPath + s.clip)) return true; } return false; }
+  // The part of a line that shows, after every scrolling or clipping ancestor has had its say.
+  // What an element lets through: its box when it clips overflow, less any clip-path inset. Other shapes return their bounds.
+  const window_ = (p) => {
+    const s = getComputedStyle(p), b = p.getBoundingClientRect(); let o = null; if (s.overflow !== 'visible') o = { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
+    if (s.clipPath && s.clipPath !== 'none') {
+      const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
+      if (m) { const v = m[1].trim().split(/\s+(?![^(]*\))/), at = (i) => v[i] ?? v[i - 2] ?? v[0], px = (x, d) => (x.endsWith('%') ? (parseFloat(x) / 100) * d : parseFloat(x) || 0); w.top += px(at(0), b.height); w.right -= px(at(1), b.width); w.bottom -= px(at(2), b.height); w.left += px(at(3), b.width); }
+      o = w;
+    }
+    return o;
+  };
+  function seen(e, b) { let q = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }; for (const p of [e, ...ancestors(e)]) { const c = window_(p); if (!c) continue; q = { left: Math.max(q.left, c.left), right: Math.min(q.right, c.right), top: Math.max(q.top, c.top), bottom: Math.min(q.bottom, c.bottom) }; } return { ...q, width: q.right - q.left, height: q.bottom - q.top }; }
+  const leaf = [...document.body.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !e.closest('svg,script,style,option,[aria-hidden="true"]') && e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && !srOnly(e));
+  const cut = leaf.filter((e) => { const s = getComputedStyle(e); if (e.clientWidth < 4 || e.clientHeight < 4) return false; return (/hidden|clip/.test(s.overflowX) && s.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2) || (/hidden|clip/.test(s.overflowY) && !(s.webkitLineClamp > 0) && e.scrollHeight > e.clientHeight + 4); });
+  if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name).join('; ')}`);
+  const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
+  if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name).join('; ')}`);
+  const rects = leaf.slice(0, 900).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, b)]); })).filter(([, r]) => r.width > 4 && r.height > 4);
+  const over = [];
+  for (let i = 0; i < rects.length && over.length < 6; i++) for (let j = i + 1; j < rects.length; j++) {
+    const [a, p] = rects[i], [b, q] = rects[j]; if (a === b || a.contains(b) || b.contains(a)) continue;
+    if ([a, b].some((e) => { for (let n = e; n; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; })) continue;
+    const x = Math.min(p.right, q.right) - Math.max(p.left, q.left), y = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
+    if (x > 6 && y > Math.min(p.height, q.height) * 0.45) { over.push(`${name(a)} over ${name(b)}`); break; }
+  }
+  if (over.length) out.push(`words on top of words: ${over.slice(0, 3).join('; ')}`);
+  return out;
+}
+
+const LONG = 'Thiruvananthapuram-Kazhakkoottam';
+const CASES = [
+  ['320px phone', 320, 640], ['390px phone', 390, 844], ['768px tablet', 768, 1024], ['1024px laptop', 1024, 720], ['1920px desktop', 1920, 1080],
+  ['long words, phone', 390, 844, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n) n.textContent += ` ${w}`; } }],
+  ['long words, desktop', 1440, 900, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n) n.textContent += ` ${w}`; } }],
+  ['text at 200%', 1280, 900, () => { document.documentElement.style.fontSize = '200%'; }],
+];
+
+export async function stress(target) {
+  const url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(target)) ? pathToFileURL(resolve(target)).href : null;
+  if (!url) throw new Error(`Nothing to open at ${target}`);
+  const { chromium } = await findPlaywright(); const browser = await chromium.launch();
+  try {
+    return await Promise.all(CASES.map(async ([name, width, height, change]) => {
+      const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', bypassCSP: true }); const page = await ctx.newPage();
+      await page.goto(url, { waitUntil: 'load' }); await page.evaluate(() => document.fonts?.ready.then(() => 0)); await page.waitForTimeout(500);
+      const before = change ? await page.evaluate(breakage) : [];
+      if (change) { await page.evaluate(change, LONG); await page.waitForTimeout(150); }
+      const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)); await ctx.close();
+      return { name, broken: found };
+    }));
+  } finally { await browser.close(); }
+}

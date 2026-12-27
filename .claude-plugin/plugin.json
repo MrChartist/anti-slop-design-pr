@@ -1,0 +1,25 @@
+{
+  "name": "anti-slop-design-pro",
+  "version": "1.0.0",
+  "description": "Design direction and measurement for coding agents. Catches generated defaults and the anti-slop costume that replaced them.",
+  "author": {
+    "name": "MrChartist"
+  },
+  "homepage": "https://github.com/MrChartist/anti-slop-design-pr",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "frontend",
+    "mcp"
+  ],
+  "mcpServers": {
+    "anti-slop": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/stdio.bundle.mjs"
+      ]
+    }
+  }
+}

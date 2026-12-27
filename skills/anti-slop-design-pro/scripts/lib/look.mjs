@@ -1,0 +1,404 @@
+// Rendered engine: opens the page in Chromium and measures what a reader gets.
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { existsSync, mkdirSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { RULE } from './rules.mjs';
+import { proseFindings, isStockCta, hasGluedArrow, dotChain, isFalseNumber, isTwoBeat, onlyEmoji, leadsWithEmoji, hasSparkle } from './copy.mjs';
+import { REFLEX_FACES, WORN_FACES } from './voices.mjs';
+import { isCream, isClay, isAiViolet } from './grounds.mjs';
+import { rgbToOklch, contrast, hueName, toHex } from './color.mjs';
+import { applyWaivers, waivers } from './lint.mjs';
+
+export async function findPlaywright() {
+  for (const base of [join(process.cwd(), 'x.js'), import.meta.url, '/x.js']) {
+    for (const name of ['playwright', 'playwright-core', '@playwright/test']) {
+      try { const p = createRequire(base)(name); if (p.chromium) return p; } catch { /* try the next place */ }
+    }
+  }
+  throw new Error('`look` needs Playwright, which this kit does not bundle.\n  npm i -D playwright && npx playwright install chromium');
+}
+
+/** Runs in the page. Returns plain measurements; every judgement is made outside, in judge(). */
+function measure() {
+  const probe = document.createElement('canvas'); probe.width = probe.height = 1;
+  const cx = probe.getContext('2d', { willReadFrequently: true });
+  const memo = new Map();
+  const rgba = (c) => {
+    if (!c || c === 'transparent') return [0, 0, 0, 0];
+    if (memo.has(c)) return memo.get(c);
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data, v = [d[0], d[1], d[2], d[3] / 255];
+    memo.set(c, v); return v;
+  };
+  const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+  const W = innerWidth, H = innerHeight;
+  const els = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('script,style,noscript,template,head')).slice(0, 6000);
+  const cs = new Map(), box = new Map();
+  for (const e of els) { cs.set(e, getComputedStyle(e)); const r = e.getBoundingClientRect(); box.set(e, { x: r.x, y: r.y + scrollY, w: r.width, h: r.height }); }
+  const shown = (e) => {
+    const b = box.get(e); if (!b || b.w < 2 || b.h < 2) return false;
+    return e.checkVisibility ? e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : cs.get(e).visibility !== 'hidden';
+  };
+  const srOnly = (e) => { for (let n = e; n && cs.has(n); n = n.parentElement) { const b = box.get(n), s = cs.get(n); if ((b.w <= 2 || b.h <= 2) && s.overflow !== 'visible') return true; if (/inset\(50%|rect\((?:0px|1px)/.test(s.clipPath + s.clip)) return true; if (b.x + b.w < 0 || b.y + b.h < 0) return true; } return false; };
+  const say = (e) => (e.innerText || e.textContent || '').replace(/\s+/g, ' ').trim();
+  const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
+  const name = (e) => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''}`;
+  const rootBg = (() => { const h = rgba(getComputedStyle(document.documentElement).backgroundColor), b = rgba(getComputedStyle(document.body).backgroundColor); return b[3] > 0 ? over(b, h[3] ? h : [255, 255, 255, 1]) : h[3] ? h : [255, 255, 255, 1]; })();
+  const face = (s) => s.fontFamily.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+
+  // What an element lets through: its box when it clips overflow, less any clip-path inset. Other shapes return their bounds.
+  const window_ = (p) => {
+    const s = getComputedStyle(p), b = p.getBoundingClientRect(); let o = null; if (s.overflow !== 'visible') o = { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
+    if (s.clipPath && s.clipPath !== 'none') {
+      const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
+      if (m) { const v = m[1].trim().split(/\s+(?![^(]*\))/), at = (i) => v[i] ?? v[i - 2] ?? v[0], px = (x, d) => (x.endsWith('%') ? (parseFloat(x) / 100) * d : parseFloat(x) || 0); w.top += px(at(0), b.height); w.right -= px(at(1), b.width); w.bottom -= px(at(2), b.height); w.left += px(at(3), b.width); }
+      o = w;
+    }
+    return o;
+  };
+  // Where the words really are, cut down to what the ancestors do not clip. null when nothing shows.
+  const inkBox = (e) => {
+    const n = [...e.childNodes].find((k) => k.nodeType === 3 && k.textContent.trim()); if (!n) return null;
+    const r = document.createRange(); r.selectNodeContents(n); const q = [...r.getClientRects()].sort((a, b) => b.width - a.width)[0]; if (!q) return null;
+    let x0 = q.left, x1 = q.right, y0 = q.top, y1 = q.bottom;
+    for (let p = e; p && cs.has(p); p = p.parentElement) { const c = window_(p); if (!c) continue; x0 = Math.max(x0, c.left); x1 = Math.min(x1, c.right); y0 = Math.max(y0, c.top); y1 = Math.min(y1, c.bottom); }
+    x0 = Math.max(x0, 0); x1 = Math.min(x1, W); if (x1 - x0 < 3 || y1 - y0 < 3) return null;
+    if (y0 >= 0 && y1 <= H) { const top = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (top && !e.contains(top) && !top.contains(e) && getComputedStyle(e).pointerEvents !== 'none') return null; }
+    return [x0, y0 + scrollY, x1 - x0, y1 - y0].map(Math.round);
+  };
+
+  const texts = [];
+  for (const e of els) {
+    if (e.closest('svg') || /^(?:option|select)$/i.test(e.tagName)) continue;
+    const t = own(e); if (!t || !shown(e) || srOnly(e)) continue;
+    const s = cs.get(e), b = box.get(e);
+    let op = 1; for (let n = e; n && cs.has(n); n = n.parentElement) op *= +cs.get(n).opacity;
+    const clip = s.webkitBackgroundClip === 'text' || s.backgroundClip === 'text';
+    const c = rgba(s.webkitTextFillColor || s.color);
+    texts.push({
+      t: t.slice(0, 200), n: name(e), tag: e.tagName.toLowerCase(), size: parseFloat(s.fontSize), weight: +s.fontWeight, face: face(s), serif: /(?<!sans-)\bserif\b/.test(s.fontFamily), stack: s.fontFamily,
+      caps: s.textTransform === 'uppercase' || (t.length > 3 && t === t.toUpperCase() && /[A-Z]{3}/.test(t)), cssCaps: s.textTransform === 'uppercase', track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
+      align: s.textAlign, raw: [c[0], c[1], c[2], c[3] * op], ink: clip ? null : inkBox(e), clip, bgImage: clip ? s.backgroundImage : '', y: b.y, x: b.x, w: b.w, h: b.h,
+      off: !!e.closest('[disabled],[aria-disabled="true"]') || !!e.closest('[aria-hidden="true"]') || !!e.closest('label')?.control?.disabled, code: !!e.closest('code,pre,kbd,samp,table,time,[role="table"]'), italic: s.fontStyle === 'italic', chars: t.length,
+    });
+  }
+
+  const boxes = els.filter((e) => shown(e) && !e.closest('svg'));
+  const plate = (e) => {
+    const s = cs.get(e), b = box.get(e); if (b.w < 120 || b.h < 60 || b.w > W * 0.96) return false;
+    if (/^(?:button|a|input|select|textarea|img|video|canvas|table|tr|td|th|pre|iframe)$/i.test(e.tagName)) return false;
+    const sides = ['Top', 'Right', 'Bottom', 'Left'].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && rgba(s[`border${k}Color`])[3] > 0.04).length;
+    return sides === 4 || s.boxShadow !== 'none' || (parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02);
+  };
+  const plates = boxes.filter(plate);
+  const says = (e) => !!e.querySelector('h2,h3,h4,h5,p') && !e.closest('[aria-hidden="true"],[role="img"],figure');
+  const nested = plates.filter((e) => { if (!says(e)) return false; let n = e.parentElement; while (n) { if (plates.includes(n)) return !/^(?:dialog|fieldset|form)$/i.test(n.tagName) && box.get(n).h < H * 1.2 && box.get(e).w * box.get(e).h > 0.06 * box.get(n).w * box.get(n).h; n = n.parentElement; } return false; });
+
+  const heads = [...document.querySelectorAll('h1,h2,h3,h4')].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
+  // The label over a heading: small text close above it, in the same column, that is not a control.
+  const above = heads.filter((h) => /H[12]/.test(h.tagName)).map((h) => {
+    const b = box.get(h), hs = parseFloat(cs.get(h).fontSize);
+    let c = null;
+    let p = h.previousElementSibling; for (let n = h; !p && n.parentElement && box.has(n.parentElement) && box.get(n.parentElement).h < H; n = n.parentElement) p = n.previousElementSibling;
+    if (p && cs.has(p) && shown(p) && !srOnly(p) && !/^(?:nav|header|img|svg|picture|figure|video|button|time)$/i.test(p.tagName) && !p.querySelector('img,video,input,h1,h2,h3')) {
+      const t = say(p), pb = box.get(p); const leafish = p.querySelector('*') ? [...p.querySelectorAll('*')].find((k) => own(k)) || p : p; const s = cs.get(leafish) || cs.get(p);
+      if (t && t.length <= 60 && parseFloat(s.fontSize) <= Math.min(18, hs * 0.6) && b.y - (pb.y + pb.h) < 48 && b.y >= pb.y + pb.h - 4 && Math.abs(pb.x - b.x) < b.w) {
+        const pill = [p, leafish, ...p.children].some((k) => { const q = cs.get(k); return q && parseFloat(q.borderTopLeftRadius) >= box.get(k).h / 2 - 1 && (rgba(q.backgroundColor)[3] > 0.02 || parseFloat(q.borderTopWidth) > 0) && box.get(k).h > 16 && box.get(k).w < 480; });
+        c = { t, pill, h: say(h).slice(0, 60), link: !!p.closest('a') || !!p.querySelector('a,time') };
+      }
+    }
+    return c && { ...c, first: h === heads[0] };
+  }).filter(Boolean);
+
+  // Groups of siblings that look alike.
+  const trios = [], kpis = []; let tiles = [];
+  const iconish = (e) => { if (!e) return false; const b = box.get(e); if (!b || b.w > 72 || b.h > 72 || b.w < 12) return false; return /^(?:svg|img|i)$/i.test(e.tagName) || !!e.querySelector('svg,img,i') || (/^\p{Extended_Pictographic}/u.test(say(e)) && say(e).length <= 4); };
+  for (const p of boxes) {
+    const k = [...p.children].filter((e) => box.has(e) && shown(e)); if (k.length < 3 || k.length > 6) continue;
+    const b = k.map((e) => box.get(e)); const row = b.filter((q) => Math.abs(q.y - b[0].y) < 6);
+    if (row.length < 3 || row.length > 5 || Math.max(...row.map((q) => q.w)) - Math.min(...row.map((q) => q.w)) > 8 || row[0].w < 130) continue;
+    const kin = k.slice(0, row.length);
+    if (kin.every((e) => { const h = e.querySelector('h2,h3,h4,h5,strong,b'); return h && iconish([...e.querySelectorAll('*')].find((x) => box.has(x) && (x.tagName === 'svg' || iconish(x)))) && e.querySelector('p') && say(e).length < 240 && !e.querySelector('img[width],video,input,table'); })) trios.push(kin.map((e) => say(e.querySelector('h2,h3,h4,h5,strong,b')).slice(0, 30)));
+    const figure = (e) => [...e.querySelectorAll('*')].concat(e).some((x) => cs.has(x) && parseFloat(cs.get(x).fontSize) >= 20 && /^[^\w]{0,3}[\d,.]+[^\s]{0,3}(\s\w{1,6})?$/.test(own(x)));
+    if (row.length >= 3 && kin.filter(figure).length >= Math.max(3, kin.length * 0.75) && kin.every((e) => say(e).length < 110 && box.get(e).h < 260)) kpis.push({ y: b[0].y, n: row.length, t: kin.map((e) => say(e).slice(0, 26)) });
+  }
+  for (const e of boxes) {
+    const b = box.get(e), s = cs.get(e);
+    if (b.w >= 28 && b.w <= 80 && Math.abs(b.w - b.h) < 4 && parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02 && e.children.length === 1 && /^(?:svg|i|img)$/i.test(e.children[0].tagName) && !e.closest('a,button,nav')) {
+      const next = heads.find((h) => { const q = box.get(h); return q.y >= b.y + b.h - 2 && q.y - (b.y + b.h) < 40 && Math.abs(q.x - b.x) < 60; }); if (next) tiles.push(say(next).slice(0, 30));
+    }
+  }
+
+  const surf = { gradients: [], glow: [], hard: [], orbs: [], stripes: [], glass: 0, radii: {}, hairlines: 0, dots: 0 };
+  for (const e of boxes) {
+    const s = cs.get(e), b = box.get(e);
+    if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8000) surf.gradients.push({ n: name(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === 'text', area: b.w * b.h });
+    for (const part of s.boxShadow === 'none' ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
+      const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ['rgba(0,0,0,0)'])[0]), px = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, '').match(/-?[\d.]+px/g) || []).map(parseFloat);
+      if (c[3] > 0.1 && px[0] === 0 && Math.abs(px[1]) <= 1 && px[2] >= 12) surf.glow.push({ n: name(e), c });
+      if (c[3] > 0.8 && Math.abs(px[0]) >= 3 && Math.abs(px[1]) >= 3 && px[2] === 0 && !/inset/.test(part)) surf.hard.push(name(e));
+    }
+    const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter); if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
+    if (/blur/.test(s.backdropFilter || '') && !/fixed|sticky/.test(s.position) && !e.closest('nav,header,dialog') && b.w > 160 && b.h > 80) surf.glass++;
+    const lw = parseFloat(s.borderLeftWidth); if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
+    if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) { const r = Math.round(parseFloat(s.borderTopLeftRadius)); surf.radii[r] = (surf.radii[r] || 0) + 1; }
+    if (!/^t(?:able|r|d|h|body|head)$/i.test(e.tagName) && !e.closest('table') && b.w > 240) { const top = parseFloat(s.borderTopWidth), bot = parseFloat(s.borderBottomWidth), l = parseFloat(s.borderLeftWidth); if (l === 0 && ((top > 0 && top <= 2) || (bot > 0 && bot <= 2) || (e.tagName === 'HR'))) surf.hairlines++; }
+    if (b.w >= 4 && b.w <= 12 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && rgba(s.backgroundColor)[3] > 0.5 && !say(e) && e.parentElement && say(e.parentElement).length > 2 && say(e.parentElement).length < 60) surf.dots++;
+  }
+  // Glows are often drawn on a pseudo-element or as a radial gradient that fades to nothing.
+  const soft = (s, w, h) => { if (!/radial-gradient\(/.test(s.backgroundImage) || w * h < 40000) return false; const st = (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/g) || []).map(rgba); return st.some((c) => c[3] === 0) && st.some((c) => c[3] > 0.05 && Math.max(...c.slice(0, 3)) - Math.min(...c.slice(0, 3)) > 50); };
+  for (const e of [document.body, ...boxes].filter((k) => k === document.body || (box.get(k).w > 200 && box.get(k).h > 200))) {
+    const r = e.getBoundingClientRect(); if (soft(getComputedStyle(e), r.width, r.height)) surf.orbs.push(name(e));
+    for (const q of ['::before', '::after']) { const s = getComputedStyle(e, q); if (s.content === 'none') continue; const w = parseFloat(s.width) || 0, h = parseFloat(s.height) || 0; const bl = /blur\((\d+)/.exec(s.filter); if (soft(s, w, h) || (bl && +bl[1] >= 40 && w > 100)) surf.orbs.push(name(e) + q); }
+  }
+  const chrome = boxes.some((e) => { const k = [...e.children].filter((x) => box.has(x)); if (k.length !== 3) return false; return k.every((x) => { const b = box.get(x), s = cs.get(x); return b.w >= 6 && b.w <= 16 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && !say(x); }) && box.get(k[2]).x - box.get(k[0]).x < 60; });
+
+  const act = [...document.querySelectorAll('a[href],button,[role="button"],input,select,textarea,summary')].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
+  const accName = (e) => (e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') || '').split(' ').map((i) => document.getElementById(i)?.textContent || '').join(' ') || e.title || e.textContent || '').trim() || [...e.querySelectorAll('img[alt],svg title')].map((x) => x.alt || x.textContent).join(' ').trim() || (e.tagName === 'INPUT' && /submit|button|reset|image/.test(e.type) ? e.value || e.alt : '');
+  const unnamed = act.filter((e) => /^(?:a|button|summary)$/i.test(e.tagName) || e.getAttribute('role') === 'button').filter((e) => !accName(e) && e.tabIndex >= 0 && !e.closest('[aria-hidden="true"]')).map(name);
+  const fields = act.filter((e) => /^(?:input|select|textarea)$/i.test(e.tagName) && !/submit|button|reset|image|hidden/.test(e.type) && !(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby') && !e.title).map((e) => `${name(e)} ${e.placeholder || ''}`.trim());
+  const small = act.filter((e) => { let b = box.get(e); if (e.labels?.length) { const l = e.labels[0].getBoundingClientRect(); b = { w: Math.max(b.w, l.width), h: Math.max(b.h, l.height) }; } if (b.w >= 24 && b.h >= 24) return false; if (e.tagName === 'A' && cs.get(e).display === 'inline') return false; if (/range|checkbox|radio/.test(e.type || '') && e.labels?.length) return false; const q = box.get(e); // WCAG 2.5.8 spacing exception
+    return act.some((o) => { if (o === e || e.contains(o) || o.contains(e)) return false; const c = box.get(o); return Math.hypot(c.x + c.w / 2 - q.x - q.w / 2, c.y + c.h / 2 - q.y - q.h / 2) < 24; }) || b.h < 16; }).map((e) => `${name(e)} ${Math.round(box.get(e).w)}x${Math.round(box.get(e).h)}`);
+  const de = document.documentElement;
+  const wide = de.scrollWidth > W + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX) ? boxes.filter((e) => box.get(e).x + box.get(e).w > W + 1 && !(function s(n) { for (n = n.parentElement; n && cs.has(n); n = n.parentElement) if (/auto|scroll|hidden|clip/.test(cs.get(n).overflowX)) return true; return false; })(e)).sort((a, b) => box.get(b).w - box.get(a).w).slice(0, 3).map(name) : null;
+
+  const h1 = heads.find((h) => h.tagName === 'H1') || heads.sort((a, b) => parseFloat(cs.get(b).fontSize) - parseFloat(cs.get(a).fontSize))[0];
+  const h1b = h1 && box.get(h1);
+  // Is any plate or field of colour other than the page visible? Used for the accent.
+  const fills = {}; for (const e of boxes) { const c = rgba(cs.get(e).backgroundColor); if (c[3] > 0.6) { const k = c.slice(0, 3).join(); fills[k] = (fills[k] || 0) + box.get(e).w * box.get(e).h; } }
+  let shown2 = 0;
+  // A note, ticket or screen drawn in HTML is a picture too: a figure, or one framed object that is not a form and has no lookalike beside it.
+  const object = (e) => { const b = box.get(e); if (b.w * b.h < 0.08 * W * H || b.h > H * 1.2) return false; if (/^figure$/i.test(e.tagName) || e.getAttribute('role') === 'img') return true; return plates.includes(e) && !e.closest('form,dialog,nav,header,footer') && !e.querySelector('form,input:not([type=checkbox]),select,textarea') && e.querySelectorAll('*').length >= 8 && ![...(e.parentElement?.children || [])].some((k) => k !== e && plates.includes(k)); };
+  const objects = boxes.filter(object); for (const e of objects) if (!objects.some((o) => o !== e && o.contains(e)) && !e.querySelector('img,video,canvas,svg')) shown2 += box.get(e).w * box.get(e).h;
+  const drawn = boxes.concat([...document.querySelectorAll('svg')].filter((e) => cs.has(e) && shown(e))); for (const e of new Set(drawn)) if (/^(?:img|video|canvas|svg)$/i.test(e.tagName) || /url\(/.test(cs.get(e).backgroundImage)) { const b = box.get(e); if (b.w * b.h > 25000) shown2 += b.w * b.h; }
+  let vis = 0; for (const e of boxes) if (/^(?:img|video|canvas|picture|svg)$/i.test(e.tagName)) { const b = box.get(e); if (b.y < H && b.w * b.h > 20000) vis += b.w * Math.min(b.h, H - b.y); }
+  return {
+    W, H, height: de.scrollHeight, title: document.title, page: rootBg.slice(0, 3), texts, heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize) })), above, trios, kpis, tiles, nested: nested.map(name), plates: plates.length, surf, chrome, unnamed, fields, small, wide, wideBy: de.scrollWidth - W,
+    h1: h1 && { t: say(h1), x: h1b.x, y: h1b.y, w: h1b.w, h: h1b.h, align: cs.get(h1).textAlign, size: parseFloat(cs.get(h1).fontSize), face: face(cs.get(h1)), serif: /(?<!sans-)\bserif\b/.test(cs.get(h1).fontFamily), stack: cs.get(h1).fontFamily, color: rgba(cs.get(h1).color).slice(0, 3),
+      odd: [...h1.querySelectorAll('*')].filter((k) => cs.has(k) && say(k) && say(k).length < say(h1).length * 0.7 && (cs.get(k).color !== cs.get(h1).color || cs.get(k).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k)) !== face(cs.get(h1)) || cs.get(k).backgroundImage !== 'none' || rgba(cs.get(k).backgroundColor)[3] > 0.1)).map(say) },
+    bodyFace: (() => { const n = {}; for (const t of texts) if (t.size >= 13 && t.size <= 22) n[t.face] = (n[t.face] || 0) + t.chars; return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]; })(),
+    fills: Object.entries(fills).map(([k, a]) => ({ c: k.split(',').map(Number), a })), picture: vis / (W * H), pictureAll: shown2 / (W * H), h1words: h1 ? say(h1).split(' ').length : 0,
+    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: rgba(cs.get(e).backgroundColor)[3] > 0.3 })), words: say(document.body), cardLinks: boxes.length,
+    transAll: boxes.filter((e) => cs.get(e).transitionProperty === 'all' && parseFloat(cs.get(e).transitionDuration) > 0).length, sample: boxes.length, table: !!document.querySelector('table'),
+  };
+}
+
+const large = (t) => t.size >= 24 || (t.size >= 18.66 && t.weight >= 700);
+const unit = (rgb) => rgb.slice(0, 3).map((v) => v / 255);
+const ok = (rgb) => rgbToOklch(unit(rgb));
+const hx = (rgb) => toHex(unit(rgb));
+
+/** Runs in a blank page: reads what is painted behind each line of text from a picture taken with the text removed. */
+async function readBehind({ png, boxes, top }) {
+  const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0);
+  return boxes.map(([x, y, w, h]) => {
+    if (y - top + h > img.height || y < top) return null;
+    const d = cx.getImageData(x, y - top, w, h).data, n = d.length / 4, step = Math.max(1, Math.floor(n / 160)), px = [];
+    for (let i = 0; i < n; i += step) px.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+    return px;
+  });
+}
+const SLICE = 8000;
+async function paint(page, m) {
+  const list = m.texts.filter((t) => t.ink); if (!list.length) return;
+  await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' });
+  const blank = await page.context().newPage();
+  const slices = []; for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
+  for (const top of slices) {
+    const mine = list.filter((t) => !t.px && t.ink[1] >= top && t.ink[1] + t.ink[3] <= top + SLICE); if (!mine.length) continue;
+    const png = (await page.screenshot({ fullPage: true, scale: 'css', animations: 'disabled', clip: { x: 0, y: top, width: m.W, height: Math.min(SLICE, m.height - top) } })).toString('base64');
+    const got = await blank.evaluate(readBehind, { png, top, boxes: mine.map((t) => t.ink) }); mine.forEach((t, i) => { t.px = got[i]; });
+  }
+  for (const t of list) {
+    if (!t.px) continue;
+    // Judge on the poorer fifth of the backdrop, so a line crossing a bright patch in a photo is caught and an edge pixel is not.
+    const row = t.px.map((bg) => { const fg = bg.map((v, i) => t.raw[i] * t.raw[3] + v * (1 - t.raw[3])); return { r: contrast(unit(fg), unit(bg)), fg, bg }; }).sort((a, b) => a.r - b.r);
+    Object.assign(t, row[Math.floor(row.length * 0.2)]); delete t.px;
+  }
+}
+
+/** Judges one desktop measurement (and the phone one) into findings. */
+export function judge(m, phone, bare) {
+  const out = [];
+  const hit = (id, sample, count = 1, view) => out.push({ id, count, sample: sample && String(sample).slice(0, 260), ...(view ? { view } : {}) });
+  const list = (a) => [...new Set(a)].slice(0, 3).join(' | ');
+
+  for (const [v, x] of [['desktop', m], ['phone', phone]]) {
+    if (!x) continue;
+    const bad = x.texts.filter((t) => t.fg && !t.off && t.raw[3] > 0.02 && /[\p{L}\p{N}]/u.test(t.t)).map((t) => ({ t, r: t.r })).filter(({ t, r }) => r < (large(t) ? 3 : 4.5) - 0.05);
+    if (bad.length) hit('low-contrast', list(bad.sort((a, b) => a.r - b.r).map(({ t, r }) => `${t.n} “${t.t.slice(0, 28)}” ${r.toFixed(2)}:1 ${hx(t.fg)} on ${hx(t.bg)}`)), bad.length, v);
+    if (x.wide) hit('sideways-scroll', `${x.wideBy}px too wide: ${x.wide.join(', ')}`, 1, v);
+    const tiny = x.texts.filter((t) => t.size >= 2 && t.size < 10.9 && t.chars > 2 && !t.off && /\p{L}{2}/u.test(t.t)); if (tiny.length) hit('tiny-text', list(tiny.map((t) => `“${t.t.slice(0, 24)}” ${t.size.toFixed(1)}px`)), tiny.length, v);
+  }
+  for (const [v, x] of [['desktop', m], ['phone', phone]]) {
+    const edge = (x?.texts || []).filter((t) => t.ink && !t.off && t.chars > 12 && t.size <= 40 && t.ink[0] <= 3 && t.w > 60 && !/^skip to/i.test(t.t)); if (edge.length >= 3) hit('text-on-edge', list(edge.map((t) => `“${t.t.slice(0, 28)}”`)), edge.length, v);
+  }
+  if (phone?.small.length) hit('small-target', list(phone.small), phone.small.length, 'phone');
+  if (m.unnamed.length) hit('unnamed-button', list(m.unnamed), m.unnamed.length);
+  if (m.fields.length) hit('unlabelled-field', list(m.fields), m.fields.length);
+  if (bare && bare.all > 200 && bare.unseen > bare.all * 0.25) hit('hidden-at-rest', `${Math.round(100 * bare.unseen / bare.all)}% of the text on the page is transparent with scripts off`);
+
+  // surface
+  const { surf } = m;
+  const vio = surf.gradients.filter((g) => g.stops.length > 1 && g.stops.some((c) => c[3] > 0.3 && isAiViolet(ok(c)))); if (vio.length) hit('ai-gradient', list(vio.map((g) => g.n)), vio.length);
+  const clip = m.texts.filter((t) => t.clip && /gradient/.test(t.bgImage)); if (clip.length) hit('gradient-text', list(clip.map((t) => t.t)), clip.length);
+  if (surf.orbs.length) hit('glow-orb', list(surf.orbs), surf.orbs.length);
+  const glow = surf.glow.filter((g) => ok(g.c).c > 0.09); if (glow.length) hit('glow-shadow', list(glow.map((g) => g.n)), glow.length);
+  if (surf.glass >= 2) hit('glass-card', undefined, surf.glass);
+  const st = surf.stripes.filter((s) => s.c[3] > 0.5 && ok(s.c).c > 0.06); if (st.length) hit('side-stripe', list(st.map((s) => s.n)), st.length);
+  if (surf.hard.length >= 2) hit('kit-brutalism', list(surf.hard), surf.hard.length);
+  const rad = Object.entries(surf.radii).map(([r, n]) => [+r, n]).sort((a, b) => b[1] - a[1]); const nr = rad.reduce((a, [, n]) => a + n, 0);
+  if (nr >= 8 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit('uniform-radius', `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
+  const page = ok(m.page), area = m.W * m.height;
+  const spots = m.fills.filter((f) => f.a < area * 0.25).map((f) => ({ ...f, k: ok(f.c) })).filter((f) => f.k.c > 0.07);
+  const inks = m.texts.map((t) => ok(t.raw)).filter((k) => k.c > 0.07);
+  if (page.l < 0.24) {
+    const neon = [...spots.map((s) => s.k), ...inks].filter((k) => k.l > 0.75 && k.c > 0.13 && (k.h > 90 && k.h < 215)); const hues = new Set([...spots.map((s) => s.k), ...inks].map((k) => Math.round(k.h / 40)));
+    if (neon.length >= 2 && hues.size <= 2 && m.picture < 0.2) hit('neon-on-black', `${hx(m.page)} with ${hueName(neon[0].h)}`, 1);
+  }
+  const cream = isCream(page) && page.c < 0.035;
+  if (cream) {
+    const clay = [...spots.map((s) => s.k), ...inks].some(isClay);
+    if (clay && m.h1?.serif) hit('cream-serif-clay', `${hx(m.page)}, ${m.h1.face}, clay accent`); else hit('cream-paper', hx(m.page));
+  }
+  // type
+  if (m.h1) {
+    const f = m.h1.face.replace(/ variable$|-variable$/, '').replace(/^__|_[0-9a-f]{6}$/g, '').replace(/_/g, ' ');
+    if (REFLEX_FACES.includes(f)) hit('reflex-face', `${f} on “${m.h1.t.slice(0, 40)}”`); else if (WORN_FACES.includes(f)) hit('worn-face', `${f} on “${m.h1.t.slice(0, 40)}”`);
+    if (m.h1.odd.length) hit('accent-word', list(m.h1.odd));
+  }
+  const brows = m.above.filter((a) => !a.link || a.pill); const pill = brows.find((a) => a.pill && a.first); if (pill) hit('hero-pill', pill.t);
+  const eb = brows.filter((a) => a !== pill); if (eb.length >= 2 || eb.some((a) => a.first)) hit('eyebrow', list(eb.map((a) => `“${a.t}” over “${a.h}”`)), eb.length);
+  const caps = m.texts.filter((t) => t.caps && t.track >= 0.04 && t.size <= 15 && t.chars > 2); if (caps.length >= 3) hit('tracked-caps', list(caps.map((t) => t.t.slice(0, 30))), caps.length);
+  const mono = m.texts.filter((t) => /mono|courier|consol|menlo/.test(t.face) && !t.code && t.size < 18 && /[a-z]{3}/i.test(t.t) && !/^[\d\s.,:%$€£₹+−-]+\w{0,4}$/.test(t.t)); if (mono.length >= 4 && !/mono|courier|consol|menlo/.test(m.bodyFace || '')) hit('mono-costume', list(mono.map((t) => t.t.slice(0, 30))), mono.length);
+  // structure
+  if (m.trios.length) hit('card-trio', list(m.trios.map((t) => t.join(' / '))), m.trios.length);
+  if (m.tiles.length >= 2) hit('icon-tile', list(m.tiles), m.tiles.length);
+  if (m.nested.length >= 2) hit('nested-cards', list(m.nested), m.nested.length);
+  const kpi = m.kpis.find((k) => k.y < m.H * 0.6 && k.n >= 3); if (kpi) hit('kpi-row', kpi.t.join(' / '));
+  if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit('ruled-ledger', `${surf.hairlines} hairline rows outside a table`, 1);
+  if (surf.dots >= 2) hit('status-dot', undefined, surf.dots);
+  if (m.chrome) hit('fake-chrome');
+  const h = m.h1; if (h && /center/.test(h.align) && h.y < m.H * 0.6) { const near = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8); if (near.length >= 2) hit('centred-stack', near.slice(0, 2).map((a) => a.t).join(' + ')); }
+  // copy
+  const seen = new Set(); const stock = m.actions.filter((a) => isStockCta(a.t)); for (const a of stock) seen.add(a.t.toLowerCase().replace(/\W+$/, '')); if (seen.size >= 2) hit('two-cta', [...seen].slice(0, 4).join(' | '), stock.length);
+  const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2); if (arr.length >= 2) hit('glued-arrow', list(arr.map((a) => a.t)), arr.length);
+  const lines = m.texts; const dots = lines.filter((t) => dotChain(t.t)); if (dots.length) hit('dot-meta', list(dots.map((t) => t.t)), dots.length);
+  const num = lines.filter((t) => isFalseNumber(t.t)); if (new Set(num.map((t) => t.t)).size >= 2) hit('false-numbering', list(num.map((t) => t.t)), num.length);
+  const two = m.heads.filter((x) => isTwoBeat(x.t)); if (two.length) hit('two-beat-heading', list(two.map((x) => x.t)), two.length);
+  const em = lines.filter((t) => onlyEmoji(t.t) || (/^h\d$/.test(t.tag) && leadsWithEmoji(t.t))); if (em.length) hit('emoji-icon', list(em.map((t) => t.t)), em.length);
+  if (lines.some((t) => hasSparkle(t.t))) hit('ai-sparkle');
+  if (/\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.test(m.words)) hit('logo-strip', /\b(?:trusted|loved|used) by\b.{0,60}/i.exec(m.words)[0]);
+  for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
+  if (m.transAll >= 5) hit('transition-all', undefined, m.transAll);
+  return out;
+}
+
+/** What the page looks like in a few words, for the design log. */
+export function fingerprint(m) {
+  const page = ok(m.page);
+  const acc = m.fills.map((f) => ({ k: ok(f.c), a: f.a })).filter((f) => f.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
+  return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? 'white' : page.l > 0.85 ? 'light tint' : page.l < 0.35 ? 'dark' : 'mid', display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : 'none', hero: m.h1 ? (/center/.test(m.h1.align) ? 'centred' : m.h1.x > m.W * 0.4 ? 'right' : 'left') : 'none', headline: m.h1 ? Math.round(m.h1.size) : 0 };
+}
+
+const page_quiet = (m, r) => { const big = m.texts.filter((t) => t.size >= 22).map((t) => ok(t.raw).c).sort((a, b) => a - b); return r.colourShare < 0.06 && ok(m.page).c < 0.03 && (big[big.length >> 1] || 0) < 0.08; };
+
+/** One number for how loud, varied and pictured the first screen is. Descriptive only: it never fails a page. */
+export function boldness(m) {
+  const body = m.texts.filter((t) => t.size >= 13 && t.size <= 20).map((t) => t.size).sort((a, b) => a - b); const mid = body[body.length >> 1] || 16;
+  const top = m.texts.filter((t) => t.y < m.H).reduce((a, t) => Math.max(a, t.size), 0);
+  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: +Math.min(1, m.fills.filter((f) => ok(f.c).c > 0.06).reduce((a, f) => a + f.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
+  // Correct and forgettable is the failure left once the tells are gone. Tables and tools are excused.
+  const thin = []; if (m.pictureAll < 0.15 && !m.table) thin.push('nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)'); if (page_quiet(m, r)) thin.push('almost no colour'); if (r.typeRatio < 4.5) thin.push(`the largest type is only ${r.typeRatio}x the text`);
+  const same = {}; for (const h of m.heads.filter((x) => x.tag === 'H2')) { const k = `${Math.round(h.x / 40)}|${Math.round(h.s)}`; same[k] = (same[k] || 0) + 1; } const rep = Math.max(0, ...Object.values(same)); if (rep >= 4) thin.push(`${rep} sections open the same way: same heading, same size, same place`);
+  return { ...r, thin };
+}
+
+/** Runs in the page. Faults of execution: nothing here is a style, so nothing here counts toward drift. */
+function finish() {
+  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement('canvas').getContext('2d');
+  const els = [...document.body.querySelectorAll('*')].filter((e) => !e.closest('script,style,noscript,template,[aria-hidden="true"]')).slice(0, 6000);
+  const on = (e) => { const b = e.getBoundingClientRect(); return b.width > 2 && b.height > 2 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); };
+  const words = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+  const q = (e) => `“${(e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 36)}”`;
+  const cell = 20, cols = Math.ceil(W / cell), full = document.documentElement.scrollHeight, rows = Math.ceil(full / cell), grid = new Uint8Array(cols * rows);
+  const mark = (r) => { for (let y = Math.max(0, Math.floor((r.top + scrollY) / cell)); y < Math.min(rows, Math.ceil((r.bottom + scrollY) / cell)); y++) for (let x = Math.max(0, Math.floor(r.left / cell)); x < Math.min(cols, Math.ceil(r.right / cell)); x++) grid[y * cols + x] = 1; };
+  const tight = [], jam = [], cut = [];
+  for (const e of document.querySelectorAll('h1,h2,h3,p,span,b,strong,div,a')) {
+    const s = getComputedStyle(e), size = parseFloat(s.fontSize); if (size < 28 || e.closest('svg') || !words(e).length || !on(e)) continue;
+    // Glyph by glyph: does a tail on one line touch a tall letter on the next?
+    cx.font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`; const g = [], r = document.createRange();
+    for (const n of words(e)) for (let i = 0; i < Math.min(n.length, 160); i++) { const ch = n.data[i]; if (!ch.trim()) continue; r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (!b.width) continue; const m = cx.measureText(s.textTransform === 'uppercase' ? ch.toUpperCase() : ch); g.push([b.left, b.right, b.top, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent, ch]); }
+    const hit = g.find((a) => a[4] > size * 0.08 && g.some((b) => b[2] > a[2] + size * 0.5 && b[2] < a[2] + size * 1.6 && b[0] < a[1] - 1 && b[1] > a[0] + 1 && a[4] + b[3] > b[2] - a[2] + 1));
+    if (hit) tight.push(q(e));
+  }
+  for (const e of els) {
+    if (!on(e)) continue; const s = getComputedStyle(e), b = e.getBoundingClientRect();
+    const none = (c) => /^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(c); let under = e.parentElement; while (under && none(getComputedStyle(under).backgroundColor)) under = under.parentElement;
+    const clear = none(s.backgroundColor) || s.backgroundColor === (under ? getComputedStyle(under).backgroundColor : 'rgb(255, 255, 255)'), rim = ['Left', 'Right'].filter((k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none').length;
+    const own = words(e), rects = own.flatMap((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()]; }); rects.forEach(mark);
+    if (/^(?:img|svg|canvas|video|input|select|textarea|button|iframe|picture)$/i.test(e.tagName) || ((!clear || rim) && b.width < W * 0.9)) mark(b);
+    if (rects.length && (!clear || rim === 2) && !/^inline/.test(s.display) && b.width < W * 0.9 && !e.closest('svg,code,pre,input') && !/^skip /i.test(e.textContent.trim())) {
+      const l = Math.min(...rects.map((r) => r.left)) - b.left, rt = b.right - Math.max(...rects.map((r) => r.right));
+      if (own.map((n) => n.data).join('').trim().length > 5 && Math.min(l, rt) < 5 && Math.min(l, rt) > -2 && (l < 5 || /right|end/.test(s.textAlign))) jam.push(q(e));
+    }
+    if (/^(?:a|button|input|select)$/i.test(e.tagName) && b.left < W - 4 && b.right > W + 4 && b.width < W) {
+      let roll = false; for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) && p !== document.body && p !== document.documentElement) roll = true;
+      if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
+    }
+  }
+  const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute('src') && on(i)).map((i) => i.getAttribute('src').slice(0, 60)); if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(', ')}`);
+  const span = Math.min(rows, Math.floor((H * 0.85) / cell)); let gap = null;
+  for (let y = 0; y + span <= rows; y += 2) { let n = 0; for (let i = y * cols; i < (y + span) * cols; i++) n += grid[i]; const share = n / (span * cols); if (!gap || share < gap[0]) gap = [share, y * cell]; }
+  const say = (a) => [...new Set(a)].slice(0, 3).join(', ');
+  if (tight.length) out.push(`lines of a heading touch each other: ${say(tight)}. Open the line height a little, or re-break the line`);
+  if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
+  if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
+  if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
+  return out;
+}
+
+/** Comments in the page, its styles and its inline scripts: where a reason for keeping a tell is written. */
+const notes = () => {
+  const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT); while (w.nextNode()) out.push(w.currentNode.data);
+  return [...out, ...[...document.querySelectorAll('style,script:not([src])')].map((e) => e.textContent)].filter((t) => t.includes('antislop-allow')).join('\n');
+};
+export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
+  const url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(target)) ? pathToFileURL(resolve(target)).href : null;
+  if (!url) throw new Error(`Nothing to open at ${target}`);
+  const crashes = new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url);
+  const { chromium } = await findPlaywright();
+  const browser = await chromium.launch();
+  try {
+    const open = async (width, height, extra = {}) => {
+      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
+      await page.goto(url, { waitUntil: 'load', timeout }); await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+      if (extra.javaScriptEnabled !== false) {
+        await page.evaluate(async () => { await document.fonts?.ready; const h = Math.min(document.documentElement.scrollHeight, 20000); for (let y = 0; y < h; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); for (const a of document.getAnimations?.() || []) { try { if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish(); } catch { /* a paused or odd one: leave it */ } } await new Promise((r) => setTimeout(r, 500)); });
+      }
+      return { page, ctx };
+    };
+    const said = {}, faults = []; const shots = []; if (out) mkdirSync(out, { recursive: true });
+    const snap = async (page, name, fullPage) => { if (out) { const p = join(resolve(out), name); await page.screenshot({ path: p, fullPage, animations: 'disabled' }); shots.push(p); } };
+    const view = async (label, w, h, extra) => {
+      const { page, ctx } = await open(w, h, extra); const m = await page.evaluate(measure); Object.assign(said, waivers(await page.evaluate(notes))); for (const f of await page.evaluate(finish)) faults.push(`${f} [${label}]`);
+      await snap(page, `${label}.png`, true); await snap(page, label === 'desktop' ? 'first-screen.png' : 'phone-top.png', false);
+      await paint(page, m); await ctx.close(); return m;
+    };
+    // Text that is in the page but transparent before any script has run. Text a script writes later is another matter.
+    const atRest = async () => {
+      const { page, ctx } = await open(1440, 900, { javaScriptEnabled: false });
+      const r = await page.evaluate(() => { let all = 0, unseen = 0; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length; if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"]')) continue; let gone = false, off = false; for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none') off = true; if (+s.opacity < 0.05) gone = true; } if (off) continue; all += n; if (gone) unseen += n; } return { all, unseen }; }).catch(() => null);
+      await ctx.close(); return r;
+    };
+    const [m, ph, bare] = await Promise.all([view('desktop', 1440, 900, {}), view('phone', 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
+    // On your own page a crash fails. On someone else's it may be this browser or the network, so it is only mentioned.
+    if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(' | ')}`);
+    const crash = crashes.size && mine ? [{ id: 'script-crash', count: crashes.size, sample: [...crashes].slice(0, 2).join(' | ') }] : [];
+    const findings = applyWaivers([...crash, ...judge(m, ph, bare)], { ...allow, ...said }).filter((f) => RULE[f.id]);
+    return { url, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
+  } finally { await browser.close(); }
+}

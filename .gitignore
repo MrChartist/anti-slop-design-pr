@@ -1,0 +1,5 @@
+node_modules/
+.antislop/
+shots/
+*.log
+.DS_Store

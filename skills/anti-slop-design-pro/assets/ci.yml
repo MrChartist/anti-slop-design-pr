@@ -1,0 +1,14 @@
+name: anti-slop
+on:
+  pull_request:
+    paths: ['**/*.html', '**/*.css', '**/*.scss', '**/*.jsx', '**/*.tsx', '**/*.vue', '**/*.svelte', '**/*.astro']
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .claude/skills/anti-slop-design-pro/scripts/cli.mjs lint .

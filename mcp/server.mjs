@@ -1,0 +1,124 @@
+// One server, two shapes. Local (stdio): may read the project and open a browser. Hosted (http): only ever sees
+// what the caller sends, so it can be public without exposing anything.
+import { readFileSync } from 'node:fs';
+import { McpServer } from '@modelcontextprotocol/server';
+import * as z from 'zod/v4';
+import { direct, tokensCss, MODES, MATERIALS } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
+import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
+import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
+import { RULES, FAMILY } from '../skills/anti-slop-design-pro/scripts/lib/rules.mjs';
+import { lintSource } from '../skills/anti-slop-design-pro/scripts/lib/lint.mjs';
+import { report, verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
+import { VOICES } from '../skills/anti-slop-design-pro/scripts/lib/voices.mjs';
+import { GROUNDS } from '../skills/anti-slop-design-pro/scripts/lib/grounds.mjs';
+import { COMPOSITIONS } from '../skills/anti-slop-design-pro/scripts/lib/compositions.mjs';
+
+const SKILL = new URL('../skills/anti-slop-design-pro/', import.meta.url);
+const GUIDES = {
+  workflow: ['SKILL.md', 'The whole method, start to finish. Read this first.'],
+  craft: ['references/craft.md', 'Type, colour, space, picture and motion, with numbers.'],
+  copy: ['references/copy.md', 'Words: headlines, buttons, proof, errors, and what gives generated copy away.'],
+  product: ['references/product.md', 'Apps, dashboards, tables, forms, states, AI and agent interfaces.'],
+  critique: ['references/critique.md', 'How to judge a page that already passes.'],
+  conflicts: ['references/conflicts.md', 'Where good sources disagree, and what each rule does when overdone.'],
+  tells: ['references/tells.md', 'Every rule with its reason, fix and exception.'],
+  hand: ['references/hand.md', 'All voices, grounds, compositions and moves.'],
+};
+const cache = {};
+const guide = (k) => (cache[k] ??= readFileSync(new URL(GUIDES[k][0], SKILL), 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, ''));
+const text = (t, structuredContent) => ({ content: [{ type: 'text', text: t }], ...(structuredContent ? { structuredContent } : {}) });
+const ids = (l) => l.map((x) => x.id).join(', ');
+
+const Brief = {
+  subject: z.string().min(12).max(2000).describe('One or two sentences: what it is, who it is for, what they come to do'),
+  mode: z.enum(Object.keys(MODES)).default('persuade').describe('persuade: visitor decides. operate: gets work done. read: understands. experience: is inside the work'),
+  material: z.array(z.enum(MATERIALS)).min(1).default(['words']).describe('What really exists, most important first. Do not list photographs you do not have'),
+  tags: z.array(z.string().max(40)).max(12).optional().describe('Extra leanings, such as loud, civic, craft, night, bilingual'),
+  round: z.number().int().min(0).max(999).default(0).describe('Raise by one for a fresh deal on the same brief'),
+  count: z.number().int().min(1).max(5).default(3),
+  pins: z.object({
+    voice: z.enum(VOICES.map((v) => v.id)).optional(), ground: z.enum(GROUNDS.map((g) => g.id)).optional(), composition: z.enum(COMPOSITIONS.map((c) => c.id)).optional(), move: z.string().optional(),
+    hue: z.number().min(0).max(360).optional().describe('OKLCH hue taken from something real in the subject'), accent: z.number().min(0).max(360).optional(),
+  }).optional().describe('Anything the person already decided. The rest is dealt around it'),
+};
+
+export function createServer({ local = false, project } = {}) {
+  const server = new McpServer({ name: 'anti-slop-design-pro', version: '1.0.0' }, {
+    instructions: 'Design direction and checks for anything a person will look at. New page: antislop_guide workflow, then antislop_direct, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. Two looks to avoid: the generated default, and the cream-serif-terracotta costume that replaced it. The person\'s own wishes beat every rule here except the floor.',
+  });
+  const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+
+  server.registerTool('antislop_direct', {
+    title: 'Deal design directions',
+    description: 'Deals up to five design directions that are far apart: typefaces, a solved colour palette, a first-screen composition for desktop and phone, one signature move, motion and shape. Also names the page this subject always gets, so it can be avoided. Use before designing anything new. Pick one, replace its hue with one from the subject (pins.hue), then call again with css set to get tokens.',
+    inputSchema: z.object({ ...Brief, css: z.number().int().min(1).max(5).optional().describe('Return this direction as CSS tokens instead. Send the same brief as before'), used: z.array(z.object({ voice: z.string().optional(), ground: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional() })).max(6).optional().describe('What recent pages used, newest first, so it is not dealt again') }),
+    annotations: readOnly,
+  }, async ({ css, used, ...b }) => {
+    const r = direct(b, used ?? project?.readLog() ?? []);
+    if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(`@import url("${d.voice.css}");\n${tokensCss(d)}`); }
+    return text(directText(r));
+  });
+
+  server.registerTool('antislop_board', {
+    title: 'Draw the directions',
+    description: `Draws the same dealt directions as real first screens with your real words, so they can be compared by eye. Send the same brief as antislop_direct. ${local ? 'Returns a picture when a browser is available, otherwise HTML.' : 'Returns one HTML document to save or show.'}`,
+    inputSchema: z.object({ ...Brief, content: z.object({ name: z.string().max(80), claim: z.array(z.string().max(80)).min(1).max(4).describe('The headline, broken into lines by sense'), lede: z.string().max(300), action: z.string().max(60), picture: z.string().max(160).describe('What the photograph would show'), facts: z.array(z.tuple([z.string().max(60), z.string().max(40)])).max(8).describe('[label, value] pairs. Only true ones') }).partial().describe('Real content. Gaps are filled with visible placeholders') }),
+    annotations: readOnly,
+  }, async ({ content, ...b }) => {
+    const r = direct(b, project?.readLog() ?? []); const html = boardHtml(r, content);
+    if (project) { const png = await project.picture(html).catch(() => null); if (png) return { content: [{ type: 'text', text: r.directions.map((d) => `${d.n}. ${d.voice.display}, ${d.ground.name}, ${d.composition.name}`).join('\n') }, { type: 'image', data: png, mimeType: 'image/png' }] }; }
+    return text(html);
+  });
+
+  server.registerTool('antislop_lint', {
+    title: 'Check source code',
+    description: `Reads interface source (HTML, CSS, JSX, TSX, Vue, Svelte, Astro) and reports three things: what is broken for a real person, how far it has drifted toward generated defaults, and how far toward the anti-slop costume. Does not render. ${local ? 'Give code, or paths in the project. Prefer antislop_look when the page can be opened.' : 'Give the code itself.'}`,
+    inputSchema: z.object({ code: z.string().max(600_000).optional(), filename: z.string().max(200).default('page.html').describe('Sets the language by its extension'), ...(local ? { paths: z.array(z.string()).max(50).optional().describe('Files or folders to read instead of code') } : {}) }),
+    annotations: readOnly,
+  }, async ({ code, filename, paths }) => {
+    if (paths?.length && project) return text(project.lint(paths));
+    if (!code) throw new Error(local ? 'Give code or paths.' : 'Give the code to check.');
+    const f = lintSource(code, filename); return text(report(f, filename, verdict(f)));
+  });
+
+  server.registerTool('antislop_rules', {
+    title: 'Look up a rule',
+    description: 'Explains rules: what gives it away, why, the fix, and when it is fine. Search by rule name, by family (default, costume, floor) or by any word.',
+    inputSchema: z.object({ query: z.string().max(80).describe('For example eyebrow, costume, contrast') }), annotations: readOnly,
+  }, async ({ query }) => {
+    const q = query.toLowerCase().trim(); const exact = RULES.filter((r) => r.id === q || r.family === q || r.layer === q);
+    const hit = exact.length ? exact : RULES.filter((r) => q.split(/\s+/).every((w) => `${r.id} ${r.tell} ${r.why} ${r.fix}`.toLowerCase().includes(w)));
+    if (!hit.length) return text(`No rule mentions "${query}". Rules: ${ids(RULES)}`);
+    return text(hit.map((r) => `${r.id} (${FAMILY[r.family]}${r.weight ? `, weight ${r.weight}` : ''})\n${r.tell}\nWhy: ${r.why}\nFix: ${r.fix}${r.earned ? `\nFine if: ${r.earned}` : ''}`).join('\n\n'));
+  });
+
+  server.registerTool('antislop_guide', {
+    title: 'Read the guide',
+    description: `Returns one chapter of the method. ${Object.entries(GUIDES).map(([k, [, d]]) => `${k}: ${d}`).join(' ')}`,
+    inputSchema: z.object({ chapter: z.enum(Object.keys(GUIDES)) }), annotations: readOnly,
+  }, async ({ chapter }) => text(guide(chapter)));
+
+  if (project) {
+    server.registerTool('antislop_look', {
+      title: 'Look at the built page',
+      description: 'Opens a file or address in a real browser at desktop and phone size, measures it, and returns the report with screenshots. Finds what source cannot show: real contrast, sideways scroll, text touching the edge, repeated layouts, colours as painted. Look at the pictures before the report. Needs Playwright.',
+      inputSchema: z.object({ target: z.string().describe('File path or http(s) address, such as http://localhost:3000'), pictures: z.boolean().default(true) }), annotations: { readOnlyHint: true, openWorldHint: true },
+    }, async ({ target, pictures }) => project.look(target, pictures));
+    server.registerTool('antislop_stress', {
+      title: 'Stress the page', description: 'Opens the page from 320 to 1920px, with long words, and with text at 200%, and lists what overflows, is cut off or collides. Run before calling a page done. Needs Playwright.',
+      inputSchema: z.object({ target: z.string() }), annotations: { readOnlyHint: true, openWorldHint: true },
+    }, async ({ target }) => text(await project.stress(target)));
+    server.registerTool('antislop_log', {
+      title: 'Remember a choice', description: 'Records which voice, ground, composition, move and hue a finished page used (.antislop/log.json in the project), so the next deal avoids them. With no page, lists what is recorded.',
+      inputSchema: z.object({ page: z.string().max(120).optional(), voice: z.string().optional(), ground: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional(), why: z.string().max(300).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    }, async (e) => { if (e.page) { project.addLog(e); return text(`Logged ${e.page}.`); } const l = project.readLog(); return text(l.length ? JSON.stringify(l, null, 2) : 'Nothing logged in this project yet.'); });
+  }
+
+  for (const [k, [, description]] of Object.entries(GUIDES)) server.registerResource(`guide-${k}`, `antislop://guide/${k}`, { title: `Anti-slop: ${k}`, description, mimeType: 'text/markdown' }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: guide(k) }] }));
+
+  server.registerPrompt('design', { title: 'Design something new', description: 'Direction first, then build, then check by eye and by measurement.', argsSchema: z.object({ what: z.string().describe('What to design, for whom, and what they come to do') }) },
+    async ({ what }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Design this: ${what}\n\nRead antislop_guide chapter "workflow" and follow it. List the real material first and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? ' with antislop_look and antislop_stress' : ' with antislop_lint'} and fix what you find.` } }] }));
+  server.registerPrompt('critique', { title: 'Critique a page', description: 'What is wrong, deepest problem first.', argsSchema: z.object({ target: z.string().describe(local ? 'File path or address' : 'The page: paste its code, or describe the attached screenshot') }) },
+    async ({ target }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Critique this: ${target}\n\nRead antislop_guide chapter "critique". ${local ? 'Open it with antislop_look and judge the pictures before the report.' : 'Check any code with antislop_lint.'} Name the deepest problem first (idea, structure, surface or finish), then at most five changes in the order you would make them. Do not change anything yet.` } }] }));
+  return server;
+}

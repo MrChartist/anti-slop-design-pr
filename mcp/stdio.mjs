@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// Local server: works on the project it is started in.
+import { readFileSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import { createServer } from './server.mjs';
+import { collect, lintFiles, readConfig, readLog, addLog } from '../skills/anti-slop-design-pro/scripts/lib/project.mjs';
+import { look, findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib/look.mjs';
+import { stress } from '../skills/anti-slop-design-pro/scripts/lib/stress.mjs';
+import { report, verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
+import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
+
+const project = {
+  readLog: () => readLog(), addLog: (e) => addLog(e),
+  lint(paths) { const c = readConfig(); const files = collect(paths, c.ignore); if (!files.length) throw new Error('No interface files found there.'); return lintText(lintFiles(files, c), files.length); },
+  async look(target, pictures) {
+    const c = readConfig(); const out = pictures ? mkdtempSync(join(tmpdir(), 'antislop-')) : undefined;
+    try {
+      const r = await look(target, { out, allow: c.allow }); const v = verdict(r.findings, c.limit);
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: 'image', data: readFileSync(p).toString('base64'), mimeType: 'image/png' }));
+      return { content: [...pics, { type: 'text', text: lookText({ ...r, shots: [] }, target, v) }] };
+    } finally { if (out) rmSync(out, { recursive: true, force: true }); }
+  },
+  async stress(target) { return stressText(await stress(target)); },
+  async picture(html) {
+    const { chromium } = await findPlaywright(); const b = await chromium.launch();
+    try { const p = await b.newPage({ viewport: { width: 1200, height: 900 } }); await p.setContent(html, { waitUntil: 'networkidle' }); await p.waitForSelector('html[data-fitted]', { timeout: 5000 }).catch(() => {}); return (await p.screenshot({ fullPage: true })).toString('base64'); } finally { await b.close(); }
+  },
+};
+export const start = () => { serveStdio(() => createServer({ local: true, project })); console.error('anti-slop-design-pro: MCP server on stdio'); };
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) start();

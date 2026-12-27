@@ -1,0 +1,14 @@
+{
+  "name": "anti-slop",
+  "owner": {
+    "name": "MrChartist"
+  },
+  "plugins": [
+    {
+      "name": "anti-slop-design-pro",
+      "source": "./",
+      "description": "Design direction and measurement: skill, MCP server and a check after every interface edit."
+    }
+  ],
+  "description": "Design direction and measurement for coding agents."
+}

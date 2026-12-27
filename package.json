@@ -1,0 +1,63 @@
+{
+  "name": "anti-slop-design-pro",
+  "version": "1.0.0",
+  "description": "Design direction and measurement for coding agents: a skill, an MCP server, a connector and a project kit. Catches generated defaults and the anti-slop costume that replaced them.",
+  "type": "module",
+  "license": "MIT",
+  "author": "MrChartist",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrChartist/anti-slop-design-pr.git"
+  },
+  "bin": {
+    "anti-slop-design-pro": "skills/anti-slop-design-pro/scripts/cli.mjs",
+    "antislop": "skills/anti-slop-design-pro/scripts/cli.mjs"
+  },
+  "files": [
+    "skills",
+    "mcp",
+    "api",
+    "hooks",
+    ".claude-plugin",
+    "NOTICE.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "build": "node tools/build-references.mjs && esbuild mcp/stdio.mjs --bundle --platform=node --format=esm --target=node20 --outfile=mcp/stdio.bundle.mjs --external:playwright --banner:js=\"import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);\" --log-level=warning",
+    "test": "node tools/build-references.mjs --check && node --test test/*.test.mjs",
+    "test:fonts": "node tools/check-fonts.mjs",
+    "start": "node mcp/http.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.1",
+    "@modelcontextprotocol/server": "^2.3.1",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.3.1",
+    "esbuild": "^0.28.2"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "mcp",
+    "mcp-server",
+    "claude",
+    "skill",
+    "ai-slop",
+    "linter",
+    "frontend"
+  ]
+}
