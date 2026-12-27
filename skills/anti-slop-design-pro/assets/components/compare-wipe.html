@@ -28,12 +28,12 @@ picture: two from the same place in the same light
 </style>
 <figure class="c-wipe">
   <div class="frame">
-    <div class="side"><img class="raw" src="pictures/place-5.webp" alt="A boathouse on a mountain lake, flat and grey, as it came out of the camera"><b>From the camera</b></div>
-    <div class="side"><img src="pictures/place-5.webp" alt="The same picture, with deep greens and warm wood"><b>Four minutes later</b></div>
+    <div class="side"><img class="raw" src="pictures/place-24.webp" alt="A cove between dark rocks, flat and grey, as it came out of the camera"><b>From the camera</b></div>
+    <div class="side"><img src="pictures/place-24.webp" alt="The same picture, with bright green water and warm rock"><b>Four minutes later</b></div>
     <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after" aria-valuetext="50% after">
     <span class="line"><span class="grip"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 4L3 10l6 6M21 4l6 6-6 6"/></svg></span></span>
   </div>
-  <figcaption>The shadows opened, the greens turned down, the wood left alone. Nothing was put in and nothing taken out.</figcaption>
+  <figcaption>The shadows opened, the green put back in the water, the sky left alone. Nothing was put in and nothing taken out.</figcaption>
 </figure>
 <script type="module">
 for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }

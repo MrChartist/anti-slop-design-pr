@@ -22,7 +22,7 @@ picture: a few your visitors would send themselves
 @media (hover:hover){.c-feature-steps .fan label:not(:has(:checked)):hover{translate:calc(var(--k)*47%) 3%}}
 /* two: the line */
 .c-feature-steps .line{display:grid;align-content:center;gap:10px;font-weight:600}
-.c-feature-steps textarea{display:block;width:100%;height:8.4rem;padding:16px 18px;border:0;outline:0;resize:none;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 1.25rem/1.4 var(--font-body);letter-spacing:-.01em}.c-feature-steps textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-feature-steps textarea{--l:2.4rem;box-sizing:border-box;display:block;width:100%;height:calc(var(--l)*5 + 26px);padding:13px 20px;border:0;outline:0;resize:none;border-radius:8px;background:repeating-linear-gradient(#0000 0 calc(var(--l) - 1px),rgb(0 0 0/.17) 0 var(--l)) 0 13px/100% calc(var(--l)*5) no-repeat,linear-gradient(168deg,#fff,rgb(255 255 255/.95)),var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.24),0 18px 30px -12px rgb(0 0 0/.42);color:#000;caret-color:#000;font:500 1.375rem/var(--l) var(--font-body);letter-spacing:-.012em;rotate:1.2deg}.c-feature-steps textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .c-feature-steps .left{justify-self:end;font-size:var(--text-1);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 /* three: the card that comes of it, the picture peeping out from behind */
 .c-feature-steps .post{background:radial-gradient(90% 70% at 60% 0,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000),color-mix(in oklab,var(--surface),var(--ink) 7%);grid-template-rows:auto minmax(0,1fr) auto}

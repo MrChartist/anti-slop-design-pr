@@ -13,10 +13,10 @@ picture: each thing cut out; give its width in decimetres and all are shown to o
 .c-card ul{--u:.285cqi;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px}
 @container (min-width:19rem){.c-card ul{--u:.62cqi;grid-template-columns:repeat(2,minmax(0,1fr))}.c-card .long{grid-column:span 2}}
 @container (min-width:38rem){.c-card ul{--u:.42cqi;grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container (min-width:58rem){.c-card ul{--u:.285cqi;grid-template-columns:repeat(6,minmax(0,1fr))}}
+
 .c-card li{position:relative;isolation:isolate;display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);margin-bottom:14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);-webkit-tap-highlight-color:transparent}
-/* Wall and floor: they meet at the same height in every card, so the row reads as one shelf. */
-.c-card li::before{content:"";grid-area:1/1;align-self:stretch;margin:7px 7px 0;border-radius:calc(var(--r-m) - 7px);corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 5%),color-mix(in oklab,var(--surface),var(--ink) 11%) calc(100% - 44px),color-mix(in oklab,var(--surface),var(--ink) 4%) calc(100% - 43px),color-mix(in oklab,var(--surface),var(--ink) 9%))}
+/* One roll of paper bent up the wall: no line where the floor ends. */
+.c-card li::before{content:"";grid-area:1/1;align-self:stretch;margin:7px 7px 0;border-radius:calc(var(--r-m) - 7px);corner-shape:var(--corner);background:radial-gradient(70% 46px at 50% calc(100% - 26px),color-mix(in oklab,var(--surface),#fff 40%),#0000),linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 4%),color-mix(in oklab,var(--surface),var(--ink) 10%) 70%,color-mix(in oklab,var(--surface),var(--ink) 6%))}
 .c-card img{grid-area:1/1;align-self:end;justify-self:center;width:calc(var(--m)*var(--u)*10);height:auto;margin:22px 0 22px;filter:drop-shadow(0 9px 7px rgb(0 0 0/.32)) drop-shadow(0 1px 1px rgb(0 0 0/.3));transition:translate .3s var(--spring)}
 .c-card li:has(a:active) img{translate:0 5px;transition-duration:.1s}
 .c-card .out img{filter:grayscale(1) opacity(.4)}
@@ -34,19 +34,21 @@ picture: each thing cut out; give its width in decimetres and all are shown to o
 .c-card button[aria-pressed=true]{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
 .c-card button[aria-pressed=true]::before{content:"";width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -2px}
 .c-card span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* With room, the tall things stand the full height and the small ones share the rest. */
+@container (min-width:54rem){.c-card ul{--u:.5cqi;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:1fr auto auto auto 1fr auto auto auto}.c-card .wide{grid-column:span 2}.c-card :is(.long,.tall){grid-row:span 8}.c-card :is(.long,.tall) :is(img,h3,p,button){grid-column:1}.c-card :is(.long,.tall)::before,.c-card :is(.long,.tall) img{grid-row:1/6}.c-card :is(.long,.tall) h3{grid-row:6}.c-card :is(.long,.tall) p{grid-row:7}.c-card :is(.long,.tall) button{grid-row:8}}
 @media (prefers-reduced-motion:reduce){.c-card img,.c-card button{transition:none}}
 </style>
 <div class="c-card"><ul>
-  <li><img style="--m:2.0" src="pictures/thing-1.webp" alt="A violin with a dark red varnish, 1669">
-    <h3><a href="#/props/violin">Violin</a></h3><p>For a hand that already plays<b>£14 a night</b></p><button type="button" aria-pressed="false">Save<span> Violin</span></button></li>
-  <li><img style="--m:2.4" src="pictures/thing-2.webp" alt="A pale yellow teapot with a landscape painted on it">
-    <h3><a href="#/props/teapot">Teapot</a></h3><p>Porcelain, holds four cups<b>£9 a night</b></p><button type="button" aria-pressed="false">Save<span> Teapot</span></button></li>
-  <li><img style="--m:4.6" src="pictures/thing-8.webp" alt="An open folding fan with a painted garden party">
-    <h3><a href="#/props/fan">Fan</a></h3><p>Opens and shuts, slowly<b>£12 a night</b></p><button type="button" aria-pressed="true">Save<span> Fan</span></button></li>
-  <li class="out"><img style="--m:2.6" src="pictures/thing-6.webp" alt="A steel helmet with a pointed visor">
-    <h3><a href="#/props/helmet">Helmet</a></h3><p>Heavier than the actor thinks<b>Out now, back Thursday</b></p><button type="button" aria-pressed="false">Save<span> Helmet</span></button></li>
   <li class="long"><img style="--m:6.9" src="pictures/thing-7.webp" alt="An armchair in green velvet, its frame carved as gilt rope">
     <h3><a href="#/props/green-armchair">The green armchair</a></h3><p>Velvet and gilt rope, on castors. Two people carry it<b>£65 a week</b></p><button type="button" aria-pressed="false">Save<span> The green armchair</span></button></li>
+  <li class="tall"><img style="--m:2.0" src="pictures/thing-1.webp" alt="A violin with a dark red varnish, 1669">
+    <h3><a href="#/props/violin">Violin</a></h3><p>For a hand that already plays<b>£14 a night</b></p><button type="button" aria-pressed="false">Save<span> Violin</span></button></li>
+  <li class="wide"><img style="--m:4.6" src="pictures/thing-8.webp" alt="An open folding fan with a painted garden party">
+    <h3><a href="#/props/fan">Fan</a></h3><p>Opens and shuts, slowly<b>£12 a night</b></p><button type="button" aria-pressed="true">Save<span> Fan</span></button></li>
+  <li><img style="--m:2.4" src="pictures/thing-2.webp" alt="A pale yellow teapot with a landscape painted on it">
+    <h3><a href="#/props/teapot">Teapot</a></h3><p>Porcelain, holds four cups<b>£9 a night</b></p><button type="button" aria-pressed="false">Save<span> Teapot</span></button></li>
+  <li class="out"><img style="--m:2.6" src="pictures/thing-6.webp" alt="A steel helmet with a pointed visor">
+    <h3><a href="#/props/helmet">Helmet</a></h3><p>Heavier than the actor thinks<b>Out now, back Thursday</b></p><button type="button" aria-pressed="false">Save<span> Helmet</span></button></li>
 </ul></div>
 <script type="module">
 for (const c of document.querySelectorAll('.c-card')) c.addEventListener('click', (e) => {
