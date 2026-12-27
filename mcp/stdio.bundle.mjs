@@ -23981,6 +23981,7 @@ function hueName(h) {
 
 // skills/anti-slop-design-pro/scripts/lib/grounds.mjs
 var ink = (h, l = 0.2, c = 0.03) => ({ l, c, h });
+var sun = (h) => Math.max(0, Math.cos(Math.min(1, hueDist(h, 95) / 55) * (Math.PI / 2)));
 var GROUNDS = [
   {
     id: "field",
@@ -23988,7 +23989,7 @@ var GROUNDS = [
     surface: "saturated",
     tags: ["bold", "event", "food", "trade", "culture", "play", "sport"],
     say: "One saturated colour is the page. White is what you place on it, sparingly.",
-    make: (h, a) => ({ ground: { l: 0.72, c: 0.17, h }, surface: { l: 0.985, c: 6e-3, h }, ink: ink(h, 0.17, 0.04), accent: { l: 0.2, c: 0.05, h }, field: { l: 0.93, c: 0.06, h: a } })
+    make: (h, a) => ({ ground: { l: 0.72 + 0.15 * sun(h), c: 0.17, h }, surface: { l: 0.985, c: 6e-3, h }, ink: ink(h, 0.17, 0.04), accent: { l: 0.2, c: 0.05, h }, field: { l: 0.93, c: 0.06, h: a } })
   },
   {
     id: "deep",
@@ -24012,7 +24013,7 @@ var GROUNDS = [
     surface: "mid",
     tags: ["craft", "home", "food", "fashion", "culture", "warm", "publishing"],
     say: "The lightness nobody uses: dense like coloured card stock. Black and white both work on it.",
-    make: (h, a) => ({ ground: { l: 0.77, c: 0.115, h }, surface: { l: 0.85, c: 0.08, h }, ink: ink(h, 0.2, 0.04), accent: { l: 0.36, c: 0.13, h: a }, field: { l: 0.36, c: 0.13, h: a } })
+    make: (h, a) => ({ ground: { l: 0.77 + 0.07 * sun(h), c: 0.115, h }, surface: { l: 0.85 + 0.06 * sun(h), c: 0.08, h }, ink: ink(h, 0.2, 0.04), accent: { l: 0.36, c: 0.13, h: a }, field: { l: 0.36, c: 0.13, h: a } })
   },
   {
     id: "two-ground",
@@ -24221,7 +24222,7 @@ var COMPOSITIONS = [
     phone: "Follow one path through the drawing vertically; do not scale the map down.",
     fails: "the diagram is generic boxes and arrows. It has to be this system, this street, this machine.",
     css: `.k svg{position:absolute;inset:0;width:100%;height:100%}.k .t{position:absolute;left:3cqw;top:3cqw;width:34cqw}.k h1{font-size:calc(5cqw*var(--fit))}.k .t p{font-size:1.55cqw;margin:1.2cqw 0 1.6cqw}.k .n{position:absolute;font-size:1.5cqw}.k .n b{display:block;font-size:2.7cqw}`,
-    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H52 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M52 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="52" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(" ")}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[36, 68, 83][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join("")}`
+    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H68 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M68 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="68" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(" ")}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[46, 68, 83][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join("")}`
   },
   {
     id: "two-states",
@@ -25914,8 +25915,8 @@ function judge(m, phone, bare) {
 }
 function fingerprint(m) {
   const page = ok(m.page);
-  const acc = m.fills.map((f2) => ({ k: ok(f2.c), a: f2.a })).filter((f2) => f2.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
-  return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? "white" : page.l > 0.85 ? "light tint" : page.l < 0.35 ? "dark" : "mid", display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : "none", hero: m.h1 ? /center/.test(m.h1.align) ? "centred" : m.h1.x > m.W * 0.4 ? "right" : "left" : "none", headline: m.h1 ? Math.round(m.h1.size) : 0 };
+  const acc = page.c > 0.08 ? page : m.fills.map((f2) => ({ k: ok(f2.c), a: f2.a })).filter((f2) => f2.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
+  return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? "white" : page.l > 0.5 && page.c > 0.1 ? "saturated" : page.l > 0.85 ? "light tint" : page.l < 0.35 ? "dark" : "mid", display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : "none", hero: m.h1 ? /center/.test(m.h1.align) ? "centred" : m.h1.x > m.W * 0.4 ? "right" : "left" : "none", headline: m.h1 ? Math.round(m.h1.size) : 0 };
 }
 var page_quiet = (m, r) => {
   const big = m.texts.filter((t) => t.size >= 22).map((t) => ok(t.raw).c).sort((a, b) => a - b);
@@ -25925,7 +25926,7 @@ function boldness(m) {
   const body = m.texts.filter((t) => t.size >= 13 && t.size <= 20).map((t) => t.size).sort((a, b) => a - b);
   const mid = body[body.length >> 1] || 16;
   const top = m.texts.filter((t) => t.y < m.H).reduce((a, t) => Math.max(a, t.size), 0);
-  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: +Math.min(1, m.fills.filter((f2) => ok(f2.c).c > 0.06).reduce((a, f2) => a + f2.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
+  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.min(1, m.fills.filter((f2) => ok(f2.c).c > 0.06).reduce((a, f2) => a + f2.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
   const thin = [];
   if (m.pictureAll < 0.15 && !m.table) thin.push("nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)");
   if (page_quiet(m, r)) thin.push("almost no colour");
@@ -25995,6 +25996,8 @@ function finish2() {
       if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
     }
   }
+  const slim = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < 72).map((e) => e.name || e.id || e.type);
+  if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(", ")}`);
   const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute("src") && on(i)).map((i) => i.getAttribute("src").slice(0, 60));
   if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(", ")}`);
   const span = Math.min(rows, Math.floor(H * 0.85 / cell));

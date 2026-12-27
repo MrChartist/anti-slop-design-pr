@@ -4,10 +4,12 @@ import { hex, solve, contrast, hueDist, parse } from './color.mjs';
 
 const ink = (h, l = 0.2, c = 0.03) => ({ l, c, h });
 
+/** 1 at yellow, 0 away from it. Yellow is only yellow when it is light; at the lightness that suits red or blue it is olive. */
+const sun = (h) => Math.max(0, Math.cos(Math.min(1, hueDist(h, 95) / 55) * (Math.PI / 2)));
 export const GROUNDS = [
   { id: 'field', name: 'Colour field', surface: 'saturated', tags: ['bold', 'event', 'food', 'trade', 'culture', 'play', 'sport'],
     say: 'One saturated colour is the page. White is what you place on it, sparingly.',
-    make: (h, a) => ({ ground: { l: 0.72, c: 0.17, h }, surface: { l: 0.985, c: 0.006, h }, ink: ink(h, 0.17, 0.04), accent: { l: 0.2, c: 0.05, h }, field: { l: 0.93, c: 0.06, h: a } }) },
+    make: (h, a) => ({ ground: { l: 0.72 + 0.15 * sun(h), c: 0.17, h }, surface: { l: 0.985, c: 0.006, h }, ink: ink(h, 0.17, 0.04), accent: { l: 0.2, c: 0.05, h }, field: { l: 0.93, c: 0.06, h: a } }) },
   { id: 'deep', name: 'Deep hue', surface: 'dark', tags: ['culture', 'music', 'travel', 'property', 'night', 'heritage'],
     say: 'A dark you can name (bottle, oxblood, ink blue), never tinted near-black.',
     make: (h, a) => ({ ground: { l: 0.31, c: 0.085, h }, surface: { l: 0.37, c: 0.09, h }, ink: { l: 0.95, c: 0.03, h }, accent: { l: 0.83, c: 0.14, h: a }, field: { l: 0.83, c: 0.14, h: a } }) },
@@ -16,7 +18,7 @@ export const GROUNDS = [
     make: (h, a) => ({ ground: { l: 1, c: 0, h }, surface: { l: 0.965, c: 0.014, h }, ink: { l: 0.36, c: 0.15, h }, accent: { l: 0.5, c: 0.2, h }, field: { l: 0.88, c: 0.09, h: a } }) },
   { id: 'mid', name: 'Middle tone', surface: 'mid', tags: ['craft', 'home', 'food', 'fashion', 'culture', 'warm', 'publishing'],
     say: 'The lightness nobody uses: dense like coloured card stock. Black and white both work on it.',
-    make: (h, a) => ({ ground: { l: 0.77, c: 0.115, h }, surface: { l: 0.85, c: 0.08, h }, ink: ink(h, 0.2, 0.04), accent: { l: 0.36, c: 0.13, h: a }, field: { l: 0.36, c: 0.13, h: a } }) },
+    make: (h, a) => ({ ground: { l: 0.77 + 0.07 * sun(h), c: 0.115, h }, surface: { l: 0.85 + 0.06 * sun(h), c: 0.08, h }, ink: ink(h, 0.2, 0.04), accent: { l: 0.36, c: 0.13, h: a }, field: { l: 0.36, c: 0.13, h: a } }) },
   { id: 'two-ground', name: 'Two grounds', surface: 'split', tags: ['bold', 'product', 'retail', 'property', 'trade', 'education'],
     say: 'Two colours of equal weight share the screen; the seam between them is the composition.',
     make: (h, a) => ({ ground: { l: 0.95, c: 0.03, h }, surface: { l: 0.99, c: 0.008, h }, ink: ink(h, 0.22, 0.06), accent: { l: 0.45, c: 0.16, h: a }, field: { l: 0.45, c: 0.16, h: a } }) },

@@ -300,8 +300,9 @@ export function judge(m, phone, bare) {
 /** What the page looks like in a few words, for the design log. */
 export function fingerprint(m) {
   const page = ok(m.page);
-  const acc = m.fills.map((f) => ({ k: ok(f.c), a: f.a })).filter((f) => f.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
-  return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? 'white' : page.l > 0.85 ? 'light tint' : page.l < 0.35 ? 'dark' : 'mid', display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : 'none', hero: m.h1 ? (/center/.test(m.h1.align) ? 'centred' : m.h1.x > m.W * 0.4 ? 'right' : 'left') : 'none', headline: m.h1 ? Math.round(m.h1.size) : 0 };
+  // A coloured page is its own strongest colour.
+  const acc = page.c > 0.08 ? page : m.fills.map((f) => ({ k: ok(f.c), a: f.a })).filter((f) => f.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
+  return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? 'white' : page.l > 0.5 && page.c > 0.1 ? 'saturated' : page.l > 0.85 ? 'light tint' : page.l < 0.35 ? 'dark' : 'mid', display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : 'none', hero: m.h1 ? (/center/.test(m.h1.align) ? 'centred' : m.h1.x > m.W * 0.4 ? 'right' : 'left') : 'none', headline: m.h1 ? Math.round(m.h1.size) : 0 };
 }
 
 const page_quiet = (m, r) => { const big = m.texts.filter((t) => t.size >= 22).map((t) => ok(t.raw).c).sort((a, b) => a - b); return r.colourShare < 0.06 && ok(m.page).c < 0.03 && (big[big.length >> 1] || 0) < 0.08; };
@@ -310,7 +311,7 @@ const page_quiet = (m, r) => { const big = m.texts.filter((t) => t.size >= 22).m
 export function boldness(m) {
   const body = m.texts.filter((t) => t.size >= 13 && t.size <= 20).map((t) => t.size).sort((a, b) => a - b); const mid = body[body.length >> 1] || 16;
   const top = m.texts.filter((t) => t.y < m.H).reduce((a, t) => Math.max(a, t.size), 0);
-  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: +Math.min(1, m.fills.filter((f) => ok(f.c).c > 0.06).reduce((a, f) => a + f.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
+  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.min(1, m.fills.filter((f) => ok(f.c).c > 0.06).reduce((a, f) => a + f.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
   // Correct and forgettable is the failure left once the tells are gone. Tables and tools are excused.
   const thin = []; if (m.pictureAll < 0.15 && !m.table) thin.push('nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)'); if (page_quiet(m, r)) thin.push('almost no colour'); if (r.typeRatio < 4.5) thin.push(`the largest type is only ${r.typeRatio}x the text`);
   const same = {}; for (const h of m.heads.filter((x) => x.tag === 'H2')) { const k = `${Math.round(h.x / 40)}|${Math.round(h.s)}`; same[k] = (same[k] || 0) + 1; } const rep = Math.max(0, ...Object.values(same)); if (rep >= 4) thin.push(`${rep} sections open the same way: same heading, same size, same place`);
@@ -350,6 +351,7 @@ function finish() {
       if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
     }
   }
+  const slim = [...document.querySelectorAll('input,select,textarea')].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < 72).map((e) => e.name || e.id || e.type); if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(', ')}`);
   const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute('src') && on(i)).map((i) => i.getAttribute('src').slice(0, 60)); if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(', ')}`);
   const span = Math.min(rows, Math.floor((H * 0.85) / cell)); let gap = null;
   for (let y = 0; y + span <= rows; y += 2) { let n = 0; for (let i = y * cols; i < (y + span) * cols; i++) n += grid[i]; const share = n / (span * cols); if (!gap || share < gap[0]) gap = [share, y * cell]; }
