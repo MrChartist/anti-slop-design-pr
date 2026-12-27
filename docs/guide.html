@@ -3552,6 +3552,8 @@ for (const s of document.querySelectorAll('.c-ctl-theme')) {
 .c-state{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
 .c-state .all{padding:clamp(22px,4cqi,44px) clamp(12px,2.4cqi,26px) clamp(12px,2.4cqi,26px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-state .head{display:grid;gap:18px 32px;align-items:end;padding:0 clamp(10px,1.8cqi,20px) clamp(18px,2.6cqi,28px)}
+@container (min-width:62rem){.c-state .all{padding-left:calc(34% + clamp(12px,2.4cqi,26px));position:relative}.c-state .all>.bench{display:block}}
+.c-state .bench{display:none;position:absolute;left:8px;top:8px;bottom:8px;width:34%;height:calc(100% - 16px);object-fit:cover;object-position:50% 50%;border-radius:calc(var(--r-l) - 8px);corner-shape:var(--corner)}
 @container (min-width:46rem){.c-state .head{grid-template-columns:minmax(0,1fr) auto}.c-state .who{justify-content:flex-end}}
 .c-state h2{margin:0;font:var(--display-weight) clamp(2rem,5cqi,3.1rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-state .told{min-height:1.5em;margin:8px 0 0;color:var(--muted);font-weight:500}
@@ -3599,7 +3601,7 @@ for (const s of document.querySelectorAll('.c-ctl-theme')) {
 @media (forced-colors:active){.c-state :is(.chip,.who button,[popover]){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-state *{transition:none!important}}
 </style>
-<div class="c-state"><div class="all">
+<div class="c-state"><div class="all"><img class="bench" src="../skills/anti-slop-design-pro/assets/pictures/work-2.webp" alt="A workshop at night, lit by hanging lamps">
   <div class="head"><div><h2>On the bench</h2><p class="told" role="status">Six bikes, one of them ready.</p></div><div class="who" role="group" aria-label="Working today"></div></div>
   <ul>
     <li><span><b>Asha Menon</b><small>Blue city bike, brake pads</small></span><button class="chip" type="button" data-s="ready">Ready</button></li>
@@ -11795,7 +11797,7 @@ for (const r of document.querySelectorAll('.c-aside')) {
 .c-saying .got{display:grid;gap:14px;min-height:21rem;align-content:start;justify-items:center;text-align:center}
 .c-saying .got p{margin:0;font-weight:600;color:var(--muted)}
 .c-saying ul{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%;margin:0;padding:0;list-style:none}
-.c-saying li{flex:0 1 13.4rem;min-width:min(13.4rem,100%);text-align:left;padding:8px 8px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);animation:c-saying-in .24s var(--ease-out)}
+.c-saying li{flex:0 1 calc(50% - 8px);max-width:13.4rem;min-width:0;text-align:left;padding:8px 8px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);animation:c-saying-in .24s var(--ease-out)}
 .c-saying figure{position:relative;margin:0 0 12px;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-s);corner-shape:var(--corner)}
 .c-saying figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-saying figure span{position:absolute;left:8px;bottom:8px;padding:6px 14px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-size:var(--text-1)}
@@ -12203,10 +12205,14 @@ for (const r of document.querySelectorAll('.c-find-none')) {
 .c-form .f+.f{margin-top:-12px}
 .c-form .go{margin-top:-6px}
 .c-form .go[aria-busy=true]{cursor:progress}
+.c-form{isolation:isolate;background:none}
+.c-form>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:50% 50%}
+.c-form .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form *,.c-form *::before,.c-form *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 </style>
-<form class="c-form" novalidate>
+<form class="c-form" novalidate><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/work-2.webp" alt="A workshop at night, lit by hanging lamps">
   <div class="card">
     <div class="top"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-4.webp" alt="A gilded pocket watch with Roman numerals"><div><h2>Watch cleaning</h2><p class="sub">Leave it at the counter. Ready in three days.</p></div></div>
     <div class="f"><label class="l" for="c-name">Your name</label><div class="well pre"><input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-e" data-need="Tell us who to ask for"></div><div class="err" id="c-name-e"></div></div>
@@ -12247,8 +12253,6 @@ for (const f of document.querySelectorAll('.c-form')) {
 .c-form-long .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-long .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-long .card{width:min(100%,32rem);padding:8px;gap:0}
-.c-form-long figure{position:relative;margin:0;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner);aspect-ratio:16/9;max-height:15rem;width:100%}
-.c-form-long figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-form-long figcaption{position:absolute;left:10px;bottom:10px;right:10px;width:fit-content;padding:12px 18px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500}
 .c-form-long h2{margin:0;font:var(--display-weight) clamp(1.45rem,5.6cqi,1.9rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
 .c-form-long .in{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px clamp(8px,3cqi,20px) 12px}
@@ -12263,12 +12267,17 @@ for (const f of document.querySelectorAll('.c-form')) {
 .c-form-long .left.over{color:var(--wrong)}
 .c-form-long .go{margin-left:auto}
 .c-form-long .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+.c-form-long{isolation:isolate;background:none}
+.c-form-long>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:70% 50%}
+.c-form-long .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-long .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
+.c-form-long .hd{padding:16px clamp(8px,3cqi,20px) 0}.c-form-long .hd p{margin:4px 0 0;color:var(--muted);font-weight:500}
 @media (prefers-reduced-motion:reduce){.c-form-long *,.c-form-long *::before,.c-form-long *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-long :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 </style>
-<form class="c-form-long" data-most="400" novalidate>
+<form class="c-form-long" data-most="400" novalidate><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt="A wooden boathouse on a green lake under mountains">
   <div class="card">
-    <figure><img src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt="A wooden boathouse on a green lake under mountains"><figcaption><h2>Before you arrive</h2>The boathouse, two nights from Friday</figcaption></figure>
+    <div class="hd"><h2>Before you arrive</h2><p>The boathouse, two nights from Friday</p></div>
     <div class="in">
       <label class="l" for="form-long-t">A note for the host</label>
       <div class="well"><textarea id="form-long-t" rows="4" placeholder="When you expect to get there, who is coming, anything to have ready"></textarea></div>
@@ -12336,11 +12345,15 @@ for (const f of document.querySelectorAll('.c-form-long')) {
 .c-form-password li.met i{background:var(--good);box-shadow:none}
 .c-form-password li.met i::after{scale:1}
 .c-form-password .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+.c-form-password{isolation:isolate;background:none}
+.c-form-password>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:50% 50%}
+.c-form-password .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-password .card{justify-self:end;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-password *,.c-form-password *::before,.c-form-password *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-password :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-password .bar i::after,.c-form-password li.met i{background:Highlight}}
 </style>
-<form class="c-form-password" novalidate>
+<form class="c-form-password" novalidate><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/work-4.webp" alt="Vegetables laid out on a market stall">
   <div class="card">
     <div><h2>New password</h2><p class="sub">For your allotment society account.</p></div>
     <p class="who"><img src="../skills/anti-slop-design-pro/assets/pictures/poppy-close.webp" alt=""><span>meera@example.org</span></p>
@@ -12392,7 +12405,7 @@ for (const f of document.querySelectorAll('.c-form-password')) {
 .c-form-code .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-code .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-code .card{width:min(100%,27rem);justify-items:center;text-align:center;gap:20px}
-.c-form-code .mark{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:var(--soft-edge)}
+.c-form-code .mark{width:116px;height:148px;margin:-4px 0 4px;padding:7px 7px 22px;border-radius:5px;object-fit:cover;background:oklch(.985 .008 90);rotate:-4deg;box-shadow:0 1px 1px rgb(0 0 0/.14),0 14px 26px -12px rgb(0 0 0/.42)}
 .c-form-code .box{position:relative;width:100%;max-width:22rem;margin-top:2px}
 .c-form-code .wells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 6px repeat(3,minmax(0,1fr));gap:clamp(4px,1.6cqi,8px)}
 .c-form-code .wells b{display:grid;place-items:center;height:64px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font:var(--display-weight) 1.75rem/1 var(--font-display);font-variant-numeric:tabular-nums;transition:background-color .15s,box-shadow .15s}
@@ -12470,8 +12483,6 @@ for (const f of document.querySelectorAll('.c-form-code')) {
 .c-form-phone .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-phone .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-phone .card{width:min(100%,28rem)}
-.c-form-phone .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
-.c-form-phone .top img{width:84px;height:96px;padding:8px;object-fit:contain;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
 .c-form-phone .row{position:relative}
 .c-form-phone .well{padding-left:6px}
 .c-form-phone .country{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px 0 12px;flex:none;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-variant-numeric:tabular-nums}
@@ -12490,13 +12501,17 @@ for (const f of document.querySelectorAll('.c-form-code')) {
 .c-form-phone .none{margin:0;padding:12px}
 .c-form-phone .says{min-height:2.9em;margin:10px 0 0;color:var(--muted);font-weight:500}
 .c-form-phone .says.bad{color:var(--wrong);font-weight:600}
+.c-form-phone{isolation:isolate;background:none}
+.c-form-phone>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:100% 50%}
+.c-form-phone .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-phone .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-phone *,.c-form-phone *::before,.c-form-phone *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-phone :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-phone .pop{border:1px solid ButtonText}.c-form-phone li[aria-selected=true]{background:Highlight;color:HighlightText}}
 </style>
-<form class="c-form-phone" novalidate>
+<form class="c-form-phone" novalidate><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/room-2.webp" alt="An armchair by the window of a quiet room">
   <div class="card">
-    <div class="top"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-7.webp" alt="A green velvet armchair with a gilded frame"><div><h2>Delivery call</h2><p class="sub">The driver rings an hour before the armchair arrives.</p></div></div>
+    <div><h2>Delivery call</h2><p class="sub">The driver rings an hour before the armchair arrives.</p></div>
     <div>
       <label class="l" for="form-phone-n">Phone number</label>
       <div class="row">
@@ -12672,12 +12687,16 @@ for (const f of document.querySelectorAll('.c-form-address')) {
 .c-form-card .err{margin:0;min-height:1.45em;color:var(--wrong);font-weight:600;font-size:var(--text-1)}
 .c-form-card .note{margin:0;text-align:center;color:var(--muted);font-size:var(--text-1);font-weight:500}
 .c-form-card .fill{justify-self:center}
+.c-form-card{isolation:isolate;background:none}
+.c-form-card>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:50% 50%}
+.c-form-card .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-card .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-card *,.c-form-card *::before,.c-form-card *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-card :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-form-card .plastic{transform-style:flat;rotate:none!important}.c-form-card .back-side{rotate:none;visibility:hidden}.c-form-card .flip.back .back-side{visibility:visible}.c-form-card .flip.back .front{visibility:hidden}}
 @media (forced-colors:active){.c-form-card .side{border:1px solid ButtonText}}
 </style>
-<form class="c-form-card" novalidate>
+<form class="c-form-card" novalidate><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/sea-1.webp" alt="Surf from above, white on green water">
   <div class="card">
     <div class="flip" aria-hidden="true"><div class="plastic">
       <div class="side front"><span class="word">Harbour</span><span class="sample">Sample card</span><span class="chip"></span><span class="num"><i></i><i></i><i></i><i></i></span><span class="name"><small>Name</small><b></b></span><span class="date"><small>Good to</small><b></b></span></div>
@@ -12734,8 +12753,6 @@ for (const f of document.querySelectorAll('.c-form-card')) {
 .c-form-tokens .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-tokens .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-tokens .card{width:min(100%,29rem)}
-.c-form-tokens .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.c-form-tokens .strip img{width:100%;height:88px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
 .c-form-tokens .box{position:relative}
 .c-form-tokens .well{flex-wrap:wrap;gap:6px;padding:8px;cursor:text}
 .c-form-tokens .tok{display:flex;align-items:center;gap:2px;height:44px;padding:0 0 0 16px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;animation:c-form-tokens-in .4s var(--spring)}
@@ -12753,13 +12770,16 @@ for (const f of document.querySelectorAll('.c-form-card')) {
 .c-form-tokens .ideas .soft{font-weight:500}
 .c-form-tokens .ideas svg{width:16px;height:16px}
 .c-form-tokens .sum{margin:0;font-weight:600;min-height:1.45em}
+.c-form-tokens{isolation:isolate;background:none}
+.c-form-tokens>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:20% 50%}
+.c-form-tokens .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-tokens .card{justify-self:end;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-tokens *,.c-form-tokens *::before,.c-form-tokens *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-tokens :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-tokens .tok,.c-form-tokens ul{border:1px solid ButtonText}.c-form-tokens li[aria-selected=true]{background:Highlight;color:HighlightText}}
 </style>
-<form class="c-form-tokens" data-max="8" novalidate>
+<form class="c-form-tokens" data-max="8" novalidate><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/place-1.webp" alt="Red kayaks on a jetty, on a still mountain lake">
   <div class="card">
-    <div class="strip"><img src="../skills/anti-slop-design-pro/assets/pictures/place-1.webp" alt="Red kayaks on a mountain lake"><img src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt="A boathouse under mountains"><img src="../skills/anti-slop-design-pro/assets/pictures/place-3.webp" alt="A turquoise lake among pines"></div>
     <div><h2>What is each of you bringing?</h2><p class="sub">The lake, Saturday. Put your things in so nobody brings two stoves.</p></div>
     <div class="box">
       <label class="l" for="form-tokens-i">Your things</label>
@@ -12825,7 +12845,7 @@ for (const f of document.querySelectorAll('.c-form-tokens')) {
 .c-slot legend{font-weight:600;margin-bottom:10px;padding:0}
 .c-slot .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:8px}
 .c-slot [data-days]{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
-@container (min-width:36rem){.c-slot [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@container (min-width:36rem){.c-slot .opts:not([data-days]){grid-template-columns:repeat(6,minmax(0,1fr))}.c-slot [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .c-slot label{position:relative;display:grid;place-items:center;min-height:52px;padding:6px 2px;text-align:center;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;transition:scale .4s var(--spring),box-shadow var(--t-small),background-color var(--t-small)}
 .c-slot [data-hours] label{background:var(--soft);box-shadow:var(--soft-edge)}
 .c-slot [data-days] label{min-height:62px;border-radius:var(--r-s)}
@@ -12888,10 +12908,8 @@ drawHours(); say();
 .c-form-dates .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-dates .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-dates .card{width:min(100%,27rem);padding:8px;gap:0}
-.c-form-dates figure{position:relative;margin:0;height:11.5rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
-.c-form-dates figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.c-form-dates .ends{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-.c-form-dates .ends span{padding:8px 14px 10px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:var(--text-1);font-weight:500}
+.c-form-dates .ends{padding:clamp(6px,2cqi,12px) clamp(2px,2cqi,14px) 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.c-form-dates .ends span{padding:8px 14px 10px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-size:var(--text-1);font-weight:500}
 .c-form-dates .ends b{display:block;font-size:var(--text-2);font-weight:700;white-space:nowrap}
 .c-form-dates .in{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px clamp(2px,2cqi,14px) 10px}
 .c-form-dates .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -12916,13 +12934,17 @@ drawHours(); say();
 .c-form-dates .nights small{display:block;font:500 var(--text-1)/1.4 var(--font-body);color:var(--muted)}
 .c-form-dates .go{flex:1 0 9rem;max-width:100%}
 .c-form-dates .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+.c-form-dates{isolation:isolate;background:none}
+.c-form-dates>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:30% 60%}
+.c-form-dates .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-dates .card{justify-self:end;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-dates *,.c-form-dates *::before,.c-form-dates *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-dates :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-dates td.in-range{text-decoration:underline}.c-form-dates td:is(.a,.b) button{border:3px solid Highlight}}
 </style>
-<form class="c-form-dates" data-price="86">
+<form class="c-form-dates" data-price="86"><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/place-24.webp" alt="A turquoise cove between dark rocks">
   <div class="card">
-    <figure><img src="../skills/anti-slop-design-pro/assets/pictures/place-24.webp" alt="A turquoise cove between dark rocks"><p class="ends"><span>Arrive<b class="from"></b></span><span>Leave<b class="to"></b></span></p></figure>
+    <p class="ends"><span>Arrive<b class="from"></b></span><span>Leave<b class="to"></b></span></p>
     <div class="in">
       <div class="head"><button type="button" class="soft prev" aria-label="Month before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><h2 id="form-dates-h" aria-live="polite"></h2><button type="button" class="soft next" aria-label="Month after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div>
       <table role="grid" aria-labelledby="form-dates-h"><thead><tr></tr></thead><tbody></tbody></table>
@@ -13188,11 +13210,9 @@ for (const f of document.querySelectorAll('.c-form-crop')) {
 .c-steps .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-steps .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-steps .card{width:min(100%,34rem);display:block;padding:8px}
-.c-steps header{position:relative;display:grid;align-items:end;min-height:9.5rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
-.c-steps header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.c-steps header div{position:relative;margin:10px;justify-self:start;padding:12px 18px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-steps header{padding:clamp(12px,3.4cqi,20px) clamp(8px,3.4cqi,20px) 6px}
 .c-steps h2{margin:0;font:var(--display-weight) clamp(1.45rem,5.6cqi,1.9rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-steps header p{margin:2px 0 0;font-weight:500}
+.c-steps header p{margin:4px 0 0;font-weight:500;color:var(--muted)}
 .c-steps section{margin-top:8px}
 /* A step is one line and one body. Exactly one of the two is open. */
 .c-steps .line,.c-steps .body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-panel) var(--ease-out),visibility var(--t-panel)}
@@ -13237,11 +13257,15 @@ for (const f of document.querySelectorAll('.c-form-crop')) {
 .c-steps .go .prev{background:var(--soft);box-shadow:var(--soft-edge)}
 .c-steps .sum{margin:0 0 24px;max-width:46ch;font-weight:500}
 .c-steps .sum:last-child{margin:0}
+.c-steps{isolation:isolate;background:none}
+.c-steps>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:70% 50%}
+.c-steps .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-steps .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-steps *,.c-steps *::before,.c-steps *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-steps :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 </style>
-<div class="c-steps"><form class="card" novalidate>
-  <header><img src="../skills/anti-slop-design-pro/assets/pictures/place-27.webp" alt="A straight road running to snowy mountains"><div><h2>Book a repair</h2><p>Three answers, then look it over.</p></div></header>
+<div class="c-steps"><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/place-17.webp" alt="A road winding away through the hills"><form class="card" novalidate>
+  <header><div><h2>Book a repair</h2><p>Three answers, then look it over.</p></div></header>
   <section data-name="Repair"><div class="body"><div><div class="in">
     <fieldset><legend>What is wrong with the bike?</legend><div class="opts two">
       <label><input type="radio" name="what" value="Puncture" data-say="about ₹120, 40 minutes"><span>Puncture</span><small>₹120</small></label><label><input type="radio" name="what" value="Brakes rub or slip" data-say="about ₹260, an hour"><span>Brakes rub or slip</span><small>₹260</small></label><label><input type="radio" name="what" value="Gears jump" data-say="about ₹300, an hour"><span>Gears jump</span><small>₹300</small></label><label><input type="radio" name="what" value="Not sure" data-say="we look first and call you, free"><span>Not sure</span><small>We look, free</small></label>
@@ -13392,6 +13416,7 @@ for (const r of document.querySelectorAll('.c-form-inline')) {
 @media (hover:hover){.c-form-sign .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-sign .card{width:min(100%,32rem)}
 .c-form-sign .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+/* With room beside it, the violin stands there full height; without, it is a small picture in the card. */
 .c-form-sign .top img{width:84px;height:84px;padding:6px;object-fit:contain;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
 .c-form-sign .pad{position:relative;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);overflow:hidden}
 .c-form-sign canvas{display:block;width:100%;height:13rem;touch-action:none;cursor:crosshair;color:var(--ink)}
@@ -13405,6 +13430,7 @@ for (const r of document.querySelectorAll('.c-form-inline')) {
 .c-form-sign .soft:disabled{color:var(--muted);box-shadow:var(--well-edge);background:var(--well);cursor:default}
 .c-form-sign .says{margin:-8px 0 -6px;min-height:1.45em;font-weight:600}
 .c-form-sign .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+@container (min-width:52rem){.c-form-sign .card{justify-self:end;margin-inline:clamp(0px,7cqi,80px)}.c-form-sign .top{display:block}.c-form-sign .top img{position:absolute;right:calc(100% + clamp(30px,6cqi,70px));top:50%;translate:0 -50%;width:auto;height:min(108%,37rem);padding:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 26px 22px rgb(0 0 0/.3)) drop-shadow(0 3px 3px rgb(0 0 0/.22));rotate:7deg}}
 @media (prefers-reduced-motion:reduce){.c-form-sign *,.c-form-sign *::before,.c-form-sign *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-sign :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-sign .pad{border:1px solid ButtonText}}
@@ -13556,17 +13582,18 @@ for (const f of document.querySelectorAll('.c-form-save')) {
 .c-form-errors .err{margin:6px 0 0;color:var(--wrong);font-weight:600;font-size:var(--text-1)}
 .c-form-errors .err:empty{display:none}
 .c-form-errors .bad .well{box-shadow:inset 0 0 0 2px var(--wrong),var(--well-edge)}
-.c-form-errors .banner{position:relative;margin:-18px -18px 0;height:13rem;border-radius:var(--r-m);corner-shape:var(--corner);overflow:hidden}
-@container (min-width:34rem){.c-form-errors .banner{margin:-24px -24px 0}}
-.c-form-errors .banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c-form-errors .banner figcaption{position:absolute;left:10px;right:10px;bottom:10px;width:fit-content;padding:12px 18px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500}
+.c-form-errors{isolation:isolate;background:none}
+.c-form-errors>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:80% 50%}
+.c-form-errors .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-errors .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
+.c-form-errors .hd p{margin:4px 0 0;color:var(--muted);font-weight:500}
 @media (prefers-reduced-motion:reduce){.c-form-errors *,.c-form-errors *::before,.c-form-errors *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-errors :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-errors .sum{border:1px solid ButtonText}}
 </style>
-<form class="c-form-errors" novalidate>
+<form class="c-form-errors" novalidate><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/place-12.webp" alt="A sandy beach and a rock arch in a blue sea, from the air">
   <div class="card">
-    <figure class="banner"><img src="../skills/anti-slop-design-pro/assets/pictures/place-12.webp" alt="A sandy beach and a rock arch in a blue sea, from the air"><figcaption><h2>A table by the water</h2>The ferry house, Friday and Saturday</figcaption></figure>
+    <div class="hd"><h2>A table by the water</h2><p>The ferry house, Friday and Saturday</p></div>
     <div class="sum" tabindex="-1" role="alert" hidden><h3></h3><ul></ul></div>
     <div class="f"><label class="l" for="form-errors-n">Name for the table</label><div class="well"><input id="form-errors-n" name="who" autocomplete="name" aria-describedby="form-errors-ne" data-label="Name"></div><p class="err" id="form-errors-ne"></p></div>
     <div class="f"><label class="l" for="form-errors-m">Email</label><div class="well"><input id="form-errors-m" name="mail" type="email" autocomplete="email" aria-describedby="form-errors-me" data-label="Email"></div><p class="err" id="form-errors-me"></p></div>
@@ -13594,10 +13621,12 @@ for (const f of document.querySelectorAll('.c-form-errors')) {
 <section class="g-chapter" id="messages"><header><h2>Messages from the page</h2><p>Say what happened, whether anything was lost, and what to do now. Then go away.</p></header>
 <article class="g-part" id="part-toast-undo"><div class="g-note"><h3>Done, and you can take it back</h3><p>For anything reversible, in place of "Are you sure?".</p><p><b>Not for</b> errors people must act on, or money that has left.</p><p><b>Moves:</b> rises from the edge, leaves quicker than it came; a ring runs down with the time left and stands still while the clock does.</p><button type="button" class="g-take" data-take="antislop component toast-undo">Copy the command</button></div><div class="g-live">
 <style>
-.c-toast-undo{container-type:inline-size;padding:clamp(18px,5cqi,48px) clamp(10px,4cqi,48px) 0;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(100% 90% at 100% 0,color-mix(in oklab,var(--accent) 16%,var(--ground)),var(--well) 72%);color:var(--ink);font-family:var(--font-body)}
-.c-toast-undo .desk{max-width:36rem;margin:0 auto}
-.c-toast-undo h2{margin:0 8px 18px;font:var(--display-weight) clamp(2rem,7cqi,3.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-toast-undo .c-list{list-style:none;margin:0;padding:6px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);min-height:15.5rem}
+.c-toast-undo{container-type:inline-size;padding:clamp(18px,5cqi,48px) clamp(10px,4cqi,48px) 0;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;color:var(--ink);font-family:var(--font-body)}
+.c-toast-undo>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:0 50%}
+.c-toast-undo .desk{max-width:36rem;margin:0 auto;padding:clamp(18px,3cqi,28px) 8px 8px;border-radius:var(--r-l);corner-shape:var(--corner);--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:56rem){.c-toast-undo .desk{margin-right:0;width:34rem}}
+.c-toast-undo h2{margin:0 14px 18px;font:var(--display-weight) clamp(2rem,6cqi,2.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-toast-undo .c-list{list-style:none;margin:0;padding:6px;border-radius:calc(var(--r-l) - 8px);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--soft-edge);min-height:15.5rem}
 .c-toast-undo .c-list:empty::after{content:"Nothing open. Undo brings one back.";display:grid;place-items:center;min-height:14.75rem;padding:0 16px;text-align:center;color:var(--muted);font-weight:500}
 .c-toast-undo .c-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:5rem;padding:0 8px 0 14px}
 .c-toast-undo .c-list li+li{border-top:1px solid color-mix(in oklab,var(--ink) 8%,#0000)}
@@ -13615,10 +13644,11 @@ for (const f of document.querySelectorAll('.c-form-errors')) {
 @keyframes c-toast-undo-run{to{stroke-dashoffset:1}}
 .c-toast-undo .c-toasts button{background:color-mix(in oklab,var(--shine-ink) 16%,#0000);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--shine-ink) 34%,#0000);color:inherit}
 .c-toast-undo .c-toasts button:focus-visible{outline-color:currentColor;outline-offset:-3px}
+@container (min-width:56rem){.c-toast-undo .c-toasts{margin-left:auto;width:34rem}}
 @media (forced-colors:active){.c-toast-undo :is(button,.c-toasts li){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-toast-undo .c-toasts li{transition:opacity 120ms linear;translate:none!important}.c-toast-undo button{transition:none}}
 </style>
-<section class="c-toast-undo" aria-label="Open orders">
+<section class="c-toast-undo" aria-label="Open orders"><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/work-3.webp" alt="A laptop, a phone and a cup of coffee on a wooden desk">
   <div class="desk"><h2>Open orders</h2>
     <ul class="c-list"><li><span>Order 8841, Hallam<small>Two crates of jars</small></span><button type="button" aria-label="Archive order 8841">Archive</button></li><li><span>Order 8852, Okafor<small>Flour, 25 kg</small></span><button type="button" aria-label="Archive order 8852">Archive</button></li><li><span>Order 8860, Lindqvist<small>Seed trays and soil</small></span><button type="button" aria-label="Archive order 8860">Archive</button></li></ul></div>
   <ol class="c-toasts" role="status" aria-live="polite"></ol>
@@ -13827,7 +13857,7 @@ for (const r of document.querySelectorAll('.c-say-list')) {
 @media (prefers-reduced-motion:reduce){.c-say-live *{transition:none!important;animation:none!important}}
 </style>
 <section class="c-say-live" aria-label="Under way"><div class="scene">
-  <img src="../skills/anti-slop-design-pro/assets/pictures/place-27.webp" alt="A straight road running to snowy mountains">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/place-21.webp" alt="Tiled roofs above green hills at sunset">
   <div class="isle" data-size="wide">
     <button type="button" class="top" aria-expanded="false"><span class="mark"></span><span class="what"></span><span class="time"></span></button>
     <div class="more"><div class="track" aria-hidden="true"><i></i></div><p class="ends"><span></span><span></span></p><button type="button" class="act" aria-pressed="false"></button></div>
@@ -13841,7 +13871,7 @@ for (const r of document.querySelectorAll('.c-say-live')) {
   // Your own feed goes here: when it started, how long it takes, and what to call it.
   const began = Date.now(), pad = (n) => String(n).padStart(2, '0'); let kind = 'bike';
   const SHOW = {
-    bike: (s) => { const left = Math.max(0, 13 * 60 - s), v = Math.min(1, (5 * 60 + s) / (18 * 60)); return { a: left ? 'Mina is on the way' : 'Mina is at the door', b: 'Bread and two soups', t: `${Math.floor(left / 60)}:${pad(left % 60)}`, v, from: 'Alder Street kitchen', to: 'Your door', act: ['Tell her the gate is open', 'She knows the gate is open'], name: `Delivery, ${Math.ceil(left / 60)} minutes left` }; },
+    bike: (s) => { const left = Math.max(0, 13 * 60 - s), v = Math.min(1, (5 * 60 + s) / (18 * 60)); return { a: left ? 'Mina is on the way' : 'Mina is at the door', b: 'Bread and two soups', t: `${Math.floor(left / 60)}:${pad(left % 60)}`, v, from: 'Alder Street kitchen', to: 'Your door', act: ['Say the gate is open', 'She knows the gate is open'], name: `Delivery, ${Math.ceil(left / 60)} minutes left` }; },
     match: (s) => { const t = 63 * 60 + s; return { a: 'Quay 2, Mill Lane 1', b: 'Second half', t: `${Math.floor(t / 60)}:${pad(t % 60)}`, v: Math.min(1, t / 5400), from: 'Kick-off', to: 'Full time', act: ['Tell me at full time', 'You will hear at full time'], name: `Match, Quay 2, Mill Lane 1, minute ${Math.floor(t / 60)}` }; },
   };
   const on = { bike: false, match: false };
@@ -13908,7 +13938,7 @@ for (const r of document.querySelectorAll('.c-say-may')) {
 <style>
 .c-say-done{container-type:inline-size;font-family:var(--font-body)}
 .c-say-done .scene{position:relative;isolation:isolate;--deep:oklch(from var(--accent) .2 calc(c*.25) h);overflow:clip;display:grid;justify-items:center;align-content:end;min-height:40rem;padding:clamp(16px,5cqi,48px) 12px clamp(14px,3cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(70% 60% at 50% 105%,color-mix(in oklab,var(--accent) 66%,var(--deep)),var(--deep) 78%)}
-.c-say-done .scene>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-say-done .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(14 8 40/.5),rgb(10 6 30/.36) 60%,rgb(6 4 20/.72))}
+.c-say-done .scene>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-say-done .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(14 8 40/.16),rgb(10 6 30/.06) 60%,rgb(6 4 20/.4))}
 .c-say-done .out{overflow:clip;display:grid;justify-items:center;width:min(100%,27rem);min-height:31rem;align-content:end;padding:0 0 2px}
 .c-say-done .ticket{box-sizing:border-box;width:calc(100% - 20px);color:var(--ink);background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);-webkit-mask:radial-gradient(14px at 0 var(--cut,19rem),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(14px at 100% var(--cut,19rem),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(14px at 0 var(--cut,19rem),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(14px at 100% var(--cut,19rem),#0000 97%,#000) right/51% 100% no-repeat}
 .c-say-done .ticket.come{animation:c-say-done-up .5s cubic-bezier(.2,.9,.2,1)}@keyframes c-say-done-up{from{translate:0 100%}}
@@ -13928,7 +13958,7 @@ for (const r of document.querySelectorAll('.c-say-may')) {
 @media (forced-colors:active){.c-say-done :is(button,.ticket){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-say-done .ticket.come,.c-say-done .come .tick path{animation:none}.c-say-done button{transition:none}}
 </style>
-<section class="c-say-done" aria-label="Ferry crossing"><div class="scene"><img src="../skills/anti-slop-design-pro/assets/pictures/place-12.webp" alt="A sandy beach and a rock arch in a blue sea, from the air">
+<section class="c-say-done" aria-label="Ferry crossing"><div class="scene"><img src="../skills/anti-slop-design-pro/assets/pictures/room-5.webp" alt="A wooden shelter with a bench, open to the sea">
   <div class="out">
     <div class="before"><h2>Over the water, Saturday</h2><p>17:40 from the north jetty. Two adults and one bicycle.</p><button type="button" class="pay">Pay £46.80</button></div>
     <div class="ticket" hidden><div class="top"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6.500 12.500l3.5 3.500L17.500 8.500"/></svg><h2 tabindex="-1">Your crossing is booked</h2><p class="ref">Reference KF-4417, paid £46.80</p>
@@ -13959,8 +13989,10 @@ for (const r of document.querySelectorAll('.c-say-done')) {
 <article class="g-part" id="part-say-wrong"><div class="g-note"><h3>It went wrong, and here is what is safe</h3><p>For a send, a save or a fetch that failed and can simply be tried again.</p><p><b>Not for</b> a refused card or a wrong password, where trying again by itself would do harm.</p><p><b>Moves:</b> the message rises from the work it is about; a ring runs down to the next try.</p><button type="button" class="g-take" data-take="antislop component say-wrong">Copy the command</button></div><div class="g-live">
 <style>
 .c-say-wrong{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
-.c-say-wrong .scene{padding:clamp(10px,4cqi,48px) clamp(8px,4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(var(--well),color-mix(in oklab,var(--wrong) 8%,var(--well)))}
-.c-say-wrong .sheet{max-width:40rem;margin:0 auto;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-say-wrong .scene{padding:clamp(10px,4cqi,48px) clamp(8px,4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);position:relative;isolation:isolate}
+.c-say-wrong .scene>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:0 50%}
+.c-say-wrong .sheet{max-width:40rem;margin:0 auto;border-radius:var(--r-l);corner-shape:var(--corner);--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:56rem){.c-say-wrong .sheet{margin-right:0;width:36rem}}
 .c-say-wrong .letter{padding:clamp(18px,5cqi,44px) clamp(18px,5cqi,44px) 20px}
 .c-say-wrong h2{margin:0 0 4px;font:var(--display-weight) clamp(1.8rem,6cqi,2.6rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-say-wrong .to{margin:0 0 18px;color:var(--muted);font-weight:500}
@@ -13980,7 +14012,7 @@ for (const r of document.querySelectorAll('.c-say-done')) {
 @media (forced-colors:active){.c-say-wrong :is(button,.alert,textarea){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-say-wrong .alert{animation:none}.c-say-wrong :is(button,circle){transition:none}}
 </style>
-<section class="c-say-wrong" aria-label="A letter that did not send"><div class="scene"><div class="sheet">
+<section class="c-say-wrong" aria-label="A letter that did not send"><div class="scene"><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/green-3.webp" alt="A path across a field to a tree in the mist"><div class="sheet">
   <div class="letter"><h2>The crossing on Mill Lane</h2><p class="to">To the parish council</p>
     <textarea aria-label="Your letter">Since the hedge grew out, nobody can see round the bend from the school gate. Could it be cut before term starts?</textarea>
     <button type="button" class="send" hidden>Send the letter</button></div>
@@ -14273,7 +14305,7 @@ for (const r of document.querySelectorAll('.c-say')) {
 <style>
 .c-world{container-type:inline-size;--night:oklch(from var(--accent) .24 .055 275);--up:oklch(from var(--accent) .84 .1 68);--work:oklch(from var(--accent) .8 .11 235);font-family:var(--font-body)}
 .c-world .top{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:start;align-items:start;gap:16px;min-height:clamp(17rem,34cqi,23rem);padding:clamp(22px,4cqi,44px) clamp(18px,3.6cqi,40px) 76px;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#141130}
-.c-world .top>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.c-world .top>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .c-world .top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.12) 62%,#0000)}
 .c-world h3{margin:0;max-width:17ch;font:var(--display-weight) clamp(1.75rem,5cqi,3.2rem)/1.04 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-world button{min-width:5.5rem;min-height:46px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-world button:active{scale:.95}.c-world button[hidden]{display:block;visibility:hidden}.c-world button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -14293,7 +14325,7 @@ for (const r of document.querySelectorAll('.c-say')) {
 @media (prefers-reduced-motion:reduce){.c-world button{transition:none}}
 </style>
 <div class="c-world">
-  <div class="top"><img src="../skills/anti-slop-design-pro/assets/pictures/city-2.webp" alt="A city skyline at dusk"><h3 id="c-world-says" aria-live="polite"></h3><button type="button" hidden>Now</button></div>
+  <div class="top"><img src="../skills/anti-slop-design-pro/assets/pictures/earth.webp" alt="The curve of the Earth from orbit, cloud over sea and land"><h3 id="c-world-says" aria-live="polite"></h3><button type="button" hidden>Now</button></div>
   <div class="sheet"><div class="all"><input type="range" min="0" max="95" step="1" aria-label="Time in the first place" aria-describedby="c-world-says"><div class="line"></div></div>
   <ul class="key"><li><i style="--k:var(--work)"></i>At work, 9:00 to 18:00</li><li><i style="--k:var(--up)"></i>Awake</li><li><i style="--k:var(--night)"></i>Asleep, 22:00 to 7:00</li></ul></div>
 </div>

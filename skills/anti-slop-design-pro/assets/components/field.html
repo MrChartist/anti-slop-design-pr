@@ -5,6 +5,7 @@ use: any form
 not: a form that could be one question fewer; cut it first
 motion: the button sinks and springs back; an error appears in space already kept for it, so nothing jumps
 keys: Enter submits from any field; focus goes to the first mistake
+picture: work-2.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-form{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -35,10 +36,14 @@ keys: Enter submits from any field; focus goes to the first mistake
 .c-form .f+.f{margin-top:-12px}
 .c-form .go{margin-top:-6px}
 .c-form .go[aria-busy=true]{cursor:progress}
+.c-form{isolation:isolate;background:none}
+.c-form>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:50% 50%}
+.c-form .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form *,.c-form *::before,.c-form *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 </style>
-<form class="c-form" novalidate>
+<form class="c-form" novalidate><img class="bg" src="pictures/work-2.webp" alt="A workshop at night, lit by hanging lamps">
   <div class="card">
     <div class="top"><img src="pictures/thing-4.webp" alt="A gilded pocket watch with Roman numerals"><div><h2>Watch cleaning</h2><p class="sub">Leave it at the counter. Ready in three days.</p></div></div>
     <div class="f"><label class="l" for="c-name">Your name</label><div class="well pre"><input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-e" data-need="Tell us who to ask for"></div><div class="err" id="c-name-e"></div></div>

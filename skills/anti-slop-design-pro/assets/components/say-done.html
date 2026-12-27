@@ -4,13 +4,13 @@ title: It worked, and here it is
 use: the end of paying, booking or sending: hand over the thing itself, to keep
 not: small saves, which need a line at most; or anything not yet certain
 motion: the ticket comes up out of the slot in 500ms and its tick is drawn after; no confetti
-picture: place-7.webp behind; any place the thing is about
+picture: room-5.webp, the shelter you wait in, behind; any place the thing is about
 keys: focus lands on the ticket's heading; both its actions are buttons
 -->
 <style>
 .c-say-done{container-type:inline-size;font-family:var(--font-body)}
 .c-say-done .scene{position:relative;isolation:isolate;--deep:oklch(from var(--accent) .2 calc(c*.25) h);overflow:clip;display:grid;justify-items:center;align-content:end;min-height:40rem;padding:clamp(16px,5cqi,48px) 12px clamp(14px,3cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(70% 60% at 50% 105%,color-mix(in oklab,var(--accent) 66%,var(--deep)),var(--deep) 78%)}
-.c-say-done .scene>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-say-done .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(14 8 40/.5),rgb(10 6 30/.36) 60%,rgb(6 4 20/.72))}
+.c-say-done .scene>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.c-say-done .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(14 8 40/.16),rgb(10 6 30/.06) 60%,rgb(6 4 20/.4))}
 .c-say-done .out{overflow:clip;display:grid;justify-items:center;width:min(100%,27rem);min-height:31rem;align-content:end;padding:0 0 2px}
 .c-say-done .ticket{box-sizing:border-box;width:calc(100% - 20px);color:var(--ink);background:var(--surface);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);-webkit-mask:radial-gradient(14px at 0 var(--cut,19rem),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(14px at 100% var(--cut,19rem),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(14px at 0 var(--cut,19rem),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(14px at 100% var(--cut,19rem),#0000 97%,#000) right/51% 100% no-repeat}
 .c-say-done .ticket.come{animation:c-say-done-up .5s cubic-bezier(.2,.9,.2,1)}@keyframes c-say-done-up{from{translate:0 100%}}
@@ -30,7 +30,7 @@ keys: focus lands on the ticket's heading; both its actions are buttons
 @media (forced-colors:active){.c-say-done :is(button,.ticket){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-say-done .ticket.come,.c-say-done .come .tick path{animation:none}.c-say-done button{transition:none}}
 </style>
-<section class="c-say-done" aria-label="Ferry crossing"><div class="scene"><img src="pictures/place-12.webp" alt="A sandy beach and a rock arch in a blue sea, from the air">
+<section class="c-say-done" aria-label="Ferry crossing"><div class="scene"><img src="pictures/room-5.webp" alt="A wooden shelter with a bench, open to the sea">
   <div class="out">
     <div class="before"><h2>Over the water, Saturday</h2><p>17:40 from the north jetty. Two adults and one bicycle.</p><button type="button" class="pay">Pay £46.80</button></div>
     <div class="ticket" hidden><div class="top"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6.500 12.500l3.5 3.500L17.500 8.500"/></svg><h2 tabindex="-1">Your crossing is booked</h2><p class="ref">Reference KF-4417, paid £46.80</p>

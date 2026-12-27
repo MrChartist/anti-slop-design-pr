@@ -24,7 +24,7 @@ keys: arrows move inside a group, Tab moves between groups (native radios)
 .c-slot legend{font-weight:600;margin-bottom:10px;padding:0}
 .c-slot .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:8px}
 .c-slot [data-days]{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
-@container (min-width:36rem){.c-slot [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@container (min-width:36rem){.c-slot .opts:not([data-days]){grid-template-columns:repeat(6,minmax(0,1fr))}.c-slot [data-days]{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .c-slot label{position:relative;display:grid;place-items:center;min-height:52px;padding:6px 2px;text-align:center;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;transition:scale .4s var(--spring),box-shadow var(--t-small),background-color var(--t-small)}
 .c-slot [data-hours] label{background:var(--soft);box-shadow:var(--soft-edge)}
 .c-slot [data-days] label{min-height:62px;border-radius:var(--r-s)}

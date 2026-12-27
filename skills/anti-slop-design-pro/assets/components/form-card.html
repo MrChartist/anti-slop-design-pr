@@ -5,6 +5,7 @@ use: taking a card yourself, when a payment company's own fields cannot be used
 not: most shops; use the payment company's hosted fields, so numbers never touch your page
 motion: what you type appears on the card; it turns over for the security code, 500ms on a spring
 keys: Tab through number, name, date and code; the card follows the field you are in
+picture: sea-1.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-form-card{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -51,12 +52,16 @@ keys: Tab through number, name, date and code; the card follows the field you ar
 .c-form-card .err{margin:0;min-height:1.45em;color:var(--wrong);font-weight:600;font-size:var(--text-1)}
 .c-form-card .note{margin:0;text-align:center;color:var(--muted);font-size:var(--text-1);font-weight:500}
 .c-form-card .fill{justify-self:center}
+.c-form-card{isolation:isolate;background:none}
+.c-form-card>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:50% 50%}
+.c-form-card .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-card .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-card *,.c-form-card *::before,.c-form-card *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-card :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-form-card .plastic{transform-style:flat;rotate:none!important}.c-form-card .back-side{rotate:none;visibility:hidden}.c-form-card .flip.back .back-side{visibility:visible}.c-form-card .flip.back .front{visibility:hidden}}
 @media (forced-colors:active){.c-form-card .side{border:1px solid ButtonText}}
 </style>
-<form class="c-form-card" novalidate>
+<form class="c-form-card" novalidate><img class="bg" src="pictures/sea-1.webp" alt="Surf from above, white on green water">
   <div class="card">
     <div class="flip" aria-hidden="true"><div class="plastic">
       <div class="side front"><span class="word">Harbour</span><span class="sample">Sample card</span><span class="chip"></span><span class="num"><i></i><i></i><i></i><i></i></span><span class="name"><small>Name</small><b></b></span><span class="date"><small>Good to</small><b></b></span></div>

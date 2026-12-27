@@ -29,6 +29,7 @@ keys: choose Type it instead and write your name; Ctrl or Cmd Z takes the last s
 @media (hover:hover){.c-form-sign .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-sign .card{width:min(100%,32rem)}
 .c-form-sign .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+/* With room beside it, the violin stands there full height; without, it is a small picture in the card. */
 .c-form-sign .top img{width:84px;height:84px;padding:6px;object-fit:contain;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
 .c-form-sign .pad{position:relative;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);overflow:hidden}
 .c-form-sign canvas{display:block;width:100%;height:13rem;touch-action:none;cursor:crosshair;color:var(--ink)}
@@ -42,6 +43,7 @@ keys: choose Type it instead and write your name; Ctrl or Cmd Z takes the last s
 .c-form-sign .soft:disabled{color:var(--muted);box-shadow:var(--well-edge);background:var(--well);cursor:default}
 .c-form-sign .says{margin:-8px 0 -6px;min-height:1.45em;font-weight:600}
 .c-form-sign .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+@container (min-width:52rem){.c-form-sign .card{justify-self:end;margin-inline:clamp(0px,7cqi,80px)}.c-form-sign .top{display:block}.c-form-sign .top img{position:absolute;right:calc(100% + clamp(30px,6cqi,70px));top:50%;translate:0 -50%;width:auto;height:min(108%,37rem);padding:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 26px 22px rgb(0 0 0/.3)) drop-shadow(0 3px 3px rgb(0 0 0/.22));rotate:7deg}}
 @media (prefers-reduced-motion:reduce){.c-form-sign *,.c-form-sign *::before,.c-form-sign *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-sign :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-sign .pad{border:1px solid ButtonText}}

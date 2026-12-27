@@ -35,7 +35,7 @@ picture: your own; the pill floats on whatever is there
 @media (prefers-reduced-motion:reduce){.c-say-live *{transition:none!important;animation:none!important}}
 </style>
 <section class="c-say-live" aria-label="Under way"><div class="scene">
-  <img src="pictures/place-27.webp" alt="A straight road running to snowy mountains">
+  <img src="pictures/place-21.webp" alt="Tiled roofs above green hills at sunset">
   <div class="isle" data-size="wide">
     <button type="button" class="top" aria-expanded="false"><span class="mark"></span><span class="what"></span><span class="time"></span></button>
     <div class="more"><div class="track" aria-hidden="true"><i></i></div><p class="ends"><span></span><span></span></p><button type="button" class="act" aria-pressed="false"></button></div>
@@ -49,7 +49,7 @@ for (const r of document.querySelectorAll('.c-say-live')) {
   // Your own feed goes here: when it started, how long it takes, and what to call it.
   const began = Date.now(), pad = (n) => String(n).padStart(2, '0'); let kind = 'bike';
   const SHOW = {
-    bike: (s) => { const left = Math.max(0, 13 * 60 - s), v = Math.min(1, (5 * 60 + s) / (18 * 60)); return { a: left ? 'Mina is on the way' : 'Mina is at the door', b: 'Bread and two soups', t: `${Math.floor(left / 60)}:${pad(left % 60)}`, v, from: 'Alder Street kitchen', to: 'Your door', act: ['Tell her the gate is open', 'She knows the gate is open'], name: `Delivery, ${Math.ceil(left / 60)} minutes left` }; },
+    bike: (s) => { const left = Math.max(0, 13 * 60 - s), v = Math.min(1, (5 * 60 + s) / (18 * 60)); return { a: left ? 'Mina is on the way' : 'Mina is at the door', b: 'Bread and two soups', t: `${Math.floor(left / 60)}:${pad(left % 60)}`, v, from: 'Alder Street kitchen', to: 'Your door', act: ['Say the gate is open', 'She knows the gate is open'], name: `Delivery, ${Math.ceil(left / 60)} minutes left` }; },
     match: (s) => { const t = 63 * 60 + s; return { a: 'Quay 2, Mill Lane 1', b: 'Second half', t: `${Math.floor(t / 60)}:${pad(t % 60)}`, v: Math.min(1, t / 5400), from: 'Kick-off', to: 'Full time', act: ['Tell me at full time', 'You will hear at full time'], name: `Match, Quay 2, Mill Lane 1, minute ${Math.floor(t / 60)}` }; },
   };
   const on = { bike: false, match: false };

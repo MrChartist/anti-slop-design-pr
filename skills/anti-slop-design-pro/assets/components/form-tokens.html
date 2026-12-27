@@ -5,6 +5,7 @@ use: a few of many: who to invite, what to bring, which tags
 not: two or three choices that could all be shown as buttons
 motion: a token pops into the field on a spring; the list opens under it in 180ms
 keys: type then Enter or comma adds, arrows pick from the list, Backspace in the empty field removes the last one, Delete removes a focused token
+picture: place-1.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-form-tokens{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -28,8 +29,6 @@ keys: type then Enter or comma adds, arrows pick from the list, Backspace in the
 .c-form-tokens .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-tokens .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-tokens .card{width:min(100%,29rem)}
-.c-form-tokens .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.c-form-tokens .strip img{width:100%;height:88px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
 .c-form-tokens .box{position:relative}
 .c-form-tokens .well{flex-wrap:wrap;gap:6px;padding:8px;cursor:text}
 .c-form-tokens .tok{display:flex;align-items:center;gap:2px;height:44px;padding:0 0 0 16px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;animation:c-form-tokens-in .4s var(--spring)}
@@ -47,13 +46,16 @@ keys: type then Enter or comma adds, arrows pick from the list, Backspace in the
 .c-form-tokens .ideas .soft{font-weight:500}
 .c-form-tokens .ideas svg{width:16px;height:16px}
 .c-form-tokens .sum{margin:0;font-weight:600;min-height:1.45em}
+.c-form-tokens{isolation:isolate;background:none}
+.c-form-tokens>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:20% 50%}
+.c-form-tokens .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-tokens .card{justify-self:end;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-tokens *,.c-form-tokens *::before,.c-form-tokens *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-tokens :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-tokens .tok,.c-form-tokens ul{border:1px solid ButtonText}.c-form-tokens li[aria-selected=true]{background:Highlight;color:HighlightText}}
 </style>
-<form class="c-form-tokens" data-max="8" novalidate>
+<form class="c-form-tokens" data-max="8" novalidate><img class="bg" src="pictures/place-1.webp" alt="Red kayaks on a jetty, on a still mountain lake">
   <div class="card">
-    <div class="strip"><img src="pictures/place-1.webp" alt="Red kayaks on a mountain lake"><img src="pictures/place-5.webp" alt="A boathouse under mountains"><img src="pictures/place-3.webp" alt="A turquoise lake among pines"></div>
     <div><h2>What is each of you bringing?</h2><p class="sub">The lake, Saturday. Put your things in so nobody brings two stoves.</p></div>
     <div class="box">
       <label class="l" for="form-tokens-i">Your things</label>

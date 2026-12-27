@@ -5,6 +5,7 @@ use: any number that will be rung or texted
 not: one country only, where the code can be fixed text
 motion: the country list grows from its button, 220ms; the number groups itself and the caret stays where it was
 keys: the country button opens a search; arrows move, Enter picks, Escape closes; type or paste the number, with its plus and code if you like
+picture: room-2.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-form-phone{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -28,8 +29,6 @@ keys: the country button opens a search; arrows move, Enter picks, Escape closes
 .c-form-phone .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-phone .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-phone .card{width:min(100%,28rem)}
-.c-form-phone .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
-.c-form-phone .top img{width:84px;height:96px;padding:8px;object-fit:contain;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
 .c-form-phone .row{position:relative}
 .c-form-phone .well{padding-left:6px}
 .c-form-phone .country{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px 0 12px;flex:none;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-variant-numeric:tabular-nums}
@@ -48,13 +47,17 @@ keys: the country button opens a search; arrows move, Enter picks, Escape closes
 .c-form-phone .none{margin:0;padding:12px}
 .c-form-phone .says{min-height:2.9em;margin:10px 0 0;color:var(--muted);font-weight:500}
 .c-form-phone .says.bad{color:var(--wrong);font-weight:600}
+.c-form-phone{isolation:isolate;background:none}
+.c-form-phone>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:100% 50%}
+.c-form-phone .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-phone .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-phone *,.c-form-phone *::before,.c-form-phone *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-phone :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-phone .pop{border:1px solid ButtonText}.c-form-phone li[aria-selected=true]{background:Highlight;color:HighlightText}}
 </style>
-<form class="c-form-phone" novalidate>
+<form class="c-form-phone" novalidate><img class="bg" src="pictures/room-2.webp" alt="An armchair by the window of a quiet room">
   <div class="card">
-    <div class="top"><img src="pictures/thing-7.webp" alt="A green velvet armchair with a gilded frame"><div><h2>Delivery call</h2><p class="sub">The driver rings an hour before the armchair arrives.</p></div></div>
+    <div><h2>Delivery call</h2><p class="sub">The driver rings an hour before the armchair arrives.</p></div>
     <div>
       <label class="l" for="form-phone-n">Phone number</label>
       <div class="row">

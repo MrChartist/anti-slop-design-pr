@@ -5,6 +5,7 @@ use: four to ten questions that build on each other: a booking, a claim, an appl
 not: three fields or fewer, which fit on one screen; or a form people fill in every day, where steps are in the way
 motion: the answered step folds to one line while the next opens under it, 260ms; its tick springs in; nothing slides sideways
 keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s own Back goes back a step and nothing is lost
+picture: place-17.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-steps{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -24,11 +25,9 @@ keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s 
 .c-steps .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-steps .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-steps .card{width:min(100%,34rem);display:block;padding:8px}
-.c-steps header{position:relative;display:grid;align-items:end;min-height:9.5rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
-.c-steps header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.c-steps header div{position:relative;margin:10px;justify-self:start;padding:12px 18px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-steps header{padding:clamp(12px,3.4cqi,20px) clamp(8px,3.4cqi,20px) 6px}
 .c-steps h2{margin:0;font:var(--display-weight) clamp(1.45rem,5.6cqi,1.9rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-steps header p{margin:2px 0 0;font-weight:500}
+.c-steps header p{margin:4px 0 0;font-weight:500;color:var(--muted)}
 .c-steps section{margin-top:8px}
 /* A step is one line and one body. Exactly one of the two is open. */
 .c-steps .line,.c-steps .body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-panel) var(--ease-out),visibility var(--t-panel)}
@@ -73,11 +72,15 @@ keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s 
 .c-steps .go .prev{background:var(--soft);box-shadow:var(--soft-edge)}
 .c-steps .sum{margin:0 0 24px;max-width:46ch;font-weight:500}
 .c-steps .sum:last-child{margin:0}
+.c-steps{isolation:isolate;background:none}
+.c-steps>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:70% 50%}
+.c-steps .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-steps .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-steps *,.c-steps *::before,.c-steps *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-steps :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 </style>
-<div class="c-steps"><form class="card" novalidate>
-  <header><img src="pictures/place-27.webp" alt="A straight road running to snowy mountains"><div><h2>Book a repair</h2><p>Three answers, then look it over.</p></div></header>
+<div class="c-steps"><img class="bg" src="pictures/place-17.webp" alt="A road winding away through the hills"><form class="card" novalidate>
+  <header><div><h2>Book a repair</h2><p>Three answers, then look it over.</p></div></header>
   <section data-name="Repair"><div class="body"><div><div class="in">
     <fieldset><legend>What is wrong with the bike?</legend><div class="opts two">
       <label><input type="radio" name="what" value="Puncture" data-say="about ₹120, 40 minutes"><span>Puncture</span><small>₹120</small></label><label><input type="radio" name="what" value="Brakes rub or slip" data-say="about ₹260, an hour"><span>Brakes rub or slip</span><small>₹260</small></label><label><input type="radio" name="what" value="Gears jump" data-say="about ₹300, an hour"><span>Gears jump</span><small>₹300</small></label><label><input type="radio" name="what" value="Not sure" data-say="we look first and call you, free"><span>Not sure</span><small>We look, free</small></label>

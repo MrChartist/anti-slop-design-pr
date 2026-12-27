@@ -5,12 +5,15 @@ use: anything reversible, in place of "Are you sure?"
 not: errors people must act on, or money that has left
 motion: rises from the edge, leaves quicker than it came; a ring runs down with the time left and stands still while the clock does
 keys: Ctrl or Command Z undoes the latest; the clock stops while it is hovered or focused, or the page is out of sight
+picture: work-3.webp, the desk the orders are looked at on
 -->
 <style>
-.c-toast-undo{container-type:inline-size;padding:clamp(18px,5cqi,48px) clamp(10px,4cqi,48px) 0;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(100% 90% at 100% 0,color-mix(in oklab,var(--accent) 16%,var(--ground)),var(--well) 72%);color:var(--ink);font-family:var(--font-body)}
-.c-toast-undo .desk{max-width:36rem;margin:0 auto}
-.c-toast-undo h2{margin:0 8px 18px;font:var(--display-weight) clamp(2rem,7cqi,3.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-toast-undo .c-list{list-style:none;margin:0;padding:6px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);min-height:15.5rem}
+.c-toast-undo{container-type:inline-size;padding:clamp(18px,5cqi,48px) clamp(10px,4cqi,48px) 0;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;color:var(--ink);font-family:var(--font-body)}
+.c-toast-undo>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:0 50%}
+.c-toast-undo .desk{max-width:36rem;margin:0 auto;padding:clamp(18px,3cqi,28px) 8px 8px;border-radius:var(--r-l);corner-shape:var(--corner);--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:56rem){.c-toast-undo .desk{margin-right:0;width:34rem}}
+.c-toast-undo h2{margin:0 14px 18px;font:var(--display-weight) clamp(2rem,6cqi,2.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-toast-undo .c-list{list-style:none;margin:0;padding:6px;border-radius:calc(var(--r-l) - 8px);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--soft-edge);min-height:15.5rem}
 .c-toast-undo .c-list:empty::after{content:"Nothing open. Undo brings one back.";display:grid;place-items:center;min-height:14.75rem;padding:0 16px;text-align:center;color:var(--muted);font-weight:500}
 .c-toast-undo .c-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:5rem;padding:0 8px 0 14px}
 .c-toast-undo .c-list li+li{border-top:1px solid color-mix(in oklab,var(--ink) 8%,#0000)}
@@ -28,10 +31,11 @@ keys: Ctrl or Command Z undoes the latest; the clock stops while it is hovered o
 @keyframes c-toast-undo-run{to{stroke-dashoffset:1}}
 .c-toast-undo .c-toasts button{background:color-mix(in oklab,var(--shine-ink) 16%,#0000);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--shine-ink) 34%,#0000);color:inherit}
 .c-toast-undo .c-toasts button:focus-visible{outline-color:currentColor;outline-offset:-3px}
+@container (min-width:56rem){.c-toast-undo .c-toasts{margin-left:auto;width:34rem}}
 @media (forced-colors:active){.c-toast-undo :is(button,.c-toasts li){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-toast-undo .c-toasts li{transition:opacity 120ms linear;translate:none!important}.c-toast-undo button{transition:none}}
 </style>
-<section class="c-toast-undo" aria-label="Open orders">
+<section class="c-toast-undo" aria-label="Open orders"><img class="bg" src="pictures/work-3.webp" alt="A laptop, a phone and a cup of coffee on a wooden desk">
   <div class="desk"><h2>Open orders</h2>
     <ul class="c-list"><li><span>Order 8841, Hallam<small>Two crates of jars</small></span><button type="button" aria-label="Archive order 8841">Archive</button></li><li><span>Order 8852, Okafor<small>Flour, 25 kg</small></span><button type="button" aria-label="Archive order 8852">Archive</button></li><li><span>Order 8860, Lindqvist<small>Seed trays and soil</small></span><button type="button" aria-label="Archive order 8860">Archive</button></li></ul></div>
   <ol class="c-toasts" role="status" aria-live="polite"></ol>

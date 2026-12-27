@@ -5,7 +5,7 @@ use: a note, a message, a description: anything longer than a line
 not: a name or a number; or an editor that needs headings and lists
 motion: the box grows with the lines; the ring of room left appears only for the last 80 characters
 keys: Tab to the box, Ctrl or Cmd Enter sends, the starters are buttons
-picture: a boathouse on a mountain lake
+picture: place-5.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-form-long{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -27,8 +27,6 @@ picture: a boathouse on a mountain lake
 .c-form-long .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-long .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-long .card{width:min(100%,32rem);padding:8px;gap:0}
-.c-form-long figure{position:relative;margin:0;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner);aspect-ratio:16/9;max-height:15rem;width:100%}
-.c-form-long figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c-form-long figcaption{position:absolute;left:10px;bottom:10px;right:10px;width:fit-content;padding:12px 18px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500}
 .c-form-long h2{margin:0;font:var(--display-weight) clamp(1.45rem,5.6cqi,1.9rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
 .c-form-long .in{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px clamp(8px,3cqi,20px) 12px}
@@ -43,12 +41,17 @@ picture: a boathouse on a mountain lake
 .c-form-long .left.over{color:var(--wrong)}
 .c-form-long .go{margin-left:auto}
 .c-form-long .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+.c-form-long{isolation:isolate;background:none}
+.c-form-long>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:70% 50%}
+.c-form-long .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-long .card{justify-self:start;margin-inline:clamp(0px,3cqi,36px)}}
+.c-form-long .hd{padding:16px clamp(8px,3cqi,20px) 0}.c-form-long .hd p{margin:4px 0 0;color:var(--muted);font-weight:500}
 @media (prefers-reduced-motion:reduce){.c-form-long *,.c-form-long *::before,.c-form-long *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-long :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 </style>
-<form class="c-form-long" data-most="400" novalidate>
+<form class="c-form-long" data-most="400" novalidate><img class="bg" src="pictures/place-5.webp" alt="A wooden boathouse on a green lake under mountains">
   <div class="card">
-    <figure><img src="pictures/place-5.webp" alt="A wooden boathouse on a green lake under mountains"><figcaption><h2>Before you arrive</h2>The boathouse, two nights from Friday</figcaption></figure>
+    <div class="hd"><h2>Before you arrive</h2><p>The boathouse, two nights from Friday</p></div>
     <div class="in">
       <label class="l" for="form-long-t">A note for the host</label>
       <div class="well"><textarea id="form-long-t" rows="4" placeholder="When you expect to get there, who is coming, anything to have ready"></textarea></div>

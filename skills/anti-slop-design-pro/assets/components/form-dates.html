@@ -5,7 +5,7 @@ use: stays, hire, leave: anything with a first and a last day
 not: a single day; or a birthday, which is faster typed
 motion: the band between the two days flows with the pointer; the months slide 260ms
 keys: arrows move by day and week, Page Up and Down by month, Enter picks the first and then the last day, Escape starts again
-picture: a lake with a boathouse
+picture: place-24.webp, the whole ground, with the form on frosted glass over it
 -->
 <style>
 .c-form-dates{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -22,10 +22,8 @@ picture: a lake with a boathouse
 .c-form-dates .soft:active{scale:.96;box-shadow:var(--soft-down);transition-duration:var(--t-press)}
 @media (hover:hover){.c-form-dates .soft:hover:not(:active){box-shadow:var(--soft-over)}}
 .c-form-dates .card{width:min(100%,27rem);padding:8px;gap:0}
-.c-form-dates figure{position:relative;margin:0;height:11.5rem;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner)}
-.c-form-dates figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.c-form-dates .ends{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-.c-form-dates .ends span{padding:8px 14px 10px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:var(--text-1);font-weight:500}
+.c-form-dates .ends{padding:clamp(6px,2cqi,12px) clamp(2px,2cqi,14px) 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.c-form-dates .ends span{padding:8px 14px 10px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-size:var(--text-1);font-weight:500}
 .c-form-dates .ends b{display:block;font-size:var(--text-2);font-weight:700;white-space:nowrap}
 .c-form-dates .in{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px clamp(2px,2cqi,14px) 10px}
 .c-form-dates .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -50,13 +48,17 @@ picture: a lake with a boathouse
 .c-form-dates .nights small{display:block;font:500 var(--text-1)/1.4 var(--font-body);color:var(--muted)}
 .c-form-dates .go{flex:1 0 9rem;max-width:100%}
 .c-form-dates .go[aria-disabled=true]{background:var(--well);color:var(--muted);box-shadow:var(--well-edge)}
+.c-form-dates{isolation:isolate;background:none}
+.c-form-dates>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:var(--corner);object-position:30% 60%}
+.c-form-dates .card{--muted:color-mix(in oklab,var(--ink) 80%,#0000);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (min-width:52rem){.c-form-dates .card{justify-self:end;margin-inline:clamp(0px,3cqi,36px)}}
 @media (prefers-reduced-motion:reduce){.c-form-dates *,.c-form-dates *::before,.c-form-dates *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-dates :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-dates td.in-range{text-decoration:underline}.c-form-dates td:is(.a,.b) button{border:3px solid Highlight}}
 </style>
-<form class="c-form-dates" data-price="86">
+<form class="c-form-dates" data-price="86"><img class="bg" src="pictures/place-24.webp" alt="A turquoise cove between dark rocks">
   <div class="card">
-    <figure><img src="pictures/place-24.webp" alt="A turquoise cove between dark rocks"><p class="ends"><span>Arrive<b class="from"></b></span><span>Leave<b class="to"></b></span></p></figure>
+    <p class="ends"><span>Arrive<b class="from"></b></span><span>Leave<b class="to"></b></span></p>
     <div class="in">
       <div class="head"><button type="button" class="soft prev" aria-label="Month before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><h2 id="form-dates-h" aria-live="polite"></h2><button type="button" class="soft next" aria-label="Month after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div>
       <table role="grid" aria-labelledby="form-dates-h"><thead><tr></tr></thead><tbody></tbody></table>
