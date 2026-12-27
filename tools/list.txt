@@ -133,49 +133,49 @@ Search and booking | | *hero-book
 Portrait and huge name | | *hero-name
 Bento first screen | | *hero-bento
 ## I. Call-to-action parts | asks | Calls to action | One ask. The best ones let people do the thing right there: sit down, make it, tear it off, write back.
-Band with one button | |
-Picture with a glass card | |
-Card with a form | |
-Email box | |
-One seat left | | ask-table
-Make yours here | | ask-number
-Ticket | | ask-ticket
-Choose how long | | ask-minutes
-Phone number | | ask-phone
-Letter | | ask-letter
-Download the app | |
-Sticky bar at the bottom | |
-Two-way choice | |
+Band with one button | | *ask-band
+Picture with a glass card | | *ask-glass
+Card with a form | | *ask-form
+Email box | | *ask-email
+One seat left | | *ask-table
+Make yours here | | *ask-number
+Ticket | | *ask-ticket
+Choose how long | | *ask-minutes
+Phone number | | *ask-phone
+Letter | | *ask-letter
+Download the app | | *ask-app
+Sticky bar at the bottom | | *ask-sticky
+Two-way choice | | *ask-two
 ## J. Feature parts | features | Features | Three boxes with an icon, a word and two lines say nothing. Show the one thing: let people do it, look into it, count it.
-Bento grid | five to eight tiles, mixed |
-Works inside the card | | feature-works
-One picture, close | | feature-close
-Before and after | | compare-wipe
-Number you can count | | feature-count
-List with one shown | | feature-list
-One thing through a day | | feature-day
-Steps, one to three | |
-Picture and words, left and right | |
-Scenes that change on scroll | | stage
-Feature tabs | |
-Comparison with others | |
-Things that connect | lines and logos |
+Bento grid | five to eight tiles, mixed | *feature-bento
+Works inside the card | | *feature-works
+One picture, close | | *feature-close
+Before and after | | *compare-wipe
+Number you can count | | *feature-count
+List with one shown | | *feature-list
+One thing through a day | | *feature-day
+Steps, one to three | | *feature-steps
+Picture and words, left and right | | *feature-sides
+Scenes that change on scroll | | *stage
+Feature tabs | | *feature-tabs
+Comparison with others | | *feature-versus
+Things that connect | lines and logos | *feature-joins
 ## K. Cards | cards | Cards | A card is a thing you can pick up. If it cannot be opened, moved or bought, it is a paragraph.
-Plain card | | cards
-Glass card | over a picture |
-Soft card | |
-Picture card | words on, under, sliding up |
-Card that tilts | |
-Card that turns over | |
-Card that opens to a page | | shared-element
-Stack of cards | swipe, fan |
-Article card | |
-Product card | |
-Event card | |
-Place card | |
-Price card | | plans
-Number card | | figures
-Bank or member card | |
+Plain card | | *cards
+Glass card | over a picture | *card-glass
+Soft card | | *card-soft
+Picture card | words on, under, sliding up | *card-picture
+Card that tilts | | *card-tilt
+Card that turns over | | *card-flip
+Card that opens to a page | | *shared-element
+Stack of cards | swipe, fan | *card-stack
+Article card | | *card-article
+Product card | | *card-product
+Event card | | *card-event
+Place card | | *card-place
+Price card | | *plans
+Number card | | *figures
+Bank or member card | | *card-member
 ## L. Team, people and proof | people | People | Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.
 Team grid | |
 Faces and what to ask them | | team-ask
@@ -190,8 +190,8 @@ Awards and press | |
 Case study | |
 ## M. Page sections | blocks | Sections | The shape of a section comes from what is in it. A price list is a list, a comparison is a table, a place is a map.
 Questions and answers | | disclosure
-Price table | month or year | plans
-Numbers | | figures
+Price table | month or year | *plans
+Numbers | | *figures
 Line of time | |
 Story with pictures | | photo-story
 Marked-up picture | | marked-up

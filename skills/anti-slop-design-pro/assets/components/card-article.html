@@ -1,0 +1,54 @@
+<!--
+id: card-article
+title: An article you can start without leaving
+use: a front page or a list of long reads, where the first lines sell it better than a summary
+not: short news; print the whole of it. Or a paywall that starts in the middle of a word
+motion: the text opens under the picture in 420ms and the picture gives way to it; the thin line fills as you read
+keys: the button opens and closes; the open text scrolls with the arrows; the title is the link to the page
+picture: one, wide
+-->
+<style>
+.c-card-article{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-card-article article{--pic:clamp(17rem,48cqi,25rem);position:relative;display:grid;grid-template-rows:var(--pic) auto;max-width:46rem;margin:0 auto;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);transition:grid-template-rows .42s var(--ease-move)}
+.c-card-article .see{position:relative;overflow:hidden;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:#000}.c-card-article .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.c-card-article .see button{position:absolute;right:14px;top:14px}
+.c-card-article .keep{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-card-article .keep:active{scale:.965}.c-card-article .keep:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:hover){.c-card-article .keep:hover{background-color:rgb(255 255 255/.14)}}
+.c-card-article .keep{width:48px;min-height:48px;padding:0}.c-card-article .keep svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-card-article .keep[aria-pressed=true] svg{fill:currentColor}
+.c-card-article .w{display:grid;gap:12px;padding:clamp(18px,3.4cqi,28px) clamp(12px,3.4cqi,28px) clamp(12px,3cqi,22px)}
+.c-card-article .meta{margin:0;font-size:var(--text-1);font-weight:500;color:var(--muted)}
+.c-card-article h3{margin:0;font:var(--display-weight) clamp(1.75rem,5cqi,2.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:18ch}.c-card-article h3 a{color:inherit;text-decoration:none}.c-card-article h3 a:focus-visible{outline:3px solid var(--ink);outline-offset:5px;border-radius:6px}@media (hover:hover){.c-card-article h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}}
+.c-card-article .open{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease-move)}
+.c-card-article .open>div{position:relative;min-height:0;overflow:hidden;visibility:hidden;transition:visibility .42s}
+.c-card-article .text{max-height:19rem;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 26px 0;scrollbar-width:thin;mask:linear-gradient(#000 calc(100% - 44px),#0000)}.c-card-article .text:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:10px}
+.c-card-article .text p{margin:0 0 .9em;max-width:58ch;font-size:1.125rem;line-height:1.6}
+.c-card-article .line{height:3px;border-radius:9px;background:var(--well);overflow:hidden}.c-card-article .line i{display:block;height:100%;background:var(--accent);transform-origin:0 0;scale:var(--at,0) 1}
+.c-card-article .on{--pic:8.5rem}.c-card-article .on .open{grid-template-rows:1fr}.c-card-article .on .open>div{visibility:visible;transition:none}
+.c-card-article .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}.c-card-article .foot p{margin:0;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-card-article .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-card-article .go:active{scale:.965;box-shadow:var(--dim-down)}.c-card-article .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (max-width:30rem){.c-card-article .go{width:100%}}
+@media (prefers-reduced-motion:reduce){.c-card-article :is(article,.open,.open>div,.go,.keep){transition:none}}
+</style>
+<section class="c-card-article"><article>
+  <div class="see"><img src="pictures/place-4.webp" alt="Firs and hills standing out of thick morning fog"><button class="keep" type="button" aria-pressed="false" aria-label="Keep for later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4Z"/></svg></button></div>
+  <div class="w"><p class="meta"></p><h3><a href="#read/fog">The hour the valley is not there</a></h3>
+    <div class="open" id="card-article-t"><div><div class="line" aria-hidden="true"><i></i></div><div class="text" tabindex="0" role="region" aria-label="The article">
+      <p>You set out in the dark because the fog keeps office hours. It comes up from the river at about four, fills the valley to the height of the church, and by nine it has gone back down again as if somebody had asked it to.</p>
+      <p>The first half hour is only walking. You see your boots, the lamp, and a wall of grey that moves back one step for every step you take. The dogs in the farms bark at the sound of you and not at you.</p>
+      <p>Then the path turns at the water trough, and the grey over your head gets lighter before anything else does. Two firs are there that were not there before. You climb another forty metres, perhaps fifty, and come out of the top of it as out of a pool.</p>
+      <p>Below you there is no village, no road and no river. There are eleven hills, and each one is an island. People who live down there will tell you they have never seen it, because when it happens they are underneath.</p>
+      <p>Stay until the first roof comes through. After that it goes fast, and the walk down is an ordinary walk.</p></div></div></div>
+    <div class="foot"><button class="go" type="button" aria-expanded="false" aria-controls="card-article-t">Start reading here</button><p role="status"></p></div></div>
+</article></section>
+<script type="module">
+for (const [n, s] of [...document.querySelectorAll('.c-card-article')].entries()) {
+  const $ = (q) => s.querySelector(q), card = $('article'), text = $('.text'), go = $('.go'), say = $('[role=status]'), keep = $('.keep'); if (n) { $('.open').id += n; go.setAttribute('aria-controls', $('.open').id); }
+  // The time is worked out from the words, at two hundred and twenty a minute.
+  const words = text.textContent.trim().split(/\s+/).length, all = Math.max(1, Math.round(words / 220)), min = (m) => `${m} ${m === 1 ? 'minute' : 'minutes'}`; $('.meta').textContent = `Walking, ${words} words, ${min(all)}`;
+  const read = () => { const at = Math.min(1, (text.scrollTop + 1) / Math.max(1, text.scrollHeight - text.clientHeight)); s.style.setProperty('--at', at.toFixed(3)); const left = Math.ceil((1 - at) * words / 220 * 60 / 10) * 10; say.textContent = at > .985 ? 'That was all of it' : `${left} seconds left`; };
+  go.onclick = () => { const on = card.classList.toggle('on'); go.setAttribute('aria-expanded', on); go.textContent = on ? 'Close it' : 'Start reading here'; if (on) { read(); text.focus({ preventScroll: true }); } else say.textContent = text.scrollTop > 20 ? 'We keep your place' : ''; };
+  text.addEventListener('scroll', () => { if (card.classList.contains('on')) read(); }, { passive: true }); text.onkeydown = (e) => { if (e.key === 'Escape') { go.click(); go.focus(); } };
+  keep.onclick = () => { const on = keep.ariaPressed !== 'true'; keep.ariaPressed = String(on); keep.ariaLabel = on ? 'Kept. Take it out again' : 'Keep for later'; };
+}
+</script>

@@ -1,53 +1,52 @@
 <!--
 id: stage
 title: One held scene that scrolling turns
-use: a process or object with real stages worth seeing change: a loaf rising, a form being filled, a wheel being trued
+use: a process or object with real stages worth seeing change: a vase being blown, a loaf rising, a wheel being trued
 not: separate facts; that is a list with a scroll tax
 motion: driven by the scrollbar, so it reverses and never plays by itself. Browsers without scroll timelines get a small script; reduced motion gets the stages as a list
 keys: nothing to operate; all text is in the page from the start
+picture: one thing, cut out; the stages are made from it with a filter and a clip, or take a photograph for each
 -->
 <style>
-.c-stage{--n:3;margin:0}
-.c-stage ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-5)}
-.c-stage li{display:grid;gap:var(--space-3)}
-.c-stage h3{font:var(--display-weight) var(--text-4)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0 0 var(--space-1)}
-.c-stage p{margin:0;max-width:34ch}
-.c-stage .pic{aspect-ratio:5/4;background:var(--field);color:var(--field-ink);border-radius:var(--radius-plate);display:grid;place-items:center;overflow:clip}
-.c-stage .pic svg{width:100%;height:100%;overflow:visible}
-.c-stage .bowl,.c-stage .shelf{fill:var(--field-ink)}.c-stage .dough,.c-stage .loaves{fill:var(--color-2,var(--ground))}
-.c-stage .bowl{stroke:var(--field);stroke-width:3}.c-stage .spoon{fill:var(--field-ink)}
-.c-stage .clock :is(circle,.tick,.hour,.min),.c-stage .gone{fill:none;stroke:var(--field-ink);stroke-width:3;stroke-linecap:round}.c-stage .gone{stroke-width:1.5;stroke-dasharray:3 5}
-.c-stage .hour,.c-stage .min{transform-box:view-box;transform-origin:318px 66px;--h:calc(var(--from) + (var(--to) - var(--from))*var(--p,.6))}
-.c-stage .hour{stroke-width:6;rotate:calc(var(--h)*30deg)}.c-stage .min{rotate:calc(var(--h)*360deg)}
-.c-stage .spoon{transform-box:view-box;transform-origin:246px 190px;rotate:calc(var(--p,.4)*-24deg)}
-.c-stage .rise{transform-box:fill-box;transform-origin:50% 100%;scale:1 calc(.45 + var(--p,.6)*1.05)}
-.c-stage .loaves use{opacity:clamp(0,(var(--i) + 1 - var(--p,.4)*8.4)*6,1)}
+.c-stage{--n:3;margin:0;font-family:var(--font-body);color:var(--ink)}
+.c-stage ol{list-style:none;margin:0;padding:0;display:grid;gap:44px}
+.c-stage li{display:grid;gap:18px}
+.c-stage h3{margin:0;font:var(--display-weight) clamp(2rem,5vw,3.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;margin:0 0 12px}
+.c-stage p{margin:0;max-width:34ch;font-size:1.125rem;font-weight:500;line-height:1.5;color:var(--muted)}
+/* The room gets its light from the glass: --heat is 1 in the fire and 0 when it can be picked up. */
+.c-stage .pic{--heat:calc(var(--from) + (var(--to) - var(--from))*var(--p,.5));position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;max-height:34rem;width:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60% 60% at 50% 50%,oklch(from var(--accent) .72 .17 58/calc(var(--heat)*.85)),#0000 78%),linear-gradient(oklch(from var(--accent) calc(.9 - var(--heat)*.68) .02 calc(70 - var(--heat)*20)),oklch(from var(--accent) calc(.8 - var(--heat)*.62) .025 60) 74%,oklch(from var(--accent) calc(.86 - var(--heat)*.7) .02 60) 74.500%,oklch(from var(--accent) calc(.76 - var(--heat)*.6) .025 60))}
+.c-stage .pic::after{content:"";position:absolute;z-index:-1;left:50%;bottom:9.5%;width:52%;height:7%;translate:-50% 0;border-radius:50%;background:rgb(0 0 0/calc(.5 - var(--heat)*.2));filter:blur(14px)}
+.c-stage .pic img{position:absolute;left:50%;bottom:13%;height:74%;width:auto;translate:-50% 0;transform-origin:50% 100%}
+.c-stage .hot{filter:grayscale(1) contrast(.7) brightness(1.15) sepia(1) saturate(4.5) hue-rotate(-18deg) drop-shadow(0 0 34px oklch(from var(--accent) .75 .17 55/.8));opacity:var(--heat)}
+.c-stage .clear{filter:grayscale(1) brightness(1.22) contrast(.8);opacity:.92}
+.c-stage .blown{scale:calc(.5 + var(--p,.6)*.5) calc(.3 + var(--p,.6)*.7)}
+.c-stage .laid{clip-path:inset(0 0 calc(100% - var(--p,.55)*104%) 0)}
+.c-stage .deg{position:absolute;left:16px;bottom:16px;padding:10px 18px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-variant-numeric:tabular-nums}
 @media (min-width:48rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference){
   .c-stage{height:calc(var(--n)*90vh);view-timeline:--stage}
   .c-stage ol{position:sticky;top:0;height:100vh;display:block}
-  .c-stage li{position:absolute;inset:0;grid-template-columns:2fr 3fr;align-items:center;gap:var(--space-5);opacity:var(--on,0);visibility:var(--vis,hidden)}
+  .c-stage li{position:absolute;inset:0;grid-template-columns:2fr 3fr;align-items:center;gap:clamp(24px,5vw,72px);opacity:var(--on,0);visibility:var(--vis,hidden)}
   .c-stage li:first-child{--on:1;--vis:visible}
   .c-stage[data-live] li{--on:0;--vis:hidden}
   .c-stage[data-live] li.now{--on:1;--vis:visible}
-  .c-stage li>div:first-child{translate:0 var(--drift,0)}
-  .c-stage .pic{height:70vh;aspect-ratio:auto}
+  .c-stage .pic{height:78vh;max-height:none;aspect-ratio:auto}
 }
 </style>
-<section class="c-stage" aria-label="How a loaf is made">
+<section class="c-stage" aria-label="How a vase is made">
   <ol>
-    <li><div><h3>Mixed at nine at night</h3><p>Flour, water, salt and yesterday’s dough.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><g class="clock" style="--from:21;--to:22"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><g class="mix"><path class="dough" d="M136 178Q140 150 172 156T216 146T262 178Z"/></g><path class="bowl" d="M108 176H292Q286 256 238 268H162Q114 256 108 176Z"/><path class="spoon" d="M236 176L292 92L302 98L252 176Z"/></svg></div></li>
-    <li><div><h3>Left alone until four</h3><p>It doubles. Nobody touches it.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><g class="clock" style="--from:22;--to:28"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><path class="dough rise" d="M114 180Q120 118 200 116T286 180Z"/><path class="bowl" d="M108 176H292Q286 256 238 268H162Q114 256 108 176Z"/></svg></div></li>
-    <li><div><h3>Gone by noon</h3><p>Forty loaves come out at seven.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><defs><path id="c-loaf" d="M0 80V42Q-6 14 18 14H62Q86 14 80 42V80Z"/></defs><g class="clock" style="--from:31;--to:36"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><path class="shelf" d="M-900 198H1300V204H-900Z"/><g class="gone"><use href="#c-loaf" x="22" y="118" style="--i:7"/><use href="#c-loaf" x="114" y="118" style="--i:6"/><use href="#c-loaf" x="206" y="118" style="--i:5"/><use href="#c-loaf" x="298" y="118" style="--i:4"/><use href="#c-loaf" x="22" y="188" style="--i:3"/><use href="#c-loaf" x="114" y="188" style="--i:2"/><use href="#c-loaf" x="206" y="188" style="--i:1"/><use href="#c-loaf" x="298" y="188" style="--i:0"/></g><g class="loaves"><use href="#c-loaf" x="22" y="118" style="--i:7"/><use href="#c-loaf" x="114" y="118" style="--i:6"/><use href="#c-loaf" x="206" y="118" style="--i:5"/><use href="#c-loaf" x="298" y="118" style="--i:4"/><use href="#c-loaf" x="22" y="188" style="--i:3"/><use href="#c-loaf" x="114" y="188" style="--i:2"/><use href="#c-loaf" x="206" y="188" style="--i:1"/><use href="#c-loaf" x="298" y="188" style="--i:0"/></g></svg></div></li>
+    <li><div><h3>Blown at seven</h3><p>One breath, then another while it turns. It has to be done before it stops glowing.</p></div><div class="pic" style="--from:1;--to:0.62"><img class="clear blown" src="pictures/vase.webp" alt=""><img class="hot blown" src="pictures/vase.webp" alt="A glass vase, still glowing orange, growing as it is blown"><span class="deg" data-from="1100" data-to="820" aria-hidden="true"></span></div></li>
+    <li><div><h3>Dipped at the lip</h3><p>The red goes on where it is thickest and runs out on its own before the foot.</p></div><div class="pic" style="--from:0.32;--to:0.14"><img class="clear" src="pictures/vase.webp" alt=""><img class="laid" src="pictures/vase.webp" alt="The same vase, colour coming down over clear glass from the lip"><span class="deg" data-from="760" data-to="540" aria-hidden="true"></span></div></li>
+    <li><div><h3>Left until Thursday</h3><p>A day in the warm cupboard, a day out of it. Any faster and it cracks on the shelf.</p></div><div class="pic" style="--from:0.2;--to:0"><img src="pictures/vase.webp" alt="The finished vase, deep red at the lip and pale pink at the foot"><img class="hot" src="pictures/vase.webp" alt=""><span class="deg" data-from="510" data-to="20" aria-hidden="true"></span></div></li>
   </ol>
 </section>
 <script type="module">
-// Sets --p (0 to 1 inside the current stage) and marks the stage. Draw your scene from --p.
+// Sets --p (0 to 1 inside the current stage), marks the stage and reads the thermometer. Draw your scene from --p.
 const held = matchMedia('(min-width:48rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference)');
 for (const s of document.querySelectorAll('.c-stage')) {
-  const li = [...s.querySelectorAll('li')]; s.style.setProperty('--n', li.length); let queued = false;
+  const li = [...s.querySelectorAll('li')], read = (e, p) => { const d = e.querySelector('.deg'), a = +d.dataset.from, b = +d.dataset.to; d.textContent = `${Math.round((a + (b - a) * p) / 10) * 10} degrees`; }; li.forEach((e) => read(e, held.matches ? 0 : .5)); s.style.setProperty('--n', li.length); let queued = false;
   const set = () => { queued = false; if (!held.matches) { delete s.dataset.live; return; } s.dataset.live = '';
     const r = s.getBoundingClientRect(), at = Math.min(0.9999, Math.max(0, -r.top / (r.height - innerHeight))) * li.length, k = Math.floor(at);
-    li.forEach((e, i) => { e.classList.toggle('now', i === k); if (i === k) e.style.setProperty('--p', (at - k).toFixed(4)); }); };
+    li.forEach((e, i) => { e.classList.toggle('now', i === k); if (i === k) { e.style.setProperty('--p', (at - k).toFixed(4)); read(e, at - k); } }); };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(set); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); held.addEventListener('change', ask); set();
 }

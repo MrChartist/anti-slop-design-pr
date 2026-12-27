@@ -1,0 +1,63 @@
+<!--
+id: card-stack
+title: A stack of cards you throw
+use: a handful of things to say yes or no to, one at a time: walks, names, photos, dishes for the week
+not: more than about ten, or things people must compare; fan it out or use a table
+motion: the top card follows the hand and tips as it goes; thrown, it keeps your speed and leaves, held back it springs home; the next ones step up in 380ms
+keys: Right keeps, Left passes, Backspace brings the last one back; the buttons below do the same
+picture: one for each card
+-->
+<style>
+.c-card-stack{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-card-stack .in{position:relative;overflow:hidden;display:grid;gap:clamp(20px,3cqi,32px);padding:clamp(24px,5cqi,56px) clamp(16px,4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 80% at 50% -6%,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 76%),color-mix(in oklab,var(--surface),var(--ink) 7%);box-shadow:var(--plate-edge)}
+.c-card-stack .say{display:grid;gap:10px;align-content:center;min-width:0}.c-card-stack h2{margin:0;font:var(--display-weight) clamp(1.9rem,5.2cqi,3.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:12ch}.c-card-stack .say p{margin:0;max-width:36ch;font-weight:500;color:var(--muted)}
+.c-card-stack .kept{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:23rem;margin-top:8px}.c-card-stack .kept i{position:relative;aspect-ratio:5/6;border-radius:12px;corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}.c-card-stack .kept img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:inherit;box-shadow:0 1px 2px rgb(0 0 0/.2),0 8px 12px -8px rgb(0 0 0/.4);animation:c-card-stack-in .38s var(--spring)}@keyframes c-card-stack-in{from{scale:.4;opacity:0}}
+.c-card-stack .pile{position:relative;justify-self:center;width:min(78%,19rem);aspect-ratio:3/4;margin:6px 0 26px;outline:0}
+.c-card-stack .pile:focus-visible::before{content:"";position:absolute;inset:-12px;border-radius:var(--r-l);corner-shape:var(--corner);outline:3px solid var(--ink)}
+.c-card-stack .card{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;box-shadow:0 1px 2px rgb(0 0 0/.25),0 26px 36px -22px rgb(0 0 0/.55);transform:translate(0,calc(var(--k)*15px)) scale(calc(1 - var(--k)*.055)) rotate(calc(var(--r)*1deg));transition:transform .38s var(--spring),opacity .2s;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.c-card-stack .fan .card{transform:translate(calc((var(--k) - (var(--n) - 1)/2)*clamp(30px,8.5cqi,74px)),calc(abs(var(--k) - (var(--n) - 1)/2)*12px)) rotate(calc((var(--k) - (var(--n) - 1)/2)*7deg)) scale(var(--fan,.8))}
+.c-card-stack .card.held{transition:none;cursor:grabbing}
+.c-card-stack .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.c-card-stack .card::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 50%,rgb(0 0 0/.7))}
+.c-card-stack .card div{position:absolute;inset:auto 24px 24px;z-index:1}.c-card-stack .card b{margin:0;font:var(--display-weight) 1.75rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;display:block}.c-card-stack .card span{font-weight:500}
+/* What will happen if you let go now, said on the card itself. */
+.c-card-stack .card em{position:absolute;z-index:1;top:20px;padding:8px 16px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-style:normal;font-weight:600;opacity:0}.c-card-stack .card .yes{left:20px;opacity:var(--yes,0)}.c-card-stack .card .no{right:20px;opacity:var(--no,0)}
+.c-card-stack .do{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.c-card-stack .do button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-card-stack .do button:active{scale:.965;box-shadow:var(--soft-down)}.c-card-stack .do button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card-stack .do button:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-card-stack .do button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.c-card-stack .none{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;text-wrap:balance;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-weight:600}
+@container (min-width:46rem){.c-card-stack .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}.c-card-stack .right{display:grid;gap:14px}}
+@container (max-width:45.99rem){.c-card-stack .right{display:grid;gap:14px}}@container (max-width:26rem){.c-card-stack .pile{--fan:.7}.c-card-stack .do{gap:7px}.c-card-stack .do button{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){.c-card-stack :is(.card,.do button){transition:none}.c-card-stack .kept img{animation:none}}
+</style>
+<section class="c-card-stack" aria-labelledby="card-stack-h"><div class="in">
+  <div class="say"><h2 id="card-stack-h">Which ones this summer?</h2><p role="status">Throw right to keep, left to leave.</p><div class="kept" role="group" aria-label="Kept"></div></div>
+  <div class="right"><div class="pile" tabindex="0" role="group" aria-label="Six places. Right arrow keeps, left arrow passes"></div>
+    <div class="do"><button type="button" class="no">Leave it</button><button type="button" class="undo" disabled>Back</button><button type="button" class="spread" aria-pressed="false">Fan</button><button type="button" class="yes">Keep it</button></div></div>
+</div></section>
+<script type="module">
+const ALL = [['The red boats', 'Flat, two kilometres', 'pictures/place-1.webp'], ['The long sand', 'Hot, twenty-three', 'pictures/place-9.webp'], ['The round lake', 'Shade all the way', 'pictures/place-3.webp'], ['The white one', 'You only look at it', 'pictures/place-8.webp'], ['Above the fog', 'Leave at five', 'pictures/place-4.webp'], ['Two lakes in one', 'Best at dusk', 'pictures/place-7.webp']];
+for (const s of document.querySelectorAll('.c-card-stack')) {
+  const $ = (q) => s.querySelector(q), pile = $('.pile'), say = $('.say p'), calm = matchMedia('(prefers-reduced-motion:reduce)'), said = []; let deck = ALL.map((_, i) => i), held = null;
+  const cards = ALL.map(([n, t, src], i) => { const e = document.createElement('article'); e.className = 'card'; e.innerHTML = `<img src="${src}" alt="" draggable="false"><div><b>${n}</b><span>${t}</span></div><em class="yes">Keep</em><em class="no">Leave</em>`; e.style.setProperty('--r', [0, 2.2, -2.6, 1.6, -1.4, 2][i]); return e; });
+  const lay = () => {
+    pile.querySelector('.none')?.remove(); if (!deck.length) { const m = said.filter((x) => x.yes).length; pile.insertAdjacentHTML('beforeend', `<p class="none">That was all six. ${m ? `You kept ${m}.` : 'You kept none, and that is fine.'}</p>`); }
+    pile.style.setProperty('--n', deck.length); cards.forEach((c, i) => { const k = deck.indexOf(i); c.style.setProperty('--k', Math.min(k, pile.classList.contains('fan') ? 9 : 3)); c.style.zIndex = 20 - k; c.ariaHidden = String(k !== 0 && !pile.classList.contains('fan')); if (k >= 0) { c.style.opacity = k > 3 && !pile.classList.contains('fan') ? 0 : 1; if (!c.isConnected) pile.append(c); } });
+    $('.kept').innerHTML = ALL.map((_, n) => { const x = said.filter((y) => y.yes)[n]; return `<i>${x ? `<img src="${ALL[x.i][2]}" alt="${ALL[x.i][0]}">` : ''}</i>`; }).join(''); $('.undo').disabled = !said.length; for (const q of ['.do .yes', '.do .no', '.spread']) $(q).disabled = !deck.length;
+  };
+  // v is how fast the hand was going, in pixels a second; without a hand it leaves at an even pace.
+  const answer = (yes, v = [0, 0], from = [0, 0]) => {
+    if (!deck.length) return; const i = deck.shift(), c = cards[i], w = s.clientWidth, dir = yes ? 1 : -1; said.push({ i, yes }); say.textContent = `${ALL[i][0]}: ${yes ? 'kept' : 'left'}. ${deck.length ? `${deck.length} to go.` : ''}`; c.style.zIndex = 40; pile.classList.remove('fan'); $('.spread').ariaPressed = 'false';
+    const far = dir * (w * .75 + 200), speed = Math.max(900, Math.abs(v[0])), ms = Math.max(160, Math.min(460, (Math.abs(far - from[0]) / speed) * 1000)), dy = from[1] + v[1] * ms / 1000 * .6; c.classList.remove('held');
+    if (calm.matches) c.remove(); else { const a = c.animate([{ transform: `translate(${from[0]}px,${from[1]}px) rotate(${from[0] / 18}deg)` }, { transform: `translate(${far}px,${dy}px) rotate(${dir * 26}deg)` }], { duration: ms, easing: Math.abs(v[0]) > 500 ? 'linear' : 'cubic-bezier(.4,0,.9,.7)', fill: 'forwards' }); a.finished.then(() => { if (!deck.includes(i)) c.remove(); a.cancel(); }, () => {}); c.leaving = a; }
+    c.style.removeProperty('--yes'); c.style.removeProperty('--no'); c.style.transform = ''; lay(); s.dispatchEvent(new CustomEvent('answer', { bubbles: true, detail: { name: ALL[i][0], yes } }));
+  };
+  const undo = () => { const last = said.pop(); if (!last) return; const c = cards[last.i]; c.leaving?.cancel(); deck.unshift(last.i); lay(); if (!calm.matches) c.animate([{ transform: `translate(${last.yes ? 120 : -120}%,-6%) rotate(${last.yes ? 18 : -18}deg)` }, { transform: getComputedStyle(c).transform }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.1)' }); say.textContent = `${ALL[last.i][0]} is back on top.`; };
+  pile.addEventListener('pointerdown', (e) => { const c = e.target.closest('.card'); if (!c || e.button) return; const i = cards.indexOf(c); if (pile.classList.contains('fan')) { deck = [i, ...deck.filter((x) => x !== i)]; pile.classList.remove('fan'); $('.spread').ariaPressed = 'false'; say.textContent = `${ALL[i][0]} is on top.`; return lay(); } if (i !== deck[0]) return; e.preventDefault(); pile.focus({ preventScroll: true }); held = { c, x: e.clientX, y: e.clientY, t: e.timeStamp, px: e.clientX, py: e.clientY, v: [0, 0], d: [0, 0] }; c.setPointerCapture(e.pointerId); c.classList.add('held'); });
+  pile.addEventListener('pointermove', (e) => { if (!held) return; const h = held, dt = Math.max(1, e.timeStamp - h.t) / 1000; h.v = [h.v[0] * .4 + (e.clientX - h.px) / dt * .6, h.v[1] * .4 + (e.clientY - h.py) / dt * .6]; h.t = e.timeStamp; h.px = e.clientX; h.py = e.clientY; h.d = [e.clientX - h.x, e.clientY - h.y]; h.c.style.transform = `translate(${h.d[0]}px,${h.d[1]}px) rotate(${h.d[0] / 18}deg)`; h.c.style.setProperty('--yes', Math.max(0, Math.min(1, h.d[0] / 90))); h.c.style.setProperty('--no', Math.max(0, Math.min(1, -h.d[0] / 90))); });
+  const drop = (e) => { if (!held) return; const h = held; held = null; if (e.timeStamp - h.t > 90) h.v = [0, 0]; const goes = h.d[0] + h.v[0] * .18; if (e.type === 'pointerup' && Math.abs(goes) > h.c.offsetWidth * .42 && Math.sign(goes) === Math.sign(h.d[0])) return answer(goes > 0, h.v, h.d); h.c.classList.remove('held'); h.c.style.transform = ''; h.c.style.removeProperty('--yes'); h.c.style.removeProperty('--no'); }; pile.addEventListener('pointerup', drop); pile.addEventListener('pointercancel', drop);
+  pile.onkeydown = (e) => { const f = { ArrowRight: () => answer(true), ArrowLeft: () => answer(false), Backspace: undo }[e.key]; if (f) { e.preventDefault(); f(); } };
+  $('.do .yes').onclick = () => answer(true); $('.do .no').onclick = () => answer(false); $('.undo').onclick = () => { undo(); if ($('.undo').disabled) pile.focus({ preventScroll: true }); }; $('.spread').onclick = () => { const on = pile.classList.toggle('fan'); $('.spread').ariaPressed = String(on); say.textContent = on ? 'All of them. Press one to put it on top.' : 'Throw right to keep, left to leave.'; lay(); };
+  lay();
+}
+</script>

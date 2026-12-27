@@ -1,0 +1,59 @@
+<!--
+id: feature-versus
+title: An honest comparison, others’ wins included
+use: people are choosing between you and two others they already know, and you lose at something
+not: a wall of ticks with your column full, or named rivals whose facts you did not check this month
+motion: rows that do not matter to you fall back in 200ms; the counts under the names change at once and the answer rises 8px
+keys: every row is a checkbox: Space says whether it matters to you; the table reads across with its headings
+picture: one for each choice, square enough to be small
+-->
+<style>
+.c-feature-versus{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-feature-versus .in{padding:clamp(20px,4.4cqi,48px) clamp(10px,3cqi,32px) clamp(10px,3cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-feature-versus .top{display:grid;gap:10px;padding:0 clamp(6px,1.4cqi,16px) clamp(20px,3.4cqi,36px)}
+.c-feature-versus h2{margin:0;font:var(--display-weight) clamp(1.9rem,5.2cqi,3.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:20ch}.c-feature-versus .top p{margin:0;color:var(--muted);font-weight:500;max-width:52ch}
+.c-feature-versus table{position:relative;width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.c-feature-versus col:first-child{width:34%}
+.c-feature-versus :is(th,td){padding:14px clamp(4px,1.2cqi,14px);text-align:left;vertical-align:middle;font-weight:500;line-height:1.3;overflow-wrap:anywhere;transition:opacity .2s}
+.c-feature-versus thead th{vertical-align:bottom;padding-top:12px;padding-bottom:16px;font:600 clamp(.95rem,2cqi,1.1875rem)/1.2 var(--font-body);letter-spacing:-.015em}
+.c-feature-versus thead span{position:relative;display:block;width:clamp(56px,10cqi,96px);aspect-ratio:1;margin-bottom:12px;overflow:hidden;border-radius:var(--r-s);corner-shape:var(--corner);background:#000}.c-feature-versus thead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-feature-versus thead small{display:block;margin-top:3px;font-size:var(--text-1);font-weight:500;letter-spacing:0;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Ours stands on its own plate: seen first, not louder. */
+.c-feature-versus :is(th,td):nth-child(2){background:var(--well);box-shadow:none}.c-feature-versus thead th:nth-child(2){border-radius:var(--r-m) var(--r-m) 0 0;corner-shape:var(--corner)}.c-feature-versus tbody tr:last-child td:nth-child(2){border-radius:0 0 var(--r-m) var(--r-m);corner-shape:var(--corner)}
+.c-feature-versus tbody tr>*{border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent)}
+.c-feature-versus tbody th{padding:0;font-weight:600}
+.c-feature-versus label{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-feature-versus label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-feature-versus label i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);transition:background-color .2s}.c-feature-versus label i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;color:var(--accent-ink);opacity:0;scale:.5;transition:scale .35s var(--spring),opacity .1s}
+.c-feature-versus label:has(:checked) i{background:var(--hot);box-shadow:var(--hot-edge)}.c-feature-versus label:has(:checked) i svg{opacity:1;scale:1}.c-feature-versus label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:-3px;border-radius:14px}
+.c-feature-versus tbody tr:not(:has(:checked))>td{opacity:.5}.c-feature-versus tbody tr:not(:has(:checked)) label{color:var(--muted)}
+.c-feature-versus .win{font-weight:700}.c-feature-versus .win::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.5em;border-radius:50%;background:var(--accent);translate:0 -.02em}
+.c-feature-versus .say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center;margin-top:clamp(12px,2cqi,20px);padding:clamp(18px,3cqi,28px) clamp(18px,3cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),var(--ink) 5%)}
+.c-feature-versus .say p{margin:0;font:var(--display-weight) clamp(1.25rem,3cqi,1.75rem)/1.2 var(--font-display);letter-spacing:-.03em;text-wrap:balance}.c-feature-versus .new{animation:c-feature-versus-in .26s var(--ease-out)}@keyframes c-feature-versus-in{from{translate:0 8px;opacity:0}}
+.c-feature-versus .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-feature-versus .go:active{scale:.965;box-shadow:var(--dim-down)}.c-feature-versus .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (max-width:40rem){.c-feature-versus :is(table,thead,tbody){display:block}.c-feature-versus colgroup{display:none}.c-feature-versus tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-feature-versus thead td{display:none}.c-feature-versus tbody th{grid-column:1/-1}.c-feature-versus tbody td{border-top:0;padding:4px 10px 16px;font-size:.9375rem}.c-feature-versus thead th{padding:10px}.c-feature-versus :is(thead th,tbody td):nth-child(2){background:none}.c-feature-versus label{min-height:48px}.c-feature-versus .say{grid-template-columns:minmax(0,1fr)}}
+@media (forced-colors:active){.c-feature-versus label:has(:checked) i{outline:2px solid Highlight}.c-feature-versus .win::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-feature-versus :is(th,td,label i,label i svg,.go){transition:none}.c-feature-versus .new{animation:none}}
+</style>
+<section class="c-feature-versus" aria-labelledby="feature-versus-h"><form class="in">
+  <div class="top"><h2 id="feature-versus-h">Our house, a hotel, or a tent</h2><p>Untick what does not matter to you. The dot is on whoever does it best, and that is not always us.</p></div>
+  <table><caption hidden>Three ways to spend a week at the lake</caption><colgroup><col><col><col><col></colgroup><thead></thead><tbody></tbody></table>
+  <div class="say"><p role="status"></p><button class="go" type="submit"></button></div>
+</form></section>
+<script type="module">
+// [name, picture], then for every row: what matters, what each one offers, and who does it best (0 is us).
+const WHO = [['Our house', 'pictures/place-5.webp', 'See a free week'], ['A hotel', 'pictures/place-8.webp', 'Hotels we would pick'], ['A tent', 'pictures/place-6.webp', 'Where you may camp']], ROWS = [['Price for two, a week', ['€640', '€1,180', '€140'], 2], ['Steps to the water', ['Nine', 'Four hundred', 'You choose'], 0], ['Breakfast made for you', ['Bread at the door', 'Yes, until eleven', 'No'], 1], ['Warm in October', ['Stove and wood', 'Always', 'No'], 1], ['Room for a dog', ['Free, and a bowl', 'Not allowed', 'On a lead'], 0], ['Quiet after ten', ['Nobody near', 'The bar is below', 'Depends who camps'], 0], ['Leave when you like', ['By the week', 'By the night', 'By the hour'], 2]];
+for (const s of document.querySelectorAll('.c-feature-versus')) {
+  const $ = (q) => s.querySelector(q), say = $('.say p'), go = $('.go'), WORD = ['nothing', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']; let best = 0;
+  $('thead').innerHTML = `<tr><td></td>${WHO.map(([n, src]) => `<th scope="col"><span><img src="${src}" alt=""></span>${n}<small></small></th>`).join('')}</tr>`;
+  $('tbody').innerHTML = ROWS.map(([what, has, w], i) => `<tr><th scope="row"><label><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>${what}<input type="checkbox" value="${i}" checked aria-label="${what} matters to me"></label></th>${has.map((h, k) => `<td${k === w ? ' class="win"' : ''}>${h}${k === w ? '<span hidden> (best)</span>' : ''}</td>`).join('')}</tr>`).join('');
+  const draw = () => {
+    const on = [...s.querySelectorAll(':checked')].map((e) => ROWS[e.value][2]), n = WHO.map((_, k) => on.filter((w) => w === k).length), top = Math.max(...n), tied = n.flatMap((v, k) => v === top ? [k] : []); best = [2, 0, 1].find((k) => tied.includes(k));
+    s.querySelectorAll('thead small').forEach((e, k) => { e.textContent = `Best at ${WORD[n[k]]}`; });
+    const name = (k) => ['us', 'a hotel', 'a tent'][k], text = !on.length ? 'Nothing matters? Then take the tent.' : tied.length > 1 ? `It is level between ${tied.map(name).join(' and ')}. The tent costs least, the hotel most.` : best === 0 ? 'By what matters to you, stay with us.' : `By what matters to you, take ${name(best)}. We mean it.`;
+    if (!on.length) best = 2; if (say.textContent !== text) { say.textContent = text; say.classList.remove('new'); void say.offsetWidth; say.classList.add('new'); } go.textContent = WHO[best][2];
+  };
+  s.addEventListener('change', draw); draw(); $('form').onsubmit = (e) => { e.preventDefault(); s.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail: WHO[best][0] })); };
+}
+</script>

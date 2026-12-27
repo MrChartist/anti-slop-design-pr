@@ -5,27 +5,32 @@ use: one thing your product does that people understand in ten seconds by doing 
 not: a recording of it that plays by itself, or a toy that is not how the real one behaves
 motion: a line runs over the notes in time with what you hear; the note being played steps up 6px
 keys: Space plays and stops, the slider takes arrows, every bar is a button that says whether it repeats
+picture: the thing it is about, cut out
 -->
 <style>
-.c-works{container-type:inline-size}
-.c-works .w{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
-.c-works h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;max-width:18ch}.c-works p{margin:var(--space-2) 0 0;max-width:46ch}
-.c-works .roll{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
-.c-works .bar{position:relative;height:clamp(8rem,26cqi,14rem);padding:0;border:0;background:color-mix(in oklab,var(--field-ink) 9%,var(--field));color:inherit;font:inherit;cursor:pointer;border-radius:8px;overflow:clip}
-.c-works .bar i{position:absolute;left:calc(var(--x)*25% + 2px);width:calc(25%*var(--l) - 4px);bottom:calc(10% + var(--y)*9.5%);height:9%;min-height:10px;border-radius:4px;background:var(--field-ink);transition:translate .09s var(--ease-out)}
-.c-works .bar i.on{translate:0 -6px;background:var(--field);box-shadow:0 0 0 2.5px var(--field-ink)}
-.c-works .bar[aria-pressed=false] i{opacity:.35}.c-works .bar b{position:absolute;left:.6rem;top:.45rem;font-size:var(--text-1)}
-.c-works .bar.now::after{content:"";position:absolute;inset:0 auto 0 calc(var(--at,0)*100%);width:2px;background:var(--field-ink)}
-.c-works .run{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-3);align-items:center}
-.c-works .play{width:64px;height:64px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--field-ink);color:var(--field);cursor:pointer}.c-works .play svg{width:26px;height:26px;fill:currentColor}.c-works .play:active{scale:.96}
+.c-works{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-works .w{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:26px;padding:clamp(20px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 70% at 50% 0,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 76%),color-mix(in oklab,var(--surface),var(--ink) 9%)}
+.c-works .thing{justify-self:center;height:15rem;width:auto;margin:-30px 0 -76px;rotate:78deg;filter:drop-shadow(18px -6px 14px rgb(0 0 0/.4))}
+.c-works h3{margin:0;font:var(--display-weight) clamp(1.85rem,4.8cqi,3rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:14ch}.c-works p{margin:12px 0 0;max-width:42ch;font-weight:500;color:var(--muted)}
+.c-works .roll{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.c-works .bar{all:unset;box-sizing:border-box;position:relative;height:clamp(8.5rem,22cqi,12.5rem);overflow:hidden;border-radius:20px;corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.c-works .bar i{position:absolute;left:calc(var(--x)*24% + 2.5%);width:calc(24%*var(--l) - 4px);bottom:calc(9% + var(--y)*9.2%);height:9.5%;min-height:12px;border-radius:99px;background:var(--shine);box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.35),0 6px 7px -3px rgb(0 0 0/.4);transition:translate .09s var(--ease-out),background-color .09s}
+.c-works .bar i.on{translate:0 -6px;background:var(--hot);box-shadow:var(--hot-edge)}
+.c-works .bar[aria-pressed=true]{background:var(--soft);box-shadow:var(--soft-edge)}.c-works .bar[aria-pressed=false] i{opacity:.32;box-shadow:none}.c-works .bar b{position:absolute;left:14px;top:9px;font-size:var(--text-1);font-weight:600}
+.c-works .bar.now::after{content:"";position:absolute;inset:0 auto 0 calc(var(--at,0)*100%);width:2px;background:var(--ink)}
+.c-works .run{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.c-works .play{all:unset;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);cursor:pointer;transition:scale .35s var(--spring),box-shadow .15s;-webkit-tap-highlight-color:transparent}.c-works .play svg{width:30px;height:30px;fill:currentColor}.c-works .play:active{scale:.94;box-shadow:var(--dim-down)}
 .c-works .playing .play .a,.c-works .play .z{display:none}.c-works .playing .play .z{display:block}
-.c-works label{display:grid;gap:.1rem;font-weight:650}.c-works output{font-variant-numeric:tabular-nums}.c-works label span{display:flex;justify-content:space-between}
-.c-works input{width:100%;height:44px;margin:0;accent-color:var(--field-ink);cursor:pointer}
-.c-works :is(button,input):focus-visible{outline:3px solid currentColor;outline-offset:3px}
-@container (min-width:44rem){.c-works .roll{grid-template-columns:repeat(4,1fr)}.c-works .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.c-works .roll{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){.c-works .bar i{transition:none}.c-works .bar i.on{translate:none}}
+.c-works label{display:grid;gap:2px;font-weight:600}.c-works output{font-variant-numeric:tabular-nums}.c-works label span{display:flex;justify-content:space-between}
+.c-works input{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.c-works input::-webkit-slider-runnable-track{height:14px;border-radius:99px;background:var(--well);box-shadow:var(--well-edge)}.c-works input::-moz-range-track{height:14px;border-radius:99px;background:var(--well);box-shadow:var(--well-edge)}
+.c-works input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-10px;border:0;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}.c-works input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-works :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-works input:focus-visible{border-radius:14px}
+@container (min-width:44rem){.c-works .roll{grid-template-columns:repeat(4,1fr);grid-column:1/-1;gap:10px}.c-works .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.c-works .thing{position:absolute;z-index:-1;right:11%;top:-206px;height:34rem;margin:0;rotate:74deg}.c-works .run{padding-top:15rem}}
+@media (forced-colors:active){.c-works .bar i{background:CanvasText}.c-works .bar[aria-pressed=true]{outline:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-works :is(.bar i,.bar,.play){transition:none}.c-works .bar i.on{translate:none}}
 </style>
-<div class="c-works"><div class="w">
+<div class="c-works"><div class="w"><img class="thing" src="pictures/thing-1.webp" alt="A violin made in 1669, lying on its side">
   <div><h3>Slow the tune down, keep the note</h3><p>Pick the bars you stumble on and play only those. Nothing drops in pitch at half speed.</p></div>
   <div class="run"><button type="button" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 4v16l13-8z"/><path class="z" d="M6 5h4.500v14H6zM13.500 5H18v14h-4.500z"/></svg></button><label><span>Speed<output></output></span><input type="range" min="40" max="120" step="5" value="80"></label></div>
   <div class="roll" role="group" aria-label="Bars to play"></div>

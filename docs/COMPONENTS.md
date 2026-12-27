@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 85 finished, 106 work and get the new finish next, 196 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 128 finished, 87 work and get the new finish next, 172 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -172,57 +172,57 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| I1 | Band with one button |  | to make |  |
-| I2 | Picture with a glass card |  | to make |  |
-| I3 | Card with a form |  | to make |  |
-| I4 | Email box |  | to make |  |
-| I5 | One seat left |  | works, new finish next | `ask-table` |
-| I6 | Make yours here |  | works, new finish next | `ask-number` |
-| I7 | Ticket |  | works, new finish next | `ask-ticket` |
-| I8 | Choose how long |  | works, new finish next | `ask-minutes` |
-| I9 | Phone number |  | works, new finish next | `ask-phone` |
-| I10 | Letter |  | works, new finish next | `ask-letter` |
-| I11 | Download the app |  | to make |  |
-| I12 | Sticky bar at the bottom |  | to make |  |
-| I13 | Two-way choice |  | to make |  |
+| I1 | Band with one button |  | finished | `ask-band` |
+| I2 | Picture with a glass card |  | finished | `ask-glass` |
+| I3 | Card with a form |  | finished | `ask-form` |
+| I4 | Email box |  | finished | `ask-email` |
+| I5 | One seat left |  | finished | `ask-table` |
+| I6 | Make yours here |  | finished | `ask-number` |
+| I7 | Ticket |  | finished | `ask-ticket` |
+| I8 | Choose how long |  | finished | `ask-minutes` |
+| I9 | Phone number |  | finished | `ask-phone` |
+| I10 | Letter |  | finished | `ask-letter` |
+| I11 | Download the app |  | finished | `ask-app` |
+| I12 | Sticky bar at the bottom |  | finished | `ask-sticky` |
+| I13 | Two-way choice |  | finished | `ask-two` |
 
 ## J. Feature parts
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| J1 | Bento grid | five to eight tiles, mixed | to make |  |
-| J2 | Works inside the card |  | works, new finish next | `feature-works` |
-| J3 | One picture, close |  | works, new finish next | `feature-close` |
-| J4 | Before and after |  | works, new finish next | `compare-wipe` |
-| J5 | Number you can count |  | works, new finish next | `feature-count` |
-| J6 | List with one shown |  | works, new finish next | `feature-list` |
-| J7 | One thing through a day |  | works, new finish next | `feature-day` |
-| J8 | Steps, one to three |  | to make |  |
-| J9 | Picture and words, left and right |  | to make |  |
-| J10 | Scenes that change on scroll |  | works, new finish next | `stage` |
-| J11 | Feature tabs |  | to make |  |
-| J12 | Comparison with others |  | to make |  |
-| J13 | Things that connect | lines and logos | to make |  |
+| J1 | Bento grid | five to eight tiles, mixed | finished | `feature-bento` |
+| J2 | Works inside the card |  | finished | `feature-works` |
+| J3 | One picture, close |  | finished | `feature-close` |
+| J4 | Before and after |  | finished | `compare-wipe` |
+| J5 | Number you can count |  | finished | `feature-count` |
+| J6 | List with one shown |  | finished | `feature-list` |
+| J7 | One thing through a day |  | finished | `feature-day` |
+| J8 | Steps, one to three |  | finished | `feature-steps` |
+| J9 | Picture and words, left and right |  | finished | `feature-sides` |
+| J10 | Scenes that change on scroll |  | finished | `stage` |
+| J11 | Feature tabs |  | finished | `feature-tabs` |
+| J12 | Comparison with others |  | finished | `feature-versus` |
+| J13 | Things that connect | lines and logos | finished | `feature-joins` |
 
 ## K. Cards
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| K1 | Plain card |  | works, new finish next | `cards` |
-| K2 | Glass card | over a picture | to make |  |
-| K3 | Soft card |  | to make |  |
-| K4 | Picture card | words on, under, sliding up | to make |  |
-| K5 | Card that tilts |  | to make |  |
-| K6 | Card that turns over |  | to make |  |
-| K7 | Card that opens to a page |  | works, new finish next | `shared-element` |
-| K8 | Stack of cards | swipe, fan | to make |  |
-| K9 | Article card |  | to make |  |
-| K10 | Product card |  | to make |  |
-| K11 | Event card |  | to make |  |
-| K12 | Place card |  | to make |  |
-| K13 | Price card |  | works, new finish next | `plans` |
-| K14 | Number card |  | works, new finish next | `figures` |
-| K15 | Bank or member card |  | to make |  |
+| K1 | Plain card |  | finished | `cards` |
+| K2 | Glass card | over a picture | finished | `card-glass` |
+| K3 | Soft card |  | finished | `card-soft` |
+| K4 | Picture card | words on, under, sliding up | finished | `card-picture` |
+| K5 | Card that tilts |  | finished | `card-tilt` |
+| K6 | Card that turns over |  | finished | `card-flip` |
+| K7 | Card that opens to a page |  | finished | `shared-element` |
+| K8 | Stack of cards | swipe, fan | finished | `card-stack` |
+| K9 | Article card |  | finished | `card-article` |
+| K10 | Product card |  | finished | `card-product` |
+| K11 | Event card |  | finished | `card-event` |
+| K12 | Place card |  | finished | `card-place` |
+| K13 | Price card |  | finished | `plans` |
+| K14 | Number card |  | finished | `figures` |
+| K15 | Bank or member card |  | finished | `card-member` |
 
 ## L. Team, people and proof
 
@@ -245,8 +245,8 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
 | M1 | Questions and answers |  | works, new finish next | `disclosure` |
-| M2 | Price table | month or year | works, new finish next | `plans` |
-| M3 | Numbers |  | works, new finish next | `figures` |
+| M2 | Price table | month or year | finished | `plans` |
+| M3 | Numbers |  | finished | `figures` |
 | M4 | Line of time |  | to make |  |
 | M5 | Story with pictures |  | works, new finish next | `photo-story` |
 | M6 | Marked-up picture |  | works, new finish next | `marked-up` |

@@ -3,56 +3,59 @@ id: plans
 title: Prices on a number line
 use: two to four ways to pay where how much you use decides which is cheapest
 not: plans that differ in what they do and not in how much; show those as a short table of differences
-motion: none on the line, which follows the finger; the answer changes colour in 170ms when another way becomes cheapest
+motion: none on the line, which follows the finger; the key that is cheapest goes dark in 170ms when another way wins
 keys: arrows, Home and End move along the line (a native slider); arrows change the age group
+picture: the place people pay for
 -->
 <style>
-.c-plan{--n:14;container-type:inline-size;max-width:60rem}
-.c-plan .p0{--w:var(--color-3,var(--surface));--on:var(--color-3-ink,var(--ink))}
-.c-plan .p1{--w:var(--color-2,var(--field));--on:var(--color-2-ink,var(--field-ink))}
-.c-plan .p2{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
-.c-plan fieldset{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3);margin:0 0 var(--space-3);padding:0;border:0}
-.c-plan fieldset label{display:flex;align-items:center;gap:var(--space-1);min-height:44px;cursor:pointer}
-.c-plan fieldset input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
-.c-plan fieldset input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-plan .ask{display:block;font-weight:650;margin-bottom:var(--space-1)}
-.c-plan .line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 48px;min-height:calc(7rem + 48px)}
-.c-plan .way{grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:7rem;padding:var(--space-2) var(--space-2) 26px;background:var(--w);color:var(--on);line-height:1.2;overflow-wrap:anywhere}
-.c-plan .way b{font-weight:650}
-.c-plan .line i{grid-row:2;display:grid;place-items:center;font-style:normal;font-size:var(--text-1);font-variant-numeric:tabular-nums;color:var(--muted)}
-.c-plan .at{position:absolute;bottom:0;left:0;width:calc(100%/var(--n));height:68px;translate:calc(100%*(var(--v) - 1)) 0;pointer-events:none}
-.c-plan .at::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:polygon(50% 0,100% 22px,100% 100%,0 100%,0 22px)}
-.c-plan .at::after{content:attr(data-v);position:absolute;inset:20px 0 0;display:grid;place-items:center;color:var(--ground);font-weight:700;font-variant-numeric:tabular-nums}
+.c-plan{--n:14;container-type:inline-size;max-width:64rem;font-family:var(--font-body);color:var(--ink)}
+.c-plan .p0{--w:color-mix(in oklab,var(--ink) 45%,var(--surface))}.c-plan .p1{--w:var(--ink)}.c-plan .p2{--w:var(--accent)}
+.c-plan fieldset{display:inline-flex;flex-wrap:wrap;gap:4px;margin:0 0 24px;padding:5px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-plan fieldset label{position:relative;display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:min(var(--radius-control),99px);cursor:pointer;font-weight:600;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.c-plan fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-plan fieldset label:has(:checked){color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-plan fieldset label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-plan .ask{margin:0;font:var(--display-weight) clamp(1.6rem,4cqi,2.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;display:block;margin-bottom:20px}
+/* The line: three keys as wide as they are cheapest, and a groove with a knob under them. */
+.c-plan .line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 58px;row-gap:12px;min-height:calc(6.5rem + 70px)}
+.c-plan .line::before{content:"";grid-area:2/1/3/-1;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-plan .way{grid-row:1;position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:6.5rem;margin:0 3px;padding:16px 16px 22px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);line-height:1.25;overflow-wrap:anywhere;font-weight:500;transition:background-color .17s,box-shadow .17s}
+.c-plan .way::after{content:"";position:absolute;left:14px;right:14px;bottom:11px;height:5px;border-radius:9px;background:var(--w)}
+.c-plan .way b{font-weight:600}.c-plan .way span{color:var(--muted)}
+.c-plan .way.best{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-plan .way.best span{color:inherit}.c-plan .way.best::after{background:currentColor}
+.c-plan .line i{grid-row:2;display:grid;place-items:center;font-style:normal;font-size:var(--text-1);font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.c-plan .at{position:absolute;bottom:0;left:0;width:calc(100%/var(--n));height:58px;translate:calc(100%*(var(--v) - 1)) 0;pointer-events:none}
+.c-plan .at::before{content:"";position:absolute;top:4px;bottom:4px;left:50%;width:max(100% - 8px,50px);translate:-50% 0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-plan .at::after{content:attr(data-v);position:absolute;inset:0;display:grid;place-items:center;font-size:1.125rem;font-weight:600;font-variant-numeric:tabular-nums}
 /* A real slider lies over the line, its handle exactly one step wide, so the line itself is what you drag. */
 .c-plan .line input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
 .c-plan .line input::-webkit-slider-thumb{appearance:none;width:calc(100cqi/14);height:100%}
 .c-plan .line input::-moz-range-thumb{width:calc(100cqi/14);height:100%;border:0}
-.c-plan .line:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
-.c-plan .yours{margin-top:var(--space-2);padding:var(--space-4);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);background:var(--w);color:var(--on);border-radius:var(--radius-plate);transition:background-color var(--t-small),color var(--t-small)}
-.c-plan h3{margin:0;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-plan h3 b{display:block;margin-bottom:var(--space-1);font-size:min(var(--text-5),17cqi);font-weight:inherit;line-height:1}
-.c-plan h3 b small{font-size:max(.35em,1rem);letter-spacing:0;margin-left:.2em;white-space:nowrap}
-.c-plan .yours p{margin:var(--space-2) 0 0;max-width:46ch}
-.c-plan button{min-height:48px;min-width:0;overflow-wrap:anywhere;padding:var(--space-1) var(--space-4);border:0;border-radius:var(--radius-control);background:var(--on);color:var(--w);font:inherit;font-weight:650;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-plan button:active{scale:.97}
-.c-plan button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
-@container (min-width:44rem){.c-plan .yours{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
-.c-plan table{width:100%;border-collapse:collapse;margin-top:var(--space-4);table-layout:fixed;line-height:1.35}
-.c-plan :is(th,td){padding:var(--space-2) var(--space-2) var(--space-2) 0;text-align:left;vertical-align:top;font-weight:400;overflow-wrap:anywhere}
-.c-plan thead th{font-weight:650;padding-left:var(--space-2);background:var(--w);color:var(--on)}
-.c-plan tbody td{padding-left:var(--space-2)}
+.c-plan .line:has(:focus-visible){outline:3px solid var(--ink);outline-offset:6px;border-radius:18px}
+.c-plan .yours{position:relative;isolation:isolate;overflow:hidden;margin-top:18px;padding:clamp(22px,4cqi,40px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;color:#fff;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-plan .yours img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:50% 46%}.c-plan .yours::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(75deg,rgb(0 0 0/.72),rgb(0 0 0/.4) 60%,rgb(0 0 0/.12))}
+.c-plan h3{margin:0;font:var(--display-weight) clamp(1.25rem,2.6cqi,1.6rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:1.2;max-width:30ch}
+.c-plan h3 b{display:block;margin-bottom:14px;font-size:clamp(3.4rem,13cqi,7rem);font-weight:inherit;line-height:.9;font-variant-numeric:lining-nums}
+.c-plan h3 b small{font-size:max(.26em,1rem);letter-spacing:0;margin-left:.2em;white-space:nowrap}
+.c-plan .yours p{margin:12px 0 0;max-width:46ch;font-weight:500;line-height:1.5}
+.c-plan .yours button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-plan .yours button:active{scale:.965;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-plan .yours button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
+@container (min-width:44rem){.c-plan .yours{grid-template-columns:minmax(0,1fr) auto;align-items:end;min-height:21rem}}
+.c-plan table{width:100%;border-collapse:collapse;margin-top:28px;table-layout:fixed;line-height:1.4;font-weight:500}
+.c-plan :is(th,td){padding:15px 14px 15px 0;text-align:left;vertical-align:top;font-weight:500;overflow-wrap:anywhere}
+.c-plan thead th{font-weight:600}.c-plan thead th::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border-radius:50%;background:var(--w)}
 .c-plan tbody th{color:var(--muted)}
-.c-plan tbody tr:first-child td{font-weight:650;font-variant-numeric:tabular-nums}
-.c-plan tbody tr+tr :is(th,td){border-top:1px solid var(--line)}
-@container (max-width:35rem){.c-plan table{font-size:var(--text-1)}.c-plan tbody th{display:block;padding-bottom:0}.c-plan .line i:not(:nth-of-type(3n+2)){visibility:hidden}.c-plan tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan tbody th{grid-column:1/-1}.c-plan tbody tr+tr td{border:0}.c-plan thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan thead td{display:none}}
-.c-plan .same{margin:var(--space-3) 0 0;color:var(--muted);max-width:60ch}
-@media (prefers-reduced-motion:reduce){.c-plan :is(.yours,button){transition:none}}
+.c-plan tbody tr:first-child td{font-weight:600;font-variant-numeric:tabular-nums}
+.c-plan tbody tr :is(th,td){border-top:1px solid color-mix(in srgb,var(--ink) 13%,transparent)}
+@container (max-width:35rem){.c-plan .at::before{width:38px;top:8px;bottom:8px}.c-plan .line i:last-of-type{translate:-6px 0}.c-plan .way{padding:12px 9px 20px 11px;font-size:var(--text-1);margin:0 2px}.c-plan .way::after{left:10px;right:10px}.c-plan table{font-size:var(--text-1)}.c-plan tbody th{display:block;padding-bottom:0}.c-plan .line i:not(:nth-of-type(3n+2)){visibility:hidden}.c-plan tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan tbody th{grid-column:1/-1}.c-plan tbody tr td{border:0;padding-top:4px}.c-plan thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan thead td{display:none}.c-plan .yours button{width:100%}}
+.c-plan .same{margin:20px 0 0;color:var(--muted);max-width:60ch;font-weight:500}
+@media (forced-colors:active){.c-plan .way.best{outline:3px solid Highlight}.c-plan :is(.way::after,thead th::before){forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-plan :is(.way,.yours button){transition:none}}
 </style>
 <form class="c-plan" aria-label="What swimming will cost you">
   <fieldset aria-label="Who is swimming"><label><input type="radio" name="c-plan-who" value="0" checked>Adult</label><label><input type="radio" name="c-plan-who" value="1">Under 18 or over 65</label></fieldset>
   <label class="ask" for="c-plan-n">How many times a month will you swim?</label>
   <div class="line"><span class="at" aria-hidden="true"></span><input id="c-plan-n" type="range" min="1" max="14" value="6"></div>
-  <div class="yours"><div><h3><b>£26.40<small> a month</small></b> The ten-swim card, the cheapest for you if you swim 6 times a month</h3><p>£44 today for ten swims. Use them within two months. The next cheapest is £6.60 a month more.</p></div><button>Buy a card for £44</button></div>
+  <div class="yours"><img src="pictures/place-3.webp" alt=""><div><h3><b>£26.40<small> a month</small></b> The ten-swim card, the cheapest for you if you swim 6 times a month</h3><p>£44 today for ten swims. Use them within two months. The next cheapest is £6.60 a month more.</p></div><button>Buy a card for £44</button></div>
   <table><caption hidden>How the three differ</caption><thead></thead><tbody></tbody></table>
   <p class="same">With all three you can stay as long as you like, and the lockers, the showers and the sauna are free.</p>
 </form>
@@ -70,7 +73,7 @@ for (const f of document.querySelectorAll('.c-plan')) {
   const drawLine = () => { line.querySelectorAll('.way,i').forEach((e) => e.remove()); let html = ''; for (let n = 1, from = 1; n <= N; n++) { const i = cheapest(n)[0][1]; if (n === N || cheapest(n + 1)[0][1] !== i) { html += `<span class="way p${i}" style="grid-column:${from}/${n + 1}"><b>${ways[i].name}</b><span>${ways[i].each[who]}</span></span>`; from = n + 1; } } line.insertAdjacentHTML('afterbegin', html + Array.from({ length: N }, (_, i) => `<i aria-hidden="true" style="grid-column:${i + 1}">${i + 1}${i + 1 === N ? '+' : ''}</i>`).join(''));
     $('thead').innerHTML = `<tr><td></td>${ways.map((w, i) => `<th scope="col" class="p${i}">${w.name}</th>`).join('')}</tr>`; };
   const say = () => { const n = +slide.value, [[cost, i], [next, j]] = cheapest(n), w = ways[i], times = n === 1 ? 'once' : n === 2 ? 'twice' : `${n}${n === N ? ' or more' : ''} times`;
-    line.style.setProperty('--v', n); $('.at').dataset.v = n === N ? `${n}+` : n; best = i;
+    line.style.setProperty('--v', n); $('.at').dataset.v = n === N ? `${n}+` : n; best = i; for (const w of line.querySelectorAll('.way')) w.classList.toggle('best', w.classList.contains(`p${i}`));
     $('.yours').className = `yours p${i}`; $('h3').innerHTML = `<b>${money(cost)}<small> a month</small></b> ${w.say}, the cheapest for you if you swim ${times} a month`;
     $('.yours p').textContent = `${w.today[who]} ${next > cost ? `The next cheapest is ${money(next - cost)} a month more.` : `${ways[j].name} costs the same.`}`; $('.yours button').textContent = w.buy[who];
     slide.setAttribute('aria-valuetext', `${times} a month. ${w.name}, ${money(cost)} a month`);

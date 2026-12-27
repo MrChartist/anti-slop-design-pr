@@ -1,0 +1,46 @@
+<!--
+id: feature-tabs
+title: One large scene, and the tabs that change it
+use: three to five sides of one thing, each worth seeing large
+not: settings or tables; or sides so alike that the picture need not change
+motion: the new scene opens as a circle from the tab you pressed, 480ms; the thumb slides on a spring; on a phone you can also drag the scene
+keys: Tab reaches the row, left and right change the scene at once, Home and End go to the ends
+picture: one for each tab, wide, quiet at the bottom
+-->
+<style>
+.c-feature-tabs{container-type:inline-size;font-family:var(--font-body)}
+.c-feature-tabs .in{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(20px,3cqi,30px);height:clamp(34rem,62cqi,43rem);padding:clamp(20px,4cqi,44px) clamp(14px,4cqi,44px) clamp(14px,3cqi,30px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;touch-action:pan-y}
+.c-feature-tabs .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;visibility:hidden}
+.c-feature-tabs .bg.was{visibility:visible;z-index:-3}.c-feature-tabs .bg.on{visibility:visible}
+.c-feature-tabs .bg.go{animation:c-feature-tabs-open .48s var(--ease-out)}@keyframes c-feature-tabs-open{from{clip-path:circle(0 at var(--cx) var(--cy))}to{clip-path:circle(140% at var(--cx) var(--cy))}}
+.c-feature-tabs .in::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0000 28%,rgb(0 0 0/.36) 56%,rgb(0 0 0/.76))}
+.c-feature-tabs .p{grid-area:1/1;align-self:end;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px clamp(20px,4cqi,48px);align-items:end;padding:0 6px;transition:opacity .3s .12s,translate .42s .06s var(--ease-out)}
+.c-feature-tabs .p[hidden]{display:none}@starting-style{.c-feature-tabs .p{opacity:0;translate:0 18px}}
+.c-feature-tabs h3{margin:0;font:var(--display-weight) clamp(2.3rem,7.4cqi,5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 34px rgb(0 0 0/.34)}.c-feature-tabs .p p{margin:0 0 .5em;max-width:38ch;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-feature-tabs .p:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:8px}
+.c-feature-tabs .bar{position:relative;justify-self:center;display:grid;grid-template-columns:repeat(var(--n),1fr);width:min(100%,34rem);padding:5px;border-radius:min(var(--radius-control),99px);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-feature-tabs .bar i{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/var(--n));translate:calc(var(--at,0)*100%) 0;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.26);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1.5px 1px -.5px rgb(255 255 255/.8),0 3px 10px -2px rgb(0 0 0/.3);transition:translate .42s var(--spring)}
+.c-feature-tabs .bar button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;min-height:48px;padding:0 4px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-feature-tabs .bar button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@container (max-width:40rem){.c-feature-tabs .p{grid-template-columns:minmax(0,1fr)}.c-feature-tabs .p p{min-height:4.5em}}
+@media (prefers-reduced-transparency:reduce){.c-feature-tabs .bar{background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-feature-tabs .bar i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-feature-tabs :is(.p,.bar i){transition:none}.c-feature-tabs .bg.go{animation:none}}
+</style>
+<section class="c-feature-tabs"><div class="in"></div></section>
+<script type="module">
+const SCENES = [
+  ['Sleep', 'Water under the bed', 'The house stands on posts. You hear the lake move when somebody rows by, and nothing else.', 'pictures/place-5.webp', 'A wooden house on posts in a green lake'],
+  ['Swim', 'In before breakfast', 'Fourteen degrees in June, nineteen in August. The ladder is at the end of the jetty.', 'pictures/place-3.webp', 'A turquoise lake among fir trees, seen from above'],
+  ['Row', 'The red one is yours', 'It lies on the jetty with two paddles. Across and back is an hour if nobody stops to look.', 'pictures/place-1.webp', 'A red canoe on a wooden jetty, mist on the lake'],
+  ['Stay up', 'Dark by half past ten', 'No lamp for nine kilometres. Sit on the steps and give your eyes twenty minutes.', 'pictures/place-7.webp', 'The lake at dusk, snow on the far mountains'],
+];
+for (const [k, s] of [...document.querySelectorAll('.c-feature-tabs')].entries()) {
+  const box = s.querySelector('.in'), id = (w, i) => `feature-tabs-${k}-${w}${i}`; let at = 0;
+  box.innerHTML = SCENES.map(([, , , src, alt]) => `<img class="bg" src="${src}" alt="${alt}">`).join('') + SCENES.map(([, h, t], i) => `<div class="p" role="tabpanel" tabindex="0" id="${id('p', i)}" aria-labelledby="${id('t', i)}" hidden><h3>${h}</h3><p>${t}</p></div>`).join('') + `<div class="bar" role="tablist" aria-label="Sides of the house" style="--n:${SCENES.length}"><i></i>${SCENES.map(([n], i) => `<button type="button" role="tab" id="${id('t', i)}" aria-controls="${id('p', i)}">${n}</button>`).join('')}</div>`;
+  const bg = [...box.querySelectorAll('.bg')], pan = [...box.querySelectorAll('.p')], bar = box.querySelector('.bar'), tab = [...bar.querySelectorAll('button')];
+  const show = (i, first) => { if (i === at && !first) return; const was = at; at = i; bar.style.setProperty('--at', i); const b = tab[i].getBoundingClientRect(), r = box.getBoundingClientRect(); bg.forEach((e, n) => { e.classList.toggle('was', n === was && !first); e.classList.remove('go'); e.classList.toggle('on', n === i); e.ariaHidden = String(n !== i); }); bg[i].style.setProperty('--cx', `${b.left + b.width / 2 - r.left}px`); bg[i].style.setProperty('--cy', `${b.top + b.height / 2 - r.top}px`); if (!first) bg[i].classList.add('go'); pan.forEach((e, n) => { e.hidden = n !== i; }); tab.forEach((e, n) => { e.ariaSelected = String(n === i); e.tabIndex = n === i ? 0 : -1; }); };
+  tab.forEach((b, i) => { b.onclick = () => show(i); }); bar.onkeydown = (e) => { const n = tab.length, to = { ArrowRight: (at + 1) % n, ArrowLeft: (at + n - 1) % n, Home: 0, End: n - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); show(to); tab[to].focus(); } };
+  let from = null; box.addEventListener('pointerdown', (e) => { from = e.pointerType === 'touch' && !e.target.closest('.bar') ? e.clientX : null; }); box.addEventListener('pointerup', (e) => { if (from === null) return; const d = e.clientX - from; from = null; if (Math.abs(d) > 40) show(Math.max(0, Math.min(tab.length - 1, at - Math.sign(d)))); });
+  show(0, true);
+}
+</script>

@@ -1,0 +1,74 @@
+<!--
+id: ask-form
+title: A short form that turns into its own answer
+use: two or three things you must know before you can say yes: a loan, a table, a visit, a repair
+not: more than three questions, or an answer you cannot give at once; then say when it comes
+motion: the picture grows over the form in 460ms and the name and day travel to where they stand in the answer; going back plays it the other way
+keys: Tab goes through the fields, arrows choose the day, Enter sends; the answer takes the focus, and Change something gives it back
+picture: your own, upright, with the thing you are lending low in it
+-->
+<style>
+.c-ask-form{container-type:inline-size;font-family:var(--font-body)}
+.c-ask-form form{--cut:46%;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:46% minmax(0,1fr);min-height:33rem;max-width:64rem;margin:0 auto;background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-ask-form .pic{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0);transition:clip-path .46s var(--ease-move)}
+.c-ask-form .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 100%}
+.c-ask-form .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,rgb(0 0 0/.5));opacity:0;transition:opacity .46s}
+.c-ask-form .ask{grid-column:2;display:grid;align-content:center;gap:22px;padding:clamp(24px,5cqi,52px)}
+.c-ask-form h2{margin:0;font:var(--display-weight) clamp(1.9rem,4.6cqi,2.9rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-form .f{display:grid;gap:8px;font-weight:600}
+.c-ask-form .f input{width:100%;min-height:54px;padding:0 18px;border:0;outline:0;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:500 max(16px,1.0625rem)/1.2 var(--font-body)}
+.c-ask-form .f input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-ask-form .f small{min-height:1.4em;font-size:var(--text-1);font-weight:500;color:var(--wrong)}
+.c-ask-form fieldset{margin:-14px 0 0;padding:0;border:0;min-width:0}.c-ask-form legend{padding:0;margin-bottom:8px;font-weight:600}
+.c-ask-form .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.c-ask-form .days label{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:68px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-size:var(--text-1);font-weight:500;color:var(--muted);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s,background-color .2s,color .2s}
+.c-ask-form .days b{font:600 1.3rem/1.1 var(--font-display);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-ask-form .days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ask-form .days label:active{scale:.95}
+.c-ask-form .days label:has(:checked){background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-ask-form .days label:has(:checked) b{color:inherit}
+.c-ask-form .days label:has(:disabled){background:none;box-shadow:none;cursor:not-allowed}.c-ask-form .days label:has(:disabled) b{color:inherit;text-decoration:line-through;text-decoration-thickness:1.5px}
+.c-ask-form .days label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.c-ask-form .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-ask-form .go:active{scale:.965;box-shadow:var(--dim-down)}.c-ask-form .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-ask-form .yes{position:absolute;inset:auto clamp(12px,3cqi,28px) clamp(12px,3cqi,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end;padding:clamp(20px,4cqi,34px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-ask-form .yes h2{font-size:clamp(1.9rem,5.6cqi,3.4rem)}.c-ask-form .yes h2:focus{outline:0}.c-ask-form .yes h2 span{display:inline-block}
+.c-ask-form .yes p{margin:0;grid-row:2;font-weight:500;max-width:46ch}
+.c-ask-form .back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-ask-form .back:active{scale:.965;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-ask-form .back:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
+.c-ask-form .back{grid-row:1/3;grid-column:2}
+.c-ask-form [hidden]{display:none}
+.c-ask-form .done{--cut:100%}.c-ask-form .done .pic::after{opacity:1}
+.c-ask-form .ask{transition:opacity .2s}.c-ask-form .done .ask{opacity:0;visibility:hidden}
+@container (max-width:44rem){.c-ask-form form{grid-template-columns:minmax(0,1fr);min-height:41rem}.c-ask-form .pic{clip-path:inset(0 0 calc(100% - var(--cut)) 0)}.c-ask-form form{--cut:34%}.c-ask-form .pic img{object-position:26% 60%}.c-ask-form form:not(.done) .pic img{height:44%}.c-ask-form .ask{grid-column:1;margin-top:15rem;align-content:start}.c-ask-form .yes{grid-template-columns:minmax(0,1fr)}.c-ask-form .back{grid-row:3;grid-column:1}}
+@media (forced-colors:active){.c-ask-form .days label:has(:checked){outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ask-form :is(.pic,.pic::after,.ask,.go,.back,.days label){transition:none}}
+</style>
+<div class="c-ask-form"><form novalidate>
+  <div class="pic"><img src="pictures/place-1.webp" alt="A red canoe lying upside down on a wooden jetty, mist on the lake behind"></div>
+  <div class="ask"><h2>Borrow the red canoe</h2>
+    <label class="f">Your first name<input name="who" autocomplete="given-name" maxlength="16" aria-describedby="ask-form-e"><small id="ask-form-e" role="alert"></small></label>
+    <fieldset><legend>Which day?</legend><div class="days"></div></fieldset>
+    <button class="go">Ask for it</button></div>
+  <div class="yes" hidden><h2 tabindex="-1"></h2><p role="status"></p><button class="back" type="button">Change something</button></div>
+</form></div>
+<script type="module">
+// The next five days; the ones named in TAKEN (counted from tomorrow) are gone already.
+const TAKEN = [1];
+for (const [k, r] of [...document.querySelectorAll('.c-ask-form')].entries()) {
+  const $ = (q) => r.querySelector(q), form = $('form'), who = form.elements.who, err = $('small'), h = $('.yes h2'), yes = $('.yes'), lang = document.documentElement.lang || undefined, calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const days = Array.from({ length: 5 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; }), first = [0, 1, 2, 3, 4].find((i) => !TAKEN.includes(i));
+  $('.days').innerHTML = days.map((d, i) => `<label><input type="radio" name="ask-form-day-${k}" value="${i}"${TAKEN.includes(i) ? ' disabled' : i === first ? ' checked' : ''} aria-label="${d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}${TAKEN.includes(i) ? ', lent out' : ''}"><span>${d.toLocaleDateString(lang, { weekday: 'short' })}</span><b>${d.getDate()}</b></label>`).join('');
+  // A word leaves its field and lands in the sentence.
+  const fly = (el, from) => { if (calm.matches) return; const a = from.getBoundingClientRect(), b = el.getBoundingClientRect(); el.animate([{ translate: `${a.left + 18 - b.left}px ${a.top + a.height / 2 - b.top - b.height / 2}px`, scale: Math.min(1, 26 / b.height) }, { translate: '0 0', scale: 1 }], { duration: 460, easing: 'cubic-bezier(.3,.9,.3,1)' }); };
+  who.oninput = () => { err.textContent = ''; };
+  form.onsubmit = (e) => {
+    e.preventDefault(); const name = who.value.trim(); if (!name) { err.textContent = 'So we know who to hand it to.'; return who.focus(); }
+    const box = $('.days :checked'), day = days[box.value], from = [who, box.parentNode].map((x) => { const q = x.getBoundingClientRect(); return { getBoundingClientRect: () => q }; });
+    h.innerHTML = '<span></span>, it is yours on <span></span>'; const [a, b] = h.children; a.textContent = name; b.textContent = day.toLocaleDateString(lang, { weekday: 'long' });
+    $('.yes p').textContent = `${day.toLocaleDateString(lang, { day: 'numeric', month: 'long' })}, from eight until dark. It lies on the jetty; the paddles are under it.`;
+    yes.hidden = false; form.classList.add('done'); fly(a, from[0]); fly(b, from[1]); if (!calm.matches) yes.animate([{ opacity: 0 }, { opacity: 1 }], 240); h.focus({ preventScroll: true });
+    r.dispatchEvent(new CustomEvent('answer', { bubbles: true, detail: { name, day } }));
+  };
+  $('.back').onclick = () => { yes.hidden = true; form.classList.remove('done'); who.focus({ preventScroll: true }); };
+}
+</script>

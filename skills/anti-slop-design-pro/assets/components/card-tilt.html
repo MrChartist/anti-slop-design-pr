@@ -1,0 +1,45 @@
+<!--
+id: card-tilt
+title: A card that leans towards you, with the light staying put
+use: one object worth holding: a watch, a record, a sneaker, a collector’s piece
+not: a grid of twenty, a card full of words, or a product people only want to order again
+motion: it leans up to 11 degrees after the pointer or the finger and comes back on a spring; the light runs the other way, because the lamp does not move
+keys: the arrows lean it by steps, Escape or leaving lays it flat; the button is a normal button
+picture: the thing cut out, on a clear ground
+-->
+<style>
+.c-card-tilt{container-type:inline-size;font-family:var(--font-body)}
+.c-card-tilt .room{overflow:hidden;display:grid;place-items:center;padding:clamp(28px,6cqi,72px) clamp(12px,4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(60% 70% at 50% 0,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 76%),color-mix(in oklab,var(--surface),var(--ink) 9%);perspective:1200px}
+.c-card-tilt .card{--rx:0;--ry:0;position:relative;transform-style:preserve-3d;width:min(100%,23rem);aspect-ratio:4/5.300;transform:rotateX(calc(var(--rx)*1deg)) rotateY(calc(var(--ry)*1deg));color:#fff;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-card-tilt .card:focus-visible{outline:3px solid var(--ink);outline-offset:8px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-card-tilt .shade{position:absolute;inset:6% 7% -3%;border-radius:var(--r-l);corner-shape:var(--corner);background:rgb(0 0 0/.5);filter:blur(28px);transform:translateZ(-60px) translate(calc(var(--ry)*-1.6px),calc(26px + var(--rx)*1.2px))}
+.c-card-tilt .face{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 60% at 50% 40%,oklch(from var(--accent) .44 calc(c*.7) h),oklch(from var(--accent) .17 calc(c*.45) h) 100%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),inset 0 1.5px 1px -.5px rgb(255 255 255/.6)}
+/* The lamp hangs above and left. As the card turns, its reflection slides over it. */
+.c-card-tilt .face::after{content:"";position:absolute;inset:-60%;background:linear-gradient(112deg,#0000 38%,rgb(255 255 255/.07) 44%,rgb(255 255 255/.26) 50%,rgb(255 255 255/.05) 56%,#0000 62%),radial-gradient(34% 26% at 40% 34%,rgb(255 255 255/.24),#0000);translate:calc(var(--ry)*-2.4%) calc(var(--rx)*2%)}
+.c-card-tilt .thing{position:absolute;left:50%;top:35%;width:68%;transform:translate(-50%,-50%) translateZ(60px) translate(calc(var(--ry)*.5px),0);filter:drop-shadow(calc(var(--ry)*-1.4px) calc(26px + var(--rx)*1px) 20px rgb(0 0 0/.55));pointer-events:none}
+.c-card-tilt .words{position:absolute;inset:auto 38px 34px;display:grid;gap:14px;transform:translateZ(80px) scale(.94);transform-origin:0 100%}
+.c-card-tilt h3{margin:0;font:var(--display-weight) 1.9rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-card-tilt p{margin:6px 0 0;font-weight:500;line-height:1.4;color:rgb(255 255 255/.86)}
+.c-card-tilt .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-card-tilt .go:active{scale:.965;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-card-tilt .go:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
+.c-card-tilt .go{justify-self:start;min-height:48px}
+.c-card-tilt .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:24rem){.c-card-tilt .words{inset:auto 30px 28px}}
+@media (forced-colors:active){.c-card-tilt .face{border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-card-tilt .go{transition:none}}
+</style>
+<section class="c-card-tilt" aria-label="One piece to hold"><div class="room"><div class="card" tabindex="0" role="group" aria-label="A steel helmet. The arrow keys lean it">
+  <div class="shade"></div><div class="face"></div><img class="thing" src="pictures/thing-6.webp" alt="A steel helmet with a pointed visor, made in Germany around 1535" draggable="false">
+  <div class="words"><div><h3>Helmet, about 1535</h3><p>Two kilos of steel, made to look like folded cloth</p></div><button class="go" type="button" aria-pressed="false">Put it by</button></div></div></div><p class="gone" role="status"></p></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-tilt')) {
+  const card = s.querySelector('.card'), go = s.querySelector('.go'), say = s.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), MAX = 11; let to = [0, 0], at = [0, 0], v = [0, 0], run = 0, last = 0;
+  const put = () => { card.style.setProperty('--rx', at[0].toFixed(2)); card.style.setProperty('--ry', at[1].toFixed(2)); };
+  const step = (t) => { const dt = Math.min(.032, (t - last) / 1000); last = t; let still = true; for (const i of [0, 1]) { v[i] += ((to[i] - at[i]) * 150 - v[i] * 15) * dt; at[i] += v[i] * dt; if (Math.abs(to[i] - at[i]) > .02 || Math.abs(v[i]) > .1) still = false; } if (still) { at = [...to]; v = [0, 0]; } put(); run = still ? 0 : requestAnimationFrame(step); };
+  const lean = (x, y) => { to = [Math.max(-MAX, Math.min(MAX, x)), Math.max(-MAX, Math.min(MAX, y))]; if (calm.matches) { at = [...to]; return put(); } if (!run) { last = performance.now(); run = requestAnimationFrame(step); } };
+  const follow = (e) => { const r = s.querySelector('.room').getBoundingClientRect(), c = card.getBoundingClientRect(); lean(-(e.clientY - c.top - c.height / 2) / c.height * 2 * MAX, (e.clientX - c.left - c.width / 2) / c.width * 2 * MAX); return r; };
+  // With a mouse it follows by itself, except for people who asked for less motion; they, and everybody, can drag it.
+  card.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' ? !calm.matches || e.buttons : e.buttons) follow(e); }); card.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) follow(e); }); for (const x of ['pointerleave', 'pointercancel']) card.addEventListener(x, () => lean(0, 0)); card.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') lean(0, 0); });
+  card.onkeydown = (e) => { const d = { ArrowUp: [4, 0], ArrowDown: [-4, 0], ArrowLeft: [0, -4], ArrowRight: [0, 4] }[e.key]; if (d) { e.preventDefault(); lean(to[0] + d[0], to[1] + d[1]); } if (e.key === 'Escape') lean(0, 0); }; card.addEventListener('focusout', (e) => { if (!card.contains(e.relatedTarget)) lean(0, 0); });
+  go.onclick = () => { const on = go.ariaPressed !== 'true'; go.ariaPressed = String(on); go.textContent = on ? 'Kept for you' : 'Put it by'; say.textContent = on ? 'Kept for you until tomorrow evening.' : 'Back on the shelf.'; };
+}
+</script>

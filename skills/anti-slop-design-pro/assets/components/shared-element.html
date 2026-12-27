@@ -5,34 +5,38 @@ use: a list whose items open into more of themselves: works, products, rooms
 not: items that open somewhere unrelated
 motion: the chosen picture and its name travel to their new place with a view transition; without support it simply changes
 keys: items are buttons; focus lands on the opened item, and returns to where it came from
+picture: one for each; the same file is used small and large
 -->
 <style>
-.c-shelf{max-width:60rem}
-.c-shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--space-3)}
-.c-shelf li button{all:unset;display:grid;gap:var(--space-1);width:100%;cursor:pointer}
-.c-shelf li button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.c-shelf .art{display:block;aspect-ratio:4/3;border-radius:var(--radius-plate);background:var(--field);color:var(--field-ink)}
-.c-shelf .art svg{width:100%;height:100%;display:block}
-.c-shelf .name{font-weight:650;width:fit-content}
-.c-shelf .one{display:grid;gap:var(--space-3)}
-@media (min-width:48rem){.c-shelf .one{grid-template-columns:3fr 2fr;align-items:end}}
-.c-shelf .one h3{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0;width:fit-content}
+.c-shelf{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(18px,2.4cqi,28px)}
+.c-shelf li button{all:unset;display:grid;gap:14px;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-shelf li button:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-shelf .art{display:block;position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;box-shadow:0 1px 2px rgb(0 0 0/.2),0 24px 30px -20px rgb(0 0 0/.5)}
+.c-shelf .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.c-shelf li .art img{transition:scale .9s var(--ease-out)}@media (hover:hover){.c-shelf li button:hover .art img{scale:1.04}}
+.c-shelf .name{margin:0;font:var(--display-weight) 1.5rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;width:fit-content;padding:0 6px}
+.c-shelf .one{display:grid;gap:22px;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-shelf .one .art{aspect-ratio:1;border-radius:calc(var(--r-l) - 12px);box-shadow:none}
+.c-shelf .one>div{align-self:end;padding:0 clamp(10px,3cqi,34px) clamp(12px,3cqi,34px)}
+.c-shelf .one h3{margin:0;font:var(--display-weight) clamp(2.2rem,6cqi,4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;width:fit-content}
 .c-shelf .one h3:focus{outline:none}
-.c-shelf .one h3:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.c-shelf .one p{margin:var(--space-2) 0 var(--space-3);max-width:36ch}
-.c-shelf .back{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);cursor:pointer}
-.c-shelf .back:active{box-shadow:var(--btn-down,0 0 #0000);translate:0 var(--btn-drop,0)}
-.c-shelf .back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-::view-transition-group(pick-art),::view-transition-group(pick-name){animation-duration:380ms;animation-timing-function:cubic-bezier(.77,0,.175,1)}
+.c-shelf .one h3:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:6px}
+.c-shelf .one p{margin:16px 0 26px;max-width:38ch;font-size:1.125rem;font-weight:500;line-height:1.5}
+.c-shelf .one small{display:block;margin-top:10px;font-size:1rem;font-weight:500;color:var(--muted)}
+.c-shelf .back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-shelf .back:active{scale:.965;box-shadow:var(--soft-down)}.c-shelf .back:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-shelf .back:hover:not(:active){box-shadow:var(--soft-over)}}
+@container (min-width:46rem){.c-shelf .one{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.c-shelf .one .art{aspect-ratio:auto;min-height:38rem}}
+::view-transition-group(pick-art),::view-transition-group(pick-name){animation-duration:420ms;animation-timing-function:cubic-bezier(.77,0,.175,1)}
+::view-transition-old(pick-art),::view-transition-new(pick-art){height:100%;width:100%;object-fit:cover;overflow:clip}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
-@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:1ms!important}}
+@media (prefers-reduced-motion:reduce){.c-shelf li .art img,.c-shelf .back{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:1ms!important}}
 </style>
-<section class="c-shelf" aria-label="Maps in the show"></section>
+<section class="c-shelf" aria-label="Flowers in the show"></section>
 <script type="module">
-const works = [['Kosi, 1770', 'M0 90C40 60 60 120 100 80S170 40 200 70', 'The river has moved 120 kilometres west since this was drawn.'], ['Thames, 1658', 'M0 40C60 40 50 110 100 100S140 50 200 90', 'Four of the wharves named here are now a school.'], ['Mississippi, 1944', 'M20 0C120 30 20 60 110 80S60 130 160 150', 'Every colour is a course it used to take.']];
-const root = document.querySelector('.c-shelf'), art = (i) => `<span class="art" data-art="${i}"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="${works[i][1]}" fill="none" stroke="currentColor" stroke-width="14"/></svg></span>`;
+const works = [['Turban lily', 'pictures/plate-6.webp', 'Turban lily, drawn in colour on white', 'France, 1802 to 1816', 'The petals roll back until they touch the stem, and the pollen hangs where a passing wing has to brush it.'], ['Passion flower', 'pictures/plate-9.webp', 'Blue passion flowers on their climbing stem', 'London, 1799 to 1807', 'It opens for a day. The ring of threads round the middle is what a bee sees first.'], ['Rhododendron', 'pictures/plate-12.webp', 'Purple rhododendron in front of a mountain', 'London, 1799 to 1807', 'Honey made from it leaves people dizzy. The painter put it on a mountain he had never been to.']];
+const root = document.querySelector('.c-shelf'), art = (i) => `<span class="art" data-art="${i}"><img src="${works[i][1]}" alt="${works[i][2]}"></span>`;
 const list = () => { root.innerHTML = `<ul>${works.map((w, i) => `<li><button data-i="${i}">${art(i)}<span class="name" data-name="${i}">${w[0]}</span></button></li>`).join('')}</ul>`; };
-const one = (i) => { root.innerHTML = `<div class="one">${art(i)}<div><h3 tabindex="-1" data-name="${i}">${works[i][0]}</h3><p>${works[i][2]}</p><button class="back" data-back="${i}">All maps</button></div></div>`; };
+const one = (i) => { root.innerHTML = `<div class="one">${art(i)}<div><h3 tabindex="-1" data-name="${i}">${works[i][0]}</h3><small>${works[i][3]}</small><p>${works[i][4]}</p><button class="back" data-back="${i}">All flowers</button></div></div>`; };
 // Only the pair that travels is named, and only while it travels.
 const tag = (i, on) => { for (const k of ['art', 'name']) { const e = root.querySelector(`[data-${k}="${i}"]`); if (e) e.style.viewTransitionName = on ? `pick-${k}` : ''; } };
 const go = (i, draw, focus) => { const change = () => { draw(); tag(i, true); root.querySelector(focus)?.focus({ preventScroll: true }); }; if (!document.startViewTransition) { change(); return tag(i, false); } tag(i, true); document.startViewTransition(change).finished.finally(() => tag(i, false)); };

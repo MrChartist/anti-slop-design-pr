@@ -1,0 +1,65 @@
+<!--
+id: ask-glass
+title: A picture that waits for one answer
+use: a place, a room or a journey where one small choice decides the whole thing, and the choice can be seen in the picture
+not: when you need three answers; that is a form, and it wants a quiet page
+motion: the light in the picture follows the hour as you drag, with no delay; the answer takes the place of the question in 320ms
+keys: arrows move the hour by five minutes, Page Up and Page Down by half an hour, Enter on the button says yes
+picture: your own, taken in daylight; the night is laid over it
+-->
+<style>
+.c-ask-glass{--d:.5;container-type:inline-size;font-family:var(--font-body)}
+.c-ask-glass .in{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;justify-items:start;min-height:clamp(35rem,62cqi,42rem);padding:clamp(12px,3cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-ask-glass .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;object-position:78% 60%}
+/* Night, then a low warm sun, then day. --d runs from 0 to 1. */
+.c-ask-glass .in::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(oklch(from var(--ink) .2 .06 268),oklch(from var(--ink) .13 .04 262));mix-blend-mode:multiply;opacity:clamp(0,1 - var(--d)*1.7,.94)}
+.c-ask-glass .in::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 90% at 52% 0,oklch(from var(--ink) .84 .13 62/.9),#0000 78%);mix-blend-mode:overlay;opacity:calc(1 - abs(var(--d) - .48)*2.1)}
+.c-ask-glass .card{display:grid;gap:20px;width:min(100%,25rem);padding:clamp(20px,4cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-ask-glass h2{margin:0;font:var(--display-weight) clamp(1.7rem,4.6cqi,2.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-glass h2:focus{outline:0}
+.c-ask-glass .at{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;font-weight:500}
+.c-ask-glass output{font:var(--display-weight) clamp(3.6rem,13cqi,5.25rem)/.8 var(--font-display);letter-spacing:-.05em;font-variant-numeric:lining-nums tabular-nums}
+.c-ask-glass .sun{max-width:9.5em;text-align:right;line-height:1.3;min-height:2.6em;align-content:end;text-wrap:balance}
+.c-ask-glass .bar{position:relative;display:block;height:52px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.26);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),inset 0 0 0 .5px rgb(255 255 255/.2)}
+.c-ask-glass .bar i{position:absolute;inset:4px;display:block}
+.c-ask-glass .bar i::before{content:"";position:absolute;inset:0 auto 0 calc((100% - 44px)*var(--d));width:44px;border-radius:inherit;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.88));box-shadow:0 1px 2px rgb(0 0 0/.3),0 6px 14px -3px rgb(0 0 0/.5);transition:scale .3s var(--spring)}
+.c-ask-glass .bar:active i::before{scale:1.1}
+.c-ask-glass .bar b{position:absolute;top:50%;left:calc(26px + (100% - 52px)*var(--rise));width:2px;height:18px;margin:-9px 0 0 -1px;background:rgb(255 255 255/.6)}
+.c-ask-glass .bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;cursor:grab;touch-action:pan-y}
+.c-ask-glass .bar:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.c-ask-glass .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
+.c-ask-glass .go:active{scale:.965;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-ask-glass .go:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
+.c-ask-glass .go{width:100%}
+.c-ask-glass .back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-ask-glass .back:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.c-ask-glass .yes{display:grid;gap:12px}.c-ask-glass .yes p{margin:0;font-weight:500;line-height:1.5}
+.c-ask-glass [hidden]{display:none}
+.c-ask-glass :is(.ask,.yes){transition:opacity .32s,translate .32s var(--ease-out)}.c-ask-glass .ask{display:grid;gap:20px}.c-ask-glass .ask[hidden]{display:none}
+@starting-style{.c-ask-glass :is(.ask,.yes){opacity:0;translate:0 14px}}
+@container (max-width:30rem){.c-ask-glass .in{min-height:40rem}.c-ask-glass .bg{object-position:86% 50%;height:56%;mask:linear-gradient(#000 78%,#0000)}}
+@media (prefers-reduced-transparency:reduce){.c-ask-glass .card{background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-ask-glass .bar i::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ask-glass :is(.ask,.yes,.go,.bar i::before){transition:none}}
+</style>
+<section class="c-ask-glass" aria-label="Your breakfast"><div class="in">
+  <img class="bg" src="pictures/place-5.webp" alt="A wooden boathouse on a green lake, cloud lying on the mountains behind it">
+  <div class="card">
+    <div class="ask"><h2 tabindex="-1">When shall we row breakfast over?</h2>
+      <p class="at"><output>7:00</output><span class="sun"></span></p>
+      <label class="bar"><i></i><b></b><input type="range" min="330" max="570" step="5" value="425" aria-label="Breakfast time"></label>
+      <button class="go" type="button"></button></div>
+    <div class="yes" hidden><h2 tabindex="-1"></h2><p>Bread, eggs and coffee for two. Put the lamp out if you want to sleep on; then we row back and try at nine.</p><button class="back" type="button">Another hour</button></div>
+    <span role="status" hidden></span>
+  </div>
+</div></section>
+<script type="module">
+// SUN is when the sun comes over the ridge, in minutes; work it out for your own place and day.
+const SUN = 432, clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+for (const s of document.querySelectorAll('.c-ask-glass')) {
+  const $ = (q) => s.querySelector(q), bar = $('.bar input'), ask = $('.ask'), yes = $('.yes'), [lo, hi] = [+bar.min, +bar.max]; s.style.setProperty('--rise', (SUN - lo) / (hi - lo));
+  const draw = () => { const m = +bar.value, d = m - SUN, t = Math.abs(d) < 3 ? 'just as the sun comes up' : `${Math.abs(d) < 60 ? `${Math.abs(d)} minutes` : `${Math.floor(Math.abs(d) / 60)} h ${Math.abs(d) % 60} min`} ${d < 0 ? 'before' : 'after'} the sun`;
+    s.style.setProperty('--d', (m - lo) / (hi - lo)); $('output').textContent = clock(m); $('.sun').textContent = t; $('.go').textContent = `Row over at ${clock(m)}`; bar.setAttribute('aria-valuetext', `${clock(m)}, ${t}`); };
+  bar.oninput = draw; bar.onkeydown = (e) => { const k = { PageUp: 30, PageDown: -30 }[e.key]; if (k) { e.preventDefault(); bar.value = +bar.value + k; draw(); } };
+  const turn = (v) => { ask.hidden = v; yes.hidden = !v; if (v) $('.yes h2').textContent = `Knock, knock at ${clock(+bar.value)}`; (v ? $('.yes h2') : bar).focus({ preventScroll: true }); };
+  $('.go').onclick = () => { turn(true); s.dispatchEvent(new CustomEvent('answer', { bubbles: true, detail: clock(+bar.value) })); }; $('.back').onclick = () => turn(false); draw();
+}
+</script>

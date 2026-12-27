@@ -3,21 +3,29 @@ id: ask-phone
 title: The number, as large as it goes
 use: when talking is the fastest way: repairs, a clinic, a farm shop, anything with an urgent side
 not: when nobody picks up, or a call centre; print the real wait or leave it out
-motion: none, but the blocks go in when pressed
+motion: the three keys go in together when the number is pressed, and come back on a small spring
 keys: the number is one link that calls; the next button copies it; after hours the field takes yours, Enter asks for a call
 -->
 <style>
-.c-phone{container-type:inline-size}
-.c-phone .num{display:grid;grid-template-columns:3fr 3fr;gap:4px;text-decoration:none;font:var(--display-weight) min(23cqi,11rem)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;border-radius:min(var(--radius-plate),28px) min(var(--radius-plate),28px) 0 0}
-.c-phone .num span{display:grid;place-items:center;padding:.24em 0 .2em;background:var(--field);color:var(--field-ink);transition:box-shadow .12s linear}.c-phone .num span:first-child{grid-column:1/-1;border-radius:min(var(--radius-plate),28px) min(var(--radius-plate),28px) 0 0}
-.c-phone .num span:nth-child(2){background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}.c-phone .num span:nth-child(3){background:var(--color-2,var(--ink));color:var(--color-2-ink,var(--ground))}
-.c-phone .num:active span{box-shadow:inset 0 .06em 0 color-mix(in oklab,#000 45%,#0000)}.c-phone .num:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-phone .foot{display:grid;gap:var(--space-3);margin-top:4px;padding:clamp(1.1rem,4cqi,2rem);background:var(--surface);color:var(--ink);border-radius:0 0 min(var(--radius-plate),28px) min(var(--radius-plate),28px)}
-.c-phone h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-phone p{margin:var(--space-1) 0 0}
-.c-phone form{display:flex;flex-wrap:wrap;align-items:end;gap:var(--space-2)}.c-phone label{display:grid;gap:.3rem;font-weight:650}.c-phone input{width:13em;max-width:100%;min-height:48px;padding:0 .8em;border:1.5px solid var(--muted);border-radius:min(var(--radius-control),14px);background:var(--ground);color:var(--ink);font:inherit;font-size:max(16px,1em)}
-.c-phone .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer}.c-phone .copy{justify-self:start;min-height:48px;padding:.6em 1.2em;border:0;outline:1.5px solid currentColor;outline-offset:-1.5px;border-radius:min(var(--radius-control),24px);background:none;color:inherit;font:inherit;font-weight:650;cursor:pointer}.c-phone button:active{translate:0 1px}.c-phone :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-phone [hidden]{display:none}
-@container (min-width:44rem){.c-phone .num{grid-template-columns:5.3fr 3.3fr 3.3fr;font-size:13.4cqi}.c-phone .num span,.c-phone .num span:first-child{grid-column:auto;padding:.42em 0 .36em}.c-phone .num span:first-child{border-radius:min(var(--radius-plate),28px) 0 0 0}.c-phone .num span:last-child{border-radius:0 min(var(--radius-plate),28px) 0 0}.c-phone .foot{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
-@media (prefers-reduced-motion:reduce){.c-phone .num span{transition:none}}
+.c-phone{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-phone{padding:clamp(10px,1.6cqi,14px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 70% at 50% 0,oklch(from var(--surface) min(1,calc(l + .05)) c h),#0000 76%),color-mix(in oklab,var(--surface),var(--ink) 9%)}
+/* Three keys, one link: they are pressed together, and the light on them goes out together. */
+.c-phone .num{display:grid;grid-template-columns:3fr 3fr;gap:10px;color:inherit;text-decoration:none;font:var(--display-weight) min(23cqi,11rem)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;border-radius:calc(var(--r-l) - 12px);-webkit-tap-highlight-color:transparent}
+.c-phone .num span{display:grid;place-items:center;padding:.26em 0 .22em;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);transition:box-shadow .16s,scale .35s var(--spring)}.c-phone .num span:first-child{grid-column:1/-1}
+.c-phone .num span:last-child{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+@media (hover:hover){.c-phone .num:hover span:not(:last-child){box-shadow:var(--soft-over)}}
+.c-phone .num:active span{scale:.985;box-shadow:var(--soft-down)}.c-phone .num:active span:last-child{box-shadow:var(--dim-down)}.c-phone .num:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-phone .foot{display:grid;gap:18px;padding:clamp(22px,4cqi,36px) clamp(10px,3cqi,30px) clamp(12px,3cqi,26px)}
+.c-phone h3{margin:0;font:var(--display-weight) clamp(1.6rem,4cqi,2.4rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-phone h3:focus{outline:0}.c-phone p{margin:8px 0 0;font-weight:500;color:var(--muted)}
+.c-phone form{display:flex;flex-wrap:wrap;align-items:end;gap:10px}.c-phone label{display:grid;flex:1 1 13rem;gap:8px;font-weight:600}.c-phone input{box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:inherit;font-size:max(16px,1em);font-variant-numeric:tabular-nums}
+.c-phone .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-phone .go:active{scale:.965;box-shadow:var(--dim-down)}.c-phone .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-phone .copy{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-phone .copy:active{scale:.965;box-shadow:var(--soft-down)}.c-phone .copy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-phone .copy:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-phone .copy{justify-self:start}.c-phone input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-phone [hidden]{display:none}
+@container (max-width:30rem){.c-phone .go,.c-phone .copy{width:100%}.c-phone form{width:100%}}
+@container (min-width:44rem){.c-phone .num{grid-template-columns:5.3fr 3.3fr 3.3fr;font-size:13.4cqi}.c-phone .num span,.c-phone .num span:first-child{grid-column:auto;padding:.5em 0 .44em}.c-phone .foot{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+@media (prefers-reduced-motion:reduce){.c-phone :is(.num span,.go,.copy){transition:none}}
 </style>
 <!-- data-open: the hours somebody is really there, by day, Sunday first. The sample number is one set aside for examples. -->
 <div class="c-phone" data-open="|8-18|8-18|8-18|8-18|8-16|9-12" data-who="|Marta|Marta|Jo|Jo|Marta|Jo">
@@ -29,7 +37,7 @@ for (const r of document.querySelectorAll('.c-phone')) {
   const $ = (s) => r.querySelector(s), hours = r.dataset.open.split('|').map((x) => x && x.split('-').map(Number)), who = r.dataset.who.split('|'), h = $('h3'), p = $('p'), copy = $('.copy'), lang = document.documentElement.lang || undefined, at = (n) => `${n}:00`;
   let asked = false;
   // As large as it goes: whatever the typeface, the tightest block is full to nine tenths.
-  const num = $('.num'), fit = () => { num.style.fontSize = ''; const g = document.createRange(), s = Math.min(...[...num.children].map((b) => { g.selectNodeContents(b); return b.clientWidth / g.getBoundingClientRect().width; })) * .88; num.style.fontSize = `${parseFloat(getComputedStyle(num).fontSize) * Math.min(s, 1.6)}px`; };
+  const num = $('.num'), fit = () => { num.style.fontSize = ''; const g = document.createRange(), s = Math.min(...[...num.children].map((b) => { g.selectNodeContents(b); return b.clientWidth / g.getBoundingClientRect().width; })) * .88; num.style.fontSize = `${parseFloat(getComputedStyle(num).fontSize) * Math.min(s * .94, 1.6)}px`; };
   document.fonts.ready.then(fit); let wide = 0; new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - wide) > 1) { wide = e.contentRect.width; requestAnimationFrame(fit); } }).observe(r);
   const draw = () => {
     const d = new Date(), day = d.getDay(), t = d.getHours() + d.getMinutes() / 60, o = hours[day], open = !!o && t >= o[0] && t < o[1];

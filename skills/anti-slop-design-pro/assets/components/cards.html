@@ -1,59 +1,53 @@
 <!--
 id: cards
 title: Cards where the thing is the card
-use: a handful of real objects people choose between by eye: boats, rooms, plants, instruments
+use: a handful of real objects people choose between by eye: props, instruments, plants, chairs
 not: more than about twelve, or things that differ only in words; use rows
-motion: pressing a card pushes the boat down in the water, 130ms, and it rises when let go; nothing lifts on hover
+motion: pressing a card sets the thing down 5px, and it comes back on a small spring; nothing lifts on hover
 keys: Tab reaches the card's link, then its Save button; Enter opens, Space or Enter saves
+picture: each thing cut out; give its width in decimetres and all are shown to one scale
 -->
 <style>
-.c-card{container-type:inline-size}
-/* --u is one metre. Everything is drawn to it, so a longer boat is a longer boat. */
-.c-card ul{--u:6.2cqi;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--space-1)}
-@container (min-width:19rem){.c-card ul{grid-template-columns:repeat(2,minmax(0,1fr))}.c-card .long{grid-column:span 2}}
-@container (min-width:38rem){.c-card ul{--u:4.2cqi;grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container (min-width:58rem){.c-card ul{--u:2.2cqi;grid-template-columns:repeat(6,minmax(0,1fr))}}
-.c-card li{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink));position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);margin-bottom:var(--space-4);color:var(--on)}
-.c-card .sail{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink))}
-.c-card .motor{--w:var(--color-2,var(--ink));--on:var(--color-2-ink,var(--ground))}
-.c-card li::before{content:"";grid-area:2/1/-1/1;z-index:1;background:var(--w);border-radius:0 0 var(--radius-plate) var(--radius-plate)}
-.c-card svg{grid-area:1/1;align-self:end;justify-self:center;width:calc(var(--m)*var(--u));overflow:visible;margin-top:var(--space-3);color:var(--ink);transition:translate var(--t-press) var(--ease-out)}
-.c-card li:has(a:active) svg{translate:0 5px}
-.c-card h3{grid-area:2/1;z-index:2;margin:0;padding:var(--space-3) var(--space-3) 0;font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
+.c-card{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+/* --u is one centimetre. Every photograph is cut to it, so a small thing is small. */
+.c-card ul{--u:.285cqi;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 12px}
+@container (min-width:19rem){.c-card ul{--u:.62cqi;grid-template-columns:repeat(2,minmax(0,1fr))}.c-card .long{grid-column:span 2}}
+@container (min-width:38rem){.c-card ul{--u:.42cqi;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:58rem){.c-card ul{--u:.285cqi;grid-template-columns:repeat(6,minmax(0,1fr))}}
+.c-card li{position:relative;isolation:isolate;display:grid;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);margin-bottom:14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);-webkit-tap-highlight-color:transparent}
+/* Wall and floor: they meet at the same height in every card, so the row reads as one shelf. */
+.c-card li::before{content:"";grid-area:1/1;align-self:stretch;margin:7px 7px 0;border-radius:calc(var(--r-m) - 7px);corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 5%),color-mix(in oklab,var(--surface),var(--ink) 11%) calc(100% - 44px),color-mix(in oklab,var(--surface),var(--ink) 4%) calc(100% - 43px),color-mix(in oklab,var(--surface),var(--ink) 9%))}
+.c-card img{grid-area:1/1;align-self:end;justify-self:center;width:calc(var(--m)*var(--u)*10);height:auto;margin:22px 0 22px;filter:drop-shadow(0 9px 7px rgb(0 0 0/.32)) drop-shadow(0 1px 1px rgb(0 0 0/.3));transition:translate .3s var(--spring)}
+.c-card li:has(a:active) img{translate:0 5px;transition-duration:.1s}
+.c-card .out img{filter:grayscale(1) opacity(.4)}
+.c-card h3{margin:0;font:var(--display-weight) 1.35rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:1.15;grid-area:2/1;padding:16px 18px 0;overflow-wrap:anywhere}
 .c-card a{color:inherit;text-decoration:none}
-.c-card a::after{content:"";position:absolute;inset:0;z-index:2;border-radius:0 0 var(--radius-plate) var(--radius-plate)}
+.c-card a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r-m);corner-shape:var(--corner)}
 .c-card a:focus-visible{outline:none;text-decoration:underline;text-underline-offset:.15em}
 .c-card a:focus-visible::after{outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover){.c-card li:hover:not(:has(button:hover)) a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}}
-.c-card p{grid-area:3/1;z-index:2;margin:0;padding:var(--space-1) var(--space-3) 0;overflow-wrap:anywhere;text-wrap:balance}
-.c-card p b{display:block;font-weight:650}
-.c-card button{grid-area:4/1;z-index:3;position:relative;justify-self:start;align-self:end;margin:var(--space-3);max-width:calc(100% - 2*var(--space-3));overflow-wrap:anywhere;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:none;box-shadow:inset 0 0 0 2px var(--on);color:var(--on);font:inherit;font-weight:650;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-card button[aria-pressed=true]{background:var(--on);color:var(--w)}
-.c-card button[aria-pressed=true]::before{content:"";display:inline-block;width:.75em;height:.4em;margin-right:.45em;border:solid currentColor;border-width:0 0 .16em .16em;rotate:-45deg;translate:0 -.2em}
-.c-card button:active{scale:.96}
-.c-card button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
-@media (hover:hover){.c-card button[aria-pressed=false]:hover{background:color-mix(in srgb,var(--on) 16%,transparent)}}
+.c-card p{grid-area:3/1;margin:0;padding:5px 18px 0;overflow-wrap:anywhere;font-weight:500;color:var(--muted);line-height:1.4}
+.c-card p b{display:block;margin-top:4px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-card button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
+.c-card button:active{scale:.965;box-shadow:var(--soft-down)}.c-card button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card button:hover:not(:active){box-shadow:var(--soft-over)}}
+.c-card button{grid-area:4/1;z-index:2;position:relative;justify-self:start;align-self:end;margin:16px 14px 14px;max-width:calc(100% - 28px);min-height:44px;padding:0 18px;gap:7px}
+.c-card button[aria-pressed=true]{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-card button[aria-pressed=true]::before{content:"";width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -2px}
 .c-card span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.c-card .h{fill:var(--h)}
-.c-card .l{fill:none;stroke:currentColor;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
-.c-card .away{stroke-width:.7;stroke-dasharray:2 1.8}
-@media (prefers-reduced-motion:reduce){.c-card svg,.c-card button{transition:none}}
+@media (prefers-reduced-motion:reduce){.c-card img,.c-card button{transition:none}}
 </style>
-<div class="c-card">
-<svg width="0" height="0" style="position:absolute;margin:0" aria-hidden="true"><symbol id="c-card-sit" overflow="visible"><circle cy="-8.4" r="1.45"/><path d="M-2 1V-4.6Q-2-6.6 0-6.6T2-4.6V1Z"/></symbol></svg>
-<ul>
-  <li><svg style="--m:4.9;--h:var(--color-2,var(--accent))" viewBox="0 -11 49 11" fill="currentColor" aria-hidden="true"><use href="#c-card-sit" x="13" y="-2"/><use href="#c-card-sit" x="33" y="-2"/><path class="l" d="M15-7L22-3.500M35-7l7 3.500"/><path class="h" d="M0-6.500Q4-3.500 9-3H40Q45-3.500 49-6.500Q48 3 42 4H7Q1 3 0-6.500Z"/></svg>
-    <h3><a href="#/boats/pike">Pike</a></h3><p>Canoe for 2<b>£14 an hour</b></p><button type="button" aria-pressed="false">Save<span> Pike</span></button></li>
-  <li><svg style="--m:5.5;--h:var(--color-4,var(--field))" viewBox="0 -12 55 12" fill="currentColor" aria-hidden="true"><use href="#c-card-sit" x="11" y="-3"/><use href="#c-card-sit" x="25" y="-3"/><use href="#c-card-sit" x="36" y="-3"/><path class="l" d="M27-6.500L17-4.500L8 2"/><path class="h" d="M1-6Q20-3.500 38-4.500Q48-5.500 55-8.500Q53 3 47 4H4Q2 0 1-6Z"/><path class="l" d="M1.500-4Q20-1.500 38-2.500Q48-3.500 54-6.200"/></svg>
-    <h3><a href="#/boats/moorhen">Moorhen</a></h3><p>Rowing boat for 3<b>£16 an hour</b></p><button type="button" aria-pressed="false">Save<span> Moorhen</span></button></li>
-  <li class="sail"><svg style="--m:6.2;--h:var(--color-1,var(--accent))" viewBox="0 -76 62 76" fill="currentColor" aria-hidden="true"><path class="h" d="M27-73Q10-44 5-13L27-11Z"/><path fill="var(--color-2,var(--field))" d="M30.500-68Q45-38 58-9Q42-11 30.500-10Z"/><path class="l" d="M12.500-31L27-30M18-50l9 .500M5.500-13L28-11M28.500-76V-5"/><use href="#c-card-sit" x="14" y="-3"/><use href="#c-card-sit" x="38" y="-3"/><path d="M1-6.500Q30-4 62-9Q58 3 50 4H5Q2 0 1-6.500Z"/></svg>
-    <h3><a href="#/boats/swift">Swift</a></h3><p>Sailing dinghy for 4<b>£38 for a morning</b></p><button type="button" aria-pressed="true">Save<span> Swift</span></button></li>
-  <li class="motor"><svg style="--m:6.4" viewBox="0 -24 64 24" fill="none" aria-hidden="true"><path class="l away" d="M1-8Q30-6 63-12Q60 0 55 3H5Q2 0 1-8ZM12-21.500H46Q49-21.500 50-19.500M15-21.500V-8M43-21.500V-9"/></svg>
-    <h3><a href="#/boats/otter">Otter</a></h3><p>Electric launch for 6<b>Out now, back at 15:30</b></p><button type="button" aria-pressed="false">Save<span> Otter</span></button></li>
-  <li class="long motor"><svg style="--m:14;--h:var(--color-1,var(--accent))" viewBox="0 -24 140 24" fill="currentColor" aria-hidden="true"><path d="M40-22V-18M38.500-24h3v5h-3zM6-9L1-12"/><path class="l" d="M7-9L2-12.500"/><circle cx="10" cy="-20.800" r="1.500"/><path d="M8-6V-17Q8-19 10-19T12-17V-6Z"/><path class="h" d="M18-18H108L111-6H18Z"/><path d="M17-19.500H109V-17.500H17Z"/><path fill="var(--ground)" d="M30-15h9v5h-9zM46-15h9v5h-9zM62-15h9v5h-9zM78-15h9v5h-9zM94-15h9v5h-9z"/><path fill="var(--color-3,var(--field))" d="M20-15.500h6v8.500h-6z"/><use href="#c-card-sit" x="118" y="-3"/><use href="#c-card-sit" x="124" y="-3"/><path d="M3-7H126Q133-7.500 139-13Q138 0 132 4H7Q3 2 3-7Z"/></svg>
-    <h3><a href="#/boats/duchess">The Duchess of Lower Hampton</a></h3><p>Narrowboat for 10, with a kettle and a stove<b>£185 a day</b></p><button type="button" aria-pressed="false">Save<span> The Duchess of Lower Hampton</span></button></li>
-</ul>
-</div>
+<div class="c-card"><ul>
+  <li><img style="--m:2.0" src="pictures/thing-1.webp" alt="A violin with a dark red varnish, 1669">
+    <h3><a href="#/props/violin">Violin</a></h3><p>For a hand that already plays<b>£14 a night</b></p><button type="button" aria-pressed="false">Save<span> Violin</span></button></li>
+  <li><img style="--m:2.4" src="pictures/thing-2.webp" alt="A pale yellow teapot with a landscape painted on it">
+    <h3><a href="#/props/teapot">Teapot</a></h3><p>Porcelain, holds four cups<b>£9 a night</b></p><button type="button" aria-pressed="false">Save<span> Teapot</span></button></li>
+  <li><img style="--m:4.6" src="pictures/thing-8.webp" alt="An open folding fan with a painted garden party">
+    <h3><a href="#/props/fan">Fan</a></h3><p>Opens and shuts, slowly<b>£12 a night</b></p><button type="button" aria-pressed="true">Save<span> Fan</span></button></li>
+  <li class="out"><img style="--m:2.6" src="pictures/thing-6.webp" alt="A steel helmet with a pointed visor">
+    <h3><a href="#/props/helmet">Helmet</a></h3><p>Heavier than the actor thinks<b>Out now, back Thursday</b></p><button type="button" aria-pressed="false">Save<span> Helmet</span></button></li>
+  <li class="long"><img style="--m:6.9" src="pictures/thing-7.webp" alt="An armchair in green velvet, its frame carved as gilt rope">
+    <h3><a href="#/props/green-armchair">The green armchair</a></h3><p>Velvet and gilt rope, on castors. Two people carry it<b>£65 a week</b></p><button type="button" aria-pressed="false">Save<span> The green armchair</span></button></li>
+</ul></div>
 <script type="module">
 for (const c of document.querySelectorAll('.c-card')) c.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;

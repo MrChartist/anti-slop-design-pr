@@ -5,19 +5,24 @@ use: something whose worth is that it lasts or keeps up: a flask, a battery, sho
 not: a claim you did not measure; the numbers here have to be yours
 motion: you drag or scroll the day by, and a far hour is there at once; the figure counts to the next reading and the level sinks with it, 380ms
 keys: the hours are buttons, arrows move between them; the strip can be scrolled by hand too
+picture: one for each hour, of where the thing was
 -->
 <style>
-.c-lasts{container-type:inline-size}
-.c-lasts .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
-.c-lasts .day{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.c-lasts .day::-webkit-scrollbar{display:none}.c-lasts .day:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
-.c-lasts figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}.c-lasts figure img{display:block;width:100%;height:clamp(15rem,50cqi,30rem);object-fit:cover}
-.c-lasts .say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-3) var(--space-4);align-items:end;padding:clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem) var(--space-3)}
-.c-lasts .deg{display:flex;align-items:end;gap:.12em;font:var(--display-weight) clamp(4.4rem,17cqi,9rem)/.8 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;padding-top:.16em}
-.c-lasts .deg i{position:relative;width:.2em;height:.72em;border-radius:.1em;background:color-mix(in oklab,var(--ink) 16%,var(--surface));overflow:clip}.c-lasts .deg i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 100%;scale:1 var(--l,1);transition:scale .38s var(--ease-move)}
-.c-lasts h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;grid-column:1/-1}.c-lasts p{margin:0;max-width:36ch;min-height:3em;align-content:end;margin-bottom:-.3em}
-.c-lasts ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:0 clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem)}
-.c-lasts ol button{width:100%;min-height:48px;padding:.6rem 0 0;border:0;border-top:1.5px solid color-mix(in oklab,var(--ink) 30%,var(--surface));background:none;color:var(--muted);font:inherit;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer}.c-lasts ol [aria-current]{color:var(--ink);font-weight:700;border-top-color:var(--ink);box-shadow:inset 0 2px var(--ink)}.c-lasts ol button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-lasts{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-lasts .w{display:grid;padding:12px;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-lasts .day{grid-area:1/1;display:flex;height:clamp(31rem,64cqi,40rem);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:#000}.c-lasts .day::-webkit-scrollbar{display:none}.c-lasts .day:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-lasts figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}.c-lasts figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* The reading lies on the picture as a pane of glass and lets the finger through to it. */
+.c-lasts .say{grid-area:1/1;z-index:1;align-self:end;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(18px,3cqi,34px);align-items:end;margin:12px;padding:clamp(18px,3cqi,30px);border-radius:calc(var(--r-l) - 24px);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);pointer-events:none}
+.c-lasts .deg{display:flex;align-items:end;gap:.14em;padding-top:.1em;font:var(--display-weight) clamp(4.6rem,15cqi,8.5rem)/.78 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em}
+.c-lasts .deg i{position:relative;width:.17em;height:.74em;border-radius:99px;background:rgb(0 0 0/.4);box-shadow:inset 0 1px 3px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.2);overflow:clip}.c-lasts .deg i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgb(255 255 255/.8),#fff 40%,rgb(255 255 255/.7));translate:0 calc((1 - var(--l,1))*100%);transition:translate .38s var(--ease-move)}
+.c-lasts h3{margin:0;font:var(--display-weight) clamp(1.5rem,3.6cqi,2.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;grid-column:1/-1}.c-lasts p{margin:0;max-width:34ch;min-height:3em;align-content:end;font-weight:500;line-height:1.45}
+.c-lasts ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:12px 0 0;padding:5px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-lasts ol button{all:unset;box-sizing:border-box;width:100%;min-height:46px;border-radius:min(var(--radius-control),99px);color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-lasts ol [aria-current]{color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge)}.c-lasts ol button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @container (max-width:26rem){.c-lasts ol button{font-size:var(--text-1);letter-spacing:-.02em}}
+@container (min-width:46rem){.c-lasts .say{width:min(34rem,60%)}}
+@media (prefers-reduced-transparency:reduce){.c-lasts .say{background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-lasts .deg i::after{background:Highlight}.c-lasts ol [aria-current]{outline:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-lasts .deg i::after{transition:none}}
 </style>
 <div class="c-lasts"><div class="w">

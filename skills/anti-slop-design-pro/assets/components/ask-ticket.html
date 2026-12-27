@@ -7,28 +7,32 @@ motion: the stub tears off along the holes and turns three degrees, 420ms; givin
 keys: one button takes the seat, then the calendar link and the way back follow it
 -->
 <style>
-.c-ticket{container-type:inline-size}
-.c-ticket .t{--h:11px;display:grid;filter:drop-shadow(0 10px 14px color-mix(in oklab,#000 22%,#0000))}
-.c-ticket .t>*{min-width:0;background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}
-.c-ticket .show{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34%;min-height:21rem;border-radius:14px 14px 0 0;overflow:clip;--m:radial-gradient(circle at 0 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 100% 0/51% 100% no-repeat;mask:var(--m)}
-.c-ticket .words{display:flex;flex-direction:column;gap:var(--space-2);padding:clamp(1.2rem,4cqi,2.5rem)}
-.c-ticket h3{margin:0;font:var(--display-weight) clamp(2.2rem,8.4cqi,4.6rem)/.95 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-ticket p{margin:0}.c-ticket .when{margin-top:auto;font-weight:650}
-.c-ticket .show img{position:absolute;right:4%;top:50%;height:112%;width:auto;translate:0 -50%;rotate:9deg;filter:drop-shadow(-8px 14px 10px color-mix(in oklab,#000 45%,#0000))}
-.c-ticket .stub{position:relative;display:grid;align-content:center;gap:var(--space-2);padding:clamp(1.4rem,4cqi,2rem);border-radius:0 0 14px 14px;transform-origin:0 0;transition:translate .42s var(--ease-move),rotate .42s var(--ease-move);--m:radial-gradient(circle at 0 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 100% 0/51% 100% no-repeat;mask:var(--m)}
-.c-ticket .stub::before{content:"";position:absolute;inset:-1.5px 20px auto;border-top:3px dotted currentColor}
-.c-ticket .seat{font:var(--display-weight) var(--text-5)/.95 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-ticket{container-type:inline-size;font-family:var(--font-body)}
+.c-ticket .t{--h:13px;--r:clamp(20px,3cqi,30px);display:grid;filter:drop-shadow(0 1px 1px rgb(0 0 0/.25)) drop-shadow(0 22px 22px rgb(0 0 0/.24))}
+.c-ticket .t>*{min-width:0}
+.c-ticket .show{position:relative;display:grid;min-height:25rem;border-radius:var(--r) var(--r) 0 0;overflow:clip;color:#fff;background:radial-gradient(50% 80% at 76% 46%,oklch(from var(--accent) .5 calc(c*.75) h),#0000 72%),linear-gradient(150deg,oklch(from var(--accent) .32 calc(c*.7) h),oklch(from var(--accent) .17 calc(c*.5) h));--m:radial-gradient(circle at 0 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 100% 0/51% 100% no-repeat;mask:var(--m)}
+.c-ticket .show::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(116deg,#0000 34%,rgb(255 255 255/.1) 46%,rgb(255 255 255/.02) 54%,#0000 60%);box-shadow:inset 0 1.5px 1px -.5px rgb(255 255 255/.6);pointer-events:none}
+.c-ticket .words{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;max-width:min(62%,30rem);padding:clamp(20px,4cqi,44px)}
+.c-ticket h3{margin:0;font:var(--display-weight) clamp(2.1rem,6.3cqi,4.2rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:.96}
+.c-ticket p{margin:0;font-weight:500}.c-ticket .when{margin-top:auto;font-weight:600;line-height:1.45}
+.c-ticket .show img{position:absolute;right:5%;top:50%;height:104%;width:auto;translate:0 -50%;rotate:11deg;filter:drop-shadow(-16px 26px 18px rgb(0 0 0/.55))}
+.c-ticket .stub{position:relative;display:grid;align-content:center;gap:14px;padding:clamp(24px,4cqi,34px);color:var(--ink);background:radial-gradient(120% 90% at 20% 0,oklch(from var(--surface) min(1,calc(l + .06)) c h),#0000 70%),color-mix(in oklab,var(--surface),var(--ink) 3%);border-radius:0 0 var(--r) var(--r);transform-origin:0 0;transition:translate .42s var(--ease-move),rotate .42s var(--ease-move);--m:radial-gradient(circle at 0 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 100% 0/51% 100% no-repeat;mask:var(--m)}
+.c-ticket .stub::before{content:"";position:absolute;inset:-1.5px 24px auto;border-top:3px dotted color-mix(in srgb,var(--ink) 45%,transparent)}
+.c-ticket .seat{margin:0;font:var(--display-weight) 4rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:.95}.c-ticket .stub [role=status]{color:var(--muted)}
 .c-ticket .torn .stub{translate:6px 14px;rotate:2deg}
-.c-ticket :is(button,a){justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:.5em 1.2em;border:0;border-radius:min(var(--radius-control),24px);background:var(--color-1-ink,var(--accent-ink));color:var(--color-1,var(--accent));font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
-.c-ticket .back{padding:0;min-height:44px;background:none;color:inherit;text-decoration:underline;text-underline-offset:.2em;font-weight:inherit}
-.c-ticket :is(button,a):focus-visible{outline:3px solid currentColor;outline-offset:-7px}.c-ticket .back:focus-visible{outline-offset:0}.c-ticket :is(button,a):active{translate:0 1px}.c-ticket [hidden]{display:none}
+.c-ticket :is(.take,.cal){all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-ticket :is(.take,.cal):active{scale:.965;box-shadow:var(--dim-down)}.c-ticket :is(.take,.cal):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-ticket :is(.take,.cal,.back){justify-self:start}
+.c-ticket .back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-ticket .back:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.c-ticket [hidden]{display:none}
+@container (max-width:43.99rem){.c-ticket .show img{right:-3%;height:92%}.c-ticket .stub :is(.take,.cal){justify-self:stretch}.c-ticket .words p:not(.when){max-width:20ch}.c-ticket .when{max-width:16ch}}
 @container (min-width:44rem){
-  .c-ticket .t{grid-template-columns:minmax(0,1fr) 17rem}
-  .c-ticket .show{border-radius:14px 0 0 14px;--m:radial-gradient(circle at 100% 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 100%/100% 51% no-repeat}
-  .c-ticket .stub{border-radius:0 14px 14px 0;transform-origin:0 100%;--m:radial-gradient(circle at 0 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 100%/100% 51% no-repeat}
-  .c-ticket .stub::before{inset:20px auto 20px -1.5px;border-top:0;border-left:3px dotted currentColor}.c-ticket .torn .stub{translate:16px 4px;rotate:3deg}.c-ticket .t{margin-right:28px}
+  .c-ticket .t{grid-template-columns:minmax(0,1fr) 18rem;margin-right:28px}
+  .c-ticket .show{border-radius:var(--r) 0 0 var(--r);--m:radial-gradient(circle at 100% 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 100%/100% 51% no-repeat}
+  .c-ticket .stub{border-radius:0 var(--r) var(--r) 0;transform-origin:0 100%;--m:radial-gradient(circle at 0 0,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 0/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--h),#000 calc(var(--h) + .5px)) 0 100%/100% 51% no-repeat}
+  .c-ticket .stub::before{inset:24px auto 24px -1.5px;border-top:0;border-left:3px dotted color-mix(in srgb,var(--ink) 45%,transparent)}.c-ticket .torn .stub{translate:16px 4px;rotate:3deg}
 }
-@media (prefers-reduced-motion:reduce){.c-ticket .stub{transition:none}}
+@media (prefers-reduced-motion:reduce){.c-ticket :is(.stub,.take,.cal){transition:none}}
 </style>
 <div class="c-ticket"><div class="t">
   <div class="show"><div class="words"><h3>A violin from 1669, played again</h3><p>Bach and Biber, fifty minutes, no interval.</p><p class="when">Saturday 9 January, 20:00<br>Old Corn Hall, north door</p></div><img src="pictures/thing-1.webp" alt="A violin with a dark red varnish, made by Nicolò Amati in 1669"></div>
