@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 0 finished, 130 work and get the new finish next, 257 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 13 finished, 130 work and get the new finish next, 244 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -8,13 +8,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| A1 | Clear glass | over a picture, over a film, over colour; text stays readable | to make |  |
-| A2 | Frosted glass | light, dark, tinted | to make |  |
-| A3 | Glass edge | the bright rim, the bend at the edge, the shadow under it | to make |  |
-| A4 | Soft touch, raised | keys, cards, trays | to make |  |
-| A5 | Soft touch, pressed in | wells, tracks, fields | to make |  |
-| A6 | Light and shadow | one light for the whole page, four heights | to make |  |
-| A7 | Corners | smooth, nested, pill, cut-out, notch | to make |  |
+| A1 | Clear glass | over a picture, over a film, over colour; text stays readable | finished | `glass-set` |
+| A2 | Frosted glass | light, dark, tinted | finished | `glass-set` |
+| A3 | Glass edge | the bright rim, the bend at the edge, the shadow under it | finished | `glass-set` |
+| A4 | Soft touch, raised | keys, cards, trays | finished | `soft-set` |
+| A5 | Soft touch, pressed in | wells, tracks, fields | finished | `soft-set` |
+| A6 | Light and shadow | one light for the whole page, four heights | finished | `soft-set` |
+| A7 | Corners | smooth, nested, pill | finished | `glass-set` `soft-set` |
 | A8 | Colour set | one, a pair, neighbours, a chord, the full set; light and dark | to make |  |
 | A9 | Type set | display, text, numbers | to make |  |
 | A10 | Icon set | line, filled, two-tone, moving | to make |  |
@@ -31,9 +31,9 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | B2 | Second button | outline, soft, glass | works, new finish next | `buttons` |
 | B3 | Text button | with and without a line | works, new finish next | `buttons` |
 | B4 | Danger button | with a pause before it | works, new finish next | `buttons` |
-| B5 | Glass button | clear, frosted, over a picture | to make |  |
-| B6 | Soft button | raised, pressed in, light under the finger | to make |  |
-| B7 | Lit button | light inside, light round the edge | to make |  |
+| B5 | Glass button | clear, frosted, over a picture | finished | `glass-set` |
+| B6 | Soft button | raised, pressed in, light under the finger | finished | `soft-set` |
+| B7 | Lit button | light inside, light round the edge | finished | `lit-set` |
 | B8 | Button with an arrow | the arrow moves, turns or changes place | works, new finish next | `go-button` |
 | B9 | Button with an icon | before, after, icon only | works, new finish next | `tool-row` |
 | B10 | Split button | action and menu | works, new finish next | `split-button` |
@@ -54,14 +54,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 |---|---|---|---|---|
 | C1 | Switch | plain, glass, with icon | works, new finish next | `thumb-switch` |
 | C2 | Checkbox and radio | plain, card, picture | works, new finish next | `choice` |
-| C3 | Two or three choices in a row | sliding thumb | to make |  |
+| C3 | Two or three choices in a row | sliding thumb | finished | `glass-set` `soft-set` |
 | C4 | Slider | plain, with answer, two ends | works, new finish next | `live-answer` |
 | C5 | Knob | turn, scroll, keys | works, new finish next | `dial` |
-| C6 | Minus and plus | hold to go faster | to make |  |
+| C6 | Minus and plus | with limits | finished | `glass-set` |
 | C7 | Stars | half steps | to make |  |
 | C8 | Colour picker | swatches, wheel | to make |  |
 | C9 | Light and dark switch |  | to make |  |
-| C10 | Volume and brightness | thick phone-style bars | to make |  |
+| C10 | Volume and brightness | thick phone-style bars | finished | `soft-set` |
 | C11 | Chips | choose, remove, add | works, new finish next | `status-chip` |
 
 ## D. Navbars for the web

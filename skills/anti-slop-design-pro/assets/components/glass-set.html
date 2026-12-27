@@ -1,0 +1,117 @@
+<!--
+id: glass-set
+title: Glass over a real place
+use: controls that float on a photograph, a map or a film, where covering it would be a loss
+not: on a plain page; with nothing behind it glass is a grey button. Never glass on glass
+motion: the thumb follows the finger and springs home, 420ms; the view changes in 700ms, and the glass changes its ink with what is behind it
+keys: Tab to each control, arrows choose the hour, Enter or Space presses
+picture: your own, wide; the glass measures it and picks dark or light words
+-->
+<style>
+.c-glass{--ink:#fff;--lit:255 255 255;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;min-height:min(44rem,86vh);display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:clamp(16px,3cqi,28px);border-radius:clamp(26px,4cqi,44px);corner-shape:squircle;color:#fff;background:#000;font-family:var(--font-body)}
+@supports (corner-shape:squircle){.c-glass{border-radius:clamp(44px,7cqi,76px)}}
+.c-glass .view{position:absolute;inset:0;z-index:-1}
+.c-glass .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .7s,scale 1.4s var(--ease-out)}
+.c-glass .view .on{opacity:1;scale:1}
+/* One pane. Three things make it glass: what is behind is bent, the rim catches the light, and it throws a soft shadow. */
+.c-glass .pane{--b:blur(10px) saturate(1.7) brightness(.74);position:relative;color:#fff;background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.04) 45%,rgb(255 255 255/.1)),rgb(0 0 0/.26);-webkit-backdrop-filter:var(--b);backdrop-filter:var(--b);
+  box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 1px 1.5px .5px -.5px rgb(255 255 255/.85),inset -1px -1.5px .5px -.5px rgb(255 255 255/.6),inset 0 -8px 14px -10px rgb(255 255 255/.5),0 1px 2px rgb(0 0 0/.16),0 14px 34px -10px rgb(0 0 0/.42);transition:color .5s,background-color .5s,box-shadow .25s,scale .35s var(--spring)}
+.c-glass .pane[data-on=bright]{--b:blur(10px) saturate(1.5) brightness(1.12);color:#000;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.28) 45%,rgb(255 255 255/.44)),rgb(255 255 255/.34);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.7),inset 1px 1.5px .5px -.5px #fff,inset -1px -1.5px .5px -.5px rgb(255 255 255/.9),0 1px 2px rgb(0 0 0/.12),0 14px 34px -10px rgb(0 0 0/.32)}
+.c-glass button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-content:center;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.c-glass button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-glass .round{width:52px;padding:0}
+.c-glass .solid{background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring),box-shadow .25s}
+.c-glass :is(button.pane,.solid):active{scale:.955}
+@media (hover:hover){.c-glass button.pane:hover{background-color:rgb(255 255 255/.16)}.c-glass button.pane[data-on=bright]:hover{background-color:rgb(255 255 255/.62)}.c-glass .solid:hover{box-shadow:inset 0 -2px 4px rgb(0 0 0/.05),0 1px 2px rgb(0 0 0/.2),0 22px 44px -10px rgb(0 0 0/.6)}}
+.c-glass :is(button,.hours):is(:focus-visible,:has(:focus-visible)){outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
+.c-glass .top{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.c-glass .top>div{display:flex;gap:10px}
+.c-glass .liked svg{fill:currentColor;scale:1.08}
+.c-glass .hours{display:grid;grid-template-columns:repeat(3,1fr);width:min(23rem,100%);margin:0;padding:4px;border:0;border-radius:99px;min-width:0;touch-action:pan-y;cursor:pointer}
+.c-glass .hours legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-glass .hours label{position:relative;z-index:1;display:grid;place-items:center;min-height:44px;font-weight:600;letter-spacing:-.01em;cursor:inherit;user-select:none;-webkit-user-select:none}
+.c-glass .hours input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-glass .hours i{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);translate:calc(var(--at,0)*100%) 0;border-radius:99px;background:rgb(255 255 255/.24);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1.5px 1px -.5px rgb(255 255 255/.8),0 3px 10px -2px rgb(0 0 0/.3);transition:translate .42s var(--spring),scale .3s var(--spring)}
+.c-glass .hours[data-on=bright] i{background:rgb(255 255 255/.78)}
+.c-glass .hours.held i{scale:1.06 1.14;transition-duration:0s,.3s}
+.c-glass h2{align-self:end;margin:0;max-width:11ch;font:560 clamp(2.5rem,9.4cqi,6.25rem)/.96 var(--font-display);letter-spacing:-.045em;text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.34)}
+.c-glass .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.c-glass .many{display:grid;grid-template-columns:44px minmax(6.4em,1fr) 44px;align-items:center;padding:4px;border-radius:99px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.c-glass .many button{min-height:44px;width:44px;padding:0;border-radius:50%}
+.c-glass .many button:active{background:rgb(255 255 255/.28)}
+.c-glass .many [aria-disabled=true]{opacity:.45}
+.c-glass .say{flex:1 1 100%;margin:0;min-height:1.5em;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.7)}
+.c-glass .veil{position:absolute;inset:auto 0 0;height:72%;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.34) 42%,rgb(0 0 0/.62));pointer-events:none}
+@container (max-width:34rem){.c-glass .top{flex-wrap:wrap}.c-glass .hours{order:3}.c-glass .foot>:not(.say){flex:1 1 auto}}
+@media (prefers-reduced-transparency:reduce){.c-glass .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.82);color:#fff}.c-glass .pane[data-on=bright]{background:#fff;color:#000}}
+@media (forced-colors:active){.c-glass :is(.pane,.solid){border:1px solid ButtonText}.c-glass .hours i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-glass :is(.view img,.pane,.solid,.hours i){transition:none}.c-glass .view img{scale:1}}
+</style>
+<section class="c-glass" aria-labelledby="c-glass-h">
+  <div class="view"><img src="pictures/place-7.webp" alt="A still lake at dusk, snow on the far mountains"><img src="pictures/place-1.webp" alt="A red canoe on a jetty in morning mist"><img src="pictures/place-5.webp" alt="A wooden boathouse on a green lake at noon"></div><span class="veil"></span>
+  <div class="top">
+    <fieldset class="hours pane"><legend>Time of day</legend><i></i>
+      <label><input type="radio" name="c-glass" value="0" checked>Dusk</label><label><input type="radio" name="c-glass" value="1">Dawn</label><label><input type="radio" name="c-glass" value="2">Noon</label></fieldset>
+    <div><button class="pane round like" type="button" aria-pressed="false" aria-label="Keep this place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg></button>
+    <button class="pane round send" type="button" aria-label="Copy the address of this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button></div>
+  </div>
+  <h2 id="c-glass-h">Wake up on the water</h2>
+  <div class="foot">
+    <button class="solid" type="button">Book two nights</button>
+    <button class="pane rooms" type="button">See the rooms</button>
+    <div class="many pane" role="group" aria-label="Guests"><button type="button" data-by="-1" aria-label="One guest fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output>2 guests</output><button type="button" data-by="1" aria-label="One guest more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+    <p class="say" role="status"></p>
+  </div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-glass')) {
+  const $ = (q) => s.querySelector(q), panes = [...s.querySelectorAll('.pane')], views = [...s.querySelectorAll('.view img')], hours = $('.hours'), radios = [...hours.querySelectorAll('input')], say = $('.say');
+  let at = 0, n = 2;
+  /* What is behind each pane, dark or bright? A small copy of the picture is enough to know. */
+  const small = new Map(), W = 72, H = 54;
+  const look = () => {
+    const img = views[at], S = s.getBoundingClientRect(); if (!img.naturalWidth) return;
+    try {
+      if (!small.has(img)) { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H); small.set(img, x.getImageData(0, 0, W, H).data); }
+      const d = small.get(img), k = Math.max(S.width / img.naturalWidth, S.height / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k, ox = (S.width - iw) / 2, oy = (S.height - ih) / 2;
+      for (const row of [$('.top'), $('.foot')]) { /* panes in one row share one ink, or they stop looking like a set */
+        const own = panes.filter((p) => row.contains(p)); let sum = 0, m = 0;
+        for (const p of own) { const r = p.getBoundingClientRect(), X = (v) => Math.max(0, Math.min(W - 1, Math.floor((v - S.left - ox) / iw * W))), Y = (v) => Math.max(0, Math.min(H - 1, Math.floor((v - S.top - oy) / ih * H)));
+        for (let y = Y(r.top); y <= Y(r.bottom); y++) for (let x = X(r.left); x <= X(r.right); x++) { const i = (y * W + x) * 4; sum += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; m++; } }
+        const tone = sum / m > (own[0].dataset.on === 'bright' ? 122 : 134) ? 'bright' : 'dark'; for (const p of own) p.dataset.on = tone;
+      }
+    } catch { /* a picture from another address cannot be measured; the dark pane reads on anything */ }
+  };
+  /* The bend at the edge. Chromium can bend what is behind; the others keep the blur, the rim and the shadow. */
+  const bends = !!navigator.userAgentData && !matchMedia('(prefers-reduced-transparency:reduce)').matches, NS = 'http://www.w3.org/2000/svg';
+  const defs = document.createElementNS(NS, 'svg'); defs.setAttribute('aria-hidden', 'true'); defs.style.cssText = 'position:absolute;width:0;height:0'; if (bends) s.append(defs);
+  const bend = (p, i) => {
+    const w = Math.round(p.offsetWidth), h = Math.round(p.offsetHeight); if (!w || p.dataset.bent === `${w}x${h}`) return; p.dataset.bent = `${w}x${h}`;
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), o = x.createImageData(w, h), r = Math.min(w, h) / 2, rim = Math.min(18, r * .7);
+    for (let y = 0; y < h; y++) for (let q = 0; q < w; q++) {
+      const px = q + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r), l = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)), deep = r - l , t = Math.max(0, 1 - Math.max(0, deep) / rim), a = t * t * (3 - 2 * t);
+      const nx = l ? Math.sign(px) * Math.max(qx, 0) / l : 0, ny = l ? Math.sign(py) * Math.max(qy, 0) / l : 0, k = (y * w + q) * 4;
+      o.data[k] = 128 - nx * a * 127; o.data[k + 1] = 128 - ny * a * 127; o.data[k + 2] = 128; o.data[k + 3] = 255;
+    }
+    x.putImageData(o, 0, 0); const id = `c-glass-${i}-${Math.random().toString(36).slice(2, 7)}`; p.bendF?.remove();
+    const f = document.createElementNS(NS, 'filter'); f.id = id; for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' })) f.setAttribute(k, v);
+    f.innerHTML = `<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b"/><feDisplacementMap in="b" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/>`;
+    defs.append(f); p.bendF = f; p.style.setProperty('--lens', `url(#${id})`); p.classList.add('bent');
+  };
+  if (bends) { const st = document.createElement('style'); st.textContent = '.c-glass .pane.bent{--b:var(--lens) saturate(1.6) brightness(.74)}.c-glass .pane.bent[data-on=bright]{--b:var(--lens) saturate(1.4) brightness(1.12)}'; s.append(st); }
+  const fit = () => { look(); if (bends) panes.forEach(bend); };
+  const go = (i) => { at = i; hours.style.setProperty('--at', i); radios[i].checked = true; views.forEach((v, k) => { v.classList.toggle('on', k === i); v.ariaHidden = String(k !== i); }); look(); };
+  hours.addEventListener('change', (e) => go(+e.target.value));
+  let from = null;
+  hours.addEventListener('pointerdown', (e) => { if (e.button) return; from = { x: e.clientX, at, moved: false }; });
+  hours.addEventListener('pointermove', (e) => { if (!from) return; const w = (hours.clientWidth - 8) / 3; if (!from.moved && Math.abs(e.clientX - from.x) < 5) return; if (!from.moved) { from.moved = true; hours.setPointerCapture(e.pointerId); hours.classList.add('held'); } hours.style.setProperty('--at', Math.max(0, Math.min(2, from.at + (e.clientX - from.x) / w))); });
+  const drop = () => { if (from?.moved) { hours.classList.remove('held'); const i = Math.round(+hours.style.getPropertyValue('--at')); go(i); hours.addEventListener('click', (e) => { e.preventDefault(); }, { once: true, capture: true }); setTimeout(() => go(i)); } from = null; };
+  hours.addEventListener('pointerup', drop); hours.addEventListener('pointercancel', drop);
+  $('.like').onclick = (e) => { const b = e.currentTarget, on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); b.classList.toggle('liked', on); say.textContent = on ? 'Kept. It is in your places.' : 'Taken out of your places.'; };
+  $('.send').onclick = async () => { try { await navigator.clipboard.writeText(location.href); say.textContent = 'Address copied.'; } catch { say.textContent = 'This browser did not allow copying.'; } };
+  const count = $('output'); for (const b of s.querySelectorAll('[data-by]')) b.onclick = () => { n = Math.max(1, Math.min(6, n + +b.dataset.by)); count.textContent = `${n} ${n === 1 ? 'guest' : 'guests'}`; for (const x of s.querySelectorAll('[data-by]')) x.ariaDisabled = String(n + +x.dataset.by < 1 || n + +x.dataset.by > 6); };
+  $('.solid').onclick = () => { say.textContent = `Two nights for ${n === 1 ? 'one guest' : `${n} guests`}. Next: choose the day.`; };
+  $('.rooms').onclick = () => { say.textContent = 'Three rooms, all facing the lake.'; };
+  go(0); views.forEach((v) => v.complete ? fit() : v.addEventListener('load', fit, { once: true })); new ResizeObserver(fit).observe(s);
+}
+</script>

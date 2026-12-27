@@ -4,7 +4,7 @@
 
 Everything the dealer deals from, for when you cannot run it. Roll for each (the seconds on a clock will do), skip what the last project used, then replace the hue with one from the subject. Do not read down the list and take what you like: that is the convergence this avoids.
 
-## Voices (36)
+## Voices (37)
 
 | Voice | Display / body | Speaks like |
 |---|---|---|
@@ -12,6 +12,7 @@ Everything the dealer deals from, for when you cannot run it. Roll for each (the
 | tall-shout | Sofia Sans Extra Condensed / Sofia Sans | a stadium board: tall, close, loud from across a road |
 | shopfront | Big Shoulders / Public Sans | painted on brick by someone paid by the letter |
 | elastic | Anybody / Onest | one word that can squeeze or sprawl: the width axis is the idea |
+| quiet | Hanken Grotesk | speaks low and close: large, light on its feet, and lets the picture do the talking |
 | plain-dealer | Schibsted Grotesk | a newsroom sans: direct, a little blunt, no charm offensive |
 | ink-trap | Bricolage Grotesque | uneven on purpose, notched like type cut for cheap paper |
 | nordic-shop | Familjen Grotesk | neighbourly and compact; reads like a good label |

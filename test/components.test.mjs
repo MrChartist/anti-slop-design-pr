@@ -6,6 +6,12 @@ import { components } from '../skills/anti-slop-design-pro/scripts/lib/component
 const css = (h) => [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const gather = (re, from) => { const own = {}; for (const c of components()) for (const [, n] of from(c).matchAll(re)) (own[n] ??= new Set()).add(c.id); return Object.entries(own).filter(([, s]) => s.size > 1).map(([n, s]) => `${n}: ${[...s].join(', ')}`); };
 
+test('a part registers no property under a name others use', () => {
+  // @property is for the whole document: one part registering --r once turned every button's corners into ovals.
+  const reg = components().flatMap((c) => [...c.html.matchAll(/@property (--[\w-]+)|registerProperty\(\{ name: '(--[\w-]+)'/g)].map((m) => [c.id, m[1] || m[2]]));
+  for (const [id, name] of reg) { assert.ok(name.length > 4, `${id} registers ${name}, which is too short to be its own`); const also = components().filter((c) => c.id !== id && new RegExp(`${name}(?![\\w-])`).test(c.html)).map((c) => c.id); assert.deepEqual(also, [], `${id} registers ${name}, which others use`); }
+});
+
 test('every part is complete', () => {
   for (const c of components()) { for (const k of ['id', 'title', 'use', 'not', 'motion', 'keys']) assert.ok(c[k], `${c.id} has no ${k}`); if (/transition|animat|startViewTransition/i.test(c.html.replace(/transition:none/g, ''))) assert.match(c.html, /prefers-reduced-motion/, `${c.id} ignores reduced motion`); }
 });

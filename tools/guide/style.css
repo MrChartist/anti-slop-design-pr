@@ -159,3 +159,38 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 .g-sheet{margin-inline:calc(-1*clamp(1.25rem,3.4vw,3.5rem));padding:1.25rem clamp(1.25rem,3.4vw,3.5rem);background:var(--surface)}
 .g-holds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.75rem clamp(1.25rem,3.4vw,3.5rem);margin:1.5rem 0 2.5rem}.g-holds p{max-width:46ch}.g-holds a{color:inherit;text-underline-offset:.2em}
 .g-marks{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.g-marks button{min-height:2.75rem;padding:.4rem 1rem;border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);font:inherit;font-size:var(--text-1);font-weight:600;cursor:pointer}.g-marks button[aria-pressed=true]{background:var(--ink);color:var(--ground)}.g-marks button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ---- the finish: a real place behind, glass in front, quiet headings, one floating bar */
+.g-top{position:relative;isolation:isolate;margin:10px;min-height:calc(100svh - 20px);gap:clamp(1rem,3vw,3rem);padding:clamp(1rem,2vw,1.75rem);border-radius:clamp(26px,3vw,44px);corner-shape:squircle;overflow:hidden;color:#fff;background:#000}
+@supports (corner-shape:squircle){.g-top{border-radius:clamp(44px,5vw,76px)}}
+.g-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.5),rgb(0 0 0/.08) 62%),url(../skills/anti-slop-design-pro/assets/pictures/peak.webp) 50% 40%/cover}
+.g-say{padding:clamp(.75rem,1.6vw,1.75rem)}.g-say h1{font-size:clamp(2.6rem,6.1vw,6.4rem);max-width:9ch;text-shadow:0 2px 50px rgb(0 0 0/.3)}.g-say p{text-shadow:0 1px 18px rgb(0 0 0/.6)}
+.g-racks{align-self:center;gap:clamp(.75rem,1.2vw,1.25rem);min-width:0}
+.g-racks>div{min-width:0;padding:8px;border-radius:30px;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/.05) 40%,rgb(255 255 255/.1)),rgb(0 0 0/.3);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(.78);backdrop-filter:blur(22px) saturate(1.7) brightness(.78);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 1px 1.5px .5px -.5px rgb(255 255 255/.8),inset -1px -1.5px .5px -.5px rgb(255 255 255/.5),0 24px 60px -20px rgb(0 0 0/.5)}
+.g-racks h2{padding:.7rem 1rem .6rem}
+.g-rack{gap:3px}.g-rack button{min-height:2.9rem;padding:4px 5px 4px 1rem;border-radius:22px;background:none;color:#fff;transition:background-color .2s,scale .35s var(--spring)}
+.g-rack button:active{scale:.98}.g-rack .g-chips{height:1.9rem;gap:0;border-radius:17px;overflow:hidden;box-shadow:0 0 0 .5px rgb(255 255 255/.5)}
+.g-rack button[aria-pressed=true]{background:rgb(255 255 255/.94);color:#000}.g-rack button:focus-visible{outline-color:#fff}
+.g-rack button[aria-pressed=true]:focus-visible{outline-color:#000}
+@media (hover:hover){.g-rack button:not([aria-pressed=true]):hover{background:rgb(255 255 255/.16)}}
+.g-bar{top:10px;margin:14px 14px 0;padding:5px;gap:.4rem;border-radius:99px;color:var(--ink);background:color-mix(in oklab,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 0 0 .5px color-mix(in oklab,var(--ink) 14%,transparent),inset 0 1px 0 color-mix(in oklab,#fff 60%,transparent),0 12px 34px -12px color-mix(in srgb,var(--ink) 34%,transparent)}
+.g-bar nav{border-radius:99px}.g-bar a{padding:.72rem .85rem;border-radius:99px;transition:background-color .2s}
+.g-bar a[aria-current]{box-shadow:none;background:var(--ink);color:var(--ground)}
+@media (hover:hover){.g-bar a:hover{text-decoration:none}.g-bar a:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}}
+.g-bar :focus-visible{outline-color:var(--ink)}
+.g-tune summary{min-height:0;border-radius:99px;padding:0 1.15rem}
+.g-dials{top:calc(100% + 14px);border-radius:28px;max-height:calc(100svh - 7rem)}
+@media (prefers-reduced-transparency:reduce){.g-bar{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}.g-racks>div{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.g-chapter{padding-top:clamp(5rem,10vw,9rem);scroll-margin-top:0}
+.g-chapter>header{background:none;color:var(--ink);padding-block:0}
+.g-chapter>header h2{font-size:clamp(2.9rem,7.6vw,7.25rem);overflow-wrap:normal}#live>header h2{font-size:clamp(2.5rem,5vw,4.75rem)}
+.g-chapter>header p{color:var(--muted)}
+.g-first,.g-palette{border-radius:min(var(--radius-plate),32px);overflow:hidden}.g-palette{margin:0}
+.g-later{border-radius:0 0 min(var(--radius-plate),32px) min(var(--radius-plate),32px)}.g-first:has(+.g-later){border-radius:min(var(--radius-plate),32px) min(var(--radius-plate),32px) 0 0}
+.g-kinds{border:0;display:grid;gap:2px}.g-kinds button{border:0;border-radius:var(--radius-control);padding-inline:1rem}
+@media (max-width:60rem){.g-top{min-height:0;margin:8px}.g-say h1{font-size:clamp(2.6rem,11vw,5rem);max-width:none}.g-bar{margin:10px 8px 0}}
+@media (max-width:40rem){.g-racks{grid-template-columns:minmax(0,1fr)}.g-racks>div+div h2{padding-left:1rem}.g-rack button{min-height:3rem}}
+@media (prefers-reduced-motion:reduce){.g-rack button,.g-bar a{transition:none}}
+.flat .g-bench :is(.c-btn,.face){border-radius:0}
+.g-first{background:var(--surface);color:var(--ink);box-shadow:0 0 0 .5px color-mix(in oklab,var(--ink) 14%,transparent),0 24px 50px -30px color-mix(in srgb,var(--ink) 34%,transparent)}
+#finish .g-whole{margin-inline:0}

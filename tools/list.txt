@@ -1,12 +1,12 @@
 # One line a part: Name | what kinds or states it has | part ids. A part that wears the new finish has * before its id.
 ## A. Finish: what everything is made of
-Clear glass | over a picture, over a film, over colour; text stays readable |
-Frosted glass | light, dark, tinted |
-Glass edge | the bright rim, the bend at the edge, the shadow under it |
-Soft touch, raised | keys, cards, trays |
-Soft touch, pressed in | wells, tracks, fields |
-Light and shadow | one light for the whole page, four heights |
-Corners | smooth, nested, pill, cut-out, notch |
+Clear glass | over a picture, over a film, over colour; text stays readable | *glass-set
+Frosted glass | light, dark, tinted | *glass-set
+Glass edge | the bright rim, the bend at the edge, the shadow under it | *glass-set
+Soft touch, raised | keys, cards, trays | *soft-set
+Soft touch, pressed in | wells, tracks, fields | *soft-set
+Light and shadow | one light for the whole page, four heights | *soft-set
+Corners | smooth, nested, pill | *glass-set *soft-set
 Colour set | one, a pair, neighbours, a chord, the full set; light and dark |
 Type set | display, text, numbers |
 Icon set | line, filled, two-tone, moving |
@@ -19,9 +19,9 @@ Main button | rest, hover, press, focus, working, done, off | buttons
 Second button | outline, soft, glass | buttons
 Text button | with and without a line | buttons
 Danger button | with a pause before it | buttons
-Glass button | clear, frosted, over a picture |
-Soft button | raised, pressed in, light under the finger |
-Lit button | light inside, light round the edge |
+Glass button | clear, frosted, over a picture | *glass-set
+Soft button | raised, pressed in, light under the finger | *soft-set
+Lit button | light inside, light round the edge | *lit-set
 Button with an arrow | the arrow moves, turns or changes place | go-button
 Button with an icon | before, after, icon only | tool-row
 Split button | action and menu | split-button
@@ -38,14 +38,14 @@ Button that follows the page | sticky buy or book bar |
 ## C. Switches and small controls
 Switch | plain, glass, with icon | thumb-switch
 Checkbox and radio | plain, card, picture | choice
-Two or three choices in a row | sliding thumb |
+Two or three choices in a row | sliding thumb | *glass-set *soft-set
 Slider | plain, with answer, two ends | live-answer
 Knob | turn, scroll, keys | dial
-Minus and plus | hold to go faster |
+Minus and plus | with limits | *glass-set
 Stars | half steps |
 Colour picker | swatches, wheel |
 Light and dark switch | |
-Volume and brightness | thick phone-style bars |
+Volume and brightness | thick phone-style bars | *soft-set
 Chips | choose, remove, add | status-chip
 ## D. Navbars for the web
 Simple bar | logo, links, one button | nav-site

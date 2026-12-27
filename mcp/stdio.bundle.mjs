@@ -72,6 +72,15 @@ var init_voices = __esm({
         { weight: 800, stretch: "140%", tracking: "-0.04em", leading: 0.96, scale: 0.82 }
       ),
       V(
+        "quiet",
+        "grotesk",
+        HANKEN,
+        HANKEN,
+        "speaks low and close: large, light on its feet, and lets the picture do the talking",
+        ["product", "travel", "home", "health", "property", "tech"],
+        { weight: 560, tracking: "-0.042em", leading: 0.98 }
+      ),
+      V(
         "plain-dealer",
         "grotesk",
         f("Schibsted Grotesk", "wght@400..900"),
@@ -27347,6 +27356,7 @@ var SHAPES = [
   { id: "tool", r1: "5px", r2: "8px", border: "1px", base: 4 },
   { id: "soft", r1: "10px", r2: "22px", border: "0", base: 6 },
   { id: "pill-and-plate", r1: "999px", r2: "4px", border: "0", base: 6 },
+  { id: "smooth", r1: "999px", r2: "28px", border: "0", base: 4 },
   { id: "thick", r1: "2px", r2: "2px", border: "2px", base: 6 }
 ];
 var RUTS = [

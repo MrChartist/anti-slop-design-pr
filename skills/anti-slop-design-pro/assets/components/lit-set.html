@@ -1,0 +1,54 @@
+<!--
+id: lit-set
+title: Light that says what the button is doing
+use: the one button that starts something, on a dark page: record, play, send, generate, go live
+not: on pale pages, where light cannot be seen, or for more than one button in view
+motion: light gathers under the pointer; while it works, the light travels once round the edge as the work gets done; done fills the edge
+keys: Enter or Space starts and stops
+-->
+<style>
+.c-lit{--bg:oklch(from var(--accent) .15 calc(c*.16) h);--glow:oklch(from var(--accent) .8 calc(max(c,.12)*.86) h);--hot:oklch(from var(--accent) .97 calc(c*.14) h);
+  container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;justify-items:center;gap:clamp(22px,4cqi,38px);min-height:min(38rem,80vh);padding:clamp(28px,6cqi,72px) clamp(16px,4cqi,48px);border-radius:clamp(26px,4cqi,44px);corner-shape:squircle;text-align:center;color:#fff;background:var(--bg);font-family:var(--font-body)}
+@supports (corner-shape:squircle){.c-lit{border-radius:clamp(44px,7cqi,76px)}}
+/* The room answers: what is lit by the button is the page, not a halo stuck to it. */
+.c-lit::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(62% 44% at 50% 106%,color-mix(in oklab,var(--glow) 96%,#0000),#0000 100%),radial-gradient(100% 82% at 50% 112%,color-mix(in oklab,var(--glow) 50%,#0000),#0000);opacity:calc(.5 + var(--done,0)*.5);transition:opacity .6s}
+.c-lit h2{margin:0;max-width:13ch;font:560 clamp(2.5rem,8.6cqi,5.5rem)/.98 var(--font-display);letter-spacing:-.045em;text-wrap:balance}
+.c-lit .go{all:unset;box-sizing:border-box;position:relative;display:inline-grid;grid-auto-flow:column;align-items:center;justify-content:center;gap:12px;min-width:16.5rem;min-height:68px;padding:0 34px;border-radius:99px;font-weight:600;font-size:1.1875rem;letter-spacing:-.015em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  background:radial-gradient(9rem 5rem at calc(var(--x,50)*1%) 118%,color-mix(in oklab,var(--glow) calc(var(--lit-near,.5)*92%),#0000),#0000),linear-gradient(rgb(255 255 255/.12),rgb(255 255 255/.03) 50%),oklch(from var(--bg) calc(l + .06) c h);
+  box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -1px 1px rgb(255 255 255/.08),0 1px 2px rgb(0 0 0/.5),0 22px 40px -16px rgb(0 0 0/.8);transition:scale .4s var(--spring),--lit-near .3s}
+.c-lit .go:active{scale:.965}
+.c-lit .go:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.c-lit .edge{position:absolute;inset:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px);overflow:visible;fill:none;pointer-events:none}
+.c-lit .edge rect{stroke-width:2.5;stroke:var(--hot);stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--done,0));opacity:0;transition:opacity .3s,stroke-dashoffset .3s linear}
+.c-lit .edge .soft{stroke:var(--glow);stroke-width:9;filter:blur(7px)}
+.c-lit .go:is([data-is=work],[data-is=done]) .edge rect{opacity:1}
+.c-lit .dot{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow);transition:border-radius .3s,scale .4s var(--spring)}
+.c-lit .go[data-is=work] .dot{border-radius:3px}
+.c-lit .go[data-is=done] .dot{scale:1.25;background:var(--hot)}
+.c-lit .say{margin:0;min-height:1.5em;color:rgb(255 255 255/.78);font-weight:500;font-variant-numeric:tabular-nums}
+@media (hover:hover){.c-lit .go:hover{--lit-near:1}}
+@media (forced-colors:active){.c-lit .go{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-lit *,.c-lit::before{transition:none!important}}
+</style>
+<section class="c-lit" aria-labelledby="c-lit-h">
+  <h2 id="c-lit-h">Say it once. It is written down.</h2>
+  <button class="go" type="button" data-is="ready"><svg class="edge" aria-hidden="true"><rect class="soft" pathLength="1"/><rect pathLength="1"/></svg><span class="dot"></span><span class="t">Start listening</span></button>
+  <p class="say" role="status">Up to twelve seconds. Nothing is sent until you say so.</p>
+</section>
+<script type="module">
+try { CSS.registerProperty({ name: '--lit-near', syntax: '<number>', inherits: true, initialValue: '.5' }); } catch { /* there already, or an older browser: the light simply appears */ }
+for (const s of document.querySelectorAll('.c-lit')) {
+  const b = s.querySelector('.go'), t = s.querySelector('.t'), say = s.querySelector('.say'), LONG = 12000; let began = 0, timer;
+  const fit = () => { const w = b.offsetWidth + 3, h = b.offsetHeight + 3; for (const r of s.querySelectorAll('rect')) for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h, rx: h / 2 })) r.setAttribute(k, v); };
+  new ResizeObserver(fit).observe(b);
+  b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100).toFixed(1)); });
+  const set = (is, word, line, done) => { b.dataset.is = is; t.textContent = word; if (line) say.textContent = line; s.style.setProperty('--done', done); };
+  const stop = () => { clearInterval(timer); const took = Math.min(LONG, Date.now() - began); set('done', 'Listen again', `${Math.max(1, Math.round(took / 1000))} ${Math.round(took / 1000) > 1 ? 'seconds' : 'second'} kept on this device.`, 1); };
+  b.onclick = () => {
+    if (b.dataset.is === 'work') return stop();
+    began = Date.now(); set('work', 'Listening. Stop', 'Listening', 0);
+    timer = setInterval(() => { const p = (Date.now() - began) / LONG; if (p >= 1 || !b.isConnected) return stop(); s.style.setProperty('--done', p.toFixed(3)); }, 200);
+  };
+  fit();
+}
+</script>

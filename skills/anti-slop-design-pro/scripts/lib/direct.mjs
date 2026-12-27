@@ -46,6 +46,7 @@ export const SHAPES = [
   { id: 'tool', r1: '5px', r2: '8px', border: '1px', base: 4 },
   { id: 'soft', r1: '10px', r2: '22px', border: '0', base: 6 },
   { id: 'pill-and-plate', r1: '999px', r2: '4px', border: '0', base: 6 },
+  { id: 'smooth', r1: '999px', r2: '28px', border: '0', base: 4 },
   { id: 'thick', r1: '2px', r2: '2px', border: '2px', base: 6 },
 ];
 
