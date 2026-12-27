@@ -8,13 +8,13 @@ Soft touch, raised | keys, cards, trays | *soft-set
 Soft touch, pressed in | wells, tracks, fields | *soft-set
 Light and shadow | one light for the whole page, four heights | *soft-set
 Corners | smooth, nested, pill | *glass-set *soft-set
-Colour set | one, a pair, neighbours, a chord, the full set; light and dark |
-Type set | display, text, numbers |
-Icon set | line, filled, two-tone, moving |
-Spacing and grid | phone, tablet, laptop, wide |
-Focus ring | on every surface |
-Text selection and cursor | colour, custom cursor for one place |
-Motion set | springs, speeds, still version |
+Colour set | one, a pair, neighbours, a chord, the full set; light and dark | *colour-set
+Type set | display, text, numbers | *type-set
+Icon set | line, filled, two-tone, moving | *icon-set
+Spacing and grid | phone, tablet, laptop, wide | *space-set
+Focus ring | on every surface | *focus-set
+Text selection and cursor | colour, custom cursor for one place | *focus-set
+Motion set | springs, speeds, still version | *motion-set
 ## B. Buttons | buttons | Buttons | A button is a promise about what happens next. One main action in a view, named by its result; the rest step back.
 Main button | rest, hover, press, focus, working, done, off | buttons
 Second button | outline, soft, glass | buttons

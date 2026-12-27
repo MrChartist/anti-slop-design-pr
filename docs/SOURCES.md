@@ -53,6 +53,7 @@ Read for behaviour, timings and what people forget. No code, names or looks were
 | motiondivision/motion, barvian/number-flow, juliangarnier/anime, ibelick/motion-primitives | MIT | Springs, digits that roll, letting go at speed |
 | argyleink/gui-challenges, GoogleChromeLabs/view-transitions-toolkit, flackr/scroll-timeline | Apache-2.0 | What the browser can do by itself |
 | magicuidesign/magicui, darkroomengineering/lenis | MIT | Mostly what to leave out |
+| [lucide-icons/lucide](https://github.com/lucide-icons/lucide) | ISC, © Lucide Icons and Contributors; some drawings from Feather, MIT, © Cole Bemis | The 48 drawings in `icon-set` |
 | DavidHDev/react-bits | MIT with Commons Clause | Facts only |
 
 The formulas in `clock-daylight` are the short ones NOAA prints for the time of sunrise. The hour lines in `clock-sundial` follow the classic rule for a flat dial.

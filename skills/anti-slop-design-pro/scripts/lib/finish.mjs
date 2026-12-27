@@ -1,6 +1,16 @@
 // The finish: what surfaces are made of. Everything here is worked out from the look being worn, so glass on a warm page is warm.
 // Glass is for what floats over something worth seeing; frost for what floats over the page; soft for what hands press; plate for what holds.
 const sh = (n) => `color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) ${n}%,transparent)`, w = (n) => `rgb(255 255 255/${n / 100})`, k = (n) => `rgb(0 0 0/${n / 100})`;
+// On a dark page light still comes from above: what is raised is lighter than the page, a well is darker, and shadows are black.
+const DARK = () => { const hi = 'oklch(from var(--surface) calc(l + .15) calc(c*.8) h)', mid = 'oklch(from var(--surface) calc(l + .085) c h)', rim = w(26); return {
+  frost: `color-mix(in oklab,${mid} 80%,transparent)`, 'frost-edge': `inset 0 0 0 .5px ${w(16)},inset 0 1px 0 ${w(16)},0 2px 4px -1px ${k(24)},0 18px 44px -14px ${k(64)}`,
+  soft: `linear-gradient(168deg,${hi},${mid} 78%)`,
+  'soft-edge': `inset 0 1px 1px ${rim},inset 0 -1px 1px ${k(22)},0 0 0 .5px ${k(40)},0 1px 1px ${k(26)},0 4px 6px -1px ${k(24)},0 14px 22px -10px ${k(56)}`,
+  'soft-over': `inset 0 1px 1px ${w(32)},inset 0 -1px 1px ${k(18)},0 0 0 .5px ${k(44)},0 1px 1px ${k(26)},0 6px 10px -2px ${k(30)},0 22px 30px -12px ${k(64)}`,
+  'soft-down': `inset 0 2px 4px ${k(46)},inset 0 6px 12px -4px ${k(34)},0 1px 0 ${w(12)}`,
+  well: 'color-mix(in oklab,var(--surface),#000 26%)', 'well-edge': `inset 0 1px 2px ${k(44)},inset 0 5px 12px -4px ${k(34)},0 1px 0 ${w(11)}`,
+  'plate-edge': `inset 0 .5px 0 ${w(14)},0 0 0 .5px ${k(34)},0 1px 2px ${k(20)},0 24px 48px -28px ${k(70)}`,
+}; };
 const hi = 'oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h)', low = 'color-mix(in oklab,var(--surface),var(--ink) 3%)';
 export const FINISH = {
   // over a picture; the words are always white, because the pane darkens what is behind it
@@ -29,4 +39,4 @@ export const corners = (shape) => {
   const n = shape.id === 'smooth' ? [40, 26, 16] : [Math.min(40, parseFloat(shape.r2) * 1.3), Math.min(26, parseFloat(shape.r2)), Math.min(16, parseFloat(shape.r2) * .6)], put = (f) => n.map((v, i) => `--r-${['l', 'm', 's'][i]}: ${+(v * f).toFixed(1)}px;`).join(' ');
   return { plain: `  ${put(1)} --corner: round;`, smooth: shape.id === 'smooth' ? `@supports (corner-shape: squircle) { :root { ${put(1.7)} --corner: squircle; } }\n` : '' };
 };
-export const finishCss = () => Object.entries(FINISH).map(([n, v]) => `  --${n}: ${v};`).join('\n');
+export const finishCss = (dark) => Object.entries(dark ? { ...FINISH, ...DARK() } : FINISH).map(([n, v]) => `  --${n}: ${v};`).join('\n');

@@ -3072,7 +3072,7 @@ import { tmpdir } from "node:os";
 import { join as join7, resolve as resolve8 } from "node:path";
 import { fileURLToPath as fileURLToPath2, pathToFileURL as pathToFileURL6 } from "node:url";
 
-// node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
 var __create = Object.create;
 var __defProp2 = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3099,7 +3099,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   enumerable: true
 }) : target, mod));
 
-// node_modules/@modelcontextprotocol/server/dist/dialects-DUu5i6nd.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/dialects-DUu5i6nd.mjs
 var DRAFT_2020_12_URIS = /* @__PURE__ */ new Set(["https://json-schema.org/draft/2020-12/schema", "http://json-schema.org/draft/2020-12/schema"]);
 var DRAFT_2019_09_URIS = /* @__PURE__ */ new Set(["https://json-schema.org/draft/2019-09/schema", "http://json-schema.org/draft/2019-09/schema"]);
 var DRAFT_07_URIS = /* @__PURE__ */ new Set(["https://json-schema.org/draft-07/schema", "http://json-schema.org/draft-07/schema"]);
@@ -3116,7 +3116,7 @@ function declaredDialect(schema, remedy) {
   throw new Error(`JSON Schema declares an unsupported dialect ("$schema": "${schema.$schema.slice(0, 200)}"). The default validator supports JSON Schema 2020-12, 2019-09, draft-07, and draft-06; ${remedy}`);
 }
 
-// node_modules/zod/v4/core/util.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -3972,7 +3972,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// node_modules/zod/v4/core/core.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/core.js
 var _a;
 var _zodDesc = { value: void 0, enumerable: false };
 var _E = "captureStackTrace" in Error ? Error : null;
@@ -4090,7 +4090,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// node_modules/zod/v4/core/errors.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -4205,7 +4205,7 @@ function formatError(error2, mapper = (issue2) => issue2.message) {
   return fieldErrors;
 }
 
-// node_modules/zod/v4/core/parse.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -4353,7 +4353,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
   return _safeParseAsync(_Err)(schema, value, _ctx);
 };
 
-// node_modules/zod/v4/core/regexes.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/regexes.js
 var cuid = /^[cC][0-9a-z]{6,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/;
@@ -4412,7 +4412,7 @@ var _null = /^null$/i;
 var lowercase = /^[^A-Z]*$/;
 var uppercase = /^[^a-z]*$/;
 
-// node_modules/zod/v4/core/checks.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a3;
   inst._zod ?? (inst._zod = {});
@@ -4732,7 +4732,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// node_modules/zod/v4/core/doc.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -4773,14 +4773,14 @@ ${content2.join("\n")}
   }
 };
 
-// node_modules/zod/v4/core/versions.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// node_modules/zod/v4/core/schemas.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a3;
   inst ?? (inst = {});
@@ -6591,7 +6591,7 @@ function handleRefineResult(result, payload, input, inst) {
   }
 }
 
-// node_modules/zod/v4/core/memoizer.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -6865,7 +6865,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// node_modules/zod/v4/locales/en.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/locales/en.js
 var error = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -6990,7 +6990,7 @@ function en_default() {
   };
 }
 
-// node_modules/zod/v4/core/registries.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/registries.js
 var _a2;
 var $ZodRegistry = class {
   constructor() {
@@ -7038,7 +7038,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// node_modules/zod/v4/core/api.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -7559,7 +7559,7 @@ function _check(fn, params) {
   return ch;
 }
 
-// node_modules/zod/v4/core/to-json-schema.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -8089,7 +8089,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// node_modules/zod/v4/core/json-schema-processors.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -8837,7 +8837,7 @@ function toJSONSchema(input, params) {
   return finalize(ctx, input);
 }
 
-// node_modules/zod/v4/classic/errors.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make2) {
   Object.defineProperty(proto, key, {
@@ -8882,7 +8882,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// node_modules/zod/v4/classic/parse.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/classic/parse.js
 var parse = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -8896,7 +8896,7 @@ var safeDecode = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// node_modules/zod/v4/classic/schemas.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -9890,7 +9890,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// node_modules/zod/v4/classic/iso.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -9915,7 +9915,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// node_modules/@modelcontextprotocol/core/dist/schemas-BYQFHtSy.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/core/dist/schemas-BYQFHtSy.mjs
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [
   LATEST_PROTOCOL_VERSION,
@@ -10754,10 +10754,10 @@ var ServerResultSchema = union([
   SubscriptionsListenResultSchema
 ]);
 
-// node_modules/@opentelemetry/api/build/esm/version.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/version.js
 var VERSION = "1.9.1";
 
-// node_modules/@opentelemetry/api/build/esm/internal/semver.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/internal/semver.js
 var re = /^(\d+)\.(\d+)\.(\d+)(-(.+))?$/;
 function _makeCompatibilityCheck(ownVersion) {
   const acceptedVersions = /* @__PURE__ */ new Set([ownVersion]);
@@ -10822,7 +10822,7 @@ function _makeCompatibilityCheck(ownVersion) {
 }
 var isCompatible = _makeCompatibilityCheck(VERSION);
 
-// node_modules/@opentelemetry/api/build/esm/internal/global-utils.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/internal/global-utils.js
 var major = VERSION.split(".")[0];
 var GLOBAL_OPENTELEMETRY_API_KEY = /* @__PURE__ */ Symbol.for(`opentelemetry.js.api.${major}`);
 var _global = typeof globalThis === "object" ? globalThis : typeof self === "object" ? self : typeof window === "object" ? window : typeof global === "object" ? global : {};
@@ -10861,7 +10861,7 @@ function unregisterGlobal(type, diag2) {
   }
 }
 
-// node_modules/@opentelemetry/api/build/esm/diag/ComponentLogger.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/diag/ComponentLogger.js
 var DiagComponentLogger = class {
   constructor(props) {
     this._namespace = props.namespace || "DiagComponentLogger";
@@ -10890,7 +10890,7 @@ function logProxy(funcName, namespace, args) {
   return logger[funcName](namespace, ...args);
 }
 
-// node_modules/@opentelemetry/api/build/esm/diag/types.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/diag/types.js
 var DiagLogLevel;
 (function(DiagLogLevel2) {
   DiagLogLevel2[DiagLogLevel2["NONE"] = 0] = "NONE";
@@ -10902,7 +10902,7 @@ var DiagLogLevel;
   DiagLogLevel2[DiagLogLevel2["ALL"] = 9999] = "ALL";
 })(DiagLogLevel || (DiagLogLevel = {}));
 
-// node_modules/@opentelemetry/api/build/esm/diag/internal/logLevelLogger.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/diag/internal/logLevelLogger.js
 function createLogLevelDiagLogger(maxLevel, logger) {
   if (maxLevel < DiagLogLevel.NONE) {
     maxLevel = DiagLogLevel.NONE;
@@ -10927,7 +10927,7 @@ function createLogLevelDiagLogger(maxLevel, logger) {
   };
 }
 
-// node_modules/@opentelemetry/api/build/esm/api/diag.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/api/diag.js
 var API_NAME = "diag";
 var DiagAPI = class _DiagAPI {
   /** Get the singleton instance of the DiagAPI API */
@@ -10987,7 +10987,7 @@ var DiagAPI = class _DiagAPI {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/baggage/internal/baggage-impl.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/baggage/internal/baggage-impl.js
 var BaggageImpl = class _BaggageImpl {
   constructor(entries) {
     this._entries = entries ? new Map(entries) : /* @__PURE__ */ new Map();
@@ -11024,13 +11024,13 @@ var BaggageImpl = class _BaggageImpl {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/baggage/utils.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/baggage/utils.js
 var diag = DiagAPI.instance();
 function createBaggage(entries = {}) {
   return new BaggageImpl(new Map(Object.entries(entries)));
 }
 
-// node_modules/@opentelemetry/api/build/esm/context/context.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/context/context.js
 function createContextKey(description) {
   return Symbol.for(description);
 }
@@ -11058,7 +11058,7 @@ var BaseContext = class _BaseContext {
 };
 var ROOT_CONTEXT = new BaseContext();
 
-// node_modules/@opentelemetry/api/build/esm/metrics/NoopMeter.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/metrics/NoopMeter.js
 var NoopMeter = class {
   constructor() {
   }
@@ -11154,7 +11154,7 @@ var NOOP_OBSERVABLE_COUNTER_METRIC = new NoopObservableCounterMetric();
 var NOOP_OBSERVABLE_GAUGE_METRIC = new NoopObservableGaugeMetric();
 var NOOP_OBSERVABLE_UP_DOWN_COUNTER_METRIC = new NoopObservableUpDownCounterMetric();
 
-// node_modules/@opentelemetry/api/build/esm/propagation/TextMapPropagator.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/propagation/TextMapPropagator.js
 var defaultTextMapGetter = {
   get(carrier, key) {
     if (carrier == null) {
@@ -11178,7 +11178,7 @@ var defaultTextMapSetter = {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/context/NoopContextManager.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/context/NoopContextManager.js
 var NoopContextManager = class {
   active() {
     return ROOT_CONTEXT;
@@ -11197,7 +11197,7 @@ var NoopContextManager = class {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/api/context.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/api/context.js
 var API_NAME2 = "context";
 var NOOP_CONTEXT_MANAGER = new NoopContextManager();
 var ContextAPI = class _ContextAPI {
@@ -11255,14 +11255,14 @@ var ContextAPI = class _ContextAPI {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/trace/trace_flags.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/trace_flags.js
 var TraceFlags;
 (function(TraceFlags2) {
   TraceFlags2[TraceFlags2["NONE"] = 0] = "NONE";
   TraceFlags2[TraceFlags2["SAMPLED"] = 1] = "SAMPLED";
 })(TraceFlags || (TraceFlags = {}));
 
-// node_modules/@opentelemetry/api/build/esm/trace/invalid-span-constants.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/invalid-span-constants.js
 var INVALID_SPANID = "0000000000000000";
 var INVALID_TRACEID = "00000000000000000000000000000000";
 var INVALID_SPAN_CONTEXT = {
@@ -11271,7 +11271,7 @@ var INVALID_SPAN_CONTEXT = {
   traceFlags: TraceFlags.NONE
 };
 
-// node_modules/@opentelemetry/api/build/esm/trace/NonRecordingSpan.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/NonRecordingSpan.js
 var NonRecordingSpan = class {
   constructor(spanContext = INVALID_SPAN_CONTEXT) {
     this._spanContext = spanContext;
@@ -11318,7 +11318,7 @@ var NonRecordingSpan = class {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/trace/context-utils.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/context-utils.js
 var SPAN_KEY = createContextKey("OpenTelemetry Context Key SPAN");
 function getSpan(context2) {
   return context2.getValue(SPAN_KEY) || void 0;
@@ -11340,7 +11340,7 @@ function getSpanContext(context2) {
   return (_a3 = getSpan(context2)) === null || _a3 === void 0 ? void 0 : _a3.spanContext();
 }
 
-// node_modules/@opentelemetry/api/build/esm/trace/spancontext-utils.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/spancontext-utils.js
 var isHex = new Uint8Array([
   0,
   0,
@@ -11468,7 +11468,7 @@ function wrapSpanContext(spanContext) {
   return new NonRecordingSpan(spanContext);
 }
 
-// node_modules/@opentelemetry/api/build/esm/trace/NoopTracer.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/NoopTracer.js
 var contextApi = ContextAPI.getInstance();
 var NoopTracer = class {
   // startSpan starts a noop span.
@@ -11510,7 +11510,7 @@ function isSpanContext(spanContext) {
   return spanContext !== null && typeof spanContext === "object" && "spanId" in spanContext && typeof spanContext["spanId"] === "string" && "traceId" in spanContext && typeof spanContext["traceId"] === "string" && "traceFlags" in spanContext && typeof spanContext["traceFlags"] === "number";
 }
 
-// node_modules/@opentelemetry/api/build/esm/trace/ProxyTracer.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/ProxyTracer.js
 var NOOP_TRACER = new NoopTracer();
 var ProxyTracer = class {
   constructor(provider, name, version2, options) {
@@ -11543,14 +11543,14 @@ var ProxyTracer = class {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/trace/NoopTracerProvider.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/NoopTracerProvider.js
 var NoopTracerProvider = class {
   getTracer(_name, _version, _options) {
     return new NoopTracer();
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/trace/ProxyTracerProvider.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/ProxyTracerProvider.js
 var NOOP_TRACER_PROVIDER = new NoopTracerProvider();
 var ProxyTracerProvider = class {
   /**
@@ -11576,7 +11576,7 @@ var ProxyTracerProvider = class {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/trace/span_kind.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/span_kind.js
 var SpanKind;
 (function(SpanKind2) {
   SpanKind2[SpanKind2["INTERNAL"] = 0] = "INTERNAL";
@@ -11586,7 +11586,7 @@ var SpanKind;
   SpanKind2[SpanKind2["CONSUMER"] = 4] = "CONSUMER";
 })(SpanKind || (SpanKind = {}));
 
-// node_modules/@opentelemetry/api/build/esm/trace/status.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace/status.js
 var SpanStatusCode;
 (function(SpanStatusCode2) {
   SpanStatusCode2[SpanStatusCode2["UNSET"] = 0] = "UNSET";
@@ -11594,10 +11594,10 @@ var SpanStatusCode;
   SpanStatusCode2[SpanStatusCode2["ERROR"] = 2] = "ERROR";
 })(SpanStatusCode || (SpanStatusCode = {}));
 
-// node_modules/@opentelemetry/api/build/esm/context-api.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/context-api.js
 var context = ContextAPI.getInstance();
 
-// node_modules/@opentelemetry/api/build/esm/metrics/NoopMeterProvider.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/metrics/NoopMeterProvider.js
 var NoopMeterProvider = class {
   getMeter(_name, _version, _options) {
     return NOOP_METER;
@@ -11605,7 +11605,7 @@ var NoopMeterProvider = class {
 };
 var NOOP_METER_PROVIDER = new NoopMeterProvider();
 
-// node_modules/@opentelemetry/api/build/esm/api/metrics.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/api/metrics.js
 var API_NAME3 = "metrics";
 var MetricsAPI = class _MetricsAPI {
   /** Empty private constructor prevents end users from constructing a new instance of the API */
@@ -11643,10 +11643,10 @@ var MetricsAPI = class _MetricsAPI {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/metrics-api.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/metrics-api.js
 var metrics = MetricsAPI.getInstance();
 
-// node_modules/@opentelemetry/api/build/esm/propagation/NoopTextMapPropagator.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/propagation/NoopTextMapPropagator.js
 var NoopTextMapPropagator = class {
   /** Noop inject function does nothing */
   inject(_context, _carrier) {
@@ -11660,7 +11660,7 @@ var NoopTextMapPropagator = class {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/baggage/context-helpers.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/baggage/context-helpers.js
 var BAGGAGE_KEY = createContextKey("OpenTelemetry Baggage Key");
 function getBaggage(context2) {
   return context2.getValue(BAGGAGE_KEY) || void 0;
@@ -11675,7 +11675,7 @@ function deleteBaggage(context2) {
   return context2.deleteValue(BAGGAGE_KEY);
 }
 
-// node_modules/@opentelemetry/api/build/esm/api/propagation.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/api/propagation.js
 var API_NAME4 = "propagation";
 var NOOP_TEXT_MAP_PROPAGATOR = new NoopTextMapPropagator();
 var PropagationAPI = class _PropagationAPI {
@@ -11737,10 +11737,10 @@ var PropagationAPI = class _PropagationAPI {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/propagation-api.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/propagation-api.js
 var propagation = PropagationAPI.getInstance();
 
-// node_modules/@opentelemetry/api/build/esm/api/trace.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/api/trace.js
 var API_NAME5 = "trace";
 var TraceAPI = class _TraceAPI {
   /** Empty private constructor prevents end users from constructing a new instance of the API */
@@ -11793,10 +11793,10 @@ var TraceAPI = class _TraceAPI {
   }
 };
 
-// node_modules/@opentelemetry/api/build/esm/trace-api.js
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@opentelemetry/api/build/esm/trace-api.js
 var trace = TraceAPI.getInstance();
 
-// node_modules/@modelcontextprotocol/server/dist/src-Bhyim4Xz.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/src-Bhyim4Xz.mjs
 var BRANDS = /* @__PURE__ */ Symbol.for("mcp.sdk.errorBrands");
 function stampErrorBrands(instance, ctor) {
   const brands = /* @__PURE__ */ new Set();
@@ -16684,7 +16684,7 @@ function normalizeRawShapeSchema(schema) {
   return schema;
 }
 
-// node_modules/@modelcontextprotocol/server/dist/modernOnlyExtensions-Cyp7Rv2W.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/modernOnlyExtensions-Cyp7Rv2W.mjs
 var DEFAULT_SSE_KEEP_ALIVE_MS = 15e3;
 var MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
 function armSseKeepAlive(intervalMs, onTick) {
@@ -16973,7 +16973,7 @@ function legacyAdvertisedCapabilities(server, capabilities) {
   };
 }
 
-// node_modules/@modelcontextprotocol/server/dist/ajvProvider-Dx1yqVkG.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/ajvProvider-Dx1yqVkG.mjs
 var require_code$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = exports.stringify = exports.strConcat = exports.addCodeArg = exports.str = exports._ = exports.nil = exports._Code = exports.Name = exports.IDENTIFIER = exports._CodeOrName = void 0;
@@ -24375,10 +24375,10 @@ var AjvJsonSchemaValidator = class {
 };
 var Ajv = import_ajv.Ajv;
 
-// node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/shimsNode.mjs
 import process2 from "node:process";
 
-// node_modules/@modelcontextprotocol/server/dist/mcp-BsZdsxbD.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/mcp-BsZdsxbD.mjs
 var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
@@ -25873,7 +25873,7 @@ function unwrapOptionalSchema(schema) {
   return schema.def?.innerType ?? schema;
 }
 
-// node_modules/@modelcontextprotocol/server/dist/listenRouter-CksYYEMh.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/listenRouter-CksYYEMh.mjs
 function listenFilterAccepts(filter, event) {
   switch (event.kind) {
     case "tools_list_changed":
@@ -26059,7 +26059,7 @@ function notificationToServerEvent(method, uri) {
   }
 }
 
-// node_modules/@modelcontextprotocol/server/dist/stdio.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/stdio.mjs
 var swallowsErrorsAfterClose = /* @__PURE__ */ Symbol("swallowsErrorsAfterClose");
 var StdioServerTransport = class {
   _readBuffer;
@@ -26561,13 +26561,27 @@ function toError(value) {
 // mcp/server.mjs
 import { readFileSync as readFileSync4 } from "node:fs";
 
-// node_modules/@modelcontextprotocol/server/dist/index.mjs
+// ../../../../../../home/user/anti-slop-design-pro/node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
 // skills/anti-slop-design-pro/scripts/lib/finish.mjs
 var sh = (n) => `color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) ${n}%,transparent)`;
 var w = (n) => `rgb(255 255 255/${n / 100})`;
 var k = (n) => `rgb(0 0 0/${n / 100})`;
+var DARK = () => {
+  const hi2 = "oklch(from var(--surface) calc(l + .15) calc(c*.8) h)", mid = "oklch(from var(--surface) calc(l + .085) c h)", rim = w(26);
+  return {
+    frost: `color-mix(in oklab,${mid} 80%,transparent)`,
+    "frost-edge": `inset 0 0 0 .5px ${w(16)},inset 0 1px 0 ${w(16)},0 2px 4px -1px ${k(24)},0 18px 44px -14px ${k(64)}`,
+    soft: `linear-gradient(168deg,${hi2},${mid} 78%)`,
+    "soft-edge": `inset 0 1px 1px ${rim},inset 0 -1px 1px ${k(22)},0 0 0 .5px ${k(40)},0 1px 1px ${k(26)},0 4px 6px -1px ${k(24)},0 14px 22px -10px ${k(56)}`,
+    "soft-over": `inset 0 1px 1px ${w(32)},inset 0 -1px 1px ${k(18)},0 0 0 .5px ${k(44)},0 1px 1px ${k(26)},0 6px 10px -2px ${k(30)},0 22px 30px -12px ${k(64)}`,
+    "soft-down": `inset 0 2px 4px ${k(46)},inset 0 6px 12px -4px ${k(34)},0 1px 0 ${w(12)}`,
+    well: "color-mix(in oklab,var(--surface),#000 26%)",
+    "well-edge": `inset 0 1px 2px ${k(44)},inset 0 5px 12px -4px ${k(34)},0 1px 0 ${w(11)}`,
+    "plate-edge": `inset 0 .5px 0 ${w(14)},0 0 0 .5px ${k(34)},0 1px 2px ${k(20)},0 24px 48px -28px ${k(70)}`
+  };
+};
 var hi = "oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h)";
 var low = "color-mix(in oklab,var(--surface),var(--ink) 3%)";
 var FINISH = {
@@ -26604,7 +26618,7 @@ var corners = (shape) => {
   return { plain: `  ${put(1)} --corner: round;`, smooth: shape.id === "smooth" ? `@supports (corner-shape: squircle) { :root { ${put(1.7)} --corner: squircle; } }
 ` : "" };
 };
-var finishCss = () => Object.entries(FINISH).map(([n, v]) => `  --${n}: ${v};`).join("\n");
+var finishCss = (dark) => Object.entries(dark ? { ...FINISH, ...DARK() } : FINISH).map(([n, v]) => `  --${n}: ${v};`).join("\n");
 
 // skills/anti-slop-design-pro/scripts/lib/makes.mjs
 var mix = (a, n, b) => `color-mix(in oklab,${a},${b} ${n}%)`;
@@ -27632,7 +27646,7 @@ ${d.text ? d.text.map((x, i) => `  --text-${i + 1}: ${x};`).join("\n") : `  --te
   --border: ${shape.border};
 ${corners(shape).plain}
   /* the finish */
-${finishCss()}
+${finishCss(isDark(ground.tokens.ground))}
 ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px2(m * shape.base)};`).join("\n")}
   --ease-out: ${beat?.out ?? "cubic-bezier(0.23, 1, 0.32, 1)"};
   --ease-move: ${beat?.move ?? "cubic-bezier(0.77, 0, 0.175, 1)"};
@@ -27652,6 +27666,7 @@ ${ground.dark ? `:root { color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   :root {
 ${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states2(ground.dark)) }).map(([n, v]) => `    --${n}: ${v};`).join("\n")}
+${finishCss(true)}
   }
 }
 ` : isDark(ground.tokens.ground) ? ":root { color-scheme: dark; }\n" : ""}`;

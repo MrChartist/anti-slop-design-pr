@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 13 finished, 130 work and get the new finish next, 244 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 20 finished, 130 work and get the new finish next, 237 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -15,13 +15,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | A5 | Soft touch, pressed in | wells, tracks, fields | finished | `soft-set` |
 | A6 | Light and shadow | one light for the whole page, four heights | finished | `soft-set` |
 | A7 | Corners | smooth, nested, pill | finished | `glass-set` `soft-set` |
-| A8 | Colour set | one, a pair, neighbours, a chord, the full set; light and dark | to make |  |
-| A9 | Type set | display, text, numbers | to make |  |
-| A10 | Icon set | line, filled, two-tone, moving | to make |  |
-| A11 | Spacing and grid | phone, tablet, laptop, wide | to make |  |
-| A12 | Focus ring | on every surface | to make |  |
-| A13 | Text selection and cursor | colour, custom cursor for one place | to make |  |
-| A14 | Motion set | springs, speeds, still version | to make |  |
+| A8 | Colour set | one, a pair, neighbours, a chord, the full set; light and dark | finished | `colour-set` |
+| A9 | Type set | display, text, numbers | finished | `type-set` |
+| A10 | Icon set | line, filled, two-tone, moving | finished | `icon-set` |
+| A11 | Spacing and grid | phone, tablet, laptop, wide | finished | `space-set` |
+| A12 | Focus ring | on every surface | finished | `focus-set` |
+| A13 | Text selection and cursor | colour, custom cursor for one place | finished | `focus-set` |
+| A14 | Motion set | springs, speeds, still version | finished | `motion-set` |
 
 ## B. Buttons
 

@@ -270,7 +270,7 @@ ${d.text ? d.text.map((x, i) => `  --text-${i + 1}: ${x};`).join('\n') : `  --te
   --border: ${shape.border};
 ${corners(shape).plain}
   /* the finish */
-${finishCss()}
+${finishCss(isDark(ground.tokens.ground))}
 ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base)};`).join('\n')}
   --ease-out: ${beat?.out ?? 'cubic-bezier(0.23, 1, 0.32, 1)'};
   --ease-move: ${beat?.move ?? 'cubic-bezier(0.77, 0, 0.175, 1)'};
@@ -288,6 +288,7 @@ ${ground.dark ? `:root { color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   :root {
 ${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states(ground.dark)) }).map(([n, v]) => `    --${n}: ${v};`).join('\n')}
+${finishCss(true)}
   }
 }
 ` : isDark(ground.tokens.ground) ? ':root { color-scheme: dark; }\n' : ''}`;
