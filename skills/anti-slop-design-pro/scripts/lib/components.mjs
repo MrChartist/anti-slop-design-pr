@@ -44,6 +44,6 @@ body>h1{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-s
 </style></head><body>
 <h1>${list.length === 1 ? list[0].title : `${list.length} parts, one set of tokens`}</h1>
 <main>
-${list.map((c) => `<section id="part-${c.id}"${c.id.startsWith('hero-') ? ' class="whole"' : ''}><p class="about"><b>${c.title}.</b> For ${c.use}.</p>\n<div>\n${withPictures(c.html)}</div></section>`).join('\n')}
+${list.map((c) => `<section id="part-${c.id}"${/^(hero|page)-/.test(c.id) ? ' class="whole"' : ''}><p class="about"><b>${c.title}.</b> For ${c.use}.</p>\n<div>\n${withPictures(c.html)}</div></section>`).join('\n')}
 </main></body></html>`;
 }

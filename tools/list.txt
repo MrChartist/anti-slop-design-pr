@@ -404,7 +404,7 @@ List | | *bit-list
 Logo | big, small, one colour | *bit-logo
 Picture frame for a phone or laptop | | *bit-frame
 ## AD. Whole pages | pages | Whole pages | Parts put together, with one idea in charge.
-Home | |
+Home | | *page-home
 Product or app | |
 Price | |
 About | |

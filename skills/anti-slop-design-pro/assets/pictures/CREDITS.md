@@ -75,6 +75,9 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `city-4.webp` | Bridge Water photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/bridge-water-8M9JCURKM9) | made smaller |
 | `city-5.webp` | Cobblestone Street photo | Hannah MacLean | CC0 | [page](https://stocksnap.io/photo/cobblestone-street-CURXEHYDN4) | made smaller |
 | `sea-3.webp` | Dock Lake photo | Burst | CC0 | [page](https://stocksnap.io/photo/dock-lake-U94B4HVBAO) | made smaller |
+| `made-5.webp` | Empty Chair photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/empty-chair-FA9DQJTALM) | made smaller |
 | `green-4.webp` | Purple Flower photo | Mary | CC0 | [page](https://stocksnap.io/photo/purple-flower-ZCF1OSGZR5) | made smaller |
 | `green-2.webp` | Plant Leaves photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/plant-leaves-LCH2CFHNDM) | made smaller |
+| `work-2.webp` | Carpenter Workshop photo | James Frid | CC0 | [page](https://stocksnap.io/photo/carpenter-workshop-YPM6VH3FCW) | made smaller |
 | `green-1.webp` | Tree Forest photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/tree-forest-KAWZSNQIWW) | made smaller |
+| `work-1.webp` | Calipers Carpenter photo | James Frid | CC0 | [page](https://stocksnap.io/photo/calipers-carpenter-GWIDWSKJJJ) | made smaller |
