@@ -1,0 +1,39 @@
+<!--
+id: ground-contour
+title: A map that makes room for the words
+use: walks, land, water, weather, travel; anything with a place in it
+not: behind small text or a form; or where nobody will ever go outside
+motion: still. A new valley fades in, 300ms, when somebody asks for it
+keys: one button; the map itself is decoration and is not read out
+-->
+<style>
+.c-gcontour{position:relative;isolation:isolate;overflow:clip;min-height:34rem;display:grid;align-items:center;padding:var(--space-5) clamp(var(--space-3),7%,var(--space-6));background:var(--color-1,var(--field));color:var(--color-1-ink,var(--field-ink))}
+.c-gcontour svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}.c-gcontour path{fill:none;stroke:currentColor;stroke-width:1;opacity:.5}.c-gcontour path.five{stroke-width:2;opacity:.8}.c-gcontour text{fill:currentColor;font:600 11px var(--font-body);text-anchor:middle;dominant-baseline:central}.c-gcontour circle{fill:var(--color-1,var(--field))}
+.c-gcontour .say{justify-self:start;max-width:26rem}.c-gcontour h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-5)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-gcontour p{margin:0 0 var(--space-3)}
+.c-gcontour button{min-height:48px;padding:0 1.3em;border:0;border-radius:var(--radius-control);background:var(--color-1-ink,var(--field-ink));color:var(--color-1,var(--field));font:inherit;font-weight:650;cursor:pointer}.c-gcontour button:active{translate:0 1px}.c-gcontour button:focus-visible{outline:3px solid currentColor;outline-color:var(--color-1-ink,var(--field-ink));outline-offset:3px}
+.c-gcontour g{animation:c-gcontour-in .3s linear}@keyframes c-gcontour-in{from{opacity:0}}@media (prefers-reduced-motion:reduce){.c-gcontour g{animation:none}}
+</style>
+<section class="c-gcontour"><svg aria-hidden="true"></svg><div class="say"><h2>Go up before noon</h2><p>Every line is ten metres. Where they come close it is steep; where there are none, sit down.</p><button type="button">Another valley</button></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gcontour')) {
+  const svg = r.querySelector('svg'), say = r.querySelector('.say'); let seed = 11;
+  const draw = () => {
+    const W = r.clientWidth, H = r.clientHeight, S = 14, nx = Math.ceil(W / S) + 1, ny = Math.ceil(H / S) + 1; if (!W) return; let q = seed * 7919 % 2147483647; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
+    const hills = Array.from({ length: 9 + Math.round(W / 160) }, () => [rnd() * W, rnd() * H, 70 + rnd() * 190, (rnd() - .3) * 130, .6 + rnd() * .9]), a = say.getBoundingClientRect(), b = r.getBoundingClientRect(), box = [a.left - b.left - 10, a.top - b.top - 10, a.right - b.left + 16, a.bottom - b.top + 14], mx = (box[0] + box[2]) / 2, my = (box[1] + box[3]) / 2, rx = (box[2] - box[0]) * .66, ry = (box[3] - box[1]) * .66;
+    // The land is flat where the words are, and rises away from them. So no line ever crosses a letter.
+    const at = (x, y) => { let h = 40; for (const [cx, cy, s, k, e] of hills) h += k * Math.exp(-((x - cx) ** 2 + ((y - cy) * e) ** 2) / (2 * s * s)); const n = ((Math.abs(x - mx) / rx) ** 2.6 + (Math.abs(y - my) / ry) ** 2.6) ** (1 / 2.6), a = Math.atan2((y - my) / ry, (x - mx) / rx), t = Math.max(0, Math.min(1, (n - 1) / (.75 + .4 * Math.sin(a * 2 + seed) + .22 * Math.sin(a * 5 + seed * 2)))); return 5 + (h + 26 * t) * t * t * (3 - 2 * t); };
+    const g = Array.from({ length: ny }, (_, j) => Array.from({ length: nx }, (_, i) => at(i * S, j * S))), max = Math.max(...g.flat()), min = Math.min(...g.flat()); const put = []; let out = '', marks = '';
+    for (let L = Math.ceil(min / 10) * 10; L < max; L += 10) {
+      // Walk every square, note where the level cuts its sides, then join the pieces into long lines.
+      const next = new Map(), key = (p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`, add = (p, o) => { for (const [m, n] of [[p, o], [o, p]]) { const k = key(m); (next.get(k) || next.set(k, []).get(k)).push(n); } };
+      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], v = c.map(([x, y]) => g[y][x]), cut = []; for (let k = 0; k < 4; k++) { const m = (k + 1) % 4; if ((v[k] > L) !== (v[m] > L)) { const t = (L - v[k]) / (v[m] - v[k]); cut.push([(c[k][0] + (c[m][0] - c[k][0]) * t) * S, (c[k][1] + (c[m][1] - c[k][1]) * t) * S]); } } for (let k = 0; k + 1 < cut.length; k += 2) add(cut[k], cut[k + 1]); }
+      let d = ''; const five = L % 50 === 0, take = (p) => { const l = next.get(key(p)); if (!l?.length) return null; const n = l.pop(), b = next.get(key(n)), i = b.findIndex((z) => key(z) === key(p)); if (i >= 0) b.splice(i, 1); return n; };
+      // Open lines begin at the edge of the page, so those ends go first.
+      for (const k of [...[...next].filter((e) => e[1].length === 1), ...next].map((e) => e[0])) while (next.get(k)?.length) { let p = k.split(',').map(Number); const pts = [p]; for (let n; (n = take(p));) { pts.push(n); p = n; } if (pts.length < 5) continue; const mid = (u, w) => [(u[0] + w[0]) / 2, (u[1] + w[1]) / 2].map((z) => z.toFixed(1)); d += `M${pts[0].map((z) => z.toFixed(1))}` + pts.slice(1, -1).map((u, i) => `Q${u.map((z) => z.toFixed(1))} ${mid(u, pts[i + 2])}`).join('') + `L${pts.at(-1).map((z) => z.toFixed(1))}`; if (five && pts.length > 26) { const free = [.5, .3, .7, .15, .85].map((z) => pts[Math.floor(pts.length * z)]).find(([x, y]) => x > 22 && x < W - 22 && y > 16 && y < H - 16 && put.every(([u, v]) => Math.hypot(u - x, v - y) > 62)); if (free) { const [x, y] = free; put.push(free); marks += `<circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y}">${1200 + L}</text>`; } } }
+      out += `<path${five ? ' class="five"' : ''} d="${d}"/>`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = `<g>${out + marks}</g>`;
+  };
+  r.querySelector('button').onclick = () => { seed += 1; draw(); }; let t; new ResizeObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(draw); }).observe(r); document.fonts?.ready.then(draw);
+}
+</script>

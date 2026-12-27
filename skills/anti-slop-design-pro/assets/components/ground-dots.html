@@ -1,0 +1,28 @@
+<!--
+id: ground-dots
+title: A photograph, printed in one ink
+use: music, posters, magazines, protest, sport; a poor photograph that needs a voice
+not: faces people must recognise, or a product they want to see
+motion: still. The size of the dot is a choice, not an effect
+keys: a slider changes the dot; the picture has its own words
+-->
+<style>
+/* No script touches the picture. Soft dots are laid over it, then the contrast goes up until only ink and paper are left. */
+.c-gdots{--d:9px;--paper:var(--color-2,var(--ground));--in:var(--color-2-ink,var(--ink));container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:36rem;background:var(--paper);color:var(--in)}
+.c-gdots .print{position:absolute;inset:0;z-index:-1;overflow:clip}.c-gdots .raw{position:absolute;inset:0;overflow:clip;filter:contrast(22) grayscale(1);background:#fff}.c-gdots .raw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:grayscale(1) blur(calc(var(--d)*.12)) contrast(1.15) brightness(1.12)}
+.c-gdots .raw::after{content:"";position:absolute;inset:-60%;rotate:24deg;background:radial-gradient(circle at center,#000,#fff 71%) 0 0/var(--d) var(--d);mix-blend-mode:hard-light;opacity:.62}
+.c-gdots .print::before,.c-gdots .print::after{content:"";position:absolute;inset:0;z-index:1}.c-gdots .print::before{background:var(--in);mix-blend-mode:lighten}.c-gdots .print::after{background:var(--paper);mix-blend-mode:darken}
+.c-gdots .light::before{mix-blend-mode:darken;z-index:1}.c-gdots .light::after{mix-blend-mode:lighten}.c-gdots .light .raw{filter:contrast(22) grayscale(1) invert(1)}
+.c-gdots .say{position:absolute;left:0;bottom:0;max-width:min(88%,30rem);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);background:var(--paper)}.c-gdots h2{margin:0;font:var(--display-weight) var(--text-5)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-gdots label{display:grid;grid-template-columns:auto minmax(0,12rem);align-items:center;gap:1rem;margin-top:var(--space-2);font-weight:650}.c-gdots input{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) 50%/100% 3px no-repeat;color:inherit;cursor:pointer}.c-gdots input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--in);box-shadow:0 0 0 5px var(--paper)}.c-gdots input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--in);box-shadow:0 0 0 5px var(--paper)}.c-gdots input:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.c-gdots *{transition:none}}
+</style>
+<section class="c-gdots"><div class="print" role="img" aria-label="A wooden boathouse on a mountain lake, printed in dots"><div class="raw"><img src="pictures/place-5.webp" alt=""></div></div><div class="say"><h2>Loud songs, quiet lake</h2><label>Dot<input type="range" min="5" max="22" value="9" aria-label="Size of the dot"></label></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gdots')) {
+  const i = r.querySelector('input'), set = () => { r.style.setProperty('--d', `${i.value}px`); i.setAttribute('aria-valuetext', `${i.value} pixels`); }; i.oninput = set; set();
+  // Light ink on a dark paper prints the lights, not the shadows. Otherwise the picture is its own negative.
+  const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), l = (v) => { c.fillStyle = '#000'; c.fillStyle = getComputedStyle(r).getPropertyValue(v).trim(); c.fillRect(0, 0, 1, 1); const [a, b, d] = c.getImageData(0, 0, 1, 1).data; return .3 * a + .6 * b + .1 * d; }, p = document.createElement('i'); r.append(p); const read = (v) => { p.style.color = `var(${v})`; r.style.setProperty('--tmp', getComputedStyle(p).color); return l('--tmp'); };
+  const look = () => r.querySelector('.print').classList.toggle('light', read('--in') > read('--paper')); look(); new MutationObserver(look).observe(document.documentElement, { attributes: true }); p.hidden = true;
+}
+</script>

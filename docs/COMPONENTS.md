@@ -1,318 +1,542 @@
-# Every part of a site or an app
+# Every part of a website or an app
 
-Written by `tools/build-list.mjs`; change it there. **112 parts are made**, tested with mouse, keyboard, touch and reduced motion. 119 lines are still to be made, one group at a time.
+**387 parts in 30 groups.** 0 finished, 130 work and get the new finish next, 257 still to make. Each has a number, so "do B5" is enough.
 
-`antislop component <id>` prints one in your tokens. All of them, working: `docs/guide.html`.
+The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
-“From” is where the idea was studied: how it behaves, not its code or its look. Everything here is written fresh. The projects read and their licences are in `docs/SOURCES.md`.
+## A. Finish: what everything is made of
 
-## First screens (11 of 16)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| A1 | Clear glass | over a picture, over a film, over colour; text stays readable | to make |  |
+| A2 | Frosted glass | light, dark, tinted | to make |  |
+| A3 | Glass edge | the bright rim, the bend at the edge, the shadow under it | to make |  |
+| A4 | Soft touch, raised | keys, cards, trays | to make |  |
+| A5 | Soft touch, pressed in | wells, tracks, fields | to make |  |
+| A6 | Light and shadow | one light for the whole page, four heights | to make |  |
+| A7 | Corners | smooth, nested, pill, cut-out, notch | to make |  |
+| A8 | Colour set | one, a pair, neighbours, a chord, the full set; light and dark | to make |  |
+| A9 | Type set | display, text, numbers | to make |  |
+| A10 | Icon set | line, filled, two-tone, moving | to make |  |
+| A11 | Spacing and grid | phone, tablet, laptop, wide | to make |  |
+| A12 | Focus ring | on every surface | to make |  |
+| A13 | Text selection and cursor | colour, custom cursor for one place | to make |  |
+| A14 | Motion set | springs, speeds, still version | to make |  |
 
-- [x] One huge real thing, behind and in front of the words: `hero-peak`
-- [x] Cut-out figures on a ground: `hero-cast`
-- [x] A ring of things you turn: `hero-ring`
-- [x] A field you walk into: `hero-field`
-- [x] Something alive that drifts: `hero-drift`
-- [x] A painting, one detail at a time: `hero-painting`
-- [x] Objects on a table: `hero-objects`
-- [x] A planet that turns: `hero-planet`
-- [x] A picture cut in strips: `hero-strips`
-- [x] A gallop frame by frame: `hero-gallop`
-- [x] A question that is the page: `hero-ask`
-- [ ] The product, working, under one sentence. From company sites
-- [ ] Search or task first. From travel and shop sites
-- [ ] Words in the corner of a full picture. From car and hotel sites
-- [ ] A film that waits for you. From studios
-- [ ] Two doors: who are you?. From schools, banks
+## B. Buttons
 
-## Buttons (11 of 14)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| B1 | Main button | rest, hover, press, focus, working, done, off | works, new finish next | `buttons` |
+| B2 | Second button | outline, soft, glass | works, new finish next | `buttons` |
+| B3 | Text button | with and without a line | works, new finish next | `buttons` |
+| B4 | Danger button | with a pause before it | works, new finish next | `buttons` |
+| B5 | Glass button | clear, frosted, over a picture | to make |  |
+| B6 | Soft button | raised, pressed in, light under the finger | to make |  |
+| B7 | Lit button | light inside, light round the edge | to make |  |
+| B8 | Button with an arrow | the arrow moves, turns or changes place | works, new finish next | `go-button` |
+| B9 | Button with an icon | before, after, icon only | works, new finish next | `tool-row` |
+| B10 | Split button | action and menu | works, new finish next | `split-button` |
+| B11 | Button group | joined, apart | works, new finish next | `tool-row` |
+| B12 | Floating button | opens into actions | works, new finish next | `plus-actions` |
+| B13 | Hold to confirm | fills while held | works, new finish next | `hold-to-confirm` |
+| B14 | Slide to confirm | with the thumb | to make |  |
+| B15 | Working button | spinner, bar, tick | works, new finish next | `work-mark` |
+| B16 | Upload and download button | shows how far | to make |  |
+| B17 | Copy button | proves it copied | to make |  |
+| B18 | Magnetic button | leans to the pointer | to make |  |
+| B19 | App store buttons | own drawing, no copied badge | to make |  |
+| B20 | Button that follows the page | sticky buy or book bar | to make |  |
 
-- [x] Levels and states: `buttons`
-- [x] The one link that matters: `go-button`
-- [x] Split button: `split-button`
-- [x] Switch: `thumb-switch`
-- [x] Tool row: `tool-row`
-- [x] Knob: `dial`
-- [x] Status that changes: `status-chip`
-- [x] Working mark: `work-mark`
-- [x] Plus button with actions: `plus-actions`
-- [x] Hold to confirm: `hold-to-confirm`
-- [x] Undo message: `toast-undo`
-- [ ] Share. From the phone’s own share sheet first
-- [ ] Copy, with proof
-- [ ] Like, save, follow
+## C. Switches and small controls
 
-## Bars and ways around (18 of 20)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| C1 | Switch | plain, glass, with icon | works, new finish next | `thumb-switch` |
+| C2 | Checkbox and radio | plain, card, picture | works, new finish next | `choice` |
+| C3 | Two or three choices in a row | sliding thumb | to make |  |
+| C4 | Slider | plain, with answer, two ends | works, new finish next | `live-answer` |
+| C5 | Knob | turn, scroll, keys | works, new finish next | `dial` |
+| C6 | Minus and plus | hold to go faster | to make |  |
+| C7 | Stars | half steps | to make |  |
+| C8 | Colour picker | swatches, wheel | to make |  |
+| C9 | Light and dark switch |  | to make |  |
+| C10 | Volume and brightness | thick phone-style bars | to make |  |
+| C11 | Chips | choose, remove, add | works, new finish next | `status-chip` |
 
-- [x] Site bar: `nav-site`
-- [x] Big menu: `nav-big-menu`
-- [x] Side menu: `nav-side`
-- [x] Bar under the thumb, six marks: `nav-thumb`
-- [x] Path: `nav-path`
-- [x] Contents that follow: `nav-contents`
-- [x] Tabs: `tabs`
-- [x] Menu: `menu`
-- [x] Command search: `command-palette`
-- [x] Footer with the answers: `footer`
-- [x] Bar that becomes the menu: `nav-grows`. From car makers, tools
-- [x] Bar that shrinks to a pill: `nav-pill`. From travel, news
-- [x] One panel that changes shape between items: `nav-morph`. From payments, storage
-- [x] Full-screen index: `nav-index`. From studios, museums
-- [x] Search bar first: `nav-search`. From shops
-- [x] Sheet from below: `nav-sheet`
-- [x] Down a level and back: `nav-levels`
-- [x] Bar that makes room for one action: `nav-one`. From phone sites
-- [ ] Pages: 24 of 312
-- [ ] Skip links
+## D. Navbars for the web
 
-## Footers (5 of 5)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| D1 | Simple bar | logo, links, one button | works, new finish next | `nav-site` |
+| D2 | Floating glass bar |  | to make |  |
+| D3 | Bar that shrinks to a pill | on scroll | works, new finish next | `nav-pill` |
+| D4 | Bar that hides and comes back | on scroll | to make |  |
+| D5 | Bar that turns into the menu |  | works, new finish next | `nav-grows` |
+| D6 | Bar over a hero picture | changes colour with what is behind | to make |  |
+| D7 | Big menu | columns, pictures | works, new finish next | `nav-big-menu` |
+| D8 | Panel that changes shape between items |  | works, new finish next | `nav-morph` |
+| D9 | Full-screen menu |  | works, new finish next | `nav-index` |
+| D10 | Search-first bar |  | works, new finish next | `nav-search` |
+| D11 | Side bar | open, folded, over the page | works, new finish next | `nav-side` |
+| D12 | Two-row bar | shop, news | to make |  |
+| D13 | Logo in the middle |  | to make |  |
+| D14 | Bar with account and notices |  | to make |  |
+| D15 | Announcement strip | above the bar, can be closed | to make |  |
+| D16 | Dock | icons grow under the pointer | to make |  |
 
-- [x] Address, hours, open now: `footer`
-- [x] One huge word: `foot-word`. From studios
-- [x] Everything on the site, in order: `foot-all`. From shops, public services
-- [x] A last question: `foot-question`
-- [x] A real place, at this hour: `foot-place`
+## E. Navbars for the phone
 
-## Forms (8 of 21)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| E1 | Tab bar | five places | works, new finish next | `nav-thumb` |
+| E2 | Glass tab bar | floats, shrinks on scroll | to make |  |
+| E3 | Tab bar with a raised middle button |  | to make |  |
+| E4 | Menu that comes up as a sheet |  | works, new finish next | `nav-sheet` |
+| E5 | Menu with levels | in and back | works, new finish next | `nav-levels` |
+| E6 | Bar with one action |  | works, new finish next | `nav-one` |
+| E7 | Large title that becomes small |  | to make |  |
+| E8 | Menu button that turns into a cross |  | to make |  |
+| E9 | Side drawer | swipe to close | to make |  |
 
-- [x] Field: `field`
-- [x] Choices: `choice`
-- [x] Pick one of many: `pick-one`
-- [x] Day and hour: `slot-picker`
-- [x] Slider with the answer: `live-answer`
-- [x] Drop a file: `drop-file`
-- [x] Steps: `steps-form`
-- [x] Dialog and sheet: `dialog-sheet`
-- [ ] Dates from and to. From open repos
-- [ ] Six-figure code. From open repos
-- [ ] Password
-- [ ] How many. From open repos
-- [ ] Several, as tokens. From open repos
-- [ ] From and to on one line. From open repos
-- [ ] Card number
-- [ ] Phone with country
-- [ ] Address
-- [ ] Signature
-- [ ] Stars, honestly
-- [ ] Save bar
-- [ ] Edit in place
+## F. Sub navbars and moving through a page
 
-## Dropdowns (7 of 7)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| F1 | Sub navbar | sticks under the main bar, product name and buy | to make |  |
+| F2 | Tabs | line, pill, glass, folder | works, new finish next | `tabs` |
+| F3 | Contents that follow |  | works, new finish next | `nav-contents` |
+| F4 | Path, or breadcrumbs |  | works, new finish next | `nav-path` |
+| F5 | Page numbers |  | to make |  |
+| F6 | Next and previous | with a picture | to make |  |
+| F7 | Scroll rail | shows where you are, can be dragged | to make |  |
+| F8 | Dots at the side | one per section | to make |  |
+| F9 | Reading progress | line, ring | to make |  |
+| F10 | Back to top |  | to make |  |
+| F11 | Scroll cue | in the first screen | to make |  |
+| F12 | Own scrollbar |  | to make |  |
+| F13 | Edge that says there is more |  | to make |  |
+| F14 | Skip to content |  | to make |  |
+| F15 | Command search | everything from the keyboard | works, new finish next | `command-palette` |
 
-- [x] Menu: `menu`
-- [x] Pick one, with search: `pick-one`
-- [x] Menu inside a menu: `drop-levels`. From open repos
-- [x] With pictures and prices: `drop-picture`. From shops
-- [x] Who and which account: `drop-who`. From apps
-- [x] Panel with controls: `drop-panel`. From open repos
-- [x] Right-click and long press: `drop-press`. From open repos
+## G. Dropdowns and floating things
 
-## Filters (4 of 4)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| G1 | Dropdown menu |  | works, new finish next | `menu` |
+| G2 | Menu inside a menu |  | works, new finish next | `drop-levels` |
+| G3 | Dropdown with pictures |  | works, new finish next | `drop-picture` |
+| G4 | Account menu |  | works, new finish next | `drop-who` |
+| G5 | Panel with controls |  | works, new finish next | `drop-panel` |
+| G6 | Right-click menu |  | works, new finish next | `drop-press` |
+| G7 | Select | with search | works, new finish next | `pick-one` |
+| G8 | Language and money |  | to make |  |
+| G9 | Tooltip |  | to make |  |
+| G10 | Popover |  | to make |  |
+| G11 | Card on hover | person, link | to make |  |
+| G12 | Dialog | small, large, full screen | works, new finish next | `dialog-sheet` |
+| G13 | Sheet from below | stops at halves | works, new finish next | `dialog-sheet` |
+| G14 | Drawer from the side |  | to make |  |
+| G15 | Cookie notice | fair, two equal buttons | to make |  |
 
-- [x] Chips with a count: `find-chips`. From open repos
-- [x] Side panel for a shop: `find-panel`. From shops
-- [x] Sentence you edit: `find-sentence`
-- [x] Sort and view: `find-sort`
+## H. First screens, or heroes
 
-## Cards that ask (6 of 6)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| H1 | Full picture with type behind the subject |  | works, new finish next | `hero-peak` |
+| H2 | Cut-out people or things |  | works, new finish next | `hero-cast` |
+| H3 | Pictures in a curved wall |  | works, new finish next | `hero-ring` |
+| H4 | Field you walk into |  | works, new finish next | `hero-field` |
+| H5 | Something alive that drifts |  | works, new finish next | `hero-drift` |
+| H6 | Painting, detail by detail |  | works, new finish next | `hero-painting` |
+| H7 | Objects on a table |  | works, new finish next | `hero-objects` |
+| H8 | Planet that turns |  | works, new finish next | `hero-planet` |
+| H9 | Picture in strips |  | works, new finish next | `hero-strips` |
+| H10 | Moving frames |  | works, new finish next | `hero-gallop` |
+| H11 | Question or prompt box |  | works, new finish next | `hero-ask` |
+| H12 | Landscape with a glass panel |  | to make |  |
+| H13 | Window you look through | train, plane, car | to make |  |
+| H14 | Product in the middle, light around it |  | to make |  |
+| H15 | App screen rising from below |  | to make |  |
+| H16 | Phone in a hand |  | to make |  |
+| H17 | Fan of cards |  | to make |  |
+| H18 | Half picture, half words |  | to make |  |
+| H19 | Huge word cut by a subject |  | to make |  |
+| H20 | Film behind | with pause | to make |  |
+| H21 | Soft gradient and light |  | to make |  |
+| H22 | Search and booking |  | to make |  |
+| H23 | Portrait and huge name |  | to make |  |
+| H24 | Bento first screen |  | to make |  |
 
-- [x] One seat left at the table: `ask-table`
-- [x] Make yours right here: `ask-number`. From tools
-- [x] Ticket: `ask-ticket`
-- [x] Before you go: how long have you got: `ask-minutes`
-- [x] Phone number, large: `ask-phone`
-- [x] Letter from a person: `ask-letter`
+## I. Call-to-action parts
 
-## Cards that show a feature (6 of 6)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| I1 | Band with one button |  | to make |  |
+| I2 | Picture with a glass card |  | to make |  |
+| I3 | Card with a form |  | to make |  |
+| I4 | Email box |  | to make |  |
+| I5 | One seat left |  | works, new finish next | `ask-table` |
+| I6 | Make yours here |  | works, new finish next | `ask-number` |
+| I7 | Ticket |  | works, new finish next | `ask-ticket` |
+| I8 | Choose how long |  | works, new finish next | `ask-minutes` |
+| I9 | Phone number |  | works, new finish next | `ask-phone` |
+| I10 | Letter |  | works, new finish next | `ask-letter` |
+| I11 | Download the app |  | to make |  |
+| I12 | Sticky bar at the bottom |  | to make |  |
+| I13 | Two-way choice |  | to make |  |
 
-- [x] It works inside the card: `feature-works`. From company sites
-- [x] One picture, looked at closely: `feature-close`. From phone makers
-- [x] Before and after: `compare-wipe`
-- [x] A number you can count: `feature-count`
-- [x] Long list, one shown: `feature-list`
-- [x] One thing through a day: `feature-day`
+## J. Feature parts
 
-## People (5 of 5)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| J1 | Bento grid | five to eight tiles, mixed | to make |  |
+| J2 | Works inside the card |  | works, new finish next | `feature-works` |
+| J3 | One picture, close |  | works, new finish next | `feature-close` |
+| J4 | Before and after |  | works, new finish next | `compare-wipe` |
+| J5 | Number you can count |  | works, new finish next | `feature-count` |
+| J6 | List with one shown |  | works, new finish next | `feature-list` |
+| J7 | One thing through a day |  | works, new finish next | `feature-day` |
+| J8 | Steps, one to three |  | to make |  |
+| J9 | Picture and words, left and right |  | to make |  |
+| J10 | Scenes that change on scroll |  | works, new finish next | `stage` |
+| J11 | Feature tabs |  | to make |  |
+| J12 | Comparison with others |  | to make |  |
+| J13 | Things that connect | lines and logos | to make |  |
 
-- [x] Faces and what to ask them: `team-ask`
-- [x] The team in one picture: `team-picture`
-- [x] Who is on today: `team-today`
-- [x] One person, properly: `team-one`
-- [x] What people said: `voices`
+## K. Cards
 
-## Social (0 of 4)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| K1 | Plain card |  | works, new finish next | `cards` |
+| K2 | Glass card | over a picture | to make |  |
+| K3 | Soft card |  | to make |  |
+| K4 | Picture card | words on, under, sliding up | to make |  |
+| K5 | Card that tilts |  | to make |  |
+| K6 | Card that turns over |  | to make |  |
+| K7 | Card that opens to a page |  | works, new finish next | `shared-element` |
+| K8 | Stack of cards | swipe, fan | to make |  |
+| K9 | Article card |  | to make |  |
+| K10 | Product card |  | to make |  |
+| K11 | Event card |  | to make |  |
+| K12 | Place card |  | to make |  |
+| K13 | Price card |  | works, new finish next | `plans` |
+| K14 | Number card |  | works, new finish next | `figures` |
+| K15 | Bank or member card |  | to make |  |
 
-- [ ] A post on your own page
-- [ ] Picture for a link
-- [ ] Square, tall and wide from one design
-- [ ] Quote to pass on
+## L. Team, people and proof
 
-## Blocks (11 of 17)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| L1 | Team grid |  | to make |  |
+| L2 | Faces and what to ask them |  | works, new finish next | `team-ask` |
+| L3 | Whole team in one picture |  | works, new finish next | `team-picture` |
+| L4 | Who is on today |  | works, new finish next | `team-today` |
+| L5 | One person |  | works, new finish next | `team-one` |
+| L6 | Row of faces | overlapping, with a count | to make |  |
+| L7 | What people said | one, wall, moving row | works, new finish next | `voices` |
+| L8 | Film of a customer |  | to make |  |
+| L9 | Row of logos | still, moving | to make |  |
+| L10 | Awards and press |  | to make |  |
+| L11 | Case study |  | to make |  |
 
-- [x] Cards: `cards`
-- [x] Rows: `rows`
-- [x] Plans and prices: `plans`
-- [x] Figures: `figures`
-- [x] Picture story: `photo-story`
-- [x] Marked-up picture: `marked-up`
-- [x] A week of hours: `day-strip`
-- [x] Table that sorts: `sort-table`
-- [x] Questions: `disclosure`
-- [x] Notice: `notice`
-- [x] Nothing here: `empty`
-- [ ] Line of time
-- [ ] Gallery. From museums
-- [ ] Map with places
-- [ ] Recipe or steps
-- [ ] Code, with copy. From tools
-- [ ] Film with captions
+## M. Page sections
 
-## Waiting and progress (5 of 6)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| M1 | Questions and answers |  | works, new finish next | `disclosure` |
+| M2 | Price table | month or year | works, new finish next | `plans` |
+| M3 | Numbers |  | works, new finish next | `figures` |
+| M4 | Line of time |  | to make |  |
+| M5 | Story with pictures |  | works, new finish next | `photo-story` |
+| M6 | Marked-up picture |  | works, new finish next | `marked-up` |
+| M7 | Rows |  | works, new finish next | `rows` |
+| M8 | Quote |  | to make |  |
+| M9 | Map and places |  | to make |  |
+| M10 | Opening hours |  | works, new finish next | `day-strip` |
+| M11 | Blog list |  | to make |  |
+| M12 | Jobs |  | to make |  |
+| M13 | Contact |  | to make |  |
+| M14 | Gallery | even, uneven, wall | to make |  |
+| M15 | Carousel |  | to make |  |
+| M16 | Moving strip of words |  | to make |  |
+| M17 | Code with copy |  | to make |  |
 
-- [x] Loading, placeholder and all: `loading`
-- [x] A picture that is nearly there: `wait-picture`
-- [x] How far along: `wait-far`. From open repos
-- [x] Steps of an order: `wait-order`. From shops
-- [ ] Pull to refresh. From phone apps
-- [x] No connection: `wait-offline`
+## N. Footers
 
-## Clocks (12 of 12)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| N1 | Simple footer |  | works, new finish next | `footer` |
+| N2 | Huge word |  | works, new finish next | `foot-word` |
+| N3 | Everything in order |  | works, new finish next | `foot-all` |
+| N4 | Last question |  | works, new finish next | `foot-question` |
+| N5 | Real place, this hour |  | works, new finish next | `foot-place` |
+| N6 | Glass footer over a landscape |  | to make |  |
+| N7 | Footer that is uncovered as the page ends |  | to make |  |
+| N8 | Footer with email box |  | to make |  |
+| N9 | App footer, one line |  | to make |  |
 
-- [x] Four faces: `clock-faces`
-- [x] Flaps: `clock-flap`
-- [x] Digits that fill: `clock-digits`
-- [x] In words: `clock-words`
-- [x] World: `clock-world`
-- [x] Daylight: `clock-daylight`
-- [x] Timer: `clock-timer`
-- [x] Stopwatch: `clock-stopwatch`
-- [x] Days until: `clock-until`
-- [x] Seven bars: `clock-segments`
-- [x] Sundial: `clock-sundial`
-- [x] From when to when: `clock-hours`
+## O. Backgrounds
 
-## Backgrounds (0 of 7)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| O1 | Real landscape | day, dusk, fog | to make |  |
+| O2 | Soft gradient that moves |  | to make |  |
+| O3 | Light from one side |  | to make |  |
+| O4 | Glass and ribbon shapes |  | to make |  |
+| O5 | Grain and dust |  | to make |  |
+| O6 | Clouds |  | to make |  |
+| O7 | Dots and grid |  | works, new finish next | `ground-dots` |
+| O8 | Contour lines |  | works, new finish next | `ground-contour` |
+| O9 | Woven cloth |  | works, new finish next | `ground-cloth` |
+| O10 | Cut paper |  | works, new finish next | `ground-paper` |
+| O11 | Graph paper |  | works, new finish next | `ground-graph` |
+| O12 | Sky at this hour |  | works, new finish next | `ground-sky` |
+| O13 | Letters |  | works, new finish next | `ground-letters` |
+| O14 | Water and reflection |  | to make |  |
+| O15 | Film loop |  | to make |  |
+| O16 | Light that follows the pointer |  | to make |  |
 
-- [ ] Contour lines
-- [ ] Woven cloth
-- [ ] Cut paper
-- [ ] Halftone picture
-- [ ] Graph paper that measures
-- [ ] Sky at this hour
-- [ ] Letters as pattern
+## P. Fillers
 
-## Motion for a reason (6 of 11)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| P1 | Loading placeholder | text, picture, card, table | works, new finish next | `loading` |
+| P2 | Picture that is nearly there |  | works, new finish next | `wait-picture` |
+| P3 | Spinner | small, large, glass | to make |  |
+| P4 | Loading bar | page top, inside a part | works, new finish next | `wait-far` |
+| P5 | Steps of an order |  | works, new finish next | `wait-order` |
+| P6 | Thinking | for an assistant | works, new finish next | `work-mark` |
+| P7 | Page opening |  | to make |  |
+| P8 | Nothing here yet |  | works, new finish next | `empty` |
+| P9 | No connection |  | works, new finish next | `wait-offline` |
+| P10 | Pull to refresh |  | to make |  |
+| P11 | Picture placeholder | when there is no picture yet | to make |  |
+| P12 | Face placeholder | initials, shape | to make |  |
+| P13 | Divider and ornament |  | to make |  |
 
-- [x] Stage for a scene: `stage`
-- [x] From item to detail: `shared-element`
-- [x] Reorder by hand: `reorder-list`
-- [x] Type that acts: `type-acts`
-- [x] Answer as it is written: `answer-stream`
-- [x] Review a change: `review-change`
-- [ ] Digits that roll the right way. From open repos
-- [ ] Look here. From open repos
-- [ ] How much is left to read. From open repos
-- [ ] List that makes room. From open repos
-- [ ] Edge that says there is more. From open repos
+## Q. Filters and search
 
-## Apps (0 of 10)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| Q1 | Search box | small, large, with voice | to make |  |
+| Q2 | Search answers as you type |  | to make |  |
+| Q3 | Filter chips |  | works, new finish next | `find-chips` |
+| Q4 | Filter panel |  | works, new finish next | `find-panel` |
+| Q5 | Filter sentence |  | works, new finish next | `find-sentence` |
+| Q6 | Sort and view |  | works, new finish next | `find-sort` |
+| Q7 | Price range | with small bars | to make |  |
+| Q8 | Date filter |  | to make |  |
+| Q9 | Active filters | remove one, clear all | to make |  |
+| Q10 | Nothing found |  | to make |  |
 
-- [ ] Name on hover. From open repos
-- [ ] Panel at the thing. From open repos
-- [ ] Swipe a row. From phone apps
-- [ ] Write a message. From chat apps
-- [ ] Folders. From open repos
-- [ ] Two panes, one handle. From open repos
-- [ ] Person or thing, in short. From open repos
-- [ ] Carousel by scroll. From open repos
-- [ ] Notices, all of them. From apps
-- [ ] Cookies, fairly
+## R. Forms
 
-## Shop (0 of 10)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| R1 | Text field | plain, glass, soft | works, new finish next | `field` |
+| R2 | Long text | grows | to make |  |
+| R3 | Password | show, strength | to make |  |
+| R4 | Six-figure code |  | to make |  |
+| R5 | Phone with country |  | to make |  |
+| R6 | Address |  | to make |  |
+| R7 | Card number |  | to make |  |
+| R8 | Several, as tokens |  | to make |  |
+| R9 | Day and time |  | works, new finish next | `slot-picker` |
+| R10 | From and to dates |  | to make |  |
+| R11 | Drop a file |  | works, new finish next | `drop-file` |
+| R12 | Picture upload and crop |  | to make |  |
+| R13 | Form in steps |  | works, new finish next | `steps-form` |
+| R14 | Edit in place |  | to make |  |
+| R15 | Signature |  | to make |  |
+| R16 | Save bar |  | to make |  |
+| R17 | Field errors |  | to make |  |
 
-- [ ] Product, with sizes and stock. From shops
-- [ ] Pictures of a product, close up. From shops
-- [ ] Basket. From shops
-- [ ] Paying. From shops
-- [ ] Price that changed, honestly
-- [ ] Compare two or three. From phone makers
-- [ ] Size guide
-- [ ] Reviews with the spread. From shops
-- [ ] Order on its way. From shops
-- [ ] Receipt
+## S. Messages from the page
 
-## Pictures, sound and film (1 of 6)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| S1 | Toast | one, stack | works, new finish next | `toast-undo` |
+| S2 | Notice in the page |  | works, new finish next | `notice` |
+| S3 | Notice list |  | to make |  |
+| S4 | Status chip |  | works, new finish next | `status-chip` |
+| S5 | Live activity | small, wide, open | to make |  |
+| S6 | Permission question |  | to make |  |
+| S7 | It worked |  | to make |  |
+| S8 | Something went wrong |  | to make |  |
+| S9 | Coach mark |  | to make |  |
 
-- [ ] Player for sound
-- [ ] Voice message. From chat apps
-- [ ] Player for film
-- [ ] Picture, larger. From museums
-- [ ] Now playing. From music apps
-- [x] Picture with places to press: `marked-up`
+## T. Clocks and time
 
-## Accounts and settings (0 of 8)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| T1 | Four faces |  | works, new finish next | `clock-faces` |
+| T2 | Flaps |  | works, new finish next | `clock-flap` |
+| T3 | Filling digits |  | works, new finish next | `clock-digits` |
+| T4 | In words |  | works, new finish next | `clock-words` |
+| T5 | World clock |  | works, new finish next | `clock-world` |
+| T6 | Daylight |  | works, new finish next | `clock-daylight` |
+| T7 | Timer |  | works, new finish next | `clock-timer` |
+| T8 | Stopwatch |  | works, new finish next | `clock-stopwatch` |
+| T9 | Countdown |  | works, new finish next | `clock-until` |
+| T10 | Seven bars |  | works, new finish next | `clock-segments` |
+| T11 | Sundial |  | works, new finish next | `clock-sundial` |
+| T12 | From when to when |  | works, new finish next | `clock-hours` |
+| T13 | Glass clock over a picture |  | to make |  |
+| T14 | Alarm |  | to make |  |
+| T15 | Calendar | month, week, day | to make |  |
 
-- [ ] Sign in
-- [ ] Make an account
-- [ ] Who am I here. From apps
-- [ ] Settings. From phone systems
-- [ ] Light, dark, or as the phone
-- [ ] Language and money
-- [ ] Asking for the camera or the place. From phone systems
-- [ ] First visit, in three steps. From apps
+## U. Share and social
 
-## Talk (0 of 5)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| U1 | Share button | opens into places | to make |  |
+| U2 | Share sheet |  | to make |  |
+| U3 | Copy link |  | to make |  |
+| U4 | Like, save, follow |  | to make |  |
+| U5 | Small answers | faces, marks | to make |  |
+| U6 | Social links row |  | to make |  |
+| U7 | Post on your own page |  | to make |  |
+| U8 | Profile card |  | to make |  |
+| U9 | Picture for a link |  | to make |  |
+| U10 | Square, tall and wide card |  | to make |  |
+| U11 | Quote card |  | to make |  |
+| U12 | Story, tall |  | to make |  |
+| U13 | Comments |  | to make |  |
+| U14 | Vote |  | to make |  |
 
-- [ ] Comments, with answers
-- [ ] Small answers: a mark, a face. From chat apps
-- [ ] A vote
-- [ ] Write to us
-- [ ] Letters by email, honestly
+## V. Pictures, sound and film
 
-## Data (0 of 9)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| V1 | Music player | small, full | to make |  |
+| V2 | Voice message |  | to make |  |
+| V3 | Film player |  | to make |  |
+| V4 | Picture, full screen |  | to make |  |
+| V5 | Now playing |  | to make |  |
+| V6 | Picture with places to press |  | works, new finish next | `marked-up` |
+| V7 | Reorder pictures |  | works, new finish next | `reorder-list` |
 
-- [ ] Line over time. From newspapers
-- [ ] Bars compared. From newspapers
-- [ ] Parts of a whole
-- [ ] Small charts in a row
-- [ ] Month calendar
-- [ ] Board with columns. From work apps
-- [ ] Who does what when. From work apps
-- [ ] Weather. From phone systems
-- [ ] On and off: a year of days
+## W. Chat and assistants
 
-## Dashboards (1 of 12)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| W1 | Message box |  | to make |  |
+| W2 | Chat bubbles |  | to make |  |
+| W3 | Answer as it is written |  | works, new finish next | `answer-stream` |
+| W4 | Review a change |  | works, new finish next | `review-change` |
+| W5 | Suggestions |  | to make |  |
+| W6 | Sources |  | to make |  |
+| W7 | Chat button in the corner |  | to make |  |
 
-- [ ] What needs me now, then the rest. From work apps
-- [x] The few numbers, each beside what it is measured against: `figures`
-- [ ] A day in a shop: till, stock, people
-- [ ] A machine room, watched from across it
-- [ ] One person’s month: money or training. From phone apps
-- [ ] Live number that says how old it is
-- [ ] Something is wrong, and what to do
-- [ ] Table you can act on. From open repos
-- [ ] Same period, last year
-- [ ] Change the dates for all of it
-- [ ] The first day, when it is empty
-- [ ] On a phone
+## X. Data
 
-## Whole pages (0 of 8)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| X1 | Table | sort, choose, act | works, new finish next | `sort-table` |
+| X2 | Line chart |  | to make |  |
+| X3 | Area chart |  | to make |  |
+| X4 | Bar chart |  | to make |  |
+| X5 | Ring |  | to make |  |
+| X6 | Small charts in rows |  | to make |  |
+| X7 | Year of days |  | to make |  |
+| X8 | Gauge |  | to make |  |
+| X9 | Map with numbers |  | to make |  |
+| X10 | Board with columns |  | to make |  |
+| X11 | Plan over time |  | to make |  |
+| X12 | Tree of folders |  | to make |  |
+| X13 | Two panes, one handle |  | to make |  |
 
-- [ ] Page not found
-- [ ] Back in an hour
-- [ ] Coming soon
-- [ ] An article. From newspapers
-- [ ] An event
-- [ ] A place to eat
-- [ ] A person’s work. From studios
-- [ ] An app’s page. From app stores
+## Y. Dashboards
 
-## Small things (0 of 7)
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| Y1 | Overview |  | to make |  |
+| Y2 | Sales and shop |  | to make |  |
+| Y3 | Money |  | to make |  |
+| Y4 | Health and training |  | to make |  |
+| Y5 | Machines and servers |  | to make |  |
+| Y6 | Team and projects |  | to make |  |
+| Y7 | Home controls |  | to make |  |
+| Y8 | Weather |  | to make |  |
+| Y9 | Travel |  | to make |  |
+| Y10 | Widgets | small, medium, large | to make |  |
+| Y11 | Dashboard on a phone |  | to make |  |
+| Y12 | First day, empty |  | to make |  |
+| Y13 | Date range for the page |  | to make |  |
 
-- [ ] Face or initials
-- [ ] Count and tag
-- [ ] Key caps
-- [ ] Icons that say what they do
-- [ ] Lines between things
-- [ ] Quote
-- [ ] Who uses it, honestly
+## Z. Shop
+
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| Z1 | Product page |  | to make |  |
+| Z2 | Product pictures |  | to make |  |
+| Z3 | Choose size and colour |  | to make |  |
+| Z4 | Basket |  | to make |  |
+| Z5 | Pay |  | to make |  |
+| Z6 | Reviews |  | to make |  |
+| Z7 | Compare |  | to make |  |
+| Z8 | Size guide |  | to make |  |
+| Z9 | Order on its way |  | to make |  |
+| Z10 | Receipt |  | to make |  |
+
+## AA. Accounts and settings
+
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| AA1 | Sign in |  | to make |  |
+| AA2 | Make an account |  | to make |  |
+| AA3 | Forgotten password |  | to make |  |
+| AA4 | Settings |  | to make |  |
+| AA5 | Profile |  | to make |  |
+| AA6 | Plan and payments |  | to make |  |
+| AA7 | First visit |  | to make |  |
+
+## AB. Motion
+
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| AB1 | Words that arrive | line, word, letter | works, new finish next | `type-acts` |
+| AB2 | Digits that roll |  | to make |  |
+| AB3 | Things arrive on scroll |  | to make |  |
+| AB4 | Depth on scroll | layers | to make |  |
+| AB5 | Picture grows to full screen |  | to make |  |
+| AB6 | One thing becomes another |  | works, new finish next | `shared-element` |
+| AB7 | List makes room |  | to make |  |
+| AB8 | Page to page |  | to make |  |
+| AB9 | Follow the pointer |  | to make |  |
+| AB10 | Press and release |  | to make |  |
+| AB11 | Drag and throw |  | to make |  |
+| AB12 | Look here |  | to make |  |
+
+## AC. Small things
+
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| AC1 | Face | picture, initials, status | to make |  |
+| AC2 | Badge and count |  | to make |  |
+| AC3 | Tag |  | to make |  |
+| AC4 | Key caps |  | to make |  |
+| AC5 | Lines between things |  | to make |  |
+| AC6 | Link in text |  | to make |  |
+| AC7 | List |  | to make |  |
+| AC8 | Logo | big, small, one colour | to make |  |
+| AC9 | Picture frame for a phone or laptop |  | to make |  |
+
+## AD. Whole pages
+
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| AD1 | Home |  | to make |  |
+| AD2 | Product or app |  | to make |  |
+| AD3 | Price |  | to make |  |
+| AD4 | About |  | to make |  |
+| AD5 | Contact |  | to make |  |
+| AD6 | Article |  | to make |  |
+| AD7 | Event |  | to make |  |
+| AD8 | Restaurant |  | to make |  |
+| AD9 | Hotel |  | to make |  |
+| AD10 | Portfolio |  | to make |  |
+| AD11 | Not found |  | to make |  |
+| AD12 | Back soon |  | to make |  |
+| AD13 | Coming soon |  | to make |  |

@@ -1,0 +1,32 @@
+<!--
+id: ground-graph
+title: Squared paper that really measures
+use: builders, makers, schools, tools, anything with sizes in it
+not: as wallpaper; if nothing on it is measured, leave it out
+motion: the measures follow the words as the window changes; nothing moves by itself
+keys: type your own words; the measures are read out once you stop
+-->
+<style>
+/* One small square is 8 pixels, a large one is 40, and everything on the page starts on a line. */
+.c-ggraph{--g:8px;--c:color-mix(in oklab,var(--color-1-text,var(--accent)) 34%,var(--surface));container-type:inline-size;position:relative;min-height:34rem;padding:80px 40px;background:linear-gradient(var(--c) 1.5px,#0000 1.5px) 0 0/40px 40px,linear-gradient(90deg,var(--c) 1.5px,#0000 1.5px) 0 0/40px 40px,linear-gradient(color-mix(in oklab,var(--c) 45%,#0000) 1px,#0000 1px) 0 0/8px 8px,linear-gradient(90deg,color-mix(in oklab,var(--c) 45%,#0000) 1px,#0000 1px) 0 0/8px 8px,var(--surface);color:var(--ink);overflow:clip}
+@container (min-width:46rem){.c-ggraph .in{margin-left:80px}}
+.c-ggraph h2{position:relative;width:fit-content;max-width:100%;margin:0;padding:0;font:var(--display-weight) clamp(3rem,11cqi,7.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);outline:0;overflow-wrap:anywhere;cursor:text}.c-ggraph h2:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.c-ggraph .w,.c-ggraph .h{position:absolute;color:var(--ink);font:650 14px/1 var(--font-body);font-variant-numeric:tabular-nums;pointer-events:none}
+.c-ggraph .w{left:var(--x);top:calc(var(--y) - 34px);width:var(--ww);height:14px;display:grid;place-items:center;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 0/1.5px 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/1.5px 100% no-repeat}.c-ggraph .h{left:calc(var(--x) - 28px);top:var(--y);height:var(--hh);width:14px;display:grid;place-items:center;background:linear-gradient(currentColor,currentColor) 50% 0/1.5px 100% no-repeat,linear-gradient(currentColor,currentColor) 0 0/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
+.c-ggraph :is(.w,.h) b{padding:3px 7px;background:var(--surface);white-space:nowrap}.c-ggraph .h b{writing-mode:vertical-rl;rotate:180deg;padding:7px 3px}
+.c-ggraph p{margin:40px 0 0;max-width:36rem;width:fit-content;padding:0;background:var(--surface);box-shadow:0 0 0 8px var(--surface)}
+@media (prefers-reduced-motion:reduce){.c-ggraph *{transition:none;animation:none}}
+</style>
+<section class="c-ggraph"><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Words to measure" spellcheck="false">Shelf, oak</h2><p>Type over the words. The lines tell you how large they come out in this window, in pixels and in small squares.</p></div><span class="w" aria-hidden="true"><b></b></span><span class="h" aria-hidden="true"><b></b></span><span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-ggraph')) {
+  const h = r.querySelector('h2'), [w, v, say] = r.querySelectorAll(':scope>span'); let t, raf; if (h.contentEditable !== 'plaintext-only') h.contentEditable = 'true';
+  const measure = () => {
+    // The letters themselves, not their box: a range knows where the last one ends.
+    const g = document.createRange(); g.selectNodeContents(h); const l = [...g.getClientRects()].filter((q) => q.width), b = r.getBoundingClientRect(), a = l.length ? { x: Math.min(...l.map((q) => q.left)), r: Math.max(...l.map((q) => q.right)) } : { x: h.getBoundingClientRect().left, r: h.getBoundingClientRect().left }, q = h.getBoundingClientRect(), W = Math.round(a.r - a.x), H = Math.round(q.height);
+    for (const [k, n] of [['--x', a.x - b.left], ['--y', q.top - b.top], ['--ww', W], ['--hh', H]]) r.style.setProperty(k, `${n}px`); w.firstChild.textContent = W > 130 ? `${W} px, ${Math.round(W / 8)} squares` : `${W}`; v.firstChild.textContent = H; return `${W} pixels wide, ${H} high`;
+  };
+  h.addEventListener('input', () => { measure(); clearTimeout(t); t = setTimeout(() => { say.textContent = measure(); }, 900); }); h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); h.blur(); } }); h.addEventListener('blur', () => { if (!h.textContent.trim()) { h.textContent = 'Shelf, oak'; } measure(); });
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); }).observe(r); document.fonts?.ready.then(measure);
+}
+</script>

@@ -1,0 +1,32 @@
+<!--
+id: ground-letters
+title: One word, everywhere, all looking at you
+use: a brand with a good name or a good letter; a cover, an opening, a sign on a wall
+not: behind anything to read; the words get a clean place of their own
+motion: each letter turns to face the pointer, at its own pace; when the hand is gone they settle
+keys: nothing to press; the pattern is hidden from readers
+-->
+<style>
+.c-gletters{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:36rem;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.c-gletters .all{position:absolute;inset:0;z-index:-1;font:var(--display-weight) var(--s,64px)/1 var(--font-display);font-stretch:var(--display-stretch);user-select:none;-webkit-user-select:none;pointer-events:none}.c-gletters .all i{position:absolute;left:0;top:0;display:grid;place-items:center;width:1em;height:1em;font-style:normal;will-change:transform}
+.c-gletters .say{padding:var(--space-3) var(--space-4);max-width:22rem;background:var(--accent-ink);color:var(--accent);text-align:center}.c-gletters h2{margin:0 0 .3em;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-gletters p{margin:0}
+</style>
+<section class="c-gletters" data-word="HEY"><div class="all" aria-hidden="true"></div><div class="say"><h2>We are listening</h2><p>Radio Hey, every night from ten</p></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gletters')) {
+  const all = r.querySelector('.all'), say = r.querySelector('.say'), word = [...r.dataset.word], calm = matchMedia('(prefers-reduced-motion:reduce)'); let L = [], px, py, on = false, gone = 0, was = 0;
+  const put = (o) => { o.e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.a.toFixed(2)}deg)`; };
+  const build = () => {
+    const W = r.clientWidth, H = r.clientHeight, s = Math.max(48, Math.min(92, W / 11)), n = Math.ceil(W / s / .98) + 1, m = Math.ceil(H / s) + 1, sx = (W - (n - 1) * s) / 2, sy = (H - (m - 1) * s) / 2, a = say.getBoundingClientRect(), b = r.getBoundingClientRect(); all.style.setProperty('--s', `${s * .92}px`); all.replaceChildren(); L = [];
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const x = sx + i * s, y = sy + j * s; if (x > a.left - b.left - s * .4 && x < a.right - b.left + s * .4 && y > a.top - b.top - s * .4 && y < a.bottom - b.top + s * .4) continue; const e = document.createElement('i'); e.textContent = word[(i + j * 2) % word.length]; const o = { e, x: x - s * .46, y: y - s * .46, cx: x, cy: y, a: 0, v: .06 + ((i * 7 + j * 13) % 10) / 110 }; L.push(o); all.append(e); put(o); }
+  };
+  const step = (t) => {
+    let busy = false; const k = Math.max(0, Math.min(60, t - was)) / 16.7; was = t; const back = !px || t - gone > 1400 && gone;
+    // The top of each letter points at the hand. The short way round, always.
+    for (const o of L) { const to = back ? 0 : Math.atan2(py - o.cy, px - o.cx) * 180 / Math.PI + 90, d = ((to - o.a) % 360 + 540) % 360 - 180; if (Math.abs(d) > .1) { o.a += d * (1 - (1 - o.v) ** k); busy = true; put(o); } } on = busy || !!gone && !back; if (on) requestAnimationFrame(step);
+  };
+  const wake = () => { if (!on && !calm.matches) { on = true; was = performance.now(); requestAnimationFrame(step); } }, move = (e) => { const b = r.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; gone = e.pointerType === 'mouse' ? 0 : performance.now(); wake(); };
+  r.addEventListener('pointermove', move); r.addEventListener('pointerdown', move); r.addEventListener('pointerleave', () => { gone = performance.now(); wake(); });
+  let t; new ResizeObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(build); }).observe(r); document.fonts?.ready.then(build);
+}
+</script>

@@ -358,7 +358,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 
 <div class="g-bar" id="bar">
   <nav aria-label="Chapters"><ul>
-    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#dropdowns">Dropdowns</a></li><li><a href="#forms">Forms</a></li><li><a href="#filters">Filters</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#waiting">Waiting</a></li><li><a href="#asks">Asks</a></li><li><a href="#features">Features</a></li><li><a href="#people">People</a></li><li><a href="#footers">Footers</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
+    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#dropdowns">Dropdowns</a></li><li><a href="#forms">Forms</a></li><li><a href="#filters">Filters</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#waiting">Waiting</a></li><li><a href="#asks">Asks</a></li><li><a href="#features">Features</a></li><li><a href="#people">People</a></li><li><a href="#footers">Footers</a></li><li><a href="#backgrounds">Backgrounds</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
   </ul></nav>
   <details class="g-tune" id="tune"><summary><span id="worn">Look</span></summary>
     <form class="g-dials" aria-label="Change the look">
@@ -5332,6 +5332,193 @@ for (const r of document.querySelectorAll('.c-fword')) {
   // Any name, any typeface: as large as the page is wide.
   const fit = () => { const s = getComputedStyle(w), room = w.clientWidth - parseFloat(s.paddingLeft) * 2, now = parseFloat(s.fontSize), sum = [...w.children].reduce((n, e) => n + e.getBoundingClientRect().width, 0); if (sum) w.style.fontSize = `${now * room / sum * .995}px`; };
   document.fonts.ready.then(fit); let was = 0; new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - was) > 1) { was = e.contentRect.width; requestAnimationFrame(fit); } }).observe(r);
+}
+</script>
+</div></article></section>
+<section class="g-chapter" id="backgrounds"><header><h2>Backgrounds</h2><p>A soft cloud of two colours is behind every page nobody thought about. A ground should come from what the page is about, be drawn from your own colours, and leave the words alone. One to a page.</p></header>
+<article class="g-part" id="part-ground-contour"><div class="g-note"><h3>A map that makes room for the words</h3><p>For walks, land, water, weather, travel; anything with a place in it.</p><p><b>Not for</b> behind small text or a form; or where nobody will ever go outside.</p><p><b>Moves:</b> still. A new valley fades in, 300ms, when somebody asks for it.</p><button type="button" class="g-take" data-take="antislop component ground-contour">Copy the command</button></div><div class="g-live">
+<style>
+.c-gcontour{position:relative;isolation:isolate;overflow:clip;min-height:34rem;display:grid;align-items:center;padding:var(--space-5) clamp(var(--space-3),7%,var(--space-6));background:var(--color-1,var(--field));color:var(--color-1-ink,var(--field-ink))}
+.c-gcontour svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}.c-gcontour path{fill:none;stroke:currentColor;stroke-width:1;opacity:.5}.c-gcontour path.five{stroke-width:2;opacity:.8}.c-gcontour text{fill:currentColor;font:600 11px var(--font-body);text-anchor:middle;dominant-baseline:central}.c-gcontour circle{fill:var(--color-1,var(--field))}
+.c-gcontour .say{justify-self:start;max-width:26rem}.c-gcontour h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-5)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-gcontour p{margin:0 0 var(--space-3)}
+.c-gcontour button{min-height:48px;padding:0 1.3em;border:0;border-radius:var(--radius-control);background:var(--color-1-ink,var(--field-ink));color:var(--color-1,var(--field));font:inherit;font-weight:650;cursor:pointer}.c-gcontour button:active{translate:0 1px}.c-gcontour button:focus-visible{outline:3px solid currentColor;outline-color:var(--color-1-ink,var(--field-ink));outline-offset:3px}
+.c-gcontour g{animation:c-gcontour-in .3s linear}@keyframes c-gcontour-in{from{opacity:0}}@media (prefers-reduced-motion:reduce){.c-gcontour g{animation:none}}
+</style>
+<section class="c-gcontour"><svg aria-hidden="true"></svg><div class="say"><h2>Go up before noon</h2><p>Every line is ten metres. Where they come close it is steep; where there are none, sit down.</p><button type="button">Another valley</button></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gcontour')) {
+  const svg = r.querySelector('svg'), say = r.querySelector('.say'); let seed = 11;
+  const draw = () => {
+    const W = r.clientWidth, H = r.clientHeight, S = 14, nx = Math.ceil(W / S) + 1, ny = Math.ceil(H / S) + 1; if (!W) return; let q = seed * 7919 % 2147483647; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
+    const hills = Array.from({ length: 9 + Math.round(W / 160) }, () => [rnd() * W, rnd() * H, 70 + rnd() * 190, (rnd() - .3) * 130, .6 + rnd() * .9]), a = say.getBoundingClientRect(), b = r.getBoundingClientRect(), box = [a.left - b.left - 10, a.top - b.top - 10, a.right - b.left + 16, a.bottom - b.top + 14], mx = (box[0] + box[2]) / 2, my = (box[1] + box[3]) / 2, rx = (box[2] - box[0]) * .66, ry = (box[3] - box[1]) * .66;
+    // The land is flat where the words are, and rises away from them. So no line ever crosses a letter.
+    const at = (x, y) => { let h = 40; for (const [cx, cy, s, k, e] of hills) h += k * Math.exp(-((x - cx) ** 2 + ((y - cy) * e) ** 2) / (2 * s * s)); const n = ((Math.abs(x - mx) / rx) ** 2.6 + (Math.abs(y - my) / ry) ** 2.6) ** (1 / 2.6), a = Math.atan2((y - my) / ry, (x - mx) / rx), t = Math.max(0, Math.min(1, (n - 1) / (.75 + .4 * Math.sin(a * 2 + seed) + .22 * Math.sin(a * 5 + seed * 2)))); return 5 + (h + 26 * t) * t * t * (3 - 2 * t); };
+    const g = Array.from({ length: ny }, (_, j) => Array.from({ length: nx }, (_, i) => at(i * S, j * S))), max = Math.max(...g.flat()), min = Math.min(...g.flat()); const put = []; let out = '', marks = '';
+    for (let L = Math.ceil(min / 10) * 10; L < max; L += 10) {
+      // Walk every square, note where the level cuts its sides, then join the pieces into long lines.
+      const next = new Map(), key = (p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`, add = (p, o) => { for (const [m, n] of [[p, o], [o, p]]) { const k = key(m); (next.get(k) || next.set(k, []).get(k)).push(n); } };
+      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], v = c.map(([x, y]) => g[y][x]), cut = []; for (let k = 0; k < 4; k++) { const m = (k + 1) % 4; if ((v[k] > L) !== (v[m] > L)) { const t = (L - v[k]) / (v[m] - v[k]); cut.push([(c[k][0] + (c[m][0] - c[k][0]) * t) * S, (c[k][1] + (c[m][1] - c[k][1]) * t) * S]); } } for (let k = 0; k + 1 < cut.length; k += 2) add(cut[k], cut[k + 1]); }
+      let d = ''; const five = L % 50 === 0, take = (p) => { const l = next.get(key(p)); if (!l?.length) return null; const n = l.pop(), b = next.get(key(n)), i = b.findIndex((z) => key(z) === key(p)); if (i >= 0) b.splice(i, 1); return n; };
+      // Open lines begin at the edge of the page, so those ends go first.
+      for (const k of [...[...next].filter((e) => e[1].length === 1), ...next].map((e) => e[0])) while (next.get(k)?.length) { let p = k.split(',').map(Number); const pts = [p]; for (let n; (n = take(p));) { pts.push(n); p = n; } if (pts.length < 5) continue; const mid = (u, w) => [(u[0] + w[0]) / 2, (u[1] + w[1]) / 2].map((z) => z.toFixed(1)); d += `M${pts[0].map((z) => z.toFixed(1))}` + pts.slice(1, -1).map((u, i) => `Q${u.map((z) => z.toFixed(1))} ${mid(u, pts[i + 2])}`).join('') + `L${pts.at(-1).map((z) => z.toFixed(1))}`; if (five && pts.length > 26) { const free = [.5, .3, .7, .15, .85].map((z) => pts[Math.floor(pts.length * z)]).find(([x, y]) => x > 22 && x < W - 22 && y > 16 && y < H - 16 && put.every(([u, v]) => Math.hypot(u - x, v - y) > 62)); if (free) { const [x, y] = free; put.push(free); marks += `<circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y}">${1200 + L}</text>`; } } }
+      out += `<path${five ? ' class="five"' : ''} d="${d}"/>`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = `<g>${out + marks}</g>`;
+  };
+  r.querySelector('button').onclick = () => { seed += 1; draw(); }; let t; new ResizeObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(draw); }).observe(r); document.fonts?.ready.then(draw);
+}
+</script>
+</div></article>
+<article class="g-part" id="part-ground-paper"><div class="g-note"><h3>Cut out of paper, one sheet behind another</h3><p>For an invitation, a story for children, a museum evening, a season.</p><p><b>Not for</b> work tools; or more than one of these on a page.</p><p><b>Moves:</b> the sheets shift a few pixels with the pointer, less the deeper they lie; still on a phone and in calm mode.</p><button type="button" class="g-take" data-take="antislop component ground-paper">Copy the command</button></div><div class="g-live">
+<style>
+.c-gpaper{position:relative;isolation:isolate;overflow:clip;min-height:36rem;display:grid;place-items:center;padding:var(--space-4);background:var(--deep);color:var(--on);--deep:var(--field);--on:var(--field-ink)}
+.c-gpaper svg{position:absolute;inset:-14px;z-index:-1;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none;translate:calc(var(--mx,0)*var(--k)*1px) calc(var(--my,0)*var(--k)*1px)}
+/* The edge of a cut sheet is lighter than its face, and the shadow is short: paper is thin. */
+.c-gpaper path{fill:var(--c);stroke:color-mix(in oklab,#fff 34%,var(--c));stroke-width:1.4;filter:drop-shadow(0 7px 7px color-mix(in oklab,#000 48%,#0000)) drop-shadow(0 1px 1px color-mix(in oklab,#000 40%,#0000))}
+.c-gpaper .say{max-width:17ch;text-align:center}.c-gpaper h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-5)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-gpaper p{margin:0;font-weight:600}
+</style>
+<section class="c-gpaper"><div class="say"><h2>Come when it gets dark</h2><p>Lanterns from six, by the pond</p></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gpaper')) {
+  const say = r.querySelector('.say'), N = 5; r.insertAdjacentHTML('afterbegin', Array.from({ length: N }, () => '<svg aria-hidden="true"><path fill-rule="evenodd"/></svg>').join('')); const svgs = [...r.querySelectorAll('svg')];
+  const draw = () => {
+    const W = r.clientWidth + 28, H = r.clientHeight + 28; if (W < 50) return; let q = 5; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647, sw = say.offsetWidth / 2, sh = say.offsetHeight / 2;
+    svgs.forEach((svg, i) => {
+      // First sheet is deepest and has the smallest hole; each one above is cut a little wider, in its own wander.
+      const t = i / (N - 1), ax = sw * 1.34 + 14, ay = sh * 1.3 + 14, rx = ax + Math.max(18, (W / 2 - 30) / 1.17 - ax) * t, ry = ay + Math.max(24, (H / 2 - 30) / 1.17 - ay) * t, wave = [2, 3, 5].map((n) => [n, rnd() * 6.283, (.05 + rnd() * .06) * (n < 4 ? 1 : .55) * (.4 + .6 * t)]), pts = Array.from({ length: 44 }, (_, k) => { const a = k / 44 * 6.2832, m = 1.05 + wave.reduce((s, [n, p, z]) => s + z * Math.sin(n * a + p), 0), c = Math.cos(a), s = Math.sin(a), f = (Math.abs(c) ** 2.7 + Math.abs(s) ** 2.7) ** (-1 / 2.7); return [W / 2 + rx * m * f * c, H / 2 + ry * m * f * s]; });
+      const mid = (a, b) => `${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2).toFixed(1)}`; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.setProperty('--k', (i + 1) * 2.1); svg.style.setProperty('--c', `color-mix(in oklab,${['var(--color-1,var(--accent)) 88%,var(--deep)', 'var(--color-2,var(--accent)) 92%,var(--deep)', 'var(--color-3,var(--color-1,var(--accent))) 94%,var(--deep)', 'var(--color-4,var(--color-2,var(--accent))) 96%,var(--deep)', 'var(--ground) 100%,var(--deep)'][i]})`);
+      svg.firstChild.setAttribute('d', `M-60-60H${W + 60}V${H + 60}H-60ZM${mid(pts.at(-1), pts[0])}${pts.map((p, k) => `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${mid(p, pts[(k + 1) % 44])}`).join('')}Z`);
+    });
+  };
+  let t; new ResizeObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(draw); }).observe(r); document.fonts?.ready.then(draw);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = 0, y = 0, tx = 0, ty = 0, on = false; let was = 0; const step = (now) => { const k = 1 - .88 ** (Math.max(0, Math.min(50, now - was)) / 16.7); was = now; x += (tx - x) * k; y += (ty - y) * k; r.style.setProperty('--mx', x.toFixed(3)); r.style.setProperty('--my', y.toFixed(3)); on = Math.abs(tx - x) + Math.abs(ty - y) > .004; if (on) requestAnimationFrame(step); }, to = (a, b) => { tx = a; ty = b; if (!on && !calm.matches) { on = true; was = performance.now(); requestAnimationFrame(step); } };
+  r.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const b = r.getBoundingClientRect(); to(.5 - (e.clientX - b.left) / b.width, .5 - (e.clientY - b.top) / b.height); }); r.addEventListener('pointerleave', () => to(0, 0));
+}
+</script>
+</div></article>
+<article class="g-part" id="part-ground-sky"><div class="g-note"><h3>The sky out of the window, now</h3><p>For a hotel, a weather page, a watch, a place people go to; one large quiet view.</p><p><b>Not for</b> a tool people work in all day; or a page where the hour means nothing.</p><p><b>Moves:</b> it moves as fast as the sky does. The slider is there to look ahead, and follows the hand.</p><button type="button" class="g-take" data-take="antislop component ground-sky">Copy the command</button></div><div class="g-live">
+<style>
+.c-gsky{--f:#fff;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:38rem;display:grid;align-content:space-between;padding:var(--space-4) var(--space-3) var(--space-3);color:var(--f);background:linear-gradient(var(--a),var(--b) 62%,var(--c))}
+.c-gsky canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%;opacity:var(--st,0)}.c-gsky .sun{position:absolute;z-index:-2;left:var(--sx);top:var(--sy);width:clamp(64px,13cqi,120px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--sc);box-shadow:0 0 60px 10px color-mix(in oklab,var(--sc) 55%,#0000),0 0 180px 60px color-mix(in oklab,var(--sc) 30%,#0000)}
+.c-gsky .hill{position:absolute;inset:auto 0 0;z-index:-1;width:100%;height:34%;fill:var(--h)}.c-gsky .hill path+path{fill:var(--h2)}
+.c-gsky h2{margin:0;font:var(--display-weight) var(--text-3)/1.25 var(--font-display);font-stretch:var(--display-stretch);max-width:24ch;text-wrap:balance}.c-gsky h2 b{display:block;font:var(--display-weight) clamp(4.5rem,21cqi,12rem)/.86 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;margin:0 0 .12em -.04em}
+.c-gsky h2 small{font-size:.24em;letter-spacing:0}.c-gsky form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-2);margin:0;color:#fff}.c-gsky input{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat;color:inherit;cursor:pointer}.c-gsky input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:#fff}.c-gsky input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff}.c-gsky button{min-height:44px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:#fff;color:#000;font:inherit;font-weight:650;cursor:pointer}.c-gsky form :focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<section class="c-gsky"><canvas aria-hidden="true"></canvas><i class="sun" aria-hidden="true"></i><svg class="hill" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C90 60 150 20 240 34s120 70 210 52S620 10 720 22s170 60 280 44V200H0z"/><path d="M0 150c120-50 210-36 330-14s210 34 330 2 220-52 340-20V200H0z"/></svg><h2><b></b><span></span></h2><form><input type="range" min="0" max="1439" step="15" aria-label="Hour"><button type="button">Now</button></form></section>
+<script type="module">
+// Colours of a clear sky by the height of the sun, in degrees: top, middle, low, hills, near hills. A sky is a picture, so it has its own.
+const SKY = [[-18, [.15, .05, 270], [.2, .06, 270], [.26, .06, 275], [.12, .03, 270], [.08, .02, 270]], [-9, [.24, .08, 268], [.36, .1, 285], [.52, .11, 350], [.16, .04, 280], [.1, .03, 280]], [-2, [.38, .09, 258], [.58, .1, 330], [.76, .14, 55], [.24, .05, 300], [.15, .04, 300]], [4, [.5, .09, 250], [.68, .08, 290], [.86, .11, 75], [.34, .05, 270], [.22, .04, 260]], [16, [.52, .12, 252], [.66, .1, 240], [.84, .05, 225], [.42, .07, 175], [.3, .06, 160]], [60, [.48, .14, 254], [.62, .12, 245], [.82, .06, 230], [.45, .09, 155], [.33, .08, 150]]];
+for (const r of document.querySelectorAll('.c-gsky')) {
+  const LAT = 47, b = r.querySelector('h2 b'), say = r.querySelector('h2 span'), q = r.querySelector('input'), cv = r.querySelector('canvas'), lang = document.documentElement.lang || undefined, rad = Math.PI / 180; let own = false;
+  const show = () => {
+    const d = new Date(), day = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5; if (!own) q.value = d.getHours() * 60 + d.getMinutes(); const m = own ? +q.value : d.getHours() * 60 + d.getMinutes();
+    // Height of the sun from the date and the latitude. Noon is taken as 12:00, or 13:00 in summer time; put your own longitude in if a few minutes matter.
+    const dec = -23.44 * Math.cos(rad * 360 / 365 * (day + 10)), noon = 12 + (Math.max(new Date(d.getFullYear(), 0, 1).getTimezoneOffset(), new Date(d.getFullYear(), 6, 1).getTimezoneOffset()) - d.getTimezoneOffset()) / 60, at = (h) => Math.asin(Math.sin(LAT * rad) * Math.sin(dec * rad) + Math.cos(LAT * rad) * Math.cos(dec * rad) * Math.cos(rad * (h - noon) * 15)) / rad, el = at(m / 60), k = SKY.findIndex((s) => s[0] > el), i = k < 0 ? 5 : Math.max(1, k), [p, n] = [SKY[i - 1], SKY[i]], t = Math.max(0, Math.min(1, (el - p[0]) / (n[0] - p[0])));
+    const mix = (k) => `color-mix(in oklab,oklch(${n[k].join(' ')}) ${t * 100}%,oklch(${p[k].join(' ')}))`; ['--a', '--b', '--c', '--h', '--h2'].forEach((v, k) => r.style.setProperty(v, mix(k + 1)));
+    const half = Math.acos(Math.max(-1, Math.min(1, -Math.tan(LAT * rad) * Math.tan(dec * rad)))) / rad / 15, up = noon - half, x = (m / 60 - up) / (2 * half), set = (h) => { const z = new Date(d); z.setHours(0, Math.round(h * 60), 0, 0); return z.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }); };
+    r.style.setProperty('--sx', `${8 + 84 * x}%`); r.style.setProperty('--sy', `${74 - Math.max(-30, el) * .6}%`); r.style.setProperty('--sc', `oklch(${.86 + Math.min(1, Math.max(0, el / 25)) * .12} ${.16 - Math.min(1, Math.max(0, el / 25)) * .1} ${62 + Math.min(1, Math.max(0, el / 25)) * 35})`); r.style.setProperty('--st', Math.max(0, Math.min(1, (-el - 6) / 9)));
+    const z = new Date(d); z.setHours(0, m, 0, 0); b.innerHTML = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).formatToParts(z).map((p) => p.type === 'dayPeriod' ? `<small>${p.value}</small>` : p.value).join(''); say.textContent = el > 0 ? (m / 60 < noon ? `The sun has been up since ${set(up)}` : `The sun goes down at ${set(noon + half)}`) : el > -12 ? (m / 60 < noon ? `The sun comes up at ${set(up)}` : `The sun went down at ${set(noon + half)}`) : `Dark until about ${set(up)}`; q.setAttribute('aria-valuetext', `${b.textContent}. ${say.textContent}`);
+  };
+  const stars = () => { const k = Math.min(2, devicePixelRatio), W = cv.width = r.clientWidth * k, H = cv.height = r.clientHeight * k, g = cv.getContext('2d'); let s = 9; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; g.fillStyle = '#fff'; for (let i = 0; i < W * H / k / k / 2600; i++) { g.globalAlpha = .25 + .75 * rnd() ** 3; g.beginPath(); g.arc(rnd() * W, rnd() * H * .8, k * (.4 + 1.1 * rnd() ** 6), 0, 7); g.fill(); } };
+  q.oninput = () => { own = true; show(); }; r.querySelector('button').onclick = () => { own = false; show(); }; r.querySelector('form').onsubmit = (e) => e.preventDefault(); show(); new ResizeObserver(stars).observe(r); const t = setInterval(() => r.isConnected ? !own && show() : clearInterval(t), 20000);
+}
+</script>
+</div></article>
+<article class="g-part" id="part-ground-cloth"><div class="g-note"><h3>Woven from your own colours</h3><p>For a shop, a brand of clothes or food, a family, a school; anywhere warmth and pattern belong.</p><p><b>Not for</b> behind text that sits on the pattern itself; words go on the label.</p><p><b>Moves:</b> still. Choosing another sett changes it at once.</p><button type="button" class="g-take" data-take="antislop component ground-cloth">Copy the command</button></div><div class="g-live">
+<style>
+/* A tartan is one list of stripes, used twice: along and across. Where they cross, a twill lets each show half the time. */
+.c-gcloth{--u:clamp(9px,1.5cqi,14px);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:34rem;display:grid;place-items:center;padding:var(--space-4) var(--space-3);background:var(--p)}
+.c-gcloth{--p:var(--color-1,var(--accent));--q:var(--color-2,var(--field));--l:var(--color-3,var(--surface));--k:var(--ink)}
+.c-gcloth .c1,.c-gcloth .c2{--s:var(--p) 0 calc(6*var(--w)),var(--q) 0 calc(8*var(--w)),var(--p) 0 calc(9*var(--w)),var(--q) 0 calc(17*var(--w)),var(--l) 0 calc(17.8*var(--w)),var(--q) 0 calc(20*var(--w)),var(--k) 0 calc(23*var(--w)),var(--q) 0 calc(25.2*var(--w)),var(--l) 0 calc(26*var(--w)),var(--q) 0 calc(34*var(--w)),var(--p) 0 calc(35*var(--w)),var(--q) 0 calc(37*var(--w)),var(--p) 0 calc(43*var(--w));position:absolute;inset:0;z-index:-2}
+.c-gcloth .cl{--w:clamp(7px,1.05cqi,11px);position:absolute;inset:0;z-index:-1}
+.c-gcloth .c1{background:repeating-linear-gradient(90deg,var(--s))}.c-gcloth .c2{background:repeating-linear-gradient(0deg,var(--s));-webkit-mask:repeating-linear-gradient(135deg,#000 0 1.41421px,#0000 1.41421px 2.82843px);mask:repeating-linear-gradient(135deg,#000 0 1.41421px,#0000 1.41421px 2.82843px)}
+/* Light falls on a cloth, not on a screen: the threads catch it, and one soft fold runs down. */
+.c-gcloth .c3{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,color-mix(in oklab,#fff 14%,#0000) 0 1.41421px,color-mix(in oklab,#000 12%,#0000) 1.41421px 2.82843px),linear-gradient(100deg,#0000 58%,color-mix(in oklab,#000 17%,#0000) 67%,color-mix(in oklab,#fff 10%,#0000) 71%,#0000 82%)}
+.c-gcloth .wide .c1,.c-gcloth .wide .c2{--s:var(--q) 0 calc(14*var(--w)),var(--k) 0 calc(16*var(--w)),var(--q) 0 calc(18*var(--w)),var(--k) 0 calc(28*var(--w)),var(--l) 0 calc(29*var(--w)),var(--k) 0 calc(39*var(--w))}
+.c-gcloth .small .c1,.c-gcloth .small .c2{--s:var(--l) 0 calc(4*var(--w)),var(--p) 0 calc(8*var(--w))}
+.c-gcloth .label{position:relative;max-width:27rem;padding:clamp(1.4rem,5cqi,2.6rem);background:var(--surface);color:var(--ink);text-align:center;box-shadow:0 2px 3px color-mix(in oklab,#000 45%,#0000),0 10px 22px -8px color-mix(in oklab,#000 55%,#0000)}
+/* Sewn on: a running stitch, a little in from the edge. */
+.c-gcloth .label::before{content:"";position:absolute;inset:7px;pointer-events:none;--t:color-mix(in oklab,var(--ink) 55%,var(--surface));background:repeating-linear-gradient(90deg,var(--t) 0 7px,#0000 7px 11px) 0 0/100% 1.6px,repeating-linear-gradient(90deg,var(--t) 0 7px,#0000 7px 11px) 0 100%/100% 1.6px,repeating-linear-gradient(0deg,var(--t) 0 7px,#0000 7px 11px) 0 0/1.6px 100%,repeating-linear-gradient(0deg,var(--t) 0 7px,#0000 7px 11px) 100% 0/1.6px 100%;background-repeat:no-repeat}
+.c-gcloth h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-gcloth p{margin:0 0 var(--space-2)}
+.c-gcloth fieldset{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--space-2);margin:0;padding:0;border:0}.c-gcloth fieldset label{position:relative;display:flex;align-items:center;min-height:44px;font-weight:650;cursor:pointer;text-decoration:underline #0000 2px;text-underline-offset:.3em}.c-gcloth fieldset label:has(:checked){text-decoration-color:currentColor}.c-gcloth fieldset label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}.c-gcloth input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.c-gcloth *{transition:none}}
+</style>
+<section class="c-gcloth"><div class="cl" aria-hidden="true"><div class="c1"></div><div class="c2"></div><div class="c3"></div></div><div class="label"><h2>Blankets for people who stay</h2><p>Woven in one piece, washed twice, sold once.</p><fieldset aria-label="Cloth"><label><input type="radio" name="ground-cloth" value="" checked>Clan</label><label><input type="radio" name="ground-cloth" value="wide">Night watch</label><label><input type="radio" name="ground-cloth" value="small">Kitchen</label></fieldset></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gcloth')) r.addEventListener('change', (e) => { r.querySelector('.cl').className = `cl ${e.target.value}`; });
+</script>
+</div></article>
+<article class="g-part" id="part-ground-dots"><div class="g-note"><h3>A photograph, printed in one ink</h3><p>For music, posters, magazines, protest, sport; a poor photograph that needs a voice.</p><p><b>Not for</b> faces people must recognise, or a product they want to see.</p><p><b>Moves:</b> still. The size of the dot is a choice, not an effect.</p><button type="button" class="g-take" data-take="antislop component ground-dots">Copy the command</button></div><div class="g-live">
+<style>
+/* No script touches the picture. Soft dots are laid over it, then the contrast goes up until only ink and paper are left. */
+.c-gdots{--d:9px;--paper:var(--color-2,var(--ground));--in:var(--color-2-ink,var(--ink));container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:36rem;background:var(--paper);color:var(--in)}
+.c-gdots .print{position:absolute;inset:0;z-index:-1;overflow:clip}.c-gdots .raw{position:absolute;inset:0;overflow:clip;filter:contrast(22) grayscale(1);background:#fff}.c-gdots .raw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:grayscale(1) blur(calc(var(--d)*.12)) contrast(1.15) brightness(1.12)}
+.c-gdots .raw::after{content:"";position:absolute;inset:-60%;rotate:24deg;background:radial-gradient(circle at center,#000,#fff 71%) 0 0/var(--d) var(--d);mix-blend-mode:hard-light;opacity:.62}
+.c-gdots .print::before,.c-gdots .print::after{content:"";position:absolute;inset:0;z-index:1}.c-gdots .print::before{background:var(--in);mix-blend-mode:lighten}.c-gdots .print::after{background:var(--paper);mix-blend-mode:darken}
+.c-gdots .light::before{mix-blend-mode:darken;z-index:1}.c-gdots .light::after{mix-blend-mode:lighten}.c-gdots .light .raw{filter:contrast(22) grayscale(1) invert(1)}
+.c-gdots .say{position:absolute;left:0;bottom:0;max-width:min(88%,30rem);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-3);background:var(--paper)}.c-gdots h2{margin:0;font:var(--display-weight) var(--text-5)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-gdots label{display:grid;grid-template-columns:auto minmax(0,12rem);align-items:center;gap:1rem;margin-top:var(--space-2);font-weight:650}.c-gdots input{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) 50%/100% 3px no-repeat;color:inherit;cursor:pointer}.c-gdots input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--in);box-shadow:0 0 0 5px var(--paper)}.c-gdots input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--in);box-shadow:0 0 0 5px var(--paper)}.c-gdots input:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.c-gdots *{transition:none}}
+</style>
+<section class="c-gdots"><div class="print" role="img" aria-label="A wooden boathouse on a mountain lake, printed in dots"><div class="raw"><img src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt=""></div></div><div class="say"><h2>Loud songs, quiet lake</h2><label>Dot<input type="range" min="5" max="22" value="9" aria-label="Size of the dot"></label></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gdots')) {
+  const i = r.querySelector('input'), set = () => { r.style.setProperty('--d', `${i.value}px`); i.setAttribute('aria-valuetext', `${i.value} pixels`); }; i.oninput = set; set();
+  // Light ink on a dark paper prints the lights, not the shadows. Otherwise the picture is its own negative.
+  const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), l = (v) => { c.fillStyle = '#000'; c.fillStyle = getComputedStyle(r).getPropertyValue(v).trim(); c.fillRect(0, 0, 1, 1); const [a, b, d] = c.getImageData(0, 0, 1, 1).data; return .3 * a + .6 * b + .1 * d; }, p = document.createElement('i'); r.append(p); const read = (v) => { p.style.color = `var(${v})`; r.style.setProperty('--tmp', getComputedStyle(p).color); return l('--tmp'); };
+  const look = () => r.querySelector('.print').classList.toggle('light', read('--in') > read('--paper')); look(); new MutationObserver(look).observe(document.documentElement, { attributes: true }); p.hidden = true;
+}
+</script>
+</div></article>
+<article class="g-part" id="part-ground-graph"><div class="g-note"><h3>Squared paper that really measures</h3><p>For builders, makers, schools, tools, anything with sizes in it.</p><p><b>Not for</b> as wallpaper; if nothing on it is measured, leave it out.</p><p><b>Moves:</b> the measures follow the words as the window changes; nothing moves by itself.</p><button type="button" class="g-take" data-take="antislop component ground-graph">Copy the command</button></div><div class="g-live">
+<style>
+/* One small square is 8 pixels, a large one is 40, and everything on the page starts on a line. */
+.c-ggraph{--g:8px;--c:color-mix(in oklab,var(--color-1-text,var(--accent)) 34%,var(--surface));container-type:inline-size;position:relative;min-height:34rem;padding:80px 40px;background:linear-gradient(var(--c) 1.5px,#0000 1.5px) 0 0/40px 40px,linear-gradient(90deg,var(--c) 1.5px,#0000 1.5px) 0 0/40px 40px,linear-gradient(color-mix(in oklab,var(--c) 45%,#0000) 1px,#0000 1px) 0 0/8px 8px,linear-gradient(90deg,color-mix(in oklab,var(--c) 45%,#0000) 1px,#0000 1px) 0 0/8px 8px,var(--surface);color:var(--ink);overflow:clip}
+@container (min-width:46rem){.c-ggraph .in{margin-left:80px}}
+.c-ggraph h2{position:relative;width:fit-content;max-width:100%;margin:0;padding:0;font:var(--display-weight) clamp(3rem,11cqi,7.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);outline:0;overflow-wrap:anywhere;cursor:text}.c-ggraph h2:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.c-ggraph .w,.c-ggraph .h{position:absolute;color:var(--ink);font:650 14px/1 var(--font-body);font-variant-numeric:tabular-nums;pointer-events:none}
+.c-ggraph .w{left:var(--x);top:calc(var(--y) - 34px);width:var(--ww);height:14px;display:grid;place-items:center;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 0/1.5px 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/1.5px 100% no-repeat}.c-ggraph .h{left:calc(var(--x) - 28px);top:var(--y);height:var(--hh);width:14px;display:grid;place-items:center;background:linear-gradient(currentColor,currentColor) 50% 0/1.5px 100% no-repeat,linear-gradient(currentColor,currentColor) 0 0/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat}
+.c-ggraph :is(.w,.h) b{padding:3px 7px;background:var(--surface);white-space:nowrap}.c-ggraph .h b{writing-mode:vertical-rl;rotate:180deg;padding:7px 3px}
+.c-ggraph p{margin:40px 0 0;max-width:36rem;width:fit-content;padding:0;background:var(--surface);box-shadow:0 0 0 8px var(--surface)}
+@media (prefers-reduced-motion:reduce){.c-ggraph *{transition:none;animation:none}}
+</style>
+<section class="c-ggraph"><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Words to measure" spellcheck="false">Shelf, oak</h2><p>Type over the words. The lines tell you how large they come out in this window, in pixels and in small squares.</p></div><span class="w" aria-hidden="true"><b></b></span><span class="h" aria-hidden="true"><b></b></span><span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-ggraph')) {
+  const h = r.querySelector('h2'), [w, v, say] = r.querySelectorAll(':scope>span'); let t, raf; if (h.contentEditable !== 'plaintext-only') h.contentEditable = 'true';
+  const measure = () => {
+    // The letters themselves, not their box: a range knows where the last one ends.
+    const g = document.createRange(); g.selectNodeContents(h); const l = [...g.getClientRects()].filter((q) => q.width), b = r.getBoundingClientRect(), a = l.length ? { x: Math.min(...l.map((q) => q.left)), r: Math.max(...l.map((q) => q.right)) } : { x: h.getBoundingClientRect().left, r: h.getBoundingClientRect().left }, q = h.getBoundingClientRect(), W = Math.round(a.r - a.x), H = Math.round(q.height);
+    for (const [k, n] of [['--x', a.x - b.left], ['--y', q.top - b.top], ['--ww', W], ['--hh', H]]) r.style.setProperty(k, `${n}px`); w.firstChild.textContent = W > 130 ? `${W} px, ${Math.round(W / 8)} squares` : `${W}`; v.firstChild.textContent = H; return `${W} pixels wide, ${H} high`;
+  };
+  h.addEventListener('input', () => { measure(); clearTimeout(t); t = setTimeout(() => { say.textContent = measure(); }, 900); }); h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); h.blur(); } }); h.addEventListener('blur', () => { if (!h.textContent.trim()) { h.textContent = 'Shelf, oak'; } measure(); });
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); }).observe(r); document.fonts?.ready.then(measure);
+}
+</script>
+</div></article>
+<article class="g-part" id="part-ground-letters"><div class="g-note"><h3>One word, everywhere, all looking at you</h3><p>For a brand with a good name or a good letter; a cover, an opening, a sign on a wall.</p><p><b>Not for</b> behind anything to read; the words get a clean place of their own.</p><p><b>Moves:</b> each letter turns to face the pointer, at its own pace; when the hand is gone they settle.</p><button type="button" class="g-take" data-take="antislop component ground-letters">Copy the command</button></div><div class="g-live">
+<style>
+.c-gletters{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;min-height:36rem;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.c-gletters .all{position:absolute;inset:0;z-index:-1;font:var(--display-weight) var(--s,64px)/1 var(--font-display);font-stretch:var(--display-stretch);user-select:none;-webkit-user-select:none;pointer-events:none}.c-gletters .all i{position:absolute;left:0;top:0;display:grid;place-items:center;width:1em;height:1em;font-style:normal;will-change:transform}
+.c-gletters .say{padding:var(--space-3) var(--space-4);max-width:22rem;background:var(--accent-ink);color:var(--accent);text-align:center}.c-gletters h2{margin:0 0 .3em;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-gletters p{margin:0}
+</style>
+<section class="c-gletters" data-word="HEY"><div class="all" aria-hidden="true"></div><div class="say"><h2>We are listening</h2><p>Radio Hey, every night from ten</p></div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-gletters')) {
+  const all = r.querySelector('.all'), say = r.querySelector('.say'), word = [...r.dataset.word], calm = matchMedia('(prefers-reduced-motion:reduce)'); let L = [], px, py, on = false, gone = 0, was = 0;
+  const put = (o) => { o.e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.a.toFixed(2)}deg)`; };
+  const build = () => {
+    const W = r.clientWidth, H = r.clientHeight, s = Math.max(48, Math.min(92, W / 11)), n = Math.ceil(W / s / .98) + 1, m = Math.ceil(H / s) + 1, sx = (W - (n - 1) * s) / 2, sy = (H - (m - 1) * s) / 2, a = say.getBoundingClientRect(), b = r.getBoundingClientRect(); all.style.setProperty('--s', `${s * .92}px`); all.replaceChildren(); L = [];
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const x = sx + i * s, y = sy + j * s; if (x > a.left - b.left - s * .4 && x < a.right - b.left + s * .4 && y > a.top - b.top - s * .4 && y < a.bottom - b.top + s * .4) continue; const e = document.createElement('i'); e.textContent = word[(i + j * 2) % word.length]; const o = { e, x: x - s * .46, y: y - s * .46, cx: x, cy: y, a: 0, v: .06 + ((i * 7 + j * 13) % 10) / 110 }; L.push(o); all.append(e); put(o); }
+  };
+  const step = (t) => {
+    let busy = false; const k = Math.max(0, Math.min(60, t - was)) / 16.7; was = t; const back = !px || t - gone > 1400 && gone;
+    // The top of each letter points at the hand. The short way round, always.
+    for (const o of L) { const to = back ? 0 : Math.atan2(py - o.cy, px - o.cx) * 180 / Math.PI + 90, d = ((to - o.a) % 360 + 540) % 360 - 180; if (Math.abs(d) > .1) { o.a += d * (1 - (1 - o.v) ** k); busy = true; put(o); } } on = busy || !!gone && !back; if (on) requestAnimationFrame(step);
+  };
+  const wake = () => { if (!on && !calm.matches) { on = true; was = performance.now(); requestAnimationFrame(step); } }, move = (e) => { const b = r.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; gone = e.pointerType === 'mouse' ? 0 : performance.now(); wake(); };
+  r.addEventListener('pointermove', move); r.addEventListener('pointerdown', move); r.addEventListener('pointerleave', () => { gone = performance.now(); wake(); });
+  let t; new ResizeObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(build); }).observe(r); document.fonts?.ready.then(build);
 }
 </script>
 </div></article></section>
