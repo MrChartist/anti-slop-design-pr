@@ -3,37 +3,42 @@ id: foot-all
 title: Everything, in the order people ask for it
 use: a library, a council, a big shop: hundreds of visitors a day who scroll to the end to find a page
 not: a site with nine pages; the bar at the top already shows them all
-motion: on a phone a group opens to its own height, 240ms; while you type, what does not match goes away at once
-keys: type in the field to narrow the list, Escape empties it; groups open with Enter on a phone
+motion: on a phone a group opens to its own height on a spring, 380ms; while you type, what does not match goes away at once
+keys: type in the field to narrow the list, Escape empties it, Enter goes to the first; groups open with Enter on a phone
 -->
 <style>
-.c-fall{container-type:inline-size;background:var(--surface);color:var(--ink)}
-.c-fall .w{display:grid;gap:var(--space-4);padding:clamp(1.25rem,4cqi,3rem)}
-.c-fall .find{display:grid;gap:.35rem}.c-fall .find label{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-fall .find input{width:100%;max-width:32rem;min-height:52px;padding:0 1rem;border:1.5px solid var(--muted);border-radius:min(var(--radius-control),16px);background:var(--ground);color:var(--ink);font:inherit;font-size:max(16px,var(--text-2))}
-.c-fall .find p{margin:0;min-height:1.5em;color:var(--muted)}
-.c-fall .g{display:grid}.c-fall section{border-top:1.5px solid color-mix(in oklab,var(--ink) 30%,transparent)}
-.c-fall h3{margin:0;font:inherit;font-weight:700}.c-fall h3 button{display:flex;align-items:center;gap:.6em;width:100%;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}.c-fall h3 button::after{content:"";margin-left:auto;width:.55em;height:.55em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.15em;transition:rotate .24s var(--ease-move)}.c-fall h3 [aria-expanded=true]::after{rotate:225deg;translate:0 .1em}
-.c-fall .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s var(--ease-move)}.c-fall .fold ul{min-height:0;overflow:clip;visibility:hidden;transition:visibility .24s}.c-fall .open .fold{grid-template-rows:1fr}.c-fall .open .fold ul{visibility:visible}
-.c-fall ul{list-style:none;margin:0;padding:0}.c-fall li:last-child{padding-bottom:var(--space-2)}.c-fall li a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-underline-offset:.25em}.c-fall mark{background:none;color:inherit;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.c-fall :focus-visible{outline:3px solid var(--ink);outline-offset:2px}.c-fall [hidden]{display:none!important}@media (hover:hover){.c-fall li a:hover{text-decoration:underline}}
+.c-fall{container-type:inline-size;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--surface),var(--accent) 10%),color-mix(in oklab,var(--surface),var(--accent) 20%));color:var(--ink);font-family:var(--font-body)}
+.c-fall .w{display:grid;gap:clamp(28px,4.6cqi,56px);padding:clamp(28px,5cqi,60px) clamp(16px,4.4cqi,48px) clamp(28px,4.4cqi,48px)}
+.c-fall .find{display:grid;justify-items:center;text-align:center}.c-fall .find label{font:var(--display-weight) clamp(2.3rem,6.4cqi,4.4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-fall .box{position:relative;display:block;width:min(36rem,100%);margin-top:clamp(20px,3cqi,32px)}.c-fall .box svg{position:absolute;left:24px;top:50%;width:24px;translate:0 -50%;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.c-fall .find input{width:100%;height:66px;padding:0 24px 0 60px;border:0;border-radius:min(var(--radius-control),99px);background:color-mix(in oklab,var(--well),var(--surface) 34%);box-shadow:var(--well-edge);color:var(--ink);font:500 1.1875rem var(--font-body);appearance:none}.c-fall input::placeholder{color:var(--muted);opacity:1}.c-fall input::-webkit-search-cancel-button{appearance:none}
+.c-fall .find p{margin:12px 0 0;min-height:1.5em;font-weight:500;color:var(--muted)}
+.c-fall .g{display:grid;gap:6px}.c-fall h3{margin:0;font:inherit}
+.c-fall h3 button{display:flex;align-items:center;width:100%;min-height:60px;padding:0 8px 0 20px;border:0;background:none;color:inherit;font:var(--display-weight) 1.25rem/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-align:left;cursor:pointer}
+.c-fall h3 button::after{content:"";margin:0 16px 4px auto;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .38s var(--spring)}.c-fall h3 [aria-expanded=true]::after{rotate:225deg;margin-bottom:-4px}
+.c-fall section{border-radius:var(--r-m);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),#0000 38%);box-shadow:var(--plate-edge)}
+.c-fall .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--spring)}.c-fall .fold ul{min-height:0;overflow:clip;visibility:hidden;transition:visibility .24s}.c-fall .open .fold{grid-template-rows:1fr}.c-fall .open .fold ul{visibility:visible}
+.c-fall ul{list-style:none;margin:0;padding:0 20px}.c-fall li:last-child{padding-bottom:14px}.c-fall li a{display:inline-flex;align-items:center;min-height:44px;color:color-mix(in oklab,var(--ink) 86%,var(--surface));font-weight:500;text-decoration:none;text-underline-offset:.3em}.c-fall mark{border-radius:5px;background:color-mix(in oklab,var(--accent) 26%,#0000);color:inherit;box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 26%,#0000)}
+.c-fall :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}.c-fall .find input:focus-visible{border-radius:min(var(--radius-control),99px)}.c-fall [hidden]{display:none!important}@media (hover:hover){.c-fall li a:hover{color:var(--ink);text-decoration:underline}}
 @container (min-width:44rem){
-  .c-fall .g{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--space-4)}.c-fall section{padding-top:.4rem}.c-fall h3 button{pointer-events:none;min-height:40px}.c-fall h3 button::after{display:none}.c-fall .fold{grid-template-rows:1fr}.c-fall .fold ul{visibility:visible}.c-fall li a{min-height:34px}
+  .c-fall .g{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}.c-fall section{background:none;box-shadow:none}.c-fall h3 button{pointer-events:none;min-height:44px;padding:0}.c-fall h3 button::after{display:none}.c-fall .fold{grid-template-rows:1fr}.c-fall .fold ul{visibility:visible;padding:0}.c-fall li a{min-height:36px}
 }
+@media (pointer:coarse){.c-fall li a{min-height:44px!important}}
 @media (prefers-reduced-motion:reduce){.c-fall .fold,.c-fall .fold ul,.c-fall h3 button::after{transition:none}}
 </style>
 <footer class="c-fall"><div class="w">
-  <div class="find"><label for="foot-all-q">What are you after?</label><input id="foot-all-q" type="search" autocomplete="off" enterkeyhint="search"><p role="status"></p></div>
+  <div class="find"><label for="foot-all-q">What are you after?</label><span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg><input id="foot-all-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="fines, a quiet room, my card"></span><p role="status"></p></div>
   <nav class="g" aria-label="All pages"></nav>
 </div></footer>
 <script type="module">
-// Most asked first, in the words people use at the desk.
+/* Most asked first, in the words people use at the desk. */
 const PAGES = [['Borrow', ['Is it in?', 'Keep it longer', 'Book not on the shelf', 'Join the library', 'I lost my card', 'Borrow without coming in']], ['Come in', ['Open today?', 'Which branch is nearest', 'Print and scan', 'A quiet room for an hour', 'Toilets, ramps, parking']], ['For children', ['Story time', 'Help with homework', 'First card, no fines', 'Holiday reading']], ['Learn', ['One to one with a computer', 'English conversation', 'Look for work', 'Trace your family', 'Old newspapers']], ['Money', ['Fines and how to stop them', 'Prices for printing', 'Hire the hall']], ['About us', ['Work here', 'Give us your books', 'What we keep about you', 'Tell us what went wrong']]];
 for (const r of document.querySelectorAll('.c-fall')) {
   const g = r.querySelector('.g'), q = r.querySelector('input'), say = r.querySelector('[role=status]'), safe = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`), slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-');
   g.innerHTML = PAGES.map(([t, l], i) => `<section><h3><button type="button" aria-expanded="false" aria-controls="foot-all-${i}">${t}</button></h3><div class="fold"><ul id="foot-all-${i}">${l.map((x) => `<li><a href="#/${slug(x)}">${safe(x)}</a></li>`).join('')}</ul></div></section>`).join('');
   const groups = [...g.children], open = (s, on) => { s.classList.toggle('open', on); s.querySelector('button').setAttribute('aria-expanded', on || wide); }; let wide = false;
   g.addEventListener('click', (e) => { const b = e.target.closest('h3 button'); if (b) open(b.closest('section'), !b.closest('section').classList.contains('open')); });
-  // On a wide page every group stands open, and its title is not a control.
+  /* On a wide page every group stands open, and its title is not a control. */
   new ResizeObserver(() => { const now = getComputedStyle(g).gridTemplateColumns.includes(' '); if (now === wide && r.dataset.set) return; r.dataset.set = 1; wide = now; for (const s of groups) { const b = s.querySelector('button'); b.tabIndex = wide ? -1 : 0; open(s, s.classList.contains('open')); } }).observe(r);
   const find = () => {
     const t = q.value.trim().toLowerCase(); let n = 0;

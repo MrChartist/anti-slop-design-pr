@@ -1,0 +1,41 @@
+<!--
+id: ppl-row
+title: A row of faces, with a true count
+use: who is coming, who worked on it, who is reading along, where a few faces say more than a number
+not: strangers picked to look like customers; the count is worked out from the list, never written by hand
+motion: the faces slide apart into a list with names, 480ms on a spring, and back into a row
+keys: one button opens and folds the row; Escape folds it
+picture: seven faces: two painters' subjects, three carved, two photographed
+-->
+<style>
+.c-ppl-row{container-type:inline-size;color:#fff;font-family:var(--font-body)}
+.c-ppl-row .w{--f:clamp(4.6rem,16.4cqi,8.6rem);display:grid;justify-items:center;align-content:center;gap:clamp(26px,4cqi,44px);min-height:clamp(26rem,54cqi,36rem);padding:clamp(28px,5cqi,60px) clamp(16px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 90% at 50% -10%,#4b7d71,#0000),linear-gradient(#24564c,#123730);overflow:hidden}
+.c-ppl-row h2{margin:0;max-width:14ch;text-align:center;font:var(--display-weight) clamp(2.5rem,7.4cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-row ul{display:flex;justify-content:center;margin:0;padding:0 0 0 calc(var(--f)*.3);list-style:none}
+.c-ppl-row li{display:flex;align-items:center;gap:16px;margin-left:calc(var(--f)*-.3);min-width:0}
+.c-ppl-row .face{position:relative;flex:none;width:var(--f);aspect-ratio:1;border-radius:50%;overflow:hidden;background:linear-gradient(color-mix(in oklab,var(--w),#fff 22%),var(--w));box-shadow:0 0 0 clamp(3px,.6cqi,6px) #1b473f,0 10px 22px -6px rgb(0 20 14/.6)}
+.c-ppl-row .face img{position:absolute;left:var(--x,50%);top:var(--y,6%);width:var(--z,120%);height:auto;translate:-50% 0}
+.c-ppl-row .txt{display:none;line-height:1.35}.c-ppl-row .txt b{display:block;font-size:1.125rem;font-weight:600}.c-ppl-row .txt span{font-weight:500;color:rgb(255 255 255/.8)}
+.c-ppl-row .more{display:grid;place-items:center;font-size:calc(var(--f)*.32);font-weight:600;letter-spacing:-.03em;background:linear-gradient(#fff,#e2efe9);color:#123730}
+.c-ppl-row:not(.open) li.rest{display:none}.c-ppl-row.open li:has(.more){display:none}
+.c-ppl-row.open .w{--f:4.75rem}.c-ppl-row.open ul{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 40px;width:min(100%,46rem);padding:0}.c-ppl-row.open li{margin:0}.c-ppl-row.open .txt{display:block;animation:c-ppl-row-in .3s .12s both}@keyframes c-ppl-row-in{from{opacity:0;transform:translateX(-10px)}}
+.c-ppl-row button{min-height:56px;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.15);box-shadow:inset 0 1px 0 rgb(255 255 255/.36),0 0 0 .5px rgb(255 255 255/.16),0 14px 26px -14px #000;color:inherit;font:600 1.0625rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),background-color .15s}.c-ppl-row button:active{scale:.96}.c-ppl-row button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:hover){.c-ppl-row button:hover{background:rgb(255 255 255/.24)}}
+@container (min-width:40rem){.c-ppl-row.open ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.c-ppl-row button{transition:none}.c-ppl-row.open .txt{animation:none}}
+</style>
+<section class="c-ppl-row" aria-label="Who is sitting for the drawing class"><div class="w">
+  <h2></h2><ul></ul><button type="button" aria-expanded="false"></button>
+</div></section>
+<script type="module">
+/* Everybody is in this list once. How many show, how many more there are, and the headline all come from it. */
+const WHO = [['pictures/vincent.webp', 'Vincent van Gogh', 'Paints himself, 1887', '#c8662f', '52%', '6%', '122%'], ['pictures/head-3.webp', 'Claudia Octavia', 'Empress, in marble', '#7593a6', '50%', '8%', '92%'], ['pictures/person-lynch.webp', 'James Lynch', 'Roundhouse, Chicago, 1942', '#2a2523', '54%', '-22%', '150%'], ['pictures/head-1.webp', 'A noble', 'Rome, name lost', '#a84a33', '50%', '6%', '88%'], ['pictures/person-duke.webp', 'Doris Duke', 'Repairs, Corpus Christi, 1942', '#22201a', '30%', '-20%', '190%'], ['pictures/head-2.webp', 'Gallus, perhaps', 'Governor and poet', '#8d7d4c', '50%', '7%', '80%'], ['pictures/syndics.webp', 'Jochem de Neve', 'Painted by Rembrandt, 1662', '#3b2614', '-178%', '-128%', '750%']];
+const SHOW = 5, WORD = ['Nobody', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+for (const s of document.querySelectorAll('.c-ppl-row')) {
+  const ul = s.querySelector('ul'), b = s.querySelector('button'), more = WHO.length - SHOW, calm = matchMedia('(prefers-reduced-motion:reduce)');
+  s.querySelector('h2').textContent = `${WORD[WHO.length] || WHO.length} ${WHO.length === 1 ? 'head, sitting' : 'heads, all sitting'} still`;
+  ul.innerHTML = WHO.map(([p, n, d, w, x, y, z], i) => `<li${i >= SHOW ? ' class="rest"' : ''}><span class="face" style="--w:${w};--x:${x};--y:${y};--z:${z}"><img src="${p}" alt="${n}"></span><span class="txt"><b>${n}</b><span>${d}</span></span></li>`).join('') + (more > 0 ? `<li><span class="face more" aria-label="and ${more} more">+${more}</span></li>` : '');
+  const flip = () => { const el = [...ul.querySelectorAll('.face')], from = new Map(el.map((e) => [e, e.offsetParent ? e.getBoundingClientRect() : null])), start = from.get(el.at(-1)) || null; const on = s.classList.toggle('open'); b.ariaExpanded = on; b.textContent = on ? 'Back in a row' : 'Who are they?'; if (calm.matches) return;
+    el.forEach((e, i) => { if (!e.offsetParent) return; const a = from.get(e) || start, z = e.getBoundingClientRect(); if (a) e.animate([{ transform: `translate(${a.left + a.width / 2 - z.left - z.width / 2}px,${a.top + a.height / 2 - z.top - z.height / 2}px) scale(${a.width / z.width})` }, { transform: 'none' }], { duration: 480, delay: on ? i * 18 : 0, easing: getComputedStyle(s).getPropertyValue('--spring'), fill: 'backwards' }); }); };
+  b.textContent = 'Who are they?'; b.onclick = flip; s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.classList.contains('open')) { flip(); b.focus(); } });
+}
+</script>

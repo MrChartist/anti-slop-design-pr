@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 248 finished, 29 work and get the new finish next, 110 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 293 finished, 14 work and get the new finish next, 80 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -228,53 +228,53 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| L1 | Team grid |  | to make |  |
-| L2 | Faces and what to ask them |  | works, new finish next | `team-ask` |
-| L3 | Whole team in one picture |  | works, new finish next | `team-picture` |
-| L4 | Who is on today |  | works, new finish next | `team-today` |
-| L5 | One person |  | works, new finish next | `team-one` |
-| L6 | Row of faces | overlapping, with a count | to make |  |
-| L7 | What people said | one, wall, moving row | works, new finish next | `voices` |
-| L8 | Film of a customer |  | to make |  |
-| L9 | Row of logos | still, moving | to make |  |
-| L10 | Awards and press |  | to make |  |
-| L11 | Case study |  | to make |  |
+| L1 | Team grid |  | finished | `ppl-grid` |
+| L2 | Faces and what to ask them |  | finished | `team-ask` |
+| L3 | Whole team in one picture |  | finished | `team-picture` |
+| L4 | Who is on today |  | finished | `team-today` |
+| L5 | One person |  | finished | `team-one` |
+| L6 | Row of faces | overlapping, with a count | finished | `ppl-row` |
+| L7 | What people said | one, wall, moving row | finished | `voices` |
+| L8 | Film of a customer |  | finished | `ppl-film` |
+| L9 | Row of logos | still, moving | finished | `ppl-logos` |
+| L10 | Awards and press |  | finished | `ppl-press` |
+| L11 | Case study |  | finished | `ppl-case` |
 
 ## M. Page sections
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| M1 | Questions and answers |  | works, new finish next | `disclosure` |
+| M1 | Questions and answers |  | finished | `disclosure` |
 | M2 | Price table | month or year | finished | `plans` |
 | M3 | Numbers |  | finished | `figures` |
-| M4 | Line of time |  | to make |  |
-| M5 | Story with pictures |  | works, new finish next | `photo-story` |
-| M6 | Marked-up picture |  | works, new finish next | `marked-up` |
-| M7 | Rows |  | works, new finish next | `rows` |
-| M8 | Quote |  | to make |  |
-| M9 | Map and places |  | to make |  |
-| M10 | Opening hours |  | works, new finish next | `day-strip` |
-| M11 | Blog list |  | to make |  |
-| M12 | Jobs |  | to make |  |
-| M13 | Contact |  | to make |  |
-| M14 | Gallery | even, uneven, wall | to make |  |
-| M15 | Carousel |  | to make |  |
-| M16 | Moving strip of words |  | to make |  |
-| M17 | Code with copy |  | to make |  |
+| M4 | Line of time |  | finished | `sec-time` |
+| M5 | Story with pictures |  | finished | `photo-story` |
+| M6 | Marked-up picture |  | finished | `marked-up` |
+| M7 | Rows |  | finished | `rows` |
+| M8 | Quote |  | finished | `sec-quote` |
+| M9 | Map and places |  | finished | `sec-map` |
+| M10 | Opening hours |  | finished | `day-strip` |
+| M11 | Blog list |  | finished | `sec-news` |
+| M12 | Jobs |  | finished | `sec-jobs` |
+| M13 | Contact |  | finished | `sec-contact` |
+| M14 | Gallery | even, uneven, wall | finished | `sec-gallery` |
+| M15 | Carousel |  | finished | `sec-carousel` |
+| M16 | Moving strip of words |  | finished | `sec-strip` |
+| M17 | Code with copy |  | finished | `sec-code` |
 
 ## N. Footers
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| N1 | Simple footer |  | works, new finish next | `footer` |
-| N2 | Huge word |  | works, new finish next | `foot-word` |
-| N3 | Everything in order |  | works, new finish next | `foot-all` |
-| N4 | Last question |  | works, new finish next | `foot-question` |
-| N5 | Real place, this hour |  | works, new finish next | `foot-place` |
-| N6 | Glass footer over a landscape |  | to make |  |
-| N7 | Footer that is uncovered as the page ends |  | to make |  |
-| N8 | Footer with email box |  | to make |  |
-| N9 | App footer, one line |  | to make |  |
+| N1 | Simple footer |  | finished | `footer` |
+| N2 | Huge word |  | finished | `foot-word` |
+| N3 | Everything in order |  | finished | `foot-all` |
+| N4 | Last question |  | finished | `foot-question` |
+| N5 | Real place, this hour |  | finished | `foot-place` |
+| N6 | Glass footer over a landscape |  | finished | `foot-glass` |
+| N7 | Footer that is uncovered as the page ends |  | finished | `foot-under` |
+| N8 | Footer with email box |  | finished | `foot-post` |
+| N9 | App footer, one line |  | finished | `foot-app` |
 
 ## O. Backgrounds
 
@@ -469,16 +469,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| Z1 | Product page |  | to make |  |
-| Z2 | Product pictures |  | to make |  |
-| Z3 | Choose size and colour |  | to make |  |
-| Z4 | Basket |  | to make |  |
-| Z5 | Pay |  | to make |  |
-| Z6 | Reviews |  | to make |  |
-| Z7 | Compare |  | to make |  |
-| Z8 | Size guide |  | to make |  |
-| Z9 | Order on its way |  | to make |  |
-| Z10 | Receipt |  | to make |  |
+| Z1 | Product page |  | finished | `shop-page` |
+| Z2 | Product pictures |  | finished | `shop-look` |
+| Z3 | Choose size and colour |  | finished | `shop-pick` |
+| Z4 | Basket |  | finished | `shop-basket` |
+| Z5 | Pay |  | finished | `shop-pay` |
+| Z6 | Reviews |  | finished | `shop-says` |
+| Z7 | Compare |  | finished | `shop-beside` |
+| Z8 | Size guide |  | finished | `shop-fit` |
+| Z9 | Order on its way |  | finished | `shop-way` |
+| Z10 | Receipt |  | finished | `shop-slip` |
 
 ## AA. Accounts and settings
 

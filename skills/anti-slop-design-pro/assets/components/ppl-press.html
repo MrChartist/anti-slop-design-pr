@@ -1,0 +1,46 @@
+<!--
+id: ppl-press
+title: Prizes and press, one medal that turns
+use: two to five prizes or articles that a visitor can go and check
+not: a row of grey laurel wreaths, or a line from a paper without a link to it. Everything here is a sample: put in what was really given and really written
+motion: the medal turns over to the prize you choose, 700ms on a spring; its light follows the pointer. For reduced motion it changes at once
+keys: arrows choose the prize; each article is a link
+-->
+<style>
+.c-ppl-press{container-type:inline-size;color:#fff;font-family:var(--font-body)}
+.c-ppl-press .w{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,4cqi,48px);padding:0 clamp(20px,4.4cqi,52px) clamp(24px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;background:radial-gradient(70cqi 60cqi at var(--px,30%) -10%,oklch(from var(--accent) .42 min(c,.11) calc(h - 14)),#0000),oklch(from var(--accent) .2 min(c,.055) h)}
+/* The medal: ribbon, rim, field, and what is cut into it. All of it is drawn. */
+.c-ppl-press .hang{position:relative;justify-self:center;display:grid;justify-items:center;perspective:900px;--d:clamp(15rem,30cqi,20rem)}
+.c-ppl-press .band{width:calc(var(--d)*.3);height:clamp(5.6rem,17cqi,11rem);margin-bottom:-18px;background:linear-gradient(90deg,rgb(0 0 0/.3),#0000 16% 84%,rgb(0 0 0/.3)),linear-gradient(90deg,var(--accent) 36%,#fff 36% 42%,oklch(from var(--accent) calc(l*.7) c h) 42% 58%,#fff 58% 64%,var(--accent) 64%);box-shadow:0 16px 24px -10px rgb(0 0 0/.6)}
+.c-ppl-press .medal{position:relative;width:var(--d);aspect-ratio:1;border-radius:50%;--c1:oklch(from var(--accent) .95 .07 95);--c2:oklch(from var(--accent) .74 .13 82);--c3:oklch(from var(--accent) .5 .1 68);color:var(--c3);background:conic-gradient(from var(--turn,20deg),var(--c1),var(--c2) 12%,var(--c3) 24%,var(--c2) 34%,var(--c1) 48%,var(--c2) 62%,var(--c3) 74%,var(--c2) 88%,var(--c1));box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px rgb(0 0 0/.4),0 0 0 1px rgb(0 0 0/.3),0 34px 50px -18px #000;transition:transform .7s var(--spring)}
+.c-ppl-press .medal[data-m="1"]{--c1:oklch(from var(--accent) .99 .005 260);--c2:oklch(from var(--accent) .8 .012 255);--c3:oklch(from var(--accent) .5 .02 255)}.c-ppl-press .medal[data-m="2"]{--c1:oklch(from var(--accent) .87 .07 60);--c2:oklch(from var(--accent) .63 .11 48);--c3:oklch(from var(--accent) .4 .08 40)}
+.c-ppl-press .medal::before{content:"";position:absolute;inset:5.5%;border-radius:50%;background:radial-gradient(circle at calc(50% + var(--lx,-.2)*40%) calc(50% + var(--ly,-.5)*40%),var(--c1),#0000 58%),var(--c2);box-shadow:inset 0 3px 7px rgb(0 0 0/.42),inset 0 -1px 1px rgb(255 255 255/.7),0 1px 0 rgb(255 255 255/.6)}
+.c-ppl-press .medal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 0 rgb(255 255 255/.55))}.c-ppl-press .medal text{fill:currentColor;font:600 10.4px var(--font-body);letter-spacing:.2em;text-transform:uppercase}.c-ppl-press .medal .yr{font:var(--display-weight) 27px var(--font-display);letter-spacing:-.02em;text-anchor:middle}
+.c-ppl-press .medal .ear{fill:currentColor}
+.c-ppl-press h2{margin:0;font:var(--display-weight) clamp(2.3rem,6cqi,4.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-press .on{display:grid;align-content:end;gap:clamp(24px,3.4cqi,38px)}
+.c-ppl-press fieldset{all:unset;display:grid;gap:4px;margin:0 -16px}.c-ppl-press label{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:baseline;min-height:64px;padding:12px 18px;border-radius:var(--r-m);corner-shape:var(--corner);cursor:pointer;transition:background-color .15s}.c-ppl-press label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ppl-press label b{font-size:1.1875rem;font-weight:600;letter-spacing:-.01em}.c-ppl-press label i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}.c-ppl-press label small{grid-column:1/-1;font-size:.9375rem;font-weight:500;color:rgb(255 255 255/.8)}
+.c-ppl-press label:has(:checked){background:rgb(255 255 255/.14);box-shadow:inset 0 1px 0 rgb(255 255 255/.24),0 0 0 .5px rgb(255 255 255/.12),0 12px 24px -16px #000}.c-ppl-press label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}@media (hover:hover){.c-ppl-press label:not(:has(:checked)):hover{background:rgb(255 255 255/.07)}}
+.c-ppl-press .said{display:grid;gap:clamp(22px,3cqi,30px);padding-top:clamp(22px,3cqi,34px);border-top:1px solid rgb(255 255 255/.2)}.c-ppl-press blockquote{margin:0;font:var(--display-weight) clamp(1.4rem,2.9cqi,1.9rem)/1.2 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-ppl-press .said a{display:inline-grid;align-items:center;min-height:44px;color:inherit;font:600 1rem var(--font-body);text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.3em}.c-ppl-press .said a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:10px}
+@container (min-width:46rem){.c-ppl-press .w{grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,7cqi,84px)}.c-ppl-press .hang{justify-self:start;align-self:start}.c-ppl-press .on{padding-top:clamp(30px,4.4cqi,52px)}.c-ppl-press .said{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:44px;margin-top:-8px}}
+@media (prefers-reduced-motion:reduce){.c-ppl-press .medal,.c-ppl-press label{transition:none}}
+</style>
+<section class="c-ppl-press" aria-labelledby="ppl-press-h"><div class="w">
+  <div class="hang" aria-hidden="true"><div class="band"></div><div class="medal" data-m="0"><svg viewBox="0 0 200 200"><path id="ppl-press-arc" d="M100 100m-73 0a73 73 0 1 1 146 0a73 73 0 1 1-146 0" fill="none"/><text><textPath href="#ppl-press-arc" startOffset="25%" text-anchor="middle"></textPath></text>
+    <path class="ear" d="M99 116V88h2v28ZM100 48c5 5 5 11 0 16-5-5-5-11 0-16ZM98 72c-8 0-12-4-12-11 7 0 12 4 12 11ZM102 72c8 0 12-4 12-11-7 0-12 4-12 11ZM98 86c-8 0-12-4-12-11 7 0 12 4 12 11ZM102 86c8 0 12-4 12-11-7 0-12 4-12 11ZM98 100c-8 0-12-4-12-11 7 0 12 4 12 11ZM102 100c8 0 12-4 12-11-7 0-12 4-12 11Z"/><text class="yr" x="100" y="148"></text></svg></div></div>
+  <div class="on"><h2 id="ppl-press-h">Other people’s words, and three medals</h2>
+    <fieldset aria-label="Prizes"><label><input type="radio" name="ppl-press" value="Bread of the year" checked><b>Bread of the year</b><i>2026</i><small>Gold, Sample Guild of Bakers, for the rye</small></label><label><input type="radio" name="ppl-press" value="Best small shop"><b>Best small shop</b><i>2025</i><small>Silver, Sample Street Prize, of 212 shops</small></label><label><input type="radio" name="ppl-press" value="Honest wrapping"><b>Honest wrapping</b><i>2023</i><small>Bronze, Sample Paper Society, for a plain bag</small></label></fieldset></div>
+  <div class="said"><div><blockquote>“Go for the rye. Stay for the argument about the rye.”</blockquote><a href="#/press/post">The Sample Post, 4 May 2026</a></div><div><blockquote>“Four people, one oven, and no sign outside. You will find it by the queue.”</blockquote><a href="#/press/sunday">Sample on Sunday, 9 November 2025</a></div></div>
+</div></section>
+<script type="module">
+for (const [k, s] of [...document.querySelectorAll('.c-ppl-press')].entries()) {
+  const m = s.querySelector('.medal'), arc = s.querySelector('textPath'), yr = s.querySelector('.yr'), all = [...s.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0;
+  all.forEach((r) => { r.name = `ppl-press-${k}`; }); if (k) { s.querySelector('svg path').id += k; arc.setAttribute('href', `#ppl-press-arc${k}`); }
+  const cut = () => { m.dataset.m = at; arc.textContent = all[at].value; yr.textContent = all[at].closest('label').querySelector('i').textContent; };
+  s.addEventListener('change', (e) => { const i = all.indexOf(e.target), way = i > at ? 1 : -1; at = i; if (calm.matches) return cut();
+    /* Edge on, nothing can be seen: that is when the other side is cut. */
+    m.animate([{ transform: 'rotateY(0)' }, { transform: `rotateY(${90 * way}deg)` }], { duration: 170, easing: 'ease-in' }).finished.then(() => { cut(); m.animate([{ transform: `rotateY(${-90 * way}deg)` }, { transform: 'rotateY(0)' }], { duration: 620, easing: getComputedStyle(s).getPropertyValue('--spring') }); }, cut); });
+  s.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || calm.matches) return; const r = m.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / innerWidth * 2, y = (e.clientY - r.top - r.height / 2) / innerHeight * 2; m.style.setProperty('--lx', x.toFixed(3)); m.style.setProperty('--ly', y.toFixed(3)); m.style.setProperty('--turn', `${(Math.atan2(y, x) * 57.3 + 110).toFixed(1)}deg`); }); cut();
+}
+</script>

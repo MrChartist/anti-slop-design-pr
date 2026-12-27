@@ -1,0 +1,65 @@
+<!--
+id: sec-code
+title: Code that explains itself line by line
+use: an interface somebody will call from their own program; one call, in the languages they write
+not: a screenshot of code, or a page of it when three lines would do
+motion: the lit line slides to where you point, 200ms; nothing types itself
+keys: arrows choose the language; each note is a button that lights its line; Copy takes the code without the numbers
+-->
+<style>
+.c-sec-code{container-type:inline-size;color:var(--ink);font-family:var(--font-body);--deep:oklch(from var(--accent) .19 min(c,.035) h);--paper:oklch(from var(--accent) .95 .012 h);--dim:oklch(from var(--accent) .72 .025 h);--c1:oklch(from var(--accent) .84 .11 95);--c2:oklch(from var(--accent) .82 .1 165);--c3:oklch(from var(--accent) .8 .1 25)}
+.c-sec-code .w{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3.4cqi,36px)}
+.c-sec-code h2{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.7rem,8.4cqi,5.4rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sec-code .notes{display:grid;gap:2px;align-content:end;margin:0;padding:0;list-style:none}.c-sec-code .notes button{display:grid;grid-template-columns:2.1rem minmax(0,1fr);align-items:baseline;width:100%;min-height:56px;padding:14px 16px;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:none;color:inherit;font:500 1.0625rem/1.4 var(--font-body);text-align:left;cursor:pointer}.c-sec-code .notes b{font-weight:600;font-variant-numeric:tabular-nums;color:color-mix(in oklab,var(--ink) 66%,var(--ground))}.c-sec-code .notes [aria-pressed=true]{background:var(--surface);box-shadow:var(--soft-edge),var(--soft-over);font-weight:600}.c-sec-code .notes button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media (hover:hover){.c-sec-code .notes [aria-pressed=false]:hover{background:color-mix(in oklab,var(--ink) 5%,#0000)}}
+.c-sec-code .box{align-self:start;min-width:0;border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;color:var(--paper);background:radial-gradient(90% 70% at 85% 0,oklch(from var(--accent) .33 min(c,.07) h),#0000),var(--deep);box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 34px 50px -30px rgb(0 0 0/.65)}
+.c-sec-code .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:14px}.c-sec-code [role=tablist]{display:flex;padding:4px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.32);box-shadow:inset 0 1px 4px rgb(0 0 0/.5)}.c-sec-code .bar button{min-height:44px;padding:0 16px;border:0;border-radius:min(calc(var(--radius-control) - 4px),99px);background:none;color:inherit;font:600 .9375rem var(--font-body);cursor:pointer}.c-sec-code .bar [aria-selected=true]{background:var(--paper);color:var(--deep)}.c-sec-code .bar .copy{border-radius:min(var(--radius-control),99px);min-width:5.6rem;background:rgb(255 255 255/.13);box-shadow:inset 0 1px 0 rgb(255 255 255/.22)}.c-sec-code .bar button:focus-visible,.c-sec-code pre:focus-visible{outline:3px solid var(--paper);outline-offset:-3px}.c-sec-code .bar button[aria-selected=true]:focus-visible{outline-color:var(--accent);outline-offset:2px}
+.c-sec-code pre{position:relative;margin:0;padding:10px 0 22px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--dim) #0000;font:500 clamp(.875rem,1.7cqi,1rem)/1.9 ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;tab-size:2}
+.c-sec-code code{position:relative;display:grid;width:max-content;min-width:100%;font:inherit;counter-reset:n}.c-sec-code code span{position:relative;display:block;padding:0 26px 0 3.6rem;white-space:pre;counter-increment:n}.c-sec-code code span::before{content:counter(n);position:absolute;left:0;width:2.5rem;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.c-sec-code .lit{position:absolute;left:8px;right:8px;top:0;height:1.9em;margin:10px 0 0;border-radius:min(var(--r-s),12px);background:rgb(255 255 255/.13);box-shadow:inset 0 1px 0 rgb(255 255 255/.16);transform:translateY(calc(var(--n,0)*1.9em));transition:transform .28s var(--spring);pointer-events:none}
+.c-sec-code i{font-style:normal}.c-sec-code .s{color:var(--c2)}.c-sec-code .k{color:var(--c1)}.c-sec-code .m{color:var(--c3)}
+@container (min-width:52rem){.c-sec-code .w{grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:clamp(28px,4.4cqi,52px)}.c-sec-code .left{display:grid;align-content:space-between;gap:28px}.c-sec-code pre{min-height:22rem}}
+@container (max-width:30rem){.c-sec-code .bar button{padding:0 12px}.c-sec-code .bar .copy{min-width:4.6rem}}
+@container (max-width:52rem){.c-sec-code .left{display:contents}.c-sec-code .notes{order:3}}
+@media (forced-colors:active){.c-sec-code .lit{border:2px solid Highlight}.c-sec-code [aria-selected=true]{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-sec-code .lit{transition:none}}
+</style>
+<section class="c-sec-code" aria-labelledby="sec-code-h"><div class="w">
+  <div class="left"><h2 id="sec-code-h">Book a boat in nine lines or fewer</h2><ul class="notes"></ul></div>
+  <div class="box"><div class="bar"><div role="tablist" aria-label="Language"></div><button type="button" class="copy">Copy</button></div><pre tabindex="0" role="tabpanel" aria-label="The code"><b class="lit"></b><code></code></pre></div>
+</div></section>
+<script type="module">
+/* Every language: its lines, and for each of the three notes the line it speaks of. The interface is invented. */
+const CODE = { 'JavaScript': [[2, 5, 8], `const boat = await fetch(\`\${API}/trips\`, {
+  method: 'POST',
+  headers: { Authorization: \`Bearer \${KEY}\` },
+  body: JSON.stringify({
+    from: 'north-jetty', people: 2,
+    at: '2027-03-14T09:20',
+  }),
+}).then((r) => r.json());
+console.log(boat.seat, boat.free_until);`], 'Python': [[1, 4, 6], `boat = requests.post(f"{API}/trips",
+  headers={"Authorization": f"Bearer {KEY}"},
+  json={
+    "from": "north-jetty", "people": 2,
+    "at": "2027-03-14T09:20",
+  }).json()
+print(boat["seat"], boat["free_until"])`], 'curl': [[1, 4, 0], `curl $API/trips \\
+  -H "Authorization: Bearer $KEY" \\
+  --json '{
+    "from": "north-jetty", "people": 2,
+    "at": "2027-03-14T09:20"
+  }'`] }, NOTE = ['The key stays on your server. A key in a browser is a key for everybody.', 'Local time at the jetty. You never have to think about winter time.', 'You get a seat, and until when you can give it back for nothing.'];
+const paint = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/(`[^`]*`|"[^"]*"|'[^']*')|\b(const|await|import|print|curl|method|headers|body|json|from|at|people)\b(?=[\s:(=,])|\b(\d+)\b/g, (m, s, k, n) => (s ? `<i class="s">${s}</i>` : k ? `<i class="k">${k}</i>` : `<i class="m">${n}</i>`));
+for (const [z, s] of [...document.querySelectorAll('.c-sec-code')].entries()) {
+  const tabs = s.querySelector('[role=tablist]'), code = s.querySelector('code'), pre = s.querySelector('pre'), notes = s.querySelector('.notes'), copy = s.querySelector('.copy'), lang = Object.keys(CODE); let at = 0, on = 0; pre.id = `sec-code-${z}`;
+  tabs.innerHTML = lang.map((l) => `<button type="button" role="tab" aria-controls="${pre.id}">${l}</button>`).join(''); const tab = [...tabs.children]; notes.innerHTML = NOTE.map((n, i) => `<li><button type="button" value="${i}"><b></b><span>${n}</span></button></li>`).join(''); const note = [...notes.querySelectorAll('button')];
+  const light = (i, by) => { on = i; const n = CODE[lang[at]][0][i]; pre.style.setProperty('--n', n); note.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); if (by) { const r = code.children[n], a = pre.clientWidth; if (r && pre.scrollWidth > a) pre.scrollTo({ left: 0 }); } };
+  const show = (i, focus) => { at = i; tab.forEach((t, k) => { t.ariaSelected = k === i; t.tabIndex = k === i ? 0 : -1; }); if (focus) tab[i].focus(); pre.ariaLabel = `${lang[i]} code`; code.innerHTML = CODE[lang[i]][1].split('\n').map((l) => `<span>${paint(l) || ' '}</span>`).join(''); pre.scrollLeft = 0; note.forEach((b, k) => { b.firstChild.textContent = CODE[lang[i]][0][k] + 1; b.ariaLabel = `Line ${CODE[lang[i]][0][k] + 1}: ${NOTE[k]}`; }); light(on); };
+  tabs.onclick = (e) => { const i = tab.indexOf(e.target); if (i >= 0) show(i); }; tabs.onkeydown = (e) => { const n = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tab.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); show((n + tab.length) % tab.length, true); } };
+  notes.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) light(+b.value, true); }); notes.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') light(+b.value); });
+  /* The other way round: a line with a note lights the note. */
+  code.addEventListener('pointerover', (e) => { const n = [...code.children].indexOf(e.target.closest('code>span')), i = CODE[lang[at]][0].indexOf(n); if (i >= 0) light(i); });
+  copy.onclick = async () => { const t = CODE[lang[at]][1]; try { await navigator.clipboard.writeText(t); copy.textContent = 'Copied'; } catch { getSelection().selectAllChildren(code); copy.textContent = 'Selected'; } setTimeout(() => { copy.textContent = 'Copy'; }, 1800); }; copy.setAttribute('aria-live', 'polite');
+  show(0);
+}
+</script>

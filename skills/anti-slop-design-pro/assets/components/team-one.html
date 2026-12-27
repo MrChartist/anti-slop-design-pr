@@ -3,25 +3,33 @@ id: team-one
 title: One person, properly
 use: a maker, a teacher, a doctor, an author: somebody people choose because of who they are
 not: a round thumbnail, a list of software, or praise nobody signed
-motion: none; the second picture is the same one, closer, so the eye does the moving
+motion: the close-up drifts a little against the picture as the page scrolls; still for reduced motion
 keys: two links in reading order
+picture: person-wing.webp; the ground is the yellow of the wing
 -->
 <style>
-.c-person{container-type:inline-size}
-.c-person .w,.c-person .b{grid-template-columns:minmax(0,1fr)}.c-person .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
-.c-person .face{display:block;width:100%;height:auto}
-.c-person h3{margin:0;font:var(--display-weight) clamp(2.8rem,14.5cqi,8.5rem)/.86 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-person .n{padding:clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem) 0}
-.c-person .b{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.5rem)}
-.c-person .close{position:relative;margin:0;overflow:clip;aspect-ratio:1/1;border-radius:min(var(--radius-plate),16px)}.c-person .close img{position:absolute;left:-14%;top:-98%;width:290%;max-width:none;height:auto}
-.c-person .t{display:grid;gap:var(--space-3);align-content:end}.c-person p{margin:0;max-width:46ch}.c-person .big{font:var(--display-weight) var(--text-3)/1.25 var(--font-display);font-stretch:var(--display-stretch);max-width:30ch;text-wrap:pretty}
-.c-person .l{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3)}.c-person .l a{display:inline-flex;align-items:center;min-height:48px;font-weight:650;color:inherit;text-underline-offset:.25em}.c-person .l .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.c-person .l .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}.c-person a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-person small{color:var(--muted);font-size:var(--text-1)}
-@container (min-width:44rem){.c-person .b{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:var(--space-5)}}
+.c-person{container-type:inline-size;color:#1c1503;font-family:var(--font-body)}
+.c-person .w{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;background:linear-gradient(#f3c44b,#e5ac2a)}
+.c-person .face{display:block;width:100%;aspect-ratio:1.12;object-fit:cover;object-position:62% 30%}
+.c-person .n{padding:clamp(22px,4cqi,48px) clamp(20px,4cqi,48px) 0}
+.c-person h3{margin:0;font:var(--display-weight) clamp(3.6rem,19cqi,6rem)/.9 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-person .b{display:grid;gap:26px;padding:clamp(22px,3cqi,32px) clamp(20px,4cqi,48px) clamp(24px,4cqi,48px)}
+.c-person .close{position:relative;width:min(44cqi,15rem);margin:0;overflow:hidden;aspect-ratio:1;border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:0 0 0 6px #fff,0 0 0 6.5px rgb(0 0 0/.12),0 24px 44px -14px rgb(70 40 0/.75)}
+.c-person .close img{position:absolute;left:-26%;top:-93%;width:300%;max-width:none;height:auto}
+.c-person .t{display:grid;gap:16px;align-content:end}.c-person p{margin:0}.c-person .big{max-width:19ch;font:var(--display-weight) clamp(1.7rem,3cqi,2.2rem)/1.14 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-person .p{max-width:38ch;font-weight:500;line-height:1.5}
+.c-person .l{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.c-person .l a{display:grid;place-items:center;min-height:56px;padding:0 26px;border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;text-decoration:none;background:rgb(255 255 255/.32);box-shadow:inset 0 1px 0 rgb(255 255 255/.6),0 0 0 .5px rgb(70 40 0/.24);transition:scale .35s var(--spring),background-color .15s}
+.c-person .l .go{color:#fff;background:linear-gradient(#453712,#1c1503);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),0 14px 26px -12px rgb(60 34 0/.9)}.c-person .l a:active{scale:.96}.c-person a:focus-visible{outline:3px solid #1c1503;outline-offset:3px}@media (hover:hover){.c-person .l a:not(.go):hover{background:rgb(255 255 255/.55)}}
+.c-person small{font-size:.875rem;font-weight:500}
+@container (max-width:43.99rem){.c-person .b{padding-top:18px}.c-person .close{position:absolute;right:20px;top:calc(100cqi/1.12 - 27cqi);width:34cqi}.c-person .n{padding-top:44px}}
+@container (min-width:44rem){.c-person .w{min-height:44rem;grid-template-rows:auto 1fr}.c-person .face{position:absolute;z-index:-1;right:0;top:0;width:66%;height:100%;aspect-ratio:auto;object-position:58% 50%;-webkit-mask:linear-gradient(90deg,#0000,rgb(0 0 0/.08) 8%,rgb(0 0 0/.5) 22%,rgb(0 0 0/.92) 34%,#000 42%);mask:linear-gradient(90deg,#0000,rgb(0 0 0/.08) 8%,rgb(0 0 0/.5) 22%,rgb(0 0 0/.92) 34%,#000 42%)}
+  .c-person h3{font-size:clamp(5rem,12.6cqi,8.6rem)}.c-person .n{width:52%}.c-person .b{grid-template-columns:minmax(0,24rem) auto;justify-content:space-between;align-items:end}.c-person .close{order:2;width:clamp(13rem,24cqi,17rem)}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.c-person .close{animation:c-person-drift linear both;animation-timeline:view()}@keyframes c-person-drift{from{translate:0 34px}to{translate:0 -34px}}}}
+@media (prefers-reduced-motion:reduce){.c-person .l a{transition:none}}
 </style>
 <div class="c-person"><div class="w">
   <img class="face" src="pictures/person-wing.webp" alt="Irma Lee McElroy leans over a yellow wing and paints the edge of a white star, a tin of paint in her other hand">
   <div class="n"><h3>Irma Lee McElroy</h3></div>
   <div class="b"><figure class="close"><img src="pictures/person-wing.webp" alt="Her brush, closer, following the edge of the star"></figure>
-    <div class="t"><p class="big">She worked in an office. Now she paints the stars on the wings, by hand.</p><p>Naval Air Base, Corpus Christi, Texas. Her husband teaches flying at the same field.</p><p class="l" id="team-one-work"><a class="go" href="#team-one-work">See her work</a><a href="#team-one-work">Write to her</a></p><small>Photographed by Howard R. Hollem in August 1942</small></div></div>
+    <div class="t"><p class="big">She worked in an office. Now she paints the stars on the wings, by hand.</p><p class="p">Naval Air Base, Corpus Christi, Texas. Her husband teaches flying at the same field.</p><p class="l" id="team-one-work"><a class="go" href="#team-one-work">See her work</a><a href="#team-one-work">Write to her</a></p><small>Photographed by Howard R. Hollem in August 1942</small></div></div>
 </div></div>

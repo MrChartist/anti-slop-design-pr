@@ -177,45 +177,45 @@ Price card | | *plans
 Number card | | *figures
 Bank or member card | | *card-member
 ## L. Team, people and proof | people | People | Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.
-Team grid | |
-Faces and what to ask them | | team-ask
-Whole team in one picture | | team-picture
-Who is on today | | team-today
-One person | | team-one
-Row of faces | overlapping, with a count |
-What people said | one, wall, moving row | voices
-Film of a customer | |
-Row of logos | still, moving |
-Awards and press | |
-Case study | |
+Team grid | | *ppl-grid
+Faces and what to ask them | | *team-ask
+Whole team in one picture | | *team-picture
+Who is on today | | *team-today
+One person | | *team-one
+Row of faces | overlapping, with a count | *ppl-row
+What people said | one, wall, moving row | *voices
+Film of a customer | | *ppl-film
+Row of logos | still, moving | *ppl-logos
+Awards and press | | *ppl-press
+Case study | | *ppl-case
 ## M. Page sections | blocks | Sections | The shape of a section comes from what is in it. A price list is a list, a comparison is a table, a place is a map.
-Questions and answers | | disclosure
+Questions and answers | | *disclosure
 Price table | month or year | *plans
 Numbers | | *figures
-Line of time | |
-Story with pictures | | photo-story
-Marked-up picture | | marked-up
-Rows | | rows
-Quote | |
-Map and places | |
-Opening hours | | day-strip
-Blog list | |
-Jobs | |
-Contact | |
-Gallery | even, uneven, wall |
-Carousel | |
-Moving strip of words | |
-Code with copy | |
+Line of time | | *sec-time
+Story with pictures | | *photo-story
+Marked-up picture | | *marked-up
+Rows | | *rows
+Quote | | *sec-quote
+Map and places | | *sec-map
+Opening hours | | *day-strip
+Blog list | | *sec-news
+Jobs | | *sec-jobs
+Contact | | *sec-contact
+Gallery | even, uneven, wall | *sec-gallery
+Carousel | | *sec-carousel
+Moving strip of words | | *sec-strip
+Code with copy | | *sec-code
 ## N. Footers | footers | Footers | People who reach the end did not find it, or want more. Give them the way to a person, the full list, or a name to remember.
-Simple footer | | footer
-Huge word | | foot-word
-Everything in order | | foot-all
-Last question | | foot-question
-Real place, this hour | | foot-place
-Glass footer over a landscape | |
-Footer that is uncovered as the page ends | |
-Footer with email box | |
-App footer, one line | |
+Simple footer | | *footer
+Huge word | | *foot-word
+Everything in order | | *foot-all
+Last question | | *foot-question
+Real place, this hour | | *foot-place
+Glass footer over a landscape | | *foot-glass
+Footer that is uncovered as the page ends | | *foot-under
+Footer with email box | | *foot-post
+App footer, one line | | *foot-app
 ## O. Backgrounds | backgrounds | Backgrounds | A ground should come from what the page is about, and leave the words alone. One to a page.
 Real landscape | day, dusk, fog |
 Soft gradient that moves | |
@@ -362,16 +362,16 @@ Dashboard on a phone | |
 First day, empty | |
 Date range for the page | |
 ## Z. Shop | shop | Shop | See it closely, know it fits, know what it costs in all, and know when it comes.
-Product page | |
-Product pictures | |
-Choose size and colour | |
-Basket | |
-Pay | |
-Reviews | |
-Compare | |
-Size guide | |
-Order on its way | |
-Receipt | |
+Product page | | *shop-page
+Product pictures | | *shop-look
+Choose size and colour | | *shop-pick
+Basket | | *shop-basket
+Pay | | *shop-pay
+Reviews | | *shop-says
+Compare | | *shop-beside
+Size guide | | *shop-fit
+Order on its way | | *shop-way
+Receipt | | *shop-slip
 ## AA. Accounts and settings | accounts | Accounts | The shortest way in, and an easy way out.
 Sign in | | *acc-in
 Make an account | | *acc-new

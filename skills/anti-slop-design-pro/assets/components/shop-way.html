@@ -1,0 +1,69 @@
+<!--
+id: shop-way
+title: An order on its way, and where that is
+use: something ordered is moving and somebody is waiting for it
+not: a parcel nobody can follow; say the day and stop there
+motion: the line grows with the van; dragging the van looks ahead 1:1, and it drives back in 500ms
+keys: the van is a slider, arrows look ahead ten minutes at a time, Escape comes back to now; day and place are radios
+picture: a road, a bridge or a street seen from the side; DECK holds the line the van drives along
+-->
+<style>
+.c-shop-way{--fg:#fff;--dim:rgb(255 255 255/.84);--in:rgb(0 0 0/.28);--in-edge:inset 0 1px 3px rgb(0 0 0/.46),0 1px 0 rgb(255 255 255/.18);--put:#fff;--put-ink:#000;--put-edge:0 1px 2px rgb(0 0 0/.3),0 6px 12px -6px rgb(0 0 0/.5);--rule:rgb(255 255 255/.2);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.4;color:var(--ink)}
+.c-shop-way *{box-sizing:border-box}.c-shop-way [hidden]{display:none!important}.c-shop-way p{margin:0}
+.c-shop-way .see{position:relative;isolation:isolate;overflow:hidden;min-height:68cqi;background:oklch(from var(--accent) .61 .035 278);color:rgb(0 0 0/.9)}
+.c-shop-way .pic{position:absolute;z-index:-1;left:var(--px,0cqi);bottom:var(--pb,0cqi);width:var(--pw,100cqi);aspect-ratio:4/3}.c-shop-way .pic img{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
+.c-shop-way .pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.c-shop-way .pic path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}.c-shop-way .rest{stroke-dasharray:.1 11;opacity:.95}
+.c-shop-way .at{position:absolute;display:grid;place-items:center;width:52px;height:52px;margin:-26px;border-radius:50%;pointer-events:none}.c-shop-way .at svg{position:static;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-shop-way .at svg *{fill:none;stroke:currentColor;stroke-width:1.8}
+.c-shop-way .van{background:#fff;color:#000;box-shadow:0 1px 2px rgb(0 0 0/.35),0 10px 20px -6px rgb(0 0 0/.55)}.c-shop-way .home{width:46px;height:46px;margin:-23px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff}
+.c-shop-way input[type=range]{position:absolute;margin:0;height:76px;translate:0 -50%;appearance:none;background:none;cursor:grab;touch-action:pan-y;rotate:-6.300deg}.c-shop-way input[type=range]:active{cursor:grabbing}.c-shop-way input[type=range]::-webkit-slider-runnable-track{height:76px;background:none}.c-shop-way input[type=range]::-webkit-slider-thumb{appearance:none;width:56px;height:76px;background:#0000;border:0}.c-shop-way input[type=range]::-moz-range-track{background:none}.c-shop-way input[type=range]::-moz-range-thumb{width:56px;height:76px;background:#0000;border:0}.c-shop-way input[type=range]:focus-visible{outline:0}.c-shop-way input[type=range]:focus-visible~.van{outline:3px solid #000;outline-offset:3px}.c-shop-way input[type=range]:disabled{cursor:default}
+.c-shop-way .top{padding:clamp(20px,4cqi,42px)}
+.c-shop-way h2{margin:0 0 10px;font:var(--display-weight) clamp(2.1rem,6.4cqi,4.6rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:10ch;min-height:1.96em}
+.c-shop-way .when{font-weight:600;font-size:clamp(1rem,1.9cqi,1.1875rem);max-width:26ch;text-wrap:balance}
+.c-shop-way button{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;box-shadow:0 1px 2px rgb(0 0 0/.2),0 10px 18px -10px rgb(0 0 0/.5);font-weight:600;cursor:pointer;transition:scale .35s var(--spring),opacity .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.c-shop-way button:active{scale:.95}.c-shop-way button:focus-visible{outline:3px solid #000;outline-offset:3px}.c-shop-way button.off{opacity:0;visibility:hidden}
+.c-shop-way .pane{display:grid;gap:20px;padding:clamp(18px,2.4cqi,26px);color:var(--fg)}
+.c-shop-way h3{margin:0 0 10px;font:600 1rem/1.3 var(--font-body)}
+.c-shop-way ol{list-style:none;margin:0;padding:0;font-weight:500}.c-shop-way li{display:grid;grid-template-columns:3.6em 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--rule);color:var(--dim)}.c-shop-way li:first-child{border:0}.c-shop-way li b{font-weight:600;font-variant-numeric:tabular-nums}.c-shop-way li.next{color:var(--fg);font-weight:600}
+.c-shop-way fieldset{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;min-width:0;margin:0;padding:4px;border:0;border-radius:min(var(--radius-control),99px);background:var(--in);box-shadow:var(--in-edge)}.c-shop-way .sets{display:grid;gap:10px}
+.c-shop-way label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 4px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:.9375rem;text-align:center;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}.c-shop-way label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-shop-way label:has(:checked){background:var(--put);color:var(--put-ink);box-shadow:var(--put-edge)}.c-shop-way label:has(:focus-visible){outline:3px solid var(--fg);outline-offset:2px}
+@container (min-width:46rem){.c-shop-way .pane{position:absolute;top:clamp(12px,2.2cqi,22px);right:clamp(12px,2.2cqi,22px);width:min(23rem,42%);border-radius:calc(var(--r-l) - 14px);corner-shape:var(--corner);background:linear-gradient(rgb(0 0 0/.3) 0 0),var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-shop-way .see{min-height:max(70cqi,38rem)}}
+@container (max-width:45.99rem){.c-shop-way .see{min-height:31rem}.c-shop-way .pane{--fg:var(--ink);--dim:var(--muted);--in:var(--well);--in-edge:var(--well-edge);--put:var(--soft);--put-ink:var(--ink);--put-edge:var(--soft-edge);--rule:var(--line);background:var(--plate)}}
+@media (prefers-reduced-motion:reduce){.c-shop-way :is(button,label){transition:none}}
+@media (forced-colors:active){.c-shop-way label:has(:checked){outline:2px solid Highlight}}
+</style>
+<section class="c-shop-way" aria-labelledby="shop-way-h">
+  <div class="see"><div class="pic"><img src="pictures/city-4.webp" alt="A long bridge on tall legs over still water at dawn"><svg viewBox="0 0 960 720" aria-hidden="true"><path class="rest"/><path class="gone"/></svg>
+      <input type="range" min="0" step="1" aria-label="The van. Move it to look ahead"><span class="at home" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.500L12 4.500l8 7M6 10v9.500h12V10"/></svg></span><span class="at van" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.500 6.500h11v10h-11zM13.500 10h4l3.500 3.500v3h-7.500"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span></div>
+    <div class="top"><h2 id="shop-way-h"></h2><p class="when" role="status"></p><button class="off" type="button">Back to now</button></div></div>
+  <div class="pane"><div><h3>What happens</h3><ol></ol></div><div><h3>Somewhere else to be?</h3><div class="sets"><fieldset class="day" aria-label="Which day"></fieldset><fieldset class="place" aria-label="Which place"></fieldset></div></div></div>
+</section>
+<script type="module">
+// The road deck on the photograph, left shore to right edge, in its own 960 by 720.
+const DECK = [[48, 594], [58, 587], [96, 577], [192, 563], [288, 551], [384, 540], [480, 530], [576, 519], [672, 509], [768, 500], [864, 491], [960, 482]];
+// A sample round, in minutes of the day: when, what the headline says, what the list says. It is NOW o’clock on it.
+const ROUND = [[665, 'Off the quay', 'Left the harbour'], [710, 'Out on the bridge', 'Drives onto the bridge'], [775, 'Past the tower', 'Two stops before you'], [820, 'At your door', '']], NOW = 737, SPAN = 30;
+const PLACES = [['My door', 'Rings once and waits', 'at your door'], ['Next door', 'Your neighbour signs for it', 'with your neighbour'], ['Locker', 'Into the locker by the station', 'in the locker by the station']], calm = matchMedia('(prefers-reduced-motion:reduce)');
+for (const [n, s] of [...document.querySelectorAll('.c-shop-way')].entries()) {
+  const $ = (q) => s.querySelector(q), van = $('.van'), home = $('.home'), r = $('[type=range]'), pic = $('.pic'), back = $('.see button'), lang = document.documentElement.lang || undefined, A = ROUND[0][0], B = ROUND.at(-1)[0], clock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; let day = 0, place = 0, end = 890, frame = 0, said;
+  const days = []; for (const d = new Date(); days.length < 3; d.setDate(d.getDate() + 1)) if (d.getDay() || !days.length) days.push(new Date(d)); const name = (i, long) => i ? days[i].toLocaleDateString(lang, { weekday: 'long' }) + (long ? `, ${days[i].toLocaleDateString(lang, { day: 'numeric', month: 'long' }).replace(' ', '\u00a0')}` : '') : 'Today';
+  const radios = (sel, key, list) => { $(sel).innerHTML = list.map((t, i) => `<label>${t}<input type="radio" name="shop-way-${key}${n}" value="${i}"${i ? '' : ' checked'}></label>`).join(''); }; radios('.day', 'd', days.map((_, i) => name(i))); radios('.place', 'p', PLACES.map((p) => p[0]));
+  r.min = A; r.max = B; r.value = NOW;
+  const y = (x) => { const i = Math.max(1, DECK.findIndex((p) => p[0] >= x)), a = DECK[i - 1], b = DECK[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); }, X = (m) => 62 + (end - 62) * (m - A) / (B - A), line = (a, b) => { let d = `M${a} ${y(a)}`; for (const [x, v] of DECK) if (x > a && x < b) d += `L${x} ${v}`; return `${d}L${b} ${y(b)}`; };
+  const put = (e, x, up) => { e.style.left = `${x / 9.6}%`; e.style.top = `calc(${y(x) / 7.2}% - ${up}px)`; };
+  // The picture is cut by its frame: your end of the road is always the last piece that can be seen.
+  const fit = () => { const w = s.clientWidth, wide = w >= 736; pic.style.setProperty('--pw', wide ? '100cqi' : w > 480 ? '112cqi' : '128cqi'); pic.style.setProperty('--px', '0cqi'); const pw = pic.clientWidth; if (!pw) return; const seen = (w - pic.offsetLeft) / pw * 960; end = Math.min(900, seen - 46 * 960 / pw); const x0 = X(A), px = pw / 960; r.style.left = `${x0 * px - 28}px`; r.style.width = `${(end - x0) * px + 56}px`; r.style.top = `${(y(x0) + y(end)) / 2 * px - 8}px`; draw(); };
+  const draw = () => {
+    const m = day ? A : +r.value, x = X(m), i = ROUND.findLastIndex((p) => p[0] <= m), now = m === NOW, arrive = [B - 15, B + SPAN - 15], P = PLACES[place];
+    $('.gone').setAttribute('d', line(X(A), Math.max(x, X(A) + .1))); $('.rest').setAttribute('d', line(x, end)); put(van, x, 4); put(home, end, 4); home.style.opacity = end - x < 50 ? 0 : 1; r.disabled = !!day;
+    const there = m === B; $('h2').textContent = day ? 'Waiting by the harbour' : there ? ['At your door', 'At your neighbour’s', 'In the locker'][place] : ROUND[i][1];
+    const text = day ? `With you on ${name(day, true)}, between 9:00 and 12:00, ${P[2]}.` : now ? `With you today between ${clock(arrive[0])} and ${clock(arrive[1])}, ${P[2]}.` : there ? `That is around ${clock(B)}.` : `That is where it will be at ${clock(m)}.`; if (!said) $('.when').textContent = text; else if (text !== said) { $('.when').textContent = text; } said = text;
+    r.setAttribute('aria-valuetext', `${clock(m)}, ${$('h2').textContent}`); back.classList.toggle('off', !!day || now);
+    const steps = day ? [['Now', 'It stays in the warm hall'], ['8:00', `${name(day)}: loaded first`], ['9–12', P[1]]] : [...ROUND.slice(0, 3).map(([t, , w]) => [clock(t), w]), [clock(B), P[1]]].filter(([t], k) => k); const first = day ? 1 : steps.findIndex(([t]) => t > clock(m));
+    $('ol').innerHTML = steps.map(([t, w], k) => `<li${k === first || (first < 0 && k === steps.length - 1) ? ' class="next"' : ''}><b>${t}</b><span>${w}</span></li>`).join('');
+  };
+  const home2 = () => { cancelAnimationFrame(frame); const from = +r.value, t0 = performance.now(); if (calm.matches) { r.value = NOW; return draw(); } const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 500)), e = 1 - (1 - k) ** 3; r.value = k === 1 ? NOW : from + (NOW - from) * e; draw(); if (k < 1) frame = requestAnimationFrame(step); }; frame = requestAnimationFrame(step); };
+  r.oninput = () => { cancelAnimationFrame(frame); if (+r.value < NOW) r.value = NOW; draw(); }; r.addEventListener('keydown', (e) => { const d = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key]; if (d) { e.preventDefault(); r.value = Math.max(NOW, +r.value + d); draw(); } else if (e.key === 'Escape' && +r.value !== NOW) { e.stopPropagation(); home2(); } });
+  back.onclick = () => { r.focus({ preventScroll: true }); home2(); };
+  s.addEventListener('change', (e) => { if (e.target.type !== 'radio') return; if (e.target.closest('.day')) { day = +e.target.value; r.value = NOW; } else place = +e.target.value; draw(); s.dispatchEvent(new CustomEvent('redirect', { bubbles: true, detail: { day: days[day].toDateString(), place: PLACES[place][0] } })); });
+  new ResizeObserver(fit).observe(s); fit();
+}
+</script>

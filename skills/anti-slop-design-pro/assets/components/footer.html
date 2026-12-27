@@ -5,45 +5,36 @@ use: the bottom of a site for a business people can ring, write to or visit
 not: an app screen, or a page whose last thing is a form; let the form be the end
 motion: none, except the press; the way to reach somebody changes with the hour, never while it is being read
 keys: Tab in reading order: the action, the way that works now, the other way, then the links
+picture: place-1.webp, the boats themselves
 -->
 <style>
-.c-foot{container-type:inline-size;color:var(--field-ink)}
-.c-foot .blocks{display:grid;grid-template-columns:minmax(0,1fr);background:var(--field)}
-.c-foot :is(h2,h3,p,ul){margin:0;padding:0}
-.c-foot ul{list-style:none}
-.c-foot .ask{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:var(--space-3);padding:var(--space-5) var(--space-3);background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}
-.c-foot h2{max-width:min(14ch,100%);font:var(--display-weight) calc(var(--text-4) * 1.25)/var(--display-leading) var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:break-word}
-.c-foot .ask p{max-width:44ch;text-wrap:pretty}
-.c-foot .do{display:flex;box-sizing:border-box;max-width:100%;align-items:center;min-height:48px;margin-top:var(--space-2);padding:6px var(--space-4);border-radius:var(--radius-control);background:var(--color-1-ink,var(--accent-ink));color:var(--color-1,var(--accent));font-weight:650;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:scale var(--t-press) var(--ease-out)}
-.c-foot .do:active{scale:.98}
-.c-foot .reach{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:var(--space-5);padding:var(--space-5) var(--space-3)}
-.c-foot h3{max-width:38ch;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-foot .ways{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
-.c-foot .ways li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
-.c-foot .ways a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:650;text-underline-offset:.2em;overflow-wrap:anywhere}
+.c-foot{container-type:inline-size;color:#eef4f4;font-family:var(--font-body);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:linear-gradient(#17302f,#0c1c1d);overflow:hidden}
+.c-foot :is(h2,h3,p,ul){margin:0;padding:0}.c-foot ul{list-style:none}
+.c-foot .blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,2cqi,24px);padding:clamp(8px,1.2cqi,14px)}
+.c-foot .ask{position:relative;isolation:isolate;display:grid;align-content:end;justify-items:start;gap:14px;min-height:27rem;padding:clamp(20px,3cqi,34px);border-radius:calc(var(--r-l)*.76);corner-shape:var(--corner);overflow:hidden}
+.c-foot .ask img{position:absolute;inset:0;z-index:-2;top:-46%;width:100%;height:146%;object-fit:cover;object-position:16% 50%}.c-foot .ask::after{content:"";position:absolute;inset:16% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(6 20 22/.86) 62%)}
+.c-foot h2{max-width:11ch;font:var(--display-weight) clamp(2.3rem,5cqi,3.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-foot .ask p{max-width:38ch;font-weight:500;line-height:1.5;text-wrap:pretty}
+.c-foot .do{display:grid;place-items:center;min-height:56px;margin-top:8px;padding:0 26px;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,#e2ebeb);color:#0f2223;font-weight:600;text-decoration:none;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 14px 30px -12px rgb(0 0 0/.8);transition:scale .35s var(--spring)}.c-foot .do:active{scale:.96}
+.c-foot .reach{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:44px;padding:clamp(22px,3cqi,34px) clamp(14px,3cqi,34px)}
+.c-foot h3{max-width:26ch;font:var(--display-weight) clamp(1.35rem,2.4cqi,1.7rem)/1.22 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-foot .ways{display:grid;gap:28px}.c-foot .ways li{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.c-foot .ways a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration-color:rgb(255 255 255/.4);text-underline-offset:.3em;overflow-wrap:anywhere}
 /* The way that works at this hour is as large as its own length allows. */
-.c-foot .ways li:first-child a{flex-basis:100%;font:var(--display-weight) min(calc(var(--text-5) * 1.1),calc(100cqi / var(--long,13) * 1.62))/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;text-decoration:none}
-.c-foot button{min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit;font:inherit;font-weight:650;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-foot button:active{scale:.97}
+.c-foot .ways li:first-child a{flex-basis:100%;font:var(--display-weight) min(6rem,calc(100cqi/var(--long,13)*2))/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;text-decoration:none}
+.c-foot button{min-height:48px;padding:0 22px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 0 0 .5px rgb(255 255 255/.1),0 8px 18px -10px #000;color:inherit;font:600 1rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),background-color .15s}.c-foot button:active{scale:.96}
 .c-foot .ways li:not(:first-child) button{display:none}
-.c-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-5);padding:var(--space-3);background:var(--surface);color:var(--ink)}
-.c-foot .base p{display:flex;align-items:center;min-height:44px}
-.c-foot .base ul{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}
-.c-foot .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}
-.c-foot :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.c-foot .do:focus-visible{outline-color:var(--color-1-ink,var(--accent-ink))}
-@media (hover:hover){.c-foot .ways a:hover,.c-foot .do:hover{text-decoration:underline;text-decoration-thickness:max(2px,.05em)}.c-foot button:hover{background:color-mix(in oklab,currentColor 14%,transparent)}.c-foot .base a:hover{text-decoration-thickness:2px}}
-@container (min-width:52rem){
-.c-foot .blocks{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
-.c-foot .ask{padding:var(--space-5) var(--space-4) var(--space-6)}
-.c-foot .reach{padding:var(--space-5)}
-.c-foot .base{padding:var(--space-3) var(--space-4)}
-}
+.c-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 40px;padding:10px clamp(22px,4.2cqi,48px) 22px;font-size:.9375rem;font-weight:500;color:#b9cccc}
+.c-foot .base p{display:flex;align-items:center;min-height:44px}.c-foot .base ul{display:flex;flex-wrap:wrap;gap:0 26px}
+.c-foot .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.c-foot :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}.c-foot :is(.do,button):focus-visible{border-radius:min(var(--radius-control),99px)}
+@media (hover:hover){.c-foot .base a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}.c-foot button:hover{background:rgb(255 255 255/.2)}}
+@container (min-width:52rem){.c-foot .blocks{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.c-foot .ask{min-height:34rem}}
 @media (prefers-reduced-motion:reduce){.c-foot :is(.do,button){transition:none}}
 </style>
 <footer class="c-foot">
   <div class="blocks">
-    <div class="ask">
+    <div class="ask"><img src="pictures/place-1.webp" alt="Two red canoes on a wooden jetty, mountains in cloud behind the lake">
       <h2>What if the wind gets up?</h2>
       <p>We look at the forecast at seven each morning. If it is too much for a small boat we ring you before eight, and you take another day or your money back.</p>
       <a class="do" href="#/book">Choose a day and a boat</a>
@@ -67,7 +58,7 @@ keys: Tab in reading order: the action, the way that works now, the other way, t
 </footer>
 <script type="module">
 for (const r of document.querySelectorAll('.c-foot .reach')) {
-  // The hours are the shop's, so the clock is too, wherever the reader is.
+  /* The hours are the shop's, so the clock is too, wherever the reader is. */
   const { zone, open, shut, daysOff } = r.dataset, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], off = daysOff.split(',').map(Number), now = new Date();
   const part = (o, tz) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: tz }).format(now), hour = +part({ hour: 'numeric', hourCycle: 'h23' }, zone), day = days.indexOf(part({ weekday: 'long' }, zone));
   const clock = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`, away = part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }, zone) !== part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }), there = away ? ', our time' : '';

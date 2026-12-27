@@ -1,26 +1,40 @@
 <!--
 id: disclosure
 title: Questions that open in place
-use: answers only some people need
+use: answers only some people need, in the words people use at the counter
 not: hiding things everyone needs; and not a stock FAQ nobody asked for
-motion: height follows the content where the browser can, otherwise it opens at once
+motion: the answer unrolls to its own height on a spring and the picture leans in to the part it is about; at once for reduced motion or where the browser cannot
 keys: native details and summary; find-in-page opens the right one
+picture: food-2.webp, loaves and a paper bag from above
 -->
 <style>
-.c-disc{interpolate-size:allow-keywords;max-width:46rem}
-.c-disc details{border-top:1px solid var(--line)}
-.c-disc details:last-child{border-bottom:1px solid var(--line)}
-.c-disc summary{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);min-height:56px;padding:var(--space-1) 0;font-weight:650;cursor:pointer;list-style:none}
-.c-disc summary::-webkit-details-marker{display:none}
-.c-disc summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.c-disc summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:rotate var(--t-panel) var(--ease-out),background-size var(--t-panel) var(--ease-out)}
-.c-disc [open]>summary::after{rotate:180deg;background-size:14px 2px,2px 0}
-.c-disc p{margin:0;padding-bottom:var(--space-3);max-width:60ch}
-.c-disc details::details-content{height:0;overflow:clip;opacity:0;transition:height var(--t-panel) var(--ease-out),opacity var(--t-small) linear,content-visibility var(--t-panel) allow-discrete} /* antislop-allow: layout-animation — opening in place has to push what follows, and this is short and rare */
+.c-disc{interpolate-size:allow-keywords;container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-disc .w{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4.4cqi,56px)}
+.c-disc .see{position:relative;isolation:isolate;display:flex;align-items:end;min-height:19rem;padding:clamp(20px,3cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden;color:#fff;background:#17110f}
+.c-disc .see img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:46% 50%;transition:scale .9s var(--ease-move),transform-origin .9s var(--ease-move)}
+.c-disc .see::after{content:"";position:absolute;inset:36% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(16 8 4/.84))}
+.c-disc h3{margin:0;max-width:8ch;font:var(--display-weight) clamp(2.5rem,5.6cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-disc .all{align-self:center}
+.c-disc details{border-radius:var(--r-m);corner-shape:var(--corner);transition:background-color .25s,box-shadow .25s}.c-disc details+details{margin-top:4px}
+.c-disc details[open]{background:var(--plate);box-shadow:var(--plate-edge)}
+.c-disc summary{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:76px;padding:12px 16px 12px clamp(14px,2.4cqi,26px);border-radius:inherit;font:var(--display-weight) clamp(1.3rem,2.7cqi,1.75rem)/1.15 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.c-disc summary::-webkit-details-marker{display:none}.c-disc summary:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.c-disc summary i{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);transition:box-shadow .2s}
+.c-disc summary i::before,.c-disc summary i::after{content:"";position:absolute;inset:21px 14px;border-radius:2px;background:currentColor;transition:scale .3s var(--ease-out),rotate .5s var(--spring)}.c-disc summary i::after{rotate:90deg}.c-disc [open]>summary i::before{rotate:180deg}
+.c-disc [open]>summary i::after{scale:0 1}.c-disc summary:active i{box-shadow:var(--soft-down)}@media (hover:hover){.c-disc summary:hover i{box-shadow:var(--soft-over)}}
+.c-disc p{margin:0;max-width:46ch;padding:0 clamp(14px,2.4cqi,26px) 26px;font-size:1.0625rem;font-weight:500;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.c-disc details::details-content{height:0;overflow:clip;opacity:0;transition:height .42s var(--spring),opacity .2s linear,content-visibility .42s allow-discrete} /* antislop-allow: layout-animation — opening in place has to push what follows, and this is short and rare */
 .c-disc details[open]::details-content{height:auto;opacity:1}
-@media (prefers-reduced-motion:reduce){.c-disc summary::after,.c-disc details::details-content{transition:none}}
+.c-disc .w:has(details:nth-of-type(1)[open]) img{scale:1.35;transform-origin:20% 40%}.c-disc .w:has(details:nth-of-type(2)[open]) img{scale:1.5;transform-origin:52% 82%}.c-disc .w:has(details:nth-of-type(3)[open]) img{scale:1.6;transform-origin:94% 10%}.c-disc .w:has(details:nth-of-type(4)[open]) img{scale:1.12;transform-origin:50% 0}
+@container (min-width:46rem){.c-disc .w{grid-template-columns:minmax(0,.78fr) minmax(0,1fr);min-height:36rem}}
+@media (prefers-reduced-motion:reduce){.c-disc :is(details,summary i,.see img),.c-disc summary i::before,.c-disc summary i::after,.c-disc details::details-content{transition:none}}
 </style>
-<div class="c-disc">
-  <details name="ask"><summary>What if you cannot fix it the same day?</summary><p>We ring before six and say when. If you need the bike tomorrow, we lend you one.</p></details>
-  <details name="ask"><summary>Do I have to be home for the pickup?</summary><p>Someone has to hand over the bike and its key. It takes about two minutes.</p></details>
-</div>
+<section class="c-disc" aria-labelledby="disclosure-h"><div class="w">
+  <div class="see"><img src="pictures/food-2.webp" alt="Baguettes and rolls on a floured dark table, one of them in a paper bag"><h3 id="disclosure-h">Asked over the counter</h3></div>
+  <div class="all">
+    <details name="disclosure-ask" open><summary>When is the bread still warm?<i></i></summary><p>At seven, at half past ten and at three. The bell by the door rings each time, and people do run.</p></details>
+    <details name="disclosure-ask"><summary>Will you keep a loaf for me?<i></i></summary><p>Ring before six in the evening. We write your name on the bag and it waits for you until noon.</p></details>
+    <details name="disclosure-ask"><summary>What is in the dough?<i></i></summary><p>Flour, water, salt and a night’s sleep. The soft rolls have milk in them too; the card on the shelf says which.</p></details>
+    <details name="disclosure-ask"><summary>What happens to what is left?<i></i></summary><p>At seven it goes by bicycle to the night shelter on Mill Lane. Nothing is thrown away.</p></details>
+  </div>
+</div></section>

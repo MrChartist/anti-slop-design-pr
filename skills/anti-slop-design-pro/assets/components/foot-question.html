@@ -3,24 +3,25 @@ id: foot-question
 title: The last question
 use: help pages, guides, anything people came to with a question; the page ends by asking whether it worked
 not: a survey, stars, or a question nobody reads the answers to
-motion: the side you choose takes the whole width, 340ms, and carries what comes next
-keys: two buttons; after No the field has the focus, Escape takes the answer back
+motion: the side you choose takes the whole width on a spring, 480ms, and carries what comes next
+keys: two buttons; after Yes the field has the focus, Escape takes the answer back
 -->
 <style>
-.c-flast{container-type:inline-size}
-.c-flast .q{margin:0;padding:clamp(1.25rem,4cqi,3rem) clamp(1rem,4cqi,3rem) var(--space-3);background:var(--ground);color:var(--ink);font:var(--display-weight) clamp(2.2rem,8cqi,5.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-flast .two{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .34s var(--ease-move);min-height:clamp(12rem,34cqi,19rem)}
-.c-flast .two>div{min-width:0;overflow:clip;position:relative;display:grid;background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}.c-flast .two>.no{background:var(--color-2,var(--field));color:var(--color-2-ink,var(--field-ink))}
-.c-flast .two button.pick{display:flex;align-items:end;padding:clamp(1rem,4cqi,3rem);border:0;background:none;color:inherit;font:var(--display-weight) clamp(3rem,13cqi,9rem)/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-align:left;cursor:pointer}
-.c-flast .pick:focus-visible{outline:4px solid currentColor;outline-offset:-10px}.c-flast .pick:active{padding-bottom:calc(clamp(1rem,4cqi,3rem) - 4px)}@media (hover:hover){.c-flast .pick:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}}
+.c-flast{--deep:oklch(from var(--accent) .27 min(c,.09) h);container-type:inline-size;padding:clamp(10px,1.4cqi,16px);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),var(--accent) 9%);color:var(--ink);font-family:var(--font-body)}
+.c-flast .q{margin:0;padding:clamp(26px,5cqi,60px) 12px clamp(26px,4.4cqi,52px);text-align:center;font:var(--display-weight) clamp(2.6rem,9cqi,6.4rem)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-flast .two{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .48s var(--spring);min-height:clamp(15rem,34cqi,20rem)}
+.c-flast .two>div{min-width:0;margin:0 clamp(3px,.5cqi,6px);overflow:clip;position:relative;display:grid;border-radius:calc(var(--r-l)*.76);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);transition:margin .48s var(--spring)}.c-flast .two>.no{background:linear-gradient(rgb(255 255 255/.16),#0000 50%),var(--deep);color:#fff}
+.c-flast .yes-on>.no,.c-flast .no-on>.yes{margin:0;visibility:hidden}
+.c-flast .two button.pick{display:grid;place-items:center;padding:20px;border:0;border-radius:inherit;corner-shape:inherit;background:none;color:inherit;font:var(--display-weight) clamp(3.4rem,12cqi,8rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);cursor:pointer;transition:scale .35s var(--spring)}
+.c-flast .pick:focus-visible{outline:4px solid currentColor;outline-offset:-12px}.c-flast .pick:active{scale:.94}@media (hover:hover){.c-flast .two>div:has(.pick:hover){filter:brightness(1.04)}}
 .c-flast .yes-on{grid-template-columns:1fr 0fr}.c-flast .no-on{grid-template-columns:0fr 1fr}
-.c-flast .then{display:grid;gap:var(--space-3);align-content:center;padding:clamp(1.25rem,4cqi,3rem);min-width:min(100cqi,20rem)}.c-flast .two [hidden]{display:none!important}
-.c-flast .then>p{margin:0;max-width:26ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-flast .then form{display:grid;gap:.4rem;max-width:34rem}.c-flast label{font-weight:650}.c-flast .line{display:flex;gap:var(--space-2);flex-wrap:wrap}.c-flast input{flex:1 1 14rem;min-width:0;min-height:48px;padding:0 .9em;border:2px solid currentColor;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;font-size:max(16px,1em)}
-.c-flast .send{min-height:48px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--color-2-ink,var(--field-ink));color:var(--color-2,var(--field));font:inherit;font-weight:650;cursor:pointer}.c-flast .send:active{translate:0 1px}
-.c-flast .back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}.c-flast :is(input,.send,.back):focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.c-flast .base{display:flex;flex-wrap:wrap;gap:0 var(--space-4);padding:var(--space-2) clamp(1rem,4cqi,3rem);background:var(--surface);color:var(--ink)}.c-flast .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}.c-flast .base a:focus-visible{outline:3px solid currentColor}
-@media (prefers-reduced-motion:reduce){.c-flast .two{transition:none}}
+.c-flast .then{display:grid;gap:20px;align-content:center;padding:clamp(22px,4.4cqi,48px);min-width:min(84cqi,20rem)}.c-flast .two [hidden]{display:none!important}
+.c-flast .then>p{margin:0;max-width:20ch;font:var(--display-weight) clamp(1.8rem,4.6cqi,3.1rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-flast .then>p:focus{outline:0}
+.c-flast .then form{display:grid;gap:10px;max-width:38rem}.c-flast label{font-weight:600}.c-flast .line{display:flex;gap:8px;flex-wrap:wrap}.c-flast input{flex:1 1 14rem;min-width:0;height:56px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.3);box-shadow:inset 0 2px 5px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.16);color:inherit;font:500 1.0625rem var(--font-body)}
+.c-flast .send{height:56px;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));color:var(--deep);box-shadow:0 12px 24px -12px #000;font:600 1.0625rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-flast .send:active{scale:.96}
+.c-flast .back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1rem var(--font-body);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}.c-flast :is(input,.send,.back):focus-visible{outline:3px solid currentColor;outline-offset:3px}.c-flast .send:focus-visible{outline-color:#fff}
+.c-flast .base{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;padding:18px 12px 10px;font-weight:500}.c-flast .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-align:center;text-decoration-color:var(--muted);text-underline-offset:.3em}.c-flast .base a:focus-visible{outline:3px solid currentColor;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.c-flast .two,.c-flast .two>div,.c-flast button{transition:none!important}}
 </style>
 <footer class="c-flast">
   <h2 class="q">Is the tap still dripping?</h2>
@@ -28,7 +29,7 @@ keys: two buttons; after No the field has the focus, Escape takes the answer bac
     <div class="yes"><button type="button" class="pick" data-on="yes">No</button><div class="then" hidden><p tabindex="-1">Good. Keep the old washer; the next one is the same size.</p><button type="button" class="back">It started again</button></div></div>
     <div class="no"><button type="button" class="pick" data-on="no">Yes</button><div class="then" hidden><p tabindex="-1">Then this page is wrong somewhere.</p><form><label for="foot-q">Where did you get stuck?</label><span class="line"><input id="foot-q" required maxlength="300" autocomplete="off"><button class="send">Tell us</button></span></form><button type="button" class="back">Back</button></div></div>
   </div>
-  <div class="base"><a href="tel:01632960155">Ring a plumber who answers: 01632 960 155</a><a href="#/all">All repairs</a></div>
+  <div class="base"><a href="tel:01632960155"><span>Ring a plumber who answers: <span style="white-space:nowrap">01632&nbsp;960&nbsp;155</span></span></a><a href="#/all">All repairs</a></div>
 </footer>
 <script type="module">
 for (const r of document.querySelectorAll('.c-flast')) {

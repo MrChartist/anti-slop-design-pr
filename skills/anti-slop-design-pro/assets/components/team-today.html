@@ -3,31 +3,40 @@ id: team-today
 title: Who is on today
 use: a place where it matters who you meet: a salon, a surgery, a workshop, a small shop
 not: a team page for an office nobody visits, or hours nobody keeps up to date
-motion: names grow and shrink to their place when you change the day, 320ms
+motion: names grow and shrink to their place when you change the day, 420ms on a spring; each shift slides to its hours
 keys: the days are radios, arrows change them; every name on duty is a link to book with them
+picture: red-chair.webp, the chair you will sit in
 -->
 <style>
-.c-duty{container-type:inline-size}
-.c-duty .w{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
-.c-duty h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-duty fieldset{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:0;padding:0;border:0}
-.c-duty label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:650;border-radius:min(var(--radius-control),14px);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,currentColor 55%,transparent);cursor:pointer}.c-duty label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-duty label:has(:checked){background:var(--field-ink);color:var(--field)}.c-duty label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}.c-duty label:has(:checked):has(:focus-visible){outline-color:var(--field-ink)}
+.c-duty{container-type:inline-size;color:#2a1510;font-family:var(--font-body)}
+.c-duty .w{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3cqi,36px);padding:clamp(10px,1.4cqi,16px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(#f8e7dd,#f0d5c6)}
+.c-duty .see{position:relative;isolation:isolate;display:flex;align-items:end;min-height:min(78cqi,24rem);padding:clamp(18px,3cqi,32px);border-radius:calc(var(--r-l)*.72);corner-shape:var(--corner);overflow:hidden;color:#fff;background:#5a160c}
+.c-duty .see img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:58% 50%}.c-duty .see::after{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(50 8 2/.86))}
+.c-duty h3{margin:0;max-width:9ch;font:var(--display-weight) clamp(2.5rem,5.4cqi,4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-duty .on{display:grid;align-content:space-between;gap:clamp(20px,3cqi,32px);padding:0 clamp(8px,1cqi,12px) clamp(8px,1cqi,12px)}
 .c-duty ul{list-style:none;margin:0;padding:0;display:grid}
-.c-duty li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);border-top:1.5px solid color-mix(in oklab,currentColor 40%,transparent);transition:padding .32s var(--ease-move)}
-.c-duty li a,.c-duty li b{color:inherit;text-decoration:none;font:var(--display-weight) clamp(3rem,15cqi,7rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);transition:font-size .32s var(--ease-move)}
-.c-duty li a{padding:.08em 0 .12em}.c-duty li b{font-size:var(--text-3);letter-spacing:0;padding:.6rem 0}.c-duty li a:focus-visible{outline:3px solid currentColor;outline-offset:-2px}@media (hover:hover){.c-duty li a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}}
-.c-duty li span{text-align:right;font-variant-numeric:tabular-nums}.c-duty li small{display:block;font-size:inherit}
-.c-duty .here small::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;border-radius:50%;background:currentColor}
-.c-duty p{margin:0}
-@media (prefers-reduced-motion:reduce){.c-duty li,.c-duty li :is(a,b){transition:none}}
+.c-duty li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 18px;padding:10px 0 24px}
+.c-duty li:has(b){padding:3px 0;color:#7a4a3d}
+.c-duty li :is(a,b){color:inherit;text-decoration:none;font:var(--display-weight) clamp(3.2rem,8.6cqi,5.4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);transform-origin:0 50%;transition:font-size .42s var(--spring)}
+.c-duty li b{font-size:1.25rem;letter-spacing:0;padding:.55rem 0}.c-duty li a:focus-visible{outline:3px solid #2a1510;outline-offset:2px;border-radius:14px}@media (hover:hover){.c-duty li a:hover{color:#b3230a}}
+.c-duty li span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.c-duty li small{display:block;font-size:.9375rem;font-weight:500;color:#7a4a3d}
+/* The day from nine to seven, and the part of it this person is here */
+.c-duty li i{position:absolute;inset:auto 0 8px;height:8px;border-radius:99px;background:rgb(120 50 30/.14);box-shadow:inset 0 1px 2px rgb(90 30 10/.3)}
+.c-duty li i::before{content:"";position:absolute;inset:0 auto 0 calc(var(--a)*100%);width:calc(var(--n)*100%);border-radius:99px;background:linear-gradient(#ff6a45,#d42f0e);box-shadow:inset 0 1px 0 rgb(255 255 255/.5);transition:left .42s var(--ease-move),width .42s var(--ease-move)}
+.c-duty li:has(b) i{display:none}.c-duty .here i::after{content:"";position:absolute;left:calc(var(--t)*100%);top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.2),0 3px 8px rgb(80 20 0/.5)}
+.c-duty fieldset{display:grid;grid-template-columns:repeat(7,1fr);margin:0;padding:5px;border:0;border-radius:99px;background:rgb(120 50 30/.13);box-shadow:inset 0 2px 5px rgb(90 30 10/.26),0 1px 0 rgb(255 255 255/.7)}
+.c-duty label{position:relative;display:grid;place-items:center;min-height:48px;font-weight:600;border-radius:99px;cursor:pointer;transition:background-color .15s}.c-duty label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-duty label:has(:checked){background:linear-gradient(#fff,#fdf0e8);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(90 30 10/.16),0 6px 14px -4px rgb(90 30 10/.45)}.c-duty label:has(:focus-visible){outline:3px solid #2a1510;outline-offset:2px}
+@container (min-width:46rem){.c-duty .w{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}.c-duty .see{min-height:37rem}.c-duty .on{padding:clamp(8px,1.4cqi,16px) clamp(8px,1.8cqi,20px) 8px 0}}
+@media (prefers-reduced-motion:reduce){.c-duty li :is(a,b),.c-duty li i::before,.c-duty label{transition:none}}
 </style>
-<!-- data-week: Sunday first; hours, or nothing for a free day. One list is all there is to keep. -->
-<div class="c-duty"><div class="w"><h3></h3><ul></ul><fieldset aria-label="Day"></fieldset></div></div>
+<!-- PEOPLE: name, what they are good at, then the week, Sunday first: hours, or nothing for a free day. One list is all there is to keep. -->
+<div class="c-duty"><div class="w"><div class="see"><img src="pictures/red-chair.webp" alt="A high red armchair with a patterned cushion, waiting"><h3></h3></div><div class="on"><ul></ul><fieldset aria-label="Day"></fieldset></div></div></div>
 <script type="module">
 const PEOPLE = [['Ruth', 'cuts and colour', '||9-17|9-17|11-19|9-17|'], ['Omar', 'beards, short hair', '||9-13||11-19|9-17|9-15'], ['Ines', 'long hair, weddings', '||||11-19|11-19|9-15'], ['Tom', 'learning, half price', '||13-17|13-17|13-17||9-15']];
 for (const [k, r] of [...document.querySelectorAll('.c-duty')].entries()) {
   const ul = r.querySelector('ul'), h = r.querySelector('h3'), set = r.querySelector('fieldset'), lang = document.documentElement.lang || undefined, week = PEOPLE.map((p) => p[2].split('|').map((x) => x && x.split('-').map(Number)));
   const name = (d, w) => new Date(2023, 0, 1 + d).toLocaleDateString(lang, { weekday: w }), today = new Date().getDay(), open = (d) => week.some((w) => w[d]);
-  // Closed today? Then show the next day somebody is in, and say so.
+  /* Closed today? Then show the next day somebody is in, and say so. */
   let first = today; while (!open(first)) first = (first + 1) % 7;
   set.innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<label><input type="radio" name="duty-${k}" value="${d}" aria-label="${name(d, 'long')}"${d === first ? ' checked' : ''}>${name(d, 'short').slice(0, 2)}</label>`).join('');
   ul.innerHTML = PEOPLE.map(() => '<li></li>').join('');
@@ -38,9 +47,9 @@ for (const [k, r] of [...document.querySelectorAll('.c-duty')].entries()) {
     PEOPLE.forEach(([n, does], i) => {
       const li = ul.children[i], w = week[i], o = w[d], here = o && d === today && t >= o[0] && t < o[1]; let next = 1; while (!w[(d + next) % 7]) next++;
       const kind = o ? 'A' : 'B'; let el = li.querySelector('a,b');
-      // Keep the size it had for one frame, so the name grows from there instead of jumping.
-      if (!el || el.tagName !== kind) { const from = el && getComputedStyle(el).fontSize; li.innerHTML = `<${kind}>${n}</${kind}><span></span>`; el = li.firstChild; if (from) { el.style.fontSize = from; el.offsetWidth; el.style.fontSize = ''; } }
-      if (o) { el.href = '#duty-book'; el.setAttribute('aria-label', `Book with ${n}`); } li.className = here ? 'here' : '';
+      /* Keep the size it had for one frame, so the name grows from there instead of jumping. */
+      if (!el || el.tagName !== kind) { const from = el && getComputedStyle(el).fontSize; li.innerHTML = `<${kind}>${n}</${kind}><span></span><i aria-hidden="true"></i>`; el = li.firstChild; if (from) { el.style.fontSize = from; el.offsetWidth; el.style.fontSize = ''; } }
+      if (o) { el.href = '#duty-book'; el.setAttribute('aria-label', `Book with ${n}`); } li.className = here ? 'here' : ''; if (o) { li.style.setProperty('--a', (o[0] - 9) / 10); li.style.setProperty('--n', (o[1] - o[0]) / 10); li.style.setProperty('--t', Math.min(1, Math.max(0, (t - 9) / 10))); }
       li.querySelector('span').innerHTML = o ? `${o[0]}:00 to ${o[1]}:00<small>${here ? 'here now' : does}</small>` : `back on ${name((d + next) % 7, 'long')}`;
     });
   };

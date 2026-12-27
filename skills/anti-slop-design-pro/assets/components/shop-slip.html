@@ -1,0 +1,74 @@
+<!--
+id: shop-slip
+title: A receipt worth keeping
+use: after paying: what was bought, what it came to, and what can still be done about it
+not: a bill that is still to be paid
+motion: what is given back prints onto the end of the slip, 400ms, as the machine would
+keys: Tab goes send, give back, print; while giving back every line on the slip is a button
+picture: a table seen from above, with room for the slip
+-->
+<style>
+.c-shop-slip{--dim:rgb(0 0 0/.64);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body);line-height:1.4}
+.c-shop-slip *{box-sizing:border-box}.c-shop-slip [hidden]{display:none!important}.c-shop-slip p{margin:0}
+.c-shop-slip>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.c-shop-slip .in{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px;padding:clamp(24px,5cqi,54px) clamp(12px,3cqi,30px) clamp(12px,3cqi,30px)}
+.c-shop-slip button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:600;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Paper: white in any look, torn at the foot, lying on the table. */
+.c-shop-slip .paper{width:min(100%,24rem);filter:drop-shadow(0 1px 1px rgb(0 0 0/.3)) drop-shadow(0 16px 18px rgb(0 0 0/.32))}
+.c-shop-slip .slip{padding:32px clamp(18px,7cqi,30px) 44px;color:rgb(0 0 0/.9);background:linear-gradient(rgb(0 0 0/.05),#0000 30px),linear-gradient(98deg,#0000 60%,rgb(0 0 0/.035)),#fff;border-radius:3px 3px 0 0;font-variant-numeric:tabular-nums}
+.c-shop-slip .slip{-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/14px 7px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 50% 100%/14px 7px repeat-x}
+.c-shop-slip h2{margin:0;font:var(--display-weight) 2.1rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-shop-slip .date{margin:8px 0 20px;color:var(--dim);font-weight:500}
+.c-shop-slip ul{list-style:none;margin:0;padding:0}.c-shop-slip li{border-top:1px dashed rgb(0 0 0/.24)}
+.c-shop-slip .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;width:100%;padding:12px 0;font-weight:600;text-align:left}.c-shop-slip .line>:nth-child(2){text-align:right}.c-shop-slip .line small{font-size:var(--text-1);font-weight:500;color:var(--dim)}.c-shop-slip .line .back{text-align:right;font-weight:600;color:rgb(0 0 0/.9)}
+.c-shop-slip button.line{margin:0 -12px;padding:12px;width:calc(100% + 24px);border-radius:calc(var(--r-s)*.7);transition:background-color .15s}.c-shop-slip button.line[data-n]:not([data-n="0"]){background:rgb(0 0 0/.09)}@media (hover:hover){.c-shop-slip button.line:hover{background:rgb(0 0 0/.055)}}.c-shop-slip .slip button:focus-visible{outline:3px solid rgb(0 0 0/.9);outline-offset:-1px}
+.c-shop-slip dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0;padding:14px 0;border-top:1px dashed rgb(0 0 0/.24);font-weight:500;color:var(--dim)}.c-shop-slip dd{margin:0;text-align:right}
+.c-shop-slip .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0 4px;border-top:2px solid rgb(0 0 0/.9);font-weight:600}.c-shop-slip .sum b{font:var(--display-weight) 2.6rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-shop-slip .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.4,.1,.3,1)}.c-shop-slip .fold.on{grid-template-rows:1fr;visibility:visible}.c-shop-slip .fold>div{overflow:hidden;min-height:0}.c-shop-slip h3{margin:22px 0 10px;font:600 1rem/1.3 var(--font-body)}
+.c-shop-slip .code{display:block;width:100%;height:58px;margin-top:24px}.c-shop-slip .no{margin-top:8px;text-align:center;color:var(--dim);font-weight:500;letter-spacing:.16em}
+.c-shop-slip .pane{width:min(100%,24rem);display:grid;gap:10px;padding:clamp(18px,2.6cqi,26px);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:linear-gradient(rgb(0 0 0/.3) 0 0),var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-shop-slip .pane .t{font:var(--display-weight) 1.75rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-shop-slip .pane .s{min-height:2.8em;margin-bottom:4px;font-weight:500;color:rgb(255 255 255/.86);text-wrap:pretty}
+.c-shop-slip .b{display:grid;place-items:center;min-height:52px;padding:0 20px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.3);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3);text-align:center;transition:scale .35s var(--spring),background-color .15s}.c-shop-slip .b:active{scale:.97}@media (hover:hover){.c-shop-slip .b:hover{background:rgb(255 255 255/.16)}}.c-shop-slip .b.main{background:linear-gradient(#fff,rgb(255 255 255/.86));color:#000;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.3),0 14px 24px -12px rgb(0 0 0/.7)}.c-shop-slip .b[aria-disabled=true]{background:rgb(255 255 255/.2);color:#fff;box-shadow:none;cursor:default}
+.c-shop-slip .pane :is(button,input):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-shop-slip .acts,.c-shop-slip form{display:grid;gap:10px;margin:0}
+.c-shop-slip label{font-weight:600}.c-shop-slip input{width:100%;min-height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.34);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.18);color:#fff;font:500 1.0625rem var(--font-body)}
+@container (min-width:46rem){.c-shop-slip .in{grid-template-columns:minmax(0,1fr) 24rem;gap:clamp(24px,6cqi,80px);align-items:start;padding-right:clamp(24px,7cqi,76px)}.c-shop-slip .paper{grid-column:2;grid-row:1}.c-shop-slip .pane{grid-column:1;grid-row:1;align-self:end;width:min(100%,22rem)}}
+@media (prefers-reduced-motion:reduce){.c-shop-slip :is(.fold,.b,.line){transition:none}}
+@media (forced-colors:active){.c-shop-slip :is(.slip,.pane,.b){border:1px solid}}
+/* On paper only the slip is left, black on white, without its table. */
+@media print{.c-shop-slip{background:none;overflow:visible;color:#000}.c-shop-slip>img,.c-shop-slip .pane{display:none}.c-shop-slip .in{display:block;padding:0}.c-shop-slip .paper{width:88mm;margin:0 auto;filter:none;break-inside:avoid}.c-shop-slip .code{height:36px;margin-top:16px;break-after:avoid}.c-shop-slip .no{break-before:avoid}.c-shop-slip .slip{-webkit-mask:none;mask:none;background:none;padding:0}
+:root:has(.c-shop-slip[data-print]) body :not(:has(.c-shop-slip[data-print]),.c-shop-slip[data-print],.c-shop-slip[data-print] *){display:none!important}:root:has(.c-shop-slip[data-print]) :has(.c-shop-slip[data-print]){margin:0;padding:0;min-height:0}}
+</style>
+<section class="c-shop-slip" aria-labelledby="shop-slip-h"><img src="pictures/work-3.webp" alt="A pale wooden desk from above with a laptop, a tablet and a phone at one side">
+  <div class="in"><div class="paper"><div class="slip"><h2 id="shop-slip-h">Paper and desk</h2><p class="date"></p><ul class="got"></ul><dl></dl><p class="sum"><span></span><b></b></p>
+      <div class="fold"><div><h3></h3><ul class="gave"></ul><p class="sum"><span>Back to your card</span><b></b></p></div></div>
+      <svg class="code" preserveAspectRatio="none" role="img"></svg><p class="no"></p></div></div>
+    <div class="pane"><p class="t"></p><p class="s" role="status"></p>
+      <div class="acts"><button class="b main send" type="button">Send it again</button><button class="b give" type="button">Give something back</button><button class="b print" type="button">Print it</button></div>
+      <form class="mail" novalidate hidden><label for="shop-slip-m">Where should it go?</label><input id="shop-slip-m" type="email" autocomplete="email" inputmode="email" value="you@example.com"><button class="b main" type="submit">Send</button><button class="b no2" type="button">Never mind</button></form>
+      <div class="acts giving" hidden><button class="b main do" type="button"></button><button class="b no2" type="button">Keep everything</button></div></div></div>
+</section>
+<script type="module">
+// A sample receipt: name, what it is, how many, cents for one. The prices hold TAX per cent; sending costs SEND.
+const GOT = [['Large white mug', 'Holds half a litre', 1, 1450], ['Ruled notebook', '160 pages', 2, 1200], ['Brushed pen', 'Takes any refill', 1, 1900], ['Pencils, a dozen', 'Soft, unpainted', 1, 780]], TAX = 20, SEND = 490, NO = '20481', DAYS = 30;
+// Code 39: nine bars and gaps a figure, three of them wide. It scans.
+const BARS = { 0: 'nnnwwnwnn', 1: 'wnnwnnnnw', 2: 'nnwwnnnnw', 3: 'wnwwnnnnn', 4: 'nnnwwnnnw', 5: 'wnnwwnnnn', 6: 'nnwwwnnnn', 7: 'nnnwnnwnw', 8: 'wnnwnnwnn', 9: 'nnwwnnwnn', '*': 'nwnnwnwnn' };
+for (const s of document.querySelectorAll('.c-shop-slip')) {
+  const $ = (q) => s.querySelector(q), lang = document.documentElement.lang || undefined, money = (c) => new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR' }).format(c / 100), long = (d) => d.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }), bought = new Date(), last = new Date(bought); last.setDate(last.getDate() + DAYS); bought.setDate(bought.getDate() - 2);
+  const back = GOT.map(() => 0), pick = GOT.map(() => 0), goods = GOT.reduce((a, g) => a + g[2] * g[3], 0), sum = goods + SEND, tax = Math.round(sum * TAX / (100 + TAX)), gone = (l) => l.reduce((a, n, i) => a + n * GOT[i][3], 0); let mode = '';
+  $('.date').textContent = `${long(bought)}. A sample.`; $('dl').innerHTML = `<dt>Sending it</dt><dd>${money(SEND)}</dd><dt>Tax, ${TAX}%, already in</dt><dd>${money(tax)}</dd>`; $('.sum span').textContent = 'Paid by card'; $('.sum b').textContent = money(sum); $('.no').textContent = NO; $('.code').setAttribute('aria-label', `Bar code, order ${NO}`);
+  let x = 0, d = ''; for (const c of `*${NO}*`) { [...BARS[c]].forEach((b, i) => { const w = b === 'w' ? 3 : 1; if (i % 2 === 0) d += `M${x} 0h${w}v10h${-w}z`; x += w; }); x += 1; } $('.code').setAttribute('viewBox', `0 0 ${x - 1} 10`); $('.code').innerHTML = `<path d="${d}" fill="currentColor"/>`;
+  const line = ([n, w, k, c], i) => { const left = k - back[i], on = mode === 'give' && left > 0, tag = on ? 'button' : 'div'; return `<li><${tag} class="line"${on ? ` type="button" data-i="${i}" data-n="${pick[i]}"` : ''}><span>${n}${k > 1 ? ` × ${k}` : ''}</span><span>${money(k * c)}</span><small>${w}${k > 1 ? `, ${money(c)} each` : ''}</small><small class="back">${on && pick[i] ? `${left > 1 ? `${pick[i]} of ${left} ` : ''}${pick[i] > 1 ? 'go' : 'goes'} back` : back[i] ? `${k > 1 ? `${back[i]} ` : ''}given back` : ''}</small></${tag}></li>`; };
+  const draw = (text) => {
+    $('.got').innerHTML = GOT.map(line).join(''); const all = gone(back), sel = gone(pick), rest = GOT.some((g, i) => g[2] > back[i]);
+    $('.fold').classList.toggle('on', all > 0); if (all) { $('h3').textContent = `Given back, ${long(new Date())}`; $('.gave').innerHTML = GOT.map((g, i) => back[i] ? `<li><div class="line"><span>${g[0]}${back[i] > 1 ? ` × ${back[i]}` : ''}</span><span>−${money(back[i] * g[3])}</span></div></li>` : '').join(''); $('.fold .sum b').textContent = money(all); }
+    $('.pane .t').textContent = mode === 'give' ? 'Press what goes back' : mode === 'mail' ? 'A copy for your letters' : all ? `${money(sum - all)} in the end` : 'Paid, and all yours'; $('.pane .s').textContent = text || (mode === 'give' ? 'On the slip. A thing you have two of can be pressed twice.' : mode === 'mail' ? 'The same slip, as it stands now.' : `Anything can come back until ${long(last)}.`);
+    $('.acts').hidden = !!mode; $('.mail').hidden = mode !== 'mail'; $('.giving').hidden = mode !== 'give'; $('.give').hidden = !rest; $('.do').textContent = sel ? `Give back for ${money(sel)}` : 'Nothing pressed yet'; $('.do').ariaDisabled = String(!sel);
+  };
+  const to = (m, text, focus) => { mode = m; pick.fill(0); draw(text); $(focus)?.focus({ preventScroll: true }); };
+  $('.send').onclick = () => { to('mail', '', '#shop-slip-m'); $('#shop-slip-m').select(); }; $('.give').onclick = () => to('give', '', 'button.line'); s.querySelectorAll('.no2').forEach((b) => { b.onclick = () => to('', '', mode === 'give' ? '.give' : '.send'); });
+  $('.got').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; pick[i] = (pick[i] + 1) % (GOT[i][2] - back[i] + 1); const sel = gone(pick); draw(sel ? `${money(sel)} comes back to your card.` : ''); s.querySelector(`button.line[data-i="${i}"]`).focus({ preventScroll: true }); };
+  $('.do').onclick = () => { const sel = gone(pick); if (!sel) return; pick.forEach((n, i) => { back[i] += n; }); s.dispatchEvent(new CustomEvent('giveback', { bubbles: true, detail: { sum: sel, things: GOT.flatMap((g, i) => pick[i] ? [[g[0], pick[i]]] : []) } })); to('', `${money(sel)} is on its way to your card. Show the code at any post counter.`, '.send'); };
+  $('.mail').onsubmit = (e) => { e.preventDefault(); const m = $('#shop-slip-m'), v = m.value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { $('.pane .s').textContent = v ? 'That address is missing a piece. Is there an @ and a dot?' : 'Which address should it go to?'; m.setAttribute('aria-invalid', 'true'); m.focus(); return; } m.removeAttribute('aria-invalid'); to('', `Sent to ${v}. A sample: nothing really left.`, '.send'); };
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode) { e.stopPropagation(); to('', '', mode === 'give' ? '.give' : '.send'); } });
+  $('.print').onclick = () => { s.dataset.print = ''; const done = () => { delete s.dataset.print; }; addEventListener('afterprint', done, { once: true }); print(); }; draw();
+}
+</script>

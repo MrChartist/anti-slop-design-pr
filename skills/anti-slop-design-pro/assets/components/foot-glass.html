@@ -1,0 +1,30 @@
+<!--
+id: foot-glass
+title: A pane of glass at the foot of a landscape
+use: the last thing on a quiet page: a hotel, a journal, a tool that wants to look calm
+not: a page that already ended with a picture, or more than twelve links
+motion: the mountain sinks slowly behind the glass as the page ends; nothing else moves
+keys: links in reading order
+picture: place-8.webp, a white mountain under a purple sky
+-->
+<style>
+.c-foot-glass{container-type:inline-size;color:#fff;font-family:var(--font-body)}
+.c-foot-glass .w{position:relative;isolation:isolate;display:grid;align-content:end;min-height:clamp(45rem,74cqi,52rem);padding:clamp(10px,1.8cqi,20px);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);overflow:clip;background:#2b2440}
+.c-foot-glass .w>img{position:absolute;inset:-6% 0 0;z-index:-1;width:100%;height:106%;object-fit:cover;object-position:50% 30%}
+.c-foot-glass .pane{display:grid;gap:clamp(30px,5cqi,60px);padding:clamp(24px,3.8cqi,42px) clamp(18px,3.4cqi,40px) clamp(12px,1.6cqi,18px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(160deg,rgb(255 255 255/.2),rgb(255 255 255/.03) 42%),rgb(28 20 48/.36);box-shadow:var(--glass-edge),0 40px 60px -34px rgb(10 4 24/.8);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.c-foot-glass h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.5rem,7cqi,4.8rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-glass nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}.c-foot-glass h3{margin:0 0 4px;font-size:.9375rem;font-weight:500;color:rgb(255 255 255/.82)}.c-foot-glass ul{margin:0;padding:0;list-style:none}
+.c-foot-glass a{display:inline-grid;align-items:center;min-height:44px;color:inherit;font-size:1.0625rem;font-weight:600;text-decoration:none}@media (hover:hover){.c-foot-glass a:hover{text-decoration:underline;text-underline-offset:.3em}}.c-foot-glass a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.c-foot-glass .last{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-top:8px;border-top:1px solid rgb(255 255 255/.24);font-size:.9375rem;font-weight:500}.c-foot-glass .last p{margin:0;min-height:44px;display:grid;align-items:center}.c-foot-glass .last a{font-size:inherit;font-weight:500;margin-left:20px}.c-foot-glass .last a:first-child{margin-left:0}
+@container (min-width:52rem){.c-foot-glass .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:32px;align-items:start}.c-foot-glass nav{grid-template-columns:repeat(3,auto);justify-content:space-between}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.c-foot-glass .w>img{animation:c-foot-glass-sink linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes c-foot-glass-sink{from{transform:translateY(-5%)}to{transform:none}}}}
+@container (max-width:52rem){.c-foot-glass .top{display:grid;gap:30px}}
+@media (forced-colors:active){.c-foot-glass .pane{background:Canvas}}
+@media (prefers-reduced-motion:reduce){.c-foot-glass .w>img{transform:none}}
+</style>
+<footer class="c-foot-glass"><div class="w">
+  <img src="pictures/place-8.webp" alt="A snow-covered mountain under a purple evening sky">
+  <div class="pane"><div class="top"><h2>Come up when it is quiet</h2>
+    <nav aria-label="Foot of the page"><div><h3>Sleep</h3><ul><li><a href="#/rooms">Nine rooms</a></li><li><a href="#/hut">The upper hut</a></li><li><a href="#/dates">Free nights</a></li></ul></div><div><h3>Go</h3><ul><li><a href="#/train">By train</a></li><li><a href="#/snow">Snow today</a></li><li><a href="#/guide">With a guide</a></li></ul></div><div><h3>Ask</h3><ul><li><a href="tel:01632960177">01632 960 177</a></li><li><a href="mailto:desk@example.com">desk@example.com</a></li></ul></div></nav></div>
+    <div class="last"><p>Open from 12 December to Easter Monday</p><p><span><a href="#/privacy">Privacy</a><a href="#/imprint">Who runs this</a></span></p></div></div>
+</div></footer>

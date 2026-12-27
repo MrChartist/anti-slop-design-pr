@@ -1,0 +1,47 @@
+<!--
+id: foot-app
+title: One line under an app, with the state of the service
+use: under a tool people have open all day; the dot tells the truth and opens the details
+not: a page that sells something, or a dot that is always green
+motion: the panel grows out of the dot, 260ms; a dot that means trouble does not blink
+keys: Enter opens the panel, Escape closes it and gives the focus back
+-->
+<style>
+.c-foot-app{container-type:inline-size;position:relative;color:var(--ink);font-family:var(--font-body)}
+.c-foot-app .line{display:flex;align-items:center;gap:4px;min-height:60px;padding:6px 8px;border-radius:min(calc(var(--radius-control) + 6px),99px);background:var(--surface);box-shadow:var(--soft-edge),var(--soft-over);font-size:.9375rem;font-weight:500}
+.c-foot-app .line>:is(a,button),.c-foot-app .line .rest a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:inherit;font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}@media (hover:hover){.c-foot-app .line :is(a,button):hover{background:color-mix(in oklab,var(--ink) 7%,#0000)}}.c-foot-app :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.c-foot-app .state{font-weight:600;anchor-name:--foot-app-dot}
+/* Three states, three shapes: the colour is not alone. */
+.c-foot-app .dot{flex:none;width:14px;height:14px;border-radius:50%;background:linear-gradient(rgb(255 255 255/.4),#0000),var(--good);box-shadow:inset 0 -1px 2px rgb(0 0 0/.3),0 0 0 3px color-mix(in oklab,var(--good) 22%,#0000)}.c-foot-app .dot[data-s=slow]{border-radius:4px;rotate:45deg;background:linear-gradient(rgb(255 255 255/.3),#0000),oklch(from var(--wrong) .76 .16 72);box-shadow:none}.c-foot-app .dot[data-s=down]{border-radius:3px;background:linear-gradient(rgb(255 255 255/.25),#0000),var(--wrong);box-shadow:none}
+.c-foot-app .rest{display:flex;margin-left:auto}.c-foot-app .saved{padding:0 14px;color:color-mix(in oklab,var(--ink) 78%,var(--surface));font-variant-numeric:tabular-nums}
+.c-foot-app [popover]{position:fixed;inset:auto;margin:0;width:min(25rem,calc(100vw - 32px));padding:22px 22px 12px;border:0;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--surface);box-shadow:var(--soft-edge),0 30px 60px -20px rgb(0 0 0/.5),0 8px 18px -8px rgb(0 0 0/.3);transform-origin:var(--ox,40px) 100%;transition:opacity .16s,scale .3s var(--spring),display .3s allow-discrete,overlay .3s allow-discrete;opacity:0;scale:.86}.c-foot-app [popover]:popover-open{opacity:1;scale:1}@starting-style{.c-foot-app [popover]:popover-open{opacity:0;scale:.86}}
+.c-foot-app h2{margin:0;font:var(--display-weight) 1.75rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-foot-app .why{margin:8px 0 14px;font-weight:500;line-height:1.5}
+.c-foot-app ul{margin:0;padding:0;list-style:none}.c-foot-app li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:46px;font-weight:600;border-top:1px solid var(--line)}.c-foot-app li small{font-size:.9375rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-foot-app .more{display:grid;align-items:center;min-height:48px;margin-top:4px;color:inherit;font-weight:600;text-underline-offset:.3em;border-top:1px solid var(--line)}
+/* Something to write in, so that the line has something to say. */
+.c-foot-app textarea{display:block;width:100%;min-height:clamp(15rem,30cqi,19rem);margin:0 0 14px;padding:clamp(20px,3.6cqi,40px);border:0;border-radius:var(--r-l);corner-shape:var(--corner);background:color-mix(in oklab,var(--ink) 5%,var(--ground));box-shadow:var(--well-edge);color:inherit;font:var(--display-weight) clamp(1.5rem,3.7cqi,2.6rem)/1.24 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);resize:none}.c-foot-app textarea:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+/* Only to look at the three states; take it out. */
+.c-foot-app .try{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:center;margin:0 0 14px;padding:0;border:0;font-weight:500}.c-foot-app .try legend{float:left;margin-right:8px;color:var(--muted)}.c-foot-app .try label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}.c-foot-app .try label:has(:checked){background:color-mix(in oklab,var(--ink) 9%,#0000);box-shadow:var(--well-edge)}.c-foot-app .try input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-foot-app .try label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+@container (max-width:44rem){.c-foot-app .saved,.c-foot-app .rest a:not(.keep){display:none}}
+@media (forced-colors:active){.c-foot-app .dot{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-foot-app [popover]{transition:none}}
+</style>
+<div class="c-foot-app">
+  <fieldset class="try"><legend>See it with</legend><label><input type="radio" name="foot-app" value="fine" checked>all well</label><label><input type="radio" name="foot-app" value="slow">something slow</label><label><input type="radio" name="foot-app" value="down">something down</label></fieldset>
+  <textarea aria-label="Note" spellcheck="false">Ask the night baker about Thursday. Two trays, not three. And somebody has to tell Ada.</textarea>
+  <footer class="line"><button type="button" class="state" aria-expanded="false"><i class="dot"></i><span></span></button><span class="saved" role="status"></span><div class="rest"><a href="#/keys">Keys</a><a href="#/changes">What changed</a><a class="keep" href="#/help">Help</a></div></footer>
+  <div popover role="dialog" aria-label="State of the service"><h2></h2><p class="why"></p><ul></ul><a class="more" href="#/status">The last ninety days</a></div>
+</div>
+<script type="module">
+/* What your own service would answer. For each part: name, state, what to say. */
+const STATE = { fine: ['All well', 'Everything works', 'Nothing has been wrong for 41 days.', [['Writing and saving', 'fine', '80 ms'], ['Search', 'fine', '120 ms'], ['Export', 'fine', '2 s']]], slow: ['Export is slow', 'Export is slow', 'Files take about four minutes instead of two seconds. They do arrive. We are on it since 14:05.', [['Writing and saving', 'fine', '80 ms'], ['Search', 'fine', '130 ms'], ['Export', 'slow', '4 min']]], down: ['Saving is down', 'You cannot save right now', 'What you write stays in this window and is saved as soon as we are back. Do not close it. Next word from us at 14:30.', [['Writing and saving', 'down', 'since 14:12'], ['Search', 'fine', '110 ms'], ['Export', 'slow', '4 min']]] };
+for (const [k, s] of [...document.querySelectorAll('.c-foot-app')].entries()) {
+  const b = s.querySelector('.state'), pop = s.querySelector('[popover]'), saved = s.querySelector('.saved'), all = [...s.querySelectorAll('.try input')], note = s.querySelector('textarea'); let state = 'fine', wait; all.forEach((r) => { r.name = `foot-app-${k}`; }); pop.id = `foot-app-${k}`; b.popoverTargetElement = pop;
+  const draw = (n) => { state = n; clearTimeout(wait); const [short, head, why, part] = STATE[n]; b.querySelector('.dot').dataset.s = n; b.querySelector('span').textContent = short; pop.querySelector('h2').textContent = head; pop.querySelector('.why').textContent = why; pop.querySelector('ul').innerHTML = part.map(([p, q, t]) => `<li><i class="dot" data-s="${q}"></i>${p}<small>${t}</small></li>`).join(''); saved.textContent = n === 'down' ? 'Not saved since 14:12' : 'Saved a moment ago'; };
+  note.addEventListener('input', () => { if (state === 'down') return; saved.textContent = 'Saving'; clearTimeout(wait); wait = setTimeout(() => { saved.textContent = `Saved at ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`; }, 700); });
+  /* Above the dot, and never out of the window. */
+  const put = () => { const r = b.getBoundingClientRect(), w = pop.offsetWidth, x = Math.max(16, Math.min(r.left, innerWidth - w - 16)), up = r.top > pop.offsetHeight + 20; pop.style.left = `${x}px`; pop.style.top = `${up ? r.top - pop.offsetHeight - 12 : Math.min(r.bottom + 12, innerHeight - pop.offsetHeight - 16)}px`; pop.style.setProperty('--ox', `${r.left + 21 - x}px`); };
+  pop.addEventListener('toggle', (e) => { const on = e.newState === 'open'; b.ariaExpanded = on; if (on) { put(); addEventListener('scroll', put, { passive: true }); addEventListener('resize', put); } else { removeEventListener('scroll', put); removeEventListener('resize', put); } }); pop.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') requestAnimationFrame(put); });
+  s.querySelector('.try').addEventListener('change', (e) => draw(e.target.value)); draw('fine');
+}
+</script>

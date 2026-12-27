@@ -1,0 +1,64 @@
+<!--
+id: shop-says
+title: Reviews, the doubt as loud as the praise
+use: a thing with a dozen reviews or more, where people look for the reason not to buy
+not: invented praise; put your own in SAID or leave the part out
+motion: the bars grow once from the left, 500ms; filtered reviews come in where they stand, 220ms
+keys: each bar is a button that keeps only that mark, pressed again it lets go; the helpful buttons follow
+picture: the thing itself against a plain wall; never a person beside words they did not say
+-->
+<style>
+.c-shop-says{container-type:inline-size;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink);font-family:var(--font-body);line-height:1.45}
+.c-shop-says *{box-sizing:border-box}.c-shop-says [hidden]{display:none!important}.c-shop-says p{margin:0}
+.c-shop-says button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.c-shop-says button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-shop-says .see{position:relative;isolation:isolate;overflow:hidden;color:rgb(0 0 0/.88);min-height:50cqi;padding:clamp(20px,4cqi,42px);background:#fff}
+/* The wall is made longer with its own reflection, so the figures have it to themselves. */
+.c-shop-says .see>img{position:absolute;z-index:-1;right:0;bottom:0;width:84cqi;height:56cqi;max-width:none}.c-shop-says .see>.wall{right:calc(84cqi - 1px);scale:-1 1}
+.c-shop-says .top{width:min(100%,19rem)}
+.c-shop-says h2{margin:0;font:600 1.125rem/1.3 var(--font-body)}
+.c-shop-says .big{display:flex;align-items:flex-end;gap:14px;margin:10px 0 16px}.c-shop-says .big b{font:var(--display-weight) clamp(6rem,14cqi,8.5rem)/.78 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}.c-shop-says .big span{font-weight:500;line-height:1.3;padding-bottom:2px;white-space:nowrap}
+.c-shop-says .bars{display:grid;margin:0 -10px}
+.c-shop-says .bars button{display:grid;grid-template-columns:3.6em 1fr 1.6em;align-items:center;gap:12px;min-height:44px;padding:0 10px;border-radius:calc(var(--r-s)*.7);corner-shape:var(--corner);font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .15s,opacity .2s}.c-shop-says .bars button:focus-visible{outline-color:rgb(0 0 0/.88)}
+.c-shop-says .bars i{display:block;height:10px;border-radius:9px;background:rgb(0 0 0/.12);box-shadow:inset 0 1px 2px rgb(0 0 0/.18),0 1px 0 rgb(255 255 255/.7)}.c-shop-says .bars i::before{content:"";display:block;width:var(--at);height:100%;border-radius:9px;background:rgb(0 0 0/.85);animation:c-shop-says-grow .5s var(--ease-out)}@keyframes c-shop-says-grow{from{width:0}}
+.c-shop-says .bars span:last-child{text-align:right}.c-shop-says .bars:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.62}.c-shop-says .bars [aria-pressed=true]{background:rgb(255 255 255/.72);box-shadow:0 0 0 .5px rgb(0 0 0/.12),0 6px 14px -8px rgb(0 0 0/.4)}
+@media (hover:hover){.c-shop-says .bars button:hover{background:rgb(255 255 255/.5)}}
+.c-shop-says .body{padding:clamp(20px,4cqi,42px)}
+.c-shop-says .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:clamp(28px,5cqi,64px)}
+.c-shop-says h3{margin:0 0 14px;font-weight:600;font-size:1rem;color:var(--muted)}
+.c-shop-says blockquote{margin:0;font:var(--display-weight) clamp(1.35rem,2.7cqi,1.75rem)/1.24 var(--font-display);letter-spacing:-.022em;text-wrap:pretty}
+.c-shop-says article{display:grid;align-content:start;gap:12px;animation:c-shop-says-in .22s var(--ease-out)}@keyframes c-shop-says-in{from{opacity:0;translate:0 8px}}
+.c-shop-says .by{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--muted);font-weight:500}.c-shop-says .by b{color:var(--ink);font-weight:600}
+.c-shop-says .m{display:inline-flex;gap:3px;color:var(--ink)}.c-shop-says .m svg{width:16px;height:16px;fill:currentColor}.c-shop-says .m .no{opacity:.2}
+.c-shop-says .up{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;color:var(--ink);justify-self:start;transition:scale .35s var(--spring)}.c-shop-says .up:active{scale:.95;box-shadow:var(--soft-down)}.c-shop-says .up[aria-pressed=true]{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-shop-says .list{display:grid;gap:26px;margin-top:clamp(26px,4cqi,40px);padding-top:clamp(22px,3.4cqi,34px);border-top:1px solid var(--line)}.c-shop-says .list article{grid-template-columns:minmax(0,1fr) auto;gap:6px 20px}.c-shop-says .list p{grid-column:1;max-width:62ch;font-size:1.0625rem;text-wrap:pretty}.c-shop-says .list .by{grid-column:1}.c-shop-says .list .up{grid-column:2;grid-row:1/3;align-self:center}
+.c-shop-says .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-top:26px;color:var(--muted);font-weight:500}
+@container (max-width:40rem){.c-shop-says .see{min-height:0;padding-bottom:70cqi}.c-shop-says .see>.wall{display:none}.c-shop-says .see>img{width:112cqi;height:74.7cqi;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.c-shop-says .see{background:color-mix(in oklab,#fff,#000 9%)}.c-shop-says .top{width:100%}.c-shop-says .list article{grid-template-columns:minmax(0,1fr)}.c-shop-says .list .up{grid-column:1;grid-row:auto;margin-top:6px}}
+@media (prefers-reduced-motion:reduce){.c-shop-says :is(article,.bars i::before){animation:none}.c-shop-says :is(.up,.bars button){transition:none}}
+@media (forced-colors:active){.c-shop-says .bars i::before{background:CanvasText}.c-shop-says [aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+<section class="c-shop-says" aria-labelledby="shop-says-h">
+  <div class="see"><img src="pictures/made-8.webp" alt="A black town bicycle with a leather saddle leaning on a white wall"><img class="wall" src="pictures/made-8.webp" alt=""><div class="top"><h2 id="shop-says-h">The town bicycle</h2><p class="big"><b></b><span></span></p><div class="bars" role="group" aria-label="Keep only one mark"></div></div></div>
+  <div class="body"><div class="two"></div><div class="list"></div><div class="foot"><span role="status"></span><button class="up more" type="button"></button></div></div>
+</section>
+<script type="module">
+// SAMPLE reviews, written for this page: mark, who, how long they have had it, words, how many it helped. The average, the bars and the two on top are worked out from them.
+const SAID = [[5, 'Ines', 'two years', 'I sold the car in the first winter. Nothing about the bicycle asked me to; it was just always quicker.', 41], [3, 'Marek', 'five months', 'A lovely thing to ride and a poor thing to park. No stand, no lights, and the saddle needs a cover when it rains.', 63], [5, 'Theo', 'a year', 'Rides like a much dearer one. The leather took a month to forgive me.', 22], [4, 'Sunniva', 'eight months', 'Quiet, light on the stairs. One spoke in the first week, mended for nothing.', 18], [5, 'Bilal', 'three months', 'It goes, it stops, it looks right in the hall.', 12], [4, 'Pilar', 'a year', 'Buy the mudguards with it. I did not, and my back can tell you.', 34], [2, 'Jonna', 'six weeks', 'Two gears are not enough where I live. Fine by the river, no good on our hill.', 29], [5, 'Ola', 'four years', 'Fourth summer, third pair of tyres, first bicycle.', 15], [4, 'Renée', 'half a year', 'The frame runs large. I am 1.64 and took the smallest.', 26], [5, 'Kofi', 'two months', 'My daughter has asked for the same one. She is nine.', 9], [1, 'Wim', 'three weeks', 'Came with a bent wheel. The new one took eleven days, and eleven days is a long walk.', 17], [4, 'Aino', 'ten months', 'Good in snow with other tyres.', 7]];
+for (const s of document.querySelectorAll('.c-shop-says')) {
+  const $ = (q) => s.querySelector(q), N = SAID.length, lang = document.documentElement.lang || undefined, mine = new Set(), kind = SAID.filter((r) => r[0] > 3).sort((a, b) => b[4] - a[4])[0], doubt = SAID.filter((r) => r[0] < 4).sort((a, b) => b[4] - a[4])[0], WORD = ['', 'one', 'two', 'three', 'four', 'five']; let only = 0, all = false;
+  const star = (on) => `<svg viewBox="0 0 24 24"${on ? '' : ' class="no"'} aria-hidden="true"><path d="M12 2.800l2.800 6 6.500.8-4.800 4.500 1.300 6.500L12 17.300l-5.800 3.300 1.300-6.500L2.700 9.600l6.500-.8z"/></svg>`, marks = (m) => `<span class="m" role="img" aria-label="${m} of 5">${[1, 2, 3, 4, 5].map((i) => star(i <= m)).join('')}</span>`;
+  $('.big b').textContent = (SAID.reduce((a, r) => a + r[0], 0) / N).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); $('.big span').innerHTML = `of 5, from<br>${N} sample reviews`;
+  const count = (m) => SAID.filter((r) => r[0] === m).length, top = Math.max(...[1, 2, 3, 4, 5].map(count));
+  $('.bars').innerHTML = [5, 4, 3, 2, 1].map((m) => `<button type="button" data-m="${m}" aria-pressed="false" aria-label="Only ${WORD[m]}: ${count(m)} reviews"><span>${m} of 5</span><i style="--at:${count(m) / top * 100}%"></i><span>${count(m)}</span></button>`).join('');
+  const up = (r) => `<button class="up" type="button" data-r="${SAID.indexOf(r)}" aria-pressed="${mine.has(r)}" aria-label="This helped me: ${r[1]}">${mine.has(r) ? 'Helped you' : 'Helped'} <span>${r[4] + mine.has(r)}</span></button>`, by = (r) => `<div class="by">${marks(r[0])}<b>${r[1]}</b><span>has had it ${r[2]}</span></div>`;
+  $('.two').innerHTML = [['The praise that helped most', kind], ['The doubt that helped most', doubt]].map(([h, r]) => `<article><h3>${h}</h3><blockquote>${r[3]}</blockquote>${by(r)}${up(r)}</article>`).join('');
+  const draw = () => {
+    const rest = SAID.filter((r) => only ? r[0] === only : r !== kind && r !== doubt), shown = all || only ? rest : rest.slice(0, 3); $('.two').hidden = !!only; $('.list').style.cssText = only ? 'margin-top:0;padding-top:0;border:0' : '';
+    $('.list').innerHTML = shown.map((r) => `<article><p>${r[3]}</p>${by(r)}${up(r)}</article>`).join(''); s.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.m === only));
+    $('.foot span').textContent = only ? `${count(only)} of ${N} gave it ${WORD[only]}` : `${shown.length + 2} of ${N} shown. All of them are samples.`; const more = $('.more'); more.hidden = !only && all; more.textContent = only ? `Show all ${N}` : `Read the other ${rest.length - shown.length}`;
+  };
+  s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.m) { only = only === +b.dataset.m ? 0 : +b.dataset.m; draw(); }
+    else if (b.dataset.r) { const r = SAID[b.dataset.r]; mine.has(r) ? mine.delete(r) : mine.add(r); b.setAttribute('aria-pressed', mine.has(r)); b.innerHTML = `${mine.has(r) ? 'Helped you' : 'Helped'} <span>${r[4] + mine.has(r)}</span>`; }
+    else { const was = s.querySelectorAll('.list article').length; if (only) { only = 0; draw(); $('[data-m="5"]').focus({ preventScroll: true }); } else { all = true; draw(); s.querySelectorAll('.list .up')[was]?.focus({ preventScroll: true }); } } }); draw();
+}
+</script>
