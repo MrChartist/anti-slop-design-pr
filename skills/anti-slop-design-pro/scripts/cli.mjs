@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -9,6 +9,8 @@ import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
 import { components, component, componentsPage, listText } from './lib/components.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
+import { match, matchText } from './lib/match.mjs';
+import { toDesign, designHere } from './lib/designmd.mjs';
 import { keep, kept, keepText, keptText } from './lib/keep.mjs';
 import { USES, use, useOf, useText, usesList } from './lib/uses.mjs';
 import { readLikes, addLike, dropLike, worn, likeText, askText } from './lib/like.mjs';
@@ -36,6 +38,8 @@ const HELP = `antislop <command>
   keep <url|file>         before editing a page that works: remembers its words, looks and places, and what each button does
   kept <url|file>         after: what is broken, and what changed that nobody asked for. --asked "#pricing" names the part
                           that was meant to change
+  design-md <page|house>  write DESIGN.md, the open format other tools read. One already here settles the look for direct
+  match <page> [file]     does the page use only the colours, typefaces and corners in DESIGN.md?
   use [kind]              what a kind of page owes its visitor, three good ways to do it, what goes wrong (booking, dashboard…)
   like <name|url|picture> a reference: photographs it and reads its system; --for "colour, type, shape, motion, layout, feel"
                           says which part to take. Several can each lend one. No name shows them, or what to ask
@@ -71,7 +75,7 @@ const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] 
 
 const commands = {
   async direct() {
-    const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), likes: worn(readLikes()) }, readLog(), readCalibration());
+    const r = direct({ subject: rest.join(' '), mode: o.mode, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), house: o.house ?? designHere(), likes: worn(readLikes()) }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
     print(o.json ? r : researchBrief(readResearch()) + knownText(r.mode) + directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`);
@@ -118,6 +122,12 @@ const commands = {
   },
   async keep() { const r = await keep(rest[0], { as: o.as }); print(o.json ? r : keepText(r)); },
   async kept() { const r = await kept(rest[0], { as: o.as, asked: o.asked }); print(o.json ? { ...r, looks: r.looks.map((g) => ({ ...g, in: [...g.in], items: [...g.items] })), moved: r.moved.map((m) => ({ ...m, items: [...m.items], sizes: [...m.sizes] })) } : keptText(r)); if (r.broken.length || (o.asked && !r.clean)) process.exitCode = 1; },
+  async 'design-md'() {
+    const what = rest[0]; if (!what) return void print('antislop design-md <a page, an address, or a house>   writes DESIGN.md, which other tools and agents read.\nA DESIGN.md already here is used by `direct` without asking.');
+    let h; try { h = house(what); } catch { const { adopt } = await import('./lib/adopt.mjs'); h = await adopt(what, { name: o.save || o.as }); } const text = toDesign(h, { name: o.save || o.as }), to = o.out || 'DESIGN.md';
+    if (existsSync(to)) return void print(`${to} is already here and was left alone. Give another name with --out, or merge this by hand:\n\n${text}`); writeFileSync(to, text); print(`Wrote ${to}. Its words are a start: add what only this project would say.`);
+  },
+  async match() { const r = await match(rest[0], rest[1]); print(o.json ? r : matchText(r)); if (r.strays.length) process.exitCode = 1; },
   use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
   async like() {
     if (rest[0] === 'drop') return print(`Dropped ${dropLike(rest[1]).id}.`);

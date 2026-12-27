@@ -15,7 +15,7 @@ async function shared(client) {
   assert.match(body(await client.callTool({ name: 'antislop_lint', arguments: { code, filename: 'a.html' } })), /costume drift 1\d\/7/i);
   assert.match(body(await client.callTool({ name: 'antislop_rules', arguments: { query: 'eyebrow' } })), /Fine if/);
   assert.match(body(await client.callTool({ name: 'antislop_guide', arguments: { chapter: 'workflow' } })), /^# On Purpose/);
-  const { resources } = await client.listResources(); assert.equal(resources.length, 14); assert.match((await client.readResource({ uri: 'antislop://guide/copy' })).contents[0].text, /# Words/);
+  const { resources } = await client.listResources(); assert.equal(resources.length, 15); assert.match((await client.readResource({ uri: 'antislop://guide/copy' })).contents[0].text, /# Words/);
   const { prompts } = await client.listPrompts(); assert.deepEqual(prompts.map((p) => p.name).sort(), ['critique', 'design', 'improve']); assert.ok((await client.getPrompt({ name: 'design', arguments: { what: 'a menu' } })).messages.length);
   const bad = await client.callTool({ name: 'antislop_direct', arguments: { ...brief, mode: 'nope' } }).catch((e) => ({ isError: true, content: [{ type: 'text', text: e.message }] })); assert.ok(bad.isError);
 }
@@ -23,7 +23,7 @@ async function shared(client) {
 test('stdio: the bundled server, with no packages of its own', async () => {
   const client = new Client({ name: 'test', version: '1' }); await client.connect(new StdioClientTransport({ command: process.execPath, args: [new URL('../mcp/stdio.bundle.mjs', import.meta.url).pathname], stderr: 'ignore' }));
   try {
-    const { tools } = await client.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ['antislop_adopt', 'antislop_board', 'antislop_component', 'antislop_direct', 'antislop_guide', 'antislop_house', 'antislop_keep', 'antislop_like', 'antislop_lint', 'antislop_log', 'antislop_look', 'antislop_rules', 'antislop_stress', 'antislop_use']);
+    const { tools } = await client.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ['antislop_adopt', 'antislop_board', 'antislop_component', 'antislop_direct', 'antislop_guide', 'antislop_house', 'antislop_keep', 'antislop_like', 'antislop_lint', 'antislop_log', 'antislop_look', 'antislop_match', 'antislop_rules', 'antislop_stress', 'antislop_use']);
     await shared(client);
     const r = await client.callTool({ name: 'antislop_look', arguments: { target: new URL('./fixtures/clean.html', import.meta.url).pathname } }, { timeout: 60000 });
     if (!/needs Playwright/.test(body(r))) { assert.equal(r.content.filter((c) => c.type === 'image').length, 2); assert.match(body(r), /PASS/); }

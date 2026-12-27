@@ -696,8 +696,146 @@ var init_grounds = __esm({
   }
 });
 
-// skills/anti-slop-design-pro/scripts/lib/houses.mjs
+// skills/anti-slop-design-pro/scripts/lib/designmd.mjs
 import { existsSync, readFileSync } from "node:fs";
+function yaml(text2, odd = []) {
+  const root = {}, stack2 = [[-1, root]];
+  for (const raw of text2.split(/\r?\n/)) {
+    if (!raw.trim() || /^\s*#/.test(raw)) continue;
+    const at3 = raw.search(/\S/), line = raw.trim();
+    while (stack2.at(-1)[0] >= at3) stack2.pop();
+    const top = stack2.at(-1)[1];
+    if (line.startsWith("- ")) {
+      const list = stack2.at(-1)[2] ||= [];
+      list.push(bare(line.slice(2)));
+      continue;
+    }
+    const m = /^("[^"]+"|'[^']+'|[^:\s][^:]*):(?:\s+(.*))?$/.exec(line);
+    if (!m) {
+      odd.push(line.slice(0, 60));
+      continue;
+    }
+    const k = bare(m[1]);
+    if (k === "__proto__") continue;
+    if (m[2] === void 0 || /^#/.test(m[2])) {
+      const o = {};
+      top[k] = o;
+      stack2.push([at3, o]);
+    } else if (/^[{[|>&*]/.test(m[2])) odd.push(line.slice(0, 60));
+    else top[k] = bare(m[2]);
+  }
+  return root;
+}
+function parseDesign(text2) {
+  const odd = [], front = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text2), t2 = front ? yaml(front[1], odd) : {}, body = front ? text2.slice(front[0].length) : text2;
+  for (const m of body.matchAll(/^```ya?ml[ \t]*\r?\n([\s\S]*?)^```/gm)) for (const [k, v] of Object.entries(yaml(m[1], odd))) t2[k] ??= v;
+  const sections = {};
+  for (const m of body.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^##[ \t]+(.+?)[ \t]*$\n([\s\S]*?)(?=^##[ \t]|(?![\s\S]))/gm)) sections[m[1]] = m[2].trim();
+  const get = (p) => p.split(".").reduce((o, k) => o?.[k], t2), real = (v, n = 0) => {
+    const m = typeof v === "string" && /^\{([^}]+)\}$/.exec(v);
+    return m && n < 9 ? real(get(m[1]), n + 1) : v;
+  };
+  const flat = (o, p = "") => Object.entries(o || {}).flatMap(([k, v]) => {
+    const r = real(v);
+    return r && typeof r === "object" ? flat(r, `${p}${k}.`) : [[`${p}${k}`, r]];
+  });
+  return { tokens: t2, sections, odd, real, colours: flat(t2.colors).filter(([, v]) => {
+    try {
+      return typeof v === "string" && parse2(v);
+    } catch {
+      return false;
+    }
+  }) };
+}
+function fromDesign(text2, from = "DESIGN.md") {
+  const { tokens: t2, colours: colours3, real, odd } = parseDesign(text2), notes2 = [];
+  if (!colours3.length) return null;
+  const solid = (c) => hex(lch(c)), pick2 = (list, ...names) => {
+    for (const n of names) {
+      const hit = list.find(([k]) => n.test(k.split(".").pop()));
+      if (hit) return solid(hit[1]);
+    }
+    return null;
+  };
+  const theme = (list) => {
+    const ground = pick2(list, /^(?:ground|background|bg|canvas|page|paper)$/, /^surface$/, /^neutral$/, /background|canvas/) || "#ffffff", deep = lch(ground).l < 0.5;
+    const ink2 = pick2(list, /^(?:ink|text|foreground|on-?background|on-?surface)$/, /^(?:text-primary|body)$/) || [...list].map(([, v]) => solid(v)).sort((a, b2) => contrast(b2, ground) - contrast(a, ground))[0], base = lch(ground);
+    const accent = pick2(list, /^accent$/, /^primary$/, /^(?:brand|action|cta|link)$/, /^(?:tertiary|secondary)$/) || ink2, live = lch(accent).c < 0.04 ? pick2(list, /^(?:accent|tertiary|brand|action|secondary)$/) || accent : accent;
+    const named = list.find(([, v]) => solid(v) === live)?.[0].split(".").pop(), on = (n) => pick2(list, new RegExp(`^on-?${n}$`), new RegExp(`^${n}-(?:ink|text|foreground|content)$`)), readable = (c) => contrast("#ffffff", c) >= contrast("#111111", c) ? "#ffffff" : "#111111";
+    const field = pick2(list, /^field$/, /^(?:primary|accent|secondary)-container$/, /^(?:secondary|tertiary)$/) || live, k = { ground, surface: pick2(list, /^(?:surface|card|surface-container|panel)$/) || ground, ink: ink2, muted: pick2(list, /^(?:muted|text-secondary|on-surface-variant|text-muted|secondary-text|subtle)$/) || hex({ ...lch(ink2), l: lch(ink2).l + (deep ? -0.22 : 0.24) }), line: pick2(list, /^(?:line|border|outline|outline-variant|divider|hairline)$/) || hex({ ...base, l: base.l + (deep ? 0.14 : -0.12), c: Math.min(0.02, base.c) }), accent: live, "accent-ink": on(named) || readable(live), field, "field-ink": on(list.find(([, v]) => solid(v) === field)?.[0].split(".").pop()) || readable(field) };
+    if (k.surface === ground) k.surface = hex({ ...base, l: base.l + (deep ? 0.06 : -0.03) });
+    for (const [a, b2, min] of PAIRS) if (contrast(k[a], k[b2]) < min) {
+      const was = k[a], c = lch(was), up = lch(k[b2]).l < 0.55 ? 1 : -1, s = solve(c, k[b2], min + 0.05, up) ?? solve(c, k[b2], min + 0.05, -up);
+      if (s) {
+        k[a] = hex(s);
+        notes2.push(`${a} was ${was}, ${contrast(was, k[b2]).toFixed(1)}:1 on ${b2}; now ${k[a]}`);
+      }
+    }
+    return k;
+  };
+  const dark = colours3.filter(([k]) => /^dark\./.test(k)), light = theme(colours3.filter(([k]) => !/^dark\./.test(k)));
+  const faces = Object.entries(t2.typography || {}).flatMap(([k, v]) => v && typeof v === "object" ? v.fontFamily || v.fontSize ? [[k, v]] : Object.entries(v).map(([n, x]) => [`${k}.${n}`, x]) : []).map(([k, v]) => ({ k, fam: real(v.fontFamily), size: px(real(v.fontSize), 16), weight: +real(v.fontWeight) || 400, lh: real(v.lineHeight), tr: real(v.letterSpacing) || "0em" }));
+  const head = faces.filter((f3) => /display|headline|h1|title|heading|hero/i.test(f3.k) && !/phone|mobile/i.test(f3.k)).sort((a, b2) => b2.size - a.size)[0] || [...faces].sort((a, b2) => b2.size - a.size)[0], body = faces.filter((f3) => /body|text|paragraph/i.test(f3.k)).sort((a, b2) => Math.abs(a.size - 16) - Math.abs(b2.size - 16))[0] || head, small = faces.find((f3) => /phone|mobile/i.test(f3.k) && /display|headline|h1|hero/i.test(f3.k));
+  const face = (f3) => {
+    const p = String(f3?.fam || "system-ui").split(",").map((x) => x.trim().replace(/^["']|["']$/g, ""));
+    return { family: p[0], fallback: p.slice(1).join(", ") || "sans-serif" };
+  }, big = head?.size || 40, b = body?.size || 16, lh = head?.lh ? /[a-z]/.test(head.lh) ? px(head.lh) / big : +head.lh : 1.1;
+  const flat = (o) => Object.entries(o || {}).filter(([, v]) => typeof real(v) !== "object").map(([k, v]) => [k, px(real(v), 0)]), r = flat(t2.rounded), at3 = (l, ...n) => {
+    for (const x of n) {
+      const h = l.find(([k]) => x.test(k));
+      if (h) return h[1];
+    }
+    return null;
+  }, btn = Object.entries(t2.components || {}).find(([k]) => /^button/i.test(k))?.[1];
+  const mo = Object.values(t2.motion || {}).filter((v) => v && typeof v === "object").map((v) => [parseFloat(real(v.duration)) || 0, real(v.timingFunction)]).filter(([d]) => d).sort((a, b2) => a[0] - b2[0]), name = t2.name || "This project";
+  return {
+    id: String(name).toLowerCase().replace(/[^a-z\d]+/g, "-").replace(/^-|-$/g, "") || "design",
+    name: `${name}, from ${from}`,
+    says: t2.description || `The design this project already has, in ${from}`,
+    modes: ["persuade", "operate", "read", "experience"],
+    light,
+    ...dark.length > 2 && { dark: theme(dark) },
+    display: face(head),
+    body: face(body),
+    set: { weight: head?.weight || 600, tracking: /em$/.test(head?.tr || "") && !/rem$/.test(head.tr) ? head.tr : `${+(px(head?.tr, 0) / big).toFixed(3)}em`, leading: +Math.max(0.9, Math.min(1.4, lh || 1.1)).toFixed(2) },
+    text: [rem(faces.find((f3) => /small|caption|label/i.test(f3.k))?.size || Math.max(12, b - 2)), rem(b), rem(Math.round(b * 1.35)), `clamp(${rem(Math.min(big, 26))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem(Math.max(24, big * 0.6))})`, `clamp(${rem(Math.min(big, small?.size || 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem(big)})`],
+    shape: { id: `from ${from}`, r1: `${(btn && px(real(btn.rounded), null)) ?? at3(r, /^(?:control|button)$/, /^(?:md|medium|base|default)$/, /^(?:sm|small)$/) ?? r[0]?.[1] ?? 4}px`, r2: `${at3(r, /^(?:plate|card|panel)$/, /^(?:lg|large)$/, /^(?:md|medium)$/) ?? r.at(-1)?.[1] ?? 0}px`, border: "1px", base: 4 },
+    motion: { press: mo[0]?.[0] || 120, small: mo[1]?.[0] || mo[0]?.[0] || 160, panel: mo.at(-1)?.[0] || 260, out: mo.find(([, c]) => c)?.[1] || "cubic-bezier(0.23, 1, 0.32, 1)", move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
+    known: `its own ${from}. Read all of it before drawing: the words in it settle what the numbers cannot`,
+    lazy: "the right tokens on a page that ignores what the file says in words",
+    better: ["Use what is there. A new colour, face or size needs a reason you can say in one line.", "Where the file is silent, look at a page this project already has."],
+    moves: "as the file says",
+    never: "a value that is not in the file, without saying so",
+    ours: [...notes2, ...odd.length ? [`could not read: ${odd.slice(0, 4).join(" | ")}`] : []].join("; ") || "nothing",
+    from: [from]
+  };
+}
+function designHere(file = "DESIGN.md") {
+  try {
+    return existsSync(file) && fromDesign(readFileSync(file, "utf8"), file) ? file : void 0;
+  } catch {
+    return void 0;
+  }
+}
+var bare, px, rem;
+var init_designmd = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/designmd.mjs"() {
+    init_color();
+    init_houses();
+    bare = (v) => {
+      const s = v.trim(), q = /^(["'])(.*?)\1\s*(?:#.*)?$/.exec(s);
+      return q ? q[2] : s.replace(/\s+#.*$/, "").trim();
+    };
+    px = (v, d) => {
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? /r?em$/.test(v) ? n * 16 : n : d;
+    };
+    rem = (n) => `${+(n / 16).toFixed(4)}rem`;
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/houses.mjs
+import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
 function spring(k, z, n = 22) {
   const w = Math.sqrt(k), end = (z < 1 ? 5.4 / z : 7.2) / w, wd = Math.sqrt(Math.max(0, 1 - z * z));
   const at3 = (s) => {
@@ -717,7 +855,12 @@ function houseIn(text2) {
 function house(id) {
   const q = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q));
   if (hit) return hit;
-  for (const p of [String(id), `.antislop/houses/${q}.json`]) if (/\.json$/.test(p) && existsSync(p)) return JSON.parse(readFileSync(p, "utf8"));
+  for (const p of [String(id), `.antislop/houses/${q}.json`]) if (/\.json$/.test(p) && existsSync2(p)) return JSON.parse(readFileSync2(p, "utf8"));
+  if (/\.md$/i.test(String(id)) && existsSync2(String(id))) {
+    const h = fromDesign(readFileSync2(String(id), "utf8"), String(id).split(/[\\/]/).pop());
+    if (h) return h;
+    throw new Error(`${id} names no colours, so there is nothing to wear.`);
+  }
   throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(", ")}. For any other company, read its site: antislop adopt https://\u2026 --save ${q.replace(/\W+/g, "-") || "name"}`);
 }
 function recolour(h, hue) {
@@ -763,6 +906,7 @@ function asDirection(h) {
 var T, F, APPLE, HOUSES, PLAIN, PAIRS, pairsOf, houseText;
 var init_houses = __esm({
   "skills/anti-slop-design-pro/scripts/lib/houses.mjs"() {
+    init_designmd();
     init_color();
     T = (ground, surface, ink2, muted, line, accent, accentInk, field, fieldInk) => ({ ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk });
     F = (family2, fallback, css) => ({ family: family2, fallback, css });
@@ -1239,8 +1383,8 @@ function chain(s, i) {
   }
 }
 function lintSwift(src, hit) {
-  const bare = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[^:"])\/\/[^\n]*/g, (m, a) => a + blank(m.slice(a.length)));
-  const code = bare.replace(/#Preview[^{]*\{/g, (m) => m), s = code.replace(/"(?:\\.|[^"\\\n])*"/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`);
+  const bare2 = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[^:"])\/\/[^\n]*/g, (m, a) => a + blank(m.slice(a.length)));
+  const code = bare2.replace(/#Preview[^{]*\{/g, (m) => m), s = code.replace(/"(?:\\.|[^"\\\n])*"/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`);
   if (!/import SwiftUI|:\s*(?:some )?View\b/.test(s)) return;
   const previews = [];
   each2(s, /#Preview[^{]*\{|PreviewProvider\s*\{/g, (m, i) => previews.push([i, close(s, i + m[0].length - 1)]));
@@ -1284,7 +1428,7 @@ function lintSwift(src, hit) {
     if (g >= 0 && live(i)) hit("swift-glass-content", a + g, line(a + g));
   });
   each2(s, /\bButton\b\s*[({]/g, (m, i) => {
-    const c = chain(s, i), rest = bare.slice(i, i + c.length);
+    const c = chain(s, i), rest = bare2.slice(i, i + c.length);
     if (!live(i) || !/\bImage\(\s*systemName:/.test(c) || /\bText\(|\bLabel\(|accessibilityLabel|accessibilityHidden|\bButton\(\s*(?:"|LocalizedStringKey|String|\w+(?:\.\w+)*\s*,)/.test(c)) return;
     if (/\b(?!Image|Button|Circle|Rectangle|RoundedRectangle|Capsule|ZStack|HStack|VStack|Group|Color|Spacer|Task|Font|Animation|UIImpactFeedbackGenerator|Edge|EdgeInsets)[A-Z]\w+\(/.test(c.replace(/^Button\s*\([^)]*\)|^Button\s*\{[^{}]*\}/, ""))) return;
     hit("swift-unnamed-button", i, (/systemName:\s*("[^"]*"|\w+)/.exec(rest) || [])[1]);
@@ -1407,24 +1551,24 @@ function lintSource(src, name = "input.html", opts = {}) {
   const rules = cssRules(css);
   const vars = {};
   for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
-  const resolve7 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve7(vars[k] ?? d ?? "", n + 1)) : v || "";
+  const resolve8 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve8(vars[k] ?? d ?? "", n + 1)) : v || "";
   const isDoc = /<html\b|<!doctype/i.test(markup);
   const cls = T2.filter((t2) => t2.cls);
   for (const r of rules) {
-    const bg = resolve7(decl(r.body, "background(?:-image)?"));
+    const bg = resolve8(decl(r.body, "background(?:-image)?"));
     if (/gradient\(/i.test(bg)) {
       const violet2 = colours2(bg).filter(isAiViolet);
       if (violet2.length && colours2(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
     }
     if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
-    const sh = resolve7(decl(r.body, "box-shadow"));
+    const sh = resolve8(decl(r.body, "box-shadow"));
     if (sh) {
       for (const part of sh.split(/,(?![^(]*\))/)) {
-        const px2 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
+        const px3 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
         const col = colours2(part)[0];
-        if (px2[0] === 0 && px2[1] === 0 && px2[2] >= 12 && col && col.c > 0.08) hit("glow-shadow", r.at, `${r.sel} ${part}`);
-        if (Math.abs(px2[0]) >= 3 && Math.abs(px2[1]) >= 3 && (px2[2] ?? 0) === 0 && !/inset/.test(part)) hit("kit-brutalism", r.at, `${r.sel} ${part}`);
+        if (px3[0] === 0 && px3[1] === 0 && px3[2] >= 12 && col && col.c > 0.08) hit("glow-shadow", r.at, `${r.sel} ${part}`);
+        if (Math.abs(px3[0]) >= 3 && Math.abs(px3[1]) >= 3 && (px3[2] ?? 0) === 0 && !/inset/.test(part)) hit("kit-brutalism", r.at, `${r.sel} ${part}`);
       }
     }
     const blur = /filter\s*:[^;]*blur\((\d+)px\)/i.exec(r.body);
@@ -1432,12 +1576,12 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit("glass-card", r.at, r.sel);
     const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
     if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
-      const c = colours2(resolve7(side[2]))[0];
+      const c = colours2(resolve8(side[2]))[0];
       if (!c || c.c > 0.05) hit("side-stripe", r.at, r.sel);
     }
-    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve7(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
+    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve8(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
     if (/feTurbulence|(?:grain|noise)[\w-]*\.(?:png|svg|webp|jpe?g)/i.test(r.body)) hit("paper-grain", r.at, r.sel);
-    const ff = resolve7(decl(r.body, "font-family") || decl(r.body, "font") || "");
+    const ff = resolve8(decl(r.body, "font-family") || decl(r.body, "font") || "");
     if (ff && /^(?:|.*[\s,>])(?:h1|h2)\b|display|headline|hero-title|\.h1\b/i.test(r.sel)) faceCheck(ff, r.at, r.sel);
     const tr = decl(r.body, "transition(?:-property)?");
     if (tr && /(?:^|,|\s)all(?:\s|,|$)/.test(tr)) hit("transition-all", r.at, r.sel);
@@ -1462,17 +1606,17 @@ function lintSource(src, name = "input.html", opts = {}) {
   const headed = rules.some((r) => /(?:^|[\s,])h1\b|display|headline/i.test(r.sel) && /font-family|(?:^|[;\s])font\s*:/i.test(r.body));
   if (!headed) {
     const body = rules.find((r) => /(?:^|[\s,])(?:body|html|:root)\b/.test(r.sel) && /font(?:-family)?\s*:/.test(r.body));
-    if (body) faceCheck(resolve7(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
+    if (body) faceCheck(resolve8(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
   }
-  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve7(v), src.indexOf(k), k);
+  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve8(v), src.indexOf(k), k);
   for (const m of (script + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
     const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
     if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
   }
-  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve7(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve7(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
+  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve8(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve8(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
   if (pageBg && isCream(pageBg)) {
     const clay = colours2(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
-    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve7(decl(r.body, "font-family") || decl(r.body, "font") || "")));
+    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve8(decl(r.body, "font-family") || decl(r.body, "font") || "")));
     if (clay && serif) hit("cream-serif-clay", 0, "cream page, serif headings, clay accent");
   }
   for (const t2 of cls) {
@@ -1675,7 +1819,7 @@ __export(look_exports, {
 });
 import { createRequire } from "node:module";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { existsSync as existsSync4, mkdirSync as mkdirSync2, readFileSync as readFileSync5 } from "node:fs";
+import { existsSync as existsSync5, mkdirSync as mkdirSync2, readFileSync as readFileSync6 } from "node:fs";
 import { resolve as resolve2, join as join2 } from "node:path";
 async function findPlaywright() {
   for (const base of [join2(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
@@ -1743,11 +1887,11 @@ function measure() {
     if (s.clipPath && s.clipPath !== "none") {
       const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
       if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w.top += px2(at3(0), b.height);
-        w.right -= px2(at3(1), b.width);
-        w.bottom -= px2(at3(2), b.height);
-        w.left += px2(at3(3), b.width);
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px3 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w.top += px3(at3(0), b.height);
+        w.right -= px3(at3(1), b.width);
+        w.bottom -= px3(at3(2), b.height);
+        w.left += px3(at3(3), b.width);
       }
       o = w;
     }
@@ -1897,9 +2041,9 @@ function measure() {
     if (/^(?:fixed|sticky)$/.test(s.position) && b.w > W * 0.3 && b.w < W * 0.94 && b.h < 90 && b.y < 60 && b.y > 4 && parseFloat(s.borderTopLeftRadius) >= b.h / 2 - 6 && e.querySelector("a")) pillNav.push(name(e));
     if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8e3) surf.gradients.push({ n: name(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === "text", area: b.w * b.h });
     for (const part of s.boxShadow === "none" ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
-      const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ["rgba(0,0,0,0)"])[0]), px2 = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
-      if (c[3] > 0.1 && px2[0] === 0 && Math.abs(px2[1]) <= 1 && px2[2] >= 12) surf.glow.push({ n: name(e), c });
-      if (c[3] > 0.8 && Math.abs(px2[0]) >= 3 && Math.abs(px2[1]) >= 3 && px2[2] === 0 && !/inset/.test(part)) surf.hard.push(name(e));
+      const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ["rgba(0,0,0,0)"])[0]), px3 = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
+      if (c[3] > 0.1 && px3[0] === 0 && Math.abs(px3[1]) <= 1 && px3[2] >= 12) surf.glow.push({ n: name(e), c });
+      if (c[3] > 0.8 && Math.abs(px3[0]) >= 3 && Math.abs(px3[1]) >= 3 && px3[2] === 0 && !/inset/.test(part)) surf.hard.push(name(e));
     }
     const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter);
     if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
@@ -2072,17 +2216,17 @@ async function readBehind({ png, boxes, top }) {
     const hi = Math.max(all3[i], all3[i + 1], all3[i + 2]);
     if (hi > 60 && hi - Math.min(all3[i], all3[i + 1], all3[i + 2]) > hi * 0.22) vivid++;
   }
-  const px2 = boxes.map((box) => {
+  const px3 = boxes.map((box) => {
     const [x, y, w, h] = [Math.max(0, Math.round(box[0])), box[1], Math.max(1, Math.round(box[2])), Math.max(1, Math.round(box[3]))];
     if (y - top + h > img.height || y < top) return null;
-    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px3 = [];
+    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px4 = [];
     for (let i = 0; i < n; i += step) {
       const k = ((y0 + Math.floor(i / w)) * W + x + i % w) * 4;
-      if (k + 2 < all3.length) px3.push([all3[k], all3[k + 1], all3[k + 2]]);
+      if (k + 2 < all3.length) px4.push([all3[k], all3[k + 1], all3[k + 2]]);
     }
-    return px3;
+    return px4;
   });
-  return { px: px2, seen, vivid };
+  return { px: px3, seen, vivid };
 }
 async function paint(page, m) {
   const list = m.texts.filter((t2) => t2.ink);
@@ -2114,7 +2258,7 @@ async function paint(page, m) {
     delete t2.px;
   }
 }
-function judge(m, phone, bare) {
+function judge(m, phone, bare2) {
   const out = [];
   const hit = (id, sample, count = 1, view) => out.push({ id, count, sample: sample && String(sample).slice(0, 260), ...view ? { view } : {} });
   const list = (a) => [...new Set(a)].slice(0, 3).join(" | ");
@@ -2133,7 +2277,7 @@ function judge(m, phone, bare) {
   if (phone?.small.length) hit("small-target", list(phone.small), phone.small.length, "phone");
   if (m.unnamed.length) hit("unnamed-button", list(m.unnamed), m.unnamed.length);
   if (m.fields.length) hit("unlabelled-field", list(m.fields), m.fields.length);
-  if (bare && bare.all > 200 && bare.unseen > bare.all * 0.25) hit("hidden-at-rest", `${Math.round(100 * bare.unseen / bare.all)}% of the text on the page is transparent with scripts off`);
+  if (bare2 && bare2.all > 200 && bare2.unseen > bare2.all * 0.25) hit("hidden-at-rest", `${Math.round(100 * bare2.unseen / bare2.all)}% of the text on the page is transparent with scripts off`);
   const { surf } = m;
   const vio = surf.gradients.filter((g) => g.stops.length > 1 && g.stops.some((c) => c[3] > 0.3 && isAiViolet(ok(c))));
   if (vio.length) hit("ai-gradient", list(vio.map((g) => g.n)), vio.length);
@@ -2514,7 +2658,7 @@ async function blindFocus(page, max = 14) {
   return bad;
 }
 async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync4(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync5(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
   const { chromium } = await findPlaywright();
@@ -2621,11 +2765,11 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
       await ctx.close();
       return r;
     };
-    const [m, ph, bare] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
+    const [m, ph, bare2] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync5(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
-    const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
+    const source = url2.startsWith("file:") ? lintSource(readFileSync6(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
+    const findings = applyWaivers([...crash, ...judge(m, ph, bare2), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
     return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
   } finally {
     await browser.close();
@@ -2665,14 +2809,14 @@ __export(adopt_exports, {
   adopt: () => adopt,
   roles: () => roles
 });
-import { existsSync as existsSync6 } from "node:fs";
+import { existsSync as existsSync7 } from "node:fs";
 import { resolve as resolve4 } from "node:path";
 import { pathToFileURL as pathToFileURL3 } from "node:url";
 function read() {
   const cv = document.createElement("canvas");
   cv.width = cv.height = 1;
   const cx = cv.getContext("2d", { willReadFrequently: true });
-  const px2 = (c) => {
+  const px3 = (c) => {
     cx.clearRect(0, 0, 1, 1);
     cx.fillStyle = "#000";
     cx.fillStyle = c;
@@ -2690,26 +2834,26 @@ function read() {
     if (b.width < 2 || b.height < 2 || b.top + scrollY > H || s.visibility === "hidden" || +s.opacity < 0.1) continue;
     const talk = e.closest('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i]');
     if (talk && !/^(?:BODY|HTML|MAIN)$/.test(talk.tagName) && talk.offsetHeight < innerHeight * 1.1) continue;
-    const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px2(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
+    const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px3(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
     if (bg && b.width > 60) add(fills, bg, area);
     const t2 = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act = e.closest("a,button,[role=button]");
-    if (t2 && size >= 22) add(inks, px2(s.color), t2.length * 3);
+    if (t2 && size >= 22) add(inks, px3(s.color), t2.length * 3);
     if (t2) {
       const fam = s.fontFamily;
-      if (!act || e.closest("p,li")) add(inks, px2(s.color), t2.length);
+      if (!act || e.closest("p,li")) add(inks, px3(s.color), t2.length);
       add(faces, fam, t2.length);
       add(sizes, size, t2.length);
       if (size >= 22 && b.width > 40) heads.push({ size, fam, w: +s.fontWeight, tr: (parseFloat(s.letterSpacing) || 0) / size, lh: (parseFloat(s.lineHeight) || size * 1.2) / size, n: t2.length });
       if (e.closest("a") && !bg) {
-        const c = px2(s.color);
+        const c = px3(s.color);
         add(acts, `link|${c}|${c}`, t2.length);
       }
     }
     if (/^(?:A|BUTTON)$/.test(e.tagName) && b.height >= 26 && b.height <= 80 && b.width >= 44 && b.width < 420) {
-      if (bg) add(acts, `fill|${bg}|${px2(s.color)}`, 30);
+      if (bg) add(acts, `fill|${bg}|${px3(s.color)}`, 30);
       if (bg || parseFloat(s.borderTopWidth)) add(r1, parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 ? 999 : Math.round(parseFloat(s.borderTopLeftRadius)), 1);
     } else if (b.width > 160 && b.height > 90 && b.width < W * 0.9 && (bg || parseFloat(s.borderTopWidth) || s.boxShadow !== "none" || s.overflow !== "visible")) add(r2, Math.round(parseFloat(s.borderTopLeftRadius)), 1);
-    if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines2, px2(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
+    if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines2, px3(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
     if (s.transitionDuration !== "0s") {
       const d = parseFloat(s.transitionDuration) * (/ms/.test(s.transitionDuration.split(",")[0]) ? 1 : 1e3);
       if (d) {
@@ -2721,7 +2865,7 @@ function read() {
     if (/flex|grid/.test(s.display) && parseFloat(s.columnGap)) add(gaps, parseFloat(s.columnGap), 1);
   }
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
-  return { title: document.title, page: px2(getComputedStyle(document.body).backgroundColor) || px2(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines2).slice(0, 5), acts: [...top(acts).filter(([k]) => k[0] === "f").slice(0, 12), ...top(acts).filter(([k]) => k[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
+  return { title: document.title, page: px3(getComputedStyle(document.body).backgroundColor) || px3(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines2).slice(0, 5), acts: [...top(acts).filter(([k]) => k[0] === "f").slice(0, 12), ...top(acts).filter(([k]) => k[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
 }
 async function painted(page, ctx) {
   const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: 0, width: 1440, height: Math.min(3600, await page.evaluate(() => document.documentElement.scrollHeight)) } })).toString("base64"), blank3 = await ctx.newPage();
@@ -2768,7 +2912,7 @@ function roles(m) {
   return { tokens: t2, notes: notes2 };
 }
 async function adopt(target, { name, timeout = 3e4 } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync7(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright(), browser = await chromium.launch();
   try {
@@ -2795,7 +2939,7 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
     if (a.words < 200) throw new Error(`${url2} showed almost no text, so it is probably a login wall or it blocked this browser (\u201C${a.title.slice(0, 60)}\u201D). Save the page and give the file instead.`);
     const one = roles(a), two = roles(b), l1 = lch(one.tokens.ground).l, own2 = Math.abs(l1 - lch(two.tokens.ground).l) > 0.4;
     const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
-    const body = near(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near(a.r1, () => true) ?? 4, c2 = near(a.r2, (n) => n > 0) ?? 0;
+    const body = near(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem2 = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near(a.r1, () => true) ?? 4, c2 = near(a.r2, (n) => n > 0) ?? 0;
     const small = near(a.dur, (n) => n <= 260) || 160, panel = near(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k]) => k).find((k) => /cubic|linear\(/.test(k)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
     const label = name || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near(a.gaps, (n) => n >= 4 && n <= 40) || 16;
     return {
@@ -2808,7 +2952,7 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
       display: stack(head.fam, "sans-serif"),
       body: stack(a.faces[0][0], "sans-serif"),
       set: { weight: head.w, tracking: `${+head.tr.toFixed(3)}em`, leading: +Math.max(0.95, Math.min(1.3, head.lh)).toFixed(2) },
-      text: [rem(Math.max(12, body - 3)), rem(body), rem(Math.round(body * 1.35)), `clamp(${rem(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem(big)})`],
+      text: [rem2(Math.max(12, body - 3)), rem2(body), rem2(Math.round(body * 1.35)), `clamp(${rem2(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem2(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem2(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem2(big)})`],
       shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap % 5 === 0 && gap % 4 ? 5 : 4 },
       motion: { press: Math.min(130, small), small, panel, out: curve, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
       known: "Say, in one sentence, what you would recognise on their page with the logo covered.",
@@ -2839,7 +2983,7 @@ var init_adopt = __esm({
 });
 
 // mcp/stdio.mjs
-import { readFileSync as readFileSync9, writeFileSync as writeFileSync5, mkdirSync as mkdirSync6, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { readFileSync as readFileSync11, writeFileSync as writeFileSync5, mkdirSync as mkdirSync6, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join as join6 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
@@ -6382,7 +6526,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack2, resolve7) {
+function isRecursive(inst, stack2, resolve8) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -6392,7 +6536,7 @@ function isRecursive(inst, stack2, resolve7) {
   let result = NONE;
   const check = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack2, resolve7);
+      const answer = isRecursive(child, stack2, resolve8);
       if (answer > result)
         result = answer;
     }
@@ -6403,7 +6547,7 @@ function isRecursive(inst, stack2, resolve7) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve7) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve8) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -6467,7 +6611,7 @@ function isRecursive(inst, stack2, resolve7) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve7 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve8 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack2, false) : ASSUMED);
       break;
     }
@@ -14727,14 +14871,14 @@ function inputRequiredRoundsExceededMessage(method, maxRounds) {
   return `Multi-round-trip request '${method}' still required input after ${maxRounds} rounds (inputRequired.maxRounds)`;
 }
 function sleep(ms, signal) {
-  return new Promise((resolve7, reject) => {
+  return new Promise((resolve8, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof SdkError ? signal.reason : new SdkError(SdkErrorCode.RequestTimeout, String(signal.reason)));
       return;
     }
     const timer = setTimeout(() => {
       signal?.removeEventListener("abort", onAbort);
-      resolve7();
+      resolve8();
     }, ms);
     const onAbort = () => {
       clearTimeout(timer);
@@ -15491,7 +15635,7 @@ var Protocol = class {
     const flowStartedAt = Date.now();
     let onAbort;
     let cleanupMessageId;
-    return new Promise((resolve7, reject) => {
+    return new Promise((resolve8, reject) => {
       const earlyReject = (error2) => {
         reject(error2);
       };
@@ -15566,7 +15710,7 @@ var Protocol = class {
             return;
           }
           validateStandardSchema(resultSchema, response.result).then((parseResult) => {
-            if (parseResult.success) resolve7(parseResult.data);
+            if (parseResult.success) resolve8(parseResult.data);
             else reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
           }, reject);
           return;
@@ -15594,7 +15738,7 @@ var Protocol = class {
             type: "result",
             result: response.result
           });
-          if (options?.allowInputRequired === true) return resolve7(manualInputRequiredValue(decoded));
+          if (options?.allowInputRequired === true) return resolve8(manualInputRequiredValue(decoded));
           const flow = {
             codec,
             request,
@@ -15607,7 +15751,7 @@ var Protocol = class {
             }, resultSchema, legOptions, acceptExtensionResultTypes)
           };
           const inputRequired$1 = decoded;
-          return resolve7(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
+          return resolve8(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
         }
         const result = decoded.result;
         validateStandardSchema(resultSchema, result).then((parseResult) => {
@@ -15616,7 +15760,7 @@ var Protocol = class {
               type: "result",
               result: response.result
             });
-            resolve7(parseResult.data);
+            resolve8(parseResult.data);
           } else {
             const error2 = new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`);
             scope?.end({
@@ -16072,14 +16216,14 @@ var require_content_type = /* @__PURE__ */ __commonJSMin(((exports) => {
     var obj = new ContentType(type.toLowerCase());
     if (index !== -1) {
       var key;
-      var match;
+      var match2;
       var value;
       PARAM_REGEXP.lastIndex = index;
-      while (match = PARAM_REGEXP.exec(header)) {
-        if (match.index !== index) throw new TypeError("invalid parameter format");
-        index += match[0].length;
-        key = match[1].toLowerCase();
-        value = match[2];
+      while (match2 = PARAM_REGEXP.exec(header)) {
+        if (match2.index !== index) throw new TypeError("invalid parameter format");
+        index += match2[0].length;
+        key = match2[1].toLowerCase();
+        value = match2[2];
         if (value.charCodeAt(0) === 34) {
           value = value.slice(1, -1);
           if (value.indexOf("\\") !== -1) value = value.replace(QESC_REGEXP, "$1");
@@ -16537,15 +16681,15 @@ var PerRequestHTTPServerTransport = class {
     };
     if (isJSONRPCRequest(message)) {
       this._requestId = message.id;
-      let resolve7;
+      let resolve8;
       let reject;
       const promise = new Promise((promiseResolve, promiseReject) => {
-        resolve7 = promiseResolve;
+        resolve8 = promiseResolve;
         reject = promiseReject;
       });
       this._deferredResponse = {
         promise,
-        resolve: resolve7,
+        resolve: resolve8,
         reject,
         settled: false
       };
@@ -16690,10 +16834,10 @@ var PerRequestHTTPServerTransport = class {
   drained() {
     if (this.backlog() === 0) return Promise.resolve();
     if (this._drained === void 0) {
-      let resolve7;
+      let resolve8;
       this._drained = {
-        promise: new Promise((settle2) => resolve7 = settle2),
-        resolve: resolve7
+        promise: new Promise((settle2) => resolve8 = settle2),
+        resolve: resolve8
       };
     }
     return this._drained.promise;
@@ -19318,7 +19462,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, ref);
     const schOrFunc = root.refs[ref];
     if (schOrFunc) return schOrFunc;
-    let _sch = resolve7.call(this, root, ref);
+    let _sch = resolve8.call(this, root, ref);
     if (_sch === void 0) {
       const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
       const { schemaId } = this.opts;
@@ -19344,7 +19488,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
   function sameSchemaEnv(s1, s2) {
     return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
   }
-  function resolve7(root, ref) {
+  function resolve8(root, ref) {
     let sch;
     while (typeof (sch = this.refs[ref]) == "string") ref = sch;
     return sch || this.schemas[ref] || resolveSchema.call(this, root, ref);
@@ -20060,7 +20204,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     else if (typeof uri === "object") uri = parse3(serialize(uri, options), options);
     return uri;
   }
-  function resolve7(baseURI, relativeURI, options) {
+  function resolve8(baseURI, relativeURI, options) {
     const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
     const { parsed: baseParsed, malformedAuthorityOrPort: baseMalformed, malformedPercentEncoding: baseMalformedPercentEncoding, malformedSchemeSpecific: baseMalformedSchemeSpecific, malformedHost: baseMalformedHost, malformedScheme: baseMalformedScheme } = parseWithStatus(baseURI, schemelessOptions);
     const { parsed: relativeParsed, malformedAuthorityOrPort: relativeMalformed, malformedPercentEncoding: relativeMalformedPercentEncoding, malformedSchemeSpecific: relativeMalformedSchemeSpecific, malformedHost: relativeMalformedHost, malformedScheme: relativeMalformedScheme } = parseWithStatus(relativeURI, schemelessOptions);
@@ -20360,7 +20504,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   const fastUri = {
     SCHEMES: SCHEMES2,
     normalize,
-    resolve: resolve7,
+    resolve: resolve8,
     resolveComponent,
     equal,
     serialize,
@@ -25905,7 +26049,7 @@ var StdioServerTransport = class {
   }
   send(message) {
     if (this._closed) return Promise.reject(/* @__PURE__ */ new Error("StdioServerTransport is closed"));
-    return new Promise((resolve7, reject) => {
+    return new Promise((resolve8, reject) => {
       const json = serializeMessage(message);
       let settled = false;
       const onError = (error2) => {
@@ -25920,14 +26064,14 @@ var StdioServerTransport = class {
         settled = true;
         this._stdout.off("error", onError);
         this._stdout.off("drain", onDrain);
-        resolve7();
+        resolve8();
       };
       this._stdout.once("error", onError);
       if (this._stdout.write(json)) {
         if (settled) return;
         settled = true;
         this._stdout.off("error", onError);
-        resolve7();
+        resolve8();
       } else if (!settled) this._stdout.once("drain", onDrain);
     });
   }
@@ -25981,14 +26125,14 @@ var StdioConnectionChannel = class {
   */
   async whenRequestsAnswered(timeoutMs) {
     if (this._closed || this._pendingRequests.size === 0) return true;
-    return await new Promise((resolve7) => {
+    return await new Promise((resolve8) => {
       const waiter = () => {
         clearTimeout(timer);
-        resolve7(true);
+        resolve8(true);
       };
       const timer = setTimeout(() => {
         this._drainWaiters = this._drainWaiters.filter((pending) => pending !== waiter);
-        resolve7(false);
+        resolve8(false);
       }, timeoutMs);
       this._drainWaiters.push(waiter);
     });
@@ -26331,7 +26475,7 @@ function toError(value) {
 }
 
 // mcp/server.mjs
-import { readFileSync as readFileSync3 } from "node:fs";
+import { readFileSync as readFileSync4 } from "node:fs";
 
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
@@ -27121,7 +27265,7 @@ function direct(b, log = [], habits = null) {
     ]
   };
 }
-var px = (n) => `${n}px`;
+var px2 = (n) => `${n}px`;
 var faceOf = (voice) => voice.face ?? VOICES.find((v) => v.id === voice.id);
 var family = (x) => `${/^(?:-apple-system|system-ui|ui-[\w-]+|sans-serif|serif)$/.test(x.family) ? x.family : `"${x.family}"`}, ${x.fallback}`;
 var isDark = (c) => lch(c).l < 0.5;
@@ -27153,7 +27297,7 @@ ${d.text ? d.text.map((x, i) => `  --text-${i + 1}: ${x};`).join("\n") : `  --te
   --radius-control: ${shape.r1};
   --radius-plate: ${shape.r2};
   --border: ${shape.border};
-${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base)};`).join("\n")}
+${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px2(m * shape.base)};`).join("\n")}
   --ease-out: ${beat?.out ?? "cubic-bezier(0.23, 1, 0.32, 1)"};
   --ease-move: ${beat?.move ?? "cubic-bezier(0.77, 0, 0.175, 1)"};
   --spring: ${sp?.curve ?? "linear(0, .066, .216, .395, .568, .717, .835, .921, .979, 1.014, 1.032, 1.038, 1.037, 1.032, 1.025, 1.018, 1.012, 1.007, 1)"};
@@ -27266,13 +27410,13 @@ var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  
 init_houses();
 
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
-import { existsSync as existsSync2, readFileSync as readFileSync2, readdirSync } from "node:fs";
-var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync2(u));
+import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync } from "node:fs";
+var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync3(u));
 var FIELDS = ["id", "title", "use", "not", "motion", "keys"];
 var all;
 function components() {
   return all ??= readdirSync(DIR).filter((f3) => f3.endsWith(".html")).sort().map((f3) => {
-    const src = readFileSync2(new URL(f3, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
+    const src = readFileSync3(new URL(f3, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
     if (!head) throw new Error(`${f3} has no header comment.`);
     const c = Object.fromEntries(FIELDS.map((k) => [k, (new RegExp(`^${k}: (.+)$`, "m").exec(head[1]) || [])[1]]));
     return { ...c, src, html: src.slice(head[0].length) };
@@ -27422,6 +27566,7 @@ var GUIDES = {
   copy: ["references/copy.md", "Words: headlines, buttons, proof, errors, and what gives generated copy away."],
   motion: ["references/motion.md", "Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each."],
   ux: ["references/ux.md", "UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test."],
+  feedback: ["references/feedback.md", "What people mean by \u201Cmake it pop\u201D, \u201Ccleaner\u201D, \u201Cmore premium\u201D: what to change first and what not to."],
   uses: ["references/uses.md", "Twenty kinds of page and screen: the visitor\u2019s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources."],
   houses: ["references/houses.md", "Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy."],
   apple: ["references/apple.md", "SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers."],
@@ -27433,7 +27578,7 @@ var GUIDES = {
   improve: ["../anti-slop-improve/SKILL.md", "Keeping the kit ahead of the model that uses it: calibrate, change one thing, prove it blind."]
 };
 var cache = {};
-var guide = (k) => cache[k] ??= readFileSync3(new URL(GUIDES[k][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
+var guide = (k) => cache[k] ??= readFileSync4(new URL(GUIDES[k][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
 var text = (t2, structuredContent) => ({ content: [{ type: "text", text: t2 }], ...structuredContent ? { structuredContent } : {} });
 var ids = (l) => l.map((x) => x.id).join(", ");
 var Brief = {
@@ -27465,7 +27610,7 @@ function createServer({ local = false, project: project2 } = {}) {
     inputSchema: object({ ...Brief, css: number2().int().min(1).max(5).optional().describe("Return this direction as CSS tokens instead. Send the same brief as before"), used: array(object({ voice: string2().optional(), ground: string2().optional(), colours: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional() })).max(6).optional().describe("What recent pages used, newest first, so it is not dealt again") }),
     annotations: readOnly
   }, async ({ css, used, ...b }) => {
-    const r = direct({ ...b, likes: project2?.worn() }, used ?? project2?.readLog() ?? []);
+    const r = direct({ ...b, house: b.house ?? project2?.design(), likes: project2?.worn() }, used ?? project2?.readLog() ?? []);
     if (css) {
       const d = r.directions[css - 1];
       if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`);
@@ -27551,6 +27696,12 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       inputSchema: object({ page: string2().max(400).describe("Address or path of the page"), after: boolean2().optional().describe("True after the edit"), asked: string2().max(200).optional().describe("CSS selector of the part that was meant to change") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
     }, async ({ page, after, asked }) => text(await (after ? project2.kept(page, asked) : project2.keep(page))));
+    server.registerTool("antislop_match", {
+      title: "Same product?",
+      description: "Lists every colour, typeface and corner on a page that is not in the project\u2019s DESIGN.md, with where it is used and the nearest one that is. Use after adding a page to an existing product. Needs Playwright.",
+      inputSchema: object({ page: string2().max(400), file: string2().max(200).optional().describe("Default DESIGN.md") }),
+      annotations: { readOnlyHint: true, openWorldHint: true }
+    }, async ({ page, file }) => text(await project2.match(page, file)));
     server.registerTool("antislop_like", {
       title: "Keep a reference",
       description: "Keeps a site, company or picture the person likes: photographs it at desktop and phone size, reads its colours, type, corners and motion, and remembers which part to take. antislop_direct then uses it. With no name, lists what is kept, or what to ask the person. Needs Playwright.",
@@ -27611,15 +27762,15 @@ Read antislop_guide chapter "improve" and follow it. Change one thing, prove it 
 // skills/anti-slop-design-pro/scripts/lib/project.mjs
 init_lint();
 init_rules();
-import { readFileSync as readFileSync4, writeFileSync, readdirSync as readdirSync2, statSync, existsSync as existsSync3, mkdirSync } from "node:fs";
+import { readFileSync as readFileSync5, writeFileSync, readdirSync as readdirSync2, statSync, existsSync as existsSync4, mkdirSync } from "node:fs";
 import { join, relative, resolve, dirname } from "node:path";
 var SKIP = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", "out", "coverage", "vendor", ".next", ".nuxt", ".svelte-kit", ".astro", ".antislop", ".claude", ".agents", ".cursor", "anti-slop-design-pro"]);
 function readConfig(cwd = process.cwd()) {
   const p = join(cwd, "antislop.json");
-  if (!existsSync3(p)) return { allow: {}, ignore: [], limit: LIMIT };
+  if (!existsSync4(p)) return { allow: {}, ignore: [], limit: LIMIT };
   let c;
   try {
-    c = JSON.parse(readFileSync4(p, "utf8"));
+    c = JSON.parse(readFileSync5(p, "utf8"));
   } catch (e) {
     throw new Error(`antislop.json is not valid JSON: ${e.message}`);
   }
@@ -27642,7 +27793,7 @@ function collect(paths, ignore = []) {
   return out.filter((p) => !/\.(?:test|spec|stories)\.|\.min\./.test(p));
 }
 function lintFiles(files, config2 = readConfig()) {
-  const src = files.map((f3) => [f3, readFileSync4(f3, "utf8")]);
+  const src = files.map((f3) => [f3, readFileSync5(f3, "utf8")]);
   const every = src.map(([, s]) => s).join("\n");
   const answered = new Set([/prefers-reduced-motion|motion-(?:reduce|safe):|useReducedMotion/.test(every) && "no-reduced-motion", /:focus-visible\s*[,{]|focus-visible:(?:ring|outline)/.test(every) && "focus-removed"].filter(Boolean));
   const results = src.map(([file, s]) => ({ file: relative(process.cwd(), resolve(file)), findings: lintSource(s, file, { config: config2 }).filter((f3) => files.length === 1 || !answered.has(f3.id)) }));
@@ -27651,7 +27802,7 @@ function lintFiles(files, config2 = readConfig()) {
 var LOG = (cwd) => join(cwd, ".antislop", "log.json");
 function readLog(cwd = process.cwd()) {
   try {
-    const l = JSON.parse(readFileSync4(LOG(cwd), "utf8"));
+    const l = JSON.parse(readFileSync5(LOG(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
@@ -27673,7 +27824,7 @@ init_look();
 // skills/anti-slop-design-pro/scripts/lib/stress.mjs
 init_look();
 import { pathToFileURL as pathToFileURL2 } from "node:url";
-import { existsSync as existsSync5 } from "node:fs";
+import { existsSync as existsSync6 } from "node:fs";
 import { resolve as resolve3 } from "node:path";
 function breakage() {
   const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
@@ -27700,11 +27851,11 @@ function breakage() {
     if (s.clipPath && s.clipPath !== "none") {
       const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
       if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w.top += px2(at3(0), b.height);
-        w.right -= px2(at3(1), b.width);
-        w.bottom -= px2(at3(2), b.height);
-        w.left += px2(at3(3), b.width);
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px3 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w.top += px3(at3(0), b.height);
+        w.right -= px3(at3(1), b.width);
+        w.bottom -= px3(at3(2), b.height);
+        w.left += px3(at3(3), b.width);
       }
       o = w;
     }
@@ -27774,7 +27925,7 @@ var CASES = [
   }]
 ];
 async function stress(target) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync5(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright();
   const browser = await chromium.launch();
@@ -27806,15 +27957,89 @@ async function stress(target) {
 // mcp/stdio.mjs
 init_adopt();
 
+// skills/anti-slop-design-pro/scripts/lib/match.mjs
+init_color();
+init_look();
+init_designmd();
+import { existsSync as existsSync8, readFileSync as readFileSync7 } from "node:fs";
+import { resolve as resolve5 } from "node:path";
+import { pathToFileURL as pathToFileURL4 } from "node:url";
+function worn() {
+  const out = { colour: {}, face: {}, corner: {} }, put = (k, v, e) => {
+    const o = out[k][v] ||= { n: 0, on: [] };
+    o.n++;
+    const t2 = (e.innerText || e.getAttribute("aria-label") || e.tagName).trim().replace(/\s+/g, " ").slice(0, 32);
+    if (o.on.length < 3 && !o.on.includes(t2)) o.on.push(t2);
+  };
+  for (const e of document.body.querySelectorAll("*")) {
+    if (e.closest("svg,script,style,template") || !e.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    const c = getComputedStyle(e), b = e.getBoundingClientRect();
+    if (b.width < 4 || b.height < 4) continue;
+    if ([...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) {
+      put("colour", c.color, e);
+      put("face", c.fontFamily.split(",")[0].replace(/["']/g, "").trim(), e);
+    }
+    const solid = !/, 0\)$|\/ 0\)$/.test(c.backgroundColor), line = parseFloat(c.borderTopWidth) > 0;
+    if (solid) put("colour", c.backgroundColor, e);
+    if ((solid || line) && parseFloat(c.borderTopLeftRadius) > 0) put("corner", c.borderTopLeftRadius, e);
+  }
+  return out;
+}
+async function match(target, file = "DESIGN.md") {
+  if (!existsSync8(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
+  if (!url2) throw new Error(`Nothing to open at ${target}`);
+  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync7(file, "utf8")), have = colours3.map(([k, v]) => [k, lch(v)]);
+  if (!have.length) throw new Error(`${file} names no colours.`);
+  const faces = new Set(Object.values(t2.typography || {}).flatMap((v) => typeof v === "object" ? [v, ...Object.values(v)] : []).map((v) => real(v?.fontFamily)).filter(Boolean).map((f3) => String(f3).split(",")[0].replace(/["']/g, "").trim().toLowerCase())), corners = Object.values(t2.rounded || {}).map((v) => parseFloat(real(v))).filter(Number.isFinite);
+  const { chromium } = await findPlaywright(), b = await chromium.launch();
+  let m;
+  try {
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    await p.goto(url2, { waitUntil: "load", timeout: 3e4 });
+    await p.evaluate(() => document.fonts.ready.then(() => 0));
+    await p.waitForTimeout(300);
+    m = await p.evaluate(worn);
+  } finally {
+    await b.close();
+  }
+  const far = (a, c) => Math.hypot((a.l - c.l) * 1, a.c * Math.cos(a.h * Math.PI / 180) - c.c * Math.cos(c.h * Math.PI / 180), a.c * Math.sin(a.h * Math.PI / 180) - c.c * Math.sin(c.h * Math.PI / 180)), out = [];
+  for (const [v, o] of Object.entries(m.colour)) {
+    let c;
+    try {
+      c = lch(v);
+    } catch {
+      continue;
+    }
+    const near2 = have.map(([k, h]) => [k, far(c, h)]).sort((x, y) => x[1] - y[1])[0];
+    if (near2[1] > 0.02) out.push({ kind: "colour", value: hex(c), ...o, near: near2[0] });
+  }
+  if (faces.size) {
+    for (const [v, o] of Object.entries(m.face)) if (!faces.has(v.toLowerCase())) out.push({ kind: "typeface", value: v, ...o, near: [...faces][0] });
+  }
+  if (corners.length) for (const [v, o] of Object.entries(m.corner)) {
+    const n = parseFloat(v);
+    if (/%/.test(v) || n > 400 || corners.some((c) => Math.abs(c - n) < 0.6)) continue;
+    out.push({ kind: "corner", value: v, ...o, near: `${corners.sort((x, y) => Math.abs(x - n) - Math.abs(y - n))[0]}px` });
+  }
+  return { file, strays: out.sort((a, c) => c.n - a.n) };
+}
+var matchText = (r) => r.strays.length ? `Not in ${r.file}. Use the nearest one, or add it to the file with its reason:
+${r.strays.slice(0, 16).map((s) => `  - ${s.kind} ${s.value} on ${s.n} thing${s.n > 1 ? "s" : ""} (${s.on.map((x) => `\u201C${x}\u201D`).join(", ")}). Nearest: ${s.near}`).join("\n")}${r.strays.length > 16 ? `
+  \u2026 ${r.strays.length - 16} more` : ""}` : `Every colour, typeface and corner on the page is in ${r.file}.`;
+
+// mcp/stdio.mjs
+init_designmd();
+
 // skills/anti-slop-design-pro/scripts/lib/keep.mjs
 init_look();
-import { existsSync as existsSync7, mkdirSync as mkdirSync3, readFileSync as readFileSync6, writeFileSync as writeFileSync2 } from "node:fs";
-import { join as join3, resolve as resolve5 } from "node:path";
-import { pathToFileURL as pathToFileURL4 } from "node:url";
+import { existsSync as existsSync9, mkdirSync as mkdirSync3, readFileSync as readFileSync8, writeFileSync as writeFileSync2 } from "node:fs";
+import { join as join3, resolve as resolve6 } from "node:path";
+import { pathToFileURL as pathToFileURL5 } from "node:url";
 var DIR2 = ".antislop/kept";
 var SIZES = [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]];
 var LOCAL = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/;
-var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync7(resolve5(t2)) ? pathToFileURL4(resolve5(t2)).href : null;
+var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync9(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
 var slug = (t2) => t2.replace(/^\w+:\/+/, "").replace(/[?#].*$/, "").replace(/\.html?$/, "").split("/").filter(Boolean).slice(-2).join("-").replace(/[^\w-]+/g, "-").toLowerCase() || "page";
 function read2(asked) {
   const clean2 = (s) => (s || "").trim().replace(/\s+/g, " ").slice(0, 90), out = [], seen = {}, sections = /* @__PURE__ */ new Map();
@@ -27984,8 +28209,8 @@ function compare(before, after) {
 }
 async function kept(target, { as, asked, cwd = process.cwd() } = {}) {
   const id = as || slug(target), file = join3(cwd, DIR2, `${id}.json`);
-  if (!existsSync7(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
-  const was = JSON.parse(readFileSync6(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join3(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now);
+  if (!existsSync9(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
+  const was = JSON.parse(readFileSync8(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join3(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now);
   return { id, asked: asked || null, ...r, clean: !(r.broken.length + r.said.length + r.looks.length + r.moved.length), shots: ["before", "after"].map((s) => `${DIR2}/${id}-${s}-desktop.png`) };
 }
 var only = (s) => s.size === 1 ? ` (${[...s][0]} only)` : "";
@@ -28015,8 +28240,9 @@ after  ${r.shots[1]}`;
 
 // skills/anti-slop-design-pro/scripts/lib/like.mjs
 init_houses();
-import { copyFileSync, existsSync as existsSync8, mkdirSync as mkdirSync4, readFileSync as readFileSync7, writeFileSync as writeFileSync3 } from "node:fs";
-import { basename, dirname as dirname2, extname, join as join4, relative as relative2, resolve as resolve6 } from "node:path";
+init_voices();
+import { copyFileSync, existsSync as existsSync10, mkdirSync as mkdirSync4, readFileSync as readFileSync9, writeFileSync as writeFileSync3 } from "node:fs";
+import { basename, dirname as dirname2, extname, join as join4, relative as relative2, resolve as resolve7 } from "node:path";
 var PARTS = { colour: "colours and their jobs", type: "typefaces and sizes", shape: "corners, lines and spacing", motion: "how things move and answer", layout: "how the first screen is arranged", feel: "the mood, the voice, the nerve" };
 var MEASURED = ["colour", "type", "shape", "motion"];
 var FILE = ".antislop/references.json";
@@ -28030,7 +28256,7 @@ var known = (what) => {
 };
 var readLikes = (cwd = process.cwd()) => {
   try {
-    const l = JSON.parse(readFileSync7(at(cwd), "utf8"));
+    const l = JSON.parse(readFileSync9(at(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
@@ -28049,7 +28275,7 @@ function partsIn(text2) {
 }
 function doorOf(what) {
   if (/^(?:https?|file):/.test(what)) return what;
-  if (existsSync8(resolve6(what))) return resolve6(what);
+  if (existsSync10(resolve7(what))) return resolve7(what);
   const q = what.toLowerCase().trim(), h = known(what), key = h?.id || q.replace(/^www\./, "").replace(/\.com$/, "");
   if (DOORS[key]) return DOORS[key];
   if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q)) return `https://${q}`;
@@ -28081,7 +28307,7 @@ async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
   const e = { id, from: door, take, ...why && { why }, added: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, notes2 = [];
   if (PICTURE.test(door)) {
     const f3 = at(cwd, `${PICS}/${id}${extname(door)}`);
-    if (resolve6(f3) !== door) copyFileSync(door, f3);
+    if (resolve7(f3) !== door) copyFileSync(door, f3);
     e.shots = [f3];
     e.system = null;
   } else {
@@ -28107,11 +28333,14 @@ async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
   save([e, ...readLikes(cwd).filter((x) => x.id !== id)].slice(0, 8), cwd);
   return { ...e, notes: notes2 };
 }
-function worn(likes, cwd = process.cwd()) {
+function worn2(likes, cwd = process.cwd()) {
   const out = {};
   for (const part of MEASURED) {
     const l = likes.find((x) => x.take.includes(part) && x.system && x.take.length < 6) || likes.find((x) => x.take.includes(part) && x.system);
-    if (l) out[part] = { id: l.id, house: house(/\.json$/.test(l.system) ? at(cwd, l.system) : l.system) };
+    if (!l) continue;
+    const own2 = /\.json$/.test(l.system), h = house(own2 ? at(cwd, l.system) : l.system);
+    const free = (f3) => VOICES.some((v) => [v.display.family, v.body.family].includes(f3.family)) || /^(?:-apple-system|system-ui|Roboto|Inter|Arial|Helvetica|Georgia)$/i.test(f3.family) ? f3 : { ...f3, family: f3.fallback.split(",")[0].replace(/["']/g, "").trim(), fallback: f3.fallback.split(",").slice(1).join(",").trim() || "sans-serif" };
+    out[part] = { id: l.id, house: own2 && part === "type" ? { ...h, display: free(h.display), body: free(h.body) } : h };
   }
   return Object.keys(out).length ? out : null;
 }
@@ -28136,16 +28365,16 @@ Open every picture before designing, and write one line for each: what would you
 }
 
 // skills/anti-slop-design-pro/scripts/lib/research.mjs
-import { existsSync as existsSync9, mkdirSync as mkdirSync5, readFileSync as readFileSync8, writeFileSync as writeFileSync4 } from "node:fs";
+import { existsSync as existsSync11, mkdirSync as mkdirSync5, readFileSync as readFileSync10, writeFileSync as writeFileSync4 } from "node:fs";
 import { dirname as dirname3, join as join5 } from "node:path";
 var RESEARCH = ".antislop/research.md";
 var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
 var at2 = (cwd) => join5(cwd, RESEARCH);
 function readResearch(cwd = process.cwd()) {
-  if (!existsSync9(at2(cwd))) return null;
+  if (!existsSync11(at2(cwd))) return null;
   const sections = {};
   let now = null;
-  for (const l of readFileSync8(at2(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+  for (const l of readFileSync10(at2(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     const h = /^##\s+(.+?)\s*$/.exec(l);
     if (h) sections[now = h[1]] = [];
     else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
@@ -28183,7 +28412,7 @@ var project = {
     try {
       const r = await look(target, { out, allow: c.allow, plain });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync9(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync11(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
@@ -28194,13 +28423,15 @@ var project = {
     const r = await kept(page, { asked });
     return keptText(r).replaceAll("--asked", "asked");
   },
-  worn: () => worn(readLikes()),
+  design: designHere,
+  match: async (page, file) => matchText(await match(page, file)),
+  worn: () => worn2(readLikes()),
   async like({ what, take, why }) {
     if (!what) {
       const l = readLikes();
       return { content: [{ type: "text", text: l.length ? likeText(l) : askText(null) }] };
     }
-    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync9(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
+    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync11(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
     return { content: [...pics, { type: "text", text: [likeText([e]), ...e.notes].join("\n\n") }] };
   },
   async adopt(target, save2) {

@@ -128,3 +128,12 @@ test('references: each lends only the part asked for, and pins still win', async
   assert.equal(useOf('A trading dashboard for options').id, 'dashboard'); assert.equal(useOf('A shop selling lamps').id, 'product'); assert.equal(useOf('a cat'), null); assert.match(askText(use('video')), /YouTube/);
   for (const u of USES) { assert.equal(u.ways.length, 3); assert.ok(u.trips.every(([, l]) => /^https:/.test(l)) && u.asks.length >= 3 && u.study.length, u.id); assert.match(useText(u), /first screen/); }
 });
+
+test('DESIGN.md: read, written, and the same after a round trip', async () => {
+  const { parseDesign, fromDesign, toDesign } = await import('../skills/anti-slop-design-pro/scripts/lib/designmd.mjs'), { house } = await import('../skills/anti-slop-design-pro/scripts/lib/houses.mjs'), { direct } = await import('../skills/anti-slop-design-pro/scripts/lib/direct.mjs');
+  for (const id of ['ibm', 'google', 'github']) { const h = house(id), b = fromDesign(toDesign(h)); assert.deepEqual([b.light.ground, b.light.ink, b.light.accent, b.light.field], [h.light.ground, h.light.ink, h.light.accent, h.light.field].map((x) => x.toLowerCase()), id); assert.equal(b.dark.ground, h.dark.ground.toLowerCase()); assert.equal(b.display.family, h.display.family); assert.equal(b.shape.r1, `${parseFloat(h.shape.r1)}px`); assert.equal(b.motion.panel, h.motion.panel); }
+  const theirs = fromDesign(`---\nname: Example\ncolors:\n  primary: "#1A1C1E" # ink\n  surface: "#F7F5F2"\n  accent: "#B8422E"\ntypography:\n  h1:\n    fontFamily: Public Sans\n    fontSize: 3rem\n  body-md:\n    fontFamily: Public Sans\n    fontSize: 16px\nrounded:\n  md: 8px\ncomponents:\n  button-primary:\n    rounded: "{rounded.md}"\n---\n## Overview\nCalm.`);
+  assert.equal(theirs.light.ground, '#f7f5f2'); assert.equal(theirs.light.accent, '#b8422e'); assert.equal(theirs.light.ink, '#1a1c1e'); assert.equal(theirs.shape.r1, '8px'); assert.match(theirs.text[4], /3rem\)$/);
+  assert.equal(fromDesign('# Notes\nno tokens'), null); assert.deepEqual(parseDesign('---\nname: a\nbad: {x: 1}\n__proto__:\n  y: 1\n---').odd, ['bad: {x: 1}']); assert.equal({}.y, undefined);
+  assert.equal(direct({ subject: 'Prices for a printer', house: theirs }).directions[0].ground.tokens.accent, '#b8422e');
+});

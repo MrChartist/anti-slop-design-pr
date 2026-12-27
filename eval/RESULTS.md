@@ -105,6 +105,19 @@ The first round where the kit was chosen more often than not, and the first wher
 
 It still loses on clarity, and both judges gave the same reasons. The care home's headline changed with the hour, and at noon said "You can visit in the middle of the day", which sounds like a restriction. The dashboard's slide rule carried too many scales, with its glass parked over the numbers. Both are now named in the finishing pass; whether that helps has not been tested.
 
+### Round five: a plain version first
+
+A shoe repair workshop and a baker's screen, both new. Builders this time were a smaller, cheaper model on both sides, so it does not compare with round four. The kit now saves the plain facts first and checks which of them a stranger sees. Two judges, four verdicts.
+
+| Question | Kit won | Kit lost | Tie |
+|---|---|---|---|
+| Which is more distinctive | 4 | 0 | 0 |
+| Which is clearer to a stranger | 4 | 0 | 0 |
+| Which is better made | 0 | 2 | 2 |
+| Which would you ship | 4 | 0 | 0 |
+
+Clarity turned round; craft did not. The faults named: a first screen cramped under its logo, no order button in the header, text too small for a screen read at arm's length, a label pressed against a rule, and a button that contradicted the plan beside it.
+
 ### How much this proves
 
-Little on its own: six verdicts from two judges, who are AI agents and not people, looking at screenshots and not using the pages. Differences of one or two votes are noise. What the four rounds do show is a direction: the kit reliably makes pages more distinctive, and that advice for an older model can make a newer one worse. That is why `calibrate` and the `anti-slop-improve` skill exist. Run your own round before trusting a change to the method.
+Little on its own: each round is a handful of verdicts from two judges, who are AI agents and not people, looking at screenshots and not using the pages. Differences of one or two votes are noise. What the rounds do show is a direction: the kit reliably makes pages more distinctive, and that advice for an older model can make a newer one worse. That is why `calibrate` and the `anti-slop-improve` skill exist. Run your own round before trusting a change to the method.

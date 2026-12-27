@@ -1,6 +1,7 @@
 // Houses: the design languages people ask for by name. Values come from each company's own published packages or pages
 // (see `from`), and `ours` marks what the company does not publish and this kit had to decide. Colours are light then dark.
 // A house gives the grammar: colour, type, corners, spacing, motion. The idea and the composition still come from the subject.
+import { fromDesign } from './designmd.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { hex, solve, contrast, lch, hueName } from './color.mjs';
 
@@ -149,6 +150,7 @@ export function houseIn(text) {
 export function house(id) {
   const q = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, 'i').test(q)); if (hit) return hit;
   for (const p of [String(id), `.antislop/houses/${q}.json`]) if (/\.json$/.test(p) && existsSync(p)) return JSON.parse(readFileSync(p, 'utf8'));
+  if (/\.md$/i.test(String(id)) && existsSync(String(id))) { const h = fromDesign(readFileSync(String(id), 'utf8'), String(id).split(/[\\/]/).pop()); if (h) return h; throw new Error(`${id} names no colours, so there is nothing to wear.`); }
   throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(', ')}. For any other company, read its site: antislop adopt https://… --save ${q.replace(/\W+/g, '-') || 'name'}`);
 }
 

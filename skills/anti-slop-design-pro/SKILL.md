@@ -39,7 +39,9 @@ antislop keep <page>                            before the first edit
 antislop kept <page> --asked "#pricing"         after: what broke, what else changed
 ```
 
-Change only what was asked. Use the colours, type, spacing and components already there; a new one needs a reason. Anything listed as broken is put right first; anything listed as not asked for is undone, or named in your last message with the reason. See more that is worth fixing? Say so, do not do it. A redesign of the whole page is new work: start at 1, and keep every control working.
+A `DESIGN.md` in the project is law: `direct` wears it by itself, and you read its words too. Nothing written down yet? `antislop design-md <their best page>` writes one, so the next page matches this one; `antislop match <new page>` lists what strayed.
+
+Vague request (“make it pop”)? `references/feedback.md` says what it usually means. Change only what was asked. Use the colours, type, spacing and components already there; a new one needs a reason. Anything listed as broken is put right first; anything listed as not asked for is undone, or named in your last message with the reason. See more that is worth fixing? Say so, do not do it. No research for a small edit. **A missing fact never stops the work.** Asked to make prices easy to compare on a page with one price? Build the comparison from what is there (what each job includes, how long, what is quoted), leave room for the rest, and end by asking for the numbers. Invent nothing, and never hand back an unchanged page with a reason. A redesign of the whole page is new work: start at 1, and keep every control working.
 
 ## 1. Research, then material
 
@@ -147,6 +149,7 @@ What you chose and the one reason, what you checked and what it showed, what is 
 
 - `references/craft.md` type, colour, space, imagery, other scripts, with numbers
 - `references/motion.md` curves, durations, springs, and the lazy version of each move
+- `references/feedback.md` what “make it pop”, “cleaner”, “more premium” mean, and what to change
 - `references/uses.md` twenty kinds of page: what each owes its visitor, three good ways, what goes wrong
 - `references/ux.md` flows, errors, waiting, undo, choices, trust
 - `references/copy.md` headlines, buttons, proof, what gives generated copy away

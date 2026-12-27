@@ -24,6 +24,7 @@ const GUIDES = {
   copy: ['references/copy.md', 'Words: headlines, buttons, proof, errors, and what gives generated copy away.'],
   motion: ['references/motion.md', 'Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each.'],
   ux: ['references/ux.md', 'UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test.'],
+  feedback: ['references/feedback.md', 'What people mean by “make it pop”, “cleaner”, “more premium”: what to change first and what not to.'],
   uses: ['references/uses.md', 'Twenty kinds of page and screen: the visitor’s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources.'],
   houses: ['references/houses.md', 'Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy.'],
   apple: ['references/apple.md', 'SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers.'],
@@ -66,7 +67,7 @@ export function createServer({ local = false, project } = {}) {
     inputSchema: z.object({ ...Brief, css: z.number().int().min(1).max(5).optional().describe('Return this direction as CSS tokens instead. Send the same brief as before'), used: z.array(z.object({ voice: z.string().optional(), ground: z.string().optional(), colours: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional() })).max(6).optional().describe('What recent pages used, newest first, so it is not dealt again') }),
     annotations: readOnly,
   }, async ({ css, used, ...b }) => {
-    const r = direct({ ...b, likes: project?.worn() }, used ?? project?.readLog() ?? []);
+    const r = direct({ ...b, house: b.house ?? project?.design(), likes: project?.worn() }, used ?? project?.readLog() ?? []);
     if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(tokensFile(d)); }
     return text((project ? project.researchBrief() : '') + directText(r));
   });
@@ -134,6 +135,10 @@ export function createServer({ local = false, project } = {}) {
       title: 'Keep what works', description: 'For editing a page that already works. Call before the edit: it remembers every word, look and place, and presses each button to see what it does. Call again with after: true: it says what is broken now, and what changed that nobody asked for. Needs Playwright; buttons are pressed only on local pages, and nothing is sent.',
       inputSchema: z.object({ page: z.string().max(400).describe('Address or path of the page'), after: z.boolean().optional().describe('True after the edit'), asked: z.string().max(200).optional().describe('CSS selector of the part that was meant to change') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
     }, async ({ page, after, asked }) => text(await (after ? project.kept(page, asked) : project.keep(page))));
+    server.registerTool('antislop_match', {
+      title: 'Same product?', description: 'Lists every colour, typeface and corner on a page that is not in the project’s DESIGN.md, with where it is used and the nearest one that is. Use after adding a page to an existing product. Needs Playwright.',
+      inputSchema: z.object({ page: z.string().max(400), file: z.string().max(200).optional().describe('Default DESIGN.md') }), annotations: { readOnlyHint: true, openWorldHint: true },
+    }, async ({ page, file }) => text(await project.match(page, file)));
     server.registerTool('antislop_like', {
       title: 'Keep a reference', description: 'Keeps a site, company or picture the person likes: photographs it at desktop and phone size, reads its colours, type, corners and motion, and remembers which part to take. antislop_direct then uses it. With no name, lists what is kept, or what to ask the person. Needs Playwright.',
       inputSchema: z.object({ what: z.string().max(400).optional().describe('apple, youtube, an address, or a path to a picture'), take: z.string().max(80).optional().describe('colour, type, shape, motion, layout, feel; several with commas. Leave out for all'), why: z.string().max(300).optional().describe('What they said they like') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },

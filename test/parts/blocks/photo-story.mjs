@@ -18,7 +18,7 @@ export default {
   async 'phone touch'(p, ok) {
     await p.locator('.c-story figure button').nth(0).tap(); await p.waitForTimeout(450);
     const c = await p.context().newCDPSession(p), t = (type, x) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 300 }] });
-    await t('touchStart', 330); for (let x = 320; x >= 120; x -= 20) { await t('touchMove', x); await p.waitForTimeout(12); } const l = (await R(p, '.c-story li:nth-child(1)'))[0]; ok(`follows the finger ${l}`, l < -120); await t('touchEnd'); await p.waitForFunction(() => /^2 of/.test(document.querySelector('.c-story .bar span').textContent), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(500); ok(`swiped: ${await N(p)}`, await N(p) === '2 of 5');
+    await t('touchStart', 330); for (let x = 320; x >= 40; x -= 20) { await t('touchMove', x); await p.waitForTimeout(12); } const l = (await R(p, '.c-story li:nth-child(1)'))[0]; ok(`follows the finger ${l}`, l < -120); await t('touchEnd'); await p.waitForFunction(() => /^2 of/.test(document.querySelector('.c-story .bar span').textContent), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(500); ok(`swiped: ${await N(p)}`, await N(p) === '2 of 5');
     await p.setViewportSize({ width: 780, height: 390 }); await p.waitForTimeout(300); ok(`turned: ${await N(p)}`, await N(p) === '2 of 5' && Math.abs((await R(p, '.c-story li:nth-child(2)'))[0]) < 2);
     await p.locator('.c-story .x').tap(); await p.waitForTimeout(400); ok('home', await home(p) && await F(p) === 1);
   },

@@ -3,6 +3,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { HOUSES, house } from './houses.mjs';
+import { VOICES } from './voices.mjs';
 
 export const PARTS = { colour: 'colours and their jobs', type: 'typefaces and sizes', shape: 'corners, lines and spacing', motion: 'how things move and answer', layout: 'how the first screen is arranged', feel: 'the mood, the voice, the nerve' };
 const MEASURED = ['colour', 'type', 'shape', 'motion'], FILE = '.antislop/references.json', PICS = '.antislop/references';
@@ -50,7 +51,10 @@ export function dropLike(id, cwd = process.cwd()) { const l = readLikes(cwd), hi
 
 /** What the dealer can wear: which measured part comes from whom. The first named wins a part two of them offer. */
 export function worn(likes, cwd = process.cwd()) {
-  const out = {}; for (const part of MEASURED) { const l = likes.find((x) => x.take.includes(part) && x.system && x.take.length < 6) || likes.find((x) => x.take.includes(part) && x.system); if (l) out[part] = { id: l.id, house: house(/\.json$/.test(l.system) ? at(cwd, l.system) : l.system) }; }
+  const out = {}; for (const part of MEASURED) { const l = likes.find((x) => x.take.includes(part) && x.system && x.take.length < 6) || likes.find((x) => x.take.includes(part) && x.system); if (!l) continue; const own = /\.json$/.test(l.system), h = house(own ? at(cwd, l.system) : l.system);
+    // A face you cannot have is not a reference you can wear: use what that page itself falls back to.
+    const free = (f) => VOICES.some((v) => [v.display.family, v.body.family].includes(f.family)) || /^(?:-apple-system|system-ui|Roboto|Inter|Arial|Helvetica|Georgia)$/i.test(f.family) ? f : { ...f, family: f.fallback.split(',')[0].replace(/["']/g, '').trim(), fallback: f.fallback.split(',').slice(1).join(',').trim() || 'sans-serif' };
+    out[part] = { id: l.id, house: own && part === 'type' ? { ...h, display: free(h.display), body: free(h.body) } : h }; }
   return Object.keys(out).length ? out : null;
 }
 
