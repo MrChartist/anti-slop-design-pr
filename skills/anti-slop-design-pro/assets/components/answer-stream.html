@@ -1,0 +1,42 @@
+<!--
+id: answer-stream
+title: An answer as it is written
+use: a model or agent answering in a product
+not: an answer that comes whole; show it whole
+motion: words fade in as groups and are never typed out letter by letter; the page follows only if the reader is at the end
+keys: Escape stops it; what was written stays
+-->
+<style>
+.c-ans{display:grid;gap:var(--space-2);max-width:44rem}
+.c-ans details{color:var(--muted)}
+.c-ans summary{min-height:44px;display:flex;align-items:center;gap:var(--space-1);cursor:pointer;width:fit-content}
+.c-ans summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.c-ans details ol{margin:0 0 var(--space-2);padding-left:1.4em}
+.c-ans .text{min-height:9.5em;font-size:var(--text-2);line-height:1.6}
+.c-ans .text span{animation:c-word 260ms var(--ease-out) backwards}
+@keyframes c-word{from{opacity:.15}}
+.c-ans .text a{color:inherit;font-weight:650;text-underline-offset:.2em}
+.c-ans .acts{display:flex;flex-wrap:wrap;gap:var(--space-1);align-items:center;min-height:44px}
+.c-ans button{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer}
+.c-ans button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.c-ans .text span{animation:none}}
+.c-sr2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<section class="c-ans" aria-label="Answer">
+  <details><summary>Reading three orders</summary><ol><li>Opened orders 8841, 8852 and 8860</li><li>Checked stock in bay 3</li><li>Compared with the 16:00 truck</li></ol></details>
+  <div class="text" aria-busy="true"></div>
+  <div class="acts"><button data-stop>Stop</button><button data-again hidden>Ask again</button></div>
+  <p class="c-sr2" role="status"></p>
+</section>
+<script type="module">
+const root = document.querySelector('.c-ans'), box = root.querySelector('.text'), stop = root.querySelector('[data-stop]'), again = root.querySelector('[data-again]'), said = root.querySelector('[role=status]'), head = root.querySelector('summary'); let ctl;
+async function* source(signal) { for (const w of 'Two orders will miss the 16:00. Order 8841 is three cartons short, and the cartons are on the shelf in bay 5. Order 8852 has not been picked. Moving both to the 18:30 keeps every promised date.'.split(/(?<= )/)) { if (signal.aborted) return; await new Promise((ok) => setTimeout(ok, 45)); yield w; } } // your stream
+export async function ask() {
+  ctl = new AbortController(); const { signal } = ctl; box.replaceChildren(); box.ariaBusy = 'true'; stop.hidden = false; again.hidden = true; said.textContent = 'Answering'; head.textContent = 'Reading three orders';
+  let hold = ''; const flush = () => { if (!hold) return; const s = document.createElement('span'); s.textContent = hold; hold = ''; const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 80; box.append(s); if (end && document.documentElement.scrollHeight > innerHeight && scrollY > 0) scrollTo(0, document.documentElement.scrollHeight); };
+  const beat = setInterval(flush, 90); try { for await (const w of source(signal)) hold += w; } finally { clearInterval(beat); flush(); }
+  // Announce the whole answer once. Reading it out word by word is unusable.
+  box.ariaBusy = 'false'; const focus = document.activeElement === stop; stop.hidden = true; again.hidden = false; if (focus) again.focus(); head.textContent = signal.aborted ? 'Stopped' : 'Read three orders'; said.textContent = signal.aborted ? 'Stopped' : box.textContent;
+}
+stop.addEventListener('click', () => ctl.abort()); again.addEventListener('click', ask); addEventListener('keydown', (e) => { if (e.key === 'Escape' && !stop.hidden) ctl.abort(); }); ask();
+</script>

@@ -1,0 +1,49 @@
+<!--
+id: sort-table
+title: A table that re-sorts and shows its work
+use: rows people compare by more than one column
+not: under five rows, or columns nobody would sort by
+motion: rows travel to their new place, so the eye can follow one; skipped past 40 rows
+keys: headers are buttons; the direction is announced through aria-sort
+-->
+<style>
+.c-table{overflow-x:auto;overscroll-behavior-x:contain;border-radius:var(--radius-plate);background:var(--surface);max-width:60rem}
+.c-table:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.c-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-table th,.c-table td{padding:0 var(--space-3);height:44px;text-align:right}
+.c-table :is(th,td):first-child{text-align:left;position:sticky;left:0;background:var(--surface)}
+.c-table thead th{position:sticky;top:0;background:var(--surface);z-index:1;box-shadow:inset 0 -2px var(--ink);padding:0}
+.c-table thead th:first-child{z-index:2}
+.c-table button{all:unset;box-sizing:border-box;width:100%;height:44px;padding:0 var(--space-3);font-weight:650;cursor:pointer}
+.c-table button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.c-table button::after{content:"";display:inline-block;margin-left:.4em;border:4px solid transparent;border-top-color:currentColor;translate:0 25%;opacity:0}
+.c-table [aria-sort] button::after{opacity:1}
+.c-table [aria-sort=ascending] button::after{rotate:180deg;translate:0 -25%}
+.c-table tbody tr+tr>*{border-top:1px solid var(--line)}
+.c-table tbody th{font-weight:500}
+.c-table tfoot :is(th,td){font-weight:700;box-shadow:inset 0 2px var(--ink)}
+@media (hover:hover){.c-table tbody tr:hover>*{background:var(--field);color:var(--field-ink)}}
+</style>
+<div class="c-table" tabindex="0" role="region" aria-label="Orders">
+  <table>
+    <thead><tr><th scope="col"><button>Order</button></th><th scope="col" aria-sort="descending"><button>Value, £</button></th><th scope="col"><button>Days open</button></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">8841 Hallam</th><td>1,240</td><td>3</td></tr><tr><th scope="row">8852 Okafor</th><td>980</td><td>11</td></tr>
+      <tr><th scope="row">8860 Lindqvist</th><td>415</td><td>1</td></tr><tr><th scope="row">8861 Pereira</th><td>300</td><td>6</td></tr><tr><th scope="row">8867 Banerjee</th><td>96</td><td>2</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Five orders</th><td>3,031</td><td>23</td></tr></tfoot>
+  </table>
+</div>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+for (const t of document.querySelectorAll('.c-table table')) t.tHead.addEventListener('click', (e) => {
+  const th = e.target.closest('th'); if (!th) return; const col = th.cellIndex, body = t.tBodies[0], rows = [...body.rows];
+  const val = (r) => { const x = r.cells[col].textContent.trim(), n = Number(x.replace(/[^\d.-]/g, '')); return col && !Number.isNaN(n) ? n : x; };
+  const num = typeof val(rows[0]) === 'number', dir = th.ariaSort ? (th.ariaSort === 'ascending' ? -1 : 1) : num ? -1 : 1;
+  const from = new Map(rows.map((r) => [r, r.offsetTop]));
+  body.append(...rows.sort((a, b) => dir * (num ? val(a) - val(b) : val(a).localeCompare(val(b), undefined, { numeric: true }))));
+  for (const h of t.tHead.rows[0].cells) h.removeAttribute('aria-sort'); th.ariaSort = dir > 0 ? 'ascending' : 'descending';
+  if (calm.matches || rows.length > 40) return;
+  for (const r of rows) { const d = from.get(r) - r.offsetTop; if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.77,0,.175,1)' }); }
+});
+</script>

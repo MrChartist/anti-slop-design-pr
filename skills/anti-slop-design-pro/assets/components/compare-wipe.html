@@ -1,0 +1,31 @@
+<!--
+id: compare-wipe
+title: Before and after, one divider
+use: two states of the same object, framed the same way, that a sentence cannot show
+not: two different things; put them side by side
+motion: follows the finger exactly; no easing while dragging
+keys: arrows move the divider, Home and End show one side (it is a range input)
+-->
+<style>
+.c-wipe{--at:50%;position:relative;overflow:clip;border-radius:var(--radius-plate);background:var(--surface);touch-action:pan-y;margin:0;max-width:60rem}
+.c-wipe .side{display:grid;align-content:center;min-height:clamp(18rem,44vw,28rem);padding:var(--space-4)}
+.c-wipe .side+.side{position:absolute;inset:0;background:var(--field);color:var(--field-ink);clip-path:inset(0 0 0 var(--at))}
+.c-wipe .line{position:absolute;inset:0 auto 0 var(--at);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
+.c-wipe .line::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:var(--ink) linear-gradient(var(--ground),var(--ground)) center/18px 3px no-repeat;transition:scale var(--t-press) var(--ease-out)}
+.c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.c-wipe input:active~.line::after{scale:1.12}
+.c-wipe input:focus-visible~.line::after{outline:3px solid var(--accent);outline-offset:3px}
+.c-wipe b{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch)}
+.c-wipe p{margin:var(--space-1) 0 0;max-width:min(22ch,36%)}
+.c-wipe .side b{max-width:36%}
+.c-wipe .side+.side>*{justify-self:end;text-align:right}
+</style>
+<figure class="c-wipe">
+  <div class="side"><b>Before</b><p>Put the first picture or state here.</p></div>
+  <div class="side"><b>After</b><p>The same thing, framed the same way.</p></div>
+  <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after">
+  <span class="line"></span>
+</figure>
+<script type="module">
+for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
+</script>

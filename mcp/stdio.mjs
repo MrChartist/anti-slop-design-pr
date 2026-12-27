@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local server: works on the project it is started in.
-import { readFileSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,8 @@ import { collect, lintFiles, readConfig, readLog, addLog } from '../skills/anti-
 import { look, findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib/look.mjs';
 import { stress } from '../skills/anti-slop-design-pro/scripts/lib/stress.mjs';
 import { report, verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
+import { adopt } from '../skills/anti-slop-design-pro/scripts/lib/adopt.mjs';
+import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 
 const project = {
@@ -23,6 +25,7 @@ const project = {
       return { content: [...pics, { type: 'text', text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally { if (out) rmSync(out, { recursive: true, force: true }); }
   },
+  async adopt(target, save) { const h = await adopt(target, { name: save }); if (save) { mkdirSync('.antislop/houses', { recursive: true }); writeFileSync(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}\n`); } return `${houseText(h)}\n\n${save ? `Saved as ${h.id}.` : 'Not saved.'}\n${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion })}`; },
   async stress(target) { return stressText(await stress(target)); },
   async picture(html) {
     const { chromium } = await findPlaywright(); const b = await chromium.launch();

@@ -1,0 +1,41 @@
+<!--
+id: reorder-list
+title: Put them in your order
+use: a short list whose order means something: stops, priorities, chapters
+not: long lists; offer "move to top" and a number
+motion: the lifted row follows the hand; the others step aside on a spring you can interrupt
+keys: Space lifts, arrows move, Space drops, Escape puts it back; every step is announced
+-->
+<style>
+.c-order{list-style:none;margin:0;padding:0;max-width:30rem;counter-reset:o;position:relative}
+.c-order li{counter-increment:o;display:flex;align-items:center;gap:var(--space-2);height:56px;margin-bottom:var(--space-1);background:var(--surface);border-radius:var(--radius-control);transform:translateY(var(--y,0px));transition:transform 380ms var(--spring,var(--ease-out)),box-shadow var(--t-small) var(--ease-out)}
+.c-order li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-order button{flex:none;width:48px;height:56px;border:0;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) center/7px 7px content-box;padding:17px 17px;color:var(--muted);cursor:grab;touch-action:none;border-radius:inherit}
+.c-order button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.c-order li.up{z-index:1;box-shadow:0 10px 28px rgb(0 0 0/.22);background:var(--field);color:var(--field-ink)}
+.c-order li.up button{color:inherit;cursor:grabbing}
+.c-order li.drag{transition:box-shadow var(--t-small) var(--ease-out)}
+.c-order.still li{transition:none}
+.c-sr3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.c-order li{transition:none}}
+</style>
+<p class="c-sr3" id="order-help">Space lifts a stop. Arrows move it. Space drops it.</p>
+<ol class="c-order" aria-label="Stops, in order">
+  <li><button aria-label="Move Hallam Road" aria-describedby="order-help"></button><span>Hallam Road</span></li><li><button aria-label="Move Station Yard" aria-describedby="order-help"></button><span>Station Yard</span></li>
+  <li><button aria-label="Move Mill Lane" aria-describedby="order-help"></button><span>Mill Lane</span></li><li><button aria-label="Move The Old Dairy" aria-describedby="order-help"></button><span>The Old Dairy</span></li>
+</ol>
+<p class="c-sr3" role="status" id="order-say"></p>
+<script type="module">
+const ol = document.querySelector('.c-order'), say = (t) => { document.getElementById('order-say').textContent = t; }, items = () => [...ol.children]; let s = null;
+const step = () => items()[1].offsetTop - items()[0].offsetTop, name = (li) => li.querySelector('span').textContent;
+const show = () => { const h = step(); s.all.forEach((li, i) => { if (li !== s.li) li.style.setProperty('--y', `${i > s.from && i <= s.to ? -h : i < s.from && i >= s.to ? h : 0}px`); }); if (!s.pointer) s.li.style.setProperty('--y', `${(s.to - s.from) * h}px`); };
+const lift = (li, pointer, y) => { const all = items(); s = { li, all, from: all.indexOf(li), to: all.indexOf(li), pointer, y }; li.classList.add('up'); li.classList.toggle('drag', pointer); if (!pointer) say(`${name(li)} lifted, place ${s.from + 1} of ${all.length}`); };
+const drop = (keep = true) => { if (!s) return; const { li, all, from, to } = s; const target = (to - from) * step(); li.classList.remove('drag');
+  const settle = () => { ol.classList.add('still'); const rest = all.filter((x) => x !== li); if (keep) { rest.splice(to, 0, li); const focus = document.activeElement; ol.append(...rest); focus?.focus?.(); } for (const x of all) x.style.removeProperty('--y'); void ol.offsetHeight; ol.classList.remove('still'); li.classList.remove('up'); };
+  const moved = keep && to !== from; s = null; if (!keep) for (const x of all) x.style.setProperty('--y', '0px'); else li.style.setProperty('--y', `${target}px`); if (matchMedia('(prefers-reduced-motion: reduce)').matches) settle(); else setTimeout(settle, 380);
+  say(keep ? `${name(li)} dropped, place ${to + 1} of ${all.length}` : `${name(li)} put back`); if (moved) ol.dispatchEvent(new CustomEvent('reorder', { bubbles: true, detail: { from, to } })); };
+ol.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (!b || s || ol.querySelector('.up')) return; b.setPointerCapture(e.pointerId); lift(b.closest('li'), true, e.clientY); });
+ol.addEventListener('pointermove', (e) => { if (!s?.pointer) return; const dy = e.clientY - s.y; s.li.style.setProperty('--y', `${dy}px`); s.to = Math.max(0, Math.min(s.all.length - 1, s.from + Math.round(dy / step()))); show(); });
+ol.addEventListener('pointerup', () => s?.pointer && drop()); ol.addEventListener('pointercancel', () => s?.pointer && drop(false));
+ol.addEventListener('keydown', (e) => { const li = e.target.closest('li'); if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (s) drop(); else if (!ol.querySelector('.up')) lift(li, false); } else if (s && !s.pointer && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); s.to = Math.max(0, Math.min(s.all.length - 1, s.to + (e.key === 'ArrowUp' ? -1 : 1))); show(); say(`Place ${s.to + 1} of ${s.all.length}`); } else if (s && e.key === 'Escape') drop(false); });
+</script>

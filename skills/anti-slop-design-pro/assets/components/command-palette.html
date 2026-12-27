@@ -1,0 +1,47 @@
+<!--
+id: command-palette
+title: Do anything by typing
+use: a tool people live in, with more than about fifteen actions
+not: a site people visit once
+motion: none. It is opened by key, all day long
+keys: Ctrl or Command K opens; arrows, Home and End move; Enter runs; Escape closes
+-->
+<style>
+.c-cmd{border:0;padding:0;margin:12vh auto auto;width:min(36rem,calc(100vw - 2rem));color:var(--ink);background:var(--surface);border-radius:var(--radius-plate);box-shadow:0 24px 60px rgb(0 0 0/.28);overflow:clip}
+.c-cmd::backdrop{background:rgb(0 0 0/.35)}
+.c-cmd input{width:100%;box-sizing:border-box;height:56px;padding:0 var(--space-3);border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:max(1rem,var(--text-2));outline:none}
+.c-cmd input:focus-visible{box-shadow:inset 0 -3px var(--accent)}
+.c-cmd ul{list-style:none;margin:0;padding:var(--space-1);max-height:min(22rem,55vh);overflow-y:auto;overscroll-behavior:contain;scroll-padding:var(--space-1)}
+.c-cmd li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:44px;padding:0 var(--space-2);border-radius:var(--radius-control);cursor:pointer}
+.c-cmd li[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.c-cmd mark{background:none;color:inherit;font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+.c-cmd kbd{font:inherit;font-size:var(--text-1);white-space:nowrap}
+.c-cmd .none{padding:var(--space-3);margin:0}
+.c-cmdbtn{font:inherit;min-height:44px;padding:0 var(--space-3);display:inline-flex;gap:var(--space-3);align-items:center;border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer}
+.c-cmdbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<button class="c-cmdbtn" type="button">Find an action <kbd>Ctrl K</kbd></button>
+<dialog class="c-cmd" aria-label="Find an action">
+  <input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Type an action" placeholder="Move, print, assign…" autocomplete="off" spellcheck="false">
+  <ul id="cmd-list" role="listbox" aria-label="Actions"></ul>
+  <p class="none" role="status" hidden></p>
+</dialog>
+<script type="module">
+const acts = [['Move order to a later truck', 'M'], ['Print the pick list', 'P'], ['Assign to a picker', 'A'], ['Mark as short', 'S'], ['Call the customer', 'C'], ['Show orders for bay 3', 'B 3'], ['Undo the last change', 'Ctrl Z']].map(([name, key]) => ({ name, key, run: () => document.dispatchEvent(new CustomEvent('command', { detail: name })) }));
+const d = document.querySelector('.c-cmd'), q = d.querySelector('input'), ul = d.querySelector('ul'), none = d.querySelector('.none'), open = document.querySelector('.c-cmdbtn'); let list = [], at = 0;
+const mac = /Mac|iPhone|iPad/.test(navigator.platform); if (mac) open.querySelector('kbd').textContent = '⌘K';
+const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
+// Letters in order, words first: "mlt" finds "Move order to a Later Truck".
+function score(name, s) { const n = name.toLowerCase(), i = n.indexOf(s); if (!s) return [0, []]; if (i >= 0) return [i === 0 || n[i - 1] === ' ' ? 100 - i : 60 - i, Array.from(s, (_, k) => i + k)]; let p = -1, hit = [], sc = 0; for (const c of s) { p = n.indexOf(c, p + 1); if (p < 0) return null; hit.push(p); sc += p === 0 || n[p - 1] === ' ' ? 4 : 1; } return [sc, hit]; }
+function draw() {
+  const s = q.value.trim().toLowerCase(); list = acts.map((a) => [a, score(a.name, s)]).filter(([, r]) => r).sort((a, b) => b[1][0] - a[1][0]); at = Math.min(at, Math.max(0, list.length - 1));
+  ul.innerHTML = list.map(([a, [, hit]], i) => `<li role="option" id="cmd-${i}" aria-selected="${i === at}"><span>${[...a.name].map((c, k) => (hit.includes(k) ? `<mark>${esc(c)}</mark>` : esc(c))).join('').replaceAll('</mark><mark>', '')}</span><kbd>${esc(a.key)}</kbd></li>`).join('');
+  none.hidden = !!list.length; none.textContent = list.length ? '' : `No action matches “${q.value}”.`; q.setAttribute('aria-activedescendant', list.length ? `cmd-${at}` : ''); ul.children[at]?.scrollIntoView({ block: 'nearest' });
+}
+const show = () => { q.value = ''; at = 0; draw(); d.showModal(); }, run = (i) => { const a = list[i]?.[0]; if (a) { d.close(); a.run(); } };
+open.addEventListener('click', show); addEventListener('keydown', (e) => { if ((mac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); d.open ? d.close() : show(); } });
+q.addEventListener('input', () => { at = 0; draw(); });
+q.addEventListener('keydown', (e) => { const n = list.length, to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (n && to !== undefined) { e.preventDefault(); at = to; draw(); } else if (e.key === 'Enter') { e.preventDefault(); run(at); } });
+ul.addEventListener('pointermove', (e) => { const i = [...ul.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) { ul.children[at]?.setAttribute('aria-selected', 'false'); at = i; ul.children[at].setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', `cmd-${at}`); } });
+ul.addEventListener('click', (e) => run([...ul.children].indexOf(e.target.closest('li')))); d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+</script>

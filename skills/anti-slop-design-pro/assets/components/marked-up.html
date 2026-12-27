@@ -1,0 +1,42 @@
+<!--
+id: marked-up
+title: The real thing, with notes on it
+use: an artefact that rewards an expert pointing at it: a document, a part, a plan, a photograph
+not: notes that would be marketing
+motion: a note and its mark light together; nothing travels
+keys: each mark is a button; its note is linked with aria-describedby
+-->
+<style>
+.c-marks{display:grid;gap:var(--space-4);margin:0;max-width:64rem}
+@media (min-width:52rem){.c-marks{grid-template-columns:3fr 2fr;align-items:start}}
+.c-marks .thing{position:relative;background:var(--surface);border-radius:var(--radius-plate);padding:var(--space-5) var(--space-5) var(--space-5) var(--space-6);box-shadow:inset 0 0 0 1px var(--line)}
+.c-marks .thing p{margin:0 0 var(--space-2);max-width:40ch}
+.c-marks mark{background:none;color:inherit;box-shadow:inset 0 -.18em var(--field);transition:box-shadow var(--t-small) var(--ease-out);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.c-marks mark.on{background:var(--field);color:var(--field-ink)}
+.c-marks button{position:absolute;left:var(--space-2);display:grid;place-items:center;width:44px;height:44px;margin-top:-10px;padding:0;border:0;background:none;cursor:pointer;font:inherit}
+.c-marks button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--ground);font-size:var(--text-1);font-weight:700}
+.c-marks button.on span{background:var(--accent);color:var(--accent-ink)}
+.c-marks button:focus-visible{outline:3px solid var(--accent);border-radius:50%}
+.c-marks ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-1);counter-reset:n}
+.c-marks li{counter-increment:n;display:grid;grid-template-columns:2rem 1fr;padding:var(--space-2);border-radius:var(--radius-control)}
+.c-marks li::before{content:counter(n);font-weight:700}
+.c-marks li.on{background:var(--field);color:var(--field-ink)}
+@media (prefers-reduced-motion:reduce){.c-marks mark{transition:none}}
+</style>
+<figure class="c-marks">
+  <div class="thing">
+    <p><button aria-describedby="note-1" aria-label="Note 1"><span>1</span></button><mark data-n="1">You must reply by 14 March.</mark> If we do not hear from you we may apply to the court.</p>
+    <p><button aria-describedby="note-2" aria-label="Note 2"><span>2</span></button>The arrears stand at £1,204, <mark data-n="2">including £180 in fees</mark>, as of the date above.</p>
+  </div>
+  <ol>
+    <li id="note-1" data-n="1">This date is real, and counts from delivery and not from the day it was typed.</li>
+    <li id="note-2" data-n="2">Ask for these in writing. Fees like this are often not allowed.</li>
+  </ol>
+</figure>
+<script type="module">
+for (const f of document.querySelectorAll('.c-marks')) {
+  f.querySelectorAll('button').forEach((b, i) => { b.dataset.n = i + 1; });
+  const light = (n) => f.querySelectorAll('[data-n]').forEach((e) => e.classList.toggle('on', e.dataset.n === n));
+  for (const type of ['pointerover', 'focusin', 'click']) f.addEventListener(type, (e) => { const h = e.target.closest('[data-n]'); if (h) light(h.dataset.n); });
+}
+</script>

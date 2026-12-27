@@ -1,0 +1,48 @@
+<!--
+id: live-answer
+title: The headline answers
+use: one or two inputs change what the visitor would pay, save or wait
+not: the sum needs an explanation before it means anything; explain first
+motion: only the digits that changed roll, in the direction the number moved
+keys: native range and number inputs
+-->
+<style>
+.c-live{display:grid;gap:var(--space-4);max-width:52rem}
+.c-live h2{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;margin:0}
+.c-live .n{display:inline-flex;overflow:clip;vertical-align:bottom;font-variant-numeric:tabular-nums;color:var(--accent)}
+.c-live .n i{font-style:normal;display:inline-block}
+.c-live .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space-3) var(--space-4)}
+.c-live .q{display:grid;gap:var(--space-1);font-weight:600}
+.c-live .q span{display:flex;justify-content:space-between;gap:var(--space-2)}
+.c-live input{width:100%;height:44px;margin:0;accent-color:var(--accent);touch-action:pan-y}
+.c-live input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-live p{margin:0;color:var(--muted)}
+.c-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<section class="c-live">
+  <h2>You would pay <span class="n">$72</span> a month.</h2>
+  <div class="rows">
+    <div class="q"><span><label for="c-people">People</label> <output for="c-people">6</output></span><input id="c-people" type="range" min="1" max="40" value="6" data-k="people"></div>
+    <div class="q"><span><label for="c-meet">Meetings a month</label> <output for="c-meet">8</output></span><input id="c-meet" type="range" min="1" max="60" value="8" data-k="meetings"></div>
+  </div>
+  <p>Five meetings a month are free. After that it is $12 per person.</p>
+  <p class="c-sr" role="status"></p>
+</section>
+<script type="module">
+const root = document.querySelector('.c-live'), box = root.querySelector('.n'), live = root.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+// The one line to change: turn the inputs into the figure.
+const answer = ({ people, meetings }) => (meetings <= 5 ? 0 : people * 12), money = (n) => `$${n.toLocaleString('en-US')}`;
+let was = 72, timer;
+function roll(to) {
+  const a = money(was).split(''), b = money(to).split(''), up = to > was ? 1 : -1; was = to;
+  box.replaceChildren(...b.map((ch, i) => { const e = document.createElement('i'); e.textContent = ch; const old = a[a.length - b.length + i];
+    if (!calm.matches && old !== ch) e.animate([{ transform: `translateY(${60 * up}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, delay: (b.length - i) * 18, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+    return e; }));
+}
+root.addEventListener('input', () => {
+  const v = Object.fromEntries([...root.querySelectorAll('[data-k]')].map((e) => { e.previousElementSibling.querySelector('output').textContent = e.value; return [e.dataset.k, +e.value]; }));
+  const n = answer(v); if (n !== was) roll(n);
+  // Once it settles the figure is plain text again, so it can be read aloud, copied and found.
+  clearTimeout(timer); timer = setTimeout(() => { box.textContent = money(n); live.textContent = `You would pay ${money(n)} a month.`; }, 500);
+});
+</script>

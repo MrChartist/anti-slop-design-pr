@@ -68,7 +68,7 @@ function measure() {
     return [x0, y0 + scrollY, x1 - x0, y1 - y0].map(Math.round);
   };
 
-  const texts = [];
+  const twins = els.filter((e) => e.closest('[aria-hidden="true"]') && own(e)).slice(0, 200).map((e) => ({ e, t: own(e) })), texts = [];
   for (const e of els) {
     if (e.closest('svg') || /^(?:option|select)$/i.test(e.tagName)) continue;
     const t = own(e); if (!t || !shown(e) || srOnly(e)) continue;
@@ -76,10 +76,12 @@ function measure() {
     let op = 1; for (let n = e; n && cs.has(n); n = n.parentElement) op *= +cs.get(n).opacity;
     const clip = s.webkitBackgroundClip === 'text' || s.backgroundClip === 'text';
     const c = rgba(s.webkitTextFillColor || s.color);
+    // The same words drawn a second time on top (a sliding highlight) are what is read; the copy underneath is not.
+    const ink = clip ? null : inkBox(e), twin = ink && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink[0]) < 3 && Math.abs(k.b[1] - ink[1]) < 3 && Math.abs(k.b[2] - ink[2]) < 4);
     texts.push({
       t: t.slice(0, 200), n: name(e), tag: e.tagName.toLowerCase(), size: parseFloat(s.fontSize), weight: +s.fontWeight, face: face(s), serif: /(?<!sans-)\bserif\b/.test(s.fontFamily), stack: s.fontFamily,
       caps: s.textTransform === 'uppercase' || (t.length > 3 && t === t.toUpperCase() && /[A-Z]{3}/.test(t)), cssCaps: s.textTransform === 'uppercase', track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
-      align: s.textAlign, raw: [c[0], c[1], c[2], c[3] * op], ink: clip ? null : inkBox(e), clip, bgImage: clip ? s.backgroundImage : '', y: b.y, x: b.x, w: b.w, h: b.h,
+      align: s.textAlign, raw: [c[0], c[1], c[2], c[3] * op], ink: twin ? null : ink, clip, bgImage: clip ? s.backgroundImage : '', y: b.y, x: b.x, w: b.w, h: b.h,
       off: !!e.closest('[disabled],[aria-disabled="true"]') || !!e.closest('[aria-hidden="true"]') || !!e.closest('label')?.control?.disabled, code: !!e.closest('code,pre,kbd,samp,table,time,[role="table"]'), italic: s.fontStyle === 'italic', chars: t.length,
     });
   }
@@ -120,6 +122,7 @@ function measure() {
     if (row.length < 3 || row.length > 5 || Math.max(...row.map((q) => q.w)) - Math.min(...row.map((q) => q.w)) > 8 || row[0].w < 130) continue;
     const kin = k.slice(0, row.length);
     if (kin.every((e) => { const h = e.querySelector('h2,h3,h4,h5,strong,b'); return h && iconish([...e.querySelectorAll('*')].find((x) => box.has(x) && (x.tagName === 'svg' || iconish(x)))) && e.querySelector('p') && say(e).length < 240 && !e.querySelector('img[width],video,input,table'); })) trios.push(kin.map((e) => say(e.querySelector('h2,h3,h4,h5,strong,b')).slice(0, 30)));
+    if (kin.length === 3 && kin.every((e) => /[$€£₹]\s?\d|\bfree\b/i.test(say(e)) && e.querySelectorAll('li').length >= 3 && e.querySelector('a,button')) && kin.some((e) => /most popular|recommended|best value/i.test(say(e)))) tiers.push(kin.map((e) => say(e).slice(0, 24)));
     const figure = (e) => [...e.querySelectorAll('*')].concat(e).some((x) => cs.has(x) && parseFloat(cs.get(x).fontSize) >= 20 && /^[^\w]{0,3}[\d,.]+[^\s]{0,3}(\s\w{1,6})?$/.test(own(x)));
     if (row.length >= 3 && kin.filter(figure).length >= Math.max(3, kin.length * 0.75) && kin.every((e) => say(e).length < 110 && box.get(e).h < 260)) kpis.push({ y: b[0].y, n: row.length, t: kin.map((e) => say(e).slice(0, 26)) });
   }
@@ -130,9 +133,12 @@ function measure() {
     }
   }
 
+  const grids = [], pillNav = [], tiers = [];
   const surf = { gradients: [], glow: [], hard: [], orbs: [], stripes: [], glass: 0, radii: {}, hairlines: 0, dots: 0 };
   for (const e of boxes) {
     const s = cs.get(e), b = box.get(e);
+    const cellOf = s.backgroundSize.match(/(\d+(?:\.\d+)?)px/); if (/gradient\(/.test(s.backgroundImage) && cellOf && +cellOf[1] >= 6 && +cellOf[1] <= 100 && b.w > W * 0.5 && b.h > 260 && /[12](?:\.\d+)?px/.test(s.backgroundImage)) grids.push(name(e));
+    if (/^(?:fixed|sticky)$/.test(s.position) && b.w > W * 0.3 && b.w < W * 0.94 && b.h < 90 && b.y < 60 && b.y > 4 && parseFloat(s.borderTopLeftRadius) >= b.h / 2 - 6 && e.querySelector('a')) pillNav.push(name(e));
     if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8000) surf.gradients.push({ n: name(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === 'text', area: b.w * b.h });
     for (const part of s.boxShadow === 'none' ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
       const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ['rgba(0,0,0,0)'])[0]), px = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, '').match(/-?[\d.]+px/g) || []).map(parseFloat);
@@ -141,7 +147,7 @@ function measure() {
     }
     const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter); if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
     if (/blur/.test(s.backdropFilter || '') && !/fixed|sticky/.test(s.position) && !e.closest('nav,header,dialog') && b.w > 160 && b.h > 80) surf.glass++;
-    const lw = parseFloat(s.borderLeftWidth); if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
+    const lw = parseFloat(s.borderLeftWidth); if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
     if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) { const r = Math.round(parseFloat(s.borderTopLeftRadius)); surf.radii[r] = (surf.radii[r] || 0) + 1; }
     if (!/^t(?:able|r|d|h|body|head)$/i.test(e.tagName) && !e.closest('table') && b.w > 240) { const top = parseFloat(s.borderTopWidth), bot = parseFloat(s.borderBottomWidth), l = parseFloat(s.borderLeftWidth); if (l === 0 && ((top > 0 && top <= 2) || (bot > 0 && bot <= 2) || (e.tagName === 'HR'))) surf.hairlines++; }
     if (b.w >= 4 && b.w <= 12 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && rgba(s.backgroundColor)[3] > 0.5 && !say(e) && e.parentElement && say(e.parentElement).length > 2 && say(e.parentElement).length < 60) surf.dots++;
@@ -163,6 +169,9 @@ function measure() {
   const de = document.documentElement;
   const wide = de.scrollWidth > W + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX) ? boxes.filter((e) => box.get(e).x + box.get(e).w > W + 1 && !(function s(n) { for (n = n.parentElement; n && cs.has(n); n = n.parentElement) if (/auto|scroll|hidden|clip/.test(cs.get(n).overflowX)) return true; return false; })(e)).sort((a, b) => box.get(b).w - box.get(a).w).slice(0, 3).map(name) : null;
 
+  // Which side of a heading its picture is on, if there is one of any size beside it.
+  const pics = [...document.querySelectorAll('img,video,canvas,svg,figure')].filter((e) => box.has(e) && box.get(e).w > W * 0.22 && box.get(e).w < W * 0.7 && box.get(e).h > 160 && shown(e)).slice(0, 80);
+  const beside = (h) => { const b = box.get(h), p = pics.find((e) => { const q = box.get(e); return !e.contains(h) && q.y < b.y + b.h + 160 && q.y + q.h > b.y - 40 && (q.x + q.w <= b.x + 4 || q.x >= b.x + Math.min(b.w, W * 0.3)); }); return p && (box.get(p).x < b.x ? 'left' : 'right'); };
   const h1 = heads.find((h) => h.tagName === 'H1') || heads.sort((a, b) => parseFloat(cs.get(b).fontSize) - parseFloat(cs.get(a).fontSize))[0];
   const h1b = h1 && box.get(h1);
   // Is any plate or field of colour other than the page visible? Used for the accent.
@@ -174,7 +183,7 @@ function measure() {
   const drawn = boxes.concat([...document.querySelectorAll('svg')].filter((e) => cs.has(e) && shown(e))); for (const e of new Set(drawn)) if (/^(?:img|video|canvas|svg)$/i.test(e.tagName) || /url\(/.test(cs.get(e).backgroundImage)) { const b = box.get(e); if (b.w * b.h > 25000) shown2 += b.w * b.h; }
   let vis = 0; for (const e of boxes) if (/^(?:img|video|canvas|picture|svg)$/i.test(e.tagName)) { const b = box.get(e); if (b.y < H && b.w * b.h > 20000) vis += b.w * Math.min(b.h, H - b.y); }
   return {
-    W, H, height: de.scrollHeight, title: document.title, page: rootBg.slice(0, 3), texts, heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize) })), above, trios, kpis, tiles, nested: nested.map(name), plates: plates.length, surf, chrome, unnamed, fields, small, wide, wideBy: de.scrollWidth - W,
+    W, H, height: de.scrollHeight, grids, pillNav, tiers, title: document.title, page: rootBg.slice(0, 3), texts, heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === 'H2' ? beside(h) : undefined })), above, trios, kpis, tiles, nested: nested.map(name), plates: plates.length, surf, chrome, unnamed, fields, small, wide, wideBy: de.scrollWidth - W,
     h1: h1 && { t: say(h1), x: h1b.x, y: h1b.y, w: h1b.w, h: h1b.h, align: cs.get(h1).textAlign, size: parseFloat(cs.get(h1).fontSize), face: face(cs.get(h1)), serif: /(?<!sans-)\bserif\b/.test(cs.get(h1).fontFamily), stack: cs.get(h1).fontFamily, color: rgba(cs.get(h1).color).slice(0, 3),
       odd: [...h1.querySelectorAll('*')].filter((k) => cs.has(k) && say(k) && say(k).length < say(h1).length * 0.7 && (cs.get(k).color !== cs.get(h1).color || cs.get(k).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k)) !== face(cs.get(h1)) || cs.get(k).backgroundImage !== 'none' || rgba(cs.get(k).backgroundColor)[3] > 0.1)).map(say) },
     bodyFace: (() => { const n = {}; for (const t of texts) if (t.size >= 13 && t.size <= 22) n[t.face] = (n[t.face] || 0) + t.chars; return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]; })(),
@@ -282,6 +291,13 @@ export function judge(m, phone, bare) {
   if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit('ruled-ledger', `${surf.hairlines} hairline rows outside a table`, 1);
   if (surf.dots >= 2) hit('status-dot', undefined, surf.dots);
   if (m.chrome) hit('fake-chrome');
+  if (m.grids.length) hit('grid-backdrop', list(m.grids), m.grids.length);
+  if (m.pillNav.length) hit('pill-nav', list(m.pillNav), m.pillNav.length);
+  if (m.tiers.length) hit('stock-pricing', m.tiers[0].join(' / '));
+  // Headings of the second level that take turns, left and right, four times or more.
+  const side = m.heads.filter((x) => x.tag === 'H2').map((x, i, all) => (!x.pic || (i && x.y - all[i - 1].y < 200) ? null : x.pic === 'left' ? 1 : 0)); let run = 1, best = 1; for (let i = 1; i < side.length; i++) { run = side[i] !== null && side[i - 1] !== null && side[i] !== side[i - 1] ? run + 1 : 1; best = Math.max(best, run); } if (best >= 4) hit('zigzag', `${best} sections in a row swap sides`, best);
+  if (m.loops?.length) hit('no-reduced-motion', `still moving with reduced motion on: ${list(m.loops)}`, m.loops.length);
+  if (m.unseen?.length) hit('focus-removed', `no visible change on Tab: ${list(m.unseen)}`, m.unseen.length);
   const h = m.h1; if (h && /center/.test(h.align) && h.y < m.H * 0.6) { const near = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8); if (near.length >= 2) hit('centred-stack', near.slice(0, 2).map((a) => a.t).join(' + ')); }
   // copy
   const seen = new Set(); const stock = m.actions.filter((a) => isStockCta(a.t)); for (const a of stock) seen.add(a.t.toLowerCase().replace(/\W+$/, '')); if (seen.size >= 2) hit('two-cta', [...seen].slice(0, 4).join(' | '), stock.length);
@@ -289,6 +305,7 @@ export function judge(m, phone, bare) {
   const lines = m.texts; const dots = lines.filter((t) => dotChain(t.t)); if (dots.length) hit('dot-meta', list(dots.map((t) => t.t)), dots.length);
   const num = lines.filter((t) => isFalseNumber(t.t)); if (new Set(num.map((t) => t.t)).size >= 2) hit('false-numbering', list(num.map((t) => t.t)), num.length);
   const two = m.heads.filter((x) => isTwoBeat(x.t)); if (two.length) hit('two-beat-heading', list(two.map((x) => x.t)), two.length);
+  const raw = lines.filter((t) => !t.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t.t))); if (raw.length) hit('residue', list(raw.map((t) => t.t)), raw.length);
   const em = lines.filter((t) => onlyEmoji(t.t) || (/^h\d$/.test(t.tag) && leadsWithEmoji(t.t))); if (em.length) hit('emoji-icon', list(em.map((t) => t.t)), em.length);
   if (lines.some((t) => hasSparkle(t.t))) hit('ai-sparkle');
   if (/\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.test(m.words)) hit('logo-strip', /\b(?:trusted|loved|used) by\b.{0,60}/i.exec(m.words)[0]);
@@ -360,6 +377,18 @@ function finish() {
   }
   const slim = [...document.querySelectorAll('input,select,textarea')].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|hidden|submit|button|image|reset|number)$/i.test(e.type) && e.getBoundingClientRect().width < 72).map((e) => e.name || e.id || e.type); if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(', ')}`);
   const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute('src') && on(i)).map((i) => i.getAttribute('src').slice(0, 60)); if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(', ')}`);
+  for (const e of document.querySelectorAll('[aria-hidden="true"],[aria-hidden="true"] *')) { const s = getComputedStyle(e), b = e.getBoundingClientRect(); if (on(e) && b.width < W * 0.9 && (!/^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(s.backgroundColor) || s.backgroundImage !== 'none' || /^(?:svg|img|canvas|video)$/i.test(e.tagName))) mark(b); }
+  // A held scene fills every screen it is held for, which a full-page picture cannot show.
+  for (const e of els) if (getComputedStyle(e).position === 'sticky' && e.offsetHeight > H * 0.5 && e.parentElement.offsetHeight > e.offsetHeight * 1.3) { const b = e.parentElement.getBoundingClientRect(); mark({ top: b.top, bottom: b.bottom, left: Math.max(0, b.left), right: b.right }); }
+  const links = [...document.querySelectorAll('a[href]')].filter(on), dead = links.filter((a) => { const h = a.getAttribute('href'); if (h === '#' || /^javascript:/i.test(h)) return true; return /^#./.test(h) && h !== '#top' && !/^#[!/]/.test(h) && !document.getElementById(decodeURIComponent(h.slice(1))) && !document.getElementsByName(h.slice(1)).length; });
+  if (dead.length) out.push(`${dead.length} link${dead.length > 1 ? 's go' : ' goes'} nowhere: ${[...new Set(dead.map(q))].slice(0, 3).join(', ')}`);
+  if (W < 500) {
+    const wrap = [...document.querySelectorAll('a,button')].filter((e) => { if (!on(e) || e.children.length > 1 || e.closest('p,li p')) return false; const t = e.textContent.trim(); if (!t || t.split(/\s+/).length > 3 || t.length > 22) return false; const w = document.createTreeWalker(e, 4); let two = false; while (w.nextNode()) { if (!w.currentNode.data.trim() || !on(w.currentNode.parentElement)) continue; const r = document.createRange(); r.selectNodeContents(w.currentNode); const k = [...r.getClientRects()].filter((z) => z.width > 4); if (k.length > 1 && k.at(-1).top > k[0].top + 8 && k.every((z) => z.left >= 0 && z.right <= W + 4)) two = true; } return two; }).map(q); if (wrap.length) out.push(`a short label breaks onto two lines: ${[...new Set(wrap)].slice(0, 3).join(', ')}`);
+    const zoom = [...document.querySelectorAll('input,select,textarea')].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|submit|button|image|reset)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16); if (zoom.length) out.push(`an iPhone will zoom in when ${zoom.length > 1 ? `these ${zoom.length} fields are` : 'this field is'} tapped, because the text in ${zoom.length > 1 ? 'them' : 'it'} is under 16px: ${zoom.slice(0, 3).map((e) => e.name || e.id || e.type).join(', ')}`);
+  }
+  for (const t of document.querySelectorAll('table')) { const body = [...t.querySelectorAll('tbody tr')]; if (body.length < 6 || !on(t)) continue; for (let c = 0; c < (body[0].cells?.length || 0); c++) { const v = body.map((r) => r.cells[c]?.textContent.trim()); if (v[0] && v.every((x) => x === v[0])) { out.push(`a table column says “${v[0].slice(0, 24)}” in all ${v.length} rows; say it once above the table`); break; } } }
+  const lum = (c) => { const m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(c); return m && m[4] !== '0' ? (0.21 * m[1] + 0.72 * m[2] + 0.07 * m[3]) / 255 : null; }, ground = lum(getComputedStyle(document.body).backgroundColor) ?? lum(getComputedStyle(document.documentElement).backgroundColor);
+  if (ground !== null && ground < 0.2 && /^(?:normal|light)$/.test(getComputedStyle(document.documentElement).colorScheme) && [...document.querySelectorAll('input,select,textarea')].some(on)) out.push('the page is dark but does not say so: add color-scheme: dark, or fields and scrollbars may be drawn light');
   const span = Math.min(rows, Math.floor((H * 0.85) / cell)); let gap = null;
   for (let y = 0; y + span <= rows; y += 2) { let n = 0; for (let i = y * cols; i < (y + span) * cols; i++) n += grid[i]; const share = n / (span * cols); if (!gap || share < gap[0]) gap = [share, y * cell]; }
   const say = (a) => [...new Set(a)].slice(0, 3).join(', ');
@@ -369,6 +398,26 @@ function finish() {
   if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
   if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
+}
+
+const SOURCE_TOO = new Set(['no-reduced-motion', 'focus-removed']);
+/** Runs in the page while reduced motion is on. Endless animations that still move something. */
+function moving() {
+  const travel = /^(?:transform|translate|scale|rotate|left|right|top|bottom|offsetDistance|marginLeft|marginTop|backgroundPosition(?:X|Y)?)$/;
+  return [...new Set((document.getAnimations?.() || []).filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && !/spin|load|progress|busy/i.test(`${a.animationName || ''} ${a.effect.target.className?.baseVal ?? a.effect.target.className}`) && a.effect.getKeyframes().some((k) => Object.keys(k).some((p) => travel.test(p)))).map((a) => `${a.effect.target.tagName.toLowerCase()} (${a.animationName || a.id || 'script'})`))];
+}
+/** Tabs through the first controls and compares each with and without focus. Identical pictures mean a keyboard user is lost. */
+async function blindFocus(page, max = 14) {
+  await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo(0, 0); }); const bad = [], seen = new Set();
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press('Tab'); await page.waitForTimeout(25);
+    const at = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body || e.tagName === 'IFRAME') return null; let b = e.getBoundingClientRect(); const l = e.labels?.[0]?.getBoundingClientRect(); if (l && (b.width < 4 || getComputedStyle(e).opacity === '0')) b = l; window.__at = e; const near = 14, x = Math.max(0, b.x - near), y = Math.max(0, b.y - near); return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b.x)}${Math.round(b.y + scrollY)}`, n: `${e.tagName.toLowerCase()} “${(e.getAttribute('aria-label') || e.textContent || e.name || '').replace(/\s+/g, ' ').trim().slice(0, 28)}”`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b.width, 900) + near * 2), height: Math.min(innerHeight - y, Math.min(b.height, 500) + near * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) }; });
+    if (!at) break; if (seen.has(at.key)) break; seen.add(at.key); if (at.clip.width < 8 || at.clip.height < 8) continue;
+    const opts = { clip: at.clip, animations: 'disabled', caret: 'hide', scale: 'css' };
+    const a = await page.screenshot(opts); await page.evaluate(() => window.__at.blur()); await page.waitForTimeout(25); const b = await page.screenshot(opts); await page.evaluate(() => window.__at.focus({ preventScroll: true })); if (a.equals(b)) bad.push(at.n);
+  }
+  await page.evaluate(() => { document.activeElement?.blur?.(); scrollTo({ top: 0, behavior: 'instant' }); }); await page.waitForTimeout(120);
+  return bad;
 }
 
 /** Comments in the page, its styles and its inline scripts: where a reason for keeping a tell is written. */
@@ -384,7 +433,7 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
   const browser = await chromium.launch();
   try {
     const open = async (width, height, extra = {}) => {
-      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
+      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); await page.addInitScript(() => { try { window.__shift = 0; let quiet = false; addEventListener('scroll', () => { quiet = true; }, { once: true }); new PerformanceObserver((l) => { if (!quiet) for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* not this browser */ } }); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
       await page.goto(url, { waitUntil: 'load', timeout }); await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
       if (extra.javaScriptEnabled !== false) {
         await page.evaluate(async () => { await document.fonts?.ready; const h = Math.min(document.documentElement.scrollHeight, 20000); for (let y = 0; y < h; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); for (const a of document.getAnimations?.() || []) { try { if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish(); } catch { /* a paused or odd one: leave it */ } } await new Promise((r) => setTimeout(r, 500)); });
@@ -394,9 +443,9 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
     const said = {}, faults = []; const shots = []; if (out) mkdirSync(out, { recursive: true });
     const snap = async (page, name, fullPage) => { if (out) { const p = join(resolve(out), name); await page.screenshot({ path: p, fullPage, animations: 'disabled' }); shots.push(p); } };
     const view = async (label, w, h, extra) => {
-      const { page, ctx } = await open(w, h, extra); const m = await page.evaluate(measure); Object.assign(said, waivers(await page.evaluate(notes))); for (const f of await page.evaluate(finish)) faults.push(`${f} [${label}]`);
+      const { page, ctx } = await open(w, h, extra); const m = await page.evaluate(measure); m.loops = await page.evaluate(moving); if (label === 'desktop') { m.shift = await page.evaluate(() => window.__shift || 0); if (m.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`); } Object.assign(said, waivers(await page.evaluate(notes))); for (const f of await page.evaluate(finish)) faults.push(`${f} [${label}]`);
       await snap(page, `${label}.png`, true); await snap(page, label === 'desktop' ? 'first-screen.png' : 'phone-top.png', false);
-      await paint(page, m); await ctx.close(); return m;
+      if (label === 'desktop') m.unseen = await blindFocus(page).catch(() => []); await paint(page, m); await ctx.close(); return m;
     };
     // Text that is in the page but transparent before any script has run. Text a script writes later is another matter.
     const atRest = async () => {
@@ -409,7 +458,7 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(' | ')}`);
     const crash = crashes.size && mine ? [{ id: 'script-crash', count: crashes.size, sample: [...crashes].slice(0, 2).join(' | ') }] : [];
     // Some faults, such as a removed focus ring, can only be read in the source. For a local file, read it as well.
-    const source = url.startsWith('file:') ? lintSource(readFileSync(fileURLToPath(url), 'utf8'), 'page.html').filter((f) => RULE[f.id].by === 'static').map(({ waived, note, ...f }) => ({ ...f, view: 'source' })) : [];
+    const source = url.startsWith('file:') ? lintSource(readFileSync(fileURLToPath(url), 'utf8'), 'page.html').filter((f) => RULE[f.id].by === 'static' || SOURCE_TOO.has(f.id)).map(({ waived, note, ...f }) => ({ ...f, view: 'source' })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f) => RULE[f.id]);
     return { url, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
   } finally { await browser.close(); }

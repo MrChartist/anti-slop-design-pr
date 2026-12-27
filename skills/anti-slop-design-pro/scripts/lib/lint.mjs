@@ -130,10 +130,11 @@ export function lintSource(src, name = 'input.html', opts = {}) {
     if (blur && +blur[1] >= 40 && !/backdrop-filter/i.test(blur[0])) hit('glow-orb', r.at, r.sel);
     if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit('glass-card', r.at, r.sel);
     const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
-    if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event/i.test(r.sel)) {
+    if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
       const c = colours(resolve(side[2]))[0];
       if (!c || c.c > 0.05) hit('side-stripe', r.at, r.sel);
     }
+    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit('grid-backdrop', r.at, r.sel);
     if (/feTurbulence|(?:grain|noise)[\w-]*\.(?:png|svg|webp|jpe?g)/i.test(r.body)) hit('paper-grain', r.at, r.sel);
     // type
     const ff = resolve(decl(r.body, 'font-family') || decl(r.body, 'font') || '');
@@ -148,7 +149,8 @@ export function lintSource(src, name = 'input.html', opts = {}) {
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ''))) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, '');
       // The ring may be drawn on a part (a slider thumb, a pseudo-element) or on a neighbour of the focused control.
-      const stem = r.sel.split(/:focus/)[0].trim(), drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]/.test(q.sel) && /outline|box-shadow|border|background/.test(q.body));
+      const stem = r.sel.split(/:focus/)[0].trim(), root = stem.split(/\s/)[0];
+      const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && ((q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel)) || (/:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root)));
       if (!drawn && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit('focus-removed', r.at, r.sel);
     }
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit('focus-removed', r.at, r.sel);
@@ -267,6 +269,9 @@ export function lintSource(src, name = 'input.html', opts = {}) {
   const reveal = [...markup.matchAll(/data-aos\b|whileInView|\b(?:fade-?up|fade-in-up|reveal|animate-on-scroll|scroll-reveal)\b(?=[^<>]*>)/gi)];
   if (reveal.length >= 4) reveal.forEach((m) => hit('reveal-everything', m.index, m[0]));
   for (const t of T) if (t.kids.length === 3 && t.kids.every((k) => !k.text && !k.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k.cls)) && t.kids.length === t.kids.filter((k) => /^(?:span|div|i)$/i.test(k.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t.cls + (t.parent?.cls || ''))) hit('fake-chrome', t.at, t.cls);
+
+  for (const m of markup.matchAll(/https?:\/\/(?:[\w-]+\.)?(?:picsum\.photos|i\.pravatar\.cc|pravatar\.cc|api\.dicebear\.com|avatars\.dicebear\.com|placehold\.co|via\.placeholder\.com|placekitten\.com|randomuser\.me|loremflickr\.com|source\.unsplash\.com|ui-avatars\.com)[^\s"'`)]*/gi)) hit('stand-in-picture', m.index, m[0]);
+  for (const m of (script + '\n' + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit('count-up', Math.min(m.index, src.length - 1), m[0]);
 
   // ---- prose
   const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank));

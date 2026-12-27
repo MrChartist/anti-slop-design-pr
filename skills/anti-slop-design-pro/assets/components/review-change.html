@@ -1,0 +1,40 @@
+<!--
+id: review-change
+title: What it wants to do, before it does it
+use: an agent or a colleague proposes a change that a person must own
+not: changes that can simply be undone; do them and offer undo
+motion: a decided row settles to one line, so what is left is what still needs you
+keys: Y accepts and N refuses the focused change, then moves on
+-->
+<style>
+.c-rev{display:grid;gap:var(--space-2);max-width:46rem}
+.c-rev h3{margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display)}
+.c-rev ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-1)}
+.c-rev li{background:var(--surface);border-radius:var(--radius-plate);padding:var(--space-3);display:grid;gap:var(--space-2)}
+.c-rev li:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.c-rev p{margin:0}
+.c-rev .d{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2);align-items:baseline;font-variant-numeric:tabular-nums}
+.c-rev del{color:var(--muted)}
+.c-rev ins{text-decoration:none;font-weight:700;background:var(--field);color:var(--field-ink);padding:.05em .4em;border-radius:3px}
+.c-rev .acts{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.c-rev button{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.c-rev .no{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted)}
+.c-rev button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-rev kbd{font:inherit;font-weight:400;margin-left:.6em}
+.c-rev li.done{padding-block:var(--space-1);grid-template-columns:1fr auto;align-items:center}
+.c-rev li.done .why,.c-rev li.done .acts{display:none}
+@media (hover:none){.c-rev kbd{display:none}}
+</style>
+<section class="c-rev" aria-label="Proposed changes">
+  <h3 aria-live="polite">Two changes need you</h3>
+  <ul>
+    <li tabindex="0"><div class="d"><b>Order 8841</b><span><del>16:00</del> <ins>18:30</ins></span></div><p class="why">Three cartons are short. This keeps the promised date.</p><div class="acts"><button data-v="yes">Move it<kbd>Y</kbd></button><button class="no" data-v="no">Leave it<kbd>N</kbd></button></div></li>
+    <li tabindex="0"><div class="d"><b>Message to Okafor</b><ins>“Your order now arrives on Thursday morning.”</ins></div><p class="why">It is sent under your name.</p><div class="acts"><button data-v="yes">Send it<kbd>Y</kbd></button><button class="no" data-v="no">Do not send<kbd>N</kbd></button></div></li>
+  </ul>
+</section>
+<script type="module">
+const root = document.querySelector('.c-rev'), h = root.querySelector('h3'), left = () => [...root.querySelectorAll('li:not(.done)')], words = ['Nothing needs you', 'One change needs you', 'Two changes need you'];
+function decide(li, v) { const b = li.querySelector(`[data-v=${v}]`); li.classList.add('done'); li.append(Object.assign(document.createElement('span'), { textContent: v === 'yes' ? 'Accepted' : 'Refused' })); li.dataset.decision = v; li.tabIndex = -1; h.textContent = words[left().length] ?? `${left().length} changes need you`; (left()[0] || h).focus?.(); li.dispatchEvent(new CustomEvent('decide', { bubbles: true, detail: { accepted: v === 'yes', action: b.textContent } })); }
+root.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) decide(b.closest('li'), b.dataset.v); });
+root.addEventListener('keydown', (e) => { const li = e.target.closest('li:not(.done)'), v = { y: 'yes', n: 'no' }[e.key.toLowerCase()]; if (li && v && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); decide(li, v); } });
+</script>

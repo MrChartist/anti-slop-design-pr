@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);
 var __defProp = Object.defineProperty;
-var __export = (target, all2) => {
-  for (var name in all2)
-    __defProp(target, name, { get: all2[name], enumerable: true });
+var __export = (target, all3) => {
+  for (var name in all3)
+    __defProp(target, name, { get: all3[name], enumerable: true });
 };
 
 // mcp/stdio.mjs
-import { readFileSync as readFileSync4, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { readFileSync as readFileSync6, writeFileSync as writeFileSync2, mkdirSync as mkdirSync3, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join as join3 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
@@ -336,8 +336,8 @@ var allowsEval = /* @__PURE__ */ cached(() => {
     return false;
   }
   try {
-    const F = Function;
-    new F("");
+    const F2 = Function;
+    new F2("");
     return true;
   } catch (_) {
     return false;
@@ -1704,9 +1704,9 @@ var Doc = class {
     }
   }
   compile() {
-    const F = Function;
+    const F2 = Function;
     const content2 = this?.content ?? [``];
-    const factory = new F(...Object.keys(this.closed), `return function (${this.args.join(", ")}) {
+    const factory = new F2(...Object.keys(this.closed), `return function (${this.args.join(", ")}) {
 ${content2.join("\n")}
 };`);
     return factory(...Object.values(this.closed));
@@ -3550,17 +3550,17 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve4) {
+function isRecursive(inst, stack2, resolve5) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
-  if (stack.has(inst))
+  if (stack2.has(inst))
     return PROVEN;
-  stack.add(inst);
+  stack2.add(inst);
   let result = NONE;
   const check = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve4);
+      const answer = isRecursive(child, stack2, resolve5);
       if (answer > result)
         result = answer;
     }
@@ -3571,7 +3571,7 @@ function isRecursive(inst, stack, resolve4) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve4) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve5) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -3635,8 +3635,8 @@ function isRecursive(inst, stack, resolve4) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve4 ? inst._zod.innerType : void 0);
-      merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
+      const inner = def._cachedInner ?? (resolve5 ? inst._zod.innerType : void 0);
+      merge2(inner ? isRecursive(inner, stack2, false) : ASSUMED);
       break;
     }
     // a leaf by choice: `parts` are regex fragments, not data positions
@@ -3679,7 +3679,7 @@ function isRecursive(inst, stack, resolve4) {
       }
     }
   }
-  stack.delete(inst);
+  stack2.delete(inst);
   return settle(inst, result);
 }
 function settle(inst, answer) {
@@ -7906,9 +7906,9 @@ var DiagAPI = class _DiagAPI {
       const oldLogger = getGlobal("diag");
       const newLogger = createLogLevelDiagLogger((_b = optionsOrLogLevel.logLevel) !== null && _b !== void 0 ? _b : DiagLogLevel.INFO, logger);
       if (oldLogger && !optionsOrLogLevel.suppressOverrideMessage) {
-        const stack = (_c = new Error().stack) !== null && _c !== void 0 ? _c : "<failed to generate stacktrace>";
-        oldLogger.warn(`Current logger will be overwritten from ${stack}`);
-        newLogger.warn(`Current logger will overwrite one already registered from ${stack}`);
+        const stack2 = (_c = new Error().stack) !== null && _c !== void 0 ? _c : "<failed to generate stacktrace>";
+        oldLogger.warn(`Current logger will be overwritten from ${stack2}`);
+        newLogger.warn(`Current logger will overwrite one already registered from ${stack2}`);
       }
       return registerGlobal("diag", newLogger, self2, true);
     };
@@ -11895,14 +11895,14 @@ function inputRequiredRoundsExceededMessage(method, maxRounds) {
   return `Multi-round-trip request '${method}' still required input after ${maxRounds} rounds (inputRequired.maxRounds)`;
 }
 function sleep(ms, signal) {
-  return new Promise((resolve4, reject) => {
+  return new Promise((resolve5, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof SdkError ? signal.reason : new SdkError(SdkErrorCode.RequestTimeout, String(signal.reason)));
       return;
     }
     const timer = setTimeout(() => {
       signal?.removeEventListener("abort", onAbort);
-      resolve4();
+      resolve5();
     }, ms);
     const onAbort = () => {
       clearTimeout(timer);
@@ -12659,7 +12659,7 @@ var Protocol = class {
     const flowStartedAt = Date.now();
     let onAbort;
     let cleanupMessageId;
-    return new Promise((resolve4, reject) => {
+    return new Promise((resolve5, reject) => {
       const earlyReject = (error2) => {
         reject(error2);
       };
@@ -12734,7 +12734,7 @@ var Protocol = class {
             return;
           }
           validateStandardSchema(resultSchema, response.result).then((parseResult) => {
-            if (parseResult.success) resolve4(parseResult.data);
+            if (parseResult.success) resolve5(parseResult.data);
             else reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
           }, reject);
           return;
@@ -12762,7 +12762,7 @@ var Protocol = class {
             type: "result",
             result: response.result
           });
-          if (options?.allowInputRequired === true) return resolve4(manualInputRequiredValue(decoded));
+          if (options?.allowInputRequired === true) return resolve5(manualInputRequiredValue(decoded));
           const flow = {
             codec,
             request,
@@ -12775,7 +12775,7 @@ var Protocol = class {
             }, resultSchema, legOptions, acceptExtensionResultTypes)
           };
           const inputRequired$1 = decoded;
-          return resolve4(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
+          return resolve5(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
         }
         const result = decoded.result;
         validateStandardSchema(resultSchema, result).then((parseResult) => {
@@ -12784,7 +12784,7 @@ var Protocol = class {
               type: "result",
               result: response.result
             });
-            resolve4(parseResult.data);
+            resolve5(parseResult.data);
           } else {
             const error2 = new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`);
             scope?.end({
@@ -13077,9 +13077,9 @@ var Protocol = class {
   }
   /** `handler` with the middleware for `method` composed around it, outermost first. */
   _withMiddleware(method, handler) {
-    const stack = this._middlewareFor(method);
+    const stack2 = this._middlewareFor(method);
     let composed = handler;
-    for (const middleware of stack.toReversed()) {
+    for (const middleware of stack2.toReversed()) {
       const next = composed;
       composed = async (request, ctx) => middleware(request, ctx, next);
     }
@@ -13705,15 +13705,15 @@ var PerRequestHTTPServerTransport = class {
     };
     if (isJSONRPCRequest(message)) {
       this._requestId = message.id;
-      let resolve4;
+      let resolve5;
       let reject;
       const promise = new Promise((promiseResolve, promiseReject) => {
-        resolve4 = promiseResolve;
+        resolve5 = promiseResolve;
         reject = promiseReject;
       });
       this._deferredResponse = {
         promise,
-        resolve: resolve4,
+        resolve: resolve5,
         reject,
         settled: false
       };
@@ -13858,10 +13858,10 @@ var PerRequestHTTPServerTransport = class {
   drained() {
     if (this.backlog() === 0) return Promise.resolve();
     if (this._drained === void 0) {
-      let resolve4;
+      let resolve5;
       this._drained = {
-        promise: new Promise((settle2) => resolve4 = settle2),
-        resolve: resolve4
+        promise: new Promise((settle2) => resolve5 = settle2),
+        resolve: resolve5
       };
     }
     return this._drained.promise;
@@ -16486,7 +16486,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, ref);
     const schOrFunc = root.refs[ref];
     if (schOrFunc) return schOrFunc;
-    let _sch = resolve4.call(this, root, ref);
+    let _sch = resolve5.call(this, root, ref);
     if (_sch === void 0) {
       const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
       const { schemaId } = this.opts;
@@ -16512,7 +16512,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
   function sameSchemaEnv(s1, s2) {
     return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
   }
-  function resolve4(root, ref) {
+  function resolve5(root, ref) {
     let sch;
     while (typeof (sch = this.refs[ref]) == "string") ref = sch;
     return sch || this.schemas[ref] || resolveSchema.call(this, root, ref);
@@ -17016,14 +17016,14 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     }
     return output;
   }
-  function recomposeAuthority(component) {
+  function recomposeAuthority(component2) {
     const uriTokens = [];
-    if (component.userinfo !== void 0) {
-      uriTokens.push(encodeUserinfo(component.userinfo));
+    if (component2.userinfo !== void 0) {
+      uriTokens.push(encodeUserinfo(component2.userinfo));
       uriTokens.push("@");
     }
-    if (component.host !== void 0) {
-      let host = component.host;
+    if (component2.host !== void 0) {
+      let host = component2.host;
       if (!isIPv4(host)) {
         let ipV6res = normalizeIPv6(host);
         if (ipV6res.isIPV6 !== true && ipV6res.isIPVFuture !== true) {
@@ -17035,8 +17035,8 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       }
       uriTokens.push(host);
     }
-    if (typeof component.port === "number" || typeof component.port === "string") {
-      const port = String(component.port);
+    if (typeof component2.port === "number" || typeof component2.port === "string") {
+      const port = String(component2.port);
       if (!isPort(port)) throw new TypeError("URI port is malformed.");
       uriTokens.push(":");
       uriTokens.push(port);
@@ -17083,15 +17083,15 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     else if (wsComponent.scheme) return wsComponent.scheme.length === 3 && (wsComponent.scheme[0] === "w" || wsComponent.scheme[0] === "W") && (wsComponent.scheme[1] === "s" || wsComponent.scheme[1] === "S") && (wsComponent.scheme[2] === "s" || wsComponent.scheme[2] === "S");
     else return false;
   }
-  function httpParse(component) {
-    if (!component.host) component.error = component.error || "HTTP URIs must have a host.";
-    return component;
+  function httpParse(component2) {
+    if (!component2.host) component2.error = component2.error || "HTTP URIs must have a host.";
+    return component2;
   }
-  function httpSerialize(component) {
-    const secure = String(component.scheme).toLowerCase() === "https";
-    if (component.port === (secure ? 443 : 80) || component.port === "") component.port = void 0;
-    if (!component.path) component.path = "/";
-    return component;
+  function httpSerialize(component2) {
+    const secure = String(component2.scheme).toLowerCase() === "https";
+    if (component2.port === (secure ? 443 : 80) || component2.port === "") component2.port = void 0;
+    if (!component2.path) component2.path = "/";
+    return component2;
   }
   function wsParse(wsComponent) {
     wsComponent.secure = wsIsSecure(wsComponent);
@@ -17228,7 +17228,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     else if (typeof uri === "object") uri = parse3(serialize(uri, options), options);
     return uri;
   }
-  function resolve4(baseURI, relativeURI, options) {
+  function resolve5(baseURI, relativeURI, options) {
     const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
     const { parsed: baseParsed, malformedAuthorityOrPort: baseMalformed, malformedPercentEncoding: baseMalformedPercentEncoding, malformedSchemeSpecific: baseMalformedSchemeSpecific, malformedHost: baseMalformedHost, malformedScheme: baseMalformedScheme } = parseWithStatus(baseURI, schemelessOptions);
     const { parsed: relativeParsed, malformedAuthorityOrPort: relativeMalformed, malformedPercentEncoding: relativeMalformedPercentEncoding, malformedSchemeSpecific: relativeMalformedSchemeSpecific, malformedHost: relativeMalformedHost, malformedScheme: relativeMalformedScheme } = parseWithStatus(relativeURI, schemelessOptions);
@@ -17296,7 +17296,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     return normalizedA !== void 0 && normalizedB !== void 0 && normalizedA === normalizedB;
   }
   function serialize(cmpts, opts) {
-    const component = {
+    const component2 = {
       host: cmpts.host,
       scheme: cmpts.scheme,
       userinfo: cmpts.userinfo,
@@ -17314,33 +17314,33 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     };
     const options = Object.assign({}, opts);
     const uriTokens = [];
-    if (component.scheme) component.scheme = validateScheme(component.scheme);
-    const schemeHandler = getSchemeHandler(options.scheme || component.scheme);
-    if (schemeHandler && schemeHandler.serialize) schemeHandler.serialize(component, options);
-    const hasAuthority = component.userinfo !== void 0 || component.host !== void 0 || component.port !== void 0;
-    const schemelessReference = (component.scheme === void 0 || options.reference === "suffix") && !hasAuthority;
+    if (component2.scheme) component2.scheme = validateScheme(component2.scheme);
+    const schemeHandler = getSchemeHandler(options.scheme || component2.scheme);
+    if (schemeHandler && schemeHandler.serialize) schemeHandler.serialize(component2, options);
+    const hasAuthority = component2.userinfo !== void 0 || component2.host !== void 0 || component2.port !== void 0;
+    const schemelessReference = (component2.scheme === void 0 || options.reference === "suffix") && !hasAuthority;
     const pathNoScheme = !options.skipEscape && schemelessReference;
-    if (component.path !== void 0) if (!options.skipEscape) component.path = serializePathEncoding(component.path, pathNoScheme);
-    else component.path = normalizePercentEncoding(component.path);
-    if (options.reference !== "suffix" && component.scheme) {
-      component.scheme = validateScheme(component.scheme);
-      uriTokens.push(component.scheme, ":");
+    if (component2.path !== void 0) if (!options.skipEscape) component2.path = serializePathEncoding(component2.path, pathNoScheme);
+    else component2.path = normalizePercentEncoding(component2.path);
+    if (options.reference !== "suffix" && component2.scheme) {
+      component2.scheme = validateScheme(component2.scheme);
+      uriTokens.push(component2.scheme, ":");
     }
-    const authority = recomposeAuthority(component);
+    const authority = recomposeAuthority(component2);
     if (authority !== void 0) {
       if (options.reference !== "suffix") uriTokens.push("//");
       uriTokens.push(authority);
-      if (component.path && component.path[0] !== "/") uriTokens.push("/");
+      if (component2.path && component2.path[0] !== "/") uriTokens.push("/");
     }
-    if (component.path !== void 0) {
-      let s = component.path;
+    if (component2.path !== void 0) {
+      let s = component2.path;
       if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) s = schemelessReference && s[0] !== "/" ? removeDotSegmentsRelative(s) : removeDotSegments(s);
       if (schemelessReference) s = serializePathEncoding(s, true);
       if (authority === void 0 && s[0] === "/" && s[1] === "/") s = "/%2F" + s.slice(2);
       uriTokens.push(s);
     }
-    if (component.query !== void 0) uriTokens.push("?", encodeQuery(component.query));
-    if (component.fragment !== void 0) uriTokens.push("#", encodeFragment(component.fragment));
+    if (component2.query !== void 0) uriTokens.push("?", encodeQuery(component2.query));
+    if (component2.fragment !== void 0) uriTokens.push("#", encodeFragment(component2.fragment));
     return uriTokens.join("");
   }
   const URI_PARSE = /^(?:([^#/:?]+):)?(?:\/\/((?:([^#/?@]*)@)?(\[[^#/?\]]+\]|[^#/:?]*)(?::(\d*))?))?([^#?]*)(?:\?([^#]*))?(?:#((?:.|[\n\r])*))?/u;
@@ -17350,12 +17350,12 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     if (matches[2] !== void 0 && parsed.path && parsed.path[0] !== "/") return 'URI path must start with "/" when authority is present.';
     if (typeof parsed.port === "number" && (parsed.port < 0 || parsed.port > 65535)) return "URI port is malformed.";
   }
-  function hasMalformedPercentEncoding(component) {
-    if (component === void 0) return false;
-    let percent = component.indexOf("%");
+  function hasMalformedPercentEncoding(component2) {
+    if (component2 === void 0) return false;
+    let percent = component2.indexOf("%");
     while (percent !== -1) {
-      if (percent + 2 >= component.length || !/^[\da-f]{2}$/iu.test(component.slice(percent + 1, percent + 3))) return true;
-      percent = component.indexOf("%", percent + 3);
+      if (percent + 2 >= component2.length || !/^[\da-f]{2}$/iu.test(component2.slice(percent + 1, percent + 3))) return true;
+      percent = component2.indexOf("%", percent + 3);
     }
     return false;
   }
@@ -17528,7 +17528,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   const fastUri = {
     SCHEMES,
     normalize,
-    resolve: resolve4,
+    resolve: resolve5,
     resolveComponent,
     equal,
     serialize,
@@ -22133,19 +22133,19 @@ function discoverAdvertisedCapabilities(capabilities) {
 }
 function toolInputElementCount(value, max) {
   let count = 0;
-  const stack = [value];
-  while (stack.length > 0) {
-    const node2 = stack.pop();
+  const stack2 = [value];
+  while (stack2.length > 0) {
+    const node2 = stack2.pop();
     if (node2 === null || typeof node2 !== "object") continue;
     if (Array.isArray(node2)) for (const child of node2) {
       if (++count > max) return count;
-      if (child !== null && typeof child === "object") stack.push(child);
+      if (child !== null && typeof child === "object") stack2.push(child);
     }
     else for (const key in node2) {
       if (!Object.prototype.hasOwnProperty.call(node2, key)) continue;
       if (++count > max) return count;
       const child = node2[key];
-      if (child !== null && typeof child === "object") stack.push(child);
+      if (child !== null && typeof child === "object") stack2.push(child);
     }
   }
   return count;
@@ -23073,7 +23073,7 @@ var StdioServerTransport = class {
   }
   send(message) {
     if (this._closed) return Promise.reject(/* @__PURE__ */ new Error("StdioServerTransport is closed"));
-    return new Promise((resolve4, reject) => {
+    return new Promise((resolve5, reject) => {
       const json = serializeMessage(message);
       let settled = false;
       const onError = (error2) => {
@@ -23088,14 +23088,14 @@ var StdioServerTransport = class {
         settled = true;
         this._stdout.off("error", onError);
         this._stdout.off("drain", onDrain);
-        resolve4();
+        resolve5();
       };
       this._stdout.once("error", onError);
       if (this._stdout.write(json)) {
         if (settled) return;
         settled = true;
         this._stdout.off("error", onError);
-        resolve4();
+        resolve5();
       } else if (!settled) this._stdout.once("drain", onDrain);
     });
   }
@@ -23149,14 +23149,14 @@ var StdioConnectionChannel = class {
   */
   async whenRequestsAnswered(timeoutMs) {
     if (this._closed || this._pendingRequests.size === 0) return true;
-    return await new Promise((resolve4) => {
+    return await new Promise((resolve5) => {
       const waiter = () => {
         clearTimeout(timer);
-        resolve4(true);
+        resolve5(true);
       };
       const timer = setTimeout(() => {
         this._drainWaiters = this._drainWaiters.filter((pending) => pending !== waiter);
-        resolve4(false);
+        resolve5(false);
       }, timeoutMs);
       this._drainWaiters.push(waiter);
     });
@@ -23499,14 +23499,14 @@ function toError(value) {
 }
 
 // mcp/server.mjs
-import { readFileSync } from "node:fs";
+import { readFileSync as readFileSync3 } from "node:fs";
 
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
 // skills/anti-slop-design-pro/scripts/lib/voices.mjs
 var V = (id, cls, display, body, voice, tags2, set = {}) => ({ id, class: cls, display, body, voice, tags: tags2, set });
-var f = (family, axes, fallback = "sans-serif") => ({ family, axes, fallback });
+var f = (family2, axes, fallback = "sans-serif") => ({ family: family2, axes, fallback });
 var HANKEN = f("Hanken Grotesk", "wght@400..700");
 var PUBLIC = f("Public Sans", "wght@400..700");
 var PLEX = f("IBM Plex Sans", "wght@400..700");
@@ -24338,6 +24338,279 @@ var COMPOSITIONS = [
 ];
 var compositionById = (id) => COMPOSITIONS.find((c) => c.id === id);
 
+// skills/anti-slop-design-pro/scripts/lib/houses.mjs
+import { existsSync, readFileSync } from "node:fs";
+function spring(k, z, n = 22) {
+  const w = Math.sqrt(k), end = (z < 1 ? 5.4 / z : 7.2) / w, wd = Math.sqrt(Math.max(0, 1 - z * z));
+  const at = (s) => {
+    const t = w * s;
+    return z < 1 ? 1 - Math.exp(-z * t) * (Math.cos(wd * t) + z / wd * Math.sin(wd * t)) : 1 - Math.exp(-t) * (1 + t);
+  };
+  const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at(end * i / n).toFixed(3));
+  return { curve: `linear(${pts.join(", ")})`, ms: Math.round(end * 1e3 / 10) * 10 };
+}
+var T = (ground, surface, ink2, muted, line, accent, accentInk, field, fieldInk) => ({ ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk });
+var F = (family2, fallback, css) => ({ family: family2, fallback, css });
+var APPLE = F("-apple-system", 'BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif');
+var HOUSES = [
+  {
+    id: "apple",
+    name: "Apple, the website",
+    aka: "apple(?:\\.com)?",
+    modes: ["persuade", "experience"],
+    says: "One object, very large, on nothing. Few words, plain claims, numbers with footnotes.",
+    light: T("#ffffff", "#f5f5f7", "#1d1d1f", "#6b6b70", "#d2d2d7", "#0071e3", "#ffffff", "#000000", "#f5f5f7"),
+    dark: T("#000000", "#1d1d1f", "#f5f5f7", "#a1a1a6", "#424245", "#2997ff", "#000000", "#1d1d1f", "#f5f5f7"),
+    display: APPLE,
+    body: APPLE,
+    set: { weight: 600, tracking: "-0.015em", leading: 1.05 },
+    text: ["0.875rem", "1.0625rem", "clamp(1.3rem, 1.6vw, 1.75rem)", "clamp(2rem, 3.6vw, 3.5rem)", "clamp(2.75rem, 6.4vw, 6rem)"],
+    shape: { id: "capsule and plate", r1: "980px", r2: "28px", border: "0", base: 4 },
+    motion: { press: 100, small: 240, panel: 320, out: "cubic-bezier(0, 0, 0.5, 1)", move: "cubic-bezier(0.4, 0, 0.6, 1)", spring: [260, 1] },
+    known: "Size. Silence around the object. A sentence of four words, then a paragraph that proves it.",
+    lazy: "Pale grey bands, a centred giant headline over a grey subtitle, a blue pill beside a text link, gradient text, a grid of rounded tiles. It has the packaging and nothing in the box.",
+    better: ["Give one object the whole screen and let scrolling turn it, open it or change its light. Use the `stage` part. If there is no object worth that, choose another house.", "One claim per screen, and the figure that proves it, with its footnote.", "Vary the screens: full bleed, then a close crop, then a quiet table. Apple repeats a mood; copies repeat a template."],
+    moves: "Scroll drives the object and nothing else. Text is simply there. Controls answer in a quarter of a second with no bounce.",
+    never: "The logo, the product names, SF Pro as a web font (the licence does not allow it; the system stack shows it on Apple devices), SF Symbols on the web, or apple.com\u2019s own pictures.",
+    ours: "muted is a shade darker than theirs so it clears 4.5:1 on the grey",
+    from: ["measured at apple.com/iphone, December 2026"]
+  },
+  {
+    id: "ios",
+    name: "iOS",
+    aka: "ios|iphone app|ipad app|ipados|liquid glass|swiftui",
+    modes: ["operate", "read"],
+    says: "The content is the screen; controls float over it and get out of the way.",
+    light: T("#f2f2f7", "#ffffff", "#000000", "#68686c", "#d1d1d6", "#1e6ef4", "#ffffff", "#e5e5ea", "#000000"),
+    dark: T("#000000", "#1c1c1e", "#ffffff", "#aeaeb2", "#3a3a3c", "#5cb8ff", "#000000", "#2c2c2e", "#ffffff"),
+    display: APPLE,
+    body: APPLE,
+    set: { weight: 700, tracking: "0.01em", leading: 1.2 },
+    text: ["0.8125rem", "1.0625rem", "1.25rem", "1.75rem", "2.125rem"],
+    shape: { id: "capsule and grouped list", r1: "999px", r2: "24px", border: "0", base: 4 },
+    motion: { press: 100, small: 200, panel: 350, out: "cubic-bezier(0.32, 0.72, 0, 1)", move: "cubic-bezier(0.32, 0.72, 0, 1)", spring: [220, 0.86] },
+    known: "A large title that shrinks into the bar. Grouped rows. A sheet that follows the finger. The tab bar floating over what scrolls beneath.",
+    lazy: "A two-colour gradient card on top, three coloured stat tiles, glass on everything, a row of icons in tinted squares, and a drawn phone around it.",
+    better: ["Rows, not cards. A row says one thing, opens one thing, and can be swiped or held.", "Glass only on the layer that floats: tab bar, toolbar, one or two controls over content. Never on rows, never on glass.", "Read `references/apple.md` before writing Swift. On the web, get the behaviour right (sheet, large title, safe areas, 16px fields) and skip the drawn status bar."],
+    moves: "Springs that can be caught mid-way. A sheet leaves the way it came. Pushing goes sideways, asking comes from below. Bounce only when a finger threw it.",
+    never: "SF Symbols or Apple\u2019s icons outside Apple platforms, a fake status bar, the Apple logo.",
+    ours: "the 24px plate and the motion numbers: Apple publishes behaviour here and not values. Blue is the increased-contrast blue, because white on the standard one (0, 136, 255) is only 3.5:1",
+    from: ["developer.apple.com/design/human-interface-guidelines/color, read December 2026"]
+  },
+  {
+    id: "macos",
+    name: "macOS",
+    aka: "mac ?os|mac app|mac desktop|mac(?=\\W+(?:style|like|theme|look|design))",
+    modes: ["operate", "read"],
+    says: "Dense, quiet and fast. Everything is also in a menu and on a key.",
+    light: T("#ffffff", "#f2f2f7", "#1d1d1f", "#68686c", "#d8d8dc", "#1e6ef4", "#ffffff", "#e5e5ea", "#000000"),
+    dark: T("#1e1e20", "#2a2a2d", "#f5f5f7", "#aeaeb2", "#444448", "#5cb8ff", "#000000", "#3a3a3c", "#ffffff"),
+    display: APPLE,
+    body: APPLE,
+    set: { weight: 700, tracking: "0", leading: 1.2 },
+    text: ["0.75rem", "0.875rem", "1.0625rem", "1.375rem", "1.625rem"],
+    shape: { id: "small control, concentric plate", r1: "8px", r2: "14px", border: "0", base: 3 },
+    motion: { press: 60, small: 120, panel: 220, out: "cubic-bezier(0.25, 0.8, 0.3, 1)", move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [420, 1] },
+    known: "Sidebar, list, detail. Selection that is a full row of colour. A toolbar of few things. Panels that open where they are used.",
+    lazy: "A window with three coloured dots drawn around a web page, blur behind everything, a Dock.",
+    better: ["Three panes that people can resize, with selection that survives going away and coming back.", "Arrow keys, type to select, Command K, and a context menu on everything that has actions. Use `command-palette` and `menu`.", "13 to 14px text, 28 to 32px rows. Density is the point; do not space it out like a landing page."],
+    moves: "Almost none. Panels appear, selection is instant, only a window or sheet travels.",
+    never: "Fake window buttons, the Apple logo, macOS icons.",
+    ours: "window greys, corners and motion numbers; text is 14px where the system uses 13pt, because the web is read further away",
+    from: ["developer.apple.com/design/human-interface-guidelines/color, read December 2026"]
+  },
+  {
+    id: "google",
+    name: "Google, Material 3 Expressive",
+    aka: "google|material(?: design| ?3| ?you)|android app|android",
+    modes: ["operate", "persuade", "read"],
+    tintable: true,
+    says: "Friendly and plain. Colour comes from the content, shapes carry the mood, motion has weight.",
+    light: T("#ffffff", "#f3f5fa", "#191c1d", "#444748", "#c4c6d0", "#0b57d0", "#ffffff", "#d3e3fd", "#0842a0"),
+    dark: T("#111318", "#1e1f25", "#e2e2e9", "#c4c6d0", "#44474f", "#adc6ff", "#102f60", "#2b4678", "#d8e2ff"),
+    display: F("Google Sans Flex", "Roboto, sans-serif", "family=Google+Sans+Flex:wght@400..800"),
+    body: F("Google Sans Flex", "Roboto, sans-serif", "family=Google+Sans+Flex:wght@400..800"),
+    set: { weight: 500, tracking: "-0.01em", leading: 1.1 },
+    text: ["0.875rem", "1rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.5rem)", "clamp(2.5rem, 5.6vw, 4.75rem)"],
+    shape: { id: "full button, 28px plate", r1: "999px", r2: "28px", border: "0", base: 4 },
+    motion: { press: 100, small: 150, panel: 300, out: "cubic-bezier(0.05, 0.7, 0.1, 1)", move: "cubic-bezier(0.2, 0, 0, 1)", spring: [700, 0.9] },
+    known: "A filled button that is fully round. Large soft plates. One big figure or shape. Tonal colour: container, and ink made from the same hue.",
+    lazy: "The baseline purple nobody changed, four coloured dots, a round plus button floating over everything, a shadow on every card.",
+    better: ["Take the seed hue from the subject (`--pin hue=\u2026`) and let every surface follow it. Material without its own colour is an unfinished Material.", "Let shape answer: a button\u2019s corners tighten as it is pressed, a selected item changes shape as well as colour. Then most tick marks can go.", "Tone separates layers. A shadow only on what really floats."],
+    moves: "Springs. Position and shape move on a spring of stiffness 700, damping 0.9, a small overshoot; colour and opacity never overshoot (damping 1). Lists answer the neighbour too.",
+    never: "The Google logo, the four-colour G or product icons, \u201CGoogle\u201D in your name.",
+    ours: "the marketing display size",
+    from: ["@material/web 2.5.0 (Apache-2.0)", "@material/material-color-utilities 0.4.0", "measured at store.google.com and about.google, December 2026"]
+  },
+  {
+    id: "microsoft",
+    name: "Microsoft, Fluent 2",
+    aka: "microsoft|fluent(?: ui| design| ?2)|windows (?:11|app)",
+    modes: ["operate", "persuade", "read"],
+    says: "Calm office daylight. Made to be looked at for eight hours.",
+    light: T("#ffffff", "#f5f5f5", "#242424", "#616161", "#e0e0e0", "#0f6cbd", "#ffffff", "#ebf3fc", "#115ea3"),
+    dark: T("#1f1f1f", "#292929", "#ffffff", "#adadad", "#525252", "#62abf5", "#082338", "#082338", "#62abf5"),
+    display: F("Segoe UI Variable Display", '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif'),
+    body: F("Segoe UI Variable Text", '"Segoe UI", system-ui, -apple-system, Roboto, sans-serif'),
+    set: { weight: 600, tracking: "-0.02em", leading: 1.16 },
+    text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 2.4vw, 2.5rem)", "clamp(2.25rem, 4.4vw, 3.875rem)"],
+    shape: { id: "small control, 8px plate", r1: "4px", r2: "8px", border: "1px", base: 4 },
+    motion: { press: 100, small: 150, panel: 250, out: "cubic-bezier(0, 0, 0, 1)", move: "cubic-bezier(0.33, 0, 0.67, 1)", spring: [500, 1] },
+    known: "A thin border and a two-part shadow. Dense commands in one bar. Blue on what you can act on, and nowhere else.",
+    lazy: "A blue header bar, frosted panels on frosted panels, a grid of app tiles.",
+    better: ["One command bar per task, most used first; the rest under one menu with its keys shown.", "Neutral layers do the grouping: page, then panel. Blue stays for the next step and for selection.", "Say what changed and who changed it. Office work is other people\u2019s work."],
+    moves: "Fast start, long soft landing. Things arrive from the direction of what called them. 100 to 250ms.",
+    never: "The four-square logo, Office icons, Segoe as a web font (it is licensed with Windows; the stack shows it there).",
+    ours: "dark puts the page below the panels",
+    from: ["@fluentui/tokens 1.0.0-alpha.25 (MIT)", "measured at microsoft.com, December 2026"]
+  },
+  {
+    id: "ibm",
+    name: "IBM, Carbon",
+    aka: "ibm|carbon(?: design| ui)",
+    modes: ["operate", "persuade", "read"],
+    says: "An engineer\u2019s drawing. Square, exact, large light type on a strict grid.",
+    light: T("#ffffff", "#f4f4f4", "#161616", "#525252", "#e0e0e0", "#0f62fe", "#ffffff", "#d0e2ff", "#001d6c"),
+    dark: T("#161616", "#262626", "#f4f4f4", "#c6c6c6", "#393939", "#78a9ff", "#161616", "#001d6c", "#d0e2ff"),
+    display: F("IBM Plex Sans", '"Helvetica Neue", Arial, sans-serif', "family=IBM+Plex+Sans:wght@300..700"),
+    body: F("IBM Plex Sans", '"Helvetica Neue", Arial, sans-serif', "family=IBM+Plex+Sans:wght@300..700"),
+    set: { weight: 300, tracking: "0", leading: 1.17 },
+    text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 3vw, 2.625rem)", "clamp(2.625rem, 5.4vw, 4.75rem)"],
+    shape: { id: "square", r1: "0px", r2: "0px", border: "0", base: 4 },
+    motion: { press: 70, small: 110, panel: 240, out: "cubic-bezier(0, 0, 0.38, 0.9)", move: "cubic-bezier(0.2, 0, 0.38, 0.9)", spring: [900, 1] },
+    known: "Light weight at large size. Square corners everywhere. Buttons with the label at the left and room at the right. Everything on a 16-column grid.",
+    lazy: "Mono labels over every heading, a blue button on grey, hairlines round every box.",
+    better: ["Set one very large light headline on the grid and hang everything else from its left edge.", "Data is the picture. A real chart with named series at its line ends does more than any illustration.", "Two motions: productive (short, nearly straight) for work, expressive for the one moment that matters."],
+    moves: "Productive: 70 to 110ms, precise. Expressive, once: 400ms on cubic-bezier(0.4, 0.14, 0.3, 1). Nothing springs.",
+    never: "The eight-bar logo, the rebus, IBM product names.",
+    ours: "nothing; every value is theirs",
+    from: ["@carbon/themes 11.88.0, @carbon/type 11.73.0, @carbon/motion 11.59.0 (Apache-2.0)"]
+  },
+  {
+    id: "github",
+    name: "GitHub, Primer",
+    aka: "github|primer(?: design| css)",
+    modes: ["operate", "read"],
+    says: "A workbench for text. Everything has an address, a state and an author.",
+    light: T("#ffffff", "#f6f8fa", "#1f2328", "#59636e", "#d1d9e0", "#0969da", "#ffffff", "#ddf4ff", "#0550ae"),
+    dark: T("#0d1117", "#151b23", "#f0f6fc", "#9198a1", "#3d444d", "#4493f8", "#0d1117", "#121d2f", "#9ecbff"),
+    display: F("Mona Sans", '-apple-system, "Segoe UI", "Noto Sans", sans-serif', "family=Mona+Sans:wdth,wght@75..125,400..800"),
+    body: F("Mona Sans", '-apple-system, "Segoe UI", "Noto Sans", sans-serif', "family=Mona+Sans:wdth,wght@75..125,400..800"),
+    set: { weight: 600, tracking: "-0.01em", leading: 1.25 },
+    text: ["0.75rem", "0.875rem", "1rem", "1.25rem", "2rem"],
+    shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
+    motion: { press: 50, small: 100, panel: 200, out: "cubic-bezier(0.3, 0.8, 0.6, 1)", move: "cubic-bezier(0.6, 0, 0.2, 1)", spring: [700, 1] },
+    known: "Lists of links with quiet facts under them. State shown by a word and a colour. Green for the one thing that changes the world.",
+    lazy: "A dark page with a glowing globe, a grid of green squares, everything in mono.",
+    better: ["Every row answers: what, state, who, when. Then stop.", "Everything has a URL, including the filter and the comment.", "Colour is state. If nothing changed state, the screen is black, white and one blue."],
+    moves: "Barely any: 100ms for colour, 200ms for a menu. People are typing.",
+    never: "The Octocat or the mark, GitHub\u2019s name for your product.",
+    ours: "field ink",
+    from: ["@primer/primitives 11.10.1 (MIT)"]
+  },
+  {
+    id: "atlassian",
+    name: "Atlassian",
+    aka: "atlassian|jira|confluence|trello",
+    modes: ["operate", "read"],
+    says: "Work laid out where a team can see it. Practical, a little cheerful.",
+    light: T("#ffffff", "#f8f8f8", "#292a2e", "#505258", "#dddee1", "#1868db", "#ffffff", "#e9f2fe", "#1558bc"),
+    dark: T("#1f1f21", "#242528", "#cecfd2", "#a9abaf", "#37383c", "#669df1", "#1f1f21", "#1c2b42", "#8fb8f6"),
+    display: F("Atlassian Sans", 'ui-sans-serif, -apple-system, "Segoe UI", Ubuntu, sans-serif'),
+    body: F("Atlassian Sans", 'ui-sans-serif, -apple-system, "Segoe UI", Ubuntu, sans-serif'),
+    set: { weight: 650, tracking: "-0.005em", leading: 1.14 },
+    text: ["0.75rem", "0.875rem", "1.25rem", "1.75rem", "2rem"],
+    shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
+    motion: { press: 50, small: 150, panel: 250, out: "cubic-bezier(0.4, 1, 0.6, 1)", move: "cubic-bezier(0.4, 0, 0, 1)", spring: [300, 0.77] },
+    known: "Boards and issues. Dragging that feels physical. A person\u2019s face on every piece of work.",
+    lazy: "Three columns of white cards with coloured tags and stacked avatars, and nothing overdue.",
+    better: ["Show what is stuck, and for how long, before what is moving.", "Dragging is the main verb: lift, make room, drop, and a keyboard way to do the same. Use `reorder-list`.", "Write the empty column. It is where the next person starts."],
+    moves: "A lifted card has weight; neighbours step aside on a spring. Everything else is 150ms.",
+    never: "The logos, product names, Atlassian Sans as a web font.",
+    ours: "line is their translucent border, flattened",
+    from: ["@atlaskit/tokens 20.17.0 (Apache-2.0)"]
+  },
+  {
+    id: "adobe",
+    name: "Adobe, Spectrum 2",
+    aka: "adobe|spectrum(?: ?2| design)",
+    modes: ["operate", "persuade", "experience"],
+    says: "A studio with the lights right. The interface goes grey so the work can have colour.",
+    light: T("#ffffff", "#f3f3f3", "#292929", "#505050", "#dadada", "#3b63fb", "#ffffff", "#e9e9e9", "#131313"),
+    dark: T("#111111", "#222222", "#dbdbdb", "#afafaf", "#393939", "#5681ff", "#111111", "#2c2c2c", "#f2f2f2"),
+    display: F("Source Sans 3", '"Adobe Clean", "Segoe UI", sans-serif', "family=Source+Sans+3:wght@400..900"),
+    body: F("Source Sans 3", '"Adobe Clean", "Segoe UI", sans-serif', "family=Source+Sans+3:wght@400..900"),
+    set: { weight: 800, tracking: "-0.015em", leading: 1.08 },
+    text: ["0.8125rem", "0.9375rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.75rem)", "clamp(2.75rem, 6vw, 5.5rem)"],
+    shape: { id: "capsule control, 16px plate", r1: "999px", r2: "16px", border: "0", base: 4 },
+    motion: { press: 130, small: 160, panel: 250, out: "cubic-bezier(0, 0, 0.4, 1)", move: "cubic-bezier(0.45, 0, 0.4, 1)", spring: [450, 1] },
+    known: "Heavy headlines, neutral greys, tools at the edges and the work in the middle.",
+    lazy: "A rainbow gradient because it is \u201Ccreative\u201D.",
+    better: ["The person\u2019s work, or a real piece of work, is the only colour on the screen.", "Tools appear beside what they change and keep their last setting.", "Always show before and after. Use `compare-wipe`."],
+    moves: "130ms for a control, 250ms for a panel, both on an even ease. The work itself changes live under the hand.",
+    never: "The logo, product icons, Adobe Clean (Source Sans is Adobe\u2019s open face and stands in for it).",
+    ours: "Source Sans 3 in place of Adobe Clean",
+    from: ["@adobe/spectrum-tokens 15.9.1 (Apache-2.0)", "@spectrum-css/tokens 16.0.2"]
+  }
+];
+var PLAIN = { ios: /\b(?:ios|iphone|ipad) (?:app|screen)\b|\bswiftui\b|\bliquid glass\b/i, macos: /\bmac(?:os)? app\b/i, google: /\bmaterial (?:design|3|you)\b|\bandroid app\b/i, microsoft: /\bfluent (?:ui|design|2)\b|\bwindows 11 app\b/i, ibm: /\bcarbon design\b/i, github: /\bprimer (?:css|design)\b/i };
+function houseIn(text2) {
+  for (const h of [...HOUSES].sort((a, b) => (a.id === "apple") - (b.id === "apple"))) {
+    if (PLAIN[h.id]?.test(text2)) return h.id;
+    if (new RegExp(`\\b(?:${h.aka})(?:['\u2019]s)?[ -](?:inspired|style|styled|like|theme|themed|look|feel|design|aesthetic)\\b|\\b(?:like|inspired by|in the (?:style|manner|look) of|(?:look|feel|theme|style)s? (?:of|like|from))\\s+(?:the\\s+)?(?:${h.aka})\\b(?!\\s+(?:orchard|pie|juice|tree|farm|cider))`, "i").test(text2)) return h.id;
+  }
+  return null;
+}
+function house(id) {
+  const q = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q));
+  if (hit) return hit;
+  for (const p of [String(id), `.antislop/houses/${q}.json`]) if (/\.json$/.test(p) && existsSync(p)) return JSON.parse(readFileSync(p, "utf8"));
+  throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(", ")}. For any other company, read its site: antislop adopt https://\u2026 --save ${q.replace(/\W+/g, "-") || "name"}`);
+}
+function recolour(h, hue) {
+  const turn = (t) => {
+    const out = { ...t }, swap = (k, to = hue) => {
+      const c = lch(t[k]);
+      out[k] = hex({ ...c, h: to });
+    };
+    swap("accent");
+    const fix = (a, b, min) => {
+      const c = lch(out[a]);
+      if (contrast(out[a], out[b]) < min) {
+        const s = solve(c, out[b], min) ?? solve(c, out[b], min, c.l > 0.5 ? 1 : -1);
+        if (s) out[a] = hex(s);
+      }
+    };
+    if (h.tintable) for (const k of ["surface", "line", "field", "field-ink", "accent-ink", ...lch(t.ground).l < 0.5 ? ["ground", "ink", "muted"] : []]) {
+      const c = lch(t[k]);
+      if (c.c > 4e-3) swap(k);
+    }
+    else if (lch(t.field).c > 0.02) {
+      swap("field");
+      swap("field-ink");
+    }
+    const light = lch(t.ground).l < 0.5;
+    if (contrast(out["accent-ink"], out.accent) < 4.6) out["accent-ink"] = contrast("#ffffff", out.accent) >= 4.6 ? "#ffffff" : light ? "#0b0b0c" : out["accent-ink"];
+    fix("accent", "accent-ink", 4.6);
+    fix("field-ink", "field", 4.6);
+    return out;
+  };
+  return { ...h, light: turn(h.light), ...h.dark && { dark: turn(h.dark) } };
+}
+var PAIRS = [["ink", "ground", 7], ["ink", "surface", 7], ["muted", "ground", 4.5], ["muted", "surface", 4.5], ["accent-ink", "accent", 4.5], ["accent", "ground", 3], ["accent", "surface", 3], ["field-ink", "field", 4.5]];
+var pairsOf = (t) => Object.fromEntries(PAIRS.map(([a, b]) => [`${a}/${b}`, +contrast(t[a], t[b]).toFixed(2)]));
+function asDirection(h) {
+  const c = lch(h.light.accent), css = [...new Set([h.display.css, h.body.css].filter(Boolean))];
+  return {
+    voice: { id: `house-${h.id}`, class: "house", says: h.says.replace(/\.$/, ""), display: h.display.family, body: h.body.family, loose: [], set: h.set, css: css.length ? `https://fonts.googleapis.com/css2?${css.join("&")}&display=swap` : "", face: { display: h.display, body: h.body, set: h.set } },
+    ground: { id: `house-${h.id}`, name: h.name, says: h.known || "", surface: "house", hue: Math.round(c.h), hueName: hueName(c.h), accentHue: Math.round(c.h), tokens: h.light, dark: h.dark, pairs: pairsOf(h.light), moved: [] },
+    motion: { id: `house-${h.id}`, says: h.moves || "", ...h.motion },
+    shape: h.shape,
+    text: h.text
+  };
+}
+var houseText = (h) => [`${h.name}`, `  ${h.says}`, "", `  known for   ${h.known}`, `  lazy copy   ${h.lazy}`, ...(h.better || []).map((b, i) => `  ${i ? "           " : "do instead "} ${b}`), `  motion      ${h.moves}`, `  type        ${h.display.family}, weight ${h.set.weight}; corners ${h.shape.r1} and ${h.shape.r2}`, `  colour      light ${h.light.ground} ${h.light.surface} ${h.light.ink} ${h.light.accent}${h.dark ? `; dark ${h.dark.ground} ${h.dark.surface} ${h.dark.ink} ${h.dark.accent}` : ""}`, `  never take  ${h.never}`, `  kit\u2019s own   ${h.ours}`, `  from        ${(h.from || []).join("; ")}`].join("\n");
+
 // skills/anti-slop-design-pro/scripts/lib/direct.mjs
 var MODES = {
   persuade: "The visitor decides and acts: landing, marketing, pricing, a local business.",
@@ -24424,7 +24697,12 @@ function direct(b, log = []) {
   const badMat = material.filter((m) => !MATERIALS.includes(m));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(", ")}". Use: ${MATERIALS.join(", ")}. List only what really exists.`);
   const pins = b.pins || {};
-  const settled = pins.voice && pins.ground && pins.composition;
+  const asked = b.house || pins.house || (pins.voice || pins.ground ? null : houseIn(subject));
+  let home = asked ? typeof asked === "object" ? asked : house(asked) : null;
+  const theirs = home && lch(home.light.accent).h;
+  if (home && (pins.accent ?? pins.hue) !== void 0) home = recolour(home, pins.accent ?? pins.hue);
+  const lived = home && asDirection(home);
+  const settled = (home || pins.voice && pins.ground) && pins.composition;
   const count = settled ? 1 : Math.min(5, Math.max(1, b.count ?? 3));
   const round = b.round ?? 0;
   const tags2 = /* @__PURE__ */ new Set([...b.tags || [], ...TAG_HINTS.filter(([re2]) => re2.test(subject)).flatMap(([, t]) => t)]);
@@ -24505,13 +24783,24 @@ function direct(b, log = []) {
       shape
     });
   }
+  if (home) for (const d of out) {
+    d.voice = lived.voice;
+    d.ground = lived.ground;
+    d.motion = lived.motion;
+    d.shape = lived.shape;
+    d.text = lived.text;
+    if (home.dark && pins.theme === "dark") {
+      d.ground = { ...lived.ground, tokens: home.dark, dark: void 0, pairs: pairsOf(home.dark) };
+    }
+  }
   return {
     subject,
     mode,
     material,
     round,
     tags: [...tags2],
-    rut: ruts.length ? ruts.map((r) => r.say) : ["no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing"],
+    ...home && { house: { id: home.id, name: home.name, how: b.house || pins.house ? "asked for" : "named in the brief", recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } },
+    rut: home ? [`the lazy ${home.name.split(",")[0]}: ${home.lazy}`] : ruts.length ? ruts.map((r) => r.say) : ["no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing"],
     directions: out,
     makeItTheirs: [
       "Read every \u201Cfails when\u201D. If one is true here, that part is wrong for this subject: pin what works and deal again.",
@@ -24522,15 +24811,22 @@ function direct(b, log = []) {
   };
 }
 var px = (n) => `${n}px`;
+var faceOf = (voice) => voice.face ?? VOICES.find((v) => v.id === voice.id);
+var family = (x) => `${/^(?:-apple-system|system-ui|ui-[\w-]+|sans-serif|serif)$/.test(x.family) ? x.family : `"${x.family}"`}, ${x.fallback}`;
+var isDark = (c) => lch(c).l < 0.5;
+var tokensFile = (d) => `${d.voice.css ? `@import url("${d.voice.css}");
+` : ""}${tokensCss(d)}`;
 function tokensCss(d) {
   const { voice, ground, shape } = d;
   const s = voice.set;
-  const fallback = VOICES.find((v) => v.id === voice.id);
-  const fam = (x) => `"${x.family}", ${x.fallback}`;
+  const fallback = faceOf(voice);
+  const fam = family;
+  const lived = voice.face && d.motion.press;
+  const beat = lived ? d.motion : null, sp = beat && spring(...beat.spring);
   const k = s.scale ?? 1;
   const step = (min, vw, max) => `clamp(${(min * k).toFixed(3)}rem, ${(vw * k).toFixed(2)}vw + 0.5rem, ${(max * k).toFixed(3)}rem)`;
   return `/* anti-slop-design-pro: direction ${d.voice.id} / ${ground.id} / ${d.composition.id} / ${d.move.id} */
-:root {
+${voice.face ? "/* antislop-allow: reflex-face \u2014 this house was asked for, and this is the face it speaks in */\n" : ""}:root {
 ${Object.entries(ground.tokens).map(([n, v]) => `  --${n}: ${v};`).join("\n")}
   --font-display: ${fam(fallback.display)};
   --font-body: ${fam(fallback.body)};
@@ -24538,29 +24834,37 @@ ${Object.entries(ground.tokens).map(([n, v]) => `  --${n}: ${v};`).join("\n")}
   --display-stretch: ${s.stretch ?? "100%"};
   --display-tracking: ${s.tracking};
   --display-leading: ${s.leading};
-  --text-1: 0.875rem;
+${d.text ? d.text.map((x, i) => `  --text-${i + 1}: ${x};`).join("\n") : `  --text-1: 0.875rem;
   --text-2: 1.0625rem;
   --text-3: ${step(1.25, 0.7, 1.625)};
   --text-4: ${step(1.75, 2, 3)};
-  --text-5: ${step(2.75, 6.5, 7)};
+  --text-5: ${step(2.75, 6.5, 7)};`}
   --radius-control: ${shape.r1};
   --radius-plate: ${shape.r2};
   --border: ${shape.border};
 ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base)};`).join("\n")}
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
-  --t-press: 130ms;
-  --t-small: 170ms;
-  --t-panel: 260ms;
+  --ease-out: ${beat?.out ?? "cubic-bezier(0.23, 1, 0.32, 1)"};
+  --ease-move: ${beat?.move ?? "cubic-bezier(0.77, 0, 0.175, 1)"};
+  --spring: ${sp?.curve ?? "linear(0, .066, .216, .395, .568, .717, .835, .921, .979, 1.014, 1.032, 1.038, 1.037, 1.032, 1.025, 1.018, 1.012, 1.007, 1)"};
+  --t-press: ${beat?.press ?? 130}ms;
+  --t-small: ${beat?.small ?? 170}ms;
+  --t-panel: ${beat?.panel ?? 260}ms;
+  --t-spring: ${sp?.ms ?? 380}ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; }
+  :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; --t-spring: 0ms; }
 }
-`;
+${ground.dark ? `:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root {
+${Object.entries(ground.dark).map(([n, v]) => `    --${n}: ${v};`).join("\n")}
+  }
+}
+` : isDark(ground.tokens.ground) ? ":root { color-scheme: dark; }\n" : ""}`;
 }
 
 // skills/anti-slop-design-pro/scripts/lib/rules.mjs
-var R = (id, family, weight, by, layer, tell, why, fix, earned, from) => ({ id, family, weight, by, layer, tell, why, fix, earned, from });
+var R = (id, family2, weight, by, layer, tell, why, fix, earned, from) => ({ id, family: family2, weight, by, layer, tell, why, fix, earned, from });
 var RULES = [
   // ---- first wave: surface
   R("ai-gradient", "default", 3, "both", "surface", "A gradient running through indigo, violet or purple", "The best known signature of generated UI, inherited from Tailwind\u2019s demo colour.", "One flat colour with a reason. If the brand is about light or spectrum, use its real hues on one surface.", "the brand already owns violet, or the gradient encodes a value", ["design-anti-slop", "no-slop-design", "hallmark"]),
@@ -24595,6 +24899,12 @@ var RULES = [
   R("hover-lift", "default", 1, "static", "motion", "Cards that lift or grow on hover", "Promises a click that often is not there.", "Change one thing (ink, underline, ground) and only on things that act.", "a grid where each card is a link", ["emil", "hallmark", "no-slop-ui"]),
   R("transition-all", "default", 1, "both", "motion", "`transition: all`", "Animates things nobody meant to animate, including layout.", "Name the properties.", null, ["emil", "hallmark", "no-slop-design"]),
   R("ambient-loop", "default", 1, "static", "motion", "Endless marquee, pulse or float", "It pulls the eye for as long as the page is open, and moving words are hard to read or hit.", "Hold still. Loop only while something is really in progress.", "live progress or recording", ["emil", "hallmark", "no-slop-design"]),
+  R("grid-backdrop", "default", 1, "both", "surface", "A faint grid or dot pattern behind the hero", "Graph paper with nothing plotted on it.", "Remove it, or plot something.", "maps, plans, drawing tools", ["AntiSlopUI"]),
+  R("pill-nav", "default", 1, "render", "structure", "A floating rounded bar for navigation, often frosted", "It covers the page to save nothing, and it is on every template.", "A plain bar in the page, or none. Fix it to the top only if people need it halfway down.", "an app where the bar holds tools in constant use", ["AntiSlopUI"]),
+  R("zigzag", "default", 1, "render", "structure", "Picture left, text right, then the reverse, down the page", "A rhythm that treats every point as equal.", "Give the strongest point the most room, and join or cut the others.", "steps that really take turns", ["ux-skill", "AntiSlopUI"]),
+  R("stock-pricing", "default", 1, "render", "structure", "Three price columns with the middle one lit and marked \u201CMost popular\u201D", "It answers what the template asks, and seldom what the buyer asks.", "Ask one question that decides the price, or show one table people can read across.", "three plans that really exist, compared on what differs", ["AntiSlopUI", "unslop-anything", "ux-skill"]),
+  R("count-up", "default", 1, "static", "motion", "Figures that count up from zero", "It delays the fact to perform it.", "Print the figure. Animate only a figure that changes because of the reader.", null, ["unslop-anything", "unslop-ui"]),
+  R("stand-in-picture", "default", 2, "both", "surface", "Placeholder picture services left in the page (picsum, pravatar, dicebear, placehold.co)", "A random picture is a claim about nothing.", "A real picture, or a marked space that says what to shoot.", null, ["unslop-anything", "ux-skill", "unslop"]),
   // ---- second wave: the costume
   R("cream-serif-clay", "costume", 3, "both", "surface", "Cream paper, a high-contrast serif and a terracotta accent", "What a model makes when told not to look like AI. It is now as recognisable as the purple.", "Keep at most one of the three. Change the accent first, then the paper.", "the brief names this look, or the subject is made of paper or clay", ["anthropic", "hallmark", "no-slop-design"]),
   R("cream-paper", "costume", 1, "render", "surface", "An off-white, faintly yellow page", "A tint too weak to name is a hedge.", "Real white, or enough chroma that you would name the colour.", "printed matter", ["anthropic", "hallmark", "taste-skill"]),
@@ -24621,8 +24931,8 @@ var RULES = [
   R("text-on-edge", "floor", 0, "render", "access", "Running text touching the edge of the window", "A lost margin, usually one section missing its wrapper.", "Give every section the same side padding; only pictures and one big word may bleed.", null, ["this kit"]),
   R("script-crash", "floor", 0, "render", "access", "A script on the page throws while it loads", "Whatever it was meant to draw is missing, and a missing thing raises no other alarm.", "Read the error and fix it before judging anything else on the page.", null, ["this kit"]),
   R("hidden-at-rest", "floor", 0, "render", "access", "Content invisible until a script runs", "A failed script ships a blank page.", "Visible by default; animate from visible.", null, ["hallmark", "no-slop-design", "impeccable"]),
-  R("focus-removed", "floor", 0, "static", "access", "Focus outline removed with nothing in its place", "Keyboard users lose their position.", "A `:focus-visible` ring at 3:1, instant.", null, ["no-slop-design", "hallmark", "ui-ux-pro-max"]),
-  R("no-reduced-motion", "floor", 0, "static", "motion", "Movement with no reduced-motion path", "Makes some people ill.", "Under `prefers-reduced-motion`, keep fades and drop travel.", null, ["emil", "hallmark", "no-slop-design", "impeccable"]),
+  R("focus-removed", "floor", 0, "both", "access", "Nothing visible changes when a control takes keyboard focus", "Keyboard users lose their position.", "A `:focus-visible` ring at 3:1, instant.", null, ["no-slop-design", "hallmark", "ui-ux-pro-max"]),
+  R("no-reduced-motion", "floor", 0, "both", "motion", "Movement with no reduced-motion path", "Makes some people ill.", "Under `prefers-reduced-motion`, keep fades and drop travel.", null, ["emil", "hallmark", "no-slop-design", "impeccable"]),
   R("layout-animation", "floor", 0, "static", "motion", "Animating width, height, top, left, margin or padding", "Runs layout on every frame.", "Transform and opacity. A measured height on an accordion is the exception; allow it with a reason.", "accordion height", ["emil", "hallmark", "no-slop-design"]),
   R("zoom-locked", "floor", 0, "static", "access", "Pinch zoom disabled", "Low-vision users need it.", "Remove user-scalable=no and maximum-scale.", null, ["no-slop-design", "ui-ux-pro-max"]),
   R("unlabelled-field", "floor", 0, "both", "access", "An input with no label (a placeholder is not one)", "The question vanishes when you answer it.", "A visible label above the field.", null, ["ui-ux-pro-max", "no-slop-ui", "no-slop-design"]),
@@ -24630,7 +24940,7 @@ var RULES = [
   R("fake-control", "floor", 0, "static", "access", "A div or span with a click handler", "No keyboard, no role.", "Use a button or a link.", null, ["ui-ux-pro-max", "impeccable"]),
   R("missing-alt", "floor", 0, "static", "access", "An image without an alt attribute", "Announced as a file name.", 'Describe it, or alt="" if it is decoration.', null, ["ui-ux-pro-max"]),
   R("page-basics", "floor", 0, "static", "access", "No lang, title or viewport", "Breaks screen readers, tabs and phones.", "Add all three.", null, ["hallmark"]),
-  R("residue", "floor", 0, "both", "copy", "Template residue: lorem ipsum, [Your name], {{token}}, markdown on the page", "Proof that nobody read it.", "Write it or cut it.", null, ["taste-skill", "no-slop-design"]),
+  R("residue", "floor", 0, "both", "copy", "Residue on the page: lorem ipsum, [Your name], {{token}}, raw markdown, undefined, NaN, PENDING_REVIEW", "Proof that nobody read it.", "Write it or cut it. Turn machine values into words, and decide what an empty value says.", null, ["taste-skill", "no-slop-design"]),
   R("tiny-text", "floor", 0, "render", "access", "Working text under 11px", "Unreadable for many.", "12px is the least for a label, 16px for reading.", null, ["hallmark", "no-slop-design", "ui-ux-pro-max"]),
   R("small-target", "floor", 0, "render", "access", "A control under 24 by 24px on a phone", "Fails WCAG 2.2 and most thumbs.", "Pad it to 44px; 24px is the legal minimum.", null, ["ui-ux-pro-max", "no-slop-design"])
 ];
@@ -24681,22 +24991,19 @@ Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.cos
 
 // skills/anti-slop-design-pro/scripts/lib/text.mjs
 function directText(r) {
-  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
+  const h = r.house, house2 = h ? [`House: ${h.name} (${h.how}${h.recoloured ? ", in your colour" : ""})`, `  known for: ${h.known}`, `  motion: ${h.moves}`, "  do instead of copying:", ...h.better.map((x) => `    - ${x}`), `  never take: ${h.never}`, ""] : [];
+  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
   for (const d of r.directions) out.push(
     "",
-    `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
-    `   type         ${d.voice.id}: ${d.voice.says}. Body: ${d.voice.body}`,
-    `   ground       ${d.ground.says} Hue ${d.ground.hue} (${d.ground.hueName}), accent ${d.ground.accentHue}`,
-    ...d.voice.loose?.length ? [`                note: digits in ${d.voice.loose.join(" and ")} do not line up in columns; set tables in ${d.voice.loose.includes(d.voice.body) ? "another face" : d.voice.body}`] : [],
-    ...(d.ground.moved || []).map((x) => `                note: ${x}`),
+    h ? `${d.n}. ${d.composition.name}` : `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
+    ...h ? [] : [`   type         ${d.voice.id}: ${d.voice.says}. Body: ${d.voice.body}`, `   ground       ${d.ground.says} Hue ${d.ground.hue} (${d.ground.hueName}), accent ${d.ground.accentHue}`, ...d.voice.loose?.length ? [`                note: digits in ${d.voice.loose.join(" and ")} do not line up in columns; set tables in ${d.voice.loose.includes(d.voice.body) ? "another face" : d.voice.body}`] : [], ...(d.ground.moved || []).map((x) => `                note: ${x}`)],
     `   first screen ${d.composition.id}: ${d.composition.says}`,
     `                on a phone: ${d.composition.phone}`,
     `                fails when: ${d.composition.failsWhen}`,
     `   one move     ${d.move.id}: ${d.move.says}`,
     `                fails when: ${d.move.failsWhen}`,
-    `   motion       ${d.motion.id}: ${d.motion.says}`,
-    `   shape        ${d.shape.id}`,
-    `   to keep it   --pin voice=${d.voice.id},ground=${d.ground.id},composition=${d.composition.id},move=${d.move.id},hue=${d.ground.hue},accent=${d.ground.accentHue}`
+    ...h ? [] : [`   motion       ${d.motion.id}: ${d.motion.says}`, `   shape        ${d.shape.id}`],
+    `   to keep it   ${h ? `--house ${h.id} --pin ` : `--pin voice=${d.voice.id},ground=${d.ground.id},`}composition=${d.composition.id},move=${d.move.id}${h && !h.recoloured ? "" : `,hue=${d.ground.hue}`}${h ? "" : `,accent=${d.ground.accentHue}`}`
   );
   out.push("", "Before building:", ...r.makeItTheirs.map((x) => `  - ${x}`));
   return out.join("\n");
@@ -24725,6 +25032,29 @@ Look at these before acting on the report:
 var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  ${c.name}${c.broken.map((b) => `
           ${b}`).join("")}`).join("\n");
 
+// skills/anti-slop-design-pro/scripts/lib/components.mjs
+import { existsSync as existsSync2, readFileSync as readFileSync2, readdirSync } from "node:fs";
+var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync2(u));
+var FIELDS = ["id", "title", "use", "not", "motion", "keys"];
+var all;
+function components() {
+  return all ??= readdirSync(DIR).filter((f2) => f2.endsWith(".html")).sort().map((f2) => {
+    const src = readFileSync2(new URL(f2, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
+    if (!head) throw new Error(`${f2} has no header comment.`);
+    const c = Object.fromEntries(FIELDS.map((k) => [k, (new RegExp(`^${k}: (.+)$`, "m").exec(head[1]) || [])[1]]));
+    return { ...c, src, html: src.slice(head[0].length) };
+  });
+}
+var component = (id) => {
+  const c = components().find((x) => x.id === id);
+  if (!c) throw new Error(`No part called "${id}". Parts: ${components().map((x) => x.id).join(", ")}`);
+  return c;
+};
+var listText = () => components().map((c) => `${c.id}  ${c.title}
+  use:    ${c.use}
+  not:    ${c.not}
+  motion: ${c.motion}`).join("\n\n");
+
 // skills/anti-slop-design-pro/scripts/lib/board.mjs
 var esc2 = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 function content(c = {}, subject) {
@@ -24739,19 +25069,19 @@ function content(c = {}, subject) {
 }
 function screenHtml(d, c) {
   const comp = compositionById(d.composition.id);
-  const v = VOICES.find((x) => x.id === d.voice.id);
+  const v = faceOf(d.voice);
   const id = `s${d.n}`;
   const vars = Object.entries(d.ground.tokens).map(([k, x]) => `--${k}:${x}`).join(";");
   const scoped = comp.css.replace(/\.k(?=[\s.{>])/g, `#${id} .k`);
-  const css = `#${id}{${vars};--r1:${d.shape.r1};--r2:${d.shape.r2};--fit:${v.set.scale ?? 1};container-type:inline-size;background:var(--ground);color:var(--ink);font-family:"${v.body.family}",${v.body.fallback}}
-#${id} .d{font-family:"${v.display.family}",${v.display.fallback};font-weight:${v.set.weight};font-stretch:${v.set.stretch ?? "100%"};letter-spacing:${v.set.tracking};line-height:${v.set.leading}}
+  const css = `#${id}{${vars};--r1:${d.shape.r1};--r2:${d.shape.r2};--fit:${v.set.scale ?? 1};container-type:inline-size;background:var(--ground);color:var(--ink);font-family:${family(v.body)}}
+#${id} .d{font-family:${family(v.display)};font-weight:${v.set.weight};font-stretch:${v.set.stretch ?? "100%"};letter-spacing:${v.set.tracking};line-height:${v.set.leading}}
 ${scoped}`;
   return { css, html: `<div class="view" tabindex="0" role="group" aria-label="Drawn first screen"><div class="screen" id="${id}"><div class="k">${comp.render(c)}</div></div></div>` };
 }
 function boardHtml(result, given = {}) {
   const c = content(given, result.subject);
   const parts = result.directions.map((d) => ({ d, ...screenHtml(d, c) }));
-  const links = [...new Set(result.directions.map((d) => d.voice.css))].map((u) => `<link rel="stylesheet" href="${esc2(u)}">`).join("\n");
+  const links = [...new Set(result.directions.map((d) => d.voice.css).filter(Boolean))].map((u) => `<link rel="stylesheet" href="${esc2(u)}">`).join("\n");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -24835,20 +25165,20 @@ var SIGNOFF = /\b(?:made|built|crafted|designed|coded|brewed) (?:with (?:care|lo
 var CONTRAST = /\bnot (?:just |only )?an? [\w ]{2,24}[.,;:—–-]+\s?(?:it['’]s |but )?an? [\w ]{2,24}|\bit['’]s not (?:just )?[\w ]{2,30}[,;.—–-]+\s?it['’]s\b|\b(?:without|minus) the (?:hassle|noise|clutter|fluff|friction|guesswork|busywork|chaos|headache|bloat|drama|jargon)\b|\bno (?:\w+ ){1,3}(?:, |\. )no (?:\w+ ?){1,3}(?:, |\. )(?:just|no)\b/gi;
 var CTA = /^(get started(?: (?:for )?free|today|now)?|start (?:for )?free(?: trial)?|learn more|book a demo|request a demo|see how it works|try (?:it )?(?:for )?free|sign up(?: free)?|watch (?:the )?demo|explore(?: more)?|discover more|join (?:the )?waitlist)[\s→›>↗]*$/i;
 var EMOJI = /[\u{1F300}-\u{1FAFF}\u{2728}\u{26A1}\u{2B50}\u{2705}\u{274C}\u{1F680}]/u;
-var all = (re2, s) => [...s.matchAll(re2)].map((m) => m[0].trim());
+var all2 = (re2, s) => [...s.matchAll(re2)].map((m) => m[0].trim());
 function proseFindings(text2) {
   const out = [];
   const scale = Math.max(1, text2.split(/\s+/).length / 1500);
   const add = (id, hits, min = 1) => {
     if (hits.length >= (id === "residue" ? 1 : min * scale)) out.push({ id, count: hits.length, sample: [...new Set(hits)].slice(0, 4).join(" | ") });
   };
-  add("hype-copy", all(HYPE, text2));
-  add("proof-figure", all(PROOF, text2));
-  add("stock-cast", all(CAST, text2));
-  add("residue", all(RESIDUE, text2));
-  add("invented-trivia", all(TRIVIA, text2));
-  add("virtue-copy", all(VIRTUE, text2), 2);
-  add("contrast-frame", all(CONTRAST, text2), 2);
+  add("hype-copy", all2(HYPE, text2));
+  add("proof-figure", all2(PROOF, text2));
+  add("stock-cast", all2(CAST, text2));
+  add("residue", all2(RESIDUE, text2));
+  add("invented-trivia", all2(TRIVIA, text2));
+  add("virtue-copy", all2(VIRTUE, text2), 2);
+  add("contrast-frame", all2(CONTRAST, text2), 2);
   const s = SIGNOFF.exec(text2);
   if (s) out.push({ id: "footer-signoff", count: 1, sample: s[0].trim() });
   return out;
@@ -24910,15 +25240,15 @@ function split(src, name) {
   return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank), markup, script };
 }
 function tags(markup) {
-  const out = [], stack = [];
+  const out = [], stack2 = [];
   const re2 = /<(\/?)([A-Za-z][\w.:-]*)((?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^<>"'{}])*?)(\/?)>/g;
   let m;
   while (m = re2.exec(markup)) {
     const [, close, name, attrs, self2] = m;
     if (close) {
-      for (let i = stack.length - 1; i >= 0; i--) if (stack[i].name === name) {
-        while (stack.length > i) {
-          const t2 = stack.pop();
+      for (let i = stack2.length - 1; i >= 0; i--) if (stack2[i].name === name) {
+        while (stack2.length > i) {
+          const t2 = stack2.pop();
           t2.end = m.index;
         }
         break;
@@ -24926,18 +25256,18 @@ function tags(markup) {
       continue;
     }
     const cls = /\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^]*?)\}(?=\s|$))/.exec(attrs);
-    const t = { name, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack.at(-1) || null, kids: [] };
+    const t = { name, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
     if (t.parent) t.parent.kids.push(t);
     out.push(t);
-    if (!self2 && !VOID.has(name.toLowerCase())) stack.push(t);
+    if (!self2 && !VOID.has(name.toLowerCase())) stack2.push(t);
   }
-  while (stack.length) stack.pop().end = markup.length;
+  while (stack2.length) stack2.pop().end = markup.length;
   for (const t of out) t.text = textOf(markup.slice(t.start, t.end));
   return out;
 }
 var textOf = (html) => html.replace(/<(script|style|code|pre|textarea)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[A-Za-z/](?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ").replace(/\{\/\*[\s\S]*?\*\/\}/g, " ").replace(/\{\s*["'`]([^"'`{}]*)["'`]\s*\}/g, "$1").replace(/\{(?!\{)[^{}]*\}(?!\})/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&middot;/g, "\xB7").replace(/&rarr;/g, "\u2192").replace(/&[a-z#\d]+;/gi, " ").replace(/\s+/g, " ").trim();
 function cssRules(css) {
-  const out = [], stack = [];
+  const out = [], stack2 = [];
   let buf = 0;
   for (let i = 0; i < css.length; i++) {
     const c = css[i];
@@ -24947,23 +25277,23 @@ function cssRules(css) {
       continue;
     }
     if (c === ";") {
-      if (!stack.length) buf = i + 1;
-      else stack.at(-1).segStart = i + 1;
+      if (!stack2.length) buf = i + 1;
+      else stack2.at(-1).segStart = i + 1;
     } else if (c === "{") {
-      const from = stack.length ? stack.at(-1).segStart : buf;
-      stack.push({ sel: css.slice(from, i).trim(), at: from + (css.slice(from, i).length - css.slice(from, i).trimStart().length), open: i + 1, segStart: i + 1, nested: [] });
+      const from = stack2.length ? stack2.at(-1).segStart : buf;
+      stack2.push({ sel: css.slice(from, i).trim(), at: from + (css.slice(from, i).length - css.slice(from, i).trimStart().length), open: i + 1, segStart: i + 1, nested: [] });
     } else if (c === "}") {
-      const r = stack.pop();
+      const r = stack2.pop();
       if (!r) {
         buf = i + 1;
         continue;
       }
       let body = css.slice(r.open, i);
       for (const n of r.nested) body = body.slice(0, n[0] - r.open) + " ".repeat(n[1] - n[0]) + body.slice(n[1] - r.open);
-      out.push({ sel: r.sel, body, at: r.at, open: r.open, ctx: stack.map((s) => s.sel).join(" ") });
-      if (stack.length) {
-        stack.at(-1).nested.push([r.at, i + 1]);
-        stack.at(-1).segStart = i + 1;
+      out.push({ sel: r.sel, body, at: r.at, open: r.open, ctx: stack2.map((s) => s.sel).join(" ") });
+      if (stack2.length) {
+        stack2.at(-1).nested.push([r.at, i + 1]);
+        stack2.at(-1).segStart = i + 1;
       } else buf = i + 1;
     }
   }
@@ -24984,7 +25314,7 @@ var colours = (s) => (s.match(COLOR) || []).map((c) => {
 function lintSource(src, name = "input.html", opts = {}) {
   const at = lineAt(src);
   const { css, markup, script } = split(src, name);
-  const T = tags(markup);
+  const T2 = tags(markup);
   const rules = cssRules(css);
   const found = /* @__PURE__ */ new Map();
   const hit = (id, index, sample) => {
@@ -24998,18 +25328,18 @@ function lintSource(src, name = "input.html", opts = {}) {
   };
   const vars = {};
   for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
-  const resolve4 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve4(vars[k] ?? d ?? "", n + 1)) : v || "";
+  const resolve5 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve5(vars[k] ?? d ?? "", n + 1)) : v || "";
   const isDoc = /<html\b|<!doctype/i.test(markup);
-  const cls = T.filter((t) => t.cls);
+  const cls = T2.filter((t) => t.cls);
   for (const r of rules) {
-    const bg = resolve4(decl(r.body, "background(?:-image)?"));
+    const bg = resolve5(decl(r.body, "background(?:-image)?"));
     if (/gradient\(/i.test(bg)) {
       const violet = colours(bg).filter(isAiViolet);
       if (violet.length && colours(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
     }
     if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours(bg).some((c) => c.c > 0.09) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
-    const sh = resolve4(decl(r.body, "box-shadow"));
+    const sh = resolve5(decl(r.body, "box-shadow"));
     if (sh) {
       for (const part of sh.split(/,(?![^(]*\))/)) {
         const px2 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
@@ -25022,12 +25352,13 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (blur && +blur[1] >= 40 && !/backdrop-filter/i.test(blur[0])) hit("glow-orb", r.at, r.sel);
     if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit("glass-card", r.at, r.sel);
     const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
-    if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event/i.test(r.sel)) {
-      const c = colours(resolve4(side[2]))[0];
+    if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
+      const c = colours(resolve5(side[2]))[0];
       if (!c || c.c > 0.05) hit("side-stripe", r.at, r.sel);
     }
+    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve5(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
     if (/feTurbulence|(?:grain|noise)[\w-]*\.(?:png|svg|webp|jpe?g)/i.test(r.body)) hit("paper-grain", r.at, r.sel);
-    const ff = resolve4(decl(r.body, "font-family") || decl(r.body, "font") || "");
+    const ff = resolve5(decl(r.body, "font-family") || decl(r.body, "font") || "");
     if (ff && /^(?:|.*[\s,>])(?:h1|h2)\b|display|headline|hero-title|\.h1\b/i.test(r.sel)) faceCheck(ff, r.at, r.sel);
     const tr = decl(r.body, "transition(?:-property)?");
     if (tr && /(?:^|,|\s)all(?:\s|,|$)/.test(tr)) hit("transition-all", r.at, r.sel);
@@ -25036,32 +25367,33 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/:hover/.test(r.sel) && /card|tile|feature|item|panel/i.test(r.sel) && /translate(?:Y|3d)?\([^)]*-\d|scale\(1\.\d/i.test(r.body)) hit("hover-lift", r.at, r.sel);
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ""))) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
-      const stem = r.sel.split(/:focus/)[0].trim(), drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]/.test(q.sel) && /outline|box-shadow|border|background/.test(q.body));
+      const stem = r.sel.split(/:focus/)[0].trim(), root = stem.split(/\s/)[0];
+      const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && (q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel) || /:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root));
       if (!drawn && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
     }
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
   }
   for (const m of css.matchAll(STOCK)) hit("stock-swatch", m.index, m[0]);
   if (/feTurbulence/i.test(markup)) hit("paper-grain", markup.search(/feTurbulence/i), "feTurbulence");
-  function faceCheck(stack, i, where) {
-    const first = stack.replace(/^[^"'a-z-]*(?:\d[\w./%]*\s+)*/i, "").split(",")[0].replace(/["']|\s*!important/g, "").trim().toLowerCase().replace(/ variable$/, "");
+  function faceCheck(stack2, i, where) {
+    const first = stack2.replace(/^[^"'a-z-]*(?:\d[\w./%]*\s+)*/i, "").split(",")[0].replace(/["']|\s*!important/g, "").trim().toLowerCase().replace(/ variable$/, "");
     if (REFLEX_FACES.includes(first)) hit("reflex-face", i, `${where}: ${first}`);
     else if (WORN_FACES.includes(first)) hit("worn-face", i, `${where}: ${first}`);
   }
   const headed = rules.some((r) => /(?:^|[\s,])h1\b|display|headline/i.test(r.sel) && /font-family|(?:^|[;\s])font\s*:/i.test(r.body));
   if (!headed) {
     const body = rules.find((r) => /(?:^|[\s,])(?:body|html|:root)\b/.test(r.sel) && /font(?:-family)?\s*:/.test(r.body));
-    if (body) faceCheck(resolve4(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
+    if (body) faceCheck(resolve5(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
   }
-  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve4(v), src.indexOf(k), k);
+  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve5(v), src.indexOf(k), k);
   for (const m of (script + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
     const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
     if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
   }
-  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours(resolve4(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours(resolve4(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
+  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours(resolve5(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours(resolve5(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
   if (pageBg && isCream(pageBg)) {
     const clay = colours(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
-    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve4(decl(r.body, "font-family") || decl(r.body, "font") || "")));
+    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve5(decl(r.body, "font-family") || decl(r.body, "font") || "")));
     if (clay && serif) hit("cream-serif-clay", 0, "cream page, serif headings, clay accent");
   }
   for (const t of cls) {
@@ -25083,7 +25415,7 @@ function lintSource(src, name = "input.html", opts = {}) {
   }
   const isIcon = (t) => /^(?:svg|i|img)$/i.test(t.name) || /icon/i.test(t.name + t.cls) || t.text && [...t.text].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(t.text);
   const headed3 = (t) => t.kids.find((k) => /^h[3-5]$/i.test(k.name));
-  for (const p of T) {
+  for (const p of T2) {
     const cards = p.kids.filter((k) => headed3(k) && k.kids.some((x) => /^p$/i.test(x.name)) && k.text.length < 260 && !/^t[rdh]$/i.test(k.name));
     if (cards.length === 3 || cards.length === 6) {
       const iconed = cards.filter((k) => k.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.some(isIcon)));
@@ -25091,7 +25423,7 @@ function lintSource(src, name = "input.html", opts = {}) {
     }
     if (/\{[^{}]*\.map\(/.test(markup.slice(p.start, Math.min(p.end, p.start + 400))) && /grid-cols-3|repeat\(3/.test(p.cls + (/style=\{?[^>]*/.exec(p.attrs) || "")) && p.kids.some((k) => headed3(k) && k.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.length))) hit("card-trio", p.at, p.cls);
   }
-  for (const t of T) {
+  for (const t of T2) {
     if (!isIcon(t) || !t.parent || t.parent.kids.length !== 1) continue;
     const box = t.parent.cls;
     if (/\brounded/.test(box) && /\bbg-/.test(box) && /\b(?:w|size|h)-(?:8|9|10|11|12|14|16)\b/.test(box)) hit("icon-tile", t.parent.at, box);
@@ -25101,12 +25433,12 @@ function lintSource(src, name = "input.html", opts = {}) {
       if (r && /border-radius/.test(r.body) && /background/.test(r.body)) hit("icon-tile", t.parent.at, `.${cl}`);
     }
   }
-  const h1 = T.find((t) => /^h1$/i.test(t.name));
+  const h1 = T2.find((t) => /^h1$/i.test(t.name));
   const caps = (t) => {
     if (/\buppercase\b/.test(t.cls) && /\btracking-(?:wide|wider|widest|\[)/.test(t.cls)) return true;
     return t.cls && t.cls.split(/\s+/).some((c) => /^[\w-]+$/.test(c) && rules.some((r) => r.sel.split(",").some((s) => s.trim().endsWith(`.${c}`)) && /text-transform\s*:\s*uppercase/i.test(r.body) && /letter-spacing\s*:\s*(?:0?\.(?:0[4-9]|[1-9])\d*em|[1-9]\d*(?:\.\d+)?px)/i.test(r.body)));
   };
-  for (const t of T) {
+  for (const t of T2) {
     if (!/^h[1-3]$/i.test(t.name) || !t.parent) continue;
     const sib = t.parent.kids, i = sib.indexOf(t), prev = sib[i - 1];
     if (prev && !/^h\d|nav|img|svg|a|button|time|figure$/i.test(prev.name) && prev.text && prev.text.length <= 48 && prev.end < t.at) {
@@ -25125,18 +25457,18 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (isTwoBeat(t.text)) hit("two-beat-heading", t.at, t.text);
     if (/^h[1-6]$/i.test(t.name) && leadsWithEmoji(t.text)) hit("emoji-icon", t.at, t.text);
   }
-  const nums = T.filter((t) => t.kids.length === 0 && isFalseNumber(t.text));
+  const nums = T2.filter((t) => t.kids.length === 0 && isFalseNumber(t.text));
   if (new Set(nums.map((t) => t.text)).size >= 2) nums.forEach((t) => hit("false-numbering", t.at, t.text));
-  if (T.filter((t) => t.kids.length === 0 && caps(t)).length >= 3) {
-    const c = T.filter((t) => t.kids.length === 0 && caps(t));
+  if (T2.filter((t) => t.kids.length === 0 && caps(t)).length >= 3) {
+    const c = T2.filter((t) => t.kids.length === 0 && caps(t));
     c.forEach((t) => hit("tracked-caps", t.at, t.text));
   }
-  const cta = T.filter((t) => /^(?:a|button|Link|Button)$/.test(t.name));
+  const cta = T2.filter((t) => /^(?:a|button|Link|Button)$/.test(t.name));
   const stock = cta.filter((t) => isStockCta(t.text));
   if (new Set(stock.map((t) => t.text.toLowerCase().replace(/\W+$/, ""))).size >= 2) stock.forEach((t) => hit("two-cta", t.at, t.text));
   const arrows = cta.filter((t) => hasGluedArrow(t.text) && t.text.length > 2);
   if (arrows.length >= 2) arrows.forEach((t) => hit("glued-arrow", t.at, t.text));
-  const leaf = T.filter((t) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t.name) && t.text && !t.kids.some((k) => /^(?:p|div|ul|li|section|h\d)$/i.test(k.name)));
+  const leaf = T2.filter((t) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t.name) && t.text && !t.kids.some((k) => /^(?:p|div|ul|li|section|h\d)$/i.test(k.name)));
   const dots = leaf.filter((t) => dotChain(t.text) && !(t.parent && leaf.includes(t.parent) && dotChain(t.parent.text)));
   dots.forEach((t) => hit("dot-meta", t.at, t.text));
   for (const t of leaf) {
@@ -25144,10 +25476,12 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (hasSparkle(s) || /^(?:Sparkles?|WandSparkles)$/.test(t.name)) hit("ai-sparkle", t.at, s);
     if (t.kids.length === 0 && [...s].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(s) && !/[©®™↗→←✓✕]/.test(s)) hit("emoji-icon", t.at, s);
   }
-  for (const t of T) if (/^(?:Sparkles?|WandSparkles)$/.test(t.name)) hit("ai-sparkle", t.at, `<${t.name}>`);
+  for (const t of T2) if (/^(?:Sparkles?|WandSparkles)$/.test(t.name)) hit("ai-sparkle", t.at, `<${t.name}>`);
   const reveal = [...markup.matchAll(/data-aos\b|whileInView|\b(?:fade-?up|fade-in-up|reveal|animate-on-scroll|scroll-reveal)\b(?=[^<>]*>)/gi)];
   if (reveal.length >= 4) reveal.forEach((m) => hit("reveal-everything", m.index, m[0]));
-  for (const t of T) if (t.kids.length === 3 && t.kids.every((k) => !k.text && !k.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k.cls)) && t.kids.length === t.kids.filter((k) => /^(?:span|div|i)$/i.test(k.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t.cls + (t.parent?.cls || ""))) hit("fake-chrome", t.at, t.cls);
+  for (const t of T2) if (t.kids.length === 3 && t.kids.every((k) => !k.text && !k.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k.cls)) && t.kids.length === t.kids.filter((k) => /^(?:span|div|i)$/i.test(k.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t.cls + (t.parent?.cls || ""))) hit("fake-chrome", t.at, t.cls);
+  for (const m of markup.matchAll(/https?:\/\/(?:[\w-]+\.)?(?:picsum\.photos|i\.pravatar\.cc|pravatar\.cc|api\.dicebear\.com|avatars\.dicebear\.com|placehold\.co|via\.placeholder\.com|placekitten\.com|randomuser\.me|loremflickr\.com|source\.unsplash\.com|ui-avatars\.com)[^\s"'`)]*/gi)) hit("stand-in-picture", m.index, m[0]);
+  for (const m of (script + "\n" + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit("count-up", Math.min(m.index, src.length - 1), m[0]);
   const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank));
   const prose = /\.(css|scss|less)$/i.test(name) ? "" : visible;
   for (const p of proseFindings(prose)) {
@@ -25163,7 +25497,7 @@ function lintSource(src, name = "input.html", opts = {}) {
   const vp = /<meta[^>]+viewport[^>]*>/i.exec(markup);
   if (vp && /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(vp[0])) hit("zoom-locked", vp.index, vp[0]);
   const labels = new Set([...markup.matchAll(/\b(?:for|htmlFor)=["'{]*([\w-]+)/g)].map((m) => m[1]));
-  for (const t of T) {
+  for (const t of T2) {
     const n = t.name.toLowerCase();
     if (n === "img" && t.name === "img" && !/\balt\b/.test(t.attrs) && !/\{\s*\.\.\./.test(t.attrs)) hit("missing-alt", t.at, t.attrs.trim());
     if (/^(?:div|span|li|section|article)$/.test(t.name) && /\bon(?:c|C)lick\s*=/.test(t.attrs) && !/role=|tabindex/i.test(t.attrs) && !/stopPropagation|aria-hidden|backdrop|overlay/i.test(t.attrs)) hit("fake-control", t.at, t.cls || t.text);
@@ -25217,7 +25551,7 @@ var GUIDES = {
   hand: ["references/hand.md", "All voices, grounds, compositions and moves."]
 };
 var cache = {};
-var guide = (k) => cache[k] ??= readFileSync(new URL(GUIDES[k][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
+var guide = (k) => cache[k] ??= readFileSync3(new URL(GUIDES[k][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
 var text = (t, structuredContent) => ({ content: [{ type: "text", text: t }], ...structuredContent ? { structuredContent } : {} });
 var ids = (l) => l.map((x) => x.id).join(", ");
 var Brief = {
@@ -25225,6 +25559,7 @@ var Brief = {
   mode: _enum(Object.keys(MODES)).default("persuade").describe("persuade: visitor decides. operate: gets work done. read: understands. experience: is inside the work"),
   material: array(_enum(MATERIALS)).min(1).default(["words"]).describe("What really exists, most important first. Do not list photographs you do not have"),
   tags: array(string2().max(40)).max(12).optional().describe("Extra leanings, such as loud, civic, craft, night, bilingual"),
+  house: _enum(HOUSES.map((h) => h.id)).optional().describe("Work in this company\u2019s design system, when the person asks for its look: its colours, type, corners and motion. Set pins.hue for their own colour inside it"),
   round: number2().int().min(0).max(999).default(0).describe("Raise by one for a fresh deal on the same brief"),
   count: number2().int().min(1).max(5).default(3),
   pins: object({
@@ -25251,11 +25586,22 @@ function createServer({ local = false, project: project2 } = {}) {
     if (css) {
       const d = r.directions[css - 1];
       if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`);
-      return text(`@import url("${d.voice.css}");
-${tokensCss(d)}`);
+      return text(tokensFile(d));
     }
     return text(directText(r));
   });
+  server.registerTool("antislop_house", {
+    title: "Look up a company\u2019s design language",
+    description: `The design systems of ${HOUSES.map((h) => h.name.split(",")[0]).join(", ")}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for \u201CApple style\u201D, \u201Clike Google\u201D and so on, then pass the id as house to antislop_direct.`,
+    inputSchema: object({ id: _enum(HOUSES.map((h) => h.id)).optional().describe("Leave out to list them") }),
+    annotations: readOnly
+  }, async ({ id }) => text(id ? houseText(house(id)) : HOUSES.map((h) => `${h.id}: ${h.name}. ${h.says}`).join("\n")));
+  server.registerTool("antislop_component", {
+    title: "Get a finished part",
+    description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints: ${components().map((c) => c.id).join(", ")}. Take one before writing your own; replace its sample content.`,
+    inputSchema: object({ id: _enum(components().map((c) => c.id)).optional().describe("Leave out to list them with when to use each") }),
+    annotations: readOnly
+  }, async ({ id }) => text(id ? component(id).src : listText()));
   server.registerTool("antislop_board", {
     title: "Draw the directions",
     description: `Draws the same dealt directions as real first screens with your real words, so they can be compared by eye. Send the same brief as antislop_direct. ${local ? "Returns a picture when a browser is available, otherwise HTML." : "Returns one HTML document to save or show."}`,
@@ -25310,6 +25656,12 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       inputSchema: object({ target: string2().describe("File path or http(s) address, such as http://localhost:3000"), pictures: boolean2().default(true) }),
       annotations: { readOnlyHint: true, openWorldHint: true }
     }, async ({ target, pictures }) => project2.look(target, pictures));
+    server.registerTool("antislop_adopt", {
+      title: "Read a site\u2019s theme",
+      description: "Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.",
+      inputSchema: object({ target: string2(), save: string2().max(40).optional() }),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
+    }, async ({ target, save }) => text(await project2.adopt(target, save)));
     server.registerTool("antislop_stress", {
       title: "Stress the page",
       description: "Opens the page from 320 to 1920px, with long words, and with text at 200%, and lists what overflows, is cut off or collides. Run before calling a page done. Needs Playwright.",
@@ -25349,15 +25701,15 @@ Read antislop_guide chapter "critique". ${local ? "Open it with antislop_look an
 }
 
 // skills/anti-slop-design-pro/scripts/lib/project.mjs
-import { readFileSync as readFileSync2, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync as readFileSync4, writeFileSync, readdirSync as readdirSync2, statSync, existsSync as existsSync3, mkdirSync } from "node:fs";
 import { join, relative, resolve, dirname } from "node:path";
 var SKIP = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", "out", "coverage", "vendor", ".next", ".nuxt", ".svelte-kit", ".astro", ".antislop", ".claude", ".agents", ".cursor", "anti-slop-design-pro"]);
 function readConfig(cwd = process.cwd()) {
   const p = join(cwd, "antislop.json");
-  if (!existsSync(p)) return { allow: {}, ignore: [], limit: LIMIT };
+  if (!existsSync3(p)) return { allow: {}, ignore: [], limit: LIMIT };
   let c;
   try {
-    c = JSON.parse(readFileSync2(p, "utf8"));
+    c = JSON.parse(readFileSync4(p, "utf8"));
   } catch (e) {
     throw new Error(`antislop.json is not valid JSON: ${e.message}`);
   }
@@ -25370,7 +25722,7 @@ function collect(paths, ignore = []) {
     const st = statSync(p, { throwIfNoEntry: false });
     if (!st) throw new Error(`Nothing at ${p}`);
     if (st.isDirectory()) {
-      for (const n of readdirSync(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join(p, n).includes(i))) {
+      for (const n of readdirSync2(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join(p, n).includes(i))) {
         const q = join(p, n);
         if (statSync(q).isDirectory() || EXT.test(n)) walk(q);
       }
@@ -25380,7 +25732,7 @@ function collect(paths, ignore = []) {
   return out.filter((p) => !/\.(?:test|spec|stories)\.|\.min\./.test(p));
 }
 function lintFiles(files, config2 = readConfig()) {
-  const src = files.map((f2) => [f2, readFileSync2(f2, "utf8")]);
+  const src = files.map((f2) => [f2, readFileSync4(f2, "utf8")]);
   const every = src.map(([, s]) => s).join("\n");
   const answered = new Set([/prefers-reduced-motion|motion-(?:reduce|safe):|useReducedMotion/.test(every) && "no-reduced-motion", /:focus-visible\s*[,{]|focus-visible:(?:ring|outline)/.test(every) && "focus-removed"].filter(Boolean));
   const results = src.map(([file, s]) => ({ file: relative(process.cwd(), resolve(file)), findings: lintSource(s, file, { config: config2 }).filter((f2) => files.length === 1 || !answered.has(f2.id)) }));
@@ -25389,7 +25741,7 @@ function lintFiles(files, config2 = readConfig()) {
 var LOG = (cwd) => join(cwd, ".antislop", "log.json");
 function readLog(cwd = process.cwd()) {
   try {
-    const l = JSON.parse(readFileSync2(LOG(cwd), "utf8"));
+    const l = JSON.parse(readFileSync4(LOG(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
@@ -25408,7 +25760,7 @@ function addLog(entry, cwd = process.cwd()) {
 // skills/anti-slop-design-pro/scripts/lib/look.mjs
 import { createRequire } from "node:module";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { existsSync as existsSync2, mkdirSync as mkdirSync2, readFileSync as readFileSync3 } from "node:fs";
+import { existsSync as existsSync4, mkdirSync as mkdirSync2, readFileSync as readFileSync5 } from "node:fs";
 import { resolve as resolve2, join as join2 } from "node:path";
 async function findPlaywright() {
   for (const base of [join2(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
@@ -25511,7 +25863,7 @@ function measure() {
     }
     return [x0, y0 + scrollY, x1 - x0, y1 - y0].map(Math.round);
   };
-  const texts = [];
+  const twins = els.filter((e) => e.closest('[aria-hidden="true"]') && own2(e)).slice(0, 200).map((e) => ({ e, t: own2(e) })), texts = [];
   for (const e of els) {
     if (e.closest("svg") || /^(?:option|select)$/i.test(e.tagName)) continue;
     const t = own2(e);
@@ -25521,6 +25873,7 @@ function measure() {
     for (let n = e; n && cs.has(n); n = n.parentElement) op *= +cs.get(n).opacity;
     const clip = s.webkitBackgroundClip === "text" || s.backgroundClip === "text";
     const c = rgba(s.webkitTextFillColor || s.color);
+    const ink2 = clip ? null : inkBox(e), twin = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink2[0]) < 3 && Math.abs(k.b[1] - ink2[1]) < 3 && Math.abs(k.b[2] - ink2[2]) < 4);
     texts.push({
       t: t.slice(0, 200),
       n: name(e),
@@ -25535,7 +25888,7 @@ function measure() {
       track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
       align: s.textAlign,
       raw: [c[0], c[1], c[2], c[3] * op],
-      ink: clip ? null : inkBox(e),
+      ink: twin ? null : ink2,
       clip,
       bgImage: clip ? s.backgroundImage : "",
       y: b.y,
@@ -25606,6 +25959,7 @@ function measure() {
       const h = e.querySelector("h2,h3,h4,h5,strong,b");
       return h && iconish([...e.querySelectorAll("*")].find((x) => box.has(x) && (x.tagName === "svg" || iconish(x)))) && e.querySelector("p") && say(e).length < 240 && !e.querySelector("img[width],video,input,table");
     })) trios.push(kin.map((e) => say(e.querySelector("h2,h3,h4,h5,strong,b")).slice(0, 30)));
+    if (kin.length === 3 && kin.every((e) => /[$€£₹]\s?\d|\bfree\b/i.test(say(e)) && e.querySelectorAll("li").length >= 3 && e.querySelector("a,button")) && kin.some((e) => /most popular|recommended|best value/i.test(say(e)))) tiers.push(kin.map((e) => say(e).slice(0, 24)));
     const figure = (e) => [...e.querySelectorAll("*")].concat(e).some((x) => cs.has(x) && parseFloat(cs.get(x).fontSize) >= 20 && /^[^\w]{0,3}[\d,.]+[^\s]{0,3}(\s\w{1,6})?$/.test(own2(x)));
     if (row.length >= 3 && kin.filter(figure).length >= Math.max(3, kin.length * 0.75) && kin.every((e) => say(e).length < 110 && box.get(e).h < 260)) kpis.push({ y: b[0].y, n: row.length, t: kin.map((e) => say(e).slice(0, 26)) });
   }
@@ -25619,9 +25973,13 @@ function measure() {
       if (next) tiles.push(say(next).slice(0, 30));
     }
   }
+  const grids = [], pillNav = [], tiers = [];
   const surf = { gradients: [], glow: [], hard: [], orbs: [], stripes: [], glass: 0, radii: {}, hairlines: 0, dots: 0 };
   for (const e of boxes) {
     const s = cs.get(e), b = box.get(e);
+    const cellOf = s.backgroundSize.match(/(\d+(?:\.\d+)?)px/);
+    if (/gradient\(/.test(s.backgroundImage) && cellOf && +cellOf[1] >= 6 && +cellOf[1] <= 100 && b.w > W * 0.5 && b.h > 260 && /[12](?:\.\d+)?px/.test(s.backgroundImage)) grids.push(name(e));
+    if (/^(?:fixed|sticky)$/.test(s.position) && b.w > W * 0.3 && b.w < W * 0.94 && b.h < 90 && b.y < 60 && b.y > 4 && parseFloat(s.borderTopLeftRadius) >= b.h / 2 - 6 && e.querySelector("a")) pillNav.push(name(e));
     if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8e3) surf.gradients.push({ n: name(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === "text", area: b.w * b.h });
     for (const part of s.boxShadow === "none" ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
       const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ["rgba(0,0,0,0)"])[0]), px2 = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
@@ -25632,7 +25990,7 @@ function measure() {
     if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
     if (/blur/.test(s.backdropFilter || "") && !/fixed|sticky/.test(s.position) && !e.closest("nav,header,dialog") && b.w > 160 && b.h > 80) surf.glass++;
     const lw = parseFloat(s.borderLeftWidth);
-    if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest("blockquote")) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
+    if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
     if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) {
       const r = Math.round(parseFloat(s.borderTopLeftRadius));
       surf.radii[r] = (surf.radii[r] || 0) + 1;
@@ -25692,6 +26050,14 @@ function measure() {
     for (n = n.parentElement; n && cs.has(n); n = n.parentElement) if (/auto|scroll|hidden|clip/.test(cs.get(n).overflowX)) return true;
     return false;
   })(e)).sort((a, b) => box.get(b).w - box.get(a).w).slice(0, 3).map(name) : null;
+  const pics = [...document.querySelectorAll("img,video,canvas,svg,figure")].filter((e) => box.has(e) && box.get(e).w > W * 0.22 && box.get(e).w < W * 0.7 && box.get(e).h > 160 && shown(e)).slice(0, 80);
+  const beside = (h) => {
+    const b = box.get(h), p = pics.find((e) => {
+      const q = box.get(e);
+      return !e.contains(h) && q.y < b.y + b.h + 160 && q.y + q.h > b.y - 40 && (q.x + q.w <= b.x + 4 || q.x >= b.x + Math.min(b.w, W * 0.3));
+    });
+    return p && (box.get(p).x < b.x ? "left" : "right");
+  };
   const h1 = heads.find((h) => h.tagName === "H1") || heads.sort((a, b) => parseFloat(cs.get(b).fontSize) - parseFloat(cs.get(a).fontSize))[0];
   const h1b = h1 && box.get(h1);
   const fills = {};
@@ -25725,10 +26091,13 @@ function measure() {
     W,
     H,
     height: de.scrollHeight,
+    grids,
+    pillNav,
+    tiers,
     title: document.title,
     page: rootBg.slice(0, 3),
     texts,
-    heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize) })),
+    heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === "H2" ? beside(h) : void 0 })),
     above,
     trios,
     kpis,
@@ -25890,10 +26259,22 @@ function judge(m, phone, bare) {
   if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit("ruled-ledger", `${surf.hairlines} hairline rows outside a table`, 1);
   if (surf.dots >= 2) hit("status-dot", void 0, surf.dots);
   if (m.chrome) hit("fake-chrome");
+  if (m.grids.length) hit("grid-backdrop", list(m.grids), m.grids.length);
+  if (m.pillNav.length) hit("pill-nav", list(m.pillNav), m.pillNav.length);
+  if (m.tiers.length) hit("stock-pricing", m.tiers[0].join(" / "));
+  const side = m.heads.filter((x) => x.tag === "H2").map((x, i, all3) => !x.pic || i && x.y - all3[i - 1].y < 200 ? null : x.pic === "left" ? 1 : 0);
+  let run = 1, best = 1;
+  for (let i = 1; i < side.length; i++) {
+    run = side[i] !== null && side[i - 1] !== null && side[i] !== side[i - 1] ? run + 1 : 1;
+    best = Math.max(best, run);
+  }
+  if (best >= 4) hit("zigzag", `${best} sections in a row swap sides`, best);
+  if (m.loops?.length) hit("no-reduced-motion", `still moving with reduced motion on: ${list(m.loops)}`, m.loops.length);
+  if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list(m.unseen)}`, m.unseen.length);
   const h = m.h1;
   if (h && /center/.test(h.align) && h.y < m.H * 0.6) {
-    const near = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
-    if (near.length >= 2) hit("centred-stack", near.slice(0, 2).map((a) => a.t).join(" + "));
+    const near2 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
+    if (near2.length >= 2) hit("centred-stack", near2.slice(0, 2).map((a) => a.t).join(" + "));
   }
   const seen = /* @__PURE__ */ new Set();
   const stock = m.actions.filter((a) => isStockCta(a.t));
@@ -25908,6 +26289,8 @@ function judge(m, phone, bare) {
   if (new Set(num2.map((t) => t.t)).size >= 2) hit("false-numbering", list(num2.map((t) => t.t)), num2.length);
   const two = m.heads.filter((x) => isTwoBeat(x.t));
   if (two.length) hit("two-beat-heading", list(two.map((x) => x.t)), two.length);
+  const raw = lines2.filter((t) => !t.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t.t)));
+  if (raw.length) hit("residue", list(raw.map((t) => t.t)), raw.length);
   const em = lines2.filter((t) => onlyEmoji(t.t) || /^h\d$/.test(t.tag) && leadsWithEmoji(t.t));
   if (em.length) hit("emoji-icon", list(em.map((t) => t.t)), em.length);
   if (lines2.some((t) => hasSparkle(t.t))) hit("ai-sparkle");
@@ -26025,6 +26408,56 @@ function finish2() {
   if (slim.length) out.push(`a field has collapsed too narrow to type in: ${slim.slice(0, 3).join(", ")}`);
   const lost = [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute("src") && on(i)).map((i) => i.getAttribute("src").slice(0, 60));
   if (lost.length) out.push(`an image did not load: ${lost.slice(0, 3).join(", ")}`);
+  for (const e of document.querySelectorAll('[aria-hidden="true"],[aria-hidden="true"] *')) {
+    const s = getComputedStyle(e), b = e.getBoundingClientRect();
+    if (on(e) && b.width < W * 0.9 && (!/^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(s.backgroundColor) || s.backgroundImage !== "none" || /^(?:svg|img|canvas|video)$/i.test(e.tagName))) mark(b);
+  }
+  for (const e of els) if (getComputedStyle(e).position === "sticky" && e.offsetHeight > H * 0.5 && e.parentElement.offsetHeight > e.offsetHeight * 1.3) {
+    const b = e.parentElement.getBoundingClientRect();
+    mark({ top: b.top, bottom: b.bottom, left: Math.max(0, b.left), right: b.right });
+  }
+  const links = [...document.querySelectorAll("a[href]")].filter(on), dead = links.filter((a) => {
+    const h = a.getAttribute("href");
+    if (h === "#" || /^javascript:/i.test(h)) return true;
+    return /^#./.test(h) && h !== "#top" && !/^#[!/]/.test(h) && !document.getElementById(decodeURIComponent(h.slice(1))) && !document.getElementsByName(h.slice(1)).length;
+  });
+  if (dead.length) out.push(`${dead.length} link${dead.length > 1 ? "s go" : " goes"} nowhere: ${[...new Set(dead.map(q))].slice(0, 3).join(", ")}`);
+  if (W < 500) {
+    const wrap = [...document.querySelectorAll("a,button")].filter((e) => {
+      if (!on(e) || e.children.length > 1 || e.closest("p,li p")) return false;
+      const t = e.textContent.trim();
+      if (!t || t.split(/\s+/).length > 3 || t.length > 22) return false;
+      const w = document.createTreeWalker(e, 4);
+      let two = false;
+      while (w.nextNode()) {
+        if (!w.currentNode.data.trim() || !on(w.currentNode.parentElement)) continue;
+        const r = document.createRange();
+        r.selectNodeContents(w.currentNode);
+        const k = [...r.getClientRects()].filter((z) => z.width > 4);
+        if (k.length > 1 && k.at(-1).top > k[0].top + 8 && k.every((z) => z.left >= 0 && z.right <= W + 4)) two = true;
+      }
+      return two;
+    }).map(q);
+    if (wrap.length) out.push(`a short label breaks onto two lines: ${[...new Set(wrap)].slice(0, 3).join(", ")}`);
+    const zoom = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|submit|button|image|reset)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16);
+    if (zoom.length) out.push(`an iPhone will zoom in when ${zoom.length > 1 ? `these ${zoom.length} fields are` : "this field is"} tapped, because the text in ${zoom.length > 1 ? "them" : "it"} is under 16px: ${zoom.slice(0, 3).map((e) => e.name || e.id || e.type).join(", ")}`);
+  }
+  for (const t of document.querySelectorAll("table")) {
+    const body = [...t.querySelectorAll("tbody tr")];
+    if (body.length < 6 || !on(t)) continue;
+    for (let c = 0; c < (body[0].cells?.length || 0); c++) {
+      const v = body.map((r) => r.cells[c]?.textContent.trim());
+      if (v[0] && v.every((x) => x === v[0])) {
+        out.push(`a table column says \u201C${v[0].slice(0, 24)}\u201D in all ${v.length} rows; say it once above the table`);
+        break;
+      }
+    }
+  }
+  const lum = (c) => {
+    const m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(c);
+    return m && m[4] !== "0" ? (0.21 * m[1] + 0.72 * m[2] + 0.07 * m[3]) / 255 : null;
+  }, ground = lum(getComputedStyle(document.body).backgroundColor) ?? lum(getComputedStyle(document.documentElement).backgroundColor);
+  if (ground !== null && ground < 0.2 && /^(?:normal|light)$/.test(getComputedStyle(document.documentElement).colorScheme) && [...document.querySelectorAll("input,select,textarea")].some(on)) out.push("the page is dark but does not say so: add color-scheme: dark, or fields and scrollbars may be drawn light");
   const span = Math.min(rows, Math.floor(H * 0.85 / cell));
   let gap = null;
   for (let y = 0; y + span <= rows; y += 2) {
@@ -26041,13 +26474,56 @@ function finish2() {
   if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
 }
+var SOURCE_TOO = /* @__PURE__ */ new Set(["no-reduced-motion", "focus-removed"]);
+function moving() {
+  const travel = /^(?:transform|translate|scale|rotate|left|right|top|bottom|offsetDistance|marginLeft|marginTop|backgroundPosition(?:X|Y)?)$/;
+  return [...new Set((document.getAnimations?.() || []).filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && !/spin|load|progress|busy/i.test(`${a.animationName || ""} ${a.effect.target.className?.baseVal ?? a.effect.target.className}`) && a.effect.getKeyframes().some((k) => Object.keys(k).some((p) => travel.test(p)))).map((a) => `${a.effect.target.tagName.toLowerCase()} (${a.animationName || a.id || "script"})`))];
+}
+async function blindFocus(page, max = 14) {
+  await page.evaluate(() => {
+    document.activeElement?.blur?.();
+    scrollTo(0, 0);
+  });
+  const bad = [], seen = /* @__PURE__ */ new Set();
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(25);
+    const at = await page.evaluate(() => {
+      const e = document.activeElement;
+      if (!e || e === document.body || e.tagName === "IFRAME") return null;
+      let b2 = e.getBoundingClientRect();
+      const l = e.labels?.[0]?.getBoundingClientRect();
+      if (l && (b2.width < 4 || getComputedStyle(e).opacity === "0")) b2 = l;
+      window.__at = e;
+      const near2 = 14, x = Math.max(0, b2.x - near2), y = Math.max(0, b2.y - near2);
+      return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near2 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near2 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
+    });
+    if (!at) break;
+    if (seen.has(at.key)) break;
+    seen.add(at.key);
+    if (at.clip.width < 8 || at.clip.height < 8) continue;
+    const opts = { clip: at.clip, animations: "disabled", caret: "hide", scale: "css" };
+    const a = await page.screenshot(opts);
+    await page.evaluate(() => window.__at.blur());
+    await page.waitForTimeout(25);
+    const b = await page.screenshot(opts);
+    await page.evaluate(() => window.__at.focus({ preventScroll: true }));
+    if (a.equals(b)) bad.push(at.n);
+  }
+  await page.evaluate(() => {
+    document.activeElement?.blur?.();
+    scrollTo({ top: 0, behavior: "instant" });
+  });
+  await page.waitForTimeout(120);
+  return bad;
+}
 var notes = () => {
   const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
   while (w.nextNode()) out.push(w.currentNode.data);
   return [...out, ...[...document.querySelectorAll("style,script:not([src])")].map((e) => e.textContent)].filter((t) => t.includes("antislop-allow")).join("\n");
 };
 async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync2(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync4(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
   const { chromium } = await findPlaywright();
@@ -26057,6 +26533,21 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
       const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? "no-preference" : "reduce", ...extra });
       const page = await ctx.newPage();
       page.setDefaultTimeout(timeout);
+      await page.addInitScript(() => {
+        try {
+          window.__shift = 0;
+          let quiet = false;
+          addEventListener("scroll", () => {
+            quiet = true;
+          }, { once: true });
+          new PerformanceObserver((l) => {
+            if (!quiet) {
+              for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value;
+            }
+          }).observe({ type: "layout-shift", buffered: true });
+        } catch {
+        }
+      });
       page.on("pageerror", (e) => crashes.add(String(e.message || e).split("\n")[0].slice(0, 160)));
       await page.goto(url2, { waitUntil: "load", timeout });
       await page.waitForLoadState("networkidle", { timeout: 6e3 }).catch(() => {
@@ -26094,10 +26585,16 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
     const view = async (label, w, h, extra) => {
       const { page, ctx } = await open2(w, h, extra);
       const m2 = await page.evaluate(measure);
+      m2.loops = await page.evaluate(moving);
+      if (label === "desktop") {
+        m2.shift = await page.evaluate(() => window.__shift || 0);
+        if (m2.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m2.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`);
+      }
       Object.assign(said, waivers(await page.evaluate(notes)));
       for (const f2 of await page.evaluate(finish2)) faults.push(`${f2} [${label}]`);
       await snap(page, `${label}.png`, true);
       await snap(page, label === "desktop" ? "first-screen.png" : "phone-top.png", false);
+      if (label === "desktop") m2.unseen = await blindFocus(page).catch(() => []);
       await paint(page, m2);
       await ctx.close();
       return m2;
@@ -26105,7 +26602,7 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
     const atRest = async () => {
       const { page, ctx } = await open2(1440, 900, { javaScriptEnabled: false });
       const r = await page.evaluate(() => {
-        let all2 = 0, unseen = 0;
+        let all3 = 0, unseen = 0;
         const w = document.createTreeWalker(document.body, 4);
         while (w.nextNode()) {
           const e = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length;
@@ -26117,10 +26614,10 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
             if (+s.opacity < 0.05) gone = true;
           }
           if (off) continue;
-          all2 += n;
+          all3 += n;
           if (gone) unseen += n;
         }
-        return { all: all2, unseen };
+        return { all: all3, unseen };
       }).catch(() => null);
       await ctx.close();
       return r;
@@ -26128,7 +26625,7 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
     const [m, ph, bare] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync3(fileURLToPath(url2), "utf8"), "page.html").filter((f2) => RULE[f2.id].by === "static").map(({ waived, note, ...f2 }) => ({ ...f2, view: "source" })) : [];
+    const source = url2.startsWith("file:") ? lintSource(readFileSync5(fileURLToPath(url2), "utf8"), "page.html").filter((f2) => RULE[f2.id].by === "static" || SOURCE_TOO.has(f2.id)).map(({ waived, note, ...f2 }) => ({ ...f2, view: "source" })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f2) => RULE[f2.id]);
     return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
   } finally {
@@ -26138,7 +26635,7 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
 
 // skills/anti-slop-design-pro/scripts/lib/stress.mjs
 import { pathToFileURL as pathToFileURL2 } from "node:url";
-import { existsSync as existsSync3 } from "node:fs";
+import { existsSync as existsSync5 } from "node:fs";
 import { resolve as resolve3 } from "node:path";
 function breakage() {
   const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
@@ -26239,7 +26736,7 @@ var CASES = [
   }]
 ];
 async function stress(target) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync3(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync5(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright();
   const browser = await chromium.launch();
@@ -26264,6 +26761,172 @@ async function stress(target) {
   }
 }
 
+// skills/anti-slop-design-pro/scripts/lib/adopt.mjs
+import { existsSync as existsSync6 } from "node:fs";
+import { resolve as resolve4 } from "node:path";
+import { pathToFileURL as pathToFileURL3 } from "node:url";
+function read() {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 1;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  const px2 = (c) => {
+    cx.clearRect(0, 0, 1, 1);
+    cx.fillStyle = "#000";
+    cx.fillStyle = c;
+    cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    return d[3] < 128 ? null : `#${[d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  };
+  const add = (o, k, v) => {
+    if (k) o[k] = (o[k] || 0) + v;
+  }, W = innerWidth, H = Math.min(document.documentElement.scrollHeight, innerHeight * 8);
+  const fills = {}, inks = {}, lines2 = {}, acts = {}, faces = {}, heads = [], sizes = {}, r1 = {}, r2 = {}, dur = {}, ease = {}, gaps = {}, shadows = {};
+  for (const e of [document.body, ...document.body.querySelectorAll("*")].slice(0, 9e3)) {
+    if (e.closest("svg,script,style,noscript,iframe")) continue;
+    const s = getComputedStyle(e), b = e.getBoundingClientRect();
+    if (b.width < 2 || b.height < 2 || b.top + scrollY > H || s.visibility === "hidden" || +s.opacity < 0.1) continue;
+    const talk = e.closest('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i]');
+    if (talk && !/^(?:BODY|HTML|MAIN)$/.test(talk.tagName) && talk.offsetHeight < innerHeight * 1.1) continue;
+    const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px2(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
+    if (bg && b.width > 60) add(fills, bg, area);
+    const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act = e.closest("a,button,[role=button]");
+    if (t && size >= 22) add(inks, px2(s.color), t.length * 3);
+    if (t) {
+      const fam = s.fontFamily;
+      if (!act || e.closest("p,li")) add(inks, px2(s.color), t.length);
+      add(faces, fam, t.length);
+      add(sizes, size, t.length);
+      if (size >= 22 && b.width > 40) heads.push({ size, fam, w: +s.fontWeight, tr: (parseFloat(s.letterSpacing) || 0) / size, lh: (parseFloat(s.lineHeight) || size * 1.2) / size, n: t.length });
+      if (e.closest("a") && !bg) {
+        const c = px2(s.color);
+        add(acts, `link|${c}|${c}`, t.length);
+      }
+    }
+    if (/^(?:A|BUTTON)$/.test(e.tagName) && b.height >= 26 && b.height <= 80 && b.width >= 44 && b.width < 420) {
+      if (bg) add(acts, `fill|${bg}|${px2(s.color)}`, 30);
+      if (bg || parseFloat(s.borderTopWidth)) add(r1, parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 ? 999 : Math.round(parseFloat(s.borderTopLeftRadius)), 1);
+    } else if (b.width > 160 && b.height > 90 && b.width < W * 0.9 && (bg || parseFloat(s.borderTopWidth) || s.boxShadow !== "none" || s.overflow !== "visible")) add(r2, Math.round(parseFloat(s.borderTopLeftRadius)), 1);
+    if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines2, px2(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
+    if (s.transitionDuration !== "0s") {
+      const d = parseFloat(s.transitionDuration) * (/ms/.test(s.transitionDuration.split(",")[0]) ? 1 : 1e3);
+      if (d) {
+        add(dur, Math.round(d), 1);
+        add(ease, s.transitionTimingFunction.split(/,(?![^(]*\))/)[0], 1);
+      }
+    }
+    if (s.boxShadow !== "none") add(shadows, s.boxShadow.slice(0, 120), 1);
+    if (/flex|grid/.test(s.display) && parseFloat(s.columnGap)) add(gaps, parseFloat(s.columnGap), 1);
+  }
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
+  return { title: document.title, page: px2(getComputedStyle(document.body).backgroundColor) || px2(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines2).slice(0, 5), acts: [...top(acts).filter(([k]) => k[0] === "f").slice(0, 12), ...top(acts).filter(([k]) => k[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
+}
+async function painted(page, ctx) {
+  const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: 0, width: 1440, height: Math.min(3600, await page.evaluate(() => document.documentElement.scrollHeight)) } })).toString("base64"), blank2 = await ctx.newPage();
+  return blank2.evaluate(async (d) => {
+    const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), c = document.createElement("canvas");
+    c.width = 240;
+    c.height = Math.round(240 * i.height / i.width);
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.imageSmoothingEnabled = false;
+    x.drawImage(i, 0, 0, c.width, c.height);
+    const p = x.getImageData(0, 0, c.width, c.height).data, n = {};
+    for (let k = 0; k < p.length; k += 4) {
+      const h2 = `#${[p[k], p[k + 1], p[k + 2]].map((v2) => v2.toString(16).padStart(2, "0")).join("")}`;
+      n[h2] = (n[h2] || 0) + 1;
+    }
+    const [h, v] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+    return v > p.length / 4 * 0.3 ? h : null;
+  }, png);
+}
+function roles(m) {
+  const notes2 = [], L = (c) => lch(c), area = m.fills.reduce((a, [, n]) => a + n, 0) || 1, ground = m.painted || (m.fills[0] && m.fills[0][1] > area * 0.5 ? m.fills[0][0] : m.page), dark = L(ground).l < 0.5;
+  const inks = m.inks.map(([c]) => c).filter(Boolean), seen = inks.filter((c) => contrast(c, ground) >= 7), ink2 = seen.slice(0, 3).sort((p, q) => contrast(q, ground) - contrast(p, ground))[0] || (dark ? "#f5f5f5" : "#1a1a1a");
+  const muted = inks.find((c) => c !== ink2 && contrast(c, ground) < contrast(ink2, ground) * 0.8 && contrast(c, ground) >= 3 && L(c).c < 0.09) || hex({ ...L(ink2), l: L(ink2).l + (dark ? -0.22 : 0.24) });
+  const surface = m.fills.map(([c]) => c).find((c) => c !== ground && Math.abs(L(c).l - L(ground).l) < 0.14 && L(c).c < 0.06) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.06 : -0.03) });
+  const score = {};
+  for (const [k, n] of m.acts) {
+    const [how, c] = k.split("|");
+    if (c && c !== "null" && c !== "#0000ee" && L(c).c > 0.07) score[c] = (score[c] || 0) + n * (how === "fill" ? 3 : 0.4) * L(c).c;
+  }
+  const solid = m.acts.find(([k]) => k.startsWith("fill|") && contrast(k.split("|")[1], ground) > 6)?.[0].split("|")[1];
+  const accent = Object.entries(score).sort((a, b) => b[1] - a[1])[0]?.[0] || solid || ink2;
+  const given = m.acts.find(([k]) => k.startsWith(`fill|${accent}|`))?.[0].split("|")[2];
+  const accentInk = given && given !== "null" && contrast(given, accent) >= 4.5 ? given : contrast("#ffffff", accent) >= contrast("#111111", accent) ? "#ffffff" : "#111111";
+  const field = m.fills.find(([c, n]) => c !== ground && c !== surface && n > area * 0.01 && (L(c).c > 0.05 || Math.abs(L(c).l - L(ground).l) > 0.4))?.[0] || accent, fieldInk = contrast("#ffffff", field) >= contrast("#111111", field) ? "#ffffff" : "#111111";
+  const line = m.lines.map(([c]) => c).find((c) => c && contrast(c, ground) > 1.08 && contrast(c, ground) < 3) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.14 : -0.12), c: Math.min(0.02, L(ground).c) });
+  const t = { ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk };
+  for (const [a, b, min] of PAIRS) if (contrast(t[a], t[b]) < min) {
+    const was = t[a], c = L(was), up = L(t[b]).l < 0.55 ? 1 : -1, s = solve(c, t[b], min + 0.05, up) ?? solve(c, t[b], min + 0.05, -up);
+    if (s) {
+      t[a] = hex(s);
+      notes2.push(`${a} was ${was}, ${contrast(was, t[b]).toFixed(1)}:1 on ${b}; now ${t[a]}`);
+    }
+  }
+  return { tokens: t, notes: notes2 };
+}
+var GENERIC = /^(?:-apple-system|blinkmacsystemfont|system-ui|ui-[\w-]+|sans-serif|serif|monospace)$/i;
+var stack = (s, fallback) => {
+  const p = s.split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+  return { family: p[0], fallback: [...p.slice(1, 5).map((x) => /\s|\d/.test(x) && !GENERIC.test(x) ? `"${x}"` : x), ...p.some((x) => /^(?:sans-)?serif$/.test(x)) ? [] : [fallback]].filter((x, i, a) => a.indexOf(x) === i).join(", ") };
+};
+var near = (list, ok2) => list.map(([k, n]) => [+k, n]).filter(([k]) => ok2(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
+async function adopt(target, { name, timeout = 3e4 } = {}) {
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
+  if (!url2) throw new Error(`Nothing to open at ${target}`);
+  const { chromium } = await findPlaywright(), browser = await chromium.launch();
+  try {
+    const see = async (colorScheme) => {
+      const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "no-preference" }), p = await c.newPage();
+      p.setDefaultTimeout(timeout);
+      await p.goto(url2, { waitUntil: "load", timeout });
+      await p.waitForLoadState("networkidle", { timeout: 4e3 }).catch(() => {
+      });
+      await p.evaluate(async () => {
+        await document.fonts?.ready;
+        for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 7e3); y += 800) {
+          scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        scrollTo(0, 0);
+      });
+      const m = await p.evaluate(read);
+      m.painted = await painted(p, c).catch(() => null);
+      await c.close();
+      return m;
+    };
+    const [a, b] = await Promise.all([see("light"), see("dark")]);
+    if (a.words < 200) throw new Error(`${url2} showed almost no text, so it is probably a login wall or it blocked this browser (\u201C${a.title.slice(0, 60)}\u201D). Save the page and give the file instead.`);
+    const one = roles(a), two = roles(b), l1 = lch(one.tokens.ground).l, own2 = Math.abs(l1 - lch(two.tokens.ground).l) > 0.4;
+    const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
+    const body = near(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near(a.r1, () => true) ?? 4, c2 = near(a.r2, (n) => n > 0) ?? 0;
+    const small = near(a.dur, (n) => n <= 260) || 160, panel = near(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k]) => k).find((k) => /cubic|linear\(/.test(k)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
+    const label = name || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near(a.gaps, (n) => n >= 4 && n <= 40) || 16;
+    return {
+      id: label.toLowerCase().replace(/[^a-z\d]+/g, "-"),
+      name: `${label}, as read from its page`,
+      says: `Adopted from ${new URL(url2).hostname || "a local file"}`,
+      modes: ["persuade", "operate", "read", "experience"],
+      light: one.tokens,
+      ...own2 ? { dark: two.tokens } : {},
+      display: stack(head.fam, "sans-serif"),
+      body: stack(a.faces[0][0], "sans-serif"),
+      set: { weight: head.w, tracking: `${+head.tr.toFixed(3)}em`, leading: +Math.max(0.95, Math.min(1.3, head.lh)).toFixed(2) },
+      text: [rem(Math.max(12, body - 3)), rem(body), rem(Math.round(body * 1.35)), `clamp(${rem(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem(big)})`],
+      shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap % 5 === 0 && gap % 4 ? 5 : 4 },
+      motion: { press: Math.min(130, small), small, panel, out: curve, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
+      known: "look at the page and say, in one sentence, what you would recognise with the logo covered",
+      lazy: "the same colours on a page that could belong to anyone",
+      better: ["Keep their colour roles and corners. Take the idea and the layout from your own subject.", "Ask what their page does badly, and do that well."],
+      moves: `${small}ms for small answers, ${panel}ms for panels, as measured`,
+      never: "the name, logo, pictures, words or font files, unless they are yours. If this is not your company, change the hue: --pin hue=\u2026",
+      ours: one.notes.join("; ") || "nothing",
+      from: [`${url2}, ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}`]
+    };
+  } finally {
+    await browser.close();
+  }
+}
+
 // mcp/stdio.mjs
 var project = {
   readLog: () => readLog(),
@@ -26280,11 +26943,23 @@ var project = {
     try {
       const r = await look(target, { out, allow: c.allow });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync4(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync6(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
     }
+  },
+  async adopt(target, save) {
+    const h = await adopt(target, { name: save });
+    if (save) {
+      mkdirSync3(".antislop/houses", { recursive: true });
+      writeFileSync2(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
+`);
+    }
+    return `${houseText(h)}
+
+${save ? `Saved as ${h.id}.` : "Not saved."}
+${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion })}`;
   },
   async stress(target) {
     return stressText(await stress(target));

@@ -1,0 +1,32 @@
+<!--
+id: hold-to-confirm
+title: Hold it to mean it
+use: the one action that cannot be undone
+not: anything else; undo is kinder
+motion: fills in a steady 1.2 seconds because the time is the message; lets go in 200ms
+keys: holding Space or Enter works the same; a screen reader gets an ordinary second press
+-->
+<style>
+.c-hold{position:relative;font:inherit;font-weight:650;min-height:48px;padding:0 var(--space-4);border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:scale var(--t-press) var(--ease-out)}
+.c-hold span{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--ink);color:var(--ground);clip-path:inset(0 100% 0 0);transition:clip-path 200ms var(--ease-out)}
+.c-hold.on{scale:.98}
+.c-hold.on span{clip-path:inset(0);transition:clip-path 1200ms linear}
+.c-hold:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-hold:disabled{cursor:default}
+.c-hold:disabled span{clip-path:inset(0)}
+.c-hold+p{margin:var(--space-1) 0 0;color:var(--muted);font-size:var(--text-1)}
+@media (prefers-reduced-motion:reduce){.c-hold{transition:none}}
+</style>
+<button class="c-hold" type="button" aria-describedby="hold-help">Delete all 412 orders<span aria-hidden="true">Delete all 412 orders</span></button>
+<p id="hold-help" role="status">Hold the button for a second. This cannot be undone.</p>
+<script type="module">
+for (const b of document.querySelectorAll('.c-hold')) {
+  const help = b.nextElementSibling; let t, held = false, armed = false;
+  const start = () => { if (t || b.disabled) return; held = false; b.classList.add('on'); t = setTimeout(() => { held = true; done(); }, 1200); }, end = () => { clearTimeout(t); t = 0; b.classList.remove('on'); };
+  const done = () => { end(); b.disabled = true; b.firstChild.textContent = b.querySelector('span').textContent = 'Deleted'; help.textContent = 'All 412 orders are gone.'; b.dispatchEvent(new CustomEvent('confirmed', { bubbles: true })); };
+  b.addEventListener('pointerdown', (e) => e.button === 0 && start()); for (const x of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) b.addEventListener(x, end);
+  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } }); b.addEventListener('keyup', end); b.addEventListener('contextmenu', (e) => e.preventDefault());
+  // A click with no pointer and no key is assistive technology, which cannot hold.
+  b.addEventListener('click', (e) => { if (e.detail === 0 && !held && !b.disabled) { if (armed) done(); else { armed = true; help.textContent = 'Press once more to delete all 412 orders.'; setTimeout(() => { armed = false; }, 6000); } } });
+}
+</script>

@@ -1,0 +1,38 @@
+<!--
+id: day-strip
+title: Open now, and until when
+use: anywhere with hours, where the visitor's first question is whether to go today
+not: always open
+motion: none; the marker is simply in the right place, and moves once a minute
+keys: nothing to operate; the sentence carries the meaning and the strip repeats it
+-->
+<style>
+.c-day{display:grid;gap:var(--space-2);max-width:44rem}
+.c-day p{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-day .bar{position:relative;height:var(--space-5);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:min(var(--radius-control),var(--space-2))}
+.c-day .bar i{position:absolute;inset:0 calc(100% - var(--b)) 0 var(--a);background:var(--field);border-radius:inherit}
+.c-day .bar b{position:absolute;top:-6px;bottom:-6px;left:var(--now);width:4px;margin-left:-2px;background:var(--accent)}
+.c-day .ends{position:relative;height:1.6em;font-variant-numeric:tabular-nums;font-size:var(--text-1);color:var(--muted)}
+.c-day .ends span{position:absolute;translate:-50% 0;white-space:nowrap}
+</style>
+<section class="c-day" data-zone="Asia/Kolkata" data-hours='{"0":[9,20],"2":[9,20],"3":[9,20],"4":[9,20],"5":[9,20],"6":[9,20]}'>
+  <p>Open Tuesday to Sunday, 9 am to 8 pm</p>
+  <div class="bar" aria-hidden="true" hidden><i></i><b></b></div>
+  <div class="ends" aria-hidden="true" hidden></div>
+</section>
+<script type="module">
+// Without the script the plain hours are still there. Times are the shop's, not the visitor's.
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], clock = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+for (const c of document.querySelectorAll('.c-day')) {
+  const hours = JSON.parse(c.dataset.hours);
+  const draw = () => {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: c.dataset.zone, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const d = DAY.indexOf(parts.weekday), t = +parts.hour + parts.minute / 60, today = hours[d], at = (h) => `${(h / 24) * 100}%`;
+    let next = 1; while (!hours[(d + next) % 7]) next++; const n = (d + next) % 7, then = `${next === 1 ? 'tomorrow' : DAY[n]} at ${clock(hours[n][0])}`;
+    c.querySelector('p').textContent = today && t >= today[0] && t < today[1] ? (today[1] - t <= 1 ? `Open for another ${Math.max(1, Math.round((today[1] - t) * 60))} minutes` : `Open now, until ${clock(today[1])}`) : today && t < today[0] ? `Opens today at ${clock(today[0])}` : `Shut now. Opens ${then}`;
+    const bar = c.querySelector('.bar'), ends = c.querySelector('.ends'); bar.hidden = ends.hidden = !today; if (!today) return;
+    bar.style.cssText = `--a:${at(today[0])};--b:${at(today[1])};--now:${at(t)}`; ends.innerHTML = today.map((h) => `<span style="left:${at(h)}">${clock(h)}</span>`).join('');
+  };
+  draw(); setInterval(draw, 60_000);
+}
+</script>

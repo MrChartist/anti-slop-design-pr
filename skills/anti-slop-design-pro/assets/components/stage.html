@@ -1,0 +1,47 @@
+<!--
+id: stage
+title: One held scene that scrolling turns
+use: a process or object with real stages worth seeing change: a loaf rising, a form being filled, a wheel being trued
+not: separate facts; that is a list with a scroll tax
+motion: driven by the scrollbar, so it reverses and never plays by itself. Browsers without scroll timelines get a small script; reduced motion gets the stages as a list
+keys: nothing to operate; all text is in the page from the start
+-->
+<style>
+.c-stage{--n:3;margin:0}
+.c-stage ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-5)}
+.c-stage li{display:grid;gap:var(--space-3)}
+.c-stage h3{font:var(--display-weight) var(--text-4)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0 0 var(--space-1)}
+.c-stage p{margin:0;max-width:34ch}
+.c-stage .pic{min-height:14rem;background:var(--field);color:var(--field-ink);border-radius:var(--radius-plate);display:grid;place-items:center;overflow:clip}
+.c-stage .pic i{display:block;width:9rem;height:9rem;background:currentColor;border-radius:var(--r,0)}
+@media (min-width:48rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference){
+  .c-stage{height:calc(var(--n)*90vh);view-timeline:--stage}
+  .c-stage ol{position:sticky;top:0;height:100vh;display:block}
+  .c-stage li{position:absolute;inset:0;grid-template-columns:2fr 3fr;align-items:center;gap:var(--space-5);opacity:var(--on,0);visibility:var(--vis,hidden)}
+  .c-stage li:first-child{--on:1;--vis:visible}
+  .c-stage[data-live] li{--on:0;--vis:hidden}
+  .c-stage[data-live] li.now{--on:1;--vis:visible}
+  .c-stage li>div:first-child{translate:0 var(--drift,0)}
+  .c-stage .pic{height:70vh}
+  .c-stage .pic i{scale:calc(1 + var(--p,0)*.6);rotate:calc(var(--p,0)*90deg)}
+}
+</style>
+<section class="c-stage" aria-label="How a loaf is made">
+  <ol>
+    <li><div><h3>Mixed at nine at night</h3><p>Flour, water, salt and yesterday’s dough.</p></div><div class="pic" aria-hidden="true"><i style="--r:50%"></i></div></li>
+    <li><div><h3>Left alone until four</h3><p>It doubles. Nobody touches it.</p></div><div class="pic" aria-hidden="true"><i style="--r:38% 38% 20% 20%"></i></div></li>
+    <li><div><h3>Gone by noon</h3><p>Forty loaves come out at seven.</p></div><div class="pic" aria-hidden="true"><i style="--r:50% 50% 12% 12%"></i></div></li>
+  </ol>
+</section>
+<script type="module">
+// Sets --p (0 to 1 inside the current stage) and marks the stage. Draw your scene from --p.
+const held = matchMedia('(min-width:48rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference)');
+for (const s of document.querySelectorAll('.c-stage')) {
+  const li = [...s.querySelectorAll('li')]; s.style.setProperty('--n', li.length); let queued = false;
+  const set = () => { queued = false; if (!held.matches) { delete s.dataset.live; return; } s.dataset.live = '';
+    const r = s.getBoundingClientRect(), at = Math.min(0.9999, Math.max(0, -r.top / (r.height - innerHeight))) * li.length, k = Math.floor(at);
+    li.forEach((e, i) => { e.classList.toggle('now', i === k); if (i === k) e.style.setProperty('--p', (at - k).toFixed(4)); }); };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(set); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); held.addEventListener('change', ask); set();
+}
+</script>

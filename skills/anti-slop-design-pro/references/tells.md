@@ -2,9 +2,9 @@
 
 # Tells
 
-64 rules. The number after a name is its weight. A page fails when *default* or *costume* weights reach 7, when both together reach 10, or when anything on the floor is broken. Each rule counts once, however often it fires.
+70 rules. The number after a name is its weight. A page fails when *default* or *costume* weights reach 7, when both together reach 10, or when anything on the floor is broken. Each rule counts once, however often it fires.
 
-## Generated defaults (28)
+## Generated defaults (34)
 
 What a model makes when nobody decides.
 
@@ -199,6 +199,46 @@ Endless marquee, pulse or float. It pulls the eye for as long as the page is ope
 - Fix: Hold still. Loop only while something is really in progress.
 - Fine if: live progress or recording.
 
+### grid-backdrop (1)
+
+A faint grid or dot pattern behind the hero. Graph paper with nothing plotted on it.
+
+- Fix: Remove it, or plot something.
+- Fine if: maps, plans, drawing tools.
+
+### pill-nav (1)
+
+A floating rounded bar for navigation, often frosted. It covers the page to save nothing, and it is on every template.
+
+- Fix: A plain bar in the page, or none. Fix it to the top only if people need it halfway down.
+- Fine if: an app where the bar holds tools in constant use.
+
+### zigzag (1)
+
+Picture left, text right, then the reverse, down the page. A rhythm that treats every point as equal.
+
+- Fix: Give the strongest point the most room, and join or cut the others.
+- Fine if: steps that really take turns.
+
+### stock-pricing (1)
+
+Three price columns with the middle one lit and marked “Most popular”. It answers what the template asks, and seldom what the buyer asks.
+
+- Fix: Ask one question that decides the price, or show one table people can read across.
+- Fine if: three plans that really exist, compared on what differs.
+
+### count-up (1)
+
+Figures that count up from zero. It delays the fact to perform it.
+
+- Fix: Print the figure. Animate only a figure that changes because of the reader.
+
+### stand-in-picture (2)
+
+Placeholder picture services left in the page (picsum, pravatar, dicebear, placehold.co). A random picture is a claim about nothing.
+
+- Fix: A real picture, or a marked space that says what to shoot.
+
 ## The anti-slop costume (19)
 
 What a model makes when told not to look like AI.
@@ -372,7 +412,7 @@ Content invisible until a script runs. A failed script ships a blank page.
 
 ### focus-removed
 
-Focus outline removed with nothing in its place. Keyboard users lose their position.
+Nothing visible changes when a control takes keyboard focus. Keyboard users lose their position.
 
 - Fix: A `:focus-visible` ring at 3:1, instant.
 
@@ -427,9 +467,9 @@ No lang, title or viewport. Breaks screen readers, tabs and phones.
 
 ### residue
 
-Template residue: lorem ipsum, [Your name], {{token}}, markdown on the page. Proof that nobody read it.
+Residue on the page: lorem ipsum, [Your name], {{token}}, raw markdown, undefined, NaN, PENDING_REVIEW. Proof that nobody read it.
 
-- Fix: Write it or cut it.
+- Fix: Write it or cut it. Turn machine values into words, and decide what an empty value says.
 
 ### tiny-text
 

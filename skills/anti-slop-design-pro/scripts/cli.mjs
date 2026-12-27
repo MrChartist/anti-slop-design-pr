@@ -3,11 +3,13 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { direct, tokensCss, MODES, MATERIALS } from './lib/direct.mjs';
+import { direct, tokensFile, MODES, MATERIALS } from './lib/direct.mjs';
 import { boardHtml } from './lib/board.mjs';
 import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
+import { components, component, componentsPage, listText } from './lib/components.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
+import { HOUSES, house, houseText } from './lib/houses.mjs';
 import { collect, lintFiles, readConfig, readLog, addLog } from './lib/project.mjs';
 
 const HELP = `antislop <command>
@@ -17,31 +19,39 @@ const HELP = `antislop <command>
       --material ${MATERIALS.join(',')}     what really exists, most important first
       --tags a,b  --round n  --count 1-5
       --pin voice=…,ground=…,composition=…,move=…,hue=0-360,accent=0-360
+      --house ${HOUSES.map((h) => h.id).join('|')}
+                          in that company’s system: its colours, type, corners and motion.
+                          Add --pin hue=… for your own colour in it, theme=dark for dark
       --board out.html    also draw them as real first screens
       --content file.json { name, claim[], lede, action, picture, facts[[label,value]] } for the board
       --css n             print direction n as CSS tokens
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
   look <file|url>         open it in Chromium and measure it; --out dir saves screenshots
   stress <file|url>       five widths, long words, 200% text
+  house [id]              what each house is known for, its lazy copy, and what to do instead
+  adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
+  component [id…]         finished parts (tables, sheets, menus, forms…) that wear your tokens; no id lists them
+      --out page.html     draw them on one page; takes --house, --pin and --mode
   log [add --page p --voice v …]   what this project already used, so it is not dealt again
   rules [id|family]       the rule book
   init [--parts skill,agents,cursor,ci,config]   put the kit inside this project
   mcp [--http] [--port 8787]       run as an MCP server
 
-  --json works on direct, lint, look, stress, log and rules.`;
+  --json works on direct, component, lint, look, stress, log and rules.`;
 
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(['mode', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why'].map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(['mode', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save'].map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
 
+const pins = () => Object.fromEntries(csv(o.pin).map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
+
 const commands = {
   direct() {
-    const pins = Object.fromEntries(csv(o.pin).map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
-    const r = direct({ subject: rest.join(' '), mode: o.mode, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins }, readLog());
-    if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(`@import url("${d.voice.css}");\n${tokensCss(d)}`); }
+    const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins() }, readLog());
+    if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
     print(o.json ? r : directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`); }
   },
@@ -62,6 +72,19 @@ const commands = {
     if (!rest[0]) throw new Error('Name a file or address to open.');
     const { stress } = await import('./lib/stress.mjs'); const r = await stress(rest[0]);
     print(o.json ? r : stressText(r)); process.exitCode = r.some((c) => c.broken.length) ? 1 : 0;
+  },
+  house() { print(rest[0] ? (o.json ? house(rest[0]) : houseText(house(rest[0]))) : o.json ? HOUSES : `${HOUSES.map((h) => `${h.id.padEnd(10)} ${h.name}\n           ${h.says}`).join('\n')}\n\nOne in full: antislop house google. Any other site: antislop adopt https://…`); },
+  async adopt() {
+    if (!rest[0]) throw new Error('Name a site or file to read.');
+    const { adopt } = await import('./lib/adopt.mjs'); const h = await adopt(rest[0], { name: o.save });
+    if (o.save) { mkdirSync('.antislop/houses', { recursive: true }); writeFileSync(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}\n`); }
+    print(o.json ? h : `${houseText(h)}\n\n${o.save ? `Saved. Use it: antislop direct "…" --house ${h.id}` : 'Keep it with --save name, then antislop direct "…" --house name'}`);
+  },
+  component() {
+    if (!rest.length && !o.out) return print(o.json ? components().map(({ src, html, ...c }) => c) : listText());
+    const list = rest.map(component);
+    if (!o.out) return print(o.json ? list : list.map((c) => c.src).join('\n'));
+    mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(o.out, componentsPage(rest, { house: o.house, pins: pins(), ...(o.mode && { mode: o.mode }) })); print(`Wrote ${resolve(o.out)}`);
   },
   log() {
     if (rest[0] === 'add') { const e = addLog(o); return print(o.json ? e : `Logged ${e.page}. The next deal avoids it.`); }

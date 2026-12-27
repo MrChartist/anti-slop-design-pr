@@ -1,0 +1,43 @@
+<!--
+id: field
+title: Fields that help before they scold
+use: any form
+not: a form that could be one question fewer; cut it first
+motion: none. An error appears in space already kept for it, so nothing jumps
+keys: Enter submits from any field; focus goes to the first mistake
+-->
+<style>
+.c-form{display:grid;gap:var(--space-2);max-width:26rem}
+.c-form .f{display:grid;gap:4px}
+.c-form label{font-weight:650}
+.c-form .help{color:var(--muted);font-size:var(--text-1)}
+.c-form .pre{display:flex;align-items:center;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);border-radius:var(--radius-control)}
+.c-form .pre>span{padding-left:var(--space-2);color:var(--muted)}
+.c-form input{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:0 var(--space-2);border:0;background:none;color:inherit;font:inherit;font-size:max(16px,var(--text-2));border-radius:inherit}
+.c-form input:focus-visible{outline:none}
+.c-form .pre:has(:focus-visible){box-shadow:inset 0 0 0 2px var(--accent);outline:3px solid var(--accent);outline-offset:2px}
+.c-form .err{min-height:1.5em;font-size:var(--text-1);font-weight:600}
+.c-form .bad .pre{box-shadow:inset 0 0 0 2px var(--ink)}
+.c-form .bad .err::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.4em;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.c-form button{font:inherit;font-weight:650;min-height:48px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-form button:active{scale:.98}
+.c-form button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-form button[aria-busy=true]{cursor:progress}
+@media (prefers-reduced-motion:reduce){.c-form button{transition:none}}
+</style>
+<form class="c-form" novalidate>
+  <div class="f"><label for="c-name">Your name</label><div class="pre"><input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-e" data-need="Tell us who to ask for"></div><div class="err" id="c-name-e"></div></div>
+  <div class="f"><label for="c-tel">Mobile number</label><span class="help" id="c-tel-h">We send one message when it is ready</span><div class="pre"><span>+91</span><input id="c-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9 ]{10,12}" required aria-describedby="c-tel-h c-tel-e" data-need="We need a number to message" data-wrong="That should be ten digits"></div><div class="err" id="c-tel-e"></div></div>
+  <button>Book the slot</button>
+</form>
+<script type="module">
+for (const f of document.querySelectorAll('.c-form')) {
+  const check = (i) => { const v = i.validity, msg = v.valid ? '' : v.valueMissing ? i.dataset.need : i.dataset.wrong || i.validationMessage, box = i.closest('.f'); box.querySelector('.err').textContent = msg; box.classList.toggle('bad', !!msg); i.setAttribute('aria-invalid', String(!!msg)); return !msg; };
+  // Judge a field when it is left with something in it; forgive it on the very next keystroke that fixes it.
+  f.addEventListener('focusout', (e) => { if (e.target.matches('input') && e.target.value) check(e.target); });
+  f.addEventListener('input', (e) => { if (e.target.closest('.bad')) check(e.target); });
+  f.addEventListener('submit', async (e) => { e.preventDefault(); const bad = [...f.querySelectorAll('input')].filter((i) => !check(i)); if (bad.length) return bad[0].focus();
+    const b = f.querySelector('button'), was = b.textContent; if (b.ariaBusy === 'true') return; b.ariaBusy = 'true'; b.textContent = 'Booking…'; b.style.minWidth = `${b.offsetWidth}px`;
+    try { await new Promise((ok) => setTimeout(ok, 900)); /* send it here */ b.textContent = 'Booked'; } catch { b.textContent = 'Not sent. Try again'; } finally { b.ariaBusy = 'false'; setTimeout(() => { b.textContent = was; }, 2500); } });
+}
+</script>

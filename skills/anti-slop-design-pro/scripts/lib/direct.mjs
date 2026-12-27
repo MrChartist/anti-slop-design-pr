@@ -3,7 +3,8 @@
 import { VOICES, LOOSE_FIGURES, fontUrl } from './voices.mjs';
 import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
 import { COMPOSITIONS } from './compositions.mjs';
-import { hueName } from './color.mjs';
+import { hueName, lch } from './color.mjs';
+import { house, houseIn, asDirection, recolour, pairsOf, spring } from './houses.mjs';
 
 export const MODES = {
   persuade: 'The visitor decides and acts: landing, marketing, pricing, a local business.',
@@ -103,8 +104,13 @@ export function direct(b, log = []) {
   const badMat = material.filter((m) => !MATERIALS.includes(m));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(', ')}". Use: ${MATERIALS.join(', ')}. List only what really exists.`);
   const pins = b.pins || {};
+  // A house the person asked for, by option or in their own words, settles the look. The idea and the layout are still dealt.
+  const asked = b.house || pins.house || (pins.voice || pins.ground ? null : houseIn(subject));
+  let home = asked ? (typeof asked === 'object' ? asked : house(asked)) : null; const theirs = home && lch(home.light.accent).h;
+  if (home && (pins.accent ?? pins.hue) !== undefined) home = recolour(home, pins.accent ?? pins.hue);
+  const lived = home && asDirection(home);
   // With the look and the layout both pinned there is only one page left to deal.
-  const settled = pins.voice && pins.ground && pins.composition;
+  const settled = (home || (pins.voice && pins.ground)) && pins.composition;
   const count = settled ? 1 : Math.min(5, Math.max(1, b.count ?? 3));
   const round = b.round ?? 0;
   const tags = new Set([...(b.tags || []), ...TAG_HINTS.filter(([re]) => re.test(subject)).flatMap(([, t]) => t)]);
@@ -186,9 +192,14 @@ export function direct(b, log = []) {
       move: { id: move.id, says: move.say, failsWhen: move.fails }, motion: { id: motion.id, says: motion.say }, shape,
     });
   }
+  if (home) for (const d of out) {
+    d.voice = lived.voice; d.ground = lived.ground; d.motion = lived.motion; d.shape = lived.shape; d.text = lived.text;
+    if (home.dark && pins.theme === 'dark') { d.ground = { ...lived.ground, tokens: home.dark, dark: undefined, pairs: pairsOf(home.dark) }; }
+  }
   return {
     subject, mode, material, round, tags: [...tags],
-    rut: ruts.length ? ruts.map((r) => r.say) : ['no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing'],
+    ...(home && { house: { id: home.id, name: home.name, how: b.house || pins.house ? 'asked for' : 'named in the brief', recoloured: theirs !== lch(home.light.accent).h, known: home.known, lazy: home.lazy, better: home.better, moves: home.moves, never: home.never, ours: home.ours, from: home.from } }),
+    rut: home ? [`the lazy ${home.name.split(',')[0]}: ${home.lazy}`] : ruts.length ? ruts.map((r) => r.say) : ['no category reflex on file: name the page this subject always gets, and its predictable opposite, before choosing'],
     directions: out,
     makeItTheirs: [
       'Read every “fails when”. If one is true here, that part is wrong for this subject: pin what works and deal again.',
@@ -200,16 +211,23 @@ export function direct(b, log = []) {
 }
 
 const px = (n) => `${n}px`;
+/** The two faces of a dealt voice: a house carries its own. */
+export const faceOf = (voice) => voice.face ?? VOICES.find((v) => v.id === voice.id);
+/** System names such as -apple-system are keywords and stop working inside quotes. */
+export const family = (x) => `${/^(?:-apple-system|system-ui|ui-[\w-]+|sans-serif|serif)$/.test(x.family) ? x.family : `"${x.family}"`}, ${x.fallback}`;
+const isDark = (c) => lch(c).l < 0.5;
+/** The tokens with the line that loads their typefaces, when there are any to load. */
+export const tokensFile = (d) => `${d.voice.css ? `@import url("${d.voice.css}");\n` : ''}${tokensCss(d)}`;
 /** Tokens as CSS. The only place a literal colour or family may appear in a build. */
 export function tokensCss(d) {
   const { voice, ground, shape } = d;
   const s = voice.set;
-  const fallback = VOICES.find((v) => v.id === voice.id);
-  const fam = (x) => `"${x.family}", ${x.fallback}`;
+  const fallback = faceOf(voice);
+  const fam = family; const lived = voice.face && d.motion.press; const beat = lived ? d.motion : null, sp = beat && spring(...beat.spring);
   const k = s.scale ?? 1;
   const step = (min, vw, max) => `clamp(${(min * k).toFixed(3)}rem, ${(vw * k).toFixed(2)}vw + 0.5rem, ${(max * k).toFixed(3)}rem)`;
   return `/* anti-slop-design-pro: direction ${d.voice.id} / ${ground.id} / ${d.composition.id} / ${d.move.id} */
-:root {
+${voice.face ? '/* antislop-allow: reflex-face — this house was asked for, and this is the face it speaks in */\n' : ''}:root {
 ${Object.entries(ground.tokens).map(([n, v]) => `  --${n}: ${v};`).join('\n')}
   --font-display: ${fam(fallback.display)};
   --font-body: ${fam(fallback.body)};
@@ -217,23 +235,31 @@ ${Object.entries(ground.tokens).map(([n, v]) => `  --${n}: ${v};`).join('\n')}
   --display-stretch: ${s.stretch ?? '100%'};
   --display-tracking: ${s.tracking};
   --display-leading: ${s.leading};
-  --text-1: 0.875rem;
+${d.text ? d.text.map((x, i) => `  --text-${i + 1}: ${x};`).join('\n') : `  --text-1: 0.875rem;
   --text-2: 1.0625rem;
   --text-3: ${step(1.25, 0.7, 1.625)};
   --text-4: ${step(1.75, 2, 3)};
-  --text-5: ${step(2.75, 6.5, 7)};
+  --text-5: ${step(2.75, 6.5, 7)};`}
   --radius-control: ${shape.r1};
   --radius-plate: ${shape.r2};
   --border: ${shape.border};
 ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base)};`).join('\n')}
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
-  --t-press: 130ms;
-  --t-small: 170ms;
-  --t-panel: 260ms;
+  --ease-out: ${beat?.out ?? 'cubic-bezier(0.23, 1, 0.32, 1)'};
+  --ease-move: ${beat?.move ?? 'cubic-bezier(0.77, 0, 0.175, 1)'};
+  --spring: ${sp?.curve ?? 'linear(0, .066, .216, .395, .568, .717, .835, .921, .979, 1.014, 1.032, 1.038, 1.037, 1.032, 1.025, 1.018, 1.012, 1.007, 1)'};
+  --t-press: ${beat?.press ?? 130}ms;
+  --t-small: ${beat?.small ?? 170}ms;
+  --t-panel: ${beat?.panel ?? 260}ms;
+  --t-spring: ${sp?.ms ?? 380}ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; }
+  :root { --t-press: 0ms; --t-small: 0ms; --t-panel: 0ms; --t-spring: 0ms; }
 }
-`;
+${ground.dark ? `:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root {
+${Object.entries(ground.dark).map(([n, v]) => `    --${n}: ${v};`).join('\n')}
+  }
+}
+` : isDark(ground.tokens.ground) ? ':root { color-scheme: dark; }\n' : ''}`;
 }

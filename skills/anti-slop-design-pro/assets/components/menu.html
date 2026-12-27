@@ -1,0 +1,42 @@
+<!--
+id: menu
+title: A menu that belongs to its button
+use: three to nine actions on one thing
+not: one or two actions; show them
+motion: grows out of the corner nearest the button, 150ms; closes at once
+keys: Enter or Down opens on the first item; arrows, Home, End and letters move; Escape returns to the button
+-->
+<style>
+.c-menu{position:relative;display:inline-block}
+.c-menu>button{anchor-name:--menu;font:inherit;font-weight:600;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer}
+.c-menu>button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.c-menu [popover]{position:fixed;inset:auto;margin:0;min-width:14rem;padding:var(--space-1);border:0;border-radius:var(--radius-plate);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 12px 32px rgb(0 0 0/.18);transform-origin:top left;opacity:0;scale:.95;transition:opacity 150ms var(--ease-out),scale 150ms var(--ease-out)}
+.c-menu [popover]:popover-open{opacity:1;scale:1}
+@starting-style{.c-menu [popover]:popover-open{opacity:0;scale:.95}}
+.c-menu [role=menuitem]{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center;width:100%;min-height:44px;padding:0 var(--space-2);border:0;border-radius:min(var(--radius-control),12px);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.c-menu [role=menuitem]:is(:hover,:focus-visible){background:var(--field);color:var(--field-ink);outline:none}
+.c-menu [role=menuitem]:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.c-menu hr{border:0;border-top:1px solid var(--line);margin:var(--space-1) 0}
+@media (prefers-reduced-motion:reduce){.c-menu [popover]{transition:none}}
+</style>
+<div class="c-menu">
+  <button type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="order-menu">Order 8841</button>
+  <div popover role="menu" id="order-menu" aria-label="Order 8841">
+    <button role="menuitem" tabindex="-1">Move to a later truck</button><button role="menuitem" tabindex="-1">Assign to a picker</button><button role="menuitem" tabindex="-1">Print the pick list</button>
+    <hr><button role="menuitem" tabindex="-1">Cancel the order</button>
+  </div>
+</div>
+<script type="module">
+for (const m of document.querySelectorAll('.c-menu')) {
+  const b = m.querySelector('button'), p = m.querySelector('[popover]'), items = [...p.querySelectorAll('[role=menuitem]')], go = (i) => items[(i + items.length) % items.length].focus();
+  const place = () => { const r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight, up = r.bottom + h + 8 > innerHeight && r.top > h, end = r.left + w > innerWidth - 8; p.style.left = `${Math.max(8, end ? r.right - w : r.left)}px`; p.style.top = `${up ? r.top - h - 6 : r.bottom + 6}px`; p.style.transformOrigin = `${up ? 'bottom' : 'top'} ${end ? 'right' : 'left'}`; };
+  const open = (i = 0) => { p.showPopover(); place(); go(i); };
+  // Pressing the button already dismisses the menu, so remember what was true before the press.
+  let was = false; b.addEventListener('pointerdown', () => { was = p.matches(':popover-open'); });
+  b.addEventListener('click', () => { if (!was) open(); else if (p.matches(':popover-open')) p.hidePopover(); was = false; });
+  b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(e.key === 'ArrowUp' ? -1 : 0); } });
+  p.addEventListener('toggle', (e) => { b.setAttribute('aria-expanded', e.newState === 'open'); if (e.newState === 'closed' && (p.contains(document.activeElement) || document.activeElement === document.body)) b.focus(); });
+  p.addEventListener('keydown', (e) => { const i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key]; if (to !== undefined) { e.preventDefault(); go(to); } else if (e.key === 'Tab') p.hidePopover(); else if (e.key.length === 1 && /\S/.test(e.key)) { const n = [...items.slice(i + 1), ...items.slice(0, i + 1)].find((x) => x.textContent.trim().toLowerCase().startsWith(e.key.toLowerCase())); n?.focus(); } });
+  p.addEventListener('click', (e) => { if (e.target.closest('[role=menuitem]')) p.hidePopover(); }); addEventListener('scroll', () => p.matches(':popover-open') && place(), { passive: true, capture: true });
+}
+</script>

@@ -1,0 +1,26 @@
+<!--
+id: type-acts
+title: A headline that does its verb
+use: a variable face and a verb it can perform: narrow, stretch, lean, press
+not: a static face, or a verb you would have to explain
+motion: once on arrival, under 900ms, and then it answers the pointer; without motion it stands in its final form
+keys: nothing to operate; screen readers get plain words
+-->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap");
+.c-actbox{container-type:inline-size}
+.c-acts{font:800 clamp(2.5rem,19cqi,10rem)/.96 "Anybody",var(--font-display);margin:0;color:var(--ink)}
+.c-acts .line{display:flex;white-space:nowrap;overflow:clip;overflow-clip-margin:.2em}
+.c-acts .line i{font-style:normal;font-stretch:var(--w,100%);transition:font-stretch 420ms var(--ease-out)}
+@media (prefers-reduced-motion:no-preference){.c-acts .line i{animation:c-squeeze 800ms var(--ease-move) backwards}}
+@keyframes c-squeeze{from{font-stretch:150%}}
+@media (prefers-reduced-motion:reduce){.c-acts .line i{transition:none}}
+</style>
+<div class="c-actbox"><h2 class="c-acts" aria-label="Fits through a narrow door"><span class="line" aria-hidden="true">Narrow</span><span class="line" aria-hidden="true">door</span></h2></div>
+<script type="module">
+// Each letter gives way near the pointer and takes the room back when it leaves.
+const h = document.querySelector('.c-acts'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+for (const l of h.querySelectorAll('.line')) l.replaceChildren(...[...l.textContent].map((c) => Object.assign(document.createElement('i'), { textContent: c })));
+const all = [...h.querySelectorAll('i')]; let mid; const measure = () => { mid = all.map((e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); };
+if (matchMedia('(hover: hover)').matches) { h.addEventListener('pointerenter', measure); h.addEventListener('pointermove', (e) => { if (calm.matches || !mid) return; const reach = h.offsetWidth * 0.18; all.forEach((x, i) => { const d = Math.hypot(e.clientX - mid[i][0], (e.clientY - mid[i][1]) * 1.4); x.style.setProperty('--w', `${Math.round(100 - 50 * Math.max(0, 1 - d / reach))}%`); }); }); h.addEventListener('pointerleave', () => all.forEach((x) => x.style.removeProperty('--w'))); }
+</script>

@@ -3,8 +3,10 @@
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
-import { direct, tokensCss, MODES, MATERIALS } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
+import { direct, tokensFile, MODES, MATERIALS } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
+import { HOUSES, house, houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
+import { components, component, listText } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
 import { RULES, FAMILY } from '../skills/anti-slop-design-pro/scripts/lib/rules.mjs';
 import { lintSource } from '../skills/anti-slop-design-pro/scripts/lib/lint.mjs';
@@ -34,6 +36,7 @@ const Brief = {
   mode: z.enum(Object.keys(MODES)).default('persuade').describe('persuade: visitor decides. operate: gets work done. read: understands. experience: is inside the work'),
   material: z.array(z.enum(MATERIALS)).min(1).default(['words']).describe('What really exists, most important first. Do not list photographs you do not have'),
   tags: z.array(z.string().max(40)).max(12).optional().describe('Extra leanings, such as loud, civic, craft, night, bilingual'),
+  house: z.enum(HOUSES.map((h) => h.id)).optional().describe('Work in this company’s design system, when the person asks for its look: its colours, type, corners and motion. Set pins.hue for their own colour inside it'),
   round: z.number().int().min(0).max(999).default(0).describe('Raise by one for a fresh deal on the same brief'),
   count: z.number().int().min(1).max(5).default(3),
   pins: z.object({
@@ -55,9 +58,19 @@ export function createServer({ local = false, project } = {}) {
     annotations: readOnly,
   }, async ({ css, used, ...b }) => {
     const r = direct(b, used ?? project?.readLog() ?? []);
-    if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(`@import url("${d.voice.css}");\n${tokensCss(d)}`); }
+    if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(tokensFile(d)); }
     return text(directText(r));
   });
+
+  server.registerTool('antislop_house', {
+    title: 'Look up a company’s design language', description: `The design systems of ${HOUSES.map((h) => h.name.split(',')[0]).join(', ')}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for “Apple style”, “like Google” and so on, then pass the id as house to antislop_direct.`,
+    inputSchema: z.object({ id: z.enum(HOUSES.map((h) => h.id)).optional().describe('Leave out to list them') }), annotations: readOnly,
+  }, async ({ id }) => text(id ? houseText(house(id)) : HOUSES.map((h) => `${h.id}: ${h.name}. ${h.says}`).join('\n')));
+
+  server.registerTool('antislop_component', {
+    title: 'Get a finished part', description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints: ${components().map((c) => c.id).join(', ')}. Take one before writing your own; replace its sample content.`,
+    inputSchema: z.object({ id: z.enum(components().map((c) => c.id)).optional().describe('Leave out to list them with when to use each') }), annotations: readOnly,
+  }, async ({ id }) => text(id ? component(id).src : listText()));
 
   server.registerTool('antislop_board', {
     title: 'Draw the directions',
@@ -104,6 +117,10 @@ export function createServer({ local = false, project } = {}) {
       description: 'Opens a file or address in a real browser at desktop and phone size, measures it, and returns the report with screenshots. Finds what source cannot show: real contrast, sideways scroll, text touching the edge, repeated layouts, colours as painted. Look at the pictures before the report. Needs Playwright.',
       inputSchema: z.object({ target: z.string().describe('File path or http(s) address, such as http://localhost:3000'), pictures: z.boolean().default(true) }), annotations: { readOnlyHint: true, openWorldHint: true },
     }, async ({ target, pictures }) => project.look(target, pictures));
+    server.registerTool('antislop_adopt', {
+      title: 'Read a site’s theme', description: 'Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.',
+      inputSchema: z.object({ target: z.string(), save: z.string().max(40).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    }, async ({ target, save }) => text(await project.adopt(target, save)));
     server.registerTool('antislop_stress', {
       title: 'Stress the page', description: 'Opens the page from 320 to 1920px, with long words, and with text at 200%, and lists what overflows, is cut off or collides. Run before calling a page done. Needs Playwright.',
       inputSchema: z.object({ target: z.string() }), annotations: { readOnlyHint: true, openWorldHint: true },

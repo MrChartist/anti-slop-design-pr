@@ -23,7 +23,7 @@ async function shared(client) {
 test('stdio: the bundled server, with no packages of its own', async () => {
   const client = new Client({ name: 'test', version: '1' }); await client.connect(new StdioClientTransport({ command: process.execPath, args: [new URL('../mcp/stdio.bundle.mjs', import.meta.url).pathname], stderr: 'ignore' }));
   try {
-    const { tools } = await client.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ['antislop_board', 'antislop_direct', 'antislop_guide', 'antislop_lint', 'antislop_log', 'antislop_look', 'antislop_rules', 'antislop_stress']);
+    const { tools } = await client.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ['antislop_adopt', 'antislop_board', 'antislop_component', 'antislop_direct', 'antislop_guide', 'antislop_house', 'antislop_lint', 'antislop_log', 'antislop_look', 'antislop_rules', 'antislop_stress']);
     await shared(client);
     const r = await client.callTool({ name: 'antislop_look', arguments: { target: new URL('./fixtures/clean.html', import.meta.url).pathname } }, { timeout: 60000 });
     if (!/needs Playwright/.test(body(r))) { assert.equal(r.content.filter((c) => c.type === 'image').length, 2); assert.match(body(r), /PASS/); }
@@ -34,7 +34,7 @@ test('http: the connector, without anything that touches the disk', async () => 
   const http = start(0, '127.0.0.1'); await new Promise((r) => http.on('listening', r)); const url = `http://127.0.0.1:${http.address().port}`;
   try {
     const client = new Client({ name: 'test', version: '1' }); await client.connect(new StreamableHTTPClientTransport(new URL(`${url}/mcp`)));
-    const { tools } = await client.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ['antislop_board', 'antislop_direct', 'antislop_guide', 'antislop_lint', 'antislop_rules']); assert.ok(!('paths' in tools.find((t) => t.name === 'antislop_lint').inputSchema.properties));
+    const { tools } = await client.listTools(); assert.deepEqual(tools.map((t) => t.name).sort(), ['antislop_board', 'antislop_component', 'antislop_direct', 'antislop_guide', 'antislop_house', 'antislop_lint', 'antislop_rules']); assert.ok(!('paths' in tools.find((t) => t.name === 'antislop_lint').inputSchema.properties));
     await shared(client);
     const sneaky = await client.callTool({ name: 'antislop_lint', arguments: { paths: ['/etc/passwd'] } }).catch((e) => ({ isError: true, content: [{ type: 'text', text: e.message }] })); assert.ok(sneaky.isError); assert.doesNotMatch(body(sneaky), /root:/);
     const board = body(await client.callTool({ name: 'antislop_board', arguments: { ...brief, content: { lede: '<img src=x onerror=alert(1)>', claim: ['<b onclick=x>'] } } })); assert.ok(!board.includes('<img src=x') && !board.includes('<b onclick'), 'supplied words are escaped');

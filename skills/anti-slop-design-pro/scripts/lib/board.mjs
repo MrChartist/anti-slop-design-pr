@@ -1,6 +1,6 @@
 // Draws dealt directions as real first screens: real faces, real solved colours, real composition CSS.
 import { compositionById } from './compositions.mjs';
-import { VOICES } from './voices.mjs';
+import { faceOf, family } from './direct.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -17,12 +17,12 @@ function content(c = {}, subject) {
 
 export function screenHtml(d, c) {
   const comp = compositionById(d.composition.id);
-  const v = VOICES.find((x) => x.id === d.voice.id);
+  const v = faceOf(d.voice);
   const id = `s${d.n}`;
   const vars = Object.entries(d.ground.tokens).map(([k, x]) => `--${k}:${x}`).join(';');
   const scoped = comp.css.replace(/\.k(?=[\s.{>])/g, `#${id} .k`);
-  const css = `#${id}{${vars};--r1:${d.shape.r1};--r2:${d.shape.r2};--fit:${v.set.scale ?? 1};container-type:inline-size;background:var(--ground);color:var(--ink);font-family:"${v.body.family}",${v.body.fallback}}
-#${id} .d{font-family:"${v.display.family}",${v.display.fallback};font-weight:${v.set.weight};font-stretch:${v.set.stretch ?? '100%'};letter-spacing:${v.set.tracking};line-height:${v.set.leading}}
+  const css = `#${id}{${vars};--r1:${d.shape.r1};--r2:${d.shape.r2};--fit:${v.set.scale ?? 1};container-type:inline-size;background:var(--ground);color:var(--ink);font-family:${family(v.body)}}
+#${id} .d{font-family:${family(v.display)};font-weight:${v.set.weight};font-stretch:${v.set.stretch ?? '100%'};letter-spacing:${v.set.tracking};line-height:${v.set.leading}}
 ${scoped}`;
   return { css, html: `<div class="view" tabindex="0" role="group" aria-label="Drawn first screen"><div class="screen" id="${id}"><div class="k">${comp.render(c)}</div></div></div>` };
 }
@@ -30,7 +30,7 @@ ${scoped}`;
 export function boardHtml(result, given = {}) {
   const c = content(given, result.subject);
   const parts = result.directions.map((d) => ({ d, ...screenHtml(d, c) }));
-  const links = [...new Set(result.directions.map((d) => d.voice.css))].map((u) => `<link rel="stylesheet" href="${esc(u)}">`).join('\n');
+  const links = [...new Set(result.directions.map((d) => d.voice.css).filter(Boolean))].map((u) => `<link rel="stylesheet" href="${esc(u)}">`).join('\n');
   return `<!doctype html>
 <html lang="en">
 <head>

@@ -1,0 +1,43 @@
+<!--
+id: loading
+title: Waiting, empty, broken, there
+use: anything that arrives later
+not: under a fifth of a second; show nothing
+motion: a slow pulse on shapes that match what is coming; content replaces it without a jump
+keys: the region says when it is busy; retry is a button
+-->
+<style>
+.c-load{max-width:34rem;display:grid;gap:var(--space-3)}
+.c-load [role=region]{min-height:11.5rem;background:var(--surface);border-radius:var(--radius-plate);padding:var(--space-2) var(--space-3)}
+.c-load ul{list-style:none;margin:0;padding:0}
+.c-load li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);height:52px}
+.c-load li+li{border-top:1px solid var(--line)}
+.c-load li i{height:.75em;border-radius:3px;background:var(--line);animation:c-wait 1.6s ease-in-out infinite alternate}
+@keyframes c-wait{to{opacity:.45}}
+.c-load .msg{display:grid;gap:var(--space-2);align-content:center;justify-items:start;min-height:10rem;max-width:40ch}
+.c-load p{margin:0}
+.c-load button{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.c-load .try{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.c-load .try button{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted)}
+.c-load button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.c-load li i{animation:none}}
+</style>
+<div class="c-load">
+  <div role="region" aria-label="Orders for the 16:00 truck" aria-live="polite"></div>
+  <div class="try" role="group" aria-label="Try each state"><button data-t="ok">Load</button><button data-t="none">Load nothing</button><button data-t="bad">Fail</button></div>
+</div>
+<script type="module">
+const root = document.querySelector('.c-load'), out = root.querySelector('[role=region]'); let last = 0;
+const rows = (l) => `<ul>${l.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>`, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const get = async (how) => { await wait(1100); if (how === 'bad') throw new Error('offline'); return how === 'none' ? [] : [['8841 Hallam', '3 short'], ['8852 Okafor', 'Not picked'], ['8860 Lindqvist', 'Ready']]; }; // your request
+export async function load(how = 'ok') {
+  const me = ++last, asked = get(how); asked.catch(() => {}); out.ariaBusy = 'true'; let shown = 0;
+  // Quick answers never flash a skeleton; once one is shown it stays long enough to be read as one.
+  const quick = await Promise.race([asked.then(() => true, () => true), wait(200)]); if (me !== last) return;
+  if (!quick) { shown = performance.now(); out.innerHTML = `<ul aria-hidden="true">${[58, 44, 66].map((w) => `<li><i style="width:${w}%"></i><i style="width:14%"></i></li>`).join('')}</ul>`; }
+  let list, failed; try { list = await asked; } catch { failed = true; } if (shown) await wait(Math.max(0, 400 - (performance.now() - shown))); if (me !== last) return; out.ariaBusy = 'false';
+  // A failure must never look like an empty list.
+  out.innerHTML = failed ? `<div class="msg"><p><b>The orders did not load.</b> Nothing you did is lost.</p><button data-t="ok">Try again</button></div>` : list.length ? rows(list) : `<div class="msg"><p><b>Nothing is left for the 16:00.</b> The next truck is at 18:30.</p></div>`;
+}
+root.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) load(b.dataset.t); }); load();
+</script>

@@ -1,0 +1,37 @@
+<!--
+id: tabs
+title: Tabs whose label never moves
+use: two to six views of the same thing
+not: steps in order, or content people need to compare
+motion: the filled shape slides and the label changes colour exactly where it passes, because it is one clipped copy
+keys: arrows, Home and End move and select; Tab goes into the panel
+-->
+<style>
+.c-tabs .bar{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--radius-control)}
+.c-tabs [role=tab],.c-tabs .over span{flex:none;display:grid;place-items:center;min-height:44px;padding:0 var(--space-3);border:0;background:none;color:inherit;font:inherit;font-weight:600;white-space:nowrap}
+.c-tabs [role=tab]{cursor:pointer}
+.c-tabs [role=tab]:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:var(--radius-control)}
+.c-tabs .over{position:absolute;top:0;left:0;display:flex;background:var(--accent);color:var(--accent-ink);pointer-events:none;clip-path:inset(4px var(--r,100%) 4px var(--l,0) round var(--radius-control));transition:clip-path var(--t-panel) var(--ease-move)}
+.c-tabs [role=tabpanel]{padding:var(--space-3) 0;max-width:60ch}
+.c-tabs [role=tabpanel]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.c-tabs .over{transition:none}}
+</style>
+<div class="c-tabs">
+  <div class="bar" role="tablist" aria-label="Order 8841">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Items</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Delivery</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">History</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">Twelve cartons, three short. The missing ones are on the 18:30.</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>Bay 3, 16:00, to Hallam Road.</div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>Picked at 11:20 by Banerjee. Changed twice since.</div>
+</div>
+<script type="module">
+for (const c of document.querySelectorAll('.c-tabs')) {
+  const bar = c.querySelector('.bar'), tabs = [...bar.querySelectorAll('[role=tab]')], over = Object.assign(document.createElement('div'), { className: 'over', ariaHidden: 'true' });
+  over.append(...tabs.map((t) => Object.assign(document.createElement('span'), { textContent: t.textContent }))); bar.append(over);
+  const place = () => { const t = tabs.find((x) => x.ariaSelected === 'true'), w = over.offsetWidth; over.style.setProperty('--l', `${t.offsetLeft + 4}px`); over.style.setProperty('--r', `${w - t.offsetLeft - t.offsetWidth + 4}px`); };
+  const pick = (t, focus) => { for (const x of tabs) { const on = x === t; x.ariaSelected = String(on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; } place(); if (focus) t.focus(); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+  bar.addEventListener('click', (e) => { const t = e.target.closest('[role=tab]'); if (t) pick(t); });
+  bar.addEventListener('keydown', (e) => { const i = tabs.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); pick(tabs[(to + tabs.length) % tabs.length], true); });
+  new ResizeObserver(place).observe(over); place();
+}
+</script>
