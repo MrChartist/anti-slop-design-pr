@@ -8,6 +8,9 @@ keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Hom
 -->
 <style>
 .c-path{container-type:inline-size;overflow:hidden;min-height:22rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-path{display:grid;align-content:start}
+.c-path>img{display:block;box-sizing:border-box;width:calc(100% - 24px);height:clamp(13rem,36cqi,24rem);margin:0 12px 12px;object-fit:cover;object-position:50% 78%;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner)}
+.c-path>img[hidden]{display:none}
 .c-path :is(ol,ul){list-style:none;margin:0;padding:0}
 .c-path nav{padding:clamp(14px,2.4cqi,26px) clamp(20px,4cqi,44px) 0}
 .c-path ol{display:flex;flex-wrap:wrap;align-items:center;margin-left:-10px}
@@ -59,9 +62,10 @@ keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Hom
     <li><a href="#/hallam-court/block-c">Block C</a></li>
     <li><a href="#/hallam-court/block-c/second-floor">Second floor</a></li>
     <li class="up"><a href="#/hallam-court/block-c/second-floor/flat-34">Flat 34</a></li>
-    <li><h2 tabindex="-1" aria-current="page">Boiler</h2></li>
+    <li><h2 tabindex="-1" aria-current="page">Kitchen tap</h2></li>
   </ol></nav>
-  <div class="page"><p>Serviced on 14 May. The next service is due before the end of next May.</p></div>
+  <div class="page"><p>It drips. Tomasz comes on Thursday morning with a new washer.</p></div>
+  <img src="pictures/room-4.webp" alt="A white kitchen, the sink and its tap under a window" width="1180" height="787">
   <div class="list" popover id="c-path-list"></div>
 </div>
 <script type="module">
@@ -70,9 +74,10 @@ const floors = ['Ground floor', 'First floor', 'Second floor', 'Third floor', 'F
 const inside = (p) => [['Hallam Court'], ['Block A', 'Block B', 'Block C'], floors, Array.from({ length: 12 }, (_, i) => `Flat ${floors.indexOf(p[2]) * 12 + i + 1}`), ['Boiler', 'Front door', 'Kitchen tap', 'Windows']][p.length] || [];
 const note = { 'Flat 29': 'empty', 'Flat 36': 'tap drips', 'Front door': 'lock changed in June', 'Kitchen tap': 'Tomasz comes on Thursday' };
 const says = { Boiler: 'Serviced on 14 May. The next service is due before the end of next May.', 'Front door': 'The lock was changed in June. Two keys are with the tenant and one is in the office.', 'Kitchen tap': 'It drips. Tomasz comes on Thursday morning with a new washer.', Windows: 'All six open and shut. The bedroom one sticks when it rains.' };
+const shows = { 'Kitchen tap': ['pictures/room-4.webp', 'A white kitchen, the sink and its tap under a window'], Windows: ['pictures/room-1.webp', 'A bedroom with two tall windows'] };
 const kind = ['places', 'blocks', 'floors', 'flats', 'things in this flat'], el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
 for (const s of document.querySelectorAll('.c-path')) {
-  const nav = s.querySelector('nav'), ol = s.querySelector('ol'), list = s.querySelector('.list'), pageBox = s.querySelector('.page');
+  const nav = s.querySelector('nav'), ol = s.querySelector('ol'), list = s.querySelector('.list'), pic = s.querySelector('img'), pageBox = s.querySelector('.page');
   let path = [...ol.querySelectorAll('a,h2')].map((x) => x.textContent), from = null, typed = '', t;
   const href = (p) => `#/${p.map((x) => x.toLowerCase().replaceAll(' ', '-')).join('/')}`;
   const link = (p, o) => { const a = el('a', { href: href(p) }, ...(o ? [el('span', { textContent: p.at(-1) })] : [p.at(-1)])); a.path = p; if (o && note[p.at(-1)]) a.append(' ', el('small', { textContent: note[p.at(-1)] })); return a; };
@@ -86,7 +91,7 @@ for (const s of document.querySelectorAll('.c-path')) {
       if (near.length > 1) li.append(opener(`Other ${kind[i]}, now ${name}`, () => near.map((x) => { const a = link([...p.slice(0, -1), x], true); if (x === name) a.setAttribute('aria-current', 'true'); return a; })));
       return li;
     }));
-    const kids = inside(path); pageBox.replaceChildren(el('p', { textContent: kids.length ? `${kids.length} ${kind[path.length]}.` : says[path.at(-1)] }), el('ul', {}, ...kids.map((k) => el('li', {}, link([...path, k]))))); fit();
+    const see = shows[path.at(-1)]; pic.hidden = !see; if (see) [pic.src, pic.alt] = see; const kids = inside(path); pageBox.replaceChildren(el('p', { textContent: kids.length ? `${kids.length} ${kind[path.length]}.` : says[path.at(-1)] }), el('ul', {}, ...kids.map((k) => el('li', {}, link([...path, k]))))); fit();
   }
   // Take levels out of the middle first, then the top. The one above stays to the last: it is the way back.
   function fit() {
