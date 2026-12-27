@@ -48,3 +48,4 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `thing-7.webp` | Armchair, ca. 1860 | A. M. E. Fournier | CC0 | [page](https://www.metmuseum.org/art/collection/search/209222) | cut out |
 | `thing-8.webp` | Folding Fan with Scene of Figures in a Landscape, 19th century | unknown maker | CC0 | [page](https://www.metmuseum.org/art/collection/search/209659) | cut out |
 | `thing-9.webp` | Teapot, ca. 1752–55 | Chelsea Porcelain Manufactory | CC0 | [page](https://www.metmuseum.org/art/collection/search/208369) | cut out |
+| `helmet.webp` | Helmet, ca. 1535 | German | CC0 | [page](https://www.metmuseum.org/art/collection/search/24667) | cut to the helmet |

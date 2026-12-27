@@ -1,0 +1,45 @@
+<!--
+id: feature-day
+title: One thing, followed through a day
+use: something whose worth is that it lasts or keeps up: a flask, a battery, shoes, a sun cream
+not: a claim you did not measure; the numbers here have to be yours
+motion: you drag or scroll the day by, and a far hour is there at once; the figure counts to the next reading and the level sinks with it, 380ms
+keys: the hours are buttons, arrows move between them; the strip can be scrolled by hand too
+-->
+<style>
+.c-lasts{container-type:inline-size}
+.c-lasts .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-lasts .day{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.c-lasts .day::-webkit-scrollbar{display:none}.c-lasts .day:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.c-lasts figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}.c-lasts figure img{display:block;width:100%;height:clamp(15rem,50cqi,30rem);object-fit:cover}
+.c-lasts .say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-3) var(--space-4);align-items:end;padding:clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem) var(--space-3)}
+.c-lasts .deg{display:flex;align-items:end;gap:.12em;font:var(--display-weight) clamp(4.4rem,17cqi,9rem)/.8 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;padding-top:.16em}
+.c-lasts .deg i{position:relative;width:.2em;height:.72em;border-radius:.1em;background:color-mix(in oklab,var(--ink) 16%,var(--surface));overflow:clip}.c-lasts .deg i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 100%;scale:1 var(--l,1);transition:scale .38s var(--ease-move)}
+.c-lasts h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;grid-column:1/-1}.c-lasts p{margin:0;max-width:36ch;min-height:3em;align-content:end;margin-bottom:-.3em}
+.c-lasts ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:0 clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem)}
+.c-lasts ol button{width:100%;min-height:48px;padding:.6rem 0 0;border:0;border-top:1.5px solid color-mix(in oklab,var(--ink) 30%,var(--surface));background:none;color:var(--muted);font:inherit;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer}.c-lasts ol [aria-current]{color:var(--ink);font-weight:700;border-top-color:var(--ink);box-shadow:inset 0 2px var(--ink)}.c-lasts ol button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@container (max-width:26rem){.c-lasts ol button{font-size:var(--text-1);letter-spacing:-.02em}}
+@media (prefers-reduced-motion:reduce){.c-lasts .deg i::after{transition:none}}
+</style>
+<div class="c-lasts"><div class="w">
+  <div class="day" tabindex="0" role="group" aria-label="The day in six pictures"></div>
+  <div class="say"><h3>Filled at half past five. Still hot at half past nine.</h3><div class="deg"><i aria-hidden="true"></i><span></span></div><p aria-live="polite"></p></div>
+  <ol aria-label="Hours"></ol>
+</div></div>
+<script type="module">
+const DAY = [['5:40', 96, 'Poured in the kitchen, in the dark.', 'pictures/place-4.webp', 'Fog lying in a valley before sunrise'], ['7:10', 91, 'First cup, by the boats. Too hot to drink yet.', 'pictures/place-1.webp', 'Red kayaks on a jetty by a misty lake'], ['11:00', 83, 'Second cup. The lid is the cup; it is the only one you need.', 'pictures/place-3.webp', 'A turquoise lake among fir trees'], ['14:20', 74, 'Sand in everything except the thread.', 'pictures/place-6.webp', 'One person walking up a dune under a pale sky'], ['18:05', 66, 'Fell off the pack here. One dent, no leak.', 'pictures/place-9.webp', 'Dunes in low evening sun'], ['21:30', 59, 'Last cup, sixteen hours on. Still hot enough to wait for.', 'pictures/place-7.webp', 'A lake at dusk with mountains mirrored in it']];
+for (const r of document.querySelectorAll('.c-lasts')) {
+  const $ = (s) => r.querySelector(s), day = $('.day'), ol = $('ol'), n = $('.deg span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let now = -1, shown = 0, raf;
+  day.innerHTML = DAY.map(([, , , src, alt]) => `<figure><img src="${src}" alt="${alt}"></figure>`).join(''); ol.innerHTML = DAY.map(([t]) => `<li><button type="button">${t}</button></li>`).join(''); const hours = [...ol.querySelectorAll('button')];
+  const show = (i) => {
+    if (i === now) return; const [, deg, say] = DAY[i], from = now < 0 || calm.matches ? deg : shown; now = i;
+    hours.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); $('p').textContent = say; $('.deg').style.setProperty('--l', deg / 100);
+    cancelAnimationFrame(raf); const t0 = performance.now(); const count = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 380)); shown = Math.round(from + (deg - from) * (1 - (1 - k) ** 3)); n.textContent = `${shown}°`; if (k < 1) raf = requestAnimationFrame(count); }; from === deg ? (shown = deg, n.textContent = `${deg}°`) : (raf = requestAnimationFrame(count));
+  };
+  const go = (i) => day.scrollTo({ left: i * day.clientWidth, behavior: calm.matches || Math.abs(i - now) > 1 ? 'instant' : 'smooth' });
+  day.addEventListener('scroll', () => show(Math.min(5, Math.max(0, Math.round(day.scrollLeft / day.clientWidth)))), { passive: true });
+  hours.forEach((b, i) => { b.onclick = () => go(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && hours[i + d]) { e.preventDefault(); hours[i + d].focus(); go(i + d); } }; });
+  day.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(Math.min(5, Math.max(0, now + d))); } };
+  let wide = 0; new ResizeObserver(() => { if (wide && wide !== day.clientWidth) day.scrollTo({ left: now * day.clientWidth, behavior: 'instant' }); wide = day.clientWidth; }).observe(day);
+  show(0);
+}
+</script>

@@ -358,7 +358,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 
 <div class="g-bar" id="bar">
   <nav aria-label="Chapters"><ul>
-    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#asks">Asks</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
+    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#asks">Asks</a></li><li><a href="#features">Features</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
   </ul></nav>
   <details class="g-tune" id="tune"><summary><span id="worn">Look</span></summary>
     <form class="g-dials" aria-label="Change the look">
@@ -3438,41 +3438,6 @@ for (const root of document.querySelectorAll('.c-story')) {
 }
 </script>
 </div></article>
-<article class="g-part" id="part-compare-wipe"><div class="g-note"><h3>Before and after, one divider</h3><p>For two states of the same object, framed the same way, that a sentence cannot show.</p><p><b>Not for</b> two different things; put them side by side.</p><p><b>Moves:</b> follows the finger exactly; no easing while dragging.</p><button type="button" class="g-take" data-take="antislop component compare-wipe">Copy the command</button></div><div class="g-live">
-<style>
-.c-wipe{--at:50%;margin:0;max-width:60rem}
-.c-wipe .frame{position:relative;overflow:clip;aspect-ratio:10/7;border-radius:var(--radius-plate);touch-action:pan-y}
-.c-wipe .side{position:absolute;inset:0;background:var(--surface);color:var(--muted)}
-.c-wipe .side+.side{background:var(--color-2,var(--field));color:var(--color-1,var(--accent));clip-path:inset(0 0 0 var(--at))}
-.c-wipe :is(svg,img){display:block;width:100%;height:100%;object-fit:cover}
-.c-wipe .wood{fill:currentColor}.c-wipe .floor{fill:color-mix(in oklab,var(--ink) 12%,transparent)}.c-wipe .gap{fill:var(--surface)}
-.c-wipe .side+.side .wood{fill:var(--color-2-ink,var(--field-ink))}
-.c-wipe .side b{position:absolute;bottom:var(--space-3);left:var(--space-3);padding:.35em .7em;background:var(--ground);color:var(--ink);font-weight:650;line-height:1.2}
-.c-wipe .side+.side b{left:auto;right:var(--space-3)}
-.c-wipe .line{position:absolute;inset:0 auto 0 var(--at);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
-.c-wipe .grip{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:52px;height:52px;translate:-50% -50%;border-radius:50%;background:var(--ink);color:var(--ground);transition:scale var(--t-press) var(--ease-out)}
-.c-wipe .grip svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.c-wipe input:active~.line .grip{scale:1.12}
-.c-wipe .frame:has(input:focus-visible) .grip{outline:3px solid var(--accent);outline-offset:3px}
-.c-wipe figcaption{margin-top:var(--space-2);max-width:60ch}
-@media (max-width:40rem){.c-wipe .frame{aspect-ratio:1}}
-@media (prefers-reduced-motion:reduce){.c-wipe .grip{transition:none}}
-</style>
-<figure class="c-wipe">
-  <div class="frame">
-    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="A kitchen chair with a spindle missing, a split seat and bare grey wood" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L289 128L284 119L281 126ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path class="gap" d="M296 222L304 222L298 238L306 262L299 262L291 240Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H306L300 316L306 320H210Z"/><path class="dust" d="M332 340L392 346L391 353L331 348ZM420 344L456 340L457 346L421 351Z"/></g></svg><b>As it came in</b></div>
-    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="The same chair with every spindle in, a whole seat and fresh paint" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L292 236H282ZM309 77H319L318 236H308ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H390V320H210Z"/></g></svg><b>Nine days later</b></div>
-    <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after" aria-valuetext="50% after">
-    <span class="line"><span class="grip"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 4L3 10l6 6M21 4l6 6-6 6"/></svg></span></span>
-  </div>
-  <figcaption>One new spindle, the seat glued and pinned, the rail replaced. Same chair, same spot on the floor.</figcaption>
-</figure>
-<script type="module">
-// Swap each drawing for a photograph taken from the same place in the same light.
-for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
-</script>
-</div></article>
 <article class="g-part" id="part-marked-up"><div class="g-note"><h3>The real thing, with notes on it</h3><p>For an artefact that rewards an expert pointing at it: a document, a part, a plan, a photograph.</p><p><b>Not for</b> notes that would be marketing.</p><p><b>Moves:</b> a note and its mark light together; nothing travels.</p><button type="button" class="g-take" data-take="antislop component marked-up">Copy the command</button></div><div class="g-live">
 <style>
 .c-marks{display:grid;gap:var(--space-4);margin:0;max-width:64rem}
@@ -4051,6 +4016,242 @@ for (const r of document.querySelectorAll('.c-letter')) {
     const m = $('.mark'); m.innerHTML = `${now.toLocaleDateString(lang, { day: 'numeric', month: 'short' })}<br>${now.getFullYear()}`; m.hidden = false; mine.focus();
   };
 }
+</script>
+</div></article></section>
+<section class="g-chapter" id="features"><header><h2>Cards that show</h2><p>Three boxes with an icon, a word and two lines say nothing. Show the one thing: let people do it, look into it, count it, or follow it through a day.</p></header>
+<article class="g-part" id="part-feature-close"><div class="g-note"><h3>One picture, looked at closely</h3><p>For a thing whose worth is in how it is made: tools, clothes, instruments, bicycles, bread.</p><p><b>Not for</b> a photo without enough detail to go in, or features nobody can see on the thing.</p><p><b>Moves:</b> the picture itself moves in to the part you chose, 520ms, so you never lose where it is.</p><button type="button" class="g-take" data-take="antislop component feature-close">Copy the command</button></div><div class="g-live">
+<style>
+.c-close{container-type:inline-size}
+.c-close .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-close .see{position:relative;aspect-ratio:1/1;overflow:clip;background:#000}
+.c-close .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;transform:translate(calc(50% - var(--x,50%)*var(--z,1)),calc(50% - var(--y,50%)*var(--z,1))) scale(var(--z,1));transition:transform .52s var(--ease-move)}
+.c-close .side{padding:clamp(1.1rem,4cqi,2.5rem);display:grid;gap:var(--space-4);align-content:center}
+.c-close h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-close fieldset{margin:0;padding:0;border:0;display:grid}
+.c-close label{position:relative;display:grid;grid-template-rows:auto 0fr;padding:.8rem 0;border-top:1.5px solid color-mix(in oklab,var(--ink) 28%,var(--surface));cursor:pointer;transition:grid-template-rows .24s var(--ease-move)}
+.c-close label:has(:checked){grid-template-rows:auto 1fr;border-top-color:var(--ink);box-shadow:inset 0 2px var(--ink)}
+.c-close label b{font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch)}
+.c-close label span{min-height:0;overflow:clip;max-width:40ch;visibility:hidden}.c-close label:has(:checked) span{visibility:visible}.c-close label span::before{content:"";display:block;height:.35rem}
+.c-close input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-close label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+@container (min-width:46rem){.c-close .w{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.c-close .see{aspect-ratio:auto;min-height:34rem}}
+@media (prefers-reduced-motion:reduce){.c-close .see img,.c-close label{transition:none}}
+</style>
+<div class="c-close"><div class="w">
+  <div class="see"><img src="../skills/anti-slop-design-pro/assets/pictures/helmet.webp" alt="A steel helmet with a pointed visor, made in Germany around 1535"></div>
+  <div class="side"><h3>A steel helmet, made around 1535</h3>
+    <fieldset aria-label="Look closer at">
+      <label data-x="50" data-y="50" data-z="1"><input type="radio" name="close" checked><b>The whole of it</b><span>Hammered from sheet, 25 centimetres tall.</span></label>
+      <label data-x="31" data-y="35.500" data-z="2.1"><input type="radio" name="close"><b>One slit to see through</b><span>Narrow enough to stop a point. The twisted edge below it catches a blade before it slides in.</span></label>
+      <label data-x="29" data-y="55" data-z="2.500"><input type="radio" name="close"><b>Holes to breathe</b><span>Two rows on the slope, three on the face, each punched by hand. None sits quite in line.</span></label>
+      <label data-x="85" data-y="35" data-z="3"><input type="radio" name="close"><b>One bolt it all turns on</b><span>Visor and bowl share this pivot, so the face lifts with one hand.</span></label>
+      <label data-x="62" data-y="14" data-z="2.300"><input type="radio" name="close"><b>Ridges that look like cloth</b><span>Folds in the steel, copied from the clothes of the day. They also make thin sheet stiff.</span></label>
+    </fieldset></div>
+</div></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-close')) {
+  const img = r.querySelector('.see img');
+  r.addEventListener('change', (e) => {
+    const { x, y, z } = e.target.closest('label').dataset, half = 50 / z;
+    // Never look past the edge of the picture.
+    const keep = (v) => `${Math.min(100 - half, Math.max(half, v))}%`;
+    img.style.setProperty('--x', keep(+x)); img.style.setProperty('--y', keep(+y)); img.style.setProperty('--z', z);
+  });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-feature-works"><div class="g-note"><h3>The feature works inside the card</h3><p>For one thing your product does that people understand in ten seconds by doing it.</p><p><b>Not for</b> a recording of it that plays by itself, or a toy that is not how the real one behaves.</p><p><b>Moves:</b> a line runs over the notes in time with what you hear; the note being played steps up 6px.</p><button type="button" class="g-take" data-take="antislop component feature-works">Copy the command</button></div><div class="g-live">
+<style>
+.c-works{container-type:inline-size}
+.c-works .w{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
+.c-works h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;max-width:18ch}.c-works p{margin:var(--space-2) 0 0;max-width:46ch}
+.c-works .roll{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.c-works .bar{position:relative;height:clamp(8rem,26cqi,14rem);padding:0;border:0;background:color-mix(in oklab,var(--field-ink) 9%,var(--field));color:inherit;font:inherit;cursor:pointer;border-radius:8px;overflow:clip}
+.c-works .bar i{position:absolute;left:calc(var(--x)*25% + 2px);width:calc(25%*var(--l) - 4px);bottom:calc(10% + var(--y)*9.5%);height:9%;min-height:10px;border-radius:4px;background:var(--field-ink);transition:translate .09s var(--ease-out)}
+.c-works .bar i.on{translate:0 -6px;background:var(--field);box-shadow:0 0 0 2.5px var(--field-ink)}
+.c-works .bar[aria-pressed=false] i{opacity:.35}.c-works .bar b{position:absolute;left:.6rem;top:.45rem;font-size:var(--text-1)}
+.c-works .bar.now::after{content:"";position:absolute;inset:0 auto 0 calc(var(--at,0)*100%);width:2px;background:var(--field-ink)}
+.c-works .run{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-3);align-items:center}
+.c-works .play{width:64px;height:64px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--field-ink);color:var(--field);cursor:pointer}.c-works .play svg{width:26px;height:26px;fill:currentColor}.c-works .play:active{scale:.96}
+.c-works .playing .play .a,.c-works .play .z{display:none}.c-works .playing .play .z{display:block}
+.c-works label{display:grid;gap:.1rem;font-weight:650}.c-works output{font-variant-numeric:tabular-nums}.c-works label span{display:flex;justify-content:space-between}
+.c-works input{width:100%;height:44px;margin:0;accent-color:var(--field-ink);cursor:pointer}
+.c-works :is(button,input):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@container (min-width:44rem){.c-works .roll{grid-template-columns:repeat(4,1fr)}.c-works .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.c-works .roll{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.c-works .bar i{transition:none}.c-works .bar i.on{translate:none}}
+</style>
+<div class="c-works"><div class="w">
+  <div><h3>Slow the tune down, keep the note</h3><p>Pick the bars you stumble on and play only those. Nothing drops in pitch at half speed.</p></div>
+  <div class="run"><button type="button" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 4v16l13-8z"/><path class="z" d="M6 5h4.500v14H6zM13.500 5H18v14h-4.500z"/></svg></button><label><span>Speed<output></output></span><input type="range" min="40" max="120" step="5" value="80"></label></div>
+  <div class="roll" role="group" aria-label="Bars to play"></div>
+</div></div>
+<script type="module">
+// The first half of each of the first four bars of the Prelude from Bach's first cello suite, an octave up. [when in the bar, how long, note]; four beats a bar.
+const TUNE = [[[0, .5, 55], [.5, .5, 62], [1, .5, 71], [1.5, .5, 69], [2, .5, 71], [2.5, .5, 62], [3, 1, 71]], [[0, .5, 55], [.5, .5, 64], [1, .5, 72], [1.5, .5, 71], [2, .5, 72], [2.5, .5, 64], [3, 1, 72]], [[0, .5, 55], [.5, .5, 66], [1, .5, 72], [1.5, .5, 71], [2, .5, 72], [2.5, .5, 66], [3, 1, 72]], [[0, .5, 55], [.5, .5, 67], [1, .5, 71], [1.5, .5, 69], [2, .5, 71], [2.5, .5, 67], [3, 1, 71]]];
+for (const r of document.querySelectorAll('.c-works')) {
+  const $ = (s) => r.querySelector(s), w = $('.w'), roll = $('.roll'), play = $('.play'), speed = $('input'), out = $('output');
+  roll.innerHTML = TUNE.map((b, n) => `<button type="button" class="bar" aria-pressed="true" aria-label="Bar ${n + 1}"><b aria-hidden="true">${n + 1}</b>${b.map(([x, l, k]) => `<i style="--x:${x};--l:${l};--y:${(k - 55) / 2.2}"></i>`).join('')}</button>`).join('');
+  const bars = [...r.querySelectorAll('.bar')]; let ctx, at = 0, frame, last;
+  const beat = () => 60 / (112 * speed.value / 100);
+  const sound = (k, long) => {
+    const t = ctx.currentTime, g = ctx.createGain(), o = ctx.createOscillator(), q = ctx.createOscillator(), h = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 440 * 2 ** ((k - 69) / 12); q.frequency.value = o.frequency.value * 2; h.gain.value = .18;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + Math.max(.35, long * 1.5)); o.connect(g); q.connect(h).connect(g); g.connect(ctx.destination); for (const x of [o, q]) { x.start(t); x.stop(t + Math.max(.4, long * 1.6)); }
+  };
+  const picked = () => bars.map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter((i) => i >= 0);
+  const stop = () => { cancelAnimationFrame(frame); frame = 0; w.classList.remove('playing'); play.setAttribute('aria-label', 'Play'); for (const i of r.querySelectorAll('i.on')) i.classList.remove('on'); for (const b of bars) b.classList.remove('now'); };
+  const step = (now) => {
+    const p = picked(); if (!p.length) return stop();
+    if (!p.includes(Math.floor(at / 4))) at = 4 * (p.find((i) => i > at / 4) ?? p[0]);
+    const bar = Math.floor(at / 4), from = at - bar * 4, to = from + Math.min(.4, (now - last) / 1000 / beat()); last = now;
+    TUNE[bar].forEach(([x, l, k], n) => { const el = bars[bar].querySelectorAll('i')[n]; if ((x >= from || (from < .001 && x === 0)) && x < to) sound(k, l * beat()); el.classList.toggle('on', x <= to && x + l > to); });
+    at = bar * 4 + to; if (to >= 4) { for (const i of bars[bar].querySelectorAll('i')) i.classList.remove('on'); at = 4 * (p.find((i) => i > bar) ?? p[0]); }
+    bars.forEach((b, i) => b.classList.toggle('now', i === bar)); bars[bar].style.setProperty('--at', Math.min(1, to / 4)); frame = requestAnimationFrame(step);
+  };
+  const start = () => { ctx ??= new AudioContext(); ctx.resume(); w.classList.add('playing'); play.setAttribute('aria-label', 'Stop'); last = performance.now(); at = 4 * (picked()[0] ?? 0); frame = requestAnimationFrame(step); };
+  play.onclick = () => (frame ? stop() : start());
+  for (const [n, b] of bars.entries()) b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; if (!on && picked().length === 1) return bars.forEach((x) => x.setAttribute('aria-pressed', 'true')); b.setAttribute('aria-pressed', on); };
+  speed.oninput = () => { out.textContent = `${speed.value}%`; }; speed.oninput();
+  // Nobody wants a tab they cannot find to keep playing.
+  document.addEventListener('visibilitychange', () => { if (document.hidden && frame) stop(); });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-feature-day"><div class="g-note"><h3>One thing, followed through a day</h3><p>For something whose worth is that it lasts or keeps up: a flask, a battery, shoes, a sun cream.</p><p><b>Not for</b> a claim you did not measure; the numbers here have to be yours.</p><p><b>Moves:</b> you drag or scroll the day by, and a far hour is there at once; the figure counts to the next reading and the level sinks with it, 380ms.</p><button type="button" class="g-take" data-take="antislop component feature-day">Copy the command</button></div><div class="g-live">
+<style>
+.c-lasts{container-type:inline-size}
+.c-lasts .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-lasts .day{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.c-lasts .day::-webkit-scrollbar{display:none}.c-lasts .day:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.c-lasts figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}.c-lasts figure img{display:block;width:100%;height:clamp(15rem,50cqi,30rem);object-fit:cover}
+.c-lasts .say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-3) var(--space-4);align-items:end;padding:clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem) var(--space-3)}
+.c-lasts .deg{display:flex;align-items:end;gap:.12em;font:var(--display-weight) clamp(4.4rem,17cqi,9rem)/.8 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;padding-top:.16em}
+.c-lasts .deg i{position:relative;width:.2em;height:.72em;border-radius:.1em;background:color-mix(in oklab,var(--ink) 16%,var(--surface));overflow:clip}.c-lasts .deg i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 100%;scale:1 var(--l,1);transition:scale .38s var(--ease-move)}
+.c-lasts h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;grid-column:1/-1}.c-lasts p{margin:0;max-width:36ch;min-height:3em;align-content:end;margin-bottom:-.3em}
+.c-lasts ol{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:0 clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem)}
+.c-lasts ol button{width:100%;min-height:48px;padding:.6rem 0 0;border:0;border-top:1.5px solid color-mix(in oklab,var(--ink) 30%,var(--surface));background:none;color:var(--muted);font:inherit;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer}.c-lasts ol [aria-current]{color:var(--ink);font-weight:700;border-top-color:var(--ink);box-shadow:inset 0 2px var(--ink)}.c-lasts ol button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@container (max-width:26rem){.c-lasts ol button{font-size:var(--text-1);letter-spacing:-.02em}}
+@media (prefers-reduced-motion:reduce){.c-lasts .deg i::after{transition:none}}
+</style>
+<div class="c-lasts"><div class="w">
+  <div class="day" tabindex="0" role="group" aria-label="The day in six pictures"></div>
+  <div class="say"><h3>Filled at half past five. Still hot at half past nine.</h3><div class="deg"><i aria-hidden="true"></i><span></span></div><p aria-live="polite"></p></div>
+  <ol aria-label="Hours"></ol>
+</div></div>
+<script type="module">
+const DAY = [['5:40', 96, 'Poured in the kitchen, in the dark.', '../skills/anti-slop-design-pro/assets/pictures/place-4.webp', 'Fog lying in a valley before sunrise'], ['7:10', 91, 'First cup, by the boats. Too hot to drink yet.', '../skills/anti-slop-design-pro/assets/pictures/place-1.webp', 'Red kayaks on a jetty by a misty lake'], ['11:00', 83, 'Second cup. The lid is the cup; it is the only one you need.', '../skills/anti-slop-design-pro/assets/pictures/place-3.webp', 'A turquoise lake among fir trees'], ['14:20', 74, 'Sand in everything except the thread.', '../skills/anti-slop-design-pro/assets/pictures/place-6.webp', 'One person walking up a dune under a pale sky'], ['18:05', 66, 'Fell off the pack here. One dent, no leak.', '../skills/anti-slop-design-pro/assets/pictures/place-9.webp', 'Dunes in low evening sun'], ['21:30', 59, 'Last cup, sixteen hours on. Still hot enough to wait for.', '../skills/anti-slop-design-pro/assets/pictures/place-7.webp', 'A lake at dusk with mountains mirrored in it']];
+for (const r of document.querySelectorAll('.c-lasts')) {
+  const $ = (s) => r.querySelector(s), day = $('.day'), ol = $('ol'), n = $('.deg span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let now = -1, shown = 0, raf;
+  day.innerHTML = DAY.map(([, , , src, alt]) => `<figure><img src="${src}" alt="${alt}"></figure>`).join(''); ol.innerHTML = DAY.map(([t]) => `<li><button type="button">${t}</button></li>`).join(''); const hours = [...ol.querySelectorAll('button')];
+  const show = (i) => {
+    if (i === now) return; const [, deg, say] = DAY[i], from = now < 0 || calm.matches ? deg : shown; now = i;
+    hours.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); $('p').textContent = say; $('.deg').style.setProperty('--l', deg / 100);
+    cancelAnimationFrame(raf); const t0 = performance.now(); const count = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 380)); shown = Math.round(from + (deg - from) * (1 - (1 - k) ** 3)); n.textContent = `${shown}°`; if (k < 1) raf = requestAnimationFrame(count); }; from === deg ? (shown = deg, n.textContent = `${deg}°`) : (raf = requestAnimationFrame(count));
+  };
+  const go = (i) => day.scrollTo({ left: i * day.clientWidth, behavior: calm.matches || Math.abs(i - now) > 1 ? 'instant' : 'smooth' });
+  day.addEventListener('scroll', () => show(Math.min(5, Math.max(0, Math.round(day.scrollLeft / day.clientWidth)))), { passive: true });
+  hours.forEach((b, i) => { b.onclick = () => go(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && hours[i + d]) { e.preventDefault(); hours[i + d].focus(); go(i + d); } }; });
+  day.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(Math.min(5, Math.max(0, now + d))); } };
+  let wide = 0; new ResizeObserver(() => { if (wide && wide !== day.clientWidth) day.scrollTo({ left: now * day.clientWidth, behavior: 'instant' }); wide = day.clientWidth; }).observe(day);
+  show(0);
+}
+</script>
+</div></article>
+<article class="g-part" id="part-feature-count"><div class="g-note"><h3>A number you can count</h3><p>For one figure that proves the point, when it is out of a hundred or can honestly be made so.</p><p><b>Not for</b> a row of four big numbers with plus signs, or a figure nobody could check.</p><p><b>Moves:</b> a window goes light or dark, 160ms, when you change the year; the street stays where it is.</p><button type="button" class="g-take" data-take="antislop component feature-count">Copy the command</button></div><div class="g-live">
+<style>
+.c-count{container-type:inline-size}
+.c-count .w{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--night,oklch(from var(--field) .24 calc(c*.7) h));color:#fff;border-radius:min(var(--radius-plate),28px)}
+.c-count h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;max-width:24ch}.c-count h3 b{display:block;font-weight:inherit;font-size:clamp(5rem,22cqi,11rem);line-height:.8;letter-spacing:-.03em;margin-bottom:.18em;font-variant-numeric:lining-nums tabular-nums}
+.c-count p{margin:0;max-width:44ch}
+.c-count .town{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1.4cqi,12px) clamp(2px,.6cqi,6px);margin:0;padding:0;list-style:none}
+.c-count .town li{--wall:oklch(from var(--field) .4 calc(c*.7) h);aspect-ratio:1/1.05;background:var(--wall);clip-path:var(--roof,polygon(0 32%,50% 0,100% 32%,100% 100%,0 100%));display:grid;place-items:center;padding-top:22%}
+.c-count .town li:nth-child(3n){--roof:polygon(0 14%,78% 14%,78% 0,92% 0,92% 14%,100% 14%,100% 100%,0 100%)}.c-count .town li:nth-child(5n+1){--roof:polygon(0 34%,0 18%,25% 18%,25% 2%,75% 2%,75% 18%,100% 18%,100% 100%,0 100%)}.c-count .town li:nth-child(7n+2){--roof:polygon(0 0,100% 26%,100% 100%,0 100%)}
+.c-count .town li::before{content:"";width:44%;aspect-ratio:1/1.1;background:oklch(from var(--wall) .28 c h);transition:background .16s linear}
+.c-count .town .lit::before{background:var(--lamp,oklch(.88 .15 88))}
+.c-count fieldset{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,5.5em));gap:4px}.c-count label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:650;border-radius:min(var(--radius-control),23px);box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer;font-variant-numeric:tabular-nums}
+.c-count input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-count label:has(:checked){background:#fff;color:#000}.c-count label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@container (min-width:46rem){.c-count .w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;column-gap:clamp(2rem,6cqi,5rem)}.c-count .town{grid-column:2;grid-row:1/4}.c-count .say{align-self:start}}
+@media (prefers-reduced-motion:reduce){.c-count .town li::before{transition:none}}
+</style>
+<div class="c-count"><div class="w">
+  <h3><b></b><span></span></h3><ol class="town" aria-hidden="true"></ol><p class="say" aria-live="polite"></p>
+  <fieldset aria-label="Year"><label><input type="radio" name="count" value="2023">2023</label><label><input type="radio" name="count" value="2024">2024</label><label><input type="radio" name="count" value="2025">2025</label><label><input type="radio" name="count" value="2026" checked>2026</label></fieldset>
+</div></div>
+<script type="module">
+const YEARS = { 2023: [71, 'One van, one driver, and a bridge that was shut from March.'], 2024: [83, 'We bought two cargo bikes and stopped using the van in the old town.'], 2025: [90, 'The night shift now starts at two instead of three.'], 2026: [94, 'The other six had it by half past eight, with a loaf on us.'] };
+for (const r of document.querySelectorAll('.c-count')) {
+  const $ = (s) => r.querySelector(s), town = $('.town'); town.innerHTML = '<li></li>'.repeat(100);
+  // Who misses out is spread over the town, and a door that was served stays served the year after.
+  const order = Array.from({ length: 100 }, (_, i) => (i * 37 + 11) % 100);
+  const draw = () => { const [n, why] = YEARS[r.querySelector(':checked').value]; $('h3 b').textContent = n; $('h3 span').textContent = 'of 100 doors had bread before seven'; $('.say').textContent = why; order.forEach((d, i) => town.children[d].classList.toggle('lit', i < n)); };
+  r.addEventListener('change', draw); draw();
+}
+</script>
+</div></article>
+<article class="g-part" id="part-feature-list"><div class="g-note"><h3>A long list, one of them shown</h3><p>For six to twelve things that all matter, where a name says most and a picture says the rest.</p><p><b>Not for</b> three things; show all three. Or a list whose pictures are all the same screenshot.</p><p><b>Moves:</b> the picture changes over 220ms where it is; on a phone the row opens to its own height.</p><button type="button" class="g-take" data-take="antislop component feature-list">Copy the command</button></div><div class="g-live">
+<style>
+.c-longlist{container-type:inline-size}
+.c-longlist .w{display:grid;gap:var(--space-4)}
+.c-longlist h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;max-width:20ch}
+.c-longlist ul{list-style:none;margin:0;padding:0}
+.c-longlist label{position:relative;display:flex;align-items:baseline;gap:var(--space-2);min-height:52px;padding:.5rem 0;border-top:1.5px solid color-mix(in oklab,currentColor 30%,transparent);cursor:pointer;color:var(--muted);font:var(--display-weight) var(--text-3)/1.2 var(--font-display);font-stretch:var(--display-stretch)}
+.c-longlist li:last-child label{border-bottom:1.5px solid color-mix(in oklab,var(--ink) 30%,transparent)}
+.c-longlist label span{margin-left:auto;font:400 var(--text-2)/1.2 var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-longlist input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-longlist label:has(:checked){color:var(--ink);border-top-color:var(--ink);box-shadow:inset 0 2px var(--ink)}.c-longlist label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+.c-longlist .open{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s var(--ease-move)}.c-longlist li:has(:checked) .open{grid-template-rows:1fr}.c-longlist .open>div{min-height:0;overflow:clip;visibility:hidden;transition:visibility .26s}.c-longlist li:has(:checked) .open>div{visibility:visible}
+.c-longlist .open p{margin:0 0 var(--space-2);max-width:42ch}.c-longlist .open img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:var(--space-3);border-radius:min(var(--radius-plate),20px)}
+.c-longlist .big{display:none}
+@media (hover:hover){.c-longlist label:hover{color:var(--ink)}}
+@container (min-width:48rem){
+  .c-longlist .w{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;column-gap:clamp(2rem,5cqi,4.5rem)}
+  .c-longlist .open img{display:none}.c-longlist .big{position:relative;display:block;grid-column:2;grid-row:1/3;min-height:30rem;overflow:clip;border-radius:min(var(--radius-plate),28px)}.c-longlist .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s linear}.c-longlist .big img.on{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.c-longlist .open,.c-longlist .open>div,.c-longlist .big img{transition:none}}
+</style>
+<div class="c-longlist"><div class="w"><h3>Seven walks that start at the same door</h3><ul></ul><div class="big" aria-hidden="true"></div></div></div>
+<script type="module">
+const WALKS = [['The red boats', '2 km', 'Flat, on planks. Push the pram, take the bread for the ducks home again.', 'place-1', 'Red kayaks on a jetty by a misty lake'], ['The round lake', '6 km', 'Once round, in the shade. The water is as cold as it looks.', 'place-3', 'A turquoise lake among fir trees, from above'], ['Above the fog', '9 km', 'Leave at five. By nine it has gone and so has the reason to come.', 'place-4', 'Hills and trees coming out of morning fog'], ['The boathouse', '11 km', 'Soup is sold from the boathouse until three, cash only.', 'place-5', 'A wooden boathouse on a lake under grey mountains'], ['Two lakes in one', '14 km', 'Best in the last hour of light, when there is no wind.', 'place-7', 'Purple evening light, mountains mirrored in a lake'], ['The white one', '19 km', 'You only look at it. Turning back at the gate is the plan.', 'place-8', 'A snow-covered mountain under a purple sky'], ['The long sand', '23 km', 'Two litres of water each, and a hat. There is nothing on the way.', 'place-9', 'Sand dunes to the horizon at sunset']];
+for (const [k, r] of [...document.querySelectorAll('.c-longlist')].entries()) {
+  const ul = r.querySelector('ul'), big = r.querySelector('.big');
+  // The address of a picture is written in full once, so whatever moves pictures about can find it.
+  const SRC = { 'place-1': '../skills/anti-slop-design-pro/assets/pictures/place-1.webp', 'place-3': '../skills/anti-slop-design-pro/assets/pictures/place-3.webp', 'place-4': '../skills/anti-slop-design-pro/assets/pictures/place-4.webp', 'place-5': '../skills/anti-slop-design-pro/assets/pictures/place-5.webp', 'place-7': '../skills/anti-slop-design-pro/assets/pictures/place-7.webp', 'place-8': '../skills/anti-slop-design-pro/assets/pictures/place-8.webp', 'place-9': '../skills/anti-slop-design-pro/assets/pictures/place-9.webp' };
+  ul.innerHTML = WALKS.map(([n, d, t, p, alt], i) => `<li><label><input type="radio" name="walk-${k}" value="${i}"${i ? '' : ' checked'}>${n}<span>${d}</span></label><div class="open"><div><p>${t}</p><img src="${SRC[p]}" alt="${alt}" loading="lazy"></div></div></li>`).join('');
+  big.innerHTML = WALKS.map(([, , , p], i) => `<img src="${SRC[p]}" alt="" class="${i ? '' : 'on'}">`).join('');
+  r.addEventListener('change', (e) => { [...big.children].forEach((im, i) => im.classList.toggle('on', i === +e.target.value)); });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-compare-wipe"><div class="g-note"><h3>Before and after, one divider</h3><p>For two states of the same object, framed the same way, that a sentence cannot show.</p><p><b>Not for</b> two different things; put them side by side.</p><p><b>Moves:</b> follows the finger exactly; no easing while dragging.</p><button type="button" class="g-take" data-take="antislop component compare-wipe">Copy the command</button></div><div class="g-live">
+<style>
+.c-wipe{--at:50%;margin:0;max-width:60rem}
+.c-wipe .frame{position:relative;overflow:clip;aspect-ratio:10/7;border-radius:var(--radius-plate);touch-action:pan-y}
+.c-wipe .side{position:absolute;inset:0;background:var(--surface);color:var(--muted)}
+.c-wipe .side+.side{background:var(--color-2,var(--field));color:var(--color-1,var(--accent));clip-path:inset(0 0 0 var(--at))}
+.c-wipe :is(svg,img){display:block;width:100%;height:100%;object-fit:cover}
+.c-wipe .wood{fill:currentColor}.c-wipe .floor{fill:color-mix(in oklab,var(--ink) 12%,transparent)}.c-wipe .gap{fill:var(--surface)}
+.c-wipe .side+.side .wood{fill:var(--color-2-ink,var(--field-ink))}
+.c-wipe .side b{position:absolute;bottom:var(--space-3);left:var(--space-3);padding:.35em .7em;background:var(--ground);color:var(--ink);font-weight:650;line-height:1.2}
+.c-wipe .side+.side b{left:auto;right:var(--space-3)}
+.c-wipe .line{position:absolute;inset:0 auto 0 var(--at);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
+.c-wipe .grip{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:52px;height:52px;translate:-50% -50%;border-radius:50%;background:var(--ink);color:var(--ground);transition:scale var(--t-press) var(--ease-out)}
+.c-wipe .grip svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.c-wipe input:active~.line .grip{scale:1.12}
+.c-wipe .frame:has(input:focus-visible) .grip{outline:3px solid var(--accent);outline-offset:3px}
+.c-wipe figcaption{margin-top:var(--space-2);max-width:60ch}
+@media (max-width:40rem){.c-wipe .frame{aspect-ratio:1}}
+@media (prefers-reduced-motion:reduce){.c-wipe .grip{transition:none}}
+</style>
+<figure class="c-wipe">
+  <div class="frame">
+    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="A kitchen chair with a spindle missing, a split seat and bare grey wood" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L289 128L284 119L281 126ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path class="gap" d="M296 222L304 222L298 238L306 262L299 262L291 240Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H306L300 316L306 320H210Z"/><path class="dust" d="M332 340L392 346L391 353L331 348ZM420 344L456 340L457 346L421 351Z"/></g></svg><b>As it came in</b></div>
+    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="The same chair with every spindle in, a whole seat and fresh paint" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L292 236H282ZM309 77H319L318 236H308ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H390V320H210Z"/></g></svg><b>Nine days later</b></div>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after" aria-valuetext="50% after">
+    <span class="line"><span class="grip"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 4L3 10l6 6M21 4l6 6-6 6"/></svg></span></span>
+  </div>
+  <figcaption>One new spindle, the seat glued and pinned, the rail replaced. Same chair, same spot on the floor.</figcaption>
+</figure>
+<script type="module">
+// Swap each drawing for a photograph taken from the same place in the same light.
+for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
 </script>
 </div></article></section>
 <section class="g-chapter" id="clocks"><header><h2>Clocks</h2><p>Every phone shows the time already. A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.</p></header>

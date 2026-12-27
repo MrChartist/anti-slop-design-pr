@@ -1,0 +1,37 @@
+<!--
+id: feature-count
+title: A number you can count
+use: one figure that proves the point, when it is out of a hundred or can honestly be made so
+not: a row of four big numbers with plus signs, or a figure nobody could check
+motion: a window goes light or dark, 160ms, when you change the year; the street stays where it is
+keys: arrows change the year; the sentence says the same as the picture
+-->
+<style>
+.c-count{container-type:inline-size}
+.c-count .w{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--night,oklch(from var(--field) .24 calc(c*.7) h));color:#fff;border-radius:min(var(--radius-plate),28px)}
+.c-count h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;max-width:24ch}.c-count h3 b{display:block;font-weight:inherit;font-size:clamp(5rem,22cqi,11rem);line-height:.8;letter-spacing:-.03em;margin-bottom:.18em;font-variant-numeric:lining-nums tabular-nums}
+.c-count p{margin:0;max-width:44ch}
+.c-count .town{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,1.4cqi,12px) clamp(2px,.6cqi,6px);margin:0;padding:0;list-style:none}
+.c-count .town li{--wall:oklch(from var(--field) .4 calc(c*.7) h);aspect-ratio:1/1.05;background:var(--wall);clip-path:var(--roof,polygon(0 32%,50% 0,100% 32%,100% 100%,0 100%));display:grid;place-items:center;padding-top:22%}
+.c-count .town li:nth-child(3n){--roof:polygon(0 14%,78% 14%,78% 0,92% 0,92% 14%,100% 14%,100% 100%,0 100%)}.c-count .town li:nth-child(5n+1){--roof:polygon(0 34%,0 18%,25% 18%,25% 2%,75% 2%,75% 18%,100% 18%,100% 100%,0 100%)}.c-count .town li:nth-child(7n+2){--roof:polygon(0 0,100% 26%,100% 100%,0 100%)}
+.c-count .town li::before{content:"";width:44%;aspect-ratio:1/1.1;background:oklch(from var(--wall) .28 c h);transition:background .16s linear}
+.c-count .town .lit::before{background:var(--lamp,oklch(.88 .15 88))}
+.c-count fieldset{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(4,minmax(0,5.5em));gap:4px}.c-count label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:650;border-radius:min(var(--radius-control),23px);box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer;font-variant-numeric:tabular-nums}
+.c-count input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-count label:has(:checked){background:#fff;color:#000}.c-count label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@container (min-width:46rem){.c-count .w{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;column-gap:clamp(2rem,6cqi,5rem)}.c-count .town{grid-column:2;grid-row:1/4}.c-count .say{align-self:start}}
+@media (prefers-reduced-motion:reduce){.c-count .town li::before{transition:none}}
+</style>
+<div class="c-count"><div class="w">
+  <h3><b></b><span></span></h3><ol class="town" aria-hidden="true"></ol><p class="say" aria-live="polite"></p>
+  <fieldset aria-label="Year"><label><input type="radio" name="count" value="2023">2023</label><label><input type="radio" name="count" value="2024">2024</label><label><input type="radio" name="count" value="2025">2025</label><label><input type="radio" name="count" value="2026" checked>2026</label></fieldset>
+</div></div>
+<script type="module">
+const YEARS = { 2023: [71, 'One van, one driver, and a bridge that was shut from March.'], 2024: [83, 'We bought two cargo bikes and stopped using the van in the old town.'], 2025: [90, 'The night shift now starts at two instead of three.'], 2026: [94, 'The other six had it by half past eight, with a loaf on us.'] };
+for (const r of document.querySelectorAll('.c-count')) {
+  const $ = (s) => r.querySelector(s), town = $('.town'); town.innerHTML = '<li></li>'.repeat(100);
+  // Who misses out is spread over the town, and a door that was served stays served the year after.
+  const order = Array.from({ length: 100 }, (_, i) => (i * 37 + 11) % 100);
+  const draw = () => { const [n, why] = YEARS[r.querySelector(':checked').value]; $('h3 b').textContent = n; $('h3 span').textContent = 'of 100 doors had bread before seven'; $('.say').textContent = why; order.forEach((d, i) => town.children[d].classList.toggle('lit', i < n)); };
+  r.addEventListener('change', draw); draw();
+}
+</script>

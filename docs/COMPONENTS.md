@@ -1,6 +1,6 @@
 # Every part of a site or an app
 
-Written by `tools/build-list.mjs`; change it there. **78 parts are made**, tested with mouse, keyboard, touch and reduced motion. 151 lines are still to be made, one group at a time.
+Written by `tools/build-list.mjs`; change it there. **83 parts are made**, tested with mouse, keyboard, touch and reduced motion. 146 lines are still to be made, one group at a time.
 
 `antislop component <id>` prints one in your tokens. All of them, working: `docs/guide.html`.
 
@@ -122,14 +122,14 @@ Written by `tools/build-list.mjs`; change it there. **78 parts are made**, teste
 - [x] Phone number, large: `ask-phone`
 - [x] Letter from a person: `ask-letter`
 
-## Cards that show a feature (1 of 6)
+## Cards that show a feature (6 of 6)
 
-- [ ] It works inside the card. From company sites
-- [ ] One picture, three close-ups. From phone makers
+- [x] It works inside the card: `feature-works`. From company sites
+- [x] One picture, looked at closely: `feature-close`. From phone makers
 - [x] Before and after: `compare-wipe`
-- [ ] A number that means something
-- [ ] Long list, one shown
-- [ ] Day in the life
+- [x] A number you can count: `feature-count`
+- [x] Long list, one shown: `feature-list`
+- [x] One thing through a day: `feature-day`
 
 ## People (1 of 5)
 

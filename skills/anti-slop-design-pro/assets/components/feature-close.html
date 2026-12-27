@@ -1,0 +1,46 @@
+<!--
+id: feature-close
+title: One picture, looked at closely
+use: a thing whose worth is in how it is made: tools, clothes, instruments, bicycles, bread
+not: a photo without enough detail to go in, or features nobody can see on the thing
+motion: the picture itself moves in to the part you chose, 520ms, so you never lose where it is
+keys: arrows choose the part; choosing The whole of it goes back out
+-->
+<style>
+.c-close{container-type:inline-size}
+.c-close .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-close .see{position:relative;aspect-ratio:1/1;overflow:clip;background:#000}
+.c-close .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;transform:translate(calc(50% - var(--x,50%)*var(--z,1)),calc(50% - var(--y,50%)*var(--z,1))) scale(var(--z,1));transition:transform .52s var(--ease-move)}
+.c-close .side{padding:clamp(1.1rem,4cqi,2.5rem);display:grid;gap:var(--space-4);align-content:center}
+.c-close h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-close fieldset{margin:0;padding:0;border:0;display:grid}
+.c-close label{position:relative;display:grid;grid-template-rows:auto 0fr;padding:.8rem 0;border-top:1.5px solid color-mix(in oklab,var(--ink) 28%,var(--surface));cursor:pointer;transition:grid-template-rows .24s var(--ease-move)}
+.c-close label:has(:checked){grid-template-rows:auto 1fr;border-top-color:var(--ink);box-shadow:inset 0 2px var(--ink)}
+.c-close label b{font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch)}
+.c-close label span{min-height:0;overflow:clip;max-width:40ch;visibility:hidden}.c-close label:has(:checked) span{visibility:visible}.c-close label span::before{content:"";display:block;height:.35rem}
+.c-close input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-close label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+@container (min-width:46rem){.c-close .w{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.c-close .see{aspect-ratio:auto;min-height:34rem}}
+@media (prefers-reduced-motion:reduce){.c-close .see img,.c-close label{transition:none}}
+</style>
+<div class="c-close"><div class="w">
+  <div class="see"><img src="pictures/helmet.webp" alt="A steel helmet with a pointed visor, made in Germany around 1535"></div>
+  <div class="side"><h3>A steel helmet, made around 1535</h3>
+    <fieldset aria-label="Look closer at">
+      <label data-x="50" data-y="50" data-z="1"><input type="radio" name="close" checked><b>The whole of it</b><span>Hammered from sheet, 25 centimetres tall.</span></label>
+      <label data-x="31" data-y="35.500" data-z="2.1"><input type="radio" name="close"><b>One slit to see through</b><span>Narrow enough to stop a point. The twisted edge below it catches a blade before it slides in.</span></label>
+      <label data-x="29" data-y="55" data-z="2.500"><input type="radio" name="close"><b>Holes to breathe</b><span>Two rows on the slope, three on the face, each punched by hand. None sits quite in line.</span></label>
+      <label data-x="85" data-y="35" data-z="3"><input type="radio" name="close"><b>One bolt it all turns on</b><span>Visor and bowl share this pivot, so the face lifts with one hand.</span></label>
+      <label data-x="62" data-y="14" data-z="2.300"><input type="radio" name="close"><b>Ridges that look like cloth</b><span>Folds in the steel, copied from the clothes of the day. They also make thin sheet stiff.</span></label>
+    </fieldset></div>
+</div></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-close')) {
+  const img = r.querySelector('.see img');
+  r.addEventListener('change', (e) => {
+    const { x, y, z } = e.target.closest('label').dataset, half = 50 / z;
+    // Never look past the edge of the picture.
+    const keep = (v) => `${Math.min(100 - half, Math.max(half, v))}%`;
+    img.style.setProperty('--x', keep(+x)); img.style.setProperty('--y', keep(+y)); img.style.setProperty('--z', z);
+  });
+}
+</script>
