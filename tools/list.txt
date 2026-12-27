@@ -287,21 +287,21 @@ It worked | | *say-done
 Something went wrong | | *say-wrong
 Coach mark | | *say-coach
 ## T. Clocks and time | clocks | Clocks | A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.
-Four faces | | clock-faces
-Flaps | | clock-flap
-Filling digits | | clock-digits
-In words | | clock-words
-World clock | | clock-world
-Daylight | | clock-daylight
-Timer | | clock-timer
-Stopwatch | | clock-stopwatch
-Countdown | | clock-until
-Seven bars | | clock-segments
-Sundial | | clock-sundial
-From when to when | | clock-hours
-Glass clock over a picture | |
-Alarm | |
-Calendar | month, week, day |
+Four faces | | *clock-faces
+Flaps | | *clock-flap
+Filling digits | | *clock-digits
+In words | | *clock-words
+World clock | | *clock-world
+Daylight | | *clock-daylight
+Timer | | *clock-timer
+Stopwatch | | *clock-stopwatch
+Countdown | | *clock-until
+Seven bars | | *clock-segments
+Sundial | | *clock-sundial
+From when to when | | *clock-hours
+Glass clock over a picture | | *clock-glass
+Alarm | | *clock-alarm
+Calendar | month, week, day | *cal-month *cal-week *cal-day
 ## U. Share and social | social | Share | Let people take a thing with them in the way they already share, and show them exactly what the other person will see.
 Share button | opens into places |
 Share sheet | |

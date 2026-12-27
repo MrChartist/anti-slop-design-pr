@@ -3,18 +3,28 @@ id: clock-words
 title: The time, said the way people say it
 use: a welcome screen, a bedside page, a children’s page, a quiet corner of a site with a voice
 not: catching a train; “nearly twenty past” is right there exactly when it must not be
-motion: only the words that changed are swapped, the old one up and out, the new one in from below, 260ms; reduced motion swaps them
+motion: only the words that changed are swapped, the old one up and out, the new one in from below, 260ms; the picture behind changes with the part of the day; reduced motion swaps them
 keys: nothing to press; it is a sentence, so it is read as one
+picture: city-4.webp, sea-3.webp, city-2.webp, sky-4.webp
 -->
 <style>
-.c-say{container-type:inline-size}
-.c-say p{margin:0;font:var(--display-weight) clamp(2.2rem,11cqi,7rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-say{container-type:inline-size;font-family:var(--font-body)}
+.c-say .scene{--on:oklch(from var(--accent) .2 .03 250);position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr;justify-items:start;align-content:space-between;gap:24px;min-height:clamp(32rem,62cqi,42rem);padding:clamp(24px,4.4cqi,48px) clamp(20px,5.4cqi,64px) clamp(18px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--on);background:#0d1226}
+.c-say .scene[data-light="2"],.c-say .scene[data-light="3"]{--on:#fff}
+.c-say img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 80%;opacity:0;transition:opacity 1.2s}.c-say img.on{opacity:1}
+.c-say .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(255 255 255/.72),rgb(255 255 255/.5) 52%,#0000 72%)}
+.c-say .scene[data-light="2"]::before,.c-say .scene[data-light="3"]::before{background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.18) 60%,#0000)}
+.c-say p{margin:0;max-width:13ch;font:var(--display-weight) clamp(2.5rem,8.2cqi,5.5rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-say .w{display:inline-block;transition:translate var(--t-panel) var(--ease-out),opacity var(--t-panel)}
-.c-say .w.key{color:var(--color-1-text,var(--accent))}
+/* The words that are the time stand solid; the rest are said more softly. */
+.c-say .w:not(.key){color:color-mix(in oklab,var(--on) 74%,#0000)}
 .c-say .w.out{translate:0 -.4em;opacity:0}.c-say .w.in{translate:0 .5em;opacity:0;transition:none}
-.c-say small{display:block;margin-top:var(--space-3);font:var(--text-2)/1.4 var(--font-body);color:var(--muted)}
+.c-say small{align-self:end;display:grid;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-size:var(--text-2);font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+@media (prefers-reduced-motion:reduce){.c-say .w,.c-say img{transition:none}}
 </style>
-<div class="c-say"><p></p><small></small></div>
+<div class="c-say"><div class="scene">
+  <img src="pictures/city-4.webp" alt="A long bridge over still water at dawn"><img src="pictures/sea-3.webp" alt="A jetty running out into a still lake"><img src="pictures/city-2.webp" alt="A city skyline at dusk"><img src="pictures/sky-4.webp" alt="The Milky Way over bare trees">
+  <p></p><small></small></div></div>
 <script type="module">
 const N = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], PAST = { 5: 'five', 10: 'ten', 15: 'quarter', 20: 'twenty', 25: 'twenty-five', 30: 'half' };
 /** Minutes to the nearest five, and which side of it we are on. */
@@ -24,11 +34,13 @@ function sentence(d) {
   return [off < 0 ? 'It is nearly' : off > 0 ? 'It is just after' : 'It is', mm === 0 ? '' : `*${to ? PAST[60 - mm] : PAST[mm]} ${to ? 'to' : 'past'}`, `*${name}`, (hour === 0 || hour === 12 ? '' : mm === 0 ? ' o’clock' : '') + tail].map((x) => x.trim()).filter(Boolean).join(' ').trim() + '.';
 }
 for (const r of document.querySelectorAll('.c-say')) {
-  const p = r.querySelector('p'); let was = '';
+  const p = r.querySelector('p'), scene = r.querySelector('.scene'), pics = [...scene.querySelectorAll('img')]; let was = '';
+  // The window behind the words shows the light there is: dawn, day, dusk or night.
+  const light = (h) => { const i = h >= 5 && h < 10 ? 0 : h >= 10 && h < 17 ? 1 : h >= 17 && h < 21 ? 2 : 3; scene.dataset.light = i; pics.forEach((e, k) => { e.classList.toggle('on', k === i); e.ariaHidden = String(k !== i); }); };
   const word = (x) => { const e = document.createElement('span'), key = x[0] === '*'; e.className = `w${key ? ' key' : ''}`; e.textContent = key ? x.slice(1) : x; return e; };
   const split = (s) => { let on = false; return s.replace(/\*([^*]+?)(?= \*| in the| at night| o’clock|\.|$)/g, (_, x) => x.split(' ').map((w) => `*${w}`).join(' ')).split(' '); };
   const draw = () => {
-    const d = new Date(), now = sentence(d);
+    const d = new Date(), now = sentence(d); light(d.getHours());
     if (now !== was) {
       const next = split(now), old = [...p.querySelectorAll('.w:not(.out)')], same = old.length === next.length;
       if (!same || !old.length) p.replaceChildren(...next.flatMap((x) => [word(x), ' ']));

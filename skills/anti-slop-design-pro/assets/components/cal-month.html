@@ -1,0 +1,113 @@
+<!--
+id: cal-month
+title: A month with what is on, a day that opens where it is
+use: a household, a club, a small venue: looking ahead a few weeks and seeing what a day holds
+not: planning by the hour; take the week or the day
+motion: a day opens under its own week in 320ms, growing from it; a new month slides in from the side it came from, 320ms
+keys: arrows move by a day or a week, Home and End the ends of the week, Page Up and Down a month, Enter opens the day, Escape closes it; a sideways swipe changes month
+picture: green-1.webp, green-4.webp, sea-2.webp, green-3.webp, one for each season
+-->
+<style>
+.c-cal-month{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-cal-month .all{display:grid;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:52rem){.c-cal-month .all{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}}
+.c-cal-month .art{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:16px;min-height:13rem;padding:24px;color:#fff;background:#17231c}
+.c-cal-month .art img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.c-cal-month .art img.on{opacity:1}
+.c-cal-month .art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.06) 40%,rgb(0 0 0/.6))}
+.c-cal-month .now b{display:block;font:var(--display-weight) 6rem/.9 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:-.04em}.c-cal-month .now span{font-weight:600;font-size:var(--text-3)}
+.c-cal-month .ahead{margin:0;padding:14px 16px;list-style:none;display:grid;gap:10px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font-size:var(--text-1);font-weight:600;line-height:1.3}.c-cal-month .ahead small{display:block;font-weight:500;font-size:inherit;opacity:.85}
+@container (max-width:51.99rem){.c-cal-month .art{grid-template-columns:auto minmax(0,1fr);align-items:end}.c-cal-month .now b{font-size:4.5rem}.c-cal-month .ahead{justify-self:end;max-width:17rem}}
+@container (max-width:30rem){.c-cal-month .art{min-height:11rem;padding:18px}.c-cal-month .ahead li:nth-child(n+3){display:none}}
+.c-cal-month .main{min-width:0;padding:clamp(14px,2.4cqi,28px) clamp(6px,2cqi,24px) clamp(10px,2cqi,22px)}
+.c-cal-month header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 6px 14px}
+.c-cal-month h2{margin:0;font:var(--display-weight) clamp(1.6rem,3.6cqi,2.3rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}.c-cal-month h2 span{color:var(--muted);font-weight:500}
+.c-cal-month .go{display:flex;gap:8px}
+.c-cal-month button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-cal-month .go button{min-width:44px;height:44px;padding:0 14px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;transition:scale .35s var(--spring)}.c-cal-month .go button:active{scale:.94;box-shadow:var(--soft-down)}.c-cal-month .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-cal-month .days,.c-cal-month .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.c-cal-month .days{padding-bottom:6px;font-size:var(--text-1);font-weight:600;color:var(--muted);text-align:center}
+.c-cal-month .grid{touch-action:pan-y;overflow:hidden}
+.c-cal-month .grid.fwd{animation:c-cal-month-fwd .32s var(--ease-out)}.c-cal-month .grid.back{animation:c-cal-month-back .32s var(--ease-out)}@keyframes c-cal-month-fwd{from{translate:40px 0;opacity:0}}@keyframes c-cal-month-back{from{translate:-40px 0;opacity:0}}
+.c-cal-month .cell{display:grid;align-content:start;justify-items:center;gap:3px;min-width:0;min-height:clamp(3.4rem,10cqi,5.6rem);padding:5px 2px;background:none;border-radius:var(--r-s);corner-shape:var(--corner);text-align:center;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,scale .35s var(--spring)}.c-cal-month .cell:active{scale:.95}
+.c-cal-month .cell b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:600}
+.c-cal-month .cell.out{color:color-mix(in oklab,var(--muted) 75%,var(--surface))}
+.c-cal-month .cell[aria-current=date] b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-cal-month .cell[aria-expanded=true]{background:var(--well);box-shadow:var(--well-edge)}
+@media (hover:hover){.c-cal-month .cell:hover{background:var(--well)}}
+.c-cal-month .cell:focus-visible,.c-cal-month .go button:focus-visible,.c-cal-month .open button:focus-visible{outline:3px solid var(--ink);outline-offset:-2px}
+.c-cal-month .ev{display:flex;gap:4px;justify-content:center}.c-cal-month .ev i{display:block;width:6px;height:6px;border-radius:50%;background:var(--k)}.c-cal-month .ev span{display:none}
+@container (min-width:44rem){.c-cal-month .cell{justify-items:stretch;padding:4px 3px}.c-cal-month .cell b{justify-self:center}.c-cal-month .ev{display:grid;gap:3px}.c-cal-month .ev i{display:none}.c-cal-month .ev span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:1px 6px;border-radius:7px;font-size:.75rem;line-height:1.5;text-align:left;font-weight:600;background:color-mix(in oklab,var(--k) 18%,var(--surface));color:var(--ink)}.c-cal-month .cell.out .ev{opacity:.55}}
+.c-cal-month .open{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease-out)}.c-cal-month .open.up{grid-template-rows:1fr}
+.c-cal-month .open>div{min-height:0;overflow:hidden}
+.c-cal-month .sheet{margin:6px 2px 10px;padding:14px 14px 14px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-cal-month .sheet header{flex-wrap:nowrap;padding:0 0 8px}.c-cal-month h3{margin:0;font:var(--display-weight) 1.25rem/1.2 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-cal-month .shut{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}.c-cal-month .shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-cal-month .sheet ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.c-cal-month .sheet li{display:grid;grid-template-columns:4px 4.4rem minmax(0,1fr);gap:12px;align-items:center;min-height:44px;padding:6px 12px 6px 8px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);font-weight:600}.c-cal-month .sheet li i{align-self:stretch;border-radius:9px;background:var(--k)}.c-cal-month .sheet li time{color:var(--muted);font-variant-numeric:tabular-nums}
+.c-cal-month .sheet p{margin:0;padding:6px 0;color:var(--muted);font-weight:500}
+.c-cal-month .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (forced-colors:active){.c-cal-month .cell[aria-current=date] b{border:2px solid Highlight}.c-cal-month .ev i{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-cal-month *{transition:none!important;animation:none!important}}
+</style>
+<div class="c-cal-month"><div class="all">
+  <div class="art"><img src="pictures/green-1.webp" alt="A path between tall pines in mist"><img src="pictures/green-4.webp" alt="A single coneflower against soft green"><img src="pictures/sea-2.webp" alt="A wide pale beach"><img src="pictures/green-3.webp" alt="A track through a field to a lone tree in mist">
+    <div class="now"><b></b><span></span></div><ul class="ahead" aria-label="Coming up"></ul></div>
+  <div class="main">
+    <header><h2></h2><div class="go"><button type="button" data-by="-1" aria-label="Month before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6 8.500 12l6 6"/></svg></button><button type="button" data-by="0">Today</button><button type="button" data-by="1" aria-label="Month after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div></header>
+    <div class="days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="grid" role="group" aria-label="Days"></div>
+  </div><span class="gone" role="status"></span>
+</div></div>
+<script type="module">
+// Sample things that come round again, so that any month has something in it. [time, what, colour, which days]
+const nth = (d, n) => Math.ceil(d.getDate() / 7) === n, last = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getDate() === 1;
+const EVENTS = [['18:30', 'Pottery', 1, (d) => d.getDay() === 2], ['09:00', 'Market', 2, (d) => d.getDay() === 6], ['19:30', 'Choir', 3, (d) => d.getDay() === 4 && nth(d, 2)], ['09:00', 'Rent goes out', 4, (d) => d.getDate() === 1], ['17:00', 'Read the meter', 5, last], ['12:30', 'Lunch at Mum’s', 2, (d) => d.getDay() === 0 && nth(d, 3)], ['All day', 'Leap day, take it off', 3, (d) => d.getMonth() === 1 && d.getDate() === 29]];
+// And a few near today.
+const NEAR = { 0: [['19:00', 'Film at the hall', 1]], 2: [['10:15', 'Dentist', 4]], 5: [['16:00', 'Boiler service', 5]], 9: [['07:40', 'Train to the coast', 1]] };
+const two = (n) => String(n).padStart(2, '0'), key = (d) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, day = (y, m, d) => new Date(y, m, d, 12), add = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n);
+// A month on from the 31st is the last day of a shorter month, never the start of the one after.
+const months = (d, n) => day(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate()));
+for (const r of document.querySelectorAll('.c-cal-month')) {
+  const lang = document.documentElement.lang || undefined, fmt = (d, o) => d.toLocaleDateString(lang, o), grid = r.querySelector('.grid'), h2 = r.querySelector('h2'), said = r.querySelector('.gone'), pics = [...r.querySelectorAll('.art img')];
+  const n = new Date(), today = day(n.getFullYear(), n.getMonth(), n.getDate()); let at = today, open = '';
+  const near = new Map(Object.entries(NEAR).map(([k, v]) => [key(add(today, +k)), v]));
+  const on = (d) => [...EVENTS.filter((e) => e[3](d)), ...(near.get(key(d)) || [])].map(([t, w, c]) => ({ t, w, k: `var(--color-${c},var(--accent))` })).sort((a, b) => a.t.localeCompare(b.t));
+  const head = () => {
+    const m = at.getMonth(), p = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0][m]; pics.forEach((e, i) => { e.classList.toggle('on', i === p); e.ariaHidden = String(i !== p); });
+    h2.innerHTML = `${fmt(at, { month: 'long' })} <span>${at.getFullYear()}</span>`;
+  };
+  const panel = (d) => { const list = on(d); return `<div class="open"><div><div class="sheet" role="region" aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}"><header><h3>${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h3><button type="button" class="shut" aria-label="Close the day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>${list.length ? `<ul>${list.map((e) => `<li style="--k:${e.k}"><i></i><time>${e.t}</time><span>${e.w}</span></li>`).join('')}</ul>` : '<p>Nothing planned. A free day.</p>'}</div></div></div>`; };
+  const draw = (focus, slide) => {
+    head(); const first = day(at.getFullYear(), at.getMonth(), 1), start = add(first, -((first.getDay() + 6) % 7)), end = new Date(at.getFullYear(), at.getMonth() + 1, 0).getDate(), weeks = Math.ceil(((first.getDay() + 6) % 7 + end) / 7);
+    grid.innerHTML = Array.from({ length: weeks }, (_, w) => `<div class="week">${Array.from({ length: 7 }, (_, i) => { const d = add(start, w * 7 + i), k = key(d), list = on(d); return `<button type="button" class="cell${d.getMonth() !== at.getMonth() ? ' out' : ''}" data-d="${k}" tabindex="${k === key(at) ? 0 : -1}" aria-expanded="${k === open}"${k === key(today) ? ' aria-current="date"' : ''} aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}${list.length ? `: ${list.map((e) => `${e.w} ${e.t}`).join(', ')}` : ''}"><b>${d.getDate()}</b><span class="ev">${list.slice(0, 2).map((e) => `<i style="--k:${e.k}"></i><span style="--k:${e.k}">${e.w}</span>`).join('')}</span></button>`; }).join('')}</div>`).join('');
+    if (open) { const c = grid.querySelector(`[data-d="${open}"]`); if (c) { c.parentNode.insertAdjacentHTML('afterend', panel(at)); grid.querySelector('.open').classList.add('up'); } }
+    if (slide) { grid.classList.remove('fwd', 'back'); void grid.offsetWidth; grid.classList.add(slide > 0 ? 'fwd' : 'back'); }
+    if (focus) grid.querySelector(`[data-d="${key(at)}"]`).focus({ preventScroll: true });
+  };
+  const goTo = (d, focus) => { const by = (d.getFullYear() - at.getFullYear()) * 12 + d.getMonth() - at.getMonth(); at = d; if (by) { open = ''; draw(focus, by); said.textContent = fmt(at, { month: 'long', year: 'numeric' }); } else { for (const c of grid.querySelectorAll('.cell')) c.tabIndex = c.dataset.d === key(at) ? 0 : -1; if (focus) grid.querySelector(`[data-d="${key(at)}"]`).focus({ preventScroll: true }); } };
+  const shut = (focus) => { const p = grid.querySelector('.open'); open = ''; for (const c of grid.querySelectorAll('[aria-expanded=true]')) c.ariaExpanded = 'false'; if (p) { p.classList.remove('up'); p.inert = true; setTimeout(() => p.remove(), 340); } if (focus) grid.querySelector(`[data-d="${key(at)}"]`).focus({ preventScroll: true }); };
+  const press = (c) => {
+    const [y, m, d] = c.dataset.d.split('-').map(Number), when = day(y, m - 1, d), k = c.dataset.d;
+    if (k === open) return shut();
+    if (when.getMonth() !== at.getMonth()) { at = when; open = k; draw(true, when < today ? -1 : 1); return; }
+    const old = grid.querySelector('.open'), week = c.parentNode, same = old?.previousElementSibling === week; at = when; open = k; goTo(when);
+    for (const x of grid.querySelectorAll('.cell')) x.ariaExpanded = String(x === c);
+    old?.remove(); week.insertAdjacentHTML('afterend', panel(when)); const p = week.nextElementSibling; if (!same) void p.offsetHeight; p.classList.add('up');
+  };
+  let from = null, swiped = false;
+  grid.addEventListener('pointerdown', (e) => { if (e.button) return; from = [e.clientX, e.clientY]; swiped = false; });
+  grid.addEventListener('pointerup', (e) => { if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; from = null; if (Math.abs(x) > 55 && Math.abs(x) > Math.abs(y) * 1.5) { swiped = true; goTo(months(at, x < 0 ? 1 : -1)); setTimeout(() => { swiped = false; }, 50); } });
+  grid.addEventListener('pointercancel', () => { from = null; });
+  grid.addEventListener('click', (e) => { if (swiped) return; if (e.target.closest('.shut')) return shut(true); const c = e.target.closest('.cell'); if (c) press(c); });
+  r.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) { e.preventDefault(); return shut(true); }
+    if (!e.target.classList.contains('cell')) return;
+    const w = (at.getDay() + 6) % 7, to = { ArrowLeft: () => add(at, -1), ArrowRight: () => add(at, 1), ArrowUp: () => add(at, -7), ArrowDown: () => add(at, 7), Home: () => add(at, -w), End: () => add(at, 6 - w), PageUp: () => months(at, e.shiftKey ? -12 : -1), PageDown: () => months(at, e.shiftKey ? 12 : 1) }[e.key];
+    if (to) { e.preventDefault(); goTo(to(), true); }
+  });
+  r.querySelector('.go').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const by = +b.dataset.by; if (by) goTo(months(at, by)); else { open = ''; const m = (today.getFullYear() - at.getFullYear()) * 12 + today.getMonth() - at.getMonth(); at = today; draw(false, m); said.textContent = fmt(at, { month: 'long', year: 'numeric' }); } });
+  r.querySelector('.now b').textContent = today.getDate(); r.querySelector('.now span').textContent = `${fmt(today, { weekday: 'long' })}, ${fmt(today, { month: 'long' })}`;
+  const coming = []; for (let i = 0; i < 40 && coming.length < 3; i++) for (const e of on(add(today, i))) if (coming.length < 3) coming.push(`<li>${e.w}<small>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : fmt(add(today, i), { weekday: 'short', day: 'numeric', month: 'short' })}, ${e.t}</small></li>`);
+  r.querySelector('.ahead').innerHTML = coming.join('');
+  draw();
+}
+</script>

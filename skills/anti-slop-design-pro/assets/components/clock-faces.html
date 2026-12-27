@@ -5,43 +5,60 @@ use: a clock on a wall, a lobby screen, a widget, a page where the hour matters;
 not: where people note the exact minute; give digits. Decoration in a header; every phone already shows the time
 motion: the second hand steps once and settles, like a real one; the minute hand creeps. With motion reduced nothing swings, it is only right
 keys: nothing to press; a screen reader hears the time in words, and is not told every second
+picture: sea-2.webp, green-3.webp
 -->
 <style>
-.c-face{container-type:inline-size}
-.c-face .all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3)}
+.c-face{container-type:inline-size;font-family:var(--font-body)}
+.c-face .all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3cqi,32px) clamp(10px,1.8cqi,20px)}
 @container (min-width:54rem){.c-face .all{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.c-face figure{margin:0;display:grid;gap:var(--space-2);grid-template-rows:auto 1fr}
-.c-face .wall{display:grid;place-items:center;padding:9%;background:var(--wall);color:var(--on);border-radius:min(var(--radius-plate),28px)}
-.c-face svg{display:block;width:100%;max-width:22rem;height:auto;overflow:visible}
-.c-face figcaption b{display:block}
-.c-face figcaption{color:var(--muted);font-size:var(--text-1);line-height:1.45;max-width:34ch}.c-face figcaption b{color:var(--ink);font-size:var(--text-2)}
-.c-face .bars{--wall:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink));--dial:var(--surface);--mark:var(--ink);--tip:var(--accent)}
-.c-face .big{--wall:var(--surface);--on:var(--ink);--mark:var(--ink);--tip:var(--accent)}
-.c-face .one{--wall:var(--color-2,var(--field));--on:var(--color-2-ink,var(--field-ink));--mark:var(--on);--tip:var(--on)}
-.c-face .works{--wall:var(--ink);--on:var(--ground);--mark:var(--ground);--tip:var(--color-3,var(--color-2,var(--ground)))}
+.c-face figure{margin:0;display:grid;gap:14px;grid-template-rows:auto 1fr;align-content:start}
+.c-face .wall{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/5;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-face .wall>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-face svg{display:block;width:82%;height:auto;overflow:visible}
+.c-face figcaption{padding:0 6px;color:var(--muted);font-size:var(--text-1);font-weight:500;line-height:1.45;max-width:34ch}.c-face figcaption b{display:block;margin-bottom:2px;color:var(--ink);font-size:var(--text-2);font-weight:600;letter-spacing:-.01em}
+/* A white clock on a plaster wall, lit from a window above. */
+.c-face .bars{--mark:oklch(from var(--accent) .2 .012 260);--tip:var(--accent)}
+.c-face .bars .wall{background:radial-gradient(90% 60% at 34% 0%,rgb(255 255 255/.75),#0000 70%),linear-gradient(170deg,color-mix(in oklab,var(--surface),var(--ink) 4%),color-mix(in oklab,var(--surface),var(--ink) 17%))}
+/* A pane of glass on the shore. */
+.c-face .big{--mark:#fff;--tip:oklch(from var(--accent) .82 .15 70)}
+.c-face .big .wall>img{object-position:62% 60%}
+.c-face .big svg{width:88%;aspect-ratio:1;padding:2%;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-face .one{--mark:oklch(from var(--accent) .28 .03 70);--tip:oklch(from var(--accent) .36 .08 45)}
+.c-face .one .wall>img{object-position:30% 50%;filter:saturate(1.1) brightness(.92)}
+.c-face .works{--mark:#fff;--tip:oklch(from var(--accent) .74 .17 50)}
+.c-face .works .wall{background:radial-gradient(80% 55% at 50% 0%,rgb(255 255 255/.14),#0000 72%),linear-gradient(oklch(from var(--accent) .2 .012 260),oklch(from var(--accent) .11 .008 260));--on:#fff}
 .c-face .hand{transform-box:view-box;transform-origin:50% 50%;rotate:calc(var(--a)*1deg)}
 .c-face .s{transition:rotate 180ms cubic-bezier(.3,2.2,.5,1)}
 .c-face text{fill:var(--mark);text-anchor:middle;dominant-baseline:central;font-family:var(--font-display);font-weight:var(--display-weight);font-variant-numeric:tabular-nums}
+@media (forced-colors:active){.c-face svg{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-face .s{transition:none}}
 </style>
 <div class="c-face"><div class="all">
   <figure class="bars"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Bars</b>Read across a hall without a single number.</figcaption></figure>
-  <figure class="big"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Four numbers</b>The type is the design. Use a face with good figures.</figcaption></figure>
-  <figure class="one"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>One hand</b>It goes round once a day. For a garden, a hotel, a slow Sunday.</figcaption></figure>
+  <figure class="big"><div class="wall"><img src="pictures/sea-2.webp" alt="A pale beach with low surf"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Four numbers</b>The type is the design. Use a face with good figures.</figcaption></figure>
+  <figure class="one"><div class="wall"><img src="pictures/green-3.webp" alt="A track through a misty field to a lone tree"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>One hand</b>It goes round once a day. For a garden, a hotel, a slow Sunday.</figcaption></figure>
   <figure class="works"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Minutes first</b>The long hand has the dial to itself. The hour is a word in a window.</figcaption></figure>
 </div></div>
 <script type="module">
 const at = (n, of, r) => { const a = n / of * 2 * Math.PI; return [100 + r * Math.sin(a), 100 - r * Math.cos(a)]; }, turn = (n, of) => `rotate(${n / of * 360} 100 100)`;
-const marks = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join(''), bar = (w, y1, y2, fill = 'var(--mark)') => `<rect x="${100 - w / 2}" y="${y1}" width="${w}" height="${y2 - y1}" fill="${fill}"/>`;
+const marks = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
+// Light comes from above: every case and hand drops its shadow downwards, whichever way the hand points.
+const grad = (id, stops, x = 0) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x}" y2="1">${stops.map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const lift = (k, body, d = 3) => `<g style="filter:drop-shadow(0 ${d}px ${d * .8}px rgb(0 0 0/.36))"><g class="hand ${k}">${body}</g></g>`, line = (y1, y2, w, c = 'var(--mark)') => `<path d="M100 ${y1}V${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const pin = (c, r = 5.5) => `<circle cx="100" cy="100" r="${r}" fill="${c}"/><circle cx="100" cy="100" r="${r / 2.6}" fill="rgb(0 0 0/.55)"/>`;
+// A dial in a round metal case: the rim catches the light at the top, the dial sits a step down inside it.
+const cased = (id, rim, face) => `<defs>${grad(`${id}-rim`, rim)}${grad(`${id}-face`, face)}${grad(`${id}-in`, ['rgb(0 0 0/.42)', 'rgb(0 0 0/0)', 'rgb(255 255 255/.5)'])}</defs><circle cx="100" cy="100" r="99" fill="url(#${id}-rim)" style="filter:drop-shadow(0 12px 12px rgb(0 0 0/.32))"/><circle cx="100" cy="100" r="92" fill="url(#${id}-face)"/><circle cx="100" cy="100" r="92" fill="none" stroke="url(#${id}-in)" stroke-width="2.4"/>`;
+const tone = (l, c = .008, h = 260) => `oklch(from var(--accent) ${l} ${c} ${h})`, STEEL = ['#fff', tone(.76), tone(.92)], GOLD = ['oklch(from var(--accent) .93 .06 85)', 'oklch(from var(--accent) .68 .09 75)', 'oklch(from var(--accent) .84 .08 82)'], BLACK = [tone(.56), tone(.14), tone(.34)];
 const DRAW = {
-  bars: () => `<circle cx="100" cy="100" r="99" fill="var(--dial)"/>${marks(60, (i) => `<g transform="${turn(i, 60)}">${i % 5 ? bar(2.4, 7, 14) : bar(7, 7, 31)}</g>`)}<g class="hand h"><path d="M93.500 122h13l-1.500-79h-10z" fill="var(--mark)"/></g><g class="hand m"><path d="M94.500 122h11l-2-111h-7z" fill="var(--mark)"/></g><g class="hand s"><path d="M100 126V42" stroke="var(--tip)" stroke-width="2.600"/><circle cx="100" cy="33" r="8" fill="none" stroke="var(--tip)" stroke-width="3.600"/><circle cx="100" cy="100" r="4" fill="var(--tip)"/></g>`,
-  big: () => `${[12, 3, 6, 9].map((n, i) => { const [x, y] = at(i, 4, i % 2 ? 78 : 73); return `<text x="${x}" y="${y}" font-size="62">${n}</text>`; }).join('')}<g class="hand h"><path d="M100 108V58" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/></g><g class="hand m"><path d="M100 108V20" stroke="var(--mark)" stroke-width="3" stroke-linecap="round"/></g><g class="hand s"><path d="M100 118V12" stroke="var(--tip)" stroke-width="1.500"/><circle cx="100" cy="100" r="5" fill="var(--tip)"/></g>`,
-  one: () => `${marks(96, (i) => `<g transform="${turn(i, 96)}">${bar(i % 4 ? 0.7 : 1.4, 4, i % 4 ? 9 : 15)}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 74); return `<text x="${x}" y="${y}" font-size="${i % 3 ? 11 : 17}">${(i * 2 + 12) % 24 || 24}</text>`; })}<g class="hand d"><path d="M98.800 6h2.400l3.300 94a4.500 4.500 0 1 1-9 0z" fill="var(--mark)"/></g>`,
-  works: () => `${marks(60, (i) => `<g transform="${turn(i, 60)}">${bar(i % 5 ? 1 : 2.6, 4, i % 5 ? 10 : 15)}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 74); return `<text x="${x}" y="${y}" font-size="12">${String(i * 5 || 60)}</text>`; })}<text class="hour" x="100" y="65" font-size="17"></text><g transform="translate(76 114) scale(.24)">${marks(12, (i) => `<g transform="${turn(i, 12)}">${bar(5, 4, 22)}</g>`)}<g class="hand s"><path d="M100 118V16" stroke="var(--tip)" stroke-width="8" stroke-linecap="round"/></g></g><g class="hand m"><path d="M100 100V12" stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="var(--mark)"/></g>`,
+  bars: (id) => `${cased(id, STEEL, [tone(.965, .004), '#fff'])}${marks(60, (i) => `<g transform="${turn(i, 60)}">${i % 5 ? line(13, 17, 1.3) : line(14, i % 15 ? 27 : 33, i % 15 ? 4.2 : 6)}</g>`)}${lift('h', line(112, 52, 8))}${lift('m', line(114, 22, 5), 4)}${lift('s', `${line(128, 16, 1.6, 'var(--tip)')}<circle cx="100" cy="122" r="4" fill="var(--tip)"/>${pin('var(--tip)', 5)}`, 6)}`,
+  big: () => `${[12, 3, 6, 9].map((n, i) => { const [x, y] = at(i, 4, i % 2 ? 72 : 68); return `<text x="${x}" y="${y}" font-size="54">${n}</text>`; }).join('')}${marks(12, (i) => i % 3 ? `<g transform="${turn(i, 12)}">${line(13, 19, 3, 'rgb(255 255 255/.62)')}</g>` : '')}${lift('h', `${line(100, 88, 3)}${line(88, 55, 9.5)}`)}${lift('m', `${line(100, 88, 3)}${line(88, 24, 6.5)}`, 4)}${lift('s', `${line(120, 16, 1.6, 'var(--tip)')}${pin('var(--tip)', 4.5)}`, 6)}`,
+  one: (id) => `${cased(id, GOLD, ['oklch(from var(--accent) .975 .012 85)', 'oklch(from var(--accent) .93 .03 80)'])}${marks(96, (i) => `<g transform="${turn(i, 96)}">${line(12, i % 4 ? 16 : 21, i % 4 ? .6 : 1.3)}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 66); return `<text x="${x}" y="${y}" font-size="${i % 3 ? 9.5 : 15}">${(i * 2 + 12) % 24 || 24}</text>`; })}${lift('d', `<path d="M99.1 16h1.8l3.6 84a4.5 4.5 0 1 1-9 0z" fill="var(--tip)"/><circle cx="100" cy="122" r="6.5" fill="var(--tip)"/><path d="M100 100v20" stroke="var(--tip)" stroke-width="2.4"/>`, 4)}${pin('url(#' + id + '-rim)', 7)}`,
+  works: (id) => `${cased(id, BLACK, [tone(.21, .012), tone(.12)])}${marks(60, (i) => `<g transform="${turn(i, 60)}">${line(12, i % 5 ? 15 : 20, i % 5 ? .8 : 2.4, i % 5 ? 'rgb(255 255 255/.45)' : '#fff')}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 67); return `<text x="${x}" y="${y}" font-size="11">${String(i * 5 || 60)}</text>`; })}<rect x="72" y="52" width="56" height="23" rx="11.5" fill="rgb(0 0 0/.55)" stroke="rgb(255 255 255/.16)" stroke-width=".8"/><text class="hour" x="100" y="64" font-size="13"></text><circle cx="100" cy="134" r="22" fill="rgb(0 0 0/.4)" stroke="rgb(255 255 255/.14)" stroke-width=".8"/><g transform="translate(76 110) scale(.24)">${marks(12, (i) => `<g transform="${turn(i, 12)}">${line(8, 20, 5, 'rgb(255 255 255/.6)')}</g>`)}<g class="hand s">${line(122, 20, 6, 'var(--tip)')}${pin('var(--tip)', 10)}</g></g>${lift('m', `${line(114, 17, 4.2, 'var(--tip)')}${pin('var(--tip)', 7)}`, 4)}`,
 };
 const HOUR = ['Twelve', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'];
+let serial = 0;
 for (const root of document.querySelectorAll('.c-face')) {
-  for (const f of root.querySelectorAll('figure')) f.querySelector('svg').innerHTML = DRAW[f.className]();
+  for (const f of root.querySelectorAll('figure')) f.querySelector('svg').innerHTML = DRAW[f.className](`clock-faces-${serial++}`);
   let said = '', turns = {};
   const set = (k, a) => { const before = turns[k]; if (before !== undefined) while (a < before - 1e-6) a += 360; turns[k] = a; for (const e of root.querySelectorAll(`.${k}`)) e.style.setProperty('--a', a.toFixed(3)); }; // never backwards past twelve
   const draw = () => {

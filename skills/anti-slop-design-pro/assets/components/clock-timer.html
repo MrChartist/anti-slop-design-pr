@@ -5,28 +5,38 @@ use: a stretch of time somebody waits through and can feel: tea, a lesson, a tes
 not: a deadline days away, or urgency invented to sell; a timer that restarts on reload is a lie
 motion: the wedge follows the finger, then shrinks by itself; at the end it empties and says so. With motion reduced it moves once a minute, or every second in the last one
 keys: arrows a minute, Page Up and Down five, Home and End the ends; Enter starts and pauses; the end is announced, the seconds are not
+picture: food-2.webp
 -->
 <style>
-.c-timer{container-type:inline-size;max-width:44rem}
-.c-timer .all{display:grid;gap:var(--space-4) var(--space-5);justify-items:center}
-@container (min-width:34rem){.c-timer .all{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}}
-.c-timer .face{position:relative;width:min(20rem,100cqi);aspect-ratio:1;border-radius:50%;background:var(--surface);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
+.c-timer{container-type:inline-size;font-family:var(--font-body)}
+.c-timer .all{--dial:oklch(from var(--accent) .975 .006 85);--cut:oklch(from var(--accent) .24 .02 60);--hue:oklch(from var(--accent) .64 .19 38);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(24px,4cqi,56px);justify-items:center;align-items:center;padding:clamp(26px,5cqi,60px) clamp(14px,4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#15100d}
+.c-timer .all>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-timer .all::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0/.34)}
+@container (min-width:44rem){.c-timer .all{grid-template-columns:auto minmax(0,1fr)}}
+/* A kitchen timer: a thick enamel disc, a red segment under it, and a knob for the hand. */
+.c-timer .face{position:relative;width:min(23rem,100cqi - 40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff,var(--dial) 62%);box-shadow:inset 0 2px 1px #fff,inset 0 -4px 8px rgb(0 0 0/.18),0 0 0 7px oklch(from var(--dial) .9 c h),0 3px 0 7px oklch(from var(--dial) .72 c h),0 30px 40px 4px rgb(0 0 0/.55);margin:8px 7px 12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
 .c-timer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.c-timer .wedge{fill:var(--color-1,var(--accent))}.c-timer .marks{stroke:var(--ink);stroke-width:1.2}.c-timer text{fill:var(--ink);font:650 9px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
-.c-timer .wedge{stroke:var(--surface);stroke-width:0}.c-timer .nub{fill:var(--ground);stroke:var(--ink);stroke-width:2.5}
-.c-timer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.c-timer .face:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
-.c-timer .n{font:var(--display-weight) var(--text-5)/1 var(--font-display);font-size:min(var(--text-5),30cqi);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
-.c-timer p{margin:var(--space-1) 0 var(--space-3);color:var(--muted);min-height:1.5em}
-.c-timer .do{display:flex;gap:var(--space-2)}
-.c-timer button{min-height:48px;padding:0 1.2em;border:0;border-radius:var(--radius-control);font:inherit;font-weight:650;cursor:pointer;background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));transition:box-shadow var(--t-press)}
-.c-timer .go{min-width:7.5em;background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000)}
-.c-timer button:active{translate:0 var(--btn-drop,1px);box-shadow:var(--key-down,inset 0 0 0 2.5px var(--ink))}.c-timer .go:active{box-shadow:var(--btn-down,0 0 #0000)}.c-timer button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-timer.over .face{background:var(--color-1,var(--accent))}.c-timer.over :is(text,.marks){fill:var(--color-1-ink,var(--accent-ink));stroke:none}
-@media (prefers-reduced-motion:reduce){.c-timer button{transition:none;translate:none!important}}
+.c-timer .wedge{fill:var(--hue);filter:drop-shadow(0 1px 1px rgb(0 0 0/.3))}.c-timer .marks{stroke:var(--cut);stroke-width:1;stroke-linecap:round}.c-timer .marks:nth-child(5n+1){stroke-width:2}.c-timer text{fill:var(--cut);font:600 9.5px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c-timer .nub{fill:#fff;stroke:var(--hue);stroke-width:3.5;filter:drop-shadow(0 2px 2px rgb(0 0 0/.4))}
+.c-timer .knob{position:absolute;inset:32%;border-radius:50%;pointer-events:none;background:linear-gradient(170deg,#fff,oklch(from var(--dial) .86 c h));box-shadow:inset 0 2px 1px #fff,inset 0 -3px 4px rgb(0 0 0/.16),0 0 0 .5px rgb(0 0 0/.18),0 4px 6px rgb(0 0 0/.2),0 16px 22px -4px rgb(0 0 0/.42)}
+.c-timer .knob::before{content:"";position:absolute;inset:0;rotate:var(--turn,0deg);border-radius:50%;background:linear-gradient(var(--hue),var(--hue)) 50% 10%/7px 24% no-repeat}
+.c-timer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.c-timer .face:has(:focus-visible){outline:3px solid #fff;outline-offset:12px}
+.c-timer .pane{justify-self:stretch;max-width:26rem;padding:clamp(22px,3cqi,32px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);text-align:center}
+@container (max-width:43.99rem){.c-timer .pane{justify-self:center;width:100%;box-sizing:border-box}}
+.c-timer .n{font:var(--display-weight) clamp(4rem,11cqi,6.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-timer p{margin:6px 0 22px;font-weight:600;min-height:1.5em}
+.c-timer .do{display:flex;gap:12px}
+.c-timer button{flex:1;min-height:56px;padding:0 1em;border:0;border-radius:min(var(--radius-control),99px);font:inherit;font-weight:600;cursor:pointer;color:#fff;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 0 1px 0 rgb(255 255 255/.45);white-space:nowrap;transition:scale .35s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-timer .go{background:#fff;color:#141414;box-shadow:inset 0 -2px 4px rgb(0 0 0/.14),0 12px 24px -10px rgb(0 0 0/.6)}
+.c-timer button:active{scale:.96}.c-timer button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-timer .go[aria-disabled=true]{opacity:.6}
+.c-timer.over .face{background:var(--hue)}.c-timer.over :is(text,.marks){fill:#fff;stroke:none}.c-timer.over .marks{stroke:#fff}
+@media (prefers-reduced-transparency:reduce){.c-timer .pane{background:rgb(0 0 0/.85)}}
+@media (forced-colors:active){.c-timer .wedge{fill:Highlight}.c-timer .face{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-timer button{transition:none}}
 </style>
-<div class="c-timer"><div class="all">
-  <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="wedge"/><g class="ticks"></g><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
-  <div><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
+<div class="c-timer"><div class="all"><img src="pictures/food-2.webp" alt="Loaves on a floured dark table">
+  <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="wedge"/><g class="ticks"></g></svg><div class="knob"></div><svg viewBox="0 0 200 200" aria-hidden="true" style="pointer-events:none"><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
+  <div class="pane"><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
 </div></div>
 <script type="module">
 for (const r of document.querySelectorAll('.c-timer')) {
@@ -37,7 +47,7 @@ for (const r of document.querySelectorAll('.c-timer')) {
   const until = () => new Date(Date.now() + left).toLocaleTimeString(document.documentElement.lang || undefined, { hour: 'numeric', minute: '2-digit' });
   const paint = () => {
     let ms = Math.max(0, left); if (calm.matches && end && ms > 60000) ms = Math.ceil(ms / 60000) * 60000; const f = ms / 3600000, a = f * 2 * Math.PI, x = 100 + 65 * Math.sin(a), y = 100 - 65 * Math.cos(a);
-    wedge.setAttribute('d', f >= 1 ? 'M100 35a65 65 0 1 1-.01 0z' : f <= 0 ? '' : `M100 100V35A65 65 0 ${f > 0.5 ? 1 : 0} 1 ${x} ${y}z`); nub.setAttribute('cx', x); nub.setAttribute('cy', y);
+    wedge.setAttribute('d', f >= 1 ? 'M100 35a65 65 0 1 1-.01 0z' : f <= 0 ? '' : `M100 100V35A65 65 0 ${f > 0.5 ? 1 : 0} 1 ${x} ${y}z`); nub.setAttribute('cx', x); nub.setAttribute('cy', y); face.style.setProperty('--turn', `${f * 360}deg`);
     const s = Math.ceil(Math.max(0, left) / 1000), t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (n.textContent !== t) { n.textContent = t; if (end) document.title = `${t} left`; }
   };
   const stop = () => { cancelAnimationFrame(frame); clearInterval(bell); end = 0; document.title = title; };

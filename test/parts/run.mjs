@@ -18,6 +18,7 @@ for (const s of readdirSync(new URL('./', import.meta.url), { withFileTypes: tru
 const jobs = [];
 for (const set of Object.keys(WEAR)) for (const f of readdirSync(new URL(`./${set}/`, import.meta.url))) {
   let got; try { got = (await import(`./${set}/${f}`)).default; } catch (e) { console.log(`FAIL test/parts/${set}/${f} cannot be read: ${e.message}`); process.exitCode = 1; continue; }
+  if (!got) continue; // a helper, not a set of checks
   const file = f.replace('.mjs', '');
   // [part, name, context options, (page, ok, context) => …]
   if (typeof got === 'function') for (const [name, o, run] of got({ PH })) jobs.push([set, name.includes(': ') && file === 'all' ? name.split(': ')[0] : file === 'all' ? name : file, name, o, (p, ok) => run({ p, ok, w: (ms) => p.waitForTimeout(ms), act: (fn) => p.evaluate(fn), shot() {}, k: async (...ks) => { for (const x of ks) await p.keyboard.press(x); }, active: () => p.evaluate(() => { const a = document.activeElement; return a === document.body ? 'BODY' : (a.getAttribute('aria-label') || a.textContent).trim().replace(/\s+/g, ' '); }) })]);

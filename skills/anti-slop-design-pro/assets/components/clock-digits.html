@@ -7,14 +7,20 @@ motion: the colour rises through the figures once a minute and starts again; the
 keys: nothing to press; read as plain time, never announced
 -->
 <style>
-.c-dig{container-type:inline-size}
-.c-dig .wall{padding:clamp(1rem,4cqi,2.5rem);background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink));border-radius:min(var(--radius-plate),28px)}
-.c-dig .t{position:relative;display:block;width:max-content;max-width:100%;margin-inline:auto;font:var(--display-weight) min(30cqi,19rem)/.95 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums}
-.c-dig .layer{display:flex;overflow:hidden}.c-dig .layer>span{display:grid;overflow:clip}.c-dig .layer>span>*{grid-area:1/1;transition:translate var(--t-spring) var(--ease-move)}
-.c-dig .low{opacity:.5}
-.c-dig .full{position:absolute;inset:0;clip-path:inset(calc(100% - var(--up)*100%) 0 0 0);transition:clip-path 1s linear}
+.c-dig{container-type:inline-size;font-family:var(--font-body)}
+.c-dig .wall{--warm:oklch(from var(--accent) .72 .17 45);--light:oklch(from var(--accent) .9 .11 80);position:relative;overflow:hidden;display:grid;gap:clamp(22px,6cqi,64px);padding:clamp(30px,8cqi,96px) clamp(16px,4.4cqi,52px) clamp(16px,3cqi,32px);color:#fff;background:radial-gradient(80% 90% at 50% -20%,oklch(from var(--accent) .34 .03 265),#0000 70%),linear-gradient(oklch(from var(--accent) .19 .02 265),oklch(from var(--accent) .12 .014 265));border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-dig .t{position:relative;display:block;width:max-content;max-width:100%;margin-inline:auto;font:var(--display-weight) min(34cqi,21rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums}
+.c-dig .layer{display:flex;align-items:stretch;overflow:hidden}.c-dig .layer>span{display:grid;overflow:clip;padding:.04em 0}.c-dig .layer>span>*{grid-area:1/1;text-box:trim-both cap alphabetic;transition:translate var(--t-spring) var(--ease-move)}
+.c-dig .sep{padding-inline:.02em}
+/* The empty figures are cut into the dark; the light rises in them and has a bright skin. */
+.c-dig .low{color:rgb(255 255 255/.085);filter:drop-shadow(0 1px 0 rgb(255 255 255/.14))}
+.c-dig .full{position:absolute;inset:0;clip-path:inset(calc(100% - var(--up)*100%) -10px -10px -10px);transition:clip-path 1s linear}
+.c-dig .full>span>*{color:#0000;background:linear-gradient(0deg,oklch(from var(--warm) .62 c calc(h - 18)),var(--warm) calc(var(--up)*100% - 22%),var(--light) calc(var(--up)*100% - 3%),#fff calc(var(--up)*100%));-webkit-background-clip:text;background-clip:text}
 .c-dig .t.start .full{transition:none}
-.c-dig p{display:flex;justify-content:space-between;gap:var(--space-3);margin:var(--space-3) 0 0;font-size:var(--text-2)}.c-dig p span+span{text-align:right}
+.c-dig p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;font-size:var(--text-2);font-weight:600}
+.c-dig p span{display:grid;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:rgb(255 255 255/.08);box-shadow:inset 0 1px 0 rgb(255 255 255/.16),inset 0 0 0 .5px rgb(255 255 255/.14),0 10px 20px -12px rgb(0 0 0/.8);font-variant-numeric:tabular-nums}
+@container (max-width:30rem){.c-dig p{font-size:var(--text-1)}.c-dig p span{padding:0 14px}}
+@media (forced-colors:active){.c-dig .full>span>*{color:Highlight;background:none}.c-dig .low{color:GrayText}}
 @media (prefers-reduced-motion:reduce){.c-dig .full,.c-dig .layer>span>*{transition:none}}
 </style>
 <div class="c-dig"><div class="wall"><time class="t"><span class="layer low"></span><span class="layer full" aria-hidden="true"></span></time><p><span data-day></span><span data-left></span></p></div></div>
@@ -26,7 +32,7 @@ for (const r of document.querySelectorAll('.c-dig')) {
   const draw = () => {
     const d = new Date(), s = d.getSeconds(), now = `${two(d.getHours())}:${two(d.getMinutes())}`;
     if (now !== was) {
-      layers.forEach((l) => [...now].forEach((c, i) => { const cell = l.children[i]; if (was[i] === c) return; const n = document.createElement('i'); n.style.fontStyle = 'normal'; n.textContent = c; const old = cell.lastElementChild; cell.append(n); if (!old) return; if (calm.matches) return old.remove(); n.style.translate = '0 100%'; void n.offsetHeight; n.style.translate = '0 0'; old.style.translate = '0 -100%'; setTimeout(() => old.remove(), 500); }));
+      layers.forEach((l) => [...now].forEach((c, i) => { const cell = l.children[i]; cell.classList.toggle('sep', c === ':'); if (was[i] === c) return; const n = document.createElement('i'); n.style.fontStyle = 'normal'; n.textContent = c; const old = cell.lastElementChild; cell.append(n); if (!old) return; if (calm.matches) return old.remove(); n.style.translate = '0 100%'; void n.offsetHeight; n.style.translate = '0 0'; old.style.translate = '0 -100%'; setTimeout(() => old.remove(), 500); }));
       was = now; t.dateTime = now; t.ariaLabel = now; r.querySelector('[data-day]').textContent = d.toLocaleDateString(document.documentElement.lang || undefined, { weekday: 'long', day: 'numeric', month: 'long' });
       const left = 60 - d.getMinutes(); r.querySelector('[data-left]').textContent = left === 60 ? 'On the hour' : `${left} min to ${two((d.getHours() + 1) % 24)}:00`;
     }

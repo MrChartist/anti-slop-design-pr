@@ -12668,41 +12668,57 @@ for (const r of document.querySelectorAll('.c-say-coach')) {
 <section class="g-chapter" id="clocks"><header><h2>Clocks and time</h2><p>A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.</p></header>
 <article class="g-part" id="part-clock-faces"><div class="g-note"><h3>Four faces for one time</h3><p>For a clock on a wall, a lobby screen, a widget, a page where the hour matters; take one face.</p><p><b>Not for</b> where people note the exact minute; give digits. Decoration in a header; every phone already shows the time.</p><p><b>Moves:</b> the second hand steps once and settles, like a real one; the minute hand creeps. With motion reduced nothing swings, it is only right.</p><button type="button" class="g-take" data-take="antislop component clock-faces">Copy the command</button></div><div class="g-live">
 <style>
-.c-face{container-type:inline-size}
-.c-face .all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3)}
+.c-face{container-type:inline-size;font-family:var(--font-body)}
+.c-face .all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3cqi,32px) clamp(10px,1.8cqi,20px)}
 @container (min-width:54rem){.c-face .all{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.c-face figure{margin:0;display:grid;gap:var(--space-2);grid-template-rows:auto 1fr}
-.c-face .wall{display:grid;place-items:center;padding:9%;background:var(--wall);color:var(--on);border-radius:min(var(--radius-plate),28px)}
-.c-face svg{display:block;width:100%;max-width:22rem;height:auto;overflow:visible}
-.c-face figcaption b{display:block}
-.c-face figcaption{color:var(--muted);font-size:var(--text-1);line-height:1.45;max-width:34ch}.c-face figcaption b{color:var(--ink);font-size:var(--text-2)}
-.c-face .bars{--wall:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink));--dial:var(--surface);--mark:var(--ink);--tip:var(--accent)}
-.c-face .big{--wall:var(--surface);--on:var(--ink);--mark:var(--ink);--tip:var(--accent)}
-.c-face .one{--wall:var(--color-2,var(--field));--on:var(--color-2-ink,var(--field-ink));--mark:var(--on);--tip:var(--on)}
-.c-face .works{--wall:var(--ink);--on:var(--ground);--mark:var(--ground);--tip:var(--color-3,var(--color-2,var(--ground)))}
+.c-face figure{margin:0;display:grid;gap:14px;grid-template-rows:auto 1fr;align-content:start}
+.c-face .wall{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/5;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-face .wall>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-face svg{display:block;width:82%;height:auto;overflow:visible}
+.c-face figcaption{padding:0 6px;color:var(--muted);font-size:var(--text-1);font-weight:500;line-height:1.45;max-width:34ch}.c-face figcaption b{display:block;margin-bottom:2px;color:var(--ink);font-size:var(--text-2);font-weight:600;letter-spacing:-.01em}
+/* A white clock on a plaster wall, lit from a window above. */
+.c-face .bars{--mark:oklch(from var(--accent) .2 .012 260);--tip:var(--accent)}
+.c-face .bars .wall{background:radial-gradient(90% 60% at 34% 0%,rgb(255 255 255/.75),#0000 70%),linear-gradient(170deg,color-mix(in oklab,var(--surface),var(--ink) 4%),color-mix(in oklab,var(--surface),var(--ink) 17%))}
+/* A pane of glass on the shore. */
+.c-face .big{--mark:#fff;--tip:oklch(from var(--accent) .82 .15 70)}
+.c-face .big .wall>img{object-position:62% 60%}
+.c-face .big svg{width:88%;aspect-ratio:1;padding:2%;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-face .one{--mark:oklch(from var(--accent) .28 .03 70);--tip:oklch(from var(--accent) .36 .08 45)}
+.c-face .one .wall>img{object-position:30% 50%;filter:saturate(1.1) brightness(.92)}
+.c-face .works{--mark:#fff;--tip:oklch(from var(--accent) .74 .17 50)}
+.c-face .works .wall{background:radial-gradient(80% 55% at 50% 0%,rgb(255 255 255/.14),#0000 72%),linear-gradient(oklch(from var(--accent) .2 .012 260),oklch(from var(--accent) .11 .008 260));--on:#fff}
 .c-face .hand{transform-box:view-box;transform-origin:50% 50%;rotate:calc(var(--a)*1deg)}
 .c-face .s{transition:rotate 180ms cubic-bezier(.3,2.2,.5,1)}
 .c-face text{fill:var(--mark);text-anchor:middle;dominant-baseline:central;font-family:var(--font-display);font-weight:var(--display-weight);font-variant-numeric:tabular-nums}
+@media (forced-colors:active){.c-face svg{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-face .s{transition:none}}
 </style>
 <div class="c-face"><div class="all">
   <figure class="bars"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Bars</b>Read across a hall without a single number.</figcaption></figure>
-  <figure class="big"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Four numbers</b>The type is the design. Use a face with good figures.</figcaption></figure>
-  <figure class="one"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>One hand</b>It goes round once a day. For a garden, a hotel, a slow Sunday.</figcaption></figure>
+  <figure class="big"><div class="wall"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-2.webp" alt="A pale beach with low surf"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Four numbers</b>The type is the design. Use a face with good figures.</figcaption></figure>
+  <figure class="one"><div class="wall"><img src="../skills/anti-slop-design-pro/assets/pictures/green-3.webp" alt="A track through a misty field to a lone tree"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>One hand</b>It goes round once a day. For a garden, a hotel, a slow Sunday.</figcaption></figure>
   <figure class="works"><div class="wall"><svg viewBox="0 0 200 200" role="img"></svg></div><figcaption><b>Minutes first</b>The long hand has the dial to itself. The hour is a word in a window.</figcaption></figure>
 </div></div>
 <script type="module">
 const at = (n, of, r) => { const a = n / of * 2 * Math.PI; return [100 + r * Math.sin(a), 100 - r * Math.cos(a)]; }, turn = (n, of) => `rotate(${n / of * 360} 100 100)`;
-const marks = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join(''), bar = (w, y1, y2, fill = 'var(--mark)') => `<rect x="${100 - w / 2}" y="${y1}" width="${w}" height="${y2 - y1}" fill="${fill}"/>`;
+const marks = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join('');
+// Light comes from above: every case and hand drops its shadow downwards, whichever way the hand points.
+const grad = (id, stops, x = 0) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x}" y2="1">${stops.map((c, i) => `<stop offset="${i / (stops.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const lift = (k, body, d = 3) => `<g style="filter:drop-shadow(0 ${d}px ${d * .8}px rgb(0 0 0/.36))"><g class="hand ${k}">${body}</g></g>`, line = (y1, y2, w, c = 'var(--mark)') => `<path d="M100 ${y1}V${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const pin = (c, r = 5.5) => `<circle cx="100" cy="100" r="${r}" fill="${c}"/><circle cx="100" cy="100" r="${r / 2.6}" fill="rgb(0 0 0/.55)"/>`;
+// A dial in a round metal case: the rim catches the light at the top, the dial sits a step down inside it.
+const cased = (id, rim, face) => `<defs>${grad(`${id}-rim`, rim)}${grad(`${id}-face`, face)}${grad(`${id}-in`, ['rgb(0 0 0/.42)', 'rgb(0 0 0/0)', 'rgb(255 255 255/.5)'])}</defs><circle cx="100" cy="100" r="99" fill="url(#${id}-rim)" style="filter:drop-shadow(0 12px 12px rgb(0 0 0/.32))"/><circle cx="100" cy="100" r="92" fill="url(#${id}-face)"/><circle cx="100" cy="100" r="92" fill="none" stroke="url(#${id}-in)" stroke-width="2.4"/>`;
+const tone = (l, c = .008, h = 260) => `oklch(from var(--accent) ${l} ${c} ${h})`, STEEL = ['#fff', tone(.76), tone(.92)], GOLD = ['oklch(from var(--accent) .93 .06 85)', 'oklch(from var(--accent) .68 .09 75)', 'oklch(from var(--accent) .84 .08 82)'], BLACK = [tone(.56), tone(.14), tone(.34)];
 const DRAW = {
-  bars: () => `<circle cx="100" cy="100" r="99" fill="var(--dial)"/>${marks(60, (i) => `<g transform="${turn(i, 60)}">${i % 5 ? bar(2.4, 7, 14) : bar(7, 7, 31)}</g>`)}<g class="hand h"><path d="M93.500 122h13l-1.500-79h-10z" fill="var(--mark)"/></g><g class="hand m"><path d="M94.500 122h11l-2-111h-7z" fill="var(--mark)"/></g><g class="hand s"><path d="M100 126V42" stroke="var(--tip)" stroke-width="2.600"/><circle cx="100" cy="33" r="8" fill="none" stroke="var(--tip)" stroke-width="3.600"/><circle cx="100" cy="100" r="4" fill="var(--tip)"/></g>`,
-  big: () => `${[12, 3, 6, 9].map((n, i) => { const [x, y] = at(i, 4, i % 2 ? 78 : 73); return `<text x="${x}" y="${y}" font-size="62">${n}</text>`; }).join('')}<g class="hand h"><path d="M100 108V58" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/></g><g class="hand m"><path d="M100 108V20" stroke="var(--mark)" stroke-width="3" stroke-linecap="round"/></g><g class="hand s"><path d="M100 118V12" stroke="var(--tip)" stroke-width="1.500"/><circle cx="100" cy="100" r="5" fill="var(--tip)"/></g>`,
-  one: () => `${marks(96, (i) => `<g transform="${turn(i, 96)}">${bar(i % 4 ? 0.7 : 1.4, 4, i % 4 ? 9 : 15)}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 74); return `<text x="${x}" y="${y}" font-size="${i % 3 ? 11 : 17}">${(i * 2 + 12) % 24 || 24}</text>`; })}<g class="hand d"><path d="M98.800 6h2.400l3.300 94a4.500 4.500 0 1 1-9 0z" fill="var(--mark)"/></g>`,
-  works: () => `${marks(60, (i) => `<g transform="${turn(i, 60)}">${bar(i % 5 ? 1 : 2.6, 4, i % 5 ? 10 : 15)}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 74); return `<text x="${x}" y="${y}" font-size="12">${String(i * 5 || 60)}</text>`; })}<text class="hour" x="100" y="65" font-size="17"></text><g transform="translate(76 114) scale(.24)">${marks(12, (i) => `<g transform="${turn(i, 12)}">${bar(5, 4, 22)}</g>`)}<g class="hand s"><path d="M100 118V16" stroke="var(--tip)" stroke-width="8" stroke-linecap="round"/></g></g><g class="hand m"><path d="M100 100V12" stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="var(--mark)"/></g>`,
+  bars: (id) => `${cased(id, STEEL, [tone(.965, .004), '#fff'])}${marks(60, (i) => `<g transform="${turn(i, 60)}">${i % 5 ? line(13, 17, 1.3) : line(14, i % 15 ? 27 : 33, i % 15 ? 4.2 : 6)}</g>`)}${lift('h', line(112, 52, 8))}${lift('m', line(114, 22, 5), 4)}${lift('s', `${line(128, 16, 1.6, 'var(--tip)')}<circle cx="100" cy="122" r="4" fill="var(--tip)"/>${pin('var(--tip)', 5)}`, 6)}`,
+  big: () => `${[12, 3, 6, 9].map((n, i) => { const [x, y] = at(i, 4, i % 2 ? 72 : 68); return `<text x="${x}" y="${y}" font-size="54">${n}</text>`; }).join('')}${marks(12, (i) => i % 3 ? `<g transform="${turn(i, 12)}">${line(13, 19, 3, 'rgb(255 255 255/.62)')}</g>` : '')}${lift('h', `${line(100, 88, 3)}${line(88, 55, 9.5)}`)}${lift('m', `${line(100, 88, 3)}${line(88, 24, 6.5)}`, 4)}${lift('s', `${line(120, 16, 1.6, 'var(--tip)')}${pin('var(--tip)', 4.5)}`, 6)}`,
+  one: (id) => `${cased(id, GOLD, ['oklch(from var(--accent) .975 .012 85)', 'oklch(from var(--accent) .93 .03 80)'])}${marks(96, (i) => `<g transform="${turn(i, 96)}">${line(12, i % 4 ? 16 : 21, i % 4 ? .6 : 1.3)}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 66); return `<text x="${x}" y="${y}" font-size="${i % 3 ? 9.5 : 15}">${(i * 2 + 12) % 24 || 24}</text>`; })}${lift('d', `<path d="M99.1 16h1.8l3.6 84a4.5 4.5 0 1 1-9 0z" fill="var(--tip)"/><circle cx="100" cy="122" r="6.5" fill="var(--tip)"/><path d="M100 100v20" stroke="var(--tip)" stroke-width="2.4"/>`, 4)}${pin('url(#' + id + '-rim)', 7)}`,
+  works: (id) => `${cased(id, BLACK, [tone(.21, .012), tone(.12)])}${marks(60, (i) => `<g transform="${turn(i, 60)}">${line(12, i % 5 ? 15 : 20, i % 5 ? .8 : 2.4, i % 5 ? 'rgb(255 255 255/.45)' : '#fff')}</g>`)}${marks(12, (i) => { const [x, y] = at(i, 12, 67); return `<text x="${x}" y="${y}" font-size="11">${String(i * 5 || 60)}</text>`; })}<rect x="72" y="52" width="56" height="23" rx="11.5" fill="rgb(0 0 0/.55)" stroke="rgb(255 255 255/.16)" stroke-width=".8"/><text class="hour" x="100" y="64" font-size="13"></text><circle cx="100" cy="134" r="22" fill="rgb(0 0 0/.4)" stroke="rgb(255 255 255/.14)" stroke-width=".8"/><g transform="translate(76 110) scale(.24)">${marks(12, (i) => `<g transform="${turn(i, 12)}">${line(8, 20, 5, 'rgb(255 255 255/.6)')}</g>`)}<g class="hand s">${line(122, 20, 6, 'var(--tip)')}${pin('var(--tip)', 10)}</g></g>${lift('m', `${line(114, 17, 4.2, 'var(--tip)')}${pin('var(--tip)', 7)}`, 4)}`,
 };
 const HOUR = ['Twelve', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'];
+let serial = 0;
 for (const root of document.querySelectorAll('.c-face')) {
-  for (const f of root.querySelectorAll('figure')) f.querySelector('svg').innerHTML = DRAW[f.className]();
+  for (const f of root.querySelectorAll('figure')) f.querySelector('svg').innerHTML = DRAW[f.className](`clock-faces-${serial++}`);
   let said = '', turns = {};
   const set = (k, a) => { const before = turns[k]; if (before !== undefined) while (a < before - 1e-6) a += 360; turns[k] = a; for (const e of root.querySelectorAll(`.${k}`)) e.style.setProperty('--a', a.toFixed(3)); }; // never backwards past twelve
   const draw = () => {
@@ -12718,27 +12734,36 @@ for (const root of document.querySelectorAll('.c-face')) {
 </div></article>
 <article class="g-part" id="part-clock-flap"><div class="g-note"><h3>Flaps that fall</h3><p>For the one time or the few departures a room looks up at: a station, a lobby, a bakery’s next batch.</p><p><b>Not for</b> numbers that change every second, or a phone held in the hand.</p><p><b>Moves:</b> only the flap that changes falls, 420ms, the top half first and then the bottom; reduced motion changes it at once.</p><button type="button" class="g-take" data-take="antislop component clock-flap">Copy the command</button></div><div class="g-live">
 <style>
-.c-flap{container-type:inline-size}
-.c-flap .board{--case:oklch(from var(--color-1,var(--accent)) .19 min(c,.035) h);--card:oklch(from var(--case) .3 c h);display:grid;gap:var(--space-4);padding:clamp(1rem,5cqi,2.75rem);background:var(--case);color:oklch(from var(--case) .97 .01 h);border-radius:min(var(--radius-plate),28px)}
-.c-flap .clock{display:flex;gap:.06em;font:var(--display-weight) min(25cqi,13rem)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
-.c-flap .clock>i{width:.12em}
-.c-flap .flap{position:relative;flex:1;height:1.28em;perspective:4em}
-.c-flap .half{position:absolute;inset-inline:0;height:calc(50% - 1px);overflow:hidden;background:var(--card);border-radius:.05em .05em 0 0;backface-visibility:hidden}
-.c-flap .half.low{bottom:0;border-radius:0 0 .05em .05em}
-.c-flap .half b{position:absolute;inset-inline:0;top:0;height:1.28em;display:grid;place-items:center;font-weight:inherit}.c-flap .low b{top:auto;bottom:0}.c-flap u{display:block;text-decoration:none;text-box:trim-both cap alphabetic}
+.c-flap{container-type:inline-size;font-family:var(--font-body)}
+.c-flap .board{--card:oklch(from var(--accent) .25 .012 60);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,44px);padding:clamp(16px,4.4cqi,52px);color:#fff;background:#14100e;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-flap .board>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-flap .board::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.46),rgb(0 0 0/.24) 50%,rgb(0 0 0/.5))}
+/* The drum: one dark case that holds the four stacks of cards. */
+.c-flap .case{padding:clamp(10px,2.4cqi,28px);border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--card) .2 c h),oklch(from var(--card) .12 c h));box-shadow:inset 0 1px 0 rgb(255 255 255/.26),inset 0 -2px 3px rgb(0 0 0/.5),0 2px 3px rgb(0 0 0/.4),0 36px 60px -24px rgb(0 0 0/.85)}
+.c-flap .clock{display:flex;gap:clamp(4px,1cqi,12px);font:var(--display-weight) min(24cqi,13rem)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-flap .clock>i{width:.1em}
+.c-flap .flap{position:relative;flex:1;height:1.2em;perspective:4em;filter:drop-shadow(0 .05em .05em rgb(0 0 0/.55))}
+/* The hinge: a gap right through, and the two pins the card swings on. */
+.c-flap .flap::before,.c-flap .flap::after{content:"";position:absolute;z-index:3;top:50%;width:.028em;height:.11em;translate:0 -50%;border-radius:.01em;background:linear-gradient(#fff,oklch(from var(--card) .5 c h) 40%,#000);opacity:.75}
+.c-flap .flap::before{left:0}.c-flap .flap::after{right:0}
+.c-flap .half{position:absolute;inset-inline:0;height:calc(50% - 1px);overflow:hidden;background:linear-gradient(oklch(from var(--card) .34 c h),oklch(from var(--card) .24 c h));box-shadow:inset 0 1px 0 rgb(255 255 255/.22);border-radius:.08em .08em .015em .015em;backface-visibility:hidden}
+.c-flap .half.low{bottom:0;border-radius:.015em .015em .08em .08em;background:linear-gradient(oklch(from var(--card) .2 c h),oklch(from var(--card) .27 c h));box-shadow:inset 0 1px 0 rgb(255 255 255/.14),inset 0 -.012em 0 rgb(255 255 255/.1),inset 0 -.03em 0 rgb(0 0 0/.35)}
+.c-flap .half b{position:absolute;inset-inline:0;top:0;height:1.2em;display:grid;place-items:center;font-weight:inherit;color:oklch(from var(--card) .96 .012 85)}.c-flap .low b{top:auto;bottom:0}.c-flap u{display:block;text-decoration:none;text-box:trim-both cap alphabetic}
 .c-flap .turn{transform-origin:50% calc(100% + 1px);z-index:2}.c-flap .turn.low{transform-origin:50% -1px}
 .c-flap .turn.go{animation:c-flap-a 210ms cubic-bezier(.5,0,1,.6) forwards}.c-flap .turn.low.go{transform:rotateX(90deg);animation:c-flap-b 210ms 210ms cubic-bezier(.2,.6,.4,1.15) forwards}
 @keyframes c-flap-a{to{transform:rotateX(-90deg);filter:brightness(.55)}}@keyframes c-flap-b{from{transform:rotateX(90deg);filter:brightness(1.4)}to{transform:rotateX(0)}}
-.c-flap table{width:100%;border-collapse:collapse;font-size:clamp(1rem,2.6cqi,1.4rem);font-variant-numeric:tabular-nums}
-.c-flap caption{text-align:left;padding-bottom:var(--space-2);opacity:.8}
-.c-flap td{padding:.55em .6em .55em 0;border-top:1px solid var(--card)}.c-flap td:first-child{width:4.5em;font-weight:650}.c-flap td:last-child{text-align:right;padding-right:0}
-.c-flap tr:first-child td:last-child{color:oklch(from var(--color-2,var(--accent)) max(.8,l) c h);font-weight:650}
+.c-flap .next{justify-self:center;width:min(100%,46rem);box-sizing:border-box;padding:clamp(14px,2.4cqi,24px) clamp(14px,2.6cqi,28px) 4px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:clamp(.9375rem,2.2cqi,1.1875rem);font-weight:500;font-variant-numeric:tabular-nums}
+.c-flap table{width:100%;border-collapse:collapse}
+.c-flap caption{text-align:left;padding:0 0 8px;font:var(--display-weight) clamp(1.35rem,3cqi,1.8rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-flap td{padding:.8em .6em .8em 0;border-top:1px solid rgb(255 255 255/.18)}.c-flap tr:first-child td{border-top:0}.c-flap td:first-child{width:4.2em;font-weight:600}.c-flap td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.c-flap tr:first-child td:last-child{font-weight:600}.c-flap tr:first-child td:last-child::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:oklch(from var(--accent) .82 .16 70);vertical-align:.1em}
 .c-flap .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-transparency:reduce){.c-flap .next{background:rgb(0 0 0/.86)}}
 @media (prefers-reduced-motion:reduce){.c-flap .turn{display:none}}
 </style>
-<div class="c-flap"><div class="board">
-  <div><time class="say"></time><div class="clock" aria-hidden="true"></div></div>
-  <table data-every="25" data-from="6:10" data-until="22:40"><caption>Next out of the oven</caption><tbody></tbody></table>
+<div class="c-flap"><div class="board"><img src="../skills/anti-slop-design-pro/assets/pictures/food-2.webp" alt="Loaves and rolls on a floured dark table">
+  <div class="case"><time class="say"></time><div class="clock" aria-hidden="true"></div></div>
+  <div class="next"><table data-every="25" data-from="6:10" data-until="22:40"><caption>Next out of the oven</caption><tbody></tbody></table></div>
 </div></div>
 <script type="module">
 const WHAT = ['Sourdough', 'Rye with caraway', 'Seeded tin', 'Morning rolls', 'Olive'], two = (n) => String(n).padStart(2, '0');
@@ -12763,14 +12788,20 @@ for (const r of document.querySelectorAll('.c-flap')) {
 </div></article>
 <article class="g-part" id="part-clock-digits"><div class="g-note"><h3>Digits that fill as the minute passes</h3><p>For a time that has to be exact and seen from across the room: a studio, a kitchen, an exam.</p><p><b>Not for</b> several on one page, or beside the thing people came to read; it moves all day.</p><p><b>Moves:</b> the colour rises through the figures once a minute and starts again; the digit that changes slides up 380ms. Reduced motion moves the level once every ten seconds and nothing slides.</p><button type="button" class="g-take" data-take="antislop component clock-digits">Copy the command</button></div><div class="g-live">
 <style>
-.c-dig{container-type:inline-size}
-.c-dig .wall{padding:clamp(1rem,4cqi,2.5rem);background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink));border-radius:min(var(--radius-plate),28px)}
-.c-dig .t{position:relative;display:block;width:max-content;max-width:100%;margin-inline:auto;font:var(--display-weight) min(30cqi,19rem)/.95 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums}
-.c-dig .layer{display:flex;overflow:hidden}.c-dig .layer>span{display:grid;overflow:clip}.c-dig .layer>span>*{grid-area:1/1;transition:translate var(--t-spring) var(--ease-move)}
-.c-dig .low{opacity:.5}
-.c-dig .full{position:absolute;inset:0;clip-path:inset(calc(100% - var(--up)*100%) 0 0 0);transition:clip-path 1s linear}
+.c-dig{container-type:inline-size;font-family:var(--font-body)}
+.c-dig .wall{--warm:oklch(from var(--accent) .72 .17 45);--light:oklch(from var(--accent) .9 .11 80);position:relative;overflow:hidden;display:grid;gap:clamp(22px,6cqi,64px);padding:clamp(30px,8cqi,96px) clamp(16px,4.4cqi,52px) clamp(16px,3cqi,32px);color:#fff;background:radial-gradient(80% 90% at 50% -20%,oklch(from var(--accent) .34 .03 265),#0000 70%),linear-gradient(oklch(from var(--accent) .19 .02 265),oklch(from var(--accent) .12 .014 265));border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-dig .t{position:relative;display:block;width:max-content;max-width:100%;margin-inline:auto;font:var(--display-weight) min(34cqi,21rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums}
+.c-dig .layer{display:flex;align-items:stretch;overflow:hidden}.c-dig .layer>span{display:grid;overflow:clip;padding:.04em 0}.c-dig .layer>span>*{grid-area:1/1;text-box:trim-both cap alphabetic;transition:translate var(--t-spring) var(--ease-move)}
+.c-dig .sep{padding-inline:.02em}
+/* The empty figures are cut into the dark; the light rises in them and has a bright skin. */
+.c-dig .low{color:rgb(255 255 255/.085);filter:drop-shadow(0 1px 0 rgb(255 255 255/.14))}
+.c-dig .full{position:absolute;inset:0;clip-path:inset(calc(100% - var(--up)*100%) -10px -10px -10px);transition:clip-path 1s linear}
+.c-dig .full>span>*{color:#0000;background:linear-gradient(0deg,oklch(from var(--warm) .62 c calc(h - 18)),var(--warm) calc(var(--up)*100% - 22%),var(--light) calc(var(--up)*100% - 3%),#fff calc(var(--up)*100%));-webkit-background-clip:text;background-clip:text}
 .c-dig .t.start .full{transition:none}
-.c-dig p{display:flex;justify-content:space-between;gap:var(--space-3);margin:var(--space-3) 0 0;font-size:var(--text-2)}.c-dig p span+span{text-align:right}
+.c-dig p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;font-size:var(--text-2);font-weight:600}
+.c-dig p span{display:grid;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:rgb(255 255 255/.08);box-shadow:inset 0 1px 0 rgb(255 255 255/.16),inset 0 0 0 .5px rgb(255 255 255/.14),0 10px 20px -12px rgb(0 0 0/.8);font-variant-numeric:tabular-nums}
+@container (max-width:30rem){.c-dig p{font-size:var(--text-1)}.c-dig p span{padding:0 14px}}
+@media (forced-colors:active){.c-dig .full>span>*{color:Highlight;background:none}.c-dig .low{color:GrayText}}
 @media (prefers-reduced-motion:reduce){.c-dig .full,.c-dig .layer>span>*{transition:none}}
 </style>
 <div class="c-dig"><div class="wall"><time class="t"><span class="layer low"></span><span class="layer full" aria-hidden="true"></span></time><p><span data-day></span><span data-left></span></p></div></div>
@@ -12782,7 +12813,7 @@ for (const r of document.querySelectorAll('.c-dig')) {
   const draw = () => {
     const d = new Date(), s = d.getSeconds(), now = `${two(d.getHours())}:${two(d.getMinutes())}`;
     if (now !== was) {
-      layers.forEach((l) => [...now].forEach((c, i) => { const cell = l.children[i]; if (was[i] === c) return; const n = document.createElement('i'); n.style.fontStyle = 'normal'; n.textContent = c; const old = cell.lastElementChild; cell.append(n); if (!old) return; if (calm.matches) return old.remove(); n.style.translate = '0 100%'; void n.offsetHeight; n.style.translate = '0 0'; old.style.translate = '0 -100%'; setTimeout(() => old.remove(), 500); }));
+      layers.forEach((l) => [...now].forEach((c, i) => { const cell = l.children[i]; cell.classList.toggle('sep', c === ':'); if (was[i] === c) return; const n = document.createElement('i'); n.style.fontStyle = 'normal'; n.textContent = c; const old = cell.lastElementChild; cell.append(n); if (!old) return; if (calm.matches) return old.remove(); n.style.translate = '0 100%'; void n.offsetHeight; n.style.translate = '0 0'; old.style.translate = '0 -100%'; setTimeout(() => old.remove(), 500); }));
       was = now; t.dateTime = now; t.ariaLabel = now; r.querySelector('[data-day]').textContent = d.toLocaleDateString(document.documentElement.lang || undefined, { weekday: 'long', day: 'numeric', month: 'long' });
       const left = 60 - d.getMinutes(); r.querySelector('[data-left]').textContent = left === 60 ? 'On the hour' : `${left} min to ${two((d.getHours() + 1) % 24)}:00`;
     }
@@ -12793,16 +12824,25 @@ for (const r of document.querySelectorAll('.c-dig')) {
 }
 </script>
 </div></article>
-<article class="g-part" id="part-clock-words"><div class="g-note"><h3>The time, said the way people say it</h3><p>For a welcome screen, a bedside page, a children’s page, a quiet corner of a site with a voice.</p><p><b>Not for</b> catching a train; “nearly twenty past” is right there exactly when it must not be.</p><p><b>Moves:</b> only the words that changed are swapped, the old one up and out, the new one in from below, 260ms; reduced motion swaps them.</p><button type="button" class="g-take" data-take="antislop component clock-words">Copy the command</button></div><div class="g-live">
+<article class="g-part" id="part-clock-words"><div class="g-note"><h3>The time, said the way people say it</h3><p>For a welcome screen, a bedside page, a children’s page, a quiet corner of a site with a voice.</p><p><b>Not for</b> catching a train; “nearly twenty past” is right there exactly when it must not be.</p><p><b>Moves:</b> only the words that changed are swapped, the old one up and out, the new one in from below, 260ms; the picture behind changes with the part of the day; reduced motion swaps them.</p><button type="button" class="g-take" data-take="antislop component clock-words">Copy the command</button></div><div class="g-live">
 <style>
-.c-say{container-type:inline-size}
-.c-say p{margin:0;font:var(--display-weight) clamp(2.2rem,11cqi,7rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-say{container-type:inline-size;font-family:var(--font-body)}
+.c-say .scene{--on:oklch(from var(--accent) .2 .03 250);position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr;justify-items:start;align-content:space-between;gap:24px;min-height:clamp(32rem,62cqi,42rem);padding:clamp(24px,4.4cqi,48px) clamp(20px,5.4cqi,64px) clamp(18px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--on);background:#0d1226}
+.c-say .scene[data-light="2"],.c-say .scene[data-light="3"]{--on:#fff}
+.c-say img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 80%;opacity:0;transition:opacity 1.2s}.c-say img.on{opacity:1}
+.c-say .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(255 255 255/.72),rgb(255 255 255/.5) 52%,#0000 72%)}
+.c-say .scene[data-light="2"]::before,.c-say .scene[data-light="3"]::before{background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.18) 60%,#0000)}
+.c-say p{margin:0;max-width:13ch;font:var(--display-weight) clamp(2.5rem,8.2cqi,5.5rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-say .w{display:inline-block;transition:translate var(--t-panel) var(--ease-out),opacity var(--t-panel)}
-.c-say .w.key{color:var(--color-1-text,var(--accent))}
+/* The words that are the time stand solid; the rest are said more softly. */
+.c-say .w:not(.key){color:color-mix(in oklab,var(--on) 74%,#0000)}
 .c-say .w.out{translate:0 -.4em;opacity:0}.c-say .w.in{translate:0 .5em;opacity:0;transition:none}
-.c-say small{display:block;margin-top:var(--space-3);font:var(--text-2)/1.4 var(--font-body);color:var(--muted)}
+.c-say small{align-self:end;display:grid;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-size:var(--text-2);font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+@media (prefers-reduced-motion:reduce){.c-say .w,.c-say img{transition:none}}
 </style>
-<div class="c-say"><p></p><small></small></div>
+<div class="c-say"><div class="scene">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/city-4.webp" alt="A long bridge over still water at dawn"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-3.webp" alt="A jetty running out into a still lake"><img src="../skills/anti-slop-design-pro/assets/pictures/city-2.webp" alt="A city skyline at dusk"><img src="../skills/anti-slop-design-pro/assets/pictures/sky-4.webp" alt="The Milky Way over bare trees">
+  <p></p><small></small></div></div>
 <script type="module">
 const N = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], PAST = { 5: 'five', 10: 'ten', 15: 'quarter', 20: 'twenty', 25: 'twenty-five', 30: 'half' };
 /** Minutes to the nearest five, and which side of it we are on. */
@@ -12812,11 +12852,13 @@ function sentence(d) {
   return [off < 0 ? 'It is nearly' : off > 0 ? 'It is just after' : 'It is', mm === 0 ? '' : `*${to ? PAST[60 - mm] : PAST[mm]} ${to ? 'to' : 'past'}`, `*${name}`, (hour === 0 || hour === 12 ? '' : mm === 0 ? ' o’clock' : '') + tail].map((x) => x.trim()).filter(Boolean).join(' ').trim() + '.';
 }
 for (const r of document.querySelectorAll('.c-say')) {
-  const p = r.querySelector('p'); let was = '';
+  const p = r.querySelector('p'), scene = r.querySelector('.scene'), pics = [...scene.querySelectorAll('img')]; let was = '';
+  // The window behind the words shows the light there is: dawn, day, dusk or night.
+  const light = (h) => { const i = h >= 5 && h < 10 ? 0 : h >= 10 && h < 17 ? 1 : h >= 17 && h < 21 ? 2 : 3; scene.dataset.light = i; pics.forEach((e, k) => { e.classList.toggle('on', k === i); e.ariaHidden = String(k !== i); }); };
   const word = (x) => { const e = document.createElement('span'), key = x[0] === '*'; e.className = `w${key ? ' key' : ''}`; e.textContent = key ? x.slice(1) : x; return e; };
   const split = (s) => { let on = false; return s.replace(/\*([^*]+?)(?= \*| in the| at night| o’clock|\.|$)/g, (_, x) => x.split(' ').map((w) => `*${w}`).join(' ')).split(' '); };
   const draw = () => {
-    const d = new Date(), now = sentence(d);
+    const d = new Date(), now = sentence(d); light(d.getHours());
     if (now !== was) {
       const next = split(now), old = [...p.querySelectorAll('.w:not(.out)')], same = old.length === next.length;
       if (!same || !old.length) p.replaceChildren(...next.flatMap((x) => [word(x), ' ']));
@@ -12831,26 +12873,31 @@ for (const r of document.querySelectorAll('.c-say')) {
 </div></article>
 <article class="g-part" id="part-clock-world"><div class="g-note"><h3>One moment in every place</h3><p>For people in two to six time zones choosing one moment: a call, a launch, a phone line’s hours.</p><p><b>Not for</b> a row of round clocks named after capitals; nobody can compare those.</p><p><b>Moves:</b> one line follows the finger across every place at once and snaps to the quarter hour; let go and press Now to return.</p><button type="button" class="g-take" data-take="antislop component clock-world">Copy the command</button></div><div class="g-live">
 <style>
-.c-world{container-type:inline-size;--night:oklch(from var(--color-1,var(--accent)) .19 min(c,.035) h)}
-.c-world .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--space-3);margin-bottom:var(--space-4)}
-.c-world h3{margin:0;font:var(--display-weight) var(--text-4)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;min-height:2.2em;max-width:20ch;display:grid;align-items:end}
-.c-world button{min-height:46px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));font:inherit;font-weight:650;cursor:pointer}.c-world button:active{translate:0 var(--btn-drop,1px);box-shadow:var(--key-down,inset 0 0 0 2.5px var(--ink))}.c-world button[hidden]{display:block;visibility:hidden}
-.c-world .all{position:relative;display:grid;gap:3px;touch-action:pan-y}
-.c-world .row{display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:stretch}
-.c-world .who{display:grid;align-content:center;padding:.55rem .6rem .55rem 0;line-height:1.25}.c-world .who b{font-weight:650}.c-world .who span{font-variant-numeric:tabular-nums;color:var(--muted)}.c-world .who span b{color:var(--ink);font-size:1.2em}
-.c-world .band{display:grid;grid-template-columns:repeat(96,minmax(0,1fr));min-height:4rem;overflow:hidden}.c-world .row:first-child .band{border-radius:min(var(--radius-control),14px) min(var(--radius-control),14px) 0 0}.c-world .row:last-of-type .band{border-radius:0 0 min(var(--radius-control),14px) min(var(--radius-control),14px)}
-.c-world .band i{background:var(--night)}.c-world .band .up{background:color-mix(in oklab,var(--color-1,var(--accent)),var(--surface) 62%)}.c-world .band .work{background:var(--color-1,var(--accent))}
-.c-world .line{position:absolute;inset-block:-6px;left:calc(9.5rem + (100% - 9.5rem)*var(--x));width:0;pointer-events:none}.c-world .line::before{content:"";position:absolute;inset-block:0;left:-2.5px;width:5px;background:var(--ground);box-shadow:0 0 0 1.5px var(--ink)}
-.c-world input{position:absolute;inset:0 0 0 9.5rem;width:calc(100% - 9.5rem);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.c-world{container-type:inline-size;--night:oklch(from var(--accent) .24 .055 275);--up:oklch(from var(--accent) .84 .1 68);--work:oklch(from var(--accent) .8 .11 235);font-family:var(--font-body)}
+.c-world .top{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:start;align-items:start;gap:16px;min-height:clamp(17rem,34cqi,23rem);padding:clamp(22px,4cqi,44px) clamp(18px,3.6cqi,40px) 76px;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#141130}
+.c-world .top>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.c-world .top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.12) 62%,#0000)}
+.c-world h3{margin:0;max-width:17ch;font:var(--display-weight) clamp(1.75rem,5cqi,3.2rem)/1.04 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-world button{min-width:5.5rem;min-height:46px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-world button:active{scale:.95}.c-world button[hidden]{display:block;visibility:hidden}.c-world button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-world .sheet{position:relative;margin:-52px clamp(8px,2.2cqi,26px) 0;padding:clamp(14px,2.4cqi,28px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-world .all{position:relative;display:grid;gap:8px;touch-action:pan-y}
+.c-world .row{display:grid;grid-template-columns:10rem minmax(0,1fr);align-items:stretch}
+.c-world .who{display:grid;align-content:center;padding:0 .6rem 0 .2rem;line-height:1.25}.c-world .who b{font-weight:600}.c-world .who span{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;font-size:var(--text-1)}.c-world .who span b{color:var(--ink);font-size:1.55rem;letter-spacing:-.02em;margin-right:2px}
+.c-world .band{min-height:4rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--sky);box-shadow:inset 0 1px 0 rgb(255 255 255/.34),inset 0 -8px 14px -10px rgb(0 0 0/.45),inset 0 0 0 .5px rgb(0 0 0/.2)}
+/* The moment: one bar of glass through every day, with a knob to take hold of. */
+.c-world .line{position:absolute;inset-block:-10px -4px;left:calc(10rem + (100% - 10rem)*var(--x));width:0;pointer-events:none}.c-world .line::before{content:"";position:absolute;inset-block:0;left:-3px;width:6px;border-radius:99px;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.34),0 2px 10px rgb(0 0 0/.45)}
+.c-world .line::after{content:"";position:absolute;left:-11px;top:-8px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff 40%,color-mix(in oklab,#fff,#000 12%));box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 3px 8px rgb(0 0 0/.4)}
+.c-world input{position:absolute;inset:0 0 0 10rem;width:calc(100% - 10rem);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .c-world .all:has(:focus-visible) .line::before{outline:3px solid var(--accent);outline-offset:3px}
-.c-world .key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin:var(--space-3) 0 0;padding:0;list-style:none;font-size:var(--text-1)}.c-world .key i{display:inline-block;width:1.1em;height:1.1em;margin-right:.45em;vertical-align:-.18em;background:var(--k)}
-@container (max-width:34rem){.c-world .row{grid-template-columns:minmax(0,1fr)}.c-world .who{display:flex;justify-content:space-between;align-items:baseline;padding:.7rem 0 .3rem}.c-world .who{position:relative;z-index:1;background:var(--ground)}.c-world .band{min-height:2.6rem;border-radius:0!important}.c-world .line{left:calc(100%*var(--x))}.c-world input{inset:0;width:100%}}
-@media (prefers-reduced-motion:reduce){.c-world button{translate:none!important}}
+.c-world .key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin:16px 0 0;padding:0 2px;list-style:none;font-size:var(--text-1);font-weight:500;color:var(--muted)}.c-world .key i{display:inline-block;width:18px;height:11px;margin-right:.5em;border-radius:99px;background:var(--k);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.25)}
+@container (max-width:34rem){.c-world .sheet{background:var(--surface)}.c-world .row{grid-template-columns:minmax(0,1fr)}.c-world .all{gap:6px}.c-world .who{display:flex;justify-content:space-between;align-items:baseline;padding:.3rem 2px .25rem;position:relative;z-index:1;background:var(--surface);border-radius:8px}.c-world .band{min-height:2.6rem}.c-world .line{left:calc(100%*var(--x))}.c-world input{inset:0;width:100%}}
+@media (forced-colors:active){.c-world .band,.c-world .key i{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-world button{transition:none}}
 </style>
 <div class="c-world">
-  <div class="top"><h3 id="c-world-says" aria-live="polite"></h3><button type="button" hidden>Now</button></div>
-  <div class="all"><input type="range" min="0" max="95" step="1" aria-label="Time in the first place" aria-describedby="c-world-says"><div class="line"></div></div>
-  <ul class="key"><li><i style="--k:var(--color-1,var(--accent))"></i>At work, 9:00 to 18:00</li><li><i style="--k:color-mix(in oklab,var(--color-1,var(--accent)),var(--surface) 62%)"></i>Awake</li><li><i style="--k:var(--night)"></i>Asleep, 22:00 to 7:00</li></ul>
+  <div class="top"><img src="../skills/anti-slop-design-pro/assets/pictures/city-2.webp" alt="A city skyline at dusk"><h3 id="c-world-says" aria-live="polite"></h3><button type="button" hidden>Now</button></div>
+  <div class="sheet"><div class="all"><input type="range" min="0" max="95" step="1" aria-label="Time in the first place" aria-describedby="c-world-says"><div class="line"></div></div>
+  <ul class="key"><li><i style="--k:var(--work)"></i>At work, 9:00 to 18:00</li><li><i style="--k:var(--up)"></i>Awake</li><li><i style="--k:var(--night)"></i>Asleep, 22:00 to 7:00</li></ul></div>
 </div>
 <script type="module">
 // The first is home: its day is what the band shows.
@@ -12862,7 +12909,8 @@ for (const r of document.querySelectorAll('.c-world')) {
   for (const [who] of PLACES) { const row = document.createElement('div'); row.className = 'row'; row.innerHTML = `<div class="who"><b>${who}</b><span></span></div><div class="band"></div>`; all.insertBefore(row, input); }
   const rows = [...all.querySelectorAll('.row')];
   const midnight = () => { const now = new Date(), l = local(PLACES[0][1], now); return Math.round((now - l.h * 3600000) / 60000) * 60000; };
-  const lay = () => { start = midnight(); rows.forEach((row, i) => { row.lastChild.innerHTML = Array.from({ length: 96 }, (_, q) => `<i class="${kind(local(PLACES[i][1], start + q * Q).h)}"></i>`).join(''); }); };
+  const lay = () => { start = midnight(); rows.forEach((row, i) => { // One soft strip for the day: each change of kind is half an hour wide, as dusk is.
+    const k = Array.from({ length: 96 }, (_, q) => kind(local(PLACES[i][1], start + q * Q).h)), at = (q) => `${(q / .96).toFixed(2)}%`, ink = (x) => `var(--${x || 'night'})`; let from = 0; const stops = []; for (let q = 1; q <= 96; q++) if (q === 96 || k[q] !== k[from]) { stops.push(`${ink(k[from])} ${at(from ? from + 1 : 0)} ${at(q < 96 ? q - 1 : 96)}`); from = q; } row.lastChild.style.setProperty('--sky', `linear-gradient(90deg,${stops.join()})`); }); };
   const paint = (exact) => {
     const t = exact ?? start + input.value * Q, home = local(PLACES[0][1], t), kinds = []; r.style.setProperty('--x', Math.min(1, (t - start + (exact ? 0 : Q / 2)) / 86400000));
     rows.forEach((row, i) => { const l = local(PLACES[i][1], t); kinds.push([PLACES[i][0], kind(l.h)]); row.querySelector('span').innerHTML = `<b>${l.text}</b> ${PLACES[i][2]}${l.date !== home.date ? `, ${l.day}` : ''}`; });
@@ -12878,21 +12926,31 @@ for (const r of document.querySelectorAll('.c-world')) {
 }
 </script>
 </div></article>
-<article class="g-part" id="part-clock-daylight"><div class="g-note"><h3>How much daylight is left</h3><p>For anything that depends on the light: gardens, walks, building sites, photographers, boats.</p><p><b>Not for</b> places without the visitor’s own position; name the place the sun is worked out for.</p><p><b>Moves:</b> the sun sits where it is and moves about its own width in half an hour; nothing is animated.</p><button type="button" class="g-take" data-take="antislop component clock-daylight">Copy the command</button></div><div class="g-live">
+<article class="g-part" id="part-clock-daylight"><div class="g-note"><h3>How much daylight is left</h3><p>For anything that depends on the light: gardens, walks, building sites, photographers, boats.</p><p><b>Not for</b> places without the visitor’s own position; name the place the sun is worked out for.</p><p><b>Moves:</b> the sun sits where it is and moves about its own width in half an hour; the view behind changes with the light; nothing is animated.</p><button type="button" class="g-take" data-take="antislop component clock-daylight">Copy the command</button></div><div class="g-live">
 <style>
-.c-day24{container-type:inline-size}
-.c-day24 .all{display:grid;gap:var(--space-4);align-items:center;justify-items:center}
-@container (min-width:38rem){.c-day24 .all{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5)}}
-.c-day24 svg{width:min(100%,26rem);height:auto;overflow:visible}
-.c-day24 .night{stroke:oklch(from var(--color-1,var(--accent)) .19 min(c,.035) h)}.c-day24 .dusk{stroke:var(--color-1,color-mix(in oklab,var(--ink),var(--accent) 60%))}.c-day24 .lit{stroke:var(--color-2,color-mix(in oklab,var(--accent),var(--ground) 40%))}
-.c-day24 .ring{fill:none;stroke-width:30}
-.c-day24 text{fill:var(--ink);font:600 9px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
-.c-day24 .sun{fill:#fff;stroke:#000;stroke-width:3}
-.c-day24 .in{font:var(--display-weight) 34px/1 var(--font-display)}
-.c-day24 h3{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-day24 p{margin:0;color:var(--muted);max-width:38ch}
+.c-day24{container-type:inline-size;font-family:var(--font-body)}
+.c-day24 .all{--gold:oklch(from var(--accent) .84 .15 75);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(16px,3cqi,32px);align-content:space-between;justify-items:center;min-height:38rem;padding:clamp(16px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--glass-ink);background:#10141f}
+@container (min-width:44rem){.c-day24 .all{grid-template-columns:auto minmax(0,1fr);align-items:end;justify-items:start;align-content:stretch;min-height:36rem}.c-day24 svg{align-self:center}}
+.c-day24 img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0}.c-day24 img.on{opacity:1}
+.c-day24 .all::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.12),rgb(0 0 0/.3))}
+/* The dial is a disc of glass lying on the view. */
+.c-day24 svg{width:clamp(16rem,38cqi,26rem);max-width:100%;height:auto;overflow:visible;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-day24 .night{stroke:rgb(0 0 0/.42)}.c-day24 .dusk{stroke:oklch(from var(--accent) .66 .13 40)}.c-day24 .lit{stroke:var(--gold)}
+.c-day24 .ring{fill:none;stroke-width:13}.c-day24 .dusk,.c-day24 .lit:not(circle){stroke-linecap:butt}
+.c-day24 .gloss{fill:none;stroke:rgb(255 255 255/.45);stroke-width:.7}
+.c-day24 .tick{stroke:rgb(255 255 255/.5);stroke-width:.8;stroke-linecap:round}
+.c-day24 text{fill:#fff;font:600 7.5px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c-day24 .sun{fill:#fff;filter:drop-shadow(0 0 5px var(--gold)) drop-shadow(0 2px 3px rgb(0 0 0/.5))}
+.c-day24 .in{font:var(--display-weight) 36px/1 var(--font-display);letter-spacing:-.02em}
+.c-day24 .words{justify-self:stretch;align-self:end;padding:clamp(18px,3cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-day24 h3{margin:0 0 10px;font:var(--display-weight) clamp(1.6rem,4cqi,2.5rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-day24 p{margin:0;font-weight:500;line-height:1.5;max-width:40ch}
+@media (prefers-reduced-transparency:reduce){.c-day24 svg,.c-day24 .words{background:rgb(0 0 0/.82)}}
+@media (forced-colors:active){.c-day24 svg{forced-color-adjust:none;background:#000}}
 </style>
-<div class="c-day24" data-lat="57.15" data-lon="-2.09" data-zone="Europe/London" data-place="Aberdeen"><div class="all"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><div><h3></h3><p></p></div></div></div>
+<div class="c-day24" data-lat="57.15" data-lon="-2.09" data-zone="Europe/London" data-place="Aberdeen"><div class="all">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/green-3.webp" alt="A track through a field to a lone tree, in soft daylight"><img src="../skills/anti-slop-design-pro/assets/pictures/city-4.webp" alt="A bridge over still water under a low sun"><img src="../skills/anti-slop-design-pro/assets/pictures/sky-4.webp" alt="Stars over bare treetops">
+  <svg viewBox="0 0 200 200" aria-hidden="true"></svg><div class="words"><h3></h3><p></p></div></div></div>
 <script type="module">
 /** When the sun passes `deg` above the horizon, as two moments, from its declination and the equation of time (NOAA’s short formulas, good to about two minutes). null: it does not that day. */
 function sun(day, lat, lon, deg = -0.833) {
@@ -12907,7 +12965,9 @@ for (const r of document.querySelectorAll('.c-day24')) {
   const long = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h ${m % 60} min`; };
   const draw = () => {
     const now = new Date(), s = sun(now, +lat, +lon), tw = sun(now, +lat, +lon, -6), next = sun(new Date(+now + 86400000), +lat, +lon), before = sun(new Date(+now - 86400000), +lat, +lon), f = of(now), [x, y] = xy(f, 72);
-    svg.innerHTML = `<circle class="ring ${s.rise ? 'night' : s.up ? 'lit' : 'night'}" cx="100" cy="100" r="72"/>${s.rise && tw.rise ? arc(of(tw.rise), of(tw.set), 'dusk') : ''}${s.rise ? arc(of(s.rise), of(s.set), 'lit') : ''}${[0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [a, b] = xy(h / 24, 96); return `<text x="${a}" y="${b}">${h}</text>`; }).join('')}<circle class="sun" cx="${x}" cy="${y}" r="10"/><text class="in" x="100" y="101">${say(now)}</text>`;
+    // The view behind is the light there is: day, the half hour at each end, or night.
+    const scene = !s.rise ? (s.up ? 0 : 2) : +now > s.rise + 2400000 && +now < s.set - 3600000 ? 0 : tw.rise && +now > tw.rise - 1800000 && +now < tw.set + 1800000 ? 1 : 2; r.querySelectorAll('img').forEach((e, i) => { e.classList.toggle('on', i === scene); e.ariaHidden = String(i !== scene); });
+    svg.innerHTML = `<circle class="ring ${s.rise ? 'night' : s.up ? 'lit' : 'night'}" cx="100" cy="100" r="72"/>${s.rise && tw.rise ? arc(of(tw.rise), of(tw.set), 'dusk') : ''}${s.rise ? arc(of(s.rise), of(s.set), 'lit') : ''}<circle class="gloss" cx="100" cy="100" r="79"/>${Array.from({ length: 24 }, (_, h) => { const [a, b] = xy(h / 24, 61), [c, d] = xy(h / 24, h % 3 ? 58 : 56); return `<path class="tick" d="M${a} ${b}L${c} ${d}"/>`; }).join('')}${[0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [a, b] = xy(h / 24, 88); return `<text x="${a}" y="${b}">${h}</text>`; }).join('')}<circle class="sun" cx="${x}" cy="${y}" r="8"/><text class="in" x="100" y="101">${say(now)}</text>`;
     const h = r.querySelector('h3'), p = r.querySelector('p');
     if (!s.rise) { h.textContent = s.up ? 'The sun does not set today' : 'The sun does not rise today'; p.textContent = `In ${place}.`; }
     else { const len = s.set - s.rise, more = Math.round((len - (before.set - before.rise)) / 60000); h.textContent = +now < s.rise ? `Light in ${long(s.rise - now)}` : +now < s.set ? `${long(s.set - now)} of light left` : `Dark until ${say(next.rise)}`; p.textContent = `In ${place} the sun is up from ${say(s.rise)} to ${say(s.set)} today, ${long(len)}${more ? `, about ${Math.abs(more)} minute${Math.abs(more) > 1 ? 's' : ''} ${more > 0 ? 'more' : 'less'} than yesterday` : ''}.`; }
@@ -12919,26 +12979,35 @@ for (const r of document.querySelectorAll('.c-day24')) {
 </div></article>
 <article class="g-part" id="part-clock-timer"><div class="g-note"><h3>A timer you set by turning it</h3><p>For a stretch of time somebody waits through and can feel: tea, a lesson, a test, a child’s turn.</p><p><b>Not for</b> a deadline days away, or urgency invented to sell; a timer that restarts on reload is a lie.</p><p><b>Moves:</b> the wedge follows the finger, then shrinks by itself; at the end it empties and says so. With motion reduced it moves once a minute, or every second in the last one.</p><button type="button" class="g-take" data-take="antislop component clock-timer">Copy the command</button></div><div class="g-live">
 <style>
-.c-timer{container-type:inline-size;max-width:44rem}
-.c-timer .all{display:grid;gap:var(--space-4) var(--space-5);justify-items:center}
-@container (min-width:34rem){.c-timer .all{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}}
-.c-timer .face{position:relative;width:min(20rem,100cqi);aspect-ratio:1;border-radius:50%;background:var(--surface);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
+.c-timer{container-type:inline-size;font-family:var(--font-body)}
+.c-timer .all{--dial:oklch(from var(--accent) .975 .006 85);--cut:oklch(from var(--accent) .24 .02 60);--hue:oklch(from var(--accent) .64 .19 38);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(24px,4cqi,56px);justify-items:center;align-items:center;padding:clamp(26px,5cqi,60px) clamp(14px,4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#15100d}
+.c-timer .all>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-timer .all::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0/.34)}
+@container (min-width:44rem){.c-timer .all{grid-template-columns:auto minmax(0,1fr)}}
+/* A kitchen timer: a thick enamel disc, a red segment under it, and a knob for the hand. */
+.c-timer .face{position:relative;width:min(23rem,100cqi - 40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff,var(--dial) 62%);box-shadow:inset 0 2px 1px #fff,inset 0 -4px 8px rgb(0 0 0/.18),0 0 0 7px oklch(from var(--dial) .9 c h),0 3px 0 7px oklch(from var(--dial) .72 c h),0 30px 40px 4px rgb(0 0 0/.55);margin:8px 7px 12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
 .c-timer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.c-timer .wedge{fill:var(--color-1,var(--accent))}.c-timer .marks{stroke:var(--ink);stroke-width:1.2}.c-timer text{fill:var(--ink);font:650 9px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
-.c-timer .wedge{stroke:var(--surface);stroke-width:0}.c-timer .nub{fill:var(--ground);stroke:var(--ink);stroke-width:2.5}
-.c-timer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.c-timer .face:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
-.c-timer .n{font:var(--display-weight) var(--text-5)/1 var(--font-display);font-size:min(var(--text-5),30cqi);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
-.c-timer p{margin:var(--space-1) 0 var(--space-3);color:var(--muted);min-height:1.5em}
-.c-timer .do{display:flex;gap:var(--space-2)}
-.c-timer button{min-height:48px;padding:0 1.2em;border:0;border-radius:var(--radius-control);font:inherit;font-weight:650;cursor:pointer;background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));transition:box-shadow var(--t-press)}
-.c-timer .go{min-width:7.5em;background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000)}
-.c-timer button:active{translate:0 var(--btn-drop,1px);box-shadow:var(--key-down,inset 0 0 0 2.5px var(--ink))}.c-timer .go:active{box-shadow:var(--btn-down,0 0 #0000)}.c-timer button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-timer.over .face{background:var(--color-1,var(--accent))}.c-timer.over :is(text,.marks){fill:var(--color-1-ink,var(--accent-ink));stroke:none}
-@media (prefers-reduced-motion:reduce){.c-timer button{transition:none;translate:none!important}}
+.c-timer .wedge{fill:var(--hue);filter:drop-shadow(0 1px 1px rgb(0 0 0/.3))}.c-timer .marks{stroke:var(--cut);stroke-width:1;stroke-linecap:round}.c-timer .marks:nth-child(5n+1){stroke-width:2}.c-timer text{fill:var(--cut);font:600 9.5px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c-timer .nub{fill:#fff;stroke:var(--hue);stroke-width:3.5;filter:drop-shadow(0 2px 2px rgb(0 0 0/.4))}
+.c-timer .knob{position:absolute;inset:32%;border-radius:50%;pointer-events:none;background:linear-gradient(170deg,#fff,oklch(from var(--dial) .86 c h));box-shadow:inset 0 2px 1px #fff,inset 0 -3px 4px rgb(0 0 0/.16),0 0 0 .5px rgb(0 0 0/.18),0 4px 6px rgb(0 0 0/.2),0 16px 22px -4px rgb(0 0 0/.42)}
+.c-timer .knob::before{content:"";position:absolute;inset:0;rotate:var(--turn,0deg);border-radius:50%;background:linear-gradient(var(--hue),var(--hue)) 50% 10%/7px 24% no-repeat}
+.c-timer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.c-timer .face:has(:focus-visible){outline:3px solid #fff;outline-offset:12px}
+.c-timer .pane{justify-self:stretch;max-width:26rem;padding:clamp(22px,3cqi,32px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);text-align:center}
+@container (max-width:43.99rem){.c-timer .pane{justify-self:center;width:100%;box-sizing:border-box}}
+.c-timer .n{font:var(--display-weight) clamp(4rem,11cqi,6.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-timer p{margin:6px 0 22px;font-weight:600;min-height:1.5em}
+.c-timer .do{display:flex;gap:12px}
+.c-timer button{flex:1;min-height:56px;padding:0 1em;border:0;border-radius:min(var(--radius-control),99px);font:inherit;font-weight:600;cursor:pointer;color:#fff;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 0 1px 0 rgb(255 255 255/.45);white-space:nowrap;transition:scale .35s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-timer .go{background:#fff;color:#141414;box-shadow:inset 0 -2px 4px rgb(0 0 0/.14),0 12px 24px -10px rgb(0 0 0/.6)}
+.c-timer button:active{scale:.96}.c-timer button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-timer .go[aria-disabled=true]{opacity:.6}
+.c-timer.over .face{background:var(--hue)}.c-timer.over :is(text,.marks){fill:#fff;stroke:none}.c-timer.over .marks{stroke:#fff}
+@media (prefers-reduced-transparency:reduce){.c-timer .pane{background:rgb(0 0 0/.85)}}
+@media (forced-colors:active){.c-timer .wedge{fill:Highlight}.c-timer .face{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-timer button{transition:none}}
 </style>
-<div class="c-timer"><div class="all">
-  <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="wedge"/><g class="ticks"></g><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
-  <div><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
+<div class="c-timer"><div class="all"><img src="../skills/anti-slop-design-pro/assets/pictures/food-2.webp" alt="Loaves on a floured dark table">
+  <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="wedge"/><g class="ticks"></g></svg><div class="knob"></div><svg viewBox="0 0 200 200" aria-hidden="true" style="pointer-events:none"><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
+  <div class="pane"><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
 </div></div>
 <script type="module">
 for (const r of document.querySelectorAll('.c-timer')) {
@@ -12949,7 +13018,7 @@ for (const r of document.querySelectorAll('.c-timer')) {
   const until = () => new Date(Date.now() + left).toLocaleTimeString(document.documentElement.lang || undefined, { hour: 'numeric', minute: '2-digit' });
   const paint = () => {
     let ms = Math.max(0, left); if (calm.matches && end && ms > 60000) ms = Math.ceil(ms / 60000) * 60000; const f = ms / 3600000, a = f * 2 * Math.PI, x = 100 + 65 * Math.sin(a), y = 100 - 65 * Math.cos(a);
-    wedge.setAttribute('d', f >= 1 ? 'M100 35a65 65 0 1 1-.01 0z' : f <= 0 ? '' : `M100 100V35A65 65 0 ${f > 0.5 ? 1 : 0} 1 ${x} ${y}z`); nub.setAttribute('cx', x); nub.setAttribute('cy', y);
+    wedge.setAttribute('d', f >= 1 ? 'M100 35a65 65 0 1 1-.01 0z' : f <= 0 ? '' : `M100 100V35A65 65 0 ${f > 0.5 ? 1 : 0} 1 ${x} ${y}z`); nub.setAttribute('cx', x); nub.setAttribute('cy', y); face.style.setProperty('--turn', `${f * 360}deg`);
     const s = Math.ceil(Math.max(0, left) / 1000), t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (n.textContent !== t) { n.textContent = t; if (end) document.title = `${t} left`; }
   };
   const stop = () => { cancelAnimationFrame(frame); clearInterval(bell); end = 0; document.title = title; };
@@ -12966,31 +13035,43 @@ for (const r of document.querySelectorAll('.c-timer')) {
 }
 </script>
 </div></article>
-<article class="g-part" id="part-clock-stopwatch"><div class="g-note"><h3>A stopwatch that compares the laps</h3><p>For measuring something as it happens, more than once: laps, takes, a practice run.</p><p><b>Not for</b> showing how fast your page or product is; that is a number, print it.</p><p><b>Moves:</b> the figures run at the screen’s own speed; each lap’s bar grows while it is being run, then stays.</p><button type="button" class="g-take" data-take="antislop component clock-stopwatch">Copy the command</button></div><div class="g-live">
+<article class="g-part" id="part-clock-stopwatch"><div class="g-note"><h3>A stopwatch that compares the laps</h3><p>For measuring something as it happens, more than once: laps, takes, a practice run.</p><p><b>Not for</b> showing how fast your page or product is; that is a number, print it.</p><p><b>Moves:</b> the hand and the figures run at the screen’s own speed; each lap’s bar grows while it is being run, then stays; with motion reduced the hand steps once a second.</p><button type="button" class="g-take" data-take="antislop component clock-stopwatch">Copy the command</button></div><div class="g-live">
 <style>
-.c-watch{container-type:inline-size;max-width:52rem}
-.c-watch .n{display:flex;align-items:baseline;font:var(--display-weight) min(21cqi,9rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}.c-watch .n small{font-size:.45em;color:var(--muted)}
-.c-watch .do{display:flex;gap:var(--space-2);margin:var(--space-3) 0 var(--space-4)}
-.c-watch button{flex:0 1 8.5rem;min-height:56px;padding:0 1em;border:0;border-radius:var(--radius-control);font:inherit;font-weight:650;cursor:pointer;background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));touch-action:manipulation}
-.c-watch .go{background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000)}
-.c-watch button:active{translate:0 var(--btn-drop,1px);box-shadow:var(--key-down,inset 0 0 0 2.5px var(--ink))}.c-watch .go:active{box-shadow:var(--btn-down,0 0 #0000)}.c-watch button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-watch button[aria-disabled=true]{background:none;box-shadow:inset 0 0 0 1px var(--muted);color:var(--muted);cursor:default;translate:none}
-.c-watch ol{list-style:none;margin:0;padding:0;display:grid;gap:3px;min-height:9.5rem;align-content:start}.c-watch .hint{display:block;color:var(--muted)}
-.c-watch li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:var(--space-2);align-items:center;font-variant-numeric:tabular-nums}
-.c-watch li i{display:block;height:34px;width:calc(var(--w)*100%);background:var(--color-2,color-mix(in oklab,var(--accent),var(--ground) 50%));border-radius:0 min(var(--radius-control),8px) min(var(--radius-control),8px) 0}
-.c-watch li.best i{background:var(--color-1,var(--accent))}.c-watch li.now i{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}.c-watch li>span:last-child{min-width:9.4em;text-align:right}.c-watch li em{font-style:normal;color:var(--muted)}
+.c-watch{--hue:oklch(from var(--accent) .72 .18 50);container-type:inline-size;font-family:var(--font-body)}
+.c-watch .case{display:grid;gap:clamp(24px,4cqi,56px);justify-items:center;padding:clamp(20px,4.4cqi,52px) clamp(14px,4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(70% 70% at 25% -10%,oklch(from var(--accent) .32 .02 265),#0000 75%),oklch(from var(--accent) .13 .01 265)}
+@container (min-width:46rem){.c-watch .case{grid-template-columns:auto minmax(0,1fr);align-items:center}}
+.c-watch .side{display:grid;gap:22px;justify-items:center}
+/* The instrument: a steel rim, a black dial, one orange hand that goes round once a minute. */
+.c-watch .dial{position:relative;width:min(22rem,100cqi - 40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 36%,oklch(from var(--accent) .25 .014 265),oklch(from var(--accent) .11 .01 265) 72%);box-shadow:inset 0 3px 8px rgb(0 0 0/.75),0 0 0 2px oklch(from var(--accent) .08 .008 265),0 0 0 9px oklch(from var(--accent) .42 .012 265),inset 0 -1px 0 rgb(255 255 255/.2),0 -1px 0 9px rgb(255 255 255/.3),0 30px 40px 6px rgb(0 0 0/.6);margin:10px}
+.c-watch .dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-watch .marks{stroke:rgb(255 255 255/.34);stroke-width:.8;stroke-linecap:round}.c-watch .marks:nth-child(5n+1){stroke:#fff;stroke-width:1.8}
+.c-watch text{fill:rgb(255 255 255/.66);font:600 8.5px var(--font-body);text-anchor:middle;dominant-baseline:central}
+.c-watch .hand{transform-origin:100px 100px;stroke:var(--hue);fill:var(--hue);filter:drop-shadow(0 3px 2px rgb(0 0 0/.6))}
+.c-watch .n{position:absolute;inset:56% 0 auto;display:flex;justify-content:center;align-items:baseline;font:var(--display-weight) clamp(2.6rem,9cqi,3.4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}.c-watch .n small{font-size:.55em;opacity:.7;width:2.1em}
+.c-watch .do{display:flex;gap:clamp(10px,2cqi,18px)}
+.c-watch button{width:clamp(84px,24cqi,104px);height:56px;padding:0 6px;border:0;border-radius:min(var(--radius-control),99px);font:inherit;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(oklch(from var(--accent) .34 .014 265),oklch(from var(--accent) .24 .012 265));box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -2px 3px rgb(0 0 0/.35),0 2px 2px rgb(0 0 0/.45),0 12px 18px -8px rgb(0 0 0/.8);touch-action:manipulation;white-space:nowrap;transition:scale .35s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-watch .go{color:oklch(from var(--hue) .18 .03 h);background:linear-gradient(oklch(from var(--hue) .8 .15 h),var(--hue));box-shadow:inset 0 1px 0 rgb(255 255 255/.55),inset 0 -2px 4px rgb(0 0 0/.2),0 12px 22px -10px var(--hue)}
+.c-watch button:active{scale:.95;box-shadow:var(--dim-down)}.c-watch button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-watch button[aria-disabled=true]{opacity:.42;cursor:default;scale:1}
+.c-watch ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:center;align-self:stretch;justify-self:stretch;min-height:11rem}.c-watch .hint{display:block;max-width:22ch;margin:auto;text-align:center;font-size:var(--text-3);line-height:1.4;font-weight:500;color:rgb(255 255 255/.7);text-wrap:balance}
+.c-watch li{display:grid;grid-template-columns:3.8em minmax(0,1fr) auto;gap:12px;align-items:center;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-watch li i{display:block;height:30px;border-radius:99px;background:linear-gradient(90deg,oklch(from var(--accent) .42 .03 265),oklch(from var(--accent) .6 .04 265)) 0/calc(var(--w)*100%) 100% no-repeat rgb(255 255 255/.06);box-shadow:inset 0 1px 3px rgb(0 0 0/.55),0 1px 0 rgb(255 255 255/.1)}
+.c-watch li.best i{background-image:linear-gradient(90deg,oklch(from var(--hue) .58 .17 35),var(--hue))}.c-watch li.now i{background-image:linear-gradient(90deg,rgb(255 255 255/.5),#fff)}.c-watch li>span:last-child{min-width:8.6em;text-align:right}.c-watch li em{font-style:normal;font-weight:500;opacity:.6;margin-right:4px}
 .c-watch .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (prefers-reduced-motion:reduce){.c-watch button{translate:none!important}}
+@container (max-width:30rem){.c-watch ol{min-height:7rem}.c-watch li{grid-template-columns:3.4em minmax(0,1fr) auto;gap:8px;font-size:var(--text-1)}.c-watch li>span:last-child{min-width:8.2em}}
+@media (forced-colors:active){.c-watch li i,.c-watch .hand{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-watch button{transition:none}}
 </style>
-<div class="c-watch"><div class="n" role="timer"><span>0:00</span><small>.00</small></div><div class="do"><button type="button" class="go">Start</button><button type="button" class="lap" aria-disabled="true">Lap</button><button type="button" class="nil" aria-disabled="true">To zero</button></div><ol></ol><span class="say" aria-live="polite"></span></div>
+<div class="c-watch"><div class="case"><div class="side"><div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="face"></g><g class="hand"><path d="M100 118V13" stroke-width="1.8" stroke-linecap="round"/><circle cx="100" cy="100" r="4.5" stroke="none"/></g></svg><div class="n" role="timer"><span>0:00</span><small>.00</small></div></div><div class="do"><button type="button" class="go">Start</button><button type="button" class="lap" aria-disabled="true">Lap</button><button type="button" class="nil" aria-disabled="true">To zero</button></div></div><ol></ol></div><span class="say" aria-live="polite"></span></div>
 <script type="module">
 for (const r of document.querySelectorAll('.c-watch')) {
-  const [big, small] = r.querySelector('.n').children, [go, lap, nil] = r.querySelectorAll('button'), ol = r.querySelector('ol'), say = r.querySelector('.say'); let from = 0, kept = 0, laps = [], frame;
+  const [big, small] = r.querySelector('.n').children, [go, lap, nil] = r.querySelectorAll('button'), ol = r.querySelector('ol'), say = r.querySelector('.say'); let from = 0, kept = 0, laps = [], frame; const hand = r.querySelector('.hand'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  r.querySelector('.face').innerHTML = Array.from({ length: 60 }, (_, i) => `<path class="marks" d="M100 ${i % 5 ? 9 : 7}V${i % 5 ? 14 : 18}" transform="rotate(${i * 6} 100 100)"/>`).join('') + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<text x="${100 + 71 * Math.sin(a)}" y="${100 - 71 * Math.cos(a)}">${i * 5 || 60}</text>`; }).join('');
   const at = () => kept + (from ? performance.now() - from : 0), parts = (ms) => { const c = Math.floor(ms / 10); return [`${Math.floor(c / 6000)}:${String(Math.floor(c / 100) % 60).padStart(2, '0')}`, `.${String(c % 100).padStart(2, '0')}`]; }, text = (ms) => parts(ms).join(''), can = (b, on) => { b.ariaDisabled = String(!on); };
   const list = () => {
     const sum = laps.reduce((a, b) => a + b, 0), run = at() - sum, most = Math.max(...laps, run, 1), best = laps.length > 1 ? Math.min(...laps) : NaN;
     ol.innerHTML = `${at() ? `<li class="now"><span>Lap ${laps.length + 1}</span><i style="--w:${run / most}"></i><span>${text(run)}</span></li>` : '<li class="hint">Laps line up here, the quickest one marked. S, L and R work too.</li>'}${laps.map((l, i) => `<li${l === best ? ' class="best"' : ''}><span>Lap ${i + 1}</span><i style="--w:${l / most}"></i><span>${l === best ? '<em>best</em> ' : best ? `<em>+${((l - best) / 1000).toFixed(2)}</em> ` : ''}${text(l)}</span></li>`).reverse().join('')}`;
   };
-  const paint = () => { const [a, b] = parts(at()); if (big.textContent !== a) big.textContent = a; small.textContent = b; const now = ol.querySelector('.now'); if (now) { const run = at() - laps.reduce((x, y) => x + y, 0), most = Math.max(...laps, run, 1); now.children[1].style.setProperty('--w', run / most); now.children[2].textContent = text(run); if (run === most && laps.length) list(); } if (from) frame = requestAnimationFrame(paint); };
+  const paint = () => { const [a, b] = parts(at()); if (big.textContent !== a) big.textContent = a; small.textContent = b; hand.style.rotate = `${((calm.matches ? Math.floor(at() / 1000) * 1000 : at()) % 60000) * .006}deg`; const now = ol.querySelector('.now'); if (now) { const run = at() - laps.reduce((x, y) => x + y, 0), most = Math.max(...laps, run, 1); now.children[1].style.setProperty('--w', run / most); now.children[2].textContent = text(run); if (run === most && laps.length) list(); } if (from) frame = requestAnimationFrame(paint); };
   const state = () => { go.textContent = from ? 'Stop' : kept ? 'Go on' : 'Start'; can(lap, from); can(nil, !from && kept); };
   go.addEventListener('click', () => { if (from) { kept = at(); from = 0; cancelAnimationFrame(frame); } else from = performance.now(); list(); state(); paint(); });
   lap.addEventListener('click', () => { if (!from) return; laps.push(at() - laps.reduce((a, b) => a + b, 0)); say.textContent = `Lap ${laps.length}, ${text(laps.at(-1))}`; list(); });
@@ -13002,18 +13083,24 @@ for (const r of document.querySelectorAll('.c-watch')) {
 </div></article>
 <article class="g-part" id="part-clock-until"><div class="g-note"><h3>Days until it opens</h3><p>For a real date people look forward to or must meet: doors, a deadline, a due day.</p><p><b>Not for</b> an offer that “ends tonight” every night; four boxes of days, hours, minutes, seconds for something in March.</p><p><b>Moves:</b> one square is crossed out a day; on the last day the squares are hours, in the last hour minutes. Nothing ticks.</p><button type="button" class="g-take" data-take="antislop component clock-until">Copy the command</button></div><div class="g-live">
 <style>
-.c-until{container-type:inline-size}
-.c-until .wall{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
-@container (min-width:44rem){.c-until .wall{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}}
-.c-until h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-until h3 b{display:block;font-weight:inherit;font-size:min(var(--text-5),30cqi);line-height:.95}
-.c-until p{margin:var(--space-2) 0 0}
-.c-until ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--c,7),minmax(0,1fr));gap:4px}
-.c-until li{aspect-ratio:1.25;padding:.35em .5em;font-size:var(--text-1);font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px currentColor;border-radius:min(var(--radius-control),8px)}
-.c-until .gone{box-shadow:none;opacity:.75;background:linear-gradient(to top left,transparent calc(50% - .8px),currentColor calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px))}
-.c-until .now{background:var(--field-ink);color:var(--field)}.c-until .aim{background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink));box-shadow:none;font-weight:700}
-@container (max-width:30rem){.c-until li{padding:.2em .3em}}
+.c-until{container-type:inline-size;font-family:var(--font-body)}
+.c-until .wall{--mark:oklch(from var(--accent) .84 .14 75);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,48px);align-content:space-between;min-height:36rem;padding:clamp(20px,4.4cqi,52px) clamp(12px,3.6cqi,44px) clamp(12px,3.6cqi,44px);color:#fff;background:#1a0f0a;border-radius:var(--r-l);corner-shape:var(--corner)}
+@container (min-width:48rem){.c-until .wall{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+.c-until img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-until .wall::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.66),rgb(0 0 0/.18) 46%,rgb(0 0 0/.55))}
+.c-until .head{align-self:start;padding:0 8px}
+.c-until h3{margin:0;font:var(--display-weight) clamp(1.7rem,4.4cqi,2.7rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-until h3 b{display:block;margin-bottom:.06em;font-weight:inherit;font-size:min(13rem,42cqi);line-height:.86;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums}
+.c-until p{margin:14px 0 0;font-weight:500;font-size:var(--text-2)}
+.c-until ol{list-style:none;margin:0;padding:clamp(8px,1.8cqi,18px);display:grid;grid-template-columns:repeat(var(--c,7),minmax(0,1fr));gap:clamp(2px,.6cqi,6px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-until ol:empty{display:none}
+.c-until li{display:grid;place-items:center;aspect-ratio:1;font-size:var(--text-1);font-weight:600;font-variant-numeric:tabular-nums;border-radius:99px;background:rgb(255 255 255/.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.14)}
+/* A day gone is struck through and sinks back into the glass. */
+.c-until .gone{background:linear-gradient(to top right,#0000 calc(50% - .8px),rgb(255 255 255/.5) 50%,#0000 calc(50% + .8px)) center/62% 62% no-repeat;box-shadow:none;color:rgb(255 255 255/.55)}
+.c-until .now{background:#fff;color:#141414;box-shadow:0 8px 16px -6px rgb(0 0 0/.7)}
+.c-until .aim{background:linear-gradient(oklch(from var(--mark) .9 .1 h),var(--mark));color:oklch(from var(--mark) .2 .03 h);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 0 0 2px rgb(0 0 0/.2),0 10px 22px -6px var(--mark)}
+@media (prefers-reduced-transparency:reduce){.c-until ol{background:rgb(0 0 0/.85)}}
+@media (forced-colors:active){.c-until .now,.c-until .aim{forced-color-adjust:none;border:2px solid}}
 </style>
-<div class="c-until" data-what="the doors open" data-after="The doors are open." data-on="Doors at"><div class="wall"><div><h3></h3><p></p></div><ol aria-hidden="true"></ol></div></div>
+<div class="c-until" data-what="the doors open" data-after="The doors are open." data-on="Doors at"><div class="wall"><img src="../skills/anti-slop-design-pro/assets/pictures/food-5.webp" alt="A café counter with pastries under glass"><div class="head"><h3></h3><p></p></div><ol aria-hidden="true"></ol></div></div>
 <script type="module">
 for (const r of document.querySelectorAll('.c-until')) {
   // Give data-to a real moment, 2027-03-14T19:00. Without one this sample looks seventeen days ahead.
@@ -13034,14 +13121,22 @@ for (const r of document.querySelectorAll('.c-until')) {
 </div></article>
 <article class="g-part" id="part-clock-segments"><div class="g-note"><h3>Seven bars of light</h3><p>For machines and rooms with machines: an oven, a radio, a studio, a scoreboard, a parking meter.</p><p><b>Not for</b> a bookshop, a clinic, a wedding; the costume of a gadget where there is no gadget.</p><p><b>Moves:</b> bars fade out in 120ms like a lamp cooling and come on at once; the colon holds still, because a blink for ever is a distraction.</p><button type="button" class="g-take" data-take="antislop component clock-segments">Copy the command</button></div><div class="g-live">
 <style>
-.c-seg7{container-type:inline-size;--lamp:oklch(from var(--accent) max(.76,l) max(.15,c) h);--case:oklch(from var(--accent) .16 .02 h)}
-.c-seg7 .case{padding:clamp(1.25rem,6cqi,4rem) clamp(1rem,6cqi,4rem) clamp(1rem,4cqi,2.5rem);background:var(--case);color:oklch(from var(--accent) .86 .03 h);border-radius:min(var(--radius-plate),28px)}
+.c-seg7{container-type:inline-size;--lamp:oklch(from var(--accent) .8 .16 55);font-family:var(--font-body)}
+.c-seg7 .room{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-height:clamp(26rem,66cqi,42rem);padding:clamp(14px,5cqi,60px);border-radius:var(--r-l);corner-shape:var(--corner);background:#1b100a}
+.c-seg7 .room>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.c-seg7 .room::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 30%,rgb(0 0 0/.62))}
+/* The radio: a dark metal body, a sheet of glass, and the light behind it. */
+.c-seg7 .case{position:relative;justify-self:center;width:100%;max-width:48rem;box-sizing:border-box;padding:clamp(7px,1.4cqi,14px);border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(oklch(from var(--accent) .42 .02 60),oklch(from var(--accent) .2 .012 60) 14%,oklch(from var(--accent) .14 .01 60));box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 -2px 2px rgb(0 0 0/.5),0 3px 4px rgb(0 0 0/.5),0 34px 50px -18px rgb(0 0 0/.9)}
+.c-seg7 .glass{position:relative;padding:clamp(18px,5cqi,48px) clamp(12px,5cqi,48px) clamp(12px,2.6cqi,24px);border-radius:var(--r-s);corner-shape:var(--corner);background:oklch(from var(--accent) .09 .012 50);box-shadow:inset 0 3px 10px rgb(0 0 0/.8),0 1px 0 rgb(255 255 255/.16);color:oklch(from var(--lamp) .86 .04 h);overflow:hidden}
+.c-seg7 .glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(168deg,rgb(255 255 255/.13),rgb(255 255 255/.04) 34%,#0000 34.4%)}
 .c-seg7 svg{display:block;width:100%;height:auto;overflow:visible}
-.c-seg7 polygon,.c-seg7 circle{fill:var(--lamp);opacity:.07;transition:opacity 120ms linear}.c-seg7 .on{opacity:1;transition-duration:0s}
-.c-seg7 p{display:flex;justify-content:space-between;gap:var(--space-3);margin:clamp(1rem,4cqi,2.5rem) 0 0;font-size:var(--text-1)}.c-seg7 p span{opacity:.5}.c-seg7 p .lit{opacity:1;color:var(--lamp);font-weight:650}
+.c-seg7 svg .n{filter:drop-shadow(0 0 5px oklch(from var(--lamp) l c h/.55))}
+.c-seg7 polygon,.c-seg7 circle{fill:var(--lamp);opacity:.075;transition:opacity 120ms linear}.c-seg7 .on{opacity:1;transition-duration:0s}
+.c-seg7 p{display:flex;justify-content:space-between;gap:6px;margin:clamp(14px,3.6cqi,34px) 0 0;font-size:var(--text-1);font-weight:600}.c-seg7 p span{opacity:.4}.c-seg7 p .lit{opacity:1;color:var(--lamp);text-shadow:0 0 10px oklch(from var(--lamp) l c h/.6)}
+@media (forced-colors:active){.c-seg7 .glass{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-seg7 :is(polygon,circle){transition:none}}
 </style>
-<div class="c-seg7"><div class="case"><svg viewBox="0 0 330 100" role="img"></svg><p aria-hidden="true"></p></div></div>
+<div class="c-seg7"><div class="room"><img src="../skills/anti-slop-design-pro/assets/pictures/room-3.webp" alt="A timber bedroom at night with both lamps lit"><div class="case"><div class="glass"><svg viewBox="0 0 330 100" role="img"></svg><p aria-hidden="true"></p></div></div></div></div>
 <script type="module">
 // A digit is seven bars; this is which ones are lit for each.
 const LIT = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'], T = 10;
@@ -13057,18 +13152,28 @@ for (const r of document.querySelectorAll('.c-seg7')) {
 </div></article>
 <article class="g-part" id="part-clock-sundial"><div class="g-note"><h3>A sundial that works</h3><p>For a garden, a villa, an outdoor place, a page about the season: anywhere slow time is the point.</p><p><b>Not for</b> telling people when to be somewhere; on cloudy days and at night it honestly says nothing.</p><p><b>Moves:</b> the shadow moves as fast as the real one, which nobody can see; drag along the day to watch it go round.</p><button type="button" class="g-take" data-take="antislop component clock-sundial">Copy the command</button></div><div class="g-live">
 <style>
-.c-sun{container-type:inline-size;max-width:44rem;--stone:oklch(from var(--color-2,var(--accent)) .85 min(c,.055) h);--cut:oklch(from var(--color-2,var(--accent)) .3 min(c,.05) h)}
-.c-sun svg{display:block;width:100%;height:auto;overflow:visible}
-.c-sun .plate{fill:var(--stone)}.c-sun .cut{stroke:var(--cut);stroke-width:1.1;fill:none}.c-sun .cut.half{stroke-width:.5}
+.c-sun{container-type:inline-size;--stone:oklch(from var(--accent) .86 .035 80);--cut:oklch(from var(--accent) .32 .04 60);--brass:oklch(from var(--accent) .68 .11 75);font-family:var(--font-body)}
+.c-sun .garden{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,40px);justify-items:center;align-content:end;min-height:38rem;padding:clamp(14px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#16201a}
+.c-sun .garden>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:30% 50%;transition:filter .5s}
+.c-sun .garden:has(.night)>img{filter:brightness(.46) saturate(.8) hue-rotate(20deg)}
+.c-sun .garden::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 55%,rgb(0 0 0/.42))}
+.c-sun svg{display:block;width:100%;max-width:42rem;height:auto;overflow:visible}
+.c-sun .plate{fill:url(#clock-sundial-stone)}.c-sun .side{fill:oklch(from var(--stone) .6 c h);filter:drop-shadow(0 16px 14px rgb(0 0 0/.5))}
+.c-sun .cut{stroke:var(--cut);stroke-width:1.1;fill:none}.c-sun .cut.half{stroke-width:.5}.c-sun .lip{stroke:rgb(255 255 255/.65);stroke-width:.7;fill:none;translate:0 1px}
 .c-sun text{fill:var(--cut);font:var(--display-weight) 12.500px var(--font-display);text-anchor:middle;dominant-baseline:central}
-.c-sun .shade{fill:oklch(from var(--cut) .2 c h/.6)}.c-sun .fin{fill:var(--accent)}.c-sun .edge{stroke:oklch(from var(--accent) .3 c h);stroke-width:3;stroke-linecap:round}
-.c-sun .night .plate{fill:oklch(from var(--stone) .34 c h)}.c-sun .night :is(text){fill:oklch(from var(--stone) .7 c h)}.c-sun .night .cut{stroke:oklch(from var(--stone) .6 c h)}.c-sun .night .shade{fill:none}
-.c-sun .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center;margin-top:var(--space-3)}
-.c-sun p{margin:0;font-size:var(--text-3);line-height:1.3;min-height:2.6em;grid-column:1/-1;text-wrap:balance}
-.c-sun input{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}.c-sun input:focus-visible,.c-sun button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-sun button{min-height:44px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));font:inherit;font-weight:650;cursor:pointer}
+.c-sun .shade{fill:oklch(from var(--cut) .2 c h/.55);filter:blur(.6px)}.c-sun .fin{fill:var(--brass)}.c-sun .fin2{fill:oklch(from var(--brass) .46 c h)}.c-sun .edge{stroke:oklch(from var(--brass) .9 c h);stroke-width:1.2;stroke-linecap:round}
+.c-sun .night{filter:brightness(.74) saturate(.5) hue-rotate(170deg)}.c-sun .night .shade{fill:none}
+.c-sun .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;justify-self:stretch;max-width:44rem;width:100%;margin-inline:auto;box-sizing:border-box;padding:clamp(16px,2.6cqi,24px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-sun p{margin:0;font-size:var(--text-3);font-weight:600;line-height:1.35;min-height:2.7em;grid-column:1/-1;text-wrap:balance}
+.c-sun input{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.c-sun input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:rgb(0 0 0/.4);box-shadow:inset 0 1px 3px rgb(0 0 0/.55),0 1px 0 rgb(255 255 255/.24)}.c-sun input::-moz-range-track{height:10px;border-radius:99px;background:rgb(0 0 0/.4)}
+.c-sun input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-10px;border:0;border-radius:50%;background:linear-gradient(#fff,#e4e4e6);box-shadow:inset 0 -2px 3px rgb(0 0 0/.14),0 4px 10px rgb(0 0 0/.45)}.c-sun input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
+.c-sun button{min-height:46px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#141414;box-shadow:inset 0 -2px 3px rgb(0 0 0/.12),0 8px 16px -8px rgb(0 0 0/.6);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-sun button:active{scale:.95}
+.c-sun input:focus-visible,.c-sun button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-transparency:reduce){.c-sun .under{background:rgb(0 0 0/.85)}}
+@media (prefers-reduced-motion:reduce){.c-sun img,.c-sun button{transition:none!important}}
 </style>
-<div class="c-sun" data-lat="38.7"><svg viewBox="0 0 400 236" aria-hidden="true"></svg><div class="under"><p aria-live="polite"></p><input type="range" min="0" max="1435" step="5" aria-label="Time of day"><button type="button">Now</button></div></div>
+<div class="c-sun" data-lat="38.7"><div class="garden"><img src="../skills/anti-slop-design-pro/assets/pictures/green-3.webp" alt="A track through a misty field to a lone tree"><svg viewBox="0 0 400 244" aria-hidden="true"></svg><div class="under"><p aria-live="polite"></p><input type="range" min="0" max="1435" step="5" aria-label="Time of day"><button type="button">Now</button></div></div></div>
 <script type="module">
 // The hour lines are not evenly spread. On a flat plate each one lies at atan(sin(latitude) × tan(hour angle)), so set data-lat to where the page is.
 const R = Math.PI / 180, ROMAN = { 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII', 13: 'I', 14: 'II', 15: 'III', 16: 'IV', 17: 'V', 18: 'VI' }, two = (n) => String(n).padStart(2, '0');
@@ -13078,8 +13183,9 @@ for (const r of document.querySelectorAll('.c-sun')) {
   // Sunrise by the sun’s height today: declination from the day of the year, no equation of time, which is as exact as a sundial is.
   const today = () => { const d = new Date(), n = (d - new Date(d.getFullYear(), 0, 0)) / 86400000, dec = -23.44 * Math.cos(2 * Math.PI * (n + 10) / 365) * R, c = -Math.tan(lat * R) * Math.tan(dec), half = c <= -1 ? 12 : c >= 1 ? 0 : Math.acos(c) / R / 15; return [12 - half, 12 + half]; };
   const line = (h, half) => { const [a, b] = end(h, half ? 158 : 34), [x, y] = end(h, half ? 172 : 172); return `<path class="cut${half ? ' half' : ''}" d="M${a} ${b}L${x} ${y}"/>`; };
-  svg.innerHTML = `<g><path class="plate" d="M4 208a196 196 0 0 1 392 0v18a10 10 0 0 1-10 10H14a10 10 0 0 1-10-10z"/>${[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((h) => line(h) + `<text x="${end(h, 184)[0]}" y="${end(h, 184)[1]}">${ROMAN[h]}</text>`).join('')}${Array.from({ length: 24 }, (_, i) => 6.25 + i / 2 + (i % 2 ? 0 : 0.25)).filter((h) => h % 1 === 0.5).map((h) => line(h, true)).join('')}<path class="cut" d="M28 208a172 172 0 0 1 344 0M166 208a34 34 0 0 1 68 0"/><polygon class="shade"/><path class="fin" d="M196 208L200 96L204 208z"/><path class="edge" d="M200 206V96"/></g>`;
-  const g = svg.firstChild, shade = svg.querySelector('.shade');
+  const SLAB = 'M4 208a196 196 0 0 1 392 0v18a10 10 0 0 1-10 10H14a10 10 0 0 1-10-10z';
+  svg.innerHTML = `<g><defs><linearGradient id="clock-sundial-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(from var(--stone) .93 c h)"/><stop offset="1" stop-color="oklch(from var(--stone) .8 c h)"/></linearGradient></defs><path class="side" d="${SLAB}" transform="translate(0 8)"/><path class="plate" d="${SLAB}"/><path class="lip" d="M4 208a196 196 0 0 1 392 0"/>${[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((h) => line(h) + `<text x="${end(h, 184)[0]}" y="${end(h, 184)[1]}">${ROMAN[h]}</text>`).join('')}${Array.from({ length: 24 }, (_, i) => 6.25 + i / 2 + (i % 2 ? 0 : 0.25)).filter((h) => h % 1 === 0.5).map((h) => line(h, true)).join('')}<path class="cut" d="M28 208a172 172 0 0 1 344 0M166 208a34 34 0 0 1 68 0"/><polygon class="shade"/><path class="fin" d="M195 208L200 96L200 208z"/><path class="fin2" d="M200 208V96L205 208z"/><path class="edge" d="M200 206V97"/></g>`;
+  const g = svg.querySelector('g'), shade = svg.querySelector('.shade');
   const paint = () => {
     const m = +input.value, h = m / 60, [rise, set] = today(), up = h > rise && h < set, name = `${two(Math.floor(h))}:${two(m % 60)}`; g.classList.toggle('night', !up); input.ariaValueText = name;
     if (up) { const a = angle(h), high = Math.sin(Math.PI * (h - rise) / (set - rise)), long = Math.min(168, 70 + 60 / Math.max(0.12, high)), tip = [O[0] + long * Math.sin(a), O[1] - long * Math.cos(a)], w = 5; shade.setAttribute('points', `${O[0] - w * Math.cos(a)},${O[1] - w * Math.sin(a)} ${tip} ${O[0] + w * Math.cos(a)},${O[1] + w * Math.sin(a)}`); }
@@ -13092,35 +13198,41 @@ for (const r of document.querySelectorAll('.c-sun')) {
 </div></article>
 <article class="g-part" id="part-clock-hours"><div class="g-note"><h3>From when to when, on a ring</h3><p>For a stretch that may run past midnight: sleep, quiet hours, night heating, a shift.</p><p><b>Not for</b> one moment, or a meeting inside a working day; a field is faster.</p><p><b>Moves:</b> each end follows the finger and snaps to five minutes; take the middle and the whole stretch goes round.</p><button type="button" class="g-take" data-take="antislop component clock-hours">Copy the command</button></div><div class="g-live">
 <style>
-.c-hours{container-type:inline-size;max-width:46rem;border:0;margin:0;padding:0;min-width:0}
-.c-hours .all{display:grid;gap:var(--space-4) var(--space-5);justify-items:center}
-@container (min-width:36rem){.c-hours .all{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}}
-.c-hours .ring{position:relative;width:min(21rem,100cqi);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.c-hours svg{position:absolute;inset:0;width:100%;height:100%}.c-hours .track,.c-hours .part{fill:none;stroke-width:30}.c-hours .track{stroke:var(--surface)}.c-hours .part{stroke:var(--color-1,var(--accent));stroke-linecap:round;cursor:grab}
-.c-hours .lines{stroke:var(--ink);stroke-width:1}.c-hours text{fill:var(--ink);font:600 9px var(--font-body);text-anchor:middle;dominant-baseline:central}
-.c-hours .end{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px;border-radius:50%;display:grid;place-items:center;cursor:grab;color:var(--key-ink,var(--ink))}.c-hours .end::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--key-bg,var(--surface));box-shadow:var(--key-rest,0 0 0 1.5px var(--ink))}.c-hours .end svg{position:relative;inset:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-hours{container-type:inline-size;border:0;margin:0;padding:0;min-width:0;font-family:var(--font-body)}
+.c-hours .room{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:end;align-items:center;min-height:38rem;padding:clamp(10px,3.6cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--field)}
+.c-hours .room>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.c-hours .all{display:grid;gap:22px;justify-items:center;width:min(25rem,100%);box-sizing:border-box;padding:clamp(18px,2.8cqi,30px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (max-width:44rem){.c-hours .room{padding-top:13rem;justify-items:center}.c-hours .room>img{object-position:38% 50%}}
+.c-hours .ring{position:relative;width:min(19rem,100cqi - 56px);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-hours svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.c-hours .track,.c-hours .part,.c-hours .shine{fill:none;stroke-width:34}.c-hours .track{stroke:var(--well)}.c-hours .rim{fill:none;stroke:rgb(0 0 0/.1);stroke-width:1}
+.c-hours .part{stroke:url(#clock-hours-night);stroke-linecap:round;cursor:grab;filter:drop-shadow(0 3px 3px rgb(0 0 0/.3))}.c-hours .shine{stroke:rgb(255 255 255/.26);stroke-width:1.4;stroke-linecap:round;pointer-events:none}
+.c-hours .lines{stroke:color-mix(in oklab,var(--ink) 34%,#0000);stroke-width:1;stroke-linecap:round}.c-hours text{fill:var(--muted);font:600 9px var(--font-body);text-anchor:middle;dominant-baseline:central}
+.c-hours .end{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px;border-radius:50%;display:grid;place-items:center;cursor:grab;color:var(--ink)}.c-hours .end::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}.c-hours .end.held::before{scale:1.16;box-shadow:var(--soft-over)}.c-hours .end svg{position:relative;inset:auto;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-hours .end:focus-visible{outline:3px solid var(--ink);outline-offset:0}.c-hours .held{cursor:grabbing}
-.c-hours .mid{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;pointer-events:none;font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
-.c-hours legend{padding:0;float:left;width:100%;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin-bottom:var(--space-3)}
-.c-hours .fields{clear:both;display:grid;grid-template-columns:auto auto;justify-content:start;gap:var(--space-3)}.c-hours .fields label{display:grid;gap:var(--space-1);font-weight:650}
-.c-hours input{min-height:48px;padding:0 .7em;border:1px solid var(--muted);border-radius:min(var(--radius-control),12px);background:var(--surface);color:var(--ink);font:inherit;font-size:max(1rem,var(--text-2));font-variant-numeric:tabular-nums;color-scheme:light dark}.c-hours input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.c-hours p{margin:var(--space-3) 0 0;color:var(--muted);min-height:3em;max-width:34ch}
+.c-hours .mid{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;pointer-events:none;font:var(--display-weight) clamp(2.2rem,9cqi,2.9rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-hours .say{justify-self:stretch;text-align:center}
+.c-hours legend{padding:0;float:left;width:100%;font:var(--display-weight) 1.6rem/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin-bottom:14px}
+.c-hours .fields{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.c-hours .fields label{display:grid;gap:6px;font-size:var(--text-1);font-weight:600;color:var(--muted)}
+.c-hours input{box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 .8em;border:0;border-radius:min(var(--radius-control),18px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:inherit;font-weight:600;font-size:max(1rem,var(--text-2));font-variant-numeric:tabular-nums;color-scheme:light dark}.c-hours input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-hours p{margin:14px auto 0;color:var(--muted);font-weight:500;min-height:3em;max-width:30ch;line-height:1.45}
+@media (forced-colors:active){.c-hours .part{stroke:Highlight}.c-hours .end::before{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-hours .end::before{transition:none}}
 </style>
-<fieldset class="c-hours" data-from="22:30" data-to="6:45"><div class="all">
-  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="78"/><path class="part"/><g class="lines"></g></svg>
+<fieldset class="c-hours" data-from="22:30" data-to="6:45"><div class="room"><img src="../skills/anti-slop-design-pro/assets/pictures/room-1.webp" alt="A white bedroom with a tall window and a made bed"><div class="all">
+  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="clock-hours-night" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="oklch(from var(--accent) .4 .13 275)"/><stop offset="1" stop-color="oklch(from var(--accent) .72 .13 55)"/></linearGradient></defs><circle class="track" cx="100" cy="100" r="78"/><circle class="rim" cx="100" cy="100" r="95"/><circle class="rim" cx="100" cy="100" r="61"/><path class="part"/><path class="shine"/><g class="lines"></g></svg>
     <div class="end" data-end="from" role="slider" tabindex="0" aria-label="Quiet from" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></div>
     <div class="end" data-end="to" role="slider" tabindex="0" aria-label="Quiet until" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.500V11a6 6 0 0 0-12 0v5.500L4.500 18h15zM10 20.500h4"/></svg></div>
     <div class="mid" aria-hidden="true"></div></div>
-  <div><legend>Quiet hours</legend><div class="fields"><label>From<input type="time" step="300" data-field="from"></label><label>Until<input type="time" step="300" data-field="to"></label></div><p aria-live="polite"></p></div>
-</div></fieldset>
+  <div class="say"><legend>Quiet hours</legend><div class="fields"><label>From<input type="time" step="300" data-field="from"></label><label>Until<input type="time" step="300" data-field="to"></label></div><p aria-live="polite"></p></div>
+</div></div></fieldset>
 <script type="module">
 const DAY = 1440, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
 for (const r of document.querySelectorAll('.c-hours')) {
   const ring = r.querySelector('.ring'), part = r.querySelector('.part'), v = { from: read(r.dataset.from), to: read(r.dataset.to) }, end = Object.fromEntries([...r.querySelectorAll('.end')].map((e) => [e.dataset.end, e])), field = Object.fromEntries([...r.querySelectorAll('[data-field]')].map((e) => [e.dataset.field, e])); let wait;
   const xy = (m, rad) => { const a = m / DAY * 2 * Math.PI; return [100 + rad * Math.sin(a), 100 - rad * Math.cos(a)]; };
-  r.querySelector('.lines').innerHTML = Array.from({ length: 48 }, (_, i) => `<path d="M100 ${i % 2 ? 44 : 41}V47" transform="rotate(${i * 7.5} 100 100)"/>`).join('') + [0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [x, y] = xy(h * 60, 46); return `<text stroke="none" x="${x}" y="${y}">${h}</text>`; }).join('');
+  r.querySelector('.lines').innerHTML = Array.from({ length: 48 }, (_, i) => `<path d="M100 ${i % 2 ? 44 : 41.5}V46.5" transform="rotate(${i * 7.5} 100 100)"/>`).join('') + [0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [x, y] = xy(h * 60, 46); return `<text stroke="none" x="${x}" y="${y}">${h}</text>`; }).join('');
   const paint = () => {
-    const long = (v.to - v.from + DAY) % DAY, [x, y] = xy(v.from, 78), [a, b] = xy(v.to, 78); part.setAttribute('d', `M${x} ${y}A78 78 0 ${long > 720 ? 1 : 0} 1 ${a} ${b}`);
+    const long = (v.to - v.from + DAY) % DAY, [x, y] = xy(v.from, 78), [a, b] = xy(v.to, 78); part.setAttribute('d', `M${x} ${y}A78 78 0 ${long > 720 ? 1 : 0} 1 ${a} ${b}`); const [u, w] = xy(v.from, 91), [c, d] = xy(v.to, 91); r.querySelector('.shine').setAttribute('d', `M${u} ${w}A91 91 0 ${long > 720 ? 1 : 0} 1 ${c} ${d}`);
     for (const k of ['from', 'to']) { const [px, py] = xy(v[k], 78), e = end[k]; e.style.setProperty('--x', `${px / 2}%`); e.style.setProperty('--y', `${py / 2}%`); e.ariaValueNow = v[k]; e.ariaValueText = name(v[k]); if (!field[k].matches(':focus')) field[k].value = name(v[k]); }
     const h = Math.floor(long / 60), m = long % 60, t = [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' '); r.querySelector('.mid').textContent = `${h}:${two(m)}`;
     clearTimeout(wait); wait = setTimeout(() => { r.querySelector('p').textContent = `${t} without a sound${v.to < v.from ? ', through midnight' : ''}. Alarms still ring.`; r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { from: name(v.from), to: name(v.to) } })); }, 150);
@@ -13132,6 +13244,441 @@ for (const r of document.querySelectorAll('.c-hours')) {
   for (const k of ['from', 'to']) { drag(end[k], (e) => minute(e) - v[k], (e, by) => put(k, minute(e) - by)); end[k].addEventListener('keydown', (e) => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 60, PageDown: -60 }[e.key]; if (by) { e.preventDefault(); put(k, v[k] + by); } }); field[k].addEventListener('input', () => { if (field[k].value) put(k, read(field[k].value), true); }); field[k].addEventListener('blur', () => { put(k, field[k].value ? read(field[k].value) : v[k]); }); }
   drag(part, (e) => ({ at: minute(e), from: v.from, to: v.to }), (e, s) => { const by = minute(e) - s.at; v.from = wrap(s.from + by); v.to = wrap(s.to + by); paint(); });
   paint();
+}
+</script>
+</div></article>
+<article class="g-part" id="part-clock-glass"><div class="g-note"><h3>The hour in glass, behind the mountain</h3><p>For a lock screen, a lobby or bedside display, the first screen of a place where the view is the point.</p><p><b>Not for</b> beside text people came to read; a picture with nothing for the figures to stand behind.</p><p><b>Moves:</b> the light on the whole view follows the hour; drag across the picture to try another hour, and it moves with the hand.</p><button type="button" class="g-take" data-take="antislop component clock-glass">Copy the command</button></div><div class="g-live">
+<style>
+.c-clock-glass{container-type:inline-size;font-family:var(--font-body)}
+.c-clock-glass .view{position:relative;isolation:isolate;overflow:hidden;height:clamp(38rem,66cqi,46rem);border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .2 .03 265);color:#fff;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-clock-glass .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c-clock-glass .scene text{font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.02em;text-anchor:middle}
+.c-clock-glass .date{position:absolute;inset:clamp(16px,3cqi,28px) 0 auto;margin:0 auto;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;padding:10px 20px;border-radius:99px;font-weight:600;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink)}
+.c-clock-glass .dock{position:absolute;inset:auto 0 clamp(10px,2.4cqi,24px);margin:0 auto;width:min(36rem,100% - 20px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px 16px 10px 20px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);cursor:default}
+.c-clock-glass .says{margin:0;font-weight:600;line-height:1.35;min-height:2.7em;display:grid;align-content:center;text-wrap:balance}
+.c-clock-glass button{min-height:46px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#141414;box-shadow:inset 0 -2px 3px rgb(0 0 0/.12),0 8px 16px -8px rgb(0 0 0/.6);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring),opacity .2s}.c-clock-glass button:active{scale:.95}.c-clock-glass button[aria-disabled=true]{opacity:.45;cursor:default;scale:1}
+.c-clock-glass input{grid-column:1/-1;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+/* The track is the day itself: night, dawn, noon, evening, night. */
+.c-clock-glass input::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,oklch(from var(--accent) .25 .08 270),oklch(from var(--accent) .25 .08 270) 20%,oklch(from var(--accent) .76 .11 40) 29%,oklch(from var(--accent) .9 .05 230) 50%,oklch(from var(--accent) .76 .14 60) 73%,oklch(from var(--accent) .25 .08 270) 86%);box-shadow:inset 0 1px 3px rgb(0 0 0/.45),0 0 0 .5px rgb(255 255 255/.3)}
+.c-clock-glass input::-moz-range-track{height:12px;border-radius:99px;background:rgb(255 255 255/.3)}
+.c-clock-glass input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-9px;border:0;border-radius:50%;background:linear-gradient(#fff,#e4e4e6);box-shadow:inset 0 -2px 3px rgb(0 0 0/.14),0 4px 10px rgb(0 0 0/.45)}.c-clock-glass input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
+.c-clock-glass input:focus-visible,.c-clock-glass button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:99px}
+.c-clock-glass .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-transparency:reduce){.c-clock-glass :is(.dock,.date){background:rgb(0 0 0/.85)}}
+@media (prefers-reduced-motion:reduce){.c-clock-glass button{transition:none}}
+</style>
+<div class="c-clock-glass"><div class="view">
+  <svg class="scene" preserveAspectRatio="xMidYMid slice" role="img"></svg>
+  <p class="date"></p>
+  <div class="dock"><p class="says"></p><button type="button" aria-disabled="true">Now</button><input type="range" min="0" max="1435" step="5" aria-label="Try another hour"><span class="gone" role="status"></span></div>
+</div></div>
+<script type="module">
+// Hour, then what the light multiplies red, green and blue by, then the colour of the upper sky and how much of it there is, then stars.
+const LIGHT = [[0, .13, .19, .36, .22, .09, 270, .8, 1], [5, .17, .22, .42, .3, .1, 290, .75, .8], [7, .95, .7, .68, .72, .14, 30, .72, 0], [9.5, 1, .98, .94, .8, .08, 240, .34, 0], [13, 1.08, 1.07, 1.05, .66, .13, 250, .62, 0], [16.5, 1.12, .92, .68, .72, .12, 65, .62, 0], [18.5, .86, .57, .62, .55, .15, 25, .8, .05], [20.5, .28, .32, .55, .3, .11, 285, .8, .6], [22, .13, .19, .36, .22, .09, 270, .8, 1], [24, .13, .19, .36, .22, .09, 270, .8, 1]];
+const SAY = [[5, 'Deep night. The water has gone black.'], [8.5, 'First light on the near slope.'], [11.5, 'Morning. Clear enough to walk up.'], [15, 'The middle of the day, flat and bright.'], [18, 'The low sun. Take the picture now.'], [21, 'Dusk. The road lights will be on.'], [24, 'Night. Stars, if the cloud allows.']];
+const two = (n) => String(n).padStart(2, '0'), lang = () => document.documentElement.lang || undefined; let serial = 0;
+for (const r of document.querySelectorAll('.c-clock-glass')) {
+  const id = `clock-glass-${serial++}`, view = r.querySelector('.view'), svg = r.querySelector('.scene'), input = r.querySelector('input'), says = r.querySelector('.says'), back = r.querySelector('button'), date = r.querySelector('.date'), said = r.querySelector('.gone');
+  const all = 'x="0" y="0" width="1920" height="1281"', back1 = `<image href="../skills/anti-slop-design-pro/assets/pictures/peak.webp" ${all} filter="url(#${id}-light)"/>`;
+  // Above the photograph the sky goes on: its own top edge, turned over and drawn out, for tall screens.
+  const above = `<svg x="0" y="-897" width="1920" height="900" viewBox="0 0 1920 150" preserveAspectRatio="none"><image href="../skills/anti-slop-design-pro/assets/pictures/peak.webp" ${all} transform="translate(0 150) scale(1 -1)" filter="url(#${id}-light)"/></svg>`;
+  const stars = Array.from({ length: 110 }, (_, i) => { const a = Math.sin(i * 91.7) * 43758.5, b = Math.sin(i * 273.3) * 24634.6; return `<circle cx="${((a - Math.floor(a)) * 1920).toFixed(0)}" cy="${((b - Math.floor(b)) * 1180 - 700).toFixed(0)}" r="${1 + (i % 4) * .7}"/>`; }).join('');
+  svg.innerHTML = `<defs><filter id="${id}-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter><filter id="${id}-blur" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="22"/><feComponentTransfer><feFuncR type="linear" slope="1.05" intercept=".06"/><feFuncG type="linear" slope="1.05" intercept=".06"/><feFuncB type="linear" slope="1.05" intercept=".08"/></feComponentTransfer></filter><filter id="${id}-rim" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="erode" radius="3.5" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out"/><feComponentTransfer><feFuncA type="linear" slope=".75"/></feComponentTransfer></filter><filter id="${id}-soft" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="20"/></filter>
+    <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".72"/><stop offset="1" stop-opacity="0"/></linearGradient><linearGradient id="${id}-pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".84"/><stop offset=".55" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient><radialGradient id="${id}-sun"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".16" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="${id}-cut"><text/><text/></clipPath></defs>
+    ${above}${back1}<rect x="0" y="-900" width="1920" height="1480" fill="url(#${id}-sky)" style="mix-blend-mode:multiply"/><g class="stars" fill="#fff">${stars}</g><circle class="sun" r="150" fill="url(#${id}-sun)"/>
+    <g class="num"><g filter="url(#${id}-soft)" fill="rgb(0 0 0/.34)" transform="translate(0 22)"><text/><text/></g><g clip-path="url(#${id}-cut)"><rect x="0" y="-900" width="1920" height="1800" fill="rgb(128 128 128/.2)"/><g filter="url(#${id}-blur)">${above}${back1}</g></g><g fill="url(#${id}-pane)"><text/><text/></g><g filter="url(#${id}-rim)" fill="#fff"><text/><text/></g></g>
+    <image href="../skills/anti-slop-design-pro/assets/pictures/peak-front.webp" x="0" y="128" width="1920" height="640" filter="url(#${id}-light)"/>`;
+  const matrix = svg.querySelector('feColorMatrix'), stops = svg.querySelectorAll(`#${id}-sky stop`), sun = svg.querySelector('.sun'), night = svg.querySelector('.stars'), texts = [...svg.querySelectorAll('text')];
+  let live = true, tall = false, minute = 0, wait, tick;
+  const layout = () => {
+    const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; tall = w / h < 1;
+    if (tall) { const W = 1000, H = W * h / w; svg.setAttribute('viewBox', `${960 - W / 2} ${1020 - H} ${W} ${H}`); }
+    else { let W = 1281 * w / h, H = 1281; if (W > 1920) { W = 1920; H = W * h / w; } svg.setAttribute('viewBox', `${960 - W / 2} 0 ${W} ${H}`); }
+    paint();
+  };
+  const paint = () => {
+    const h = minute / 60, i = LIGHT.findIndex((k, n) => n && h <= k[0]), A = LIGHT[i - 1], B = LIGHT[i], t = (h - A[0]) / (B[0] - A[0]), [, R, G, Bl, L, C, H, o, dark] = A.map((v, k) => v + (B[k] - v) * t);
+    matrix.setAttribute('values', `${R} 0 0 0 0 0 ${G} 0 0 0 0 0 ${Bl} 0 0 0 0 0 1 0`);
+    const hue = Math.abs(B[6] - A[6]) > 180 ? (t < .5 ? A[6] : B[6]) : H; stops.forEach((s, k) => { s.style.stopColor = `oklch(from var(--accent) ${(L + (k ? .22 : 0)).toFixed(3)} ${(C * (k ? .6 : 1)).toFixed(3)} ${hue.toFixed(0)})`; s.style.stopOpacity = k === 2 ? 0 : k ? o * .7 : o; });
+    night.style.opacity = dark.toFixed(2);
+    // The sun or the moon crosses the sky left to right.
+    const day = h >= 6 && h < 19, f = day ? (h - 6) / 13 : ((h + 5) % 24) / 11, vb = svg.viewBox.baseVal, x = vb.x + vb.width * (.08 + .84 * f), y = (tall ? vb.y + 500 : 360) - Math.sin(Math.PI * f) * (tall ? 260 : 250);
+    sun.setAttribute('cx', x); sun.setAttribute('cy', y); sun.setAttribute('r', day ? 190 : 80);
+    const hh = two(Math.floor(h)), mm = two(minute % 60), lines = tall ? [[hh, -70], [mm, 380]] : [[`${hh}:${mm}`, 560], ['', 0]], size = tall ? 590 : Math.min(540, svg.viewBox.baseVal.width * .36);
+    texts.forEach((e, k) => { const [s, y] = lines[k % 2]; e.textContent = s; e.setAttribute('x', 960); e.setAttribute('y', y); e.setAttribute('font-size', size); });
+    const name = `${hh}:${mm}`, line = SAY.find((k) => h < k[0])[1]; says.textContent = line; input.value = minute; input.ariaValueText = `${name}. ${line}`; svg.ariaLabel = `${name}, over a lone mountain mirrored in still water`;
+    date.textContent = new Date().toLocaleDateString(lang(), { weekday: 'long', day: 'numeric', month: 'long' });
+    back.ariaDisabled = String(live);
+  };
+  const now = () => { if (live) { const d = new Date(); minute = d.getHours() * 60 + d.getMinutes(); paint(); } clearTimeout(tick); tick = setTimeout(now, 60000 - Date.now() % 60000 + 20); };
+  const set = (m) => { live = false; minute = Math.max(0, Math.min(1435, Math.round(m / 5) * 5)); paint(); clearTimeout(wait); wait = setTimeout(() => { said.textContent = `${two(Math.floor(minute / 60))}:${two(minute % 60)}. ${says.textContent}`; }, 400); };
+  input.addEventListener('input', () => set(+input.value));
+  input.addEventListener('keydown', (e) => { const by = { PageUp: 60, PageDown: -60 }[e.key]; if (by) { e.preventDefault(); set(minute + by); } });
+  back.addEventListener('click', () => { if (live) return; live = true; now(); said.textContent = 'Back to now.'; });
+  let held = null;
+  view.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.dock')) return; held = { x: e.clientX, m: minute, on: false }; view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', (e) => { if (!held) return; const d = e.clientX - held.x; if (Math.abs(d) > 6) held.on = true; if (held.on) set(held.m + d / view.clientWidth * 1440); });
+  for (const t of ['pointerup', 'pointercancel']) view.addEventListener(t, () => { held = null; });
+  now(); layout(); new ResizeObserver(layout).observe(view);
+}
+</script>
+</div></article>
+<article class="g-part" id="part-clock-alarm"><div class="g-note"><h3>An alarm that says how long you will sleep</h3><p>For a waking time with a bedtime before it: a sleep app, a hotel room, a shift worker’s phone.</p><p><b>Not for</b> a reminder in the daytime, where one time field is enough.</p><p><b>Moves:</b> each end follows the finger and snaps to five minutes, and the whole night turns if you take the arc; the handle grows a little while it is held.</p><button type="button" class="g-take" data-take="antislop component clock-alarm">Copy the command</button></div><div class="g-live">
+<style>
+.c-clock-alarm{container-type:inline-size;--moon:oklch(from var(--accent) .7 .12 285);--dawn:oklch(from var(--accent) .83 .14 70);font-family:var(--font-body)}
+.c-clock-alarm .night{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,52px);justify-items:center;align-items:center;padding:clamp(22px,4.4cqi,56px) clamp(10px,3.6cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#10142c}
+.c-clock-alarm .night>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 70%}
+.c-clock-alarm .night::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0/.24)}
+@container (min-width:48rem){.c-clock-alarm .night{grid-template-columns:auto minmax(0,1fr)}}
+.c-clock-alarm .ring{position:relative;width:min(24rem,100cqi - 32px);aspect-ratio:1;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-clock-alarm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-clock-alarm .track{fill:none;stroke:rgb(0 0 0/.42);stroke-width:30}.c-clock-alarm .arc{fill:none;stroke:url(#clock-alarm-sleep);stroke-width:30;stroke-linecap:round;cursor:grab}.c-clock-alarm .dash{fill:none;stroke:rgb(0 0 0/.3);stroke-width:12;stroke-dasharray:1.5 4.6;pointer-events:none}
+.c-clock-alarm .lines{stroke:rgb(255 255 255/.45);stroke-width:.9;stroke-linecap:round}.c-clock-alarm text{fill:rgb(255 255 255/.85);font:600 8px var(--font-body);text-anchor:middle;dominant-baseline:central}
+.c-clock-alarm .end{position:absolute;left:var(--x);top:var(--y);width:52px;height:52px;margin:-26px;display:grid;place-items:center;border-radius:50%;cursor:grab;color:#14142a;touch-action:none}
+.c-clock-alarm .end::before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(#fff,#e6e6ec);box-shadow:inset 0 -2px 3px rgb(0 0 0/.16),0 4px 10px rgb(0 0 0/.55);transition:scale .35s var(--spring)}.c-clock-alarm .held::before{scale:1.18}.c-clock-alarm .held{cursor:grabbing}
+.c-clock-alarm .end svg{position:relative;inset:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-clock-alarm .mid{position:absolute;inset:27%;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}.c-clock-alarm .mid b{font:var(--display-weight) clamp(2.4rem,11cqi,3.6rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;white-space:nowrap}.c-clock-alarm .mid b small{font-size:.45em;margin-inline:.1em;letter-spacing:0;opacity:.75}.c-clock-alarm .mid span{font-size:var(--text-1);font-weight:600;opacity:.8}
+.c-clock-alarm .side{justify-self:stretch;display:grid;gap:18px;max-width:30rem;width:100%;margin-inline:auto}
+.c-clock-alarm .times{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c-clock-alarm .times div{padding:14px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-size:var(--text-1);font-weight:600}.c-clock-alarm .times b{display:block;margin-top:2px;font:var(--display-weight) clamp(1.8rem,5cqi,2.4rem)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-clock-alarm h3{margin:0;font:var(--display-weight) clamp(1.6rem,4cqi,2.4rem)/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-clock-alarm p{margin:8px 0 0;font-weight:500;line-height:1.45;min-height:2.9em}
+.c-clock-alarm fieldset{margin:0;padding:0;border:0;min-width:0;display:flex;justify-content:space-between;gap:2px}.c-clock-alarm legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-clock-alarm button{font:inherit;font-weight:600;border:0;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-clock-alarm button:active{scale:.93}
+.c-clock-alarm .day{flex:0 1 44px;min-width:0;height:48px;padding:0;border-radius:99px;background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 0 1px 0 rgb(255 255 255/.36)}.c-clock-alarm .day[aria-pressed=true]{background:#fff;color:#14142a;box-shadow:0 6px 14px -6px rgb(0 0 0/.7)}
+.c-clock-alarm .on{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 16px 0 22px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);text-align:left}
+.c-clock-alarm .on i{position:relative;width:56px;height:34px;border-radius:99px;background:rgb(0 0 0/.45);box-shadow:inset 0 1px 3px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.2);transition:background .2s}.c-clock-alarm .on i::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(0 0 0/.4);transition:translate .35s var(--spring)}
+.c-clock-alarm .on[aria-checked=true] i{background:oklch(from var(--accent) .68 .16 150)}.c-clock-alarm .on[aria-checked=true] i::after{translate:22px}
+.c-clock-alarm :is(button,.end):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-clock-alarm .night.off :is(.arc,.times b){opacity:.45}
+.c-clock-alarm .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-transparency:reduce){.c-clock-alarm :is(.ring,.times div,.on){background:rgb(0 0 0/.85)}}
+@media (forced-colors:active){.c-clock-alarm .arc{stroke:Highlight}.c-clock-alarm .day[aria-pressed=true],.c-clock-alarm .on[aria-checked=true] i{forced-color-adjust:none;background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-clock-alarm button,.c-clock-alarm .end::before,.c-clock-alarm .on i,.c-clock-alarm .on i::after{transition:none}}
+</style>
+<div class="c-clock-alarm" data-bed="23:00" data-wake="6:45" data-days="12345"><div class="night"><img src="../skills/anti-slop-design-pro/assets/pictures/sky-4.webp" alt="The Milky Way over bare treetops">
+  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="clock-alarm-sleep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="200"><stop offset=".1" stop-color="var(--moon)"/><stop offset=".9" stop-color="var(--dawn)"/></linearGradient></defs><circle class="track" cx="100" cy="100" r="80"/><path class="arc"/><path class="dash"/><g class="lines"></g></svg>
+    <div class="end" data-end="bed" role="slider" tabindex="0" aria-label="Bedtime" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></div>
+    <div class="end" data-end="wake" role="slider" tabindex="0" aria-label="Wake up" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9.500V13l2.500 1.500M4 6l3-2.500M20 6l-3-2.500"/></svg></div>
+    <div class="mid" aria-hidden="true"><b></b><span>of sleep</span></div></div>
+  <div class="side">
+    <div><h3></h3><p></p></div>
+    <div class="times"><div>Bed<b data-t="bed"></b></div><div>Wake<b data-t="wake"></b></div></div>
+    <fieldset><legend>Mornings it rings</legend></fieldset>
+    <button type="button" class="on" role="switch" aria-checked="true">Alarm<i aria-hidden="true"></i></button>
+  </div><span class="gone" role="status"></span>
+</div></div>
+<script type="module">
+const DAY = 1440, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], long = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+for (const r of document.querySelectorAll('.c-clock-alarm')) {
+  const night = r.querySelector('.night'), ring = r.querySelector('.ring'), set = r.querySelector('fieldset'), sw = r.querySelector('.on'), v = { bed: read(r.dataset.bed), wake: read(r.dataset.wake) }, days = new Set([...r.dataset.days].map(Number)), ends = Object.fromEntries([...r.querySelectorAll('.end')].map((e) => [e.dataset.end, e])); let wait, tick;
+  const xy = (m, rad) => { const a = m / DAY * 2 * Math.PI; return [100 + rad * Math.sin(a), 100 - rad * Math.cos(a)]; };
+  r.querySelector('.lines').innerHTML = Array.from({ length: 96 }, (_, i) => `<path d="M100 ${i % 4 ? 39 : 37}V41" transform="rotate(${i * 3.75} 100 100)"/>`).join('') + [0, 6, 12, 18].map((h) => { const [x, y] = xy(h * 60, 50); return `<text stroke="none" x="${x}" y="${y}">${h}</text>`; }).join('');
+  set.insertAdjacentHTML('beforeend', WEEK.map((d, i) => `<button type="button" class="day" aria-label="${d}" aria-pressed="${days.has((i + 1) % 7)}" data-d="${(i + 1) % 7}">${d[0]}</button>`).join(''));
+  // The next morning it rings, as real moments, so a night when the clocks change is an hour longer or shorter.
+  const next = () => {
+    const now = new Date();
+    for (let i = 0; i < 9; i++) { const w = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, Math.floor(v.wake / 60), v.wake % 60); if (w <= now || (days.size && !days.has(w.getDay()))) continue; const b = new Date(w.getFullYear(), w.getMonth(), w.getDate() - (v.bed >= v.wake ? 1 : 0), Math.floor(v.bed / 60), v.bed % 60); return { wake: w, bed: b, sleep: Math.round((w - b) / 60000), left: Math.round((w - now) / 60000), in: i }; }
+  };
+  const paint = (quiet) => {
+    const span = (v.wake - v.bed + DAY) % DAY, path = () => { const [x, y] = xy(v.bed, 80), [a, b] = xy(v.wake, 80); return `M${x} ${y}A80 80 0 ${span > 720 ? 1 : 0} 1 ${a} ${b}`; }, n = next(), clockwise = name(v.wake);
+    r.querySelector('.arc').setAttribute('d', path()); r.querySelector('.dash').setAttribute('d', path());
+    for (const k of ['bed', 'wake']) { const [x, y] = xy(v[k], 80), e = ends[k]; e.style.setProperty('--x', `${x / 2}%`); e.style.setProperty('--y', `${y / 2}%`); e.ariaValueNow = v[k]; e.ariaValueText = name(v[k]); r.querySelector(`[data-t=${k}]`).textContent = name(v[k]); }
+    r.querySelector('.mid b').innerHTML = `${Math.floor(n.sleep / 60)}<small>h</small>${two(n.sleep % 60)}`;
+    const on = sw.ariaChecked === 'true', when = n.in === 0 ? 'today' : n.in === 1 ? 'tomorrow' : WEEK[(n.wake.getDay() + 6) % 7], change = n.sleep - span, head = on ? `Rings ${when} at ${clockwise}` : 'The alarm is off';
+    const text = `${on ? `In ${long(n.left)}. ` : ''}In bed by ${name(v.bed)} you will sleep ${long(n.sleep)}.${change ? ` The clocks go ${change < 0 ? 'forward' : 'back'} that night.` : n.sleep < 420 ? ' That is a short night.' : ''}${days.size ? '' : ' No days chosen, so it rings once.'}`;
+    night.classList.toggle('off', !on); r.querySelector('h3').textContent = head; r.querySelector('p').textContent = text;
+    clearTimeout(wait); if (!quiet) wait = setTimeout(() => { r.querySelector('.gone').textContent = `${head}. ${text}`; r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { on, bed: name(v.bed), wake: name(v.wake), days: [...days] } })); }, 300);
+  };
+  const put = (k, m) => { v[k] = wrap(m); const o = k === 'bed' ? 'wake' : 'bed'; if ((v.wake - v.bed + DAY) % DAY < 15) v[o] = wrap(v[k] + (k === 'bed' ? 15 : -15)); paint(); };
+  const minute = (e) => { const b = ring.getBoundingClientRect(); return (Math.atan2(e.clientX - b.left - b.width / 2, b.top + b.height / 2 - e.clientY) / (2 * Math.PI) * DAY + DAY) % DAY; };
+  const drag = (el, begin, move) => el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('held'); el.focus?.({ preventScroll: true, focusVisible: false }); const s = begin(e), go = (x) => move(x, s), off = () => { el.classList.remove('held'); for (const t of ['pointerup', 'pointercancel']) el.removeEventListener(t, off); el.removeEventListener('pointermove', go); }; el.addEventListener('pointermove', go); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); });
+  for (const k of ['bed', 'wake']) { drag(ends[k], (e) => minute(e) - v[k], (e, by) => put(k, minute(e) - by)); ends[k].addEventListener('keydown', (e) => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 60, PageDown: -60 }[e.key]; if (by) { e.preventDefault(); put(k, v[k] + by); } }); }
+  drag(r.querySelector('.arc'), (e) => ({ at: minute(e), bed: v.bed, wake: v.wake }), (e, s) => { const by = minute(e) - s.at; v.bed = wrap(s.bed + by); v.wake = wrap(s.wake + by); paint(); });
+  set.addEventListener('click', (e) => { const b = e.target.closest('.day'); if (!b) return; const d = +b.dataset.d; days.has(d) ? days.delete(d) : days.add(d); b.ariaPressed = String(days.has(d)); paint(); });
+  sw.addEventListener('click', () => { sw.ariaChecked = String(sw.ariaChecked !== 'true'); paint(); });
+  const live = () => { paint(true); tick = setTimeout(live, 60000 - Date.now() % 60000 + 20); };
+  live();
+}
+</script>
+</div></article>
+<article class="g-part" id="part-cal-month"><div class="g-note"><h3>A month with what is on, a day that opens where it is</h3><p>For a household, a club, a small venue: looking ahead a few weeks and seeing what a day holds.</p><p><b>Not for</b> planning by the hour; take the week or the day.</p><p><b>Moves:</b> a day opens under its own week in 320ms, growing from it; a new month slides in from the side it came from, 320ms.</p><button type="button" class="g-take" data-take="antislop component cal-month">Copy the command</button></div><div class="g-live">
+<style>
+.c-cal-month{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-cal-month .all{display:grid;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:52rem){.c-cal-month .all{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}}
+.c-cal-month .art{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:16px;min-height:13rem;padding:24px;color:#fff;background:#17231c}
+.c-cal-month .art img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.c-cal-month .art img.on{opacity:1}
+.c-cal-month .art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.06) 40%,rgb(0 0 0/.6))}
+.c-cal-month .now b{display:block;font:var(--display-weight) 6rem/.9 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:-.04em}.c-cal-month .now span{font-weight:600;font-size:var(--text-3)}
+.c-cal-month .ahead{margin:0;padding:14px 16px;list-style:none;display:grid;gap:10px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font-size:var(--text-1);font-weight:600;line-height:1.3}.c-cal-month .ahead small{display:block;font-weight:500;font-size:inherit;opacity:.85}
+@container (max-width:51.99rem){.c-cal-month .art{grid-template-columns:auto minmax(0,1fr);align-items:end}.c-cal-month .now b{font-size:4.5rem}.c-cal-month .ahead{justify-self:end;max-width:17rem}}
+@container (max-width:30rem){.c-cal-month .art{min-height:11rem;padding:18px}.c-cal-month .ahead li:nth-child(n+3){display:none}}
+.c-cal-month .main{min-width:0;padding:clamp(14px,2.4cqi,28px) clamp(6px,2cqi,24px) clamp(10px,2cqi,22px)}
+.c-cal-month header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 6px 14px}
+.c-cal-month h2{margin:0;font:var(--display-weight) clamp(1.6rem,3.6cqi,2.3rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}.c-cal-month h2 span{color:var(--muted);font-weight:500}
+.c-cal-month .go{display:flex;gap:8px}
+.c-cal-month button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-cal-month .go button{min-width:44px;height:44px;padding:0 14px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;transition:scale .35s var(--spring)}.c-cal-month .go button:active{scale:.94;box-shadow:var(--soft-down)}.c-cal-month .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-cal-month .days,.c-cal-month .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.c-cal-month .days{padding-bottom:6px;font-size:var(--text-1);font-weight:600;color:var(--muted);text-align:center}
+.c-cal-month .grid{touch-action:pan-y;overflow:hidden}
+.c-cal-month .grid.fwd{animation:c-cal-month-fwd .32s var(--ease-out)}.c-cal-month .grid.back{animation:c-cal-month-back .32s var(--ease-out)}@keyframes c-cal-month-fwd{from{translate:40px 0;opacity:0}}@keyframes c-cal-month-back{from{translate:-40px 0;opacity:0}}
+.c-cal-month .cell{display:grid;align-content:start;justify-items:center;gap:3px;min-width:0;min-height:clamp(3.4rem,10cqi,5.6rem);padding:5px 2px;background:none;border-radius:var(--r-s);corner-shape:var(--corner);text-align:center;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,scale .35s var(--spring)}.c-cal-month .cell:active{scale:.95}
+.c-cal-month .cell b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:600}
+.c-cal-month .cell.out{color:color-mix(in oklab,var(--muted) 75%,var(--surface))}
+.c-cal-month .cell[aria-current=date] b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-cal-month .cell[aria-expanded=true]{background:var(--well);box-shadow:var(--well-edge)}
+@media (hover:hover){.c-cal-month .cell:hover{background:var(--well)}}
+.c-cal-month .cell:focus-visible,.c-cal-month .go button:focus-visible,.c-cal-month .open button:focus-visible{outline:3px solid var(--ink);outline-offset:-2px}
+.c-cal-month .ev{display:flex;gap:4px;justify-content:center}.c-cal-month .ev i{display:block;width:6px;height:6px;border-radius:50%;background:var(--k)}.c-cal-month .ev span{display:none}
+@container (min-width:44rem){.c-cal-month .cell{justify-items:stretch;padding:4px 3px}.c-cal-month .cell b{justify-self:center}.c-cal-month .ev{display:grid;gap:3px}.c-cal-month .ev i{display:none}.c-cal-month .ev span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:1px 6px;border-radius:7px;font-size:.75rem;line-height:1.5;text-align:left;font-weight:600;background:color-mix(in oklab,var(--k) 18%,var(--surface));color:var(--ink)}.c-cal-month .cell.out .ev{opacity:.55}}
+.c-cal-month .open{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease-out)}.c-cal-month .open.up{grid-template-rows:1fr}
+.c-cal-month .open>div{min-height:0;overflow:hidden}
+.c-cal-month .sheet{margin:6px 2px 10px;padding:14px 14px 14px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-cal-month .sheet header{flex-wrap:nowrap;padding:0 0 8px}.c-cal-month h3{margin:0;font:var(--display-weight) 1.25rem/1.2 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-cal-month .shut{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}.c-cal-month .shut svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-cal-month .sheet ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.c-cal-month .sheet li{display:grid;grid-template-columns:4px 4.4rem minmax(0,1fr);gap:12px;align-items:center;min-height:44px;padding:6px 12px 6px 8px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);font-weight:600}.c-cal-month .sheet li i{align-self:stretch;border-radius:9px;background:var(--k)}.c-cal-month .sheet li time{color:var(--muted);font-variant-numeric:tabular-nums}
+.c-cal-month .sheet p{margin:0;padding:6px 0;color:var(--muted);font-weight:500}
+.c-cal-month .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (forced-colors:active){.c-cal-month .cell[aria-current=date] b{border:2px solid Highlight}.c-cal-month .ev i{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-cal-month *{transition:none!important;animation:none!important}}
+</style>
+<div class="c-cal-month"><div class="all">
+  <div class="art"><img src="../skills/anti-slop-design-pro/assets/pictures/green-1.webp" alt="A path between tall pines in mist"><img src="../skills/anti-slop-design-pro/assets/pictures/green-4.webp" alt="A single coneflower against soft green"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-2.webp" alt="A wide pale beach"><img src="../skills/anti-slop-design-pro/assets/pictures/green-3.webp" alt="A track through a field to a lone tree in mist">
+    <div class="now"><b></b><span></span></div><ul class="ahead" aria-label="Coming up"></ul></div>
+  <div class="main">
+    <header><h2></h2><div class="go"><button type="button" data-by="-1" aria-label="Month before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6 8.500 12l6 6"/></svg></button><button type="button" data-by="0">Today</button><button type="button" data-by="1" aria-label="Month after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div></header>
+    <div class="days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="grid" role="group" aria-label="Days"></div>
+  </div><span class="gone" role="status"></span>
+</div></div>
+<script type="module">
+// Sample things that come round again, so that any month has something in it. [time, what, colour, which days]
+const nth = (d, n) => Math.ceil(d.getDate() / 7) === n, last = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getDate() === 1;
+const EVENTS = [['18:30', 'Pottery', 1, (d) => d.getDay() === 2], ['09:00', 'Market', 2, (d) => d.getDay() === 6], ['19:30', 'Choir', 3, (d) => d.getDay() === 4 && nth(d, 2)], ['09:00', 'Rent goes out', 4, (d) => d.getDate() === 1], ['17:00', 'Read the meter', 5, last], ['12:30', 'Lunch at Mum’s', 2, (d) => d.getDay() === 0 && nth(d, 3)], ['All day', 'Leap day, take it off', 3, (d) => d.getMonth() === 1 && d.getDate() === 29]];
+// And a few near today.
+const NEAR = { 0: [['19:00', 'Film at the hall', 1]], 2: [['10:15', 'Dentist', 4]], 5: [['16:00', 'Boiler service', 5]], 9: [['07:40', 'Train to the coast', 1]] };
+const two = (n) => String(n).padStart(2, '0'), key = (d) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, day = (y, m, d) => new Date(y, m, d, 12), add = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n);
+// A month on from the 31st is the last day of a shorter month, never the start of the one after.
+const months = (d, n) => day(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate()));
+for (const r of document.querySelectorAll('.c-cal-month')) {
+  const lang = document.documentElement.lang || undefined, fmt = (d, o) => d.toLocaleDateString(lang, o), grid = r.querySelector('.grid'), h2 = r.querySelector('h2'), said = r.querySelector('.gone'), pics = [...r.querySelectorAll('.art img')];
+  const n = new Date(), today = day(n.getFullYear(), n.getMonth(), n.getDate()); let at = today, open = '';
+  const near = new Map(Object.entries(NEAR).map(([k, v]) => [key(add(today, +k)), v]));
+  const on = (d) => [...EVENTS.filter((e) => e[3](d)), ...(near.get(key(d)) || [])].map(([t, w, c]) => ({ t, w, k: `var(--color-${c},var(--accent))` })).sort((a, b) => a.t.localeCompare(b.t));
+  const head = () => {
+    const m = at.getMonth(), p = [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0][m]; pics.forEach((e, i) => { e.classList.toggle('on', i === p); e.ariaHidden = String(i !== p); });
+    h2.innerHTML = `${fmt(at, { month: 'long' })} <span>${at.getFullYear()}</span>`;
+  };
+  const panel = (d) => { const list = on(d); return `<div class="open"><div><div class="sheet" role="region" aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}"><header><h3>${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h3><button type="button" class="shut" aria-label="Close the day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>${list.length ? `<ul>${list.map((e) => `<li style="--k:${e.k}"><i></i><time>${e.t}</time><span>${e.w}</span></li>`).join('')}</ul>` : '<p>Nothing planned. A free day.</p>'}</div></div></div>`; };
+  const draw = (focus, slide) => {
+    head(); const first = day(at.getFullYear(), at.getMonth(), 1), start = add(first, -((first.getDay() + 6) % 7)), end = new Date(at.getFullYear(), at.getMonth() + 1, 0).getDate(), weeks = Math.ceil(((first.getDay() + 6) % 7 + end) / 7);
+    grid.innerHTML = Array.from({ length: weeks }, (_, w) => `<div class="week">${Array.from({ length: 7 }, (_, i) => { const d = add(start, w * 7 + i), k = key(d), list = on(d); return `<button type="button" class="cell${d.getMonth() !== at.getMonth() ? ' out' : ''}" data-d="${k}" tabindex="${k === key(at) ? 0 : -1}" aria-expanded="${k === open}"${k === key(today) ? ' aria-current="date"' : ''} aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}${list.length ? `: ${list.map((e) => `${e.w} ${e.t}`).join(', ')}` : ''}"><b>${d.getDate()}</b><span class="ev">${list.slice(0, 2).map((e) => `<i style="--k:${e.k}"></i><span style="--k:${e.k}">${e.w}</span>`).join('')}</span></button>`; }).join('')}</div>`).join('');
+    if (open) { const c = grid.querySelector(`[data-d="${open}"]`); if (c) { c.parentNode.insertAdjacentHTML('afterend', panel(at)); grid.querySelector('.open').classList.add('up'); } }
+    if (slide) { grid.classList.remove('fwd', 'back'); void grid.offsetWidth; grid.classList.add(slide > 0 ? 'fwd' : 'back'); }
+    if (focus) grid.querySelector(`[data-d="${key(at)}"]`).focus({ preventScroll: true });
+  };
+  const goTo = (d, focus) => { const by = (d.getFullYear() - at.getFullYear()) * 12 + d.getMonth() - at.getMonth(); at = d; if (by) { open = ''; draw(focus, by); said.textContent = fmt(at, { month: 'long', year: 'numeric' }); } else { for (const c of grid.querySelectorAll('.cell')) c.tabIndex = c.dataset.d === key(at) ? 0 : -1; if (focus) grid.querySelector(`[data-d="${key(at)}"]`).focus({ preventScroll: true }); } };
+  const shut = (focus) => { const p = grid.querySelector('.open'); open = ''; for (const c of grid.querySelectorAll('[aria-expanded=true]')) c.ariaExpanded = 'false'; if (p) { p.classList.remove('up'); p.inert = true; setTimeout(() => p.remove(), 340); } if (focus) grid.querySelector(`[data-d="${key(at)}"]`).focus({ preventScroll: true }); };
+  const press = (c) => {
+    const [y, m, d] = c.dataset.d.split('-').map(Number), when = day(y, m - 1, d), k = c.dataset.d;
+    if (k === open) return shut();
+    if (when.getMonth() !== at.getMonth()) { at = when; open = k; draw(true, when < today ? -1 : 1); return; }
+    const old = grid.querySelector('.open'), week = c.parentNode, same = old?.previousElementSibling === week; at = when; open = k; goTo(when);
+    for (const x of grid.querySelectorAll('.cell')) x.ariaExpanded = String(x === c);
+    old?.remove(); week.insertAdjacentHTML('afterend', panel(when)); const p = week.nextElementSibling; if (!same) void p.offsetHeight; p.classList.add('up');
+  };
+  let from = null, swiped = false;
+  grid.addEventListener('pointerdown', (e) => { if (e.button) return; from = [e.clientX, e.clientY]; swiped = false; });
+  grid.addEventListener('pointerup', (e) => { if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; from = null; if (Math.abs(x) > 55 && Math.abs(x) > Math.abs(y) * 1.5) { swiped = true; goTo(months(at, x < 0 ? 1 : -1)); setTimeout(() => { swiped = false; }, 50); } });
+  grid.addEventListener('pointercancel', () => { from = null; });
+  grid.addEventListener('click', (e) => { if (swiped) return; if (e.target.closest('.shut')) return shut(true); const c = e.target.closest('.cell'); if (c) press(c); });
+  r.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) { e.preventDefault(); return shut(true); }
+    if (!e.target.classList.contains('cell')) return;
+    const w = (at.getDay() + 6) % 7, to = { ArrowLeft: () => add(at, -1), ArrowRight: () => add(at, 1), ArrowUp: () => add(at, -7), ArrowDown: () => add(at, 7), Home: () => add(at, -w), End: () => add(at, 6 - w), PageUp: () => months(at, e.shiftKey ? -12 : -1), PageDown: () => months(at, e.shiftKey ? 12 : 1) }[e.key];
+    if (to) { e.preventDefault(); goTo(to(), true); }
+  });
+  r.querySelector('.go').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const by = +b.dataset.by; if (by) goTo(months(at, by)); else { open = ''; const m = (today.getFullYear() - at.getFullYear()) * 12 + today.getMonth() - at.getMonth(); at = today; draw(false, m); said.textContent = fmt(at, { month: 'long', year: 'numeric' }); } });
+  r.querySelector('.now b').textContent = today.getDate(); r.querySelector('.now span').textContent = `${fmt(today, { weekday: 'long' })}, ${fmt(today, { month: 'long' })}`;
+  const coming = []; for (let i = 0; i < 40 && coming.length < 3; i++) for (const e of on(add(today, i))) if (coming.length < 3) coming.push(`<li>${e.w}<small>${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : fmt(add(today, i), { weekday: 'short', day: 'numeric', month: 'short' })}, ${e.t}</small></li>`);
+  r.querySelector('.ahead').innerHTML = coming.join('');
+  draw();
+}
+</script>
+</div></article>
+<article class="g-part" id="part-cal-week"><div class="g-note"><h3>A week you rearrange by hand</h3><p>For a studio, a tutor, a clinic room, a shared van: a week of bookings that move.</p><p><b>Not for</b> a month at a glance, or a public timetable nobody is allowed to change.</p><p><b>Moves:</b> a booking lifts and follows the hand, snapping to the quarter hour; its lower edge stretches it; the line for now creeps once a minute.</p><button type="button" class="g-take" data-take="antislop component cal-week">Copy the command</button></div><div class="g-live">
+<style>
+.c-cal-week{--h:52px;container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-cal-week .all{overflow:hidden;padding:0 clamp(8px,2cqi,24px) clamp(10px,2cqi,22px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-cal-week header{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;min-height:11rem;margin:0 calc(-1*clamp(8px,2cqi,24px)) 18px;padding:24px clamp(16px,3cqi,32px) 22px;color:#fff;background:#1d130b}
+.c-cal-week header>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 34%}.c-cal-week header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.66),rgb(0 0 0/.2))}
+.c-cal-week h2{margin:0;font:var(--display-weight) clamp(1.6rem,3.6cqi,2.3rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-cal-week header p{margin:6px 0 0;font-weight:500;font-size:var(--text-1)}
+.c-cal-week .go{display:flex;gap:8px}.c-cal-week button{min-width:44px;height:44px;padding:0 14px;display:grid;place-items:center;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-cal-week button:active{scale:.94}.c-cal-week button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-cal-week button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-cal-week .top,.c-cal-week .body{display:grid;grid-template-columns:3rem repeat(var(--n,7),minmax(0,1fr))}
+.c-cal-week .top{padding-bottom:12px;text-align:center;font-size:var(--text-1);font-weight:600;color:var(--muted)}.c-cal-week .top b{display:grid;place-items:center;width:38px;height:38px;margin:2px auto 0;border-radius:50%;font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-cal-week .top [aria-current=date] b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-cal-week .body{position:relative;height:calc(var(--h)*14 + 16px);padding-top:8px}
+.c-cal-week .hours span{display:block;height:var(--h);translate:0 -.7em;font-size:.75rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-cal-week .col{position:relative;height:calc(var(--h)*14);border-left:1px solid color-mix(in oklab,var(--ink) 8%,#0000);background:repeating-linear-gradient(color-mix(in oklab,var(--ink) 9%,#0000) 0 1px,#0000 1px var(--h))}
+.c-cal-week .col.today{background-color:color-mix(in oklab,var(--accent) 5%,#0000)}
+.c-cal-week .ev{position:absolute;box-sizing:border-box;left:calc(var(--l)*100% + 2px);width:calc(var(--w)*100% - 4px);top:calc(var(--s)*var(--h)/60 + 1px);height:calc(var(--d)*var(--h)/60 - 2px);overflow:hidden;padding:6px 6px 6px 12px;border-radius:14px;corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--k) 14%,var(--surface)),color-mix(in oklab,var(--k) 26%,var(--surface)));box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 .5px color-mix(in oklab,var(--k) 40%,#0000),0 6px 12px -8px rgb(0 0 0/.35);font-size:.8125rem;line-height:1.25;font-weight:600;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s,scale .35s var(--spring)}
+.c-cal-week .ev::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:3px;border-radius:9px;background:var(--k)}
+.c-cal-week .ev b{display:block;font-weight:600;overflow-wrap:anywhere}.c-cal-week .ev small{display:block;font-size:.75rem;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}.c-cal-week .ev.brief small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-cal-week .ev.short{padding-block:2px}.c-cal-week .ev.short small{display:none}
+.c-cal-week .ev i{position:absolute;inset:auto 0 0;height:min(18px,45%);cursor:ns-resize}.c-cal-week .ev i::after{content:"";position:absolute;left:50%;bottom:4px;width:26px;height:4px;translate:-50% 0;border-radius:9px;background:color-mix(in oklab,var(--k) 70%,var(--ink));opacity:.45}
+@media (pointer:coarse){.c-cal-week .ev i{height:min(26px,45%)}}
+.c-cal-week .ev.held{z-index:5;cursor:grabbing;scale:1.04;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 1.5px var(--k),0 18px 30px -10px rgb(0 0 0/.45)}
+.c-cal-week .ev:focus-visible{outline:3px solid var(--ink);outline-offset:1px;z-index:4}
+.c-cal-week .line{position:absolute;z-index:3;left:-1px;right:0;top:calc(var(--now)*var(--h)/60);height:2px;margin-top:-1px;background:var(--wrong);pointer-events:none}.c-cal-week .line::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--wrong)}
+.c-cal-week .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:34rem){.c-cal-week .top,.c-cal-week .body{grid-template-columns:2.6rem repeat(var(--n,3),minmax(0,1fr))}}
+@media (forced-colors:active){.c-cal-week .ev{border:1px solid CanvasText}.c-cal-week .line{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-cal-week .ev,.c-cal-week button{transition:none}}
+</style>
+<div class="c-cal-week"><div class="all">
+  <header><img src="../skills/anti-slop-design-pro/assets/pictures/work-2.webp" alt="A woodworking shop lit by bench lamps"><div><h2></h2><p>Drag a booking to move it, or its lower edge to lengthen it.</p></div><div class="go"><button type="button" data-by="-1" aria-label="Earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6 8.500 12l6 6"/></svg></button><button type="button" data-by="0">Today</button><button type="button" data-by="1" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div></header>
+  <div class="top"></div><div class="body"></div><span class="gone" role="status"></span>
+</div></div>
+<script type="module">
+// A shared workshop's week, sample bookings: [day from Monday, start in hours, minutes long, what, who, colour]
+const PLAN = [[0, 9, 120, 'Turning', 'Beginners', 1], [0, 17.5, 90, 'Sharpening', 'Open bench', 2], [1, 10, 90, 'Spoon carving', 'Over sixties', 3], [1, 18, 150, 'Evening joinery', 'Full', 1], [2, 8.5, 60, 'Timber delivery', 'Yard gate', 4], [2, 13, 120, 'School visit', 'Year five', 5], [3, 11, 180, 'Open workshop', 'Members', 2], [3, 18.5, 90, 'Sharpening', 'Full', 2], [4, 9.5, 90, 'Turning', 'Two places', 1], [4, 14, 60, 'Saw service', 'No cutting', 4], [5, 10, 180, 'Family morning', 'Bird boxes', 5], [6, 12, 120, 'Repair café', 'Bring it in', 3]];
+const FIRST = 7, SPAN = 14 * 60, two = (n) => String(n).padStart(2, '0'), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+const clock = (m) => `${two(Math.floor((m + FIRST * 60) / 60))}:${two((m + FIRST * 60) % 60)}`, long = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ');
+for (const r of document.querySelectorAll('.c-cal-week')) {
+  const lang = document.documentElement.lang || undefined, fmt = (d, o) => d.toLocaleDateString(lang, o), top = r.querySelector('.top'), body = r.querySelector('.body'), said = r.querySelector('.gone'), all = r.querySelector('.all');
+  const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12), monday = add(today, -((today.getDay() + 6) % 7)), weeks = new Map();
+  const week = (w) => { if (!weeks.has(w)) weeks.set(w, PLAN.map(([day, h, len, what, who, c], id) => ({ id: `${w}.${id}`, day, s: (h - FIRST) * 60, d: len, what, who, c }))); return weeks.get(w); };
+  // `page` counts days from this Monday to the first one shown: seven on a wide screen, three on a narrow one.
+  let count = 7, page = 0, moved = 0;
+  const home = () => (count === 7 ? 0 : Math.max(0, Math.min(4, (today.getDay() + 6) % 7 - 1)));
+  const dayAt = (i) => add(monday, page + i), ofDay = (i) => { const k = page + i; return [Math.floor(k / 7), ((k % 7) + 7) % 7]; };
+  const says = (e, when) => `${e.what}, ${fmt(when, { weekday: 'long', day: 'numeric', month: 'long' })}, ${clock(e.s)} to ${clock(e.s + e.d)}, ${long(e.d)}`;
+  // Bookings that share a time share the width.
+  const lanes = (i) => {
+    const [w, day] = ofDay(i), list = week(w).filter((e) => e.day === day).sort((a, b) => a.s - b.s); let group = [], until = -1;
+    const done = () => { const ends = []; for (const e of group) { let k = ends.findIndex((t) => t <= e.s); if (k < 0) k = ends.length; ends[k] = e.s + e.d; e.lane = k; } for (const e of group) e.of = ends.length; group = []; };
+    for (const e of list) { if (e.s >= until) done(); group.push(e); until = Math.max(until, e.s + e.d); } done(); return list;
+  };
+  const style = (el, e) => { el.style.cssText = `--s:${e.s};--d:${e.d};--l:${e.lane / e.of};--w:${1 / e.of};--k:var(--color-${e.c},var(--accent))`; el.classList.toggle('short', e.d < 60); el.classList.toggle('brief', e.d <= 60); el.querySelector('small').textContent = `${clock(e.s)} ${e.who}`; };
+  const now = () => { r.querySelector('.line')?.remove(); const d = new Date(), i = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12) - dayAt(0)) / 86400000), m = d.getHours() * 60 + d.getMinutes() - FIRST * 60; if (i >= 0 && i < count && m >= 0 && m <= SPAN) { const l = document.createElement('div'); l.className = 'line'; l.style.setProperty('--now', m); body.children[i + 1].append(l); } };
+  const draw = () => {
+    const a = dayAt(0), z = dayAt(count - 1); r.style.setProperty('--n', count);
+    r.querySelector('h2').textContent = a.getMonth() === z.getMonth() ? `${a.getDate()} to ${z.getDate()} ${fmt(z, { month: 'long' })}` : `${a.getDate()} ${fmt(a, { month: 'short' })} to ${z.getDate()} ${fmt(z, { month: 'short' })}`;
+    top.innerHTML = '<span></span>' + Array.from({ length: count }, (_, i) => { const d = dayAt(i); return `<span${+d === +today ? ' aria-current="date"' : ''}>${fmt(d, { weekday: 'short' })}<b>${d.getDate()}</b></span>`; }).join('');
+    body.innerHTML = `<div class="hours" aria-hidden="true">${Array.from({ length: 14 }, (_, h) => `<span>${two(h + FIRST)}:00</span>`).join('')}</div>${Array.from({ length: count }, (_, i) => `<div class="col${+dayAt(i) === +today ? ' today' : ''}"></div>`).join('')}`;
+    for (let i = 0; i < count; i++) for (const e of lanes(i)) { const el = document.createElement('div'); el.className = 'ev'; el.tabIndex = 0; el.role = 'button'; el.dataset.id = e.id; el.innerHTML = `<b>${e.what}</b><small></small><i aria-hidden="true"></i>`; el.ariaLabel = says(e, dayAt(i)); el.ariaRoleDescription = 'booking you can move'; style(el, e); body.children[i + 1].append(el); }
+    now();
+  };
+  const find = (id) => week(Math.floor(+id.split('.')[0])).find((e) => e.id === id), owner = (id) => +id.split('.')[0];
+  // Moving into another week takes the booking to that week's list.
+  const place = (e, i) => { const [w, day] = ofDay(i), from = week(owner(e.id)); if (week(w) !== from) { from.splice(from.indexOf(e), 1); week(w).push(e); e.id = `${w}.m${moved++}`; } e.day = day; };
+  const tell = (e) => { said.textContent = says(e, dayAt(e.day - page + owner(e.id) * 7)); r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { what: e.what, date: dayAt(e.day - page + owner(e.id) * 7), from: clock(e.s), to: clock(e.s + e.d) } })); };
+  const settle = (e, focus) => { draw(); if (focus) body.querySelector(`[data-id="${e.id}"]`)?.focus({ preventScroll: true }); tell(e); };
+  body.addEventListener('pointerdown', (ev) => {
+    const el = ev.target.closest('.ev'); if (!el || ev.button) return; ev.preventDefault(); el.focus({ preventScroll: true, focusVisible: false }); el.setPointerCapture(ev.pointerId);
+    const e = find(el.dataset.id), sizing = ev.target.tagName === 'I', was = { s: e.s, d: e.d, x: ev.clientX, y: ev.clientY, i: e.day - page + owner(e.id) * 7 }, px = parseFloat(getComputedStyle(r).getPropertyValue('--h')) / 60; let i = was.i, moved = false;
+    const go = (m) => {
+      const dy = Math.round((m.clientY - was.y) / px / 15) * 15; if (Math.hypot(m.clientX - was.x, m.clientY - was.y) > 4) moved = true; if (!moved) return; el.classList.add('held');
+      if (sizing) e.d = Math.max(30, Math.min(SPAN - e.s, was.d + dy));
+      else { e.s = Math.max(0, Math.min(SPAN - e.d, was.s + dy)); const cols = [...body.children].slice(1), k = cols.findIndex((c) => m.clientX < c.getBoundingClientRect().right); i = k < 0 ? count - 1 : k; if (el.parentNode !== cols[i]) cols[i].append(el); }
+      e.lane = 0; e.of = 1; style(el, e);
+    };
+    const off = (u) => { el.removeEventListener('pointermove', go); el.removeEventListener('pointerup', off); el.removeEventListener('pointercancel', off); if (u.type === 'pointercancel') { e.s = was.s; e.d = was.d; return draw(); } if (!moved) return; place(e, i); settle(e, true); };
+    el.addEventListener('pointermove', go); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off);
+  });
+  body.addEventListener('keydown', (ev) => {
+    const el = ev.target.closest('.ev'), step = { ArrowUp: [0, -15], ArrowDown: [0, 15], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[ev.key]; if (!el || !step) return; ev.preventDefault();
+    const e = find(el.dataset.id), [dx, dy] = step;
+    if (ev.shiftKey) e.d = Math.max(30, Math.min(SPAN - e.s, e.d + (dy || dx * 15)));
+    else if (dy) e.s = Math.max(0, Math.min(SPAN - e.d, e.s + dy));
+    else { let i = e.day - page + owner(e.id) * 7 + dx; if (i < 0 || i >= count) { page += dx * (count === 7 ? 7 : 1); i -= dx * (count === 7 ? 7 : 1); } place(e, i); }
+    settle(e, true);
+  });
+  r.querySelector('.go').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const by = +b.dataset.by; page = by ? page + by * count : home(); draw(); said.textContent = r.querySelector('h2').textContent; });
+  const fit = () => { const k = all.clientWidth < 544 ? 3 : 7; if (k === count && body.children.length) return; count = k; page = home(); draw(); };
+  fit(); new ResizeObserver(fit).observe(all);
+  const tick = () => { now(); setTimeout(tick, 60000 - Date.now() % 60000 + 20); }; tick();
+}
+</script>
+</div></article>
+<article class="g-part" id="part-cal-day"><div class="g-note"><h3>One day, with the travel and the gaps</h3><p>For one person’s day out of the house: visits, classes, shifts, where getting there takes real time.</p><p><b>Not for</b> a whole team side by side, or a day with nothing to travel between.</p><p><b>Moves:</b> a gap opens in place in 300ms to show what would fit; what is chosen grows into the gap.</p><button type="button" class="g-take" data-take="antislop component cal-day">Copy the command</button></div><div class="g-live">
+<style>
+.c-cal-day{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-cal-day .all{display:grid;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:48rem){.c-cal-day .all{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.c-cal-day .art{position:sticky;top:0}}
+.c-cal-day .art{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:24px;min-height:22rem;padding:clamp(20px,3.6cqi,40px);color:#fff;background:#3a1f1a}
+.c-cal-day .art>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.c-cal-day .art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.06) 46%,rgb(0 0 0/.34))}
+.c-cal-day h2{margin:0;font:var(--display-weight) clamp(2.4rem,6cqi,4rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-cal-day .art p{margin:8px 0 0;font-weight:600;font-size:var(--text-3)}
+.c-cal-day dl{margin:0;display:grid;padding:6px 20px;width:100%;max-width:21rem;box-sizing:border-box;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);align-self:end}.c-cal-day dl div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0}.c-cal-day dl div+div{border-top:1px solid rgb(255 255 255/.2)}.c-cal-day dt{font-size:var(--text-1);font-weight:500}.c-cal-day dd{margin:0;font:var(--display-weight) clamp(1.25rem,3cqi,1.6rem)/1.2 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-cal-day ol{list-style:none;margin:0;padding:clamp(14px,3cqi,32px) clamp(10px,3cqi,32px);display:grid;gap:4px;align-content:start}
+.c-cal-day li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:12px;align-items:stretch}
+.c-cal-day time{padding-top:13px;font-size:var(--text-1);font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-cal-day .it{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:2px 10px;min-height:var(--tall);padding:12px 14px 12px 20px;border-radius:var(--r-s);corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--k) 9%,var(--surface)),color-mix(in oklab,var(--k) 18%,var(--surface)));box-shadow:inset 0 1px 0 rgb(255 255 255/.45),0 0 0 .5px color-mix(in oklab,var(--k) 34%,#0000),0 10px 18px -14px rgb(0 0 0/.45)}
+.c-cal-day .it::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:4px;border-radius:9px;background:var(--k)}
+.c-cal-day .it b{font-weight:600}.c-cal-day .it span{grid-column:1;font-size:var(--text-1);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-cal-day .new{animation:c-cal-day-in .42s var(--spring)}@keyframes c-cal-day-in{from{scale:.9;opacity:0}}
+.c-cal-day .way{align-items:center;min-height:44px}.c-cal-day .way time{padding:0}
+.c-cal-day .way div{display:flex;align-items:center;gap:12px;padding-left:4px;font-size:var(--text-1);font-weight:600;color:var(--muted)}.c-cal-day .way div::before{content:"";width:4px;align-self:stretch;min-height:36px;margin-left:4px;background:radial-gradient(circle,color-mix(in oklab,var(--ink) 40%,#0000) 1.8px,#0000 2.2px) 0 0/4px 9px}
+.c-cal-day svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-cal-day button{font:inherit;font-weight:600;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-cal-day .gap{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:0 16px 0 20px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);text-align:left;transition:scale .35s var(--spring)}.c-cal-day .gap:active{scale:.98}.c-cal-day .gap svg{transition:rotate .3s var(--ease-out)}.c-cal-day .gap[aria-expanded=true] svg{rotate:45deg}
+.c-cal-day .fits{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease-out)}.c-cal-day .fits.up{grid-template-rows:1fr}.c-cal-day .fits>div{min-height:0;overflow:hidden}
+.c-cal-day .fits p{margin:0;display:flex;flex-wrap:wrap;gap:10px;padding:10px 2px 8px}
+.c-cal-day .fits button{min-height:44px;padding:6px 18px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);text-align:left;transition:scale .35s var(--spring)}.c-cal-day .fits button:active{scale:.95;box-shadow:var(--soft-down)}.c-cal-day .fits small{margin-left:8px;font-size:inherit;font-weight:500;color:var(--muted)}
+.c-cal-day .out{grid-column:2;grid-row:1/3;align-self:center;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-cal-day button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-cal-day .line{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:var(--text-1);font-weight:600;color:var(--wrong);grid-template-columns:none}.c-cal-day .line::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--wrong)}
+.c-cal-day .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (forced-colors:active){.c-cal-day .it,.c-cal-day .gap{border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-cal-day *{transition:none!important;animation:none!important}}
+</style>
+<div class="c-cal-day"><div class="all">
+  <div class="art"><img src="../skills/anti-slop-design-pro/assets/pictures/city-5.webp" alt="A cobbled lane between red brick houses"><div><h2></h2><p></p></div><dl><div><dt>out and about</dt><dd data-v="busy"></dd></div><div><dt>getting there</dt><dd data-v="way"></dd></div><div><dt>still free</dt><dd data-v="free"></dd></div></dl></div>
+  <ol></ol><span class="gone" role="status"></span>
+</div></div>
+<script type="module">
+// One sample day. An appointment: [start, minutes long, what, where, minutes to get there, how, colour]
+const PLAN = [['08:30', 45, 'Physio', 'Canal Street clinic', 20, 'walk', 1], ['10:30', 90, 'Life drawing', 'The old library', 15, 'tram', 3], ['14:00', 60, 'Pick up the glasses', 'High Street', 25, 'walk', 4], ['17:15', 90, 'Choir', 'St Mark’s hall', 20, 'tram', 2]];
+const EXTRA = [['Lunch by the water', 45, 5], ['Ring home', 20, 2], ['A swim', 60, 1], ['Read on a bench', 30, 3], ['Coffee', 15, 4]];
+const ICON = { walk: '<circle cx="13" cy="4.500" r="1.800"/><path d="m10 21 2.500-6-2-3 1-4.500 3 3 3 1M10.500 8 8 10v3M13 15l2 2.500 1 3.500"/>', tram: '<rect x="6" y="5" width="12" height="13" rx="3"/><path d="M6 11h12M9.500 21l1-3M14.500 21l-1-3M10 2.500h4M9 14.500h.01M15 14.500h.01"/>' }, PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const two = (n) => String(n).padStart(2, '0'), clock = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; }, long = (m) => [m >= 60 ? `${Math.floor(m / 60)} h` : '', m % 60 ? `${m % 60} min` : ''].filter(Boolean).join(' ') || '0 min';
+let serial = 0;
+for (const r of document.querySelectorAll('.c-cal-day')) {
+  const ol = r.querySelector('ol'), said = r.querySelector('.gone'), me = serial++, added = []; let open = null, fresh = null;
+  const fixed = PLAN.map(([t, len, what, where, way, how, c]) => ({ s: read(t), len, what, where, way, how, c }));
+  const draw = () => {
+    const now = new Date(), m = now.getHours() * 60 + now.getMinutes(), rows = []; let free = 0, marked = false;
+    const mark = (t, from, doing) => { if (!marked && m < t && m >= fixed[0].s - fixed[0].way) { rows.push(`<li class="line">Now ${clock(m)}${m >= from ? `, ${doing}` : ''}</li>`); marked = true; } };
+    const block = (i, extra) => { mark(i.s + i.len, i.s, 'here'); rows.push(`<li><time>${clock(i.s)}</time><div class="it${extra && i === fresh ? ' new' : ''}" style="--k:var(--color-${i.c},var(--accent));--tall:${Math.max(56, i.len * .9)}px"><b>${i.what}</b><span>${i.where ? `${i.where}, ` : ''}until ${clock(i.s + i.len)}</span>${extra ? `<button type="button" class="out" data-out="${added.indexOf(i)}" aria-label="Take out ${i.what}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>` : ''}</div></li>`); };
+    fixed.forEach((f, k) => {
+      // The gap before this one: from the end of the last thing to the moment you must set off.
+      const leave = f.s - f.way;
+      if (k) {
+        let t = fixed[k - 1].s + fixed[k - 1].len;
+        for (const a of added.filter((a) => a.gap === k)) { block(a, true); t = a.s + a.len; }
+        const room = leave - t; if (room > 0) { free += room; mark(leave, t, 'free'); const id = `cal-day-${me}-${k}`, fit = EXTRA.filter((x) => x[1] <= room && !added.some((a) => a.what === x[0])); rows.push(room < 15 || !fit.length ? `<li><time>${clock(t)}</time><div class="way"><div>${long(room)} to spare</div></div></li>` : `<li><time>${clock(t)}</time><div><button type="button" class="gap" data-gap="${k}" data-at="${t}" aria-expanded="${open === k}" aria-controls="${id}">${long(room)} free${PLUS}</button><div class="fits${open === k ? ' up' : ''}" id="${id}"${open === k ? '' : ' inert'}><div><p>${fit.map((x) => `<button type="button" data-add="${EXTRA.indexOf(x)}">${x[0]}<small>${long(x[1])}</small></button>`).join('')}</p></div></div></div></li>`); }
+      }
+      mark(f.s, leave, 'on the way'); rows.push(`<li class="way"><time>${clock(f.s - f.way)}</time><div><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[f.how]}</svg>${f.way} min ${f.how === 'walk' ? 'on foot' : 'by tram'}</div></li>`); block(f);
+    });
+    ol.innerHTML = rows.join('');
+    r.querySelector('[data-v=busy]').textContent = long(fixed.reduce((a, f) => a + f.len, 0)); r.querySelector('[data-v=way]').textContent = long(fixed.reduce((a, f) => a + f.way, 0)); r.querySelector('[data-v=free]').textContent = long(free);
+    const lang = document.documentElement.lang || undefined; r.querySelector('h2').textContent = now.toLocaleDateString(lang, { weekday: 'long' }); r.querySelector('.art p').textContent = now.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  };
+  const gapButton = (k) => ol.querySelector(`[data-gap="${k}"]`);
+  const toggle = (k) => { open = k; for (const b of ol.querySelectorAll('.gap')) { const on = +b.dataset.gap === k; b.ariaExpanded = String(on); b.nextElementSibling.classList.toggle('up', on); b.nextElementSibling.inert = !on; } };
+  ol.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.gap) return toggle(open === +b.dataset.gap ? null : +b.dataset.gap);
+    if (b.dataset.add) { const [what, len, c] = EXTRA[+b.dataset.add], g = ol.querySelector(`[data-gap="${open}"]`); fresh = { gap: open, s: +g.dataset.at, len, what, c }; added.push(fresh); const k = open; open = null; draw(); (gapButton(k) || ol.querySelector(`[data-out="${added.length - 1}"]`)).focus({ preventScroll: true }); said.textContent = `${what} added at ${clock(fresh.s)}, until ${clock(fresh.s + len)}.`; fresh = null; }
+    else if (b.dataset.out) { const [a] = added.splice(+b.dataset.out, 1); let t = fixed[a.gap - 1].s + fixed[a.gap - 1].len; for (const x of added.filter((x) => x.gap === a.gap)) { x.s = t; t += x.len; } draw(); gapButton(a.gap)?.focus({ preventScroll: true }); said.textContent = `${a.what} taken out.`; }
+  });
+  ol.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open !== null) { e.preventDefault(); const k = open; toggle(null); gapButton(k).focus(); } });
+  const tick = () => { if (open === null && !ol.contains(document.activeElement)) draw(); setTimeout(tick, 60000 - Date.now() % 60000 + 20); }; draw(); tick();
 }
 </script>
 </div></article></section>

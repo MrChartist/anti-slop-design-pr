@@ -5,20 +5,27 @@ use: a real date people look forward to or must meet: doors, a deadline, a due d
 not: an offer that “ends tonight” every night; four boxes of days, hours, minutes, seconds for something in March
 motion: one square is crossed out a day; on the last day the squares are hours, in the last hour minutes. Nothing ticks
 keys: nothing to press; the sentence carries it, the squares are hidden from a screen reader
+picture: food-5.webp
 -->
 <style>
-.c-until{container-type:inline-size}
-.c-until .wall{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
-@container (min-width:44rem){.c-until .wall{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}}
-.c-until h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-until h3 b{display:block;font-weight:inherit;font-size:min(var(--text-5),30cqi);line-height:.95}
-.c-until p{margin:var(--space-2) 0 0}
-.c-until ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--c,7),minmax(0,1fr));gap:4px}
-.c-until li{aspect-ratio:1.25;padding:.35em .5em;font-size:var(--text-1);font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px currentColor;border-radius:min(var(--radius-control),8px)}
-.c-until .gone{box-shadow:none;opacity:.75;background:linear-gradient(to top left,transparent calc(50% - .8px),currentColor calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px))}
-.c-until .now{background:var(--field-ink);color:var(--field)}.c-until .aim{background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink));box-shadow:none;font-weight:700}
-@container (max-width:30rem){.c-until li{padding:.2em .3em}}
+.c-until{container-type:inline-size;font-family:var(--font-body)}
+.c-until .wall{--mark:oklch(from var(--accent) .84 .14 75);position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,48px);align-content:space-between;min-height:36rem;padding:clamp(20px,4.4cqi,52px) clamp(12px,3.6cqi,44px) clamp(12px,3.6cqi,44px);color:#fff;background:#1a0f0a;border-radius:var(--r-l);corner-shape:var(--corner)}
+@container (min-width:48rem){.c-until .wall{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+.c-until img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-until .wall::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.66),rgb(0 0 0/.18) 46%,rgb(0 0 0/.55))}
+.c-until .head{align-self:start;padding:0 8px}
+.c-until h3{margin:0;font:var(--display-weight) clamp(1.7rem,4.4cqi,2.7rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-until h3 b{display:block;margin-bottom:.06em;font-weight:inherit;font-size:min(13rem,42cqi);line-height:.86;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums}
+.c-until p{margin:14px 0 0;font-weight:500;font-size:var(--text-2)}
+.c-until ol{list-style:none;margin:0;padding:clamp(8px,1.8cqi,18px);display:grid;grid-template-columns:repeat(var(--c,7),minmax(0,1fr));gap:clamp(2px,.6cqi,6px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-until ol:empty{display:none}
+.c-until li{display:grid;place-items:center;aspect-ratio:1;font-size:var(--text-1);font-weight:600;font-variant-numeric:tabular-nums;border-radius:99px;background:rgb(255 255 255/.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.14)}
+/* A day gone is struck through and sinks back into the glass. */
+.c-until .gone{background:linear-gradient(to top right,#0000 calc(50% - .8px),rgb(255 255 255/.5) 50%,#0000 calc(50% + .8px)) center/62% 62% no-repeat;box-shadow:none;color:rgb(255 255 255/.55)}
+.c-until .now{background:#fff;color:#141414;box-shadow:0 8px 16px -6px rgb(0 0 0/.7)}
+.c-until .aim{background:linear-gradient(oklch(from var(--mark) .9 .1 h),var(--mark));color:oklch(from var(--mark) .2 .03 h);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 0 0 2px rgb(0 0 0/.2),0 10px 22px -6px var(--mark)}
+@media (prefers-reduced-transparency:reduce){.c-until ol{background:rgb(0 0 0/.85)}}
+@media (forced-colors:active){.c-until .now,.c-until .aim{forced-color-adjust:none;border:2px solid}}
 </style>
-<div class="c-until" data-what="the doors open" data-after="The doors are open." data-on="Doors at"><div class="wall"><div><h3></h3><p></p></div><ol aria-hidden="true"></ol></div></div>
+<div class="c-until" data-what="the doors open" data-after="The doors are open." data-on="Doors at"><div class="wall"><img src="pictures/food-5.webp" alt="A café counter with pastries under glass"><div class="head"><h3></h3><p></p></div><ol aria-hidden="true"></ol></div></div>
 <script type="module">
 for (const r of document.querySelectorAll('.c-until')) {
   // Give data-to a real moment, 2027-03-14T19:00. Without one this sample looks seventeen days ahead.

@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 233 finished, 41 work and get the new finish next, 113 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 248 finished, 29 work and get the new finish next, 110 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -370,21 +370,21 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| T1 | Four faces |  | works, new finish next | `clock-faces` |
-| T2 | Flaps |  | works, new finish next | `clock-flap` |
-| T3 | Filling digits |  | works, new finish next | `clock-digits` |
-| T4 | In words |  | works, new finish next | `clock-words` |
-| T5 | World clock |  | works, new finish next | `clock-world` |
-| T6 | Daylight |  | works, new finish next | `clock-daylight` |
-| T7 | Timer |  | works, new finish next | `clock-timer` |
-| T8 | Stopwatch |  | works, new finish next | `clock-stopwatch` |
-| T9 | Countdown |  | works, new finish next | `clock-until` |
-| T10 | Seven bars |  | works, new finish next | `clock-segments` |
-| T11 | Sundial |  | works, new finish next | `clock-sundial` |
-| T12 | From when to when |  | works, new finish next | `clock-hours` |
-| T13 | Glass clock over a picture |  | to make |  |
-| T14 | Alarm |  | to make |  |
-| T15 | Calendar | month, week, day | to make |  |
+| T1 | Four faces |  | finished | `clock-faces` |
+| T2 | Flaps |  | finished | `clock-flap` |
+| T3 | Filling digits |  | finished | `clock-digits` |
+| T4 | In words |  | finished | `clock-words` |
+| T5 | World clock |  | finished | `clock-world` |
+| T6 | Daylight |  | finished | `clock-daylight` |
+| T7 | Timer |  | finished | `clock-timer` |
+| T8 | Stopwatch |  | finished | `clock-stopwatch` |
+| T9 | Countdown |  | finished | `clock-until` |
+| T10 | Seven bars |  | finished | `clock-segments` |
+| T11 | Sundial |  | finished | `clock-sundial` |
+| T12 | From when to when |  | finished | `clock-hours` |
+| T13 | Glass clock over a picture |  | finished | `clock-glass` |
+| T14 | Alarm |  | finished | `clock-alarm` |
+| T15 | Calendar | month, week, day | finished | `cal-month` `cal-week` `cal-day` |
 
 ## U. Share and social
 

@@ -5,37 +5,44 @@ use: a stretch that may run past midnight: sleep, quiet hours, night heating, a 
 not: one moment, or a meeting inside a working day; a field is faster
 motion: each end follows the finger and snaps to five minutes; take the middle and the whole stretch goes round
 keys: two sliders, arrows five minutes, Page Up and Down an hour, past midnight without stopping; the fields below take typing
+picture: room-1.webp
 -->
 <style>
-.c-hours{container-type:inline-size;max-width:46rem;border:0;margin:0;padding:0;min-width:0}
-.c-hours .all{display:grid;gap:var(--space-4) var(--space-5);justify-items:center}
-@container (min-width:36rem){.c-hours .all{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}}
-.c-hours .ring{position:relative;width:min(21rem,100cqi);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.c-hours svg{position:absolute;inset:0;width:100%;height:100%}.c-hours .track,.c-hours .part{fill:none;stroke-width:30}.c-hours .track{stroke:var(--surface)}.c-hours .part{stroke:var(--color-1,var(--accent));stroke-linecap:round;cursor:grab}
-.c-hours .lines{stroke:var(--ink);stroke-width:1}.c-hours text{fill:var(--ink);font:600 9px var(--font-body);text-anchor:middle;dominant-baseline:central}
-.c-hours .end{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px;border-radius:50%;display:grid;place-items:center;cursor:grab;color:var(--key-ink,var(--ink))}.c-hours .end::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--key-bg,var(--surface));box-shadow:var(--key-rest,0 0 0 1.5px var(--ink))}.c-hours .end svg{position:relative;inset:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-hours{container-type:inline-size;border:0;margin:0;padding:0;min-width:0;font-family:var(--font-body)}
+.c-hours .room{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:end;align-items:center;min-height:38rem;padding:clamp(10px,3.6cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--field)}
+.c-hours .room>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.c-hours .all{display:grid;gap:22px;justify-items:center;width:min(25rem,100%);box-sizing:border-box;padding:clamp(18px,2.8cqi,30px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+@container (max-width:44rem){.c-hours .room{padding-top:13rem;justify-items:center}.c-hours .room>img{object-position:38% 50%}}
+.c-hours .ring{position:relative;width:min(19rem,100cqi - 56px);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-hours svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.c-hours .track,.c-hours .part,.c-hours .shine{fill:none;stroke-width:34}.c-hours .track{stroke:var(--well)}.c-hours .rim{fill:none;stroke:rgb(0 0 0/.1);stroke-width:1}
+.c-hours .part{stroke:url(#clock-hours-night);stroke-linecap:round;cursor:grab;filter:drop-shadow(0 3px 3px rgb(0 0 0/.3))}.c-hours .shine{stroke:rgb(255 255 255/.26);stroke-width:1.4;stroke-linecap:round;pointer-events:none}
+.c-hours .lines{stroke:color-mix(in oklab,var(--ink) 34%,#0000);stroke-width:1;stroke-linecap:round}.c-hours text{fill:var(--muted);font:600 9px var(--font-body);text-anchor:middle;dominant-baseline:central}
+.c-hours .end{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px;border-radius:50%;display:grid;place-items:center;cursor:grab;color:var(--ink)}.c-hours .end::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}.c-hours .end.held::before{scale:1.16;box-shadow:var(--soft-over)}.c-hours .end svg{position:relative;inset:auto;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-hours .end:focus-visible{outline:3px solid var(--ink);outline-offset:0}.c-hours .held{cursor:grabbing}
-.c-hours .mid{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;pointer-events:none;font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
-.c-hours legend{padding:0;float:left;width:100%;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin-bottom:var(--space-3)}
-.c-hours .fields{clear:both;display:grid;grid-template-columns:auto auto;justify-content:start;gap:var(--space-3)}.c-hours .fields label{display:grid;gap:var(--space-1);font-weight:650}
-.c-hours input{min-height:48px;padding:0 .7em;border:1px solid var(--muted);border-radius:min(var(--radius-control),12px);background:var(--surface);color:var(--ink);font:inherit;font-size:max(1rem,var(--text-2));font-variant-numeric:tabular-nums;color-scheme:light dark}.c-hours input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.c-hours p{margin:var(--space-3) 0 0;color:var(--muted);min-height:3em;max-width:34ch}
+.c-hours .mid{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;pointer-events:none;font:var(--display-weight) clamp(2.2rem,9cqi,2.9rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-hours .say{justify-self:stretch;text-align:center}
+.c-hours legend{padding:0;float:left;width:100%;font:var(--display-weight) 1.6rem/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin-bottom:14px}
+.c-hours .fields{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.c-hours .fields label{display:grid;gap:6px;font-size:var(--text-1);font-weight:600;color:var(--muted)}
+.c-hours input{box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 .8em;border:0;border-radius:min(var(--radius-control),18px);background:var(--well);box-shadow:var(--well-edge);color:var(--ink);font:inherit;font-weight:600;font-size:max(1rem,var(--text-2));font-variant-numeric:tabular-nums;color-scheme:light dark}.c-hours input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-hours p{margin:14px auto 0;color:var(--muted);font-weight:500;min-height:3em;max-width:30ch;line-height:1.45}
+@media (forced-colors:active){.c-hours .part{stroke:Highlight}.c-hours .end::before{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-hours .end::before{transition:none}}
 </style>
-<fieldset class="c-hours" data-from="22:30" data-to="6:45"><div class="all">
-  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="78"/><path class="part"/><g class="lines"></g></svg>
+<fieldset class="c-hours" data-from="22:30" data-to="6:45"><div class="room"><img src="pictures/room-1.webp" alt="A white bedroom with a tall window and a made bed"><div class="all">
+  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="clock-hours-night" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="oklch(from var(--accent) .4 .13 275)"/><stop offset="1" stop-color="oklch(from var(--accent) .72 .13 55)"/></linearGradient></defs><circle class="track" cx="100" cy="100" r="78"/><circle class="rim" cx="100" cy="100" r="95"/><circle class="rim" cx="100" cy="100" r="61"/><path class="part"/><path class="shine"/><g class="lines"></g></svg>
     <div class="end" data-end="from" role="slider" tabindex="0" aria-label="Quiet from" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></div>
     <div class="end" data-end="to" role="slider" tabindex="0" aria-label="Quiet until" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.500V11a6 6 0 0 0-12 0v5.500L4.500 18h15zM10 20.500h4"/></svg></div>
     <div class="mid" aria-hidden="true"></div></div>
-  <div><legend>Quiet hours</legend><div class="fields"><label>From<input type="time" step="300" data-field="from"></label><label>Until<input type="time" step="300" data-field="to"></label></div><p aria-live="polite"></p></div>
-</div></fieldset>
+  <div class="say"><legend>Quiet hours</legend><div class="fields"><label>From<input type="time" step="300" data-field="from"></label><label>Until<input type="time" step="300" data-field="to"></label></div><p aria-live="polite"></p></div>
+</div></div></fieldset>
 <script type="module">
 const DAY = 1440, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
 for (const r of document.querySelectorAll('.c-hours')) {
   const ring = r.querySelector('.ring'), part = r.querySelector('.part'), v = { from: read(r.dataset.from), to: read(r.dataset.to) }, end = Object.fromEntries([...r.querySelectorAll('.end')].map((e) => [e.dataset.end, e])), field = Object.fromEntries([...r.querySelectorAll('[data-field]')].map((e) => [e.dataset.field, e])); let wait;
   const xy = (m, rad) => { const a = m / DAY * 2 * Math.PI; return [100 + rad * Math.sin(a), 100 - rad * Math.cos(a)]; };
-  r.querySelector('.lines').innerHTML = Array.from({ length: 48 }, (_, i) => `<path d="M100 ${i % 2 ? 44 : 41}V47" transform="rotate(${i * 7.5} 100 100)"/>`).join('') + [0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [x, y] = xy(h * 60, 46); return `<text stroke="none" x="${x}" y="${y}">${h}</text>`; }).join('');
+  r.querySelector('.lines').innerHTML = Array.from({ length: 48 }, (_, i) => `<path d="M100 ${i % 2 ? 44 : 41.5}V46.5" transform="rotate(${i * 7.5} 100 100)"/>`).join('') + [0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [x, y] = xy(h * 60, 46); return `<text stroke="none" x="${x}" y="${y}">${h}</text>`; }).join('');
   const paint = () => {
-    const long = (v.to - v.from + DAY) % DAY, [x, y] = xy(v.from, 78), [a, b] = xy(v.to, 78); part.setAttribute('d', `M${x} ${y}A78 78 0 ${long > 720 ? 1 : 0} 1 ${a} ${b}`);
+    const long = (v.to - v.from + DAY) % DAY, [x, y] = xy(v.from, 78), [a, b] = xy(v.to, 78); part.setAttribute('d', `M${x} ${y}A78 78 0 ${long > 720 ? 1 : 0} 1 ${a} ${b}`); const [u, w] = xy(v.from, 91), [c, d] = xy(v.to, 91); r.querySelector('.shine').setAttribute('d', `M${u} ${w}A91 91 0 ${long > 720 ? 1 : 0} 1 ${c} ${d}`);
     for (const k of ['from', 'to']) { const [px, py] = xy(v[k], 78), e = end[k]; e.style.setProperty('--x', `${px / 2}%`); e.style.setProperty('--y', `${py / 2}%`); e.ariaValueNow = v[k]; e.ariaValueText = name(v[k]); if (!field[k].matches(':focus')) field[k].value = name(v[k]); }
     const h = Math.floor(long / 60), m = long % 60, t = [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' '); r.querySelector('.mid').textContent = `${h}:${two(m)}`;
     clearTimeout(wait); wait = setTimeout(() => { r.querySelector('p').textContent = `${t} without a sound${v.to < v.from ? ', through midnight' : ''}. Alarms still ring.`; r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { from: name(v.from), to: name(v.to) } })); }, 150);
