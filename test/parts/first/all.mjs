@@ -22,5 +22,5 @@ export default {
   async 'type-acts'(p, ok) { await p.waitForTimeout(900); const r = await p.locator('.c-acts').boundingBox(); await p.mouse.move(r.x + 60, r.y + 40); await p.mouse.move(r.x + 70, r.y + 50); ok('acts: letters give way', await p.$$eval('.c-acts i', (x) => x.some((e) => parseInt(e.style.getPropertyValue('--w')) < 80))); },
   async stage(p, ok) { await p.evaluate(() => { const s = document.querySelector('.c-stage'); scrollTo(0, s.offsetTop + (s.offsetHeight - innerHeight) * 0.5); }); await p.waitForTimeout(200); ok('stage: middle shown', await p.$$eval('.c-stage li', (x) => x.map((e) => e.className).join() === ',now,')); },
   async 'stage@calm'(p, ok) { ok('stage: calm shows all', (await p.$$eval('.c-stage li', (x) => x.filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).length)) === 3); },
-  async 'day-strip'(p, ok) { const t = await p.textContent('.c-day p'); ok(`day: ${t}`, /Open|Shut/.test(t)); },
+  async 'day-strip'(p, ok) { const t = await p.textContent('.c-day p'); ok(`day: ${t}`, /Open|Shut/.test(t)); ok('day: seven days, one of them large, Monday shut', await p.evaluate(() => { const l = [...document.querySelectorAll('.c-day li')]; return l.length === 7 && l.filter((x) => x.matches('.next')).length === 1 && l[0].textContent === 'MondayShut'; })); },
 };

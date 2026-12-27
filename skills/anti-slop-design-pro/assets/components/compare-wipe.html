@@ -7,26 +7,35 @@ motion: follows the finger exactly; no easing while dragging
 keys: arrows move the divider, Home and End show one side (it is a range input)
 -->
 <style>
-.c-wipe{--at:50%;position:relative;overflow:clip;border-radius:var(--radius-plate);background:var(--surface);touch-action:pan-y;margin:0;max-width:60rem}
-.c-wipe .side{display:grid;align-content:center;min-height:clamp(18rem,44vw,28rem);padding:var(--space-4)}
-.c-wipe .side+.side{position:absolute;inset:0;background:var(--field);color:var(--field-ink);clip-path:inset(0 0 0 var(--at))}
+.c-wipe{--at:50%;margin:0;max-width:60rem}
+.c-wipe .frame{position:relative;overflow:clip;aspect-ratio:10/7;border-radius:var(--radius-plate);touch-action:pan-y}
+.c-wipe .side{position:absolute;inset:0;background:var(--surface);color:var(--muted)}
+.c-wipe .side+.side{background:var(--color-2,var(--field));color:var(--color-1,var(--accent));clip-path:inset(0 0 0 var(--at))}
+.c-wipe :is(svg,img){display:block;width:100%;height:100%;object-fit:cover}
+.c-wipe .wood{fill:currentColor}.c-wipe .floor{fill:color-mix(in oklab,var(--ink) 12%,transparent)}.c-wipe .gap{fill:var(--surface)}
+.c-wipe .side+.side .wood{fill:var(--color-2-ink,var(--field-ink))}
+.c-wipe .side b{position:absolute;bottom:var(--space-3);left:var(--space-3);padding:.35em .7em;background:var(--ground);color:var(--ink);font-weight:650;line-height:1.2}
+.c-wipe .side+.side b{left:auto;right:var(--space-3)}
 .c-wipe .line{position:absolute;inset:0 auto 0 var(--at);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
-.c-wipe .line::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:var(--ink) linear-gradient(var(--ground),var(--ground)) center/18px 3px no-repeat;transition:scale var(--t-press) var(--ease-out)}
+.c-wipe .grip{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:52px;height:52px;translate:-50% -50%;border-radius:50%;background:var(--ink);color:var(--ground);transition:scale var(--t-press) var(--ease-out)}
+.c-wipe .grip svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.c-wipe input:active~.line::after{scale:1.12}
-@media (prefers-reduced-motion:reduce){.c-wipe .line::after{transition:none}}
-.c-wipe input:focus-visible~.line::after{outline:3px solid var(--accent);outline-offset:3px}
-.c-wipe b{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch)}
-.c-wipe p{margin:var(--space-1) 0 0;max-width:min(22ch,36%)}
-.c-wipe .side b{max-width:36%}
-.c-wipe .side+.side>*{justify-self:end;text-align:right}
+.c-wipe input:active~.line .grip{scale:1.12}
+.c-wipe .frame:has(input:focus-visible) .grip{outline:3px solid var(--accent);outline-offset:3px}
+.c-wipe figcaption{margin-top:var(--space-2);max-width:60ch}
+@media (max-width:40rem){.c-wipe .frame{aspect-ratio:1}}
+@media (prefers-reduced-motion:reduce){.c-wipe .grip{transition:none}}
 </style>
 <figure class="c-wipe">
-  <div class="side"><b>Before</b><p>Put the first picture or state here.</p></div>
-  <div class="side"><b>After</b><p>The same thing, framed the same way.</p></div>
-  <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after">
-  <span class="line"></span>
+  <div class="frame">
+    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="A kitchen chair with a spindle missing, a split seat and bare grey wood" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L289 128L284 119L281 126ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path class="gap" d="M296 222L304 222L298 238L306 262L299 262L291 240Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H306L300 316L306 320H210Z"/><path class="dust" d="M332 340L392 346L391 353L331 348ZM420 344L456 340L457 346L421 351Z"/></g></svg><b>As it came in</b></div>
+    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="The same chair with every spindle in, a whole seat and fresh paint" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L292 236H282ZM309 77H319L318 236H308ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H390V320H210Z"/></g></svg><b>Nine days later</b></div>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after" aria-valuetext="50% after">
+    <span class="line"><span class="grip"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 4L3 10l6 6M21 4l6 6-6 6"/></svg></span></span>
+  </div>
+  <figcaption>One new spindle, the seat glued and pinned, the rail replaced. Same chair, same spot on the floor.</figcaption>
 </figure>
 <script type="module">
+// Swap each drawing for a photograph taken from the same place in the same light.
 for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
 </script>

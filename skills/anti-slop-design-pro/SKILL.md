@@ -30,6 +30,17 @@ Run commands from the project root: `node <skill folder>/scripts/cli.mjs <comman
 
 And which mode. *Persuade*: one claim they believe and one action; the most room for boldness. *Operate*: the next action is obvious, dense but calm, familiar controls. *Read*: measure, rhythm, wayfinding; the design disappears. *Experience*: the interface is the piece.
 
+## Changing something that already works
+
+The commonest complaint about AI edits is that something nobody mentioned changed or broke. So:
+
+```
+antislop keep <page>                            before the first edit
+antislop kept <page> --asked "#pricing"         after: what broke, what else changed
+```
+
+Change only what was asked. Use the colours, type, spacing and components already there; a new one needs a reason. Anything listed as broken is put right first; anything listed as not asked for is undone, or named in your last message with the reason. See more that is worth fixing? Say so, do not do it. A redesign of the whole page is new work: start at 1, and keep every control working.
+
 ## 1. Research, then material
 
 **No design before you know who it is for, what they come to do, and what good looks like to the person asking.** This holds in every project.

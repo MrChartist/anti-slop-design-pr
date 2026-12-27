@@ -9,6 +9,7 @@ import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
 import { components, component, componentsPage, listText } from './lib/components.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
+import { keep, kept, keepText, keptText } from './lib/keep.mjs';
 import { USES, use, useOf, useText, usesList } from './lib/uses.mjs';
 import { readLikes, addLike, dropLike, worn, likeText, askText } from './lib/like.mjs';
 import { readResearch, startResearch, researchText, researchBrief, RESEARCH } from './lib/research.mjs';
@@ -32,6 +33,9 @@ const HELP = `antislop <command>
       --css n             print direction n as CSS tokens
   research [kind]         who uses this, for what, and what good ones do: starts the file, or shows it.
                           Comes before direct, once per project
+  keep <url|file>         before editing a page that works: remembers its words, looks and places, and what each button does
+  kept <url|file>         after: what is broken, and what changed that nobody asked for. --asked "#pricing" names the part
+                          that was meant to change
   use [kind]              what a kind of page owes its visitor, three good ways to do it, what goes wrong (booking, dashboard…)
   like <name|url|picture> a reference: photographs it and reads its system; --for "colour, type, shape, motion, layout, feel"
                           says which part to take. Several can each lend one. No name shows them, or what to ask
@@ -53,7 +57,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -112,6 +116,8 @@ const commands = {
     catch (e) { if (!/playwright/i.test(e.message)) throw e; console.error('No browser here, so this reads the source only and sees less.'); runs = files.map((f) => ({ name: runName(f), findings: lintFiles([f], readConfig()).results[0].findings })); }
     const c = learn(runs), was = saveCalibration(c); print(o.json ? c : `${calibrationText(c, was)}\n\nSaved in antislop.calibration.json. direct now steers away from these.`);
   },
+  async keep() { const r = await keep(rest[0], { as: o.as }); print(o.json ? r : keepText(r)); },
+  async kept() { const r = await kept(rest[0], { as: o.as, asked: o.asked }); print(o.json ? { ...r, looks: r.looks.map((g) => ({ ...g, in: [...g.in], items: [...g.items] })), moved: r.moved.map((m) => ({ ...m, items: [...m.items], sizes: [...m.sizes] })) } : keptText(r)); if (r.broken.length || (o.asked && !r.clean)) process.exitCode = 1; },
   use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
   async like() {
     if (rest[0] === 'drop') return print(`Dropped ${dropLike(rest[1]).id}.`);

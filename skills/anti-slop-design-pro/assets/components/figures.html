@@ -7,7 +7,7 @@ motion: seats that are not in the group you point at dim in 120ms; the reading o
 keys: Tab reaches each group and lights its seats, Space keeps it lit; arrows, Home and End read the curve day by day; Escape puts it back to today
 -->
 <style>
-.c-fig{--m:var(--color-1,var(--accent));--g:var(--color-2,var(--ink));--s:var(--color-3,var(--field));container-type:inline-size}
+.c-fig{--m:var(--color-1,var(--accent));--g:var(--color-2,var(--field));--s:var(--color-3,color-mix(in oklab,var(--ink) 45%,var(--ground)));container-type:inline-size}
 .c-fig .all{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
 .c-fig h3,.c-fig p,.c-fig figure{margin:0}
 .c-fig h3{font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
@@ -41,7 +41,7 @@ keys: Tab reaches each group and lights its seats, Space keeps it lit; arrows, H
 .c-fig .plot:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
 .c-fig .span{display:flex;justify-content:space-between;margin-right:7.5rem;font-size:var(--text-1);color:var(--muted)}
 .c-fig .bar{position:relative;height:36px;margin:var(--space-3) 0 0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.c-fig .bar::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--at);background:var(--color-4,var(--m))}
+.c-fig .bar::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--at);background:var(--m)}
 .c-fig .bar::after{content:"";position:absolute;inset-block:-6px;left:var(--need);border-left:3px solid var(--ink)}
 .c-fig .marks{display:grid;grid-template-columns:var(--need) minmax(0,1fr);margin-top:var(--space-1);font-size:var(--text-1);line-height:1.3}
 .c-fig .marks span:first-child{text-align:right;padding-right:0}.c-fig .marks span+span{text-align:right;color:var(--muted)}

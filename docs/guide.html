@@ -728,7 +728,7 @@ for (const s of document.querySelectorAll('.c-big')) {
 .c-side.icons h3{height:1px;margin:var(--space-2) 14px;padding:0;overflow:hidden;background:var(--line);color:transparent}
 .c-side.icons li:first-child h3{visibility:hidden}
 .c-side.icons nav :is(a,button){justify-content:center;padding-inline:0}
-.c-side.icons .n{position:absolute;top:1px;right:2px;min-width:18px;padding:0 4px;border-radius:min(var(--radius-control),9px);background:var(--surface);color:var(--ink);font-size:12px;line-height:18px;font-weight:700;text-align:center}
+.c-side.icons .n{position:absolute;top:-3px;right:-5px;min-width:18px;padding:0 4px;border-radius:min(var(--radius-control),9px);background:var(--surface);color:var(--ink);font-size:12px;line-height:18px;font-weight:700;text-align:center}
 .c-side.icons .n.late{background:var(--ink);color:var(--surface)}
 .c-side.icons .size path:last-child{rotate:180deg}
 .c-side .edge{position:relative;z-index:2;flex:none;width:12px;margin:0 -6px;cursor:col-resize;touch-action:none}
@@ -1726,7 +1726,7 @@ for (const c of document.querySelectorAll('.c-drop')) {
   const go = async (r) => { r.failed = false; r.stop = new AbortController(); paint(r); try { await send(r.file, r.p, (p) => { r.p = p; paint(r); }, r.stop.signal); r.done = true; const n = tell(); hear(`${r.file.name} is in. ${n} of ${kept().length} done.`); } catch { if (r.stop.signal.aborted) return; r.failed = true; hear(`${r.file.name} stopped half way.`); } paint(r); };
   const drop = (r) => { const at = [...ul.children].indexOf(r.li), after = r.li.nextElementSibling; r.stop?.abort(); all.delete(r.li); reflow(() => r.li.remove()); tell(); (ul.children[at] || ul.lastElementChild)?.querySelector('.x').focus(); if (!ul.children.length) choose.focus();
     if (r.no) return; undo(`${r.file.name} is removed.`, () => { if (!room()) { $('.what').textContent = `No room for ${r.file.name} now. Remove another first.`; return hear($('.what').textContent); } all.set(r.li, r); reflow(() => ul.insertBefore(r.li, after?.isConnected ? after : null)); tell(); undo(''); r.li.querySelector('.x').focus(); if (!r.done && !r.failed) go(r); }); };
-  const add = (file, how = {}) => { const li = document.createElement('li'), n = file.name, cut = Math.max(0, n.length - 12), ext = /\.(\w{1,4})$/.exec(n)?.[1].toUpperCase() || '?', r = { file, li, p: 0, ...how };
+  const add = (file, how = {}) => { const li = document.createElement('li'), n = file.name, word = n.search(/[^\s_-]*[\s_-]*[^\s_-]{1,14}$/), cut = Math.max(0, word < 0 || n.length - word > 20 ? n.length - 12 : word), ext = /\.(\w{1,4})$/.exec(n)?.[1].toUpperCase() || '?', r = { file, li, p: 0, ...how };
     li.innerHTML = '<div class="pic" aria-hidden="true"></div><div><div class="name"><span></span><span></span></div><small></small></div><div class="do"><button class="x" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></div>';
     const [a, b] = li.querySelectorAll('.name span'); a.textContent = n.slice(0, cut); b.textContent = n.slice(cut); li.querySelector('.name').title = n; const pic = li.querySelector('.pic'); pic.textContent = ext;
     if (!r.no && file.type.startsWith('image/') && file instanceof Blob) { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { pic.style.backgroundImage = `url(${u})`; pic.textContent = ''; }; i.src = u; }
@@ -1946,7 +1946,7 @@ for (const d of document.querySelectorAll('.c-sheet')) {
     <h3><a href="#/boats/pike">Pike</a></h3><p>Canoe for 2<b>£14 an hour</b></p><button type="button" aria-pressed="false">Save<span> Pike</span></button></li>
   <li><svg style="--m:5.5;--h:var(--color-4,var(--field))" viewBox="0 -12 55 12" fill="currentColor" aria-hidden="true"><use href="#c-card-sit" x="11" y="-3"/><use href="#c-card-sit" x="25" y="-3"/><use href="#c-card-sit" x="36" y="-3"/><path class="l" d="M27-6.500L17-4.500L8 2"/><path class="h" d="M1-6Q20-3.500 38-4.500Q48-5.500 55-8.500Q53 3 47 4H4Q2 0 1-6Z"/><path class="l" d="M1.500-4Q20-1.500 38-2.500Q48-3.500 54-6.200"/></svg>
     <h3><a href="#/boats/moorhen">Moorhen</a></h3><p>Rowing boat for 3<b>£16 an hour</b></p><button type="button" aria-pressed="false">Save<span> Moorhen</span></button></li>
-  <li class="sail"><svg style="--m:6.2;--h:var(--color-1,var(--accent))" viewBox="0 -76 62 76" fill="currentColor" aria-hidden="true"><path class="h" d="M27-73Q10-44 5-13L27-11Z"/><path fill="var(--color-5,var(--field))" d="M30.500-68Q45-38 58-9Q42-11 30.500-10Z"/><path class="l" d="M12.500-31L27-30M18-50l9 .500M5.500-13L28-11M28.500-76V-5"/><use href="#c-card-sit" x="14" y="-3"/><use href="#c-card-sit" x="38" y="-3"/><path d="M1-6.500Q30-4 62-9Q58 3 50 4H5Q2 0 1-6.500Z"/></svg>
+  <li class="sail"><svg style="--m:6.2;--h:var(--color-1,var(--accent))" viewBox="0 -76 62 76" fill="currentColor" aria-hidden="true"><path class="h" d="M27-73Q10-44 5-13L27-11Z"/><path fill="var(--color-2,var(--field))" d="M30.500-68Q45-38 58-9Q42-11 30.500-10Z"/><path class="l" d="M12.500-31L27-30M18-50l9 .500M5.500-13L28-11M28.500-76V-5"/><use href="#c-card-sit" x="14" y="-3"/><use href="#c-card-sit" x="38" y="-3"/><path d="M1-6.500Q30-4 62-9Q58 3 50 4H5Q2 0 1-6.500Z"/></svg>
     <h3><a href="#/boats/swift">Swift</a></h3><p>Sailing dinghy for 4<b>£38 for a morning</b></p><button type="button" aria-pressed="true">Save<span> Swift</span></button></li>
   <li class="motor"><svg style="--m:6.4" viewBox="0 -24 64 24" fill="none" aria-hidden="true"><path class="l away" d="M1-8Q30-6 63-12Q60 0 55 3H5Q2 0 1-8ZM12-21.500H46Q49-21.500 50-19.500M15-21.500V-8M43-21.500V-9"/></svg>
     <h3><a href="#/boats/otter">Otter</a></h3><p>Electric launch for 6<b>Out now, back at 15:30</b></p><button type="button" aria-pressed="false">Save<span> Otter</span></button></li>
@@ -2109,7 +2109,7 @@ for (const root of document.querySelectorAll('.c-rows')) {
 .c-plan tbody th{color:var(--muted)}
 .c-plan tbody tr:first-child td{font-weight:650;font-variant-numeric:tabular-nums}
 .c-plan tbody tr+tr :is(th,td){border-top:1px solid var(--line)}
-@container (max-width:35rem){.c-plan table{font-size:var(--text-1)}.c-plan tbody th{display:block;padding-bottom:0}.c-plan .line i:nth-last-of-type(2){visibility:hidden}.c-plan tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan tbody th{grid-column:1/-1}.c-plan tbody tr+tr td{border:0}.c-plan thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan thead td{display:none}}
+@container (max-width:35rem){.c-plan table{font-size:var(--text-1)}.c-plan tbody th{display:block;padding-bottom:0}.c-plan .line i:not(:nth-of-type(3n+2)){visibility:hidden}.c-plan tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan tbody th{grid-column:1/-1}.c-plan tbody tr+tr td{border:0}.c-plan thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan thead td{display:none}}
 .c-plan .same{margin:var(--space-3) 0 0;color:var(--muted);max-width:60ch}
 @media (prefers-reduced-motion:reduce){.c-plan :is(.yours,button){transition:none}}
 </style>
@@ -2149,7 +2149,7 @@ for (const f of document.querySelectorAll('.c-plan')) {
 </div></article>
 <article class="g-part" id="part-figures"><div class="g-note"><h3>Numbers beside what they are measured against</h3><p>For the few numbers somebody opens a page to check, each with its limit, its past or its whole.</p><p><b>Not for</b> numbers that change no decision; write them in a sentence or leave them out.</p><p><b>Moves:</b> seats that are not in the group you point at dim in 120ms; the reading on the curve follows the pointer with no delay.</p><button type="button" class="g-take" data-take="antislop component figures">Copy the command</button></div><div class="g-live">
 <style>
-.c-fig{--m:var(--color-1,var(--accent));--g:var(--color-2,var(--ink));--s:var(--color-3,var(--field));container-type:inline-size}
+.c-fig{--m:var(--color-1,var(--accent));--g:var(--color-2,var(--field));--s:var(--color-3,color-mix(in oklab,var(--ink) 45%,var(--ground)));container-type:inline-size}
 .c-fig .all{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
 .c-fig h3,.c-fig p,.c-fig figure{margin:0}
 .c-fig h3{font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
@@ -2183,7 +2183,7 @@ for (const f of document.querySelectorAll('.c-plan')) {
 .c-fig .plot:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
 .c-fig .span{display:flex;justify-content:space-between;margin-right:7.5rem;font-size:var(--text-1);color:var(--muted)}
 .c-fig .bar{position:relative;height:36px;margin:var(--space-3) 0 0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.c-fig .bar::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--at);background:var(--color-4,var(--m))}
+.c-fig .bar::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--at);background:var(--m)}
 .c-fig .bar::after{content:"";position:absolute;inset-block:-6px;left:var(--need);border-left:3px solid var(--ink)}
 .c-fig .marks{display:grid;grid-template-columns:var(--need) minmax(0,1fr);margin-top:var(--space-1);font-size:var(--text-1);line-height:1.3}
 .c-fig .marks span:first-child{text-align:right;padding-right:0}.c-fig .marks span+span{text-align:right;color:var(--muted)}
@@ -2249,7 +2249,7 @@ for (const root of document.querySelectorAll('.c-fig')) {
 .c-voice{container-type:inline-size}
 .c-voice .rail{display:grid;grid-template-columns:minmax(0,1fr);border-top:10px solid var(--ink)}
 .c-voice figure{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink));margin:0;display:grid;grid-template-columns:minmax(0,1fr) min(42%,10.5rem);grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:0 var(--space-4) var(--space-4);background:var(--w);color:var(--on)}
-.c-voice figure+figure{--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
+.c-voice figure+figure{border-top:10px solid var(--ink);--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
 .c-voice figure+figure+figure{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
 .c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
 .c-voice h3 b{display:block;margin-left:-.04em;font-size:max(var(--text-5),5rem);font-weight:inherit;line-height:.95}
@@ -2264,7 +2264,7 @@ for (const root of document.querySelectorAll('.c-fig')) {
 .c-voice figcaption{grid-column:1/-1;line-height:1.4}
 .c-voice figcaption b{font-weight:650}
 .c-voice .reply{margin:var(--space-3) 0 0;padding:var(--space-3);background:var(--on);color:var(--w);border-radius:var(--radius-plate)}
-@container (min-width:56rem){.c-voice .rail{grid-template-columns:repeat(3,minmax(0,1fr))}.c-voice figure{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.c-voice blockquote{margin:var(--space-3) 0}}
+@container (min-width:46rem){.c-voice figure+figure{border-top:0}.c-voice .rail{grid-template-columns:repeat(3,minmax(0,1fr))}.c-voice figure{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.c-voice blockquote{margin:var(--space-3) 0}}
 .c-voice .say{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);justify-content:space-between;align-items:center;margin:var(--space-2) 0 0;color:var(--muted)}
 .c-voice a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:650;text-underline-offset:.2em;text-decoration-thickness:2px}
 .c-voice a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -2372,27 +2372,36 @@ for (const root of document.querySelectorAll('.c-story')) {
 </div></article>
 <article class="g-part" id="part-compare-wipe"><div class="g-note"><h3>Before and after, one divider</h3><p>For two states of the same object, framed the same way, that a sentence cannot show.</p><p><b>Not for</b> two different things; put them side by side.</p><p><b>Moves:</b> follows the finger exactly; no easing while dragging.</p><button type="button" class="g-take" data-take="antislop component compare-wipe">Copy the command</button></div><div class="g-live">
 <style>
-.c-wipe{--at:50%;position:relative;overflow:clip;border-radius:var(--radius-plate);background:var(--surface);touch-action:pan-y;margin:0;max-width:60rem}
-.c-wipe .side{display:grid;align-content:center;min-height:clamp(18rem,44vw,28rem);padding:var(--space-4)}
-.c-wipe .side+.side{position:absolute;inset:0;background:var(--field);color:var(--field-ink);clip-path:inset(0 0 0 var(--at))}
+.c-wipe{--at:50%;margin:0;max-width:60rem}
+.c-wipe .frame{position:relative;overflow:clip;aspect-ratio:10/7;border-radius:var(--radius-plate);touch-action:pan-y}
+.c-wipe .side{position:absolute;inset:0;background:var(--surface);color:var(--muted)}
+.c-wipe .side+.side{background:var(--color-2,var(--field));color:var(--color-1,var(--accent));clip-path:inset(0 0 0 var(--at))}
+.c-wipe :is(svg,img){display:block;width:100%;height:100%;object-fit:cover}
+.c-wipe .wood{fill:currentColor}.c-wipe .floor{fill:color-mix(in oklab,var(--ink) 12%,transparent)}.c-wipe .gap{fill:var(--surface)}
+.c-wipe .side+.side .wood{fill:var(--color-2-ink,var(--field-ink))}
+.c-wipe .side b{position:absolute;bottom:var(--space-3);left:var(--space-3);padding:.35em .7em;background:var(--ground);color:var(--ink);font-weight:650;line-height:1.2}
+.c-wipe .side+.side b{left:auto;right:var(--space-3)}
 .c-wipe .line{position:absolute;inset:0 auto 0 var(--at);width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
-.c-wipe .line::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:var(--ink) linear-gradient(var(--ground),var(--ground)) center/18px 3px no-repeat;transition:scale var(--t-press) var(--ease-out)}
+.c-wipe .grip{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:52px;height:52px;translate:-50% -50%;border-radius:50%;background:var(--ink);color:var(--ground);transition:scale var(--t-press) var(--ease-out)}
+.c-wipe .grip svg{width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.c-wipe input:active~.line::after{scale:1.12}
-@media (prefers-reduced-motion:reduce){.c-wipe .line::after{transition:none}}
-.c-wipe input:focus-visible~.line::after{outline:3px solid var(--accent);outline-offset:3px}
-.c-wipe b{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch)}
-.c-wipe p{margin:var(--space-1) 0 0;max-width:min(22ch,36%)}
-.c-wipe .side b{max-width:36%}
-.c-wipe .side+.side>*{justify-self:end;text-align:right}
+.c-wipe input:active~.line .grip{scale:1.12}
+.c-wipe .frame:has(input:focus-visible) .grip{outline:3px solid var(--accent);outline-offset:3px}
+.c-wipe figcaption{margin-top:var(--space-2);max-width:60ch}
+@media (max-width:40rem){.c-wipe .frame{aspect-ratio:1}}
+@media (prefers-reduced-motion:reduce){.c-wipe .grip{transition:none}}
 </style>
 <figure class="c-wipe">
-  <div class="side"><b>Before</b><p>Put the first picture or state here.</p></div>
-  <div class="side"><b>After</b><p>The same thing, framed the same way.</p></div>
-  <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after">
-  <span class="line"></span>
+  <div class="frame">
+    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="A kitchen chair with a spindle missing, a split seat and bare grey wood" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L289 128L284 119L281 126ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path class="gap" d="M296 222L304 222L298 238L306 262L299 262L291 240Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H306L300 316L306 320H210Z"/><path class="dust" d="M332 340L392 346L391 353L331 348ZM420 344L456 340L457 346L421 351Z"/></g></svg><b>As it came in</b></div>
+    <div class="side"><svg viewBox="0 0 600 420" role="img" aria-label="The same chair with every spindle in, a whole seat and fresh paint" preserveAspectRatio="xMidYMid slice"><path class="floor" d="M0 352H600V420H0Z"/><g class="wood" transform=""><path d="M206 66Q300 34 394 66L390 100Q300 72 210 100Z"/><path d="M214 92L228 92L238 236L222 236ZM372 92L386 92L378 236L362 236Z"/><path d="M252 82H262L266 236H256ZM281 77H291L292 236H282ZM309 77H319L318 236H308ZM338 82H348L344 236H334Z"/><path d="M196 232Q300 216 404 232L412 254Q300 268 188 254Z"/><path d="M214 256H232L212 372H196ZM368 256H386L404 372H388Z"/><path d="M210 310H390V320H210Z"/></g></svg><b>Nine days later</b></div>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Move the divider between before and after" aria-valuetext="50% after">
+    <span class="line"><span class="grip"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M9 4L3 10l6 6M21 4l6 6-6 6"/></svg></span></span>
+  </div>
+  <figcaption>One new spindle, the seat glued and pinned, the rail replaced. Same chair, same spot on the floor.</figcaption>
 </figure>
 <script type="module">
+// Swap each drawing for a photograph taken from the same place in the same light.
 for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
 </script>
 </div></article>
@@ -2400,9 +2409,9 @@ for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelecto
 <style>
 .c-marks{display:grid;gap:var(--space-4);margin:0;max-width:64rem}
 @media (min-width:52rem){.c-marks{grid-template-columns:3fr 2fr;align-items:start}}
-.c-marks .thing{position:relative;background:var(--surface);border-radius:var(--radius-plate);padding:var(--space-5) var(--space-5) var(--space-5) var(--space-6);box-shadow:inset 0 0 0 1px var(--line)}
+.c-marks .thing{position:relative;background:var(--surface);border-radius:var(--radius-plate);padding:var(--space-5) var(--space-5) var(--space-5) max(var(--space-6),calc(var(--space-2) + 56px));box-shadow:inset 0 0 0 1px var(--line)}
 .c-marks .thing p{margin:0 0 var(--space-2);max-width:40ch}
-.c-marks mark{background:none;color:inherit;box-shadow:inset 0 -.18em var(--field);transition:box-shadow var(--t-small) var(--ease-out);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.c-marks mark{background:none;color:inherit;box-shadow:inset 0 -.18em var(--accent);transition:box-shadow var(--t-small) var(--ease-out);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .c-marks mark.on{background:var(--field);color:var(--field-ink)}
 .c-marks button{position:absolute;left:var(--space-2);display:grid;place-items:center;width:44px;height:44px;margin-top:-10px;padding:0;border:0;background:none;cursor:pointer;font:inherit}
 .c-marks button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--ground);font-size:var(--text-1);font-weight:700}
@@ -2432,33 +2441,38 @@ for (const f of document.querySelectorAll('.c-marks')) {
 }
 </script>
 </div></article>
-<article class="g-part" id="part-day-strip"><div class="g-note"><h3>Open now, and until when</h3><p>For anywhere with hours, where the visitor's first question is whether to go today.</p><p><b>Not for</b> always open.</p><p><b>Moves:</b> none; the marker is simply in the right place, and moves once a minute.</p><button type="button" class="g-take" data-take="antislop component day-strip">Copy the command</button></div><div class="g-live">
+<article class="g-part" id="part-day-strip"><div class="g-note"><h3>Open now, and until when</h3><p>For anywhere with hours, where the visitor's first question is whether to go today.</p><p><b>Not for</b> always open.</p><p><b>Moves:</b> none; the used-up part of today grows by itself, once a minute.</p><button type="button" class="g-take" data-take="antislop component day-strip">Copy the command</button></div><div class="g-live">
 <style>
-.c-day{display:grid;gap:var(--space-2);max-width:44rem}
-.c-day p{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-day .bar{position:relative;height:var(--space-5);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:min(var(--radius-control),var(--space-2))}
-.c-day .bar i{position:absolute;inset:0 calc(100% - var(--b)) 0 var(--a);background:var(--field);border-radius:inherit}
-.c-day .bar b{position:absolute;top:-6px;bottom:-6px;left:var(--now);width:4px;margin-left:-2px;background:var(--accent)}
-.c-day .ends{position:relative;height:1.6em;font-variant-numeric:tabular-nums;font-size:var(--text-1);color:var(--muted)}
-.c-day .ends span{position:absolute;translate:-50% 0;white-space:nowrap}
+.c-day{max-width:52rem;container-type:inline-size}
+.c-day>p{margin:0 0 var(--space-3);font:var(--display-weight) min(var(--text-5),13cqi)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-day ul{list-style:none;margin:0;padding:0}
+.c-day li{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 7.5rem;align-items:center;gap:0 var(--space-3);min-height:2rem;line-height:1.25}
+.c-day li>span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-day .bar{position:relative;height:10px}
+.c-day .bar::before{content:"";position:absolute;inset:0 auto 0 var(--a);width:var(--w);background:var(--muted)}
+.c-day .shut{color:var(--muted)}
+.c-day .next{min-height:0;padding:var(--space-2) 0;font-weight:700}
+.c-day .next .bar{height:clamp(3.5rem,12cqi,5.5rem)}
+.c-day .next .bar::before{background:linear-gradient(90deg,transparent var(--gone),var(--color-1,var(--accent)) 0);box-shadow:inset 0 0 0 3px var(--color-1,var(--accent))}
+.c-day .now{position:absolute;inset:-8px auto -8px var(--now);width:4px;translate:-50% 0;background:var(--ink)}
+@container (max-width:34rem){.c-day li{grid-template-columns:3rem minmax(0,1fr) 6.2rem;gap:0 var(--space-2);font-size:var(--text-1)}.c-day .long{display:none}}
 </style>
-<section class="c-day" data-zone="Asia/Kolkata" data-hours='{"0":[9,20],"2":[9,20],"3":[9,20],"4":[9,20],"5":[9,20],"6":[9,20]}'>
-  <p>Open Tuesday to Sunday, 9 am to 8 pm</p>
-  <div class="bar" aria-hidden="true" hidden><i></i><b></b></div>
-  <div class="ends" aria-hidden="true" hidden></div>
+<section class="c-day" aria-label="Opening hours" data-zone="Asia/Kolkata" data-hours='{"0":[9,14],"2":[7,20],"3":[7,20],"4":[7,20],"5":[7,22],"6":[9,22]}'>
+  <p>Open every day but Monday</p>
+  <ul></ul>
 </section>
 <script type="module">
-// Without the script the plain hours are still there. Times are the shop's, not the visitor's.
-const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], clock = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+// Hours are 0 to 24 by weekday, Sunday first; a day left out is shut. The clock is the shop's, not the visitor's.
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const clock = (h) => { const m = Math.round((h % 1) * 60), n = Math.floor(h); return `${n % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${n % 24 < 12 ? 'am' : 'pm'}`; };
 for (const c of document.querySelectorAll('.c-day')) {
-  const hours = JSON.parse(c.dataset.hours);
+  const hours = JSON.parse(c.dataset.hours), all = Object.values(hours), lo = Math.min(...all.map((h) => h[0])), hi = Math.max(...all.map((h) => h[1])), at = (h) => `${((h - lo) / (hi - lo)) * 100}%`;
   const draw = () => {
-    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: c.dataset.zone, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
-    const d = DAY.indexOf(parts.weekday), t = +parts.hour + parts.minute / 60, today = hours[d], at = (h) => `${(h / 24) * 100}%`;
-    let next = 1; while (!hours[(d + next) % 7]) next++; const n = (d + next) % 7, then = `${next === 1 ? 'tomorrow' : DAY[n]} at ${clock(hours[n][0])}`;
-    c.querySelector('p').textContent = today && t >= today[0] && t < today[1] ? (today[1] - t <= 1 ? `Open for another ${Math.max(1, Math.round((today[1] - t) * 60))} minutes` : `Open now, until ${clock(today[1])}`) : today && t < today[0] ? `Opens today at ${clock(today[0])}` : `Shut now. Opens ${then}`;
-    const bar = c.querySelector('.bar'), ends = c.querySelector('.ends'); bar.hidden = ends.hidden = !today; if (!today) return;
-    bar.style.cssText = `--a:${at(today[0])};--b:${at(today[1])};--now:${at(t)}`; ends.innerHTML = today.map((h) => `<span style="left:${at(h)}">${clock(h)}</span>`).join('');
+    const part = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: c.dataset.zone, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const d = DAY.indexOf(part.weekday), t = +part.hour + part.minute / 60, today = hours[d], open = today && t >= today[0] && t < today[1];
+    let next = 1; while (!hours[(d + next) % 7]) next++; const n = (d + next) % 7, left = Math.max(1, Math.round((today?.[1] - t) * 60)), show = today && t < today[1] ? d : n; // the day that answers the question: today, or the next one
+    c.querySelector('p').textContent = open ? (left <= 60 ? `Open for another ${left} minute${left > 1 ? 's' : ''}` : `Open now, until ${clock(today[1])}`) : today && t < today[0] ? `Opens today at ${clock(today[0])}` : `Shut now. Opens ${next === 1 ? 'tomorrow' : DAY[n]} at ${clock(hours[n][0])}`;
+    c.querySelector('ul').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((i) => { const h = hours[i], me = i === show; return `<li class="${me ? 'next' : ''}${h ? '' : ' shut'}"${i === d ? ' aria-current="date"' : ''}><span>${DAY[i].slice(0, 3)}<span class="long">${DAY[i].slice(3)}</span></span><div class="bar"${h ? ` style="--a:${at(h[0])};--w:${((h[1] - h[0]) / (hi - lo)) * 100}%;--gone:${i === d && open ? ((t - h[0]) / (h[1] - h[0])) * 100 : 0}%"` : ' hidden'}>${me && open ? `<span class="now" style="--now:${at(t)}"></span>` : ''}</div><span${h ? '' : ' style="grid-column:2/-1"'}>${h ? `${clock(h[0])} to ${clock(h[1])}` : 'Shut'}</span></li>`; }).join('');
   };
   draw(); setInterval(draw, 60_000);
 }
@@ -2517,7 +2531,7 @@ for (const t of document.querySelectorAll('.c-table table')) t.tHead.addEventLis
 .c-disc summary::-webkit-details-marker{display:none}
 .c-disc summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .c-disc summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:rotate var(--t-panel) var(--ease-out),background-size var(--t-panel) var(--ease-out)}
-.c-disc [open]>summary::after{rotate:90deg;background-size:14px 2px,2px 0}
+.c-disc [open]>summary::after{rotate:180deg;background-size:14px 2px,2px 0}
 .c-disc p{margin:0;padding-bottom:var(--space-3);max-width:60ch}
 .c-disc details::details-content{height:0;overflow:clip;opacity:0;transition:height var(--t-panel) var(--ease-out),opacity var(--t-small) linear,content-visibility var(--t-panel) allow-discrete} /* antislop-allow: layout-animation — opening in place has to push what follows, and this is short and rare */
 .c-disc details[open]::details-content{height:auto;opacity:1}
@@ -2734,8 +2748,16 @@ root.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); 
 .c-stage li{display:grid;gap:var(--space-3)}
 .c-stage h3{font:var(--display-weight) var(--text-4)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0 0 var(--space-1)}
 .c-stage p{margin:0;max-width:34ch}
-.c-stage .pic{min-height:14rem;background:var(--field);color:var(--field-ink);border-radius:var(--radius-plate);display:grid;place-items:center;overflow:clip}
-.c-stage .pic i{display:block;width:9rem;height:9rem;background:currentColor;border-radius:var(--r,0)}
+.c-stage .pic{aspect-ratio:5/4;background:var(--field);color:var(--field-ink);border-radius:var(--radius-plate);display:grid;place-items:center;overflow:clip}
+.c-stage .pic svg{width:100%;height:100%;overflow:visible}
+.c-stage .bowl,.c-stage .shelf{fill:var(--field-ink)}.c-stage .dough,.c-stage .loaves{fill:var(--color-2,var(--ground))}
+.c-stage .bowl{stroke:var(--field);stroke-width:3}.c-stage .spoon{fill:var(--field-ink)}
+.c-stage .clock :is(circle,.tick,.hour,.min),.c-stage .gone{fill:none;stroke:var(--field-ink);stroke-width:3;stroke-linecap:round}.c-stage .gone{stroke-width:1.5;stroke-dasharray:3 5}
+.c-stage .hour,.c-stage .min{transform-box:view-box;transform-origin:318px 66px;--h:calc(var(--from) + (var(--to) - var(--from))*var(--p,.6))}
+.c-stage .hour{stroke-width:6;rotate:calc(var(--h)*30deg)}.c-stage .min{rotate:calc(var(--h)*360deg)}
+.c-stage .spoon{transform-box:view-box;transform-origin:246px 190px;rotate:calc(var(--p,.4)*-24deg)}
+.c-stage .rise{transform-box:fill-box;transform-origin:50% 100%;scale:1 calc(.45 + var(--p,.6)*1.05)}
+.c-stage .loaves use{opacity:clamp(0,(var(--i) + 1 - var(--p,.4)*8.4)*6,1)}
 @media (min-width:48rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference){
   .c-stage{height:calc(var(--n)*90vh);view-timeline:--stage}
   .c-stage ol{position:sticky;top:0;height:100vh;display:block}
@@ -2744,15 +2766,14 @@ root.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); 
   .c-stage[data-live] li{--on:0;--vis:hidden}
   .c-stage[data-live] li.now{--on:1;--vis:visible}
   .c-stage li>div:first-child{translate:0 var(--drift,0)}
-  .c-stage .pic{height:70vh}
-  .c-stage .pic i{scale:calc(1 + var(--p,0)*.6);rotate:calc(var(--p,0)*90deg)}
+  .c-stage .pic{height:70vh;aspect-ratio:auto}
 }
 </style>
 <section class="c-stage" aria-label="How a loaf is made">
   <ol>
-    <li><div><h3>Mixed at nine at night</h3><p>Flour, water, salt and yesterday’s dough.</p></div><div class="pic" aria-hidden="true"><i style="--r:50%"></i></div></li>
-    <li><div><h3>Left alone until four</h3><p>It doubles. Nobody touches it.</p></div><div class="pic" aria-hidden="true"><i style="--r:38% 38% 20% 20%"></i></div></li>
-    <li><div><h3>Gone by noon</h3><p>Forty loaves come out at seven.</p></div><div class="pic" aria-hidden="true"><i style="--r:50% 50% 12% 12%"></i></div></li>
+    <li><div><h3>Mixed at nine at night</h3><p>Flour, water, salt and yesterday’s dough.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><g class="clock" style="--from:21;--to:22"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><g class="mix"><path class="dough" d="M136 178Q140 150 172 156T216 146T262 178Z"/></g><path class="bowl" d="M108 176H292Q286 256 238 268H162Q114 256 108 176Z"/><path class="spoon" d="M236 176L292 92L302 98L252 176Z"/></svg></div></li>
+    <li><div><h3>Left alone until four</h3><p>It doubles. Nobody touches it.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><g class="clock" style="--from:22;--to:28"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><path class="dough rise" d="M114 180Q120 118 200 116T286 180Z"/><path class="bowl" d="M108 176H292Q286 256 238 268H162Q114 256 108 176Z"/></svg></div></li>
+    <li><div><h3>Gone by noon</h3><p>Forty loaves come out at seven.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><defs><path id="c-loaf" d="M0 80V42Q-6 14 18 14H62Q86 14 80 42V80Z"/></defs><g class="clock" style="--from:31;--to:36"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><path class="shelf" d="M-900 198H1300V204H-900Z"/><g class="gone"><use href="#c-loaf" x="22" y="118" style="--i:7"/><use href="#c-loaf" x="114" y="118" style="--i:6"/><use href="#c-loaf" x="206" y="118" style="--i:5"/><use href="#c-loaf" x="298" y="118" style="--i:4"/><use href="#c-loaf" x="22" y="188" style="--i:3"/><use href="#c-loaf" x="114" y="188" style="--i:2"/><use href="#c-loaf" x="206" y="188" style="--i:1"/><use href="#c-loaf" x="298" y="188" style="--i:0"/></g><g class="loaves"><use href="#c-loaf" x="22" y="118" style="--i:7"/><use href="#c-loaf" x="114" y="118" style="--i:6"/><use href="#c-loaf" x="206" y="118" style="--i:5"/><use href="#c-loaf" x="298" y="118" style="--i:4"/><use href="#c-loaf" x="22" y="188" style="--i:3"/><use href="#c-loaf" x="114" y="188" style="--i:2"/><use href="#c-loaf" x="206" y="188" style="--i:1"/><use href="#c-loaf" x="298" y="188" style="--i:0"/></g></svg></div></li>
   </ol>
 </section>
 <script type="module">

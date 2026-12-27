@@ -66,6 +66,7 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 | Step | Command | MCP tool | |
 |---|---|---|---|
 | Research | `research` | in the workflow | A rule in every project that uses the kit: who uses this, for what, and what five real examples do, each line with its source, before any design. Kept in one file, so later pages start from it |
+| Keep what works | `keep page.html`, then `kept page.html --asked "#pricing"` | `antislop_keep` | Remembers a working page and what each button does. After the edit: what broke, and what changed that nobody asked for |
 | Uses | `use booking` | `antislop_use` | Twenty kinds of page: the visitor's questions, what the first screen owes them, three good ways, what goes wrong, with sources |
 | References | `like youtube --for "colour, layout"` | `antislop_like` | Name Apple, Google, YouTube, any address or a picture, and which part you like. Several can each lend one: colours from one, motion from another |
 | Direct | `direct` | `antislop_direct` | Deals three directions far apart: 36 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |

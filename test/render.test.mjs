@@ -68,3 +68,14 @@ test('colour is measured in the picture, and controls lost past a table edge are
   const r = await look(p); assert.ok(r.boldness.colourShare > 0.25, String(r.boldness.colourShare)); assert.ok(r.faults.some((x) => /past the edge.*Buy back/.test(x)), r.faults.join()); assert.ok(!r.faults.some((x) => /collapsed/.test(x)), r.faults.join());
   writeFileSync(p, '<!doctype html><html lang="en"><title>x</title><h1>Boats</h1><script>boat.repair()</script></html>'); assert.ok((await stress(p)).every((c) => c.broken.some((x) => /a script threw/.test(x))));
 });
+
+test('keep: quiet when only the asked-for part changed, loud when something broke', async (t) => {
+  if (!await import('../skills/anti-slop-design-pro/scripts/lib/look.mjs').then((m) => m.findPlaywright()).catch(() => null)) return t.skip('no Playwright');
+  const { keep, kept, keptText } = await import('../skills/anti-slop-design-pro/scripts/lib/keep.mjs'), { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
+  const cwd = mkdtempSync(join(tmpdir(), 'keep-')), f = join(cwd, 'a.html'), page = `<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><title>t</title><style>body{font:16px sans-serif}button{padding:12px}</style>
+<section id=prices><h2>Prices</h2><p>Swim lesson 900</p></section><section id=hours><h2>Hours</h2><p>Open 6 to 9</p><button id=h>Show holidays</button><p id=x hidden>Shut on 1 May</p><p id=t></p></section><script>document.getElementById('h').onclick=()=>{x.hidden=!x.hidden};t.textContent=new Date().toISOString()+Math.random()</script>`;
+  writeFileSync(f, page); const k = await keep(f, { cwd }); assert.equal(k.controls, 1); assert.deepEqual(k.dead, []);
+  writeFileSync(f, page.replace('900', '950').replace('<h2>Prices', '<h2 style="font-size:40px">Prices')); const good = await kept(f, { cwd, asked: '#prices' }); assert.ok(good.clean, keptText(good));
+  writeFileSync(f, page.replace('900', '950').replace('padding:12px', 'padding:12px;border-radius:20px').replace("getElementById('h')", "getElementById('t')")); const bad = await kept(f, { cwd, asked: '#prices' });
+  assert.match(bad.broken[0].text, /did something when pressed, and now does nothing/); assert.equal(bad.looks[0].what, 'corners'); assert.match(keptText(bad), /Nobody asked/);
+});

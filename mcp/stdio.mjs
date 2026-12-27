@@ -11,6 +11,7 @@ import { look, findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib
 import { stress } from '../skills/anti-slop-design-pro/scripts/lib/stress.mjs';
 import { report, verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
 import { adopt } from '../skills/anti-slop-design-pro/scripts/lib/adopt.mjs';
+import { keep, kept, keepText, keptText } from '../skills/anti-slop-design-pro/scripts/lib/keep.mjs';
 import { readLikes, addLike, worn, likeText, askText } from '../skills/anti-slop-design-pro/scripts/lib/like.mjs';
 import { readResearch, researchBrief } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
 import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
@@ -27,6 +28,8 @@ const project = {
       return { content: [...pics, { type: 'text', text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally { if (out) rmSync(out, { recursive: true, force: true }); }
   },
+  keep: async (page) => keepText(await keep(page)).replace(/antislop kept (.*) --asked "(.*)"$/, 'antislop_keep again with page $1, after: true, and asked: $2'),
+  kept: async (page, asked) => { const r = await kept(page, { asked }); return keptText(r).replaceAll('--asked', 'asked'); },
   worn: () => worn(readLikes()),
   async like({ what, take, why }) {
     if (!what) { const l = readLikes(); return { content: [{ type: 'text', text: l.length ? likeText(l) : askText(null) }] }; }

@@ -10,7 +10,7 @@ keys: only the link takes focus
 .c-voice{container-type:inline-size}
 .c-voice .rail{display:grid;grid-template-columns:minmax(0,1fr);border-top:10px solid var(--ink)}
 .c-voice figure{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink));margin:0;display:grid;grid-template-columns:minmax(0,1fr) min(42%,10.5rem);grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:0 var(--space-4) var(--space-4);background:var(--w);color:var(--on)}
-.c-voice figure+figure{--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
+.c-voice figure+figure{border-top:10px solid var(--ink);--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
 .c-voice figure+figure+figure{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
 .c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
 .c-voice h3 b{display:block;margin-left:-.04em;font-size:max(var(--text-5),5rem);font-weight:inherit;line-height:.95}
@@ -25,7 +25,7 @@ keys: only the link takes focus
 .c-voice figcaption{grid-column:1/-1;line-height:1.4}
 .c-voice figcaption b{font-weight:650}
 .c-voice .reply{margin:var(--space-3) 0 0;padding:var(--space-3);background:var(--on);color:var(--w);border-radius:var(--radius-plate)}
-@container (min-width:56rem){.c-voice .rail{grid-template-columns:repeat(3,minmax(0,1fr))}.c-voice figure{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.c-voice blockquote{margin:var(--space-3) 0}}
+@container (min-width:46rem){.c-voice figure+figure{border-top:0}.c-voice .rail{grid-template-columns:repeat(3,minmax(0,1fr))}.c-voice figure{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.c-voice blockquote{margin:var(--space-3) 0}}
 .c-voice .say{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);justify-content:space-between;align-items:center;margin:var(--space-2) 0 0;color:var(--muted)}
 .c-voice a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:650;text-underline-offset:.2em;text-decoration-thickness:2px}
 .c-voice a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

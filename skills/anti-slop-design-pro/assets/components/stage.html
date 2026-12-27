@@ -12,8 +12,16 @@ keys: nothing to operate; all text is in the page from the start
 .c-stage li{display:grid;gap:var(--space-3)}
 .c-stage h3{font:var(--display-weight) var(--text-4)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0 0 var(--space-1)}
 .c-stage p{margin:0;max-width:34ch}
-.c-stage .pic{min-height:14rem;background:var(--field);color:var(--field-ink);border-radius:var(--radius-plate);display:grid;place-items:center;overflow:clip}
-.c-stage .pic i{display:block;width:9rem;height:9rem;background:currentColor;border-radius:var(--r,0)}
+.c-stage .pic{aspect-ratio:5/4;background:var(--field);color:var(--field-ink);border-radius:var(--radius-plate);display:grid;place-items:center;overflow:clip}
+.c-stage .pic svg{width:100%;height:100%;overflow:visible}
+.c-stage .bowl,.c-stage .shelf{fill:var(--field-ink)}.c-stage .dough,.c-stage .loaves{fill:var(--color-2,var(--ground))}
+.c-stage .bowl{stroke:var(--field);stroke-width:3}.c-stage .spoon{fill:var(--field-ink)}
+.c-stage .clock :is(circle,.tick,.hour,.min),.c-stage .gone{fill:none;stroke:var(--field-ink);stroke-width:3;stroke-linecap:round}.c-stage .gone{stroke-width:1.5;stroke-dasharray:3 5}
+.c-stage .hour,.c-stage .min{transform-box:view-box;transform-origin:318px 66px;--h:calc(var(--from) + (var(--to) - var(--from))*var(--p,.6))}
+.c-stage .hour{stroke-width:6;rotate:calc(var(--h)*30deg)}.c-stage .min{rotate:calc(var(--h)*360deg)}
+.c-stage .spoon{transform-box:view-box;transform-origin:246px 190px;rotate:calc(var(--p,.4)*-24deg)}
+.c-stage .rise{transform-box:fill-box;transform-origin:50% 100%;scale:1 calc(.45 + var(--p,.6)*1.05)}
+.c-stage .loaves use{opacity:clamp(0,(var(--i) + 1 - var(--p,.4)*8.4)*6,1)}
 @media (min-width:48rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference){
   .c-stage{height:calc(var(--n)*90vh);view-timeline:--stage}
   .c-stage ol{position:sticky;top:0;height:100vh;display:block}
@@ -22,15 +30,14 @@ keys: nothing to operate; all text is in the page from the start
   .c-stage[data-live] li{--on:0;--vis:hidden}
   .c-stage[data-live] li.now{--on:1;--vis:visible}
   .c-stage li>div:first-child{translate:0 var(--drift,0)}
-  .c-stage .pic{height:70vh}
-  .c-stage .pic i{scale:calc(1 + var(--p,0)*.6);rotate:calc(var(--p,0)*90deg)}
+  .c-stage .pic{height:70vh;aspect-ratio:auto}
 }
 </style>
 <section class="c-stage" aria-label="How a loaf is made">
   <ol>
-    <li><div><h3>Mixed at nine at night</h3><p>Flour, water, salt and yesterday’s dough.</p></div><div class="pic" aria-hidden="true"><i style="--r:50%"></i></div></li>
-    <li><div><h3>Left alone until four</h3><p>It doubles. Nobody touches it.</p></div><div class="pic" aria-hidden="true"><i style="--r:38% 38% 20% 20%"></i></div></li>
-    <li><div><h3>Gone by noon</h3><p>Forty loaves come out at seven.</p></div><div class="pic" aria-hidden="true"><i style="--r:50% 50% 12% 12%"></i></div></li>
+    <li><div><h3>Mixed at nine at night</h3><p>Flour, water, salt and yesterday’s dough.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><g class="clock" style="--from:21;--to:22"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><g class="mix"><path class="dough" d="M136 178Q140 150 172 156T216 146T262 178Z"/></g><path class="bowl" d="M108 176H292Q286 256 238 268H162Q114 256 108 176Z"/><path class="spoon" d="M236 176L292 92L302 98L252 176Z"/></svg></div></li>
+    <li><div><h3>Left alone until four</h3><p>It doubles. Nobody touches it.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><g class="clock" style="--from:22;--to:28"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><path class="dough rise" d="M114 180Q120 118 200 116T286 180Z"/><path class="bowl" d="M108 176H292Q286 256 238 268H162Q114 256 108 176Z"/></svg></div></li>
+    <li><div><h3>Gone by noon</h3><p>Forty loaves come out at seven.</p></div><div class="pic" aria-hidden="true"><svg viewBox="0 0 400 320"><defs><path id="c-loaf" d="M0 80V42Q-6 14 18 14H62Q86 14 80 42V80Z"/></defs><g class="clock" style="--from:31;--to:36"><circle cx="318" cy="66" r="38"/><path class="tick" d="M318 33v7M318 92v7M285 66h7M344 66h7"/><path class="hour" d="M318 66V46"/><path class="min" d="M318 66V38"/></g><path class="shelf" d="M-900 268H1300V284H-900Z"/><path class="shelf" d="M-900 198H1300V204H-900Z"/><g class="gone"><use href="#c-loaf" x="22" y="118" style="--i:7"/><use href="#c-loaf" x="114" y="118" style="--i:6"/><use href="#c-loaf" x="206" y="118" style="--i:5"/><use href="#c-loaf" x="298" y="118" style="--i:4"/><use href="#c-loaf" x="22" y="188" style="--i:3"/><use href="#c-loaf" x="114" y="188" style="--i:2"/><use href="#c-loaf" x="206" y="188" style="--i:1"/><use href="#c-loaf" x="298" y="188" style="--i:0"/></g><g class="loaves"><use href="#c-loaf" x="22" y="118" style="--i:7"/><use href="#c-loaf" x="114" y="118" style="--i:6"/><use href="#c-loaf" x="206" y="118" style="--i:5"/><use href="#c-loaf" x="298" y="118" style="--i:4"/><use href="#c-loaf" x="22" y="188" style="--i:3"/><use href="#c-loaf" x="114" y="188" style="--i:2"/><use href="#c-loaf" x="206" y="188" style="--i:1"/><use href="#c-loaf" x="298" y="188" style="--i:0"/></g></svg></div></li>
   </ol>
 </section>
 <script type="module">
