@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 375 finished, 0 work and get the new finish next, 12 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 381 finished, 0 work and get the new finish next, 6 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -528,12 +528,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
 | AD1 | Home |  | finished | `page-home` |
-| AD2 | Product or app |  | to make |  |
-| AD3 | Price |  | to make |  |
-| AD4 | About |  | to make |  |
-| AD5 | Contact |  | to make |  |
-| AD6 | Article |  | to make |  |
-| AD7 | Event |  | to make |  |
+| AD2 | Product or app |  | finished | `page-app` |
+| AD3 | Price |  | finished | `page-price` |
+| AD4 | About |  | finished | `page-about` |
+| AD5 | Contact |  | finished | `page-contact` |
+| AD6 | Article |  | finished | `page-article` |
+| AD7 | Event |  | finished | `page-event` |
 | AD8 | Restaurant |  | to make |  |
 | AD9 | Hotel |  | to make |  |
 | AD10 | Portfolio |  | to make |  |

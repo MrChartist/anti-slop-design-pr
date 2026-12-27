@@ -405,12 +405,12 @@ Logo | big, small, one colour | *bit-logo
 Picture frame for a phone or laptop | | *bit-frame
 ## AD. Whole pages | pages | Whole pages | Parts put together, with one idea in charge.
 Home | | *page-home
-Product or app | |
-Price | |
-About | |
-Contact | |
-Article | |
-Event | |
+Product or app | | *page-app
+Price | | *page-price
+About | | *page-about
+Contact | | *page-contact
+Article | | *page-article
+Event | | *page-event
 Restaurant | |
 Hotel | |
 Portfolio | |

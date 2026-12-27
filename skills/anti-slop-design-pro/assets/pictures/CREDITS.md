@@ -2,7 +2,7 @@
 
 Every picture here is CC0 or in the public domain: free to use, change and sell with, no credit owed. The people who made them are named because they made them.
 
-The photographs marked with a Wikimedia page were given to the public as CC0 before their first home changed its licence. NASA does not endorse this kit. They are samples: put your own subject there.
+The photographs marked with a Wikimedia page were given to the public as CC0 before their first home changed its licence. Those marked with a StockSnap page are CC0 on that page; the rest come from museums, the Library of Congress and NASA, each marked free to use there. No person in them is known to have signed a release, so never let a face here speak for a product. NASA does not endorse this kit. They are samples: put your own subject there.
 
 | File | Picture | By | Licence | Where | What was done |
 |---|---|---|---|---|---|
@@ -81,6 +81,7 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `sky-4.webp` | Milkyway Galaxy photo | Free Nature Stock | CC0 | [page](https://stocksnap.io/photo/milkyway-galaxy-ZBYYSDXC8O) | made smaller |
 | `sea-3.webp` | Dock Lake photo | Burst | CC0 | [page](https://stocksnap.io/photo/dock-lake-U94B4HVBAO) | made smaller |
 | `sea-4.webp` | Tropical Fish photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/tropical-fish-EV03CBMZIP) | made smaller |
+| `made-3.webp` | Still Items photo | Mohi Syed | CC0 | [page](https://stocksnap.io/photo/still-items-HII71IJ49B) | made smaller |
 | `made-4.webp` | Sneakers Shoes photo | Kristin Hardwick | CC0 | [page](https://stocksnap.io/photo/sneakers-shoes-U20YIXFQBC) | made smaller |
 | `made-5.webp` | Empty Chair photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/empty-chair-FA9DQJTALM) | made smaller |
 | `room-5.webp` | Window View photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/window-view-VTNNBQLDPH) | made smaller |

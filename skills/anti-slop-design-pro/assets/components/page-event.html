@@ -1,0 +1,74 @@
+<!--
+id: page-event
+title: One evening, and the table it happens at
+use: an evening with a fixed number of places: a supper, a talk, a small concert, a tasting
+not: a festival or a run of dates; those need a calendar before they need a seat
+motion: your plate is set down with a small bounce; the candles move a little, as candles do
+keys: Tab reaches the table, arrow keys go from one free plate to the next, Tab again to keep it
+picture: made-2.webp, food-4.webp, food-2.webp, food-6.webp, food-1.webp, work-4.webp; the plate is cut out of the middle of food-4, the table out of the foot of made-2
+-->
+<style>
+.c-page-event{--pad:clamp(18px,5cqi,72px);--night:#170f1b;--flame:#ffd794;container-type:inline-size;position:relative;overflow:clip;background:var(--night);color:#fff;font-family:var(--font-body)}
+.c-page-event :is(h1,h2,h3){margin:0;font-family:var(--font-display);font-weight:var(--display-weight);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-page-event h2{font-size:clamp(2.3rem,7cqi,5.6rem);line-height:1}.c-page-event p{margin:0;text-wrap:pretty}.c-page-event a{color:inherit}.c-page-event :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:4px}.c-page-event [hidden]{display:none!important}
+/* what and when */
+.c-page-event header{display:grid;gap:clamp(1.6rem,4cqi,3.2rem);padding:clamp(18px,3cqi,36px) var(--pad) clamp(2.4rem,5cqi,4.4rem)}.c-page-event h1{font-size:clamp(3.9rem,14.6cqi,13.4rem);line-height:.86}
+.c-page-event header p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;font-weight:600;font-size:var(--text-3);line-height:1.4}
+/* the table from above */
+.c-page-event .hall{position:relative;isolation:isolate}.c-page-event .hall fieldset{display:grid;grid-template-columns:repeat(8,1fr);justify-items:center;gap:clamp(1rem,6.4cqi,5.6rem) 0;margin:0;padding:clamp(12px,2cqi,24px) clamp(4px,3cqi,44px);border:0}
+.c-page-event .wood{position:absolute;inset:0 -2%;z-index:-1;overflow:clip;box-shadow:0 34px 60px -10px #000,0 -1px 0 rgb(255 220 180/.35),0 2px 0 rgb(0 0 0/.6)}.c-page-event .wood img{position:absolute;left:0;bottom:0;width:100%;filter:brightness(.92) saturate(.92)}.c-page-event .wood::after{content:"";position:absolute;inset:0;background:radial-gradient(16% 62% at 25% 50%,rgb(255 196 110/.5),#0000),radial-gradient(16% 62% at 75% 50%,rgb(255 196 110/.5),#0000),linear-gradient(90deg,rgb(12 4 10/.66),#0000 24% 76%,rgb(12 4 10/.66))}
+.c-page-event .candle{position:absolute;left:var(--at);top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(#fff 14%,var(--flame) 30%,#f3e4cf 34%);box-shadow:0 0 26px 10px rgb(255 190 90/.55),0 5px 8px rgb(0 0 0/.5);z-index:1}
+.c-page-event .hall label{position:relative;width:clamp(72px,9.2cqi,112px);aspect-ratio:1;cursor:pointer}.c-page-event .hall input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.c-page-event .bare,.c-page-event .set{position:absolute;inset:0;border-radius:50%;pointer-events:none}.c-page-event .bare{display:grid;place-items:center;background:radial-gradient(#ded8d2 50%,#b9b0aa 53%,#f4f0ec 57%,#e6dfd9 66%,#fff);color:#2b1a18;font-weight:600;font-size:1.0625rem;box-shadow:0 1px 0 #fff inset,0 10px 14px -3px rgb(0 0 0/.7);transition:scale .35s var(--spring)}
+.c-page-event .set{background:url('pictures/food-4.webp') 68.8% 50%/242.4% auto;box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),inset 0 2px 3px rgb(255 255 255/.4),0 10px 14px -3px rgb(0 0 0/.7);rotate:var(--turn);opacity:0;scale:1.3;transition:scale .5s var(--spring),opacity .15s}
+.c-page-event .hall .taken{cursor:default}.c-page-event .taken .set{opacity:1;scale:1;filter:brightness(.62) saturate(.7)}.c-page-event .hall :checked~.set{opacity:1;scale:1.16;filter:none}
+.c-page-event .hall :checked~b{opacity:1;scale:1}.c-page-event .hall label b{position:absolute;left:50%;bottom:-8px;z-index:2;translate:-50% 0;padding:4px 12px;border-radius:5px;background:#fff;color:#2b1a18;box-shadow:0 5px 12px rgb(0 0 0/.6);font-size:.9375rem;opacity:0;scale:.6;transition:scale .4s var(--spring),opacity .15s;pointer-events:none}
+.c-page-event .hall label:has(:focus-visible){outline:3px solid #fff;outline-offset:5px;border-radius:50%}@media (hover:hover){.c-page-event .hall label:not(.taken):hover .bare{scale:1.08}}
+.c-page-event .take{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;min-height:13rem;padding:clamp(1.6rem,4cqi,3.4rem) var(--pad)}.c-page-event .take p{flex:1 1 20rem}.c-page-event .take p b{display:block;font:var(--display-weight) clamp(1.9rem,4.4cqi,3.4rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking)}.c-page-event .take p span{display:block;padding-top:8px;color:rgb(255 255 255/.78);font-size:var(--text-3);line-height:1.4}.c-page-event .take div{display:flex;flex-wrap:wrap;gap:12px}
+.c-page-event button{min-height:58px;padding:0 1.9rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--flame);box-shadow:inset 0 1px .5px #fff,0 14px 26px -12px #000;color:#2a1405;font:600 1.0625rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-page-event button:active{scale:.97}.c-page-event button.no{background:rgb(255 255 255/.13);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3);color:#fff}
+/* the evening, drawn to time: a minute is always the same height */
+.c-page-event .hours{--min:clamp(5.4px,.82cqi,9px);padding:clamp(3rem,8cqi,7rem) var(--pad) clamp(4rem,9cqi,8rem)}.c-page-event .hours>p{max-width:36ch;padding:16px 0 clamp(2.4rem,6cqi,5rem);font-size:var(--text-3);line-height:1.4;color:rgb(255 255 255/.78)}
+.c-page-event ol{position:relative;margin:0;padding:0;list-style:none}.c-page-event li{position:relative;height:calc(var(--m)*var(--min));padding-top:10px;border-top:1px solid rgb(255 255 255/.3)}.c-page-event li time{font-weight:600;font-variant-numeric:tabular-nums}.c-page-event li h3{max-width:9ch;font-size:clamp(1.7rem,4.8cqi,3.8rem);line-height:1}.c-page-event li p{max-width:24ch;padding-top:8px;line-height:1.45;color:rgb(255 255 255/.8)}
+.c-page-event li img{position:absolute;top:-1px;right:var(--r,0);width:var(--w);height:calc(100% + 1px);object-fit:cover;object-position:var(--o,50% 50%)}.c-page-event li.out img{right:calc(var(--pad)*-1)}
+/* who */
+.c-page-event .who{display:grid;gap:clamp(2rem,5cqi,4rem);padding:clamp(4rem,9cqi,8rem) var(--pad);background:var(--flame);color:#2a1405}.c-page-event .who h2{font-size:clamp(3.4rem,13cqi,12rem);line-height:.86}.c-page-event dl{display:grid;gap:22px clamp(24px,5cqi,64px);margin:0}.c-page-event dt{font-weight:600;font-size:var(--text-3);line-height:1.3}.c-page-event dd{margin:4px 0 0;max-width:34ch;line-height:1.5}
+/* where */
+.c-page-event footer{position:relative;isolation:isolate;display:grid;align-content:end;gap:18px;min-height:clamp(36rem,66cqi,54rem);padding:var(--pad)}.c-page-event footer>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:30% 50%}.c-page-event footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(20 10 16/.1) 25%,rgb(20 10 16/.88))}.c-page-event footer p{max-width:38ch;font-size:var(--text-3);line-height:1.4}.c-page-event footer p:last-child{max-width:none;margin-top:18px;padding-top:18px;border-top:1px solid rgb(255 255 255/.4);font-weight:600}
+@container (max-width:51.99rem){.c-page-event .hall{padding:0 var(--pad)}.c-page-event .hall fieldset{grid-template:repeat(8,auto)/1fr 1fr;grid-auto-flow:column;gap:14px 0;width:19rem;max-width:100%;margin:0 auto;padding:26px 0}.c-page-event .hall label{width:78px}.c-page-event .hall label:nth-of-type(n+9){justify-self:end;margin-right:8px}.c-page-event .hall label:nth-of-type(-n+8){justify-self:start;margin-left:8px}
+.c-page-event .wood{inset:auto;left:50%;top:50%;width:47.5rem;height:min(20rem,calc(100cqi - 20px));translate:-50% -50%;rotate:90deg;border-radius:6px}.c-page-event .wood img{width:152%}.c-page-event .candle{left:50%;top:var(--at)}
+.c-page-event li:has(img) :is(time,h3,p){position:relative;z-index:1}.c-page-event li h3{max-width:7ch}.c-page-event li:has(img) p{max-width:12ch}.c-page-event li img{width:min(var(--w),58%)}}
+@container (min-width:52rem){.c-page-event dl{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:no-preference){.c-page-event .candle{animation:page-event-flame 2.6s ease-in-out infinite alternate}.c-page-event .candle+.candle{animation-duration:3.7s}@keyframes page-event-flame{0%{box-shadow:0 0 24px 9px rgb(255 190 90/.5),0 5px 8px rgb(0 0 0/.5)}38%{box-shadow:1px 0 30px 12px rgb(255 196 100/.6),0 5px 8px rgb(0 0 0/.5)}60%{box-shadow:-1px 0 25px 9px rgb(255 186 84/.5),0 5px 8px rgb(0 0 0/.5)}to{box-shadow:0 0 32px 13px rgb(255 196 100/.58),0 5px 8px rgb(0 0 0/.5)}}}
+@media (prefers-reduced-motion:reduce){.c-page-event *{transition:none!important}}
+</style>
+<div class="c-page-event">
+  <header><p><span>The Long Table</span><time class="when"></time></p><h1>There is a place for you</h1></header>
+  <section class="hall" id="page-event-table"><div class="wood"><img src="pictures/made-2.webp" alt=""></div><i class="candle" style="--at:25%"></i><i class="candle" style="--at:75%"></i><fieldset aria-label="Choose a place at the table"></fieldset></section>
+  <section class="take"><p role="status"><b></b><span></span></p><div><button class="yes">Keep it</button><button class="cal">Put it in my calendar</button><button class="no">Give it back</button></div></section>
+  <section class="hours"><h2>One pot, four hours</h2><p>Drawn to time. What is taller here takes longer there.</p><ol>
+    <li style="--m:45;--w:58%;--o:40% 40%" class="out"><time>18:30</time><h3>Bread</h3><p>The door opens. It is on the table, still warm.</p><img src="pictures/food-2.webp" alt="Loaves and rolls on a dark floured board" loading="lazy"></li>
+    <li style="--m:75;--w:72%;--r:0%;--o:60% 50%"><time>19:15</time><h3>Soup</h3><p>One pot, passed along.</p><img src="pictures/food-6.webp" alt="Tomato soup with croutons in a white bowl, bread beside it" loading="lazy"></li>
+    <li style="--m:30"><time>20:30</time><h3>Quiet</h3><p>Somebody stands up and reads two pages of anything.</p></li>
+    <li style="--m:50;--w:44%;--r:16%;--o:50% 60%"><time>21:00</time><h3>Coffee</h3><p>People change places.</p><img src="pictures/food-1.webp" alt="Coffee in a glass on a wooden counter" loading="lazy"></li>
+    <li style="--m:40"><time>21:50</time><h3>Dishes</h3><p>Everybody dries something. Home by half past ten.</p></li></ol></section>
+  <section class="who"><h2>Anybody may come</h2><dl><div><dt>On your own</dt><dd>Most people are. Sit anywhere but the ends.</dd></div><div><dt>With children</dt><dd>They eat for nothing and may leave the table when they like.</dd></div><div><dt>On wheels</dt><dd>No steps, and any chair can be taken away.</dd></div><div><dt>With €12, or without</dt><dd>There is a bowl by the door. Nobody looks into it.</dd></div></dl></section>
+  <footer><img src="pictures/work-4.webp" alt="Crates of leeks and carrots at a market stall in the sun" loading="lazy"><h2>Behind the market, second door</h2><p>What is left on the stalls at noon is what is in the pot at seven.</p><p class="last"></p></footer>
+</div>
+<script type="module">
+// The last Friday of the month, half past six to half past ten. TAKEN are the places already gone.
+const TAKEN = [1, 2, 4, 7, 8, 10, 11, 13, 16], SEATS = 16, FROM = [18, 30], TO = [22, 30], PLACE = 'Market hall, second door, Mill Lane';
+const at = (d, [h, m]) => { const t = new Date(d); t.setHours(h, m, 0, 0); return t; }, lastFriday = (y, m) => { const d = new Date(y, m + 1, 0); d.setDate(d.getDate() - (d.getDay() + 2) % 7); return d; };
+for (const s of document.querySelectorAll('.c-page-event')) {
+  const $ = (q) => s.querySelector(q), now = new Date(), set = $('fieldset'), [yes, cal, no] = s.querySelectorAll('.take button'); let d = lastFriday(now.getFullYear(), now.getMonth()), kept = 0; if (at(d, FROM) < now) d = lastFriday(now.getFullYear(), now.getMonth() + 1);
+  const day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), start = at(d, FROM), end = at(d, TO); $('.when').textContent = `${day}, 18:30`; $('.when').dateTime = start.toISOString();
+  const side = (n) => `${n % 8 < 2 ? 'at the end' : 'in the middle'}, on the ${n > 8 ? 'stove' : 'window'} side`;
+  set.innerHTML = Array.from({ length: SEATS }, (_, i) => { const n = i + 1, t = TAKEN.includes(n); return `<label${t ? ' class="taken"' : ''}><input type="radio" name="page-event-place" value="${n}" aria-label="Place ${n}, ${side(n)}${t ? ', taken' : ''}"${t ? ' disabled' : ''}><span class="bare">${n}</span><span class="set" style="--turn:${n * 67 % 360}deg"></span><b>You</b></label>`; }).join('');
+  const put = () => { const n = +(set.querySelector(':checked')?.value || 0), free = SEATS - TAKEN.length; yes.hidden = !n || !!kept; cal.hidden = no.hidden = !kept; set.disabled = !!kept;
+    $('.take b').textContent = kept ? `Place ${kept} is yours` : n ? `Place ${n}` : `${free} plates are still empty`; $('.take p span').textContent = kept ? `${day}. We light the candles at half past six.` : n ? `${side(n)[0].toUpperCase()}${side(n).slice(1)}.` : 'Press one, then keep it. That is all.'; $('.last').textContent = `${day}, 18:30${kept ? `, place ${kept}` : ''}`; };
+  set.onchange = put; yes.onclick = () => { kept = +set.querySelector(':checked').value; put(); cal.focus({ preventScroll: true }); }; no.onclick = () => { kept = 0; const c = set.querySelector(':checked'); set.disabled = false; c.checked = false; put(); set.querySelector('input:enabled').focus({ preventScroll: true }); };
+  // A real calendar file, made here.
+  const z = (t) => t.toISOString().replace(/[-:]|\.\d+/g, ''), esc = (t) => t.replace(/[,;]/g, '\\$&');
+  cal.onclick = () => { const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Long Table//EN', 'BEGIN:VEVENT', `UID:${z(start)}-${kept}@example.com`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(start)}`, `DTEND:${z(end)}`, `SUMMARY:The Long Table\\, place ${kept}`, `LOCATION:${esc(PLACE)}`, 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([file], { type: 'text/calendar' })); a.download = 'the-long-table.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  put();
+}
+</script>
