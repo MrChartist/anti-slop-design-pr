@@ -1,0 +1,62 @@
+<!--
+id: float-lang
+title: Language and money
+use: a shop or a site read in several languages and paid in several currencies
+not: one language; or a choice the browser already makes right and nobody changes
+motion: the panel springs up, 350ms; the page behind changes its words the moment you choose
+keys: Enter opens, Tab and arrows move among the choices, Escape or Done closes and goes back
+picture: your own, a single thing cut out
+-->
+<style>
+.c-float-lang{container-type:inline-size;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink)}
+.c-float-lang .shelf{display:grid;place-items:center;height:clamp(15rem,60cqi,21rem);background:radial-gradient(90% 75% at 50% 25%,color-mix(in oklab,var(--accent) 22%,var(--surface)),color-mix(in oklab,var(--accent) 9%,var(--surface)))}
+.c-float-lang .shelf span{display:block;width:76%;height:80%;min-height:0}
+.c-float-lang .shelf img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 18px rgb(0 0 0/.28))}
+.c-float-lang .say{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:clamp(22px,5cqi,48px)}
+.c-float-lang h2{margin:0;font:var(--display-weight) clamp(2rem,6.5cqi,3.3rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-float-lang .price{font:600 var(--text-4)/1 var(--font-body);font-variant-numeric:tabular-nums}
+.c-float-lang button{font:600 1rem var(--font-body);min-height:48px;padding:0 1.3rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-float-lang button:active{scale:.96;box-shadow:var(--soft-down)}
+.c-float-lang button:focus-visible,.c-float-lang input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.c-float-lang .buy{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-float-lang .open{display:flex;align-items:center;gap:.6rem;margin-top:auto}.c-float-lang svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-float-lang output{min-height:1.5em;color:var(--muted);font-size:var(--text-1)}
+.c-float-lang dialog{box-sizing:border-box;width:min(36rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(18px,4vw,30px);border:0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--frost-edge);overflow:auto;opacity:0;translate:0 24px;transition:opacity .2s,translate .35s var(--spring),overlay .35s allow-discrete,display .35s allow-discrete}.c-float-lang dialog[open]{opacity:1;translate:0}@starting-style{.c-float-lang dialog[open]{opacity:0;translate:0 24px}}
+.c-float-lang dialog::backdrop{background:rgb(0 0 0/.4)}
+.c-float-lang fieldset{margin:0 0 var(--space-4);padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:8px}
+.c-float-lang legend{margin-bottom:10px;padding:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display)}
+.c-float-lang label{position:relative;cursor:pointer}.c-float-lang input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.c-float-lang label span{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:52px;padding:4px 1rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);font-weight:500}.c-float-lang label small{color:var(--muted);font-size:var(--text-1)}
+.c-float-lang :checked+span{background:var(--soft);box-shadow:var(--soft-edge),inset 0 0 0 2px var(--accent);font-weight:600}
+.c-float-lang .foot{display:flex;justify-content:space-between;align-items:center;gap:1rem}.c-float-lang .foot small{color:var(--muted)}
+@container (min-width:46rem){.c-float-lang .shelf{height:auto;min-height:30rem}.c-float-lang .shelf span{height:19rem}}
+@media (prefers-reduced-motion:reduce){.c-float-lang dialog,.c-float-lang button{transition:none;translate:none;scale:1}}
+@media (forced-colors:active){.c-float-lang :checked+span{outline:3px solid}}
+</style>
+<div class="c-float-lang">
+  <div class="shelf"><span><img src="pictures/thing-9.webp" alt="A white porcelain teapot painted with red flowers"></span></div>
+  <div class="say"><h2></h2><div class="price"></div><button type="button" class="buy"></button><output></output>
+    <button type="button" class="open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/></svg><span></span></button></div>
+  <dialog aria-labelledby="float-lang-h"><form method="dialog">
+    <fieldset class="langs"><legend id="float-lang-h">Language</legend></fieldset>
+    <fieldset class="money"><legend>Money, shown as the price of this pot</legend></fieldset>
+    <div class="foot"><small>Sample rates, not today’s.</small><button class="buy">Done</button></div></form></dialog>
+</div>
+<script type="module">
+// code, own name, headline, button, after buying
+const LANGS = [['en', 'English', 'A teapot for slow mornings', 'Put it in the basket', 'It is in your basket.'], ['de', 'Deutsch', 'Eine Kanne für ruhige Morgen', 'In den Korb legen', 'Liegt in deinem Korb.'], ['fr', 'Français', 'Une théière pour les matins lents', 'Ajouter au panier', 'Elle est dans le panier.'], ['es', 'Español', 'Una tetera para mañanas lentas', 'Añadir a la cesta', 'Ya está en tu cesta.'], ['pt', 'Português', 'Um bule para manhãs sem pressa', 'Pôr no cesto', 'Está no seu cesto.'], ['hi', 'हिन्दी', 'धीमी सुबहों के लिए एक केतली', 'टोकरी में रखें', 'आपकी टोकरी में है।'], ['ja', '日本語', 'ゆっくりした朝のためのポット', 'かごに入れる', 'かごに入りました。']];
+// code, name, what one euro is in it
+const MONEY = [['EUR', 'Euro', 1], ['USD', 'US dollar', 1.08], ['GBP', 'Pound', 0.85], ['INR', 'Rupee', 90], ['JPY', 'Yen', 162], ['BRL', 'Real', 6]];
+for (const r of document.querySelectorAll('.c-float-lang')) {
+  const $ = (s) => r.querySelector(s), d = $('dialog'), open = $('.open'); let lang = 'en', cur = 'EUR';
+  const price = (c) => { const [, , k] = MONEY.find((m) => m[0] === c); return (48 * k).toLocaleString(lang, { style: 'currency', currency: c, maximumFractionDigits: 0 }); };
+  const pick = (name, v, on, inner, extra = '') => `<label${extra}><input type="radio" name="float-lang-${name}" value="${v}"${on ? ' checked' : ''}><span>${inner}</span></label>`;
+  $('.langs').insertAdjacentHTML('beforeend', LANGS.map((l) => pick('l', l[0], l[0] === lang, l[1], ` lang="${l[0]}"`)).join(''));
+  $('.money').insertAdjacentHTML('beforeend', MONEY.map((m) => pick('m', m[0], m[0] === cur, `<small>${m[1]}</small><b></b>`)).join(''));
+  const draw = () => { const l = LANGS.find((x) => x[0] === lang), h = $('h2'), buy = $('.say .buy'); h.textContent = l[2]; buy.textContent = l[3]; for (const e of [h, buy, $('output'), $('.price')]) e.lang = lang; $('.price').textContent = price(cur); $('output').textContent = ''; open.querySelector('span').textContent = `${l[1]} · ${price(cur).replace(/[\d\s.,]+/g, '').trim()}`; open.setAttribute('aria-label', `Language ${l[1]}, money ${cur}. Change`); for (const m of r.querySelectorAll('.money label')) m.querySelector('b').textContent = price(m.firstChild.value); };
+  $('.say .buy').onclick = () => { $('output').textContent = LANGS.find((x) => x[0] === lang)[4]; };
+  open.onclick = () => { d.showModal(); d.querySelector(':checked').focus(); };
+  d.onchange = (e) => { if (e.target.name.endsWith('-l')) lang = e.target.value; else cur = e.target.value; draw(); };
+  d.addEventListener('close', () => open.focus({ preventScroll: true })); d.onclick = (e) => { if (e.target === d) { const q = d.getBoundingClientRect(); if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) d.close(); } };
+  draw();
+}
+</script>

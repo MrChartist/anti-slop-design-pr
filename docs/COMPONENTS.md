@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 210 finished, 50 work and get the new finish next, 127 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 232 finished, 41 work and get the new finish next, 114 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -123,21 +123,21 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| G1 | Dropdown menu |  | works, new finish next | `menu` |
-| G2 | Menu inside a menu |  | works, new finish next | `drop-levels` |
-| G3 | Dropdown with pictures |  | works, new finish next | `drop-picture` |
-| G4 | Account menu |  | works, new finish next | `drop-who` |
-| G5 | Panel with controls |  | works, new finish next | `drop-panel` |
-| G6 | Right-click menu |  | works, new finish next | `drop-press` |
-| G7 | Select | with search | works, new finish next | `pick-one` |
-| G8 | Language and money |  | to make |  |
-| G9 | Tooltip |  | to make |  |
-| G10 | Popover |  | to make |  |
-| G11 | Card on hover | person, link | to make |  |
-| G12 | Dialog | small, large, full screen | works, new finish next | `dialog-sheet` |
-| G13 | Sheet from below | stops at halves | works, new finish next | `dialog-sheet` |
-| G14 | Drawer from the side |  | to make |  |
-| G15 | Cookie notice | fair, two equal buttons | to make |  |
+| G1 | Dropdown menu |  | finished | `menu` |
+| G2 | Menu inside a menu |  | finished | `drop-levels` |
+| G3 | Dropdown with pictures |  | finished | `drop-picture` |
+| G4 | Account menu |  | finished | `drop-who` |
+| G5 | Panel with controls |  | finished | `drop-panel` |
+| G6 | Right-click menu |  | finished | `drop-press` |
+| G7 | Select | with search | finished | `pick-one` |
+| G8 | Language and money |  | finished | `float-lang` |
+| G9 | Tooltip |  | finished | `float-tip` |
+| G10 | Popover |  | finished | `float-pop` |
+| G11 | Card on hover | person, link | finished | `float-card` |
+| G12 | Dialog | small, large, full screen | finished | `dialog-sheet` |
+| G13 | Sheet from below | stops at halves | finished | `dialog-sheet` |
+| G14 | Drawer from the side |  | finished | `float-drawer` |
+| G15 | Cookie notice | fair, two equal buttons | finished | `float-fair` |
 
 ## H. First screens, or heroes
 
@@ -484,13 +484,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| AA1 | Sign in |  | to make |  |
-| AA2 | Make an account |  | to make |  |
-| AA3 | Forgotten password |  | to make |  |
-| AA4 | Settings |  | to make |  |
-| AA5 | Profile |  | to make |  |
-| AA6 | Plan and payments |  | to make |  |
-| AA7 | First visit |  | to make |  |
+| AA1 | Sign in |  | finished | `acc-in` |
+| AA2 | Make an account |  | finished | `acc-new` |
+| AA3 | Forgotten password |  | finished | `acc-lost` |
+| AA4 | Settings |  | finished | `acc-set` |
+| AA5 | Profile |  | finished | `acc-me` |
+| AA6 | Plan and payments |  | finished | `acc-pay` |
+| AA7 | First visit |  | finished | `acc-first` |
 
 ## AB. Motion
 

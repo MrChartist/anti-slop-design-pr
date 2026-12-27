@@ -61,6 +61,20 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `chair.webp` | Armchair, ca. 1860 | A. M. E. Fournier | CC0 | [page](https://www.metmuseum.org/art/collection/search/209222) | background cut away |
 | `hand.webp` | Phone Hand | Design by Matt | CC0 | [page](https://stocksnap.io/photo/phone-hand-1FFGX7HQDE) | made smaller |
 | `earth.mp4` | 4K Earth Views, Extended Cut for Earth Day 2021 | NASA Johnson Space Center | Public domain | [page](https://images.nasa.gov/details/jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_%202021_210422-4KMP4) | sixteen seconds of it, twice the speed, made to loop; `earth.webp` is one frame |
-| `room-1.webp` | Ali Inay 2015-02-25 (Unsplash) | Ali Inay inayali | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62122014) | made smaller |
+| `room-1.webp` | Ali Inay 2015-02-25 (Unsplash) | Ali Inay | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62122014) | made smaller |
+| `food-1.webp` | Coffee Cup | phatonlaphat thongsriphong | CC0 | [page](https://stocksnap.io/photo/coffee-cup-CQQMILRZPU) | made smaller |
+| `food-2.webp` | Bread Baguette | Krzysztof Puszczyński | CC0 | [page](https://stocksnap.io/photo/bread-baguette-9J9OUZYDZ3) | made smaller |
+| `sea-1.webp` | Sea Ocean | Lance Asper | CC0 | [page](https://stocksnap.io/photo/sea-ocean-UXDUCODR2B) | made smaller |
+| `sea-2.webp` | Sea Ocean | Shawnn Tan | CC0 | [page](https://stocksnap.io/photo/sea-ocean-5TYFTD0XQT) | made smaller |
+| `city-1.webp` | Cityscape Skyline | Verne Ho | CC0 | [page](https://stocksnap.io/photo/cityscape-skyline-KDOIQSH4ZW) | made smaller |
 | `room-2.webp` | House Home | Kari Shea | CC0 | [page](https://stocksnap.io/photo/house-home-6M49G7YDLK) | made smaller |
+| `food-3.webp` | Avocado Fruit | Krzysztof Puszczyński | CC0 | [page](https://stocksnap.io/photo/avocado-fruit-GM3FAABVJ8) | made smaller |
+| `made-2.webp` | Camera Vintage | Pawel Kadysz | CC0 | [page](https://stocksnap.io/photo/camera-vintage-HSHTDZ4GS4) | made smaller |
+| `city-2.webp` | City Skyline | Joe deSousa | CC0 | [page](https://stocksnap.io/photo/city-skyline-KFA0ZJHD66) | made smaller |
 | `red-chair.webp` | Free red armchair image | rawpixel | CC0 | [page](https://www.rawpixel.com/image/5924936/free-red-armchair-image-public-domain-cc0-photo) | made smaller |
+| `city-4.webp` | Bridge Water photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/bridge-water-8M9JCURKM9) | made smaller |
+| `city-5.webp` | Cobblestone Street photo | Hannah MacLean | CC0 | [page](https://stocksnap.io/photo/cobblestone-street-CURXEHYDN4) | made smaller |
+| `sea-3.webp` | Dock Lake photo | Burst | CC0 | [page](https://stocksnap.io/photo/dock-lake-U94B4HVBAO) | made smaller |
+| `green-4.webp` | Purple Flower photo | Mary | CC0 | [page](https://stocksnap.io/photo/purple-flower-ZCF1OSGZR5) | made smaller |
+| `green-2.webp` | Plant Leaves photo | Matt Bango | CC0 | [page](https://stocksnap.io/photo/plant-leaves-LCH2CFHNDM) | made smaller |
+| `green-1.webp` | Tree Forest photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/tree-forest-KAWZSNQIWW) | made smaller |

@@ -1,0 +1,65 @@
+<!--
+id: acc-me
+title: Your name and picture, seen as others will
+use: editing a profile where the picture needs framing: drag it, make it larger, see the result
+not: a profile nobody else sees; a free crop of any shape
+motion: the picture follows the hand 1:1; the card beside it changes as you go
+keys: arrows move the picture, plus and minus or the slider make it larger, Tab to the rest
+picture: your own, any shape; it is framed in a circle
+-->
+<style>
+.c-acc-me{container-type:inline-size;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink)}
+.c-acc-me .seen{position:relative;isolation:isolate;display:grid;place-items:center;min-height:25rem;padding:var(--space-4);background:#000}
+.c-acc-me .seen>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-acc-me .card{display:grid;justify-items:center;gap:.4rem;box-sizing:border-box;width:min(19rem,100%);padding:var(--space-4) var(--space-3);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;text-align:center;overflow-wrap:anywhere}
+.c-acc-me .face{position:relative;width:104px;height:104px;margin-bottom:.6rem;overflow:hidden;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.c-acc-me .face img,.c-acc-me .stage img{position:absolute;max-width:none}
+.c-acc-me .card b{font:var(--display-weight) var(--text-4)/1.1 var(--font-display);font-stretch:var(--display-stretch)}.c-acc-me .card p{margin:0;line-height:1.45}
+.c-acc-me form{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);align-content:start;padding:clamp(20px,5cqi,44px)}
+.c-acc-me h2{margin:0;font:var(--display-weight) clamp(1.8rem,6cqi,2.8rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-acc-me .crop{display:grid;justify-items:center;gap:var(--space-2);padding:var(--space-3);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-acc-me .stage{position:relative;width:208px;height:208px;overflow:hidden;border-radius:50%;cursor:grab;touch-action:none;user-select:none;box-shadow:var(--soft-edge)}.c-acc-me .stage:active{cursor:grabbing}.c-acc-me .stage img{pointer-events:none}
+.c-acc-me input[type=range]{appearance:none;width:min(15rem,100%);height:44px;margin:0;background:none;cursor:pointer}.c-acc-me input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}.c-acc-me input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}.c-acc-me input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}.c-acc-me input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-acc-me fieldset{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;border:0}
+.c-acc-me fieldset label{position:relative;width:48px;height:48px}.c-acc-me fieldset img{width:100%;height:100%;object-fit:cover;border-radius:50%}.c-acc-me fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-acc-me fieldset input:checked+img{box-shadow:0 0 0 2px var(--surface),0 0 0 4.500px var(--accent)}.c-acc-me fieldset input:focus-visible+img{outline:3px solid var(--accent);outline-offset:6px}
+.c-acc-me .f{display:grid;gap:6px;font-weight:600;font-size:var(--text-1)}.c-acc-me .f input{box-sizing:border-box;width:100%;height:52px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:500 max(16px,1rem) var(--font-body)}
+.c-acc-me :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-acc-me .save{min-height:52px;border:0;border-radius:min(var(--radius-control),99px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:600 1rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-me .save:active{scale:.97}
+.c-acc-me output{min-height:1.5em;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:reduce){.c-acc-me .save{transition:none}}
+</style>
+<div class="c-acc-me">
+  <div class="seen"><img src="pictures/place-8.webp" alt="A white mountain under a violet sky">
+    <div class="card"><div class="face"><img alt="Your picture"></div><b></b><p></p></div></div>
+  <form novalidate>
+    <h2>How others see you</h2>
+    <div class="crop">
+      <div class="stage" tabindex="0" role="group" aria-label="Frame your picture: arrows move it, plus and minus change its size"><img src="pictures/poppy-close.webp" alt="" draggable="false"></div>
+      <input type="range" aria-label="Size of the picture" min="1" max="3" step="0.05" value="1.2">
+      <fieldset aria-label="Choose a picture"><label><input type="radio" name="acc-me-pic" value="pictures/poppy-close.webp" aria-label="Poppy" checked><img src="pictures/poppy-close.webp" alt=""></label><label><input type="radio" name="acc-me-pic" value="pictures/made-2.webp" aria-label="Camera"><img src="pictures/made-2.webp" alt=""></label><label><input type="radio" name="acc-me-pic" value="pictures/food-3.webp" aria-label="Avocado"><img src="pictures/food-3.webp" alt=""></label><label><input type="radio" name="acc-me-pic" value="pictures/sea-1.webp" aria-label="Surf"><img src="pictures/sea-1.webp" alt=""></label></fieldset>
+    </div>
+    <label class="f">Name<input name="who" maxlength="28" value="Asha" autocomplete="nickname"></label>
+    <label class="f">One line about you<input name="line" maxlength="60" value="Out on the water most Sundays."></label>
+    <button class="save">Save</button><output role="status">A sample: nothing is uploaded.</output>
+  </form>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-acc-me')) {
+  const $ = (s) => r.querySelector(s), stage = $('.stage'), big = stage.querySelector('img'), small = $('.face img'), zoom = $('[type=range]'), f = $('form'), out = $('output'), S = 208; let x = 0, y = 0, z = 1.2, w = S, h = S, grip = null;
+  // The picture covers the circle and can never be pulled off it. x and y are how far its middle is from the middle.
+  const draw = () => { const nw = big.naturalWidth || 1, nh = big.naturalHeight || 1, k = Math.max(S / nw, S / nh) * z; w = nw * k; h = nh * k; x = Math.max((S - w) / 2, Math.min((w - S) / 2, x)); y = Math.max((S - h) / 2, Math.min((h - S) / 2, y));
+    for (const [img, m] of [[big, 1], [small, 104 / S]]) Object.assign(img.style, { width: `${w * m}px`, height: `${h * m}px`, left: `${((S - w) / 2 + x) * m}px`, top: `${((S - h) / 2 + y) * m}px` }); };
+  const size = (v) => { const n = Math.max(1, Math.min(3, v)); x *= n / z; y *= n / z; z = n; zoom.value = n; zoom.setAttribute('aria-valuetext', `${Math.round(n * 100)} percent`); draw(); };
+  const load = (src) => { small.setAttribute('src', src); big.setAttribute('src', src); x = y = 0; big.decode().then(draw, draw); };
+  const words = () => { $('.card b').textContent = f.who.value.trim() || 'Your name'; $('.card p').textContent = f.line.value.trim(); };
+  stage.addEventListener('pointerdown', (e) => { e.preventDefault(); stage.focus({ preventScroll: true }); stage.setPointerCapture(e.pointerId); grip = [e.clientX - x, e.clientY - y]; });
+  stage.addEventListener('pointermove', (e) => { if (!grip) return; x = e.clientX - grip[0]; y = e.clientY - grip[1]; draw(); });
+  for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { grip = null; });
+  stage.addEventListener('wheel', (e) => { if (document.activeElement !== stage) return; e.preventDefault(); size(z - e.deltaY / 400); }, { passive: false });
+  stage.onkeydown = (e) => { const m = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (m) { e.preventDefault(); x += m[0]; y += m[1]; draw(); } else if (e.key === '+' || e.key === '=') size(z + 0.1); else if (e.key === '-') size(z - 0.1); };
+  zoom.oninput = () => size(+zoom.value);
+  f.addEventListener('input', (e) => { if (e.target.name === 'acc-me-pic') load(e.target.value); else words(); out.textContent = 'Not saved yet.'; });
+  f.onsubmit = (e) => { e.preventDefault(); if (!f.who.value.trim()) { out.textContent = 'Type a name first; anything you like to be called.'; return f.who.focus(); } out.textContent = 'Saved here. A sample: nothing was uploaded.'; };
+  words(); load(big.getAttribute('src')); size(1.2);
+}
+</script>

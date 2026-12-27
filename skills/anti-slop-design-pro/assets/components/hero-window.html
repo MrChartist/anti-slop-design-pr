@@ -50,7 +50,8 @@ for (const s of document.querySelectorAll('.c-window')) {
   bar.addEventListener('pointermove', (e) => { if (held) set(held.at + (e.clientY - held.y) / (s.querySelector('.glass').clientHeight - 34)); });
   for (const t of ['pointerup', 'pointercancel']) bar.addEventListener(t, () => { held = null; });
   bar.addEventListener('keydown', (e) => { const d = { ArrowDown: .1, ArrowRight: .1, ArrowUp: -.1, ArrowLeft: -.1 }[e.key]; if (d) set(at + d); else if (e.key === 'Home') set(0); else if (e.key === 'End') set(1); else return; e.preventDefault(); });
-  stop.onclick = () => { const on = s.classList.toggle('still'); for (const a of s.getAnimations({ subtree: true })) on ? a.pause() : a.play(); stop.ariaPressed = String(on); stop.textContent = on ? 'Let it run' : 'Stop the train'; };
-  new IntersectionObserver(([e]) => { for (const a of s.getAnimations({ subtree: true })) if (!s.classList.contains('still')) e.isIntersecting ? a.play() : a.pause(); }).observe(s);
+  const hush = (a) => { const t = a.currentTime; a.pause(); a.currentTime = t; }; // naming the moment makes the pause take hold at once in every browser
+  stop.onclick = () => { const on = s.classList.toggle('still'); for (const a of s.getAnimations({ subtree: true })) on ? hush(a) : a.play(); stop.ariaPressed = String(on); stop.textContent = on ? 'Let it run' : 'Stop the train'; };
+  new IntersectionObserver(([e]) => { for (const a of s.getAnimations({ subtree: true })) if (!s.classList.contains('still')) e.isIntersecting ? a.play() : hush(a); }).observe(s);
 }
 </script>

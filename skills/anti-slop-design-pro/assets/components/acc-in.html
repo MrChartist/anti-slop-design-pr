@@ -1,0 +1,64 @@
+<!--
+id: acc-in
+title: Sign in, the quick way first
+use: coming back to an account: a passkey first, an address and a password underneath
+not: making a new account; asking for more than it takes to know who you are
+motion: the panel changes in place, 350ms; a wrong field is said in words under it, nothing shakes
+keys: Tab goes passkey, address, password, show, sign in; Enter signs in
+picture: your own, tall or wide, behind the panel
+-->
+<style>
+.c-acc-in{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;min-height:44rem;padding:clamp(10px,3cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:var(--ink)}
+.c-acc-in>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-acc-in .pane{box-sizing:border-box;width:100%;max-width:26rem;padding:clamp(20px,5cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-acc-in h2{margin:0 0 var(--space-3);font:var(--display-weight) clamp(1.9rem,8cqi,2.8rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-acc-in h2:focus{outline:0}
+.c-acc-in form{display:grid;gap:12px}.c-acc-in [hidden]{display:none!important}
+.c-acc-in label{display:block;margin:0 0 6px 4px;font-weight:600;font-size:var(--text-1)}
+.c-acc-in .box{display:flex;align-items:center;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-acc-in .box:focus-within{outline:3px solid var(--accent);outline-offset:1px}.c-acc-in .box:has([aria-invalid=true]){box-shadow:var(--well-edge),inset 0 0 0 2px var(--wrong)}
+.c-acc-in input{flex:1;min-width:0;height:52px;padding:0 20px;border:0;background:none;color:inherit;font:500 max(16px,1rem) var(--font-body);outline:0}
+.c-acc-in button{font:600 1rem var(--font-body);min-height:52px;padding:0 1.3rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-in button:active{scale:.97;box-shadow:var(--soft-down)}
+.c-acc-in button:focus-visible,.c-acc-in a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-acc-in .key{display:flex;gap:.7rem;align-items:center;justify-content:center;width:100%;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-acc-in svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-acc-in .show{min-height:44px;margin-right:4px;padding:0 1rem;font-size:var(--text-1)}
+.c-acc-in .or{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--muted);font-size:var(--text-1)}.c-acc-in .or::before,.c-acc-in .or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.c-acc-in .err{display:block;margin:6px 4px 0;color:var(--wrong);font-weight:600;font-size:var(--text-1);min-height:0}
+.c-acc-in .low{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:6px}
+.c-acc-in a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:.25em}
+.c-acc-in small{color:var(--muted)}
+.c-acc-in .in{animation:c-acc-in-up .4s var(--spring) both}@keyframes c-acc-in-up{from{opacity:0;translate:0 14px}}
+@container (min-width:46rem){.c-acc-in .pane{justify-self:end;align-self:center}}
+@media (prefers-reduced-motion:reduce){.c-acc-in .in{animation:none}.c-acc-in button{transition:none}}
+</style>
+<div class="c-acc-in">
+  <img src="pictures/place-7.webp" alt="A still lake under mountains at dusk">
+  <div class="pane">
+    <div class="ask">
+      <h2>Back to the boathouse</h2>
+      <button type="button" class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 20c.6-4 3-6 6-6 1 0 2 .2 2.800.7M17 11.500a2.500 2.500 0 11-.01 0M17 14v6l1.500-1.200M17 17.500h1.500"/></svg>Sign in with a passkey</button>
+      <div class="or">or with your email</div>
+      <form novalidate>
+        <div><label for="acc-in-e">Email</label><div class="box"><input id="acc-in-e" type="email" autocomplete="username webauthn" inputmode="email" aria-describedby="acc-in-ee"></div><span class="err" id="acc-in-ee" role="status"></span></div>
+        <div><label for="acc-in-p">Password</label><div class="box"><input id="acc-in-p" type="password" autocomplete="current-password" aria-describedby="acc-in-pe"><button type="button" class="show" aria-pressed="false" aria-label="Show the password">Show</button></div><span class="err" id="acc-in-pe" role="status"></span></div>
+        <button class="go">Sign in</button>
+        <div class="low"><a href="#acc-lost">Forgotten it?</a><small>A sample: nothing is sent.</small></div>
+      </form>
+    </div>
+    <div class="done" hidden><h2 tabindex="-1">You are in</h2><p></p><button type="button" class="out">Sign out</button></div>
+  </div>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-acc-in')) {
+  const $ = (s) => r.querySelector(s), ask = $('.ask'), done = $('.done'), f = $('form'), mail = $('[type=email]'), pw = $('[type=password]'), show = $('.show'), errs = r.querySelectorAll('.err');
+  const say = (i, field, text) => { errs[i].textContent = text; field.setAttribute('aria-invalid', !!text); return !text; };
+  const enter = (how) => { ask.hidden = true; done.hidden = false; done.className = 'done in'; done.querySelector('p').textContent = how; done.querySelector('h2').focus({ preventScroll: true }); pw.value = ''; };
+  const checkMail = () => say(0, mail, !mail.value.trim() ? 'Type your email address.' : /^\S+@\S+\.\S+$/.test(mail.value.trim()) ? '' : 'That address is missing something, like the @ or the ending.');
+  show.onclick = () => { const on = pw.type === 'password'; pw.type = on ? 'text' : 'password'; show.textContent = on ? 'Hide' : 'Show'; show.setAttribute('aria-pressed', on); };
+  f.onsubmit = (e) => { e.preventDefault(); const a = checkMail(), b = say(1, pw, !pw.value ? 'Type your password.' : pw.value.length < 8 ? 'That password is too short to be yours.' : ''); if (a && b) enter(`Signed in as ${mail.value.trim()}. This is a sample, so no account was opened.`); else (a ? pw : mail).focus(); };
+  mail.addEventListener('input', () => errs[0].textContent && checkMail()); pw.addEventListener('input', () => errs[1].textContent && say(1, pw, ''));
+  $('.key').onclick = () => enter('Your device would ask for your face or finger here. This is a sample, so no passkey was used.');
+  $('.out').onclick = () => { done.hidden = true; ask.hidden = false; ask.className = 'ask in'; mail.focus({ preventScroll: true }); };
+}
+</script>

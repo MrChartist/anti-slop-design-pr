@@ -1,0 +1,53 @@
+<!--
+id: float-pop
+title: A popover that points at what opened it
+use: a few facts and one action about one thing on a map, a plan or a picture
+not: a task with several fields; open a sheet. Or a name for an icon; that is a tooltip
+motion: springs out of its pointer, 350ms; it turns to the other side of the thing when there is no room
+keys: Enter opens and goes in, Tab moves inside, Escape closes and goes back to the pin
+picture: your own, seen from above or far off; the pins are placed on it
+-->
+<style>
+.c-float-pop{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(33rem,66cqi,40rem);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-float-pop>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-float-pop::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.62),#0000 40%,#0000 75%,rgb(0 0 0/.55))}
+.c-float-pop header{padding:clamp(16px,4cqi,36px)}
+.c-float-pop h2{margin:0;font:var(--display-weight) clamp(2rem,7cqi,3.8rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-float-pop output{display:block;margin-top:.5rem;font-weight:500}
+.c-float-pop .pin{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:.55rem;min-height:46px;padding:0 1.1rem 0 .9rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;font:600 .95rem var(--font-body);white-space:nowrap;cursor:pointer;transition:scale .35s var(--spring)}
+.c-float-pop .pin::before{content:"";width:11px;height:11px;border-radius:50%;border:2.5px solid currentColor}.c-float-pop .pin.in::before{background:currentColor}
+.c-float-pop .pin:active{scale:.95}.c-float-pop .pin[aria-expanded=true]{background:#fff;color:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+.c-float-pop .pin:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-float-pop [popover]{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(19rem,calc(100vw - 24px));padding:10px;border:0;overflow:visible;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--frost-edge);transform-origin:var(--at,50%) 0;transition:opacity .15s,scale .35s var(--spring)}
+.c-float-pop [popover].up{transform-origin:var(--at,50%) 100%}
+@starting-style{.c-float-pop [popover]:popover-open{opacity:0;scale:.8}}
+.c-float-pop [popover]::before{content:"";position:absolute;left:calc(var(--at,50%) - 9px);top:-8px;width:18px;height:18px;rotate:45deg;border-radius:4px 0 0 0;background:var(--surface);box-shadow:-1px -1px 0 var(--line);z-index:-1;clip-path:polygon(0 0,100% 0,0 100%)}
+.c-float-pop [popover].up::before{top:auto;bottom:-8px;rotate:225deg}
+.c-float-pop [popover] img{display:block;width:100%;height:7rem;object-fit:cover;border-radius:calc(var(--r-m) - 10px);corner-shape:var(--corner)}
+.c-float-pop h3{margin:.8rem 8px .2rem;font:var(--display-weight) var(--text-3)/1.15 var(--font-display)}
+.c-float-pop [popover] p{margin:0 8px .9rem;color:var(--muted);line-height:1.45}
+.c-float-pop .add{width:100%;min-height:46px;border:0;border-radius:min(var(--radius-control),99px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font:600 1rem var(--font-body);cursor:pointer}.c-float-pop .add[aria-pressed=true]{background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}.c-float-pop .add:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.c-float-pop [popover],.c-float-pop .pin{transition:none}}
+@media (forced-colors:active){.c-float-pop .pin.in::before{background:CanvasText}}
+</style>
+<div class="c-float-pop">
+  <img src="pictures/place-3.webp" alt="A turquoise lake ringed by pine forest, seen from above">
+  <header><h2>A loop round<br>the green lake</h2><output>No stops in your walk yet.</output></header>
+  <button type="button" class="pin" style="left:30%;top:64%" data-name="The landing" data-say="Where the path meets the water. Flat stones to sit on." data-min="10" data-pic="pictures/place-1.webp" aria-haspopup="dialog" aria-expanded="false">Landing</button>
+  <button type="button" class="pin" style="left:66%;top:44%" data-name="The spring" data-say="Cold drinking water from under the roots. Bring a bottle." data-min="25" data-pic="pictures/green-1.webp" aria-haspopup="dialog" aria-expanded="false">Spring</button>
+  <button type="button" class="pin" style="left:68%;top:86%" data-name="The high rock" data-say="Steep for the last stretch. The whole lake from the top." data-min="40" data-pic="pictures/place-8.webp" aria-haspopup="dialog" aria-expanded="false">High rock</button>
+  <div popover role="dialog" id="float-pop-p" aria-labelledby="float-pop-h"><img alt=""><h3 id="float-pop-h"></h3><p></p><button type="button" class="add" aria-pressed="false"></button></div>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-float-pop')) {
+  const p = r.querySelector('[popover]'), add = p.querySelector('.add'), out = r.querySelector('output'), pins = [...r.querySelectorAll('.pin')]; let from = null, was = null;
+  const place = () => { if (!from) return; const q = from.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight, mid = q.left + q.width / 2, up = q.bottom + h + 20 > innerHeight && q.top - h - 20 > 0, x = Math.max(12, Math.min(mid - w / 2, innerWidth - w - 12)); p.classList.toggle('up', up); p.style.left = `${x}px`; p.style.top = `${up ? q.top - h - 14 : q.bottom + 14}px`; p.style.setProperty('--at', `${Math.max(24, Math.min(w - 24, mid - x))}px`); };
+  const button = () => { const on = from.classList.contains('in'); add.setAttribute('aria-pressed', on); add.textContent = on ? 'Take it out of the walk' : `Add it, ${from.dataset.min} minutes`; };
+  const open = (b) => { from = b; p.querySelector('img').setAttribute('src', b.dataset.pic); p.querySelector('h3').textContent = b.dataset.name; p.querySelector('p').textContent = b.dataset.say; button(); p.showPopover(); for (const x of pins) x.setAttribute('aria-expanded', x === b); place(); add.focus({ preventScroll: true }); };
+  for (const b of pins) { b.addEventListener('pointerdown', () => { was = p.matches(':popover-open') ? from : null; }); b.onclick = () => { if (was === b) p.hidePopover(); else open(b); was = null; }; }
+  add.onclick = () => { from.classList.toggle('in'); button(); const l = pins.filter((x) => x.classList.contains('in')); out.textContent = l.length ? `${l.length === 1 ? 'One stop' : `${l.length} stops`}, ${l.reduce((n, x) => n + +x.dataset.min, 0)} minutes in all.` : 'No stops in your walk yet.'; place(); };
+  p.addEventListener('toggle', (e) => { if (e.newState === 'closed') { for (const x of pins) x.setAttribute('aria-expanded', false); if (p.contains(document.activeElement) || document.activeElement === document.body) from.focus({ preventScroll: true }); } });
+  p.addEventListener('focusout', (e) => { if (e.relatedTarget && !p.contains(e.relatedTarget) && !pins.includes(e.relatedTarget)) p.hidePopover(); });
+  addEventListener('scroll', () => p.matches(':popover-open') && place(), { passive: true, capture: true }); addEventListener('resize', () => p.matches(':popover-open') && place());
+}
+</script>

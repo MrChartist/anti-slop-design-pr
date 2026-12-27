@@ -1,0 +1,67 @@
+<!--
+id: float-tip
+title: A tooltip that knows when to speak
+use: a few icon tools whose names people learn once
+not: words people need to do the job; write those on the page. Nothing that matters lives only in a tip
+motion: after half a second of resting, 140ms fade; moving to the next tool it is there at once
+keys: it shows the moment a tool is focused; arrows move along the tools; Escape hides it
+picture: your own; the tools sit on it
+-->
+<style>
+.c-float-tip{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--space-4);min-height:34rem;padding:clamp(16px,4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-float-tip .pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--spring),rotate .6s var(--spring),filter .3s}
+.c-float-tip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.55),#0000 35%,#0000 70%,rgb(0 0 0/.45))}
+.c-float-tip h2{align-self:stretch;margin:0;font:var(--display-weight) clamp(2rem,7cqi,3.8rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-float-tip .low{display:grid;justify-items:center;gap:12px}
+.c-float-tip output{font-weight:500;min-height:1.5em;text-align:center;text-shadow:0 1px 8px rgb(0 0 0/.6)}
+.c-float-tip .bar{display:flex;gap:6px;padding:8px;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-float-tip .bar button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:52px;min-height:52px;padding:4px 8px;border:0;border-radius:min(var(--radius-control),99px);background:none;color:#fff;font:600 .72rem/1 var(--font-body);cursor:pointer;transition:scale .35s var(--spring),background .2s}
+.c-float-tip .bar button:active{scale:.92}.c-float-tip .bar button[aria-pressed=true]{background:#fff;color:#000}
+.c-float-tip .bar button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.c-float-tip .bar button:disabled{opacity:.45;cursor:default}
+@media (hover:hover){.c-float-tip .bar button:not([aria-pressed=true],:disabled):hover{background:rgb(255 255 255/.18)}}
+.c-float-tip svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-float-tip .bar small{font:inherit;display:none}@media (hover:none){.c-float-tip .bar small{display:block}.c-float-tip .bar{gap:0;padding:6px}.c-float-tip .bar button{min-width:56px}}
+.c-float-tip [role=tooltip]{position:fixed;inset:auto;margin:0;padding:.55rem .85rem;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:var(--ink);font:600 .9rem/1.2 var(--font-body);white-space:nowrap;overflow:visible;transition:opacity .14s,translate .3s var(--spring)}.c-float-tip [role=tooltip] kbd{margin-left:.6rem;font:inherit;font-weight:500;color:var(--muted)}
+@starting-style{.c-float-tip [role=tooltip]:popover-open{opacity:0;translate:0 6px}}
+@media (prefers-reduced-motion:reduce){.c-float-tip .pic,.c-float-tip [role=tooltip],.c-float-tip .bar button{transition:none}}
+@media (forced-colors:active){.c-float-tip .bar button[aria-pressed=true]{outline:2px solid}}
+</style>
+<div class="c-float-tip">
+  <img class="pic" src="pictures/sea-1.webp" alt="Surf running up a beach, seen from above">
+  <h2>Low tide,<br>just after seven</h2>
+  <div class="low">
+    <div class="bar" role="toolbar" aria-label="Change the picture">
+      <button type="button" data-do="light" data-tip="Lift the light" data-key="L" aria-label="Lift the light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.500 1.500M16.900 16.900l1.500 1.500M18.400 5.600l-1.500 1.500M7.100 16.900l-1.500 1.500"/></svg><small aria-hidden="true">Light</small></button>
+      <button type="button" data-do="mono" data-tip="Black and white" data-key="B" aria-label="Black and white" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg><small aria-hidden="true">Mono</small></button>
+      <button type="button" data-do="close" data-tip="Come closer" data-key="C" aria-label="Come closer" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.500 15.500L20 20M11 8.500v5M8.500 11h5"/></svg><small aria-hidden="true">Closer</small></button>
+      <button type="button" data-do="turn" data-tip="Turn it over" data-key="T" aria-label="Turn it over" aria-pressed="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 11-2.500-5.400M17 3v4h-4"/></svg><small aria-hidden="true">Turn</small></button>
+      <button type="button" data-do="back" data-tip="Back to how it was" data-key="0" aria-label="Back to how it was" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/></svg><small aria-hidden="true">Undo</small></button>
+    </div><output>The picture as it came off the camera.</output></div>
+  <div popover="manual" role="tooltip" id="float-tip-t"></div>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-float-tip')) {
+  const bar = r.querySelector('.bar'), tip = r.querySelector('[role=tooltip]'), pic = r.querySelector('.pic'), out = r.querySelector('output'), all = [...bar.children], on = new Set();
+  let at = null, wait, leave, cold = 0;
+  const show = (b) => { clearTimeout(wait); clearTimeout(leave); at?.removeAttribute('aria-describedby'); at = b; tip.innerHTML = `${b.dataset.tip}<kbd>${b.dataset.key}</kbd>`; if (!tip.matches(':popover-open')) tip.showPopover(); const q = b.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, q.left + q.width / 2 - w / 2))}px`; tip.style.top = `${q.top - tip.offsetHeight - 14}px`; b.setAttribute('aria-describedby', tip.id); };
+  const hide = () => { clearTimeout(wait); clearTimeout(leave); if (!at) return; at.removeAttribute('aria-describedby'); at = null; tip.hidePopover(); cold = performance.now(); };
+  // The first one waits, so a passing mouse says nothing. While one is up, or just was, the next comes at once.
+  bar.addEventListener('pointerover', (e) => { const b = e.target.closest('button'); if (!b || e.pointerType !== 'mouse') return; clearTimeout(wait); clearTimeout(leave); if (b === at) return; if (at || performance.now() - cold < 400) show(b); else wait = setTimeout(() => show(b), 500); });
+  const away = (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(wait); leave = setTimeout(hide, 120); };
+  bar.addEventListener('pointerleave', away); tip.addEventListener('pointerleave', away); tip.addEventListener('pointerenter', () => clearTimeout(leave));
+  bar.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) show(e.target); }); bar.addEventListener('focusout', hide);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at) { e.stopPropagation(); hide(); } }, true); addEventListener('scroll', hide, { passive: true, capture: true });
+  const act = (b) => {
+    const k = b.dataset.do; if (k === 'back') { if (!on.size) return; on.clear(); } else on.has(k) ? on.delete(k) : on.add(k);
+    pic.style.filter = `${on.has('light') ? 'brightness(1.25) saturate(1.15) ' : ''}${on.has('mono') ? 'grayscale(1) contrast(1.1)' : ''}`; pic.style.scale = on.has('close') ? 1.5 : 1; pic.style.rotate = on.has('turn') ? '180deg' : '0deg';
+    for (const x of all) if (x.dataset.do !== 'back') x.setAttribute('aria-pressed', on.has(x.dataset.do)); bar.lastElementChild.setAttribute('aria-disabled', !on.size);
+    out.textContent = on.size ? `Changed: ${all.filter((x) => on.has(x.dataset.do)).map((x) => x.dataset.tip.toLowerCase()).join(', ')}.` : 'The picture as it came off the camera.';
+  };
+  bar.onclick = (e) => { const b = e.target.closest('button'); if (b) { act(b); clearTimeout(wait); } };
+  bar.onkeydown = (e) => {
+    const i = all.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key], k = all.find((x) => x.dataset.key.toLowerCase() === e.key.toLowerCase());
+    if (to !== undefined) { e.preventDefault(); const b = all[(to + all.length) % all.length]; for (const x of all) x.tabIndex = x === b ? 0 : -1; b.focus(); } else if (k && !e.ctrlKey && !e.metaKey) act(k);
+  };
+}
+</script>

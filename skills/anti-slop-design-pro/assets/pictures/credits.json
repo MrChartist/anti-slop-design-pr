@@ -387,7 +387,7 @@
  {
   "file": "room-1.webp",
   "title": "Ali Inay 2015-02-25 (Unsplash)",
-  "by": "Ali Inay inayali",
+  "by": "Ali Inay",
   "licence": "CC0",
   "page": "https://commons.wikimedia.org/w/index.php?curid=62122014"
  },
@@ -399,6 +399,41 @@
   "page": "https://www.metmuseum.org/art/collection/search/209222"
  },
  {
+  "file": "food-1.webp",
+  "title": "Coffee Cup",
+  "by": "phatonlaphat thongsriphong",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/coffee-cup-CQQMILRZPU"
+ },
+ {
+  "file": "food-2.webp",
+  "title": "Bread Baguette",
+  "by": "Krzysztof Puszczyński",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/bread-baguette-9J9OUZYDZ3"
+ },
+ {
+  "file": "sea-1.webp",
+  "title": "Sea Ocean",
+  "by": "Lance Asper",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/sea-ocean-UXDUCODR2B"
+ },
+ {
+  "file": "sea-2.webp",
+  "title": "Sea Ocean",
+  "by": "Shawnn Tan",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/sea-ocean-5TYFTD0XQT"
+ },
+ {
+  "file": "city-1.webp",
+  "title": "Cityscape Skyline",
+  "by": "Verne Ho",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/cityscape-skyline-KDOIQSH4ZW"
+ },
+ {
   "file": "room-2.webp",
   "title": "House Home",
   "by": "Kari Shea",
@@ -406,10 +441,73 @@
   "page": "https://stocksnap.io/photo/house-home-6M49G7YDLK"
  },
  {
+  "file": "food-3.webp",
+  "title": "Avocado Fruit",
+  "by": "Krzysztof Puszczyński",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/avocado-fruit-GM3FAABVJ8"
+ },
+ {
+  "file": "made-2.webp",
+  "title": "Camera Vintage",
+  "by": "Pawel Kadysz",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/camera-vintage-HSHTDZ4GS4"
+ },
+ {
+  "file": "city-2.webp",
+  "title": "City Skyline",
+  "by": "Joe deSousa",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/city-skyline-KFA0ZJHD66"
+ },
+ {
   "file": "red-chair.webp",
   "title": "Free red armchair image",
   "by": "rawpixel",
   "licence": "CC0",
   "page": "https://www.rawpixel.com/image/5924936/free-red-armchair-image-public-domain-cc0-photo"
+ },
+ {
+  "file": "city-4.webp",
+  "title": "Bridge Water photo",
+  "by": "Sergei Gussev",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/bridge-water-8M9JCURKM9"
+ },
+ {
+  "file": "city-5.webp",
+  "title": "Cobblestone Street photo",
+  "by": "Hannah MacLean",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/cobblestone-street-CURXEHYDN4"
+ },
+ {
+  "file": "sea-3.webp",
+  "title": "Dock Lake photo",
+  "by": "Burst",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/dock-lake-U94B4HVBAO"
+ },
+ {
+  "file": "green-4.webp",
+  "title": "Purple Flower photo",
+  "by": "Mary",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/purple-flower-ZCF1OSGZR5"
+ },
+ {
+  "file": "green-2.webp",
+  "title": "Plant Leaves photo",
+  "by": "Matt Bango",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/plant-leaves-LCH2CFHNDM"
+ },
+ {
+  "file": "green-1.webp",
+  "title": "Tree Forest photo",
+  "by": "Sergei Gussev",
+  "licence": "CC0",
+  "page": "https://stocksnap.io/photo/tree-forest-KAWZSNQIWW"
  }
 ]

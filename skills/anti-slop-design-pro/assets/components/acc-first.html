@@ -1,0 +1,60 @@
+<!--
+id: acc-first
+title: The first visit sets something up
+use: a new app that is empty until it knows two or three things; show what each answer does
+not: a tour of the buttons, or questions nothing is done with. Never make anyone stay
+motion: each step rises in, 400ms; the screen beside it takes the answer at once
+keys: Enter goes on, Space picks, Tab reaches Skip on every step
+picture: your own, several of one kind to choose from
+-->
+<style>
+.c-acc-first{container-type:inline-size;overflow:clip;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink)}
+.c-acc-first [hidden]{display:none!important}
+.c-acc-first form{display:flex;flex-direction:column;gap:var(--space-3);min-height:34rem;padding:clamp(20px,5cqi,44px)}
+.c-acc-first .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:600;font-size:var(--text-1)}
+.c-acc-first .q{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);animation:c-acc-first-in .4s var(--spring) both}@keyframes c-acc-first-in{from{opacity:0;translate:0 18px}}
+.c-acc-first h2{margin:0;font:var(--display-weight) clamp(2rem,6.5cqi,3rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-acc-first h2:focus{outline:0}
+.c-acc-first p{margin:0;color:var(--muted);line-height:1.5}
+.c-acc-first input[type=text]{box-sizing:border-box;width:100%;height:60px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:600 var(--text-3) var(--font-body)}
+.c-acc-first .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;border:0}
+.c-acc-first .pick label{position:relative;display:grid;gap:6px;text-align:center;font-weight:600;font-size:var(--text-1);cursor:pointer}.c-acc-first .pick img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);box-shadow:var(--plate-edge);transition:scale .35s var(--spring)}.c-acc-first .pick input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-acc-first .pick input:checked~img{scale:.94;box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--accent)}.c-acc-first .pick input:focus-visible~img{outline:3px solid var(--accent);outline-offset:8px}
+.c-acc-first .when{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;padding:4px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}.c-acc-first .when label{position:relative;display:grid;place-items:center;min-height:48px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}.c-acc-first .when input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-acc-first .when label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge)}.c-acc-first .when label:has(:focus-visible){outline:3px solid var(--accent)}
+.c-acc-first button{font:600 1rem var(--font-body);min-height:52px;padding:0 1.5rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-acc-first button:active{scale:.97;box-shadow:var(--soft-down)}
+.c-acc-first button:focus-visible,.c-acc-first input[type=text]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-acc-first .skip{min-height:44px;background:none;box-shadow:none;color:var(--ink);text-decoration:underline;text-underline-offset:.25em;padding:0 .4rem}
+.c-acc-first .nav{display:flex;justify-content:space-between;gap:12px;margin-top:auto}.c-acc-first .next{margin-left:auto;min-width:9rem;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
+.c-acc-first .home{display:grid;align-content:center;justify-items:center;padding:clamp(20px,5cqi,44px);background:radial-gradient(100% 80% at 50% 0,color-mix(in oklab,var(--accent) 24%,var(--surface)),color-mix(in oklab,var(--accent) 8%,var(--surface)))}
+.c-acc-first .phone{box-sizing:border-box;width:min(18rem,100%);min-height:28rem;padding:26px 16px 16px;border-radius:44px;corner-shape:var(--corner);overflow:clip;background:var(--ground);box-shadow:var(--frost-edge),0 0 0 7px color-mix(in oklab,#000 88%,var(--accent))}
+.c-acc-first .phone img{display:block;width:calc(100% + 32px);height:11rem;margin:-26px -16px 16px;object-fit:cover}
+.c-acc-first h3{margin:0 6px 2px;font:var(--display-weight) var(--text-4)/1.1 var(--font-display);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}.c-acc-first .phone p{margin:0 6px 14px;font-size:var(--text-1)}
+.c-acc-first ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.c-acc-first li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);font-weight:600;animation:c-acc-first-in .4s var(--spring) both}.c-acc-first li img{width:52px;height:64px;object-fit:cover;border-radius:10px}.c-acc-first li small{display:block;font-weight:400;color:var(--muted)}
+.c-acc-first li.none{display:block;padding:18px;background:none;box-shadow:none;border:1.5px dashed var(--line);color:var(--muted);font-weight:500;text-align:center}
+@media (prefers-reduced-motion:reduce){.c-acc-first .q,.c-acc-first li{animation:none}.c-acc-first button,.c-acc-first .pick img{transition:none}}
+</style>
+<div class="c-acc-first">
+  <form novalidate>
+    <div class="top"><span class="at">Step 1 of 3</span><button type="button" class="skip">Skip, I’ll look around</button></div>
+    <div class="q"><h2><label for="acc-first-n">What do you call your garden?</label></h2><p>A balcony or one windowsill counts.</p><input type="text" id="acc-first-n" maxlength="24" placeholder="Back balcony" autocomplete="off"></div>
+    <div class="q" hidden><h2 tabindex="-1">What grows there?</h2><p>Pick any. You can add the rest later.</p><fieldset class="pick" aria-label="Plants">
+      <label><input type="checkbox" value="Lilies|2|pictures/plate-10.webp"><img src="pictures/plate-10.webp" alt="">Lilies</label><label><input type="checkbox" value="Peaches|3|pictures/plate-4.webp"><img src="pictures/plate-4.webp" alt="">Peaches</label><label><input type="checkbox" value="Auriculas|4|pictures/plate-3.webp"><img src="pictures/plate-3.webp" alt="">Auriculas</label></fieldset></div>
+    <div class="q" hidden><h2 tabindex="-1">When shall we nudge you?</h2><p>Only on days something is dry.</p><fieldset class="when" aria-label="Time of day"><label><input type="radio" name="acc-first-w" value="at 07:30" checked>Morning</label><label><input type="radio" name="acc-first-w" value="at 19:00">Evening</label><label><input type="radio" name="acc-first-w" value="never">Never</label></fieldset></div>
+    <div class="q done" hidden><h2 tabindex="-1">It is ready</h2><p>Change any of it in Settings. A sample: nothing is kept or sent.</p></div>
+    <div class="nav"><button type="button" class="back" hidden>Back</button><button class="next">Continue</button></div>
+  </form>
+  <div class="home"><div class="phone" aria-label="Your home screen, as it will be" role="group"><img src="pictures/green-2.webp" alt=""><h3></h3><p></p><ul></ul></div></div>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-acc-first')) {
+  const $ = (s) => r.querySelector(s), f = $('form'), qs = [...r.querySelectorAll('.q')], name = $('[type=text]'), back = $('.back'), next = $('.next'), skip = $('.skip'), ul = $('ul'); let at = 0, had = '';
+  const draw = () => {
+    const picked = [...r.querySelectorAll('.pick :checked')].map((x) => x.value.split('|')), when = f.querySelector('[name=acc-first-w]:checked').value;
+    $('h3').textContent = name.value.trim() || 'Your garden'; $('.phone p').textContent = when === 'never' ? 'No reminders.' : `We look ${when} and tell you if something is dry.`;
+    // Only redraw the list when it changes, so nothing hops while a name is typed.
+    const key = picked.join(); if (key !== had || !ul.children.length) { had = key; ul.innerHTML = picked.map(([n, d, src]) => `<li><img src="${src}" alt=""><span>${n}<small>Water in ${d} days</small></span></li>`).join('') || '<li class="none">Your plants will be here.</li>'; }
+  };
+  const go = (i, focus = true) => { at = i; qs.forEach((q, k) => { q.hidden = k !== i; }); $('.at').textContent = i < 3 ? `Step ${i + 1} of 3` : 'All set'; skip.hidden = i === 3; back.hidden = i === 0 || i === 3; next.textContent = i === 3 ? 'Start over' : i === 2 ? 'Finish' : 'Continue'; if (focus) (i ? qs[i].querySelector('h2') : name).focus({ preventScroll: true }); };
+  f.onsubmit = (e) => { e.preventDefault(); if (at === 3) { f.reset(); draw(); go(0); } else go(at + 1); };
+  back.onclick = () => go(at - 1); skip.onclick = () => go(3); f.addEventListener('input', draw); draw();
+}
+</script>

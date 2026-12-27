@@ -1,0 +1,66 @@
+<!--
+id: float-fair
+title: A fair question about cookies
+use: a site that wants to keep anything beyond what it needs to work
+not: a site that keeps only what it needs; then there is nothing to ask
+motion: rises once, 450ms; goes as soon as you answer, and can be called back
+keys: Tab reaches it where it lies; it never takes the focus or blocks the page
+picture: your own; it stands for your page
+-->
+<style>
+.c-float-fair{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-rows:1fr auto;gap:var(--space-4);min-height:38rem;padding:clamp(14px,3cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-float-fair>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-float-fair .hero{padding:clamp(6px,2cqi,20px)}
+.c-float-fair h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.4rem,9cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-float-fair .hero p{margin:.8rem 0 0;max-width:22ch;font-weight:500}
+.c-float-fair .hero{color:#000}
+.c-float-fair .ask{justify-self:start;box-sizing:border-box;width:min(34rem,100%);padding:clamp(16px,3cqi,26px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);animation:c-float-fair-in .45s var(--spring) both}
+@keyframes c-float-fair-in{from{opacity:0;translate:0 30px}}
+.c-float-fair h3{margin:0 0 .3rem;font:var(--display-weight) var(--text-3)/1.15 var(--font-display)}
+.c-float-fair .ask p{margin:0 0 1rem;line-height:1.45}
+.c-float-fair button{font:600 1rem/1.2 var(--font-body);min-height:48px;padding:6px 1rem;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:pointer;transition:scale .35s var(--spring)}.c-float-fair button:active{scale:.96;box-shadow:var(--soft-down)}
+.c-float-fair button:focus-visible,.c-float-fair input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-float-fair .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c-float-fair .more{display:block;margin:6px auto -8px;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:.25em}
+.c-float-fair fieldset{margin:0 0 12px;padding:0;border:0;min-width:0}
+.c-float-fair label{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;border-top:1px solid var(--line);cursor:pointer;font-weight:600}.c-float-fair label small{display:block;color:var(--muted);font-weight:400}
+.c-float-fair input{appearance:none;flex:none;width:52px;height:32px;margin:0;border-radius:99px;background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background .2s}
+.c-float-fair input::before{content:"";display:block;width:26px;height:26px;margin:3px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);transition:translate .35s var(--spring)}
+.c-float-fair input:checked{background:var(--accent)}.c-float-fair input:checked::before{translate:20px}
+.c-float-fair input:disabled{opacity:.6;cursor:default}
+.c-float-fair .save{width:100%}
+.c-float-fair .again{justify-self:start;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-float-fair [hidden]{display:none!important}
+.c-float-fair .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.c-float-fair .ask{animation:none}.c-float-fair button,.c-float-fair input,.c-float-fair input::before{transition:none}}
+@media (forced-colors:active){.c-float-fair input{border:1px solid}.c-float-fair input::before{background:CanvasText}}
+</style>
+<div class="c-float-fair">
+  <img src="pictures/sea-2.webp" alt="A wide pale beach with low surf">
+  <div class="hero"><h2>Huts by the sea, by the week</h2><p>Twelve of them, a short walk from the water.</p></div>
+  <section class="ask" aria-labelledby="float-fair-h">
+    <h3 id="float-fair-h">May we keep a few cookies?</h3>
+    <p>The site works without them. With them we can count visits and remember your dates.</p>
+    <fieldset hidden><legend class="sr">What we may keep</legend>
+      <label><span>What the site needs<small>Your basket. Always on.</small></span><input type="checkbox" role="switch" checked disabled></label>
+      <label><span>Counting visits<small>Which pages get read. No names.</small></span><input type="checkbox" role="switch" name="count"></label>
+      <label><span>Your dates and places<small>So you need not type them again.</small></span><input type="checkbox" role="switch" name="keep"></label>
+    </fieldset>
+    <div class="two"><button type="button" data-say="none">Only what is needed</button><button type="button" data-say="all">Allow all</button></div>
+    <button type="button" class="save" hidden>Keep just what I chose</button>
+    <button type="button" class="more" aria-expanded="false">Choose one by one</button>
+  </section>
+  <button type="button" class="again" hidden>Change your cookie choice</button>
+  <span class="sr" role="status"></span>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-float-fair')) {
+  const $ = (s) => r.querySelector(s), ask = $('.ask'), set = $('fieldset'), two = $('.two'), more = $('.more'), save = $('.save'), again = $('.again'), live = $('[role=status]'), [count, keep] = [$('[name=count]'), $('[name=keep]')];
+  const choosing = (on) => { set.hidden = save.hidden = !on; more.setAttribute('aria-expanded', on); more.textContent = on ? 'Back to the short question' : 'Choose one by one'; };
+  // A sample: the answer is said and told to the page, and nothing is stored.
+  const answer = (c, k) => { count.checked = c; keep.checked = k; const what = c && k ? 'everything' : c ? 'what is needed, and visit counts' : k ? 'what is needed, and your dates' : 'only what is needed'; live.textContent = `Saved: ${what}.`; again.textContent = `Keeping ${what}. Change`; ask.hidden = true; again.hidden = false; r.dispatchEvent(new CustomEvent('consent', { bubbles: true, detail: { count: c, keep: k } })); again.focus({ preventScroll: true }); };
+  two.onclick = (e) => { const b = e.target.closest('button'); if (b) answer(b.dataset.say === 'all', b.dataset.say === 'all'); };
+  save.onclick = () => answer(count.checked, keep.checked); more.onclick = () => choosing(set.hidden);
+  again.onclick = () => { ask.hidden = false; again.hidden = true; choosing(true); count.focus({ preventScroll: true }); };
+}
+</script>

@@ -92,21 +92,21 @@ Edge that says there is more | | *way-more
 Skip to content | | *way-skip
 Command search | everything from the keyboard | *command-palette
 ## G. Dropdowns and floating things | dropdowns | Dropdowns | What opens has to come from where the hand is, land on the line that matters, and give the place back when it shuts.
-Dropdown menu | | menu
-Menu inside a menu | | drop-levels
-Dropdown with pictures | | drop-picture
-Account menu | | drop-who
-Panel with controls | | drop-panel
-Right-click menu | | drop-press
-Select | with search | pick-one
-Language and money | |
-Tooltip | |
-Popover | |
-Card on hover | person, link |
-Dialog | small, large, full screen | dialog-sheet
-Sheet from below | stops at halves | dialog-sheet
-Drawer from the side | |
-Cookie notice | fair, two equal buttons |
+Dropdown menu | | *menu
+Menu inside a menu | | *drop-levels
+Dropdown with pictures | | *drop-picture
+Account menu | | *drop-who
+Panel with controls | | *drop-panel
+Right-click menu | | *drop-press
+Select | with search | *pick-one
+Language and money | | *float-lang
+Tooltip | | *float-tip
+Popover | | *float-pop
+Card on hover | person, link | *float-card
+Dialog | small, large, full screen | *dialog-sheet
+Sheet from below | stops at halves | *dialog-sheet
+Drawer from the side | | *float-drawer
+Cookie notice | fair, two equal buttons | *float-fair
 ## H. First screens, or heroes | first | First screens | A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.
 Full picture with type behind the subject | | *hero-peak
 Cut-out people or things | | *hero-cast
@@ -373,13 +373,13 @@ Size guide | |
 Order on its way | |
 Receipt | |
 ## AA. Accounts and settings | accounts | Accounts | The shortest way in, and an easy way out.
-Sign in | |
-Make an account | |
-Forgotten password | |
-Settings | |
-Profile | |
-Plan and payments | |
-First visit | |
+Sign in | | *acc-in
+Make an account | | *acc-new
+Forgotten password | | *acc-lost
+Settings | | *acc-set
+Profile | | *acc-me
+Plan and payments | | *acc-pay
+First visit | | *acc-first
 ## AB. Motion | live | Motion parts | Whole behaviours, ready to take. Each move says where something came from or where it went.
 Words that arrive | line, word, letter | type-acts
 Digits that roll | |
