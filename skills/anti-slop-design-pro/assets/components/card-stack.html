@@ -36,7 +36,7 @@ picture: one for each card
     <div class="do"><button type="button" class="no">Leave it</button><button type="button" class="undo" disabled>Back</button><button type="button" class="spread" aria-pressed="false">Fan</button><button type="button" class="yes">Keep it</button></div></div>
 </div></section>
 <script type="module">
-const ALL = [['The red boats', 'Flat, two kilometres', 'pictures/place-1.webp'], ['The long sand', 'Hot, twenty-three', 'pictures/place-9.webp'], ['The round lake', 'Shade all the way', 'pictures/place-3.webp'], ['The white one', 'You only look at it', 'pictures/place-8.webp'], ['Above the fog', 'Leave at five', 'pictures/place-4.webp'], ['Two lakes in one', 'Best at dusk', 'pictures/place-7.webp']];
+const ALL = [['The red boats', 'Flat, two kilometres', 'pictures/place-1.webp'], ['The long sand', 'Hot, twenty-three', 'pictures/place-14.webp'], ['The round lake', 'Shade all the way', 'pictures/place-3.webp'], ['The white one', 'You only look at it', 'pictures/place-8.webp'], ['Above the fog', 'Leave at five', 'pictures/place-4.webp'], ['Two lakes in one', 'Best at dusk', 'pictures/place-7.webp']];
 for (const s of document.querySelectorAll('.c-card-stack')) {
   const $ = (q) => s.querySelector(q), pile = $('.pile'), say = $('.say p'), calm = matchMedia('(prefers-reduced-motion:reduce)'), said = []; let deck = ALL.map((_, i) => i), held = null;
   const cards = ALL.map(([n, t, src], i) => { const e = document.createElement('article'); e.className = 'card'; e.innerHTML = `<img src="${src}" alt="" draggable="false"><div><b>${n}</b><span>${t}</span></div><em class="yes">Keep</em><em class="no">Leave</em>`; e.style.setProperty('--r', [0, 2.2, -2.6, 1.6, -1.4, 2][i]); return e; });

@@ -103,3 +103,20 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `work-2.webp` | Carpenter Workshop photo | James Frid | CC0 | [page](https://stocksnap.io/photo/carpenter-workshop-YPM6VH3FCW) | made smaller |
 | `green-1.webp` | Tree Forest photo | Sergei Gussev | CC0 | [page](https://stocksnap.io/photo/tree-forest-KAWZSNQIWW) | made smaller |
 | `work-1.webp` | Calipers Carpenter photo | James Frid | CC0 | [page](https://stocksnap.io/photo/calipers-carpenter-GWIDWSKJJJ) | made smaller |
+| `jug.webp` | Jug, rendered for this kit | On Purpose | CC0 | [page](https://github.com/MrChartist/anti-slop-design-pr) | three pictures side by side: the light on it, its shine, its shadow; the colour goes in between |
+| `place-10.webp` | Idyllic landscape with a waterfall | Robert Lukeman | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61361799) | made smaller |
+| `place-11.webp` | Beautiful autumn forest | Layne Lawson | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61771655) | made smaller |
+| `place-12.webp` | Drone view of cliffs on coast | Sidharth Bhatia | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62063164) | made smaller |
+| `place-13.webp` | Northern Lights above Iceland | Vincent Guth | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62158196) | made smaller |
+| `place-14.webp` | Wadi Rum Protected Area, Wadi Rum Village, Jordan | Evan Qu | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62095598) | made smaller |
+| `place-17.webp` | Zigzagging mountain road | Blair Fraser | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61862958) | made smaller |
+| `place-18.webp` | Snow Forest Winter Gäddede | Jon Flobrant | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61867221) | made smaller |
+| `place-19.webp` | Black Cuillin Beach | Ian Campbell | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61917650) | made smaller |
+| `place-20.webp` | Brooklyn Bridge Sunrise Fog | Emanuel Hahn | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62089230) | made smaller |
+| `place-21.webp` | European village | Łukasz Czechowicz | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61701020) | made smaller |
+| `place-22.webp` | Goblin Valley Road, Green River, United States | Greg Rakozy | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61867910) | made smaller |
+| `place-23.webp` | Early morning in autumn forest | Artem Sapegin | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61774384) | made smaller |
+| `place-24.webp` | McWay Waterfall Trail, Big Sur, United States | Michael DePetris | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62170286) | made smaller |
+| `place-25.webp` | Wheat field sunset | Erik-Jan Leusink | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61849791) | made smaller |
+| `place-26.webp` | Iceland lake Northern Lights | Vincent Guth | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62066421) | made smaller |
+| `place-27.webp` | Long road into the mountains | Bruno Bergher | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61867130) | made smaller |

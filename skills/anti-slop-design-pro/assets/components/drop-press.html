@@ -22,7 +22,7 @@ keys: the menu key or Shift and F10 on a picture; arrows; Escape goes back to it
 </style>
 <div class="c-press"><h2>Two weeks at the lakes <output aria-live="polite">Hold a picture, or right-click it</output></h2><ul class="grid"></ul><div popover="manual" role="menu"></div></div>
 <script type="module">
-const PICS = [['First morning', 'pictures/place-1.webp', 'Red kayaks on a jetty under mountains'], ['Before the rain', 'pictures/place-5.webp', 'A boathouse under grey peaks'], ['Where we turned back', 'pictures/place-3.webp', 'A round turquoise lake in a forest'], ['Last evening', 'pictures/place-7.webp', 'A still lake at dusk']];
+const PICS = [['First morning', 'pictures/place-1.webp', 'Red kayaks on a jetty under mountains'], ['Before the rain', 'pictures/place-5.webp', 'A boathouse under grey peaks'], ['Where we turned back', 'pictures/place-3.webp', 'A round turquoise lake in a forest'], ['Last evening', 'pictures/place-10.webp', 'A tall waterfall over green cliffs at sunset']];
 for (const r of document.querySelectorAll('.c-press')) {
   const ul = r.querySelector('.grid'), pop = r.querySelector('[popover]'), out = r.querySelector('output'); let on = null, from = null, t, at = [0, 0], by = '', slid = false;
   ul.innerHTML = PICS.map(([n, src, alt]) => `<li><button type="button" class="pic" aria-haspopup="menu"><img src="${src}" alt="${alt}" draggable="false"><span>${n}</span></button><button type="button" class="dots" aria-haspopup="menu" aria-label="More for ${n}"></button></li>`).join('');

@@ -72,7 +72,7 @@ picture: a lake ringed by pine forest
 </section>
 <script type="module">
 // Sample places: [name, words that find it, picture]. Put your own search in `look`.
-const PLACES = [['Jetty hut', 'lake kayak water', 'pictures/place-1.webp'], ['The boathouse', 'lake boat mountain water', 'pictures/place-5.webp'], ['Round lake cabin', 'lake forest pine', 'pictures/place-3.webp'], ['Matheson rooms', 'lake dusk water town', 'pictures/place-7.webp'], ['Last hut', 'mountain snow hut high', 'pictures/place-8.webp'], ['Dune camp', 'desert sand', 'pictures/place-9.webp']];
+const PLACES = [['Jetty hut', 'lake kayak water', 'pictures/place-1.webp'], ['The boathouse', 'lake boat mountain water', 'pictures/place-5.webp'], ['Round lake cabin', 'lake forest pine', 'pictures/place-3.webp'], ['Matheson rooms', 'lake dusk water town', 'pictures/place-7.webp'], ['Last hut', 'mountain snow hut high', 'pictures/place-18.webp'], ['Dune camp', 'desert sand', 'pictures/place-14.webp']];
 const look = (q) => { const w = q.toLowerCase().split(/\s+/).filter(Boolean); return PLACES.filter((p) => w.every((x) => `${p[0]} ${p[1]}`.toLowerCase().includes(x))); };
 for (const r of document.querySelectorAll('.c-find-box')) {
   const $ = (s) => r.querySelector(s), big = $('.big'), i = big.querySelector('input'), rec = $('.recent'), ul = rec.querySelector('ul'), says = $('.says'), got = $('.got'), mic = $('.mic'); let recent = ['lake', 'mountain hut'];

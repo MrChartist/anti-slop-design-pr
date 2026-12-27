@@ -38,7 +38,7 @@ keys: everything inside the screens can be reached and pressed
 <script type="module">
 for (const r of document.querySelectorAll('.c-bit-frame')) {
   const screens = [...r.querySelectorAll('.screen')], say = r.querySelector('[role=status]'), state = { lamp: false, stove: true };
-  for (const s of screens) s.innerHTML = '<img src="pictures/place-7.webp" alt=""><div class="app"><h3>Cabin three<small></small></h3><div><button type="button" data-k="lamp">Porch lamp</button><button type="button" data-k="stove">Stove timer</button></div></div>';
+  for (const s of screens) s.innerHTML = '<img src="pictures/place-26.webp" alt=""><div class="app"><h3>Cabin three<small></small></h3><div><button type="button" data-k="lamp">Porch lamp</button><button type="button" data-k="stove">Stove timer</button></div></div>';
   const paint = () => { for (const s of screens) { s.classList.toggle('lit', state.lamp); s.querySelector('small').textContent = `Lamp ${state.lamp ? 'on' : 'off'}, stove timer ${state.stove ? 'set' : 'off'}`; for (const b of s.querySelectorAll('button')) b.ariaPressed = String(state[b.dataset.k]); } };
   r.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; state[k] = !state[k]; paint(); say.textContent = screens[0].querySelector('small').textContent; });
   paint();

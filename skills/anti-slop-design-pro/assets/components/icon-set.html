@@ -15,7 +15,9 @@ keys: type to find one, Tab to it, Enter copies its markup
 .c-icon-set fieldset label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}.c-icon-set fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
 .c-icon-set fieldset label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge)}
 .c-icon-set :is(.find,button):focus-visible,.c-icon-set label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
-.c-icon-set ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.c-icon-set ul{display:grid;grid-template-columns:repeat(var(--in,4),minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+/* Forty-eight divides by 4, 6, 8 and 12, so the last row is always full */
+@container (min-width:560px){.c-icon-set ul{--in:6}}@container (min-width:760px){.c-icon-set ul{--in:8}}@container (min-width:1080px){.c-icon-set ul{--in:12}}
 .c-icon-set li button{all:unset;box-sizing:border-box;width:100%;display:grid;justify-items:center;gap:12px;padding:20px 4px 14px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-size:.8125rem;font-weight:500;color:var(--muted);transition:scale .35s var(--spring),background-color .15s}
 .c-icon-set li svg{width:30px;height:30px;color:var(--ink);fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .c-icon-set li button:active{scale:.94}
