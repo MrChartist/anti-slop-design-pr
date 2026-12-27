@@ -1,0 +1,53 @@
+<!--
+id: nav-search
+title: Search is the bar
+use: a shop or an archive with more things than anybody would list, where people know what they want
+not: fewer than fifty things; show them
+motion: none while you type, so the answers keep still; the row of departments can be pushed along with a finger
+keys: the field is a combobox: arrows go through the answers, Enter opens one, Escape empties the field, then leaves it
+-->
+<style>
+.c-seek{container-type:inline-size;position:relative;min-height:34rem;background:var(--ground);color:var(--ink)}
+.c-seek header{position:relative;z-index:2;background:var(--field);color:var(--field-ink)}
+.c-seek .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);padding:10px var(--space-3)}
+.c-seek .name{display:flex;align-items:center;min-height:44px;font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}.c-seek .bag{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:650;text-underline-offset:.25em}
+.c-seek .box{position:relative;z-index:1;grid-column:1/-1;grid-row:2}.c-seek .box svg{position:absolute;left:16px;top:16px;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.c-seek input{width:100%;height:54px;padding:0 1rem 0 50px;border:0;border-radius:min(var(--radius-control),27px);background:var(--surface);color:var(--ink);font:inherit;font-size:max(16px,var(--text-2));outline-offset:3px}.c-seek input:focus-visible{outline:3px solid var(--field-ink)}.c-seek input::placeholder{color:var(--muted);opacity:1}
+.c-seek .open input{border-radius:min(var(--radius-control),27px) min(var(--radius-control),27px) 0 0}
+.c-seek .hits{position:absolute;inset:100% 0 auto;margin:0;padding:6px;list-style:none;background:var(--surface);color:var(--ink);border-radius:0 0 min(var(--radius-plate),20px) min(var(--radius-plate),20px);box-shadow:0 1px 0 var(--line) inset,0 24px 44px -22px color-mix(in oklab,#000 60%,#0000);max-height:24rem;overflow:auto}
+.c-seek .hits li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:.9rem;min-height:64px;padding:4px .8rem 4px 4px;border-radius:min(var(--radius-control),14px);cursor:pointer}.c-seek .hits img{width:56px;height:56px;object-fit:contain}.c-seek .hits .to{grid-template-columns:minmax(0,1fr);min-height:48px;padding-inline:.8rem;font-weight:650}
+.c-seek .hits [aria-selected=true]{background:color-mix(in oklab,var(--ink) 11%,transparent)}.c-seek .hits small{display:block;color:var(--muted);font-size:var(--text-1)}.c-seek .hits b{font-weight:500}.c-seek .hits mark{background:none;color:inherit;font-weight:750}
+.c-seek .deps{display:flex;gap:2px;margin:0;padding:0 calc(var(--space-3) - .8em) 6px;list-style:none;overflow-x:auto;scrollbar-width:none;mask:linear-gradient(90deg,#0000,#000 var(--l,0px) calc(100% - var(--r,0px)),#0000)}.c-seek .deps a{display:flex;align-items:center;min-height:44px;padding:0 .8em;color:inherit;font-weight:600;text-decoration:none;white-space:nowrap}.c-seek .deps [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em}.c-seek a:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media (hover:hover){.c-seek .deps a:hover{text-decoration:underline;text-underline-offset:.45em}}
+@container (min-width:46rem){.c-seek .row{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-4);padding:14px var(--space-4) 6px}.c-seek .box{grid-column:auto;grid-row:auto}.c-seek .deps{padding-inline:calc(var(--space-4) - .8em)}}
+.c-seek .things{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3);margin:0;padding:var(--space-4) var(--space-3);list-style:none}.c-seek .things img{display:block;width:100%;height:9rem;object-fit:contain;margin-bottom:.5rem}@container (min-width:46rem){.c-seek .things{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:var(--space-4)}.c-seek .things img{height:11rem}}
+.c-seek [hidden]{display:none}
+</style>
+<div class="c-seek"><header><div class="row"><a class="name" href="#/">Attic</a>
+  <form class="box" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="text" role="combobox" aria-label="Search 4,120 old things" placeholder="Teapot, chair, violin" aria-expanded="false" aria-controls="nav-search-l" aria-autocomplete="list" autocomplete="off" enterkeyhint="search"><ul class="hits" id="nav-search-l" role="listbox" aria-label="Answers" hidden></ul></form>
+  <a class="bag" href="#/bag">Bag, 2</a></div>
+  <nav aria-label="Departments"><ul class="deps"><li><a href="#/table" aria-current="page">Table</a></li><li><a href="#/sit">To sit on</a></li><li><a href="#/wear">To wear</a></li><li><a href="#/play">To play</a></li><li><a href="#/time">To tell the time</a></li><li><a href="#/show">To look at</a></li><li><a href="#/sale">Chipped, half price</a></li></ul></nav></header>
+  <ul class="things"></ul></div>
+<script type="module">
+const THINGS = [['Teapot with a landscape', 'Naples, about 1795', 340, 'pictures/thing-2.webp', 'table porcelain tea pot'], ['Red scroll teapot', 'Chelsea, about 1753', 410, 'pictures/thing-9.webp', 'table porcelain tea pot'], ['Pink quilted vase', 'After 1885', 120, 'pictures/thing-5.webp', 'glass flowers'], ['Green velvet armchair', 'About 1860', 890, 'pictures/thing-7.webp', 'chair sit seat'], ['Violin', 'Cremona, 1669', 9000, 'pictures/thing-1.webp', 'play music fiddle'], ['Pocket watch', '1820', 275, 'pictures/thing-4.webp', 'clock time gold'], ['Painted fan', '19th century', 95, 'pictures/thing-8.webp', 'wear summer paper'], ['Embroidered shoes', 'About 1700', 610, 'pictures/thing-3.webp', 'wear silk heels'], ['Steel helmet', 'About 1535', 7400, 'pictures/thing-6.webp', 'armour wear']];
+for (const r of document.querySelectorAll('.c-seek')) {
+  const box = r.querySelector('.box'), q = r.querySelector('input'), ul = r.querySelector('.hits'), deps = r.querySelector('.deps'), lang = document.documentElement.lang || undefined, money = (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), safe = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`); let at = -1;
+  r.querySelector('.things').innerHTML = THINGS.slice(0, 4).map(([n, w, p, src]) => `<li><img src="${src}" alt="">${n}<br>${money(p)}</li>`).join('');
+  const mark = (s, t) => { const i = s.toLowerCase().indexOf(t); return i < 0 ? safe(s) : `${safe(s.slice(0, i))}<mark>${safe(s.slice(i, i + t.length))}</mark>${safe(s.slice(i + t.length))}`; };
+  const pick = (i) => { const l = [...ul.children]; at = i; l.forEach((o, k) => o.setAttribute('aria-selected', k === i)); if (i >= 0) { q.setAttribute('aria-activedescendant', l[i].id); l[i].scrollIntoView({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant'); };
+  const open = (on) => { ul.hidden = !on; box.classList.toggle('open', on); q.setAttribute('aria-expanded', on); if (!on) pick(-1); };
+  const find = () => {
+    const t = q.value.trim().toLowerCase(); if (!t) return open(false);
+    // What begins with your letters comes first, then what has them, then what is only related.
+    const hits = THINGS.map((x) => [x, new RegExp(`(^| )${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(x[0]) ? 0 : x[0].toLowerCase().includes(t) ? 1 : x[4].includes(t) ? 2 : 9]).filter((x) => x[1] < 9).sort((a, b) => a[1] - b[1]).slice(0, 4);
+    ul.innerHTML = hits.map(([[n, w, p, src]], i) => `<li role="option" id="nav-search-${i}" aria-selected="false" data-go="#/${n.toLowerCase().replace(/\W+/g, '-')}"><img src="${src}" alt=""><b>${mark(n, t)}<small>${w}</small></b>${money(p)}</li>`).join('') + `<li class="to" role="option" id="nav-search-all" aria-selected="false" data-go="#/search=${encodeURIComponent(t)}">${hits.length ? 'Everything for' : 'Nothing by that name yet. Ask us to look for'} “${safe(q.value.trim())}”</li>`;
+    open(true); pick(-1);
+  };
+  const go = (o) => { location.hash = o.dataset.go; q.value = ''; open(false); };
+  q.oninput = find; q.onfocus = find; ul.onpointerdown = (e) => e.preventDefault(); ul.onclick = (e) => { const o = e.target.closest('li'); if (o) go(o); };
+  q.onkeydown = (e) => { const l = ul.children, n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n && !ul.hidden) { e.preventDefault(); const k = at + n; pick(k >= l.length ? -1 : k < -1 ? l.length - 1 : k); } if (e.key === 'Escape') { if (q.value) { q.value = ''; open(false); } else q.blur(); } };
+  box.onsubmit = (e) => { e.preventDefault(); if (q.value.trim()) go(ul.children[at] || ul.lastChild); }; box.addEventListener('focusout', () => open(false));
+  // The edge fades only where there is more to push to.
+  const edge = () => { deps.style.setProperty('--l', deps.scrollLeft > 2 ? '32px' : '0px'); deps.style.setProperty('--r', deps.scrollLeft + deps.clientWidth < deps.scrollWidth - 2 ? '32px' : '0px'); }; deps.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(deps);
+}
+</script>

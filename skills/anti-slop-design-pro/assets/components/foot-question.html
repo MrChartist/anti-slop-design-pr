@@ -1,0 +1,42 @@
+<!--
+id: foot-question
+title: The last question
+use: help pages, guides, anything people came to with a question; the page ends by asking whether it worked
+not: a survey, stars, or a question nobody reads the answers to
+motion: the side you choose takes the whole width, 340ms, and carries what comes next
+keys: two buttons; after No the field has the focus, Escape takes the answer back
+-->
+<style>
+.c-flast{container-type:inline-size}
+.c-flast .q{margin:0;padding:clamp(1.25rem,4cqi,3rem) clamp(1rem,4cqi,3rem) var(--space-3);background:var(--ground);color:var(--ink);font:var(--display-weight) clamp(2.2rem,8cqi,5.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-flast .two{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .34s var(--ease-move);min-height:clamp(12rem,34cqi,19rem)}
+.c-flast .two>div{min-width:0;overflow:clip;position:relative;display:grid;background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}.c-flast .two>.no{background:var(--color-2,var(--field));color:var(--color-2-ink,var(--field-ink))}
+.c-flast .two button.pick{display:flex;align-items:end;padding:clamp(1rem,4cqi,3rem);border:0;background:none;color:inherit;font:var(--display-weight) clamp(3rem,13cqi,9rem)/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-align:left;cursor:pointer}
+.c-flast .pick:focus-visible{outline:4px solid currentColor;outline-offset:-10px}.c-flast .pick:active{padding-bottom:calc(clamp(1rem,4cqi,3rem) - 4px)}@media (hover:hover){.c-flast .pick:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}}
+.c-flast .yes-on{grid-template-columns:1fr 0fr}.c-flast .no-on{grid-template-columns:0fr 1fr}
+.c-flast .then{display:grid;gap:var(--space-3);align-content:center;padding:clamp(1.25rem,4cqi,3rem);min-width:min(100cqi,20rem)}.c-flast .two [hidden]{display:none!important}
+.c-flast .then>p{margin:0;max-width:26ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-flast .then form{display:grid;gap:.4rem;max-width:34rem}.c-flast label{font-weight:650}.c-flast .line{display:flex;gap:var(--space-2);flex-wrap:wrap}.c-flast input{flex:1 1 14rem;min-width:0;min-height:48px;padding:0 .9em;border:2px solid currentColor;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;font-size:max(16px,1em)}
+.c-flast .send{min-height:48px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--color-2-ink,var(--field-ink));color:var(--color-2,var(--field));font:inherit;font-weight:650;cursor:pointer}.c-flast .send:active{translate:0 1px}
+.c-flast .back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}.c-flast :is(input,.send,.back):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-flast .base{display:flex;flex-wrap:wrap;gap:0 var(--space-4);padding:var(--space-2) clamp(1rem,4cqi,3rem);background:var(--surface);color:var(--ink)}.c-flast .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}.c-flast .base a:focus-visible{outline:3px solid currentColor}
+@media (prefers-reduced-motion:reduce){.c-flast .two{transition:none}}
+</style>
+<footer class="c-flast">
+  <h2 class="q">Is the tap still dripping?</h2>
+  <div class="two">
+    <div class="yes"><button type="button" class="pick" data-on="yes">No</button><div class="then" hidden><p tabindex="-1">Good. Keep the old washer; the next one is the same size.</p><button type="button" class="back">It started again</button></div></div>
+    <div class="no"><button type="button" class="pick" data-on="no">Yes</button><div class="then" hidden><p tabindex="-1">Then this page is wrong somewhere.</p><form><label for="foot-q">Where did you get stuck?</label><span class="line"><input id="foot-q" required maxlength="300" autocomplete="off"><button class="send">Tell us</button></span></form><button type="button" class="back">Back</button></div></div>
+  </div>
+  <div class="base"><a href="tel:01632960155">Ring a plumber who answers: 01632 960 155</a><a href="#/all">All repairs</a></div>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-flast')) {
+  const two = r.querySelector('.two'), form = r.querySelector('form'), first = r.querySelector('.no .then p'), was = first.textContent;
+  const go = (k) => { two.className = `two ${k ? `${k}-on` : ''}`; for (const d of two.children) { const on = d.classList.contains(k); d.querySelector('.pick').hidden = !!k; d.querySelector('.then').hidden = !on; } };
+  two.addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) { go(b.dataset.on); (b.dataset.on === 'no' ? form.querySelector('input') : b.parentElement.querySelector('.then p')).focus({ preventScroll: true }); } if (e.target.closest('.back')) undo(); });
+  const undo = () => { const k = two.className.includes('no-on') ? 'no' : 'yes'; go(''); form.hidden = false; first.textContent = was; two.querySelector(`[data-on=${k}]`).focus({ preventScroll: true }); };
+  two.addEventListener('keydown', (e) => { if (e.key === 'Escape' && two.className.includes('-on')) undo(); });
+  form.onsubmit = (e) => { e.preventDefault(); form.reset(); form.hidden = true; first.textContent = 'Thank you. Whoever wrote this page reads it tomorrow and mends it.'; first.focus({ preventScroll: true }); };
+}
+</script>

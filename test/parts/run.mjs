@@ -11,7 +11,7 @@ let pw; for (const from of [import.meta.url, '/']) try { pw = createRequire(from
 if (!pw) { console.error('Needs a browser: npm i -D playwright && npx playwright install chromium'); process.exit(2); }
 const only = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), 'parts-')), browser = await pw.chromium.launch();
 const DESK = { viewport: { width: 1100, height: 850 } }, PH = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
-const WEAR = { nav: { round: 7, mode: 'persuade', pins: { colours: 'full' } }, blocks: {}, buttons: { round: 0 }, first: {}, heroes: { round: 2, pins: { colours: 'chord' } }, clocks: {}, cards: { round: 2 } };
+const WEAR = { nav: { round: 7, mode: 'persuade', pins: { colours: 'full' } }, blocks: {}, buttons: { round: 0 }, first: {}, heroes: { round: 2, pins: { colours: 'chord' } }, clocks: {}, cards: { round: 2 }, bars: { round: 2 } };
 const jobs = [];
 for (const set of Object.keys(WEAR)) for (const f of readdirSync(new URL(`./${set}/`, import.meta.url))) {
   const got = (await import(`./${set}/${f}`)).default, file = f.replace('.mjs', '');

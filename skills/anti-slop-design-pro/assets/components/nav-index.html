@@ -1,0 +1,42 @@
+<!--
+id: nav-index
+title: The whole house on one screen
+use: a museum, a studio, an architect, a magazine: people who like to wander, and pictures worth it
+not: anywhere people come to do one thing quickly
+motion: the picture behind changes over 260ms as you pass each name; the index itself comes in 180ms and leaves in 120ms
+keys: Enter opens it, arrows go up and down the names, Escape shuts it and goes back to the button
+-->
+<style>
+.c-house{container-type:inline-size;background:var(--ground);color:var(--ink)}
+.c-house header{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding:0 var(--space-4)}.c-house .name{font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-house .open,.c-house-all .shut{min-height:48px;padding:0 .2em;border:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px;cursor:pointer}
+.c-house .under{padding:var(--space-4) var(--space-4) var(--space-5)}.c-house .under p{margin:0;max-width:20ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-house-all{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden auto;overscroll-behavior:contain;opacity:0;transition:opacity .12s linear,display .12s allow-discrete,overlay .12s allow-discrete}
+.c-house-all[open]{opacity:1;transition-duration:.18s}@starting-style{.c-house-all[open]{opacity:0}}.c-house-all::backdrop{background:#000}
+.c-house-all .back{position:fixed;inset:0}.c-house-all .back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .26s linear}.c-house-all .back img.on{opacity:1}
+/* Two veils, so white words hold on any picture. */
+.c-house-all .back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in oklab,#000 82%,#0000),color-mix(in oklab,#000 50%,#0000) 60%,color-mix(in oklab,#000 26%,#0000))}
+.c-house-all .in{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:100%;padding:0 clamp(1rem,4vw,3rem) clamp(1rem,3vw,2rem)}
+.c-house-all .bar{display:flex;align-items:center;justify-content:space-between;min-height:72px}.c-house-all .bar b{font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-house-all ol{list-style:none;align-self:center;margin:0;padding:var(--space-3) 0}.c-house-all li a{display:grid;width:fit-content;grid-template-columns:minmax(0,auto) auto;justify-content:start;align-items:baseline;gap:.6rem 1.2rem;padding:.06em 0;color:inherit;text-decoration:none;font:var(--display-weight) clamp(2.1rem,min(7vw,10.5vh),6rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-house-all li small{font:400 var(--text-2)/1.3 var(--font-body);letter-spacing:0}.c-house-all li a:focus-visible,.c-house-all .shut:focus-visible,.c-house-all .foot a:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-house-all [aria-current]{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+@media (hover:hover){.c-house-all ol:has(a:hover) a:not(:hover,:focus-visible){opacity:.62}}
+.c-house-all .foot{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}.c-house-all .foot a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}
+.c-house .open:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:40rem){.c-house-all li a{grid-template-columns:1fr;gap:0;padding-bottom:.18em}}
+@media (prefers-reduced-motion:reduce){.c-house-all,.c-house-all .back img{transition:none}}
+</style>
+<div class="c-house"><header><a class="name" href="#/">Hall of Things</a><button type="button" class="open" aria-haspopup="dialog">All rooms</button></header><div class="under"><p>Free on the first Sunday. Bring a pencil, not a pen.</p></div>
+  <dialog class="c-house-all" aria-label="All rooms"><div class="back" aria-hidden="true"><img src="pictures/painting.webp" alt="" loading="lazy"><img src="pictures/helmet.webp" alt="" loading="lazy"><img src="pictures/syndics.webp" alt="" loading="lazy"><img src="pictures/poppy-close.webp" alt="" loading="lazy"><img src="pictures/peak.webp" alt="" loading="lazy"></div>
+    <div class="in"><div class="bar"><b>Hall of Things</b><button type="button" class="shut">Shut</button></div>
+      <nav aria-label="Rooms"><ol><li><a href="#/landscape">Big skies <small>Room 1, ground floor</small></a></li><li><a href="#/armour">Steel <small>Room 4, down the stairs</small></a></li><li><a href="#/faces">People at tables <small>Room 7, please do not touch the carpet</small></a></li><li><a href="#/plants">Things that grow <small>Rooms 9 and 10</small></a></li><li><a href="#/roof">The roof <small>When it is dry</small></a></li></ol></nav>
+      <div class="foot"><a href="#/hours">Open until 18:00</a><a href="#/way">Getting here</a><a href="#/step-free">Without stairs</a></div></div></dialog></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-house')) {
+  const d = r.querySelector('dialog'), pics = [...d.querySelectorAll('.back img')], links = [...d.querySelectorAll('ol a')], show = (i) => pics.forEach((p, k) => p.classList.toggle('on', k === i)); let here = 0;
+  r.querySelector('.open').onclick = () => { show(here); d.showModal(); links[here].focus(); pics.forEach((p) => p.decode().catch(() => {})); }; d.querySelector('.shut').onclick = () => d.close();
+  links.forEach((a, i) => { a.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) show(i); }); a.addEventListener('focus', () => show(i)); a.onclick = () => { here = i; links.forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); d.close(); }; });
+  links[0].setAttribute('aria-current', 'page');
+  d.addEventListener('keydown', (e) => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], i = links.indexOf(document.activeElement); if (n) { e.preventDefault(); links[(Math.max(i, n < 0 ? 0 : -1) + n + links.length) % links.length].focus(); } });
+}
+</script>

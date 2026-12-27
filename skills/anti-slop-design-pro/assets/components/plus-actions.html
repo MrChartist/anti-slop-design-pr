@@ -54,6 +54,6 @@ for (const s of document.querySelectorAll('.c-plus')) {
     // They are stacked upwards from the button, so Up goes to the next one.
     const to = { ArrowUp: i + 1, ArrowDown: i - 1 + n, Home: 0, End: n - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); items[(to + n) % n].focus(); } });
   for (const x of items) x.addEventListener('click', () => { set(false); s.dispatchEvent(new CustomEvent('start', { bubbles: true, detail: x.textContent.trim() })); });
-  s.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !s.contains(e.relatedTarget)) set(false, false); });
+  s.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !s.contains(e.relatedTarget) && !e.relatedTarget.contains(s)) set(false, false); });
 }
 </script>

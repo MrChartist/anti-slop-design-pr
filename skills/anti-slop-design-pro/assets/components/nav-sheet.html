@@ -1,0 +1,40 @@
+<!--
+id: nav-sheet
+title: A menu that comes up to the thumb
+use: a phone site with five to eight pages, read with one hand
+not: an app with four places people jump between all day; give those the bar with marks
+motion: comes up in 280ms and follows the finger one to one when you push it down; let go past a third, or fast, and it goes
+keys: Enter opens, Tab walks the links, Escape shuts; the button is where it was
+-->
+<style>
+.c-up{container-type:inline-size;position:relative;height:38rem;overflow:clip;background:var(--ground);color:var(--ink)}
+.c-up .page{height:100%;overflow:hidden auto;padding-bottom:6rem}.c-up .page img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.c-up .page div{padding:var(--space-3);max-width:52ch}.c-up h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-up .page p{margin:0 0 var(--space-3)}
+.c-up .pill{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:1;translate:-50% 0;display:flex;align-items:center;min-height:56px;padding:0 1.6em;border:0;border-radius:28px;background:var(--ink);color:var(--ground);font:inherit;font-weight:650;font-size:var(--text-2);cursor:pointer;box-shadow:0 8px 22px -6px color-mix(in oklab,#000 60%,#0000)}.c-up .pill:active{translate:-50% 1px}.c-up .pill:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-up .veil{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none;transition:opacity .22s linear}.c-up .veil.on{opacity:.45;pointer-events:auto}
+.c-up .sheet{position:absolute;inset:auto 0 0;z-index:3;max-width:30rem;margin-inline:auto;padding:0 var(--space-3) max(12px,env(safe-area-inset-bottom));background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),26px) min(var(--radius-plate),26px) 0 0;translate:0 100%;visibility:hidden;transition:translate .2s var(--ease-move),visibility .2s;touch-action:none}
+.c-up .sheet.on{translate:0 var(--drag,0px);visibility:visible;transition:translate .28s cubic-bezier(.2,.9,.25,1)}.c-up .sheet.held{transition:none}
+.c-up .grip{display:grid;place-items:center;width:100%;height:32px}.c-up .grip::before{content:"";width:40px;height:5px;border-radius:3px;background:color-mix(in oklab,var(--ink) 35%,var(--surface))}
+.c-up ul{list-style:none;margin:0;padding:0}.c-up li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch)}.c-up li:first-child a{border-top:0}.c-up li small{font:400 var(--text-1)/1.2 var(--font-body);color:var(--muted)}.c-up [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em;text-decoration-color:var(--accent)}
+.c-up li:last-child a{justify-content:center;margin-top:6px;min-height:56px;border:0;border-radius:min(var(--radius-control),28px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:650}.c-up .sheet :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.c-up .sheet,.c-up .sheet.on,.c-up .veil{transition:none}}
+</style>
+<div class="c-up"><div class="page"><img src="pictures/place-3.webp" alt="A round turquoise lake in a pine forest"><div><h2>The round lake, once around</h2><p>Six kilometres, in the shade until noon. There is one bench, on the far side, and it is usually free.</p><p>Dogs on a lead until the end of July, because of the ducks. The path is wide enough for a pram except for the last stairs.</p><p>If the car park is full, the one at the mill is ten minutes further and has never been full yet.</p></div></div>
+  <button type="button" class="pill" aria-expanded="false" aria-controls="nav-sheet-s">Menu</button><div class="veil"></div>
+  <!-- Most wanted last: that is where the thumb already is. -->
+  <nav class="sheet" id="nav-sheet-s" aria-label="Main"><div class="grip" aria-hidden="true"></div><ul><li><a href="#/about">Who looks after it</a></li><li><a href="#/birds">Birds this month <small>14 seen</small></a></li><li><a href="#/swim">Swimming <small>16° today</small></a></li><li><a href="#/walks" aria-current="page">Walks</a></li><li><a href="#/way">Getting here <small>Bus until 19:10</small></a></li><li><a href="#/park">Pay for parking</a></li></ul></nav></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-up')) {
+  const $ = (s) => r.querySelector(s), pill = $('.pill'), sheet = $('.sheet'), veil = $('.veil'), page = $('.page'); let y0 = 0, past = [], on = false, pid;
+  const set = (v, back) => { on = v; sheet.classList.remove('held'); sheet.style.setProperty('--drag', '0px'); for (const x of [sheet, veil]) x.classList.toggle('on', v); pill.setAttribute('aria-expanded', v); page.inert = v; pill.inert = v; if (v) (sheet.querySelector('[aria-current]') || sheet.querySelector('a')).focus({ preventScroll: true }); else if (back) pill.focus({ preventScroll: true }); };
+  pill.onclick = () => set(true); veil.onclick = () => set(false, true);
+  r.addEventListener('keydown', (e) => { if (!on) return; if (e.key === 'Escape') set(false, true); if (e.key === 'Tab') { const l = [...sheet.querySelectorAll('a')], end = e.shiftKey ? l[0] : l.at(-1); if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? l.at(-1) : l[0]).focus(); } } });
+  sheet.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; if (moved) return e.preventDefault(); sheet.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); set(false, true); });
+  let moved = false;
+  sheet.addEventListener('pointerdown', (e) => { if (!on || e.button) return; pid = e.pointerId; y0 = e.clientY; past = [[e.timeStamp, y0]]; moved = false; });
+  sheet.addEventListener('pointermove', (e) => { if (e.pointerId !== pid) return; const d = e.clientY - y0; if (!moved && Math.abs(d) < 6) return; if (!moved) { moved = true; sheet.setPointerCapture(pid); sheet.classList.add('held'); } past.push([e.timeStamp, e.clientY]); past = past.filter((p) => e.timeStamp - p[0] < 80);
+    // Down follows the finger. Up gives a little and holds.
+    sheet.style.setProperty('--drag', `${d > 0 ? d : -Math.min(14, Math.sqrt(-d))}px`); });
+  const end = (e) => { if (e.pointerId !== pid) return; pid = null; if (!moved) return; const [t, y] = past[0] || [0, 0], v = (e.clientY - y) / Math.max(1, e.timeStamp - t), d = e.clientY - y0; setTimeout(() => { moved = false; }); if (e.type === 'pointerup' && (v > .5 || (d > sheet.offsetHeight / 3 && v > -.2))) set(false, true); else { sheet.classList.remove('held'); sheet.style.setProperty('--drag', '0px'); } };
+  sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', end); sheet.addEventListener('dragstart', (e) => e.preventDefault());
+}
+</script>

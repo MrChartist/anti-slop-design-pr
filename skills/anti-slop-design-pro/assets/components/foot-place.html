@@ -1,0 +1,44 @@
+<!--
+id: foot-place
+title: The place itself, at this hour
+use: somewhere people can go: a hut, a hotel, a harbour café, a museum, a workshop
+not: a company without a door, or a picture of somewhere else
+motion: the light on the picture follows the clock there; it changes with the hours, so nobody sees it move
+keys: the links in reading order
+-->
+<style>
+.c-fplace{container-type:inline-size;background:var(--surface);color:var(--ink)}
+.c-fplace .see{position:relative;overflow:clip;aspect-ratio:19/10;background:#000}.c-fplace .see img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 78%}.c-fplace .see>img:first-child{filter:brightness(var(--b,1)) saturate(var(--s,1))}
+.c-fplace .see::before{content:"";position:absolute;inset:0;z-index:1;background:var(--tint,transparent);mix-blend-mode:multiply}
+/* After dark somebody lights the lamps: the same picture, warm, and only where the hut is. */
+.c-fplace .see .lamp{z-index:2;opacity:var(--lamp,0);filter:brightness(.95) sepia(.5) saturate(1.7);mask:radial-gradient(17% 17% at 75% 83%,#000 30%,#0000)}
+.c-fplace .b{display:grid;gap:var(--space-4);padding:clamp(1.25rem,4cqi,3rem)}
+.c-fplace h2{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-fplace h2 b{display:block;font-weight:inherit;font-size:clamp(4rem,17cqi,10rem);line-height:.82;margin-bottom:.12em;font-variant-numeric:lining-nums tabular-nums}
+.c-fplace dl{display:grid;gap:0;margin:0}.c-fplace dl div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--space-2);padding:.65rem 0;border-top:1.5px solid color-mix(in oklab,var(--ink) 26%,transparent)}.c-fplace dt{color:var(--muted)}.c-fplace dd{margin:0}
+.c-fplace a{color:inherit;text-underline-offset:.25em;display:inline-block;padding:.6rem 0;margin:-.6rem 0}.c-fplace a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@container (min-width:46rem){.c-fplace h2 b{font-size:min(13cqi,10rem)}.c-fplace .b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-6);align-items:end}}
+</style>
+<footer class="c-fplace" data-zone="Europe/Rome" data-open="8" data-shut="22">
+  <div class="see"><img src="pictures/place-5.webp" alt="A wooden boathouse on a green lake, grey mountains behind it"><img class="lamp" src="pictures/place-5.webp" alt=""></div>
+  <div class="b"><h2></h2><dl>
+    <div><dt>On foot</dt><dd>40 minutes round the lake from the car park, flat</dd></div>
+    <div><dt>By bus</dt><dd>Line 442, last one back at 19:10</dd></div>
+    <div><dt>Stay</dt><dd><a href="#/beds">Eleven beds, book by noon</a></dd></div>
+    <div><dt>Ring</dt><dd><a href="tel:01632960123">01632 960 123</a></dd></div>
+  </dl></div>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-fplace')) {
+  const { zone, open, shut } = r.dataset, h2 = r.querySelector('h2'), see = r.querySelector('.see');
+  const draw = () => {
+    const now = new Date(), part = (o) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: zone }).format(now), [h, m] = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number), t = h + m / 60;
+    // Sunrise and sunset from the day of the year, good to a quarter of an hour at this latitude (47° north).
+    const day = (now - Date.UTC(now.getUTCFullYear(), 0, 1)) / 864e5, tilt = -.4093 * Math.cos(2 * Math.PI * (day + 10) / 365), half = Math.acos(Math.min(1, Math.max(-1, -Math.tan(47 * Math.PI / 180) * Math.tan(tilt)))) * 12 / Math.PI, noon = 12.2 + (/\+2|CEST/.test(part({ timeZoneName: 'short' })) ? 1 : 0), up = noon - half, down = noon + half;
+    const near = Math.min(Math.abs(t - up), Math.abs(t - down)), light = t > up && t < down, k = light ? Math.min(1, .55 + near * .45) : Math.max(.46, .7 - near * .3);
+    see.style.setProperty('--b', k); see.style.setProperty('--s', light ? 1 : .6); see.style.setProperty('--tint', light ? (near < .8 ? 'oklch(.88 .08 60)' : 'transparent') : 'oklch(.62 .1 265)'); see.style.setProperty('--lamp', !light && t >= open && t < +shut + .5 ? 1 : 0);
+    const sky = light ? (near < .8 ? (t < 12 ? 'the sun is just up' : 'the sun is going down') : 'it is light') : (t < up ? 'it is still dark' : 'it is dark'), doors = t >= open && t < shut ? `the kitchen is open until ${shut}:00` : `the kitchen opens at ${open}:00`;
+    h2.innerHTML = `<b>${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</b>at the boathouse: ${sky}, and ${doors}`;
+  };
+  draw(); const tick = () => setTimeout(() => { draw(); tick(); }, 60000 - Date.now() % 60000); tick();
+}
+</script>

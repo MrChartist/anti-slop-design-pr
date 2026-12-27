@@ -1,0 +1,45 @@
+<!--
+id: foot-all
+title: Everything, in the order people ask for it
+use: a library, a council, a big shop: hundreds of visitors a day who scroll to the end to find a page
+not: a site with nine pages; the bar at the top already shows them all
+motion: on a phone a group opens to its own height, 240ms; while you type, what does not match goes away at once
+keys: type in the field to narrow the list, Escape empties it; groups open with Enter on a phone
+-->
+<style>
+.c-fall{container-type:inline-size;background:var(--surface);color:var(--ink)}
+.c-fall .w{display:grid;gap:var(--space-4);padding:clamp(1.25rem,4cqi,3rem)}
+.c-fall .find{display:grid;gap:.35rem}.c-fall .find label{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-fall .find input{width:100%;max-width:32rem;min-height:52px;padding:0 1rem;border:1.5px solid var(--muted);border-radius:min(var(--radius-control),16px);background:var(--ground);color:var(--ink);font:inherit;font-size:max(16px,var(--text-2))}
+.c-fall .find p{margin:0;min-height:1.5em;color:var(--muted)}
+.c-fall .g{display:grid}.c-fall section{border-top:1.5px solid color-mix(in oklab,var(--ink) 30%,transparent)}
+.c-fall h3{margin:0;font:inherit;font-weight:700}.c-fall h3 button{display:flex;align-items:center;gap:.6em;width:100%;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}.c-fall h3 button::after{content:"";margin-left:auto;width:.55em;height:.55em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.15em;transition:rotate .24s var(--ease-move)}.c-fall h3 [aria-expanded=true]::after{rotate:225deg;translate:0 .1em}
+.c-fall .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s var(--ease-move)}.c-fall .fold ul{min-height:0;overflow:clip;visibility:hidden;transition:visibility .24s}.c-fall .open .fold{grid-template-rows:1fr}.c-fall .open .fold ul{visibility:visible}
+.c-fall ul{list-style:none;margin:0;padding:0}.c-fall li:last-child{padding-bottom:var(--space-2)}.c-fall li a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-underline-offset:.25em}.c-fall mark{background:none;color:inherit;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.c-fall :focus-visible{outline:3px solid var(--ink);outline-offset:2px}.c-fall [hidden]{display:none!important}@media (hover:hover){.c-fall li a:hover{text-decoration:underline}}
+@container (min-width:44rem){
+  .c-fall .g{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--space-4)}.c-fall section{padding-top:.4rem}.c-fall h3 button{pointer-events:none;min-height:40px}.c-fall h3 button::after{display:none}.c-fall .fold{grid-template-rows:1fr}.c-fall .fold ul{visibility:visible}.c-fall li a{min-height:34px}
+}
+@media (prefers-reduced-motion:reduce){.c-fall .fold,.c-fall .fold ul,.c-fall h3 button::after{transition:none}}
+</style>
+<footer class="c-fall"><div class="w">
+  <div class="find"><label for="foot-all-q">What are you after?</label><input id="foot-all-q" type="search" autocomplete="off" enterkeyhint="search"><p role="status"></p></div>
+  <nav class="g" aria-label="All pages"></nav>
+</div></footer>
+<script type="module">
+// Most asked first, in the words people use at the desk.
+const PAGES = [['Borrow', ['Is it in?', 'Keep it longer', 'Book not on the shelf', 'Join the library', 'I lost my card', 'Borrow without coming in']], ['Come in', ['Open today?', 'Which branch is nearest', 'Print and scan', 'A quiet room for an hour', 'Toilets, ramps, parking']], ['For children', ['Story time', 'Help with homework', 'First card, no fines', 'Holiday reading']], ['Learn', ['One to one with a computer', 'English conversation', 'Look for work', 'Trace your family', 'Old newspapers']], ['Money', ['Fines and how to stop them', 'Prices for printing', 'Hire the hall']], ['About us', ['Work here', 'Give us your books', 'What we keep about you', 'Tell us what went wrong']]];
+for (const r of document.querySelectorAll('.c-fall')) {
+  const g = r.querySelector('.g'), q = r.querySelector('input'), say = r.querySelector('[role=status]'), safe = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`), slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+  g.innerHTML = PAGES.map(([t, l], i) => `<section><h3><button type="button" aria-expanded="false" aria-controls="foot-all-${i}">${t}</button></h3><div class="fold"><ul id="foot-all-${i}">${l.map((x) => `<li><a href="#/${slug(x)}">${safe(x)}</a></li>`).join('')}</ul></div></section>`).join('');
+  const groups = [...g.children], open = (s, on) => { s.classList.toggle('open', on); s.querySelector('button').setAttribute('aria-expanded', on || wide); }; let wide = false;
+  g.addEventListener('click', (e) => { const b = e.target.closest('h3 button'); if (b) open(b.closest('section'), !b.closest('section').classList.contains('open')); });
+  // On a wide page every group stands open, and its title is not a control.
+  new ResizeObserver(() => { const now = getComputedStyle(g).gridTemplateColumns.includes(' '); if (now === wide && r.dataset.set) return; r.dataset.set = 1; wide = now; for (const s of groups) { const b = s.querySelector('button'); b.tabIndex = wide ? -1 : 0; open(s, s.classList.contains('open')); } }).observe(r);
+  const find = () => {
+    const t = q.value.trim().toLowerCase(); let n = 0;
+    for (const s of groups) { let some = 0; for (const a of s.querySelectorAll('a')) { const x = a.textContent, i = t ? x.toLowerCase().indexOf(t) : 0, hit = i >= 0; a.parentElement.hidden = !hit; some += hit; a.innerHTML = t && hit ? `${safe(x.slice(0, i))}<mark>${safe(x.slice(i, i + t.length))}</mark>${safe(x.slice(i + t.length))}` : safe(x); } s.hidden = !some; open(s, !!t && !!some); n += some; }
+    say.textContent = !t ? '' : n ? `${n} ${n === 1 ? 'page' : 'pages'}` : 'Nothing by that name. Ask us: 01632 960 140, until six.';
+  };
+  q.oninput = find; q.onkeydown = (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; find(); } if (e.key === 'Enter') { const a = g.querySelector('section:not([hidden]) li:not([hidden]) a'); if (q.value.trim() && a) a.click(); } };
+}
+</script>

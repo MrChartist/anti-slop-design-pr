@@ -1,6 +1,6 @@
 # Every part of a site or an app
 
-Written by `tools/build-list.mjs`; change it there. **87 parts are made**, tested with mouse, keyboard, touch and reduced motion. 142 lines are still to be made, one group at a time.
+Written by `tools/build-list.mjs`; change it there. **99 parts are made**, tested with mouse, keyboard, touch and reduced motion. 131 lines are still to be made, one group at a time.
 
 `antislop component <id>` prints one in your tokens. All of them, working: `docs/guide.html`.
 
@@ -42,7 +42,7 @@ Written by `tools/build-list.mjs`; change it there. **87 parts are made**, teste
 - [ ] Copy, with proof
 - [ ] Like, save, follow
 
-## Bars and ways around (10 of 19)
+## Bars and ways around (18 of 20)
 
 - [x] Site bar: `nav-site`
 - [x] Big menu: `nav-big-menu`
@@ -54,23 +54,24 @@ Written by `tools/build-list.mjs`; change it there. **87 parts are made**, teste
 - [x] Menu: `menu`
 - [x] Command search: `command-palette`
 - [x] Footer with the answers: `footer`
-- [ ] Bar that becomes the menu. From car makers, tools
-- [ ] Bar that shrinks to a pill. From travel, news
-- [ ] One panel that changes shape between items. From payments, storage
-- [ ] Full-screen index. From studios, museums
-- [ ] Search bar first. From shops
-- [ ] Sheet from below. From phone apps
-- [ ] Bar that makes room for one action. From phone sites
+- [x] Bar that becomes the menu: `nav-grows`. From car makers, tools
+- [x] Bar that shrinks to a pill: `nav-pill`. From travel, news
+- [x] One panel that changes shape between items: `nav-morph`. From payments, storage
+- [x] Full-screen index: `nav-index`. From studios, museums
+- [x] Search bar first: `nav-search`. From shops
+- [x] Sheet from below: `nav-sheet`
+- [x] Down a level and back: `nav-levels`
+- [x] Bar that makes room for one action: `nav-one`. From phone sites
 - [ ] Pages: 24 of 312
 - [ ] Skip links
 
-## Footers (1 of 5)
+## Footers (5 of 5)
 
 - [x] Address, hours, open now: `footer`
-- [ ] One huge word. From studios
-- [ ] Everything on the site, in order. From shops, public services
-- [ ] A last question
-- [ ] A real place, at this hour
+- [x] One huge word: `foot-word`. From studios
+- [x] Everything on the site, in order: `foot-all`. From shops, public services
+- [x] A last question: `foot-question`
+- [x] A real place, at this hour: `foot-place`
 
 ## Forms (8 of 21)
 

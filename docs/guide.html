@@ -358,7 +358,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 
 <div class="g-bar" id="bar">
   <nav aria-label="Chapters"><ul>
-    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#asks">Asks</a></li><li><a href="#features">Features</a></li><li><a href="#people">People</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
+    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#asks">Asks</a></li><li><a href="#features">Features</a></li><li><a href="#people">People</a></li><li><a href="#footers">Footers</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
   </ul></nav>
   <details class="g-tune" id="tune"><summary><span id="worn">Look</span></summary>
     <form class="g-dials" aria-label="Change the look">
@@ -1434,7 +1434,7 @@ for (const s of document.querySelectorAll('.c-plus')) {
     // They are stacked upwards from the button, so Up goes to the next one.
     const to = { ArrowUp: i + 1, ArrowDown: i - 1 + n, Home: 0, End: n - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); items[(to + n) % n].focus(); } });
   for (const x of items) x.addEventListener('click', () => { set(false); s.dispatchEvent(new CustomEvent('start', { bubbles: true, detail: x.textContent.trim() })); });
-  s.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !s.contains(e.relatedTarget)) set(false, false); });
+  s.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !s.contains(e.relatedTarget) && !e.relatedTarget.contains(s)) set(false, false); });
 }
 </script>
 </div></article>
@@ -1604,7 +1604,7 @@ for (const s of document.querySelectorAll('.c-site')) {
   btn.addEventListener('click', () => open(btn.ariaExpanded !== 'true'));
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.ariaExpanded === 'true') { open(false); btn.focus(); } });
   document.addEventListener('pointerdown', (e) => { if (!head.contains(e.target)) open(false); });
-  rest.addEventListener('focusout', (e) => { if (e.relatedTarget && !s.querySelector('nav').contains(e.relatedTarget)) open(false); });
+  rest.addEventListener('focusout', (e) => { if (e.relatedTarget && !s.querySelector('nav').contains(e.relatedTarget) && !e.relatedTarget.contains(s)) open(false); });
 
   // Demo only: real links load real pages.
   s.addEventListener('click', (e) => {
@@ -1613,6 +1613,138 @@ for (const s of document.querySelectorAll('.c-site')) {
     s.querySelector('h2').textContent = a.firstChild.textContent.trim(); s.querySelector('[data-fact]').textContent = `${a.querySelector('small').textContent}.`;
     s.querySelectorAll('.page>:nth-child(n+3)').forEach((x) => { x.hidden = li !== all[0]; }); s.scrollTop = 0; put(last = 0);
   });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-nav-grows"><div class="g-note"><h3>The bar becomes the menu</h3><p>For a site led by one large picture, with five to nine pages: a hotel, a car, a festival, a house for sale.</p><p><b>Not for</b> a shop with departments, or an app people move through all day.</p><p><b>Moves:</b> the card itself grows downwards, 300ms, and shrinks in 220ms; the links are there at once, they do not queue.</p><button type="button" class="g-take" data-take="antislop component nav-grows">Copy the command</button></div><div class="g-live">
+<style>
+.c-grows{container-type:inline-size;position:relative;height:36rem;overflow:hidden auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink)}
+.c-grows .hold{position:sticky;top:0;height:0;z-index:2}
+.c-grows header{margin:clamp(8px,1.6cqi,20px);background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),18px);overflow:clip;box-shadow:0 1px 2px color-mix(in oklab,#000 30%,#0000),0 14px 34px -18px color-mix(in oklab,#000 60%,#0000)}
+.c-grows .row{display:flex;align-items:center;gap:var(--space-2);min-height:60px;padding:0 6px 0 var(--space-3)}
+.c-grows .name{margin-right:auto;font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-grows :is(.menu,.go){display:flex;align-items:center;gap:.6em;min-height:48px;padding:0 1.1em;border:0;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap}.c-grows .go{background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink))}
+.c-grows .menu i{position:relative;width:18px;height:10px}.c-grows .menu i::before,.c-grows .menu i::after{content:"";position:absolute;left:0;width:100%;height:2px;background:currentColor;transition:translate .2s var(--ease-move),rotate .2s var(--ease-move)}.c-grows .menu i::after{bottom:0}.c-grows [aria-expanded=true] i::before{translate:0 4px;rotate:45deg}.c-grows [aria-expanded=true] i::after{translate:0 -4px;rotate:-45deg}
+.c-grows .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .22s cubic-bezier(.83,0,.17,1),visibility .22s}.c-grows .open .more{grid-template-rows:1fr;visibility:visible;transition-duration:.3s}
+.c-grows .more>div{min-height:0;overflow:clip}.c-grows .in{display:grid;gap:var(--space-3);padding:var(--space-2) var(--space-3) var(--space-3)}
+.c-grows ul{list-style:none;margin:0;padding:0}.c-grows .big a{display:flex;align-items:center;gap:.5em;min-height:48px;padding:.12em 0;color:inherit;text-decoration:none;font:var(--display-weight) var(--text-4)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-grows .big [aria-current]::before{content:"";flex:none;align-self:center;width:.42em;height:.42em;border-radius:50%;background:var(--accent)}
+.c-grows .small{display:flex;flex-wrap:wrap;gap:0 var(--space-3)}.c-grows .small a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}
+.c-grows :focus-visible{outline:3px solid var(--ink);outline-offset:-4px;border-radius:min(var(--radius-control),10px)}.c-grows:focus-visible{outline:3px solid var(--accent);border-radius:0}
+@container (max-width:26rem){.c-grows .row{gap:0;padding-left:var(--space-2)}.c-grows :is(.menu,.go){padding:0 .8em}}
+@media (hover:hover){.c-grows .big a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}.c-grows .menu:hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}}
+@container (min-width:46rem){.c-grows header{max-width:58rem}.c-grows .in{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}.c-grows .big ul{columns:2;column-gap:var(--space-4)}.c-grows .big li{break-inside:avoid}.c-grows .small{display:grid;justify-content:end}}
+.c-grows .top{display:block;width:100%;height:36rem;object-fit:cover}.c-grows .text{padding:var(--space-5) var(--space-4) var(--space-6);max-width:60ch}.c-grows h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.c-grows .more,.c-grows .menu i::before,.c-grows .menu i::after{transition:none!important}}
+</style>
+<div class="c-grows" tabindex="0" role="region" aria-label="Sample website">
+  <div class="hold"><header><div class="row"><a class="name" href="#/">Matheson</a><button type="button" class="menu" aria-expanded="false" aria-controls="nav-grows-m"><i aria-hidden="true"></i>Menu</button><a class="go" href="#/stay">Stay a night</a></div>
+    <nav class="more" id="nav-grows-m" aria-label="Main"><div><div class="in">
+      <div class="big"><ul><li><a href="#/rooms" aria-current="page">Nine rooms</a></li><li><a href="#/lake">The lake at six</a></li><li><a href="#/table">Supper</a></li><li><a href="#/walks">Walks from here</a></li><li><a href="#/winter">In winter</a></li><li><a href="#/way">Getting here</a></li></ul></div>
+      <div class="small"><a href="tel:01632960131">01632 960 131</a><a href="#/changes">Change a booking</a></div></div></div></nav></header></div>
+  <img class="top" src="../skills/anti-slop-design-pro/assets/pictures/place-7.webp" alt="Mountains mirrored in a still lake at dusk"><div class="text"><h2>Nine rooms, all on the water</h2><p>Six look at the mountains and three at the woods, which is where the owls are. Breakfast is on the jetty until October.</p></div>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-grows')) {
+  const head = r.querySelector('header'), b = r.querySelector('.menu'), set = (on, back) => { head.classList.toggle('open', on); b.setAttribute('aria-expanded', on); if (back) b.focus(); }, on = () => head.classList.contains('open');
+  b.onclick = () => set(!on());
+  r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on()) set(false, true); });
+  document.addEventListener('pointerdown', (e) => { if (on() && !head.contains(e.target)) set(false); });
+  head.addEventListener('focusout', (e) => { if (e.relatedTarget && !head.contains(e.relatedTarget) && !e.relatedTarget.contains(head)) set(false); });
+  // Reading on is an answer too: a real scroll shuts it.
+  let at = 0; r.addEventListener('scroll', () => { if (on() && Math.abs(r.scrollTop - at) > 60) set(false); if (!on()) at = r.scrollTop; }, { passive: true });
+  head.addEventListener('click', (e) => { const a = e.target.closest('.big a'); if (!a) return; for (const x of head.querySelectorAll('.big a')) x.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); set(false); });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-nav-pill"><div class="g-note"><h3>A search row that folds into a pill</h3><p>For travel, homes, tickets: the search is the site, and people go back to change one thing in it.</p><p><b>Not for</b> a site people read; a plain search mark is enough there.</p><p><b>Moves:</b> the row folds as you scroll on and unfolds near the top, 220ms; pressing the pill unfolds it wherever you are.</p><button type="button" class="g-take" data-take="antislop component nav-pill">Copy the command</button></div><div class="g-live">
+<style>
+.c-pill{container-type:inline-size;position:relative;height:34rem;overflow:hidden auto;overscroll-behavior:contain;overflow-anchor:none;background:var(--ground);color:var(--ink)}
+.c-pill .hold{position:sticky;top:0;height:0;z-index:2}
+.c-pill header{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);padding:10px var(--space-3) 14px;background:var(--field);color:var(--field-ink)}
+.c-pill .name{display:flex;align-items:center;min-height:44px;font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-pill form{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr);background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),20px);overflow:clip}
+.c-pill label{display:grid;gap:1px;align-content:center;min-height:62px;padding:.4rem .9rem;font-size:var(--text-1);color:var(--muted);border-bottom:1px solid var(--line)}.c-pill label:first-child{grid-column:1/-1}.c-pill label+label{border-right:1px solid var(--line)}
+.c-pill :is(input,select){width:100%;min-width:0;min-height:26px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:650;font-size:max(16px,var(--text-2));outline:0;appearance:none}.c-pill label:focus-within{box-shadow:inset 0 0 0 3px var(--ink)}
+.c-pill .find{grid-column:1/-1;min-height:52px;border:0;background:var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:650;cursor:pointer}.c-pill .find:focus-visible{outline:3px solid var(--btn-ink,var(--accent-ink));outline-offset:-6px}
+.c-pill .fold{position:absolute;inset:0;display:none;align-items:center;gap:.6rem;width:100%;padding:0 6px 0 1.1rem;border:0;background:var(--surface);color:var(--ink);font:inherit;font-weight:650;text-align:left;cursor:pointer}.c-pill .fold span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c-pill .fold svg{flex:none;margin-left:auto;width:38px;height:38px;padding:10px;border-radius:50%;background:var(--btn-bg,var(--accent));stroke:var(--btn-ink,var(--accent-ink));fill:none;stroke-width:2.4;stroke-linecap:round}
+.c-pill .fold:focus-visible{outline:3px solid var(--ink);outline-offset:-5px;border-radius:25px}
+.c-pill .small form{height:50px;border-radius:25px}.c-pill .small form>:not(.fold){visibility:hidden}.c-pill .small .fold{display:flex}
+@container (min-width:46rem){
+  .c-pill header{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-4);padding:14px var(--space-4)}.c-pill header::after{content:"";width:6rem}
+  .c-pill form{grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.8fr) auto;width:100%;height:68px;margin-inline:auto;transition:width .22s var(--ease-move),height .22s var(--ease-move)}.c-pill label:first-child{grid-column:auto}.c-pill label{border-bottom:0;border-right:1px solid var(--line)}.c-pill .find{grid-column:auto;padding:0 1.6em}
+  .c-pill .small form{width:min(100%,25rem)}
+}
+.c-pill .list{list-style:none;margin:0;padding:15.5rem var(--space-3) var(--space-5);display:grid;gap:var(--space-4)}.c-pill .list img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:min(var(--radius-plate),16px)}.c-pill .list b{display:block;margin-top:.5rem;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch)}
+@container (min-width:46rem){.c-pill .list{grid-template-columns:1fr 1fr;padding:7.5rem var(--space-4) var(--space-5)}}
+@media (prefers-reduced-motion:reduce){.c-pill form{transition:none}}
+</style>
+<div class="c-pill" tabindex="0" role="region" aria-label="Sample website">
+  <div class="hold"><header><a class="name" href="#/">Lakebed</a><form role="search"><label>Where<input name="where" value="Any lake" autocomplete="off"></label><label>From<input name="from" type="date"></label><label>Who<select name="who"><option>1 person</option><option selected>2 people</option><option>3 people</option><option>4 people</option></select></label><button class="find">Look</button><button type="button" class="fold"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button></form></header></div>
+  <ul class="list"><li><img src="../skills/anti-slop-design-pro/assets/pictures/place-1.webp" alt="Red kayaks on a jetty"><b>Jetty hut</b>Sleeps 2, 74 a night</li><li><img src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt="Boathouse under grey mountains"><b>The boathouse</b>Sleeps 11, 40 a bed</li><li><img src="../skills/anti-slop-design-pro/assets/pictures/place-3.webp" alt="Round turquoise lake in a forest"><b>Forester’s room</b>Sleeps 3, 58 a night</li><li><img src="../skills/anti-slop-design-pro/assets/pictures/place-7.webp" alt="Lake at dusk"><b>Matheson</b>Nine rooms, from 96</li></ul>
+</div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-pill')) {
+  const head = r.querySelector('header'), form = r.querySelector('form'), fold = r.querySelector('.fold'), say = fold.querySelector('span'), el = form.elements, lang = document.documentElement.lang || undefined; let held = false;
+  const d = new Date(); d.setDate(d.getDate() + 12); el.from.value = d.toISOString().slice(0, 10); el.from.min = new Date().toISOString().slice(0, 10);
+  const small = (on) => { if (head.classList.contains('small') === on) return; if (on) { const v = el.from.valueAsDate; say.textContent = [el.where.value.trim() || 'Any lake', v ? v.toLocaleDateString(lang, { day: 'numeric', month: 'short', timeZone: 'UTC' }) : 'any day', el.who.value].join(', '); fold.setAttribute('aria-label', `Change the search: ${say.textContent}`); } head.classList.toggle('small', on); };
+  // Two marks, 96 down and 24 up, so it cannot flicker between them.
+  r.addEventListener('scroll', () => { const y = r.scrollTop; if (y < 24) { held = false; small(false); } else if (y > 96 && !held && !form.contains(document.activeElement)) small(true); }, { passive: true });
+  fold.onclick = () => { held = true; small(false); el.where.focus({ preventScroll: true }); el.where.select(); };
+  const shut = (back) => { held = false; if (r.scrollTop > 24) { small(true); if (back) fold.focus({ preventScroll: true }); } };
+  form.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(true); });
+  r.addEventListener('pointerdown', (e) => { if (!head.contains(e.target)) { document.activeElement?.blur?.(); shut(false); } });
+  form.onsubmit = (e) => { e.preventDefault(); shut(true); };
+}
+</script>
+</div></article>
+<article class="g-part" id="part-nav-morph"><div class="g-note"><h3>One panel that changes shape</h3><p>For a product with three to five sides, each with a handful of pages: a bank, a tool, a phone company.</p><p><b>Not for</b> a single level of links, or so many that people need a search.</p><p><b>Moves:</b> opens in 110ms; going to the next word the same panel changes its size and place, 240ms, and nothing shuts in between.</p><button type="button" class="g-take" data-take="antislop component nav-morph">Copy the command</button></div><div class="g-live">
+<style>
+.c-morph{container-type:inline-size;position:relative;min-height:30rem;background:var(--ground);color:var(--ink)}
+.c-morph header{position:relative;z-index:2;display:flex;align-items:center;gap:var(--space-3);min-height:68px;padding:0 var(--space-4);background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.c-morph .name{font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none;margin-right:var(--space-3)}.c-morph .bar{display:flex;list-style:none;margin:0;padding:0}
+.c-morph .bar button{display:flex;align-items:center;gap:.4em;min-height:44px;padding:0 .9em;border:0;border-radius:min(var(--radius-control),12px);background:none;color:inherit;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer}.c-morph .bar button::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.12em}
+.c-morph .bar [aria-expanded=true]{background:color-mix(in oklab,var(--ink) 10%,transparent)}.c-morph .in{margin-left:auto;color:inherit;font-weight:650;min-height:44px;display:flex;align-items:center;text-underline-offset:.25em}
+.c-morph .pan{position:absolute;left:0;top:calc(100% + 8px);width:var(--w,20rem);height:var(--h,12rem);translate:var(--x,0) 0;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),20px);box-shadow:0 0 0 1px var(--line),0 24px 50px -20px color-mix(in oklab,#000 55%,#0000);overflow:clip;visibility:hidden;opacity:0;transition:opacity .15s linear,visibility .15s}
+.c-morph .pan.on{visibility:visible;opacity:1;transition:opacity .11s linear}.c-morph .pan.move{transition:opacity .11s linear,translate .24s var(--ease-move),width .24s var(--ease-move),height .24s var(--ease-move)}
+.c-morph .one{position:absolute;left:0;top:0;width:max-content;max-width:calc(100cqi - 2*var(--space-4));padding:var(--space-3);visibility:hidden;opacity:0;translate:calc(var(--from,0)*24px) 0;transition:opacity .12s linear,translate .24s var(--ease-move),visibility .12s}.c-morph .one.on{visibility:visible;opacity:1;translate:0;transition:opacity .12s linear,translate .24s var(--ease-move)}
+.c-morph .one ul{list-style:none;margin:0;padding:0}.c-morph .one a{display:grid;padding:.6rem .7rem;border-radius:min(var(--radius-control),12px);color:inherit;text-decoration:none;font-weight:650}.c-morph .one small{font-size:var(--text-1);font-weight:400;color:var(--muted)}@media (hover:hover){.c-morph .one a:hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}}
+.c-morph .w2 ul{display:grid;grid-template-columns:15rem 15rem}.c-morph .w3{display:grid;grid-template-columns:13rem 15rem;gap:var(--space-3)}.c-morph .w3 .hot{align-content:end;min-height:11rem;padding:var(--space-3);background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink));font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch)}.c-morph .w3 .hot small{color:inherit;margin-top:.4rem;font:400 var(--text-1)/1.3 var(--font-body)}@media (hover:hover){.c-morph .w3 .hot:hover{background:var(--color-1,var(--accent));text-decoration:underline}}
+.c-morph .w1 ul{width:17rem}
+.c-morph :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.c-morph .text{padding:var(--space-6) var(--space-4);max-width:52ch}.c-morph h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+@container (max-width:46rem){.c-morph header{flex-wrap:wrap;gap:0 var(--space-2);padding:6px var(--space-3)}.c-morph header nav{order:3;width:calc(100% + 1.2em);margin-inline:-.6em}.c-morph .bar button{padding:0 .6em}.c-morph .pan{width:auto;right:0;left:0;translate:none;border-radius:0 0 min(var(--radius-plate),20px) min(var(--radius-plate),20px);top:100%}.c-morph .one{width:100%;max-width:none;padding:var(--space-2)}.c-morph .w2 ul,.c-morph .w3{grid-template-columns:minmax(0,1fr)}.c-morph .w3 .hot{min-height:6rem}}
+@media (prefers-reduced-motion:reduce){.c-morph .pan,.c-morph .pan.on,.c-morph .pan.move,.c-morph .one{transition:none!important}}
+</style>
+<div class="c-morph"><header><a class="name" href="#/">Penny</a>
+  <nav aria-label="Main"><ul class="bar"><li><button type="button" aria-expanded="false" aria-controls="morph-1">Pay</button></li><li><button type="button" aria-expanded="false" aria-controls="morph-2">Save</button></li><li><button type="button" aria-expanded="false" aria-controls="morph-3">For shops</button></li></ul>
+    <div class="pan">
+      <div class="one w1" id="morph-1"><ul><li><a href="#/send">Send money<small>There before you put the phone away</small></a></li><li><a href="#/split">Split a bill<small>Each pays their part, nobody is chased</small></a></li><li><a href="#/card">Your card<small>Freeze it, find it, change the code</small></a></li></ul></div>
+      <div class="one w2" id="morph-2"><ul><li><a href="#/pots">Pots<small>One for rent, one for the boat</small></a></li><li><a href="#/round">Round up<small>The coins from every coffee</small></a></li><li><a href="#/rate">Rates today<small>3.1% while you leave it</small></a></li><li><a href="#/kids">For children<small>From six, with a parent</small></a></li><li><a href="#/fixed">Lock it away<small>One year or three</small></a></li><li><a href="#/safe">How safe is it?<small>What the state covers</small></a></li></ul></div>
+      <div class="one w3" id="morph-3"><a class="hot" href="#/till">A till in your phone<small>1.2% a sale, nothing in a month without one</small></a><ul><li><a href="#/reader">Card readers</a></li><li><a href="#/bills">Send a bill</a></li><li><a href="#/books">For your bookkeeper</a></li><li><a href="#/fees">All fees, on one page</a></li></ul></div>
+    </div></nav><a class="in" href="#/in">Sign in</a></header>
+  <div class="text"><h2>Move along the bar and watch the panel</h2><p>It never shuts between two words, so the eye keeps its place. A mouse opens it after a tenth of a second; a finger or a key at once.</p></div></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-morph')) {
+  const head = r.querySelector('header'), pan = r.querySelector('.pan'), btns = [...r.querySelectorAll('.bar button')], ones = [...r.querySelectorAll('.one')]; let now = -1, t, by;
+  const show = (i) => {
+    clearTimeout(t); if (i === now) return; const was = now; now = i;
+    btns.forEach((b, k) => b.setAttribute('aria-expanded', k === i)); pan.classList.toggle('on', i >= 0); if (i < 0) { ones.forEach((o) => o.classList.remove('on')); return; }
+    // Between two words it glides. From shut it is simply there, in the right place.
+    pan.classList.toggle('move', was >= 0); const o = ones[i], h = head.getBoundingClientRect(), b = btns[i].getBoundingClientRect(), w = o.offsetWidth;
+    pan.style.setProperty('--w', `${w}px`); pan.style.setProperty('--h', `${o.offsetHeight}px`); pan.style.setProperty('--x', `${Math.max(12, Math.min(b.left - h.left - 12, h.width - w - 12))}px`);
+    ones.forEach((x, k) => { x.style.setProperty('--from', was < 0 ? 0 : Math.sign(k - i)); x.classList.toggle('on', k === i); });
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(show, now < 0 ? 100 : 60, i); } });
+    b.addEventListener('pointerdown', (e) => { by = e.pointerType; });
+    b.onclick = (e) => { const byMouse = e.detail && by === 'mouse'; show(now === i && !byMouse ? -1 : i); };
+    b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = btns[(i + d + btns.length) % btns.length]; n.focus(); if (now >= 0) show(btns.indexOf(n)); } if (e.key === 'ArrowDown') { e.preventDefault(); show(i); ones[i].querySelector('a').focus(); } };
+  });
+  head.querySelector('nav').addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(show, 220, -1); } }); pan.addEventListener('pointerenter', () => clearTimeout(t));
+  head.addEventListener('keydown', (e) => { if (e.key === 'Escape' && now >= 0) { const b = btns[now]; show(-1); b.focus(); } });
+  head.querySelector('nav').addEventListener('focusout', (e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !e.relatedTarget.contains(head)) show(-1); });
+  document.addEventListener('pointerdown', (e) => { if (now >= 0 && !head.contains(e.target)) show(-1); });
 }
 </script>
 </div></article>
@@ -1729,10 +1861,93 @@ for (const s of document.querySelectorAll('.c-big')) {
     else if (i >= 0 && to !== undefined) { e.preventDefault(); const t = tops[(to + tops.length) % tops.length]; t.focus(); if (cur && t.matches('button')) show(t); }
     else if (e.key === 'ArrowDown' && btns.includes(tops[i])) { e.preventDefault(); show(tops[i]); sec(tops[i]).querySelector('a').focus(); }
   });
-  nav.addEventListener('focusout', (e) => { if (cur && e.relatedTarget && !cur.parentElement.contains(e.relatedTarget) && !tops.includes(e.relatedTarget)) show(null); });
+  nav.addEventListener('focusout', (e) => { if (cur && e.relatedTarget && !cur.parentElement.contains(e.relatedTarget) && !tops.includes(e.relatedTarget) && !e.relatedTarget.contains(nav)) show(null); });
   // Tabbing on from the last link closes the panel behind you instead of leaving it over the page.
   nav.addEventListener('focusin', (e) => { if (cur && tops.includes(e.target) && e.target !== cur && e.target.matches(':focus-visible') && e.target.matches('a')) show(null); });
   s.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); show(null); } }); // Demo only: real links load real pages.
+}
+</script>
+</div></article>
+<article class="g-part" id="part-nav-index"><div class="g-note"><h3>The whole house on one screen</h3><p>For a museum, a studio, an architect, a magazine: people who like to wander, and pictures worth it.</p><p><b>Not for</b> anywhere people come to do one thing quickly.</p><p><b>Moves:</b> the picture behind changes over 260ms as you pass each name; the index itself comes in 180ms and leaves in 120ms.</p><button type="button" class="g-take" data-take="antislop component nav-index">Copy the command</button></div><div class="g-live">
+<style>
+.c-house{container-type:inline-size;background:var(--ground);color:var(--ink)}
+.c-house header{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding:0 var(--space-4)}.c-house .name{font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-house .open,.c-house-all .shut{min-height:48px;padding:0 .2em;border:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px;cursor:pointer}
+.c-house .under{padding:var(--space-4) var(--space-4) var(--space-5)}.c-house .under p{margin:0;max-width:20ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-house-all{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden auto;overscroll-behavior:contain;opacity:0;transition:opacity .12s linear,display .12s allow-discrete,overlay .12s allow-discrete}
+.c-house-all[open]{opacity:1;transition-duration:.18s}@starting-style{.c-house-all[open]{opacity:0}}.c-house-all::backdrop{background:#000}
+.c-house-all .back{position:fixed;inset:0}.c-house-all .back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .26s linear}.c-house-all .back img.on{opacity:1}
+/* Two veils, so white words hold on any picture. */
+.c-house-all .back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in oklab,#000 82%,#0000),color-mix(in oklab,#000 50%,#0000) 60%,color-mix(in oklab,#000 26%,#0000))}
+.c-house-all .in{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:100%;padding:0 clamp(1rem,4vw,3rem) clamp(1rem,3vw,2rem)}
+.c-house-all .bar{display:flex;align-items:center;justify-content:space-between;min-height:72px}.c-house-all .bar b{font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-house-all ol{list-style:none;align-self:center;margin:0;padding:var(--space-3) 0}.c-house-all li a{display:grid;width:fit-content;grid-template-columns:minmax(0,auto) auto;justify-content:start;align-items:baseline;gap:.6rem 1.2rem;padding:.06em 0;color:inherit;text-decoration:none;font:var(--display-weight) clamp(2.1rem,min(7vw,10.5vh),6rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-house-all li small{font:400 var(--text-2)/1.3 var(--font-body);letter-spacing:0}.c-house-all li a:focus-visible,.c-house-all .shut:focus-visible,.c-house-all .foot a:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-house-all [aria-current]{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+@media (hover:hover){.c-house-all ol:has(a:hover) a:not(:hover,:focus-visible){opacity:.62}}
+.c-house-all .foot{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}.c-house-all .foot a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}
+.c-house .open:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:40rem){.c-house-all li a{grid-template-columns:1fr;gap:0;padding-bottom:.18em}}
+@media (prefers-reduced-motion:reduce){.c-house-all,.c-house-all .back img{transition:none}}
+</style>
+<div class="c-house"><header><a class="name" href="#/">Hall of Things</a><button type="button" class="open" aria-haspopup="dialog">All rooms</button></header><div class="under"><p>Free on the first Sunday. Bring a pencil, not a pen.</p></div>
+  <dialog class="c-house-all" aria-label="All rooms"><div class="back" aria-hidden="true"><img src="../skills/anti-slop-design-pro/assets/pictures/painting.webp" alt="" loading="lazy"><img src="../skills/anti-slop-design-pro/assets/pictures/helmet.webp" alt="" loading="lazy"><img src="../skills/anti-slop-design-pro/assets/pictures/syndics.webp" alt="" loading="lazy"><img src="../skills/anti-slop-design-pro/assets/pictures/poppy-close.webp" alt="" loading="lazy"><img src="../skills/anti-slop-design-pro/assets/pictures/peak.webp" alt="" loading="lazy"></div>
+    <div class="in"><div class="bar"><b>Hall of Things</b><button type="button" class="shut">Shut</button></div>
+      <nav aria-label="Rooms"><ol><li><a href="#/landscape">Big skies <small>Room 1, ground floor</small></a></li><li><a href="#/armour">Steel <small>Room 4, down the stairs</small></a></li><li><a href="#/faces">People at tables <small>Room 7, please do not touch the carpet</small></a></li><li><a href="#/plants">Things that grow <small>Rooms 9 and 10</small></a></li><li><a href="#/roof">The roof <small>When it is dry</small></a></li></ol></nav>
+      <div class="foot"><a href="#/hours">Open until 18:00</a><a href="#/way">Getting here</a><a href="#/step-free">Without stairs</a></div></div></dialog></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-house')) {
+  const d = r.querySelector('dialog'), pics = [...d.querySelectorAll('.back img')], links = [...d.querySelectorAll('ol a')], show = (i) => pics.forEach((p, k) => p.classList.toggle('on', k === i)); let here = 0;
+  r.querySelector('.open').onclick = () => { show(here); d.showModal(); links[here].focus(); pics.forEach((p) => p.decode().catch(() => {})); }; d.querySelector('.shut').onclick = () => d.close();
+  links.forEach((a, i) => { a.addEventListener('pointermove', (e) => { if (e.movementX || e.movementY) show(i); }); a.addEventListener('focus', () => show(i)); a.onclick = () => { here = i; links.forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); d.close(); }; });
+  links[0].setAttribute('aria-current', 'page');
+  d.addEventListener('keydown', (e) => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], i = links.indexOf(document.activeElement); if (n) { e.preventDefault(); links[(Math.max(i, n < 0 ? 0 : -1) + n + links.length) % links.length].focus(); } });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-nav-search"><div class="g-note"><h3>Search is the bar</h3><p>For a shop or an archive with more things than anybody would list, where people know what they want.</p><p><b>Not for</b> fewer than fifty things; show them.</p><p><b>Moves:</b> none while you type, so the answers keep still; the row of departments can be pushed along with a finger.</p><button type="button" class="g-take" data-take="antislop component nav-search">Copy the command</button></div><div class="g-live">
+<style>
+.c-seek{container-type:inline-size;position:relative;min-height:34rem;background:var(--ground);color:var(--ink)}
+.c-seek header{position:relative;z-index:2;background:var(--field);color:var(--field-ink)}
+.c-seek .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);padding:10px var(--space-3)}
+.c-seek .name{display:flex;align-items:center;min-height:44px;font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}.c-seek .bag{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:650;text-underline-offset:.25em}
+.c-seek .box{position:relative;z-index:1;grid-column:1/-1;grid-row:2}.c-seek .box svg{position:absolute;left:16px;top:16px;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.c-seek input{width:100%;height:54px;padding:0 1rem 0 50px;border:0;border-radius:min(var(--radius-control),27px);background:var(--surface);color:var(--ink);font:inherit;font-size:max(16px,var(--text-2));outline-offset:3px}.c-seek input:focus-visible{outline:3px solid var(--field-ink)}.c-seek input::placeholder{color:var(--muted);opacity:1}
+.c-seek .open input{border-radius:min(var(--radius-control),27px) min(var(--radius-control),27px) 0 0}
+.c-seek .hits{position:absolute;inset:100% 0 auto;margin:0;padding:6px;list-style:none;background:var(--surface);color:var(--ink);border-radius:0 0 min(var(--radius-plate),20px) min(var(--radius-plate),20px);box-shadow:0 1px 0 var(--line) inset,0 24px 44px -22px color-mix(in oklab,#000 60%,#0000);max-height:24rem;overflow:auto}
+.c-seek .hits li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:.9rem;min-height:64px;padding:4px .8rem 4px 4px;border-radius:min(var(--radius-control),14px);cursor:pointer}.c-seek .hits img{width:56px;height:56px;object-fit:contain}.c-seek .hits .to{grid-template-columns:minmax(0,1fr);min-height:48px;padding-inline:.8rem;font-weight:650}
+.c-seek .hits [aria-selected=true]{background:color-mix(in oklab,var(--ink) 11%,transparent)}.c-seek .hits small{display:block;color:var(--muted);font-size:var(--text-1)}.c-seek .hits b{font-weight:500}.c-seek .hits mark{background:none;color:inherit;font-weight:750}
+.c-seek .deps{display:flex;gap:2px;margin:0;padding:0 calc(var(--space-3) - .8em) 6px;list-style:none;overflow-x:auto;scrollbar-width:none;mask:linear-gradient(90deg,#0000,#000 var(--l,0px) calc(100% - var(--r,0px)),#0000)}.c-seek .deps a{display:flex;align-items:center;min-height:44px;padding:0 .8em;color:inherit;font-weight:600;text-decoration:none;white-space:nowrap}.c-seek .deps [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em}.c-seek a:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media (hover:hover){.c-seek .deps a:hover{text-decoration:underline;text-underline-offset:.45em}}
+@container (min-width:46rem){.c-seek .row{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-4);padding:14px var(--space-4) 6px}.c-seek .box{grid-column:auto;grid-row:auto}.c-seek .deps{padding-inline:calc(var(--space-4) - .8em)}}
+.c-seek .things{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3);margin:0;padding:var(--space-4) var(--space-3);list-style:none}.c-seek .things img{display:block;width:100%;height:9rem;object-fit:contain;margin-bottom:.5rem}@container (min-width:46rem){.c-seek .things{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:var(--space-4)}.c-seek .things img{height:11rem}}
+.c-seek [hidden]{display:none}
+</style>
+<div class="c-seek"><header><div class="row"><a class="name" href="#/">Attic</a>
+  <form class="box" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input type="text" role="combobox" aria-label="Search 4,120 old things" placeholder="Teapot, chair, violin" aria-expanded="false" aria-controls="nav-search-l" aria-autocomplete="list" autocomplete="off" enterkeyhint="search"><ul class="hits" id="nav-search-l" role="listbox" aria-label="Answers" hidden></ul></form>
+  <a class="bag" href="#/bag">Bag, 2</a></div>
+  <nav aria-label="Departments"><ul class="deps"><li><a href="#/table" aria-current="page">Table</a></li><li><a href="#/sit">To sit on</a></li><li><a href="#/wear">To wear</a></li><li><a href="#/play">To play</a></li><li><a href="#/time">To tell the time</a></li><li><a href="#/show">To look at</a></li><li><a href="#/sale">Chipped, half price</a></li></ul></nav></header>
+  <ul class="things"></ul></div>
+<script type="module">
+const THINGS = [['Teapot with a landscape', 'Naples, about 1795', 340, '../skills/anti-slop-design-pro/assets/pictures/thing-2.webp', 'table porcelain tea pot'], ['Red scroll teapot', 'Chelsea, about 1753', 410, '../skills/anti-slop-design-pro/assets/pictures/thing-9.webp', 'table porcelain tea pot'], ['Pink quilted vase', 'After 1885', 120, '../skills/anti-slop-design-pro/assets/pictures/thing-5.webp', 'glass flowers'], ['Green velvet armchair', 'About 1860', 890, '../skills/anti-slop-design-pro/assets/pictures/thing-7.webp', 'chair sit seat'], ['Violin', 'Cremona, 1669', 9000, '../skills/anti-slop-design-pro/assets/pictures/thing-1.webp', 'play music fiddle'], ['Pocket watch', '1820', 275, '../skills/anti-slop-design-pro/assets/pictures/thing-4.webp', 'clock time gold'], ['Painted fan', '19th century', 95, '../skills/anti-slop-design-pro/assets/pictures/thing-8.webp', 'wear summer paper'], ['Embroidered shoes', 'About 1700', 610, '../skills/anti-slop-design-pro/assets/pictures/thing-3.webp', 'wear silk heels'], ['Steel helmet', 'About 1535', 7400, '../skills/anti-slop-design-pro/assets/pictures/thing-6.webp', 'armour wear']];
+for (const r of document.querySelectorAll('.c-seek')) {
+  const box = r.querySelector('.box'), q = r.querySelector('input'), ul = r.querySelector('.hits'), deps = r.querySelector('.deps'), lang = document.documentElement.lang || undefined, money = (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), safe = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`); let at = -1;
+  r.querySelector('.things').innerHTML = THINGS.slice(0, 4).map(([n, w, p, src]) => `<li><img src="${src}" alt="">${n}<br>${money(p)}</li>`).join('');
+  const mark = (s, t) => { const i = s.toLowerCase().indexOf(t); return i < 0 ? safe(s) : `${safe(s.slice(0, i))}<mark>${safe(s.slice(i, i + t.length))}</mark>${safe(s.slice(i + t.length))}`; };
+  const pick = (i) => { const l = [...ul.children]; at = i; l.forEach((o, k) => o.setAttribute('aria-selected', k === i)); if (i >= 0) { q.setAttribute('aria-activedescendant', l[i].id); l[i].scrollIntoView({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant'); };
+  const open = (on) => { ul.hidden = !on; box.classList.toggle('open', on); q.setAttribute('aria-expanded', on); if (!on) pick(-1); };
+  const find = () => {
+    const t = q.value.trim().toLowerCase(); if (!t) return open(false);
+    // What begins with your letters comes first, then what has them, then what is only related.
+    const hits = THINGS.map((x) => [x, new RegExp(`(^| )${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(x[0]) ? 0 : x[0].toLowerCase().includes(t) ? 1 : x[4].includes(t) ? 2 : 9]).filter((x) => x[1] < 9).sort((a, b) => a[1] - b[1]).slice(0, 4);
+    ul.innerHTML = hits.map(([[n, w, p, src]], i) => `<li role="option" id="nav-search-${i}" aria-selected="false" data-go="#/${n.toLowerCase().replace(/\W+/g, '-')}"><img src="${src}" alt=""><b>${mark(n, t)}<small>${w}</small></b>${money(p)}</li>`).join('') + `<li class="to" role="option" id="nav-search-all" aria-selected="false" data-go="#/search=${encodeURIComponent(t)}">${hits.length ? 'Everything for' : 'Nothing by that name yet. Ask us to look for'} “${safe(q.value.trim())}”</li>`;
+    open(true); pick(-1);
+  };
+  const go = (o) => { location.hash = o.dataset.go; q.value = ''; open(false); };
+  q.oninput = find; q.onfocus = find; ul.onpointerdown = (e) => e.preventDefault(); ul.onclick = (e) => { const o = e.target.closest('li'); if (o) go(o); };
+  q.onkeydown = (e) => { const l = ul.children, n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n && !ul.hidden) { e.preventDefault(); const k = at + n; pick(k >= l.length ? -1 : k < -1 ? l.length - 1 : k); } if (e.key === 'Escape') { if (q.value) { q.value = ''; open(false); } else q.blur(); } };
+  box.onsubmit = (e) => { e.preventDefault(); if (q.value.trim()) go(ul.children[at] || ul.lastChild); }; box.addEventListener('focusout', () => open(false));
+  // The edge fades only where there is more to push to.
+  const edge = () => { deps.style.setProperty('--l', deps.scrollLeft > 2 ? '32px' : '0px'); deps.style.setProperty('--r', deps.scrollLeft + deps.clientWidth < deps.scrollWidth - 2 ? '32px' : '0px'); }; deps.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(deps);
 }
 </script>
 </div></article>
@@ -1971,6 +2186,108 @@ for (const s of document.querySelectorAll('.c-thumb')) {
 }
 </script>
 </div></article>
+<article class="g-part" id="part-nav-one"><div class="g-note"><h3>A thumb bar that makes room for the one thing</h3><p>For ordering, booking, tickets on a phone: four places to go, and one thing they all lead to.</p><p><b>Not for</b> a site without a basket or a booking; a bar with nothing to do in it is only in the way.</p><p><b>Moves:</b> reading on, the marks fold to one and the order takes the width, 240ms; turning back brings them all.</p><button type="button" class="g-take" data-take="antislop component nav-one">Copy the command</button></div><div class="g-live">
+<style>
+.c-onebar{container-type:inline-size;position:relative;height:38rem;overflow:clip;background:var(--ground);color:var(--ink)}
+.c-onebar .page{height:100%;overflow:hidden auto;overscroll-behavior:contain;padding:var(--space-4) var(--space-3) 7rem}.c-onebar h2{margin:0 0 var(--space-3);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-onebar .food{list-style:none;margin:0;padding:0}.c-onebar .food li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--space-3);align-items:center;padding:.8rem 0;border-top:1px solid var(--line)}.c-onebar .food b{font-size:var(--text-2)}.c-onebar .food small{display:block;color:var(--muted);font-size:var(--text-1)}
+.c-onebar .add{min-width:64px;min-height:44px;border:0;border-radius:min(var(--radius-control),22px);box-shadow:inset 0 0 0 1.5px currentColor;background:none;color:inherit;font:inherit;font-weight:650;font-variant-numeric:tabular-nums;cursor:pointer}.c-onebar .add:active{translate:0 1px}.c-onebar .add.has{background:var(--ink);color:var(--ground)}
+.c-onebar .bar{position:absolute;inset:auto 0 max(10px,env(safe-area-inset-bottom));z-index:1;display:flex;gap:6px;width:min(100% - 20px,27rem);height:62px;margin-inline:auto;padding:6px;background:var(--ink);color:var(--ground);border-radius:min(calc(var(--radius-control) + 6px),31px);box-shadow:0 12px 28px -10px color-mix(in oklab,#000 65%,#0000)}
+.c-onebar .bar ul{display:flex;flex:0 1 auto;list-style:none;margin:0;padding:0;width:100%;min-width:0;transition:width .24s var(--ease-move)}.c-onebar .bar li{flex:1 1 0;min-width:0;overflow:clip;transition:flex-grow .24s var(--ease-move),opacity .12s linear,visibility .24s}
+.c-onebar .bar li a{display:grid;justify-items:center;align-content:center;gap:1px;height:50px;min-width:48px;border-radius:min(var(--radius-control),25px);color:inherit;text-decoration:none;font-size:max(11px,.72rem);font-weight:600}.c-onebar .bar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-onebar .bar [aria-current]{background:color-mix(in oklab,var(--ground) 20%,var(--ink))}
+.c-onebar .go{display:flex;align-items:center;justify-content:center;gap:.5em;flex:0 0 auto;min-width:0;width:0;padding:0;border:0;border-radius:min(var(--radius-control),25px);overflow:clip;white-space:nowrap;background:var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:650;font-variant-numeric:tabular-nums;text-decoration:none;visibility:hidden;margin-left:-6px;transition:width .24s var(--ease-move),visibility .24s,margin .24s}
+.c-onebar .some .go{width:7.2rem;visibility:visible;margin-left:0}.c-onebar .some ul{width:calc(100% - 7.2rem - 6px)}.c-onebar .go .long{display:none}
+.c-onebar .some.less ul{width:54px}.c-onebar .some.less .go{width:calc(100% - 60px)}.c-onebar .some.less .go .long{display:inline}.c-onebar .some.less li:not(:has([aria-current])){flex-grow:0;opacity:0;visibility:hidden}
+.c-onebar :focus-visible{outline:3px solid var(--ink);outline-offset:2px}.c-onebar .bar :focus-visible{outline-color:var(--ground);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.c-onebar .bar :is(ul,li,.go){transition:none}}
+</style>
+<div class="c-onebar"><div class="page" tabindex="0" role="region" aria-label="Menu for today"><h2>Until the pot is empty</h2><ul class="food"></ul></div>
+  <nav class="bar" aria-label="Main"><ul>
+    <li><a href="#/today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>Today</a></li>
+    <li><a href="#/week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4"/></svg>Week</a></li>
+    <li><a href="#/way"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Find us</a></li>
+    <li><a href="#/me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4.500 4-6 7.500-6s6.500 1.500 7.500 6"/></svg>You</a></li></ul>
+    <a class="go" href="#/order"><span><span class="long">Order </span><span class="n"></span></span><span class="sum"></span></a></nav></div>
+<script type="module">
+const FOOD = [['Leek and potato', 'With the rye', 6], ['Red lentil', 'Lemon, cumin', 6], ['Fish, whatever came in', 'Haddock today', 9], ['Half and half', 'Two soups, one bowl', 7], ['Rye, two slices', 'Butter on the side', 2], ['Cheese toast', 'From yesterday’s loaf', 5], ['Apple cake', 'Until about three', 4], ['Coffee', 'Refills are free', 2], ['Tea', 'Loose, in a pot', 2], ['Tap water', 'Help yourself', 0]];
+for (const r of document.querySelectorAll('.c-onebar')) {
+  const bar = r.querySelector('.bar'), page = r.querySelector('.page'), food = r.querySelector('.food'), lang = document.documentElement.lang || undefined, money = (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), count = FOOD.map(() => 0);
+  food.innerHTML = FOOD.map(([n, w, p], i) => `<li><span><b>${n}</b><small>${w}, ${p ? money(p) : 'nothing'}</small></span><button type="button" class="add" value="${i}" aria-label="Add ${n}">Add</button></li>`).join('');
+  const less = (on) => bar.classList.toggle('less', on && bar.classList.contains('some'));
+  food.addEventListener('click', (e) => { const b = e.target.closest('.add'); if (!b) return; const i = +b.value; count[i] = (count[i] + 1) % 10; b.textContent = count[i] || 'Add'; b.classList.toggle('has', !!count[i]); b.setAttribute('aria-label', count[i] ? `${FOOD[i][0]}, ${count[i]} in your order, add one` : `Add ${FOOD[i][0]}`); const n = count.reduce((a, c) => a + c, 0); r.querySelector('.n').textContent = n; r.querySelector('.sum').textContent = 'for ' + money(count.reduce((a, c, k) => a + c * FOOD[k][2], 0)); r.querySelector('.go').setAttribute('aria-label', `Order ${n} ${r.querySelector('.sum').textContent}`); bar.classList.toggle('some', n > 0); if (!n) less(false); });
+  let last = 0, went = 0;
+  page.addEventListener('scroll', () => { const y = Math.max(0, Math.min(page.scrollTop, page.scrollHeight - page.clientHeight)), d = y - last; last = y; went = Math.sign(d) === Math.sign(went) ? went + d : d; if (bar.contains(document.activeElement)) return; if (y < 20 || went < -30) less(false); else if (went > 50) less(true); }, { passive: true });
+  bar.addEventListener('focusin', () => less(false)); bar.addEventListener('click', (e) => { const a = e.target.closest('li a'); if (!a) return; bar.querySelectorAll('li a').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-nav-sheet"><div class="g-note"><h3>A menu that comes up to the thumb</h3><p>For a phone site with five to eight pages, read with one hand.</p><p><b>Not for</b> an app with four places people jump between all day; give those the bar with marks.</p><p><b>Moves:</b> comes up in 280ms and follows the finger one to one when you push it down; let go past a third, or fast, and it goes.</p><button type="button" class="g-take" data-take="antislop component nav-sheet">Copy the command</button></div><div class="g-live">
+<style>
+.c-up{container-type:inline-size;position:relative;height:38rem;overflow:clip;background:var(--ground);color:var(--ink)}
+.c-up .page{height:100%;overflow:hidden auto;padding-bottom:6rem}.c-up .page img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.c-up .page div{padding:var(--space-3);max-width:52ch}.c-up h2{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-up .page p{margin:0 0 var(--space-3)}
+.c-up .pill{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:1;translate:-50% 0;display:flex;align-items:center;min-height:56px;padding:0 1.6em;border:0;border-radius:28px;background:var(--ink);color:var(--ground);font:inherit;font-weight:650;font-size:var(--text-2);cursor:pointer;box-shadow:0 8px 22px -6px color-mix(in oklab,#000 60%,#0000)}.c-up .pill:active{translate:-50% 1px}.c-up .pill:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-up .veil{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none;transition:opacity .22s linear}.c-up .veil.on{opacity:.45;pointer-events:auto}
+.c-up .sheet{position:absolute;inset:auto 0 0;z-index:3;max-width:30rem;margin-inline:auto;padding:0 var(--space-3) max(12px,env(safe-area-inset-bottom));background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),26px) min(var(--radius-plate),26px) 0 0;translate:0 100%;visibility:hidden;transition:translate .2s var(--ease-move),visibility .2s;touch-action:none}
+.c-up .sheet.on{translate:0 var(--drag,0px);visibility:visible;transition:translate .28s cubic-bezier(.2,.9,.25,1)}.c-up .sheet.held{transition:none}
+.c-up .grip{display:grid;place-items:center;width:100%;height:32px}.c-up .grip::before{content:"";width:40px;height:5px;border-radius:3px;background:color-mix(in oklab,var(--ink) 35%,var(--surface))}
+.c-up ul{list-style:none;margin:0;padding:0}.c-up li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:58px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch)}.c-up li:first-child a{border-top:0}.c-up li small{font:400 var(--text-1)/1.2 var(--font-body);color:var(--muted)}.c-up [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em;text-decoration-color:var(--accent)}
+.c-up li:last-child a{justify-content:center;margin-top:6px;min-height:56px;border:0;border-radius:min(var(--radius-control),28px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:650}.c-up .sheet :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.c-up .sheet,.c-up .sheet.on,.c-up .veil{transition:none}}
+</style>
+<div class="c-up"><div class="page"><img src="../skills/anti-slop-design-pro/assets/pictures/place-3.webp" alt="A round turquoise lake in a pine forest"><div><h2>The round lake, once around</h2><p>Six kilometres, in the shade until noon. There is one bench, on the far side, and it is usually free.</p><p>Dogs on a lead until the end of July, because of the ducks. The path is wide enough for a pram except for the last stairs.</p><p>If the car park is full, the one at the mill is ten minutes further and has never been full yet.</p></div></div>
+  <button type="button" class="pill" aria-expanded="false" aria-controls="nav-sheet-s">Menu</button><div class="veil"></div>
+  <!-- Most wanted last: that is where the thumb already is. -->
+  <nav class="sheet" id="nav-sheet-s" aria-label="Main"><div class="grip" aria-hidden="true"></div><ul><li><a href="#/about">Who looks after it</a></li><li><a href="#/birds">Birds this month <small>14 seen</small></a></li><li><a href="#/swim">Swimming <small>16° today</small></a></li><li><a href="#/walks" aria-current="page">Walks</a></li><li><a href="#/way">Getting here <small>Bus until 19:10</small></a></li><li><a href="#/park">Pay for parking</a></li></ul></nav></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-up')) {
+  const $ = (s) => r.querySelector(s), pill = $('.pill'), sheet = $('.sheet'), veil = $('.veil'), page = $('.page'); let y0 = 0, past = [], on = false, pid;
+  const set = (v, back) => { on = v; sheet.classList.remove('held'); sheet.style.setProperty('--drag', '0px'); for (const x of [sheet, veil]) x.classList.toggle('on', v); pill.setAttribute('aria-expanded', v); page.inert = v; pill.inert = v; if (v) (sheet.querySelector('[aria-current]') || sheet.querySelector('a')).focus({ preventScroll: true }); else if (back) pill.focus({ preventScroll: true }); };
+  pill.onclick = () => set(true); veil.onclick = () => set(false, true);
+  r.addEventListener('keydown', (e) => { if (!on) return; if (e.key === 'Escape') set(false, true); if (e.key === 'Tab') { const l = [...sheet.querySelectorAll('a')], end = e.shiftKey ? l[0] : l.at(-1); if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? l.at(-1) : l[0]).focus(); } } });
+  sheet.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; if (moved) return e.preventDefault(); sheet.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); set(false, true); });
+  let moved = false;
+  sheet.addEventListener('pointerdown', (e) => { if (!on || e.button) return; pid = e.pointerId; y0 = e.clientY; past = [[e.timeStamp, y0]]; moved = false; });
+  sheet.addEventListener('pointermove', (e) => { if (e.pointerId !== pid) return; const d = e.clientY - y0; if (!moved && Math.abs(d) < 6) return; if (!moved) { moved = true; sheet.setPointerCapture(pid); sheet.classList.add('held'); } past.push([e.timeStamp, e.clientY]); past = past.filter((p) => e.timeStamp - p[0] < 80);
+    // Down follows the finger. Up gives a little and holds.
+    sheet.style.setProperty('--drag', `${d > 0 ? d : -Math.min(14, Math.sqrt(-d))}px`); });
+  const end = (e) => { if (e.pointerId !== pid) return; pid = null; if (!moved) return; const [t, y] = past[0] || [0, 0], v = (e.clientY - y) / Math.max(1, e.timeStamp - t), d = e.clientY - y0; setTimeout(() => { moved = false; }); if (e.type === 'pointerup' && (v > .5 || (d > sheet.offsetHeight / 3 && v > -.2))) set(false, true); else { sheet.classList.remove('held'); sheet.style.setProperty('--drag', '0px'); } };
+  sheet.addEventListener('pointerup', end); sheet.addEventListener('pointercancel', end); sheet.addEventListener('dragstart', (e) => e.preventDefault());
+}
+</script>
+</div></article>
+<article class="g-part" id="part-nav-levels"><div class="g-note"><h3>Down a level and back, on a phone</h3><p>For a shop or a library with departments inside departments, on a small screen.</p><p><b>Not for</b> two levels with a few links; show them all under headings.</p><p><b>Moves:</b> the next level comes from the right and the old one steps back a third, 280ms; back is the same the other way.</p><button type="button" class="g-take" data-take="antislop component nav-levels">Copy the command</button></div><div class="g-live">
+<style>
+.c-levels{container-type:inline-size;position:relative;height:38rem;overflow:clip;background:var(--ground);color:var(--ink)}
+.c-levels>header{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 var(--space-3);background:var(--surface);box-shadow:0 1px 0 var(--line)}.c-levels .name{font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-levels .open{min-height:46px;padding:0 1.2em;border:0;border-radius:min(var(--radius-control),23px);background:var(--ink);color:var(--ground);font:inherit;font-weight:650;cursor:pointer}
+.c-levels .under{padding:var(--space-4) var(--space-3)}.c-levels .under img{display:block;width:100%;height:20rem;object-fit:contain}.c-levels .under p{margin:var(--space-3) 0 0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-levels .all{position:absolute;inset:60px 0 0;z-index:1;overflow:clip;background:var(--surface);visibility:hidden;opacity:0;translate:0 10px;transition:opacity .14s linear,translate .18s var(--ease-out),visibility .14s}.c-levels .all.on{visibility:visible;opacity:1;translate:0;transition:opacity .14s linear,translate .18s var(--ease-out)}
+.c-levels .lev{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface);overflow:hidden auto;overscroll-behavior:contain;transition:translate .28s cubic-bezier(.3,.8,.3,1)}.c-levels .lev:is(.next,.past){transition:translate .28s cubic-bezier(.3,.8,.3,1),visibility .28s}.c-levels .lev.next{translate:100% 0;visibility:hidden}.c-levels .lev.past{translate:-33% 0;visibility:hidden}
+.c-levels .lev .back{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:.6em;width:100%;min-height:52px;padding:0 var(--space-3);border:0;background:var(--surface);color:var(--muted);font:inherit;font-weight:600;text-align:left;cursor:pointer;box-shadow:0 1px 0 var(--line)}.c-levels .back::before{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+.c-levels .lev h3{margin:0;padding:var(--space-3) var(--space-3) var(--space-1);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-levels .lev ul{list-style:none;margin:0;padding:0 var(--space-3) var(--space-3)}
+.c-levels .lev li>*{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem;width:100%;min-height:60px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:var(--text-2);font-weight:600;text-align:left;text-decoration:none;cursor:pointer}.c-levels .lev li>:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}.c-levels .lev li img{width:52px;height:52px;object-fit:contain}.c-levels .lev small{color:var(--muted);font-weight:400;font-size:var(--text-1)}
+.c-levels .lev li button::after{content:"";width:.5em;height:.5em;margin-right:.2em;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}.c-levels :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-levels .open:focus-visible{outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.c-levels .all,.c-levels .lev{transition:none!important}}
+</style>
+<div class="c-levels"><header><a class="name" href="#/">Attic</a><button type="button" class="open" aria-expanded="false" aria-controls="nav-levels-a">Browse</button></header>
+  <div class="under"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-7.webp" alt="A green velvet armchair with gold rope carving"><p>Somebody sat here in 1860. You could be next.</p></div><nav class="all" id="nav-levels-a" aria-label="Departments"></nav></div>
+<script type="module">
+// [name, picture or a few words, what is inside]
+const TREE = [['For the table', '../skills/anti-slop-design-pro/assets/pictures/thing-2.webp', [['Teapots', '31', [['Porcelain', '14'], ['Silver', '9'], ['With a chip', '8, half price']]], ['Plates', '204', [['In sets', '22'], ['One of a kind', '182']]], ['Glasses', '96'], ['Everything for the table', '331']]], ['To sit on', '../skills/anti-slop-design-pro/assets/pictures/thing-7.webp', [['Armchairs', '18'], ['Benches', '7'], ['Stools', '40'], ['Everything to sit on', '65']]], ['To wear', '../skills/anti-slop-design-pro/assets/pictures/thing-3.webp', [['Shoes', '26'], ['Fans', '12'], ['Armour', '3']]], ['To play', '../skills/anti-slop-design-pro/assets/pictures/thing-1.webp', [['Strings', '9'], ['Toys', '88']]], ['To tell the time', '../skills/anti-slop-design-pro/assets/pictures/thing-4.webp', [['Pocket watches', '15'], ['Clocks for the wall', '21']]]];
+for (const r of document.querySelectorAll('.c-levels')) {
+  const all = r.querySelector('.all'), btn = r.querySelector('.open'), under = r.querySelector('.under'), stack = [];
+  const make = (title, list, up) => { const d = document.createElement('div'); d.className = 'lev next'; d.innerHTML = `${up ? `<button type="button" class="back">${up}</button>` : ''}<h3>${title}</h3><ul>${list.map(([n, x, l], i) => `<li>${l ? `<button type="button" value="${i}">${/webp/.test(x) ? `<img src="${x}" alt="">` : ''}<span>${n}${/webp/.test(x) ? '' : ` <small>${x}</small>`}</span></button>` : `<a href="#/${n.toLowerCase().replace(/\W+/g, '-')}">${n}<small>${x}</small></a>`}</li>`).join('')}</ul>`; all.append(d); return { d, title, list }; };
+  const first = (d) => d.querySelector('li>*').focus({ preventScroll: true });
+  const go = (lv) => { const old = stack.at(-1); stack.push(lv); lv.d.offsetWidth; old?.d.classList.add('past'); lv.d.classList.remove('next'); };
+  const back = () => { if (stack.length < 2) return shut(true); const old = stack.pop(), now = stack.at(-1); old.d.classList.add('next'); now.d.classList.remove('past'); now.from?.focus({ preventScroll: true }); setTimeout(() => old.d.remove(), 320); };
+  const shut = (f) => { all.classList.remove('on'); btn.setAttribute('aria-expanded', false); btn.textContent = 'Browse'; under.inert = false; if (f) btn.focus(); };
+  go(make('What are you looking for?', TREE));
+  btn.onclick = () => { if (all.classList.contains('on')) return shut(true); while (stack.length > 1) { stack.pop().d.remove(); } stack[0].d.classList.remove('past'); all.classList.add('on'); btn.setAttribute('aria-expanded', true); btn.textContent = 'Shut'; under.inert = true; first(stack[0].d); };
+  all.addEventListener('click', (e) => { const b = e.target.closest('button'); if (e.target.closest('a')) return shut(true); if (!b) return; if (b.className === 'back') return back(); const now = stack.at(-1), [n, , l] = now.list[+b.value]; now.from = b; const lv = make(n, l, now === stack[0] ? 'All departments' : now.title); go(lv); first(lv.d); });
+  r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && all.classList.contains('on')) { e.stopPropagation(); back(); } });
+}
+</script>
+</div></article>
 <article class="g-part" id="part-nav-path"><div class="g-note"><h3>Where you are, and what is beside it</h3><p>For things kept inside other things, three levels deep or more: buildings, folders, catalogues.</p><p><b>Not for</b> two levels; a link back to the list is enough. Not for steps in a form.</p><p><b>Moves:</b> a list grows out of the name it changes, 150ms; the path itself never moves.</p><button type="button" class="g-take" data-take="antislop component nav-path">Copy the command</button></div><div class="g-live">
 <style>
 .c-path{container-type:inline-size;background:var(--ground);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
@@ -2200,7 +2517,7 @@ for (const s of document.querySelectorAll('.c-cont')) {
     h.tabIndex = -1; h.focus({ preventScroll: true }); s.scrollTo({ top: tops[i] - parseFloat(getComputedStyle(h).scrollMarginTop), behavior: calm.matches ? 'auto' : 'smooth' });
   });
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.ariaExpanded === 'true') { open(false); btn.focus(); } });
-  document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) open(false); }); nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
+  document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) open(false); }); nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && !e.relatedTarget.contains(nav)) open(false); });
 }
 </script>
 </div></article>
@@ -2311,87 +2628,6 @@ q.addEventListener('input', () => { at = 0; draw(); });
 q.addEventListener('keydown', (e) => { const n = list.length, to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (n && to !== undefined) { e.preventDefault(); at = to; draw(); } else if (e.key === 'Enter') { e.preventDefault(); run(at); } });
 ul.addEventListener('pointermove', (e) => { const i = [...ul.children].indexOf(e.target.closest('li')); if (i >= 0 && i !== at) { ul.children[at]?.setAttribute('aria-selected', 'false'); at = i; ul.children[at].setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', `cmd-${at}`); } });
 ul.addEventListener('click', (e) => run([...ul.children].indexOf(e.target.closest('li')))); d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-</script>
-</div></article>
-<article class="g-part" id="part-footer"><div class="g-note"><h3>A page ending worth reaching</h3><p>For the bottom of a site for a business people can ring, write to or visit.</p><p><b>Not for</b> an app screen, or a page whose last thing is a form; let the form be the end.</p><p><b>Moves:</b> none, except the press; the way to reach somebody changes with the hour, never while it is being read.</p><button type="button" class="g-take" data-take="antislop component footer">Copy the command</button></div><div class="g-live">
-<style>
-.c-foot{container-type:inline-size;color:var(--field-ink)}
-.c-foot .blocks{display:grid;grid-template-columns:minmax(0,1fr);background:var(--field)}
-.c-foot :is(h2,h3,p,ul){margin:0;padding:0}
-.c-foot ul{list-style:none}
-.c-foot .ask{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:var(--space-3);padding:var(--space-5) var(--space-3);background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}
-.c-foot h2{max-width:min(14ch,100%);font:var(--display-weight) calc(var(--text-4) * 1.25)/var(--display-leading) var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:break-word}
-.c-foot .ask p{max-width:44ch;text-wrap:pretty}
-.c-foot .do{display:flex;box-sizing:border-box;max-width:100%;align-items:center;min-height:48px;margin-top:var(--space-2);padding:6px var(--space-4);border-radius:var(--radius-control);background:var(--color-1-ink,var(--accent-ink));color:var(--color-1,var(--accent));font-weight:650;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:scale var(--t-press) var(--ease-out)}
-.c-foot .do:active{scale:.98}
-.c-foot .reach{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:var(--space-5);padding:var(--space-5) var(--space-3)}
-.c-foot h3{max-width:38ch;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-foot .ways{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
-.c-foot .ways li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
-.c-foot .ways a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:650;text-underline-offset:.2em;overflow-wrap:anywhere}
-/* The way that works at this hour is as large as its own length allows. */
-.c-foot .ways li:first-child a{flex-basis:100%;font:var(--display-weight) min(calc(var(--text-5) * 1.1),calc(100cqi / var(--long,13) * 1.62))/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;text-decoration:none}
-.c-foot button{min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit;font:inherit;font-weight:650;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-foot button:active{scale:.97}
-.c-foot .ways li:not(:first-child) button{display:none}
-.c-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-5);padding:var(--space-3);background:var(--surface);color:var(--ink)}
-.c-foot .base p{display:flex;align-items:center;min-height:44px}
-.c-foot .base ul{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}
-.c-foot .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}
-.c-foot :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.c-foot .do:focus-visible{outline-color:var(--color-1-ink,var(--accent-ink))}
-@media (hover:hover){.c-foot .ways a:hover,.c-foot .do:hover{text-decoration:underline;text-decoration-thickness:max(2px,.05em)}.c-foot button:hover{background:color-mix(in oklab,currentColor 14%,transparent)}.c-foot .base a:hover{text-decoration-thickness:2px}}
-@container (min-width:52rem){
-.c-foot .blocks{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
-.c-foot .ask{padding:var(--space-5) var(--space-4) var(--space-6)}
-.c-foot .reach{padding:var(--space-5)}
-.c-foot .base{padding:var(--space-3) var(--space-4)}
-}
-@media (prefers-reduced-motion:reduce){.c-foot :is(.do,button){transition:none}}
-</style>
-<footer class="c-foot">
-  <div class="blocks">
-    <div class="ask">
-      <h2>What if the wind gets up?</h2>
-      <p>We look at the forecast at seven each morning. If it is too much for a small boat we ring you before eight, and you take another day or your money back.</p>
-      <a class="do" href="#/book">Choose a day and a boat</a>
-    </div>
-    <div class="reach" data-zone="Europe/London" data-open="9" data-shut="18" data-days-off="1">
-      <h3>Meera or Tom picks up from 9 am to 6 pm, every day but Monday</h3>
-      <ul class="ways">
-        <li data-way="call"><a href="tel:+441632960118">01632 960 118</a><button type="button" aria-live="polite">Copy the number</button></li>
-        <li data-way="write"><a href="mailto:boats@quaylane.example">boats@quaylane.example</a><button type="button" aria-live="polite">Copy the address</button></li>
-      </ul>
-    </div>
-  </div>
-  <div class="base">
-    <p>Quay Lane Boats, the green shed past the ice house</p>
-    <nav aria-label="Before you go"><ul>
-      <li><a href="#/change">Change or cancel a booking</a></li>
-      <li><a href="#/way">How to find the shed</a></li>
-      <li><a href="#/privacy">What we keep about you</a></li>
-    </ul></nav>
-  </div>
-</footer>
-<script type="module">
-for (const r of document.querySelectorAll('.c-foot .reach')) {
-  // The hours are the shop's, so the clock is too, wherever the reader is.
-  const { zone, open, shut, daysOff } = r.dataset, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], off = daysOff.split(',').map(Number), now = new Date();
-  const part = (o, tz) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: tz }).format(now), hour = +part({ hour: 'numeric', hourCycle: 'h23' }, zone), day = days.indexOf(part({ weekday: 'long' }, zone));
-  const clock = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`, away = part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }, zone) !== part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }), there = away ? ', our time' : '';
-  const here = !off.includes(day) && hour >= open && hour < shut; let n = hour < open ? 0 : 1; while (off.includes((day + n) % 7)) n++;
-  const when = `${clock(+open)}${n === 0 ? ' today' : n === 1 ? ' tomorrow' : ` on ${days[(day + n) % 7]}`}`;
-  r.querySelector('h3').textContent = here ? `Meera or Tom picks up until ${clock(+shut)} today${there}` : `The shed is shut. Write now and we answer after ${when}${there}`;
-  const ways = r.querySelector('.ways'); if (!here) ways.prepend(ways.querySelector('[data-way=write]'));
-  for (const li of ways.children) {
-    const a = li.querySelector('a'), b = li.querySelector('button'), was = b.textContent; let t; a.style.setProperty('--long', a.textContent.length);
-    b.addEventListener('click', async () => {
-      b.style.minWidth = `${b.offsetWidth}px`; clearTimeout(t);
-      try { await navigator.clipboard.writeText(a.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(a); b.textContent = 'Selected, now copy it'; }
-      t = setTimeout(() => { b.textContent = was; }, 2200);
-    });
-  }
-}
 </script>
 </div></article></section>
 <section class="g-chapter" id="forms"><header><h2>Forms</h2><p>Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.</p></header>
@@ -4405,6 +4641,232 @@ for (const [k, r] of [...document.querySelectorAll('.c-duty')].entries()) {
   </div>
   <p class="say"><span>These three are samples. Replace them with what real buyers wrote, once they agree.</span><a href="#/pan/reviews?sort=lowest">Read every review, lowest marks first</a></p>
 </section>
+</div></article></section>
+<section class="g-chapter" id="footers"><header><h2>Footers</h2><p>People who reach the end did not find it, or want more. Give them the way to a person, the full list, a question that is really read, or a name to remember. Not forty links in grey.</p></header>
+<article class="g-part" id="part-footer"><div class="g-note"><h3>A page ending worth reaching</h3><p>For the bottom of a site for a business people can ring, write to or visit.</p><p><b>Not for</b> an app screen, or a page whose last thing is a form; let the form be the end.</p><p><b>Moves:</b> none, except the press; the way to reach somebody changes with the hour, never while it is being read.</p><button type="button" class="g-take" data-take="antislop component footer">Copy the command</button></div><div class="g-live">
+<style>
+.c-foot{container-type:inline-size;color:var(--field-ink)}
+.c-foot .blocks{display:grid;grid-template-columns:minmax(0,1fr);background:var(--field)}
+.c-foot :is(h2,h3,p,ul){margin:0;padding:0}
+.c-foot ul{list-style:none}
+.c-foot .ask{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:var(--space-3);padding:var(--space-5) var(--space-3);background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}
+.c-foot h2{max-width:min(14ch,100%);font:var(--display-weight) calc(var(--text-4) * 1.25)/var(--display-leading) var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:break-word}
+.c-foot .ask p{max-width:44ch;text-wrap:pretty}
+.c-foot .do{display:flex;box-sizing:border-box;max-width:100%;align-items:center;min-height:48px;margin-top:var(--space-2);padding:6px var(--space-4);border-radius:var(--radius-control);background:var(--color-1-ink,var(--accent-ink));color:var(--color-1,var(--accent));font-weight:650;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:scale var(--t-press) var(--ease-out)}
+.c-foot .do:active{scale:.98}
+.c-foot .reach{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:var(--space-5);padding:var(--space-5) var(--space-3)}
+.c-foot h3{max-width:38ch;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-foot .ways{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.c-foot .ways li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
+.c-foot .ways a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:650;text-underline-offset:.2em;overflow-wrap:anywhere}
+/* The way that works at this hour is as large as its own length allows. */
+.c-foot .ways li:first-child a{flex-basis:100%;font:var(--display-weight) min(calc(var(--text-5) * 1.1),calc(100cqi / var(--long,13) * 1.62))/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;text-decoration:none}
+.c-foot button{min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit;font:inherit;font-weight:650;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-foot button:active{scale:.97}
+.c-foot .ways li:not(:first-child) button{display:none}
+.c-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-5);padding:var(--space-3);background:var(--surface);color:var(--ink)}
+.c-foot .base p{display:flex;align-items:center;min-height:44px}
+.c-foot .base ul{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}
+.c-foot .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}
+.c-foot :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-foot .do:focus-visible{outline-color:var(--color-1-ink,var(--accent-ink))}
+@media (hover:hover){.c-foot .ways a:hover,.c-foot .do:hover{text-decoration:underline;text-decoration-thickness:max(2px,.05em)}.c-foot button:hover{background:color-mix(in oklab,currentColor 14%,transparent)}.c-foot .base a:hover{text-decoration-thickness:2px}}
+@container (min-width:52rem){
+.c-foot .blocks{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.c-foot .ask{padding:var(--space-5) var(--space-4) var(--space-6)}
+.c-foot .reach{padding:var(--space-5)}
+.c-foot .base{padding:var(--space-3) var(--space-4)}
+}
+@media (prefers-reduced-motion:reduce){.c-foot :is(.do,button){transition:none}}
+</style>
+<footer class="c-foot">
+  <div class="blocks">
+    <div class="ask">
+      <h2>What if the wind gets up?</h2>
+      <p>We look at the forecast at seven each morning. If it is too much for a small boat we ring you before eight, and you take another day or your money back.</p>
+      <a class="do" href="#/book">Choose a day and a boat</a>
+    </div>
+    <div class="reach" data-zone="Europe/London" data-open="9" data-shut="18" data-days-off="1">
+      <h3>Meera or Tom picks up from 9 am to 6 pm, every day but Monday</h3>
+      <ul class="ways">
+        <li data-way="call"><a href="tel:+441632960118">01632 960 118</a><button type="button" aria-live="polite">Copy the number</button></li>
+        <li data-way="write"><a href="mailto:boats@quaylane.example">boats@quaylane.example</a><button type="button" aria-live="polite">Copy the address</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="base">
+    <p>Quay Lane Boats, the green shed past the ice house</p>
+    <nav aria-label="Before you go"><ul>
+      <li><a href="#/change">Change or cancel a booking</a></li>
+      <li><a href="#/way">How to find the shed</a></li>
+      <li><a href="#/privacy">What we keep about you</a></li>
+    </ul></nav>
+  </div>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-foot .reach')) {
+  // The hours are the shop's, so the clock is too, wherever the reader is.
+  const { zone, open, shut, daysOff } = r.dataset, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], off = daysOff.split(',').map(Number), now = new Date();
+  const part = (o, tz) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: tz }).format(now), hour = +part({ hour: 'numeric', hourCycle: 'h23' }, zone), day = days.indexOf(part({ weekday: 'long' }, zone));
+  const clock = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`, away = part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }, zone) !== part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }), there = away ? ', our time' : '';
+  const here = !off.includes(day) && hour >= open && hour < shut; let n = hour < open ? 0 : 1; while (off.includes((day + n) % 7)) n++;
+  const when = `${clock(+open)}${n === 0 ? ' today' : n === 1 ? ' tomorrow' : ` on ${days[(day + n) % 7]}`}`;
+  r.querySelector('h3').textContent = here ? `Meera or Tom picks up until ${clock(+shut)} today${there}` : `The shed is shut. Write now and we answer after ${when}${there}`;
+  const ways = r.querySelector('.ways'); if (!here) ways.prepend(ways.querySelector('[data-way=write]'));
+  for (const li of ways.children) {
+    const a = li.querySelector('a'), b = li.querySelector('button'), was = b.textContent; let t; a.style.setProperty('--long', a.textContent.length);
+    b.addEventListener('click', async () => {
+      b.style.minWidth = `${b.offsetWidth}px`; clearTimeout(t);
+      try { await navigator.clipboard.writeText(a.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(a); b.textContent = 'Selected, now copy it'; }
+      t = setTimeout(() => { b.textContent = was; }, 2200);
+    });
+  }
+}
+</script>
+</div></article>
+<article class="g-part" id="part-foot-place"><div class="g-note"><h3>The place itself, at this hour</h3><p>For somewhere people can go: a hut, a hotel, a harbour café, a museum, a workshop.</p><p><b>Not for</b> a company without a door, or a picture of somewhere else.</p><p><b>Moves:</b> the light on the picture follows the clock there; it changes with the hours, so nobody sees it move.</p><button type="button" class="g-take" data-take="antislop component foot-place">Copy the command</button></div><div class="g-live">
+<style>
+.c-fplace{container-type:inline-size;background:var(--surface);color:var(--ink)}
+.c-fplace .see{position:relative;overflow:clip;aspect-ratio:19/10;background:#000}.c-fplace .see img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 78%}.c-fplace .see>img:first-child{filter:brightness(var(--b,1)) saturate(var(--s,1))}
+.c-fplace .see::before{content:"";position:absolute;inset:0;z-index:1;background:var(--tint,transparent);mix-blend-mode:multiply}
+/* After dark somebody lights the lamps: the same picture, warm, and only where the hut is. */
+.c-fplace .see .lamp{z-index:2;opacity:var(--lamp,0);filter:brightness(.95) sepia(.5) saturate(1.7);mask:radial-gradient(17% 17% at 75% 83%,#000 30%,#0000)}
+.c-fplace .b{display:grid;gap:var(--space-4);padding:clamp(1.25rem,4cqi,3rem)}
+.c-fplace h2{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-fplace h2 b{display:block;font-weight:inherit;font-size:clamp(4rem,17cqi,10rem);line-height:.82;margin-bottom:.12em;font-variant-numeric:lining-nums tabular-nums}
+.c-fplace dl{display:grid;gap:0;margin:0}.c-fplace dl div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--space-2);padding:.65rem 0;border-top:1.5px solid color-mix(in oklab,var(--ink) 26%,transparent)}.c-fplace dt{color:var(--muted)}.c-fplace dd{margin:0}
+.c-fplace a{color:inherit;text-underline-offset:.25em;display:inline-block;padding:.6rem 0;margin:-.6rem 0}.c-fplace a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@container (min-width:46rem){.c-fplace h2 b{font-size:min(13cqi,10rem)}.c-fplace .b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-6);align-items:end}}
+</style>
+<footer class="c-fplace" data-zone="Europe/Rome" data-open="8" data-shut="22">
+  <div class="see"><img src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt="A wooden boathouse on a green lake, grey mountains behind it"><img class="lamp" src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt=""></div>
+  <div class="b"><h2></h2><dl>
+    <div><dt>On foot</dt><dd>40 minutes round the lake from the car park, flat</dd></div>
+    <div><dt>By bus</dt><dd>Line 442, last one back at 19:10</dd></div>
+    <div><dt>Stay</dt><dd><a href="#/beds">Eleven beds, book by noon</a></dd></div>
+    <div><dt>Ring</dt><dd><a href="tel:01632960123">01632 960 123</a></dd></div>
+  </dl></div>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-fplace')) {
+  const { zone, open, shut } = r.dataset, h2 = r.querySelector('h2'), see = r.querySelector('.see');
+  const draw = () => {
+    const now = new Date(), part = (o) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: zone }).format(now), [h, m] = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number), t = h + m / 60;
+    // Sunrise and sunset from the day of the year, good to a quarter of an hour at this latitude (47° north).
+    const day = (now - Date.UTC(now.getUTCFullYear(), 0, 1)) / 864e5, tilt = -.4093 * Math.cos(2 * Math.PI * (day + 10) / 365), half = Math.acos(Math.min(1, Math.max(-1, -Math.tan(47 * Math.PI / 180) * Math.tan(tilt)))) * 12 / Math.PI, noon = 12.2 + (/\+2|CEST/.test(part({ timeZoneName: 'short' })) ? 1 : 0), up = noon - half, down = noon + half;
+    const near = Math.min(Math.abs(t - up), Math.abs(t - down)), light = t > up && t < down, k = light ? Math.min(1, .55 + near * .45) : Math.max(.46, .7 - near * .3);
+    see.style.setProperty('--b', k); see.style.setProperty('--s', light ? 1 : .6); see.style.setProperty('--tint', light ? (near < .8 ? 'oklch(.88 .08 60)' : 'transparent') : 'oklch(.62 .1 265)'); see.style.setProperty('--lamp', !light && t >= open && t < +shut + .5 ? 1 : 0);
+    const sky = light ? (near < .8 ? (t < 12 ? 'the sun is just up' : 'the sun is going down') : 'it is light') : (t < up ? 'it is still dark' : 'it is dark'), doors = t >= open && t < shut ? `the kitchen is open until ${shut}:00` : `the kitchen opens at ${open}:00`;
+    h2.innerHTML = `<b>${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}</b>at the boathouse: ${sky}, and ${doors}`;
+  };
+  draw(); const tick = () => setTimeout(() => { draw(); tick(); }, 60000 - Date.now() % 60000); tick();
+}
+</script>
+</div></article>
+<article class="g-part" id="part-foot-question"><div class="g-note"><h3>The last question</h3><p>For help pages, guides, anything people came to with a question; the page ends by asking whether it worked.</p><p><b>Not for</b> a survey, stars, or a question nobody reads the answers to.</p><p><b>Moves:</b> the side you choose takes the whole width, 340ms, and carries what comes next.</p><button type="button" class="g-take" data-take="antislop component foot-question">Copy the command</button></div><div class="g-live">
+<style>
+.c-flast{container-type:inline-size}
+.c-flast .q{margin:0;padding:clamp(1.25rem,4cqi,3rem) clamp(1rem,4cqi,3rem) var(--space-3);background:var(--ground);color:var(--ink);font:var(--display-weight) clamp(2.2rem,8cqi,5.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-flast .two{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .34s var(--ease-move);min-height:clamp(12rem,34cqi,19rem)}
+.c-flast .two>div{min-width:0;overflow:clip;position:relative;display:grid;background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}.c-flast .two>.no{background:var(--color-2,var(--field));color:var(--color-2-ink,var(--field-ink))}
+.c-flast .two button.pick{display:flex;align-items:end;padding:clamp(1rem,4cqi,3rem);border:0;background:none;color:inherit;font:var(--display-weight) clamp(3rem,13cqi,9rem)/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-align:left;cursor:pointer}
+.c-flast .pick:focus-visible{outline:4px solid currentColor;outline-offset:-10px}.c-flast .pick:active{padding-bottom:calc(clamp(1rem,4cqi,3rem) - 4px)}@media (hover:hover){.c-flast .pick:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}}
+.c-flast .yes-on{grid-template-columns:1fr 0fr}.c-flast .no-on{grid-template-columns:0fr 1fr}
+.c-flast .then{display:grid;gap:var(--space-3);align-content:center;padding:clamp(1.25rem,4cqi,3rem);min-width:min(100cqi,20rem)}.c-flast .two [hidden]{display:none!important}
+.c-flast .then>p{margin:0;max-width:26ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-flast .then form{display:grid;gap:.4rem;max-width:34rem}.c-flast label{font-weight:650}.c-flast .line{display:flex;gap:var(--space-2);flex-wrap:wrap}.c-flast input{flex:1 1 14rem;min-width:0;min-height:48px;padding:0 .9em;border:2px solid currentColor;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;font-size:max(16px,1em)}
+.c-flast .send{min-height:48px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--color-2-ink,var(--field-ink));color:var(--color-2,var(--field));font:inherit;font-weight:650;cursor:pointer}.c-flast .send:active{translate:0 1px}
+.c-flast .back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}.c-flast :is(input,.send,.back):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-flast .base{display:flex;flex-wrap:wrap;gap:0 var(--space-4);padding:var(--space-2) clamp(1rem,4cqi,3rem);background:var(--surface);color:var(--ink)}.c-flast .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}.c-flast .base a:focus-visible{outline:3px solid currentColor}
+@media (prefers-reduced-motion:reduce){.c-flast .two{transition:none}}
+</style>
+<footer class="c-flast">
+  <h2 class="q">Is the tap still dripping?</h2>
+  <div class="two">
+    <div class="yes"><button type="button" class="pick" data-on="yes">No</button><div class="then" hidden><p tabindex="-1">Good. Keep the old washer; the next one is the same size.</p><button type="button" class="back">It started again</button></div></div>
+    <div class="no"><button type="button" class="pick" data-on="no">Yes</button><div class="then" hidden><p tabindex="-1">Then this page is wrong somewhere.</p><form><label for="foot-q">Where did you get stuck?</label><span class="line"><input id="foot-q" required maxlength="300" autocomplete="off"><button class="send">Tell us</button></span></form><button type="button" class="back">Back</button></div></div>
+  </div>
+  <div class="base"><a href="tel:01632960155">Ring a plumber who answers: 01632 960 155</a><a href="#/all">All repairs</a></div>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-flast')) {
+  const two = r.querySelector('.two'), form = r.querySelector('form'), first = r.querySelector('.no .then p'), was = first.textContent;
+  const go = (k) => { two.className = `two ${k ? `${k}-on` : ''}`; for (const d of two.children) { const on = d.classList.contains(k); d.querySelector('.pick').hidden = !!k; d.querySelector('.then').hidden = !on; } };
+  two.addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) { go(b.dataset.on); (b.dataset.on === 'no' ? form.querySelector('input') : b.parentElement.querySelector('.then p')).focus({ preventScroll: true }); } if (e.target.closest('.back')) undo(); });
+  const undo = () => { const k = two.className.includes('no-on') ? 'no' : 'yes'; go(''); form.hidden = false; first.textContent = was; two.querySelector(`[data-on=${k}]`).focus({ preventScroll: true }); };
+  two.addEventListener('keydown', (e) => { if (e.key === 'Escape' && two.className.includes('-on')) undo(); });
+  form.onsubmit = (e) => { e.preventDefault(); form.reset(); form.hidden = true; first.textContent = 'Thank you. Whoever wrote this page reads it tomorrow and mends it.'; first.focus({ preventScroll: true }); };
+}
+</script>
+</div></article>
+<article class="g-part" id="part-foot-all"><div class="g-note"><h3>Everything, in the order people ask for it</h3><p>For a library, a council, a big shop: hundreds of visitors a day who scroll to the end to find a page.</p><p><b>Not for</b> a site with nine pages; the bar at the top already shows them all.</p><p><b>Moves:</b> on a phone a group opens to its own height, 240ms; while you type, what does not match goes away at once.</p><button type="button" class="g-take" data-take="antislop component foot-all">Copy the command</button></div><div class="g-live">
+<style>
+.c-fall{container-type:inline-size;background:var(--surface);color:var(--ink)}
+.c-fall .w{display:grid;gap:var(--space-4);padding:clamp(1.25rem,4cqi,3rem)}
+.c-fall .find{display:grid;gap:.35rem}.c-fall .find label{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-fall .find input{width:100%;max-width:32rem;min-height:52px;padding:0 1rem;border:1.5px solid var(--muted);border-radius:min(var(--radius-control),16px);background:var(--ground);color:var(--ink);font:inherit;font-size:max(16px,var(--text-2))}
+.c-fall .find p{margin:0;min-height:1.5em;color:var(--muted)}
+.c-fall .g{display:grid}.c-fall section{border-top:1.5px solid color-mix(in oklab,var(--ink) 30%,transparent)}
+.c-fall h3{margin:0;font:inherit;font-weight:700}.c-fall h3 button{display:flex;align-items:center;gap:.6em;width:100%;min-height:52px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}.c-fall h3 button::after{content:"";margin-left:auto;width:.55em;height:.55em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.15em;transition:rotate .24s var(--ease-move)}.c-fall h3 [aria-expanded=true]::after{rotate:225deg;translate:0 .1em}
+.c-fall .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s var(--ease-move)}.c-fall .fold ul{min-height:0;overflow:clip;visibility:hidden;transition:visibility .24s}.c-fall .open .fold{grid-template-rows:1fr}.c-fall .open .fold ul{visibility:visible}
+.c-fall ul{list-style:none;margin:0;padding:0}.c-fall li:last-child{padding-bottom:var(--space-2)}.c-fall li a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-underline-offset:.25em}.c-fall mark{background:none;color:inherit;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.c-fall :focus-visible{outline:3px solid var(--ink);outline-offset:2px}.c-fall [hidden]{display:none!important}@media (hover:hover){.c-fall li a:hover{text-decoration:underline}}
+@container (min-width:44rem){
+  .c-fall .g{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--space-4)}.c-fall section{padding-top:.4rem}.c-fall h3 button{pointer-events:none;min-height:40px}.c-fall h3 button::after{display:none}.c-fall .fold{grid-template-rows:1fr}.c-fall .fold ul{visibility:visible}.c-fall li a{min-height:34px}
+}
+@media (prefers-reduced-motion:reduce){.c-fall .fold,.c-fall .fold ul,.c-fall h3 button::after{transition:none}}
+</style>
+<footer class="c-fall"><div class="w">
+  <div class="find"><label for="foot-all-q">What are you after?</label><input id="foot-all-q" type="search" autocomplete="off" enterkeyhint="search"><p role="status"></p></div>
+  <nav class="g" aria-label="All pages"></nav>
+</div></footer>
+<script type="module">
+// Most asked first, in the words people use at the desk.
+const PAGES = [['Borrow', ['Is it in?', 'Keep it longer', 'Book not on the shelf', 'Join the library', 'I lost my card', 'Borrow without coming in']], ['Come in', ['Open today?', 'Which branch is nearest', 'Print and scan', 'A quiet room for an hour', 'Toilets, ramps, parking']], ['For children', ['Story time', 'Help with homework', 'First card, no fines', 'Holiday reading']], ['Learn', ['One to one with a computer', 'English conversation', 'Look for work', 'Trace your family', 'Old newspapers']], ['Money', ['Fines and how to stop them', 'Prices for printing', 'Hire the hall']], ['About us', ['Work here', 'Give us your books', 'What we keep about you', 'Tell us what went wrong']]];
+for (const r of document.querySelectorAll('.c-fall')) {
+  const g = r.querySelector('.g'), q = r.querySelector('input'), say = r.querySelector('[role=status]'), safe = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`), slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+  g.innerHTML = PAGES.map(([t, l], i) => `<section><h3><button type="button" aria-expanded="false" aria-controls="foot-all-${i}">${t}</button></h3><div class="fold"><ul id="foot-all-${i}">${l.map((x) => `<li><a href="#/${slug(x)}">${safe(x)}</a></li>`).join('')}</ul></div></section>`).join('');
+  const groups = [...g.children], open = (s, on) => { s.classList.toggle('open', on); s.querySelector('button').setAttribute('aria-expanded', on || wide); }; let wide = false;
+  g.addEventListener('click', (e) => { const b = e.target.closest('h3 button'); if (b) open(b.closest('section'), !b.closest('section').classList.contains('open')); });
+  // On a wide page every group stands open, and its title is not a control.
+  new ResizeObserver(() => { const now = getComputedStyle(g).gridTemplateColumns.includes(' '); if (now === wide && r.dataset.set) return; r.dataset.set = 1; wide = now; for (const s of groups) { const b = s.querySelector('button'); b.tabIndex = wide ? -1 : 0; open(s, s.classList.contains('open')); } }).observe(r);
+  const find = () => {
+    const t = q.value.trim().toLowerCase(); let n = 0;
+    for (const s of groups) { let some = 0; for (const a of s.querySelectorAll('a')) { const x = a.textContent, i = t ? x.toLowerCase().indexOf(t) : 0, hit = i >= 0; a.parentElement.hidden = !hit; some += hit; a.innerHTML = t && hit ? `${safe(x.slice(0, i))}<mark>${safe(x.slice(i, i + t.length))}</mark>${safe(x.slice(i + t.length))}` : safe(x); } s.hidden = !some; open(s, !!t && !!some); n += some; }
+    say.textContent = !t ? '' : n ? `${n} ${n === 1 ? 'page' : 'pages'}` : 'Nothing by that name. Ask us: 01632 960 140, until six.';
+  };
+  q.oninput = find; q.onkeydown = (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; find(); } if (e.key === 'Enter') { const a = g.querySelector('section:not([hidden]) li:not([hidden]) a'); if (q.value.trim() && a) a.click(); } };
+}
+</script>
+</div></article>
+<article class="g-part" id="part-foot-word"><div class="g-note"><h3>A footer that is mostly the name</h3><p>For a studio, a label, a festival, a small maker: when the name is the last thing to remember.</p><p><b>Not for</b> a shop or a service people come down here to find things in; give those the full list.</p><p><b>Moves:</b> the letters come up from below the edge as the page ends, tied to the scroll, never on a timer.</p><button type="button" class="g-take" data-take="antislop component foot-word">Copy the command</button></div><div class="g-live">
+<style>
+.c-fword{container-type:inline-size;background:var(--field);color:var(--field-ink);overflow:clip}
+.c-fword .top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);padding:clamp(1.5rem,5cqi,4rem) clamp(1rem,4cqi,3rem) 0}
+.c-fword .top p{grid-column:1/-1;margin:0;max-width:24ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-fword ul{list-style:none;margin:0;padding:0}.c-fword a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;overflow-wrap:anywhere}.c-fword a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (hover:hover){.c-fword a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}}
+.c-fword .word{display:flex;justify-content:space-between;margin:clamp(2rem,6cqi,5rem) 0 0;padding:0 clamp(1rem,4cqi,3rem);font:var(--display-weight) 20cqi/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:0;white-space:nowrap;text-box:trim-both cap alphabetic}
+.c-fword .word span{display:block;margin-bottom:-.07em}
+@container (min-width:48rem){.c-fword .top{grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1.6fr) minmax(0,1fr)}.c-fword .top p{grid-column:auto}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .c-fword .word{view-timeline:--fword block}.c-fword .word span{animation:c-fword-up linear both;animation-timeline:--fword;animation-range:entry calc(var(--i)/var(--n)*35%) entry calc(55% + var(--i)/var(--n)*35%)}
+  @keyframes c-fword-up{from{translate:0 85%}}
+}}
+</style>
+<footer class="c-fword">
+  <div class="top"><p>We print on Tuesdays. Come and get ink on your sleeves.</p>
+    <ul aria-label="Work"><li><a href="#/posters">Posters</a></li><li><a href="#/books">Books</a></li><li><a href="#/tickets">Tickets</a></li></ul>
+    <ul aria-label="Come by"><li><a href="#/way">Yard 4, Canal Row</a></li><li><a href="tel:01632960177">01632 960 177</a></li><li><a href="mailto:yard@halfmoon.example">yard@halfmoon.example</a></li></ul>
+    <ul aria-label="Also"><li><a href="#/paper">Which paper?</a></li><li><a href="#/privacy">Privacy</a></li></ul></div>
+  <p class="word" aria-label="Halfmoon">Halfmoon</p>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-fword')) {
+  const w = r.querySelector('.word'), name = w.textContent.trim(); w.setAttribute('role', 'img'); w.style.setProperty('--n', name.length); w.innerHTML = [...name].map((ch, i) => `<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
+  // Any name, any typeface: as large as the page is wide.
+  const fit = () => { const s = getComputedStyle(w), room = w.clientWidth - parseFloat(s.paddingLeft) * 2, now = parseFloat(s.fontSize), sum = [...w.children].reduce((n, e) => n + e.getBoundingClientRect().width, 0); if (sum) w.style.fontSize = `${now * room / sum * .995}px`; };
+  document.fonts.ready.then(fit); let was = 0; new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - was) > 1) { was = e.contentRect.width; requestAnimationFrame(fit); } }).observe(r);
+}
+</script>
 </div></article></section>
 <section class="g-chapter" id="clocks"><header><h2>Clocks</h2><p>Every phone shows the time already. A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.</p></header>
 <article class="g-part" id="part-clock-daylight"><div class="g-note"><h3>How much daylight is left</h3><p>For anything that depends on the light: gardens, walks, building sites, photographers, boats.</p><p><b>Not for</b> places without the visitor’s own position; name the place the sun is worked out for.</p><p><b>Moves:</b> the sun sits where it is and moves about its own width in half an hour; nothing is animated.</p><button type="button" class="g-take" data-take="antislop component clock-daylight">Copy the command</button></div><div class="g-live">

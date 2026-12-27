@@ -1,0 +1,39 @@
+<!--
+id: nav-levels
+title: Down a level and back, on a phone
+use: a shop or a library with departments inside departments, on a small screen
+not: two levels with a few links; show them all under headings
+motion: the next level comes from the right and the old one steps back a third, 280ms; back is the same the other way
+keys: Enter goes in with the focus on the first line, Escape goes one level back, then shuts
+-->
+<style>
+.c-levels{container-type:inline-size;position:relative;height:38rem;overflow:clip;background:var(--ground);color:var(--ink)}
+.c-levels>header{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 var(--space-3);background:var(--surface);box-shadow:0 1px 0 var(--line)}.c-levels .name{font:max(var(--display-weight),600) var(--text-3)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-levels .open{min-height:46px;padding:0 1.2em;border:0;border-radius:min(var(--radius-control),23px);background:var(--ink);color:var(--ground);font:inherit;font-weight:650;cursor:pointer}
+.c-levels .under{padding:var(--space-4) var(--space-3)}.c-levels .under img{display:block;width:100%;height:20rem;object-fit:contain}.c-levels .under p{margin:var(--space-3) 0 0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-levels .all{position:absolute;inset:60px 0 0;z-index:1;overflow:clip;background:var(--surface);visibility:hidden;opacity:0;translate:0 10px;transition:opacity .14s linear,translate .18s var(--ease-out),visibility .14s}.c-levels .all.on{visibility:visible;opacity:1;translate:0;transition:opacity .14s linear,translate .18s var(--ease-out)}
+.c-levels .lev{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface);overflow:hidden auto;overscroll-behavior:contain;transition:translate .28s cubic-bezier(.3,.8,.3,1)}.c-levels .lev:is(.next,.past){transition:translate .28s cubic-bezier(.3,.8,.3,1),visibility .28s}.c-levels .lev.next{translate:100% 0;visibility:hidden}.c-levels .lev.past{translate:-33% 0;visibility:hidden}
+.c-levels .lev .back{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:.6em;width:100%;min-height:52px;padding:0 var(--space-3);border:0;background:var(--surface);color:var(--muted);font:inherit;font-weight:600;text-align:left;cursor:pointer;box-shadow:0 1px 0 var(--line)}.c-levels .back::before{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+.c-levels .lev h3{margin:0;padding:var(--space-3) var(--space-3) var(--space-1);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-levels .lev ul{list-style:none;margin:0;padding:0 var(--space-3) var(--space-3)}
+.c-levels .lev li>*{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem;width:100%;min-height:60px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:var(--text-2);font-weight:600;text-align:left;text-decoration:none;cursor:pointer}.c-levels .lev li>:not(:has(img)){grid-template-columns:minmax(0,1fr) auto}.c-levels .lev li img{width:52px;height:52px;object-fit:contain}.c-levels .lev small{color:var(--muted);font-weight:400;font-size:var(--text-1)}
+.c-levels .lev li button::after{content:"";width:.5em;height:.5em;margin-right:.2em;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}.c-levels :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-levels .open:focus-visible{outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.c-levels .all,.c-levels .lev{transition:none!important}}
+</style>
+<div class="c-levels"><header><a class="name" href="#/">Attic</a><button type="button" class="open" aria-expanded="false" aria-controls="nav-levels-a">Browse</button></header>
+  <div class="under"><img src="pictures/thing-7.webp" alt="A green velvet armchair with gold rope carving"><p>Somebody sat here in 1860. You could be next.</p></div><nav class="all" id="nav-levels-a" aria-label="Departments"></nav></div>
+<script type="module">
+// [name, picture or a few words, what is inside]
+const TREE = [['For the table', 'pictures/thing-2.webp', [['Teapots', '31', [['Porcelain', '14'], ['Silver', '9'], ['With a chip', '8, half price']]], ['Plates', '204', [['In sets', '22'], ['One of a kind', '182']]], ['Glasses', '96'], ['Everything for the table', '331']]], ['To sit on', 'pictures/thing-7.webp', [['Armchairs', '18'], ['Benches', '7'], ['Stools', '40'], ['Everything to sit on', '65']]], ['To wear', 'pictures/thing-3.webp', [['Shoes', '26'], ['Fans', '12'], ['Armour', '3']]], ['To play', 'pictures/thing-1.webp', [['Strings', '9'], ['Toys', '88']]], ['To tell the time', 'pictures/thing-4.webp', [['Pocket watches', '15'], ['Clocks for the wall', '21']]]];
+for (const r of document.querySelectorAll('.c-levels')) {
+  const all = r.querySelector('.all'), btn = r.querySelector('.open'), under = r.querySelector('.under'), stack = [];
+  const make = (title, list, up) => { const d = document.createElement('div'); d.className = 'lev next'; d.innerHTML = `${up ? `<button type="button" class="back">${up}</button>` : ''}<h3>${title}</h3><ul>${list.map(([n, x, l], i) => `<li>${l ? `<button type="button" value="${i}">${/webp/.test(x) ? `<img src="${x}" alt="">` : ''}<span>${n}${/webp/.test(x) ? '' : ` <small>${x}</small>`}</span></button>` : `<a href="#/${n.toLowerCase().replace(/\W+/g, '-')}">${n}<small>${x}</small></a>`}</li>`).join('')}</ul>`; all.append(d); return { d, title, list }; };
+  const first = (d) => d.querySelector('li>*').focus({ preventScroll: true });
+  const go = (lv) => { const old = stack.at(-1); stack.push(lv); lv.d.offsetWidth; old?.d.classList.add('past'); lv.d.classList.remove('next'); };
+  const back = () => { if (stack.length < 2) return shut(true); const old = stack.pop(), now = stack.at(-1); old.d.classList.add('next'); now.d.classList.remove('past'); now.from?.focus({ preventScroll: true }); setTimeout(() => old.d.remove(), 320); };
+  const shut = (f) => { all.classList.remove('on'); btn.setAttribute('aria-expanded', false); btn.textContent = 'Browse'; under.inert = false; if (f) btn.focus(); };
+  go(make('What are you looking for?', TREE));
+  btn.onclick = () => { if (all.classList.contains('on')) return shut(true); while (stack.length > 1) { stack.pop().d.remove(); } stack[0].d.classList.remove('past'); all.classList.add('on'); btn.setAttribute('aria-expanded', true); btn.textContent = 'Shut'; under.inert = true; first(stack[0].d); };
+  all.addEventListener('click', (e) => { const b = e.target.closest('button'); if (e.target.closest('a')) return shut(true); if (!b) return; if (b.className === 'back') return back(); const now = stack.at(-1), [n, , l] = now.list[+b.value]; now.from = b; const lv = make(n, l, now === stack[0] ? 'All departments' : now.title); go(lv); first(lv.d); });
+  r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && all.classList.contains('on')) { e.stopPropagation(); back(); } });
+}
+</script>

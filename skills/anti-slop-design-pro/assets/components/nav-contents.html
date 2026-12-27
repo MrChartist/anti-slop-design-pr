@@ -119,6 +119,6 @@ for (const s of document.querySelectorAll('.c-cont')) {
     h.tabIndex = -1; h.focus({ preventScroll: true }); s.scrollTo({ top: tops[i] - parseFloat(getComputedStyle(h).scrollMarginTop), behavior: calm.matches ? 'auto' : 'smooth' });
   });
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.ariaExpanded === 'true') { open(false); btn.focus(); } });
-  document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) open(false); }); nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
+  document.addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) open(false); }); nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget) && !e.relatedTarget.contains(nav)) open(false); });
 }
 </script>

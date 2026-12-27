@@ -118,7 +118,7 @@ for (const s of document.querySelectorAll('.c-big')) {
     else if (i >= 0 && to !== undefined) { e.preventDefault(); const t = tops[(to + tops.length) % tops.length]; t.focus(); if (cur && t.matches('button')) show(t); }
     else if (e.key === 'ArrowDown' && btns.includes(tops[i])) { e.preventDefault(); show(tops[i]); sec(tops[i]).querySelector('a').focus(); }
   });
-  nav.addEventListener('focusout', (e) => { if (cur && e.relatedTarget && !cur.parentElement.contains(e.relatedTarget) && !tops.includes(e.relatedTarget)) show(null); });
+  nav.addEventListener('focusout', (e) => { if (cur && e.relatedTarget && !cur.parentElement.contains(e.relatedTarget) && !tops.includes(e.relatedTarget) && !e.relatedTarget.contains(nav)) show(null); });
   // Tabbing on from the last link closes the panel behind you instead of leaving it over the page.
   nav.addEventListener('focusin', (e) => { if (cur && tops.includes(e.target) && e.target !== cur && e.target.matches(':focus-visible') && e.target.matches('a')) show(null); });
   s.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); show(null); } }); // Demo only: real links load real pages.

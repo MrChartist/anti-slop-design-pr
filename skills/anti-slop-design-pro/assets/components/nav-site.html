@@ -113,7 +113,7 @@ for (const s of document.querySelectorAll('.c-site')) {
   btn.addEventListener('click', () => open(btn.ariaExpanded !== 'true'));
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.ariaExpanded === 'true') { open(false); btn.focus(); } });
   document.addEventListener('pointerdown', (e) => { if (!head.contains(e.target)) open(false); });
-  rest.addEventListener('focusout', (e) => { if (e.relatedTarget && !s.querySelector('nav').contains(e.relatedTarget)) open(false); });
+  rest.addEventListener('focusout', (e) => { if (e.relatedTarget && !s.querySelector('nav').contains(e.relatedTarget) && !e.relatedTarget.contains(s)) open(false); });
 
   // Demo only: real links load real pages.
   s.addEventListener('click', (e) => {
