@@ -1,0 +1,40 @@
+<!--
+id: drop-panel
+title: A panel that works on what is under it
+use: a few settings people try while watching the result: how a page reads, a map's layers, a chart's dates
+not: settings nobody can see the effect of from here, or more than five
+motion: the panel opens in 120ms from its button; the page answers each touch at once, with nothing in between
+keys: Tab goes through the settings, arrows change one, Escape shuts it and goes back to the button
+-->
+<style>
+.c-reads{container-type:inline-size;position:relative;background:var(--ground);color:var(--ink);min-height:36rem}
+.c-reads .bar{position:relative;display:flex;justify-content:flex-end;padding:var(--space-2) var(--space-3)}
+.c-reads .aa{display:flex;align-items:baseline;gap:.1em;min-height:48px;padding:0 1.1rem;border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font:650 1.35rem/48px var(--font-body);cursor:pointer}.c-reads .aa small{font-size:.95rem}.c-reads .aa[aria-expanded=true]{background:var(--ink);color:var(--ground)}
+.c-reads .aa:focus-visible,.c-reads .pan :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-reads .pan{position:absolute;z-index:2;right:var(--space-3);top:calc(100% - 4px);width:min(21rem,calc(100% - 2*var(--space-3)));box-sizing:border-box;padding:var(--space-3);display:grid;gap:var(--space-3);border-radius:min(var(--radius-plate),22px);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 26px 54px -20px color-mix(in oklab,#000 60%,#0000);transform-origin:calc(100% - 3rem) 0;transition:opacity .12s linear,scale .12s var(--ease-out)}.c-reads .pan[hidden]{display:none}@starting-style{.c-reads .pan{opacity:0;scale:.96}}
+.c-reads fieldset{margin:0;padding:0;border:0;min-width:0}.c-reads legend,.c-reads .l{display:flex;justify-content:space-between;width:100%;margin-bottom:.4rem;padding:0;font-weight:650}.c-reads .l output{font-weight:400;color:var(--muted)}
+.c-reads .set{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.c-reads .set label{position:relative;display:grid;place-items:center;min-height:56px;border-radius:min(var(--radius-control),14px);background:var(--b);color:var(--f);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer}.c-reads .set label:has(:checked){box-shadow:inset 0 0 0 3px var(--ink)}.c-reads .set label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}.c-reads .set input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-reads .set.t label{background:none;color:var(--ink)}.c-reads input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}.c-reads input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--at,50%) 100% no-repeat color-mix(in oklab,var(--ink) 24%,var(--surface))}.c-reads input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:color-mix(in oklab,var(--ink) 24%,var(--surface))}.c-reads input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+.c-reads input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-11px;border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--surface)}.c-reads input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--surface)}
+.c-reads article{background:var(--b,var(--ground));color:var(--f,var(--ink));padding:0 var(--space-3) var(--space-5)}.c-reads .in{max-width:62ch;margin-inline:auto;padding-top:var(--space-2);font:400 var(--size,1.125rem)/var(--lead,1.55) var(--face,var(--font-body))}.c-reads h2{margin:0 0 .5em;font:var(--display-weight) 2.1em/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-reads article p{margin:0 0 1em;hyphens:auto}
+.c-reads .w0{--b:var(--ground);--f:var(--ink)}.c-reads .w1{--b:var(--surface);--f:var(--ink)}.c-reads .w2{--b:var(--ink);--f:var(--ground)}
+@media (prefers-reduced-motion:reduce){.c-reads .pan{transition:none}}
+</style>
+<div class="c-reads"><div class="bar"><button type="button" class="aa" aria-expanded="false" aria-controls="drop-panel-p" aria-label="How it reads"><small>A</small>A</button>
+  <div class="pan" id="drop-panel-p" role="group" aria-label="How it reads" hidden>
+    <fieldset><legend>Ground</legend><div class="set"><label class="w0"><input type="radio" name="drop-panel-g" value="w0" checked>Page</label><label class="w1"><input type="radio" name="drop-panel-g" value="w1">Card</label><label class="w2"><input type="radio" name="drop-panel-g" value="w2">Turned</label></div></fieldset>
+    <fieldset><legend>Letters</legend><div class="set t"><label><input type="radio" name="drop-panel-f" value="var(--font-body)" checked><span>This site’s</span></label><label style="font-family:Georgia,serif"><input type="radio" name="drop-panel-f" value="Georgia,serif">Book</label><label style="font-family:Verdana,sans-serif;font-size:.92em"><input type="radio" name="drop-panel-f" value="Verdana,sans-serif">Wide</label></div></fieldset>
+    <label><span class="l">Size <output></output></span><input type="range" name="size" min="16" max="28" value="18"></label><label><span class="l">Between lines <output></output></span><input type="range" name="lead" min="130" max="200" step="5" value="155"></label></div></div>
+  <article class="w0"><div class="in"><h2>The man who counted lamp posts</h2><p>He began in 1961, on the way to work, because the bus was late. By the time it came he had reached nine, and it seemed a pity to stop.</p><p>There are four thousand two hundred and six in the town. He knows which ones hum. The council has asked him twice for his list, and twice he has given it to them, written out by hand, with a note about number 88.</p><p>Number 88 was moved in the spring of 1974, eleven steps to the left. Nobody has ever told him why.</p></div></article></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-reads')) {
+  const b = r.querySelector('.aa'), pan = r.querySelector('.pan'), a = r.querySelector('article'), st = a.style, KEY = 'how-it-reads', [size, lead] = pan.querySelectorAll('[type=range]');
+  const open = (on, back) => { pan.hidden = !on; b.setAttribute('aria-expanded', on); if (on) pan.querySelector(':checked').focus({ preventScroll: true }); else if (back) b.focus({ preventScroll: true }); };
+  const put = () => { const [g, f] = [...pan.querySelectorAll(':checked')].map((x) => x.value); a.className = g; st.setProperty('--face', f); st.setProperty('--size', `${size.value / 16}rem`); st.setProperty('--lead', lead.value / 100); for (const x of [size, lead]) { x.style.setProperty('--at', `${(x.value - x.min) / (x.max - x.min) * 100}%`); const t = x === size ? `${x.value} px` : `${(x.value / 100).toLocaleString(document.documentElement.lang || undefined)} ×`; x.previousElementSibling.lastChild.textContent = t; x.setAttribute('aria-valuetext', t); } return [g, f, size.value, lead.value]; };
+  // What people set once should be there tomorrow. In a private window it simply is not kept.
+  try { const k = JSON.parse(localStorage.getItem(KEY)); if (k) { for (const x of pan.querySelectorAll('[type=radio]')) if (k.includes(x.value)) x.checked = true; size.value = k[2]; lead.value = k[3]; } } catch { /* nothing kept */ }
+  put(); pan.addEventListener('input', () => { const k = put(); try { localStorage.setItem(KEY, JSON.stringify(k)); } catch { /* private window */ } });
+  b.onclick = () => open(pan.hidden); r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pan.hidden) { e.stopPropagation(); open(false, true); } });
+  document.addEventListener('pointerdown', (e) => { if (!pan.hidden && !pan.contains(e.target) && !b.contains(e.target)) open(false); }); pan.addEventListener('focusout', (e) => { if (e.relatedTarget && !pan.contains(e.relatedTarget) && e.relatedTarget !== b && !e.relatedTarget.contains(pan)) open(false); });
+}
+</script>

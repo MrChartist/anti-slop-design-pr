@@ -1,6 +1,6 @@
 # Every part of a site or an app
 
-Written by `tools/build-list.mjs`; change it there. **99 parts are made**, tested with mouse, keyboard, touch and reduced motion. 131 lines are still to be made, one group at a time.
+Written by `tools/build-list.mjs`; change it there. **104 parts are made**, tested with mouse, keyboard, touch and reduced motion. 126 lines are still to be made, one group at a time.
 
 `antislop component <id>` prints one in your tokens. All of them, working: `docs/guide.html`.
 
@@ -97,15 +97,15 @@ Written by `tools/build-list.mjs`; change it there. **99 parts are made**, teste
 - [ ] Save bar
 - [ ] Edit in place
 
-## Dropdowns (2 of 7)
+## Dropdowns (7 of 7)
 
 - [x] Menu: `menu`
 - [x] Pick one, with search: `pick-one`
-- [ ] Menu inside a menu. From open repos
-- [ ] With pictures and prices. From shops
-- [ ] Who and which account. From apps
-- [ ] Panel with controls. From open repos
-- [ ] Right-click and long press. From open repos
+- [x] Menu inside a menu: `drop-levels`. From open repos
+- [x] With pictures and prices: `drop-picture`. From shops
+- [x] Who and which account: `drop-who`. From apps
+- [x] Panel with controls: `drop-panel`. From open repos
+- [x] Right-click and long press: `drop-press`. From open repos
 
 ## Filters (0 of 4)
 

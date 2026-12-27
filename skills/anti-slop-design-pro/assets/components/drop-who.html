@@ -1,0 +1,39 @@
+<!--
+id: drop-who
+title: Which one am I in
+use: an app where one person looks after several things: households, shops, clubs, clients
+not: one account and nothing to change; put Sign out in the settings
+motion: opens at once and fades in 100ms; changing says so in the bar, where you will look for it
+keys: Enter or Down opens on the one you are in; arrows and letters move; Escape goes back
+-->
+<style>
+.c-which{container-type:inline-size;min-height:33rem;background:var(--ground);color:var(--ink)}
+.c-which header{display:flex;align-items:center;justify-content:space-between;min-height:66px;padding:0 var(--space-3);background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.c-which .now{display:flex;align-items:center;gap:.7rem;min-height:50px;margin-left:-6px;padding:0 .8rem 0 6px;border:0;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.c-which .now::after{content:"";width:.42em;height:.7em;background:linear-gradient(currentColor,currentColor) 0 0/0 0;border:0;clip-path:polygon(50% 0,100% 40%,0 40%,0 60%,100% 60%,50% 100%,0 60%,0 40%);background:currentColor}
+.c-which .now:is(:hover,[aria-expanded=true]){background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-which img{width:38px;height:38px;object-fit:cover;border-radius:min(var(--radius-control),11px)}
+.c-which .name{font:max(var(--display-weight),600) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch)}.c-which small{display:block;color:var(--muted);font:400 var(--text-1)/1.35 var(--font-body)}
+.c-which [popover]{position:fixed;inset:auto;margin:0;width:min(22rem,calc(100vw - 24px));padding:6px;border:0;border-radius:min(var(--radius-plate),20px);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 26px 54px -20px color-mix(in oklab,#000 60%,#0000);opacity:0;transition:opacity .1s linear}.c-which [popover]:popover-open{opacity:1}@starting-style{.c-which [popover]:popover-open{opacity:0}}
+.c-which [role^=menuitem]{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8rem;width:100%;min-height:58px;padding:0 .9rem 0 8px;border:0;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;outline:0}.c-which [role^=menuitem]:is(:hover,:focus){background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-which [role^=menuitem]:focus-visible{box-shadow:inset 0 0 0 3px var(--ink)}
+.c-which .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 .5em;border-radius:13px;background:var(--accent);color:var(--accent-ink);font-size:var(--text-1);font-weight:700;font-variant-numeric:tabular-nums}.c-which [aria-checked=true] .n{background:none;color:inherit}.c-which [aria-checked=true] .n::before{content:"";width:.5em;height:.95em;border:solid currentColor;border-width:0 .2em .2em 0;rotate:42deg;translate:0 -.12em}
+.c-which .n[hidden]{display:none}.c-which .rest{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}.c-which .rest button{grid-template-columns:1fr;min-height:46px;padding:0 .9rem;font-weight:600}
+.c-which .body{padding:var(--space-4) var(--space-3)}.c-which h2{margin:0 0 var(--space-3);max-width:18ch;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-which .body ul{margin:0;padding:0;list-style:none;max-width:34rem}.c-which .body li{padding:.8rem 0;border-top:1px solid var(--line)}
+.c-which .now:focus-visible{outline:3px solid var(--ink);outline-offset:1px}@media (prefers-reduced-motion:reduce){.c-which [popover]{transition:none}}
+</style>
+<div class="c-which"><header><button type="button" class="now" aria-haspopup="menu" aria-expanded="false" aria-controls="drop-who-m"></button></header>
+  <div popover role="menu" id="drop-who-m" aria-label="Your places"><div role="group" aria-label="Go to"></div><div class="rest"><button role="menuitem" tabindex="-1">Add a place</button><button role="menuitem" tabindex="-1">Sign out</button></div></div>
+  <div class="body" aria-live="polite"><h2></h2><ul></ul></div></div>
+<script type="module">
+// [name, what you are there, picture, what waits]
+const PLACES = [['Home', 'You and Ines', 'pictures/thing-7.webp', ['Bins out tonight, both of them', 'The boiler man, Thursday between 8 and 12']], ['Rowing club', 'You keep the keys', 'pictures/place-1.webp', ['Two people want the key on Sunday', 'Boat 4 leaks again', 'Buy tea']], ['Aunt Rosa', 'You help with the post', 'pictures/thing-2.webp', []], ['The allotment', 'Every third week', 'pictures/plate-3.webp', ['It is your week to water']]];
+for (const r of document.querySelectorAll('.c-which')) {
+  const b = r.querySelector('.now'), p = r.querySelector('[popover]'), g = p.querySelector('[role=group]'), h = r.querySelector('h2'), ul = r.querySelector('.body ul'); let at = 0;
+  g.innerHTML = PLACES.map(([n, w, src, l], i) => `<button role="menuitemradio" aria-checked="false" tabindex="-1" value="${i}"><img src="${src}" alt=""><span><span class="name">${n}</span><small>${w}</small></span>${`<span class="n"${l.length ? ` aria-label="${l.length} waiting"` : ' hidden'}>${l.length || ''}</span>`}</button>`).join('');
+  const items = [...p.querySelectorAll('[role^=menuitem]')], go = (i) => items[(i + items.length) % items.length].focus();
+  const set = (i) => { at = i; const [n, , src, l] = PLACES[i]; b.innerHTML = `<img src="${src}" alt=""><span class="name">${n}</span>`; h.textContent = l.length ? `${l.length === 1 ? 'One thing' : `${['', '', 'Two', 'Three'][l.length]} things`} at ${n === 'Home' ? 'home' : n.replace('The', 'the')}` : `Nothing waits at ${n}`; ul.innerHTML = l.map((x) => `<li>${x}</li>`).join(''); for (const x of g.children) { const on = +x.value === i; x.setAttribute('aria-checked', on); const s = x.querySelector('.n'); s.textContent = on ? '' : PLACES[+x.value][3].length || ''; s.hidden = !on && !PLACES[+x.value][3].length; } };
+  const open = (i = at) => { p.showPopover(); const a = b.getBoundingClientRect(); p.style.left = `${Math.max(12, Math.min(a.left, innerWidth - p.offsetWidth - 12))}px`; p.style.top = `${a.bottom + p.offsetHeight + 12 > innerHeight && a.top > p.offsetHeight ? a.top - p.offsetHeight - 6 : a.bottom + 6}px`; go(i); };
+  let was = false; b.onpointerdown = () => { was = p.matches(':popover-open'); }; b.onclick = () => { if (!was) open(); else if (p.matches(':popover-open')) p.hidePopover(); was = false; }; b.onkeydown = (e) => { if (/Arrow(Down|Up)/.test(e.key)) { e.preventDefault(); open(e.key === 'ArrowUp' ? -1 : at); } };
+  p.addEventListener('toggle', (e) => { b.setAttribute('aria-expanded', e.newState === 'open'); if (e.newState === 'closed' && (p.contains(document.activeElement) || document.activeElement === document.body)) b.focus({ preventScroll: true }); });
+  p.onkeydown = (e) => { const i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: -1 }[e.key]; if (to !== undefined) { e.preventDefault(); go(to); } else if (e.key === 'Tab') p.hidePopover(); else if (e.key.length === 1 && /\S/.test(e.key)) [...items.slice(i + 1), ...items.slice(0, i + 1)].find((x) => x.innerText.trim().toLowerCase().startsWith(e.key.toLowerCase()))?.focus(); };
+  p.onclick = (e) => { const x = e.target.closest('button'); if (!x) return; if (x.value) set(+x.value); p.hidePopover(); }; addEventListener('scroll', () => p.matches(':popover-open') && p.hidePopover(), { passive: true, capture: true }); set(0);
+}
+</script>
