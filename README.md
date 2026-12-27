@@ -91,6 +91,10 @@ Nothing is banned. A tell is a weak signal alone, so each has a weight and a pag
 
 Only the floor cannot be argued with: contrast, keyboard, phone width, reduced motion, text that exists without scripts.
 
+![Nine of the working first screens: a word behind a mountain, a Roman head between two words, a jellyfish through the letters, a room of botanical plates, a counting app standing in a poppy field, a painting to walk into, auction lots around a headline, nine doors to nine places, and Muybridge’s horse running through a title](docs/img/first-screens.webp)
+
+Every picture is real and free to use: photographs, museum objects, prints. Who made them: [CREDITS.md](skills/anti-slop-design-pro/assets/pictures/CREDITS.md).
+
 ![Nine of the working parts, each in a different look: boats for hire, a photo story, a swim price picker, lost property, an empty tool library, seats sold, checkboxes and choices, a quote, a sidebar](docs/img/parts.png)
 
 ## It should not hold a better model back
