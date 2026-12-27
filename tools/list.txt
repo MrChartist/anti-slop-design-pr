@@ -108,17 +108,17 @@ Sheet from below | stops at halves | dialog-sheet
 Drawer from the side | |
 Cookie notice | fair, two equal buttons |
 ## H. First screens, or heroes | first | First screens | A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.
-Full picture with type behind the subject | | hero-peak
-Cut-out people or things | | hero-cast
-Pictures in a curved wall | | hero-ring
-Field you walk into | | hero-field
-Something alive that drifts | | hero-drift
-Painting, detail by detail | | hero-painting
-Objects on a table | | hero-objects
-Planet that turns | | hero-planet
-Picture in strips | | hero-strips
-Moving frames | | hero-gallop
-Question or prompt box | | hero-ask
+Full picture with type behind the subject | | *hero-peak
+Cut-out people or things | | *hero-cast
+Pictures in a curved wall | | *hero-ring
+Field you walk into | | *hero-field
+Something alive that drifts | | *hero-drift
+Painting, detail by detail | | *hero-painting
+Objects on a table | | *hero-objects
+Planet that turns | | *hero-planet
+Picture in strips | | *hero-strips
+Moving frames | | *hero-gallop
+Question or prompt box | | *hero-ask
 Landscape with a glass panel | | *hero-view
 Window you look through | train, plane, car | *hero-window
 Product in the middle, light around it | | *hero-light

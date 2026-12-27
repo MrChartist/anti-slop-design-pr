@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 199 finished, 61 work and get the new finish next, 127 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 210 finished, 50 work and get the new finish next, 127 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -143,17 +143,17 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| H1 | Full picture with type behind the subject |  | works, new finish next | `hero-peak` |
-| H2 | Cut-out people or things |  | works, new finish next | `hero-cast` |
-| H3 | Pictures in a curved wall |  | works, new finish next | `hero-ring` |
-| H4 | Field you walk into |  | works, new finish next | `hero-field` |
-| H5 | Something alive that drifts |  | works, new finish next | `hero-drift` |
-| H6 | Painting, detail by detail |  | works, new finish next | `hero-painting` |
-| H7 | Objects on a table |  | works, new finish next | `hero-objects` |
-| H8 | Planet that turns |  | works, new finish next | `hero-planet` |
-| H9 | Picture in strips |  | works, new finish next | `hero-strips` |
-| H10 | Moving frames |  | works, new finish next | `hero-gallop` |
-| H11 | Question or prompt box |  | works, new finish next | `hero-ask` |
+| H1 | Full picture with type behind the subject |  | finished | `hero-peak` |
+| H2 | Cut-out people or things |  | finished | `hero-cast` |
+| H3 | Pictures in a curved wall |  | finished | `hero-ring` |
+| H4 | Field you walk into |  | finished | `hero-field` |
+| H5 | Something alive that drifts |  | finished | `hero-drift` |
+| H6 | Painting, detail by detail |  | finished | `hero-painting` |
+| H7 | Objects on a table |  | finished | `hero-objects` |
+| H8 | Planet that turns |  | finished | `hero-planet` |
+| H9 | Picture in strips |  | finished | `hero-strips` |
+| H10 | Moving frames |  | finished | `hero-gallop` |
+| H11 | Question or prompt box |  | finished | `hero-ask` |
 | H12 | Landscape with a glass panel |  | finished | `hero-view` |
 | H13 | Window you look through | train, plane, car | finished | `hero-window` |
 | H14 | Product in the middle, light around it |  | finished | `hero-light` |

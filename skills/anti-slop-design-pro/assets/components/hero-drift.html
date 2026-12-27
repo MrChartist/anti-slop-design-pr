@@ -18,7 +18,7 @@ picture: jelly.webp
 .c-drift .back{z-index:-1;filter:brightness(.56) saturate(1.15)} /* light falls off away from you; it also keeps the letters readable */.c-drift .front{mask:linear-gradient(158deg,#000 36%,transparent 52%);-webkit-mask:linear-gradient(158deg,#000 36%,transparent 52%)}
 .c-drift .foot{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--space-3) var(--space-5)}
 .c-drift .foot p{margin:0;max-width:32ch;font-size:var(--text-3);line-height:1.35}
-.c-drift a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:#fff;color:#07075c;font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-drift a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:linear-gradient(#fff,#e6e8f6);box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 14px 30px -10px #000030;color:#07075c;font-weight:600;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
 .c-drift a:active{scale:.97}.c-drift a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @container (max-width:47.99rem){.c-drift header span+button+span{display:none}.c-drift h1{align-self:start;margin-top:9cqi;font-size:33cqi}.c-drift .body{width:118cqi;left:56%;top:49.5%;margin:-54cqi 0 0 -59cqi}}
 @media (prefers-reduced-motion:reduce){.c-drift header button{display:none}.c-drift a{transition:none}}

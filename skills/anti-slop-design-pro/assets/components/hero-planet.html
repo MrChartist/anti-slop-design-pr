@@ -17,13 +17,11 @@ picture: saturn.webp
 .c-planet .foot{grid-row:3;display:grid;gap:var(--space-4) var(--space-5);align-items:end}
 .c-planet h1{margin:0 0 var(--space-3);max-width:9ch;font:var(--display-weight) min(12cqi,15svh)/.9 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-planet p{margin:0;max-width:36ch;font-size:var(--text-3);line-height:1.35}
-.c-planet fieldset{display:grid;gap:2px;margin:0;padding:0;border:0}
-.c-planet legend{padding:0;margin-bottom:var(--space-2);font-weight:700}
-.c-planet label{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;min-height:44px;cursor:pointer}
-.c-planet input{appearance:none;color:inherit;background:none;width:22px;height:22px;margin:0;border:2px solid currentColor;border-radius:50%}
-.c-planet input:checked{background:radial-gradient(circle,currentColor 0 5px,transparent 6px)}
-.c-planet input:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.c-planet a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:#efdfae;color:#17130a;font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-planet fieldset{display:grid;gap:4px;margin:0;padding:8px;min-width:13rem;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:rgb(255 255 255/.1);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 0 0 .5px rgb(255 255 255/.2),0 20px 40px -20px #000;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.c-planet legend{float:left;padding:8px 14px 4px;font-weight:600}.c-planet legend+*{clear:both}
+.c-planet label{position:relative;display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:calc(var(--r-m) - 8px);corner-shape:var(--corner);font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.c-planet label:has(:checked){background:linear-gradient(#fbf2d8,#e6d6a6);color:#17130a}
+.c-planet input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-planet label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-planet a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:linear-gradient(#fbf0ca,#e6d299);box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 30px -10px #000;color:#17130a;font-weight:600;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
 .c-planet a:active{scale:.97}.c-planet a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @container (min-width:48rem){.c-planet .foot{grid-template-columns:minmax(0,1fr) auto auto}}
 @container (max-width:47.99rem){.c-planet img{left:58%;top:33%;width:40rem}.c-planet header{margin:calc(-1*var(--space-4));padding:var(--space-4) var(--space-4) 3rem;background:linear-gradient(#000 45%,transparent)}.c-planet h1{font-size:15cqi}}
