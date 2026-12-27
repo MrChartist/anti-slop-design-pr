@@ -380,8 +380,8 @@ function numKeys(data) {
   return keyCount;
 }
 var getParsedType = (data) => {
-  const t = typeof data;
-  switch (t) {
+  const t2 = typeof data;
+  switch (t2) {
     case "undefined":
       return "undefined";
     case "string":
@@ -420,7 +420,7 @@ var getParsedType = (data) => {
       }
       return "object";
     default:
-      throw new Error(`Unknown data type: ${t}`);
+      throw new Error(`Unknown data type: ${t2}`);
   }
 };
 var propertyKeyTypes = /* @__PURE__ */ new Set(["string", "number", "symbol"]);
@@ -720,8 +720,8 @@ function getLengthableOrigin(input) {
   return "unknown";
 }
 function parsedType(data) {
-  const t = typeof data;
-  switch (t) {
+  const t2 = typeof data;
+  switch (t2) {
     case "number": {
       return Number.isNaN(data) ? "nan" : "number";
     }
@@ -738,7 +738,7 @@ function parsedType(data) {
       }
     }
   }
-  return t;
+  return t2;
 }
 function issue(...args) {
   const [iss, input, inst] = args;
@@ -2420,7 +2420,7 @@ function handleCatchall(proms, input, payload, ctx, def, inst, abortEarly) {
   const unrecognized = [];
   const keySet = def.keySet;
   const _catchall = def.catchall._zod;
-  const t = _catchall.def.type;
+  const t2 = _catchall.def.type;
   const optin = _catchall.optin;
   const optout = _catchall.optout;
   let seen = 0;
@@ -2433,11 +2433,11 @@ function handleCatchall(proms, input, payload, ctx, def, inst, abortEarly) {
     if (keySet.has(key))
       continue;
     if (key === "__proto__") {
-      if (t === "never")
+      if (t2 === "never")
         unrecognized.push(key);
       continue;
     }
-    if (t === "never") {
+    if (t2 === "never") {
       unrecognized.push(key);
       continue;
     }
@@ -2912,7 +2912,7 @@ function handleIntersectionResults(result, left, right) {
     if (!collect2(iss, "r"))
       result.issues.push(iss);
   }
-  const bothKeys = [...unrecKeys].filter(([, f2]) => f2.l && f2.r).map(([k]) => k);
+  const bothKeys = [...unrecKeys].filter(([, f3]) => f3.l && f3.r).map(([k]) => k);
   if (bothKeys.length) {
     const aggregated = unrecIssue ? bothKeys.filter((k) => unrecIssue.keys.includes(k)) : [];
     if (aggregated.length)
@@ -3963,8 +3963,8 @@ var $ZodRegistry = class {
     if (p) {
       const pm = { ...this.get(p) ?? {} };
       delete pm.id;
-      const f2 = { ...pm, ...this._map.get(schema) };
-      return Object.keys(f2).length ? f2 : void 0;
+      const f3 = { ...pm, ...this._map.get(schema) };
+      return Object.keys(f3).length ? f3 : void 0;
     }
     return this._map.get(schema);
   }
@@ -5517,7 +5517,7 @@ function stringifyKeyNames(bySchema, json, visited) {
       json = { ...json, [keyword]: mapped };
   }
   const types = Array.isArray(json.type) ? json.type : [json.type];
-  const numericType = !types.includes("string") && types.some((t) => t === "number" || t === "integer");
+  const numericType = !types.includes("string") && types.some((t2) => t2 === "number" || t2 === "integer");
   const values = json.enum ?? (json.const !== void 0 ? [json.const] : void 0);
   if (!numericType && !values?.some((v) => typeof v === "number"))
     return json;
@@ -10100,8 +10100,8 @@ var NOT_IN_ERA$1 = {
   ok: false,
   reason: "not-in-era"
 };
-function toolNeedsLegacyWrap(t) {
-  return isPlainObject$6(t) && isPlainObject$6(t["outputSchema"]) && isNonObjectJsonSchemaRoot(t["outputSchema"]);
+function toolNeedsLegacyWrap(t2) {
+  return isPlainObject$6(t2) && isPlainObject$6(t2["outputSchema"]) && isNonObjectJsonSchemaRoot(t2["outputSchema"]);
 }
 function toNeutralResult(value) {
   return value;
@@ -10151,13 +10151,13 @@ var rev2025Codec = {
   encodeResult(method, result) {
     if (method !== "tools/list") return result;
     const tools = result.tools;
-    if (!Array.isArray(tools) || !tools.some((t) => toolNeedsLegacyWrap(t))) return result;
+    if (!Array.isArray(tools) || !tools.some((t2) => toolNeedsLegacyWrap(t2))) return result;
     return {
       ...result,
-      tools: tools.map((t) => toolNeedsLegacyWrap(t) ? {
-        ...t,
-        outputSchema: wrapOutputSchemaForLegacy(t.outputSchema)
-      } : t)
+      tools: tools.map((t2) => toolNeedsLegacyWrap(t2) ? {
+        ...t2,
+        outputSchema: wrapOutputSchemaForLegacy(t2.outputSchema)
+      } : t2)
     };
   },
   encodeErrorCode: (code) => code === -32002 ? -32602 : code,
@@ -14916,9 +14916,9 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
     return str.replace(/~1/g, "/").replace(/~0/g, "~");
   }
   exports.unescapeJsonPointer = unescapeJsonPointer;
-  function eachItem(xs, f2) {
-    if (Array.isArray(xs)) for (const x of xs) f2(x);
-    else f2(xs);
+  function eachItem(xs, f3) {
+    if (Array.isArray(xs)) for (const x of xs) f3(x);
+    else f3(xs);
   }
   exports.eachItem = eachItem;
   function makeMergeEvaluated({ mergeNames, mergeToName, mergeValues: mergeValues2, resultToName }) {
@@ -14964,10 +14964,10 @@ var require_util = /* @__PURE__ */ __commonJSMin(((exports) => {
   }
   exports.setEvaluated = setEvaluated;
   const snippets = {};
-  function useFunc(gen, f2) {
+  function useFunc(gen, f3) {
     return gen.scopeValue("func", {
-      ref: f2,
-      code: snippets[f2.code] || (snippets[f2.code] = new code_1._Code(f2.code))
+      ref: f3,
+      code: snippets[f3.code] || (snippets[f3.code] = new code_1._Code(f3.code))
     });
   }
   exports.useFunc = useFunc;
@@ -15274,7 +15274,7 @@ var require_dataType = /* @__PURE__ */ __commonJSMin(((exports) => {
     "null"
   ]);
   function coerceToTypes(types, coerceTypes) {
-    return coerceTypes ? types.filter((t) => COERCIBLE.has(t) || coerceTypes === "array" && t === "array") : [];
+    return coerceTypes ? types.filter((t2) => COERCIBLE.has(t2) || coerceTypes === "array" && t2 === "array") : [];
   }
   function coerceData(it, types, coerceTo) {
     const { gen, data, opts } = it;
@@ -15282,7 +15282,7 @@ var require_dataType = /* @__PURE__ */ __commonJSMin(((exports) => {
     const coerced = gen.let("coerced", (0, codegen_1._)`undefined`);
     if (opts.coerceTypes === "array") gen.if((0, codegen_1._)`${dataType} == 'object' && Array.isArray(${data}) && ${data}.length == 1`, () => gen.assign(data, (0, codegen_1._)`${data}[0]`).assign(dataType, (0, codegen_1._)`typeof ${data}`).if(checkDataTypes(types, data, opts.strictNumbers), () => gen.assign(coerced, data)));
     gen.if((0, codegen_1._)`${coerced} !== undefined`);
-    for (const t of coerceTo) if (COERCIBLE.has(t) || t === "array" && opts.coerceTypes === "array") coerceSpecificType(t);
+    for (const t2 of coerceTo) if (COERCIBLE.has(t2) || t2 === "array" && opts.coerceTypes === "array") coerceSpecificType(t2);
     gen.else();
     reportTypeError(it);
     gen.endIf();
@@ -15290,8 +15290,8 @@ var require_dataType = /* @__PURE__ */ __commonJSMin(((exports) => {
       gen.assign(data, coerced);
       assignParentData(it, coerced);
     });
-    function coerceSpecificType(t) {
-      switch (t) {
+    function coerceSpecificType(t2) {
+      switch (t2) {
         case "string":
           gen.elseIf((0, codegen_1._)`${dataType} == "number" || ${dataType} == "boolean"`).assign(coerced, (0, codegen_1._)`"" + ${data}`).elseIf((0, codegen_1._)`${data} === null`).assign(coerced, (0, codegen_1._)`""`);
           return;
@@ -15358,7 +15358,7 @@ var require_dataType = /* @__PURE__ */ __commonJSMin(((exports) => {
       delete types.object;
     } else cond = codegen_1.nil;
     if (types.number) delete types.integer;
-    for (const t in types) cond = (0, codegen_1.and)(cond, checkDataType(t, data, strictNums, correct));
+    for (const t2 in types) cond = (0, codegen_1.and)(cond, checkDataType(t2, data, strictNums, correct));
     return cond;
   }
   exports.checkDataTypes = checkDataTypes;
@@ -16120,8 +16120,8 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
       it.dataTypes = types;
       return;
     }
-    types.forEach((t) => {
-      if (!includesType(it.dataTypes, t)) strictTypesError(it, `type "${t}" not allowed by context "${it.dataTypes.join(",")}"`);
+    types.forEach((t2) => {
+      if (!includesType(it.dataTypes, t2)) strictTypesError(it, `type "${t2}" not allowed by context "${it.dataTypes.join(",")}"`);
     });
     narrowSchemaTypes(it, types);
   }
@@ -16134,20 +16134,20 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
       const rule = rules[keyword];
       if (typeof rule == "object" && (0, applicability_1.shouldUseRule)(it.schema, rule)) {
         const { type } = rule.definition;
-        if (type.length && !type.some((t) => hasApplicableType(ts, t))) strictTypesError(it, `missing type "${type.join(",")}" for keyword "${keyword}"`);
+        if (type.length && !type.some((t2) => hasApplicableType(ts, t2))) strictTypesError(it, `missing type "${type.join(",")}" for keyword "${keyword}"`);
       }
     }
   }
   function hasApplicableType(schTs, kwdT) {
     return schTs.includes(kwdT) || kwdT === "number" && schTs.includes("integer");
   }
-  function includesType(ts, t) {
-    return ts.includes(t) || t === "integer" && ts.includes("number");
+  function includesType(ts, t2) {
+    return ts.includes(t2) || t2 === "integer" && ts.includes("number");
   }
   function narrowSchemaTypes(it, withTypes) {
     const ts = [];
-    for (const t of it.dataTypes) if (includesType(withTypes, t)) ts.push(t);
-    else if (withTypes.includes("integer") && t === "number") ts.push("integer");
+    for (const t2 of it.dataTypes) if (includesType(withTypes, t2)) ts.push(t2);
+    else if (withTypes.includes("integer") && t2 === "number") ts.push("integer");
     it.dataTypes = ts;
   }
   function strictTypesError(it, msg) {
@@ -17192,7 +17192,7 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     serialize: urnuuidSerialize,
     skipNormalize: true
   };
-  const SCHEMES = {
+  const SCHEMES2 = {
     http,
     https,
     ws,
@@ -17200,20 +17200,20 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     urn,
     "urn:uuid": urnuuid
   };
-  Object.setPrototypeOf(SCHEMES, null);
+  Object.setPrototypeOf(SCHEMES2, null);
   function getSchemeHandler(scheme) {
-    return scheme && (SCHEMES[scheme] || SCHEMES[scheme.toLowerCase()]) || void 0;
+    return scheme && (SCHEMES2[scheme] || SCHEMES2[scheme.toLowerCase()]) || void 0;
   }
   module.exports = {
     wsIsSecure,
-    SCHEMES,
+    SCHEMES: SCHEMES2,
     isValidSchemeName,
     getSchemeHandler
   };
 }));
 var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   const { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
-  const { SCHEMES, getSchemeHandler } = require_schemes();
+  const { SCHEMES: SCHEMES2, getSchemeHandler } = require_schemes();
   const VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
   const MALFORMED_SCHEME_ERROR = "URI scheme is malformed.";
   const MALFORMED_HOST_ERROR = "URI host is malformed.";
@@ -17485,7 +17485,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       }
       if (schemeHandler && schemeHandler.parse) {
         schemeHandler.parse(parsed, options);
-        if (schemeHandler === SCHEMES.urn && parsed.nid === void 0) malformedSchemeSpecific = true;
+        if (schemeHandler === SCHEMES2.urn && parsed.nid === void 0) malformedSchemeSpecific = true;
       }
     } else parsed.error = parsed.error || "URI can not be parsed.";
     return {
@@ -17526,7 +17526,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     return malformedAuthorityOrPort || malformedPercentEncoding || malformedSchemeSpecific || malformedHost || malformedScheme ? void 0 : normalized;
   }
   const fastUri = {
-    SCHEMES,
+    SCHEMES: SCHEMES2,
     normalize,
     resolve: resolve5,
     resolveComponent,
@@ -17902,7 +17902,7 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
         type: (0, dataType_1.getJSONTypes)(def.type),
         schemaType: (0, dataType_1.getJSONTypes)(def.schemaType)
       };
-      (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k) => addRule.call(this, k, definition) : (k) => definition.type.forEach((t) => addRule.call(this, k, definition, t)));
+      (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k) => addRule.call(this, k, definition) : (k) => definition.type.forEach((t2) => addRule.call(this, k, definition, t2)));
       return this;
     }
     getKeyword(keyword) {
@@ -18072,7 +18072,7 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
     const post = definition === null || definition === void 0 ? void 0 : definition.post;
     if (dataType && post) throw new Error('keyword with "post" flag cannot have "type"');
     const { RULES: RULES2 } = this;
-    let ruleGroup = post ? RULES2.post : RULES2.rules.find(({ type: t }) => t === dataType);
+    let ruleGroup = post ? RULES2.post : RULES2.rules.find(({ type: t2 }) => t2 === dataType);
     if (!ruleGroup) {
       ruleGroup = {
         type: dataType,
@@ -18532,7 +18532,7 @@ var require_uniqueItems = /* @__PURE__ */ __commonJSMin(((exports) => {
         gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j));
       }
       function canOptimize() {
-        return itemTypes.length > 0 && !itemTypes.some((t) => t === "object" || t === "array");
+        return itemTypes.length > 0 && !itemTypes.some((t2) => t2 === "object" || t2 === "array");
       }
       function loopN(i, j) {
         const item = gen.name("item");
@@ -21228,15 +21228,15 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     return ajv;
   };
   formatsPlugin.get = (name, mode = "full") => {
-    const f2 = (mode === "fast" ? formats_1.fastFormats : formats_1.fullFormats)[name];
-    if (!f2) throw new Error(`Unknown format "${name}"`);
-    return f2;
+    const f3 = (mode === "fast" ? formats_1.fastFormats : formats_1.fullFormats)[name];
+    if (!f3) throw new Error(`Unknown format "${name}"`);
+    return f3;
   };
   function addFormats2(ajv, list, fs, exportName) {
     var _a3;
     var _b;
     (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 || (_b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`);
-    for (const f2 of list) ajv.addFormat(f2, fs[f2]);
+    for (const f3 of list) ajv.addFormat(f3, fs[f3]);
   }
   module.exports = exports = formatsPlugin;
   Object.defineProperty(exports, "__esModule", { value: true });
@@ -22369,7 +22369,7 @@ var McpServer = class {
     return createCompletionResult(await completer(request.params.argument.value, request.params.context));
   }
   async handleResourceCompletion(request, ref) {
-    const template = Object.values(this._registeredResourceTemplates).find((t) => t.resourceTemplate.uriTemplate.toString() === ref.uri);
+    const template = Object.values(this._registeredResourceTemplates).find((t2) => t2.resourceTemplate.uriTemplate.toString() === ref.uri);
     if (!template) {
       if (this._registeredResources[ref.uri]) return EMPTY_COMPLETION_RESULT;
       throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Resource template ${request.params.ref.uri} not found`);
@@ -23917,11 +23917,11 @@ function parse2(input) {
     const h = (parseFloat(p[0]) % 360 + 360) % 360;
     const sat = parseFloat(p[1]) / 100;
     const l = parseFloat(p[2]) / 100;
-    const f2 = (n) => {
+    const f3 = (n) => {
       const k = (n + h / 30) % 12;
       return l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
     };
-    return { rgb: [f2(0), f2(8), f2(4)], a };
+    return { rgb: [f3(0), f3(8), f3(4)], a };
   }
   if (m[1] === "oklch") return { rgb: oklchToRgb({ l: num(p[0]), c: num(p[1], 0.4), h: parseFloat(p[2]) }), a };
   const A = num(p[1], 0.4);
@@ -23946,21 +23946,21 @@ function solve(color, bgHex, target, dir) {
     return contrast(rgb.map((v) => Math.round(v * 255) / 255), bg) >= target;
   };
   if (ok2(color.l) && !dir) return { ...color };
-  let best = null;
+  let best2 = null;
   for (const sign of dir ? [dir] : [-1, 1]) {
     for (let step = 0; step <= 200; step++) {
       const l = color.l + sign * step * 5e-3;
       if (l < 0 || l > 1) break;
       if (ok2(l)) {
-        if (best === null || Math.abs(l - color.l) < Math.abs(best - color.l)) best = l;
+        if (best2 === null || Math.abs(l - color.l) < Math.abs(best2 - color.l)) best2 = l;
         break;
       }
     }
   }
-  return best === null ? null : { ...color, l: best };
+  return best2 === null ? null : { ...color, l: best2 };
 }
 function hueName(h) {
-  const t = [
+  const t2 = [
     [12, "pink-red"],
     [35, "red"],
     [55, "clay / orange"],
@@ -23977,7 +23977,7 @@ function hueName(h) {
     [345, "magenta"],
     [361, "pink-red"]
   ];
-  return t.find(([max]) => h < max)[1];
+  return t2.find(([max]) => h < max)[1];
 }
 
 // skills/anti-slop-design-pro/scripts/lib/grounds.mjs
@@ -24005,7 +24005,7 @@ var GROUNDS = [
     name: "White, coloured ink",
     surface: "white",
     tags: ["plain", "civic", "retail", "health", "tool", "news", "product", "finance"],
-    say: "Pure white paper. All type is one strong hue instead of black; that is the whole palette.",
+    say: "Pure white paper. All type is one strong hue instead of black, so even the small print has colour.",
     make: (h, a) => ({ ground: { l: 1, c: 0, h }, surface: { l: 0.965, c: 0.014, h }, ink: { l: 0.36, c: 0.15, h }, accent: { l: 0.5, c: 0.2, h }, field: { l: 0.88, c: 0.09, h: a } })
   },
   {
@@ -24223,7 +24223,7 @@ var COMPOSITIONS = [
     phone: "Follow one path through the drawing vertically; do not scale the map down.",
     fails: "the diagram is generic boxes and arrows. It has to be this system, this street, this machine.",
     css: `.k svg{position:absolute;inset:0;width:100%;height:100%}.k .t{position:absolute;left:3cqw;top:3cqw;width:34cqw}.k h1{font-size:calc(5cqw*var(--fit))}.k .t p{font-size:1.55cqw;margin:1.2cqw 0 1.6cqw}.k .n{position:absolute;font-size:1.5cqw}.k .n b{display:block;font-size:2.7cqw}`,
-    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H68 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M68 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="68" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(" ")}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[46, 68, 83][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join("")}`
+    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H68 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M68 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="68" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(" ")}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[46, 70, 83][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join("")}`
   },
   {
     id: "two-states",
@@ -24338,13 +24338,92 @@ var COMPOSITIONS = [
 ];
 var compositionById = (id) => COMPOSITIONS.find((c) => c.id === id);
 
+// skills/anti-slop-design-pro/scripts/lib/scheme.mjs
+var SCHEMES = [
+  {
+    id: "one",
+    n: 1,
+    name: "One colour",
+    tags: ["plain", "civic", "news", "read", "publishing", "finance"],
+    say: "One colour, and everything else steps back for it.",
+    jobs: ["whatever matters most"]
+  },
+  {
+    id: "pair",
+    n: 2,
+    name: "Two equals",
+    tags: ["bold", "sport", "product", "retail", "trade", "property", "transport", "tech"],
+    say: "Two colours of the same importance, far apart. They meet at an edge and neither is the garnish.",
+    jobs: ["the place", "the thing in it"]
+  },
+  {
+    id: "neighbours",
+    n: 3,
+    name: "Neighbours",
+    tags: ["fashion", "craft", "home", "food", "warm", "health", "music", "night"],
+    say: "Three colours that sit side by side on the wheel, far apart in lightness. Red on pink on orange: rich, and never a rainbow.",
+    jobs: ["the large area", "the shape on it", "the spark"]
+  },
+  {
+    id: "chord",
+    n: 3,
+    name: "Three with jobs",
+    tags: ["product", "education", "community", "local", "event", "tool", "health", "industrial"],
+    say: "Three unrelated colours, one for each kind of thing on the page: where you are, what you do, what you get.",
+    jobs: ["where you are", "what you do", "what you get"]
+  },
+  {
+    id: "full",
+    n: 5,
+    name: "Full set",
+    tags: ["kids", "play", "india", "culture", "food", "event", "transport", "data", "education", "logistics", "community"],
+    say: "Five colours: one deep, one bright, one pale and two strong. Each belongs to one kind of thing, everywhere it appears.",
+    jobs: ["the first kind", "the second", "the third", "the fourth", "the fifth"]
+  }
+];
+var best = (h) => 0.6 + 0.26 * Math.max(0, Math.cos(Math.min(1, hueDist(h, 98) / 70) * (Math.PI / 2))) - 0.07 * Math.max(0, 1 - hueDist(h, 265) / 50);
+var ROLE = { strong: (h) => ({ l: best(h), c: 0.19 }), deep: (h) => ({ l: hueDist(h, 95) < 40 ? 0.42 : 0.35, c: 0.11 }), bright: (h) => ({ l: Math.max(0.76, best(h) + 0.06), c: 0.17 }), pale: () => ({ l: 0.9, c: 0.07 }) };
+var OFFSETS = { one: [[0]], neighbours: [[0, 34, -28], [0, -36, 30], [0, 40, 72]], chord: [[0, null, 85], [0, null, -70], [0, null, 60]], full: [[0, null, 62, -48, 115], [0, null, 48, 100, -80], [0, null, -60, 80, 130]] };
+var CAST = { one: ["strong"], pair: ["strong", "strong"], neighbours: ["strong", "pale", "bright"], chord: ["strong", "strong", "bright"], full: ["strong", "strong", "bright", "pale", "deep"] };
+var violet = (h) => h > 272 && h < 316;
+function triple(fill, tokens, job = "") {
+  const c = lch(fill);
+  let on = [hex({ l: 0.17, c: Math.min(0.05, c.c * 0.4), h: c.h }), hex({ l: 0.99, c: 0.01, h: c.h })].sort((a, b) => contrast(b, fill) - contrast(a, fill))[0];
+  if (contrast(on, fill) < 4.8) on = contrast("#000000", fill) > contrast("#ffffff", fill) ? "#000000" : "#ffffff";
+  const dark = lch(tokens.ground).l < 0.55;
+  let t2 = { ...c };
+  const ok2 = (x) => contrast(hex(x), tokens.ground) >= 4.55 && contrast(hex(x), tokens.surface) >= 4.55;
+  for (let i = 0; i < 200 && !ok2(t2); i++) t2 = { ...t2, l: t2.l + (dark ? 5e-3 : -5e-3) };
+  if (!ok2(t2)) t2 = lch(tokens.ink);
+  return { fill, ink: on, text: hex(t2), name: hueName(c.h), job };
+}
+function colours(scheme, hue, accent, tokens, rand = () => 0.3) {
+  const list = OFFSETS[scheme.id] || [[0, null]], offs = list[Math.floor(rand() * list.length)], g = lch(tokens.ground), got = [];
+  offs.forEach((o, i) => {
+    let h = o === null ? accent : (hue + o + 360) % 360;
+    if (scheme.n <= 3 && violet(h) && i) h = h < 294 ? 262 : 330;
+    for (let k = 0; k < 8 && got.some((x) => hueDist(x.h, h) < (scheme.id === "neighbours" ? 18 : 28)); k++) h = (h + 23) % 360;
+    const role = !i && g.c > 0.05 ? g.l > 0.55 ? "deep" : "bright" : CAST[scheme.id][i];
+    let c = { ...ROLE[role](h), h };
+    for (let k = 0; k < 60 && contrast(hex(c), tokens.ground) < (CAST[scheme.id][i] === "pale" ? 1.25 : 1.6) && (hueDist(c.h, g.h) < 45 || g.c < 0.05); k++) c = { ...c, l: c.l + (g.l > 0.6 ? -0.01 : 0.01) };
+    got.push(c);
+  });
+  return got.map((c, i) => triple(hex(c), tokens, scheme.jobs[i]));
+}
+function states2(tokens) {
+  const dark = lch(tokens.ground).l < 0.55;
+  const s = (h, c) => triple(hex({ l: dark ? 0.8 : 0.5, c, h }), tokens).text;
+  return { good: s(150, 0.13), careful: s(72, 0.12), wrong: s(27, 0.18) };
+}
+var colourTokens = (list, st) => Object.fromEntries([...list.flatMap((c, i) => [[`color-${i + 1}`, c.fill], [`color-${i + 1}-ink`, c.ink], [`color-${i + 1}-text`, c.text]]), ...Object.entries(st)]);
+
 // skills/anti-slop-design-pro/scripts/lib/houses.mjs
 import { existsSync, readFileSync } from "node:fs";
 function spring(k, z, n = 22) {
   const w = Math.sqrt(k), end = (z < 1 ? 5.4 / z : 7.2) / w, wd = Math.sqrt(Math.max(0, 1 - z * z));
   const at = (s) => {
-    const t = w * s;
-    return z < 1 ? 1 - Math.exp(-z * t) * (Math.cos(wd * t) + z / wd * Math.sin(wd * t)) : 1 - Math.exp(-t) * (1 + t);
+    const t2 = w * s;
+    return z < 1 ? 1 - Math.exp(-z * t2) * (Math.cos(wd * t2) + z / wd * Math.sin(wd * t2)) : 1 - Math.exp(-t2) * (1 + t2);
   };
   const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at(end * i / n).toFixed(3));
   return { curve: `linear(${pts.join(", ")})`, ms: Math.round(end * 1e3 / 10) * 10 };
@@ -24367,6 +24446,8 @@ var HOUSES = [
     text: ["0.875rem", "1.0625rem", "clamp(1.3rem, 1.6vw, 1.75rem)", "clamp(2rem, 3.6vw, 3.5rem)", "clamp(2.75rem, 6.4vw, 6rem)"],
     shape: { id: "capsule and plate", r1: "980px", r2: "28px", border: "0", base: 4 },
     motion: { press: 100, small: 240, panel: 320, out: "cubic-bezier(0, 0, 0.5, 1)", move: "cubic-bezier(0.4, 0, 0.6, 1)", spring: [260, 1] },
+    colours: [["#0071e3", "#2997ff"], ["#ff383c", "#ff4245"], ["#ff8d28", "#ff9230"], ["#34c759", "#30d158"]],
+    colourUse: "The product brings the colour. Each finish or model may own one screen, edge to edge.",
     known: "Size. Silence around the object. A sentence of four words, then a paragraph that proves it.",
     lazy: "Pale grey bands, a centred giant headline over a grey subtitle, a blue pill beside a text link, gradient text, a grid of rounded tiles. It has the packaging and nothing in the box.",
     better: ["Give one object the whole screen and let scrolling turn it, open it or change its light. Use the `stage` part. If there is no object worth that, choose another house.", "One claim per screen, and the figure that proves it, with its footnote.", "Vary the screens: full bleed, then a close crop, then a quiet table. Apple repeats a mood; copies repeat a template."],
@@ -24389,6 +24470,8 @@ var HOUSES = [
     text: ["0.8125rem", "1.0625rem", "1.25rem", "1.75rem", "2.125rem"],
     shape: { id: "capsule and grouped list", r1: "999px", r2: "24px", border: "0", base: 4 },
     motion: { press: 100, small: 200, panel: 350, out: "cubic-bezier(0.32, 0.72, 0, 1)", move: "cubic-bezier(0.32, 0.72, 0, 1)", spring: [220, 0.86] },
+    colours: [["#0088ff", "#0091ff"], ["#34c759", "#30d158"], ["#ff8d28", "#ff9230"], ["#ff383c", "#ff4245"]],
+    colourUse: "System colours, one kind each (a calendar, a list, a transit line), beside the tint that means \u201Ctap\u201D.",
     known: "A large title that shrinks into the bar. Grouped rows. A sheet that follows the finger. The tab bar floating over what scrolls beneath.",
     lazy: "A two-colour gradient card on top, three coloured stat tiles, glass on everything, a row of icons in tinted squares, and a drawn phone around it.",
     better: ["Rows, not cards. A row says one thing, opens one thing, and can be swiped or held.", "Glass only on the layer that floats: tab bar, toolbar, one or two controls over content. Never on rows, never on glass.", "Read `references/apple.md` before writing Swift. On the web, get the behaviour right (sheet, large title, safe areas, 16px fields) and skip the drawn status bar."],
@@ -24411,6 +24494,8 @@ var HOUSES = [
     text: ["0.75rem", "0.875rem", "1.0625rem", "1.375rem", "1.625rem"],
     shape: { id: "small control, concentric plate", r1: "8px", r2: "14px", border: "0", base: 3 },
     motion: { press: 60, small: 120, panel: 220, out: "cubic-bezier(0.25, 0.8, 0.3, 1)", move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [420, 1] },
+    colours: [["#0088ff", "#0091ff"], ["#34c759", "#30d158"], ["#ff8d28", "#ff9230"], ["#ff383c", "#ff4245"]],
+    colourUse: "Tags, calendars and folders carry colour. The window stays neutral.",
     known: "Sidebar, list, detail. Selection that is a full row of colour. A toolbar of few things. Panels that open where they are used.",
     lazy: "A window with three coloured dots drawn around a web page, blur behind everything, a Dock.",
     better: ["Three panes that people can resize, with selection that survives going away and coming back.", "Arrow keys, type to select, Command K, and a context menu on everything that has actions. Use `command-palette` and `menu`.", "13 to 14px text, 28 to 32px rows. Density is the point; do not space it out like a landing page."],
@@ -24434,6 +24519,8 @@ var HOUSES = [
     text: ["0.875rem", "1rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.5rem)", "clamp(2.5rem, 5.6vw, 4.75rem)"],
     shape: { id: "full button, 28px plate", r1: "999px", r2: "28px", border: "0", base: 4 },
     motion: { press: 100, small: 150, panel: 300, out: "cubic-bezier(0.05, 0.7, 0.1, 1)", move: "cubic-bezier(0.2, 0, 0, 1)", spring: [700, 0.9] },
+    colours: [["#4285f4", "#8ab4f8"], ["#ea4335", "#f28b82"], ["#fbbc04", "#fdd663"], ["#34a853", "#81c995"]],
+    colourUse: "Large flat shapes in full colour, one per subject. Never four dots in a row.",
     known: "A filled button that is fully round. Large soft plates. One big figure or shape. Tonal colour: container, and ink made from the same hue.",
     lazy: "The baseline purple nobody changed, four coloured dots, a round plus button floating over everything, a shadow on every card.",
     better: ["Take the seed hue from the subject (`--pin hue=\u2026`) and let every surface follow it. Material without its own colour is an unfinished Material.", "Let shape answer: a button\u2019s corners tighten as it is pressed, a selected item changes shape as well as colour. Then most tick marks can go.", "Tone separates layers. A shadow only on what really floats."],
@@ -24456,6 +24543,8 @@ var HOUSES = [
     text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 2.4vw, 2.5rem)", "clamp(2.25rem, 4.4vw, 3.875rem)"],
     shape: { id: "small control, 8px plate", r1: "4px", r2: "8px", border: "1px", base: 4 },
     motion: { press: 100, small: 150, panel: 250, out: "cubic-bezier(0, 0, 0, 1)", move: "cubic-bezier(0.33, 0, 0.67, 1)", spring: [500, 1] },
+    colours: [["#0f6cbd", "#62abf5"], ["#c239b3", "#da7ed0"], ["#eaa300", "#f2c661"], ["#038387", "#4cb4b7"], ["#ca5010", "#df8e64"]],
+    colourUse: "One colour per app, person or project, always with its name.",
     known: "A thin border and a two-part shadow. Dense commands in one bar. Blue on what you can act on, and nowhere else.",
     lazy: "A blue header bar, frosted panels on frosted panels, a grid of app tiles.",
     better: ["One command bar per task, most used first; the rest under one menu with its keys shown.", "Neutral layers do the grouping: page, then panel. Blue stays for the next step and for selection.", "Say what changed and who changed it. Office work is other people\u2019s work."],
@@ -24478,6 +24567,8 @@ var HOUSES = [
     text: ["0.75rem", "0.875rem", "1.25rem", "clamp(1.75rem, 3vw, 2.625rem)", "clamp(2.625rem, 5.4vw, 4.75rem)"],
     shape: { id: "square", r1: "0px", r2: "0px", border: "0", base: 4 },
     motion: { press: 70, small: 110, panel: 240, out: "cubic-bezier(0, 0, 0.38, 0.9)", move: "cubic-bezier(0.2, 0, 0.38, 0.9)", spring: [900, 1] },
+    colours: [["#6929c4", "#8a3ffc"], ["#1192e8", "#33b1ff"], ["#005d5d", "#007d79"], ["#9f1853", "#ff7eb6"], ["#fa4d56", "#fa4d56"]],
+    colourUse: "Series colours for data, used in this order.",
     known: "Light weight at large size. Square corners everywhere. Buttons with the label at the left and room at the right. Everything on a 16-column grid.",
     lazy: "Mono labels over every heading, a blue button on grey, hairlines round every box.",
     better: ["Set one very large light headline on the grid and hang everything else from its left edge.", "Data is the picture. A real chart with named series at its line ends does more than any illustration.", "Two motions: productive (short, nearly straight) for work, expressive for the one moment that matters."],
@@ -24500,6 +24591,8 @@ var HOUSES = [
     text: ["0.75rem", "0.875rem", "1rem", "1.25rem", "2rem"],
     shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
     motion: { press: 50, small: 100, panel: 200, out: "cubic-bezier(0.3, 0.8, 0.6, 1)", move: "cubic-bezier(0.6, 0, 0.2, 1)", spring: [700, 1] },
+    colours: [["#0969da", "#4493f8"], ["#30a147", "#30a147"], ["#eb670f", "#eb670f"], ["#ce2c85", "#ce2c85"], ["#894ceb", "#894ceb"]],
+    colourUse: "Labels and chart series. The page itself stays neutral.",
     known: "Lists of links with quiet facts under them. State shown by a word and a colour. Green for the one thing that changes the world.",
     lazy: "A dark page with a glowing globe, a grid of green squares, everything in mono.",
     better: ["Every row answers: what, state, who, when. Then stop.", "Everything has a URL, including the filter and the comment.", "Colour is state. If nothing changed state, the screen is black, white and one blue."],
@@ -24522,6 +24615,8 @@ var HOUSES = [
     text: ["0.75rem", "0.875rem", "1.25rem", "1.75rem", "2rem"],
     shape: { id: "6px control, 12px plate", r1: "6px", r2: "12px", border: "1px", base: 4 },
     motion: { press: 50, small: 150, panel: 250, out: "cubic-bezier(0.4, 1, 0.6, 1)", move: "cubic-bezier(0.4, 0, 0, 1)", spring: [300, 0.77] },
+    colours: [["#357de8", "#4688ec"], ["#82b536", "#94c748"], ["#bf63f3", "#c97cf4"], ["#f68909", "#fca700"], ["#42b2d7", "#42b2d7"]],
+    colourUse: "A colour per project or team, as a cover or a tag.",
     known: "Boards and issues. Dragging that feels physical. A person\u2019s face on every piece of work.",
     lazy: "Three columns of white cards with coloured tags and stacked avatars, and nothing overdue.",
     better: ["Show what is stuck, and for how long, before what is moving.", "Dragging is the main verb: lift, make room, drop, and a keyboard way to do the same. Use `reorder-list`.", "Write the empty column. It is where the next person starts."],
@@ -24544,6 +24639,8 @@ var HOUSES = [
     text: ["0.8125rem", "0.9375rem", "1.375rem", "clamp(1.75rem, 2.8vw, 2.75rem)", "clamp(2.75rem, 6vw, 5.5rem)"],
     shape: { id: "capsule control, 16px plate", r1: "999px", r2: "16px", border: "0", base: 4 },
     motion: { press: 130, small: 160, panel: 250, out: "cubic-bezier(0, 0, 0.4, 1)", move: "cubic-bezier(0.45, 0, 0.4, 1)", spring: [450, 1] },
+    colours: [["#3b63fb", "#5681ff"], ["#d92361", "#ff3377"], ["#fc7d00", "#fc7d00"], ["#079355", "#068850"], ["#b539c8", "#d549eb"]],
+    colourUse: "The work brings the colour. These mark kinds of file, comment or layer.",
     known: "Heavy headlines, neutral greys, tools at the edges and the work in the middle.",
     lazy: "A rainbow gradient because it is \u201Ccreative\u201D.",
     better: ["The person\u2019s work, or a real piece of work, is the only colour on the screen.", "Tools appear beside what they change and keep their last setting.", "Always show before and after. Use `compare-wipe`."],
@@ -24568,9 +24665,9 @@ function house(id) {
   throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(", ")}. For any other company, read its site: antislop adopt https://\u2026 --save ${q.replace(/\W+/g, "-") || "name"}`);
 }
 function recolour(h, hue) {
-  const turn = (t) => {
-    const out = { ...t }, swap = (k, to = hue) => {
-      const c = lch(t[k]);
+  const turn = (t2) => {
+    const out = { ...t2 }, swap = (k, to = hue) => {
+      const c = lch(t2[k]);
       out[k] = hex({ ...c, h: to });
     };
     swap("accent");
@@ -24581,15 +24678,15 @@ function recolour(h, hue) {
         if (s) out[a] = hex(s);
       }
     };
-    if (h.tintable) for (const k of ["surface", "line", "field", "field-ink", "accent-ink", ...lch(t.ground).l < 0.5 ? ["ground", "ink", "muted"] : []]) {
-      const c = lch(t[k]);
+    if (h.tintable) for (const k of ["surface", "line", "field", "field-ink", "accent-ink", ...lch(t2.ground).l < 0.5 ? ["ground", "ink", "muted"] : []]) {
+      const c = lch(t2[k]);
       if (c.c > 4e-3) swap(k);
     }
-    else if (lch(t.field).c > 0.02) {
+    else if (lch(t2.field).c > 0.02) {
       swap("field");
       swap("field-ink");
     }
-    const light = lch(t.ground).l < 0.5;
+    const light = lch(t2.ground).l < 0.5;
     if (contrast(out["accent-ink"], out.accent) < 4.6) out["accent-ink"] = contrast("#ffffff", out.accent) >= 4.6 ? "#ffffff" : light ? "#0b0b0c" : out["accent-ink"];
     fix("accent", "accent-ink", 4.6);
     fix("field-ink", "field", 4.6);
@@ -24598,7 +24695,7 @@ function recolour(h, hue) {
   return { ...h, light: turn(h.light), ...h.dark && { dark: turn(h.dark) } };
 }
 var PAIRS = [["ink", "ground", 7], ["ink", "surface", 7], ["muted", "ground", 4.5], ["muted", "surface", 4.5], ["accent-ink", "accent", 4.5], ["accent", "ground", 3], ["accent", "surface", 3], ["field-ink", "field", 4.5]];
-var pairsOf = (t) => Object.fromEntries(PAIRS.map(([a, b]) => [`${a}/${b}`, +contrast(t[a], t[b]).toFixed(2)]));
+var pairsOf = (t2) => Object.fromEntries(PAIRS.map(([a, b]) => [`${a}/${b}`, +contrast(t2[a], t2[b]).toFixed(2)]));
 function asDirection(h) {
   const c = lch(h.light.accent), css = [...new Set([h.display.css, h.body.css].filter(Boolean))];
   return {
@@ -24662,10 +24759,10 @@ var RUTS = [
 var hash = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
 var rng = (seed) => () => {
   seed = seed + 1831565813 >>> 0;
-  let t = seed;
-  t = Math.imul(t ^ t >>> 15, t | 1);
-  t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  let t2 = seed;
+  t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+  t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+  return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
 };
 var TAG_HINTS = [
   [/\b(trad(e|ing|er)|stock|option|broker|bank|finance|invoice|risk)/i, ["finance", "data", "tool"]],
@@ -24688,7 +24785,7 @@ var TAG_HINTS = [
   [/\b(lab|research|science|physics|biology)/i, ["science"]]
 ];
 var inRut = (h, ruts) => ruts.some((r) => r.hues.some(([a, b]) => h >= a && h <= b));
-function direct(b, log = []) {
+function direct(b, log = [], habits = null) {
   const subject = String(b.subject || "").trim();
   if (subject.length < 12) throw new Error('Describe the subject in a sentence: what it is, who it is for, what they come to do. A dealer fed "a website" deals a website.');
   const mode = b.mode || "persuade";
@@ -24705,7 +24802,7 @@ function direct(b, log = []) {
   const settled = (home || pins.voice && pins.ground) && pins.composition;
   const count = settled ? 1 : Math.min(5, Math.max(1, b.count ?? 3));
   const round = b.round ?? 0;
-  const tags2 = /* @__PURE__ */ new Set([...b.tags || [], ...TAG_HINTS.filter(([re2]) => re2.test(subject)).flatMap(([, t]) => t)]);
+  const tags2 = /* @__PURE__ */ new Set([...b.tags || [], ...TAG_HINTS.filter(([re2]) => re2.test(subject)).flatMap(([, t2]) => t2)]);
   const ruts = RUTS.filter((r) => r.re.test(subject));
   const recent = log.slice(0, 6);
   const seed = `${subject.toLowerCase()}|${mode}|${round}|${recent.length}`;
@@ -24713,7 +24810,7 @@ function direct(b, log = []) {
   const roll = (what) => {
     rand = rng(hash(`${seed}|${what}`));
   };
-  const score = (item, extra = 0) => [...item.tags || []].filter((t) => tags2.has(t)).length * 1.1 + rand() * 2.6 + extra;
+  const score = (item, extra = 0) => [...item.tags || []].filter((t2) => tags2.has(t2)).length * 1.1 + rand() * 2.6 + extra;
   const used = (key, id) => {
     const i = recent.findIndex((e) => e[key] === id);
     return i === -1 ? 0 : -6 / (i + 1) - 1;
@@ -24728,17 +24825,18 @@ function direct(b, log = []) {
     return hit;
   };
   const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === "code" ? tags2.has("code") : tags2.has("hardware") || tags2.has("transport"))) && !(mode === "operate" && ["display-heavy", "serif-contrast", "condensed", "variable-width", "pixel", "serif-heavy", "grotesk-wide"].includes(v.class)) && !(mode === "operate" && LOOSE_FIGURES.has(v.body.family)) && !(mode === "read" && ["display-heavy", "pixel", "variable-width"].includes(v.class)));
-  const fits = (v) => !["display-heavy", "rounded", "pixel"].includes(v.class) || v.tags.some((t) => tags2.has(t));
+  const fits = (v) => !["display-heavy", "rounded", "pixel"].includes(v.class) || v.tags.some((t2) => tags2.has(t2));
   const grounds = GROUNDS.filter((g) => g.modes ? g.modes.includes(mode) : mode !== "operate" || ["white-ink", "grey-card", "pale"].includes(g.id));
   const comps = COMPOSITIONS.filter((c) => c.modes.includes(mode) && c.needs.some((n) => material.includes(n)));
   const moves = MOVES.filter((m) => m.modes.includes(mode) && m.needs.some((n) => material.includes(n)));
   if (!comps.length) throw new Error(`No composition works in ${mode} with only ${material.join(", ")}.`);
-  const taken = { voice: /* @__PURE__ */ new Set(), cls: /* @__PURE__ */ new Set(), ground: /* @__PURE__ */ new Set(), surface: /* @__PURE__ */ new Set(), comp: /* @__PURE__ */ new Set(), move: /* @__PURE__ */ new Set(), shape: /* @__PURE__ */ new Set(), motion: /* @__PURE__ */ new Set() };
+  const taken = { voice: /* @__PURE__ */ new Set(), cls: /* @__PURE__ */ new Set(), ground: /* @__PURE__ */ new Set(), surface: /* @__PURE__ */ new Set(), comp: /* @__PURE__ */ new Set(), move: /* @__PURE__ */ new Set(), shape: /* @__PURE__ */ new Set(), motion: /* @__PURE__ */ new Set(), scheme: /* @__PURE__ */ new Set() };
+  const rutFaces = new Set((habits?.same || []).filter((s) => /display|body/.test(s.trait)).map((s) => s.value)), rutHue = (habits?.same || []).find((s) => s.trait === "hue")?.value;
   const hues = [];
   const out = [];
   for (let i = 0; i < count; i++) {
     roll(`voice${i}`);
-    const voice = pins.voice ? pinned(VOICES, pins.voice, "voice") : pick2(voices.filter(fits), "voice", taken.voice, (v) => taken.cls.has(v.class) ? -4 : 0);
+    const voice = pins.voice ? pinned(VOICES, pins.voice, "voice") : pick2(voices.filter(fits), "voice", taken.voice, (v) => (taken.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
     roll(`ground${i}`);
     const ground = pins.ground ? pinned(GROUNDS, pins.ground, "ground") : pick2(grounds, "ground", taken.ground, (g) => taken.surface.has(g.surface) ? -3 : 0);
     roll(`composition${i}`);
@@ -24752,7 +24850,7 @@ function direct(b, log = []) {
     let hue = pins.hue;
     if (hue === void 0) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
-      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
+      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
       hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q) => q[0] - p[0])[0][1];
     }
     roll(`accent${i}`);
@@ -24772,11 +24870,16 @@ function direct(b, log = []) {
     taken.shape.add(shape.id);
     taken.motion.add(motion.id);
     const { tokens, pairs } = palette(ground, hue, accent);
+    roll(`scheme${i}`);
+    const scheme = pins.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins.colours] ?? pins.colours), "colours") : pick2(SCHEMES, "colours", taken.scheme);
+    taken.scheme.add(scheme.id);
+    const set = colours(scheme, hue, accent, tokens, rand);
     const raw = ground.make(hue, accent), was = [["accent", raw.accent], ["field", raw.field]].filter(([, c]) => c && unmud(c).h !== c.h).map(([n, c]) => `${n} asked for hue ${Math.round(c.h)}; dark enough to read, that is olive or mud, so it became ${unmud(c).h}. For real yellow or amber use it as a bright ground: --pin ground=field,hue=${Math.round(c.h)}`);
     out.push({
       n: i + 1,
       voice: { id: voice.id, class: voice.class, says: voice.voice, display: voice.display.family, body: voice.body.family, loose: [.../* @__PURE__ */ new Set([voice.display.family, voice.body.family])].filter((x) => LOOSE_FIGURES.has(x)), set: voice.set, css: fontUrl(voice) },
       ground: { id: ground.id, name: ground.name, says: ground.say, surface: ground.surface, hue, hueName: hueName(hue), accentHue: accent, tokens, pairs, moved: was },
+      colours: { id: scheme.id, name: scheme.name, says: scheme.say, set },
       composition: { id: comp.id, name: comp.name, says: comp.say, phone: comp.phone, failsWhen: comp.fails },
       move: { id: move.id, says: move.say, failsWhen: move.fails },
       motion: { id: motion.id, says: motion.say },
@@ -24784,6 +24887,8 @@ function direct(b, log = []) {
     });
   }
   if (home) for (const d of out) {
+    const own2 = home.colours || [], n = pins.colours ? { one: 1, pair: 2, neighbours: 3, chord: 3, full: 5 }[pins.colours] ?? Number(pins.colours) : own2.length;
+    d.colours = { id: "house", name: "Their set", says: home.colourUse || "Their colours, one kind of thing each.", set: own2.slice(0, n).map((c) => triple(c[0], home.light)), dark: home.dark && own2.slice(0, n).map((c) => triple(c[1] ?? c[0], home.dark)) };
     d.voice = lived.voice;
     d.ground = lived.ground;
     d.motion = lived.motion;
@@ -24791,6 +24896,7 @@ function direct(b, log = []) {
     d.text = lived.text;
     if (home.dark && pins.theme === "dark") {
       d.ground = { ...lived.ground, tokens: home.dark, dark: void 0, pairs: pairsOf(home.dark) };
+      d.colours = { ...d.colours, set: d.colours.dark, dark: void 0 };
     }
   }
   return {
@@ -24827,7 +24933,7 @@ function tokensCss(d) {
   const step = (min, vw, max) => `clamp(${(min * k).toFixed(3)}rem, ${(vw * k).toFixed(2)}vw + 0.5rem, ${(max * k).toFixed(3)}rem)`;
   return `/* anti-slop-design-pro: direction ${d.voice.id} / ${ground.id} / ${d.composition.id} / ${d.move.id} */
 ${voice.face ? "/* antislop-allow: reflex-face \u2014 this house was asked for, and this is the face it speaks in */\n" : ""}:root {
-${Object.entries(ground.tokens).map(([n, v]) => `  --${n}: ${v};`).join("\n")}
+${Object.entries({ ...ground.tokens, ...colourTokens(d.colours.set, states2(ground.tokens)) }).map(([n, v]) => `  --${n}: ${v};`).join("\n")}
   --font-display: ${fam(fallback.display)};
   --font-body: ${fam(fallback.body)};
   --display-weight: ${s.weight};
@@ -24857,7 +24963,7 @@ ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base
 ${ground.dark ? `:root { color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   :root {
-${Object.entries(ground.dark).map(([n, v]) => `    --${n}: ${v};`).join("\n")}
+${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states2(ground.dark)) }).map(([n, v]) => `    --${n}: ${v};`).join("\n")}
   }
 }
 ` : isDark(ground.tokens.ground) ? ":root { color-scheme: dark; }\n" : ""}`;
@@ -24942,7 +25048,25 @@ var RULES = [
   R("page-basics", "floor", 0, "static", "access", "No lang, title or viewport", "Breaks screen readers, tabs and phones.", "Add all three.", null, ["hallmark"]),
   R("residue", "floor", 0, "both", "copy", "Residue on the page: lorem ipsum, [Your name], {{token}}, raw markdown, undefined, NaN, PENDING_REVIEW", "Proof that nobody read it.", "Write it or cut it. Turn machine values into words, and decide what an empty value says.", null, ["taste-skill", "no-slop-design"]),
   R("tiny-text", "floor", 0, "render", "access", "Working text under 11px", "Unreadable for many.", "12px is the least for a label, 16px for reading.", null, ["hallmark", "no-slop-design", "ui-ux-pro-max"]),
-  R("small-target", "floor", 0, "render", "access", "A control under 24 by 24px on a phone", "Fails WCAG 2.2 and most thumbs.", "Pad it to 44px; 24px is the legal minimum.", null, ["ui-ux-pro-max", "no-slop-design"])
+  R("small-target", "floor", 0, "render", "access", "A control under 24 by 24px on a phone", "Fails WCAG 2.2 and most thumbs.", "Pad it to 44px; 24px is the legal minimum.", null, ["ui-ux-pro-max", "no-slop-design"]),
+  // ---- SwiftUI source
+  R("swift-gradient-hero", "default", 3, "swift", "apple", "A card or header filled with a gradient between two hues", "Drawn when there was no content to put first.", "Put the real object there, or a plain Section.", "the gradient is data: sky, heat, depth", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-stat-trio", "default", 3, "swift", "apple", "Three equal stat boxes in a row", "Ranks nothing and leads nowhere.", "LabeledContent rows, or one figure that leads to an action.", "three measures people compare every day", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-emoji", "default", 2, "swift", "apple", "Emoji standing in for icons or decoration", "VoiceOver reads each one aloud, and they ignore tint and weight.", "A symbol in a Label, or nothing.", "reactions and the person\u2019s own words", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-tinted-tile", "default", 2, "swift", "apple", "A symbol on a pale square of its own colour", "The icon tile, gone native.", "The bare symbol with the tint.", "a settings list with solid tiles, or a selected state", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-painted-button", "default", 3, "swift", "apple", "A button painted by hand: full width, padding, colour, corner", "Loses pressed, disabled, tint and Increase Contrast.", ".buttonStyle(.borderedProminent).controlSize(.large).", "one brand ButtonStyle that handles isPressed and isEnabled", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-no-app", "default", 2, "swift", "apple", "A large title typed into a scroll view, with no navigation around it", "No collapsing title, no toolbar, nowhere to go.", "NavigationStack with .navigationTitle.", "onboarding, a game, a camera, or a title set by the parent", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-grey-rows", "default", 2, "swift", "apple", "Rows in their own grey rounded boxes", "A list without separators, swipes or selection.", "List with .insetGrouped.", "chat bubbles or code blocks", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-shadow", "default", 1, "swift", "apple", "Shadows on ordinary content", "iOS separates with ground and space.", "Delete it.", "something that floats or is being dragged", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-greeting", "default", 1, "swift", "apple", "A greeting over the content", "Takes the best place on the screen to say nothing.", "Open on the thing they came to do.", "it carries information", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-kerned-label", "costume", 3, "swift", "apple", "Spaced-out small labels over values", "The eyebrow, gone native.", "A Section header, or nothing.", "a wordmark or one instrument legend", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-forced-dark", "costume", 2, "swift", "apple", "The whole app forced dark", "Overrides the person\u2019s own setting to buy mood.", "Semantic colours in both schemes.", "photo, video or night use", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-giant-numeral", "costume", 2, "swift", "apple", "One huge rounded numeral", "Suits any subject, so it says nothing.", ".largeTitle with .monospacedDigit().", "read at arm\u2019s length: a timer, a running pace", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-lit-line", "costume", 2, "swift", "apple", "A line or marker glowing in its own colour", "Nothing in it gives light.", "Contrast.", "it depicts light", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-middots", "costume", 1, "swift", "apple", "Facts strung together with dots, again and again", "A list pretending to be a sentence.", "A second line, or LabeledContent.", "one short line of facts", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-glass-content", "default", 2, "swift", "apple", "Glass on rows or cards", "Glass is for controls that float over content.", "Plain rows; leave glass to bars and sheets.", "controls over photographs or video", ["eminence", "ada-swiftui-design", "swiftui-design-skill"]),
+  R("swift-unnamed-button", "floor", 0, "swift", "apple", "An icon button with no name", "VoiceOver says \u201Cbutton\u201D and nothing else.", 'Button("Add", systemImage: "plus") with .labelStyle(.iconOnly), or an accessibilityLabel.', null, ["apple-hig-skills", "SwiftUI-Agent-Skill"]),
+  R("swift-tap-gesture", "default", 1, "swift", "apple", "onTapGesture used as a button", "VoiceOver, Switch Control and keyboards cannot tell it can be pressed.", "Button, or .accessibilityAddTraits(.isButton).", "a second gesture beside a real button", ["eminence", "ada-swiftui-design", "swiftui-design-skill"])
 ];
 var RULE = Object.fromEntries(RULES.map((r) => [r.id, r]));
 var FAMILY = {
@@ -24954,8 +25078,8 @@ var FAMILY = {
 // skills/anti-slop-design-pro/scripts/lib/verdict.mjs
 var LIMIT = { default: 7, costume: 7, total: 10 };
 function verdict(findings, limit = LIMIT) {
-  const open2 = findings.filter((f2) => !f2.waived);
-  const ids2 = new Set(open2.map((f2) => f2.id));
+  const open2 = findings.filter((f3) => !f3.waived);
+  const ids2 = new Set(open2.map((f3) => f3.id));
   const drift2 = { default: 0, costume: 0 };
   for (const id of ids2) if (RULE[id].family !== "floor") drift2[RULE[id].family] += RULE[id].weight;
   const floor = [...ids2].filter((id) => RULE[id].family === "floor");
@@ -24964,25 +25088,25 @@ function verdict(findings, limit = LIMIT) {
   return { pass: floor.length === 0 && over.length === 0, floor, drift: drift2, limit, over };
 }
 function report(findings, name, v = verdict(findings)) {
-  const line = (f2) => {
-    const r = RULE[f2.id];
-    const at = f2.line ? `:${f2.line}` : "";
-    const n = f2.count > 1 ? ` (${f2.count})` : "";
-    return `  ${f2.id}${n}${at}${f2.view ? ` [${f2.view}]` : ""}
-    ${r.tell}${f2.sample ? `
-    found: ${f2.sample}` : ""}
+  const line = (f3) => {
+    const r = RULE[f3.id];
+    const at = f3.line ? `:${f3.line}` : "";
+    const n = f3.count > 1 ? ` (${f3.count})` : "";
+    return `  ${f3.id}${n}${at}${f3.view ? ` [${f3.view}]` : ""}
+    ${r.tell}${f3.sample ? `
+    found: ${f3.sample}` : ""}
     fix: ${r.fix}${r.earned ? `
     fine if: ${r.earned}` : ""}`;
   };
   const out = [name];
-  const live = findings.filter((f2) => !f2.waived);
+  const live = findings.filter((f3) => !f3.waived);
   for (const fam of ["floor", "default", "costume"]) {
-    const hits = live.filter((f2) => RULE[f2.id].family === fam).sort((a, b) => RULE[b.id].weight - RULE[a.id].weight);
+    const hits = live.filter((f3) => RULE[f3.id].family === fam).sort((a, b) => RULE[b.id].weight - RULE[a.id].weight);
     if (hits.length) out.push(`
 ${{ floor: "Broken for someone (fix all)", default: "Generated-default tells", costume: "Anti-slop-costume tells" }[fam]}`, ...hits.map(line));
   }
-  const waived = findings.filter((f2) => f2.waived);
-  if (waived.length) out.push("\nAllowed on purpose", ...waived.map((f2) => `  ${f2.id}: ${f2.waived}`));
+  const waived = findings.filter((f3) => f3.waived);
+  if (waived.length) out.push("\nAllowed on purpose", ...waived.map((f3) => `  ${f3.id}: ${f3.waived}`));
   out.push(`
 Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.costume}/${v.limit.costume}, together ${v.drift.total}/${v.limit.total}, floor ${v.floor.length}. ${v.pass ? "PASS" : "FAIL"}`);
   if (v.pass && live.length) out.push("Passing is not praise: the tells above are still choices to defend or drop.");
@@ -24997,13 +25121,14 @@ function directText(r) {
     "",
     h ? `${d.n}. ${d.composition.name}` : `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
     ...h ? [] : [`   type         ${d.voice.id}: ${d.voice.says}. Body: ${d.voice.body}`, `   ground       ${d.ground.says} Hue ${d.ground.hue} (${d.ground.hueName}), accent ${d.ground.accentHue}`, ...d.voice.loose?.length ? [`                note: digits in ${d.voice.loose.join(" and ")} do not line up in columns; set tables in ${d.voice.loose.includes(d.voice.body) ? "another face" : d.voice.body}`] : [], ...(d.ground.moved || []).map((x) => `                note: ${x}`)],
+    `   colours      ${d.colours.id === "house" ? "" : `${d.colours.id}: `}${d.colours.says} ${d.colours.set.map((c, i) => `${i + 1} ${c.name} ${c.fill}${c.job ? ` for ${c.job}` : ""}`).join("; ")}`,
     `   first screen ${d.composition.id}: ${d.composition.says}`,
     `                on a phone: ${d.composition.phone}`,
     `                fails when: ${d.composition.failsWhen}`,
     `   one move     ${d.move.id}: ${d.move.says}`,
     `                fails when: ${d.move.failsWhen}`,
     ...h ? [] : [`   motion       ${d.motion.id}: ${d.motion.says}`, `   shape        ${d.shape.id}`],
-    `   to keep it   ${h ? `--house ${h.id} --pin ` : `--pin voice=${d.voice.id},ground=${d.ground.id},`}composition=${d.composition.id},move=${d.move.id}${h && !h.recoloured ? "" : `,hue=${d.ground.hue}`}${h ? "" : `,accent=${d.ground.accentHue}`}`
+    `   to keep it   ${h ? `--house ${h.id} --pin ` : `--pin voice=${d.voice.id},ground=${d.ground.id},`}composition=${d.composition.id},move=${d.move.id}${d.colours.id === "house" ? "" : `,colours=${d.colours.id}`}${h && !h.recoloured ? "" : `,hue=${d.ground.hue}`}${h ? "" : `,accent=${d.ground.accentHue}`}`
   );
   out.push("", "Before building:", ...r.makeItTheirs.map((x) => `  - ${x}`));
   return out.join("\n");
@@ -25014,13 +25139,13 @@ function lintText(r, n) {
   return [...files, `${n} file${n > 1 ? "s" : ""}. ${drift(r.verdict)}`, "Nothing was rendered. Open the page (look) before saying it looks right."].join("\n\n");
 }
 function lookText(r, name, v) {
-  const f2 = r.fingerprint, b = r.boldness;
+  const f3 = r.fingerprint, b = r.boldness;
   return `${report(r.findings, name, v)}${r.faults?.length ? `
 
 Unfinished (look at each one; fix it or know why it stays):
 ${r.faults.map((x) => `  - ${x}`).join("\n")}` : ""}
 
-Reads as: ${f2.ground} page, ${f2.display ? `${f2.display} headline at ${f2.headline}px` : "no headline found"}, ${f2.hue === "none" ? "no strong colour" : f2.hue}, ${f2.hero} aligned.
+Reads as: ${f3.ground} page, ${f3.display ? `${f3.display} headline at ${f3.headline}px` : "no headline found"}, ${f3.hue === "none" ? "no strong colour" : f3.hue}, ${f3.hero} aligned.
 Largest type is ${b.typeRatio}x the text. Colour covers ${Math.round(b.colourShare * 100)}% of the page.${b.thin.length >= 2 ? `
 
 Possibly dull (a persuade or experience page should answer this; a tool or an article may not need to):
@@ -25038,9 +25163,9 @@ var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/co
 var FIELDS = ["id", "title", "use", "not", "motion", "keys"];
 var all;
 function components() {
-  return all ??= readdirSync(DIR).filter((f2) => f2.endsWith(".html")).sort().map((f2) => {
-    const src = readFileSync2(new URL(f2, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
-    if (!head) throw new Error(`${f2} has no header comment.`);
+  return all ??= readdirSync(DIR).filter((f3) => f3.endsWith(".html")).sort().map((f3) => {
+    const src = readFileSync2(new URL(f3, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
+    if (!head) throw new Error(`${f3} has no header comment.`);
     const c = Object.fromEntries(FIELDS.map((k) => [k, (new RegExp(`^${k}: (.+)$`, "m").exec(head[1]) || [])[1]]));
     return { ...c, src, html: src.slice(head[0].length) };
   });
@@ -25067,12 +25192,34 @@ function content(c = {}, subject) {
     facts: (c.facts?.length ? c.facts : [["First fact", "1"], ["Second fact", "2"], ["Third fact", "3"], ["Fourth fact", "4"]]).map(([a, b]) => [esc2(a), esc2(b)])
   };
 }
+var each = (n, sel, body, from = 1) => Array.from({ length: n }, (_, i) => `${sel(`:nth-child(${n}n+${i + 1})`)}{${body((i + from - 1) % n + 1)}}`).join("");
+var f2 = (i) => `background:var(--color-${i});color:var(--color-${i}-ink)`;
+var t = (i) => `color:var(--color-${i}-text)`;
+var SPREAD = {
+  "price-board": (n) => n > 2 ? `${each(n, (k) => `.k li${k}`, f2)}.k li{padding:.5cqw 1.4cqw;border-radius:0}` : each(n, (k) => `.k li${k}`, t),
+  "now-line": (n) => each(n, (k) => `.k .t div${k} i`, f2),
+  "open-hours": (n) => each(n, (k) => `.k .g div${k} s.o`, f2),
+  "contact-sheet": (n) => each(n, (k) => `.k .pic:not(.big)${k}`, f2),
+  "plan-view": (n) => `.k path:nth-of-type(1){stroke:var(--color-1)}.k path:nth-of-type(2){stroke:var(--color-2)}${n > 2 ? ".k .n:last-child b{color:var(--color-3-text)}" : ""}`,
+  "cut-field": (n) => `.k .r{${f2(1)}}.k .pic{${f2(2)}}${n > 2 ? `.k .pic{box-shadow:-2.4cqw 2.4cqw 0 var(--color-3)}` : ""}`,
+  "two-states": () => `.k .pic{${f2(1)}}.k .pic+.pic{${f2(2)}}`,
+  index: (n) => `${each(n, (k) => `.k ol li${k}`, t)}.k .pic{${f2(2)}}`,
+  stair: (n) => each(n, (k) => `.k h1 span${k}`, t),
+  "edge-word": () => ".k{background:linear-gradient(var(--ground) 66%,var(--color-2) 66%)}",
+  "ask-first": (n) => `.k .a{${f2(1)}}.k .a .act{${f2(2)}}${n > 2 ? `.k .q u+u{${t(3)}}` : ""}`,
+  "number-in-line": () => `.k b{${t(1)}}.k h1{${t(2)}}`,
+  "low-corner": () => `.k .pic{${f2(1)}}.k .patch{${f2(2)}}.k .patch .act{background:var(--color-2-ink);color:var(--color-2)}`,
+  bench: (n) => `.k .app>:nth-child(2){${f2(1)}}${n > 2 ? `.k .app>:nth-child(1){${f2(3)}}` : ""}`,
+  triage: () => `.k .u{${f2(1)}}.k .u .act{background:var(--color-1-ink);color:var(--color-1)}`,
+  "one-table": (n) => `${each(n, (k) => `.k td:first-child`.replace(".k", `.k tr${k}`), (i) => `box-shadow:inset 1cqw 0 0 var(--color-${i})`)}.k tr:first-child td{${f2(1)}}`,
+  inspector: (n) => `.k .l>:nth-child(2){${f2(1)}}${each(n, (k) => `.k .g span${k} b`, t)}`
+};
 function screenHtml(d, c) {
   const comp = compositionById(d.composition.id);
   const v = faceOf(d.voice);
   const id = `s${d.n}`;
-  const vars = Object.entries(d.ground.tokens).map(([k, x]) => `--${k}:${x}`).join(";");
-  const scoped = comp.css.replace(/\.k(?=[\s.{>])/g, `#${id} .k`);
+  const vars = Object.entries({ ...d.ground.tokens, ...colourTokens(d.colours.set, states2(d.ground.tokens)) }).map(([k, x]) => `--${k}:${x}`).join(";");
+  const n = d.colours.set.length, scoped = (comp.css + (n > 1 ? SPREAD[comp.id]?.(n) || "" : "")).replace(/\.k(?=[\s.{>])/g, `#${id} .k`);
   const css = `#${id}{${vars};--r1:${d.shape.r1};--r2:${d.shape.r2};--fit:${v.set.scale ?? 1};container-type:inline-size;background:var(--ground);color:var(--ink);font-family:${family(v.body)}}
 #${id} .d{font-family:${family(v.display)};font-weight:${v.set.weight};font-stretch:${v.set.stretch ?? "100%"};letter-spacing:${v.set.tracking};line-height:${v.set.leading}}
 ${scoped}`;
@@ -25116,9 +25263,10 @@ ${parts.map((p) => p.css).join("\n")}
 <p>What this subject always gets, kept out of the hand: ${esc2(result.rut.join("; "))}.</p>
 ${parts.map(({ d, html }) => `<section>${html}
 <div class="notes"><h2>${d.n}. ${esc2(d.composition.name)}, ${esc2(d.ground.name.toLowerCase())} in ${esc2(d.ground.hueName)}, set in ${esc2(d.voice.display)}</h2>
-<div class="sw">${Object.values(d.ground.tokens).map((x) => `<i style="background:${x}"></i>`).join("")}</div>
+<div class="sw">${[...Object.values(d.ground.tokens), ...d.colours.set.map((x) => x.fill)].map((x) => `<i style="background:${x}"></i>`).join("")}</div>
 <p>${esc2(d.composition.says)} Fails when ${esc2(d.composition.failsWhen)}</p>
 <p>Voice: ${esc2(d.voice.says)}. ${esc2(d.ground.says)}</p>
+<p>Colours: ${esc2(d.colours.says)}</p>
 <p>Remembered for: ${esc2(d.move.says)}</p>
 <p>Motion: ${esc2(d.motion.says)} Phone: ${esc2(d.composition.phone)}</p></div></section>`).join("\n")}
 </main>
@@ -25157,7 +25305,7 @@ document.fonts.ready.then(() => {
 // skills/anti-slop-design-pro/scripts/lib/copy.mjs
 var HYPE = /\b(seamless(?:ly)?|effortless(?:ly)?|supercharg\w+|turbocharg\w+|unleash\w*|game[- ]chang\w+|next[- ]generation|next[- ]level|revolutioni[sz]\w+|world[- ]class|best[- ]in[- ]class|industry[- ]leading|state[- ]of[- ]the[- ]art|future[- ]proof|blazing(?:ly)?[- ]fast|lightning[- ]fast|unlock (?:the|your|new|insights|growth|potential)|elevate your|empower(?:s|ing)? (?:your|teams?|people|businesses|you)|harness the|transform (?:the way|your|how)|take your [\w ]{2,30} to the next level|all[- ]in[- ]one (?:platform|solution|workspace)|in today['’]s (?:fast[- ]paced|digital)|say goodbye to|built for the modern|reimagined?|powered by ai)\b/gi;
 var PROOF = /(?:\b(?:trusted|loved|used) by (?:over |more than )?[\d,.]+\s?[km]?\+?)|\b\d[\d,.]*\s?[km]?\+\s+(?:happy |active )?(?:teams|users|customers|companies|developers|businesses|creators|members|meetings|downloads)\b|\b99\.9+\s?%|\b\d+(?:\.\d)?x (?:faster|more|better|productiv\w+)\b|\b4\.[789](?:\s?\/\s?5|\s?(?:stars?|★)|\s+(?:average )?rating)/gi;
-var CAST = /\b(jane doe|john doe|sarah chen|sarah johnson|sarah j\.|marcus (?:chen|johnson|rivera|webb)|alex (?:rivera|chen|morgan)|priya (?:sharma|patel|nair|raman|shah)|emily (?:chen|rodriguez)|david kim|michael chen|amara okafor|daniel okafor|elena (?:rodriguez|vasquez))\b|\b(acme(?: (?:inc|corp|co))?|globex|initech|northwind|hooli|contoso|umbrella corp|brightloop|halcyon)\b/gi;
+var CAST2 = /\b(jane doe|john doe|sarah chen|sarah johnson|sarah j\.|marcus (?:chen|johnson|rivera|webb)|alex (?:rivera|chen|morgan)|priya (?:sharma|patel|nair|raman|shah)|emily (?:chen|rodriguez)|david kim|michael chen|amara okafor|daniel okafor|elena (?:rodriguez|vasquez))\b|\b(acme(?: (?:inc|corp|co))?|globex|initech|northwind|hooli|contoso|umbrella corp|brightloop|halcyon)\b/gi;
 var RESIDUE = /lorem ipsum dolor|\[(?:your|company|insert|name|placeholder|todo)[^\]]{0,40}\]|\{\{\s*[\w.]+\s*\}\}|(?:^|\s)\*\*[^*\n]{2,60}\*\*(?=\s|$)|\bTODO:|i hope this helps|as an ai language model/gi;
 var TRIVIA = /\b(?:vol(?:ume)?\.?\s?0?\d{1,2}\b(?!\s?(?:ml|l)\b)|est(?:\.|d\.?|ablished)\s(?:in\s)?(?:1[89]|20)\d\d|batch (?:no\.?|#|n[°º])\s?\d+|edition (?:no\.?|n[°º]|0\d))|\bn[°º]\s?0\d\b|\d{1,2}(?:\.\d+)?°\s?(?:\d{1,2}['′]\s?)?[NS]\b[\s,·]+\d{1,3}(?:\.\d+)?°/gi;
 var VIRTUE = /\b(honest(?:ly)?|quietly|thoughtful(?:ly)?|considered|intentional(?:ly)?|genuinely|lovingly|with (?:care|intention|love)|obsessively|calm(?:er)?)\b/gi;
@@ -25174,7 +25322,7 @@ function proseFindings(text2) {
   };
   add("hype-copy", all2(HYPE, text2));
   add("proof-figure", all2(PROOF, text2));
-  add("stock-cast", all2(CAST, text2));
+  add("stock-cast", all2(CAST2, text2));
   add("residue", all2(RESIDUE, text2));
   add("invented-trivia", all2(TRIVIA, text2));
   add("virtue-copy", all2(VIRTUE, text2), 2);
@@ -25189,17 +25337,105 @@ var dotChain = (s) => (s.match(/\s[·•]\s/g) || []).length >= 2 && s.length < 
 var isFalseNumber = (s) => /^(?:0\d|no\.? ?0?\d|step 0?\d)[.\s/—–-]*$/i.test(s.trim());
 var isTwoBeat = (s) => /^[A-Z][^.!?]{2,34}[.!]\s+[A-Z][^.!?]{2,34}[.!]$/.test(s.trim());
 var leadsWithEmoji = (s) => {
-  const t = s.trim();
-  return EMOJI.test([...t].slice(0, 2).join(""));
+  const t2 = s.trim();
+  return EMOJI.test([...t2].slice(0, 2).join(""));
 };
 var onlyEmoji = (s) => {
-  const t = s.trim();
-  return t.length > 0 && t.length <= 4 && EMOJI.test(t);
+  const t2 = s.trim();
+  return t2.length > 0 && t2.length <= 4 && EMOJI.test(t2);
 };
 var hasSparkle = (s) => /\u2728/.test(s);
 
+// skills/anti-slop-design-pro/scripts/lib/swift.mjs
+var blank = (s) => s.replace(/[^\n]/g, " ");
+function close(s, i) {
+  const o = s[i], c = { "(": ")", "{": "}", "[": "]" }[o];
+  let n = 0;
+  for (let k = i; k < s.length; k++) {
+    if (s[k] === o) n++;
+    else if (s[k] === c && !--n) return k;
+  }
+  return s.length - 1;
+}
+function chain(s, i) {
+  let k = i;
+  while (/[\w.]/.test(s[k] || "")) k++;
+  for (; ; ) {
+    const m = /^\s*(?=[({])/.exec(s.slice(k, k + 400));
+    if (m) {
+      k = close(s, k + m[0].length) + 1;
+      continue;
+    }
+    const t2 = /^\s*(?:\.\w+|\w+:(?=\s*\{))/.exec(s.slice(k, k + 400));
+    if (t2) {
+      k += t2[0].length;
+      continue;
+    }
+    return s.slice(i, k);
+  }
+}
+var each2 = (s, re2, fn) => {
+  for (const m of s.matchAll(re2)) fn(m, m.index);
+};
+function lintSwift(src, hit) {
+  const bare = src.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|[^:"])\/\/[^\n]*/g, (m, a) => a + blank(m.slice(a.length)));
+  const code = bare.replace(/#Preview[^{]*\{/g, (m) => m), s = code.replace(/"(?:\\.|[^"\\\n])*"/g, (m) => `"${" ".repeat(Math.max(0, m.length - 2))}"`);
+  if (!/import SwiftUI|:\s*(?:some )?View\b/.test(s)) return;
+  const previews = [];
+  each2(s, /#Preview[^{]*\{|PreviewProvider\s*\{/g, (m, i) => previews.push([i, close(s, i + m[0].length - 1)]));
+  const live = (i) => !previews.some(([a, b]) => i > a && i < b);
+  const line = (i) => src.slice(src.lastIndexOf("\n", i) + 1, src.indexOf("\n", i) < 0 ? void 0 : src.indexOf("\n", i)).trim();
+  const on = (id, re2, ok2 = () => true) => each2(s, re2, (m, i) => {
+    if (live(i) && ok2(m, i)) hit(id, i, line(i));
+  });
+  on("swift-gradient-hero", /Gradient\([^)\]]*?colors:\s*\[\s*(?:Color)?\.(?!black|white|clear)(\w+)[^,\]]*,\s*(?:Color)?\.(?!black|white|clear|\1\b)\w+/g);
+  each2(s, /\bHStack\b[^{\n]*\{/g, (m, i) => {
+    const a = i + m[0].length - 1, kids = [...s.slice(a + 1, close(s, a)).matchAll(/^\s*([A-Za-z]\w+)\(/gm)].map((k) => k[1]);
+    if (live(i) && kids.length >= 3 && kids.some((k, n) => k === kids[n + 1] && k === kids[n + 2] && !/^(?:Text|Spacer|Image|Label|Button|Divider|Circle|Rectangle|Capsule|Color|Link|Toggle|withAnimation|print|if|for|switch)$/.test(k))) hit("swift-stat-trio", i, `${kids[0]} three times in a row`);
+  });
+  each2(code, /"[^"\n]*[\u{1F300}-\u{1FAFF}\u2B50\u2728][^"\n]*"/gu, (m, i) => {
+    if (live(i)) hit("swift-emoji", i, m[0]);
+  });
+  on("swift-tinted-tile", /\.background\((?:\w+\.)*\w+\.opacity\(0?\.(?:0[89]|1\d?|2\d?)\)(?:,\s*in:|\)\s*\.(?:cornerRadius|clipShape))/g);
+  each2(s, /\bButton\b\s*[({]/g, (m, i) => {
+    const c = chain(s, i), label = c.replace(/^Button\s*\([^)]*\)\s*\{[^{}]*\}\s*(?=label:)/, "");
+    if (live(i) && /\.frame\(maxWidth:\s*\.infinity/.test(label) && /\.background\([^\n]*(?:in:|\)\s*\.(?:cornerRadius|clipShape)\()/.test(label) && !/\.buttonStyle\(\s*(?!\.plain)/.test(c)) hit("swift-painted-button", i, line(i));
+  });
+  if (/\bScrollView\b/.test(s) && !/navigationTitle|\.toolbar\b|navigationBarTitle/.test(s)) on("swift-no-app", /\.font\(\.largeTitle/g);
+  on("swift-grey-rows", /\.background\(Color\(\.(?:systemGray[56]|secondarySystemBackground)\)\)\s*\.(?:cornerRadius|clipShape)/g);
+  {
+    const n = [];
+    on("swift-shadow", /\.shadow\(/g, (m, i) => (n.push(i), n.length === 2));
+  }
+  each2(code, /"(?:Good (?:morning|afternoon|evening)\b|Welcome back\b)[^"\n]*"/g, (m, i) => {
+    if (live(i)) hit("swift-greeting", i, m[0]);
+  });
+  on("swift-kerned-label", /\.(?:kerning|tracking)\(\s*(?:0?\.[6-9]|[1-9])/g);
+  on("swift-forced-dark", /\.preferredColorScheme\(\s*\.dark\s*\)/g);
+  on("swift-giant-numeral", /\.system\(\s*size:\s*(?:4[89]|[5-9]\d|1\d\d)[^)]*design:\s*\.rounded/g);
+  on("swift-lit-line", /\.shadow\(\s*color:\s*(?!\.?(?:Color\.)?(?:black|white|gray|primary|clear))[^\n]*?radius:\s*\d+\s*\)/g);
+  {
+    const all3 = [...code.matchAll(/"[^"\n]*\S · \S[^\n]*"/g)].filter((m) => live(m.index));
+    if (all3.length >= 3) hit("swift-middots", all3[0].index, `${all3[0][0]}, and ${all3.length - 1} more`);
+  }
+  each2(s, /\b(?:List|ForEach|LazyVStack|LazyVGrid|LazyHStack)\b[^{\n]*\{/g, (m, i) => {
+    const a = i + m[0].length - 1, body = s.slice(a, close(s, a)), g = body.indexOf(".glassEffect(");
+    if (g >= 0 && live(i)) hit("swift-glass-content", a + g, line(a + g));
+  });
+  each2(s, /\bButton\b\s*[({]/g, (m, i) => {
+    const c = chain(s, i), rest = bare.slice(i, i + c.length);
+    if (!live(i) || !/\bImage\(\s*systemName:/.test(c) || /\bText\(|\bLabel\(|accessibilityLabel|accessibilityHidden|\bButton\(\s*(?:"|LocalizedStringKey|String|\w+(?:\.\w+)*\s*,)/.test(c)) return;
+    if (/\b(?!Image|Button|Circle|Rectangle|RoundedRectangle|Capsule|ZStack|HStack|VStack|Group|Color|Spacer|Task|Font|Animation|UIImpactFeedbackGenerator|Edge|EdgeInsets)[A-Z]\w+\(/.test(c.replace(/^Button\s*\([^)]*\)|^Button\s*\{[^{}]*\}/, ""))) return;
+    hit("swift-unnamed-button", i, (/systemName:\s*("[^"]*"|\w+)/.exec(rest) || [])[1]);
+  });
+  on("swift-tap-gesture", /\.onTapGesture\s*(?:\(\s*\)\s*)?\{/g, (m, i) => {
+    const near2 = s.slice(i, Math.min(s.length, close(s, i + m[0].length - 1) + 500));
+    return !/^\s*\{?[^{}]*(?:resignFirstResponder|[fF]ocus\w*\s*=\s*(?:nil|false))/.test(s.slice(i + m[0].length)) && !/accessibility(?:AddTraits|Action|Hidden|Element)/.test(near2) && !/accessibility(?:AddTraits|Action|Hidden)/.test(s.slice(Math.max(0, i - 400), i));
+  });
+}
+
 // skills/anti-slop-design-pro/scripts/lib/lint.mjs
-var EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx)$/i;
+var EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx|swift)$/i;
 var STOCK = /#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a78bfa|a855f7|9333ea|c084fc|667eea|764ba2|d946ef)\b/gi;
 var VIOLET_NAMES = "indigo|violet|purple|fuchsia";
 var VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line polyline polygon ellipse stop use".split(" "));
@@ -25216,53 +25452,53 @@ var lineAt = (src) => {
     return a + 1;
   };
 };
-var blank = (s) => s.replace(/[^\n]/g, " ");
+var blank2 = (s) => s.replace(/[^\n]/g, " ");
 function split(src, name) {
-  if (/\.(css|scss|less)$/i.test(name)) return { css: src, markup: blank(src), script: blank(src) };
-  let css = blank(src), script = blank(src), markup = src;
-  const put = (s, i, t) => s.slice(0, i) + t + s.slice(i + t.length);
-  markup = markup.replace(/<!--[\s\S]*?-->/g, blank);
+  if (/\.(css|scss|less)$/i.test(name)) return { css: src, markup: blank2(src), script: blank2(src) };
+  let css = blank2(src), script = blank2(src), markup = src;
+  const put = (s, i, t2) => s.slice(0, i) + t2 + s.slice(i + t2.length);
+  markup = markup.replace(/<!--[\s\S]*?-->/g, blank2);
   markup = markup.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, b, c, i) => {
     css = put(css, i + a.length, b);
-    return blank(m);
+    return blank2(m);
   });
   if (/\.[jt]sx$/i.test(name)) {
     script = markup;
-    markup = markup.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/^\s*\/\/.*$/gm, blank);
+    markup = markup.replace(/\/\*[\s\S]*?\*\//g, blank2).replace(/^\s*\/\/.*$/gm, blank2);
   } else {
     markup = markup.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, b, c, i) => {
       script = put(script, i + a.length, b);
-      return a + blank(b) + c;
+      return a + blank2(b) + c;
     });
-    if (/\.astro$/i.test(name)) markup = markup.replace(/^---[\s\S]*?\n---/, blank);
+    if (/\.astro$/i.test(name)) markup = markup.replace(/^---[\s\S]*?\n---/, blank2);
   }
   for (const m of markup.matchAll(/\sstyle\s*=\s*"([^"]*)"/gi)) css = put(css, m.index, `x{${m[1]}}`.padEnd(m[0].length).slice(0, m[0].length));
-  return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank), markup, script };
+  return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank2), markup, script };
 }
 function tags(markup) {
   const out = [], stack2 = [];
   const re2 = /<(\/?)([A-Za-z][\w.:-]*)((?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^<>"'{}])*?)(\/?)>/g;
   let m;
   while (m = re2.exec(markup)) {
-    const [, close, name, attrs, self2] = m;
-    if (close) {
+    const [, close2, name, attrs, self2] = m;
+    if (close2) {
       for (let i = stack2.length - 1; i >= 0; i--) if (stack2[i].name === name) {
         while (stack2.length > i) {
-          const t2 = stack2.pop();
-          t2.end = m.index;
+          const t3 = stack2.pop();
+          t3.end = m.index;
         }
         break;
       }
       continue;
     }
     const cls = /\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^]*?)\}(?=\s|$))/.exec(attrs);
-    const t = { name, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
-    if (t.parent) t.parent.kids.push(t);
-    out.push(t);
-    if (!self2 && !VOID.has(name.toLowerCase())) stack2.push(t);
+    const t2 = { name, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
+    if (t2.parent) t2.parent.kids.push(t2);
+    out.push(t2);
+    if (!self2 && !VOID.has(name.toLowerCase())) stack2.push(t2);
   }
   while (stack2.length) stack2.pop().end = markup.length;
-  for (const t of out) t.text = textOf(markup.slice(t.start, t.end));
+  for (const t2 of out) t2.text = textOf(markup.slice(t2.start, t2.end));
   return out;
 }
 var textOf = (html) => html.replace(/<(script|style|code|pre|textarea)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[A-Za-z/](?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ").replace(/\{\/\*[\s\S]*?\*\/\}/g, " ").replace(/\{\s*["'`]([^"'`{}]*)["'`]\s*\}/g, "$1").replace(/\{(?!\{)[^{}]*\}(?!\})/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&middot;/g, "\xB7").replace(/&rarr;/g, "\u2192").replace(/&[a-z#\d]+;/gi, " ").replace(/\s+/g, " ").trim();
@@ -25304,7 +25540,7 @@ var decl = (body, prop) => {
   return m ? m[1].trim() : null;
 };
 var COLOR = /#[0-9a-f]{3,8}\b|(?:rgb|hsl|oklch|oklab|lch)a?\([^)]*\)/gi;
-var colours = (s) => (s.match(COLOR) || []).map((c) => {
+var colours2 = (s) => (s.match(COLOR) || []).map((c) => {
   try {
     return lch(c);
   } catch {
@@ -25313,37 +25549,41 @@ var colours = (s) => (s.match(COLOR) || []).map((c) => {
 }).filter(Boolean);
 function lintSource(src, name = "input.html", opts = {}) {
   const at = lineAt(src);
-  const { css, markup, script } = split(src, name);
-  const T2 = tags(markup);
-  const rules = cssRules(css);
   const found = /* @__PURE__ */ new Map();
   const hit = (id, index, sample) => {
     if (!RULE[id]) throw new Error(`unknown rule ${id}`);
-    const f2 = found.get(id);
+    const f3 = found.get(id);
     const s = sample ? String(sample).replace(/\s+/g, " ").trim().slice(0, 90) : void 0;
-    if (f2) {
-      f2.count++;
-      if (s && f2.samples.length < 3 && !f2.samples.includes(s)) f2.samples.push(s);
+    if (f3) {
+      f3.count++;
+      if (s && f3.samples.length < 3 && !f3.samples.includes(s)) f3.samples.push(s);
     } else found.set(id, { id, line: at(index), count: 1, samples: s ? [s] : [] });
   };
+  if (/\.swift$/i.test(name)) {
+    lintSwift(src, hit);
+    return finish([...found.values()], src, at, opts.config);
+  }
+  const { css, markup, script } = split(src, name);
+  const T2 = tags(markup);
+  const rules = cssRules(css);
   const vars = {};
   for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
   const resolve5 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve5(vars[k] ?? d ?? "", n + 1)) : v || "";
   const isDoc = /<html\b|<!doctype/i.test(markup);
-  const cls = T2.filter((t) => t.cls);
+  const cls = T2.filter((t2) => t2.cls);
   for (const r of rules) {
     const bg = resolve5(decl(r.body, "background(?:-image)?"));
     if (/gradient\(/i.test(bg)) {
-      const violet = colours(bg).filter(isAiViolet);
-      if (violet.length && colours(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
+      const violet2 = colours2(bg).filter(isAiViolet);
+      if (violet2.length && colours2(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
     }
-    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours(bg).some((c) => c.c > 0.09) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
+    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
     const sh = resolve5(decl(r.body, "box-shadow"));
     if (sh) {
       for (const part of sh.split(/,(?![^(]*\))/)) {
         const px2 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
-        const col = colours(part)[0];
+        const col = colours2(part)[0];
         if (px2[0] === 0 && px2[1] === 0 && px2[2] >= 12 && col && col.c > 0.08) hit("glow-shadow", r.at, `${r.sel} ${part}`);
         if (Math.abs(px2[0]) >= 3 && Math.abs(px2[1]) >= 3 && (px2[2] ?? 0) === 0 && !/inset/.test(part)) hit("kit-brutalism", r.at, `${r.sel} ${part}`);
       }
@@ -25353,7 +25593,7 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit("glass-card", r.at, r.sel);
     const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
     if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
-      const c = colours(resolve5(side[2]))[0];
+      const c = colours2(resolve5(side[2]))[0];
       if (!c || c.c > 0.05) hit("side-stripe", r.at, r.sel);
     }
     if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve5(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
@@ -25390,31 +25630,31 @@ function lintSource(src, name = "input.html", opts = {}) {
     const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
     if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
   }
-  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours(resolve5(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours(resolve5(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
+  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve5(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve5(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
   if (pageBg && isCream(pageBg)) {
-    const clay = colours(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
+    const clay = colours2(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
     const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve5(decl(r.body, "font-family") || decl(r.body, "font") || "")));
     if (clay && serif) hit("cream-serif-clay", 0, "cream page, serif headings, clay accent");
   }
-  for (const t of cls) {
-    const c = t.cls;
+  for (const t2 of cls) {
+    const c = t2.cls;
     if (/bg-gradient-|bg-linear-/.test(c) || /\bfrom-/.test(c)) {
-      if (new RegExp(`\\b(?:from|via|to)-(?:${VIOLET_NAMES})-`).test(c)) hit("ai-gradient", t.at, c);
-      if (/bg-clip-text/.test(c)) hit("gradient-text", t.at, c);
+      if (new RegExp(`\\b(?:from|via|to)-(?:${VIOLET_NAMES})-`).test(c)) hit("ai-gradient", t2.at, c);
+      if (/bg-clip-text/.test(c)) hit("gradient-text", t2.at, c);
     }
-    if (new RegExp(`(?:^|\\s)(?:bg|text|border|ring)-(?:indigo|violet|purple)-(?:[4-7]00)\\b`).test(c)) hit("stock-swatch", t.at, c);
-    if (/\bblur-(?:2xl|3xl|\[\d{2,}px\])/.test(c) && /\babsolute|fixed\b/.test(c)) hit("glow-orb", t.at, c);
-    if (/\bbackdrop-blur/.test(c) && /\brounded/.test(c) && !/\b(?:fixed|sticky)\b/.test(c) && !/^(?:nav|header|dialog)$/i.test(t.name)) hit("glass-card", t.at, c);
-    if (/\bborder-[lr]-(?:2|4|8)\b/.test(c) && !/blockquote/i.test(t.name) && /\bborder-(?:[lr]-)?(?!gray|slate|zinc|neutral|stone|border|muted|transparent)[a-z]+-\d00\b|border-(?:primary|accent)/.test(c)) hit("side-stripe", t.at, c);
-    if (/\btransition-all\b/.test(c)) hit("transition-all", t.at, c);
-    if (/hover:-translate-y-|hover:scale-1/.test(c) && /\brounded/.test(c) && !/^(?:a|button|Link|Button)$/.test(t.name)) hit("hover-lift", t.at, c);
-    if (/\banimate-(?:pulse|bounce|ping)\b/.test(c) && !/skeleton|loading|bg-(?:muted|gray-200|neutral-200)/i.test(c)) hit("ambient-loop", t.at, c);
-    if (/\b(?:focus:)?outline-none\b/.test(c) && !/focus(?:-visible)?:(?:ring|outline-(?!none)|border|bg|shadow|underline)/.test(c) && /^(?:button|a|input|select|textarea)$/i.test(t.name)) hit("focus-removed", t.at, c);
-    if (/shadow-\[\s*-?\d+px_-?\d+px_0/.test(c)) hit("kit-brutalism", t.at, c);
-    if (/^h1$/i.test(t.name) && /font-\[?['"]?(?:Inter|Space_Grotesk|Instrument_Serif)/.test(c)) hit(/Inter/.test(c) ? "reflex-face" : "worn-face", t.at, c);
+    if (new RegExp(`(?:^|\\s)(?:bg|text|border|ring)-(?:indigo|violet|purple)-(?:[4-7]00)\\b`).test(c)) hit("stock-swatch", t2.at, c);
+    if (/\bblur-(?:2xl|3xl|\[\d{2,}px\])/.test(c) && /\babsolute|fixed\b/.test(c)) hit("glow-orb", t2.at, c);
+    if (/\bbackdrop-blur/.test(c) && /\brounded/.test(c) && !/\b(?:fixed|sticky)\b/.test(c) && !/^(?:nav|header|dialog)$/i.test(t2.name)) hit("glass-card", t2.at, c);
+    if (/\bborder-[lr]-(?:2|4|8)\b/.test(c) && !/blockquote/i.test(t2.name) && /\bborder-(?:[lr]-)?(?!gray|slate|zinc|neutral|stone|border|muted|transparent)[a-z]+-\d00\b|border-(?:primary|accent)/.test(c)) hit("side-stripe", t2.at, c);
+    if (/\btransition-all\b/.test(c)) hit("transition-all", t2.at, c);
+    if (/hover:-translate-y-|hover:scale-1/.test(c) && /\brounded/.test(c) && !/^(?:a|button|Link|Button)$/.test(t2.name)) hit("hover-lift", t2.at, c);
+    if (/\banimate-(?:pulse|bounce|ping)\b/.test(c) && !/skeleton|loading|bg-(?:muted|gray-200|neutral-200)/i.test(c)) hit("ambient-loop", t2.at, c);
+    if (/\b(?:focus:)?outline-none\b/.test(c) && !/focus(?:-visible)?:(?:ring|outline-(?!none)|border|bg|shadow|underline)/.test(c) && /^(?:button|a|input|select|textarea)$/i.test(t2.name)) hit("focus-removed", t2.at, c);
+    if (/shadow-\[\s*-?\d+px_-?\d+px_0/.test(c)) hit("kit-brutalism", t2.at, c);
+    if (/^h1$/i.test(t2.name) && /font-\[?['"]?(?:Inter|Space_Grotesk|Instrument_Serif)/.test(c)) hit(/Inter/.test(c) ? "reflex-face" : "worn-face", t2.at, c);
   }
-  const isIcon = (t) => /^(?:svg|i|img)$/i.test(t.name) || /icon/i.test(t.name + t.cls) || t.text && [...t.text].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(t.text);
-  const headed3 = (t) => t.kids.find((k) => /^h[3-5]$/i.test(k.name));
+  const isIcon = (t2) => /^(?:svg|i|img)$/i.test(t2.name) || /icon/i.test(t2.name + t2.cls) || t2.text && [...t2.text].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(t2.text);
+  const headed3 = (t2) => t2.kids.find((k) => /^h[3-5]$/i.test(k.name));
   for (const p of T2) {
     const cards = p.kids.filter((k) => headed3(k) && k.kids.some((x) => /^p$/i.test(x.name)) && k.text.length < 260 && !/^t[rdh]$/i.test(k.name));
     if (cards.length === 3 || cards.length === 6) {
@@ -25423,66 +25663,66 @@ function lintSource(src, name = "input.html", opts = {}) {
     }
     if (/\{[^{}]*\.map\(/.test(markup.slice(p.start, Math.min(p.end, p.start + 400))) && /grid-cols-3|repeat\(3/.test(p.cls + (/style=\{?[^>]*/.exec(p.attrs) || "")) && p.kids.some((k) => headed3(k) && k.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.length))) hit("card-trio", p.at, p.cls);
   }
-  for (const t of T2) {
-    if (!isIcon(t) || !t.parent || t.parent.kids.length !== 1) continue;
-    const box = t.parent.cls;
-    if (/\brounded/.test(box) && /\bbg-/.test(box) && /\b(?:w|size|h)-(?:8|9|10|11|12|14|16)\b/.test(box)) hit("icon-tile", t.parent.at, box);
-    else if (/icon/i.test(box) && t.parent.parent && headed3(t.parent.parent)) {
+  for (const t2 of T2) {
+    if (!isIcon(t2) || !t2.parent || t2.parent.kids.length !== 1) continue;
+    const box = t2.parent.cls;
+    if (/\brounded/.test(box) && /\bbg-/.test(box) && /\b(?:w|size|h)-(?:8|9|10|11|12|14|16)\b/.test(box)) hit("icon-tile", t2.parent.at, box);
+    else if (/icon/i.test(box) && t2.parent.parent && headed3(t2.parent.parent)) {
       const cl = box.split(/\s+/)[0];
       const r = rules.find((x) => x.sel.split(",").some((s) => s.trim().endsWith(`.${cl}`)));
-      if (r && /border-radius/.test(r.body) && /background/.test(r.body)) hit("icon-tile", t.parent.at, `.${cl}`);
+      if (r && /border-radius/.test(r.body) && /background/.test(r.body)) hit("icon-tile", t2.parent.at, `.${cl}`);
     }
   }
-  const h1 = T2.find((t) => /^h1$/i.test(t.name));
-  const caps = (t) => {
-    if (/\buppercase\b/.test(t.cls) && /\btracking-(?:wide|wider|widest|\[)/.test(t.cls)) return true;
-    return t.cls && t.cls.split(/\s+/).some((c) => /^[\w-]+$/.test(c) && rules.some((r) => r.sel.split(",").some((s) => s.trim().endsWith(`.${c}`)) && /text-transform\s*:\s*uppercase/i.test(r.body) && /letter-spacing\s*:\s*(?:0?\.(?:0[4-9]|[1-9])\d*em|[1-9]\d*(?:\.\d+)?px)/i.test(r.body)));
+  const h1 = T2.find((t2) => /^h1$/i.test(t2.name));
+  const caps = (t2) => {
+    if (/\buppercase\b/.test(t2.cls) && /\btracking-(?:wide|wider|widest|\[)/.test(t2.cls)) return true;
+    return t2.cls && t2.cls.split(/\s+/).some((c) => /^[\w-]+$/.test(c) && rules.some((r) => r.sel.split(",").some((s) => s.trim().endsWith(`.${c}`)) && /text-transform\s*:\s*uppercase/i.test(r.body) && /letter-spacing\s*:\s*(?:0?\.(?:0[4-9]|[1-9])\d*em|[1-9]\d*(?:\.\d+)?px)/i.test(r.body)));
   };
-  for (const t of T2) {
-    if (!/^h[1-3]$/i.test(t.name) || !t.parent) continue;
-    const sib = t.parent.kids, i = sib.indexOf(t), prev = sib[i - 1];
-    if (prev && !/^h\d|nav|img|svg|a|button|time|figure$/i.test(prev.name) && prev.text && prev.text.length <= 48 && prev.end < t.at) {
+  for (const t2 of T2) {
+    if (!/^h[1-3]$/i.test(t2.name) || !t2.parent) continue;
+    const sib = t2.parent.kids, i = sib.indexOf(t2), prev = sib[i - 1];
+    if (prev && !/^h\d|nav|img|svg|a|button|time|figure$/i.test(prev.name) && prev.text && prev.text.length <= 48 && prev.end < t2.at) {
       const small = caps(prev) || /eyebrow|kicker|overline|pretitle|section-(?:label|tag)|tagline/i.test(prev.cls) || /\btext-(?:xs|sm)\b/.test(prev.cls);
       const pill = /pill|badge|chip/i.test(prev.cls) || /\brounded-full\b/.test(prev.cls);
-      if (t === h1 && pill) hit("hero-pill", prev.at, prev.text);
+      if (t2 === h1 && pill) hit("hero-pill", prev.at, prev.text);
       else if (small) hit("eyebrow", prev.at, prev.text);
       if (isFalseNumber(prev.text)) hit("false-numbering", prev.at, prev.text);
     }
-    const em = t.kids.filter((k) => /^(?:em|i|span|mark)$/i.test(k.name) && k.text && k.text.length < t.text.length * 0.7);
-    if (/^h1$/i.test(t.name) && em.some((k) => {
+    const em = t2.kids.filter((k) => /^(?:em|i|span|mark)$/i.test(k.name) && k.text && k.text.length < t2.text.length * 0.7);
+    if (/^h1$/i.test(t2.name) && em.some((k) => {
       if (/^(?:em|i)$/i.test(k.name)) return true;
       if (/\bitalic\b|\btext-(?:primary|accent|[a-z]+-\d00)\b|bg-clip-text/.test(k.cls)) return true;
       return k.cls.split(/\s+/).some((c) => c && rules.some((r) => r.sel.includes(`.${c}`) && /(?:^|[;\s])color\s*:|font-style\s*:\s*italic|background/i.test(r.body)));
-    })) hit("accent-word", t.at, em[0].text);
-    if (isTwoBeat(t.text)) hit("two-beat-heading", t.at, t.text);
-    if (/^h[1-6]$/i.test(t.name) && leadsWithEmoji(t.text)) hit("emoji-icon", t.at, t.text);
+    })) hit("accent-word", t2.at, em[0].text);
+    if (isTwoBeat(t2.text)) hit("two-beat-heading", t2.at, t2.text);
+    if (/^h[1-6]$/i.test(t2.name) && leadsWithEmoji(t2.text)) hit("emoji-icon", t2.at, t2.text);
   }
-  const nums = T2.filter((t) => t.kids.length === 0 && isFalseNumber(t.text));
-  if (new Set(nums.map((t) => t.text)).size >= 2) nums.forEach((t) => hit("false-numbering", t.at, t.text));
-  if (T2.filter((t) => t.kids.length === 0 && caps(t)).length >= 3) {
-    const c = T2.filter((t) => t.kids.length === 0 && caps(t));
-    c.forEach((t) => hit("tracked-caps", t.at, t.text));
+  const nums = T2.filter((t2) => t2.kids.length === 0 && isFalseNumber(t2.text));
+  if (new Set(nums.map((t2) => t2.text)).size >= 2) nums.forEach((t2) => hit("false-numbering", t2.at, t2.text));
+  if (T2.filter((t2) => t2.kids.length === 0 && caps(t2)).length >= 3) {
+    const c = T2.filter((t2) => t2.kids.length === 0 && caps(t2));
+    c.forEach((t2) => hit("tracked-caps", t2.at, t2.text));
   }
-  const cta = T2.filter((t) => /^(?:a|button|Link|Button)$/.test(t.name));
-  const stock = cta.filter((t) => isStockCta(t.text));
-  if (new Set(stock.map((t) => t.text.toLowerCase().replace(/\W+$/, ""))).size >= 2) stock.forEach((t) => hit("two-cta", t.at, t.text));
-  const arrows = cta.filter((t) => hasGluedArrow(t.text) && t.text.length > 2);
-  if (arrows.length >= 2) arrows.forEach((t) => hit("glued-arrow", t.at, t.text));
-  const leaf = T2.filter((t) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t.name) && t.text && !t.kids.some((k) => /^(?:p|div|ul|li|section|h\d)$/i.test(k.name)));
-  const dots = leaf.filter((t) => dotChain(t.text) && !(t.parent && leaf.includes(t.parent) && dotChain(t.parent.text)));
-  dots.forEach((t) => hit("dot-meta", t.at, t.text));
-  for (const t of leaf) {
-    const s = t.text;
-    if (hasSparkle(s) || /^(?:Sparkles?|WandSparkles)$/.test(t.name)) hit("ai-sparkle", t.at, s);
-    if (t.kids.length === 0 && [...s].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(s) && !/[©®™↗→←✓✕]/.test(s)) hit("emoji-icon", t.at, s);
+  const cta = T2.filter((t2) => /^(?:a|button|Link|Button)$/.test(t2.name));
+  const stock = cta.filter((t2) => isStockCta(t2.text));
+  if (new Set(stock.map((t2) => t2.text.toLowerCase().replace(/\W+$/, ""))).size >= 2) stock.forEach((t2) => hit("two-cta", t2.at, t2.text));
+  const arrows = cta.filter((t2) => hasGluedArrow(t2.text) && t2.text.length > 2);
+  if (arrows.length >= 2) arrows.forEach((t2) => hit("glued-arrow", t2.at, t2.text));
+  const leaf = T2.filter((t2) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t2.name) && t2.text && !t2.kids.some((k) => /^(?:p|div|ul|li|section|h\d)$/i.test(k.name)));
+  const dots = leaf.filter((t2) => dotChain(t2.text) && !(t2.parent && leaf.includes(t2.parent) && dotChain(t2.parent.text)));
+  dots.forEach((t2) => hit("dot-meta", t2.at, t2.text));
+  for (const t2 of leaf) {
+    const s = t2.text;
+    if (hasSparkle(s) || /^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, s);
+    if (t2.kids.length === 0 && [...s].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(s) && !/[©®™↗→←✓✕]/.test(s)) hit("emoji-icon", t2.at, s);
   }
-  for (const t of T2) if (/^(?:Sparkles?|WandSparkles)$/.test(t.name)) hit("ai-sparkle", t.at, `<${t.name}>`);
+  for (const t2 of T2) if (/^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, `<${t2.name}>`);
   const reveal = [...markup.matchAll(/data-aos\b|whileInView|\b(?:fade-?up|fade-in-up|reveal|animate-on-scroll|scroll-reveal)\b(?=[^<>]*>)/gi)];
   if (reveal.length >= 4) reveal.forEach((m) => hit("reveal-everything", m.index, m[0]));
-  for (const t of T2) if (t.kids.length === 3 && t.kids.every((k) => !k.text && !k.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k.cls)) && t.kids.length === t.kids.filter((k) => /^(?:span|div|i)$/i.test(k.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t.cls + (t.parent?.cls || ""))) hit("fake-chrome", t.at, t.cls);
+  for (const t2 of T2) if (t2.kids.length === 3 && t2.kids.every((k) => !k.text && !k.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k.cls)) && t2.kids.length === t2.kids.filter((k) => /^(?:span|div|i)$/i.test(k.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t2.cls + (t2.parent?.cls || ""))) hit("fake-chrome", t2.at, t2.cls);
   for (const m of markup.matchAll(/https?:\/\/(?:[\w-]+\.)?(?:picsum\.photos|i\.pravatar\.cc|pravatar\.cc|api\.dicebear\.com|avatars\.dicebear\.com|placehold\.co|via\.placeholder\.com|placekitten\.com|randomuser\.me|loremflickr\.com|source\.unsplash\.com|ui-avatars\.com)[^\s"'`)]*/gi)) hit("stand-in-picture", m.index, m[0]);
   for (const m of (script + "\n" + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit("count-up", Math.min(m.index, src.length - 1), m[0]);
-  const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank));
+  const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank2));
   const prose = /\.(css|scss|less)$/i.test(name) ? "" : visible;
   for (const p of proseFindings(prose)) {
     const first = p.sample.split(" | ")[0];
@@ -25497,18 +25737,18 @@ function lintSource(src, name = "input.html", opts = {}) {
   const vp = /<meta[^>]+viewport[^>]*>/i.exec(markup);
   if (vp && /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(vp[0])) hit("zoom-locked", vp.index, vp[0]);
   const labels = new Set([...markup.matchAll(/\b(?:for|htmlFor)=["'{]*([\w-]+)/g)].map((m) => m[1]));
-  for (const t of T2) {
-    const n = t.name.toLowerCase();
-    if (n === "img" && t.name === "img" && !/\balt\b/.test(t.attrs) && !/\{\s*\.\.\./.test(t.attrs)) hit("missing-alt", t.at, t.attrs.trim());
-    if (/^(?:div|span|li|section|article)$/.test(t.name) && /\bon(?:c|C)lick\s*=/.test(t.attrs) && !/role=|tabindex/i.test(t.attrs) && !/stopPropagation|aria-hidden|backdrop|overlay/i.test(t.attrs)) hit("fake-control", t.at, t.cls || t.text);
-    if (/^(?:input|select|textarea)$/.test(t.name) && !/type=["'](?:hidden|submit|button|reset|image)/i.test(t.attrs) && !/aria-label|\btitle=|\{\s*\.\.\./.test(t.attrs)) {
-      const id = /\bid=["'{]*([\w-]+)/.exec(t.attrs)?.[1];
-      let up = t.parent, inLabel = false;
+  for (const t2 of T2) {
+    const n = t2.name.toLowerCase();
+    if (n === "img" && t2.name === "img" && !/\balt\b/.test(t2.attrs) && !/\{\s*\.\.\./.test(t2.attrs)) hit("missing-alt", t2.at, t2.attrs.trim());
+    if (/^(?:div|span|li|section|article)$/.test(t2.name) && /\bon(?:c|C)lick\s*=/.test(t2.attrs) && !/role=|tabindex/i.test(t2.attrs) && !/stopPropagation|aria-hidden|backdrop|overlay/i.test(t2.attrs)) hit("fake-control", t2.at, t2.cls || t2.text);
+    if (/^(?:input|select|textarea)$/.test(t2.name) && !/type=["'](?:hidden|submit|button|reset|image)/i.test(t2.attrs) && !/aria-label|\btitle=|\{\s*\.\.\./.test(t2.attrs)) {
+      const id = /\bid=["'{]*([\w-]+)/.exec(t2.attrs)?.[1];
+      let up = t2.parent, inLabel = false;
       while (up) {
         if (/^(?:label|Label|Field|FormItem|FormField)$/.test(up.name)) inLabel = true;
         up = up.parent;
       }
-      if (!inLabel && !(id && labels.has(id))) hit("unlabelled-field", t.at, t.attrs.trim());
+      if (!inLabel && !(id && labels.has(id))) hit("unlabelled-field", t2.at, t2.attrs.trim());
     }
   }
   if (!opts.fragment || /@keyframes/.test(css)) {
@@ -25525,16 +25765,16 @@ function waivers(src) {
   return out;
 }
 function applyWaivers(findings, given) {
-  return findings.map((f2) => {
-    const why = given[f2.id];
-    if (why === void 0) return f2;
-    if (RULE[f2.id].family === "floor" && !WAIVABLE_FLOOR.has(f2.id)) return { ...f2, note: "the floor cannot be waived" };
-    if (why.length < 20) return { ...f2, note: "waiver ignored: say why, in a sentence" };
-    return { ...f2, waived: why };
+  return findings.map((f3) => {
+    const why = given[f3.id];
+    if (why === void 0) return f3;
+    if (RULE[f3.id].family === "floor" && !WAIVABLE_FLOOR.has(f3.id)) return { ...f3, note: "the floor cannot be waived" };
+    if (why.length < 20) return { ...f3, note: "waiver ignored: say why, in a sentence" };
+    return { ...f3, waived: why };
   });
 }
 function finish(list, src, at, config2 = {}) {
-  const out = list.map(({ samples, ...f2 }) => ({ ...f2, sample: samples.join(" | ") || void 0 }));
+  const out = list.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
   return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
 }
 
@@ -25544,6 +25784,10 @@ var GUIDES = {
   workflow: ["SKILL.md", "The whole method, start to finish. Read this first."],
   craft: ["references/craft.md", "Type, colour, space, picture and motion, with numbers."],
   copy: ["references/copy.md", "Words: headlines, buttons, proof, errors, and what gives generated copy away."],
+  motion: ["references/motion.md", "Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each."],
+  ux: ["references/ux.md", "UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test."],
+  houses: ["references/houses.md", "Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy."],
+  apple: ["references/apple.md", "SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers."],
   product: ["references/product.md", "Apps, dashboards, tables, forms, states, AI and agent interfaces."],
   critique: ["references/critique.md", "How to judge a page that already passes."],
   conflicts: ["references/conflicts.md", "Where good sources disagree, and what each rule does when overdone."],
@@ -25552,7 +25796,7 @@ var GUIDES = {
 };
 var cache = {};
 var guide = (k) => cache[k] ??= readFileSync3(new URL(GUIDES[k][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
-var text = (t, structuredContent) => ({ content: [{ type: "text", text: t }], ...structuredContent ? { structuredContent } : {} });
+var text = (t2, structuredContent) => ({ content: [{ type: "text", text: t2 }], ...structuredContent ? { structuredContent } : {} });
 var ids = (l) => l.map((x) => x.id).join(", ");
 var Brief = {
   subject: string2().min(12).max(2e3).describe("One or two sentences: what it is, who it is for, what they come to do"),
@@ -25568,7 +25812,8 @@ var Brief = {
     composition: _enum(COMPOSITIONS.map((c) => c.id)).optional(),
     move: string2().optional(),
     hue: number2().min(0).max(360).optional().describe("OKLCH hue taken from something real in the subject"),
-    accent: number2().min(0).max(360).optional()
+    accent: number2().min(0).max(360).optional(),
+    colours: _enum(SCHEMES.map((s) => s.id)).optional().describe(`How many colours the page has. ${SCHEMES.map((s) => `${s.id}: ${s.say}`).join(" ")}`)
   }).optional().describe("Anything the person already decided. The rest is dealt around it")
 };
 function createServer({ local = false, project: project2 } = {}) {
@@ -25579,7 +25824,7 @@ function createServer({ local = false, project: project2 } = {}) {
   server.registerTool("antislop_direct", {
     title: "Deal design directions",
     description: "Deals up to five design directions that are far apart: typefaces, a solved colour palette, a first-screen composition for desktop and phone, one signature move, motion and shape. Also names the page this subject always gets, so it can be avoided. Use before designing anything new. Pick one, replace its hue with one from the subject (pins.hue), then call again with css set to get tokens.",
-    inputSchema: object({ ...Brief, css: number2().int().min(1).max(5).optional().describe("Return this direction as CSS tokens instead. Send the same brief as before"), used: array(object({ voice: string2().optional(), ground: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional() })).max(6).optional().describe("What recent pages used, newest first, so it is not dealt again") }),
+    inputSchema: object({ ...Brief, css: number2().int().min(1).max(5).optional().describe("Return this direction as CSS tokens instead. Send the same brief as before"), used: array(object({ voice: string2().optional(), ground: string2().optional(), colours: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional() })).max(6).optional().describe("What recent pages used, newest first, so it is not dealt again") }),
     annotations: readOnly
   }, async ({ css, used, ...b }) => {
     const r = direct(b, used ?? project2?.readLog() ?? []);
@@ -25624,8 +25869,8 @@ function createServer({ local = false, project: project2 } = {}) {
   }, async ({ code, filename, paths }) => {
     if (paths?.length && project2) return text(project2.lint(paths));
     if (!code) throw new Error(local ? "Give code or paths." : "Give the code to check.");
-    const f2 = lintSource(code, filename);
-    return text(report(f2, filename, verdict(f2)));
+    const f3 = lintSource(code, filename);
+    return text(report(f3, filename, verdict(f3)));
   });
   server.registerTool("antislop_rules", {
     title: "Look up a rule",
@@ -25671,7 +25916,7 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
     server.registerTool("antislop_log", {
       title: "Remember a choice",
       description: "Records which voice, ground, composition, move and hue a finished page used (.antislop/log.json in the project), so the next deal avoids them. With no page, lists what is recorded.",
-      inputSchema: object({ page: string2().max(120).optional(), voice: string2().optional(), ground: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional(), why: string2().max(300).optional() }),
+      inputSchema: object({ page: string2().max(120).optional(), voice: string2().optional(), ground: string2().optional(), colours: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional(), why: string2().max(300).optional() }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false }
     }, async (e) => {
       if (e.page) {
@@ -25732,10 +25977,10 @@ function collect(paths, ignore = []) {
   return out.filter((p) => !/\.(?:test|spec|stories)\.|\.min\./.test(p));
 }
 function lintFiles(files, config2 = readConfig()) {
-  const src = files.map((f2) => [f2, readFileSync4(f2, "utf8")]);
+  const src = files.map((f3) => [f3, readFileSync4(f3, "utf8")]);
   const every = src.map(([, s]) => s).join("\n");
   const answered = new Set([/prefers-reduced-motion|motion-(?:reduce|safe):|useReducedMotion/.test(every) && "no-reduced-motion", /:focus-visible\s*[,{]|focus-visible:(?:ring|outline)/.test(every) && "focus-removed"].filter(Boolean));
-  const results = src.map(([file, s]) => ({ file: relative(process.cwd(), resolve(file)), findings: lintSource(s, file, { config: config2 }).filter((f2) => files.length === 1 || !answered.has(f2.id)) }));
+  const results = src.map(([file, s]) => ({ file: relative(process.cwd(), resolve(file)), findings: lintSource(s, file, { config: config2 }).filter((f3) => files.length === 1 || !answered.has(f3.id)) }));
   return { results, verdict: verdict(results.flatMap((r) => r.findings), config2.limit) };
 }
 var LOG = (cwd) => join(cwd, ".antislop", "log.json");
@@ -25747,7 +25992,7 @@ function readLog(cwd = process.cwd()) {
     return [];
   }
 }
-var KEYS = ["voice", "ground", "composition", "move", "motion", "shape", "hue", "why"];
+var KEYS = ["voice", "ground", "colours", "composition", "move", "motion", "shape", "hue", "why"];
 function addLog(entry, cwd = process.cwd()) {
   const e = { date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), page: String(entry.page || "untitled") };
   for (const k of KEYS) if (entry[k] !== void 0 && entry[k] !== "") e[k] = k === "hue" ? Number(entry[k]) : String(entry[k]);
@@ -25866,16 +26111,16 @@ function measure() {
   const twins = els.filter((e) => e.closest('[aria-hidden="true"]') && own2(e)).slice(0, 200).map((e) => ({ e, t: own2(e) })), texts = [];
   for (const e of els) {
     if (e.closest("svg") || /^(?:option|select)$/i.test(e.tagName)) continue;
-    const t = own2(e);
-    if (!t || !shown(e) || srOnly(e)) continue;
+    const t2 = own2(e);
+    if (!t2 || !shown(e) || srOnly(e)) continue;
     const s = cs.get(e), b = box.get(e);
     let op = 1;
     for (let n = e; n && cs.has(n); n = n.parentElement) op *= +cs.get(n).opacity;
     const clip = s.webkitBackgroundClip === "text" || s.backgroundClip === "text";
     const c = rgba(s.webkitTextFillColor || s.color);
-    const ink2 = clip ? null : inkBox(e), twin = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink2[0]) < 3 && Math.abs(k.b[1] - ink2[1]) < 3 && Math.abs(k.b[2] - ink2[2]) < 4);
+    const ink2 = clip ? null : inkBox(e), twin = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t2 && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink2[0]) < 3 && Math.abs(k.b[1] - ink2[1]) < 3 && Math.abs(k.b[2] - ink2[2]) < 4);
     texts.push({
-      t: t.slice(0, 200),
+      t: t2.slice(0, 200),
       n: name(e),
       tag: e.tagName.toLowerCase(),
       size: parseFloat(s.fontSize),
@@ -25883,7 +26128,7 @@ function measure() {
       face: face(s),
       serif: /(?<!sans-)\bserif\b/.test(s.fontFamily),
       stack: s.fontFamily,
-      caps: s.textTransform === "uppercase" || t.length > 3 && t === t.toUpperCase() && /[A-Z]{3}/.test(t),
+      caps: s.textTransform === "uppercase" || t2.length > 3 && t2 === t2.toUpperCase() && /[A-Z]{3}/.test(t2),
       cssCaps: s.textTransform === "uppercase",
       track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
       align: s.textAlign,
@@ -25898,7 +26143,7 @@ function measure() {
       off: !!e.closest('[disabled],[aria-disabled="true"]') || !!e.closest('[aria-hidden="true"]') || !!e.closest("label")?.control?.disabled,
       code: !!e.closest('code,pre,kbd,samp,table,time,[role="table"]'),
       italic: s.fontStyle === "italic",
-      chars: t.length
+      chars: t2.length
     });
   }
   const boxes = els.filter((e) => shown(e) && !e.closest("svg"));
@@ -25927,15 +26172,15 @@ function measure() {
     let p = h.previousElementSibling;
     for (let n = h; !p && n.parentElement && box.has(n.parentElement) && box.get(n.parentElement).h < H; n = n.parentElement) p = n.previousElementSibling;
     if (p && cs.has(p) && shown(p) && !srOnly(p) && !/^(?:nav|header|img|svg|picture|figure|video|button|time)$/i.test(p.tagName) && !p.querySelector("img,video,input,h1,h2,h3")) {
-      const t = say(p), pb = box.get(p);
+      const t2 = say(p), pb = box.get(p);
       const leafish = p.querySelector("*") ? [...p.querySelectorAll("*")].find((k) => own2(k)) || p : p;
       const s = cs.get(leafish) || cs.get(p);
-      if (t && t.length <= 60 && parseFloat(s.fontSize) <= Math.min(18, hs * 0.6) && b.y - (pb.y + pb.h) < 48 && b.y >= pb.y + pb.h - 4 && Math.abs(pb.x - b.x) < b.w) {
+      if (t2 && t2.length <= 60 && parseFloat(s.fontSize) <= Math.min(18, hs * 0.6) && b.y - (pb.y + pb.h) < 48 && b.y >= pb.y + pb.h - 4 && Math.abs(pb.x - b.x) < b.w) {
         const pill = [p, leafish, ...p.children].some((k) => {
           const q = cs.get(k);
           return q && parseFloat(q.borderTopLeftRadius) >= box.get(k).h / 2 - 1 && (rgba(q.backgroundColor)[3] > 0.02 || parseFloat(q.borderTopWidth) > 0) && box.get(k).h > 16 && box.get(k).w < 480;
         });
-        c = { t, pill, h: say(h).slice(0, 60), link: !!p.closest("a") || !!p.querySelector("a,time") };
+        c = { t: t2, pill, h: say(h).slice(0, 60), link: !!p.closest("a") || !!p.querySelector("a,time") };
       }
     }
     return c && { ...c, first: h === heads[0] };
@@ -26127,7 +26372,7 @@ function measure() {
     },
     bodyFace: (() => {
       const n = {};
-      for (const t of texts) if (t.size >= 13 && t.size <= 22) n[t.face] = (n[t.face] || 0) + t.chars;
+      for (const t2 of texts) if (t2.size >= 13 && t2.size <= 22) n[t2.face] = (n[t2.face] || 0) + t2.chars;
       return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0];
     })(),
     fills: Object.entries(fills).map(([k, a]) => ({ c: k.split(",").map(Number), a })),
@@ -26142,7 +26387,7 @@ function measure() {
     table: !!document.querySelector("table")
   };
 }
-var large = (t) => t.size >= 24 || t.size >= 18.66 && t.weight >= 700;
+var large = (t2) => t2.size >= 24 || t2.size >= 18.66 && t2.weight >= 700;
 var unit = (rgb) => rgb.slice(0, 3).map((v) => v / 255);
 var ok = (rgb) => rgbToOklch(unit(rgb));
 var hx = (rgb) => toHex(unit(rgb));
@@ -26162,29 +26407,29 @@ async function readBehind({ png, boxes, top }) {
 }
 var SLICE = 8e3;
 async function paint(page, m) {
-  const list = m.texts.filter((t) => t.ink);
+  const list = m.texts.filter((t2) => t2.ink);
   if (!list.length) return;
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
-  const blank2 = await page.context().newPage();
+  const blank3 = await page.context().newPage();
   const slices = [];
   for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
   for (const top of slices) {
-    const mine = list.filter((t) => !t.px && t.ink[1] >= top && t.ink[1] + t.ink[3] <= top + SLICE);
+    const mine = list.filter((t2) => !t2.px && t2.ink[1] >= top && t2.ink[1] + t2.ink[3] <= top + SLICE);
     if (!mine.length) continue;
     const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: top, width: m.W, height: Math.min(SLICE, m.height - top) } })).toString("base64");
-    const got = await blank2.evaluate(readBehind, { png, top, boxes: mine.map((t) => t.ink) });
-    mine.forEach((t, i) => {
-      t.px = got[i];
+    const got = await blank3.evaluate(readBehind, { png, top, boxes: mine.map((t2) => t2.ink) });
+    mine.forEach((t2, i) => {
+      t2.px = got[i];
     });
   }
-  for (const t of list) {
-    if (!t.px) continue;
-    const row = t.px.map((bg) => {
-      const fg = bg.map((v, i) => t.raw[i] * t.raw[3] + v * (1 - t.raw[3]));
+  for (const t2 of list) {
+    if (!t2.px) continue;
+    const row = t2.px.map((bg) => {
+      const fg = bg.map((v, i) => t2.raw[i] * t2.raw[3] + v * (1 - t2.raw[3]));
       return { r: contrast(unit(fg), unit(bg)), fg, bg };
     }).sort((a, b) => a.r - b.r);
-    Object.assign(t, row[Math.floor(row.length * 0.2)]);
-    delete t.px;
+    Object.assign(t2, row[Math.floor(row.length * 0.2)]);
+    delete t2.px;
   }
 }
 function judge(m, phone, bare) {
@@ -26193,15 +26438,15 @@ function judge(m, phone, bare) {
   const list = (a) => [...new Set(a)].slice(0, 3).join(" | ");
   for (const [v, x] of [["desktop", m], ["phone", phone]]) {
     if (!x) continue;
-    const bad = x.texts.filter((t) => t.fg && !t.off && t.raw[3] > 0.02 && /[\p{L}\p{N}]/u.test(t.t)).map((t) => ({ t, r: t.r })).filter(({ t, r }) => r < (large(t) ? 3 : 4.5) - 0.05);
-    if (bad.length) hit("low-contrast", list(bad.sort((a, b) => a.r - b.r).map(({ t, r }) => `${t.n} \u201C${t.t.slice(0, 28)}\u201D ${r.toFixed(2)}:1 ${hx(t.fg)} on ${hx(t.bg)}`)), bad.length, v);
+    const bad = x.texts.filter((t2) => t2.fg && !t2.off && t2.raw[3] > 0.02 && /[\p{L}\p{N}]/u.test(t2.t)).map((t2) => ({ t: t2, r: t2.r })).filter(({ t: t2, r }) => r < (large(t2) ? 3 : 4.5) - 0.05);
+    if (bad.length) hit("low-contrast", list(bad.sort((a, b) => a.r - b.r).map(({ t: t2, r }) => `${t2.n} \u201C${t2.t.slice(0, 28)}\u201D ${r.toFixed(2)}:1 ${hx(t2.fg)} on ${hx(t2.bg)}`)), bad.length, v);
     if (x.wide) hit("sideways-scroll", `${x.wideBy}px too wide: ${x.wide.join(", ")}`, 1, v);
-    const tiny = x.texts.filter((t) => t.size >= 2 && t.size < 10.9 && t.chars > 2 && !t.off && new RegExp("\\p{L}{2}", "u").test(t.t));
-    if (tiny.length) hit("tiny-text", list(tiny.map((t) => `\u201C${t.t.slice(0, 24)}\u201D ${t.size.toFixed(1)}px`)), tiny.length, v);
+    const tiny = x.texts.filter((t2) => t2.size >= 2 && t2.size < 10.9 && t2.chars > 2 && !t2.off && new RegExp("\\p{L}{2}", "u").test(t2.t));
+    if (tiny.length) hit("tiny-text", list(tiny.map((t2) => `\u201C${t2.t.slice(0, 24)}\u201D ${t2.size.toFixed(1)}px`)), tiny.length, v);
   }
   for (const [v, x] of [["desktop", m], ["phone", phone]]) {
-    const edge = (x?.texts || []).filter((t) => t.ink && !t.off && t.chars > 12 && t.size <= 40 && t.ink[0] <= 3 && t.w > 60 && !/^skip to/i.test(t.t));
-    if (edge.length >= 3) hit("text-on-edge", list(edge.map((t) => `\u201C${t.t.slice(0, 28)}\u201D`)), edge.length, v);
+    const edge = (x?.texts || []).filter((t2) => t2.ink && !t2.off && t2.chars > 12 && t2.size <= 40 && t2.ink[0] <= 3 && t2.w > 60 && !/^skip to/i.test(t2.t));
+    if (edge.length >= 3) hit("text-on-edge", list(edge.map((t2) => `\u201C${t2.t.slice(0, 28)}\u201D`)), edge.length, v);
   }
   if (phone?.small.length) hit("small-target", list(phone.small), phone.small.length, "phone");
   if (m.unnamed.length) hit("unnamed-button", list(m.unnamed), m.unnamed.length);
@@ -26210,8 +26455,8 @@ function judge(m, phone, bare) {
   const { surf } = m;
   const vio = surf.gradients.filter((g) => g.stops.length > 1 && g.stops.some((c) => c[3] > 0.3 && isAiViolet(ok(c))));
   if (vio.length) hit("ai-gradient", list(vio.map((g) => g.n)), vio.length);
-  const clip = m.texts.filter((t) => t.clip && /gradient/.test(t.bgImage));
-  if (clip.length) hit("gradient-text", list(clip.map((t) => t.t)), clip.length);
+  const clip = m.texts.filter((t2) => t2.clip && /gradient/.test(t2.bgImage));
+  if (clip.length) hit("gradient-text", list(clip.map((t2) => t2.t)), clip.length);
   if (surf.orbs.length) hit("glow-orb", list(surf.orbs), surf.orbs.length);
   const glow = surf.glow.filter((g) => ok(g.c).c > 0.09);
   if (glow.length) hit("glow-shadow", list(glow.map((g) => g.n)), glow.length);
@@ -26223,8 +26468,8 @@ function judge(m, phone, bare) {
   const nr = rad.reduce((a, [, n]) => a + n, 0);
   if (nr >= 8 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit("uniform-radius", `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
   const page = ok(m.page), area = m.W * m.height;
-  const spots = m.fills.filter((f2) => f2.a < area * 0.25).map((f2) => ({ ...f2, k: ok(f2.c) })).filter((f2) => f2.k.c > 0.07);
-  const inks = m.texts.map((t) => ok(t.raw)).filter((k) => k.c > 0.07);
+  const spots = m.fills.filter((f3) => f3.a < area * 0.25).map((f3) => ({ ...f3, k: ok(f3.c) })).filter((f3) => f3.k.c > 0.07);
+  const inks = m.texts.map((t2) => ok(t2.raw)).filter((k) => k.c > 0.07);
   if (page.l < 0.24) {
     const neon = [...spots.map((s) => s.k), ...inks].filter((k) => k.l > 0.75 && k.c > 0.13 && (k.h > 90 && k.h < 215));
     const hues = new Set([...spots.map((s) => s.k), ...inks].map((k) => Math.round(k.h / 40)));
@@ -26237,9 +26482,9 @@ function judge(m, phone, bare) {
     else hit("cream-paper", hx(m.page));
   }
   if (m.h1) {
-    const f2 = m.h1.face.replace(/ variable$|-variable$/, "").replace(/^__|_[0-9a-f]{6}$/g, "").replace(/_/g, " ");
-    if (REFLEX_FACES.includes(f2)) hit("reflex-face", `${f2} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
-    else if (WORN_FACES.includes(f2)) hit("worn-face", `${f2} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
+    const f3 = m.h1.face.replace(/ variable$|-variable$/, "").replace(/^__|_[0-9a-f]{6}$/g, "").replace(/_/g, " ");
+    if (REFLEX_FACES.includes(f3)) hit("reflex-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
+    else if (WORN_FACES.includes(f3)) hit("worn-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
     if (m.h1.odd.length) hit("accent-word", list(m.h1.odd));
   }
   const brows = m.above.filter((a) => !a.link || a.pill);
@@ -26247,11 +26492,11 @@ function judge(m, phone, bare) {
   if (pill) hit("hero-pill", pill.t);
   const eb = brows.filter((a) => a !== pill);
   if (eb.length >= 2 || eb.some((a) => a.first)) hit("eyebrow", list(eb.map((a) => `\u201C${a.t}\u201D over \u201C${a.h}\u201D`)), eb.length);
-  const caps = m.texts.filter((t) => t.caps && t.track >= 0.04 && t.size <= 15 && t.chars > 2);
-  if (caps.length >= 3) hit("tracked-caps", list(caps.map((t) => t.t.slice(0, 30))), caps.length);
-  const mono = m.texts.filter((t) => /mono|courier|consol|menlo/.test(t.face) && !t.code && t.size < 18 && /[a-z]{3}/i.test(t.t) && !/^[\d\s.,:%$€£₹+−-]+\w{0,4}$/.test(t.t));
-  if (mono.length >= 4 && !/mono|courier|consol|menlo/.test(m.bodyFace || "")) hit("mono-costume", list(mono.map((t) => t.t.slice(0, 30))), mono.length);
-  if (m.trios.length) hit("card-trio", list(m.trios.map((t) => t.join(" / "))), m.trios.length);
+  const caps = m.texts.filter((t2) => t2.caps && t2.track >= 0.04 && t2.size <= 15 && t2.chars > 2);
+  if (caps.length >= 3) hit("tracked-caps", list(caps.map((t2) => t2.t.slice(0, 30))), caps.length);
+  const mono = m.texts.filter((t2) => /mono|courier|consol|menlo/.test(t2.face) && !t2.code && t2.size < 18 && /[a-z]{3}/i.test(t2.t) && !/^[\d\s.,:%$€£₹+−-]+\w{0,4}$/.test(t2.t));
+  if (mono.length >= 4 && !/mono|courier|consol|menlo/.test(m.bodyFace || "")) hit("mono-costume", list(mono.map((t2) => t2.t.slice(0, 30))), mono.length);
+  if (m.trios.length) hit("card-trio", list(m.trios.map((t2) => t2.join(" / "))), m.trios.length);
   if (m.tiles.length >= 2) hit("icon-tile", list(m.tiles), m.tiles.length);
   if (m.nested.length >= 2) hit("nested-cards", list(m.nested), m.nested.length);
   const kpi = m.kpis.find((k) => k.y < m.H * 0.6 && k.n >= 3);
@@ -26263,12 +26508,12 @@ function judge(m, phone, bare) {
   if (m.pillNav.length) hit("pill-nav", list(m.pillNav), m.pillNav.length);
   if (m.tiers.length) hit("stock-pricing", m.tiers[0].join(" / "));
   const side = m.heads.filter((x) => x.tag === "H2").map((x, i, all3) => !x.pic || i && x.y - all3[i - 1].y < 200 ? null : x.pic === "left" ? 1 : 0);
-  let run = 1, best = 1;
+  let run = 1, best2 = 1;
   for (let i = 1; i < side.length; i++) {
     run = side[i] !== null && side[i - 1] !== null && side[i] !== side[i - 1] ? run + 1 : 1;
-    best = Math.max(best, run);
+    best2 = Math.max(best2, run);
   }
-  if (best >= 4) hit("zigzag", `${best} sections in a row swap sides`, best);
+  if (best2 >= 4) hit("zigzag", `${best2} sections in a row swap sides`, best2);
   if (m.loops?.length) hit("no-reduced-motion", `still moving with reduced motion on: ${list(m.loops)}`, m.loops.length);
   if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list(m.unseen)}`, m.unseen.length);
   const h = m.h1;
@@ -26283,17 +26528,17 @@ function judge(m, phone, bare) {
   const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2);
   if (arr.length >= 2) hit("glued-arrow", list(arr.map((a) => a.t)), arr.length);
   const lines2 = m.texts;
-  const dots = lines2.filter((t) => dotChain(t.t));
-  if (dots.length) hit("dot-meta", list(dots.map((t) => t.t)), dots.length);
-  const num2 = lines2.filter((t) => isFalseNumber(t.t));
-  if (new Set(num2.map((t) => t.t)).size >= 2) hit("false-numbering", list(num2.map((t) => t.t)), num2.length);
+  const dots = lines2.filter((t2) => dotChain(t2.t));
+  if (dots.length) hit("dot-meta", list(dots.map((t2) => t2.t)), dots.length);
+  const num2 = lines2.filter((t2) => isFalseNumber(t2.t));
+  if (new Set(num2.map((t2) => t2.t)).size >= 2) hit("false-numbering", list(num2.map((t2) => t2.t)), num2.length);
   const two = m.heads.filter((x) => isTwoBeat(x.t));
   if (two.length) hit("two-beat-heading", list(two.map((x) => x.t)), two.length);
-  const raw = lines2.filter((t) => !t.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t.t)));
-  if (raw.length) hit("residue", list(raw.map((t) => t.t)), raw.length);
-  const em = lines2.filter((t) => onlyEmoji(t.t) || /^h\d$/.test(t.tag) && leadsWithEmoji(t.t));
-  if (em.length) hit("emoji-icon", list(em.map((t) => t.t)), em.length);
-  if (lines2.some((t) => hasSparkle(t.t))) hit("ai-sparkle");
+  const raw = lines2.filter((t2) => !t2.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t2.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t2.t)));
+  if (raw.length) hit("residue", list(raw.map((t2) => t2.t)), raw.length);
+  const em = lines2.filter((t2) => onlyEmoji(t2.t) || /^h\d$/.test(t2.tag) && leadsWithEmoji(t2.t));
+  if (em.length) hit("emoji-icon", list(em.map((t2) => t2.t)), em.length);
+  if (lines2.some((t2) => hasSparkle(t2.t))) hit("ai-sparkle");
   if (/\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.test(m.words)) hit("logo-strip", /\b(?:trusted|loved|used) by\b.{0,60}/i.exec(m.words)[0]);
   for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
   if (m.transAll >= 5) hit("transition-all", void 0, m.transAll);
@@ -26301,18 +26546,18 @@ function judge(m, phone, bare) {
 }
 function fingerprint(m) {
   const page = ok(m.page);
-  const acc = page.c > 0.08 ? page : m.fills.map((f2) => ({ k: ok(f2.c), a: f2.a })).filter((f2) => f2.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
+  const acc = page.c > 0.08 ? page : m.fills.map((f3) => ({ k: ok(f3.c), a: f3.a })).filter((f3) => f3.k.c > 0.08).sort((a, b) => b.a - a.a)[0]?.k;
   return { page: hx(m.page), ground: page.l > 0.96 && page.c < 0.012 ? "white" : page.l > 0.5 && page.c > 0.1 ? "saturated" : page.l > 0.85 ? "light tint" : page.l < 0.35 ? "dark" : "mid", display: m.h1?.face, body: m.bodyFace, hue: acc ? hueName(acc.h) : "none", hero: m.h1 ? /center/.test(m.h1.align) ? "centred" : m.h1.x > m.W * 0.4 ? "right" : "left" : "none", headline: m.h1 ? Math.round(m.h1.size) : 0 };
 }
 var page_quiet = (m, r) => {
-  const big = m.texts.filter((t) => t.size >= 22).map((t) => ok(t.raw).c).sort((a, b) => a - b);
+  const big = m.texts.filter((t2) => t2.size >= 22).map((t2) => ok(t2.raw).c).sort((a, b) => a - b);
   return r.colourShare < 0.06 && ok(m.page).c < 0.03 && (big[big.length >> 1] || 0) < 0.08;
 };
 function boldness(m) {
-  const body = m.texts.filter((t) => t.size >= 13 && t.size <= 20).map((t) => t.size).sort((a, b) => a - b);
+  const body = m.texts.filter((t2) => t2.size >= 13 && t2.size <= 20).map((t2) => t2.size).sort((a, b) => a - b);
   const mid = body[body.length >> 1] || 16;
-  const top = m.texts.filter((t) => t.y < m.H).reduce((a, t) => Math.max(a, t.size), 0);
-  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.min(1, m.fills.filter((f2) => ok(f2.c).c > 0.06).reduce((a, f2) => a + f2.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
+  const top = m.texts.filter((t2) => t2.y < m.H).reduce((a, t2) => Math.max(a, t2.size), 0);
+  const r = { typeRatio: +(top / mid).toFixed(1), pictureShare: +Math.min(1, m.picture).toFixed(2), colourShare: ok(m.page).c > 0.06 ? 1 : +Math.min(1, m.fills.filter((f3) => ok(f3.c).c > 0.06).reduce((a, f3) => a + f3.a, 0) / (m.W * m.height)).toFixed(2), pictureScreens: +m.pictureAll.toFixed(2) };
   const thin = [];
   if (m.pictureAll < 0.15 && !m.table) thin.push("nothing to look at: no photograph, product, drawing or chart of any size (something drawn in HTML counts if it is a <figure>)");
   if (page_quiet(m, r)) thin.push("almost no colour");
@@ -26425,8 +26670,8 @@ function finish2() {
   if (W < 500) {
     const wrap = [...document.querySelectorAll("a,button")].filter((e) => {
       if (!on(e) || e.children.length > 1 || e.closest("p,li p")) return false;
-      const t = e.textContent.trim();
-      if (!t || t.split(/\s+/).length > 3 || t.length > 22) return false;
+      const t2 = e.textContent.trim();
+      if (!t2 || t2.split(/\s+/).length > 3 || t2.length > 22) return false;
       const w = document.createTreeWalker(e, 4);
       let two = false;
       while (w.nextNode()) {
@@ -26442,9 +26687,9 @@ function finish2() {
     const zoom = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|submit|button|image|reset)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16);
     if (zoom.length) out.push(`an iPhone will zoom in when ${zoom.length > 1 ? `these ${zoom.length} fields are` : "this field is"} tapped, because the text in ${zoom.length > 1 ? "them" : "it"} is under 16px: ${zoom.slice(0, 3).map((e) => e.name || e.id || e.type).join(", ")}`);
   }
-  for (const t of document.querySelectorAll("table")) {
-    const body = [...t.querySelectorAll("tbody tr")];
-    if (body.length < 6 || !on(t)) continue;
+  for (const t2 of document.querySelectorAll("table")) {
+    const body = [...t2.querySelectorAll("tbody tr")];
+    if (body.length < 6 || !on(t2)) continue;
     for (let c = 0; c < (body[0].cells?.length || 0); c++) {
       const v = body.map((r) => r.cells[c]?.textContent.trim());
       if (v[0] && v.every((x) => x === v[0])) {
@@ -26520,7 +26765,7 @@ async function blindFocus(page, max = 14) {
 var notes = () => {
   const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
   while (w.nextNode()) out.push(w.currentNode.data);
-  return [...out, ...[...document.querySelectorAll("style,script:not([src])")].map((e) => e.textContent)].filter((t) => t.includes("antislop-allow")).join("\n");
+  return [...out, ...[...document.querySelectorAll("style,script:not([src])")].map((e) => e.textContent)].filter((t2) => t2.includes("antislop-allow")).join("\n");
 };
 async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
   const url2 = /^(?:https?|file):/.test(target) ? target : existsSync4(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
@@ -26591,7 +26836,7 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
         if (m2.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m2.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`);
       }
       Object.assign(said, waivers(await page.evaluate(notes)));
-      for (const f2 of await page.evaluate(finish2)) faults.push(`${f2} [${label}]`);
+      for (const f3 of await page.evaluate(finish2)) faults.push(`${f3} [${label}]`);
       await snap(page, `${label}.png`, true);
       await snap(page, label === "desktop" ? "first-screen.png" : "phone-top.png", false);
       if (label === "desktop") m2.unseen = await blindFocus(page).catch(() => []);
@@ -26625,8 +26870,8 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
     const [m, ph, bare] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync5(fileURLToPath(url2), "utf8"), "page.html").filter((f2) => RULE[f2.id].by === "static" || SOURCE_TOO.has(f2.id)).map(({ waived, note, ...f2 }) => ({ ...f2, view: "source" })) : [];
-    const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f2) => RULE[f2.id]);
+    const source = url2.startsWith("file:") ? lintSource(readFileSync5(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
+    const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
     return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
   } finally {
     await browser.close();
@@ -26789,17 +27034,17 @@ function read() {
     if (talk && !/^(?:BODY|HTML|MAIN)$/.test(talk.tagName) && talk.offsetHeight < innerHeight * 1.1) continue;
     const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px2(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
     if (bg && b.width > 60) add(fills, bg, area);
-    const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act = e.closest("a,button,[role=button]");
-    if (t && size >= 22) add(inks, px2(s.color), t.length * 3);
-    if (t) {
+    const t2 = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act = e.closest("a,button,[role=button]");
+    if (t2 && size >= 22) add(inks, px2(s.color), t2.length * 3);
+    if (t2) {
       const fam = s.fontFamily;
-      if (!act || e.closest("p,li")) add(inks, px2(s.color), t.length);
-      add(faces, fam, t.length);
-      add(sizes, size, t.length);
-      if (size >= 22 && b.width > 40) heads.push({ size, fam, w: +s.fontWeight, tr: (parseFloat(s.letterSpacing) || 0) / size, lh: (parseFloat(s.lineHeight) || size * 1.2) / size, n: t.length });
+      if (!act || e.closest("p,li")) add(inks, px2(s.color), t2.length);
+      add(faces, fam, t2.length);
+      add(sizes, size, t2.length);
+      if (size >= 22 && b.width > 40) heads.push({ size, fam, w: +s.fontWeight, tr: (parseFloat(s.letterSpacing) || 0) / size, lh: (parseFloat(s.lineHeight) || size * 1.2) / size, n: t2.length });
       if (e.closest("a") && !bg) {
         const c = px2(s.color);
-        add(acts, `link|${c}|${c}`, t.length);
+        add(acts, `link|${c}|${c}`, t2.length);
       }
     }
     if (/^(?:A|BUTTON)$/.test(e.tagName) && b.height >= 26 && b.height <= 80 && b.width >= 44 && b.width < 420) {
@@ -26821,8 +27066,8 @@ function read() {
   return { title: document.title, page: px2(getComputedStyle(document.body).backgroundColor) || px2(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines2).slice(0, 5), acts: [...top(acts).filter(([k]) => k[0] === "f").slice(0, 12), ...top(acts).filter(([k]) => k[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
 }
 async function painted(page, ctx) {
-  const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: 0, width: 1440, height: Math.min(3600, await page.evaluate(() => document.documentElement.scrollHeight)) } })).toString("base64"), blank2 = await ctx.newPage();
-  return blank2.evaluate(async (d) => {
+  const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: 0, width: 1440, height: Math.min(3600, await page.evaluate(() => document.documentElement.scrollHeight)) } })).toString("base64"), blank3 = await ctx.newPage();
+  return blank3.evaluate(async (d) => {
     const i = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()), c = document.createElement("canvas");
     c.width = 240;
     c.height = Math.round(240 * i.height / i.width);
@@ -26854,15 +27099,15 @@ function roles(m) {
   const accentInk = given && given !== "null" && contrast(given, accent) >= 4.5 ? given : contrast("#ffffff", accent) >= contrast("#111111", accent) ? "#ffffff" : "#111111";
   const field = m.fills.find(([c, n]) => c !== ground && c !== surface && n > area * 0.01 && (L(c).c > 0.05 || Math.abs(L(c).l - L(ground).l) > 0.4))?.[0] || accent, fieldInk = contrast("#ffffff", field) >= contrast("#111111", field) ? "#ffffff" : "#111111";
   const line = m.lines.map(([c]) => c).find((c) => c && contrast(c, ground) > 1.08 && contrast(c, ground) < 3) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.14 : -0.12), c: Math.min(0.02, L(ground).c) });
-  const t = { ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk };
-  for (const [a, b, min] of PAIRS) if (contrast(t[a], t[b]) < min) {
-    const was = t[a], c = L(was), up = L(t[b]).l < 0.55 ? 1 : -1, s = solve(c, t[b], min + 0.05, up) ?? solve(c, t[b], min + 0.05, -up);
+  const t2 = { ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk };
+  for (const [a, b, min] of PAIRS) if (contrast(t2[a], t2[b]) < min) {
+    const was = t2[a], c = L(was), up = L(t2[b]).l < 0.55 ? 1 : -1, s = solve(c, t2[b], min + 0.05, up) ?? solve(c, t2[b], min + 0.05, -up);
     if (s) {
-      t[a] = hex(s);
-      notes2.push(`${a} was ${was}, ${contrast(was, t[b]).toFixed(1)}:1 on ${b}; now ${t[a]}`);
+      t2[a] = hex(s);
+      notes2.push(`${a} was ${was}, ${contrast(was, t2[b]).toFixed(1)}:1 on ${b}; now ${t2[a]}`);
     }
   }
-  return { tokens: t, notes: notes2 };
+  return { tokens: t2, notes: notes2 };
 }
 var GENERIC = /^(?:-apple-system|blinkmacsystemfont|system-ui|ui-[\w-]+|sans-serif|serif|monospace)$/i;
 var stack = (s, fallback) => {

@@ -1,5 +1,6 @@
 // Draws dealt directions as real first screens: real faces, real solved colours, real composition CSS.
 import { compositionById } from './compositions.mjs';
+import { colourTokens, states } from './scheme.mjs';
 import { faceOf, family } from './direct.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -15,12 +16,26 @@ function content(c = {}, subject) {
   };
 }
 
+/** Where a composition puts its second, third and later colours. n is how many there are; f gives fill and ink, t gives readable text. */
+const each = (n, sel, body, from = 1) => Array.from({ length: n }, (_, i) => `${sel(`:nth-child(${n}n+${i + 1})`)}{${body(((i + from - 1) % n) + 1)}}`).join('');
+const f = (i) => `background:var(--color-${i});color:var(--color-${i}-ink)`, t = (i) => `color:var(--color-${i}-text)`;
+const SPREAD = {
+  'price-board': (n) => (n > 2 ? `${each(n, (k) => `.k li${k}`, f)}.k li{padding:.5cqw 1.4cqw;border-radius:0}` : each(n, (k) => `.k li${k}`, t)),
+  'now-line': (n) => each(n, (k) => `.k .t div${k} i`, f), 'open-hours': (n) => each(n, (k) => `.k .g div${k} s.o`, f), 'contact-sheet': (n) => each(n, (k) => `.k .pic:not(.big)${k}`, f),
+  'plan-view': (n) => `.k path:nth-of-type(1){stroke:var(--color-1)}.k path:nth-of-type(2){stroke:var(--color-2)}${n > 2 ? '.k .n:last-child b{color:var(--color-3-text)}' : ''}`,
+  'cut-field': (n) => `.k .r{${f(1)}}.k .pic{${f(2)}}${n > 2 ? `.k .pic{box-shadow:-2.4cqw 2.4cqw 0 var(--color-3)}` : ''}`, 'two-states': () => `.k .pic{${f(1)}}.k .pic+.pic{${f(2)}}`,
+  index: (n) => `${each(n, (k) => `.k ol li${k}`, t)}.k .pic{${f(2)}}`, stair: (n) => each(n, (k) => `.k h1 span${k}`, t), 'edge-word': () => '.k{background:linear-gradient(var(--ground) 66%,var(--color-2) 66%)}',
+  'ask-first': (n) => `.k .a{${f(1)}}.k .a .act{${f(2)}}${n > 2 ? `.k .q u+u{${t(3)}}` : ''}`, 'number-in-line': () => `.k b{${t(1)}}.k h1{${t(2)}}`, 'low-corner': () => `.k .pic{${f(1)}}.k .patch{${f(2)}}.k .patch .act{background:var(--color-2-ink);color:var(--color-2)}`,
+  bench: (n) => `.k .app>:nth-child(2){${f(1)}}${n > 2 ? `.k .app>:nth-child(1){${f(3)}}` : ''}`, triage: () => `.k .u{${f(1)}}.k .u .act{background:var(--color-1-ink);color:var(--color-1)}`,
+  'one-table': (n) => `${each(n, (k) => `.k td:first-child`.replace('.k', `.k tr${k}`), (i) => `box-shadow:inset 1cqw 0 0 var(--color-${i})`)}.k tr:first-child td{${f(1)}}`, inspector: (n) => `.k .l>:nth-child(2){${f(1)}}${each(n, (k) => `.k .g span${k} b`, t)}`,
+};
+
 export function screenHtml(d, c) {
   const comp = compositionById(d.composition.id);
   const v = faceOf(d.voice);
   const id = `s${d.n}`;
-  const vars = Object.entries(d.ground.tokens).map(([k, x]) => `--${k}:${x}`).join(';');
-  const scoped = comp.css.replace(/\.k(?=[\s.{>])/g, `#${id} .k`);
+  const vars = Object.entries({ ...d.ground.tokens, ...colourTokens(d.colours.set, states(d.ground.tokens)) }).map(([k, x]) => `--${k}:${x}`).join(';');
+  const n = d.colours.set.length, scoped = (comp.css + (n > 1 ? SPREAD[comp.id]?.(n) || '' : '')).replace(/\.k(?=[\s.{>])/g, `#${id} .k`);
   const css = `#${id}{${vars};--r1:${d.shape.r1};--r2:${d.shape.r2};--fit:${v.set.scale ?? 1};container-type:inline-size;background:var(--ground);color:var(--ink);font-family:${family(v.body)}}
 #${id} .d{font-family:${family(v.display)};font-weight:${v.set.weight};font-stretch:${v.set.stretch ?? '100%'};letter-spacing:${v.set.tracking};line-height:${v.set.leading}}
 ${scoped}`;
@@ -65,9 +80,10 @@ ${parts.map((p) => p.css).join('\n')}
 <p>What this subject always gets, kept out of the hand: ${esc(result.rut.join('; '))}.</p>
 ${parts.map(({ d, html }) => `<section>${html}
 <div class="notes"><h2>${d.n}. ${esc(d.composition.name)}, ${esc(d.ground.name.toLowerCase())} in ${esc(d.ground.hueName)}, set in ${esc(d.voice.display)}</h2>
-<div class="sw">${Object.values(d.ground.tokens).map((x) => `<i style="background:${x}"></i>`).join('')}</div>
+<div class="sw">${[...Object.values(d.ground.tokens), ...d.colours.set.map((x) => x.fill)].map((x) => `<i style="background:${x}"></i>`).join('')}</div>
 <p>${esc(d.composition.says)} Fails when ${esc(d.composition.failsWhen)}</p>
 <p>Voice: ${esc(d.voice.says)}. ${esc(d.ground.says)}</p>
+<p>Colours: ${esc(d.colours.says)}</p>
 <p>Remembered for: ${esc(d.move.says)}</p>
 <p>Motion: ${esc(d.motion.says)} Phone: ${esc(d.composition.phone)}</p></div></section>`).join('\n')}
 </main>

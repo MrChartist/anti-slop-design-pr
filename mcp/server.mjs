@@ -5,6 +5,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { direct, tokensFile, MODES, MATERIALS } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
+import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
 import { HOUSES, house, houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { components, component, listText } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
@@ -20,6 +21,10 @@ const GUIDES = {
   workflow: ['SKILL.md', 'The whole method, start to finish. Read this first.'],
   craft: ['references/craft.md', 'Type, colour, space, picture and motion, with numbers.'],
   copy: ['references/copy.md', 'Words: headlines, buttons, proof, errors, and what gives generated copy away.'],
+  motion: ['references/motion.md', 'Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each.'],
+  ux: ['references/ux.md', 'UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test.'],
+  houses: ['references/houses.md', 'Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy.'],
+  apple: ['references/apple.md', 'SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers.'],
   product: ['references/product.md', 'Apps, dashboards, tables, forms, states, AI and agent interfaces.'],
   critique: ['references/critique.md', 'How to judge a page that already passes.'],
   conflicts: ['references/conflicts.md', 'Where good sources disagree, and what each rule does when overdone.'],
@@ -42,6 +47,7 @@ const Brief = {
   pins: z.object({
     voice: z.enum(VOICES.map((v) => v.id)).optional(), ground: z.enum(GROUNDS.map((g) => g.id)).optional(), composition: z.enum(COMPOSITIONS.map((c) => c.id)).optional(), move: z.string().optional(),
     hue: z.number().min(0).max(360).optional().describe('OKLCH hue taken from something real in the subject'), accent: z.number().min(0).max(360).optional(),
+    colours: z.enum(SCHEMES.map((s) => s.id)).optional().describe(`How many colours the page has. ${SCHEMES.map((s) => `${s.id}: ${s.say}`).join(' ')}`),
   }).optional().describe('Anything the person already decided. The rest is dealt around it'),
 };
 
@@ -54,7 +60,7 @@ export function createServer({ local = false, project } = {}) {
   server.registerTool('antislop_direct', {
     title: 'Deal design directions',
     description: 'Deals up to five design directions that are far apart: typefaces, a solved colour palette, a first-screen composition for desktop and phone, one signature move, motion and shape. Also names the page this subject always gets, so it can be avoided. Use before designing anything new. Pick one, replace its hue with one from the subject (pins.hue), then call again with css set to get tokens.',
-    inputSchema: z.object({ ...Brief, css: z.number().int().min(1).max(5).optional().describe('Return this direction as CSS tokens instead. Send the same brief as before'), used: z.array(z.object({ voice: z.string().optional(), ground: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional() })).max(6).optional().describe('What recent pages used, newest first, so it is not dealt again') }),
+    inputSchema: z.object({ ...Brief, css: z.number().int().min(1).max(5).optional().describe('Return this direction as CSS tokens instead. Send the same brief as before'), used: z.array(z.object({ voice: z.string().optional(), ground: z.string().optional(), colours: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional() })).max(6).optional().describe('What recent pages used, newest first, so it is not dealt again') }),
     annotations: readOnly,
   }, async ({ css, used, ...b }) => {
     const r = direct(b, used ?? project?.readLog() ?? []);
@@ -127,7 +133,7 @@ export function createServer({ local = false, project } = {}) {
     }, async ({ target }) => text(await project.stress(target)));
     server.registerTool('antislop_log', {
       title: 'Remember a choice', description: 'Records which voice, ground, composition, move and hue a finished page used (.antislop/log.json in the project), so the next deal avoids them. With no page, lists what is recorded.',
-      inputSchema: z.object({ page: z.string().max(120).optional(), voice: z.string().optional(), ground: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional(), why: z.string().max(300).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      inputSchema: z.object({ page: z.string().max(120).optional(), voice: z.string().optional(), ground: z.string().optional(), colours: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional(), why: z.string().max(300).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     }, async (e) => { if (e.page) { project.addLog(e); return text(`Logged ${e.page}.`); } const l = project.readLog(); return text(l.length ? JSON.stringify(l, null, 2) : 'Nothing logged in this project yet.'); });
   }
 

@@ -4,6 +4,7 @@ import { VOICES, LOOSE_FIGURES, fontUrl } from './voices.mjs';
 import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
 import { COMPOSITIONS } from './compositions.mjs';
 import { hueName, lch } from './color.mjs';
+import { SCHEMES, colours, colourTokens, states, triple } from './scheme.mjs';
 import { house, houseIn, asDirection, recolour, pairsOf, spring } from './houses.mjs';
 
 export const MODES = {
@@ -95,7 +96,7 @@ const inRut = (h, ruts) => ruts.some((r) => r.hues.some(([a, b]) => h >= a && h 
  * @param {object} b brief: { subject, mode, material[], tags[], pins:{voice,ground,composition,move,hue,accent,face}, round, count }
  * @param {object[]} log previous builds, newest first
  */
-export function direct(b, log = []) {
+export function direct(b, log = [], habits = null) {
   const subject = String(b.subject || '').trim();
   if (subject.length < 12) throw new Error('Describe the subject in a sentence: what it is, who it is for, what they come to do. A dealer fed "a website" deals a website.');
   const mode = b.mode || 'persuade';
@@ -143,12 +144,14 @@ export function direct(b, log = []) {
   const moves = MOVES.filter((m) => m.modes.includes(mode) && m.needs.some((n) => material.includes(n)));
   if (!comps.length) throw new Error(`No composition works in ${mode} with only ${material.join(', ')}.`);
 
-  const taken = { voice: new Set(), cls: new Set(), ground: new Set(), surface: new Set(), comp: new Set(), move: new Set(), shape: new Set(), motion: new Set() };
+  const taken = { voice: new Set(), cls: new Set(), ground: new Set(), surface: new Set(), comp: new Set(), move: new Set(), shape: new Set(), motion: new Set(), scheme: new Set() };
+  // Measured habits of the model in use: its favourite face and colour are not dealt back to it.
+  const rutFaces = new Set((habits?.same || []).filter((s) => /display|body/.test(s.trait)).map((s) => s.value)), rutHue = (habits?.same || []).find((s) => s.trait === 'hue')?.value;
   const hues = [];
   const out = [];
   for (let i = 0; i < count; i++) {
     roll(`voice${i}`);
-    const voice = pins.voice ? pinned(VOICES, pins.voice, 'voice') : pick(voices.filter(fits), 'voice', taken.voice, (v) => (taken.cls.has(v.class) ? -4 : 0));
+    const voice = pins.voice ? pinned(VOICES, pins.voice, 'voice') : pick(voices.filter(fits), 'voice', taken.voice, (v) => (taken.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
     roll(`ground${i}`);
     const ground = pins.ground ? pinned(GROUNDS, pins.ground, 'ground') : pick(grounds, 'ground', taken.ground, (g) => (taken.surface.has(g.surface) ? -3 : 0));
     roll(`composition${i}`);
@@ -165,7 +168,7 @@ export function direct(b, log = []) {
     let hue = pins.hue;
     if (hue === undefined) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
-      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (h >= 268 && h <= 322 ? -150 : 0) // violet is never dealt, only pinned
+      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) // violet is never dealt, only pinned
         + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== undefined)].map((x) => hueDist(x, h)), 90)
         + (h > 55 && h < 125 && ['deep', 'white-ink'].includes(ground.id) ? -120 : 0) // dark yellow is mud
         // A pale or mid ground in the yellow-to-clay band is the cream reflex whatever we call it.
@@ -183,18 +186,25 @@ export function direct(b, log = []) {
     taken.voice.add(voice.id); taken.cls.add(voice.class); taken.ground.add(ground.id); taken.surface.add(ground.surface);
     taken.comp.add(comp.id); taken.move.add(move.id); taken.shape.add(shape.id); taken.motion.add(motion.id);
     const { tokens, pairs } = palette(ground, hue, accent);
+    // How many colours is dealt too: an equal chance for few and many, and never the same answer three times.
+    roll(`scheme${i}`);
+    const scheme = pins.colours ? pinned(SCHEMES, String({ 1: 'one', 2: 'pair', 3: 'chord', 5: 'full' }[pins.colours] ?? pins.colours), 'colours') : pick(SCHEMES, 'colours', taken.scheme);
+    taken.scheme.add(scheme.id); const set = colours(scheme, hue, accent, tokens, rand);
     const raw = ground.make(hue, accent), was = [['accent', raw.accent], ['field', raw.field]].filter(([, c]) => c && unmud(c).h !== c.h).map(([n, c]) => `${n} asked for hue ${Math.round(c.h)}; dark enough to read, that is olive or mud, so it became ${unmud(c).h}. For real yellow or amber use it as a bright ground: --pin ground=field,hue=${Math.round(c.h)}`);
     out.push({
       n: i + 1,
       voice: { id: voice.id, class: voice.class, says: voice.voice, display: voice.display.family, body: voice.body.family, loose: [...new Set([voice.display.family, voice.body.family])].filter((x) => LOOSE_FIGURES.has(x)), set: voice.set, css: fontUrl(voice) },
       ground: { id: ground.id, name: ground.name, says: ground.say, surface: ground.surface, hue, hueName: hueName(hue), accentHue: accent, tokens, pairs, moved: was },
+      colours: { id: scheme.id, name: scheme.name, says: scheme.say, set },
       composition: { id: comp.id, name: comp.name, says: comp.say, phone: comp.phone, failsWhen: comp.fails },
       move: { id: move.id, says: move.say, failsWhen: move.fails }, motion: { id: motion.id, says: motion.say }, shape,
     });
   }
   if (home) for (const d of out) {
+    const own = home.colours || [], n = pins.colours ? { one: 1, pair: 2, neighbours: 3, chord: 3, full: 5 }[pins.colours] ?? Number(pins.colours) : own.length;
+    d.colours = { id: 'house', name: 'Their set', says: home.colourUse || 'Their colours, one kind of thing each.', set: own.slice(0, n).map((c) => triple(c[0], home.light)), dark: home.dark && own.slice(0, n).map((c) => triple(c[1] ?? c[0], home.dark)) };
     d.voice = lived.voice; d.ground = lived.ground; d.motion = lived.motion; d.shape = lived.shape; d.text = lived.text;
-    if (home.dark && pins.theme === 'dark') { d.ground = { ...lived.ground, tokens: home.dark, dark: undefined, pairs: pairsOf(home.dark) }; }
+    if (home.dark && pins.theme === 'dark') { d.ground = { ...lived.ground, tokens: home.dark, dark: undefined, pairs: pairsOf(home.dark) }; d.colours = { ...d.colours, set: d.colours.dark, dark: undefined }; }
   }
   return {
     subject, mode, material, round, tags: [...tags],
@@ -228,7 +238,7 @@ export function tokensCss(d) {
   const step = (min, vw, max) => `clamp(${(min * k).toFixed(3)}rem, ${(vw * k).toFixed(2)}vw + 0.5rem, ${(max * k).toFixed(3)}rem)`;
   return `/* anti-slop-design-pro: direction ${d.voice.id} / ${ground.id} / ${d.composition.id} / ${d.move.id} */
 ${voice.face ? '/* antislop-allow: reflex-face — this house was asked for, and this is the face it speaks in */\n' : ''}:root {
-${Object.entries(ground.tokens).map(([n, v]) => `  --${n}: ${v};`).join('\n')}
+${Object.entries({ ...ground.tokens, ...colourTokens(d.colours.set, states(ground.tokens)) }).map(([n, v]) => `  --${n}: ${v};`).join('\n')}
   --font-display: ${fam(fallback.display)};
   --font-body: ${fam(fallback.body)};
   --display-weight: ${s.weight};
@@ -258,7 +268,7 @@ ${[1, 2, 3, 5, 8, 13, 21].map((m, i) => `  --space-${i + 1}: ${px(m * shape.base
 ${ground.dark ? `:root { color-scheme: light dark; }
 @media (prefers-color-scheme: dark) {
   :root {
-${Object.entries(ground.dark).map(([n, v]) => `    --${n}: ${v};`).join('\n')}
+${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states(ground.dark)) }).map(([n, v]) => `    --${n}: ${v};`).join('\n')}
   }
 }
 ` : isDark(ground.tokens.ground) ? ':root { color-scheme: dark; }\n' : ''}`;

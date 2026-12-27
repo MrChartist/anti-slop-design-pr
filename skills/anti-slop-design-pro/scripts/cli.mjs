@@ -9,6 +9,7 @@ import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
 import { components, component, componentsPage, listText } from './lib/components.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
+import { learn, saveCalibration, calibrationText, briefsText, knownText, readCalibration, readLessons, addLesson, dropLesson, runName } from './lib/improve.mjs';
 import { HOUSES, house, houseText } from './lib/houses.mjs';
 import { collect, lintFiles, readConfig, readLog, addLog } from './lib/project.mjs';
 
@@ -19,6 +20,7 @@ const HELP = `antislop <command>
       --material ${MATERIALS.join(',')}     what really exists, most important first
       --tags a,b  --round n  --count 1-5
       --pin voice=…,ground=…,composition=…,move=…,hue=0-360,accent=0-360
+      --colours one|pair|neighbours|chord|full     how many colours the page has; dealt when left out
       --house ${HOUSES.map((h) => h.id).join('|')}
                           in that company’s system: its colours, type, corners and motion.
                           Add --pin hue=… for your own colour in it, theme=dark for dark
@@ -32,6 +34,8 @@ const HELP = `antislop <command>
   adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
   component [id…]         finished parts (tables, sheets, menus, forms…) that wear your tokens; no id lists them
       --out page.html     draw them on one page; takes --house, --pin and --mode
+  calibrate <folder>      measure what your current model does by habit, from plain pages it made; --briefs says which to make
+  lesson [add "…"]        keep a correction or a proven result; shown before every deal. drop n removes one
   log [add --page p --voice v …]   what this project already used, so it is not dealt again
   rules [id|family]       the rule book
   init [--parts skill,agents,cursor,ci,config]   put the kit inside this project
@@ -41,23 +45,23 @@ const HELP = `antislop <command>
 
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(['mode', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save'].map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when'].map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
 
-const pins = () => Object.fromEntries(csv(o.pin).map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
+const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] : []), ...csv(o.pin)].map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
 
 const commands = {
   direct() {
-    const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins() }, readLog());
+    const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins() }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
-    print(o.json ? r : directText(r));
+    print(o.json ? r : knownText(r.mode) + directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`); }
   },
   lint() {
     if (!rest.length) throw new Error('Name a file or folder to lint.');
-    const config = readConfig(); const files = collect(rest, config.ignore); if (!files.length) throw new Error('No interface files found there (html, css, jsx, tsx, vue, svelte, astro).');
+    const config = readConfig(); const files = collect(rest, config.ignore); if (!files.length) throw new Error('No interface files found there (html, css, jsx, tsx, vue, svelte, astro, swift).');
     const r = lintFiles(files, config);
     print(o.json ? r : lintText(r, files.length));
     process.exitCode = r.verdict.pass ? 0 : 1;
@@ -86,9 +90,22 @@ const commands = {
     if (!o.out) return print(o.json ? list : list.map((c) => c.src).join('\n'));
     mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(o.out, componentsPage(rest, { house: o.house, pins: pins(), ...(o.mode && { mode: o.mode }) })); print(`Wrote ${resolve(o.out)}`);
   },
+  async calibrate() {
+    if (o.briefs) return print(briefsText());
+    if (!rest.length) { const c = readCalibration(); if (!c) throw new Error('Nothing measured yet. antislop calibrate --briefs says what to build; then give the folder.'); return print(o.json ? c : calibrationText(c)); }
+    const files = collect(rest, []).filter((f) => /\.html?$/.test(f)); let runs;
+    try { const { look, findPlaywright } = await import('./lib/look.mjs'); await findPlaywright(); runs = []; for (let i = 0; i < files.length; i += 3) runs.push(...await Promise.all(files.slice(i, i + 3).map(async (f) => { const r = await look(f); return { name: runName(f), findings: r.findings, fingerprint: r.fingerprint }; }))); }
+    catch (e) { if (!/playwright/i.test(e.message)) throw e; console.error('No browser here, so this reads the source only and sees less.'); runs = files.map((f) => ({ name: runName(f), findings: lintFiles([f], readConfig()).results[0].findings })); }
+    const c = learn(runs), was = saveCalibration(c); print(o.json ? c : `${calibrationText(c, was)}\n\nSaved in antislop.calibration.json. direct now steers away from these.`);
+  },
+  lesson() {
+    if (rest[0] === 'add') { addLesson(rest.slice(1).join(' '), { when: o.when, proof: o.why }); return print('Kept. It is shown before every deal in this project.'); }
+    if (rest[0] === 'drop') return print(`Dropped: ${dropLesson(Number(rest[1])).say}`);
+    const l = readLessons(); print(o.json ? l : l.length ? l.map((x, i) => `${i + 1}. ${x.say}${x.when === 'always' ? '' : ` (${x.when})`}${x.proof ? `\n   because: ${x.proof}` : ''}`).join('\n') : 'No lessons yet. antislop lesson add "…" keeps one.');
+  },
   log() {
     if (rest[0] === 'add') { const e = addLog(o); return print(o.json ? e : `Logged ${e.page}. The next deal avoids it.`); }
-    const l = readLog(); print(o.json ? l : l.length ? l.map((e) => `${e.date}  ${e.page}: ${['voice', 'ground', 'composition', 'move', 'hue'].filter((k) => e[k] !== undefined).map((k) => `${k} ${e[k]}`).join(', ')}`).join('\n') : 'Nothing logged in this project yet.');
+    const l = readLog(); print(o.json ? l : l.length ? l.map((e) => `${e.date}  ${e.page}: ${['voice', 'ground', 'colours', 'composition', 'move', 'hue'].filter((k) => e[k] !== undefined).map((k) => `${k} ${e[k]}`).join(', ')}`).join('\n') : 'Nothing logged in this project yet.');
   },
   rules() {
     const q = rest[0]; const list = q ? RULES.filter((r) => r.id === q || r.family === q || r.layer === q) : RULES; if (!list.length) throw new Error(`No rule or family called "${q}".`);

@@ -14,7 +14,7 @@ export const GROUNDS = [
     say: 'A dark you can name (bottle, oxblood, ink blue), never tinted near-black.',
     make: (h, a) => ({ ground: { l: 0.31, c: 0.085, h }, surface: { l: 0.37, c: 0.09, h }, ink: { l: 0.95, c: 0.03, h }, accent: { l: 0.83, c: 0.14, h: a }, field: { l: 0.83, c: 0.14, h: a } }) },
   { id: 'white-ink', name: 'White, coloured ink', surface: 'white', tags: ['plain', 'civic', 'retail', 'health', 'tool', 'news', 'product', 'finance'],
-    say: 'Pure white paper. All type is one strong hue instead of black; that is the whole palette.',
+    say: 'Pure white paper. All type is one strong hue instead of black, so even the small print has colour.',
     make: (h, a) => ({ ground: { l: 1, c: 0, h }, surface: { l: 0.965, c: 0.014, h }, ink: { l: 0.36, c: 0.15, h }, accent: { l: 0.5, c: 0.2, h }, field: { l: 0.88, c: 0.09, h: a } }) },
   { id: 'mid', name: 'Middle tone', surface: 'mid', tags: ['craft', 'home', 'food', 'fashion', 'culture', 'warm', 'publishing'],
     say: 'The lightness nobody uses: dense like coloured card stock. Black and white both work on it.',

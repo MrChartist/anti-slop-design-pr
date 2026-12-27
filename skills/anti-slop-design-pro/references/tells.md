@@ -2,9 +2,9 @@
 
 # Tells
 
-70 rules. The number after a name is its weight. A page fails when *default* or *costume* weights reach 7, when both together reach 10, or when anything on the floor is broken. Each rule counts once, however often it fires.
+87 rules. The number after a name is its weight. A page fails when *default* or *costume* weights reach 7, when both together reach 10, or when anything on the floor is broken. Each rule counts once, however often it fires.
 
-## Generated defaults (34)
+## Generated defaults (45)
 
 What a model makes when nobody decides.
 
@@ -239,7 +239,84 @@ Placeholder picture services left in the page (picsum, pravatar, dicebear, place
 
 - Fix: A real picture, or a marked space that says what to shoot.
 
-## The anti-slop costume (19)
+### swift-gradient-hero (3)
+
+A card or header filled with a gradient between two hues. Drawn when there was no content to put first.
+
+- Fix: Put the real object there, or a plain Section.
+- Fine if: the gradient is data: sky, heat, depth.
+
+### swift-stat-trio (3)
+
+Three equal stat boxes in a row. Ranks nothing and leads nowhere.
+
+- Fix: LabeledContent rows, or one figure that leads to an action.
+- Fine if: three measures people compare every day.
+
+### swift-emoji (2)
+
+Emoji standing in for icons or decoration. VoiceOver reads each one aloud, and they ignore tint and weight.
+
+- Fix: A symbol in a Label, or nothing.
+- Fine if: reactions and the person’s own words.
+
+### swift-tinted-tile (2)
+
+A symbol on a pale square of its own colour. The icon tile, gone native.
+
+- Fix: The bare symbol with the tint.
+- Fine if: a settings list with solid tiles, or a selected state.
+
+### swift-painted-button (3)
+
+A button painted by hand: full width, padding, colour, corner. Loses pressed, disabled, tint and Increase Contrast.
+
+- Fix: .buttonStyle(.borderedProminent).controlSize(.large).
+- Fine if: one brand ButtonStyle that handles isPressed and isEnabled.
+
+### swift-no-app (2)
+
+A large title typed into a scroll view, with no navigation around it. No collapsing title, no toolbar, nowhere to go.
+
+- Fix: NavigationStack with .navigationTitle.
+- Fine if: onboarding, a game, a camera, or a title set by the parent.
+
+### swift-grey-rows (2)
+
+Rows in their own grey rounded boxes. A list without separators, swipes or selection.
+
+- Fix: List with .insetGrouped.
+- Fine if: chat bubbles or code blocks.
+
+### swift-shadow (1)
+
+Shadows on ordinary content. iOS separates with ground and space.
+
+- Fix: Delete it.
+- Fine if: something that floats or is being dragged.
+
+### swift-greeting (1)
+
+A greeting over the content. Takes the best place on the screen to say nothing.
+
+- Fix: Open on the thing they came to do.
+- Fine if: it carries information.
+
+### swift-glass-content (2)
+
+Glass on rows or cards. Glass is for controls that float over content.
+
+- Fix: Plain rows; leave glass to bars and sheets.
+- Fine if: controls over photographs or video.
+
+### swift-tap-gesture (1)
+
+onTapGesture used as a button. VoiceOver, Switch Control and keyboards cannot tell it can be pressed.
+
+- Fix: Button, or .accessibilityAddTraits(.isButton).
+- Fine if: a second gesture beside a real button.
+
+## The anti-slop costume (24)
 
 What a model makes when told not to look like AI.
 
@@ -376,7 +453,42 @@ A small coloured dot before a label. Pretends something is live.
 - Fix: Remove it, or connect it to a real state and name the state.
 - Fine if: a real status.
 
-## Floor (17)
+### swift-kerned-label (3)
+
+Spaced-out small labels over values. The eyebrow, gone native.
+
+- Fix: A Section header, or nothing.
+- Fine if: a wordmark or one instrument legend.
+
+### swift-forced-dark (2)
+
+The whole app forced dark. Overrides the person’s own setting to buy mood.
+
+- Fix: Semantic colours in both schemes.
+- Fine if: photo, video or night use.
+
+### swift-giant-numeral (2)
+
+One huge rounded numeral. Suits any subject, so it says nothing.
+
+- Fix: .largeTitle with .monospacedDigit().
+- Fine if: read at arm’s length: a timer, a running pace.
+
+### swift-lit-line (2)
+
+A line or marker glowing in its own colour. Nothing in it gives light.
+
+- Fix: Contrast.
+- Fine if: it depicts light.
+
+### swift-middots (1)
+
+Facts strung together with dots, again and again. A list pretending to be a sentence.
+
+- Fix: A second line, or LabeledContent.
+- Fine if: one short line of facts.
+
+## Floor (18)
 
 Broken for a real person. Not a matter of taste, and not waivable.
 
@@ -482,3 +594,9 @@ Working text under 11px. Unreadable for many.
 A control under 24 by 24px on a phone. Fails WCAG 2.2 and most thumbs.
 
 - Fix: Pad it to 44px; 24px is the legal minimum.
+
+### swift-unnamed-button
+
+An icon button with no name. VoiceOver says “button” and nothing else.
+
+- Fix: Button("Add", systemImage: "plus") with .labelStyle(.iconOnly), or an accessibilityLabel.

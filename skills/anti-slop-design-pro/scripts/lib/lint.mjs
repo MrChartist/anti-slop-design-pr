@@ -4,9 +4,10 @@ import { RULE } from './rules.mjs';
 import { proseFindings, isStockCta, hasGluedArrow, dotChain, isFalseNumber, isTwoBeat, leadsWithEmoji, hasSparkle } from './copy.mjs';
 import { REFLEX_FACES, WORN_FACES } from './voices.mjs';
 import { isCream, isClay, isAiViolet } from './grounds.mjs';
+import { lintSwift } from './swift.mjs';
 import { lch } from './color.mjs';
 
-export const EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx)$/i;
+export const EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx|swift)$/i;
 const STOCK = /#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a78bfa|a855f7|9333ea|c084fc|667eea|764ba2|d946ef)\b/gi;
 const VIOLET_NAMES = 'indigo|violet|purple|fuchsia';
 const VOID = new Set('area base br col embed hr img input link meta source track wbr path circle rect line polyline polygon ellipse stop use'.split(' '));
@@ -91,9 +92,6 @@ const colours = (s) => (s.match(COLOR) || []).map((c) => { try { return lch(c); 
 
 export function lintSource(src, name = 'input.html', opts = {}) {
   const at = lineAt(src);
-  const { css, markup, script } = split(src, name);
-  const T = tags(markup);
-  const rules = cssRules(css);
   const found = new Map();
   const hit = (id, index, sample) => {
     if (!RULE[id]) throw new Error(`unknown rule ${id}`);
@@ -102,6 +100,10 @@ export function lintSource(src, name = 'input.html', opts = {}) {
     if (f) { f.count++; if (s && f.samples.length < 3 && !f.samples.includes(s)) f.samples.push(s); }
     else found.set(id, { id, line: at(index), count: 1, samples: s ? [s] : [] });
   };
+  if (/\.swift$/i.test(name)) { lintSwift(src, hit); return finish([...found.values()], src, at, opts.config); }
+  const { css, markup, script } = split(src, name);
+  const T = tags(markup);
+  const rules = cssRules(css);
   const vars = {};
   for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
   const resolve = (v, n = 0) => (v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve(vars[k] ?? d ?? '', n + 1)) : v || '');

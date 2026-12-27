@@ -6,6 +6,8 @@ import { LIMIT } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
 import { VOICES } from '../skills/anti-slop-design-pro/scripts/lib/voices.mjs';
 import { GROUNDS } from '../skills/anti-slop-design-pro/scripts/lib/grounds.mjs';
 import { COMPOSITIONS } from '../skills/anti-slop-design-pro/scripts/lib/compositions.mjs';
+import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
+import { HOUSES } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { MOVES, MOTION } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 
 const dir = new URL('../skills/anti-slop-design-pro/references/', import.meta.url);
@@ -49,6 +51,12 @@ ${VOICES.map((v) => `| ${v.id} | ${v.display.family}${v.body.family === v.displa
 |---|---|
 ${GROUNDS.map((g) => `| ${g.id} | ${cell(g.say)} |`).join('\n')}
 
+## Colours (${SCHEMES.length})
+
+How many, and what each is for. Roll this like the rest; do not default to one.
+
+${SCHEMES.map((x) => `- **${x.id}** (${x.n}): ${x.say} For ${x.jobs.join(', ')}.`).join('\n')}
+
 ## Compositions (${COMPOSITIONS.length})
 
 ${COMPOSITIONS.map((c) => `### ${c.id}\n\n${c.say}\n\n- Modes: ${c.modes.join(', ')}. Needs: ${c.needs.join(' or ')}.\n- Phone: ${c.phone}\n- Fails when: ${c.fails}\n`).join('\n')}
@@ -62,8 +70,35 @@ ${MOVES.map((m) => `- **${m.id}** (${m.modes.join(', ')}): ${m.say} Fails when $
 
 ${MOTION.map((m) => `- **${m.id}** (${m.modes.join(', ')}): ${m.say}`).join('\n')}
 `;
+const list = (t) => ['ground', 'surface', 'ink', 'muted', 'line', 'accent', 'accent-ink', 'field', 'field-ink'].map((k) => `\`${t[k]}\``).join(' | ');
+const houses = `${head}# Company design languages
+
+For when someone says "make it like Apple", "Material", "a GitHub look". \`antislop direct "…" --house <id>\` prints everything here as tokens, light and dark. Any other company: \`antislop adopt https://…\` reads its site.
+
+**Borrow the grammar, not the page.** The house settles colour, type, corners and motion. The idea and the layout still come from the subject, or the result is a costume of a famous company.
+
+**Bring your own colour.** Eight of these nine are blue. \`--pin hue=…\` keeps the system and changes the colour, and \`--colours\` sets how many you use. Never take a logo, a name, product icons, words or pictures, and never let the page pass for theirs.
+
+${HOUSES.map((h) => `## ${h.name} (\`${h.id}\`)
+
+${h.says}
+
+- **Known for:** ${h.known}
+- **The lazy copy:** ${h.lazy}
+${h.better.map((x) => `- **Better:** ${x}`).join('\n')}
+- **Motion:** ${h.moves} Press ${h.motion.press}ms, small ${h.motion.small}ms, panel ${h.motion.panel}ms, \`${h.motion.out}\`.
+- **Type:** ${h.display.family}, headings at weight ${h.set.weight}. **Corners:** ${h.shape.r1} controls, ${h.shape.r2} plates.
+- **More colours:** ${h.colours.map(([a]) => `\`${a}\``).join(' ')}. ${h.colourUse}
+- **Never take:** ${h.never}
+- **This kit's own choice:** ${h.ours}. **Source:** ${h.from.join('; ')}.
+
+| | page | panel | ink | quiet | line | action | on it | field | on it |
+|---|---|---|---|---|---|---|---|---|---|
+| light | ${list(h.light)} |
+| dark | ${list(h.dark)} |
+`).join('\n')}`;
 let stale = 0;
-for (const [name, text] of [['tells.md', tells], ['hand.md', hand]]) {
+for (const [name, text] of [['tells.md', tells], ['hand.md', hand], ['houses.md', houses]]) {
   const p = new URL(name, dir); let was = ''; try { was = readFileSync(p, 'utf8'); } catch { /* first build */ }
   if (was === text) continue;
   if (process.argv.includes('--check')) { console.error(`${name} is out of date: npm run build`); stale = 1; } else { writeFileSync(p, text); console.log(`wrote ${name}`); }

@@ -8,7 +8,7 @@ Numbers are starting points that hold up. Move them for a reason you can say.
 - **One family is a full answer** if it has width or optical-size range. Two is normal. Three needs an argument.
 - Ratio: persuade pages 5:1 or more between the largest type and body. Skip steps; a scale where every size is used looks like a scale. Operate pages: three or four sizes in total, separated by weight and colour more than by size.
 - Large type: tighten tracking to about -0.02 to -0.04em and leading to 0.9 to 1.05. Small type: neither. Never add tracking to lowercase.
-- Reading: 16 to 18px, 45 to 75 characters, leading 1.45 to 1.6. Longer lines need more leading. On a dark ground add a touch of weight or leading, since light text looks thinner.
+- Reading: 16 to 18px, 45 to 75 characters, leading 1.45 to 1.6. Longer lines need more leading. On a dark ground add leading, and compare one weight lighter: light text spreads and looks heavier than the same weight in black. Trust the screenshot.
 - `text-wrap: balance` for headings, `pretty` for paragraphs. Then look: if a headline breaks badly, break it by sense yourself.
 - Figures in columns: `font-variant-numeric: tabular-nums`, right-aligned, unit in the header.
 - Load only the axes you use, `font-display: swap`, and give the fallback a matching `size-adjust` if the jump shows.
@@ -16,11 +16,25 @@ Numbers are starting points that hold up. Move them for a reason you can say.
 ## Colour
 
 - **Name the ground.** If all you can say is "off-white", decide again: either white, or enough colour that a person would name it.
-- One hue does the work. A second is for one job (the action, the alarm) and appears nowhere else, so it still means something on the third screen.
+- **Decide how many colours, then what each is for.** One is not safer than five and five is not livelier than one. The deal rolls it, and `--colours one|pair|neighbours|chord|full` sets it:
+
+  | | What it is | Right when |
+  |---|---|---|
+  | one | everything steps back for a single colour | there is a single thing to say or do |
+  | pair | two of equal importance, meeting at an edge | a place and a thing, before and after, us and you |
+  | neighbours | three close on the wheel, far apart in lightness: red, pink, orange | mood, food, cloth, music; rich and never a rainbow |
+  | chord | three unrelated, one for each kind of thing | where you are, what you do, what you get |
+  | full | five: one deep, one bright, one pale, two strong | kinds that people sort by: lines, days, rooms, classes, makers |
+
+- **A colour belongs to a kind of thing**, everywhere it appears. If Tuesday is orange on the calendar, Tuesday is orange on the ticket. Several colours with nothing to say are confetti, which is the generated version of colourful.
+- **Use them large.** Three colours as three big shapes is a design. The same three as tags, dots and thin borders is a dashboard template. Give each a share: about 60, 25, 10 and the rest in crumbs.
+- **Vary the lightness, not just the hue.** Five hues at one lightness is a colour picker. One nearly black, one nearly white, one very bright and two in between is a palette. Check it in grey: the order should survive.
+- Tokens come in threes: `--color-2` is the fill, `--color-2-ink` reads on it, `--color-2-text` is the same colour made readable on the page. Never put a fill's colour straight into small text.
+- Colour never carries meaning alone. Every coloured kind also has its name, a shape or a place.
 - How much: decide the share before the shade. Colour as the page itself, colour as one large block, colour only on what acts. A little of everything is the default look.
 - Mix in OKLCH. Hold hue, move lightness, and let chroma fall as you approach black or white. Shadows and greys take a trace of the ground's hue, or go fully neutral; pick one.
 - Contrast is solved, not judged: 4.5:1 for text, 3:1 for large text, icons, borders of inputs and focus rings. Aim for 7:1 on long reading.
-- State colours (error, warning, good) come from their own set, never the brand hue, and always travel with a word or a shape.
+- State colours (`--good`, `--careful`, `--wrong`) come from their own set, never from the page's colours, and always travel with a word or a shape.
 - Dark is a second design. Lift surfaces with lightness instead of shadow, drop chroma a little, avoid pure black behind long text. Build it when people will use this at night or beside other dark tools. Not as a mood.
 
 ## Space and structure
@@ -62,3 +76,5 @@ Then what it is for. It must answer one of: where did this come from, where did 
 - Content is visible before any script runs. Animate from visible, or use `@starting-style`.
 - `prefers-reduced-motion`: keep the fade, drop the travel. Do not strip feedback altogether.
 - One authored moment per page. If the headline performs, the sections stay still.
+
+This is the short version. Choreography, springs, gestures, scroll, page changes and ready recipes: `references/motion.md`.

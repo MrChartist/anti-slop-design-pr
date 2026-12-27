@@ -5,7 +5,7 @@
 //         costume  second wave: what a model makes when told "don't look like AI"
 //         floor    broken for a real person, whatever the style
 // weight  1 weak alone, 2 clear, 3 strong. Floor rules carry none: each one blocks by itself.
-// by      static | render | both: which engine can see it
+// by      static | render | both | swift: which engine can see it
 
 const R = (id, family, weight, by, layer, tell, why, fix, earned, from) => ({ id, family, weight, by, layer, tell, why, fix, earned, from });
 
@@ -90,6 +90,25 @@ export const RULES = [
   R('residue', 'floor', 0, 'both', 'copy', 'Residue on the page: lorem ipsum, [Your name], {{token}}, raw markdown, undefined, NaN, PENDING_REVIEW', 'Proof that nobody read it.', 'Write it or cut it. Turn machine values into words, and decide what an empty value says.', null, ['taste-skill', 'no-slop-design']),
   R('tiny-text', 'floor', 0, 'render', 'access', 'Working text under 11px', 'Unreadable for many.', '12px is the least for a label, 16px for reading.', null, ['hallmark', 'no-slop-design', 'ui-ux-pro-max']),
   R('small-target', 'floor', 0, 'render', 'access', 'A control under 24 by 24px on a phone', 'Fails WCAG 2.2 and most thumbs.', 'Pad it to 44px; 24px is the legal minimum.', null, ['ui-ux-pro-max', 'no-slop-design']),
+
+  // ---- SwiftUI source
+  R('swift-gradient-hero', 'default', 3, 'swift', 'apple', 'A card or header filled with a gradient between two hues', 'Drawn when there was no content to put first.', 'Put the real object there, or a plain Section.', 'the gradient is data: sky, heat, depth', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-stat-trio', 'default', 3, 'swift', 'apple', 'Three equal stat boxes in a row', 'Ranks nothing and leads nowhere.', 'LabeledContent rows, or one figure that leads to an action.', 'three measures people compare every day', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-emoji', 'default', 2, 'swift', 'apple', 'Emoji standing in for icons or decoration', 'VoiceOver reads each one aloud, and they ignore tint and weight.', 'A symbol in a Label, or nothing.', 'reactions and the person’s own words', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-tinted-tile', 'default', 2, 'swift', 'apple', 'A symbol on a pale square of its own colour', 'The icon tile, gone native.', 'The bare symbol with the tint.', 'a settings list with solid tiles, or a selected state', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-painted-button', 'default', 3, 'swift', 'apple', 'A button painted by hand: full width, padding, colour, corner', 'Loses pressed, disabled, tint and Increase Contrast.', '.buttonStyle(.borderedProminent).controlSize(.large).', 'one brand ButtonStyle that handles isPressed and isEnabled', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-no-app', 'default', 2, 'swift', 'apple', 'A large title typed into a scroll view, with no navigation around it', 'No collapsing title, no toolbar, nowhere to go.', 'NavigationStack with .navigationTitle.', 'onboarding, a game, a camera, or a title set by the parent', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-grey-rows', 'default', 2, 'swift', 'apple', 'Rows in their own grey rounded boxes', 'A list without separators, swipes or selection.', 'List with .insetGrouped.', 'chat bubbles or code blocks', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-shadow', 'default', 1, 'swift', 'apple', 'Shadows on ordinary content', 'iOS separates with ground and space.', 'Delete it.', 'something that floats or is being dragged', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-greeting', 'default', 1, 'swift', 'apple', 'A greeting over the content', 'Takes the best place on the screen to say nothing.', 'Open on the thing they came to do.', 'it carries information', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-kerned-label', 'costume', 3, 'swift', 'apple', 'Spaced-out small labels over values', 'The eyebrow, gone native.', 'A Section header, or nothing.', 'a wordmark or one instrument legend', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-forced-dark', 'costume', 2, 'swift', 'apple', 'The whole app forced dark', 'Overrides the person’s own setting to buy mood.', 'Semantic colours in both schemes.', 'photo, video or night use', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-giant-numeral', 'costume', 2, 'swift', 'apple', 'One huge rounded numeral', 'Suits any subject, so it says nothing.', '.largeTitle with .monospacedDigit().', 'read at arm’s length: a timer, a running pace', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-lit-line', 'costume', 2, 'swift', 'apple', 'A line or marker glowing in its own colour', 'Nothing in it gives light.', 'Contrast.', 'it depicts light', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-middots', 'costume', 1, 'swift', 'apple', 'Facts strung together with dots, again and again', 'A list pretending to be a sentence.', 'A second line, or LabeledContent.', 'one short line of facts', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-glass-content', 'default', 2, 'swift', 'apple', 'Glass on rows or cards', 'Glass is for controls that float over content.', 'Plain rows; leave glass to bars and sheets.', 'controls over photographs or video', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
+  R('swift-unnamed-button', 'floor', 0, 'swift', 'apple', 'An icon button with no name', 'VoiceOver says “button” and nothing else.', 'Button("Add", systemImage: "plus") with .labelStyle(.iconOnly), or an accessibilityLabel.', null, ['apple-hig-skills', 'SwiftUI-Agent-Skill']),
+  R('swift-tap-gesture', 'default', 1, 'swift', 'apple', 'onTapGesture used as a button', 'VoiceOver, Switch Control and keyboards cannot tell it can be pressed.', 'Button, or .accessibilityAddTraits(.isButton).', 'a second gesture beside a real button', ['eminence', 'ada-swiftui-design', 'swiftui-design-skill']),
 ];
 
 export const RULE = Object.fromEntries(RULES.map((r) => [r.id, r]));

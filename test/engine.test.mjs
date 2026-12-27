@@ -60,7 +60,7 @@ test('an exception needs a reason, and the floor has none', () => {
   const alt = lintSource(page('', '<!-- antislop-allow: missing-alt — we decided that this is fine for us --><img src="a.png">'), 'a.html').find((x) => x.id === 'missing-alt'); assert.ok(!alt.waived);
 });
 
-test('every rule is complete and unique', () => { assert.equal(new Set(RULES.map((r) => r.id)).size, RULES.length); for (const r of RULES) { assert.ok(r.tell && r.why && r.fix && r.from.length, r.id); assert.ok(['static', 'render', 'both'].includes(r.by)); assert.equal(r.family === 'floor', r.weight === 0, r.id); } });
+test('every rule is complete and unique', () => { assert.equal(new Set(RULES.map((r) => r.id)).size, RULES.length); for (const r of RULES) { assert.ok(r.tell && r.why && r.fix && r.from.length, r.id); assert.ok(['static', 'render', 'both', 'swift'].includes(r.by)); assert.equal(r.family === 'floor', r.weight === 0, r.id); } });
 test('every rule id used by an engine exists', () => { for (const n of ['lint', 'look', 'copy']) { const s = readFileSync(new URL(`../skills/anti-slop-design-pro/scripts/lib/${n}.mjs`, import.meta.url), 'utf8'); for (const m of s.matchAll(/(?:hit|add)\('([a-z-]+)'/g)) assert.ok(RULE[m[1]], `${n}: ${m[1]}`); } });
 
 test('every ground solves its contrast at every hue', () => { let n = 0; for (const g of GROUNDS) for (let h = 0; h < 360; h += 15) for (const a of [90, 180, 270]) { const { tokens, pairs } = palette(g, h, (h + a) % 360); assert.ok(contrast(tokens.ink, tokens.ground) >= 7, `${g.id} ${h}`); assert.ok(pairs); n++; } assert.equal(n, GROUNDS.length * 24 * 3); });

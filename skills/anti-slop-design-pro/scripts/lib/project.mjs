@@ -39,7 +39,7 @@ const LOG = (cwd) => join(cwd, '.antislop', 'log.json');
 export function readLog(cwd = process.cwd()) {
   try { const l = JSON.parse(readFileSync(LOG(cwd), 'utf8')); return Array.isArray(l) ? l : []; } catch { return []; }
 }
-const KEYS = ['voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why'];
+const KEYS = ['voice', 'ground', 'colours', 'composition', 'move', 'motion', 'shape', 'hue', 'why'];
 export function addLog(entry, cwd = process.cwd()) {
   const e = { date: new Date().toISOString().slice(0, 10), page: String(entry.page || 'untitled') };
   for (const k of KEYS) if (entry[k] !== undefined && entry[k] !== '') e[k] = k === 'hue' ? Number(entry[k]) : String(entry[k]);

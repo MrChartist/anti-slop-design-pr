@@ -47,7 +47,7 @@ Everything the dealer deals from, for when you cannot run it. Roll for each (the
 |---|---|
 | field | One saturated colour is the page. White is what you place on it, sparingly. |
 | deep | A dark you can name (bottle, oxblood, ink blue), never tinted near-black. |
-| white-ink | Pure white paper. All type is one strong hue instead of black; that is the whole palette. |
+| white-ink | Pure white paper. All type is one strong hue instead of black, so even the small print has colour. |
 | mid | The lightness nobody uses: dense like coloured card stock. Black and white both work on it. |
 | two-ground | Two colours of equal weight share the screen; the seam between them is the composition. |
 | grey-card | True neutral at the photographer’s mid-light. The objects bring all the colour. |
@@ -55,6 +55,16 @@ Everything the dealer deals from, for when you cannot run it. Roll for each (the
 | black-stage | Actual black, because pictures or light sit on it. Text stays small and out of the way. |
 | console | Mid-dark surfaces that step up in lightness; colour is spent on state and nothing else. |
 | daylight | Neutral, bright, undecorated; built for hours of use in a lit room. |
+
+## Colours (5)
+
+How many, and what each is for. Roll this like the rest; do not default to one.
+
+- **one** (1): One colour, and everything else steps back for it. For whatever matters most.
+- **pair** (2): Two colours of the same importance, far apart. They meet at an edge and neither is the garnish. For the place, the thing in it.
+- **neighbours** (3): Three colours that sit side by side on the wheel, far apart in lightness. Red on pink on orange: rich, and never a rainbow. For the large area, the shape on it, the spark.
+- **chord** (3): Three unrelated colours, one for each kind of thing on the page: where you are, what you do, what you get. For where you are, what you do, what you get.
+- **full** (5): Five colours: one deep, one bright, one pale and two strong. Each belongs to one kind of thing, everywhere it appears. For the first kind, the second, the third, the fourth, the fifth.
 
 ## Compositions (18)
 
