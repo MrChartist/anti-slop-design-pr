@@ -18,6 +18,7 @@ picture: any; four colours are read out of it. Where a browser may not read it (
 .c-gsilk .stop{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gsilk .stop:active{scale:.93}.c-gsilk .stop svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-gsilk .stop .p,.c-gsilk.still .stop .s{display:none}.c-gsilk.still .stop .p{display:block;fill:currentColor}
 .c-gsilk :is(.go,.stop):focus-visible,.c-gsilk label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
 @container (max-width:34rem){.c-gsilk .hand{flex:1 1 100%}.c-gsilk .go{flex:1}.c-gsilk h2{font-size:14cqi}}
+.c-gsilk.plain :is(.stop,fieldset){display:none}
 @media (prefers-reduced-motion:reduce){.c-gsilk *{transition:none!important}.c-gsilk .stop{display:none}}
 </style>
 <section class="c-gsilk" aria-label="Silk pillowcases">

@@ -16,8 +16,8 @@ picture: food-2.webp
 /* A kitchen timer: a thick enamel disc, a red segment under it, and a knob for the hand. */
 .c-timer .face{position:relative;width:min(23rem,100cqi - 40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff,var(--dial) 62%);box-shadow:inset 0 2px 1px #fff,inset 0 -4px 8px rgb(0 0 0/.18),0 0 0 7px oklch(from var(--dial) .9 c h),0 3px 0 7px oklch(from var(--dial) .72 c h),0 30px 40px 4px rgb(0 0 0/.55);margin:8px 7px 12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
 .c-timer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.c-timer .wedge{fill:var(--hue);filter:drop-shadow(0 1px 1px rgb(0 0 0/.3))}.c-timer .marks{stroke:var(--cut);stroke-width:1;stroke-linecap:round}.c-timer .marks:nth-child(5n+1){stroke-width:2}.c-timer text{fill:var(--cut);font:600 9.5px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
-.c-timer .nub{fill:#fff;stroke:var(--hue);stroke-width:3.5;filter:drop-shadow(0 2px 2px rgb(0 0 0/.4))}
+.c-timer .wedge{fill:var(--hue);filter:url(#clock-timer-lift)}.c-timer .marks{stroke:var(--cut);stroke-width:1;stroke-linecap:round}.c-timer .marks:nth-child(5n+1){stroke-width:2}.c-timer text{fill:var(--cut);font:600 9.5px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c-timer .nub{fill:#fff;stroke:var(--hue);stroke-width:3.5}
 .c-timer .knob{position:absolute;inset:32%;border-radius:50%;pointer-events:none;background:linear-gradient(170deg,#fff,oklch(from var(--dial) .86 c h));box-shadow:inset 0 2px 1px #fff,inset 0 -3px 4px rgb(0 0 0/.16),0 0 0 .5px rgb(0 0 0/.18),0 4px 6px rgb(0 0 0/.2),0 16px 22px -4px rgb(0 0 0/.42)}
 .c-timer .knob::before{content:"";position:absolute;inset:0;rotate:var(--turn,0deg);border-radius:50%;background:linear-gradient(var(--hue),var(--hue)) 50% 10%/7px 24% no-repeat}
 .c-timer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.c-timer .face:has(:focus-visible){outline:3px solid #fff;outline-offset:12px}
@@ -35,7 +35,7 @@ picture: food-2.webp
 @media (prefers-reduced-motion:reduce){.c-timer button{transition:none}}
 </style>
 <div class="c-timer"><div class="all"><img src="pictures/food-2.webp" alt="Loaves on a floured dark table">
-  <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="wedge"/><g class="ticks"></g></svg><div class="knob"></div><svg viewBox="0 0 200 200" aria-hidden="true" style="pointer-events:none"><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
+  <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="clock-timer-lift" filterUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="280" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1" stdDeviation="1" style="flood-color:rgb(0 0 0/.3)"/></filter></defs><path class="wedge"/><g class="ticks"></g></svg><div class="knob"></div><svg viewBox="0 0 200 200" aria-hidden="true" style="pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.4))"><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
   <div class="pane"><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
 </div></div>
 <script type="module">

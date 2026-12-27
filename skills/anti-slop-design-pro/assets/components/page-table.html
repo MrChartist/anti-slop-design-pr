@@ -30,7 +30,7 @@ picture: food-4.webp (a round board seen from above; give its centre and size in
 .c-page-table .own{display:none;max-width:13.4rem;font-size:var(--text-3);line-height:1.4;font-weight:500}
 /* the menu */
 .c-page-table .menu{display:grid;gap:clamp(56px,9cqi,120px) 0;padding:clamp(4.5rem,10cqi,9rem) var(--pad) clamp(4.5rem,10cqi,9rem)}
-.c-page-table .menu header{display:grid;gap:26px}.c-page-table .not{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.c-page-table legend{float:left;margin-right:10px;padding:0;font-weight:600;line-height:48px}
+.c-page-table .menu header{display:grid;gap:26px}.c-page-table .not{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.c-page-table legend{display:contents}.c-page-table legend>span{margin-right:10px;padding:0;font-weight:600;line-height:48px}
 .c-page-table .not label{position:relative;display:flex;align-items:center;min-height:48px;padding:0 1.15rem;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600}.c-page-table .not label:has(:checked){background:var(--shine);box-shadow:var(--shine-edge);color:var(--shine-ink);text-decoration:line-through}.c-page-table .not label:has(:focus-visible){outline-color:var(--ink)}
 .c-page-table .say{color:var(--muted);max-width:44ch}.c-page-table .course{display:grid;gap:clamp(26px,3.6cqi,42px);align-content:start}
 .c-page-table .dish{display:grid;grid-template-columns:1fr auto;gap:6px 20px;transition:opacity .35s,translate .45s var(--spring)}.c-page-table .dish :is(h3,b){margin:0;font:var(--display-weight) clamp(1.7rem,3.9cqi,2.9rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-page-table .dish b{font-variant-numeric:tabular-nums}.c-page-table .dish p{grid-column:1/-1;max-width:44ch;color:var(--muted);line-height:1.5}.c-page-table .dish em{font-style:normal;font-weight:600;color:var(--ink)}
@@ -59,7 +59,7 @@ picture: food-4.webp (a round board seen from above; give its centre and size in
     <h1></h1>
     <div class="many"><button type="button" aria-label="One fewer"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><output></output><button type="button" aria-label="One more"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
     <div class="got"><p role="status"></p><button class="go" type="button"></button></div></section>
-  <section class="menu" id="page-table-menu" aria-labelledby="page-table-count"><header><h2 id="page-table-count" role="status"></h2><p class="say"></p><fieldset class="not"><legend>I do not eat</legend></fieldset></header>
+  <section class="menu" id="page-table-menu" aria-labelledby="page-table-count"><header><h2 id="page-table-count" role="status"></h2><p class="say"></p><fieldset class="not"><legend><span>I do not eat</span></legend></fieldset></header>
     <div class="course first"></div><img class="pic soup" src="pictures/food-6.webp" alt="Red soup with fried bread in a white bowl, two slices of bread and spilled lentils" loading="lazy">
     <div class="course then"></div><img class="pic bread" src="pictures/food-2.webp" alt="Loaves and a paper bag on a floured dark table" loading="lazy">
     <div class="course last"></div><img class="pic plum" src="pictures/plate-7.webp" alt="Four kinds of plum on the branch, painted in 1806" loading="lazy"></section>

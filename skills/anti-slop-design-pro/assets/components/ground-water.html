@@ -17,6 +17,7 @@ picture: sea-3.webp. The picture itself is bent where the browser may read it; o
 .c-gwater .stop{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gwater .stop:active{scale:.93}.c-gwater .stop svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.c-gwater .stop .p,.c-gwater.still .stop .s{display:none}.c-gwater.still .stop .p{display:block;fill:currentColor}
 .c-gwater button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @container (max-width:34rem){.c-gwater .go,.c-gwater .drop{flex:1;padding:0 12px}.c-gwater .go{flex:1 1 100%}.c-gwater h2{font-size:14cqi}}
+.c-gwater.plain :is(.stop,.drop){display:none}
 @media (prefers-reduced-motion:reduce){.c-gwater .stop,.c-gwater .drop{display:none}.c-gwater *{transition:none!important}}
 </style>
 <section class="c-gwater" aria-label="The lake house">

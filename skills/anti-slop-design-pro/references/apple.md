@@ -78,6 +78,15 @@ It belongs to the layer that floats over content: tab bar, toolbar, sidebar, she
 - `100svh` for first screens, `100dvh` for app shells, `100vh` only as the fallback line before them.
 - `:hover` inside `@media (hover: hover)`, or it sticks after a tap.
 - Safari has no `prefers-reduced-transparency`, so blurred bars must be readable as they are.
+- What came out differently in WebKit (seen side by side on this kit's own parts, December 2026; look again before relying on it):
+  - `filter: drop-shadow()` or `blur()` on a shape inside an `<svg>` does nothing. Put it on the `<svg>`, or use a real `<filter>` with `filter: url(#id)`.
+  - `mix-blend-mode` over something that moves can paint the layer as it is. Never let the words depend on a blend.
+  - A floated `<legend>` still sits on the edge of its fieldset. `legend{display:contents}` and style a span inside it.
+  - `overflow: clip visible` clipped both ways. Make the box taller instead.
+  - An image at `height:100%` in a `1fr` grid row can grow over its neighbour. Use a flex column with `flex:1 1 0; min-height:0`.
+  - A colour given with `var()` to a filter written in the page (`lighting-color`, `flood-color`) came out white or black. Let the filter make only shade and keep the colour in CSS, or write the filter from script.
+  - Two stops of a hard-edged gradient both below 0% painted the first colour. Clamp them.
+  - A font service may send fixed widths of a variable face, so in-between `font-stretch` values jump. Measure what was drawn.
 - `color-scheme: light dark`, and the right `type`, `inputmode` and `autocomplete`.
 - Feeling at home comes from behaviour. A drawn phone, a fake status bar and SF Symbols on the web are imitation, and the last is not licensed.
 

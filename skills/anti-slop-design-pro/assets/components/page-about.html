@@ -15,7 +15,8 @@ picture: sea-3.webp, food-5.webp, plate-9.webp, plate-3.webp, plate-1.webp, city
 .c-page-about section{position:relative;padding:0 var(--pad)}.c-page-about .year{display:block;font-size:clamp(6rem,27cqi,25rem);line-height:.78;letter-spacing:var(--display-tracking);font-variant-numeric:lining-nums}
 /* the rope lies over the pictures and under the words */
 .c-page-about .rope{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}.c-page-about .rope .yarn{stroke:#b48a55;stroke-width:1.6}.c-page-about .rope .core{stroke:#5b3d1e}.c-page-about .rope .lay{stroke:#c39a62}.c-page-about .rope .lit{stroke:#ecd2a0}
-.c-page-about .laid{filter:drop-shadow(3px 9px 7px rgb(0 0 0/.3))}
+/* The shadow is three strokes, not a filter: a filter this tall has to be drawn again on every scroll */
+.c-page-about .laid :is(.s1,.s2,.s3){stroke:rgb(0 0 0/.1);translate:3px 9px}
 .c-page-about .topper{position:absolute;left:0;top:0;z-index:4;width:calc(var(--thick)*2.3);aspect-ratio:1/1.15;margin:calc(var(--thick)*-1.3) 0 0 calc(var(--thick)*-1.15);font-style:normal;pointer-events:none}.c-page-about .topper::before{content:"";position:absolute;inset:0;rotate:var(--turn,0deg);border-radius:46% 46% 30% 30%/70% 70% 22% 22%;background:radial-gradient(120% 80% at 34% 8%,rgb(255 255 255/.5),#0000 55%),linear-gradient(#a9713d,#6d3f1b);box-shadow:inset 0 0 0 .5px rgb(0 0 0/.3),0 12px 18px -4px rgb(0 0 0/.45)}
 .c-page-about .topper b{position:absolute;top:50%;left:calc(100% + 12px);translate:0 -50%;padding:7px 13px;border-radius:99px;background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);color:var(--ink);font-weight:600;font-size:.9375rem;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}.c-page-about .topper.left b{left:auto;right:calc(100% + 12px)}
 /* first words */
@@ -57,7 +58,7 @@ const PEOPLE = [['Ines Falk', 'Opens both doors, shuts both doors', [3, 4, 5]], 
 for (const s of document.querySelectorAll('.c-page-about')) {
   const $ = (q) => s.querySelector(q), calm = matchMedia('(prefers-reduced-motion:reduce)'), day = new Date().getDay(), open = [0, 3, 4, 5, 6].includes(day), inn = PEOPLE.filter((p) => p[2].includes(day));
   $('.who').textContent = open ? `${NUM[inn.length]} in today` : 'Shut today. This is who you missed'; $('ul').innerHTML = PEOPLE.map((p) => `<li${inn.includes(p) ? ' class="in"' : ''}><h3>${p[0]}</h3><span>${p[1]}</span></li>`).join('');
-  s.insertAdjacentHTML('beforeend', '<svg class="rope" aria-hidden="true"><path class="yarn"/><g class="laid"><path class="core"/><path class="lay"/><path class="lit"/></g></svg><i class="topper" aria-hidden="true"><b></b></i>');
+  s.insertAdjacentHTML('beforeend', '<svg class="rope" aria-hidden="true"><path class="yarn"/><g class="laid"><path class="s1"/><path class="s2"/><path class="s3"/><path class="core"/><path class="lay"/><path class="lit"/></g></svg><i class="topper" aria-hidden="true"><b></b></i>');
   const svg = $('.rope'), top = $('.topper'), laid = $('.laid'); let pts = [], far = 0, T = 20;
   // The way of the rope: points given by each section in percent of itself, a smooth line through them, and a sample every two pixels.
   const lay = () => { const box = s.getBoundingClientRect(), w = box.width; if (!w) return; T = parseFloat(getComputedStyle(top).width) / 2.3; const runs = [[]];
@@ -70,10 +71,10 @@ for (const s of document.querySelectorAll('.c-page-about')) {
       for (const o of [-1, 0, 1]) yarn += 'M' + line.filter((_, i) => i % 6 === 0).map((_, i) => at(i * 6, o * T * .34 + Math.sin(i * .08 + o * 2) * T * .16)).join('L');
       core += 'M' + line.filter((_, i) => i % 4 === 0).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
       for (let i = g; i < line.length - g; i += q) { twist += `M${at(i - g, -T * .33)}Q${at(i - g * .2 | 0, -T * .2)} ${at(i, 0)}T${at(i + g, T * .33)}`; lit += `M${at(i - g + 1, -T * .27)}L${at(i, -T * .04)}`; } pts.push(...line); }
-    const set = (c, d, sw) => { const p = $(`.rope .${c}`); p.setAttribute('d', d); if (sw) p.style.strokeWidth = sw; }; set('yarn', yarn); set('core', core, T); set('lay', twist, T * .3); set('lit', lit, T * .09); walk(); };
+    const set = (c, d, sw) => { const p = $(`.rope .${c}`); p.setAttribute('d', d); if (sw) p.style.strokeWidth = sw; }; set('yarn', yarn); set('s1', core, T * 1.5); set('s2', core, T * 1.15); set('s3', core, T * .8); set('core', core, T); set('lay', twist, T * .3); set('lit', lit, T * .09); walk(); };
   // As far as you have come, three yarns are one rope. It takes a third more yarn than it gives rope.
   const walk = () => { const box = s.getBoundingClientRect(), y = calm.matches ? 1e6 : innerHeight * .64 - box.top; far = Math.max(far, y); laid.style.clipPath = `polygon(0 0,${box.width}px 0,${box.width}px ${far}px,0 ${far}px)`; let i = pts.findIndex((p) => p[1] >= far); const gap = i > 0 && pts[i][2] !== pts[i - 1][2]; if (i < 0) i = pts.length - 1; const p = pts[i]; if (!p) return;
-    top.style.transform = `translate(${p[0]}px,${p[1]}px)`; top.style.visibility = gap || p[1] < far - 40 ? 'hidden' : 'visible'; const q = pts[i + 6] || p; top.style.setProperty('--turn', `${Math.round(Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.3 - 90)}deg`); top.classList.toggle('left', p[0] > box.width * .7); top.firstChild.innerHTML = `${Math.round(i / pts.length * LONG * 2 / 3)} m<span> of rope</span>`; };
+    top.style.transform = `translate(${p[0]}px,${p[1]}px)`; top.style.visibility = gap || p[1] < far - 40 ? 'hidden' : 'visible'; const q = pts[i + 6] || p; top.style.setProperty('--turn', `${Math.round(Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.3 - 90)}deg`); top.classList.toggle('left', p[0] > box.width - 170); top.firstChild.innerHTML = `${Math.round(i / pts.length * LONG * 2 / 3)} m<span> of rope</span>`; };
   new ResizeObserver(lay).observe(s); document.addEventListener('scroll', walk, { passive: true, capture: true });
   if (!calm.matches) s.querySelectorAll('.hung img').forEach((e) => e.addEventListener('pointerenter', (v) => { const r = e.getBoundingClientRect(), k = v.clientX < r.left + r.width / 2 ? 1 : -1; e.animate([0, 1.6, -1, .5, 0].map((d) => ({ rotate: `${d * k}deg` })), { duration: 1400, easing: 'ease-in-out' }); }));
 }

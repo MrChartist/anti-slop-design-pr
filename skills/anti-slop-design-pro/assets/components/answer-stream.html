@@ -11,8 +11,8 @@ picture: the things the answer is about, cut out
 .c-ans{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
 .c-ans .in{display:grid;gap:clamp(20px,3cqi,36px);padding:clamp(14px,2.6cqi,30px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-ans .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4cqi,16px);margin:0;padding:0;list-style:none}
-.c-ans .shelf li{position:relative;display:grid;grid-template-rows:clamp(7.5rem,22cqi,15rem) auto;gap:14px;padding:clamp(14px,2.2cqi,26px) clamp(10px,2cqi,24px) clamp(12px,1.8cqi,20px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
-.c-ans .shelf img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 16px 12px rgb(0 0 0/.3))}
+.c-ans .shelf li{position:relative;display:grid;grid-template-rows:auto auto;gap:14px;padding:clamp(14px,2.2cqi,26px) clamp(10px,2cqi,24px) clamp(12px,1.8cqi,20px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-ans .shelf img{width:100%;height:clamp(7.5rem,22cqi,15rem);object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 16px 12px rgb(0 0 0/.3))}
 .c-ans .shelf div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;font-weight:500;font-size:var(--text-1);color:var(--muted)}
 .c-ans .shelf b{position:relative;display:grid;min-height:36px;align-items:center;padding:0 14px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums;background:var(--soft);box-shadow:var(--soft-edge)}.c-ans .shelf .late b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-ans .late.come b{animation:c-answer-stream-turn .42s var(--spring)}@keyframes c-answer-stream-turn{from{scale:.7;opacity:.2}}
 .c-ans .talk{display:grid;gap:clamp(16px,2.4cqi,26px);padding:0 clamp(6px,2cqi,24px) clamp(6px,1.4cqi,18px)}

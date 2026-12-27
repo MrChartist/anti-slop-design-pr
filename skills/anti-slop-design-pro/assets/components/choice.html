@@ -12,7 +12,7 @@ keys: native inputs, so Space ticks and flips and arrows move between radios; Ta
 @container (min-width:44rem){.c-pick .all{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.c-pick .now{grid-column:1/-1}}
 .c-pick fieldset{border:0;margin:0;padding:0;min-width:0}
 .c-pick :is(.many,.one){display:grid;align-content:start;padding:clamp(20px,3.4cqi,36px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
-.c-pick legend{float:left;width:100%;padding:0;margin-bottom:18px;font:var(--display-weight) clamp(1.5rem,3.2cqi,2.125rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-pick legend{display:contents}.c-pick legend>span{display:block;margin-bottom:18px;font:var(--display-weight) clamp(1.5rem,3.2cqi,2.125rem)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-pick label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c-pick label:has(:disabled){cursor:not-allowed}
 .c-pick small{font-size:var(--text-1);font-weight:500}
@@ -55,7 +55,7 @@ keys: native inputs, so Space ticks and flips and arrows move between radios; Ta
 .c-pick .now::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),#0000 45%,rgb(0 0 0/.34));pointer-events:none}
 .c-pick .now:has(.sign input:not(:checked)) .back{filter:brightness(.42) saturate(.5)}
 .c-pick .views{justify-self:end;display:flex;gap:10px}
-.c-pick .views legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-pick .views legend{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .c-pick .views label{position:relative;display:block;width:72px;height:54px;border-radius:min(var(--r-s),18px);corner-shape:var(--corner);transition:scale .38s var(--spring)}
 .c-pick .views img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;corner-shape:inherit;box-shadow:0 0 0 1.5px rgb(255 255 255/.55),0 8px 16px -6px rgb(0 0 0/.6)}
 .c-pick .views input{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:1}
@@ -82,11 +82,11 @@ keys: native inputs, so Space ticks and flips and arrows move between radios; Ta
 @media (prefers-reduced-motion:reduce){.c-pick *,.c-pick *::before{transition:none!important}}
 </style>
 <div class="c-pick"><div class="all">
-  <fieldset class="many"><legend>Checked before it leaves</legend>
+  <fieldset class="many"><legend><span>Checked before it leaves</span></legend>
     <label><input type="checkbox" data-all><span>Everything <output>2 of 5</output></span></label>
     <div><label><input type="checkbox" checked><span>Both brakes stop the wheel</span></label><label><input type="checkbox" checked><span>Tyres hold air</span></label><label><input type="checkbox"><span>Wheels run straight</span></label><label><input type="checkbox"><span>Bolts are tight</span></label><label><input type="checkbox"><span>Lights come on</span></label></div>
   </fieldset>
-  <fieldset class="one"><legend>How it goes back</legend>
+  <fieldset class="one"><legend><span>How it goes back</span></legend>
     <label><input type="radio" name="c-pick-back" checked><span><b><span>She collects it</span><span>Free</span></b><span class="more"><small><i>We are here until 20:00, and the bike waits up to a week.</i></small></span></span></label>
     <label><input type="radio" name="c-pick-back"><span><b><span>We ride it to her</span><span>₹60</span></b><span class="more"><small><i>Between 18:00 and 20:00 today, to 14 Mill Lane.</i></small></span></span></label>
     <label><input type="radio" name="c-pick-back" disabled><span><b><span>In the night locker</span></b><span class="more"><small><i>Both lockers are full until tomorrow morning.</i></small></span></span></label>

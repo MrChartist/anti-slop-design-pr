@@ -20,7 +20,7 @@ keys: Enter or Space starts and stops
 .c-lit .go:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .c-lit .edge{position:absolute;inset:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px);overflow:visible;fill:none;pointer-events:none}
 .c-lit .edge rect{stroke-width:2.5;stroke:var(--hot);stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--done,0));opacity:0;transition:opacity .3s,stroke-dashoffset .3s linear}
-.c-lit .edge .soft{stroke:var(--glow);stroke-width:9;filter:blur(7px)}
+.c-lit .edge .soft{stroke:var(--glow);stroke-width:9;filter:url(#lit-set-soft)}
 .c-lit .go:is([data-is=work],[data-is=done]) .edge rect{opacity:1}
 .c-lit .dot{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow);transition:border-radius .3s,scale .4s var(--spring)}
 .c-lit .go[data-is=work] .dot{border-radius:3px}
@@ -32,7 +32,7 @@ keys: Enter or Space starts and stops
 </style>
 <section class="c-lit" aria-labelledby="c-lit-h">
   <h2 id="c-lit-h">Say it once. It is written down.</h2>
-  <button class="go" type="button" data-is="ready"><svg class="edge" aria-hidden="true"><rect class="soft" pathLength="1"/><rect pathLength="1"/></svg><span class="dot"></span><span class="t">Start listening</span></button>
+  <button class="go" type="button" data-is="ready"><svg class="edge" aria-hidden="true"><defs><filter id="lit-set-soft" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/></filter></defs><rect class="soft" pathLength="1"/><rect pathLength="1"/></svg><span class="dot"></span><span class="t">Start listening</span></button>
   <p class="say" role="status">Up to twelve seconds. Nothing is sent until you say so.</p>
 </section>
 <script type="module">

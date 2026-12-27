@@ -11,12 +11,12 @@ picture: each as two files, the whole and its near part cut out
 .c-feature-sides{container-type:inline-size;display:grid;gap:clamp(56px,10cqi,120px);font-family:var(--font-body);color:var(--ink)}
 .c-feature-sides article{--t:0;--mx:0;--my:0;display:grid;gap:clamp(24px,4cqi,64px);align-items:center}
 .c-feature-sides .see{container-type:inline-size;position:relative;aspect-ratio:5/4;margin-top:clamp(44px,7cqi,72px)}
-/* The far part stays inside its frame, the near part is let out at the top. Both hang on the same measures, so they always meet. */
+/* The far part stays inside its frame, the near part is let out at the top, through a window that is only taller. Both hang on the same measures, and the near part only ever moves towards you over the far one: the other way the seam would show twice. */
 .c-feature-sides .see>span{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;box-shadow:0 30px 40px -30px rgb(0 0 0/.5)}
-.c-feature-sides .see .near{background:none;box-shadow:none;overflow:clip visible;clip-path:inset(-40% 0 0 round 0 0 var(--r-l) var(--r-l))}
+.c-feature-sides .see .near{background:none;box-shadow:none;top:-32cqi;border-radius:0 0 var(--r-l) var(--r-l)}
 .c-feature-sides img{position:absolute;left:var(--x);top:var(--y);width:var(--w);max-width:none;height:auto}
 .c-feature-sides .far img{translate:calc(var(--mx)*-6px) calc(var(--t)*4% + var(--my)*-4px);scale:1.1}
-.c-feature-sides .near img{top:calc(var(--y) + var(--w)*var(--off));translate:calc(var(--mx)*9px) calc(var(--t)*-4% + var(--lift,0%) + var(--my)*6px);scale:1.06;transform-origin:50% 100%;mask:var(--m,none)}
+.c-feature-sides .near img{top:calc(32cqi + var(--y) + var(--w)*var(--off));translate:calc(var(--mx)*9px) calc(var(--w)*(max(0,var(--t))*.0267 + max(0,-1*var(--t))*.02 + .008) + var(--lift,0%) + var(--my)*-4px + max(var(--my),-1*var(--my))*4px);scale:1.06;transform-origin:50% 100%;mask:var(--m,none)}
 .c-feature-sides .say{display:grid;gap:16px;justify-items:start}
 .c-feature-sides h2{margin:0;font:var(--display-weight) clamp(2rem,5.4cqi,3.6rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:12ch}
 .c-feature-sides p{margin:0;max-width:40ch}
@@ -34,7 +34,7 @@ picture: each as two files, the whole and its near part cut out
 for (const s of document.querySelectorAll('.c-feature-sides')) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), all = [...s.querySelectorAll('article')]; let asked = false;
   const set = () => { asked = false; if (calm.matches) return; for (const a of all) { const r = a.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) continue; a.style.setProperty('--t', Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight * 1.4)).toFixed(3)); } };
-  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(set); } }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); set();
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(set); } }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); new ResizeObserver(ask).observe(document.body); set();
   for (const a of all) { const see = a.querySelector('.see'); let to = [0, 0], at = [0, 0], run = 0; const step = () => { at = at.map((v, i) => v + (to[i] - v) * .12); a.style.setProperty('--mx', at[0].toFixed(3)); a.style.setProperty('--my', at[1].toFixed(3)); run = Math.hypot(to[0] - at[0], to[1] - at[1]) > .003 ? requestAnimationFrame(step) : 0; }; const go = (x, y) => { if (calm.matches) return; to = [x, y]; run ||= requestAnimationFrame(step); };
     see.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = see.getBoundingClientRect(); go((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); }); see.addEventListener('pointerleave', () => go(0, 0)); }
 }

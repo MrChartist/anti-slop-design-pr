@@ -14,7 +14,7 @@ keys: Enter in the first box adds; every next step is a real button or field in 
 .c-empty .in>div{padding:0 clamp(8px,3cqi,18px)}
 /* The board: warm, drilled, lit from above. What is missing is painted on it; what is there hangs in front and throws a shadow. */
 .c-empty svg.board{display:block;width:100%;height:auto;padding:clamp(18px,5cqi,36px) clamp(12px,4cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:var(--well-edge);color:var(--ink);background:radial-gradient(circle,color-mix(in oklab,var(--ink) 20%,#0000) 0 2.2px,#0000 3px) 0 0/22px 22px,linear-gradient(rgb(255 255 255/.14),#0000 40%),color-mix(in oklab,var(--color-3,var(--accent)) 17%,var(--well))}
-.c-empty .t{fill:currentColor;filter:drop-shadow(0 6px 4px rgb(0 0 0/.3))}
+.c-empty .t{fill:currentColor;filter:url(#c-empty-lift)}
 .c-empty .gap .t,.c-empty .t.gap{fill:color-mix(in oklab,var(--ink) 9%,#0000);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4;filter:none}
 .c-empty .rail{stroke:var(--muted);stroke-width:5;fill:none;stroke-linecap:round}
 .c-empty h3{margin:0 0 8px;font:var(--display-weight) 1.5rem/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:anywhere}
@@ -43,7 +43,7 @@ keys: Enter in the first box adds; every next step is a real button or field in 
 @media (prefers-reduced-motion:reduce){.c-empty button{transition:none}}
 </style>
 <div class="c-empties"><div class="set">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="c-empty-lift" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="4" style="flood-color:rgb(0 0 0/.3)"/></filter>
   <symbol id="c-empty-saw" viewBox="0 0 60 120" overflow="visible"><path d="M8 4H44Q52 4 52 14V32Q52 38 46 38L38 116 30 114 10 38Q6 36 6 30V8Q6 4 8 4ZM18 13V29H40V13Z" fill-rule="evenodd"/></symbol>
   <symbol id="c-empty-hammer" viewBox="0 0 60 120" overflow="visible"><path d="M4 22Q14 4 36 8H54V28H36V114Q36 118 30 118T24 114V28Q14 24 4 22Z"/></symbol>
   <symbol id="c-empty-spanner" viewBox="0 0 60 120" overflow="visible"><path d="M20 3V20L30 26 40 20V3Q52 10 50 24 48 36 38 40V84Q50 90 50 103 48 118 30 118T10 103Q10 90 22 84V40Q12 36 10 24 8 10 20 3ZM30 94a8 8 0 1 0 .1 0Z" fill-rule="evenodd"/></symbol>
