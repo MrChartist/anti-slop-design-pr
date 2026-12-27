@@ -30,9 +30,11 @@ export function doorOf(what) {
   throw new Error(`I do not know where to see "${what}". Give the address, or a picture of it.`);
 }
 
-async function photograph(url, base) {
+async function photograph(url, base, moves) {
   const { findPlaywright } = await import('./look.mjs'), pw = await findPlaywright(), b = await pw.chromium.launch();
-  try { return (await Promise.all([['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', { ...(pw.devices?.['Pixel 7'] || {}), viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]].map(async ([n, o]) => { try { const p = await (await b.newContext(o)).newPage(); await p.goto(url, { waitUntil: 'load', timeout: 25000 }); await p.waitForTimeout(1500); const f = `${base}-${n}.png`; await p.screenshot({ path: f }); return f; } catch { return null; } }))).filter(Boolean); } finally { await b.close(); }
+  try { return (await Promise.all([['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', { ...(pw.devices?.['Pixel 7'] || {}), viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]].map(async ([n, o]) => { try { const p = await (await b.newContext(o)).newPage(); await p.goto(url, { waitUntil: 'load', timeout: 25000 }); await p.waitForTimeout(1500); await (await import('./adopt.mjs')).quiet(p); const f = `${base}-${n}.png`; await p.screenshot({ path: f }); if (!moves || n === 'phone') return f;
+    // Movement does not show in one picture: six more, going down the page, a third of a second apart.
+    const all = [f]; for (let i = 1; i <= 6; i++) { await p.mouse.wheel(0, 420); await p.waitForTimeout(330); const g = `${base}-moving-${i}.png`; await p.screenshot({ path: g }); all.push(g); } return all; } catch { return null; } }))).flat().filter(Boolean); } finally { await b.close(); }
 }
 
 export async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
@@ -41,7 +43,7 @@ export async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
   const e = { id, from: door, take, ...(why && { why }), added: new Date().toISOString().slice(0, 10) }, notes = [];
   if (PICTURE.test(door)) { const f = at(cwd, `${PICS}/${id}${extname(door)}`); if (resolve(f) !== door) copyFileSync(door, f); e.shots = [f]; e.system = null; }
   else {
-    const jobs = [photograph(/^\w+:/.test(door) ? door : new URL(`file://${door}`).href, at(cwd, `${PICS}/${id}`))];
+    const jobs = [photograph(/^\w+:/.test(door) ? door : new URL(`file://${door}`).href, at(cwd, `${PICS}/${id}`), /motion/.test(String(take)))];
     if (h) e.system = h.id; else jobs.push(import('./adopt.mjs').then(({ adopt }) => adopt(door, { name: id })).then((g) => { const f = `.antislop/houses/${g.id}.json`; mkdirSync(dirname(at(cwd, f)), { recursive: true }); writeFileSync(at(cwd, f), `${JSON.stringify(g, null, 2)}\n`); e.system = f; }, (x) => { e.system = null; notes.push(x.message); }));
     [e.shots] = await Promise.all(jobs); if (!e.shots.length) { if (!e.system) throw new Error(`Could not open ${door}. ${notes[0] || ''} Save a picture of it and give that instead.`); notes.push('No picture could be taken. Open the site yourself.'); }
   }

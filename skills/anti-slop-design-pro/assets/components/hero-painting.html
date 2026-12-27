@@ -21,6 +21,7 @@ picture: painting.webp
 .c-painting button[aria-pressed="true"]{background:#fff6e6;border-color:#fff6e6;color:#1b120c}
 .c-painting a{background:#f0b455;border-color:#f0b455;color:#1b120c;font-weight:700;min-height:54px;padding:0 1.7em}
 .c-painting :is(button,a):active{scale:.97}.c-painting :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:47.99rem){.c-painting::before{background:linear-gradient(rgb(20 10 4/.5),transparent 40%,rgb(20 10 4/.78) 64%,rgb(20 10 4/.92))}}
 @container (min-width:56rem){.c-painting .foot{grid-template-columns:minmax(0,1fr) auto auto}.c-painting p{max-width:34ch}}
 @media (prefers-reduced-motion:reduce){.c-painting *{transition:none!important}}
 </style>

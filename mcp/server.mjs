@@ -139,8 +139,8 @@ export function createServer({ local = false, project } = {}) {
     }, async ({ target, pictures, plain }) => project.look(target, pictures, plain));
     server.registerTool('antislop_keep', {
       title: 'Keep what works', description: 'For editing a page that already works. Call before the edit: it remembers every word, look and place, and presses each button to see what it does. Call again with after: true: it says what is broken now, and what changed that nobody asked for. Needs Playwright; buttons are pressed only on local pages, and nothing is sent.',
-      inputSchema: z.object({ page: z.string().max(400).describe('Address or path of the page'), after: z.boolean().optional().describe('True after the edit'), asked: z.string().max(200).optional().describe('CSS selector of the part that was meant to change') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
-    }, async ({ page, after, asked }) => text(await (after ? project.kept(page, asked) : project.keep(page))));
+      inputSchema: z.object({ page: z.string().max(400).describe('Address or path of the page'), after: z.boolean().optional().describe('True after the edit'), asked: z.string().max(200).optional().describe('CSS selector of the part that was meant to change; several with commas'), words: z.string().max(400).optional().describe('Words that were meant to change wherever they are, such as an old price; several with |') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    }, async ({ page, after, asked, words }) => text(await (after ? project.kept(page, asked, words) : project.keep(page))));
     server.registerTool('antislop_match', {
       title: 'Same product?', description: 'Lists every colour, typeface and corner on a page that is not in the project’s DESIGN.md, with where it is used and the nearest one that is. Use after adding a page to an existing product. Needs Playwright.',
       inputSchema: z.object({ page: z.string().max(400), file: z.string().max(200).optional().describe('Default DESIGN.md') }), annotations: { readOnlyHint: true, openWorldHint: true },

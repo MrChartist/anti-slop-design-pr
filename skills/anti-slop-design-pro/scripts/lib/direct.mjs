@@ -102,7 +102,7 @@ export function direct(b, log = [], habits = null) {
   if (subject.length < 12) throw new Error('Describe the subject in a sentence: what it is, who it is for, what they come to do. A dealer fed "a website" deals a website.');
   const mode = b.mode || 'persuade';
   if (!MODES[mode]) throw new Error(`Unknown mode "${mode}". Use one of: ${Object.keys(MODES).join(', ')}.`);
-  const material = b.material?.length ? b.material : ['words'];
+  const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === (b.pins?.composition))?.needs || ['words'];
   const badMat = material.filter((m) => !MATERIALS.includes(m));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(', ')}". Use: ${MATERIALS.join(', ')}. List only what really exists.`);
   const pins = b.pins || {};

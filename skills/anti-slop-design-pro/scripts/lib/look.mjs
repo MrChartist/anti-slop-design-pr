@@ -234,6 +234,18 @@ async function paint(page, m) {
     const row = t.px.map((bg) => { const fg = bg.map((v, i) => t.raw[i] * t.raw[3] + v * (1 - t.raw[3])); return { r: contrast(unit(fg), unit(bg)), fg, bg }; }).sort((a, b) => a.r - b.r);
     Object.assign(t, row[Math.floor(row.length * 0.2)]); delete t.px;
   }
+  // Big letters may pass behind something on purpose. Judge those only where they show: paint them one loud colour and see where it lands.
+  const big = list.filter((t) => t.size >= 56 && t.r < 3 && t.ink[2] > 1 && t.ink[3] > 1).slice(0, 8), shot = (t) => page.screenshot({ fullPage: true, scale: 'css', animations: 'disabled', clip: { x: Math.max(0, t.ink[0]), y: Math.max(0, t.ink[1]), width: Math.max(1, Math.min(m.W - Math.max(0, t.ink[0]), t.ink[2])), height: t.ink[3] } }).then((b) => b.toString('base64'), () => null);
+  if (big.length) {
+    const under = []; for (const t of big) under.push(await shot(t));
+    const loud = await page.addStyleTag({ content: 'body *:not(svg *){color:#f0f!important;-webkit-text-fill-color:#f0f!important}' });
+    for (const [i, t] of big.entries()) {
+      const over = await shot(t); if (!over || !under[i]) continue;
+      const bgs = await blank.evaluate(async ([a, b]) => { const read = async (d) => { const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; }, A = await read(a), B = await read(b), out = []; for (let k = 0; k < B.length; k += 4) if (B[k] > 225 && B[k + 1] < 40 && B[k + 2] > 225) out.push([A[k], A[k + 1], A[k + 2]]); const step = Math.max(1, Math.floor(out.length / 400)); return out.filter((_, n) => n % step === 0); }, [under[i], over]);
+      if (bgs.length < 40) continue; const row = bgs.map((bg) => { const fg = bg.map((v, k) => t.raw[k] * t.raw[3] + v * (1 - t.raw[3])); return { r: contrast(unit(fg), unit(bg)), fg, bg }; }).sort((x, y) => x.r - y.r); Object.assign(t, row[Math.floor(row.length * 0.2)]);
+    }
+    await loud.evaluate((e) => e.remove()).catch(() => {});
+  }
 }
 
 /** Judges one desktop measurement (and the phone one) into findings. */

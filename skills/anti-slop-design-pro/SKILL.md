@@ -116,6 +116,7 @@ antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
    - a button, label or picture that lines up with nothing
    - an empty column or half beside something long; a heading stranded over a void
    - something cut by the edge that looks like a mistake
+   - a picture cut in half by the bottom of the first screen; anything blank until its animation starts
    - text running over busy drawing, touching a neighbour, or with a marker parked on its numbers
    - an instrument with too many scales at once, or trim that says nothing (metal caps, screws, frames)
    - the weakest section, usually a price chart or a last illustration: remake it or cut it

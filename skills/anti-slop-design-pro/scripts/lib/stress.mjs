@@ -7,11 +7,13 @@ import { resolve } from 'node:path';
 /** Runs in the page: what overflows, what is cut, which words sit on other words. */
 function breakage() {
   const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''} “${(e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32)}”`;
-  const de = document.documentElement, out = [];
+  const de = document.documentElement, out = []; let hidden = false;
   if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
     const w = [...document.body.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll('*').length - a.querySelectorAll('*').length).pop();
     out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w ? `, from ${name(w)}` : ''}`);
   }
+  // A page that hides its overflow does not scroll sideways: it cuts the words off instead, which is worse and harder to notice.
+  else if (de.scrollWidth > innerWidth + 1 || /hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) hidden = true;
   function* ancestors(e) { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) yield p; }
   function srOnly(e) { for (let n = e; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n), b = n.getBoundingClientRect(); if ((b.width <= 2 || b.height <= 2) && s.overflow !== 'visible') return true; if (/inset\(50%|rect\((?:0px|1px)/.test(s.clipPath + s.clip)) return true; } return false; }
   // The part of a line that shows, after every scrolling or clipping ancestor has had its say.
@@ -27,6 +29,7 @@ function breakage() {
   };
   function seen(e, b) { let q = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }; for (const p of [e, ...ancestors(e)]) { const c = window_(p); if (!c) continue; q = { left: Math.max(q.left, c.left), right: Math.min(q.right, c.right), top: Math.max(q.top, c.top), bottom: Math.min(q.bottom, c.bottom) }; } return { ...q, width: q.right - q.left, height: q.bottom - q.top }; }
   const leaf = [...document.body.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !e.closest('svg,script,style,option,[aria-hidden="true"]') && e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && !srOnly(e));
+  if (hidden) { const off = leaf.filter((e) => ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) && [...e.childNodes].some((n) => { if (n.nodeType !== 3 || !n.textContent.trim()) return false; const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].some((b) => b.width > 4 && b.left < innerWidth && b.right > innerWidth + 3); })); if (off.length) out.push(`${off.length} text runs off the edge of the page: ${off.slice(0, 3).map(name).join('; ')}`); }
   const cut = leaf.filter((e) => { const s = getComputedStyle(e); if (e.clientWidth < 4 || e.clientHeight < 4) return false; return (/hidden|clip/.test(s.overflowX) && s.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2) || (/hidden|clip/.test(s.overflowY) && !(s.webkitLineClamp > 0) && e.scrollHeight > e.clientHeight + 4); });
   if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name).join('; ')}`);
   const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);

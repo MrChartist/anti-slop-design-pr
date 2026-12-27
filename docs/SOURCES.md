@@ -44,6 +44,13 @@ SwiftUI rules were tried on generated screens, on "award-winning" generated scre
 
 Colour, spacing, corner and motion values come from what the companies publish: Fluent (MIT), Carbon (Apache-2.0), Primer (MIT), Atlassian Design System tokens (Apache-2.0), Material (Apache-2.0), Spectrum (Apache-2.0), and Apple's documented system colours. Where the company's typeface is proprietary the kit names an open one instead. Not included: Shopify, whose licence forbids look-alikes, and GOV.UK, whose look tells people they are dealing with the government.
 
+## Research, pictures and screens
+
+- **What each page is for** (`references/uses.md`): published studies by Nielsen Norman Group and Baymard Institute, linked where each is used, and a read of about 200 shipped screens found through Mobbin. No text or screens were copied.
+- **First screens** (`references/heroes.md`): about a hundred that people had saved, read for the idea under each. The working ones are original and use only CC0 and public-domain pictures ([CREDITS.md](../skills/anti-slop-design-pro/assets/pictures/CREDITS.md)).
+- **DESIGN.md**: the open format published by Google Labs (Apache-2.0). The reader and writer here are the kit's own.
+- **Cutting a subject out** calls [rembg](https://github.com/danielgatis/rembg) (MIT) when it is installed. It is not included.
+
 ## How this kit is put together
 
 Some of this has relatives in the sources: hallmark and taste-skill also render pages and measure them, and taste-skill also deals and draws directions. What this kit does its own way:

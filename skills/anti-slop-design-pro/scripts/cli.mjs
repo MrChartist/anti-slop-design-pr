@@ -38,7 +38,7 @@ const HELP = `antislop <command>
                           Comes before direct, once per project
   keep <url|file>         before editing a page that works: remembers its words, looks and places, and what each button does
   kept <url|file>         after: what is broken, and what changed that nobody asked for. --asked "#pricing" names the part
-                          that was meant to change
+                          that was meant to change (several with commas); --said "£12|£14" the words that were, wherever they are
   design-md <page|house>  write DESIGN.md, the open format other tools read. One already here settles the look for direct
   match <page> [file]     does the page use only the colours, typefaces and corners in DESIGN.md?
   use [kind]              what a kind of page owes its visitor, three good ways to do it, what goes wrong (booking, dashboard…)
@@ -67,7 +67,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -127,7 +127,7 @@ const commands = {
     const c = learn(runs), was = saveCalibration(c); print(o.json ? c : `${calibrationText(c, was)}\n\nSaved in antislop.calibration.json. direct now steers away from these.`);
   },
   async keep() { const r = await keep(rest[0], { as: o.as }); print(o.json ? r : keepText(r)); },
-  async kept() { const r = await kept(rest[0], { as: o.as, asked: o.asked }); print(o.json ? { ...r, looks: r.looks.map((g) => ({ ...g, in: [...g.in], items: [...g.items] })), moved: r.moved.map((m) => ({ ...m, items: [...m.items], sizes: [...m.sizes] })) } : keptText(r)); if (r.broken.length || (o.asked && !r.clean)) process.exitCode = 1; },
+  async kept() { const r = await kept(rest[0], { as: o.as, asked: o.asked, words: o.said }); print(o.json ? { ...r, looks: r.looks.map((g) => ({ ...g, in: [...g.in], items: [...g.items] })), moved: r.moved.map((m) => ({ ...m, items: [...m.items], sizes: [...m.sizes] })) } : keptText(r)); if (r.broken.length || (o.asked && !r.clean)) process.exitCode = 1; },
   async 'design-md'() {
     const what = rest[0]; if (!what) return void print('antislop design-md <a page, an address, or a house>   writes DESIGN.md, which other tools and agents read.\nA DESIGN.md already here is used by `direct` without asking.');
     let h; try { h = house(what); } catch { const { adopt } = await import('./lib/adopt.mjs'); h = await adopt(what, { name: o.save || o.as }); } const text = toDesign(h, { name: o.save || o.as }), to = o.out || 'DESIGN.md';

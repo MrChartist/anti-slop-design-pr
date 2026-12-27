@@ -1,10 +1,10 @@
 const off=()=>+getComputedStyle(document.querySelector('.c-site header')).translate.split(' ')[1]?.replace('px','')||parseFloat(getComputedStyle(document.querySelector('.c-site header')).translate.split(' ')[1])||0;
 export default ({PH})=>[
 ['wide',{},async({p,ok,w,k,act,active,shot})=>{
- ok('all links fit, no More',!(await p.isVisible('.c-site .more'))); await p.hover('.c-site .page'); await p.mouse.wheel(0,20); await w(40); const a=await act(off); ok(`follows one to one ${a}`,a<=-10); 
+ ok('all links fit, no More',!(await p.isVisible('.c-site .more'))); const fr=await p.locator('.c-site').boundingBox(); await p.mouse.move(fr.x+fr.width/2,fr.y+fr.height/2); /* hover() would scroll the frame itself */ await p.mouse.wheel(0,20); await w(40); const a=await act(off); ok(`follows one to one ${a}`,a<=-10); 
  await w(400); ok(`near the top it comes back ${await act(off)}`,Math.abs(await act(off))<1); await p.mouse.wheel(0,200); await w(400); ok(`hidden while reading ${await act(off)}`,await act(off)<-50);
  await p.mouse.wheel(0,-20); await w(40); const c=await act(off); ok(`returns with the scroll ${c}`,c>-60&&c<0.1); await w(400); ok('settles open',Math.abs(await act(off))<1);
- await p.mouse.wheel(0,150); await w(400); await p.focus('.c-site .bar a >> nth=1'); await w(300); ok('focus brings it back',Math.abs(await act(off))<1);
+ await p.mouse.wheel(0,150); await w(400); await p.focus('.c-site .bar a >> nth=1'); await w(300); ok('focus brings it back',Math.abs(await act(off))<1); ok('and leaves the reader where they were',await act(()=>document.querySelector('.c-site').scrollTop)>100);
  await k('Enter'); ok('current moves',(await p.getAttribute('.c-site .bar a >> nth=1','aria-current'))==='page'); ok('one current',await p.locator('.c-site [aria-current]').count()===1); }],
 ['phone',PH,async({p,ok,w,k,act,active,shot})=>{
  ok('More shown',await p.isVisible('.c-site .more')); ok('two links stay',await p.locator('.c-site .bar>li:not(.more)').count()>=2);

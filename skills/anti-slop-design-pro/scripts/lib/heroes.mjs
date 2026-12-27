@@ -4,7 +4,7 @@ import { component, components } from './components.mjs';
 const H = (id, name, o) => ({ id, name, ...o });
 
 export const HEROES = [
-  H('behind', 'The words stand behind something real', { part: 'hero-peak', uses: ['travel', 'local', 'event'], need: 'one photograph with a clear outline against a plain sky or wall',
+  H('behind', 'The words stand behind something real', { part: 'hero-peak', uses: ['local', 'event', 'booking'], need: 'one photograph with a clear outline against a plain sky or wall',
     why: 'Overlap is the oldest sign of depth there is. The words stop being a caption and become part of the place.',
     build: 'Three layers from one picture: the photograph, the words, the same photograph with the sky taken out. Place all three from the same numbers so they never slip. Measure the headline to the width.',
     fails: 'The outline hides so much that the word cannot be read. Cover the lower half of two letters, never a whole one.', find: ['mountain lake', 'lighthouse', 'bridge fog', 'lone tree hill'] }),
@@ -28,7 +28,7 @@ export const HEROES = [
     why: 'It shows there is a lot, and that each one is good, at the same moment.',
     build: 'A curved wall seen from inside: the ones at the edges are nearer and turned. Drag with momentum, stop square. Name the one in front.',
     fails: 'Fewer than eight, or pictures of different kinds. Then a plain row is better.', find: ['cleveland: botanical print', 'chicago: poster', 'met: textile'] }),
-  H('doors', 'A row of doors, one always open', { part: 'hero-strips', uses: ['listing', 'travel', 'local'], need: 'six to ten full pictures that survive being cut to a sliver',
+  H('doors', 'A row of doors, one always open', { part: 'hero-strips', uses: ['listing', 'booking', 'local'], need: 'six to ten full pictures that survive being cut to a sliver',
     why: 'Every option is on the first screen and none of them is a menu item.',
     build: 'Strips that share the width; the chosen one takes most of it. On a phone they stack as slivers. The picture inside never slides.',
     fails: 'One option matters more than the rest; then it should simply be bigger.', find: ['mountain lake', 'interior room', 'market food'] }),
@@ -52,7 +52,7 @@ export const HEROES = [
     why: 'The eye goes to the light by itself, so the words can be small.',
     build: 'Let the photograph be mostly dark. Words small, low, in the dark part. One warm colour, taken from the light, for the one action.',
     fails: 'A tiny figure in front of a glowing slab, for software. It was everywhere this year.', find: ['doorway light night', 'window evening', 'tunnel light'] }),
-  H('through', 'The picture is inside the letters', { uses: ['travel', 'event', 'portfolio'], need: 'one very short word and a picture that is recognised from pieces',
+  H('through', 'The picture is inside the letters', { uses: ['event', 'portfolio', 'article'], need: 'one very short word and a picture that is recognised from pieces',
     why: 'The word and the picture arrive together.',
     build: 'A heavy, wide typeface, one word, background-clip on text, and the same picture carrying on in the panel beside or below so the letters look like holes.',
     fails: 'Thin type, or more than eight letters. Keep plain text underneath for when the picture is late.', find: ['ocean waves', 'crowd', 'forest canopy'] }),

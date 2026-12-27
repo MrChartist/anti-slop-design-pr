@@ -73,7 +73,9 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 | Direct | `direct` | `antislop_direct` | Deals three directions far apart: 36 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
 | Draw | `direct --board` | `antislop_board` | Draws them as real first screens with your words |
 | Company style | `house`, `adopt` | `antislop_house`, `antislop_adopt` | Nine company systems with colours, type, corners, motion, the lazy copy of each and what to do instead. `adopt` reads the theme of any other site. The grammar only, never logos, names or proprietary fonts |
-| Parts | `component` | `antislop_component` | 42 working parts, from navbars and buttons to tables and sheets. One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
+| First screens | `hero`, `hero new` | `antislop_hero` | Fourteen ideas that are not a centred headline with two buttons: why each works, what it needs, how it fails. Eleven are built and working, from real photographs, museum objects and one planet. `hero new` is the way to make one nobody has |
+| Real pictures | `pictures "lighthouse"` | `antislop_pictures` | Searches six open collections for photographs, sculpture, prints and space pictures that are free to use, lays them side by side to look at, saves the one you choose with its credit, and cuts the subject out |
+| Parts | `component` | `antislop_component` | 53 working parts, from navbars and buttons to tables and sheets. One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
 | Look | `look` | `antislop_look` | Opens the page on desktop and phone, measures what is painted, names unfinished work (colliding lines, jammed text, cut-off controls), returns pictures |
 | Stress | `stress` | `antislop_stress` | 320 to 1920px, long words, text at 200% |
 | Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro, SwiftUI |
@@ -105,16 +107,16 @@ Build those pages plainly, run `calibrate` on the folder, and the deal steers aw
 
 The meters separate well. Of twenty real sites, three are flagged, among them stripe.com and tailwindcss.com, which the default look was copied from. A model told "it must not look AI-generated" scored 0 to 1 on *default* and 12 on *costume*.
 
-The design advice took four tries, judged blind each time against pages by the same model without the kit. The latest round, six verdicts:
+The design advice took six rounds, judged blind each time against pages by the same model without the kit. The last three, sixteen verdicts, each round with new subjects:
 
 | | Kit won | Kit lost | Tie |
 |---|---|---|---|
-| Would ship it | 4 | 2 | 0 |
-| More distinctive | 6 | 0 | 0 |
-| Better made | 2 | 2 | 2 |
-| Clearer to a stranger | 2 | 4 | 0 |
+| Would ship it | 12 | 4 | 0 |
+| More distinctive | 12 | 2 | 2 |
+| Better made | 4 | 6 | 6 |
+| Clearer to a stranger | 11 | 4 | 1 |
 
-The round before, it lost 2 to 4: the method had been written for an older model and was holding a newer one back, so it was cut by a third and rebuilt around the model's own ideas. Clarity is still the weak side. The judges were AI agents and the sample is small.
+It lost earlier rounds outright: the method had been written for an older model and was holding a newer one back, so it was cut by a third and rebuilt around the model's own ideas. Clarity turned round after round four, when the plain facts began to come first. Craft has not: on finish, a page made with the kit is no better than one made without. The judges were AI agents, the sample is small, and the first screens above have not been through a round yet.
 
 Method, every score, and the limits of this evidence: [eval/RESULTS.md](eval/RESULTS.md).
 

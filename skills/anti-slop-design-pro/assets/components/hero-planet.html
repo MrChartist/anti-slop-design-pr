@@ -26,7 +26,7 @@ picture: saturn.webp
 .c-planet a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:#efdfae;color:#17130a;font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
 .c-planet a:active{scale:.97}.c-planet a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @container (min-width:48rem){.c-planet .foot{grid-template-columns:minmax(0,1fr) auto auto}}
-@container (max-width:47.99rem){.c-planet img{left:62%;top:25%;width:46rem}.c-planet h1{font-size:15cqi}}
+@container (max-width:47.99rem){.c-planet img{left:58%;top:33%;width:40rem}.c-planet header{margin:calc(-1*var(--space-4));padding:var(--space-4) var(--space-4) 3rem;background:linear-gradient(#000 45%,transparent)}.c-planet h1{font-size:15cqi}}
 @media (prefers-reduced-motion:reduce){.c-planet *{transition:none!important}}
 </style>
 <section class="c-planet" data-by="telescope">
@@ -41,6 +41,6 @@ picture: saturn.webp
 const SAY = { eye: 'A steady yellow star. It does not twinkle, which is how you can tell.', binoculars: 'Still small, and not quite round. That is all most people ever see.', telescope: 'Rings, and the planet’s own shadow lying across them. People go quiet.' };
 for (const box of document.querySelectorAll('.c-planet')) {
   const p = box.querySelector('.foot p'), sky = box.querySelector('.sky'); const set = () => { const v = box.querySelector('input:checked').value; box.dataset.by = v; p.textContent = SAY[v]; }; box.addEventListener('change', set); set();
-  const stars = () => { const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), w = sky.width = r.width * d, h = sky.height = r.height * d, x = sky.getContext('2d'); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < r.width * r.height / 2600; i++) { const m = rnd() ** 7, a = .16 + .8 * m; x.fillStyle = `rgba(${rnd() > .7 ? '255,226,190' : '214,226,255'},${a})`; x.beginPath(); x.arc(rnd() * w, rnd() * h, (.35 + 1.1 * m) * d, 0, 7); x.fill(); } }; new ResizeObserver(stars).observe(box);
+  const stars = () => { const r = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), w = sky.width = r.width * d, h = sky.height = r.height * d, x = sky.getContext('2d'); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < r.width * r.height / 2600; i++) { const m = rnd() ** 7, a = .16 + .8 * m; x.fillStyle = `rgba(${rnd() > .7 ? '255,226,190' : '214,226,255'},${a})`; x.beginPath(); x.arc(rnd() * w, rnd() * h, (.35 + 1.1 * m) * d, 0, 7); x.fill(); } }; new ResizeObserver(() => requestAnimationFrame(stars)).observe(box);
 }
 </script>

@@ -7,7 +7,7 @@ Numbers are starting points that hold up. Move them for a reason you can say.
 - **Pick by how the page should speak**, then test on the real headline at the real size. A face that looks right in "The quick brown fox" can fail on your actual words, your currency sign, your second script. Check ₹ € and the accents you need before committing.
 - **One family is a full answer** if it has width or optical-size range. Two is normal. Three needs an argument.
 - Ratio: persuade pages 5:1 or more between the largest type and body. Skip steps; a scale where every size is used looks like a scale. Operate pages: three or four sizes in total, separated by weight and colour more than by size.
-- Large type: tighten tracking to about -0.02 to -0.04em and leading to 0.9 to 1.05. Small type: neither. Never add tracking to lowercase.
+- Large type: tighten tracking to about -0.02 to -0.04em and leading to 0.9 to 1.05, more if a descender touches the line below. Small type: neither. Never add tracking to lowercase.
 - Reading: 16 to 18px, 45 to 75 characters, leading 1.45 to 1.6. Longer lines need more leading. On a dark ground add leading, and compare one weight lighter: light text spreads and looks heavier than the same weight in black. Trust the screenshot.
 - `text-wrap: balance` for headings, `pretty` for paragraphs. Then look: if a headline breaks badly, break it by sense yourself.
 - Figures in columns: `font-variant-numeric: tabular-nums`, right-aligned, unit in the header.

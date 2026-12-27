@@ -68,19 +68,19 @@ export async function keep(target, { as, cwd = process.cwd() } = {}) {
 }
 
 const LOOKS = { colour: 'text colour', background: 'background', font: 'typeface', size: 'text size', weight: 'weight', tracking: 'letter spacing', corners: 'corners', border: 'border' };
-export function compare(before, after) {
+export function compare(before, after, wanted = []) {
   const broken = [], said = [], looks = {}, moved = {}, meant = new Set();
   for (const [size] of SIZES) {
     const a = before[size], b = after[size], left = new Set(b.items), key = (x) => `${x.kind}|${x.text}|${x.nth}`, by = new Map(b.items.map((x) => [key(x), x])), pairs = [], lost = [];
     for (const x of a.items) { const y = by.get(key(x)); if (y && left.delete(y)) pairs.push([x, y]); else lost.push(x); }
     // Same place, same kind, new words: changed rather than gone.
     for (const x of lost.splice(0)) { const y = [...left].find((z) => z.kind === x.kind && z.in === x.in && z.path === x.path) || [...left].find((z) => z.kind === x.kind && z.path === x.path && x.path); if (y) { left.delete(y); pairs.push([x, y]); } else lost.push(x); }
-    const areas = new Set(b.items.filter((x) => x.asked).map((x) => x.in)), ok = (x) => x.asked || (areas.has(x.in) && !b.items.some((y) => y.in === x.in && !y.asked));
+    const hers = (x) => wanted.some((w) => x.text.toLowerCase().includes(w)); const areas = new Set(b.items.filter((x) => x.asked).map((x) => x.in)), ok = (x) => hers(x) || x.asked || (areas.has(x.in) && !b.items.some((y) => y.in === x.in && !y.asked));
     const add = (list, where, text, mine) => { if (mine) { meant.add(where); return; } const hit = list.find((l) => l.text === text && l.where === where); if (hit) hit.sizes.add(size); else list.push({ where, text, sizes: new Set([size]) }); };
     for (const x of lost) add(x.kind === 'control' ? broken : said, x.in, x.kind === 'control' ? `“${x.text}” cannot be used any more: it is gone or hidden` : x.kind === 'picture' ? `the picture “${x.text}” is gone` : `gone: “${x.text}”`, ok(x));
-    for (const x of left) add(said, x.in, `new ${x.kind === 'words' ? 'words' : x.kind}: “${x.text}”`, x.asked);
+    for (const x of left) add(said, x.in, `new ${x.kind === 'words' ? 'words' : x.kind}: “${x.text}”`, x.asked || hers(x));
     for (const [x, y] of pairs) {
-      const mine = ok(y); if (x.text !== y.text) add(said, y.in, `“${x.text}” now says “${y.text}”`, mine);
+      const mine = ok(y) || hers(x); if (x.text !== y.text) add(said, y.in, `“${x.text}” now says “${y.text}”`, mine);
       if (x.answers && y.answers === false) add(broken, y.in, `“${y.text}” did something when pressed, and now does nothing`, false);
       if (x.kind === 'control' && !x.off && y.off) add(broken, y.in, `“${y.text}” is switched off`, false); if (x.to && x.to !== y.to) add(broken, y.in, `“${y.text}” went to ${x.to} and now goes to ${y.to || 'nowhere'}`, mine);
       for (const k of Object.keys(LOOKS)) if (x.style[k] !== y.style[k]) { if (mine) { meant.add(y.in); continue; } const g = (looks[`${k}|${x.style[k]}|${y.style[k]}`] ||= { what: LOOKS[k], from: x.style[k], to: y.style[k], in: new Set(), items: new Set() }); g.in.add(y.in); g.items.add(y.text); }
@@ -91,9 +91,9 @@ export function compare(before, after) {
   return { broken, said, looks: Object.values(looks).sort((x, y) => y.items.size - x.items.size), moved: Object.entries(moved).map(([where, m]) => ({ where, ...m })), meant: [...meant] };
 }
 
-export async function kept(target, { as, asked, cwd = process.cwd() } = {}) {
+export async function kept(target, { as, asked, words, cwd = process.cwd() } = {}) {
   const id = as || slug(target), file = join(cwd, DIR, `${id}.json`); if (!existsSync(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
-  const was = JSON.parse(readFileSync(file, 'utf8')), now = await snap(target, { asked, when: was.when, shots: join(cwd, DIR, `${id}-after`) }), r = compare(was.pages, now);
+  const was = JSON.parse(readFileSync(file, 'utf8')), now = await snap(target, { asked, when: was.when, shots: join(cwd, DIR, `${id}-after`) }), r = compare(was.pages, now, String(words || '').split('|').map((w) => w.trim().toLowerCase()).filter(Boolean));
   return { id, asked: asked || null, ...r, clean: !(r.broken.length + r.said.length + r.looks.length + r.moved.length), shots: ['before', 'after'].map((s) => `${DIR}/${id}-${s}-desktop.png`) };
 }
 

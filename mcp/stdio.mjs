@@ -32,7 +32,7 @@ const project = {
     } finally { if (out) rmSync(out, { recursive: true, force: true }); }
   },
   keep: async (page) => keepText(await keep(page)).replace(/antislop kept (.*) --asked "(.*)"$/, 'antislop_keep again with page $1, after: true, and asked: $2'),
-  kept: async (page, asked) => { const r = await kept(page, { asked }); return keptText(r).replaceAll('--asked', 'asked'); },
+  kept: async (page, asked, words) => { const r = await kept(page, { asked, words }); return keptText(r).replaceAll('--asked', 'asked'); },
   design: designHere,
   match: async (page, file) => matchText(await match(page, file)),
   worn: () => worn(readLikes()),

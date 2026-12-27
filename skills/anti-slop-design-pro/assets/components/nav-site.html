@@ -7,7 +7,8 @@ motion: moves with the page under the finger, one to one, and settles in 150ms w
 keys: Tab reaches every link and brings the bar back; Escape closes the rest of the links and returns to their button
 -->
 <style>
-.c-site{container-type:inline-size;position:relative;height:30rem;overflow:hidden auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink);box-shadow:0 0 0 1px var(--line);scroll-padding-top:8rem}
+.c-site{container-type:inline-size;position:relative;height:30rem;overflow:hidden auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.c-site :target,.c-site h2{scroll-margin-top:8rem}
 .c-site :is(ul,ol){list-style:none;margin:0;padding:0}
 .c-site header{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-3);padding:var(--space-2) var(--space-3) 0;background:var(--field);color:var(--field-ink);translate:0 calc(var(--off,0) * -1px)}
 .c-site header.settle{transition:translate var(--t-small) var(--ease-out)}
@@ -106,7 +107,8 @@ for (const s of document.querySelectorAll('.c-site')) {
     if (busy()) put(0); else put(Math.max(0, Math.min(off + d, head.offsetHeight, y)));
     clearTimeout(t); t = setTimeout(settle, 110);
   }, { passive: true });
-  head.addEventListener('focusin', () => { if (off) put(0, true); });
+  // The bar is out of sight, so the browser scrolls to find it. Bring the bar to the reader instead, and leave the page where it was.
+  head.addEventListener('focusin', () => { if (!off) return; const y = last, stay = () => { s.scrollTop = y; }; put(0, true); stay(); requestAnimationFrame(stay); });
 
   btn.addEventListener('click', () => open(btn.ariaExpanded !== 'true'));
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.ariaExpanded === 'true') { open(false); btn.focus(); } });

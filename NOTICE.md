@@ -38,3 +38,5 @@ Two of these state no licence (design-anti-slop, liquid-glass-skill) and one res
 Colour and motion values in `scripts/lib/houses.mjs` were read from Microsoft Fluent UI (MIT), IBM Carbon (Apache-2.0), GitHub Primer (MIT), Atlassian Design System (Apache-2.0), Google Material (Apache-2.0) and Adobe Spectrum (Apache-2.0), and from Apple’s public documentation. The kit is not affiliated with or approved by any of these companies. Their names are used only to say whose system is meant; no logos, icons, typefaces or product text are included.
 
 The OKLab conversion matrices are Björn Ottosson's, published in the public domain. `mcp/stdio.bundle.mjs` contains the MCP TypeScript SDK (MIT and Apache-2.0) and zod (MIT). Fonts are loaded from Google Fonts under their own open licences and are not included.
+
+The pictures in `skills/anti-slop-design-pro/assets/pictures` are CC0 or in the public domain, from Wikimedia Commons, The Met, the Cleveland Museum of Art, the Art Institute of Chicago and NASA. Every one is named in [CREDITS.md](skills/anti-slop-design-pro/assets/pictures/CREDITS.md). None of these institutions endorses the kit.

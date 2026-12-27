@@ -118,6 +118,25 @@ A shoe repair workshop and a baker's screen, both new. Builders this time were a
 
 Clarity turned round; craft did not. The faults named: a first screen cramped under its logo, no order button in the header, text too small for a screen read at arm's length, a label pressed against a rule, and a button that contradicted the plan beside it.
 
+### Round six: research and references first, and an edit
+
+Three pairs, all new: a community choir, an invoice reminder called Duedate, and a change to a page that already existed. The smaller model built on both sides. Two judges, six verdicts.
+
+| Question | Kit won | Kit lost | Tie |
+|---|---|---|---|
+| Which is more distinctive | 2 | 2 | 2 |
+| Which is clearer to a stranger | 5 | 0 | 1 |
+| Which is better made | 2 | 2 | 2 |
+| Which would you ship | 4 | 2 | 0 |
+
+The choir won everything but one tie. Duedate lost: the plain page had drawn a street of houses and put it in the middle, while the kit's first screen was thin and lopsided, with a phone that stood empty until its animation began, a picture cut at the fold, and a US date on a British bill. The edit was a narrow win. The kit's first attempt at it did half the job, because its rule about changing only what was asked had been read too tightly; the rule was reworded and the second attempt was the one judged.
+
+What changed: no blank state before a movement, no picture cut at the fold, and eleven first screens made from real pictures with the reasons they work. Whether those help has not been judged.
+
+### Other browsers
+
+Every part was also run in Firefox 162 and WebKitGTK 2.52. Firefox: no faults. WebKit: two, both fixed since (an empty row under the file drop, and a list that did not select its text when pressed). The eleven first screens were run in all three as well. WebKit showed that two of them moved a fixed amount per frame, so they crawled on a slow machine; they follow the clock now. Not tested anywhere: Safari itself, iPhones, screen readers, and people.
+
 ### How much this proves
 
 Little on its own: each round is a handful of verdicts from two judges, who are AI agents and not people, looking at screenshots and not using the pages. Differences of one or two votes are noise. What the rounds do show is a direction: the kit reliably makes pages more distinctive, and that advice for an older model can make a newer one worse. That is why `calibrate` and the `anti-slop-improve` skill exist. Run your own round before trusting a change to the method.

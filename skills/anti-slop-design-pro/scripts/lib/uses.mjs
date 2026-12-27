@@ -12,7 +12,7 @@ export const USES = [
     best: 'The product picture holds believable, dated data. The second action is a quiet link, never a second filled button.', leave: 'Gradient behind a centred headline, a pill above it, two equal buttons, a row of logos.',
     trips: [['No price: people buying for work put it first, and some leave', `${N}show-price/`], ['The answer is below the fold, or the fold looks like the end. 57% of viewing time is spent above it', `${N}scrolling-and-attention/`], ['“Get started” drops them into a sign-up before they know what it is', `${N}get-started/`]],
     states: ['someone already signed in', 'slow or missing hero picture', 'not available where they are'], study: ['Linear', 'Stripe', 'Framer', 'Vercel', 'Notion'], sure: 'guidance' }),
-  U('local', 'Local business', /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|florist|hotel|care home|nursery|tailor)\b/i, {
+  U('local', 'Local business', /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|choir|museum|club|florist|hotel|care home|nursery|tailor)\b/i, {
     asks: ['Do you do what I need?', 'Where are you?', 'Are you open now?', 'What does it cost?', 'How do I book or call?'],
     first: 'name and trade, area, today’s hours, price or menu, and call or book', later: 'the story, the people, the gallery',
     ways: ['Lead with the thing made or served, priced, as a list people can read.', 'Lead with now: open until, next free time, what is left today.', 'Lead with the place: map, door, parking, how to find it.'],
@@ -132,7 +132,7 @@ export const USES = [
 
 /** The kind a sentence describes, the most telling word first. null when none does. */
 export function useOf(text) {
-  const own = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text); if (own) { const hit = USES.find((u) => u.re.test(own[0])); if (hit) return hit; }
+  const own = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text); if (own) { const place = /landing/i.test(own[0]) && USES.find((u) => ['local', 'event'].includes(u.id) && u.re.test(text) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text)), hit = place || USES.find((u) => u.re.test(own[0])); if (hit) return hit; } // “a landing page for a bakery” is about the bakery
   return USES.map((u) => [text.match(new RegExp(u.re, 'gi'))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
 }
 export function use(id) {

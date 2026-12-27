@@ -2257,6 +2257,40 @@ async function paint(page, m) {
     Object.assign(t2, row[Math.floor(row.length * 0.2)]);
     delete t2.px;
   }
+  const big = list2.filter((t2) => t2.size >= 56 && t2.r < 3 && t2.ink[2] > 1 && t2.ink[3] > 1).slice(0, 8), shot = (t2) => page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: Math.max(0, t2.ink[0]), y: Math.max(0, t2.ink[1]), width: Math.max(1, Math.min(m.W - Math.max(0, t2.ink[0]), t2.ink[2])), height: t2.ink[3] } }).then((b) => b.toString("base64"), () => null);
+  if (big.length) {
+    const under = [];
+    for (const t2 of big) under.push(await shot(t2));
+    const loud = await page.addStyleTag({ content: "body *:not(svg *){color:#f0f!important;-webkit-text-fill-color:#f0f!important}" });
+    for (const [i, t2] of big.entries()) {
+      const over = await shot(t2);
+      if (!over || !under[i]) continue;
+      const bgs = await blank3.evaluate(async ([a, b]) => {
+        const read3 = async (d) => {
+          const i2 = new Image();
+          i2.src = `data:image/png;base64,${d}`;
+          await i2.decode();
+          const c = document.createElement("canvas");
+          c.width = i2.width;
+          c.height = i2.height;
+          const x = c.getContext("2d");
+          x.drawImage(i2, 0, 0);
+          return x.getImageData(0, 0, c.width, c.height).data;
+        }, A = await read3(a), B2 = await read3(b), out = [];
+        for (let k = 0; k < B2.length; k += 4) if (B2[k] > 225 && B2[k + 1] < 40 && B2[k + 2] > 225) out.push([A[k], A[k + 1], A[k + 2]]);
+        const step = Math.max(1, Math.floor(out.length / 400));
+        return out.filter((_, n) => n % step === 0);
+      }, [under[i], over]);
+      if (bgs.length < 40) continue;
+      const row = bgs.map((bg) => {
+        const fg = bg.map((v, k) => t2.raw[k] * t2.raw[3] + v * (1 - t2.raw[3]));
+        return { r: contrast(unit(fg), unit(bg)), fg, bg };
+      }).sort((x, y) => x.r - y.r);
+      Object.assign(t2, row[Math.floor(row.length * 0.2)]);
+    }
+    await loud.evaluate((e) => e.remove()).catch(() => {
+    });
+  }
 }
 function judge(m, phone, bare2) {
   const out = [];
@@ -2671,12 +2705,12 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
       await page.addInitScript(() => {
         try {
           window.__shift = 0;
-          let quiet = false;
+          let quiet2 = false;
           addEventListener("scroll", () => {
-            quiet = true;
+            quiet2 = true;
           }, { once: true });
           new PerformanceObserver((l) => {
-            if (!quiet) {
+            if (!quiet2) {
               for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value;
             }
           }).observe({ type: "layout-shift", buffered: true });
@@ -2807,6 +2841,7 @@ var init_look = __esm({
 var adopt_exports = {};
 __export(adopt_exports, {
   adopt: () => adopt,
+  quiet: () => quiet,
   roles: () => roles
 });
 import { existsSync as existsSync7 } from "node:fs";
@@ -2850,7 +2885,11 @@ function read() {
       }
     }
     if (/^(?:A|BUTTON)$/.test(e.tagName) && b.height >= 26 && b.height <= 80 && b.width >= 44 && b.width < 420) {
-      if (bg) add(acts, `fill|${bg}|${px3(s.color)}`, 30);
+      const under = bg || ["::before", "::after"].map((w) => {
+        const q2 = getComputedStyle(e, w);
+        return q2.content !== "none" && parseFloat(q2.width) > b.width * 0.8 && parseFloat(q2.height) > b.height * 0.6 ? px3(q2.backgroundColor) : null;
+      }).find(Boolean);
+      if (under) add(acts, `fill|${under}|${px3(s.color)}`, 30);
       if (bg || parseFloat(s.borderTopWidth)) add(r1, parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 ? 999 : Math.round(parseFloat(s.borderTopLeftRadius)), 1);
     } else if (b.width > 160 && b.height > 90 && b.width < W * 0.9 && (bg || parseFloat(s.borderTopWidth) || s.boxShadow !== "none" || s.overflow !== "visible")) add(r2, Math.round(parseFloat(s.borderTopLeftRadius)), 1);
     if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines2, px3(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
@@ -2930,6 +2969,7 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
         }
         scrollTo(0, 0);
       });
+      await quiet(p);
       const m = await p.evaluate(read);
       m.painted = await painted(p, c).catch(() => null);
       await c.close();
@@ -2941,6 +2981,10 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
     const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
     const body = near(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem2 = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near(a.r1, () => true) ?? 4, c2 = near(a.r2, (n) => n > 0) ?? 0;
     const small = near(a.dur, (n) => n <= 260) || 160, panel = near(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k]) => k).find((k) => /cubic|linear\(/.test(k)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
+    const paint2 = (c) => {
+      const v = lch(c);
+      return `${v.c < 0.03 ? v.l > 0.92 ? "white" : v.l < 0.25 ? "black" : "grey" : hueName(v.h)} (${c})`;
+    };
     const label = name || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near(a.gaps, (n) => n >= 4 && n <= 40) || 16;
     return {
       id: label.toLowerCase().replace(/[^a-z\d]+/g, "-"),
@@ -2955,7 +2999,7 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
       text: [rem2(Math.max(12, body - 3)), rem2(body), rem2(Math.round(body * 1.35)), `clamp(${rem2(Math.min(big, 28))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem2(big * 0.6 > 24 ? big * 0.6 : 24)})`, `clamp(${rem2(Math.min(big, 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem2(big)})`],
       shape: { id: "as measured", r1: `${c1}px`, r2: `${c2}px`, border: a.lines.length > 2 ? "1px" : "0", base: gap % 5 === 0 && gap % 4 ? 5 : 4 },
       motion: { press: Math.min(130, small), small, panel, out: curve, move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
-      known: "Say, in one sentence, what you would recognise on their page with the logo covered.",
+      known: `${head.fam} at ${Math.round(head.size)}px and weight ${head.w}, on ${paint2(one.tokens.ground)}, with ${paint2(one.tokens.accent)} for what can be pressed. Those are only its numbers: look at the picture and add what you would know it by with the logo covered`,
       lazy: "the same colours on a page that could belong to anyone",
       better: ["Keep their colour roles and corners. Take the idea and the layout from your own subject.", "Ask what their page does badly, and do that well."],
       moves: `${small}ms for small answers, ${panel}ms for panels, as measured`,
@@ -2967,7 +3011,7 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
     await browser.close();
   }
 }
-var GENERIC, stack, near;
+var GENERIC, stack, near, quiet;
 var init_adopt = __esm({
   "skills/anti-slop-design-pro/scripts/lib/adopt.mjs"() {
     init_look();
@@ -2979,6 +3023,18 @@ var init_adopt = __esm({
       return { family: p[0], fallback: [...p.slice(1, 5).map((x) => /\s|\d/.test(x) && !GENERIC.test(x) ? `"${x}"` : x), ...p.some((x) => /^(?:sans-)?serif$/.test(x)) ? [] : [fallback]].filter((x, i, a) => a.indexOf(x) === i).join(", ") };
     };
     near = (list2, ok2) => list2.map(([k, n]) => [+k, n]).filter(([k]) => ok2(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
+    quiet = (p) => p.evaluate(() => {
+      const talk = /cookie|consent|privacy (?:choices|preferences)|gdpr/i;
+      for (const e of document.querySelectorAll("[role=dialog],dialog,aside,div,section,form")) {
+        const s = getComputedStyle(e);
+        if (!/fixed|sticky/.test(s.position) && !e.matches("[role=dialog],dialog")) continue;
+        if (/^(?:NAV|HEADER|MAIN)$/.test(e.tagName) || e.querySelector("main")) continue;
+        if (talk.test(`${e.id} ${e.className} ${(e.textContent || "").slice(0, 1200)}`)) e.style.setProperty("display", "none", "important");
+      }
+      for (const e of document.body.querySelectorAll(":scope > div:empty")) if (getComputedStyle(e).position === "fixed") e.style.setProperty("display", "none", "important");
+      for (const e of [document.documentElement, document.body]) if (getComputedStyle(e).overflow === "hidden") e.style.setProperty("overflow", "auto", "important");
+    }).catch(() => {
+    });
   }
 });
 
@@ -26790,7 +26846,7 @@ var USES = [
     study: ["Linear", "Stripe", "Framer", "Vercel", "Notion"],
     sure: "guidance"
   }),
-  U("local", "Local business", /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|florist|hotel|care home|nursery|tailor)\b/i, {
+  U("local", "Local business", /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|choir|museum|club|florist|hotel|care home|nursery|tailor)\b/i, {
     asks: ["Do you do what I need?", "Where are you?", "Are you open now?", "What does it cost?", "How do I book or call?"],
     first: "name and trade, area, today\u2019s hours, price or menu, and call or book",
     later: "the story, the people, the gallery",
@@ -27022,7 +27078,7 @@ var USES = [
 function useOf(text2) {
   const own2 = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text2);
   if (own2) {
-    const hit = USES.find((u) => u.re.test(own2[0]));
+    const place = /landing/i.test(own2[0]) && USES.find((u) => ["local", "event"].includes(u.id) && u.re.test(text2) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text2)), hit = place || USES.find((u) => u.re.test(own2[0]));
     if (hit) return hit;
   }
   return USES.map((u) => [text2.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
@@ -27121,7 +27177,7 @@ function direct(b, log = [], habits = null) {
   if (subject.length < 12) throw new Error('Describe the subject in a sentence: what it is, who it is for, what they come to do. A dealer fed "a website" deals a website.');
   const mode = b.mode || "persuade";
   if (!MODES[mode]) throw new Error(`Unknown mode "${mode}". Use one of: ${Object.keys(MODES).join(", ")}.`);
-  const material = b.material?.length ? b.material : ["words"];
+  const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === b.pins?.composition)?.needs || ["words"];
   const badMat = material.filter((m) => !MATERIALS.includes(m));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(", ")}". Use: ${MATERIALS.join(", ")}. List only what really exists.`);
   const pins = b.pins || {};
@@ -27360,52 +27416,6 @@ Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.cos
   return out.join("\n");
 }
 
-// skills/anti-slop-design-pro/scripts/lib/text.mjs
-function directText(r) {
-  const h = r.house, house2 = h ? [`House: ${h.name} (${h.how}${h.recoloured ? ", in your colour" : ""})`, `  known for: ${h.known}`, `  motion: ${h.moves}`, "  do instead of copying:", ...h.better.map((x) => `    - ${x}`), `  never take: ${h.never}`, ""] : [];
-  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...r.use ? [`This is a ${r.use.name.toLowerCase()} (antislop use ${r.use.id}). The first screen owes them: ${r.use.first}.`, `Any of these must fit inside that. The look to leave: ${r.use.leave}`, ""] : [], ...Object.keys(r.lent || {}).length ? [`From your references: ${Object.entries(r.lent).map(([p, id]) => `${p} from ${id}`).join(", ")}. Take the idea, never the page.`, ""] : [], ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
-  for (const d of r.directions) out.push(
-    "",
-    h ? `${d.n}. ${d.composition.name}` : `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
-    ...h ? [] : [`   type         ${d.voice.id}: ${d.voice.says}. Body: ${d.voice.body}`, `   ground       ${d.ground.says} Hue ${d.ground.hue} (${d.ground.hueName}), accent ${d.ground.accentHue}`, ...d.voice.loose?.length ? [`                note: digits in ${d.voice.loose.join(" and ")} do not line up in columns; set tables in ${d.voice.loose.includes(d.voice.body) ? "another face" : d.voice.body}`] : [], ...(d.ground.moved || []).map((x) => `                note: ${x}`)],
-    `   colours      ${d.colours.id === "house" ? "" : `${d.colours.id}: `}${d.colours.says} ${d.colours.set.map((c, i) => `${i + 1} ${c.name} ${c.fill}${c.job ? ` for ${c.job}` : ""}`).join("; ")}`,
-    `   first screen ${d.composition.id}: ${d.composition.says}`,
-    `                on a phone: ${d.composition.phone}`,
-    `                fails when: ${d.composition.failsWhen}`,
-    `   one move     ${d.move.id}: ${d.move.says}`,
-    `                fails when: ${d.move.failsWhen}`,
-    ...h ? [] : [`   motion       ${d.motion.id}: ${d.motion.says}`, `   shape        ${d.shape.id}`],
-    `   to keep it   ${h ? `--house ${h.id} --pin ` : `--pin voice=${d.voice.id},ground=${d.ground.id},`}composition=${d.composition.id},move=${d.move.id}${d.colours.id === "house" ? "" : `,colours=${d.colours.id}`}${h && !h.recoloured ? "" : `,hue=${d.ground.hue}`}${h ? "" : `,accent=${d.ground.accentHue}`}`
-  );
-  out.push("", "Before building:", ...r.makeItTheirs.map((x) => `  - ${x}`));
-  return out.join("\n");
-}
-var drift = (v) => `Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.costume}/${v.limit.costume}, together ${v.drift.total}/${v.limit.total}, floor ${v.floor.length}. ${v.pass ? "PASS" : "FAIL"}`;
-function lintText(r, n) {
-  const files = r.results.filter((x) => x.findings.length).map((x) => report(x.findings, x.file, r.verdict).split("\nDefault drift")[0].trimEnd());
-  return [...files, `${n} file${n > 1 ? "s" : ""}. ${drift(r.verdict)}`, "Nothing was rendered. Open the page (look) before saying it looks right."].join("\n\n");
-}
-function lookText(r, name, v) {
-  const f3 = r.fingerprint, b = r.boldness;
-  return `${report(r.findings, name, v)}${r.faults?.length ? `
-
-Unfinished (look at each one; fix it or know why it stays):
-${r.faults.map((x) => `  - ${x}`).join("\n")}` : ""}
-
-Reads as: ${f3.ground} page, ${f3.display ? `${f3.display} headline at ${f3.headline}px` : "no headline found"}, ${f3.hue === "none" ? "no strong colour" : f3.hue}, ${f3.hero} aligned.
-Largest type is ${b.typeRatio}x the text. Colour covers ${Math.round(b.colourShare * 100)}% of the page.${r.stranger ? `
-
-${strangerText(r.stranger)}` : ""}${b.thin.length >= 2 ? `
-
-Possibly dull (a persuade or experience page should answer this; a tool or an article may not need to):
-${b.thin.map((x) => `  - ${x}`).join("\n")}` : ""}${r.shots.length ? `
-
-Look at these before acting on the report:
-  ${r.shots.join("\n  ")}` : ""}`;
-}
-var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  ${c.name}${c.broken.map((b) => `
-          ${b}`).join("")}`).join("\n");
-
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
 import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync } from "node:fs";
 var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync3(u));
@@ -27435,7 +27445,7 @@ var H = (id, name, o) => ({ id, name, ...o });
 var HEROES = [
   H("behind", "The words stand behind something real", {
     part: "hero-peak",
-    uses: ["travel", "local", "event"],
+    uses: ["local", "event", "booking"],
     need: "one photograph with a clear outline against a plain sky or wall",
     why: "Overlap is the oldest sign of depth there is. The words stop being a caption and become part of the place.",
     build: "Three layers from one picture: the photograph, the words, the same photograph with the sky taken out. Place all three from the same numbers so they never slip. Measure the headline to the width.",
@@ -27489,7 +27499,7 @@ var HEROES = [
   }),
   H("doors", "A row of doors, one always open", {
     part: "hero-strips",
-    uses: ["listing", "travel", "local"],
+    uses: ["listing", "booking", "local"],
     need: "six to ten full pictures that survive being cut to a sliver",
     why: "Every option is on the first screen and none of them is a menu item.",
     build: "Strips that share the width; the chosen one takes most of it. On a phone they stack as slivers. The picture inside never slides.",
@@ -27541,7 +27551,7 @@ var HEROES = [
     find: ["doorway light night", "window evening", "tunnel light"]
   }),
   H("through", "The picture is inside the letters", {
-    uses: ["travel", "event", "portfolio"],
+    uses: ["event", "portfolio", "article"],
     need: "one very short word and a picture that is recognised from pieces",
     why: "The word and the picture arrive together.",
     build: "A heavy, wide typeface, one word, background-clip on text, and the same picture carrying on in the panel beside or below so the letters look like holes.",
@@ -27563,6 +27573,7 @@ var hero = (id) => {
   if (!h) throw new Error(`No first screen called \u201C${id}\u201D. There are: ${HEROES.map((x) => x.id).join(", ")}.`);
   return h;
 };
+var heroesFor = (use2) => HEROES.filter((h) => h.uses.includes(use2));
 var have = (h) => h.part && components().some((c) => c.id === h.part) ? h.part : null;
 var heroesList = () => `${HEROES.map((h) => `${h.id.padEnd(10)} ${h.name}${have(h) ? `  (${h.part})` : ""}`).join("\n")}
 
@@ -27584,6 +27595,52 @@ var MAKE = [
 ];
 var makeText = () => [`A first screen nobody else has`, "", ...MAKE.map(([a, b], i) => `${i + 1}. ${a}
    ${b}`), "", DEFAULT_HERO].join("\n");
+
+// skills/anti-slop-design-pro/scripts/lib/text.mjs
+function directText(r) {
+  const h = r.house, house2 = h ? [`House: ${h.name} (${h.how}${h.recoloured ? ", in your colour" : ""})`, `  known for: ${h.known}`, `  motion: ${h.moves}`, "  do instead of copying:", ...h.better.map((x) => `    - ${x}`), `  never take: ${h.never}`, ""] : [];
+  const out = [`Mode: ${r.mode}. ${MODES[r.mode]}`, "", ...r.use ? [`This is a ${r.use.name.toLowerCase()} (antislop use ${r.use.id}). The first screen owes them: ${r.use.first}.`, `Any of these must fit inside that. The look to leave: ${r.use.leave}`, ...r.mode !== "operate" && heroesFor(r.use.id).length ? [`First screens that suit it: ${heroesFor(r.use.id).map((x) => `${x.name.toLowerCase()} (${x.id})`).join("; ")}. antislop hero <id>; a real picture: antislop pictures "\u2026"`] : [], ""] : [], ...Object.keys(r.lent || {}).length ? [`From your references: ${Object.entries(r.lent).map(([p, id]) => `${p} from ${id}`).join(", ")}. Take the idea, never the page.`, ""] : [], ...house2, "The page this subject always gets (do not build it, and do not build its mirror image):", ...r.rut.map((x) => `  - ${x}`)];
+  for (const d of r.directions) out.push(
+    "",
+    h ? `${d.n}. ${d.composition.name}` : `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
+    ...h ? [] : [`   type         ${d.voice.id}: ${d.voice.says}. Body: ${d.voice.body}`, `   ground       ${d.ground.says} Hue ${d.ground.hue} (${d.ground.hueName}), accent ${d.ground.accentHue}`, ...d.voice.loose?.length ? [`                note: digits in ${d.voice.loose.join(" and ")} do not line up in columns; set tables in ${d.voice.loose.includes(d.voice.body) ? "another face" : d.voice.body}`] : [], ...(d.ground.moved || []).map((x) => `                note: ${x}`)],
+    `   colours      ${d.colours.id === "house" ? "" : `${d.colours.id}: `}${d.colours.says} ${d.colours.set.map((c, i) => `${i + 1} ${c.name} ${c.fill}${c.job ? ` for ${c.job}` : ""}`).join("; ")}`,
+    `   first screen ${d.composition.id}: ${d.composition.says}`,
+    `                on a phone: ${d.composition.phone}`,
+    `                fails when: ${d.composition.failsWhen}`,
+    `   one move     ${d.move.id}: ${d.move.says}`,
+    `                fails when: ${d.move.failsWhen}`,
+    ...h ? [] : [`   motion       ${d.motion.id}: ${d.motion.says}`, `   shape        ${d.shape.id}`],
+    `   to keep it   ${h ? `--house ${h.id} --pin ` : `--pin voice=${d.voice.id},ground=${d.ground.id},`}composition=${d.composition.id},move=${d.move.id}${d.colours.id === "house" ? "" : `,colours=${d.colours.id}`}${h && !h.recoloured ? "" : `,hue=${d.ground.hue}`}${h ? "" : `,accent=${d.ground.accentHue}`}`
+  );
+  out.push("", "Before building:", ...r.makeItTheirs.map((x) => `  - ${x}`));
+  return out.join("\n");
+}
+var drift = (v) => `Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.costume}/${v.limit.costume}, together ${v.drift.total}/${v.limit.total}, floor ${v.floor.length}. ${v.pass ? "PASS" : "FAIL"}`;
+function lintText(r, n) {
+  const files = r.results.filter((x) => x.findings.length).map((x) => report(x.findings, x.file, r.verdict).split("\nDefault drift")[0].trimEnd());
+  return [...files, `${n} file${n > 1 ? "s" : ""}. ${drift(r.verdict)}`, "Nothing was rendered. Open the page (look) before saying it looks right."].join("\n\n");
+}
+function lookText(r, name, v) {
+  const f3 = r.fingerprint, b = r.boldness;
+  return `${report(r.findings, name, v)}${r.faults?.length ? `
+
+Unfinished (look at each one; fix it or know why it stays):
+${r.faults.map((x) => `  - ${x}`).join("\n")}` : ""}
+
+Reads as: ${f3.ground} page, ${f3.display ? `${f3.display} headline at ${f3.headline}px` : "no headline found"}, ${f3.hue === "none" ? "no strong colour" : f3.hue}, ${f3.hero} aligned.
+Largest type is ${b.typeRatio}x the text. Colour covers ${Math.round(b.colourShare * 100)}% of the page.${r.stranger ? `
+
+${strangerText(r.stranger)}` : ""}${b.thin.length >= 2 ? `
+
+Possibly dull (a persuade or experience page should answer this; a tool or an article may not need to):
+${b.thin.map((x) => `  - ${x}`).join("\n")}` : ""}${r.shots.length ? `
+
+Look at these before acting on the report:
+  ${r.shots.join("\n  ")}` : ""}`;
+}
+var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  ${c.name}${c.broken.map((b) => `
+          ${b}`).join("")}`).join("\n");
 
 // mcp/server.mjs
 init_houses();
@@ -27856,9 +27913,9 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
     server.registerTool("antislop_keep", {
       title: "Keep what works",
       description: "For editing a page that already works. Call before the edit: it remembers every word, look and place, and presses each button to see what it does. Call again with after: true: it says what is broken now, and what changed that nobody asked for. Needs Playwright; buttons are pressed only on local pages, and nothing is sent.",
-      inputSchema: object({ page: string2().max(400).describe("Address or path of the page"), after: boolean2().optional().describe("True after the edit"), asked: string2().max(200).optional().describe("CSS selector of the part that was meant to change") }),
+      inputSchema: object({ page: string2().max(400).describe("Address or path of the page"), after: boolean2().optional().describe("True after the edit"), asked: string2().max(200).optional().describe("CSS selector of the part that was meant to change; several with commas"), words: string2().max(400).optional().describe("Words that were meant to change wherever they are, such as an old price; several with |") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
-    }, async ({ page, after, asked }) => text(await (after ? project2.kept(page, asked) : project2.keep(page))));
+    }, async ({ page, after, asked, words }) => text(await (after ? project2.kept(page, asked, words) : project2.keep(page))));
     server.registerTool("antislop_match", {
       title: "Same product?",
       description: "Lists every colour, typeface and corner on a page that is not in the project\u2019s DESIGN.md, with where it is used and the nearest one that is. Use after adding a page to an existing product. Needs Playwright.",
@@ -27998,10 +28055,11 @@ import { resolve as resolve3 } from "node:path";
 function breakage() {
   const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
   const de = document.documentElement, out = [];
+  let hidden = false;
   if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
     const w = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll("*").length - a.querySelectorAll("*").length).pop();
     out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w ? `, from ${name(w)}` : ""}`);
-  }
+  } else if (de.scrollWidth > innerWidth + 1 || /hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) hidden = true;
   function* ancestors(e) {
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) yield p;
   }
@@ -28040,6 +28098,15 @@ function breakage() {
     return { ...q2, width: q2.right - q2.left, height: q2.bottom - q2.top };
   }
   const leaf = [...document.body.querySelectorAll("*")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !e.closest('svg,script,style,option,[aria-hidden="true"]') && e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && !srOnly(e));
+  if (hidden) {
+    const off = leaf.filter((e) => ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) && [...e.childNodes].some((n) => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return false;
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      return [...r.getClientRects()].some((b) => b.width > 4 && b.left < innerWidth && b.right > innerWidth + 3);
+    }));
+    if (off.length) out.push(`${off.length} text runs off the edge of the page: ${off.slice(0, 3).map(name).join("; ")}`);
+  }
   const cut = leaf.filter((e) => {
     const s = getComputedStyle(e);
     if (e.clientWidth < 4 || e.clientHeight < 4) return false;
@@ -28319,7 +28386,7 @@ async function keep(target, { as, cwd = process.cwd() } = {}) {
   return { id, target, words: d.filter((x) => x.kind === "words").length, controls: d.filter((x) => x.kind === "control").length, pressed: d.filter((x) => x.answers !== void 0).length, dead: d.filter((x) => x.answers === false).map((x) => x.text), shots: SIZES.map(([s]) => `${DIR2}/${id}-before-${s}.png`) };
 }
 var LOOKS = { colour: "text colour", background: "background", font: "typeface", size: "text size", weight: "weight", tracking: "letter spacing", corners: "corners", border: "border" };
-function compare(before, after) {
+function compare(before, after, wanted = []) {
   const broken = [], said = [], looks = {}, moved = {}, meant = /* @__PURE__ */ new Set();
   for (const [size] of SIZES) {
     const a = before[size], b = after[size], left = new Set(b.items), key = (x) => `${x.kind}|${x.text}|${x.nth}`, by = new Map(b.items.map((x) => [key(x), x])), pairs = [], lost = [];
@@ -28335,7 +28402,8 @@ function compare(before, after) {
         pairs.push([x, y]);
       } else lost.push(x);
     }
-    const areas = new Set(b.items.filter((x) => x.asked).map((x) => x.in)), ok2 = (x) => x.asked || areas.has(x.in) && !b.items.some((y) => y.in === x.in && !y.asked);
+    const hers = (x) => wanted.some((w) => x.text.toLowerCase().includes(w));
+    const areas = new Set(b.items.filter((x) => x.asked).map((x) => x.in)), ok2 = (x) => hers(x) || x.asked || areas.has(x.in) && !b.items.some((y) => y.in === x.in && !y.asked);
     const add = (list2, where, text2, mine) => {
       if (mine) {
         meant.add(where);
@@ -28346,9 +28414,9 @@ function compare(before, after) {
       else list2.push({ where, text: text2, sizes: /* @__PURE__ */ new Set([size]) });
     };
     for (const x of lost) add(x.kind === "control" ? broken : said, x.in, x.kind === "control" ? `\u201C${x.text}\u201D cannot be used any more: it is gone or hidden` : x.kind === "picture" ? `the picture \u201C${x.text}\u201D is gone` : `gone: \u201C${x.text}\u201D`, ok2(x));
-    for (const x of left) add(said, x.in, `new ${x.kind === "words" ? "words" : x.kind}: \u201C${x.text}\u201D`, x.asked);
+    for (const x of left) add(said, x.in, `new ${x.kind === "words" ? "words" : x.kind}: \u201C${x.text}\u201D`, x.asked || hers(x));
     for (const [x, y] of pairs) {
-      const mine = ok2(y);
+      const mine = ok2(y) || hers(x);
       if (x.text !== y.text) add(said, y.in, `\u201C${x.text}\u201D now says \u201C${y.text}\u201D`, mine);
       if (x.answers && y.answers === false) add(broken, y.in, `\u201C${y.text}\u201D did something when pressed, and now does nothing`, false);
       if (x.kind === "control" && !x.off && y.off) add(broken, y.in, `\u201C${y.text}\u201D is switched off`, false);
@@ -28376,10 +28444,10 @@ function compare(before, after) {
   }
   return { broken, said, looks: Object.values(looks).sort((x, y) => y.items.size - x.items.size), moved: Object.entries(moved).map(([where, m]) => ({ where, ...m })), meant: [...meant] };
 }
-async function kept(target, { as, asked, cwd = process.cwd() } = {}) {
+async function kept(target, { as, asked, words, cwd = process.cwd() } = {}) {
   const id = as || slug(target), file = join3(cwd, DIR2, `${id}.json`);
   if (!existsSync9(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
-  const was = JSON.parse(readFileSync8(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join3(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now);
+  const was = JSON.parse(readFileSync8(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join3(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now, String(words || "").split("|").map((w) => w.trim().toLowerCase()).filter(Boolean));
   return { id, asked: asked || null, ...r, clean: !(r.broken.length + r.said.length + r.looks.length + r.moved.length), shots: ["before", "after"].map((s) => `${DIR2}/${id}-${s}-desktop.png`) };
 }
 var only = (s) => s.size === 1 ? ` (${[...s][0]} only)` : "";
@@ -28450,7 +28518,7 @@ function doorOf(what) {
   if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q2)) return `https://${q2}`;
   throw new Error(`I do not know where to see "${what}". Give the address, or a picture of it.`);
 }
-async function photograph(url2, base) {
+async function photograph(url2, base, moves) {
   const { findPlaywright: findPlaywright2 } = await Promise.resolve().then(() => (init_look(), look_exports)), pw = await findPlaywright2(), b = await pw.chromium.launch();
   try {
     return (await Promise.all([["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { ...pw.devices?.["Pixel 7"] || {}, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]].map(async ([n, o]) => {
@@ -28458,13 +28526,23 @@ async function photograph(url2, base) {
         const p = await (await b.newContext(o)).newPage();
         await p.goto(url2, { waitUntil: "load", timeout: 25e3 });
         await p.waitForTimeout(1500);
+        await (await Promise.resolve().then(() => (init_adopt(), adopt_exports))).quiet(p);
         const f3 = `${base}-${n}.png`;
         await p.screenshot({ path: f3 });
-        return f3;
+        if (!moves || n === "phone") return f3;
+        const all3 = [f3];
+        for (let i = 1; i <= 6; i++) {
+          await p.mouse.wheel(0, 420);
+          await p.waitForTimeout(330);
+          const g = `${base}-moving-${i}.png`;
+          await p.screenshot({ path: g });
+          all3.push(g);
+        }
+        return all3;
       } catch {
         return null;
       }
-    }))).filter(Boolean);
+    }))).flat().filter(Boolean);
   } finally {
     await b.close();
   }
@@ -28480,7 +28558,7 @@ async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
     e.shots = [f3];
     e.system = null;
   } else {
-    const jobs = [photograph(/^\w+:/.test(door) ? door : new URL(`file://${door}`).href, at(cwd, `${PICS}/${id}`))];
+    const jobs = [photograph(/^\w+:/.test(door) ? door : new URL(`file://${door}`).href, at(cwd, `${PICS}/${id}`), /motion/.test(String(take)))];
     if (h) e.system = h.id;
     else jobs.push(Promise.resolve().then(() => (init_adopt(), adopt_exports)).then(({ adopt: adopt2 }) => adopt2(door, { name: id })).then((g) => {
       const f3 = `.antislop/houses/${g.id}.json`;
@@ -28722,8 +28800,8 @@ var project = {
     }
   },
   keep: async (page) => keepText(await keep(page)).replace(/antislop kept (.*) --asked "(.*)"$/, "antislop_keep again with page $1, after: true, and asked: $2"),
-  kept: async (page, asked) => {
-    const r = await kept(page, { asked });
+  kept: async (page, asked, words) => {
+    const r = await kept(page, { asked, words });
     return keptText(r).replaceAll("--asked", "asked");
   },
   design: designHere,
