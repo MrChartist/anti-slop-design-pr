@@ -11,11 +11,12 @@ import { look, findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib
 import { stress } from '../skills/anti-slop-design-pro/scripts/lib/stress.mjs';
 import { report, verdict } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
 import { adopt } from '../skills/anti-slop-design-pro/scripts/lib/adopt.mjs';
+import { readResearch, researchBrief } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
 import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 
 const project = {
-  readLog: () => readLog(), addLog: (e) => addLog(e),
+  researchBrief: () => researchBrief(readResearch()), readLog: () => readLog(), addLog: (e) => addLog(e),
   lint(paths) { const c = readConfig(); const files = collect(paths, c.ignore); if (!files.length) throw new Error('No interface files found there.'); return lintText(lintFiles(files, c), files.length); },
   async look(target, pictures, plain) {
     const c = readConfig(); const out = pictures ? mkdtempSync(join(tmpdir(), 'antislop-')) : undefined;

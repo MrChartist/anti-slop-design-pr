@@ -7,9 +7,9 @@ var __export = (target, all3) => {
 };
 
 // mcp/stdio.mjs
-import { readFileSync as readFileSync6, writeFileSync as writeFileSync2, mkdirSync as mkdirSync3, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { readFileSync as readFileSync7, writeFileSync as writeFileSync3, mkdirSync as mkdirSync4, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join as join3 } from "node:path";
+import { join as join4 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
@@ -24458,11 +24458,11 @@ var colourTokens = (list, st) => Object.fromEntries([...list.flatMap((c, i) => [
 import { existsSync, readFileSync } from "node:fs";
 function spring(k, z, n = 22) {
   const w = Math.sqrt(k), end = (z < 1 ? 5.4 / z : 7.2) / w, wd = Math.sqrt(Math.max(0, 1 - z * z));
-  const at = (s) => {
+  const at2 = (s) => {
     const t2 = w * s;
     return z < 1 ? 1 - Math.exp(-z * t2) * (Math.cos(wd * t2) + z / wd * Math.sin(wd * t2)) : 1 - Math.exp(-t2) * (1 + t2);
   };
-  const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at(end * i / n).toFixed(3));
+  const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at2(end * i / n).toFixed(3));
   return { curve: `linear(${pts.join(", ")})`, ms: Math.round(end * 1e3 / 10) * 10 };
 }
 var T = (ground, surface, ink2, muted, line, accent, accentInk, field, fieldInk) => ({ ground, surface, ink: ink2, muted, line, accent, "accent-ink": accentInk, field, "field-ink": fieldInk });
@@ -25180,9 +25180,9 @@ function verdict(findings, limit = LIMIT) {
 function report(findings, name, v = verdict(findings)) {
   const line = (f3) => {
     const r = RULE[f3.id];
-    const at = f3.line ? `:${f3.line}` : "";
+    const at2 = f3.line ? `:${f3.line}` : "";
     const n = f3.count > 1 ? ` (${f3.count})` : "";
-    return `  ${f3.id}${n}${at}${f3.view ? ` [${f3.view}]` : ""}
+    return `  ${f3.id}${n}${at2}${f3.view ? ` [${f3.view}]` : ""}
     ${r.tell}${f3.sample ? `
     found: ${f3.sample}` : ""}
     fix: ${r.fix}${r.earned ? `
@@ -25644,7 +25644,7 @@ var colours2 = (s) => (s.match(COLOR) || []).map((c) => {
   }
 }).filter(Boolean);
 function lintSource(src, name = "input.html", opts = {}) {
-  const at = lineAt(src);
+  const at2 = lineAt(src);
   const found = /* @__PURE__ */ new Map();
   const hit = (id, index, sample) => {
     if (!RULE[id]) throw new Error(`unknown rule ${id}`);
@@ -25653,11 +25653,11 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (f3) {
       f3.count++;
       if (s && f3.samples.length < 3 && !f3.samples.includes(s)) f3.samples.push(s);
-    } else found.set(id, { id, line: at(index), count: 1, samples: s ? [s] : [] });
+    } else found.set(id, { id, line: at2(index), count: 1, samples: s ? [s] : [] });
   };
   if (/\.swift$/i.test(name)) {
     lintSwift(src, hit);
-    return finish([...found.values()], src, at, opts.config);
+    return finish([...found.values()], src, at2, opts.config);
   }
   const { css, markup, script } = split(src, name);
   const T2 = tags(markup);
@@ -25822,7 +25822,7 @@ function lintSource(src, name = "input.html", opts = {}) {
   const prose = /\.(css|scss|less)$/i.test(name) ? "" : visible;
   for (const p of proseFindings(prose)) {
     const first = p.sample.split(" | ")[0];
-    found.set(p.id, { id: p.id, line: at(Math.max(0, markup.indexOf(first))), count: p.count, samples: [p.sample] });
+    found.set(p.id, { id: p.id, line: at2(Math.max(0, markup.indexOf(first))), count: p.count, samples: [p.sample] });
   }
   const tb = /\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.exec(prose);
   if (tb) hit("logo-strip", Math.max(0, markup.indexOf(tb[0].slice(0, 10))), tb[0]);
@@ -25852,7 +25852,7 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (moves && !/prefers-reduced-motion/i.test(css + script)) hit("no-reduced-motion", Math.max(0, css.search(/@keyframes/)), "@keyframes");
   }
   for (const r of rules) if (/@keyframes/.test(r.ctx) && /(?:^|[;\s])(?:width|height|top|left|margin[\w-]*|padding[\w-]*)\s*:/i.test(r.body)) hit("layout-animation", r.at, `${r.ctx.trim()} ${r.sel}`);
-  return finish([...found.values()], src, at, opts.config);
+  return finish([...found.values()], src, at2, opts.config);
 }
 var WAIVABLE_FLOOR = /* @__PURE__ */ new Set(["layout-animation"]);
 function waivers(src) {
@@ -25869,7 +25869,7 @@ function applyWaivers(findings, given) {
     return { ...f3, waived: why };
   });
 }
-function finish(list, src, at, config2 = {}) {
+function finish(list, src, at2, config2 = {}) {
   const out = list.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
   return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
 }
@@ -25915,7 +25915,7 @@ var Brief = {
 };
 function createServer({ local = false, project: project2 } = {}) {
   const server = new McpServer({ name: "anti-slop-design-pro", version: "1.0.0" }, {
-    instructions: "Design direction and checks for anything a person will look at. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
+    instructions: "Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
   server.registerTool("antislop_direct", {
@@ -25930,7 +25930,7 @@ function createServer({ local = false, project: project2 } = {}) {
       if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`);
       return text(tokensFile(d));
     }
-    return text(directText(r));
+    return text((project2 ? project2.researchBrief() : "") + directText(r));
   });
   server.registerTool("antislop_house", {
     title: "Look up a company\u2019s design language",
@@ -26030,7 +26030,7 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
     { title: "Design something new", description: "Direction first, then build, then check by eye and by measurement.", argsSchema: object({ what: string2().describe("What to design, for whom, and what they come to do") }) },
     async ({ what }) => ({ messages: [{ role: "user", content: { type: "text", text: `Design this: ${what}
 
-Read antislop_guide chapter "workflow" and follow it. List the real material first and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? " with antislop_look and antislop_stress" : " with antislop_lint"} and fix what you find.` } }] })
+Read antislop_guide chapter "workflow" and follow it. Research the users and uses first, or start from .antislop/research.md if it is there. Then list the real material and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? " with antislop_look and antislop_stress" : " with antislop_lint"} and fix what you find.` } }] })
   );
   server.registerPrompt(
     "critique",
@@ -26177,11 +26177,11 @@ function measure() {
     if (s.clipPath && s.clipPath !== "none") {
       const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
       if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w.top += px2(at(0), b.height);
-        w.right -= px2(at(1), b.width);
-        w.bottom -= px2(at(2), b.height);
-        w.left += px2(at(3), b.width);
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at2 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w.top += px2(at2(0), b.height);
+        w.right -= px2(at2(1), b.width);
+        w.bottom -= px2(at2(2), b.height);
+        w.left += px2(at2(3), b.width);
       }
       o = w;
     }
@@ -26666,11 +26666,11 @@ function judge(m, phone, bare) {
   return out;
 }
 function halfDone({ prop, dur, delay, ease }) {
-  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at = (l, i) => l[i % l.length];
+  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at2 = (l, i) => l[i % l.length];
   let worst = 0;
   cut(prop).forEach((p, i) => {
     if (!/^(?:all|transform|translate|scale|rotate|opacity|background|background-color|color|box-shadow|border-color|filter)$/.test(p)) return;
-    const d = time3(at(D, i)), e = at(E, i);
+    const d = time3(at2(D, i)), e = at2(E, i);
     if (!d) return;
     let t2 = 0.5, m;
     if (m = /cubic-bezier\(([^)]+)\)/.exec(e)) {
@@ -26683,7 +26683,7 @@ function halfDone({ prop, dur, delay, ease }) {
       const v = m[1].split(",").map((x) => parseFloat(x)), k = v.findIndex((x) => x >= 0.5);
       if (k > 0) t2 = (k - 1 + (0.5 - v[k - 1]) / (v[k] - v[k - 1])) / (v.length - 1);
     } else t2 = { ease: 0.29, "ease-in": 0.68, "ease-out": 0.32, "ease-in-out": 0.5 }[e] ?? 0.5;
-    worst = Math.max(worst, Math.max(0, time3(at(W, i))) + d * t2);
+    worst = Math.max(worst, Math.max(0, time3(at2(W, i))) + d * t2);
   });
   return Math.round(worst);
 }
@@ -26928,7 +26928,7 @@ async function blindFocus(page, max = 14) {
   for (let i = 0; i < max; i++) {
     await page.keyboard.press("Tab");
     await page.waitForTimeout(25);
-    const at = await page.evaluate(() => {
+    const at2 = await page.evaluate(() => {
       const e = document.activeElement;
       if (!e || e === document.body || e.tagName === "IFRAME") return null;
       let b2 = e.getBoundingClientRect();
@@ -26938,17 +26938,17 @@ async function blindFocus(page, max = 14) {
       const near2 = 14, x = Math.max(0, b2.x - near2), y = Math.max(0, b2.y - near2);
       return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near2 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near2 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
     });
-    if (!at) break;
-    if (seen.has(at.key)) break;
-    seen.add(at.key);
-    if (at.clip.width < 8 || at.clip.height < 8) continue;
-    const opts = { clip: at.clip, animations: "disabled", caret: "hide", scale: "css" };
+    if (!at2) break;
+    if (seen.has(at2.key)) break;
+    seen.add(at2.key);
+    if (at2.clip.width < 8 || at2.clip.height < 8) continue;
+    const opts = { clip: at2.clip, animations: "disabled", caret: "hide", scale: "css" };
     const a = await page.screenshot(opts);
     await page.evaluate(() => window.__at.blur());
     await page.waitForTimeout(25);
     const b = await page.screenshot(opts);
     await page.evaluate(() => window.__at.focus({ preventScroll: true }));
-    if (a.equals(b)) bad.push(at.n);
+    if (a.equals(b)) bad.push(at2.n);
   }
   await page.evaluate(() => {
     document.activeElement?.blur?.();
@@ -27110,11 +27110,11 @@ function breakage() {
     if (s.clipPath && s.clipPath !== "none") {
       const w = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
       if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w.top += px2(at(0), b.height);
-        w.right -= px2(at(1), b.width);
-        w.bottom -= px2(at(2), b.height);
-        w.left += px2(at(3), b.width);
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at2 = (i) => v[i] ?? v[i - 2] ?? v[0], px2 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w.top += px2(at2(0), b.height);
+        w.right -= px2(at2(1), b.width);
+        w.bottom -= px2(at2(2), b.height);
+        w.left += px2(at2(3), b.width);
       }
       o = w;
     }
@@ -27379,8 +27379,39 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
   }
 }
 
+// skills/anti-slop-design-pro/scripts/lib/research.mjs
+import { existsSync as existsSync7, mkdirSync as mkdirSync3, readFileSync as readFileSync6, writeFileSync as writeFileSync2 } from "node:fs";
+import { dirname as dirname2, join as join3 } from "node:path";
+var RESEARCH = ".antislop/research.md";
+var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
+var at = (cwd) => join3(cwd, RESEARCH);
+function readResearch(cwd = process.cwd()) {
+  if (!existsSync7(at(cwd))) return null;
+  const sections = {};
+  let now = null;
+  for (const l of readFileSync6(at(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+    const h = /^##\s+(.+?)\s*$/.exec(l);
+    if (h) sections[now = h[1]] = [];
+    else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
+  }
+  const lines2 = Object.entries(sections).filter(([k]) => !/^(?:So we will|Not known)$/.test(k)).flatMap(([, v]) => v);
+  return { sections, empty: NEED.filter((k) => !sections[k]?.length), lines: lines2.length, assumed: lines2.filter((l) => /\(assumed\)/i.test(l)).length, bare: lines2.filter((l) => !/https?:\/\/|\((?:assumed|told|from|seen)\b/i.test(l)).length };
+}
+function researchBrief(r) {
+  if (!r || r.empty.includes("Users") || r.empty.includes("Uses")) return `Research first: ${r ? `${RESEARCH} does not say yet who uses this and for what` : "nothing is known yet about who uses this and for what"}. Run \`antislop research\` and fill it in, then deal again. A direction chosen before that is a guess.
+
+`;
+  return `For: ${r.sections.Users[0]}
+To: ${r.sections.Uses[0]}
+${r.sections["So we will"]?.length ? `Decided: ${r.sections["So we will"].slice(0, 5).join(" | ")}
+` : ""}(from ${RESEARCH}; a direction that serves this badly is out, however good it looks)
+
+`;
+}
+
 // mcp/stdio.mjs
 var project = {
+  researchBrief: () => researchBrief(readResearch()),
   readLog: () => readLog(),
   addLog: (e) => addLog(e),
   lint(paths) {
@@ -27391,11 +27422,11 @@ var project = {
   },
   async look(target, pictures, plain) {
     const c = readConfig();
-    const out = pictures ? mkdtempSync(join3(tmpdir(), "antislop-")) : void 0;
+    const out = pictures ? mkdtempSync(join4(tmpdir(), "antislop-")) : void 0;
     try {
       const r = await look(target, { out, allow: c.allow, plain });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync6(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync7(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
@@ -27404,8 +27435,8 @@ var project = {
   async adopt(target, save) {
     const h = await adopt(target, { name: save });
     if (save) {
-      mkdirSync3(".antislop/houses", { recursive: true });
-      writeFileSync2(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
+      mkdirSync4(".antislop/houses", { recursive: true });
+      writeFileSync3(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
 `);
     }
     return `${houseText(h)}

@@ -108,3 +108,12 @@ test('a promised fact is found in other words, and a wrong figure is not', async
   const t = (t, y, size, x = 40) => ({ t, y, x, w: 400, h: size, size, weight: 700 }), page = (H) => ({ W: 1440, H, actions: [{ t: 'Arrange a visit', x: 40, y: 300, w: 200, h: 50, fill: true }], texts: [t('A small home', 80, 80), t('in Leeds', 165, 80), t('14 residents', 280, 20), t('From £1,150 a week', 2000, 30)] });
   const s = stranger(page(900), page(844), 'A home in Leeds\n14 residents\n£1,150 a week'); assert.equal(s.desktop.loud[0].t, 'A small home in Leeds'); assert.deepEqual(s.facts.map((f) => f.desktop), ['yes', 'yes', '2.2 screens down']); assert.match(strangerText(s), /£1,150 a week: desktop, 2\.2 screens down/);
 });
+
+test('research comes before the deal, and says what is missing or guessed', async () => {
+  const { mkdtempSync, readFileSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
+  const { readResearch, startResearch, researchText, researchBrief } = await import('../skills/anti-slop-design-pro/scripts/lib/research.mjs');
+  const cwd = mkdtempSync(join(tmpdir(), 'research-')), form = readFileSync(new URL('../skills/anti-slop-design-pro/assets/research.md', import.meta.url), 'utf8');
+  assert.match(researchBrief(readResearch(cwd)), /Research first/); assert.ok(startResearch(form, cwd)); assert.ok(!startResearch('gone', cwd), 'never overwrites'); assert.equal(readResearch(cwd).empty.length, 5);
+  writeFileSync(join(cwd, '.antislop/research.md'), '## Users\n- A daughter choosing a home for her father, on her phone at night (told by the owner)\n## Uses\n- See the price and book a visit (assumed)\n## Questions, in order\n- Is it safe?\n## What good ones do\n- Price first https://example.com\n## So we will\n- Put the price on the first screen\n');
+  const r = readResearch(cwd); assert.deepEqual([r.empty, r.assumed, r.bare, r.lines], [[], 1, 1, 4]); assert.match(researchText(r), /1 of 4 lines are assumptions/); assert.match(researchBrief(r), /^For: A daughter[\s\S]*Decided: Put the price/);
+});

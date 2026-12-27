@@ -54,7 +54,7 @@ const Brief = {
 
 export function createServer({ local = false, project } = {}) {
   const server = new McpServer({ name: 'anti-slop-design-pro', version: '1.0.0' }, {
-    instructions: 'Design direction and checks for anything a person will look at. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
+    instructions: 'Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
 
@@ -66,7 +66,7 @@ export function createServer({ local = false, project } = {}) {
   }, async ({ css, used, ...b }) => {
     const r = direct(b, used ?? project?.readLog() ?? []);
     if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(tokensFile(d)); }
-    return text(directText(r));
+    return text((project ? project.researchBrief() : '') + directText(r));
   });
 
   server.registerTool('antislop_house', {
@@ -141,7 +141,7 @@ export function createServer({ local = false, project } = {}) {
   for (const [k, [, description]] of Object.entries(GUIDES)) server.registerResource(`guide-${k}`, `antislop://guide/${k}`, { title: `Anti-slop: ${k}`, description, mimeType: 'text/markdown' }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text: guide(k) }] }));
 
   server.registerPrompt('design', { title: 'Design something new', description: 'Direction first, then build, then check by eye and by measurement.', argsSchema: z.object({ what: z.string().describe('What to design, for whom, and what they come to do') }) },
-    async ({ what }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Design this: ${what}\n\nRead antislop_guide chapter "workflow" and follow it. List the real material first and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? ' with antislop_look and antislop_stress' : ' with antislop_lint'} and fix what you find.` } }] }));
+    async ({ what }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Design this: ${what}\n\nRead antislop_guide chapter "workflow" and follow it. Research the users and uses first, or start from .antislop/research.md if it is there. Then list the real material and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? ' with antislop_look and antislop_stress' : ' with antislop_lint'} and fix what you find.` } }] }));
   server.registerPrompt('critique', { title: 'Critique a page', description: 'What is wrong, deepest problem first.', argsSchema: z.object({ target: z.string().describe(local ? 'File path or address' : 'The page: paste its code, or describe the attached screenshot') }) },
     async ({ target }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Critique this: ${target}\n\nRead antislop_guide chapter "critique". ${local ? 'Open it with antislop_look and judge the pictures before the report.' : 'Check any code with antislop_lint.'} Name the deepest problem first (idea, structure, surface or finish), then at most five changes in the order you would make them. Do not change anything yet.` } }] }));
   server.registerPrompt('improve', { title: 'Improve the kit for this model', description: 'Measure this model’s habits, change one thing, keep it only if it wins blind.', argsSchema: z.object({ problem: z.string().optional().describe('What has been going wrong, if you know') }) },

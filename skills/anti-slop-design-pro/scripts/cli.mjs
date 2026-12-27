@@ -9,6 +9,7 @@ import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
 import { components, component, componentsPage, listText } from './lib/components.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
+import { readResearch, startResearch, researchText, researchBrief, RESEARCH } from './lib/research.mjs';
 import { learn, saveCalibration, calibrationText, briefsText, knownText, readCalibration, readLessons, addLesson, dropLesson, runName } from './lib/improve.mjs';
 import { HOUSES, house, houseText } from './lib/houses.mjs';
 import { collect, lintFiles, readConfig, readLog, addLog } from './lib/project.mjs';
@@ -27,6 +28,8 @@ const HELP = `antislop <command>
       --board out.html    also draw them as real first screens; --shot out.png takes the picture too
       --content file.json { name, claim[], lede, action, picture, facts[[label,value]] } for the board
       --css n             print direction n as CSS tokens
+  research                who uses this, for what, and what good ones do: starts the file, or shows it.
+                          Comes before direct, once per project
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
   look <file|url>         open it in Chromium and measure it; --out dir saves screenshots;
                           --plain facts.txt says which of those facts a stranger cannot see without scrolling
@@ -61,7 +64,7 @@ const commands = {
   async direct() {
     const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins() }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
-    print(o.json ? r : knownText(r.mode) + directText(r));
+    print(o.json ? r : researchBrief(readResearch()) + knownText(r.mode) + directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`);
       if (o.shot) { const { findPlaywright } = await import('./lib/look.mjs'), b = await (await findPlaywright()).chromium.launch(); try { const p = await b.newPage({ viewport: { width: 1500, height: 1000 } }); await p.goto(pathToFileURL(resolve(o.board)).href, { waitUntil: 'networkidle' }); await p.waitForSelector('html[data-fitted]', { timeout: 6000 }).catch(() => {}); await p.screenshot({ path: o.shot, fullPage: true }); console.error(`Picture: ${resolve(o.shot)}`); } finally { await b.close(); } } }
   },
@@ -103,6 +106,10 @@ const commands = {
     try { const { look, findPlaywright } = await import('./lib/look.mjs'); await findPlaywright(); runs = []; for (let i = 0; i < files.length; i += 3) runs.push(...await Promise.all(files.slice(i, i + 3).map(async (f) => { const r = await look(f); return { name: runName(f), findings: r.findings, fingerprint: r.fingerprint }; }))); }
     catch (e) { if (!/playwright/i.test(e.message)) throw e; console.error('No browser here, so this reads the source only and sees less.'); runs = files.map((f) => ({ name: runName(f), findings: lintFiles([f], readConfig()).results[0].findings })); }
     const c = learn(runs), was = saveCalibration(c); print(o.json ? c : `${calibrationText(c, was)}\n\nSaved in antislop.calibration.json. direct now steers away from these.`);
+  },
+  research() {
+    const made = startResearch(readFileSync(new URL('../assets/research.md', import.meta.url), 'utf8')), r = readResearch();
+    print(o.json ? r : made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r));
   },
   lesson() {
     if (rest[0] === 'add') { addLesson(rest.slice(1).join(' '), { when: o.when, proof: o.why }); return print('Kept. It is shown before every deal in this project.'); }

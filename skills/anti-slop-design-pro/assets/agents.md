@@ -2,6 +2,7 @@
 
 For anything a person will look at, use the `anti-slop-design-pro` skill (`.claude/skills/anti-slop-design-pro/SKILL.md`). In short:
 
+- **Research before design, always.** Run `node .claude/skills/anti-slop-design-pro/scripts/cli.mjs research` first. No new page or flow until `.antislop/research.md` says who uses it, for what, and what at least five real examples do, each line with its source. Later pages start from that file and add to it. A small fix needs none.
 - Three looks to avoid: the generated default (indigo gradient, Inter, icon cards) and the costume that replaced it (cream paper, tasteful serif, terracotta italics, tiny capitals over headings, 01 02 03), and the poster (flat bright blocks, one wide heavy sans). Do not fix one by moving to another.
 - Every choice must be made for this subject. If a competitor's name could go on it, it is not done.
 - Existing screens win: read a neighbour and the tokens before adding anything.

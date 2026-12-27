@@ -22,15 +22,24 @@ Run commands from the project root: `node <skill folder>/scripts/cli.mjs <comman
 
 ## Which job is this
 
-- **Refine** ("polish", "clean up", "fix the spacing"): keep the identity, change what is broken. Go to step 4.
-- **Add to a product**: read a neighbouring screen and the tokens, reuse them, and read `references/product.md`. Skip step 2.
+- **Refine** ("polish", "clean up", "fix the spacing"): keep the identity, change what is broken. Go to step 4. If the trouble is what the page says or the order it says it in, that is a use question: step 1 first.
+- **Add to a product**: read the research, a neighbouring screen and the tokens, reuse them, and read `references/product.md`. Skip step 2.
 - **New or redesign**: all steps.
 
 And which mode. *Persuade*: one claim they believe and one action; the most room for boldness. *Operate*: the next action is obvious, dense but calm, familiar controls. *Read*: measure, rhythm, wayfinding; the design disappears. *Experience*: the interface is the piece.
 
-## 1. Material
+## 1. Research, then material
 
-List what truly exists: facts, prices, photographs, screenshots, data, names. If nothing does, ask for the one most useful thing, or draw the product and say so. Never invent proof, customers, quotes or statistics; mark the gap instead.
+**No design before you know who it is for and what they come to do.** This holds in every project this skill is used in. Run `antislop research`: it starts `.antislop/research.md`, or shows what an earlier page already found, and then you only add what is new.
+
+1. *Users and uses.* From the person, the project, its data and its reviews. The most frequent use of the most important user is what the design serves.
+2. *Five real examples* of the same use, current, from different companies. Open them. What do all of them do? People expect that, so keep it. What does only the best one do? What look do they share? That is the look to leave.
+3. *What is proven* about this kind of page or task. Search for tested findings, with a number and a link.
+4. *So we will:* three to five decisions that follow.
+
+Every line says where it came from: a link, who told you, or `(assumed)`. Nothing invented. Match the effort: none for a fix, minutes for one more page in a known product, properly for anything new. Gathering suits a cheaper model or a sub-agent; deciding does not. No web access? Use what the person and project give you, mark the rest assumed, and say so at the end.
+
+**Material.** List what truly exists: facts, prices, photographs, screenshots, data, names. If nothing does, ask for the one most useful thing, or draw the product and say so. Never invent proof, customers, quotes or statistics; mark the gap instead.
 
 Then write **the plain version**: the first screen as five to ten lines of text in the order a stranger needs them. What it is, for whom, what they get, the price if it matters, the action. Save it as `.antislop/plain.txt`, one fact a line; `look` holds the page against it. The finished page must be at least as quick to understand as this list.
 
@@ -48,6 +57,7 @@ It deals three directions far from the usual, names the page this subject always
 
 Choose by these, then commit:
 
+- **It serves the first use.** Not only the subject: the person, at that moment, with that worry.
 - **Swap test.** Put a competitor's name on it. If nothing breaks, it is a style and not an idea.
 - **It explains.** Finish the sentence: "The bold part shows a stranger that ___". If there is no good ending, choose another.
 - **It is made of something.** Water, engraving, tile, thread, a ledger, a map, drawn with care. If the plan is coloured rectangles with big type, it is the poster.
