@@ -147,9 +147,11 @@ export function lintSource(src, name = 'input.html', opts = {}) {
     // access
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ''))) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, '');
-      if (!/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit('focus-removed', r.at, r.sel);
+      // The ring may be drawn on a part (a slider thumb, a pseudo-element) or on a neighbour of the focused control.
+      const stem = r.sel.split(/:focus/)[0].trim(), drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]/.test(q.sel) && /outline|box-shadow|border|background/.test(q.body));
+      if (!drawn && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit('focus-removed', r.at, r.sel);
     }
-    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible/.test(css)) hit('focus-removed', r.at, r.sel);
+    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit('focus-removed', r.at, r.sel);
   }
   for (const m of css.matchAll(STOCK)) hit('stock-swatch', m.index, m[0]);
   if (/feTurbulence/i.test(markup)) hit('paper-grain', markup.search(/feTurbulence/i), 'feTurbulence');

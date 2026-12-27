@@ -35,6 +35,10 @@ test('the board it draws passes its own floor on a phone', { skip }, async () =>
   writeFileSync(p, boardHtml(direct({ subject: 'A bakery in Leeds selling bread by weight to people on their way to work' })));
   assert.deepEqual((await look(p)).findings.filter((f) => RULE[f.id].family === 'floor').map((f) => [f.id, f.sample]), []);
 });
+test('look reads the source of a local page too', { skip }, async () => {
+  const p = join(mkdtempSync(join(tmpdir(), 'antislop-')), 's.html'); writeFileSync(p, '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>t</title><style>button{outline:none}</style><h1>Orders</h1><button>Send the order</button></html>');
+  const f = (await look(p)).findings.map((x) => x.id); assert.ok(f.some((x) => /focus|outline/.test(x)), String(f));
+});
 test('a page whose script crashed does not pass', { skip }, async () => {
   const p = join(mkdtempSync(join(tmpdir(), 'antislop-')), 'c.html'); writeFileSync(p, '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>t</title><h1>Orders</h1><p>The list is below.</p><script>const top = 1; draw();</script></html>');
   const f = (await look(p)).findings.find((x) => x.id === 'script-crash'); assert.match(f.sample, /top|draw/);

@@ -94,3 +94,9 @@ test('the hook speaks only when needed', () => {
   const hook = (file) => spawnSync(process.execPath, [new URL('../hooks/after-edit.mjs', import.meta.url).pathname], { input: JSON.stringify({ tool_input: { file_path: file }, cwd: tmpdir() }), encoding: 'utf8' });
   assert.equal(hook(fx('clean').pathname).stdout, ''); const r = hook(fx('costume').pathname); assert.equal(r.status, 0); assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/); assert.equal(hook('/nowhere.html').status, 0);
 });
+test('a focus ring drawn on a part or a neighbour counts', () => {
+  const ids = (css) => lintSource(`<!doctype html><html lang="en"><title>t</title><style>${css}</style><h1>Orders</h1>`, 'x.html').map((f) => f.id);
+  assert.ok(ids('.r:focus-visible{outline:none}').includes('focus-removed'));
+  assert.ok(!ids('.r:focus-visible{outline:none}.r:focus-visible::-webkit-slider-thumb{outline:3px solid #000}').includes('focus-removed'));
+  assert.ok(!ids('.r:focus-visible{outline:none}.r:focus-visible + label{box-shadow:0 0 0 3px #000}').includes('focus-removed'));
+});

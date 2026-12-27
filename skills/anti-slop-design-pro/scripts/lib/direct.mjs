@@ -1,6 +1,6 @@
 // Deals directions. The point of a dealer is that a model asked to "be distinctive" converges on whatever it
 // thinks distinctive looks like. Dice plus memory break that; the brief and the agent's judgement take over after.
-import { VOICES, fontUrl } from './voices.mjs';
+import { VOICES, LOOSE_FIGURES, fontUrl } from './voices.mjs';
 import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
 import { COMPOSITIONS } from './compositions.mjs';
 import { hueName } from './color.mjs';
@@ -128,6 +128,7 @@ export function direct(b, log = []) {
 
   const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === 'code' ? tags.has('code') : tags.has('hardware') || tags.has('transport')))
     && !(mode === 'operate' && ['display-heavy', 'serif-contrast', 'condensed', 'variable-width', 'pixel', 'serif-heavy', 'grotesk-wide'].includes(v.class))
+    && !(mode === 'operate' && LOOSE_FIGURES.has(v.body.family))
     && !(mode === 'read' && ['display-heavy', 'pixel', 'variable-width'].includes(v.class)));
   // Comic and pixel faces need a reason in the subject; surprise is welcome, a bagel on a law firm is not.
   const fits = (v) => !['display-heavy', 'rounded', 'pixel'].includes(v.class) || v.tags.some((t) => tags.has(t));
@@ -179,7 +180,7 @@ export function direct(b, log = []) {
     const raw = ground.make(hue, accent), was = [['accent', raw.accent], ['field', raw.field]].filter(([, c]) => c && unmud(c).h !== c.h).map(([n, c]) => `${n} asked for hue ${Math.round(c.h)}; dark enough to read, that is olive or mud, so it became ${unmud(c).h}. For real yellow or amber use it as a bright ground: --pin ground=field,hue=${Math.round(c.h)}`);
     out.push({
       n: i + 1,
-      voice: { id: voice.id, class: voice.class, says: voice.voice, display: voice.display.family, body: voice.body.family, set: voice.set, css: fontUrl(voice) },
+      voice: { id: voice.id, class: voice.class, says: voice.voice, display: voice.display.family, body: voice.body.family, loose: [...new Set([voice.display.family, voice.body.family])].filter((x) => LOOSE_FIGURES.has(x)), set: voice.set, css: fontUrl(voice) },
       ground: { id: ground.id, name: ground.name, says: ground.say, surface: ground.surface, hue, hueName: hueName(hue), accentHue: accent, tokens, pairs, moved: was },
       composition: { id: comp.id, name: comp.name, says: comp.say, phone: comp.phone, failsWhen: comp.fails },
       move: { id: move.id, says: move.say, failsWhen: move.fails }, motion: { id: motion.id, says: motion.say }, shape,

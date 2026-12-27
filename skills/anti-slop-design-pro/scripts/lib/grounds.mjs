@@ -36,7 +36,7 @@ export const GROUNDS = [
     make: (h, a) => ({ ground: { l: 0.27, c: 0.022, h }, surface: { l: 0.325, c: 0.026, h }, ink: { l: 0.95, c: 0.012, h }, accent: { l: 0.82, c: 0.12, h: a }, field: { l: 0.39, c: 0.032, h } }) },
   { id: 'daylight', name: 'Daylight desk', surface: 'white', tags: ['data', 'tool', 'finance', 'health', 'logistics', 'plain'], modes: ['operate', 'read'],
     say: 'Neutral, bright, undecorated; built for hours of use in a lit room.',
-    make: (h, a) => ({ ground: { l: 0.972, c: 0.004, h }, surface: { l: 1, c: 0, h }, ink: { l: 0.24, c: 0.02, h }, accent: { l: 0.48, c: 0.15, h: a }, field: { l: 0.93, c: 0.05, h } }) },
+    make: (h, a) => ({ ground: { l: 0.972, c: sun(h) > 0.1 ? 0 : 0.004, h }, surface: { l: 1, c: 0, h }, ink: { l: 0.24, c: 0.02, h }, accent: { l: 0.48, c: 0.15, h: a }, field: { l: 0.93, c: 0.05 + 0.09 * sun(h), h } }) },
 ];
 
 /** The three-part look every second-wave page lands on: cream paper, warm clay accent (and a serif, checked elsewhere). */

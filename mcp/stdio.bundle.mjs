@@ -7,10 +7,10 @@ var __export = (target, all2) => {
 };
 
 // mcp/stdio.mjs
-import { readFileSync as readFileSync3, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { readFileSync as readFileSync4, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join as join3 } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
 var __create = Object.create;
@@ -23513,6 +23513,7 @@ var PLEX = f("IBM Plex Sans", "wght@400..700");
 var ONEST = f("Onest", "wght@400..700");
 var LITERATA = f("Literata", "opsz,wght@7..72,400..700", "serif");
 var NEWSREADER = f("Newsreader", "opsz,wght@6..72,400..700", "serif");
+var LOOSE_FIGURES = /* @__PURE__ */ new Set(["Rokkitt", "Bagel Fat One", "Gloock", "Wix Madefor Display", "Wix Madefor Text", "Archivo Narrow", "Rozha One", "Hind", "Big Shoulders"]);
 var VOICES = [
   V(
     "wide-plate",
@@ -24064,7 +24065,7 @@ var GROUNDS = [
     tags: ["data", "tool", "finance", "health", "logistics", "plain"],
     modes: ["operate", "read"],
     say: "Neutral, bright, undecorated; built for hours of use in a lit room.",
-    make: (h, a) => ({ ground: { l: 0.972, c: 4e-3, h }, surface: { l: 1, c: 0, h }, ink: { l: 0.24, c: 0.02, h }, accent: { l: 0.48, c: 0.15, h: a }, field: { l: 0.93, c: 0.05, h } })
+    make: (h, a) => ({ ground: { l: 0.972, c: sun(h) > 0.1 ? 0 : 4e-3, h }, surface: { l: 1, c: 0, h }, ink: { l: 0.24, c: 0.02, h }, accent: { l: 0.48, c: 0.15, h: a }, field: { l: 0.93, c: 0.05 + 0.09 * sun(h), h } })
   }
 ];
 var isCream = (c) => c && c.l > 0.9 && c.c >= 6e-3 && c.c < 0.05 && c.h > 50 && c.h < 112;
@@ -24448,7 +24449,7 @@ function direct(b, log = []) {
     if (!hit) throw new Error(`Unknown ${what} "${id}". Known: ${list.map((x) => x.id).join(", ")}.`);
     return hit;
   };
-  const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === "code" ? tags2.has("code") : tags2.has("hardware") || tags2.has("transport"))) && !(mode === "operate" && ["display-heavy", "serif-contrast", "condensed", "variable-width", "pixel", "serif-heavy", "grotesk-wide"].includes(v.class)) && !(mode === "read" && ["display-heavy", "pixel", "variable-width"].includes(v.class)));
+  const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === "code" ? tags2.has("code") : tags2.has("hardware") || tags2.has("transport"))) && !(mode === "operate" && ["display-heavy", "serif-contrast", "condensed", "variable-width", "pixel", "serif-heavy", "grotesk-wide"].includes(v.class)) && !(mode === "operate" && LOOSE_FIGURES.has(v.body.family)) && !(mode === "read" && ["display-heavy", "pixel", "variable-width"].includes(v.class)));
   const fits = (v) => !["display-heavy", "rounded", "pixel"].includes(v.class) || v.tags.some((t) => tags2.has(t));
   const grounds = GROUNDS.filter((g) => g.modes ? g.modes.includes(mode) : mode !== "operate" || ["white-ink", "grey-card", "pale"].includes(g.id));
   const comps = COMPOSITIONS.filter((c) => c.modes.includes(mode) && c.needs.some((n) => material.includes(n)));
@@ -24496,7 +24497,7 @@ function direct(b, log = []) {
     const raw = ground.make(hue, accent), was = [["accent", raw.accent], ["field", raw.field]].filter(([, c]) => c && unmud(c).h !== c.h).map(([n, c]) => `${n} asked for hue ${Math.round(c.h)}; dark enough to read, that is olive or mud, so it became ${unmud(c).h}. For real yellow or amber use it as a bright ground: --pin ground=field,hue=${Math.round(c.h)}`);
     out.push({
       n: i + 1,
-      voice: { id: voice.id, class: voice.class, says: voice.voice, display: voice.display.family, body: voice.body.family, set: voice.set, css: fontUrl(voice) },
+      voice: { id: voice.id, class: voice.class, says: voice.voice, display: voice.display.family, body: voice.body.family, loose: [.../* @__PURE__ */ new Set([voice.display.family, voice.body.family])].filter((x) => LOOSE_FIGURES.has(x)), set: voice.set, css: fontUrl(voice) },
       ground: { id: ground.id, name: ground.name, says: ground.say, surface: ground.surface, hue, hueName: hueName(hue), accentHue: accent, tokens, pairs, moved: was },
       composition: { id: comp.id, name: comp.name, says: comp.say, phone: comp.phone, failsWhen: comp.fails },
       move: { id: move.id, says: move.say, failsWhen: move.fails },
@@ -24686,6 +24687,7 @@ function directText(r) {
     `${d.n}. ${d.voice.display} on ${d.ground.name}, ${d.composition.name}`,
     `   type         ${d.voice.id}: ${d.voice.says}. Body: ${d.voice.body}`,
     `   ground       ${d.ground.says} Hue ${d.ground.hue} (${d.ground.hueName}), accent ${d.ground.accentHue}`,
+    ...d.voice.loose?.length ? [`                note: digits in ${d.voice.loose.join(" and ")} do not line up in columns; set tables in ${d.voice.loose.includes(d.voice.body) ? "another face" : d.voice.body}`] : [],
     ...(d.ground.moved || []).map((x) => `                note: ${x}`),
     `   first screen ${d.composition.id}: ${d.composition.says}`,
     `                on a phone: ${d.composition.phone}`,
@@ -25034,9 +25036,10 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/:hover/.test(r.sel) && /card|tile|feature|item|panel/i.test(r.sel) && /translate(?:Y|3d)?\([^)]*-\d|scale\(1\.\d/i.test(r.body)) hit("hover-lift", r.at, r.sel);
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ""))) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
-      if (!/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
+      const stem = r.sel.split(/:focus/)[0].trim(), drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]/.test(q.sel) && /outline|box-shadow|border|background/.test(q.body));
+      if (!drawn && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
     }
-    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible/.test(css)) hit("focus-removed", r.at, r.sel);
+    if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
   }
   for (const m of css.matchAll(STOCK)) hit("stock-swatch", m.index, m[0]);
   if (/feTurbulence/i.test(markup)) hit("paper-grain", markup.search(/feTurbulence/i), "feTurbulence");
@@ -25404,8 +25407,8 @@ function addLog(entry, cwd = process.cwd()) {
 
 // skills/anti-slop-design-pro/scripts/lib/look.mjs
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
-import { existsSync as existsSync2, mkdirSync as mkdirSync2 } from "node:fs";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import { existsSync as existsSync2, mkdirSync as mkdirSync2, readFileSync as readFileSync3 } from "node:fs";
 import { resolve as resolve2, join as join2 } from "node:path";
 async function findPlaywright() {
   for (const base of [join2(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
@@ -26102,7 +26105,8 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
     const [m, ph, bare] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const findings = applyWaivers([...crash, ...judge(m, ph, bare)], { ...allow, ...said }).filter((f2) => RULE[f2.id]);
+    const source = url2.startsWith("file:") ? lintSource(readFileSync3(fileURLToPath(url2), "utf8"), "page.html").filter((f2) => RULE[f2.id].by === "static").map(({ waived, note, ...f2 }) => ({ ...f2, view: "source" })) : [];
+    const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f2) => RULE[f2.id]);
     return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
   } finally {
     await browser.close();
@@ -26253,7 +26257,7 @@ var project = {
     try {
       const r = await look(target, { out, allow: c.allow });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync3(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync4(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
@@ -26280,7 +26284,7 @@ var start = () => {
   serveStdio(() => createServer({ local: true, project }));
   console.error("anti-slop-design-pro: MCP server on stdio");
 };
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) start();
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath2(import.meta.url)) start();
 export {
   start
 };

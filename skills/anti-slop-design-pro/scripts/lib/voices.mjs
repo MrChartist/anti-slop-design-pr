@@ -12,6 +12,9 @@ const ONEST = f('Onest', 'wght@400..700');
 const LITERATA = f('Literata', 'opsz,wght@7..72,400..700', 'serif');
 const NEWSREADER = f('Newsreader', 'opsz,wght@6..72,400..700', 'serif');
 
+/** Faces whose digits have different widths even with tabular-nums, as measured in a browser. Columns of numbers will not line up. */
+export const LOOSE_FIGURES = new Set(['Rokkitt', 'Bagel Fat One', 'Gloock', 'Wix Madefor Display', 'Wix Madefor Text', 'Archivo Narrow', 'Rozha One', 'Hind', 'Big Shoulders']);
+
 export const VOICES = [
   V('wide-plate', 'grotesk-wide', f('Archivo', 'wdth,wght@62..125,400..900'), f('Archivo', 'wdth,wght@62..125,400..900'),
     'a machine plate: broad, flat, sure of its weight', ['trade', 'industrial', 'transport', 'bold', 'hardware'],

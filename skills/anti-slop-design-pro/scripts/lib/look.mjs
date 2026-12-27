@@ -1,14 +1,14 @@
 // Rendered engine: opens the page in Chromium and measures what a reader gets.
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
-import { existsSync, mkdirSync } from 'node:fs';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { RULE } from './rules.mjs';
 import { proseFindings, isStockCta, hasGluedArrow, dotChain, isFalseNumber, isTwoBeat, onlyEmoji, leadsWithEmoji, hasSparkle } from './copy.mjs';
 import { REFLEX_FACES, WORN_FACES } from './voices.mjs';
 import { isCream, isClay, isAiViolet } from './grounds.mjs';
 import { rgbToOklch, contrast, hueName, toHex } from './color.mjs';
-import { applyWaivers, waivers } from './lint.mjs';
+import { applyWaivers, waivers, lintSource } from './lint.mjs';
 
 export async function findPlaywright() {
   for (const base of [join(process.cwd(), 'x.js'), import.meta.url, '/x.js']) {
@@ -400,7 +400,9 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
     // On your own page a crash fails. On someone else's it may be this browser or the network, so it is only mentioned.
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(' | ')}`);
     const crash = crashes.size && mine ? [{ id: 'script-crash', count: crashes.size, sample: [...crashes].slice(0, 2).join(' | ') }] : [];
-    const findings = applyWaivers([...crash, ...judge(m, ph, bare)], { ...allow, ...said }).filter((f) => RULE[f.id]);
+    // Some faults, such as a removed focus ring, can only be read in the source. For a local file, read it as well.
+    const source = url.startsWith('file:') ? lintSource(readFileSync(fileURLToPath(url), 'utf8'), 'page.html').filter((f) => RULE[f.id].by === 'static').map(({ waived, note, ...f }) => ({ ...f, view: 'source' })) : [];
+    const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f) => RULE[f.id]);
     return { url, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
   } finally { await browser.close(); }
 }
