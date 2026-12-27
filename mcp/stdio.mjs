@@ -2,8 +2,8 @@
 // Local server: works on the project it is started in.
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { createServer } from './server.mjs';
 import { collect, lintFiles, readConfig, readLog, addLog } from '../skills/anti-slop-design-pro/scripts/lib/project.mjs';
@@ -16,6 +16,7 @@ import { designHere } from '../skills/anti-slop-design-pro/scripts/lib/designmd.
 import { keep, kept, keepText, keptText } from '../skills/anti-slop-design-pro/scripts/lib/keep.mjs';
 import { readLikes, addLike, worn, likeText, askText } from '../skills/anti-slop-design-pro/scripts/lib/like.mjs';
 import { readResearch, researchBrief } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
+import { searchPictures, takePicture, cutPicture, picturesText } from '../skills/anti-slop-design-pro/scripts/lib/pictures.mjs';
 import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 
@@ -39,6 +40,14 @@ const project = {
     if (!what) { const l = readLikes(); return { content: [{ type: 'text', text: l.length ? likeText(l) : askText(null) }] }; }
     const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f) => ({ type: 'image', data: readFileSync(f).toString('base64'), mimeType: /\.jpe?g$/i.test(f) ? 'image/jpeg' : /\.webp$/i.test(f) ? 'image/webp' : 'image/png' }));
     return { content: [...pics, { type: 'text', text: [likeText([e]), ...e.notes].join('\n\n') }] };
+  },
+  async pictures({ words, from, take, as, cut }) {
+    const say = (t, pics = []) => ({ content: [...pics.map((d) => ({ type: 'image', data: d, mimeType: 'image/png' })), { type: 'text', text: t }] });
+    if (take) { const r = await takePicture(take, { as }); return say(`Saved ${r.file}, with its credit in credits.json beside it: “${r.title}”, ${r.by}, ${r.licence}.`); }
+    if (cut) return say(`Cut: ${await cutPicture(cut)}. Look at its edge over the colour it will stand on.`);
+    if (!words) return say('Give one to three plain words for what to find.');
+    const r = await searchPictures(words, { from }); let pic = []; if (r.found.length) try { const { chromium } = await findPlaywright(), b = await chromium.launch(); try { const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); await p.goto(pathToFileURL(resolve(r.dir, 'sheet.html')).href, { waitUntil: 'load' }); pic = [(await p.screenshot({ fullPage: true })).toString('base64')]; } finally { await b.close(); } } catch { /* the list still helps */ }
+    return say(picturesText(r, words).replace(/antislop pictures take (\S+) --as <name>/g, 'take: $1'), pic);
   },
   async adopt(target, save) { const h = await adopt(target, { name: save }); if (save) { mkdirSync('.antislop/houses', { recursive: true }); writeFileSync(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}\n`); } return `${houseText(h)}\n\n${save ? `Saved as ${h.id}.` : 'Not saved.'}\n${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion })}`; },
   async stress(target) { return stressText(await stress(target)); },

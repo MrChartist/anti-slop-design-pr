@@ -1,0 +1,50 @@
+# Pictures
+
+Every picture here is CC0 or in the public domain: free to use, change and sell with, no credit owed. The people who made them are named because they made them.
+
+The photographs marked with a Wikimedia page were given to the public as CC0 before their first home changed its licence. NASA does not endorse this kit. They are samples: put your own subject there.
+
+| File | Picture | By | Licence | Where | What was done |
+|---|---|---|---|---|---|
+| `peak.webp` | Kirkjufell mountain | Ivars Krutainis | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61894908) | also `peak-front.webp`: the mountain without its sky |
+| `jelly.webp` | Jellyfish | Kanyon Bollinger | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62081918) | cut out |
+| `poppies.webp` | Red poppies under morning sun | corina ardeleanu | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61647413) | also `poppies-front.webp`: the flowers without their sky |
+| `poppy-close.webp` | Poppy | Cora Ortiz | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61814013) | made smaller |
+| `place-1.webp` | File:Red kayaks on a mountain lake.jpg | Faye Cornish | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=58793368) | made smaller |
+| `place-2.webp` | File:Great Sand Dunes National Park and Preserve, United States.jpg | Lionello DelPiccolo | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=58805598) | made smaller |
+| `place-3.webp` | Turquoise mountain lake | Volker Schnäbele | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61645387) | made smaller |
+| `place-4.webp` | Fog over the countryside | Ricardo Gomez Angel | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61882852) | made smaller |
+| `place-5.webp` | File:Boathouse on a mountain lake.jpg | Luca Bravo | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61911519) | made smaller |
+| `place-6.webp` | Making the Path | Nathan McBride | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61918714) | made smaller |
+| `place-7.webp` | Morning Fog at Lake Matheson | Jingwei Ke | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61881789) | made smaller |
+| `place-8.webp` | File:White mountain and purple sky.jpg | Ganapathy Kumar | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61915245) | made smaller |
+| `place-9.webp` | Sea of dunes | Chiara Ferroni | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61695155) | made smaller |
+| `painting.webp` | Distant View of Niagara Falls, 1830 | Thomas Cole | CC0 | [page](https://www.artic.edu/artworks/90048) | made smaller |
+| `saturn.webp` | So Far from Home | NASA/JPL-Caltech/Space Science Institute | Public domain (NASA; not for implying they endorse you) | [page](https://images.nasa.gov/details/PIA21345) | cut out |
+| `gallop.webp` | [Horse and Rider Galloping], 1883–86, printed 1887 | Eadweard Muybridge | CC0 | [page](https://www.metmuseum.org/art/collection/search/266441) | the twelve frames, cut out and put in a row |
+| `head-1.webp` | Portrait Head of a Noble or Official, 175–200 CE | Italy, Roman, Antonine period | CC0 | [page](https://clevelandart.org/art/1952.260) | cut out |
+| `head-2.webp` | Portrait Head of C. Cornelius Gallus (?), c. 30 BCE | Egypt, Greco-Roman period (332 BCE–395 CE), Roman empire (30 BCE–395 CE) | CC0 | [page](https://clevelandart.org/art/1966.20) | cut out |
+| `head-3.webp` | Portrait Bust of the Empress Claudia Octavia, 50–70 CE | Italy, Roman | CC0 | [page](https://clevelandart.org/art/1925.943) | cut out |
+| `plate-1.webp` | The Dragon Arum, Black Calla or Solomon's Lily, 1799–1807 | Robert John Thornton (British, 1768–1837) | CC0 | [page](https://clevelandart.org/art/1939.291) | made smaller |
+| `plate-2.webp` | The Botanical Magazine or Flower Garden Displayed:  Umbel-Flowering Bulb-Bearing Orange-Lily, 1807 | Thomas Curtis (British, 1846–1920) | CC0 | [page](https://clevelandart.org/art/1955.144) | made smaller |
+| `plate-3.webp` | The Temple of Flora, or Garden of Nature:  A Group of Auriculas, 1803 | Robert John Thornton (British, 1768–1837) | CC0 | [page](https://clevelandart.org/art/1949.415) | made smaller |
+| `plate-4.webp` | Pomona Britannica: No. 33 - Peaches, 1805, published 1812 | George Brookshaw (British, 1751–1823) | CC0 | [page](https://clevelandart.org/art/2020.166) | made smaller |
+| `plate-5.webp` | The American Cowslip, Plate 26, 1801 | Thomas Warner (English, active 1790–1828) | CC0 | [page](https://clevelandart.org/art/1952.213) | made smaller |
+| `plate-6.webp` | Lillium Pomponium (Turban Lily), plate 7 from Les Liliacées, 1802–16 | De Gouy (French, 1670–1830) | CC0 | [page](https://clevelandart.org/art/2020.164) | made smaller |
+| `plate-7.webp` | Pomona Britannica:  No. 17 - Plums, 1806 | George Brookshaw (British, 1751–1823) | CC0 | [page](https://clevelandart.org/art/1955.310) | made smaller |
+| `plate-8.webp` | Marigolds, single Anemone, Jasmine. . . ., c. 1680–95 | Jean-Baptiste I Monnoyer (French, c. 1636–1699) | CC0 | [page](https://clevelandart.org/art/1939.278) | made smaller |
+| `plate-9.webp` | The Blue Passion-flower, 1799–1807 | Robert John Thornton (British, 1768–1837) | CC0 | [page](https://clevelandart.org/art/1939.293) | made smaller |
+| `plate-10.webp` | The Botanical Magazine or Flower Garden Displayed:  White Cape - Coast Lily, 1806 | Sydenham Edwards (British, 1768–1819) | CC0 | [page](https://clevelandart.org/art/1955.142) | made smaller |
+| `plate-11.webp` | Pomona Britannica: No. 72 - Amicua (Melon), published 1812 | George Brookshaw (British, 1751–1823) | CC0 | [page](https://clevelandart.org/art/2020.167) | made smaller |
+| `plate-12.webp` | The Temple of Flora, or Garden of Nature:  The Pontic Rhododendron, 1799–1807 | Robert John Thornton (British, 1768–1837) | CC0 | [page](https://clevelandart.org/art/1951.276) | made smaller |
+| `plate-13.webp` | Pomona Britannica: No. 10 - Cherries, 1805, published 1812 | George Brookshaw (British, 1751–1823) | CC0 | [page](https://clevelandart.org/art/2020.168) | made smaller |
+| `plate-14.webp` | Large Flowering Sensitive Plant, Plate 16, 1799 | Joseph Constantine Stadler (German, active 1780–1822) | CC0 | [page](https://clevelandart.org/art/1955.479) | made smaller |
+| `thing-1.webp` | Violin, 1669 | Nicolò Amati (Cremona 1596–1684 Cremona) | CC0 | [page](https://www.metmuseum.org/art/collection/search/503057) | cut out |
+| `thing-2.webp` | Teapot, ca. 1790–1800 | Royal Porcelain Manufactory, Naples | CC0 | [page](https://www.metmuseum.org/art/collection/search/189018) | cut out |
+| `thing-3.webp` | Shoes, 1690–1710 | European | CC0 | [page](https://www.metmuseum.org/art/collection/search/156196) | cut out |
+| `thing-4.webp` | Pocket watch, 1820–21 | Robert Roskell | CC0 | [page](https://www.metmuseum.org/art/collection/search/199408) | cut out |
+| `thing-5.webp` | Vase, after 1885 | American | CC0 | [page](https://www.metmuseum.org/art/collection/search/9513) | cut out |
+| `thing-6.webp` | Helmet, ca. 1535 | German | CC0 | [page](https://www.metmuseum.org/art/collection/search/24667) | cut out |
+| `thing-7.webp` | Armchair, ca. 1860 | A. M. E. Fournier | CC0 | [page](https://www.metmuseum.org/art/collection/search/209222) | cut out |
+| `thing-8.webp` | Folding Fan with Scene of Figures in a Landscape, 19th century | unknown maker | CC0 | [page](https://www.metmuseum.org/art/collection/search/209659) | cut out |
+| `thing-9.webp` | Teapot, ca. 1752–55 | Chelsea Porcelain Manufactory | CC0 | [page](https://www.metmuseum.org/art/collection/search/208369) | cut out |

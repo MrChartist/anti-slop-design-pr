@@ -11,7 +11,7 @@ let pw; for (const from of [import.meta.url, '/']) try { pw = createRequire(from
 if (!pw) { console.error('Needs a browser: npm i -D playwright && npx playwright install chromium'); process.exit(2); }
 const only = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), 'parts-')), browser = await pw.chromium.launch();
 const DESK = { viewport: { width: 1100, height: 850 } }, PH = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
-const WEAR = { nav: { round: 7, mode: 'persuade', pins: { colours: 'full' } }, blocks: {}, buttons: { round: 0 }, first: {} };
+const WEAR = { nav: { round: 7, mode: 'persuade', pins: { colours: 'full' } }, blocks: {}, buttons: { round: 0 }, first: {}, heroes: { round: 2, pins: { colours: 'chord' } } };
 const jobs = [];
 for (const set of Object.keys(WEAR)) for (const f of readdirSync(new URL(`./${set}/`, import.meta.url))) {
   const got = (await import(`./${set}/${f}`)).default, file = f.replace('.mjs', '');
@@ -26,4 +26,4 @@ const one = async ([set, id, name, { clock, theme, ...o }, run], n) => {
   try { await p.goto(`file://${path}`); await p.waitForTimeout(150); await run(p, ok, c); } catch (e) { ok(e.message.split('\n').slice(0, 2).join(' '), false); } await c.close();
 };
 const queue = jobs.filter((j) => !only.length || only.includes(j[1])).map((j, n) => [j, n]); await Promise.all(Array.from({ length: 3 }, async () => { for (let q; (q = queue.shift());) await one(...q); }));
-await browser.close(); for (const b of bad) console.log(`FAIL ${b}`); console.log(`${good} checks hold, ${bad.length} do not, over ${new Set(jobs.map((j) => j[1])).size} parts`); process.exitCode = bad.length ? 1 : 0;
+await browser.close(); for (const b of bad) console.log(`FAIL ${b}`); console.log(`${good} checks hold, ${bad.length} do not, over ${new Set(jobs.filter((j) => !only.length || only.includes(j[1])).map((j) => j[1])).size} parts`); process.exitCode = bad.length ? 1 : 0;

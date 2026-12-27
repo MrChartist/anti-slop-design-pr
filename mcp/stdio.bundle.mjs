@@ -18,8 +18,8 @@ var __export = (target, all3) => {
 // skills/anti-slop-design-pro/scripts/lib/voices.mjs
 function fontUrl(voice) {
   const seen = /* @__PURE__ */ new Set();
-  const q = [voice.display, voice.body].filter((x) => !seen.has(x.family) && seen.add(x.family)).map((x) => `family=${x.family.replace(/ /g, "+")}${x.axes ? ":" + x.axes : ""}`);
-  return `https://fonts.googleapis.com/css2?${q.join("&")}&display=swap`;
+  const q2 = [voice.display, voice.body].filter((x) => !seen.has(x.family) && seen.add(x.family)).map((x) => `family=${x.family.replace(/ /g, "+")}${x.axes ? ":" + x.axes : ""}`);
+  return `https://fonts.googleapis.com/css2?${q2.join("&")}&display=swap`;
 }
 var V, f, HANKEN, PUBLIC, PLEX, ONEST, LITERATA, NEWSREADER, LOOSE_FIGURES, NO_RUPEE, VOICES, REFLEX_FACES, WORN_FACES;
 var init_voices = __esm({
@@ -706,8 +706,8 @@ function yaml(text2, odd = []) {
     while (stack2.at(-1)[0] >= at3) stack2.pop();
     const top = stack2.at(-1)[1];
     if (line.startsWith("- ")) {
-      const list = stack2.at(-1)[2] ||= [];
-      list.push(bare(line.slice(2)));
+      const list2 = stack2.at(-1)[2] ||= [];
+      list2.push(bare(line.slice(2)));
       continue;
     }
     const m = /^("[^"]+"|'[^']+'|[^:\s][^:]*):(?:\s+(.*))?$/.exec(line);
@@ -731,9 +731,9 @@ function parseDesign(text2) {
   for (const m of body.matchAll(/^```ya?ml[ \t]*\r?\n([\s\S]*?)^```/gm)) for (const [k, v] of Object.entries(yaml(m[1], odd))) t2[k] ??= v;
   const sections = {};
   for (const m of body.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^##[ \t]+(.+?)[ \t]*$\n([\s\S]*?)(?=^##[ \t]|(?![\s\S]))/gm)) sections[m[1]] = m[2].trim();
-  const get = (p) => p.split(".").reduce((o, k) => o?.[k], t2), real = (v, n = 0) => {
+  const get2 = (p) => p.split(".").reduce((o, k) => o?.[k], t2), real = (v, n = 0) => {
     const m = typeof v === "string" && /^\{([^}]+)\}$/.exec(v);
-    return m && n < 9 ? real(get(m[1]), n + 1) : v;
+    return m && n < 9 ? real(get2(m[1]), n + 1) : v;
   };
   const flat = (o, p = "") => Object.entries(o || {}).flatMap(([k, v]) => {
     const r = real(v);
@@ -750,19 +750,19 @@ function parseDesign(text2) {
 function fromDesign(text2, from = "DESIGN.md") {
   const { tokens: t2, colours: colours3, real, odd } = parseDesign(text2), notes2 = [];
   if (!colours3.length) return null;
-  const solid = (c) => hex(lch(c)), pick2 = (list, ...names) => {
+  const solid = (c) => hex(lch(c)), pick2 = (list2, ...names) => {
     for (const n of names) {
-      const hit = list.find(([k]) => n.test(k.split(".").pop()));
+      const hit = list2.find(([k]) => n.test(k.split(".").pop()));
       if (hit) return solid(hit[1]);
     }
     return null;
   };
-  const theme = (list) => {
-    const ground = pick2(list, /^(?:ground|background|bg|canvas|page|paper)$/, /^surface$/, /^neutral$/, /background|canvas/) || "#ffffff", deep = lch(ground).l < 0.5;
-    const ink2 = pick2(list, /^(?:ink|text|foreground|on-?background|on-?surface)$/, /^(?:text-primary|body)$/) || [...list].map(([, v]) => solid(v)).sort((a, b2) => contrast(b2, ground) - contrast(a, ground))[0], base = lch(ground);
-    const accent = pick2(list, /^accent$/, /^primary$/, /^(?:brand|action|cta|link)$/, /^(?:tertiary|secondary)$/) || ink2, live = lch(accent).c < 0.04 ? pick2(list, /^(?:accent|tertiary|brand|action|secondary)$/) || accent : accent;
-    const named = list.find(([, v]) => solid(v) === live)?.[0].split(".").pop(), on = (n) => pick2(list, new RegExp(`^on-?${n}$`), new RegExp(`^${n}-(?:ink|text|foreground|content)$`)), readable = (c) => contrast("#ffffff", c) >= contrast("#111111", c) ? "#ffffff" : "#111111";
-    const field = pick2(list, /^field$/, /^(?:primary|accent|secondary)-container$/, /^(?:secondary|tertiary)$/) || live, k = { ground, surface: pick2(list, /^(?:surface|card|surface-container|panel)$/) || ground, ink: ink2, muted: pick2(list, /^(?:muted|text-secondary|on-surface-variant|text-muted|secondary-text|subtle)$/) || hex({ ...lch(ink2), l: lch(ink2).l + (deep ? -0.22 : 0.24) }), line: pick2(list, /^(?:line|border|outline|outline-variant|divider|hairline)$/) || hex({ ...base, l: base.l + (deep ? 0.14 : -0.12), c: Math.min(0.02, base.c) }), accent: live, "accent-ink": on(named) || readable(live), field, "field-ink": on(list.find(([, v]) => solid(v) === field)?.[0].split(".").pop()) || readable(field) };
+  const theme = (list2) => {
+    const ground = pick2(list2, /^(?:ground|background|bg|canvas|page|paper)$/, /^surface$/, /^neutral$/, /background|canvas/) || "#ffffff", deep = lch(ground).l < 0.5;
+    const ink2 = pick2(list2, /^(?:ink|text|foreground|on-?background|on-?surface)$/, /^(?:text-primary|body)$/) || [...list2].map(([, v]) => solid(v)).sort((a, b2) => contrast(b2, ground) - contrast(a, ground))[0], base = lch(ground);
+    const accent = pick2(list2, /^accent$/, /^primary$/, /^(?:brand|action|cta|link)$/, /^(?:tertiary|secondary)$/) || ink2, live = lch(accent).c < 0.04 ? pick2(list2, /^(?:accent|tertiary|brand|action|secondary)$/) || accent : accent;
+    const named = list2.find(([, v]) => solid(v) === live)?.[0].split(".").pop(), on = (n) => pick2(list2, new RegExp(`^on-?${n}$`), new RegExp(`^${n}-(?:ink|text|foreground|content)$`)), readable = (c) => contrast("#ffffff", c) >= contrast("#111111", c) ? "#ffffff" : "#111111";
+    const field = pick2(list2, /^field$/, /^(?:primary|accent|secondary)-container$/, /^(?:secondary|tertiary)$/) || live, k = { ground, surface: pick2(list2, /^(?:surface|card|surface-container|panel)$/) || ground, ink: ink2, muted: pick2(list2, /^(?:muted|text-secondary|on-surface-variant|text-muted|secondary-text|subtle)$/) || hex({ ...lch(ink2), l: lch(ink2).l + (deep ? -0.22 : 0.24) }), line: pick2(list2, /^(?:line|border|outline|outline-variant|divider|hairline)$/) || hex({ ...base, l: base.l + (deep ? 0.14 : -0.12), c: Math.min(0.02, base.c) }), accent: live, "accent-ink": on(named) || readable(live), field, "field-ink": on(list2.find(([, v]) => solid(v) === field)?.[0].split(".").pop()) || readable(field) };
     if (k.surface === ground) k.surface = hex({ ...base, l: base.l + (deep ? 0.06 : -0.03) });
     for (const [a, b2, min] of PAIRS) if (contrast(k[a], k[b2]) < min) {
       const was = k[a], c = lch(was), up = lch(k[b2]).l < 0.55 ? 1 : -1, s = solve(c, k[b2], min + 0.05, up) ?? solve(c, k[b2], min + 0.05, -up);
@@ -823,8 +823,8 @@ var init_designmd = __esm({
     init_color();
     init_houses();
     bare = (v) => {
-      const s = v.trim(), q = /^(["'])(.*?)\1\s*(?:#.*)?$/.exec(s);
-      return q ? q[2] : s.replace(/\s+#.*$/, "").trim();
+      const s = v.trim(), q2 = /^(["'])(.*?)\1\s*(?:#.*)?$/.exec(s);
+      return q2 ? q2[2] : s.replace(/\s+#.*$/, "").trim();
     };
     px = (v, d) => {
       const n = parseFloat(v);
@@ -853,15 +853,15 @@ function houseIn(text2) {
   return null;
 }
 function house(id) {
-  const q = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q));
+  const q2 = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q2) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q2));
   if (hit) return hit;
-  for (const p of [String(id), `.antislop/houses/${q}.json`]) if (/\.json$/.test(p) && existsSync2(p)) return JSON.parse(readFileSync2(p, "utf8"));
+  for (const p of [String(id), `.antislop/houses/${q2}.json`]) if (/\.json$/.test(p) && existsSync2(p)) return JSON.parse(readFileSync2(p, "utf8"));
   if (/\.md$/i.test(String(id)) && existsSync2(String(id))) {
     const h = fromDesign(readFileSync2(String(id), "utf8"), String(id).split(/[\\/]/).pop());
     if (h) return h;
     throw new Error(`${id} names no colours, so there is nothing to wear.`);
   }
-  throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(", ")}. For any other company, read its site: antislop adopt https://\u2026 --save ${q.replace(/\W+/g, "-") || "name"}`);
+  throw new Error(`No house called "${id}". Known: ${HOUSES.map((h) => h.id).join(", ")}. For any other company, read its site: antislop adopt https://\u2026 --save ${q2.replace(/\W+/g, "-") || "name"}`);
 }
 function recolour(h, hue) {
   const turn = (t2) => {
@@ -1139,8 +1139,8 @@ var init_houses = __esm({
 
 // skills/anti-slop-design-pro/scripts/lib/stranger.mjs
 function says(text2, fact) {
-  const have = new Set(figures(text2)), need = figures(fact);
-  if (need.some((n) => !have.has(n))) return false;
+  const have2 = new Set(figures(text2)), need = figures(fact);
+  if (need.some((n) => !have2.has(n))) return false;
   const body = wordsOf(text2).map(stem), want = wordsOf(fact).map(stem);
   if (!want.length) return need.length > 0;
   const hit = want.filter((w) => body.some((b) => b.startsWith(w) || w.startsWith(b))).length;
@@ -1156,8 +1156,8 @@ function firstRead(m) {
       u.last = t2.y;
     } else joined.push({ ...t2, last: t2.y });
   }
-  const seen = /* @__PURE__ */ new Set(), list = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
-  return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
+  const seen = /* @__PURE__ */ new Set(), list2 = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
+  return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list2.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
 }
 function stranger(desk, phone, plain) {
   const d = firstRead(desk), p = firstRead(phone), out = { desktop: { loud: d.loud, acts: d.acts }, phone: { loud: p.loud, acts: p.acts } };
@@ -1551,18 +1551,18 @@ function lintSource(src, name = "input.html", opts = {}) {
   const rules = cssRules(css);
   const vars = {};
   for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
-  const resolve8 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve8(vars[k] ?? d ?? "", n + 1)) : v || "";
+  const resolve9 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k, d) => resolve9(vars[k] ?? d ?? "", n + 1)) : v || "";
   const isDoc = /<html\b|<!doctype/i.test(markup);
   const cls = T2.filter((t2) => t2.cls);
   for (const r of rules) {
-    const bg = resolve8(decl(r.body, "background(?:-image)?"));
+    const bg = resolve9(decl(r.body, "background(?:-image)?"));
     if (/gradient\(/i.test(bg)) {
       const violet2 = colours2(bg).filter(isAiViolet);
       if (violet2.length && colours2(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
     }
     if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
-    const sh = resolve8(decl(r.body, "box-shadow"));
+    const sh = resolve9(decl(r.body, "box-shadow"));
     if (sh) {
       for (const part of sh.split(/,(?![^(]*\))/)) {
         const px3 = (part.replace(COLOR, "").match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
@@ -1576,12 +1576,12 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit("glass-card", r.at, r.sel);
     const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
     if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
-      const c = colours2(resolve8(side[2]))[0];
+      const c = colours2(resolve9(side[2]))[0];
       if (!c || c.c > 0.05) hit("side-stripe", r.at, r.sel);
     }
-    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve8(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
+    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve9(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
     if (/feTurbulence|(?:grain|noise)[\w-]*\.(?:png|svg|webp|jpe?g)/i.test(r.body)) hit("paper-grain", r.at, r.sel);
-    const ff = resolve8(decl(r.body, "font-family") || decl(r.body, "font") || "");
+    const ff = resolve9(decl(r.body, "font-family") || decl(r.body, "font") || "");
     if (ff && /^(?:|.*[\s,>])(?:h1|h2)\b|display|headline|hero-title|\.h1\b/i.test(r.sel)) faceCheck(ff, r.at, r.sel);
     const tr = decl(r.body, "transition(?:-property)?");
     if (tr && /(?:^|,|\s)all(?:\s|,|$)/.test(tr)) hit("transition-all", r.at, r.sel);
@@ -1591,7 +1591,7 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ""))) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
       const stem2 = r.sel.split(/:focus/)[0].trim(), root = stem2.split(/\s/)[0];
-      const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && (q.sel.startsWith(stem2) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel) || /:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root));
+      const drawn = rules.some((q2) => q2 !== r && /:focus/.test(q2.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q2.body) && (q2.sel.startsWith(stem2) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q2.sel) || /:has\([^)]*:focus|:focus-within/.test(q2.sel) && q2.sel.split(/[\s:]/)[0] === root));
       if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem2) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
     }
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
@@ -1606,17 +1606,17 @@ function lintSource(src, name = "input.html", opts = {}) {
   const headed = rules.some((r) => /(?:^|[\s,])h1\b|display|headline/i.test(r.sel) && /font-family|(?:^|[;\s])font\s*:/i.test(r.body));
   if (!headed) {
     const body = rules.find((r) => /(?:^|[\s,])(?:body|html|:root)\b/.test(r.sel) && /font(?:-family)?\s*:/.test(r.body));
-    if (body) faceCheck(resolve8(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
+    if (body) faceCheck(resolve9(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
   }
-  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve8(v), src.indexOf(k), k);
+  for (const [k, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k)) faceCheck(resolve9(v), src.indexOf(k), k);
   for (const m of (script + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
     const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
     if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
   }
-  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve8(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve8(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
+  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve9(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve9(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
   if (pageBg && isCream(pageBg)) {
     const clay = colours2(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
-    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve8(decl(r.body, "font-family") || decl(r.body, "font") || "")));
+    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve9(decl(r.body, "font-family") || decl(r.body, "font") || "")));
     if (clay && serif) hit("cream-serif-clay", 0, "cream page, serif headings, clay accent");
   }
   for (const t2 of cls) {
@@ -1755,8 +1755,8 @@ function applyWaivers(findings, given) {
     return { ...f3, waived: why };
   });
 }
-function finish(list, src, at3, config2 = {}) {
-  const out = list.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
+function finish(list2, src, at3, config2 = {}) {
+  const out = list2.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
   return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
 }
 var hardEdge, EXT, STOCK, VIOLET_NAMES, VOID, lineAt, blank2, textOf, decl, COLOR, colours2, WAIVABLE_FLOOR;
@@ -1850,7 +1850,7 @@ function measure() {
     return v;
   };
   const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
-  const W = innerWidth, H = innerHeight;
+  const W = innerWidth, H2 = innerHeight;
   const els = [...document.body.querySelectorAll("*")].filter((e) => !e.closest("script,style,noscript,template,head")).slice(0, 6e3);
   const cs = /* @__PURE__ */ new Map(), box = /* @__PURE__ */ new Map();
   for (const e of els) {
@@ -1902,9 +1902,9 @@ function measure() {
     if (!n) return null;
     const r = document.createRange();
     r.selectNodeContents(n);
-    const q = [...r.getClientRects()].sort((a, b) => b.width - a.width)[0];
-    if (!q) return null;
-    let x0 = q.left, x1 = q.right, y0 = q.top, y1 = q.bottom;
+    const q2 = [...r.getClientRects()].sort((a, b) => b.width - a.width)[0];
+    if (!q2) return null;
+    let x0 = q2.left, x1 = q2.right, y0 = q2.top, y1 = q2.bottom;
     for (let p = e; p && cs.has(p); p = p.parentElement) {
       const c = window_(p);
       if (!c) continue;
@@ -1916,7 +1916,7 @@ function measure() {
     x0 = Math.max(x0, 0);
     x1 = Math.min(x1, W);
     if (x1 - x0 < 3 || y1 - y0 < 3) return null;
-    if (y0 >= 0 && y1 <= H) {
+    if (y0 >= 0 && y1 <= H2) {
       const top = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
       if (top && !e.contains(top) && !top.contains(e) && getComputedStyle(e).pointerEvents !== "none") return null;
     }
@@ -1974,7 +1974,7 @@ function measure() {
     if (!says2(e)) return false;
     let n = e.parentElement;
     while (n) {
-      if (plates.includes(n)) return !/^(?:dialog|fieldset|form)$/i.test(n.tagName) && box.get(n).h < H * 1.2 && box.get(e).w * box.get(e).h > 0.06 * box.get(n).w * box.get(n).h;
+      if (plates.includes(n)) return !/^(?:dialog|fieldset|form)$/i.test(n.tagName) && box.get(n).h < H2 * 1.2 && box.get(e).w * box.get(e).h > 0.06 * box.get(n).w * box.get(n).h;
       n = n.parentElement;
     }
     return false;
@@ -1984,15 +1984,15 @@ function measure() {
     const b = box.get(h), hs = parseFloat(cs.get(h).fontSize);
     let c = null;
     let p = h.previousElementSibling;
-    for (let n = h; !p && n.parentElement && box.has(n.parentElement) && box.get(n.parentElement).h < H; n = n.parentElement) p = n.previousElementSibling;
+    for (let n = h; !p && n.parentElement && box.has(n.parentElement) && box.get(n.parentElement).h < H2; n = n.parentElement) p = n.previousElementSibling;
     if (p && cs.has(p) && shown(p) && !srOnly(p) && !/^(?:nav|header|img|svg|picture|figure|video|button|time)$/i.test(p.tagName) && !p.querySelector("img,video,input,h1,h2,h3")) {
       const t2 = say(p), pb = box.get(p);
       const leafish = p.querySelector("*") ? [...p.querySelectorAll("*")].find((k) => own2(k)) || p : p;
       const s = cs.get(leafish) || cs.get(p);
       if (t2 && t2.length <= 60 && parseFloat(s.fontSize) <= Math.min(18, hs * 0.6) && b.y - (pb.y + pb.h) < 48 && b.y >= pb.y + pb.h - 4 && Math.abs(pb.x - b.x) < b.w) {
         const pill = [p, leafish, ...p.children].some((k) => {
-          const q = cs.get(k);
-          return q && parseFloat(q.borderTopLeftRadius) >= box.get(k).h / 2 - 1 && (rgba(q.backgroundColor)[3] > 0.02 || parseFloat(q.borderTopWidth) > 0) && box.get(k).h > 16 && box.get(k).w < 480;
+          const q2 = cs.get(k);
+          return q2 && parseFloat(q2.borderTopLeftRadius) >= box.get(k).h / 2 - 1 && (rgba(q2.backgroundColor)[3] > 0.02 || parseFloat(q2.borderTopWidth) > 0) && box.get(k).h > 16 && box.get(k).w < 480;
         });
         c = { t: t2, pill, h: say(h).slice(0, 60), link: !!p.closest("a") || !!p.querySelector("a,time") };
       }
@@ -2011,8 +2011,8 @@ function measure() {
     const k = [...p.children].filter((e) => box.has(e) && shown(e));
     if (k.length < 3 || k.length > 6) continue;
     const b = k.map((e) => box.get(e));
-    const row = b.filter((q) => Math.abs(q.y - b[0].y) < 6);
-    if (row.length < 3 || row.length > 5 || Math.max(...row.map((q) => q.w)) - Math.min(...row.map((q) => q.w)) > 8 || row[0].w < 130) continue;
+    const row = b.filter((q2) => Math.abs(q2.y - b[0].y) < 6);
+    if (row.length < 3 || row.length > 5 || Math.max(...row.map((q2) => q2.w)) - Math.min(...row.map((q2) => q2.w)) > 8 || row[0].w < 130) continue;
     const kin = k.slice(0, row.length);
     if (kin.every((e) => {
       const h = e.querySelector("h2,h3,h4,h5,strong,b");
@@ -2026,8 +2026,8 @@ function measure() {
     const b = box.get(e), s = cs.get(e);
     if (b.w >= 28 && b.w <= 80 && Math.abs(b.w - b.h) < 4 && parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02 && e.children.length === 1 && /^(?:svg|i|img)$/i.test(e.children[0].tagName) && !e.closest("a,button,nav")) {
       const next = heads.find((h) => {
-        const q = box.get(h);
-        return q.y >= b.y + b.h - 2 && q.y - (b.y + b.h) < 40 && Math.abs(q.x - b.x) < 60;
+        const q2 = box.get(h);
+        return q2.y >= b.y + b.h - 2 && q2.y - (b.y + b.h) < 40 && Math.abs(q2.x - b.x) < 60;
       });
       if (next) tiles.push(say(next).slice(0, 30));
     }
@@ -2069,12 +2069,12 @@ function measure() {
   for (const e of [document.body, ...boxes].filter((k) => k === document.body || box.get(k).w > 200 && box.get(k).h > 200)) {
     const r = e.getBoundingClientRect();
     if (soft(getComputedStyle(e), r.width, r.height)) surf.orbs.push(name(e));
-    for (const q of ["::before", "::after"]) {
-      const s = getComputedStyle(e, q);
+    for (const q2 of ["::before", "::after"]) {
+      const s = getComputedStyle(e, q2);
       if (s.content === "none") continue;
       const w = parseFloat(s.width) || 0, h = parseFloat(s.height) || 0;
       const bl = /blur\((\d+)/.exec(s.filter);
-      if (soft(s, w, h) || bl && +bl[1] >= 40 && w > 100) surf.orbs.push(name(e) + q);
+      if (soft(s, w, h) || bl && +bl[1] >= 40 && w > 100) surf.orbs.push(name(e) + q2);
     }
   }
   const chrome = boxes.some((e) => {
@@ -2098,11 +2098,11 @@ function measure() {
     if (b.w >= 24 && b.h >= 24) return false;
     if (e.tagName === "A" && cs.get(e).display === "inline") return false;
     if (/range|checkbox|radio/.test(e.type || "") && e.labels?.length) return false;
-    const q = box.get(e);
+    const q2 = box.get(e);
     return act.some((o) => {
       if (o === e || e.contains(o) || o.contains(e)) return false;
       const c = box.get(o);
-      return Math.hypot(c.x + c.w / 2 - q.x - q.w / 2, c.y + c.h / 2 - q.y - q.h / 2) < 24;
+      return Math.hypot(c.x + c.w / 2 - q2.x - q2.w / 2, c.y + c.h / 2 - q2.y - q2.h / 2) < 24;
     }) || b.h < 16;
   }).map((e) => `${name(e)} ${Math.round(box.get(e).w)}x${Math.round(box.get(e).h)}`);
   const de = document.documentElement;
@@ -2113,8 +2113,8 @@ function measure() {
   const pics = [...document.querySelectorAll("img,video,canvas,svg,figure")].filter((e) => box.has(e) && box.get(e).w > W * 0.22 && box.get(e).w < W * 0.7 && box.get(e).h > 160 && shown(e)).slice(0, 80);
   const beside = (h) => {
     const b = box.get(h), p = pics.find((e) => {
-      const q = box.get(e);
-      return !e.contains(h) && q.y < b.y + b.h + 160 && q.y + q.h > b.y - 40 && (q.x + q.w <= b.x + 4 || q.x >= b.x + Math.min(b.w, W * 0.3));
+      const q2 = box.get(e);
+      return !e.contains(h) && q2.y < b.y + b.h + 160 && q2.y + q2.h > b.y - 40 && (q2.x + q2.w <= b.x + 4 || q2.x >= b.x + Math.min(b.w, W * 0.3));
     });
     return p && (box.get(p).x < b.x ? "left" : "right");
   };
@@ -2131,7 +2131,7 @@ function measure() {
   let shown2 = 0;
   const object2 = (e) => {
     const b = box.get(e);
-    if (b.w * b.h < 0.08 * W * H || b.h > H * 1.2) return false;
+    if (b.w * b.h < 0.08 * W * H2 || b.h > H2 * 1.2) return false;
     if (/^figure$/i.test(e.tagName) || e.getAttribute("role") === "img") return true;
     return plates.includes(e) && !e.closest("form,dialog,nav,header,footer") && !e.querySelector("form,input:not([type=checkbox]),select,textarea") && e.querySelectorAll("*").length >= 8 && ![...e.parentElement?.children || []].some((k) => k !== e && plates.includes(k));
   };
@@ -2145,11 +2145,11 @@ function measure() {
   let vis = 0;
   for (const e of boxes) if (/^(?:img|video|canvas|picture|svg)$/i.test(e.tagName)) {
     const b = box.get(e);
-    if (b.y < H && b.w * b.h > 2e4) vis += b.w * Math.min(b.h, H - b.y);
+    if (b.y < H2 && b.w * b.h > 2e4) vis += b.w * Math.min(b.h, H2 - b.y);
   }
   return {
     W,
-    H,
+    H: H2,
     height: de.scrollHeight,
     grids,
     pillNav,
@@ -2191,8 +2191,8 @@ function measure() {
       return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0];
     })(),
     fills: Object.entries(fills).map(([k, a]) => ({ c: k.split(",").map(Number), a })),
-    picture: vis / (W * H),
-    pictureAll: shown2 / (W * H),
+    picture: vis / (W * H2),
+    pictureAll: shown2 / (W * H2),
     h1words: h1 ? say(h1).split(" ").length : 0,
     actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: [e, ...e.children].some((k) => cs.has(k) && rgba(cs.get(k).backgroundColor)[3] > 0.3) })),
     words: say(document.body),
@@ -2229,15 +2229,15 @@ async function readBehind({ png, boxes, top }) {
   return { px: px3, seen, vivid };
 }
 async function paint(page, m) {
-  const list = m.texts.filter((t2) => t2.ink);
-  if (!list.length) return;
+  const list2 = m.texts.filter((t2) => t2.ink);
+  if (!list2.length) return;
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
   const blank3 = await page.context().newPage();
   let seen = 0, vivid = 0;
   const slices = [];
   for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
   for (const top of slices) {
-    const mine = list.filter((t2) => !t2.px && t2.ink[1] >= top && t2.ink[1] + t2.ink[3] <= top + SLICE);
+    const mine = list2.filter((t2) => !t2.px && t2.ink[1] >= top && t2.ink[1] + t2.ink[3] <= top + SLICE);
     if (!mine.length) continue;
     const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: top, width: m.W, height: Math.min(SLICE, m.height - top) } })).toString("base64");
     const got = await blank3.evaluate(readBehind, { png, top, boxes: mine.map((t2) => t2.ink) });
@@ -2248,7 +2248,7 @@ async function paint(page, m) {
     vivid += got.vivid;
   }
   if (seen) m.vivid = vivid / seen;
-  for (const t2 of list) {
+  for (const t2 of list2) {
     if (!t2.px) continue;
     const row = t2.px.map((bg) => {
       const fg = bg.map((v, i) => t2.raw[i] * t2.raw[3] + v * (1 - t2.raw[3]));
@@ -2261,35 +2261,35 @@ async function paint(page, m) {
 function judge(m, phone, bare2) {
   const out = [];
   const hit = (id, sample, count = 1, view) => out.push({ id, count, sample: sample && String(sample).slice(0, 260), ...view ? { view } : {} });
-  const list = (a) => [...new Set(a)].slice(0, 3).join(" | ");
+  const list2 = (a) => [...new Set(a)].slice(0, 3).join(" | ");
   for (const [v, x] of [["desktop", m], ["phone", phone]]) {
     if (!x) continue;
     const bad = x.texts.filter((t2) => t2.fg && !t2.off && t2.raw[3] > 0.02 && /[\p{L}\p{N}]/u.test(t2.t)).map((t2) => ({ t: t2, r: t2.r })).filter(({ t: t2, r }) => r < (large(t2) ? 3 : 4.5) - 0.05);
-    if (bad.length) hit("low-contrast", list(bad.sort((a, b) => a.r - b.r).map(({ t: t2, r }) => `${t2.n} \u201C${t2.t.slice(0, 28)}\u201D ${r.toFixed(2)}:1 ${hx(t2.fg)} on ${hx(t2.bg)}`)), bad.length, v);
+    if (bad.length) hit("low-contrast", list2(bad.sort((a, b) => a.r - b.r).map(({ t: t2, r }) => `${t2.n} \u201C${t2.t.slice(0, 28)}\u201D ${r.toFixed(2)}:1 ${hx(t2.fg)} on ${hx(t2.bg)}`)), bad.length, v);
     if (x.wide) hit("sideways-scroll", `${x.wideBy}px too wide: ${x.wide.join(", ")}`, 1, v);
     const tiny = x.texts.filter((t2) => t2.size >= 2 && t2.size < 10.9 && t2.chars > 2 && !t2.off && new RegExp("\\p{L}{2}", "u").test(t2.t));
-    if (tiny.length) hit("tiny-text", list(tiny.map((t2) => `\u201C${t2.t.slice(0, 24)}\u201D ${t2.size.toFixed(1)}px`)), tiny.length, v);
+    if (tiny.length) hit("tiny-text", list2(tiny.map((t2) => `\u201C${t2.t.slice(0, 24)}\u201D ${t2.size.toFixed(1)}px`)), tiny.length, v);
   }
   for (const [v, x] of [["desktop", m], ["phone", phone]]) {
     const edge = (x?.texts || []).filter((t2) => t2.ink && !t2.off && t2.chars > 12 && t2.size <= 40 && t2.ink[0] <= 3 && t2.w > 60 && !/^skip to/i.test(t2.t));
-    if (edge.length >= 3) hit("text-on-edge", list(edge.map((t2) => `\u201C${t2.t.slice(0, 28)}\u201D`)), edge.length, v);
+    if (edge.length >= 3) hit("text-on-edge", list2(edge.map((t2) => `\u201C${t2.t.slice(0, 28)}\u201D`)), edge.length, v);
   }
-  if (phone?.small.length) hit("small-target", list(phone.small), phone.small.length, "phone");
-  if (m.unnamed.length) hit("unnamed-button", list(m.unnamed), m.unnamed.length);
-  if (m.fields.length) hit("unlabelled-field", list(m.fields), m.fields.length);
+  if (phone?.small.length) hit("small-target", list2(phone.small), phone.small.length, "phone");
+  if (m.unnamed.length) hit("unnamed-button", list2(m.unnamed), m.unnamed.length);
+  if (m.fields.length) hit("unlabelled-field", list2(m.fields), m.fields.length);
   if (bare2 && bare2.all > 200 && bare2.unseen > bare2.all * 0.25) hit("hidden-at-rest", `${Math.round(100 * bare2.unseen / bare2.all)}% of the text on the page is transparent with scripts off`);
   const { surf } = m;
   const vio = surf.gradients.filter((g) => g.stops.length > 1 && g.stops.some((c) => c[3] > 0.3 && isAiViolet(ok(c))));
-  if (vio.length) hit("ai-gradient", list(vio.map((g) => g.n)), vio.length);
+  if (vio.length) hit("ai-gradient", list2(vio.map((g) => g.n)), vio.length);
   const clip = m.texts.filter((t2) => t2.clip && /gradient/.test(t2.bgImage));
-  if (clip.length) hit("gradient-text", list(clip.map((t2) => t2.t)), clip.length);
-  if (surf.orbs.length) hit("glow-orb", list(surf.orbs), surf.orbs.length);
+  if (clip.length) hit("gradient-text", list2(clip.map((t2) => t2.t)), clip.length);
+  if (surf.orbs.length) hit("glow-orb", list2(surf.orbs), surf.orbs.length);
   const glow = surf.glow.filter((g) => ok(g.c).c > 0.09);
-  if (glow.length) hit("glow-shadow", list(glow.map((g) => g.n)), glow.length);
+  if (glow.length) hit("glow-shadow", list2(glow.map((g) => g.n)), glow.length);
   if (surf.glass >= 2) hit("glass-card", void 0, surf.glass);
   const st = surf.stripes.filter((s) => s.c[3] > 0.5 && ok(s.c).c > 0.06);
-  if (st.length) hit("side-stripe", list(st.map((s) => s.n)), st.length);
-  if (surf.hard.length >= 2) hit("kit-brutalism", list(surf.hard), surf.hard.length);
+  if (st.length) hit("side-stripe", list2(st.map((s) => s.n)), st.length);
+  if (surf.hard.length >= 2) hit("kit-brutalism", list2(surf.hard), surf.hard.length);
   const rad = Object.entries(surf.radii).map(([r, n]) => [+r, n]).sort((a, b) => b[1] - a[1]);
   const nr = rad.reduce((a, [, n]) => a + n, 0);
   if (nr >= 8 && surf.boxes >= 3 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit("uniform-radius", `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
@@ -2311,27 +2311,27 @@ function judge(m, phone, bare2) {
     const f3 = m.h1.face.replace(/ variable$|-variable$/, "").replace(/^__|_[0-9a-f]{6}$/g, "").replace(/_/g, " ");
     if (REFLEX_FACES.includes(f3)) hit("reflex-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
     else if (WORN_FACES.includes(f3)) hit("worn-face", `${f3} on \u201C${m.h1.t.slice(0, 40)}\u201D`);
-    if (m.h1.odd.length) hit("accent-word", list(m.h1.odd));
+    if (m.h1.odd.length) hit("accent-word", list2(m.h1.odd));
   }
   const brows = m.above.filter((a) => !a.link || a.pill);
   const pill = brows.find((a) => a.pill && a.first);
   if (pill) hit("hero-pill", pill.t);
   const eb = brows.filter((a) => a !== pill);
-  if (eb.length >= 2 || eb.some((a) => a.first)) hit("eyebrow", list(eb.map((a) => `\u201C${a.t}\u201D over \u201C${a.h}\u201D`)), eb.length);
+  if (eb.length >= 2 || eb.some((a) => a.first)) hit("eyebrow", list2(eb.map((a) => `\u201C${a.t}\u201D over \u201C${a.h}\u201D`)), eb.length);
   const caps = m.texts.filter((t2) => t2.caps && t2.track >= 0.04 && t2.size <= 15 && t2.chars > 2);
-  if (caps.length >= 3) hit("tracked-caps", list(caps.map((t2) => t2.t.slice(0, 30))), caps.length);
+  if (caps.length >= 3) hit("tracked-caps", list2(caps.map((t2) => t2.t.slice(0, 30))), caps.length);
   const mono = m.texts.filter((t2) => /mono|courier|consol|menlo/.test(t2.face) && !t2.code && t2.size < 18 && /[a-z]{3}/i.test(t2.t) && !/^[\d\s.,:%$€£₹+−-]+\w{0,4}$/.test(t2.t));
-  if (mono.length >= 4 && !/mono|courier|consol|menlo/.test(m.bodyFace || "")) hit("mono-costume", list(mono.map((t2) => t2.t.slice(0, 30))), mono.length);
-  if (m.trios.length) hit("card-trio", list(m.trios.map((t2) => t2.join(" / "))), m.trios.length);
-  if (m.tiles.length >= 2) hit("icon-tile", list(m.tiles), m.tiles.length);
-  if (m.nested.length >= 2) hit("nested-cards", list(m.nested), m.nested.length);
+  if (mono.length >= 4 && !/mono|courier|consol|menlo/.test(m.bodyFace || "")) hit("mono-costume", list2(mono.map((t2) => t2.t.slice(0, 30))), mono.length);
+  if (m.trios.length) hit("card-trio", list2(m.trios.map((t2) => t2.join(" / "))), m.trios.length);
+  if (m.tiles.length >= 2) hit("icon-tile", list2(m.tiles), m.tiles.length);
+  if (m.nested.length >= 2) hit("nested-cards", list2(m.nested), m.nested.length);
   const kpi = m.kpis.find((k) => k.y < m.H * 0.6 && k.n >= 3);
   if (kpi) hit("kpi-row", kpi.t.join(" / "));
   if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit("ruled-ledger", `${surf.hairlines} hairline rows outside a table`, 1);
   if (surf.dots >= 2) hit("status-dot", void 0, surf.dots);
   if (m.chrome) hit("fake-chrome");
-  if (m.grids.length) hit("grid-backdrop", list(m.grids), m.grids.length);
-  if (m.pillNav.length) hit("pill-nav", list(m.pillNav), m.pillNav.length);
+  if (m.grids.length) hit("grid-backdrop", list2(m.grids), m.grids.length);
+  if (m.pillNav.length) hit("pill-nav", list2(m.pillNav), m.pillNav.length);
   if (m.tiers.length) hit("stock-pricing", m.tiers[0].join(" / "));
   const side = m.heads.filter((x) => x.tag === "H2").map((x, i, all3) => !x.pic || i && x.y - all3[i - 1].y < 200 ? null : x.pic === "left" ? 1 : 0);
   let run = 1, best2 = 1;
@@ -2340,8 +2340,8 @@ function judge(m, phone, bare2) {
     best2 = Math.max(best2, run);
   }
   if (best2 >= 4) hit("zigzag", `${best2} sections in a row swap sides`, best2);
-  if (m.loops?.length) hit("no-reduced-motion", `still moving with reduced motion on: ${list(m.loops)}`, m.loops.length);
-  if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list(m.unseen)}`, m.unseen.length);
+  if (m.loops?.length) hit("no-reduced-motion", `still moving with reduced motion on: ${list2(m.loops)}`, m.loops.length);
+  if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list2(m.unseen)}`, m.unseen.length);
   const h = m.h1;
   if (h && /center/.test(h.align) && h.y < m.H * 0.6) {
     const near2 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
@@ -2352,18 +2352,18 @@ function judge(m, phone, bare2) {
   for (const a of stock) seen.add(a.t.toLowerCase().replace(/\W+$/, ""));
   if (seen.size >= 2) hit("two-cta", [...seen].slice(0, 4).join(" | "), stock.length);
   const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2);
-  if (arr.length >= 2) hit("glued-arrow", list(arr.map((a) => a.t)), arr.length);
+  if (arr.length >= 2) hit("glued-arrow", list2(arr.map((a) => a.t)), arr.length);
   const lines2 = m.texts;
   const dots = lines2.filter((t2) => dotChain(t2.t));
-  if (dots.length) hit("dot-meta", list(dots.map((t2) => t2.t)), dots.length);
+  if (dots.length) hit("dot-meta", list2(dots.map((t2) => t2.t)), dots.length);
   const num2 = lines2.filter((t2) => isFalseNumber(t2.t));
-  if (new Set(num2.map((t2) => t2.t)).size >= 2) hit("false-numbering", list(num2.map((t2) => t2.t)), num2.length);
+  if (new Set(num2.map((t2) => t2.t)).size >= 2) hit("false-numbering", list2(num2.map((t2) => t2.t)), num2.length);
   const two = m.heads.filter((x) => isTwoBeat(x.t));
-  if (two.length) hit("two-beat-heading", list(two.map((x) => x.t)), two.length);
+  if (two.length) hit("two-beat-heading", list2(two.map((x) => x.t)), two.length);
   const raw = lines2.filter((t2) => !t2.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t2.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t2.t)));
-  if (raw.length) hit("residue", list(raw.map((t2) => t2.t)), raw.length);
+  if (raw.length) hit("residue", list2(raw.map((t2) => t2.t)), raw.length);
   const em = lines2.filter((t2) => onlyEmoji(t2.t) || /^h\d$/.test(t2.tag) && leadsWithEmoji(t2.t));
-  if (em.length) hit("emoji-icon", list(em.map((t2) => t2.t)), em.length);
+  if (em.length) hit("emoji-icon", list2(em.map((t2) => t2.t)), em.length);
   if (lines2.some((t2) => hasSparkle(t2.t))) hit("ai-sparkle");
   if (/\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.test(m.words)) hit("logo-strip", /\b(?:trusted|loved|used) by\b.{0,60}/i.exec(m.words)[0]);
   for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
@@ -2416,14 +2416,14 @@ function boldness(m) {
   return { ...r, thin };
 }
 function finish2() {
-  const W = innerWidth, H = innerHeight, out = [], cx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const W = innerWidth, H2 = innerHeight, out = [], cx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   const els = [...document.body.querySelectorAll("*")].filter((e) => !e.closest('script,style,noscript,template,[aria-hidden="true"]')).slice(0, 6e3);
   const on = (e) => {
     const b = e.getBoundingClientRect();
     return b.width > 2 && b.height > 2 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
   };
   const words = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
-  const q = (e) => `\u201C${(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 36)}\u201D`;
+  const q2 = (e) => `\u201C${(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 36)}\u201D`;
   const cell = 20, cols = Math.ceil(W / cell), full = document.documentElement.scrollHeight, rows = Math.ceil(full / cell), grid = new Uint8Array(cols * rows);
   const mark = (r) => {
     for (let y = Math.max(0, Math.floor((r.top + scrollY) / cell)); y < Math.min(rows, Math.ceil((r.bottom + scrollY) / cell)); y++) for (let x = Math.max(0, Math.floor(r.left / cell)); x < Math.min(cols, Math.ceil(r.right / cell)); x++) grid[y * cols + x] = 1;
@@ -2465,9 +2465,9 @@ function finish2() {
       const c = g[i + 1];
       return c && c[2] === a[2] && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(a[5]) && new RegExp("\\p{Lu}|\\p{Ll}", "u").test(c[5]) && !/^(?:f|r|t)$/.test(a[5]) && c[0] - a[1] < size * 0.05 && meet(a, c);
     }).length;
-    if (n >= 2 && s.fontStyle === "normal" && !/script|cursive/i.test(s.fontFamily)) clash.push(q(e));
+    if (n >= 2 && s.fontStyle === "normal" && !/script|cursive/i.test(s.fontFamily)) clash.push(q2(e));
     const hit = g.find((a) => a[4] > size * 0.08 && g.some((b) => b[2] > a[2] + size * 0.5 && b[2] < a[2] + size * 1.6 && b[0] < a[1] - 1 && b[1] > a[0] + 1 && a[4] + b[3] > b[2] - a[2] + 1));
-    if (hit) tight.push(q(e));
+    if (hit) tight.push(q2(e));
   }
   for (const e of els) {
     if (!on(e)) continue;
@@ -2485,12 +2485,12 @@ function finish2() {
     if (/^(?:img|svg|canvas|video|input|select|textarea|button|iframe|picture)$/i.test(e.tagName) || (!clear || rim) && b.width < W * 0.9) mark(b);
     if (rects.length && (!clear || rim === 2) && !/^inline/.test(s.display) && b.width < W * 0.9 && !e.closest("svg,code,pre,input") && !/^skip /i.test(e.textContent.trim())) {
       const l = Math.min(...rects.map((r) => r.left)) - b.left, rt = b.right - Math.max(...rects.map((r) => r.right));
-      if (own2.map((n) => n.data).join("").trim().length > 5 && Math.min(l, rt) < 5 && Math.min(l, rt) > -2 && (l < 5 || /right|end/.test(s.textAlign))) jam.push(q(e));
+      if (own2.map((n) => n.data).join("").trim().length > 5 && Math.min(l, rt) < 5 && Math.min(l, rt) > -2 && (l < 5 || /right|end/.test(s.textAlign))) jam.push(q2(e));
     }
     if (/^(?:a|button|input|select)$/i.test(e.tagName) && b.left < W - 4 && b.right > W + 4 && b.width < W) {
       let roll = false;
       for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) && p !== document.body && p !== document.documentElement) roll = true;
-      if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q(e));
+      if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q2(e));
     }
   }
   if (W >= 1200) for (const box of document.querySelectorAll("*")) {
@@ -2511,7 +2511,7 @@ function finish2() {
     const s = getComputedStyle(e), b = e.getBoundingClientRect();
     if (on(e) && b.width < W * 0.9 && (!/^(?:transparent|rgba\(\d+, \d+, \d+, 0\))$/.test(s.backgroundColor) || s.backgroundImage !== "none" || /^(?:svg|img|canvas|video)$/i.test(e.tagName))) mark(b);
   }
-  for (const e of els) if (getComputedStyle(e).position === "sticky" && e.offsetHeight > H * 0.5 && e.parentElement.offsetHeight > e.offsetHeight * 1.3) {
+  for (const e of els) if (getComputedStyle(e).position === "sticky" && e.offsetHeight > H2 * 0.5 && e.parentElement.offsetHeight > e.offsetHeight * 1.3) {
     const b = e.parentElement.getBoundingClientRect();
     mark({ top: b.top, bottom: b.bottom, left: Math.max(0, b.left), right: b.right });
   }
@@ -2520,7 +2520,7 @@ function finish2() {
     if (h === "#" || /^javascript:/i.test(h)) return true;
     return /^#./.test(h) && h !== "#top" && !/^#[!/]/.test(h) && !document.getElementById(decodeURIComponent(h.slice(1))) && !document.getElementsByName(h.slice(1)).length;
   });
-  if (dead.length) out.push(`${dead.length} link${dead.length > 1 ? "s go" : " goes"} nowhere: ${[...new Set(dead.map(q))].slice(0, 3).join(", ")}`);
+  if (dead.length) out.push(`${dead.length} link${dead.length > 1 ? "s go" : " goes"} nowhere: ${[...new Set(dead.map(q2))].slice(0, 3).join(", ")}`);
   if (W < 500) {
     const wrap = [...document.querySelectorAll("a,button")].filter((e) => {
       if (!on(e) || e.children.length > 1 || e.closest("p,li p")) return false;
@@ -2536,7 +2536,7 @@ function finish2() {
         if (k.length > 1 && k.at(-1).top > k[0].top + 8 && k.every((z) => z.left >= 0 && z.right <= W + 4)) two = true;
       }
       return two;
-    }).map(q);
+    }).map(q2);
     if (wrap.length) out.push(`a short label breaks onto two lines: ${[...new Set(wrap)].slice(0, 3).join(", ")}`);
     const zoom = [...document.querySelectorAll("input,select,textarea")].filter((e) => on(e) && !/^(?:checkbox|radio|range|color|file|submit|button|image|reset)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16);
     if (zoom.length) out.push(`an iPhone will zoom in when ${zoom.length > 1 ? `these ${zoom.length} fields are` : "this field is"} tapped, because the text in ${zoom.length > 1 ? "them" : "it"} is under 16px: ${zoom.slice(0, 3).map((e) => e.name || e.id || e.type).join(", ")}`);
@@ -2557,7 +2557,7 @@ function finish2() {
     return m && m[4] !== "0" ? (0.21 * m[1] + 0.72 * m[2] + 0.07 * m[3]) / 255 : null;
   }, ground = lum(getComputedStyle(document.body).backgroundColor) ?? lum(getComputedStyle(document.documentElement).backgroundColor);
   if (ground !== null && ground < 0.2 && /^(?:normal|light)$/.test(getComputedStyle(document.documentElement).colorScheme) && [...document.querySelectorAll("input,select,textarea")].some(on)) out.push("the page is dark but does not say so: add color-scheme: dark, or fields and scrollbars may be drawn light");
-  const span = Math.min(rows, Math.floor(H * 0.85 / cell));
+  const span = Math.min(rows, Math.floor(H2 * 0.85 / cell));
   let gap = null;
   for (let y = 0; y + span <= rows; y += 2) {
     let n = 0;
@@ -2575,8 +2575,8 @@ function finish2() {
     return null;
   };
   const rules = [];
-  const walk = (list) => {
-    for (const r of list) {
+  const walk = (list2) => {
+    for (const r of list2) {
       if (r.selectorText) rules.push(r);
       if (r.cssRules?.length) walk(r.cssRules);
     }
@@ -2611,8 +2611,8 @@ function finish2() {
   if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
   if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
   const torn = els.filter((e) => words(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words(e).map((n) => n.data).join("")));
-  if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q))}. Set it to 0 for this language`);
-  if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
+  if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q2))}. Set it to 0 for this language`);
+  if (gap && gap[0] < 0.05 && full > H2 * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
 }
 function moving() {
@@ -2759,8 +2759,8 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
         }
         return { all: all3, unseen };
       }).catch(() => null);
-      const list = await page.evaluate(() => [...document.querySelectorAll("a,button,[role=button],summary,input,select")].slice(0, 400).map((e) => [e, getComputedStyle(e)]).filter(([e, s]) => s.transitionDuration !== "0s" && e.getBoundingClientRect().width > 8).map(([e, s]) => ({ n: (e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).trim().replace(/\s+/g, " ").slice(0, 28), prop: s.transitionProperty, dur: s.transitionDuration, delay: s.transitionDelay, ease: s.transitionTimingFunction }))).catch(() => []);
-      const late = list.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms);
+      const list2 = await page.evaluate(() => [...document.querySelectorAll("a,button,[role=button],summary,input,select")].slice(0, 400).map((e) => [e, getComputedStyle(e)]).filter(([e, s]) => s.transitionDuration !== "0s" && e.getBoundingClientRect().width > 8).map(([e, s]) => ({ n: (e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).trim().replace(/\s+/g, " ").slice(0, 28), prop: s.transitionProperty, dur: s.transitionDuration, delay: s.transitionDelay, ease: s.transitionTimingFunction }))).catch(() => []);
+      const late = list2.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms);
       if (late.length) faults.push(`${late.length === 1 ? "a control answers" : `${late.length} controls answer`} late: \u201C${late[0].n}\u201D is only half way after ${late[0].ms}ms. Aim for 70; start fast and land softly`);
       await ctx.close();
       return r;
@@ -2826,12 +2826,12 @@ function read() {
   };
   const add = (o, k, v) => {
     if (k) o[k] = (o[k] || 0) + v;
-  }, W = innerWidth, H = Math.min(document.documentElement.scrollHeight, innerHeight * 8);
+  }, W = innerWidth, H2 = Math.min(document.documentElement.scrollHeight, innerHeight * 8);
   const fills = {}, inks = {}, lines2 = {}, acts = {}, faces = {}, heads = [], sizes = {}, r1 = {}, r2 = {}, dur = {}, ease = {}, gaps = {}, shadows = {};
   for (const e of [document.body, ...document.body.querySelectorAll("*")].slice(0, 9e3)) {
     if (e.closest("svg,script,style,noscript,iframe")) continue;
     const s = getComputedStyle(e), b = e.getBoundingClientRect();
-    if (b.width < 2 || b.height < 2 || b.top + scrollY > H || s.visibility === "hidden" || +s.opacity < 0.1) continue;
+    if (b.width < 2 || b.height < 2 || b.top + scrollY > H2 || s.visibility === "hidden" || +s.opacity < 0.1) continue;
     const talk = e.closest('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i]');
     if (talk && !/^(?:BODY|HTML|MAIN)$/.test(talk.tagName) && talk.offsetHeight < innerHeight * 1.1) continue;
     const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px3(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
@@ -2887,7 +2887,7 @@ async function painted(page, ctx) {
 }
 function roles(m) {
   const notes2 = [], L = (c) => lch(c), area = m.fills.reduce((a, [, n]) => a + n, 0) || 1, ground = m.painted || (m.fills[0] && m.fills[0][1] > area * 0.5 ? m.fills[0][0] : m.page), dark = L(ground).l < 0.5;
-  const inks = m.inks.map(([c]) => c).filter(Boolean), seen = inks.filter((c) => contrast(c, ground) >= 7), ink2 = seen.slice(0, 3).sort((p, q) => contrast(q, ground) - contrast(p, ground))[0] || (dark ? "#f5f5f5" : "#1a1a1a");
+  const inks = m.inks.map(([c]) => c).filter(Boolean), seen = inks.filter((c) => contrast(c, ground) >= 7), ink2 = seen.slice(0, 3).sort((p, q2) => contrast(q2, ground) - contrast(p, ground))[0] || (dark ? "#f5f5f5" : "#1a1a1a");
   const muted = inks.find((c) => c !== ink2 && contrast(c, ground) < contrast(ink2, ground) * 0.8 && contrast(c, ground) >= 3 && L(c).c < 0.09) || hex({ ...L(ink2), l: L(ink2).l + (dark ? -0.22 : 0.24) });
   const surface = m.fills.map(([c]) => c).find((c) => c !== ground && Math.abs(L(c).l - L(ground).l) < 0.14 && L(c).c < 0.06) || hex({ ...L(ground), l: L(ground).l + (dark ? 0.06 : -0.03) });
   const score = {};
@@ -2978,15 +2978,15 @@ var init_adopt = __esm({
       const p = s.split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
       return { family: p[0], fallback: [...p.slice(1, 5).map((x) => /\s|\d/.test(x) && !GENERIC.test(x) ? `"${x}"` : x), ...p.some((x) => /^(?:sans-)?serif$/.test(x)) ? [] : [fallback]].filter((x, i, a) => a.indexOf(x) === i).join(", ") };
     };
-    near = (list, ok2) => list.map(([k, n]) => [+k, n]).filter(([k]) => ok2(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
+    near = (list2, ok2) => list2.map(([k, n]) => [+k, n]).filter(([k]) => ok2(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
   }
 });
 
 // mcp/stdio.mjs
-import { readFileSync as readFileSync11, writeFileSync as writeFileSync5, mkdirSync as mkdirSync6, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { readFileSync as readFileSync12, writeFileSync as writeFileSync6, mkdirSync as mkdirSync7, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join as join6 } from "node:path";
-import { fileURLToPath as fileURLToPath2 } from "node:url";
+import { join as join7, resolve as resolve8 } from "node:path";
+import { fileURLToPath as fileURLToPath2, pathToFileURL as pathToFileURL6 } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
 var __create = Object.create;
@@ -3735,16 +3735,16 @@ function cleanEnum(obj) {
 }
 function base64ToUint8Array(base642) {
   const binaryString = atob(base642);
-  const bytes = new Uint8Array(binaryString.length);
+  const bytes2 = new Uint8Array(binaryString.length);
   for (let i = 0; i < binaryString.length; i++) {
-    bytes[i] = binaryString.charCodeAt(i);
+    bytes2[i] = binaryString.charCodeAt(i);
   }
-  return bytes;
+  return bytes2;
 }
-function uint8ArrayToBase64(bytes) {
+function uint8ArrayToBase64(bytes2) {
   let binaryString = "";
-  for (let i = 0; i < bytes.length; i++) {
-    binaryString += String.fromCharCode(bytes[i]);
+  for (let i = 0; i < bytes2.length; i++) {
+    binaryString += String.fromCharCode(bytes2[i]);
   }
   return btoa(binaryString);
 }
@@ -3753,22 +3753,22 @@ function base64urlToUint8Array(base64url2) {
   const padding = "=".repeat((4 - base642.length % 4) % 4);
   return base64ToUint8Array(base642 + padding);
 }
-function uint8ArrayToBase64url(bytes) {
-  return uint8ArrayToBase64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
+function uint8ArrayToBase64url(bytes2) {
+  return uint8ArrayToBase64(bytes2).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
 function hexToUint8Array(hex2) {
   const cleanHex = hex2.replace(/^0x/, "");
   if (cleanHex.length % 2 !== 0) {
     throw new Error("Invalid hex string length");
   }
-  const bytes = new Uint8Array(cleanHex.length / 2);
+  const bytes2 = new Uint8Array(cleanHex.length / 2);
   for (let i = 0; i < cleanHex.length; i += 2) {
-    bytes[i / 2] = Number.parseInt(cleanHex.slice(i, i + 2), 16);
+    bytes2[i / 2] = Number.parseInt(cleanHex.slice(i, i + 2), 16);
   }
-  return bytes;
+  return bytes2;
 }
-function uint8ArrayToHex(bytes) {
-  return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+function uint8ArrayToHex(bytes2) {
+  return Array.from(bytes2).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 var Class = class {
   constructor(..._args) {
@@ -5445,14 +5445,14 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   const desc = Object.getOwnPropertyDescriptor(def, "shape");
   const sh = desc?.get ? desc.get.raw : def.shape ?? {};
   if (sh) {
-    const get = () => {
+    const get2 = () => {
       const newSh = { ...sh };
       Object.defineProperty(def, "shape", { value: newSh });
-      get.raw = newSh;
+      get2.raw = newSh;
       return newSh;
     };
-    get.raw = sh;
-    Object.defineProperty(def, "shape", { get });
+    get2.raw = sh;
+    Object.defineProperty(def, "shape", { get: get2 });
   }
   const _normalized = cached(() => normalizeDef(def));
   defineLazyInternal(inst, "propValues", (zod) => {
@@ -6526,7 +6526,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack2, resolve8) {
+function isRecursive(inst, stack2, resolve9) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -6536,7 +6536,7 @@ function isRecursive(inst, stack2, resolve8) {
   let result = NONE;
   const check = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack2, resolve8);
+      const answer = isRecursive(child, stack2, resolve9);
       if (answer > result)
         result = answer;
     }
@@ -6547,7 +6547,7 @@ function isRecursive(inst, stack2, resolve8) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve8) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve9) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -6611,7 +6611,7 @@ function isRecursive(inst, stack2, resolve8) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve8 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve9 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack2, false) : ASSUMED);
       break;
     }
@@ -8069,8 +8069,8 @@ var contributors = {
 function aggregateChecks(schema) {
   const agg = {};
   const def = schema._zod.def;
-  const list = schema._zod.traits.has("$ZodCheck") ? [schema, ...def.checks ?? []] : def.checks ?? [];
-  for (const ch of list)
+  const list2 = schema._zod.traits.has("$ZodCheck") ? [schema, ...def.checks ?? []] : def.checks ?? [];
+  for (const ch of list2)
     contributors[ch._zod.def.check]?.(agg, ch._zod.def);
   const bag = schema._zod.bag;
   if (bag.minimum !== void 0)
@@ -14871,14 +14871,14 @@ function inputRequiredRoundsExceededMessage(method, maxRounds) {
   return `Multi-round-trip request '${method}' still required input after ${maxRounds} rounds (inputRequired.maxRounds)`;
 }
 function sleep(ms, signal) {
-  return new Promise((resolve8, reject) => {
+  return new Promise((resolve9, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof SdkError ? signal.reason : new SdkError(SdkErrorCode.RequestTimeout, String(signal.reason)));
       return;
     }
     const timer = setTimeout(() => {
       signal?.removeEventListener("abort", onAbort);
-      resolve8();
+      resolve9();
     }, ms);
     const onAbort = () => {
       clearTimeout(timer);
@@ -15635,7 +15635,7 @@ var Protocol = class {
     const flowStartedAt = Date.now();
     let onAbort;
     let cleanupMessageId;
-    return new Promise((resolve8, reject) => {
+    return new Promise((resolve9, reject) => {
       const earlyReject = (error2) => {
         reject(error2);
       };
@@ -15710,7 +15710,7 @@ var Protocol = class {
             return;
           }
           validateStandardSchema(resultSchema, response.result).then((parseResult) => {
-            if (parseResult.success) resolve8(parseResult.data);
+            if (parseResult.success) resolve9(parseResult.data);
             else reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
           }, reject);
           return;
@@ -15738,7 +15738,7 @@ var Protocol = class {
             type: "result",
             result: response.result
           });
-          if (options?.allowInputRequired === true) return resolve8(manualInputRequiredValue(decoded));
+          if (options?.allowInputRequired === true) return resolve9(manualInputRequiredValue(decoded));
           const flow = {
             codec,
             request,
@@ -15751,7 +15751,7 @@ var Protocol = class {
             }, resultSchema, legOptions, acceptExtensionResultTypes)
           };
           const inputRequired$1 = decoded;
-          return resolve8(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
+          return resolve9(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
         }
         const result = decoded.result;
         validateStandardSchema(resultSchema, result).then((parseResult) => {
@@ -15760,7 +15760,7 @@ var Protocol = class {
               type: "result",
               result: response.result
             });
-            resolve8(parseResult.data);
+            resolve9(parseResult.data);
           } else {
             const error2 = new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`);
             scope?.end({
@@ -16511,11 +16511,11 @@ var ReadBuffer = class {
         return null;
       }
       const index = this._scanned + offset;
-      const bytes = this._buffer;
+      const bytes2 = this._buffer;
       this._length -= index + 1;
       this._scanned = 0;
       this._buffer = this._length > 0 ? this._buffer.subarray(index + 1) : void 0;
-      const line = bytes.toString("utf8", 0, index).replace(/\r$/, "");
+      const line = bytes2.toString("utf8", 0, index).replace(/\r$/, "");
       try {
         return deserializeMessage(line);
       } catch (error2) {
@@ -16681,15 +16681,15 @@ var PerRequestHTTPServerTransport = class {
     };
     if (isJSONRPCRequest(message)) {
       this._requestId = message.id;
-      let resolve8;
+      let resolve9;
       let reject;
       const promise = new Promise((promiseResolve, promiseReject) => {
-        resolve8 = promiseResolve;
+        resolve9 = promiseResolve;
         reject = promiseReject;
       });
       this._deferredResponse = {
         promise,
-        resolve: resolve8,
+        resolve: resolve9,
         reject,
         settled: false
       };
@@ -16834,10 +16834,10 @@ var PerRequestHTTPServerTransport = class {
   drained() {
     if (this.backlog() === 0) return Promise.resolve();
     if (this._drained === void 0) {
-      let resolve8;
+      let resolve9;
       this._drained = {
-        promise: new Promise((settle2) => resolve8 = settle2),
-        resolve: resolve8
+        promise: new Promise((settle2) => resolve9 = settle2),
+        resolve: resolve9
       };
     }
     return this._drained.promise;
@@ -19462,7 +19462,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, ref);
     const schOrFunc = root.refs[ref];
     if (schOrFunc) return schOrFunc;
-    let _sch = resolve8.call(this, root, ref);
+    let _sch = resolve9.call(this, root, ref);
     if (_sch === void 0) {
       const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
       const { schemaId } = this.opts;
@@ -19488,7 +19488,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
   function sameSchemaEnv(s1, s2) {
     return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
   }
-  function resolve8(root, ref) {
+  function resolve9(root, ref) {
     let sch;
     while (typeof (sch = this.refs[ref]) == "string") ref = sch;
     return sch || this.schemas[ref] || resolveSchema.call(this, root, ref);
@@ -20204,7 +20204,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     else if (typeof uri === "object") uri = parse3(serialize(uri, options), options);
     return uri;
   }
-  function resolve8(baseURI, relativeURI, options) {
+  function resolve9(baseURI, relativeURI, options) {
     const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
     const { parsed: baseParsed, malformedAuthorityOrPort: baseMalformed, malformedPercentEncoding: baseMalformedPercentEncoding, malformedSchemeSpecific: baseMalformedSchemeSpecific, malformedHost: baseMalformedHost, malformedScheme: baseMalformedScheme } = parseWithStatus(baseURI, schemelessOptions);
     const { parsed: relativeParsed, malformedAuthorityOrPort: relativeMalformed, malformedPercentEncoding: relativeMalformedPercentEncoding, malformedSchemeSpecific: relativeMalformedSchemeSpecific, malformedHost: relativeMalformedHost, malformedScheme: relativeMalformedScheme } = parseWithStatus(relativeURI, schemelessOptions);
@@ -20504,7 +20504,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   const fastUri = {
     SCHEMES: SCHEMES2,
     normalize,
-    resolve: resolve8,
+    resolve: resolve9,
     resolveComponent,
     equal,
     serialize,
@@ -24208,11 +24208,11 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     if (!f3) throw new Error(`Unknown format "${name}"`);
     return f3;
   };
-  function addFormats2(ajv, list, fs, exportName) {
+  function addFormats2(ajv, list2, fs, exportName) {
     var _a3;
     var _b;
     (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 || (_b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`);
-    for (const f3 of list) ajv.addFormat(f3, fs[f3]);
+    for (const f3 of list2) ajv.addFormat(f3, fs[f3]);
   }
   module.exports = exports = formatsPlugin;
   Object.defineProperty(exports, "__esModule", { value: true });
@@ -24351,11 +24351,11 @@ function coerceEmbeddedInputRequest(method, key, entry) {
 function syntheticElicitationId() {
   const webCrypto = globalThis.crypto;
   if (webCrypto?.randomUUID !== void 0) return webCrypto.randomUUID();
-  const bytes = new Uint8Array(16);
-  webCrypto.getRandomValues(bytes);
-  bytes[6] = bytes[6] & 15 | 64;
-  bytes[8] = bytes[8] & 63 | 128;
-  const hex2 = [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  const bytes2 = new Uint8Array(16);
+  webCrypto.getRandomValues(bytes2);
+  bytes2[6] = bytes2[6] & 15 | 64;
+  bytes2[8] = bytes2[8] & 63 | 128;
+  const hex2 = [...bytes2].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   return `${hex2.slice(0, 8)}-${hex2.slice(8, 12)}-${hex2.slice(12, 16)}-${hex2.slice(16, 20)}-${hex2.slice(20)}`;
 }
 function legacyShimFailure(method, message) {
@@ -26049,7 +26049,7 @@ var StdioServerTransport = class {
   }
   send(message) {
     if (this._closed) return Promise.reject(/* @__PURE__ */ new Error("StdioServerTransport is closed"));
-    return new Promise((resolve8, reject) => {
+    return new Promise((resolve9, reject) => {
       const json = serializeMessage(message);
       let settled = false;
       const onError = (error2) => {
@@ -26064,14 +26064,14 @@ var StdioServerTransport = class {
         settled = true;
         this._stdout.off("error", onError);
         this._stdout.off("drain", onDrain);
-        resolve8();
+        resolve9();
       };
       this._stdout.once("error", onError);
       if (this._stdout.write(json)) {
         if (settled) return;
         settled = true;
         this._stdout.off("error", onError);
-        resolve8();
+        resolve9();
       } else if (!settled) this._stdout.once("drain", onDrain);
     });
   }
@@ -26125,14 +26125,14 @@ var StdioConnectionChannel = class {
   */
   async whenRequestsAnswered(timeoutMs) {
     if (this._closed || this._pendingRequests.size === 0) return true;
-    return await new Promise((resolve8) => {
+    return await new Promise((resolve9) => {
       const waiter = () => {
         clearTimeout(timer);
-        resolve8(true);
+        resolve9(true);
       };
       const timer = setTimeout(() => {
         this._drainWaiters = this._drainWaiters.filter((pending) => pending !== waiter);
-        resolve8(false);
+        resolve9(false);
       }, timeoutMs);
       this._drainWaiters.push(waiter);
     });
@@ -26754,7 +26754,7 @@ function triple(fill, tokens, job = "") {
   return { fill, ink: on, text: hex(t2), name: hueName(c.h), job };
 }
 function colours(scheme, hue, accent, tokens, rand = () => 0.3) {
-  const list = OFFSETS[scheme.id] || [[0, null]], offs = list[Math.floor(rand() * list.length)], g = lch(tokens.ground), got = [];
+  const list2 = OFFSETS[scheme.id] || [[0, null]], offs = list2[Math.floor(rand() * list2.length)], g = lch(tokens.ground), got = [];
   offs.forEach((o, i) => {
     let h = o === null ? accent : (hue + o + 360) % 360;
     if (scheme.n <= 3 && violet(h) && i) h = h < 294 ? 262 : 330;
@@ -26771,7 +26771,7 @@ function states2(tokens) {
   const s = (h, c) => triple(hex({ l: dark ? 0.8 : 0.5, c, h }), tokens).text;
   return { good: s(150, 0.13), careful: s(72, 0.12), wrong: s(27, 0.18) };
 }
-var colourTokens = (list, st) => Object.fromEntries([...list.flatMap((c, i) => [[`color-${i + 1}`, c.fill], [`color-${i + 1}-ink`, c.ink], [`color-${i + 1}-text`, c.text]]), ...Object.entries(st)]);
+var colourTokens = (list2, st) => Object.fromEntries([...list2.flatMap((c, i) => [[`color-${i + 1}`, c.fill], [`color-${i + 1}-ink`, c.ink], [`color-${i + 1}-text`, c.text]]), ...Object.entries(st)]);
 
 // skills/anti-slop-design-pro/scripts/lib/uses.mjs
 var N = "https://www.nngroup.com/articles/";
@@ -27028,7 +27028,7 @@ function useOf(text2) {
   return USES.map((u) => [text2.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
 }
 function use(id) {
-  const q = String(id).toLowerCase().trim(), hit = USES.find((u) => u.id === q) || useOf(q);
+  const q2 = String(id).toLowerCase().trim(), hit = USES.find((u) => u.id === q2) || useOf(q2);
   if (hit) return hit;
   throw new Error(`No use called "${id}". Known: ${USES.map((u) => u.id).join(", ")}.`);
 }
@@ -27146,13 +27146,13 @@ function direct(b, log = [], habits = null) {
     const i = recent.findIndex((e) => e[key] === id);
     return i === -1 ? 0 : -6 / (i + 1) - 1;
   };
-  const pick2 = (list, key, taken2, bonus = () => 0) => {
-    const pool = list.filter((x) => !taken2.has(x.id));
-    return (pool.length ? pool : list).map((x) => [score(x, used(key, x.id) + bonus(x)), x]).sort((p, q) => q[0] - p[0])[0][1];
+  const pick2 = (list2, key, taken2, bonus = () => 0) => {
+    const pool = list2.filter((x) => !taken2.has(x.id));
+    return (pool.length ? pool : list2).map((x) => [score(x, used(key, x.id) + bonus(x)), x]).sort((p, q2) => q2[0] - p[0])[0][1];
   };
-  const pinned = (list, id, what) => {
-    const hit = list.find((x) => x.id === id);
-    if (!hit) throw new Error(`Unknown ${what} "${id}". Known: ${list.map((x) => x.id).join(", ")}.`);
+  const pinned = (list2, id, what) => {
+    const hit = list2.find((x) => x.id === id);
+    if (!hit) throw new Error(`Unknown ${what} "${id}". Known: ${list2.map((x) => x.id).join(", ")}.`);
     return hit;
   };
   const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === "code" ? tags2.has("code") : tags2.has("hardware") || tags2.has("transport"))) && !(mode === "operate" && ["display-heavy", "serif-contrast", "condensed", "variable-width", "pixel", "serif-heavy", "grotesk-wide"].includes(v.class)) && !(mode === "operate" && LOOSE_FIGURES.has(v.body.family)) && !(tags2.has("india") && (NO_RUPEE.has(v.display.family) || NO_RUPEE.has(v.body.family))) && !(mode === "read" && ["display-heavy", "pixel", "variable-width"].includes(v.class)));
@@ -27182,7 +27182,7 @@ function direct(b, log = [], habits = null) {
     if (hue === void 0) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
       const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
-      hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q) => q[0] - p[0])[0][1];
+      hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q2) => q2[0] - p[0])[0][1];
     }
     roll(`accent${i}`);
     let accent = pins.accent;
@@ -27406,13 +27406,11 @@ Look at these before acting on the report:
 var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  ${c.name}${c.broken.map((b) => `
           ${b}`).join("")}`).join("\n");
 
-// mcp/server.mjs
-init_houses();
-
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
 import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync } from "node:fs";
 var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync3(u));
-var FIELDS = ["id", "title", "use", "not", "motion", "keys"];
+var FIELDS = ["id", "title", "use", "not", "motion", "keys", "picture"];
+var PICTURES = DIR && new URL("../pictures/", DIR);
 var all;
 function components() {
   return all ??= readdirSync(DIR).filter((f3) => f3.endsWith(".html")).sort().map((f3) => {
@@ -27431,6 +27429,164 @@ var listText = () => components().map((c) => `${c.id}  ${c.title}
   use:    ${c.use}
   not:    ${c.not}
   motion: ${c.motion}`).join("\n\n");
+
+// skills/anti-slop-design-pro/scripts/lib/heroes.mjs
+var H = (id, name, o) => ({ id, name, ...o });
+var HEROES = [
+  H("behind", "The words stand behind something real", {
+    part: "hero-peak",
+    uses: ["travel", "local", "event"],
+    need: "one photograph with a clear outline against a plain sky or wall",
+    why: "Overlap is the oldest sign of depth there is. The words stop being a caption and become part of the place.",
+    build: "Three layers from one picture: the photograph, the words, the same photograph with the sky taken out. Place all three from the same numbers so they never slip. Measure the headline to the width.",
+    fails: "The outline hides so much that the word cannot be read. Cover the lower half of two letters, never a whole one.",
+    find: ["mountain lake", "lighthouse", "bridge fog", "lone tree hill"]
+  }),
+  H("between", "One thing passes through the letters", {
+    part: "hero-drift",
+    uses: ["event", "local", "portfolio"],
+    need: "one creature, cloth or object cut out with a soft edge",
+    why: "It is in front of one letter and behind the next, so the eye has to believe it is there.",
+    build: "The cut-out twice, once behind the words and once in front, the front one masked to the half that should come forward. Move both together. Take the ground colour from the photograph the thing came out of.",
+    fails: "A hard cut edge, or light that comes from a different side than the page suggests.",
+    find: ["jellyfish", "koi fish", "parrot", "silk fabric"]
+  }),
+  H("stare", "One object, worth staring at", {
+    part: "hero-cast",
+    uses: ["product", "local", "portfolio"],
+    need: "a sharp cut-out of one object, larger than feels polite",
+    why: "A single thing at that size says you know what matters here.",
+    build: "Flat colour ground, two short words either side at different heights, the object over their inner edges. Give the visitor one way to look closer.",
+    fails: "A stock photograph of a stranger. Use the thing, the maker\u2019s own hands, or nobody.",
+    find: ["met: marble head", "met: violin", "camera", "bread"]
+  }),
+  H("near", "It comes nearer when asked", {
+    part: "hero-planet",
+    uses: ["event", "product", "docs"],
+    need: "one very large, very sharp picture",
+    why: "The visitor makes the reveal happen, so it is theirs.",
+    build: "Three or four named distances as radio buttons, one picture, one scale. Say in a sentence what is seen at each.",
+    fails: "The picture goes soft at the closest step. Check it at twice the size you show.",
+    find: ["nasa: saturn", "nasa: mars", "watch movement macro"]
+  }),
+  H("enter", "The whole screen is a picture you can enter", {
+    part: "hero-painting",
+    uses: ["article", "event", "local"],
+    need: "a picture with four things in it worth finding, 2400px wide or more",
+    why: "It rewards staying, which almost nothing on a first screen does.",
+    build: "Full-bleed picture, a short headline where the picture is quiet, and buttons named after what they fly to. One sentence each, true and new.",
+    fails: "Captions that describe what anyone can see. Say what they could not know.",
+    find: ["chicago: landscape", "cleveland: harbour", "city from above"]
+  }),
+  H("ring", "Standing inside the collection", {
+    part: "hero-ring",
+    uses: ["listing", "portfolio", "product"],
+    need: "eight to twenty pictures of one kind, same shape",
+    why: "It shows there is a lot, and that each one is good, at the same moment.",
+    build: "A curved wall seen from inside: the ones at the edges are nearer and turned. Drag with momentum, stop square. Name the one in front.",
+    fails: "Fewer than eight, or pictures of different kinds. Then a plain row is better.",
+    find: ["cleveland: botanical print", "chicago: poster", "met: textile"]
+  }),
+  H("doors", "A row of doors, one always open", {
+    part: "hero-strips",
+    uses: ["listing", "travel", "local"],
+    need: "six to ten full pictures that survive being cut to a sliver",
+    why: "Every option is on the first screen and none of them is a menu item.",
+    build: "Strips that share the width; the chosen one takes most of it. On a phone they stack as slivers. The picture inside never slides.",
+    fails: "One option matters more than the rest; then it should simply be bigger.",
+    find: ["mountain lake", "interior room", "market food"]
+  }),
+  H("round", "Real things standing round the words", {
+    part: "hero-objects",
+    uses: ["listing", "local", "event"],
+    need: "seven or more objects cut out, lit from about the same side",
+    why: "Nothing explains a place full of things like the things.",
+    build: "Objects on a half-circle, words in the middle, one soft shadow under each. Turning it brings the next to the top and names it.",
+    fails: "Icons, logos or app tiles on the circle. That version has been made thousands of times.",
+    find: ["met: teapot", "met: shoes", "met: helmet", "met: folding fan"]
+  }),
+  H("in-place", "The product standing where it is used", {
+    part: "hero-field",
+    uses: ["landing", "dashboard"],
+    need: "a photograph of the real place with something in front that can overlap the window",
+    why: "It answers who it is for before anyone reads a word.",
+    build: "Back photograph, a live piece of the product, then grass, tools or a table edge cut from the same photograph over its lower edge. The window works.",
+    fails: "The place is only pretty. If the user does not stand there, use another idea.",
+    find: ["poppies sky", "workbench tools", "kitchen counter", "boat deck"]
+  }),
+  H("steps", "Stills that run", {
+    part: "hero-gallop",
+    uses: ["event", "article", "portfolio"],
+    need: "eight to twenty-four frames of one action from one place",
+    why: "The visitor sets the speed, so they look at it properly.",
+    build: "One strip of frames, moved in steps, with a speed control that goes down to nothing and a way to step by hand.",
+    fails: "A video would do. Use this only when slowing down shows something.",
+    find: ["met: muybridge", "your own phone, burst mode"]
+  }),
+  H("ask", "The first screen is the question", {
+    part: "hero-ask",
+    uses: ["booking", "landing", "checkout", "local"],
+    need: "a service that can answer from one line, and one quiet close-up",
+    why: "They came with something in mind. This is the only layout that lets them say it.",
+    build: "A question as the headline, one field, two or three examples that fill it in, an answer on the same screen. The picture has a calm side and the words sit on it.",
+    fails: "The field leads to a sign-up. Answer first.",
+    find: ["flower macro", "fabric close up", "fruit close up"]
+  }),
+  H("threshold", "One light in a dark place", {
+    uses: ["event", "local"],
+    need: "a real photograph of a doorway, a window or a lamp at night with room around it",
+    why: "The eye goes to the light by itself, so the words can be small.",
+    build: "Let the photograph be mostly dark. Words small, low, in the dark part. One warm colour, taken from the light, for the one action.",
+    fails: "A tiny figure in front of a glowing slab, for software. It was everywhere this year.",
+    find: ["doorway light night", "window evening", "tunnel light"]
+  }),
+  H("through", "The picture is inside the letters", {
+    uses: ["travel", "event", "portfolio"],
+    need: "one very short word and a picture that is recognised from pieces",
+    why: "The word and the picture arrive together.",
+    build: "A heavy, wide typeface, one word, background-clip on text, and the same picture carrying on in the panel beside or below so the letters look like holes.",
+    fails: "Thin type, or more than eight letters. Keep plain text underneath for when the picture is late.",
+    find: ["ocean waves", "crowd", "forest canopy"]
+  }),
+  H("works", "The machine, with the lid off", {
+    uses: ["docs", "landing", "dashboard"],
+    need: "a real process with five to eight named steps",
+    why: "People who will have to run it want to see how it fits together.",
+    build: "Photograph or draw the real parts from one angle, join them with lines that carry something through, and let a press stop it at any step.",
+    fails: "Boxes with nothing written on them joined by glowing wires.",
+    find: ["met: clock movement", "workshop tools flat lay"]
+  })
+];
+var DEFAULT_HERO = "The one to notice in your own work: a small pill, a centred line of eight words or so, a grey sentence, two buttons side by side, then a row of company logos. About half of the hundred were this, over a different background each time. A good picture carried some of them. It is not forbidden; it is what you get when nobody chose.";
+var hero = (id) => {
+  const h = HEROES.find((x) => x.id === id || x.part === id || x.part === `hero-${id}`);
+  if (!h) throw new Error(`No first screen called \u201C${id}\u201D. There are: ${HEROES.map((x) => x.id).join(", ")}.`);
+  return h;
+};
+var have = (h) => h.part && components().some((c) => c.id === h.part) ? h.part : null;
+var heroesList = () => `${HEROES.map((h) => `${h.id.padEnd(10)} ${h.name}${have(h) ? `  (${h.part})` : ""}`).join("\n")}
+
+One in full: antislop hero behind     How to make one nobody has: antislop hero new`;
+var heroText = (h) => [h.name, `  why it works   ${h.why}`, `  you need       ${h.need}`, `  how            ${h.build}`, `  goes wrong     ${h.fails}`, `  pictures       ${h.find.map((f3) => {
+  const [s, w] = f3.includes(": ") ? f3.split(": ") : ["photos", f3];
+  return `antislop pictures "${w}"${s === "photos" ? "" : ` --from ${s}`}`;
+}).join("\n                 ")}`, ...have(h) ? [`  working one    antislop component ${h.part}     its keys: ${component(h.part).keys}`] : ["  working one    none yet: build it from the lines above"]].join("\n");
+var MAKE = [
+  ["Say what is true only here", "One sentence about this business that would be false for the next one: the stove, the 1669 violin, the room that shuts at two. No sentence, no first screen yet; go back to the research."],
+  ["Name the thing", "The one physical thing in that sentence. A place, an object, a hand doing something, a plate, a page. If it is software, the thing is where it is used or what it changes, never a glow."],
+  ["Find it, really", '`antislop pictures "<the thing>"` looks through collections that give their pictures away. Look at twenty, not three. The owner\u2019s own photograph beats all of them; ask for it. A made picture is allowed when it shows no real person, place or product as if it had been photographed, and the page says so where it matters.'],
+  ["Write three, far apart", "Three first screens from three different lines of `antislop hero`, one sentence each. Cross out the one you thought of first. If two would look alike with the colours removed, they are one."],
+  ["Take it apart", "Cut the subject from its ground (`antislop pictures cut`), so something can pass behind. Take the ground colour from the picture. Two layers make depth; five make a mess."],
+  ["Give the visitor one thing to do", "Turn it, open it, slow it, ask it, come closer. It must show something they could not see before. If it only decorates, leave it out."],
+  ["Set the words last", "Four words or fewer, very large, or one plain sentence, small, where the picture is quiet. Never middling. Then one line of fact and one action named by its result."],
+  ["Look, at both sizes", "`antislop look`. On the phone it is a different picture, not a smaller one: crop again, move the words, check nothing covers a face or a whole letter."],
+  ["Ask the hard question", "Cover the name. Could a competitor use this tomorrow? Then change the thing, not the styling, and go round again. Two rounds is normal."]
+];
+var makeText = () => [`A first screen nobody else has`, "", ...MAKE.map(([a, b], i) => `${i + 1}. ${a}
+   ${b}`), "", DEFAULT_HERO].join("\n");
+
+// mcp/server.mjs
+init_houses();
 
 // skills/anti-slop-design-pro/scripts/lib/board.mjs
 var esc2 = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -27568,6 +27724,7 @@ var GUIDES = {
   ux: ["references/ux.md", "UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test."],
   feedback: ["references/feedback.md", "What people mean by \u201Cmake it pop\u201D, \u201Ccleaner\u201D, \u201Cmore premium\u201D: what to change first and what not to."],
   uses: ["references/uses.md", "Twenty kinds of page and screen: the visitor\u2019s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources."],
+  heroes: ["references/heroes.md", "First screens: fourteen ideas, what each needs, how it is built, how it fails, and the steps to make one nobody has."],
   houses: ["references/houses.md", "Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy."],
   apple: ["references/apple.md", "SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers."],
   product: ["references/product.md", "Apps, dashboards, tables, forms, states, AI and agent interfaces."],
@@ -27624,6 +27781,12 @@ function createServer({ local = false, project: project2 } = {}) {
     inputSchema: object({ kind: string2().max(200).optional().describe("An id such as booking, or a sentence about the page. Leave out for the list") }),
     annotations: readOnly
   }, async ({ kind }) => text(kind ? useText(use(kind)) : usesList()));
+  server.registerTool("antislop_hero", {
+    title: "First screens worth making",
+    description: "Ideas for a first screen that is not the centred headline with two buttons: why each works, what it needs, how to build it, how it fails, and a working one to take apart. Use before drawing any landing page or hero. \u201Cnew\u201D gives the steps for making one nobody has.",
+    inputSchema: object({ name: _enum(["new", ...HEROES.map((h) => h.id)]).optional().describe("Leave out for the list") }),
+    annotations: readOnly
+  }, async ({ name }) => text(!name ? heroesList() : name === "new" ? makeText() : heroText(hero(name))));
   server.registerTool("antislop_house", {
     title: "Look up a company\u2019s design language",
     description: `The design systems of ${HOUSES.map((h) => h.name.split(",")[0]).join(", ")}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for \u201CApple style\u201D, \u201Clike Google\u201D and so on, then pass the id as house to antislop_direct.`,
@@ -27667,9 +27830,9 @@ function createServer({ local = false, project: project2 } = {}) {
     inputSchema: object({ query: string2().max(80).describe("For example eyebrow, costume, contrast") }),
     annotations: readOnly
   }, async ({ query }) => {
-    const q = query.toLowerCase().trim();
-    const exact = RULES.filter((r) => r.id === q || r.family === q || r.layer === q);
-    const hit = exact.length ? exact : RULES.filter((r) => q.split(/\s+/).every((w) => `${r.id} ${r.tell} ${r.why} ${r.fix}`.toLowerCase().includes(w)));
+    const q2 = query.toLowerCase().trim();
+    const exact = RULES.filter((r) => r.id === q2 || r.family === q2 || r.layer === q2);
+    const hit = exact.length ? exact : RULES.filter((r) => q2.split(/\s+/).every((w) => `${r.id} ${r.tell} ${r.why} ${r.fix}`.toLowerCase().includes(w)));
     if (!hit.length) return text(`No rule mentions "${query}". Rules: ${ids(RULES)}`);
     return text(hit.map((r) => `${r.id} (${FAMILY[r.family]}${r.weight ? `, weight ${r.weight}` : ""})
 ${r.tell}
@@ -27708,6 +27871,12 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       inputSchema: object({ what: string2().max(400).optional().describe("apple, youtube, an address, or a path to a picture"), take: string2().max(80).optional().describe("colour, type, shape, motion, layout, feel; several with commas. Leave out for all"), why: string2().max(300).optional().describe("What they said they like") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
     }, async (e) => project2.like(e));
+    server.registerTool("antislop_pictures", {
+      title: "Find a real picture",
+      description: "Finds photographs, museum objects, prints and space pictures that are free to use (CC0 or public domain) and returns them side by side to look at. Choose with your eyes, then call again with take to save the large one with its credit, and cut to lift the subject off its background. Use before drawing, generating or leaving a grey box.",
+      inputSchema: object({ words: string2().max(120).optional().describe("One to three plain words: \u201Clighthouse\u201D, \u201Cmarble head\u201D"), from: _enum(["photos", "commons", "met", "chicago", "cleveland", "nasa"]).optional().describe("photos, commons: photographs. met, chicago, cleveland: museums. nasa: space"), take: string2().max(200).optional().describe("An id from the last search"), as: string2().max(60).optional().describe("File name for it"), cut: string2().max(400).optional().describe("Path of a picture to cut out") }),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
+    }, async (e) => project2.pictures(e));
     server.registerTool("antislop_adopt", {
       title: "Read a site\u2019s theme",
       description: "Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.",
@@ -27784,8 +27953,8 @@ function collect(paths, ignore = []) {
     if (!st) throw new Error(`Nothing at ${p}`);
     if (st.isDirectory()) {
       for (const n of readdirSync2(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join(p, n).includes(i))) {
-        const q = join(p, n);
-        if (statSync(q).isDirectory() || EXT.test(n)) walk(q);
+        const q2 = join(p, n);
+        if (statSync(q2).isDirectory() || EXT.test(n)) walk(q2);
       }
     } else out.push(p);
   };
@@ -27862,13 +28031,13 @@ function breakage() {
     return o;
   };
   function seen(e, b) {
-    let q = { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
+    let q2 = { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
     for (const p of [e, ...ancestors(e)]) {
       const c = window_(p);
       if (!c) continue;
-      q = { left: Math.max(q.left, c.left), right: Math.min(q.right, c.right), top: Math.max(q.top, c.top), bottom: Math.min(q.bottom, c.bottom) };
+      q2 = { left: Math.max(q2.left, c.left), right: Math.min(q2.right, c.right), top: Math.max(q2.top, c.top), bottom: Math.min(q2.bottom, c.bottom) };
     }
-    return { ...q, width: q.right - q.left, height: q.bottom - q.top };
+    return { ...q2, width: q2.right - q2.left, height: q2.bottom - q2.top };
   }
   const leaf = [...document.body.querySelectorAll("*")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !e.closest('svg,script,style,option,[aria-hidden="true"]') && e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && !srOnly(e));
   const cut = leaf.filter((e) => {
@@ -27886,14 +28055,14 @@ function breakage() {
   })).filter(([, r]) => r.width > 4 && r.height > 4);
   const over = [];
   for (let i = 0; i < rects.length && over.length < 6; i++) for (let j = i + 1; j < rects.length; j++) {
-    const [a, p] = rects[i], [b, q] = rects[j];
+    const [a, p] = rects[i], [b, q2] = rects[j];
     if (a === b || a.contains(b) || b.contains(a)) continue;
     if ([a, b].some((e) => {
       for (let n = e; n; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true;
       return false;
     })) continue;
-    const x = Math.min(p.right, q.right) - Math.max(p.left, q.left), y = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
-    if (x > 6 && y > Math.min(p.height, q.height) * 0.45) {
+    const x = Math.min(p.right, q2.right) - Math.max(p.left, q2.left), y = Math.min(p.bottom, q2.bottom) - Math.max(p.top, q2.top);
+    if (x > 6 && y > Math.min(p.height, q2.height) * 0.45) {
       over.push(`${name(a)} over ${name(b)}`);
       break;
     }
@@ -27989,8 +28158,8 @@ async function match(target, file = "DESIGN.md") {
   if (!existsSync8(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
   const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
-  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync7(file, "utf8")), have = colours3.map(([k, v]) => [k, lch(v)]);
-  if (!have.length) throw new Error(`${file} names no colours.`);
+  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync7(file, "utf8")), have2 = colours3.map(([k, v]) => [k, lch(v)]);
+  if (!have2.length) throw new Error(`${file} names no colours.`);
   const faces = new Set(Object.values(t2.typography || {}).flatMap((v) => typeof v === "object" ? [v, ...Object.values(v)] : []).map((v) => real(v?.fontFamily)).filter(Boolean).map((f3) => String(f3).split(",")[0].replace(/["']/g, "").trim().toLowerCase())), corners = Object.values(t2.rounded || {}).map((v) => parseFloat(real(v))).filter(Number.isFinite);
   const { chromium } = await findPlaywright(), b = await chromium.launch();
   let m;
@@ -28011,7 +28180,7 @@ async function match(target, file = "DESIGN.md") {
     } catch {
       continue;
     }
-    const near2 = have.map(([k, h]) => [k, far(c, h)]).sort((x, y) => x[1] - y[1])[0];
+    const near2 = have2.map(([k, h]) => [k, far(c, h)]).sort((x, y) => x[1] - y[1])[0];
     if (near2[1] > 0.02) out.push({ kind: "colour", value: hex(c), ...o, near: near2[0] });
   }
   if (faces.size) {
@@ -28132,7 +28301,7 @@ async function snap(target, { asked, when, shots }) {
       if (asked && !await p.locator(asked).count()) throw new Error(`Nothing on the page matches "${asked}".`);
       const r = await p.evaluate(read2, asked || "");
       await p.screenshot({ path: `${shots}-${size}.png`, fullPage: true });
-      await p.route("**/*", (q) => q.request().method() === "GET" && !q.request().isNavigationRequest() ? q.continue() : q.abort());
+      await p.route("**/*", (q2) => q2.request().method() === "GET" && !q2.request().isNavigationRequest() ? q2.continue() : q2.abort());
       const answers = LOCAL.test(url2) ? await p.evaluate(press).catch(() => ({})) : {};
       for (const [i, yes] of Object.entries(answers)) r.items[i].answers = yes;
       return [size, { ...r, threw: [...new Set(threw)] }];
@@ -28167,14 +28336,14 @@ function compare(before, after) {
       } else lost.push(x);
     }
     const areas = new Set(b.items.filter((x) => x.asked).map((x) => x.in)), ok2 = (x) => x.asked || areas.has(x.in) && !b.items.some((y) => y.in === x.in && !y.asked);
-    const add = (list, where, text2, mine) => {
+    const add = (list2, where, text2, mine) => {
       if (mine) {
         meant.add(where);
         return;
       }
-      const hit = list.find((l) => l.text === text2 && l.where === where);
+      const hit = list2.find((l) => l.text === text2 && l.where === where);
       if (hit) hit.sizes.add(size);
-      else list.push({ where, text: text2, sizes: /* @__PURE__ */ new Set([size]) });
+      else list2.push({ where, text: text2, sizes: /* @__PURE__ */ new Set([size]) });
     };
     for (const x of lost) add(x.kind === "control" ? broken : said, x.in, x.kind === "control" ? `\u201C${x.text}\u201D cannot be used any more: it is gone or hidden` : x.kind === "picture" ? `the picture \u201C${x.text}\u201D is gone` : `gone: \u201C${x.text}\u201D`, ok2(x));
     for (const x of left) add(said, x.in, `new ${x.kind === "words" ? "words" : x.kind}: \u201C${x.text}\u201D`, x.asked);
@@ -28251,8 +28420,8 @@ var DOORS = { youtube: "https://www.youtube.com/@YouTube/videos", spotify: "http
 var at = (cwd, f3 = FILE) => join4(cwd, f3);
 var PICTURE = /\.(?:png|jpe?g|webp)$/i;
 var known = (what) => {
-  const q = what.toLowerCase().trim();
-  return HOUSES.find((h) => h.id === q || new RegExp(`^(?:${h.aka})$`, "i").test(q));
+  const q2 = what.toLowerCase().trim();
+  return HOUSES.find((h) => h.id === q2 || new RegExp(`^(?:${h.aka})$`, "i").test(q2));
 };
 var readLikes = (cwd = process.cwd()) => {
   try {
@@ -28276,9 +28445,9 @@ function partsIn(text2) {
 function doorOf(what) {
   if (/^(?:https?|file):/.test(what)) return what;
   if (existsSync10(resolve7(what))) return resolve7(what);
-  const q = what.toLowerCase().trim(), h = known(what), key = h?.id || q.replace(/^www\./, "").replace(/\.com$/, "");
+  const q2 = what.toLowerCase().trim(), h = known(what), key = h?.id || q2.replace(/^www\./, "").replace(/\.com$/, "");
   if (DOORS[key]) return DOORS[key];
-  if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q)) return `https://${q}`;
+  if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q2)) return `https://${q2}`;
   throw new Error(`I do not know where to see "${what}". Give the address, or a picture of it.`);
 }
 async function photograph(url2, base) {
@@ -28394,6 +28563,140 @@ ${r.sections["So we will"]?.length ? `Decided: ${r.sections["So we will"].slice(
 `;
 }
 
+// skills/anti-slop-design-pro/scripts/lib/pictures.mjs
+import { mkdirSync as mkdirSync6, writeFileSync as writeFileSync5, readFileSync as readFileSync11, existsSync as existsSync12 } from "node:fs";
+import { join as join6 } from "node:path";
+var UA = { "user-agent": "on-purpose-design-kit/1.0" };
+var nap = (ms) => new Promise((r) => {
+  setTimeout(r, ms);
+});
+var get = async (url2, again = true) => {
+  const r = await fetch(url2, { headers: UA, signal: AbortSignal.timeout(2e4) });
+  if (r.status === 429 && again) {
+    await nap(Math.min(40, Number(r.headers.get("retry-after")) || 15) * 1e3);
+    return get(url2, false);
+  }
+  if (!r.ok) throw new Error(`${new URL(url2).host} answered ${r.status}`);
+  const d = await r.json();
+  if (d?.error) throw new Error(`${new URL(url2).host}: ${d.error.info || d.error.code || "could not search"}`);
+  return d;
+};
+var q = encodeURIComponent;
+var wiki = (url2, w, has) => {
+  const m = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/(.\/..)\/(.+)$/.exec(url2 || "");
+  return !m ? null : w >= has ? url2 : `${m[1]}/thumb/${m[2]}/${m[3]}/${w}px-${m[3]}`;
+};
+var SOURCES = {
+  photos: { say: "photographs people gave away (StockSnap, Flickr, Wikimedia and others, through Openverse)", async find(words, n, o) {
+    const r = await get(`https://api.openverse.org/v1/images/?q=${q(words)}&license=${o.credit ? "cc0,pdm,by" : "cc0,pdm"}&page_size=${Math.min(20, n)}&page=${o.page || 1}${o.wide ? "&aspect_ratio=wide" : ""}${o.from ? `&source=${q(o.from)}` : ""}&size=large&mature=false`);
+    return r.results.map((x) => ({ id: `photos:${x.id}`, title: x.title || "Untitled", by: x.creator || "unknown", licence: x.license === "by" ? `CC BY ${x.license_version}` : x.license === "cc0" ? "CC0" : "Public domain", page: x.foreign_landing_url, small: wiki(x.url, 330, x.width) || x.thumbnail, large: wiki(x.url, 1920, x.width) || x.url, w: x.width, h: x.height, from: x.source }));
+  } },
+  commons: { say: "photographs on Wikimedia Commons marked CC0", async find(words, n, o) {
+    const r = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=${Math.min(40, n * 2)}&gsroffset=${((o.page || 1) - 1) * n * 2}&gsrsearch=${q(`${words} haswbstatement:P275=Q6938433 filetype:bitmap filew:>1800`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=330`);
+    const plain = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&\w+;/g, " ").replace(/\s+/g, " ").trim();
+    return Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index).map((x) => [x, x.imageinfo?.[0]]).filter(([, i]) => i && /CC0|public domain/i.test(i.extmetadata?.LicenseShortName?.value) && (!o.wide || i.width > i.height)).slice(0, n).map(([x, i]) => ({ id: `commons:${x.pageid}`, title: x.title.replace(/^File:|\.\w+$/g, ""), by: plain(i.extmetadata.Artist?.value).slice(0, 80) || "unknown", licence: "CC0", page: `https://commons.wikimedia.org/w/index.php?curid=${x.pageid}`, small: i.thumburl, large: wiki(i.url, 1920, i.width) || i.url, w: i.width, h: i.height, from: "Wikimedia Commons" }));
+  } },
+  met: { say: "The Met, New York: sculpture, armour, costume, prints", async find(words, n) {
+    const r = await get(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isPublicDomain=true&limit=${n * 2}&q=${q(words)}`), all3 = await Promise.all((r.objectIDs || []).slice(0, n * 2).map((id) => get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => null)));
+    return all3.filter((x) => x?.isPublicDomain && x.primaryImage).slice(0, n).map((x) => ({ id: `met:${x.objectID}`, title: `${x.title}, ${x.objectDate}`, by: x.artistDisplayName || x.culture || "unknown maker", licence: "CC0", page: x.objectURL, small: x.primaryImageSmall, large: x.primaryImage, from: "The Metropolitan Museum of Art" }));
+  } },
+  chicago: { say: "Art Institute of Chicago: paintings, prints, textiles", async find(words, n) {
+    const r = await get(`https://api.artic.edu/api/v1/artworks/search?q=${q(words)}&query[term][is_public_domain]=true&limit=${n}&fields=id,title,artist_title,date_display,image_id,thumbnail`);
+    return r.data.filter((x) => x.image_id).map((x) => ({ id: `chicago:${x.id}`, title: `${x.title}, ${x.date_display}`, by: x.artist_title || "unknown maker", licence: "CC0", page: `https://www.artic.edu/artworks/${x.id}`, small: `https://www.artic.edu/iiif/2/${x.image_id}/full/400,/0/default.jpg`, large: `https://www.artic.edu/iiif/2/${x.image_id}/full/1686,/0/default.jpg`, w: x.thumbnail?.width, h: x.thumbnail?.height, from: "Art Institute of Chicago" }));
+  } },
+  cleveland: { say: "Cleveland Museum of Art: large, sharp files of everything", async find(words, n) {
+    const r = await get(`https://openaccess-api.clevelandart.org/api/artworks/?q=${q(words)}&cc0=1&has_image=1&limit=${n}`);
+    return r.data.map((x) => ({ id: `cleveland:${x.id}`, title: `${x.title}, ${x.creation_date}`, by: x.creators?.[0]?.description || x.culture?.[0] || "unknown maker", licence: "CC0", page: x.url, small: x.images?.web?.url, large: x.images?.print?.url || x.images?.web?.url, w: +x.images?.print?.width, h: +x.images?.print?.height, from: "The Cleveland Museum of Art" }));
+  } },
+  nasa: { say: "NASA: planets, the Earth from above, people in suits", async find(words, n) {
+    const r = await get(`https://images-api.nasa.gov/search?media_type=image&page_size=${n}&q=${q(words)}`);
+    return r.collection.items.slice(0, n).map((x) => {
+      const d = x.data[0], s = x.links?.find((l) => l.rel === "preview")?.href;
+      return { id: `nasa:${d.nasa_id}`, title: d.title, by: d.photographer || d.secondary_creator || d.center || "NASA", licence: "Public domain (NASA; not for implying they endorse you)", page: `https://images.nasa.gov/details/${q(d.nasa_id)}`, small: s, large: s?.replace(/~(thumb|small|medium)/, "~large"), full: s?.replace(/~(thumb|small|medium)/, "~orig"), from: "NASA" };
+    }).filter((x) => x.small);
+  } }
+};
+async function findPictures(words, { from = "photos", n = 12, ...o } = {}) {
+  const names = from === "all" ? Object.keys(SOURCES) : from.split(","), bad = names.find((x) => !SOURCES[x]);
+  if (bad) throw new Error(`No source called ${bad}. There are: ${Object.keys(SOURCES).join(", ")}, or all.`);
+  const got = await Promise.allSettled(names.map((s) => SOURCES[s].find(words, n, { ...o, from: o.site })));
+  if (from === "photos" && !got[0].value?.length) {
+    try {
+      const more = await SOURCES.commons.find(words, n, o);
+      if (more.length) return { found: more, failed: [] };
+    } catch (e) {
+      return { found: [], failed: [got[0].reason && `photos: ${got[0].reason.message}`, `commons: ${e.message}`].filter(Boolean) };
+    }
+  }
+  return { found: got.flatMap((g) => g.value || []), failed: got.map((g, i) => g.reason && `${names[i]}: ${g.reason.message}`).filter(Boolean) };
+}
+var HOME = ".antislop/pictures";
+var slug2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "picture";
+var list = (f3) => existsSync12(f3) ? JSON.parse(readFileSync11(f3, "utf8")) : [];
+var bytes = async (url2, max = 4e7) => {
+  const r = await fetch(url2, { headers: UA, signal: AbortSignal.timeout(9e4) });
+  if (!r.ok) throw new Error(`${new URL(url2).host} answered ${r.status}`);
+  const type = r.headers.get("content-type") || "";
+  if (!/^image\/(jpeg|png|webp|tiff)/.test(type)) throw new Error(`That was ${type || "not a picture"}, not a picture.`);
+  const b = Buffer.from(await r.arrayBuffer());
+  if (b.length > max) throw new Error(`That picture is ${Math.round(b.length / 1e6)} MB.`);
+  return { b, ext: /png/.test(type) ? "png" : /webp/.test(type) ? "webp" : /tiff/.test(type) ? "tif" : "jpg" };
+};
+async function searchPictures(words, o = {}) {
+  const r = await findPictures(words, o), name = slug2(`${words}-${o.from || "photos"}`), dir = join6(HOME, name);
+  mkdirSync6(dir, { recursive: true });
+  const queue = r.found.map((x, i) => [x, i]);
+  await Promise.all([1, 2, 3].map(async () => {
+    while (queue.length) {
+      const [x, i] = queue.shift();
+      try {
+        const { b, ext } = await bytes(x.small);
+        x.file = `${i + 1}.${ext}`;
+        writeFileSync5(join6(dir, x.file), b);
+      } catch {
+      }
+    }
+  }));
+  const found = r.found.filter((x) => x.file), esc3 = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  writeFileSync5(join6(dir, "found.json"), JSON.stringify(found, null, 1));
+  writeFileSync5(join6(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc3(words)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc3(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
+  return { dir, found, failed: r.failed };
+}
+async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
+  const sets = folder ? [folder] : existsSync12(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join6(HOME, d)) : [], all3 = sets.flatMap((d) => list(join6(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
+  if (!x) throw new Error(`Nothing called ${which} in the last searches. Search first: antislop pictures "mountain lake"`);
+  let got, why;
+  for (const u of [x.large, x.full].filter(Boolean)) try {
+    got = await bytes(u);
+    break;
+  } catch (e) {
+    why = e.message;
+  }
+  if (!got) throw new Error(`Could not fetch it (${why}). Its page: ${x.page}`);
+  const name = `${slug2(as || x.title)}.${got.ext}`;
+  mkdirSync6(to, { recursive: true });
+  writeFileSync5(join6(to, name), got.b);
+  const f3 = join6(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name);
+  credits.push({ file: name, title: x.title, by: x.by, licence: x.licence, page: x.page, from: x.from });
+  writeFileSync5(f3, `${JSON.stringify(credits, null, 2)}
+`);
+  return { ...x, file: join6(to, name), size: got.b.length };
+}
+async function cutPicture(file, { to } = {}) {
+  if (!existsSync12(file)) throw new Error(`No file at ${file}`);
+  const { spawnSync } = await import("node:child_process"), out = to || file.replace(/\.\w+$/, "-cut.png"), args = ["i", "-m", "birefnet-general-lite", file, out];
+  if (file.startsWith("-") || out.startsWith("-")) throw new Error("A file name cannot start with a dash.");
+  for (const [cmd, pre] of [["rembg", []], ["uvx", ["--from", "rembg[cpu,cli]", "rembg"]]]) {
+    const r = spawnSync(cmd, [...pre, ...args], { encoding: "utf8", timeout: 9e5 });
+    if (r.error?.code === "ENOENT") continue;
+    if (r.status) throw new Error((r.stderr || "").trim().split("\n").pop() || `${cmd} stopped with ${r.status}`);
+    return out;
+  }
+  throw new Error('Cutting needs rembg (MIT), which is not here. Install it with: pip install "rembg[cpu,cli]"   The first cut also fetches its model, about 220 MB. A plain sky or a plain wall can be keyed out with an SVG mask instead.');
+}
+var picturesText = (r, words) => [r.found.length ? `${r.found.length} for \u201C${words}\u201D, all free to use. Look at them before choosing: ${join6(r.dir, "sheet.html")}` : `Nothing for \u201C${words}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
+     antislop pictures take ${x.id} --as <name>`), ...r.failed.length ? ["", ...r.failed.map((f3) => `Not answered: ${f3}${/429/.test(f3) ? " (too many questions in a minute; wait and ask again)" : ""}`)] : []].join("\n");
+
 // mcp/stdio.mjs
 init_houses();
 var project = {
@@ -28408,11 +28711,11 @@ var project = {
   },
   async look(target, pictures, plain) {
     const c = readConfig();
-    const out = pictures ? mkdtempSync(join6(tmpdir(), "antislop-")) : void 0;
+    const out = pictures ? mkdtempSync(join7(tmpdir(), "antislop-")) : void 0;
     try {
       const r = await look(target, { out, allow: c.allow, plain });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync11(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync12(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
@@ -28431,14 +28734,37 @@ var project = {
       const l = readLikes();
       return { content: [{ type: "text", text: l.length ? likeText(l) : askText(null) }] };
     }
-    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync11(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
+    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync12(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
     return { content: [...pics, { type: "text", text: [likeText([e]), ...e.notes].join("\n\n") }] };
+  },
+  async pictures({ words, from, take, as, cut }) {
+    const say = (t2, pics = []) => ({ content: [...pics.map((d) => ({ type: "image", data: d, mimeType: "image/png" })), { type: "text", text: t2 }] });
+    if (take) {
+      const r2 = await takePicture(take, { as });
+      return say(`Saved ${r2.file}, with its credit in credits.json beside it: \u201C${r2.title}\u201D, ${r2.by}, ${r2.licence}.`);
+    }
+    if (cut) return say(`Cut: ${await cutPicture(cut)}. Look at its edge over the colour it will stand on.`);
+    if (!words) return say("Give one to three plain words for what to find.");
+    const r = await searchPictures(words, { from });
+    let pic2 = [];
+    if (r.found.length) try {
+      const { chromium } = await findPlaywright(), b = await chromium.launch();
+      try {
+        const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+        await p.goto(pathToFileURL6(resolve8(r.dir, "sheet.html")).href, { waitUntil: "load" });
+        pic2 = [(await p.screenshot({ fullPage: true })).toString("base64")];
+      } finally {
+        await b.close();
+      }
+    } catch {
+    }
+    return say(picturesText(r, words).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic2);
   },
   async adopt(target, save2) {
     const h = await adopt(target, { name: save2 });
     if (save2) {
-      mkdirSync6(".antislop/houses", { recursive: true });
-      writeFileSync5(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
+      mkdirSync7(".antislop/houses", { recursive: true });
+      writeFileSync6(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
 `);
     }
     return `${houseText(h)}

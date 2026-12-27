@@ -1,0 +1,41 @@
+<!--
+id: hero-peak
+title: The word stands behind the mountain
+use: a place with one outline people would know: a peak, a tower, a bridge, a lighthouse, a tree on a hill
+not: software borrowing a mountain for mood; the most copied first screen there is
+motion: the word sinks behind the peak as the page is scrolled, and its reflection sinks with it; nothing else moves
+keys: none needed; one link
+picture: peak.webp, peak-front.webp
+-->
+<style>
+.c-peak{--ink:#12211f;--h:clamp(40rem,100svh,62rem);--wh:max(var(--h),66.72cqi);--top:calc((var(--h) - var(--wh))*.12);position:relative;display:block;container-type:inline-size;overflow:clip;color:var(--ink);background:#d9dddd}
+.c-peak .world{position:relative;height:var(--h);overflow:clip}
+.c-peak img{position:absolute;left:50%;width:calc(var(--wh)*1.499);height:auto;max-width:none;translate:-50% 0}
+.c-peak .all{top:var(--top)}
+.c-peak .front{top:calc(var(--top) + var(--wh)*.0999)}
+.c-peak h1,.c-peak .again{position:absolute;inset-inline:0;margin:0;text-align:center;white-space:nowrap;font:var(--display-weight) min(15cqi,19rem)/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-peak h1{bottom:calc(var(--h) - var(--top) - var(--wh)*.325);translate:0 calc(var(--sink,0)*1px)}
+.c-peak .again{top:calc(var(--top) + var(--wh)*.775);transform:scaleY(-1);translate:0 calc(var(--sink,0)*-1px);opacity:.2;mix-blend-mode:multiply;filter:blur(1.5px)}
+.c-peak header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);font-weight:700}
+.c-peak .foot{position:absolute;inset:auto 0 0;display:grid;gap:var(--space-3) var(--space-5);align-items:end;padding:18cqi var(--space-4) var(--space-4);background:linear-gradient(transparent,#d5dadb 34%)}
+.c-peak .foot p{margin:0;max-width:34ch;font-size:var(--text-3);line-height:1.35}
+.c-peak a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:var(--ink);color:#f3f5f2;font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-peak a:active{scale:.97}.c-peak a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@container (max-width:47.99rem){.c-peak h1{bottom:calc(var(--h) - var(--top) - var(--wh)*.213)}.c-peak .again{top:calc(var(--top) + var(--wh)*.88)}}
+@container (min-width:48rem){.c-peak .foot{grid-template-columns:1fr auto;padding-top:7rem;background:linear-gradient(transparent,#d5dadbcc 80%)}}
+@media (prefers-reduced-motion:reduce){.c-peak a{transition:none}}
+</style>
+<section class="c-peak"><div class="world">
+  <img class="all" src="pictures/peak.webp" alt="Kirkjufell, a steep green mountain by the sea in west Iceland, standing on its own reflection" width="1920" height="1281">
+  <h1>Snæfellsnes</h1><span class="again" aria-hidden="true">Snæfellsnes</span>
+  <img class="front" src="pictures/peak-front.webp" alt="" width="1920" height="641">
+  <header><span>West Walks</span><span>Six people at most</span></header>
+  <div class="foot"><p>Six days on foot around the peninsula, sleeping in farmhouses. Kirkjufell on the second morning, if the wind is kind.</p><a href="#/walks">See the walks</a></div>
+</div></section>
+<script type="module">
+// The word is a layer between the photograph and a copy of it with the sky taken out. Both layers are placed from the same two numbers.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// A headline this size depends on the typeface, so it is measured, not guessed.
+const fit = (h, part) => { const now = parseFloat(getComputedStyle(h).fontSize), r = document.createRange(); r.selectNodeContents(h); const w = r.getBoundingClientRect().width; if (w) h.style.fontSize = `${now * h.parentElement.closest('section').clientWidth * part / w}px`; };
+for (const box of document.querySelectorAll('.c-peak')) { let due = 0; const set = () => { due = 0; const r = box.getBoundingClientRect(); box.style.setProperty('--sink', calm.matches ? 0 : Math.round(Math.max(0, Math.min(r.height, -r.top)) * .34)); }; addEventListener('scroll', () => { due ||= requestAnimationFrame(set); }, { passive: true, capture: true }); set(); const h = box.querySelector('h1'), size = () => { h.style.fontSize = ''; fit(h, .93); h.style.fontSize = `${Math.min(parseFloat(h.style.fontSize), box.clientHeight * .3)}px`; box.querySelector('.again').style.fontSize = h.style.fontSize; }; document.fonts.ready.then(size); new ResizeObserver(size).observe(box); new MutationObserver(size).observe(document.head, { subtree: true, childList: true, characterData: true }); }
+</script>

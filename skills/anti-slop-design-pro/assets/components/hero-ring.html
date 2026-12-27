@@ -1,0 +1,52 @@
+<!--
+id: hero-ring
+title: Standing inside the collection
+use: many pictures of one kind that people come to look through: prints, covers, rooms, glazes, a team
+not: fewer than eight pictures, or pictures nobody would open; then show one, large
+motion: drag, swipe or press the arrows; it carries on with the speed of the hand and stops square on a plate
+keys: the row is one stop; left and right turn it, Enter opens the plate in front
+picture: plate-1.webp to plate-14.webp
+-->
+<style>
+.c-ring{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);min-height:clamp(40rem,100svh,62rem);padding:var(--space-4) 0;overflow:clip;background:var(--ground);color:var(--ink);container-type:inline-size}
+.c-ring .top{display:grid;gap:var(--space-3) var(--space-5);padding:0 var(--space-4);align-items:end}
+.c-ring h1{margin:0;font:var(--display-weight) min(12cqi,13svh)/.92 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-ring .top p{margin:0;max-width:36ch;font-size:var(--text-3);line-height:1.35;color:var(--muted)}
+.c-ring .room{--w:min(60cqi,30svh,22rem);position:relative;min-height:calc(var(--w)*1.5);perspective:calc(var(--w)*2.7);touch-action:pan-y;cursor:grab;user-select:none;outline:0}
+.c-ring .room:active{cursor:grabbing}
+.c-ring .plate{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:77/100;margin:calc(var(--w)*-.65) 0 0 calc(var(--w)*-.5);transform:translateZ(calc(var(--w)*2.05)) rotateY(calc(var(--a)*1deg)) translateZ(calc(var(--w)*-2.62));background:var(--surface)}
+.c-ring .plate img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.c-ring .plate::after{content:"";position:absolute;inset:0;background:var(--ground);opacity:calc((max(var(--a),-1*var(--a)) - 10)/150)}
+.c-ring .room:focus-visible .plate[data-on]{outline:3px solid var(--accent);outline-offset:6px}
+.c-ring .foot{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:var(--space-3);padding:0 var(--space-4)}
+.c-ring .foot p{grid-column:1/-1;margin:0;min-height:2.8em;font-size:var(--text-3);line-height:1.35}.c-ring .foot b{display:block}
+.c-ring .foot span{color:var(--muted)}
+.c-ring button,.c-ring a{display:inline-grid;place-items:center;min-height:54px;min-width:54px;border:1px solid var(--line);border-radius:var(--radius-control);background:transparent;color:inherit;font:inherit;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-ring a{padding:0 1.7em;border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
+.c-ring :is(button,a):active{scale:.97}.c-ring :is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-ring svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@container (min-width:48rem){.c-ring .top{grid-template-columns:minmax(0,1fr) 22rem}.c-ring h1{font-size:min(8.6cqi,14svh)}.c-ring .room{--w:min(24cqi,37svh)}.c-ring .foot{grid-template-columns:1fr auto auto auto}.c-ring .foot p{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.c-ring :is(button,a){transition:none}}
+</style>
+<section class="c-ring">
+  <div class="top"><h1>Fourteen plants, drawn from life</h1><p>Hand-coloured plates from the years when this was how you showed someone a flower.</p></div>
+  <div class="room" tabindex="0" role="listbox" aria-label="The plates"></div>
+  <div class="foot"><p aria-live="polite"><b></b><span></span></p>
+    <button type="button" data-by="-1" aria-label="Plate before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-by="1" aria-label="Next plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><a href="#/plate">Open this plate</a></div>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), STEP = 24;
+const PLATES = [['Dragon arum', 'for Robert John Thornton, 1799 to 1807'], ['Orange lily', 'The Botanical Magazine, 1807'], ['Auriculas', 'for Robert John Thornton, 1803'], ['Peaches', 'George Brookshaw, 1805'], ['American cowslip', 'engraved by Thomas Warner, 1801'], ['Turban lily', 'from Les Liliacées, 1802 to 1816'], ['Plums', 'George Brookshaw, 1806'], ['Marigolds and jasmine', 'Jean-Baptiste Monnoyer, about 1680 to 1695'], ['Blue passion-flower', 'for Robert John Thornton, 1799 to 1807'], ['White cape lily', 'Sydenham Edwards, 1806'], ['Melon', 'George Brookshaw, 1812'], ['Pontic rhododendron', 'for Robert John Thornton, 1799 to 1807'], ['Cherries', 'George Brookshaw, 1805'], ['Large-flowering sensitive plant', 'engraved by Joseph Constantine Stadler, 1799']];
+const SRC = ['pictures/plate-1.webp', 'pictures/plate-2.webp', 'pictures/plate-3.webp', 'pictures/plate-4.webp', 'pictures/plate-5.webp', 'pictures/plate-6.webp', 'pictures/plate-7.webp', 'pictures/plate-8.webp', 'pictures/plate-9.webp', 'pictures/plate-10.webp', 'pictures/plate-11.webp', 'pictures/plate-12.webp', 'pictures/plate-13.webp', 'pictures/plate-14.webp'];
+for (const box of document.querySelectorAll('.c-ring')) {
+  const room = box.querySelector('.room'), name = box.querySelector('b'), how = box.querySelector('.foot span'), n = PLATES.length;
+  const plates = PLATES.map(([t, h], i) => { const d = document.createElement('div'), m = document.createElement('img'); d.className = 'plate'; d.id = `plate-${i}`; d.setAttribute('role', 'option'); d.setAttribute('aria-label', `${t}, ${h}`); m.src = SRC[i]; m.alt = ''; m.draggable = false; d.append(m); room.append(d); return d; });
+  let at = 0, speed = 0, held = null, tick = 0, on = -1, want = 0; const wrap = (v) => ((v % n) + n) % n;
+  const lay = () => { const now = wrap(Math.round(at)); plates.forEach((s, i) => { let o = wrap(i - at); if (o > n / 2) o -= n; s.style.setProperty('--a', -o * STEP); s.style.visibility = Math.abs(o) > 4.2 ? 'hidden' : ''; s.toggleAttribute('data-on', i === now); s.setAttribute('aria-selected', i === now); }); if (now !== on) { on = now; name.textContent = PLATES[now][0]; how.textContent = PLATES[now][1]; room.setAttribute('aria-activedescendant', `plate-${now}`); } };
+  const go = (to) => { cancelAnimationFrame(tick); want = to; if (calm.matches) { at = to; return lay(); } let v = speed; const step = () => { v = (v + (to - at) * .05) * .74; at += v; if (Math.abs(to - at) < .002 && Math.abs(v) < .002) { at = to; speed = 0; return lay(); } lay(); tick = requestAnimationFrame(step); }; step(); };
+  room.addEventListener('pointerdown', (e) => { cancelAnimationFrame(tick); held = { x: e.clientX, at, moved: 0, last: e.clientX }; speed = 0; });
+  room.addEventListener('pointermove', (e) => { if (!held) return; const w = plates[0].offsetWidth; held.moved = Math.max(held.moved, Math.abs(e.clientX - held.x)); if (held.moved > 5 && !room.hasPointerCapture(e.pointerId)) room.setPointerCapture(e.pointerId); at = held.at - (e.clientX - held.x) / w; speed = -(e.clientX - held.last) / w; held.last = e.clientX; lay(); });
+  const drop = (e) => { if (!held) return; const tap = held.moved < 6; held = null; if (tap && e.type === 'pointerup') { const i = plates.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest('.plate')); if (i >= 0) { let o = i - wrap(Math.round(at)); if (o > n / 2) o -= n; if (o < -n / 2) o += n; return go(Math.round(at) + o); } } go(Math.round(at + speed * 7)); }; room.addEventListener('pointerup', drop); room.addEventListener('pointercancel', drop);
+  room.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); go(want + k); } if (e.key === 'Enter') box.querySelector('.foot a').click(); }); for (const b of box.querySelectorAll('button')) b.addEventListener('click', () => go(want + +b.dataset.by)); lay();
+}
+</script>

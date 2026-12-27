@@ -7,6 +7,7 @@ import { direct, tokensFile, MODES, MATERIALS } from '../skills/anti-slop-design
 import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
 import { USES, use, useText, usesList } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
+import { HEROES, hero, heroText, heroesList, makeText } from '../skills/anti-slop-design-pro/scripts/lib/heroes.mjs';
 import { HOUSES, house, houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { components, component, listText } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
@@ -26,6 +27,7 @@ const GUIDES = {
   ux: ['references/ux.md', 'UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test.'],
   feedback: ['references/feedback.md', 'What people mean by “make it pop”, “cleaner”, “more premium”: what to change first and what not to.'],
   uses: ['references/uses.md', 'Twenty kinds of page and screen: the visitor’s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources.'],
+  heroes: ['references/heroes.md', 'First screens: fourteen ideas, what each needs, how it is built, how it fails, and the steps to make one nobody has.'],
   houses: ['references/houses.md', 'Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy.'],
   apple: ['references/apple.md', 'SwiftUI and Apple platforms: both generated looks, Liquid Glass, the floor, craft numbers.'],
   product: ['references/product.md', 'Apps, dashboards, tables, forms, states, AI and agent interfaces.'],
@@ -76,6 +78,10 @@ export function createServer({ local = false, project } = {}) {
     title: 'What a kind of page needs', description: `For ${USES.map((u) => u.name.toLowerCase()).join(', ')}: the visitor’s questions, what the first screen owes them, three good ways to do it, what goes wrong with evidence, states people forget, and whose work to study. Use before designing any of these.`,
     inputSchema: z.object({ kind: z.string().max(200).optional().describe('An id such as booking, or a sentence about the page. Leave out for the list') }), annotations: readOnly,
   }, async ({ kind }) => text(kind ? useText(use(kind)) : usesList()));
+  server.registerTool('antislop_hero', {
+    title: 'First screens worth making', description: 'Ideas for a first screen that is not the centred headline with two buttons: why each works, what it needs, how to build it, how it fails, and a working one to take apart. Use before drawing any landing page or hero. “new” gives the steps for making one nobody has.',
+    inputSchema: z.object({ name: z.enum(['new', ...HEROES.map((h) => h.id)]).optional().describe('Leave out for the list') }), annotations: readOnly,
+  }, async ({ name }) => text(!name ? heroesList() : name === 'new' ? makeText() : heroText(hero(name))));
   server.registerTool('antislop_house', {
     title: 'Look up a company’s design language', description: `The design systems of ${HOUSES.map((h) => h.name.split(',')[0]).join(', ')}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for “Apple style”, “like Google” and so on, then pass the id as house to antislop_direct.`,
     inputSchema: z.object({ id: z.enum(HOUSES.map((h) => h.id)).optional().describe('Leave out to list them') }), annotations: readOnly,
@@ -143,6 +149,10 @@ export function createServer({ local = false, project } = {}) {
       title: 'Keep a reference', description: 'Keeps a site, company or picture the person likes: photographs it at desktop and phone size, reads its colours, type, corners and motion, and remembers which part to take. antislop_direct then uses it. With no name, lists what is kept, or what to ask the person. Needs Playwright.',
       inputSchema: z.object({ what: z.string().max(400).optional().describe('apple, youtube, an address, or a path to a picture'), take: z.string().max(80).optional().describe('colour, type, shape, motion, layout, feel; several with commas. Leave out for all'), why: z.string().max(300).optional().describe('What they said they like') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
     }, async (e) => project.like(e));
+    server.registerTool('antislop_pictures', {
+      title: 'Find a real picture', description: 'Finds photographs, museum objects, prints and space pictures that are free to use (CC0 or public domain) and returns them side by side to look at. Choose with your eyes, then call again with take to save the large one with its credit, and cut to lift the subject off its background. Use before drawing, generating or leaving a grey box.',
+      inputSchema: z.object({ words: z.string().max(120).optional().describe('One to three plain words: “lighthouse”, “marble head”'), from: z.enum(['photos', 'commons', 'met', 'chicago', 'cleveland', 'nasa']).optional().describe('photos, commons: photographs. met, chicago, cleveland: museums. nasa: space'), take: z.string().max(200).optional().describe('An id from the last search'), as: z.string().max(60).optional().describe('File name for it'), cut: z.string().max(400).optional().describe('Path of a picture to cut out') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    }, async (e) => project.pictures(e));
     server.registerTool('antislop_adopt', {
       title: 'Read a site’s theme', description: 'Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.',
       inputSchema: z.object({ target: z.string(), save: z.string().max(40).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },

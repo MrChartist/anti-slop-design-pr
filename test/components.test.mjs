@@ -15,9 +15,10 @@ test('parts can share a page: no class, name or id belongs to two of them', () =
   assert.deepEqual(gather(/\sid="([^"$]+)"/g, (c) => c.html), []);
 });
 
+// A part built on a photograph takes its ground from the photograph. Its typefaces still come from the tokens.
 test('parts take every colour and face from the tokens', () => {
   for (const c of components()) {
     const loose = css(c.html).match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)|\bfont-family:(?!\s*(?:var|inherit|ui-monospace))[^;}]+/gi) || [];
-    assert.deepEqual(loose.filter((x) => !/^#(?:000|fff)$/i.test(x)), [], c.id);
+    assert.deepEqual(loose.filter((x) => !/^#(?:000|fff)$/i.test(x) && !(c.picture && x[0] === '#')), [], c.id);
   }
 });

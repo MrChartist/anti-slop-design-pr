@@ -4,7 +4,8 @@ import { direct, tokensFile } from './direct.mjs';
 
 // Two places, because the MCP server is bundled into one file that sits elsewhere.
 const DIR = ['../../assets/components/', '../skills/anti-slop-design-pro/assets/components/'].map((p) => new URL(p, import.meta.url)).find((u) => existsSync(u));
-const FIELDS = ['id', 'title', 'use', 'not', 'motion', 'keys'];
+const FIELDS = ['id', 'title', 'use', 'not', 'motion', 'keys', 'picture'];
+const PICTURES = DIR && new URL('../pictures/', DIR);
 let all;
 /** Every part with its header fields and its html (header comment removed). */
 export function components() {
@@ -17,6 +18,11 @@ export function components() {
 }
 export const component = (id) => { const c = components().find((x) => x.id === id); if (!c) throw new Error(`No part called "${id}". Parts: ${components().map((x) => x.id).join(', ')}`); return c; };
 export const listText = () => components().map((c) => `${c.id}  ${c.title}\n  use:    ${c.use}\n  not:    ${c.not}\n  motion: ${c.motion}`).join('\n\n');
+
+/** The picture files a part needs, by name, and where they are on this disk. */
+export const picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.webp/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
+/** The same markup with its pictures inside it, for a page that has to stand alone. */
+export const withPictures = (html) => html.replace(/pictures\/([\w-]+\.webp)/g, (all, f) => `data:image/webp;base64,${readFileSync(new URL(f, PICTURES)).toString('base64')}`);
 
 /** One page holding the chosen parts, dressed in one dealt direction. */
 export function componentsPage(ids, brief = {}) {
@@ -31,10 +37,11 @@ body{margin:0;background:var(--ground);color:var(--ink);font:var(--text-2)/1.5 v
 main{display:grid;gap:var(--space-6);max-width:68rem}
 main>section{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);align-content:start}
 .about{margin:0;color:var(--muted);max-width:60ch}
-h1{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0 0 var(--space-5)}
+main>.whole{margin-inline:calc(50% - 50vw)}main>.whole>.about{padding-inline:max(var(--space-3),4vw)}
+body>h1{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0 0 var(--space-5)}
 </style></head><body>
 <h1>${list.length === 1 ? list[0].title : `${list.length} parts, one set of tokens`}</h1>
 <main>
-${list.map((c) => `<section id="part-${c.id}"><p class="about"><b>${c.title}.</b> For ${c.use}.</p>\n<div>\n${c.html}</div></section>`).join('\n')}
+${list.map((c) => `<section id="part-${c.id}"${c.id.startsWith('hero-') ? ' class="whole"' : ''}><p class="about"><b>${c.title}.</b> For ${c.use}.</p>\n<div>\n${withPictures(c.html)}</div></section>`).join('\n')}
 </main></body></html>`;
 }

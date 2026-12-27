@@ -13,6 +13,7 @@ import { match, matchText } from './lib/match.mjs';
 import { toDesign, designHere } from './lib/designmd.mjs';
 import { keep, kept, keepText, keptText } from './lib/keep.mjs';
 import { USES, use, useOf, useText, usesList } from './lib/uses.mjs';
+import { HEROES, hero, heroText, heroesList, makeText } from './lib/heroes.mjs';
 import { readLikes, addLike, dropLike, worn, likeText, askText } from './lib/like.mjs';
 import { readResearch, startResearch, researchText, researchBrief, RESEARCH } from './lib/research.mjs';
 import { learn, saveCalibration, calibrationText, briefsText, knownText, readCalibration, readLessons, addLesson, dropLesson, runName } from './lib/improve.mjs';
@@ -41,6 +42,11 @@ const HELP = `antislop <command>
   design-md <page|house>  write DESIGN.md, the open format other tools read. One already here settles the look for direct
   match <page> [file]     does the page use only the colours, typefaces and corners in DESIGN.md?
   use [kind]              what a kind of page owes its visitor, three good ways to do it, what goes wrong (booking, dashboard…)
+  hero [name|new]         ideas for a first screen that is not the usual one: why each works, how it is built, what it
+                          needs, how it fails. new: the steps to make one nobody has
+  pictures "mountain lake" real pictures that are free to use, laid out to look at. --from photos|commons|met|chicago|cleveland|nasa
+      take <id> --as name     save the large one in ./pictures (or --out dir) with its credit beside it
+      cut <file>              cut the subject from its background, so something can pass behind
   like <name|url|picture> a reference: photographs it and reads its system; --for "colour, type, shape, motion, layout, feel"
                           says which part to take. Several can each lend one. No name shows them, or what to ask
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
@@ -61,7 +67,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -129,6 +135,16 @@ const commands = {
   },
   async match() { const r = await match(rest[0], rest[1]); print(o.json ? r : matchText(r)); if (r.strays.length) process.exitCode = 1; },
   use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
+  hero() { const n = rest[0]; print(o.json ? (n && n !== 'new' ? hero(n) : HEROES) : !n ? heroesList() : n === 'new' ? makeText() : heroText(hero(n))); },
+  async pictures() {
+    const { searchPictures, takePicture, cutPicture, picturesText, SOURCES } = await import('./lib/pictures.mjs'), [what, ...more] = rest;
+    if (!what) return void print(`antislop pictures "mountain lake" [--from ${Object.keys(SOURCES).join('|')}]\nantislop pictures take <id> --as peak\nantislop pictures cut pictures/peak.jpg\n\nEverything found is public domain or CC0: free to use, change and sell with. The credit is kept anyway.`);
+    if (what === 'take') { if (!more[0]) throw new Error('Take which one? Give the id from the search.'); const r = await takePicture(more[0], { as: o.as, to: o.out }); return print(o.json ? r : `Saved ${r.file} (${Math.round(r.size / 1024)} KB). “${r.title}”, ${r.by}. ${r.licence}.\nThe credit is in credits.json beside it. Next: antislop pictures cut ${r.file}`); }
+    if (what === 'cut') { if (!more[0]) throw new Error('Cut which file?'); return print(`Cut: ${await cutPicture(more[0], { to: o.out })}\nLook at its edge over the colour it will stand on before you use it.`); }
+    const words = rest.join(' '), r = await searchPictures(words, { from: o.from, n: o.count && Number(o.count) });
+    if (o.shot) { const { findPlaywright } = await import('./lib/look.mjs'), b = await (await findPlaywright()).chromium.launch(); try { const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); await p.goto(pathToFileURL(resolve(r.dir, 'sheet.html')).href, { waitUntil: 'load' }); await p.screenshot({ path: o.shot, fullPage: true }); } finally { await b.close(); } }
+    print(o.json ? r : picturesText(r, words));
+  },
   async like() {
     if (rest[0] === 'drop') return print(`Dropped ${dropLike(rest[1]).id}.`);
     if (!rest.length) { const l = readLikes(); return print(o.json ? l : l.length ? likeText(l) : askText(o.for ? useOf(o.for) : null)); }

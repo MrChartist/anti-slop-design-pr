@@ -87,7 +87,7 @@ for (const c of document.querySelectorAll('.c-one')) {
   const close = () => { clearTimeout(t); typed = false; if (isOpen()) pop.hidePopover(); inp.ariaExpanded = 'false'; inp.removeAttribute('aria-activedescendant'); show(); };
   const take = (i) => { if (i) { was = i; live.textContent = ''; } close(); if (i) { live.textContent = `${i.name}. ${got.textContent}`; c.dispatchEvent(new CustomEvent('pick', { bubbles: true, detail: i.id })); } };
   // Whole word selected on arrival, so typing replaces it. Leaving half way puts back what was chosen: the field never holds something that is not on the list.
-  inp.addEventListener('click', () => { if (!isOpen()) { inp.select(); open(); } }); inp.addEventListener('focus', () => inp.select()); inp.addEventListener('blur', close);
+  inp.addEventListener('click', () => { if (!isOpen()) { open(); requestAnimationFrame(() => inp.select()); } }); inp.addEventListener('focus', () => inp.select()); inp.addEventListener('blur', close);
   inp.addEventListener('input', () => { typed = true; open(); draw(); });
   inp.addEventListener('keydown', (e) => { const step = { ArrowDown: 1, ArrowUp: -1, PageDown: 6, PageUp: -6 }[e.key];
     if (step) { e.preventDefault(); if (!isOpen()) return open(); const m = list.length; if (m) go(Math.abs(step) === 1 ? (at + step + m) % m : Math.min(m - 1, Math.max(0, at + step))); }

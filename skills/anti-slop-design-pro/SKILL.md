@@ -49,6 +49,8 @@ Vague request (“make it pop”)? `references/feedback.md` says what it usually
 
 ```
 antislop research booking        starts .antislop/research.md, or shows what an earlier page found, with what this kind of page needs
+antislop hero                                       first screens worth making; `hero new`: the steps to one nobody has
+antislop pictures "lighthouse"                       real pictures, free to use; then take, and cut
 antislop like youtube --for "colour, layout"        photographs a reference and reads its system
 ```
 
@@ -92,7 +94,7 @@ If the person is there and the stakes are high, draw the choices (`--board board
 ## 3. Build
 
 - **Carry the idea to the last section.** The most common weakness of good first screens is what follows: a rich top, then cards. Each section shows another part of the same world, made with the same care. If you can only afford one drawing, make the page shorter.
-- **The picture is the idea.** Real photograph, real product, real data, or a drawing of the specific thing. For software, show what it makes, large, with believable content. Label examples as examples.
+- **The picture is the idea.** Real photograph, real product, real data, or a drawing of the specific thing. No photograph? `antislop pictures` finds real ones that are free to use: look at twenty, choose with your eyes, `take` one, `cut` it out so words can pass behind. Real before drawn, always; no gradient, blob or drawn scene in place of a thing that exists. For software, show what it makes, large, with believable content. Label examples as examples.
 - **Form follows content.** A price list is a list, a comparison is a table, a place is a map. Result before process, thing before price.
 - **Invent the picture, not the control.** Choosing a day, paying, sorting, reading a table: the form people already know, with labels readable. `antislop component` lists working navbars, buttons, forms, tables, sheets and more with states, keyboard and motion done, in your tokens. Keep the behaviour, change the sample content, and fit them to your page rather than your page to them.
 - **Tokens.** `direct … --css <n>` prints them. No loose colours, sizes or spaces.
@@ -147,6 +149,7 @@ What you chose and the one reason, what you checked and what it showed, what is 
 
 ## Read when you need it
 
+- `references/heroes.md` first screens: fourteen ideas, how each is built and fails, and how to make your own
 - `references/craft.md` type, colour, space, imagery, other scripts, with numbers
 - `references/motion.md` curves, durations, springs, and the lazy version of each move
 - `references/feedback.md` what “make it pop”, “cleaner”, “more premium” mean, and what to change

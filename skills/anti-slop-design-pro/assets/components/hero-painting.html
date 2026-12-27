@@ -1,0 +1,42 @@
+<!--
+id: hero-painting
+title: The whole screen is the picture, and it can be entered
+use: a picture with things to find in it: a museum, a map, a crowd, a workshop, a city from above
+not: a photograph with one thing in it; there is nowhere to go
+motion: choosing a detail flies the picture there and back; the flight eases at both ends and can be turned round halfway
+keys: each detail is a button; Escape goes back to the whole picture
+picture: painting.webp
+-->
+<style>
+.c-painting{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;height:clamp(40rem,100svh,62rem);overflow:clip;background:#1b120c;color:#fff6e6;container-type:inline-size}
+.c-painting img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform-origin:0 0;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--s,1));transition:transform 1.25s cubic-bezier(.5,.02,.12,1)}
+.c-painting::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(20 10 4/.5),transparent 48%,transparent 58%,rgb(20 10 4/.86));pointer-events:none}
+.c-painting header{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);font-weight:700}
+.c-painting h1{margin:0;padding:0 var(--space-4);max-width:11ch;font:var(--display-weight) min(13cqi,15svh)/.9 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);transition:opacity .4s linear}
+.c-painting[data-in] h1{opacity:0}
+.c-painting .foot{display:grid;gap:var(--space-3) var(--space-5);align-items:end;padding:var(--space-4)}
+.c-painting p{margin:0;max-width:44ch;min-height:4.05em;font-size:var(--text-3);line-height:1.35;align-content:end}
+.c-painting .to{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.c-painting button,.c-painting a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.15em;border:1.5px solid rgb(255 246 230/.6);border-radius:var(--radius-control);background:rgb(20 10 4/.55);color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-painting button[aria-pressed="true"]{background:#fff6e6;border-color:#fff6e6;color:#1b120c}
+.c-painting a{background:#f0b455;border-color:#f0b455;color:#1b120c;font-weight:700;min-height:54px;padding:0 1.7em}
+.c-painting :is(button,a):active{scale:.97}.c-painting :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (min-width:56rem){.c-painting .foot{grid-template-columns:minmax(0,1fr) auto auto}.c-painting p{max-width:34ch}}
+@media (prefers-reduced-motion:reduce){.c-painting *{transition:none!important}}
+</style>
+<section class="c-painting">
+  <img src="pictures/painting.webp" alt="Thomas Cole’s painting of Niagara Falls in autumn: red and gold woods, two small figures on a rock, storm light over the water" width="2400" height="1860">
+  <header><span>Gallery 161</span><span>Bring nothing</span></header>
+  <h1>One picture, one hour</h1>
+  <div class="foot"><p aria-live="polite"></p>
+    <div class="to" role="group" aria-label="Go closer"><button type="button" aria-pressed="false" data-at=".503 .70 4.2">Two people</button><button type="button" aria-pressed="false" data-at=".44 .50 3">The edge</button><button type="button" aria-pressed="false" data-at=".86 .10 2.6">The light</button><button type="button" aria-pressed="false" data-at=".2 .74 3">The red wood</button></div>
+    <a href="#/hour">Choose an hour</a></div>
+</section>
+<script type="module">
+const WHOLE = 'Thomas Cole, Distant View of Niagara Falls, 1830. Oil on a wood panel 60 cm across.', SAY = { 'Two people': 'This was Haudenosaunee, Wenrohronon and Attiwonderonk land. The painter made its people two small figures on a rock.', 'The edge': 'There were hotels, factories and viewing platforms here by 1830. Cole left them out.', 'The light': 'The dark is on the left and leaving. Follow it across and you end up here.', 'The red wood': 'He was here in May 1829. The autumn was added a year later, at home.' };
+for (const box of document.querySelectorAll('.c-painting')) {
+  const img = box.querySelector('img'), say = box.querySelector('p'), all = [...box.querySelectorAll('button')]; let on = null;
+  const aim = () => { if (!on) { for (const k of ['--tx', '--ty', '--s']) img.style.removeProperty(k); return; } const [fx, fy, s] = on.dataset.at.split(' ').map(Number), W = box.clientWidth, H = box.clientHeight, R = 2400 / 1860, w = Math.max(W, H * R), h = w / R, k = Math.max(1.6, s * Math.min(1, 1500 / w)), x = (W - w) * .5 + fx * w, y = (H - h) * .38 + fy * h, cl = (v, lo) => Math.min(0, Math.max(lo, v)); img.style.setProperty('--s', k); img.style.setProperty('--tx', `${cl(W / 2 - x * k, W - W * k)}px`); img.style.setProperty('--ty', `${cl(H * .42 - y * k, H - H * k)}px`); };
+  const go = (b) => { on = on === b ? null : b; for (const x of all) x.setAttribute('aria-pressed', x === on); box.toggleAttribute('data-in', !!on); say.textContent = on ? SAY[on.textContent] : WHOLE; aim(); }; for (const b of all) b.addEventListener('click', () => go(b)); box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) go(on); }); new ResizeObserver(aim).observe(box); say.textContent = WHOLE;
+}
+</script>

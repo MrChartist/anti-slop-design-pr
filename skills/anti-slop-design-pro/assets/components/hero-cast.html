@@ -1,0 +1,59 @@
+<!--
+id: hero-cast
+title: A head between the words, and a lens that draws it
+use: one object worth staring at: a sculpture, an instrument, a tool, a shoe, a loaf
+not: a stock photograph of a smiling stranger; people can tell
+motion: a round lens follows the pointer or finger and shows the same head as a pencil drawing; changing the head changes the ground
+keys: the heads are three radio buttons; arrows move between them
+picture: head-1.webp, head-2.webp, head-3.webp
+-->
+<style>
+.c-cast{--x:46%;--y:38%;--r:min(15cqi,9.5rem);position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;height:clamp(40rem,100svh,62rem);padding:var(--space-4);overflow:clip;background:var(--field);color:var(--field-ink);container-type:inline-size;transition:background-color .5s linear}
+.c-cast header{display:flex;justify-content:space-between;gap:var(--space-3);font-weight:700}
+.c-cast h1{position:absolute;inset:0;z-index:-1;margin:0;font:var(--display-weight) min(16.8cqi,32svh)/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-cast h1 span{position:absolute}.c-cast h1 span:first-child{left:var(--space-3);top:19%}.c-cast h1 span+span{right:var(--space-3);bottom:30%}
+.c-cast .head{position:absolute;left:47%;bottom:-3%;height:80%;aspect-ratio:var(--w)/var(--h);translate:-50% 0;touch-action:pan-y}
+.c-cast .head>*{position:absolute;inset:0;width:100%;height:100%}
+.c-cast .head canvas{mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 98%,transparent);-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 98%,transparent)}
+.c-cast .head i{inset:auto;left:var(--x);top:var(--y);width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border:2px solid var(--field-ink);border-radius:50%;pointer-events:none}
+.c-cast .foot{position:relative;grid-row:3;display:grid;gap:var(--space-3) var(--space-5);align-items:end}
+.c-cast .foot p{margin:0;max-width:32ch;font-size:var(--text-3);line-height:1.35}
+.c-cast fieldset{display:flex;gap:var(--space-2);margin:0;padding:0;border:0}
+.c-cast fieldset label{position:relative;width:60px;height:72px;overflow:clip;border:2px solid transparent;border-radius:var(--radius-control);background:color-mix(in oklab,var(--field-ink) 16%,var(--field));cursor:pointer}
+.c-cast fieldset label:has(:checked){border-color:var(--field-ink)}.c-cast fieldset label:has(:focus-visible){outline:3px solid var(--field-ink);outline-offset:3px}
+.c-cast fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-cast fieldset img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.c-cast a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:var(--field-ink);color:var(--field);font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-cast a:active{scale:.97}.c-cast a:focus-visible{outline:3px solid var(--field-ink);outline-offset:4px}
+.c-cast small{display:block;margin-top:4px;font-size:var(--text-2)}
+@container (min-width:48rem){.c-cast .foot{grid-template-columns:minmax(0,1fr) auto auto}.c-cast .foot p{max-width:24ch}}
+@container (max-width:47.99rem){.c-cast .head{left:50%;height:56%;bottom:auto;top:18%}.c-cast h1{inset:9.5% 0 auto;text-align:center;font-size:19.4cqi;white-space:nowrap}.c-cast h1 span,.c-cast h1 span+span{position:static}.c-cast .foot{background:var(--field);margin:0 calc(var(--space-4)*-1) calc(var(--space-4)*-1);padding:var(--space-3) var(--space-4) var(--space-4);transition:background-color .5s linear}}
+@media (prefers-reduced-motion:reduce){.c-cast,.c-cast *{transition:none!important}}
+</style>
+<section class="c-cast">
+  <header><span>The Cast Room</span><span>Tuesdays, 19:00</span></header>
+  <h1><span>Look</span> <span>again</span></h1>
+  <div class="head"><img alt=""><canvas aria-hidden="true"></canvas><i aria-hidden="true"></i></div>
+  <div class="foot"><p>Two hours, one head, one pencil. No talent needed. <small></small></p>
+    <fieldset aria-label="Choose a head">
+      <label><input type="radio" name="cast" value="0" checked aria-label="A nobleman, about 190"><img src="pictures/head-1.webp" alt=""></label>
+      <label><input type="radio" name="cast" value="1" aria-label="Probably Cornelius Gallus, about 30 BCE"><img src="pictures/head-2.webp" alt=""></label>
+      <label><input type="radio" name="cast" value="2" aria-label="Claudia Octavia, about 60"><img src="pictures/head-3.webp" alt=""></label>
+    </fieldset>
+    <a href="#/seats">Keep me a stool</a></div>
+</section>
+<script type="module">
+// The drawing is made here from the photograph: dark places get hatching in one, two or three directions, edges get a line.
+const SAY = [['A nobleman, Rome, 175 to 200.', 'Marble head of a bearded Roman nobleman with thick curls'], ['Probably Cornelius Gallus, about 30 BCE.', 'Marble head of a stern Roman man, his crown broken off'], ['Claudia Octavia, 50 to 70.', 'Marble bust of a Roman empress, her hair in tight waves']];
+for (const box of document.querySelectorAll('.c-cast')) {
+  const head = box.querySelector('.head'), img = head.querySelector('img'), pad = head.querySelector('canvas'), pick = [...box.querySelectorAll('fieldset img')], say = box.querySelector('small'), read = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); let run = 0;
+  const rgb = (v) => { read.fillStyle = '#000'; read.fillStyle = v; read.fillRect(0, 0, 1, 1); return [...read.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const draw = () => { const w = pad.width = 640, h = pad.height = Math.round(640 * img.naturalHeight / img.naturalWidth), x = pad.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); let d; try { d = x.getImageData(0, 0, w, h); } catch { pad.remove(); head.querySelector('i').remove(); return; }
+    const s = d.data, g = new Float32Array(w * h), css = getComputedStyle(box), paper = rgb(css.getPropertyValue('--field-ink')), lead = rgb(css.getPropertyValue('--field')), dark = paper[0] + paper[1] + paper[2] < lead[0] + lead[1] + lead[2], P = dark ? lead : paper, L = dark ? paper : lead; for (let i = 0; i < g.length; i++) g[i] = (s[i * 4] * .3 + s[i * 4 + 1] * .59 + s[i * 4 + 2] * .11) / 255;
+    const soft = (i) => (g[i] * 2 + g[i - 1] + g[i + 1] + g[i - w] + g[i + w]) / 6;
+    for (let y = 2; y < h - 2; y++) for (let q = 2; q < w - 2; q++) { const i = y * w + q, a = s[i * 4 + 3]; if (!a) continue; const v = soft(i), ex = soft(i + 1) - soft(i - 1), ey = soft(i + w) - soft(i - w), e = Math.min(1, Math.max(0, Math.hypot(ex, ey) * 7 - .3)), wob = Math.sin(q * .05) * 2 + Math.sin(y * .037) * 2, line = (u, n) => Math.max(0, 1 - Math.abs(((u % n) + n) % n - n / 2) / 1.1); let k = e * .95; if (v < .66) k = Math.max(k, line(q + y + wob, 7) * (.66 - v) * 3.2); if (v < .46) k = Math.max(k, line(q * .4 - y + wob, 6) * (.46 - v) * 4); if (v < .28) k = Math.max(k, line(q - y * .3, 5) * .9); k = Math.min(1, k); for (let c = 0; c < 3; c++) s[i * 4 + c] = P[c] + (L[c] - P[c]) * k; s[i * 4 + 3] = a > 110 ? 255 : 0; } x.putImageData(d, 0, 0); };
+  const show = async (n) => { const mine = ++run; img.src = pick[n].src; img.alt = SAY[n][1]; say.textContent = SAY[n][0]; await img.decode().catch(() => {}); if (mine !== run) return; head.style.setProperty('--w', img.naturalWidth); head.style.setProperty('--h', img.naturalHeight); draw(); };
+  box.addEventListener('change', (e) => show(+e.target.value)); show(0); new MutationObserver(() => img.naturalWidth && draw()).observe(document.head, { subtree: true, childList: true, characterData: true });
+  box.addEventListener('pointermove', (e) => { const r = head.getBoundingClientRect(); head.style.setProperty('--x', `${e.clientX - r.left}px`); head.style.setProperty('--y', `${e.clientY - r.top}px`); });
+}
+</script>
