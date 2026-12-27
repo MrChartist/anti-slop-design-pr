@@ -1,0 +1,51 @@
+<!--
+id: team-ask
+title: Faces, and what to ask them
+use: up to a dozen people who answer: a workshop, a clinic, a town hall, a support team
+not: a wall of job titles, smiling stock photos, or people who do not want to be written to
+motion: the picture you choose keeps its colour and the rest step back, 200ms; the letter below is already addressed
+keys: arrows move between people, Tab goes to the letter, Enter in the button sends it
+-->
+<style>
+.c-askwho{container-type:inline-size}
+.c-askwho form{display:grid;gap:var(--space-4)}
+.c-askwho h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-askwho .p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3);margin:0;padding:0;border:0}
+.c-askwho .p label{position:relative;display:grid;gap:.15rem;align-content:start;cursor:pointer}
+.c-askwho .p input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.c-askwho .p span{display:block;aspect-ratio:4/5;margin-bottom:.45rem;overflow:clip;border-radius:min(var(--radius-plate),18px);background:#000}
+.c-askwho .p img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s linear,filter .2s linear}
+.c-askwho .p:has(:checked) label:not(:has(:checked)) img{filter:grayscale(1);opacity:.6}
+.c-askwho .p b{font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-askwho .p label:has(:checked) b{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.18em;text-decoration-color:var(--accent)}
+.c-askwho small{font-size:var(--text-1);color:var(--muted)}
+.c-askwho .p label:has(:focus-visible) span{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-askwho .p label:hover b{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.18em}}
+.c-askwho .to{display:grid;gap:var(--space-2);padding:clamp(1.1rem,4cqi,2rem);background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px)}
+.c-askwho .to label{font-weight:650}.c-askwho textarea{display:block;width:100%;min-height:5.5rem;field-sizing:content;padding:.7em .9em;border:1.5px solid var(--muted);border-radius:min(var(--radius-control),14px);background:var(--ground);color:var(--ink);font:inherit;font-size:max(16px,1em);resize:vertical}
+.c-askwho .end{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center}.c-askwho .end p{margin:0}.c-askwho .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer}.c-askwho .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}.c-askwho :is(.go,textarea):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (min-width:40rem){.c-askwho .p{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.c-askwho .p img{transition:none}}
+</style>
+<!-- The people are real and so is their work; the questions are written for this sample. Photographs from 1942 and 1943, Library of Congress. -->
+<div class="c-askwho"><form>
+  <h3>Bring it to the one who has done it before</h3>
+  <fieldset class="p" aria-label="Who to ask">
+    <label><input type="radio" name="who" value="Angeline"><span><img src="pictures/person-kwint.webp" alt="Kneeling in blue overalls beside a truck tyre"></span><b>Is this tyre still safe?</b><small>Angeline Kwint, checks trailers, Milwaukee</small></label>
+    <label><input type="radio" name="who" value="Doris"><span><img src="pictures/person-duke.webp" alt="Holding a spark plug up to the light"></span><b>Can this spark plug be saved?</b><small>Doris Duke, repairs, Corpus Christi</small></label>
+    <label><input type="radio" name="who" value="James"><span><img src="pictures/person-lynch.webp" alt="Round glasses, goggles pushed up on a cap"></span><b>What does that noise mean?</b><small>James Lynch, roundhouse, Chicago</small></label>
+    <label><input type="radio" name="who" value="the paint laboratory"><span><img src="pictures/person-paint.webp" alt="Comparing a red sample with a wall of painted strips"></span><b>Which paint lasts outside?</b><small>Paint laboratory, Chicago</small></label>
+    <label><input type="radio" name="who" value="Irma"><span><img src="pictures/person-wing.webp" alt="Painting the edge of a white star on a yellow wing" style="object-position:62% 50%"></span><b>How do you paint a straight line on a curve?</b><small>Irma Lee McElroy, wings, Corpus Christi</small></label>
+    <label><input type="radio" name="who" value="William"><span><img src="pictures/person-london.webp" alt="Sooty face, cigarette, heavy gloves"></span><b>Has anyone seen this before?</b><small>William London, 25 years on the railway</small></label>
+  </fieldset>
+  <div class="to"><label for="team-ask-t">Your question</label><textarea id="team-ask-t" required maxlength="1500"></textarea><div class="end"><button class="go">Send it</button><p role="status">Choose a face and it goes straight to them.</p></div></div>
+</form></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-askwho')) {
+  const $ = (s) => r.querySelector(s), t = $('textarea'), say = $('[role=status]'), go = $('.go'); let hint = '';
+  r.addEventListener('change', (e) => { if (e.target.name !== 'who') return; const l = e.target.closest('label'), who = e.target.value; $('.to label').textContent = `To ${who}`; go.textContent = `Ask ${who}`; say.textContent = 'They answer themselves, by the next working day.';
+    // Their question starts the letter, unless you have begun your own.
+    if (!t.value || t.value === hint) t.value = hint = `${l.querySelector('b').textContent} `; });
+  $('form').onsubmit = (e) => { e.preventDefault(); if (!t.value.trim()) return; const who = $(':checked')?.value; say.textContent = who ? `On its way to ${who}.` : 'Sent. We will find the right person.'; t.value = hint = ''; };
+}
+</script>

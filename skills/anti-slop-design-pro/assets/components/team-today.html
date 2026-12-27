@@ -1,0 +1,49 @@
+<!--
+id: team-today
+title: Who is on today
+use: a place where it matters who you meet: a salon, a surgery, a workshop, a small shop
+not: a team page for an office nobody visits, or hours nobody keeps up to date
+motion: names grow and shrink to their place when you change the day, 320ms
+keys: the days are radios, arrows change them; every name on duty is a link to book with them
+-->
+<style>
+.c-duty{container-type:inline-size}
+.c-duty .w{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
+.c-duty h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-duty fieldset{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:0;padding:0;border:0}
+.c-duty label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:650;border-radius:min(var(--radius-control),14px);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,currentColor 55%,transparent);cursor:pointer}.c-duty label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-duty label:has(:checked){background:var(--field-ink);color:var(--field)}.c-duty label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}.c-duty label:has(:checked):has(:focus-visible){outline-color:var(--field-ink)}
+.c-duty ul{list-style:none;margin:0;padding:0;display:grid}
+.c-duty li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);border-top:1.5px solid color-mix(in oklab,currentColor 40%,transparent);transition:padding .32s var(--ease-move)}
+.c-duty li a,.c-duty li b{color:inherit;text-decoration:none;font:var(--display-weight) clamp(3rem,15cqi,7rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);transition:font-size .32s var(--ease-move)}
+.c-duty li a{padding:.08em 0 .12em}.c-duty li b{font-size:var(--text-3);letter-spacing:0;padding:.6rem 0}.c-duty li a:focus-visible{outline:3px solid currentColor;outline-offset:-2px}@media (hover:hover){.c-duty li a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}}
+.c-duty li span{text-align:right;font-variant-numeric:tabular-nums}.c-duty li small{display:block;font-size:inherit}
+.c-duty .here small::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;border-radius:50%;background:currentColor}
+.c-duty p{margin:0}
+@media (prefers-reduced-motion:reduce){.c-duty li,.c-duty li :is(a,b){transition:none}}
+</style>
+<!-- data-week: Sunday first; hours, or nothing for a free day. One list is all there is to keep. -->
+<div class="c-duty"><div class="w"><h3></h3><ul></ul><fieldset aria-label="Day"></fieldset></div></div>
+<script type="module">
+const PEOPLE = [['Ruth', 'cuts and colour', '||9-17|9-17|11-19|9-17|'], ['Omar', 'beards, short hair', '||9-13||11-19|9-17|9-15'], ['Ines', 'long hair, weddings', '||||11-19|11-19|9-15'], ['Tom', 'learning, half price', '||13-17|13-17|13-17||9-15']];
+for (const [k, r] of [...document.querySelectorAll('.c-duty')].entries()) {
+  const ul = r.querySelector('ul'), h = r.querySelector('h3'), set = r.querySelector('fieldset'), lang = document.documentElement.lang || undefined, week = PEOPLE.map((p) => p[2].split('|').map((x) => x && x.split('-').map(Number)));
+  const name = (d, w) => new Date(2023, 0, 1 + d).toLocaleDateString(lang, { weekday: w }), today = new Date().getDay(), open = (d) => week.some((w) => w[d]);
+  // Closed today? Then show the next day somebody is in, and say so.
+  let first = today; while (!open(first)) first = (first + 1) % 7;
+  set.innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<label><input type="radio" name="duty-${k}" value="${d}" aria-label="${name(d, 'long')}"${d === first ? ' checked' : ''}>${name(d, 'short').slice(0, 2)}</label>`).join('');
+  ul.innerHTML = PEOPLE.map(() => '<li></li>').join('');
+  const draw = () => {
+    const d = +set.querySelector(':checked').value, t = new Date().getHours() + new Date().getMinutes() / 60, on = week.filter((w) => w[d]).length;
+    const many = on === PEOPLE.length ? 'everyone is in' : on === 1 ? 'one of us is in' : `${on} of us are in`;
+    h.textContent = !on ? `Closed on ${name(d, 'long')}` : d === today ? `Today ${many}` : `${open(today) ? 'On' : 'Closed today. On'} ${name(d, 'long')} ${many}`;
+    PEOPLE.forEach(([n, does], i) => {
+      const li = ul.children[i], w = week[i], o = w[d], here = o && d === today && t >= o[0] && t < o[1]; let next = 1; while (!w[(d + next) % 7]) next++;
+      const kind = o ? 'A' : 'B'; let el = li.querySelector('a,b');
+      // Keep the size it had for one frame, so the name grows from there instead of jumping.
+      if (!el || el.tagName !== kind) { const from = el && getComputedStyle(el).fontSize; li.innerHTML = `<${kind}>${n}</${kind}><span></span>`; el = li.firstChild; if (from) { el.style.fontSize = from; el.offsetWidth; el.style.fontSize = ''; } }
+      if (o) { el.href = '#duty-book'; el.setAttribute('aria-label', `Book with ${n}`); } li.className = here ? 'here' : '';
+      li.querySelector('span').innerHTML = o ? `${o[0]}:00 to ${o[1]}:00<small>${here ? 'here now' : does}</small>` : `back on ${name((d + next) % 7, 'long')}`;
+    });
+  };
+  set.addEventListener('change', draw); draw(); setInterval(() => { if (!document.hidden) draw(); }, 60000); set.id = 'duty-book';
+}
+</script>

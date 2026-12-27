@@ -1,0 +1,27 @@
+<!--
+id: team-one
+title: One person, properly
+use: a maker, a teacher, a doctor, an author: somebody people choose because of who they are
+not: a round thumbnail, a list of software, or praise nobody signed
+motion: none; the second picture is the same one, closer, so the eye does the moving
+keys: two links in reading order
+-->
+<style>
+.c-person{container-type:inline-size}
+.c-person .w,.c-person .b{grid-template-columns:minmax(0,1fr)}.c-person .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-person .face{display:block;width:100%;height:auto}
+.c-person h3{margin:0;font:var(--display-weight) clamp(2.8rem,14.5cqi,8.5rem)/.86 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-person .n{padding:clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem) 0}
+.c-person .b{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.5rem)}
+.c-person .close{position:relative;margin:0;overflow:clip;aspect-ratio:1/1;border-radius:min(var(--radius-plate),16px)}.c-person .close img{position:absolute;left:-14%;top:-98%;width:290%;max-width:none;height:auto}
+.c-person .t{display:grid;gap:var(--space-3);align-content:end}.c-person p{margin:0;max-width:46ch}.c-person .big{font:var(--display-weight) var(--text-3)/1.25 var(--font-display);font-stretch:var(--display-stretch);max-width:30ch;text-wrap:pretty}
+.c-person .l{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3)}.c-person .l a{display:inline-flex;align-items:center;min-height:48px;font-weight:650;color:inherit;text-underline-offset:.25em}.c-person .l .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.c-person .l .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}.c-person a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-person small{color:var(--muted);font-size:var(--text-1)}
+@container (min-width:44rem){.c-person .b{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:var(--space-5)}}
+</style>
+<div class="c-person"><div class="w">
+  <img class="face" src="pictures/person-wing.webp" alt="Irma Lee McElroy leans over a yellow wing and paints the edge of a white star, a tin of paint in her other hand">
+  <div class="n"><h3>Irma Lee McElroy</h3></div>
+  <div class="b"><figure class="close"><img src="pictures/person-wing.webp" alt="Her brush, closer, following the edge of the star"></figure>
+    <div class="t"><p class="big">She worked in an office. Now she paints the stars on the wings, by hand.</p><p>Naval Air Base, Corpus Christi, Texas. Her husband teaches flying at the same field.</p><p class="l" id="team-one-work"><a class="go" href="#team-one-work">See her work</a><a href="#team-one-work">Write to her</a></p><small>Photographed by Howard R. Hollem in August 1942</small></div></div>
+</div></div>

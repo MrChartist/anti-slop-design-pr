@@ -1,0 +1,48 @@
+<!--
+id: team-picture
+title: The whole team in one picture
+use: people who belong together and were photographed together: a kitchen, a crew, a choir, a board
+not: separate portraits glued side by side, or a picture where nobody can be told apart
+motion: the light goes to the one you choose, 320ms; on a phone the picture moves in to them as well
+keys: arrows go from face to face, left to right as they sit; Everyone turns the light back up
+-->
+<style>
+@property --r{syntax:"<percentage>";inherits:true;initial-value:120%}@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}@property --y{syntax:"<percentage>";inherits:true;initial-value:45%}@property --d{syntax:"<number>";inherits:true;initial-value:0}
+.c-group{container-type:inline-size}
+.c-group .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-group .see{position:relative;overflow:clip;aspect-ratio:9/5;background:#000}
+.c-group .in{position:absolute;inset:0;transform-origin:0 0;--x:50%;--y:45%;transition:--r .32s var(--ease-move),--x .32s var(--ease-move),--y .32s var(--ease-move),--d .32s linear,transform .42s var(--ease-move)}
+.c-group .in img{display:block;width:100%;height:100%}
+.c-group .in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#0000 var(--r),#000 calc(var(--r)*1.7));opacity:calc(var(--d)*.78);pointer-events:none}
+.c-group .in.one{--r:9%;--d:1}
+.c-group .in label{position:absolute;left:var(--fx100);top:var(--fy);width:11%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;cursor:pointer;z-index:1}
+.c-group input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-group .in label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #000}
+.c-group .say{display:grid;gap:var(--space-3);padding:clamp(1.1rem,4cqi,2.5rem)}
+.c-group h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-group p{margin:0;max-width:52ch;min-height:3.1em}
+.c-group ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--space-3)}
+.c-group ol button{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-weight:650;cursor:pointer;text-decoration:underline #0000 .12em;text-underline-offset:.3em}.c-group ol [aria-pressed=true]{color:var(--ink);text-decoration-color:var(--accent)}.c-group ol button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media (hover:hover){.c-group ol button:hover{color:var(--ink)}}
+@container (min-width:44rem){.c-group .in{transform:none!important}.c-group .say{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-5)}.c-group ol{grid-column:1/-1}.c-group .in.one{--r:7.5%}}
+@media (prefers-reduced-motion:reduce){.c-group .in{transition:none}}
+</style>
+<div class="c-group"><div class="w">
+  <div class="see"><div class="in" role="radiogroup" aria-label="The people in the picture"><img src="pictures/syndics.webp" alt="Six men in black around a table with a red carpet, five of them in tall hats, all looking up at us"></div></div>
+  <div class="say"><h3>These six decide whether your cloth is good</h3><p aria-live="polite"></p><ol aria-label="Names"></ol></div>
+</div></div>
+<script type="module">
+// Rembrandt, 1662. Where each face is, in hundredths of the picture.
+const ALL = 'The samplers of the drapers’ guild in Amsterdam, in office from Good Friday 1661 to Good Friday 1662, unpaid.';
+const MEN = [['Jacob van Loon', 8.9, 38, 'Born 1595, the oldest at the table.'], ['Volckert Jansz', 32.3, 32, 'Half out of his chair. He has seen you come in.'], ['Willem van Doeyenburg', 42.4, 45, 'In the chair this year. The book in front of him is most likely the accounts.'], ['Frans Hendricksz Bel', 52.3, 32, 'No hat: he looks after the house, and he is the one who lets you in.'], ['Aernout van der Mye', 58.2, 46, 'A hand on the open page, about to turn it.'], ['Jochem de Neve', 80.4, 41, 'Born 1629, with his gloves in his hand.']];
+for (const [k, r] of [...document.querySelectorAll('.c-group')].entries()) {
+  const box = r.querySelector('.in'), p = r.querySelector('p'), ol = r.querySelector('ol');
+  box.insertAdjacentHTML('beforeend', MEN.map(([n, x, y], i) => `<label style="--fx100:${x}%;--fy:${y}%"><input type="radio" name="group-${k}" value="${i}" aria-label="${n}"></label>`).join(''));
+  ol.innerHTML = `<li><button type="button" value="-1">Everyone</button></li>` + MEN.map(([n], i) => `<li><button type="button" value="${i}">${n}</button></li>`).join('');
+  const dots = [...box.querySelectorAll('input')], names = [...ol.querySelectorAll('button')];
+  const show = (i) => {
+    const m = MEN[i]; box.classList.toggle('one', !!m); p.textContent = m ? `${m[0]}. ${m[3]}` : ALL; dots.forEach((d, n) => { d.checked = n === i; }); names.forEach((b) => b.setAttribute('aria-pressed', +b.value === i));
+    if (m) { box.style.setProperty('--x', `${m[1]}%`); box.style.setProperty('--y', `${m[2]}%`); }
+    // On a phone the picture moves in as well. Keep the face in the middle, but never show past an edge.
+    const z = m ? 2.1 : 1, mid = (v) => Math.min(100 - 50 / z, Math.max(50 / z, v)); box.style.transform = m ? `translate(${50 - mid(m[1]) * z}%, ${50 - mid(m[2]) * z}%) scale(${z})` : 'none';
+  };
+  box.addEventListener('change', (e) => show(+e.target.value)); ol.addEventListener('click', (e) => { if (e.target.value) show(+e.target.value); }); show(-1);
+}
+</script>

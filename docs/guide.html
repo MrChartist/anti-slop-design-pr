@@ -358,7 +358,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 
 <div class="g-bar" id="bar">
   <nav aria-label="Chapters"><ul>
-    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#asks">Asks</a></li><li><a href="#features">Features</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
+    <li><a href="#uses">Uses</a></li><li><a href="#first">First screens</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#asks">Asks</a></li><li><a href="#features">Features</a></li><li><a href="#people">People</a></li><li><a href="#clocks">Clocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
   </ul></nav>
   <details class="g-tune" id="tune"><summary><span id="worn">Look</span></summary>
     <form class="g-dials" aria-label="Change the look">
@@ -3312,56 +3312,6 @@ for (const root of document.querySelectorAll('.c-fig')) {
 }
 </script>
 </div></article>
-<article class="g-part" id="part-voices"><div class="g-note"><h3>What people say, hung on how long they have had it</h3><p>For a thing that changes with use, where the real question is what it is like later: tools, shoes, software, courses.</p><p><b>Not for</b> when you have no real words yet; leave the gap and ask three buyers.</p><p><b>Moves:</b> none; the change is in the drawing, from new to worn.</p><button type="button" class="g-take" data-take="antislop component voices">Copy the command</button></div><div class="g-live">
-<style>
-.c-voice{container-type:inline-size}
-.c-voice .rail{display:grid;grid-template-columns:minmax(0,1fr);border-top:10px solid var(--ink)}
-.c-voice figure{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink));margin:0;display:grid;grid-template-columns:minmax(0,1fr) min(42%,10.5rem);grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:0 var(--space-4) var(--space-4);background:var(--w);color:var(--on)}
-.c-voice figure+figure{border-top:10px solid var(--ink);--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
-.c-voice figure+figure+figure{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
-.c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
-.c-voice h3 b{display:block;margin-left:-.04em;font-size:max(var(--text-5),5rem);font-weight:inherit;line-height:.95}
-.c-voice svg{grid-column:2;width:100%;height:auto;display:block;overflow:visible;fill:currentColor}
-.c-voice .hole{fill:var(--w)}
-.c-voice .hook{fill:none;stroke:var(--ink);stroke-width:7}
-.c-voice .iron{fill:color-mix(in oklab,var(--on) var(--age),var(--w))}
-.c-voice .shine{fill:none;stroke:var(--w);stroke-width:6;stroke-linecap:round}
-.c-voice .white{fill:var(--w)}
-.c-voice .egg{fill:var(--ground);fill:oklch(from var(--on) calc(1.12 - l) .015 h)}
-.c-voice blockquote{grid-column:1/-1;margin:0;font-size:var(--text-3);line-height:1.35;text-wrap:pretty;max-width:26em}
-.c-voice figcaption{grid-column:1/-1;line-height:1.4}
-.c-voice figcaption b{font-weight:650}
-.c-voice .reply{margin:var(--space-3) 0 0;padding:var(--space-3);background:var(--on);color:var(--w);border-radius:var(--radius-plate)}
-@container (min-width:46rem){.c-voice figure+figure{border-top:0}.c-voice .rail{grid-template-columns:repeat(3,minmax(0,1fr))}.c-voice figure{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.c-voice blockquote{margin:var(--space-3) 0}}
-.c-voice .say{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);justify-content:space-between;align-items:center;margin:var(--space-2) 0 0;color:var(--muted)}
-.c-voice a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:650;text-underline-offset:.2em;text-decoration-thickness:2px}
-.c-voice a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media (hover:hover){.c-voice a:hover{text-decoration-thickness:4px}}
-</style>
-<section class="c-voice" aria-label="What buyers say about the 26 cm pan">
-  <div class="rail">
-    <figure>
-      <h3><b>6</b> days in</h3>
-      <svg style="--age:42%" viewBox="0 0 200 326" role="img" aria-label="The pan nearly new: grey, with egg stuck to it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" cx="100" cy="226" r="84"/><path class="white" d="M62 205q10-14 26-8t22 2 16 12-8 16-22 6-14 12-20 0-4-14-4-10 4-16ZM118 262q8-8 18-2t2 14-18 2-2-14ZM138 196q6-6 12 0t-4 10-8-10Z"/></svg>
-      <blockquote>“Egg welded itself to the bottom twice and I nearly sent it back. Then I found the card in the box and saw I had never oiled it.”</blockquote>
-      <figcaption><b>Sample buyer, Hull</b><br>Wrote in March<p class="reply">We now tie the card to the handle, so it is the first thing you touch.</p></figcaption>
-    </figure>
-    <figure>
-      <h3><b>5</b> months in</h3>
-      <svg style="--age:74%" viewBox="0 0 200 326" role="img" aria-label="The same pan, darker in the middle"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" style="--age:52%" cx="100" cy="226" r="84"/><path class="iron" d="M36 214q8-40 50-44t66 26 12 66-54 34-66-26-8-56Z"/><path class="shine" d="M52 186q10-16 26-22"/></svg>
-      <blockquote>“Eggs slide now. I oiled it after every wash at first, and somewhere in the third month I stopped needing to.”</blockquote>
-      <figcaption><b>Sample buyer, Truro</b><br>Wrote in August</figcaption>
-    </figure>
-    <figure>
-      <h3><b>6</b> years in</h3>
-      <svg style="--age:100%" viewBox="0 0 200 326" role="img" aria-label="The same pan, black and smooth, with a fried egg in it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><path class="shine" d="M30 232a70 70 0 0 1 34-66M74 160q8-3 15-4"/><path class="egg" d="M74 226q-2-26 24-28t34 12 24 24-8 30-34 8-34 2-8-24 2-24Z"/><circle class="white" cx="108" cy="234" r="17"/></svg>
-      <blockquote>“It has been through two kitchens and a caravan. Our daughter learned to cook on it and has asked when she can have it.”</blockquote>
-      <figcaption><b>Sample buyer, Kendal</b><br>Wrote in November</figcaption>
-    </figure>
-  </div>
-  <p class="say"><span>These three are samples. Replace them with what real buyers wrote, once they agree.</span><a href="#/pan/reviews?sort=lowest">Read every review, lowest marks first</a></p>
-</section>
-</div></article>
 <article class="g-part" id="part-photo-story"><div class="g-note"><h3>Pictures that keep their own shape</h3><p>For three to twelve pictures that tell one thing in order, each with something to say.</p><p><b>Not for</b> a wall of hundreds, or pictures nobody would want to see larger.</p><p><b>Moves:</b> the picture itself travels from the page to full size in 300ms and back to its place in 200ms; between pictures it follows the finger.</p><button type="button" class="g-take" data-take="antislop component photo-story">Copy the command</button></div><div class="g-live">
 <style>
 .c-story{--sky:var(--color-3,var(--field));--hill:var(--color-1,var(--accent));--red:var(--color-2,var(--muted));container-type:inline-size}
@@ -4253,6 +4203,208 @@ for (const [k, r] of [...document.querySelectorAll('.c-longlist')].entries()) {
 // Swap each drawing for a photograph taken from the same place in the same light.
 for (const f of document.querySelectorAll('.c-wipe')) { const i = f.querySelector('input'); i.addEventListener('input', () => { f.style.setProperty('--at', `${i.value}%`); i.setAttribute('aria-valuetext', `${100 - i.value}% after`); }); }
 </script>
+</div></article></section>
+<section class="g-chapter" id="people"><header><h2>People</h2><p>Nobody needs a grid of round heads with job titles. Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.</p></header>
+<article class="g-part" id="part-team-picture"><div class="g-note"><h3>The whole team in one picture</h3><p>For people who belong together and were photographed together: a kitchen, a crew, a choir, a board.</p><p><b>Not for</b> separate portraits glued side by side, or a picture where nobody can be told apart.</p><p><b>Moves:</b> the light goes to the one you choose, 320ms; on a phone the picture moves in to them as well.</p><button type="button" class="g-take" data-take="antislop component team-picture">Copy the command</button></div><div class="g-live">
+<style>
+@property --r{syntax:"<percentage>";inherits:true;initial-value:120%}@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}@property --y{syntax:"<percentage>";inherits:true;initial-value:45%}@property --d{syntax:"<number>";inherits:true;initial-value:0}
+.c-group{container-type:inline-size}
+.c-group .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-group .see{position:relative;overflow:clip;aspect-ratio:9/5;background:#000}
+.c-group .in{position:absolute;inset:0;transform-origin:0 0;--x:50%;--y:45%;transition:--r .32s var(--ease-move),--x .32s var(--ease-move),--y .32s var(--ease-move),--d .32s linear,transform .42s var(--ease-move)}
+.c-group .in img{display:block;width:100%;height:100%}
+.c-group .in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),#0000 var(--r),#000 calc(var(--r)*1.7));opacity:calc(var(--d)*.78);pointer-events:none}
+.c-group .in.one{--r:9%;--d:1}
+.c-group .in label{position:absolute;left:var(--fx100);top:var(--fy);width:11%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;cursor:pointer;z-index:1}
+.c-group input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-group .in label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #000}
+.c-group .say{display:grid;gap:var(--space-3);padding:clamp(1.1rem,4cqi,2.5rem)}
+.c-group h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-group p{margin:0;max-width:52ch;min-height:3.1em}
+.c-group ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--space-3)}
+.c-group ol button{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-weight:650;cursor:pointer;text-decoration:underline #0000 .12em;text-underline-offset:.3em}.c-group ol [aria-pressed=true]{color:var(--ink);text-decoration-color:var(--accent)}.c-group ol button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media (hover:hover){.c-group ol button:hover{color:var(--ink)}}
+@container (min-width:44rem){.c-group .in{transform:none!important}.c-group .say{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-5)}.c-group ol{grid-column:1/-1}.c-group .in.one{--r:7.5%}}
+@media (prefers-reduced-motion:reduce){.c-group .in{transition:none}}
+</style>
+<div class="c-group"><div class="w">
+  <div class="see"><div class="in" role="radiogroup" aria-label="The people in the picture"><img src="../skills/anti-slop-design-pro/assets/pictures/syndics.webp" alt="Six men in black around a table with a red carpet, five of them in tall hats, all looking up at us"></div></div>
+  <div class="say"><h3>These six decide whether your cloth is good</h3><p aria-live="polite"></p><ol aria-label="Names"></ol></div>
+</div></div>
+<script type="module">
+// Rembrandt, 1662. Where each face is, in hundredths of the picture.
+const ALL = 'The samplers of the drapers’ guild in Amsterdam, in office from Good Friday 1661 to Good Friday 1662, unpaid.';
+const MEN = [['Jacob van Loon', 8.9, 38, 'Born 1595, the oldest at the table.'], ['Volckert Jansz', 32.3, 32, 'Half out of his chair. He has seen you come in.'], ['Willem van Doeyenburg', 42.4, 45, 'In the chair this year. The book in front of him is most likely the accounts.'], ['Frans Hendricksz Bel', 52.3, 32, 'No hat: he looks after the house, and he is the one who lets you in.'], ['Aernout van der Mye', 58.2, 46, 'A hand on the open page, about to turn it.'], ['Jochem de Neve', 80.4, 41, 'Born 1629, with his gloves in his hand.']];
+for (const [k, r] of [...document.querySelectorAll('.c-group')].entries()) {
+  const box = r.querySelector('.in'), p = r.querySelector('p'), ol = r.querySelector('ol');
+  box.insertAdjacentHTML('beforeend', MEN.map(([n, x, y], i) => `<label style="--fx100:${x}%;--fy:${y}%"><input type="radio" name="group-${k}" value="${i}" aria-label="${n}"></label>`).join(''));
+  ol.innerHTML = `<li><button type="button" value="-1">Everyone</button></li>` + MEN.map(([n], i) => `<li><button type="button" value="${i}">${n}</button></li>`).join('');
+  const dots = [...box.querySelectorAll('input')], names = [...ol.querySelectorAll('button')];
+  const show = (i) => {
+    const m = MEN[i]; box.classList.toggle('one', !!m); p.textContent = m ? `${m[0]}. ${m[3]}` : ALL; dots.forEach((d, n) => { d.checked = n === i; }); names.forEach((b) => b.setAttribute('aria-pressed', +b.value === i));
+    if (m) { box.style.setProperty('--x', `${m[1]}%`); box.style.setProperty('--y', `${m[2]}%`); }
+    // On a phone the picture moves in as well. Keep the face in the middle, but never show past an edge.
+    const z = m ? 2.1 : 1, mid = (v) => Math.min(100 - 50 / z, Math.max(50 / z, v)); box.style.transform = m ? `translate(${50 - mid(m[1]) * z}%, ${50 - mid(m[2]) * z}%) scale(${z})` : 'none';
+  };
+  box.addEventListener('change', (e) => show(+e.target.value)); ol.addEventListener('click', (e) => { if (e.target.value) show(+e.target.value); }); show(-1);
+}
+</script>
+</div></article>
+<article class="g-part" id="part-team-ask"><div class="g-note"><h3>Faces, and what to ask them</h3><p>For up to a dozen people who answer: a workshop, a clinic, a town hall, a support team.</p><p><b>Not for</b> a wall of job titles, smiling stock photos, or people who do not want to be written to.</p><p><b>Moves:</b> the picture you choose keeps its colour and the rest step back, 200ms; the letter below is already addressed.</p><button type="button" class="g-take" data-take="antislop component team-ask">Copy the command</button></div><div class="g-live">
+<style>
+.c-askwho{container-type:inline-size}
+.c-askwho form{display:grid;gap:var(--space-4)}
+.c-askwho h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-askwho .p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3);margin:0;padding:0;border:0}
+.c-askwho .p label{position:relative;display:grid;gap:.15rem;align-content:start;cursor:pointer}
+.c-askwho .p input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.c-askwho .p span{display:block;aspect-ratio:4/5;margin-bottom:.45rem;overflow:clip;border-radius:min(var(--radius-plate),18px);background:#000}
+.c-askwho .p img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s linear,filter .2s linear}
+.c-askwho .p:has(:checked) label:not(:has(:checked)) img{filter:grayscale(1);opacity:.6}
+.c-askwho .p b{font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-askwho .p label:has(:checked) b{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.18em;text-decoration-color:var(--accent)}
+.c-askwho small{font-size:var(--text-1);color:var(--muted)}
+.c-askwho .p label:has(:focus-visible) span{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-askwho .p label:hover b{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.18em}}
+.c-askwho .to{display:grid;gap:var(--space-2);padding:clamp(1.1rem,4cqi,2rem);background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px)}
+.c-askwho .to label{font-weight:650}.c-askwho textarea{display:block;width:100%;min-height:5.5rem;field-sizing:content;padding:.7em .9em;border:1.5px solid var(--muted);border-radius:min(var(--radius-control),14px);background:var(--ground);color:var(--ink);font:inherit;font-size:max(16px,1em);resize:vertical}
+.c-askwho .end{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center}.c-askwho .end p{margin:0}.c-askwho .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer}.c-askwho .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}.c-askwho :is(.go,textarea):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (min-width:40rem){.c-askwho .p{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.c-askwho .p img{transition:none}}
+</style>
+<!-- The people are real and so is their work; the questions are written for this sample. Photographs from 1942 and 1943, Library of Congress. -->
+<div class="c-askwho"><form>
+  <h3>Bring it to the one who has done it before</h3>
+  <fieldset class="p" aria-label="Who to ask">
+    <label><input type="radio" name="who" value="Angeline"><span><img src="../skills/anti-slop-design-pro/assets/pictures/person-kwint.webp" alt="Kneeling in blue overalls beside a truck tyre"></span><b>Is this tyre still safe?</b><small>Angeline Kwint, checks trailers, Milwaukee</small></label>
+    <label><input type="radio" name="who" value="Doris"><span><img src="../skills/anti-slop-design-pro/assets/pictures/person-duke.webp" alt="Holding a spark plug up to the light"></span><b>Can this spark plug be saved?</b><small>Doris Duke, repairs, Corpus Christi</small></label>
+    <label><input type="radio" name="who" value="James"><span><img src="../skills/anti-slop-design-pro/assets/pictures/person-lynch.webp" alt="Round glasses, goggles pushed up on a cap"></span><b>What does that noise mean?</b><small>James Lynch, roundhouse, Chicago</small></label>
+    <label><input type="radio" name="who" value="the paint laboratory"><span><img src="../skills/anti-slop-design-pro/assets/pictures/person-paint.webp" alt="Comparing a red sample with a wall of painted strips"></span><b>Which paint lasts outside?</b><small>Paint laboratory, Chicago</small></label>
+    <label><input type="radio" name="who" value="Irma"><span><img src="../skills/anti-slop-design-pro/assets/pictures/person-wing.webp" alt="Painting the edge of a white star on a yellow wing" style="object-position:62% 50%"></span><b>How do you paint a straight line on a curve?</b><small>Irma Lee McElroy, wings, Corpus Christi</small></label>
+    <label><input type="radio" name="who" value="William"><span><img src="../skills/anti-slop-design-pro/assets/pictures/person-london.webp" alt="Sooty face, cigarette, heavy gloves"></span><b>Has anyone seen this before?</b><small>William London, 25 years on the railway</small></label>
+  </fieldset>
+  <div class="to"><label for="team-ask-t">Your question</label><textarea id="team-ask-t" required maxlength="1500"></textarea><div class="end"><button class="go">Send it</button><p role="status">Choose a face and it goes straight to them.</p></div></div>
+</form></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-askwho')) {
+  const $ = (s) => r.querySelector(s), t = $('textarea'), say = $('[role=status]'), go = $('.go'); let hint = '';
+  r.addEventListener('change', (e) => { if (e.target.name !== 'who') return; const l = e.target.closest('label'), who = e.target.value; $('.to label').textContent = `To ${who}`; go.textContent = `Ask ${who}`; say.textContent = 'They answer themselves, by the next working day.';
+    // Their question starts the letter, unless you have begun your own.
+    if (!t.value || t.value === hint) t.value = hint = `${l.querySelector('b').textContent} `; });
+  $('form').onsubmit = (e) => { e.preventDefault(); if (!t.value.trim()) return; const who = $(':checked')?.value; say.textContent = who ? `On its way to ${who}.` : 'Sent. We will find the right person.'; t.value = hint = ''; };
+}
+</script>
+</div></article>
+<article class="g-part" id="part-team-one"><div class="g-note"><h3>One person, properly</h3><p>For a maker, a teacher, a doctor, an author: somebody people choose because of who they are.</p><p><b>Not for</b> a round thumbnail, a list of software, or praise nobody signed.</p><p><b>Moves:</b> none; the second picture is the same one, closer, so the eye does the moving.</p><button type="button" class="g-take" data-take="antislop component team-one">Copy the command</button></div><div class="g-live">
+<style>
+.c-person{container-type:inline-size}
+.c-person .w,.c-person .b{grid-template-columns:minmax(0,1fr)}.c-person .w{display:grid;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-plate),28px);overflow:clip}
+.c-person .face{display:block;width:100%;height:auto}
+.c-person h3{margin:0;font:var(--display-weight) clamp(2.8rem,14.5cqi,8.5rem)/.86 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-person .n{padding:clamp(1.1rem,4cqi,2.5rem) clamp(1.1rem,4cqi,2.5rem) 0}
+.c-person .b{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.5rem)}
+.c-person .close{position:relative;margin:0;overflow:clip;aspect-ratio:1/1;border-radius:min(var(--radius-plate),16px)}.c-person .close img{position:absolute;left:-14%;top:-98%;width:290%;max-width:none;height:auto}
+.c-person .t{display:grid;gap:var(--space-3);align-content:end}.c-person p{margin:0;max-width:46ch}.c-person .big{font:var(--display-weight) var(--text-3)/1.25 var(--font-display);font-stretch:var(--display-stretch);max-width:30ch;text-wrap:pretty}
+.c-person .l{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3)}.c-person .l a{display:inline-flex;align-items:center;min-height:48px;font-weight:650;color:inherit;text-underline-offset:.25em}.c-person .l .go{min-height:48px;padding:.6em 1.3em;border:0;border-radius:min(var(--radius-control),24px);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000);font:inherit;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.c-person .l .go:active{translate:0 var(--btn-drop,1px);box-shadow:var(--btn-down,0 0 #0000)}.c-person a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-person small{color:var(--muted);font-size:var(--text-1)}
+@container (min-width:44rem){.c-person .b{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:var(--space-5)}}
+</style>
+<div class="c-person"><div class="w">
+  <img class="face" src="../skills/anti-slop-design-pro/assets/pictures/person-wing.webp" alt="Irma Lee McElroy leans over a yellow wing and paints the edge of a white star, a tin of paint in her other hand">
+  <div class="n"><h3>Irma Lee McElroy</h3></div>
+  <div class="b"><figure class="close"><img src="../skills/anti-slop-design-pro/assets/pictures/person-wing.webp" alt="Her brush, closer, following the edge of the star"></figure>
+    <div class="t"><p class="big">She worked in an office. Now she paints the stars on the wings, by hand.</p><p>Naval Air Base, Corpus Christi, Texas. Her husband teaches flying at the same field.</p><p class="l" id="team-one-work"><a class="go" href="#team-one-work">See her work</a><a href="#team-one-work">Write to her</a></p><small>Photographed by Howard R. Hollem in August 1942</small></div></div>
+</div></div>
+</div></article>
+<article class="g-part" id="part-team-today"><div class="g-note"><h3>Who is on today</h3><p>For a place where it matters who you meet: a salon, a surgery, a workshop, a small shop.</p><p><b>Not for</b> a team page for an office nobody visits, or hours nobody keeps up to date.</p><p><b>Moves:</b> names grow and shrink to their place when you change the day, 320ms.</p><button type="button" class="g-take" data-take="antislop component team-today">Copy the command</button></div><div class="g-live">
+<style>
+.c-duty{container-type:inline-size}
+.c-duty .w{display:grid;gap:var(--space-4);padding:clamp(1.1rem,4cqi,2.75rem);background:var(--field);color:var(--field-ink);border-radius:min(var(--radius-plate),28px)}
+.c-duty h3{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}.c-duty fieldset{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:0;padding:0;border:0}
+.c-duty label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:650;border-radius:min(var(--radius-control),14px);box-shadow:inset 0 0 0 1.5px color-mix(in oklab,currentColor 55%,transparent);cursor:pointer}.c-duty label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-duty label:has(:checked){background:var(--field-ink);color:var(--field)}.c-duty label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px}.c-duty label:has(:checked):has(:focus-visible){outline-color:var(--field-ink)}
+.c-duty ul{list-style:none;margin:0;padding:0;display:grid}
+.c-duty li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);border-top:1.5px solid color-mix(in oklab,currentColor 40%,transparent);transition:padding .32s var(--ease-move)}
+.c-duty li a,.c-duty li b{color:inherit;text-decoration:none;font:var(--display-weight) clamp(3rem,15cqi,7rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);transition:font-size .32s var(--ease-move)}
+.c-duty li a{padding:.08em 0 .12em}.c-duty li b{font-size:var(--text-3);letter-spacing:0;padding:.6rem 0}.c-duty li a:focus-visible{outline:3px solid currentColor;outline-offset:-2px}@media (hover:hover){.c-duty li a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}}
+.c-duty li span{text-align:right;font-variant-numeric:tabular-nums}.c-duty li small{display:block;font-size:inherit}
+.c-duty .here small::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.4em;border-radius:50%;background:currentColor}
+.c-duty p{margin:0}
+@media (prefers-reduced-motion:reduce){.c-duty li,.c-duty li :is(a,b){transition:none}}
+</style>
+<!-- data-week: Sunday first; hours, or nothing for a free day. One list is all there is to keep. -->
+<div class="c-duty"><div class="w"><h3></h3><ul></ul><fieldset aria-label="Day"></fieldset></div></div>
+<script type="module">
+const PEOPLE = [['Ruth', 'cuts and colour', '||9-17|9-17|11-19|9-17|'], ['Omar', 'beards, short hair', '||9-13||11-19|9-17|9-15'], ['Ines', 'long hair, weddings', '||||11-19|11-19|9-15'], ['Tom', 'learning, half price', '||13-17|13-17|13-17||9-15']];
+for (const [k, r] of [...document.querySelectorAll('.c-duty')].entries()) {
+  const ul = r.querySelector('ul'), h = r.querySelector('h3'), set = r.querySelector('fieldset'), lang = document.documentElement.lang || undefined, week = PEOPLE.map((p) => p[2].split('|').map((x) => x && x.split('-').map(Number)));
+  const name = (d, w) => new Date(2023, 0, 1 + d).toLocaleDateString(lang, { weekday: w }), today = new Date().getDay(), open = (d) => week.some((w) => w[d]);
+  // Closed today? Then show the next day somebody is in, and say so.
+  let first = today; while (!open(first)) first = (first + 1) % 7;
+  set.innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<label><input type="radio" name="duty-${k}" value="${d}" aria-label="${name(d, 'long')}"${d === first ? ' checked' : ''}>${name(d, 'short').slice(0, 2)}</label>`).join('');
+  ul.innerHTML = PEOPLE.map(() => '<li></li>').join('');
+  const draw = () => {
+    const d = +set.querySelector(':checked').value, t = new Date().getHours() + new Date().getMinutes() / 60, on = week.filter((w) => w[d]).length;
+    const many = on === PEOPLE.length ? 'everyone is in' : on === 1 ? 'one of us is in' : `${on} of us are in`;
+    h.textContent = !on ? `Closed on ${name(d, 'long')}` : d === today ? `Today ${many}` : `${open(today) ? 'On' : 'Closed today. On'} ${name(d, 'long')} ${many}`;
+    PEOPLE.forEach(([n, does], i) => {
+      const li = ul.children[i], w = week[i], o = w[d], here = o && d === today && t >= o[0] && t < o[1]; let next = 1; while (!w[(d + next) % 7]) next++;
+      const kind = o ? 'A' : 'B'; let el = li.querySelector('a,b');
+      // Keep the size it had for one frame, so the name grows from there instead of jumping.
+      if (!el || el.tagName !== kind) { const from = el && getComputedStyle(el).fontSize; li.innerHTML = `<${kind}>${n}</${kind}><span></span>`; el = li.firstChild; if (from) { el.style.fontSize = from; el.offsetWidth; el.style.fontSize = ''; } }
+      if (o) { el.href = '#duty-book'; el.setAttribute('aria-label', `Book with ${n}`); } li.className = here ? 'here' : '';
+      li.querySelector('span').innerHTML = o ? `${o[0]}:00 to ${o[1]}:00<small>${here ? 'here now' : does}</small>` : `back on ${name((d + next) % 7, 'long')}`;
+    });
+  };
+  set.addEventListener('change', draw); draw(); setInterval(() => { if (!document.hidden) draw(); }, 60000); set.id = 'duty-book';
+}
+</script>
+</div></article>
+<article class="g-part" id="part-voices"><div class="g-note"><h3>What people say, hung on how long they have had it</h3><p>For a thing that changes with use, where the real question is what it is like later: tools, shoes, software, courses.</p><p><b>Not for</b> when you have no real words yet; leave the gap and ask three buyers.</p><p><b>Moves:</b> none; the change is in the drawing, from new to worn.</p><button type="button" class="g-take" data-take="antislop component voices">Copy the command</button></div><div class="g-live">
+<style>
+.c-voice{container-type:inline-size}
+.c-voice .rail{display:grid;grid-template-columns:minmax(0,1fr);border-top:10px solid var(--ink)}
+.c-voice figure{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink));margin:0;display:grid;grid-template-columns:minmax(0,1fr) min(42%,10.5rem);grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:0 var(--space-4) var(--space-4);background:var(--w);color:var(--on)}
+.c-voice figure+figure{border-top:10px solid var(--ink);--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
+.c-voice figure+figure+figure{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
+.c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
+.c-voice h3 b{display:block;margin-left:-.04em;font-size:max(var(--text-5),5rem);font-weight:inherit;line-height:.95}
+.c-voice svg{grid-column:2;width:100%;height:auto;display:block;overflow:visible;fill:currentColor}
+.c-voice .hole{fill:var(--w)}
+.c-voice .hook{fill:none;stroke:var(--ink);stroke-width:7}
+.c-voice .iron{fill:color-mix(in oklab,var(--on) var(--age),var(--w))}
+.c-voice .shine{fill:none;stroke:var(--w);stroke-width:6;stroke-linecap:round}
+.c-voice .white{fill:var(--w)}
+.c-voice .egg{fill:var(--ground);fill:oklch(from var(--on) calc(1.12 - l) .015 h)}
+.c-voice blockquote{grid-column:1/-1;margin:0;font-size:var(--text-3);line-height:1.35;text-wrap:pretty;max-width:26em}
+.c-voice figcaption{grid-column:1/-1;line-height:1.4}
+.c-voice figcaption b{font-weight:650}
+.c-voice .reply{margin:var(--space-3) 0 0;padding:var(--space-3);background:var(--on);color:var(--w);border-radius:var(--radius-plate)}
+@container (min-width:46rem){.c-voice figure+figure{border-top:0}.c-voice .rail{grid-template-columns:repeat(3,minmax(0,1fr))}.c-voice figure{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.c-voice blockquote{margin:var(--space-3) 0}}
+.c-voice .say{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);justify-content:space-between;align-items:center;margin:var(--space-2) 0 0;color:var(--muted)}
+.c-voice a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:650;text-underline-offset:.2em;text-decoration-thickness:2px}
+.c-voice a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (hover:hover){.c-voice a:hover{text-decoration-thickness:4px}}
+</style>
+<section class="c-voice" aria-label="What buyers say about the 26 cm pan">
+  <div class="rail">
+    <figure>
+      <h3><b>6</b> days in</h3>
+      <svg style="--age:42%" viewBox="0 0 200 326" role="img" aria-label="The pan nearly new: grey, with egg stuck to it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" cx="100" cy="226" r="84"/><path class="white" d="M62 205q10-14 26-8t22 2 16 12-8 16-22 6-14 12-20 0-4-14-4-10 4-16ZM118 262q8-8 18-2t2 14-18 2-2-14ZM138 196q6-6 12 0t-4 10-8-10Z"/></svg>
+      <blockquote>“Egg welded itself to the bottom twice and I nearly sent it back. Then I found the card in the box and saw I had never oiled it.”</blockquote>
+      <figcaption><b>Sample buyer, Hull</b><br>Wrote in March<p class="reply">We now tie the card to the handle, so it is the first thing you touch.</p></figcaption>
+    </figure>
+    <figure>
+      <h3><b>5</b> months in</h3>
+      <svg style="--age:74%" viewBox="0 0 200 326" role="img" aria-label="The same pan, darker in the middle"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" style="--age:52%" cx="100" cy="226" r="84"/><path class="iron" d="M36 214q8-40 50-44t66 26 12 66-54 34-66-26-8-56Z"/><path class="shine" d="M52 186q10-16 26-22"/></svg>
+      <blockquote>“Eggs slide now. I oiled it after every wash at first, and somewhere in the third month I stopped needing to.”</blockquote>
+      <figcaption><b>Sample buyer, Truro</b><br>Wrote in August</figcaption>
+    </figure>
+    <figure>
+      <h3><b>6</b> years in</h3>
+      <svg style="--age:100%" viewBox="0 0 200 326" role="img" aria-label="The same pan, black and smooth, with a fried egg in it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><path class="shine" d="M30 232a70 70 0 0 1 34-66M74 160q8-3 15-4"/><path class="egg" d="M74 226q-2-26 24-28t34 12 24 24-8 30-34 8-34 2-8-24 2-24Z"/><circle class="white" cx="108" cy="234" r="17"/></svg>
+      <blockquote>“It has been through two kitchens and a caravan. Our daughter learned to cook on it and has asked when she can have it.”</blockquote>
+      <figcaption><b>Sample buyer, Kendal</b><br>Wrote in November</figcaption>
+    </figure>
+  </div>
+  <p class="say"><span>These three are samples. Replace them with what real buyers wrote, once they agree.</span><a href="#/pan/reviews?sort=lowest">Read every review, lowest marks first</a></p>
+</section>
 </div></article></section>
 <section class="g-chapter" id="clocks"><header><h2>Clocks</h2><p>Every phone shows the time already. A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.</p></header>
 <article class="g-part" id="part-clock-daylight"><div class="g-note"><h3>How much daylight is left</h3><p>For anything that depends on the light: gardens, walks, building sites, photographers, boats.</p><p><b>Not for</b> places without the visitor’s own position; name the place the sun is worked out for.</p><p><b>Moves:</b> the sun sits where it is and moves about its own width in half an hour; nothing is animated.</p><button type="button" class="g-take" data-take="antislop component clock-daylight">Copy the command</button></div><div class="g-live">
