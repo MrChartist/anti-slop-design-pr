@@ -52,7 +52,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 #fonts,#blocks{--b:var(--color-2,var(--color-1));--bi:var(--color-2-ink,var(--color-1-ink))}#buttons,#live{--b:var(--color-3,var(--color-1));--bi:var(--color-3-ink,var(--color-1-ink))}
 #navbar,#motion{--b:var(--color-4,var(--color-2,var(--color-1)));--bi:var(--color-4-ink,var(--color-2-ink,var(--color-1-ink)))}#forms,#ux{--b:var(--color-5,var(--color-3,var(--color-1)));--bi:var(--color-5-ink,var(--color-3-ink,var(--color-1-ink)))}
 .g-chapter>header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem clamp(1.25rem,3.4vw,3.5rem);align-items:end;margin-bottom:clamp(1.75rem,3.6vw,3.25rem)}
-.g-chapter>header h2{font-size:min(var(--text-5),13vw)}
+.g-chapter>header h2{font-size:min(var(--text-5),13vw);min-width:0;overflow-wrap:anywhere}
 #live>header h2{font-size:var(--text-4)}
 .g-chapter>header p{max-width:44ch;font-size:clamp(1.1rem,1.5vw,1.45rem);line-height:1.4}
 .g-chapter>h3{font-size:var(--text-3);line-height:1.2;margin-top:3.5rem}

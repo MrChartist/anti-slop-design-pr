@@ -1,0 +1,23 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { components } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
+
+const css = (h) => [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+const gather = (re, from) => { const own = {}; for (const c of components()) for (const [, n] of from(c).matchAll(re)) (own[n] ??= new Set()).add(c.id); return Object.entries(own).filter(([, s]) => s.size > 1).map(([n, s]) => `${n}: ${[...s].join(', ')}`); };
+
+test('every part is complete', () => {
+  for (const c of components()) { for (const k of ['id', 'title', 'use', 'not', 'motion', 'keys']) assert.ok(c[k], `${c.id} has no ${k}`); if (/transition|animat|startViewTransition/i.test(c.html.replace(/transition:none/g, ''))) assert.match(c.html, /prefers-reduced-motion/, `${c.id} ignores reduced motion`); }
+});
+
+test('parts can share a page: no class, name or id belongs to two of them', () => {
+  assert.deepEqual(gather(/\.(c-[\w-]+)/g, (c) => css(c.html)), []);
+  assert.deepEqual(gather(/@keyframes ([\w-]+)/g, (c) => css(c.html)), []);
+  assert.deepEqual(gather(/\sid="([^"$]+)"/g, (c) => c.html), []);
+});
+
+test('parts take every colour and face from the tokens', () => {
+  for (const c of components()) {
+    const loose = css(c.html).match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)|\bfont-family:(?!\s*(?:var|inherit|ui-monospace))[^;}]+/gi) || [];
+    assert.deepEqual(loose.filter((x) => !/^#(?:000|fff)$/i.test(x)), [], c.id);
+  }
+});

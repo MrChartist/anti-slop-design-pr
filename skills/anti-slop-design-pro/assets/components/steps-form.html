@@ -11,17 +11,19 @@ keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s 
 .c-steps form{display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--radius-plate);overflow:clip;background:var(--surface);color:var(--ink)}
 .c-steps section{--bg:var(--color-1,var(--field));--fg:var(--color-1-ink,var(--field-ink))}
 .c-steps section:nth-of-type(2){--bg:var(--color-3,var(--color-2,var(--field)));--fg:var(--color-3-ink,var(--color-2-ink,var(--field-ink)))}
-.c-steps section:nth-of-type(3){--bg:var(--color-4,var(--color-2,var(--field)));--fg:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
+.c-steps section:nth-of-type(3){--bg:var(--color-4,var(--field));--fg:var(--color-4-ink,var(--field-ink))}
 .c-steps section+section{border-top:1px solid var(--line)}
 .c-steps section.set,.c-steps section.set+section{border-top-color:transparent}
+.c-steps section:last-of-type:not(.on){border-top-width:0}
 /* A step is one line and one body. Exactly one of the two is open. */
 .c-steps .line,.c-steps .body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-panel) var(--ease-out),visibility var(--t-panel)}
 .c-steps :is(.line,.body)>*{min-height:0;overflow:clip}
 .c-steps .line{background:var(--bg);color:var(--fg)}
-.c-steps .set>.line,.c-steps .on>.body{grid-template-rows:1fr;visibility:visible}
+/* Visible at once when it opens, or focus could not go in. */
+.c-steps .set>.line,.c-steps .on>.body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--t-panel) var(--ease-out)}
 .c-steps .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3)}
 .c-steps .bar p{margin:0;padding:var(--space-2) 0 var(--space-2) var(--space-4);line-height:1.35;overflow-wrap:anywhere}
-.c-steps .bar b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
+.c-steps .bar b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700;text-wrap:balance}
 .c-steps .bar button{min-height:64px;padding:0 var(--space-4);border-radius:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px}
 .c-steps .bar button:focus-visible{outline:3px solid currentColor;outline-offset:-6px;border-radius:min(var(--radius-control),14px)}
 .c-steps .next{margin:0;padding:var(--space-3) var(--space-4);color:var(--muted)}
@@ -42,15 +44,16 @@ keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s 
 .c-steps .f input{box-sizing:border-box;width:100%;min-height:52px;padding:0 max(var(--space-3),min(var(--radius-control),20px));border:0;border-radius:var(--radius-control);background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);font:inherit;font-size:max(16px,var(--text-2))}
 .c-steps .f input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .c-steps .f [aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--wrong)}
-.c-steps .err{min-height:1.5em;margin:0;color:var(--wrong);font-size:var(--text-1);font-weight:600}
+.c-steps .err{min-height:1.5em;margin:0;padding:4px 0 var(--space-1);color:var(--wrong);font-size:var(--text-1);font-weight:600}
 .c-steps .go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
 .c-steps .go span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 .c-steps button{font:inherit;font-weight:650;border:0;border-radius:var(--radius-control);cursor:pointer;touch-action:manipulation}
 .c-steps .go button{min-height:52px;padding:0 var(--space-4);background:none;color:inherit;transition:scale var(--t-press) var(--ease-out)}
 .c-steps .go button:active,.c-steps .go [aria-busy=true]{scale:.97;transition-duration:40ms}
 .c-steps .go button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.c-steps .go .main{min-width:9.5rem;background:var(--accent);color:var(--accent-ink)}
+.c-steps .go .main{min-width:min(9.5rem,100%);background:var(--accent);color:var(--accent-ink)}
 .c-steps .sum{margin:0 0 var(--space-4);max-width:46ch}
+.c-steps .sum:last-child{margin:0}
 @media (hover:hover){.c-steps .go .main:hover{background:color-mix(in oklab,var(--accent),var(--ink) 16%)}.c-steps .go .prev:hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-steps .bar button:hover{text-decoration-thickness:3px}.c-steps .opts label:hover:not(:has(:checked,:disabled)){box-shadow:inset 0 0 0 2px var(--ink)}}
 @media (prefers-reduced-motion:reduce){.c-steps *{transition:none!important}}
 </style>
@@ -58,7 +61,7 @@ keys: Enter goes on, arrows pick, Change opens an answer again; the browser’s 
   <section data-name="Repair"><div class="body"><div><div class="in">
     <fieldset><legend>What is wrong with the bike?</legend><div class="opts two">
       <label><input type="radio" name="what" value="Puncture" data-say="about ₹120, 40 minutes"><span>Puncture</span><small>₹120</small></label><label><input type="radio" name="what" value="Brakes rub or slip" data-say="about ₹260, an hour"><span>Brakes rub or slip</span><small>₹260</small></label><label><input type="radio" name="what" value="Gears jump" data-say="about ₹300, an hour"><span>Gears jump</span><small>₹300</small></label><label><input type="radio" name="what" value="Not sure" data-say="we look first and call you, free"><span>Not sure</span><small>We look, free</small></label>
-    </div><p class="err" data-need="Pick the nearest one. We look at the whole bike anyway."></p></fieldset></div></div></div></section>
+    </div><p class="err" data-need="Pick the nearest one. We check the rest."></p></fieldset></div></div></div></section>
   <section data-name="Time"><div class="body"><div><div class="in">
     <fieldset><legend>When will you bring it?</legend><div class="opts">
       <label><input type="radio" name="when" value="Today before 17:00"><span>Today before 17:00</span><small>Back by 20:00</small></label><label><input type="radio" name="when" value="Tomorrow from 09:00"><span>Tomorrow from 09:00</span><small>Back by 14:00</small></label><label><input type="radio" name="when" value="Sunday" disabled><span>Sunday</span><small>We are shut</small></label>
@@ -81,9 +84,9 @@ for (const root of document.querySelectorAll('.c-steps')) {
   });
   // What is missing in a step, said where it is missing.
   const check = (s, loud = true) => { let bad; for (const i of s.querySelectorAll('input')) { if (i.type === 'radio' && i !== s.querySelector('input')) continue; const v = i.validity, e = i.closest('.f,fieldset').querySelector('.err'), msg = v.valid ? '' : v.valueMissing ? e.dataset.need : e.dataset.wrong || i.validationMessage; if (loud || !msg) { e.textContent = msg; if (i.type !== 'radio') i.setAttribute('aria-invalid', String(!!msg)); } if (msg) bad ??= i; } return bad; };
-  const answer = (i) => [val('what'), val('when'), `${val('who')}, ${val('tel')}`][i];
+  const answer = (i) => [val('what'), val('when'), `${val('who')}, ${val('tel').replaceAll(' ', '\u00a0')}`][i];
   const paint = (move) => {
-    S.forEach((s, i) => { const on = i === at, set = !on && i < last && !check(s, false); s.classList.toggle('on', on); s.classList.toggle('set', set); s.querySelector('.body').inert = !on; if (i < last) { s.querySelector('.line b').textContent = set ? answer(i) : ''; s.querySelector('.line').inert = !set; s.querySelector('.go .main').textContent = i === at && S.every((x, k) => k === i || k === last || !check(x, false)) ? 'Save and look it over' : 'Continue'; } });
+    S.forEach((s, i) => { const on = i === at, set = !on && i < last && !check(s, false); s.classList.toggle('on', on); s.classList.toggle('set', set); s.querySelector('.body').inert = !on; if (i < last) { s.querySelector('.line b').textContent = set ? answer(i) : ''; s.querySelector('.line').inert = !set; s.querySelector('.go .main').textContent = i === at && S.every((x, k) => k === i || k === last || !check(x, false)) ? 'Look it over' : 'Continue'; } });
     if (at === last) sum.textContent = `${val('what')}: ${f.querySelector('[name=what]:checked')?.dataset.say}. You pay when you collect it.`;
     if (move) { const s = S[at], c = at === last ? s.querySelector('h3') : s.querySelector('input:checked') || s.querySelector('input'); c.focus({ preventScroll: true, focusVisible: at < last }); setTimeout(() => s.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), 280); }
   };

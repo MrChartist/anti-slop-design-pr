@@ -14,6 +14,7 @@ keys: arrows move the divider, Home and End show one side (it is a range input)
 .c-wipe .line::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:var(--ink) linear-gradient(var(--ground),var(--ground)) center/18px 3px no-repeat;transition:scale var(--t-press) var(--ease-out)}
 .c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .c-wipe input:active~.line::after{scale:1.12}
+@media (prefers-reduced-motion:reduce){.c-wipe .line::after{transition:none}}
 .c-wipe input:focus-visible~.line::after{outline:3px solid var(--accent);outline-offset:3px}
 .c-wipe b{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch)}
 .c-wipe p{margin:var(--space-1) 0 0;max-width:min(22ch,36%)}

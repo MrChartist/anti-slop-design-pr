@@ -13,8 +13,8 @@ keys: Down on either half opens it; arrows, Home, End and letters move; Enter ch
 .c-split .what b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
 .c-split .what strong{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;justify-self:start;max-width:100%}
-.c-split .pair>button{--in:min(var(--radius-control),4px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--radius-control) var(--in) var(--in) var(--radius-control);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
-.c-split .pair>.more{width:52px;padding:0;border-radius:var(--in) var(--radius-control) var(--radius-control) var(--in)}
+.c-split .pair>button{--in:min(var(--radius-control),4px);--r:min(var(--radius-control),26px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
+.c-split .pair>.more{width:52px;padding:0;border-radius:var(--in) var(--r) var(--r) var(--in)}
 .c-split .pair>button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
 .c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){background:color-mix(in oklab,var(--accent),var(--ink) 34%);transition-duration:0s}
 .c-split .pair>[aria-busy=true]{cursor:progress}
@@ -23,7 +23,7 @@ keys: Down on either half opens it; arrows, Home, End and letters move; Enter ch
 .c-split svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .c-split [aria-expanded=true] svg{rotate:180deg}
 /* Every label lies in the same place, so the small half never moves away from the finger that uses it. */
-.c-split .say{display:grid;min-width:0;overflow-wrap:anywhere}
+.c-split .say{display:grid;align-items:center;min-width:0;overflow-wrap:anywhere}
 .c-split .say>*{grid-area:1/1;visibility:hidden}
 .c-split .say>.on{visibility:visible}
 .c-split .told{min-height:1.5em;color:var(--muted)}

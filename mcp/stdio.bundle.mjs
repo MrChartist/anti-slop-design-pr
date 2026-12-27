@@ -26422,7 +26422,7 @@ var SLICE = 8e3;
 async function paint(page, m) {
   const list = m.texts.filter((t2) => t2.ink);
   if (!list.length) return;
-  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
+  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
   const blank3 = await page.context().newPage();
   const slices = [];
   for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
@@ -26833,6 +26833,8 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
       await page.waitForLoadState("networkidle", { timeout: 6e3 }).catch(() => {
       });
       if (extra.javaScriptEnabled !== false) {
+        await page.addStyleTag({ content: "*{content-visibility:visible!important}" }).catch(() => {
+        });
         await page.evaluate(async () => {
           await document.fonts?.ready;
           const h = Math.min(document.documentElement.scrollHeight, 2e4);
@@ -27029,6 +27031,8 @@ async function stress(target) {
       const page = await ctx.newPage();
       await page.goto(url2, { waitUntil: "load" });
       await page.evaluate(() => document.fonts?.ready.then(() => 0));
+      await page.addStyleTag({ content: "*{content-visibility:visible!important}" }).catch(() => {
+      });
       await page.waitForTimeout(500);
       const before = change ? await page.evaluate(breakage) : [];
       if (change) {

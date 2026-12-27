@@ -8,9 +8,10 @@ keys: Enter and Space press; a blocked button can still be reached, and pressing
 -->
 <style>
 /* The button is the target and never moves. Its face, the span, is what goes in, so a press on the very edge still counts. */
-.c-btn{position:relative;display:inline-grid;max-width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:650;line-height:1.2;text-align:center;border-radius:var(--radius-control);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.c-btn .face{--edge:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:0;min-height:46px;padding:.4em max(1.1em,var(--space-3));border-radius:inherit;outline:1px solid var(--edge);outline-offset:-1px;clip-path:inset(0 round var(--radius-control));transition:clip-path var(--t-spring) var(--spring),translate var(--t-spring) var(--spring),outline-offset var(--t-spring) var(--spring),background-color var(--t-press),color var(--t-press)}
-.c-btn:is(:active,[aria-busy=true]):not([aria-disabled=true]) .face{clip-path:inset(2px round var(--radius-control));outline-offset:-3px;translate:0 1px;transition-duration:40ms}
+/* Round ends are capped at half the height, so a label on three lines does not turn into an egg. */
+.c-btn{--r:min(var(--radius-control),23px);position:relative;display:inline-grid;max-width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:650;line-height:1.2;text-align:center;border-radius:var(--r);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-btn .face{--edge:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:0;min-height:46px;padding:.4em max(1.1em,var(--space-3));border-radius:inherit;outline:1px solid var(--edge);outline-offset:-1px;clip-path:inset(0 round var(--r));transition:clip-path var(--t-spring) var(--spring),translate var(--t-spring) var(--spring),outline-offset var(--t-spring) var(--spring),background-color var(--t-press),color var(--t-press)}
+.c-btn:is(:active,[aria-busy=true]):not([aria-disabled=true]) .face{clip-path:inset(2px round var(--r));outline-offset:-3px;translate:0 1px;transition-duration:40ms}
 .c-btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .c-btn svg{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* Levels */
@@ -28,19 +29,19 @@ keys: Enter and Space press; a blocked button can still be reached, and pressing
 .c-btn.small{font-size:var(--text-1)}
 .c-btn.small .face{min-height:32px;padding:.2em .8em}
 .c-btn.small::after{content:"";position:absolute;inset:-6px 0}
-.c-btn.large{font-size:var(--text-3)}
-.c-btn.large .face{min-height:60px;padding-inline:1.2em}
+.c-btn.large{--r:min(var(--radius-control),30px);font-size:var(--text-3)}
+.c-btn.large .face{min-height:60px;padding-inline:min(1.2em,7cqi)}
 .c-btn.icon .face{width:46px;padding:0}
 .c-btn.icon.small .face{width:32px}
 .c-btn.icon.small::after{inset:-6px}
 /* Every label lies in the same place, so the button is as wide as its longest one from the start. */
-.c-btn .say{display:grid;min-width:0;overflow-wrap:anywhere}
+.c-btn .say{display:grid;overflow-wrap:break-word}
 .c-btn .say>*{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:.5em;visibility:hidden}
 .c-btn .say>.on{visibility:visible}
 .c-btn[aria-busy=true]{cursor:progress}
 .c-btn[aria-disabled=true]{cursor:not-allowed}
 .c-btn[aria-disabled=true] .face{background:none;color:var(--muted);outline:1px dashed var(--muted)}
-.c-btn.over .face{background:color-mix(in oklab,var(--good) 12%,transparent);color:var(--good);outline:none}
+.c-btn.over .face{background:color-mix(in oklab,var(--good) 8%,transparent);color:var(--good);outline:none}
 .c-btn.over{cursor:default}
 @media (prefers-reduced-motion:reduce){.c-btn .face{transition:none!important}}
 

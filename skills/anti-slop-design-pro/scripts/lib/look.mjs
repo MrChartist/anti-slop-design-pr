@@ -215,7 +215,7 @@ async function readBehind({ png, boxes, top }) {
 const SLICE = 8000;
 async function paint(page, m) {
   const list = m.texts.filter((t) => t.ink); if (!list.length) return;
-  await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' });
+  await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' });
   const blank = await page.context().newPage();
   const slices = []; for (let top = 0; top < Math.min(m.height, SLICE * 3); top += SLICE - 200) slices.push(top);
   for (const top of slices) {
@@ -451,7 +451,7 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
       const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); await page.addInitScript(() => { try { window.__shift = 0; let quiet = false; addEventListener('scroll', () => { quiet = true; }, { once: true }); new PerformanceObserver((l) => { if (!quiet) for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* not this browser */ } }); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
       await page.goto(url, { waitUntil: 'load', timeout }); await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
       if (extra.javaScriptEnabled !== false) {
-        await page.evaluate(async () => { await document.fonts?.ready; const h = Math.min(document.documentElement.scrollHeight, 20000); for (let y = 0; y < h; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); for (const a of document.getAnimations?.() || []) { try { if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish(); } catch { /* a paused or odd one: leave it */ } } await new Promise((r) => setTimeout(r, 500)); });
+        await page.addStyleTag({ content: '*{content-visibility:visible!important}' }).catch(() => {}); await page.evaluate(async () => { await document.fonts?.ready; const h = Math.min(document.documentElement.scrollHeight, 20000); for (let y = 0; y < h; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); for (const a of document.getAnimations?.() || []) { try { if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish(); } catch { /* a paused or odd one: leave it */ } } await new Promise((r) => setTimeout(r, 500)); });
       }
       return { page, ctx };
     };

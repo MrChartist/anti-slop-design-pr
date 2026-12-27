@@ -64,7 +64,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 #fonts,#blocks{--b:var(--color-2,var(--color-1));--bi:var(--color-2-ink,var(--color-1-ink))}#buttons,#live{--b:var(--color-3,var(--color-1));--bi:var(--color-3-ink,var(--color-1-ink))}
 #navbar,#motion{--b:var(--color-4,var(--color-2,var(--color-1)));--bi:var(--color-4-ink,var(--color-2-ink,var(--color-1-ink)))}#forms,#ux{--b:var(--color-5,var(--color-3,var(--color-1)));--bi:var(--color-5-ink,var(--color-3-ink,var(--color-1-ink)))}
 .g-chapter>header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem clamp(1.25rem,3.4vw,3.5rem);align-items:end;margin-bottom:clamp(1.75rem,3.6vw,3.25rem)}
-.g-chapter>header h2{font-size:min(var(--text-5),13vw)}
+.g-chapter>header h2{font-size:min(var(--text-5),13vw);min-width:0;overflow-wrap:anywhere}
 #live>header h2{font-size:var(--text-4)}
 .g-chapter>header p{max-width:44ch;font-size:clamp(1.1rem,1.5vw,1.45rem);line-height:1.4}
 .g-chapter>h3{font-size:var(--text-3);line-height:1.2;margin-top:3.5rem}
@@ -193,9 +193,10 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 <article class="g-part" id="part-buttons"><div class="g-note"><h3>Buttons that stay down while they work</h3><p>For every action on a page: one main, a few second, the rest quiet, and the one that destroys set apart.</p><p><b>Not for</b> going to another page; that is a link.</p><p><b>Moves:</b> the face goes in 2px at any width and at once, comes up on a spring, and stays in for as long as the work takes.</p><button type="button" class="g-take" data-take="antislop component buttons">Copy the command</button></div><div class="g-live">
 <style>
 /* The button is the target and never moves. Its face, the span, is what goes in, so a press on the very edge still counts. */
-.c-btn{position:relative;display:inline-grid;max-width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:650;line-height:1.2;text-align:center;border-radius:var(--radius-control);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.c-btn .face{--edge:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:0;min-height:46px;padding:.4em max(1.1em,var(--space-3));border-radius:inherit;outline:1px solid var(--edge);outline-offset:-1px;clip-path:inset(0 round var(--radius-control));transition:clip-path var(--t-spring) var(--spring),translate var(--t-spring) var(--spring),outline-offset var(--t-spring) var(--spring),background-color var(--t-press),color var(--t-press)}
-.c-btn:is(:active,[aria-busy=true]):not([aria-disabled=true]) .face{clip-path:inset(2px round var(--radius-control));outline-offset:-3px;translate:0 1px;transition-duration:40ms}
+/* Round ends are capped at half the height, so a label on three lines does not turn into an egg. */
+.c-btn{--r:min(var(--radius-control),23px);position:relative;display:inline-grid;max-width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:650;line-height:1.2;text-align:center;border-radius:var(--r);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-btn .face{--edge:transparent;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:0;min-height:46px;padding:.4em max(1.1em,var(--space-3));border-radius:inherit;outline:1px solid var(--edge);outline-offset:-1px;clip-path:inset(0 round var(--r));transition:clip-path var(--t-spring) var(--spring),translate var(--t-spring) var(--spring),outline-offset var(--t-spring) var(--spring),background-color var(--t-press),color var(--t-press)}
+.c-btn:is(:active,[aria-busy=true]):not([aria-disabled=true]) .face{clip-path:inset(2px round var(--r));outline-offset:-3px;translate:0 1px;transition-duration:40ms}
 .c-btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .c-btn svg{flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* Levels */
@@ -213,19 +214,19 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 .c-btn.small{font-size:var(--text-1)}
 .c-btn.small .face{min-height:32px;padding:.2em .8em}
 .c-btn.small::after{content:"";position:absolute;inset:-6px 0}
-.c-btn.large{font-size:var(--text-3)}
-.c-btn.large .face{min-height:60px;padding-inline:1.2em}
+.c-btn.large{--r:min(var(--radius-control),30px);font-size:var(--text-3)}
+.c-btn.large .face{min-height:60px;padding-inline:min(1.2em,7cqi)}
 .c-btn.icon .face{width:46px;padding:0}
 .c-btn.icon.small .face{width:32px}
 .c-btn.icon.small::after{inset:-6px}
 /* Every label lies in the same place, so the button is as wide as its longest one from the start. */
-.c-btn .say{display:grid;min-width:0;overflow-wrap:anywhere}
+.c-btn .say{display:grid;overflow-wrap:break-word}
 .c-btn .say>*{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:.5em;visibility:hidden}
 .c-btn .say>.on{visibility:visible}
 .c-btn[aria-busy=true]{cursor:progress}
 .c-btn[aria-disabled=true]{cursor:not-allowed}
 .c-btn[aria-disabled=true] .face{background:none;color:var(--muted);outline:1px dashed var(--muted)}
-.c-btn.over .face{background:color-mix(in oklab,var(--good) 12%,transparent);color:var(--good);outline:none}
+.c-btn.over .face{background:color-mix(in oklab,var(--good) 8%,transparent);color:var(--good);outline:none}
 .c-btn.over{cursor:default}
 @media (prefers-reduced-motion:reduce){.c-btn .face{transition:none!important}}
 
@@ -299,8 +300,8 @@ for (const job of document.querySelectorAll('.c-job')) {
 .c-split .what b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
 .c-split .what strong{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;justify-self:start;max-width:100%}
-.c-split .pair>button{--in:min(var(--radius-control),4px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--radius-control) var(--in) var(--in) var(--radius-control);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
-.c-split .pair>.more{width:52px;padding:0;border-radius:var(--in) var(--radius-control) var(--radius-control) var(--in)}
+.c-split .pair>button{--in:min(var(--radius-control),4px);--r:min(var(--radius-control),26px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--r) var(--in) var(--in) var(--r);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
+.c-split .pair>.more{width:52px;padding:0;border-radius:var(--in) var(--r) var(--r) var(--in)}
 .c-split .pair>button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
 .c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){background:color-mix(in oklab,var(--accent),var(--ink) 34%);transition-duration:0s}
 .c-split .pair>[aria-busy=true]{cursor:progress}
@@ -309,7 +310,7 @@ for (const job of document.querySelectorAll('.c-job')) {
 .c-split svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .c-split [aria-expanded=true] svg{rotate:180deg}
 /* Every label lies in the same place, so the small half never moves away from the finger that uses it. */
-.c-split .say{display:grid;min-width:0;overflow-wrap:anywhere}
+.c-split .say{display:grid;align-items:center;min-width:0;overflow-wrap:anywhere}
 .c-split .say>*{grid-area:1/1;visibility:hidden}
 .c-split .say>.on{visibility:visible}
 .c-split .told{min-height:1.5em;color:var(--muted)}
@@ -875,6 +876,121 @@ for (const s of document.querySelectorAll('.c-thumb')) {
 }
 </script>
 </div></article>
+<article class="g-part" id="part-nav-path"><div class="g-note"><h3>Where you are, and what is beside it</h3><p>For things kept inside other things, three levels deep or more: buildings, folders, catalogues.</p><p><b>Not for</b> two levels; a link back to the list is enough. Not for steps in a form.</p><p><b>Moves:</b> a list grows out of the name it changes, 150ms; the path itself never moves.</p><button type="button" class="g-take" data-take="antislop component nav-path">Copy the command</button></div><div class="g-live">
+<style>
+.c-path{container-type:inline-size;background:var(--ground);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.c-path :is(ol,ul){list-style:none;margin:0;padding:0}
+.c-path nav{padding:var(--space-3) var(--space-4) var(--space-4);background:var(--color-4,var(--field));color:var(--color-4-ink,var(--field-ink))}
+.c-path ol{display:flex;flex-wrap:wrap;align-items:center;margin-left:calc(var(--space-2) * -1)}
+.c-path ol li{display:flex;align-items:center;min-width:0}
+.c-path ol li:not(:last-child,.first)::before{content:"";flex:none;width:2px;height:1.2em;margin:0 var(--space-1);background:currentColor;opacity:.5;rotate:18deg}
+.c-path li[hidden],.c-path .measure>li:last-child{display:none}
+.c-path .measure{flex-wrap:nowrap;white-space:nowrap}
+.c-path .measure>li{flex:none}
+.c-path .list a>span{overflow-wrap:anywhere}
+.c-path nav a{display:flex;align-items:center;min-height:44px;padding:4px var(--space-2);color:inherit;font-weight:600;line-height:1.2;text-decoration:none;overflow-wrap:anywhere;border-radius:min(var(--radius-control),10px)}
+.c-path nav a:has(+button){padding-right:2px}
+.c-path ol button{flex:none;display:grid;place-items:center;width:32px;height:44px;padding:0;border:0;border-radius:min(var(--radius-control),10px);background:none;color:inherit;font:inherit;cursor:pointer}
+.c-path ol button::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate var(--t-small) var(--ease-out),translate var(--t-small) var(--ease-out)}
+.c-path ol [aria-expanded=true]::after{rotate:225deg;translate:0 2px}
+.c-path ol .more button{display:flex;gap:4px;align-items:center;justify-content:center;width:44px}
+.c-path .more button::after,.c-path .more button::before,.c-path .more i{content:"";flex:none;width:5px;height:5px;border:0;border-radius:50%;background:currentColor;translate:none;rotate:none}
+@media (pointer:coarse){.c-path ol button{width:44px}}
+/* The end of the path is the title of the page, so the name is said once. */
+.c-path ol li:last-child{flex-basis:100%;padding-left:var(--space-2)}
+.c-path h2{margin:0;font:var(--display-weight) calc(var(--text-4) * 1.25)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:break-word;min-width:0;outline-offset:6px}
+.c-path li:last-child button{width:44px;margin-left:var(--space-1)}
+.c-path li:last-child button::after{width:12px;height:12px;border-width:0 3px 3px 0}
+/* No room left: the one thing kept is the way back. */
+.c-path .tight .up a::before{content:"";flex:none;width:9px;height:9px;margin-right:.5em;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+.c-path .tight .up::before{display:none}
+.c-path nav :focus-visible{outline:3px solid currentColor;outline-offset:-2px}
+.c-path .page{padding:var(--space-4);min-height:8rem}
+.c-path .page p{margin:0 0 var(--space-2);max-width:54ch;text-wrap:pretty}
+.c-path .page ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:0 var(--space-4)}
+.c-path .page a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line);color:inherit;font-weight:600;text-decoration:none}
+.c-path .page a:focus-visible{outline:3px solid var(--accent)}
+@media (hover:hover){.c-path ol button:hover{background:color-mix(in oklab,currentColor 16%,transparent)}.c-path nav a:hover,.c-path .page a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}}
+.c-path .list{position:fixed;inset:auto;margin:0;box-sizing:border-box;min-width:15rem;max-width:min(22rem,100vw - 16px);max-height:min(21rem,70vh);overflow:auto;overscroll-behavior:contain;padding:var(--space-1);border:0;border-radius:min(var(--radius-plate),18px);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 12px 32px rgb(0 0 0/.18);opacity:0;scale:.96;transition:opacity 150ms var(--ease-out),scale 150ms var(--ease-out)}
+.c-path .list:popover-open{opacity:1;scale:1}
+@starting-style{.c-path .list:popover-open{opacity:0;scale:.96}}
+.c-path .list a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:var(--space-1);min-height:44px;padding:4px var(--space-2) 4px calc(var(--space-1) + var(--deep,0) * 14px);border-radius:min(var(--radius-control),12px);color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.c-path .list small{color:var(--muted);font-size:var(--text-1)}
+.c-path .list [aria-current]{font-weight:700}
+.c-path .list [aria-current]::before{content:"";justify-self:center;width:6px;height:12px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -2px}
+.c-path .list a>span{grid-column:2}
+.c-path .list a:is(:hover,:focus-visible){background:var(--field);color:var(--field-ink);outline:none}
+.c-path .list a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.c-path .list a:is(:hover,:focus-visible) small{color:inherit}
+@media (prefers-reduced-motion:reduce){.c-path .list,.c-path ol button::after{transition:none}}
+</style>
+<div class="c-path">
+  <nav aria-label="Where you are"><ol>
+    <li class="first"><a href="#/hallam-court">Hallam Court</a></li>
+    <li><a href="#/hallam-court/block-c">Block C</a></li>
+    <li><a href="#/hallam-court/block-c/second-floor">Second floor</a></li>
+    <li class="up"><a href="#/hallam-court/block-c/second-floor/flat-34">Flat 34</a></li>
+    <li><h2 tabindex="-1" aria-current="page">Boiler</h2></li>
+  </ol></nav>
+  <div class="page"><p>Serviced on 14 May. The next service is due before the end of next May.</p></div>
+  <div class="list" popover id="c-path-list"></div>
+</div>
+<script type="module">
+// Replace `inside` with your own: it gives the names one level below a path, and `note` a few words about one of them.
+const floors = ['Ground floor', 'First floor', 'Second floor', 'Third floor', 'Fourth floor'];
+const inside = (p) => [['Hallam Court'], ['Block A', 'Block B', 'Block C'], floors, Array.from({ length: 12 }, (_, i) => `Flat ${floors.indexOf(p[2]) * 12 + i + 1}`), ['Boiler', 'Front door', 'Kitchen tap', 'Windows']][p.length] || [];
+const note = { 'Flat 29': 'empty', 'Flat 36': 'tap drips', 'Front door': 'lock changed in June', 'Kitchen tap': 'Tomasz comes on Thursday' };
+const says = { Boiler: 'Serviced on 14 May. The next service is due before the end of next May.', 'Front door': 'The lock was changed in June. Two keys are with the tenant and one is in the office.', 'Kitchen tap': 'It drips. Tomasz comes on Thursday morning with a new washer.', Windows: 'All six open and shut. The bedroom one sticks when it rains.' };
+const kind = ['places', 'blocks', 'floors', 'flats', 'things in this flat'], el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
+for (const s of document.querySelectorAll('.c-path')) {
+  const nav = s.querySelector('nav'), ol = s.querySelector('ol'), list = s.querySelector('.list'), pageBox = s.querySelector('.page');
+  let path = [...ol.querySelectorAll('a,h2')].map((x) => x.textContent), from = null, typed = '', t;
+  const href = (p) => `#/${p.map((x) => x.toLowerCase().replaceAll(' ', '-')).join('/')}`;
+  const link = (p, o) => { const a = el('a', { href: href(p) }, ...(o ? [el('span', { textContent: p.at(-1) })] : [p.at(-1)])); a.path = p; if (o && note[p.at(-1)]) a.append(' ', el('small', { textContent: note[p.at(-1)] })); return a; };
+  const opener = (name, fill) => { const b = el('button', { type: 'button', ariaLabel: name, ariaExpanded: 'false' }); b.setAttribute('aria-controls', list.id); b.fill = fill; return b; };
+  const go = (p) => { path = p; draw(); ol.querySelector('h2').focus({ preventScroll: true }); };
+
+  function draw() {
+    ol.replaceChildren(...path.map((name, i) => {
+      const p = path.slice(0, i + 1), last = i === path.length - 1, li = el('li', { className: !i ? 'first' : i === path.length - 2 ? 'up' : '' }), title = last && el('h2', { tabIndex: -1, textContent: name }); title && title.setAttribute('aria-current', 'page');
+      li.append(title || link(p)); const near = inside(p.slice(0, -1));
+      if (near.length > 1) li.append(opener(`Other ${kind[i]}, now ${name}`, () => near.map((x) => { const a = link([...p.slice(0, -1), x], true); if (x === name) a.setAttribute('aria-current', 'true'); return a; })));
+      return li;
+    }));
+    const kids = inside(path); pageBox.replaceChildren(el('p', { textContent: kids.length ? `${kids.length} ${kind[path.length]}.` : says[path.at(-1)] }), el('ul', {}, ...kids.map((k) => el('li', {}, link([...path, k]))))); fit();
+  }
+  // Take levels out of the middle first, then the top. The one above stays to the last: it is the way back.
+  function fit() {
+    ol.querySelector('.more')?.remove(); ol.classList.remove('tight'); const all = [...ol.children].slice(0, -1); for (const li of all) li.hidden = false;
+    ol.classList.add('measure'); const wide = all.map((li) => li.getBoundingClientRect().width); ol.classList.remove('measure');
+    const room = ol.clientWidth, need = () => all.reduce((n, li, i) => n + (li.hidden ? 0 : wide[i]), all.some((li) => li.hidden) ? 60 : 0);
+    for (const li of [...all.slice(1, -1), ...all.slice(0, all.length > 1 ? 1 : 0)]) if (need() > room) li.hidden = true;
+    if (!all.some((li) => li.hidden)) return;
+    const m = el('li', { className: all[0].hidden ? 'more first' : 'more' }, opener('Levels above', () => all.map((x, i) => x.hidden && Object.assign(link(path.slice(0, i + 1), true), { deep: i })).filter(Boolean)));
+    m.firstChild.append(document.createElement('i')); all[0].after(m); ol.classList.toggle('tight', all[0].hidden);
+  }
+  let was = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== was) { was = w; if (list.matches(':popover-open')) list.hidePopover(); fit(); } }).observe(nav);
+
+  const place = () => { const r = from.getBoundingClientRect(), a = from.closest('li').getBoundingClientRect(), x = Math.max(8, Math.min(a.left, innerWidth - list.offsetWidth - 8)), up = r.bottom + list.offsetHeight + 8 > innerHeight && r.top > list.offsetHeight; list.style.left = `${x}px`; list.style.top = `${up ? r.top - list.offsetHeight - 4 : r.bottom + 4}px`; list.style.transformOrigin = `${r.left + r.width / 2 - x}px ${up ? '100%' : '0'}`; };
+  let shut = 0; // Pressing the arrow already dismisses the list, so a press just after that is a wish to close it.
+  ol.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || (from === b && performance.now() - shut < 250 && e.detail)) return;
+    from = b; list.setAttribute('aria-label', b.ariaLabel); list.setAttribute('role', 'group'); list.replaceChildren(...b.fill()); for (const a of list.children) if (a.deep) a.style.setProperty('--deep', a.deep);
+    list.showPopover(); b.ariaExpanded = 'true'; place(); const on = list.querySelector('[aria-current]') || list.firstChild; list.scrollTop = on.offsetTop - list.clientHeight / 2; on.focus({ preventScroll: true });
+  });
+  list.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') { shut = performance.now(); from.ariaExpanded = 'false'; if (list.contains(document.activeElement)) from.focus({ preventScroll: true }); } });
+  list.addEventListener('keydown', (e) => {
+    const all = [...list.children], i = all.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
+    else if (e.key === 'Tab') { e.preventDefault(); list.hidePopover(); }
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) { clearTimeout(t); typed += e.key.toLowerCase(); t = setTimeout(() => { typed = ''; }, 600); all.find((x) => x.textContent.toLowerCase().includes(typed))?.focus(); }
+  });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (list.matches(':popover-open')) list.hidePopover(); go(a.path); }); // Demo only: real links load real pages.
+  addEventListener('scroll', (e) => { if (e.target !== list && list.matches(':popover-open')) place(); }, { passive: true, capture: true });
+  draw(); document.fonts?.ready.then(fit);
+}
+</script>
+</div></article>
 <article class="g-part" id="part-tabs"><div class="g-note"><h3>Tabs whose label never moves</h3><p>For two to six views of the same thing.</p><p><b>Not for</b> steps in order, or content people need to compare.</p><p><b>Moves:</b> the filled shape slides and the label changes colour exactly where it passes, because it is one clipped copy.</p><button type="button" class="g-take" data-take="antislop component tabs">Copy the command</button></div><div class="g-live">
 <style>
 .c-tabs .bar{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--radius-control)}
@@ -1149,9 +1265,10 @@ for (const c of document.querySelectorAll('.c-pick')) {
 .c-one li[aria-selected=true] small{color:inherit}
 .c-one li.was span{font-weight:700}
 .c-one li.was span::after{content:" (chosen)";font-weight:400}
-.c-one .got{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 var(--space-4);padding:var(--space-4);border-radius:var(--radius-plate);background:var(--color-1,var(--field));color:var(--color-1-ink,var(--field-ink));transition:background-color var(--t-small),color var(--t-small)}
+.c-one .got{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-4);padding:var(--space-4);border-radius:var(--radius-plate);background:var(--color-1,var(--field));color:var(--color-1-ink,var(--field-ink));transition:background-color var(--t-small),color var(--t-small)}
 .c-one .got.night{background:var(--ink);color:var(--ground)}
 .c-one .got b{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-one .got span{flex:1 1 9rem}
 .c-one .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.c-one :is([popover],.side svg,.got){transition:none}}
 </style>
@@ -1266,7 +1383,7 @@ drawHours(); say();
 <style>
 .c-live{display:grid;gap:var(--space-4);max-width:52rem}
 .c-live h2{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;margin:0}
-.c-live .n{display:inline-flex;overflow:clip;vertical-align:bottom;font-variant-numeric:tabular-nums;color:var(--accent)}
+.c-live .n{display:inline-flex;overflow:clip;vertical-align:bottom;line-height:1.35;margin-block:-.15em;font-variant-numeric:tabular-nums;color:var(--accent)}
 .c-live .n i{font-style:normal;display:inline-block}
 .c-live .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space-3) var(--space-4)}
 .c-live .q{display:grid;gap:var(--space-1);font-weight:600}
@@ -1327,7 +1444,7 @@ root.addEventListener('input', () => {
 .c-drop li::before{content:"";position:absolute;inset:0;background:color-mix(in oklab,var(--ink) 10%,transparent);transform-origin:0 50%;scale:var(--p,0) 1;transition:scale 120ms linear,opacity var(--t-panel)}
 .c-drop li.done::before,.c-drop li.no::before{opacity:0}
 .c-drop li>*{position:relative}
-.c-drop .pic{display:grid;place-items:center;width:48px;height:48px;border-radius:min(var(--radius-control),8px);background:var(--color-1,var(--field)) center/cover;color:var(--color-1-ink,var(--field-ink));font-size:.8125rem;font-weight:700}
+.c-drop .pic{display:grid;place-items:center;width:48px;height:48px;border-radius:min(var(--radius-control),8px);background:var(--color-1,var(--field)) center/cover;color:var(--color-1-ink,var(--field-ink));font-size:min(.8125rem,16px);font-weight:700}
 .c-drop .pdf .pic{background-color:var(--color-4,var(--color-2,var(--field)));color:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
 .c-drop li.no .pic{background:none;box-shadow:inset 0 0 0 1px var(--muted);color:var(--muted)}
 /* A long name gives way in the middle: the end is what tells two files apart. */
@@ -1335,7 +1452,8 @@ root.addEventListener('input', () => {
 .c-drop .name span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:pre}
 .c-drop .name span:last-child{flex:none;white-space:pre}
 .c-drop small{display:block;color:var(--muted);font-size:var(--text-1);font-variant-numeric:tabular-nums}
-.c-drop .bad small{color:var(--wrong);font-weight:600}
+.c-drop li:not(.done) small{color:inherit}
+.c-drop li.bad small{color:var(--wrong);font-weight:600}
 .c-drop .do{display:flex;align-items:center}
 .c-drop .again,.c-drop .back{min-height:44px;padding:0 var(--space-3);background:none;color:inherit;box-shadow:inset 0 0 0 1px color-mix(in oklab,currentColor 62%,transparent)}
 .c-drop .x{display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;color:var(--muted)}
@@ -1405,17 +1523,19 @@ for (const c of document.querySelectorAll('.c-drop')) {
 .c-steps form{display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--radius-plate);overflow:clip;background:var(--surface);color:var(--ink)}
 .c-steps section{--bg:var(--color-1,var(--field));--fg:var(--color-1-ink,var(--field-ink))}
 .c-steps section:nth-of-type(2){--bg:var(--color-3,var(--color-2,var(--field)));--fg:var(--color-3-ink,var(--color-2-ink,var(--field-ink)))}
-.c-steps section:nth-of-type(3){--bg:var(--color-4,var(--color-2,var(--field)));--fg:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
+.c-steps section:nth-of-type(3){--bg:var(--color-4,var(--field));--fg:var(--color-4-ink,var(--field-ink))}
 .c-steps section+section{border-top:1px solid var(--line)}
 .c-steps section.set,.c-steps section.set+section{border-top-color:transparent}
+.c-steps section:last-of-type:not(.on){border-top-width:0}
 /* A step is one line and one body. Exactly one of the two is open. */
 .c-steps .line,.c-steps .body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--t-panel) var(--ease-out),visibility var(--t-panel)}
 .c-steps :is(.line,.body)>*{min-height:0;overflow:clip}
 .c-steps .line{background:var(--bg);color:var(--fg)}
-.c-steps .set>.line,.c-steps .on>.body{grid-template-rows:1fr;visibility:visible}
+/* Visible at once when it opens, or focus could not go in. */
+.c-steps .set>.line,.c-steps .on>.body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--t-panel) var(--ease-out)}
 .c-steps .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3)}
 .c-steps .bar p{margin:0;padding:var(--space-2) 0 var(--space-2) var(--space-4);line-height:1.35;overflow-wrap:anywhere}
-.c-steps .bar b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
+.c-steps .bar b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700;text-wrap:balance}
 .c-steps .bar button{min-height:64px;padding:0 var(--space-4);border-radius:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px}
 .c-steps .bar button:focus-visible{outline:3px solid currentColor;outline-offset:-6px;border-radius:min(var(--radius-control),14px)}
 .c-steps .next{margin:0;padding:var(--space-3) var(--space-4);color:var(--muted)}
@@ -1436,15 +1556,16 @@ for (const c of document.querySelectorAll('.c-drop')) {
 .c-steps .f input{box-sizing:border-box;width:100%;min-height:52px;padding:0 max(var(--space-3),min(var(--radius-control),20px));border:0;border-radius:var(--radius-control);background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);font:inherit;font-size:max(16px,var(--text-2))}
 .c-steps .f input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .c-steps .f [aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--wrong)}
-.c-steps .err{min-height:1.5em;margin:0;color:var(--wrong);font-size:var(--text-1);font-weight:600}
+.c-steps .err{min-height:1.5em;margin:0;padding:4px 0 var(--space-1);color:var(--wrong);font-size:var(--text-1);font-weight:600}
 .c-steps .go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
 .c-steps .go span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 .c-steps button{font:inherit;font-weight:650;border:0;border-radius:var(--radius-control);cursor:pointer;touch-action:manipulation}
 .c-steps .go button{min-height:52px;padding:0 var(--space-4);background:none;color:inherit;transition:scale var(--t-press) var(--ease-out)}
 .c-steps .go button:active,.c-steps .go [aria-busy=true]{scale:.97;transition-duration:40ms}
 .c-steps .go button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.c-steps .go .main{min-width:9.5rem;background:var(--accent);color:var(--accent-ink)}
+.c-steps .go .main{min-width:min(9.5rem,100%);background:var(--accent);color:var(--accent-ink)}
 .c-steps .sum{margin:0 0 var(--space-4);max-width:46ch}
+.c-steps .sum:last-child{margin:0}
 @media (hover:hover){.c-steps .go .main:hover{background:color-mix(in oklab,var(--accent),var(--ink) 16%)}.c-steps .go .prev:hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-steps .bar button:hover{text-decoration-thickness:3px}.c-steps .opts label:hover:not(:has(:checked,:disabled)){box-shadow:inset 0 0 0 2px var(--ink)}}
 @media (prefers-reduced-motion:reduce){.c-steps *{transition:none!important}}
 </style>
@@ -1452,7 +1573,7 @@ for (const c of document.querySelectorAll('.c-drop')) {
   <section data-name="Repair"><div class="body"><div><div class="in">
     <fieldset><legend>What is wrong with the bike?</legend><div class="opts two">
       <label><input type="radio" name="what" value="Puncture" data-say="about ₹120, 40 minutes"><span>Puncture</span><small>₹120</small></label><label><input type="radio" name="what" value="Brakes rub or slip" data-say="about ₹260, an hour"><span>Brakes rub or slip</span><small>₹260</small></label><label><input type="radio" name="what" value="Gears jump" data-say="about ₹300, an hour"><span>Gears jump</span><small>₹300</small></label><label><input type="radio" name="what" value="Not sure" data-say="we look first and call you, free"><span>Not sure</span><small>We look, free</small></label>
-    </div><p class="err" data-need="Pick the nearest one. We look at the whole bike anyway."></p></fieldset></div></div></div></section>
+    </div><p class="err" data-need="Pick the nearest one. We check the rest."></p></fieldset></div></div></div></section>
   <section data-name="Time"><div class="body"><div><div class="in">
     <fieldset><legend>When will you bring it?</legend><div class="opts">
       <label><input type="radio" name="when" value="Today before 17:00"><span>Today before 17:00</span><small>Back by 20:00</small></label><label><input type="radio" name="when" value="Tomorrow from 09:00"><span>Tomorrow from 09:00</span><small>Back by 14:00</small></label><label><input type="radio" name="when" value="Sunday" disabled><span>Sunday</span><small>We are shut</small></label>
@@ -1475,9 +1596,9 @@ for (const root of document.querySelectorAll('.c-steps')) {
   });
   // What is missing in a step, said where it is missing.
   const check = (s, loud = true) => { let bad; for (const i of s.querySelectorAll('input')) { if (i.type === 'radio' && i !== s.querySelector('input')) continue; const v = i.validity, e = i.closest('.f,fieldset').querySelector('.err'), msg = v.valid ? '' : v.valueMissing ? e.dataset.need : e.dataset.wrong || i.validationMessage; if (loud || !msg) { e.textContent = msg; if (i.type !== 'radio') i.setAttribute('aria-invalid', String(!!msg)); } if (msg) bad ??= i; } return bad; };
-  const answer = (i) => [val('what'), val('when'), `${val('who')}, ${val('tel')}`][i];
+  const answer = (i) => [val('what'), val('when'), `${val('who')}, ${val('tel').replaceAll(' ', '\u00a0')}`][i];
   const paint = (move) => {
-    S.forEach((s, i) => { const on = i === at, set = !on && i < last && !check(s, false); s.classList.toggle('on', on); s.classList.toggle('set', set); s.querySelector('.body').inert = !on; if (i < last) { s.querySelector('.line b').textContent = set ? answer(i) : ''; s.querySelector('.line').inert = !set; s.querySelector('.go .main').textContent = i === at && S.every((x, k) => k === i || k === last || !check(x, false)) ? 'Save and look it over' : 'Continue'; } });
+    S.forEach((s, i) => { const on = i === at, set = !on && i < last && !check(s, false); s.classList.toggle('on', on); s.classList.toggle('set', set); s.querySelector('.body').inert = !on; if (i < last) { s.querySelector('.line b').textContent = set ? answer(i) : ''; s.querySelector('.line').inert = !set; s.querySelector('.go .main').textContent = i === at && S.every((x, k) => k === i || k === last || !check(x, false)) ? 'Look it over' : 'Continue'; } });
     if (at === last) sum.textContent = `${val('what')}: ${f.querySelector('[name=what]:checked')?.dataset.say}. You pay when you collect it.`;
     if (move) { const s = S[at], c = at === last ? s.querySelector('h3') : s.querySelector('input:checked') || s.querySelector('input'); c.focus({ preventScroll: true, focusVisible: at < last }); setTimeout(() => s.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), 280); }
   };
@@ -1513,10 +1634,10 @@ for (const root of document.querySelectorAll('.c-steps')) {
 .c-sheet p{margin:0 0 var(--space-4)}
 .c-sheet .acts{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:flex-end}
 .c-sheet .grab{display:none}
-.c-btn{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-btn.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted)}
-.c-btn:active{scale:.97}
-.c-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-sheetbtn{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-sheetbtn.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted)}
+.c-sheetbtn:active{scale:.97}
+.c-sheetbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (max-width:40rem){
   .c-sheet{width:100%;max-width:none;margin:auto 0 0;border-end-start-radius:0;border-end-end-radius:0;scale:1!important;opacity:1;translate:0 100%;padding-bottom:env(safe-area-inset-bottom)}
   .c-sheet[open]{translate:0 var(--drag,0px)}
@@ -1527,15 +1648,15 @@ for (const root of document.querySelectorAll('.c-steps')) {
   .c-sheet .in{padding-top:var(--space-1)}
   .c-sheet .acts>*{flex:1}
 }
-@media (prefers-reduced-motion:reduce){.c-sheet,.c-sheet::backdrop,.c-btn{transition:opacity 120ms linear;scale:1;translate:none}}
+@media (prefers-reduced-motion:reduce){.c-sheet,.c-sheet::backdrop,.c-sheetbtn{transition:opacity 120ms linear;scale:1;translate:none}}
 </style>
-<button class="c-btn" data-open="move-order">Move this order</button>
+<button class="c-sheetbtn" data-open="move-order">Move this order</button>
 <dialog class="c-sheet" id="move-order" aria-labelledby="move-title">
   <div class="grab" aria-hidden="true"></div>
   <form method="dialog" class="in">
     <h2 id="move-title">Move order 8841 to the 18:30 truck?</h2>
     <p>It leaves from bay 3. The customer is told the new time.</p>
-    <div class="acts"><button class="c-btn quiet" value="keep">Leave it</button><button class="c-btn" value="move">Move it</button></div>
+    <div class="acts"><button class="c-sheetbtn quiet" value="keep">Leave it</button><button class="c-sheetbtn" value="move">Move it</button></div>
   </form>
 </dialog>
 <script type="module">
@@ -1899,14 +2020,15 @@ for (const root of document.querySelectorAll('.c-fig')) {
 .c-voice figure{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink));margin:0;display:grid;grid-template-columns:minmax(0,1fr) min(42%,10.5rem);grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:0 var(--space-4) var(--space-4);background:var(--w);color:var(--on)}
 .c-voice figure+figure{--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
 .c-voice figure+figure+figure{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
-.c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
-.c-voice h3 span{display:block;font-size:var(--text-3)}
+.c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
+.c-voice h3 b{display:block;margin-left:-.04em;font-size:max(var(--text-5),5rem);font-weight:inherit;line-height:.95}
 .c-voice svg{grid-column:2;width:100%;height:auto;display:block;overflow:visible;fill:currentColor}
 .c-voice .hole{fill:var(--w)}
 .c-voice .hook{fill:none;stroke:var(--ink);stroke-width:7}
 .c-voice .iron{fill:color-mix(in oklab,var(--on) var(--age),var(--w))}
 .c-voice .shine{fill:none;stroke:var(--w);stroke-width:6;stroke-linecap:round}
 .c-voice .white{fill:var(--w)}
+.c-voice .egg{fill:var(--ground);fill:oklch(from var(--on) calc(1.12 - l) .015 h)}
 .c-voice blockquote{grid-column:1/-1;margin:0;font-size:var(--text-3);line-height:1.35;text-wrap:pretty;max-width:26em}
 .c-voice figcaption{grid-column:1/-1;line-height:1.4}
 .c-voice figcaption b{font-weight:650}
@@ -1920,20 +2042,20 @@ for (const root of document.querySelectorAll('.c-fig')) {
 <section class="c-voice" aria-label="What buyers say about the 26 cm pan">
   <div class="rail">
     <figure>
-      <h3><span>After</span> 6 days</h3>
+      <h3><b>6</b> days in</h3>
       <svg style="--age:42%" viewBox="0 0 200 326" role="img" aria-label="The pan nearly new: grey, with egg stuck to it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" cx="100" cy="226" r="84"/><path class="white" d="M62 205q10-14 26-8t22 2 16 12-8 16-22 6-14 12-20 0-4-14-4-10 4-16ZM118 262q8-8 18-2t2 14-18 2-2-14ZM138 196q6-6 12 0t-4 10-8-10Z"/></svg>
       <blockquote>“Egg welded itself to the bottom twice and I nearly sent it back. Then I found the card in the box and saw I had never oiled it.”</blockquote>
       <figcaption><b>Sample buyer, Hull</b><br>Wrote in March<p class="reply">We now tie the card to the handle, so it is the first thing you touch.</p></figcaption>
     </figure>
     <figure>
-      <h3><span>After</span> 5 months</h3>
+      <h3><b>5</b> months in</h3>
       <svg style="--age:74%" viewBox="0 0 200 326" role="img" aria-label="The same pan, darker in the middle"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" style="--age:52%" cx="100" cy="226" r="84"/><path class="iron" d="M36 214q8-40 50-44t66 26 12 66-54 34-66-26-8-56Z"/><path class="shine" d="M52 186q10-16 26-22"/></svg>
       <blockquote>“Eggs slide now. I oiled it after every wash at first, and somewhere in the third month I stopped needing to.”</blockquote>
       <figcaption><b>Sample buyer, Truro</b><br>Wrote in August</figcaption>
     </figure>
     <figure>
-      <h3><span>After</span> 6 years</h3>
-      <svg style="--age:100%" viewBox="0 0 200 326" role="img" aria-label="The same pan, black and smooth, with a fried egg in it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><path class="shine" d="M30 232a70 70 0 0 1 34-66M74 160q8-3 15-4"/><path fill="var(--ground)" d="M74 226q-2-26 24-28t34 12 24 24-8 30-34 8-34 2-8-24 2-24Z"/><circle fill="var(--color-4,var(--field))" cx="108" cy="234" r="17"/></svg>
+      <h3><b>6</b> years in</h3>
+      <svg style="--age:100%" viewBox="0 0 200 326" role="img" aria-label="The same pan, black and smooth, with a fried egg in it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><path class="shine" d="M30 232a70 70 0 0 1 34-66M74 160q8-3 15-4"/><path class="egg" d="M74 226q-2-26 24-28t34 12 24 24-8 30-34 8-34 2-8-24 2-24Z"/><circle class="white" cx="108" cy="234" r="17"/></svg>
       <blockquote>“It has been through two kitchens and a caravan. Our daughter learned to cook on it and has asked when she can have it.”</blockquote>
       <figcaption><b>Sample buyer, Kendal</b><br>Wrote in November</figcaption>
     </figure>
@@ -1950,6 +2072,7 @@ for (const root of document.querySelectorAll('.c-fig')) {
 .c-wipe .line::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;border-radius:50%;background:var(--ink) linear-gradient(var(--ground),var(--ground)) center/18px 3px no-repeat;transition:scale var(--t-press) var(--ease-out)}
 .c-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .c-wipe input:active~.line::after{scale:1.12}
+@media (prefers-reduced-motion:reduce){.c-wipe .line::after{transition:none}}
 .c-wipe input:focus-visible~.line::after{outline:3px solid var(--accent);outline-offset:3px}
 .c-wipe b{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch)}
 .c-wipe p{margin:var(--space-1) 0 0;max-width:min(22ch,36%)}
@@ -2097,6 +2220,166 @@ for (const t of document.querySelectorAll('.c-table table')) t.tHead.addEventLis
   <details name="ask"><summary>Do I have to be home for the pickup?</summary><p>Someone has to hand over the bike and its key. It takes about two minutes.</p></details>
 </div>
 </div></article>
+<article class="g-part" id="part-notice"><div class="g-note"><h3>Messages as loud as they matter</h3><p>For something a person must know while they are still on the page, put under the thing it is about.</p><p><b>Not for</b> an answer to a press that already shows; or a mistake in one field, which belongs at the field.</p><p><b>Moves:</b> a closed message fades in 100ms and what is below moves up to take its place; the refused payment turns into the paid one in the same box.</p><button type="button" class="g-take" data-take="antislop component notice">Copy the command</button></div><div class="g-live">
+<style>
+.c-note{container-type:inline-size;max-width:52rem}
+.c-note h3{margin:var(--space-4) 0 var(--space-3);font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-note .about-it{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-4);margin:0;font-size:var(--text-3);line-height:1.3;font-variant-numeric:tabular-nums}
+.c-note .about-it b{font-weight:650}
+.c-note .step{margin-bottom:var(--space-5)}
+.c-note .msg{--k:var(--ink);display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;gap:0 var(--space-2);align-items:start;margin-top:var(--space-2);color:var(--ink);transition:background-color var(--t-small),color var(--t-small)}
+.c-note .msg svg{width:1.5rem;height:1.5rem;margin-top:.7rem;fill:var(--k)}
+.c-note .msg svg path{display:none}
+.c-note .msg svg .hit{fill:var(--g,var(--ground))}
+.c-note .info .i,.c-note .careful .c,.c-note .wrong .w,.c-note .done .d{display:block!important}
+.c-note .msg p{margin:0;padding:.7rem 0;line-height:1.5;max-width:52ch;text-wrap:pretty;overflow-wrap:anywhere}
+.c-note .msg p:focus{outline:none}
+.c-note .msg p:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.c-note .msg b{font-weight:700}
+.c-note .msg button{min-height:44px;border:0;border-radius:var(--radius-control);background:none;color:inherit;font:inherit;font-weight:650;overflow-wrap:anywhere;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-note .msg button:active{scale:.96}
+.c-note .msg button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.c-note .do{grid-column:2/-1;justify-self:start;margin-bottom:var(--space-2);padding:0 var(--space-3);box-shadow:inset 0 0 0 2px currentColor}
+.c-note .shut{grid-area:1/3;width:44px;padding:0;margin-top:2px}
+.c-note .shut::before{content:"";display:block;width:16px;height:16px;margin:auto;background:currentColor;clip-path:polygon(0 12%,12% 0,50% 38%,88% 0,100% 12%,62% 50%,100% 88%,88% 100%,50% 62%,12% 100%,0 88%,38% 50%)}
+@media (hover:hover){.c-note .shut:hover,.c-note .do:not(.solid):hover{background:color-mix(in srgb,currentColor 14%,transparent)}}
+/* Four strengths, not four tints of one box: a line, a tint, a full colour. */
+.c-note .careful,.c-note .wrong,.c-note .done{padding:var(--space-1) var(--space-2) var(--space-1) var(--space-3);border-radius:var(--radius-plate)}
+.c-note .careful{--k:var(--careful);--g:var(--ground);background:color-mix(in oklab,var(--careful) 18%,var(--ground))}
+.c-note .done{--k:var(--good);--g:var(--ground);background:color-mix(in oklab,var(--good) 16%,var(--ground))}
+.c-note .wrong{--k:var(--ground);--g:var(--wrong);background:var(--wrong);color:var(--ground)}
+.c-note .wrong .do{background:var(--ground);color:var(--wrong);box-shadow:none}
+.c-note .wrong .do:focus-visible{outline-color:var(--ground);outline-offset:3px}
+.c-note .do[aria-busy=true]{cursor:progress}
+.c-note .wide{margin:0;padding:var(--space-1) var(--space-2) var(--space-1) var(--space-4);grid-template-columns:minmax(0,1fr) auto;background:var(--color-2,var(--field));color:var(--color-2-ink,var(--field-ink))}
+.c-note .wide .shut{grid-column:2}
+.c-note .wide p{max-width:none}
+.c-note .again{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-2);margin:0;color:var(--muted);font-size:var(--text-1)}
+.c-note .again button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.c-note .again button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@container (min-width:36rem){.c-note .do{grid-area:1/3;margin:0;align-self:center;white-space:nowrap}.c-note .msg:has(.do) .shut{grid-column:4}.c-note .msg:has(.do){grid-template-columns:1.5rem minmax(0,1fr) auto auto}}
+@media (prefers-reduced-motion:reduce){.c-note :is(.msg,button){transition:none}}
+</style>
+<section class="c-note" aria-label="Your journey">
+  <div class="msg wide" role="region" aria-label="Notice for everybody"><p><b>The ticket office is shut on 1 January.</b> You can book here, or by phone until 20:00.</p><button type="button" class="shut" aria-label="Close: ticket office"></button></div>
+  <h3>Leeds to Whitby, Saturday 3 January</h3>
+  <div class="step"><p class="about-it"><b>Leave 09:12</b><span>Arrive 12:40</span></p>
+    <div class="msg careful"><p><b>A bus replaces the train after York.</b> It arrives 40 minutes later than usual. The 08:02 runs all the way.</p><button type="button" class="do">See the 08:02</button><button type="button" class="shut" aria-label="Close: replacement bus"></button></div></div>
+  <div class="step"><p class="about-it"><b>One bicycle</b><span>Free</span></p>
+    <div class="msg info"><p><b>Bicycles go in the last carriage.</b> Stand at the far end of platform 4.</p><button type="button" class="shut" aria-label="Close: bicycles"></button></div></div>
+  <div class="step"><p class="about-it"><b>Card ending 4417</b><span>£46.80</span></p>
+    <div class="msg wrong" data-pay><p tabindex="-1"><b>Your bank refused the card.</b> Nothing was taken, and your two seats are held until 18:40.</p><button type="button" class="do solid">Try again</button></div></div>
+  <p class="again">Sample messages. <button type="button">Bring them all back</button></p>
+  <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+</section>
+<script type="module">
+// One set of marks; the kind of message picks which shows. Each has its own outline, so colour is never the only sign.
+const marks = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i" d="M12 1a11 11 0 1 0 .01 0Z"/><path class="i hit" d="M10.500 5.500h3v3h-3zM10.500 10.500h3v8h-3z"/><path class="c" d="M12 1L24 22H0Z"/><path class="c hit" d="M10.700 8.500h2.600l-.4 6.500h-1.800zM10.600 16.500h2.800v2.800h-2.800z"/><path class="w" d="M7.500 1h9L23 7.500v9L16.500 23h-9L1 16.500v-9Z"/><path class="w hit" d="M10.500 5.500h3l-.4 8h-2.200zM10.500 15.500h3v3h-3z"/><path class="d" d="M1 13L4 9.500 9.500 15 20 3.500 23 6.500 9.500 21Z"/></svg>';
+for (const root of document.querySelectorAll('.c-note')) {
+  root.querySelectorAll('.msg:not(.wide)').forEach((m) => m.insertAdjacentHTML('afterbegin', marks));
+  const start = [...root.querySelectorAll('.msg')].map((m) => [m, m.cloneNode(true)]), status = root.querySelector('[role=status]'), css = (k) => getComputedStyle(root).getPropertyValue(k).trim();
+  const close = async (m) => {
+    if (m.dataset.going) return; m.dataset.going = 1;
+    // Focus moves on first, so the keyboard is never left standing on something that has gone.
+    const stops = [...root.querySelectorAll('button')], next = stops.slice(stops.indexOf(m.querySelector('.shut')) + 1)[0], t = parseFloat(css('--t-panel'));
+    if (m.contains(document.activeElement)) next.focus({ preventScroll: true });
+    if (t) await m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 100, fill: 'forwards' }).finished;
+    const below = [...root.querySelectorAll('.wide,h3,.step,.again')].filter((e) => m.compareDocumentPosition(e) & 4), from = below.map((e) => e.getBoundingClientRect().top);
+    m.hidden = true; m.style.display = 'none'; status.textContent = 'Message closed';
+    if (t) below.forEach((e, i) => { const d = from[i] - e.getBoundingClientRect().top; if (d) e.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: t, easing: css('--ease-out') }); });
+    root.dispatchEvent(new CustomEvent('close', { bubbles: true, detail: m.textContent.trim() }));
+  };
+  root.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'), m = b?.closest('.msg'); if (!b) return;
+    if (b.classList.contains('shut')) return close(m);
+    if (b.closest('.again')) { root.querySelectorAll('.msg').forEach((x, i) => { x.replaceWith(start[i][1].cloneNode(true)); }); status.textContent = 'All messages are back'; return; }
+    if (m.dataset.pay === undefined || b.ariaBusy === 'true') return;
+    b.style.minWidth = `${b.offsetWidth}px`; b.ariaBusy = 'true'; b.textContent = 'Asking…'; await new Promise((ok) => setTimeout(ok, 900)); /* ask the bank here */
+    if (!m.isConnected) return;
+    const p = m.querySelector('p'), had = m.contains(document.activeElement); m.classList.replace('wrong', 'done'); p.innerHTML = '<b>Paid.</b> Both tickets are on your phone. Seats 14 and 15, coach C.'; b.remove(); if (had) p.focus({ preventScroll: true }); status.textContent = p.textContent;
+  });
+}
+</script>
+</div></article>
+<article class="g-part" id="part-empty"><div class="g-note"><h3>Four kinds of empty</h3><p>For the first visit, a search that finds nothing, everything done, and a door you have no key to.</p><p><b>Not for</b> waiting for something to load, or a failure; those need their own words.</p><p><b>Moves:</b> hanging the first tool drops it onto its peg in 260ms, once, because it is the first thing the person made.</p><button type="button" class="g-take" data-take="antislop component empty">Copy the command</button></div><div class="g-live">
+<style>
+.c-empty{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink));display:grid;grid-template-columns:minmax(0,1fr);background:var(--w);color:var(--on);border-radius:var(--radius-plate);container-type:inline-size}
+.c-empty.lost{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink))}
+.c-empty.done{--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
+.c-empty.shut{--w:var(--surface);--on:var(--ink)}
+.c-empties{container-type:inline-size}
+.c-empties>.set{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+.c-empty .in{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-4);align-content:space-between}
+.c-empty svg{display:block;width:100%;height:auto;overflow:visible}
+.c-empty .t{fill:var(--on)}
+.c-empty .gap .t,.c-empty .t.gap{fill:none;stroke:var(--on);stroke-width:1.6;stroke-dasharray:4 3.5}
+.c-empty .rail{stroke:var(--on);stroke-width:3;fill:none}
+.c-empty h3{margin:0 0 var(--space-1);font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:anywhere}
+.c-empty.first h3{font-size:var(--text-4);line-height:1.02}
+.c-empty h3:focus{outline:none}
+.c-empty h3:focus-visible{outline:3px solid var(--on);outline-offset:4px}
+.c-empty p{margin:0;max-width:42ch;text-wrap:pretty}
+.c-empty form{display:flex;flex-wrap:wrap;gap:var(--space-1);align-items:end;margin-top:var(--space-3)}
+.c-empty label{flex:1 1 12rem;min-width:0;font-weight:650}
+.c-empty input{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 2px var(--on);font:inherit;font-size:max(16px,1em)}
+.c-empty input::placeholder{color:var(--muted);font-weight:400;opacity:1}
+.c-empty button{min-height:48px;max-width:100%;padding:var(--space-1) var(--space-3);border:0;border-radius:var(--radius-control);background:var(--on);color:var(--w);font:inherit;font-weight:650;overflow-wrap:anywhere;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-empty button.quiet{background:none;color:var(--on);box-shadow:inset 0 0 0 2px var(--on)}
+.c-empty button:active{scale:.97}
+.c-empty :is(button,input):focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.c-empty .go{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-3)}
+.c-empty ul{list-style:none;margin:var(--space-2) 0 0;padding:0}
+.c-empty li{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-1) 0}
+.c-empty li+li{border-top:1px solid color-mix(in srgb,var(--on) 35%,transparent)}
+.c-empty mark{background:var(--on);color:var(--w);padding:0 .3em}
+@container (min-width:48rem){.c-empties>.set{grid-template-columns:repeat(3,minmax(0,1fr))}.c-empty.first{grid-column:1/-1}.c-empty.first .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--space-5);padding:var(--space-5)}}
+@media (prefers-reduced-motion:reduce){.c-empty button{transition:none}}
+</style>
+<div class="c-empties"><div class="set">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="c-empty-saw" viewBox="0 0 60 120" overflow="visible"><path d="M8 4H44Q52 4 52 14V32Q52 38 46 38L38 116 30 114 10 38Q6 36 6 30V8Q6 4 8 4ZM18 13V29H40V13Z" fill-rule="evenodd"/></symbol>
+  <symbol id="c-empty-hammer" viewBox="0 0 60 120" overflow="visible"><path d="M4 22Q14 4 36 8H54V28H36V114Q36 118 30 118T24 114V28Q14 24 4 22Z"/></symbol>
+  <symbol id="c-empty-spanner" viewBox="0 0 60 120" overflow="visible"><path d="M20 3V20L30 26 40 20V3Q52 10 50 24 48 36 38 40V84Q50 90 50 103 48 118 30 118T10 103Q10 90 22 84V40Q12 36 10 24 8 10 20 3ZM30 94a8 8 0 1 0 .1 0Z" fill-rule="evenodd"/></symbol>
+  <symbol id="c-empty-shears" viewBox="0 0 60 120" overflow="visible"><path d="M12 4Q20 2 24 14L30 54 36 14Q40 2 48 4 52 8 48 22L37 72Q50 74 50 94T38 116 31 94V80H29V94Q32 114 22 116T10 94 23 72L12 22Q8 8 12 4ZM18 88q-3 14 4 18 4-6 1-18ZM42 88q3 14-4 18-4-6-1-18Z" fill-rule="evenodd"/></symbol>
+  <symbol id="c-empty-drill" viewBox="0 0 90 120" overflow="visible"><path d="M24 26H62Q74 26 74 38V46Q74 54 66 54L70 92H80V112H46V92H54L48 54H24V46H14V42H-2V38H14V34H24Z"/></symbol>
+</svg>
+<section class="c-empty first" aria-label="First visit"><div class="in">
+  <div><h3 tabindex="-1">Hang up the first tool</h3><p>Everyone on Alder Street can then see it, borrow it, and see whose turn it is.</p>
+    <form><label>What can you lend?<input name="tool" autocomplete="off" placeholder="Hedge shears" required></label><button>Hang it up</button></form></div>
+  <svg viewBox="0 0 470 156" role="img" aria-label="A tool board with a painted outline for each tool, and nothing on it yet"><path class="rail" d="M0 6H470"/><g class="gap"><use class="t" href="#c-empty-saw" x="8" y="20" width="60" height="120"/><use class="t" href="#c-empty-hammer" x="104" y="20" width="60" height="120"/><use class="t" href="#c-empty-shears" x="194" y="20" width="60" height="120"/><use class="t" href="#c-empty-drill" x="286" y="20" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="396" y="20" width="60" height="120"/></g></svg>
+</div></section>
+<section class="c-empty lost" aria-label="Nothing found"><div class="in">
+  <svg viewBox="0 0 280 140" role="img" aria-label="A gap on the board between a saw and a spanner"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-saw" x="14" y="16" width="60" height="120"/><use class="t gap" href="#c-empty-drill" x="92" y="16" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="206" y="16" width="60" height="120"/></svg>
+  <div><h3 tabindex="-1">No <mark>drill</mark> free this weekend on Alder Street</h3><p>There are two a little further away.</p><div class="go"><button type="button" data-far>Look within 2 km</button><button type="button" class="quiet" data-any>Any day</button></div></div>
+</div></section>
+<section class="c-empty done" aria-label="All done"><div class="in">
+  <svg viewBox="0 0 280 140" role="img" aria-label="The board full, every tool in its place"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-hammer" x="0" y="16" width="60" height="120"/><use class="t" href="#c-empty-saw" x="68" y="16" width="60" height="120"/><use class="t" href="#c-empty-drill" x="136" y="16" width="90" height="120"/><use class="t" href="#c-empty-shears" x="220" y="16" width="60" height="120"/></svg>
+  <div><h3>Every tool is back</h3><p>Nothing for you to do until Thursday, when Joan returns the ladder at about 18:00.</p></div>
+</div></section>
+<section class="c-empty shut" aria-label="No permission"><div class="in">
+  <svg viewBox="0 0 280 140" role="img" aria-label="The cupboard, closed and locked"><path class="rail" d="M2 2H278V136H2ZM140 2V136M20 20H122V118H20ZM158 20H260V118H158Z"/><path class="t" d="M118 66H162V98H118ZM126 66V58Q126 45 140 45T154 58V66H147V58Q147 52 140 52T133 58V66Z"/></svg>
+  <div><h3>The door code is for keyholders</h3><p>Priya and Tom can add you. They usually answer the same day.</p><div class="go"><button type="button" data-ask>Ask them to add me</button></div><p role="status"></p></div>
+</div></section>
+</div></div>
+<script type="module">
+// Four separate situations; take the one you need. Each next step here stands in for the real one.
+for (const root of document.querySelectorAll('.c-empties')) {
+  const first = root.querySelector('.first'), lost = root.querySelector('.lost'), head = (el, text) => { const h = el.querySelector('h3'); h.textContent = text; h.focus({ preventScroll: true }); };
+  first.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault(); const name = new FormData(e.target).get('tool').trim(), gap = first.querySelector('.gap'); if (!name || !gap) return;
+    const kind = ['saw', 'hammer', 'spanner', 'drill'].find((k) => name.toLowerCase().includes(k)) || 'shears', tool = gap.querySelector(`[href="#c-empty-${kind}"]`); gap.after(tool);
+    const css = getComputedStyle(root), t = parseFloat(css.getPropertyValue('--t-panel')); if (t) tool.animate([{ translate: '0 -28px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: t, easing: css.getPropertyValue('--ease-out').trim() });
+    first.querySelector('p').textContent = 'It is on the board. You will get a message when somebody asks for it.'; e.target.remove(); head(first, `${name[0].toUpperCase()}${name.slice(1)}, lent by you`);
+  });
+  lost.addEventListener('click', (e) => {
+    const far = e.target.closest('[data-far]'); if (!far && !e.target.closest('[data-any]')) return;
+    head(lost, far ? 'Two drills within 2 km' : 'One drill on Alder Street, from Tuesday'); lost.querySelector('p').remove();
+    lost.querySelector('.go').outerHTML = `<ul>${(far ? [['Cordless drill, Marsh Lane', '900 m'], ['Hammer drill, Station Road', '1.6 km']] : [['Cordless drill, number 14', 'Tuesday']]).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>`;
+  });
+  root.querySelector('[data-ask]').addEventListener('click', (e) => { e.target.closest('.go').remove(); const s = root.querySelector('.shut [role=status]'); s.textContent = 'Asked just now. You will get a message as soon as one of them says yes.'; s.style.marginTop = 'var(--space-3)'; s.style.fontWeight = 650; s.tabIndex = -1; s.style.outline = 'none'; s.focus({ preventScroll: true }); });
+}
+</script>
+</div></article>
 <article class="g-part" id="part-loading"><div class="g-note"><h3>Waiting, empty, broken, there</h3><p>For anything that arrives later.</p><p><b>Not for</b> under a fifth of a second; show nothing.</p><p><b>Moves:</b> a slow pulse on shapes that match what is coming; content replaces it without a jump.</p><button type="button" class="g-take" data-take="antislop component loading">Copy the command</button></div><div class="g-live">
 <style>
 .c-load{max-width:34rem;display:grid;gap:var(--space-3)}
@@ -2178,29 +2461,29 @@ for (const s of document.querySelectorAll('.c-stage')) {
 </div></article>
 <article class="g-part" id="part-shared-element"><div class="g-note"><h3>The thing you picked becomes the page</h3><p>For a list whose items open into more of themselves: works, products, rooms.</p><p><b>Not for</b> items that open somewhere unrelated.</p><p><b>Moves:</b> the chosen picture and its name travel to their new place with a view transition; without support it simply changes.</p><button type="button" class="g-take" data-take="antislop component shared-element">Copy the command</button></div><div class="g-live">
 <style>
-.c-pick{max-width:60rem}
-.c-pick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--space-3)}
-.c-pick li button{all:unset;display:grid;gap:var(--space-1);width:100%;cursor:pointer}
-.c-pick li button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.c-pick .art{display:block;aspect-ratio:4/3;border-radius:var(--radius-plate);background:var(--field);color:var(--field-ink)}
-.c-pick .art svg{width:100%;height:100%;display:block}
-.c-pick .name{font-weight:650;width:fit-content}
-.c-pick .one{display:grid;gap:var(--space-3)}
-@media (min-width:48rem){.c-pick .one{grid-template-columns:3fr 2fr;align-items:end}}
-.c-pick .one h3{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0;width:fit-content}
-.c-pick .one h3:focus{outline:none}
-.c-pick .one h3:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.c-pick .one p{margin:var(--space-2) 0 var(--space-3);max-width:36ch}
-.c-pick .back{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
-.c-pick .back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-shelf{max-width:60rem}
+.c-shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--space-3)}
+.c-shelf li button{all:unset;display:grid;gap:var(--space-1);width:100%;cursor:pointer}
+.c-shelf li button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.c-shelf .art{display:block;aspect-ratio:4/3;border-radius:var(--radius-plate);background:var(--field);color:var(--field-ink)}
+.c-shelf .art svg{width:100%;height:100%;display:block}
+.c-shelf .name{font-weight:650;width:fit-content}
+.c-shelf .one{display:grid;gap:var(--space-3)}
+@media (min-width:48rem){.c-shelf .one{grid-template-columns:3fr 2fr;align-items:end}}
+.c-shelf .one h3{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0;width:fit-content}
+.c-shelf .one h3:focus{outline:none}
+.c-shelf .one h3:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.c-shelf .one p{margin:var(--space-2) 0 var(--space-3);max-width:36ch}
+.c-shelf .back{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.c-shelf .back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 ::view-transition-group(pick-art),::view-transition-group(pick-name){animation-duration:380ms;animation-timing-function:cubic-bezier(.77,0,.175,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:1ms!important}}
 </style>
-<section class="c-pick" aria-label="Maps in the show"></section>
+<section class="c-shelf" aria-label="Maps in the show"></section>
 <script type="module">
 const works = [['Kosi, 1770', 'M0 90C40 60 60 120 100 80S170 40 200 70', 'The river has moved 120 kilometres west since this was drawn.'], ['Thames, 1658', 'M0 40C60 40 50 110 100 100S140 50 200 90', 'Four of the wharves named here are now a school.'], ['Mississippi, 1944', 'M20 0C120 30 20 60 110 80S60 130 160 150', 'Every colour is a course it used to take.']];
-const root = document.querySelector('.c-pick'), art = (i) => `<span class="art" data-art="${i}"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="${works[i][1]}" fill="none" stroke="currentColor" stroke-width="14"/></svg></span>`;
+const root = document.querySelector('.c-shelf'), art = (i) => `<span class="art" data-art="${i}"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="${works[i][1]}" fill="none" stroke="currentColor" stroke-width="14"/></svg></span>`;
 const list = () => { root.innerHTML = `<ul>${works.map((w, i) => `<li><button data-i="${i}">${art(i)}<span class="name" data-name="${i}">${w[0]}</span></button></li>`).join('')}</ul>`; };
 const one = (i) => { root.innerHTML = `<div class="one">${art(i)}<div><h3 tabindex="-1" data-name="${i}">${works[i][0]}</h3><p>${works[i][2]}</p><button class="back" data-back="${i}">All maps</button></div></div>`; };
 // Only the pair that travels is named, and only while it travels.

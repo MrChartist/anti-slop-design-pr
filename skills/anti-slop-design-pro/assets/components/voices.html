@@ -12,14 +12,15 @@ keys: only the link takes focus
 .c-voice figure{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink));margin:0;display:grid;grid-template-columns:minmax(0,1fr) min(42%,10.5rem);grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:0 var(--space-4) var(--space-4);background:var(--w);color:var(--on)}
 .c-voice figure+figure{--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
 .c-voice figure+figure+figure{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
-.c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
-.c-voice h3 span{display:block;font-size:var(--text-3)}
+.c-voice h3{align-self:end;margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);overflow-wrap:anywhere}
+.c-voice h3 b{display:block;margin-left:-.04em;font-size:max(var(--text-5),5rem);font-weight:inherit;line-height:.95}
 .c-voice svg{grid-column:2;width:100%;height:auto;display:block;overflow:visible;fill:currentColor}
 .c-voice .hole{fill:var(--w)}
 .c-voice .hook{fill:none;stroke:var(--ink);stroke-width:7}
 .c-voice .iron{fill:color-mix(in oklab,var(--on) var(--age),var(--w))}
 .c-voice .shine{fill:none;stroke:var(--w);stroke-width:6;stroke-linecap:round}
 .c-voice .white{fill:var(--w)}
+.c-voice .egg{fill:var(--ground);fill:oklch(from var(--on) calc(1.12 - l) .015 h)}
 .c-voice blockquote{grid-column:1/-1;margin:0;font-size:var(--text-3);line-height:1.35;text-wrap:pretty;max-width:26em}
 .c-voice figcaption{grid-column:1/-1;line-height:1.4}
 .c-voice figcaption b{font-weight:650}
@@ -33,20 +34,20 @@ keys: only the link takes focus
 <section class="c-voice" aria-label="What buyers say about the 26 cm pan">
   <div class="rail">
     <figure>
-      <h3><span>After</span> 6 days</h3>
+      <h3><b>6</b> days in</h3>
       <svg style="--age:42%" viewBox="0 0 200 326" role="img" aria-label="The pan nearly new: grey, with egg stuck to it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" cx="100" cy="226" r="84"/><path class="white" d="M62 205q10-14 26-8t22 2 16 12-8 16-22 6-14 12-20 0-4-14-4-10 4-16ZM118 262q8-8 18-2t2 14-18 2-2-14ZM138 196q6-6 12 0t-4 10-8-10Z"/></svg>
       <blockquote>“Egg welded itself to the bottom twice and I nearly sent it back. Then I found the card in the box and saw I had never oiled it.”</blockquote>
       <figcaption><b>Sample buyer, Hull</b><br>Wrote in March<p class="reply">We now tie the card to the handle, so it is the first thing you touch.</p></figcaption>
     </figure>
     <figure>
-      <h3><span>After</span> 5 months</h3>
+      <h3><b>5</b> months in</h3>
       <svg style="--age:74%" viewBox="0 0 200 326" role="img" aria-label="The same pan, darker in the middle"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><circle class="iron" style="--age:52%" cx="100" cy="226" r="84"/><path class="iron" d="M36 214q8-40 50-44t66 26 12 66-54 34-66-26-8-56Z"/><path class="shine" d="M52 186q10-16 26-22"/></svg>
       <blockquote>“Eggs slide now. I oiled it after every wash at first, and somewhere in the third month I stopped needing to.”</blockquote>
       <figcaption><b>Sample buyer, Truro</b><br>Wrote in August</figcaption>
     </figure>
     <figure>
-      <h3><span>After</span> 6 years</h3>
-      <svg style="--age:100%" viewBox="0 0 200 326" role="img" aria-label="The same pan, black and smooth, with a fried egg in it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><path class="shine" d="M30 232a70 70 0 0 1 34-66M74 160q8-3 15-4"/><path fill="var(--ground)" d="M74 226q-2-26 24-28t34 12 24 24-8 30-34 8-34 2-8-24 2-24Z"/><circle fill="var(--color-4,var(--field))" cx="108" cy="234" r="17"/></svg>
+      <h3><b>6</b> years in</h3>
+      <svg style="--age:100%" viewBox="0 0 200 326" role="img" aria-label="The same pan, black and smooth, with a fried egg in it"><path class="hook" d="M100-4V10Q100 22 88 22"/><path d="M86 12Q100-6 114 12V70Q118 112 126 136H74Q82 112 86 70Z"/><circle class="hole" cx="100" cy="21" r="7"/><path d="M2 226a98 98 0 1 1 196 0a98 98 0 1 1-196 0Z"/><path d="M0 214q-6 12 0 24h200q6-12 0-24z"/><path class="shine" d="M30 232a70 70 0 0 1 34-66M74 160q8-3 15-4"/><path class="egg" d="M74 226q-2-26 24-28t34 12 24 24-8 30-34 8-34 2-8-24 2-24Z"/><circle class="white" cx="108" cy="234" r="17"/></svg>
       <blockquote>“It has been through two kitchens and a caravan. Our daughter learned to cook on it and has asked when she can have it.”</blockquote>
       <figcaption><b>Sample buyer, Kendal</b><br>Wrote in November</figcaption>
     </figure>

@@ -7,29 +7,29 @@ motion: the chosen picture and its name travel to their new place with a view tr
 keys: items are buttons; focus lands on the opened item, and returns to where it came from
 -->
 <style>
-.c-pick{max-width:60rem}
-.c-pick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--space-3)}
-.c-pick li button{all:unset;display:grid;gap:var(--space-1);width:100%;cursor:pointer}
-.c-pick li button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.c-pick .art{display:block;aspect-ratio:4/3;border-radius:var(--radius-plate);background:var(--field);color:var(--field-ink)}
-.c-pick .art svg{width:100%;height:100%;display:block}
-.c-pick .name{font-weight:650;width:fit-content}
-.c-pick .one{display:grid;gap:var(--space-3)}
-@media (min-width:48rem){.c-pick .one{grid-template-columns:3fr 2fr;align-items:end}}
-.c-pick .one h3{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0;width:fit-content}
-.c-pick .one h3:focus{outline:none}
-.c-pick .one h3:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.c-pick .one p{margin:var(--space-2) 0 var(--space-3);max-width:36ch}
-.c-pick .back{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
-.c-pick .back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-shelf{max-width:60rem}
+.c-shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--space-3)}
+.c-shelf li button{all:unset;display:grid;gap:var(--space-1);width:100%;cursor:pointer}
+.c-shelf li button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.c-shelf .art{display:block;aspect-ratio:4/3;border-radius:var(--radius-plate);background:var(--field);color:var(--field-ink)}
+.c-shelf .art svg{width:100%;height:100%;display:block}
+.c-shelf .name{font-weight:650;width:fit-content}
+.c-shelf .one{display:grid;gap:var(--space-3)}
+@media (min-width:48rem){.c-shelf .one{grid-template-columns:3fr 2fr;align-items:end}}
+.c-shelf .one h3{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin:0;width:fit-content}
+.c-shelf .one h3:focus{outline:none}
+.c-shelf .one h3:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.c-shelf .one p{margin:var(--space-2) 0 var(--space-3);max-width:36ch}
+.c-shelf .back{font:inherit;font-weight:650;min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.c-shelf .back:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 ::view-transition-group(pick-art),::view-transition-group(pick-name){animation-duration:380ms;animation-timing-function:cubic-bezier(.77,0,.175,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:1ms!important}}
 </style>
-<section class="c-pick" aria-label="Maps in the show"></section>
+<section class="c-shelf" aria-label="Maps in the show"></section>
 <script type="module">
 const works = [['Kosi, 1770', 'M0 90C40 60 60 120 100 80S170 40 200 70', 'The river has moved 120 kilometres west since this was drawn.'], ['Thames, 1658', 'M0 40C60 40 50 110 100 100S140 50 200 90', 'Four of the wharves named here are now a school.'], ['Mississippi, 1944', 'M20 0C120 30 20 60 110 80S60 130 160 150', 'Every colour is a course it used to take.']];
-const root = document.querySelector('.c-pick'), art = (i) => `<span class="art" data-art="${i}"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="${works[i][1]}" fill="none" stroke="currentColor" stroke-width="14"/></svg></span>`;
+const root = document.querySelector('.c-shelf'), art = (i) => `<span class="art" data-art="${i}"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="${works[i][1]}" fill="none" stroke="currentColor" stroke-width="14"/></svg></span>`;
 const list = () => { root.innerHTML = `<ul>${works.map((w, i) => `<li><button data-i="${i}">${art(i)}<span class="name" data-name="${i}">${w[0]}</span></button></li>`).join('')}</ul>`; };
 const one = (i) => { root.innerHTML = `<div class="one">${art(i)}<div><h3 tabindex="-1" data-name="${i}">${works[i][0]}</h3><p>${works[i][2]}</p><button class="back" data-back="${i}">All maps</button></div></div>`; };
 // Only the pair that travels is named, and only while it travels.
