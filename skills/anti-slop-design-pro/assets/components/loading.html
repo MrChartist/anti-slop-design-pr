@@ -8,11 +8,12 @@ keys: the region says when it is busy; retry is a button
 -->
 <style>
 .c-load{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
-.c-load .in{display:grid;gap:clamp(20px,4cqi,56px);align-items:center;padding:clamp(20px,5cqi,56px) clamp(14px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(120% 90% at 0 0,color-mix(in oklab,var(--accent) 17%,var(--ground)),var(--well) 70%)}
+.c-load .in{display:grid;gap:clamp(20px,4cqi,56px);align-items:center;padding:clamp(20px,5cqi,56px) clamp(14px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#000}
+.c-load .in>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.c-load .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(96deg,rgb(16 20 28/.74),rgb(16 20 28/.42) 55%,rgb(16 20 28/.3))}
 @container (min-width:46rem){.c-load .in{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
 .c-load h2{margin:0;font:var(--display-weight) clamp(4rem,13cqi,7.5rem)/.9 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
-.c-load .of{margin:12px 0 26px;font-weight:500;color:var(--muted);max-width:26ch}
-.c-load [role=region]{min-height:15.75rem;padding:clamp(6px,1.4cqi,12px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-load .of{margin:12px 0 26px;font-weight:500;color:#fff;max-width:26ch}
+.c-load [role=region]{min-height:15.75rem;padding:clamp(6px,1.4cqi,12px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-load ul{list-style:none;margin:0;padding:0}
 .c-load li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;height:5rem;padding:0 clamp(8px,2cqi,16px)}
 .c-load li+li{border-top:1px solid color-mix(in oklab,var(--ink) 8%,#0000)}
@@ -28,12 +29,12 @@ keys: the region says when it is busy; retry is a button
 .c-load button:active{scale:.96;box-shadow:var(--soft-down)}
 @media (hover:hover){.c-load button:hover{box-shadow:var(--soft-over)}}
 .c-load .msg button{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);padding:0 1.6em;min-height:48px}
-.c-load .try{display:flex;flex-wrap:wrap;gap:10px}
+.c-load .try{display:flex;flex-wrap:wrap;gap:10px}.c-load .try button{background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-load .try button:focus-visible{outline-color:#fff}
 .c-load button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (forced-colors:active){.c-load li i,.c-load button{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-load li i{animation:none}.c-load button{transition:none}}
 </style>
-<div class="c-load"><div class="in">
+<div class="c-load"><div class="in"><img src="pictures/place-27.webp" alt="">
   <div><h2>16:00</h2><p class="of">The Alder Street truck. What goes on it, as the warehouse has it now.</p>
     <div class="try" role="group" aria-label="Try each state"><button type="button" data-t="ok">Load</button><button type="button" data-t="none">Load nothing</button><button type="button" data-t="bad">Fail</button></div></div>
   <div role="region" aria-label="Orders for the 16:00 truck" aria-live="polite"></div>

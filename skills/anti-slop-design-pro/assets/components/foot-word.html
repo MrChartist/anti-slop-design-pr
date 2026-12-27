@@ -13,7 +13,9 @@ keys: the links in reading order; the name is text, not a button
 .c-fword ul{list-style:none;margin:0;padding:0}.c-fword a{display:inline-flex;align-items:center;min-height:44px;color:rgb(255 255 255/.86);font-weight:500;text-decoration:none;overflow-wrap:anywhere}.c-fword a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
 @media (hover:hover){.c-fword a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}}
 /* Half of it lit, from above and to the right, with the ground's own light under it */
-.c-fword .moon{position:absolute;z-index:-1;left:50%;bottom:-15cqi;width:44cqi;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(112deg,#0000 46%,oklch(from var(--accent) .92 .05 h) 54%) ,oklch(from var(--accent) .3 min(c,.09) h);box-shadow:inset -1cqi 1cqi 3cqi rgb(255 255 255/.4),0 0 12cqi oklch(from var(--accent) .7 min(c,.12) h/.4)}
+.c-fword .moon{position:absolute;z-index:-1;left:50%;bottom:-15cqi;width:44cqi;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(112deg,#0000 46%,oklch(from var(--accent) .92 .05 h) 54%) ,oklch(from var(--accent) .3 min(c,.09) h);box-shadow:inset -1cqi 1cqi 3cqi rgb(255 255 255/.4)}
+/* The glow is a gradient that runs out by itself. A shadow this wide is cut off square. */
+.c-fword .moon::before{content:"";position:absolute;inset:-62%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#0000 44%,oklch(from var(--accent) .7 min(c,.12) h/.42) 45%,oklch(from var(--accent) .7 min(c,.12) h/.16) 66%,#0000)}
 .c-fword .word{display:flex;justify-content:space-between;margin:clamp(72px,15cqi,150px) 0 0;padding:0 clamp(16px,3cqi,32px);font:var(--display-weight) 20cqi/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:0;white-space:nowrap;text-box:trim-both cap alphabetic;text-shadow:0 .02em .1em oklch(from var(--accent) .2 min(c,.08) h/.5)}
 .c-fword .word span{display:block;margin-bottom:.05em}
 @container (min-width:48rem){.c-fword .top{grid-template-columns:minmax(0,1.9fr) minmax(0,.7fr) minmax(0,1.3fr) minmax(0,.8fr)}.c-fword .top p{grid-column:auto}}

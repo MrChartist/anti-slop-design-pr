@@ -29,16 +29,16 @@ keys: the filters are buttons that are on or off; the way out is one button and 
 .c-find-none .asked [aria-pressed=true]::before{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;rotate:42deg;translate:0 -2px}
 .c-find-none .out{display:grid;justify-items:center;gap:16px;width:100%;animation:c-find-none-in .24s var(--ease-out)}
 @keyframes c-find-none-in{from{opacity:0;translate:0 8px}}
-.c-find-none .lens{position:relative;width:128px;height:128px;margin-top:8px;border-radius:50%;background:var(--well);box-shadow:var(--well-edge)}
-.c-find-none .lens svg{position:absolute;inset:32px;width:64px;height:64px;stroke-width:1.2;color:var(--muted)}
 .c-find-none h3{margin:0;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-find-none .why{margin:-8px 0 0;max-width:34ch;color:var(--muted);font-weight:500;text-wrap:balance}
-.c-find-none .near{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;width:100%;margin:0;padding:8px;text-align:left;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;line-height:1.35}
-.c-find-none .near img{width:88px;height:88px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
-.c-find-none .near small{display:block;font-weight:500;color:var(--muted)}
-.c-find-none .near em{font-style:normal;color:var(--wrong)}
+.c-find-none .near{position:relative;display:block;width:100%;margin:0;aspect-ratio:16/10;overflow:hidden;text-align:left;border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:var(--soft-edge);font-weight:600;line-height:1.35}
+.c-find-none .near img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-find-none .near>span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:10px 18px 12px;border-radius:var(--r-s);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-find-none .near small{display:block;font-weight:500}
+.c-find-none .near em{display:inline-flex;align-items:center;gap:6px;margin-left:.6em;font-style:normal;font-weight:600}
+.c-find-none .near em::before{content:"";width:.62em;height:.62em;background:linear-gradient(45deg,#0000 42%,currentColor 42% 58%,#0000 58%),linear-gradient(-45deg,#0000 42%,currentColor 42% 58%,#0000 58%)}
 .c-find-none .found{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:12px}
-.c-find-none .found .near{display:grid}
+.c-find-none .found .near{aspect-ratio:auto;height:clamp(9rem,42cqi,13rem)}
 @media (prefers-reduced-motion:reduce){.c-find-none *,.c-find-none *::before,.c-find-none *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-find-none :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-find-none .asked [aria-pressed=true]{background:Highlight;color:HighlightText}.c-find-none .asked button{border:1px solid ButtonText}}
@@ -53,19 +53,19 @@ keys: the filters are buttons that are on or off; the way out is one button and 
 </section>
 <script type="module">
 // Sample huts: [name, price, what is true of it, picture]. Each wish says how a hut misses it.
-const HUTS = [['Jetty hut', 74, 'water dog', 'pictures/place-1.webp'], ['Round lake', 58, 'water stove', 'pictures/place-3.webp'], ['Last hut', 32, 'stove dog', 'pictures/place-18.webp']];
+const HUTS = [['Jetty hut', 74, 'water dog', 'pictures/sea-3.webp'], ['Round lake', 58, 'water stove', 'pictures/place-3.webp'], ['Last hut', 32, 'stove dog', 'pictures/place-18.webp']];
 const WISH = [['By the water', (h) => h[2].includes('water'), () => 'not by the water'], ['With a stove', (h) => h[2].includes('stove'), () => 'no stove'], ['Dog comes too', (h) => h[2].includes('dog'), () => 'no dogs'], ['Under €50', (h) => h[1] < 50, (h) => `€${h[1] - 49} over`]];
 for (const r of document.querySelectorAll('.c-find-none')) {
   const asked = r.querySelector('.asked'), out = r.querySelector('.out'), live = r.querySelector('[role=status]'), on = new Set([0, 1, 3]);
   asked.innerHTML = WISH.map((w, i) => `<button type="button" value="${i}">${w[0]}</button>`).join('');
-  const fits = (h, set) => [...set].every((i) => WISH[i][1](h)), card = (h, note) => `<img src="${h[3]}" alt=""><span>${h[0]}<small>€${h[1]} a night${note ? `. <em>${note}</em>` : ''}</small></span>`;
+  const fits = (h, set) => [...set].every((i) => WISH[i][1](h)), card = (h, note) => `<img src="${h[3]}" alt=""><span>${h[0]}<small>€${h[1]} a night${note ? ` <em>${note}</em>` : ''}</small></span>`;
   const show = () => {
     for (const b of asked.children) b.setAttribute('aria-pressed', on.has(+b.value));
     const l = HUTS.filter((h) => fits(h, on)); out.getAnimations().forEach((x) => { x.currentTime = 0; x.play(); });
     if (l.length) { out.innerHTML = `<h3>${l.length === 1 ? 'One hut fits' : `${l.length} huts fit`}</h3><ul class="found">${l.map((h) => `<li class="near">${card(h)}</li>`).join('')}</ul>`; live.textContent = out.querySelector('h3').textContent; return; }
     // The one wish whose going brings most back, and the hut that misses fewest.
     const drop = [...on].map((i) => [i, HUTS.filter((h) => fits(h, [...on].filter((k) => k !== i))).length]).sort((x, y) => y[1] - x[1])[0], miss = (h) => [...on].filter((i) => !WISH[i][1](h)), near = drop[1] ? HUTS.find((h) => fits(h, [...on].filter((k) => k !== drop[0]))) : [...HUTS].sort((x, y) => miss(x).length - miss(y).length)[0];
-    out.innerHTML = `<span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4M8.500 11h5"/></svg></span><h3>No hut is all of that</h3><p class="why">${drop[1] ? `Without “${WISH[drop[0]][0]}” there ${drop[1] === 1 ? 'is one' : `are ${drop[1]}`}.` : 'No single wish is to blame. Take off more than one.'}</p><p class="near">${card(near, miss(near).map((i) => WISH[i][2](near)).join(', '))}</p><button type="button" class="go">${drop[1] ? `Drop “${WISH[drop[0]][0]}” and see ${drop[1]}` : 'Clear every wish'}</button>`;
+    out.innerHTML = `<h3>No hut is all of that</h3><p class="why">${drop[1] ? `Without “${WISH[drop[0]][0]}” there ${drop[1] === 1 ? 'is one' : `are ${drop[1]}`}.` : 'No single wish is to blame. Take off more than one.'}</p><p class="near">${card(near, miss(near).map((i) => WISH[i][2](near)).join(', '))}</p><button type="button" class="go">${drop[1] ? `Drop “${WISH[drop[0]][0]}” and see ${drop[1]}` : 'Clear every wish'}</button>`;
     out.querySelector('.go').onclick = () => { if (drop[1]) on.delete(drop[0]); else on.clear(); show(); asked.children[drop[0]].focus({ preventScroll: true }); };
     live.textContent = `No hut is all of that. ${out.querySelector('.why').textContent}`;
   };

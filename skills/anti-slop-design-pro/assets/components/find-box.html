@@ -5,7 +5,7 @@ use: the way into anything with names: places, films, orders
 not: a list short enough to read; or filtering what is already in view, which needs no button
 motion: recent searches open under the box in 200ms; the glass is still
 keys: Enter searches, arrows walk the recent ones, Escape closes them and then clears
-picture: a lake ringed by pine forest
+picture: place-23.webp, fog between autumn trees, calm enough to hold a headline
 -->
 <style>
 .c-find-box{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
@@ -62,7 +62,7 @@ picture: a lake ringed by pine forest
 @media (forced-colors:active){.c-find-box .box,.c-find-box .recent,.c-find-box .got li{border:1px solid ButtonText}}
 </style>
 <section class="c-find-box" aria-label="Find a place to stay">
-  <div class="hero"><img src="pictures/place-3.webp" alt="A turquoise lake ringed by pine forest">
+  <div class="hero"><img src="pictures/place-23.webp" alt="Fog lying between autumn trees">
     <h2>Where to, this weekend?</h2>
     <form class="big" role="search"><div class="box"><input type="search" aria-label="Search places" placeholder="A lake, a hut, a town" autocomplete="off" enterkeyhint="search"><button type="button" class="ico mic" aria-label="Say it" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button><button class="go" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg></button></div>
       <div class="recent" hidden><p>Recent<button type="button" class="forget">Forget them</button></p><ul></ul></div></form>

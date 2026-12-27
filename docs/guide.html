@@ -9881,7 +9881,7 @@ for (const [z, s] of [...document.querySelectorAll('.c-sec-code')].entries()) {
 .c-foot :is(h2,h3,p,ul){margin:0;padding:0}.c-foot ul{list-style:none}
 .c-foot .blocks{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,2cqi,24px);padding:clamp(8px,1.2cqi,14px)}
 .c-foot .ask{position:relative;isolation:isolate;display:grid;align-content:end;justify-items:start;gap:14px;min-height:27rem;padding:clamp(20px,3cqi,34px);border-radius:calc(var(--r-l)*.76);corner-shape:var(--corner);overflow:hidden}
-.c-foot .ask img{position:absolute;inset:0;z-index:-2;top:-46%;width:100%;height:146%;object-fit:cover;object-position:16% 50%}.c-foot .ask::after{content:"";position:absolute;inset:16% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(6 20 22/.86) 62%)}
+.c-foot .ask img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:40% 50%}.c-foot .ask::after{content:"";position:absolute;inset:16% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(3 28 40/.8) 66%)}
 .c-foot h2{max-width:11ch;font:var(--display-weight) clamp(2.3rem,5cqi,3.5rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-foot .ask p{max-width:38ch;font-weight:500;line-height:1.5;text-wrap:pretty}
 .c-foot .do{display:grid;place-items:center;min-height:56px;margin-top:8px;padding:0 26px;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,#e2ebeb);color:#0f2223;font-weight:600;text-decoration:none;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 14px 30px -12px rgb(0 0 0/.8);transition:scale .35s var(--spring)}.c-foot .do:active{scale:.96}
@@ -9903,7 +9903,7 @@ for (const [z, s] of [...document.querySelectorAll('.c-sec-code')].entries()) {
 </style>
 <footer class="c-foot">
   <div class="blocks">
-    <div class="ask"><img src="../skills/anti-slop-design-pro/assets/pictures/place-1.webp" alt="Two red canoes on a wooden jetty, mountains in cloud behind the lake">
+    <div class="ask"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-1.webp" alt="Surf running up a beach, seen from straight above">
       <h2>What if the wind gets up?</h2>
       <p>We look at the forecast at seven each morning. If it is too much for a small boat we ring you before eight, and you take another day or your money back.</p>
       <a class="do" href="#/book">Choose a day and a boat</a>
@@ -9954,7 +9954,9 @@ for (const r of document.querySelectorAll('.c-foot .reach')) {
 .c-fword ul{list-style:none;margin:0;padding:0}.c-fword a{display:inline-flex;align-items:center;min-height:44px;color:rgb(255 255 255/.86);font-weight:500;text-decoration:none;overflow-wrap:anywhere}.c-fword a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
 @media (hover:hover){.c-fword a:hover{color:#fff;text-decoration:underline;text-underline-offset:.3em}}
 /* Half of it lit, from above and to the right, with the ground's own light under it */
-.c-fword .moon{position:absolute;z-index:-1;left:50%;bottom:-15cqi;width:44cqi;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(112deg,#0000 46%,oklch(from var(--accent) .92 .05 h) 54%) ,oklch(from var(--accent) .3 min(c,.09) h);box-shadow:inset -1cqi 1cqi 3cqi rgb(255 255 255/.4),0 0 12cqi oklch(from var(--accent) .7 min(c,.12) h/.4)}
+.c-fword .moon{position:absolute;z-index:-1;left:50%;bottom:-15cqi;width:44cqi;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(112deg,#0000 46%,oklch(from var(--accent) .92 .05 h) 54%) ,oklch(from var(--accent) .3 min(c,.09) h);box-shadow:inset -1cqi 1cqi 3cqi rgb(255 255 255/.4)}
+/* The glow is a gradient that runs out by itself. A shadow this wide is cut off square. */
+.c-fword .moon::before{content:"";position:absolute;inset:-62%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#0000 44%,oklch(from var(--accent) .7 min(c,.12) h/.42) 45%,oklch(from var(--accent) .7 min(c,.12) h/.16) 66%,#0000)}
 .c-fword .word{display:flex;justify-content:space-between;margin:clamp(72px,15cqi,150px) 0 0;padding:0 clamp(16px,3cqi,32px);font:var(--display-weight) 20cqi/.8 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:0;white-space:nowrap;text-box:trim-both cap alphabetic;text-shadow:0 .02em .1em oklch(from var(--accent) .2 min(c,.08) h/.5)}
 .c-fword .word span{display:block;margin-bottom:.05em}
 @container (min-width:48rem){.c-fword .top{grid-template-columns:minmax(0,1.9fr) minmax(0,.7fr) minmax(0,1.3fr) minmax(0,.8fr)}.c-fword .top p{grid-column:auto}}
@@ -10027,12 +10029,17 @@ for (const r of document.querySelectorAll('.c-fall')) {
 </div></article>
 <article class="g-part" id="part-foot-question"><div class="g-note"><h3>The last question</h3><p>For help pages, guides, anything people came to with a question; the page ends by asking whether it worked.</p><p><b>Not for</b> a survey, stars, or a question nobody reads the answers to.</p><p><b>Moves:</b> the side you choose takes the whole width on a spring, 480ms, and carries what comes next.</p><button type="button" class="g-take" data-take="antislop component foot-question">Copy the command</button></div><div class="g-live">
 <style>
-.c-flast{--deep:oklch(from var(--accent) .27 min(c,.09) h);container-type:inline-size;padding:clamp(10px,1.4cqi,16px);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),var(--accent) 9%);color:var(--ink);font-family:var(--font-body)}
-.c-flast .q{margin:0;padding:clamp(26px,5cqi,60px) 12px clamp(26px,4.4cqi,52px);text-align:center;font:var(--display-weight) clamp(2.6rem,9cqi,6.4rem)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
-.c-flast .two{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .48s var(--spring);min-height:clamp(15rem,34cqi,20rem)}
-.c-flast .two>div{min-width:0;margin:0 clamp(3px,.5cqi,6px);overflow:clip;position:relative;display:grid;border-radius:calc(var(--r-l)*.76);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);transition:margin .48s var(--spring)}.c-flast .two>.no{background:linear-gradient(rgb(255 255 255/.16),#0000 50%),var(--deep);color:#fff}
+.c-flast{--ink:oklch(from var(--accent) .21 .02 h);--deep:oklch(from var(--accent) .3 min(c,.09) h);--pw:calc(100cqi + 34px);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;padding:clamp(10px,1.4cqi,16px);border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:oklch(from var(--accent) .9 .008 90);color:var(--ink);font-family:var(--font-body)}
+/* The kitchen itself. It keeps its shape at every width, so the drop always leaves the tap at the same place. */
+.c-flast .tap{position:absolute;z-index:-1;top:0;left:50%;width:var(--pw);aspect-ratio:3/2;translate:-50% 0;mask:linear-gradient(#000 80%,#0000)}.c-flast .tap img{display:block;width:100%;height:100%;object-fit:cover}.c-flast .tap::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(255 255 255/.5),#0000 46%)}
+.c-flast .tap i{position:absolute;z-index:1;left:51.6%;top:67.6%;width:calc(var(--pw)*.0075);height:calc(var(--pw)*.0105);border-radius:50%/64% 64% 36% 36%;background:linear-gradient(120deg,#fff 30%,oklch(.72 .03 235));box-shadow:0 0 0 .5px rgb(40 60 70/.4);opacity:0;animation:c-flast-drip 1.9s .6s 4 cubic-bezier(.6,0,.9,.5)}@keyframes c-flast-drip{0%{opacity:1;scale:.2}45%{opacity:1;scale:1;translate:0 0}72%{opacity:1;scale:.9 1.25;translate:0 calc(var(--pw)*.103)}73%,to{opacity:0;translate:0 calc(var(--pw)*.103)}}
+/* Say it has stopped, and it has. */
+.c-flast:has(.yes-on) .tap i{animation:none}
+.c-flast .q{box-sizing:border-box;min-height:calc(var(--pw)*.55);margin:0;padding:clamp(26px,4cqi,48px) 12px 26px;text-align:center;font:var(--display-weight) clamp(2.6rem,9cqi,6.4rem)/.98 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-flast .two{display:grid;grid-template-columns:1fr 1fr;transition:grid-template-columns .48s var(--spring);min-height:clamp(10rem,19cqi,13rem)}
+.c-flast .two>div{min-width:0;margin:0 clamp(3px,.5cqi,6px);overflow:clip;position:relative;display:grid;border-radius:calc(var(--r-l)*.76);corner-shape:var(--corner);background:linear-gradient(#fff,rgb(255 255 255/.93));box-shadow:inset 0 1px 0 #fff,inset 0 -2px 5px rgb(0 0 0/.07),0 1px 2px rgb(0 0 0/.16),0 22px 34px -18px rgb(0 0 0/.45);transition:margin .48s var(--spring)}.c-flast .two>.no{background:linear-gradient(rgb(255 255 255/.16),#0000 50%),var(--deep);color:#fff}
 .c-flast .yes-on>.no,.c-flast .no-on>.yes{margin:0;visibility:hidden}
-.c-flast .two button.pick{display:grid;place-items:center;padding:20px;border:0;border-radius:inherit;corner-shape:inherit;background:none;color:inherit;font:var(--display-weight) clamp(3.4rem,12cqi,8rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);cursor:pointer;transition:scale .35s var(--spring)}
+.c-flast .two button.pick{display:grid;place-items:center;padding:20px;border:0;border-radius:inherit;corner-shape:inherit;background:none;color:inherit;font:var(--display-weight) clamp(3.2rem,9.5cqi,6.6rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);cursor:pointer;transition:scale .35s var(--spring)}
 .c-flast .pick:focus-visible{outline:4px solid currentColor;outline-offset:-12px}.c-flast .pick:active{scale:.94}@media (hover:hover){.c-flast .two>div:has(.pick:hover){filter:brightness(1.04)}}
 .c-flast .yes-on{grid-template-columns:1fr 0fr}.c-flast .no-on{grid-template-columns:0fr 1fr}
 .c-flast .then{display:grid;gap:20px;align-content:center;padding:clamp(22px,4.4cqi,48px);min-width:min(84cqi,20rem)}.c-flast .two [hidden]{display:none!important}
@@ -10041,9 +10048,11 @@ for (const r of document.querySelectorAll('.c-fall')) {
 .c-flast .send{height:56px;padding:0 28px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));color:var(--deep);box-shadow:0 12px 24px -12px #000;font:600 1.0625rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-flast .send:active{scale:.96}
 .c-flast .back{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1rem var(--font-body);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}.c-flast :is(input,.send,.back):focus-visible{outline:3px solid currentColor;outline-offset:3px}.c-flast .send:focus-visible{outline-color:#fff}
 .c-flast .base{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;padding:18px 12px 10px;font-weight:500}.c-flast .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-align:center;text-decoration-color:var(--muted);text-underline-offset:.3em}.c-flast .base a:focus-visible{outline:3px solid currentColor;border-radius:10px}
-@media (prefers-reduced-motion:reduce){.c-flast .two,.c-flast .two>div,.c-flast button{transition:none!important}}
+@container (max-width:40rem){.c-flast :is(.tap,.q){--pw:156cqi}.c-flast .q{padding-top:22px}}
+@media (prefers-reduced-motion:reduce){.c-flast .tap i{animation:none}.c-flast .two,.c-flast .two>div,.c-flast button{transition:none!important}}
 </style>
 <footer class="c-flast">
+  <div class="tap"><img src="../skills/anti-slop-design-pro/assets/pictures/room-4.webp" alt="A white kitchen, the tap standing in front of a bright window"><i aria-hidden="true"></i></div>
   <h2 class="q">Is the tap still dripping?</h2>
   <div class="two">
     <div class="yes"><button type="button" class="pick" data-on="yes">No</button><div class="then" hidden><p tabindex="-1">Good. Keep the old washer; the next one is the same size.</p><button type="button" class="back">It started again</button></div></div>
@@ -10654,7 +10663,9 @@ for (const r of document.querySelectorAll('.c-ggraph')) {
 <style>
 .c-gsky{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--f:#fff;min-height:clamp(38rem,66cqi,46rem);display:grid;align-content:space-between;padding:clamp(18px,3cqi,32px);color:var(--f);background:linear-gradient(var(--a),var(--b) 56%,var(--c) 80%)}
 .c-gsky canvas{position:absolute;inset:0 0 20%;z-index:-4;width:100%;height:80%;opacity:var(--st,0)}
-.c-gsky .sun{position:absolute;z-index:-4;left:var(--sx);top:var(--sy);width:clamp(60px,9cqi,96px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fff 30%,var(--sc) 72%);box-shadow:0 0 50px 8px color-mix(in oklab,var(--sc) 60%,#0000),0 0 220px 90px color-mix(in oklab,var(--sc) 36%,#0000)}
+.c-gsky .sun{position:absolute;z-index:-4;left:var(--sx);top:var(--sy);width:clamp(60px,9cqi,96px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fff 30%,var(--sc) 72%)}
+/* The glow is a gradient that runs out by itself. A shadow this wide is cut off square. */
+.c-gsky .sun::before{content:"";position:absolute;inset:-300%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--sc) 74%,#0000) 12%,color-mix(in oklab,var(--sc) 42%,#0000) 24%,color-mix(in oklab,var(--sc) 18%,#0000) 48%,color-mix(in oklab,var(--sc) 5%,#0000) 76%,#0000)}
 .c-gsky .land{position:absolute;inset:auto 0 17%;z-index:-3;height:auto;width:100%;overflow:hidden;filter:brightness(var(--li)) sepia(var(--wa)) saturate(calc(1 + var(--wa)*.9))}.c-gsky .land img{display:block;width:104%;margin:0 0 -3.300cqi -2%;max-width:none;clip-path:inset(0 1% 9% 1%)}
 /* The lake: the same mountain once more, turned over, and the sky lying on it */
 .c-gsky .lake{position:absolute;inset:83% 0 0;z-index:-3;overflow:hidden;background:linear-gradient(var(--c),var(--b) 60%,var(--a))}.c-gsky .lake img{position:absolute;left:-2%;top:-1px;width:104%;max-width:none;transform:scaleY(-1);transform-origin:50% 50%;translate:0 -8.500%;opacity:.8;filter:blur(1.5px) brightness(calc(var(--li)*.8)) sepia(var(--wa))}
@@ -10662,7 +10673,7 @@ for (const r of document.querySelectorAll('.c-ggraph')) {
 .c-gsky .haze{position:absolute;inset:52% 0 14%;z-index:-3;background:linear-gradient(#0000,color-mix(in oklab,var(--c) 52%,#0000) 90%,#0000)}
 .c-gsky::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(rgb(0 0 0/.22),rgb(0 0 0/.1) 44%,#0000 60%)}
 .c-gsky h2{margin:0;font:var(--display-weight) var(--text-3)/1.3 var(--font-display);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.36)}.c-gsky h2 b{display:block;font:var(--display-weight) clamp(5rem,22cqi,15rem)/.82 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;margin:0 0 .1em -.04em;text-shadow:0 2px 40px rgb(0 0 0/.16)}
-.c-gsky h2 small{font-size:.24em;letter-spacing:0}
+.c-gsky h2 small{margin-left:-.5em;font-size:.24em;letter-spacing:0}
 .c-gsky form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;margin:0;padding:6px 6px 6px 22px;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-gsky input{appearance:none;width:100%;height:48px;margin:0;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.5)) 50%/100% 4px no-repeat;color:inherit;cursor:pointer}.c-gsky input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(#fff,#e6e6ea);box-shadow:0 2px 9px rgb(0 0 0/.5)}.c-gsky input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
 .c-gsky button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:54px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring);min-height:48px;border-radius:99px;background:linear-gradient(#fff,#ececee);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12)}.c-gsky button:active{scale:.965}.c-gsky form :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:99px}
 @container (max-width:40rem){.c-gsky :is(.land,.lake img){width:190%;left:-45%;right:auto}.c-gsky .land img{width:100%;margin:0 0 -6cqi}}
@@ -10866,11 +10877,12 @@ for (const s of document.querySelectorAll('.c-gnear')) {
 <article class="g-part" id="part-loading"><div class="g-note"><h3>Waiting, empty, broken, there</h3><p>For anything that arrives later.</p><p><b>Not for</b> under a fifth of a second; show nothing.</p><p><b>Moves:</b> a slow pulse on shapes that match what is coming, one row after the next; content replaces it without a jump.</p><button type="button" class="g-take" data-take="antislop component loading">Copy the command</button></div><div class="g-live">
 <style>
 .c-load{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
-.c-load .in{display:grid;gap:clamp(20px,4cqi,56px);align-items:center;padding:clamp(20px,5cqi,56px) clamp(14px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(120% 90% at 0 0,color-mix(in oklab,var(--accent) 17%,var(--ground)),var(--well) 70%)}
+.c-load .in{display:grid;gap:clamp(20px,4cqi,56px);align-items:center;padding:clamp(20px,5cqi,56px) clamp(14px,4.4cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#000}
+.c-load .in>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.c-load .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(96deg,rgb(16 20 28/.74),rgb(16 20 28/.42) 55%,rgb(16 20 28/.3))}
 @container (min-width:46rem){.c-load .in{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
 .c-load h2{margin:0;font:var(--display-weight) clamp(4rem,13cqi,7.5rem)/.9 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
-.c-load .of{margin:12px 0 26px;font-weight:500;color:var(--muted);max-width:26ch}
-.c-load [role=region]{min-height:15.75rem;padding:clamp(6px,1.4cqi,12px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-load .of{margin:12px 0 26px;font-weight:500;color:#fff;max-width:26ch}
+.c-load [role=region]{min-height:15.75rem;padding:clamp(6px,1.4cqi,12px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--plate);box-shadow:var(--plate-edge)}
 .c-load ul{list-style:none;margin:0;padding:0}
 .c-load li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;height:5rem;padding:0 clamp(8px,2cqi,16px)}
 .c-load li+li{border-top:1px solid color-mix(in oklab,var(--ink) 8%,#0000)}
@@ -10886,12 +10898,12 @@ for (const s of document.querySelectorAll('.c-gnear')) {
 .c-load button:active{scale:.96;box-shadow:var(--soft-down)}
 @media (hover:hover){.c-load button:hover{box-shadow:var(--soft-over)}}
 .c-load .msg button{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);padding:0 1.6em;min-height:48px}
-.c-load .try{display:flex;flex-wrap:wrap;gap:10px}
+.c-load .try{display:flex;flex-wrap:wrap;gap:10px}.c-load .try button{background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-load .try button:focus-visible{outline-color:#fff}
 .c-load button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (forced-colors:active){.c-load li i,.c-load button{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-load li i{animation:none}.c-load button{transition:none}}
 </style>
-<div class="c-load"><div class="in">
+<div class="c-load"><div class="in"><img src="../skills/anti-slop-design-pro/assets/pictures/place-27.webp" alt="">
   <div><h2>16:00</h2><p class="of">The Alder Street truck. What goes on it, as the warehouse has it now.</p>
     <div class="try" role="group" aria-label="Try each state"><button type="button" data-t="ok">Load</button><button type="button" data-t="none">Load nothing</button><button type="button" data-t="bad">Fail</button></div></div>
   <div role="region" aria-label="Orders for the 16:00 truck" aria-live="polite"></div>
@@ -10938,10 +10950,10 @@ for (const root of document.querySelectorAll('.c-load')) {
 <div class="c-nearly"><div class="page">
   <header><h2>Five places to sleep by water</h2><button type="button" class="again">See them come in again</button></header>
   <ul>
-  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAwABABoJYwCdAEWPaGmtQuAAP7c6O8kHukichSYcZQi0yN3VFFtmaLKTBkxvB7hCegmdn3n8qN9AVtNrAAA)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/place-1.webp" alt="Red kayaks on a jetty under mountains" width="1180" height="860"></div><figcaption>Jetty hut</figcaption></figure></li>
-  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAwABABoJZQAAcj/shwA/mqoGURReX83xqbdiPjjGZiM2jWlPge1MvXKIkRrbbm3MJMhLlZP2GJortMHCrrfL3RfYBAA)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/place-5.webp" alt="A boathouse on a lake under grey mountains" width="1180" height="860"></div><figcaption>The boathouse</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwABMB4JQBWACHXHBV+yAD+7VBcfWTCjs9R/YUz4fd2gEN1B93gfPaOZtxwOcVik3g90WMKeRaI3vqIbzugAAA=)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/sea-3.webp" alt="A long jetty reaching out over a still lake" width="960" height="640"></div><figcaption>Jetty hut</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAwABMB4JZACsAEWT+6WxMAA9kcyE9wub5obbX1k63P/IZpggOR/QiUBKR5CuOZifCPUqFDLvK6ga1fopkAA)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/place-24.webp" alt="A turquoise cove between dark rocks" width="960" height="640"></div><figcaption>The cove</figcaption></figure></li>
   <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAwABABoJQBOgBojVzBeMPIQAPJfS4K27Cgc4NO9VBjOwgtf346TncWA6nM85RXLa5vG4IYAmNPSZMHfAAAA)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/place-3.webp" alt="A round turquoise lake in a forest" width="1180" height="860"></div><figcaption>Round lake</figcaption></figure></li>
-  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAwABABoJQBOgB7FOLIF3ADb/9pxCvStWFhkNY9vWmrScJYBktIZIo9BrTPgk6imTDwh9znVKogdnuCymJ5VAdkJhrmY5FXUIGRXmTIAAA==)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/place-2.webp" alt="Dunes under a wide sky" width="1180" height="860"></div><figcaption>The dunes</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAwABMB4JbACdADaxpib98AA/iXbBTJMKWeF5LUFEBFhntWOb4Llqo5Jk09/+QnyP5v0PoCAAA==)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/place-12.webp" alt="A stone arch at the end of a long beach" width="960" height="640"></div><figcaption>The arch</figcaption></figure></li>
   <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwABABoJZAAAuMXNLwUAAD+TST1Lp6DrGH5+h6PSxLyBbYDKXSf/My2NKOQs1HD8DeKVXiW/fS7oAMTdGBAAAA=)"><img data-src="../skills/anti-slop-design-pro/assets/pictures/place-7.webp" alt="A still lake at dusk" width="1180" height="860"></div><figcaption>Matheson</figcaption></figure></li></ul>
 </div></div>
 <script type="module">
@@ -11278,13 +11290,13 @@ for (const r of document.querySelectorAll('.c-offline')) {
 @container (min-width:46rem){.c-wait-pull .scene{grid-template-columns:minmax(0,1fr) minmax(0,25rem);align-items:center}}
 .c-wait-pull h2{margin:8px 6px 14px;font:var(--display-weight) clamp(2.4rem,7cqi,4.6rem)/.98 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 30px rgb(0 0 0/.35)}
 .c-wait-pull .intro p{margin:0 6px;max-width:30ch;font-weight:500;text-shadow:0 1px 12px rgb(0 0 0/.6)}
-.c-wait-pull .panel{min-width:0;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-wait-pull .panel{min-width:0;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);--ink:var(--glass-ink);--muted:color-mix(in oklab,var(--glass-ink) 86%,#0000);--soft:rgb(255 255 255/.17);--soft-edge:inset 0 1px 0 rgb(255 255 255/.34),inset 0 0 0 .5px rgb(255 255 255/.16),0 5px 12px -6px rgb(0 0 0/.4);--soft-over:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.3);--soft-down:inset 0 2px 7px rgb(0 0 0/.4);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-wait-pull .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 14px 12px 22px}
 .c-wait-pull .head p{margin:0;font-weight:600;letter-spacing:-.01em}.c-wait-pull .head small{display:block;font-weight:500;color:var(--muted);font-size:.8125rem;font-variant-numeric:tabular-nums}
 .c-wait-pull button{min-height:44px;padding:0 1.2em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}
 .c-wait-pull button:active{scale:.96;box-shadow:var(--soft-down)}.c-wait-pull button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover){.c-wait-pull button:hover{box-shadow:var(--soft-over)}}
-.c-wait-pull .well{position:relative;height:27rem;margin:0 6px 6px;overflow:clip;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-wait-pull .well{position:relative;height:27rem;margin:0 6px 6px;overflow:clip;border-radius:var(--r-m);corner-shape:var(--corner);background:rgb(0 0 0/.16)}
 .c-wait-pull .why{position:absolute;inset:0 0 auto;height:var(--y,0px);display:flex;align-items:center;justify-content:center;gap:10px;overflow:clip;font-weight:600;font-size:.875rem;color:var(--muted)}
 .c-wait-pull .why svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;rotate:calc(var(--p,0)*270deg - 90deg)}.c-wait-pull .why circle:first-child{opacity:.18}.c-wait-pull .why circle+circle{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p,0)*.82)}
 .c-wait-pull .busy .why svg{animation:c-wait-pull-turn .9s linear infinite}
@@ -11292,7 +11304,7 @@ for (const r of document.querySelectorAll('.c-offline')) {
 .c-wait-pull ul{height:100%;margin:0;padding:8px;list-style:none;overflow:auto;overscroll-behavior:contain;translate:0 var(--y,0px);cursor:grab;user-select:none;-webkit-user-select:none;transition:translate .42s var(--spring)}
 .c-wait-pull ul:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .c-wait-pull .held ul{cursor:grabbing;transition:none}.c-wait-pull .why{transition:height .42s var(--spring)}.c-wait-pull .held .why{transition:none}
-.c-wait-pull li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 18px;margin-bottom:8px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--soft-edge);font-weight:600;letter-spacing:-.01em}.c-wait-pull li span{grid-column:1/-1;font-weight:500;color:var(--muted);font-size:.875rem}.c-wait-pull li time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;font-size:.875rem}
+.c-wait-pull li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 18px;margin-bottom:8px;border-radius:var(--r-s);corner-shape:var(--corner);background:rgb(255 255 255/.12);box-shadow:inset 0 1px 0 rgb(255 255 255/.24),inset 0 0 0 .5px rgb(255 255 255/.12);font-weight:600;letter-spacing:-.01em}.c-wait-pull li span{grid-column:1/-1;font-weight:500;color:var(--muted);font-size:.875rem}.c-wait-pull li time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;font-size:.875rem}
 .c-wait-pull li.new{animation:c-wait-pull-in .4s var(--ease-out)}@keyframes c-wait-pull-in{from{opacity:0;translate:0 -20px}}
 @media (forced-colors:active){.c-wait-pull :is(button,li,.well){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-wait-pull :is(ul,.why,button){transition:none}.c-wait-pull li.new,.c-wait-pull .busy .why svg{animation:none}}
@@ -11324,11 +11336,11 @@ for (const r of document.querySelectorAll('.c-wait-pull')) {
   const start = (at) => { if (!busy && ul.scrollTop <= 0) from = at; };
   const move = (at) => { if (from == null) return false; const d = at - from; if (d <= 0 && !y) return false; well.classList.add('held'); set(resist(d)); line.textContent = y >= LINE ? 'Let go to refresh' : 'Pull to refresh'; return true; };
   const end = () => { if (from == null) return; from = null; well.classList.remove('held'); y >= LINE ? refresh() : set(0); };
-  ul.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' || e.button) return; e.preventDefault(); ul.setPointerCapture(e.pointerId); start(e.clientY); });
-  ul.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e.clientY); });
-  for (const t of ['pointerup', 'pointercancel']) ul.addEventListener(t, (e) => { if (e.pointerType !== 'touch') end(); });
+  well.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' || e.button) return; e.preventDefault(); well.setPointerCapture(e.pointerId); start(e.clientY); });
+  well.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e.clientY); });
+  for (const t of ['pointerup', 'pointercancel']) well.addEventListener(t, (e) => { if (e.pointerType !== 'touch') end(); });
   // A finger has to scroll too, so it is only taken over when the list is at its top and going down.
-  ul.addEventListener('touchstart', (e) => start(e.touches[0].clientY), { passive: true }); ul.addEventListener('touchmove', (e) => { if (move(e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false }); ul.addEventListener('touchend', end); ul.addEventListener('touchcancel', end);
+  well.addEventListener('touchstart', (e) => start(e.touches[0].clientY), { passive: true }); well.addEventListener('touchmove', (e) => { if (move(e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false }); well.addEventListener('touchend', end); well.addEventListener('touchcancel', end);
   $('button').onclick = refresh;
 }
 </script>
@@ -11364,16 +11376,24 @@ for (const r of document.querySelectorAll('.c-wait-pull')) {
 <script type="module">
 // The same name always gives the same drawing: the name is turned into a number, and the number into hills, water and a sun.
 const seed = (s) => { let h = 2166136261; for (const c of s.trim().toLowerCase()) h = Math.imul(h ^ c.codePointAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; };
+let n = 0;
 const draw = (el, name) => {
-  const R = seed(name || 'unnamed'), turn = Math.floor(R() * 360), night = R() < .28, col = (l, c, d = 0) => `oklch(from var(--accent) ${l} ${c} calc(h + ${turn + d}))`;
-  const sky = `linear-gradient(${col(night ? .24 : .7, .07)},${col(night ? .5 : .93, .06, 60)} 68%)`;
-  const ridge = (base, rise, n, fill) => { let d = `M0 100V${base.toFixed(1)}`, x = 0, y = base; for (let i = 1; i <= n; i++) { const nx = i / n * 200, ny = base - (R() - .35) * rise; d += `C${(x + 200 / n / 2).toFixed(1)} ${y.toFixed(1)} ${(nx - 200 / n / 2).toFixed(1)} ${ny.toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`; x = nx; y = ny; } return `<path style="fill:${fill}" d="${d}V100Z"/>`; };
-  const sunX = 70 + R() * 60, sunY = 18 + R() * 22, sunR = 6 + R() * 8, water = R() < .55;
-  let g = `<circle cx="${sunX}" cy="${sunY}" r="${sunR}" style="fill:${night ? col(.94, .02) : 'oklch(from var(--accent) .96 .07 88)'}"/>`;
-  g += ridge(54, 62, 3 + Math.floor(R() * 4), col(night ? .42 : .72, .06, 40)) + ridge(62, 46, 4 + Math.floor(R() * 3), col(night ? .37 : .63, .075, 20)) + ridge(68, 30, 3 + Math.floor(R() * 3), col(night ? .32 : .55, .085, -5)) + ridge(water ? 72 : 82, 18, 2 + Math.floor(R() * 3), col(night ? .22 : .4, .085, -30));
-  if (water) { g += `<path style="fill:${col(night ? .3 : .66, .07, 40)}" d="M0 76H200V100H0Z"/>`; for (let i = 0; i < 6; i++) { const w = 6 + R() * 22; g += `<path style="stroke:oklch(from var(--accent) .96 .03 88);stroke-width:.9;stroke-linecap:round;opacity:.7" d="M${(sunX - w / 2 + (R() - .5) * 16).toFixed(1)} ${(79 + i * 3.4).toFixed(1)}h${w.toFixed(1)}"/>`; } }
-  for (let i = Math.floor(R() * 9), x = 30 + R() * 120; i > 0; i--) { const h = 7 + R() * 9, tx = x + (R() - .5) * 46; g += `<path style="fill:${col(night ? .16 : .3, .06, -40)}" d="M${tx.toFixed(1)} ${(78 - h).toFixed(1)}l${(h * .26).toFixed(1)} ${h.toFixed(1)}h-${(h * .52).toFixed(1)}Z"/>`; }
-  el.style.background = sky; el.querySelector('svg')?.remove(); el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`); el.dataset.drawn = `${turn}-${Math.round(sunX * 10)}-${Math.round(sunY * 10)}`;
+  const R = seed(name || 'unnamed'), turn = Math.floor(R() * 360), night = R() < .28, id = `c-fill-${n++}`, col = (l, c, d = 0) => `oklch(from var(--accent) ${l} ${c} calc(h + ${turn + d}))`, stop = (at, c, o = 1) => `<stop offset="${at}" style="stop-color:${c};stop-opacity:${o}"/>`;
+  const sky = [night ? [.2, .06, 0] : [.66, .09, 0], night ? [.36, .07, 40] : [.84, .07, 34], night ? [.56, .08, 70] : [.95, .06, 66]].map((c) => col(...c));
+  const sunX = 74 + R() * 52, sunY = 16 + R() * 20, sunR = night ? 4 + R() * 3 : 5 + R() * 5, water = R() < .6, sun = night ? col(.95, .02) : 'oklch(from var(--accent) .98 .05 88)';
+  // A hillside is five waves on top of each other; the far ones are sharp and pale, the near ones round and dark.
+  const land = (base, rise, wide, sharp) => { const o = Array.from({ length: 5 }, () => R() * 6.283); return (x) => { let y = 0, a = 1, t = 0; o.forEach((p, i) => { const v = Math.sin(x / 200 * wide * 6.283 * 1.93 ** i + p); y += (sharp ? 1 - Math.abs(v) : (v + 1) / 2) * a; t += a; a *= sharp ? .47 : .3; }); return base - rise * y / t; }; };
+  let defs = '', back = '', front = ''; const hill = (f, i, top, low, end = 102) => { let d = `M0 ${end}`; for (let x = 0; x <= 200; x += 1.25) d += `L${x} ${f(x).toFixed(2)}`; defs += `<linearGradient id="${id}-${i}" x1="0" y1="0" x2="0" y2="1">${stop(0, top)}${stop(1, low)}</linearGradient>`; return `<path fill="url(#${id}-${i})" d="${d}L200 ${end}Z"/>`; };
+  const L = night ? [.44, .37, .3, .23, .13] : [.74, .64, .53, .42, .27], fog = (l, d) => col(Math.min(.95, l + (night ? .16 : .24)), .05, d), shore = water ? 77 : 102;
+  back += hill(land(66, 44, 1.1, true), 0, col(L[0], .06, 38), fog(L[0], 60), shore) + hill(land(71, 32, 1.7, true), 1, col(L[1], .07, 24), fog(L[1], 50), shore) + hill(land(76, 24, 1.5, false), 2, col(L[2], .075, 8), fog(L[2], 36), shore); if (!water) back += hill(land(86, 16, 1.3, false), 3, col(L[3], .08, -8), fog(L[3] - .1, 10));
+  const near = land(water ? 99 : 98, water ? 11 : 15, .8, false), dark = col(L[4], .055, -24); let trees = ''; const wood = R() * 6.283, many = 60 + Math.floor(R() * 50);
+  // Firs stand where one slow wave is high, so they make a wood and leave a clearing.
+  for (let i = 0; i < many; i++) { const x = R() * 204 - 2, k = Math.sin(x / 200 * 6.283 * 1.2 + wood); if (k < .05) continue; const h = (5 + R() * 9) * (.5 + k * .7), y = near(x) + 1.2, w = h * .17; trees += `M${x.toFixed(1)} ${(y - h).toFixed(1)}L${(x + w * .62).toFixed(1)} ${(y - h * .5).toFixed(1)}h${(-w * .24).toFixed(1)}L${(x + w).toFixed(1)} ${y.toFixed(1)}H${(x - w).toFixed(1)}L${(x - w * .38).toFixed(1)} ${(y - h * .5).toFixed(1)}h${(-w * .24).toFixed(1)}Z`; }
+  front += `<path style="fill:${dark}" d="${trees}"/>` + hill(near, 4, dark, col(L[4] * .7, .04, -24));
+  defs += `<linearGradient id="${id}-s" x1="0" y1="0" x2="0" y2="1">${stop(0, sky[0])}${stop(.55, sky[1])}${stop(1, sky[2])}</linearGradient><radialGradient id="${id}-g">${stop(0, sun, night ? .5 : .95)}${stop(.3, sun, night ? .16 : .42)}${stop(1, sun, 0)}</radialGradient>`;
+  const air = `<rect width="200" height="78" fill="url(#${id}-s)"/><circle cx="${sunX}" cy="${sunY}" r="${night ? 34 : 54}" fill="url(#${id}-g)"/><circle cx="${sunX}" cy="${sunY}" r="${sunR}" style="fill:${sun}"/>`;
+  let lake = ''; if (water) { defs += `<clipPath id="${id}-c"><path d="M0 77H200V102H0Z"/></clipPath><linearGradient id="${id}-w" x1="0" y1="0" x2="0" y2="1">${stop(0, sky[2], .1)}${stop(1, col(night ? .16 : .42, .07, 10), .72)}</linearGradient>`; lake = `<g clip-path="url(#${id}-c)"><g transform="translate(0 154) scale(1 -1)">${air}${back}</g><path fill="url(#${id}-w)" d="M0 77H200V102H0Z"/>`; for (let i = 0; i < 16; i++) { const w = 1.5 + R() * (3 + i * .9), y = 78 + i * 1.35; lake += `<path style="stroke:${sun};stroke-width:${(.14 + i * .02).toFixed(2)};stroke-linecap:round;opacity:${(.75 - i * .025).toFixed(2)}" d="M${(sunX - w / 2 + (R() - .5) * (3 + i * .5)).toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}"/>`; } lake += '</g>'; }
+  el.style.background = `linear-gradient(${sky})`; el.querySelector('svg')?.remove(); el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${air.replace('height="78"', 'height="102"')}${back}${lake}${front}</svg>`); el.dataset.drawn = `${turn}-${Math.round(sunX * 10)}-${Math.round(sunY * 10)}`;
 };
 for (const r of document.querySelectorAll('.c-fill-picture')) {
   const input = r.querySelector('input'), list = r.querySelector('ul'), big = [...r.querySelectorAll('.set .art')];
@@ -11545,7 +11565,7 @@ for (const r of document.querySelectorAll('.c-fill-rule')) {
 @media (forced-colors:active){.c-find-box .box,.c-find-box .recent,.c-find-box .got li{border:1px solid ButtonText}}
 </style>
 <section class="c-find-box" aria-label="Find a place to stay">
-  <div class="hero"><img src="../skills/anti-slop-design-pro/assets/pictures/place-3.webp" alt="A turquoise lake ringed by pine forest">
+  <div class="hero"><img src="../skills/anti-slop-design-pro/assets/pictures/place-23.webp" alt="Fog lying between autumn trees">
     <h2>Where to, this weekend?</h2>
     <form class="big" role="search"><div class="box"><input type="search" aria-label="Search places" placeholder="A lake, a hut, a town" autocomplete="off" enterkeyhint="search"><button type="button" class="ico mic" aria-label="Say it" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button><button class="go" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg></button></div>
       <div class="recent" hidden><p>Recent<button type="button" class="forget">Forget them</button></p><ul></ul></div></form>
@@ -11601,18 +11621,22 @@ for (const r of document.querySelectorAll('.c-find-box')) {
 .c-find-live .well :is(input,textarea,select){flex:1;min-width:0;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-weight:500;font-size:max(16px,1.0625rem);outline:0!important}
 .c-find-live .well ::placeholder{color:var(--muted);opacity:1;font-weight:400}
 .c-find-live .card{width:min(100%,32rem);padding:8px;gap:8px;align-content:start;min-height:31rem}
-.c-find-live .well{min-height:62px;border-radius:var(--r-m)}
+.c-find-live{isolation:isolate;overflow:hidden;background:#000}
+.c-find-live>.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-find-live .card{--ink:var(--glass-ink);--muted:color-mix(in oklab,var(--glass-ink) 86%,#0000);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-find-live .well{min-height:62px;border-radius:var(--r-m);background:rgb(0 0 0/.24);box-shadow:inset 0 1px 3px rgb(0 0 0/.35),inset 0 0 0 .5px rgb(255 255 255/.14)}
+.c-find-live .well:has(input:focus-visible){background:rgb(0 0 0/.34);outline-color:#fff}
 .c-find-live .well .x{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border-radius:50%;flex:none}
 .c-find-live .list{display:grid;gap:6px}
 .c-find-live .group>p{margin:8px 14px 4px;color:var(--muted);font-weight:600;font-size:var(--text-1)}
 .c-find-live [role=option]{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:64px;padding:6px 14px 6px 6px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-weight:600;line-height:1.3}
-.c-find-live [role=option] :is(img,i){display:grid;place-items:center;width:52px;height:52px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well)}
+.c-find-live [role=option] :is(img,i){display:grid;place-items:center;width:52px;height:52px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);background:rgb(0 0 0/.24)}
 .c-find-live [role=option] i svg{width:22px;height:22px}
 .c-find-live [role=option] small{display:block;font-weight:500;color:var(--muted)}
 .c-find-live [role=option] kbd{font:inherit;font-size:var(--text-1);color:var(--muted);visibility:hidden}
-.c-find-live [aria-selected=true]{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-find-live [aria-selected=true]{background:rgb(255 255 255/.2);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),inset 0 0 0 .5px rgb(255 255 255/.18),0 8px 18px -10px rgb(0 0 0/.5)}
 .c-find-live [aria-selected=true] kbd{visibility:visible}
-.c-find-live mark{background:color-mix(in oklab,var(--accent) 22%,#0000);color:inherit;border-radius:4px}
+.c-find-live mark{background:rgb(255 255 255/.26);color:inherit;border-radius:4px}
 .c-find-live .none{margin:0;padding:20px 14px;font-weight:600}
 .c-find-live .opened{margin:auto 0 0;padding:10px 14px;font-weight:600}
 .c-find-live .opened:empty{display:none}
@@ -11620,7 +11644,7 @@ for (const r of document.querySelectorAll('.c-find-box')) {
 @media (forced-colors:active){.c-find-live :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-find-live [aria-selected=true]{background:Highlight;color:HighlightText}.c-find-live mark{background:Mark;color:MarkText}}
 </style>
-<section class="c-find-live" aria-label="Search the harbour">
+<section class="c-find-live" aria-label="Search the harbour"><img class="bg" src="../skills/anti-slop-design-pro/assets/pictures/place-26.webp" alt="">
   <div class="card">
     <div class="well"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg><input type="text" role="combobox" aria-label="Search boats, places and help" aria-expanded="true" aria-controls="find-live-l" aria-autocomplete="list" autocomplete="off" placeholder="Boats, places, help"><button type="button" class="x" aria-label="Clear" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
     <div class="list" id="find-live-l" role="listbox" aria-label="Answers"></div>
@@ -11718,10 +11742,11 @@ for (const r of document.querySelectorAll('.c-chips')) {
 :is(.c-aside,.c-aside-up) .t{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7em;min-height:44px;cursor:pointer}:is(.c-aside,.c-aside-up) .t input{appearance:none;width:24px;height:24px;margin:0;display:grid;place-items:center;border-radius:min(var(--radius-control),7px);box-shadow:inset 0 0 0 1.5px var(--muted);cursor:pointer}:is(.c-aside,.c-aside-up) .t input:checked{background:var(--ink);box-shadow:none}:is(.c-aside,.c-aside-up) .t input:checked::after{content:"";width:6px;height:12px;border:solid var(--g,var(--ground));border-width:0 2.5px 2.5px 0;rotate:42deg;translate:0 -2px}:is(.c-aside,.c-aside-up) .t input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}:is(.c-aside,.c-aside-up) .t small{color:var(--muted);font-variant-numeric:tabular-nums}:is(.c-aside,.c-aside-up) .t:has(:disabled){color:var(--muted)}
 .c-aside .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:48px;margin-bottom:var(--space-3)}.c-aside h2{margin:0 auto 0 0;font:var(--display-weight) var(--text-4)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-aside :is(.off button,.open){min-height:44px;border:0;border-radius:min(var(--radius-control),99px);font:inherit;font-weight:600;cursor:pointer}.c-aside .off{display:flex;flex-wrap:wrap;gap:8px}.c-aside .off button{display:flex;align-items:center;gap:.6em;padding:0 1.1em;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}.c-aside .off button::after{content:"";width:.7em;height:.7em;background:linear-gradient(45deg,#0000 44%,currentColor 44% 56%,#0000 56%),linear-gradient(-45deg,#0000 44%,currentColor 44% 56%,#0000 56%)}.c-aside .open{padding:0 1.3em;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-aside :is(.off button,.open):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-aside .has{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:12px;margin:0;padding:0;list-style:none;min-height:24rem;align-content:start}.c-aside .has[hidden],.c-aside .has [hidden],.c-aside .none[hidden]{display:none}.c-aside .has li{padding:8px 8px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;font-variant-numeric:tabular-nums}.c-aside .has img{box-sizing:border-box;display:block;width:100%;height:9.5rem;padding:12px;object-fit:contain;margin-bottom:.6rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well)}.c-aside .has :is(b,small){display:block;padding:0 4px;line-height:1.3}.c-aside .has b{font-weight:500}.c-aside .has small{color:var(--muted);font-size:var(--text-1)}.c-aside .none{margin:0;max-width:30ch;font-size:var(--text-3)}
+.c-aside .has{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(11rem,calc(50% - 6px)),1fr));gap:12px;margin:0;padding:0;list-style:none;min-height:24rem;align-content:start}.c-aside .has[hidden],.c-aside .has [hidden],.c-aside .none[hidden]{display:none}.c-aside .has li{padding:8px 8px 14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;font-variant-numeric:tabular-nums}.c-aside .has img{box-sizing:border-box;display:block;width:100%;height:9.5rem;padding:12px;object-fit:contain;margin-bottom:.6rem;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well)}.c-aside .has :is(b,small){display:block;padding:0 4px;line-height:1.3}.c-aside .has b{font-weight:500}.c-aside .has small{color:var(--muted);font-size:var(--text-1)}.c-aside .none{margin:0;max-width:30ch;font-size:var(--text-3)}
 .c-aside-up{box-sizing:border-box;width:100%;max-width:32rem;max-height:88dvh;margin:auto auto 0;padding:var(--space-4) var(--space-3) 0;border:0;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);box-shadow:var(--frost-edge);background:var(--surface);color:var(--ink);--g:var(--surface);overscroll-behavior:contain;transition:translate .24s var(--ease-out)}.c-aside-up::backdrop{background:color-mix(in oklab,#000 50%,#0000)}@starting-style{.c-aside-up[open]{translate:0 100%}}
 .c-aside-up .done{position:sticky;bottom:0;margin:var(--space-3) calc(-1*var(--space-3)) 0;padding:12px var(--space-3) max(12px,env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -1px 0 var(--line)}.c-aside-up .done button{width:100%;min-height:54px;border:0;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font:inherit;font-weight:650;cursor:pointer}.c-aside-up .done button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.c-aside-up{transition:none}}
+.c-aside .has :is(b,span,small){display:block;padding:0 6px}
 </style>
 <section class="c-aside" aria-label="Old things"><div class="in"><div class="side"><form><fieldset><legend>Price</legend><div class="c-line"><input type="range" aria-label="From" min="0" max="100" value="0"><input type="range" aria-label="To" min="0" max="100" value="100"></div></fieldset><fieldset class="kind"><legend>Kind</legend></fieldset><fieldset><legend>State</legend><label class="t"><input type="checkbox" name="whole">Nothing broken<small></small></label></fieldset></form></div>
   <div><div class="top"><h2 aria-live="polite"></h2><button type="button" class="open" aria-haspopup="dialog">Narrow down</button><div class="off"></div></div><ul class="has"></ul><p class="none" hidden>Nothing at that price in that state. Take one word off above.</p></div></div>
@@ -11734,7 +11759,7 @@ for (const r of document.querySelectorAll('.c-aside')) {
   const A = Math.log(80), B = Math.log(9500), at = (p) => (Math.log(p) - A) / (B - A) * 100, neat = (n) => { const m = 10 ** Math.max(1, Math.floor(Math.log10(n)) - 1); return Math.round(n / m) * m; }, price = (v) => neat(Math.exp(A + (B - A) * v / 100));
   const seen = {}; line.insertAdjacentHTML('afterbegin', HAS.map((x, k) => { const c = Math.round(at(x.p) / 5); seen[c] = (seen[c] ?? -1) + 1; return `<i style="--x:${at(x.p)}%;--up:${seen[c]}" data-k="${k}"></i>`; }).join('')); const dots = [...line.querySelectorAll('i')];
   const kinds = [...new Set(HAS.map((x) => x.k))]; kind.insertAdjacentHTML('beforeend', kinds.map((k) => `<label class="t"><input type="checkbox" name="kind" value="${k}">${k}<small></small></label>`).join(''));
-  ul.innerHTML = HAS.map((x) => `<li><img src="${x.i}" alt="" loading="lazy"><b>${x.n}</b>${eur(x.p)}${x.w ? '' : '<br><small>Has a chip or a tear</small>'}</li>`).join(''); const li = [...ul.children], ticks = [...form.querySelectorAll('[type=checkbox]')];
+  ul.innerHTML = HAS.map((x) => `<li><img src="${x.i}" alt="" loading="lazy"><b>${x.n}</b><span>${eur(x.p)}</span>${x.w ? '' : '<small>Has a chip or a tear</small>'}</li>`).join(''); const li = [...ul.children], ticks = [...form.querySelectorAll('[type=checkbox]')];
   const show = () => {
     const a = +lo.value, b = +hi.value, from = a === 0 ? 0 : price(a), to = b === 100 ? Infinity : price(b), whole = form.whole.checked, ks = ticks.filter((t) => t.name === 'kind' && t.checked).map((t) => t.value), money = (x) => x.p >= from && x.p <= to, state = (x) => !whole || x.w, sort = (x) => !ks.length || ks.includes(x.k);
     let n = 0; HAS.forEach((x, k) => { const y = money(x) && state(x) && sort(x); li[k].hidden = !y; n += y; dots[k].classList.toggle('no', !y); });
@@ -11750,7 +11775,7 @@ for (const r of document.querySelectorAll('.c-aside')) {
 }
 </script>
 </div></article>
-<article class="g-part" id="part-find-sentence"><div class="g-note"><h3>Say what you want in a sentence</h3><p>For three to five choices that read well together: a place to stay, a class, a doctor, a present.</p><p><b>Not for</b> experts who set ten filters a day; give them the panel.</p><p><b>Moves:</b> only the answer moves, a 180ms fade; the sentence keeps still while you change it.</p><button type="button" class="g-take" data-take="antislop component find-sentence">Copy the command</button></div><div class="g-live">
+<article class="g-part" id="part-find-sentence"><div class="g-note"><h3>Say what you want in a sentence</h3><p>For three to five choices that read well together: a place to stay, a class, a doctor, a present.</p><p><b>Not for</b> experts who set ten filters a day; give them the panel.</p><p><b>Moves:</b> only the answer moves, a 180ms fade; the sentence keeps still while you change it; the place that fits best fades in behind the sentence.</p><button type="button" class="g-take" data-take="antislop component find-sentence">Copy the command</button></div><div class="g-live">
 <style>
 .c-saying{container-type:inline-size;position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding:clamp(20px,5cqi,56px) clamp(10px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 70% at 40% 0,oklch(from var(--surface) min(1,calc(l + .07)) c h),#0000 82%),color-mix(in oklab,var(--surface),var(--ink) 6%);font-family:var(--font-body);line-height:1.45}
 .c-saying *{box-sizing:border-box}
@@ -11777,22 +11802,29 @@ for (const r of document.querySelectorAll('.c-aside')) {
 .c-saying li b{display:block;padding:0 8px;font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
 .c-saying li small{display:block;padding:2px 8px 0;color:var(--muted);font-weight:500}
 .c-saying .near{min-height:52px;padding:0 1.5em;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-saying{isolation:isolate;overflow:hidden;color:#fff;background:#000}
+.c-saying .bg{position:absolute;inset:0;z-index:-1}.c-saying .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s var(--ease-out),scale 1.6s var(--ease-out)}@starting-style{.c-saying .bg img{opacity:0;scale:1.05}}
+.c-saying .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(8 14 20/.6),rgb(8 14 20/.4) 60%,rgb(8 14 20/.58))}
+.c-saying form{text-shadow:0 2px 24px rgb(0 0 0/.4)}.c-saying label{color:#fff;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-saying label:has(:focus-visible){outline-color:#fff}
+.c-saying .got p{color:#fff}.c-saying li{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-saying li small{color:inherit}
 @keyframes c-saying-in{from{opacity:0;translate:0 8px}}
 @media (prefers-reduced-motion:reduce){.c-saying *,.c-saying *::before,.c-saying *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-saying :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-saying label,.c-saying li{border:1px solid ButtonText}}
 </style>
-<section class="c-saying" aria-label="Find a place"><div class="wrap"><form>Somewhere <label><span></span><select aria-label="Somewhere" name="where"><option value="">anywhere</option><option value="water">by the water</option><option value="wood">in the woods</option><option value="high">high up</option></select></label> for <label><span></span><select aria-label="For how many" name="who"><option value="1">one</option><option value="2" selected>two</option><option value="4">four</option><option value="8">eight</option></select></label>, under <label><span></span><select aria-label="Under how much a night" name="max"><option value="50">50</option><option value="80" selected>80</option><option value="999">any price</option></select></label>, and <label><span></span><select aria-label="And" name="and"><option value="">I am easy</option><option value="stove">with a stove</option><option value="dog">the dog comes</option><option value="bus">a bus goes there</option></select></label>.</form><div class="got" aria-live="polite"></div></div></section>
+<section class="c-saying" aria-label="Find a place"><div class="bg" aria-hidden="true"></div><div class="wrap"><form>Somewhere <label><span></span><select aria-label="Somewhere" name="where"><option value="">anywhere</option><option value="water">by the water</option><option value="wood">in the woods</option><option value="high">high up</option></select></label> for <label><span></span><select aria-label="For how many" name="who"><option value="1">one</option><option value="2" selected>two</option><option value="4">four</option><option value="8">eight</option></select></label>, under <label><span></span><select aria-label="Under how much a night" name="max"><option value="50">50</option><option value="80" selected>80</option><option value="999">any price</option></select></label>, and <label><span></span><select aria-label="And" name="and"><option value="">I am easy</option><option value="stove">with a stove</option><option value="dog">the dog comes</option><option value="bus">a bus goes there</option></select></label>.</form><div class="got" aria-live="polite"></div></div></section>
 <script type="module">
 // [name, sleeps, price, what is true of it, picture]
-const HAS = [['Jetty hut', 2, 74, 'water dog bus', '../skills/anti-slop-design-pro/assets/pictures/place-1.webp', 'Red kayaks on a jetty'], ['The boathouse', 11, 40, 'water stove bus', '../skills/anti-slop-design-pro/assets/pictures/place-5.webp', 'A boathouse under grey mountains'], ['Round lake', 3, 58, 'water wood stove dog', '../skills/anti-slop-design-pro/assets/pictures/place-3.webp', 'A round lake in a forest'], ['Matheson', 4, 96, 'water wood bus', '../skills/anti-slop-design-pro/assets/pictures/place-19.webp', 'A rocky shore under a violet sky, mountains across the water'], ['Last hut', 8, 32, 'high stove', '../skills/anti-slop-design-pro/assets/pictures/place-18.webp', 'A snow-covered road through a white forest']], SAY = { where: 'where it is', who: 'how many beds', max: 'the price', and: 'the last wish' };
+const HAS = [['Jetty hut', 2, 74, 'water dog bus', '../skills/anti-slop-design-pro/assets/pictures/sea-3.webp', 'A long jetty over a still lake'], ['The boathouse', 11, 40, 'water stove bus', '../skills/anti-slop-design-pro/assets/pictures/place-5.webp', 'A boathouse under grey mountains'], ['Round lake', 3, 58, 'water wood stove dog', '../skills/anti-slop-design-pro/assets/pictures/place-3.webp', 'A round lake in a forest'], ['Matheson', 4, 96, 'water wood bus', '../skills/anti-slop-design-pro/assets/pictures/place-19.webp', 'A rocky shore under a violet sky, mountains across the water'], ['Last hut', 8, 32, 'high stove', '../skills/anti-slop-design-pro/assets/pictures/place-18.webp', 'A snow-covered road through a white forest']], SAY = { where: 'where it is', who: 'how many beds', max: 'the price', and: 'the last wish' };
 for (const r of document.querySelectorAll('.c-saying')) {
-  const f = r.querySelector('form'), out = r.querySelector('.got'), els = [...f.querySelectorAll('select')], lang = document.documentElement.lang || undefined, eur = (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const f = r.querySelector('form'), out = r.querySelector('.got'), bg = r.querySelector('.bg'), els = [...f.querySelectorAll('select')], lang = document.documentElement.lang || undefined, eur = (n) => n.toLocaleString(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   for (const o of f.max.options) if (o.value !== '999') o.textContent = eur(+o.value);
   const find = (v) => HAS.filter((x) => x[1] >= +v.who && x[2] < +v.max && [v.where, v.and].every((w) => !w || x[3].split(' ').includes(w)));
+  // The best match is also the view behind the sentence. The old picture stays under the new one until it has faded in.
+  const view = (src) => { if (bg.lastElementChild?.getAttribute('src') === src) return; bg.insertAdjacentHTML('beforeend', `<img src="${src}" alt="">`); const old = [...bg.children].slice(0, -1); setTimeout(() => old.forEach((o) => o.remove()), 800); };
   const show = () => {
     const v = Object.fromEntries(els.map((s) => [s.name, s.value])), l = find(v); for (const s of els) s.previousElementSibling.textContent = s.selectedOptions[0].textContent;
-    if (l.length) { out.innerHTML = `<p>${l.length === 1 ? 'One place' : `${l.length} places`}</p><ul>${l.map(([n, s, p, , i, alt]) => `<li><figure><img src="${i}" alt="${alt}"><span>${eur(p)} a night</span></figure><b>${n}</b><small>Sleeps ${s}</small></li>`).join('')}</ul>`; return; }
+    if (l.length) { view(l[0][4]); out.innerHTML = `<p>${l.length === 1 ? 'One place' : `${l.length} places`}</p><ul>${l.map(([n, s, p, , i, alt]) => `<li><figure><img src="${i}" alt="${alt}"><span>${eur(p)} a night</span></figure><b>${n}</b><small>Sleeps ${s}</small></li>`).join('')}</ul>`; return; }
     // Nothing fits. Say which one word to let go of, and what that gives.
     const free = { where: '', who: '1', max: '999', and: '' }, best = els.map((s) => [s, find({ ...v, [s.name]: free[s.name] }).length]).sort((a, b) => b[1] - a[1])[0]; out.innerHTML = `<p>Nothing is all of that. ${best[1] ? `Let go of ${SAY[best[0].name]} and there ${best[1] === 1 ? 'is one' : `are ${best[1]}`}.` : 'Start again from anywhere?'}</p><button type="button" class="near">${best[1] ? `Let go of ${SAY[best[0].name]}` : 'Start again'}</button>`;
     out.querySelector('button').onclick = () => { if (best[1]) best[0].value = free[best[0].name]; else for (const s of els) s.value = free[s.name]; best[0].focus({ preventScroll: true }); show(); };
@@ -12095,16 +12127,16 @@ for (const r of document.querySelectorAll('.c-find-active')) {
 .c-find-none .asked [aria-pressed=true]::before{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;rotate:42deg;translate:0 -2px}
 .c-find-none .out{display:grid;justify-items:center;gap:16px;width:100%;animation:c-find-none-in .24s var(--ease-out)}
 @keyframes c-find-none-in{from{opacity:0;translate:0 8px}}
-.c-find-none .lens{position:relative;width:128px;height:128px;margin-top:8px;border-radius:50%;background:var(--well);box-shadow:var(--well-edge)}
-.c-find-none .lens svg{position:absolute;inset:32px;width:64px;height:64px;stroke-width:1.2;color:var(--muted)}
 .c-find-none h3{margin:0;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-find-none .why{margin:-8px 0 0;max-width:34ch;color:var(--muted);font-weight:500;text-wrap:balance}
-.c-find-none .near{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;width:100%;margin:0;padding:8px;text-align:left;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;line-height:1.35}
-.c-find-none .near img{width:88px;height:88px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
-.c-find-none .near small{display:block;font-weight:500;color:var(--muted)}
-.c-find-none .near em{font-style:normal;color:var(--wrong)}
+.c-find-none .near{position:relative;display:block;width:100%;margin:0;aspect-ratio:16/10;overflow:hidden;text-align:left;border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:var(--soft-edge);font-weight:600;line-height:1.35}
+.c-find-none .near img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-find-none .near>span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:10px 18px 12px;border-radius:var(--r-s);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-find-none .near small{display:block;font-weight:500}
+.c-find-none .near em{display:inline-flex;align-items:center;gap:6px;margin-left:.6em;font-style:normal;font-weight:600}
+.c-find-none .near em::before{content:"";width:.62em;height:.62em;background:linear-gradient(45deg,#0000 42%,currentColor 42% 58%,#0000 58%),linear-gradient(-45deg,#0000 42%,currentColor 42% 58%,#0000 58%)}
 .c-find-none .found{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:12px}
-.c-find-none .found .near{display:grid}
+.c-find-none .found .near{aspect-ratio:auto;height:clamp(9rem,42cqi,13rem)}
 @media (prefers-reduced-motion:reduce){.c-find-none *,.c-find-none *::before,.c-find-none *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-find-none :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-find-none .asked [aria-pressed=true]{background:Highlight;color:HighlightText}.c-find-none .asked button{border:1px solid ButtonText}}
@@ -12119,19 +12151,19 @@ for (const r of document.querySelectorAll('.c-find-active')) {
 </section>
 <script type="module">
 // Sample huts: [name, price, what is true of it, picture]. Each wish says how a hut misses it.
-const HUTS = [['Jetty hut', 74, 'water dog', '../skills/anti-slop-design-pro/assets/pictures/place-1.webp'], ['Round lake', 58, 'water stove', '../skills/anti-slop-design-pro/assets/pictures/place-3.webp'], ['Last hut', 32, 'stove dog', '../skills/anti-slop-design-pro/assets/pictures/place-18.webp']];
+const HUTS = [['Jetty hut', 74, 'water dog', '../skills/anti-slop-design-pro/assets/pictures/sea-3.webp'], ['Round lake', 58, 'water stove', '../skills/anti-slop-design-pro/assets/pictures/place-3.webp'], ['Last hut', 32, 'stove dog', '../skills/anti-slop-design-pro/assets/pictures/place-18.webp']];
 const WISH = [['By the water', (h) => h[2].includes('water'), () => 'not by the water'], ['With a stove', (h) => h[2].includes('stove'), () => 'no stove'], ['Dog comes too', (h) => h[2].includes('dog'), () => 'no dogs'], ['Under €50', (h) => h[1] < 50, (h) => `€${h[1] - 49} over`]];
 for (const r of document.querySelectorAll('.c-find-none')) {
   const asked = r.querySelector('.asked'), out = r.querySelector('.out'), live = r.querySelector('[role=status]'), on = new Set([0, 1, 3]);
   asked.innerHTML = WISH.map((w, i) => `<button type="button" value="${i}">${w[0]}</button>`).join('');
-  const fits = (h, set) => [...set].every((i) => WISH[i][1](h)), card = (h, note) => `<img src="${h[3]}" alt=""><span>${h[0]}<small>€${h[1]} a night${note ? `. <em>${note}</em>` : ''}</small></span>`;
+  const fits = (h, set) => [...set].every((i) => WISH[i][1](h)), card = (h, note) => `<img src="${h[3]}" alt=""><span>${h[0]}<small>€${h[1]} a night${note ? ` <em>${note}</em>` : ''}</small></span>`;
   const show = () => {
     for (const b of asked.children) b.setAttribute('aria-pressed', on.has(+b.value));
     const l = HUTS.filter((h) => fits(h, on)); out.getAnimations().forEach((x) => { x.currentTime = 0; x.play(); });
     if (l.length) { out.innerHTML = `<h3>${l.length === 1 ? 'One hut fits' : `${l.length} huts fit`}</h3><ul class="found">${l.map((h) => `<li class="near">${card(h)}</li>`).join('')}</ul>`; live.textContent = out.querySelector('h3').textContent; return; }
     // The one wish whose going brings most back, and the hut that misses fewest.
     const drop = [...on].map((i) => [i, HUTS.filter((h) => fits(h, [...on].filter((k) => k !== i))).length]).sort((x, y) => y[1] - x[1])[0], miss = (h) => [...on].filter((i) => !WISH[i][1](h)), near = drop[1] ? HUTS.find((h) => fits(h, [...on].filter((k) => k !== drop[0]))) : [...HUTS].sort((x, y) => miss(x).length - miss(y).length)[0];
-    out.innerHTML = `<span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4M8.500 11h5"/></svg></span><h3>No hut is all of that</h3><p class="why">${drop[1] ? `Without “${WISH[drop[0]][0]}” there ${drop[1] === 1 ? 'is one' : `are ${drop[1]}`}.` : 'No single wish is to blame. Take off more than one.'}</p><p class="near">${card(near, miss(near).map((i) => WISH[i][2](near)).join(', '))}</p><button type="button" class="go">${drop[1] ? `Drop “${WISH[drop[0]][0]}” and see ${drop[1]}` : 'Clear every wish'}</button>`;
+    out.innerHTML = `<h3>No hut is all of that</h3><p class="why">${drop[1] ? `Without “${WISH[drop[0]][0]}” there ${drop[1] === 1 ? 'is one' : `are ${drop[1]}`}.` : 'No single wish is to blame. Take off more than one.'}</p><p class="near">${card(near, miss(near).map((i) => WISH[i][2](near)).join(', '))}</p><button type="button" class="go">${drop[1] ? `Drop “${WISH[drop[0]][0]}” and see ${drop[1]}` : 'Clear every wish'}</button>`;
     out.querySelector('.go').onclick = () => { if (drop[1]) on.delete(drop[0]); else on.clear(); show(); asked.children[drop[0]].focus({ preventScroll: true }); };
     live.textContent = `No hut is all of that. ${out.querySelector('.why').textContent}`;
   };
