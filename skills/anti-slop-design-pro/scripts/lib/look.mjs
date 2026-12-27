@@ -148,7 +148,7 @@ function measure() {
     const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter); if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
     if (/blur/.test(s.backdropFilter || '') && !/fixed|sticky/.test(s.position) && !e.closest('nav,header,dialog') && b.w > 160 && b.h > 80) surf.glass++;
     const lw = parseFloat(s.borderLeftWidth); if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
-    if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) { const r = Math.round(parseFloat(s.borderTopLeftRadius)); surf.radii[r] = (surf.radii[r] || 0) + 1; }
+    if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) { const r = Math.round(parseFloat(s.borderTopLeftRadius)); surf.radii[r] = (surf.radii[r] || 0) + 1; if (plates.includes(e) && !/^(?:button|input|select|textarea|a)$/i.test(e.tagName)) surf.boxes = (surf.boxes || 0) + 1; }
     if (!/^t(?:able|r|d|h|body|head)$/i.test(e.tagName) && !e.closest('table') && b.w > 240) { const top = parseFloat(s.borderTopWidth), bot = parseFloat(s.borderBottomWidth), l = parseFloat(s.borderLeftWidth); if (l === 0 && ((top > 0 && top <= 2) || (bot > 0 && bot <= 2) || (e.tagName === 'HR'))) surf.hairlines++; }
     if (b.w >= 4 && b.w <= 12 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && rgba(s.backgroundColor)[3] > 0.5 && !say(e) && e.parentElement && say(e.parentElement).length > 2 && say(e.parentElement).length < 60) surf.dots++;
   }
@@ -262,7 +262,7 @@ export function judge(m, phone, bare) {
   const st = surf.stripes.filter((s) => s.c[3] > 0.5 && ok(s.c).c > 0.06); if (st.length) hit('side-stripe', list(st.map((s) => s.n)), st.length);
   if (surf.hard.length >= 2) hit('kit-brutalism', list(surf.hard), surf.hard.length);
   const rad = Object.entries(surf.radii).map(([r, n]) => [+r, n]).sort((a, b) => b[1] - a[1]); const nr = rad.reduce((a, [, n]) => a + n, 0);
-  if (nr >= 8 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit('uniform-radius', `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
+  if (nr >= 8 && surf.boxes >= 3 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit('uniform-radius', `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
   const page = ok(m.page), area = m.W * m.height;
   const spots = m.fills.filter((f) => f.a < area * 0.25).map((f) => ({ ...f, k: ok(f.c) })).filter((f) => f.k.c > 0.07);
   const inks = m.texts.map((t) => ok(t.raw)).filter((k) => k.c > 0.07);
@@ -411,6 +411,19 @@ function finish() {
   if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
   if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
   if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
+  // Controls no eye can find. Hidden inputs dressed by a label, skip links and things covered by a visible twin are fine.
+  const label = (e) => `“${(e.getAttribute('aria-label') || e.textContent || e.name || e.tagName).replace(/\s+/g, ' ').trim().slice(0, 28)}”`, faint = (e) => { for (let n = e; n && n !== document.body; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) < 0.05) return n; return null; };
+  const rules = []; const walk = (list) => { for (const r of list) { if (r.selectorText) rules.push(r); if (r.cssRules?.length) walk(r.cssRules); } }; for (const sh of document.styleSheets) try { walk(sh.cssRules); } catch { /* another site's file */ }
+  const shows = rules.filter((r) => { const o = r.style?.opacity, v = r.style?.visibility; return (o && parseFloat(o) > 0.05) || v === 'visible'; }).flatMap((r) => r.selectorText.split(/,(?![^(]*\))/).map((x) => x.trim()));
+  const reach = (e, re) => shows.some((sel) => { if (!re.test(sel)) return false; try { return e.matches(sel.replace(/:(?:hover|focus-within|focus-visible|focus|active)/g, '') || '*'); } catch { return false; } });
+  const ghost = [], hover = []; for (const e of document.querySelectorAll('a[href],button,summary,select,textarea,input:not([type=hidden]),[tabindex="0"]')) {
+    if (e.closest('[inert]') || e.disabled || e.tabIndex < 0) continue; const b = e.getBoundingClientRect(), st = getComputedStyle(e); if (b.width < 8 || b.height < 8 || st.visibility === 'hidden' || b.right < 0 || b.bottom + scrollY < 0) continue;
+    const f = faint(e); if (!f || (/^input$/i.test(e.tagName) && (e.labels?.length || e.parentElement.children.length > 1))) continue;
+    const kin = [f, e]; if (kin.some((x) => reach(x, /:focus/))) continue; (kin.some((x) => reach(x, /:hover/)) ? hover : ghost).push(label(e));
+  }
+  if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
+  if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
+  const torn = els.filter((e) => words(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words(e).map((n) => n.data).join(''))); if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q))}. Set it to 0 for this language`);
   if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
 }

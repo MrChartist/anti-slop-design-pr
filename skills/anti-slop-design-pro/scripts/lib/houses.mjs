@@ -19,7 +19,7 @@ const APPLE = F('-apple-system', 'BlinkMacSystemFont, "Helvetica Neue", "Segoe U
 export const HOUSES = [
   { id: 'apple', name: 'Apple, the website', aka: 'apple(?:\\.com)?', modes: ['persuade', 'experience'],
     says: 'One object, very large, on nothing. Few words, plain claims, numbers with footnotes.',
-    light: T('#ffffff', '#f5f5f7', '#1d1d1f', '#6b6b70', '#d2d2d7', '#0071e3', '#ffffff', '#000000', '#f5f5f7'), dark: T('#000000', '#1d1d1f', '#f5f5f7', '#a1a1a6', '#424245', '#2997ff', '#000000', '#1d1d1f', '#f5f5f7'),
+    light: T('#ffffff', '#f5f5f7', '#1d1d1f', '#6b6b70', '#d2d2d7', '#0071e3', '#ffffff', '#000000', '#f5f5f7'), dark: T('#000000', '#1d1d1f', '#f5f5f7', '#a1a1a6', '#424245', '#2997ff', '#000000', '#2c2c2e', '#f5f5f7'),
     display: APPLE, body: APPLE, set: { weight: 600, tracking: '-0.015em', leading: 1.05 }, text: ['0.875rem', '1.0625rem', 'clamp(1.3rem, 1.6vw, 1.75rem)', 'clamp(2rem, 3.6vw, 3.5rem)', 'clamp(2.75rem, 6.4vw, 6rem)'],
     shape: { id: 'capsule and plate', r1: '980px', r2: '28px', border: '0', base: 4 }, motion: { press: 100, small: 240, panel: 320, out: 'cubic-bezier(0, 0, 0.5, 1)', move: 'cubic-bezier(0.4, 0, 0.6, 1)', spring: [260, 1] },
     colours: [['#0071e3', '#2997ff'], ['#ff383c', '#ff4245'], ['#ff8d28', '#ff9230'], ['#34c759', '#30d158']], colourUse: 'The product brings the colour. Each finish or model may own one screen, edge to edge.',

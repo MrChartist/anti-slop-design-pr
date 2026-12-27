@@ -70,7 +70,7 @@ export const COMPOSITIONS = [
     phone: 'Follow one path through the drawing vertically; do not scale the map down.',
     fails: 'the diagram is generic boxes and arrows. It has to be this system, this street, this machine.',
     css: `.k svg{position:absolute;inset:0;width:100%;height:100%}.k .t{position:absolute;left:3cqw;top:3cqw;width:34cqw}.k h1{font-size:calc(5cqw*var(--fit))}.k .t p{font-size:1.55cqw;margin:1.2cqw 0 1.6cqw}.k .n{position:absolute;font-size:1.5cqw}.k .n b{display:block;font-size:2.7cqw}`,
-    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H68 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M68 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="68" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(' ')}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[46, 70, 83][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join('')}`,
+    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H68 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M68 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="68" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(' ')}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[47, 70, 84.5][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join('')}`,
   },
   {
     id: 'two-states', name: 'Two states', modes: ['persuade', 'experience'], needs: ['photo', 'product'],
@@ -110,7 +110,7 @@ export const COMPOSITIONS = [
     phone: 'Control and answer share one screen; the answer pins to the bottom while the input is open.',
     fails: 'the answer is “contact us”. If you cannot answer, do not ask.',
     css: `.k{display:grid;grid-template-columns:7fr 5fr}.k .q{padding:4cqw;align-self:center;font-size:calc(5.2cqw*var(--fit));line-height:1.16}.k .q u{text-decoration-thickness:.35cqw;text-underline-offset:.8cqw;color:var(--accent)}.k .a{background:var(--field);color:var(--field-ink);padding:4cqw 3cqw;display:flex;flex-direction:column;justify-content:end;gap:1.2cqw;font-size:1.6cqw}.k .a b{font-size:calc(10cqw*var(--fit));line-height:.9}`,
-    render: (c) => `<h1 class="d q">I need a <u>${facts(c)[0][0].toLowerCase()}</u> by <u>Friday</u></h1><div class="a on-field"><b class="d">${facts(c)[0][1]}</b><span>${c.lede}</span><a class="act">${c.action}</a></div>`,
+    render: (c) => `<h1 class="d q">I need a <u>${facts(c)[0][0].replace(/^[A-Z](?=[a-z])(?!\w*(?:ese|ish|ian|ean|ch|man|indi|abic)\b)/, (x) => x.toLowerCase())}</u> by <u>Friday</u></h1><div class="a on-field"><b class="d">${facts(c)[0][1]}</b><span>${c.lede}</span><a class="act">${c.action}</a></div>`,
   },
   {
     id: 'index', name: 'Index', modes: ['read', 'experience', 'persuade'], needs: ['words', 'photo'],

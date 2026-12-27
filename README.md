@@ -2,7 +2,7 @@
 
 Direction, working parts and measurement for anything a coding agent draws, and a guide to colour, type, UX and motion you can put on and try. Works as a **skill**, an **MCP server**, a **connector** and a **kit inside your project**, all running the same engine.
 
-![Six dealt directions, drawn with real words: a ferry timetable, a bakery price list, a map museum, a loading dock, a tenants office and a dance festival](docs/img/directions.png)
+![Nine dealt first screens with real words: a ferry timetable, a bakery price list, a map museum, a dance festival, a metro plan, a tutoring page, a repair desk in Google’s system, a ceramics market and a hill weather page. Each has a different number of colours](docs/img/directions.png)
 
 There are two ways to look generated.
 

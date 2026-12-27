@@ -14,7 +14,7 @@ keys: Enter or Down opens on the first item; arrows, Home, End and letters move;
 .c-menu [popover]:popover-open{opacity:1;scale:1}
 @starting-style{.c-menu [popover]:popover-open{opacity:0;scale:.95}}
 .c-menu [role=menuitem]{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center;width:100%;min-height:44px;padding:0 var(--space-2);border:0;border-radius:min(var(--radius-control),12px);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.c-menu [role=menuitem]:is(:hover,:focus-visible){background:var(--field);color:var(--field-ink);outline:none}
+.c-menu [role=menuitem]:is(:hover,:focus-visible){background:color-mix(in oklab,var(--surface),var(--ink) 9%);outline:none}
 .c-menu [role=menuitem]:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .c-menu hr{border:0;border-top:1px solid var(--line);margin:var(--space-1) 0}
 @media (prefers-reduced-motion:reduce){.c-menu [popover]{transition:none}}

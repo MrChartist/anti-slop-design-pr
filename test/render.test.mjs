@@ -51,3 +51,13 @@ test('finish faults are named, and a sound page has none', { skip }, async () =>
   for (const w of [/touch each other/, /jammed/, /cut off/, /almost nothing/]) assert.ok(bad.faults.some((f) => w.test(f)), `${w}: ${bad.faults}`);
   assert.deepEqual(good.faults, []);
 });
+
+test('controls that hide from touch and keyboard are named, and their sound versions are not', { skip }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'antislop-')), page = (css, body) => `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>t</title><style>body{margin:2rem;font:18px/1.6 sans-serif;color:#111;background:#fff}button,a{font:inherit;min-height:44px;display:inline-block}${css}</style><h1>Orders for Tuesday</h1><p>Eleven orders leave before noon and four wait for parts.</p>${body}</html>`;
+  const body = `<div class="row">Order 8841 <span class="acts"><button>Archive this</button></span></div><div class="menu"><a href="/help">Closed menu link</a></div><p class="hi">आज की नावें समय पर हैं</p><label><input type="checkbox" class="box"> Remember me</label>`;
+  writeFileSync(join(dir, 'bad.html'), page('.acts,.menu{opacity:0}.row:hover .acts{opacity:1}.hi{letter-spacing:.05em}.box{opacity:0;width:24px;height:24px}', body));
+  writeFileSync(join(dir, 'good.html'), page('.acts{opacity:0}.row:hover .acts,.row:focus-within .acts{opacity:1}.menu{opacity:0;visibility:hidden}h1{letter-spacing:.02em}.box{opacity:0;width:24px;height:24px}', body));
+  const [bad, good] = await Promise.all([look(join(dir, 'bad.html')), look(join(dir, 'good.html'))]); const has = (r, re) => r.faults.some((f) => re.test(f));
+  for (const re of [/only while the pointer.*Archive this/, /Tab key.*Closed menu link/, /joined script/]) { assert.ok(has(bad, re), `${re}: ${bad.faults}`); assert.ok(!has(good, re), `${re}: ${good.faults}`); }
+  assert.ok(!has(bad, /Remember|checkbox/), 'a checkbox drawn by its label is fine');
+});

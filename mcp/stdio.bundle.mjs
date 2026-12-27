@@ -24223,7 +24223,7 @@ var COMPOSITIONS = [
     phone: "Follow one path through the drawing vertically; do not scale the map down.",
     fails: "the diagram is generic boxes and arrows. It has to be this system, this street, this machine.",
     css: `.k svg{position:absolute;inset:0;width:100%;height:100%}.k .t{position:absolute;left:3cqw;top:3cqw;width:34cqw}.k h1{font-size:calc(5cqw*var(--fit))}.k .t p{font-size:1.55cqw;margin:1.2cqw 0 1.6cqw}.k .n{position:absolute;font-size:1.5cqw}.k .n b{display:block;font-size:2.7cqw}`,
-    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H68 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M68 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="68" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(" ")}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[46, 70, 83][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join("")}`
+    render: (c) => `<svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 88 H68 V46 H104 V22 H158" fill="none" stroke="var(--accent)" stroke-width="7"/><path d="M68 88 H128 V46" fill="none" stroke="var(--field)" stroke-width="7"/><circle cx="68" cy="67" r="5" fill="var(--ink)"/><circle cx="104" cy="34" r="5" fill="var(--ink)"/><circle cx="128" cy="67" r="5" fill="var(--ink)"/></svg><div class="t"><h1 class="d">${c.claim.join(" ")}</h1><p>${c.lede}</p><a class="act">${c.action}</a></div>${facts(c, 3).map(([a, b], i) => `<div class="n" style="left:${[47, 70, 84.5][i]}%;top:${[62, 31, 71][i]}%"><b class="d">${b}</b>${a}</div>`).join("")}`
   },
   {
     id: "two-states",
@@ -24278,7 +24278,7 @@ var COMPOSITIONS = [
     phone: "Control and answer share one screen; the answer pins to the bottom while the input is open.",
     fails: "the answer is \u201Ccontact us\u201D. If you cannot answer, do not ask.",
     css: `.k{display:grid;grid-template-columns:7fr 5fr}.k .q{padding:4cqw;align-self:center;font-size:calc(5.2cqw*var(--fit));line-height:1.16}.k .q u{text-decoration-thickness:.35cqw;text-underline-offset:.8cqw;color:var(--accent)}.k .a{background:var(--field);color:var(--field-ink);padding:4cqw 3cqw;display:flex;flex-direction:column;justify-content:end;gap:1.2cqw;font-size:1.6cqw}.k .a b{font-size:calc(10cqw*var(--fit));line-height:.9}`,
-    render: (c) => `<h1 class="d q">I need a <u>${facts(c)[0][0].toLowerCase()}</u> by <u>Friday</u></h1><div class="a on-field"><b class="d">${facts(c)[0][1]}</b><span>${c.lede}</span><a class="act">${c.action}</a></div>`
+    render: (c) => `<h1 class="d q">I need a <u>${facts(c)[0][0].replace(/^[A-Z](?=[a-z])(?!\w*(?:ese|ish|ian|ean|ch|man|indi|abic)\b)/, (x) => x.toLowerCase())}</u> by <u>Friday</u></h1><div class="a on-field"><b class="d">${facts(c)[0][1]}</b><span>${c.lede}</span><a class="act">${c.action}</a></div>`
   },
   {
     id: "index",
@@ -24439,7 +24439,7 @@ var HOUSES = [
     modes: ["persuade", "experience"],
     says: "One object, very large, on nothing. Few words, plain claims, numbers with footnotes.",
     light: T("#ffffff", "#f5f5f7", "#1d1d1f", "#6b6b70", "#d2d2d7", "#0071e3", "#ffffff", "#000000", "#f5f5f7"),
-    dark: T("#000000", "#1d1d1f", "#f5f5f7", "#a1a1a6", "#424245", "#2997ff", "#000000", "#1d1d1f", "#f5f5f7"),
+    dark: T("#000000", "#1d1d1f", "#f5f5f7", "#a1a1a6", "#424245", "#2997ff", "#000000", "#2c2c2e", "#f5f5f7"),
     display: APPLE,
     body: APPLE,
     set: { weight: 600, tracking: "-0.015em", leading: 1.05 },
@@ -26247,6 +26247,7 @@ function measure() {
     if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) {
       const r = Math.round(parseFloat(s.borderTopLeftRadius));
       surf.radii[r] = (surf.radii[r] || 0) + 1;
+      if (plates.includes(e) && !/^(?:button|input|select|textarea|a)$/i.test(e.tagName)) surf.boxes = (surf.boxes || 0) + 1;
     }
     if (!/^t(?:able|r|d|h|body|head)$/i.test(e.tagName) && !e.closest("table") && b.w > 240) {
       const top = parseFloat(s.borderTopWidth), bot = parseFloat(s.borderBottomWidth), l = parseFloat(s.borderLeftWidth);
@@ -26479,7 +26480,7 @@ function judge(m, phone, bare) {
   if (surf.hard.length >= 2) hit("kit-brutalism", list(surf.hard), surf.hard.length);
   const rad = Object.entries(surf.radii).map(([r, n]) => [+r, n]).sort((a, b) => b[1] - a[1]);
   const nr = rad.reduce((a, [, n]) => a + n, 0);
-  if (nr >= 8 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit("uniform-radius", `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
+  if (nr >= 8 && surf.boxes >= 3 && rad[0][0] >= 10 && rad[0][1] / nr > 0.85) hit("uniform-radius", `${rad[0][0]}px on ${rad[0][1]} of ${nr} boxes`);
   const page = ok(m.page), area = m.W * m.height;
   const spots = m.fills.filter((f3) => f3.a < area * 0.25).map((f3) => ({ ...f3, k: ok(f3.c) })).filter((f3) => f3.k.c > 0.07);
   const inks = m.texts.map((t2) => ok(t2.raw)).filter((k) => k.c > 0.07);
@@ -26751,6 +26752,48 @@ function finish2() {
   if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
   if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
   if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
+  const label = (e) => `\u201C${(e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, faint = (e) => {
+    for (let n = e; n && n !== document.body; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) < 0.05) return n;
+    return null;
+  };
+  const rules = [];
+  const walk = (list) => {
+    for (const r of list) {
+      if (r.selectorText) rules.push(r);
+      if (r.cssRules?.length) walk(r.cssRules);
+    }
+  };
+  for (const sh of document.styleSheets) try {
+    walk(sh.cssRules);
+  } catch {
+  }
+  const shows = rules.filter((r) => {
+    const o = r.style?.opacity, v = r.style?.visibility;
+    return o && parseFloat(o) > 0.05 || v === "visible";
+  }).flatMap((r) => r.selectorText.split(/,(?![^(]*\))/).map((x) => x.trim()));
+  const reach = (e, re2) => shows.some((sel) => {
+    if (!re2.test(sel)) return false;
+    try {
+      return e.matches(sel.replace(/:(?:hover|focus-within|focus-visible|focus|active)/g, "") || "*");
+    } catch {
+      return false;
+    }
+  });
+  const ghost = [], hover = [];
+  for (const e of document.querySelectorAll('a[href],button,summary,select,textarea,input:not([type=hidden]),[tabindex="0"]')) {
+    if (e.closest("[inert]") || e.disabled || e.tabIndex < 0) continue;
+    const b = e.getBoundingClientRect(), st = getComputedStyle(e);
+    if (b.width < 8 || b.height < 8 || st.visibility === "hidden" || b.right < 0 || b.bottom + scrollY < 0) continue;
+    const f3 = faint(e);
+    if (!f3 || /^input$/i.test(e.tagName) && (e.labels?.length || e.parentElement.children.length > 1)) continue;
+    const kin = [f3, e];
+    if (kin.some((x) => reach(x, /:focus/))) continue;
+    (kin.some((x) => reach(x, /:hover/)) ? hover : ghost).push(label(e));
+  }
+  if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
+  if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
+  const torn = els.filter((e) => words(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words(e).map((n) => n.data).join("")));
+  if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q))}. Set it to 0 for this language`);
   if (gap && gap[0] < 0.05 && full > H * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
 }

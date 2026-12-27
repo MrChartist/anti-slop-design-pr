@@ -1,0 +1,87 @@
+<!--
+id: footer
+title: A page ending worth reaching
+use: the bottom of a site for a business people can ring, write to or visit
+not: an app screen, or a page whose last thing is a form; let the form be the end
+motion: none, except the press; the way to reach somebody changes with the hour, never while it is being read
+keys: Tab in reading order: the action, the way that works now, the other way, then the links
+-->
+<style>
+.c-foot{container-type:inline-size;color:var(--field-ink)}
+.c-foot .blocks{display:grid;grid-template-columns:minmax(0,1fr);background:var(--field)}
+.c-foot :is(h2,h3,p,ul){margin:0;padding:0}
+.c-foot ul{list-style:none}
+.c-foot .ask{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-items:start;gap:var(--space-3);padding:var(--space-5) var(--space-3);background:var(--color-1,var(--accent));color:var(--color-1-ink,var(--accent-ink))}
+.c-foot h2{max-width:min(14ch,100%);font:var(--display-weight) calc(var(--text-4) * 1.25)/var(--display-leading) var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:break-word}
+.c-foot .ask p{max-width:44ch;text-wrap:pretty}
+.c-foot .do{display:flex;box-sizing:border-box;max-width:100%;align-items:center;min-height:48px;margin-top:var(--space-2);padding:6px var(--space-4);border-radius:var(--radius-control);background:var(--color-1-ink,var(--accent-ink));color:var(--color-1,var(--accent));font-weight:650;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:scale var(--t-press) var(--ease-out)}
+.c-foot .do:active{scale:.98}
+.c-foot .reach{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;gap:var(--space-5);padding:var(--space-5) var(--space-3)}
+.c-foot h3{max-width:38ch;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-foot .ways{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.c-foot .ways li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
+.c-foot .ways a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:650;text-underline-offset:.2em;overflow-wrap:anywhere}
+/* The way that works at this hour is as large as its own length allows. */
+.c-foot .ways li:first-child a{flex-basis:100%;font:var(--display-weight) min(calc(var(--text-5) * 1.1),calc(100cqi / var(--long,13) * 1.62))/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;text-decoration:none}
+.c-foot button{min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit;font:inherit;font-weight:650;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-foot button:active{scale:.97}
+.c-foot .ways li:not(:first-child) button{display:none}
+.c-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-5);padding:var(--space-3);background:var(--surface);color:var(--ink)}
+.c-foot .base p{display:flex;align-items:center;min-height:44px}
+.c-foot .base ul{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}
+.c-foot .base a{display:flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}
+.c-foot :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-foot .do:focus-visible{outline-color:var(--color-1-ink,var(--accent-ink))}
+@media (hover:hover){.c-foot .ways a:hover,.c-foot .do:hover{text-decoration:underline;text-decoration-thickness:max(2px,.05em)}.c-foot button:hover{background:color-mix(in oklab,currentColor 14%,transparent)}.c-foot .base a:hover{text-decoration-thickness:2px}}
+@container (min-width:52rem){
+.c-foot .blocks{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.c-foot .ask{padding:var(--space-5) var(--space-4) var(--space-6)}
+.c-foot .reach{padding:var(--space-5)}
+.c-foot .base{padding:var(--space-3) var(--space-4)}
+}
+@media (prefers-reduced-motion:reduce){.c-foot :is(.do,button){transition:none}}
+</style>
+<footer class="c-foot">
+  <div class="blocks">
+    <div class="ask">
+      <h2>What if the wind gets up?</h2>
+      <p>We look at the forecast at seven each morning. If it is too much for a small boat we ring you before eight, and you take another day or your money back.</p>
+      <a class="do" href="#/book">Choose a day and a boat</a>
+    </div>
+    <div class="reach" data-zone="Europe/London" data-open="9" data-shut="18" data-days-off="1">
+      <h3>Meera or Tom picks up from 9 am to 6 pm, every day but Monday</h3>
+      <ul class="ways">
+        <li data-way="call"><a href="tel:+441632960118">01632 960 118</a><button type="button" aria-live="polite">Copy the number</button></li>
+        <li data-way="write"><a href="mailto:boats@quaylane.example">boats@quaylane.example</a><button type="button" aria-live="polite">Copy the address</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="base">
+    <p>Quay Lane Boats, the green shed past the ice house</p>
+    <nav aria-label="Before you go"><ul>
+      <li><a href="#/change">Change or cancel a booking</a></li>
+      <li><a href="#/way">How to find the shed</a></li>
+      <li><a href="#/privacy">What we keep about you</a></li>
+    </ul></nav>
+  </div>
+</footer>
+<script type="module">
+for (const r of document.querySelectorAll('.c-foot .reach')) {
+  // The hours are the shop's, so the clock is too, wherever the reader is.
+  const { zone, open, shut, daysOff } = r.dataset, days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], off = daysOff.split(',').map(Number), now = new Date();
+  const part = (o, tz) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: tz }).format(now), hour = +part({ hour: 'numeric', hourCycle: 'h23' }, zone), day = days.indexOf(part({ weekday: 'long' }, zone));
+  const clock = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`, away = part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }, zone) !== part({ hour: 'numeric', weekday: 'long', hourCycle: 'h23' }), there = away ? ', our time' : '';
+  const here = !off.includes(day) && hour >= open && hour < shut; let n = hour < open ? 0 : 1; while (off.includes((day + n) % 7)) n++;
+  const when = `${clock(+open)}${n === 0 ? ' today' : n === 1 ? ' tomorrow' : ` on ${days[(day + n) % 7]}`}`;
+  r.querySelector('h3').textContent = here ? `Meera or Tom picks up until ${clock(+shut)} today${there}` : `The shed is shut. Write now and we answer after ${when}${there}`;
+  const ways = r.querySelector('.ways'); if (!here) ways.prepend(ways.querySelector('[data-way=write]'));
+  for (const li of ways.children) {
+    const a = li.querySelector('a'), b = li.querySelector('button'), was = b.textContent; let t; a.style.setProperty('--long', a.textContent.length);
+    b.addEventListener('click', async () => {
+      b.style.minWidth = `${b.offsetWidth}px`; clearTimeout(t);
+      try { await navigator.clipboard.writeText(a.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(a); b.textContent = 'Selected, now copy it'; }
+      t = setTimeout(() => { b.textContent = was; }, 2200);
+    });
+  }
+}
+</script>

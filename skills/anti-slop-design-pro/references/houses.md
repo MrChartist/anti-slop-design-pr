@@ -26,7 +26,7 @@ One object, very large, on nothing. Few words, plain claims, numbers with footno
 | | page | panel | ink | quiet | line | action | on it | field | on it |
 |---|---|---|---|---|---|---|---|---|---|
 | light | `#ffffff` | `#f5f5f7` | `#1d1d1f` | `#6b6b70` | `#d2d2d7` | `#0071e3` | `#ffffff` | `#000000` | `#f5f5f7` |
-| dark | `#000000` | `#1d1d1f` | `#f5f5f7` | `#a1a1a6` | `#424245` | `#2997ff` | `#000000` | `#1d1d1f` | `#f5f5f7` |
+| dark | `#000000` | `#1d1d1f` | `#f5f5f7` | `#a1a1a6` | `#424245` | `#2997ff` | `#000000` | `#2c2c2e` | `#f5f5f7` |
 
 ## iOS (`ios`)
 
