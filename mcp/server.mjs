@@ -122,8 +122,8 @@ export function createServer({ local = false, project } = {}) {
     server.registerTool('antislop_look', {
       title: 'Look at the built page',
       description: 'Opens a file or address in a real browser at desktop and phone size, measures it, and returns the report with screenshots. Finds what source cannot show: real contrast, sideways scroll, text touching the edge, repeated layouts, colours as painted. Look at the pictures before the report. Needs Playwright.',
-      inputSchema: z.object({ target: z.string().describe('File path or http(s) address, such as http://localhost:3000'), pictures: z.boolean().default(true) }), annotations: { readOnlyHint: true, openWorldHint: true },
-    }, async ({ target, pictures }) => project.look(target, pictures));
+      inputSchema: z.object({ target: z.string().describe('File path or http(s) address, such as http://localhost:3000'), pictures: z.boolean().default(true), plain: z.string().max(4000).optional().describe('The facts a stranger needs, one a line: what it is, for whom, what they get, the price, the action. The report then says which cannot be seen without scrolling') }), annotations: { readOnlyHint: true, openWorldHint: true },
+    }, async ({ target, pictures, plain }) => project.look(target, pictures, plain));
     server.registerTool('antislop_adopt', {
       title: 'Read a site’s theme', description: 'Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.',
       inputSchema: z.object({ target: z.string(), save: z.string().max(40).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },

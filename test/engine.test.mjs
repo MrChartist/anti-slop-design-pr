@@ -100,3 +100,11 @@ test('a focus ring drawn on a part or a neighbour counts', () => {
   assert.ok(!ids('.r:focus-visible{outline:none}.r:focus-visible::-webkit-slider-thumb{outline:3px solid #000}').includes('focus-removed'));
   assert.ok(!ids('.r:focus-visible{outline:none}.r:focus-visible + label{box-shadow:0 0 0 3px #000}').includes('focus-removed'));
 });
+
+test('a promised fact is found in other words, and a wrong figure is not', async () => {
+  const { says, stranger, strangerText, factsIn } = await import('../skills/anti-slop-design-pro/scripts/lib/stranger.mjs');
+  assert.ok(says('Three invoices a month are free. After that it is €9', 'Free for 3 invoices a month')); assert.ok(says('Rooms are from £1,150 a week', '£1150 a week')); assert.ok(!says('Rooms from £1,250 a week', 'Rooms from £1,150 a week'));
+  assert.ok(says('Families never need to book. You can visit at any hour', 'Families can visit at any hour')); assert.ok(!says('You can visit in the middle of the day', 'A care home in Leeds for people living with dementia')); assert.deepEqual(factsIn('# Facts\n- 14 residents\n\n2. Arrange a visit'), ['Facts', '14 residents', 'Arrange a visit']);
+  const t = (t, y, size, x = 40) => ({ t, y, x, w: 400, h: size, size, weight: 700 }), page = (H) => ({ W: 1440, H, actions: [{ t: 'Arrange a visit', x: 40, y: 300, w: 200, h: 50, fill: true }], texts: [t('A small home', 80, 80), t('in Leeds', 165, 80), t('14 residents', 280, 20), t('From £1,150 a week', 2000, 30)] });
+  const s = stranger(page(900), page(844), 'A home in Leeds\n14 residents\n£1,150 a week'); assert.equal(s.desktop.loud[0].t, 'A small home in Leeds'); assert.deepEqual(s.facts.map((f) => f.desktop), ['yes', 'yes', '2.2 screens down']); assert.match(strangerText(s), /£1,150 a week: desktop, 2\.2 screens down/);
+});

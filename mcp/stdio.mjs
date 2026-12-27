@@ -17,10 +17,10 @@ import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/s
 const project = {
   readLog: () => readLog(), addLog: (e) => addLog(e),
   lint(paths) { const c = readConfig(); const files = collect(paths, c.ignore); if (!files.length) throw new Error('No interface files found there.'); return lintText(lintFiles(files, c), files.length); },
-  async look(target, pictures) {
+  async look(target, pictures, plain) {
     const c = readConfig(); const out = pictures ? mkdtempSync(join(tmpdir(), 'antislop-')) : undefined;
     try {
-      const r = await look(target, { out, allow: c.allow }); const v = verdict(r.findings, c.limit);
+      const r = await look(target, { out, allow: c.allow, plain }); const v = verdict(r.findings, c.limit);
       const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: 'image', data: readFileSync(p).toString('base64'), mimeType: 'image/png' }));
       return { content: [...pics, { type: 'text', text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally { if (out) rmSync(out, { recursive: true, force: true }); }

@@ -25006,6 +25006,59 @@ ${Object.entries({ ...ground.dark, ...colourTokens(d.colours.dark || [], states2
 ` : isDark(ground.tokens.ground) ? ":root { color-scheme: dark; }\n" : ""}`;
 }
 
+// skills/anti-slop-design-pro/scripts/lib/stranger.mjs
+var STOP = new Set("about after also and any are but can does for from get has have her him his how into its just more most much need not off one only our out over she some than that the their them then there they this those too use very was way were what when where which who will with would you your".split(" "));
+var fold = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'");
+var NUM = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", twenty: "20", thirty: "30" };
+var figures = (s) => (fold(s).replace(/(\d)[,\u00a0\u202f ](?=\d{2,3}\b)/g, "$1").match(/\d+(?:[.:]\d+)?/g) || []).concat((fold(s).match(/[a-z]+/g) || []).map((w) => NUM[w]).filter(Boolean));
+var wordsOf = (s) => [...new Set((fold(s).match(/[\p{L}]{3,}/gu) || []).filter((w) => !STOP.has(w) && !NUM[w]))];
+var stem = (w) => w.length > 5 ? w.slice(0, Math.max(4, w.length - 3)) : w.replace(/s$/, "");
+function says(text2, fact) {
+  const have = new Set(figures(text2)), need = figures(fact);
+  if (need.some((n) => !have.has(n))) return false;
+  const body = wordsOf(text2).map(stem), want = wordsOf(fact).map(stem);
+  if (!want.length) return need.length > 0;
+  const hit = want.filter((w) => body.some((b) => b.startsWith(w) || w.startsWith(b))).length;
+  return hit / want.length >= (need.length ? 0.4 : 0.6);
+}
+var factsIn = (plain) => plain.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|#+)\s*/, "").trim()).filter((l) => l && figures(l).length + wordsOf(l).length);
+var clean = (t2) => t2.replace(/\s+/g, " ").trim();
+function firstRead(m) {
+  const joined = [];
+  for (const t2 of [...m.texts].sort((a, b) => a.y - b.y || a.x - b.x)) {
+    const u = joined.findLast((k) => k.size === t2.size && k.weight === t2.weight && t2.size >= 24 && Math.abs(k.x - t2.x) < 6 && t2.y - k.last > t2.size * 0.6 && t2.y - k.last < t2.size * 1.5);
+    if (u) {
+      u.t = `${u.t} ${t2.t}`;
+      u.h += t2.h;
+      u.last = t2.y;
+    } else joined.push({ ...t2, last: t2.y });
+  }
+  const seen = /* @__PURE__ */ new Set(), list = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
+  return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
+}
+function stranger(desk, phone, plain) {
+  const d = firstRead(desk), p = firstRead(phone), out = { desktop: { loud: d.loud, acts: d.acts }, phone: { loud: p.loud, acts: p.acts } };
+  if (!plain) return out;
+  const later = (m, fact) => {
+    const hit = m.texts.filter((t2) => t2.y >= m.H).sort((a, b) => a.y - b.y).find((t2) => says(t2.t, fact));
+    if (hit) return `${(hit.y / m.H).toFixed(1).replace(".0", "")} screens down`;
+    return says(m.texts.map((t2) => t2.t).join(" "), fact) ? "in pieces further down" : "nowhere on the page";
+  };
+  out.facts = factsIn(plain).map((fact) => ({ fact, desktop: says(d.all, fact) ? "yes" : later(desk, fact), phone: says(p.all, fact) ? "yes" : later(phone, fact) }));
+  return out;
+}
+function strangerText(s) {
+  const view = (name, v) => `  ${name}: ${v.loud.map((x) => `${x.size} \u201C${x.t.length > 90 ? `${x.t.slice(0, 88)}\u2026` : x.t}\u201D`).join("  >  ") || "no text at all"}${v.acts.length ? `
+  ${" ".repeat(name.length)}  to press: ${v.acts.map((a) => `\u201C${a}\u201D`).join(", ")}` : ""}`;
+  const miss = s.facts?.filter((f3) => f3.desktop !== "yes" || f3.phone !== "yes") || [];
+  return `A stranger\u2019s first screen, loudest first. Read only this: what is it, for whom, what do I do?
+${view("desktop", s.desktop)}
+${view("phone", s.phone)}${s.facts ? miss.length ? `
+  From your plain version, not on the first screen:
+${miss.map((f3) => `    - ${f3.fact}: ${f3.desktop === "yes" ? "on desktop yes" : `desktop, ${f3.desktop}`}; ${f3.phone === "yes" ? "on phone yes" : `phone, ${f3.phone}`}`).join("\n")}` : `
+  All ${s.facts.length} lines of your plain version are on the first screen, on both.` : ""}`;
+}
+
 // skills/anti-slop-design-pro/scripts/lib/rules.mjs
 var R = (id, family2, weight, by, layer, tell, why, fix, earned, from) => ({ id, family: family2, weight, by, layer, tell, why, fix, earned, from });
 var RULES = [
@@ -25183,7 +25236,9 @@ Unfinished (look at each one; fix it or know why it stays):
 ${r.faults.map((x) => `  - ${x}`).join("\n")}` : ""}
 
 Reads as: ${f3.ground} page, ${f3.display ? `${f3.display} headline at ${f3.headline}px` : "no headline found"}, ${f3.hue === "none" ? "no strong colour" : f3.hue}, ${f3.hero} aligned.
-Largest type is ${b.typeRatio}x the text. Colour covers ${Math.round(b.colourShare * 100)}% of the page.${b.thin.length >= 2 ? `
+Largest type is ${b.typeRatio}x the text. Colour covers ${Math.round(b.colourShare * 100)}% of the page.${r.stranger ? `
+
+${strangerText(r.stranger)}` : ""}${b.thin.length >= 2 ? `
 
 Possibly dull (a persuade or experience page should answer this; a tool or an article may not need to):
 ${b.thin.map((x) => `  - ${x}`).join("\n")}` : ""}${r.shots.length ? `
@@ -25648,9 +25703,9 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/:hover/.test(r.sel) && /card|tile|feature|item|panel/i.test(r.sel) && /translate(?:Y|3d)?\([^)]*-\d|scale\(1\.\d/i.test(r.body)) hit("hover-lift", r.at, r.sel);
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ""))) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
-      const stem = r.sel.split(/:focus/)[0].trim(), root = stem.split(/\s/)[0];
-      const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && (q.sel.startsWith(stem) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel) || /:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root));
-      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
+      const stem2 = r.sel.split(/:focus/)[0].trim(), root = stem2.split(/\s/)[0];
+      const drawn = rules.some((q) => q !== r && /:focus/.test(q.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q.body) && (q.sel.startsWith(stem2) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q.sel) || /:has\([^)]*:focus|:focus-within/.test(q.sel) && q.sel.split(/[\s:]/)[0] === root));
+      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem2) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
     }
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
   }
@@ -25940,9 +25995,9 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
     server.registerTool("antislop_look", {
       title: "Look at the built page",
       description: "Opens a file or address in a real browser at desktop and phone size, measures it, and returns the report with screenshots. Finds what source cannot show: real contrast, sideways scroll, text touching the edge, repeated layouts, colours as painted. Look at the pictures before the report. Needs Playwright.",
-      inputSchema: object({ target: string2().describe("File path or http(s) address, such as http://localhost:3000"), pictures: boolean2().default(true) }),
+      inputSchema: object({ target: string2().describe("File path or http(s) address, such as http://localhost:3000"), pictures: boolean2().default(true), plain: string2().max(4e3).optional().describe("The facts a stranger needs, one a line: what it is, for whom, what they get, the price, the action. The report then says which cannot be seen without scrolling") }),
       annotations: { readOnlyHint: true, openWorldHint: true }
-    }, async ({ target, pictures }) => project2.look(target, pictures));
+    }, async ({ target, pictures, plain }) => project2.look(target, pictures, plain));
     server.registerTool("antislop_adopt", {
       title: "Read a site\u2019s theme",
       description: "Opens any site or file and returns its theme by role: colours light and dark (repaired to be readable), type, corners, spacing and motion. Give save to keep it in the project, then use the name as house on the command line. Take the system, never the name, logo, words or pictures. Needs Playwright.",
@@ -26204,9 +26259,9 @@ function measure() {
     return sides === 4 || s.boxShadow !== "none" || parseFloat(s.borderTopLeftRadius) >= 6 && rgba(s.backgroundColor)[3] > 0.02;
   };
   const plates = boxes.filter(plate);
-  const says = (e) => !!e.querySelector("h2,h3,h4,h5,p") && !e.closest('[aria-hidden="true"],[role="img"],figure');
+  const says2 = (e) => !!e.querySelector("h2,h3,h4,h5,p") && !e.closest('[aria-hidden="true"],[role="img"],figure');
   const nested = plates.filter((e) => {
-    if (!says(e)) return false;
+    if (!says2(e)) return false;
     let n = e.parentElement;
     while (n) {
       if (plates.includes(n)) return !/^(?:dialog|fieldset|form)$/i.test(n.tagName) && box.get(n).h < H * 1.2 && box.get(e).w * box.get(e).h > 0.06 * box.get(n).w * box.get(n).h;
@@ -26429,7 +26484,7 @@ function measure() {
     picture: vis / (W * H),
     pictureAll: shown2 / (W * H),
     h1words: h1 ? say(h1).split(" ").length : 0,
-    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: rgba(cs.get(e).backgroundColor)[3] > 0.3 })),
+    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: [e, ...e.children].some((k) => cs.has(k) && rgba(cs.get(k).backgroundColor)[3] > 0.3) })),
     words: say(document.body),
     cardLinks: boxes.length,
     transAll: boxes.filter((e) => cs.get(e).transitionProperty === "all" && parseFloat(cs.get(e).transitionDuration) > 0).length,
@@ -26907,7 +26962,7 @@ var notes = () => {
   while (w.nextNode()) out.push(w.currentNode.data);
   return [...out, ...[...document.querySelectorAll("style,script:not([src])")].map((e) => e.textContent)].filter((t2) => t2.includes("antislop-allow")).join("\n");
 };
-async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
+async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
   const url2 = /^(?:https?|file):/.test(target) ? target : existsSync4(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
@@ -27020,7 +27075,7 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
     const source = url2.startsWith("file:") ? lintSource(readFileSync5(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
-    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
+    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
   } finally {
     await browser.close();
   }
@@ -27334,11 +27389,11 @@ var project = {
     if (!files.length) throw new Error("No interface files found there.");
     return lintText(lintFiles(files, c), files.length);
   },
-  async look(target, pictures) {
+  async look(target, pictures, plain) {
     const c = readConfig();
     const out = pictures ? mkdtempSync(join3(tmpdir(), "antislop-")) : void 0;
     try {
-      const r = await look(target, { out, allow: c.allow });
+      const r = await look(target, { out, allow: c.allow, plain });
       const v = verdict(r.findings, c.limit);
       const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync6(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };

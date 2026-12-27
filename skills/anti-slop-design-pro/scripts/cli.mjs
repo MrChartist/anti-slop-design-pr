@@ -28,7 +28,8 @@ const HELP = `antislop <command>
       --content file.json { name, claim[], lede, action, picture, facts[[label,value]] } for the board
       --css n             print direction n as CSS tokens
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
-  look <file|url>         open it in Chromium and measure it; --out dir saves screenshots
+  look <file|url>         open it in Chromium and measure it; --out dir saves screenshots;
+                          --plain facts.txt says which of those facts a stranger cannot see without scrolling
   stress <file|url>       five widths, long words, 200% text
   house [id]              what each house is known for, its lazy copy, and what to do instead
   adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
@@ -44,7 +45,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -73,7 +74,7 @@ const commands = {
   },
   async look() {
     if (!rest[0]) throw new Error('Name a file or address to open.');
-    const { look } = await import('./lib/look.mjs'); const config = readConfig(); const r = await look(rest[0], { out: o.out, allow: config.allow }); const v = verdict(r.findings, config.limit);
+    const { look } = await import('./lib/look.mjs'); const config = readConfig(); const r = await look(rest[0], { out: o.out, allow: config.allow, plain: o.plain && readFileSync(o.plain, 'utf8') }); const v = verdict(r.findings, config.limit);
     print(o.json ? { ...r, verdict: v } : lookText(r, rest[0], v));
     process.exitCode = v.pass ? 0 : 1;
   },

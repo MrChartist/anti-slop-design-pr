@@ -32,7 +32,7 @@ And which mode. *Persuade*: one claim they believe and one action; the most room
 
 List what truly exists: facts, prices, photographs, screenshots, data, names. If nothing does, ask for the one most useful thing, or draw the product and say so. Never invent proof, customers, quotes or statistics; mark the gap instead.
 
-Then write **the plain version**: the first screen as five to ten lines of text in the order a stranger needs them. What it is, for whom, what they get, the price if it matters, the action. The finished page must be at least as quick to understand as this list.
+Then write **the plain version**: the first screen as five to ten lines of text in the order a stranger needs them. What it is, for whom, what they get, the price if it matters, the action. Save it as `.antislop/plain.txt`, one fact a line; `look` holds the page against it. The finished page must be at least as quick to understand as this list.
 
 ## 2. The idea, yours first
 
@@ -73,12 +73,12 @@ If the person is there and the stakes are high, draw the choices (`--board board
 ## 4. Look, finish, measure
 
 ```
-antislop look page.html --out .antislop/shots
+antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
 ```
 
 **First your eyes.** Open the pictures before reading any score.
 
-1. *The stranger.* From the first screen alone: what is this, for whom, what do I do? Then hold it against the plain version. Whatever the list says sooner or plainer, fix, even at the cost of boldness. Then read the headline alone, in every state it can take: does it say what this is, and is it still true? "You can visit in the middle of the day" sold short a home open at any hour. This is where pages made with this skill lose most often.
+1. *The stranger.* `look` prints what they read first, loudest first, and which plain facts they cannot see without scrolling. From those lines alone: what is this, for whom, what do I do? Whatever the plain version says sooner or plainer, fix, even at the cost of boldness. Then read the headline alone, in every state it can take: does it say what this is, and is it still true? "You can visit in the middle of the day" sold short a home open at any hour. This is where pages made with this skill lose most often.
 2. *The eye.* What does it hit first, and is that what matters most? If a second thing is as serious, is it as loud as it should be?
 3. *The finish.* Judges comparing pages blind chose the better finished one over the more original one. Go down both full pages a screen at a time and write down what you find:
    - a button, label or picture that lines up with nothing

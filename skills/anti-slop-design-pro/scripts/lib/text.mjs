@@ -1,4 +1,5 @@
 // Results as text, shared by the command line and the MCP server.
+import { strangerText } from './stranger.mjs';
 import { MODES } from './direct.mjs';
 import { report } from './verdict.mjs';
 
@@ -22,7 +23,7 @@ export function lintText(r, n) {
 
 export function lookText(r, name, v) {
   const f = r.fingerprint, b = r.boldness;
-  return `${report(r.findings, name, v)}${r.faults?.length ? `\n\nUnfinished (look at each one; fix it or know why it stays):\n${r.faults.map((x) => `  - ${x}`).join('\n')}` : ''}\n\nReads as: ${f.ground} page, ${f.display ? `${f.display} headline at ${f.headline}px` : 'no headline found'}, ${f.hue === 'none' ? 'no strong colour' : f.hue}, ${f.hero} aligned.\nLargest type is ${b.typeRatio}x the text. Colour covers ${Math.round(b.colourShare * 100)}% of the page.${b.thin.length >= 2 ? `\n\nPossibly dull (a persuade or experience page should answer this; a tool or an article may not need to):\n${b.thin.map((x) => `  - ${x}`).join('\n')}` : ''}${r.shots.length ? `\n\nLook at these before acting on the report:\n  ${r.shots.join('\n  ')}` : ''}`;
+  return `${report(r.findings, name, v)}${r.faults?.length ? `\n\nUnfinished (look at each one; fix it or know why it stays):\n${r.faults.map((x) => `  - ${x}`).join('\n')}` : ''}\n\nReads as: ${f.ground} page, ${f.display ? `${f.display} headline at ${f.headline}px` : 'no headline found'}, ${f.hue === 'none' ? 'no strong colour' : f.hue}, ${f.hero} aligned.\nLargest type is ${b.typeRatio}x the text. Colour covers ${Math.round(b.colourShare * 100)}% of the page.${r.stranger ? `\n\n${strangerText(r.stranger)}` : ''}${b.thin.length >= 2 ? `\n\nPossibly dull (a persuade or experience page should answer this; a tool or an article may not need to):\n${b.thin.map((x) => `  - ${x}`).join('\n')}` : ''}${r.shots.length ? `\n\nLook at these before acting on the report:\n  ${r.shots.join('\n  ')}` : ''}`;
 }
 
 export const stressText = (r) => r.map((c) => `${c.broken.length ? 'BROKEN' : 'holds '}  ${c.name}${c.broken.map((b) => `\n          ${b}`).join('')}`).join('\n');

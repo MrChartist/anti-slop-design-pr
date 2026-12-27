@@ -6,6 +6,7 @@ import { resolve, join } from 'node:path';
 import { RULE } from './rules.mjs';
 import { proseFindings, isStockCta, hasGluedArrow, dotChain, isFalseNumber, isTwoBeat, onlyEmoji, leadsWithEmoji, hasSparkle } from './copy.mjs';
 import { REFLEX_FACES, WORN_FACES } from './voices.mjs';
+import { stranger } from './stranger.mjs';
 import { isCream, isClay, isAiViolet } from './grounds.mjs';
 import { rgbToOklch, contrast, hueName, toHex } from './color.mjs';
 import { applyWaivers, waivers, lintSource } from './lint.mjs';
@@ -188,7 +189,7 @@ function measure() {
       odd: [...h1.querySelectorAll('*')].filter((k) => cs.has(k) && say(k) && say(k).length < say(h1).length * 0.7 && (cs.get(k).color !== cs.get(h1).color || cs.get(k).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k)) !== face(cs.get(h1)) || cs.get(k).backgroundImage !== 'none' || rgba(cs.get(k).backgroundColor)[3] > 0.1)).map(say) },
     bodyFace: (() => { const n = {}; for (const t of texts) if (t.size >= 13 && t.size <= 22) n[t.face] = (n[t.face] || 0) + t.chars; return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]; })(),
     fills: Object.entries(fills).map(([k, a]) => ({ c: k.split(',').map(Number), a })), picture: vis / (W * H), pictureAll: shown2 / (W * H), h1words: h1 ? say(h1).split(' ').length : 0,
-    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: rgba(cs.get(e).backgroundColor)[3] > 0.3 })), words: say(document.body), cardLinks: boxes.length,
+    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: [e, ...e.children].some((k) => cs.has(k) && rgba(cs.get(k).backgroundColor)[3] > 0.3) })), words: say(document.body), cardLinks: boxes.length,
     transAll: boxes.filter((e) => cs.get(e).transitionProperty === 'all' && parseFloat(cs.get(e).transitionDuration) > 0).length, sample: boxes.length, table: !!document.querySelector('table'),
   };
 }
@@ -459,7 +460,7 @@ const notes = () => {
   const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT); while (w.nextNode()) out.push(w.currentNode.data);
   return [...out, ...[...document.querySelectorAll('style,script:not([src])')].map((e) => e.textContent)].filter((t) => t.includes('antislop-allow')).join('\n');
 };
-export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
+export async function look(target, { out, allow = {}, timeout = 30000, plain } = {}) {
   const url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(target)) ? pathToFileURL(resolve(target)).href : null;
   if (!url) throw new Error(`Nothing to open at ${target}`);
   const crashes = new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url);
@@ -496,6 +497,6 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
     // Some faults, such as a removed focus ring, can only be read in the source. For a local file, read it as well.
     const source = url.startsWith('file:') ? lintSource(readFileSync(fileURLToPath(url), 'utf8'), 'page.html').filter((f) => RULE[f.id].by === 'static' || SOURCE_TOO.has(f.id)).map(({ waived, note, ...f }) => ({ ...f, view: 'source' })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f) => RULE[f.id]);
-    return { url, findings, fingerprint: fingerprint(m), boldness: boldness(m), faults, shots };
+    return { url, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
   } finally { await browser.close(); }
 }
