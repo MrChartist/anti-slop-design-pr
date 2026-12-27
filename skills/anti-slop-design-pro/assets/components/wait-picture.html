@@ -1,0 +1,41 @@
+<!--
+id: wait-picture
+title: A picture that is already nearly there
+use: any page led by photographs, on any connection
+not: small icons, or pictures that come in under a fifth of a second; then it only flickers
+motion: a soft first sight of the same picture, then the sharp one fades over it in 240ms; no grey boxes, no shimmer
+keys: if one fails, its place says so and holds a button to try again
+-->
+<style>
+.c-nearly{container-type:inline-size;padding:var(--space-3);background:var(--ground);color:var(--ink)}
+.c-nearly ul{display:grid;gap:var(--space-3) var(--space-2);margin:0;padding:0;list-style:none}@container (min-width:40rem){.c-nearly ul{grid-template-columns:repeat(6,minmax(0,1fr))}.c-nearly li{grid-column:span 2}.c-nearly li:nth-child(-n+2){grid-column:span 3}}
+.c-nearly figure{margin:0}.c-nearly .is{position:relative;aspect-ratio:3/2;overflow:clip;border-radius:min(var(--radius-plate),16px);background:var(--line)}
+.c-nearly .is::before{content:"";position:absolute;inset:-6%;background:var(--first) center/cover;filter:blur(12px)}.c-nearly .is img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.c-nearly .is img.in{opacity:1;transition:opacity .24s linear}.c-nearly .is img.now{opacity:1}
+.c-nearly .bad{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.7rem;padding:1rem;text-align:center;background:color-mix(in oklab,var(--surface) 84%,#0000)}.c-nearly .bad p{margin:0;font-weight:600}
+.c-nearly button{min-height:46px;padding:0 1.2em;border:0;border-radius:var(--radius-control);background:var(--ink);color:var(--ground);font:inherit;font-weight:650;cursor:pointer}.c-nearly button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-nearly figcaption{margin-top:.5rem;font-weight:600}.c-nearly .again{margin-top:var(--space-3)}
+@media (prefers-reduced-motion:reduce){.c-nearly .is img.in{transition:none}}
+</style>
+<!-- The first sight is the same picture, 16 dots wide, about 90 bytes, written into the page. Make it with: sharp(file).resize(16).webp({quality:30}) -->
+<div class="c-nearly"><ul>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAwABABoJYwCdAEWPaGmtQuAAP7c6O8kHukichSYcZQi0yN3VFFtmaLKTBkxvB7hCegmdn3n8qN9AVtNrAAA)"><img data-src="pictures/place-1.webp" alt="Red kayaks on a jetty under mountains" width="1180" height="860"></div><figcaption>Jetty hut</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAQCdASoQAAwABABoJZQAAcj/shwA/mqoGURReX83xqbdiPjjGZiM2jWlPge1MvXKIkRrbbm3MJMhLlZP2GJortMHCrrfL3RfYBAA)"><img data-src="pictures/place-5.webp" alt="A boathouse on a lake under grey mountains" width="1180" height="860"></div><figcaption>The boathouse</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAwABABoJQBOgBojVzBeMPIQAPJfS4K27Cgc4NO9VBjOwgtf346TncWA6nM85RXLa5vG4IYAmNPSZMHfAAAA)"><img data-src="pictures/place-3.webp" alt="A round turquoise lake in a forest" width="1180" height="860"></div><figcaption>Round lake</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAwABABoJQBOgB7FOLIF3ADb/9pxCvStWFhkNY9vWmrScJYBktIZIo9BrTPgk6imTDwh9znVKogdnuCymJ5VAdkJhrmY5FXUIGRXmTIAAA==)"><img data-src="pictures/place-2.webp" alt="Dunes under a wide sky" width="1180" height="860"></div><figcaption>The dunes</figcaption></figure></li>
+  <li><figure><div class="is" style="--first:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAwABABoJZAAAuMXNLwUAAD+TST1Lp6DrGH5+h6PSxLyBbYDKXSf/My2NKOQs1HD8DeKVXiW/fS7oAMTdGBAAAA=)"><img data-src="pictures/place-7.webp" alt="A still lake at dusk" width="1180" height="860"></div><figcaption>Matheson</figcaption></figure></li></ul>
+  <button type="button" class="again">See them come in again</button></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-nearly')) {
+  const all = [...r.querySelectorAll('.is')];
+  // For the demonstration only: how long each one takes, and one that fails the first time.
+  const slow = [900, 1500, 2100, 700, 2600]; let demo = false, failed = false;
+  const load = (box, i) => {
+    const img = box.querySelector('img'), t0 = performance.now(); box.querySelector('.bad')?.remove(); img.classList.remove('in', 'now'); img.removeAttribute('src');
+    const there = async () => { try { await img.decode(); } catch { /* it can still be shown */ } img.classList.add(performance.now() - t0 < 120 ? 'now' : 'in'); };
+    const bad = () => { img.removeAttribute('src'); box.insertAdjacentHTML('beforeend', '<div class="bad"><p>This one did not come through</p><button type="button">Try again</button></div>'); box.querySelector('.bad button').onclick = () => { load(box, i); box.querySelector('img').tabIndex = -1; box.querySelector('img').focus({ preventScroll: true }); }; };
+    img.onload = there; img.onerror = bad; const go = () => { img.src = img.dataset.src; };
+    if (!demo) go(); else setTimeout(() => { if (i === 3 && !failed) { failed = true; bad(); } else go(); }, slow[i]);
+  };
+  all.forEach(load); r.querySelector('.again').onclick = () => { demo = true; failed = false; all.forEach(load); };
+}
+</script>

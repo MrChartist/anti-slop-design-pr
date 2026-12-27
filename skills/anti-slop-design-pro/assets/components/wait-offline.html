@@ -1,0 +1,33 @@
+<!--
+id: wait-offline
+title: No connection, and nothing lost
+use: anything people write or change on the move: notes, messages, forms, a stock count
+not: a page that is only read; there, keep the last copy and say how old it is
+motion: the line about the connection slides in once, 180ms; each note gets its mark as it really goes
+keys: writing never stops; Enter keeps the note, whatever the connection does
+-->
+<style>
+.c-offline{container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:33rem;background:var(--ground);color:var(--ink)}
+.c-offline .net{display:grid;grid-template-rows:0fr;background:var(--ink);color:var(--ground);transition:grid-template-rows .18s var(--ease-out)}.c-offline.off .net,.c-offline.back .net{grid-template-rows:1fr}.c-offline .net p{min-height:0;overflow:hidden;margin:0;padding:0 var(--space-3)}.c-offline .net span{display:block;padding:.8rem 0;font-weight:600}
+.c-offline ol{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;margin:0;padding:var(--space-3);list-style:none;overflow:auto;min-height:0}.c-offline ol::before{content:"";margin-top:auto}.c-offline li{flex:none;align-self:start;max-width:min(34ch,88%);padding:.75rem 1rem;border-radius:min(var(--radius-plate),18px);background:var(--surface);box-shadow:0 0 0 1px var(--line);overflow-wrap:anywhere}.c-offline li small{display:flex;align-items:center;gap:.5em;margin-top:.25rem;color:var(--muted);font-size:var(--text-1)}
+.c-offline li.kept{background:none;box-shadow:inset 0 0 0 1.5px var(--muted)}.c-offline li small::before{content:"";width:.34em;height:.68em;border:solid currentColor;border-width:0 .15em .15em 0;rotate:42deg;translate:0 -.1em}.c-offline li.kept small::before{width:.7em;height:.7em;border:.13em solid currentColor;border-radius:50%;rotate:0deg;translate:none;background:linear-gradient(currentColor,currentColor) 50% 0/.13em 55% no-repeat}
+.c-offline form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0;padding:10px var(--space-3) 14px;background:var(--surface);box-shadow:0 -1px 0 var(--line)}.c-offline input{min-width:0;min-height:50px;padding:0 1rem;border:0;border-radius:var(--radius-control);background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--muted);font:inherit;font-size:max(16px,1em)}.c-offline input::placeholder{color:var(--muted);opacity:1}
+.c-offline form button{min-height:50px;padding:0 1.3em;border:0;border-radius:var(--radius-control);background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));font:inherit;font-weight:650;cursor:pointer}.c-offline .cut{grid-column:1/-1;justify-self:start;min-height:44px;padding:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:.28em}.c-offline :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.c-offline .net{transition:none}}
+</style>
+<section class="c-offline" aria-label="Notes from the walk"><div class="net" role="status"><p><span></span></p></div><ol tabindex="0" aria-label="Notes"></ol><form><input aria-label="A note" placeholder="What do you see?" autocomplete="off" enterkeyhint="send"><button>Keep</button><button type="button" class="cut" aria-pressed="false">Cut the connection</button></form></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-offline')) {
+  const ol = r.querySelector('ol'), f = r.querySelector('form'), q = f.querySelector('input'), cut = r.querySelector('.cut'), net = r.querySelector('.net span'), lang = document.documentElement.lang || undefined, KEY = 'notes-not-sent', say = (d) => new Date(d).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' }); let down = !navigator.onLine, forced = false, t, sending = false;
+  const notes = [{ x: 'Two cranes over the mill, going north.', d: Date.now() - 41 * 6e4, s: 1 }, { x: 'The bridge is shut. There is a sign, but only on the far side.', d: Date.now() - 19 * 6e4, s: 1 }];
+  // Kept on the phone first, always. Sending is a second thing, and can wait.
+  try { notes.push(...JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { /* private window */ } const store = () => { try { localStorage.setItem(KEY, JSON.stringify(notes.filter((n) => !n.s))); } catch { /* private window */ } };
+  const add = (n) => { const li = document.createElement('li'), s = document.createElement('small'); li.append(n.x, s); n.li = li; ol.append(li); mark(n); }, mark = (n) => { n.li.className = n.s ? '' : 'kept'; n.li.lastChild.textContent = n.s ? `Sent ${say(n.d)}` : `Kept here, ${say(n.d)}`; };
+  const wait = () => notes.filter((n) => !n.s), line = () => { const n = wait().length; net.textContent = n ? `No connection. ${n === 1 ? 'One note is' : `${n} notes are`} kept here and ${n === 1 ? 'goes' : 'go'} when it is back.` : 'No connection. Go on writing: it is kept here.'; };
+  const send = async () => { if (sending) return; sending = true; for (const n of wait()) { await new Promise((k) => setTimeout(k, 260)); if (down) break; /* your own request goes here */ n.s = 1; mark(n); store(); } sending = false; };
+  const change = async (d) => { down = d; clearTimeout(t); r.classList.toggle('off', d); if (d) { r.classList.remove('back'); return line(); } const n = wait().length; await send(); if (down) return; if (n) { r.classList.add('back'); net.textContent = `Back. ${n === 1 ? 'Your note has' : `All ${n} notes have`} gone.`; t = setTimeout(() => r.classList.remove('back'), 3200); } };
+  notes.forEach(add); ol.scrollTop = 9e4; if (down) change(true); else if (wait().length) send();
+  f.onsubmit = (e) => { e.preventDefault(); const x = q.value.trim(); if (!x) return q.focus(); const n = { x, d: Date.now(), s: 0 }; notes.push(n); add(n); store(); q.value = ''; q.focus(); ol.scrollTop = 9e4; down ? line() : send(); };
+  cut.onclick = () => { forced = !forced; cut.setAttribute('aria-pressed', forced); cut.textContent = forced ? 'Bring it back' : 'Cut the connection'; change(forced || !navigator.onLine); }; addEventListener('offline', () => change(true)); addEventListener('online', () => { if (!forced) change(false); });
+}
+</script>

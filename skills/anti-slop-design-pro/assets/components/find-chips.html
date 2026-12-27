@@ -1,0 +1,41 @@
+<!--
+id: find-chips
+title: Chips that know what is behind them
+use: up to three questions with a few answers each, over something people look at
+not: twenty answers to a question; give that a list with a search
+motion: what stays slides to its new place in 260ms, what goes is gone at once
+keys: every chip is a button that is in or out; the count is read with it; one button puts everything back
+-->
+<style>
+.c-chips{container-type:inline-size;padding:var(--space-3);background:var(--ground);color:var(--ink)}
+.c-chips h2{margin:0;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-chips .top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:48px;margin-bottom:var(--space-2)}.c-chips .all{min-height:44px;padding:0 .2em;border:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:2px;cursor:pointer;white-space:nowrap}.c-chips .all[hidden]{display:none}
+.c-chips .ask{display:grid;gap:var(--space-2);margin-bottom:var(--space-3)}.c-chips .q{display:flex;gap:8px;margin:0 calc(-1*var(--space-3));padding:3px var(--space-3);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.c-chips .q button{display:flex;align-items:center;gap:.55em;flex:none;min-height:44px;padding:0 .9em 0 1em;border:0;border-radius:var(--radius-control);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--muted);font:inherit;font-weight:600;cursor:pointer;transition:background .12s linear,color .12s linear}
+.c-chips .q small{font-size:.86em;font-weight:400;font-variant-numeric:tabular-nums;color:var(--muted)}.c-chips .q [aria-pressed=true]{background:var(--ink);color:var(--ground);box-shadow:none}.c-chips .q [aria-pressed=true] small{color:inherit}.c-chips .q [aria-disabled=true]{color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);cursor:default}
+.c-chips .q button:active:not([aria-disabled=true]){translate:0 1px}.c-chips :is(.q button,.all):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-chips .has{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);margin:0;padding:0;list-style:none;min-height:16rem;align-content:start}@container (min-width:36rem){.c-chips .has{grid-template-columns:repeat(5,minmax(0,1fr))}}@container (min-width:60rem){.c-chips .has{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.c-chips .has li{font-size:var(--text-1);line-height:1.3}.c-chips .has li[hidden]{display:none}.c-chips .has img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:.4rem;border-radius:min(var(--radius-plate),8px)}
+@media (prefers-reduced-motion:reduce){.c-chips .q button{transition:none}}
+</style>
+<section class="c-chips" aria-label="Plants on paper"><div class="top"><h2 aria-live="polite"></h2><button type="button" class="all" hidden>Show all</button></div><div class="ask"></div><ul class="has"></ul></section>
+<script type="module">
+const ASK = { What: ['Flowers', 'Fruit'], Colour: ['Red', 'Purple', 'White', 'Orange'], Behind: ['Hills', 'Leaves', 'Bare paper', 'Brown'] };
+const HAS = [['Dragon arum', 'pictures/plate-1.webp', 'Flowers Purple Hills'], ['Orange lily', 'pictures/plate-2.webp', 'Flowers Orange Bare paper'], ['Auriculas', 'pictures/plate-3.webp', 'Flowers Red Orange Hills'], ['Peaches', 'pictures/plate-4.webp', 'Fruit Orange Brown'], ['American cowslip', 'pictures/plate-5.webp', 'Flowers Purple Hills'], ['Turban lily', 'pictures/plate-6.webp', 'Flowers Red Bare paper'], ['Plums', 'pictures/plate-7.webp', 'Fruit Purple Brown'], ['Marigolds, one anemone', 'pictures/plate-8.webp', 'Flowers Red Bare paper'], ['Blue passion flower', 'pictures/plate-9.webp', 'Flowers White Leaves'], ['White lily', 'pictures/plate-10.webp', 'Flowers White Bare paper'], ['Melon', 'pictures/plate-11.webp', 'Fruit Orange Brown'], ['Rhododendron', 'pictures/plate-12.webp', 'Flowers Purple Hills'], ['Cherries', 'pictures/plate-13.webp', 'Fruit Red Brown'], ['Sensitive plant', 'pictures/plate-14.webp', 'Flowers Red Hills']];
+for (const r of document.querySelectorAll('.c-chips')) {
+  const ask = r.querySelector('.ask'), ul = r.querySelector('.has'), h = r.querySelector('h2'), all = r.querySelector('.all'), on = Object.fromEntries(Object.keys(ASK).map((q) => [q, new Set()]));
+  ask.innerHTML = Object.entries(ASK).map(([q, l]) => `<div class="q" role="group" aria-label="${q}" data-q="${q}">${l.map((a) => `<button type="button" aria-pressed="false" value="${a}">${a} <small></small></button>`).join('')}</div>`).join('');
+  ul.innerHTML = HAS.map(([n, i]) => `<li><img src="${i}" alt="" loading="lazy">${n}</li>`).join(''); const li = [...ul.children];
+  // Two answers to one question mean either. Two questions mean both.
+  const fits = (x, but, a) => Object.entries(on).every(([q, s]) => { const w = q === but ? new Set([...s, a]) : s; return !w.size || [...w].some((v) => x[2].includes(v)); });
+  const show = (move) => {
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, was = new Map(li.filter((e) => !e.hidden).map((e) => [e, e.getBoundingClientRect()])); li.forEach((e, i) => { e.hidden = !fits(HAS[i]); });
+    if (move && !calm) for (const [e, a] of was) if (!e.hidden) { const b = e.getBoundingClientRect(), x = a.x - b.x, y = a.y - b.y; if (x || y) e.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.3,.8,.3,1)' }); }
+    const n = li.filter((e) => !e.hidden).length, some = Object.values(on).some((s) => s.size); h.textContent = some ? `${n} of ${HAS.length}` : `${HAS.length} plants on paper`; all.hidden = !some;
+    // The number says how many it brings, with the other questions as they are. Nothing behind it: it says so and does nothing.
+    for (const b of ask.querySelectorAll('button')) { const q = b.parentElement.dataset.q, c = HAS.filter((x) => x[2].includes(b.value) && fits(x, q, b.value)).length; b.lastElementChild.textContent = c; b.setAttribute('aria-pressed', on[q].has(b.value)); b.setAttribute('aria-disabled', !c && !on[q].has(b.value)); b.setAttribute('aria-label', `${b.value}, ${c}`); }
+  };
+  ask.onclick = (e) => { const b = e.target.closest('button'); if (!b || b.ariaDisabled === 'true') return; const s = on[b.parentElement.dataset.q]; s.has(b.value) ? s.delete(b.value) : s.add(b.value); show(true); };
+  all.onclick = () => { for (const s of Object.values(on)) s.clear(); show(true); ask.querySelector('button').focus({ preventScroll: true }); }; show();
+}
+</script>

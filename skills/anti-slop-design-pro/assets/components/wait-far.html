@@ -1,0 +1,47 @@
+<!--
+id: wait-far
+title: How far along, and how long still
+use: anything over ten seconds that can be measured: sending files, making a film, a big copy
+not: a wait nobody can measure; say what is happening instead, and do not draw a bar
+motion: the bar moves only when something moved; the time is rounded, changes at most every two seconds, and never jumps up and down
+keys: hold and go on is one button; stopping keeps what is done and offers it back for a while
+-->
+<style>
+.c-far{container-type:inline-size;padding:var(--space-3);background:var(--ground);color:var(--ink)}.c-far .in{max-width:38rem}
+.c-far h2{margin:0;font:var(--display-weight) var(--text-5)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;min-height:2.1em;display:flex;align-items:end}
+.c-far .bar{position:relative;height:14px;margin:var(--space-3) 0 .7rem;border-radius:min(var(--radius-control),7px);background:color-mix(in oklab,var(--ink) 16%,var(--ground));overflow:clip}.c-far .bar i{position:absolute;inset:0;background:var(--accent);transform-origin:0 0;scale:var(--v,0) 1}.c-far .held .bar i{background:var(--muted)}
+/* A line where one file ends and the next begins. */
+.c-far .bar b{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--ground)}
+.c-far .now{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2em 1em;margin:0;font-variant-numeric:tabular-nums}.c-far .now span:last-child{color:var(--muted)}
+.c-far ul{margin:var(--space-3) 0 0;padding:0;list-style:none}.c-far li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:.8em;align-items:center;min-height:48px;border-top:1px solid var(--line);color:var(--muted)}.c-far li.at{color:var(--ink);font-weight:650}.c-far li.done{color:var(--ink)}.c-far li span{overflow-wrap:anywhere}.c-far li small{font-weight:400;font-variant-numeric:tabular-nums}
+.c-far li::before{content:"";justify-self:center;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}.c-far li.at::before{background:var(--accent);box-shadow:none;width:12px;height:12px}.c-far li.done::before{width:.42em;height:.85em;border-radius:0;box-shadow:none;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:42deg;translate:0 -2px}
+.c-far .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--space-3)}.c-far button{white-space:nowrap;min-height:48px;padding:0 1.3em;border:0;border-radius:var(--radius-control);font:inherit;font-weight:650;cursor:pointer;background:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--ink)}.c-far .hold{background:var(--ink);color:var(--ground);box-shadow:none;min-width:8.5em}.c-far button:active{translate:0 1px}.c-far button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-far [hidden]{display:none}
+.c-far .bar i{transition:scale .2s linear}@media (prefers-reduced-motion:reduce){.c-far .bar i{transition:none}}
+</style>
+<section class="c-far" aria-label="Sending the film"><div class="in"><h2></h2><div class="bar" role="progressbar" aria-label="Sent" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="now"><span class="done"></span><span class="rate"></span></p><ul></ul><div class="do"><button type="button" class="hold">Hold</button><button type="button" class="stop">Stop</button></div><p class="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p></div></section>
+<script type="module">
+const FILES = [['Wedding, the speeches.mov', 412], ['Wedding, the dance.mov', 655], ['The dog and the cake.mov', 48]];
+for (const r of document.querySelectorAll('.c-far')) {
+  const $ = (s) => r.querySelector(s), box = $('.in'), h = $('h2'), bar = $('.bar'), ul = $('ul'), hold = $('.hold'), stop = $('.stop'), total = FILES.reduce((a, f) => a + f[1], 0), lang = document.documentElement.lang || undefined, n1 = (n) => n.toLocaleString(lang, { maximumFractionDigits: 1 }), mb = (n) => n >= 1000 ? `${n1(n / 1000)} GB` : `${Math.round(n)} MB`;
+  let sum = 0; bar.insertAdjacentHTML('beforeend', FILES.slice(0, -1).map((f) => `<b style="--x:${(sum += f[1]) / total * 100}%"></b>`).join('')); ul.innerHTML = FILES.map((f) => `<li><span>${f[0]}</span><small>${mb(f[1])}</small></li>`).join('');
+  let sent = 0, state = 'go', rate = 0, told = 0, words = '', t0 = 0, seed = 7, quarter = 0; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  // People plan with "about two minutes", not with 1:53, 2:20, 1:47. Few steps, and it only goes up if it really did.
+  const about = (s) => s < 8 ? 'A few seconds' : s < 25 ? 'Less than half a minute' : s < 50 ? 'Less than a minute' : s < 90 ? 'About a minute' : `About ${Math.round(s / 60)} minutes`;
+  const paint = (now) => {
+    const v = sent / total; bar.style.setProperty('--v', v); bar.setAttribute('aria-valuenow', Math.round(v * 100)); let acc = 0; [...ul.children].forEach((li, i) => { const a = acc; acc += FILES[i][1]; li.className = sent >= acc - .01 ? 'done' : sent >= a && state !== 'end' ? 'at' : ''; });
+    if (state === 'go' && now - told > 2000) { told = now; words = `${about((total - sent) / rate)} still`; } h.textContent = { go: words, hold: 'Held. Nothing is lost.', stop: 'Stopped', end: 'All three are there' }[state]; $('.done').textContent = `${mb(sent)} of ${mb(total)}`; $('.rate').textContent = state === 'go' ? `${n1(Math.round(rate * 2) / 2)} MB a second` : ''; box.classList.toggle('held', state !== 'go' && state !== 'end');
+    bar.setAttribute('aria-valuetext', `${Math.round(v * 100)}%, ${h.textContent}`);
+  };
+  const tick = (now) => {
+    if (state !== 'go' || !r.isConnected) return; const dt = Math.min(1, (now - (t0 || now)) / 1000); t0 = now;
+    // Replace these two lines with what your upload tells you. The speed people read is the average of the last moments, not this one.
+    const real = 34 + 26 * rnd(); sent = Math.min(total, sent + real * dt); rate = rate ? rate + (real - rate) * Math.min(1, dt / 3) : real;
+    if (sent >= total) { state = 'end'; hold.hidden = true; stop.textContent = 'Again'; $('.say').textContent = 'All three are there'; } else if (Math.floor(sent / total * 4) > quarter) { quarter = Math.floor(sent / total * 4); $('.say').textContent = `${quarter * 25}%`; }
+    paint(now); requestAnimationFrame(tick);
+  };
+  const go = () => { state = 'go'; t0 = 0; told = -9999; hold.textContent = 'Hold'; stop.textContent = 'Stop'; hold.hidden = false; requestAnimationFrame(tick); };
+  hold.onclick = () => { if (state === 'go') { state = 'hold'; hold.textContent = 'Go on'; paint(0); $('.say').textContent = 'Held'; } else go(); };
+  stop.onclick = () => { if (state === 'end') { sent = quarter = 0; return go(); } if (state === 'stop') { sent = quarter = 0; return go(); } state = 'stop'; hold.textContent = `Go on from ${Math.round(sent / total * 100)}%`; stop.textContent = 'From the start'; paint(0); hold.focus(); $('.say').textContent = 'Stopped. What was sent is kept for a day.'; };
+  go();
+}
+</script>

@@ -1,0 +1,36 @@
+<!--
+id: wait-order
+title: Where is my order
+use: food, a parcel, a repair, papers at an office: people come back only to ask when
+not: something that takes a minute; or steps that mean something to you and nothing to them
+motion: the line fills to now and no further; a step that has just happened gets its tick in 200ms
+keys: nothing to press unless something is late; then there are two ways out
+-->
+<style>
+.c-whereis{container-type:inline-size;background:var(--field);color:var(--field-ink);padding:var(--space-4) var(--space-3)}
+.c-whereis h2{margin:0;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);font-stretch:var(--display-stretch)}.c-whereis h2 b{display:block;font:var(--display-weight) clamp(4rem,24cqi,11rem)/.92 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums lining-nums;margin:.06em 0 .04em -.04em}
+.c-whereis .why{margin:var(--space-2) 0 0;max-width:44ch;min-height:3.2em}
+.c-whereis ol{display:grid;margin:var(--space-4) 0 0;padding:0;list-style:none}.c-whereis li{position:relative;padding:0 0 var(--space-3) 2.4rem;line-height:1.35}.c-whereis li:last-child{padding-bottom:0}.c-whereis li b{display:block;font-weight:650}.c-whereis li small{font-size:var(--text-1);font-variant-numeric:tabular-nums}
+.c-whereis li::before{content:"";position:absolute;z-index:1;left:0;top:0;width:1.35em;height:1.35em;border-radius:50%;background:var(--field);box-shadow:inset 0 0 0 2px currentColor}.c-whereis .past::before{background:var(--field-ink)}.c-whereis .past::after{content:"";position:absolute;z-index:2;left:.5em;top:.28em;width:.36em;height:.7em;border:solid var(--field);border-width:0 .16em .16em 0;rotate:42deg}.c-whereis .at::before{box-shadow:inset 0 0 0 .38em currentColor}
+.c-whereis li i{position:absolute;left:calc(.675em - 1.5px);top:1.2em;bottom:-.1em;width:3px;background:linear-gradient(currentColor,currentColor) 0 0/100% calc(var(--v,0)*100%) no-repeat color-mix(in oklab,currentColor 26%,var(--field))}.c-whereis li:last-child i{display:none}
+@container (min-width:44rem){.c-whereis ol{grid-template-columns:repeat(4,1fr)}.c-whereis li{padding:2.2rem var(--space-2) 0 0}.c-whereis li i{left:1.2em;right:-.1em;top:calc(.675em - 1.5px);bottom:auto;width:auto;height:3px;background-size:calc(var(--v,0)*100%) 100%}}
+.c-whereis .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--space-4)}.c-whereis button{min-height:48px;padding:0 1.2em;border:0;border-radius:var(--radius-control);background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;font:inherit;font-weight:650;cursor:pointer}.c-whereis button:focus-visible{outline:3px solid currentColor;outline-offset:3px}.c-whereis .late button:first-child{background:var(--field-ink);color:var(--field);box-shadow:none}.c-whereis [hidden]{display:none}
+</style>
+<section class="c-whereis" aria-label="Your order"><h2></h2><p class="why" role="status"></p><ol></ol><div class="do late" hidden><button type="button" class="wait">I will wait</button><button type="button" class="money">Money back, no questions</button></div><div class="do"><button type="button" class="try">What if it is late?</button></div></section>
+<script type="module">
+// Minutes after the order. The words are what the person at the door cares about, not the kitchen's own.
+const STEPS = [['Your dough is being opened', 'Dough opened', 0], ['In the oven', 'Out of the oven', 9], ['On Mina’s bike', 'Left the kitchen', 17], ['At your door', 'At your door', 31]];
+for (const r of document.querySelectorAll('.c-whereis')) {
+  const $ = (s) => r.querySelector(s), h = $('h2'), why = $('.why'), ol = $('ol'), lateBox = $('.late'), tryB = $('.try'), lang = document.documentElement.lang || undefined, began = Date.now() - 12 * 6e4; let late = 0, back = false;
+  const clock = (m) => new Date(began + m * 6e4).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
+  ol.innerHTML = STEPS.map(() => '<li><i></i><b></b><small></small></li>').join('');
+  const show = () => {
+    const now = (Date.now() - began) / 6e4, when = STEPS.map((s, i) => s[2] + (i > 1 ? late : 0)), left = Math.ceil(when.at(-1) - now), at = when.findLastIndex((w) => w <= now);
+    if (back) { h.innerHTML = '<b>Sorry.</b> Your money is on its way back'; why.textContent = 'It is in your account within two days. The pizza is still coming; it is yours.'; } else if (left > 0) { h.innerHTML = `At your door in <b>${left}</b> ${left === 1 ? 'minute' : 'minutes'}, at ${clock(when.at(-1))}`; why.textContent = late ? `${late} minutes later than we said. The oven was full when yours came up. That is on us, so the drinks are free.` : 'You can put the phone away. It rings once, when the bike turns into your street.'; } else { h.innerHTML = '<b>Here</b> Mina is at your door'; why.textContent = 'Eat it while it is hot.'; }
+    [...ol.children].forEach((li, i) => { const past = i < at || at === STEPS.length - 1; li.className = past ? 'past' : i === at ? 'at' : ''; li.querySelector('b').textContent = i === at || i > at ? STEPS[i][0] : STEPS[i][1]; li.querySelector('small').textContent = i <= at ? clock(when[i]) : `about ${clock(when[i])}`; li.querySelector('i').style.setProperty('--v', i < at ? 1 : i === at && i < 3 ? Math.min(1, (now - when[i]) / (when[i + 1] - when[i])) : 0); i === at ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+    lateBox.hidden = !late || back || r.dataset.waits === '1';
+  };
+  tryB.onclick = () => { late = late ? 0 : 11; back = false; r.dataset.waits = ''; tryB.textContent = late ? 'Back to on time' : 'What if it is late?'; show(); }; $('.wait').onclick = () => { r.dataset.waits = '1'; show(); why.textContent = 'Thank you. The new time will hold.'; tryB.focus(); }; $('.money').onclick = () => { back = true; show(); tryB.focus(); };
+  show(); const t = setInterval(() => r.isConnected ? (back || r.dataset.waits === '1' ? 0 : show()) : clearInterval(t), 5000);
+}
+</script>

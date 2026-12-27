@@ -1,6 +1,6 @@
 # Every part of a site or an app
 
-Written by `tools/build-list.mjs`; change it there. **104 parts are made**, tested with mouse, keyboard, touch and reduced motion. 126 lines are still to be made, one group at a time.
+Written by `tools/build-list.mjs`; change it there. **112 parts are made**, tested with mouse, keyboard, touch and reduced motion. 119 lines are still to be made, one group at a time.
 
 `antislop component <id>` prints one in your tokens. All of them, working: `docs/guide.html`.
 
@@ -107,12 +107,12 @@ Written by `tools/build-list.mjs`; change it there. **104 parts are made**, test
 - [x] Panel with controls: `drop-panel`. From open repos
 - [x] Right-click and long press: `drop-press`. From open repos
 
-## Filters (0 of 4)
+## Filters (4 of 4)
 
-- [ ] Chips with a count. From open repos
-- [ ] Side panel for a shop. From shops
-- [ ] Sentence you edit
-- [ ] Sort and view
+- [x] Chips with a count: `find-chips`. From open repos
+- [x] Side panel for a shop: `find-panel`. From shops
+- [x] Sentence you edit: `find-sentence`
+- [x] Sort and view: `find-sort`
 
 ## Cards that ask (6 of 6)
 
@@ -167,13 +167,14 @@ Written by `tools/build-list.mjs`; change it there. **104 parts are made**, test
 - [ ] Code, with copy. From tools
 - [ ] Film with captions
 
-## Waiting and progress (1 of 5)
+## Waiting and progress (5 of 6)
 
 - [x] Loading, placeholder and all: `loading`
-- [ ] How far along. From open repos
-- [ ] Steps of an order. From shops
+- [x] A picture that is nearly there: `wait-picture`
+- [x] How far along: `wait-far`. From open repos
+- [x] Steps of an order: `wait-order`. From shops
 - [ ] Pull to refresh. From phone apps
-- [ ] No connection
+- [x] No connection: `wait-offline`
 
 ## Clocks (12 of 12)
 
