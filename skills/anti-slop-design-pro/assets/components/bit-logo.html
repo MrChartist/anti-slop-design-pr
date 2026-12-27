@@ -1,0 +1,50 @@
+<!--
+id: bit-logo
+title: A mark that holds up everywhere
+use: showing a brand to whoever will place it: sizes, one colour, the room it needs
+not: as decoration, and never with a mark that is not yours. This one is made up
+motion: the clear space draws itself round the mark in 300ms when asked for
+keys: the clear space is a switch, the colour three radio buttons
+-->
+<style>
+.c-bit-logo{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-bit-logo .set{display:grid;gap:12px}
+@container (min-width:46rem){.c-bit-logo .set{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.c-bit-logo .stage{grid-row:span 2}.c-bit-logo .bar{grid-column:1/-1}}
+.c-bit-logo .stage,.c-bit-logo .tile{display:grid;place-items:center;min-width:0;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-bit-logo .stage{min-height:24rem;background:var(--plate);box-shadow:var(--plate-edge)}
+.c-bit-logo .lock{display:inline-flex;align-items:center;gap:.28em;font:700 clamp(2.6rem,10cqi,6rem)/1 var(--font-display);letter-spacing:-.05em;white-space:nowrap}
+.c-bit-logo .mark{flex:none;width:1.25em;height:1.25em;fill:currentColor}.c-bit-logo .mark .w{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+.c-bit-logo .stage .mark{color:var(--accent)}
+.c-bit-logo .room{position:relative;padding:clamp(16px,4cqi,40px)}
+.c-bit-logo .room::before{content:"";position:absolute;inset:0;border:1.5px dashed var(--muted);border-radius:14px;opacity:0;scale:1.08;transition:opacity .3s,scale .3s var(--ease-out)}.c-bit-logo .on .room::before{opacity:1;scale:1}
+.c-bit-logo .room i{position:absolute;width:clamp(16px,4cqi,40px);height:clamp(16px,4cqi,40px);border-radius:50%;background:color-mix(in oklab,var(--accent) 24%,#0000);opacity:0;transition:opacity .3s}.c-bit-logo .on .room i{opacity:1}
+.c-bit-logo .room i:nth-of-type(1){left:0;top:50%;translate:0 -50%}.c-bit-logo .room i:nth-of-type(2){right:0;top:50%;translate:0 -50%}.c-bit-logo .room i:nth-of-type(3){top:0;left:50%;translate:-50% 0}.c-bit-logo .room i:nth-of-type(4){bottom:0;left:50%;translate:-50% 0}
+.c-bit-logo .one{min-height:11.5rem;background:var(--accent);color:var(--accent-ink)}.c-bit-logo .one .lock{font-size:clamp(2rem,5cqi,3rem)}
+.c-bit-logo .small{display:flex;justify-content:center;gap:22px;align-items:end;min-height:11.5rem;background:#000;color:#fff}
+.c-bit-logo .small span{display:grid;justify-items:center;gap:10px;font-size:.75rem;font-weight:600}
+.c-bit-logo .app{display:grid;place-items:center;width:72px;height:72px;border-radius:22px;corner-shape:var(--corner);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}.c-bit-logo .app .mark{width:48px;height:48px}
+.c-bit-logo .s32 .mark{width:32px;height:32px}.c-bit-logo .s16 .mark{width:16px;height:16px}.c-bit-logo .s16 .w{stroke-width:7}
+.c-bit-logo .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:4px}
+.c-bit-logo fieldset{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:4px;border:0;border-radius:99px;background:var(--well);box-shadow:var(--well-edge)}
+.c-bit-logo legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-bit-logo label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;font-weight:600;cursor:pointer;color:var(--muted)}.c-bit-logo label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink)}.c-bit-logo input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-bit-logo label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.c-bit-logo .space{min-height:48px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer}.c-bit-logo .space[aria-pressed=true]{box-shadow:var(--soft-down)}.c-bit-logo .space:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-bit-logo [data-ink=ink] .stage .mark{color:var(--ink)}.c-bit-logo [data-ink=white] .stage{background:#000;color:#fff}.c-bit-logo [data-ink=white] .stage .mark{color:#fff}
+@media (forced-colors:active){.c-bit-logo :is(.stage,.tile,.space){border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-bit-logo .room::before,.c-bit-logo .room i{transition:none}}
+</style>
+<section class="c-bit-logo" aria-label="The Skerry mark"><div class="set">
+  <div class="stage"><span class="room"><i></i><i></i><i></i><i></i><span class="lock" role="img" aria-label="Skerry, the mark and the name"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 30C11 17 18 9 24 9s13 8 17 21Z"/><path class="w" d="M6 39q4.500-4 9 0t9 0 9 0 9 0"/></svg><span aria-hidden="true">skerry</span></span></span></div>
+  <div class="tile one"></div>
+  <div class="tile small" role="img" aria-label="The mark as an app icon, at 32 and at 16 pixels"><span><b class="app"></b>App</span><span class="s32">32 px</span><span class="s16">16 px</span></div>
+  <div class="bar"><fieldset><legend>Colour of the mark</legend><label><input type="radio" name="c-bit-logo" value="accent" checked>Colour</label><label><input type="radio" name="c-bit-logo" value="ink">Ink</label><label><input type="radio" name="c-bit-logo" value="white">Reversed</label></fieldset><button type="button" class="space" aria-pressed="false">Show the room it needs</button></div>
+</div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-bit-logo')) {
+  const set = r.querySelector('.set'), mark = r.querySelector('.mark'), copy = () => mark.cloneNode(true);
+  const one = r.querySelector('.lock').cloneNode(true); one.ariaLabel = 'Skerry in one colour'; r.querySelector('.one').append(one);
+  r.querySelector('.app').append(copy()); r.querySelector('.s32').prepend(copy()); r.querySelector('.s16').prepend(copy());
+  r.querySelector('fieldset').onchange = (e) => { set.dataset.ink = e.target.value; };
+  r.querySelector('.space').onclick = (e) => { const b = e.currentTarget, on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); set.classList.toggle('on', on); };
+}
+</script>

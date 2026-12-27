@@ -1,0 +1,44 @@
+<!--
+id: bit-list
+title: Lists that look like what they are
+use: steps in order, things to tick, words and their meanings, and lists inside lists
+not: two items, which are a sentence; or anything with more than one column of facts, which is a table
+motion: a tick draws itself in 250ms and its line is struck through; the count follows
+keys: the ticks are real checkboxes; Space sets them
+-->
+<style>
+.c-bit-list{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-bit-list .set{display:grid;gap:12px}
+@container (min-width:46rem){.c-bit-list .set{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c-bit-list section{padding:clamp(18px,3.6cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-bit-list h3{margin:0 0 18px;font:var(--display-weight) 1.7rem/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-bit-list :is(ol,ul,dl){margin:0;padding:0;list-style:none;line-height:1.45}
+/* Numbered: the figure is large enough to find again with a wet finger. */
+.c-bit-list .steps{counter-reset:step}.c-bit-list .steps li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;font-weight:500}.c-bit-list .steps li+li{margin-top:16px}
+.c-bit-list .steps li::before{content:counter(step);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--soft);box-shadow:var(--soft-edge);font:600 1.15rem var(--font-display);font-variant-numeric:tabular-nums}
+.c-bit-list .ticks label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;min-height:48px;font-weight:600;cursor:pointer;position:relative}
+.c-bit-list input{appearance:none;width:30px;height:30px;margin:0;border-radius:10px;corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);cursor:pointer;transition:background-color .2s}.c-bit-list input:checked{background:var(--accent)}.c-bit-list input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-bit-list .ticks svg{position:absolute;left:0;top:50%;translate:0 -50%;width:30px;height:30px;pointer-events:none;fill:none;stroke:var(--accent-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.c-bit-list .ticks path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .25s var(--ease-out)}.c-bit-list :checked~svg path{stroke-dashoffset:0}
+.c-bit-list .ticks span{text-decoration:line-through;text-decoration-color:#0000;transition:color .25s,text-decoration-color .25s}.c-bit-list :checked~span{color:var(--muted);text-decoration-color:currentColor}
+.c-bit-list .left{margin:14px 0 0;font-size:.875rem;font-weight:600;color:var(--muted)}
+.c-bit-list dt{font-weight:700;font-size:1.0625rem}.c-bit-list dd{margin:2px 0 0;color:var(--muted);font-weight:500}.c-bit-list dd+dt{margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in oklab,var(--ink) 9%,#0000)}
+.c-bit-list .nest>li{font-weight:700}.c-bit-list .nest>li+li{margin-top:16px}
+.c-bit-list .nest ul{margin:8px 0 0 5px;padding-left:20px;border-left:2px solid color-mix(in oklab,var(--ink) 14%,#0000);font-weight:500}.c-bit-list .nest ul li{position:relative;padding:4px 0}
+.c-bit-list .nest ul li::before{content:"";position:absolute;left:-20px;top:1em;width:10px;height:2px;background:color-mix(in oklab,var(--ink) 14%,#0000)}
+@media (forced-colors:active){.c-bit-list input{appearance:auto}.c-bit-list .ticks svg{display:none}}
+@media (prefers-reduced-motion:reduce){.c-bit-list :is(input,path,span){transition:none}}
+</style>
+<div class="c-bit-list"><div class="set">
+  <section><h3>Lighting the stove</h3><ol class="steps"><li>Open the damper, the small lever on the pipe.</li><li>Two sticks of kindling and one twist of paper.</li><li>Light it low, and leave the door ajar a minute.</li><li>Close the door once the sticks have caught.</li></ol></section>
+  <section><h3>Before the boat</h3><ul class="ticks"></ul><p class="left" role="status"></p></section>
+  <section><h3>Words used here</h3><dl><dt>Bothy</dt><dd>A plain hut, left open, with no charge.</dd><dt>Painter</dt><dd>The rope at the front of a small boat.</dd><dt>Damper</dt><dd>The plate that lets the stove breathe.</dd></dl></section>
+  <section><h3>In the shed</h3><ul class="nest"><li>By the door<ul><li>Two paraffin lamps</li><li>Matches, in the tin</li></ul></li><li>On the back wall<ul><li>Oars, four</li><li>Life jackets<ul><li>Adult, three</li><li>Child, two</li></ul></li></ul></li></ul></section>
+</div></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-bit-list')) {
+  const ul = r.querySelector('.ticks'), left = r.querySelector('.left');
+  ul.innerHTML = ['Fill the water can', 'Charge the torch', 'Tell someone when you are back', 'Pack the dry socks', 'Look at the forecast'].map((t, i) => `<li><label><input type="checkbox"${i ? '' : ' checked'}><svg viewBox="0 0 30 30" aria-hidden="true"><path pathLength="1" d="M8 15.500l5 5 9.500-10.500"/></svg><span>${t}</span></label></li>`).join('');
+  const show = () => { const n = ul.querySelectorAll(':not(:checked)[type=checkbox]').length; left.textContent = n ? `${n} still to do` : 'All done. Off you go.'; };
+  ul.addEventListener('change', show); show();
+}
+</script>

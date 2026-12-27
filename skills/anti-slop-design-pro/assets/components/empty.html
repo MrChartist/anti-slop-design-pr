@@ -7,36 +7,39 @@ motion: hanging the first tool drops it onto its peg in 260ms, once, because it 
 keys: Enter in the first box adds; every next step is a real button or field in reading order; focus goes to what the step produced
 -->
 <style>
-.c-empty{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink));display:grid;grid-template-columns:minmax(0,1fr);background:var(--w);color:var(--on);border-radius:var(--radius-plate);container-type:inline-size}
-.c-empty.lost{--w:var(--color-3,var(--field));--on:var(--color-3-ink,var(--field-ink))}
-.c-empty.done{--w:var(--color-2,var(--surface));--on:var(--color-2-ink,var(--ink))}
-.c-empty.shut{--w:var(--surface);--on:var(--ink)}
+.c-empty{container-type:inline-size;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink);font-family:var(--font-body)}
 .c-empties{container-type:inline-size}
-.c-empties>.set{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
-.c-empty .in{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-4);align-content:space-between}
-.c-empty svg{display:block;width:100%;height:auto;overflow:visible}
-.c-empty .t{fill:var(--on)}
-.c-empty .gap .t,.c-empty .t.gap{fill:none;stroke:var(--on);stroke-width:1.6;stroke-dasharray:4 3.5}
-.c-empty .rail{stroke:var(--on);stroke-width:3;fill:none}
-.c-empty h3{margin:0 0 var(--space-1);font:var(--display-weight) var(--text-3)/1.15 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:anywhere}
-.c-empty.first h3{font-size:var(--text-4);line-height:1.02}
+.c-empties>.set{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+.c-empty .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,4cqi,26px);height:100%;padding:8px 8px 26px;align-content:start}
+.c-empty .in>div{padding:0 clamp(8px,3cqi,18px)}
+/* The board: warm, drilled, lit from above. What is missing is painted on it; what is there hangs in front and throws a shadow. */
+.c-empty svg.board{display:block;width:100%;height:auto;padding:clamp(18px,5cqi,36px) clamp(12px,4cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:var(--well-edge);color:var(--ink);background:radial-gradient(circle,color-mix(in oklab,var(--ink) 20%,#0000) 0 2.2px,#0000 3px) 0 0/22px 22px,linear-gradient(rgb(255 255 255/.14),#0000 40%),color-mix(in oklab,var(--color-3,var(--accent)) 17%,var(--well))}
+.c-empty .t{fill:currentColor;filter:drop-shadow(0 6px 4px rgb(0 0 0/.3))}
+.c-empty .gap .t,.c-empty .t.gap{fill:color-mix(in oklab,var(--ink) 9%,#0000);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4;filter:none}
+.c-empty .rail{stroke:var(--muted);stroke-width:5;fill:none;stroke-linecap:round}
+.c-empty h3{margin:0 0 8px;font:var(--display-weight) 1.5rem/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:anywhere}
+.c-empty.first h3{font-size:clamp(2.2rem,6cqi,3.5rem);line-height:1}
 .c-empty h3:focus{outline:none}
-.c-empty h3:focus-visible{outline:3px solid var(--on);outline-offset:4px}
-.c-empty p{margin:0;max-width:42ch;text-wrap:pretty}
-.c-empty form{display:flex;flex-wrap:wrap;gap:var(--space-1);align-items:end;margin-top:var(--space-3)}
-.c-empty label{flex:1 1 12rem;min-width:0;font-weight:650}
-.c-empty input{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:var(--ground);color:var(--ink);box-shadow:inset 0 0 0 2px var(--on);font:inherit;font-size:max(16px,1em)}
-.c-empty input::placeholder{color:var(--muted);font-weight:400;opacity:1}
-.c-empty button{min-height:48px;max-width:100%;padding:var(--space-1) var(--space-3);border:0;border-radius:var(--radius-control);background:var(--on);color:var(--w);font:inherit;font-weight:650;overflow-wrap:anywhere;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
-.c-empty button.quiet{background:none;color:var(--on);box-shadow:inset 0 0 0 2px var(--on)}
-.c-empty button:active{scale:.97}
-.c-empty :is(button,input):focus-visible{outline:3px solid var(--on);outline-offset:3px}
-.c-empty .go{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-3)}
-.c-empty ul{list-style:none;margin:var(--space-2) 0 0;padding:0}
-.c-empty li{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-1) 0}
-.c-empty li+li{border-top:1px solid color-mix(in srgb,var(--on) 35%,transparent)}
-.c-empty mark{background:var(--on);color:var(--w);padding:0 .3em}
-@container (min-width:48rem){.c-empties>.set{grid-template-columns:repeat(3,minmax(0,1fr))}.c-empty.first{grid-column:1/-1}.c-empty.first .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--space-5);padding:var(--space-5)}}
+.c-empty h3:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-empty p{margin:0;max-width:40ch;color:var(--muted);font-weight:500;text-wrap:pretty}
+.c-empty form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:22px}
+.c-empty label{flex:1 1 12rem;min-width:0;font-weight:600;font-size:.9375rem}
+.c-empty input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);color:var(--ink);box-shadow:var(--well-edge);font:500 max(16px,1em) var(--font-body)}
+.c-empty input::placeholder{color:var(--muted);opacity:1}
+.c-empty button{min-height:48px;max-width:100%;padding:8px 1.4em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);overflow-wrap:anywhere;cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}
+.c-empty form button{min-height:52px;padding:0 1.8em;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-empty button:active{scale:.96}.c-empty .go button:active{box-shadow:var(--soft-down)}
+@media (hover:hover){.c-empty .go button:hover{box-shadow:var(--soft-over)}}
+.c-empty :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-empty .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.c-empty ul{list-style:none;margin:14px 0 0;padding:0}
+.c-empty li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-weight:500}
+.c-empty li b{white-space:nowrap}
+.c-empty li+li{border-top:1px solid color-mix(in oklab,var(--ink) 9%,#0000)}
+.c-empty mark{background:color-mix(in oklab,var(--accent) 20%,#0000);color:inherit;padding:0 .18em;border-radius:.25em}
+.c-empty.first .in>div{padding-top:16px}
+@container (min-width:48rem){.c-empties>.set{grid-template-columns:repeat(3,minmax(0,1fr))}.c-empty.first{grid-column:1/-1}.c-empty.first .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:32px;padding:10px}.c-empty.first .in>div{padding:20px 0 20px 28px}.c-empty.first svg.board{padding:72px 30px}}
+@media (forced-colors:active){.c-empty :is(button,input){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-empty button{transition:none}}
 </style>
 <div class="c-empties"><div class="set">
@@ -50,18 +53,18 @@ keys: Enter in the first box adds; every next step is a real button or field in 
 <section class="c-empty first" aria-label="First visit"><div class="in">
   <div><h3 tabindex="-1">Hang up the first tool</h3><p>Everyone on Alder Street can then see it, borrow it, and see whose turn it is.</p>
     <form><label>What can you lend?<input name="tool" autocomplete="off" placeholder="Hedge shears" required></label><button>Hang it up</button></form></div>
-  <svg viewBox="0 0 470 156" role="img" aria-label="A tool board with a painted outline for each tool, and nothing on it yet"><path class="rail" d="M0 6H470"/><g class="gap"><use class="t" href="#c-empty-saw" x="8" y="20" width="60" height="120"/><use class="t" href="#c-empty-hammer" x="104" y="20" width="60" height="120"/><use class="t" href="#c-empty-shears" x="194" y="20" width="60" height="120"/><use class="t" href="#c-empty-drill" x="286" y="20" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="396" y="20" width="60" height="120"/></g></svg>
+  <svg class="board" viewBox="0 0 470 156" role="img" aria-label="A tool board with a painted outline for each tool, and nothing on it yet"><path class="rail" d="M0 6H470"/><g class="gap"><use class="t" href="#c-empty-saw" x="8" y="20" width="60" height="120"/><use class="t" href="#c-empty-hammer" x="104" y="20" width="60" height="120"/><use class="t" href="#c-empty-shears" x="194" y="20" width="60" height="120"/><use class="t" href="#c-empty-drill" x="286" y="20" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="396" y="20" width="60" height="120"/></g></svg>
 </div></section>
 <section class="c-empty lost" aria-label="Nothing found"><div class="in">
-  <svg viewBox="0 0 280 140" role="img" aria-label="A gap on the board between a saw and a spanner"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-saw" x="14" y="16" width="60" height="120"/><use class="t gap" href="#c-empty-drill" x="92" y="16" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="206" y="16" width="60" height="120"/></svg>
+  <svg class="board" viewBox="0 0 280 140" role="img" aria-label="A gap on the board between a saw and a spanner"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-saw" x="14" y="16" width="60" height="120"/><use class="t gap" href="#c-empty-drill" x="92" y="16" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="206" y="16" width="60" height="120"/></svg>
   <div><h3 tabindex="-1">No <mark>drill</mark> free this weekend on Alder Street</h3><p>There are two a little further away.</p><div class="go"><button type="button" data-far>Look within 2 km</button><button type="button" class="quiet" data-any>Any day</button></div></div>
 </div></section>
 <section class="c-empty done" aria-label="All done"><div class="in">
-  <svg viewBox="0 0 280 140" role="img" aria-label="The board full, every tool in its place"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-hammer" x="0" y="16" width="60" height="120"/><use class="t" href="#c-empty-saw" x="68" y="16" width="60" height="120"/><use class="t" href="#c-empty-drill" x="136" y="16" width="90" height="120"/><use class="t" href="#c-empty-shears" x="220" y="16" width="60" height="120"/></svg>
+  <svg class="board" viewBox="0 0 280 140" role="img" aria-label="The board full, every tool in its place"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-hammer" x="0" y="16" width="60" height="120"/><use class="t" href="#c-empty-saw" x="68" y="16" width="60" height="120"/><use class="t" href="#c-empty-drill" x="136" y="16" width="90" height="120"/><use class="t" href="#c-empty-shears" x="220" y="16" width="60" height="120"/></svg>
   <div><h3>Every tool is back</h3><p>Nothing for you to do until Thursday, when Joan returns the ladder at about 18:00.</p></div>
 </div></section>
 <section class="c-empty shut" aria-label="No permission"><div class="in">
-  <svg viewBox="0 0 280 140" role="img" aria-label="The cupboard, closed and locked"><path class="rail" d="M2 2H278V136H2ZM140 2V136M20 20H122V118H20ZM158 20H260V118H158Z"/><path class="t" d="M118 66H162V98H118ZM126 66V58Q126 45 140 45T154 58V66H147V58Q147 52 140 52T133 58V66Z"/></svg>
+  <svg class="board" viewBox="0 0 280 140" role="img" aria-label="The cupboard, closed and locked"><path class="rail" d="M2 2H278V136H2ZM140 2V136M20 20H122V118H20ZM158 20H260V118H158Z"/><path class="t" d="M118 66H162V98H118ZM126 66V58Q126 45 140 45T154 58V66H147V58Q147 52 140 52T133 58V66Z"/></svg>
   <div><h3>The door code is for keyholders</h3><p>Priya and Tom can add you. They usually answer the same day.</p><div class="go"><button type="button" data-ask>Ask them to add me</button></div><p role="status"></p></div>
 </div></section>
 </div></div>

@@ -1,0 +1,45 @@
+<!--
+id: way-dots
+title: One dot for each screen
+use: four to seven full screens told in order: a launch, a story, a tour
+not: a page of ordinary length and parts of different sizes; the rail with marks is truer there
+motion: the long dot is as long as the part is in view, moved by the scroll and nothing else; names appear in 120ms
+keys: Tab to the dots, arrows up and down go from one to the next
+picture: your own, one for each screen
+-->
+<style>
+.c-way-dots{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
+.c-way-dots .page{height:100%;overflow:hidden auto;scrollbar-width:none;scroll-snap-type:y mandatory}.c-way-dots .page:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:inherit}
+.c-way-dots section{position:relative;display:grid;align-content:end;height:100%;padding:clamp(22px,4cqi,44px) clamp(76px,10cqi,110px) clamp(24px,4cqi,44px) clamp(22px,4cqi,44px);overflow:clip;scroll-snap-align:start;scroll-snap-stop:always}
+.c-way-dots section img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-way-dots section::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.68))}
+.c-way-dots section>:not(img){position:relative;z-index:1;margin:0}
+.c-way-dots h2{font:var(--display-weight) clamp(2.6rem,9cqi,6.25rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-way-dots section p{margin-top:14px;max-width:36ch;font-weight:500;text-wrap:pretty}
+.c-way-dots nav{position:absolute;right:clamp(8px,1.8cqi,18px);top:50%;translate:0 -50%;padding:3px 0;border-radius:min(var(--radius-control),99px);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);color:var(--glass-ink)}
+.c-way-dots nav a{position:relative;display:grid;place-items:center;width:44px;height:44px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.c-way-dots nav i{width:9px;height:calc(9px + var(--k,0)*21px);border-radius:9px;background:rgb(255 255 255/calc(.5 + var(--k,0)*.5));transition:scale .3s var(--spring)}
+.c-way-dots nav span{position:absolute;right:calc(100% + 10px);padding:9px 15px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.72);font-weight:600;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;opacity:0;translate:6px 0;pointer-events:none;transition:opacity .12s,translate .2s var(--ease-out)}
+.c-way-dots nav a:focus-visible{outline:3px solid #fff;outline-offset:-4px;border-radius:22px}.c-way-dots nav a:focus-visible span{opacity:1;translate:0}
+@media (hover:hover){.c-way-dots nav a:hover span{opacity:1;translate:0}.c-way-dots nav a:hover i{scale:1.3 1.1}}
+@media (forced-colors:active){.c-way-dots nav i{background:LinkText}.c-way-dots nav [aria-current] i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-way-dots nav :is(i,span){transition:none}}
+</style>
+<div class="c-way-dots">
+  <div class="page" tabindex="0" role="region" aria-label="From near to far">
+    <section id="way-dots-1" data-name="A hand away"><img src="pictures/poppy-close.webp" alt="The dark heart of a red poppy, very near"><h2>A hand away</h2><p>The dark part is about the size of a fingernail. Hold your breath, or it moves.</p></section>
+    <section id="way-dots-2" data-name="Across the water"><img src="pictures/place-5.webp" alt="A wooden boathouse on a lake under mountains"><h2>Across the water</h2><p>Two hundred metres. Somebody is in, there is smoke.</p></section>
+    <section id="way-dots-3" data-name="A day’s drive"><img src="pictures/place-8.webp" alt="A white mountain under a violet sky"><h2>A day’s drive</h2><p>You see it all afternoon and it never seems to come nearer.</p></section>
+    <section id="way-dots-4" data-name="Seven years out"><img src="pictures/saturn.webp" alt="Saturn and its rings against black space"><h2>Seven years out</h2><p>That is how long the camera travelled before it could take this.</p></section>
+  </div>
+  <nav aria-label="Parts"></nav>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-way-dots')) {
+  const page = s.querySelector('.page'), nav = s.querySelector('nav'), parts = [...s.querySelectorAll('section')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  nav.innerHTML = parts.map((p) => `<a href="#${p.id}" aria-label="${p.dataset.name}"><i></i><span aria-hidden="true">${p.dataset.name}</span></a>`).join(''); const dots = [...nav.children];
+  const see = () => { const at = page.scrollTop / page.clientHeight; dots.forEach((d, i) => { d.style.setProperty('--k', Math.max(0, 1 - Math.abs(at - i)).toFixed(3)); i === Math.round(at) ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); }); };
+  const go = (i) => page.scrollTo({ top: i * page.clientHeight, behavior: calm.matches ? 'auto' : 'smooth' });
+  page.addEventListener('scroll', see, { passive: true }); new ResizeObserver(see).observe(page); see();
+  nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(dots.indexOf(a)); } });
+  nav.addEventListener('keydown', (e) => { const i = dots.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: dots.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); const n = Math.max(0, Math.min(dots.length - 1, to)); dots[n].focus({ preventScroll: true }); go(n); });
+}
+</script>

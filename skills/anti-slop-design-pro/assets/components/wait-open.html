@@ -1,0 +1,58 @@
+<!--
+id: wait-open
+title: An opening that hands over to the page
+use: the front page of a place, a product or a show, the first time somebody comes in
+not: inside an app, on any page people come back to all day, or to hide a slow load
+motion: the mark draws itself, the curtain lifts, the picture settles and the words rise; all of it in 1.1 seconds, once per visit
+keys: any key or press skips it; Skip is the first thing Tab reaches
+picture: your own, wide; the words lie on its lower third
+-->
+<style>
+.c-wait-open{container-type:inline-size;font-family:var(--font-body)}
+.c-wait-open .page{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;min-height:38rem;padding:clamp(12px,3cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-wait-open .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-wait-open .page::after{content:"";position:absolute;inset:40% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.68))}
+.c-wait-open nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c-wait-open .pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:99px;font-weight:600;letter-spacing:-.01em;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-wait-open svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-wait-open button{min-height:48px;padding:0 1.4em;border:0;border-radius:min(var(--radius-control),99px);font:600 .9375rem var(--font-body);cursor:pointer;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}
+.c-wait-open button:active{scale:.96}.c-wait-open button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-wait-open .words{align-self:end;padding:0 clamp(4px,2cqi,20px)}
+.c-wait-open h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.8rem,10cqi,6.5rem)/.94 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-wait-open .words p{margin:14px 0 0;max-width:34ch;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-wait-open .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding:0 clamp(4px,2cqi,20px)}
+.c-wait-open .foot .see{background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 16px 30px -12px rgb(0 0 0/.55)}
+.c-wait-open .said{margin:0;flex:1 1 100%;min-height:1.5em;font-weight:500}
+.c-wait-open .veil{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:18px;color:var(--ink);background:var(--ground);border-radius:0 0 var(--r-l) var(--r-l);corner-shape:var(--corner)}
+.c-wait-open .veil svg{width:96px;height:96px;stroke-width:1.2}.c-wait-open .veil path,.c-wait-open .veil circle{stroke-dasharray:1 1}
+.c-wait-open .veil b{font:var(--display-weight) 1.5rem var(--font-display);letter-spacing:var(--display-tracking)}
+.c-wait-open .veil button{position:absolute;right:14px;top:14px;color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge);backdrop-filter:none;-webkit-backdrop-filter:none}.c-wait-open .veil button:focus-visible{outline-color:var(--ink)}
+.c-wait-open [hidden]{display:none}
+@media (forced-colors:active){.c-wait-open :is(button,.pill){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-wait-open button{transition:none}}
+</style>
+<section class="c-wait-open" aria-label="North shore cabins"><div class="page">
+  <div class="veil" hidden><button type="button" class="skip">Skip</button><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 16 12 5l9 11"/><path pathLength="1" d="M7 16v-2.5M17 16v-2.5M2.5 19.500q2.4-1.8 4.8 0t4.7 0 4.7 0 4.8 0"/></svg><b>North shore</b></div>
+  <img class="bg" src="pictures/place-8.webp" alt="A snow mountain under a violet evening sky">
+  <nav aria-label="North shore"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16 12 5l9 11M7 16v-2.5M17 16v-2.5M2.5 19.500q2.4-1.8 4.8 0t4.7 0 4.7 0 4.8 0"/></svg>North shore</span><button type="button" class="again">Play the opening</button></nav>
+  <div class="words"><h2>Four cabins and a jetty</h2><p>No road past the last farm. We fetch you by boat, any day from April to October.</p></div>
+  <div class="foot"><button type="button" class="see">See free weeks</button><p class="said" role="status"></p></div>
+</div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-wait-open')) {
+  const $ = (q) => r.querySelector(q), veil = $('.veil'), calm = matchMedia('(prefers-reduced-motion:reduce)'), KEY = 'wait-open-seen', OUT = 'cubic-bezier(.2,.8,.2,1)'; let playing = [];
+  const seen = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
+  const end = () => { if (veil.hidden) return; const had = veil.contains(document.activeElement); playing.forEach((a) => a.cancel()); playing = []; veil.hidden = true; if (had) $('.again').focus({ preventScroll: true }); removeEventListener('keydown', key, true); };
+  const key = (e) => { if (e.key !== 'Tab' && !e.metaKey && !e.ctrlKey) end(); };
+  const play = () => {
+    end(); try { sessionStorage.setItem(KEY, '1'); } catch { /* private window */ } if (calm.matches) return;
+    veil.hidden = false; addEventListener('keydown', key, true);
+    playing = [...veil.querySelectorAll('path')].map((p, i) => p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, delay: i * 90, fill: 'both', easing: 'ease-out' }));
+    const lift = veil.animate([{ translate: '0 0' }, { translate: '0 -101%' }], { duration: 480, delay: 600, fill: 'forwards', easing: 'cubic-bezier(.7,0,.2,1)' });
+    playing.push(lift, $('.bg').animate([{ scale: 1.14 }, { scale: 1 }], { duration: 500, delay: 600, fill: 'backwards', easing: OUT }), $('.words').animate([{ translate: '0 36px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 390, delay: 710, fill: 'backwards', easing: OUT }));
+    lift.finished.then(end, () => {});
+  };
+  veil.addEventListener('pointerdown', end); $('.skip').onclick = end; $('.again').onclick = play; $('.see').onclick = () => { $('.said').textContent = 'Free: the weeks of 8 June, 22 June and 7 September.'; };
+  if (!seen()) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); play(); } }, { threshold: .35 }); io.observe(r); }
+}
+</script>

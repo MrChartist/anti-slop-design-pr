@@ -1,0 +1,46 @@
+<!--
+id: bit-frame
+title: A phone and a laptop with the page alive inside
+use: showing a product on the machines people will use it on
+not: with a picture of an interface that does not work, or a maker's own device drawing
+motion: what is pressed on one answers on both; the lamp fades in 300ms
+keys: everything inside the screens can be reached and pressed
+-->
+<style>
+.c-bit-frame{container-type:inline-size;font-family:var(--font-body)}
+.c-bit-frame .scene{position:relative;isolation:isolate;overflow:clip;display:grid;justify-items:center;align-items:end;gap:28px;padding:clamp(20px,5cqi,56px) clamp(10px,4cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(100% 90% at 50% 0,color-mix(in oklab,var(--accent) 26%,var(--ground)),var(--well) 80%)}
+@container (min-width:44rem){.c-bit-frame .scene{grid-template-columns:minmax(0,1fr) 15rem;gap:0}.c-bit-frame .phone{margin-left:-4rem;margin-bottom:-6px;z-index:1}}
+.c-bit-frame .laptop{width:100%;max-width:44rem}
+.c-bit-frame .lid{padding:10px 10px 14px;border-radius:22px 22px 4px 4px;background:#000;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.22),0 30px 50px -28px rgb(0 0 0/.6)}
+.c-bit-frame .base{position:relative;height:14px;margin:0 -3%;border-radius:2px 2px 16px 16px;background:linear-gradient(var(--plate),color-mix(in oklab,var(--ink) 34%,var(--surface)));box-shadow:0 18px 24px -12px rgb(0 0 0/.45)}.c-bit-frame .base::before{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;border-radius:0 0 10px 10px;background:color-mix(in oklab,var(--ink) 22%,var(--surface))}
+.c-bit-frame .phone{width:15rem;max-width:100%;box-sizing:border-box;padding:8px;border-radius:44px;corner-shape:var(--corner);background:#000;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.28),0 30px 44px -18px rgb(0 0 0/.65)}
+.c-bit-frame .screen{position:relative;container-type:inline-size;overflow:clip;border-radius:12px;background:#000;color:#fff;aspect-ratio:16/10}
+.c-bit-frame .phone .screen{aspect-ratio:9/18.500;border-radius:36px;corner-shape:var(--corner)}
+.c-bit-frame .phone .screen::before{content:"";position:absolute;z-index:2;top:9px;left:50%;translate:-50% 0;width:32%;height:20px;border-radius:99px;background:#000}
+/* The page inside sizes itself from the width of its screen, as a real one would. */
+.c-bit-frame .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(var(--dim,.62));transition:filter .3s}.c-bit-frame .lit img{--dim:1}
+.c-bit-frame .app{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:5cqi}
+.c-bit-frame .phone .app{padding:44px 14px 16px}
+.c-bit-frame h3{margin:0;font:var(--display-weight) max(1.6rem,7cqi)/1 var(--font-display);letter-spacing:-.04em;text-shadow:0 2px 20px rgb(0 0 0/.5)}.c-bit-frame h3 small{display:block;margin-top:6px;font:600 max(.75rem,2.4cqi) var(--font-body);letter-spacing:0}
+.c-bit-frame .phone h3{font-size:1.9rem}.c-bit-frame .phone h3 small{font-size:.8125rem}
+.c-bit-frame .app div{display:flex;flex-wrap:wrap;gap:8px}
+.c-bit-frame button{min-height:44px;padding:0 16px;border:0;border-radius:99px;font:600 .875rem var(--font-body);cursor:pointer;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}
+.c-bit-frame button[aria-pressed=true]{background:#fff;color:#000}.c-bit-frame button:active{scale:.95}.c-bit-frame button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-bit-frame .phone .app div{flex-direction:column}
+@media (forced-colors:active){.c-bit-frame :is(.lid,.phone,button){border:1px solid CanvasText}.c-bit-frame button[aria-pressed=true]{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-bit-frame :is(img,button){transition:none}}
+</style>
+<section class="c-bit-frame" aria-label="The cabin app on two machines"><div class="scene">
+  <div class="laptop"><div class="lid"><div class="screen" role="group" aria-label="On a laptop"></div></div><div class="base" aria-hidden="true"></div></div>
+  <div class="phone"><div class="screen" role="group" aria-label="On a phone"></div></div>
+  <span role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+</div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-bit-frame')) {
+  const screens = [...r.querySelectorAll('.screen')], say = r.querySelector('[role=status]'), state = { lamp: false, stove: true };
+  for (const s of screens) s.innerHTML = '<img src="pictures/place-7.webp" alt=""><div class="app"><h3>Cabin three<small></small></h3><div><button type="button" data-k="lamp">Porch lamp</button><button type="button" data-k="stove">Stove timer</button></div></div>';
+  const paint = () => { for (const s of screens) { s.classList.toggle('lit', state.lamp); s.querySelector('small').textContent = `Lamp ${state.lamp ? 'on' : 'off'}, stove timer ${state.stove ? 'set' : 'off'}`; for (const b of s.querySelectorAll('button')) b.ariaPressed = String(state[b.dataset.k]); } };
+  r.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; state[k] = !state[k]; paint(); say.textContent = screens[0].querySelector('small').textContent; });
+  paint();
+}
+</script>

@@ -1,0 +1,50 @@
+<!--
+id: nav-over
+title: Clear over the picture, frost below it
+use: a page that opens with one great picture and goes on with words: a launch, a museum, a hotel
+not: a page whose top is a plain colour; there is nothing to be clear over
+motion: as the words of the picture come up to it, the bar turns from clear to frost with the scroll, no timer; turning back undoes it
+keys: Tab walks the bar; it is the same bar all the way
+picture: your own, wide, dark or calm along the top, where the words stand
+-->
+<style>
+.c-nav-over{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-over .hold{position:sticky;top:0;height:0;z-index:2}
+.c-nav-over header{--t:clamp(0,(var(--on,0) - .42)*5,1);--now:color-mix(in oklab,#fff,var(--ink) calc(var(--t)*100%));position:relative;display:flex;align-items:center;gap:6px;margin:0 calc(var(--on,0)*clamp(8px,1.6cqi,16px));translate:0 calc(var(--on,0)*clamp(8px,1.6cqi,16px));padding:10px calc(clamp(18px,3.4cqi,36px) - var(--on,0)*clamp(4px,2cqi,20px));color:var(--now)}
+.c-nav-over header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);opacity:var(--on,0)}
+.c-nav-over .name{margin-right:auto;display:flex;align-items:center;min-height:48px;font:var(--display-weight) 1.3125rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:inherit;text-decoration:none}
+.c-nav-over nav{display:flex}
+.c-nav-over nav a{display:grid;place-items:center;min-height:48px;padding:0 clamp(10px,1.8cqi,18px);border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.c-nav-over .go{display:grid;place-items:center;min-height:48px;margin-left:6px;padding:0 22px;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.2),#0000 46%,rgb(0 0 0/.07)),color-mix(in oklab,#fff,var(--accent) calc(var(--t)*100%));color:color-mix(in oklab,#000,var(--accent-ink) calc(var(--t)*100%));box-shadow:inset 0 1px .5px rgb(255 255 255/.42),inset 0 -1.5px 2px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.2),0 12px 22px -12px rgb(0 0 0/.5);font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-nav-over .go:active{scale:.96}
+@media (hover:hover){.c-nav-over nav a:hover{background:color-mix(in oklab,var(--now) 13%,transparent)}}
+.c-nav-over header :focus-visible{outline:3px solid var(--now);outline-offset:2px}.c-nav-over:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-nav-over .top{position:relative;display:grid;align-content:end;height:38rem;padding:clamp(20px,3.4cqi,36px);overflow:clip;background:#000;color:#fff}
+.c-nav-over .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.c-nav-over .top::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.7))}
+.c-nav-over .top>:not(img){position:relative;z-index:1;margin:0}
+.c-nav-over h2{max-width:11ch;font:var(--display-weight) clamp(2.6rem,9cqi,6rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-over .top p{margin-top:14px;font-weight:500}
+.c-nav-over .rest{display:grid;gap:clamp(20px,4cqi,48px);padding:clamp(28px,6cqi,64px) clamp(20px,3.4cqi,36px) 5rem}
+.c-nav-over h3{margin:0;font:var(--display-weight) clamp(1.75rem,4.4cqi,2.75rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-over dl{margin:0}.c-nav-over dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--line)}.c-nav-over dt{font-weight:600}.c-nav-over dd{margin:0;color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.c-nav-over .rest p{margin:0;max-width:38ch;font-size:1.0625rem}
+@container (min-width:46rem){.c-nav-over .rest{grid-template-columns:1fr 1fr}.c-nav-over .rest dl{grid-area:1/2/3}}
+@container (max-width:38rem){.c-nav-over nav{display:none}}
+@media (forced-colors:active){.c-nav-over header::before{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-over .go{transition:none}}
+</style>
+<div class="c-nav-over" tabindex="0" role="region" aria-label="Sample website">
+  <div class="hold"><header><a class="name" href="#/">The Dome</a><nav aria-label="Main"><a href="#/tonight">Tonight</a><a href="#/telescopes">Telescopes</a><a href="#/schools">Schools</a><a href="#/way">Getting here</a></nav><a class="go" href="#/seat">Take a seat</a></header></div>
+  <div class="top"><img src="pictures/saturn.webp" alt="Saturn with its rings, half in shadow, against black space"><h2>Saturn is up until two</h2><p>Open to everyone on clear Fridays, from nine.</p></div>
+  <div class="rest"><h3>What you will see, in the order it rises</h3><dl><div><dt>The Moon, along its shadow line</dt><dd>21:00</dd></div><div><dt>Saturn and its rings</dt><dd>21:40</dd></div><div><dt>The Pleiades, without a telescope</dt><dd>22:30</dd></div><div><dt>Jupiter and four of its moons</dt><dd>23:50</dd></div></dl><p>There are twenty chairs and one large telescope, so everybody waits a little. Bring a coat: the roof is open, and so is the door.</p></div>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-over')) {
+  const head = s.querySelector('header'), title = s.querySelector('h2');
+  /* The bar is frost by the time the first words come up under it: words on words is the one thing to avoid. In a real page read scrollY. */
+  const see = () => { const end = title.offsetTop - head.offsetHeight - 10; head.style.setProperty('--on', Math.max(0, Math.min(1, (s.scrollTop - end + 90) / 90)).toFixed(3)); };
+  s.addEventListener('scroll', see, { passive: true }); new ResizeObserver(see).observe(s); see();
+  head.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); if (a.className === 'name') s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } }); // Demo only: real links load real pages.
+}
+</script>

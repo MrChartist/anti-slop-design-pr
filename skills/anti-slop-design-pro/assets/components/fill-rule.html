@@ -1,0 +1,57 @@
+<!--
+id: fill-rule
+title: Lines that say something between things
+use: a long read, a route or a day, where the break between two parts has a meaning: water, a path, time passing, another way, the end
+not: between every row; space already does that. A drawing that says nothing is litter
+motion: the walking times change as the pace does; nothing else moves
+keys: the pace is three radio buttons; each line is a separator with its meaning as its name
+-->
+<style>
+.c-fill-rule{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-fill-rule .sheet{max-width:46rem;margin:0 auto;padding:clamp(20px,6cqi,64px) clamp(18px,7cqi,72px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-fill-rule h2{margin:0 0 20px;font:var(--display-weight) clamp(2.2rem,8cqi,4rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-fill-rule p{margin:0;max-width:52ch;text-wrap:pretty}
+.c-fill-rule .facts{display:flex;margin:22px 0 0;font-weight:500;color:var(--muted);font-size:.875rem}.c-fill-rule .facts>span{flex:1;padding:0 clamp(8px,2.4cqi,20px)}.c-fill-rule .facts>span:first-child{padding-left:0}.c-fill-rule .facts b{display:block;color:var(--ink);font:600 1.35rem var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+/* Down, between things in a row */
+.c-fill-rule .facts>span+span{border-left:1px solid color-mix(in oklab,var(--ink) 14%,#0000)}
+.c-fill-rule .rule{display:flex;align-items:center;justify-content:center;gap:16px;margin:clamp(26px,5cqi,40px) 0;color:var(--muted);font-weight:600;font-size:.875rem;text-align:center}
+.c-fill-rule :is(.hair,.time,.or,.end)::before,.c-fill-rule :is(.hair,.time,.or,.end)::after{content:"";flex:1;height:1px;background:color-mix(in oklab,var(--ink) 14%,#0000)}
+.c-fill-rule .hair{gap:0}
+.c-fill-rule .time span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-fill-rule svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.c-fill-rule .wave svg{width:100%;height:28px;color:var(--color-1-text,var(--accent))}.c-fill-rule .wave path+path{opacity:.4}
+.c-fill-rule .stitch svg{width:100%;height:36px}.c-fill-rule .stitch path{stroke-dasharray:9 8;stroke-width:2.2}.c-fill-rule .stitch circle{fill:currentColor;stroke:none}
+.c-fill-rule .end svg{width:56px;height:40px;color:var(--ink)}
+.c-fill-rule fieldset{display:flex;flex-wrap:wrap;gap:4px;margin:26px 0 0;padding:4px;border:0;border-radius:99px;background:var(--well);box-shadow:var(--well-edge);width:fit-content;max-width:100%}
+.c-fill-rule legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-fill-rule label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 clamp(14px,3cqi,22px);border-radius:99px;font-weight:600;cursor:pointer;color:var(--muted);transition:box-shadow .2s,color .2s}
+.c-fill-rule label:has(:checked){color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge)}.c-fill-rule input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-fill-rule label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.c-fill-rule .total{margin-top:12px;font-weight:600}
+@media (forced-colors:active){.c-fill-rule label:has(:checked){border:2px solid Highlight}.c-fill-rule .rule::before,.c-fill-rule .rule::after{background:CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-fill-rule label{transition:none}}
+</style>
+<article class="c-fill-rule" aria-label="The way to the far hut"><div class="sheet">
+  <h2>The long way to the far hut</h2>
+  <p>Start at the post office. The road runs out after the second farm and the path takes over.</p>
+  <div class="facts"><span><b>9.4 km</b>on foot</span><span><b>310 m</b>of climb</span><span><b>One</b>boat</span></div>
+  <fieldset><legend>Your pace</legend><label><input type="radio" name="c-fill-rule" value="1.3">Slow</label><label><input type="radio" name="c-fill-rule" value="1" checked>Steady</label><label><input type="radio" name="c-fill-rule" value=".8">Quick</label></fieldset>
+  <div class="rule stitch" role="separator" aria-label="On foot"><svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M6 26C70 26 80 8 140 10S230 34 290 22 360 8 394 12"/></svg></div>
+  <p>Follow the stitched marks on the stones. At the fork, keep the water on your left.</p>
+  <div class="rule time" role="separator" aria-label="" data-min="40"><span></span></div>
+  <p>The wood opens onto the shore. Ring the bell on the post, and the boat comes over.</p>
+  <div class="rule wave" role="separator" aria-label="Across the water"><svg viewBox="0 0 400 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 11q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M10 21q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></svg></div>
+  <p>The crossing takes ten minutes. Sit low, and hand up your bag first.</p>
+  <div class="rule or" role="separator" aria-label="Or else">or</div>
+  <p>Stay on the shore path all the way round. It adds an hour and needs dry weather.</p>
+  <div class="rule hair" role="separator"></div>
+  <p class="total" role="status"></p>
+  <div class="rule end" role="separator" aria-label="End"><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M14 30V18L28 7l14 11v12M10 21 28 7l18 14M24 30v-8h8v8M36 10V6h4v7M6 35q5.500-4 11 0t11 0 11 0 11 0"/></svg></div>
+</div></article>
+<script type="module">
+for (const r of document.querySelectorAll('.c-fill-rule')) {
+  const set = r.querySelector('fieldset');
+  const say = (m) => m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+  const show = () => { const k = +set.querySelector(':checked').value; for (const el of r.querySelectorAll('[data-min]')) { const words = `${say(Math.round(el.dataset.min * k / 5) * 5)} later`; el.firstElementChild.textContent = words; el.ariaLabel = words; } r.querySelector('.total').textContent = `About ${say(Math.round(170 * k / 5) * 5)} from the post office to the door.`; };
+  set.addEventListener('change', show); show();
+}
+</script>

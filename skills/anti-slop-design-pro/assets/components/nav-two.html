@@ -1,0 +1,69 @@
+<!--
+id: nav-two
+title: Two rows, and the upper one folds away
+use: a shop or a paper: a name worth showing large, and six or more departments under it
+not: a site with four pages; one row is enough
+motion: the large name leaves with the scroll itself; the small one comes into the row as it goes, no timer
+keys: Tab walks both rows in order; coming back to the upper row scrolls it into view
+picture: your own, one for each thing on the shelf
+-->
+<style>
+.c-nav-two{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-two .up{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px clamp(18px,3cqi,32px) 6px}
+.c-nav-two .up p{margin:0;color:var(--muted);font-weight:500;font-size:.9375rem;line-height:1.35}
+.c-nav-two .up p:last-child{text-align:right}
+.c-nav-two .big{display:block;padding:6px 0;color:inherit;font:var(--display-weight) clamp(2.5rem,8.4cqi,4.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none;white-space:nowrap}
+.c-nav-two .low{position:sticky;top:0;z-index:2;padding:8px clamp(8px,1.4cqi,14px)}
+.c-nav-two .bar{position:relative;display:flex;align-items:center;padding:5px;border-radius:min(var(--radius-control),99px)}
+.c-nav-two .bar::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);opacity:var(--gone,0)}
+.c-nav-two .tiny{flex:none;display:grid;align-items:center;width:calc(var(--gone,0)*7.4rem);min-height:44px;overflow:clip;opacity:clamp(0,var(--gone,0)*2 - 1,1);visibility:hidden;color:inherit;font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none;white-space:nowrap}.c-nav-two .tiny span{padding-left:16px}.c-nav-two .past .tiny{visibility:visible}
+.c-nav-two nav{flex:1;min-width:0;display:flex;overflow:auto hidden;scrollbar-width:none;border-radius:min(var(--radius-control),99px);mask:linear-gradient(90deg,#0000,#000 var(--l,0px) calc(100% - var(--r,0px)),#0000)}
+.c-nav-two nav a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 clamp(12px,1.7cqi,18px);border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.c-nav-two nav [aria-current]{background:var(--well);box-shadow:var(--well-edge)}
+.c-nav-two .bag{flex:none;display:grid;grid-auto-flow:column;place-content:center;align-items:center;gap:8px;min-height:44px;min-width:44px;margin-left:6px;padding:0 16px 0 13px;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;font:600 1rem/1 var(--font-body);font-variant-numeric:tabular-nums;cursor:pointer;transition:scale .35s var(--spring),box-shadow .2s}.c-nav-two .bag:active{scale:.95;box-shadow:var(--soft-down)}
+.c-nav-two svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.c-nav-two nav a:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}.c-nav-two .bag:hover{box-shadow:var(--soft-over)}}
+.c-nav-two :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-nav-two:focus-visible{outline-color:var(--accent);outline-offset:3px}
+.c-nav-two ul{list-style:none;margin:0;padding:14px clamp(18px,3cqi,32px) 3.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(12px,2cqi,22px)}
+.c-nav-two li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:2px 10px;align-items:start}
+.c-nav-two li img{grid-column:1/-1;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:10px;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-two li b{font-weight:600;letter-spacing:-.01em}.c-nav-two li small{grid-column:1;color:var(--muted);font-size:.9375rem;font-weight:500}
+.c-nav-two .add{grid-area:2/2/4;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;cursor:pointer;transition:scale .35s var(--spring),box-shadow .2s}.c-nav-two .add:active{scale:.92;box-shadow:var(--soft-down)}
+.c-nav-two li[hidden]{display:none}
+@container (min-width:46rem){.c-nav-two ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:40rem){.c-nav-two .up{grid-template-columns:1fr auto}.c-nav-two .up p:first-child{display:none}.c-nav-two .tiny{display:none}}
+@media (prefers-reduced-motion:reduce){.c-nav-two :is(.bag,.add){transition:none}}
+</style>
+<div class="c-nav-two" tabindex="0" role="region" aria-label="Sample website">
+  <div class="up"><p>Fruit trees by post<br>since the wall was built</p><a class="big" href="#/">Quince</a><p class="day"></p></div>
+  <div class="low"><div class="bar"><a class="tiny" href="#/" tabindex="-1" aria-hidden="true"><span>Quince</span></a>
+    <nav aria-label="Departments"><a href="#/all" data-of="" aria-current="page">Everything</a><a href="#/stone" data-of="stone">Stone fruit</a><a href="#/berries" data-of="berry">Berries</a><a href="#/vines" data-of="vine">Vines</a><a href="#/flowers" data-of="flower">For the bees</a></nav>
+    <button class="bag" type="button" aria-label="Basket, nothing in it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16l-1.5 9.200a1.5 1.5 0 0 1-1.5 1.300H7a1.5 1.5 0 0 1-1.5-1.300zM8 9.5 11 4M16 9.5 13 4"/></svg><span>0</span></button></div></div>
+  <ul>
+    <li data-is="stone"><img src="pictures/plate-4.webp" alt="Engraving of three ripe peaches with leaves and blossom"><b>Peach, late</b><small>€34, two years old</small></li>
+    <li data-is="stone"><img src="pictures/plate-7.webp" alt="Engraving of plums on a dark ground"><b>Plum, three kinds</b><small>€29, one year old</small></li>
+    <li data-is="berry"><img src="pictures/plate-13.webp" alt="Engraving of blackberries and cherries"><b>Bramble, no thorns</b><small>€12, in a pot</small></li>
+    <li data-is="vine"><img src="pictures/plate-11.webp" alt="Engraving of a cut melon on its vine"><b>Melon, for a frame</b><small>€4, seeds</small></li>
+    <li data-is="flower"><img src="pictures/plate-12.webp" alt="Engraving of a rhododendron in flower"><b>Rhododendron</b><small>€41, three years old</small></li>
+    <li data-is="flower"><img src="pictures/plate-2.webp" alt="Engraving of orange lilies"><b>Orange lily</b><small>€6, a bulb</small></li>
+    <li data-is="flower"><img src="pictures/plate-3.webp" alt="Engraving of auriculas in front of mountains"><b>Auricula, mixed</b><small>€9, four plugs</small></li>
+    <li data-is="vine"><img src="pictures/plate-9.webp" alt="Engraving of a white passion flower"><b>Passion flower</b><small>€18, in a pot</small></li>
+  </ul>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-two')) {
+  const up = s.querySelector('.up'), bar = s.querySelector('.bar'), nav = s.querySelector('nav'), tiny = s.querySelector('.tiny'), bag = s.querySelector('.bag'), items = [...s.querySelectorAll('li')], lang = document.documentElement.lang || undefined; let n = 0;
+  const d = new Date(), day = s.querySelector('.day'); day.append(d.toLocaleDateString(lang, { weekday: 'long' }), document.createElement('br'), d.toLocaleDateString(lang, { day: 'numeric', month: 'long' }));
+  const see = () => {
+    const gone = Math.max(0, Math.min(1, s.scrollTop / up.offsetHeight)), past = gone > .5; bar.style.setProperty('--gone', gone.toFixed(3)); bar.classList.toggle('past', past); tiny.tabIndex = past ? 0 : -1; tiny.ariaHidden = String(!past);
+    nav.style.setProperty('--l', nav.scrollLeft > 2 ? '28px' : '0px'); nav.style.setProperty('--r', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2 ? '28px' : '0px');
+  };
+  s.addEventListener('scroll', see, { passive: true, capture: true }); new ResizeObserver(see).observe(s); see();
+  for (const li of items) { const b = document.createElement('button'); b.className = 'add'; b.type = 'button'; b.ariaLabel = `Put in the basket: ${li.querySelector('b').textContent}`; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>'; li.append(b); b.onclick = () => { n++; bag.lastElementChild.textContent = n; bag.ariaLabel = `Basket, ${n} ${n === 1 ? 'thing' : 'things'}`; }; }
+  s.addEventListener('click', (e) => {
+    const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (!nav.contains(a)) return s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    for (const x of nav.children) x.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); for (const li of items) li.hidden = !!a.dataset.of && li.dataset.is !== a.dataset.of;
+    nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - 40, behavior: 'smooth' }); s.scrollTop = Math.min(s.scrollTop, up.offsetHeight); see();
+  });
+}
+</script>

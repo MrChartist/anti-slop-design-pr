@@ -49,48 +49,48 @@ Light and dark switch | | *ctl-theme
 Volume and brightness | thick phone-style bars | *soft-set
 Chips | choose, remove, add | *status-chip
 ## D. Navbars for the web | navbar | Navbar | It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.
-Simple bar | logo, links, one button | nav-site
-Floating glass bar | |
-Bar that shrinks to a pill | on scroll | nav-pill
-Bar that hides and comes back | on scroll |
-Bar that turns into the menu | | nav-grows
-Bar over a hero picture | changes colour with what is behind |
-Big menu | columns, pictures | nav-big-menu
-Panel that changes shape between items | | nav-morph
-Full-screen menu | | nav-index
-Search-first bar | | nav-search
-Side bar | open, folded, over the page | nav-side
-Two-row bar | shop, news |
-Logo in the middle | |
-Bar with account and notices | |
-Announcement strip | above the bar, can be closed |
-Dock | icons grow under the pointer |
+Simple bar | logo, links, one button | *nav-site
+Floating glass bar | | *nav-glass
+Bar that shrinks to a pill | on scroll | *nav-pill
+Bar that hides and comes back | on scroll | *nav-hide
+Bar that turns into the menu | | *nav-grows
+Bar over a hero picture | changes colour with what is behind | *nav-over
+Big menu | columns, pictures | *nav-big-menu
+Panel that changes shape between items | | *nav-morph
+Full-screen menu | | *nav-index
+Search-first bar | | *nav-search
+Side bar | open, folded, over the page | *nav-side
+Two-row bar | shop, news | *nav-two
+Logo in the middle | | *nav-middle
+Bar with account and notices | | *nav-account
+Announcement strip | above the bar, can be closed | *nav-strip
+Dock | icons grow under the pointer | *nav-dock
 ## E. Navbars for the phone | phonebar | Phone bars | Within reach of a thumb, and clear of the edge the phone keeps for itself. Five places at most.
-Tab bar | five places | nav-thumb
-Glass tab bar | floats, shrinks on scroll |
-Tab bar with a raised middle button | |
-Menu that comes up as a sheet | | nav-sheet
-Menu with levels | in and back | nav-levels
-Bar with one action | | nav-one
-Large title that becomes small | |
-Menu button that turns into a cross | |
-Side drawer | swipe to close |
+Tab bar | five places | *nav-thumb
+Glass tab bar | floats, shrinks on scroll | *nav-tabglass
+Tab bar with a raised middle button | | *nav-raised
+Menu that comes up as a sheet | | *nav-sheet
+Menu with levels | in and back | *nav-levels
+Bar with one action | | *nav-one
+Large title that becomes small | | *nav-title
+Menu button that turns into a cross | | *nav-cross
+Side drawer | swipe to close | *nav-drawer
 ## F. Sub navbars and moving through a page | moving | Moving through | The quiet parts that tell people how far they are, what is next, and how to get back.
-Sub navbar | sticks under the main bar, product name and buy |
-Tabs | line, pill, glass, folder | tabs
-Contents that follow | | nav-contents
-Path, or breadcrumbs | | nav-path
-Page numbers | |
-Next and previous | with a picture |
-Scroll rail | shows where you are, can be dragged |
-Dots at the side | one per section |
-Reading progress | line, ring |
-Back to top | |
-Scroll cue | in the first screen |
-Own scrollbar | |
-Edge that says there is more | |
-Skip to content | |
-Command search | everything from the keyboard | command-palette
+Sub navbar | sticks under the main bar, product name and buy | *way-sub
+Tabs | line, pill, glass, folder | *tabs
+Contents that follow | | *nav-contents
+Path, or breadcrumbs | | *nav-path
+Page numbers | | *way-pages
+Next and previous | with a picture | *way-next
+Scroll rail | shows where you are, can be dragged | *way-rail
+Dots at the side | one per section | *way-dots
+Reading progress | line, ring | *way-read
+Back to top | | *way-read
+Scroll cue | in the first screen | *way-more
+Own scrollbar | | *way-more
+Edge that says there is more | | *way-more
+Skip to content | | *way-skip
+Command search | everything from the keyboard | *command-palette
 ## G. Dropdowns and floating things | dropdowns | Dropdowns | What opens has to come from where the hand is, land on the line that matters, and give the place back when it shuts.
 Dropdown menu | | menu
 Menu inside a menu | | drop-levels
@@ -234,19 +234,19 @@ Water and reflection | |
 Film loop | |
 Light that follows the pointer | |
 ## P. Fillers | waiting | Fillers | Nobody minds waiting as much as not knowing. Show the thing that is coming, say how long in round numbers, and offer the next step when it goes wrong.
-Loading placeholder | text, picture, card, table | loading
-Picture that is nearly there | | wait-picture
-Spinner | small, large, glass |
-Loading bar | page top, inside a part | wait-far
-Steps of an order | | wait-order
-Thinking | for an assistant | work-mark
-Page opening | |
-Nothing here yet | | empty
-No connection | | wait-offline
-Pull to refresh | |
-Picture placeholder | when there is no picture yet |
-Face placeholder | initials, shape |
-Divider and ornament | |
+Loading placeholder | text, picture, card, table | *loading
+Picture that is nearly there | | *wait-picture
+Spinner | small, large, glass | *wait-spin
+Loading bar | page top, inside a part | *wait-far
+Steps of an order | | *wait-order
+Thinking | for an assistant | *work-mark
+Page opening | | *wait-open
+Nothing here yet | | *empty
+No connection | | *wait-offline
+Pull to refresh | | *wait-pull
+Picture placeholder | when there is no picture yet | *fill-picture
+Face placeholder | initials, shape | *fill-face
+Divider and ornament | | *fill-rule
 ## Q. Filters and search | filters | Filters | A filter is a question. Ask it in words people use, say how many are behind each answer, and never leave them with nothing and no way back.
 Search box | small, large, with voice | *find-box
 Search answers as you type | | *find-live
@@ -277,15 +277,15 @@ Signature | | *form-sign
 Save bar | | *form-save
 Field errors | | *form-errors
 ## S. Messages from the page | messages | Messages | Say what happened, whether anything was lost, and what to do now. Then go away.
-Toast | one, stack | toast-undo
-Notice in the page | | notice
-Notice list | |
-Status chip | | status-chip
-Live activity | small, wide, open |
-Permission question | |
-It worked | |
-Something went wrong | |
-Coach mark | |
+Toast | one, stack | *toast-undo
+Notice in the page | | *notice
+Notice list | | *say-list
+Status chip | | *status-chip
+Live activity | small, wide, open | *say-live
+Permission question | | *say-may
+It worked | | *say-done
+Something went wrong | | *say-wrong
+Coach mark | | *say-coach
 ## T. Clocks and time | clocks | Clocks | A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.
 Four faces | | clock-faces
 Flaps | | clock-flap
@@ -394,15 +394,15 @@ Press and release | |
 Drag and throw | |
 Look here | |
 ## AC. Small things | small | Small things | The ones nobody notices until they are wrong.
-Face | picture, initials, status |
-Badge and count | |
-Tag | |
-Key caps | |
-Lines between things | |
-Link in text | |
-List | |
-Logo | big, small, one colour |
-Picture frame for a phone or laptop | |
+Face | picture, initials, status | *bit-face
+Badge and count | | *bit-count
+Tag | | *bit-tag
+Key caps | | *bit-keys
+Lines between things | | *fill-rule
+Link in text | | *bit-link
+List | | *bit-list
+Logo | big, small, one colour | *bit-logo
+Picture frame for a phone or laptop | | *bit-frame
 ## AD. Whole pages | pages | Whole pages | Parts put together, with one idea in charge.
 Home | |
 Product or app | |

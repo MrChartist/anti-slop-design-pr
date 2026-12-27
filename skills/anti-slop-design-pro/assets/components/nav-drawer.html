@@ -1,0 +1,53 @@
+<!--
+id: nav-drawer
+title: A drawer behind the page
+use: an app with one long list of places: chats, notes, collections, playlists
+not: fewer than five places; a bar shows them all without a pull
+motion: the page goes with the finger, one to one, and keeps its speed when let go; it springs open or shut in 400ms
+keys: Enter on the button opens it and lands on the current place, arrows go through them, Escape shuts it
+picture: your own; one for each place
+-->
+<style>
+.c-nav-drawer{--w:min(78cqi,20rem);container-type:inline-size;position:relative;isolation:isolate;height:40rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:color-mix(in oklab,var(--surface),var(--ink) 7%);color:var(--ink);box-shadow:var(--plate-edge)}
+.c-nav-drawer nav{position:absolute;inset:0 auto 0 0;width:min(78cqi,20rem);padding:22px 14px;overflow:hidden auto;scrollbar-width:none;visibility:hidden;translate:calc((1 - var(--at,0))*-40px) 0;transition:translate .42s var(--spring),visibility .42s}
+.c-nav-drawer.out nav{visibility:visible;transition:translate .42s var(--spring)}
+.c-nav-drawer h3{margin:8px 14px 14px;font:var(--display-weight) 1.75rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-drawer ul{list-style:none;margin:0;padding:0}
+.c-nav-drawer nav a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:62px;padding:8px 14px 8px 8px;border-radius:var(--r-m);corner-shape:var(--corner);color:inherit;font-weight:600;letter-spacing:-.01em;line-height:1.25;text-decoration:none}
+.c-nav-drawer nav img{width:46px;height:46px;object-fit:cover;border-radius:14px;corner-shape:round}.c-nav-drawer nav small{color:var(--muted);font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
+.c-nav-drawer nav [aria-current]{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-nav-drawer .page{position:absolute;inset:0;overflow:hidden;background:var(--surface);translate:calc(var(--at,0)*min(78cqi,20rem)) 0;border-radius:calc(var(--at,0)*var(--r-l)) 0 0 calc(var(--at,0)*var(--r-l));corner-shape:var(--corner);box-shadow:0 0 0 .5px color-mix(in srgb,var(--ink) calc(var(--at,0)*16%),transparent),-24px 0 60px -20px rgb(0 0 0/calc(var(--at,0)*.4));touch-action:pan-y;transition:translate .42s var(--spring),border-radius .42s}
+.c-nav-drawer.held :is(.page,nav){transition:none}
+.c-nav-drawer .page>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.c-nav-drawer .page::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.72));pointer-events:none}
+.c-nav-drawer .open{position:absolute;top:clamp(14px,2.2cqi,22px);left:clamp(14px,2.2cqi,22px);z-index:1;width:54px;height:54px;padding:0;border:0;border-radius:min(var(--radius-control),50%);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);cursor:pointer;transition:scale .35s var(--spring)}.c-nav-drawer .open:active{scale:.93}
+.c-nav-drawer .open i{position:absolute;left:17px;width:20px;height:2px;border-radius:2px;background:currentColor;top:calc(26px - 4px);transform-origin:0 50%;scale:1}.c-nav-drawer .open i+i{top:calc(26px + 4px);width:calc(13px + 7px*var(--at,0))}
+.c-nav-drawer .words{position:absolute;inset:auto clamp(22px,3.6cqi,40px) clamp(24px,3.8cqi,40px);z-index:1;color:#fff;pointer-events:none}.c-nav-drawer h2{margin:0;font:var(--display-weight) clamp(2.5rem,8cqi,5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-nav-drawer .words p{margin:12px 0 0;font-weight:500}
+@media (hover:hover){.c-nav-drawer nav a:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}}
+.c-nav-drawer nav a:focus-visible{outline:3px solid var(--ink);outline-offset:-2px}.c-nav-drawer .open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.c-nav-drawer :is(nav,.page,.open),.c-nav-drawer.out nav{transition:none}}
+</style>
+<div class="c-nav-drawer">
+  <nav id="nav-drawer-n" aria-label="Collections"><h3>Collections</h3><ul></ul></nav>
+  <div class="page"><img src="pictures/plate-9.webp" alt="" draggable="false"><button class="open" type="button" aria-expanded="false" aria-controls="nav-drawer-n" aria-label="Collections"><i></i><i></i></button><div class="words"><h2></h2><p role="status"></p></div></div>
+</div>
+<script type="module">
+const SETS = [['Still water', 'pictures/place-7.webp', 41, 'Lakes, before anyone is up'], ['Sand', 'pictures/place-9.webp', 27, 'One light, from one side'], ['Fog', 'pictures/place-4.webp', 18, 'Taken between six and ten'], ['Poppies', 'pictures/poppies.webp', 9, 'One field, nine mornings'], ['Snow line', 'pictures/place-8.webp', 33, 'From the same window'], ['Boathouses', 'pictures/place-5.webp', 12, 'All of them still in use'], ['Up close', 'pictures/poppy-close.webp', 22, 'A hand away, no nearer']];
+for (const s of document.querySelectorAll('.c-nav-drawer')) {
+  const page = s.querySelector('.page'), nav = s.querySelector('nav'), ul = s.querySelector('ul'), b = s.querySelector('.open'), img = s.querySelector('.page>img'); let on = false, from = null, quiet = false;
+  ul.innerHTML = SETS.map(([n, p, c]) => `<li><a href="#/${n.toLowerCase().replace(' ', '-')}"><img src="${p}" alt="">${n}<small>${c}</small></a></li>`).join(''); const links = [...ul.querySelectorAll('a')];
+  const go = (i) => { links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); img.src = SETS[i][1]; s.querySelector('h2').textContent = SETS[i][0]; s.querySelector('.words p').textContent = `${SETS[i][2]} pictures. ${SETS[i][3]}.`; };
+  const set = (v, focus) => { on = v; s.classList.remove('held'); s.classList.toggle('out', v); s.style.setProperty('--at', v ? 1 : 0); b.setAttribute('aria-expanded', v); b.ariaLabel = v ? 'Shut the collections' : 'Collections'; if (focus) (v ? nav.querySelector('[aria-current]') : b).focus({ preventScroll: true }); };
+  b.onclick = () => { if (!quiet) set(!on, true); }; ul.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(links.indexOf(a)); set(false, true); }); // Demo only: real links load real pages.
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) set(false, true); const i = links.indexOf(document.activeElement), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n && i >= 0) { e.preventDefault(); links[(i + n + links.length) % links.length].focus(); } });
+  /* Anywhere on the page will do, not only its edge: nobody finds an edge. */
+  page.addEventListener('pointerdown', (e) => { if (!e.button) from = { x: e.clientX, y: e.clientY, at: on ? 1 : 0, w: nav.offsetWidth, px: e.clientX, t: e.timeStamp, v: 0, moved: false }; });
+  page.addEventListener('pointermove', (e) => {
+    if (!from) return; const dx = e.clientX - from.x; if (!from.moved) { if (Math.abs(e.clientY - from.y) > 9 && Math.abs(dx) < 9) from = null; if (!from || Math.abs(dx) < 7) return; from.moved = true; page.setPointerCapture(e.pointerId); s.classList.add('held', 'out'); }
+    from.v = .6 * from.v + .4 * (e.clientX - from.px) / Math.max(1, e.timeStamp - from.t); from.px = e.clientX; from.t = e.timeStamp; const at = from.at + dx / from.w; from.now = at > 1 ? 1 + (at - 1) * .15 : Math.max(0, at); s.style.setProperty('--at', from.now.toFixed(4));
+  });
+  const drop = (e) => { if (!from) return; const f = from; from = null; if (!f.moved) { if (on && !b.contains(e.target)) set(false); return; } const v = e.timeStamp - f.t < 80 ? f.v : 0; quiet = true; setTimeout(() => { quiet = false; }); set(e.type === 'pointercancel' ? on : v > .35 || (v > -.35 && f.now > .5)); };
+  page.addEventListener('pointerup', drop); page.addEventListener('pointercancel', drop);
+  go(0);
+}
+</script>

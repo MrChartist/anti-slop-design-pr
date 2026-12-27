@@ -1,0 +1,56 @@
+<!--
+id: bit-keys
+title: Keys that go down when yours do
+use: showing a shortcut where it can be tried: help, a tour, a settings page
+not: on a phone with no keyboard, or for a shortcut that does nothing here
+motion: a cap sinks in 60ms while its real key is held and rises on a spring
+keys: press the real keys; the caps show Mac or Windows names to suit, and either can be chosen
+-->
+<style>
+.c-bit-keys{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-bit-keys .desk{padding:clamp(16px,5cqi,52px);border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(170deg,var(--plate),var(--well))}
+.c-bit-keys .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(20px,4cqi,36px)}
+.c-bit-keys h2{margin:0;font:var(--display-weight) clamp(2rem,6cqi,3.6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-bit-keys fieldset{display:flex;gap:4px;margin:0;padding:4px;border:0;border-radius:99px;background:var(--well);box-shadow:var(--well-edge)}
+.c-bit-keys legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-bit-keys label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:99px;font-weight:600;color:var(--muted);cursor:pointer}.c-bit-keys label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink)}.c-bit-keys fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-bit-keys label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.c-bit-keys ul{margin:0;padding:6px clamp(10px,2.4cqi,22px);list-style:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-bit-keys li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;min-height:5.5rem;padding:10px 0;font-weight:600;font-size:1.0625rem}.c-bit-keys li+li{border-top:1px solid color-mix(in oklab,var(--ink) 9%,#0000)}
+.c-bit-keys li small{display:block;font-weight:500;font-size:.875rem;color:var(--muted)}
+.c-bit-keys .combo{display:flex;gap:8px}
+.c-bit-keys kbd{display:grid;place-items:center;box-sizing:border-box;min-width:56px;height:56px;padding:0 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge),0 3px 0 color-mix(in oklab,var(--ink) 18%,var(--surface));font:600 1.0625rem var(--font-body);transition:translate .35s var(--spring),box-shadow .2s}
+.c-bit-keys kbd.down{translate:0 3px;box-shadow:var(--soft-down),0 0 0 .5px color-mix(in oklab,var(--ink) 24%,#0000);color:var(--color-1-text,var(--accent));transition-duration:.06s}
+.c-bit-keys li.hit{color:var(--color-1-text,var(--accent))}
+.c-bit-keys .say{margin:18px 4px 0;min-height:1.5em;font-weight:600}
+@media (forced-colors:active){.c-bit-keys kbd{border:1px solid ButtonText}.c-bit-keys kbd.down,.c-bit-keys label:has(:checked){border:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-bit-keys kbd{transition:none}}
+</style>
+<section class="c-bit-keys" aria-label="Shortcuts"><div class="desk">
+  <div class="head"><h2>Three keys worth knowing</h2><fieldset><legend>Keyboard</legend><label><input type="radio" name="c-bit-keys" value="mac">Mac</label><label><input type="radio" name="c-bit-keys" value="win">Windows</label></fieldset></div>
+  <ul>
+    <li data-k="mod k" data-say="Search would open now."><span>Search<small>Anywhere in the book</small></span><span class="combo"><kbd>mod</kbd><kbd>k</kbd></span></li>
+    <li data-k="mod shift p" data-say="The page would go to the printer."><span>Print the week<small>As one sheet</small></span><span class="combo"><kbd>mod</kbd><kbd>shift</kbd><kbd>p</kbd></span></li>
+    <li data-k="alt enter" data-say="A new booking would begin."><span>New booking<small>From the day you are on</small></span><span class="combo"><kbd>alt</kbd><kbd>enter</kbd></span></li>
+  </ul>
+  <p class="say" role="status"></p>
+</div></section>
+<script type="module">
+for (const r of document.querySelectorAll('.c-bit-keys')) {
+  const NAMES = { mac: { mod: ['⌘', 'Command'], alt: ['⌥', 'Option'], shift: ['⇧', 'Shift'], enter: ['↩', 'Return'] }, win: { mod: ['Ctrl', 'Control'], alt: ['Alt', 'Alt'], shift: ['Shift', 'Shift'], enter: ['Enter', 'Enter'] } };
+  const rows = [...r.querySelectorAll('li')], say = r.querySelector('.say'), held = new Set(); let os = /Mac|iPhone|iPad/.test(navigator.platform) ? 'mac' : 'win';
+  for (const k of r.querySelectorAll('kbd')) k.dataset.key = k.textContent;
+  const names = () => { for (const k of r.querySelectorAll('kbd')) { const n = NAMES[os][k.dataset.key]; k.textContent = n ? n[0] : k.dataset.key.toUpperCase(); k.ariaLabel = n ? n[1] : null; if (n) k.title = n[1]; } r.querySelector(`[value=${os}]`).checked = true; };
+  r.querySelector('fieldset').onchange = (e) => { os = e.target.value; names(); };
+  const id = (e) => e.key === (os === 'mac' ? 'Meta' : 'Control') ? 'mod' : e.key === 'Alt' ? 'alt' : e.key === 'Shift' ? 'shift' : e.key === 'Enter' ? 'enter' : /^Key[A-Z]$/.test(e.code) ? e.code.slice(3).toLowerCase() : e.key.toLowerCase();
+  const paint = () => { for (const k of r.querySelectorAll('kbd')) k.classList.toggle('down', held.has(k.dataset.key)); };
+  const clear = () => { held.clear(); paint(); for (const li of rows) li.classList.remove('hit'); };
+  // Only while the part is on screen: a page's own shortcuts are not taken from it.
+  let seen = false; new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) clear(); }).observe(r);
+  addEventListener('keydown', (e) => {
+    if (!seen || e.target.closest?.('input:not([type=radio]),textarea,[contenteditable]')) return; const k = id(e); held.add(k); if (e[os === 'mac' ? 'metaKey' : 'ctrlKey']) held.add('mod'); if (e.altKey) held.add('alt'); if (e.shiftKey) held.add('shift'); paint();
+    for (const li of rows) { const want = li.dataset.k.split(' '); if (want.every((x) => held.has(x)) && held.size === want.length) { e.preventDefault(); li.classList.add('hit'); say.textContent = li.dataset.say; } }
+  });
+  addEventListener('keyup', (e) => { const k = id(e); held.delete(k); if (k === 'mod') held.clear(); paint(); if (!held.size) for (const li of rows) li.classList.remove('hit'); });
+  addEventListener('blur', clear); names();
+}
+</script>

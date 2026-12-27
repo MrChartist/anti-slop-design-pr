@@ -1,0 +1,63 @@
+<!--
+id: nav-strip
+title: One line above the bar, that stays shut once shut
+use: one to three things everybody should know this week: a closure, new dates, a late post
+not: advertising, or anything already on the page; people learn not to look up there
+motion: the line changes in 260ms, only when asked; shutting it lets the whole page rise 300ms
+keys: Tab to the arrows and to the cross; the line that comes is read out
+picture: your own, wide, under the bar
+-->
+<style>
+.c-nav-strip{container-type:inline-size;position:relative;isolation:isolate;height:36rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--shine);color:var(--shine-ink)}
+.c-nav-strip .line{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:center;height:58px;padding:0 clamp(8px,2.6cqi,28px);transition:opacity .2s}
+.c-nav-strip .line button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.c-nav-strip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-strip .win{position:relative;flex:0 1 27rem;min-width:0;height:44px;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c-nav-strip .win p{position:absolute;inset:0;margin:0;text-align:center;line-height:44px;font-weight:500;white-space:nowrap;letter-spacing:-.01em;translate:calc((var(--i) - var(--at,0))*100% + var(--pull,0px)) 0;opacity:0;visibility:hidden;transition:translate .32s var(--ease-out),opacity .2s,visibility .32s}
+.c-nav-strip .win .on{opacity:1;visibility:visible}.c-nav-strip .win.held p{transition:none;opacity:1;visibility:visible}
+.c-nav-strip .win a{display:inline-block;color:inherit;text-underline-offset:.25em;text-decoration-color:color-mix(in oklab,currentColor 50%,transparent)}
+.c-nav-strip .shut{margin-left:clamp(0px,1.4cqi,14px)}
+.c-nav-strip .body{position:absolute;inset:0;translate:0 58px;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);overflow:hidden;background:var(--surface);color:var(--ink);transition:translate .4s var(--spring)}
+.c-nav-strip.gone .body{translate:0 0}.c-nav-strip.gone .line{opacity:0;visibility:hidden}
+.c-nav-strip .body>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.c-nav-strip .body::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.42) 40%,rgb(0 0 0/.76))}
+.c-nav-strip header{position:absolute;inset:clamp(10px,1.8cqi,18px) clamp(10px,1.8cqi,18px) auto;z-index:1;display:flex;align-items:center;padding:5px 5px 5px 22px;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-nav-strip .name{margin-right:auto;font:var(--display-weight) 1.25rem/46px var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:inherit;text-decoration:none;white-space:nowrap}
+.c-nav-strip header a:not(.name){display:grid;place-items:center;min-height:46px;padding:0 16px;border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;letter-spacing:-.01em;text-decoration:none}.c-nav-strip header .go{margin-left:6px;background:var(--hot);color:var(--hot-ink)!important;box-shadow:var(--hot-edge)}
+.c-nav-strip .words{position:absolute;inset:auto clamp(20px,3.6cqi,40px) calc(clamp(22px,3.6cqi,40px) + 58px);z-index:1;color:#fff;transition:translate .4s var(--spring)}.c-nav-strip.gone .words{translate:0 58px}
+.c-nav-strip h2{margin:0;max-width:12ch;font:var(--display-weight) clamp(2.4rem,7.6cqi,5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-strip .words p{margin:12px 0 0;font-weight:500}
+.c-nav-strip .again{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1rem/1 var(--font-body);text-decoration:underline;text-underline-offset:.3em;cursor:pointer;visibility:hidden}.c-nav-strip.gone .again{visibility:visible}
+@media (hover:hover){.c-nav-strip .line button:hover{background:color-mix(in oklab,currentColor 16%,transparent)}.c-nav-strip header a:not(.name,.go):hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}}
+.c-nav-strip :focus-visible{outline:3px solid currentColor;outline-offset:-3px}.c-nav-strip header .go:focus-visible{outline-color:var(--ink);outline-offset:2px}
+@container (max-width:36rem){.c-nav-strip header a:not(.name,.go){display:none}.c-nav-strip .win p{font-size:.9375rem}.c-nav-strip .win span{display:none}}
+@media (prefers-reduced-motion:reduce){.c-nav-strip :is(.body,.words,.line,.win p){transition:none}}
+</style>
+<div class="c-nav-strip">
+  <!-- data-key: change it when the news changes, and people who shut the old line see the new one. -->
+  <div class="line" role="group" aria-label="This week" data-key="april-2"><button class="prev" type="button" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <div class="win"><p><a href="#/ferry">No ferry on Tuesday<span>, come by the road</span></a></p><p><a href="#/may">Rooms for May are open<span>, from eight on Friday</span></a></p><p>The sauna is warm again</p></div>
+    <button class="next" type="button" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button><button class="shut" type="button" aria-label="Shut this line for good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
+  <div class="body"><img src="pictures/place-5.webp" alt="A wooden boathouse on a green lake under grey mountains">
+    <header><a class="name" href="#/">The Boathouse</a><a href="#/rooms">Rooms</a><a href="#/table">Table</a><a href="#/way">Getting here</a><a class="go" href="#/stay">Stay</a></header>
+    <div class="words"><h2>Eleven beds over the water</h2><p>Shut from November until the ice is off. <button class="again" type="button">Show the news again</button></p></div></div>
+  <span class="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-strip')) {
+  const line = s.querySelector('.line'), win = s.querySelector('.win'), all = [...win.children], say = s.querySelector('.say'), key = `nav-strip:${line.dataset.key}`; let at = 0, from = null;
+  const kept = (v) => { try { return v === undefined ? localStorage.getItem(key) : v ? localStorage.setItem(key, '1') : localStorage.removeItem(key); } catch { return null; } }; // no storage: it is shut until the next visit
+  const go = (i, quiet) => { at = (i + all.length) % all.length; win.style.setProperty('--at', at); win.style.setProperty('--pull', '0px'); all.forEach((p, k) => { p.style.setProperty('--i', k); p.classList.toggle('on', k === at); p.inert = k !== at; }); if (!quiet) say.textContent = `${at + 1} of ${all.length}: ${all[at].textContent}`; };
+  const shut = (on) => { s.classList.toggle('gone', on); line.inert = on; };
+  if (all.length < 2) for (const b of s.querySelectorAll('.prev,.next')) b.style.display = 'none';
+  s.querySelector('.prev').onclick = () => go(at - 1); s.querySelector('.next').onclick = () => go(at + 1);
+  s.querySelector('.shut').onclick = () => { shut(true); kept(true); s.querySelector('.name').focus({ preventScroll: true }); say.textContent = 'Shut. It will not come back until there is something new.'; };
+  s.querySelector('.again').onclick = () => { kept(false); shut(false); go(0); s.querySelector('.next').focus({ preventScroll: true }); };
+  win.addEventListener('pointerdown', (e) => { if (!e.button) from = { x: e.clientX, moved: false }; });
+  win.addEventListener('pointermove', (e) => { if (!from) return; const d = e.clientX - from.x; if (!from.moved && Math.abs(d) < 8) return; if (!from.moved) { from.moved = true; win.setPointerCapture(e.pointerId); win.classList.add('held'); } const end = (at === 0 && d > 0) || (at === all.length - 1 && d < 0); win.style.setProperty('--pull', `${end ? d / 4 : d}px`); });
+  const drop = (e) => { if (from?.moved) { win.classList.remove('held'); const d = e.clientX - from.x; if (e.type === 'pointerup' && Math.abs(d) > 40 && all[at - Math.sign(d)]) go(at - Math.sign(d)); else go(at, true); } from = null; };
+  win.addEventListener('pointerup', drop); win.addEventListener('pointercancel', drop); win.addEventListener('dragstart', (e) => e.preventDefault());
+  s.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); }); // Demo only: real links load real pages.
+  go(0, true); shut(!!kept());
+}
+</script>

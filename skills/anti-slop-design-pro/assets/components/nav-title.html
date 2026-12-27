@@ -1,0 +1,48 @@
+<!--
+id: nav-title
+title: A large title that walks into the bar
+use: a list or a page inside an app, where the name should be large first and only a reminder later
+not: a page led by a picture, or one so short it does not scroll
+motion: the title moves up exactly as far as the finger does and shrinks on the way; stop half way and it settles in 200ms
+keys: it follows the scroll, whatever moves it; the way back and the order button stay in the bar
+picture: your own, small and square, one for each row
+-->
+<style>
+.c-nav-title{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface)}
+.c-nav-title .air{position:absolute;inset:-12%;z-index:-1;width:124%;height:124%;object-fit:cover;filter:blur(36px) brightness(.84)}
+.c-nav-title .phone{position:relative;isolation:isolate;width:min(100%,24.5rem);height:42rem;margin:clamp(20px,4cqi,44px) 0;overflow:hidden auto;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:0 0 0 .5px rgb(255 255 255/.4),0 40px 80px -30px rgb(0 0 0/.7)}
+.c-nav-title .phone:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.c-nav-title header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 14px}
+.c-nav-title header::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(var(--surface) 56%,color-mix(in oklab,var(--surface) 82%,transparent) 74%,transparent);opacity:clamp(0,var(--t,0)*3 - 2,1)}
+.c-nav-title button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;cursor:pointer;transition:scale .35s var(--spring),box-shadow .2s}.c-nav-title button:active{scale:.94;box-shadow:var(--soft-down)}
+.c-nav-title svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.c-nav-title button:hover{box-shadow:var(--soft-over)}}
+.c-nav-title button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-nav-title h2{position:absolute;left:22px;top:80px;margin:0;font:var(--display-weight) 3rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap;transform-origin:0 0;transform:translate(calc(var(--t,0)*var(--to,60)*1px),calc(var(--t,0)*-56px)) scale(var(--k,1));pointer-events:none}
+.c-nav-title .say{margin:0;padding:62px 22px 14px;color:var(--muted);font-weight:500}
+.c-nav-title ol{list-style:none;margin:0;padding:0 12px 28px}
+.c-nav-title li a{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:9px 12px 9px 10px;border-radius:var(--r-m);corner-shape:var(--corner);color:inherit;text-decoration:none}
+.c-nav-title li img{grid-row:1/3;width:76px;height:76px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
+.c-nav-title li b{align-self:end;font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.015em}.c-nav-title li small{align-self:start;color:var(--muted);font-size:.9375rem;font-weight:500}.c-nav-title li i{grid-area:1/3/3;color:var(--muted);font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+@media (hover:hover){.c-nav-title li a:hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}}
+.c-nav-title li a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@container (max-width:34rem){.c-nav-title .phone{width:100%;margin:0;box-shadow:var(--plate-edge)}.c-nav-title .air{display:none}}
+@media (prefers-reduced-motion:reduce){.c-nav-title button{transition:none}}
+</style>
+<div class="c-nav-title"><img class="air" src="pictures/place-8.webp" alt="">
+  <div class="phone" tabindex="0" role="region" aria-labelledby="nav-title-h"><header><button class="back" type="button" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><h2 id="nav-title-h">Day walks</h2><button class="sort" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M8 19l-3.5-3.5M8 19l3.5-3.5M16 19V5M16 5l-3.5 3.5M16 5l3.5 3.5"/></svg></button></header>
+    <p class="say" role="status"></p><ol></ol></div></div>
+<script type="module">
+const WALKS = [['Round the still lake', 'Flat, a bench half way', 6, 'pictures/place-7.webp'], ['The canoe jetty', 'With small children', 2, 'pictures/place-1.webp'], ['Through the fog wood', 'Start before seven', 9, 'pictures/place-4.webp'], ['Boathouse and back', 'Tea at the far end', 5, 'pictures/place-5.webp'], ['The long ridge', 'Sand all the way', 14, 'pictures/place-6.webp'], ['Heart lake lookout', 'Steep, then worth it', 7, 'pictures/place-3.webp'], ['Under the snow line', 'Poles in April', 18, 'pictures/place-8.webp'], ['One hill, twice', 'Up one side, down the other', 11, 'pictures/peak.webp'], ['Black dune', 'Only in the morning', 8, 'pictures/place-2.webp']];
+for (const s of document.querySelectorAll('.c-nav-title')) {
+  const box = s.querySelector('.phone'), h = s.querySelector('h2'), ol = s.querySelector('ol'), sort = s.querySelector('.sort'), say = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'), GO = 56, SMALL = .42; let short = false, timer;
+  const list = () => { const l = [...WALKS].sort((a, b) => (short ? a[2] - b[2] : 0)); ol.innerHTML = l.map(([n, w, km, p]) => `<li><a href="#/${n.toLowerCase().replace(/\W+/g, '-')}"><img src="${p}" alt=""><b>${n}</b><small>${w}</small><i>${km} km</i></a></li>`).join(''); say.textContent = short ? 'Nine of them, the shortest first' : 'Nine of them, the nearest first'; sort.ariaLabel = short ? 'Put the nearest first' : 'Put the shortest first'; };
+  /* Moved by 56 pixels of scroll, by 56 pixels: that is what makes it feel held. Pulled past the top it grows a little. */
+  const see = () => { const y = box.scrollTop, t = Math.max(0, Math.min(1, y / GO)); s.style.setProperty('--t', t.toFixed(4)); s.style.setProperty('--k', y < 0 ? 1 + Math.min(.12, -y / 700) : 1 - t * (1 - SMALL)); };
+  const fit = () => { s.style.setProperty('--to', ((box.clientWidth - h.offsetWidth * SMALL) / 2 - h.offsetLeft).toFixed(1)); see(); };
+  box.addEventListener('scroll', () => { see(); clearTimeout(timer); timer = setTimeout(() => { const y = box.scrollTop; if (y > 0 && y < GO) box.scrollTo({ top: y > GO / 2 ? GO : 0, behavior: calm.matches ? 'auto' : 'smooth' }); }, 140); }, { passive: true });
+  sort.onclick = () => { short = !short; list(); }; s.querySelector('.back').onclick = () => box.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+  ol.addEventListener('click', (e) => e.target.closest('a') && e.preventDefault()); // Demo only: real links load real pages.
+  list(); new ResizeObserver(fit).observe(box); document.fonts?.ready.then(fit);
+}
+</script>

@@ -1,0 +1,62 @@
+<!--
+id: wait-spin
+title: A spinner that waits its turn
+use: a short wait with no way to measure it: asking a server, fetching a few pictures
+not: anything you can measure, which gets a bar, or a page full of content, which gets its shape; never more than one turning where the eye is
+motion: nothing for 400ms, so quick answers never flash; then an arc turns and breathes until the answer is there
+keys: each request is a button; what is being waited for is said aloud
+-->
+<style>
+.c-wait-spin{container-type:inline-size;color:var(--ink);font-family:var(--font-body)}
+.c-wait-spin .set{display:grid;gap:12px}
+@container (min-width:44rem){.c-wait-spin .set{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.c-wait-spin figure{grid-row:1/3}}
+.c-wait-spin figure{position:relative;display:grid;place-items:center;min-height:24rem;margin:0;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-wait-spin figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-wait-spin figure .glass{position:relative;display:grid;justify-items:center;gap:14px;min-width:13rem;padding:24px 30px;border-radius:var(--r-l);corner-shape:var(--corner);text-align:center;font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-wait-spin figure button{position:absolute;bottom:14px;right:14px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-wait-spin .card{display:grid;align-content:space-between;gap:18px;padding:clamp(18px,3.4cqi,28px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-wait-spin h2{margin:0;font:var(--display-weight) 1.6rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-wait-spin p{margin:0;color:var(--muted);font-weight:500}
+.c-wait-spin .stage{display:grid;place-content:center;justify-items:center;gap:14px;min-height:9rem;text-align:center;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);padding:16px}
+.c-wait-spin .stage b{display:block;font:var(--display-weight) 2.2rem/1 var(--font-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.c-wait-spin button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 1.4em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}
+.c-wait-spin button:active{scale:.96}.c-wait-spin .card button:active{box-shadow:var(--soft-down)}
+.c-wait-spin .check{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);min-height:54px}
+.c-wait-spin button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-wait-spin figure button:focus-visible{outline-color:#fff}
+.c-wait-spin .fast{justify-self:center;min-height:44px;display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-weight:600;font-size:.9375rem;cursor:pointer}.c-wait-spin .fast input{width:22px;height:22px;margin:0;accent-color:var(--accent)}.c-wait-spin .fast input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-wait-spin .spin{width:var(--d,20px);height:var(--d,20px);flex:none;fill:none;stroke:currentColor;stroke-width:var(--w,3);stroke-linecap:round;animation:c-wait-spin-turn 1.1s linear infinite}
+.c-wait-spin .spin circle:last-child{stroke-dasharray:1 3;animation:c-wait-spin-breathe 1.4s ease-in-out infinite}.c-wait-spin .spin circle:first-child{opacity:.2}
+.c-wait-spin .big{--d:52px;--w:2.4}
+@keyframes c-wait-spin-turn{to{rotate:360deg}}
+@keyframes c-wait-spin-breathe{0%,100%{stroke-dasharray:.08 1;stroke-dashoffset:0}50%{stroke-dasharray:.62 1;stroke-dashoffset:-.18}}
+@media (forced-colors:active){.c-wait-spin :is(button,.glass){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-wait-spin button{transition:none}.c-wait-spin .spin{animation-duration:6s}.c-wait-spin .spin circle:last-child{animation:none;stroke-dasharray:.3 1}}
+</style>
+<section class="c-wait-spin" aria-label="Three short waits">
+  <div class="set">
+    <figure><img src="pictures/place-3.webp" alt="A round turquoise lake in a forest"><div class="glass" role="status" data-say="photos"></div><button type="button" data-ask="photos">Fetch again</button></figure>
+    <div class="card"><h2>Next ferry over</h2><div class="stage" role="status" data-say="ferry"></div><button type="button" data-ask="ferry">Ask again</button></div>
+    <div class="card"><div><h2>Boathouse, two nights</h2><p role="status" data-say="seat">12 to 14 June, two people</p></div><button type="button" class="check" data-ask="seat"><span>Check it is free</span></button></div>
+  </div>
+  <label class="fast"><input type="checkbox">Answers come at once (you should see no spinner)</label>
+</section>
+<script type="module">
+const ring = (big) => `<svg class="spin${big ? ' big' : ''}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="10" pathLength="1"/></svg>`;
+for (const r of document.querySelectorAll('.c-wait-spin')) {
+  const at = (n) => r.querySelector(`[data-say=${n}]`), check = r.querySelector('.check'), fast = r.querySelector('.fast input');
+  // What shows while it waits, and what shows when it is there.
+  const PARTS = {
+    photos: { ms: 9000, wait: () => { at('photos').innerHTML = `${ring(true)}<span>Fetching the photographs of the lake</span>`; }, done: () => { at('photos').innerHTML = '<span>24 photographs are here</span>'; }, idle: () => { at('photos').innerHTML = '<span>Looking…</span>'; } },
+    ferry: { ms: 7000, wait: () => { at('ferry').innerHTML = `${ring(true)}<p>Asking the ferry office for times</p>`; }, done: () => { at('ferry').innerHTML = '<div><b>17:40</b><p>From the north jetty, 12 minutes over</p></div>'; }, idle: () => { at('ferry').innerHTML = ''; } },
+    seat: { ms: 6000, wait: () => { check.innerHTML = `${ring()}<span>Asking the diary</span>`; }, done: () => { check.innerHTML = '<span>Check it is free</span>'; at('seat').textContent = 'Free. Held for you for ten minutes.'; }, idle: () => { at('seat').textContent = '12 to 14 June, two people'; } },
+  };
+  const timers = {};
+  const ask = (n) => {
+    const p = PARTS[n], ms = fast.checked ? 200 : p.ms; clearTimeout(timers[n]?.[0]); clearTimeout(timers[n]?.[1]); p.idle(); if (n === 'seat') check.innerHTML = '<span>Check it is free</span>';
+    // Nothing for 400ms: an answer that beats it is simply there.
+    timers[n] = [setTimeout(p.wait, 400), setTimeout(() => { clearTimeout(timers[n][0]); p.done(); }, ms)];
+  };
+  r.addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (b) ask(b.dataset.ask); });
+  ask('photos'); ask('ferry');
+}
+</script>

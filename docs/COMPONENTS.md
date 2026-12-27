@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** 128 finished, 87 work and get the new finish next, 172 still to make. Each has a number, so "do B5" is enough.
+**387 parts in 30 groups.** 199 finished, 61 work and get the new finish next, 127 still to make. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -68,56 +68,56 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| D1 | Simple bar | logo, links, one button | works, new finish next | `nav-site` |
-| D2 | Floating glass bar |  | to make |  |
-| D3 | Bar that shrinks to a pill | on scroll | works, new finish next | `nav-pill` |
-| D4 | Bar that hides and comes back | on scroll | to make |  |
-| D5 | Bar that turns into the menu |  | works, new finish next | `nav-grows` |
-| D6 | Bar over a hero picture | changes colour with what is behind | to make |  |
-| D7 | Big menu | columns, pictures | works, new finish next | `nav-big-menu` |
-| D8 | Panel that changes shape between items |  | works, new finish next | `nav-morph` |
-| D9 | Full-screen menu |  | works, new finish next | `nav-index` |
-| D10 | Search-first bar |  | works, new finish next | `nav-search` |
-| D11 | Side bar | open, folded, over the page | works, new finish next | `nav-side` |
-| D12 | Two-row bar | shop, news | to make |  |
-| D13 | Logo in the middle |  | to make |  |
-| D14 | Bar with account and notices |  | to make |  |
-| D15 | Announcement strip | above the bar, can be closed | to make |  |
-| D16 | Dock | icons grow under the pointer | to make |  |
+| D1 | Simple bar | logo, links, one button | finished | `nav-site` |
+| D2 | Floating glass bar |  | finished | `nav-glass` |
+| D3 | Bar that shrinks to a pill | on scroll | finished | `nav-pill` |
+| D4 | Bar that hides and comes back | on scroll | finished | `nav-hide` |
+| D5 | Bar that turns into the menu |  | finished | `nav-grows` |
+| D6 | Bar over a hero picture | changes colour with what is behind | finished | `nav-over` |
+| D7 | Big menu | columns, pictures | finished | `nav-big-menu` |
+| D8 | Panel that changes shape between items |  | finished | `nav-morph` |
+| D9 | Full-screen menu |  | finished | `nav-index` |
+| D10 | Search-first bar |  | finished | `nav-search` |
+| D11 | Side bar | open, folded, over the page | finished | `nav-side` |
+| D12 | Two-row bar | shop, news | finished | `nav-two` |
+| D13 | Logo in the middle |  | finished | `nav-middle` |
+| D14 | Bar with account and notices |  | finished | `nav-account` |
+| D15 | Announcement strip | above the bar, can be closed | finished | `nav-strip` |
+| D16 | Dock | icons grow under the pointer | finished | `nav-dock` |
 
 ## E. Navbars for the phone
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| E1 | Tab bar | five places | works, new finish next | `nav-thumb` |
-| E2 | Glass tab bar | floats, shrinks on scroll | to make |  |
-| E3 | Tab bar with a raised middle button |  | to make |  |
-| E4 | Menu that comes up as a sheet |  | works, new finish next | `nav-sheet` |
-| E5 | Menu with levels | in and back | works, new finish next | `nav-levels` |
-| E6 | Bar with one action |  | works, new finish next | `nav-one` |
-| E7 | Large title that becomes small |  | to make |  |
-| E8 | Menu button that turns into a cross |  | to make |  |
-| E9 | Side drawer | swipe to close | to make |  |
+| E1 | Tab bar | five places | finished | `nav-thumb` |
+| E2 | Glass tab bar | floats, shrinks on scroll | finished | `nav-tabglass` |
+| E3 | Tab bar with a raised middle button |  | finished | `nav-raised` |
+| E4 | Menu that comes up as a sheet |  | finished | `nav-sheet` |
+| E5 | Menu with levels | in and back | finished | `nav-levels` |
+| E6 | Bar with one action |  | finished | `nav-one` |
+| E7 | Large title that becomes small |  | finished | `nav-title` |
+| E8 | Menu button that turns into a cross |  | finished | `nav-cross` |
+| E9 | Side drawer | swipe to close | finished | `nav-drawer` |
 
 ## F. Sub navbars and moving through a page
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| F1 | Sub navbar | sticks under the main bar, product name and buy | to make |  |
-| F2 | Tabs | line, pill, glass, folder | works, new finish next | `tabs` |
-| F3 | Contents that follow |  | works, new finish next | `nav-contents` |
-| F4 | Path, or breadcrumbs |  | works, new finish next | `nav-path` |
-| F5 | Page numbers |  | to make |  |
-| F6 | Next and previous | with a picture | to make |  |
-| F7 | Scroll rail | shows where you are, can be dragged | to make |  |
-| F8 | Dots at the side | one per section | to make |  |
-| F9 | Reading progress | line, ring | to make |  |
-| F10 | Back to top |  | to make |  |
-| F11 | Scroll cue | in the first screen | to make |  |
-| F12 | Own scrollbar |  | to make |  |
-| F13 | Edge that says there is more |  | to make |  |
-| F14 | Skip to content |  | to make |  |
-| F15 | Command search | everything from the keyboard | works, new finish next | `command-palette` |
+| F1 | Sub navbar | sticks under the main bar, product name and buy | finished | `way-sub` |
+| F2 | Tabs | line, pill, glass, folder | finished | `tabs` |
+| F3 | Contents that follow |  | finished | `nav-contents` |
+| F4 | Path, or breadcrumbs |  | finished | `nav-path` |
+| F5 | Page numbers |  | finished | `way-pages` |
+| F6 | Next and previous | with a picture | finished | `way-next` |
+| F7 | Scroll rail | shows where you are, can be dragged | finished | `way-rail` |
+| F8 | Dots at the side | one per section | finished | `way-dots` |
+| F9 | Reading progress | line, ring | finished | `way-read` |
+| F10 | Back to top |  | finished | `way-read` |
+| F11 | Scroll cue | in the first screen | finished | `way-more` |
+| F12 | Own scrollbar |  | finished | `way-more` |
+| F13 | Edge that says there is more |  | finished | `way-more` |
+| F14 | Skip to content |  | finished | `way-skip` |
+| F15 | Command search | everything from the keyboard | finished | `command-palette` |
 
 ## G. Dropdowns and floating things
 
@@ -301,19 +301,19 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| P1 | Loading placeholder | text, picture, card, table | works, new finish next | `loading` |
-| P2 | Picture that is nearly there |  | works, new finish next | `wait-picture` |
-| P3 | Spinner | small, large, glass | to make |  |
-| P4 | Loading bar | page top, inside a part | works, new finish next | `wait-far` |
-| P5 | Steps of an order |  | works, new finish next | `wait-order` |
-| P6 | Thinking | for an assistant | works, new finish next | `work-mark` |
-| P7 | Page opening |  | to make |  |
-| P8 | Nothing here yet |  | works, new finish next | `empty` |
-| P9 | No connection |  | works, new finish next | `wait-offline` |
-| P10 | Pull to refresh |  | to make |  |
-| P11 | Picture placeholder | when there is no picture yet | to make |  |
-| P12 | Face placeholder | initials, shape | to make |  |
-| P13 | Divider and ornament |  | to make |  |
+| P1 | Loading placeholder | text, picture, card, table | finished | `loading` |
+| P2 | Picture that is nearly there |  | finished | `wait-picture` |
+| P3 | Spinner | small, large, glass | finished | `wait-spin` |
+| P4 | Loading bar | page top, inside a part | finished | `wait-far` |
+| P5 | Steps of an order |  | finished | `wait-order` |
+| P6 | Thinking | for an assistant | finished | `work-mark` |
+| P7 | Page opening |  | finished | `wait-open` |
+| P8 | Nothing here yet |  | finished | `empty` |
+| P9 | No connection |  | finished | `wait-offline` |
+| P10 | Pull to refresh |  | finished | `wait-pull` |
+| P11 | Picture placeholder | when there is no picture yet | finished | `fill-picture` |
+| P12 | Face placeholder | initials, shape | finished | `fill-face` |
+| P13 | Divider and ornament |  | finished | `fill-rule` |
 
 ## Q. Filters and search
 
@@ -356,15 +356,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| S1 | Toast | one, stack | works, new finish next | `toast-undo` |
-| S2 | Notice in the page |  | works, new finish next | `notice` |
-| S3 | Notice list |  | to make |  |
-| S4 | Status chip |  | works, new finish next | `status-chip` |
-| S5 | Live activity | small, wide, open | to make |  |
-| S6 | Permission question |  | to make |  |
-| S7 | It worked |  | to make |  |
-| S8 | Something went wrong |  | to make |  |
-| S9 | Coach mark |  | to make |  |
+| S1 | Toast | one, stack | finished | `toast-undo` |
+| S2 | Notice in the page |  | finished | `notice` |
+| S3 | Notice list |  | finished | `say-list` |
+| S4 | Status chip |  | finished | `status-chip` |
+| S5 | Live activity | small, wide, open | finished | `say-live` |
+| S6 | Permission question |  | finished | `say-may` |
+| S7 | It worked |  | finished | `say-done` |
+| S8 | Something went wrong |  | finished | `say-wrong` |
+| S9 | Coach mark |  | finished | `say-coach` |
 
 ## T. Clocks and time
 
@@ -513,15 +513,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 
 | No. | Part | Kinds and states | Now | Id |
 |---|---|---|---|---|
-| AC1 | Face | picture, initials, status | to make |  |
-| AC2 | Badge and count |  | to make |  |
-| AC3 | Tag |  | to make |  |
-| AC4 | Key caps |  | to make |  |
-| AC5 | Lines between things |  | to make |  |
-| AC6 | Link in text |  | to make |  |
-| AC7 | List |  | to make |  |
-| AC8 | Logo | big, small, one colour | to make |  |
-| AC9 | Picture frame for a phone or laptop |  | to make |  |
+| AC1 | Face | picture, initials, status | finished | `bit-face` |
+| AC2 | Badge and count |  | finished | `bit-count` |
+| AC3 | Tag |  | finished | `bit-tag` |
+| AC4 | Key caps |  | finished | `bit-keys` |
+| AC5 | Lines between things |  | finished | `fill-rule` |
+| AC6 | Link in text |  | finished | `bit-link` |
+| AC7 | List |  | finished | `bit-list` |
+| AC8 | Logo | big, small, one colour | finished | `bit-logo` |
+| AC9 | Picture frame for a phone or laptop |  | finished | `bit-frame` |
 
 ## AD. Whole pages
 

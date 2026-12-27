@@ -1,0 +1,50 @@
+<!--
+id: bit-link
+title: Links that say where they go
+use: in running text, where some links stay, some leave and some are files
+not: for actions, which are buttons; and never "click here"
+motion: the underline thickens under the pointer, 150ms
+keys: Tab to each; what leaves or downloads says so in its name, not only with a mark
+-->
+<style>
+.c-bit-link{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-bit-link .sheet{display:grid;gap:clamp(20px,4cqi,44px);padding:clamp(20px,6cqi,64px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+@container (min-width:48rem){.c-bit-link .sheet{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.c-bit-link h2{margin:0 0 18px;font:var(--display-weight) clamp(2rem,6cqi,3.4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-bit-link p{margin:0 0 1em;max-width:48ch;font-size:clamp(1.0625rem,2.4cqi,1.3rem);line-height:1.6;text-wrap:pretty}
+.c-bit-link a{color:var(--color-1-text,var(--accent));font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,#0000);border-radius:4px;transition:text-decoration-thickness .15s,text-decoration-color .15s;overflow-wrap:anywhere}
+.c-bit-link a:visited,.c-bit-link a.been{color:color-mix(in oklab,var(--color-1-text,var(--accent)) 45%,var(--ink))}
+.c-bit-link a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.c-bit-link a:hover{text-decoration-thickness:3px;text-decoration-color:currentColor}}
+.c-bit-link .out::after{content:"\2197" / "";display:inline-block;margin-left:.12em;font-size:.85em}
+.c-bit-link .tel{white-space:nowrap}
+.c-bit-link ul{margin:0;padding:6px;list-style:none;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
+.c-bit-link li+li{margin-top:6px}
+.c-bit-link .file{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;align-items:center;padding:12px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--soft-edge);color:var(--ink);text-decoration:none;transition:scale .35s var(--spring),box-shadow .18s}
+.c-bit-link .file:visited,.c-bit-link .file.been{color:var(--muted)}
+.c-bit-link .file:active{scale:.98;box-shadow:var(--soft-down)}
+.c-bit-link .kind{grid-row:span 2;display:grid;place-items:center;height:54px;border-radius:8px 16px 8px 8px;background:var(--soft);box-shadow:var(--soft-edge);font-size:.6875rem;font-weight:700;letter-spacing:.02em}
+.c-bit-link .file small{font-weight:500;color:var(--muted);font-size:.875rem}
+@media (forced-colors:active){.c-bit-link .file,.c-bit-link .kind{border:1px solid LinkText}}
+@media (prefers-reduced-motion:reduce){.c-bit-link a{transition:none}}
+</style>
+<article class="c-bit-link" aria-label="Before you come"><div class="sheet">
+  <div><h2>Before you come over</h2>
+    <p>The boat leaves from the north jetty. Times change with the season, so look at <a href="#bit-link-times">this week’s crossings</a> the day before.</p>
+    <p>Weather on the lake turns quickly. The <a class="out" href="https://www.metoffice.gov.uk/">mountain forecast</a> is the one we go by.</p>
+    <p id="bit-link-times">This week: 09:10, 12:40 and 17:40, every day. Fog can hold the first one; ring <a class="tel" href="tel:+441632960417">01632 960 417</a> if you cannot see the far shore.</p></div>
+  <ul aria-label="To take with you">
+    <li><a class="file" data-file="map" download="walking-map.txt"><span class="kind" aria-hidden="true">TXT</span><span>Walking directions</span><small></small></a></li>
+    <li><a class="file" data-file="packing" download="what-to-bring.txt"><span class="kind" aria-hidden="true">TXT</span><span>What to bring</span><small></small></a></li>
+  </ul>
+</div></article>
+<script type="module">
+// Sample files, made here so that the sizes are the true ones. Point the links at your own and write their real size.
+const FILES = { map: 'From the post office, take the lane past the second farm.\nWhere the road ends, follow the marks on the stones.\nKeep the water on your left.\nRing the bell on the post for the boat.\n'.repeat(12), packing: 'Boots that have been worn before.\nA torch and spare cells.\nSomething warm, even in June.\nYour own towel.\n'.repeat(5) };
+for (const r of document.querySelectorAll('.c-bit-link')) {
+  for (const a of r.querySelectorAll('[data-file]')) { const blob = new Blob([FILES[a.dataset.file]], { type: 'text/plain' }), size = blob.size < 1000 ? `${blob.size} bytes` : `${(blob.size / 1000).toFixed(1)} kB`; a.href = URL.createObjectURL(blob); a.querySelector('small').textContent = `Text file, ${size}`; a.ariaLabel = `Download ${a.children[1].textContent}, text file, ${size}`; }
+  for (const a of r.querySelectorAll('.out')) a.ariaLabel = `${a.textContent}, leaves this site`;
+  // The browser remembers which pages were visited; a file or a number it does not, so those are marked here.
+  r.addEventListener('click', (e) => { e.target.closest('a')?.classList.add('been'); });
+}
+</script>

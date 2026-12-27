@@ -7,20 +7,25 @@ motion: none. It is opened by key, all day long
 keys: Ctrl or Command K opens; arrows, Home and End move; Enter runs; Escape closes
 -->
 <style>
-.c-cmd{border:0;padding:0;margin:12vh auto auto;width:min(36rem,calc(100vw - 2rem));color:var(--ink);background:var(--surface);border-radius:var(--radius-plate);box-shadow:0 24px 60px rgb(0 0 0/.28);overflow:clip}
-.c-cmd::backdrop{background:rgb(0 0 0/.35)}
-.c-cmd input{width:100%;box-sizing:border-box;height:56px;padding:0 var(--space-3);border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:max(1rem,var(--text-2));outline:none}
-.c-cmd input:focus-visible{box-shadow:inset 0 -3px var(--accent)}
-.c-cmd ul{list-style:none;margin:0;padding:var(--space-1);max-height:min(22rem,55vh);overflow-y:auto;overscroll-behavior:contain;scroll-padding:var(--space-1)}
-.c-cmd li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:44px;padding:0 var(--space-2);border-radius:var(--radius-control);cursor:pointer}
-.c-cmd li[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
-.c-cmd mark{background:none;color:inherit;font-weight:750;text-decoration:underline;text-underline-offset:.2em}
-.c-cmd kbd{font:inherit;font-size:var(--text-1);white-space:nowrap}
-.c-cmd .none{padding:var(--space-3);margin:0}
-.c-cmdbtn{font:inherit;min-height:44px;padding:0 var(--space-3);display:inline-flex;gap:var(--space-3);align-items:center;border:0;border-radius:var(--radius-control);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted);cursor:pointer}
-.c-cmdbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.c-cmd{border:0;padding:0;margin:12vh auto auto;width:min(38rem,calc(100vw - 24px));color:var(--ink);background:var(--surface);border-radius:min(var(--radius-plate),34px);box-shadow:var(--plate-edge),0 40px 90px -20px rgb(0 0 0/.5);overflow:clip}
+.c-cmd::backdrop{background:rgb(0 0 0/.4)}
+.c-cmd input{width:100%;box-sizing:border-box;height:72px;padding:0 26px;border:0;background:none;color:inherit;font:500 1.375rem/1 var(--font-body);letter-spacing:-.015em;outline:none}.c-cmd input::placeholder{color:var(--muted);opacity:1}
+.c-cmd input:focus-visible{box-shadow:inset 0 -2px color-mix(in oklab,var(--ink) 14%,transparent)}
+.c-cmd ul{list-style:none;margin:0;padding:10px;max-height:min(25rem,55vh);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;scroll-padding:10px}
+.c-cmd li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:0 9px 0 17px;border-radius:min(var(--radius-control),24px);font-weight:500;font-size:1.0625rem;letter-spacing:-.01em;cursor:pointer}
+.c-cmd li[aria-selected=true]{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-cmd mark{background:none;color:inherit;font-weight:750}
+.c-cmd kbd,.c-cmdbtn kbd{display:grid;place-items:center;min-width:34px;min-height:34px;padding:0 10px;border-radius:min(var(--radius-control),17px);background:var(--well);color:var(--ink);font:600 .9375rem/1 var(--font-body);letter-spacing:0;white-space:nowrap}
+.c-cmd [aria-selected=true] kbd{background:color-mix(in oklab,var(--shine-ink) 18%,transparent);color:inherit}
+.c-cmd .none{padding:22px 26px 28px;margin:0;color:var(--muted);font-weight:500}
+.c-cmdbtn{display:flex;gap:14px;align-items:center;width:min(100%,27rem);min-height:62px;padding:0 13px 0 22px;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge);font:600 1.0625rem/1.2 var(--font-body);letter-spacing:-.01em;text-align:left;cursor:pointer;transition:scale .35s var(--spring),box-shadow .2s}.c-cmdbtn:active{scale:.97;box-shadow:var(--soft-down)}
+.c-cmdbtn svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-cmdbtn span{flex:1;min-width:0}
+@media (hover:hover){.c-cmdbtn:hover{box-shadow:var(--soft-over)}}
+.c-cmdbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (forced-colors:active){.c-cmd li[aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}}
+@media (prefers-reduced-motion:reduce){.c-cmdbtn{transition:none}}
 </style>
-<button class="c-cmdbtn" type="button">Find an action <kbd>Ctrl K</kbd></button>
+<button class="c-cmdbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span role="status">Find an action</span><kbd>Ctrl K</kbd></button>
 <dialog class="c-cmd" aria-label="Find an action">
   <input type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Type an action" placeholder="Move, print, assign…" autocomplete="off" spellcheck="false">
   <ul id="cmd-list" role="listbox" aria-label="Actions"></ul>
@@ -38,7 +43,9 @@ function draw() {
   ul.innerHTML = list.map(([a, [, hit]], i) => `<li role="option" id="cmd-${i}" aria-selected="${i === at}"><span>${[...a.name].map((c, k) => (hit.includes(k) ? `<mark>${esc(c)}</mark>` : esc(c))).join('').replaceAll('</mark><mark>', '')}</span><kbd>${esc(a.key)}</kbd></li>`).join('');
   none.hidden = !!list.length; none.textContent = list.length ? '' : `No action matches “${q.value}”.`; q.setAttribute('aria-activedescendant', list.length ? `cmd-${at}` : ''); ul.children[at]?.scrollIntoView({ block: 'nearest' });
 }
-const show = () => { q.value = ''; at = 0; draw(); d.showModal(); }, run = (i) => { const a = list[i]?.[0]; if (a) { d.close(); a.run(); } };
+/* It says what it did, in the place it was asked. */
+let back; const told = open.querySelector('span'), idle = told.textContent;
+const show = () => { q.value = ''; at = 0; draw(); d.showModal(); }, run = (i) => { const a = list[i]?.[0]; if (a) { d.close(); a.run(); clearTimeout(back); told.textContent = `Done: ${a.name.toLowerCase()}`; back = setTimeout(() => { told.textContent = idle; }, 3000); } };
 open.addEventListener('click', show); addEventListener('keydown', (e) => { if ((mac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); d.open ? d.close() : show(); } });
 q.addEventListener('input', () => { at = 0; draw(); });
 q.addEventListener('keydown', (e) => { const n = list.length, to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (n && to !== undefined) { e.preventDefault(); at = to; draw(); } else if (e.key === 'Enter') { e.preventDefault(); run(at); } });
