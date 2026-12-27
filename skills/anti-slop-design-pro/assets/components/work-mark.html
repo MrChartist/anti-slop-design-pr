@@ -13,6 +13,7 @@ keys: Enter starts it; Enter again, or Escape, stops it
 .c-work .m i{width:5px;height:5px;border-radius:50%;background:color-mix(in oklab,var(--ground) 22%,transparent)}
 .c-work .m i::after{content:"";display:block;width:100%;height:100%;border-radius:50%;background:var(--ground);opacity:0;transition:opacity var(--t-small)}
 .c-work .m .on::after{opacity:1}
+/* antislop-allow: ambient-loop — it runs only while something is being worked on */
 .c-work .m .go::after{animation:c-work var(--d) linear infinite;animation-delay:calc((var(--p) - 1)*var(--d))}
 @keyframes c-work{0%{opacity:0}4%{opacity:1}14%{opacity:1}50%{opacity:0}}
 .c-work .now{margin:0;font-weight:650;line-height:1.3}

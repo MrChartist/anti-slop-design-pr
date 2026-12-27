@@ -1,0 +1,55 @@
+<!--
+id: clock-timer
+title: A timer you set by turning it
+use: a stretch of time somebody waits through and can feel: tea, a lesson, a test, a child’s turn
+not: a deadline days away, or urgency invented to sell; a timer that restarts on reload is a lie
+motion: the wedge follows the finger, then shrinks by itself; at the end it empties and says so. With motion reduced it moves once a minute, or every second in the last one
+keys: arrows a minute, Page Up and Down five, Home and End the ends; Enter starts and pauses; the end is announced, the seconds are not
+-->
+<style>
+.c-timer{container-type:inline-size;max-width:44rem}
+.c-timer .all{display:grid;gap:var(--space-4) var(--space-5);justify-items:center}
+@container (min-width:34rem){.c-timer .all{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}}
+.c-timer .face{position:relative;width:min(20rem,100cqi);aspect-ratio:1;border-radius:50%;background:var(--surface);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-timer .face.held{cursor:grabbing}
+.c-timer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-timer .wedge{fill:var(--color-1,var(--accent))}.c-timer .marks{stroke:var(--ink);stroke-width:1.2}.c-timer text{fill:var(--ink);font:650 9px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c-timer .wedge{stroke:var(--surface);stroke-width:0}.c-timer .nub{fill:var(--ground);stroke:var(--ink);stroke-width:2.5}
+.c-timer input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.c-timer .face:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.c-timer .n{font:var(--display-weight) var(--text-5)/1 var(--font-display);font-size:min(var(--text-5),30cqi);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-timer p{margin:var(--space-1) 0 var(--space-3);color:var(--muted);min-height:1.5em}
+.c-timer .do{display:flex;gap:var(--space-2)}
+.c-timer button{min-height:48px;padding:0 1.2em;border:0;border-radius:var(--radius-control);font:inherit;font-weight:650;cursor:pointer;background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));transition:box-shadow var(--t-press)}
+.c-timer .go{min-width:7.5em;background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000)}
+.c-timer button:active{translate:0 var(--btn-drop,1px);box-shadow:var(--key-down,inset 0 0 0 2.5px var(--ink))}.c-timer .go:active{box-shadow:var(--btn-down,0 0 #0000)}.c-timer button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-timer.over .face{background:var(--color-1,var(--accent))}.c-timer.over :is(text,.marks){fill:var(--color-1-ink,var(--accent-ink));stroke:none}
+@media (prefers-reduced-motion:reduce){.c-timer button{transition:none;translate:none!important}}
+</style>
+<div class="c-timer"><div class="all">
+  <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="wedge"/><g class="ticks"></g><circle class="nub" r="7"/></svg><input type="range" min="0" max="60" step="1" value="12" aria-label="Minutes"></div>
+  <div><div class="n" role="timer"></div><p aria-live="polite"></p><div class="do"><button type="button" class="go">Start</button><button type="button" class="again">Back to 12</button></div></div>
+</div></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-timer')) {
+  const face = r.querySelector('.face'), input = r.querySelector('input'), n = r.querySelector('.n'), p = r.querySelector('p'), go = r.querySelector('.go'), again = r.querySelector('.again'), wedge = r.querySelector('.wedge'), nub = r.querySelector('.nub'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // The end is a moment in the clock, so a slow frame cannot make it late; and it is looked at twice a second even when nothing is drawn, or after the lid was shut.
+  let set = +input.value, left = set * 60000, end = 0, frame, bell, title = document.title;
+  r.querySelector('.ticks').innerHTML = Array.from({ length: 60 }, (_, i) => `<path class="marks" d="M100 ${i % 5 ? 9 : 5}V13" transform="rotate(${i * 6} 100 100)"/>`).join('') + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<text x="${100 + 77 * Math.sin(a)}" y="${100 - 77 * Math.cos(a)}">${i * 5}</text>`; }).join('');
+  const until = () => new Date(Date.now() + left).toLocaleTimeString(document.documentElement.lang || undefined, { hour: 'numeric', minute: '2-digit' });
+  const paint = () => {
+    let ms = Math.max(0, left); if (calm.matches && end && ms > 60000) ms = Math.ceil(ms / 60000) * 60000; const f = ms / 3600000, a = f * 2 * Math.PI, x = 100 + 65 * Math.sin(a), y = 100 - 65 * Math.cos(a);
+    wedge.setAttribute('d', f >= 1 ? 'M100 35a65 65 0 1 1-.01 0z' : f <= 0 ? '' : `M100 100V35A65 65 0 ${f > 0.5 ? 1 : 0} 1 ${x} ${y}z`); nub.setAttribute('cx', x); nub.setAttribute('cy', y);
+    const s = Math.ceil(Math.max(0, left) / 1000), t = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (n.textContent !== t) { n.textContent = t; if (end) document.title = `${t} left`; }
+  };
+  const stop = () => { cancelAnimationFrame(frame); clearInterval(bell); end = 0; document.title = title; };
+  const run = () => { left = end - Date.now(); if (left <= 0) return finish(); paint(); frame = requestAnimationFrame(run); };
+  const finish = () => { if (!end) return; stop(); left = 0; paint(); r.classList.add('over'); go.textContent = 'Once more'; p.textContent = `Time. ${set} minute${set === 1 ? '' : 's'} have passed.`; r.dispatchEvent(new CustomEvent('done', { bubbles: true })); };
+  const choose = (v) => { stop(); r.classList.remove('over'); set = Math.max(0, Math.min(60, Math.round(v))); input.value = set; left = set * 60000; go.textContent = 'Start'; go.ariaDisabled = String(!set); again.textContent = `Back to ${set}`; p.textContent = set ? `Ends at ${until()}` : 'Turn it to choose how long.'; input.ariaValueText = `${set} minutes`; paint(); };
+  go.addEventListener('click', () => { if (r.classList.contains('over')) choose(set); if (!set) return input.focus(); if (end) { left = end - Date.now(); stop(); go.textContent = 'Go on'; p.textContent = 'Stopped.'; return paint(); } end = Date.now() + left; bell = setInterval(() => { if (Date.now() >= end) finish(); }, 500); go.textContent = 'Pause'; p.textContent = `Ends at ${until()}`; run(); });
+  again.addEventListener('click', () => choose(set)); input.addEventListener('input', () => choose(+input.value));
+  input.addEventListener('keydown', (e) => { const by = { PageUp: 5, PageDown: -5 }[e.key]; if (by) { e.preventDefault(); choose(set + by); } if (e.key === 'Enter') { e.preventDefault(); go.click(); } });
+  const turn = (e, first) => { const b = face.getBoundingClientRect(); let v = Math.atan2(e.clientX - b.left - b.width / 2, b.top + b.height / 2 - e.clientY) / Math.PI * 30; if (v < 0) v += 60; if (!first && Math.abs(v - set) > 30) v = set > 30 ? 60 : 0; if (Math.round(v) !== set || end) choose(v); }; // past the top it stops, it does not jump
+  let held = false; face.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); held = true; face.setPointerCapture(e.pointerId); face.classList.add('held'); turn(e, true); input.focus({ focusVisible: false }); }); face.addEventListener('pointermove', (e) => { if (held) turn(e); });
+  for (const t of ['pointerup', 'pointercancel']) face.addEventListener(t, () => { held = false; face.classList.remove('held'); });
+  choose(set);
+}
+</script>

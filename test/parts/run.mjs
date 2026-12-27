@@ -11,12 +11,12 @@ let pw; for (const from of [import.meta.url, '/']) try { pw = createRequire(from
 if (!pw) { console.error('Needs a browser: npm i -D playwright && npx playwright install chromium'); process.exit(2); }
 const only = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), 'parts-')), browser = await pw.chromium.launch();
 const DESK = { viewport: { width: 1100, height: 850 } }, PH = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
-const WEAR = { nav: { round: 7, mode: 'persuade', pins: { colours: 'full' } }, blocks: {}, buttons: { round: 0 }, first: {}, heroes: { round: 2, pins: { colours: 'chord' } } };
+const WEAR = { nav: { round: 7, mode: 'persuade', pins: { colours: 'full' } }, blocks: {}, buttons: { round: 0 }, first: {}, heroes: { round: 2, pins: { colours: 'chord' } }, clocks: {} };
 const jobs = [];
 for (const set of Object.keys(WEAR)) for (const f of readdirSync(new URL(`./${set}/`, import.meta.url))) {
   const got = (await import(`./${set}/${f}`)).default, file = f.replace('.mjs', '');
   // [part, name, context options, (page, ok, context) => …]
-  if (typeof got === 'function') for (const [name, o, run] of got({ PH })) jobs.push([set, file, name, o, (p, ok) => run({ p, ok, w: (ms) => p.waitForTimeout(ms), act: (fn) => p.evaluate(fn), shot() {}, k: async (...ks) => { for (const x of ks) await p.keyboard.press(x); }, active: () => p.evaluate(() => { const a = document.activeElement; return a === document.body ? 'BODY' : (a.getAttribute('aria-label') || a.textContent).trim().replace(/\s+/g, ' '); }) })]);
+  if (typeof got === 'function') for (const [name, o, run] of got({ PH })) jobs.push([set, name.includes(': ') && file === 'all' ? name.split(': ')[0] : file === 'all' ? name : file, name, o, (p, ok) => run({ p, ok, w: (ms) => p.waitForTimeout(ms), act: (fn) => p.evaluate(fn), shot() {}, k: async (...ks) => { for (const x of ks) await p.keyboard.press(x); }, active: () => p.evaluate(() => { const a = document.activeElement; return a === document.body ? 'BODY' : (a.getAttribute('aria-label') || a.textContent).trim().replace(/\s+/g, ' '); }) })]);
   else for (const [name, run] of Object.entries(got)) { const id = set === 'blocks' ? file : name.split('@')[0], how = set === 'blocks' ? name : name.split('@')[1] || ''; jobs.push([set, id, how || 'mouse and keys', { ...(/phone/.test(how) ? (set === 'buttons' ? { ...PH, isMobile: false } : PH) : {}), ...(set === 'blocks' && !/phone/.test(how) ? { viewport: { width: 1100, height: 800 } } : {}), ...(/calm/.test(how) ? { reducedMotion: 'reduce' } : {}), ...(set === 'buttons' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) }, run]); }
 }
 let good = 0; const bad = [];

@@ -40,6 +40,23 @@ These are large, and not every file was read. Of AntiSlopUI, ux-skill, tactile-d
 
 SwiftUI rules were tried on generated screens, on "award-winning" generated screens and on 868 files written by people. The first two are hit hard; the third almost only for icon buttons without a name.
 
+## Open projects read for how parts behave
+
+Read for behaviour, timings and what people forget. No code, names or looks were taken; every part here is written fresh.
+
+| Project | Licence | Read for |
+|---|---|---|
+| radix-ui/primitives, adobe/react-spectrum, mui/base-ui, tailwindlabs/headlessui | MIT; Apache-2.0; MIT; MIT | Waiting times for names on hover, slanted paths into a menu inside a menu, press that can be taken back, keyboard in calendars |
+| ariakit/ariakit (its packages only) | MIT | One way of moving with arrows for every group |
+| shadcn-ui/ui | MIT | What a complete set holds; how a chat keeps its place |
+| emilkowalski/sonner, emilkowalski/vaul, pacocoursey/cmdk | MIT | Messages that stack, sheets that stop half way, ranking while typing |
+| motiondivision/motion, barvian/number-flow, juliangarnier/anime, ibelick/motion-primitives | MIT | Springs, digits that roll, letting go at speed |
+| argyleink/gui-challenges, GoogleChromeLabs/view-transitions-toolkit, flackr/scroll-timeline | Apache-2.0 | What the browser can do by itself |
+| magicuidesign/magicui, darkroomengineering/lenis | MIT | Mostly what to leave out |
+| DavidHDev/react-bits | MIT with Commons Clause | Facts only |
+
+The formulas in `clock-daylight` are the short ones NOAA prints for the time of sunrise. The hour lines in `clock-sundial` follow the classic rule for a flat dial.
+
 ### Company systems
 
 Colour, spacing, corner and motion values come from what the companies publish: Fluent (MIT), Carbon (Apache-2.0), Primer (MIT), Atlassian Design System tokens (Apache-2.0), Material (Apache-2.0), Spectrum (Apache-2.0), and Apple's documented system colours. Where the company's typeface is proprietary the kit names an open one instead. Not included: Shopify, whose licence forbids look-alikes, and GOV.UK, whose look tells people they are dealing with the government.

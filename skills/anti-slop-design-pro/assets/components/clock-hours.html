@@ -1,0 +1,51 @@
+<!--
+id: clock-hours
+title: From when to when, on a ring
+use: a stretch that may run past midnight: sleep, quiet hours, night heating, a shift
+not: one moment, or a meeting inside a working day; a field is faster
+motion: each end follows the finger and snaps to five minutes; take the middle and the whole stretch goes round
+keys: two sliders, arrows five minutes, Page Up and Down an hour, past midnight without stopping; the fields below take typing
+-->
+<style>
+.c-hours{container-type:inline-size;max-width:46rem;border:0;margin:0;padding:0;min-width:0}
+.c-hours .all{display:grid;gap:var(--space-4) var(--space-5);justify-items:center}
+@container (min-width:36rem){.c-hours .all{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start}}
+.c-hours .ring{position:relative;width:min(21rem,100cqi);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-hours svg{position:absolute;inset:0;width:100%;height:100%}.c-hours .track,.c-hours .part{fill:none;stroke-width:30}.c-hours .track{stroke:var(--surface)}.c-hours .part{stroke:var(--color-1,var(--accent));stroke-linecap:round;cursor:grab}
+.c-hours .lines{stroke:var(--ink);stroke-width:1}.c-hours text{fill:var(--ink);font:600 9px var(--font-body);text-anchor:middle;dominant-baseline:central}
+.c-hours .end{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px;border-radius:50%;display:grid;place-items:center;cursor:grab;color:var(--key-ink,var(--ink))}.c-hours .end::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--key-bg,var(--surface));box-shadow:var(--key-rest,0 0 0 1.5px var(--ink))}.c-hours .end svg{position:relative;inset:auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-hours .end:focus-visible{outline:3px solid var(--ink);outline-offset:0}.c-hours .held{cursor:grabbing}
+.c-hours .mid{position:absolute;inset:32%;display:grid;place-content:center;text-align:center;pointer-events:none;font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-hours legend{padding:0;float:left;width:100%;font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);margin-bottom:var(--space-3)}
+.c-hours .fields{clear:both;display:grid;grid-template-columns:auto auto;justify-content:start;gap:var(--space-3)}.c-hours .fields label{display:grid;gap:var(--space-1);font-weight:650}
+.c-hours input{min-height:48px;padding:0 .7em;border:1px solid var(--muted);border-radius:min(var(--radius-control),12px);background:var(--surface);color:var(--ink);font:inherit;font-size:max(1rem,var(--text-2));font-variant-numeric:tabular-nums;color-scheme:light dark}.c-hours input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-hours p{margin:var(--space-3) 0 0;color:var(--muted);min-height:3em;max-width:34ch}
+</style>
+<fieldset class="c-hours" data-from="22:30" data-to="6:45"><div class="all">
+  <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="78"/><path class="part"/><g class="lines"></g></svg>
+    <div class="end" data-end="from" role="slider" tabindex="0" aria-label="Quiet from" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></div>
+    <div class="end" data-end="to" role="slider" tabindex="0" aria-label="Quiet until" aria-valuemin="0" aria-valuemax="1435"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.500V11a6 6 0 0 0-12 0v5.500L4.500 18h15zM10 20.500h4"/></svg></div>
+    <div class="mid" aria-hidden="true"></div></div>
+  <div><legend>Quiet hours</legend><div class="fields"><label>From<input type="time" step="300" data-field="from"></label><label>Until<input type="time" step="300" data-field="to"></label></div><p aria-live="polite"></p></div>
+</div></fieldset>
+<script type="module">
+const DAY = 1440, two = (n) => String(n).padStart(2, '0'), wrap = (m) => ((Math.round(m / 5) * 5) % DAY + DAY) % DAY, name = (m) => `${two(Math.floor(m / 60))}:${two(m % 60)}`, read = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
+for (const r of document.querySelectorAll('.c-hours')) {
+  const ring = r.querySelector('.ring'), part = r.querySelector('.part'), v = { from: read(r.dataset.from), to: read(r.dataset.to) }, end = Object.fromEntries([...r.querySelectorAll('.end')].map((e) => [e.dataset.end, e])), field = Object.fromEntries([...r.querySelectorAll('[data-field]')].map((e) => [e.dataset.field, e])); let wait;
+  const xy = (m, rad) => { const a = m / DAY * 2 * Math.PI; return [100 + rad * Math.sin(a), 100 - rad * Math.cos(a)]; };
+  r.querySelector('.lines').innerHTML = Array.from({ length: 48 }, (_, i) => `<path d="M100 ${i % 2 ? 44 : 41}V47" transform="rotate(${i * 7.5} 100 100)"/>`).join('') + [0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [x, y] = xy(h * 60, 46); return `<text stroke="none" x="${x}" y="${y}">${h}</text>`; }).join('');
+  const paint = () => {
+    const long = (v.to - v.from + DAY) % DAY, [x, y] = xy(v.from, 78), [a, b] = xy(v.to, 78); part.setAttribute('d', `M${x} ${y}A78 78 0 ${long > 720 ? 1 : 0} 1 ${a} ${b}`);
+    for (const k of ['from', 'to']) { const [px, py] = xy(v[k], 78), e = end[k]; e.style.setProperty('--x', `${px / 2}%`); e.style.setProperty('--y', `${py / 2}%`); e.ariaValueNow = v[k]; e.ariaValueText = name(v[k]); if (!field[k].matches(':focus')) field[k].value = name(v[k]); }
+    const h = Math.floor(long / 60), m = long % 60, t = [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' '); r.querySelector('.mid').textContent = `${h}:${two(m)}`;
+    clearTimeout(wait); wait = setTimeout(() => { r.querySelector('p').textContent = `${t} without a sound${v.to < v.from ? ', through midnight' : ''}. Alarms still ring.`; r.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { from: name(v.from), to: name(v.to) } })); }, 150);
+  };
+  // Never shorter than a quarter of an hour: the end that is moved pushes the other along. Not while somebody is typing, because 1 is on the way to 12.
+  const put = (k, m, typing) => { v[k] = wrap(m); if (typing) return paint(); const o = k === 'from' ? 'to' : 'from', gap = (v.to - v.from + DAY) % DAY; if (gap < 15) v[o] = wrap(v[k] + (k === 'from' ? 15 : -15)); paint(); };
+  const minute = (e) => { const b = ring.getBoundingClientRect(); return (Math.atan2(e.clientX - b.left - b.width / 2, b.top + b.height / 2 - e.clientY) / (2 * Math.PI) * DAY + DAY) % DAY; };
+  const drag = (el, begin, move) => { el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('held'); el.focus?.({ focusVisible: false }); const s = begin(e), go = (x) => move(x, s), off = () => { el.classList.remove('held'); el.removeEventListener('pointermove', go); el.removeEventListener('pointerup', off); el.removeEventListener('pointercancel', off); }; el.addEventListener('pointermove', go); el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); }); };
+  for (const k of ['from', 'to']) { drag(end[k], (e) => minute(e) - v[k], (e, by) => put(k, minute(e) - by)); end[k].addEventListener('keydown', (e) => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 60, PageDown: -60 }[e.key]; if (by) { e.preventDefault(); put(k, v[k] + by); } }); field[k].addEventListener('input', () => { if (field[k].value) put(k, read(field[k].value), true); }); field[k].addEventListener('blur', () => { put(k, field[k].value ? read(field[k].value) : v[k]); }); }
+  drag(part, (e) => ({ at: minute(e), from: v.from, to: v.to }), (e, s) => { const by = minute(e) - s.at; v.from = wrap(s.from + by); v.to = wrap(s.to + by); paint(); });
+  paint();
+}
+</script>

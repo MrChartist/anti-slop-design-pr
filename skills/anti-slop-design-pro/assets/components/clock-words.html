@@ -1,0 +1,42 @@
+<!--
+id: clock-words
+title: The time, said the way people say it
+use: a welcome screen, a bedside page, a children’s page, a quiet corner of a site with a voice
+not: catching a train; “nearly twenty past” is right there exactly when it must not be
+motion: only the words that changed are swapped, the old one up and out, the new one in from below, 260ms; reduced motion swaps them
+keys: nothing to press; it is a sentence, so it is read as one
+-->
+<style>
+.c-say{container-type:inline-size}
+.c-say p{margin:0;font:var(--display-weight) clamp(2.2rem,11cqi,7rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-say .w{display:inline-block;transition:translate var(--t-panel) var(--ease-out),opacity var(--t-panel)}
+.c-say .w.key{color:var(--color-1-text,var(--accent))}
+.c-say .w.out{translate:0 -.4em;opacity:0}.c-say .w.in{translate:0 .5em;opacity:0;transition:none}
+.c-say small{display:block;margin-top:var(--space-3);font:var(--text-2)/1.4 var(--font-body);color:var(--muted)}
+</style>
+<div class="c-say"><p></p><small></small></div>
+<script type="module">
+const N = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], PAST = { 5: 'five', 10: 'ten', 15: 'quarter', 20: 'twenty', 25: 'twenty-five', 30: 'half' };
+/** Minutes to the nearest five, and which side of it we are on. */
+function sentence(d) {
+  const m = d.getHours() * 60 + d.getMinutes(), near = Math.round(m / 5) * 5, off = m - near, mm = near % 60, h = Math.floor(near / 60) % 24, to = mm > 30, hour = (to ? h + 1 : h) % 24;
+  const name = hour === 0 ? 'midnight' : hour === 12 ? 'noon' : N[hour % 12], tail = hour === 0 || hour === 12 ? '' : m < 12 * 60 ? ' in the morning' : m < 18 * 60 ? ' in the afternoon' : m < 21 * 60 + 30 ? ' in the evening' : ' at night';
+  return [off < 0 ? 'It is nearly' : off > 0 ? 'It is just after' : 'It is', mm === 0 ? '' : `*${to ? PAST[60 - mm] : PAST[mm]} ${to ? 'to' : 'past'}`, `*${name}`, (hour === 0 || hour === 12 ? '' : mm === 0 ? ' o’clock' : '') + tail].map((x) => x.trim()).filter(Boolean).join(' ').trim() + '.';
+}
+for (const r of document.querySelectorAll('.c-say')) {
+  const p = r.querySelector('p'); let was = '';
+  const word = (x) => { const e = document.createElement('span'), key = x[0] === '*'; e.className = `w${key ? ' key' : ''}`; e.textContent = key ? x.slice(1) : x; return e; };
+  const split = (s) => { let on = false; return s.replace(/\*([^*]+?)(?= \*| in the| at night| o’clock|\.|$)/g, (_, x) => x.split(' ').map((w) => `*${w}`).join(' ')).split(' '); };
+  const draw = () => {
+    const d = new Date(), now = sentence(d);
+    if (now !== was) {
+      const next = split(now), old = [...p.querySelectorAll('.w:not(.out)')], same = old.length === next.length;
+      if (!same || !old.length) p.replaceChildren(...next.flatMap((x) => [word(x), ' ']));
+      else next.forEach((x, i) => { const e = word(x), o = old[i]; if (o.textContent === e.textContent) return; o.classList.add('out'); setTimeout(() => { e.classList.add('in'); o.replaceWith(e); void e.offsetWidth; e.classList.remove('in'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 200); });
+      was = now; r.querySelector('small').textContent = d.toLocaleDateString(document.documentElement.lang || undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    setTimeout(draw, 1000 - Date.now() % 1000);
+  };
+  draw();
+}
+</script>

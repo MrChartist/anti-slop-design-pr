@@ -1,0 +1,55 @@
+<!--
+id: clock-world
+title: One moment in every place
+use: people in two to six time zones choosing one moment: a call, a launch, a phone line’s hours
+not: a row of round clocks named after capitals; nobody can compare those
+motion: one line follows the finger across every place at once and snaps to the quarter hour; let go and press Now to return
+keys: it is one slider: arrows a quarter of an hour, Page Up and Down an hour, Home and End the day; the answer is read out when you stop
+-->
+<style>
+.c-world{container-type:inline-size;--night:oklch(from var(--color-1,var(--accent)) .19 min(c,.035) h)}
+.c-world .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--space-3);margin-bottom:var(--space-4)}
+.c-world h3{margin:0;font:var(--display-weight) var(--text-4)/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;min-height:2.2em;max-width:20ch;display:grid;align-items:end}
+.c-world button{min-height:46px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));font:inherit;font-weight:650;cursor:pointer}.c-world button:active{translate:0 var(--btn-drop,1px);box-shadow:var(--key-down,inset 0 0 0 2.5px var(--ink))}.c-world button[hidden]{display:block;visibility:hidden}
+.c-world .all{position:relative;display:grid;gap:3px;touch-action:pan-y}
+.c-world .row{display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:stretch}
+.c-world .who{display:grid;align-content:center;padding:.55rem .6rem .55rem 0;line-height:1.25}.c-world .who b{font-weight:650}.c-world .who span{font-variant-numeric:tabular-nums;color:var(--muted)}.c-world .who span b{color:var(--ink);font-size:1.2em}
+.c-world .band{display:grid;grid-template-columns:repeat(96,minmax(0,1fr));min-height:4rem;overflow:hidden}.c-world .row:first-child .band{border-radius:min(var(--radius-control),14px) min(var(--radius-control),14px) 0 0}.c-world .row:last-of-type .band{border-radius:0 0 min(var(--radius-control),14px) min(var(--radius-control),14px)}
+.c-world .band i{background:var(--night)}.c-world .band .up{background:color-mix(in oklab,var(--color-1,var(--accent)),var(--surface) 62%)}.c-world .band .work{background:var(--color-1,var(--accent))}
+.c-world .line{position:absolute;inset-block:-6px;left:calc(9.5rem + (100% - 9.5rem)*var(--x));width:0;pointer-events:none}.c-world .line::before{content:"";position:absolute;inset-block:0;left:-2.5px;width:5px;background:var(--ground);box-shadow:0 0 0 1.5px var(--ink)}
+.c-world input{position:absolute;inset:0 0 0 9.5rem;width:calc(100% - 9.5rem);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.c-world .all:has(:focus-visible) .line::before{outline:3px solid var(--accent);outline-offset:3px}
+.c-world .key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin:var(--space-3) 0 0;padding:0;list-style:none;font-size:var(--text-1)}.c-world .key i{display:inline-block;width:1.1em;height:1.1em;margin-right:.45em;vertical-align:-.18em;background:var(--k)}
+@container (max-width:34rem){.c-world .row{grid-template-columns:minmax(0,1fr)}.c-world .who{display:flex;justify-content:space-between;align-items:baseline;padding:.7rem 0 .3rem}.c-world .who{position:relative;z-index:1;background:var(--ground)}.c-world .band{min-height:2.6rem;border-radius:0!important}.c-world .line{left:calc(100%*var(--x))}.c-world input{inset:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.c-world button{translate:none!important}}
+</style>
+<div class="c-world">
+  <div class="top"><h3 id="c-world-says" aria-live="polite"></h3><button type="button" hidden>Now</button></div>
+  <div class="all"><input type="range" min="0" max="95" step="1" aria-label="Time in the first place" aria-describedby="c-world-says"><div class="line"></div></div>
+  <ul class="key"><li><i style="--k:var(--color-1,var(--accent))"></i>At work, 9:00 to 18:00</li><li><i style="--k:color-mix(in oklab,var(--color-1,var(--accent)),var(--surface) 62%)"></i>Awake</li><li><i style="--k:var(--night)"></i>Asleep, 22:00 to 7:00</li></ul>
+</div>
+<script type="module">
+// The first is home: its day is what the band shows.
+const PLACES = [['Asha', 'Asia/Kolkata', 'Pune'], ['Marta', 'Europe/Lisbon', 'Lisbon'], ['Kofi', 'Africa/Accra', 'Accra'], ['June', 'America/New_York', 'New York']], Q = 900000;
+const local = (zone, t) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23', day: 'numeric', weekday: 'long' }).formatToParts(t).map((x) => [x.type, x.value])); return { h: +p.hour + p.minute / 60, text: `${p.hour}:${p.minute}`, day: p.weekday, date: p.day }; };
+const kind = (h) => (h >= 9 && h < 18 ? 'work' : h >= 7 && h < 22 ? 'up' : '');
+for (const r of document.querySelectorAll('.c-world')) {
+  const all = r.querySelector('.all'), input = r.querySelector('input'), says = r.querySelector('h3'), back = r.querySelector('button'); let start, following = true, wait;
+  for (const [who] of PLACES) { const row = document.createElement('div'); row.className = 'row'; row.innerHTML = `<div class="who"><b>${who}</b><span></span></div><div class="band"></div>`; all.insertBefore(row, input); }
+  const rows = [...all.querySelectorAll('.row')];
+  const midnight = () => { const now = new Date(), l = local(PLACES[0][1], now); return Math.round((now - l.h * 3600000) / 60000) * 60000; };
+  const lay = () => { start = midnight(); rows.forEach((row, i) => { row.lastChild.innerHTML = Array.from({ length: 96 }, (_, q) => `<i class="${kind(local(PLACES[i][1], start + q * Q).h)}"></i>`).join(''); }); };
+  const paint = (exact) => {
+    const t = exact ?? start + input.value * Q, home = local(PLACES[0][1], t), kinds = []; r.style.setProperty('--x', Math.min(1, (t - start + (exact ? 0 : Q / 2)) / 86400000));
+    rows.forEach((row, i) => { const l = local(PLACES[i][1], t); kinds.push([PLACES[i][0], kind(l.h)]); row.querySelector('span').innerHTML = `<b>${l.text}</b> ${PLACES[i][2]}${l.date !== home.date ? `, ${l.day}` : ''}`; });
+    const asleep = kinds.filter((k) => !k[1]).map((k) => k[0]), off = kinds.filter((k) => k[1] === 'up').map((k) => k[0]), list = (a) => new Intl.ListFormat('en').format(a), at = exact ? 'Now' : `At ${home.text}`;
+    const line = asleep.length ? `${at}, ${list(asleep)} ${asleep.length > 1 ? 'are' : 'is'} asleep` : off.length ? `${at}, all awake; ${list(off)} ${off.length > 1 ? 'are' : 'is'} off work` : `${at}, everyone is at work`;
+    input.ariaValueText = `${home.text} in ${PLACES[0][2]}`; clearTimeout(wait); if (exact) says.textContent = line; else wait = setTimeout(() => { says.textContent = line; }, 90); back.hidden = following;
+  };
+  const now = () => { if (!following) return; if (midnight() !== start) lay(); input.value = Math.floor((Date.now() - start) / Q); paint(Date.now()); };
+  lay(); now(); setInterval(now, 15000);
+  input.addEventListener('input', () => { following = false; paint(); });
+  input.addEventListener('keydown', (e) => { const by = { PageUp: 4, PageDown: -4 }[e.key]; if (by) { e.preventDefault(); input.value = +input.value + by; following = false; paint(); } });
+  back.addEventListener('click', () => { following = true; now(); input.focus({ focusVisible: false }); });
+}
+</script>

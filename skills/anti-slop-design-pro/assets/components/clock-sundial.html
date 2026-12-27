@@ -1,0 +1,41 @@
+<!--
+id: clock-sundial
+title: A sundial that works
+use: a garden, a villa, an outdoor place, a page about the season: anywhere slow time is the point
+not: telling people when to be somewhere; on cloudy days and at night it honestly says nothing
+motion: the shadow moves as fast as the real one, which nobody can see; drag along the day to watch it go round
+keys: the slider under it takes arrows by ten minutes; Now brings back the present
+-->
+<style>
+.c-sun{container-type:inline-size;max-width:44rem;--stone:oklch(from var(--color-2,var(--accent)) .85 min(c,.055) h);--cut:oklch(from var(--color-2,var(--accent)) .3 min(c,.05) h)}
+.c-sun svg{display:block;width:100%;height:auto;overflow:visible}
+.c-sun .plate{fill:var(--stone)}.c-sun .cut{stroke:var(--cut);stroke-width:1.1;fill:none}.c-sun .cut.half{stroke-width:.5}
+.c-sun text{fill:var(--cut);font:var(--display-weight) 12.500px var(--font-display);text-anchor:middle;dominant-baseline:central}
+.c-sun .shade{fill:oklch(from var(--cut) .2 c h/.6)}.c-sun .fin{fill:var(--accent)}.c-sun .edge{stroke:oklch(from var(--accent) .3 c h);stroke-width:3;stroke-linecap:round}
+.c-sun .night .plate{fill:oklch(from var(--stone) .34 c h)}.c-sun .night :is(text){fill:oklch(from var(--stone) .7 c h)}.c-sun .night .cut{stroke:oklch(from var(--stone) .6 c h)}.c-sun .night .shade{fill:none}
+.c-sun .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);align-items:center;margin-top:var(--space-3)}
+.c-sun p{margin:0;font-size:var(--text-3);line-height:1.3;min-height:2.6em;grid-column:1/-1;text-wrap:balance}
+.c-sun input{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}.c-sun input:focus-visible,.c-sun button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-sun button{min-height:44px;padding:0 1.1em;border:0;border-radius:var(--radius-control);background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));font:inherit;font-weight:650;cursor:pointer}
+</style>
+<div class="c-sun" data-lat="38.7"><svg viewBox="0 0 400 236" aria-hidden="true"></svg><div class="under"><p aria-live="polite"></p><input type="range" min="0" max="1435" step="5" aria-label="Time of day"><button type="button">Now</button></div></div>
+<script type="module">
+// The hour lines are not evenly spread. On a flat plate each one lies at atan(sin(latitude) × tan(hour angle)), so set data-lat to where the page is.
+const R = Math.PI / 180, ROMAN = { 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII', 13: 'I', 14: 'II', 15: 'III', 16: 'IV', 17: 'V', 18: 'VI' }, two = (n) => String(n).padStart(2, '0');
+for (const r of document.querySelectorAll('.c-sun')) {
+  const lat = +r.dataset.lat, svg = r.querySelector('svg'), input = r.querySelector('input'), p = r.querySelector('p'), O = [200, 208]; let live = true, wait;
+  const angle = (h) => { const a = (h - 12) * 15 * R; return Math.atan2(Math.sin(lat * R) * Math.sin(a), Math.cos(a)); }, end = (h, l) => { const a = angle(h); return [O[0] + l * Math.sin(a), O[1] - l * Math.cos(a)]; };
+  // Sunrise by the sun’s height today: declination from the day of the year, no equation of time, which is as exact as a sundial is.
+  const today = () => { const d = new Date(), n = (d - new Date(d.getFullYear(), 0, 0)) / 86400000, dec = -23.44 * Math.cos(2 * Math.PI * (n + 10) / 365) * R, c = -Math.tan(lat * R) * Math.tan(dec), half = c <= -1 ? 12 : c >= 1 ? 0 : Math.acos(c) / R / 15; return [12 - half, 12 + half]; };
+  const line = (h, half) => { const [a, b] = end(h, half ? 158 : 34), [x, y] = end(h, half ? 172 : 172); return `<path class="cut${half ? ' half' : ''}" d="M${a} ${b}L${x} ${y}"/>`; };
+  svg.innerHTML = `<g><path class="plate" d="M4 208a196 196 0 0 1 392 0v18a10 10 0 0 1-10 10H14a10 10 0 0 1-10-10z"/>${[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((h) => line(h) + `<text x="${end(h, 184)[0]}" y="${end(h, 184)[1]}">${ROMAN[h]}</text>`).join('')}${Array.from({ length: 24 }, (_, i) => 6.25 + i / 2 + (i % 2 ? 0 : 0.25)).filter((h) => h % 1 === 0.5).map((h) => line(h, true)).join('')}<path class="cut" d="M28 208a172 172 0 0 1 344 0M166 208a34 34 0 0 1 68 0"/><polygon class="shade"/><path class="fin" d="M196 208L200 96L204 208z"/><path class="edge" d="M200 206V96"/></g>`;
+  const g = svg.firstChild, shade = svg.querySelector('.shade');
+  const paint = () => {
+    const m = +input.value, h = m / 60, [rise, set] = today(), up = h > rise && h < set, name = `${two(Math.floor(h))}:${two(m % 60)}`; g.classList.toggle('night', !up); input.ariaValueText = name;
+    if (up) { const a = angle(h), high = Math.sin(Math.PI * (h - rise) / (set - rise)), long = Math.min(168, 70 + 60 / Math.max(0.12, high)), tip = [O[0] + long * Math.sin(a), O[1] - long * Math.cos(a)], w = 5; shade.setAttribute('points', `${O[0] - w * Math.cos(a)},${O[1] - w * Math.sin(a)} ${tip} ${O[0] + w * Math.cos(a)},${O[1] + w * Math.sin(a)}`); }
+    const clock = (x) => `${two(Math.floor(x))}:${two(Math.floor(x % 1 * 60))}`, line = up ? `${live ? 'The shadow says' : 'At'} ${name}. Sun until about ${clock(set)}.` : `${name}, and nothing to read. The sun comes up at about ${clock(rise)}.`; clearTimeout(wait); wait = setTimeout(() => { p.textContent = line; }, live ? 0 : 90);
+  };
+  const now = () => { if (!live) return; const d = new Date(); input.value = d.getHours() * 60 + d.getMinutes(); paint(); };
+  input.addEventListener('input', () => { live = false; paint(); }); r.querySelector('button').addEventListener('click', () => { live = true; now(); }); now(); setInterval(now, 30000);
+}
+</script>

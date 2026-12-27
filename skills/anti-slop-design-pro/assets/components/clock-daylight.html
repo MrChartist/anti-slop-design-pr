@@ -1,0 +1,45 @@
+<!--
+id: clock-daylight
+title: How much daylight is left
+use: anything that depends on the light: gardens, walks, building sites, photographers, boats
+not: places without the visitor’s own position; name the place the sun is worked out for
+motion: the sun sits where it is and moves about its own width in half an hour; nothing is animated
+keys: nothing to press; the sentence says all that the ring shows
+-->
+<style>
+.c-day24{container-type:inline-size}
+.c-day24 .all{display:grid;gap:var(--space-4);align-items:center;justify-items:center}
+@container (min-width:38rem){.c-day24 .all{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5)}}
+.c-day24 svg{width:min(100%,26rem);height:auto;overflow:visible}
+.c-day24 .night{stroke:oklch(from var(--color-1,var(--accent)) .19 min(c,.035) h)}.c-day24 .dusk{stroke:var(--color-1,color-mix(in oklab,var(--ink),var(--accent) 60%))}.c-day24 .lit{stroke:var(--color-2,color-mix(in oklab,var(--accent),var(--ground) 40%))}
+.c-day24 .ring{fill:none;stroke-width:30}
+.c-day24 text{fill:var(--ink);font:600 9px var(--font-body);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.c-day24 .sun{fill:#fff;stroke:#000;stroke-width:3}
+.c-day24 .in{font:var(--display-weight) 34px/1 var(--font-display)}
+.c-day24 h3{margin:0 0 var(--space-2);font:var(--display-weight) var(--text-4)/1.08 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-day24 p{margin:0;color:var(--muted);max-width:38ch}
+</style>
+<div class="c-day24" data-lat="57.15" data-lon="-2.09" data-zone="Europe/London" data-place="Aberdeen"><div class="all"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><div><h3></h3><p></p></div></div></div>
+<script type="module">
+/** When the sun passes `deg` above the horizon, as two moments, from its declination and the equation of time (NOAA’s short formulas, good to about two minutes). null: it does not that day. */
+function sun(day, lat, lon, deg = -0.833) {
+  const R = Math.PI / 180, start = Date.UTC(day.getUTCFullYear(), 0, 0), g = 2 * Math.PI / 365 * ((day - start) / 86400000 - 1);
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)), dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const c = (Math.sin(deg * R) - Math.sin(lat * R) * Math.sin(dec)) / (Math.cos(lat * R) * Math.cos(dec)), noon = Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate()) + (720 - 4 * lon - eq) * 60000; if (Math.abs(c) > 1) return { noon, up: c < -1, rise: null, set: null };
+  const half = Math.acos(c) / R * 4 * 60000; return { noon, up: true, rise: noon - half, set: noon + half };
+}
+for (const r of document.querySelectorAll('.c-day24')) {
+  const { lat, lon, zone, place } = r.dataset, svg = r.querySelector('svg'), say = (t) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit' }).format(t), of = (t) => { const [h, m] = say(t).split(':'); return (+h + m / 60) / 24; };
+  const xy = (f, rad) => { const a = (f - 0.5) * 2 * Math.PI; return [100 + rad * Math.sin(a), 100 - rad * Math.cos(a)]; }, arc = (a, b, k) => { if (b < a) b += 1; const [x, y] = xy(a, 72), [u, v] = xy(b, 72); return `<path class="ring ${k}" d="M${x} ${y}A72 72 0 ${b - a > 0.5 ? 1 : 0} 1 ${u} ${v}"/>`; };
+  const long = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+  const draw = () => {
+    const now = new Date(), s = sun(now, +lat, +lon), tw = sun(now, +lat, +lon, -6), next = sun(new Date(+now + 86400000), +lat, +lon), before = sun(new Date(+now - 86400000), +lat, +lon), f = of(now), [x, y] = xy(f, 72);
+    svg.innerHTML = `<circle class="ring ${s.rise ? 'night' : s.up ? 'lit' : 'night'}" cx="100" cy="100" r="72"/>${s.rise && tw.rise ? arc(of(tw.rise), of(tw.set), 'dusk') : ''}${s.rise ? arc(of(s.rise), of(s.set), 'lit') : ''}${[0, 3, 6, 9, 12, 15, 18, 21].map((h) => { const [a, b] = xy(h / 24, 96); return `<text x="${a}" y="${b}">${h}</text>`; }).join('')}<circle class="sun" cx="${x}" cy="${y}" r="10"/><text class="in" x="100" y="101">${say(now)}</text>`;
+    const h = r.querySelector('h3'), p = r.querySelector('p');
+    if (!s.rise) { h.textContent = s.up ? 'The sun does not set today' : 'The sun does not rise today'; p.textContent = `In ${place}.`; }
+    else { const len = s.set - s.rise, more = Math.round((len - (before.set - before.rise)) / 60000); h.textContent = +now < s.rise ? `Light in ${long(s.rise - now)}` : +now < s.set ? `${long(s.set - now)} of light left` : `Dark until ${say(next.rise)}`; p.textContent = `In ${place} the sun is up from ${say(s.rise)} to ${say(s.set)} today, ${long(len)}${more ? `, about ${Math.abs(more)} minute${Math.abs(more) > 1 ? 's' : ''} ${more > 0 ? 'more' : 'less'} than yesterday` : ''}.`; }
+    setTimeout(draw, 60000 - Date.now() % 60000);
+  };
+  draw();
+}
+</script>

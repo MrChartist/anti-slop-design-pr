@@ -1,0 +1,29 @@
+<!--
+id: clock-segments
+title: Seven bars of light
+use: machines and rooms with machines: an oven, a radio, a studio, a scoreboard, a parking meter
+not: a bookshop, a clinic, a wedding; the costume of a gadget where there is no gadget
+motion: bars fade out in 120ms like a lamp cooling and come on at once; the colon holds still, because a blink for ever is a distraction
+keys: nothing to press; read as plain time
+-->
+<style>
+.c-seg7{container-type:inline-size;--lamp:oklch(from var(--accent) max(.76,l) max(.15,c) h);--case:oklch(from var(--accent) .16 .02 h)}
+.c-seg7 .case{padding:clamp(1.25rem,6cqi,4rem) clamp(1rem,6cqi,4rem) clamp(1rem,4cqi,2.5rem);background:var(--case);color:oklch(from var(--accent) .86 .03 h);border-radius:min(var(--radius-plate),28px)}
+.c-seg7 svg{display:block;width:100%;height:auto;overflow:visible}
+.c-seg7 polygon,.c-seg7 circle{fill:var(--lamp);opacity:.07;transition:opacity 120ms linear}.c-seg7 .on{opacity:1;transition-duration:0s}
+.c-seg7 p{display:flex;justify-content:space-between;gap:var(--space-3);margin:clamp(1rem,4cqi,2.5rem) 0 0;font-size:var(--text-1)}.c-seg7 p span{opacity:.5}.c-seg7 p .lit{opacity:1;color:var(--lamp);font-weight:650}
+@media (prefers-reduced-motion:reduce){.c-seg7 :is(polygon,circle){transition:none}}
+</style>
+<div class="c-seg7"><div class="case"><svg viewBox="0 0 330 100" role="img"></svg><p aria-hidden="true"></p></div></div>
+<script type="module">
+// A digit is seven bars; this is which ones are lit for each.
+const LIT = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'], T = 10;
+const flat = (y) => `${6 + T / 2},${y} ${6 + T},${y - T / 2} ${54 - T},${y - T / 2} ${54 - T / 2},${y} ${54 - T},${y + T / 2} ${6 + T},${y + T / 2}`, tall = (x, y) => `${x},${y + 2} ${x + T / 2},${y + T / 2 + 2} ${x + T / 2},${y + 40 - T / 2} ${x},${y + 40} ${x - T / 2},${y + 40 - T / 2} ${x - T / 2},${y + T / 2 + 2}`;
+const BAR = { a: flat(8), g: flat(50), d: flat(92), f: tall(11, 8), b: tall(49, 8), e: tall(11, 50), c: tall(49, 50) }, DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+for (const r of document.querySelectorAll('.c-seg7')) {
+  const svg = r.querySelector('svg'), p = r.querySelector('p'); let was = ''; svg.innerHTML = `<g transform="skewX(-5) translate(9 0)">${[0, 70, 180, 250].map((x) => `<g class="n" transform="translate(${x} 0)">${Object.entries(BAR).map(([k, d]) => `<polygon data-k="${k}" points="${d}"/>`).join('')}</g>`).join('')}<circle class="on" cx="155" cy="34" r="6"/><circle class="on" cx="155" cy="66" r="6"/></g>`; p.innerHTML = DAY.map((d) => `<span>${d}</span>`).join('');
+  const digits = [...svg.querySelectorAll('.n')];
+  const draw = () => { const d = new Date(), now = [d.getHours(), d.getMinutes()].map((n) => String(n).padStart(2, '0')).join(''); if (now !== was) { was = now; digits.forEach((g, i) => { for (const b of g.children) b.classList.toggle('on', LIT[now[i]].includes(b.dataset.k)); }); svg.ariaLabel = `${now.slice(0, 2)}:${now.slice(2)}`; [...p.children].forEach((e, i) => e.classList.toggle('lit', i === (d.getDay() + 6) % 7)); } setTimeout(draw, 1000 - Date.now() % 1000); };
+  draw();
+}
+</script>

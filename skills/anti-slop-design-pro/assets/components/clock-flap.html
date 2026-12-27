@@ -1,0 +1,51 @@
+<!--
+id: clock-flap
+title: Flaps that fall
+use: the one time or the few departures a room looks up at: a station, a lobby, a bakery’s next batch
+not: numbers that change every second, or a phone held in the hand
+motion: only the flap that changes falls, 420ms, the top half first and then the bottom; reduced motion changes it at once
+keys: nothing to press; the time and the list are ordinary text to a screen reader
+-->
+<style>
+.c-flap{container-type:inline-size}
+.c-flap .board{--case:oklch(from var(--color-1,var(--accent)) .19 min(c,.035) h);--card:oklch(from var(--case) .3 c h);display:grid;gap:var(--space-4);padding:clamp(1rem,5cqi,2.75rem);background:var(--case);color:oklch(from var(--case) .97 .01 h);border-radius:min(var(--radius-plate),28px)}
+.c-flap .clock{display:flex;gap:.06em;font:var(--display-weight) min(25cqi,13rem)/1 var(--font-display);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-flap .clock>i{width:.12em}
+.c-flap .flap{position:relative;flex:1;height:1.28em;perspective:4em}
+.c-flap .half{position:absolute;inset-inline:0;height:calc(50% - 1px);overflow:hidden;background:var(--card);border-radius:.05em .05em 0 0;backface-visibility:hidden}
+.c-flap .half.low{bottom:0;border-radius:0 0 .05em .05em}
+.c-flap .half b{position:absolute;inset-inline:0;top:0;height:1.28em;display:grid;place-items:center;font-weight:inherit}.c-flap .low b{top:auto;bottom:0}.c-flap u{display:block;text-decoration:none;text-box:trim-both cap alphabetic}
+.c-flap .turn{transform-origin:50% calc(100% + 1px);z-index:2}.c-flap .turn.low{transform-origin:50% -1px}
+.c-flap .turn.go{animation:c-flap-a 210ms cubic-bezier(.5,0,1,.6) forwards}.c-flap .turn.low.go{transform:rotateX(90deg);animation:c-flap-b 210ms 210ms cubic-bezier(.2,.6,.4,1.15) forwards}
+@keyframes c-flap-a{to{transform:rotateX(-90deg);filter:brightness(.55)}}@keyframes c-flap-b{from{transform:rotateX(90deg);filter:brightness(1.4)}to{transform:rotateX(0)}}
+.c-flap table{width:100%;border-collapse:collapse;font-size:clamp(1rem,2.6cqi,1.4rem);font-variant-numeric:tabular-nums}
+.c-flap caption{text-align:left;padding-bottom:var(--space-2);opacity:.8}
+.c-flap td{padding:.55em .6em .55em 0;border-top:1px solid var(--card)}.c-flap td:first-child{width:4.5em;font-weight:650}.c-flap td:last-child{text-align:right;padding-right:0}
+.c-flap tr:first-child td:last-child{color:oklch(from var(--color-2,var(--accent)) max(.8,l) c h);font-weight:650}
+.c-flap .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.c-flap .turn{display:none}}
+</style>
+<div class="c-flap"><div class="board">
+  <div><time class="say"></time><div class="clock" aria-hidden="true"></div></div>
+  <table data-every="25" data-from="6:10" data-until="22:40"><caption>Next out of the oven</caption><tbody></tbody></table>
+</div></div>
+<script type="module">
+const WHAT = ['Sourdough', 'Rye with caraway', 'Seeded tin', 'Morning rolls', 'Olive'], two = (n) => String(n).padStart(2, '0');
+for (const r of document.querySelectorAll('.c-flap')) {
+  const clock = r.querySelector('.clock'), say = r.querySelector('.say'), t = r.querySelector('table'), min = (s) => s.split(':').reduce((h, m) => h * 60 + +m), from = min(t.dataset.from), until = min(t.dataset.until), every = +t.dataset.every;
+  const half = (v, low, turn) => `<span class="half${low ? ' low' : ''}${turn ? ' turn' : ''}"><b><u>${v}</u></b></span>`;
+  clock.innerHTML = '<span class="flap"></span><span class="flap"></span><i></i><span class="flap"></span><span class="flap"></span>'; const flaps = [...clock.querySelectorAll('.flap')]; let shown = [];
+  // Behind: the new top and the old bottom. In front: the old top falls, then the new bottom lands.
+  const flip = (f, was, is) => { f.innerHTML = half(is) + half(was, true) + half(was, false, true) + half(is, true, true); const [, low, a, b] = f.children; for (const x of [a, b]) x.classList.add('go'); const done = () => { low.querySelector('u').textContent = is; a.remove(); b.remove(); }; b.addEventListener('animationend', done); setTimeout(done, 700); if (matchMedia('(prefers-reduced-motion:reduce)').matches) done(); };
+  const draw = () => {
+    const d = new Date(), now = d.getHours() * 60 + d.getMinutes(), next = [...two(d.getHours()) + two(d.getMinutes())];
+    if (next.join() !== shown.join()) {
+      next.forEach((v, i) => { if (shown.length && shown[i] !== v) flip(flaps[i], shown[i], v); else if (!shown.length) flaps[i].innerHTML = half(v) + half(v, true); }); shown = next; say.textContent = say.dateTime = `${two(d.getHours())}:${two(d.getMinutes())}`;
+      const all = []; for (let m = from, i = 0; m <= until; m += every, i++) all.push([m, WHAT[i % WHAT.length]]); const soon = all.filter(([m]) => m >= now), list = [...soon, ...all.map(([m, w]) => [m + 1440, w])].slice(0, 3);
+      t.tBodies[0].innerHTML = list.map(([m, w]) => `<tr><td>${two(Math.floor(m % 1440 / 60))}:${two(m % 60)}</td><td>${w}</td><td>${m === now ? 'Now' : m >= 1440 ? 'Tomorrow' : m - now < 60 ? `${m - now} min` : `${Math.floor((m - now) / 60)} h ${(m - now) % 60} min`}</td></tr>`).join('');
+    }
+    setTimeout(draw, 1000 - Date.now() % 1000);
+  };
+  draw();
+}
+</script>

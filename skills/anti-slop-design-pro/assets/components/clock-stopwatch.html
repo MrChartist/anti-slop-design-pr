@@ -1,0 +1,40 @@
+<!--
+id: clock-stopwatch
+title: A stopwatch that compares the laps
+use: measuring something as it happens, more than once: laps, takes, a practice run
+not: showing how fast your page or product is; that is a number, print it
+motion: the figures run at the screen’s own speed; each lap’s bar grows while it is being run, then stays
+keys: S starts and stops, L takes a lap, R sets it to nothing, when the watch has the focus; every lap is announced once
+-->
+<style>
+.c-watch{container-type:inline-size;max-width:52rem}
+.c-watch .n{display:flex;align-items:baseline;font:var(--display-weight) min(21cqi,9rem)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}.c-watch .n small{font-size:.45em;color:var(--muted)}
+.c-watch .do{display:flex;gap:var(--space-2);margin:var(--space-3) 0 var(--space-4)}
+.c-watch button{flex:0 1 8.5rem;min-height:56px;padding:0 1em;border:0;border-radius:var(--radius-control);font:inherit;font-weight:650;cursor:pointer;background:var(--key-sheen,linear-gradient(#0000,#0000)) var(--key-bg,var(--surface));color:var(--key-ink,var(--ink));box-shadow:var(--key-rest,inset 0 0 0 1.5px var(--ink));touch-action:manipulation}
+.c-watch .go{background:var(--btn-sheen,linear-gradient(#0000,#0000)) var(--btn-bg,var(--accent));color:var(--btn-ink,var(--accent-ink));box-shadow:var(--btn-rest,0 0 #0000)}
+.c-watch button:active{translate:0 var(--btn-drop,1px);box-shadow:var(--key-down,inset 0 0 0 2.5px var(--ink))}.c-watch .go:active{box-shadow:var(--btn-down,0 0 #0000)}.c-watch button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-watch button[aria-disabled=true]{background:none;box-shadow:inset 0 0 0 1px var(--muted);color:var(--muted);cursor:default;translate:none}
+.c-watch ol{list-style:none;margin:0;padding:0;display:grid;gap:3px;min-height:9.5rem;align-content:start}.c-watch .hint{display:block;color:var(--muted)}
+.c-watch li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:var(--space-2);align-items:center;font-variant-numeric:tabular-nums}
+.c-watch li i{display:block;height:34px;width:calc(var(--w)*100%);background:var(--color-2,color-mix(in oklab,var(--accent),var(--ground) 50%));border-radius:0 min(var(--radius-control),8px) min(var(--radius-control),8px) 0}
+.c-watch li.best i{background:var(--color-1,var(--accent))}.c-watch li.now i{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}.c-watch li>span:last-child{min-width:9.4em;text-align:right}.c-watch li em{font-style:normal;color:var(--muted)}
+.c-watch .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.c-watch button{translate:none!important}}
+</style>
+<div class="c-watch"><div class="n" role="timer"><span>0:00</span><small>.00</small></div><div class="do"><button type="button" class="go">Start</button><button type="button" class="lap" aria-disabled="true">Lap</button><button type="button" class="nil" aria-disabled="true">To zero</button></div><ol></ol><span class="say" aria-live="polite"></span></div>
+<script type="module">
+for (const r of document.querySelectorAll('.c-watch')) {
+  const [big, small] = r.querySelector('.n').children, [go, lap, nil] = r.querySelectorAll('button'), ol = r.querySelector('ol'), say = r.querySelector('.say'); let from = 0, kept = 0, laps = [], frame;
+  const at = () => kept + (from ? performance.now() - from : 0), parts = (ms) => { const c = Math.floor(ms / 10); return [`${Math.floor(c / 6000)}:${String(Math.floor(c / 100) % 60).padStart(2, '0')}`, `.${String(c % 100).padStart(2, '0')}`]; }, text = (ms) => parts(ms).join(''), can = (b, on) => { b.ariaDisabled = String(!on); };
+  const list = () => {
+    const sum = laps.reduce((a, b) => a + b, 0), run = at() - sum, most = Math.max(...laps, run, 1), best = laps.length > 1 ? Math.min(...laps) : NaN;
+    ol.innerHTML = `${at() ? `<li class="now"><span>Lap ${laps.length + 1}</span><i style="--w:${run / most}"></i><span>${text(run)}</span></li>` : '<li class="hint">Laps line up here, the quickest one marked. S, L and R work too.</li>'}${laps.map((l, i) => `<li${l === best ? ' class="best"' : ''}><span>Lap ${i + 1}</span><i style="--w:${l / most}"></i><span>${l === best ? '<em>best</em> ' : best ? `<em>+${((l - best) / 1000).toFixed(2)}</em> ` : ''}${text(l)}</span></li>`).reverse().join('')}`;
+  };
+  const paint = () => { const [a, b] = parts(at()); if (big.textContent !== a) big.textContent = a; small.textContent = b; const now = ol.querySelector('.now'); if (now) { const run = at() - laps.reduce((x, y) => x + y, 0), most = Math.max(...laps, run, 1); now.children[1].style.setProperty('--w', run / most); now.children[2].textContent = text(run); if (run === most && laps.length) list(); } if (from) frame = requestAnimationFrame(paint); };
+  const state = () => { go.textContent = from ? 'Stop' : kept ? 'Go on' : 'Start'; can(lap, from); can(nil, !from && kept); };
+  go.addEventListener('click', () => { if (from) { kept = at(); from = 0; cancelAnimationFrame(frame); } else from = performance.now(); list(); state(); paint(); });
+  lap.addEventListener('click', () => { if (!from) return; laps.push(at() - laps.reduce((a, b) => a + b, 0)); say.textContent = `Lap ${laps.length}, ${text(laps.at(-1))}`; list(); });
+  nil.addEventListener('click', () => { if (from || !kept) return; kept = 0; laps = []; list(); state(); paint(); go.focus({ focusVisible: false }); });
+  list();
+  r.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return; ({ s: go, l: lap, r: nil })[e.key.toLowerCase()]?.click(); });
+}
+</script>
