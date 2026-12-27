@@ -10,7 +10,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const OWN = [
-  ['Ferry timetable', { voice: 'tall-shout', ground: 'daylight', hue: 215, accent: 25, colours: 'full', shape: 'square' }],
+  ['Ferry timetable', { voice: 'news-ticker', ground: 'daylight', hue: 215, accent: 25, colours: 'full', shape: 'square' }],
   ['Bread by seven', { voice: 'bazaar-slab', ground: 'white-ink', hue: 28, accent: 205, colours: 'full', shape: 'thick' }],
   ['Twelve nights', { voice: 'fat-face', ground: 'field', hue: 350, accent: 145, colours: 'chord', shape: 'square' }],
   ['River maps', { voice: 'broadsheet', ground: 'pale', hue: 155, accent: 250, colours: 'neighbours', shape: 'eased' }],
@@ -113,7 +113,7 @@ const MOVES = [
 ];
 const UX = [
   ['Taking something away', 'People click through “Are you sure?” without reading. Do it, and let them take it back.',
-    (s) => { const u = el('ul', { className: 'd-list' }); const add = (t) => { const b = el('button', { type: 'button', textContent: 'Delete', ariaLabel: `Delete ${t}` }); b.onclick = () => { if (confirm('Are you sure you want to delete this item? This action cannot be undone.')) li.remove(); }; const li = el('li', {}, t, b); u.append(li); }; ['Ladder', 'Rope', 'Paint'].forEach(add); s.append(u); },
+    (s) => { const u = el('ul', { className: 'd-list' }); const add = (t) => { const b = el('button', { type: 'button', textContent: 'Delete', ariaLabel: `Delete ${t}` }); b.onclick = () => { const d = el('dialog', { className: 'd-sure' }), end = (gone) => { d.close(); d.remove(); if (gone) li.remove(); else b.focus(); }; const no = btn('Cancel'), yes = btn('OK'); no.onclick = () => end(false); yes.onclick = () => end(true); d.oncancel = (e) => { e.preventDefault(); end(false); }; d.append(el('p', { textContent: 'Are you sure you want to delete this item? This action cannot be undone.' }), no, yes); s.append(d); d.showModal(); }; const li = el('li', {}, t, b); u.append(li); }; ['Ladder', 'Rope', 'Paint'].forEach(add); s.append(u); },
     (s) => { const u = el('ul', { className: 'd-list' }), n = el('p', { role: 'status', className: 'd-row' }); n.style.minHeight = '2.6rem'; ['Ladder', 'Rope', 'Paint'].forEach((t) => { const b = el('button', { type: 'button', textContent: 'Delete', ariaLabel: `Delete ${t}` }), li = el('li', {}, t, b); b.onclick = () => { const next = li.nextSibling; flip([...u.children].filter((x) => x !== li), () => li.remove()); const back = el('button', { type: 'button', textContent: 'Put it back' }); back.onclick = () => { flip([...u.children], () => u.insertBefore(li, next?.parentNode ? next : null)); n.replaceChildren(); b.focus(); }; n.replaceChildren(`${t} deleted.`, back); }; u.append(li); }); s.append(u, n); s.style.gap = '.8rem'; }],
   ['Saying what is wrong', 'A code and an exclamation mark blame the person. Say what happened, what was kept, and what to do.',
     (s) => { const f = el('form', { className: 'd-field', noValidate: true }); f.innerHTML = '<input placeholder="Card number" aria-label="Card number"><p class="err" role="alert"></p>'; f.append(btn('Submit')); f.onsubmit = (e) => { e.preventDefault(); $('input', f).value = ''; $('.err', f).textContent = 'Error 402: Invalid input!'; }; $('button', f).type = 'submit'; s.append(f); },

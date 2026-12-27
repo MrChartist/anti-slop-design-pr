@@ -28,7 +28,7 @@ keys: Tab walks the places; on the edge, Left and Right resize, Home makes it ic
 .c-side .size path:last-child{transition:rotate var(--t-small) var(--ease-out);transform-origin:12.25px 10px}
 .c-side nav :focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .c-side nav [aria-current]:focus-visible{outline-color:currentColor}
-@media (hover:hover){.c-side nav :is(a,button):not([aria-current]):hover{background:var(--field);color:var(--field-ink)}}
+@media (hover:hover){.c-side nav :is(a,button):not([aria-current]):hover{background:color-mix(in oklab,currentColor 10%,transparent)}}
 @media (pointer:coarse){.c-side nav :is(a,button){min-height:44px}}
 /* Icons only: the names stay for screen readers and come out beside the icon on hover and focus. */
 .c-side.icons :is(.t,.n span){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

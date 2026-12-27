@@ -61,3 +61,31 @@ Six briefs were built with and without the kit, three by a smaller model and thr
 Every page passed every check, and most lost. The kit was making pages people would remember and not understand: a price calculator before saying what was for sale, a wall of transcript, hours drawn on chain links and hard to read, headline lines touching.
 
 So the kit changed. Being understood now ranks above the chosen direction. The first screen is written as plain text before any design and the finished page is held against it. A bold move has to explain the product. Familiar controls stay familiar. `look` now names unfinished work: touching lines, jammed text, cut-off controls, near-empty screens, crashed scripts.
+
+### Round two
+
+The same six briefs with the corrected kit, two judges, twelve verdicts.
+
+| Question | Kit won | Kit lost | Tie |
+|---|---|---|---|
+| Which is more distinctive | 9 | 0 | 3 |
+| Which is clearer to a stranger | 5 | 4 | 3 |
+| Which is better made | 6 | 6 | 0 |
+| Which would you ship | 6 | 6 | 0 |
+
+Better, and still not a win. The trading dashboard lost every time.
+
+### Round three: a newer model, with and without
+
+By now the model working without the kit had become very good. Two subjects the kit had never seen (a swimming school, a tool that reads rental agreements) and the dashboard again. Two judges, six verdicts.
+
+| Question | Kit won | Kit lost | Tie |
+|---|---|---|---|
+| Which is more distinctive | 3 | 3 | 0 |
+| Which is clearer to a stranger | 4 | 2 | 0 |
+| Which is better made | 0 | 4 | 2 |
+| Which would you ship | 2 | 4 | 0 |
+
+A loss, and the most useful result here. Advice written for a weaker model was holding a stronger one back. The kit's pages had turned into flat blocks of colour with one wide heavy typeface, a third way to look generated. The plain pages took their surface from the subject: engraving from stamp paper, light through pool water. Every kit page also used the same font as every plain page, because the model reaches for it whenever a subject is Indian and the kit offered nothing else.
+
+What changed: the method is a third shorter. The model finds its own direction first, from physical things in the subject's world, and the deal is a challenger. Finishing is a pass of its own, with the faults these judges named. Four more Indian voices, and faces without a ₹ sign are no longer dealt to subjects priced in rupees.

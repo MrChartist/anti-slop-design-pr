@@ -59,7 +59,7 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 
 | Step | Command | MCP tool | |
 |---|---|---|---|
-| Direct | `direct` | `antislop_direct` | Deals three directions far apart: 32 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
+| Direct | `direct` | `antislop_direct` | Deals three directions far apart: 36 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
 | Draw | `direct --board` | `antislop_board` | Draws them as real first screens with your words |
 | Company style | `house`, `adopt` | `antislop_house`, `antislop_adopt` | Nine company systems with colours, type, corners, motion, the lazy copy of each and what to do instead. `adopt` reads the theme of any other site. The grammar only, never logos, names or proprietary fonts |
 | Parts | `component` | `antislop_component` | 36 working parts, from navbars and buttons to tables and sheets. One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |

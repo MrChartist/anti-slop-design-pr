@@ -61,7 +61,7 @@ keys: Enter on the button opens the file list, Ctrl or Cmd V pastes, Tab reaches
 </div>
 <script type="module">
 // Put the real upload here: start at `from` (0 to 1), report how far it is, stop on `signal`, throw when it fails.
-// This stand-in drops the connection once for every third file, so the way back can be tried.
+// REPLACE THIS before it ships: nothing is uploaded, and it drops the connection once for every third file, so the way back can be tried.
 let nth = 0; const send = (file, from, tell, signal) => new Promise((ok, no) => { const drops = !from && ++nth % 3 === 0; let p = from; const t = setInterval(() => { p = Math.min(1, p + .06 + Math.random() * .06); tell(p); if (drops && p > .55) { clearInterval(t); no(new Error('dropped')); } else if (p === 1) { clearInterval(t); ok(); } }, 120); signal.addEventListener('abort', () => { clearInterval(t); no(signal.reason); }); });
 const mb = (n) => (n < 1e6 ? `${Math.ceil(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`), fits = (type) => type.startsWith('image/') || type === 'application/pdf', kind = (type) => (type.startsWith('image/') ? 'photo' : type === 'application/pdf' ? 'PDF' : type.startsWith('video/') ? 'video' : type.startsWith('audio/') ? 'sound file' : 'file of another kind'), some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 

@@ -1,6 +1,6 @@
 // Deals directions. The point of a dealer is that a model asked to "be distinctive" converges on whatever it
 // thinks distinctive looks like. Dice plus memory break that; the brief and the agent's judgement take over after.
-import { VOICES, LOOSE_FIGURES, fontUrl } from './voices.mjs';
+import { VOICES, LOOSE_FIGURES, NO_RUPEE, fontUrl } from './voices.mjs';
 import { GROUNDS, palette, hueDist, unmud } from './grounds.mjs';
 import { COMPOSITIONS } from './compositions.mjs';
 import { hueName, lch } from './color.mjs';
@@ -72,7 +72,7 @@ const rng = (seed) => () => {
 const TAG_HINTS = [
   [/\b(trad(e|ing|er)|stock|option|broker|bank|finance|invoice|risk)/i, ['finance', 'data', 'tool']],
   [/\b(repair|garage|bicycle|bike|plumb|electric|mechanic|workshop)/i, ['trade', 'local', 'industrial', 'transport']],
-  [/\b(india|pune|mumbai|delhi|bengaluru|bangalore|chennai|kolkata|hyderabad|jaipur|₹)/i, ['india', 'local']],
+  [/\b(india|pune|mumbai|delhi|bengaluru|bangalore|chennai|kolkata|hyderabad|jaipur|kochi|kerala|goa|lucknow|ahmedabad|surat|indore|nagpur|nashik|chandigarh|mysuru|varanasi|assam|punjab|rupees?|lakh|crore)|₹/i, ['india']],
   [/\b(food|restaurant|caf[eé]|baker|bread|kitchen|menu|bar)\b/i, ['food', 'local']],
   [/\b(museum|gallery|theatre|festival|film|exhibition|dance|concert)/i, ['culture', 'event', 'music']],
   [/\b(health|clinic|dent|therap|hospital|care)/i, ['health', 'plain']],
@@ -121,7 +121,9 @@ export function direct(b, log = [], habits = null) {
   const seed = `${subject.toLowerCase()}|${mode}|${round}|${recent.length}`;
   let rand; const roll = (what) => { rand = rng(hash(`${seed}|${what}`)); };
 
-  const score = (item, extra = 0) => [...(item.tags || [])].filter((t) => tags.has(t)).length * 1.1 + rand() * 2.6 + extra;
+  // A weighted draw, not a contest: something that fits is up to three times as likely, never certain. When fit simply added up,
+  // every shop was dealt the same four faces. Being in India is a fact about a subject and not its character, so it counts for less.
+  const score = (item, extra = 0) => 2.6 * rand() ** (1 / Math.min(3, 1 + [...(item.tags || [])].filter((t) => tags.has(t)).reduce((n, t) => n + (t === 'india' ? 0.4 : 1), 0))) + extra;
   const used = (key, id) => { const i = recent.findIndex((e) => e[key] === id); return i === -1 ? 0 : -6 / (i + 1) - 1; };
   const pick = (list, key, taken, bonus = () => 0) => {
     const pool = list.filter((x) => !taken.has(x.id));
@@ -136,6 +138,7 @@ export function direct(b, log = [], habits = null) {
   const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === 'code' ? tags.has('code') : tags.has('hardware') || tags.has('transport')))
     && !(mode === 'operate' && ['display-heavy', 'serif-contrast', 'condensed', 'variable-width', 'pixel', 'serif-heavy', 'grotesk-wide'].includes(v.class))
     && !(mode === 'operate' && LOOSE_FIGURES.has(v.body.family))
+    && !(tags.has('india') && (NO_RUPEE.has(v.display.family) || NO_RUPEE.has(v.body.family)))
     && !(mode === 'read' && ['display-heavy', 'pixel', 'variable-width'].includes(v.class)));
   // Comic and pixel faces need a reason in the subject; surprise is welcome, a bagel on a law firm is not.
   const fits = (v) => !['display-heavy', 'rounded', 'pixel'].includes(v.class) || v.tags.some((t) => tags.has(t));
@@ -156,7 +159,7 @@ export function direct(b, log = [], habits = null) {
     const ground = pins.ground ? pinned(GROUNDS, pins.ground, 'ground') : pick(grounds, 'ground', taken.ground, (g) => (taken.surface.has(g.surface) ? -3 : 0));
     roll(`composition${i}`);
     const comp = pins.composition ? pinned(COMPOSITIONS, pins.composition, 'composition')
-      : pick(comps, 'composition', taken.comp, (c) => (c.needs[0] === material[0] ? 0.45 : 0));
+      : pick(comps, 'composition', taken.comp, (c) => (c.needs[0] === material[0] ? 0.15 : 0));
     roll(`move${i}`);
     const move = pins.move ? pinned(MOVES, pins.move, 'move')
       : pick(moves, 'move', taken.move, (m) => (m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0));

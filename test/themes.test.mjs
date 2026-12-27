@@ -6,6 +6,7 @@ import { GROUNDS, palette } from '../skills/anti-slop-design-pro/scripts/lib/gro
 import { direct, tokensFile } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 import { contrast } from '../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 import { lintSource } from '../skills/anti-slop-design-pro/scripts/lib/lint.mjs';
+import { NO_RUPEE } from '../skills/anti-slop-design-pro/scripts/lib/voices.mjs';
 import { learn } from '../skills/anti-slop-design-pro/scripts/lib/improve.mjs';
 import { halfDone } from '../skills/anti-slop-design-pro/scripts/lib/look.mjs';
 import { init } from '../skills/anti-slop-design-pro/scripts/lib/kit.mjs';
@@ -75,4 +76,20 @@ test('how late a control feels is read from its curve, not its duration', () => 
 test('init brings the skill that improves the kit', () => {
   const dir = mkdtempSync(join(tmpdir(), 'antislop-')); init(dir, ['skill']);
   assert.match(readFileSync(join(dir, '.claude/skills/anti-slop-improve/SKILL.md'), 'utf8'), /^---\nname: anti-slop-improve/); rmSync(dir, { recursive: true });
+});
+
+test('a subject priced in rupees is never dealt a face without the sign', () => {
+  for (const subject of ['A swimming school in Kochi for adults', 'A shop selling lamps, from ₹900 each', 'A bakery in Pune with three loaves a day']) for (let round = 0; round < 12; round++)
+    for (const d of direct({ subject, round, count: 3 }).directions) for (const f of [d.voice.display, d.voice.body]) assert.ok(!NO_RUPEE.has(f), `${f} for ${subject}`);
+  const faces = new Set(Array.from({ length: 12 }, (_, round) => direct({ subject: 'A swimming school in Kochi for adults', round, count: 3 }).directions.map((d) => d.voice.display)).flat()); assert.ok(faces.size >= 10, `only ${[...faces]}`);
+});
+
+test('beads and rings are not glows', () => {
+  const orb = (css) => lintSource(`<!doctype html><html lang="en"><style>${css}</style><p>Lane four opens at six.</p>`, 'a.html').some((f) => f.id === 'glow-orb');
+  assert.ok(orb('.a{background:radial-gradient(circle,#7c3aed,transparent 70%)}')); assert.ok(!orb('.a{background:radial-gradient(circle,#ffd21f 8px,transparent 9px)}')); assert.ok(!orb('.a{background:radial-gradient(#e11d48 40%,transparent 41%)}'));
+});
+
+test('fit makes a face likelier, not certain: one trade is not always dealt the same few', () => {
+  const seen = {}; for (let round = 0; round < 20; round++) for (const d of direct({ subject: 'A shop selling lamps', round, count: 3 }).directions) seen[d.voice.display] = (seen[d.voice.display] || 0) + 1;
+  assert.ok(Object.keys(seen).length >= 18, `${Object.keys(seen).length} faces`); assert.ok(Math.max(...Object.values(seen)) <= 9, JSON.stringify(seen));
 });

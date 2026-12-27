@@ -75,7 +75,7 @@ Near-black page with one acid or neon accent. The “developer tool” costume, 
 
 Inter, Roboto, Poppins, Montserrat, a system stack or similar as the display face. It says no one chose the type.
 
-- Fix: Choose by how the page should speak. `direct` deals 32 voices.
+- Fix: Choose by how the page should speak. `direct` deals 36 voices.
 - Fine if: product UI where the platform face is right, or the brand uses it.
 
 ### card-trio (3)

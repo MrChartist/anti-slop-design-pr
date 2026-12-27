@@ -7,6 +7,9 @@ import { isCream, isClay, isAiViolet } from './grounds.mjs';
 import { lintSwift } from './swift.mjs';
 import { lch } from './color.mjs';
 
+/** Dots, rings and beads: the colour stops and the next one starts at the same place, so nothing glows. */
+const hardEdge = (bg) => { const m = [...bg.matchAll(/(\d*\.?\d+)(px|%|em|rem|vw)\s*,\s*(?:transparent|#0000|rgba?\([^)]*[,/]\s*0\s*\))\s*(\d*\.?\d+)?/g)]; return m.length > 0 && m.every((x) => x[3] === undefined ? false : +x[3] - +x[1] <= (x[2] === 'px' ? 1.5 : 1)); };
+
 export const EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx|swift)$/i;
 const STOCK = /#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a78bfa|a855f7|9333ea|c084fc|667eea|764ba2|d946ef)\b/gi;
 const VIOLET_NAMES = 'indigo|violet|purple|fuchsia';
@@ -118,7 +121,7 @@ export function lintSource(src, name = 'input.html', opts = {}) {
       if (violet.length && colours(bg).length > 1) hit('ai-gradient', r.at, `${r.sel} ${bg}`);
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit('gradient-text', r.at, r.sel);
     }
-    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours(bg).some((c) => c.c > 0.09) && !/text|btn|button/i.test(r.sel)) hit('glow-orb', r.at, r.sel);
+    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit('glow-orb', r.at, r.sel);
     const sh = resolve(decl(r.body, 'box-shadow'));
     if (sh) {
       for (const part of sh.split(/,(?![^(]*\))/)) {

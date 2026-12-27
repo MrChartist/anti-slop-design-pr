@@ -9,7 +9,7 @@ function breakage() {
   const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''} “${(e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32)}”`;
   const de = document.documentElement, out = [];
   if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
-    const w = [...document.body.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).pop();
+    const w = [...document.body.querySelectorAll('*')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll('*').length - a.querySelectorAll('*').length).pop();
     out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w ? `, from ${name(w)}` : ''}`);
   }
   function* ancestors(e) { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) yield p; }
@@ -46,8 +46,8 @@ function breakage() {
 const LONG = 'Thiruvananthapuram-Kazhakkoottam';
 const CASES = [
   ['320px phone', 320, 640], ['390px phone', 390, 844], ['768px tablet', 768, 1024], ['1024px laptop', 1024, 720], ['1920px desktop', 1920, 1080],
-  ['long words, phone', 390, 844, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n) n.textContent += ` ${w}`; } }],
-  ['long words, desktop', 1440, 900, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n) n.textContent += ` ${w}`; } }],
+  ['long words, phone', 390, 844, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${w}`; } }],
+  ['long words, desktop', 1440, 900, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${w}`; } }],
   ['text at 200%', 1280, 900, () => { document.documentElement.style.fontSize = '200%'; }],
 ];
 

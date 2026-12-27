@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { direct, tokensFile, MODES, MATERIALS } from './lib/direct.mjs';
 import { boardHtml } from './lib/board.mjs';
@@ -24,7 +24,7 @@ const HELP = `antislop <command>
       --house ${HOUSES.map((h) => h.id).join('|')}
                           in that company’s system: its colours, type, corners and motion.
                           Add --pin hue=… for your own colour in it, theme=dark for dark
-      --board out.html    also draw them as real first screens
+      --board out.html    also draw them as real first screens; --shot out.png takes the picture too
       --content file.json { name, claim[], lede, action, picture, facts[[label,value]] } for the board
       --css n             print direction n as CSS tokens
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
@@ -36,7 +36,8 @@ const HELP = `antislop <command>
       --out page.html     draw them on one page; takes --house, --pin and --mode
   calibrate <folder>      measure what your current model does by habit, from plain pages it made; --briefs says which to make
   lesson [add "…"]        keep a correction or a proven result; shown before every deal. drop n removes one
-  log [add --page p --voice v …]   what this project already used, so it is not dealt again
+  log [add --page p --voice v …]   what this project already used, so it is not dealt again;
+                          for a composition or move of your own, describe it: --composition "own: a pool cut open"
   rules [id|family]       the rule book
   init [--parts skill,agents,cursor,ci,config]   put the kit inside this project
   mcp [--http] [--port 8787]       run as an MCP server
@@ -45,7 +46,7 @@ const HELP = `antislop <command>
 
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when'].map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'hue', 'why', 'house', 'save', 'when', 'shot'].map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
@@ -53,11 +54,12 @@ const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, n
 const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] : []), ...csv(o.pin)].map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
 
 const commands = {
-  direct() {
+  async direct() {
     const r = direct({ subject: rest.join(' '), mode: o.mode, house: o.house, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins() }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
     print(o.json ? r : knownText(r.mode) + directText(r));
-    if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`); }
+    if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`);
+      if (o.shot) { const { findPlaywright } = await import('./lib/look.mjs'), b = await (await findPlaywright()).chromium.launch(); try { const p = await b.newPage({ viewport: { width: 1500, height: 1000 } }); await p.goto(pathToFileURL(resolve(o.board)).href, { waitUntil: 'networkidle' }); await p.waitForSelector('html[data-fitted]', { timeout: 6000 }).catch(() => {}); await p.screenshot({ path: o.shot, fullPage: true }); console.error(`Picture: ${resolve(o.shot)}`); } finally { await b.close(); } } }
   },
   lint() {
     if (!rest.length) throw new Error('Name a file or folder to lint.');

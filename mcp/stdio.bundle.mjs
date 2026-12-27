@@ -23514,6 +23514,7 @@ var ONEST = f("Onest", "wght@400..700");
 var LITERATA = f("Literata", "opsz,wght@7..72,400..700", "serif");
 var NEWSREADER = f("Newsreader", "opsz,wght@6..72,400..700", "serif");
 var LOOSE_FIGURES = /* @__PURE__ */ new Set(["Rokkitt", "Bagel Fat One", "Gloock", "Wix Madefor Display", "Wix Madefor Text", "Archivo Narrow", "Rozha One", "Hind", "Big Shoulders"]);
+var NO_RUPEE = /* @__PURE__ */ new Set(["Sofia Sans Extra Condensed", "Sofia Sans", "Bagel Fat One", "Martian Mono", "M PLUS Rounded 1c", "Radio Canada Big", "Gabarito", "B612", "Besley", "Doto", "Young Serif"]);
 var VOICES = [
   V(
     "wide-plate",
@@ -23665,8 +23666,44 @@ var VOICES = [
     f("Anek Latin", "wdth,wght@75..125,400..800"),
     f("Anek Latin", "wdth,wght@75..125,400..800"),
     "an Indian superfamily: set the second script in Anek Devanagari at the same weight",
-    ["india", "local", "civic", "retail", "food", "community", "plain"],
+    ["india", "civic", "community", "plain"],
     { weight: 700, stretch: "112%", tracking: "-0.03em", leading: 0.98 }
+  ),
+  V(
+    "news-ticker",
+    "condensed",
+    f("Khand", "wght@400;500;600;700"),
+    f("Hind", "wght@400;500;600;700"),
+    "a Hindi news channel at full volume: narrow, square, urgent",
+    ["india", "news", "sport", "transport", "logistics", "data"],
+    { weight: 700, tracking: "-0.005em", leading: 0.92, scale: 1.2 }
+  ),
+  V(
+    "sign-painter",
+    "display-heavy",
+    f("Yatra One", "", "serif"),
+    f("Mukta", "wght@400;500;600;700"),
+    "the hand that letters railway stations and lorries",
+    ["india", "transport", "travel", "food", "trade", "culture"],
+    { weight: 400, tracking: "0", leading: 1 }
+  ),
+  V(
+    "two-script-book",
+    "serif-text",
+    f("Tiro Devanagari Hindi", "", "serif"),
+    f("Mukta", "wght@400;500;600;700"),
+    "a literary page set in Latin and Devanagari by the same hand",
+    ["india", "culture", "education", "craft", "legal"],
+    { weight: 400, tracking: "-0.015em", leading: 1.05 }
+  ),
+  V(
+    "ladoo",
+    "rounded",
+    f("Baloo 2", "wght@400..800"),
+    f("Mukta", "wght@400;500;600;700"),
+    "soft, full and cheerful, in ten Indian scripts",
+    ["india", "kids", "food", "play", "education", "community"],
+    { weight: 800, tracking: "-0.02em", leading: 0.98 }
   ),
   V(
     "bazaar-slab",
@@ -24767,7 +24804,7 @@ var rng = (seed) => () => {
 var TAG_HINTS = [
   [/\b(trad(e|ing|er)|stock|option|broker|bank|finance|invoice|risk)/i, ["finance", "data", "tool"]],
   [/\b(repair|garage|bicycle|bike|plumb|electric|mechanic|workshop)/i, ["trade", "local", "industrial", "transport"]],
-  [/\b(india|pune|mumbai|delhi|bengaluru|bangalore|chennai|kolkata|hyderabad|jaipur|₹)/i, ["india", "local"]],
+  [/\b(india|pune|mumbai|delhi|bengaluru|bangalore|chennai|kolkata|hyderabad|jaipur|kochi|kerala|goa|lucknow|ahmedabad|surat|indore|nagpur|nashik|chandigarh|mysuru|varanasi|assam|punjab|rupees?|lakh|crore)|₹/i, ["india"]],
   [/\b(food|restaurant|caf[eé]|baker|bread|kitchen|menu|bar)\b/i, ["food", "local"]],
   [/\b(museum|gallery|theatre|festival|film|exhibition|dance|concert)/i, ["culture", "event", "music"]],
   [/\b(health|clinic|dent|therap|hospital|care)/i, ["health", "plain"]],
@@ -24810,7 +24847,7 @@ function direct(b, log = [], habits = null) {
   const roll = (what) => {
     rand = rng(hash(`${seed}|${what}`));
   };
-  const score = (item, extra = 0) => [...item.tags || []].filter((t2) => tags2.has(t2)).length * 1.1 + rand() * 2.6 + extra;
+  const score = (item, extra = 0) => 2.6 * rand() ** (1 / Math.min(3, 1 + [...item.tags || []].filter((t2) => tags2.has(t2)).reduce((n, t2) => n + (t2 === "india" ? 0.4 : 1), 0))) + extra;
   const used = (key, id) => {
     const i = recent.findIndex((e) => e[key] === id);
     return i === -1 ? 0 : -6 / (i + 1) - 1;
@@ -24824,7 +24861,7 @@ function direct(b, log = [], habits = null) {
     if (!hit) throw new Error(`Unknown ${what} "${id}". Known: ${list.map((x) => x.id).join(", ")}.`);
     return hit;
   };
-  const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === "code" ? tags2.has("code") : tags2.has("hardware") || tags2.has("transport"))) && !(mode === "operate" && ["display-heavy", "serif-contrast", "condensed", "variable-width", "pixel", "serif-heavy", "grotesk-wide"].includes(v.class)) && !(mode === "operate" && LOOSE_FIGURES.has(v.body.family)) && !(mode === "read" && ["display-heavy", "pixel", "variable-width"].includes(v.class)));
+  const voices = VOICES.filter((v) => (!v.set.needs || (v.set.needs === "code" ? tags2.has("code") : tags2.has("hardware") || tags2.has("transport"))) && !(mode === "operate" && ["display-heavy", "serif-contrast", "condensed", "variable-width", "pixel", "serif-heavy", "grotesk-wide"].includes(v.class)) && !(mode === "operate" && LOOSE_FIGURES.has(v.body.family)) && !(tags2.has("india") && (NO_RUPEE.has(v.display.family) || NO_RUPEE.has(v.body.family))) && !(mode === "read" && ["display-heavy", "pixel", "variable-width"].includes(v.class)));
   const fits = (v) => !["display-heavy", "rounded", "pixel"].includes(v.class) || v.tags.some((t2) => tags2.has(t2));
   const grounds = GROUNDS.filter((g) => g.modes ? g.modes.includes(mode) : mode !== "operate" || ["white-ink", "grey-card", "pale"].includes(g.id));
   const comps = COMPOSITIONS.filter((c) => c.modes.includes(mode) && c.needs.some((n) => material.includes(n)));
@@ -24840,7 +24877,7 @@ function direct(b, log = [], habits = null) {
     roll(`ground${i}`);
     const ground = pins.ground ? pinned(GROUNDS, pins.ground, "ground") : pick2(grounds, "ground", taken.ground, (g) => taken.surface.has(g.surface) ? -3 : 0);
     roll(`composition${i}`);
-    const comp = pins.composition ? pinned(COMPOSITIONS, pins.composition, "composition") : pick2(comps, "composition", taken.comp, (c) => c.needs[0] === material[0] ? 0.45 : 0);
+    const comp = pins.composition ? pinned(COMPOSITIONS, pins.composition, "composition") : pick2(comps, "composition", taken.comp, (c) => c.needs[0] === material[0] ? 0.15 : 0);
     roll(`move${i}`);
     const move = pins.move ? pinned(MOVES, pins.move, "move") : pick2(moves, "move", taken.move, (m) => m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0);
     roll(`finish${i}`);
@@ -24983,7 +25020,7 @@ var RULES = [
   R("uniform-radius", "default", 1, "render", "surface", "The same large radius on nearly every box", "Radius stops carrying information.", "Decide by role: control, plate, sheet. An inner corner is the outer one minus the padding.", "a declared one-radius system", ["design-anti-slop", "no-slop-design", "anthropic"]),
   R("neon-on-black", "default", 2, "render", "surface", "Near-black page with one acid or neon accent", "The \u201Cdeveloper tool\u201D costume, whatever is being sold.", "A dark you can name, or a light page. Pick from where and when people use it.", "used at night, or pictures and light are the content", ["anthropic", "no-slop-design", "hallmark"]),
   // ---- first wave: type
-  R("reflex-face", "default", 2, "both", "type", "Inter, Roboto, Poppins, Montserrat, a system stack or similar as the display face", "It says no one chose the type.", "Choose by how the page should speak. `direct` deals 32 voices.", "product UI where the platform face is right, or the brand uses it", ["no-slop-design", "hallmark", "design-anti-slop"]),
+  R("reflex-face", "default", 2, "both", "type", "Inter, Roboto, Poppins, Montserrat, a system stack or similar as the display face", "It says no one chose the type.", "Choose by how the page should speak. `direct` deals 36 voices.", "product UI where the platform face is right, or the brand uses it", ["no-slop-design", "hallmark", "design-anti-slop"]),
   // ---- first wave: structure
   R("card-trio", "default", 3, "both", "structure", "Three equal cards, each an icon over a short title over a line of text", "The most repeated layout on the generated web. It lets a page avoid saying which thing matters.", "Show the strongest one properly, with the product or a picture. Set the others as a sentence or a list.", "three true peers, each with its own evidence", ["design-anti-slop", "no-slop-design", "hallmark", "impeccable"]),
   R("icon-tile", "default", 2, "both", "structure", "An icon in a tinted rounded square above a heading", "Decoration standing where evidence should be.", "Drop it, or put a small icon in line with the text it helps find.", "app launchers and real pictogram systems", ["no-slop-design", "hallmark"]),
@@ -25435,6 +25472,10 @@ function lintSwift(src, hit) {
 }
 
 // skills/anti-slop-design-pro/scripts/lib/lint.mjs
+var hardEdge = (bg) => {
+  const m = [...bg.matchAll(/(\d*\.?\d+)(px|%|em|rem|vw)\s*,\s*(?:transparent|#0000|rgba?\([^)]*[,/]\s*0\s*\))\s*(\d*\.?\d+)?/g)];
+  return m.length > 0 && m.every((x) => x[3] === void 0 ? false : +x[3] - +x[1] <= (x[2] === "px" ? 1.5 : 1));
+};
 var EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx|swift)$/i;
 var STOCK = /#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a78bfa|a855f7|9333ea|c084fc|667eea|764ba2|d946ef)\b/gi;
 var VIOLET_NAMES = "indigo|violet|purple|fuchsia";
@@ -25578,7 +25619,7 @@ function lintSource(src, name = "input.html", opts = {}) {
       if (violet2.length && colours2(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
     }
-    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
+    if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
     const sh = resolve5(decl(r.body, "box-shadow"));
     if (sh) {
       for (const part of sh.split(/,(?![^(]*\))/)) {
@@ -26969,7 +27010,7 @@ function breakage() {
   const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
   const de = document.documentElement, out = [];
   if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
-    const w = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).pop();
+    const w = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll("*").length - a.querySelectorAll("*").length).pop();
     out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w ? `, from ${name(w)}` : ""}`);
   }
   function* ancestors(e) {
@@ -27050,13 +27091,13 @@ var CASES = [
   ["long words, phone", 390, 844, (w) => {
     for (const e of document.querySelectorAll("h1,h2,h3,button,a,td,th,label,li")) {
       const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop();
-      if (n) n.textContent += ` ${w}`;
+      if (n && new RegExp("\\p{L}{4}", "u").test(n.data)) n.textContent += ` ${w}`;
     }
   }],
   ["long words, desktop", 1440, 900, (w) => {
     for (const e of document.querySelectorAll("h1,h2,h3,button,a,td,th,label,li")) {
       const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop();
-      if (n) n.textContent += ` ${w}`;
+      if (n && new RegExp("\\p{L}{4}", "u").test(n.data)) n.textContent += ` ${w}`;
     }
   }],
   ["text at 200%", 1280, 900, () => {

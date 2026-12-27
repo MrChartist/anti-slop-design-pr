@@ -48,7 +48,7 @@ keys: Tab walks the path; Enter on an arrow opens what is beside it; arrows, Hom
 .c-path .list [aria-current]{font-weight:700}
 .c-path .list [aria-current]::before{content:"";justify-self:center;width:6px;height:12px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -2px}
 .c-path .list a>span{grid-column:2}
-.c-path .list a:is(:hover,:focus-visible){background:var(--field);color:var(--field-ink);outline:none}
+.c-path .list a:is(:hover,:focus-visible){background:color-mix(in oklab,currentColor 10%,transparent);outline:none}
 .c-path .list a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .c-path .list a:is(:hover,:focus-visible) small{color:inherit}
 @media (prefers-reduced-motion:reduce){.c-path .list,.c-path ol button::after{transition:none}}

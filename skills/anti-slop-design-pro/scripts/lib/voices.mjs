@@ -15,6 +15,9 @@ const NEWSREADER = f('Newsreader', 'opsz,wght@6..72,400..700', 'serif');
 /** Faces whose digits have different widths even with tabular-nums, as measured in a browser. Columns of numbers will not line up. */
 export const LOOSE_FIGURES = new Set(['Rokkitt', 'Bagel Fat One', 'Gloock', 'Wix Madefor Display', 'Wix Madefor Text', 'Archivo Narrow', 'Rozha One', 'Hind', 'Big Shoulders']);
 
+/** Faces with no rupee sign, as measured in a browser: a price in them borrows ₹ from another font. */
+export const NO_RUPEE = new Set(['Sofia Sans Extra Condensed', 'Sofia Sans', 'Bagel Fat One', 'Martian Mono', 'M PLUS Rounded 1c', 'Radio Canada Big', 'Gabarito', 'B612', 'Besley', 'Doto', 'Young Serif']);
+
 export const VOICES = [
   V('wide-plate', 'grotesk-wide', f('Archivo', 'wdth,wght@62..125,400..900'), f('Archivo', 'wdth,wght@62..125,400..900'),
     'a machine plate: broad, flat, sure of its weight', ['trade', 'industrial', 'transport', 'bold', 'hardware'],
@@ -65,8 +68,20 @@ export const VOICES = [
     'a sticker the size of a wall', ['food', 'kids', 'play', 'event', 'music'],
     { weight: 400, tracking: '-0.02em', leading: 0.96 }),
   V('devanagari-pair', 'grotesk-variable', f('Anek Latin', 'wdth,wght@75..125,400..800'), f('Anek Latin', 'wdth,wght@75..125,400..800'),
-    'an Indian superfamily: set the second script in Anek Devanagari at the same weight', ['india', 'local', 'civic', 'retail', 'food', 'community', 'plain'],
+    'an Indian superfamily: set the second script in Anek Devanagari at the same weight', ['india', 'civic', 'community', 'plain'],
     { weight: 700, stretch: '112%', tracking: '-0.03em', leading: 0.98 }),
+  V('news-ticker', 'condensed', f('Khand', 'wght@400;500;600;700'), f('Hind', 'wght@400;500;600;700'),
+    'a Hindi news channel at full volume: narrow, square, urgent', ['india', 'news', 'sport', 'transport', 'logistics', 'data'],
+    { weight: 700, tracking: '-0.005em', leading: 0.92, scale: 1.2 }),
+  V('sign-painter', 'display-heavy', f('Yatra One', '', 'serif'), f('Mukta', 'wght@400;500;600;700'),
+    'the hand that letters railway stations and lorries', ['india', 'transport', 'travel', 'food', 'trade', 'culture'],
+    { weight: 400, tracking: '0', leading: 1.0 }),
+  V('two-script-book', 'serif-text', f('Tiro Devanagari Hindi', '', 'serif'), f('Mukta', 'wght@400;500;600;700'),
+    'a literary page set in Latin and Devanagari by the same hand', ['india', 'culture', 'education', 'craft', 'legal'],
+    { weight: 400, tracking: '-0.015em', leading: 1.05 }),
+  V('ladoo', 'rounded', f('Baloo 2', 'wght@400..800'), f('Mukta', 'wght@400;500;600;700'),
+    'soft, full and cheerful, in ten Indian scripts', ['india', 'kids', 'food', 'play', 'education', 'community'],
+    { weight: 800, tracking: '-0.02em', leading: 0.98 }),
   V('bazaar-slab', 'slab', f('Rokkitt', 'wght@400..900', 'serif'), f('Mukta', 'wght@400;500;600;700'),
     'a slab with a poster past; Mukta carries Hindi and Marathi beside it', ['india', 'trade', 'food', 'retail', 'local'],
     { weight: 800, tracking: '-0.005em', leading: 0.96, scale: 1.15 }),

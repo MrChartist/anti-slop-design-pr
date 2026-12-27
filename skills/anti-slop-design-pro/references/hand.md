@@ -4,7 +4,7 @@
 
 Everything the dealer deals from, for when you cannot run it. Roll for each (the seconds on a clock will do), skip what the last project used, then replace the hue with one from the subject. Do not read down the list and take what you like: that is the convergence this avoids.
 
-## Voices (32)
+## Voices (36)
 
 | Voice | Display / body | Speaks like |
 |---|---|---|
@@ -25,6 +25,10 @@ Everything the dealer deals from, for when you cannot run it. Roll for each (the
 | gum | Gabarito / Figtree | chewy, quick, slightly comic |
 | fat-bagel | Bagel Fat One / Onest | a sticker the size of a wall |
 | devanagari-pair | Anek Latin | an Indian superfamily: set the second script in Anek Devanagari at the same weight |
+| news-ticker | Khand / Hind | a Hindi news channel at full volume: narrow, square, urgent |
+| sign-painter | Yatra One / Mukta | the hand that letters railway stations and lorries |
+| two-script-book | Tiro Devanagari Hindi / Mukta | a literary page set in Latin and Devanagari by the same hand |
+| ladoo | Baloo 2 / Mukta | soft, full and cheerful, in ten Indian scripts |
 | bazaar-slab | Rokkitt / Mukta | a slab with a poster past; Mukta carries Hindi and Marathi beside it |
 | ledger-slab | Besley / Public Sans | a Clarendon: bank notes, seed packets, ship tickets |
 | hinge | Hepta Slab / Hanken Grotesk | antique, square-shouldered, a bit stubborn |
