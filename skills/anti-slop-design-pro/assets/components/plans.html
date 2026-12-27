@@ -1,0 +1,83 @@
+<!--
+id: plans
+title: Prices on a number line
+use: two to four ways to pay where how much you use decides which is cheapest
+not: plans that differ in what they do and not in how much; show those as a short table of differences
+motion: none on the line, which follows the finger; the answer changes colour in 170ms when another way becomes cheapest
+keys: arrows, Home and End move along the line (a native slider); arrows change the age group
+-->
+<style>
+.c-plan{--n:14;container-type:inline-size;max-width:60rem}
+.c-plan .p0{--w:var(--color-3,var(--surface));--on:var(--color-3-ink,var(--ink))}
+.c-plan .p1{--w:var(--color-2,var(--field));--on:var(--color-2-ink,var(--field-ink))}
+.c-plan .p2{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink))}
+.c-plan fieldset{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3);margin:0 0 var(--space-3);padding:0;border:0}
+.c-plan fieldset label{display:flex;align-items:center;gap:var(--space-1);min-height:44px;cursor:pointer}
+.c-plan fieldset input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.c-plan fieldset input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-plan .ask{display:block;font-weight:650;margin-bottom:var(--space-1)}
+.c-plan .line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 48px;min-height:calc(7rem + 48px)}
+.c-plan .way{grid-row:1;display:flex;flex-direction:column;min-width:0;min-height:7rem;padding:var(--space-2) var(--space-2) 26px;background:var(--w);color:var(--on);line-height:1.2;overflow-wrap:anywhere}
+.c-plan .way b{font-weight:650}
+.c-plan .line i{grid-row:2;display:grid;place-items:center;font-style:normal;font-size:var(--text-1);font-variant-numeric:tabular-nums;color:var(--muted)}
+.c-plan .at{position:absolute;bottom:0;left:0;width:calc(100%/var(--n));height:68px;translate:calc(100%*(var(--v) - 1)) 0;pointer-events:none}
+.c-plan .at::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:polygon(50% 0,100% 22px,100% 100%,0 100%,0 22px)}
+.c-plan .at::after{content:attr(data-v);position:absolute;inset:20px 0 0;display:grid;place-items:center;color:var(--ground);font-weight:700;font-variant-numeric:tabular-nums}
+/* A real slider lies over the line, its handle exactly one step wide, so the line itself is what you drag. */
+.c-plan .line input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
+.c-plan .line input::-webkit-slider-thumb{appearance:none;width:calc(100cqi/14);height:100%}
+.c-plan .line input::-moz-range-thumb{width:calc(100cqi/14);height:100%;border:0}
+.c-plan .line:has(:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.c-plan .yours{margin-top:var(--space-2);padding:var(--space-4);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);background:var(--w);color:var(--on);border-radius:var(--radius-plate);transition:background-color var(--t-small),color var(--t-small)}
+.c-plan h3{margin:0;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-plan h3 b{display:block;margin-bottom:var(--space-1);font-size:min(var(--text-5),17cqi);font-weight:inherit;line-height:1}
+.c-plan h3 b small{font-size:max(.35em,1rem);letter-spacing:0;margin-left:.2em;white-space:nowrap}
+.c-plan .yours p{margin:var(--space-2) 0 0;max-width:46ch}
+.c-plan button{min-height:48px;min-width:0;overflow-wrap:anywhere;padding:var(--space-1) var(--space-4);border:0;border-radius:var(--radius-control);background:var(--on);color:var(--w);font:inherit;font-weight:650;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-plan button:active{scale:.97}
+.c-plan button:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+@container (min-width:44rem){.c-plan .yours{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.c-plan table{width:100%;border-collapse:collapse;margin-top:var(--space-4);table-layout:fixed;line-height:1.35}
+.c-plan :is(th,td){padding:var(--space-2) var(--space-2) var(--space-2) 0;text-align:left;vertical-align:top;font-weight:400;overflow-wrap:anywhere}
+.c-plan thead th{font-weight:650;padding-left:var(--space-2);background:var(--w);color:var(--on)}
+.c-plan tbody td{padding-left:var(--space-2)}
+.c-plan tbody th{color:var(--muted)}
+.c-plan tbody tr:first-child td{font-weight:650;font-variant-numeric:tabular-nums}
+.c-plan tbody tr+tr :is(th,td){border-top:1px solid var(--line)}
+@container (max-width:35rem){.c-plan table{font-size:var(--text-1)}.c-plan tbody th{display:block;padding-bottom:0}.c-plan .line i:nth-last-of-type(2){visibility:hidden}.c-plan tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan tbody th{grid-column:1/-1}.c-plan tbody tr+tr td{border:0}.c-plan thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.c-plan thead td{display:none}}
+.c-plan .same{margin:var(--space-3) 0 0;color:var(--muted);max-width:60ch}
+@media (prefers-reduced-motion:reduce){.c-plan :is(.yours,button){transition:none}}
+</style>
+<form class="c-plan" aria-label="What swimming will cost you">
+  <fieldset aria-label="Who is swimming"><label><input type="radio" name="c-plan-who" value="0" checked>Adult</label><label><input type="radio" name="c-plan-who" value="1">Under 18 or over 65</label></fieldset>
+  <label class="ask" for="c-plan-n">How many times a month will you swim?</label>
+  <div class="line"><span class="at" aria-hidden="true"></span><input id="c-plan-n" type="range" min="1" max="14" value="6"></div>
+  <div class="yours"><div><h3><b>£26.40<small> a month</small></b> The ten-swim card, the cheapest for you if you swim 6 times a month</h3><p>£44 today for ten swims. Use them within two months. The next cheapest is £6.60 a month more.</p></div><button>Buy a card for £44</button></div>
+  <table><caption hidden>How the three differ</caption><thead></thead><tbody></tbody></table>
+  <p class="same">With all three you can stay as long as you like, and the lockers, the showers and the sauna are free.</p>
+</form>
+<script type="module">
+// Replace with the real prices. `month` is what n swims cost in one month; the cheapest is worked out, never written down.
+const ways = [
+  { name: 'Pay each time', say: 'Pay each time', each: ['£5.50 a swim', '£3.50 a swim'], month: [(n) => 5.5 * n, (n) => 3.5 * n], buy: ['Pay at the gate', 'Pay at the gate'], today: ['Nothing to pay today. Bring a card or cash to the gate.', 'Nothing to pay today. Bring proof of age and a card or cash.'], stop: 'Nothing to stop', lend: 'Anyone can pay' },
+  { name: 'Ten-swim card', say: 'The ten-swim card', each: ['£44 for ten', '£28 for ten'], month: [(n) => Math.max(4.4 * n, 22), (n) => Math.max(2.8 * n, 14)], buy: ['Buy a card for £44', 'Buy a card for £28'], today: ['£44 today for ten swims. Use them within two months.', '£28 today for ten swims. Use them within two months.'], stop: 'Runs out by itself', lend: 'Share it with one friend' },
+  { name: 'Monthly', say: 'The monthly price', each: ['£38 a month', '£18 a month'], month: [() => 38, () => 18], buy: ['Start for £38', 'Start for £18'], today: ['£38 today, then the same on this date each month until you stop.', '£18 today, then the same on this date each month until you stop.'], stop: 'Any day, online', lend: 'Only you' },
+];
+const money = (x) => `£${x % 1 ? x.toFixed(2) : x}`;
+for (const f of document.querySelectorAll('.c-plan')) {
+  const $ = (q) => f.querySelector(q), line = $('.line'), slide = $('.line input'), N = +slide.max; let who, best;
+  const cheapest = (n) => ways.map((w, i) => [w.month[who](n), i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const drawLine = () => { line.querySelectorAll('.way,i').forEach((e) => e.remove()); let html = ''; for (let n = 1, from = 1; n <= N; n++) { const i = cheapest(n)[0][1]; if (n === N || cheapest(n + 1)[0][1] !== i) { html += `<span class="way p${i}" style="grid-column:${from}/${n + 1}"><b>${ways[i].name}</b><span>${ways[i].each[who]}</span></span>`; from = n + 1; } } line.insertAdjacentHTML('afterbegin', html + Array.from({ length: N }, (_, i) => `<i aria-hidden="true" style="grid-column:${i + 1}">${i + 1}${i + 1 === N ? '+' : ''}</i>`).join(''));
+    $('thead').innerHTML = `<tr><td></td>${ways.map((w, i) => `<th scope="col" class="p${i}">${w.name}</th>`).join('')}</tr>`; };
+  const say = () => { const n = +slide.value, [[cost, i], [next, j]] = cheapest(n), w = ways[i], times = n === 1 ? 'once' : n === 2 ? 'twice' : `${n}${n === N ? ' or more' : ''} times`;
+    line.style.setProperty('--v', n); $('.at').dataset.v = n === N ? `${n}+` : n; best = i;
+    $('.yours').className = `yours p${i}`; $('h3').innerHTML = `<b>${money(cost)}<small> a month</small></b> ${w.say}, the cheapest for you if you swim ${times} a month`;
+    $('.yours p').textContent = `${w.today[who]} ${next > cost ? `The next cheapest is ${money(next - cost)} a month more.` : `${ways[j].name} costs the same.`}`; $('.yours button').textContent = w.buy[who];
+    slide.setAttribute('aria-valuetext', `${times} a month. ${w.name}, ${money(cost)} a month`);
+    const row = (h, cells) => `<tr><th scope="row">${h}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
+    $('tbody').innerHTML = row(`Swimming ${times} a month`, ways.map((x) => money(x.month[who](n)))) + row('To stop', ways.map((x) => x.stop)) + row('Someone else can use it', ways.map((x) => x.lend)); };
+  f.addEventListener('input', (e) => { if (e.target !== slide) { who = +e.target.value; drawLine(); } say(); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); f.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail: { plan: ways[best].name, times: +slide.value, who } })); });
+  who = +$('fieldset :checked').value; drawLine(); say();
+}
+</script>

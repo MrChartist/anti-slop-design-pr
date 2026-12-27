@@ -1,0 +1,84 @@
+<!--
+id: split-button
+title: One action, with its other ways behind it
+use: something done one way most days and another way now and then: send now or later, save or save as
+not: different actions in one button; those are a menu, or two buttons
+motion: the list grows from the small half in under 170ms and leaves at once; the new label comes in from the side of the list
+keys: Down on either half opens it; arrows, Home, End and letters move; Enter chooses and goes back to the main half, Escape goes back to the half it was opened from
+-->
+<style>
+.c-split{container-type:inline-size;display:grid;gap:var(--space-3);max-width:34rem}
+.c-split p{margin:0}
+.c-split .what{display:flex;flex-wrap:wrap;align-items:last baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);padding:var(--space-4);border-radius:var(--radius-plate);background:var(--color-4,var(--color-2,var(--field)));color:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
+.c-split .what b{display:block;font-size:var(--text-3);line-height:1.25;font-weight:700}
+.c-split .what strong{font:var(--display-weight) var(--text-4)/1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking)}
+.c-split .pair{display:inline-grid;grid-template-columns:minmax(0,1fr) auto;gap:2px;justify-self:start;max-width:100%}
+.c-split .pair>button{--in:min(var(--radius-control),4px);display:grid;place-items:center;min-height:52px;padding:.4em var(--space-4);border:0;border-radius:var(--radius-control) var(--in) var(--in) var(--radius-control);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color var(--t-press)}
+.c-split .pair>.more{width:52px;padding:0;border-radius:var(--in) var(--radius-control) var(--radius-control) var(--in)}
+.c-split .pair>button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+.c-split .pair>button:is(:active,[aria-busy=true],[aria-expanded=true]){background:color-mix(in oklab,var(--accent),var(--ink) 34%);transition-duration:0s}
+.c-split .pair>[aria-busy=true]{cursor:progress}
+.c-split .pair>button span,.c-split .pair svg{transition:translate var(--t-spring) var(--spring),rotate var(--t-small) var(--ease-out)}
+.c-split .pair>button:is(:active,[aria-busy=true])>*{translate:0 1.5px;transition-duration:40ms}
+.c-split svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.c-split [aria-expanded=true] svg{rotate:180deg}
+/* Every label lies in the same place, so the small half never moves away from the finger that uses it. */
+.c-split .say{display:grid;min-width:0;overflow-wrap:anywhere}
+.c-split .say>*{grid-area:1/1;visibility:hidden}
+.c-split .say>.on{visibility:visible}
+.c-split .told{min-height:1.5em;color:var(--muted)}
+.c-split [popover]{position:fixed;inset:auto;margin:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:var(--space-1);border:0;border-radius:min(var(--radius-plate),20px);background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 14px 34px rgb(0 0 0/.2);opacity:0;scale:.96;transition:opacity var(--t-small) var(--ease-out),scale var(--t-small) var(--ease-out)}
+.c-split [popover]:popover-open{opacity:1;scale:1}
+@starting-style{.c-split [popover]:popover-open{opacity:0;scale:.96}}
+.c-split [role=menuitemradio]{display:grid;grid-template-columns:1.2em minmax(0,1fr);gap:0 var(--space-2);width:100%;min-height:56px;align-content:center;padding:var(--space-2) var(--space-3);border:0;border-radius:min(var(--radius-control),14px);background:none;color:inherit;font:inherit;line-height:1.35;text-align:left;cursor:pointer}
+.c-split [role=menuitemradio] b{font-weight:650}
+.c-split [role=menuitemradio] small{grid-column:2;font-size:var(--text-1);color:var(--muted)}
+.c-split [role=menuitemradio] svg{align-self:center;visibility:hidden}
+.c-split [aria-checked=true] svg{visibility:visible}
+.c-split [role=menuitemradio]:is(:hover,:focus-visible){background:color-mix(in oklab,var(--ink) 9%,transparent);outline:none}
+.c-split [role=menuitemradio]:is(:hover,:focus-visible) small{color:inherit}
+.c-split [role=menuitemradio]:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.c-split [role=menuitemradio][aria-disabled=true]{cursor:not-allowed}
+.c-split [role=menuitemradio][aria-disabled=true] b{color:var(--muted);font-weight:400}
+@media (hover:hover){.c-split .pair>button:hover{background:color-mix(in oklab,var(--accent),var(--ink) 16%)}}
+@container (max-width:26rem){.c-split .pair{width:100%}}
+@media (prefers-reduced-motion:reduce){.c-split :is(.pair *,.pair>button,[popover]){transition:none}}
+</style>
+<div class="c-split" data-key="estimate-way">
+  <p class="what"><span><b>Estimate for Rustom Irani</b>New rear wheel and a chain</span><strong>₹1,840</strong></p>
+  <div class="pair">
+    <button class="do" type="button"><span class="say"></span></button>
+    <button class="more" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="c-split-ways" aria-label="Other ways to send it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+  </div>
+  <p class="told" role="status">Not sent yet.</p>
+  <div popover role="menu" id="c-split-ways" aria-label="Ways to send it">
+    <button type="button" role="menuitemradio" tabindex="-1" data-done="Texted to Rustom"><b>Text it now</b><small>He has it in a few seconds</small></button>
+    <button type="button" role="menuitemradio" tabindex="-1" data-done="Set for 08:00 tomorrow"><b>Text it at 08:00 tomorrow</b><small>You can still change it tonight</small></button>
+    <button type="button" role="menuitemradio" tabindex="-1" data-done="Saved in Downloads"><b>Save it as a PDF</b><small>Nothing is sent</small></button>
+    <button type="button" role="menuitemradio" tabindex="-1" aria-disabled="true"><b>Email it</b><small>There is no email address for Rustom</small></button>
+  </div>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-split')) {
+  const act = s.querySelector('.do'), more = s.querySelector('.more'), menu = s.querySelector('[popover]'), items = [...menu.querySelectorAll('[role=menuitemradio]')], told = s.querySelector('.told'), say = act.querySelector('.say'), key = `split:${s.dataset.key}`;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), name = (i) => i.querySelector('b').textContent, usable = (i) => i && i.ariaDisabled !== 'true';
+  for (const i of items) { if (usable(i)) say.append(Object.assign(document.createElement('span'), { textContent: name(i) })); i.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>'); }
+  let now; const set = (i) => { now = i; for (const x of items) x.ariaChecked = String(x === i); for (const l of say.children) l.classList.toggle('on', l.textContent === name(i)); };
+  // The way chosen last time, by its words, so reordering the list later does no harm.
+  let last; try { last = localStorage.getItem(key); } catch { /* storage can be off */ } set(items.find((i) => name(i) === last && usable(i)) || items[0]);
+  const place = () => { const r = s.querySelector('.pair').getBoundingClientRect(); menu.style.width = `${Math.max(r.width, Math.min(300, innerWidth - 16))}px`; const h = menu.offsetHeight, w = menu.offsetWidth, up = r.bottom + h + 14 > innerHeight && r.top > innerHeight - r.bottom, x = Math.max(8, Math.min(r.right - w, innerWidth - w - 8)), left = r.left + w <= innerWidth - 8 ? r.left : x;
+    menu.style.left = `${left}px`; menu.style.top = `${up ? Math.max(8, r.top - h - 6) : r.bottom + 6}px`; menu.style.transformOrigin = `${more.getBoundingClientRect().left + 26 - left}px ${up ? '100%' : '0'}`; s.dataset.up = up; };
+  const open = () => { if (act.ariaBusy === 'true') return; menu.showPopover(); place(); now.focus(); }, isOpen = () => menu.matches(':popover-open');
+  let was = false; more.addEventListener('pointerdown', () => { was = isOpen(); }); // pressing it already dismisses the list
+  more.addEventListener('click', () => { if (!was) open(); else if (isOpen()) menu.hidePopover(); was = false; });
+  for (const b of [act, more]) b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  menu.addEventListener('toggle', (e) => { more.ariaExpanded = String(e.newState === 'open'); if (e.newState === 'closed' && (menu.contains(document.activeElement) || document.activeElement === document.body)) more.focus(); });
+  menu.addEventListener('keydown', (e) => { const n = items.length, i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1 + n, Home: 0, End: n - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); items[to % n].focus(); } else if (e.key === 'Tab') menu.hidePopover(); else if (/^\S$/.test(e.key)) [...items.slice(i + 1), ...items.slice(0, i + 1)].find((x) => name(x).toLowerCase().startsWith(e.key.toLowerCase()))?.focus(); });
+  // Choosing changes what the button says and nothing else. The press that acts is always on the words that say what will happen.
+  menu.addEventListener('click', (e) => { const i = e.target.closest('[role=menuitemradio]'); if (!usable(i)) return; const other = i !== now; set(i); act.focus(); menu.hidePopover(); try { localStorage.setItem(key, name(i)); } catch { /* it still works, it only forgets */ }
+    if (other) { told.textContent = 'Changed. Nothing has gone out yet.'; if (!calm.matches) say.querySelector('.on').animate([{ opacity: 0, translate: `0 ${s.dataset.up === 'true' ? -10 : 10}px` }, { opacity: 1, translate: '0 0' }], { duration: 160, easing: 'cubic-bezier(.23,1,.32,1)' }); } });
+  act.addEventListener('click', async () => { if (act.ariaBusy === 'true') return; const i = now; act.ariaBusy = 'true'; told.textContent = 'Working…';
+    try { await new Promise((ok) => setTimeout(ok, 900)); /* do it here, by i */ told.textContent = `${i.dataset.done}.`; s.dispatchEvent(new CustomEvent('done', { bubbles: true, detail: name(i) })); } catch { told.textContent = 'That did not work. Nothing was sent; try once more.'; } finally { act.ariaBusy = 'false'; } });
+  for (const t of ['scroll', 'resize']) addEventListener(t, () => isOpen() && place(), { passive: true, capture: true });
+}
+</script>

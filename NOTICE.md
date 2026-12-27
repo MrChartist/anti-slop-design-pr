@@ -1,6 +1,6 @@
 # Notice
 
-The ideas here were studied in ten public projects and written fresh. No files were copied from them. Each rule in `scripts/lib/rules.mjs` names the projects it was learned from.
+The ideas here were studied in 28 public projects and written fresh. No files were copied from them. Each rule in `scripts/lib/rules.mjs` names the projects it was learned from.
 
 | Project | Licence | Read at |
 |---|---|---|
@@ -14,7 +14,27 @@ The ideas here were studied in ten public projects and written fresh. No files w
 | [flohoeller/affectui](https://github.com/flohoeller/affectui) | MIT | 64f1fbe |
 | [anthropics/skills](https://github.com/anthropics/skills) (frontend-design, mcp-builder) | Apache-2.0 | 719bc4d |
 | [prathameshagrawal/design-anti-slop](https://github.com/prathameshagrawal/design-anti-slop) | none stated | 5937afd |
+| [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | MIT | 434b7f9 |
+| [Vanszs/AntiSlopUI](https://github.com/Vanszs/AntiSlopUI) | MIT | 3972e17 |
+| [Laith0003/ux-skill](https://github.com/Laith0003/ux-skill) | MIT | b0a3aff |
+| [kosta4a/tactile-design](https://github.com/kosta4a/tactile-design) | MIT | 30495a2 |
+| [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) | MIT | 073666a |
+| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | MIT | 5472b8c |
+| [avivgerz-hue/unslop](https://github.com/avivgerz-hue/unslop) | MIT | 1528b43 |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 | 86c7e48 |
+| [kalub92/eminence](https://github.com/kalub92/eminence) | MIT | 7caa385 |
+| [time-attack/ada-swiftui-design](https://github.com/time-attack/ada-swiftui-design) | MIT | 8272dd9 |
+| [FloWritesCode/fwc-swiftui-skills](https://github.com/FloWritesCode/fwc-swiftui-skills) | MIT | 37a2923 |
+| [Wholiver/swiftui-design-skill](https://github.com/Wholiver/swiftui-design-skill) | MIT | 2c82638 |
+| [twostraws/SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill) | MIT | f2920b6 |
+| [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) | MIT | 1a49b22 |
+| [naplesblue/apple-design-skill](https://github.com/naplesblue/apple-design-skill) | MIT | 060f4d3 |
+| [raintree-technology/apple-hig-skills](https://github.com/raintree-technology/apple-hig-skills) | MIT | ff4c173 |
+| [dpearson2699/swift-ios-skills](https://github.com/dpearson2699/swift-ios-skills) | PolyForm Perimeter | 0f7263c |
+| [haider-nawaz/liquid-glass-skill](https://github.com/haider-nawaz/liquid-glass-skill) | none stated | 2c1b278 |
 
-The last one has no licence, so nothing of its text or code is here, only general ideas that others also hold.
+Two of these state no licence (design-anti-slop, liquid-glass-skill) and one restricts use (swift-ios-skills). Nothing of their text or code is here, only general ideas and platform facts.
+
+Colour and motion values in `scripts/lib/houses.mjs` were read from Microsoft Fluent UI (MIT), IBM Carbon (Apache-2.0), GitHub Primer (MIT), Atlassian Design System (Apache-2.0), Google Material (Apache-2.0) and Adobe Spectrum (Apache-2.0), and from Apple’s public documentation. The kit is not affiliated with or approved by any of these companies. Their names are used only to say whose system is meant; no logos, icons, typefaces or product text are included.
 
 The OKLab conversion matrices are Björn Ottosson's, published in the public domain. `mcp/stdio.bundle.mjs` contains the MCP TypeScript SDK (MIT and Apache-2.0) and zod (MIT). Fonts are loaded from Google Fonts under their own open licences and are not included.

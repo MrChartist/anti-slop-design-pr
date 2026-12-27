@@ -13,6 +13,37 @@
 | anthropics frontend-design | Clusters of the AI look; spend boldness once; write inside the design. mcp-builder for the server | |
 | design-anti-slop | Only general ideas: fix the deepest layer first; do not swing like a pendulum | All text (no licence) |
 
+### Second reading: eighteen more
+
+| Source | Taken | Left out, and why |
+|---|---|---|
+| Vercel web-interface-guidelines | Form, focus and platform details | Title case, brand preferences, blocking zoom |
+| Vanszs/AntiSlopUI | A wide list of current tells | Hard bans, industry tables, percentages without a source |
+| Laith0003/ux-skill | Checking behaviour in a real browser; decisions kept with reasons | Its rule that every page needs stock photographs; brand clones |
+| kosta4a/tactile-design | Phone behaviour, sheets, worst-case data | Its exact house values |
+| felipebasurto/unslop-ui | What must survive a clean-up | Blanket cuts of dots, counts and long headings |
+| erkamyaman/unslop-anything | Saying what was not checked; claims that must be true | Score, persona |
+| avivgerz-hue/unslop | Conflicting utilities in Tailwind source | Contrast guessed from source |
+| heydamir/unslop | The idea that right-to-left and CJK type need their own values | Its fixed graphite look and weight limits |
+| kalub92/eminence | Tells with names; haptics by meaning; motion that follows who started it | Its catalogue of themes; "default blue is a tell", since on Apple platforms it is often right |
+| twostraws/SwiftUI-Agent-Skill | Current SwiftUI, resizing, accessibility | Rules about code structure |
+| time-attack/ada-swiftui-design | Show the subject's real state; its before-and-after screens, used as test material | Its recipe for award-winning looks, which has become a costume |
+| FloWritesCode/fwc-swiftui-skills | Toolbars and glass buttons in detail | A call that does not match Apple's documentation |
+| Wholiver/swiftui-design-skill | A short list of tells with code | Its cure: paper, New York and coral |
+| dickwu/apple-design-skill | Numbers with their origin | Apple's own text; look-alike web tokens |
+| naplesblue/apple-design-skill | Motion that can be interrupted; leaving the way it came | The apple.com costume |
+| raintree-technology/apple-hig-skills | Exceptions with reasons; detection by structure | Apple's own text |
+| dpearson2699/swift-ios-skills | Platform facts only: Switch Control, Voice Control, focus | All text and code (licence restricts use) |
+| haider-nawaz/liquid-glass-skill | Platform facts only: hit areas, morphing | All text and code (no licence) |
+
+These are large, and not every file was read. Of AntiSlopUI, ux-skill, tactile-design and unslop-anything some component, decision and native-platform files were skimmed or left unread.
+
+SwiftUI rules were tried on generated screens, on "award-winning" generated screens and on 868 files written by people. The first two are hit hard; the third almost only for icon buttons without a name.
+
+### Company systems
+
+Colour, spacing, corner and motion values come from what the companies publish: Fluent (MIT), Carbon (Apache-2.0), Primer (MIT), Atlassian Design System tokens (Apache-2.0), Material (Apache-2.0), Spectrum (Apache-2.0), and Apple's documented system colours. Where the company's typeface is proprietary the kit names an open one instead. Not included: Shopify, whose licence forbids look-alikes, and GOV.UK, whose look tells people they are dealing with the government.
+
 ## How this kit is put together
 
 Some of this has relatives in the sources: hallmark and taste-skill also render pages and measure them, and taste-skill also deals and draws directions. What this kit does its own way:

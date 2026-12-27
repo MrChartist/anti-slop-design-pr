@@ -202,11 +202,13 @@ const hx = (rgb) => toHex(unit(rgb));
 async function readBehind({ png, boxes, top }) {
   const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
   const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
-  const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0);
-  return boxes.map(([x, y, w, h]) => {
+  const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0); const all = cx.getImageData(0, 0, c.width, c.height).data, W = c.width;
+  return boxes.map((box) => {
+    const [x, y, w, h] = [Math.max(0, Math.round(box[0])), box[1], Math.max(1, Math.round(box[2])), Math.max(1, Math.round(box[3]))];
     if (y - top + h > img.height || y < top) return null;
-    const d = cx.getImageData(x, y - top, w, h).data, n = d.length / 4, step = Math.max(1, Math.floor(n / 160)), px = [];
-    for (let i = 0; i < n; i += step) px.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+    // One read of the whole strip, sampled per box: a read per box took minutes on long articles.
+    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px = [];
+    for (let i = 0; i < n; i += step) { const k = ((y0 + Math.floor(i / w)) * W + x + (i % w)) * 4; if (k + 2 < all.length) px.push([all[k], all[k + 1], all[k + 2]]); }
     return px;
   });
 }
@@ -312,6 +314,19 @@ export function judge(m, phone, bare) {
   for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
   if (m.transAll >= 5) hit('transition-all', undefined, m.transAll);
   return out;
+}
+
+/** When a transition is half done, in ms: what a person feels as its speed. `list` holds the four computed values. */
+export function halfDone({ prop, dur, delay, ease }) {
+  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1000), D = cut(dur), W = cut(delay), E = cut(ease), at = (l, i) => l[i % l.length]; let worst = 0;
+  cut(prop).forEach((p, i) => {
+    if (!/^(?:all|transform|translate|scale|rotate|opacity|background|background-color|color|box-shadow|border-color|filter)$/.test(p)) return; const d = time(at(D, i)), e = at(E, i); if (!d) return; let t = 0.5, m;
+    if ((m = /cubic-bezier\(([^)]+)\)/.exec(e))) { const [x1, y1, x2, y2] = m[1].split(',').map(Number), f = (a, b, u) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3; for (let u = 0; u <= 1; u += 0.005) if (f(y1, y2, u) >= 0.5) { t = f(x1, x2, u); break; } }
+    else if ((m = /linear\((.+)\)/.exec(e))) { const v = m[1].split(',').map((x) => parseFloat(x)), k = v.findIndex((x) => x >= 0.5); if (k > 0) t = (k - 1 + (0.5 - v[k - 1]) / (v[k] - v[k - 1])) / (v.length - 1); }
+    else t = { ease: 0.29, 'ease-in': 0.68, 'ease-out': 0.32, 'ease-in-out': 0.5 }[e] ?? 0.5;
+    worst = Math.max(worst, Math.max(0, time(at(W, i))) + d * t);
+  });
+  return Math.round(worst);
 }
 
 /** What the page looks like in a few words, for the design log. */
@@ -451,6 +466,8 @@ export async function look(target, { out, allow = {}, timeout = 30000 } = {}) {
     const atRest = async () => {
       const { page, ctx } = await open(1440, 900, { javaScriptEnabled: false });
       const r = await page.evaluate(() => { let all = 0, unseen = 0; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length; if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"]')) continue; let gone = false, off = false; for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none') off = true; if (+s.opacity < 0.05) gone = true; } if (off) continue; all += n; if (gone) unseen += n; } return { all, unseen }; }).catch(() => null);
+      const list = await page.evaluate(() => [...document.querySelectorAll('a,button,[role=button],summary,input,select')].slice(0, 400).map((e) => [e, getComputedStyle(e)]).filter(([e, s]) => s.transitionDuration !== '0s' && e.getBoundingClientRect().width > 8).map(([e, s]) => ({ n: (e.getAttribute('aria-label') || e.textContent || e.name || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 28), prop: s.transitionProperty, dur: s.transitionDuration, delay: s.transitionDelay, ease: s.transitionTimingFunction }))).catch(() => []);
+      const late = list.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms); if (late.length) faults.push(`${late.length === 1 ? 'a control answers' : `${late.length} controls answer`} late: “${late[0].n}” is only half way after ${late[0].ms}ms. Aim for 70; start fast and land softly`);
       await ctx.close(); return r;
     };
     const [m, ph, bare] = await Promise.all([view('desktop', 1440, 900, {}), view('phone', 390, 844, { hasTouch: true, isMobile: true }), atRest()]);

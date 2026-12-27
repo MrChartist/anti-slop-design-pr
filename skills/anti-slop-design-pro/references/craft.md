@@ -13,6 +13,20 @@ Numbers are starting points that hold up. Move them for a reason you can say.
 - Figures in columns: `font-variant-numeric: tabular-nums`, right-aligned, unit in the header.
 - Load only the axes you use, `font-display: swap`, and give the fallback a matching `size-adjust` if the jump shows.
 
+
+### Other scripts
+
+Latin values break other scripts. Set these by `:lang()`, not for the whole page.
+
+- **Set `lang` and `dir`** on the page and on any passage in another language. Fonts, line breaking, quotes and screen readers all follow it.
+- **No letter-spacing on Arabic, Persian or Urdu, and none on Devanagari, Bengali and other joined scripts.** It cuts the joins. There are no capitals either, so `text-transform` does nothing: make a label with weight, size or colour.
+- **More room between lines.** Marks stack above and below. Start at 1.7 for Devanagari and Arabic text and 1.25 for headings; Nastaliq needs 2 or more. Headings at 0.95 collide.
+- **No false italics.** Arabic, Indic and East Asian scripts have no italic tradition. Use weight.
+- **Match by eye, not by number.** Devanagari and Arabic look smaller than Latin at the same size. Pick a family drawn for both, or use `size-adjust` on one.
+- **Chinese, Japanese, Korean:** 1.7 between lines, 25 to 40 characters a line, `line-break: strict`; for Korean `word-break: keep-all`. Name system fonts in the stack, since a full web font is several megabytes.
+- **Right to left mirrors the layout, not everything.** Use `margin-inline`, `inset-inline`, `text-align: start`. Turn arrows that mean next and back; leave play buttons, clocks, ticks, logos and graphs. Numbers and phone numbers stay left to right: wrap them in `<bdi>`.
+- **Test with real sentences.** Hindi and German run longer than English, Chinese much shorter. Check a native reader's version of the headline, not a machine's.
+
 ## Colour
 
 - **Name the ground.** If all you can say is "off-white", decide again: either white, or enough colour that a person would name it.

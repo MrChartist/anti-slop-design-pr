@@ -7,6 +7,11 @@ import { direct, tokensFile } from '../skills/anti-slop-design-pro/scripts/lib/d
 import { contrast } from '../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 import { lintSource } from '../skills/anti-slop-design-pro/scripts/lib/lint.mjs';
 import { learn } from '../skills/anti-slop-design-pro/scripts/lib/improve.mjs';
+import { halfDone } from '../skills/anti-slop-design-pro/scripts/lib/look.mjs';
+import { init } from '../skills/anti-slop-design-pro/scripts/lib/kit.mjs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const readable = (t, who) => { const p = pairsOf(t); for (const [a, b, min] of PAIRS) assert.ok(p[`${a}/${b}`] >= min, `${who}: ${a} on ${b} is ${p[`${a}/${b}`]}`); };
 const solved = (set, t, who) => { for (const c of set) { assert.ok(contrast(c.ink, c.fill) >= 4.5, `${who}: ink on ${c.fill}`); assert.ok(contrast(c.text, t.ground) >= 4.5 && contrast(c.text, t.surface) >= 4.5, `${who}: ${c.text} as text`); } };
@@ -58,4 +63,16 @@ test('calibration learns what unrelated pages share, and asks for enough of them
   assert.throws(() => learn([run(1)]), /at least 4/);
   const c = learn([1, 2, 3, 4, 5, 6].map(run)); assert.deepEqual(c.habits, ['eyebrow']); assert.deepEqual(c.same.map((s) => s.trait), ['ground', 'body', 'hue']); assert.ok(c.quiet.includes('ai-gradient') && !c.quiet.includes('eyebrow'));
   for (let r = 0; r < 12; r++) for (const d of direct({ subject: 'A bakery that sells bread before noon to its street', round: r }, [], { same: [{ trait: 'hue', value: 'blue' }] }).directions) assert.notEqual(d.ground.hueName, 'blue');
+});
+
+test('how late a control feels is read from its curve, not its duration', () => {
+  assert.ok(halfDone({ prop: 'all', dur: '0.3s', delay: '0s', ease: 'cubic-bezier(0.23, 1, 0.32, 1)' }) < 60);
+  assert.ok(halfDone({ prop: 'all', dur: '0.3s', delay: '0s', ease: 'ease-in' }) > 180);
+  assert.equal(halfDone({ prop: 'height', dur: '0.3s', delay: '0s', ease: 'linear' }), 0, 'only what answers a press counts');
+  assert.equal(halfDone({ prop: 'color, scale', dur: '0.1s, 0.2s', delay: '0s, 100ms', ease: 'linear' }), 200);
+});
+
+test('init brings the skill that improves the kit', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'antislop-')); init(dir, ['skill']);
+  assert.match(readFileSync(join(dir, '.claude/skills/anti-slop-improve/SKILL.md'), 'utf8'), /^---\nname: anti-slop-improve/); rmSync(dir, { recursive: true });
 });

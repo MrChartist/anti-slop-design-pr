@@ -15,8 +15,8 @@ async function shared(client) {
   assert.match(body(await client.callTool({ name: 'antislop_lint', arguments: { code, filename: 'a.html' } })), /costume drift 1\d\/7/i);
   assert.match(body(await client.callTool({ name: 'antislop_rules', arguments: { query: 'eyebrow' } })), /Fine if/);
   assert.match(body(await client.callTool({ name: 'antislop_guide', arguments: { chapter: 'workflow' } })), /^# Anti-slop design pro/);
-  const { resources } = await client.listResources(); assert.equal(resources.length, 12); assert.match((await client.readResource({ uri: 'antislop://guide/copy' })).contents[0].text, /# Words/);
-  const { prompts } = await client.listPrompts(); assert.deepEqual(prompts.map((p) => p.name).sort(), ['critique', 'design']); assert.ok((await client.getPrompt({ name: 'design', arguments: { what: 'a menu' } })).messages.length);
+  const { resources } = await client.listResources(); assert.equal(resources.length, 13); assert.match((await client.readResource({ uri: 'antislop://guide/copy' })).contents[0].text, /# Words/);
+  const { prompts } = await client.listPrompts(); assert.deepEqual(prompts.map((p) => p.name).sort(), ['critique', 'design', 'improve']); assert.ok((await client.getPrompt({ name: 'design', arguments: { what: 'a menu' } })).messages.length);
   const bad = await client.callTool({ name: 'antislop_direct', arguments: { ...brief, mode: 'nope' } }).catch((e) => ({ isError: true, content: [{ type: 'text', text: e.message }] })); assert.ok(bad.isError);
 }
 

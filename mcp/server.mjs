@@ -30,6 +30,7 @@ const GUIDES = {
   conflicts: ['references/conflicts.md', 'Where good sources disagree, and what each rule does when overdone.'],
   tells: ['references/tells.md', 'Every rule with its reason, fix and exception.'],
   hand: ['references/hand.md', 'All voices, grounds, compositions and moves.'],
+  improve: ['../anti-slop-improve/SKILL.md', 'Keeping the kit ahead of the model that uses it: calibrate, change one thing, prove it blind.'],
 };
 const cache = {};
 const guide = (k) => (cache[k] ??= readFileSync(new URL(GUIDES[k][0], SKILL), 'utf8').replace(/^---\n[\s\S]*?\n---\n+/, ''));
@@ -53,7 +54,7 @@ const Brief = {
 
 export function createServer({ local = false, project } = {}) {
   const server = new McpServer({ name: 'anti-slop-design-pro', version: '1.0.0' }, {
-    instructions: 'Design direction and checks for anything a person will look at. New page: antislop_guide workflow, then antislop_direct, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. Two looks to avoid: the generated default, and the cream-serif-terracotta costume that replaced it. The person\'s own wishes beat every rule here except the floor.',
+    instructions: 'Design direction and checks for anything a person will look at. New page: antislop_guide workflow, then antislop_direct, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. If you can see a direction further from the ordinary than those dealt, use it; the rules record old habits, not a limit. Two looks to avoid: the generated default, and the cream-serif-terracotta costume that replaced it. The person\'s own wishes beat every rule here except the floor.',
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
 
@@ -143,5 +144,7 @@ export function createServer({ local = false, project } = {}) {
     async ({ what }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Design this: ${what}\n\nRead antislop_guide chapter "workflow" and follow it. List the real material first and ask me for the one missing thing that would help most, if any. Deal with antislop_direct, choose one direction and tell me why in a sentence, build it, then check it${local ? ' with antislop_look and antislop_stress' : ' with antislop_lint'} and fix what you find.` } }] }));
   server.registerPrompt('critique', { title: 'Critique a page', description: 'What is wrong, deepest problem first.', argsSchema: z.object({ target: z.string().describe(local ? 'File path or address' : 'The page: paste its code, or describe the attached screenshot') }) },
     async ({ target }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Critique this: ${target}\n\nRead antislop_guide chapter "critique". ${local ? 'Open it with antislop_look and judge the pictures before the report.' : 'Check any code with antislop_lint.'} Name the deepest problem first (idea, structure, surface or finish), then at most five changes in the order you would make them. Do not change anything yet.` } }] }));
+  server.registerPrompt('improve', { title: 'Improve the kit for this model', description: 'Measure this model’s habits, change one thing, keep it only if it wins blind.', argsSchema: z.object({ problem: z.string().optional().describe('What has been going wrong, if you know') }) },
+    async ({ problem }) => ({ messages: [{ role: 'user', content: { type: 'text', text: `Improve the anti-slop kit for the model you are.${problem ? ` What has been going wrong: ${problem}` : ''}\n\nRead antislop_guide chapter "improve" and follow it. Change one thing, prove it on briefs you did not use to find it, judged by someone who does not know which is which, and keep it only if it wins. Report the losses too.` } }] }));
   return server;
 }

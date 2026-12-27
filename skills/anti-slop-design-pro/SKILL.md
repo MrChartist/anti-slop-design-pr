@@ -20,6 +20,8 @@ Run commands from the project root, with the path to this skill's folder: `node 
 5. The direction you picked.
 6. Everything else here.
 
+**These are floors and dice, not a ceiling.** The rules record what models did by habit when they were written, and yours has other habits. If you see a direction further from the rut than anything dealt, take it: it has to survive the swap test, the plain version and `look`, and nothing else. When a rule here fights a better result, trust the result and record it (step 5).
+
 ## Work out which job this is
 
 - **Refine** ("polish", "clean up", "fix the spacing"): keep the identity. Change what is broken. Skip to step 4.
@@ -54,6 +56,7 @@ You get three directions far apart in type, ground, composition and one signatur
 Why dice: asked to be distinctive, you will converge on your own idea of distinctive, and so does everyone else using the same model. The deal breaks that. It does not know the subject. You do. So:
 
 - **Read every "fails when".** If one is true here, that part is wrong: a price board needs prices to be the reason people come; a sorting move needs a long list. Pin what works, raise `--round`, deal again. Two or three deals is normal.
+- **Take the number of colours the subject needs.** It is dealt too: one, a pair, neighbours, a chord or the full set. Several kinds of thing want several colours; one object in one mood wants one. Change it with `--colours`. Each colour then means one thing everywhere.
 - **Replace the dealt hue with one from the subject.** Name the object it comes from: the oxide on the chainring, the enamel sign, the ink of the stamp. Re-deal with `--pin hue=…`; the rest of the deal stays put. `hue` colours the page and `accent` colours what acts, pinned separately.
 - **The bold part must do the explaining.** Finish this sentence: "The signature move shows a stranger that ___". A wheel whose parts carry the repair prices explains a workshop. Giant type saying BOOK explains nothing, and a calculator before anyone knows what they are buying is an obstacle. If the sentence has no good ending, deal again.
 - **Swap test.** Put a competitor's name on it. If nothing breaks, you have a style and not an idea yet.
@@ -61,12 +64,16 @@ Why dice: asked to be distinctive, you will converge on your own idea of distinc
 
 Choose one and commit. When the person is there and the stakes are high, show the board and let them choose. Otherwise choose, say which and why in a sentence, and build. Do not blend two directions; the average is the thing we are avoiding.
 
+**"Make it like Apple", "Google style", "like this site".** Do not work from memory. `antislop direct … --house apple` deals inside that system (apple, ios, macos, google, microsoft, ibm, github, atlassian, adobe); `antislop house apple` says what its lazy copy looks like and what to do instead. For any other site, `antislop adopt <url> --save name`, then `--house name`. Take the grammar, never the logo, name, words, pictures or a page that could be mistaken for theirs.
+
 If the person gave a brand, a reference or a wish, pin it (`--pin voice=shopfront,ground=pale,composition=letter,hue=28`; names are in `references/hand.md`) and deal the rest.
 
 ## 3. Build
 
 `direct … --css <n>` prints the tokens. Use them for every colour, size and space; no loose values.
 
+- **Start from working parts.** `antislop component` lists navbars, buttons, forms, tables, sheets, menus and more, each with its states, keyboard use and motion done, wearing your tokens. `antislop component <id>` prints one. Replace its sample content and keep its behaviour. Two parts from the list do not make a page; the first screen is still yours to compose.
+- **Motion is an answer.** Did it hear me, where did this come from, what changed. If it answers none of these, leave it still. Values and the lazy version of each: `references/motion.md`.
 - **Spend boldness once.** One dominant element, one signature move, taken all the way. Everything near it goes quiet. Timid everywhere reads as template; loud everywhere reads as noise. Largest type against body should be at least 5 to 1 on a persuade page, about 2 to 1 on an operate page.
 - **The picture is the idea.** For software, that means the thing it makes, shown large with believable content on the first or second screen. If a section can only be illustrated with an icon, it has nothing to show; write it as a sentence. Real photograph, real product, real data, or a drawing of the specific thing. No abstract shapes.
 - **Vary the structure by content, not for variety.** Each section gets the form its content asks for: a price list is a list, a comparison is a table, a place is a map. If three sections in a row have heading, text, grid, two of them were not designed.
@@ -76,7 +83,7 @@ If the person gave a brand, a reference or a wish, pin it (`--pin voice=shopfron
 - **Compose the phone separately.** Each composition says what it becomes. Stacking everything is not a decision.
 - Build every state people will meet: hover, focus, pressed, loading, empty, error, long text, one item, a thousand.
 
-Details with numbers (type, colour, space, motion): `references/craft.md`. Forms, dashboards, tables, AI chat and agent interfaces: `references/product.md`.
+Details with numbers (type, colour, space, motion): `references/craft.md`. Forms, dashboards, tables, AI chat and agent interfaces: `references/product.md`. Flows, errors, waiting, undo, trust: `references/ux.md`. SwiftUI and Apple platforms: `references/apple.md`, and `antislop lint` reads `.swift`.
 
 ## 4. Look, measure, fix
 
@@ -112,7 +119,9 @@ No browser? Run `lint` on the source, say plainly that nothing was seen rendered
 antislop log add --page home --voice … --ground … --composition … --move … --hue … --why "…"
 ```
 
-The next deal in this project avoids what was used. If the person corrects you ("no, too tight", "stop using cards"), write the correction as a rule into the project's `AGENTS.md` or `CLAUDE.md` with its reason, so it holds next time.
+The next deal in this project avoids what was used. If the person corrects you ("no, too tight", "stop using cards"), write the correction as a rule into the project's `AGENTS.md` or `CLAUDE.md` with its reason, so it holds next time. `antislop lesson add "…"` keeps it where every later deal shows it first.
+
+**New model, or the output has started to look alike?** `antislop calibrate --briefs`, build those pages plainly without this kit, then `antislop calibrate <folder>`. It measures what the current model does by habit and steers the deal away from that, and names rules it no longer needs. The full loop, including how to prove a change before keeping it, is the `anti-slop-improve` skill.
 
 ## Hand over
 
@@ -121,6 +130,10 @@ Say what you chose and the one reason, what you checked and what it showed, and 
 ## Files
 
 - `references/craft.md` type, colour, space, motion, imagery, with numbers
+- `references/motion.md` what motion is for, curves, durations, springs, and the lazy version of each move
+- `references/ux.md` flows, errors, waiting, undo, choices, trust
+- `references/apple.md` iOS, macOS and SwiftUI
+- `references/houses.md` nine company systems: what they are, the lazy copy, the better one
 - `references/copy.md` words: headlines, buttons, proof, what gives generated copy away
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces
 - `references/critique.md` how to judge a page that already passes

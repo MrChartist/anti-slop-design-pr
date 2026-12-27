@@ -1,0 +1,101 @@
+<!--
+id: drop-file
+title: Drop, choose or paste files
+use: a few files that belong to something: photos for a claim, papers for an order
+not: one small picture of a person, where a button is enough; or a whole folder of thousands
+motion: a file under the hand makes the place answer in under 130ms; a row fills by what has truly gone up, and the rest close up when one is removed
+keys: Enter on the button opens the file list, Ctrl or Cmd V pastes, Tab reaches carry on and remove in every row
+-->
+<style>
+.c-drop{--bg:var(--color-3,var(--color-2,var(--field)));--fg:var(--color-3-ink,var(--color-2-ink,var(--field-ink)));container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);max-width:40rem}
+.c-drop .place{display:grid;gap:var(--space-4);padding:var(--space-5) var(--space-4) var(--space-4);border-radius:var(--radius-plate);background:var(--bg);color:var(--fg);outline:0 solid var(--ink);outline-offset:0;transition:outline-width var(--t-press) var(--ease-out),background-color var(--t-press),color var(--t-press)}
+.c-drop .place p{margin:0}
+.c-drop .say{font:var(--display-weight) var(--text-4)/1.05 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-drop .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
+.c-drop .row p{flex:1 1 14rem}
+.c-drop.over .place{outline-width:4px}
+.c-drop.no .place{background:var(--surface);color:var(--ink);outline-color:var(--wrong)}
+.c-drop.full:not(.over) .place{background:var(--surface);color:var(--ink)}
+.c-drop.full .choose{display:none}
+.c-drop button{font:inherit;font-weight:650;border:0;border-radius:var(--radius-control);cursor:pointer;touch-action:manipulation;transition:scale var(--t-press) var(--ease-out)}
+.c-drop button:active{scale:.96;transition-duration:40ms}
+.c-drop button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.c-drop .choose{min-height:48px;padding:0 var(--space-4);background:var(--fg);color:var(--bg)}
+.c-drop .choose:focus-visible{outline-color:var(--fg)}
+.c-drop.no .choose{background:var(--ink);color:var(--surface)}
+.c-drop ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.c-drop li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:0 var(--space-3);min-height:64px;padding:8px 4px 8px 8px;background:var(--surface);color:var(--ink);border-radius:min(var(--radius-control),14px);overflow:clip}
+.c-drop li::before{content:"";position:absolute;inset:0;background:color-mix(in oklab,var(--ink) 10%,transparent);transform-origin:0 50%;scale:var(--p,0) 1;transition:scale 120ms linear,opacity var(--t-panel)}
+.c-drop li.done::before,.c-drop li.no::before{opacity:0}
+.c-drop li>*{position:relative}
+.c-drop .pic{display:grid;place-items:center;width:48px;height:48px;border-radius:min(var(--radius-control),8px);background:var(--color-1,var(--field)) center/cover;color:var(--color-1-ink,var(--field-ink));font-size:.8125rem;font-weight:700}
+.c-drop .pdf .pic{background-color:var(--color-4,var(--color-2,var(--field)));color:var(--color-4-ink,var(--color-2-ink,var(--field-ink)))}
+.c-drop li.no .pic{background:none;box-shadow:inset 0 0 0 1px var(--muted);color:var(--muted)}
+/* A long name gives way in the middle: the end is what tells two files apart. */
+.c-drop .name{display:flex;min-width:0;font-weight:600;white-space:nowrap}
+.c-drop .name span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:pre}
+.c-drop .name span:last-child{flex:none;white-space:pre}
+.c-drop small{display:block;color:var(--muted);font-size:var(--text-1);font-variant-numeric:tabular-nums}
+.c-drop .bad small{color:var(--wrong);font-weight:600}
+.c-drop .do{display:flex;align-items:center}
+.c-drop .again,.c-drop .back{min-height:44px;padding:0 var(--space-3);background:none;color:inherit;box-shadow:inset 0 0 0 1px color-mix(in oklab,currentColor 62%,transparent)}
+.c-drop .x{display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;color:var(--muted)}
+.c-drop .x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.c-drop .foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin:0}
+.c-drop .foot:has(.what:empty){display:none}
+.c-drop .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.c-drop .x:hover{color:var(--ink);background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-drop .again:hover,.c-drop .back:hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-drop .choose:hover{background:color-mix(in oklab,var(--fg),var(--bg) 18%)}}
+@container (max-width:26rem){.c-drop .say{min-height:2.1em}.c-drop .choose{width:100%}.c-drop li:has(.again){grid-template-columns:48px minmax(0,1fr) auto}.c-drop li:has(.again) .do{display:contents}.c-drop .again{grid-row:2;grid-column:2;justify-self:start;margin-top:6px}}
+@media (prefers-reduced-motion:reduce){.c-drop :is(.place,button,li::before),.c-drop li::before{transition:none}}
+</style>
+<div class="c-drop" data-most="5" data-mb="10">
+  <div class="place">
+    <p class="say" data-touch="Add photos of the damage">Drop photos of the damage</p>
+    <div class="row"><button class="choose" type="button">Choose files</button><p class="limit"></p></div>
+    <input type="file" multiple accept="image/*,application/pdf" hidden aria-label="Files">
+  </div>
+  <ul aria-label="Files for this claim"></ul>
+  <p class="foot"><span class="what"></span></p>
+  <span class="sr" role="status"></span>
+</div>
+<script type="module">
+// Put the real upload here: start at `from` (0 to 1), report how far it is, stop on `signal`, throw when it fails.
+// This stand-in drops the connection once for every third file, so the way back can be tried.
+let nth = 0; const send = (file, from, tell, signal) => new Promise((ok, no) => { const drops = !from && ++nth % 3 === 0; let p = from; const t = setInterval(() => { p = Math.min(1, p + .06 + Math.random() * .06); tell(p); if (drops && p > .55) { clearInterval(t); no(new Error('dropped')); } else if (p === 1) { clearInterval(t); ok(); } }, 120); signal.addEventListener('abort', () => { clearInterval(t); no(signal.reason); }); });
+const mb = (n) => (n < 1e6 ? `${Math.ceil(n / 1024)} KB` : `${(n / 1048576).toFixed(1)} MB`), fits = (type) => type.startsWith('image/') || type === 'application/pdf', kind = (type) => (type.startsWith('image/') ? 'photo' : type === 'application/pdf' ? 'PDF' : type.startsWith('video/') ? 'video' : type.startsWith('audio/') ? 'sound file' : 'file of another kind'), some = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+for (const c of document.querySelectorAll('.c-drop')) {
+  const $ = (s) => c.querySelector(s), ul = $('ul'), say = $('.say'), hand = matchMedia('(any-hover:hover)').matches, rest = hand ? say.textContent : say.dataset.touch, live = $('[role=status]'), input = $('input'), choose = $('.choose'), MOST = +c.dataset.most, MB = +c.dataset.mb, all = new Map(), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const kept = () => [...all.values()].filter((r) => !r.no), room = () => MOST - kept().length;
+  const tell = () => { const n = room(), done = kept().filter((r) => r.done).length; c.classList.toggle('full', !n); say.textContent = n ? rest : `All ${MOST} places are used`; $('.limit').textContent = !n ? 'Remove one to put another in its place.' : `${hand ? 'Or paste them. ' : ''}Photos and PDFs, up to ${MB} MB each. ${n === MOST ? `${MOST} at most.` : `Room for ${n} more.`}`; return done; };
+  const hear = (t) => { live.textContent = t; }; // rows already show it; this is for people who listen
+  const undo = (t, back) => { const w = $('.what'); w.textContent = t; w.nextElementSibling?.remove(); hear(t); if (t) { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'back', textContent: 'Put it back' }); b.onclick = back; w.after(b); } };
+  // The rest close up from where they were.
+  const reflow = (change) => { const old = [...ul.children].map((e) => [e, e.getBoundingClientRect().top]); change(); if (calm.matches) return; for (const [e, y] of old) { const d = e.isConnected ? y - e.getBoundingClientRect().top : 0; if (d) e.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); } };
+  const paint = (r) => { const { li, file } = r, bad = r.no || r.failed; li.className = `${kind(file.type) === 'PDF' ? 'pdf' : ''} ${r.done ? 'done' : ''} ${bad ? 'bad' : ''} ${r.no ? 'no' : ''}`; li.style.setProperty('--p', r.p);
+    li.querySelector('small').textContent = r.no || (r.failed ? `Connection lost at ${Math.round(r.p * 100)}%. That much is kept.` : r.done ? `${mb(file.size)}, added` : `${mb(file.size * r.p)} of ${mb(file.size)}`);
+    const again = li.querySelector('.again'); if (r.failed && !again) { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'again', textContent: 'Carry on' }); b.setAttribute('aria-label', `Carry on with ${file.name}`); b.onclick = () => { go(r); li.querySelector('.x').focus(); }; li.querySelector('.do').prepend(b); } else if (!r.failed) again?.remove(); };
+  const go = async (r) => { r.failed = false; r.stop = new AbortController(); paint(r); try { await send(r.file, r.p, (p) => { r.p = p; paint(r); }, r.stop.signal); r.done = true; const n = tell(); hear(`${r.file.name} is in. ${n} of ${kept().length} done.`); } catch { if (r.stop.signal.aborted) return; r.failed = true; hear(`${r.file.name} stopped half way.`); } paint(r); };
+  const drop = (r) => { const at = [...ul.children].indexOf(r.li), after = r.li.nextElementSibling; r.stop?.abort(); all.delete(r.li); reflow(() => r.li.remove()); tell(); (ul.children[at] || ul.lastElementChild)?.querySelector('.x').focus(); if (!ul.children.length) choose.focus();
+    if (r.no) return; undo(`${r.file.name} is removed.`, () => { if (!room()) { $('.what').textContent = `No room for ${r.file.name} now. Remove another first.`; return hear($('.what').textContent); } all.set(r.li, r); reflow(() => ul.insertBefore(r.li, after?.isConnected ? after : null)); tell(); undo(''); r.li.querySelector('.x').focus(); if (!r.done && !r.failed) go(r); }); };
+  const add = (file, how = {}) => { const li = document.createElement('li'), n = file.name, cut = Math.max(0, n.length - 12), ext = /\.(\w{1,4})$/.exec(n)?.[1].toUpperCase() || '?', r = { file, li, p: 0, ...how };
+    li.innerHTML = '<div class="pic" aria-hidden="true"></div><div><div class="name"><span></span><span></span></div><small></small></div><div class="do"><button class="x" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></div>';
+    const [a, b] = li.querySelectorAll('.name span'); a.textContent = n.slice(0, cut); b.textContent = n.slice(cut); li.querySelector('.name').title = n; const pic = li.querySelector('.pic'); pic.textContent = ext;
+    if (!r.no && file.type.startsWith('image/') && file instanceof Blob) { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => { pic.style.backgroundImage = `url(${u})`; pic.textContent = ''; }; i.src = u; }
+    const x = li.querySelector('.x'); x.setAttribute('aria-label', `${r.no ? 'Dismiss' : 'Remove'} ${n}`); x.onclick = () => drop(r); all.set(li, r); ul.append(li); paint(r); if (!how.seed && !calm.matches) li.animate([{ opacity: 0, translate: '0 -8px' }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' }); if (!r.no && !how.seed) go(r); };
+  const take = (files) => { for (const f of files) { const no = !fits(f.type) ? `This is a ${kind(f.type)}. Photos and PDFs only.` : f.size > MB * 1048576 ? `${mb(f.size)} is over the ${MB} MB limit.` : kept().some((r) => r.file.name === f.name && r.file.size === f.size) ? 'This one is already here.' : !room() ? `Not added. ${MOST} is the most.` : ''; add(f, no ? { no } : {}); } const n = files.length - [...all.values()].slice(-files.length).filter((r) => r.no).length; tell(); hear(n === files.length ? `Adding ${some(n, 'file')}.` : `Adding ${n} of ${files.length}. The others say why not.`); };
+
+  choose.addEventListener('click', () => input.click()); input.addEventListener('change', () => { take([...input.files]); input.value = ''; });
+  // A drop anywhere on the page counts, so a near miss does not make the browser leave the page to show the file.
+  let t; const files = (e) => e.dataTransfer?.types.includes('Files'), away = () => { c.classList.remove('over', 'no'); tell(); };
+  addEventListener('dragover', (e) => { if (!files(e)) return; e.preventDefault(); clearTimeout(t); t = setTimeout(away, 180); if (c.classList.contains('over')) return; const it = [...e.dataTransfer.items].filter((i) => i.kind === 'file'), good = it.filter((i) => !i.type || fits(i.type)), n = good.length || (it.length ? 0 : 1), no = !n || !room();
+    c.classList.add('over'); c.classList.toggle('no', no); say.textContent = !room() ? `No room. All ${MOST} places are used` : !n ? `Not a ${kind(it[0].type)}. Photos and PDFs only` : it.length > n ? `Let go to add ${n} of these ${it.length}` : n > room() ? `Let go. There is room for ${room()} of these ${n}` : it.length ? `Let go to add ${['', 'it', 'both'][n] || `all ${n}`}` : 'Let go to add'; });
+  addEventListener('drop', (e) => { if (!files(e)) return; e.preventDefault(); clearTimeout(t); away(); take([...e.dataTransfer.files]); });
+  addEventListener('paste', (e) => { const f = [...e.clipboardData.files]; if (!f.length || e.target.closest?.('input,textarea,[contenteditable]')) return; e.preventDefault(); take(f.map((x, i) => (x.name === 'image.png' ? new File([x], `Pasted ${new Date().toTimeString().slice(0, 8).replaceAll(':', '.')}${i ? ` ${i}` : ''}.png`, { type: x.type }) : x))); });
+
+  // Sample rows. Delete these two lines.
+  add({ name: 'Front wheel, left side.jpg', type: 'image/jpeg', size: 2516582 }, { seed: true, done: true, p: 1 });
+  add({ name: 'Invoice 8841 from Hallam Road, signed copy with stamp.pdf', type: 'application/pdf', size: 4928307 }, { seed: true, failed: true, p: .62 });
+  tell();
+}
+</script>

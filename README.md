@@ -1,6 +1,6 @@
 # Anti-slop design pro
 
-Direction and measurement for anything a coding agent draws. Works as a **skill**, an **MCP server**, a **connector** and a **kit inside your project**, all running the same engine.
+Direction, working parts and measurement for anything a coding agent draws, and a guide to colour, type, UX and motion you can put on and try. Works as a **skill**, an **MCP server**, a **connector** and a **kit inside your project**, all running the same engine.
 
 ![Six dealt directions, drawn with real words: a ferry timetable, a bakery price list, a map museum, a loading dock, a tenants office and a dance festival](docs/img/directions.png)
 
@@ -10,6 +10,10 @@ There are two ways to look generated.
 2. **The costume.** Cream paper, a tasteful serif, one terracotta italic word, tiny capitals over every heading, 01 02 03. What a model makes when told not to look like AI.
 
 Most advice pushes you from the first into the second. This kit measures both, separately, so you can see it happening. And it notices the third failure, a page with every tell removed and nothing left to look at.
+
+## See it
+
+**[docs/guide.html](docs/guide.html)** is the kit in use. Download it and open it. Pick a look, ours or Apple, Google, IBM and others, and the whole guide puts it on: colour, fonts, buttons, navbar, forms, blocks, motion and UX, every one working, with the lazy version beside the better one.
 
 ## Try it
 
@@ -25,7 +29,7 @@ From a clone, use `node skills/anti-slop-design-pro/scripts/cli.mjs` instead; th
 
 ## Install
 
-**Claude Code plugin** (skill, MCP server, and a check after each interface edit):
+**Claude Code plugin** (two skills, MCP server, and a check after each interface edit):
 
 ```bash
 claude plugin marketplace add MrChartist/anti-slop-design-pr
@@ -55,13 +59,16 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 
 | Step | Command | MCP tool | |
 |---|---|---|---|
-| Direct | `direct` | `antislop_direct` | Deals three directions far apart: 32 type voices, 10 grounds at any hue with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
+| Direct | `direct` | `antislop_direct` | Deals three directions far apart: 32 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
 | Draw | `direct --board` | `antislop_board` | Draws them as real first screens with your words |
+| Company style | `house`, `adopt` | `antislop_house`, `antislop_adopt` | Nine company systems with colours, type, corners, motion, the lazy copy of each and what to do instead. `adopt` reads the theme of any other site. The grammar only, never logos, names or proprietary fonts |
+| Parts | `component` | `antislop_component` | 36 working parts, from navbars and buttons to tables and sheets. One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
 | Look | `look` | `antislop_look` | Opens the page on desktop and phone, measures what is painted, names unfinished work (colliding lines, jammed text, cut-off controls), returns pictures |
 | Stress | `stress` | `antislop_stress` | 320 to 1920px, long words, text at 200% |
-| Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro |
-| Learn | `rules` | `antislop_rules`, `antislop_guide` | 64 rules with why, fix, and when each is fine. Chapters on craft, copy, product and AI interfaces, critique |
+| Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro, SwiftUI |
+| Learn | `rules` | `antislop_rules`, `antislop_guide` | 87 rules with why, fix, and when each is fine. Chapters on craft, motion, UX, copy, product and AI interfaces, Apple platforms, critique |
 | Remember | `log` | `antislop_log` | Your next page is not dealt what the last one used |
+| Improve | `calibrate`, `lesson` | prompt `improve` | Measures what your current model does by habit and steers away from that |
 
 Nothing is banned. A tell is a weak signal alone, so each has a weight and a page is flagged when they pile up. Keep one on purpose by saying why beside it:
 
@@ -70,6 +77,16 @@ Nothing is banned. A tell is a weak signal alone, so each has a weight and a pag
 ```
 
 Only the floor cannot be argued with: contrast, keyboard, phone width, reduced motion, text that exists without scripts.
+
+## It should not hold a better model back
+
+Rules record the habits of the model they were written for. So the kit measures yours:
+
+```bash
+npx github:MrChartist/anti-slop-design-pr calibrate --briefs
+```
+
+Build those pages plainly, run `calibrate` on the folder, and the deal steers away from what your model does unprompted and names the rules it no longer needs. A change to the kit stays only if pages made with it win a blind comparison; a tie means it goes. The loop is a skill of its own: [anti-slop-improve](skills/anti-slop-improve/SKILL.md).
 
 ## Does it work?
 
@@ -83,7 +100,7 @@ It cannot see everything. During testing `look` passed a page while a drawing on
 
 ## Where it comes from
 
-Ten public design skills, read closely and rewritten: impeccable, taste-skill, hallmark, no-slop-design, no-slop-ui, design-anti-slop, ui-ux-pro-max, affectui, Emil Kowalski's skills and Anthropic's frontend-design. What was taken from each, and what was refused: [docs/SOURCES.md](docs/SOURCES.md). Where they contradict each other and what was decided: [conflicts.md](skills/anti-slop-design-pro/references/conflicts.md).
+Twenty-eight public design skills, studied and rewritten rather than copied, and the published colours and motion values of seven company systems. What was taken from each, and what was refused: [docs/SOURCES.md](docs/SOURCES.md). Where they contradict each other and what was decided: [conflicts.md](skills/anti-slop-design-pro/references/conflicts.md).
 
 ## Work on it
 
@@ -91,6 +108,6 @@ Ten public design skills, read closely and rewritten: impeccable, taste-skill, h
 npm ci && npm run build && npm test
 ```
 
-Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`. The reference pages and the MCP bundle are built from the engine; the tests fail if the pages are out of date.
+Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
 
 MIT. Credits in [NOTICE.md](NOTICE.md).

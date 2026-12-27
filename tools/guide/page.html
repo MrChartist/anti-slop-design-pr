@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-slop design pro: the guide</title>
+<meta name="description" content="Colour, type, buttons, navigation, forms, blocks, motion and UX, each shown working, in any look you pick.">
+<!-- antislop-allow: count-up — the motion chapter shows the lazy version on purpose, beside the better one -->
+<!-- antislop-allow: hover-lift — shown as the lazy example in the motion chapter -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style id="wear"></style>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<a class="g-skip" href="#colour">Skip to the guide</a>
+<header class="g-top" id="top">
+  <div class="g-say">
+    <h1>Pick a look and this whole guide puts it on.</h1>
+    <p>How to make interfaces that do not look generated: colour, fonts, buttons, navbar, forms, blocks, motion and UX. Everything below works, and everything below wears what you choose here.</p>
+  </div>
+  <div class="g-racks">
+    <div><h2>Our own</h2><ul id="own" class="g-rack"></ul></div>
+    <div><h2>Company systems</h2><ul id="houses" class="g-rack"></ul></div>
+  </div>
+</header>
+
+<div class="g-bar" id="bar">
+  <nav aria-label="Chapters"><ul>
+    <li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#forms">Forms</a></li><li><a href="#blocks">Blocks</a></li><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li>
+  </ul></nav>
+  <details class="g-tune" id="tune"><summary><span id="worn">Look</span></summary>
+    <form class="g-dials" aria-label="Change the look">
+      <label>Hue <output id="hue-out"></output><input type="range" id="d-hue" min="0" max="359" step="1"></label>
+      <label>How many colours<select id="d-colours"></select></label>
+      <label>Ground<select id="d-ground"></select></label>
+      <label>Font<select id="d-voice"></select></label>
+      <label>Corners<select id="d-shape"></select></label>
+      <div class="g-out"><button type="button" id="roll">Deal me another</button><button type="button" id="copy-css">Copy the tokens</button><button type="button" id="copy-cmd">Copy the command</button></div>
+      <p id="cmd" class="g-cmd"></p>
+    </form>
+  </details>
+</div>
+
+<main>
+<section class="g-chapter" id="colour">
+  <header><h2>Colour</h2><p>First how many, then what each one is for. A colour belongs to a kind of thing, everywhere it appears.</p></header>
+  <div id="palette" class="g-palette"></div>
+  <h3>One colour or five: both are right somewhere</h3>
+  <p class="g-lead">The same notice in the look you are wearing, with each number of colours. Pick one and the whole guide follows.</p>
+  <ul id="schemes" class="g-schemes"></ul>
+  <div class="g-rules g-three">
+    <div><h3>Use them large</h3><p>Three colours as three big shapes is a design. The same three as dots, tags and thin borders is a dashboard template.</p></div>
+    <div><h3>Vary the lightness</h3><p>Five hues at one lightness is a colour picker. One nearly black, one nearly white, one very bright and two between is a palette.</p></div>
+    <div><h3>Never alone</h3><p>Every colour that means something also has its name, a shape or a place. One in twelve men cannot tell your red from your green.</p></div>
+  </div>
+</section>
+
+<section class="g-chapter" id="fonts">
+  <header><h2>Fonts</h2><p>Pick by how the page should speak, then test it on your real words. Press a line to have the guide speak in it.</p></header>
+  <ul id="voices" class="g-voices"></ul>
+  <div class="g-rules g-three">
+    <div><h3>Set it large or set it small</h3><p>On a page that persuades, the biggest type is at least five times the text. In a tool, two times is plenty, and weight does the ranking.</p></div>
+    <div><h3>Check your own characters</h3><p>₹ € £, accents, a second script, and figures that line up: 1,111 above 8,888. A face can be lovely and fail all four.</p></div>
+    <div><h3>45 to 75 characters</h3><p>Long lines lose the reader on the way back. Longer lines need more space between them; very large type needs less.</p></div>
+  </div>
+</section>
+
+<!--PARTS-->
+
+<section class="g-chapter" id="motion">
+  <header><h2>Motion</h2><p>Motion is an answer: did it hear me, where did this come from, what changed. On the left the version everybody gets. On the right one that answers.</p></header>
+  <div class="g-speed" role="group" aria-label="Speed of everything below"><span>Watch at</span><button type="button" aria-pressed="true" data-speed="1">full speed</button><button type="button" aria-pressed="false" data-speed="0.25">a quarter</button><button type="button" aria-pressed="false" data-speed="0.1">a tenth</button></div>
+  <div id="pairs" class="g-pairs"></div>
+  <h3>Half done by</h3>
+  <p class="g-lead">Length is the wrong number. What a person feels is when the move is half done. All of these take 300ms.</p>
+  <div id="race" class="g-race"></div>
+  <button type="button" class="g-go" id="run-race">Run them together</button>
+</section>
+
+<section class="g-chapter" id="ux">
+  <header><h2>UX</h2><p>Looks are judged in a second. This is judged for the rest of the year. Try both sides.</p></header>
+  <div id="ux-pairs" class="g-pairs"></div>
+  <h3>Test it in ten minutes</h3>
+  <ul class="g-checks">
+    <li><label><input type="checkbox"><span><b>Five seconds.</b> Show someone the first screen, hide it, ask what it is and what they would do.</span></label></li>
+    <li><label><input type="checkbox"><span><b>One task.</b> Give the job in their words, say nothing, count the wrong turns.</span></label></li>
+    <li><label><input type="checkbox"><span><b>A bad day.</b> One hand, sunlight, slow network, wrong password, a long name.</span></label></li>
+    <li><label><input type="checkbox"><span><b>The return.</b> Close it half way. Come back. Is everything there?</span></label></li>
+    <li><label><input type="checkbox"><span><b>The removal.</b> Take one thing off each screen. If nobody notices, leave it off.</span></label></li>
+  </ul>
+</section>
+
+<section class="g-chapter" id="company">
+  <header><h2>Borrowing from a company</h2><p>Take the grammar: colour, type, corners, motion. Never the logo, the name, the words or the page.</p></header>
+  <div id="lore" class="g-lore"></div>
+</section>
+</main>
+<footer class="g-end"><p>Everything here comes from one place. Ask your agent to use it, or run it yourself:</p><p class="g-cmd">npx github:MrChartist/anti-slop-design-pr direct "what you are making, for whom, and what they come to do"</p></footer>
+<p id="told" class="g-told" role="status"></p>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

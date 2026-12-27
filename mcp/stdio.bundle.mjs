@@ -24845,7 +24845,7 @@ function direct(b, log = [], habits = null) {
     const move = pins.move ? pinned(MOVES, pins.move, "move") : pick2(moves, "move", taken.move, (m) => m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0);
     roll(`finish${i}`);
     const motion = pick2(MOTION.filter((m) => m.modes.includes(mode)), "motion", taken.motion, (m) => m.id === "scrubbed" && move.id !== "same-object" && move.id !== "type-acts" ? -9 : 0);
-    const shape = pick2(SHAPES, "shape", taken.shape, (s) => mode === "operate" && ["tool", "eased"].includes(s.id) ? 2 : 0);
+    const shape = pins.shape ? pinned(SHAPES, pins.shape, "shape") : pick2(SHAPES, "shape", taken.shape, (s) => mode === "operate" && ["tool", "eased"].includes(s.id) ? 2 : 0);
     roll(`hue${i}`);
     let hue = pins.hue;
     if (hue === void 0) {
@@ -25792,7 +25792,8 @@ var GUIDES = {
   critique: ["references/critique.md", "How to judge a page that already passes."],
   conflicts: ["references/conflicts.md", "Where good sources disagree, and what each rule does when overdone."],
   tells: ["references/tells.md", "Every rule with its reason, fix and exception."],
-  hand: ["references/hand.md", "All voices, grounds, compositions and moves."]
+  hand: ["references/hand.md", "All voices, grounds, compositions and moves."],
+  improve: ["../anti-slop-improve/SKILL.md", "Keeping the kit ahead of the model that uses it: calibrate, change one thing, prove it blind."]
 };
 var cache = {};
 var guide = (k) => cache[k] ??= readFileSync3(new URL(GUIDES[k][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
@@ -25818,7 +25819,7 @@ var Brief = {
 };
 function createServer({ local = false, project: project2 } = {}) {
   const server = new McpServer({ name: "anti-slop-design-pro", version: "1.0.0" }, {
-    instructions: "Design direction and checks for anything a person will look at. New page: antislop_guide workflow, then antislop_direct, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. Two looks to avoid: the generated default, and the cream-serif-terracotta costume that replaced it. The person's own wishes beat every rule here except the floor."
+    instructions: "Design direction and checks for anything a person will look at. New page: antislop_guide workflow, then antislop_direct, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. If you can see a direction further from the ordinary than those dealt, use it; the rules record old habits, not a limit. Two looks to avoid: the generated default, and the cream-serif-terracotta costume that replaced it. The person's own wishes beat every rule here except the floor."
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
   server.registerTool("antislop_direct", {
@@ -25941,6 +25942,13 @@ Read antislop_guide chapter "workflow" and follow it. List the real material fir
     async ({ target }) => ({ messages: [{ role: "user", content: { type: "text", text: `Critique this: ${target}
 
 Read antislop_guide chapter "critique". ${local ? "Open it with antislop_look and judge the pictures before the report." : "Check any code with antislop_lint."} Name the deepest problem first (idea, structure, surface or finish), then at most five changes in the order you would make them. Do not change anything yet.` } }] })
+  );
+  server.registerPrompt(
+    "improve",
+    { title: "Improve the kit for this model", description: "Measure this model\u2019s habits, change one thing, keep it only if it wins blind.", argsSchema: object({ problem: string2().optional().describe("What has been going wrong, if you know") }) },
+    async ({ problem }) => ({ messages: [{ role: "user", content: { type: "text", text: `Improve the anti-slop kit for the model you are.${problem ? ` What has been going wrong: ${problem}` : ""}
+
+Read antislop_guide chapter "improve" and follow it. Change one thing, prove it on briefs you did not use to find it, judged by someone who does not know which is which, and keep it only if it wins. Report the losses too.` } }] })
   );
   return server;
 }
@@ -26398,10 +26406,15 @@ async function readBehind({ png, boxes, top }) {
   c.height = img.height;
   const cx = c.getContext("2d", { willReadFrequently: true });
   cx.drawImage(img, 0, 0);
-  return boxes.map(([x, y, w, h]) => {
+  const all3 = cx.getImageData(0, 0, c.width, c.height).data, W = c.width;
+  return boxes.map((box) => {
+    const [x, y, w, h] = [Math.max(0, Math.round(box[0])), box[1], Math.max(1, Math.round(box[2])), Math.max(1, Math.round(box[3]))];
     if (y - top + h > img.height || y < top) return null;
-    const d = cx.getImageData(x, y - top, w, h).data, n = d.length / 4, step = Math.max(1, Math.floor(n / 160)), px2 = [];
-    for (let i = 0; i < n; i += step) px2.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+    const y0 = Math.max(0, Math.round(y - top)), n = w * h, step = Math.max(1, Math.floor(n / (boxes.length > 500 ? 30 : 160))), px2 = [];
+    for (let i = 0; i < n; i += step) {
+      const k = ((y0 + Math.floor(i / w)) * W + x + i % w) * 4;
+      if (k + 2 < all3.length) px2.push([all3[k], all3[k + 1], all3[k + 2]]);
+    }
     return px2;
   });
 }
@@ -26543,6 +26556,28 @@ function judge(m, phone, bare) {
   for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
   if (m.transAll >= 5) hit("transition-all", void 0, m.transAll);
   return out;
+}
+function halfDone({ prop, dur, delay, ease }) {
+  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at = (l, i) => l[i % l.length];
+  let worst = 0;
+  cut(prop).forEach((p, i) => {
+    if (!/^(?:all|transform|translate|scale|rotate|opacity|background|background-color|color|box-shadow|border-color|filter)$/.test(p)) return;
+    const d = time3(at(D, i)), e = at(E, i);
+    if (!d) return;
+    let t2 = 0.5, m;
+    if (m = /cubic-bezier\(([^)]+)\)/.exec(e)) {
+      const [x1, y1, x2, y2] = m[1].split(",").map(Number), f3 = (a, b, u) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+      for (let u = 0; u <= 1; u += 5e-3) if (f3(y1, y2, u) >= 0.5) {
+        t2 = f3(x1, x2, u);
+        break;
+      }
+    } else if (m = /linear\((.+)\)/.exec(e)) {
+      const v = m[1].split(",").map((x) => parseFloat(x)), k = v.findIndex((x) => x >= 0.5);
+      if (k > 0) t2 = (k - 1 + (0.5 - v[k - 1]) / (v[k] - v[k - 1])) / (v.length - 1);
+    } else t2 = { ease: 0.29, "ease-in": 0.68, "ease-out": 0.32, "ease-in-out": 0.5 }[e] ?? 0.5;
+    worst = Math.max(worst, Math.max(0, time3(at(W, i))) + d * t2);
+  });
+  return Math.round(worst);
 }
 function fingerprint(m) {
   const page = ok(m.page);
@@ -26864,6 +26899,9 @@ async function look(target, { out, allow = {}, timeout = 3e4 } = {}) {
         }
         return { all: all3, unseen };
       }).catch(() => null);
+      const list = await page.evaluate(() => [...document.querySelectorAll("a,button,[role=button],summary,input,select")].slice(0, 400).map((e) => [e, getComputedStyle(e)]).filter(([e, s]) => s.transitionDuration !== "0s" && e.getBoundingClientRect().width > 8).map(([e, s]) => ({ n: (e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).trim().replace(/\s+/g, " ").slice(0, 28), prop: s.transitionProperty, dur: s.transitionDuration, delay: s.transitionDelay, ease: s.transitionTimingFunction }))).catch(() => []);
+      const late = list.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms);
+      if (late.length) faults.push(`${late.length === 1 ? "a control answers" : `${late.length} controls answer`} late: \u201C${late[0].n}\u201D is only half way after ${late[0].ms}ms. Aim for 70; start fast and land softly`);
       await ctx.close();
       return r;
     };

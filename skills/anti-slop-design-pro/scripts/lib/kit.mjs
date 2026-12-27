@@ -20,6 +20,7 @@ export function init(cwd = process.cwd(), parts = ['skill', 'agents', 'config'])
     const to = join(cwd, '.claude/skills/anti-slop-design-pro');
     if (resolve(to) === SKILL_DIR || SKILL_DIR.startsWith(resolve(to) + sep)) done.push('kept     .claude/skills/anti-slop-design-pro (this copy)');
     else { cpSync(SKILL_DIR, to, { recursive: true, filter: (s) => !/node_modules|\.antislop/.test(s.slice(SKILL_DIR.length)) }); done.push('wrote    .claude/skills/anti-slop-design-pro/'); }
+    const more = join(SKILL_DIR, '../anti-slop-improve'), at = join(cwd, '.claude/skills/anti-slop-improve'); if (existsSync(more) && resolve(more) !== resolve(at)) { cpSync(more, at, { recursive: true }); done.push('wrote    .claude/skills/anti-slop-improve/'); }
   }
   if (parts.includes('agents')) {
     const p = join(cwd, 'AGENTS.md'); const block = `${OPEN}\n${asset('agents.md').trim()}\n${CLOSE}`; const was = existsSync(p) ? readFileSync(p, 'utf8') : '';

@@ -19,7 +19,7 @@ const HELP = `antislop <command>
       --mode ${Object.keys(MODES).join('|')}
       --material ${MATERIALS.join(',')}     what really exists, most important first
       --tags a,b  --round n  --count 1-5
-      --pin voice=…,ground=…,composition=…,move=…,hue=0-360,accent=0-360
+      --pin voice=…,ground=…,composition=…,move=…,shape=…,hue=0-360,accent=0-360
       --colours one|pair|neighbours|chord|full     how many colours the page has; dealt when left out
       --house ${HOUSES.map((h) => h.id).join('|')}
                           in that company’s system: its colours, type, corners and motion.

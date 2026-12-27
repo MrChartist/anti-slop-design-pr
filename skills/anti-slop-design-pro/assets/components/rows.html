@@ -1,0 +1,115 @@
+<!--
+id: rows
+title: Rows you can work through
+use: a list of things people scan, pick several of, and act on: finds, orders, people, files
+not: things that must be compared across many numbers; use a table
+motion: the heading turns into the action bar in place, 150ms, so nothing is covered; when a row goes the others close the gap
+keys: Tab walks through; Space ticks a row, Shift with a click ticks everything between; Escape clears the ticks; focus lands on the next row after one is removed
+-->
+<style>
+.c-rows{container-type:inline-size;max-width:56rem}
+.c-rows button{min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-control);background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit;font:inherit;font-weight:650;overflow-wrap:anywhere;cursor:pointer;transition:scale var(--t-press) var(--ease-out)}
+.c-rows button:active{scale:.97}
+.c-rows button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (hover:hover){.c-rows button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}}
+.c-rows .head{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);min-height:60px;padding:var(--space-1) var(--space-2) var(--space-1) 0;background:var(--ground);color:var(--ink);transition:background-color 150ms,color 150ms}
+.c-rows .head label{display:flex;align-items:center;gap:0;min-height:44px;margin-right:auto;font-weight:650;line-height:1.2;cursor:pointer}
+/* One tick, drawn once: in the heading, and in every picture, on one line down the page. */
+.c-rows .head input,.c-rows .pic::before{appearance:none;flex:none;box-sizing:border-box;width:var(--b);height:var(--b);margin:0 var(--space-2);border:2px solid currentColor;border-radius:min(var(--radius-control),4px);background:none}
+.c-rows .head input{color:inherit;cursor:pointer}
+.c-rows .head input:is(:checked,:indeterminate),.c-rows .pic:has(:checked)::before{background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,18% 52%,40% 76%,84% 30%,74% 20%,40% 56%,28% 42%,18% 52%,0 0)}
+.c-rows .head input:indeterminate{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,22% 42%,22% 58%,78% 58%,78% 42%,22% 42%,0 0)}
+.c-rows .head input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-rows .head .act{display:none;gap:var(--space-1)}
+.c-rows .head .act button{padding:0 var(--space-2)}
+.c-rows.some .head{background:var(--ink);color:var(--ground)}
+.c-rows.some .act{display:flex;transition:opacity 150ms var(--ease-out),translate 150ms var(--ease-out)}
+@starting-style{.c-rows.some .act{opacity:0;translate:12px 0}}
+.c-rows.some .undo,.c-rows.none .head label,.c-rows.none li,.c-rows .undo:empty{display:none}
+.c-rows .undo{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);padding-left:var(--space-2)}
+.c-rows{--p:6.25rem;--b:20px}
+.c-rows ul{list-style:none;margin:0;padding:0}
+.c-rows li{position:relative;display:grid;grid-template-columns:var(--p) minmax(0,1fr);background:var(--ground);color:var(--ink)}
+.c-rows li:has(:checked){background:var(--ink);color:var(--ground)}
+.c-rows li:has(:checked) .txt p{color:inherit!important}
+.c-rows .pic{--w:var(--color-1,var(--accent));--on:var(--color-1-ink,var(--accent-ink));position:relative;display:flex;align-items:center;min-height:4.75rem;background:var(--w);color:var(--on)}
+.c-rows .r12{--w:var(--color-2,var(--field));--on:var(--color-2-ink,var(--field-ink))}
+.c-rows .r40{--w:var(--color-3,var(--surface));--on:var(--color-3-ink,var(--ink))}
+.c-rows .pic svg{flex:1;min-width:0;height:3.75rem;margin-right:var(--space-1);fill:currentColor;stroke:none}
+.c-rows .pic .q{fill:color-mix(in srgb,var(--on) 45%,var(--w))}
+.c-rows .pic .s{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.c-rows .pic input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.c-rows .pic::before{content:""}
+.c-rows .pic:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px;z-index:1}
+.c-rows .txt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:0 var(--space-3);align-items:center;padding:var(--space-2) var(--space-1) var(--space-2) var(--space-3)}
+.c-rows .txt>:is(h3,p:not(.left)){grid-column:1/-1}
+.c-rows .txt>:is(.left,button){margin-top:var(--space-1)}
+.c-rows h3{margin:0;font:inherit;font-weight:650;line-height:1.3;overflow-wrap:anywhere;text-wrap:pretty}
+.c-rows p{margin:0}
+.c-rows .txt p{color:var(--muted);font-size:var(--text-1)}
+.c-rows .left{color:var(--ink)!important;font-variant-numeric:tabular-nums}
+.c-rows .left.soon{color:var(--wrong)!important;font-weight:650}
+@container (min-width:34rem){.c-rows .head label{font-size:var(--text-3)}.c-rows .head input{margin-right:calc(var(--p) + var(--space-3) - var(--b) - var(--space-2))}.c-rows .head .act button{padding:0 var(--space-3)}.c-rows .txt{grid-template-columns:minmax(0,1fr) 7rem auto;padding-right:var(--space-2)}.c-rows .txt>:is(h3,p:not(.left)){grid-column:1}.c-rows .txt>:is(.left,button){grid-row:1/3;margin:0}.c-rows .left{grid-column:2;font-size:inherit!important}.c-rows .txt button{grid-column:3}}
+.c-rows .bare{display:none;grid-template-columns:minmax(0,1fr);gap:var(--space-3);justify-items:start;padding-bottom:var(--space-4)}
+.c-rows.none .bare{display:grid}
+.c-rows .bare svg{width:100%;height:auto;color:var(--ink)}
+.c-rows .bare p{max-width:44ch}
+.c-rows .bare b{display:block;font:var(--display-weight) var(--text-3)/1.2 var(--font-display);font-stretch:var(--display-stretch)}
+.c-rows .bare button{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.c-rows .bare button:focus-visible{outline-color:var(--ink)}
+.c-rows .demo{display:flex;flex-wrap:wrap;gap:var(--space-1);align-items:center;margin-top:var(--space-3);color:var(--muted);font-size:var(--text-1)}
+.c-rows .demo button{box-shadow:none;text-decoration:underline;padding:0 var(--space-1);font-weight:400}
+@media (prefers-reduced-motion:reduce){.c-rows .head,.c-rows button,.c-rows.some .act{transition:none}}
+</style>
+<section class="c-rows" aria-label="Lost property">
+  <div class="head">
+    <label><input type="checkbox"><span></span></label>
+    <div class="act"><button type="button" data-do="Handed back">Hand back</button><button type="button" data-do="Given to the charity shop">Give away</button></div>
+    <div class="undo" role="status"></div>
+  </div>
+  <ul></ul>
+  <div class="bare">
+    <svg viewBox="0 0 560 96" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M0 74H560M24 74v22M536 74v22"/><g stroke-width="1.6" stroke-dasharray="4 4"><path d="M7 25V46Q7 56 32 56T57 46V25M5 21A27 10 0 0 1 59 21A27 10 0 0 1 5 21" transform="translate(66 16)"/><path d="M9 8H25V37Q34 39 35 50V55H9Z" transform="translate(236 17)"/><path d="M32 8H46V37Q56 39 57 50V55H36" transform="translate(236 17)"/><path d="M20 44V29Q9 27 9 20Q10 14 16 17L22 23V18Q22 6 33.500 6T45 18V44ZM18 47H47V58H18Z" transform="translate(410 14)"/></g></svg>
+    <p><b>Nothing is waiting to be claimed</b>Things handed in by drivers appear here the same evening, and stay for 28 days.</p>
+    <button type="button" data-fill="1">Write in the first one</button>
+  </div>
+  <p class="demo">See it with <button type="button" data-fill="6">six things</button><button type="button" data-fill="1">one</button><button type="button" data-fill="0">none</button></p>
+</section>
+<script type="module">
+// route, days left, name, where, drawing. The colour is the bus route, and the route is also in the words.
+const finds = [
+  [12, 1, 'Black umbrella with a duck’s head for a handle', 'Upstairs, front seat', '<path d="M6 33A26 24 0 0 1 58 33Q53.500 28 49.500 33Q45 28 40.500 33Q36 28 32 33Q28 28 23.500 33Q19 28 14.500 33Q10.500 28 6 33Z"/><path class="s" d="M32 6V50Q32 57 25.500 57T19 51"/>'],
+  [40, 3, 'Trumpet, no case', 'Luggage rack', '<path d="M40 25.500Q53 24 60 13V41Q53 30 40 28.500Z"/><path class="s" d="M5 27H42M9 23v8M20 27Q12 27 12 35T20 43H38Q45 43 45 35T38 27"/><path class="s" d="M22 17V46M29 17V46M36 17V46"/>'],
+  [7, 9, 'Navy school blazer, age 9 to 10, name tape reads K. Thistlewood-Adeyemi', 'On the floor by the back door', '<path d="M23 8L10 15L5 50H14L16 30V57H48V30L50 50H59L54 15L41 8L32 24Z"/><path class="q" d="M23 8L32 24L41 8L46 11L32 38L18 11Z"/><path class="q" d="M37 41h7v3h-7z"/>'],
+  [12, 14, 'One red mitten', 'Down the side of a seat', '<path d="M20 44V29Q9 27 9 20Q10 14 16 17L22 23V18Q22 6 33.500 6T45 18V44Z"/><path class="q" d="M18 47H47V58H18Z"/>'],
+  [40, 20, 'Cake tin, still with cake', 'Priority seat', '<path d="M7 25V46Q7 56 32 56T57 46V25Q57 34 32 34T7 25Z"/><ellipse class="q" cx="32" cy="21" rx="27" ry="10"/><path d="M27 17h10v5H27z"/>'],
+  [7, 26, 'Child’s wellingtons, green', 'Pushchair space', '<path d="M9 8H25V37Q34 39 35 50V55H9Z"/><path class="q" d="M32 8H46V37Q56 39 57 50V55H38V50Q37 40 32 37Z"/>'],
+];
+for (const root of document.querySelectorAll('.c-rows')) {
+  const ul = root.querySelector('ul'), all = root.querySelector('.head input'), label = root.querySelector('.head label span'), undo = root.querySelector('.undo'), rows = () => [...ul.children], ticked = () => rows().filter((r) => r.querySelector('input').checked);
+  let last;
+  const row = ([bus, days, name, where, art], i) => `<li data-i="${i}"><div class="pic r${bus}"><svg viewBox="0 0 64 64" aria-hidden="true">${art}</svg><input type="checkbox" aria-label="Choose: ${name}"></div><div class="txt"><h3>${name}</h3><p>Route ${bus}. ${where}</p><p class="left${days < 2 ? ' soon' : ''}">${days} day${days > 1 ? 's' : ''} left</p><button type="button" data-one aria-label="Hand back: ${name}">Hand back</button></div></li>`;
+  const count = () => { const n = rows().length, k = ticked().length; label.textContent = k ? `${k} chosen` : n > 1 ? `${n} things to hand back` : 'One thing to hand back'; all.checked = k > 0 && k === n; all.indeterminate = k > 0 && k < n; all.ariaLabel = k ? `${k} of ${n} chosen, choose none` : `Choose all ${n}`; root.classList.toggle('some', k > 0); root.classList.toggle('none', !n); };
+  // Measure, change, measure, play the difference.
+  const reflow = (change) => { const from = new Map(rows().map((r) => [r, r.getBoundingClientRect().top])); change(); count(); const t = parseFloat(getComputedStyle(root).getPropertyValue('--t-panel')); if (t) for (const [r, y] of from) { const d = y - r.getBoundingClientRect().top; if (d && r.isConnected) r.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: t, easing: getComputedStyle(root).getPropertyValue('--ease-out') }); } };
+  const remove = (gone, how) => {
+    const before = rows(), next = before.slice(before.indexOf(gone[0])).find((r) => !gone.includes(r)) || before.findLast((r) => !gone.includes(r));
+    reflow(() => gone.forEach((r) => { r.querySelector('input').checked = false; r.remove(); }));
+    undo.innerHTML = `<span>${how}: ${gone.length > 1 ? `${gone.length} things` : gone[0].querySelector('h3').textContent}</span><button type="button">Undo</button>`;
+    undo.lastChild.onclick = () => { reflow(() => { ul.replaceChildren(...before); undo.textContent = ''; }); gone[0].querySelector('button').focus(); };
+    (next?.querySelector('button') || undo.lastChild).focus({ preventScroll: true });
+    root.dispatchEvent(new CustomEvent('done', { bubbles: true, detail: { how, items: gone.map((r) => r.dataset.i) } }));
+  };
+  const fill = (n) => { ul.innerHTML = finds.slice(0, n).map(row).join(''); undo.textContent = ''; last = null; count(); };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), r = e.target.closest('li');
+    if (e.target.matches('li input')) { const l = rows(); if (e.shiftKey && l.includes(last)) { const [a, z] = [l.indexOf(last), l.indexOf(r)].sort((x, y) => x - y); l.slice(a, z + 1).forEach((x) => { x.querySelector('input').checked = e.target.checked; }); } last = r; undo.textContent = ''; count(); }
+    else if (b?.dataset.fill) { fill(+b.dataset.fill); if (!b.checkVisibility()) ul.querySelector('button').focus(); }
+    else if (b?.dataset.do) remove(ticked(), b.dataset.do);
+    else if (b && 'one' in b.dataset) remove([r], 'Handed back');
+  });
+  all.addEventListener('change', () => { const on = !root.classList.contains('some'); rows().forEach((r) => { r.querySelector('input').checked = on; }); undo.textContent = ''; count(); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ticked().length) { const back = document.activeElement.closest('.act'); rows().forEach((r) => { r.querySelector('input').checked = false; }); count(); if (back) all.focus(); } });
+  fill(6);
+}
+</script>

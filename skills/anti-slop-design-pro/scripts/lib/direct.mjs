@@ -38,7 +38,7 @@ export const MOTION = [
   { id: 'scrubbed', modes: ['experience', 'persuade'], say: 'One held stage where scroll drives a real transformation, reversible, with a static equivalent.' },
 ];
 
-const SHAPES = [
+export const SHAPES = [
   { id: 'square', r1: '0px', r2: '0px', border: '0', base: 5 },
   { id: 'eased', r1: '3px', r2: '5px', border: '0', base: 4 },
   { id: 'tool', r1: '5px', r2: '8px', border: '1px', base: 4 },
@@ -162,7 +162,7 @@ export function direct(b, log = [], habits = null) {
       : pick(moves, 'move', taken.move, (m) => (m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0));
     roll(`finish${i}`);
     const motion = pick(MOTION.filter((m) => m.modes.includes(mode)), 'motion', taken.motion, (m) => (m.id === 'scrubbed' && move.id !== 'same-object' && move.id !== 'type-acts' ? -9 : 0));
-    const shape = pick(SHAPES, 'shape', taken.shape, (s) => (mode === 'operate' && ['tool', 'eased'].includes(s.id) ? 2 : 0));
+    const shape = pins.shape ? pinned(SHAPES, pins.shape, 'shape') : pick(SHAPES, 'shape', taken.shape, (s) => (mode === 'operate' && ['tool', 'eased'].includes(s.id) ? 2 : 0));
 
     roll(`hue${i}`);
     let hue = pins.hue;

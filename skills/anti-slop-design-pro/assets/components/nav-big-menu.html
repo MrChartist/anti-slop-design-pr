@@ -1,0 +1,126 @@
+<!--
+id: nav-big-menu
+title: A big menu, one panel that changes
+use: a site with much to offer: a shop, a college, a council
+not: fewer than a dozen places to go; a plain bar shows them all
+motion: unrolls from under the bar in 220ms; switching keeps it open, and only its lower edge moves
+keys: Enter or Space opens; Left and Right walk along the bar; Down goes in; Tab runs through in reading order; Escape closes and returns
+-->
+<style>
+@property --c-big-h{syntax:"<length>";inherits:true;initial-value:0px}
+.c-big{container-type:inline-size;position:relative;display:flex;flex-direction:column;height:32rem;overflow:hidden;background:var(--ground);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.c-big :is(ul,ol){list-style:none;margin:0;padding:0}
+.c-big nav{--at:0;position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--space-4);padding:var(--space-1) var(--space-3) 0;background:var(--surface);transition:--c-big-h var(--t-panel) var(--ease-out)}
+.c-big .name{display:flex;align-items:center;min-height:44px;font:max(var(--display-weight),600) var(--text-3)/1.05 var(--font-display);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none}
+.c-big .top{display:flex;flex-wrap:wrap;margin-inline:calc(var(--space-2) * -1)}
+.c-big .top>li>:is(a,button){position:relative;display:flex;align-items:center;gap:.45em;min-height:44px;padding:0 var(--space-2);border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.c-big .top button::after{content:"";width:.45em;height:.45em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.15em;transition:rotate var(--t-small) var(--ease-out),translate var(--t-small) var(--ease-out)}
+.c-big .top [aria-expanded=true]::after{rotate:225deg;translate:0 .15em}
+.c-big .top [aria-expanded=true]{background:var(--ink);color:var(--surface)}
+.c-big .sec{position:absolute;top:100%;left:0;right:0;max-height:calc(32rem - 100%);overflow:hidden auto;overscroll-behavior:contain;background:var(--ground);visibility:hidden;clip-path:inset(0 0 calc(100% - var(--c-big-h)));transition:visibility 0s var(--t-panel)}
+.c-big .sec.on{z-index:1;visibility:visible;transition-delay:0s}
+.c-big .veil{position:absolute;inset:0;z-index:1;background:var(--ink);opacity:0;pointer-events:none;transition:opacity var(--t-small)}
+.c-big nav:has(.sec.on)+.veil{opacity:.35;pointer-events:auto}
+.c-big :focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+.c-big .sec h3{margin:0;font:var(--display-weight) var(--text-3)/1.1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-big .sec a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+@media (hover:hover){.c-big .top>li>:not([aria-expanded=true]):hover{background:var(--field);color:var(--field-ink)}.c-big :is(.sec a,.name):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}}
+/* Plants, from the brightest place to the darkest. The four grounds are one colour with its light turned down. */
+.c-big .light>li{min-width:0;padding:var(--space-4) var(--space-3) var(--space-3);background:var(--field);color:var(--field-ink)}
+.c-big .light p{margin:var(--space-1) 0 var(--space-2);font-size:var(--text-1);line-height:1.35}
+@supports (color:oklch(from red l c h)){
+.c-big .light>li{--c:var(--color-1,var(--field));background:oklch(from var(--c) var(--l) calc(c * var(--k)) h);color:oklch(from var(--c) var(--i) calc(c * .25) h)}
+.c-big .light>:nth-child(1){--l:.95;--k:.35;--i:.2}
+.c-big .light>:nth-child(2){--l:.82;--k:.65;--i:.2}
+.c-big .light>:nth-child(3){--l:.45;--k:.6;--i:.98}
+.c-big .light>:nth-child(4){--l:.25;--k:.35;--i:.98}
+}
+.c-big .goods{display:grid;gap:var(--space-4);padding:var(--space-4) var(--space-3)}
+.c-big .goods ul{margin-top:var(--space-1)}
+.c-big .goods li a{gap:.6em;justify-content:space-between;border-top:1px solid var(--line)}
+.c-big .goods span{color:var(--muted);font-size:var(--text-1);text-align:right}
+.c-big .year{padding:var(--space-4) var(--space-3)}
+.c-big .year ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:var(--space-3)}
+.c-big .year li a{flex-direction:column;align-items:flex-start;justify-content:center;height:100%;min-height:72px;padding:var(--space-2);background:var(--surface);color:var(--ink);font-weight:650;line-height:1.25}
+.c-big .year small{font-size:var(--text-1);font-weight:400}
+.c-big .year .now a{background:var(--accent);color:var(--accent-ink)}
+.c-big .page{flex:1;padding:var(--space-5) var(--space-3);background:var(--color-1,var(--field));color:var(--color-1-ink,var(--field-ink))}
+.c-big .page>*{margin:0 0 var(--space-3);max-width:46ch}
+.c-big .page h2{max-width:16ch}
+.c-big h2{font:var(--display-weight) calc(var(--text-4) * 1.35)/var(--display-leading) var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+@container (min-width:44rem){
+.c-big nav{padding:0 var(--space-4)}
+.c-big .top>li>:is(a,button){min-height:60px;padding:0 var(--space-3)}
+.c-big .top{margin-inline:0}
+.c-big .light{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.c-big .light>li{padding:var(--space-4)}
+.c-big .goods{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5);padding:var(--space-4)}
+.c-big .year{padding:var(--space-4)}
+.c-big .year ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c-big .page{padding:var(--space-5) var(--space-4)}
+}
+@media (prefers-reduced-motion:reduce){.c-big :is(nav,.veil,.sec,.top button::after){transition:none}}
+</style>
+<div class="c-big">
+  <nav aria-label="Main">
+    <a class="name" href="#/">Fernhill Nursery</a>
+    <ul class="top">
+      <li><button type="button" aria-expanded="false" aria-controls="c-big-plants">Plants</button>
+        <div class="sec" id="c-big-plants"><ul class="light">
+          <li><h3>Full sun</h3><p>Six hours or more of direct light</p><ul><li><a href="#/lavender">Lavender and rosemary</a></li><li><a href="#/roses">Roses</a></li><li><a href="#/tomatoes">Tomatoes and chillies</a></li><li><a href="#/sun">All 214 for sun</a></li></ul></li>
+          <li><h3>Half shade</h3><p>Sun for the morning or the evening</p><ul><li><a href="#/hydrangeas">Hydrangeas</a></li><li><a href="#/foxgloves">Foxgloves</a></li><li><a href="#/salads">Salads and herbs</a></li><li><a href="#/half">All 162 for half shade</a></li></ul></li>
+          <li><h3>Deep shade</h3><p>Under trees, or a wall facing north</p><ul><li><a href="#/ferns">Ferns</a></li><li><a href="#/hostas">Hostas</a></li><li><a href="#/ivy">Ivy and climbers</a></li><li><a href="#/shade">All 58 for shade</a></li></ul></li>
+          <li><h3>Indoors</h3><p>A step or two from the window</p><ul><li><a href="#/snake">Snake plants</a></li><li><a href="#/zz">ZZ plants</a></li><li><a href="#/lilies">Peace lilies</a></li><li><a href="#/indoor">All 73 for indoors</a></li></ul></li>
+        </ul></div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="c-big-goods">Tools</button>
+        <div class="sec" id="c-big-goods"><div class="goods">
+          <div><h3>To dig and cut</h3><ul><li><a href="#/spades">Spades and forks <span>from £18</span></a></li><li><a href="#/secateurs">Secateurs <span>from £12</span></a></li><li><a href="#/sharpen">Have yours sharpened <span>£6</span></a></li></ul></div>
+          <div><h3>To plant in</h3><ul><li><a href="#/compost">Compost without peat <span>40 litres, £9</span></a></li><li><a href="#/grit">Grit and sand <span>£5 a bag</span></a></li><li><a href="#/pots">Clay pots <span>from £2.50</span></a></li></ul></div>
+          <div><h3>To water</h3><ul><li><a href="#/cans">Cans <span>from £11</span></a></li><li><a href="#/butts">Rain barrels <span>we deliver</span></a></li><li><a href="#/hoses">Hoses and joints <span>cut to length</span></a></li></ul></div>
+        </div></div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="c-big-year">Advice</button>
+        <div class="sec" id="c-big-year"><div class="year"><h3>What to do this month, and the rest</h3><ol>
+          <li><a href="#/1">January <small>Prune apples and pears</small></a></li><li><a href="#/2">February <small>Cut back wisteria</small></a></li><li><a href="#/3">March <small>Sow tomatoes indoors</small></a></li><li><a href="#/4">April <small>Feed the roses</small></a></li><li><a href="#/5">May <small>Watch for late frost</small></a></li><li><a href="#/6">June <small>Water deeply, less often</small></a></li><li><a href="#/7">July <small>Deadhead every week</small></a></li><li><a href="#/8">August <small>Take lavender cuttings</small></a></li><li><a href="#/9">September <small>Plant spring bulbs</small></a></li><li><a href="#/10">October <small>Move shrubs and trees</small></a></li><li><a href="#/11">November <small>Lift the dahlias</small></a></li><li><a href="#/12">December <small>Mulch, then stay inside</small></a></li>
+        </ol></div></div></li>
+      <li><a href="#/visit">Visit</a></li>
+    </ul>
+  </nav>
+  <div class="veil"></div>
+  <div class="page"><h2>Four tables of ferns came in on Tuesday</h2><p>They were grown twenty miles away and have spent the winter outside, so they can go straight into the ground. Bring the size of the gap and we will find one that fills it in two summers.</p></div>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-big')) {
+  const nav = s.querySelector('nav'), tops = [...s.querySelectorAll('.top>li>:is(a,button)')], btns = tops.filter((x) => x.matches('button')), sec = (b) => b.nextElementSibling;
+  let cur = null, wait, px = 0, py = 0;
+  s.querySelector(`.year li:nth-child(${new Date().getMonth() + 1})`).classList.add('now');
+  const show = (b) => {
+    clearTimeout(wait); if (b === cur) return; cur = b;
+    for (const x of btns) { x.setAttribute('aria-expanded', x === b); sec(x).classList.toggle('on', x === b); }
+    if (b) sec(b).scrollTop = 0; nav.style.setProperty('--c-big-h', b ? `${sec(b).offsetHeight}px` : '0px');
+  };
+  new ResizeObserver(() => { if (cur) nav.style.setProperty('--c-big-h', `${sec(cur).offsetHeight}px`); }).observe(s);
+  s.querySelector('.top').addEventListener('click', (e) => { const b = e.target.closest('.top>li>button'); if (b) show(b === cur ? null : b); });
+  s.querySelector('.veil').addEventListener('click', () => show(null));
+  document.addEventListener('pointerdown', (e) => { if (cur && !s.contains(e.target)) show(null); });
+
+  // Once open, passing over another name changes the panel. A pointer on its way down into the panel only cuts
+  // across that name, so it is left alone unless it stops there.
+  nav.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return; const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+    const b = e.target.closest('.top>li>button'); if (!cur || !b || b === cur) return clearTimeout(wait);
+    clearTimeout(wait); if (dy > 0 && dy * 3 > Math.abs(dx)) wait = setTimeout(show, 220, b); else if (dx) wait = setTimeout(show, 40, b);
+  });
+  nav.addEventListener('pointerleave', () => clearTimeout(wait));
+
+  nav.addEventListener('keydown', (e) => {
+    const i = tops.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key];
+    if (e.key === 'Escape' && cur) { const b = cur; show(null); b.focus(); }
+    else if (i >= 0 && to !== undefined) { e.preventDefault(); const t = tops[(to + tops.length) % tops.length]; t.focus(); if (cur && t.matches('button')) show(t); }
+    else if (e.key === 'ArrowDown' && btns.includes(tops[i])) { e.preventDefault(); show(tops[i]); sec(tops[i]).querySelector('a').focus(); }
+  });
+  nav.addEventListener('focusout', (e) => { if (cur && e.relatedTarget && !cur.parentElement.contains(e.relatedTarget) && !tops.includes(e.relatedTarget)) show(null); });
+  // Tabbing on from the last link closes the panel behind you instead of leaving it over the page.
+  nav.addEventListener('focusin', (e) => { if (cur && tops.includes(e.target) && e.target !== cur && e.target.matches(':focus-visible') && e.target.matches('a')) show(null); });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); show(null); } }); // Demo only: real links load real pages.
+}
+</script>
