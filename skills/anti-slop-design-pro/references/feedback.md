@@ -9,7 +9,7 @@ People who are not designers are right that something is wrong and often wrong a
 | It looks AI-made, generic | default choices nobody made | name the three most default things on it and replace each with something from their world | swapping one fashion for the next |
 | Too busy | too many things at the same loudness | remove or merge; two text sizes fewer; one colour fewer | more white space round the same mess |
 | Make it clean | uneven spacing, too many edges | one spacing scale, one left edge, drop boxes and lines that only separate | grey text, thin type, hidden labels |
-| Make it modern | dated type or cramped layout | type and spacing; larger pictures | glass, dark mode, blobs |
+| Make it modern, futuristic, this looks old | it is a page with boxes on it | the way it is shown: `now.md`. The content fills the screen, controls float, things open in place, one thing can be pulled by hand | the same boxes made dark, with a blur and a glow |
 | More premium | cheap signs: crowding, many badges, stretched pictures | fewer things, better pictures, exact alignment, quieter buttons | black and gold, a thin serif |
 | More fun, friendlier | stiff words, hard corners, no movement that answers | the words first; then colour; then one thing that plays back when touched | emoji, confetti, a mascot nobody asked for |
 | More professional | they fear it will not be trusted | proof near the claim, plain words, real names, consistent parts | navy, stock handshakes |

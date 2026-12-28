@@ -27,7 +27,7 @@ Most advice pushes you from one into the next. This kit starts somewhere else: w
 
 ## How a website is made with it
 
-1. **It asks you.** What kind of site, which trade, who comes, and which looks you love: glass, soft touch, calm, loud, magazine, cinema. There is a page with every look drawn, to click on.
+1. **It asks you.** What kind of site, which trade, who comes, and which looks you love: new and a step ahead, glass, soft touch, calm, loud, magazine, cinema. There is a page with every look drawn, to click on.
 2. **It shows you who to study.** 330 trades, each with the sites everybody in it is held against, in the world and in India, and what to look at in each: TradingView, Groww and Robinhood for charts and brokers, Instamart and Blinkit for ten-minute groceries, Apple and Samsung for phones.
 3. **It researches, then writes an outline.** Every section is named by its place, `home/first`, `home/prices`, `all/nav`, with what it says, what people can do there, its states, and what changes on a phone.
 4. **It designs from your answers**, never in what you said you hate, one named section at a time.

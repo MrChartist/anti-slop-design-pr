@@ -1,0 +1,38 @@
+# New, not the older format
+
+Unless the person, the brand or an existing product says otherwise, what you make looks like it ships **next** year. The older format is not ugly, it is finished: everyone has seen it. A page can pass every check here and still be that.
+
+## The older format, so you notice it in your own work
+
+- **The box page.** A page background with panels on it, each with a title at the top left and a border. Cards beside cards. For a product: a side menu, a row of key figures, a chart in a box, a table.
+- **The printed sheet.** Thin rules, hatching, dotted leaders, map or ledger colours, tiny legends, a scale along every edge. It feels clever because it borrows from paper. Five makers got one line, “a dashboard for crypto traders”; three of them drew the same sea chart with the same magenta lines.
+- **The tired future.** Black, neon green and purple, a glowing ball, a grid floor, brackets in the corners, everything in monospace. It was the future in 2021.
+
+Test: cover the words. If the shapes left over are rectangles with a line round them, it is the older format.
+
+## What makes it new
+
+1. **The content is the room.** The photograph, the map, the price, the film, the text itself runs edge to edge and carries the page. Nothing sits on a background, because there is none.
+2. **Controls float, and are few.** Glass where something real moves behind it, a soft solid where text is dense. One bar, not three. `antislop component find glass`
+3. **Things open where they are.** The button grows into the form, the row into the page, and goes back into itself. One shape changing, sprung, 300 to 500 ms, interruptible. A new box in the middle of the screen is the older way.
+4. **Depth has a meaning.** Near is chosen or urgent, far is context, blur is “not now”. Say in one line what near means on your page. If you cannot, stay flat.
+5. **Light has a source, and the source is the content.** Its colour comes from the picture or the figures and changes with them. Never a glow behind nothing.
+6. **Hands, not fields.** Pull the price, stretch the day, turn the object. It resists, snaps, answers beside the finger. The typed way stays there too.
+7. **One huge fact.** Then two or three medium ones. Everything else is one gesture away, not smaller.
+8. **It lives when nobody touches it,** slowly: the figure rolls, the light moves on. Still, at once, when less motion is asked for.
+
+Three of these done superbly make a page new. All eight done halfway make a demo.
+
+## How to get there
+
+- Before drawing: what could this never have been on paper, or on the web ten years ago? Build that part first.
+- Look at the newest things people use every day, not at galleries: the system of their phone, the map, the camera, the player. `antislop sites "<trade>"` shows what the trade does. Note what all of them still do the old way: that is your opening.
+- Name the one move that is new and spend a third of the work on it: material, light, spring, sound of the numbers. The rest may be calm.
+- Real depth where it carries meaning: WebGL or canvas for the room, HTML for every word and control. Fewer pixels when frames are slow; a flat version when there is no WebGL.
+- Then take away: every line that only separates, every box that only holds, every label the content already says.
+
+## What stays
+
+New is how it is shown, never how hard it is to use. Text at 4.5:1 over whatever passes behind it (denser glass under words), 44px, keyboard, a plain list beside every picture made of data, words people know. A dense tool for people who sit in it all day keeps its density; it loses its boxes. If the new way is slower to grasp, make it clearer, not older.
+
+And when they ask for something old (a paper, a gallery label, a cream page with a serif), make that, superbly.

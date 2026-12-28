@@ -7,7 +7,9 @@ description: Direction, craft and measurement for anything a person will look at
 
 *Anti-slop design pro.*
 
-There are three ways to look generated. **The default:** indigo gradient, Inter, icon cards; what comes out when nobody decides. **The costume:** cream paper, tasteful serif, terracotta italics, tiny tracked capitals, 01 02 03; what comes out when told to avoid the first. **The poster:** flat blocks of bright colour, one very wide heavy sans, nothing else; what comes out of kits like this one when followed without thinking.
+There are four ways to look generated. **The default:** indigo gradient, Inter, icon cards; what comes out when nobody decides. **The costume:** cream paper, tasteful serif, terracotta italics, tiny tracked capitals, 01 02 03; what comes out when told to avoid the first. **The poster:** flat blocks of bright colour, one very wide heavy sans, nothing else; what comes out of kits like this one when followed without thinking. **The older format:** a page with boxes on it, thin rules, hatching, printed-chart colours; what comes out when a careful model plays safe.
+
+**Always the newer way of showing it.** Unless the person, their brand or an existing product says otherwise, it looks like something that ships next year: the content is the room, controls float over it, things open where they are, depth and light mean something. `references/now.md`, before any idea.
 
 So the test for every choice is not "is this on a list?" It is: **was this chosen for this subject, or did it happen?**
 
@@ -75,7 +77,7 @@ None for a fix, minutes for one more page, properly for anything new. Never inve
 
 ## 3. The idea, yours first
 
-Eight physical things out of the subject's world, and three directions made of them, one line each: what the picture is, what it is made of, what moves, what the letters come from. **Then deal, as a challenger:**
+Eight physical things out of the subject's world, and three directions made of them, one line each: what the picture is, what it is made of, what moves, what the letters come from. **At least one is something paper could never do (`references/now.md`). Then deal, as a challenger:**
 
 ```
 antislop direct "<what it is, who for, what they come to do>" --mode persuade --material data,words
@@ -139,6 +141,7 @@ Hand over in a few lines: what you chose and the one reason, what the checkup sh
 
 ## Read when you need it
 
+- `references/now.md` the older format, what makes a page new instead, and what must stay
 - `references/idea.md` choosing between ideas, and what to take from a reference
 - `references/look.md` everything that makes a page look unfinished, as a list to go down
 - `references/checkup.md` what the checkup tries, and how to work through its report

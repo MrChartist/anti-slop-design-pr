@@ -6,6 +6,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **You are asked first.** `ask` puts the questions that matter before anything is drawn: what kind of website, which trade, who comes, which looks you love and which you hate, how much it moves. `ask --out ask.html` is a page with every look drawn, to click on. `direct` deals only inside your answers.
 
+**New, not the older format.** What the kit makes now has to look a step ahead: the content fills the screen, controls float over it, things open where they are, and one thing can be pulled by hand. A page of boxes, thin rules and printed-chart colours is named as a generated look of its own: three of five makers, ours not among them but ours just as flat, drew it for the same one-line request. `references/now.md`, a new look to choose in `ask`, and a mark for it on the blind judges' sheet.
+
 **You see who to study.** `sites "charting platform"` names the sites everybody in a trade is held against, in the world and in India, and what to look at in each. 330 trades, from stock charts to dairy farms.
 
 **The finished site is gone through whole.** `checkup` points at, tabs to, presses and fills in every component on every page, at desktop and phone size, and writes a report with a picture of each fault.

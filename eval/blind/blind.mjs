@@ -7,7 +7,7 @@ import { randomInt } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const here = dirname(fileURLToPath(import.meta.url)), [cmd, a, b, c] = process.argv.slice(2), dirs = (d) => readdirSync(d).filter((f) => !f.startsWith('.') && statSync(join(d, f)).isDirectory()).sort(), MARKS = ['clear', 'own', 'made', 'works', 'brief', 'ship'];
+const here = dirname(fileURLToPath(import.meta.url)), [cmd, a, b, c] = process.argv.slice(2), dirs = (d) => readdirSync(d).filter((f) => !f.startsWith('.') && statSync(join(d, f)).isDirectory()).sort(), MARKS = ['clear', 'own', 'now', 'made', 'works', 'brief', 'ship'];
 const mix = (l) => { const o = [...l]; for (let i = o.length - 1; i > 0; i--) { const j = randomInt(i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; };
 
 if (cmd === 'deal' && a && b) {
