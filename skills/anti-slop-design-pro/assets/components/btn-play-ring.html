@@ -37,7 +37,8 @@ picture: square enough to be a cover, strong in the middle
 @keyframes c-btn-play-ring-turn{to{rotate:360deg}}
 .c-btn-play-ring .disc{animation:c-btn-play-ring-turn 1.8s linear infinite paused}.c-btn-play-ring .on .disc{animation-play-state:running}
 @media (hover:hover){.c-btn-play-ring .go:hover:not(:active){scale:1.04}}
-@container (max-width:44rem){.c-btn-play-ring .set{grid-template-columns:minmax(0,1fr);gap:22px}.c-btn-play-ring .sleeve{width:min(17.5rem,78cqi)}.c-btn-play-ring p{margin-top:8px}.c-btn-play-ring .knob-area{width:12.5rem;height:12.5rem}.c-btn-play-ring .go{width:8rem;height:8rem}}
+@container (max-width:44rem){.c-btn-play-ring .set{grid-template-columns:minmax(0,17.5rem) minmax(0,1fr);gap:32px}}
+@container (max-width:34rem){.c-btn-play-ring .set{grid-template-columns:minmax(0,1fr);gap:22px}.c-btn-play-ring .sleeve{width:min(17.5rem,78cqi)}.c-btn-play-ring p{margin-top:8px}.c-btn-play-ring .knob-area{width:12.5rem;height:12.5rem}.c-btn-play-ring .go{width:8rem;height:8rem}}
 @media (forced-colors:active){.c-btn-play-ring .rim .gone{stroke:Highlight}.c-btn-play-ring .go{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-play-ring *,.c-btn-play-ring *::before{transition:none!important;animation:none!important}}
 </style>

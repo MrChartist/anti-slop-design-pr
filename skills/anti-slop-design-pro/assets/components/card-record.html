@@ -36,6 +36,7 @@ picture: a square crop with a dark ground, for the sleeve
 .c-card-record :is(.disc,ol button):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @container (max-width:66rem){.c-card-record .set{--s:37cqi;left:9.5cqi}.c-card-record .side{width:min(16.5rem,27cqi)}}
 @container (max-width:50rem){.c-card-record::before{height:42rem}.c-card-record .set{--s:17.5rem;--go:-9.8rem;left:1.4rem;top:1.6rem}.c-card-record .side{left:22px;right:22px;width:auto;top:20.6rem;bottom:1.2rem}.c-card-record h2{font-size:2.35rem}.c-card-record p{margin-top:6px;min-height:1.4em}.c-card-record .bars{height:34px;margin:10px 0 4px}.c-card-record .label{font-size:.56rem}}
+@container (min-width:34rem) and (max-width:50rem){.c-card-record .set{left:calc(50% - 8.75rem)}.c-card-record .side{left:calc(50% - 14rem);right:calc(50% - 14rem)}}
 @media (forced-colors:active){.c-card-record .disc{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-card-record *{transition:none!important}}
 </style>

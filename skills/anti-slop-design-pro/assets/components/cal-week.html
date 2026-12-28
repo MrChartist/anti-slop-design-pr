@@ -33,6 +33,7 @@ picture: work-2.webp
 .c-cal-week .line{position:absolute;z-index:3;left:-1px;right:0;top:calc(var(--now)*var(--h)/60);height:2px;margin-top:-1px;background:var(--wrong);pointer-events:none}.c-cal-week .line::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--wrong)}
 .c-cal-week .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @container (max-width:34rem){.c-cal-week .top,.c-cal-week .body{grid-template-columns:2.6rem repeat(var(--n,3),minmax(0,1fr))}}
+@container (min-width:34.01rem) and (max-width:46rem){.c-cal-week .ev{padding-left:9px;padding-right:2px;border-radius:10px;font-size:.75rem;line-height:1.3}}
 @media (forced-colors:active){.c-cal-week .ev{border:1px solid CanvasText}.c-cal-week .line{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-cal-week .ev,.c-cal-week button{transition:none}}
 </style>

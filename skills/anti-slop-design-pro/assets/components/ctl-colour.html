@@ -34,6 +34,7 @@ keys: arrows choose a swatch; in the field left and right change the hue, up and
 .c-ctl-colour .go{all:unset;box-sizing:border-box;justify-self:start;display:grid;place-items:center;min-height:56px;padding:0 28px;border-radius:var(--r);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}
 .c-ctl-colour .go:active{scale:.965;box-shadow:var(--dim-down)}
 .c-ctl-colour .go:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@container (min-width:38rem) and (max-width:46rem){.c-ctl-colour .all{grid-template-columns:repeat(2,minmax(0,1fr))}.c-ctl-colour .set{padding:22px 20px}.c-ctl-colour fieldset{gap:2px}}
 @media (forced-colors:active){.c-ctl-colour :is(.sw i,canvas,.ring){forced-color-adjust:none}.c-ctl-colour .go{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-ctl-colour *{transition:none!important}}
 </style>

@@ -87,6 +87,6 @@ for (const s of document.querySelectorAll('.c-sec-gallery-table')) {
   }
   $('.r').onclick = () => cur && spin(cur); $('.o').onclick = () => cur && over(cur); $('.bar').onclick = (e) => { const b = e.target.closest('button'); if (b) lay(b.dataset.o); };
   box.addEventListener('pointerdown', (e) => { if (!e.target.closest('.p,.pick,.bar')) { cur = null; tools(); } });
-  const fit = () => { const a = box.clientWidth; if (!a || a === W) return; W = a; H = box.clientHeight; w = W > 704 ? Math.min(250, W * .23) : W * .47; h = w / 1.24; s.style.setProperty('--w', `${w}px`); lay(order, true); }; new ResizeObserver(fit).observe(box); fit();
+  const fit = () => { const a = box.clientWidth; if (!a || a === W) return; W = a; H = box.clientHeight; w = W > 704 ? Math.min(250, W * .23) : Math.min(260, W * .47); h = w / 1.24; s.style.setProperty('--w', `${w}px`); lay(order, true); }; new ResizeObserver(fit).observe(box); fit();
 }
 </script>

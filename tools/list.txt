@@ -615,6 +615,16 @@ Board with columns | | *dat-board
 Plan over time | | *dat-plan
 Tree of folders | | *dat-tree
 Two panes, one handle | | *dat-panes
+Boat, mud and tide today | afloat or aground, hour slider, table | *dat-tide
+Loaves sold by the hour | this Saturday or last, hour by hour | *dat-bread-day
+Thread used, by the spool | five spools; the chosen thread writes its share | *dat-thread-spools
+A year of rain gauges | month by month against the usual | *dat-rain-gauges
+Sleep by age, in ridges | seven ages, middle night and spread | *dat-ridge-lines
+Where the water goes | five ends, each followed back to its source | *dat-flow-pipes
+Ten years between two poles | five ropes, rising or falling | *dat-slope-ropes
+Daylight around the year | three places, turn the hand to a day | *dat-ring-calendar
+Shots on the court | both halves, first, second; four spots | *dat-shot-map
+Draw your guess, then look | drawing, result, try again; keys too | *dat-guess-line
 ## Y. Dashboards | dashboards | Dashboards | What needs me now, then the rest. A dashboard that shows everything has decided nothing.
 Overview | | *dash-day
 Sales and shop | | *dash-shop
@@ -629,6 +639,14 @@ Widgets | small, medium, large | *dash-widgets
 Dashboard on a phone | | *dash-phone
 First day, empty | | *dash-first
 Date range for the page | | *dash-range
+Night watch at the helm | rock ahead or clear water, steer by 1° or 10° | *dash-cockpit-boat
+Three beds under glass | dry or fine, water a bed, vent open or shut | *dash-greenhouse
+Order rail over the pass | late, next, all out; plates still to cook | *dash-kitchen-pass
+Money on a cork wall | bills late, asked, paid; hours as tally marks | *dash-studio-wall
+Control panel, small railway | running or stopped, clock slider, a minute less waiting | *dash-train-hall
+Eight rooms at night | lit where something changed, all dark, notes for seven o'clock | *dash-night-ward
+A house cut open | rooms on or off, sun against street, what you pay | *dash-energy-house
+Parcels through one depot | piles waiting, move people, when each clears | *dash-post-office
 ## Z. Shop | shop | Shop | See it closely, know it fits, know what it costs in all, and know when it comes.
 Product page | | *shop-page
 Product pictures | | *shop-look

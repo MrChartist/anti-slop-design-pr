@@ -28,7 +28,7 @@ scene: three cloths, drawn: waxed cotton, wool fleece, satin, and the shirt unde
 .c-feature-layers-cloth .tx{position:absolute;left:0;top:0;width:var(--w);pointer-events:none;transition:opacity .25s;font-size:.9375rem}.c-feature-layers-cloth .tx b{display:block;font:var(--display-weight) 1.375rem/1.1 var(--font-display);letter-spacing:-.025em;margin-bottom:6px}
 .c-feature-layers-cloth .t2,.c-feature-layers-cloth .t4{color:oklch(from var(--accent) .27 .035 60)}.c-feature-layers-cloth .t3{color:#fff}
 .c-feature-layers-cloth .hd{position:absolute;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);color:oklch(from var(--accent) .97 .025 80);width:min(27rem,86cqi);pointer-events:none}.c-feature-layers-cloth h2{--h:clamp(2.2rem,6.4cqi,4.4rem);margin-bottom:18px}.c-feature-layers-cloth .hd p{font-size:1.0625rem;max-width:18rem}
-@container (max-width:44rem){.c-feature-layers-cloth .in{height:44rem}.c-feature-layers-cloth .tx span{display:none}.c-feature-layers-cloth .rl{cursor:ns-resize}}
+@container (max-width:36rem){.c-feature-layers-cloth .in{height:44rem}.c-feature-layers-cloth .tx span{display:none}.c-feature-layers-cloth .rl{cursor:ns-resize}}
 @media (forced-colors:active){.c-feature-layers-cloth .rl i{border:2px solid}}
 @media (prefers-reduced-motion:reduce){.c-feature-layers-cloth *,.c-feature-layers-cloth ::before,.c-feature-layers-cloth ::after{transition:none!important;animation:none!important}}
 </style>
@@ -56,6 +56,6 @@ for (const s of document.querySelectorAll('.c-feature-layers-cloth')) {
     l.rl.onpointerup = l.rl.onpointercancel = () => { if (d === null) return; d = null; l.held = false; if (far) { const o = OPEN()[i] * N, c = shut(i), p = l.x + Math.max(-300, Math.min(300, l.v)) * .25; turn(i, p < (o + c) / 2); } };
     l.rl.onclick = (e) => { if (far && e.detail) return void (far = false); turn(i, !l.open); };
     l.rl.onkeydown = (e) => { const k = { ArrowLeft: true, ArrowUp: true, ArrowRight: false, ArrowDown: false }[e.key]; if (k !== undefined) { e.preventDefault(); turn(i, k); } }; });
-  new ResizeObserver(() => { W = box.clientWidth; H = box.clientHeight; tall = W < 700; N = tall ? H : W; if (!ready) { ready = true; L[0].open = L[1].open = true; L[2].open = false; } go(true); }).observe(box);
+  new ResizeObserver(() => { W = box.clientWidth; H = box.clientHeight; tall = W < 576; N = tall ? H : W; if (!ready) { ready = true; L[0].open = L[1].open = true; L[2].open = false; } go(true); }).observe(box);
 }
 </script>

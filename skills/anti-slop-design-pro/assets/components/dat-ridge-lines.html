@@ -1,0 +1,60 @@
+<!--
+id: dat-ridge-lines
+title: Ridges of card, one brought forward at a time
+use: how something is spread within each of five to eight groups that have an order: ages, years, weeks
+not: exact comparison of two groups, or groups of only a few people
+motion: the card you choose comes forward over the others and settles, under half a second; the one before goes back into its place
+keys: the tabs are one group of radio buttons; arrows go from the youngest to the oldest
+scene: a deep box of cut card, lit from above at dusk
+-->
+<style>
+.c-dat-ridge-lines{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);font-weight:500;line-height:1.4}
+.c-dat-ridge-lines *{box-sizing:border-box}.c-dat-ridge-lines [hidden]{display:none!important}.c-dat-ridge-lines .in{position:relative;isolation:isolate}.c-dat-ridge-lines :is(h2,h3,p,ul,ol,dl,dt,dd){margin:0;padding:0;list-style:none}
+.c-dat-ridge-lines h2{font:var(--display-weight) var(--h,clamp(2.1rem,5cqi,3.5rem))/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-dat-ridge-lines p{text-wrap:pretty}.c-dat-ridge-lines .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-ridge-lines button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.c-dat-ridge-lines :focus-visible{outline:3px solid var(--fo,#fff);outline-offset:3px}
+.c-dat-ridge-lines .as,.c-dat-ridge-lines .go{border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:.9375rem;line-height:1.15;cursor:pointer;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring),filter .2s}.c-dat-ridge-lines .as:active,.c-dat-ridge-lines .go:active{scale:.96}
+.c-dat-ridge-lines .as svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.c-dat-ridge-lines .as{padding:0 16px 0 13px;background:var(--as,rgb(255 255 255/.13));box-shadow:var(--as-e,inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.28))}
+@media (hover:hover){.c-dat-ridge-lines .as:hover,.c-dat-ridge-lines .go:hover{filter:brightness(1.08)}}
+.c-dat-ridge-lines .tb{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;padding:clamp(18px,3cqi,34px);background:var(--surface);color:var(--ink);--fo:var(--ink)}
+.c-dat-ridge-lines .tb header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;font-weight:600;font-size:1.125rem;line-height:1.25}.c-dat-ridge-lines .tb header .as{position:static;margin:0;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 18px;background:var(--soft);box-shadow:var(--soft-edge)}
+.c-dat-ridge-lines .tb div{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}.c-dat-ridge-lines .tb table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem}
+.c-dat-ridge-lines .tb :is(th,td){height:38px;padding:0 10px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--ink) 13%,#0000)}.c-dat-ridge-lines .tb :is(th,td):first-child{text-align:left;padding-left:2px}.c-dat-ridge-lines .tb thead th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-weight:600}.c-dat-ridge-lines .tb tbody th{font-weight:600}
+@media (prefers-reduced-motion:reduce){.c-dat-ridge-lines *,.c-dat-ridge-lines ::before,.c-dat-ridge-lines ::after{transition:none!important;animation:none!important}}
+.c-dat-ridge-lines .in{height:38rem;color:#fff;background:radial-gradient(80% 60% at 74% 0,oklch(from var(--accent) .52 .13 330),#0000),linear-gradient(oklch(from var(--accent) .3 .09 300),oklch(from var(--accent) .42 .11 330))}
+.c-dat-ridge-lines .say{position:absolute;z-index:3;left:clamp(20px,4cqi,44px);top:clamp(22px,3.8cqi,40px);width:min(25rem,46%)}.c-dat-ridge-lines .say p{margin-top:10px;color:rgb(255 255 255/.92)}.c-dat-ridge-lines h2{--h:clamp(2.1rem,5cqi,3.4rem)}
+.c-dat-ridge-lines .as{position:absolute;z-index:3;right:clamp(20px,4cqi,44px);top:clamp(22px,3.8cqi,40px)}
+.c-dat-ridge-lines .box{position:absolute;inset:0}.c-dat-ridge-lines .box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .45s var(--spring)}.c-dat-ridge-lines .cd{transform:translateY(var(--y));filter:drop-shadow(0 -4px 7px oklch(from var(--accent) .2 .08 310/.42))}.c-dat-ridge-lines .cd .f{pointer-events:auto;cursor:pointer}.c-dat-ridge-lines .cd .e{fill:none;stroke:rgb(255 255 255/.5);stroke-width:2;transition:stroke-width .2s}.c-dat-ridge-lines .cd.me .e{stroke:#fff;stroke-width:4}.c-dat-ridge-lines .cd.me{filter:drop-shadow(0 -3px 7px oklch(from var(--accent) .16 .08 310/.6))}.c-dat-ridge-lines .cd text{font:600 14px var(--font-body);transition:font-size .2s}.c-dat-ridge-lines .cd.me text{font-size:20px;transform:translateY(8px)}
+.c-dat-ridge-lines fieldset{position:absolute;z-index:2;inset:auto clamp(12px,4cqi,44px) 16px;margin:0;padding:4px;border:0;display:flex;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .62 .13 20);box-shadow:inset 0 2px 5px oklch(from var(--accent) .25 .1 340/.5),0 1px 0 rgb(255 255 255/.5)}
+.c-dat-ridge-lines label{position:relative;flex:1;display:grid;place-items:center;min-height:44px;border-radius:inherit;font-weight:600;font-size:.9375rem;color:oklch(from var(--accent) .17 .06 335);cursor:pointer;-webkit-tap-highlight-color:transparent}.c-dat-ridge-lines label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.c-dat-ridge-lines label:has(:checked){background:#fff;color:oklch(from var(--accent) .3 .1 320);box-shadow:0 2px 6px oklch(from var(--accent) .25 .1 340/.5)}.c-dat-ridge-lines label:has(:focus-visible){outline:3px solid oklch(from var(--accent) .2 .08 320);outline-offset:2px}.c-dat-ridge-lines label u{text-decoration:none}
+.c-dat-ridge-lines .ax{position:absolute;z-index:2;bottom:74px;translate:-50%;font-size:.875rem;font-weight:600;color:oklch(from var(--accent) .24 .09 330);font-variant-numeric:tabular-nums}
+@container (max-width:40rem){.c-dat-ridge-lines .say{width:auto;right:20px}.c-dat-ridge-lines .say p{margin-top:6px}.c-dat-ridge-lines label u{display:none}.c-dat-ridge-lines .as{top:11.4rem;left:20px;right:auto}}
+@media (forced-colors:active){.c-dat-ridge-lines .box svg{forced-color-adjust:none}}
+</style>
+<section class="c-dat-ridge-lines" aria-labelledby="dat-ridge-lines-h"><div class="in">
+  <div class="box" aria-hidden="true"></div><fieldset><legend class="vh">Age</legend></fieldset>
+  <div class="say"><h2 id="dat-ridge-lines-h" role="status"></h2><p></p></div><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg>Table</button>
+</div><div class="tb" hidden></div></section>
+<script type="module">
+const sheet = (s, get) => { const all = [...document.querySelectorAll('.c-dat-ridge-lines')], my = all.indexOf(s); if (my) for (const r of s.querySelectorAll('[type=radio]')) r.name += my; for (const c of all) if (!c.querySelector(':checked')) for (const r of c.querySelectorAll('[type=radio]')) if (r.defaultChecked) r.checked = true; const b = s.querySelector('.as'), t = s.querySelector('.tb'), i = s.querySelector('.in'), shut = () => { t.hidden = true; i.inert = false; b.focus(); }; t.onkeydown = (e) => e.key === 'Escape' && shut();
+  b.onclick = () => { const [cap, head, rows] = get(); t.innerHTML = `<header>${cap}<button class="as" type="button">Back</button></header><div tabindex="0" role="region" aria-label="${cap}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`; t.hidden = false; i.inert = true; t.querySelector('button').onclick = shut; t.querySelector('button').focus(); }; };
+// Sample curves: age, the middle night in hours, how far nights spread, half an hour of sleep more or less on one side.
+const AGE = [[5, 10.9, .62], [10, 9.8, .7], [15, 8.1, .95], [25, 7.4, 1], [45, 6.9, 1.05], [65, 6.8, 1.15], [80, 6.5, 1.35]], LO = 3.5, HI = 13, hm = (h) => { const m = Math.round(h * 60); return m % 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m / 60} hours`; };
+const tone = (i) => `oklch(from var(--accent) ${(.42 + i * .078).toFixed(3)} ${(.15 - i * .014).toFixed(3)} ${345 + i * 9})`, bell = (h, [, m, d]) => Math.exp(-(((h - m) / d) ** 2) / 2) / d;
+for (const s of document.querySelectorAll('.c-dat-ridge-lines')) {
+  const $ = (q) => s.querySelector(q), box = $('.box'); let at = 2;
+  $('fieldset').insertAdjacentHTML('beforeend', AGE.map(([a], i) => `<label><input type="radio" name="dat-ridge-lines-a" value="${i}"${i === at ? ' checked' : ''}><span>${a}<u> years</u></span></label>`).join(''));
+  let peak = [], H = 0;
+  const build = () => { const W = box.clientWidth; H = box.clientHeight; if (!W) return; const slim = W < 640, up = slim ? 96 : 150, pad = slim ? 20 : W * .05, X = (h) => pad + (h - LO) / (HI - LO) * (W - pad * 2), dark = 'oklch(from var(--accent) .24 .09 330)';
+    peak = AGE.map((g) => [X(g[1]), up * bell(g[1], g)]);
+    box.innerHTML = AGE.map((g, i) => { let l = ''; for (let x = -4; x <= W + 8; x += 6) l += `${l ? 'L' : 'M'}${x} ${(-bell(LO + (x - pad) / (W - pad * 2) * (HI - LO), g) * up).toFixed(1)}`; const d = `${l}V${H}H-4z`;
+      return `<svg class="cd" viewBox="0 0 ${W} ${H}" data-i="${i}"><defs><linearGradient id="dat-ridge-lines-f${i}" gradientUnits="userSpaceOnUse" x2="0" y1="-150" y2="190"><stop style="stop-color:rgb(255 255 255/.24)"/><stop offset=".5" style="stop-color:rgb(255 255 255/.04)"/><stop offset="1" style="stop-color:rgb(0 0 0/.2)"/></linearGradient></defs><path class="f" d="${d}" style="fill:${tone(i)}"/><path d="${d}" style="fill:url(#dat-ridge-lines-f${i})"/><path class="e" d="${l}"/><text text-anchor="end" x="${W - (slim ? 20 : Math.min(44, W * .04))}" y="15" style="fill:${i > 3 ? dark : '#fff'}">${g[0]} years</text></svg>`; }).join('') + `<svg class="pk" viewBox="0 0 ${W} ${H}" style="z-index:9"><path style="stroke:#fff;stroke-width:2;stroke-dasharray:6 4"/><circle r="7" style="fill:#fff;stroke:oklch(from var(--accent) .4 .14 345);stroke-width:3"/></svg>`;
+    s.querySelectorAll('.ax').forEach((e) => e.remove()); box.insertAdjacentHTML('afterend', [4, 6, 8, 10, 12].map((h) => `<span class="ax" aria-hidden="true" style="left:${X(h)}px">${h}${h === 12 ? ' h' : ''}</span>`).join(''));
+    box.querySelectorAll('.f').forEach((f, i) => { f.onclick = () => { s.querySelectorAll('label input')[i].click(); }; }); draw(); };
+  // The cards in front step down, so that the whole ridge of the chosen one shows.
+  const draw = () => { const l = [...box.querySelectorAll('.cd')], n = AGE.length; let y = H - 118; for (let i = n - 1; i >= 0; i--) { l[i].style.setProperty('--y', `${y}px`); if (i === at) { const k = box.querySelector('.pk'), [x, u] = peak[i]; k.firstChild.setAttribute('d', `M${x} ${y - u}V${H - 100}`); k.lastChild.setAttribute('cx', x); k.lastChild.setAttribute('cy', y - u); } l[i].classList.toggle('me', i === at); y -= i - 1 === at ? 92 : 27; } const [a, m, d] = AGE[at];
+    $('h2').textContent = `At ${a} we sleep ${hm(m)}`; $('.say p').textContent = `Two nights in three: ${hm(m - d)} to ${hm(m + d)}. Sample curves, all of one area.`; };
+  s.querySelectorAll('label input').forEach((r) => { r.onchange = () => { at = +r.value; draw(); }; }); new ResizeObserver(build).observe(box);
+  sheet(s, () => ['Hours asleep by age, sample', ['Age', 'Middle night', 'Two in three from', 'to'], AGE.map(([a, m, d]) => [`${a} years`, hm(m), hm(m - d), hm(m + d)])]);
+}
+</script>

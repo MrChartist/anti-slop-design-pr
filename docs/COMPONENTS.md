@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**669 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**687 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -717,6 +717,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | X11 | Plan over time |  | finished | `dat-plan` |
 | X12 | Tree of folders |  | finished | `dat-tree` |
 | X13 | Two panes, one handle |  | finished | `dat-panes` |
+| X14 | Boat, mud and tide today | afloat or aground, hour slider, table | finished | `dat-tide` |
+| X15 | Loaves sold by the hour | this Saturday or last, hour by hour | finished | `dat-bread-day` |
+| X16 | Thread used, by the spool | five spools; the chosen thread writes its share | finished | `dat-thread-spools` |
+| X17 | A year of rain gauges | month by month against the usual | finished | `dat-rain-gauges` |
+| X18 | Sleep by age, in ridges | seven ages, middle night and spread | finished | `dat-ridge-lines` |
+| X19 | Where the water goes | five ends, each followed back to its source | finished | `dat-flow-pipes` |
+| X20 | Ten years between two poles | five ropes, rising or falling | finished | `dat-slope-ropes` |
+| X21 | Daylight around the year | three places, turn the hand to a day | finished | `dat-ring-calendar` |
+| X22 | Shots on the court | both halves, first, second; four spots | finished | `dat-shot-map` |
+| X23 | Draw your guess, then look | drawing, result, try again; keys too | finished | `dat-guess-line` |
 
 ## Y. Dashboards
 
@@ -735,6 +745,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Y11 | Dashboard on a phone |  | finished | `dash-phone` |
 | Y12 | First day, empty |  | finished | `dash-first` |
 | Y13 | Date range for the page |  | finished | `dash-range` |
+| Y14 | Night watch at the helm | rock ahead or clear water, steer by 1° or 10° | finished | `dash-cockpit-boat` |
+| Y15 | Three beds under glass | dry or fine, water a bed, vent open or shut | finished | `dash-greenhouse` |
+| Y16 | Order rail over the pass | late, next, all out; plates still to cook | finished | `dash-kitchen-pass` |
+| Y17 | Money on a cork wall | bills late, asked, paid; hours as tally marks | finished | `dash-studio-wall` |
+| Y18 | Control panel, small railway | running or stopped, clock slider, a minute less waiting | finished | `dash-train-hall` |
+| Y19 | Eight rooms at night | lit where something changed, all dark, notes for seven o'clock | finished | `dash-night-ward` |
+| Y20 | A house cut open | rooms on or off, sun against street, what you pay | finished | `dash-energy-house` |
+| Y21 | Parcels through one depot | piles waiting, move people, when each clears | finished | `dash-post-office` |
 
 ## Z. Shop
 
