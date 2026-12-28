@@ -123,8 +123,9 @@ struct E4Demo: View {
                     }
                     .foregroundStyle(.black).padding(.leading, 20).padding(.trailing, 54).padding(.vertical, 13)
                     .background(song.retune ? Color(red: 0.98, green: 0.80, blue: 0.18) : Color(red: 0.94, green: 0.94, blue: 0.91), in: E4Tape(seed: song.seconds))
-                    .rotationEffect(.degrees(lifted ? 0 : Double(song.seconds % 7 - 3) * 0.16)).environment(\.colorScheme, .light)
+                    .rotationEffect(.degrees(lifted ? 0 : Double(song.seconds % 7 - 3) * 0.16))
                 }
+                .environment(\.colorScheme, .light)
                 Text("\(songs.reduce(0) { $0 + $1.seconds } / 60 + songs.count) minutes with breaks. Yellow means the guitar is tuned down, so keep those two together.").font(.callout).foregroundStyle(.white.opacity(0.78)).fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 20).padding(.vertical, 12)

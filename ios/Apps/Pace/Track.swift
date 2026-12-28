@@ -5,6 +5,8 @@ struct Track: View, Animatable {
     nonisolated var you: Double
     nonisolated var rival: Double?
     var outer = 58.0
+    /// Under the clock and the battery the lane that would run through them is left out.
+    var underClock = false
     nonisolated var animatableData: Double { get { you } set { you = newValue } }
     static let lane = 15.0
 
@@ -14,7 +16,8 @@ struct Track: View, Animatable {
             space.fill(Track.ring(size, 0, outer), with: .color(.clay)); let inside = Track.ring(size, Double(n) * w + 2, outer); space.fill(inside, with: .color(.grass))
             // mown stripes in the grass
             var field = space; field.clip(to: inside); for i in stride(from: 0, to: 24, by: 2) { field.fill(Path(CGRect(x: 0, y: size.height * Double(i) / 24, width: size.width, height: size.height / 24)), with: .color(.white.opacity(0.022))) }
-            for i in 0...n { space.stroke(Track.ring(size, Double(i) * w + 1, outer), with: .color(.white.opacity(i == 0 || i == n ? 0.95 : 0.62)), lineWidth: i == n ? 2.4 : 1.4) }
+            var lines = space; if underClock { lines.clip(to: Path(CGRect(x: 48, y: 19, width: size.width - 80, height: 26)), options: .inverse) }
+            for i in 0...n { lines.stroke(Track.ring(size, Double(i) * w + 1, outer), with: .color(.white.opacity(i == 0 || i == n ? 0.95 : 0.62)), lineWidth: i == n ? 2.4 : 1.4) }
             // the start and finish line across all lanes
             let y = size.height * 0.5; space.stroke(Path { $0.move(to: CGPoint(x: size.width - Double(n) * w - 1, y: y)); $0.addLine(to: CGPoint(x: size.width - 1, y: y)) }, with: .color(.white), lineWidth: 4)
             if let rival { Track.mark(space, Track.ring(size, 2.5 * w + 1, outer), rival, .white.opacity(0.50), w * 0.62, 46) }

@@ -101,7 +101,7 @@ struct D5Demo: View {
 
     var body: some View {
         List {
-            Color.clear.frame(height: 250).pictureGround("banana.webp", alignment: .top).listRowInsets(EdgeInsets()).listRowSeparator(.hidden).accessibilityHidden(true)
+            Color.clear.frame(height: 250).pictureGround("banana.webp", alignment: .top).overlay(alignment: .top) { LinearGradient(colors: [.black.opacity(0.45), .clear], startPoint: .top, endPoint: .bottom).frame(height: 130) }.listRowInsets(EdgeInsets()).listRowSeparator(.hidden).accessibilityHidden(true)
             ForEach(plants) { p in
                 Button { water(p) } label: {
                     HStack(spacing: 14) {
@@ -115,7 +115,7 @@ struct D5Demo: View {
                 .contextMenu { Button("Take off the list", systemImage: "trash", role: .destructive) { remove(p) } }
             }
         }
-        .listStyle(.plain).ignoresSafeArea(edges: .top).animation(.smooth, value: plants)
+        .listStyle(.plain).scrollEdgeEffectHidden(true, for: .top).ignoresSafeArea(edges: .top).animation(.smooth, value: plants)
         .tint(Color(red: 0.02, green: 0.46, blue: 0.62)).toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Try it", systemImage: "ellipsis") { Toggle("No signal", systemImage: "wifi.slash", isOn: $offline); Toggle("The next one fails", systemImage: "exclamationmark.triangle", isOn: $broken); Button("Start again", systemImage: "arrow.counterclockwise") { plants = D5Demo.all; wet = []; note = nil } } } }
         .passingNotes($note, lasting: offline ? PassingNote(text: "No signal. Everything is kept on this phone.", symbol: "wifi.slash") : nil, seconds: Ask.state == nil ? 4 : 600) { undo() }

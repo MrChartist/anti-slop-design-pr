@@ -19,6 +19,6 @@ struct I2Demo: View {
             Text("Lock Screen widgets lose their colour. These three speak through shape and weight alone.").font(.headline).multilineTextAlignment(.center).padding(24)
         }
         .foregroundStyle(.white).padding(.top, 20).frame(maxWidth: .infinity, maxHeight: .infinity).dynamicTypeSize(...DynamicTypeSize.xLarge)
-        .background { ZStack { Photo("high.webp").scaledToFill(); LinearGradient(colors: [.black.opacity(0.45), .black.opacity(0.1), .black.opacity(0.65)], startPoint: .top, endPoint: .bottom) }.ignoresSafeArea() }.environment(\.colorScheme, .dark)
+        .background { ZStack { Photo("high.webp").scaledToFill(); LinearGradient(colors: [.black.opacity(0.45), .black.opacity(0.1), .black.opacity(0.65)], startPoint: .top, endPoint: .bottom) }.ignoresSafeArea() }.environment(\.colorScheme, .dark).preferredColorScheme(.dark)
     }
 }

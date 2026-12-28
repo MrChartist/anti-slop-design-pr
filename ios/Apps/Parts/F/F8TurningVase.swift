@@ -122,7 +122,7 @@ private struct VasePicture: View, Animatable {
     }
     private func cast(_ space: GraphicsContext, _ form: VaseForm) {
         let foot = form.point(1, 0), wide = form.point(1, .pi / 2).x - form.middle; var soft = space; soft.addFilter(.blur(radius: 13))
-        soft.fill(Path(ellipseIn: CGRect(x: form.middle - wide * 1.5 - x * wide * 1.1, y: foot.y - wide * 0.52, width: wide * 3, height: wide * 0.62)), with: .color(.black.opacity(0.42)))
+        soft.fill(Path(ellipseIn: CGRect(x: form.middle - wide * 1.5 - x * wide * 0.85, y: foot.y - wide * 0.52, width: wide * 3, height: wide * 0.62)), with: .color(.black.opacity(0.42)))
     }
 }
 

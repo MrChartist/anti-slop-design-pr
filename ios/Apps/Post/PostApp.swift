@@ -27,7 +27,7 @@ struct DeskView: View {
                     if new.isEmpty, desk.letters.isEmpty { Text("It takes a day for a letter to arrive, so there is no hurry to answer. Write to somebody.").font(.title3).fixedSize(horizontal: false, vertical: true); Button("Put some sample letters on the desk") { withAnimation { desk.sample() } }.frame(minHeight: 44) }
                     if !going.isEmpty { NavigationLink(value: Goal.way) { Journey(letter: going[0], now: now) }.buttonStyle(.plain) }
                     VStack(spacing: 0) {
-                        ForEach(Pal.all) { pal in NavigationLink(value: Goal.pal(pal.id)) { HStack { Text(pal.id).font(.system(.title3, design: .serif)); Spacer(); Text(pal.place).foregroundStyle(.secondary) }.frame(minHeight: 54).contentShape(.rect) }.buttonStyle(.plain); if pal != Pal.all.last { Divider() } }
+                        ForEach(Pal.all) { pal in NavigationLink(value: Goal.pal(pal.id)) { HStack { Text(pal.id).font(.system(.title3, design: .serif)); Spacer(); Text(pal.place).foregroundStyle(.primary.opacity(0.72)) }.frame(minHeight: 54).contentShape(.rect) }.buttonStyle(.plain); if pal != Pal.all.last { Divider() } }
                     }
                 }
                 .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 30)

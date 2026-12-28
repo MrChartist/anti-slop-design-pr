@@ -86,7 +86,7 @@ struct H9Demo: View {
                 Text("Tonight").font(.largeTitle.bold()).tracking(-0.6).accessibilityAddTraits(.isHeader)
                 SleepRing(from: $from, to: $to, sunrise: sunrise, sunset: sunset).overlay {
                     VStack(spacing: 0) {
-                        Text("\(long / 60) h\(long % 60 == 0 ? "" : " \(long % 60) min")").font(.largeTitle.bold()).monospacedDigit().contentTransition(calm ? .opacity : .numericText(value: Double(long)))
+                        Text("\(long / 60) h\(long % 60 == 0 ? "" : " \(long % 60) min")").font(.largeTitle.bold()).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth: 186).contentTransition(calm ? .opacity : .numericText(value: Double(long)))
                         Text(long < 360 ? "a short night" : long > 570 ? "a long night" : "a good night").font(.body)
                     }
                     .animation(calm ? nil : .snappy(duration: 0.2), value: long).dynamicTypeSize(...DynamicTypeSize.accessibility1).allowsHitTesting(false).accessibilityElement(children: .combine)

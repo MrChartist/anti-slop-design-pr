@@ -46,7 +46,7 @@ struct CardPocket<Item: Identifiable, Card: View>: View {
         if mine { return pull - pocket * 0.94 }
         let small = wide / 0.63 * 0.80
         if out != nil { return small - pocket * 0.85 }
-        let step = min(62, (h - pocket - 90) / Double(max(1, cards.count)))
+        let step = min(74, (h - pocket - 90) / Double(max(1, cards.count)))
         return small - pocket - 74 - Double(cards.count - 1 - i) * step
     }
 }

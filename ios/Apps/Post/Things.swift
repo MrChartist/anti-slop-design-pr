@@ -3,13 +3,16 @@ import SwiftUI
 /// A sheet with its own lines. The writing sits on them, whatever size it is read at.
 struct Sheet: View {
     let paper: Paper
-    var line = 34.0
+    /// The distance of the lines. Without one it is that of the writing: a line of it and the 8 points between two.
+    var line: Double?
+    @ScaledMetric(relativeTo: .title3) private var letter = 25.0
     var body: some View {
+        let line = line ?? letter + 8
         Canvas { space, size in
             space.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper.ground))
             var rules = Path()
             switch paper {
-            case .lined, .blue: var y = 58.0; while y < size.height { rules.move(to: CGPoint(x: 0, y: y)); rules.addLine(to: CGPoint(x: size.width, y: y)); y += line }
+            case .lined, .blue: var y = line + 22; while y < size.height { rules.move(to: CGPoint(x: 0, y: y)); rules.addLine(to: CGPoint(x: size.width, y: y)); y += line }
             case .squared: var d = line / 2; while d < max(size.width, size.height) { if d < size.width { rules.move(to: CGPoint(x: d, y: 0)); rules.addLine(to: CGPoint(x: d, y: size.height)) }; if d < size.height { rules.move(to: CGPoint(x: 0, y: d)); rules.addLine(to: CGPoint(x: size.width, y: d)) }; d += line / 2 }
             default: break
             }

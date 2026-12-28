@@ -146,11 +146,11 @@ struct H8Demo: View {
             .padding(24)
         }
         .background(dark ? Color(red: 0.03, green: 0.06, blue: 0.13) : Color(red: 0.83, green: 0.88, blue: 0.93)).tint(dark ? Color(red: 0.30, green: 0.46, blue: 0.80) : Color(red: 0.09, green: 0.17, blue: 0.40)).onChange(of: from) { asked = false }.onChange(of: boat) { asked = false }
-        .toolbar { Menu("What to choose", systemImage: "calendar") { Picker("What to choose", selection: $one) { Text("Nights in the keeper's room").tag(false); Text("A day for the boat").tag(true) } } }
+        .toolbar { Menu("What to choose", systemImage: "calendar") { Picker("What to choose", selection: $one) { Text("Nights in the keeper’s room").tag(false); Text("A day for the boat").tag(true) } } }
     }
 
     private var many: Int { guard let from, let to else { return 0 }; return Calendar.current.dateComponents([.day], from: from, to: to).day ?? 0 }
-    private var title: String { one ? "The boat goes at nine" : many > 0 ? "\(many == 1 ? "One night" : "\(many) nights") in the keeper's room" : "And when do you leave?" }
+    private var title: String { one ? "The boat goes at nine" : many > 0 ? "\(many == 1 ? "One night" : "\(many) nights") in the keeper’s room" : "And when do you leave?" }
     private var second: String {
         if one { return boat.map { "On \($0.formatted(.dateTime.weekday(.wide).day().month(.wide))), if the sea lets it." } ?? "Choose a day." }
         guard let from, let to else { return "Press the day you go home." }

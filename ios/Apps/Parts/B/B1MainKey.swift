@@ -88,7 +88,7 @@ struct B1Demo: View {
         }
         .foregroundStyle(.white).padding(.horizontal, 24).padding(.bottom, 16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background { ZStack { Photo("bread.webp").scaledToFill(); LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: UnitPoint(x: 0.5, y: 0.35), endPoint: UnitPoint(x: 0.5, y: 0.82)) }.ignoresSafeArea() }
-        .environment(\.colorScheme, .dark).animation(.smooth, value: note)
+        .environment(\.colorScheme, .dark).preferredColorScheme(.dark).animation(.smooth, value: note)
         .toolbar { Menu("Try", systemImage: "ellipsis") { Picker("What happens", selection: $course) { Text("The order goes through").tag("open"); Text("There is no signal").tag("silent"); Text("The bakery is closed").tag("closed") } } }
         .onChange(of: course) { work?.cancel(); phase = .ready }
     }

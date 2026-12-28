@@ -111,7 +111,7 @@ struct Vine: View {
     let now: Date
     var body: some View {
         Canvas { space, size in
-            func stem(_ t: Double) -> CGPoint { CGPoint(x: size.width * (0.5 + 0.30 * sin(t * 8.6 + 0.6) * (0.45 + 0.55 * t)), y: size.height * (1.02 - 0.96 * t)) }
+            func stem(_ t: Double) -> CGPoint { CGPoint(x: size.width * (0.5 + 0.30 * sin(t * 8.6 + 0.6) * (0.45 + 0.55 * t)), y: size.height * (0.98 - 0.92 * t)) }
             var line = Path(); line.move(to: stem(0)); for i in 1...160 { line.addLine(to: stem(Double(i) / 160)) }
             space.stroke(line, with: .color(.leaf), style: StrokeStyle(lineWidth: 3, lineCap: .round))
             for (i, day) in given.sorted().enumerated() {

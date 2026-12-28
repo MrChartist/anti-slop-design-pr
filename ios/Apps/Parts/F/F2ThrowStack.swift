@@ -112,6 +112,6 @@ struct F2Demo: View {
         }
         .padding(.horizontal, 20).padding(.bottom, 10)
         .background { (scheme == .dark ? Color(red: 0.12, green: 0.13, blue: 0.17) : Color(red: 0.78, green: 0.81, blue: 0.88)).ignoresSafeArea() }
-        .tint(Color(red: 0.13, green: 0.22, blue: 0.50))
+        .tint(scheme == .dark ? Color(red: 0.34, green: 0.46, blue: 0.90) : Color(red: 0.13, green: 0.22, blue: 0.50))
     }
 }

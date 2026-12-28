@@ -92,7 +92,8 @@ struct H4Demo: View {
             Spacer(minLength: 0)
         }
         .foregroundStyle(pale ? Color(red: 0.14, green: 0.04, blue: 0.01) : .white).padding(.horizontal, 24).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .safeAreaInset(edge: .bottom, spacing: 0) { NotchDial("Heat of the kiln", value: $heat, in: 0...1300, step: 20) { "\(Int($0))" }.frame(height: 240).tint(pale ? Color(red: 0.14, green: 0.04, blue: 0.01) : .white).ignoresSafeArea(edges: .bottom) }
+        .safeAreaInset(edge: .bottom, spacing: 0) { NotchDial("Heat of the kiln", value: $heat, in: 0...1300, step: 20) { "\(Int($0))" }.frame(height: 274).tint(pale ? Color(red: 0.14, green: 0.04, blue: 0.01) : .white) }
+        .ignoresSafeArea(edges: .bottom)
         .background(glow.color.ignoresSafeArea()).animation(calm ? nil : .easeOut(duration: 0.25), value: heat).environment(\.colorScheme, pale ? .light : .dark).toolbar(.hidden, for: .tabBar)
     }
 

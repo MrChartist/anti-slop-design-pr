@@ -81,7 +81,7 @@ struct E3Demo: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(p.id).font(.headline)
                 Text(p.given ? "Handed over" : "\(p.place), \(p.since)").font(.subheadline).foregroundStyle(.secondary)
-                if p.rung, !p.given { Label("They know", systemImage: "bell.fill").font(.subheadline).foregroundStyle(.secondary) }
+                if p.rung, !p.given { HStack(spacing: 5) { Image(systemName: "bell.fill").accessibilityHidden(true); Text("They know") }.font(.subheadline).foregroundStyle(.secondary) }
             }
             .fixedSize(horizontal: false, vertical: true).alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
         }

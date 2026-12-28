@@ -20,7 +20,7 @@ struct Beam: View, Animatable {
             for (i, friend) in left.enumerated() {
                 let r = each / 2 - 1.5, x = foot.x - half + 8 + each * (Double(i) + 0.5), at = CGPoint(x: x, y: foot.y - thick - r)
                 tilted.fill(Path(ellipseIn: CGRect(x: at.x - r, y: at.y - r, width: 2 * r, height: 2 * r)), with: .color(friend.colour))
-                tilted.draw(Text(friend.id.prefix(1)).font(.system(size: r, weight: .bold)).foregroundStyle(.white), at: at)
+                tilted.draw(Text(friend.id.prefix(1)).font(.system(size: r, weight: .bold)).foregroundStyle(friend.hue[1] > 0.6 ? Color.black : .white), at: at)
             }
             let r = 33.0, me = CGRect(x: foot.x + half - 8 - 2 * r, y: foot.y - thick - 2 * r, width: 2 * r, height: 2 * r)
             tilted.fill(Path(roundedRect: me, cornerRadius: 12), with: .color(.primary)); tilted.draw(Text("You").font(.system(size: 18, weight: .bold)).foregroundStyle(Color(.systemBackground)), at: CGPoint(x: me.midX, y: me.midY))

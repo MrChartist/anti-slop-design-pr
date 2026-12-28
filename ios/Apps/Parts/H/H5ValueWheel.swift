@@ -31,9 +31,9 @@ struct ValueWheel: View {
                         }
                 }
             }
-            .scrollTargetLayout()
+            .scrollTargetLayout().padding(.vertical, high * 2)
         }
-        .contentMargins(.vertical, high * 2, for: .scrollContent).scrollTargetBehavior(.viewAligned).scrollPosition(id: $at, anchor: .center).scrollIndicators(.hidden).frame(height: high * 5)
+        .scrollTargetBehavior(RowStop(high: high)).scrollPosition(id: $at, anchor: .center).scrollIndicators(.hidden).frame(height: high * 5)
         .onScrollPhaseChange { _, now in byHand = now == .tracking || now == .interacting || now == .decelerating }
         .onChange(of: at) { if byHand, let at, at != value { value = at } }
         .onChange(of: value) { if !byHand, at != value { withAnimation(calm ? nil : .smooth(duration: 0.3)) { at = value } } }
@@ -42,6 +42,12 @@ struct ValueWheel: View {
             guard let i = values.firstIndex(of: value) else { return }; let next = i + (way == .increment ? 1 : -1); if values.indices.contains(next) { value = values[next] }
         }
     }
+}
+
+/// Lets the wheel come to rest only with a figure in the middle.
+private nonisolated struct RowStop: ScrollTargetBehavior {
+    let high: CGFloat
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) { target.rect.origin.y = (target.rect.origin.y / high).rounded() * high }
 }
 
 // MARK: In use

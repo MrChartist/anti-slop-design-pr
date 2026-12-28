@@ -17,7 +17,7 @@ struct TodayView: View {
                 let now = Launch.now ?? moment.date, at = store.chosen ?? now, level = store.beach.level(at)
                 ZStack(alignment: .bottom) {
                     Shore(level: level, sun: store.beach.sun(at), marks: type.isAccessibilitySize ? [] : store.beach.marks, range: store.beach.range)
-                    LinearGradient(colors: [.clear, Color(red: 0.01, green: 0.10, blue: 0.20).opacity(0.62)], startPoint: .top, endPoint: .bottom).frame(height: 420).ignoresSafeArea().allowsHitTesting(false)
+                    LinearGradient(colors: [.clear, Color(red: 0.01, green: 0.10, blue: 0.20).opacity(type.isAccessibilitySize ? 0.86 : 0.66)], startPoint: .top, endPoint: .bottom).frame(height: type.isAccessibilitySize ? 760 : 510).frame(maxHeight: .infinity, alignment: .bottom).ignoresSafeArea().allowsHitTesting(false)
                     words(at, now, level)
                 }
                 .contentShape(.rect)
@@ -40,15 +40,15 @@ struct TodayView: View {
             if !store.signal {
                 Label("No signal. The tides still hold.", systemImage: "wifi.slash").font(.subheadline.weight(.medium)).padding(.horizontal, 14).padding(.vertical, 9).glassEffect(.clear.tint(.black.opacity(0.35)), in: .capsule)
             }
-            Text(headline(at, level)).font(.system(size: big, weight: .bold)).tracking(-0.8).tightLines().fixedSize(horizontal: false, vertical: true)
+            Text(headline(at, level)).font(.system(size: min(big, 52), weight: .bold)).tracking(-0.8).tightLines().fixedSize(horizontal: false, vertical: true)
             Text(detail(at, level)).font(.body.weight(.medium)).monospacedDigit().contentTransition(.numericText()).fixedSize(horizontal: false, vertical: true)
             DayLine(beach: store.beach, day: at.startOfDay, at: at).frame(height: 72).padding(.top, 10)
             HStack {
                 Text(store.chosen == nil ? "Now, \(at.clock)" : said(at, now)).font(.subheadline.weight(.semibold)).monospacedDigit()
                 Spacer()
-                if store.chosen != nil { Button("Back to now") { withAnimation(calm ? nil : .smooth(duration: 0.9)) { store.chosen = nil } }.buttonStyle(.glass).controlSize(.small).font(.subheadline.weight(.semibold)) } else { Text("Drag along the day").font(.subheadline) }
+                if store.chosen != nil { Button("Back to now") { withAnimation(calm ? nil : .smooth(duration: 0.9)) { store.chosen = nil } }.buttonStyle(.glass).font(.subheadline.weight(.semibold)) } else { Text("Drag along the day").font(.subheadline) }
             }
-            .frame(minHeight: 34)
+            .frame(minHeight: 44)
         }
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)

@@ -107,7 +107,7 @@ struct WeekView: View {
                                     }
                                     .foregroundStyle(.white).padding(.horizontal, 14).frame(height: high).contentShape(.rect)
                                 }
-                                .buttonStyle(.plain).disabled(there.isEmpty).accessibilityLabel("\(d.formatted(.dateTime.weekday(.wide))): \(m > 0 ? km(m) : "rest")").overlay(alignment: .bottom) { if d != today { Rectangle().fill(.white.opacity(0.62)).frame(height: 1.4) } }
+                                .buttonStyle(.plain).allowsHitTesting(!there.isEmpty).accessibilityLabel("\(d.formatted(.dateTime.weekday(.wide))): \(m > 0 ? km(m) : "rest")").overlay(alignment: .bottom) { if d != today { Rectangle().fill(.white.opacity(0.62)).frame(height: 1.4) } }
                             }
                         }
                         .background(Color.clay).clipShape(.rect(cornerRadius: 12, style: .continuous))

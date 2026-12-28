@@ -73,7 +73,7 @@ struct A9Demo: View {
         A9Day(file: "agave.webp", title: "It has a new leaf", text: "The fifth since spring. I still have not found out what it wants, and it does well."),
         A9Day(file: "buns.webp", title: "Last one under the glass", text: "Ten minutes before closing. The woman behind me wanted it too, so we shared."),
         A9Day(file: "place-19.webp", title: "Nobody on the beach", text: "Low tide at six. The stones are green on one side only."),
-        A9Day(file: "soup.webp", title: "Pumpkin, again", text: "With the end of Monday's bread, fried in butter."),
+        A9Day(file: "soup.webp", title: "Pumpkin, again", text: "With the end of Monday’s bread, fried in butter."),
     ]
     @State private var at: String? = ["dark": "buns.webp", "sea": "place-19.webp"][Ask.state ?? ""] ?? "agave.webp"
     @State private var shaded = Ask.state != "bare"

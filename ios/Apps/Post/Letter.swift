@@ -1,7 +1,7 @@
 import SwiftUI
 
 nonisolated enum Paper: String, CaseIterable, Identifiable, Codable {
-    case plain = "Plain", lined = "Lined", squared = "Squared", blue = "Airmail", rose = "Rose"
+    case blue = "Airmail", plain = "Plain", lined = "Lined", squared = "Squared", rose = "Rose"
     var id: String { rawValue }
     var colour: [Double] { switch self { case .plain: [0.985, 0.975, 0.95]; case .lined: [0.99, 0.985, 0.96]; case .squared: [0.97, 0.98, 0.98]; case .blue: [0.80, 0.88, 0.95]; case .rose: [0.96, 0.82, 0.79] } }
     var ink: [Double] { self == .rose ? [0.36, 0.08, 0.12] : [0.09, 0.14, 0.32] }

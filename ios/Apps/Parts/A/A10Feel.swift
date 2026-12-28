@@ -121,7 +121,7 @@ private struct A10Face: View {
                 let long = i % 10 == 0 ? 20.0 : i % 5 == 0 ? 13 : 7
                 space.stroke(Path { $0.move(to: at(Double(i) * 10, r - 40)); $0.addLine(to: at(Double(i) * 10, r - 40 - long)) }, with: .color(ink), lineWidth: i % 5 == 0 ? 2.5 : 1.2)
             }
-            for i in 0..<10 { space.draw(Text(i == 0 ? "1000" : "\(i * 100)").font(.system(size: r * 0.105, weight: .semibold)).foregroundStyle(ink), at: at(Double(i) * 100, r - 78)) }
+            for i in 0..<10 { space.draw(Text(i == 0 ? "1000" : "\(i * 100)").font(.system(size: r * 0.105, weight: .semibold)).foregroundStyle(ink), at: at(Double(i) * 100, r - 85)) }
         }
         .accessibilityHidden(true)
     }

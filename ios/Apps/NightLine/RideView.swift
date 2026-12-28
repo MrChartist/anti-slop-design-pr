@@ -63,7 +63,7 @@ struct Road: View {
             ForEach(stops, id: \.offset) { i, name in
                 HStack(spacing: 18) {
                     Circle().fill(Double(i) <= at ? Color(.tertiaryLabel) : i == ride.last ? ride.route.ink : .white).frame(width: i == ride.last ? 16 : 10).frame(width: 30)
-                    Text(name).font(i == ride.last ? .title2.weight(.bold) : .title3).foregroundStyle(Double(i) <= at ? .tertiary : .primary)
+                    Text(name).font(i == ride.last ? .title2.weight(.bold) : .title3).foregroundStyle(Double(i) <= at ? .secondary : .primary)
                 }
                 .frame(height: step).accessibilityElement(children: .combine).accessibilityValue(Double(i) <= at ? "passed" : i == ride.last ? "your stop" : "")
             }

@@ -21,7 +21,7 @@ struct AddView: View {
                     if !text.isEmpty { understood(heard) } else { Text("Use the microphone on the keyboard if you like. It works spoken too.").foregroundStyle(.secondary) }
                     if let trouble { Text(trouble).foregroundStyle(.red) }
                     ViewThatFits(in: .horizontal) { HStack(spacing: 10) { chips(heard) }.fixedSize(); VStack(alignment: .leading, spacing: 10) { chips(heard) } }
-                    PhotosPicker(reading ? "Reading the receipt" : "Read it from a photograph of the receipt", selection: $picture, matching: .images).multilineTextAlignment(.leading).disabled(reading)
+                    PhotosPicker(selection: $picture, matching: .images) { Label(reading ? "Reading the receipt" : "Read it from a photograph of the receipt", systemImage: "text.viewfinder").multilineTextAlignment(.leading).frame(minHeight: 44) }.disabled(reading)
                 }
                 .padding(.horizontal, 24).frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -40,7 +40,7 @@ struct AddView: View {
         ForEach(Book.all) { f in
             let on = heard.with.contains(f.id)
             Button(f.id) { if on { text = text.replacing(try! Regex("(?i)( and| with|,)? *\\b\(f.id)\\b"), with: "") } else { text += text.lowercased().contains(" with ") ? " and \(f.id)" : " with \(f.id)" } }
-                .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(on ? f.ink : .secondary).accessibilityAddTraits(on ? .isSelected : [])
+                .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.large).tint(on ? f.ink : .primary).accessibilityAddTraits(on ? .isSelected : [])
         }
     }
 

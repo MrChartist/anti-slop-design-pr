@@ -80,7 +80,7 @@ struct B7Demo: View {
                 picture("lake.webp", "The lake and the boathouse")
                 Text("Home by four. The last hour along the water was the best.")
             }
-            .font(.body).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 24).padding(.bottom, 110)
+            .font(.body).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 16).padding(.bottom, 110)
         }
         .defaultScrollAnchor(Ask.state == "down" ? .center : nil)
         .navigationTitle("Sunday, to the hut").toolbar(.hidden, for: .tabBar)
@@ -92,7 +92,7 @@ struct B7Demo: View {
         ])
     }
 
-    private func picture(_ file: String, _ words: String) -> some View { Color.clear.frame(height: 236).overlay { Photo(file).scaledToFill() }.clipped().padding(.horizontal, -24).accessibilityElement().accessibilityLabel(words) }
+    private func picture(_ file: String, _ words: String) -> some View { Color.clear.frame(height: 236).overlay { Photo(file).scaledToFill() }.clipped().padding(.horizontal, -16).accessibilityElement().accessibilityLabel(words) }
     private func add(_ symbol: String, _ words: String) { withAnimation(.smooth) { added.insert(B7Line(symbol: symbol, text: "\(words) \(currentTime().formatted(date: .omitted, time: .shortened))"), at: 0) } }
 }
 

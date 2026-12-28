@@ -68,7 +68,7 @@ struct A8Demo: View {
         }
         .foregroundStyle(ink).padding(.horizontal, 24).padding(.bottom, 16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background { DriftGround(from: tea.pale, to: tea.deep, depth: depth).animation(.linear(duration: 1), value: depth) }
-        .environment(\.colorScheme, ink == .black ? .light : .dark)
+        .environment(\.colorScheme, ink == .black ? .light : .dark).preferredColorScheme(ink == .black ? .light : .dark)
         .sensoryFeedback(.success, trigger: left == 0) { $1 }
     }
     private func note(_ spent: Double, _ left: Int) -> String {

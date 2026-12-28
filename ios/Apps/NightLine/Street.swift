@@ -41,7 +41,7 @@ struct Street: View {
         }
         // the wet road
         var road = Path(); road.addLines([CGPoint(x: far.x, y: far.y), CGPoint(x: far.x + w * 1.05, y: h), CGPoint(x: far.x - w * 1.35, y: h)]); road.closeSubpath()
-        space.fill(road, with: .linearGradient(Gradient(colors: [Color(red: 0.12, green: 0.22, blue: 0.20), Color(red: 0.02, green: 0.06, blue: 0.055)]), startPoint: far, endPoint: CGPoint(x: far.x, y: h)))
+        space.fill(road, with: .linearGradient(Gradient(colors: [Color(red: 0.12, green: 0.22, blue: 0.20), .street]), startPoint: far, endPoint: CGPoint(x: far.x, y: h)))
         // street lamps
         for i in 0..<6 {
             let k = near(Double(i) * 2 + 0.8), at = CGPoint(x: far.x - w * 0.86 * k, y: far.y - h * 0.46 * k), r = 9 * k + 1

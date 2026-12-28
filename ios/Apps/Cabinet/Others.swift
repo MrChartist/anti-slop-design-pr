@@ -45,6 +45,7 @@ struct VisitView: View {
                 Section { Stepper("Adults: \(adults)", value: $adults, in: 0...8); Stepper("Under 18: \(children), free", value: $children, in: 0...8) }
                 Section { Button { done = true } label: { Text(adults == 0 ? "Ask for free tickets" : "Tickets for \((Double(adults) * 9).formatted(.currency(code: "EUR")))").frame(maxWidth: .infinity) }.disabled(adults + children == 0) } footer: { Text("A sample. There is no such museum, and no money moves.") }
             }
+            .scrollContentBackground(.hidden).background(Color.wall)
             .navigationTitle("Visit")
             .alert("See you \(day.formatted(.dateTime.weekday(.wide).day().month(.wide)))", isPresented: $done) { Button("Good") {} } message: { Text("This is where the tickets would go into Wallet.") }
         }
@@ -66,6 +67,7 @@ struct SearchView: View {
                     .padding(.vertical, 4).accessibilityElement(children: .combine)
                 }
             }
+            .scrollContentBackground(.hidden).background(Color.wall)
             .overlay { if !text.isEmpty, found.isEmpty { ContentUnavailableView.search(text: text) } }
             .navigationTitle("Search").navigationDestination(for: Thing.self) { ThingView(thing: $0) }
             .searchable(text: $text, prompt: "Silk, gold, Naples, 1669")

@@ -56,11 +56,13 @@ struct OnTheStove: ViewModifier {
                 Button { open = true } label: {
                     HStack(spacing: 10) {
                         Left(run: next).font(.headline).monospacedDigit()
-                        Text(kitchen.timers.count > 1 ? "\(Recipe.named(next.recipe).name), and \(kitchen.timers.count - 1) more" : Recipe.named(next.recipe).name).font(.subheadline).lineLimit(1)
+                        Text(kitchen.timers.count > 1 ? "\(Recipe.named(next.recipe).name), and \(kitchen.timers.count - 1) more" : Recipe.named(next.recipe).name).font(.subheadline).lineLimit(1).minimumScaleFactor(0.75)
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.up").font(.footnote.weight(.semibold)).accessibilityHidden(true)
                     }
-                    .padding(.horizontal, 18).contentShape(.rect)
+                    .padding(.horizontal, 18).frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(.rect)
+                    // over a photograph the glass alone leaves the words unreadable
+                    .background(Color(.systemBackground).opacity(0.7), in: .capsule)
                 }
                 .buttonStyle(.plain).accessibilityHint("Shows all timers")
             }

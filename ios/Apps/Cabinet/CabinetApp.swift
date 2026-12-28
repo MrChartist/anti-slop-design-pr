@@ -35,7 +35,7 @@ struct Tabs: View {
 struct DarkView: View {
     let done: () -> Void
     @State private var lamp = CGPoint(x: -0.9, y: -0.7)
-    @State private var on = Launch.screen == "lit" ? 1.0 : 0
+    @State private var on = Launch.screen == "lit" ? 1.0 : 0.16 // a glimmer, so nobody takes the dark for a broken screen
     @State private var found = Launch.screen == "lit"
     @ScaledMetric(relativeTo: .largeTitle) private var big = 42.0
 
@@ -58,7 +58,7 @@ struct DarkView: View {
             }.onEnded { _ in withAnimation(.smooth) { found = true } })
             .accessibilityAction(named: "Light it") { on = 1; found = true }
         }
-        .environment(\.colorScheme, .dark).preferredColorScheme(.dark).statusBarHidden(!found)
+        .environment(\.colorScheme, .dark).preferredColorScheme(.dark)
         .sensoryFeedback(.success, trigger: found)
     }
 }

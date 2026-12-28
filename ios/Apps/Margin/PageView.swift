@@ -7,7 +7,8 @@ struct PageView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var calm
     @AppStorage("size") private var size = 19.0
-    @AppStorage("light") private var chosen = Light.cream
+    @AppStorage("light") private var chosen: Light?
+    @Environment(\.colorScheme) private var scheme
     @State private var text: [[Substring]] = []
     @State private var tops: [Int: CGRect] = [:]
     @State private var tall = 0.0
@@ -17,7 +18,8 @@ struct PageView: View {
     @State private var spot = ScrollPosition()
     enum Sheet: String, Identifiable { case note, type, search; var id: String { rawValue } }
 
-    private var light: Light { Launch.screen == "night" ? .night : chosen }
+    /// Until somebody chooses, the paper follows the phone.
+    private var light: Light { Launch.screen == "night" ? .night : chosen ?? (scheme == .dark ? .night : .cream) }
 
     var body: some View {
         let done = Launch.screen == "finished"
@@ -33,6 +35,8 @@ struct PageView: View {
                     if !text.isEmpty { end.padding(.horizontal, 26).padding(.vertical, 60).id(-1) }
                 }
                 .scrollPosition($spot).coordinateSpace(.named("page"))
+                // with three keys in the bar the phone would lay a grey veil over the paper
+                .scrollEdgeEffectHidden(picked != nil, for: .bottom)
             }
             .background(light.paper)
             .toolbar {

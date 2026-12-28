@@ -86,7 +86,7 @@ struct E5Demo: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(p.name).font(.headline)
                     Text(p.place).font(.subheadline).foregroundStyle(.secondary)
-                    if p.ordered { Label("At the printer", systemImage: "printer").font(.subheadline).foregroundStyle(scheme == .dark ? Color(red: 0.45, green: 0.83, blue: 0.76) : Color(red: 0.02, green: 0.42, blue: 0.38)) }
+                    if p.ordered { HStack(spacing: 5) { Image(systemName: "printer").accessibilityHidden(true); Text("At the printer") }.font(.subheadline).foregroundStyle(scheme == .dark ? Color(red: 0.45, green: 0.83, blue: 0.76) : Color(red: 0.02, green: 0.42, blue: 0.38)) }
                 }
                 .fixedSize(horizontal: false, vertical: true).alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
             }
@@ -95,8 +95,8 @@ struct E5Demo: View {
         .listStyle(.plain).environment(\.editMode, $edit)
         .navigationTitle(on ? "Choose pictures" : "Seven days on foot").navigationBarBackButtonHidden(on)
         .toolbar {
-            if on { ToolbarItem(placement: .topBarLeading) { Button(chosen.count == pictures.count ? "None" : "All") { chosen = chosen.count == pictures.count ? [] : Set(pictures.map(\.id)) } } }
-            ToolbarItem(placement: .topBarTrailing) { Button(on ? "Cancel" : "Choose") { flip(!on) } }
+            if on { ToolbarItem(placement: .topBarLeading) { Button(chosen.count == pictures.count ? "None" : "All") { chosen = chosen.count == pictures.count ? [] : Set(pictures.map(\.id)) }.tint(.primary) } }
+            ToolbarItem(placement: .topBarTrailing) { Button(on ? "Cancel" : "Choose") { flip(!on) }.tint(.primary) }
         }
         .safeAreaInset(edge: .bottom) {
             if on {

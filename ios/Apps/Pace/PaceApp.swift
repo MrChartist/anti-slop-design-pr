@@ -30,7 +30,7 @@ struct ReadyView: View {
             Track(you: 0, rival: nil, outer: 52)
             VStack(alignment: .leading, spacing: 10) {
                 Spacer(minLength: 0)
-                Text(runner.way.name).font(.system(size: big, weight: .black)).fontWidth(.compressed).tightLines(0.18).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
+                Text(runner.way.name).font(.system(size: min(big, 68), weight: .black)).fontWidth(.compressed).tightLines(0.18).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
                 Text(runner.rival.map { "\(km(runner.way.metres)). You ran it on \($0.on.formatted(.dateTime.weekday(.wide))) in \(clock($0.seconds))." } ?? "\(km(runner.way.metres)). The first time sets the time to beat.").font(.title3).fixedSize(horizontal: false, vertical: true)
                 if runner.refused { Text("Pace may not see where you are, so it cannot measure. Allow it in Settings, under Location.").font(.body.weight(.semibold)).padding(.top, 6); Button("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } }.buttonStyle(.glass) } else if runner.runs.isEmpty { Text("The phone’s edge is a track, and one lap of it is 400 metres. Where you are is only used while you run, and stays on this phone.").font(.body).opacity(0.86).padding(.top, 6).fixedSize(horizontal: false, vertical: true) }
                 Spacer(minLength: 0)
@@ -62,7 +62,7 @@ struct RunningView: View {
     var body: some View {
         let ahead = runner.ahead, n = Int(abs(ahead ?? 0).rounded())
         ZStack {
-            Track(you: runner.metres, rival: runner.rival.map { $0.metres(at: runner.seconds) }).ignoresSafeArea().animation(calm ? nil : .linear(duration: 0.12), value: runner.metres)
+            Track(you: runner.metres, rival: runner.rival.map { $0.metres(at: runner.seconds) }, underClock: true).ignoresSafeArea().animation(calm ? nil : .linear(duration: 0.12), value: runner.metres)
             VStack(alignment: .leading, spacing: 0) {
                 if runner.held { paused } else if arm { figure } else {
                     Text(clock(runner.seconds)).font(.title2.weight(.semibold)).monospacedDigit().accessibilityLabel("Time \(clock(runner.seconds))")
@@ -70,13 +70,13 @@ struct RunningView: View {
                     Spacer()
                     if ahead != nil { Text("\(n)").font(.system(size: big * 2, weight: .black)).fontWidth(.compressed).monospacedDigit().contentTransition(.numericText()).tightLines(0.22).minimumScaleFactor(0.5).lineLimit(1) }
                     Text(ahead == nil ? "First time here" : (n == 1 ? "second " : "seconds ") + ((ahead ?? 0) >= 0 ? "ahead" : "behind")).font(.system(size: big * 0.5, weight: .black)).fontWidth(.compressed).minimumScaleFactor(0.5).lineLimit(1)
-                    if let r = runner.rival { Text("of the you who ran here on \(r.on.formatted(.dateTime.weekday(.wide)))").font(.title3).fixedSize(horizontal: false, vertical: true) }
+                    if let r = runner.rival { Text("\((ahead ?? 0) >= 0 ? "of " : "")the you who ran here on \(r.on.formatted(.dateTime.weekday(.wide)))").font(.title3).fixedSize(horizontal: false, vertical: true) }
                     Spacer()
                     feel.animation(calm ? nil : .smooth, value: runner.next)
                     controls.padding(.top, 26)
                 }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).foregroundStyle(.white).padding(.horizontal, 84).padding(.vertical, 34).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).foregroundStyle(.white).padding(.horizontal, 84).padding(.top, 34).padding(.bottom, 44).dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .contentShape(.rect).onTapGesture { if !runner.held { withAnimation(calm ? nil : .smooth) { arm.toggle() } } }
         .accessibilityAction(named: arm ? "Show everything" : "Only the pace") { arm.toggle() }

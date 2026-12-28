@@ -90,7 +90,7 @@ struct A6Demo: View {
         }
     }
     private var note: some View {
-        LoosePaper("Note about firewood", turn: -3, stock: Color(red: 0.98, green: 0.80, blue: 0.36), at: CGSize(width: -54, height: 236), raise: { front("note") }) {
+        LoosePaper("Note about firewood", turn: -3, stock: Color(red: 0.98, green: 0.80, blue: 0.36), at: CGSize(width: -54, height: 266), raise: { front("note") }) {
             Text("Dry wood is behind the barn. Please carry in as much as you burn.").font(.system(.body, design: .rounded, weight: .medium)).foregroundStyle(.black.opacity(0.84)).padding(18).frame(width: 190, height: 178, alignment: .topLeading)
         }
     }

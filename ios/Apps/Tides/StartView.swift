@@ -13,7 +13,7 @@ struct StartView: View {
         let at = currentTime().startOfDay + hour * 3600
         ZStack(alignment: .bottomLeading) {
             Shore(level: store.beach.level(at), sun: max(9, store.beach.sun(at)))
-            LinearGradient(colors: [.clear, Color(red: 0.01, green: 0.10, blue: 0.20).opacity(0.6)], startPoint: .top, endPoint: .bottom).frame(height: 420).ignoresSafeArea().allowsHitTesting(false)
+            LinearGradient(colors: [.clear, Color(red: 0.01, green: 0.10, blue: 0.20).opacity(0.6)], startPoint: .top, endPoint: .bottom).frame(height: 460).frame(maxHeight: .infinity, alignment: .bottom).ignoresSafeArea().allowsHitTesting(false)
             VStack(alignment: .leading, spacing: 12) {
                 Text(moved ? "That is all\nthere is to it" : "Pull the sea\nacross the day").font(.system(size: big, weight: .bold)).tracking(-1).fixedSize(horizontal: false, vertical: true).contentTransition(.opacity)
                 Text(moved ? "Which beach is yours?" : "Drag left or right, anywhere.").font(.title3.weight(.medium))

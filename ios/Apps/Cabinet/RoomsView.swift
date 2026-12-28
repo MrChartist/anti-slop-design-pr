@@ -51,8 +51,9 @@ struct Standing: View {
     let thing: Thing
     let tall: Double
     var body: some View {
-        Photo("\(thing.id).webp").aspectRatio(thing.shape, contentMode: .fit).frame(maxWidth: 292, maxHeight: tall)
+        Photo("\(thing.id).webp").aspectRatio(thing.shape, contentMode: .fit)
             .background(alignment: .bottom) { Ellipse().fill(.black.opacity(0.42)).frame(height: 16).padding(.horizontal, 10).blur(radius: 8).offset(y: 5) }
+            .frame(maxWidth: 292, maxHeight: tall, alignment: .bottom)
             .accessibilityHidden(true)
     }
 }

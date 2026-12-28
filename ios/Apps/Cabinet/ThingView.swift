@@ -6,6 +6,7 @@ struct ThingView: View {
     let thing: Thing
     @Environment(Shelf.self) private var shelf
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.dynamicTypeSize) private var size
     @State private var held: CGPoint?
     @State private var near = 1.0
     @State private var began = 1.0
@@ -15,17 +16,17 @@ struct ThingView: View {
     var body: some View {
         GeometryReader { space in
             TimelineView(.animation(minimumInterval: 1 / 60, paused: calm || held != nil || Launch.screen != nil)) { moment in
-                let s = moment.date.timeIntervalSinceReferenceDate * 0.6, lamp = held ?? (calm || Launch.screen != nil ? resting : CGPoint(x: sin(s) * 1.0, y: -0.62 + cos(s * 0.7) * 0.25)), hang = CGPoint(x: space.size.width * (0.5 + lamp.x / 2.4), y: space.size.height * (0.44 + lamp.y / 2.4))
+                let s = moment.date.timeIntervalSinceReferenceDate * 0.6, lamp = held ?? (calm || Launch.screen != nil ? resting : CGPoint(x: sin(s) * 1.0, y: -0.62 + cos(s * 0.7) * 0.25)), hang = CGPoint(x: space.size.width * (0.5 + lamp.x / 2.4), y: space.size.height * (middle + lamp.y / 2.4))
                 ZStack {
                     Color(red: 0.035, green: 0.032, blue: 0.03)
                     RadialGradient(colors: [Color(red: 1, green: 0.88, blue: 0.68).opacity(0.17), .clear], center: UnitPoint(x: hang.x / space.size.width, y: hang.y / space.size.height), startRadius: 0, endRadius: 330)
                     Lit(thing: thing, lamp: lamp).scaleEffect(near).rotation3DEffect(.degrees(calm ? 0 : lamp.x * -5), axis: (0, 1, 0), perspective: 0.4).rotation3DEffect(.degrees(calm ? 0 : lamp.y * 4), axis: (1, 0, 0), perspective: 0.4)
-                        .padding(.horizontal, thing.shape > 1 ? 14 : 40).frame(maxHeight: space.size.height * 0.62).position(x: space.size.width / 2, y: space.size.height * 0.44)
+                        .padding(.horizontal, thing.shape > 1 ? 14 : 40).frame(maxHeight: space.size.height * 0.62).position(x: space.size.width / 2, y: space.size.height * middle)
                     Circle().fill(Color(red: 1, green: 0.96, blue: 0.88)).frame(width: 15, height: 15).shadow(color: Color(red: 1, green: 0.84, blue: 0.56), radius: 14).shadow(color: Color(red: 1, green: 0.84, blue: 0.56).opacity(0.7), radius: 38).position(hang).accessibilityHidden(true)
                 }
             }
             .contentShape(.rect)
-            .gesture(DragGesture(minimumDistance: 4).onChanged { held = CGPoint(x: (($0.location.x) / space.size.width - 0.5) * 2.4, y: ($0.location.y / space.size.height - 0.44) * 2.4) })
+            .gesture(DragGesture(minimumDistance: 4).onChanged { held = CGPoint(x: (($0.location.x) / space.size.width - 0.5) * 2.4, y: ($0.location.y / space.size.height - middle) * 2.4) })
             .simultaneousGesture(MagnifyGesture().onChanged { near = min(3.5, max(1, began * $0.magnification)) }.onEnded { _ in began = near; if near < 1.08 { withAnimation(.smooth) { near = 1; began = 1 } } })
             .onTapGesture(count: 2) { withAnimation(calm ? nil : .smooth) { near = near > 1 ? 1 : 2.2; began = near } }
         }
@@ -43,6 +44,8 @@ struct ThingView: View {
         .onDisappear { voice.stop() }
     }
 
+    /// How far down the thing hangs. Very large words need the room below it.
+    private var middle: Double { size.isAccessibilitySize ? 0.38 : 0.44 }
     private var resting: CGPoint { CGPoint(x: -0.85, y: -0.6) }
 
     private var words: some View {

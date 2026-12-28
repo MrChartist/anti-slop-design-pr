@@ -51,7 +51,7 @@ struct NextView: View {
     private func row(_ d: Departure, _ now: Date) -> some View {
         let minutes = d.minutes(now), near = minutes < 12
         return HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(d.line.id).font(.headline.width(.condensed)).foregroundStyle(d.line.ink).padding(.horizontal, 8).padding(.vertical, 3).background(d.line.colour, in: .rect(cornerRadius: 6)).opacity(d.cancelled ? 0.45 : 1)
+            Text(d.line.id).font(.headline.width(.condensed)).foregroundStyle(d.line.ink).frame(minWidth: 26).padding(.horizontal, 7).padding(.vertical, 3).background(d.line.colour, in: .rect(cornerRadius: 6)).opacity(d.cancelled ? 0.45 : 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(d.line.to).font(near && !d.cancelled ? .title3.weight(.semibold) : .body).strikethrough(d.cancelled)
                 if d.cancelled { Text("Cancelled, no driver").font(.subheadline).foregroundStyle(.red) } else if d.late > 0 { Text("\(d.late) minutes late").font(.subheadline).foregroundStyle(.secondary) }

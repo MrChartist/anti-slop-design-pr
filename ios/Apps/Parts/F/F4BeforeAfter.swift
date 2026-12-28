@@ -24,7 +24,7 @@ struct BeforeAfter<Before: View, After: View>: View {
                 after.scaledToFill().frame(width: w, height: h).clipped()
                 before.scaledToFill().frame(width: w, height: h).clipped().clipShape(WiperCut(line: line, lean: lean))
                 WiperEdge(line: line, lean: lean).stroke(.white, lineWidth: 2.5)
-                Image(systemName: "chevron.left.chevron.right").font(.headline).foregroundStyle(.white).frame(width: 54, height: 54).glassEffect(.regular.interactive(), in: .circle)
+                Image(systemName: "chevron.left.chevron.right").font(.headline).foregroundStyle(.primary).frame(width: 54, height: 54).glassEffect(.regular.interactive(), in: .circle)
                     .rotationEffect(.radians(lean)).position(x: w * line, y: h * 0.5)
             }
             .contentShape(.rect)
@@ -79,12 +79,13 @@ private nonisolated struct WiperEdge: Shape {
 
 /// A slide from an attic, before and after four hours of cleaning.
 struct F4Demo: View {
-    @State private var line = Ask.state == "after" ? 0.14 : Ask.state == "before" ? 0.88 : 0.5
+    @State private var line = Ask.state == "after" ? 0.28 : Ask.state == "before" ? 0.68 : 0.5
     var body: some View {
         BeforeAfter(at: $line) {
             Photo("high.webp").grayscale(0.92).contrast(0.62).brightness(0.10).colorMultiply(Color(red: 0.95, green: 0.83, blue: 0.64)).overlay { F4Dirt() }
         } after: { Photo("high.webp").contrast(1.04) }
         .showsItself().ignoresSafeArea()
+        .preferredColorScheme(.light) // the sky is pale at night as well, and the clock stands on it
         .overlay(alignment: .bottomLeading) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("The upper hut, about 1974").font(.title.bold()).tracking(-0.4)

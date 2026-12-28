@@ -27,7 +27,7 @@ struct I4Demo: View {
             HStack(spacing: 8) { Capsule().fill(.black).frame(width: 126, height: 37); Image(systemName: "bus.fill").foregroundStyle(yellow).frame(width: 37, height: 37).background(.black, in: .circle) }.accessibilityElement().accessibilityLabel("With a second activity, only a small bus is left")
             Text("Beside a second activity only the small bus is left, so it has to say enough on its own.").font(.headline).multilineTextAlignment(.center).padding(.horizontal, 30)
             Spacer()
-            Button(ride.going ? "End it" : "Start it for real") { if ride.going { ride.end() } else { ride.start() } }.buttonStyle(.glassProminent).controlSize(.large)
+            Button(ride.going ? "End it" : "Start it for real") { if ride.going { ride.end() } else { ride.start() } }.mainButton().tint(.primary).controlSize(.large)
             if ride.refused { Text("Live Activities are off for this app.").font(.subheadline) }
         }
         .padding(.bottom, 24).frame(maxWidth: .infinity, maxHeight: .infinity).dynamicTypeSize(...DynamicTypeSize.xxLarge)

@@ -7,7 +7,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(Book.self) private var book
-    @State private var path: [Goal] = ["friend": .friend("Sam"), "owe": .friend("Leo"), "trip": .trip("Lisbon")][Launch.screen ?? ""].map { [$0] } ?? []
+    @State private var path: [Goal] = ["friend": .friend("Sam"), "owe": .friend("Ada"), "trip": .trip("Lisbon")][Launch.screen ?? ""].map { [$0] } ?? []
     @State private var add = Launch.screen == "add" || Launch.screen == "receipt"
     @ScaledMetric(relativeTo: .largeTitle) private var big = 40.0
     enum Goal: Hashable { case friend(String), trip(String) }

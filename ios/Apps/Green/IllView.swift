@@ -47,7 +47,7 @@ struct SickLeaf: View {
     var body: some View {
         Canvas { space, size in
             let h = size.height, w = min(size.width, h * (sign == .pale ? 0.42 : 0.72)), x = size.width / 2, green = sign == .pale ? Color(red: 0.72, green: 0.82, blue: 0.52) : Color(red: 0.24, green: 0.50, blue: 0.24)
-            if sign == .soft { space.translateBy(x: x, y: h); space.rotate(by: .degrees(-38)); space.translateBy(x: -x - h * 0.02, y: -h * 0.98) }
+            if sign == .soft { space.translateBy(x: x + h * 0.30, y: h); space.rotate(by: .degrees(-38)); space.translateBy(x: -x - h * 0.02, y: -h * 0.98) }
             var leaf = Path(); leaf.move(to: CGPoint(x: x, y: h * 0.03)); leaf.addCurve(to: CGPoint(x: x, y: h * 0.86), control1: CGPoint(x: x + w * 0.62, y: h * 0.24), control2: CGPoint(x: x + w * 0.56, y: h * 0.72)); leaf.addCurve(to: CGPoint(x: x, y: h * 0.03), control1: CGPoint(x: x - w * 0.56, y: h * 0.72), control2: CGPoint(x: x - w * 0.62, y: h * 0.24))
             var stalk = Path(); stalk.move(to: CGPoint(x: x, y: h * 0.10)); stalk.addLine(to: CGPoint(x: x, y: h)); space.fill(leaf, with: .color(green))
             var on = space; on.clip(to: leaf)

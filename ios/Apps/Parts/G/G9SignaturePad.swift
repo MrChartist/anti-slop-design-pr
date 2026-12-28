@@ -107,7 +107,7 @@ struct G9Demo: View {
             ToolbarItem(placement: .bottomBar) { Button(sideways ? "Turn the paper back" : "Turn the paper sideways", systemImage: sideways ? "rectangle.portrait.rotate" : "rectangle.landscape.rotate") { withAnimation(calm ? nil : .smooth(duration: 0.5)) { sideways.toggle() } }.disabled(done) }
             ToolbarItem(placement: .bottomBar) { Button("Type my name instead", systemImage: "keyboard") { naming = true }.disabled(done) }
             ToolbarSpacer(.flexible, placement: .bottomBar)
-            ToolbarItem(placement: .bottomBar) { Button(sideways ? "Done" : "Take it home") { withAnimation(calm ? nil : .smooth) { if sideways { sideways = false } else { done = true } } }.buttonStyle(.glassProminent).disabled(done || (ink.isEmpty && name.isEmpty)) }
+            ToolbarItem(placement: .bottomBar) { Button(sideways ? "Done" : "Take it home") { withAnimation(calm ? nil : .smooth) { if sideways { sideways = false } else { done = true } } }.buttonStyle(.glassProminent).tint(sideways ? InkView.blue : Color(red: 1, green: 0.76, blue: 0.50)).disabled(done || (ink.isEmpty && name.isEmpty)) }
         }
         .toolbar(.hidden, for: .tabBar).sensoryFeedback(.success, trigger: done) { $1 }
         .alert("Sign by name", isPresented: $naming) { TextField("Your name", text: $name); Button("Use it") { ink = [] }; Button("Cancel", role: .cancel) { name = "" } }

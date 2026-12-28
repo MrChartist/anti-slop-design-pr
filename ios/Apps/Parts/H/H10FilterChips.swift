@@ -129,7 +129,7 @@ nonisolated struct H10Walk: Identifiable, Sendable {
     static let all = [
         H10Walk(id: "The arch and back", minutes: 45, x: 0.60, y: 0.39, has: ["dogs", "swim"]), H10Walk(id: "Upper cliff path", minutes: 110, x: 0.24, y: 0.42, has: ["dogs", "round"]), H10Walk(id: "Steps to the shingle", minutes: 25, x: 0.43, y: 0.52, has: ["swim"]),
         H10Walk(id: "Sheep field round", minutes: 50, x: 0.14, y: 0.55, has: ["round", "pram"]), H10Walk(id: "To the old kiln", minutes: 75, x: 0.33, y: 0.60, has: ["dogs", "round", "tea"]), H10Walk(id: "Long beach", minutes: 95, x: 0.55, y: 0.68, has: ["dogs", "swim", "tea"]),
-        H10Walk(id: "The headland", minutes: 65, x: 0.10, y: 0.29, has: ["round"]), H10Walk(id: "Farm track", minutes: 40, x: 0.10, y: 0.70, has: ["dogs", "pram", "tea"]), H10Walk(id: "Coastguard's row", minutes: 35, x: 0.42, y: 0.77, has: ["round", "pram", "tea"]),
+        H10Walk(id: "The headland", minutes: 65, x: 0.10, y: 0.29, has: ["round"]), H10Walk(id: "Farm track", minutes: 40, x: 0.10, y: 0.70, has: ["dogs", "pram", "tea"]), H10Walk(id: "Coastguard’s row", minutes: 35, x: 0.42, y: 0.77, has: ["round", "pram", "tea"]),
         H10Walk(id: "The far cove", minutes: 150, x: 0.72, y: 0.77, has: ["swim"]), H10Walk(id: "Ridge at sunset", minutes: 80, x: 0.22, y: 0.30, has: ["dogs"]), H10Walk(id: "Meadow loop", minutes: 55, x: 0.30, y: 0.74, has: ["dogs", "round", "pram"])
     ]
 }

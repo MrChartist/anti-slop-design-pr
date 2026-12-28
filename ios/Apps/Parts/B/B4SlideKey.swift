@@ -68,6 +68,7 @@ struct B4Demo: View {
             ZStack {
                 Photo("barn.webp").scaledToFill()
                 Color(red: 0.02, green: 0.05, blue: 0.17).opacity(way * 0.74)
+                LinearGradient(colors: [.black.opacity(0.5), .clear], startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.2))
                 LinearGradient(colors: [.clear, .black.opacity(0.82)], startPoint: UnitPoint(x: 0.5, y: 0.42), endPoint: UnitPoint(x: 0.5, y: 0.82))
             }
             .ignoresSafeArea()

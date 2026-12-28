@@ -43,7 +43,7 @@ struct A7Demo: View {
                 Color.clear.frame(minHeight: 180).overlay { Photo("high.webp").scaledToFill() }.nestedCorners().accessibilityElement().accessibilityLabel("The log hut under a pink sky")
                 panel.padding(.horizontal, max(4, 24 - mount)).padding(.top, 20)
             }
-            .padding(mount).background(scheme == .dark ? Color(red: 0.13, green: 0.14, blue: 0.15) : Color(red: 0.96, green: 0.97, blue: 0.98)).nestedCorners().padding(14)
+            .padding([.horizontal, .bottom], mount).padding(.top, max(mount, 50)).background(scheme == .dark ? Color(red: 0.13, green: 0.14, blue: 0.15) : Color(red: 0.96, green: 0.97, blue: 0.98)).nestedCorners().padding(14)
         }
         .ignoresSafeArea().animation(calm ? nil : .smooth(duration: 0.4), value: wood)
         .alert("This is a sample. No frame is made.", isPresented: $ordered) {}

@@ -60,6 +60,7 @@ struct E10Demo: View {
     @State private var tries = Ask.state == "again" ? 1 : 0
     @State private var ticket = false
     @Environment(\.colorScheme) private var scheme
+    @ScaledMetric(relativeTo: .title) private var column = 66.0
     private let morning = [E10Boat(id: "7:10", back: "8:05", note: "No bicycles"), E10Boat(id: "9:40", back: "10:35", note: "Stops at the lighthouse"), E10Boat(id: "12:15", back: "13:10", note: "Small boat, forty seats")]
     private let evening = [E10Boat(id: "14:30", back: "15:25", note: "Stops at the lighthouse"), E10Boat(id: "17:00", back: "17:55", note: "The full one"), E10Boat(id: "19:45", back: "20:40", note: "Last boat home")]
 
@@ -99,7 +100,7 @@ struct E10Demo: View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(list) { b in
                 HStack(alignment: .firstTextBaseline, spacing: 16) {
-                    Text(b.id).font(.title.weight(.bold)).fontWidth(.condensed).monospacedDigit()
+                    Text(b.id).font(.title.weight(.bold)).fontWidth(.condensed).monospacedDigit().frame(minWidth: column, alignment: .leading)
                     VStack(alignment: .leading, spacing: 2) { Text("Arrives \(b.back)").font(.body.weight(.medium)).monospacedDigit(); Text(b.note).font(.subheadline).opacity(0.75) }
                 }
                 .fixedSize(horizontal: false, vertical: true).padding(.vertical, 12).accessibilityElement(children: .combine)

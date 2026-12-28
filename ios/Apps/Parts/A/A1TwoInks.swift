@@ -71,7 +71,11 @@ struct A1Demo: View {
             }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .background { ZStack { Rectangle().fill(inks.ground).environment(\.colorScheme, .light); half(Rectangle().fill(inks.ground).environment(\.colorScheme, .dark)) }.ignoresSafeArea() }
+        .background {
+            // Under the clock and the battery the ground stays whole, or one of them could not be read.
+            Rectangle().fill(inks.ground).ignoresSafeArea()
+            ZStack { Rectangle().fill(inks.ground).environment(\.colorScheme, .light); half(Rectangle().fill(inks.ground).environment(\.colorScheme, .dark)) }.ignoresSafeArea(edges: [.horizontal, .bottom])
+        }
         .overlay(alignment: .leading) { handle.offset(x: wide * line - 30) }
         .onGeometryChange(for: Double.self) { $0.size.width } action: { wide = $0 }
         .environment(\.firmColours, firm)
@@ -88,7 +92,7 @@ struct A1Demo: View {
 
     private var handle: some View {
         ZStack {
-            Rectangle().fill(.white).frame(width: 2).ignoresSafeArea().allowsHitTesting(false)
+            Rectangle().fill(.white).frame(width: 2).ignoresSafeArea(edges: .bottom).allowsHitTesting(false)
             Image(systemName: "arrow.left.and.right").font(.headline).foregroundStyle(.black).frame(width: 52, height: 52).background(.white, in: .circle).contentShape(.circle).gesture(drag).offset(y: -92)
         }
         .frame(width: 60)
