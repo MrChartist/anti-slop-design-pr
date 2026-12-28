@@ -1,10 +1,10 @@
 # Who to study, in every trade
 
-257 trades and 2206 sites, gathered in December 2026. The trades follow the United Nations list of industries, so none is missing by accident. Two or more sites in each are used by the whole world, and India has its own wherever it has good ones.
+330 trades and 2749 sites, gathered in December 2026. The trades follow the United Nations list of industries, so none is missing by accident. Two or more sites in each are used by the whole world, and India has its own wherever it has good ones.
 
 In a project, ask in your own words: `antislop sites "buy sell website"`, or `--in IN` for one country first. `antislop like "Zerodha" --for layout` then photographs a site and reads how it is built.
 
-Take how a site works, never its name, logo, words or pictures. Every address was tried. 562 would not open for our machine and are marked ○: what is said of them is what is known, not what we saw, so open them yourself. Sites change; what stands here was true when it was written.
+Take how a site works, never its name, logo, words or pictures. Every address was tried. 624 would not open for our machine and are marked ○: what is said of them is what is known, not what we saw, so open them yourself. Sites change; what stands here was true when it was written.
 
 - **[Money](#money)**: [Charting and market data](#charting-and-market-data), [Stock broker and trading app](#stock-broker-and-trading-app), [Crypto exchange](#crypto-exchange), [Crypto wallet and DeFi](#crypto-wallet-and-defi), [High street bank](#high-street-bank), [App-only bank](#app-only-bank), [Payments for businesses](#payments-for-businesses), [Wallets, UPI and money transfer](#wallets-upi-and-money-transfer), [Loans and credit](#loans-and-credit), [Credit cards and rewards](#credit-cards-and-rewards), [Insurance company](#insurance-company), [Insurance comparison](#insurance-comparison), [Mutual funds and wealth](#mutual-funds-and-wealth), [Personal budgeting](#personal-budgeting), [Accounting, invoicing and tax software](#accounting-invoicing-and-tax-software), [Pensions and retirement](#pensions-and-retirement), [Crowdfunding](#crowdfunding), [Venture capital and private equity](#venture-capital-and-private-equity), [Stock exchange](#stock-exchange), [Financial news](#financial-news), [Microfinance and gold loans](#microfinance-and-gold-loans), [Buy now, pay later](#buy-now-pay-later), [Investor relations and annual reports](#investor-relations-and-annual-reports), [Holding company or conglomerate](#holding-company-or-conglomerate)
 - **[Shops for every day](#shops-for-every-day)**: [General marketplace](#general-marketplace), [Quick commerce, minutes delivery](#quick-commerce-minutes-delivery), [Supermarket and online grocery](#supermarket-and-online-grocery), [Clothing shop](#clothing-shop), [Luxury fashion house](#luxury-fashion-house), [Sneakers and streetwear](#sneakers-and-streetwear), [Beauty and cosmetics](#beauty-and-cosmetics), [Jewellery](#jewellery), [Watches](#watches), [Glasses and eyewear](#glasses-and-eyewear), [Furniture and home](#furniture-and-home), [DIY and hardware shop](#diy-and-hardware-shop), [Electronics shop](#electronics-shop), [Phone maker](#phone-maker), [Computer maker](#computer-maker), [Headphones and audio](#headphones-and-audio), [Cameras](#cameras), [Home appliances](#home-appliances), [Toys and baby](#toys-and-baby), [Bookshop](#bookshop), [Pet shop](#pet-shop), [Sports gear](#sports-gear), [Outdoor gear](#outdoor-gear), [Department store](#department-store), [Brand with one product](#brand-with-one-product)
@@ -14,6 +14,8 @@ Take how a site works, never its name, logo, words or pictures. Every address wa
 - **[Media, play and culture](#media-play-and-culture)**: [News](#news), [Magazine](#magazine), [Newsletter and blog](#newsletter-and-blog), [Podcasts](#podcasts), [Music streaming](#music-streaming), [Film and series streaming](#film-and-series-streaming), [Video sharing](#video-sharing), [Live streaming](#live-streaming), [Social network](#social-network), [Messaging](#messaging), [Forum and community](#forum-and-community), [Photo and inspiration sharing](#photo-and-inspiration-sharing), [Stock photos](#stock-photos), [Film studio and film site](#film-studio-and-film-site), [Cinema tickets](#cinema-tickets), [Concert and event tickets](#concert-and-event-tickets), [Video game](#video-game), [Mobile games company](#mobile-games-company), [Esports](#esports), [Sports league](#sports-league), [Sports club](#sports-club), [Live scores](#live-scores), [Fantasy sports](#fantasy-sports), [Museum](#museum), [Art gallery](#art-gallery), [Theatre, opera, dance](#theatre-opera-dance), [Library](#library), [Musician and label](#musician-and-label), [Book publisher and author](#book-publisher-and-author), [Comics and webtoons](#comics-and-webtoons), [Children's site](#childrens-site), [Festival](#festival), [TV channel and broadcaster](#tv-channel-and-broadcaster), [Radio](#radio), [Weather](#weather), [Encyclopedia and reference](#encyclopedia-and-reference)
 - **[Learning and professions](#learning-and-professions)**: [University](#university), [School](#school), [Online courses](#online-courses), [Language learning](#language-learning), [Exam preparation](#exam-preparation), [Learning to code](#learning-to-code), [Tutoring](#tutoring), [Classroom software](#classroom-software), [Scientific journals](#scientific-journals), [Study abroad and scholarships](#study-abroad-and-scholarships), [Driving school](#driving-school), [Music, dance and art school](#music-dance-and-art-school), [Job board](#job-board), [Freelance marketplace](#freelance-marketplace), [Recruitment agency](#recruitment-agency), [HR and payroll software](#hr-and-payroll-software), [Portfolio of one person](#portfolio-of-one-person), [Design studio](#design-studio), [Advertising agency](#advertising-agency), [Photographer](#photographer), [Consulting firm](#consulting-firm), [Law firm](#law-firm), [Legal help online](#legal-help-online), [Accountancy firm](#accountancy-firm), [PR and communications](#pr-and-communications), [Translation](#translation), [Printing house](#printing-house), [Research lab](#research-lab), [Market research and surveys](#market-research-and-surveys), [Trade fair and conference](#trade-fair-and-conference), [Franchise](#franchise), [Coach and speaker](#coach-and-speaker)
 - **[Software](#software)**: [AI assistant](#ai-assistant), [AI images, video and voice](#ai-images-video-and-voice), [AI coding tool](#ai-coding-tool), [Developer tools](#developer-tools), [Cloud and hosting](#cloud-and-hosting), [Database](#database), [API and documentation](#api-and-documentation), [Open-source project](#open-source-project), [Cybersecurity](#cybersecurity), [VPN and privacy](#vpn-and-privacy), [Analytics](#analytics), [CRM and sales](#crm-and-sales), [Project management](#project-management), [Notes and documents](#notes-and-documents), [Design tools](#design-tools), [Video editing](#video-editing), [Email marketing](#email-marketing), [Customer support software](#customer-support-software), [E-signature](#e-signature), [Video meetings](#video-meetings), [Scheduling](#scheduling), [Cloud storage](#cloud-storage), [No-code and automation](#no-code-and-automation), [Website builder](#website-builder), [Shop platform](#shop-platform), [ERP and business suite](#erp-and-business-suite), [Web browser](#web-browser), [Operating system](#operating-system), [Password manager](#password-manager), [SEO and social tools](#seo-and-social-tools), [Domain names](#domain-names), [Status page](#status-page), [Data platform](#data-platform), [Healthcare software](#healthcare-software), [Restaurant and shop till software](#restaurant-and-shop-till-software)
+- **[Making and moving things](#making-and-moving-things)**: [Car maker](#car-maker), [Electric cars](#electric-cars), [Motorcycles and scooters](#motorcycles-and-scooters), [Used cars](#used-cars), [Car parts](#car-parts), [Car service and repair](#car-service-and-repair), [EV charging](#ev-charging), [Trucks and buses](#trucks-and-buses), [Aircraft maker](#aircraft-maker), [Space company](#space-company), [Defence and security industry](#defence-and-security-industry), [Courier and parcel tracking](#courier-and-parcel-tracking), [Freight and logistics](#freight-and-logistics), [Shipping line and port](#shipping-line-and-port), [Drones](#drones), [Robotics](#robotics), [Industrial machinery](#industrial-machinery), [Tools](#tools), [Chips and semiconductors](#chips-and-semiconductors), [Electronic components](#electronic-components), [3D printing](#3d-printing), [Steel and metals](#steel-and-metals), [Mining](#mining), [Chemicals and materials](#chemicals-and-materials), [Packaging](#packaging), [Paper and pulp](#paper-and-pulp), [Textiles and fabric](#textiles-and-fabric), [Glass and ceramics](#glass-and-ceramics), [Cement and building materials](#cement-and-building-materials), [Lifts and escalators](#lifts-and-escalators), [Heating and cooling](#heating-and-cooling), [Doors, windows and flooring](#doors-windows-and-flooring), [Equipment rental](#equipment-rental), [Boats and yachts](#boats-and-yachts), [Bike and scooter sharing](#bike-and-scooter-sharing)
+- **[Land, energy and public life](#land-energy-and-public-life)**: [Farm and farm shop](#farm-and-farm-shop), [Farming technology](#farming-technology), [Farm machinery](#farm-machinery), [Seeds and crop science](#seeds-and-crop-science), [Dairy and food processing](#dairy-and-food-processing), [Fishing and seafood](#fishing-and-seafood), [Forestry and timber](#forestry-and-timber), [Plants and nurseries](#plants-and-nurseries), [Electricity and gas supplier](#electricity-and-gas-supplier), [Solar](#solar), [Wind and renewable energy](#wind-and-renewable-energy), [Oil and gas](#oil-and-gas), [Batteries and storage](#batteries-and-storage), [Nuclear](#nuclear), [Water supplier](#water-supplier), [Waste and recycling](#waste-and-recycling), [Climate and carbon](#climate-and-carbon), [Mobile network](#mobile-network), [Broadband](#broadband), [Satellite internet and TV](#satellite-internet-and-tv), [Government services](#government-services), [City or town](#city-or-town), [Tax office](#tax-office), [Emergency and public safety](#emergency-and-public-safety), [Courts and legal aid](#courts-and-legal-aid), [Elections and campaigns](#elections-and-campaigns), [Embassy and passports](#embassy-and-passports), [Space agency](#space-agency), [Open data and statistics](#open-data-and-statistics), [Charity](#charity), [Nature and environment group](#nature-and-environment-group), [International organisation](#international-organisation), [Union and professional body](#union-and-professional-body), [Standards and patents](#standards-and-patents), [Zoo, aquarium and park](#zoo-aquarium-and-park), [Animal rescue](#animal-rescue), [Heritage site](#heritage-site), [Blood and organ donation](#blood-and-organ-donation)
 
 ## Money
 
@@ -4571,3 +4573,1212 @@ Take how a site works, never its name, logo, words or pictures. Every address wa
 | [Clover](https://www.clover.com), United States | menus by business type, including restaurants and retail |
 | [SumUp](https://www.sumup.com) | card readers and till software, opening on a country and language chooser |
 | [Loyverse](https://loyverse.com) | till screen with printer and scanner beside a free POS headline |
+
+## Making and moving things
+
+### Car maker
+
+*They come to ask:* Which models are there? What does it cost? Can I configure one? Where can I test drive it?  
+*Expected:* Nearly every good one shows the model range with starting prices, a configurator and a test drive request.  
+*Worth reaching for:* Only the best keep the car itself on screen while every choice updates it, as Porsche does.
+
+| Site | Look at |
+|---|---|
+| [Porsche](https://porsche.com) | one model fills the screen with its name set large and a single Discover more button |
+| [BMW](https://bmw.com) | Build Your Own sits in the top bar above a season sales banner with two buttons |
+| [Mercedes-Benz](https://mercedes-benz.com) | a near-black first screen while the opening media loads; the group site leads to models and stories |
+| [Toyota](https://global.toyota/en) | a new model story fills the top, with Toyota Times news tiles under it |
+| [Maruti Suzuki](https://marutisuzuki.com), India | a full-width model campaign with a film star and the new Brezza |
+| [Tata Motors](https://cars.tatamotors.com) ○, India | the passenger car range with a brand story, separate from the group's company site |
+| [Mahindra](https://auto.mahindra.com), India | top bar splits SUVs, eSUVs, commercial and owners, with a dark mode switch |
+| [Hyundai](https://hyundai.com/in/en), India | a top banner with one Know More button over the model imagery |
+| [Morgan](https://morgan-motor.com), United Kingdom | a Locate Dealer link sits in a top bar over a deep blue first screen |
+
+### Electric cars
+
+*They come to ask:* How far does it go? How fast does it charge? What does it cost? Where can I charge it?  
+*Expected:* Nearly every good one states range, charging time and price for each model.  
+*Worth reaching for:* Only the best turn range and charging into figures you can try for your own trip, as Tesla does.
+
+| Site | Look at |
+|---|---|
+| [Tesla](https://tesla.com) ○ | model pages for its electric cars, with the Supercharger network |
+| [BYD](https://byd.com) | Models, About BYD and News only in the top bar, over two sports cars at sunset |
+| [Rivian](https://rivian.com), United States | a huge "R2" over a moving landscape with two buttons, Meet R2 and Get R2 updates |
+| [Lucid](https://lucidmotors.com), United States | an offer deadline in a red strip, then View Inventory and Get Personalized Offers buttons |
+| [Polestar](https://polestar.com) | a model photo with a cash offer and a link to available cars |
+| [Tata.ev](https://ev.tatamotors.com) ○, India | model and price pages for each electric car, such as Tiago and Curvv |
+| [Mahindra Electric SUV](https://mahindraelectricsuv.com), India | a Test Drive button in the top bar beside each electric model name |
+| [NIO](https://www.nio.com), China | one car in a desert fills the screen with the model name at lower left |
+| [Aptera](https://aptera.us), United States | a solar car close up under the line about driving on sunshine, with a Reserve button |
+
+### Motorcycles and scooters
+
+*They come to ask:* Which models are there? What does it cost on road? What mileage or range does it give? Where is a dealer?  
+*Expected:* Nearly every good one shows each model with price, specs, colours and a dealer or test ride link.  
+*Worth reaching for:* Only the best let you build the bike with accessories and see it change, as Royal Enfield does.
+
+| Site | Look at |
+|---|---|
+| [Ducati](https://ducati.com) ○ | model lists with power, weight and starting price, many with a Configure link |
+| [Harley-Davidson](https://harley-davidson.com) | Test Ride and Dealer Locator links sit above a finance offer with a rider and bike |
+| [Royal Enfield](https://royalenfield.com), India | a dark full-screen film area opens the page |
+| [Hero MotoCorp](https://heromotocorp.com), India | model families in the top bar and a "How can we help you?" bar over the slider |
+| [Ather](https://atherenergy.com), India | a scooter in a banana market with Request a call back and Book a testride buttons |
+| [Ultraviolette](https://ultraviolette.com), India | one black and yellow bike in a dark hangar with its model name above |
+| [Zero Motorcycles](https://zeromotorcycles.com), United States | a rider beside the bike, with Models, Stories and Ride Electric in the top bar |
+
+### Used cars
+
+*They come to ask:* What is for sale near me? Is this price fair? Has it been checked? Can I sell mine?  
+*Expected:* Nearly every good one offers filters by make, budget and city with photos, mileage and price on every listing.  
+*Worth reaching for:* Only the best publish an inspection report and point out flaws in photos, as Carvana does.
+
+| Site | Look at |
+|---|---|
+| [Carvana](https://carvana.com) ○, United States | online buying with delivery or pickup and a 7-day money back window explained |
+| [CarMax](https://carmax.com) ○, United States | search by make, model, year or place, with cars shipped to a nearby store |
+| [AutoTrader](https://autotrader.co.uk) ○, United Kingdom | UK listings by make, body and fuel type showing price, year and mileage |
+| [CARS24](https://cars24.com), India | a search box and a row of icons for buy, sell, loans, challan and car check |
+| [Spinny](https://spinny.com), India | filters for price, model, year, fuel and distance sit right under the search bar |
+| [CarDekho](https://cardekho.com/used-cars), India | a count of used cars, the date updated, a filter column and listing cards with prices |
+| [AUTO1 Autohero](https://autohero.com), Germany | two buttons side by side: find your car, or find what your car is worth |
+| [Motorway](https://motorway.co.uk), United Kingdom | a number plate box and Value your car button on a yellow panel |
+
+### Car parts
+
+*They come to ask:* Will it fit my car? Is it genuine? What does it cost? When will it arrive?  
+*Expected:* Nearly every good one asks for the vehicle first and then shows only parts that fit, with price and stock.  
+*Worth reaching for:* Only the best keep your vehicle pinned and mark fit on every listing, as RockAuto's catalogue tree does by model and engine.
+
+| Site | Look at |
+|---|---|
+| [RockAuto](https://rockauto.com), United States | a plain catalogue with a part number search box and a price comparison table |
+| [AutoZone](https://autozone.com) ○, United States | a parts store with a VIN decoder to check fit |
+| [Boodmo](https://boodmo.com) ○, India | spare parts found through maker catalogues or the VIN, for cars in India |
+| [Bosch Mobility Aftermarket](https://boschaftermarket.com) | a welcome headline over a workshop photograph |
+| [Brembo](https://www.brembo.com) | a film frame of passengers with one line about self-driving cars and braking |
+| [Heritage Parts Centre](https://heritagepartscentre.com), United Kingdom | delivery, trade and payment promises in a strip, with knowledge base and fitting guides below |
+
+### Car service and repair
+
+*They come to ask:* What will it cost? Can you fix my car? When can I bring it in? Is there a warranty on the work?  
+*Expected:* Nearly every good one lets you pick your car and service and book a time, with a phone number in view.  
+*Worth reaching for:* Only the best give an upfront price for your car and job before booking, as ClickMechanic does.
+
+| Site | Look at |
+|---|---|
+| [ClickMechanic](https://clickmechanic.com) ○, United Kingdom | an instant fixed price from your registration and postcode before booking |
+| [Kwik Fit](https://kwik-fit.com), United Kingdom | a registration and postcode box sits under tabs for MOT, servicing, brakes and batteries |
+| [Midas](https://midas.com), United States | a stack of rows: request appointment, shop for tires, coupons and repair estimate |
+| [GoMechanic](https://gomechanic.in), India | pick city and car, then Check Prices for Free, beside rating and customer counts |
+| [MyTVS](https://mytvs.in), India | it asks for your city first to find service centres near you |
+| [Wrench](https://wrench.com), United States | a postcode box for a free quote over a mechanic visit, with the warranty stated in a strip |
+
+### EV charging
+
+*They come to ask:* Where is the nearest charger? Is it free to use now? What does charging cost? Which plug and speed?  
+*Expected:* Nearly every good one shows a map or finder of chargers with speeds and a route to the app.  
+*Worth reaching for:* Only the best show live availability and price per station before you drive there, as Electroverse does.
+
+| Site | Look at |
+|---|---|
+| [ChargePoint](https://chargepoint.com) | the charge count is stated under the headline, beside a row of parked electric cars |
+| [Ionity](https://ionity.eu) | a night charging scene with a button to find the nearest location |
+| [Octopus Electroverse](https://electroverse.com) | a phone map of chargers beside the headline and a mascot |
+| [Electrify America](https://electrifyamerica.com), United States | a city or ZIP box to find the nearest station sits on the first screen |
+| [Fastned](https://fastnedcharging.com), Netherlands | the yellow-roofed station fills the first screen |
+| [Statiq](https://statiq.in), India | charger and city counts stacked down the right of an aerial road view |
+| [ChargeZone](https://chargezone.com), India | an electric truck on a bridge with an Inquire Now button |
+| [Gridserve](https://gridserve.com), United Kingdom | cards for finding a charger, downloading the app and getting a receipt |
+
+### Trucks and buses
+
+*They come to ask:* Which truck fits the load? What are the payload and power? What will it cost to run? Where is service?  
+*Expected:* Nearly every good one groups vehicles by use with payload and engine figures and a dealer enquiry.  
+*Worth reaching for:* Only the best let fleet buyers work out configuration and running cost, as Scania does.
+
+| Site | Look at |
+|---|---|
+| [Volvo Trucks](https://volvotrucks.com) | a top bar with trucks, services, dealer locator and search over the model photo |
+| [Scania](https://scania.com) | a corporate site with products, electrification and investors across a dark top bar |
+| [Daimler Truck](https://daimlertruck.com) | a group site with company, products, investors and career under the wordmark |
+| [Tata Trucks](https://trucks.tatamotors.com), India | a campaign banner states mileage-era warranty and road-service promises in large figures |
+| [Ashok Leyland](https://ashokleyland.com), India | trucks, buses, LCV, defence and foundry across one slim top bar |
+| [Eicher](https://eichertrucksandbuses.com), India | product families listed by weight class and series with buses and special applications |
+| [Windrose](https://windrose.tech) | an electric truck maker with tabs for technology, certification, how to buy and service |
+| [DAF](https://daf.com), Netherlands | a country chooser with buttons for the DAF dealer and site under a truck grille |
+
+### Aircraft maker
+
+*They come to ask:* What aircraft do you make? What can they carry and how far? Who flies them? Are you hiring?  
+*Expected:* Nearly every good one presents aircraft families with range and seat figures, news and careers.  
+*Worth reaching for:* Only the best let you explore an aircraft's cabin and range visually, as Gulfstream does.
+
+| Site | Look at |
+|---|---|
+| [Airbus](https://www.airbus.com) | an aerial view of the aircraft lineup under one mission headline |
+| [Boeing](https://boeing.com) | top bar by business area, then a headline over a mountain flight and recent news |
+| [Embraer](https://embraer.com) | aircraft flying in formation, with commercial, defence and executive jets in the top bar |
+| [Gulfstream](https://gulfstream.com) ○, United States | an aircraft overview comparing its business jet families, with a page for each |
+| [HAL](https://www.hal-india.co.in), India | a government-style top bar with skip link, text size, tenders and careers |
+| [Pilatus](https://pilatus-aircraft.com), Switzerland | one aircraft head-on over mountains with its model line named in large type |
+| [Boom Supersonic](https://boomsupersonic.com), United States | the Overture airliner above the clouds with a short headline about time |
+| [Heart Aerospace](https://heartaerospace.com) | a headline about regional air travel, with X1 and ES-30 in the top bar |
+
+### Space company
+
+*They come to ask:* What do you fly? When is the next mission? Can you carry my payload? Are you hiring?  
+*Expected:* Nearly every good one shows vehicles, missions flown or planned and careers.  
+*Worth reaching for:* Only the best let launch footage carry the page and give payload figures plainly, as SpaceX does.
+
+| Site | Look at |
+|---|---|
+| [SpaceX](https://spacex.com) | a launch fills the screen with the flight number and date range at lower left |
+| [Blue Origin](https://blueorigin.com) ○, United States | mission pages for New Glenn flights beside a news list |
+| [Rocket Lab](https://rocketlabcorp.com) ○ | pages for the Electron and Neutron rockets with launch news |
+| [Arianespace](https://arianespace.com) | a huge red countdown clock with the next flight's payload named |
+| [Skyroot](https://skyroot.in), India | the headline reports the first Vikram rocket reaching orbit, behind a policy box |
+| [Agnikul](https://agnikul.in), India | a white page with one headline about launching anywhere and affordably |
+| [Pixxel](https://pixxel.space), India | satellites over black with the line about understanding Earth, funding news on top |
+| [Relativity Space](https://relativityspace.com), United States | a factory floor with rocket stages fills the screen |
+| [Stoke Space](https://stokespace.com), United States | an engine test behind very large type, with Nova and careers in a small top bar |
+
+### Defence and security industry
+
+*They come to ask:* What do you build? Which domains do you cover? Who do you supply? How do I work or partner with you?  
+*Expected:* Nearly every good one organises capabilities by air, land, sea, space and cyber, with news and careers.  
+*Worth reaching for:* Only the best explain a product through its mission with film and diagrams, as Anduril does.
+
+| Site | Look at |
+|---|---|
+| [Lockheed Martin](https://lockheedmartin.com) | a hands-at-work film frame with a short headline and one arrow button |
+| [BAE Systems](https://baesystems.com) ○ | "What we do" pages arranged by land, sea, air, cyber and space |
+| [Anduril](https://anduril.com), United States | poster-like type over an aircraft silhouette, with Sea, Land, Air, Space in the top bar |
+| [Bharat Electronics](https://bel-india.in) ○, India | product lines listed from radars to naval systems, plus supplier and investor pages |
+| [Saab](https://saab.com), Sweden | a dark product photo with About, Products, Newsroom and Investors across the top |
+| [ideaForge](https://ideaforgetech.com), India | menus split drones by use: security, mapping and logistics, with phone numbers on top |
+
+### Courier and parcel tracking
+
+*They come to ask:* Where is my parcel? What does it cost to send? Can I book a pickup? What if it is missed?  
+*Expected:* Nearly every good one puts a tracking number box on the first screen beside sending and price options.  
+*Worth reaching for:* Only the best let you price, book and reroute a parcel without an account, as DPD does.
+
+| Site | Look at |
+|---|---|
+| [DHL](https://dhl.com) ○ | country sites with tracking by number and quote pages |
+| [FedEx](https://fedex.com) ○ | shipping, rates and tracking pages, with several tracking numbers entered at once |
+| [UPS](https://ups.com) ○ | a cost and transit time estimator from weight and destination |
+| [DPD UK](https://dpd.co.uk), United Kingdom | a quote and book form with both postcodes and weight, and a tracking box below |
+| [Delhivery](https://delhivery.com), India | a card with Track order and Ship order tabs sits on the first screen, with a fraud warning |
+| [Blue Dart](https://bluedart.com), India | location finder and transit time and price finder tools under the banner |
+
+### Freight and logistics
+
+*They come to ask:* Can you move my goods on this route? What will it cost? How do I track it? Who handles customs?  
+*Expected:* Nearly every good one lays out services by mode and industry with a quote request and shipment tracking.  
+*Worth reaching for:* Only the best give an instant online freight quote and live shipment view, as Freightos does.
+
+| Site | Look at |
+|---|---|
+| [Flexport](https://flexport.com) | one headline with an email box to test a shipment, then a dashboard preview |
+| [Kuehne+Nagel](https://kuehne-nagel.com) | an instant quote picker by sea, air or road beside a shipment tracking box |
+| [DSV](https://dsv.com) | customer sign-in and Track your shipment panels sit under the headline |
+| [Freightos](https://freightos.com) | two buttons, Compare Freight Rates and Start eBooking, under one headline |
+| [BlackBuck](https://blackbuck.com), India | a black opening screen while the page media loads; a trucking platform for India |
+| [Mahindra Logistics](https://mahindralogistics.com), India | top bar lists solutions and industries; a fraud alert box opens first |
+| [TCI](https://tcil.com), India | a Track Shipment button at the top above a banner for a new coastal ship |
+
+### Shipping line and port
+
+*They come to ask:* Where is my container? When does the next vessel sail? What are the charges? Which ports do you serve?  
+*Expected:* Nearly every good one offers container tracking, sailing schedules and booking from the first screen.  
+*Worth reaching for:* Only the best make booking and tracking a container feel like one online task, as Maersk does.
+
+| Site | Look at |
+|---|---|
+| [Maersk](https://maersk.com) ○ | schedule search and booking online, with container tracking |
+| [MSC](https://msc.com) ○ | a track a shipment form for container or bill of lading numbers |
+| [Adani Ports](https://adaniports.com), India | a port photo under tabs for ports and terminals, logistics and dredging |
+| [Shipping Corporation of India](https://www.shipindia.com), India | icon tiles for schedule, demurrage tariff and container track |
+| [Port of Rotterdam](https://portofrotterdam.com), Netherlands | a search box for your question and a grid of most visited pages |
+| [DP World](https://dpworld.com) | an aerial view of a container terminal with one button to explore what they do |
+| [ONE](https://one-line.com) | a card with tracking, schedule and offices tabs sits over a magenta ship |
+
+### Drones
+
+*They come to ask:* What can it do? How long does it fly? What does it cost? Is it legal to fly here?  
+*Expected:* Nearly every good one shows the drone in flight with flight time, camera and range specs.  
+*Worth reaching for:* Only the best teach each feature with footage shot by the drone itself, as DJI does.
+
+| Site | Look at |
+|---|---|
+| [DJI](https://dji.com) | one drone model with its name, one line and Learn More and Buy Now buttons |
+| [Skydio](https://skydio.com), United States | a flight view from the drone behind a model name, with a See it in action button |
+| [Parrot](https://parrot.com) | the drone at dusk above a police car, with model names across the top bar |
+| [Wingtra](https://wingtra.com), Switzerland | the headline promises survey data in hours, with Talk to our team and Watch demo |
+| [Zipline](https://flyzipline.com) | a film of landscape behind two words, with Get delivery in the top bar |
+| [ideaForge](https://ideaforgetech.com), India | menus split the drones by use, with business and service phone numbers on top |
+| [Garuda Aerospace](https://www.garudaaerospace.com), India | one centred headline about agri-drones over a drone above water |
+| [IG Drones](https://igdrones.com), India | defence drones under stage lights, with a briefing button and product pack download |
+| [HoverAir](https://hoverair.com) | a close-up of the flying camera with its model name, Learn More and Buy Now |
+
+### Robotics
+
+*They come to ask:* What can the robot do? Is it proven in real work? How is it programmed? How do I get a demo or price?  
+*Expected:* Nearly every good one shows the robot working on video with its uses and a way to ask for a demo.  
+*Worth reaching for:* Only the best let the machine's movement be the argument, as Boston Dynamics does.
+
+| Site | Look at |
+|---|---|
+| [Boston Dynamics](https://bostondynamics.com) | solutions headline and button over footage of a robot at work |
+| [Figure](https://figure.ai), United States | a close-up of the robot's torso with one line about home help |
+| [ABB Robotics](https://abb.com/global/en/areas/robotics) ○ | robot pages under the ABB site while the business changes owner |
+| [Universal Robots](https://universal-robots.com) | products, solutions and learning across the top, with payload and reach in the text |
+| [Unitree](https://unitree.com), China | robots in a kung fu costume scene from a gala, with a full product top bar |
+| [Agility Robotics](https://agilityrobotics.com), United States | the headline says humanoid robots with proven results, over a close-up of a hand |
+| [Addverb](https://addverb.com), India | a warehouse shuttle system fills the screen with a line about warehouse automation |
+| [GreyOrange](https://greyorange.com) | a night map of linked sites behind one headline and Watch It in Action |
+| [1X](https://1x.tech) | three soft-bodied home robots stand side by side on a plain background |
+
+### Industrial machinery
+
+*They come to ask:* Which machine does my job? What are its specs? Where is the dealer and service? Can I get a quote?  
+*Expected:* Nearly every good one groups machines by job and industry with spec sheets and dealer finder.  
+*Worth reaching for:* Only the best let you compare models and request a quote from the spec page, as Caterpillar does.
+
+| Site | Look at |
+|---|---|
+| [Caterpillar](https://cat.com) | one search box under "Your next project starts here", over a dozer in snow |
+| [Komatsu](https://komatsu.com) | a dozer at work behind a headline and a button for the new model |
+| [Trumpf](https://www.trumpf.com), Germany | a carousel story for the fiscal year report with one Find out more button |
+| [JCB India](https://jcb.com/en-in) ○, India | the India range of backhoe loaders and other machines, with company news |
+| [Larsen & Toubro](https://larsentoubro.com), India | a black memorial banner under a top bar for businesses, sustainability and careers |
+| [Formic](https://formic.co), United States | a factory photo behind a headline about American manufacturing, with See Solutions |
+
+### Tools
+
+*They come to ask:* Which tool do I need? Does the battery fit my others? What does it cost? Where can I buy or repair it?  
+*Expected:* Nearly every good one sorts tools by type and battery system with specs and where to buy.  
+*Worth reaching for:* Only the best organise the range around one battery platform, as Milwaukee does.
+
+| Site | Look at |
+|---|---|
+| [DeWalt](https://dewalt.com) | a gift banner over sanders, with recall information and tool registration in the top bar |
+| [Milwaukee](https://milwaukeetool.com) | a map of flags asks you to choose a country and language site |
+| [Makita](https://makitatools.com), United States | a holiday deals banner with tool categories across the top bar |
+| [Bosch Professional](https://bosch-professional.com) | a wide lineup of blue tools and a location chooser under it |
+| [Festool](https://festool.com) | a saw on a guide rail with a card about one accessory system |
+| [Hilti](https://hilti.com) | one red tool with an offer, beside tiles for online tools, orders and repairs |
+| [Taparia](https://tapariatools.com), India | a large wrench photo with the years of hand tool making stated |
+
+### Chips and semiconductors
+
+*They come to ask:* What chips do you make? What are the specs and datasheets? How do developers start? Where can I buy?  
+*Expected:* Nearly every good one separates products by market with datasheets, developer resources and news.  
+*Worth reaching for:* Only the best give engineers a parametric search from family to datasheet, as Texas Instruments does.
+
+| Site | Look at |
+|---|---|
+| [NVIDIA](https://nvidia.com) | products, solutions and industries with shop and drivers across a slim top bar |
+| [Intel](https://intel.com) | stories on quantum, partnerships and networks under an "Built for AI" site title |
+| [TSMC](https://tsmc.com) ○ | technology platforms set out by use: cars, high performance computing, IoT and mobile |
+| [Texas Instruments](https://ti.com) | cross-reference tool in the header and a red bar of applications and design tabs |
+| [Arm](https://arm.com) | a partnership headline on deep blue, with developers and support in the top bar |
+| [Tata Electronics](https://tataelectronics.com), India | a gold world map over circuit lines behind the company's manufacturing story |
+| [ASML](https://asml.com), Netherlands | very large headline over a lithography machine, with quick links below |
+
+### Electronic components
+
+*They come to ask:* Do you have this part number? Is it in stock? What is the price in quantity? Where is the datasheet?  
+*Expected:* Nearly every good one offers part number search with stock, price breaks and datasheets.  
+*Worth reaching for:* Only the best filter millions of parts by electrical values without losing you, as DigiKey does.
+
+| Site | Look at |
+|---|---|
+| [DigiKey](https://digikey.com) ○ | part search narrowed by filters, with stock status and datasheets |
+| [Robu](https://robu.in) ○, India | an Indian store of drone, motor, sensor and development board categories |
+| [Evelta](https://evelta.com), India | a keyword or SKU search on top, stock count in the banner and category tiles below |
+| [SparkFun](https://sparkfun.com), United States | a catalogue sidebar, category tabs and a new board featured with its variants |
+| [Adafruit](https://adafruit.com), United States | a made-in-New-York banner, latest news strip and a row of new products |
+| [Pimoroni](https://shop.pimoroni.com), United Kingdom | search, maker categories, dispatch dates and review score before the product banner |
+
+### 3D printing
+
+*They come to ask:* Which printer suits me? What materials does it take? What does it cost? Can you print my part?  
+*Expected:* Nearly every good one shows printed results with build size, materials and price.  
+*Worth reaching for:* Only the best tie printer, material and software into one guided path, as Formlabs does.
+
+| Site | Look at |
+|---|---|
+| [Bambu Lab](https://bambulab.com) ○ | a compare page listing printers side by side with build volume and price |
+| [Prusa Research](https://prusa3d.com) | the printer at work beside chips that sort by home, studio, enterprise and education |
+| [Formlabs](https://formlabs.com) | a resin printer pair with Buy Now, under 3D printers, materials and software tabs |
+| [Creality](https://creality.com), China | the new enclosed printer alone on a purple gradient with Learn More and Buy Now |
+| [Protolabs Network](https://hubs.com) | parts photographed close up beside a prototyping or production switch and quote button |
+| [Divide By Zero](https://divbyz.com), India | a worked example of days and rupees saved as the headline, with a free test part |
+| [Think3D](https://think3d.in), India | a Get DFM Analysis button with machine and customer counts under the headline |
+
+### Steel and metals
+
+*They come to ask:* Which grades and shapes do you make? Where are the data sheets? Who sells it near me? How is it made cleaner?  
+*Expected:* Nearly every good one lists products by grade and industry with downloads, investor pages and sustainability.  
+*Worth reaching for:* Only the best let a buyer go from use to grade to order, as Tata Steel's Aashiyana does.
+
+| Site | Look at |
+|---|---|
+| [Tata Steel](https://tatasteel.com), India | the latest quarterly results banner fills the first screen |
+| [JSW Steel](https://jswsteel.in), India | offerings, facilities and investors across the top over a high-speed train |
+| [ArcelorMittal](https://corporate.arcelormittal.com) ○ | the group site with a corporate library for reports and policies |
+| [SSAB](https://ssab.com) | "Find your steel" and a Downloads card sit under the headline |
+| [Hindalco](https://hindalco.com), India | a huge headline sums up the year's wins, with industries served in the top bar |
+| [Nucor](https://nucor.com), United States | the recycler claim in plain type beside a furnace photo and a steel products button |
+| [Stegra](https://stegra.com), Sweden | one line about decarbonising at scale over a water photograph |
+| [Tata Steel Aashiyana](https://aashiyana.tatasteel.com), India | tiles for buying bars and sheets beside a budget calculator and home building guide |
+
+### Mining
+
+*They come to ask:* What do you mine and where? How safe and responsible is it? How is the company performing? Are there jobs?  
+*Expected:* Nearly every good one shows operations on a map with safety, sustainability and investor reporting.  
+*Worth reaching for:* Only the best let readers go from a mineral to the site that produces it, as BHP does.
+
+| Site | Look at |
+|---|---|
+| [BHP](https://bhp.com) ○ | operation pages by product and place, such as iron ore and copper |
+| [Rio Tinto](https://riotinto.com) | a season greeting banner under products, operations, sustainability and invest tabs |
+| [Anglo American](https://angloamerican.com) | a company announcement card with its press release over a mine photo |
+| [Coal India](https://www.coalindia.in), India | a government-style header with text size and Hindi switch above an event banner |
+| [Boliden](https://boliden.com), Sweden | a haul truck at dusk with one line on metals, and an investors button |
+| [Vale](https://vale.com) | a film invitation over a tree trunk, with contrast and text size controls |
+| [KoBold Metals](https://koboldmetals.com), United States | drill-line graphic with a headline on finding materials using AI and people |
+
+### Chemicals and materials
+
+*They come to ask:* Which product fits my use? Where are the safety data sheets? Can I order a sample? Who do I contact?  
+*Expected:* Nearly every good one offers a product finder by industry with safety and technical data sheets.  
+*Worth reaching for:* Only the best let you go from an application to a sample request, as Covestro does.
+
+| Site | Look at |
+|---|---|
+| [BASF](https://basf.com) | a plant photo behind the privacy panel, in German for this visitor |
+| [Dow](https://dow.com) | applications and markets as tiles under a sustainability story |
+| [Covestro](https://covestro.com) ○ | a product finder with Request a sample on material pages |
+| [Pidilite](https://pidilite.com), India | a public notice about fraudsters using its name opens first |
+| [Tata Chemicals](https://tatachemicals.com), India | one short headline about chemistry over a lab worker, with a single arrow button |
+| [Aarti Industries](https://aarti-industries.com), India | a row of coloured lab flasks with section links along the bottom |
+| [Evonik](https://evonik.com), Germany | a "How can we help you?" search over an imagined landscape |
+| [Solugen](https://solugen.com), United States | short stacked headline about mission and molecules over a plant at dusk |
+
+### Packaging
+
+*They come to ask:* Can you make my size and material? What is the minimum order? What does it cost? Can I see a sample?  
+*Expected:* Nearly every good one shows formats by product and material with a quote or order route.  
+*Worth reaching for:* Only the best let you design a box in 3D with a live price, as Packlane does.
+
+| Site | Look at |
+|---|---|
+| [Packlane](https://packlane.com), United States | box types as tabs and a 3D-rendered set of custom boxes with a style button |
+| [packhelp](https://packhelp.com) | icons set inside the headline, with Shop now and Get a quote buttons |
+| [Tetra Pak](https://tetrapak.com) ○ | packaging pages organised into packages, materials and openings |
+| [Amcor](https://amcor.com) | a slider of packaged drinks with search and a region prompt |
+| [UFlex](https://www.uflexltd.com), India | the logo and tagline on a plain first screen under a company top bar |
+| [Bizongo](https://bizongo.com), India | a vendor finance headline with Schedule a call in the header |
+| [DS Smith](https://dssmith.com) | a detailed cookie choice panel with switches opens over the site |
+| [Notpla](https://notpla.com), United Kingdom | the words "Disappearing Packaging" set small and centred over a coastline |
+
+### Paper and pulp
+
+*They come to ask:* Which grades do you make? Where can I get samples? Is the fibre certified? Who distributes it?  
+*Expected:* Nearly every good one lists grades with weights and certifications and offers samples or a merchant.  
+*Worth reaching for:* Only the best let the paper be felt through colour, texture and print examples, as G . F Smith does.
+
+| Site | Look at |
+|---|---|
+| [G . F Smith](https://gfsmith.com), United Kingdom | a large Request Samples link above the colour of the year paper story |
+| [Mondi](https://mondigroup.com) | a share price chip on top and a slide explaining new EU packaging rules |
+| [UPM](https://upm.com) | a greeting illustration with a certificate finder link in the header |
+| [ITC Paperboards](https://itcpspd.com), India | a board grade advertised with its brightness, whiteness and stiffness figures |
+| [JK Paper](https://jkpaper.com), India | one line about responsibly made solutions over a plantation forest |
+| [Fedrigoni](https://fedrigoni.com), Italy | folded metallic papers in close-up behind a headline about creativity |
+| [Suzano](https://suzano.com.br), Brazil | a playful collage and slider arrows, in Portuguese, with product and brand tabs |
+
+### Textiles and fabric
+
+*They come to ask:* What is it made of? Can I see the colour and weave? Can I order a swatch? What is the minimum quantity?  
+*Expected:* Nearly every good one shows fabrics up close with composition, width and swatch ordering.  
+*Worth reaching for:* Only the best let you filter by colour and see how each cloth drapes, as Kvadrat does.
+
+| Site | Look at |
+|---|---|
+| [Kvadrat](https://kvadrat.dk) | a deep blue first screen behind the cookie panel, with inspiration in the top bar |
+| [Maharam](https://maharam.com), United States | a red close-up of material under Product, About, Stories and Shop |
+| [Raymond](https://raymond.in), India | a loading ring shows first, then the group's brands for an Indian clothing and fabric maker |
+| [Welspun](https://welspunliving.com), India | a championship towel on a grass court fills the banner |
+| [Merchant & Mills](https://merchantandmills.com), United Kingdom | a black and white photo of a garment on a washing line, with almost no chrome |
+| [Albini](https://www.albinigroup.com), Italy | a sparse first screen led by the line "Made to inspire" over a privacy notice |
+| [Fabriclore](https://fabriclore.com), India | very large "sourcing simplified" type with a material search and Start Sourcing |
+
+### Glass and ceramics
+
+*They come to ask:* Which product suits my project? What are its performance figures? Where can I see it used? How do I get samples?  
+*Expected:* Nearly every good one presents products by application with technical data and finished projects.  
+*Worth reaching for:* Only the best show finished buildings and let you compare glass performance, as Saint-Gobain Glass does.
+
+| Site | Look at |
+|---|---|
+| [AGC](https://agc.com) | a Japanese corporate page with a slider and product and investor tabs |
+| [Saint-Gobain Glass](https://saint-gobain-glass.com) ○ | links to the Calumen online glazing configurator and project references |
+| [Schott](https://schott.com), Germany | a person in a heat suit beside a headline and a search for products and applications |
+| [Asahi India Glass](https://aisglass.com), India | a Find Your Glass menu in the top bar over a podcast banner on safety glass |
+| [Kajaria](https://kajariaceramics.com), India | film stars in a living room with one line, and catalogues in the top bar |
+| [Somany](https://somanyceramics.com), India | a pincode box asks to personalise the visit before tiles are shown |
+| [Heath Ceramics](https://heathceramics.com), United States | a laid table of glazed ware with one Explore Winter card |
+
+### Cement and building materials
+
+*They come to ask:* Which product for my job? How much will I need? Where is a dealer? Is it lower carbon?  
+*Expected:* Nearly every good one lists products by use with data sheets and a dealer finder.  
+*Worth reaching for:* Only the best help a home builder plan and estimate, as UltraTech does.
+
+| Site | Look at |
+|---|---|
+| [Holcim](https://holcim.com) | results headline with press release and analyst webcast buttons over a city |
+| [Heidelberg Materials](https://heidelbergmaterials.com) | a mixer truck photo beside a green quarterly results panel |
+| [UltraTech](https://ultratechcement.com), India | tabs for home builders, infrastructure and corporate, with a home building guide |
+| [Ambuja](https://www.ambujacement.com), India | a plain page with an advisory for vendors above the about text |
+| [Shree Cement](https://shreecement.com), India | a solar field banner and a note that it is a top three producer in India |
+| [Wienerberger](https://wienerberger.com) | a dark full-screen film behind the cookie choices |
+| [Sublime Systems](https://sublime-systems.com), United States | very large type about next-generation cement, with numbered sections across the top |
+| [Brickworks](https://brickworks.com.au), Australia | a deep brick arch fills the screen under a welcome line |
+
+### Lifts and escalators
+
+*They come to ask:* Which lift fits my building? What space does it need? Who maintains it? Can I get a quote?  
+*Expected:* Nearly every good one separates new installation, modernisation and service with a quote request.  
+*Worth reaching for:* Only the best offer planning tools that turn a building's figures into a lift design, as KONE does.
+
+| Site | Look at |
+|---|---|
+| [Otis](https://otis.com) | a slider about making connections, with a link to company information above |
+| [KONE](https://kone.com) | a bridge at dusk behind the cookie notice, with offering and careers in the top bar |
+| [Schindler](https://schindler.com) ○ | the Schindler Plan tool for planning and drawing a lift or escalator |
+| [TK Elevator](https://tkelevator.com) | a purple-switch cookie panel opens over the whole first screen |
+| [Johnson Lifts](https://johnsonliftsltd.com), India | the parliament building it equipped, with lifts, escalators and service tabs below |
+| [Nibav](https://nibavlifts.com), India | home lift in a living room, experience centre counts and a city and floor form |
+| [Aritco](https://aritco.com), Sweden | a home lift headline with a Build your own button in the top corner |
+| [Mitsubishi Electric Elevators](https://mitsubishielectric.com/elevator), Japan | a city skyline behind the question of what you are building |
+
+### Heating and cooling
+
+*They come to ask:* Which size do I need? What will it cost to run? Who installs it? What is the warranty?  
+*Expected:* Nearly every good one shows systems by home or business with efficiency ratings and installer finder.  
+*Worth reaching for:* Only the best price an installation online from a few questions, as Heat Geek and Octopus do for heat pumps.
+
+| Site | Look at |
+|---|---|
+| [Daikin](https://www.daikin.com) | a global page stating its world ranking over city photographs |
+| [Carrier](https://carrier.com) | products, services and industries across the top and one Explore button |
+| [Trane](https://trane.com), United States | two large cards, Residential and Commercial, each with a find dealer button |
+| [Voltas](https://voltas.in) ○, India | an Indian maker of room and commercial air conditioning |
+| [Vaillant](https://vaillant.co.uk), United Kingdom | quote and service cards beside a heat pump and a government grant badge |
+| [Quilt](https://quilt.com), United States | a wood-fronted indoor unit on a wall with one plain headline |
+| [Heat Geek](https://heatgeek.com), United Kingdom | an address box for an estimate under a playful heat pump headline |
+| [BOXT](https://boxt.co.uk), United Kingdom | a fixed price boiler quote card stating online quotes take under two minutes |
+
+### Doors, windows and flooring
+
+*They come to ask:* What styles are there? What does it cost for my size? Can I see samples? Who fits it?  
+*Expected:* Nearly every good one shows styles in real rooms with a quote, sample or showroom route.  
+*Worth reaching for:* Only the best let you design the door or window and see it priced, as Origin does.
+
+| Site | Look at |
+|---|---|
+| [Andersen](https://andersenwindows.com), United States | "Where are you with your project?" with three routes: match, design or quote |
+| [Pella](https://pella.com), United States | windows, doors and where to buy, with a homeowner or professional switch |
+| [VELUX](https://velux.com) | a group site with company, products and healthy buildings tabs |
+| [Fenesta](https://fenesta.com), India | a timber front door full screen with Book a Consultation and Locate Us on top |
+| [Greenlam](https://www.greenlam.com), India | a namaste greeting card asks you to select a region |
+| [Havwoods](https://havwoods.com) | a close-up of a wood floor with a choice of country site |
+| [Origin](https://origin-global.com), United Kingdom | homeowner and trade tabs with a find local installer box in the header |
+| [Dinesen](https://dinesen.com), Denmark | a forest photo with one centred line about wooden floors since 1898 |
+| [Pergo](https://pergo.com) | a long country chooser beside a light wood floor room |
+
+### Equipment rental
+
+*They come to ask:* Is it available near me? What is the day or week rate? How is it delivered? Do I need insurance or a licence?  
+*Expected:* Nearly every good one lets you search by item and place and see rates or request them.  
+*Worth reaching for:* Only the best show live price and availability for your dates and site, as BigRentz does.
+
+| Site | Look at |
+|---|---|
+| [United Rentals](https://unitedrentals.com) ○, United States | equipment filtered by ZIP code and branch pages by state |
+| [Sunbelt Rentals](https://sunbeltrentals.com), United States | location, start date and end date boxes over a branch photo |
+| [BigRentz](https://bigrentz.com) ○, United States | an estimate of rental and haulage cost shown from job site and duration |
+| [Speedy Hire](https://speedyservices.com), United Kingdom | delivery promise and product count in a strip above popular hire categories |
+| [Rentickle](https://rentickle.com), India | a city picker with a landmark icon for each city, over home furniture rental |
+| [Boels](https://boels.com), Netherlands | a country and language chooser before anything else |
+| [EquipmentShare](https://equipmentshare.com), United States | one Rent Equipment button over an aerial view of an excavator |
+
+### Boats and yachts
+
+*They come to ask:* Which models are there? How big and how fast? What does it cost? Can I visit or charter one?  
+*Expected:* Nearly every good one shows each model with large photographs, dimensions, layouts and an enquiry.  
+*Worth reaching for:* Only the best let the boat fill the screen and give layouts deck by deck, as Wally does.
+
+| Site | Look at |
+|---|---|
+| [Sunseeker](https://sunseeker.com) | a black and white sea spray photo with a huge headline and Discover button |
+| [Beneteau](https://beneteau.com) | a sailing range anniversary story, with a language version choice first |
+| [Feadship](https://feadship.nl), Netherlands | a dark opening screen that leads into the line about going beyond the idea of a yacht |
+| [Wally](https://wally.com) | a motor boat at speed with the wordmark and a Fleet link |
+| [Candela](https://candela.com), Sweden | one line about hydrofoiling electric boats on black, professional and leisure tabs |
+| [Navgathi](https://navgathi.com), India | an aerial river view of a solar ferry with a numbered vessel slider below |
+
+### Bike and scooter sharing
+
+*They come to ask:* Is it in my city? How do I unlock one? What does it cost per minute? Where can I park it?  
+*Expected:* Nearly every good one explains how to start in a few steps with cities, prices and app links.  
+*Worth reaching for:* Only the best show live vehicles and price on a map before you install, as Citi Bike does.
+
+| Site | Look at |
+|---|---|
+| [Lime](https://li.me) ○ | electric bikes and scooters, with city pages and how it works |
+| [Bird](https://bird.co) | two riders with scooters, Download the App and Locations buttons |
+| [Citi Bike](https://citibikenyc.com), United States | ride, plans and pricing tabs with membership options under the first photo |
+| [Yulu](https://www.yulu.bike) ○, India | shared low-speed electric two-wheelers in Indian cities |
+| [Rapido](https://rapido.bike), India | pickup and drop boxes with a Book Ride button beside a bike and auto |
+| [MYBYK](https://mybyk.in), India | an e-bike launch with range, top speed and no licence figures |
+| [nextbike](https://nextbike.de), Germany | app download buttons beside riders, behind a privacy panel in German |
+
+## Land, energy and public life
+
+### Farm and farm shop
+
+*They come to ask:* What do you grow or raise? Can I visit? Do you deliver? What is in season?  
+*Expected:* Nearly every good one says what is in season, how to buy and where to find the farm.  
+*Worth reaching for:* Only the best let you follow food back to the field it came from, as Two Brothers Organic Farms does.
+
+| Site | Look at |
+|---|---|
+| [Daylesford](https://daylesford.com), United Kingdom | a farm brand with visit, eat, stay, restore and shop tabs, asking US visitors which site |
+| [Riverford](https://riverford.co.uk) ○, United Kingdom | an organic veg box company that started on a Devon farm |
+| [White Oak Pastures](https://whiteoakpastures.com), United States | a shipping box stamped with the farm's soil motto stands in front of the farm store |
+| [Two Brothers Organic Farms](https://twobrothersindiashop.com), India | offer banner, atta and category tabs, then a strip of press logos |
+| [Akshayakalpa](https://akshayakalpa.org), India | a free sample offer opens first, with a Farm Visit menu in the top bar |
+| [Pluckk](https://pluckk.in), India | farm to door, traceable and non-GMO stated as icons, with cities served below |
+| [Stone Barns Center](https://stonebarnscenter.org), United States | a dark green welcome panel beside a photo of the farm, with Plan your visit |
+| [Flamingo Estate](https://flamingoestate.com), United States | jars glowing under "Bring the Garden Inside" with one shop button |
+
+### Farming technology
+
+*They come to ask:* What problem on my farm does it solve? Which crops does it work for? What does it cost? Can I see it in a field?  
+*Expected:* Nearly every good one ties the technology to yield, water or input savings and offers a demo.  
+*Worth reaching for:* Only the best show the field data a farmer actually sees, as Climate FieldView does.
+
+| Site | Look at |
+|---|---|
+| [Climate FieldView](https://climate.com) | a dealer tool advertised over a farm truck at dusk, with pricing in the top bar |
+| [Carbon Robotics](https://carbonrobotics.com), United States | a row of machines working at night, with products and results tabs |
+| [Cropin](https://cropin.com), India | satellite field strips with yield and stress alerts beside the headline |
+| [DeHaat](https://agrevolution.in), India | "Seeds to Market" with chips for soil, inputs, advisory, output and finance |
+| [Fasal](https://fasal.co), India | sensor kits drawn with pump and valve controls under Our Products |
+| [AgroStar](https://corporate.agrostar.in), India | a hand holding the phone app, with a news card about funding |
+| [Netafim](https://netafim.com) | precision irrigation headline over a grower in a vineyard, with many solution tabs |
+| [Ecorobotix](https://ecorobotix.com), Switzerland | sprayers, AI technology, dealers and use cases across the top over a crop close-up |
+| [xFarm](https://xfarm.ag), Italy | a phone dashboard over drone-like field rows, in Italian for the home site |
+
+### Farm machinery
+
+*They come to ask:* Which horsepower do I need? What does it cost? Where is the dealer? Can I finance it?  
+*Expected:* Nearly every good one lists machines by horsepower and task with specs and a dealer finder.  
+*Worth reaching for:* Only the best let you configure a machine and take it to a dealer, as John Deere does.
+
+| Site | Look at |
+|---|---|
+| [John Deere](https://deere.com) ○ | the maker of John Deere tractors and farm equipment |
+| [CLAAS](https://www.claas.com) | a combine at sunset behind a season offer, with smart farming and parts tabs |
+| [Kubota](https://kubota.com) | a family in a vegetable garden, with corporate and product sections across the top |
+| [New Holland](https://agriculture.newholland.com) | a dealer inventory map graphic with view offers and guide buttons below |
+| [Mahindra Tractors](https://mahindratractor.com), India | Get Price, Service and Find Dealer in the top bar over a red campaign |
+| [Sonalika](https://sonalika.com), India | a Hindi offer banner listing gearbox, engine and lift figures under the tractor |
+| [TAFE](https://tafe.com), India | line drawing of fields, with dealer locator and download centre along the bottom |
+| [Fendt](https://fendt.com), Germany | Build and Quote, used equipment and financing in the top bar over a tractor |
+| [Lely](https://lely.com), Netherlands | a confirm-location box over a dairy farm page with themes and solutions tabs |
+
+### Seeds and crop science
+
+*They come to ask:* Which variety suits my region? When do I sow? What yield or resistance? Where can I buy?  
+*Expected:* Nearly every good one lets you filter by crop with sowing and variety details.  
+*Worth reaching for:* Only the best give full growing guidance beside every variety, as Johnny's Selected Seeds does.
+
+| Site | Look at |
+|---|---|
+| [Syngenta](https://syngenta.com) | a story about seaweed biologicals with one button to read it |
+| [Corteva](https://corteva.com) | a planter at work behind one line, with investors and solutions tabs |
+| [Johnny's Selected Seeds](https://johnnyseeds.com), United States | search, crop tabs and a Grower's Library link above the new season banner |
+| [Kalash Seeds](https://kalashseeds.com), India | farmers holding seed packets in three panels behind one headline |
+| [UPL](https://upl-ltd.com), India | farmer portraits and a list of the latest annual and sustainability reports |
+| [IFFCO](https://www.iffco.in), India | a cooperative motto split into four colour panels, with search and a chat button |
+| [Baker Creek](https://rareseeds.com), United States | a candlelit harvest scene with New Seeds and Catalog buttons |
+| [Real Seeds](https://realseeds.co.uk), United Kingdom | a plain catalogue page with guest varieties and a free sowing calendar |
+
+### Dairy and food processing
+
+*They come to ask:* What do you make? Where does the milk come from? Where can I buy it? What is in it?  
+*Expected:* Nearly every good one shows the product range with nutrition, sourcing and where to buy.  
+*Worth reaching for:* Only the best tell where each batch or farm is, as Akshayakalpa does.
+
+| Site | Look at |
+|---|---|
+| [Arla](https://arla.com) | a note about the merger with DMK on top and a farmer-owned story below |
+| [Danone](https://danone.com) | a search for any subject under the group headline, share price at the top |
+| [Amul](https://amul.com), India | a logo loading screen comes first; the maker of India's best-known dairy brand |
+| [Mother Dairy](https://motherdairy.com), India | a degradable milk pack announcement beside brand and export tabs |
+| [Sid's Farm](https://sidsfarm.com), India | one milk packet with a claim of daily testing and no additives strip |
+| [Tillamook](https://tillamook.com), United States | huge type over cheese and ice cream packs, with Where To Buy in the top bar |
+| [Oatly](https://oatly.com) | hand-set boxes of jokes and questions behind a plain-spoken cookie note |
+| [Neal's Yard Dairy](https://nealsyarddairy.co.uk), United Kingdom | a dim table of cheeses for New Year's Eve under a simple wreath logo |
+
+### Fishing and seafood
+
+*They come to ask:* What is fresh today? Where and how was it caught? How is it delivered cold? What does it cost?  
+*Expected:* Nearly every good one names the species, origin and catch or farming method and how it arrives chilled.  
+*Worth reaching for:* Only the best name the boat or harbour behind each catch, as The Cornish Fishmonger does.
+
+| Site | Look at |
+|---|---|
+| [Mowi](https://mowi.com) | people at a table with the number of meals a day highlighted |
+| [Marine Stewardship Council](https://msc.org) | what certified sustainable fishing and the blue label mean, asked up front |
+| [FreshToHome](https://freshtohome.com), India | it asks for your delivery location over the day's picks |
+| [Licious](https://licious.in), India | product cards with weight, pieces, price and delivery time |
+| [The Cornish Fishmonger](https://thecornishfishmonger.co.uk), United Kingdom | fish, shellfish, smoked and daily catch links with a phone number on top |
+| [Wild Alaskan Company](https://wildalaskancompany.com), United States | a plain boxed headline about wild-caught seafood and a monthly membership |
+| [Fishwife](https://eatfishwife.com), United States | illustrated tins spill from a gift box beside the headline; a recall notice runs on top |
+
+### Forestry and timber
+
+*They come to ask:* What species and sizes? Is it certified? Where does it come from? Can I get a quote?  
+*Expected:* Nearly every good one gives species, grades and certification with a route to order or enquire.  
+*Worth reaching for:* Only the best let you trace wood to its forest and see it built, as Vastern Timber does with case studies.
+
+| Site | Look at |
+|---|---|
+| [Weyerhaeuser](https://weyerhaeuser.com), United States | four photo panels for forests, land, wood products and climate |
+| [Södra](https://sodra.com), Sweden | a location chooser over a world map, stating it is owned by forest owners |
+| [CenturyPly](https://centuryply.com), India | a warranty campaign with room-by-room inspiration icons below |
+| [Greenply](https://greenply.com), India | a live counter of trees planted to date over a forest |
+| [Forest Stewardship Council](https://fsc.org) | a forest from above with one line about the global standard and a button |
+| [Vastern Timber](https://vastern.co.uk), United Kingdom | products, prices and case studies in the top bar |
+| [Timberlink](https://timberlinkaustralia.com.au), Australia | two mill workers in safety gear beside a culture video card |
+
+### Plants and nurseries
+
+*They come to ask:* Will it grow where I live? How big will it get? How do I care for it? Will it arrive alive?  
+*Expected:* Nearly every good one shows each plant with light, size and care notes and delivery terms.  
+*Worth reaching for:* Only the best let you shop by the conditions of your space, as Patch does.
+
+| Site | Look at |
+|---|---|
+| [Patch](https://patchplants.com), United Kingdom | indoor, outdoor, pots and plant care tabs over a gift season page |
+| [The Sill](https://thesill.com), United States | a gift card offer on a small tree, with plant care and orchid tabs |
+| [Bloomscape](https://bloomscape.com), United States | a discount box with a 30 day guarantee stated under it |
+| [David Austin Roses](https://davidaustinroses.co.uk), United Kingdom | a rose grower's shop with Shop by Type under the cookie panel |
+| [Ugaoo](https://ugaoo.com), India | a row of promises: fertilised soil, arrives healthy, free replacement and care |
+| [Nurserylive](https://nurserylive.com), India | expert chat and a pincode setter beside search, over a greenhouse photo |
+| [Kyari](https://kyari.co), India | plant size tiles below the banner, with order tracking in the top bar |
+| [Bakker](https://bakker.com), Netherlands | French-language planting offers in two photo cards under category tabs |
+
+### Electricity and gas supplier
+
+*They come to ask:* How do I pay my bill? What is the tariff? Is there a power cut? How do I switch or connect?  
+*Expected:* Nearly every good one puts bill payment, outage information and tariffs within one step.  
+*Worth reaching for:* Only the best show usage and price in plain words, as Octopus Energy does.
+
+| Site | Look at |
+|---|---|
+| [Octopus Energy](https://octopus.energy) | a postcode quote box beside a family, with review and award badges above |
+| [British Gas](https://britishgas.co.uk), United Kingdom | a banner states the January price rise and offers a fixed two year tariff |
+| [E.ON Next](https://eonnext.com), United Kingdom | the saving in pounds in large type with a postcode box to see prices |
+| [Tata Power](https://tatapower.com), India | a dark field of glowing squares under one line about smiles |
+| [BSES Delhi](https://bsesdelhi.com), India | two cards to pick your distribution company before anything else |
+| [Tibber](https://tibber.com) | a short line about electricity on black, with grid rewards in the top bar |
+| [Ovo](https://ovoenergy.com), United Kingdom | a postcode box with a switch button and a review score strip |
+| [Amber](https://amber.com.au), Australia | a battery plan headline with Get a Quote and a review count |
+
+### Solar
+
+*They come to ask:* How much will I save? What will it cost? Is there a subsidy? Who installs it?  
+*Expected:* Nearly every good one offers a savings estimate and a site visit, with warranties stated.  
+*Worth reaching for:* Only the best design a roof from your address and price it, as Otovo does.
+
+| Site | Look at |
+|---|---|
+| [Enphase](https://enphase.com) | a river canyon behind a short line about taking control of your energy |
+| [Sunrun](https://sunrun.com), United States | a lit house at dusk with a phone number for an instant quote on top |
+| [Otovo](https://otovo.com) | a night-time house with tappable plus points on panels and battery |
+| [SolarSquare](https://solarsquare.in), India | a subsidy deadline with the saving in rupees and a free consultation button |
+| [Tata Power Solar](https://tatapowersolar.com), India | a battery storage banner with an Enquire Now button and a phishing warning |
+| [Waaree](https://waaree.com), India | a globe tiled with panels and capacity figures in a row beneath |
+| [1KOMMA5](https://1komma5.com), Germany | a neighbourhood from the air with glowing power lines, in German |
+| [Aurora Solar](https://aurorasolar.com) | a design software headline with Schedule A Demo over dashboard shots |
+| [Sunsave](https://sunsave.energy), United Kingdom | one Calculate savings button under a plain bill-saving headline |
+
+### Wind and renewable energy
+
+*They come to ask:* What have you built? How much power does it make? Where are the projects? How do communities or investors take part?  
+*Expected:* Nearly every good one shows projects with capacity in megawatts, a map and news.  
+*Worth reaching for:* Only the best let you explore each wind farm and its output, as Ørsted does.
+
+| Site | Look at |
+|---|---|
+| [Ørsted](https://orsted.com) ○ | a Danish developer of offshore wind farms |
+| [Vestas](https://vestas.com) | a turbine film under the cookie panel, with energy solutions and investor tabs |
+| [Omterra (Siemens Gamesa)](https://www.omterra.com) | a notice that Siemens Energy and Siemens Gamesa are now one company, Omterra |
+| [ReNew](https://renew.com), India | a turbine blade close-up with decarbonisation solutions in the top bar |
+| [Adani Green](https://adanigreenenergy.com), India | a wind farm at dusk with a capacity target for 2030 |
+| [Greenko](https://greenkogroup.com), India | wind, solar and storage photos under an energy transition headline |
+| [Ecotricity](https://ecotricity.co.uk), United Kingdom | bold cut-out type and collage about being a green energy company |
+| [Envision](https://www.envision-group.com), China | the planet's edge at sunrise behind one line about future energy systems |
+
+### Oil and gas
+
+*They come to ask:* Where are your stations or how do I book gas? What does the company do? What about emissions? How is it performing?  
+*Expected:* Nearly every good one serves consumers with fuel and gas links and investors with reports.  
+*Worth reaching for:* Only the best explain the energy business with data and stories, as Equinor does.
+
+| Site | Look at |
+|---|---|
+| [Shell](https://shell.com) | the latest quarterly results card over a station sign photo |
+| [bp](https://bp.com) | a site chooser on top, then an engineer at work under four short tabs |
+| [Equinor](https://equinor.com) | one line about reliable energy in transition, with search and menu only |
+| [Aramco](https://aramco.com) ○ | the company site of Saudi Arabia's national oil company |
+| [Indian Oil](https://iocl.com), India | a search box and an IndianOil For You menu beside a What's New panel |
+| [Reliance](https://ril.com), India | share prices in the header over a ship deck photo and the group motto |
+| [ONGC](https://ongcindia.com), India | tiles for annual and sustainability reports under an illustrated campaign |
+
+### Batteries and storage
+
+*They come to ask:* How much can it store? How long will it last? What does it cost? Who installs it?  
+*Expected:* Nearly every good one states capacity, power and warranty with an installer or sales route.  
+*Worth reaching for:* Only the best show how the battery behaves through a day in your home, as Tesla Powerwall does.
+
+| Site | Look at |
+|---|---|
+| [Tesla Powerwall](https://tesla.com/powerwall) ○ | Tesla's page for its home battery, the Powerwall |
+| [CATL](https://www.catl.com) | an isometric city with clickable points where its batteries are used |
+| [sonnen](https://sonnen.de), Germany | a tall home battery in a glowing ring, with tariffs in the top bar |
+| [GivEnergy](https://givenergy.co.uk), United Kingdom | three doors: homeowners, commercial and installers |
+| [Exide](https://exideindustries.com), India | an icon row by battery use, then news, investor and community boxes |
+| [Luminous](https://luminousindia.com), India | solar panels at sunset with an Enquire Now button and solar solutions tabs |
+| [Amaron](https://amaron.com), India | icons to shop batteries by vehicle type under a campaign banner |
+| [Base Power](https://basepowercompany.com), United States | a zip code box to see available home battery plans |
+| [Form Energy](https://formenergy.com), United States | a factory from above behind a headline about multi-day storage |
+
+### Nuclear
+
+*They come to ask:* How does it work? Is it safe? When will it run? How do I work there?  
+*Expected:* Nearly every good one explains the technology with diagrams, safety, project status and careers.  
+*Worth reaching for:* Only the best make a reactor understandable through clear drawings, as Kairos Power and Commonwealth Fusion Systems do.
+
+| Site | Look at |
+|---|---|
+| [EDF](https://edf.fr), France | a French cookie panel opens over the French consumer site |
+| [Westinghouse](https://westinghousenuclear.com) | a reactor site at dusk with operating plants and new plants tabs |
+| [NPCIL](https://npcil.nic.in), India | a government page in Hindi with text size controls and a list of notices |
+| [TerraPower](https://terrapower.com), United States | a near-black opening film with a cookie bar |
+| [Commonwealth Fusion Systems](https://cfs.energy), United States | a close-up of magnet hardware behind the company claim, with three points below |
+| [Kairos Power](https://kairospower.com), United States | a large headline with an Our Approach button and a plain line on the reactor type |
+| [Oklo](https://oklo.com), United States | a render of the plant with three questions underneath, including how reactors stay safe |
+| [World Nuclear Association](https://world-nuclear.org) | an information library search and a power plant explorer among report cards |
+
+### Water supplier
+
+*They come to ask:* How do I pay my bill? Is there a supply cut? How do I report a leak? Is the water safe?  
+*Expected:* Nearly every good one offers bill payment, leak reporting and outage notices on the first screen.  
+*Worth reaching for:* Only the best show live incidents on a map for your postcode, as Thames Water does.
+
+| Site | Look at |
+|---|---|
+| [Thames Water](https://thameswater.co.uk), United Kingdom | a red service update strip with the hosepipe ban above the welcome panel |
+| [Welsh Water](https://dwrcymru.com), United Kingdom | "How can we help?" list of account and payment tasks beside a winter photo |
+| [Sydney Water](https://sydneywater.com.au), Australia | four tiles: pay your bill, check outages, report a fault, my account |
+| [DC Water](https://dcwater.com), United States | a long alert about a billing disruption, with Report a Problem in the header |
+| [Delhi Jal Board](https://delhijalboard.delhi.gov.in), India | a public notice pops up over the welcome banner |
+| [PUB Singapore](https://www.pub.gov.sg), Singapore | a flood readiness banner with popular services listed just below |
+| [Watercare](https://watercare.co.nz), New Zealand | a te reo and English top bar with faults and outages, over a child watering |
+
+### Waste and recycling
+
+*They come to ask:* Can this be recycled? When is collection? Where do I drop it? Do you pay for it?  
+*Expected:* Nearly every good one answers what goes where and offers pickup booking or drop points.  
+*Worth reaching for:* Only the best answer for a single named item at your address, as Recycle Now does.
+
+| Site | Look at |
+|---|---|
+| [Recycle Now](https://recyclenow.com) ○, United Kingdom | a UK recycling guide with a locator that searches by postcode |
+| [WM](https://wm.com), United States | an address box to see services, over trucks and the detected city |
+| [Biffa](https://biffa.co.uk), United Kingdom | Get a quote beside coverage, support and years of experience figures |
+| [The Kabadiwala](https://thekabadiwala.com), India | counts of collectors, clients and cities over a Sell scrap button |
+| [Recykal](https://recykal.com), India | a cricketer fronts a campaign banner with one Know More button |
+| [TerraCycle](https://terracycle.com) | a search box asking what you would like to recycle, then programme tabs |
+| [Ridwell](https://ridwell.com), United States | "Send less to landfills" with an address box to see what is offered locally |
+
+### Climate and carbon
+
+*They come to ask:* What is my footprint? What can be done about it? How is it measured? Can I trust the claim?  
+*Expected:* Nearly every good one explains method and shows projects or data behind each claim.  
+*Worth reaching for:* Only the best publish every purchase and delivery openly, as Frontier does.
+
+| Site | Look at |
+|---|---|
+| [Watershed](https://watershed.com) ○ | a company selling carbon accounting and sustainability reporting software |
+| [Frontier](https://frontierclimate.com) | a serif statement of the dollar commitment beside a rock photo, with buyer and supplier links |
+| [Stripe Climate](https://stripe.com/climate) | a short headline with Start now and Contact sales, and orders in a side tab |
+| [Climate TRACE](https://climatetrace.org) | a dark page stating it is an open coalition tracing emissions to sources |
+| [Varaha](https://varaha.earth), India | a smallholder farming headline with buyer logos underneath |
+| [Project Drawdown](https://drawdown.org) | a year-end matching gift box opens over the home page |
+| [Isometric](https://isometric.com) | a wall of certificate cards showing who received how many |
+| [Terrapass](https://terrapass.com), United States | Calculate your footprint button beside individual and business option cards |
+
+### Mobile network
+
+*They come to ask:* What do plans cost? Is there coverage where I am? How do I recharge or pay? Can I keep my number?  
+*Expected:* Nearly every good one puts recharge, plans and a coverage check close to the top.  
+*Worth reaching for:* Only the best set out the whole plan and price with no small print hunt, as giffgaff does.
+
+| Site | Look at |
+|---|---|
+| [Jio](https://jio.com), India | a recharge offer banner and a "Recharge or pay bills" switch for mobile or home |
+| [Airtel](https://airtel.in) ○, India | an Indian operator's site for prepaid, postpaid and broadband |
+| [Vi](https://myvi.in) ○, India | the Vodafone Idea site, with recharge and postpaid bill payment |
+| [Vodafone UK](https://vodafone.co.uk) ○, United Kingdom | a UK mobile network's site with plans and a coverage map |
+| [T-Mobile](https://t-mobile.com), United States | switch, home internet, deals and bring your phone shortcuts above the photo |
+| [giffgaff](https://giffgaff.com), United Kingdom | SIM only from a monthly price and phones stacked as two plain panels |
+| [Smarty](https://smarty.co.uk), United Kingdom | a dark page with a data offer and Check coverage in the header |
+
+### Broadband
+
+*They come to ask:* Is it available at my address? What speed and price? When can it be installed? Is there a contract?  
+*Expected:* Nearly every good one starts with an address or pincode check and shows speeds with monthly price.  
+*Worth reaching for:* Only the best show one honest price with the rise or lack of it stated, as Zen does.
+
+| Site | Look at |
+|---|---|
+| [ACT Fibernet](https://actcorp.in), India | a city picker on top and a monthly price on the Wi-Fi banner |
+| [Hathway](https://hathway.com), India | icons for new connection, quick recharge and customer care under the banner |
+| [Excitel](https://excitel.com), India | a pincode box with Check availability, and pay bill and login links below |
+| [BT](https://bt.com), United Kingdom | the price is shown with each later year's rise spelled out beside a postcode box |
+| [Hyperoptic](https://hyperoptic.com), United Kingdom | a fibre headline with a postcode box and review score |
+| [Zen](https://zen.co.uk), United Kingdom | a postcode check under an award claim and a customer rating strip |
+| [Google Fiber](https://fiber.google.com), United States | one address box with unit and ZIP fields under award trophies |
+| [Sonic](https://sonic.com), United States | an address form with home or business choice on the first screen |
+
+### Satellite internet and TV
+
+*They come to ask:* Does it work where I am? What does the kit cost? What is the monthly price? How is it installed?  
+*Expected:* Nearly every good one shows coverage, hardware and monthly plans.  
+*Worth reaching for:* Only the best let you enter an address and order the kit straight away, as Starlink does.
+
+| Site | Look at |
+|---|---|
+| [Starlink](https://starlink.com) | At Home and On the Go picture cards with a price on the mini kit and a plan helper |
+| [Viasat](https://viasat.com) | a starting monthly price in the headline over a street address box |
+| [HughesNet](https://hughesnet.com), United States | a saving badge beside an address box with Find Plans |
+| [Tata Play](https://tataplay.com), India | asks first whether you are a customer, then offers new connection buttons |
+| [Dish TV](https://dishtv.in), India | an instant recharge box beside an HD pack offer |
+| [Sky](https://sky.com), United Kingdom | a year-ahead entertainment banner with TV, broadband and mobile tabs |
+
+### Government services
+
+*They come to ask:* How do I do this task? What do I need? What does it cost? Where is my application?  
+*Expected:* Nearly every good one organises services by task with search in plain language.  
+*Worth reaching for:* Only the best write every service as one plain step-by-step task, as GOV.UK does.
+
+| Site | Look at |
+|---|---|
+| [GOV.UK](https://gov.uk), United Kingdom | one line and a single search box on blue |
+| [India.gov.in](https://india.gov.in), India | four tiles for online services, schemes, citizen engagement and products |
+| [UMANG](https://web.umang.gov.in), India | service counts in a row under an app promotion in Hindi |
+| [DigiLocker](https://digilocker.gov.in), India | a document search with chips for PAN, driving licence and marksheet |
+| [e-Estonia](https://e-estonia.com), Estonia | a dark page about the digital society behind the cookie box |
+| [Singapore LifeSG](https://life.gov.sg), Singapore | one headline with chips for common tasks over a drawn city |
+| [USAGov](https://usa.gov), United States | a phone number on top and a "How do I" row of common tasks |
+| [Service NSW](https://service.nsw.gov.au), Australia | a search over a service desk photo and a grid of common transactions |
+| [Canada.ca](https://canada.ca), Canada | only a choice of English or French |
+
+### City or town
+
+*They come to ask:* How do I pay or report something? What is happening nearby? When is collection or transport? Who represents me?  
+*Expected:* Nearly every good one puts the most used local tasks and alerts at the top with search.  
+*Worth reaching for:* Only the best treat residents' tasks as the home page, as the City of Boston does.
+
+| Site | Look at |
+|---|---|
+| [City of Boston](https://boston.gov), United States | today's date with status of trash, street cleaning and parking meters |
+| [City of Helsinki](https://hel.fi), Finland | service categories as dropdowns and a language switch over a blue banner |
+| [Greater Chennai Corporation](https://chennaicorporation.gov.in), India | complaint number and text size in the header over the Ripon Building |
+| [BMC Mumbai](https://mcgm.gov.in), India | Marathi menu and tabbed notices with new items flagged |
+| [Indore Municipal Corporation](https://imcindore.mp.gov.in), India | an overview of the corporation with a cleanliness contest card |
+| [Vienna](https://wien.gv.at/english), Austria | "How can we help you?" search and chips for transport, webcams and parking |
+| [Bristol](https://bristol.gov.uk), United Kingdom | quick links for bin day, air zone charges, school terms and reporting street issues |
+
+### Tax office
+
+*They come to ask:* How do I file? When is the deadline? Where is my refund? How much do I owe?  
+*Expected:* Nearly every good one shows deadlines, sign in, payment and refund status up front.  
+*Worth reaching for:* Only the best pre-fill returns and explain each step plainly, as the Australian Taxation Office does.
+
+| Site | Look at |
+|---|---|
+| [Income Tax Department India](https://www.incometax.gov.in), India | a countdown of days left to a filing deadline fills the banner |
+| [GST Portal](https://gst.gov.in), India | a reform notice pops up over the menu and frequently asked questions |
+| [HMRC](https://gov.uk/government/organisations/hm-revenue-customs), United Kingdom | a plain list of task links, sign in first |
+| [IRS](https://irs.gov), United States | Refunds, Forms and Report Fraud in the top bar, then an account panel |
+| [Australian Taxation Office](https://ato.gov.au) ○, Australia | Australia's tax authority, with guidance on lodging returns through myTax |
+| [Skatteverket](https://skatteverket.se), Sweden | three cards for the declaration, e-services and tax tables, in Swedish |
+| [IRAS](https://iras.gov.sg), Singapore | a scam warning above a timeline of filing dates |
+| [Canada Revenue Agency](https://canada.ca/en/revenue-agency), Canada | a sign-in to account button with most requested links below |
+| [Inland Revenue NZ](https://ird.govt.nz), New Zealand | a greeting in te reo and English over one search box |
+
+### Emergency and public safety
+
+*They come to ask:* What number do I call? Is there danger near me? What should I do now? How do I report something?  
+*Expected:* Nearly every good one shows the emergency number and current alerts before anything else.  
+*Worth reaching for:* Only the best map live incidents with what to do, as VicEmergency does.
+
+| Site | Look at |
+|---|---|
+| [VicEmergency](https://emergency.vic.gov.au), Australia | a live map of incidents with a list beside it and three tabs |
+| [Ready.gov](https://ready.gov), United States | a seasonal preparation card, with disasters and make a plan tabs |
+| [112 India](https://112.gov.in) ○, India | India's site for the single emergency number 112 |
+| [SACHET](https://sachet.ndma.gov.in), India | a live map of alerts with colour-coded district warnings |
+| [London Fire Brigade](https://london-fire.gov.uk), United Kingdom | a Latest Incidents panel beside crews in a fire station |
+| [Watch Duty](https://watchduty.org), United States | a plain headline about real-time disaster alerts with app and web buttons |
+
+### Courts and legal aid
+
+*They come to ask:* What is the status of my case? When is the hearing? Can I get free help? Which form do I need?  
+*Expected:* Nearly every good one offers case search, cause lists, forms and help for people without a lawyer.  
+*Worth reaching for:* Only the best guide a person through their problem in plain steps, as British Columbia's Civil Resolution Tribunal does.
+
+| Site | Look at |
+|---|---|
+| [Supreme Court of India](https://sci.gov.in) ○, India | the court's site, the source for its cause lists and case status |
+| [eCourts](https://ecourts.gov.in), India | links to high and district courts above a citizen services slider |
+| [NALSA](https://nalsa.gov.in), India | services, vulnerable groups and e-services menus with a search box |
+| [UK Supreme Court](https://supremecourt.uk), United Kingdom | a plain statement of what the court decides over its building, with opening hours |
+| [US Courts](https://uscourts.gov), United States | two cards: find a federal court and find a form |
+| [Civil Resolution Tribunal](https://civilresolutionbc.ca), Canada | two boxes: making a claim, or having one made against you |
+| [Citizens Advice](https://citizensadvice.org.uk), United Kingdom | topic tabs for benefits, debt, housing and immigration with a search |
+| [Nyaaya](https://nyaaya.org), India | "India's Laws Explained" in very large type, with a glossary tab |
+
+### Elections and campaigns
+
+*They come to ask:* Am I registered? When and where do I vote? Who is standing? What are the results?  
+*Expected:* Nearly every good one leads with registration, dates, polling place lookup and results.  
+*Worth reaching for:* Only the best answer what is on your ballot from your address, as Vote411 does.
+
+| Site | Look at |
+|---|---|
+| [Election Commission of India](https://eci.gov.in), India | helpline, screen reader access and electoral roll search on top |
+| [Electoral Commission UK](https://electoralcommission.org.uk) ○, United Kingdom | the UK body that publishes guidance on voting and elections |
+| [Vote.org](https://vote.org), United States | register to vote and check your registration buttons side by side |
+| [Vote411](https://vote411.org), United States | cards for what is on your ballot and registering, then an address form |
+| [MyNeta](https://myneta.info), India | counts of candidates with criminal cases and crore-plus assets in four boxes |
+| [Australian Electoral Commission](https://aec.gov.au), Australia | enrol, check and update enrolment cards below an illustrated polling place |
+
+### Embassy and passports
+
+*They come to ask:* Do I need a visa? Which documents? How long does it take? How do I book an appointment?  
+*Expected:* Nearly every good one lists visa and passport services with fees, documents and appointment booking.  
+*Worth reaching for:* Only the best check what you need from your nationality and purpose, as France-Visas does.
+
+| Site | Look at |
+|---|---|
+| [Passport Seva](https://passportindia.gov.in), India | a warning about fake passport websites pops up first |
+| [Indian Visa Online](https://indianvisaonline.gov.in), India | a single official page with a box for each visa route and an advisory |
+| [VFS Global](https://vfsglobal.com) | two dropdowns, where you apply from and where you are going |
+| [US Travel State](https://travel.state.gov) ○, United States | the US State Department site for travel advisories, passports and visas |
+| [France-Visas](https://france-visas.gouv.fr) ○, France | France's official visa site, with a wizard that says which visa you need |
+| [GOV.UK passports](https://gov.uk/browse/abroad/passports), United Kingdom | a short list of passport tasks under one heading |
+| [Netherlands Worldwide](https://netherlandsworldwide.nl), Netherlands | a help search with quick links to check if you need a visa |
+| [Atlys](https://atlys.com), India | pick passport and destination, then Check visa requirements |
+
+### Space agency
+
+*They come to ask:* What is flying now? What has it found? Where are the images? How do students or researchers join?  
+*Expected:* Nearly every good one leads with current missions, imagery and news.  
+*Worth reaching for:* Only the best turn missions into explorable stories and data, as NASA does.
+
+| Site | Look at |
+|---|---|
+| [NASA](https://nasa.gov), United States | a rocket rollout photo with a headline and crew links along the bottom |
+| [ESA](https://www.esa.int) | an asteroid mission story over a spacecraft, with section tabs |
+| [ISRO](https://www.isro.gov.in), India | a language choice card opens before the home page |
+| [JAXA](https://global.jaxa.jp), Japan | a launcher banner, then a maintenance notice, news and press releases |
+| [UK Space Agency](https://gov.uk/government/organisations/uk-space-agency), United Kingdom | a plain government page with the logo and task links |
+| [CNSA](https://www.cnsa.gov.cn/english), China | a government news page with an express centre and cooperation tabs |
+| [CNES](https://cnes.fr), France | a painted planets banner with explore and join menus, in French |
+| [Canadian Space Agency](https://asc-csa.gc.ca/eng), Canada | an astronaut photo with most requested links below |
+| [MBRSC](https://mbrsc.ae), United Arab Emirates | a children's book launch banner with a cartoon astronaut and missions tab |
+
+### Open data and statistics
+
+*They come to ask:* Is there data on this? How recent is it? Can I chart it? Can I download it?  
+*Expected:* Nearly every good one offers search, downloadable datasets and the source and date of each figure.  
+*Worth reaching for:* Only the best answer with a readable chart and its data together, as Our World in Data does.
+
+| Site | Look at |
+|---|---|
+| [Our World in Data](https://ourworldindata.org) | one search over charts with topic chips and counts of charts and articles |
+| [World Bank Data](https://data.worldbank.org) ○ | the World Bank's open data site, with indicators to download |
+| [data.gov.in](https://data.gov.in) ○, India | India's open government data platform, organised into catalogs |
+| [MoSPI](https://mospi.gov.in), India | headline percentages in a row above a data search box |
+| [ONS](https://ons.gov.uk), United Kingdom | employment, inflation and GDP figures as cards under a time series search |
+| [Eurostat](https://ec.europa.eu/eurostat) | an ask-a-question search in the header and main indicators below |
+| [FRED](https://fred.stlouisfed.org), United States | one data search, trending terms and browse by category or source |
+| [Data Commons](https://datacommons.org) | a question box with topic chips and sample questions |
+| [USAFacts](https://usafacts.org), United States | large type on one featured dataset with an Explore button and topic tabs |
+
+### Charity
+
+*They come to ask:* What do you do? Where does my money go? How do I give? Can I get a tax receipt?  
+*Expected:* Nearly every good one keeps a donate button in view and publishes how funds are used.  
+*Worth reaching for:* Only the best show exactly where each gift went, as charity: water does.
+
+| Site | Look at |
+|---|---|
+| [charity: water](https://charitywater.org) | a gift deadline strip and very spare type on a plain card |
+| [UNICEF](https://unicef.org) | a photo story with who we are, what we do and research tabs |
+| [CRY](https://cry.org), India | a painted yellow line frames the headline about children |
+| [Goonj](https://goonj.org), India | a winter campaign card with contribute links in a top strip |
+| [GiveIndia](https://give.do), India | "Donate to verified NGOs" with monthly giving under a holiday banner |
+| [GiveDirectly](https://givedirectly.org) | a donation form with amounts and a match progress bar beside a family photo |
+
+### Nature and environment group
+
+*They come to ask:* What are you protecting? What has worked? How can I help? Where does money go?  
+*Expected:* Nearly every good one tells campaigns with photography and offers to donate or act.  
+*Worth reaching for:* Only the best show conservation on maps with measured results, as The Ocean Cleanup does.
+
+| Site | Look at |
+|---|---|
+| [WWF](https://worldwildlife.org) ○ | the US site of the World Wildlife Fund, on species and places |
+| [Greenpeace](https://greenpeace.org/international) | a photo story with a yellow button and the issues they work on below |
+| [The Nature Conservancy](https://nature.org) | a matching gift box with a penguin photo opens first |
+| [The Ocean Cleanup](https://theoceancleanup.com) | an aerial ocean view of the system behind one huge line |
+| [Wildlife Trust of India](https://wti.org.in), India | a hornbill photo, brochure button and maps and courses tabs |
+| [Rewilding Europe](https://rewildingeurope.com) | a wild horse photo behind one line, with news and blog tabs |
+| [Mossy Earth](https://mossy.earth) | a member's face behind one line, with projects and transparency tabs |
+
+### International organisation
+
+*They come to ask:* What is your position or programme? Where is the data or report? Which countries take part? How do I work there?  
+*Expected:* Nearly every good one offers many languages, news, reports and topic pages.  
+*Worth reaching for:* Only the best make a flagship report into a readable data story, as the IEA does.
+
+| Site | Look at |
+|---|---|
+| [United Nations](https://un.org) ○ | the UN's main site, offered in its six official languages |
+| [WHO](https://who.int) | a region switch, plain menu with data and emergencies, one story below |
+| [World Bank](https://worldbank.org) | one large story photo with a Read Story button |
+| [IEA](https://iea.org) ○ | the energy agency's site, home of the World Energy Outlook report |
+| [WTO](https://wto.org) | a news slider beside a dated list of meetings |
+| [International Solar Alliance](https://isa.int), India | a solar field at sunset with the member count and one button |
+
+### Union and professional body
+
+*They come to ask:* Is this for my job? What do I get? What does it cost? How do I join?  
+*Expected:* Nearly every good one makes joining, fees and member help easy to find.  
+*Worth reaching for:* Only the best turn a workplace problem into clear advice, as UNISON does.
+
+| Site | Look at |
+|---|---|
+| [UNISON](https://unison.org.uk), United Kingdom | help, campaigns and learning tabs beside a season message |
+| [ICAI](https://icai.org), India | a dense grid of member and student links above an awards banner |
+| [Indian Medical Association](https://ima-india.org), India | many menu rows over tabs for news, events and announcements |
+| [SEWA](https://sewa.org), India | a photo of women members with a story of its founder |
+| [RIBA](https://architecture.com), United Kingdom | work, learn, explore and campaigns tabs over a house of the year story |
+| [Prospect](https://prospect.org.uk), United Kingdom | a "What can we help you with?" search and a Join Us button |
+
+### Standards and patents
+
+*They come to ask:* Which standard or right applies? How do I search? How do I apply? What does it cost?  
+*Expected:* Nearly every good one offers search of standards or patents with fees and filing routes.  
+*Worth reaching for:* Only the best let you search and read across the whole collection quickly, as Google Patents does.
+
+| Site | Look at |
+|---|---|
+| [ISO](https://iso.org) ○ | the standards body's site, with an online catalogue of its standards |
+| [WIPO](https://wipo.int) | protect and manage tabs over a case story of an innovator |
+| [IP India](https://ipindia.gov.in), India | a coloured wheel links patents, designs, trade marks and copyright |
+| [W3C](https://w3.org) | a plain statement of its web principles with standards and groups tabs |
+| [IETF](https://ietf.org) | a meeting recap, upcoming meetings and what is new in columns |
+| [USPTO](https://uspto.gov), United States | trademarks and policy tabs, a new search notice and the Statue of Liberty |
+| [EPO](https://epo.org) | a season greeting banner with a video button behind a cookie card |
+| [Google Patents](https://patents.google.com) | one search box with a tick for non-patent literature |
+
+### Zoo, aquarium and park
+
+*They come to ask:* When are you open? What are ticket prices? What can we see? How do we get there?  
+*Expected:* Nearly every good one puts opening hours and ticket booking first with animals and a map.  
+*Worth reaching for:* Only the best bring the animals to you with live cameras, as Monterey Bay Aquarium does.
+
+| Site | Look at |
+|---|---|
+| [Monterey Bay Aquarium](https://montereybayaquarium.org), United States | a jellyfish on black with Buy tickets, and cams in the top bar |
+| [San Diego Zoo](https://sandiegozoo.org), United States | an owl photo with zoo, safari park and a donate button |
+| [Mandai](https://mandai.com), Singapore | tickets, plan your visit and stay tabs across one wildlife reserve group |
+| [Vantara](https://vantara.in), India | a tiger photo with a line about animal rescue and rehabilitation |
+| [Georgia Aquarium](https://georgiaaquarium.org), United States | today's opening hours and Live Cams in the header over a season event |
+| [Chester Zoo](https://chesterzoo.org), United Kingdom | opening times sit in a strip above the menu |
+| [ARTIS](https://artis.nl/en), Netherlands | today's closing time on top, then two rows: plan your visit and the aquarium |
+
+### Animal rescue
+
+*They come to ask:* Which animals are waiting? Am I suitable? What does it cost? How do I report an injured animal?  
+*Expected:* Nearly every good one shows animals with photos and temperament and a clear way to apply.  
+*Worth reaching for:* Only the best let you filter by the home you have, as Battersea's animal listings do.
+
+| Site | Look at |
+|---|---|
+| [Battersea](https://battersea.org.uk), United Kingdom | a monthly gift box and a row of round icons under the dog and cat promise |
+| [Dogs Trust](https://dogstrust.org.uk), United Kingdom | a behaviour support line button in the header over a yellow appeal |
+| [ASPCA](https://aspca.org), United States | a year-end gift form with preset amounts beside a horse photo |
+| [Blue Cross of India](https://bluecrossofindia.org), India | rescue, adopt and foster icons in a blue bar over a timeline |
+| [Friendicoes](https://friendicoes.org), India | a slim dark top strip and donate button; a Delhi animal shelter charity |
+| [Best Friends](https://bestfriends.org), United States | monthly gift amounts and an adopt tab beside dog photos |
+| [Muddy Paws Rescue](https://muddypawsrescue.org), United States | adopt and foster tabs behind a gift pop-up with puppies |
+
+### Heritage site
+
+*They come to ask:* When is it open? What are the tickets? What is the story? How do I get there?  
+*Expected:* Nearly every good one gives hours, tickets, how to reach and the history with photographs.  
+*Worth reaching for:* Only the best let you explore the place before you arrive, as the Palace of Versailles does.
+
+| Site | Look at |
+|---|---|
+| [National Trust](https://nationaltrust.org.uk) ○, United Kingdom | a UK conservation charity's site with a finder for places to visit |
+| [English Heritage](https://english-heritage.org.uk), United Kingdom | festive opening times pop up over the visit and membership menu |
+| [UNESCO World Heritage](https://whc.unesco.org) ○ | the World Heritage List, with an interactive map of sites |
+| [Archaeological Survey of India](https://www.asi.nic.in), India | a language choice card over an event banner |
+| [Sahapedia](https://sahapedia.org), India | a black and white dance photo story about Odissi |
+| [Mehrangarh Fort](https://mehrangarh.org), India | the fort at dusk with visit, collection and museum shop along the bottom |
+| [Palace of Versailles](https://en.chateauversailles.fr), France | two buttons over the palace: Opening hours and Choose a ticket |
+| [Alhambra](https://alhambra-patronato.es), Spain | a buy tickets button over the Court of the Lions fountain |
+
+### Blood and organ donation
+
+*They come to ask:* Can I donate? Where and when? How long does it take? How do I register?  
+*Expected:* Nearly every good one offers an eligibility check and finds the nearest session to book.  
+*Worth reaching for:* Only the best let you book a slot and follow where your blood went, as NHS Give Blood does.
+
+| Site | Look at |
+|---|---|
+| [NHS Give Blood](https://blood.co.uk), United Kingdom | a red menu with where to donate and a strip on which blood types are needed |
+| [NHS Organ Donation](https://organdonation.nhs.uk), United Kingdom | a Register button in the header and how many lives one donor could save |
+| [American Red Cross](https://redcrossblood.org) ○, United States | the Red Cross blood site, where donors book and find drives |
+| [e-RaktKosh](https://eraktkosh.mohfw.gov.in), India | tiles for blood availability search, centre directory and camps |
+| [Friends2Support](https://friends2support.org), India | donor search by blood group and place as the whole page |
+| [MOHAN Foundation](https://mohanfoundation.org), India | a toll-free helpline and Pledge Organs button in the header |
