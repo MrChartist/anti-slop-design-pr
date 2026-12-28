@@ -18,7 +18,7 @@ Ten points in each column, each for something anybody can check. No points for t
 
 | | Pages | Ready parts | Checks | Reach | Working together |
 |---|---|---|---|---|---|
-| **On Purpose** | **8.3** | **10** | **10** | **8** | **10** |
+| **On Purpose** | **8.3** | **10** | **10** | **9** | **10** |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 5.5 | 2 | 5 | 7 | 6 |
 | [Impeccable](https://github.com/pbakaus/impeccable) | 6.3 | 0 | 8 | 6 | 8 |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 5.1 | 7 | 6 | 4 | 6 |
@@ -28,7 +28,7 @@ Ten points in each column, each for something anybody can check. No points for t
 
 In pages we were behind Impeccable a round ago: 7.4 against 7.7, five pages, everybody's first try. The new figures are kinder to us than that: on two of the three pages ours was a later try, after reading what the judges had written, and on the crypto page frontend-design still came first. On the one page that was new for everyone it was 8.7 against 7.0 and 6.0. What cost us marks each time, and what we changed, is in [COMPARE.md](COMPARE.md).
 
-We wrote the list, so it asks for what we think matters, and that favours us. In Reach two things are still missing: numbered releases, and a guide to look at without downloading. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the checks we can show how far from perfect:
+We wrote the list, so it asks for what we think matters, and that favours us. In Reach one thing is still missing: a guide to look at without downloading. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the checks we can show how far from perfect:
 
 ## How much the checks really find
 

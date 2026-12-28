@@ -57,7 +57,7 @@ struct TodayView: View {
             .foregroundStyle(.white).padding(.horizontal, 24).padding(.bottom, 16).dynamicTypeSize(...DynamicTypeSize.accessibility2).environment(\.colorScheme, .dark)
         }
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Not now", systemImage: "ellipsis") { Button("The soil is still damp", systemImage: "hand.point.down") { postpone(plant) }; Button("Somebody already did", systemImage: "checkmark") { finish(plant) } } } }
-        .id(plant.id).transition(.opacity).toolbarColorScheme(.dark, for: .navigationBar)
+        .id(plant.id).transition(.opacity).toolbarColorScheme(.dark, for: .navigationBar, .tabBar)
     }
 
     private func pour() { Task { while pouring, poured < 0.9 { poured += 0.0085; try? await Task.sleep(for: .milliseconds(16)) } } }
