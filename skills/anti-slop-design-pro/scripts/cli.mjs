@@ -90,7 +90,11 @@ const HELP = `antislop <command>
   log [add --page p --voice v …]   what this project already used, so it is not dealt again;
                           for a composition or move of your own, describe it: --composition "own: a pool cut open"
   rules [id|family]       the rule book
-  init [--parts skill,agents,cursor,codex,ci,config]   put the kit inside this project
+  init                    put the kit inside this project, for the assistants it already uses: instructions, skill, MCP server
+                          and a check after each edit. Adds to files that exist, never replaces them
+      --for claude,cursor   name them: claude codex cursor gemini copilot devin qwen factory kiro antigravity trae opencode kilo
+                          zed junie warp amp cline goose continue
+      --parts skill,agents,cursor,codex,ci,config   or name the parts; ci is the check on pull requests
   mcp [--http] [--port 8787]       run as an MCP server
 
   --json works on direct, component, lint, look, stress, log and rules.`;
@@ -231,7 +235,10 @@ const commands = {
     const q = rest[0]; const list = q ? RULES.filter((r) => r.id === q || r.family === q || r.layer === q) : RULES; if (!list.length) throw new Error(`No rule or family called "${q}".`);
     print(o.json ? list : list.map((r) => `${r.id}  [${r.family}${r.weight ? ` ${r.weight}` : ''}]\n  ${r.tell}\n  why: ${r.why}\n  fix: ${r.fix}${r.earned ? `\n  fine if: ${r.earned}` : ''}`).join('\n\n'));
   },
-  async init() { const { init } = await import('./lib/kit.mjs'); print(init(process.cwd(), o.parts ? csv(o.parts) : undefined).join('\n')); },
+  async init() {
+    const { init, initHere, serve } = await import('./lib/kit.mjs'); if (o.for !== undefined && o.parts !== undefined) throw new Error('Use --for or --parts, not both.');
+    print((o.for !== undefined ? serve(process.cwd(), csv(String(o.for))) : o.parts ? init(process.cwd(), csv(o.parts)) : initHere()).join('\n'));
+  },
   async mcp() {
     const here = dirname(fileURLToPath(import.meta.url)); const entry = join(here, '../../../mcp', o.http ? 'http.mjs' : 'stdio.bundle.mjs');
     let m; try { m = await import(entry); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND') throw new Error('The MCP server is not part of a copied skill. Run it from the package: npx anti-slop-design-pro mcp'); throw e; }

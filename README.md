@@ -74,11 +74,38 @@ claude plugin install anti-slop-design-pro@anti-slop
 npx skills add MrChartist/anti-slop-design-pr
 ```
 
-**Inside a project**, for any agent that reads `AGENTS.md`, skills or Cursor rules. Your existing `AGENTS.md` is kept and added to:
+**Inside a project**, for 20 coding assistants. One command looks at which of them the project already uses and serves those:
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,codex,ci,config
+npx github:MrChartist/anti-slop-design-pr init
 ```
+
+Or name them: `init --for cursor,gemini,copilot`. There is one copy of the skill, whoever reads it. Files that exist are added to, never replaced; a file that cannot be changed safely is left alone and you are told what to paste. `init --parts ci` adds the check on pull requests.
+
+| Assistant | `--for` | Instructions | Skill | MCP server | Check after each edit |
+|---|---|---|---|---|---|
+| Claude Code | `claude` | yes | yes | yes | yes |
+| Codex | `codex` | yes | yes | yes | yes |
+| Cursor | `cursor` | yes | yes | yes | yes |
+| Gemini CLI | `gemini` | yes | yes | yes | yes |
+| GitHub Copilot | `copilot` | yes | yes | yes | yes |
+| Devin Desktop and CLI (Windsurf before) | `devin` | yes | yes | yes | yes |
+| Qwen Code | `qwen` | yes | yes | yes | yes |
+| Factory Droid | `factory` | yes | yes | yes | yes |
+| Kiro | `kiro` | yes | yes | yes | yes |
+| Antigravity | `antigravity` | yes | yes | yes | yes |
+| Trae | `trae` | yes | yes | yes | yes |
+| OpenCode | `opencode` | yes | yes | yes | no |
+| Kilo Code | `kilo` | yes | yes | yes | no |
+| Zed | `zed` | yes | yes | yes | no |
+| Junie | `junie` | yes | yes | yes | no |
+| Warp | `warp` | yes | yes | yes | no |
+| Amp | `amp` | yes | yes | yes | no |
+| Cline | `cline` | yes | yes | by hand | no |
+| Goose | `goose` | yes | yes | by hand | no |
+| Continue | `continue` | yes | through a rule | yes | no |
+
+Checked against each assistant's own documentation on 28 December 2026, and the check's input and output are tested. The assistants themselves were not run, and Cursor, Copilot, Devin, Kiro and Trae do not say how they name the edited file, so there the check tries the usual names. Files, sources and how to do it by hand: [docs/ASSISTANTS.md](docs/ASSISTANTS.md).
 
 **MCP server only**, for Cursor, Codex, VS Code, Claude Desktop and others. From a clone, with nothing to install:
 

@@ -53,7 +53,7 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 | | A table of which chart for which data | `references/charts.md` |
 | | A readme in 13 languages | A start page in sixteen, the rest in English |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Findings as SARIF and as notes on the changed line | `lint --as sarif`, `--as github`, `--since main` |
-| | A check after each edit in six tools (taste-skill: three) | Claude Code and Codex. **Still behind** |
+| | A check after each edit in six tools (taste-skill: three) | Set up for eleven: `init --for cursor,gemini,copilot`. Written from their documentation, not yet run inside each one ([docs/ASSISTANTS.md](ASSISTANTS.md)) |
 | | Picking a part in the running app and trying versions of it | **Not here** |
 | [hallmark](https://github.com/Nutlope/hallmark) | A reviewer who did not build it; tokens for Tailwind, shadcn and DTCG | `references/critique.md`; `antislop tokens` |
 | | A test anyone can run | [eval/blind](../eval/blind/) |
