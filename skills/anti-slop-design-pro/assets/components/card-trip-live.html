@@ -1,0 +1,68 @@
+<!--
+id: card-trip-live
+title: One card for a train journey that becomes another card at each stage
+use: a booked journey, on the start page of an app or in a confirmation: what to do now, and nothing else
+not: planning or comparing journeys; or a map to steer by
+motion: the photograph changes its frame with the stage, from a small square to a wide strip to a train window to the whole card, in 600ms; the line follows the clock or the hand
+keys: arrows on the line go five minutes, Page Up and Page Down go a stage, Now goes back to the clock
+picture: four of your own, one a stage; the third should be wide, it runs past the window
+-->
+<style>
+.c-card-trip-live{container-type:inline-size;font-family:var(--font-body)}
+.c-card-trip-live .k{--a:oklch(from var(--accent) .9 .055 80);--e:oklch(from var(--accent) .24 .05 60);position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--a);color:var(--e);transition:background-color .6s,color .4s}
+.c-card-trip-live [data-at="1"]{--a:oklch(from var(--accent) .82 .1 225);--e:oklch(from var(--accent) .22 .07 250)}
+.c-card-trip-live [data-at="2"]{--a:oklch(from var(--accent) .32 .07 155);--e:oklch(from var(--accent) .95 .05 130)}
+.c-card-trip-live [data-at="3"]{--a:oklch(from var(--accent) .3 .06 30);--e:#fff}
+.c-card-trip-live .pic{position:absolute;overflow:hidden;z-index:-1;right:clamp(22px,4cqi,44px);top:clamp(22px,4cqi,44px);width:30%;height:42%;border-radius:calc(var(--r-l)*.8);corner-shape:var(--corner);transition:all .6s var(--ease-move)}
+.c-card-trip-live [data-at="1"] .pic{right:0;top:0;width:100%;height:46%;border-radius:0}
+.c-card-trip-live [data-at="2"] .pic{right:clamp(22px,4cqi,44px);top:clamp(22px,4cqi,44px);width:58%;height:46%;border-radius:clamp(60px,9cqi,100px);corner-shape:round}
+.c-card-trip-live [data-at="3"] .pic{right:0;top:0;width:100%;height:100%;border-radius:0}
+.c-card-trip-live .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.c-card-trip-live .pic img.on{opacity:1}
+.c-card-trip-live .pic img:nth-child(3){width:190%;translate:calc(var(--run,0)*-47%) 0}
+.c-card-trip-live .pic::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 0 rgb(0 0 0/.5);transition:box-shadow .6s,background .6s}
+.c-card-trip-live [data-at="2"] .pic::after{box-shadow:inset 0 0 0 7px rgb(0 0 0/.55),inset 0 0 0 9px rgb(255 255 255/.2),inset 0 16px 30px rgb(0 0 0/.35)}
+.c-card-trip-live [data-at="3"] .pic::after{background:linear-gradient(#0000 14%,rgb(0 0 0/.55) 58%,rgb(0 0 0/.86))}
+.c-card-trip-live .say{position:absolute;left:clamp(22px,4cqi,44px);right:clamp(22px,4cqi,44px);bottom:142px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px 32px}
+.c-card-trip-live h2{margin:0;max-width:9.5ch;font:var(--display-weight) clamp(3rem,9.6cqi,6.6rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums;text-wrap:balance}
+.c-card-trip-live p{margin:0;font-weight:500;font-size:1.0625rem;line-height:1.4;text-wrap:balance}.c-card-trip-live .do{max-width:25ch;padding-bottom:.5em;min-width:21ch}
+.c-card-trip-live .do b{display:block;font-weight:600;font-size:1.375rem;line-height:1.2;letter-spacing:-.015em;margin-bottom:4px}
+.c-card-trip-live .in{animation:c-card-trip-live-in .45s var(--ease-out)}@keyframes c-card-trip-live-in{from{opacity:0;translate:0 18px}}
+.c-card-trip-live .line{position:absolute;inset:auto clamp(22px,4cqi,44px) clamp(20px,3.2cqi,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:center}
+.c-card-trip-live .bar{position:relative;height:44px}.c-card-trip-live .bar i{position:absolute;top:17px;height:10px;border-radius:9px;background:color-mix(in oklab,currentColor 22%,transparent);overflow:hidden}.c-card-trip-live .bar i::before{content:"";position:absolute;inset:0;transform-origin:0 0;scale:var(--f,0) 1;background:currentColor}
+.c-card-trip-live .bar u{position:absolute;top:8px;left:calc(var(--p,0)*(100% - 28px));width:28px;height:28px;border-radius:50%;background:linear-gradient(168deg,#fff,rgb(255 255 255/.92));box-shadow:inset 0 -2px 3px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.3),0 8px 14px -6px rgb(0 0 0/.55);pointer-events:none}
+.c-card-trip-live input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab}.c-card-trip-live .bar:has(input:focus-visible) u{outline:3px solid currentColor;outline-offset:3px}
+.c-card-trip-live .st{grid-column:1;position:relative;height:1.3em;font-size:var(--text-1);font-weight:600}.c-card-trip-live .st span{position:absolute;white-space:nowrap;opacity:.72;transition:opacity .3s}.c-card-trip-live .st .on{opacity:1}.c-card-trip-live .st span:last-child{right:0}
+.c-card-trip-live button{all:unset;box-sizing:border-box;cursor:pointer;grid-area:1/2/3;min-width:104px;min-height:48px;padding:0 18px;border-radius:min(var(--radius-control),99px);text-align:center;font-weight:600;font-variant-numeric:tabular-nums;background:color-mix(in oklab,currentColor 13%,transparent);-webkit-tap-highlight-color:transparent;transition:scale .3s var(--spring)}.c-card-trip-live button:active{scale:.96}.c-card-trip-live button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@container (max-width:39.99rem){.c-card-trip-live .k{height:42rem}.c-card-trip-live .pic{width:56%;height:32%}.c-card-trip-live [data-at="1"] .pic{height:42%}.c-card-trip-live [data-at="2"] .pic{width:calc(100% - 44px);height:36%}.c-card-trip-live .say{grid-template-columns:1fr;bottom:158px;gap:14px}.c-card-trip-live .do{max-width:30ch;padding:0;min-height:5.2em}.c-card-trip-live h2{font-size:clamp(2.9rem,14.4cqi,4rem)}.c-card-trip-live .line{grid-template-columns:1fr}.c-card-trip-live button{grid-area:auto;margin-top:12px;min-height:46px}.c-card-trip-live .st span:nth-child(2){display:none}}
+@media (forced-colors:active){.c-card-trip-live .bar i{border:1px solid CanvasText}.c-card-trip-live .bar i::before,.c-card-trip-live .bar u{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-card-trip-live *,.c-card-trip-live *::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-card-trip-live" aria-label="Your train to Norvik, a sample journey"><div class="k" data-at="0">
+  <div class="pic"><img class="on" src="pictures/room-6.webp" alt="A desk by corner windows, the city in low sun outside"><img src="pictures/city-3.webp" alt="An empty station platform between tall buildings, the track running away"><img src="pictures/place-4.webp" alt="Fog lying between wooded hills, seen from the train"><img src="pictures/city-5.webp" alt="A cobbled lane between red brick houses"></div>
+  <div class="say" role="status"><h2></h2><p class="do"><b></b><span></span></p></div>
+  <div class="line"><div class="bar"><i></i><i></i><i></i><i></i><u></u><input type="range" min="0" step="1" value="0" aria-label="Look ahead along the journey"></div><div class="st" aria-hidden="true"><span>Home</span><span>Station</span><span>Train</span><span>There</span></div><button type="button">Now</button></div>
+</div></section>
+<script type="module">
+// Minutes from now: at home until 32, at the station until the train goes at 50, 96 on board, then nine on foot.
+const HOME = 32, GO = 50, RIDE = 96, WALK = 9, OFF = GO + RIDE, END = OFF + WALK, ENDS = [HOME, GO, OFF, END];
+for (const s of document.querySelectorAll('.c-card-trip-live')) {
+  const $ = (q) => s.querySelector(q), A = (q) => [...s.querySelectorAll(q)], k = $('.k'), r = $('input'), segs = A('.bar i'), pics = A('.pic img'), st = A('.st span'), t0 = Date.now(); let hand = null, was = -1; r.max = END;
+  const clock = (m) => new Date(t0 + m * 6e4).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), left = (n) => n >= 60 ? `${Math.floor(n / 60)} h ${n % 60 ? `${n % 60} min` : ''}`.trim() : `${n} min`;
+  const text = (m, i) => [
+    () => [m >= HOME - 5 ? 'Coat on, go now' : `Leave at ${clock(HOME)}`, m >= HOME ? 'The tram is at the corner' : `${left(HOME - m)} from now`, `Ten minutes by tram, then time for the stairs. Your train goes at ${clock(GO)}.`],
+    () => ['Platform 4, by letter C', GO - m <= 2 ? 'Doors are shutting' : `${left(GO - m)} until it goes`, 'Coach 6 stops there. The lift is at the far end of the hall.'],
+    () => [`${left(OFF - m)} to Norvik`, m > OFF - 15 ? 'Coat, bag, umbrella' : 'Seat 41, on the valley side', m > OFF - 15 ? 'It is the next stop. Doors open on the left.' : `In at ${clock(OFF)}. The river comes up on your side after the long tunnel.`],
+    () => ['Nine minutes, uphill', m >= END ? 'You are at the door' : `At the door by ${clock(END)}`, 'Out of the station, second lane on the right. The blue door, ring twice.'],
+  ][i]();
+  const show = () => {
+    const m = hand ?? Math.min(END, Math.floor((Date.now() - t0) / 6e4)), i = ENDS.findIndex((e) => m < e) < 0 ? 3 : ENDS.findIndex((e) => m < e), [h, b, p] = text(m, i); r.value = m; k.style.setProperty('--p', m / END); k.style.setProperty('--run', Math.max(0, Math.min(1, (m - GO) / RIDE)).toFixed(3));
+    if (i !== was) { k.dataset.at = i; pics.forEach((e, j) => { e.classList.toggle('on', j === i); e.ariaHidden = String(j !== i); }); st.forEach((e, j) => e.classList.toggle('on', j === i)); if (was >= 0) for (const e of A('.say>*')) { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); } was = i; }
+    for (const [q, t] of [['h2', h], ['.do b', b], ['.do span', p]]) if ($(q).textContent !== t) $(q).textContent = t;
+    segs.forEach((e, j) => { const a = ENDS[j - 1] || 0; e.style.setProperty('--f', Math.max(0, Math.min(1, (m - a) / (ENDS[j] - a)))); }); r.setAttribute('aria-valuetext', `${clock(m)}, ${h}`); $('button').textContent = hand == null ? clock(m) : 'Back to now'; $('button').ariaLabel = hand == null ? `It is ${clock(m)}` : 'Back to now';
+  };
+  segs.forEach((e, j) => { const a = ENDS[j - 1] || 0; e.style.left = `calc(14px + ${a / END}*(100% - 28px)${j ? ' + 2px' : ''})`; e.style.width = `calc(${(ENDS[j] - a) / END}*(100% - 28px) - 4px)`; if (j < 3) st[j].style.left = `calc(14px + ${a / END}*(100% - 28px))`; });
+  r.oninput = () => { hand = +r.value; show(); };
+  r.onkeydown = (e) => { const n = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key], pg = { PageUp: 1, PageDown: -1 }[e.key]; if (!n && !pg) return; e.preventDefault(); hand = Math.max(0, Math.min(END, n ? +r.value + n : [0, ...ENDS][Math.max(0, was + pg)])); show(); };
+  $('button').onclick = () => { hand = null; show(); }; setInterval(() => { if (hand == null) show(); }, 5000); show();
+}
+</script>

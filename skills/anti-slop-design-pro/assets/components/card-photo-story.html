@@ -1,0 +1,45 @@
+<!--
+id: card-photo-story
+title: One photograph with three depths of words; pull up for more, and it never becomes a page
+use: a story, a place or a guide that some people skim and some people want whole, on a start page or in a feed
+not: more than about a hundred and fifty words; give that a page
+motion: the words rise with the finger, one to one, and settle at the nearest depth on a spring; the picture goes soft from below, only as far as the words reach
+keys: the round button goes one depth on and then back; with the focus on it arrows up and down go by one, Escape goes back to the title
+picture: one, tall enough, with its subject in the upper half
+-->
+<style>
+.c-card-photo-story{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-card-photo-story .k{position:relative;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;touch-action:pan-x;cursor:grab;user-select:none;-webkit-user-select:none}.c-card-photo-story .k:active{cursor:grabbing}
+.c-card-photo-story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none;scale:calc(1.02 + var(--p,0)*.03);translate:0 calc(var(--p,0)*-3%)}
+.c-card-photo-story .soft{filter:blur(22px) saturate(1.3) brightness(.52);scale:1.1;-webkit-mask:linear-gradient(to top,#000 calc(var(--v,200)*1px),#0000 calc(var(--v,200)*1px + 190px));mask:linear-gradient(to top,#000 calc(var(--v,200)*1px),#0000 calc(var(--v,200)*1px + 190px));opacity:calc(.3 + min(1,var(--p,0))*.7)}
+.c-card-photo-story .t{position:absolute;inset:auto 0 0;padding:0 clamp(24px,5cqi,58px) clamp(26px,4cqi,44px);transform:translateY(calc(var(--d,0)*1px));text-align:center}
+.c-card-photo-story h2{margin:0 auto;max-width:11ch;padding-bottom:clamp(26px,4cqi,44px);font:var(--display-weight) clamp(3.2rem,11cqi,7.8rem)/.9 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;transform-origin:50% 100%;scale:calc(1 - min(1,var(--p,0))*.3)}
+.c-card-photo-story .a{margin:0 auto;max-width:32ch;padding-bottom:clamp(26px,3.6cqi,40px);font-size:clamp(1.25rem,2.4cqi,1.6rem);font-weight:500;line-height:1.35;letter-spacing:-.015em;text-wrap:balance;opacity:clamp(0,calc(var(--p,0)*1.6 - .4),1)}
+.c-card-photo-story .b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.4cqi,40px);padding-bottom:8px;text-align:left;opacity:clamp(0,calc(var(--p,0)*1.7 - 2),1)}
+.c-card-photo-story h3{margin:0 0 6px;font:600 1.0625rem/1.3 var(--font-body)}.c-card-photo-story .b p{margin:0;font-size:1.0625rem;line-height:1.45;font-weight:450;text-wrap:pretty}
+.c-card-photo-story button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:2;top:clamp(16px,2.4cqi,26px);right:clamp(16px,2.4cqi,26px);display:flex;align-items:center;gap:12px;min-height:48px;padding:0 20px 0 14px;border-radius:min(var(--radius-control),99px);font-weight:600;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);-webkit-tap-highlight-color:transparent;transition:scale .3s var(--spring)}
+.c-card-photo-story button:active{scale:.96}.c-card-photo-story button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-card-photo-story button i{display:grid;gap:4px;width:22px}.c-card-photo-story button i::before,.c-card-photo-story button i::after,.c-card-photo-story button i b{content:"";height:3px;border-radius:3px;background:#fff;transition:opacity .25s,width .35s var(--spring)}
+.c-card-photo-story button i::before{width:100%}.c-card-photo-story button i b{width:70%;opacity:.4}.c-card-photo-story button i::after{width:45%;opacity:.4}.c-card-photo-story [data-at="1"] b,.c-card-photo-story [data-at="2"] b,.c-card-photo-story [data-at="2"] button i::after{opacity:1}
+.c-card-photo-story .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){.c-card-photo-story .b{grid-template-columns:1fr;gap:16px}.c-card-photo-story .b p{font-size:1rem;line-height:1.4}.c-card-photo-story img{object-position:64% 40%}.c-card-photo-story .a{font-size:1.1875rem;padding-bottom:22px}.c-card-photo-story h2{padding-bottom:18px}}
+@media (prefers-reduced-motion:reduce){.c-card-photo-story *,.c-card-photo-story *::before,.c-card-photo-story *::after{transition:none!important}.c-card-photo-story img:not(.soft){scale:1.02;translate:none}}
+</style>
+<article class="c-card-photo-story" aria-label="How to see the northern lights"><div class="k" data-at="0"><img src="pictures/place-26.webp" alt="Green northern lights in a violet night sky over a rock and a still, half frozen lake in Iceland"><img class="soft" src="pictures/place-26.webp" alt="">
+  <div class="t"><h2>Wait for the green</h2><p class="a">Northern lights need three things: a dark night, a clear sky and somebody willing to stand still.</p>
+    <div class="b"><div><h3>When</h3><p>September to March, most often from nine until two. A full moon washes the faint ones out.</p></div><div><h3>Where to stand</h3><p>North of the last street lamp, with open sky to the north. Still water gives you two of them.</p></div><div><h3>With a camera</h3><p>On a tripod, widest lens, focus on a star. Ten seconds is a good first try.</p></div></div></div>
+  <button type="button"><i><b></b></i><span>More</span></button><p class="vh" role="status"></p></div></article>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-photo-story')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), b = $('button'), t = $('.t'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let V = [200, 300, 500], p = 0, v = 0, to = 0, id = 0, last = 0, g = null, moved = false, back = false;
+  const h = (p) => { const i = Math.min(1, Math.floor(Math.max(0, p))); return V[i] + (V[i + 1] - V[i]) * (p - i); };
+  const draw = () => { k.style.setProperty('--p', Math.max(0, p).toFixed(4)); k.style.setProperty('--v', h(p).toFixed(1)); k.style.setProperty('--d', (V[2] - h(p)).toFixed(1)); };
+  const step = (n) => { let d = Math.min(.2, (n - last) / 1000); last = n; for (; d > 0; d -= .004) { v += ((to - p) * 150 - v * 21) * .004; p += v * .004; } if (Math.abs(to - p) < .001 && Math.abs(v) < .01) { p = to; v = 0; id = 0; } else id = requestAnimationFrame(step); draw(); };
+  const go = (n) => { to = Math.max(0, Math.min(2, n)); if (to === 2) back = true; if (!to) back = false; k.dataset.at = to; $('button span').textContent = to === 2 || back ? 'Less' : 'More'; $('[role=status]').textContent = ['Only the title', 'The short version', 'All of it'][to]; if (calm.matches) { p = to; draw(); } else if (!id) { last = performance.now(); id = requestAnimationFrame(step); } };
+  k.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button')) return; k.setPointerCapture(e.pointerId); cancelAnimationFrame(id); id = 0; g = { y: e.clientY, h: h(p), t: e.timeStamp, l: p }; moved = false; });
+  k.addEventListener('pointermove', (e) => { if (!g) return; const H = g.h + g.y - e.clientY; if (Math.abs(g.y - e.clientY) > 4) moved = true; let n = H < V[1] ? (H - V[0]) / (V[1] - V[0]) : 1 + (H - V[1]) / (V[2] - V[1]); n = n < 0 ? n * .2 : n > 2 ? 2 + (n - 2) * .15 : n; v = (n - g.l) / Math.max(.008, (e.timeStamp - g.t) / 1000); g.l = n; g.t = e.timeStamp; p = n; draw(); });
+  const drop = () => { if (!g) return; g = null; v = Math.max(-9, Math.min(9, v)); go(moved ? Math.round(p + v * .14) : to); }; k.addEventListener('pointerup', drop); k.addEventListener('pointercancel', drop);
+  b.onclick = () => go(back ? 0 : to + 1); b.onkeydown = (e) => { const n = { ArrowUp: to + 1, ArrowDown: to - 1, Escape: 0 }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); };
+  new ResizeObserver(() => { const [a, c, d] = [$('h2'), $('.a'), $('.b')].map((e) => e.offsetHeight), pad = parseFloat(getComputedStyle(t).paddingBottom); V = [a, a + c, a + c + d + pad]; draw(); }).observe(t);
+}
+</script>

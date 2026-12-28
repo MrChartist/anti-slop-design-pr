@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**975 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**1001 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -194,6 +194,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | D52 | Beads for either thumb | right, left, reordered by use | finished | `nav-either-hand` |
 | D53 | The week as the bar | today, other days, light and hours | finished | `nav-week` |
 | D54 | Line of words that swells | rest, under the hand, chosen | finished | `nav-whisper` |
+| D55 | Glass drops that become a bar | drops, one bar, on scroll | finished | `nav-liquid-merge` |
+| D56 | Bar that turns into a sentence | words, choice, back | finished | `nav-context-words` |
+| D57 | Menu with a clear slit | shut, open, picture by place | finished | `nav-photo-preview` |
+| D58 | Side rail that swells | near, chosen, keys | finished | `nav-side-rail-soft` |
+| D59 | Bar that keeps your order | asked, unfinished, done | finished | `nav-split-task` |
+| D60 | Bar that shrinks to a lens | top, reading, opened again | finished | `nav-reading-lens` |
 
 ## E. Navbars for the phone
 
@@ -296,6 +302,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | G29 | Glass bar that comes to your words | resting, over words, link | finished | `float-toolbar-text` |
 | G30 | Sheets on sheets | one, two, three, pulled down | finished | `float-stack-sheets` |
 | G31 | Tour where a light moves | asked, note, asked again | finished | `float-spotlight-tour` |
+| G32 | Glass button becomes its menu | shut, open, chosen | finished | `drop-glass-morph` |
+| G33 | Faces gather in the field | searched, added, taken out | finished | `drop-people-pick` |
+| G34 | Day and hour in one pull | shut, pulled, kept | finished | `drop-day-time` |
+| G35 | Round well of coloured light | open, moved, too pale to read | finished | `drop-colour-well` |
+| G36 | Film settings that slide deeper | levels, back, chosen | finished | `drop-nested-slide` |
+| G37 | Place list with rolling photos | open, by arrows, chosen | finished | `drop-peek-photo` |
 
 ## H. First screens, or heroes
 
@@ -519,6 +531,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | K44 | Place on a deep map | card up, card down, map dragged, open or shut | finished | `card-map-place` |
 | K45 | Code with numbers you turn | CSS, JS, JSON, dark, light, copied | finished | `card-code` |
 | K46 | Raw and finished, one photograph | glass rod, five settings on or off | finished | `card-before-after` |
+| K47 | Glass pane that tips up | shut, tipped up, by hand | finished | `card-glass-peel` |
+| K48 | Weather coloured by the hour | now, any hour, by slider | finished | `card-weather-now` |
+| K49 | Journey that knows its stage | before, on the way, there | finished | `card-trip-live` |
+| K50 | Five glass cards to pull | in the pile, pulled out, back | finished | `card-stack-wallet` |
+| K51 | Photo story in three depths | glance, open, full story | finished | `card-photo-story` |
+| K52 | Room by part of day | morning, evening, night, booked | finished | `card-room-pick` |
+| K53 | Recipe for one to sixteen | fewer, more, amounts follow | finished | `card-recipe-scale` |
+| K54 | Hold one side to compare | hold, let go, keys | finished | `card-compare-hold` |
 
 ## L. Team, people and proof
 
@@ -722,6 +742,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Q16 | The search word is the lamp | one or more words, quick words, press a print, nothing found, dark | finished | `find-spotlight` |
 | Q17 | One search for everything | search, sheet, preview, sums | finished | `find-glass-everything` |
 | Q18 | Photographs that answer to words | search, gallery, filter | finished | `find-photo-words` |
+| Q19 | Colour ring on a photograph | dragged, keys, nothing near | finished | `filter-photo-colour` |
+| Q20 | Wishes on a glass shelf | put up, taken down, none left | finished | `filter-glass-shelf` |
+| Q21 | Price range over soft hills | both ends, narrow, all | finished | `filter-range-hills` |
+| Q22 | Walk pulled over the streets | shorter, longer, list follows | finished | `filter-map-ring` |
+| Q23 | Paint your free hours | painted, rubbed out, keys | finished | `filter-when-week` |
+| Q24 | Two photographs, choose one | halved, back, the last one | finished | `filter-this-or-that` |
 
 ## R. Forms
 

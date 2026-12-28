@@ -1,0 +1,78 @@
+<!--
+id: nav-context-words
+title: Links that turn into a sentence about where you are, with every word in it a way to somewhere else
+use: a shop, a museum or an archive that is entered by kind and then narrowed: the bar says where you are and changes it
+not: more than three things to change; or a site whose pages have nothing to do with each other
+motion: the pressed link stays and slides to its place in the sentence in 400ms while the others leave; the things below move to their new places
+keys: Tab from word to word, Enter or down opens its choices, arrows walk them, Escape shuts and goes back to the word
+picture: cut-outs of single things, all lit alike
+-->
+<style>
+.c-nav-context-words{container-type:inline-size;font-family:var(--font-body)}
+.c-nav-context-words .k{--f:oklch(from var(--accent) .88 .125 92);--e:oklch(from var(--accent) .24 .06 60);position:relative;height:44rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 60% at 50% 0,oklch(from var(--f) calc(l + .06) calc(c*.7) h),transparent),var(--f);color:var(--e)}
+.c-nav-context-words nav{position:absolute;z-index:3;inset:clamp(12px,2cqi,22px) clamp(12px,2cqi,22px) auto;display:flex;align-items:center;gap:8px;min-height:72px;box-sizing:border-box;padding:8px 10px 8px 26px;border-radius:38px;background:linear-gradient(168deg,#fff,rgb(255 255 255/.86));box-shadow:inset 0 -2px 4px rgb(0 0 0/.05),0 1px 2px oklch(from var(--e) l c h/.16),0 18px 34px -18px oklch(from var(--e) l c h/.5)}
+.c-nav-context-words .name{flex:none;font:max(var(--display-weight),560) 1.375rem/1 var(--font-display);letter-spacing:var(--display-tracking);color:inherit;text-decoration:none;padding:12px 0;min-height:44px;box-sizing:border-box}
+.c-nav-context-words .links{display:flex;flex:1;justify-content:flex-end;gap:4px;margin:0;padding:0;list-style:none}
+.c-nav-context-words button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:48px;display:inline-grid;grid-auto-flow:column;align-items:center;gap:6px;border-radius:99px;white-space:nowrap;font-weight:600}.c-nav-context-words .links button{padding:0 20px;font-size:1.0625rem}
+.c-nav-context-words .say{flex:1;margin:0 0 0 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px .32em;font:max(var(--display-weight),500) clamp(1.25rem,2.35cqi,1.6rem)/1.2 var(--font-display);letter-spacing:-.025em}
+.c-nav-context-words .say .wd{position:relative;display:inline-flex;align-items:center}.c-nav-context-words .say button{font:inherit;letter-spacing:inherit;padding:0 12px 0 16px;min-height:48px;background:oklch(from var(--f) calc(l + .02) c h);box-shadow:inset 0 1px 1px rgb(255 255 255/.8),inset 0 -1px 2px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.12);transition:scale .3s var(--spring)}.c-nav-context-words .say button:active{scale:.96}
+.c-nav-context-words .say button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .25s}.c-nav-context-words .say [aria-expanded=true] svg{rotate:180deg}
+.c-nav-context-words .out{flex:none;width:52px;height:52px;min-height:52px;place-items:center;background:var(--e);color:#fff}.c-nav-context-words .out svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-nav-context-words [hidden]{display:none!important}
+.c-nav-context-words .in{animation:c-nav-context-words-in .4s var(--ease-out) both}@keyframes c-nav-context-words-in{from{opacity:0;translate:0 8px}}
+.c-nav-context-words .pop{position:absolute;z-index:5;top:calc(100% + 12px);left:0;margin:0;padding:8px;list-style:none;width:max-content;min-width:15rem;border-radius:28px;background:linear-gradient(168deg,#fff,rgb(255 255 255/.94));box-shadow:0 0 0 .5px oklch(from var(--e) l c h/.14),0 26px 50px -16px oklch(from var(--e) l c h/.6);font:500 1.0625rem/1.3 var(--font-body);letter-spacing:-.005em;transform-origin:20% 0;animation:c-nav-context-words-pop .28s var(--spring)}@keyframes c-nav-context-words-pop{from{opacity:0;scale:.9}}
+.c-nav-context-words .pop li{display:flex;justify-content:space-between;align-items:center;gap:28px;min-height:48px;padding:0 18px;border-radius:20px;cursor:pointer;outline:0;font-weight:600}.c-nav-context-words .pop li span{font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
+.c-nav-context-words .pop li:focus{background:oklch(from var(--f) l c h)}.c-nav-context-words .pop [aria-disabled=true]{opacity:.45;cursor:default}
+.c-nav-context-words .things{position:absolute;inset:118px clamp(14px,2.6cqi,30px) 20px}
+.c-nav-context-words .t{position:absolute;left:0;top:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;text-align:center;transition:translate .6s var(--spring),width .5s var(--ease-move),height .5s var(--ease-move),opacity .3s,scale .4s var(--ease-out)}.c-nav-context-words .t.off{opacity:0;scale:.7;pointer-events:none}
+.c-nav-context-words .t img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 14px oklch(from var(--e) l c h/.34))}
+.c-nav-context-words .t p{margin:0;font-weight:600;font-size:1.0625rem;line-height:1.25}.c-nav-context-words .t small{display:block;font-size:var(--text-1);font-weight:500;opacity:.85}
+.c-nav-context-words :is(a,button):focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.c-nav-context-words .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.c-nav-context-words .links button:hover{background:oklch(from var(--f) l c h/.6)}.c-nav-context-words .pop li:not([aria-disabled=true]):hover{background:oklch(from var(--f) l c h/.55)}}
+.c-nav-context-words .br{display:none}
+@container (max-width:46rem){.c-nav-context-words .said .name{display:none}.c-nav-context-words .said{padding-left:16px}.c-nav-context-words .say{justify-content:flex-start;margin-left:0}}
+@container (max-width:39.99rem){.c-nav-context-words .links button{padding:0 12px;font-size:1rem}.c-nav-context-words nav{padding-left:18px}.c-nav-context-words .name{font-size:1.125rem}.c-nav-context-words .said .out{position:absolute;right:8px;top:8px}.c-nav-context-words .say{font-size:1.125rem;gap:6px .3em;line-height:1}.c-nav-context-words .say button{padding:0 7px 0 13px;gap:2px;min-height:46px}.c-nav-context-words .things{inset:158px 14px 16px}.c-nav-context-words .t p{font-size:1rem}.c-nav-context-words .t{gap:8px}.c-nav-context-words .br{display:block;flex:1 0 100%;height:0;margin-top:-6px}}
+@media (forced-colors:active){.c-nav-context-words .say button{border:2px solid ButtonText}.c-nav-context-words .pop li:focus{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-nav-context-words *{transition:none!important;animation:none!important}}
+</style>
+<div class="c-nav-context-words"><div class="k"><nav aria-label="Main"><a class="name" href="#nav-context-words-all">Nine Things</a><ul class="links"><li><button type="button" data-v="table">Table</button></li><li><button type="button" data-v="wear">Dress</button></li><li><button type="button" data-v="room">Room</button></li></ul><p class="say" hidden></p><button type="button" class="out" aria-label="Back to all nine" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></nav>
+  <div class="things"></div><p class="vh" role="status"></p></div></div>
+<script type="module">
+// From the museums’ own records: what it is, where or who from, the year they give, and the year used to put it in order.
+const T = [
+  ['pictures/thing-6.webp', 'Helmet', 'Germany, about 1535', 1535, 'wear'], ['pictures/thing-1.webp', 'Violin', 'Nicolò Amati, 1669', 1669, 'room'], ['pictures/thing-3.webp', 'Shoes', 'Europe, 1690 to 1710', 1700, 'wear'],
+  ['pictures/thing-9.webp', 'Teapot', 'Chelsea, about 1752', 1752, 'table'], ['pictures/thing-2.webp', 'Teapot', 'Naples, about 1790', 1790, 'table'], ['pictures/thing-4.webp', 'Pocket watch', 'Robert Roskell, 1820', 1820, 'wear'],
+  ['pictures/thing-8.webp', 'Fan', '19th century', 1850, 'wear'], ['pictures/thing-7.webp', 'Armchair', 'About 1860', 1860, 'room'], ['pictures/vase.webp', 'Vase', 'America, after 1885', 1886, 'table']];
+const SAY = { kind: { all: 'of every kind', table: 'for the table', wear: 'to wear', room: 'for a room' }, time: { any: 'any year', old: 'before 1750', young: 'after 1750' }, sort: { up: 'oldest first', down: 'newest first' } };
+const TEST = { all: () => true, table: (t) => t[4] === 'table', wear: (t) => t[4] === 'wear', room: (t) => t[4] === 'room', any: () => true, old: (t) => t[3] < 1750, young: (t) => t[3] >= 1750 };
+for (const s of document.querySelectorAll('.c-nav-context-words')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), say = $('.say'), box = $('.things'), calm = matchMedia('(prefers-reduced-motion:reduce)'), at = { kind: 'all', time: 'any', sort: 'up' }; let pop = null;
+  box.innerHTML = T.map(([src, n, w]) => `<figure class="t" style="margin:0"><img src="${src}" alt=""><p>${n}<small>${w}</small></p></figure>`).join(''); const E = [...box.children];
+  const list = (o = at) => T.filter((t) => TEST[o.kind](t) && TEST[o.time](t)).sort((a, b) => (a[3] - b[3]) * (o.sort === 'up' ? 1 : -1));
+  const place = () => {
+    const L = list(), W = box.offsetWidth, H = box.offsetHeight, n = L.length, slim = s.offsetWidth < 640, cols = slim ? (n > 4 ? 3 : n > 1 ? 2 : 1) : n > 6 ? 5 : n > 3 ? Math.ceil(n / (n > 4 ? 2 : 1)) : Math.max(n, 1), rows = Math.ceil(n / cols), gap = slim ? 12 : 26, w = (W - gap * (cols - 1)) / cols, h = Math.min((H - gap * (rows - 1)) / rows, slim ? 330 : 470), top = (H - rows * h - gap * (rows - 1)) * (rows > 1 ? .5 : .36);
+    E.forEach((e, i) => { const j = L.indexOf(T[i]); e.classList.toggle('off', j < 0); e.ariaHidden = String(j < 0); if (j < 0) return; const r = Math.floor(j / cols), last = r === rows - 1 ? n - r * cols : cols, x = (j % cols) * (w + gap) + (cols - last) * (w + gap) / 2; e.style.width = `${w}px`; e.style.height = `${h}px`; e.style.translate = `${x}px ${top + r * (h + gap)}px`; });
+  };
+  const shut = (back) => { if (!pop) return; const b = pop.previousElementSibling; pop.remove(); pop = null; b.setAttribute('aria-expanded', 'false'); if (back) b.focus(); };
+  const show = (from) => {
+    const n = list().length; place(); const word = (k) => `<span class="wd"><button type="button" data-k="${k}" aria-haspopup="listbox" aria-expanded="false">${SAY[k][at[k]]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button></span>`;
+    say.innerHTML = `<span class="lead">You see ${n}</span>${word('kind')}<i class="br"></i><span>from</span>${word('time')}${word('sort')}`; $('[role=status]').textContent = `${n} ${n === 1 ? 'thing' : 'things'} ${SAY.kind[at.kind]}, ${SAY.time[at.time]}, ${SAY.sort[at.sort]}`;
+    const b = say.querySelector('[data-k=kind]'); if (from && !calm.matches) { const r = b.getBoundingClientRect(); b.animate([{ transform: `translate(${from.left - r.left}px,${from.top - r.top}px)` }, { transform: 'none' }], { duration: 420, easing: getComputedStyle(s).getPropertyValue('--ease-move') || 'ease' }); for (const e of say.children) if (!e.contains(b)) e.classList.add('in'); }
+  };
+  const enter = (v, b) => { const r = b?.getBoundingClientRect(); at.kind = v; nav.classList.add('said'); $('.links').hidden = true; say.hidden = $('.out').hidden = false; show(r); say.querySelector('button').focus({ preventScroll: true }); };
+  const leave = () => { shut(); const k = at.kind; Object.assign(at, { kind: 'all', time: 'any', sort: 'up' }); nav.classList.remove('said'); $('.links').hidden = false; say.hidden = $('.out').hidden = true; place(); $('[role=status]').textContent = 'All nine things'; ($(`.links [data-v="${k}"]`) || $('.links button')).focus({ preventScroll: true }); };
+  $('.links').onclick = (e) => { const b = e.target.closest('button'); if (b) enter(b.dataset.v, b); }; $('.out').onclick = leave; $('.name').onclick = (e) => { e.preventDefault(); if (!say.hidden) leave(); };
+  const open = (b) => {
+    const k = b.dataset.k; if (pop?.previousElementSibling === b) { shut(true); return; } shut(); pop = document.createElement('ul'); pop.className = 'pop'; pop.setAttribute('role', 'listbox'); pop.ariaLabel = 'Change this word';
+    pop.innerHTML = Object.entries(SAY[k]).map(([v, t]) => { const n = list({ ...at, [k]: v }).length; return `<li role="option" tabindex="-1" data-v="${v}" aria-selected="${at[k] === v}"${n ? '' : ' aria-disabled="true"'}>${t}${k === 'sort' ? '' : `<span>${n}</span>`}</li>`; }).join(''); b.after(pop); b.setAttribute('aria-expanded', 'true');
+    if (s.offsetWidth < 640) { const r = $('.k').getBoundingClientRect(), q = nav.getBoundingClientRect(); pop.style.cssText = 'position:absolute'; const p = b.parentElement.getBoundingClientRect(); pop.style.left = `${r.left + 14 - p.left}px`; pop.style.right = 'auto'; pop.style.width = `${r.width - 28}px`; pop.style.top = `${q.bottom - p.top + 8}px`; } else { const o = pop.getBoundingClientRect().right - $('.k').getBoundingClientRect().right + 20; if (o > 0) pop.style.left = `${-o}px`; }
+    const items = [...pop.children], pick = (li) => { if (li.ariaDisabled === 'true') return; at[k] = li.dataset.v; shut(); show(); say.querySelector(`[data-k=${k}]`).focus({ preventScroll: true }); }; items.find((i) => i.dataset.v === at[k]).focus({ preventScroll: true });
+    pop.onclick = (e) => { const li = e.target.closest('li'); if (li) pick(li); };
+    pop.onkeydown = (e) => { const i = items.indexOf(document.activeElement), j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key]; if (j !== undefined) { e.preventDefault(); items[(j + items.length) % items.length].focus(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(items[i]); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); shut(true); } else if (e.key === 'Tab') shut(); };
+  };
+  say.onclick = (e) => { const b = e.target.closest('button'); if (b) open(b); }; say.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && e.target.matches('button')) { e.preventDefault(); open(e.target); } });
+  nav.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !say.hidden) leave(); }); document.addEventListener('pointerdown', (e) => { if (pop && !pop.parentElement.contains(e.target)) shut(); });
+  new ResizeObserver(place).observe(box);
+}
+</script>

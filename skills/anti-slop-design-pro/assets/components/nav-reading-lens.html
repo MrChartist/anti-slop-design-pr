@@ -1,0 +1,69 @@
+<!--
+id: nav-reading-lens
+title: While you read the bar shrinks to a round window on to the next part, with the time that is left
+use: a long article with pictures: the bar has nothing to do while somebody reads, so it shows what is coming
+not: a short page, or one people only look things up in
+motion: scrolling down closes the bar to the window in 450ms, stopping or going up a little leaves it; when the next part is near, its name comes out beside it
+keys: Enter on the window opens the parts, arrows walk them, Escape shuts; the page scrolls with the arrows
+picture: one for each part
+-->
+<style>
+.c-nav-reading-lens{container-type:inline-size;position:relative;isolation:isolate;height:44rem;font-family:var(--font-body);--e:oklch(from var(--accent) .24 .035 220);color:var(--e)}
+.c-nav-reading-lens .run{height:100%;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .975 .012 200)}
+.c-nav-reading-lens .run:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-nav-reading-lens article{padding:clamp(110px,13cqi,150px) clamp(22px,5cqi,56px) 140px}
+.c-nav-reading-lens h2{margin:0 0 .5em;max-width:15ch;font:var(--display-weight) clamp(3.2rem,10.4cqi,7.4rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-reading-lens section{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4.4cqi,52px);align-items:end;padding-top:clamp(34px,6cqi,70px)}
+.c-nav-reading-lens section img{width:100%;height:24rem;object-fit:cover;border-radius:calc(var(--r-l)*.72);corner-shape:var(--corner);display:block}.c-nav-reading-lens section:nth-of-type(even) img{order:2}.c-nav-reading-lens section:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.c-nav-reading-lens h3{margin:0 0 12px;font:var(--display-weight) clamp(1.9rem,3.8cqi,2.8rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);text-wrap:balance}.c-nav-reading-lens section p{margin:0 0 .8em;font-size:1.125rem;line-height:1.55;text-wrap:pretty}
+.c-nav-reading-lens nav{position:absolute;z-index:3;left:50%;top:clamp(12px,2cqi,22px);translate:-50% 0;width:calc(100% - 2*clamp(12px,2cqi,22px));height:68px;overflow:hidden;border-radius:34px;background:linear-gradient(rgb(255 255 255/.92),rgb(255 255 255/.74));box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgb(0 0 0/.08),0 24px 44px -20px rgb(0 0 0/.4);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);transition:width .45s var(--spring),height .45s var(--spring),border-radius .4s}
+.c-nav-reading-lens nav.lens{width:68px}.c-nav-reading-lens nav.lens.near{width:var(--nw,280px)}.c-nav-reading-lens nav.list{width:min(27rem,100% - 24px);height:var(--lh,26rem);border-radius:40px;corner-shape:var(--corner)}
+.c-nav-reading-lens button,.c-nav-reading-lens li button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-nav-reading-lens .eye{position:absolute;left:4px;top:4px;display:flex;align-items:center;gap:14px;height:60px;border-radius:30px;white-space:nowrap;text-align:left}
+.c-nav-reading-lens .w{position:relative;flex:none;width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--e)}.c-nav-reading-lens .w img{position:absolute;inset:6px;width:48px;height:48px;border-radius:50%;object-fit:cover;opacity:0;scale:1.2;transition:opacity .35s,scale .5s var(--ease-out)}.c-nav-reading-lens .w .on{opacity:1;scale:1}
+.c-nav-reading-lens .w svg{position:absolute;inset:0;transform:rotate(-90deg)}.c-nav-reading-lens .w circle{fill:none;stroke:rgb(255 255 255/.28);stroke-width:4}.c-nav-reading-lens .w circle+circle{stroke:oklch(from var(--accent) .86 .14 190);stroke-linecap:round;stroke-dasharray:var(--p,0) 100}
+.c-nav-reading-lens .w b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;font-size:1.125rem;font-variant-numeric:tabular-nums;background:radial-gradient(closest-side,rgb(0 0 0/.5) 60%,rgb(0 0 0/.3) 78%,#0000 80%)}
+.c-nav-reading-lens .nx{font-weight:600;font-size:1.0625rem;padding-right:26px;opacity:0;transition:opacity .2s}.c-nav-reading-lens .nx small{display:block;font-weight:500;font-size:var(--text-1);opacity:.85}.c-nav-reading-lens :is(.near,.full) .nx{opacity:1}
+.c-nav-reading-lens .links{position:absolute;right:10px;top:10px;display:flex;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}.c-nav-reading-lens .full .links{opacity:1;visibility:visible;transition:opacity .25s .15s}.c-nav-reading-lens .links a{display:grid;place-items:center;height:48px;padding:0 18px;border-radius:99px;color:inherit;text-decoration:none;font-weight:600;font-size:1.0625rem}
+.c-nav-reading-lens ol{position:absolute;left:0;top:0;box-sizing:border-box;width:min(27rem,100cqi - 24px);margin:0;padding:10px;list-style:none;display:grid;gap:4px;opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}.c-nav-reading-lens .list ol{opacity:1;visibility:visible;transition:opacity .25s .12s}.c-nav-reading-lens .list .eye{opacity:0;visibility:hidden}
+.c-nav-reading-lens li button{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:6px 18px 6px 6px;border-radius:30px;corner-shape:var(--corner);font-weight:600;font-size:1.125rem;letter-spacing:-.01em}.c-nav-reading-lens li img{width:88px;height:68px;object-fit:cover;border-radius:24px;corner-shape:var(--corner);display:block}.c-nav-reading-lens li span:last-child{font-weight:500;font-size:var(--text-2);opacity:.85;font-variant-numeric:tabular-nums}
+.c-nav-reading-lens li [aria-current]{background:oklch(from var(--e) l c h/.1)}
+.c-nav-reading-lens :is(.eye,.links a,li button):focus-visible{outline:3px solid var(--e);outline-offset:-3px}
+@media (hover:hover){.c-nav-reading-lens :is(.links a,li button:not([aria-current])):hover{background:oklch(from var(--e) l c h/.07)}}
+@container (max-width:39.99rem){.c-nav-reading-lens nav{top:auto;bottom:14px}.c-nav-reading-lens article{padding-top:44px;padding-bottom:120px}.c-nav-reading-lens section,.c-nav-reading-lens section:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:20px}.c-nav-reading-lens section:nth-of-type(even) img{order:0}.c-nav-reading-lens section img{height:17rem}.c-nav-reading-lens .links a{padding:0 12px}.c-nav-reading-lens .full .nx{opacity:0}.c-nav-reading-lens li button{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding-right:12px;font-size:1.0625rem}.c-nav-reading-lens li img{width:64px;height:60px;border-radius:22px}}
+@media (prefers-reduced-transparency:reduce){.c-nav-reading-lens nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
+@media (forced-colors:active){.c-nav-reading-lens nav{border:2px solid CanvasText}.c-nav-reading-lens .w circle+circle{stroke:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-reading-lens *{transition:none!important}}
+</style>
+<div class="c-nav-reading-lens"><nav class="full" aria-label="Main"><button type="button" class="eye" aria-expanded="false"><span class="w"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27"/><circle cx="30" cy="30" r="27" pathLength="100"/></svg><b></b></span><span class="nx"></span></button><div class="links"><a href="#/tides">Tides</a><a href="#/walks">Walks</a><a href="#/about">About</a></div><ol></ol></nav>
+  <div class="run" tabindex="0" role="region" aria-label="An article, sample"><article><h2>Six hours without the sea</h2>
+    <section><img src="pictures/sea-2.webp" alt="A wide pale beach with low surf"><div><h3>The water leaves</h3><p>It goes out twice a day, and each time about fifty minutes later than the day before, because the moon has moved on.</p><p>On a flat shore the edge draws back faster than a child runs. Walk after it, but look at your watch before you do.</p></div></section>
+    <section><img src="pictures/place-19.webp" alt="Rock pools and wet sand below a violet sky"><div><h3>What it leaves behind</h3><p>Every hollow keeps its own small sea. Crouch down, let your shadow fall behind you, and wait for the pool to forget you.</p><p>What looks like a stone will walk away. Put back everything you turn over, the same way up.</p></div></section>
+    <section><img src="pictures/sky-3.webp" alt="Dark cloud over breaking waves and a headland"><div><h3>The turn</h3><p>There is a quarter of an hour in which nothing happens. Then the channels behind you begin to fill, and they fill first.</p><p>That is what catches people: the sea does not come at you, it comes round you. When the birds get up, go.</p></div></section>
+    <section><img src="pictures/place-12.webp" alt="A curved beach and a stone arch seen from above"><div><h3>Home by the wall</h3><p>Take the high path back. From up here you can see where you stood, and that it is water now.</p><p>In six hours it will be sand again, a little further along.</p></div></section></article></div></div>
+<script type="module">
+const PIC = ['pictures/sea-2.webp', 'pictures/place-19.webp', 'pictures/sky-3.webp', 'pictures/place-12.webp'];
+for (const s of document.querySelectorAll('.c-nav-reading-lens')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), run = $('.run'), eye = $('.eye'), S = [...s.querySelectorAll('section')], calm = matchMedia('(prefers-reduced-motion:reduce)'), words = S.map((e) => e.textContent.trim().split(/\s+/).length), name = S.map((e) => e.querySelector('h3').textContent); let mode = 'full', last = 0, near = false, still = 0;
+  // 200 words a minute, and twelve seconds for each picture.
+  const sec = words.map((w) => w / 200 * 60 + 12), time = (n) => n >= 60 ? `${Math.floor(n / 60)}:${String(Math.round(n % 60)).padStart(2, '0')}` : `${Math.round(n)} s`;
+  $('.w svg').insertAdjacentHTML('beforebegin', PIC.map((p) => `<img src="${p}" alt="">`).join('')); const W = [...s.querySelectorAll('.w img')];
+  $('ol').innerHTML = name.map((n, i) => `<li><button type="button"><img src="${PIC[i]}" alt=""><span>${n}</span><span>${time(sec[i])}</span></button></li>`).join(''); const B = [...s.querySelectorAll('li button')];
+  const put = (m) => { mode = m; nav.className = `${m}${near && m === 'lens' ? ' near' : ''}`; eye.setAttribute('aria-expanded', String(m === 'list')); };
+  const read = () => {
+    const H = run.clientHeight, y = run.scrollTop, at = y + H * .62, tops = S.map((e) => e.offsetTop), max = run.scrollHeight - H; let i = -1; tops.forEach((t, j) => { if (at >= t) i = j; }); if (y > max - 8) i = 3;
+    const done = S.reduce((a, e, j) => a + sec[j] * Math.max(0, Math.min(1, (at - e.offsetTop) / e.offsetHeight)), 0), all = sec.reduce((a, b) => a + b, 0), left = y > max - 8 ? 0 : Math.max(0, all - done), next = Math.min(3, i + 1), end = i === 3; near = !end && tops[next] - at < H * .3 && y > 30 || y > max - 8;
+    nav.style.setProperty('--p', Math.min(100, (1 - left / all) * 100).toFixed(1)); $('.w b').textContent = left < 1 ? '✓' : left < 60 ? `${Math.ceil(left / 10) * 10}″` : `${Math.round(left / 60)}′`; W.forEach((e, j) => e.classList.toggle('on', j === next));
+    const t = y > max - 8 ? 'Read to the end' : end ? 'The last part' : name[next], sm = y > max - 8 ? 'Press for all parts' : i < 0 ? 'First' : 'Next', nx = $('.nx'); if (nx.dataset.t !== t + sm) { nx.dataset.t = t + sm; nx.innerHTML = `<small>${sm}</small>${t}`; nav.style.setProperty('--nw', `${eye.offsetWidth + 8}px`); }
+    eye.ariaLabel = `${left < 1 ? 'Read to the end' : `${Math.max(1, Math.round(left / 60))} min left. ${sm}: ${t}`}. All parts`; B.forEach((b, j) => j === Math.max(0, i) ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    if (mode !== 'list') { const d = y - last; put(y < 40 ? 'full' : d > 2 ? 'lens' : d < -6 ? 'full' : mode); } last = y;
+  };
+  const shut = (back) => { put(run.scrollTop < 40 ? 'full' : 'lens'); read(); if (back) eye.focus({ preventScroll: true }); };
+  run.addEventListener('scroll', read, { passive: true });
+  eye.onclick = () => { nav.style.setProperty('--lh', `${$('ol').offsetHeight}px`); put('list'); (B.find((b) => b.ariaCurrent) || B[0]).focus({ preventScroll: true }); };
+  B.forEach((b, i) => { b.onclick = () => { shut(false); run.focus({ preventScroll: true }); run.scrollTo({ top: S[i].offsetTop - (s.offsetWidth < 640 ? 0 : 70), behavior: calm.matches ? 'auto' : 'smooth' }); }; });
+  s.querySelectorAll('.links a').forEach((a) => { a.onclick = (e) => e.preventDefault(); });
+  nav.addEventListener('keydown', (e) => { if (mode !== 'list') return; const i = B.indexOf(document.activeElement), j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: 3 }[e.key]; if (e.key === 'Escape') { e.preventDefault(); shut(true); } else if (j !== undefined) { e.preventDefault(); B[(j + 4) % 4].focus(); } }); document.addEventListener('pointerdown', (e) => { if (mode === 'list' && !nav.contains(e.target)) shut(false); });
+  new ResizeObserver(read).observe(run); document.fonts?.ready.then(() => { $('.nx').dataset.t = ''; read(); });
+}
+</script>

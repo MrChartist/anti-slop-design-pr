@@ -175,6 +175,12 @@ Checkout that is the bar | bag, address, pay, done | *nav-steps
 Beads for either thumb | right, left, reordered by use | *nav-either-hand
 The week as the bar | today, other days, light and hours | *nav-week
 Line of words that swells | rest, under the hand, chosen | *nav-whisper
+Glass drops that become a bar | drops, one bar, on scroll | *nav-liquid-merge
+Bar that turns into a sentence | words, choice, back | *nav-context-words
+Menu with a clear slit | shut, open, picture by place | *nav-photo-preview
+Side rail that swells | near, chosen, keys | *nav-side-rail-soft
+Bar that keeps your order | asked, unfinished, done | *nav-split-task
+Bar that shrinks to a lens | top, reading, opened again | *nav-reading-lens
 ## E. Navbars for the phone | phonebar | Phone bars | Within reach of a thumb, and clear of the edge the phone keeps for itself. Five places at most.
 Tab bar | five places | *nav-thumb
 Glass tab bar | floats, shrinks on scroll | *nav-tabglass
@@ -265,6 +271,12 @@ One pill, three questions | kind, colour, size | *drop-filter-tree
 Glass bar that comes to your words | resting, over words, link | *float-toolbar-text
 Sheets on sheets | one, two, three, pulled down | *float-stack-sheets
 Tour where a light moves | asked, note, asked again | *float-spotlight-tour
+Glass button becomes its menu | shut, open, chosen | *drop-glass-morph
+Faces gather in the field | searched, added, taken out | *drop-people-pick
+Day and hour in one pull | shut, pulled, kept | *drop-day-time
+Round well of coloured light | open, moved, too pale to read | *drop-colour-well
+Film settings that slide deeper | levels, back, chosen | *drop-nested-slide
+Place list with rolling photos | open, by arrows, chosen | *drop-peek-photo
 ## H. First screens, or heroes | first | First screens | A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.
 Full picture with type behind the subject | | *hero-peak
 Cut-out people or things | | *hero-cast
@@ -469,6 +481,14 @@ Note that finds its place | writing, four colours, pinned, kept | *card-note
 Place on a deep map | card up, card down, map dragged, open or shut | *card-map-place
 Code with numbers you turn | CSS, JS, JSON, dark, light, copied | *card-code
 Raw and finished, one photograph | glass rod, five settings on or off | *card-before-after
+Glass pane that tips up | shut, tipped up, by hand | *card-glass-peel
+Weather coloured by the hour | now, any hour, by slider | *card-weather-now
+Journey that knows its stage | before, on the way, there | *card-trip-live
+Five glass cards to pull | in the pile, pulled out, back | *card-stack-wallet
+Photo story in three depths | glance, open, full story | *card-photo-story
+Room by part of day | morning, evening, night, booked | *card-room-pick
+Recipe for one to sixteen | fewer, more, amounts follow | *card-recipe-scale
+Hold one side to compare | hold, let go, keys | *card-compare-hold
 ## L. Team, people and proof | people | People | Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.
 Team grid | | *ppl-grid
 Faces and what to ask them | | *team-ask
@@ -648,6 +668,12 @@ Card cabinet that opens itself | one drawer, several with a match, empty drawer,
 The search word is the lamp | one or more words, quick words, press a print, nothing found, dark | *find-spotlight
 One search for everything | search, sheet, preview, sums | *find-glass-everything
 Photographs that answer to words | search, gallery, filter | *find-photo-words
+Colour ring on a photograph | dragged, keys, nothing near | *filter-photo-colour
+Wishes on a glass shelf | put up, taken down, none left | *filter-glass-shelf
+Price range over soft hills | both ends, narrow, all | *filter-range-hills
+Walk pulled over the streets | shorter, longer, list follows | *filter-map-ring
+Paint your free hours | painted, rubbed out, keys | *filter-when-week
+Two photographs, choose one | halved, back, the last one | *filter-this-or-that
 ## R. Forms | forms | Forms | Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.
 Text field | plain, glass, soft | *field
 Long text | grows | *form-long

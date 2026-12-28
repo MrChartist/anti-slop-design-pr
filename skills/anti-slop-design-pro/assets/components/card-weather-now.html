@@ -1,0 +1,60 @@
+<!--
+id: card-weather-now
+title: A soft card that is the weather: its light, its colour and its shadow are the hour
+use: the weather for one place inside a page about something else: a harbour, a garden, a ski hut, a home screen
+not: a full forecast with maps; this answers what it is like now and when it turns
+motion: light and shadow travel to the next hour in 700ms, as a cloud passes; rain falls only when it rains
+keys: Enter on the card goes one hour on; the slider under it takes arrows, Home and End
+-->
+<style>
+.c-card-weather-now{container-type:inline-size;font-family:var(--font-body)}
+.c-card-weather-now .k{--c:oklch(from var(--accent) calc(var(--l)/100) calc(var(--q)/1000) var(--h));position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;gap:clamp(34px,5cqi,54px);height:40rem;padding:20px;border-radius:var(--r-l);corner-shape:var(--corner);color:oklch(from var(--accent) var(--i) .06 var(--h));background:radial-gradient(circle at var(--sx) var(--sy),rgb(255 255 255/calc(.9*var(--s))),rgb(255 255 255/calc(.34*var(--s))) 24%,transparent 66%),var(--c)}
+.c-card-weather-now canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.c-card-weather-now .card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;width:min(100%,46rem);height:23rem;padding:clamp(24px,4cqi,42px);border-radius:min(7rem,calc(var(--r-l)*1.5));corner-shape:var(--corner);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(var(--d),oklch(from var(--accent) calc(var(--l)/100 + .02 + .1*var(--s)) calc(var(--q)/1000*.9) var(--h)),oklch(from var(--accent) calc(var(--l)/100 - .015 - .07*var(--s)) calc(var(--q)/1000*1.12) var(--h)));
+  box-shadow:inset calc(var(--dx)*-3px) calc(var(--dy)*-3px) 3px rgb(255 255 255/calc(.12 + .7*var(--s))),inset calc(var(--dx)*4px) calc(var(--dy)*6px) 12px rgb(0 0 0/calc(.03 + .07*var(--s))),0 1px 2px rgb(0 0 0/.12),
+  calc(var(--dx)*12px) calc(var(--dy)*16px) calc(18px + 14px*(1 - var(--s))) -6px oklch(from var(--accent) calc(var(--l)/100 - .34) .07 var(--h)/calc(.16 + .34*var(--s))),calc(var(--dx)*54px) calc(var(--dy)*52px) calc(50px + 40px*(1 - var(--s))) -14px oklch(from var(--accent) calc(var(--l)/100 - .38) .08 var(--h)/calc(.22 + .4*var(--s)));transition:scale .3s var(--spring)}
+.c-card-weather-now .card:active{scale:.985}
+.c-card-weather-now .when{position:absolute;inset:clamp(24px,4cqi,42px) clamp(26px,4.2cqi,46px) auto;display:flex;justify-content:space-between;font-weight:600;font-size:1.125rem;font-variant-numeric:tabular-nums}
+.c-card-weather-now h2{margin:0 0 -.06em -.04em;font:var(--display-weight) clamp(8rem,25cqi,15rem)/.8 var(--font-display);letter-spacing:-.07em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-card-weather-now .say{margin:0;max-width:15ch;font-weight:600;font-size:1.375rem;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.c-card-weather-now label{position:relative;z-index:2;display:block;width:min(100%,40rem)}
+.c-card-weather-now input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:52px;margin:0;border-radius:99px;outline-offset:3px;cursor:pointer;background:oklch(from var(--accent) calc(var(--l)/100 - .06) calc(var(--q)/1000*1.1) var(--h));box-shadow:inset 0 2px 5px rgb(0 0 0/.22),inset 0 8px 14px -6px rgb(0 0 0/.16),0 1px 0 rgb(255 255 255/calc(.1 + .4*var(--s)))}
+.c-card-weather-now input::-webkit-slider-thumb{-webkit-appearance:none;width:76px;height:44px;margin:0 4px;border:0;border-radius:99px;background:linear-gradient(168deg,#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.24),0 10px 18px -8px rgb(0 0 0/.5)}
+.c-card-weather-now input::-moz-range-thumb{width:76px;height:44px;border:0;border-radius:99px;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.24),0 10px 18px -8px rgb(0 0 0/.5)}
+.c-card-weather-now output{position:absolute;top:0;left:calc(4px + var(--p,0)*(100% - 84px));width:76px;height:52px;display:grid;place-items:center;pointer-events:none;color:#000;font-weight:600;font-variant-numeric:tabular-nums}
+.c-card-weather-now :is(.card,input):focus-visible{outline:3px solid currentColor}.c-card-weather-now .card:focus-visible{outline-offset:6px}
+@container (max-width:39.99rem){.c-card-weather-now .card{grid-template-columns:1fr;align-content:end;gap:18px;height:25rem}.c-card-weather-now h2{font-size:9.5rem}.c-card-weather-now .say{max-width:20ch;min-height:2.4em}}
+@media (forced-colors:active){.c-card-weather-now .card{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-weather-now .card{transition:none}}
+</style>
+<section class="c-card-weather-now" aria-label="Weather at the harbour, sample hours"><div class="k"><canvas aria-hidden="true"></canvas>
+  <button type="button" class="card" aria-label="One hour on"><span class="when"><span>The harbour</span><time></time></span><h2></h2><p class="say" role="status"></p></button>
+  <label><input type="range" min="0" max="23" value="0" step="1" aria-label="Hours from now"><output></output></label></div></section>
+<script type="module">
+// A sample day, midnight to midnight: degrees, cloud from 0 to 1, millimetres of rain in the hour.
+const T = [9, 8, 8, 7, 7, 8, 9, 11, 13, 15, 17, 18, 19, 20, 20, 17, 15, 14, 15, 14, 13, 12, 11, 10], C = [.1, .1, .3, .3, .2, .1, .1, 0, 0, .1, .2, .3, .2, .3, .7, 1, 1, .9, .4, .2, .1, 0, 0, .1], R = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 1, 0, 0, 0, 0, 0, 0];
+// The sky by the hour: lightness, colour, hue.
+const SKY = [[0, 27, 62, 272], [4.500, 30, 66, 275], [6, 66, 96, 20], [7.500, 85, 78, 62], [10, 88, 72, 225], [13, 90, 70, 220], [16.500, 87, 86, 82], [19, 74, 128, 48], [20.500, 50, 110, 350], [22, 30, 70, 285], [24, 27, 62, 272]];
+const mix = (a, b, f) => a + (b - a) * f, turn = (a, b, f) => { const d = ((b - a + 540) % 360) - 180; return a + d * f; };
+for (const s of document.querySelectorAll('.c-card-weather-now')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), r = $('input'), cv = $('canvas'), x = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)'), h0 = new Date().getHours(), p2 = (n) => String(n).padStart(2, '0');
+  let at = 0, from = 0, t0 = 0, id = 0, wet = 0, fall = 0, last = 0, W = 1, H = 1; const drops = Array.from({ length: 110 }, (_, i) => [i * .618 % 1, i * .377 % 1, .5 + i * .73 % 1 * .5]);
+  const ease = (f) => f < .5 ? 4 * f ** 3 : 1 - (2 - 2 * f) ** 3 / 2, val = (A, h) => { const a = Math.floor(h), f = h - a; return mix(A[(h0 + a) % 24], A[(h0 + a + 1) % 24], f); };
+  const paint = (n) => {
+    const h = (h0 + n) % 24, i = SKY.findIndex((q, j) => h >= q[0] && h <= SKY[j + 1][0]), A = SKY[i], B = SKY[i + 1], f = (h - A[0]) / (B[0] - A[0]), cl = val(C, n), day = h > 5.5 && h < 20.5, up = day ? Math.sin((h - 5.5) / 15 * Math.PI) : .5, side = day ? (h - 13) / 7.5 : .3;
+    const l = mix(mix(A[1], B[1], f), day ? 70 : 24, cl * .7), q = mix(mix(A[2], B[2], f), 26, cl * .8), sun = (day ? 1 : .34) * (1 - cl * .92), set = (o) => { for (const [a, b] of Object.entries(o)) k.style.setProperty(a, b); };
+    set({ '--l': l.toFixed(2), '--q': q.toFixed(1), '--h': turn(turn(A[3], B[3], f), 245, cl * .75).toFixed(1), '--s': sun.toFixed(3), '--i': l > 60 ? .24 : .97, '--dx': (-side).toFixed(3), '--dy': (1.25 - up * .7).toFixed(3), '--sx': `${(50 + side * 52).toFixed(1)}%`, '--sy': `${(62 - up * 66).toFixed(1)}%`, '--d': `${(180 - side * 48).toFixed(1)}deg` }); wet = val(R, n);
+  };
+  const rain = (d) => { x.clearRect(0, 0, W, H); if (wet < .05) return; x.strokeStyle = `rgb(255 255 255/${Math.min(.6, .2 + wet * .08)})`; x.lineWidth = 1.5; x.lineCap = 'round'; x.beginPath(); fall += d; drops.slice(0, Math.round(110 * Math.min(1, wet / 5))).forEach(([a, b, v]) => { const y = ((b + fall * v * 1.5) % 1.1) * H - 20, X = a * W - y * .06; x.moveTo(X, y); x.lineTo(X - 1.6, y + 13 + v * 16); }); x.stroke(); };
+  const step = (t) => { const d = Math.min(.1, (t - last) / 1000); last = t; const f = calm.matches ? 1 : Math.min(1, (t - t0) / 700), n = mix(from, at, ease(f)); paint(n); step.n = n; rain(calm.matches ? 0 : d); id = f < 1 || (wet > .05 && !calm.matches && seen) ? requestAnimationFrame(step) : 0; };
+  const wake = () => { if (!id) { last = performance.now(); id = requestAnimationFrame(step); } };
+  // What it is, and the hour at which that ends.
+  const kind = (n) => { const h = (h0 + n) % 24; return R[h] ? 'Rain' : C[h] > .6 ? 'Cloud' : h > 5 && h < 20 ? 'Sun' : 'Clear'; };
+  const say = () => { const a = kind(at); let n = 1; while (n < 24 && kind(at + n) === a) n++; const h = (h0 + at) % 24, end = p2((h + n) % 24); return `${a === 'Rain' && R[h] < 2 ? 'Light rain' : a} until ${end}:00${a !== 'Rain' && kind(at + n) === 'Rain' ? ', then rain' : ''}`; };
+  const go = (n, say2 = true) => { from = step.n ?? n; at = (n + 24) % 24; if (at < from && from - at > 20) from = at; t0 = performance.now(); r.value = at; const h = (h0 + at) % 24, hh = `${p2(h)}:00`; s.style.setProperty('--p', at / 23); $('time').textContent = at ? hh : 'Now'; $('output').textContent = at ? hh : 'Now'; r.setAttribute('aria-valuetext', `${hh}, ${T[h]} degrees, ${say().toLowerCase()}`); $('h2').textContent = `${T[h]}°`; $('.say').textContent = say(); wake(); };
+  let seen = true; new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(s);
+  $('.card').onclick = () => go(at + 1); r.oninput = () => go(+r.value);
+  new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio); W = k.offsetWidth; H = k.offsetHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); wake(); }).observe(k); go(0);
+}
+</script>

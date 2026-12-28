@@ -1,0 +1,68 @@
+<!--
+id: nav-split-task
+title: A bar that keeps the one thing you have not finished, says how far it is, and opens it where you stopped
+use: a site where people begin an order, a booking or a form, wander off to check something, and mean to come back
+not: several baskets at once; or a task that is done in one step
+motion: the pill in the bar opens into the sheet and the sheet folds back into the pill, one piece, in 500ms on a spring; its fill grows a step with every answer
+keys: Enter on the pill opens it at the first open question, Escape folds it away and gives the place back to the pill
+picture: large and dark at the top, one a page
+-->
+<style>
+.c-nav-split-task{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-nav-split-task .k{--dough:oklch(from var(--accent) .84 .13 78);position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-nav-split-task .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s linear}.c-nav-split-task .bg .on{opacity:1}
+.c-nav-split-task .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),#0000 24%,#0000 40%,rgb(0 0 0/.78))}
+.c-nav-split-task nav{position:absolute;z-index:2;left:clamp(12px,2cqi,22px);top:clamp(12px,2cqi,22px);display:flex;align-items:center;height:64px;padding:0 8px 0 clamp(16px,2.1cqi,24px);border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-nav-split-task nav b{font:max(var(--display-weight),560) 1.3125rem/1 var(--font-display);letter-spacing:var(--display-tracking);margin-right:clamp(4px,1.2cqi,14px)}
+.c-nav-split-task nav a{display:grid;place-items:center;height:48px;padding:0 clamp(12px,1.7cqi,18px);border-radius:min(var(--radius-control),99px);color:inherit;text-decoration:none;font-weight:600;font-size:1.0625rem;-webkit-tap-highlight-color:transparent;transition:background-color .2s}.c-nav-split-task nav [aria-current]{background:rgb(255 255 255/.2)}
+.c-nav-split-task .page{position:absolute;left:clamp(24px,4.4cqi,50px);right:clamp(24px,4.4cqi,50px);bottom:clamp(28px,4.4cqi,48px)}
+.c-nav-split-task h2{margin:0;max-width:10ch;font:var(--display-weight) clamp(3rem,9.6cqi,6.8rem)/.93 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-nav-split-task .page p{margin:16px 0 0;max-width:40ch;font-size:1.0625rem;font-weight:500;line-height:1.45;text-wrap:balance}
+.c-nav-split-task .task{position:absolute;z-index:3;right:clamp(12px,2cqi,22px);top:clamp(12px,2cqi,22px);width:var(--pw,250px);height:64px;overflow:hidden;border-radius:32px;color:#000;background:var(--dough);box-shadow:inset 0 1px 1px rgb(255 255 255/.7),inset 0 -2px 4px rgb(0 0 0/.12),0 16px 34px -14px rgb(0 0 0/.7);transition:width .5s var(--spring),height .5s var(--spring),border-radius .4s,background-color .35s}
+.c-nav-split-task .task.open{width:min(26rem,100cqi - 24px);height:var(--sh,30rem);border-radius:calc(var(--r-l)*.72);corner-shape:var(--corner);background:oklch(from var(--dough) .975 .012 h)}
+.c-nav-split-task button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.c-nav-split-task .pill{position:absolute;inset:0;display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:14px;padding:0 24px 0 10px;white-space:nowrap;font-weight:600;font-size:1.0625rem;transition:opacity .2s .16s}.c-nav-split-task .open .pill{opacity:0;visibility:hidden;transition:opacity .1s,visibility 0s .1s}
+.c-nav-split-task .pill small{display:block;font-size:var(--text-1);font-weight:500}
+.c-nav-split-task .ring{width:44px;height:44px;transform:rotate(-90deg)}.c-nav-split-task .ring circle{fill:none;stroke:rgb(0 0 0/.16);stroke-width:5}.c-nav-split-task .ring circle+circle{stroke:#000;stroke-linecap:round;stroke-dasharray:var(--done,0) 100;transition:stroke-dasharray .5s var(--ease-move)}
+.c-nav-split-task .sheet{position:absolute;right:0;top:0;width:min(26rem,100cqi - 24px);box-sizing:border-box;padding:22px 24px 24px;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}.c-nav-split-task .open .sheet{opacity:1;visibility:visible;transition:opacity .25s .14s}
+.c-nav-split-task .sheet header{display:flex;justify-content:space-between;align-items:center;gap:12px}.c-nav-split-task h3{margin:0;font:var(--display-weight) 1.875rem/1.05 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-nav-split-task .fold{min-height:44px;padding:0 18px;display:grid;place-items:center;border-radius:99px;font-weight:600;background:rgb(0 0 0/.07)}
+.c-nav-split-task .q{border-top:1px solid rgb(0 0 0/.1);margin-top:14px}.c-nav-split-task .q+.q{margin-top:0}.c-nav-split-task .q>button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:52px;font-weight:500;font-size:1.0625rem}.c-nav-split-task .q>button b{font-weight:600}.c-nav-split-task .q>button:not(.has) b{opacity:.62;font-weight:500}
+.c-nav-split-task .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:16px}.c-nav-split-task .opts[hidden]{display:none}
+.c-nav-split-task .opts button{display:grid;place-items:center;text-align:center;min-height:62px;padding:6px 8px;border-radius:20px;font-weight:600;line-height:1.2;background:linear-gradient(168deg,#fff,oklch(from var(--dough) .96 .02 h));box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px rgb(0 0 0/.06),0 0 0 .5px rgb(0 0 0/.12),0 8px 14px -9px rgb(0 0 0/.4);transition:scale .3s var(--spring)}.c-nav-split-task .opts button:active{scale:.95}.c-nav-split-task .opts small{font-weight:500;font-size:var(--text-1)}
+.c-nav-split-task .opts [aria-pressed=true]{background:var(--dough);box-shadow:inset 0 2px 4px rgb(0 0 0/.18)}
+.c-nav-split-task .end{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;border-top:1px solid rgb(0 0 0/.1)}.c-nav-split-task .end b{font:var(--display-weight) 2rem/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c-nav-split-task .ok{min-height:54px;padding:0 26px;display:grid;place-items:center;border-radius:99px;font-weight:600;color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000),#000;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 12px 20px -10px rgb(0 0 0/.7);transition:opacity .2s}.c-nav-split-task .ok:disabled{opacity:.4;cursor:default;box-shadow:none}
+.c-nav-split-task :is(nav a):focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-split-task .task button:focus-visible{outline:3px solid #000;outline-offset:-3px}.c-nav-split-task .ok:focus-visible{outline-offset:3px!important}
+.c-nav-split-task .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:46rem){.c-nav-split-task nav b{display:none}.c-nav-split-task nav{padding-left:8px}}
+@container (max-width:39.99rem){.c-nav-split-task .k{height:46rem}.c-nav-split-task nav{left:12px;right:12px;top:auto;bottom:12px;justify-content:space-between;height:62px}.c-nav-split-task nav a{flex:1;padding:0 8px}.c-nav-split-task .task{right:12px;top:12px}.c-nav-split-task .page{bottom:104px;transition:opacity .25s}.c-nav-split-task .page:has(+.open){opacity:0}}
+@media (prefers-reduced-transparency:reduce){.c-nav-split-task nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-nav-split-task .task{border:2px solid CanvasText}.c-nav-split-task [aria-pressed=true]{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-split-task *{transition:none!important}}
+</style>
+<div class="c-nav-split-task"><div class="k"><div class="bg"><img class="on" src="pictures/food-5.webp" alt="Pastries under a glass cover on a wooden counter, lamps low"><img src="pictures/food-2.webp" alt="Long loaves and rolls on a floured dark table"><img src="pictures/city-5.webp" alt="A cobbled lane between red brick houses"></div>
+  <nav aria-label="Main"><b>Crumb</b><a href="#/cakes">Cakes</a><a href="#/bread">Bread</a><a href="#/way">Find us</a></nav>
+  <div class="page"><h2></h2><p></p></div>
+  <section class="task" aria-label="Your cake"><button type="button" class="pill" aria-expanded="false"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18" pathLength="100"/></svg><span><span class="w"></span><small></small></span></button>
+    <div class="sheet"><header><h3>Your cake</h3><button type="button" class="fold">Later</button></header><div class="qs"></div><div class="end"><b></b><button type="button" class="ok">Order it</button></div></div></section><p class="vh" role="status"></p></div></div>
+<script type="module">
+const PAGES = [['Baked once a day', 'Whole cakes are made to order. Tell us before Thursday and it is ready on Saturday.'], ['Out at half past six', 'Long loaves first, rolls at seven. When the shelf is empty we shut.'], ['Second door on the left', 'Down the lane, past the lamp. Saturday from eight until one.']];
+const Q = [['For how many', [['Six', 28], ['Ten', 39], ['Sixteen', 56]]], ['Inside', [['Lemon', 0], ['Almond', 4], ['Dark plum', 4]]], ['On top', [['Plain', 0], ['Sugared', 2], ['A name', 6]]], ['Collect at', [['8:00', 0], ['10:00', 0], ['12:30', 0]]]];
+for (const s of document.querySelectorAll('.c-nav-split-task')) {
+  const $ = (q) => s.querySelector(q), task = $('.task'), pill = $('.pill'), L = [...s.querySelectorAll('nav a')], I = [...s.querySelectorAll('.bg img')], got = [1, 0, null, null]; let ask = 2, open = false, sent = false;
+  $('.qs').innerHTML = Q.map(([n, o], i) => `<div class="q"><button type="button" aria-expanded="false"><span>${n}</span><b></b></button><div class="opts" role="group" aria-label="${n}">${o.map(([w, p]) => `<button type="button">${w}${i && p ? `<small>+ €${p}</small>` : ''}</button>`).join('')}</div></div>`).join(''); const R = [...s.querySelectorAll('.q')];
+  const fit = () => { task.style.setProperty('--sh', `${$('.sheet').offsetHeight}px`); const t = pill.style.cssText; pill.style.cssText = 'position:absolute;inset:0 auto 0 0'; task.style.setProperty('--pw', `${Math.ceil(pill.offsetWidth)}px`); pill.style.cssText = t; };
+  const show = (say) => {
+    const n = got.filter((g) => g !== null).length, sum = got.reduce((a, g, i) => a + (g === null ? 0 : Q[i][1][g][1]), 0), size = Q[0][1][got[0]][0].toLowerCase(); task.style.setProperty('--done', n * 25);
+    R.forEach((r, i) => { const b = r.firstChild, on = ask === i; b.classList.toggle('has', got[i] !== null); b.lastChild.textContent = got[i] === null ? 'Not yet' : Q[i][1][got[i]][0]; b.setAttribute('aria-expanded', String(on)); r.lastChild.hidden = !on; [...r.lastChild.children].forEach((o, j) => { o.ariaPressed = String(got[i] === j); }); });
+    $('.w').textContent = sent ? 'Cake ordered' : n === 4 ? 'Cake, ready to order' : `Cake for ${size}`; $('small').textContent = sent ? `Saturday, ${Q[3][1][got[3]][0]}` : n === 4 ? `€${sum} in all` : `${n} of 4 answered`; $('.end b').textContent = `€${sum}`; $('.ok').disabled = n < 4 || sent; $('.ok').textContent = sent ? 'Ordered' : 'Order it'; if (say) $('[role=status]').textContent = say; fit();
+  };
+  const go = (o, back = true) => { open = o; if (o && !sent) { const i = got.indexOf(null); ask = i < 0 ? -1 : i; } show(o ? '' : `Kept: ${$('small').textContent}`); task.classList.toggle('open', o); pill.setAttribute('aria-expanded', String(o)); if (o) (ask >= 0 && !sent ? R[ask].lastChild.firstChild : sent ? $('.fold') : $('.ok')).focus({ preventScroll: true }); else if (back) pill.focus({ preventScroll: true }); };
+  pill.onclick = () => go(true); $('.fold').onclick = () => go(false);
+  R.forEach((r, i) => { r.firstChild.onclick = () => { ask = ask === i ? -1 : i; show(); }; r.lastChild.onclick = (e) => { const j = [...r.lastChild.children].indexOf(e.target.closest('button')); if (j < 0) return; sent = false; got[i] = j; const n = got.indexOf(null); ask = n; show(`${Q[i][0]}: ${Q[i][1][j][0]}`); (n < 0 ? $('.ok') : R[n].lastChild.firstChild).focus({ preventScroll: true }); }; });
+  $('.ok').onclick = () => { sent = true; ask = -1; go(false); $('[role=status]').textContent = 'Ordered. This is a sample, nobody bakes it.'; };
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); go(false); } }); document.addEventListener('pointerdown', (e) => { if (open && !task.contains(e.target)) go(false, false); });
+  const page = (i) => { L.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); I.forEach((e, j) => { e.classList.toggle('on', j === i); e.ariaHidden = String(j !== i); }); $('h2').textContent = PAGES[i][0]; $('.page p').textContent = PAGES[i][1]; };
+  L.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); page(i); $('[role=status]').textContent = PAGES[i][0]; }; }); page(0); show(); document.fonts?.ready.then(fit); new ResizeObserver(fit).observe($('.k'));
+}
+</script>
