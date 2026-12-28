@@ -83,7 +83,7 @@ struct A4Demo: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             GlassMeet("Listen together with Jo", joined: $together, pull: Ask.state == "near" ? 178 : 0) { Text("You") } other: { Text("Jo") }
-            Text(together ? "You both hear the same" : "Draw the circles together to share the sound").font(.subheadline).padding(.top, 12).contentTransition(.opacity)
+            Text(together ? "You both hear the same" : "Draw the circles together to share the sound").font(.subheadline.weight(.medium)).padding(.horizontal, 14).padding(.vertical, 8).background(.black.opacity(0.5), in: .capsule).padding(.top, 12).contentTransition(.opacity)
             Spacer(minLength: 40)
             Text("How a fern unrolls").font(.largeTitle.bold()).tracking(-0.6).fixedSize(horizontal: false, vertical: true)
             Text("Stand by the pond and look for the tight brown curls near the ground.").font(.title3).fixedSize(horizontal: false, vertical: true).padding(.top, 6)

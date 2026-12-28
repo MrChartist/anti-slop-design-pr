@@ -96,7 +96,7 @@ struct A10Demo: View {
         HStack(alignment: .bottom, spacing: 12) {
             ForEach([250, 100, 50], id: \.self) { g in
                 let size = (g == 250 ? 98.0 : g == 100 ? 78 : 62) * min(grown, 1.1)
-                Button { pan.append(g) } label: { Text("\(g) g").font(.headline).monospacedDigit().minimumScaleFactor(0.6).lineLimit(1).foregroundStyle(Color(white: 0.12)).frame(width: size, height: size).background(Color(red: 0.97, green: 0.96, blue: 0.93), in: .circle) }
+                Button { pan.append(g) } label: { Text("\(g) g").font(.headline).monospacedDigit().minimumScaleFactor(0.5).lineLimit(1).padding(.horizontal, size * 0.16).foregroundStyle(Color(white: 0.12)).frame(width: size, height: size).background(Color(red: 0.97, green: 0.96, blue: 0.93), in: .circle) }
                     .disabled(grams + g > 950).accessibilityLabel("Add \(g) grams")
             }
             Spacer(minLength: 0)

@@ -65,8 +65,8 @@ struct B6Demo: View {
         .listStyle(.plain).ignoresSafeArea(edges: .top).tint(brown)
         .safeAreaInset(edge: .bottom) {
             if things > 0 {
-                Button { asking = true } label: { Text("Put \(things) aside for \(sum.formatted(.currency(code: "EUR")))").font(.headline).monospacedDigit().contentTransition(.numericText(value: sum)).foregroundStyle(.background).frame(maxWidth: .infinity) }
-                    .buttonStyle(.glassProminent).controlSize(.extraLarge).tint(brown).padding(.horizontal, 24).padding(.bottom, 8).transition(.move(edge: .bottom).combined(with: .opacity))
+                Button { asking = true } label: { Text("Put \(things) aside for \(sum.formatted(.currency(code: "EUR")))").font(.headline).monospacedDigit().contentTransition(.numericText(value: sum)).frame(maxWidth: .infinity) }
+                    .mainButton().controlSize(.extraLarge).tint(brown).padding(.horizontal, 24).padding(.bottom, 8).transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.smooth, value: things)

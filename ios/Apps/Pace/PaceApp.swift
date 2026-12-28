@@ -35,12 +35,19 @@ struct ReadyView: View {
                 if runner.refused { Text("Pace may not see where you are, so it cannot measure. Allow it in Settings, under Location.").font(.body.weight(.semibold)).padding(.top, 6); Button("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } }.buttonStyle(.glass) } else if runner.runs.isEmpty { Text("The phone’s edge is a track, and one lap of it is 400 metres. Where you are is only used while you run, and stays on this phone.").font(.body).opacity(0.86).padding(.top, 6).fixedSize(horizontal: false, vertical: true) }
                 Spacer(minLength: 0)
                 Button { runner.start() } label: { Text("Start").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).tint(.white).foregroundStyle(Color.grass).controlSize(.extraLarge)
-                HStack { Menu("Another way") { Picker("Way", selection: $runner.way) { ForEach(Way.all) { Text("\($0.name), \(km($0.metres))").tag($0) } } }.frame(minHeight: 44); Spacer(); Button("Try it standing still") { runner.start(still: true) }.frame(minHeight: 44) }.font(.subheadline.weight(.medium)).tint(.white)
+                ViewThatFits(in: .horizontal) { HStack { others }; VStack(alignment: .leading, spacing: 0) { others }.fixedSize(horizontal: false, vertical: true) }.font(.subheadline.weight(.medium)).tint(.white)
             }
             .foregroundStyle(.white).padding(.horizontal, 84).padding(.vertical, 84).dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
         .environment(\.colorScheme, .dark).toolbarColorScheme(.dark, for: .tabBar)
         .sensoryFeedback(.selection, trigger: runner.way)
+    }
+
+    @ViewBuilder private var others: some View {
+        @Bindable var runner = runner
+        Menu("Another way") { Picker("Way", selection: $runner.way) { ForEach(Way.all) { Text("\($0.name), \(km($0.metres))").tag($0) } } }.fixedSize().frame(minHeight: 44)
+        Spacer(minLength: 0)
+        Button("Try it standing still") { runner.start(still: true) }.fixedSize().frame(minHeight: 44)
     }
 }
 
