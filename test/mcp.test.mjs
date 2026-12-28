@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -53,6 +54,7 @@ test('one version number everywhere, and the changelog knows it', () => {
   const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), { version } = JSON.parse(read('package.json'));
   assert.equal(JSON.parse(read('package-lock.json')).version, version);
   assert.equal(JSON.parse(read('.claude-plugin/plugin.json')).version, version);
-  for (const f of ['mcp/server.mjs', 'mcp/stdio.bundle.mjs']) assert.match(read(f), new RegExp(`name: ["']anti-slop-design-pro["'], version: ["']${version.replaceAll('.', '\\.')}["']`), f);
+  assert.match(read('mcp/stdio.bundle.mjs'), new RegExp(`VERSION\\d* = ["']${version.replaceAll('.', '\\.')}["']`), 'run npm run build');
+  for (const a of [['--version'], ['-v'], ['version']]) { const r = spawnSync('node', ['skills/anti-slop-design-pro/scripts/cli.mjs', ...a], { encoding: 'utf8', cwd: new URL('..', import.meta.url) }); assert.equal(r.stdout.trim(), version); assert.equal(r.stderr, ''); }
   assert.match(read('CHANGELOG.md'), new RegExp(`^## ${version.replaceAll('.', '\\.')}, `, 'm'));
 });

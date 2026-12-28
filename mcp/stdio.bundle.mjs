@@ -27607,6 +27607,9 @@ import { readFileSync as readFileSync7 } from "node:fs";
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 
+// skills/anti-slop-design-pro/scripts/lib/version.mjs
+var VERSION2 = "1.1.0";
+
 // mcp/server.mjs
 init_color();
 init_ask();
@@ -29976,7 +29979,7 @@ var Brief = {
   }).optional().describe("Anything the person already decided. The rest is dealt around it")
 };
 function createServer({ local = false, project: project2 } = {}) {
-  const server = new McpServer({ name: "anti-slop-design-pro", version: "1.1.0" }, {
+  const server = new McpServer({ name: "anti-slop-design-pro", version: VERSION2 }, {
     instructions: "Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Who to study in their trade: antislop_sites. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };

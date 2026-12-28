@@ -3,6 +3,7 @@ import { existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { VERSION } from './lib/version.mjs';
 import { trade, tradesOf, tradeText, tradesList, world, inOrder } from './lib/world.mjs';
 import { FORMS, tokensAs } from './lib/tokens.mjs';
 import { direct, tokensFile, MODES, MATERIALS } from './lib/direct.mjs';
@@ -123,14 +124,16 @@ const HELP = `antislop <command>
       --parts skill,agents,cursor,codex,ci,config   or name the parts; ci is the check on pull requests
   mcp [--http] [--port 8787]       run as an MCP server
 
+  --version               which one this is
+
   --json works on direct, component, lint, look, stress, log and rules.`;
 
 const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in', 'at', 'names', 'wait'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['js', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['write', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['quick', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['js', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['write', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['quick', { type: 'boolean' }], ['version', { type: 'boolean', short: 'v' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
-for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'js', 'briefs', 'http', 'help', 'mine', 'write', 'no-outside'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
+for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'js', 'briefs', 'http', 'help', 'mine', 'write', 'no-outside', 'quick', 'version'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
 if (cmd === 'stress' && o.out) console.error('stress saves no pictures. Use look --out for those.');
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
@@ -304,10 +307,11 @@ const commands = {
   },
   async mcp() {
     const here = dirname(fileURLToPath(import.meta.url)); const entry = join(here, '../../../mcp', o.http ? 'http.mjs' : 'stdio.bundle.mjs');
-    let m; try { m = await import(entry); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND') throw new Error('The MCP server is not part of a copied skill. Run it from the package: npx anti-slop-design-pro mcp'); throw e; }
+    let m; try { m = await import(entry); } catch (e) { if (e.code === 'ERR_MODULE_NOT_FOUND') throw new Error('The MCP server is not part of a copied skill. Run it from the package: npx -y github:MrChartist/anti-slop-design-pr mcp'); throw e; }
     m.start(o.port ? Number(o.port) : undefined);
   },
 };
 
-if (!cmd || o.help || cmd === 'help' || !commands[cmd]) { (cmd && cmd !== 'help' && !commands[cmd] && !o.help ? console.error : console.log)(cmd && cmd !== 'help' && !commands[cmd] && !o.help ? `Unknown command "${cmd}".\n\n${HELP}` : HELP); process.exitCode = cmd && cmd !== 'help' && !commands[cmd] && !o.help ? 2 : 0; }
+if (o.version || cmd === 'version') console.log(VERSION);
+else if (!cmd || o.help || cmd === 'help' || !commands[cmd]) { (cmd && cmd !== 'help' && !commands[cmd] && !o.help ? console.error : console.log)(cmd && cmd !== 'help' && !commands[cmd] && !o.help ? `Unknown command "${cmd}".\n\n${HELP}` : HELP); process.exitCode = cmd && cmd !== 'help' && !commands[cmd] && !o.help ? 2 : 0; }
 else Promise.resolve().then(() => commands[cmd]()).catch((e) => { console.error(e.message); process.exitCode = 2; });
