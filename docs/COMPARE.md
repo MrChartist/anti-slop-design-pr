@@ -6,12 +6,32 @@ December 2026. We read the open kits people install for the same job, listed whe
 
 Three briefs: a landing page (Quorum, meeting notes), a local shop (Halden Cycles) and a working screen (Coldline, a cold store at night). Five builders: this kit, [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/Leonxlnx/taste-skill), Anthropic's [frontend-design](https://github.com/anthropics/skills), and one with no kit at all. One model built all fifteen pages, one attempt each. Three judges got the pages under letters, shuffled anew for each page and each judge, used them live at two sizes and marked them from 1 to 10.
 
-<!-- results -->
+Nine rankings, three judges by three pages:
+
+| Built with | First | Second | Third | Fourth | Last | Mean place | Clear | Own | Made | Works | Brief | Would ship |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **On Purpose** | 5 | 3 | 1 | 0 | 0 | **1.6** | 9.3 | 8.0 | 8.7 | 8.9 | 8.9 | 8.4 |
+| frontend-design | 1 | 4 | 3 | 1 | 0 | 2.4 | 8.8 | 8.3 | 8.1 | 8.6 | 8.7 | 7.7 |
+| no kit | 2 | 1 | 4 | 2 | 0 | 2.7 | 8.8 | 8.0 | 7.6 | 7.7 | 8.7 | 7.3 |
+| UI UX Pro Max | 1 | 1 | 1 | 5 | 1 | 3.4 | 8.7 | 5.9 | 7.3 | 8.6 | 8.7 | 6.6 |
+| taste-skill | 0 | 0 | 0 | 1 | 8 | 4.9 | 7.1 | 6.3 | 6.2 | 7.3 | 7.4 | 5.1 |
+
+Page by page, the mean place of each:
+
+| | Landing page | Local shop | Working screen |
+|---|---|---|---|
+| **On Purpose** | 2.0 | 1.3 | 1.3 |
+| frontend-design | 1.7 | 2.7 | 3.0 |
+| no kit | 2.3 | 2.0 | 3.7 |
+| UI UX Pro Max | 4.3 | 4.0 | 2.0 |
+| taste-skill | 4.7 | 5.0 | 5.0 |
+
+Ours lost the landing page to frontend-design, narrowly, and was first on the other two. In "own", whether a page could only be about its subject, frontend-design was ahead of us.
 
 ![The landing page, five times](img/compare-a.jpg)
 ![The working screen, five times](img/compare-c.jpg)
 
-**What it does not show.** The judges are AI agents, not people. Three pages are few, and a place more or less is noise. The builder without a kit did well: a strong model needs less help than it did, and a kit earns its place only where it adds something. Impeccable is not in the test, because we only read it and ran nothing of it. Everything needed to run it again, or against us, is in [eval/blind](../eval/blind/).
+**What it does not show.** The judges are AI agents, not people. We ran it ourselves, and wrote the briefs. Three pages are few, and a place more or less is noise. The builder without a kit did well: a strong model needs less help than it did, and a kit earns its place only where it adds something. Impeccable is not in the test, because we only read it and ran nothing of it. Everything needed to run it again, or against us, is in [eval/blind](../eval/blind/).
 
 **What ours was marked down for, and what we did.**
 

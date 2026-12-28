@@ -126,10 +126,10 @@ private struct C10Water: View {
     var body: some View {
         GeometryReader { room in
             let wide: Double = max(room.size.width * 1.6, room.size.height * 0.62), tall: Double = wide * 1300 / 539, spare: Double = tall - room.size.height
-            let start: Double = [0.02, 0.65, 0.83, 0.97][depth] * spare, lift: Double = min(spare, start + gone * (depth == 0 ? 1 : 0.15))
+            let start: Double = [0.20, 0.65, 0.83, 0.97][depth] * spare, lift: Double = min(spare, start + gone * (depth == 0 ? 1 : 0.15))
             Color(red: 0.80, green: 0.70, blue: 0.54)
             Photo("sea.webp").frame(width: wide, height: tall).offset(x: (room.size.width - wide) / 2, y: -lift)
-            LinearGradient(colors: [.black.opacity(depth == 0 ? 0 : 0.14 * Double(depth)), .black.opacity(0.10 + 0.17 * Double(depth))], startPoint: .top, endPoint: .center)
+            LinearGradient(colors: [.black.opacity(depth == 0 ? 0 : 0.14 * Double(depth)), .black.opacity(depth == 0 ? 0.34 : 0.10 + 0.17 * Double(depth))], startPoint: .top, endPoint: .center)
         }
         .clipped().ignoresSafeArea().accessibilityHidden(true)
     }

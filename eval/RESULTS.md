@@ -133,6 +133,20 @@ The choir won everything but one tie. Duedate lost: the plain page had drawn a s
 
 What changed: no blank state before a movement, no picture cut at the fold, and eleven first screens made from real pictures with the reasons they work. Whether those help has not been judged.
 
+### Round seven: five builders, live pages
+
+Until now the kit was held against no kit. This time also against UI UX Pro Max, taste-skill and Anthropic's frontend-design, on three new subjects. The judges used the pages, not only pictures of them, and the test can be run again: [eval/blind](blind/). Three judges, nine rankings.
+
+| Built with | First | Second | Third | Fourth | Last | Mean place | Clear | Own | Made | Works | Brief | Would ship |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **On Purpose** | 5 | 3 | 1 | 0 | 0 | **1.6** | 9.3 | 8.0 | 8.7 | 8.9 | 8.9 | 8.4 |
+| frontend-design | 1 | 4 | 3 | 1 | 0 | 2.4 | 8.8 | 8.3 | 8.1 | 8.6 | 8.7 | 7.7 |
+| no kit | 2 | 1 | 4 | 2 | 0 | 2.7 | 8.8 | 8.0 | 7.6 | 7.7 | 8.7 | 7.3 |
+| UI UX Pro Max | 1 | 1 | 1 | 5 | 1 | 3.4 | 8.7 | 5.9 | 7.3 | 8.6 | 8.7 | 6.6 |
+| taste-skill | 0 | 0 | 0 | 1 | 8 | 4.9 | 7.1 | 6.3 | 6.2 | 7.3 | 7.4 | 5.1 |
+
+The first round where the kit was first more often than not against others, and the first where it led in finish. It is not a rout: with no kit the same model came first twice, and frontend-design, one page of plain advice, led where a page has to be unmistakably its own. What the judges held against ours, and what changed because of it, is in [docs/COMPARE.md](../docs/COMPARE.md).
+
 ### Other browsers
 
 Every part was also run in Firefox 162 and WebKitGTK 2.52. Firefox: no faults. WebKit: two, both fixed since (an empty row under the file drop, and a list that did not select its text when pressed). The eleven first screens were run in all three as well. WebKit showed that two of them moved a fixed amount per frame, so they crawled on a slow machine; they follow the clock now. Not tested anywhere: Safari itself, iPhones, screen readers, and people.

@@ -64,7 +64,7 @@ struct B10Demo: View {
     private var page: some View {
         VStack(alignment: .leading, spacing: 0) {
             Color.clear.frame(minHeight: type.isAccessibilitySize ? 150 : 320)
-                .overlay { GeometryReader { room in Photo("violin.webp").scaledToFit().frame(height: room.size.height * 1.42).rotationEffect(.degrees(known ? 58 : 24)).position(x: room.size.width * (known ? 0.50 : 0.60), y: room.size.height * (known ? 0.46 : 0.40)) } }
+                .overlay { GeometryReader { room in Photo("violin.webp").scaledToFit().frame(height: room.size.height * (known ? 1.42 : 1.22)).rotationEffect(.degrees(known ? 58 : 24)).position(x: room.size.width * (known ? 0.50 : 0.60), y: room.size.height * (known ? 0.46 : 0.36)) } }
                 .accessibilityElement().accessibilityLabel("A violin with dark amber varnish")
             VStack(alignment: .leading, spacing: 0) { if known { pay.transition(.opacity) } else { sign.transition(.opacity) } }.padding(.horizontal, 24).padding(.bottom, 16)
         }

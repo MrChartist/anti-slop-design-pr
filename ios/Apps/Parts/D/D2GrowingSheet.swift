@@ -69,7 +69,7 @@ private struct D2Form: View {
                 D2Lake(hours: hours).frame(height: 74)
                 Text(reach[hours] ?? "").font(.title3).contentTransition(.opacity)
                 LabeledContent("Back by", value: back(hours)).monospacedDigit().contentTransition(.numericText())
-                Button { withAnimation(.smooth) { taken = true }; close() } label: { Text("Take it for \((Double(hours) * 9).formatted(.currency(code: "EUR").precision(.fractionLength(0))))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.extraLarge)
+                Button { withAnimation(.smooth) { taken = true }; close() } label: { Text("Take it for \((Double(hours) * 9).formatted(.currency(code: "EUR").precision(.fractionLength(0))))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.mainButton().controlSize(.extraLarge)
             }
             .fixedSize(horizontal: false, vertical: true).animation(.smooth, value: hours).padding(.horizontal, 24).padding(.top, 32).padding(.bottom, 16)
         }
