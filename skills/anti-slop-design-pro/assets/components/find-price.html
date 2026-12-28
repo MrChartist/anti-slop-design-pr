@@ -81,7 +81,7 @@ for (const f of document.querySelectorAll('.c-find-price')) {
   for (const i of [a, b]) { i.addEventListener('input', () => { const v = +i.value.replace(/\D/g, ''); if (i === a && v >= MIN && v <= +hi.value) { lo.value = v; show(a); } if (i === b && v >= +lo.value && v <= MAX) { hi.value = v; show(b); } });
     // What was typed is settled on leaving: kept inside the ends and said back.
     i.addEventListener('change', () => { const v = +i.value.replace(/\D/g, '') || (i === a ? MIN : MAX); if (i === a) lo.value = Math.min(Math.max(v, MIN), +hi.value); else hi.value = Math.max(Math.min(v, MAX), +lo.value); show(); }); }
-  f.addEventListener('submit', (e) => { e.preventDefault(); f.dispatchEvent(new CustomEvent('price', { bubbles: true, detail: { from: +lo.value, to: +hi.value } })); live.textContent = go.textContent; });
+  f.addEventListener('submit', (e) => { e.preventDefault(); f.dispatchEvent(new CustomEvent('price', { bubbles: true, detail: { from: +lo.value, to: +hi.value } })); live.textContent = go.textContent = go.textContent.replace(/^Show/, 'Showing'); });
   show();
 }
 </script>

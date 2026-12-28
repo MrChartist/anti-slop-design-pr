@@ -80,7 +80,7 @@ for (const f of document.querySelectorAll('.c-plan')) {
     const row = (h, cells) => `<tr><th scope="row">${h}</th>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
     $('tbody').innerHTML = row(`Swimming ${times} a month`, ways.map((x) => money(x.month[who](n)))) + row('To stop', ways.map((x) => x.stop)) + row('Someone else can use it', ways.map((x) => x.lend)); };
   f.addEventListener('input', (e) => { if (e.target !== slide) { who = +e.target.value; drawLine(); } say(); });
-  f.addEventListener('submit', (e) => { e.preventDefault(); f.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail: { plan: ways[best].name, times: +slide.value, who } })); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); f.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail: { plan: ways[best].name, times: +slide.value, who } })); const b = f.querySelector('[type=submit],button:not([type])'); if (b) b.textContent = `${ways[best].name}: in your basket`; });
   who = +$('fieldset :checked').value; drawLine(); say();
 }
 </script>

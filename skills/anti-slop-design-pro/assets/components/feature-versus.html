@@ -54,6 +54,6 @@ for (const s of document.querySelectorAll('.c-feature-versus')) {
     const name = (k) => ['us', 'a hotel', 'a tent'][k], text = !on.length ? 'Nothing matters? Then take the tent.' : tied.length > 1 ? `It is level between ${tied.map(name).join(' and ')}. The tent costs least, the hotel most.` : best === 0 ? 'By what matters to you, stay with us.' : `By what matters to you, take ${name(best)}. We mean it.`;
     if (!on.length) best = 2; if (say.textContent !== text) { say.textContent = text; say.classList.remove('new'); void say.offsetWidth; say.classList.add('new'); } go.textContent = WHO[best][2];
   };
-  s.addEventListener('change', draw); draw(); $('form').onsubmit = (e) => { e.preventDefault(); s.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail: WHO[best][0] })); };
+  s.addEventListener('change', draw); draw(); $('form').onsubmit = (e) => { e.preventDefault(); s.dispatchEvent(new CustomEvent('choose', { bubbles: true, detail: WHO[best][0] })); go.textContent = `${WHO[best][0]} it is`; };
 }
 </script>

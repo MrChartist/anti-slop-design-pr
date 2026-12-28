@@ -29606,6 +29606,49 @@ async function openPage(browser, url2, size, { scheme = "light", yours }) {
   if (r && r.status() >= 400) throw new Error(`${url2} answers ${r.status()}`);
   return { p, c, said, load, press: yours || LOCAL2.test(url2) };
 }
+var sendIt = (e) => {
+  const seen = (q2) => q2.checkVisibility(), day = new Date(Date.now() + 864e5).toISOString(), put = (q2, v) => {
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(q2), "value").set.call(q2, v);
+  };
+  const kinds = { email: "sample@example.com", tel: "07700900123", url: "https://example.com", date: day.slice(0, 10), month: day.slice(0, 7), time: "10:30", "datetime-local": day.slice(0, 16), password: "Sample-pass-42" }, radios = /* @__PURE__ */ new Set();
+  for (const q2 of e.querySelectorAll("input:not([type=hidden]),select,textarea")) {
+    if (!seen(q2) && !/radio|checkbox/.test(q2.type) || q2.disabled || q2.readOnly) continue;
+    if (q2.type === "radio") {
+      if (radios.has(q2.name) || e.querySelector(`input[type=radio][name="${CSS.escape(q2.name)}"]:checked`)) continue;
+      radios.add(q2.name);
+      q2.click();
+      continue;
+    }
+    if (q2.type === "checkbox") {
+      if (q2.required && !q2.checked) q2.click();
+      continue;
+    }
+    if (/submit|button|image|reset|file|range|color/.test(q2.type) || q2.value) continue;
+    if (q2.tagName === "SELECT") q2.selectedIndex = [...q2.options].findIndex((o) => o.value && !o.disabled);
+    else put(q2, kinds[q2.type] || (q2.type === "number" || q2.inputMode === "numeric" ? q2.min || "1" : "Sample words"));
+    q2.dispatchEvent(new Event("input", { bubbles: true }));
+    q2.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  if (!e.checkValidity()) return null;
+  if (e.getAttribute("role") === "search" || e.closest("[role=search],search") || e.querySelector("input[type=search]")) return null;
+  const b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]");
+  if (!b || b.disabled || b.ariaDisabled === "true" || b.closest("[inert]") || !seen(b)) return null;
+  b.scrollIntoView({ block: "end", behavior: "instant" });
+  scrollBy({ top: 48, behavior: "instant" });
+  const words2 = [...document.querySelectorAll("body *")].filter((q2) => [...q2.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && q2.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((q2) => q2.textContent.trim());
+  b.click();
+  return { words: words2, button: (b.innerText || b.value || "").trim().slice(0, 40) };
+};
+var hearIt = ([i, was]) => {
+  const e = document.querySelector(`[data-tried="${i}"]`);
+  if (!e) return "here";
+  const before = new Set(was), fresh = [...document.querySelectorAll("body *")].filter((q2) => [...q2.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && q2.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !before.has(q2.textContent.trim()) && q2.textContent.trim().length > 2 && q2.getBoundingClientRect().width > 2);
+  if (!fresh.length) return e.isConnected && e.checkVisibility() && ![...document.querySelectorAll("[aria-invalid=true]")].length ? "nothing" : "here";
+  return fresh.some((q2) => {
+    const b = q2.getBoundingClientRect();
+    return b.top > -8 && Math.min(b.bottom, b.top + 40) <= innerHeight;
+  }) ? "here" : "away";
+};
 async function usePage(browser, url2, size, { yours, shots, id, most = 90, seconds = 45 }) {
   let until = Date.now() + seconds * 1e3, late = 0;
   const spent = () => Date.now() > until && ++late;
@@ -29898,7 +29941,10 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           const words2 = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
           return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words2, wasBad, search: f3.length === 1 };
         }).catch(() => null);
-        if (!r) continue;
+        if (!r) {
+          tried.form--;
+          continue;
+        }
         if (!r.button && r.fields > 1) {
           await say(2, x, "the form has no button to send it", "Add one that says what happens, such as \u201CBook the 14:15\u201D.");
           continue;
@@ -29914,6 +29960,23 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           }
         }
         good("form");
+      }
+      const forms = page.list.filter((y) => y.kind === "form" && y.shown).slice(0, 6);
+      if (press2 && forms.length && !spent()) {
+        await load();
+        const list3 = (await p.evaluate(parts)).list;
+        for (const x of forms) {
+          const now = list3.find((y) => y.kind === "form" && y.sig === x.sig && y.nth === x.nth && y.shown);
+          if (!now) continue;
+          const sent = await at4(now).evaluate(sendIt).catch(() => null);
+          if (!sent) continue;
+          await p.waitForTimeout(700);
+          const heard = await p.evaluate(hearIt, [now.i, sent.words]).catch(() => "here");
+          if (heard === "here") continue;
+          ok2.form = Math.max(0, (ok2.form || 0) - 1);
+          if (heard === "nothing") await say(2, { ...now, name: sent.button || x.name }, "filled in and sent, it says nothing", "Say that it arrived and what happens next, in place of the button.");
+          else await say(2, { ...now, name: sent.button || x.name }, "filled in and sent, the answer appears off the screen, so it looks as if nothing happened", "Put the answer where the button was, or bring it into view and move there.");
+        }
       }
     }
     for (const t2 of said.threw) await say(1, null, `a script fails: ${t2}`, "Open the console on this page and follow the first error.");

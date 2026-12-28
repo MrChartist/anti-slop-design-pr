@@ -66,7 +66,7 @@ for (const [n, s] of [...document.querySelectorAll('.c-shop-fit')].entries()) {
   };
   r.oninput = () => draw(); const read = () => parseFloat(f.value.replace(',', '.')) * (unit === 'cm' ? 1 : IN);
   f.oninput = () => { const v = read(); if (v >= 21 && v <= 31) { r.value = v; draw(f); } }; f.onchange = () => { const v = read(); if (v) r.value = Math.min(31, Math.max(21, v)); draw(); };
-  s.addEventListener('change', (e) => { if (e.target.type === 'radio') { unit = e.target.value; draw(); } }); $('form').onsubmit = (e) => { e.preventDefault(); f.onchange(); s.dispatchEvent(new CustomEvent('size', { bubbles: true, detail: { size: was, cm: +r.value } })); };
+  s.addEventListener('change', (e) => { if (e.target.type === 'radio') { unit = e.target.value; draw(); } }); $('form').onsubmit = (e) => { e.preventDefault(); f.onchange(); s.dispatchEvent(new CustomEvent('size', { bubbles: true, detail: { size: was, cm: +r.value } })); $('.go').textContent = `Showing shoes in ${was}`; };
   r.addEventListener('keydown', (e) => { const d = { PageUp: 1, PageDown: -1 }[e.key]; if (d) { e.preventDefault(); r.value = +r.value + d; draw(); } }); new ResizeObserver(() => draw(document.activeElement === f ? f : 0)).observe(stage);
 }
 </script>
