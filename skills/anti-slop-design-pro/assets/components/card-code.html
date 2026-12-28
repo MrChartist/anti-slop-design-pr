@@ -42,7 +42,7 @@ picture: something with detail, or glass has nothing to show
 </div></section>
 <script type="module">
 // What can be turned: name, value, least, most, step, unit, what it does.
-const START = { blur: [10, 0, 40, 1, 'px', 'How soft the beach gets'], tint: [18, 0, 80, 1, '%', 'How dark the pane is'], edge: [60, 0, 100, 5, '%', 'How bright the rim is'], round: [44, 0, 96, 2, 'px', 'How round the corners are'] };
+const START = { blur: [10, 0, 40, 1, 'px', 'How soft the beach gets'], tint: [30, 0, 80, 1, '%', 'How dark the pane is'], edge: [60, 0, 100, 5, '%', 'How bright the rim is'], round: [44, 0, 96, 2, 'px', 'How round the corners are'] };
 // §name§ is a number to turn; the letters before a colon in braces say how a piece is coloured.
 const CODE = [['CSS', ['{x:.glass} {', '  {p:color}: {q:white};', '  {p:border-radius}: §round§px;', '  {p:background}: {x:rgb}(0 0 0 / §tint§%);', '  {p:backdrop-filter}: {x:blur}(§blur§px);', '  {p:box-shadow}: {q:inset} 0 0 0 1px', '    {x:rgb}(255 255 255 / §edge§%);', '}']], ['JS', ['{x:const} pane = document', '  .{p:querySelector}({q:".glass"});', '', '{p:Object}.{p:assign}(pane.style, {', '  {p:borderRadius}: {q:"}§round§{q:px"},', '  {p:background}: {q:"rgb(0 0 0 / }§tint§{q:%)"},', '  {p:backdropFilter}: {q:"blur(}§blur§{q:px)"},', '  {p:boxShadow}: {q:"inset 0 0 0 1px rgb(255 255 255 / }§edge§{q:%)"},', '});']], ['JSON', ['{', '  {p:"glass"}: {', '    {p:"round"}: §round§,', '    {p:"tint"}: §tint§,', '    {p:"blur"}: §blur§,', '    {p:"edge"}: §edge§', '  }', '}']]];
 for (const s of document.querySelectorAll('.c-card-code')) {

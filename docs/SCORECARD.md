@@ -2,7 +2,7 @@
 
 Ten points in each column, each for something anybody can check. No points for taste, and none for a promise. We score ourselves by the same list as everyone else, and again after every round of work.
 
-**Pages made with it.** The mark for “would you put it live” in the blind test ([COMPARE.md](COMPARE.md)). Measured, never argued. Of the newest round a kit was in: five pages, and for taste-skill the three of the round before.
+**Pages made with it.** The mark for “would you put it live” in the blind test ([COMPARE.md](COMPARE.md)). Measured, never argued. Of the newest round a kit was in: three pages, for UI UX Pro Max two of them, and for taste-skill three of an older round.
 
 **Ready parts.** 2: any finished parts at all. 4: more than a hundred. 6: more than five hundred. +1: each was opened, pressed and tabbed through before it went in. +1: they work without installing anything. +1: they come as components for the big frameworks. +1: native parts for phones.
 
@@ -18,15 +18,15 @@ Ten points in each column, each for something anybody can check. No points for t
 
 | | Pages | Ready parts | Checks | Reach | Working together |
 |---|---|---|---|---|---|
-| **On Purpose** | **7.4** | **10** | **10** | **8** | **10** |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 5.6 | 2 | 5 | 7 | 6 |
-| [Impeccable](https://github.com/pbakaus/impeccable) | **7.7** | 0 | 8 | 6 | 8 |
+| **On Purpose** | **8.6** | **10** | **10** | **8** | **10** |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 5.5 | 2 | 5 | 7 | 6 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | 6.6 | 0 | 8 | 6 | 8 |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 5.1 | 7 | 6 | 4 | 6 |
 | [ui-craft](https://github.com/educlopez/ui-craft) | ? | 2 | 6 | 4 | 7 |
 | [hallmark](https://github.com/Nutlope/hallmark) | ? | 3 | 5 | 2 | 5 |
-| [frontend-design](https://github.com/anthropics/skills) | 7.2 | 0 | 0 | ? | 1 |
+| [frontend-design](https://github.com/anthropics/skills) | 7.1 | 0 | 0 | ? | 1 |
 
-In pages Impeccable is ahead of us, and we fell from 8.4 to 7.4: these briefs were harder, and we lost two of the five. What cost us the marks, and what we changed, is in [COMPARE.md](COMPARE.md).
+In pages we were behind Impeccable a round ago: 7.4 against 7.7, five pages, everybody's first try. The new figures are kinder to us than that: on two of the three pages ours was a second try, after reading what the judges had written. On the one page that was new for everyone it was 8.7 against 7.0 and 6.0. What cost us marks each time, and what we changed, is in [COMPARE.md](COMPARE.md).
 
 We wrote the list, so it asks for what we think matters, and that favours us. In Reach two things are still missing: numbered releases, and a guide to look at without downloading. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the checks we can show how far from perfect:
 

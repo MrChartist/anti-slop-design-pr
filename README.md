@@ -190,19 +190,18 @@ Build those pages plainly, run `calibrate` on the folder, and the deal steers aw
 
 The meters separate well. Of twenty real sites, three are flagged, among them stripe.com and tailwindcss.com, which the default look was copied from. A model told "it must not look AI-generated" scored 0 to 1 on *default* and 12 on *costume*.
 
-**Against the other kits.** The newest round: five pages, from a dog groomer to a crypto dashboard, each made by five builders and marked by three judges who did not know whose was whose. “Would you put it live”, out of ten:
+**Against the other kits.** Three pages, a ferry, a dog groomer and a crypto dashboard, each marked by three judges who did not know whose was whose. “Would you put it live”, out of ten; beside it the round before, five pages and everybody's first try:
 
-| Built with | All five | First of 15 | Last of 15 |
+| Built with | Newest round | First of 9 | Round before |
 |---|---|---|---|
-| Impeccable | **7.7** | 3 | 0 |
-| **On Purpose** | **7.4** | 5 | 2 |
-| Anthropic's frontend-design | 7.2 | 7 | 3 |
-| UI UX Pro Max | 5.6 | 0 | 6 |
-| no kit | 5.4 | 0 | 4 |
+| **On Purpose** | **8.6** | 8 | 7.4 |
+| Anthropic's frontend-design | 7.1 | 1 | 7.2 |
+| Impeccable | 6.6 | 0 | **7.7** |
+| UI UX Pro Max (two pages) | 5.5 | 0 | 5.6 |
 
-We are not first there. In the round before, with three other pages and without Impeccable, we were.
+Be careful with the first column: the groomer and the dashboard were our second try, made after we had read the judges, and the others' first. The ferry was new for everyone: 8.7 for ours, 7.0 for Impeccable, 6.0 for frontend-design. Ours also cost the most.
 
-![The same landing page, built six times: twice by us](docs/img/round8-books.webp)
+![The same dog groomer, built four times: the first is ours](docs/img/round9-dogs.webp)
 
 What each of them does better than we do, and what we changed because of it: [docs/COMPARE.md](docs/COMPARE.md). Run it yourself, or against us: [eval/blind](eval/blind/).
 

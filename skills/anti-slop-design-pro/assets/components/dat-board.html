@@ -23,7 +23,7 @@ picture: where the work is done, dark, so that the cards are the bright thing
 .c-dat-board .col h4{display:flex;justify-content:space-between;padding:10px 14px 12px;font:600 1rem/1.2 var(--font-body);letter-spacing:-.01em}.c-dat-board .col h4 span{font-weight:500;font-size:var(--text-1);font-variant-numeric:tabular-nums}
 .c-dat-board ul{display:grid;align-content:start;gap:8px;min-height:84px}
 .c-dat-board li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;min-height:72px;padding:12px 4px 12px 16px;border-radius:calc(var(--r-m) - 8px);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);cursor:grab;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.c-dat-board li small{display:block;margin-top:4px;font-size:var(--text-1);font-weight:500;color:var(--muted);letter-spacing:0}
+.c-dat-board li small{display:block;margin-top:4px;font-size:var(--text-1);font-weight:500;color:color-mix(in oklab,var(--muted),var(--ink) 40%);letter-spacing:0}
 .c-dat-board li:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .c-dat-board li.up{z-index:5;cursor:grabbing;box-shadow:var(--soft-over),0 30px 40px -16px rgb(0 0 0/.5)}.c-dat-board .col:has(.up){z-index:4}
 .c-dat-board .grip{display:grid;place-items:center;width:44px;height:48px;touch-action:none;color:var(--muted)}.c-dat-board .grip svg{width:20px;height:20px;fill:currentColor}

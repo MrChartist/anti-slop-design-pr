@@ -4,6 +4,7 @@ import SwiftUI
 struct DialView: View {
     @Environment(Radio.self) private var radio
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.dynamicTypeSize) private var type
     @State private var from: Double?
     @State private var sheet: Sheet? = Launch.screen.flatMap(Sheet.init)
     @State private var car = Launch.screen == "car"
@@ -15,7 +16,7 @@ struct DialView: View {
         let station = radio.station, ink = station.ink.colour
         NavigationStack {
             ZStack(alignment: .bottomLeading) {
-                Poster(needle: radio.needle, noise: radio.noise, playing: radio.playing || Launch.screen != nil).ignoresSafeArea()
+                Poster(needle: radio.needle, noise: radio.noise, playing: radio.playing || Launch.screen != nil, room: car ? 0.66 : type.isAccessibilitySize ? 0.76 : 1).ignoresSafeArea()
                 Scale(needle: radio.needle, ink: ink).ignoresSafeArea(edges: .top)
                 VStack(alignment: .leading, spacing: 10) {
                     Text(station.at.formatted(.number.precision(.fractionLength(1)))).font(.title3.weight(.semibold)).monospacedDigit()
@@ -74,8 +75,9 @@ struct DialView: View {
 }
 
 /// The printed scale at the edge. It runs past a needle that stands still.
-struct Scale: View {
-    let needle: Double
+struct Scale: View, Animatable {
+    nonisolated var needle: Double
+    nonisolated var animatableData: Double { get { needle } set { needle = newValue } }
     let ink: Color
 
     var body: some View {

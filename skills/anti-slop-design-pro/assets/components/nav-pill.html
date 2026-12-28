@@ -31,6 +31,7 @@ picture: your own places by the water, one wide and calm for the top
 @container (min-width:46rem){.c-pill .list{grid-template-columns:1fr 1fr}}
 .c-pill:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.c-pill :is(header,form,label,.find){transition:none}}
+.c-pill label{color:var(--ink)}
 </style>
 <div class="c-pill" tabindex="0" role="region" aria-label="Sample website">
   <div class="hold"><header><a class="name" href="#/">Lakebed</a><form role="search"><label>Where<input name="where" value="Any lake" autocomplete="off"></label><label>From<input name="from" type="date"></label><label>Who<select name="who"><option>1 person</option><option selected>2 people</option><option>3 people</option><option>4 people</option></select></label><button class="find">Look</button><button type="button" class="fold"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form></header></div>

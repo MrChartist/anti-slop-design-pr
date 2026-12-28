@@ -12,6 +12,8 @@
 
 The first two were put first by five of six blind judges, against kits that drew the same facts as a timetable or a table. What made them hold: the figure is written beside the thing, in full; the plain controls (day, time, size, the button) are on the same screen and move it too; the thing looks real, never like clip art; and there is one of it, not five.
 
+On a screen people work at all day, the new form comes *with* the thing they came to work on, never instead of it. Our traders' page was put first by two of three judges, and all three wrote the same against it: the price chart stood there as a thumbnail, the real one a press away, while the account total took a quarter of the screen. Name that thing in the outline (`must:`), then give it a large part of the first screen, with its scale and its controls, moved by the same press that moves the new form. What is only nice to know, a total or a greeting, stays small.
+
 Choose by these, then commit:
 
 - **It serves the first use.** Not only the subject: the person, at that moment, with that worry.

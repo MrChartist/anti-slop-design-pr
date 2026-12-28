@@ -1151,7 +1151,7 @@ function palette(ground, hue, accentHue) {
   };
   let inkC = worst(raw.ink, 7);
   const dark = contrast("#ffffff", g) > contrast("#000000", g);
-  const sc = lch(s), deepest = hex(dark ? { ...sc, l: sc.l + 0.07 } : { ...sc, l: sc.l + (inkC.l - sc.l) * 0.08 });
+  const sc = lch(s), deepest = hex(dark ? { ...sc, l: sc.l + 0.1 } : { ...sc, l: sc.l + (inkC.l - sc.l) * 0.08 });
   let muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
   if (contrast(hex(muted), deepest) < 4.6) muted = solve(muted, deepest, 4.6, dark ? 1 : -1) ?? muted;
   if (dark && contrast(hex(inkC), hex(muted)) < 1.6) inkC = { ...inkC, l: Math.max(inkC.l, 0.985), c: Math.min(inkC.c, 0.012) };
@@ -2537,6 +2537,7 @@ function measure() {
     return [x0, y0 + scrollY, x1 - x0, y1 - y0].map(Math.round);
   };
   const twins = els.filter((e) => e.closest('[aria-hidden="true"]') && own3(e)).slice(0, 200).map((e) => ({ e, t: own3(e) })), texts = [];
+  window.__inked = [];
   for (const e of els) {
     if (e.closest("svg") || /^(?:option|select)$/i.test(e.tagName)) continue;
     const t2 = own3(e);
@@ -2559,6 +2560,7 @@ function measure() {
     }
     texts.push({
       flat,
+      at: window.__inked.push(e) - 1,
       t: t2.slice(0, 200),
       n: name2(e),
       tag: e.tagName.toLowerCase(),
@@ -2899,6 +2901,46 @@ async function paint(page, m) {
     }).sort((a, b) => a.r - b.r);
     Object.assign(t2, row[Math.floor(row.length * 0.2)]);
     delete t2.px;
+  }
+  for (const t2 of list2.filter((t3) => t3.r < (large(t3) ? 3 : 4.5) && !t3.flat && !t3.off && t3.at != null).slice(0, 24)) {
+    const spot = await page.evaluate((i) => {
+      const e = window.__inked?.[i], n = e?.isConnected && [...e.childNodes].find((k2) => k2.nodeType === 3 && k2.textContent.trim());
+      if (!n) return null;
+      e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      const q2 = [...r.getClientRects()].sort((a, b) => b.width - a.width)[0];
+      if (!q2 || q2.width < 3 || q2.height < 3) return null;
+      let x0 = Math.max(0, q2.left), x1 = Math.min(innerWidth, q2.right), y0 = Math.max(0, q2.top), y1 = Math.min(innerHeight, q2.bottom);
+      for (let p = e; p && p !== document.body; p = p.parentElement) {
+        if (getComputedStyle(p).overflow === "visible") continue;
+        const b = p.getBoundingClientRect();
+        x0 = Math.max(x0, b.left);
+        x1 = Math.min(x1, b.right);
+        y0 = Math.max(y0, b.top);
+        y1 = Math.min(y1, b.bottom);
+      }
+      if (x1 - x0 < 3 || y1 - y0 < 3) return "gone";
+      const over = [0.15, 0.5, 0.85].every((k2) => {
+        const top = document.elementFromPoint(x0 + (x1 - x0) * k2, (y0 + y1) / 2);
+        return top && !e.contains(top) && !top.contains(e);
+      });
+      return over && getComputedStyle(e).pointerEvents !== "none" ? "gone" : [x0, y0, x1 - x0, y1 - y0].map(Math.round);
+    }, t2.at).catch(() => null);
+    if (spot === "gone") {
+      delete t2.fg;
+      continue;
+    }
+    if (!spot) continue;
+    const png = await page.screenshot({ scale: "css", animations: "disabled" }).then((b) => b.toString("base64"), () => null);
+    if (!png) continue;
+    const px3 = (await blank3.evaluate(readBehind, { png, top: 0, boxes: [spot] }).catch(() => null))?.px?.[0];
+    if (!px3?.length) continue;
+    const row = px3.map((bg) => {
+      const fg = bg.map((v, i) => t2.raw[i] * t2.raw[3] + v * (1 - t2.raw[3]));
+      return { r: contrast(unit(fg), unit(bg)), fg, bg };
+    }).sort((a, b) => a.r - b.r), now = row[Math.floor(row.length * 0.2)];
+    if (now.r > t2.r) Object.assign(t2, now);
   }
   const big = list2.filter((t2) => t2.size >= 56 && t2.r < 3 && t2.ink[2] > 1 && t2.ink[3] > 1).slice(0, 8), shot = (t2) => page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: Math.max(0, t2.ink[0]), y: Math.max(0, t2.ink[1]), width: Math.max(1, Math.min(m.W - Math.max(0, t2.ink[0]), t2.ink[2])), height: t2.ink[3] } }).then((b) => b.toString("base64"), () => null);
   if (big.length) {
@@ -3465,7 +3507,18 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
       for (const f3 of await page.evaluate(finish2)) faults.push(`${f3} [${label}]`);
       await snap2(page, `${label}.png`, true);
       await snap2(page, label === "desktop" ? "first-screen.png" : "phone-top.png", false);
-      if (label === "desktop") m2.unseen = await blindFocus(page).catch(() => []);
+      if (label === "desktop") {
+        await page.evaluate(() => {
+          window.__stood = [document.scrollingElement, ...document.querySelectorAll("*")].filter((e) => e && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2)).map((e) => [e, e.scrollLeft, e.scrollTop]);
+        }).catch(() => {
+        });
+        m2.unseen = await blindFocus(page).catch(() => []);
+        await page.evaluate(() => {
+          document.activeElement?.blur?.();
+          for (const [e, x, y] of window.__stood || []) if (e.scrollLeft !== x || e.scrollTop !== y) e.scrollTo({ left: x, top: y, behavior: "instant" });
+        }).catch(() => {
+        });
+      }
       await paint(page, m2);
       await ctx.close();
       return m2;
@@ -3473,11 +3526,12 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
     const atRest = async () => {
       const { page, ctx } = await open2(1440, 900, { javaScriptEnabled: false });
       const r = await page.evaluate(() => {
+        const ids2 = [...document.querySelectorAll('[aria-expanded="false"][aria-controls]')].flatMap((b) => b.getAttribute("aria-controls").split(/\s+/)), shut = (e) => ids2.some((i) => document.getElementById(i)?.contains(e));
         let all3 = 0, unseen = 0;
         const w2 = document.createTreeWalker(document.body, 4);
         while (w2.nextNode()) {
           const e = w2.currentNode.parentElement, n = w2.currentNode.textContent.trim().length;
-          if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"]')) continue;
+          if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"],[inert],[popover],[role=menu],[role=dialog],[role=listbox],[role=tooltip],[role=tabpanel]') || shut(e)) continue;
           let gone = false, off = false;
           for (let p = e; p; p = p.parentElement) {
             const s = getComputedStyle(p);
@@ -3652,6 +3706,10 @@ function breakage() {
         for (let u = p; u && u !== document.body; u = u.parentElement) {
           const v = getComputedStyle(u);
           if (v.transform !== "none") q2 = new DOMMatrix(v.transform).multiply(q2);
+          if (v.rotate !== "none") {
+            const r = v.rotate.split(" "), g = parseFloat(r.at(-1)), [x, y, z] = r.length === 4 ? r.map(Number) : [r[0] === "x", r[0] === "y", r.length === 1].map(Number);
+            q2 = new DOMMatrix().rotateAxisAngle(x, y, z, g).multiply(q2);
+          }
           if (u !== p && v.transformStyle !== "preserve-3d") break;
         }
         if (q2.m33 < 0) back = true;

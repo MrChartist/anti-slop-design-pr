@@ -33,6 +33,8 @@ picture: what the question is about, close enough to smell
 @media (forced-colors:active){.c-chat-branch .card{border:1px solid}}
 @media (prefers-reduced-motion:reduce){.c-chat-branch :is(.card,.in,.sp,button){transition:none}}
 .c-chat-branch textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+@supports (field-sizing:content){.c-chat-branch textarea{field-sizing:content;height:auto!important;min-height:2.04em}@container (max-width:34rem){.c-chat-branch textarea{min-height:3.06em}}}
+.c-chat-branch textarea{padding-bottom:.16em}
 </style>
 <section class="c-chat-branch" aria-label="A question about leeks, a sample"><div class="k">
   <img src="pictures/work-4.webp" alt="Leeks and other greens in wooden crates, in the sun">

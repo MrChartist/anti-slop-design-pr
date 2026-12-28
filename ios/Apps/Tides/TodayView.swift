@@ -52,7 +52,7 @@ struct TodayView: View {
         }
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .padding(.horizontal, 24).padding(.bottom, type >= .xxLarge ? 34 : 14)
+        .padding(.horizontal, 24).padding(.bottom, type.isAccessibilitySize ? 48 : type >= .xxLarge ? 34 : 14)
         .environment(\.colorScheme, .dark)
         .accessibilityElement(children: .combine)
         .accessibilityAdjustableAction { way in store.chosen = at + (way == .increment ? 1800 : -1800) }

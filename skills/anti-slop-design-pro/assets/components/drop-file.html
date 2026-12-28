@@ -44,8 +44,8 @@ keys: Enter on the button opens the file list, Ctrl or Cmd V pastes, Tab reaches
 .c-drop .name{display:flex;min-width:0;font-weight:600;white-space:nowrap}
 .c-drop .name span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:pre}
 .c-drop .name span:last-child{flex:none;white-space:pre}
-.c-drop small{display:block;color:var(--muted);font-size:var(--text-1);font-variant-numeric:tabular-nums}
-.c-drop li.bad small{color:var(--wrong);font-weight:600}
+.c-drop small{display:block;color:color-mix(in oklab,var(--muted),var(--ink) 40%);font-size:var(--text-1);font-variant-numeric:tabular-nums}
+.c-drop li.bad small{color:color-mix(in oklab,var(--wrong),var(--ink) 45%);font-weight:600}
 .c-drop .do{display:flex;align-items:center;gap:4px}
 .c-drop :is(.again,.back){min-height:44px;padding:0 1.1em;background:var(--soft);box-shadow:var(--soft-edge)}
 .c-drop .x{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted)}

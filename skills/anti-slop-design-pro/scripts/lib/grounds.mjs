@@ -71,7 +71,7 @@ export function palette(ground, hue, accentHue) {
   let inkC = worst(raw.ink, 7);
   const dark = contrast('#ffffff', g) > contrast('#000000', g);
   // Small grey words also stand on what is raised or pressed in (finish.mjs): on a dark page that is lighter than the surface, on a light page a little darker.
-  const sc = lch(s), deepest = hex(dark ? { ...sc, l: sc.l + 0.07 } : { ...sc, l: sc.l + (inkC.l - sc.l) * 0.08 });
+  const sc = lch(s), deepest = hex(dark ? { ...sc, l: sc.l + 0.1 } : { ...sc, l: sc.l + (inkC.l - sc.l) * 0.08 });
   let muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
   if (contrast(hex(muted), deepest) < 4.6) muted = solve(muted, deepest, 4.6, dark ? 1 : -1) ?? muted;
   if (dark && contrast(hex(inkC), hex(muted)) < 1.6) inkC = { ...inkC, l: Math.max(inkC.l, 0.985), c: Math.min(inkC.c, 0.012) }; // the grey went up, so the main words do too

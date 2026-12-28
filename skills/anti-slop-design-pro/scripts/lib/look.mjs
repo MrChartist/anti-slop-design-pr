@@ -70,6 +70,7 @@ function measure() {
   };
 
   const twins = els.filter((e) => e.closest('[aria-hidden="true"]') && own(e)).slice(0, 200).map((e) => ({ e, t: own(e) })), texts = [];
+  window.__inked = [];
   for (const e of els) {
     if (e.closest('svg') || /^(?:option|select)$/i.test(e.tagName)) continue;
     const t = own(e); if (!t || !shown(e) || srOnly(e)) continue;
@@ -81,7 +82,7 @@ function measure() {
     const ink = clip ? null : inkBox(e), twin = ink && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink[0]) < 3 && Math.abs(k.b[1] - ink[1]) < 3 && Math.abs(k.b[2] - ink[2]) < 4);
     // A bar that stays while the page scrolls is not where a picture of the whole page shows it: take its own ground.
     let flat = null; for (let n = e, solid = null; n && cs.has(n); n = n.parentElement) { const z = cs.get(n), g = rgba(z.backgroundColor); if (z.backgroundImage !== 'none') break; if (!solid && g[3] > 0.99) solid = g.slice(0, 3); if (z.position === 'fixed') { flat = solid; break; } }
-    texts.push({ flat,
+    texts.push({ flat, at: window.__inked.push(e) - 1,
       t: t.slice(0, 200), n: name(e), tag: e.tagName.toLowerCase(), size: parseFloat(s.fontSize), weight: +s.fontWeight, face: face(s), serif: /(?<!sans-)\bserif\b/.test(s.fontFamily), stack: s.fontFamily,
       caps: s.textTransform === 'uppercase' || (t.length > 3 && t === t.toUpperCase() && /[A-Z]{3}/.test(t)), cssCaps: s.textTransform === 'uppercase', track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
       align: s.textAlign, raw: [c[0], c[1], c[2], c[3] * op], ink: twin ? null : ink, clip, bgImage: clip ? s.backgroundImage : '', y: b.y, x: b.x, w: b.w, h: b.h,
@@ -245,6 +246,22 @@ async function paint(page, m) {
     // Judge on the poorer fifth of the backdrop, so a line crossing a bright patch in a photo is caught and an edge pixel is not.
     const row = t.px.map((bg) => { const fg = bg.map((v, i) => t.raw[i] * t.raw[3] + v * (1 - t.raw[3])); return { r: contrast(unit(fg), unit(bg)), fg, bg }; }).sort((a, b) => a.r - b.r);
     Object.assign(t, row[Math.floor(row.length * 0.2)]); delete t.px;
+  }
+  // Before a line is called too pale it is looked at a second time where a reader meets it, in the middle of the screen: by then it may have moved, or lie under something, or stand on another ground.
+  for (const t of list.filter((t) => t.r < (large(t) ? 3 : 4.5) && !t.flat && !t.off && t.at != null).slice(0, 24)) {
+    const spot = await page.evaluate((i) => {
+      const e = window.__inked?.[i], n = e?.isConnected && [...e.childNodes].find((k) => k.nodeType === 3 && k.textContent.trim()); if (!n) return null; e.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      const r = document.createRange(); r.selectNodeContents(n); const q = [...r.getClientRects()].sort((a, b) => b.width - a.width)[0]; if (!q || q.width < 3 || q.height < 3) return null;
+      let x0 = Math.max(0, q.left), x1 = Math.min(innerWidth, q.right), y0 = Math.max(0, q.top), y1 = Math.min(innerHeight, q.bottom);
+      for (let p = e; p && p !== document.body; p = p.parentElement) { if (getComputedStyle(p).overflow === 'visible') continue; const b = p.getBoundingClientRect(); x0 = Math.max(x0, b.left); x1 = Math.min(x1, b.right); y0 = Math.max(y0, b.top); y1 = Math.min(y1, b.bottom); }
+      if (x1 - x0 < 3 || y1 - y0 < 3) return 'gone';
+      const over = [0.15, 0.5, 0.85].every((k) => { const top = document.elementFromPoint(x0 + (x1 - x0) * k, (y0 + y1) / 2); return top && !e.contains(top) && !top.contains(e); });
+      return over && getComputedStyle(e).pointerEvents !== 'none' ? 'gone' : [x0, y0, x1 - x0, y1 - y0].map(Math.round);
+    }, t.at).catch(() => null);
+    if (spot === 'gone') { delete t.fg; continue; } if (!spot) continue;
+    const png = await page.screenshot({ scale: 'css', animations: 'disabled' }).then((b) => b.toString('base64'), () => null); if (!png) continue;
+    const px = (await blank.evaluate(readBehind, { png, top: 0, boxes: [spot] }).catch(() => null))?.px?.[0]; if (!px?.length) continue;
+    const row = px.map((bg) => { const fg = bg.map((v, i) => t.raw[i] * t.raw[3] + v * (1 - t.raw[3])); return { r: contrast(unit(fg), unit(bg)), fg, bg }; }).sort((a, b) => a.r - b.r), now = row[Math.floor(row.length * 0.2)]; if (now.r > t.r) Object.assign(t, now);
   }
   // Big letters may pass behind something on purpose. Judge those only where they show: paint them one loud colour and see where it lands.
   const big = list.filter((t) => t.size >= 56 && t.r < 3 && t.ink[2] > 1 && t.ink[3] > 1).slice(0, 8), shot = (t) => page.screenshot({ fullPage: true, scale: 'css', animations: 'disabled', clip: { x: Math.max(0, t.ink[0]), y: Math.max(0, t.ink[1]), width: Math.max(1, Math.min(m.W - Math.max(0, t.ink[0]), t.ink[2])), height: t.ink[3] } }).then((b) => b.toString('base64'), () => null);
@@ -521,12 +538,12 @@ export async function look(target, { out, allow = {}, timeout = 30000, plain, sc
     const view = async (label, w, h, extra) => {
       const { page, ctx } = await open(w, h, extra); const m = await page.evaluate(measure); m.loops = await page.evaluate(moving); if (label === 'desktop') { m.shift = await page.evaluate((swap) => (swap ? window.__shift || 0 : (window.__jumps || []).filter(([at, , words]) => !words && !window.__swaps.some((s) => Math.abs(s - at) < 300)).reduce((n, [, v]) => n + v, 0)), fonts); if (m.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`); } Object.assign(said, waivers(await page.evaluate(notes))); for (const f of await page.evaluate(finish)) faults.push(`${f} [${label}]`);
       await snap(page, `${label}.png`, true); await snap(page, label === 'desktop' ? 'first-screen.png' : 'phone-top.png', false);
-      if (label === 'desktop') m.unseen = await blindFocus(page).catch(() => []); await paint(page, m); await ctx.close(); return m;
+      if (label === 'desktop') { await page.evaluate(() => { window.__stood = [document.scrollingElement, ...document.querySelectorAll('*')].filter((e) => e && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2)).map((e) => [e, e.scrollLeft, e.scrollTop]); }).catch(() => {}); m.unseen = await blindFocus(page).catch(() => []); await page.evaluate(() => { document.activeElement?.blur?.(); for (const [e, x, y] of window.__stood || []) if (e.scrollLeft !== x || e.scrollTop !== y) e.scrollTo({ left: x, top: y, behavior: 'instant' }); }).catch(() => {}); } await paint(page, m); await ctx.close(); return m;
     };
     // Text that is in the page but transparent before any script has run. Text a script writes later is another matter.
     const atRest = async () => {
       const { page, ctx } = await open(1440, 900, { javaScriptEnabled: false });
-      const r = await page.evaluate(() => { let all = 0, unseen = 0; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length; if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"]')) continue; let gone = false, off = false; for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none') off = true; if (+s.opacity < 0.05) gone = true; } if (off) continue; all += n; if (gone) unseen += n; } return { all, unseen }; }).catch(() => null);
+      const r = await page.evaluate(() => { const ids = [...document.querySelectorAll('[aria-expanded="false"][aria-controls]')].flatMap((b) => b.getAttribute('aria-controls').split(/\s+/)), shut = (e) => ids.some((i) => document.getElementById(i)?.contains(e)); let all = 0, unseen = 0; const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const e = w.currentNode.parentElement, n = w.currentNode.textContent.trim().length; if (!n || !e || e.closest('script,style,noscript,template,dialog,[hidden],[aria-hidden="true"],[inert],[popover],[role=menu],[role=dialog],[role=listbox],[role=tooltip],[role=tabpanel]') || shut(e)) continue; let gone = false, off = false; for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none') off = true; if (+s.opacity < 0.05) gone = true; } if (off) continue; all += n; if (gone) unseen += n; } return { all, unseen }; }).catch(() => null);
       const list = await page.evaluate(() => [...document.querySelectorAll('a,button,[role=button],summary,input,select')].slice(0, 400).map((e) => [e, getComputedStyle(e)]).filter(([e, s]) => s.transitionDuration !== '0s' && e.getBoundingClientRect().width > 8).map(([e, s]) => ({ n: (e.getAttribute('aria-label') || e.textContent || e.name || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 28), prop: s.transitionProperty, dur: s.transitionDuration, delay: s.transitionDelay, ease: s.transitionTimingFunction }))).catch(() => []);
       const late = list.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms); if (late.length) faults.push(`${late.length === 1 ? 'a control answers' : `${late.length} controls answer`} late: “${late[0].n}” is only half way after ${late[0].ms}ms. Aim for 70; start fast and land softly`);
       await ctx.close(); return r;

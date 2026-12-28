@@ -1,10 +1,13 @@
 import SwiftUI
 
 /// What you hear, as two flat colours that move. Between stations it falls apart into grain.
-struct Poster: View {
-    let needle: Double
+struct Poster: View, Animatable {
+    nonisolated var needle: Double
     let noise: Double
     let playing: Bool
+    /// How much of the height the picture may fill. Large words get their room by it, not by lying on the picture.
+    nonisolated var room = 1.0
+    nonisolated var animatableData: AnimatablePair<Double, Double> { get { AnimatablePair(needle, room) } set { needle = newValue.first; room = newValue.second } }
     @Environment(\.accessibilityReduceMotion) private var calm
 
     var body: some View {
@@ -13,7 +16,7 @@ struct Poster: View {
             let s = calm ? 40 : moment.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 10000)
             Canvas { space, size in
                 space.fill(Path(CGRect(origin: .zero, size: size)), with: .color(a.ground.mixed(b.ground, share).colour))
-                for (station, much) in [(a, 1 - share), (b, share)] where much > 0.02 { var own = space; own.opacity = much * (1 - noise * 0.75); Poster.figure(&own, size, station, s) }
+                for (station, much) in [(a, 1 - share), (b, share)] where much > 0.02 { var own = space; own.opacity = much * (1 - noise * 0.75); Poster.figure(&own, CGSize(width: size.width, height: size.height * room), station, s) }
                 if noise > 0.02 { Poster.grain(&space, size, noise, s, a.figure.mixed(b.figure, share).colour) }
             }
         }

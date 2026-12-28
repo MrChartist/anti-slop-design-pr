@@ -30,6 +30,7 @@ picture: your own twice: whole, and once more with its front cut out, so the nam
 @container (max-width:36rem){.c-nav-name .pin img{object-position:73% 100%}.c-nav-name nav{height:60px}.c-nav-name .to{right:4px;top:4px}.c-nav-name .to a{padding:0 11px;font-size:.9375rem;min-height:52px}.c-nav-name .leaf{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:92px}}
 @media (forced-colors:active){.c-nav-name nav{border:1px solid ButtonText;background:Canvas}}
 @media (prefers-reduced-motion:reduce){.c-nav-name .to a{transition:none}}
+.c-nav-name .name::before{content:"";position:absolute;z-index:-1;inset:-22% -6%;pointer-events:none;background:radial-gradient(closest-side,rgb(6 24 56/.62),rgb(6 24 56/.54) 62%,#0000);opacity:calc(1 - var(--p,0))}
 </style>
 <div class="c-nav-name"><div class="run" tabindex="0" role="region" aria-label="Meadow, a sample page">
   <div class="hold"><nav aria-label="Main"><a class="name" href="#nav-name-top">Meadow</a><div class="to"><a href="#nav-name-1">Seeds</a><a href="#nav-name-2">Sowing</a><a href="#nav-name-3">Visit</a></div></nav></div>

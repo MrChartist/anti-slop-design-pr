@@ -40,16 +40,17 @@ export async function peek(target, views = [], { cwd = process.cwd(), out = '.an
   const large = asked.filter((v) => !v.at && v.size[0] >= 1000).length;
   try {
     for (const v of asked) {
-      const [w, h] = v.size, touch = w < 700, c = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, bypassCSP: true, ...(touch && { hasTouch: true, isMobile: true }) }), p = await c.newPage(); p.on('pageerror', (e) => said.push(`${v.text}: error “${String(e.message).split('\n')[0].slice(0, 140)}”`));
+      const [w, h] = v.size, touch = w < 700, c = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: v.at ? 2 : 1, bypassCSP: true, ...(touch && { hasTouch: true, isMobile: true }) }), p = await c.newPage(); p.on('pageerror', (e) => said.push(`${v.text}: error “${String(e.message).split('\n')[0].slice(0, 140)}”`));
+      p.setDefaultTimeout(25000);
       try {
         await p.goto(url, { waitUntil: 'load' }); await p.evaluate(() => document.fonts?.ready.then(() => 0)); await p.waitForTimeout(wait); if (v.y) { await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), v.y); await p.waitForTimeout(wait / 2); }
         for (const n of v.presses) { if (!await press(p, n)) { said.push(`${v.text}: nothing called “${n}” can be pressed`); break; } await p.waitForTimeout(wait); }
         const wide = await p.evaluate(() => document.documentElement.scrollWidth) - w; if (wide > 1) said.push(`${v.text}: ${wide}px wider than the screen`);
         if (v.at) { const [x, y, a, b] = v.at; tiles.push({ data: await p.screenshot({ type: 'jpeg', quality: 86, fullPage: true, clip: { x: Math.max(0, x), y, width: a, height: b } }), width: Math.min(WIDE - 16, a * 2), label: v.text }); }
         else tiles.push({ data: await p.screenshot({ type: 'jpeg', quality: 84 }), width: w >= 1000 ? (large === 1 ? (asked.length > 1 ? 1120 : 1440) : 767) : touch ? (asked.length > 4 ? 300 : 378) : 500, label: v.text });
-      } finally { await c.close(); }
+      } catch (e) { said.push(`${v.text}: no picture, ${String(e.message).split('\n')[0].slice(0, 120)}`); } finally { await c.close(); }
     }
-    const file = resolve(cwd, out), [w, h] = await sheet(browser, tiles, file); return { file, width: w, height: h, tokens: Math.round(w * h / 750), said: [...new Set(said)] };
+    if (!tiles.length) throw new Error(said.join('\n')); const file = resolve(cwd, out), [w, h] = await sheet(browser, tiles, file); return { file, width: w, height: h, tokens: Math.round(w * h / 750), said: [...new Set(said)] };
   } finally { if (!given) await browser.close(); }
 }
 export const peekText = (r, cwd = process.cwd()) => [`${relative(cwd, r.file) || r.file}   ${r.width}×${r.height}, about ${r.tokens.toLocaleString('en')} tokens to look at`, ...r.said.map((s) => `  ${s}`)].join('\n');

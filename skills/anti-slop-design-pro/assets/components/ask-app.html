@@ -33,7 +33,7 @@ picture: your own for the top of the screen
 .c-ask-app .list b{font:600 1.375rem/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.c-ask-app .list span{font-weight:500;color:var(--muted);font-size:.875rem}.c-ask-app .list i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.8px var(--muted)}.c-ask-app .list .kept i{background:var(--good);box-shadow:none}
 .c-ask-app .pass{position:absolute;inset:0;z-index:2;display:grid;align-content:end;gap:12px;padding:20px 20px 6.25rem;color:#fff;background:#000;clip-path:inset(0);transition:clip-path .38s var(--ease-out)}
 .c-ask-app .pass[hidden]{display:none}@starting-style{.c-ask-app .pass{clip-path:inset(var(--t,60%) 14px var(--b,20%) round 22px)}}
-.c-ask-app .pass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%;z-index:-1}.c-ask-app .pass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 26%,rgb(0 0 0/.74) 72%)}.c-ask-app .pass{isolation:isolate}.c-ask-app .pass img{z-index:-2}
+.c-ask-app .pass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%;z-index:-1}.c-ask-app .pass::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 26%,rgb(0 0 0/.74) 72%)}.c-ask-app .pass{isolation:isolate}.c-ask-app .pass img{z-index:-2}
 .c-ask-app .pass b{font:var(--display-weight) 3.75rem/.9 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.c-ask-app .pass p{margin:0;font-weight:500}
 .c-ask-app .shut{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
 .c-ask-app .shut:active{scale:.965;box-shadow:inset 0 3px 7px rgb(0 0 0/.24)}.c-ask-app .shut:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px rgb(0 0 0/.55)}
@@ -42,6 +42,7 @@ picture: your own for the top of the screen
 .c-ask-app [hidden]{display:none}
 @container (min-width:46rem){.c-ask-app .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.c-ask-app .hold{align-items:start}}
 @media (prefers-reduced-motion:reduce){.c-ask-app :is(.phone,.pass,.go,.shut,.list button){transition:none;transform:none}}
+.c-ask-app .list span{color:color-mix(in srgb,var(--ink) 45%,var(--muted))}
 </style>
 <section class="c-ask-app"><div class="in">
   <div class="say"><h2>The next boat, before you run</h2><p>Every crossing with the minutes left, and your seat kept while you walk down. Try it: the little screen is the app.</p>

@@ -8,7 +8,7 @@ keys: the kinds are one group of choices: Tab to it, the arrows change the kind
 picture: thing-9.webp, thing-2.webp, jug.webp and vase.webp, cut out, each on a colour that is not its own
 -->
 <style>
-.c-head-category{--f:#8fc9e4;--w:#eef9ff;--k:#0f3247;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--f);color:var(--k);font-family:var(--font-body);transition:background .5s,color .5s}
+.c-head-category{--f:#8fc9e4;--w:#1f6a8c;--k:#0f3247;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--f);color:var(--k);font-family:var(--font-body);transition:background .5s,color .5s}
 .c-head-category .in{position:relative;height:clamp(36rem,61cqi,40rem);overflow:clip;touch-action:pan-y}
 .c-head-category .in::before{content:"";position:absolute;inset:0;background:radial-gradient(56% 60% at 50% 22%,rgb(255 255 255/.5),#0000),linear-gradient(#0000 66%,rgb(0 0 0/.16))}
 .c-head-category h2{position:absolute;inset:clamp(10px,1.4cqi,16px) -10cqi auto;margin:0;text-align:center;font:var(--display-weight) 43cqi/.8 var(--font-display);letter-spacing:-.075em;font-stretch:var(--display-stretch);color:var(--w);transition:color .5s;user-select:none}
@@ -38,10 +38,10 @@ picture: thing-9.webp, thing-2.webp, jug.webp and vase.webp, cut out, each on a 
 <script type="module">
 /* kind, picture ('' is the jug, which is laid from its own file), width in % of the page and at most in rem, ground, word, ink, what, about it, price, how many of the kind */
 const KINDS = [
-  ['Tea', 'pictures/thing-9.webp', 48, 27, '#8fc9e4', '#eef9ff', '#0f3247', 'The red one', 'After a pot made in Chelsea about 1752. Six cups.', 148, 14, 'A round porcelain teapot with red scrolls'],
-  ['Two cups', 'pictures/thing-2.webp', 52, 29, '#f08a63', '#ffd6c2', '#4a1708', 'The one with the bay', 'After a pot from Naples, about 1790. Something with ears keeps the lid.', 172, 6, 'A pale green teapot with a painted bay and an animal on the lid'],
-  ['Milk', '', 42, 23, '#2447a8', '#6f93f2', '#eef3ff', 'The white jug', 'Holds a litre, pours without a drop on the cloth.', 54, 9, 'A plain white jug'],
-  ['One flower', 'pictures/vase.webp', 24, 13.5, '#1f5a45', '#5fae8c', '#eafff2', 'The pink neck', 'After a glass vase from the 1880s. For one stem, or none.', 84, 21, 'A pink quilted glass vase'],
+  ['Tea', 'pictures/thing-9.webp', 48, 27, '#8fc9e4', '#1f6a8c', '#0f3247', 'The red one', 'After a pot made in Chelsea about 1752. Six cups.', 148, 14, 'A round porcelain teapot with red scrolls'],
+  ['Two cups', 'pictures/thing-2.webp', 52, 29, '#f08a63', '#8f3312', '#4a1708', 'The one with the bay', 'After a pot from Naples, about 1790. Something with ears keeps the lid.', 172, 6, 'A pale green teapot with a painted bay and an animal on the lid'],
+  ['Milk', '', 42, 23, '#2447a8', '#8fabf7', '#eef3ff', 'The white jug', 'Holds a litre, pours without a drop on the cloth.', 54, 9, 'A plain white jug'],
+  ['One flower', 'pictures/vase.webp', 24, 13.5, '#1f5a45', '#7cc7a6', '#eafff2', 'The pink neck', 'After a glass vase from the 1880s. For one stem, or none.', 84, 21, 'A pink quilted glass vase'],
 ];
 for (const s of document.querySelectorAll('.c-head-category')) {
   const $ = (q) => s.querySelector(q), floor = $('.floor'), set = $('fieldset'), mark = $('fieldset i'), calm = matchMedia('(prefers-reduced-motion:reduce)'), key = `head-category-${Math.random().toString(36).slice(2, 7)}`; let at = -1, now = null, raf = 0, last = 0, held = null; const out = [];

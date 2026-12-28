@@ -32,6 +32,8 @@ picture: one wide photograph for each place, good even as a slice
 @media (prefers-reduced-transparency:reduce){.c-nav-photo-preview .g{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.86)}}
 @media (forced-colors:active){.c-nav-photo-preview nav .at{outline:3px solid Highlight;outline-offset:-4px}}
 @media (prefers-reduced-motion:reduce){.c-nav-photo-preview *,.c-nav-photo-preview *::after{transition:none!important}.c-nav-photo-preview .pics img{scale:1}}
+/* Without the script the button opens nothing, so the menu is simply there. */
+@media (scripting:none){.c-nav-photo-preview header button,.c-nav-photo-preview .page{display:none}.c-nav-photo-preview nav{visibility:visible;overflow:auto;background:rgb(0 0 0/.55)}.c-nav-photo-preview nav a,.c-nav-photo-preview nav span{opacity:1;translate:none}}
 </style>
 <div class="c-nav-photo-preview"><div class="k"><div class="pics" aria-hidden="true"><img class="on" src="pictures/room-3.webp" alt=""><img src="pictures/food-4.webp" alt=""><img src="pictures/sea-3.webp" alt=""><img src="pictures/place-3.webp" alt=""><img src="pictures/place-27.webp" alt=""></div>
   <div class="slit"></div><div class="g g1"></div><div class="g g2"></div>

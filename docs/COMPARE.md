@@ -1,8 +1,36 @@
 # Held against the other kits
 
-December 2026. The marks out of ten are in [SCORECARD.md](SCORECARD.md). We read the open kits people install for the same job, listed where each is better, and twice let others build the same pages as ours for judges who did not know whose was whose.
+December 2026. The marks out of ten are in [SCORECARD.md](SCORECARD.md). We read the open kits people install for the same job, listed where each is better, and three times let others build the same pages as ours for judges who did not know whose was whose.
 
-## The newest blind test: five pages, Impeccable included
+## The newest blind test: three pages, after we learned from the last one
+
+28 December 2026. Two pages of the round below again, and one nobody had made before. For each page three judges who had not judged before, who saw letters and not names. Nine rankings:
+
+| Built with | Pages | First | Clear | Own | New | Made | Works | Brief | Would ship |
+|---|---|---|---|---|---|---|---|---|---|
+| **On Purpose** | 3 | 8 of 9 | 8.2 | 9.4 | 8.9 | 7.9 | 8.4 | 8.0 | **8.6** |
+| frontend-design | 3 | 1 of 9 | 8.4 | 7.6 | 5.9 | 7.4 | 8.8 | 8.7 | **7.1** |
+| Impeccable | 3 | 0 of 9 | 7.8 | 7.9 | 5.9 | 7.3 | 8.8 | 8.9 | **6.6** |
+| UI UX Pro Max | 2 | 0 of 6 | 8.3 | 5.0 | 4.0 | 7.8 | 8.8 | 9.0 | **5.5** |
+
+| “Would ship” | Ferry, new for everyone | Dog grooming, again | Crypto, again |
+|---|---|---|---|
+| **On Purpose** | **8.7** | **9.0** | **8.0** |
+| frontend-design | 6.0 | 7.7 | 7.7 |
+| Impeccable | 7.0 | 6.7 | 6.0 |
+| UI UX Pro Max | | 5.3 | 5.7 |
+
+**Read this before you believe it.** On two of the three pages ours is a second attempt, made after we had read what judges wrote about the first; the others stood there with the pages they had made the first time. Only the ferry was new for everybody. There ours had more rounds with a reader than the others too, because our way of working asks for them. The judges are AI agents, we wrote the briefs, and the mark “new” asks for something we care about. In “works” and in “keeps to the brief” we were behind all of them.
+
+It also cost more: list prices of $17, $12 and $23 for our three, against $3 for frontend-design, $7 for Impeccable and $4 for Pro Max for one page. Most of ours went on small changes by the dearest worker, who carried everything it had ever read. The last ten repairs of the grooming page were given to a fresh, middle-sized one instead, with nothing but the list: $1.30 and 24 minutes. It mended all ten, spoiled one picture, and two judges saw it. That is how `antislop details` hands on now.
+
+**What won, and what did not.** One real thing that is the answer: an island as long as the hours you have on it, a price that is the dog, a position that hangs as high as it is safe. Against us all three crypto judges wrote the same: the real price chart was a press away, while the account total took a quarter of the screen. The rule that came out of it stands in [idea.md](../skills/anti-slop-design-pro/references/idea.md), and the page is being changed by it; the marks above are from before.
+
+![The grooming page, four times](img/round9-dogs.webp)
+![The crypto dashboard, four times](img/round9-crypto.webp)
+![The ferry page, three times](img/round9-ferry.webp)
+
+## The round before: five pages, Impeccable included
 
 28 December 2026. A landing page (Ledgerleaf, bookkeeping), a local business (Pennywell, dog grooming), a working screen (Larkfield, a dispatch desk), a shop (Holm & Fell, bags), and one page from a single sentence: “Create a design. Create a dashboard for crypto traders.” The same strong model built all of them, each time with another kit. For each page three judges, who saw letters and not names. Fifteen rankings:
 
