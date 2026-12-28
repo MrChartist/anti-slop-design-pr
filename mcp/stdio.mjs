@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local server: works on the project it is started in.
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
+import { existsSync, statSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,12 +15,24 @@ import { match, matchText } from '../skills/anti-slop-design-pro/scripts/lib/mat
 import { designHere } from '../skills/anti-slop-design-pro/scripts/lib/designmd.mjs';
 import { keep, kept, keepText, keptText } from '../skills/anti-slop-design-pro/scripts/lib/keep.mjs';
 import { readLikes, addLike, worn, likeText, askText } from '../skills/anti-slop-design-pro/scripts/lib/like.mjs';
+import { askPage } from '../skills/anti-slop-design-pro/scripts/lib/askpage.mjs';
+import { readBrief, saveBrief, parseAnswers, askQuestions, briefText, missing } from '../skills/anti-slop-design-pro/scripts/lib/ask.mjs';
+import { checkup, checkupText } from '../skills/anti-slop-design-pro/scripts/lib/checkup.mjs';
 import { readResearch, researchBrief } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
 import { searchPictures, takePicture, cutPicture, picturesText } from '../skills/anti-slop-design-pro/scripts/lib/pictures.mjs';
 import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 
 const project = {
+  brief: () => readBrief(),
+  ask(answers, about) {
+    if (!answers) { let page = ''; try { mkdirSync('.antislop', { recursive: true }); writeFileSync('.antislop/ask.html', askPage(readBrief())); page = resolve('.antislop/ask.html'); } catch { /* the questions in words are enough */ } return askQuestions(readBrief(), about).replace(/ Easier for them:.*$/m, page ? ` Easier for them: open ${page}, where every look is drawn to click on; they paste back the text it copies.` : '').replaceAll('antislop ask save', 'antislop_ask with answers:').replace('antislop like <site> --for <what they like in it>', 'antislop_like'); }
+    const { brief, notes } = saveBrief(parseAnswers(answers)), left = missing(brief); return [briefText(brief), ...notes, left.length ? `Still to ask: ${left.map((q) => q.ask).join(' ')}` : 'Kept. Next: research, then antislop_direct.'].join('\n\n');
+  },
+  async checkup({ target, pages, mine }) {
+    const c = readConfig(), r = await checkup(target, { pages, mine, allow: c.allow, limits: c.limit }), dir = resolve('.antislop/checkup/pictures'), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f) => existsSync(join(dir, f)) && statSync(join(dir, f)).size < 900_000);
+    return { content: [...pics.slice(0, 4).map((f) => ({ type: 'image', data: readFileSync(join(dir, f)).toString('base64'), mimeType: 'image/jpeg' })), { type: 'text', text: checkupText(r) }] };
+  },
   researchBrief: () => researchBrief(readResearch()), readLog: () => readLog(), addLog: (e) => addLog(e),
   lint(paths) { const c = readConfig(); const files = collect(paths, c.ignore); if (!files.length) throw new Error('No interface files found there.'); return lintText(lintFiles(files, c), files.length); },
   async look(target, pictures, plain) {

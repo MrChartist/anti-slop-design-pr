@@ -11,9 +11,642 @@ var __esm = (fn, res, err) => function __init() {
   }
 };
 var __export = (target, all3) => {
-  for (var name in all3)
-    __defProp(target, name, { get: all3[name], enumerable: true });
+  for (var name2 in all3)
+    __defProp(target, name2, { get: all3[name2], enumerable: true });
 };
+
+// skills/anti-slop-design-pro/scripts/lib/color.mjs
+function oklchToRgbRaw({ l, c, h }) {
+  const a = c * Math.cos(h * Math.PI / 180);
+  const b = c * Math.sin(h * Math.PI / 180);
+  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const M2 = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * L - 3.3077115913 * M2 + 0.2309699292 * S,
+    -1.2684380046 * L + 2.6097574011 * M2 - 0.3413193965 * S,
+    -0.0041960863 * L - 0.7034186147 * M2 + 1.707614701 * S
+  ];
+}
+function oklchToRgb({ l, c, h }) {
+  let raw = oklchToRgbRaw({ l, c, h });
+  if (!inGamut(raw)) {
+    let lo = 0;
+    let hi2 = c;
+    for (let i = 0; i < 24; i++) {
+      const mid = (lo + hi2) / 2;
+      if (inGamut(oklchToRgbRaw({ l, c: mid, h }))) lo = mid;
+      else hi2 = mid;
+    }
+    raw = oklchToRgbRaw({ l, c: lo, h });
+  }
+  return raw.map((v) => toGam(clamp(v)));
+}
+function rgbToOklch([r, g, b]) {
+  const [R2, G, B3] = [toLin(r), toLin(g), toLin(b)];
+  const L = Math.cbrt(0.4122214708 * R2 + 0.5363325363 * G + 0.0514459929 * B3);
+  const M2 = Math.cbrt(0.2119034982 * R2 + 0.6806995451 * G + 0.1073969566 * B3);
+  const S = Math.cbrt(0.0883024619 * R2 + 0.2817188376 * G + 0.6299787005 * B3);
+  const l = 0.2104542553 * L + 0.793617785 * M2 - 0.0040720468 * S;
+  const a = 1.9779984951 * L - 2.428592205 * M2 + 0.4505937099 * S;
+  const bb = 0.0259040371 * L + 0.7827717662 * M2 - 0.808675766 * S;
+  const c = Math.hypot(a, bb);
+  let h = Math.atan2(bb, a) * 180 / Math.PI;
+  if (h < 0) h += 360;
+  return { l, c, h: c < 2e-3 ? 0 : h };
+}
+function luminance([r, g, b]) {
+  return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+}
+function contrast(a, b) {
+  const x = luminance(typeof a === "string" ? parse2(a).rgb : a);
+  const y = luminance(typeof b === "string" ? parse2(b).rgb : b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+function parse2(input) {
+  if (!input) return null;
+  const s = String(input).trim().toLowerCase();
+  if (NAMED[s]) return parse2(NAMED[s]);
+  let m = /^#([0-9a-f]{3,8})$/.exec(s);
+  if (m) {
+    let x = m[1];
+    if (x.length === 3 || x.length === 4) x = [...x].map((c) => c + c).join("");
+    if (x.length !== 6 && x.length !== 8) return null;
+    return {
+      rgb: [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255),
+      a: x.length === 8 ? parseInt(x.slice(6), 16) / 255 : 1
+    };
+  }
+  m = /^(rgba?|hsla?|oklch|oklab)\(([^)]+)\)$/.exec(s);
+  if (!m) return null;
+  const parts2 = m[2].replace(/\//g, " ").split(/[\s,]+/).filter(Boolean);
+  if (parts2.length < 3 || parts2.slice(0, 3).some((p2) => p2 !== "none" && Number.isNaN(parseFloat(p2)))) return null;
+  const p = parts2.map((x) => x === "none" ? "0" : x);
+  const a = p[3] === void 0 ? 1 : num(p[3]);
+  if (m[1].startsWith("rgb")) return { rgb: p.slice(0, 3).map((v) => clamp(num(v, 255) / 255)), a };
+  if (m[1].startsWith("hsl")) {
+    const h = (parseFloat(p[0]) % 360 + 360) % 360;
+    const sat = parseFloat(p[1]) / 100;
+    const l = parseFloat(p[2]) / 100;
+    const f3 = (n) => {
+      const k2 = (n + h / 30) % 12;
+      return l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k2 - 3, 9 - k2, 1));
+    };
+    return { rgb: [f3(0), f3(8), f3(4)], a };
+  }
+  if (m[1] === "oklch") return { rgb: oklchToRgb({ l: num(p[0]), c: num(p[1], 0.4), h: parseFloat(p[2]) }), a };
+  const A = num(p[1], 0.4);
+  const B3 = num(p[2], 0.4);
+  return {
+    rgb: oklchToRgb({ l: num(p[0]), c: Math.hypot(A, B3), h: (Math.atan2(B3, A) * 180 / Math.PI + 360) % 360 }),
+    a
+  };
+}
+function solve(color, bgHex, target, dir) {
+  const bg = parse2(bgHex).rgb;
+  const ok2 = (l) => {
+    const rgb = oklchToRgb({ ...color, l });
+    return contrast(rgb.map((v) => Math.round(v * 255) / 255), bg) >= target;
+  };
+  if (ok2(color.l) && !dir) return { ...color };
+  let best2 = null;
+  for (const sign of dir ? [dir] : [-1, 1]) {
+    for (let step = 0; step <= 200; step++) {
+      const l = color.l + sign * step * 5e-3;
+      if (l < 0 || l > 1) break;
+      if (ok2(l)) {
+        if (best2 === null || Math.abs(l - color.l) < Math.abs(best2 - color.l)) best2 = l;
+        break;
+      }
+    }
+  }
+  return best2 === null ? null : { ...color, l: best2 };
+}
+function hueName(h) {
+  const t2 = [
+    [12, "pink-red"],
+    [35, "red"],
+    [55, "clay / orange"],
+    [80, "amber"],
+    [108, "yellow"],
+    [132, "lime"],
+    [158, "green"],
+    [185, "jade"],
+    [212, "teal / cyan"],
+    [245, "sky blue"],
+    [272, "blue"],
+    [292, "indigo"],
+    [318, "violet / purple"],
+    [345, "magenta"],
+    [361, "pink-red"]
+  ];
+  return t2.find(([max]) => h < max)[1];
+}
+var clamp, toLin, toGam, inGamut, toHex, hex, NAMED, num, lch, hueDist;
+var init_color = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/color.mjs"() {
+    clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    toLin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    toGam = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+    inGamut = (rgb) => rgb.every((v) => v >= -5e-4 && v <= 1.0005);
+    toHex = (rgb) => "#" + rgb.map((v) => Math.round(clamp(v) * 255).toString(16).padStart(2, "0")).join("");
+    hex = (lch2) => toHex(oklchToRgb(lch2));
+    NAMED = {
+      black: "#000000",
+      white: "#ffffff",
+      red: "#ff0000",
+      blue: "#0000ff",
+      green: "#008000",
+      purple: "#800080",
+      violet: "#ee82ee",
+      indigo: "#4b0082",
+      gray: "#808080",
+      grey: "#808080",
+      orange: "#ffa500",
+      yellow: "#ffff00",
+      beige: "#f5f5dc",
+      ivory: "#fffff0",
+      cream: "#fffdd0",
+      linen: "#faf0e6",
+      navy: "#000080",
+      teal: "#008080",
+      hotpink: "#ff69b4",
+      cyan: "#00ffff",
+      magenta: "#ff00ff",
+      lime: "#00ff00",
+      silver: "#c0c0c0"
+    };
+    num = (s, scale = 1) => s.endsWith("%") ? parseFloat(s) / 100 * scale : parseFloat(s);
+    lch = (css) => {
+      const p = parse2(css);
+      return p && rgbToOklch(p.rgb);
+    };
+    hueDist = (a, b) => {
+      const d = Math.abs(a - b) % 360;
+      return d > 180 ? 360 - d : d;
+    };
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/uses.mjs
+function useOf(text2) {
+  const own2 = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text2);
+  if (own2) {
+    const place = /landing/i.test(own2[0]) && USES.find((u) => ["local", "event"].includes(u.id) && u.re.test(text2) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text2)), hit = place || USES.find((u) => u.re.test(own2[0]));
+    if (hit) return hit;
+  }
+  return USES.map((u) => [text2.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
+}
+function use(id) {
+  const q2 = String(id).toLowerCase().trim(), hit = USES.find((u) => u.id === q2) || useOf(q2);
+  if (hit) return hit;
+  throw new Error(`No use called "${id}". Known: ${USES.map((u) => u.id).join(", ")}.`);
+}
+var N, B, U, USES, SURE, useText, usesList;
+var init_uses = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/uses.mjs"() {
+    N = "https://www.nngroup.com/articles/";
+    B = "https://baymard.com/";
+    U = (id, name2, re2, o) => ({ id, name: name2, re: re2, ...o });
+    USES = [
+      U("landing", "Software or product landing page", /\b(landing|saas|homepage|home page|launch|waitlist|marketing (?:site|page))\b|\b(app|tool|software|platform|plugin|extension|api) (?:for|that|which)\b/i, {
+        asks: ["What is it?", "Is it for me?", "What does it do? Show me", "What does it cost?", "Can I trust it?", "How do I try it?"],
+        first: "what it does in plain words, who for, the product itself doing it, one action, and the price or the way to it",
+        later: "depth, integrations, questions and answers",
+        ways: ["The product is the argument: they use a small piece of it, or copy the install line, right there.", "Words one side, one large real picture of the product the other.", "Tabs by the visitor\u2019s job, each swapping the picture."],
+        best: "The product picture holds believable, dated data. The second action is a quiet link, never a second filled button.",
+        leave: "Gradient behind a centred headline, a pill above it, two equal buttons, a row of logos.",
+        trips: [["No price: people buying for work put it first, and some leave", `${N}show-price/`], ["The answer is below the fold, or the fold looks like the end. 57% of viewing time is spent above it", `${N}scrolling-and-attention/`], ["\u201CGet started\u201D drops them into a sign-up before they know what it is", `${N}get-started/`]],
+        states: ["someone already signed in", "slow or missing hero picture", "not available where they are"],
+        study: ["Linear", "Stripe", "Framer", "Vercel", "Notion"],
+        sure: "guidance"
+      }),
+      U("local", "Local business", /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|choir|museum|club|florist|hotel|care home|nursery|tailor)\b/i, {
+        asks: ["Do you do what I need?", "Where are you?", "Are you open now?", "What does it cost?", "How do I book or call?"],
+        first: "name and trade, area, today\u2019s hours, price or menu, and call or book",
+        later: "the story, the people, the gallery",
+        ways: ["Lead with the thing made or served, priced, as a list people can read.", "Lead with now: open until, next free time, what is left today.", "Lead with the place: map, door, parking, how to find it."],
+        best: "The phone number is a button on a phone, with the hours beside it.",
+        leave: "A stock photo under a dark layer, \u201CWelcome to\u201D, three icons, a carousel of praise.",
+        trips: [["The menu or price list is a PDF", `${N}pdf-unfit-for-human-consumption/`], ["The phone number is hard to find; most people in the contact page study wanted to ring", `${N}contact-us-pages/`]],
+        states: ["closed now, and when it opens", "holiday hours", "fully booked", "moved"],
+        study: ["Fresha", "Zocdoc", "OpenTable", "three good ones in the same town"],
+        sure: "thin"
+      }),
+      U("product", "Product page in a shop", /\b(product page|shop|store|e-?commerce|buy|sell(?:s|ing)?|merch|sneakers?|lamps?|furniture)\b/i, {
+        asks: ["What is it exactly, and how big?", "What does it cost in all?", "When does it arrive?", "Can I send it back?", "What did others find?"],
+        first: "a large picture, name, price, the options as buttons, add to bag, delivery and returns in a line",
+        later: "specifications, all reviews",
+        ways: ["A dense buying column: every option, date and stock figure in view.", "Almost nothing but the photograph, details behind small links.", "How to buy is the choice: once or regularly, each with its saving."],
+        best: "Sold-out sizes stay, struck through. Delivery is a date, not \u201Cfast\u201D. The chosen option is also written in words.",
+        leave: "Countdown, stacked trust badges, tabs that hide the returns.",
+        trips: [["No buttons for size: 57% of shops", `${B}research-articles/current-state-ecommerce-product-page-ux`], ["Nothing shows how big it is, though 42% of people tried to tell from the pictures", `${B}research-articles/current-state-ecommerce-product-page-ux`], ["No total cost near Buy: 67% of shops", `${B}research-articles/current-state-ecommerce-product-page-ux`]],
+        states: ["sold out, and when it returns", "this combination does not exist", "no reviews yet"],
+        study: ["Nike", "Selfridges", "Zara", "Apple"],
+        sure: "tested"
+      }),
+      U("listing", "Listing with filters", /\b(listing|catalogue|catalog|collection|browse|marketplace|directory|filters?)\b/i, {
+        asks: ["Is what I want here?", "Can I narrow it?", "How do these differ?"],
+        first: "what this is a list of, how many, sort, filters, and the first real items",
+        later: "everything about each item",
+        ways: ["Filters in a rail that stays.", "Filters in a drawer whose button says how many results are left.", "A row of filter buttons with the applied ones beneath."],
+        best: "Each option has its count; empty ones are grey, not gone; each applied filter can be taken off by itself.",
+        leave: "A badge on every card, an Apply button with no number.",
+        trips: [["Essential filters missing: 51% of shops", `${B}research-articles/current-state-product-list-and-filtering`], ["No list of what is applied: 20%", `${B}research-articles/current-state-product-list-and-filtering`]],
+        states: ["nothing matches", "filters kept on going back", "one item", "thousands"],
+        study: ["Klarna", "Faire", "lululemon", "Airbnb"],
+        sure: "tested"
+      }),
+      U("checkout", "Checkout", /\b(checkout|cart|basket|payment page|pay(?:ing)?)\b/i, {
+        asks: ["What is the total?", "Must I register?", "When will it come?", "Is it safe?", "Did it work?"],
+        first: "the total with every cost in it, buying as a guest, where they are in the steps",
+        later: "making an account, after the order",
+        ways: ["One page of stacked parts, saved choices first.", "Steps that fold into a line with Edit when done.", "One confirm: everything filled in, the sum, Pay."],
+        best: "The button says the act and the sum. A field that seems nosy says why.",
+        leave: "A wall of padlocks, a promo box fighting the Pay button.",
+        trips: [["Extra costs: 40% of those who gave up for a reason; a forced account, 18%", `${B}blog/cart-abandonment-rate`], ["14.9 fields on average where 7 or 8 would do", `${B}blog/cart-abandonment-rate`], ["Only optional fields marked: 32% missed a required one", `${B}research-articles/current-state-of-checkout-ux`]],
+        states: ["card declined, everything kept", "pressed twice", "price or stock changed", "was I charged?"],
+        study: ["Shop", "Uber Eats", "Depop", "Stripe"],
+        sure: "tested"
+      }),
+      U("booking", "Booking a time", /\b(book(?:ing|s)?|appointment|reserv\w*|schedule a|slots?|lessons?)\b/i, {
+        asks: ["Which service?", "When is there room?", "How much, how long, with whom?", "Can I change it?", "Is it confirmed?"],
+        first: "what is booked, the price, how long, and the next free times",
+        later: "their details, asked last",
+        ways: ["A month with that day\u2019s times beside it.", "A strip of days over times grouped by morning and afternoon.", "When there are few, no calendar: list the three free times."],
+        best: "Only days with room look pressable. The chosen time is said in words beside the button, with the cancelling rule.",
+        leave: "A date field, then a menu that says nothing is free.",
+        trips: [["The calendar hides which days are free, so people press many before finding one", `${B}blog/tours-and-experiences-launch`]],
+        states: ["nothing free: the next one, a waiting list, a phone number", "taken while they typed", "another time zone", "change and cancel"],
+        study: ["Calendly", "Airbnb", "Fresha", "Zocdoc"],
+        sure: "guidance"
+      }),
+      U("pricing", "Pricing page", /\b(pricing|plans?|subscription tiers?)\b/i, {
+        asks: ["What would I pay?", "What do I get?", "Which one is mine?", "What else will be added?", "Can I stop?"],
+        first: "the prices, how often they are paid, the main difference between plans, an action for each",
+        later: "the full comparison",
+        ways: ["Ask how much they use and show the price of that.", "One table: plans across, differences down, nothing repeated.", "One plan, large, and the exceptions in a line."],
+        best: "How often it is paid sits right under the number; the trial terms sit beside the button.",
+        leave: "Three equal cards with a glowing middle and \u201CMost popular\u201D.",
+        trips: [["No price, or \u201Ccontact us\u201D", `${N}show-price/`], ["The plans do not say how they differ", `${N}explicit-differences/`], ["More than about five options in one comparison", `${N}comparison-tables/`]],
+        states: ["their currency and tax", "the plan they are on", "over the limit", "going down a plan"],
+        study: ["Vercel", "Framer", "Webflow", "OpenTable"],
+        sure: "guidance"
+      }),
+      U("signup", "Sign-up, sign-in and first run", /\b(sign[- ]?(?:up|in)|log[- ]?in|onboarding|register|welcome flow)\b/i, {
+        asks: ["Why now?", "What must I give?", "How soon do I get what I came for?", "Can I skip this?"],
+        first: "the fewest fields, the other way in, and what happens next",
+        later: "profile, preferences, any tour",
+        ways: ["Email first; the system knows whether they are new.", "Let them use it, and ask when there is something to save.", "One question a screen, each with \u201Cnot sure\u201D."],
+        best: "Password rules show while typing. The code screen says where the code went and when they can ask again.",
+        leave: "A mascot, confetti and twenty questions before any use.",
+        trips: [["App tutorials did not help: 91% finished after reading, 94% after skipping", `${N}mobile-tutorials/`], ["Rules shown only after the mistake", `${N}checklist-registration-login/`]],
+        states: ["already has an account", "the code never came", "the link ran out", "half finished yesterday"],
+        study: ["Duolingo", "Mimo", "YNAB", "Coursera"],
+        sure: "tested"
+      }),
+      U("dashboard", "Dashboard", /\b(dashboard|analytics|metrics|kpis?|monitor(?:ing)?|overview screen|positions)\b/i, {
+        asks: ["Is anything wrong?", "Compared with what?", "Why?", "What do I do?"],
+        first: "what needs them, the few numbers that matter each with its comparison, and how fresh it is",
+        later: "exploring",
+        ways: ["The numbers are tabs over one large chart.", "No cards: hairlines, one row of figures, one chart, ranked lists.", "A list of what needs doing, worst first, each with its evidence and its button."],
+        best: "An unfinished day is drawn dashed. A sentence says what the number means. \u201CNot known\u201D is said, not shown as zero.",
+        leave: "Four equal cards, a ring and a gauge; curves smoothed past the data.",
+        trips: [["Rings, gauges and areas are read less exactly than lengths", `${N}dashboards-preattentive/`], ["An empty panel that could mean none, loading or broken", `${N}empty-state-interface-design/`]],
+        states: ["stale", "partly loaded", "first day, no data", "not allowed to see it"],
+        study: ["Plausible", "Mixpanel", "Amplitude", "Vercel"],
+        sure: "guidance"
+      }),
+      U("table", "Dense table or admin tool", /\b(admin|back ?office|table of|crm|inventory|orders? (?:list|screen)|internal tool|spreadsheet)\b/i, {
+        asks: ["Where is the one I need?", "How do these compare?", "Change this one", "Change all of these"],
+        first: "the name column first, filters and what is applied, how many rows",
+        later: "rare columns",
+        ways: ["Saved views, or counts by status that act as filters.", "Rows grouped with totals for what is filtered.", "A tight expert grid with a query line."],
+        best: "Editing opens beside the table, so the other rows stay in view. Numbers line up right. \u201CSelect all 340\u201D is offered after selecting the page.",
+        leave: "A coloured pill in every column; stripes, borders and shadows together.",
+        trips: [["Editing in a box over the rows people need to look at", `${N}data-tables/`], ["Filters or hidden columns that do not announce themselves", `${N}data-tables/`]],
+        states: ["half of a bulk change failed", "someone else changed it", "very long values", "nothing matches"],
+        study: ["Stripe", "Mercury", "YNAB", "Neon"],
+        sure: "guidance"
+      }),
+      U("settings", "Settings and long forms", /\b(settings|preferences|profile page|application form|forms?|survey|questionnaire)\b/i, {
+        asks: ["Why do you ask?", "What is required?", "Did it save?", "Can I undo it?"],
+        first: "what this is for, what they will need, the first question",
+        later: "advanced things",
+        ways: ["One question a page, for something done once.", "Rows that show the current value with Edit at the end.", "Edit in place, with Save and Cancel beside the field."],
+        best: "It says who a change affects and shows an example inside the choice.",
+        leave: "One Save for ten unrelated things; a long column of switches.",
+        trips: [["Checking before they have finished typing", `${B}research-articles/inline-form-validation`], ["A switch that also needs Save", `${N}toggle-switch-guidelines/`], ["Optional questions slowed each step by 5 to 30%", `${B}research-articles/current-state-of-checkout-ux`]],
+        states: ["saving, saved, not saved", "leaving with changes", "disabled, and why"],
+        study: ["GOV.UK", "WeTransfer", "Coda", "Airbnb"],
+        sure: "tested"
+      }),
+      U("mobile", "Home screen of a phone app", /\b(mobile app|phone app|ios app|android app|app home|companion app)\b/i, {
+        asks: ["What needs me?", "Where is the thing I always do?", "How do I get elsewhere?"],
+        first: "one number, question or task that leads, and labelled tabs",
+        later: "offers, features",
+        ways: ["Status first: how things stand, then what to do.", "Place and time first: where you are, what is near, how soon.", "A grid of the few things people come for."],
+        best: "A notice sits where it changes the decision, not in a stack at the top.",
+        leave: "Banner on banner, floating badges, a pop-up over the feed.",
+        trips: [["Main places hidden behind a menu button", `${N}hamburger-menus/`], ["A tour before any use", `${N}mobile-app-onboarding/`]],
+        states: ["offline", "first run", "very large text", "permission refused"],
+        study: ["Apple Health", "Monarch", "Wolt", "Swiggy"],
+        sure: "thin"
+      }),
+      U("agent", "AI chat or agent", /\b(chat ?bot|chat|assistant|agent|copilot|prompt|llm|ai (?:tool|app|that|which))\b/i, {
+        asks: ["What can it do?", "How do I ask?", "Is it working?", "Can I trust this?", "What will it do for me, and can I stop it?"],
+        first: "the box, a few real things to ask, and what it can reach",
+        later: "the full trace",
+        ways: ["Work folded into one-line steps, results in a panel beside.", "The plan first, with Edit and Start.", "No chat: the result in the page, changed by controls."],
+        best: "Questions back come as choices with Skip. \u201CWaiting for you\u201D looks unlike \u201Cworking\u201D. Send becomes Stop.",
+        leave: "Sparkles, joking loading lines, a spinner that says nothing.",
+        trips: [["An explanation makes people accept wrong answers more (83% against 78% with none); sources alone, less (68%)", "https://arxiv.org/html/2502.08554v1"], ["People do not know what to type", `${N}prompt-controls-genai/`]],
+        states: ["stopped halfway", "a tool failed", "refused", "cannot be undone: ask first"],
+        study: ["Claude", "Perplexity", "Gemini", "n8n"],
+        sure: "thin"
+      }),
+      U("docs", "Documentation", /\b(docs|documentation|api reference|manual|help cent(?:er|re)|knowledge base)\b/i, {
+        asks: ["Is this my version?", "How do I do this?", "Show me the code", "Why does it fail?"],
+        first: "search, version, the shortest working start, tasks by name",
+        later: "concepts, linked where they matter",
+        ways: ["By task, with the finished code first.", "By object, with everything about it on one page.", "Side by side: the words and the running example."],
+        best: "Copied code runs as it is.",
+        leave: "A hero and three cards in front of the search box.",
+        trips: [["Placeholders that break the copied example", "https://sigdoc.acm.org/cdq/how-developers-use-api-documentation-an-observation-study/"], ["Two sections that sound alike", "https://sigdoc.acm.org/cdq/how-developers-use-api-documentation-an-observation-study/"]],
+        states: ["nothing found", "an old version", "withdrawn"],
+        study: ["Stripe", "MDN", "Vercel", "GOV.UK Design System"],
+        sure: "tested"
+      }),
+      U("portfolio", "Portfolio", /\b(portfolio|freelanc\w*|photographer|illustrator|architect|personal (?:site|website))\b/i, {
+        asks: ["What do you do?", "Show me work like mine", "Which part was yours?", "How do I reach you?"],
+        first: "what they do, three to five pieces large, how to reach them",
+        later: "the life story",
+        ways: ["One piece fills the screen; the next is one step away.", "An index: everything as a list, each line opening its picture.", "The site is itself a piece of the work."],
+        best: "Every piece says what the person did and what came of it.",
+        leave: "A cursor that follows, a giant name, \u201Ccrafting digital experiences\u201D.",
+        trips: [["Final pictures with no role or reasons", `${N}ux-design-portfolios/`], ["The template is louder than the work", `${N}ux-design-portfolios/`]],
+        states: ["a locked project", "a missing picture", "seen on a phone"],
+        study: ["three people in the same trade, one of them outside software"],
+        sure: "guidance"
+      }),
+      U("article", "Article or story", /\b(article|blog|magazine|essay|story|newsletter|journal|news)\b/i, {
+        asks: ["Is this what I came for?", "What is the answer?", "Where is my part?", "Can I trust it?"],
+        first: "headline, the answer in a sentence, who and when, and the text beginning",
+        later: "everything not the text",
+        ways: ["Text first, pictures where they prove something.", "One picture leads and the words walk through it.", "Short parts, each with its own finding as the heading."],
+        best: "Headings that say the finding, so someone skimming still learns it.",
+        leave: "A giant stock photo, reading time, a progress bar, a sign-up box over line three.",
+        trips: [["People read about a fifth of the words", `${N}how-little-do-users-read/`], ["A contents list that follows along often goes unseen", `${N}table-of-contents/`]],
+        states: ["coming back to where they were", "updated, and when", "printed"],
+        study: ["The New York Times", "The Pudding", "Medium"],
+        sure: "tested"
+      }),
+      U("event", "Event page", /\b(event|festival|conference|concert|meet-?up|exhibition|tickets?|workshop day)\b/i, {
+        asks: ["What is it?", "When, and where?", "What does it cost in all?", "Is there room?", "How do I get there?"],
+        first: "name, date, time, place, the full price, and the way in",
+        later: "biographies, sponsors",
+        ways: ["The programme is the page: times down, places across.", "The poster, then the facts as a ticket.", "By night or day: choose when, see who."],
+        best: "The price has the fees in it from the start.",
+        leave: "A countdown clock and round portraits.",
+        trips: [["Fees that appear late annoy and cost trust. One large experiment found that hiding them sold more; do not", `${B}research-articles/event-ticketing-ux-research-launch`]],
+        states: ["sold out", "moved or cancelled", "already over", "finding the ticket again"],
+        study: ["Eventbrite", "Posh", "one festival outside your country"],
+        sure: "guidance"
+      }),
+      U("service", "Charity or public service", /\b(charity|donat\w*|non-?profit|ngo|council|government|public service|benefit claim|library)\b/i, {
+        asks: ["Is this for me?", "What do I need?", "How long will it take?", "Where does the money go?", "What happens next?"],
+        first: "what it does, for whom, what they need, start or give",
+        later: "history, full rules",
+        ways: ["Ask two questions and tell them whether it applies.", "One thing done, shown in full, and what the next gift does.", "The task as a plain numbered list."],
+        best: "Not eligible still leads somewhere.",
+        leave: "A sad photograph, a round of statistics, a pulsing heart.",
+        trips: [["Only 4% of charities said how gifts are used; on 17% people could not find how to give (2009)", `${N}donation-usability/`], ["Long rules up front instead of questions", "https://design-system.service.gov.uk/patterns/check-a-service-is-suitable"]],
+        states: ["not eligible, and where to go", "save and return", "the reference number", "by phone or on paper"],
+        study: ["GOV.UK", "charity: water", "a small local one"],
+        sure: "guidance"
+      }),
+      U("video", "Video, music or a feed", /\b(video|stream(?:ing)?|music|podcast|playlist|channel|feed|social|watch(?:ing)?)\b/i, {
+        asks: ["Is there something I want?", "How long is it?", "Who made it?", "What is next?"],
+        first: "the things themselves, each with its picture, title, maker and length",
+        later: "comments, details",
+        ways: ["A wall of equal pictures and almost no interface.", "One thing playing, the next beside it.", "Shelves by reason: carry on, new, because you liked."],
+        best: "The interface has no colour of its own, so the pictures have it all. The player answers the keyboard.",
+        leave: "Dark glass, neon edges and a fake waveform.",
+        trips: [["Anything that plays by itself for over five seconds needs a way to stop", `${N}homepage-design-principles/`]],
+        states: ["nothing watched yet", "removed", "slow connection", "where they stopped"],
+        study: ["YouTube", "Spotify", "Netflix", "Tubi"],
+        sure: "thin"
+      }),
+      U("done", "Success, empty and error states", /\b(confirmation|receipt|empty state|error (?:page|state)|404|success (?:page|screen))\b/i, {
+        asks: ["Did it work?", "What exactly?", "What happens now?", "Can I undo it?"],
+        first: "the state in words, the details repeated, the reference, the next thing to do",
+        later: "anything you want to sell",
+        ways: ["A receipt to keep.", "A list of next things: calendar, way there, change, cancel.", "A line of stages: paid, being checked, ready."],
+        best: "It says \u201Csent\u201D, not \u201Cconfirmed\u201D, when that is the truth. A money error says whether they were charged.",
+        leave: "Confetti and a tick with no details; \u201CSomething went wrong\u201D and OK.",
+        trips: [["Losing what they typed", `${N}errors-forms-design-guidelines/`]],
+        states: ["partly worked", "still pending", "worked twice"],
+        study: ["Airbnb", "Trip.com", "Cash App", "Attio"],
+        sure: "guidance"
+      })
+    ];
+    SURE = { tested: "Tested: studies with numbers.", guidance: "Guidance: mostly expert advice, little of it measured. Check it with a real user.", thin: "Thin: little proper research exists. Your own look at real examples counts for more." };
+    useText = (u) => [`${u.name}`, `  they ask       ${u.asks.join("  ")}`, `  first screen   ${u.first}`, `  can wait       ${u.later}`, "", "  three good ways, all different", ...u.ways.map((w2, i) => `    ${i + 1}. ${w2}`), `  what the best do   ${u.best}`, `  the look to leave  ${u.leave}`, "", "  what goes wrong", ...u.trips.map(([t2, l]) => `    - ${t2} (${l})`), `  states people forget   ${u.states.join("; ")}`, `  study          ${u.study.join(", ")}`, "", `  ${SURE[u.sure]}`].join("\n");
+    usesList = () => `${USES.map((u) => `${u.id.padEnd(10)} ${u.name}`).join("\n")}
+
+One in full: antislop use booking`;
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/ask.mjs
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+function parseAnswers(text2) {
+  const out = {};
+  let key = null;
+  for (const part of String(text2).split(/\r?\n|;\s*/)) {
+    const m = /^\s*(?:[-*\d.]+\s*)?([a-z]+)\s*[:=]\s*(.*)$/i.exec(part), k2 = m && (ALIAS[m[1].toLowerCase()] || m[1].toLowerCase());
+    if (m && KEYS.includes(k2)) {
+      key = k2;
+      out[k2] = m[2].trim();
+    } else if (key && part.trim()) out[key] += `; ${part.trim()}`;
+    else if (part.trim()) throw new Error(`I cannot read "${part.trim().slice(0, 60)}". Write each answer as name: answer, with ; between. Names: ${KEYS.join(", ")}.`);
+  }
+  return out;
+}
+function tidy(raw) {
+  const b = {}, notes2 = [];
+  for (const [k2, v] of Object.entries(raw)) {
+    if (!KEYS.includes(k2) || v === void 0 || v === null || !String(v).trim()) continue;
+    b[k2] = LISTS.includes(k2) ? [v].flat().flatMap((x) => String(x).split(/\s*[,;]\s*/)).map((x) => x.trim()).filter(Boolean) : String(v).trim();
+  }
+  if (b.kind) {
+    const u = USES.find((x) => x.id === b.kind.toLowerCase()) || useOf(b.kind) || USES.find((x) => x.name.toLowerCase().includes(b.kind.toLowerCase()));
+    if (u) {
+      if (u.id !== b.kind) b.kindSaid = b.kind;
+      b.kind = u.id;
+    } else {
+      notes2.push(`"${b.kind}" is not a kind this kit has notes on. It is kept as they said it.`);
+      b.kindSaid = b.kind;
+      b.kind = "other";
+    }
+  }
+  if (b.love) {
+    const ids2 = lookIds(b.love), lost = b.love.filter((w2) => !lookIds([w2]).length);
+    if (lost.length) {
+      notes2.push(`Not a look this kit knows: ${lost.join(", ")}. Kept in their words; ask what they mean by it, or for one site that has it.`);
+      b.loveSaid = lost;
+    }
+    b.love = ids2;
+  }
+  if (b.motion) {
+    const m = near(MOVES_LIKED, b.motion) || (/no|none|little/.test(b.motion) ? "still" : /much|lot|great|scroll/.test(b.motion) ? "show" : null);
+    if (m) b.motion = m;
+    else {
+      notes2.push(`How much it moves was not clear from "${b.motion}".`);
+      delete b.motion;
+    }
+  }
+  if (b.theme) {
+    const t2 = near(THEMES, b.theme);
+    if (t2) b.theme = t2;
+    else {
+      notes2.push(`Light, dark or both? "${b.theme}" does not say.`);
+      delete b.theme;
+    }
+  }
+  if (b.have) b.have = [...new Set(b.have.map((w2) => near(HAVE, w2) || (/photo|picture|image/i.test(w2) ? "photos" : /price|time|number|menu/i.test(w2) ? "data" : /text|cop|word/i.test(w2) ? "words" : /screen|app/i.test(w2) ? "product" : w2)))];
+  return { brief: b, notes: notes2 };
+}
+function saveBrief(raw, cwd = process.cwd()) {
+  const { brief, notes: notes2 } = tidy(raw), all3 = { ...readBrief(cwd) || {}, ...brief, asked: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) };
+  if (!Object.keys(brief).length) throw new Error(`Nothing to keep in that. Names: ${KEYS.join(", ")}.`);
+  mkdirSync(dirname(join(cwd, BRIEF)), { recursive: true });
+  writeFileSync(join(cwd, BRIEF), `${JSON.stringify(all3, null, 2)}
+`);
+  return { brief: all3, notes: notes2 };
+}
+function wantsOf(b, toHue = () => void 0) {
+  if (!b) return null;
+  const loved = (b.love || []).map((id) => LOOKS.find((l) => l.id === id)).filter(Boolean), all3 = (k2) => [...new Set(loved.flatMap((l) => l.want[k2] || []))];
+  const w2 = { love: loved.map((l) => l.id), makes: all3("makes"), grounds: all3("grounds"), shapes: all3("shapes"), schemes: all3("schemes"), motions: b.motion ? MOVES_LIKED[b.motion][1] : all3("motions"), classes: all3("classes"), tags: all3("tags"), theme: b.theme === "both" ? void 0 : b.theme || (loved.length === 1 && loved[0].want.dark ? "dark" : void 0) };
+  const said = (l) => (l || []).map(hueIn).filter(Boolean).map((x) => x.hue ?? toHue(x.hex)).filter((x) => x !== void 0);
+  w2.hues = said(b.colours);
+  w2.not = said(b.hate);
+  return Object.values(w2).some((v) => Array.isArray(v) ? v.length : v) ? w2 : null;
+}
+function briefText(b) {
+  if (!b) return "";
+  const l = (b.love || []).map((id) => LOOKS.find((x) => x.id === id)).filter(Boolean), kind = USES.find((u) => u.id === b.kind)?.name || b.kindSaid;
+  return [
+    `They told you (${BRIEF}); it wins over anything dealt below:`,
+    b.what && `  what      ${b.what}`,
+    kind && `  kind      ${kind}`,
+    b.who && `  who       ${b.who}`,
+    ...l.flatMap((x) => [`  they love ${x.name.toLowerCase()}. ${x.do}`, `            not this: ${x.lazy}`]),
+    b.love?.includes("surprise") && "  they love to be surprised: take the direction furthest from the usual",
+    b.loveSaid && `            and in their words: ${b.loveSaid.join(", ")}`,
+    b.like && `  they like ${b.like.join("; ")}`,
+    b.motion && `  movement  ${low(MOVES_LIKED[b.motion][0])}`,
+    b.theme && `  theme     ${low(THEMES[b.theme])}`,
+    b.colours && `  colours   ${b.colours.join(", ")}`,
+    b.hate && `  never     ${b.hate.join(", ")}`,
+    b.pages && `  pages     ${b.pages.join(", ")}`,
+    b.have && `  they have ${b.have.map((h) => HAVE[h] || h).join(", ")}`
+  ].filter(Boolean).join("\n");
+}
+function askQuestions(b, about = "") {
+  const left = QUESTIONS.filter((q2) => !b?.[q2.key]?.length), first = missing(b);
+  if (!left.length) return `${briefText(b)}
+
+Everything is answered. Design from this, and do not ask again. To change one: antislop ask save "motion: still"`;
+  const list2 = left.map((q2, i) => `${i + 1}. ${q2.ask}${q2.eg ? ` (For example: ${q2.eg}.)` : ""}${q2.from ? `
+${q2.from().map(([, n], j) => `     ${String.fromCharCode(97 + j)}) ${n}`).join("\n")}` : ""}`).join("\n");
+  return `${b ? `${briefText(b)}
+
+` : ""}${first.length ? `Ask before designing. Send this in one message, in their language, and wait:` : "The needed answers are here. These are still open; ask them only if the work depends on it:"}
+
+${list2}
+
+${guess(about)}Leave out what the project or their message already answers, and say what you took from it. Easier for them: \`antislop ask --out ask.html\` draws every look as a picture to click, and gives one line to send back.
+Then keep the answers. Codes: ${QUESTIONS.filter((q2) => q2.from && q2.key !== "kind").map((q2) => `${q2.key} ${q2.from().map(([k2]) => k2).join("|")}`).join("; ")}.
+  antislop ask save "what: \u2026; kind: ${USES[0].id}; who: \u2026; love: glass, soft; motion: small; theme: light; colours: \u2026; hate: \u2026; pages: home, \u2026; have: photos, data"
+A site they like also goes into: antislop like <site> --for <what they like in it>
+Nobody there to ask? Answer from what you know, mark it (assumed), and say at the end what you assumed.`;
+}
+var BRIEF, LOOKS, MOVES_LIKED, THEMES, HAVE, HUES, QUESTIONS, KEYS, LISTS, ALIAS, lookIds, near, readBrief, missing, hueIn, low, guess;
+var init_ask = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/ask.mjs"() {
+    init_uses();
+    BRIEF = ".antislop/brief.json";
+    LOOKS = [
+      { id: "glass", name: "Glass", say: "you see what is behind, softly", re: /glass|frost|translucen|transparen|blur/, want: { makes: ["glass"], grounds: ["deep", "mid", "black-stage", "console"], shapes: ["smooth", "soft", "pill-and-plate"], tags: ["product", "photo"] }, do: "Something real behind every pane (a photograph, a map, the list that scrolls). Only what floats is glass: bars, sheets, controls.", lazy: "Grey panes with a white border on a purple glow." },
+      { id: "soft", name: "Soft touch", say: "round, gentle, pushed up like a cushion", re: /soft|tactile|touch|cushion|neumorph|rounded|gentle/, want: { makes: ["moulded", "key"], grounds: ["pale", "mid", "white-ink", "daylight", "grey-card"], shapes: ["soft", "smooth"], tags: ["home", "health", "warm"] }, do: "Light from one side everywhere; pressing goes in and springs back. Labels stay dark enough to read.", lazy: "Everything the same pale grey, so nothing looks pressable." },
+      { id: "quiet", name: "Calm and clean", say: "much air, few things, one large picture", re: /quiet|calm|clean|minimal|simple|apple|elegant|premium|luxur/, want: { grounds: ["white-ink", "pale", "daylight"], schemes: ["one", "pair"], motions: ["still", "answers-only", "one-entrance"], tags: ["plain", "product"] }, do: "One subject per screen, shown large. Spend the saved space on the picture and the words.", lazy: "White space with nothing worth looking at in it." },
+      { id: "friendly", name: "Bright and friendly", say: "several clear colours, big round controls", re: /friend|bright|colou?rful|cheer|google|happy|warm/, want: { grounds: ["pale", "two-ground", "white-ink", "daylight"], schemes: ["chord", "full", "neighbours"], shapes: ["smooth", "pill-and-plate", "soft"], tags: ["community", "education", "play"] }, do: "Each colour means one kind of thing. Large targets, short words, small happy answers to a press.", lazy: "Blobs, confetti and people with no faces." },
+      { id: "bold", name: "Loud and bold", say: "huge letters, strong colour, no fear", re: /bold|loud|strong|big|brutal|poster|striking/, want: { grounds: ["field", "two-ground", "black-stage"], makes: ["block", "flat", "lacquer"], shapes: ["square", "thick", "pill-and-plate"], classes: ["display-heavy", "condensed", "grotesk-wide", "serif-heavy", "variable-width", "slab"], tags: ["bold", "sport", "event"] }, do: "One thing is huge and it says something. The rest is small and exact.", lazy: "Flat blocks of colour with one wide heavy font and no picture." },
+      { id: "story", name: "Like a good magazine", say: "fine letters, pictures and words that belong together", re: /magazine|editorial|story|serif|newspaper|journal|classic/, want: { grounds: ["white-ink", "mid", "pale"], makes: ["flat"], shapes: ["square", "eased"], schemes: ["one", "pair", "neighbours"], classes: ["serif-text", "serif-contrast", "serif-heavy", "humanist", "slab", "grotesk"], tags: ["publishing", "read", "culture", "news"] }, do: "Captions, crops and headlines written for these pictures. A real grid with a few brave breaks.", lazy: "Cream paper, a thin serif and one terracotta italic word." },
+      { id: "cinema", name: "Dark, like a cinema", say: "dark room, one thing in the light", re: /dark|cinema|film|night|moody|dramatic|black/, want: { dark: true, grounds: ["black-stage", "deep", "console"], makes: ["lit", "glass", "lacquer"], tags: ["film", "music", "night"] }, do: "The light comes from the subject. Text is off-white and large enough; nothing glows without a source.", lazy: "Black page, neon edges, grid lines and a glowing ball." },
+      { id: "exact", name: "Exact, like a good tool", say: "everything in its place, fast, nothing for show", re: /exact|tool|precise|technical|dense|pro\b|linear|efficien|data/, want: { grounds: ["daylight", "grey-card", "console", "white-ink"], shapes: ["tool", "eased"], makes: ["flat", "key"], motions: ["still", "answers-only"], tags: ["tool", "engineering", "data"] }, do: "Figures line up, keys are shown, the list answers at once.", lazy: "Tiny grey text, mono labels and four equal number cards." },
+      { id: "handmade", name: "Made by hand", say: "paper, ink, drawing, small surprises", re: /hand|craft|draw|illustrat|playful|fun|quirk|paper|organic/, want: { grounds: ["mid", "field", "pale", "two-ground"], shapes: ["eased", "thick", "soft"], makes: ["block", "key", "flat"], tags: ["craft", "play", "kids", "food"] }, do: "One hand draws everything, and it draws this subject\u2019s own things.", lazy: "Wobbly borders and a doodle arrow on an ordinary page." },
+      { id: "pictures", name: "The pictures do the talking", say: "large real photographs, almost no interface", re: /picture|photo|image|visual|immersive|video/, want: { grounds: ["black-stage", "white-ink", "grey-card", "deep"], schemes: ["one", "pair"], makes: ["flat", "glass"], tags: ["photo", "travel", "fashion", "property"] }, do: "Few pictures, very good ones, uncropped where it matters. Words get their own quiet place.", lazy: "A stock photograph under a dark layer with a headline across it." }
+    ];
+    MOVES_LIKED = { still: ["Hardly at all", ["still"]], small: ["Only when I touch something", ["answers-only"]], lively: ["Lively: things arrive and react", ["one-entrance", "answers-only"]], show: ["A show: the page moves as I scroll", ["scrubbed", "one-entrance"]] };
+    THEMES = { light: "Light", dark: "Dark", both: "Both, following the device" };
+    HAVE = { photos: "photographs", product: "the product or screens of it", words: "the text", data: "prices, times or numbers", logo: "a logo", video: "video" };
+    HUES = { red: 25, crimson: 18, brick: 35, orange: 52, terracotta: 40, brown: 55, amber: 75, gold: 88, yellow: 98, lime: 122, olive: 112, green: 148, forest: 150, mint: 165, jade: 172, teal: 195, turquoise: 195, cyan: 210, sky: 232, blue: 255, navy: 262, cobalt: 262, indigo: 278, violet: 298, purple: 305, lavender: 300, lilac: 308, magenta: 330, pink: 352, rose: 8, cherry: 18 };
+    QUESTIONS = [
+      { key: "what", need: true, ask: "What is it called, and what does it do, in one sentence?" },
+      { key: "kind", need: true, ask: "What kind of website is it?", from: () => USES.filter((u) => !["listing", "checkout", "signup", "table", "settings", "done", "pricing"].includes(u.id)).map((u) => [u.id, u.name]).concat([["other", "Something else"]]) },
+      { key: "who", need: true, ask: "Who comes to it, and what is the one thing they come to do?" },
+      { key: "love", need: true, ask: "Which looks do you love? Up to three.", from: () => LOOKS.map((l) => [l.id, `${l.name}: ${l.say}`]).concat([["surprise", "Surprise me"]]) },
+      { key: "like", ask: "One to three sites or apps you like, and what you like in each: colours, letters, shapes, movement, layout or feel?", eg: "Apple for movement, YouTube for layout" },
+      { key: "motion", ask: "How much should it move?", from: () => Object.entries(MOVES_LIKED).map(([k2, [n]]) => [k2, n]) },
+      { key: "theme", ask: "Light or dark?", from: () => Object.entries(THEMES) },
+      { key: "colours", ask: "Any colours you love, or must use?", eg: "our blue #0B5D68" },
+      { key: "hate", ask: "Anything you never want to see: a colour, a look, a trick?", eg: "purple, pop-ups" },
+      { key: "pages", ask: "Which pages should it have?", eg: "home, menu, booking, contact" },
+      { key: "have", ask: "What do you already have?", from: () => Object.entries(HAVE) }
+    ];
+    KEYS = QUESTIONS.map((q2) => q2.key);
+    LISTS = ["love", "have", "pages", "colours", "hate", "like"];
+    ALIAS = { site: "kind", type: "kind", name: "what", about: "what", for: "who", users: "who", looks: "love", look: "love", style: "love", sites: "like", likes: "like", references: "like", movement: "motion", color: "colours", colors: "colours", colour: "colours", never: "hate", avoid: "hate", page: "pages", material: "have", mode: "theme" };
+    lookIds = (l) => [...new Set(l.flatMap((w2) => {
+      const q2 = w2.toLowerCase().trim();
+      if (/surprise|anything|you choose|no idea/.test(q2)) return ["surprise"];
+      const hit = LOOKS.find((x) => x.id === q2 || x.name.toLowerCase() === q2) || LOOKS.find((x) => x.re.test(q2));
+      return hit ? [hit.id] : [];
+    }))].slice(0, 3);
+    near = (map, v) => {
+      const q2 = String(v).toLowerCase().trim();
+      return Object.keys(map).find((k2) => k2 === q2) || Object.keys(map).find((k2) => q2.includes(k2) || String([map[k2]].flat()[0]).toLowerCase() === q2);
+    };
+    readBrief = (cwd = process.cwd()) => {
+      try {
+        const b = JSON.parse(readFileSync(join(cwd, BRIEF), "utf8"));
+        return b && typeof b === "object" ? b : null;
+      } catch {
+        return null;
+      }
+    };
+    missing = (b) => QUESTIONS.filter((q2) => q2.need && !b?.[q2.key]?.length);
+    hueIn = (w2) => {
+      const t2 = w2.toLowerCase();
+      const hex2 = /#([\da-f]{6}|[\da-f]{3})\b/i.exec(t2);
+      if (hex2) return { hex: hex2[0] };
+      const k2 = Object.keys(HUES).find((n) => new RegExp(`\\b${n}`).test(t2));
+      return k2 ? { hue: HUES[k2] } : null;
+    };
+    low = (s) => s[0].toLowerCase() + s.slice(1);
+    guess = (about) => {
+      const u = about && useOf(about);
+      return u ? `It sounds like this is a ${u.name.toLowerCase()}. Say so in question 2 and let them correct you.
+${u.study.length ? `Offer for question 5: ${u.study.join(", ")}.
+` : ""}
+` : "";
+    };
+  }
+});
 
 // skills/anti-slop-design-pro/scripts/lib/voices.mjs
 function fontUrl(voice) {
@@ -374,179 +1007,6 @@ var init_voices = __esm({
   }
 });
 
-// skills/anti-slop-design-pro/scripts/lib/color.mjs
-function oklchToRgbRaw({ l, c, h }) {
-  const a = c * Math.cos(h * Math.PI / 180);
-  const b = c * Math.sin(h * Math.PI / 180);
-  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const M2 = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    4.0767416621 * L - 3.3077115913 * M2 + 0.2309699292 * S,
-    -1.2684380046 * L + 2.6097574011 * M2 - 0.3413193965 * S,
-    -0.0041960863 * L - 0.7034186147 * M2 + 1.707614701 * S
-  ];
-}
-function oklchToRgb({ l, c, h }) {
-  let raw = oklchToRgbRaw({ l, c, h });
-  if (!inGamut(raw)) {
-    let lo = 0;
-    let hi2 = c;
-    for (let i = 0; i < 24; i++) {
-      const mid = (lo + hi2) / 2;
-      if (inGamut(oklchToRgbRaw({ l, c: mid, h }))) lo = mid;
-      else hi2 = mid;
-    }
-    raw = oklchToRgbRaw({ l, c: lo, h });
-  }
-  return raw.map((v) => toGam(clamp(v)));
-}
-function rgbToOklch([r, g, b]) {
-  const [R2, G, B2] = [toLin(r), toLin(g), toLin(b)];
-  const L = Math.cbrt(0.4122214708 * R2 + 0.5363325363 * G + 0.0514459929 * B2);
-  const M2 = Math.cbrt(0.2119034982 * R2 + 0.6806995451 * G + 0.1073969566 * B2);
-  const S = Math.cbrt(0.0883024619 * R2 + 0.2817188376 * G + 0.6299787005 * B2);
-  const l = 0.2104542553 * L + 0.793617785 * M2 - 0.0040720468 * S;
-  const a = 1.9779984951 * L - 2.428592205 * M2 + 0.4505937099 * S;
-  const bb = 0.0259040371 * L + 0.7827717662 * M2 - 0.808675766 * S;
-  const c = Math.hypot(a, bb);
-  let h = Math.atan2(bb, a) * 180 / Math.PI;
-  if (h < 0) h += 360;
-  return { l, c, h: c < 2e-3 ? 0 : h };
-}
-function luminance([r, g, b]) {
-  return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
-}
-function contrast(a, b) {
-  const x = luminance(typeof a === "string" ? parse2(a).rgb : a);
-  const y = luminance(typeof b === "string" ? parse2(b).rgb : b);
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}
-function parse2(input) {
-  if (!input) return null;
-  const s = String(input).trim().toLowerCase();
-  if (NAMED[s]) return parse2(NAMED[s]);
-  let m = /^#([0-9a-f]{3,8})$/.exec(s);
-  if (m) {
-    let x = m[1];
-    if (x.length === 3 || x.length === 4) x = [...x].map((c) => c + c).join("");
-    if (x.length !== 6 && x.length !== 8) return null;
-    return {
-      rgb: [0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16) / 255),
-      a: x.length === 8 ? parseInt(x.slice(6), 16) / 255 : 1
-    };
-  }
-  m = /^(rgba?|hsla?|oklch|oklab)\(([^)]+)\)$/.exec(s);
-  if (!m) return null;
-  const parts = m[2].replace(/\//g, " ").split(/[\s,]+/).filter(Boolean);
-  if (parts.length < 3 || parts.slice(0, 3).some((p2) => p2 !== "none" && Number.isNaN(parseFloat(p2)))) return null;
-  const p = parts.map((x) => x === "none" ? "0" : x);
-  const a = p[3] === void 0 ? 1 : num(p[3]);
-  if (m[1].startsWith("rgb")) return { rgb: p.slice(0, 3).map((v) => clamp(num(v, 255) / 255)), a };
-  if (m[1].startsWith("hsl")) {
-    const h = (parseFloat(p[0]) % 360 + 360) % 360;
-    const sat = parseFloat(p[1]) / 100;
-    const l = parseFloat(p[2]) / 100;
-    const f3 = (n) => {
-      const k2 = (n + h / 30) % 12;
-      return l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k2 - 3, 9 - k2, 1));
-    };
-    return { rgb: [f3(0), f3(8), f3(4)], a };
-  }
-  if (m[1] === "oklch") return { rgb: oklchToRgb({ l: num(p[0]), c: num(p[1], 0.4), h: parseFloat(p[2]) }), a };
-  const A = num(p[1], 0.4);
-  const B2 = num(p[2], 0.4);
-  return {
-    rgb: oklchToRgb({ l: num(p[0]), c: Math.hypot(A, B2), h: (Math.atan2(B2, A) * 180 / Math.PI + 360) % 360 }),
-    a
-  };
-}
-function solve(color, bgHex, target, dir) {
-  const bg = parse2(bgHex).rgb;
-  const ok2 = (l) => {
-    const rgb = oklchToRgb({ ...color, l });
-    return contrast(rgb.map((v) => Math.round(v * 255) / 255), bg) >= target;
-  };
-  if (ok2(color.l) && !dir) return { ...color };
-  let best2 = null;
-  for (const sign of dir ? [dir] : [-1, 1]) {
-    for (let step = 0; step <= 200; step++) {
-      const l = color.l + sign * step * 5e-3;
-      if (l < 0 || l > 1) break;
-      if (ok2(l)) {
-        if (best2 === null || Math.abs(l - color.l) < Math.abs(best2 - color.l)) best2 = l;
-        break;
-      }
-    }
-  }
-  return best2 === null ? null : { ...color, l: best2 };
-}
-function hueName(h) {
-  const t2 = [
-    [12, "pink-red"],
-    [35, "red"],
-    [55, "clay / orange"],
-    [80, "amber"],
-    [108, "yellow"],
-    [132, "lime"],
-    [158, "green"],
-    [185, "jade"],
-    [212, "teal / cyan"],
-    [245, "sky blue"],
-    [272, "blue"],
-    [292, "indigo"],
-    [318, "violet / purple"],
-    [345, "magenta"],
-    [361, "pink-red"]
-  ];
-  return t2.find(([max]) => h < max)[1];
-}
-var clamp, toLin, toGam, inGamut, toHex, hex, NAMED, num, lch, hueDist;
-var init_color = __esm({
-  "skills/anti-slop-design-pro/scripts/lib/color.mjs"() {
-    clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-    toLin = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    toGam = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
-    inGamut = (rgb) => rgb.every((v) => v >= -5e-4 && v <= 1.0005);
-    toHex = (rgb) => "#" + rgb.map((v) => Math.round(clamp(v) * 255).toString(16).padStart(2, "0")).join("");
-    hex = (lch2) => toHex(oklchToRgb(lch2));
-    NAMED = {
-      black: "#000000",
-      white: "#ffffff",
-      red: "#ff0000",
-      blue: "#0000ff",
-      green: "#008000",
-      purple: "#800080",
-      violet: "#ee82ee",
-      indigo: "#4b0082",
-      gray: "#808080",
-      grey: "#808080",
-      orange: "#ffa500",
-      yellow: "#ffff00",
-      beige: "#f5f5dc",
-      ivory: "#fffff0",
-      cream: "#fffdd0",
-      linen: "#faf0e6",
-      navy: "#000080",
-      teal: "#008080",
-      hotpink: "#ff69b4",
-      cyan: "#00ffff",
-      magenta: "#ff00ff",
-      lime: "#00ff00",
-      silver: "#c0c0c0"
-    };
-    num = (s, scale = 1) => s.endsWith("%") ? parseFloat(s) / 100 * scale : parseFloat(s);
-    lch = (css) => {
-      const p = parse2(css);
-      return p && rgbToOklch(p.rgb);
-    };
-    hueDist = (a, b) => {
-      const d = Math.abs(a - b) % 360;
-      return d > 180 ? 360 - d : d;
-    };
-  }
-});
-
 // skills/anti-slop-design-pro/scripts/lib/grounds.mjs
 function palette(ground, hue, accentHue) {
   const raw = ground.make(hue, accentHue);
@@ -706,13 +1166,13 @@ var init_grounds = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/designmd.mjs
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
 function yaml(text2, odd = []) {
   const root = {}, stack2 = [[-1, root]];
   for (const raw of text2.split(/\r?\n/)) {
     if (!raw.trim() || /^\s*#/.test(raw)) continue;
-    const at3 = raw.search(/\S/), line2 = raw.trim();
-    while (stack2.at(-1)[0] >= at3) stack2.pop();
+    const at4 = raw.search(/\S/), line2 = raw.trim();
+    while (stack2.at(-1)[0] >= at4) stack2.pop();
     const top = stack2.at(-1)[1];
     if (line2.startsWith("- ")) {
       const list2 = stack2.at(-1)[2] ||= [];
@@ -729,7 +1189,7 @@ function yaml(text2, odd = []) {
     if (m[2] === void 0 || /^#/.test(m[2])) {
       const o = {};
       top[k2] = o;
-      stack2.push([at3, o]);
+      stack2.push([at4, o]);
     } else if (/^[{[|>&*]/.test(m[2])) odd.push(line2.slice(0, 60));
     else top[k2] = bare(m[2]);
   }
@@ -789,17 +1249,17 @@ function fromDesign(text2, from = "DESIGN.md") {
     const p = String(f3?.fam || "system-ui").split(",").map((x) => x.trim().replace(/^["']|["']$/g, ""));
     return { family: p[0], fallback: p.slice(1).join(", ") || "sans-serif" };
   }, big = head?.size || 40, b = body?.size || 16, lh = head?.lh ? /[a-z]/.test(head.lh) ? px(head.lh) / big : +head.lh : 1.1;
-  const flat = (o) => Object.entries(o || {}).filter(([, v]) => typeof real(v) !== "object").map(([k2, v]) => [k2, px(real(v), 0)]), r = flat(t2.rounded), at3 = (l, ...n) => {
+  const flat = (o) => Object.entries(o || {}).filter(([, v]) => typeof real(v) !== "object").map(([k2, v]) => [k2, px(real(v), 0)]), r = flat(t2.rounded), at4 = (l, ...n) => {
     for (const x of n) {
       const h = l.find(([k2]) => x.test(k2));
       if (h) return h[1];
     }
     return null;
   }, btn = Object.entries(t2.components || {}).find(([k2]) => /^button/i.test(k2))?.[1];
-  const mo = Object.values(t2.motion || {}).filter((v) => v && typeof v === "object").map((v) => [parseFloat(real(v.duration)) || 0, real(v.timingFunction)]).filter(([d]) => d).sort((a, b2) => a[0] - b2[0]), name = t2.name || "This project";
+  const mo = Object.values(t2.motion || {}).filter((v) => v && typeof v === "object").map((v) => [parseFloat(real(v.duration)) || 0, real(v.timingFunction)]).filter(([d]) => d).sort((a, b2) => a[0] - b2[0]), name2 = t2.name || "This project";
   return {
-    id: String(name).toLowerCase().replace(/[^a-z\d]+/g, "-").replace(/^-|-$/g, "") || "design",
-    name: `${name}, from ${from}`,
+    id: String(name2).toLowerCase().replace(/[^a-z\d]+/g, "-").replace(/^-|-$/g, "") || "design",
+    name: `${name2}, from ${from}`,
     says: t2.description || `The design this project already has, in ${from}`,
     modes: ["persuade", "operate", "read", "experience"],
     light,
@@ -808,7 +1268,7 @@ function fromDesign(text2, from = "DESIGN.md") {
     body: face(body),
     set: { weight: head?.weight || 600, tracking: /em$/.test(head?.tr || "") && !/rem$/.test(head.tr) ? head.tr : `${+(px(head?.tr, 0) / big).toFixed(3)}em`, leading: +Math.max(0.9, Math.min(1.4, lh || 1.1)).toFixed(2) },
     text: [rem(faces.find((f3) => /small|caption|label/i.test(f3.k))?.size || Math.max(12, b - 2)), rem(b), rem(Math.round(b * 1.35)), `clamp(${rem(Math.min(big, 26))}, ${(big * 0.6 / 14.4).toFixed(1)}vw, ${rem(Math.max(24, big * 0.6))})`, `clamp(${rem(Math.min(big, small?.size || 40))}, ${(big / 14.4).toFixed(1)}vw, ${rem(big)})`],
-    shape: { id: `from ${from}`, r1: `${(btn && px(real(btn.rounded), null)) ?? at3(r, /^(?:control|button)$/, /^(?:md|medium|base|default)$/, /^(?:sm|small)$/) ?? r[0]?.[1] ?? 4}px`, r2: `${at3(r, /^(?:plate|card|panel)$/, /^(?:lg|large)$/, /^(?:md|medium)$/) ?? r.at(-1)?.[1] ?? 0}px`, border: "1px", base: 4 },
+    shape: { id: `from ${from}`, r1: `${(btn && px(real(btn.rounded), null)) ?? at4(r, /^(?:control|button)$/, /^(?:md|medium|base|default)$/, /^(?:sm|small)$/) ?? r[0]?.[1] ?? 4}px`, r2: `${at4(r, /^(?:plate|card|panel)$/, /^(?:lg|large)$/, /^(?:md|medium)$/) ?? r.at(-1)?.[1] ?? 0}px`, border: "1px", base: 4 },
     motion: { press: mo[0]?.[0] || 120, small: mo[1]?.[0] || mo[0]?.[0] || 160, panel: mo.at(-1)?.[0] || 260, out: mo.find(([, c]) => c)?.[1] || "cubic-bezier(0.23, 1, 0.32, 1)", move: "cubic-bezier(0.4, 0, 0.2, 1)", spring: [450, 1] },
     known: `its own ${from}. Read all of it before drawing: the words in it settle what the numbers cannot`,
     lazy: "the right tokens on a page that ignores what the file says in words",
@@ -821,7 +1281,7 @@ function fromDesign(text2, from = "DESIGN.md") {
 }
 function designHere(file = "DESIGN.md") {
   try {
-    return existsSync(file) && fromDesign(readFileSync(file, "utf8"), file) ? file : void 0;
+    return existsSync2(file) && fromDesign(readFileSync2(file, "utf8"), file) ? file : void 0;
   } catch {
     return void 0;
   }
@@ -844,14 +1304,14 @@ var init_designmd = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/houses.mjs
-import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
+import { existsSync as existsSync3, readFileSync as readFileSync3 } from "node:fs";
 function spring(k2, z, n = 22) {
   const w2 = Math.sqrt(k2), end = (z < 1 ? 5.4 / z : 7.2) / w2, wd = Math.sqrt(Math.max(0, 1 - z * z));
-  const at3 = (s) => {
+  const at4 = (s) => {
     const t2 = w2 * s;
     return z < 1 ? 1 - Math.exp(-z * t2) * (Math.cos(wd * t2) + z / wd * Math.sin(wd * t2)) : 1 - Math.exp(-t2) * (1 + t2);
   };
-  const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at3(end * i / n).toFixed(3));
+  const pts = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +at4(end * i / n).toFixed(3));
   return { curve: `linear(${pts.join(", ")})`, ms: Math.round(end * 1e3 / 10) * 10 };
 }
 function houseIn(text2) {
@@ -864,9 +1324,9 @@ function houseIn(text2) {
 function house(id) {
   const q2 = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q2) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q2));
   if (hit) return hit;
-  for (const p of [String(id), `.antislop/houses/${q2}.json`]) if (/\.json$/.test(p) && existsSync2(p)) return JSON.parse(readFileSync2(p, "utf8"));
-  if (/\.md$/i.test(String(id)) && existsSync2(String(id))) {
-    const h = fromDesign(readFileSync2(String(id), "utf8"), String(id).split(/[\\/]/).pop());
+  for (const p of [String(id), `.antislop/houses/${q2}.json`]) if (/\.json$/.test(p) && existsSync3(p)) return JSON.parse(readFileSync3(p, "utf8"));
+  if (/\.md$/i.test(String(id)) && existsSync3(String(id))) {
+    const h = fromDesign(readFileSync3(String(id), "utf8"), String(id).split(/[\\/]/).pop());
     if (h) return h;
     throw new Error(`${id} names no colours, so there is nothing to wear.`);
   }
@@ -1168,20 +1628,20 @@ function firstRead(m) {
   const seen = /* @__PURE__ */ new Set(), list2 = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
   return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list2.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
 }
-function stranger(desk, phone, plain) {
+function stranger(desk, phone, plain2) {
   const d = firstRead(desk), p = firstRead(phone), out = { desktop: { loud: d.loud, acts: d.acts }, phone: { loud: p.loud, acts: p.acts } };
-  if (!plain) return out;
+  if (!plain2) return out;
   const later = (m, fact) => {
     const hit = m.texts.filter((t2) => t2.y >= m.H).sort((a, b) => a.y - b.y).find((t2) => says(t2.t, fact));
     if (hit) return `${(hit.y / m.H).toFixed(1).replace(".0", "")} screens down`;
     return says(m.texts.map((t2) => t2.t).join(" "), fact) ? "in pieces further down" : "nowhere on the page";
   };
-  out.facts = factsIn(plain).map((fact) => ({ fact, desktop: says(d.all, fact) ? "yes" : later(desk, fact), phone: says(p.all, fact) ? "yes" : later(phone, fact) }));
+  out.facts = factsIn(plain2).map((fact) => ({ fact, desktop: says(d.all, fact) ? "yes" : later(desk, fact), phone: says(p.all, fact) ? "yes" : later(phone, fact) }));
   return out;
 }
 function strangerText(s) {
-  const view = (name, v) => `  ${name}: ${v.loud.map((x) => `${x.size} \u201C${x.t.length > 90 ? `${x.t.slice(0, 88)}\u2026` : x.t}\u201D`).join("  >  ") || "no text at all"}${v.acts.length ? `
-  ${" ".repeat(name.length)}  to press: ${v.acts.map((a) => `\u201C${a}\u201D`).join(", ")}` : ""}`;
+  const view = (name2, v) => `  ${name2}: ${v.loud.map((x) => `${x.size} \u201C${x.t.length > 90 ? `${x.t.slice(0, 88)}\u2026` : x.t}\u201D`).join("  >  ") || "no text at all"}${v.acts.length ? `
+  ${" ".repeat(name2.length)}  to press: ${v.acts.map((a) => `\u201C${a}\u201D`).join(", ")}` : ""}`;
   const miss = s.facts?.filter((f3) => f3.desktop !== "yes" || f3.phone !== "yes") || [];
   return `A stranger\u2019s first screen, loudest first. Read only this: what is it, for whom, what do I do?
 ${view("desktop", s.desktop)}
@@ -1199,7 +1659,7 @@ var init_stranger = __esm({
     figures = (s) => (fold(s).replace(/(\d)[,\u00a0\u202f ](?=\d{2,3}\b)/g, "$1").match(/\d+(?:[.:]\d+)?/g) || []).concat((fold(s).match(/[a-z]+/g) || []).map((w2) => NUM[w2]).filter(Boolean));
     wordsOf = (s) => [...new Set((fold(s).match(/[\p{L}]{3,}/gu) || []).filter((w2) => !STOP.has(w2) && !NUM[w2]))];
     stem = (w2) => w2.length > 5 ? w2.slice(0, Math.max(4, w2.length - 3)) : w2.replace(/s$/, "");
-    factsIn = (plain) => plain.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|#+)\s*/, "").trim()).filter((l) => l && figures(l).length + wordsOf(l).length);
+    factsIn = (plain2) => plain2.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|#+)\s*/, "").trim()).filter((l) => l && figures(l).length + wordsOf(l).length);
     clean = (t2) => t2.replace(/\s+/g, " ").trim();
   }
 });
@@ -1443,8 +1903,8 @@ function lintSwift(src, hit) {
     hit("swift-unnamed-button", i, (/systemName:\s*("[^"]*"|\w+)/.exec(rest) || [])[1]);
   });
   on("swift-tap-gesture", /\.onTapGesture\s*(?:\(\s*\)\s*)?\{/g, (m, i) => {
-    const near2 = s.slice(i, Math.min(s.length, close(s, i + m[0].length - 1) + 500));
-    return !/^\s*\{?[^{}]*(?:resignFirstResponder|[fF]ocus\w*\s*=\s*(?:nil|false))/.test(s.slice(i + m[0].length)) && !/accessibility(?:AddTraits|Action|Hidden|Element)/.test(near2) && !/accessibility(?:AddTraits|Action|Hidden)/.test(s.slice(Math.max(0, i - 400), i));
+    const near3 = s.slice(i, Math.min(s.length, close(s, i + m[0].length - 1) + 500));
+    return !/^\s*\{?[^{}]*(?:resignFirstResponder|[fF]ocus\w*\s*=\s*(?:nil|false))/.test(s.slice(i + m[0].length)) && !/accessibility(?:AddTraits|Action|Hidden|Element)/.test(near3) && !/accessibility(?:AddTraits|Action|Hidden)/.test(s.slice(Math.max(0, i - 400), i));
   });
 }
 var blank, each2;
@@ -1458,8 +1918,8 @@ var init_swift = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/lint.mjs
-function split(src, name) {
-  if (/\.(css|scss|less)$/i.test(name)) return { css: src, markup: blank2(src), script: blank2(src) };
+function split(src, name2) {
+  if (/\.(css|scss|less)$/i.test(name2)) return { css: src, markup: blank2(src), script: blank2(src) };
   let css = blank2(src), script = blank2(src), markup = src;
   const put = (s, i, t2) => s.slice(0, i) + t2 + s.slice(i + t2.length);
   markup = markup.replace(/<!--[\s\S]*?-->/g, blank2);
@@ -1467,7 +1927,7 @@ function split(src, name) {
     css = put(css, i + a.length, b);
     return blank2(m);
   });
-  if (/\.[jt]sx$/i.test(name)) {
+  if (/\.[jt]sx$/i.test(name2)) {
     script = markup;
     markup = markup.replace(/\/\*[\s\S]*?\*\//g, blank2).replace(/^\s*\/\/.*$/gm, blank2);
   } else {
@@ -1475,7 +1935,7 @@ function split(src, name) {
       script = put(script, i + a.length, b);
       return a + blank2(b) + c;
     });
-    if (/\.astro$/i.test(name)) markup = markup.replace(/^---[\s\S]*?\n---/, blank2);
+    if (/\.astro$/i.test(name2)) markup = markup.replace(/^---[\s\S]*?\n---/, blank2);
   }
   for (const m of markup.matchAll(/\sstyle\s*=\s*"([^"]*)"/gi)) css = put(css, m.index, `x{${m[1]}}`.padEnd(m[0].length).slice(0, m[0].length));
   return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank2), markup, script };
@@ -1485,9 +1945,9 @@ function tags(markup) {
   const re2 = /<(\/?)([A-Za-z][\w.:-]*)((?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^<>"'{}])*?)(\/?)>/g;
   let m;
   while (m = re2.exec(markup)) {
-    const [, close2, name, attrs, self2] = m;
+    const [, close2, name2, attrs, self2] = m;
     if (close2) {
-      for (let i = stack2.length - 1; i >= 0; i--) if (stack2[i].name === name) {
+      for (let i = stack2.length - 1; i >= 0; i--) if (stack2[i].name === name2) {
         while (stack2.length > i) {
           const t3 = stack2.pop();
           t3.end = m.index;
@@ -1497,10 +1957,10 @@ function tags(markup) {
       continue;
     }
     const cls = /\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^]*?)\}(?=\s|$))/.exec(attrs);
-    const t2 = { name, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
+    const t2 = { name: name2, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
     if (t2.parent) t2.parent.kids.push(t2);
     out.push(t2);
-    if (!self2 && !VOID.has(name.toLowerCase())) stack2.push(t2);
+    if (!self2 && !VOID.has(name2.toLowerCase())) stack2.push(t2);
   }
   while (stack2.length) stack2.pop().end = markup.length;
   for (const t2 of out) t2.text = textOf(markup.slice(t2.start, t2.end));
@@ -1539,8 +1999,8 @@ function cssRules(css) {
   }
   return out;
 }
-function lintSource(src, name = "input.html", opts = {}) {
-  const at3 = lineAt(src);
+function lintSource(src, name2 = "input.html", opts = {}) {
+  const at4 = lineAt(src);
   const found = /* @__PURE__ */ new Map();
   const hit = (id, index, sample) => {
     if (!RULE[id]) throw new Error(`unknown rule ${id}`);
@@ -1549,29 +2009,29 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (f3) {
       f3.count++;
       if (s && f3.samples.length < 3 && !f3.samples.includes(s)) f3.samples.push(s);
-    } else found.set(id, { id, line: at3(index), count: 1, samples: s ? [s] : [] });
+    } else found.set(id, { id, line: at4(index), count: 1, samples: s ? [s] : [] });
   };
-  if (/\.swift$/i.test(name)) {
+  if (/\.swift$/i.test(name2)) {
     lintSwift(src, hit);
-    return finish([...found.values()], src, at3, opts.config);
+    return finish([...found.values()], src, at4, opts.config);
   }
-  const { css, markup, script } = split(src, name);
-  const T2 = tags(markup);
+  const { css, markup, script } = split(src, name2);
+  const T3 = tags(markup);
   const rules = cssRules(css);
   const vars = {};
   for (const r of rules) for (const m of r.body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)) vars[m[1]] ??= m[2].trim();
-  const resolve9 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k2, d) => resolve9(vars[k2] ?? d ?? "", n + 1)) : v || "";
+  const resolve10 = (v, n = 0) => v && n < 6 ? v.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*))?\)/g, (_, k2, d) => resolve10(vars[k2] ?? d ?? "", n + 1)) : v || "";
   const isDoc = /<html\b|<!doctype/i.test(markup);
-  const cls = T2.filter((t2) => t2.cls);
+  const cls = T3.filter((t2) => t2.cls);
   for (const r of rules) {
-    const bg = resolve9(decl(r.body, "background(?:-image)?"));
+    const bg = resolve10(decl(r.body, "background(?:-image)?"));
     if (/gradient\(/i.test(bg)) {
       const violet2 = colours2(bg).filter(isAiViolet);
       if (violet2.length && colours2(bg).length > 1) hit("ai-gradient", r.at, `${r.sel} ${bg}`);
       if (/(?:-webkit-)?background-clip\s*:\s*text/i.test(r.body)) hit("gradient-text", r.at, r.sel);
     }
     if (/radial-gradient\([^;]*(?:transparent|\/\s*0%?\)|,\s*0\))/i.test(bg) && colours2(bg).some((c) => c.c > 0.09) && !hardEdge(bg) && !/text|btn|button/i.test(r.sel)) hit("glow-orb", r.at, r.sel);
-    const sh3 = resolve9(decl(r.body, "box-shadow"));
+    const sh3 = resolve10(decl(r.body, "box-shadow"));
     if (sh3) {
       for (const part of layers(sh3)) {
         const px3 = (bare2(part).match(/-?\d*\.?\d+(?:px|rem|em)?/g) || []).map(parseFloat);
@@ -1585,12 +2045,12 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (/backdrop-filter\s*:[^;]*blur/i.test(r.body) && /card|panel|tile|feature|glass|box/i.test(r.sel)) hit("glass-card", r.at, r.sel);
     const side = /border-(?:left|right|inline-start|inline-end)\s*:\s*(\d+)px\s+solid\s+([^;]+)/i.exec(r.body);
     if (side && +side[1] >= 3 && +side[1] <= 12 && !/blockquote|quote|\btr\b|\btd\b|event|role="?alert/i.test(r.sel)) {
-      const c = colours2(resolve9(side[2]))[0];
+      const c = colours2(resolve10(side[2]))[0];
       if (!c || c.c > 0.05) hit("side-stripe", r.at, r.sel);
     }
-    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve9(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
+    if ((bg.match(/linear-gradient|radial-gradient/g) || []).length && /background-size\s*:\s*(?:[1-9]|[1-7]\d)px|\/\s*(?:[1-9]|[1-7]\d)px\s+(?:[1-9]|[1-7]\d)px/.test(resolve10(r.body)) && /1px|2px/.test(bg) && !/btn|button|grab|handle|input|check/i.test(r.sel)) hit("grid-backdrop", r.at, r.sel);
     if (/feTurbulence|(?:grain|noise)[\w-]*\.(?:png|svg|webp|jpe?g)/i.test(r.body)) hit("paper-grain", r.at, r.sel);
-    const ff = resolve9(decl(r.body, "font-family") || decl(r.body, "font") || "");
+    const ff = resolve10(decl(r.body, "font-family") || decl(r.body, "font") || "");
     if (ff && /^(?:|.*[\s,>])(?:h1|h2)\b|display|headline|hero-title|\.h1\b/i.test(r.sel)) faceCheck(ff, r.at, r.sel);
     const tr = decl(r.body, "transition(?:-property)?");
     if (tr && /(?:^|,|\s)all(?:\s|,|$)/.test(tr)) hit("transition-all", r.at, r.sel);
@@ -1615,17 +2075,17 @@ function lintSource(src, name = "input.html", opts = {}) {
   const headed = rules.some((r) => /(?:^|[\s,])h1\b|display|headline/i.test(r.sel) && /font-family|(?:^|[;\s])font\s*:/i.test(r.body));
   if (!headed) {
     const body = rules.find((r) => /(?:^|[\s,])(?:body|html|:root)\b/.test(r.sel) && /font(?:-family)?\s*:/.test(r.body));
-    if (body) faceCheck(resolve9(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
+    if (body) faceCheck(resolve10(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
   }
-  for (const [k2, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k2)) faceCheck(resolve9(v), src.indexOf(k2), k2);
+  for (const [k2, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k2)) faceCheck(resolve10(v), src.indexOf(k2), k2);
   for (const m of (script + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
     const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
     if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
   }
-  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve9(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve9(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
+  const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve10(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve10(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
   if (pageBg && isCream(pageBg)) {
     const clay = colours2(Object.values(vars).join(" ") + rules.map((r) => decl(r.body, "background(?:-color)?") || "").join(" ")).some(isClay);
-    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve9(decl(r.body, "font-family") || decl(r.body, "font") || "")));
+    const serif = rules.some((r) => /(?:^|[\s,])h1|display|headline/i.test(r.sel) && /(?<!sans-)\bserif\b/i.test(resolve10(decl(r.body, "font-family") || decl(r.body, "font") || "")));
     if (clay && serif) hit("cream-serif-clay", 0, "cream page, serif headings, clay accent");
   }
   for (const t2 of cls) {
@@ -1647,7 +2107,7 @@ function lintSource(src, name = "input.html", opts = {}) {
   }
   const isIcon = (t2) => /^(?:svg|i|img)$/i.test(t2.name) || /icon/i.test(t2.name + t2.cls) || t2.text && [...t2.text].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(t2.text);
   const headed3 = (t2) => t2.kids.find((k2) => /^h[3-5]$/i.test(k2.name));
-  for (const p of T2) {
+  for (const p of T3) {
     const cards = p.kids.filter((k2) => headed3(k2) && k2.kids.some((x) => /^p$/i.test(x.name)) && k2.text.length < 260 && !/^t[rdh]$/i.test(k2.name));
     if (cards.length === 3 || cards.length === 6) {
       const iconed = cards.filter((k2) => k2.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.some(isIcon)));
@@ -1655,7 +2115,7 @@ function lintSource(src, name = "input.html", opts = {}) {
     }
     if (/\{[^{}]*\.map\(/.test(markup.slice(p.start, Math.min(p.end, p.start + 400))) && /grid-cols-3|repeat\(3/.test(p.cls + (/style=\{?[^>]*/.exec(p.attrs) || "")) && p.kids.some((k2) => headed3(k2) && k2.kids.slice(0, 2).some((x) => isIcon(x) || x.kids.length))) hit("card-trio", p.at, p.cls);
   }
-  for (const t2 of T2) {
+  for (const t2 of T3) {
     if (!isIcon(t2) || !t2.parent || t2.parent.kids.length !== 1) continue;
     const box = t2.parent.cls;
     if (/\brounded/.test(box) && /\bbg-/.test(box) && /\b(?:w|size|h)-(?:8|9|10|11|12|14|16)\b/.test(box)) hit("icon-tile", t2.parent.at, box);
@@ -1665,12 +2125,12 @@ function lintSource(src, name = "input.html", opts = {}) {
       if (r && /border-radius/.test(r.body) && /background/.test(r.body)) hit("icon-tile", t2.parent.at, `.${cl}`);
     }
   }
-  const h1 = T2.find((t2) => /^h1$/i.test(t2.name));
+  const h1 = T3.find((t2) => /^h1$/i.test(t2.name));
   const caps = (t2) => {
     if (/\buppercase\b/.test(t2.cls) && /\btracking-(?:wide|wider|widest|\[)/.test(t2.cls)) return true;
     return t2.cls && t2.cls.split(/\s+/).some((c) => /^[\w-]+$/.test(c) && rules.some((r) => r.sel.split(",").some((s) => s.trim().endsWith(`.${c}`)) && /text-transform\s*:\s*uppercase/i.test(r.body) && /letter-spacing\s*:\s*(?:0?\.(?:0[4-9]|[1-9])\d*em|[1-9]\d*(?:\.\d+)?px)/i.test(r.body)));
   };
-  for (const t2 of T2) {
+  for (const t2 of T3) {
     if (!/^h[1-3]$/i.test(t2.name) || !t2.parent) continue;
     const sib = t2.parent.kids, i = sib.indexOf(t2), prev = sib[i - 1];
     if (prev && !/^h\d|nav|img|svg|a|button|time|figure$/i.test(prev.name) && prev.text && prev.text.length <= 48 && prev.end < t2.at) {
@@ -1689,36 +2149,36 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (isTwoBeat(t2.text)) hit("two-beat-heading", t2.at, t2.text);
     if (/^h[1-6]$/i.test(t2.name) && leadsWithEmoji(t2.text)) hit("emoji-icon", t2.at, t2.text);
   }
-  const nums = T2.filter((t2) => t2.kids.length === 0 && isFalseNumber(t2.text));
+  const nums = T3.filter((t2) => t2.kids.length === 0 && isFalseNumber(t2.text));
   if (new Set(nums.map((t2) => t2.text)).size >= 2) nums.forEach((t2) => hit("false-numbering", t2.at, t2.text));
-  if (T2.filter((t2) => t2.kids.length === 0 && caps(t2)).length >= 3) {
-    const c = T2.filter((t2) => t2.kids.length === 0 && caps(t2));
+  if (T3.filter((t2) => t2.kids.length === 0 && caps(t2)).length >= 3) {
+    const c = T3.filter((t2) => t2.kids.length === 0 && caps(t2));
     c.forEach((t2) => hit("tracked-caps", t2.at, t2.text));
   }
-  const cta = T2.filter((t2) => /^(?:a|button|Link|Button)$/.test(t2.name));
+  const cta = T3.filter((t2) => /^(?:a|button|Link|Button)$/.test(t2.name));
   const stock = cta.filter((t2) => isStockCta(t2.text));
   if (new Set(stock.map((t2) => t2.text.toLowerCase().replace(/\W+$/, ""))).size >= 2) stock.forEach((t2) => hit("two-cta", t2.at, t2.text));
   const arrows = cta.filter((t2) => hasGluedArrow(t2.text) && t2.text.length > 2);
   if (arrows.length >= 2) arrows.forEach((t2) => hit("glued-arrow", t2.at, t2.text));
-  const leaf = T2.filter((t2) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t2.name) && t2.text && !t2.kids.some((k2) => /^(?:p|div|ul|li|section|h\d)$/i.test(k2.name)));
-  const dots = leaf.filter((t2) => dotChain(t2.text) && !(t2.parent && leaf.includes(t2.parent) && dotChain(t2.parent.text)));
-  dots.forEach((t2) => hit("dot-meta", t2.at, t2.text));
+  const leaf = T3.filter((t2) => /^(?:p|span|div|li|small|footer|figcaption|a)$/i.test(t2.name) && t2.text && !t2.kids.some((k2) => /^(?:p|div|ul|li|section|h\d)$/i.test(k2.name)));
+  const dots2 = leaf.filter((t2) => dotChain(t2.text) && !(t2.parent && leaf.includes(t2.parent) && dotChain(t2.parent.text)));
+  dots2.forEach((t2) => hit("dot-meta", t2.at, t2.text));
   for (const t2 of leaf) {
     const s = t2.text;
     if (hasSparkle(s) || /^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, s);
     if (t2.kids.length === 0 && [...s].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(s) && !/[©®™↗→←✓✕]/.test(s)) hit("emoji-icon", t2.at, s);
   }
-  for (const t2 of T2) if (/^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, `<${t2.name}>`);
+  for (const t2 of T3) if (/^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, `<${t2.name}>`);
   const reveal = [...markup.matchAll(/data-aos\b|whileInView|\b(?:fade-?up|fade-in-up|reveal|animate-on-scroll|scroll-reveal)\b(?=[^<>]*>)/gi)];
   if (reveal.length >= 4) reveal.forEach((m) => hit("reveal-everything", m.index, m[0]));
-  for (const t2 of T2) if (t2.kids.length === 3 && t2.kids.every((k2) => !k2.text && !k2.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k2.cls)) && t2.kids.length === t2.kids.filter((k2) => /^(?:span|div|i)$/i.test(k2.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t2.cls + (t2.parent?.cls || ""))) hit("fake-chrome", t2.at, t2.cls);
+  for (const t2 of T3) if (t2.kids.length === 3 && t2.kids.every((k2) => !k2.text && !k2.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k2.cls)) && t2.kids.length === t2.kids.filter((k2) => /^(?:span|div|i)$/i.test(k2.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t2.cls + (t2.parent?.cls || ""))) hit("fake-chrome", t2.at, t2.cls);
   for (const m of markup.matchAll(/https?:\/\/(?:[\w-]+\.)?(?:picsum\.photos|i\.pravatar\.cc|pravatar\.cc|api\.dicebear\.com|avatars\.dicebear\.com|placehold\.co|via\.placeholder\.com|placekitten\.com|randomuser\.me|loremflickr\.com|source\.unsplash\.com|ui-avatars\.com)[^\s"'`)]*/gi)) hit("stand-in-picture", m.index, m[0]);
   for (const m of (script + "\n" + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit("count-up", Math.min(m.index, src.length - 1), m[0]);
   const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank2));
-  const prose = /\.(css|scss|less)$/i.test(name) ? "" : visible;
+  const prose = /\.(css|scss|less)$/i.test(name2) ? "" : visible;
   for (const p of proseFindings(prose)) {
     const first = p.sample.split(" | ")[0];
-    found.set(p.id, { id: p.id, line: at3(Math.max(0, markup.indexOf(first))), count: p.count, samples: [p.sample] });
+    found.set(p.id, { id: p.id, line: at4(Math.max(0, markup.indexOf(first))), count: p.count, samples: [p.sample] });
   }
   const tb = /\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.exec(prose);
   if (tb) hit("logo-strip", Math.max(0, markup.indexOf(tb[0].slice(0, 10))), tb[0]);
@@ -1729,7 +2189,7 @@ function lintSource(src, name = "input.html", opts = {}) {
   const vp = /<meta[^>]+viewport[^>]*>/i.exec(markup);
   if (vp && /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i.test(vp[0])) hit("zoom-locked", vp.index, vp[0]);
   const labels = new Set([...markup.matchAll(/\b(?:for|htmlFor)=["'{]*([\w-]+)/g)].map((m) => m[1]));
-  for (const t2 of T2) {
+  for (const t2 of T3) {
     const n = t2.name.toLowerCase();
     if (n === "img" && t2.name === "img" && !/\balt\b/.test(t2.attrs) && !/\{\s*\.\.\./.test(t2.attrs)) hit("missing-alt", t2.at, t2.attrs.trim());
     if (/^(?:div|span|li|section|article)$/.test(t2.name) && /\bon(?:c|C)lick\s*=/.test(t2.attrs) && !/role=|tabindex/i.test(t2.attrs) && !/stopPropagation|aria-hidden|backdrop|overlay/i.test(t2.attrs)) hit("fake-control", t2.at, t2.cls || t2.text);
@@ -1748,7 +2208,7 @@ function lintSource(src, name = "input.html", opts = {}) {
     if (moves && !/prefers-reduced-motion/i.test(css + script)) hit("no-reduced-motion", Math.max(0, css.search(/@keyframes/)), "@keyframes");
   }
   for (const r of rules) if (/@keyframes/.test(r.ctx) && /(?:^|[;\s])(?:width|height|top|left|margin[\w-]*|padding[\w-]*)\s*:/i.test(r.body)) hit("layout-animation", r.at, `${r.ctx.trim()} ${r.sel}`);
-  return finish([...found.values()], src, at3, opts.config);
+  return finish([...found.values()], src, at4, opts.config);
 }
 function waivers(src) {
   const out = {};
@@ -1764,7 +2224,7 @@ function applyWaivers(findings, given) {
     return { ...f3, waived: why };
   });
 }
-function finish(list2, src, at3, config2 = {}) {
+function finish(list2, src, at4, config2 = {}) {
   const out = list2.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
   return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
 }
@@ -1847,13 +2307,13 @@ __export(look_exports, {
 });
 import { createRequire } from "node:module";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { existsSync as existsSync5, mkdirSync as mkdirSync2, readFileSync as readFileSync6 } from "node:fs";
-import { resolve as resolve2, join as join2 } from "node:path";
+import { existsSync as existsSync6, mkdirSync as mkdirSync3, readFileSync as readFileSync7 } from "node:fs";
+import { resolve as resolve2, join as join3 } from "node:path";
 async function findPlaywright() {
-  for (const base of [join2(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
-    for (const name of ["playwright", "playwright-core", "@playwright/test"]) {
+  for (const base of [join3(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
+    for (const name2 of ["playwright", "playwright-core", "@playwright/test"]) {
       try {
-        const p = createRequire(base)(name);
+        const p = createRequire(base)(name2);
         if (p.chromium) return p;
       } catch {
       }
@@ -1902,7 +2362,7 @@ function measure() {
   };
   const say = (e) => (e.innerText || e.textContent || "").replace(/\s+/g, " ").trim();
   const own2 = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
-  const name = (e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""}`;
+  const name2 = (e) => `${e.tagName.toLowerCase()}${e.id ? "#" + e.id : ""}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""}`;
   const rootBg = (() => {
     const h = rgba(getComputedStyle(document.documentElement).backgroundColor), b = rgba(getComputedStyle(document.body).backgroundColor);
     return b[3] > 0 ? over(b, h[3] ? h : [255, 255, 255, 1]) : h[3] ? h : [255, 255, 255, 1];
@@ -1915,11 +2375,11 @@ function measure() {
     if (s.clipPath && s.clipPath !== "none") {
       const w2 = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
       if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px3 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w2.top += px3(at3(0), b.height);
-        w2.right -= px3(at3(1), b.width);
-        w2.bottom -= px3(at3(2), b.height);
-        w2.left += px3(at3(3), b.width);
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at4 = (i) => v[i] ?? v[i - 2] ?? v[0], px3 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w2.top += px3(at4(0), b.height);
+        w2.right -= px3(at4(1), b.width);
+        w2.bottom -= px3(at4(2), b.height);
+        w2.left += px3(at4(3), b.width);
       }
       o = w2;
     }
@@ -1963,7 +2423,7 @@ function measure() {
     const ink2 = clip ? null : inkBox(e), twin = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k2) => k2.t === t2 && k2.e !== e && (k2.b ??= inkBox(k2.e)) && Math.abs(k2.b[0] - ink2[0]) < 3 && Math.abs(k2.b[1] - ink2[1]) < 3 && Math.abs(k2.b[2] - ink2[2]) < 4);
     texts.push({
       t: t2.slice(0, 200),
-      n: name(e),
+      n: name2(e),
       tag: e.tagName.toLowerCase(),
       size: parseFloat(s.fontSize),
       weight: +s.fontWeight,
@@ -2065,19 +2525,19 @@ function measure() {
   for (const e of boxes) {
     const s = cs.get(e), b = box.get(e);
     const cellOf = s.backgroundSize.match(/(\d+(?:\.\d+)?)px/);
-    if (/gradient\(/.test(s.backgroundImage) && cellOf && +cellOf[1] >= 6 && +cellOf[1] <= 100 && b.w > W * 0.5 && b.h > 260 && /[12](?:\.\d+)?px/.test(s.backgroundImage)) grids.push(name(e));
-    if (/^(?:fixed|sticky)$/.test(s.position) && b.w > W * 0.3 && b.w < W * 0.94 && b.h < 90 && b.y < 60 && b.y > 4 && parseFloat(s.borderTopLeftRadius) >= b.h / 2 - 6 && e.querySelector("a")) pillNav.push(name(e));
-    if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8e3) surf.gradients.push({ n: name(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === "text", area: b.w * b.h });
+    if (/gradient\(/.test(s.backgroundImage) && cellOf && +cellOf[1] >= 6 && +cellOf[1] <= 100 && b.w > W * 0.5 && b.h > 260 && /[12](?:\.\d+)?px/.test(s.backgroundImage)) grids.push(name2(e));
+    if (/^(?:fixed|sticky)$/.test(s.position) && b.w > W * 0.3 && b.w < W * 0.94 && b.h < 90 && b.y < 60 && b.y > 4 && parseFloat(s.borderTopLeftRadius) >= b.h / 2 - 6 && e.querySelector("a")) pillNav.push(name2(e));
+    if (/gradient\(/.test(s.backgroundImage) && b.w * b.h > 8e3) surf.gradients.push({ n: name2(e), stops: (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color|hsla?)\([^)]*\)/g) || []).map(rgba), clip: s.webkitBackgroundClip === "text", area: b.w * b.h });
     for (const part of s.boxShadow === "none" ? [] : s.boxShadow.split(/,(?![^(]*\))/)) {
       const c = rgba((part.match(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/) || ["rgba(0,0,0,0)"])[0]), px3 = (part.replace(/(?:rgba?|oklch|oklab|lab|color)\([^)]*\)/, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
-      if (c[3] > 0.1 && px3[0] === 0 && Math.abs(px3[1]) <= 1 && px3[2] >= 12) surf.glow.push({ n: name(e), c });
-      if (c[3] > 0.8 && Math.abs(px3[0]) >= 3 && Math.abs(px3[1]) >= 3 && px3[2] === 0 && !/inset/.test(part)) surf.hard.push(name(e));
+      if (c[3] > 0.1 && px3[0] === 0 && Math.abs(px3[1]) <= 1 && px3[2] >= 12) surf.glow.push({ n: name2(e), c });
+      if (c[3] > 0.8 && Math.abs(px3[0]) >= 3 && Math.abs(px3[1]) >= 3 && px3[2] === 0 && !/inset/.test(part)) surf.hard.push(name2(e));
     }
     const bl = /blur\((\d+(?:\.\d+)?)px\)/.exec(s.filter);
-    if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name(e));
+    if (bl && +bl[1] >= 40 && b.w > 100 && !say(e)) surf.orbs.push(name2(e));
     if (/blur/.test(s.backdropFilter || "") && !/fixed|sticky/.test(s.position) && !e.closest("nav,header,dialog") && b.w > 160 && b.h > 80) surf.glass++;
     const lw = parseFloat(s.borderLeftWidth);
-    if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name(e), c: rgba(s.borderLeftColor) });
+    if (lw >= 3 && lw <= 12 && parseFloat(s.borderRightWidth) < lw && b.h > 40 && b.w > 160 && !/^(?:blockquote|td|th|tr)$/i.test(e.tagName) && !e.closest('blockquote,[role="alert"],[role="status"]')) surf.stripes.push({ n: name2(e), c: rgba(s.borderLeftColor) });
     if (plates.includes(e) || /^(?:button|input|select|textarea)$/i.test(e.tagName)) {
       const r = Math.round(parseFloat(s.borderTopLeftRadius));
       surf.radii[r] = (surf.radii[r] || 0) + 1;
@@ -2096,13 +2556,13 @@ function measure() {
   };
   for (const e of [document.body, ...boxes].filter((k2) => k2 === document.body || box.get(k2).w > 200 && box.get(k2).h > 200)) {
     const r = e.getBoundingClientRect();
-    if (soft(getComputedStyle(e), r.width, r.height)) surf.orbs.push(name(e));
+    if (soft(getComputedStyle(e), r.width, r.height)) surf.orbs.push(name2(e));
     for (const q2 of ["::before", "::after"]) {
       const s = getComputedStyle(e, q2);
       if (s.content === "none") continue;
       const w2 = parseFloat(s.width) || 0, h = parseFloat(s.height) || 0;
       const bl = /blur\((\d+)/.exec(s.filter);
-      if (soft(s, w2, h) || bl && +bl[1] >= 40 && w2 > 100) surf.orbs.push(name(e) + q2);
+      if (soft(s, w2, h) || bl && +bl[1] >= 40 && w2 > 100) surf.orbs.push(name2(e) + q2);
     }
   }
   const chrome = boxes.some((e) => {
@@ -2113,11 +2573,11 @@ function measure() {
       return b.w >= 6 && b.w <= 16 && Math.abs(b.w - b.h) < 1 && parseFloat(s.borderTopLeftRadius) >= b.w / 2 - 0.5 && !say(x);
     }) && box.get(k2[2]).x - box.get(k2[0]).x < 60;
   });
-  const act = [...document.querySelectorAll('a[href],button,[role="button"],input,select,textarea,summary')].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
+  const act2 = [...document.querySelectorAll('a[href],button,[role="button"],input,select,textarea,summary')].filter((e) => cs.has(e) && shown(e) && !srOnly(e));
   const accName = (e) => (e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(" ").map((i) => document.getElementById(i)?.textContent || "").join(" ") || e.title || e.textContent || "").trim() || [...e.querySelectorAll("img[alt],svg title")].map((x) => x.alt || x.textContent).join(" ").trim() || (e.tagName === "INPUT" && /submit|button|reset|image/.test(e.type) ? e.value || e.alt : "");
-  const unnamed = act.filter((e) => /^(?:a|button|summary)$/i.test(e.tagName) || e.getAttribute("role") === "button").filter((e) => !accName(e) && e.tabIndex >= 0 && !e.closest('[aria-hidden="true"]')).map(name);
-  const fields = act.filter((e) => /^(?:input|select|textarea)$/i.test(e.tagName) && !/submit|button|reset|image|hidden/.test(e.type) && !(e.labels && e.labels.length) && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby") && !e.title).map((e) => `${name(e)} ${e.placeholder || ""}`.trim());
-  const small = act.filter((e) => {
+  const unnamed = act2.filter((e) => /^(?:a|button|summary)$/i.test(e.tagName) || e.getAttribute("role") === "button").filter((e) => !accName(e) && e.tabIndex >= 0 && !e.closest('[aria-hidden="true"]')).map(name2);
+  const fields = act2.filter((e) => /^(?:input|select|textarea)$/i.test(e.tagName) && !/submit|button|reset|image|hidden/.test(e.type) && !(e.labels && e.labels.length) && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby") && !e.title).map((e) => `${name2(e)} ${e.placeholder || ""}`.trim());
+  const small = act2.filter((e) => {
     let b = box.get(e);
     if (e.labels?.length) {
       const l = e.labels[0].getBoundingClientRect();
@@ -2127,17 +2587,17 @@ function measure() {
     if (e.tagName === "A" && cs.get(e).display === "inline") return false;
     if (/range|checkbox|radio/.test(e.type || "") && e.labels?.length) return false;
     const q2 = box.get(e);
-    return act.some((o) => {
+    return act2.some((o) => {
       if (o === e || e.contains(o) || o.contains(e)) return false;
       const c = box.get(o);
       return Math.hypot(c.x + c.w / 2 - q2.x - q2.w / 2, c.y + c.h / 2 - q2.y - q2.h / 2) < 24;
     }) || b.h < 16;
-  }).map((e) => `${name(e)} ${Math.round(box.get(e).w)}x${Math.round(box.get(e).h)}`);
+  }).map((e) => `${name2(e)} ${Math.round(box.get(e).w)}x${Math.round(box.get(e).h)}`);
   const de = document.documentElement;
   const wide = de.scrollWidth > W + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX) ? boxes.filter((e) => box.get(e).x + box.get(e).w > W + 1 && !(function s(n) {
     for (n = n.parentElement; n && cs.has(n); n = n.parentElement) if (/auto|scroll|hidden|clip/.test(cs.get(n).overflowX)) return true;
     return false;
-  })(e)).sort((a, b) => box.get(b).w - box.get(a).w).slice(0, 3).map(name) : null;
+  })(e)).sort((a, b) => box.get(b).w - box.get(a).w).slice(0, 3).map(name2) : null;
   const pics = [...document.querySelectorAll("img,video,canvas,svg,figure")].filter((e) => box.has(e) && box.get(e).w > W * 0.22 && box.get(e).w < W * 0.7 && box.get(e).h > 160 && shown(e)).slice(0, 80);
   const beside = (h) => {
     const b = box.get(h), p = pics.find((e) => {
@@ -2190,7 +2650,7 @@ function measure() {
     trios,
     kpis,
     tiles,
-    nested: nested.map(name),
+    nested: nested.map(name2),
     plates: plates.length,
     surf,
     chrome,
@@ -2222,7 +2682,7 @@ function measure() {
     picture: vis / (W * H2),
     pictureAll: shown2 / (W * H2),
     h1words: h1 ? say(h1).split(" ").length : 0,
-    actions: act.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: [e, ...e.children].some((k2) => cs.has(k2) && rgba(cs.get(k2).backgroundColor)[3] > 0.3) })),
+    actions: act2.filter((e) => /^(?:a|button)$/i.test(e.tagName)).map((e) => ({ t: say(e), y: box.get(e).y, x: box.get(e).x, w: box.get(e).w, h: box.get(e).h, fill: [e, ...e.children].some((k2) => cs.has(k2) && rgba(cs.get(k2).backgroundColor)[3] > 0.3) })),
     words: say(document.body),
     cardLinks: boxes.length,
     transAll: boxes.filter((e) => cs.get(e).transitionProperty === "all" && parseFloat(cs.get(e).transitionDuration) > 0).length,
@@ -2304,8 +2764,8 @@ async function paint(page, m) {
           const x = c.getContext("2d");
           x.drawImage(i2, 0, 0);
           return x.getImageData(0, 0, c.width, c.height).data;
-        }, A = await read3(a), B2 = await read3(b), out = [];
-        for (let k2 = 0; k2 < B2.length; k2 += 4) if (B2[k2] > 225 && B2[k2 + 1] < 40 && B2[k2 + 2] > 225) out.push([A[k2], A[k2 + 1], A[k2 + 2]]);
+        }, A = await read3(a), B3 = await read3(b), out = [];
+        for (let k2 = 0; k2 < B3.length; k2 += 4) if (B3[k2] > 225 && B3[k2 + 1] < 40 && B3[k2 + 2] > 225) out.push([A[k2], A[k2 + 1], A[k2 + 2]]);
         const step = Math.max(1, Math.floor(out.length / 400));
         return out.filter((_, n) => n % step === 0);
       }, [under[i], over]);
@@ -2406,8 +2866,8 @@ function judge(m, phone, bare3) {
   if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list2(m.unseen)}`, m.unseen.length);
   const h = m.h1;
   if (h && /center/.test(h.align) && h.y < m.H * 0.6) {
-    const near2 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
-    if (near2.length >= 2) hit("centred-stack", near2.slice(0, 2).map((a) => a.t).join(" + "));
+    const near3 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
+    if (near3.length >= 2) hit("centred-stack", near3.slice(0, 2).map((a) => a.t).join(" + "));
   }
   const seen = /* @__PURE__ */ new Set();
   const stock = m.actions.filter((a) => isStockCta(a.t));
@@ -2416,8 +2876,8 @@ function judge(m, phone, bare3) {
   const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2);
   if (arr.length >= 2) hit("glued-arrow", list2(arr.map((a) => a.t)), arr.length);
   const lines2 = m.texts;
-  const dots = lines2.filter((t2) => dotChain(t2.t));
-  if (dots.length) hit("dot-meta", list2(dots.map((t2) => t2.t)), dots.length);
+  const dots2 = lines2.filter((t2) => dotChain(t2.t));
+  if (dots2.length) hit("dot-meta", list2(dots2.map((t2) => t2.t)), dots2.length);
   const num2 = lines2.filter((t2) => isFalseNumber(t2.t));
   if (new Set(num2.map((t2) => t2.t)).size >= 2) hit("false-numbering", list2(num2.map((t2) => t2.t)), num2.length);
   const two = m.heads.filter((x) => isTwoBeat(x.t));
@@ -2433,11 +2893,11 @@ function judge(m, phone, bare3) {
   return out;
 }
 function halfDone({ prop, dur, delay, ease }) {
-  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at3 = (l, i) => l[i % l.length];
+  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at4 = (l, i) => l[i % l.length];
   let worst = 0;
   cut(prop).forEach((p, i) => {
     if (!/^(?:all|transform|translate|scale|rotate|opacity|background|background-color|color|box-shadow|border-color|filter)$/.test(p)) return;
-    const d = time3(at3(D, i)), e = at3(E, i);
+    const d = time3(at4(D, i)), e = at4(E, i);
     if (!d) return;
     let t2 = 0.5, m;
     if (m = /cubic-bezier\(([^)]+)\)/.exec(e)) {
@@ -2450,7 +2910,7 @@ function halfDone({ prop, dur, delay, ease }) {
       const v = m[1].split(",").map((x) => parseFloat(x)), k2 = v.findIndex((x) => x >= 0.5);
       if (k2 > 0) t2 = (k2 - 1 + (0.5 - v[k2 - 1]) / (v[k2] - v[k2 - 1])) / (v.length - 1);
     } else t2 = { ease: 0.29, "ease-in": 0.68, "ease-out": 0.32, "ease-in-out": 0.5 }[e] ?? 0.5;
-    worst = Math.max(worst, Math.max(0, time3(at3(W, i))) + d * t2);
+    worst = Math.max(worst, Math.max(0, time3(at4(W, i))) + d * t2);
   });
   return Math.round(worst);
 }
@@ -2690,27 +3150,27 @@ async function blindFocus(page, max = 14) {
   for (let i = 0; i < max; i++) {
     await page.keyboard.press("Tab");
     await page.waitForTimeout(25);
-    const at3 = await page.evaluate(() => {
+    const at4 = await page.evaluate(() => {
       const e = document.activeElement;
       if (!e || e === document.body || e.tagName === "IFRAME") return null;
       let b2 = e.getBoundingClientRect();
       const l = e.labels?.[0]?.getBoundingClientRect();
       if (l && (b2.width < 4 || getComputedStyle(e).opacity === "0")) b2 = l;
       window.__at = e;
-      const near2 = 14, x = Math.max(0, b2.x - near2), y = Math.max(0, b2.y - near2);
-      return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near2 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near2 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
+      const near3 = 14, x = Math.max(0, b2.x - near3), y = Math.max(0, b2.y - near3);
+      return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near3 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near3 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
     });
-    if (!at3) break;
-    if (seen.has(at3.key)) break;
-    seen.add(at3.key);
-    if (at3.clip.width < 8 || at3.clip.height < 8) continue;
-    const opts = { clip: at3.clip, animations: "disabled", caret: "hide", scale: "css" };
+    if (!at4) break;
+    if (seen.has(at4.key)) break;
+    seen.add(at4.key);
+    if (at4.clip.width < 8 || at4.clip.height < 8) continue;
+    const opts = { clip: at4.clip, animations: "disabled", caret: "hide", scale: "css" };
     const a = await page.screenshot(opts);
     await page.evaluate(() => window.__at.blur());
     await page.waitForTimeout(25);
     const b = await page.screenshot(opts);
     await page.evaluate(() => window.__at.focus({ preventScroll: true }));
-    if (a.equals(b)) bad.push(at3.n);
+    if (a.equals(b)) bad.push(at4.n);
   }
   await page.evaluate(() => {
     document.activeElement?.blur?.();
@@ -2719,15 +3179,15 @@ async function blindFocus(page, max = 14) {
   await page.waitForTimeout(120);
   return bad;
 }
-async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync5(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
+async function look(target, { out, allow = {}, timeout = 3e4, plain: plain2, scheme } = {}) {
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
   const { chromium } = await findPlaywright();
   const browser = await chromium.launch();
   try {
     const open2 = async (width, height, extra = {}) => {
-      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? "no-preference" : "reduce", ...extra });
+      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? "no-preference" : "reduce", ...scheme && { colorScheme: scheme }, ...extra });
       const page = await ctx.newPage();
       page.setDefaultTimeout(timeout);
       await page.addInitScript(() => {
@@ -2776,10 +3236,10 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
     };
     const said = {}, faults = [];
     const shots = [];
-    if (out) mkdirSync2(out, { recursive: true });
-    const snap2 = async (page, name, fullPage) => {
+    if (out) mkdirSync3(out, { recursive: true });
+    const snap2 = async (page, name2, fullPage) => {
       if (out) {
-        const p = join2(resolve2(out), name);
+        const p = join3(resolve2(out), name2);
         await page.screenshot({ path: p, fullPage, animations: "disabled" });
         shots.push(p);
       }
@@ -2830,9 +3290,9 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain } = {}) {
     const [m, ph, bare3] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync6(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
+    const source = url2.startsWith("file:") ? lintSource(readFileSync7(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare3), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
-    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
+    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain2), faults, shots };
   } finally {
     await browser.close();
   }
@@ -2872,7 +3332,7 @@ __export(adopt_exports, {
   quiet: () => quiet,
   roles: () => roles
 });
-import { existsSync as existsSync7 } from "node:fs";
+import { existsSync as existsSync8 } from "node:fs";
 import { resolve as resolve4 } from "node:path";
 import { pathToFileURL as pathToFileURL3 } from "node:url";
 function read() {
@@ -2899,11 +3359,11 @@ function read() {
     if (talk && !/^(?:BODY|HTML|MAIN)$/.test(talk.tagName) && talk.offsetHeight < innerHeight * 1.1) continue;
     const wash = /gradient\(/.test(s.backgroundImage) && /^(?:A|BUTTON)$/.test(e.tagName) ? (s.backgroundImage.match(/(?:rgba?|oklch|oklab|lab|lch|color)\([^)]*\)/g) || [])[0] : null, bg = px3(wash || s.backgroundColor), area = Math.min(b.width, W) * Math.min(b.height, 4e3), size = parseFloat(s.fontSize);
     if (bg && b.width > 60) add(fills, bg, area);
-    const t2 = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act = e.closest("a,button,[role=button]");
+    const t2 = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data.trim()).join(""), act2 = e.closest("a,button,[role=button]");
     if (t2 && size >= 22) add(inks, px3(s.color), t2.length * 3);
     if (t2) {
       const fam = s.fontFamily;
-      if (!act || e.closest("p,li")) add(inks, px3(s.color), t2.length);
+      if (!act2 || e.closest("p,li")) add(inks, px3(s.color), t2.length);
       add(faces, fam, t2.length);
       add(sizes, size, t2.length);
       if (size >= 22 && b.width > 40) heads.push({ size, fam, w: +s.fontWeight, tr: (parseFloat(s.letterSpacing) || 0) / size, lh: (parseFloat(s.lineHeight) || size * 1.2) / size, n: t2.length });
@@ -2978,8 +3438,8 @@ function roles(m) {
   }
   return { tokens: t2, notes: notes2 };
 }
-async function adopt(target, { name, timeout = 3e4 } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync7(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
+async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright(), browser = await chromium.launch();
   try {
@@ -3007,13 +3467,13 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
     if (a.words < 200) throw new Error(`${url2} showed almost no text, so it is probably a login wall or it blocked this browser (\u201C${a.title.slice(0, 60)}\u201D). Save the page and give the file instead.`);
     const one = roles(a), two = roles(b), l1 = lch(one.tokens.ground).l, own2 = Math.abs(l1 - lch(two.tokens.ground).l) > 0.4;
     const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
-    const body = near(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem2 = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near(a.r1, () => true) ?? 4, c2 = near(a.r2, (n) => n > 0) ?? 0;
-    const small = near(a.dur, (n) => n <= 260) || 160, panel = near(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k2]) => k2).find((k2) => /cubic|linear\(/.test(k2)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
+    const body = near2(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem2 = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near2(a.r1, () => true) ?? 4, c2 = near2(a.r2, (n) => n > 0) ?? 0;
+    const small = near2(a.dur, (n) => n <= 260) || 160, panel = near2(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k2]) => k2).find((k2) => /cubic|linear\(/.test(k2)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
     const paint2 = (c) => {
       const v = lch(c);
       return `${v.c < 0.03 ? v.l > 0.92 ? "white" : v.l < 0.25 ? "black" : "grey" : hueName(v.h)} (${c})`;
     };
-    const label = name || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near(a.gaps, (n) => n >= 4 && n <= 40) || 16;
+    const label = name2 || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near2(a.gaps, (n) => n >= 4 && n <= 40) || 16;
     return {
       id: label.toLowerCase().replace(/[^a-z\d]+/g, "-"),
       name: `${label}, as read from its page`,
@@ -3039,7 +3499,7 @@ async function adopt(target, { name, timeout = 3e4 } = {}) {
     await browser.close();
   }
 }
-var GENERIC, stack, near, quiet;
+var GENERIC, stack, near2, quiet;
 var init_adopt = __esm({
   "skills/anti-slop-design-pro/scripts/lib/adopt.mjs"() {
     init_look();
@@ -3050,7 +3510,7 @@ var init_adopt = __esm({
       const p = s.split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
       return { family: p[0], fallback: [...p.slice(1, 5).map((x) => /\s|\d/.test(x) && !GENERIC.test(x) ? `"${x}"` : x), ...p.some((x) => /^(?:sans-)?serif$/.test(x)) ? [] : [fallback]].filter((x, i, a) => a.indexOf(x) === i).join(", ") };
     };
-    near = (list2, ok2) => list2.map(([k2, n]) => [+k2, n]).filter(([k2]) => ok2(k2)).sort((a, b) => b[1] - a[1])[0]?.[0];
+    near2 = (list2, ok2) => list2.map(([k2, n]) => [+k2, n]).filter(([k2]) => ok2(k2)).sort((a, b) => b[1] - a[1])[0]?.[0];
     quiet = (p) => p.evaluate(() => {
       const talk = /cookie|consent|privacy (?:choices|preferences)|gdpr/i;
       for (const e of document.querySelectorAll("[role=dialog],dialog,aside,div,section,form")) {
@@ -3066,11 +3526,117 @@ var init_adopt = __esm({
   }
 });
 
+// skills/anti-slop-design-pro/scripts/lib/askpage.mjs
+import { existsSync as existsSync12, readFileSync as readFileSync11 } from "node:fs";
+function askPage(brief) {
+  const draw = DRAW(pic2("day"), pic2("night")), put = {
+    FONTS: readFileSync11(at2("fonts.css"), "utf8"),
+    KINDS: SITES.map((id) => chip("radio", "kind", id, USES.find((u) => u.id === id).name)).join("") + chip("radio", "kind", "other", "Something else"),
+    LOOKS: [...LOOKS, { id: "surprise", name: "Surprise me", say: "show me something I would not have thought of" }].map((l) => card("checkbox", "love", l.id, `frame ${draw[l.id][0]}`, draw[l.id][1], l.name, cap(l.say))).join(""),
+    MOTION: Object.entries(MOVES_LIKED).map(([k2, [n]], i) => card("radio", "motion", k2, `demo m${i + 1}`, "<i></i><i></i><i></i>", n)).join(""),
+    THEMES: [["light", "a", "Light"], ["dark", "b", "Dark"], ["both", "c", "Both, following the device"]].map(([v, c, n]) => card("radio", "theme", v, `th ${c}`, "", n)).join(""),
+    LOVED: dots("colours"),
+    HATED: dots("hate", true),
+    SITES: [1, 2, 3].map((n) => `<div class="site"><input type="text" aria-label="Site or app ${n}" placeholder="${["Apple", "A site from your own trade", "Something quite different"][n - 1]}"><div class="chips">${["colour", "type", "shape", "motion", "layout", "feel"].map((p, i) => chip("checkbox", `site${n}`, p, ["Colours", "Letters", "Shapes", "Movement", "Layout", "The feel"][i])).join("")}</div></div>`).join(""),
+    HAVE: [["photos", "Photographs"], ["product", "The product, or screens of it"], ["words", "The text"], ["data", "Prices, times, numbers"], ["logo", "A logo"], ["video", "Video"]].map(([v, n]) => chip("checkbox", "have", v, n)).join(""),
+    HAD: JSON.stringify(brief || {}).replace(/</g, "\\u003c")
+  };
+  return readFileSync11(at2("ask.html"), "utf8").replace(/\/\*([A-Z]+)\*\//g, (m, k2) => put[k2] ?? m);
+}
+var DIR3, at2, pic2, T2, P, B2, SITES, hut, DRAW, DOTS, TICK, card, chip, cap, dots, pageFonts;
+var init_askpage = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/askpage.mjs"() {
+    init_ask();
+    init_uses();
+    DIR3 = ["../../assets/ask/", "../skills/anti-slop-design-pro/assets/ask/"].map((p) => new URL(p, import.meta.url)).find((d) => existsSync12(d));
+    at2 = (f3) => new URL(f3, DIR3);
+    pic2 = (f3) => `data:image/webp;base64,${readFileSync11(at2(`${f3}.webp`)).toString("base64")}`;
+    T2 = "Two nights at the boathouse";
+    P = "Friday to Sunday, \u20AC180";
+    B2 = "Keep these dates";
+    SITES = ["landing", "local", "product", "booking", "portfolio", "article", "docs", "event", "service", "video", "dashboard", "agent", "mobile"];
+    hut = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-5 190 70 104l44 46 62-82 78 104 40-46 112 90v120H-5z" fill="#8fb7a6" stroke="#27303f" stroke-width="3" stroke-linejoin="round"/><path d="m148 104 28-38 30 40-16 8-12-8-14 9z" fill="#fffaf0" stroke="#27303f" stroke-width="3" stroke-linejoin="round"/><path d="M-5 214c60-9 120 6 180-1s150-8 230 1v90H-5z" fill="#5a9bc4" stroke="#27303f" stroke-width="3"/><path d="m214 172 52-34 54 33-4 40h-98z" fill="#c9793f" stroke="#27303f" stroke-width="3" stroke-linejoin="round"/><path d="m206 175 60-41 62 40" fill="none" stroke="#27303f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 211v-26h20v26M230 180h14v13h-14zM290 180h14v13h-14zM224 211v22M308 211v22M266 211v24" fill="#ffe9b8" stroke="#27303f" stroke-width="3" stroke-linejoin="round"/><path d="M34 243c12-5 22 5 34 0m24 20c12-5 22 5 34 0m-90 22c12-5 22 5 34 0m120-40c12-5 22 5 34 0" fill="none" stroke="#e9f5fb" stroke-width="3" stroke-linecap="round"/></svg>`;
+    DRAW = (day, night) => ({
+      glass: ["g", `<img src="${day}" alt=""><i class="shade"></i><i class="pane"></i><i class="t">${T2}</i><i class="p">Friday to Sunday<br>\u20AC180</i><i class="b">${B2}</i>`],
+      soft: ["s1", `<i class="tile"><img src="${day}" alt=""></i><i class="t">${T2}</i><i class="p">Friday to Sunday<br>\u20AC180</i><i class="b">${B2}</i><i class="sw"><i></i></i>`],
+      quiet: ["q", `<i class="t">${T2}</i><i class="p">${P}</i><img src="${day}" alt=""><i class="b">${B2}</i>`],
+      friendly: ["f", `<i class="c1"><img src="${day}" alt=""></i><i class="c2"><i>Fri\u2013Sun</i></i><i class="c3"><i>\u20AC180</i></i><i class="t">Two nights at<br>the boathouse</i><i class="p">Bring a warm jumper</i><i class="b">${B2}</i>`],
+      bold: ["l", `<i class="t">Two nights<br>afloat</i><i class="ph"><img src="${day}" alt=""></i><i class="p">The boathouse<br>Fri to Sun, \u20AC180</i><i class="b">${B2}</i>`],
+      story: ["m", `<i class="ph"><img src="${day}" alt=""></i><i class="t"><i>Two nights at the boathouse</i></i><i class="p">Friday to Sunday, for a hundred and eighty euros.</i><i class="b">${B2}</i>`],
+      cinema: ["c", `<img src="${night}" alt=""><i class="shade"></i><i class="t">${T2}</i><i class="p">Friday to Sunday<br>\u20AC180</i><i class="b">${B2}</i>`],
+      exact: ["x", `<i class="top"></i><i class="t">Boathouse, two nights</i>${[["Fri 5 to Sun 7", "Taken", "\u20AC180"], ["Fri 12 to Sun 14", "Free", "\u20AC180"], ["Fri 19 to Sun 21", "Free", "\u20AC195"], ["Fri 26 to Sun 28", "Free", "\u20AC195"]].map((r, i) => `<i class="row${i === 1 ? " on" : ""}" style="top:${16 + i * 13}%">${r.map((c) => `<i>${c}</i>`).join("")}</i>`).join("")}<kbd><i>K</i>to keep</kbd><i class="b">${B2}</i>`],
+      handmade: ["h", `${hut}<i class="t">Two nights at<br>the boathouse</i><i class="p">Friday to<br>Sunday, \u20AC180</i><i class="b">${B2}</i>`],
+      pictures: ["v", `<img src="${day}" alt=""><i class="shade"></i><i class="t">The boathouse</i><i class="b">\u20AC180</i>`],
+      surprise: ["z", '<i class="t">?</i>']
+    });
+    DOTS = [["red", "#d9292b"], ["orange", "#f2701d"], ["yellow", "#f7cf2e"], ["green", "#1f8a4c"], ["teal", "#0e8c8c"], ["blue", "#1f5fe0"], ["navy", "#152a5e"], ["purple", "#7a3bd1"], ["pink", "#ee5fa0"], ["brown", "#7a4a2b"], ["black", "#111"], ["white", "#fff"]];
+    TICK = '<span class="tick" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 9.5 3.6 3.6 7.4-8"/></svg></span>';
+    card = (type, name2, value, cls, inside, title, say) => `<label class="look"><input class="hide" type="${type}" name="${name2}" value="${value}"><span class="${cls}" aria-hidden="true">${inside}</span>${TICK}<b class="n">${title}</b>${say ? `<span class="d">${say}</span>` : ""}</label>`;
+    chip = (type, name2, value, t2) => `<label><input class="hide" type="${type}" name="${name2}" value="${value}"><span>${t2}</span></label>`;
+    cap = (s) => s[0].toUpperCase() + s.slice(1);
+    dots = (k2, never2) => DOTS.map(([n, c]) => `<label title="${cap(n)}"><input class="hide" type="checkbox" name="${k2}" value="${n}" aria-label="${never2 ? "Never " : ""}${n}"><span class="dot" style="background:${c}"></span></label>`).join("");
+    pageFonts = () => {
+      try {
+        return readFileSync11(at2("fonts.css"), "utf8").split("\n").filter((l) => /AskPage|SIL/.test(l)).join("\n");
+      } catch {
+        return "";
+      }
+    };
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/checkuppage.mjs
+var checkuppage_exports = {};
+__export(checkuppage_exports, {
+  checkupPage: () => checkupPage
+});
+function checkupPage(r, looks = []) {
+  const all3 = [...r.whole.map((w2) => ({ ...w2, on: "The whole site" })), ...r.pages.flatMap((p) => p.wrong.map((w2) => ({ ...w2, on: p.name })))], many = r.pages.length > 1;
+  const item = (w2, i) => `<li class="it${w2.shot ? "" : " bare"}"><input type="checkbox" id="f${w2.level}-${i}" aria-label="Done: ${esc3(w2.what.slice(0, 60))}">${w2.shot ? `<img src="pictures/${esc3(w2.shot)}" alt="Picture of the part: ${esc3(w2.part || w2.kind)}" loading="lazy">` : ""}<div><h3>${w2.part ? `\u201C${esc3(w2.part)}\u201D: ${esc3(w2.what)}` : esc3(w2.what[0].toUpperCase() + w2.what.slice(1))}</h3><p>${esc3(w2.fix)}</p><p class="on">${[many && w2.on, w2.sizes.length === 1 && `${w2.sizes[0]} only`, w2.more && `${w2.more} more like it`].filter(Boolean).map((t2) => `<span>${esc3(t2)}</span>`).join("")}</p></div></li>`;
+  const group = (l) => {
+    const x = all3.filter((w2) => w2.level === l);
+    return x.length ? `<section><h2>${LEVEL[l][0]} <b>${x.length}</b></h2><p class="note">${LEVEL[l][1]}</p><ul class="fix">${x.map(item).join("")}</ul></section>` : "";
+  };
+  const asked = [...r.asked, ...r.owes], b = r.brief, love = (b?.love || []).map((id) => looks.find((l) => l.id === id)?.name).filter(Boolean);
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkup of ${esc3(b?.what || r.target)}</title><link rel="icon" href="data:,"><style>
+${pageFonts()}
+:root{color-scheme:light dark;--ground:light-dark(#eef1f0,#121716);--card:light-dark(#fff,#1c2322);--ink:light-dark(#13201d,#edf3f1);--soft:light-dark(#4a5a56,#a9b8b4);--line:light-dark(#cbd5d2,#35403d);--good:light-dark(#0c6b58,#5fd6b8);--bad:light-dark(#b3261e,#ff9d90);--badwash:light-dark(#fbe3df,#44211d)}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 AskPage,system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:56px 24px 96px}
+h1{font-size:clamp(38px,6.4vw,80px);line-height:1;letter-spacing:-.035em;font-weight:680;margin:0;max-width:16ch;text-wrap:balance}.lede{font-size:20px;color:var(--soft);max-width:56ch;margin:18px 0 0;overflow-wrap:anywhere}
+section{margin-top:64px}h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:640;margin:0}h2 b{font-weight:640;color:var(--soft)}.note{margin:6px 0 0;color:var(--soft)}
+ul{list-style:none;margin:22px 0 0;padding:0}.fix{display:grid;gap:12px}
+.it{display:grid;grid-template-columns:26px 240px 1fr;gap:20px;align-items:start;background:var(--card);border-radius:20px;padding:20px}.it.bare{grid-template-columns:26px 1fr}.it input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--good)}.it img{width:100%;max-height:170px;object-fit:contain;object-position:left top;border-radius:10px;background:var(--ground)}.it h3{font-size:18px;line-height:1.35;font-weight:600;margin:0;overflow-wrap:anywhere}.it p{margin:6px 0 0;color:var(--soft);max-width:68ch;overflow-wrap:anywhere}.it .on{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}.it:has(:checked){opacity:.5}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:20px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:12px 0 12px 24px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:600;color:var(--soft)}td.no{color:var(--bad);font-weight:650}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px 28px}.ask li{display:flex;gap:12px;align-items:start}.ask svg{flex:none;margin-top:2px;color:var(--good)}.ask .n svg{color:var(--bad)}
+.page{margin-top:36px}.page h3{font-size:21px;font-weight:620;margin:0;overflow-wrap:anywhere}.shots{display:grid;grid-template-columns:2.9fr 1fr;gap:16px;margin-top:14px}.shots.three{grid-template-columns:2.2fr .78fr 2.2fr}.shots a{display:block;height:340px;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px var(--line);background:var(--card)}.shots img{width:100%;display:block}
+a:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid var(--good);outline-offset:3px}
+@media(max-width:700px){main{padding:34px 18px 64px}.it{grid-template-columns:26px 1fr;gap:14px;padding:16px}.it img{grid-column:2}.it div{grid-column:2}.shots a{height:230px}.shots.three{grid-template-columns:2fr 1fr}.shots.three a:last-child{grid-column:1/-1}th,td{padding-left:14px}}
+</style></head><body><main>
+<h1>${r.must ? `${r.must} thing${r.must > 1 ? "s" : ""} to mend` : "Nothing is broken"}</h1>
+<p class="lede">${esc3(b?.what || r.target)}. ${r.pages.length} page${many ? "s" : ""} and ${r.parts.reduce((n, p) => n + p.found, 0)} parts, used at desktop and phone size with pointer, touch and keyboard on ${r.when.slice(0, 10)}.${love.length ? ` They love: ${esc3(love.join(", ").toLowerCase())}.` : ""}</p>
+${group(1)}
+${asked.length ? `<section><h2>What was asked for</h2><ul class="ask">${asked.map(([w2, y]) => `<li class="${y ? "y" : "n"}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${y ? "Yes" : "No"}"><path d="${y ? "m5 12.5 4.5 4.5L19 7" : "M6 6l12 12M18 6 6 18"}"/></svg><span>${esc3(w2[0].toUpperCase() + w2.slice(1))}</span></li>`).join("")}</ul></section>` : ""}
+<section><h2>Every part</h2><p class="note">Found counts each page once. Tried counts desktop and phone, and a few of each when many are alike.</p><div class="scroll" tabindex="0" role="region" aria-label="Parts found and tried"><table><thead><tr><th scope="col">Kind</th><th scope="col">Found</th><th scope="col">Tried</th><th scope="col">Right</th></tr></thead><tbody>${r.parts.map((p) => `<tr><td>${p.name}</td><td>${p.found}</td><td>${p.tried || "looked at"}</td><td${p.ok < p.tried && p.kind !== "nav" ? ' class="no"' : ""}>${p.tried && p.kind !== "nav" ? p.ok : ""}</td></tr>`).join("")}</tbody></table></div></section>
+${group(2)}${group(3)}
+<section><h2>Every page</h2>${r.pages.filter((p) => p.title || p.wrong.length).map((p) => `<div class="page"><h3>${esc3(p.name)}</h3><p class="note">${p.wrong.length ? `${p.wrong.length} note${p.wrong.length > 1 ? "s" : ""}` : "Nothing found"}${p.over.length ? `. It has drifted into a look: ${esc3(p.tells.slice(0, 3).join("; "))}` : ""}</p><div class="shots${p.dark ? " three" : ""}">${["desktop", "phone", ...p.dark ? ["dark"] : []].map((s) => `<a href="pictures/${p.id}-${s}.jpg"><img src="pictures/${p.id}-${s}.jpg" alt="${esc3(p.name)}, ${s}" loading="lazy"></a>`).join("")}</div></div>`).join("")}</section>
+<section><h2>What a machine cannot check</h2><ul class="ask"><li>A real phone in a hand, outside, with one thumb</li><li>A screen reader, by ear</li><li>Whether the words and prices are true</li><li>Whether a form that is really sent arrives</li>${r.left.length ? `<li>${r.left.length} pages were over the limit and not opened: ${esc3(r.left.slice(0, 5).join(", "))}</li>` : ""}${r.pressed ? "" : "<li>Buttons were not pressed, because this is a live site</li>"}</ul></section>
+</main></body></html>`;
+}
+var esc3, LEVEL;
+var init_checkuppage = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/checkuppage.mjs"() {
+    init_askpage();
+    esc3 = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    LEVEL = [, ["Mend these before it goes out", "Something does not work, cannot be reached or cannot be read."], ["Then these", "It works, and someone will stumble here."], ["Small things", "Nobody is stopped by them. A careful site has none."]];
+  }
+});
+
 // mcp/stdio.mjs
-import { readFileSync as readFileSync12, writeFileSync as writeFileSync6, mkdirSync as mkdirSync7, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { existsSync as existsSync16, statSync as statSync3, readFileSync as readFileSync15, writeFileSync as writeFileSync8, mkdirSync as mkdirSync9, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join as join7, resolve as resolve8 } from "node:path";
-import { fileURLToPath as fileURLToPath2, pathToFileURL as pathToFileURL6 } from "node:url";
+import { join as join9, resolve as resolve9 } from "node:path";
+import { fileURLToPath as fileURLToPath3, pathToFileURL as pathToFileURL7 } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
 var __create = Object.create;
@@ -3246,9 +3812,9 @@ function nullish(input) {
   return input === null || input === void 0;
 }
 function cleanRegex(source) {
-  const start2 = source.startsWith("^") ? 1 : 0;
+  const start3 = source.startsWith("^") ? 1 : 0;
   const end = source.endsWith("$") ? source.length - 1 : source.length;
-  return source.slice(start2, end);
+  return source.slice(start3, end);
 }
 function floatSafeRemainder(val, step) {
   const ratio = val / step;
@@ -3655,12 +4221,12 @@ function merge(a, b) {
   });
   return clone(a, def);
 }
-function partial(Class2, schema, mask, name = "partial") {
+function partial(Class2, schema, mask, name2 = "partial") {
   const currDef = schema._zod.def;
   const checks = currDef.checks;
   const hasChecks = checks && checks.length > 0;
   if (hasChecks) {
-    throw new Error(`.${name}() cannot be used on object schemas containing refinements`);
+    throw new Error(`.${name2}() cannot be used on object schemas containing refinements`);
   }
   const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
   const newShape = {};
@@ -3719,9 +4285,9 @@ function sizeCaps(defChecks) {
   }
   return caps;
 }
-function attachSchema(issues, start2, inst) {
+function attachSchema(issues, start3, inst) {
   var _a3;
-  for (let i = start2; i < issues.length; i++) {
+  for (let i = start3; i < issues.length; i++) {
     (_a3 = issues[i]).schema ?? (_a3.schema = inst);
   }
 }
@@ -3997,7 +4563,7 @@ function newError(Definition) {
   return new Definition();
 }
 // @__NO_SIDE_EFFECTS__
-function $constructor(name, initializer3, proto, params) {
+function $constructor(name2, initializer3, proto, params) {
   const zodProto = {};
   function Internals(def) {
     this.def = def;
@@ -4015,10 +4581,10 @@ function $constructor(name, initializer3, proto, params) {
       } finally {
         _zodDesc.value = void 0;
       }
-    } else if (inst._zod.traits.has(name)) {
+    } else if (inst._zod.traits.has(name2)) {
       return;
     }
-    inst._zod.traits.add(name);
+    inst._zod.traits.add(name2);
     initializer3(inst, def);
     if (initialized) {
       const own2 = Object.getPrototypeOf(inst);
@@ -4044,7 +4610,7 @@ function $constructor(name, initializer3, proto, params) {
   const Parent = params?.Parent ?? Object;
   class Definition extends Parent {
   }
-  Object.defineProperty(Definition, "name", { value: name });
+  Object.defineProperty(Definition, "name", { value: name2 });
   function _(def) {
     const inst = params?.Parent ? newError(Definition) : this;
     init(inst, def);
@@ -4065,10 +4631,10 @@ function $constructor(name, initializer3, proto, params) {
     value: (inst) => {
       if (params?.Parent && inst instanceof params.Parent)
         return true;
-      return inst?._zod?.traits?.has(name);
+      return inst?._zod?.traits?.has(name2);
     }
   });
-  Object.defineProperty(_, "name", { value: name });
+  Object.defineProperty(_, "name", { value: name2 });
   return _;
 }
 var $ZodAsyncError = class extends Error {
@@ -4077,8 +4643,8 @@ var $ZodAsyncError = class extends Error {
   }
 };
 var $ZodEncodeError = class extends Error {
-  constructor(name) {
-    super(`Encountered unidirectional transform during encode: ${name}`);
+  constructor(name2) {
+    super(`Encountered unidirectional transform during encode: ${name2}`);
     this.name = "ZodEncodeError";
   }
 };
@@ -5150,10 +5716,10 @@ var $ZodCIDRv4 = /* @__PURE__ */ $constructor("$ZodCIDRv4", (inst, def) => {
   $ZodStringFormat.init(inst, def);
 });
 function isValidCIDRv6(value) {
-  const parts = value.split("/");
-  if (parts.length !== 2)
+  const parts2 = value.split("/");
+  if (parts2.length !== 2)
     return false;
-  const [address, prefix] = parts;
+  const [address, prefix] = parts2;
   if (!prefix)
     return false;
   const prefixNum = Number(prefix);
@@ -5359,17 +5925,17 @@ function capSize(inst, size) {
   const caps = sizeCaps(inst._zod.def.checks);
   if (!caps.length)
     return;
-  const cap = Math.min(...caps.map((c) => c[0]));
+  const cap2 = Math.min(...caps.map((c) => c[0]));
   const parse3 = inst._zod.parse;
   inst._zod.parse = (payload, ctx) => {
     const n = size(payload.value);
-    if (n > cap && !ctx?.skipChecks && ctx?.direction !== "backward") {
+    if (n > cap2 && !ctx?.skipChecks && ctx?.direction !== "backward") {
       for (const [max, ch] of sizeCaps(inst._zod.def.checks)) {
         if (n > max && ch._zod.def.when(payload)) {
-          const start2 = payload.issues.length;
+          const start3 = payload.issues.length;
           ch._zod.check(payload);
-          payload.issues[start2].continue = false;
-          attachSchema(payload.issues, start2, inst);
+          payload.issues[start3].continue = false;
+          attachSchema(payload.issues, start3, inst);
           return payload;
         }
       }
@@ -6610,7 +7176,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack2, resolve9) {
+function isRecursive(inst, stack2, resolve10) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -6620,7 +7186,7 @@ function isRecursive(inst, stack2, resolve9) {
   let result = NONE;
   const check = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack2, resolve9);
+      const answer = isRecursive(child, stack2, resolve10);
       if (answer > result)
         result = answer;
     }
@@ -6631,7 +7197,7 @@ function isRecursive(inst, stack2, resolve9) {
       const desc = Object.getOwnPropertyDescriptor(sh3, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve9) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack2, resolve10) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -6695,7 +7261,7 @@ function isRecursive(inst, stack2, resolve9) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve9 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve10 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack2, false) : ASSUMED);
       break;
     }
@@ -7804,15 +8370,15 @@ function foldObjects(members2) {
     for (const key in object2.properties) {
       if (Object.prototype.hasOwnProperty.call(properties, key))
         continue;
-      const parts = [];
+      const parts2 = [];
       for (const other of objects) {
         const part = other.properties?.[key] ?? undeclaredConstraint(other);
         if (part === null || part === void 0)
           continue;
-        if (!parts.some((seen) => JSON.stringify(seen) === JSON.stringify(part)))
-          parts.push(part);
+        if (!parts2.some((seen) => JSON.stringify(seen) === JSON.stringify(part)))
+          parts2.push(part);
       }
-      const merged = parts.length === 1 ? parts[0] : foldObjects(parts) ?? { allOf: parts };
+      const merged = parts2.length === 1 ? parts2[0] : foldObjects(parts2) ?? { allOf: parts2 };
       assignProp(properties, key, merged);
     }
     for (const key of object2.required ?? [])
@@ -11472,7 +12038,7 @@ function wrapSpanContext(spanContext) {
 var contextApi = ContextAPI.getInstance();
 var NoopTracer = class {
   // startSpan starts a noop span.
-  startSpan(name, options, context2 = contextApi.active()) {
+  startSpan(name2, options, context2 = contextApi.active()) {
     const root = Boolean(options === null || options === void 0 ? void 0 : options.root);
     if (root) {
       return new NonRecordingSpan();
@@ -11484,7 +12050,7 @@ var NoopTracer = class {
       return new NonRecordingSpan();
     }
   }
-  startActiveSpan(name, arg2, arg3, arg4) {
+  startActiveSpan(name2, arg2, arg3, arg4) {
     let opts;
     let ctx;
     let fn;
@@ -11501,7 +12067,7 @@ var NoopTracer = class {
       fn = arg4;
     }
     const parentContext = ctx !== null && ctx !== void 0 ? ctx : contextApi.active();
-    const span = this.startSpan(name, opts, parentContext);
+    const span = this.startSpan(name2, opts, parentContext);
     const contextWithSpanSet = setSpan(parentContext, span);
     return contextApi.with(contextWithSpanSet, fn, void 0, span);
   }
@@ -11513,14 +12079,14 @@ function isSpanContext(spanContext) {
 // node_modules/@opentelemetry/api/build/esm/trace/ProxyTracer.js
 var NOOP_TRACER = new NoopTracer();
 var ProxyTracer = class {
-  constructor(provider, name, version2, options) {
+  constructor(provider, name2, version2, options) {
     this._provider = provider;
-    this.name = name;
+    this.name = name2;
     this.version = version2;
     this.options = options;
   }
-  startSpan(name, options, context2) {
-    return this._getTracer().startSpan(name, options, context2);
+  startSpan(name2, options, context2) {
+    return this._getTracer().startSpan(name2, options, context2);
   }
   startActiveSpan(_name, _options, _context, _fn) {
     const tracer = this._getTracer();
@@ -11556,9 +12122,9 @@ var ProxyTracerProvider = class {
   /**
    * Get a {@link ProxyTracer}
    */
-  getTracer(name, version2, options) {
+  getTracer(name2, version2, options) {
     var _a3;
-    return (_a3 = this.getDelegateTracer(name, version2, options)) !== null && _a3 !== void 0 ? _a3 : new ProxyTracer(this, name, version2, options);
+    return (_a3 = this.getDelegateTracer(name2, version2, options)) !== null && _a3 !== void 0 ? _a3 : new ProxyTracer(this, name2, version2, options);
   }
   getDelegate() {
     var _a3;
@@ -11570,9 +12136,9 @@ var ProxyTracerProvider = class {
   setDelegate(delegate) {
     this._delegate = delegate;
   }
-  getDelegateTracer(name, version2, options) {
+  getDelegateTracer(name2, version2, options) {
     var _a3;
-    return (_a3 = this._delegate) === null || _a3 === void 0 ? void 0 : _a3.getTracer(name, version2, options);
+    return (_a3 = this._delegate) === null || _a3 === void 0 ? void 0 : _a3.getTracer(name2, version2, options);
   }
 };
 
@@ -11634,8 +12200,8 @@ var MetricsAPI = class _MetricsAPI {
   /**
    * Returns a meter from the global meter provider.
    */
-  getMeter(name, version2, options) {
-    return this.getMeterProvider().getMeter(name, version2, options);
+  getMeter(name2, version2, options) {
+    return this.getMeterProvider().getMeter(name2, version2, options);
   }
   /** Remove the global meter provider */
   disable() {
@@ -11783,8 +12349,8 @@ var TraceAPI = class _TraceAPI {
   /**
    * Returns a tracer from the global tracer provider.
    */
-  getTracer(name, version2) {
-    return this.getTracerProvider().getTracer(name, version2);
+  getTracer(name2, version2) {
+    return this.getTracerProvider().getTracer(name2, version2);
   }
   /** Remove the global tracer provider */
   disable() {
@@ -11969,21 +12535,21 @@ function requiredClientCapabilitiesForInputRequest(entry) {
   }
 }
 function missingClientCapabilities(required2, declared) {
-  const missing = {};
+  const missing2 = {};
   for (const [capability, requirement] of Object.entries(required2)) {
     if (requirement === void 0) continue;
     const declaredValue = declared === void 0 ? void 0 : declared[capability];
     if (declaredValue === void 0) {
-      missing[capability] = requirement;
+      missing2[capability] = requirement;
       continue;
     }
     if (isPlainObject$7(requirement) && isPlainObject$7(declaredValue)) {
       const missingMembers = {};
       for (const [member, memberRequirement] of Object.entries(requirement)) if (memberRequirement !== void 0 && declaredValue[member] === void 0 && !isImpliedCapabilityMember(capability, member, declaredValue)) missingMembers[member] = memberRequirement;
-      if (Object.keys(missingMembers).length > 0) missing[capability] = missingMembers;
+      if (Object.keys(missingMembers).length > 0) missing2[capability] = missingMembers;
     }
   }
-  return Object.keys(missing).length > 0 ? missing : void 0;
+  return Object.keys(missing2).length > 0 ? missing2 : void 0;
 }
 var FIRST_MODERN_PROTOCOL_VERSION = "2026-07-28";
 var SUPPORTED_MODERN_PROTOCOL_VERSIONS = [FIRST_MODERN_PROTOCOL_VERSION];
@@ -14708,15 +15274,15 @@ function uniqueExtensionIds(extensions) {
 function requireExtension(side, installed, extension, required2) {
   if (!installed.has(required2)) throw new Error(`Extension "${extension}" requires the "${required2}" extension, which this ${side} does not install`);
 }
-function setExtensionRequestHandler(protocol, extension, name, schemas, handler) {
-  if (isSpecNotificationMethod(name)) throw new Error(`Extension "${extension}" cannot register "${name}": it is a core notification`);
-  if (isSpecRequestMethod(name) && !isExtensionReusedRequestMethod(name)) throw new Error(`Extension "${extension}" cannot register "${name}": it is a core method; wrap it with use() instead`);
+function setExtensionRequestHandler(protocol, extension, name2, schemas, handler) {
+  if (isSpecNotificationMethod(name2)) throw new Error(`Extension "${extension}" cannot register "${name2}": it is a core notification`);
+  if (isSpecRequestMethod(name2) && !isExtensionReusedRequestMethod(name2)) throw new Error(`Extension "${extension}" cannot register "${name2}": it is a core method; wrap it with use() instead`);
   try {
-    protocol.assertCanSetRequestHandler(name);
+    protocol.assertCanSetRequestHandler(name2);
   } catch {
-    throw new Error(`Extension "${extension}" cannot register "${name}": another handler already serves it`);
+    throw new Error(`Extension "${extension}" cannot register "${name2}": another handler already serves it`);
   }
-  protocol.setRequestHandler(name, schemas, handler);
+  protocol.setRequestHandler(name2, schemas, handler);
 }
 var isJSONRPCRequest = (value) => JSONRPCRequestSchema.safeParse(value).success;
 var isJSONRPCNotification = (value) => JSONRPCNotificationSchema.safeParse(value).success;
@@ -14944,10 +15510,10 @@ function promptArgumentsFromStandardSchema(schema, logger = console) {
   const jsonSchema = standardSchemaToJsonSchema(schema, "input", logger);
   const properties = jsonSchema.properties || {};
   const required2 = jsonSchema.required || [];
-  return Object.entries(properties).map(([name, prop]) => ({
-    name,
+  return Object.entries(properties).map(([name2, prop]) => ({
+    name: name2,
     description: prop?.description,
-    required: required2.includes(name)
+    required: required2.includes(name2)
   }));
 }
 var REQUEST_STATE_ONLY_LEG_PACING_MS = 250;
@@ -14955,14 +15521,14 @@ function inputRequiredRoundsExceededMessage(method, maxRounds) {
   return `Multi-round-trip request '${method}' still required input after ${maxRounds} rounds (inputRequired.maxRounds)`;
 }
 function sleep(ms, signal) {
-  return new Promise((resolve9, reject) => {
+  return new Promise((resolve10, reject) => {
     if (signal?.aborted) {
       reject(signal.reason instanceof SdkError ? signal.reason : new SdkError(SdkErrorCode.RequestTimeout, String(signal.reason)));
       return;
     }
     const timer = setTimeout(() => {
       signal?.removeEventListener("abort", onAbort);
-      resolve9();
+      resolve10();
     }, ms);
     const onAbort = () => {
       clearTimeout(timer);
@@ -15007,10 +15573,10 @@ function traceContextCarrier(meta2) {
   }
   return carrier;
 }
-function startScope(start2, report2) {
+function startScope(start3, report2) {
   let scope;
   try {
-    scope = start2();
+    scope = start3();
   } catch (error2) {
     report2(asInstrumentationError(error2));
     return;
@@ -15719,7 +16285,7 @@ var Protocol = class {
     const flowStartedAt = Date.now();
     let onAbort;
     let cleanupMessageId;
-    return new Promise((resolve9, reject) => {
+    return new Promise((resolve10, reject) => {
       const earlyReject = (error2) => {
         reject(error2);
       };
@@ -15794,7 +16360,7 @@ var Protocol = class {
             return;
           }
           validateStandardSchema(resultSchema, response.result).then((parseResult) => {
-            if (parseResult.success) resolve9(parseResult.data);
+            if (parseResult.success) resolve10(parseResult.data);
             else reject(new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`));
           }, reject);
           return;
@@ -15822,7 +16388,7 @@ var Protocol = class {
             type: "result",
             result: response.result
           });
-          if (options?.allowInputRequired === true) return resolve9(manualInputRequiredValue(decoded));
+          if (options?.allowInputRequired === true) return resolve10(manualInputRequiredValue(decoded));
           const flow = {
             codec,
             request,
@@ -15835,7 +16401,7 @@ var Protocol = class {
             }, resultSchema, legOptions, acceptExtensionResultTypes)
           };
           const inputRequired$1 = decoded;
-          return resolve9(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
+          return resolve10(runInScope(scope, () => this._resolveNonCompleteResult(inputRequired$1, flow)));
         }
         const result = decoded.result;
         validateStandardSchema(resultSchema, result).then((parseResult) => {
@@ -15844,7 +16410,7 @@ var Protocol = class {
               type: "result",
               result: response.result
             });
-            resolve9(parseResult.data);
+            resolve10(parseResult.data);
           } else {
             const error2 = new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${request.method}: ${parseResult.error}`);
             scope?.end({
@@ -16396,7 +16962,7 @@ function openTelemetryInstrumentation(scopeName) {
     if (durations === void 0 || durationsProvider !== provider) {
       durationsProvider = provider;
       const meter = provider.getMeter(scopeName);
-      const histogram = (name, description) => meter.createHistogram(name, {
+      const histogram = (name2, description) => meter.createHistogram(name2, {
         unit: "s",
         description,
         advice: { explicitBucketBoundaries: DURATION_BUCKETS }
@@ -16517,8 +17083,8 @@ function openTelemetryInstrumentation(scopeName) {
 }
 function targetOf(operation) {
   if (operation.method !== "tools/call" && operation.method !== "prompts/get") return void 0;
-  const name = operation.params?.name;
-  return typeof name === "string" ? name : void 0;
+  const name2 = operation.params?.name;
+  return typeof name2 === "string" ? name2 : void 0;
 }
 function spanName(method, target) {
   return target === void 0 ? method : `${method} ${target}`;
@@ -16622,22 +17188,22 @@ function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
 }
 var TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
-function validateToolName(name) {
+function validateToolName(name2) {
   const warnings = [];
-  if (name.length === 0) return {
+  if (name2.length === 0) return {
     isValid: false,
     warnings: ["Tool name cannot be empty"]
   };
-  if (name.length > 128) return {
+  if (name2.length > 128) return {
     isValid: false,
-    warnings: [`Tool name exceeds maximum length of 128 characters (current: ${name.length})`]
+    warnings: [`Tool name exceeds maximum length of 128 characters (current: ${name2.length})`]
   };
-  if (name.includes(" ")) warnings.push("Tool name contains spaces, which may cause parsing issues");
-  if (name.includes(",")) warnings.push("Tool name contains commas, which may cause parsing issues");
-  if (name.startsWith("-") || name.endsWith("-")) warnings.push("Tool name starts or ends with a dash, which may cause parsing issues in some contexts");
-  if (name.startsWith(".") || name.endsWith(".")) warnings.push("Tool name starts or ends with a dot, which may cause parsing issues in some contexts");
-  if (!TOOL_NAME_REGEX.test(name)) {
-    const invalidChars = [...name].filter((char) => !/[A-Za-z0-9._-]/.test(char)).filter((char, index, arr) => arr.indexOf(char) === index);
+  if (name2.includes(" ")) warnings.push("Tool name contains spaces, which may cause parsing issues");
+  if (name2.includes(",")) warnings.push("Tool name contains commas, which may cause parsing issues");
+  if (name2.startsWith("-") || name2.endsWith("-")) warnings.push("Tool name starts or ends with a dash, which may cause parsing issues in some contexts");
+  if (name2.startsWith(".") || name2.endsWith(".")) warnings.push("Tool name starts or ends with a dot, which may cause parsing issues in some contexts");
+  if (!TOOL_NAME_REGEX.test(name2)) {
+    const invalidChars = [...name2].filter((char) => !/[A-Za-z0-9._-]/.test(char)).filter((char, index, arr) => arr.indexOf(char) === index);
     warnings.push(`Tool name contains invalid characters: ${invalidChars.map((c) => `"${c}"`).join(", ")}`, "Allowed characters are: A-Z, a-z, 0-9, underscore (_), dash (-), and dot (.)");
     return {
       isValid: false,
@@ -16649,18 +17215,18 @@ function validateToolName(name) {
     warnings
   };
 }
-function issueToolNameWarning(name, warnings, logger = console) {
+function issueToolNameWarning(name2, warnings, logger = console) {
   if (warnings.length > 0) {
-    logger.warn?.(`Tool name validation warning for "${name}":`);
+    logger.warn?.(`Tool name validation warning for "${name2}":`);
     for (const warning of warnings) logger.warn?.(`  - ${warning}`);
     logger.warn?.("Tool registration will proceed, but this may cause compatibility issues.");
     logger.warn?.("Consider updating the tool name to conform to the MCP tool naming standard.");
     logger.warn?.("See SEP: Specify Format for Tool Names (https://github.com/modelcontextprotocol/modelcontextprotocol/issues/986) for more details.");
   }
 }
-function validateAndWarnToolName(name, logger) {
-  const result = validateToolName(name);
-  issueToolNameWarning(name, result.warnings, logger);
+function validateAndWarnToolName(name2, logger) {
+  const result = validateToolName(name2);
+  issueToolNameWarning(name2, result.warnings, logger);
   return result.isValid;
 }
 function isZodV4Schema(v) {
@@ -16765,15 +17331,15 @@ var PerRequestHTTPServerTransport = class {
     };
     if (isJSONRPCRequest(message)) {
       this._requestId = message.id;
-      let resolve9;
+      let resolve10;
       let reject;
       const promise = new Promise((promiseResolve, promiseReject) => {
-        resolve9 = promiseResolve;
+        resolve10 = promiseResolve;
         reject = promiseReject;
       });
       this._deferredResponse = {
         promise,
-        resolve: resolve9,
+        resolve: resolve10,
         reject,
         settled: false
       };
@@ -16918,10 +17484,10 @@ var PerRequestHTTPServerTransport = class {
   drained() {
     if (this.backlog() === 0) return Promise.resolve();
     if (this._drained === void 0) {
-      let resolve9;
+      let resolve10;
       this._drained = {
-        promise: new Promise((settle2) => resolve9 = settle2),
-        resolve: resolve9
+        promise: new Promise((settle2) => resolve10 = settle2),
+        resolve: resolve10
       };
     }
     return this._drained.promise;
@@ -17113,9 +17679,9 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
   exports.ValueScope = exports.ValueScopeName = exports.Scope = exports.varKinds = exports.UsedValueState = void 0;
   const code_1 = require_code$1();
   var ValueError = class extends Error {
-    constructor(name) {
-      super(`CodeGen: "code" for ${name} not defined`);
-      this.value = name.value;
+    constructor(name2) {
+      super(`CodeGen: "code" for ${name2} not defined`);
+      this.value = name2.value;
     }
   };
   var UsedValueState;
@@ -17185,23 +17751,23 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
     value(nameOrPrefix, value) {
       var _a3;
       if (value.ref === void 0) throw new Error("CodeGen: ref must be passed in value");
-      const name = this.toName(nameOrPrefix);
-      const { prefix } = name;
+      const name2 = this.toName(nameOrPrefix);
+      const { prefix } = name2;
       const valueKey = (_a3 = value.key) !== null && _a3 !== void 0 ? _a3 : value.ref;
       let vs = this._values[prefix];
       if (vs) {
         const _name = vs.get(valueKey);
         if (_name) return _name;
       } else vs = this._values[prefix] = /* @__PURE__ */ new Map();
-      vs.set(valueKey, name);
+      vs.set(valueKey, name2);
       const s = this._scope[prefix] || (this._scope[prefix] = []);
       const itemIndex = s.length;
       s[itemIndex] = value.ref;
-      name.setValue(value, {
+      name2.setValue(value, {
         property: prefix,
         itemIndex
       });
-      return name;
+      return name2;
     }
     getValue(prefix, keyOrRef) {
       const vs = this._values[prefix];
@@ -17209,15 +17775,15 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
       return vs.get(keyOrRef);
     }
     scopeRefs(scopeName, values = this._values) {
-      return this._reduceValues(values, (name) => {
-        if (name.scopePath === void 0) throw new Error(`CodeGen: name "${name}" has no value`);
-        return (0, code_1._)`${scopeName}${name.scopePath}`;
+      return this._reduceValues(values, (name2) => {
+        if (name2.scopePath === void 0) throw new Error(`CodeGen: name "${name2}" has no value`);
+        return (0, code_1._)`${scopeName}${name2.scopePath}`;
       });
     }
     scopeCode(values = this._values, usedValues, getCode) {
-      return this._reduceValues(values, (name) => {
-        if (name.value === void 0) throw new Error(`CodeGen: name "${name}" has no value`);
-        return name.value.code;
+      return this._reduceValues(values, (name2) => {
+        if (name2.value === void 0) throw new Error(`CodeGen: name "${name2}" has no value`);
+        return name2.value.code;
       }, usedValues, getCode);
     }
     _reduceValues(values, valueCode, usedValues = {}, getCode) {
@@ -17226,16 +17792,16 @@ var require_scope = /* @__PURE__ */ __commonJSMin(((exports) => {
         const vs = values[prefix];
         if (!vs) continue;
         const nameSet = usedValues[prefix] = usedValues[prefix] || /* @__PURE__ */ new Map();
-        vs.forEach((name) => {
-          if (nameSet.has(name)) return;
-          nameSet.set(name, UsedValueState.Started);
-          let c = valueCode(name);
+        vs.forEach((name2) => {
+          if (nameSet.has(name2)) return;
+          nameSet.set(name2, UsedValueState.Started);
+          let c = valueCode(name2);
           if (c) {
             const def = this.opts.es5 ? exports.varKinds.var : exports.varKinds.const;
-            code = (0, code_1._)`${code}${def} ${name} = ${c};${this.opts._n}`;
-          } else if (c = getCode === null || getCode === void 0 ? void 0 : getCode(name)) code = (0, code_1._)`${code}${c}${this.opts._n}`;
-          else throw new ValueError(name);
-          nameSet.set(name, UsedValueState.Completed);
+            code = (0, code_1._)`${code}${def} ${name2} = ${c};${this.opts._n}`;
+          } else if (c = getCode === null || getCode === void 0 ? void 0 : getCode(name2)) code = (0, code_1._)`${code}${c}${this.opts._n}`;
+          else throw new ValueError(name2);
+          nameSet.set(name2, UsedValueState.Completed);
         });
       }
       return code;
@@ -17343,10 +17909,10 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
   };
   var Def = class extends Node {
-    constructor(varKind, name, rhs) {
+    constructor(varKind, name2, rhs) {
       super();
       this.varKind = varKind;
-      this.name = name;
+      this.name = name2;
       this.rhs = rhs;
     }
     render({ es5, _n }) {
@@ -17549,28 +18115,28 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
   };
   var ForRange = class extends For {
-    constructor(varKind, name, from, to) {
+    constructor(varKind, name2, from, to) {
       super();
       this.varKind = varKind;
-      this.name = name;
+      this.name = name2;
       this.from = from;
       this.to = to;
     }
     render(opts) {
       const varKind = opts.es5 ? scope_1.varKinds.var : this.varKind;
-      const { name, from, to } = this;
-      return `for(${varKind} ${name}=${from}; ${name}<${to}; ${name}++)` + super.render(opts);
+      const { name: name2, from, to } = this;
+      return `for(${varKind} ${name2}=${from}; ${name2}<${to}; ${name2}++)` + super.render(opts);
     }
     get names() {
       return addExprNames(addExprNames(super.names, this.from), this.to);
     }
   };
   var ForIter = class extends For {
-    constructor(loop, varKind, name, iterable) {
+    constructor(loop, varKind, name2, iterable) {
       super();
       this.loop = loop;
       this.varKind = varKind;
-      this.name = name;
+      this.name = name2;
       this.iterable = iterable;
     }
     render(opts) {
@@ -17586,9 +18152,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
   };
   var Func = class extends BlockNode {
-    constructor(name, args, async) {
+    constructor(name2, args, async) {
       super();
-      this.name = name;
+      this.name = name2;
       this.args = args;
       this.async = async;
     }
@@ -17670,9 +18236,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       return this._extScope.name(prefix);
     }
     scopeValue(prefixOrName, value) {
-      const name = this._extScope.value(prefixOrName, value);
-      (this._values[name.prefix] || (this._values[name.prefix] = /* @__PURE__ */ new Set())).add(name);
-      return name;
+      const name2 = this._extScope.value(prefixOrName, value);
+      (this._values[name2.prefix] || (this._values[name2.prefix] = /* @__PURE__ */ new Set())).add(name2);
+      return name2;
     }
     getScopeValue(prefix, keyOrRef) {
       return this._extScope.getValue(prefix, keyOrRef);
@@ -17684,10 +18250,10 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       return this._extScope.scopeCode(this._values);
     }
     _def(varKind, nameOrPrefix, rhs, constant) {
-      const name = this._scope.toName(nameOrPrefix);
-      if (rhs !== void 0 && constant) this._constants[name.str] = rhs;
-      this._leafNode(new Def(varKind, name, rhs));
-      return name;
+      const name2 = this._scope.toName(nameOrPrefix);
+      if (rhs !== void 0 && constant) this._constants[name2.str] = rhs;
+      this._leafNode(new Def(varKind, name2, rhs));
+      return name2;
     }
     const(nameOrPrefix, rhs, _constant) {
       return this._def(scope_1.varKinds.const, nameOrPrefix, rhs, _constant);
@@ -17747,24 +18313,24 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       return this._for(new ForLoop(iteration), forBody);
     }
     forRange(nameOrPrefix, from, to, forBody, varKind = this.opts.es5 ? scope_1.varKinds.var : scope_1.varKinds.let) {
-      const name = this._scope.toName(nameOrPrefix);
-      return this._for(new ForRange(varKind, name, from, to), () => forBody(name));
+      const name2 = this._scope.toName(nameOrPrefix);
+      return this._for(new ForRange(varKind, name2, from, to), () => forBody(name2));
     }
     forOf(nameOrPrefix, iterable, forBody, varKind = scope_1.varKinds.const) {
-      const name = this._scope.toName(nameOrPrefix);
+      const name2 = this._scope.toName(nameOrPrefix);
       if (this.opts.es5) {
         const arr = iterable instanceof code_1.Name ? iterable : this.var("_arr", iterable);
         return this.forRange("_i", 0, (0, code_1._)`${arr}.length`, (i) => {
-          this.var(name, (0, code_1._)`${arr}[${i}]`);
-          forBody(name);
+          this.var(name2, (0, code_1._)`${arr}[${i}]`);
+          forBody(name2);
         });
       }
-      return this._for(new ForIter("of", varKind, name, iterable), () => forBody(name));
+      return this._for(new ForIter("of", varKind, name2, iterable), () => forBody(name2));
     }
     forIn(nameOrPrefix, obj, forBody, varKind = this.opts.es5 ? scope_1.varKinds.var : scope_1.varKinds.const) {
       if (this.opts.ownProperties) return this.forOf(nameOrPrefix, (0, code_1._)`Object.keys(${obj})`, forBody);
-      const name = this._scope.toName(nameOrPrefix);
-      return this._for(new ForIter("in", varKind, name, obj), () => forBody(name));
+      const name2 = this._scope.toName(nameOrPrefix);
+      return this._for(new ForIter("in", varKind, name2, obj), () => forBody(name2));
     }
     endFor() {
       return this._endBlockNode(For);
@@ -17814,8 +18380,8 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       this._nodes.length = len;
       return this;
     }
-    func(name, args = code_1.nil, async, funcBody) {
-      this._blockNode(new Func(name, args, async));
+    func(name2, args = code_1.nil, async, funcBody) {
+      this._blockNode(new Func(name2, args, async));
       if (funcBody) this.code(funcBody).endFunc();
       return this;
     }
@@ -18486,12 +19052,12 @@ var require_code = /* @__PURE__ */ __commonJSMin(((exports) => {
     });
   }
   exports.checkReportMissingProp = checkReportMissingProp;
-  function checkMissingProp({ gen, data, it: { opts } }, properties, missing) {
-    return (0, codegen_1.or)(...properties.map((prop) => (0, codegen_1.and)(noPropertyInData(gen, data, prop, opts.ownProperties), (0, codegen_1._)`${missing} = ${prop}`)));
+  function checkMissingProp({ gen, data, it: { opts } }, properties, missing2) {
+    return (0, codegen_1.or)(...properties.map((prop) => (0, codegen_1.and)(noPropertyInData(gen, data, prop, opts.ownProperties), (0, codegen_1._)`${missing2} = ${prop}`)));
   }
   exports.checkMissingProp = checkMissingProp;
-  function reportMissingProp(cxt, missing) {
-    cxt.setParams({ missingProperty: missing }, true);
+  function reportMissingProp(cxt, missing2) {
+    cxt.setParams({ missingProperty: missing2 }, true);
     cxt.error();
   }
   exports.reportMissingProp = reportMissingProp;
@@ -19546,7 +20112,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, ref);
     const schOrFunc = root.refs[ref];
     if (schOrFunc) return schOrFunc;
-    let _sch = resolve9.call(this, root, ref);
+    let _sch = resolve10.call(this, root, ref);
     if (_sch === void 0) {
       const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
       const { schemaId } = this.opts;
@@ -19572,7 +20138,7 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
   function sameSchemaEnv(s1, s2) {
     return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
   }
-  function resolve9(root, ref) {
+  function resolve10(root, ref) {
     let sch;
     while (typeof (sch = this.refs[ref]) == "string") ref = sch;
     return sch || this.schemas[ref] || resolveSchema.call(this, root, ref);
@@ -19735,28 +20301,28 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       if (left.length === 1 && left[0] === "") left.length = 0;
       if (right.length === 1 && right[0] === "") right.length = 0;
     }
-    const parts = left.concat(right);
+    const parts2 = left.concat(right);
     let hextetCount = 0;
-    for (let i = 0; i < parts.length; i++) {
-      const part = parts[i];
+    for (let i = 0; i < parts2.length; i++) {
+      const part = parts2[i];
       if (part === "") return void 0;
       if (part.indexOf(".") !== -1) {
-        if (i !== parts.length - 1 || compression !== -1 && right.length === 0 || !isIPv4(part)) return void 0;
+        if (i !== parts2.length - 1 || compression !== -1 && right.length === 0 || !isIPv4(part)) return void 0;
         hextetCount += 2;
         continue;
       }
       if (!isHextet(part)) return void 0;
-      parts[i] = parseInt(part, 16).toString(16);
+      parts2[i] = parseInt(part, 16).toString(16);
       hextetCount++;
     }
     if (compression === -1) {
       if (hextetCount !== 8) return void 0;
-      return compressIPv6ZeroRun(parts);
+      return compressIPv6ZeroRun(parts2);
     }
     if (hextetCount >= 8) return void 0;
-    const expanded = parts.slice(0, left.length);
+    const expanded = parts2.slice(0, left.length);
     for (let i = hextetCount; i < 8; i++) expanded.push("0");
-    for (let i = left.length; i < parts.length; i++) expanded.push(parts[i]);
+    for (let i = left.length; i < parts2.length; i++) expanded.push(parts2[i]);
     return compressIPv6ZeroRun(expanded);
   }
   function normalizeIPv6(host) {
@@ -19950,9 +20516,9 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
         if (code < 128) output += isEscapeSafe(code) ? ch : BYTE_HEX[code];
         else if (code < 55296 || code > 57343) output += percentEncodeNonAscii(code);
         else if (code <= 56319 && i + 1 < input.length) {
-          const low2 = input.charCodeAt(i + 1);
-          if (low2 >= 56320 && low2 <= 57343) {
-            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low2 - 56320));
+          const low3 = input.charCodeAt(i + 1);
+          if (low3 >= 56320 && low3 <= 57343) {
+            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low3 - 56320));
             i++;
           } else output += percentEncodeNonAscii(65533);
         } else output += percentEncodeNonAscii(65533);
@@ -19980,9 +20546,9 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
         if (code < 128) output += BYTE_HEX[code];
         else if (code < 55296 || code > 57343) output += percentEncodeNonAscii(code);
         else if (code <= 56319 && i + 1 < input.length) {
-          const low2 = input.charCodeAt(i + 1);
-          if (low2 >= 56320 && low2 <= 57343) {
-            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low2 - 56320));
+          const low3 = input.charCodeAt(i + 1);
+          if (low3 >= 56320 && low3 <= 57343) {
+            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low3 - 56320));
             i++;
           } else output += percentEncodeNonAscii(65533);
         } else output += percentEncodeNonAscii(65533);
@@ -20008,9 +20574,9 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
         if (code < 128) output += BYTE_HEX[code];
         else if (code < 55296 || code > 57343) output += percentEncodeNonAscii(code);
         else if (code <= 56319 && i + 1 < input.length) {
-          const low2 = input.charCodeAt(i + 1);
-          if (low2 >= 56320 && low2 <= 57343) {
-            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low2 - 56320));
+          const low3 = input.charCodeAt(i + 1);
+          if (low3 >= 56320 && low3 <= 57343) {
+            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low3 - 56320));
             i++;
           } else output += percentEncodeNonAscii(65533);
         } else output += percentEncodeNonAscii(65533);
@@ -20051,9 +20617,9 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
         if (code < 128) output += isEscapeSafe(code) ? ch : BYTE_HEX[code];
         else if (code < 55296 || code > 57343) output += percentEncodeNonAscii(code);
         else if (code <= 56319 && i + 1 < input.length) {
-          const low2 = input.charCodeAt(i + 1);
-          if (low2 >= 56320 && low2 <= 57343) {
-            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low2 - 56320));
+          const low3 = input.charCodeAt(i + 1);
+          if (low3 >= 56320 && low3 <= 57343) {
+            output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low3 - 56320));
             i++;
           } else output += percentEncodeNonAscii(65533);
         } else output += percentEncodeNonAscii(65533);
@@ -20134,8 +20700,8 @@ var require_schemes = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     "urn",
     "urn:uuid"
   ];
-  function isValidSchemeName(name) {
-    return supportedSchemeNames.indexOf(name) !== -1;
+  function isValidSchemeName(name2) {
+    return supportedSchemeNames.indexOf(name2) !== -1;
   }
   function wsIsSecure(wsComponent) {
     if (wsComponent.secure === true) return true;
@@ -20288,7 +20854,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     else if (typeof uri === "object") uri = parse3(serialize(uri, options), options);
     return uri;
   }
-  function resolve9(baseURI, relativeURI, options) {
+  function resolve10(baseURI, relativeURI, options) {
     const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
     const { parsed: baseParsed, malformedAuthorityOrPort: baseMalformed, malformedPercentEncoding: baseMalformedPercentEncoding, malformedSchemeSpecific: baseMalformedSchemeSpecific, malformedHost: baseMalformedHost, malformedScheme: baseMalformedScheme } = parseWithStatus(baseURI, schemelessOptions);
     const { parsed: relativeParsed, malformedAuthorityOrPort: relativeMalformed, malformedPercentEncoding: relativeMalformedPercentEncoding, malformedSchemeSpecific: relativeMalformedSchemeSpecific, malformedHost: relativeMalformedHost, malformedScheme: relativeMalformedScheme } = parseWithStatus(relativeURI, schemelessOptions);
@@ -20304,42 +20870,42 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     schemelessOptions.skipEscape = true;
     return serialize(resolved, schemelessOptions);
   }
-  function resolveComponent(base, relative3, options, skipNormalization) {
+  function resolveComponent(base, relative4, options, skipNormalization) {
     const target = {};
     if (!skipNormalization) {
       base = parse3(serialize(base, options), options);
-      relative3 = parse3(serialize(relative3, options), options);
+      relative4 = parse3(serialize(relative4, options), options);
     }
     options = options || {};
-    if (!options.tolerant && relative3.scheme) {
-      target.scheme = relative3.scheme;
-      target.userinfo = relative3.userinfo;
-      target.host = relative3.host;
-      target.port = relative3.port;
-      target.path = removeDotSegments(relative3.path || "");
-      target.query = relative3.query;
+    if (!options.tolerant && relative4.scheme) {
+      target.scheme = relative4.scheme;
+      target.userinfo = relative4.userinfo;
+      target.host = relative4.host;
+      target.port = relative4.port;
+      target.path = removeDotSegments(relative4.path || "");
+      target.query = relative4.query;
     } else {
-      if (relative3.userinfo !== void 0 || relative3.host !== void 0 || relative3.port !== void 0) {
-        target.userinfo = relative3.userinfo;
-        target.host = relative3.host;
-        target.port = relative3.port;
-        target.path = removeDotSegments(relative3.path || "");
-        target.query = relative3.query;
+      if (relative4.userinfo !== void 0 || relative4.host !== void 0 || relative4.port !== void 0) {
+        target.userinfo = relative4.userinfo;
+        target.host = relative4.host;
+        target.port = relative4.port;
+        target.path = removeDotSegments(relative4.path || "");
+        target.query = relative4.query;
       } else {
-        if (!relative3.path) {
+        if (!relative4.path) {
           target.path = base.path;
-          if (relative3.query !== void 0) target.query = relative3.query;
+          if (relative4.query !== void 0) target.query = relative4.query;
           else target.query = base.query;
         } else {
-          if (relative3.path[0] === "/") target.path = removeDotSegments(relative3.path);
+          if (relative4.path[0] === "/") target.path = removeDotSegments(relative4.path);
           else {
             const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
-            if (baseHasAuthority && !base.path) target.path = "/" + relative3.path;
-            else if (!base.path) target.path = relative3.path;
-            else target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative3.path;
+            if (baseHasAuthority && !base.path) target.path = "/" + relative4.path;
+            else if (!base.path) target.path = relative4.path;
+            else target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative4.path;
             target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
           }
-          target.query = relative3.query;
+          target.query = relative4.query;
         }
         target.userinfo = base.userinfo;
         target.host = base.host;
@@ -20347,7 +20913,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       }
       target.scheme = base.scheme;
     }
-    target.fragment = relative3.fragment;
+    target.fragment = relative4.fragment;
     return target;
   }
   function equal(uriA, uriB, options) {
@@ -20588,7 +21154,7 @@ var require_fast_uri = /* @__PURE__ */ __commonJSMin(((exports, module) => {
   const fastUri = {
     SCHEMES: SCHEMES2,
     normalize,
-    resolve: resolve9,
+    resolve: resolve10,
     resolveComponent,
     equal,
     serialize,
@@ -20979,9 +21545,9 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
       }
       return this;
     }
-    addFormat(name, format) {
+    addFormat(name2, format) {
       if (typeof format == "string") format = new RegExp(format);
-      this.formats[name] = format;
+      this.formats[name2] = format;
       return this;
     }
     errorsText(errors = this.errors, { separator = ", ", dataVar = "data" } = {}) {
@@ -21081,9 +21647,9 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
     else for (const key in optsSchemas) this.addSchema(optsSchemas[key], key);
   }
   function addInitialFormats() {
-    for (const name in this.opts.formats) {
-      const format = this.opts.formats[name];
-      if (format) this.addFormat(name, format);
+    for (const name2 in this.opts.formats) {
+      const format = this.opts.formats[name2];
+      if (format) this.addFormat(name2, format);
     }
   }
   function addInitialKeywords(defs) {
@@ -21499,14 +22065,14 @@ var require_required = /* @__PURE__ */ __commonJSMin(((exports) => {
         else for (const prop of schema) (0, code_1.checkReportMissingProp)(cxt, prop);
       }
       function exitOnErrorMode() {
-        const missing = gen.let("missing");
+        const missing2 = gen.let("missing");
         if (useLoop || $data) {
           const valid = gen.let("valid", true);
-          cxt.block$data(valid, () => loopUntilMissing(missing, valid));
+          cxt.block$data(valid, () => loopUntilMissing(missing2, valid));
           cxt.ok(valid);
         } else {
-          gen.if((0, code_1.checkMissingProp)(cxt, schema, missing));
-          (0, code_1.reportMissingProp)(cxt, missing);
+          gen.if((0, code_1.checkMissingProp)(cxt, schema, missing2));
+          (0, code_1.reportMissingProp)(cxt, missing2);
           gen.else();
         }
       }
@@ -21516,10 +22082,10 @@ var require_required = /* @__PURE__ */ __commonJSMin(((exports) => {
           gen.if((0, code_1.noPropertyInData)(gen, data, prop, opts.ownProperties), () => cxt.error());
         });
       }
-      function loopUntilMissing(missing, valid) {
-        cxt.setParams({ missingProperty: missing });
-        gen.forOf(missing, schemaCode, () => {
-          gen.assign(valid, (0, code_1.propertyInData)(gen, data, missing, opts.ownProperties));
+      function loopUntilMissing(missing2, valid) {
+        cxt.setParams({ missingProperty: missing2 });
+        gen.forOf(missing2, schemaCode, () => {
+          gen.assign(valid, (0, code_1.propertyInData)(gen, data, missing2, opts.ownProperties));
           gen.if((0, codegen_1.not)(valid), () => {
             cxt.error();
             gen.break();
@@ -21978,7 +22544,7 @@ var require_dependencies = /* @__PURE__ */ __commonJSMin(((exports) => {
   function validatePropertyDeps(cxt, propertyDeps = cxt.schema) {
     const { gen, data, it } = cxt;
     if (Object.keys(propertyDeps).length === 0) return;
-    const missing = gen.let("missing");
+    const missing2 = gen.let("missing");
     for (const prop in propertyDeps) {
       const deps = propertyDeps[prop];
       if (deps.length === 0) continue;
@@ -21992,8 +22558,8 @@ var require_dependencies = /* @__PURE__ */ __commonJSMin(((exports) => {
         for (const depProp of deps) (0, code_1.checkReportMissingProp)(cxt, depProp);
       });
       else {
-        gen.if((0, codegen_1._)`${hasProperty} && (${(0, code_1.checkMissingProp)(cxt, deps, missing)})`);
-        (0, code_1.reportMissingProp)(cxt, missing);
+        gen.if((0, codegen_1._)`${hasProperty} && (${(0, code_1.checkMissingProp)(cxt, deps, missing2)})`);
+        (0, code_1.reportMissingProp)(cxt, missing2);
         gen.else();
       }
     }
@@ -24287,9 +24853,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports, module) => {
     if (opts.keywords) (0, limit_1.default)(ajv);
     return ajv;
   };
-  formatsPlugin.get = (name, mode = "full") => {
-    const f3 = (mode === "fast" ? formats_1.fastFormats : formats_1.fullFormats)[name];
-    if (!f3) throw new Error(`Unknown format "${name}"`);
+  formatsPlugin.get = (name2, mode = "full") => {
+    const f3 = (mode === "fast" ? formats_1.fastFormats : formats_1.fullFormats)[name2];
+    if (!f3) throw new Error(`Unknown format "${name2}"`);
     return f3;
   };
   function addFormats2(ajv, list2, fs, exportName) {
@@ -24403,8 +24969,8 @@ function contextFor(mcp, id, installed) {
     use(method, middleware) {
       useAsExtension(server, method, middleware);
     },
-    setRequestHandler(name, schemas, handler) {
-      setExtensionRequestHandler(server, id, name, schemas, handler);
+    setRequestHandler(name2, schemas, handler) {
+      setExtensionRequestHandler(server, id, name2, schemas, handler);
     }
   };
 }
@@ -24567,8 +25133,8 @@ var Server = class extends Protocol {
       if (identity.clientInfo !== void 0) server._clientVersion = identity.clientInfo;
     };
     installDiscoverHandler = (server, servedModernVersions) => {
-      const missing = servedModernVersions.filter((version2) => !server._supportedProtocolVersions.includes(version2));
-      if (missing.length > 0) server._supportedProtocolVersions = [...server._supportedProtocolVersions, ...missing];
+      const missing2 = servedModernVersions.filter((version2) => !server._supportedProtocolVersions.includes(version2));
+      if (missing2.length > 0) server._supportedProtocolVersions = [...server._supportedProtocolVersions, ...missing2];
       server.setRequestHandler("server/discover", () => server._ondiscover());
     };
     readServerIdentity = (server) => server._serverInfo;
@@ -24807,8 +25373,8 @@ var Server = class extends Protocol {
       const declared = this._inputRequestCapabilityView(ctx);
       for (const [key, entry] of Object.entries(inputRequests)) {
         const { embedded, required: required2 } = coerceEmbeddedInputRequest(method, key, entry);
-        const missing = missingClientCapabilities(required2, declared);
-        if (missing !== void 0) throw new MissingRequiredClientCapabilityError({ requiredCapabilities: missing }, `Cannot request input '${key}' (${embedded.method}): the request's client capabilities do not declare the required capability`);
+        const missing2 = missingClientCapabilities(required2, declared);
+        if (missing2 !== void 0) throw new MissingRequiredClientCapabilityError({ requiredCapabilities: missing2 }, `Cannot request input '${key}' (${embedded.method}): the request's client capabilities do not declare the required capability`);
       }
     }
     return result;
@@ -25235,14 +25801,14 @@ var McpServer = class {
   *
   * @internal
   */
-  toolInputSchemaJson(name) {
-    const tool = this._registeredTools[name];
+  toolInputSchemaJson(name2) {
+    const tool = this._registeredTools[name2];
     if (tool === void 0 || !tool.enabled) return void 0;
-    if (Object.hasOwn(this._toolInputSchemaJson, name)) return this._toolInputSchemaJson[name];
+    if (Object.hasOwn(this._toolInputSchemaJson, name2)) return this._toolInputSchemaJson[name2];
     if (tool.inputSchema === void 0) return EMPTY_OBJECT_JSON_SCHEMA;
     try {
       const json = standardSchemaToJsonSchema(tool.inputSchema, "input", instanceLogger(this));
-      this._toolInputSchemaJson[name] = json;
+      this._toolInputSchemaJson[name2] = json;
       return json;
     } catch {
       return;
@@ -25320,12 +25886,12 @@ var McpServer = class {
     this.server.assertCanSetRequestHandler("tools/list");
     this.server.assertCanSetRequestHandler("tools/call");
     this.server.registerCapabilities({ tools: { listChanged: this.server.getCapabilities().tools?.listChanged ?? true } });
-    this.server.setRequestHandler("tools/list", () => ({ tools: Object.entries(this._registeredTools).filter(([, tool]) => tool.enabled).map(([name, tool]) => {
+    this.server.setRequestHandler("tools/list", () => ({ tools: Object.entries(this._registeredTools).filter(([, tool]) => tool.enabled).map(([name2, tool]) => {
       const toolDefinition = {
-        name,
+        name: name2,
         title: tool.title,
         description: tool.description,
-        inputSchema: tool.inputSchema ? convertListedInputSchema(name, tool.inputSchema, instanceLogger(this)) : EMPTY_OBJECT_JSON_SCHEMA,
+        inputSchema: tool.inputSchema ? convertListedInputSchema(name2, tool.inputSchema, instanceLogger(this)) : EMPTY_OBJECT_JSON_SCHEMA,
         annotations: tool.annotations,
         icons: tool.icons,
         execution: tool.execution,
@@ -25472,8 +26038,8 @@ var McpServer = class {
       return { resources: [...resources, ...templateResources] };
     });
     this.server.setRequestHandler("resources/templates/list", async () => {
-      return { resourceTemplates: Object.entries(this._registeredResourceTemplates).map(([name, template]) => ({
-        name,
+      return { resourceTemplates: Object.entries(this._registeredResourceTemplates).map(([name2, template]) => ({
+        name: name2,
         uriTemplate: template.resourceTemplate.uriTemplate.toString(),
         ...template.metadata
       })) };
@@ -25510,9 +26076,9 @@ var McpServer = class {
     this.server.assertCanSetRequestHandler("prompts/list");
     this.server.assertCanSetRequestHandler("prompts/get");
     this.server.registerCapabilities({ prompts: { listChanged: this.server.getCapabilities().prompts?.listChanged ?? true } });
-    this.server.setRequestHandler("prompts/list", () => ({ prompts: Object.entries(this._registeredPrompts).filter(([, prompt]) => prompt.enabled).map(([name, prompt]) => {
+    this.server.setRequestHandler("prompts/list", () => ({ prompts: Object.entries(this._registeredPrompts).filter(([, prompt]) => prompt.enabled).map(([name2, prompt]) => {
       return {
-        name,
+        name: name2,
         title: prompt.title,
         description: prompt.description,
         arguments: prompt.argsSchema ? promptArgumentsFromStandardSchema(prompt.argsSchema, instanceLogger(this)) : void 0,
@@ -25528,29 +26094,29 @@ var McpServer = class {
     });
     this._promptHandlersInitialized = true;
   }
-  registerResource(name, uriOrTemplate, config2, readCallback) {
+  registerResource(name2, uriOrTemplate, config2, readCallback) {
     const { cacheHint, scopeChallenge, ...resourceMetadata } = config2;
     const metadata = resourceMetadata;
-    if (cacheHint !== void 0) assertValidCacheHint(cacheHint, `resource ${name}`);
+    if (cacheHint !== void 0) assertValidCacheHint(cacheHint, `resource ${name2}`);
     if (typeof uriOrTemplate === "string") {
       if (this._registeredResources[uriOrTemplate]) throw new Error(`Resource ${uriOrTemplate} is already registered`);
-      const registeredResource = this._createRegisteredResource(name, config2.title, uriOrTemplate, metadata, scopeChallenge, readCallback);
+      const registeredResource = this._createRegisteredResource(name2, config2.title, uriOrTemplate, metadata, scopeChallenge, readCallback);
       if (cacheHint !== void 0) registeredResource.cacheHint = cacheHint;
       this.setResourceRequestHandlers();
       this.sendResourceListChanged();
       return registeredResource;
     } else {
-      if (this._registeredResourceTemplates[name]) throw new Error(`Resource template ${name} is already registered`);
-      const registeredResourceTemplate = this._createRegisteredResourceTemplate(name, config2.title, uriOrTemplate, metadata, scopeChallenge, readCallback);
+      if (this._registeredResourceTemplates[name2]) throw new Error(`Resource template ${name2} is already registered`);
+      const registeredResourceTemplate = this._createRegisteredResourceTemplate(name2, config2.title, uriOrTemplate, metadata, scopeChallenge, readCallback);
       if (cacheHint !== void 0) registeredResourceTemplate.cacheHint = cacheHint;
       this.setResourceRequestHandlers();
       this.sendResourceListChanged();
       return registeredResourceTemplate;
     }
   }
-  _createRegisteredResource(name, title, uri, metadata, scopeChallenge, readCallback) {
+  _createRegisteredResource(name2, title, uri, metadata, scopeChallenge, readCallback) {
     const registeredResource = {
-      name,
+      name: name2,
       title,
       metadata,
       readCallback,
@@ -25582,7 +26148,7 @@ var McpServer = class {
     this._registeredResources[uri] = registeredResource;
     return registeredResource;
   }
-  _createRegisteredResourceTemplate(name, title, template, metadata, scopeChallenge, readCallback) {
+  _createRegisteredResourceTemplate(name2, title, template, metadata, scopeChallenge, readCallback) {
     const registeredResourceTemplate = {
       resourceTemplate: template,
       title,
@@ -25594,8 +26160,8 @@ var McpServer = class {
       enable: () => registeredResourceTemplate.update({ enabled: true }),
       remove: () => registeredResourceTemplate.update({ name: null }),
       update: (updates) => {
-        if (updates.name !== void 0 && updates.name !== name) {
-          delete this._registeredResourceTemplates[name];
+        if (updates.name !== void 0 && updates.name !== name2) {
+          delete this._registeredResourceTemplates[name2];
           if (updates.name) this._registeredResourceTemplates[updates.name] = registeredResourceTemplate;
         }
         if (updates.template !== void 0) registeredResourceTemplate.resourceTemplate = updates.template;
@@ -25613,12 +26179,12 @@ var McpServer = class {
         this.sendResourceListChanged();
       }
     };
-    this._registeredResourceTemplates[name] = registeredResourceTemplate;
+    this._registeredResourceTemplates[name2] = registeredResourceTemplate;
     const variableNames = template.uriTemplate.variableNames;
     if (Array.isArray(variableNames) && variableNames.some((v) => !!template.completeCallback(v))) this.setCompletionRequestHandler();
     return registeredResourceTemplate;
   }
-  _createRegisteredPrompt(name, title, description, argsSchema, callback, icons, scopeChallenge, _meta) {
+  _createRegisteredPrompt(name2, title, description, argsSchema, callback, icons, scopeChallenge, _meta) {
     let currentArgsSchema = argsSchema;
     let currentCallback = callback;
     const registeredPrompt = {
@@ -25628,14 +26194,14 @@ var McpServer = class {
       icons,
       scopeChallenge,
       _meta,
-      handler: createPromptHandler(name, argsSchema, callback),
+      handler: createPromptHandler(name2, argsSchema, callback),
       enabled: true,
       disable: () => registeredPrompt.update({ enabled: false }),
       enable: () => registeredPrompt.update({ enabled: true }),
       remove: () => registeredPrompt.update({ name: null }),
       update: (updates) => {
-        if (updates.name !== void 0 && updates.name !== name) {
-          delete this._registeredPrompts[name];
+        if (updates.name !== void 0 && updates.name !== name2) {
+          delete this._registeredPrompts[name2];
           if (updates.name) this._registeredPrompts[updates.name] = registeredPrompt;
         }
         if (updates.title !== void 0) registeredPrompt.title = updates.title;
@@ -25653,12 +26219,12 @@ var McpServer = class {
           currentCallback = updates.callback;
           needsHandlerRegen = true;
         }
-        if (needsHandlerRegen) registeredPrompt.handler = createPromptHandler(name, currentArgsSchema, currentCallback);
+        if (needsHandlerRegen) registeredPrompt.handler = createPromptHandler(name2, currentArgsSchema, currentCallback);
         if (updates.enabled !== void 0) registeredPrompt.enabled = updates.enabled;
         this.sendPromptListChanged();
       }
     };
-    this._registeredPrompts[name] = registeredPrompt;
+    this._registeredPrompts[name2] = registeredPrompt;
     if (argsSchema) {
       const shape = getSchemaShape(argsSchema);
       if (shape) {
@@ -25669,8 +26235,8 @@ var McpServer = class {
     }
     return registeredPrompt;
   }
-  _createRegisteredTool(name, title, description, inputSchema, outputSchema, annotations, icons, execution, scopeChallenge, _meta, handler) {
-    validateAndWarnToolName(name, instanceLogger(this));
+  _createRegisteredTool(name2, title, description, inputSchema, outputSchema, annotations, icons, execution, scopeChallenge, _meta, handler) {
+    validateAndWarnToolName(name2, instanceLogger(this));
     let currentHandler = handler;
     let outputSchemaJson;
     const logger = instanceLogger(this);
@@ -25697,14 +26263,14 @@ var McpServer = class {
       enable: () => registeredTool.update({ enabled: true }),
       remove: () => registeredTool.update({ name: null }),
       update: (updates) => {
-        if (updates.name !== void 0 && updates.name !== name) {
+        if (updates.name !== void 0 && updates.name !== name2) {
           if (typeof updates.name === "string") validateAndWarnToolName(updates.name, instanceLogger(this));
-          delete this._registeredTools[name];
-          delete this._toolInputSchemaJson[name];
+          delete this._registeredTools[name2];
+          delete this._toolInputSchemaJson[name2];
           if (updates.name) {
             delete this._toolInputSchemaJson[updates.name];
             this._registeredTools[updates.name] = registeredTool;
-            name = updates.name;
+            name2 = updates.name;
           }
         }
         if (updates.title !== void 0) registeredTool.title = updates.title;
@@ -25712,7 +26278,7 @@ var McpServer = class {
         let needsExecutorRegen = false;
         if (updates.paramsSchema !== void 0) {
           registeredTool.inputSchema = updates.paramsSchema;
-          delete this._toolInputSchemaJson[name];
+          delete this._toolInputSchemaJson[name2];
           needsExecutorRegen = true;
         }
         if (updates.callback !== void 0) {
@@ -25733,20 +26299,20 @@ var McpServer = class {
         this.sendToolListChanged();
       }
     };
-    this._registeredTools[name] = registeredTool;
+    this._registeredTools[name2] = registeredTool;
     this.setToolRequestHandlers();
     this.sendToolListChanged();
     return registeredTool;
   }
-  registerTool(name, config2, cb) {
-    if (this._registeredTools[name]) throw new Error(`Tool ${name} is already registered`);
+  registerTool(name2, config2, cb) {
+    if (this._registeredTools[name2]) throw new Error(`Tool ${name2} is already registered`);
     const { title, description, inputSchema, outputSchema, annotations, icons, scopeChallenge, _meta } = config2;
-    return this._createRegisteredTool(name, title, description, normalizeRawShapeSchema(inputSchema), normalizeRawShapeSchema(outputSchema), annotations, icons, void 0, scopeChallenge, _meta, cb);
+    return this._createRegisteredTool(name2, title, description, normalizeRawShapeSchema(inputSchema), normalizeRawShapeSchema(outputSchema), annotations, icons, void 0, scopeChallenge, _meta, cb);
   }
-  registerPrompt(name, config2, cb) {
-    if (this._registeredPrompts[name]) throw new Error(`Prompt ${name} is already registered`);
+  registerPrompt(name2, config2, cb) {
+    if (this._registeredPrompts[name2]) throw new Error(`Prompt ${name2} is already registered`);
     const { title, description, argsSchema, icons, scopeChallenge, _meta } = config2;
-    const registeredPrompt = this._createRegisteredPrompt(name, title, description, normalizeRawShapeSchema(argsSchema), cb, icons, scopeChallenge, _meta);
+    const registeredPrompt = this._createRegisteredPrompt(name2, title, description, normalizeRawShapeSchema(argsSchema), cb, icons, scopeChallenge, _meta);
     this.setPromptRequestHandlers();
     this.sendPromptListChanged();
     return registeredPrompt;
@@ -25821,10 +26387,10 @@ var EMPTY_OBJECT_JSON_SCHEMA = {
   type: "object",
   properties: {}
 };
-function convertListedInputSchema(name, inputSchema, logger) {
+function convertListedInputSchema(name2, inputSchema, logger) {
   const json = standardSchemaToJsonSchema(inputSchema, "input", logger);
   const scan = scanXMcpHeaderDeclarations(json);
-  if (!scan.valid) logger.warn?.(`[mcp-sdk] tool '${name}' carries an invalid x-mcp-header declaration and will be excluded by conforming Streamable HTTP clients: ${scan.reason}`);
+  if (!scan.valid) logger.warn?.(`[mcp-sdk] tool '${name2}' carries an invalid x-mcp-header declaration and will be excluded by conforming Streamable HTTP clients: ${scan.reason}`);
   return json;
 }
 function convertOutputSchemaJson(outputSchema, logger) {
@@ -25835,12 +26401,12 @@ function convertOutputSchemaJson(outputSchema, logger) {
     return;
   }
 }
-function createPromptHandler(name, argsSchema, callback) {
+function createPromptHandler(name2, argsSchema, callback) {
   if (argsSchema) {
     const typedCallback = callback;
     return async (args, ctx) => {
       const parseResult = await validateStandardSchema(argsSchema, args ?? {});
-      if (!parseResult.success) throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Invalid arguments for prompt ${name}: ${parseResult.error}`);
+      if (!parseResult.success) throw new ProtocolError(ProtocolErrorCode.InvalidParams, `Invalid arguments for prompt ${name2}: ${parseResult.error}`);
       return typedCallback(parseResult.data, ctx);
     };
   } else {
@@ -26133,7 +26699,7 @@ var StdioServerTransport = class {
   }
   send(message) {
     if (this._closed) return Promise.reject(/* @__PURE__ */ new Error("StdioServerTransport is closed"));
-    return new Promise((resolve9, reject) => {
+    return new Promise((resolve10, reject) => {
       const json = serializeMessage(message);
       let settled = false;
       const onError = (error2) => {
@@ -26148,14 +26714,14 @@ var StdioServerTransport = class {
         settled = true;
         this._stdout.off("error", onError);
         this._stdout.off("drain", onDrain);
-        resolve9();
+        resolve10();
       };
       this._stdout.once("error", onError);
       if (this._stdout.write(json)) {
         if (settled) return;
         settled = true;
         this._stdout.off("error", onError);
-        resolve9();
+        resolve10();
       } else if (!settled) this._stdout.once("drain", onDrain);
     });
   }
@@ -26209,14 +26775,14 @@ var StdioConnectionChannel = class {
   */
   async whenRequestsAnswered(timeoutMs) {
     if (this._closed || this._pendingRequests.size === 0) return true;
-    return await new Promise((resolve9) => {
+    return await new Promise((resolve10) => {
       const waiter = () => {
         clearTimeout(timer);
-        resolve9(true);
+        resolve10(true);
       };
       const timer = setTimeout(() => {
         this._drainWaiters = this._drainWaiters.filter((pending) => pending !== waiter);
-        resolve9(false);
+        resolve10(false);
       }, timeoutMs);
       this._drainWaiters.push(waiter);
     });
@@ -26559,10 +27125,14 @@ function toError(value) {
 }
 
 // mcp/server.mjs
-import { readFileSync as readFileSync4 } from "node:fs";
+import { readFileSync as readFileSync5 } from "node:fs";
 
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
+
+// mcp/server.mjs
+init_color();
+init_ask();
 
 // skills/anti-slop-design-pro/scripts/lib/finish.mjs
 var sh = (n) => `color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) ${n}%,transparent)`;
@@ -26583,7 +27153,7 @@ var DARK = () => {
   };
 };
 var hi = "oklch(from var(--surface) min(1,calc(l + .05)) calc(c*.7) h)";
-var low = "color-mix(in oklab,var(--surface),var(--ink) 3%)";
+var low2 = "color-mix(in oklab,var(--surface),var(--ink) 3%)";
 var FINISH = {
   // over a picture; the words are always white, because the pane darkens what is behind it
   glass: `linear-gradient(${w(16)},${w(4)} 45%,${w(10)}),${k(30)}`,
@@ -26595,7 +27165,7 @@ var FINISH = {
   "frost-blur": "blur(24px) saturate(1.8)",
   "frost-edge": `inset 0 0 0 .5px ${sh(13)},inset 0 1px 0 ${hi},0 2px 4px -1px ${sh(8)},0 18px 44px -14px ${sh(30)}`,
   // under the hand
-  soft: `linear-gradient(168deg,${hi},${low} 78%)`,
+  soft: `linear-gradient(168deg,${hi},${low2} 78%)`,
   "soft-edge": `inset 0 1px 1px ${hi},inset 0 -1px 1px ${sh(5)},0 0 0 .5px ${sh(15)},0 1px 1px ${sh(12)},0 4px 6px -1px ${sh(9)},0 14px 22px -10px ${sh(24)}`,
   "soft-over": `inset 0 1px 1px ${hi},inset 0 -1px 1px ${sh(4)},0 0 0 .5px ${sh(17)},0 1px 1px ${sh(12)},0 6px 10px -2px ${sh(11)},0 22px 30px -12px ${sh(30)}`,
   "soft-down": `inset 0 2px 4px ${sh(20)},inset 0 6px 12px -4px ${sh(14)},0 1px 0 ${hi}`,
@@ -26627,7 +27197,7 @@ var li = (n) => `rgb(255 255 255/${n / 100})`;
 var line = `0 0 0 1px color-mix(in oklab,var(--ink) 20%,transparent)`;
 var lift = (n) => `oklch(from var(--surface) min(1,calc(l + ${n})) c h)`;
 var MAKE_VARS = ["btn-clip", "btn-in", "btn-drop", "btn-bg", "btn-ink", "btn-sheen", "btn-rest", "btn-over", "btn-down", "btn-blur", "key-bg", "key-sheen", "key-rest", "key-over", "key-down", "key-edge", "key-ink", "bare-bg"];
-var M = (id, name, o) => ({ id, name, ...o, set: { ...o.set["key-bg"] && { "key-ink": "var(--ink)" }, ...o.set } });
+var M = (id, name2, o) => ({ id, name: name2, ...o, set: { ...o.set["key-bg"] && { "key-ink": "var(--ink)" }, ...o.set } });
 var MAKES = [
   M("flat", "Printed flat", {
     tags: ["civic", "news", "publishing", "plain"],
@@ -27111,272 +27681,8 @@ function states2(tokens) {
 }
 var colourTokens = (list2, st) => Object.fromEntries([...list2.flatMap((c, i) => [[`color-${i + 1}`, c.fill], [`color-${i + 1}-ink`, c.ink], [`color-${i + 1}-text`, c.text]]), ...Object.entries(st)]);
 
-// skills/anti-slop-design-pro/scripts/lib/uses.mjs
-var N = "https://www.nngroup.com/articles/";
-var B = "https://baymard.com/";
-var U = (id, name, re2, o) => ({ id, name, re: re2, ...o });
-var USES = [
-  U("landing", "Software or product landing page", /\b(landing|saas|homepage|home page|launch|waitlist|marketing (?:site|page))\b|\b(app|tool|software|platform|plugin|extension|api) (?:for|that|which)\b/i, {
-    asks: ["What is it?", "Is it for me?", "What does it do? Show me", "What does it cost?", "Can I trust it?", "How do I try it?"],
-    first: "what it does in plain words, who for, the product itself doing it, one action, and the price or the way to it",
-    later: "depth, integrations, questions and answers",
-    ways: ["The product is the argument: they use a small piece of it, or copy the install line, right there.", "Words one side, one large real picture of the product the other.", "Tabs by the visitor\u2019s job, each swapping the picture."],
-    best: "The product picture holds believable, dated data. The second action is a quiet link, never a second filled button.",
-    leave: "Gradient behind a centred headline, a pill above it, two equal buttons, a row of logos.",
-    trips: [["No price: people buying for work put it first, and some leave", `${N}show-price/`], ["The answer is below the fold, or the fold looks like the end. 57% of viewing time is spent above it", `${N}scrolling-and-attention/`], ["\u201CGet started\u201D drops them into a sign-up before they know what it is", `${N}get-started/`]],
-    states: ["someone already signed in", "slow or missing hero picture", "not available where they are"],
-    study: ["Linear", "Stripe", "Framer", "Vercel", "Notion"],
-    sure: "guidance"
-  }),
-  U("local", "Local business", /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|choir|museum|club|florist|hotel|care home|nursery|tailor)\b/i, {
-    asks: ["Do you do what I need?", "Where are you?", "Are you open now?", "What does it cost?", "How do I book or call?"],
-    first: "name and trade, area, today\u2019s hours, price or menu, and call or book",
-    later: "the story, the people, the gallery",
-    ways: ["Lead with the thing made or served, priced, as a list people can read.", "Lead with now: open until, next free time, what is left today.", "Lead with the place: map, door, parking, how to find it."],
-    best: "The phone number is a button on a phone, with the hours beside it.",
-    leave: "A stock photo under a dark layer, \u201CWelcome to\u201D, three icons, a carousel of praise.",
-    trips: [["The menu or price list is a PDF", `${N}pdf-unfit-for-human-consumption/`], ["The phone number is hard to find; most people in the contact page study wanted to ring", `${N}contact-us-pages/`]],
-    states: ["closed now, and when it opens", "holiday hours", "fully booked", "moved"],
-    study: ["Fresha", "Zocdoc", "OpenTable", "three good ones in the same town"],
-    sure: "thin"
-  }),
-  U("product", "Product page in a shop", /\b(product page|shop|store|e-?commerce|buy|sell(?:s|ing)?|merch|sneakers?|lamps?|furniture)\b/i, {
-    asks: ["What is it exactly, and how big?", "What does it cost in all?", "When does it arrive?", "Can I send it back?", "What did others find?"],
-    first: "a large picture, name, price, the options as buttons, add to bag, delivery and returns in a line",
-    later: "specifications, all reviews",
-    ways: ["A dense buying column: every option, date and stock figure in view.", "Almost nothing but the photograph, details behind small links.", "How to buy is the choice: once or regularly, each with its saving."],
-    best: "Sold-out sizes stay, struck through. Delivery is a date, not \u201Cfast\u201D. The chosen option is also written in words.",
-    leave: "Countdown, stacked trust badges, tabs that hide the returns.",
-    trips: [["No buttons for size: 57% of shops", `${B}research-articles/current-state-ecommerce-product-page-ux`], ["Nothing shows how big it is, though 42% of people tried to tell from the pictures", `${B}research-articles/current-state-ecommerce-product-page-ux`], ["No total cost near Buy: 67% of shops", `${B}research-articles/current-state-ecommerce-product-page-ux`]],
-    states: ["sold out, and when it returns", "this combination does not exist", "no reviews yet"],
-    study: ["Nike", "Selfridges", "Zara", "Apple"],
-    sure: "tested"
-  }),
-  U("listing", "Listing with filters", /\b(listing|catalogue|catalog|collection|browse|marketplace|directory|filters?)\b/i, {
-    asks: ["Is what I want here?", "Can I narrow it?", "How do these differ?"],
-    first: "what this is a list of, how many, sort, filters, and the first real items",
-    later: "everything about each item",
-    ways: ["Filters in a rail that stays.", "Filters in a drawer whose button says how many results are left.", "A row of filter buttons with the applied ones beneath."],
-    best: "Each option has its count; empty ones are grey, not gone; each applied filter can be taken off by itself.",
-    leave: "A badge on every card, an Apply button with no number.",
-    trips: [["Essential filters missing: 51% of shops", `${B}research-articles/current-state-product-list-and-filtering`], ["No list of what is applied: 20%", `${B}research-articles/current-state-product-list-and-filtering`]],
-    states: ["nothing matches", "filters kept on going back", "one item", "thousands"],
-    study: ["Klarna", "Faire", "lululemon", "Airbnb"],
-    sure: "tested"
-  }),
-  U("checkout", "Checkout", /\b(checkout|cart|basket|payment page|pay(?:ing)?)\b/i, {
-    asks: ["What is the total?", "Must I register?", "When will it come?", "Is it safe?", "Did it work?"],
-    first: "the total with every cost in it, buying as a guest, where they are in the steps",
-    later: "making an account, after the order",
-    ways: ["One page of stacked parts, saved choices first.", "Steps that fold into a line with Edit when done.", "One confirm: everything filled in, the sum, Pay."],
-    best: "The button says the act and the sum. A field that seems nosy says why.",
-    leave: "A wall of padlocks, a promo box fighting the Pay button.",
-    trips: [["Extra costs: 40% of those who gave up for a reason; a forced account, 18%", `${B}blog/cart-abandonment-rate`], ["14.9 fields on average where 7 or 8 would do", `${B}blog/cart-abandonment-rate`], ["Only optional fields marked: 32% missed a required one", `${B}research-articles/current-state-of-checkout-ux`]],
-    states: ["card declined, everything kept", "pressed twice", "price or stock changed", "was I charged?"],
-    study: ["Shop", "Uber Eats", "Depop", "Stripe"],
-    sure: "tested"
-  }),
-  U("booking", "Booking a time", /\b(book(?:ing|s)?|appointment|reserv\w*|schedule a|slots?|lessons?)\b/i, {
-    asks: ["Which service?", "When is there room?", "How much, how long, with whom?", "Can I change it?", "Is it confirmed?"],
-    first: "what is booked, the price, how long, and the next free times",
-    later: "their details, asked last",
-    ways: ["A month with that day\u2019s times beside it.", "A strip of days over times grouped by morning and afternoon.", "When there are few, no calendar: list the three free times."],
-    best: "Only days with room look pressable. The chosen time is said in words beside the button, with the cancelling rule.",
-    leave: "A date field, then a menu that says nothing is free.",
-    trips: [["The calendar hides which days are free, so people press many before finding one", `${B}blog/tours-and-experiences-launch`]],
-    states: ["nothing free: the next one, a waiting list, a phone number", "taken while they typed", "another time zone", "change and cancel"],
-    study: ["Calendly", "Airbnb", "Fresha", "Zocdoc"],
-    sure: "guidance"
-  }),
-  U("pricing", "Pricing page", /\b(pricing|plans?|subscription tiers?)\b/i, {
-    asks: ["What would I pay?", "What do I get?", "Which one is mine?", "What else will be added?", "Can I stop?"],
-    first: "the prices, how often they are paid, the main difference between plans, an action for each",
-    later: "the full comparison",
-    ways: ["Ask how much they use and show the price of that.", "One table: plans across, differences down, nothing repeated.", "One plan, large, and the exceptions in a line."],
-    best: "How often it is paid sits right under the number; the trial terms sit beside the button.",
-    leave: "Three equal cards with a glowing middle and \u201CMost popular\u201D.",
-    trips: [["No price, or \u201Ccontact us\u201D", `${N}show-price/`], ["The plans do not say how they differ", `${N}explicit-differences/`], ["More than about five options in one comparison", `${N}comparison-tables/`]],
-    states: ["their currency and tax", "the plan they are on", "over the limit", "going down a plan"],
-    study: ["Vercel", "Framer", "Webflow", "OpenTable"],
-    sure: "guidance"
-  }),
-  U("signup", "Sign-up, sign-in and first run", /\b(sign[- ]?(?:up|in)|log[- ]?in|onboarding|register|welcome flow)\b/i, {
-    asks: ["Why now?", "What must I give?", "How soon do I get what I came for?", "Can I skip this?"],
-    first: "the fewest fields, the other way in, and what happens next",
-    later: "profile, preferences, any tour",
-    ways: ["Email first; the system knows whether they are new.", "Let them use it, and ask when there is something to save.", "One question a screen, each with \u201Cnot sure\u201D."],
-    best: "Password rules show while typing. The code screen says where the code went and when they can ask again.",
-    leave: "A mascot, confetti and twenty questions before any use.",
-    trips: [["App tutorials did not help: 91% finished after reading, 94% after skipping", `${N}mobile-tutorials/`], ["Rules shown only after the mistake", `${N}checklist-registration-login/`]],
-    states: ["already has an account", "the code never came", "the link ran out", "half finished yesterday"],
-    study: ["Duolingo", "Mimo", "YNAB", "Coursera"],
-    sure: "tested"
-  }),
-  U("dashboard", "Dashboard", /\b(dashboard|analytics|metrics|kpis?|monitor(?:ing)?|overview screen|positions)\b/i, {
-    asks: ["Is anything wrong?", "Compared with what?", "Why?", "What do I do?"],
-    first: "what needs them, the few numbers that matter each with its comparison, and how fresh it is",
-    later: "exploring",
-    ways: ["The numbers are tabs over one large chart.", "No cards: hairlines, one row of figures, one chart, ranked lists.", "A list of what needs doing, worst first, each with its evidence and its button."],
-    best: "An unfinished day is drawn dashed. A sentence says what the number means. \u201CNot known\u201D is said, not shown as zero.",
-    leave: "Four equal cards, a ring and a gauge; curves smoothed past the data.",
-    trips: [["Rings, gauges and areas are read less exactly than lengths", `${N}dashboards-preattentive/`], ["An empty panel that could mean none, loading or broken", `${N}empty-state-interface-design/`]],
-    states: ["stale", "partly loaded", "first day, no data", "not allowed to see it"],
-    study: ["Plausible", "Mixpanel", "Amplitude", "Vercel"],
-    sure: "guidance"
-  }),
-  U("table", "Dense table or admin tool", /\b(admin|back ?office|table of|crm|inventory|orders? (?:list|screen)|internal tool|spreadsheet)\b/i, {
-    asks: ["Where is the one I need?", "How do these compare?", "Change this one", "Change all of these"],
-    first: "the name column first, filters and what is applied, how many rows",
-    later: "rare columns",
-    ways: ["Saved views, or counts by status that act as filters.", "Rows grouped with totals for what is filtered.", "A tight expert grid with a query line."],
-    best: "Editing opens beside the table, so the other rows stay in view. Numbers line up right. \u201CSelect all 340\u201D is offered after selecting the page.",
-    leave: "A coloured pill in every column; stripes, borders and shadows together.",
-    trips: [["Editing in a box over the rows people need to look at", `${N}data-tables/`], ["Filters or hidden columns that do not announce themselves", `${N}data-tables/`]],
-    states: ["half of a bulk change failed", "someone else changed it", "very long values", "nothing matches"],
-    study: ["Stripe", "Mercury", "YNAB", "Neon"],
-    sure: "guidance"
-  }),
-  U("settings", "Settings and long forms", /\b(settings|preferences|profile page|application form|forms?|survey|questionnaire)\b/i, {
-    asks: ["Why do you ask?", "What is required?", "Did it save?", "Can I undo it?"],
-    first: "what this is for, what they will need, the first question",
-    later: "advanced things",
-    ways: ["One question a page, for something done once.", "Rows that show the current value with Edit at the end.", "Edit in place, with Save and Cancel beside the field."],
-    best: "It says who a change affects and shows an example inside the choice.",
-    leave: "One Save for ten unrelated things; a long column of switches.",
-    trips: [["Checking before they have finished typing", `${B}research-articles/inline-form-validation`], ["A switch that also needs Save", `${N}toggle-switch-guidelines/`], ["Optional questions slowed each step by 5 to 30%", `${B}research-articles/current-state-of-checkout-ux`]],
-    states: ["saving, saved, not saved", "leaving with changes", "disabled, and why"],
-    study: ["GOV.UK", "WeTransfer", "Coda", "Airbnb"],
-    sure: "tested"
-  }),
-  U("mobile", "Home screen of a phone app", /\b(mobile app|phone app|ios app|android app|app home|companion app)\b/i, {
-    asks: ["What needs me?", "Where is the thing I always do?", "How do I get elsewhere?"],
-    first: "one number, question or task that leads, and labelled tabs",
-    later: "offers, features",
-    ways: ["Status first: how things stand, then what to do.", "Place and time first: where you are, what is near, how soon.", "A grid of the few things people come for."],
-    best: "A notice sits where it changes the decision, not in a stack at the top.",
-    leave: "Banner on banner, floating badges, a pop-up over the feed.",
-    trips: [["Main places hidden behind a menu button", `${N}hamburger-menus/`], ["A tour before any use", `${N}mobile-app-onboarding/`]],
-    states: ["offline", "first run", "very large text", "permission refused"],
-    study: ["Apple Health", "Monarch", "Wolt", "Swiggy"],
-    sure: "thin"
-  }),
-  U("agent", "AI chat or agent", /\b(chat ?bot|chat|assistant|agent|copilot|prompt|llm|ai (?:tool|app|that|which))\b/i, {
-    asks: ["What can it do?", "How do I ask?", "Is it working?", "Can I trust this?", "What will it do for me, and can I stop it?"],
-    first: "the box, a few real things to ask, and what it can reach",
-    later: "the full trace",
-    ways: ["Work folded into one-line steps, results in a panel beside.", "The plan first, with Edit and Start.", "No chat: the result in the page, changed by controls."],
-    best: "Questions back come as choices with Skip. \u201CWaiting for you\u201D looks unlike \u201Cworking\u201D. Send becomes Stop.",
-    leave: "Sparkles, joking loading lines, a spinner that says nothing.",
-    trips: [["An explanation makes people accept wrong answers more (83% against 78% with none); sources alone, less (68%)", "https://arxiv.org/html/2502.08554v1"], ["People do not know what to type", `${N}prompt-controls-genai/`]],
-    states: ["stopped halfway", "a tool failed", "refused", "cannot be undone: ask first"],
-    study: ["Claude", "Perplexity", "Gemini", "n8n"],
-    sure: "thin"
-  }),
-  U("docs", "Documentation", /\b(docs|documentation|api reference|manual|help cent(?:er|re)|knowledge base)\b/i, {
-    asks: ["Is this my version?", "How do I do this?", "Show me the code", "Why does it fail?"],
-    first: "search, version, the shortest working start, tasks by name",
-    later: "concepts, linked where they matter",
-    ways: ["By task, with the finished code first.", "By object, with everything about it on one page.", "Side by side: the words and the running example."],
-    best: "Copied code runs as it is.",
-    leave: "A hero and three cards in front of the search box.",
-    trips: [["Placeholders that break the copied example", "https://sigdoc.acm.org/cdq/how-developers-use-api-documentation-an-observation-study/"], ["Two sections that sound alike", "https://sigdoc.acm.org/cdq/how-developers-use-api-documentation-an-observation-study/"]],
-    states: ["nothing found", "an old version", "withdrawn"],
-    study: ["Stripe", "MDN", "Vercel", "GOV.UK Design System"],
-    sure: "tested"
-  }),
-  U("portfolio", "Portfolio", /\b(portfolio|freelanc\w*|photographer|illustrator|architect|personal (?:site|website))\b/i, {
-    asks: ["What do you do?", "Show me work like mine", "Which part was yours?", "How do I reach you?"],
-    first: "what they do, three to five pieces large, how to reach them",
-    later: "the life story",
-    ways: ["One piece fills the screen; the next is one step away.", "An index: everything as a list, each line opening its picture.", "The site is itself a piece of the work."],
-    best: "Every piece says what the person did and what came of it.",
-    leave: "A cursor that follows, a giant name, \u201Ccrafting digital experiences\u201D.",
-    trips: [["Final pictures with no role or reasons", `${N}ux-design-portfolios/`], ["The template is louder than the work", `${N}ux-design-portfolios/`]],
-    states: ["a locked project", "a missing picture", "seen on a phone"],
-    study: ["three people in the same trade, one of them outside software"],
-    sure: "guidance"
-  }),
-  U("article", "Article or story", /\b(article|blog|magazine|essay|story|newsletter|journal|news)\b/i, {
-    asks: ["Is this what I came for?", "What is the answer?", "Where is my part?", "Can I trust it?"],
-    first: "headline, the answer in a sentence, who and when, and the text beginning",
-    later: "everything not the text",
-    ways: ["Text first, pictures where they prove something.", "One picture leads and the words walk through it.", "Short parts, each with its own finding as the heading."],
-    best: "Headings that say the finding, so someone skimming still learns it.",
-    leave: "A giant stock photo, reading time, a progress bar, a sign-up box over line three.",
-    trips: [["People read about a fifth of the words", `${N}how-little-do-users-read/`], ["A contents list that follows along often goes unseen", `${N}table-of-contents/`]],
-    states: ["coming back to where they were", "updated, and when", "printed"],
-    study: ["The New York Times", "The Pudding", "Medium"],
-    sure: "tested"
-  }),
-  U("event", "Event page", /\b(event|festival|conference|concert|meet-?up|exhibition|tickets?|workshop day)\b/i, {
-    asks: ["What is it?", "When, and where?", "What does it cost in all?", "Is there room?", "How do I get there?"],
-    first: "name, date, time, place, the full price, and the way in",
-    later: "biographies, sponsors",
-    ways: ["The programme is the page: times down, places across.", "The poster, then the facts as a ticket.", "By night or day: choose when, see who."],
-    best: "The price has the fees in it from the start.",
-    leave: "A countdown clock and round portraits.",
-    trips: [["Fees that appear late annoy and cost trust. One large experiment found that hiding them sold more; do not", `${B}research-articles/event-ticketing-ux-research-launch`]],
-    states: ["sold out", "moved or cancelled", "already over", "finding the ticket again"],
-    study: ["Eventbrite", "Posh", "one festival outside your country"],
-    sure: "guidance"
-  }),
-  U("service", "Charity or public service", /\b(charity|donat\w*|non-?profit|ngo|council|government|public service|benefit claim|library)\b/i, {
-    asks: ["Is this for me?", "What do I need?", "How long will it take?", "Where does the money go?", "What happens next?"],
-    first: "what it does, for whom, what they need, start or give",
-    later: "history, full rules",
-    ways: ["Ask two questions and tell them whether it applies.", "One thing done, shown in full, and what the next gift does.", "The task as a plain numbered list."],
-    best: "Not eligible still leads somewhere.",
-    leave: "A sad photograph, a round of statistics, a pulsing heart.",
-    trips: [["Only 4% of charities said how gifts are used; on 17% people could not find how to give (2009)", `${N}donation-usability/`], ["Long rules up front instead of questions", "https://design-system.service.gov.uk/patterns/check-a-service-is-suitable"]],
-    states: ["not eligible, and where to go", "save and return", "the reference number", "by phone or on paper"],
-    study: ["GOV.UK", "charity: water", "a small local one"],
-    sure: "guidance"
-  }),
-  U("video", "Video, music or a feed", /\b(video|stream(?:ing)?|music|podcast|playlist|channel|feed|social|watch(?:ing)?)\b/i, {
-    asks: ["Is there something I want?", "How long is it?", "Who made it?", "What is next?"],
-    first: "the things themselves, each with its picture, title, maker and length",
-    later: "comments, details",
-    ways: ["A wall of equal pictures and almost no interface.", "One thing playing, the next beside it.", "Shelves by reason: carry on, new, because you liked."],
-    best: "The interface has no colour of its own, so the pictures have it all. The player answers the keyboard.",
-    leave: "Dark glass, neon edges and a fake waveform.",
-    trips: [["Anything that plays by itself for over five seconds needs a way to stop", `${N}homepage-design-principles/`]],
-    states: ["nothing watched yet", "removed", "slow connection", "where they stopped"],
-    study: ["YouTube", "Spotify", "Netflix", "Tubi"],
-    sure: "thin"
-  }),
-  U("done", "Success, empty and error states", /\b(confirmation|receipt|empty state|error (?:page|state)|404|success (?:page|screen))\b/i, {
-    asks: ["Did it work?", "What exactly?", "What happens now?", "Can I undo it?"],
-    first: "the state in words, the details repeated, the reference, the next thing to do",
-    later: "anything you want to sell",
-    ways: ["A receipt to keep.", "A list of next things: calendar, way there, change, cancel.", "A line of stages: paid, being checked, ready."],
-    best: "It says \u201Csent\u201D, not \u201Cconfirmed\u201D, when that is the truth. A money error says whether they were charged.",
-    leave: "Confetti and a tick with no details; \u201CSomething went wrong\u201D and OK.",
-    trips: [["Losing what they typed", `${N}errors-forms-design-guidelines/`]],
-    states: ["partly worked", "still pending", "worked twice"],
-    study: ["Airbnb", "Trip.com", "Cash App", "Attio"],
-    sure: "guidance"
-  })
-];
-function useOf(text2) {
-  const own2 = /\b(checkout|pricing|dashboard|onboarding|portfolio|documentation|docs|booking|settings|landing)\b/i.exec(text2);
-  if (own2) {
-    const place = /landing/i.test(own2[0]) && USES.find((u) => ["local", "event"].includes(u.id) && u.re.test(text2) && !/\b(app|software|saas|tool|platform|plugin|api)\b/i.test(text2)), hit = place || USES.find((u) => u.re.test(own2[0]));
-    if (hit) return hit;
-  }
-  return USES.map((u) => [text2.match(new RegExp(u.re, "gi"))?.length || 0, u]).filter(([n]) => n).sort((a, b) => b[0] - a[0])[0]?.[1] || null;
-}
-function use(id) {
-  const q2 = String(id).toLowerCase().trim(), hit = USES.find((u) => u.id === q2) || useOf(q2);
-  if (hit) return hit;
-  throw new Error(`No use called "${id}". Known: ${USES.map((u) => u.id).join(", ")}.`);
-}
-var SURE = { tested: "Tested: studies with numbers.", guidance: "Guidance: mostly expert advice, little of it measured. Check it with a real user.", thin: "Thin: little proper research exists. Your own look at real examples counts for more." };
-var useText = (u) => [`${u.name}`, `  they ask       ${u.asks.join("  ")}`, `  first screen   ${u.first}`, `  can wait       ${u.later}`, "", "  three good ways, all different", ...u.ways.map((w2, i) => `    ${i + 1}. ${w2}`), `  what the best do   ${u.best}`, `  the look to leave  ${u.leave}`, "", "  what goes wrong", ...u.trips.map(([t2, l]) => `    - ${t2} (${l})`), `  states people forget   ${u.states.join("; ")}`, `  study          ${u.study.join(", ")}`, "", `  ${SURE[u.sure]}`].join("\n");
-var usesList = () => `${USES.map((u) => `${u.id.padEnd(10)} ${u.name}`).join("\n")}
-
-One in full: antislop use booking`;
-
 // skills/anti-slop-design-pro/scripts/lib/direct.mjs
+init_uses();
 init_houses();
 var MODES = {
   persuade: "The visitor decides and acts: landing, marketing, pricing, a local business.",
@@ -27463,7 +27769,7 @@ function direct(b, log = [], habits = null) {
   const material = b.material?.length ? b.material : COMPOSITIONS.find((c) => c.id === b.pins?.composition)?.needs || ["words"];
   const badMat = material.filter((m) => !MATERIALS.includes(m));
   if (badMat.length) throw new Error(`Unknown material "${badMat.join(", ")}". Use: ${MATERIALS.join(", ")}. List only what really exists.`);
-  const pins = b.pins || {};
+  const pins = b.pins || {}, w2 = b.wants || {};
   const asked = b.house || pins.house || (pins.voice || pins.ground ? null : houseIn(subject));
   let home = asked ? typeof asked === "object" ? asked : house(asked) : null;
   const theirs = home && lch(home.light.accent).h;
@@ -27472,7 +27778,7 @@ function direct(b, log = [], habits = null) {
   const settled = (home || pins.voice && pins.ground) && pins.composition;
   const count = settled ? 1 : Math.min(5, Math.max(1, b.count ?? 3));
   const round = b.round ?? 0;
-  const tags2 = /* @__PURE__ */ new Set([...b.tags || [], ...TAG_HINTS.filter(([re2]) => re2.test(subject)).flatMap(([, t2]) => t2)]);
+  const tags2 = /* @__PURE__ */ new Set([...b.tags || [], ...w2.tags || [], ...TAG_HINTS.filter(([re2]) => re2.test(subject)).flatMap(([, t2]) => t2)]);
   const ruts = RUTS.filter((r) => r.re.test(subject));
   const recent = log.slice(0, 6);
   const seed = `${subject.toLowerCase()}|${mode}|${round}|${recent.length}`;
@@ -27500,35 +27806,42 @@ function direct(b, log = [], habits = null) {
   const comps = COMPOSITIONS.filter((c) => c.modes.includes(mode) && c.needs.some((n) => material.includes(n)));
   const moves = MOVES.filter((m) => m.modes.includes(mode) && m.needs.some((n) => material.includes(n)));
   if (!comps.length) throw new Error(`No composition works in ${mode} with only ${material.join(", ")}.`);
+  const loved = (list2, ids2) => {
+    const l = ids2?.length ? list2.filter((x) => ids2.includes(x.id)) : [];
+    return l.length ? l : list2;
+  }, DARK2 = ["dark", "black"];
+  const lightOk = w2.theme ? grounds.filter((g) => DARK2.includes(g.surface) === (w2.theme === "dark")) : grounds, hand = loved(lightOk.length ? lightOk : grounds, w2.grounds);
   const taken = { voice: /* @__PURE__ */ new Set(), cls: /* @__PURE__ */ new Set(), ground: /* @__PURE__ */ new Set(), surface: /* @__PURE__ */ new Set(), comp: /* @__PURE__ */ new Set(), move: /* @__PURE__ */ new Set(), shape: /* @__PURE__ */ new Set(), motion: /* @__PURE__ */ new Set(), scheme: /* @__PURE__ */ new Set(), make: /* @__PURE__ */ new Set() };
   const rutFaces = new Set((habits?.same || []).filter((s) => /display|body/.test(s.trait)).map((s) => s.value)), rutHue = (habits?.same || []).find((s) => s.trait === "hue")?.value;
   const hues = [];
   const out = [];
   for (let i = 0; i < count; i++) {
     roll(`voice${i}`);
-    const voice = pins.voice ? pinned(VOICES, pins.voice, "voice") : pick2(voices.filter(fits), "voice", taken.voice, (v) => (taken.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
+    const voice = pins.voice ? pinned(VOICES, pins.voice, "voice") : pick2(voices.filter(fits), "voice", taken.voice, (v) => (w2.classes?.includes(v.class) ? 3 : 0) + (taken.cls.has(v.class) ? -4 : 0) + (rutFaces.has(v.display.family) || rutFaces.has(v.body.family) ? -8 : 0));
     roll(`ground${i}`);
-    const ground = pins.ground ? pinned(GROUNDS, pins.ground, "ground") : pick2(grounds, "ground", taken.ground, (g) => taken.surface.has(g.surface) ? -3 : 0);
+    const ground = pins.ground ? pinned(GROUNDS, pins.ground, "ground") : pick2(hand, "ground", taken.ground, (g) => taken.surface.has(g.surface) ? -3 : 0);
     roll(`composition${i}`);
     const comp = pins.composition ? pinned(COMPOSITIONS, pins.composition, "composition") : pick2(comps, "composition", taken.comp, (c) => c.needs[0] === material[0] ? 0.15 : 0);
     roll(`move${i}`);
     const move = pins.move ? pinned(MOVES, pins.move, "move") : pick2(moves, "move", taken.move, (m) => m.axis && !/wdth|slnt/.test(voice.display.axes) ? -9 : 0);
     roll(`finish${i}`);
-    const motion = pick2(MOTION.filter((m) => m.modes.includes(mode)), "motion", taken.motion, (m) => m.id === "scrubbed" && move.id !== "same-object" && move.id !== "type-acts" ? -9 : 0);
-    const shape = pins.shape ? pinned(SHAPES, pins.shape, "shape") : pick2(SHAPES, "shape", taken.shape, (s) => mode === "operate" && ["tool", "eased"].includes(s.id) ? 2 : 0);
+    const motion = pick2(loved(MOTION.filter((m) => m.modes.includes(mode)), w2.motions), "motion", taken.motion, (m) => m.id === "scrubbed" && move.id !== "same-object" && move.id !== "type-acts" ? -9 : 0);
+    const shape = pins.shape ? pinned(SHAPES, pins.shape, "shape") : pick2(loved(SHAPES, w2.shapes), "shape", taken.shape, (s) => mode === "operate" && ["tool", "eased"].includes(s.id) ? 2 : 0);
     roll(`hue${i}`);
     let hue = pins.hue;
+    const own2 = w2.hues?.length && pins.accent === void 0 ? w2.hues[i % w2.hues.length] : void 0;
+    if (hue === void 0 && own2 !== void 0 && i % 2 === 0) hue = own2;
     if (hue === void 0) {
       const cand = Array.from({ length: 40 }, () => Math.floor(rand() * 360));
-      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
+      const val = (h) => (inRut(h, ruts) ? -200 : 0) + (hueName(h) === rutHue ? -120 : 0) + (h >= 268 && h <= 322 ? -150 : 0) + (w2.not?.some((x) => hueDist(x, h) < 28) ? -260 : 0) + Math.min(...[...hues, ...recent.slice(0, 3).map((e) => e.hue).filter((x) => x !== void 0)].map((x) => hueDist(x, h)), 90) + (h > 55 && h < 125 && ["deep", "white-ink"].includes(ground.id) ? -120 : 0) + (h > 40 && h < 112 && ["pale", "mid", "two-ground"].includes(ground.id) ? -120 : 0);
       hue = cand.map((h) => [val(h) + rand() * 25, h]).sort((p, q2) => q2[0] - p[0])[0][1];
     }
     roll(`accent${i}`);
-    let accent = pins.accent;
+    let accent = pins.accent ?? (own2 !== void 0 && hue !== own2 ? own2 : void 0);
     if (accent === void 0) {
       const turn = [150, 180, 210, 95, 265][Math.floor(rand() * 5)];
       accent = (hue + turn) % 360;
-      for (let k2 = 0; k2 < 14 && (inRut(accent, ruts) || accent >= 268 && accent <= 322); k2++) accent = (accent + 25) % 360;
+      for (let k2 = 0; k2 < 14 && (inRut(accent, ruts) || accent >= 268 && accent <= 322 || w2.not?.some((x) => hueDist(x, accent) < 28)); k2++) accent = (accent + 25) % 360;
     }
     hues.push(hue);
     taken.voice.add(voice.id);
@@ -27541,9 +27854,9 @@ function direct(b, log = [], habits = null) {
     taken.motion.add(motion.id);
     const { tokens, pairs } = palette(ground, hue, accent);
     roll(`scheme${i}`);
-    const scheme = pins.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins.colours] ?? pins.colours), "colours") : pick2(SCHEMES, "colours", taken.scheme);
+    const scheme = pins.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins.colours] ?? pins.colours), "colours") : pick2(loved(SCHEMES, w2.schemes), "colours", taken.scheme);
     roll(`make${i}`);
-    const made = pins.make ? pinned(MAKES, pins.make, "make") : pick2(MAKES.filter((m) => m.deal), "make", taken.make, (m) => m.id === "lit" ? lch(tokens.ground).l < 0.5 ? 1.5 : -9 : 0);
+    const made = pins.make ? pinned(MAKES, pins.make, "make") : pick2(w2.makes?.length ? loved(MAKES, w2.makes) : MAKES.filter((m) => m.deal), "make", taken.make, (m) => m.id === "lit" ? lch(tokens.ground).l < 0.5 ? 1.5 : -9 : 0);
     taken.make.add(made.id);
     taken.scheme.add(scheme.id);
     const set = colours(scheme, hue, accent, tokens, rand);
@@ -27562,18 +27875,18 @@ function direct(b, log = [], habits = null) {
   }
   const lent = !asked && b.likes ? Object.fromEntries(Object.entries(b.likes).filter(([p]) => !{ colour: pins.ground || pins.colours, type: pins.voice, shape: pins.shape }[p])) : {};
   for (const [part, { house: g }] of Object.entries(lent)) {
-    const h = part === "colour" && (pins.accent ?? pins.hue) !== void 0 ? recolour(g, pins.accent ?? pins.hue) : g, w2 = asDirection(h);
+    const h = part === "colour" && (pins.accent ?? pins.hue) !== void 0 ? recolour(g, pins.accent ?? pins.hue) : g, w3 = asDirection(h);
     for (const d of out) {
       if (part === "colour") {
-        d.ground = w2.ground;
+        d.ground = w3.ground;
         d.colours = { id: "house", name: "Their set", says: h.colourUse || "Their accent, on their ground.", set: (h.colours || []).map((c) => triple(c[0], h.light)), dark: h.dark && (h.colours || []).map((c) => triple(c[1] ?? c[0], h.dark)) };
       }
       if (part === "type") {
-        d.voice = w2.voice;
-        d.text = w2.text;
+        d.voice = w3.voice;
+        d.text = w3.text;
       }
-      if (part === "shape") d.shape = w2.shape;
-      if (part === "motion") d.motion = w2.motion;
+      if (part === "shape") d.shape = w3.shape;
+      if (part === "motion") d.motion = w3.motion;
     }
   }
   if (home) for (const d of out) {
@@ -27688,18 +28001,18 @@ function verdict(findings, limit = LIMIT) {
   const over = Object.keys(drift2).filter((k2) => drift2[k2] >= limit[k2]);
   return { pass: floor.length === 0 && over.length === 0, floor, drift: drift2, limit, over };
 }
-function report(findings, name, v = verdict(findings)) {
+function report(findings, name2, v = verdict(findings)) {
   const line2 = (f3) => {
     const r = RULE[f3.id];
-    const at3 = f3.line ? `:${f3.line}` : "";
+    const at4 = f3.line ? `:${f3.line}` : "";
     const n = f3.count > 1 ? ` (${f3.count})` : "";
-    return `  ${f3.id}${n}${at3}${f3.view ? ` [${f3.view}]` : ""}
+    return `  ${f3.id}${n}${at4}${f3.view ? ` [${f3.view}]` : ""}
     ${r.tell}${f3.sample ? `
     found: ${f3.sample}` : ""}
     fix: ${r.fix}${r.earned ? `
     fine if: ${r.earned}` : ""}`;
   };
-  const out = [name];
+  const out = [name2];
   const live = findings.filter((f3) => !f3.waived);
   for (const fam of ["floor", "default", "costume"]) {
     const hits = live.filter((f3) => RULE[f3.id].family === fam).sort((a, b) => RULE[b.id].weight - RULE[a.id].weight);
@@ -27715,14 +28028,14 @@ Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.cos
 }
 
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
-import { existsSync as existsSync3, readFileSync as readFileSync3, readdirSync } from "node:fs";
-var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync3(u));
+import { existsSync as existsSync4, readFileSync as readFileSync4, readdirSync } from "node:fs";
+var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync4(u));
 var FIELDS = ["id", "title", "use", "not", "motion", "keys", "picture", "scene"];
 var PICTURES = DIR && new URL("../pictures/", DIR);
 var all;
 function components() {
   return all ??= readdirSync(DIR).filter((f3) => f3.endsWith(".html")).sort().map((f3) => {
-    const src = readFileSync3(new URL(f3, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
+    const src = readFileSync4(new URL(f3, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
     if (!head) throw new Error(`${f3} has no header comment.`);
     const c = Object.fromEntries(FIELDS.map((k2) => [k2, (new RegExp(`^${k2}: (.+)$`, "m").exec(head[1]) || [])[1]]));
     return { ...c, src, html: src.slice(head[0].length) };
@@ -27746,7 +28059,7 @@ ${l.map((p) => `     ${p.path}`).join("\n")}
 };
 
 // skills/anti-slop-design-pro/scripts/lib/heroes.mjs
-var H = (id, name, o) => ({ id, name, ...o });
+var H = (id, name2, o) => ({ id, name: name2, ...o });
 var HEROES = [
   H("behind", "The words stand behind something real", {
     part: "hero-peak",
@@ -27927,9 +28240,9 @@ function lintText(r, n) {
   const files = r.results.filter((x) => x.findings.length).map((x) => report(x.findings, x.file, r.verdict).split("\nDefault drift")[0].trimEnd());
   return [...files, `${n} file${n > 1 ? "s" : ""}. ${drift(r.verdict)}`, "Nothing was rendered. Open the page (look) before saying it looks right."].join("\n\n");
 }
-function lookText(r, name, v) {
+function lookText(r, name2, v) {
   const f3 = r.fingerprint, b = r.boldness;
-  return `${report(r.findings, name, v)}${r.faults?.length ? `
+  return `${report(r.findings, name2, v)}${r.faults?.length ? `
 
 Unfinished (look at each one; fix it or know why it stays):
 ${r.faults.map((x) => `  - ${x}`).join("\n")}` : ""}
@@ -27948,12 +28261,15 @@ Look at these before acting on the report:
 var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  ${c.name}${c.broken.map((b) => `
           ${b}`).join("")}`).join("\n");
 
+// mcp/server.mjs
+init_uses();
+
 // skills/anti-slop-design-pro/scripts/lib/sheet.mjs
 var STATES = [["Ready", ""], ["Under the pointer", "is-over"], ["Going down", "is-down"], ["Reached by keyboard", "is-focus"], ["Working", "busy"], ["Not yet", "off"]];
 var LEVELS = [["main", "Take \u20B9350", "Taking\u2026"], ["second", "Text Asha", "Sending\u2026"], ["quiet", "Print", "Printing\u2026"], ["destroy", "Delete", "Deleting\u2026"]];
 function sheet() {
   const css = component("buttons").html.match(/<style>([\s\S]*?)\/\* The situation \*\//)[1].trim();
-  const cell = ([level, word, busy], [name, s]) => `<td><button class="c-btn ${level}${/^is-/.test(s) ? ` ${s}` : ""}" type="button"${s === "busy" ? ' aria-busy="true"' : s === "off" ? ' aria-disabled="true"' : ""}><span class="face">${s === "busy" ? busy : word}</span></button></td>`;
+  const cell = ([level, word, busy], [name2, s]) => `<td><button class="c-btn ${level}${/^is-/.test(s) ? ` ${s}` : ""}" type="button"${s === "busy" ? ' aria-busy="true"' : s === "off" ? ' aria-disabled="true"' : ""}><span class="face">${s === "busy" ? busy : word}</span></button></td>`;
   return `<style>
 ${css}
 .c-states{overflow-x:auto;padding:4px 4px 12px}
@@ -28019,7 +28335,7 @@ ${scoped}`;
 }
 function boardHtml(result, given = {}) {
   const c = content(given, result.subject);
-  const parts = result.directions.map((d) => ({ d, ...screenHtml(d, c) }));
+  const parts2 = result.directions.map((d) => ({ d, ...screenHtml(d, c) }));
   const links = [...new Set(result.directions.map((d) => d.voice.css).filter(Boolean))].map((u) => `<link rel="stylesheet" href="${esc2(u)}">`).join("\n");
   return `<!doctype html>
 <html lang="en">
@@ -28046,14 +28362,14 @@ section{margin-top:56px}
 .notes h2{font-size:22px;line-height:1.2;grid-column:1/-1}
 .notes p{max-width:44ch}
 .sw{display:flex;height:28px;grid-column:1/-1}.sw i{flex:1}
-${parts.map((p) => p.css).join("\n")}
+${parts2.map((p) => p.css).join("\n")}
 </style>
 </head>
 <body>
 <main>
 <p>${esc2(result.subject)}</p>
 <p>What this subject always gets, kept out of the hand: ${esc2(result.rut.join("; "))}.</p>
-${parts.map(({ d, html }) => `<section>${html}
+${parts2.map(({ d, html }) => `<section>${html}
 <div class="notes"><h2>${d.n}. ${esc2(d.composition.name)}, ${esc2(d.ground.name.toLowerCase())} in ${esc2(d.ground.hueName)}, set in ${esc2(d.voice.display)}</h2>
 <div class="sw">${[...Object.values(d.ground.tokens), ...d.colours.set.map((x) => x.fill)].map((x) => `<i style="background:${x}"></i>`).join("")}</div>
 <p>${esc2(d.composition.says)} Fails when ${esc2(d.composition.failsWhen)}</p>
@@ -28120,7 +28436,7 @@ var GUIDES = {
   improve: ["../anti-slop-improve/SKILL.md", "Keeping the kit ahead of the model that uses it: calibrate, change one thing, prove it blind."]
 };
 var cache = {};
-var guide = (k2) => cache[k2] ??= readFileSync4(new URL(GUIDES[k2][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
+var guide = (k2) => cache[k2] ??= readFileSync5(new URL(GUIDES[k2][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
 var text = (t2, structuredContent) => ({ content: [{ type: "text", text: t2 }], ...structuredContent ? { structuredContent } : {} });
 var ids = (l) => l.map((x) => x.id).join(", ");
 var Brief = {
@@ -28143,22 +28459,36 @@ var Brief = {
 };
 function createServer({ local = false, project: project2 } = {}) {
   const server = new McpServer({ name: "anti-slop-design-pro", version: "1.0.0" }, {
-    instructions: "Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
+    instructions: "Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+  server.registerTool("antislop_ask", {
+    title: "Ask before designing",
+    description: `The questions to put to the person before any design, in one message with choices: what kind of website, who comes and for what, which looks they love (${LOOKS.map((l) => l.id).join(", ")}), how much it should move, light or dark, colours, pages, what exists. ${local ? "Leave everything out to get the questions still open. Send answers to keep them in the project: antislop_direct and antislop_checkup then work from them." : "Send what they answered as answers to have it read back; then pass the same text to antislop_direct as answers."}`,
+    inputSchema: object({ answers: string2().max(4e3).optional().describe("Their answers, as \u201Ckind: local; who: \u2026; love: glass, soft; motion: small; theme: light; colours: green; hate: purple; pages: home, prices; have: photos, data\u201D. The text the picker page copies works as it is"), about: string2().max(400).optional().describe("What is already known, to guess the kind and offer fitting references") }),
+    annotations: { readOnlyHint: !local, destructiveHint: false, openWorldHint: false }
+  }, async ({ answers, about }) => {
+    if (project2) return text(project2.ask(answers, about));
+    if (!answers) return text(askQuestions(null, about).replace(/ Easier for them:.*$/m, "").replaceAll("antislop ask save", "antislop_direct with answers:"));
+    const { brief, notes: notes2 } = tidy(parseAnswers(answers)), left = missing(brief);
+    return text([briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : ""].filter(Boolean).join("\n\n"));
+  });
   server.registerTool("antislop_direct", {
     title: "Deal design directions",
     description: "Deals up to five design directions that are far apart: typefaces, a solved colour palette, a first-screen composition for desktop and phone, one signature move, motion and shape. Also names the page this subject always gets, so it can be avoided. Use before designing anything new. Pick one, replace its hue with one from the subject (pins.hue), then call again with css set to get tokens.",
-    inputSchema: object({ ...Brief, css: number2().int().min(1).max(5).optional().describe("Return this direction as CSS tokens instead. Send the same brief as before"), used: array(object({ voice: string2().optional(), ground: string2().optional(), colours: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional() })).max(6).optional().describe("What recent pages used, newest first, so it is not dealt again") }),
+    inputSchema: object({ ...Brief, answers: string2().max(4e3).optional().describe("What the person answered to antislop_ask, as one text. Inside a project, kept answers are used without this"), css: number2().int().min(1).max(5).optional().describe("Return this direction as CSS tokens instead. Send the same brief as before"), used: array(object({ voice: string2().optional(), ground: string2().optional(), colours: string2().optional(), composition: string2().optional(), move: string2().optional(), hue: number2().optional() })).max(6).optional().describe("What recent pages used, newest first, so it is not dealt again") }),
     annotations: readOnly
-  }, async ({ css, used, ...b }) => {
-    const r = direct({ ...b, house: b.house ?? project2?.design(), likes: project2?.worn() }, used ?? project2?.readLog() ?? []);
+  }, async ({ css, used, answers, ...b }) => {
+    const told = answers ? tidy(parseAnswers(answers)).brief : project2?.brief() ?? null;
+    const r = direct({ ...b, wants: wantsOf(told, (hex2) => lch(hex2).h), house: b.house ?? project2?.design(), likes: project2?.worn() }, used ?? project2?.readLog() ?? []);
     if (css) {
       const d = r.directions[css - 1];
       if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`);
       return text(tokensFile(d));
     }
-    return text((project2 ? project2.researchBrief() : "") + directText(r));
+    return text((told ? `${briefText(told)}
+
+` : "Nobody has asked yet what kind of website this is and which looks they love: antislop_ask.\n\n") + (project2 ? project2.researchBrief() : "") + directText(r));
   });
   server.registerTool("antislop_use", {
     title: "What a kind of page needs",
@@ -28171,13 +28501,13 @@ function createServer({ local = false, project: project2 } = {}) {
     description: "Ideas for a first screen that is not the centred headline with two buttons: why each works, what it needs, how to build it, how it fails, and a working one to take apart. Use before drawing any landing page or hero. \u201Cnew\u201D gives the steps for making one nobody has.",
     inputSchema: object({ name: _enum(["new", ...HEROES.map((h) => h.id)]).optional().describe("Leave out for the list") }),
     annotations: readOnly
-  }, async ({ name }) => text(!name ? heroesList() : name === "new" ? makeText2() : heroText(hero(name))));
+  }, async ({ name: name2 }) => text(!name2 ? heroesList() : name2 === "new" ? makeText2() : heroText(hero(name2))));
   server.registerTool("antislop_buttons", {
     title: "What a button is made of",
     description: `Eight makes for buttons, switches and thumbs (${MAKES.map((m) => m.id).join(", ")}), each as CSS worked out from the project\u2019s own tokens: when it suits, how it goes wrong, and the code. \u201Csheet\u201D gives every level in every state as HTML, to put on a page and check. Use when buttons look plain, unfinished or unclear, or when someone asks for glass, soft, 3D or glossy buttons.`,
     inputSchema: object({ name: _enum(["sheet", ...MAKES.map((m) => m.id)]).optional().describe("Leave out for the list") }),
     annotations: readOnly
-  }, async ({ name }) => text(!name ? makesList() : name === "sheet" ? sheet() : makeText(make(name))));
+  }, async ({ name: name2 }) => text(!name2 ? makesList() : name2 === "sheet" ? sheet() : makeText(make(name2))));
   server.registerTool("antislop_house", {
     title: "Look up a company\u2019s design language",
     description: `The design systems of ${HOUSES.map((h) => h.name.split(",")[0]).join(", ")}: colours light and dark, type, corners, motion, what each is known for, its lazy copy, and what to do instead. Use when someone asks for \u201CApple style\u201D, \u201Clike Google\u201D and so on, then pass the id as house to antislop_direct.`,
@@ -28243,7 +28573,7 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       description: "Opens a file or address in a real browser at desktop and phone size, measures it, and returns the report with screenshots. Finds what source cannot show: real contrast, sideways scroll, text touching the edge, repeated layouts, colours as painted. Look at the pictures before the report. Needs Playwright.",
       inputSchema: object({ target: string2().describe("File path or http(s) address, such as http://localhost:3000"), pictures: boolean2().default(true), plain: string2().max(4e3).optional().describe("The facts a stranger needs, one a line: what it is, for whom, what they get, the price, the action. The report then says which cannot be seen without scrolling") }),
       annotations: { readOnlyHint: true, openWorldHint: true }
-    }, async ({ target, pictures, plain }) => project2.look(target, pictures, plain));
+    }, async ({ target, pictures, plain: plain2 }) => project2.look(target, pictures, plain2));
     server.registerTool("antislop_keep", {
       title: "Keep what works",
       description: "For editing a page that already works. Call before the edit: it remembers every word, look and place, and presses each button to see what it does. Call again with after: true: it says what is broken now, and what changed that nobody asked for. Needs Playwright; buttons are pressed only on local pages, and nothing is sent.",
@@ -28280,6 +28610,12 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       inputSchema: object({ target: string2() }),
       annotations: { readOnlyHint: true, openWorldHint: true }
     }, async ({ target }) => text(await project2.stress(target)));
+    server.registerTool("antislop_checkup", {
+      title: "Check the finished website",
+      description: "The last step, once the website is complete. Opens every page of it at desktop and phone size and really uses every component: points, taps, tabs, opens and closes menus and dialogs, sends forms empty, moves sliders, follows links, loads pictures; then looks, stresses, and holds the site against what the person answered. Returns what to mend, worst first, and writes a report with pictures. Fix, then run again until nothing is left to mend. Needs Playwright; takes from ten seconds to a few minutes. Nothing is sent, and buttons on a live site are pressed only with mine: true.",
+      inputSchema: object({ target: string2().max(400).describe("Its address, such as http://localhost:3000, or its folder"), pages: number2().int().min(1).max(60).optional().describe("Most pages to open; default 12"), mine: boolean2().optional().describe("True when a live site belongs to the person and its buttons may be pressed") }),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
+    }, async (e) => project2.checkup(e));
     server.registerTool("antislop_log", {
       title: "Remember a choice",
       description: "Records which voice, ground, composition, move and hue a finished page used (.antislop/log.json in the project), so the next deal avoids them. With no page, lists what is recorded.",
@@ -28322,15 +28658,15 @@ Read antislop_guide chapter "improve" and follow it. Change one thing, prove it 
 // skills/anti-slop-design-pro/scripts/lib/project.mjs
 init_lint();
 init_rules();
-import { readFileSync as readFileSync5, writeFileSync, readdirSync as readdirSync2, statSync, existsSync as existsSync4, mkdirSync } from "node:fs";
-import { join, relative, resolve, dirname } from "node:path";
+import { readFileSync as readFileSync6, writeFileSync as writeFileSync2, readdirSync as readdirSync2, statSync, existsSync as existsSync5, mkdirSync as mkdirSync2 } from "node:fs";
+import { join as join2, relative, resolve, dirname as dirname2 } from "node:path";
 var SKIP = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", "out", "coverage", "vendor", ".next", ".nuxt", ".svelte-kit", ".astro", ".antislop", ".claude", ".agents", ".cursor", "anti-slop-design-pro"]);
 function readConfig(cwd = process.cwd()) {
-  const p = join(cwd, "antislop.json");
-  if (!existsSync4(p)) return { allow: {}, ignore: [], limit: LIMIT };
+  const p = join2(cwd, "antislop.json");
+  if (!existsSync5(p)) return { allow: {}, ignore: [], limit: LIMIT };
   let c;
   try {
-    c = JSON.parse(readFileSync5(p, "utf8"));
+    c = JSON.parse(readFileSync6(p, "utf8"));
   } catch (e) {
     throw new Error(`antislop.json is not valid JSON: ${e.message}`);
   }
@@ -28343,8 +28679,8 @@ function collect(paths, ignore = []) {
     const st = statSync(p, { throwIfNoEntry: false });
     if (!st) throw new Error(`Nothing at ${p}`);
     if (st.isDirectory()) {
-      for (const n of readdirSync2(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join(p, n).includes(i))) {
-        const q2 = join(p, n);
+      for (const n of readdirSync2(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join2(p, n).includes(i))) {
+        const q2 = join2(p, n);
         if (statSync(q2).isDirectory() || EXT.test(n)) walk(q2);
       }
     } else out.push(p);
@@ -28353,28 +28689,28 @@ function collect(paths, ignore = []) {
   return out.filter((p) => !/\.(?:test|spec|stories)\.|\.min\./.test(p));
 }
 function lintFiles(files, config2 = readConfig()) {
-  const src = files.map((f3) => [f3, readFileSync5(f3, "utf8")]);
+  const src = files.map((f3) => [f3, readFileSync6(f3, "utf8")]);
   const every = src.map(([, s]) => s).join("\n");
   const answered = new Set([/prefers-reduced-motion|motion-(?:reduce|safe):|useReducedMotion/.test(every) && "no-reduced-motion", /:focus-visible\s*[,{]|focus-visible:(?:ring|outline)/.test(every) && "focus-removed"].filter(Boolean));
   const results = src.map(([file, s]) => ({ file: relative(process.cwd(), resolve(file)), findings: lintSource(s, file, { config: config2 }).filter((f3) => files.length === 1 || !answered.has(f3.id)) }));
   return { results, verdict: verdict(results.flatMap((r) => r.findings), config2.limit) };
 }
-var LOG = (cwd) => join(cwd, ".antislop", "log.json");
+var LOG = (cwd) => join2(cwd, ".antislop", "log.json");
 function readLog(cwd = process.cwd()) {
   try {
-    const l = JSON.parse(readFileSync5(LOG(cwd), "utf8"));
+    const l = JSON.parse(readFileSync6(LOG(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
   }
 }
-var KEYS = ["voice", "ground", "colours", "composition", "move", "motion", "shape", "make", "hue", "why"];
+var KEYS2 = ["voice", "ground", "colours", "composition", "move", "motion", "shape", "make", "hue", "why"];
 function addLog(entry, cwd = process.cwd()) {
   const e = { date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), page: String(entry.page || "untitled") };
-  for (const k2 of KEYS) if (entry[k2] !== void 0 && entry[k2] !== "") e[k2] = k2 === "hue" ? Number(entry[k2]) : String(entry[k2]);
+  for (const k2 of KEYS2) if (entry[k2] !== void 0 && entry[k2] !== "") e[k2] = k2 === "hue" ? Number(entry[k2]) : String(entry[k2]);
   const log = [e, ...readLog(cwd)].slice(0, 40);
-  mkdirSync(dirname(LOG(cwd)), { recursive: true });
-  writeFileSync(LOG(cwd), JSON.stringify(log, null, 2) + "\n");
+  mkdirSync2(dirname2(LOG(cwd)), { recursive: true });
+  writeFileSync2(LOG(cwd), JSON.stringify(log, null, 2) + "\n");
   return e;
 }
 
@@ -28384,15 +28720,15 @@ init_look();
 // skills/anti-slop-design-pro/scripts/lib/stress.mjs
 init_look();
 import { pathToFileURL as pathToFileURL2 } from "node:url";
-import { existsSync as existsSync6 } from "node:fs";
+import { existsSync as existsSync7 } from "node:fs";
 import { resolve as resolve3 } from "node:path";
 function breakage() {
-  const name = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
+  const name2 = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
   const de = document.documentElement, out = [];
   let hidden = false;
   if (de.scrollWidth > innerWidth + 1 && !/hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) {
     const w2 = [...document.body.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX))).sort((a, b) => a.getBoundingClientRect().right - b.getBoundingClientRect().right || b.querySelectorAll("*").length - a.querySelectorAll("*").length).pop();
-    out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w2 ? `, from ${name(w2)}` : ""}`);
+    out.push(`page scrolls sideways by ${de.scrollWidth - innerWidth}px${w2 ? `, from ${name2(w2)}` : ""}`);
   } else if (de.scrollWidth > innerWidth + 1 || /hidden|clip/.test(getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX)) hidden = true;
   function* ancestors(e) {
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) yield p;
@@ -28412,11 +28748,11 @@ function breakage() {
     if (s.clipPath && s.clipPath !== "none") {
       const w2 = { left: b.left, right: b.right, top: b.top, bottom: b.bottom }, m = /^inset\(([^)]*?)(?:\s+round[^)]*)?\)/.exec(s.clipPath);
       if (m) {
-        const v = m[1].trim().split(/\s+(?![^(]*\))/), at3 = (i) => v[i] ?? v[i - 2] ?? v[0], px3 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
-        w2.top += px3(at3(0), b.height);
-        w2.right -= px3(at3(1), b.width);
-        w2.bottom -= px3(at3(2), b.height);
-        w2.left += px3(at3(3), b.width);
+        const v = m[1].trim().split(/\s+(?![^(]*\))/), at4 = (i) => v[i] ?? v[i - 2] ?? v[0], px3 = (x, d) => x.endsWith("%") ? parseFloat(x) / 100 * d : parseFloat(x) || 0;
+        w2.top += px3(at4(0), b.height);
+        w2.right -= px3(at4(1), b.width);
+        w2.bottom -= px3(at4(2), b.height);
+        w2.left += px3(at4(3), b.width);
       }
       o = w2;
     }
@@ -28439,16 +28775,16 @@ function breakage() {
       r.selectNodeContents(n);
       return [...r.getClientRects()].some((b) => b.width > 4 && b.left < innerWidth && b.right > innerWidth + 3);
     }));
-    if (off.length) out.push(`${off.length} text runs off the edge of the page: ${off.slice(0, 3).map(name).join("; ")}`);
+    if (off.length) out.push(`${off.length} text runs off the edge of the page: ${off.slice(0, 3).map(name2).join("; ")}`);
   }
   const cut = leaf.filter((e) => {
     const s = getComputedStyle(e);
     if (e.clientWidth < 4 || e.clientHeight < 4) return false;
     return /hidden|clip/.test(s.overflowX) && s.textOverflow !== "ellipsis" && e.scrollWidth > e.clientWidth + 2 || /hidden|clip/.test(s.overflowY) && !(s.webkitLineClamp > 0) && e.scrollHeight > e.clientHeight + 4;
   });
-  if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name).join("; ")}`);
+  if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name2).join("; ")}`);
   const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
-  if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name).join("; ")}`);
+  if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name2).join("; ")}`);
   const rects = leaf.slice(0, 900).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => {
     const r = document.createRange();
     r.selectNodeContents(n);
@@ -28464,7 +28800,7 @@ function breakage() {
     })) continue;
     const x = Math.min(p.right, q2.right) - Math.max(p.left, q2.left), y = Math.min(p.bottom, q2.bottom) - Math.max(p.top, q2.top);
     if (x > 6 && y > Math.min(p.height, q2.height) * 0.45) {
-      over.push(`${name(a)} over ${name(b)}`);
+      over.push(`${name2(a)} over ${name2(b)}`);
       break;
     }
   }
@@ -28495,12 +28831,12 @@ var CASES = [
   }]
 ];
 async function stress(target) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync7(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright();
   const browser = await chromium.launch();
   try {
-    return await Promise.all(CASES.map(async ([name, width, height, change]) => {
+    return await Promise.all(CASES.map(async ([name2, width, height, change]) => {
       const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", bypassCSP: true });
       const page = await ctx.newPage();
       const threw = /* @__PURE__ */ new Set();
@@ -28517,7 +28853,7 @@ async function stress(target) {
       }
       const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)).concat([...threw]);
       await ctx.close();
-      return { name, broken: found };
+      return { name: name2, broken: found };
     }));
   } finally {
     await browser.close();
@@ -28531,7 +28867,7 @@ init_adopt();
 init_color();
 init_look();
 init_designmd();
-import { existsSync as existsSync8, readFileSync as readFileSync7 } from "node:fs";
+import { existsSync as existsSync9, readFileSync as readFileSync8 } from "node:fs";
 import { resolve as resolve5 } from "node:path";
 import { pathToFileURL as pathToFileURL4 } from "node:url";
 function worn() {
@@ -28556,10 +28892,10 @@ function worn() {
   return out;
 }
 async function match(target, file = "DESIGN.md") {
-  if (!existsSync8(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
+  if (!existsSync9(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync9(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
-  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync7(file, "utf8")), have2 = colours3.map(([k2, v]) => [k2, lch(v)]);
+  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync8(file, "utf8")), have2 = colours3.map(([k2, v]) => [k2, lch(v)]);
   if (!have2.length) throw new Error(`${file} names no colours.`);
   const faces = new Set(Object.values(t2.typography || {}).flatMap((v) => typeof v === "object" ? [v, ...Object.values(v)] : []).map((v) => real(v?.fontFamily)).filter(Boolean).map((f3) => String(f3).split(",")[0].replace(/["']/g, "").trim().toLowerCase())), corners2 = Object.values(t2.rounded || {}).map((v) => parseFloat(real(v))).filter(Number.isFinite);
   const { chromium } = await findPlaywright(), b = await chromium.launch();
@@ -28581,8 +28917,8 @@ async function match(target, file = "DESIGN.md") {
     } catch {
       continue;
     }
-    const near2 = have2.map(([k2, h]) => [k2, far(c, h)]).sort((x, y) => x[1] - y[1])[0];
-    if (near2[1] > 0.02) out.push({ kind: "colour", value: hex(c), ...o, near: near2[0] });
+    const near3 = have2.map(([k2, h]) => [k2, far(c, h)]).sort((x, y) => x[1] - y[1])[0];
+    if (near3[1] > 0.02) out.push({ kind: "colour", value: hex(c), ...o, near: near3[0] });
   }
   if (faces.size) {
     for (const [v, o] of Object.entries(m.face)) if (!faces.has(v.toLowerCase())) out.push({ kind: "typeface", value: v, ...o, near: [...faces][0] });
@@ -28603,13 +28939,13 @@ init_designmd();
 
 // skills/anti-slop-design-pro/scripts/lib/keep.mjs
 init_look();
-import { existsSync as existsSync9, mkdirSync as mkdirSync3, readFileSync as readFileSync8, writeFileSync as writeFileSync2 } from "node:fs";
-import { join as join3, resolve as resolve6 } from "node:path";
+import { existsSync as existsSync10, mkdirSync as mkdirSync4, readFileSync as readFileSync9, writeFileSync as writeFileSync3 } from "node:fs";
+import { join as join4, resolve as resolve6 } from "node:path";
 import { pathToFileURL as pathToFileURL5 } from "node:url";
 var DIR2 = ".antislop/kept";
 var SIZES = [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]];
 var LOCAL = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/;
-var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync9(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
+var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync10(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
 var slug = (t2) => t2.replace(/^\w+:\/+/, "").replace(/[?#].*$/, "").replace(/\.html?$/, "").split("/").filter(Boolean).slice(-2).join("-").replace(/[^\w-]+/g, "-").toLowerCase() || "page";
 function read2(asked) {
   const clean2 = (s) => (s || "").trim().replace(/\s+/g, " ").slice(0, 90), out = [], seen = {}, sections = /* @__PURE__ */ new Map();
@@ -28627,15 +28963,15 @@ function read2(asked) {
     for (let n2 = e; n2 && n2 !== top; n2 = n2.parentElement) p.unshift(`${n2.tagName}${[...n2.parentElement.children].filter((x) => x.tagName === n2.tagName).indexOf(n2)}`);
     return p.join(">");
   };
-  const name = (e) => clean2(e.getAttribute("aria-label") || e.labels?.[0]?.textContent || e.innerText || e.placeholder || e.alt || e.querySelector("[aria-label],title")?.textContent || e.name || e.type || e.getAttribute("role"));
+  const name2 = (e) => clean2(e.getAttribute("aria-label") || e.labels?.[0]?.textContent || e.innerText || e.placeholder || e.alt || e.querySelector("[aria-label],title")?.textContent || e.name || e.type || e.getAttribute("role"));
   let n = 0;
   for (const e of document.body.querySelectorAll("*")) {
     if (e.closest("script,style,template,noscript") || !e.checkVisibility?.({ visibilityProperty: true })) continue;
     if (n > 2500) break;
-    const control = e.matches(CONTROL), pic2 = !control && (e.matches("img,video,canvas,iframe") || e.tagName === "svg" && !e.parentElement.closest("svg") && e.matches("[role=img],[aria-label]"));
-    const words = !control && !pic2 && !e.closest("svg") && [...e.childNodes].some((k3) => k3.nodeType === 3 && k3.data.trim());
-    if (!control && !pic2 && !words) continue;
-    const kind = control ? "control" : pic2 ? "picture" : "words", text2 = control ? name(e) : pic2 ? clean2(e.alt || e.getAttribute("aria-label") || (e.currentSrc || e.src || "").split("/").pop() || e.tagName) : clean2(e.innerText);
+    const control = e.matches(CONTROL), pic3 = !control && (e.matches("img,video,canvas,iframe") || e.tagName === "svg" && !e.parentElement.closest("svg") && e.matches("[role=img],[aria-label]"));
+    const words = !control && !pic3 && !e.closest("svg") && [...e.childNodes].some((k3) => k3.nodeType === 3 && k3.data.trim());
+    if (!control && !pic3 && !words) continue;
+    const kind = control ? "control" : pic3 ? "picture" : "words", text2 = control ? name2(e) : pic3 ? clean2(e.alt || e.getAttribute("aria-label") || (e.currentSrc || e.src || "").split("/").pop() || e.tagName) : clean2(e.innerText);
     if (!text2) continue;
     const s = home(e), a = s.getBoundingClientRect(), b = e.getBoundingClientRect(), c = getComputedStyle(e), k2 = `${kind}|${text2}`;
     seen[k2] = (seen[k2] || 0) + 1;
@@ -28712,14 +29048,14 @@ async function snap(target, { asked, when, shots }) {
   }
 }
 async function keep(target, { as, cwd = process.cwd() } = {}) {
-  const id = as || slug(target), dir = join3(cwd, DIR2);
-  mkdirSync3(dir, { recursive: true });
-  const when = (/* @__PURE__ */ new Date()).toISOString(), pages = await snap(target, { when, shots: join3(dir, `${id}-before`) });
-  writeFileSync2(join3(dir, `${id}.json`), JSON.stringify({ id, target, when, pages }));
+  const id = as || slug(target), dir = join4(cwd, DIR2);
+  mkdirSync4(dir, { recursive: true });
+  const when = (/* @__PURE__ */ new Date()).toISOString(), pages = await snap(target, { when, shots: join4(dir, `${id}-before`) });
+  writeFileSync3(join4(dir, `${id}.json`), JSON.stringify({ id, target, when, pages }));
   const d = pages.desktop.items;
   return { id, target, words: d.filter((x) => x.kind === "words").length, controls: d.filter((x) => x.kind === "control").length, pressed: d.filter((x) => x.answers !== void 0).length, dead: d.filter((x) => x.answers === false).map((x) => x.text), shots: SIZES.map(([s]) => `${DIR2}/${id}-before-${s}.png`) };
 }
-var LOOKS = { colour: "text colour", background: "background", font: "typeface", size: "text size", weight: "weight", tracking: "letter spacing", corners: "corners", border: "border" };
+var LOOKS2 = { colour: "text colour", background: "background", font: "typeface", size: "text size", weight: "weight", tracking: "letter spacing", corners: "corners", border: "border" };
 function compare(before, after, wanted = []) {
   const broken = [], said = [], looks = {}, moved = {}, meant = /* @__PURE__ */ new Set();
   for (const [size] of SIZES) {
@@ -28755,12 +29091,12 @@ function compare(before, after, wanted = []) {
       if (x.answers && y.answers === false) add(broken, y.in, `\u201C${y.text}\u201D did something when pressed, and now does nothing`, false);
       if (x.kind === "control" && !x.off && y.off) add(broken, y.in, `\u201C${y.text}\u201D is switched off`, false);
       if (x.to && x.to !== y.to) add(broken, y.in, `\u201C${y.text}\u201D went to ${x.to} and now goes to ${y.to || "nowhere"}`, mine);
-      for (const k2 of Object.keys(LOOKS)) if (x.style[k2] !== y.style[k2]) {
+      for (const k2 of Object.keys(LOOKS2)) if (x.style[k2] !== y.style[k2]) {
         if (mine) {
           meant.add(y.in);
           continue;
         }
-        const g = looks[`${k2}|${x.style[k2]}|${y.style[k2]}`] ||= { what: LOOKS[k2], from: x.style[k2], to: y.style[k2], in: /* @__PURE__ */ new Set(), items: /* @__PURE__ */ new Set() };
+        const g = looks[`${k2}|${x.style[k2]}|${y.style[k2]}`] ||= { what: LOOKS2[k2], from: x.style[k2], to: y.style[k2], in: /* @__PURE__ */ new Set(), items: /* @__PURE__ */ new Set() };
         g.in.add(y.in);
         g.items.add(y.text);
       }
@@ -28779,9 +29115,9 @@ function compare(before, after, wanted = []) {
   return { broken, said, looks: Object.values(looks).sort((x, y) => y.items.size - x.items.size), moved: Object.entries(moved).map(([where, m]) => ({ where, ...m })), meant: [...meant] };
 }
 async function kept(target, { as, asked, words, cwd = process.cwd() } = {}) {
-  const id = as || slug(target), file = join3(cwd, DIR2, `${id}.json`);
-  if (!existsSync9(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
-  const was = JSON.parse(readFileSync8(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join3(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now, String(words || "").split("|").map((w2) => w2.trim().toLowerCase()).filter(Boolean));
+  const id = as || slug(target), file = join4(cwd, DIR2, `${id}.json`);
+  if (!existsSync10(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
+  const was = JSON.parse(readFileSync9(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join4(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now, String(words || "").split("|").map((w2) => w2.trim().toLowerCase()).filter(Boolean));
   return { id, asked: asked || null, ...r, clean: !(r.broken.length + r.said.length + r.looks.length + r.moved.length), shots: ["before", "after"].map((s) => `${DIR2}/${id}-${s}-desktop.png`) };
 }
 var only = (s) => s.size === 1 ? ` (${[...s][0]} only)` : "";
@@ -28812,14 +29148,14 @@ after  ${r.shots[1]}`;
 // skills/anti-slop-design-pro/scripts/lib/like.mjs
 init_houses();
 init_voices();
-import { copyFileSync, existsSync as existsSync10, mkdirSync as mkdirSync4, readFileSync as readFileSync9, writeFileSync as writeFileSync3 } from "node:fs";
-import { basename, dirname as dirname2, extname, join as join4, relative as relative2, resolve as resolve7 } from "node:path";
+import { copyFileSync, existsSync as existsSync11, mkdirSync as mkdirSync5, readFileSync as readFileSync10, writeFileSync as writeFileSync4 } from "node:fs";
+import { basename, dirname as dirname3, extname, join as join5, relative as relative2, resolve as resolve7 } from "node:path";
 var PARTS = { colour: "colours and their jobs", type: "typefaces and sizes", shape: "corners, lines and spacing", motion: "how things move and answer", layout: "how the first screen is arranged", feel: "the mood, the voice, the nerve" };
 var MEASURED = ["colour", "type", "shape", "motion"];
 var FILE = ".antislop/references.json";
 var PICS = ".antislop/references";
 var DOORS = { youtube: "https://www.youtube.com/@YouTube/videos", spotify: "https://www.spotify.com", netflix: "https://www.netflix.com", airbnb: "https://www.airbnb.com", stripe: "https://stripe.com", linear: "https://linear.app", notion: "https://www.notion.com", figma: "https://www.figma.com", duolingo: "https://www.duolingo.com", vercel: "https://vercel.com", framer: "https://www.framer.com", nike: "https://www.nike.com", govuk: "https://www.gov.uk", "gov.uk": "https://www.gov.uk", apple: "https://www.apple.com", ios: "https://www.apple.com/ios/", macos: "https://www.apple.com/macos/", google: "https://about.google", microsoft: "https://www.microsoft.com", ibm: "https://www.ibm.com", github: "https://github.com", atlassian: "https://www.atlassian.com", adobe: "https://www.adobe.com" };
-var at = (cwd, f3 = FILE) => join4(cwd, f3);
+var at = (cwd, f3 = FILE) => join5(cwd, f3);
 var PICTURE = /\.(?:png|jpe?g|webp)$/i;
 var known = (what) => {
   const q2 = what.toLowerCase().trim();
@@ -28827,15 +29163,15 @@ var known = (what) => {
 };
 var readLikes = (cwd = process.cwd()) => {
   try {
-    const l = JSON.parse(readFileSync9(at(cwd), "utf8"));
+    const l = JSON.parse(readFileSync10(at(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
   }
 };
 var save = (l, cwd) => {
-  mkdirSync4(dirname2(at(cwd)), { recursive: true });
-  writeFileSync3(at(cwd), `${JSON.stringify(l, null, 2)}
+  mkdirSync5(dirname3(at(cwd)), { recursive: true });
+  writeFileSync4(at(cwd), `${JSON.stringify(l, null, 2)}
 `);
 };
 function partsIn(text2) {
@@ -28846,7 +29182,7 @@ function partsIn(text2) {
 }
 function doorOf(what) {
   if (/^(?:https?|file):/.test(what)) return what;
-  if (existsSync10(resolve7(what))) return resolve7(what);
+  if (existsSync11(resolve7(what))) return resolve7(what);
   const q2 = what.toLowerCase().trim(), h = known(what), key = h?.id || q2.replace(/^www\./, "").replace(/\.com$/, "");
   if (DOORS[key]) return DOORS[key];
   if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q2)) return `https://${q2}`;
@@ -28881,9 +29217,9 @@ async function photograph(url2, base, moves) {
     await b.close();
   }
 }
-async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
-  const take = partsIn(parts), door = doorOf(what), h = known(what);
-  mkdirSync4(at(cwd, PICS), { recursive: true });
+async function addLike(what, { parts: parts2, why, cwd = process.cwd() } = {}) {
+  const take = partsIn(parts2), door = doorOf(what), h = known(what);
+  mkdirSync5(at(cwd, PICS), { recursive: true });
   const local = !/^\w+:/.test(door), id = h?.id || (local ? basename(door, extname(door)) : /^[\w .-]+$/.test(what) && !what.includes(".") ? what : new URL(door).hostname.replace(/^www\./, "").split(".")[0] || "page").toLowerCase().replace(/[^a-z\d]+/g, "-");
   const e = { id, from: door, take, ...why && { why }, added: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, notes2 = [];
   if (PICTURE.test(door)) {
@@ -28896,8 +29232,8 @@ async function addLike(what, { parts, why, cwd = process.cwd() } = {}) {
     if (h) e.system = h.id;
     else jobs.push(Promise.resolve().then(() => (init_adopt(), adopt_exports)).then(({ adopt: adopt2 }) => adopt2(door, { name: id })).then((g) => {
       const f3 = `.antislop/houses/${g.id}.json`;
-      mkdirSync4(dirname2(at(cwd, f3)), { recursive: true });
-      writeFileSync3(at(cwd, f3), `${JSON.stringify(g, null, 2)}
+      mkdirSync5(dirname3(at(cwd, f3)), { recursive: true });
+      writeFileSync4(at(cwd, f3), `${JSON.stringify(g, null, 2)}
 `);
       e.system = f3;
     }, (x) => {
@@ -28945,17 +29281,786 @@ function likeText(l) {
 Open every picture before designing, and write one line for each: what would you still recognise with the logo covered? Take that idea, not the page. ${l.length > 1 ? "One of them leads; the others lend one part each. " : ""}Never their logo, name, words, photographs or fonts, and never a page someone could take for theirs.`;
 }
 
+// mcp/stdio.mjs
+init_askpage();
+init_ask();
+
+// skills/anti-slop-design-pro/scripts/lib/checkup.mjs
+init_look();
+import { existsSync as existsSync13, mkdirSync as mkdirSync6, readFileSync as readFileSync12, readdirSync as readdirSync3, statSync as statSync2, writeFileSync as writeFileSync5 } from "node:fs";
+import { dirname as dirname4, join as join6, relative as relative3, resolve as resolve8 } from "node:path";
+import { fileURLToPath as fileURLToPath2, pathToFileURL as pathToFileURL6 } from "node:url";
+init_rules();
+init_ask();
+init_uses();
+init_color();
+var LOCAL2 = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(?:[:/]|$)/;
+var SIZES2 = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } };
+var KINDS = { nav: "Navigation bars", menu: "Menus and drop-downs", button: "Buttons", link: "Links", tabs: "Tabs", fold: "Folding parts", dialog: "Dialogs and sheets", form: "Forms", field: "Fields", choice: "Ticks, radios and switches", slider: "Sliders", scroller: "Side-scrolling rows", table: "Tables", picture: "Pictures", media: "Video and sound", frame: "Embedded pages", footer: "Footers" };
+function parts() {
+  const clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim().slice(0, 60), shown = (e) => e.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) !== false && e.getBoundingClientRect().width > 0;
+  const text2 = (e) => {
+    const by = e.getAttribute("aria-labelledby");
+    return clean2(e.getAttribute("aria-label") || by && by.split(/\s+/).map((i2) => document.getElementById(i2)?.textContent).join(" ") || e.labels?.[0]?.innerText || e.innerText || e.alt || e.querySelector?.("img[alt]")?.alt || e.querySelector?.("[aria-label]")?.getAttribute("aria-label") || e.querySelector?.("svg title")?.textContent || e.title || /^(?:submit|button|reset)$/.test(e.type) && e.value || "");
+  };
+  const kindOf = (e) => {
+    const r = e.getAttribute("role") || "", t2 = e.tagName, ty = (e.type || "").toLowerCase();
+    if (t2 === "NAV" || r === "navigation") return "nav";
+    if (t2 === "FOOTER" && !e.closest("article,section,li,dialog,blockquote,figure")) return "footer";
+    if (t2 === "FORM" || r === "search") return "form";
+    if (t2 === "TABLE" || r === "grid") return "table";
+    if (t2 === "DIALOG" || /^(?:alert)?dialog$/.test(r)) return "dialog";
+    if (t2 === "IMG" || t2 === "PICTURE" && !e.querySelector("img")) return "picture";
+    if (t2 === "VIDEO" || t2 === "AUDIO") return "media";
+    if (t2 === "IFRAME") return "frame";
+    if (r === "tablist") return "tabs";
+    if (t2 === "DETAILS") return "fold";
+    if (r === "slider" || ty === "range") return "slider";
+    if (/^(?:switch|checkbox|radio)$/.test(r) || /^(?:checkbox|radio)$/.test(ty)) return "choice";
+    if (/^(?:INPUT|TEXTAREA|SELECT)$/.test(t2) && !/^(?:hidden|submit|button|reset|image)$/.test(ty) || /^(?:textbox|combobox|searchbox)$/.test(r) && t2 !== "BUTTON") return "field";
+    if (t2 === "BUTTON" || t2 === "SUMMARY" || r === "button" || r === "tab" || /^menuitem/.test(r) || /^(?:submit|button|reset|image)$/.test(ty) && t2 === "INPUT") return e.hasAttribute("aria-haspopup") && e.getAttribute("aria-haspopup") !== "dialog" || e.hasAttribute("aria-expanded") || e.hasAttribute("popovertarget") ? "menu" : "button";
+    if (t2 === "A" && e.hasAttribute("href")) return "link";
+    return null;
+  };
+  const out = [], seen = {};
+  let i = 0;
+  const add = (e, kind) => {
+    const b = e.getBoundingClientRect(), s = getComputedStyle(e), sig = `${kind}|${e.tagName}|${typeof e.className === "string" ? e.className.split(/\s+/).filter((c) => !/active|open|selected|current|\d/.test(c)).join(".") : ""}|${e.getAttribute("role") || ""}`;
+    e.dataset.tried = i;
+    seen[sig] = (seen[sig] || 0) + 1;
+    const vis = shown(e), o = { i: i++, kind, tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || "", type: (e.type || "").toLowerCase?.() || "", name: text2(e), sig, nth: seen[sig], shown: vis, off: Boolean(e.disabled) || e.ariaDisabled === "true", w: Math.round(b.width), h: Math.round(b.height), y: Math.round(b.top + scrollY), look: `${s.backgroundColor}|${s.borderTopLeftRadius}|${s.fontFamily.split(",")[0]}|${s.fontWeight}` };
+    if (kind === "link") {
+      o.to = e.getAttribute("href");
+      o.full = e.href;
+      o.fresh = e.target === "_blank";
+    }
+    if (kind === "picture") Object.assign(o, { src: e.currentSrc || e.src || "", bad: e.complete && e.naturalWidth === 0 && Boolean(e.currentSrc || e.src), nw: e.naturalWidth, alt: e.getAttribute("alt"), hush: Boolean(e.closest("[aria-hidden=true]")) || e.getAttribute("role") === "presentation", lone: Boolean(e.closest("a,button")) && !text2(e.closest("a,button")) });
+    if (kind === "field" || kind === "choice" || kind === "slider") Object.assign(o, { label: clean2(e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.labels?.[0]?.innerText || e.labels?.[0]?.querySelector("[aria-label],img")?.outerHTML || e.title), hint: e.placeholder || "", need: Boolean(e.required || e.ariaRequired === "true"), fill: e.autocomplete || "", id: `${e.name || ""} ${e.id || ""}` });
+    if (kind === "table") Object.assign(o, { heads: e.querySelectorAll("th,[role=columnheader]").length, rows: e.querySelectorAll("tr,[role=row]").length, layout: e.getAttribute("role") === "presentation", wide: b.right > innerWidth + 2 && !(() => {
+      for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true;
+      return false;
+    })() });
+    if (kind === "media") Object.assign(o, { auto: e.autoplay, loud: !e.muted && e.tagName === "VIDEO" || e.tagName === "AUDIO", keys: e.controls, dead: e.error !== null || e.networkState === 3, track: Boolean(e.querySelector("track")), clip: clean2((e.currentSrc || "").split("/").pop()) });
+    if (kind === "frame") o.name = clean2(e.title);
+    if (kind === "nav") Object.assign(o, { links: [...e.querySelectorAll("a[href]")].map((a) => clean2(a.innerText || a.getAttribute("aria-label"))).filter(Boolean), here: Boolean(e.querySelector("[aria-current]")) });
+    out.push(o);
+  };
+  for (const e of document.body.querySelectorAll("*")) {
+    if (e.closest("script,style,template,noscript") || e.closest("svg") && e.tagName !== "svg") continue;
+    const k2 = kindOf(e);
+    if (k2) {
+      add(e, k2);
+      continue;
+    }
+    if (e.scrollWidth > e.clientWidth + 24 && e.clientWidth > 120 && /auto|scroll/.test(getComputedStyle(e).overflowX) && shown(e)) {
+      add(e, "scroller");
+      const o = out[out.length - 1];
+      o.keys = e.tabIndex >= 0 || Boolean(e.querySelector('a[href],button,input,select,textarea,[tabindex="0"]'));
+      o.name = clean2(e.getAttribute("aria-label") || e.innerText);
+    }
+  }
+  const mouse = [...document.body.querySelectorAll("div,span,li,p,h2,h3,td,tr,img,article,section")].filter((e) => shown(e) && (e.hasAttribute("onclick") || getComputedStyle(e).cursor === "pointer" && getComputedStyle(e.parentElement).cursor !== "pointer") && !e.matches("[tabindex],[role]") && !e.closest('a[href],button,label,summary,[role=button],[role=tab],[role=option],[role=menuitem],[role=slider],[tabindex="0"]') && !e.querySelector('a[href],button,input,label,summary,[tabindex="0"]')).slice(0, 8).map((e) => {
+    e.dataset.tried = i;
+    return { i: i++, name: text2(e) || e.tagName.toLowerCase() };
+  });
+  const h = [...document.querySelectorAll("h1")].filter(shown).length, ids2 = {};
+  for (const e of document.querySelectorAll("[id]")) ids2[e.id] = (ids2[e.id] || 0) + 1;
+  const drawn = [...document.querySelectorAll('svg,canvas,[style*="background-image"]')].filter((e) => shown(e) && e.getBoundingClientRect().width > 140 && e.getBoundingClientRect().height > 90).length;
+  return { list: out, mouse, drawn, title: document.title, lang: document.documentElement.lang, view: document.querySelector("meta[name=viewport]")?.content || "", about: document.querySelector("meta[name=description]")?.content || "", icon: Boolean(document.querySelector("link[rel~=icon]")), h1: h, twice: Object.entries(ids2).filter(([, n]) => n > 1).map(([k2]) => k2).slice(0, 6), words: document.body.innerText.slice(0, 6e4), ids: Object.keys(ids2).concat([...document.querySelectorAll("a[name]")].map((a) => a.name)), tels: document.querySelectorAll('a[href^="tel:"]').length, mails: document.querySelectorAll('a[href^="mailto:"]').length, ground: (() => {
+    for (const e of [document.body, document.documentElement]) {
+      const c = getComputedStyle(e).backgroundColor;
+      if (!/, 0\)$/.test(c)) return c;
+    }
+    return "rgb(255, 255, 255)";
+  })(), colours: (() => {
+    const c = {};
+    for (const e of [...document.body.querySelectorAll("*")].slice(0, 3e3)) {
+      if (!shown(e)) continue;
+      const s = getComputedStyle(e), b = e.getBoundingClientRect();
+      if (!/, 0\)$/.test(s.backgroundColor)) c[s.backgroundColor] = (c[s.backgroundColor] || 0) + b.width * b.height;
+    }
+    return c;
+  })(), moving: document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && shown(a.effect.target)).length };
+}
+function watch() {
+  const noisy = /* @__PURE__ */ new Set();
+  let on = false, learnt = false, hits = 0;
+  const top = (n) => n.nodeType === 1 ? n : n.parentElement;
+  new MutationObserver((l) => {
+    for (const m of l) {
+      const e = top(m.target);
+      if (!e || m.type === "attributes" && m.attributeName === "data-tried") continue;
+      if (!learnt) noisy.add(e);
+      else if (!on) continue;
+      else if (!noisy.has(e)) hits++;
+    }
+  }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  addEventListener("load", () => setTimeout(() => {
+    if (!learnt) noisy.clear();
+  }, 120));
+  let left = 0;
+  for (const [o, k2] of [[window, "open"], [window, "print"], [navigator.clipboard || {}, "writeText"], [navigator, "share"], [HTMLMediaElement.prototype, "play"], [HTMLAnchorElement.prototype, "click"]]) if (o[k2]) {
+    const was2 = o[k2];
+    try {
+      o[k2] = k2 === "open" || k2 === "print" ? () => {
+        left++;
+        return null;
+      } : function(...a) {
+        left++;
+        return was2.apply(this, a);
+      };
+    } catch {
+    }
+  }
+  const state = () => `${location.href}|${Math.round(scrollY)}|${document.querySelectorAll(":popover-open,dialog[open]").length}|${[...document.querySelectorAll("input,select,textarea")].map((e) => `${e.value}${e.checked}`).join()}`;
+  let was, moving2, me;
+  const spot = () => document.activeElement?.dataset?.tried;
+  window.__try = { arm(i) {
+    learnt = true;
+    hits = 0;
+    left = 0;
+    was = state();
+    me = [spot(), String(i)];
+    moving2 = document.getAnimations().length;
+    on = true;
+  }, done() {
+    on = false;
+    return hits > 0 || left > 0 || was !== state() || document.activeElement !== document.body && !me.includes(spot()) || document.getAnimations().length > moving2;
+  }, links() {
+    addEventListener("click", (e) => {
+      const a = e.target.closest?.("a[href]");
+      if (a && !a.getAttribute("href").startsWith("#")) e.preventDefault();
+    }, true);
+    addEventListener("submit", (e) => {
+      left++;
+      e.preventDefault();
+    });
+  } };
+}
+var OPEN = ":popover-open,dialog[open],[role=dialog]:not([hidden]):not([aria-hidden=true]),[role=menu]:not([hidden]),[role=listbox]:not([hidden])";
+var quote = (s) => s ? `\u201C${s}\u201D` : "one without a name";
+async function openPage(browser, url2, size, { scheme = "light", yours }) {
+  const c = await browser.newContext({ ...SIZES2[size], colorScheme: scheme, reducedMotion: "reduce", bypassCSP: true, serviceWorkers: "block" }), p = await c.newPage(), said = { threw: /* @__PURE__ */ new Set(), gone: /* @__PURE__ */ new Set() };
+  p.setDefaultTimeout(6e3);
+  let first = true;
+  p.on("pageerror", (e) => said.threw.add(e.message.split("\n")[0].slice(0, 160)));
+  p.on("dialog", (d) => d.dismiss().catch(() => {
+  }));
+  p.on("popup", (w2) => w2.close().catch(() => {
+  }));
+  p.on("response", (r2) => {
+    if (r2.status() >= 400 && !r2.request().isNavigationRequest()) said.gone.add(`${r2.status()} ${r2.url().slice(0, 140)}`);
+  });
+  p.on("requestfailed", (r2) => {
+    const w2 = r2.failure()?.errorText || "";
+    if (!first || /ABORTED|BLOCKED_BY_CLIENT/.test(w2)) return;
+    said.gone.add(`${/FILE_NOT_FOUND/.test(w2) ? "missing" : w2.replace("net::", "")} ${r2.url().slice(0, 140)}`);
+  });
+  await p.addInitScript(watch);
+  const load = async () => {
+    first = true;
+    await p.unroute("**/*").catch(() => {
+    });
+    const r2 = await p.goto(url2, { waitUntil: "load", timeout: 3e4 });
+    await p.waitForLoadState("networkidle", { timeout: 2500 }).catch(() => {
+    });
+    await p.evaluate(() => document.fonts?.ready.then(() => 0));
+    await p.waitForTimeout(350);
+    first = false;
+    await p.route("**/*", (q2) => q2.request().method() === "GET" && !(q2.request().isNavigationRequest() && q2.request().frame() === p.mainFrame()) ? q2.continue() : q2.abort());
+    return r2;
+  };
+  const r = await load();
+  if (r && r.status() >= 400) throw new Error(`${url2} answers ${r.status()}`);
+  return { p, c, said, load, press: yours || LOCAL2.test(url2) };
+}
+async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
+  const { p, c, said, load, press: press2 } = await openPage(browser, url2, size, { yours }), wrong = [], tried = {}, ok2 = {};
+  let n = 0;
+  const phone = size === "phone";
+  try {
+    await p.evaluate(async () => {
+      const h = Math.min(document.documentElement.scrollHeight, 24e3);
+      for (let y = 0; y < h; y += innerHeight * 0.8) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      scrollTo(0, 0);
+      await new Promise((r) => setTimeout(r, 150));
+    });
+    await p.screenshot({ path: join6(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70, fullPage: true, animations: "disabled" }).catch(() => p.screenshot({ path: join6(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70 }));
+    let page = await p.evaluate(parts);
+    const at4 = (x) => p.locator(`[data-tried="${x.i}"]`).first();
+    const say = async (level, x, what, fix) => {
+      const w2 = { level, size, kind: x?.kind || "page", part: x?.name ?? "", what, fix, same: `${level}|${x?.sig || ""}|${what}` }, twin = wrong.find((y) => y.same === w2.same);
+      if (twin) {
+        twin.more = (twin.more || 0) + 1;
+        return;
+      }
+      wrong.push(w2);
+      if (x?.i !== void 0 && n < 24 && level < 3) {
+        const f3 = `${id}-${size}-${n}.jpg`, box = await at4(x).evaluate((e) => {
+          e.scrollIntoView({ block: "center", behavior: "instant" });
+          const b = e.getBoundingClientRect();
+          return [b.left, b.top, b.width, b.height];
+        }).catch(() => null);
+        if (box && box[2] > 1 && box[3] > 1) {
+          const v = p.viewportSize(), m = 36, X = Math.max(0, box[0] - m), Y = Math.max(0, box[1] - m), clip = { x: X, y: Y, width: Math.max(8, Math.min(v.width - X, box[2] + 2 * m, 560)), height: Math.max(8, Math.min(v.height - Y, box[3] + 2 * m, 400)) };
+          if (await p.screenshot({ path: join6(shots, f3), type: "jpeg", quality: 80, clip }).then(() => 1, () => 0)) {
+            w2.shot = f3;
+            n++;
+          }
+        }
+      }
+    };
+    const good = (k2) => {
+      ok2[k2] = (ok2[k2] || 0) + 1;
+    }, did = (k2) => {
+      tried[k2] = (tried[k2] || 0) + 1;
+    };
+    for (const x of page.list) {
+      if (x.kind === "picture") {
+        did("picture");
+        if (x.bad) await say(1, x, "the picture does not load", `Put the file back, or correct its address: ${x.src.split("/").pop().slice(0, 60)}`);
+        else if (x.alt === null && !x.hush) await say(2, x, "the picture has no description", 'Write what it shows in alt, or alt="" if it only decorates.');
+        else if (x.shown && x.nw && x.w > 160 && x.nw < x.w * 0.9 && !/svg/.test(x.src)) await say(2, x, `the picture is stretched: ${x.nw}px wide, shown at ${x.w}px`, "Use a larger file.");
+        else good("picture");
+      }
+      if (x.kind === "media") {
+        did("media");
+        x.name ||= x.clip;
+        if (x.dead) await say(1, x, "it does not play", "Check the address and format of the file.");
+        else if (x.auto && x.loud) await say(1, x, "it starts by itself with sound", "Start silent, or wait to be asked.");
+        else if (!x.keys && !x.auto) await say(2, x, "there is no way to play or stop it", "Add controls.");
+        else good("media");
+      }
+      if (x.kind === "frame") {
+        did("frame");
+        if (!x.name) await say(2, x, "the embedded page has no title", "Give the iframe a title that says what it is.");
+        else good("frame");
+      }
+      if (x.kind === "table" && !x.layout && x.shown) {
+        did("table");
+        if (!x.heads && x.rows > 1) await say(2, x, "the table has no headings", "Use th for the headings, with scope.");
+        else if (x.wide) await say(1, x, "the table runs off the side of the screen", "Let it scroll inside its own box, or show each row as a small card on a phone.");
+        else good("table");
+      }
+      if (x.kind === "scroller") {
+        did("scroller");
+        if (!x.keys) await say(2, x, "the row scrolls sideways, and a keyboard cannot reach it", 'Add tabindex="0", a role and a name to the scrolling box.');
+        else good("scroller");
+      }
+      if (["field", "choice", "slider"].includes(x.kind) && x.shown) {
+        if (!x.label) await say(x.hint ? 2 : 1, { ...x, name: x.name || x.hint || x.type }, x.hint ? "its only label is the grey text inside, which goes when they type" : "the field has no label", "Put a visible label above it, tied to it with for.");
+        if (x.kind === "field" && !x.fill && /\b(?:e-?mail|phone|tel|name|address|post ?code|zip|city|cc|card)/i.test(`${x.id} ${x.label} ${x.type}`) && x.tag === "input" && !phone) await say(3, x, "the browser is not told what this is, so it cannot fill it in", "Add autocomplete, such as email, tel or name.");
+        if (/phone|\btel\b|mobile/i.test(`${x.id} ${x.label}`) && x.type === "text" && phone) await say(3, x, "a phone shows letters here, not numbers", 'Use type="tel".');
+      }
+      if (["button", "menu", "link"].includes(x.kind) && x.shown && !x.name) await say(1, x, "nothing says what it does: a screen reader reads only its kind", "Give it words, or an aria-label.");
+    }
+    for (const m of page.mouse) await say(1, { ...m, kind: "button", sig: "mouse" }, "it looks pressable, but only a mouse can press it", "Make it a button or a link.");
+    const nav = page.list.filter((x) => x.kind === "nav" && x.shown && x.links?.length > 1);
+    for (const x of page.list.filter((y) => y.kind === "footer")) {
+      did("footer");
+      good("footer");
+    }
+    const CONTROL = ["button", "menu", "link", "field", "choice", "slider"], all3 = page.list.filter((x) => CONTROL.includes(x.kind) && x.shown && !x.off), list2 = all3.filter((x) => x.kind !== "link" ? x.nth <= 6 : x.nth <= 2).slice(0, most), skipped = all3.length - list2.length;
+    if (!phone) {
+      await p.keyboard.press("Tab");
+      const clip = async (x) => {
+        const b = await at4(x).boundingBox().catch(() => null), v = p.viewportSize();
+        if (!b || b.width < 2) return null;
+        const X = Math.max(0, b.x - 8), Y = Math.max(0, b.y - 8);
+        const w2 = Math.min(v.width - X, b.width + 16), h = Math.min(v.height - Y, b.height + 16);
+        return w2 > 4 && h > 4 && Y < v.height ? p.screenshot({ clip: { x: X, y: Y, width: w2, height: h }, animations: "disabled" }).catch(() => null) : null;
+      };
+      for (const x of list2.filter((y) => y.nth <= 2)) {
+        await at4(x).evaluate((e) => {
+          e.scrollIntoView({ block: "center", behavior: "instant" });
+          document.activeElement?.blur?.();
+        }).catch(() => {
+        });
+        await p.mouse.move(2, 2);
+        const a = await clip(x);
+        if (!a) continue;
+        await at4(x).evaluate((e) => e.focus({ preventScroll: true })).catch(() => {
+        });
+        await p.waitForTimeout(40);
+        const has = await at4(x).evaluate((e) => document.activeElement === e).catch(() => false), b = await clip(x);
+        if (!has) {
+          if (x.role && !/^(?:button|input|a|select|textarea|summary)$/.test(x.tag)) await say(1, x, "a keyboard cannot reach it", 'Use a real button, or give it tabindex="0" and answer Enter and Space.');
+        } else if (b && a.equals(b) && x.kind !== "field") await say(1, x, "nothing shows when a keyboard is on it", "Give :focus-visible an outline of its own, at least 2px and easy to see.");
+        await at4(x).evaluate((e) => e.blur()).catch(() => {
+        });
+        if (["button", "menu"].includes(x.kind)) {
+          const q2 = await at4(x).boundingBox().catch(() => null);
+          if (q2) {
+            await p.mouse.move(q2.x + q2.width / 2, q2.y + q2.height / 2);
+            await p.waitForTimeout(180);
+            const h = await clip(x);
+            if (h && a.equals(h)) await say(3, x, "it does not answer the pointer", "A small change of tone is enough.");
+          }
+        }
+      }
+      await p.evaluate(() => {
+        document.activeElement?.blur?.();
+        scrollTo(0, 0);
+      });
+      let last = null, stuck = 0;
+      for (let k2 = 0; k2 < 40; k2++) {
+        await p.keyboard.press("Tab");
+        const now = await p.evaluate(() => {
+          const e = document.activeElement;
+          return e && e !== document.body && !/^(?:IFRAME|VIDEO|AUDIO)$/.test(e.tagName) ? [...document.querySelectorAll("*")].indexOf(e) : null;
+        });
+        stuck = now !== null && now === last ? stuck + 1 : 0;
+        if (stuck > 2) {
+          await say(1, null, "the keyboard gets stuck: Tab does not move on", "Let Tab leave the part it is in.");
+          break;
+        }
+        last = now;
+      }
+    }
+    if (press2) {
+      await p.evaluate(() => window.__try.links());
+      const fresh = async () => {
+        await load();
+        page = await p.evaluate(parts);
+        await p.evaluate(() => window.__try.links());
+      };
+      for (const x of list2.filter((y) => ["button", "menu", "choice", "slider"].includes(y.kind))) {
+        if (!await at4(x).isVisible().catch(() => false)) {
+          await fresh();
+          if (!await at4(x).isVisible().catch(() => false)) continue;
+        }
+        did(x.kind);
+        const was = await p.evaluate(() => ({ url: location.href, open: 0 })), openNow = () => p.locator(OPEN).evaluateAll((l) => l.filter((e) => e.checkVisibility()).length).catch(() => 0), before = await openNow();
+        if (x.kind === "slider") {
+          const v = () => at4(x).evaluate((e) => e.value ?? e.getAttribute("aria-valuenow")), a = await v().catch(() => 0);
+          await at4(x).focus().catch(() => {
+          });
+          await p.keyboard.press("ArrowRight");
+          const b = await v().catch(() => 0);
+          await p.keyboard.press("ArrowLeft");
+          await p.keyboard.press("ArrowLeft");
+          if (String(a) === String(b) && String(await v().catch(() => 0)) === String(a)) await say(1, x, "the arrow keys do not move it", 'Use input type="range", or answer the arrow keys.');
+          else good("slider");
+          continue;
+        }
+        await at4(x).scrollIntoViewIfNeeded({ timeout: 1e3 }).catch(() => {
+        });
+        await p.waitForTimeout(60);
+        await p.evaluate((i) => window.__try.arm(i), x.i);
+        const hit = await (phone ? at4(x).tap({ timeout: 1300 }) : at4(x).click({ timeout: 1300 })).then(() => true, (e) => e.message);
+        if (hit !== true) {
+          const over = /<([a-z\d-]+)([^>]*)>/.exec(hit.split("\n").find((l) => /intercepts pointer/.test(l)) || ""), hidden = x.kind === "choice" || x.w < 3;
+          if (hidden) {
+            const l = await at4(x).evaluate((e) => {
+              const t2 = e.labels?.[0];
+              if (t2) t2.click();
+              else e.click();
+              return true;
+            }).catch(() => false);
+            if (l) good(x.kind);
+            continue;
+          }
+          if (over) await say(1, x, `it cannot be pressed: something lies over it (${`${over[1]}${/class="([^"\s]+)/.exec(over[2])?.[1] ? `.${/class="([^"\s]+)/.exec(over[2])[1]}` : ""}`})`, "Move the covering part, or give it pointer-events: none.");
+          else if (/moving|stable/.test(hit)) await say(2, x, "it never stands still long enough to be pressed", "Stop the movement while someone is on it.");
+          await p.evaluate(() => window.__try.done());
+          continue;
+        }
+        await p.waitForTimeout(260);
+        const answered = await p.evaluate(() => window.__try.done()).catch(() => true), pressed = x.kind === "choice" && x.type === "radio" && await at4(x).evaluate((e) => e.checked).catch(() => false), here = await at4(x).evaluate((e) => e.matches("[aria-current],[aria-selected=true],[aria-pressed=true],[aria-checked=true]")).catch(() => false);
+        if (!answered && !pressed && !here) {
+          await say(1, x, "nothing happens when it is pressed", x.type === "submit" ? "Let the form answer: say what is missing, or that it went." : "Make it do what it says, or take it away.");
+          continue;
+        }
+        good(x.kind);
+        const now = await openNow();
+        if (now > before) {
+          did("dialog");
+          const d = await p.locator(OPEN).evaluateAll((l) => {
+            const e = l.filter((q2) => q2.checkVisibility()).pop(), b = e.getBoundingClientRect();
+            return { modal: e.matches("dialog:modal") || e.ariaModal === "true", name: Boolean(e.getAttribute("aria-label") || e.getAttribute("aria-labelledby")), inside: e.contains(document.activeElement), off: b.right > innerWidth + 2 || b.left < -2 || b.bottom > innerHeight + 2 && !/auto|scroll/.test(getComputedStyle(e).overflowY) && !e.querySelector("*") === false && b.height > innerHeight, what: e.matches("dialog,[role=dialog]") ? "dialog" : "menu" };
+          }).catch(() => null);
+          if (d) {
+            const it = { ...x, kind: "dialog", sig: `open ${x.sig}` };
+            let fine = true;
+            if (d.off) {
+              fine = false;
+              await say(1, it, `what it opens runs off the ${size} screen`, "Keep it inside the screen and let its content scroll.");
+            }
+            if (d.modal && !d.inside) {
+              fine = false;
+              await say(2, it, "a dialog opens, but the keyboard stays behind it", "Move focus into it; dialog.showModal() does this.");
+            }
+            if (d.modal && !d.name) {
+              fine = false;
+              await say(3, it, "the dialog has no name", "Point aria-labelledby at its heading.");
+            }
+            await p.keyboard.press("Escape");
+            await p.waitForTimeout(260);
+            if (await openNow() >= now) {
+              fine = false;
+              await say(d.modal ? 1 : 2, it, "Escape does not close what it opened", "Close on Escape and give the focus back to the button.");
+              await fresh();
+            } else if (!await at4(x).evaluate((e) => document.activeElement === e || e.contains(document.activeElement)).catch(() => true) && !phone) await say(3, it, "after closing, the keyboard has lost its place", "Give focus back to the button that opened it.");
+            if (fine) good("dialog");
+          }
+        } else if (x.kind === "menu") {
+          const wide = await at4(x).getAttribute("aria-expanded").catch(() => null);
+          if (wide === "true") {
+            await p.keyboard.press("Escape");
+            await p.waitForTimeout(120);
+            if (await at4(x).getAttribute("aria-expanded").catch(() => null) === "true") await at4(x).click({ timeout: 800 }).catch(() => {
+            });
+          }
+        }
+        const url22 = await p.evaluate(() => location.href).catch(() => "");
+        if (url22.split("#")[0] !== was.url.split("#")[0]) await fresh();
+      }
+      for (const x of page.list.filter((y) => y.kind === "tabs" && y.shown).slice(0, 5)) {
+        did("tabs");
+        const r = await at4(x).evaluate(async (e) => {
+          const t2 = [...e.querySelectorAll("[role=tab]")];
+          if (t2.length < 2) return "few";
+          const on = t2.find((q2) => q2.ariaSelected === "true") || t2[0];
+          on.focus();
+          return t2.indexOf(on);
+        }).catch(() => "few");
+        if (r === "few") {
+          good("tabs");
+          continue;
+        }
+        await p.keyboard.press(await at4(x).getAttribute("aria-orientation") === "vertical" ? "ArrowDown" : r === 0 ? "ArrowRight" : "ArrowLeft");
+        await p.waitForTimeout(120);
+        const m = await at4(x).evaluate((e, was) => {
+          const t2 = [...e.querySelectorAll("[role=tab]")];
+          return t2.indexOf(document.activeElement) !== was || t2.findIndex((q2) => q2.ariaSelected === "true") !== was;
+        }, r).catch(() => true);
+        if (!m) await say(2, x, "the arrow keys do not move between the tabs", "Left and right move; only the open tab is in the Tab order.");
+        else good("tabs");
+      }
+      for (const x of page.list.filter((y) => y.kind === "fold" && y.shown).slice(0, 12)) {
+        did("fold");
+        const r = await at4(x).evaluate((e) => {
+          const was = e.open, s = e.querySelector("summary");
+          if (!s) return "none";
+          s.click();
+          const now = e.open;
+          s.click();
+          return now !== was;
+        }).catch(() => true);
+        if (r === true) good("fold");
+        else await say(1, x, "it does not open", "Give details a summary, and do not stop its click.");
+      }
+      for (const x of page.list.filter((y) => y.kind === "form" && y.shown).slice(0, 6)) {
+        did("form");
+        await p.evaluate(() => window.__try.arm());
+        const r = await at4(x).evaluate((e) => {
+          const f3 = [...e.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter((q2) => q2.checkVisibility()), b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]"), must = f3.filter((q2) => q2.required || q2.ariaRequired === "true");
+          for (const q2 of must) if (!/checkbox|radio/.test(q2.type) && q2.tagName !== "SELECT") q2.value = "";
+          const words = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
+          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words, wasBad, search: f3.length === 1 };
+        }).catch(() => null);
+        if (!r) continue;
+        if (!r.button && r.fields > 1) {
+          await say(2, x, "the form has no button to send it", "Add one that says what happens, such as \u201CBook the 14:15\u201D.");
+          continue;
+        }
+        if (r.must && !r.native) {
+          await at4(x).evaluate((e) => e.requestSubmit ? e.requestSubmit() : 0).catch(() => {
+          });
+          await p.waitForTimeout(250);
+          const told = await at4(x).evaluate((e, w2) => e.innerText.length !== w2.words || e.querySelectorAll("[aria-invalid=true]").length > w2.wasBad || Boolean(e.querySelector("[role=alert]")?.textContent.trim()), r).catch(() => true);
+          if (!told) {
+            await say(1, x, "sent empty, it says nothing", "Say which answer is missing, beside that field, and move there.");
+            continue;
+          }
+        }
+        good("form");
+      }
+    }
+    for (const t2 of said.threw) await say(1, null, `a script fails: ${t2}`, "Open the console on this page and follow the first error.");
+    for (const g of said.gone) await say(/favicon/.test(g) ? 3 : 1, null, `a file is not there: ${g}`, "Put it back or take the request out.");
+    return { size, page, wrong, tried, ok: ok2, skipped, pressed: press2, nav: nav[0] || null, controls: all3.length };
+  } finally {
+    await c.close();
+  }
+}
+var cash = /(?:[$€£₹¥]|\bRs\.?|\bUSD|\bEUR)\s?\d|\d\s?(?:€|kr|zł|USD|EUR|euros?|rupees?)\b/i;
+var act = (re2) => (s) => s.controls.some((n) => re2.test(n));
+var OWES = {
+  local: [["opening hours", (s) => /\b(?:open|closed|hours)\b/i.test(s.words) && /\d{1,2}(?:[:.]\d\d)?\s?(?:am|pm|–|-|to)\b|\d{1,2}[:.]\d\d/i.test(s.words)], ["a phone number that can be tapped", (s) => s.tels > 0], ["where it is: an address or a map", (s) => /\b(?:street|st\.|road|lane|avenue|square|near|next to|floor|map|directions|postcode)\b/i.test(s.words)], ["prices", (s) => cash.test(s.words)], ["a way to book, order or call", act(/book|call|order|reserve|appointment|visit|quote/i)]],
+  landing: [["what it costs, or the way to it", (s) => cash.test(s.words) || act(/pric|plan/i)(s) || /\bfree\b/i.test(s.words)], ["one clear action", act(/start|try|get|sign ?up|download|install|join|book|buy|order/i)], ["the product itself, shown", (s) => s.pictures > 0], ["how to reach someone", (s) => s.mails + s.tels > 0 || act(/contact|support|help/i)(s)], ["a privacy page", act(/privacy/i)]],
+  product: [["the price", (s) => cash.test(s.words)], ["a button to buy", act(/add|buy|bag|basket|cart|order/i)], ["delivery and returns", (s) => /deliver|shipping/i.test(s.words) && /return|refund/i.test(s.words)], ["pictures of the thing", (s) => s.pictures > 1]],
+  booking: [["days or times to choose from", (s) => /\d{1,2}[:.]\d\d|\b(?:mon|tue|wed|thu|fri|sat|sun)/i.test(s.words)], ["the price", (s) => cash.test(s.words)], ["how to change or cancel", (s) => /cancel|change|move/i.test(s.words)]],
+  portfolio: [["the work, in pictures", (s) => s.pictures > 2 || s.kinds.media], ["how to reach the person", (s) => s.mails + s.tels > 0 || act(/contact|write|email/i)(s)]],
+  event: [["the date", (s) => /\b\d{1,2}(?:st|nd|rd|th)?\s(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s\d{1,2}/i.test(s.words)], ["the place", (s) => /\b(?:at|venue|hall|street|theatre|park|map)\b/i.test(s.words)], ["the price", (s) => cash.test(s.words) || /\bfree\b/i.test(s.words)], ["the way in", act(/ticket|register|join|book|rsvp/i)]],
+  docs: [["a search", (s) => s.search], ["navigation", (s) => s.kinds.nav]],
+  article: [["who wrote it and when", (s) => /\bby\s[A-Z]/.test(s.words) || /\b20\d\d\b/.test(s.words)]],
+  service: [["who it is for", (s) => /\b(?:if you|for people|you can|eligible)\b/i.test(s.words)], ["how to reach a person", (s) => s.tels + s.mails > 0]],
+  dashboard: [["when the figures were last updated", (s) => /updated|as of|live|ago|\d{1,2}:\d\d/i.test(s.words)]],
+  video: [["something to play", (s) => s.kinds.media || s.kinds.frame || act(/play/i)(s)]]
+};
+var SAID = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
+var name = (url2) => url2.startsWith("file:") ? decodeURIComponent(url2.split("/").pop()) : new URL(url2).pathname || "/";
+var plain = (u) => u.split("#")[0].replace(/\/index\.html?$/, "/").replace(/(\w)\/$/, "$1");
+function start(target) {
+  if (/^(?:https?|file):/.test(target)) return [target];
+  const f3 = resolve8(target);
+  if (!existsSync13(f3)) throw new Error(`Nothing to open at ${target}`);
+  if (!statSync2(f3).isDirectory()) return [pathToFileURL6(f3).href];
+  const all3 = readdirSync3(f3, { recursive: true }).map(String).filter((x) => /\.html?$/.test(x) && !/node_modules|(?:^|\/)\./.test(x)).sort((a, b) => a.split("/").length - b.split("/").length || Number(/index/.test(b)) - Number(/index/.test(a)));
+  if (!all3.length) throw new Error(`No pages in ${target}. If it needs building, start it and give its address.`);
+  return all3.map((x) => pathToFileURL6(join6(f3, x)).href);
+}
+async function alive(url2) {
+  if (url2.startsWith("file:")) return existsSync13(fileURLToPath2(url2.split(/[?#]/)[0]));
+  for (const method of ["HEAD", "GET"]) {
+    try {
+      const r = await fetch(url2, { method, redirect: "follow", signal: AbortSignal.timeout(8e3), headers: { "user-agent": "on-purpose-design-kit/1.0" } });
+      if (![404, 410].includes(r.status)) return true;
+    } catch (e) {
+      if (method === "GET") return /ENOTFOUND|getaddrinfo/.test(String(e.cause)) ? false : null;
+    }
+  }
+  return false;
+}
+async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, mine = false, outside = true, allow = {}, limits, brief = readBrief(), log = () => {
+} } = {}) {
+  const queue = start(target), seen = /* @__PURE__ */ new Set(), sites = [], left = [], shots = join6(resolve8(out), "pictures");
+  mkdirSync6(shots, { recursive: true });
+  const origin = queue[0].startsWith("file:") ? null : new URL(queue[0]).origin, base = queue[0].startsWith("file:") ? dirname4(fileURLToPath2(queue[0])) : null;
+  const { chromium } = await findPlaywright(), browser = await chromium.launch(), began = Date.now();
+  try {
+    while (queue.length) {
+      const pair = [];
+      while (queue.length && pair.length < 2) {
+        const url2 = queue.shift(), k2 = plain(url2);
+        if (seen.has(k2)) continue;
+        seen.add(k2);
+        if (sites.length >= limit) {
+          left.push(name(url2));
+          continue;
+        }
+        const s = { id: `p${sites.length + 1}`, url: url2, name: name(url2), sizes: [], wrong: [] };
+        sites.push(s);
+        pair.push(s);
+        log(`page ${sites.length}: ${s.name}`);
+      }
+      await Promise.all(pair.map(one));
+    }
+    async function one(site) {
+      const { url: url2, id } = site;
+      let sizes;
+      try {
+        sizes = await Promise.all(Object.keys(SIZES2).map((s) => usePage(browser, url2, s, { yours: mine, shots, id })));
+      } catch (e) {
+        site.wrong = [{ level: 1, kind: "page", part: name(url2), what: `the page does not open: ${e.message.split("\n")[0].slice(0, 120)}`, fix: "Mend the page or the link to it.", sizes: ["desktop", "phone"] }];
+        return;
+      }
+      const [d] = sizes, dark = await openPage(browser, url2, "desktop", { scheme: "dark" }).then(async ({ p, c }) => {
+        const g2 = (await p.evaluate(parts)).ground, own2 = g2 !== d.page.ground;
+        if (own2) await p.screenshot({ path: join6(shots, `${id}-dark.jpg`), type: "jpeg", quality: 70 });
+        await c.close();
+        return own2;
+      }, () => false);
+      const [eyes, night, tough] = await Promise.all([look(url2, { allow }), dark ? look(url2, { allow, scheme: "dark" }).catch(() => null) : null, stress(url2).catch(() => [])]);
+      Object.assign(site, { sizes, dark, eyes, night, tough, v: verdict(eyes.findings, limits) });
+      for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
+        const f3 = l.full.split("#")[0];
+        const same = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath2(f3.split("?")[0]).startsWith(base);
+        if (same && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain(f3)) && (origin || existsSync13(fileURLToPath2(f3.split("?")[0])) && statSync2(fileURLToPath2(f3.split("?")[0])).isFile())) queue.push(f3);
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  const live = sites.filter((s) => s.sizes.length), links = /* @__PURE__ */ new Map();
+  for (const s of live) for (const l of s.sizes[0].page.list) if (l.kind === "link") {
+    const k2 = /^(?:https?|file):/.test(l.full || "") ? l.full.split("#")[0] : l.to;
+    if (!links.has(k2)) links.set(k2, []);
+    links.get(k2).push([s, l]);
+  }
+  const wrongLinks = [], todo = [...links.entries()];
+  let checked = 0;
+  const here = new Map(live.map((s) => [plain(s.url), s]));
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let e; e = todo.shift(); ) {
+      const [k2, uses] = e, [s, l] = uses[0], bad = (level, what, fix) => wrongLinks.push([s, { level, kind: "link", part: l.name, what, fix, more: uses.length - 1, sizes: ["desktop", "phone"] }]);
+      checked++;
+      for (const [t3, m] of uses) if (/^\s*(?:javascript:|#?$)/.test(m.to)) wrongLinks.push([t3, { level: /top|logo|home/i.test(m.name) ? 3 : 1, kind: "link", part: m.name, what: "the link goes nowhere", fix: "Give it a real address, or make it a button.", sizes: ["desktop", "phone"] }]);
+      if (/^\s*(?:javascript:|#?$)/.test(l.to) && uses.length === 1) continue;
+      if (/^mailto:|^tel:|^sms:/.test(l.to)) {
+        if (/@example\.|YOUR|xxx/i.test(l.to)) bad(2, `the address is a placeholder: ${l.to}`, "Put in the real one.");
+        continue;
+      }
+      if (!/^(?:https?|file):/.test(l.full || "")) continue;
+      const aim = here.get(plain(k2));
+      if (aim) {
+        for (const [t3, m] of uses) {
+          const h = decodeURIComponent((m.full.split("#")[1] || "").split(":~:")[0]);
+          if (h && h !== "top" && !h.startsWith("/") && !aim.sizes[0].page.ids.includes(h)) wrongLinks.push([t3, { level: 1, kind: "link", part: m.name, what: `it points to a place that is not on the page: #${h}`, fix: "Correct the name, or give the section that id.", sizes: ["desktop", "phone"] }]);
+        }
+        continue;
+      }
+      const own2 = origin ? k2.startsWith(origin) : k2.startsWith("file:");
+      if (!own2 && !outside) continue;
+      const r2 = await alive(k2);
+      if (r2 === false) bad(1, `it leads to a page that is not there: ${own2 ? name(k2) : k2.slice(0, 80)}`, "Correct the address or take the link out.");
+    }
+  }));
+  for (const s of live) {
+    const all3 = [];
+    for (const z of s.sizes) for (const w2 of z.wrong) {
+      const t3 = all3.find((x) => x.what === w2.what && x.part === w2.part && x.kind === w2.kind);
+      if (t3) t3.sizes.push(z.size);
+      else all3.push({ ...w2, sizes: [z.size] });
+    }
+    for (const [t3, w2] of wrongLinks) if (t3 === s) all3.push(w2);
+    const p = s.sizes[0].page, add2 = (level, what, fix, kind2 = "page") => all3.push({ level, kind: kind2, part: "", what, fix, sizes: ["desktop", "phone"] });
+    if (!p.title.trim()) add2(1, "the page has no title", "Say what the page is, then the name of the site.");
+    if (!p.lang) add2(2, "the page does not say which language it is in", "Set lang on html.");
+    if (!/width=device-width/.test(p.view)) add2(1, "a phone shows it tiny: there is no viewport line", 'Add <meta name="viewport" content="width=device-width, initial-scale=1">.');
+    if (!p.about) add2(3, "there is no description for search and shared links", "Add a meta description of one or two plain sentences.");
+    if (!p.icon) add2(3, "there is no icon for the tab", 'Add a link rel="icon".');
+    if (!p.h1) add2(2, "there is no main heading", "One h1 that says what the page is.");
+    if (p.twice.length) add2(2, `the same id is used twice: ${p.twice.join(", ")}`, "Labels and links find only the first. Make each its own.");
+    if (p.moving && brief?.motion === "still") add2(2, `${p.moving} things move without end, and they asked for almost no movement`, "Stop them.");
+    for (const x of s.tough) for (const t3 of x.broken) {
+      const k2 = t3.replace(/ by \d+px/, "").replace(/^\d+ /, ""), twin = all3.find((w2) => w2.key === k2);
+      if (twin) twin.sizes.push(x.name);
+      else all3.push({ key: k2, level: /320|390|768|1024|1920/.test(x.name) ? 1 : 2, kind: "layout", part: "", what: t3, fix: "", sizes: [x.name] });
+    }
+    for (const w2 of all3) if (w2.kind === "layout") {
+      w2.fix = `Seen with: ${w2.sizes.join(", ")}.`;
+      w2.level = w2.sizes.some((n) => /^\d/.test(n)) ? 1 : 2;
+      if (w2.sizes.length > 1) w2.what = w2.what.replace(/ by \d+px/, "");
+    }
+    const heard = (re2) => all3.some((w2) => re2.test(w2.what));
+    for (const [r2, when] of [[s.eyes, ""], [s.night, " in the dark version"]]) if (r2) for (const f3 of r2.findings.filter((q2) => !q2.waived && RULE[q2.id].family === "floor" && !(when && s.eyes.findings.some((z) => z.id === q2.id)))) {
+      if (SAID[f3.id] && heard(SAID[f3.id])) continue;
+      const twin = all3.find((w2) => w2.rule === f3.id && w2.when === when);
+      if (twin) {
+        if (f3.view && f3.view !== "source" && !twin.sizes.includes(f3.view)) twin.sizes.push(f3.view);
+        continue;
+      }
+      all3.push({ rule: f3.id, when, level: 1, kind: "reading", part: "", what: `${RULE[f3.id].tell.replace(/\.$/, "")}${when}${f3.sample ? ` (${String(f3.sample).slice(0, 110)})` : ""}`, fix: RULE[f3.id].fix, sizes: [f3.view === "source" ? "in the code" : f3.view || "desktop"] });
+    }
+    for (const f3 of new Set((s.eyes.faults || []).map((q2) => q2.replace(/ \[(?:phone|desktop)\]$/, "")))) if (!/links? go(?:es)? nowhere|image did not load|script threw/.test(f3)) all3.push({ level: 2, kind: "finish", part: "", what: f3, fix: "Look at it, then fix it or know why it stays.", sizes: ["desktop", "phone"] });
+    s.wrong = all3.sort((a, b) => a.level - b.level);
+  }
+  const whole = [], add = (level, what, fix) => whole.push({ level, kind: "site", part: "", what, fix, sizes: ["desktop", "phone"] }), words = live.map((s) => `${s.sizes[0].page.title} ${s.sizes[0].page.words}`).join("\n");
+  const sum = { words, tels: 0, mails: 0, pictures: 0, kinds: {}, controls: [], search: false };
+  for (const s of live) {
+    const p = s.sizes[0].page;
+    sum.tels += p.tels;
+    sum.mails += p.mails;
+    for (const x of p.list) {
+      sum.kinds[x.kind] = (sum.kinds[x.kind] || 0) + 1;
+      if (["button", "link", "menu"].includes(x.kind)) sum.controls.push(x.name);
+      if (x.kind === "picture" && x.w > 80) sum.pictures++;
+      if (x.type === "search" || /search/i.test(`${x.name} ${x.label || ""}`)) sum.search = true;
+    }
+    sum.pictures += p.drawn;
+  }
+  if (live.length > 1) {
+    const titles = {};
+    for (const s of live) (titles[s.sizes[0].page.title] ||= []).push(s.name);
+    for (const [t3, l] of Object.entries(titles)) if (l.length > 1 && t3) add(2, `${l.length} pages have the same title, \u201C${t3.slice(0, 50)}\u201D: ${l.slice(0, 4).join(", ")}`, "Name each page for what is on it.");
+    const navs = live.map((s) => [s.name, s.sizes[0].nav?.links.join(" \xB7 ") || ""]), common = navs.map(([, v]) => v).sort((a, b) => navs.filter(([, v]) => v === b).length - navs.filter(([, v]) => v === a).length)[0], odd = navs.filter(([, v]) => v !== common);
+    if (common && odd.length) add(2, `the navigation is not the same on every page: ${odd.slice(0, 4).map(([n, v]) => `${n} has ${v ? `\u201C${v.slice(0, 70)}\u201D` : "none"}`).join("; ")}`, `Use one navigation everywhere. Most pages have: ${common.slice(0, 90)}.`);
+    if (common && !live.some((s) => s.sizes[0].page.list.some((x) => x.kind === "nav" && x.here))) add(2, "the navigation never shows which page they are on", 'Mark it with aria-current="page" and a look of its own.');
+    const foot = live.filter((s) => !s.sizes[0].page.list.some((x) => x.kind === "footer"));
+    if (foot.length && foot.length < live.length) add(3, `no footer on ${foot.map((s) => s.name).slice(0, 4).join(", ")}`, "Use the same one everywhere.");
+  }
+  const mains = {};
+  for (const s of live) for (const x of s.sizes[0].page.list) if (["button", "link"].includes(x.kind) && x.shown && x.w > 60 && x.h > 28 && !/, 0\)\|/.test(x.look)) (mains[x.look.split("|").slice(1).join(" ")] ||= []).push(x.name);
+  const forms = Object.entries(mains).filter(([, l]) => l.length);
+  if (forms.length > 5) add(3, `buttons come in ${forms.length} different shapes and letterings`, `Choose two or three. For example: ${forms.slice(0, 4).map(([, l]) => `\u201C${l[0].slice(0, 24)}\u201D`).join(", ")}.`);
+  const asked = [], kind = brief?.kind && USES.find((u) => u.id === brief.kind);
+  if (brief) {
+    for (const p of brief.pages || []) {
+      const re2 = new RegExp(p.replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/).filter((w2) => w2.length > 2).join("|") || p, "i"), hit = /^(?:home|start|front|index)/i.test(p) || live.some((s) => re2.test(`${s.name} ${s.sizes[0].page.title}`) || s.sizes[0].page.ids.some((i) => re2.test(i)) || s.sizes[0].page.list.some((x) => x.kind === "link" && re2.test(x.name) && !wrongLinks.some(([, w2]) => w2.level === 1 && w2.part === x.name)));
+      asked.push([`a page for ${p}`, hit]);
+      if (!hit) add(1, `they asked for a page called \u201C${p}\u201D, and there is none`, "Make it, or tell them why not.");
+    }
+    if (brief.theme && live.length) {
+      const l = lch(live[0].sizes[0].page.ground).l, has = live[0].dark, good = brief.theme === "both" ? has : brief.theme === "dark" ? l < 0.5 : l >= 0.5;
+      asked.push([{ light: "light", dark: "dark", both: "light and dark, following the device" }[brief.theme], good]);
+      if (!good) add(1, `they asked for ${brief.theme === "both" ? "a light and a dark version" : `a ${brief.theme} page`}, and this is not`, brief.theme === "both" ? "Use light-dark() for the colours and set color-scheme." : "Change the ground, then check every pair of colours again.");
+    }
+    const no = wantsOf({ hate: brief.hate }, (h) => lch(h).h)?.not || [];
+    for (const s of live) {
+      const area = Object.entries(s.sizes[0].page.colours).map(([c, a]) => {
+        try {
+          return [c, a, lch(c)];
+        } catch {
+          return null;
+        }
+      }).filter((x) => x && x[2].c > 0.06 && no.some((h) => hueDist(h, x[2].h) < 22));
+      if (area.length) {
+        add(1, `a colour they never want to see is on ${s.name}: ${area.sort((a, b) => b[1] - a[1])[0][0]}`, "Change it.");
+      }
+    }
+    if (no.length) asked.push([`none of the colours they dislike (${brief.hate.join(", ")})`, !whole.some((w2) => /never want to see/.test(w2.what))]);
+  }
+  const owes = (OWES[kind?.id] || []).map(([what, test]) => [what, Boolean(test(sum))]);
+  for (const [what, hit] of owes) if (!hit) add(2, `${kind.name.toLowerCase()}: I could not find ${what}`, "Visitors look for this. Add it, or make it easier to find.");
+  whole.sort((a, b) => a.level - b.level);
+  const count = {};
+  for (const s of live) for (const x of s.sizes[0].page.list) count[x.kind] = (count[x.kind] || 0) + 1;
+  const t2 = {}, g = {};
+  for (const s of live) for (const z of s.sizes) {
+    for (const [k2, v] of Object.entries(z.tried)) t2[k2] = (t2[k2] || 0) + v;
+    for (const [k2, v] of Object.entries(z.ok)) g[k2] = (g[k2] || 0) + v;
+  }
+  count.dialog = Math.max(count.dialog || 0, t2.dialog ? Math.ceil(t2.dialog / 2) : 0);
+  t2.link = checked;
+  g.link = checked - new Set(wrongLinks.map(([, w2]) => w2.part + w2.what)).size;
+  const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => RULE[f3.id].tell), wrong: s.wrong.map(({ same, key, rule, when, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS).filter((k2) => count[k2]).map((k2) => ({ kind: k2, name: KINDS[k2], found: count[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS).filter((k2) => !count[k2]), left, pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
+  writeFileSync5(join6(resolve8(out), "checkup.json"), JSON.stringify(r, null, 2));
+  const { checkupPage: checkupPage2 } = await Promise.resolve().then(() => (init_checkuppage(), checkuppage_exports));
+  writeFileSync5(join6(resolve8(out), "index.html"), checkupPage2(r, LOOKS));
+  r.file = relative3(process.cwd(), join6(resolve8(out), "index.html"));
+  return r;
+}
+function checkupText(r) {
+  const line2 = (w2) => `  - ${w2.on && r.pages.length > 1 ? `${w2.on}: ` : ""}${w2.part ? `${quote(w2.part)}: ` : ""}${w2.what}${w2.more ? ` (and ${w2.more} more like it)` : ""}${w2.sizes.length === 1 ? ` [${w2.sizes[0]}]` : ""}
+      ${w2.fix}`, all3 = [...r.whole, ...r.pages.flatMap((p) => p.wrong.map((w2) => ({ ...w2, on: p.name })))], show = (l, t2, n = 40) => {
+    const x = all3.filter((w2) => w2.level === l);
+    return x.length ? ["", `${t2} (${x.length})`, ...x.slice(0, n).map(line2), ...x.length > n ? [`  \u2026 ${x.length - n} more in the report`] : []] : [];
+  };
+  return [
+    `${r.pages.length} page${r.pages.length > 1 ? "s" : ""}, ${r.parts.reduce((n, p) => n + p.found, 0)} parts, in ${r.took}s. ${r.must ? `${r.must} thing${r.must > 1 ? "s" : ""} to mend before it goes out.` : "Nothing is broken."}`,
+    "",
+    ...r.parts.map((p) => `  ${p.name.padEnd(28)} ${String(p.found).padStart(4)} found${p.tried ? `, ${p.tried} tried, ${p.ok} right` : ""}`),
+    ...r.asked.length || r.owes.length ? ["", "What they asked for", ...[...r.asked, ...r.owes].map(([w2, y]) => `  ${y ? "yes" : "NO "}  ${w2}`)] : ["", "Nobody asked them what kind of site this is, so nothing could be held against it: antislop ask"],
+    ...show(1, "MEND THESE"),
+    ...show(2, "Then these"),
+    ...show(3, "Small things", 12),
+    ...r.pages.filter((p) => p.over.length).map((p) => `
+${p.name} has drifted into a look (${p.over.join(", ")}): ${p.tells.slice(0, 4).join("; ")}`),
+    "",
+    ...r.left.length ? [`Not opened, over the limit of ${r.pages.length}: ${r.left.slice(0, 8).join(", ")}${r.left.length > 8 ? " \u2026" : ""}. Raise it with --pages.`] : [],
+    ...r.pressed ? [] : ["Buttons were not pressed: this is a live site. If it is yours, add --mine."],
+    "A machine cannot check: a real phone in a hand, a screen reader by ear, whether the words are true, whether a sent form arrives. Do these yourself, or say they were not done.",
+    `
+Report with pictures: ${r.file}`
+  ].join("\n");
+}
+
 // skills/anti-slop-design-pro/scripts/lib/research.mjs
-import { existsSync as existsSync11, mkdirSync as mkdirSync5, readFileSync as readFileSync10, writeFileSync as writeFileSync4 } from "node:fs";
-import { dirname as dirname3, join as join5 } from "node:path";
+import { existsSync as existsSync14, mkdirSync as mkdirSync7, readFileSync as readFileSync13, writeFileSync as writeFileSync6 } from "node:fs";
+import { dirname as dirname5, join as join7 } from "node:path";
 var RESEARCH = ".antislop/research.md";
 var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
-var at2 = (cwd) => join5(cwd, RESEARCH);
+var at3 = (cwd) => join7(cwd, RESEARCH);
 function readResearch(cwd = process.cwd()) {
-  if (!existsSync11(at2(cwd))) return null;
+  if (!existsSync14(at3(cwd))) return null;
   const sections = {};
   let now = null;
-  for (const l of readFileSync10(at2(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+  for (const l of readFileSync13(at3(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     const h = /^##\s+(.+?)\s*$/.exec(l);
     if (h) sections[now = h[1]] = [];
     else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
@@ -28976,8 +30081,8 @@ ${r.sections["So we will"]?.length ? `Decided: ${r.sections["So we will"].slice(
 }
 
 // skills/anti-slop-design-pro/scripts/lib/pictures.mjs
-import { mkdirSync as mkdirSync6, writeFileSync as writeFileSync5, readFileSync as readFileSync11, existsSync as existsSync12 } from "node:fs";
-import { join as join6 } from "node:path";
+import { mkdirSync as mkdirSync8, writeFileSync as writeFileSync7, readFileSync as readFileSync14, existsSync as existsSync15 } from "node:fs";
+import { join as join8 } from "node:path";
 var UA = { "user-agent": "on-purpose-design-kit/1.0" };
 var nap = (ms) => new Promise((r) => {
   setTimeout(r, ms);
@@ -29005,8 +30110,8 @@ var SOURCES = {
   } },
   commons: { say: "photographs on Wikimedia Commons marked CC0", async find(words, n, o) {
     const r = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=${Math.min(40, n * 2)}&gsroffset=${((o.page || 1) - 1) * n * 2}&gsrsearch=${q(`${words} haswbstatement:P275=Q6938433 filetype:bitmap filew:>1800`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=330`);
-    const plain = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&\w+;/g, " ").replace(/\s+/g, " ").trim();
-    return Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index).map((x) => [x, x.imageinfo?.[0]]).filter(([, i]) => i && /CC0|public domain/i.test(i.extmetadata?.LicenseShortName?.value) && (!o.wide || i.width > i.height)).slice(0, n).map(([x, i]) => ({ id: `commons:${x.pageid}`, title: x.title.replace(/^File:|\.\w+$/g, ""), by: plain(i.extmetadata.Artist?.value).slice(0, 80) || "unknown", licence: "CC0", page: `https://commons.wikimedia.org/w/index.php?curid=${x.pageid}`, small: i.thumburl, large: wiki(i.url, 1920, i.width) || i.url, w: i.width, h: i.height, from: "Wikimedia Commons" }));
+    const plain2 = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&\w+;/g, " ").replace(/\s+/g, " ").trim();
+    return Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index).map((x) => [x, x.imageinfo?.[0]]).filter(([, i]) => i && /CC0|public domain/i.test(i.extmetadata?.LicenseShortName?.value) && (!o.wide || i.width > i.height)).slice(0, n).map(([x, i]) => ({ id: `commons:${x.pageid}`, title: x.title.replace(/^File:|\.\w+$/g, ""), by: plain2(i.extmetadata.Artist?.value).slice(0, 80) || "unknown", licence: "CC0", page: `https://commons.wikimedia.org/w/index.php?curid=${x.pageid}`, small: i.thumburl, large: wiki(i.url, 1920, i.width) || i.url, w: i.width, h: i.height, from: "Wikimedia Commons" }));
   } },
   met: { say: "The Met, New York: sculpture, armour, costume, prints", async find(words, n) {
     const r = await get(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isPublicDomain=true&limit=${n * 2}&q=${q(words)}`), all3 = await Promise.all((r.objectIDs || []).slice(0, n * 2).map((id) => get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => null)));
@@ -29044,7 +30149,7 @@ async function findPictures(words, { from = "photos", n = 12, ...o } = {}) {
 }
 var HOME = ".antislop/pictures";
 var slug2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "picture";
-var list = (f3) => existsSync12(f3) ? JSON.parse(readFileSync11(f3, "utf8")) : [];
+var list = (f3) => existsSync15(f3) ? JSON.parse(readFileSync14(f3, "utf8")) : [];
 var bytes = async (url2, max = 4e7) => {
   const r = await fetch(url2, { headers: UA, signal: AbortSignal.timeout(9e4) });
   if (!r.ok) throw new Error(`${new URL(url2).host} answered ${r.status}`);
@@ -29055,8 +30160,8 @@ var bytes = async (url2, max = 4e7) => {
   return { b, ext: /png/.test(type) ? "png" : /webp/.test(type) ? "webp" : /tiff/.test(type) ? "tif" : "jpg" };
 };
 async function searchPictures(words, o = {}) {
-  const r = await findPictures(words, o), name = slug2(`${words}-${o.from || "photos"}`), dir = join6(HOME, name);
-  mkdirSync6(dir, { recursive: true });
+  const r = await findPictures(words, o), name2 = slug2(`${words}-${o.from || "photos"}`), dir = join8(HOME, name2);
+  mkdirSync8(dir, { recursive: true });
   const queue = r.found.map((x, i) => [x, i]);
   await Promise.all([1, 2, 3].map(async () => {
     while (queue.length) {
@@ -29064,18 +30169,18 @@ async function searchPictures(words, o = {}) {
       try {
         const { b, ext } = await bytes(x.small);
         x.file = `${i + 1}.${ext}`;
-        writeFileSync5(join6(dir, x.file), b);
+        writeFileSync7(join8(dir, x.file), b);
       } catch {
       }
     }
   }));
-  const found = r.found.filter((x) => x.file), esc3 = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  writeFileSync5(join6(dir, "found.json"), JSON.stringify(found, null, 1));
-  writeFileSync5(join6(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc3(words)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc3(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
+  const found = r.found.filter((x) => x.file), esc4 = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  writeFileSync7(join8(dir, "found.json"), JSON.stringify(found, null, 1));
+  writeFileSync7(join8(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc4(words)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc4(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
   return { dir, found, failed: r.failed };
 }
 async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
-  const sets = folder ? [folder] : existsSync12(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join6(HOME, d)) : [], all3 = sets.flatMap((d) => list(join6(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
+  const sets = folder ? [folder] : existsSync15(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join8(HOME, d)) : [], all3 = sets.flatMap((d) => list(join8(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
   if (!x) throw new Error(`Nothing called ${which} in the last searches. Search first: antislop pictures "mountain lake"`);
   let got, why;
   for (const u of [x.large, x.full].filter(Boolean)) try {
@@ -29085,17 +30190,17 @@ async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
     why = e.message;
   }
   if (!got) throw new Error(`Could not fetch it (${why}). Its page: ${x.page}`);
-  const name = `${slug2(as || x.title)}.${got.ext}`;
-  mkdirSync6(to, { recursive: true });
-  writeFileSync5(join6(to, name), got.b);
-  const f3 = join6(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name);
-  credits.push({ file: name, title: x.title, by: x.by, licence: x.licence, page: x.page, from: x.from });
-  writeFileSync5(f3, `${JSON.stringify(credits, null, 2)}
+  const name2 = `${slug2(as || x.title)}.${got.ext}`;
+  mkdirSync8(to, { recursive: true });
+  writeFileSync7(join8(to, name2), got.b);
+  const f3 = join8(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name2);
+  credits.push({ file: name2, title: x.title, by: x.by, licence: x.licence, page: x.page, from: x.from });
+  writeFileSync7(f3, `${JSON.stringify(credits, null, 2)}
 `);
-  return { ...x, file: join6(to, name), size: got.b.length };
+  return { ...x, file: join8(to, name2), size: got.b.length };
 }
 async function cutPicture(file, { to } = {}) {
-  if (!existsSync12(file)) throw new Error(`No file at ${file}`);
+  if (!existsSync15(file)) throw new Error(`No file at ${file}`);
   const { spawnSync } = await import("node:child_process"), out = to || file.replace(/\.\w+$/, "-cut.png"), args = ["i", "-m", "birefnet-general-lite", file, out];
   if (file.startsWith("-") || out.startsWith("-")) throw new Error("A file name cannot start with a dash.");
   for (const [cmd, pre] of [["rembg", []], ["uvx", ["--from", "rembg[cpu,cli]", "rembg"]]]) {
@@ -29106,12 +30211,31 @@ async function cutPicture(file, { to } = {}) {
   }
   throw new Error('Cutting needs rembg (MIT), which is not here. Install it with: pip install "rembg[cpu,cli]"   The first cut also fetches its model, about 220 MB. A plain sky or a plain wall can be keyed out with an SVG mask instead.');
 }
-var picturesText = (r, words) => [r.found.length ? `${r.found.length} for \u201C${words}\u201D, all free to use. Look at them before choosing: ${join6(r.dir, "sheet.html")}` : `Nothing for \u201C${words}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
+var picturesText = (r, words) => [r.found.length ? `${r.found.length} for \u201C${words}\u201D, all free to use. Look at them before choosing: ${join8(r.dir, "sheet.html")}` : `Nothing for \u201C${words}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
      antislop pictures take ${x.id} --as <name>`), ...r.failed.length ? ["", ...r.failed.map((f3) => `Not answered: ${f3}${/429/.test(f3) ? " (too many questions in a minute; wait and ask again)" : ""}`)] : []].join("\n");
 
 // mcp/stdio.mjs
 init_houses();
 var project = {
+  brief: () => readBrief(),
+  ask(answers, about) {
+    if (!answers) {
+      let page = "";
+      try {
+        mkdirSync9(".antislop", { recursive: true });
+        writeFileSync8(".antislop/ask.html", askPage(readBrief()));
+        page = resolve9(".antislop/ask.html");
+      } catch {
+      }
+      return askQuestions(readBrief(), about).replace(/ Easier for them:.*$/m, page ? ` Easier for them: open ${page}, where every look is drawn to click on; they paste back the text it copies.` : "").replaceAll("antislop ask save", "antislop_ask with answers:").replace("antislop like <site> --for <what they like in it>", "antislop_like");
+    }
+    const { brief, notes: notes2 } = saveBrief(parseAnswers(answers)), left = missing(brief);
+    return [briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : "Kept. Next: research, then antislop_direct."].join("\n\n");
+  },
+  async checkup({ target, pages, mine }) {
+    const c = readConfig(), r = await checkup(target, { pages, mine, allow: c.allow, limits: c.limit }), dir = resolve9(".antislop/checkup/pictures"), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f3) => existsSync16(join9(dir, f3)) && statSync3(join9(dir, f3)).size < 9e5);
+    return { content: [...pics.slice(0, 4).map((f3) => ({ type: "image", data: readFileSync15(join9(dir, f3)).toString("base64"), mimeType: "image/jpeg" })), { type: "text", text: checkupText(r) }] };
+  },
   researchBrief: () => researchBrief(readResearch()),
   readLog: () => readLog(),
   addLog: (e) => addLog(e),
@@ -29121,13 +30245,13 @@ var project = {
     if (!files.length) throw new Error("No interface files found there.");
     return lintText(lintFiles(files, c), files.length);
   },
-  async look(target, pictures, plain) {
+  async look(target, pictures, plain2) {
     const c = readConfig();
-    const out = pictures ? mkdtempSync(join7(tmpdir(), "antislop-")) : void 0;
+    const out = pictures ? mkdtempSync(join9(tmpdir(), "antislop-")) : void 0;
     try {
-      const r = await look(target, { out, allow: c.allow, plain });
+      const r = await look(target, { out, allow: c.allow, plain: plain2 });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync12(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync15(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
@@ -29146,7 +30270,7 @@ var project = {
       const l = readLikes();
       return { content: [{ type: "text", text: l.length ? likeText(l) : askText(null) }] };
     }
-    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync12(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
+    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync15(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
     return { content: [...pics, { type: "text", text: [likeText([e]), ...e.notes].join("\n\n") }] };
   },
   async pictures({ words, from, take, as, cut }) {
@@ -29158,25 +30282,25 @@ var project = {
     if (cut) return say(`Cut: ${await cutPicture(cut)}. Look at its edge over the colour it will stand on.`);
     if (!words) return say("Give one to three plain words for what to find.");
     const r = await searchPictures(words, { from });
-    let pic2 = [];
+    let pic3 = [];
     if (r.found.length) try {
       const { chromium } = await findPlaywright(), b = await chromium.launch();
       try {
         const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
-        await p.goto(pathToFileURL6(resolve8(r.dir, "sheet.html")).href, { waitUntil: "load" });
-        pic2 = [(await p.screenshot({ fullPage: true })).toString("base64")];
+        await p.goto(pathToFileURL7(resolve9(r.dir, "sheet.html")).href, { waitUntil: "load" });
+        pic3 = [(await p.screenshot({ fullPage: true })).toString("base64")];
       } finally {
         await b.close();
       }
     } catch {
     }
-    return say(picturesText(r, words).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic2);
+    return say(picturesText(r, words).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic3);
   },
   async adopt(target, save2) {
     const h = await adopt(target, { name: save2 });
     if (save2) {
-      mkdirSync7(".antislop/houses", { recursive: true });
-      writeFileSync6(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
+      mkdirSync9(".antislop/houses", { recursive: true });
+      writeFileSync8(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
 `);
     }
     return `${houseText(h)}
@@ -29201,13 +30325,13 @@ ${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion 
     }
   }
 };
-var start = () => {
+var start2 = () => {
   serveStdio(() => createServer({ local: true, project }));
   console.error("anti-slop-design-pro: MCP server on stdio");
 };
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath2(import.meta.url)) start();
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath3(import.meta.url)) start2();
 export {
-  start
+  start2 as start
 };
 /*! Bundled license information:
 

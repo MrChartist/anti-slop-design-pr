@@ -17,9 +17,11 @@ import { MAKES, make, makesList, makeText as buttonText } from './lib/makes.mjs'
 import { sheet } from './lib/sheet.mjs';
 import { HEROES, hero, heroText, heroesList, makeText } from './lib/heroes.mjs';
 import { readLikes, addLike, dropLike, worn, likeText, askText } from './lib/like.mjs';
+import { readBrief, saveBrief, parseAnswers, askQuestions, briefText, wantsOf, subjectOf, modeOf, materialOf, missing } from './lib/ask.mjs';
 import { readResearch, startResearch, researchText, researchBrief, RESEARCH } from './lib/research.mjs';
 import { learn, saveCalibration, calibrationText, briefsText, knownText, readCalibration, readLessons, addLesson, dropLesson, runName } from './lib/improve.mjs';
 import { HOUSES, house, houseText } from './lib/houses.mjs';
+import { lch } from './lib/color.mjs';
 import { collect, lintFiles, readConfig, readLog, addLog } from './lib/project.mjs';
 
 const HELP = `antislop <command>
@@ -36,6 +38,9 @@ const HELP = `antislop <command>
       --board out.html    also draw them as real first screens; --shot out.png takes the picture too
       --content file.json { name, claim[], lede, action, picture, facts[[label,value]] } for the board
       --css n             print direction n as CSS tokens
+  ask                     what to ask the person before designing: what kind of website, who comes, which looks they love.
+      --out ask.html      the same questions as a page, every look drawn, to click on
+      save "kind: …; love: glass, soft; motion: small; …"     keep the answers; direct and checkup work from them
   research [kind]         who uses this, for what, and what good ones do: starts the file, or shows it.
                           Comes before direct, once per project
   keep <url|file>         before editing a page that works: remembers its words, looks and places, and what each button does
@@ -56,6 +61,9 @@ const HELP = `antislop <command>
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
   look <file|url>         open it in Chromium and measure it; --out dir saves screenshots;
                           --plain facts.txt says which of those facts a stranger cannot see without scrolling
+  checkup <url|folder>    when the site is finished: every page, every component, really used at desktop and phone size (pointer,
+                          touch, keyboard, empty forms, dead links), held against what \`ask\` kept. One report with pictures.
+                          --pages 12  --out dir  --mine (press buttons on your own live site too)  --no-outside (skip other sites' links)
   stress <file|url>       five widths, long words, 200% text
   house [id]              what each house is known for, its lazy copy, and what to do instead
   adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
@@ -71,12 +79,12 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
-for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'briefs', 'http', 'help'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
+for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'briefs', 'http', 'help', 'mine', 'no-outside'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
 if (cmd === 'stress' && o.out) console.error('stress saves no pictures. Use look --out for those.');
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
@@ -85,9 +93,10 @@ const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] 
 
 const commands = {
   async direct() {
-    const r = direct({ subject: rest.join(' '), mode: o.mode, material: csv(o.material), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), house: o.house ?? designHere(), likes: worn(readLikes()) }, readLog(), readCalibration());
+    const b = readBrief(), said = rest.join(' '), subject = said || subjectOf(b), hueOf = (hex) => lch(hex).h;
+    const r = direct({ subject, mode: o.mode ?? modeOf(b), material: o.material ? csv(o.material) : materialOf(b), wants: wantsOf(b, hueOf), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), house: o.house ?? designHere(), likes: worn(readLikes()) }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
-    print(o.json ? r : researchBrief(readResearch()) + knownText(r.mode) + directText(r));
+    print(o.json ? r : (b ? `${briefText(b)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop ask\n\n') + researchBrief(readResearch()) + knownText(r.mode) + directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`);
       if (o.shot) { const { findPlaywright } = await import('./lib/look.mjs'), b = await (await findPlaywright()).chromium.launch(); try { const p = await b.newPage({ viewport: { width: 1500, height: 1000 } }); await p.goto(pathToFileURL(resolve(o.board)).href, { waitUntil: 'networkidle' }); await p.waitForSelector('html[data-fitted]', { timeout: 6000 }).catch(() => {}); await p.screenshot({ path: o.shot, fullPage: true }); console.error(`Picture: ${resolve(o.shot)}`); } finally { await b.close(); } } }
   },
@@ -108,6 +117,11 @@ const commands = {
     if (!rest[0]) throw new Error('Name a file or address to open.');
     const { stress } = await import('./lib/stress.mjs'); const r = await stress(rest[0]);
     print(o.json ? r : stressText(r)); process.exitCode = r.some((c) => c.broken.length) ? 1 : 0;
+  },
+  async checkup() {
+    if (!rest[0]) throw new Error('Name the finished site: its address, such as http://localhost:3000, or its folder.');
+    const { checkup, checkupText } = await import('./lib/checkup.mjs'), c = readConfig(), r = await checkup(rest[0], { out: o.out, pages: o.pages && Number(o.pages), mine: o.mine, outside: !o['no-outside'], allow: c.allow, limits: c.limit, log: (t) => o.json || console.error(t) });
+    print(o.json ? r : checkupText(r)); process.exitCode = r.must ? 1 : 0;
   },
   house() { print(rest[0] ? (o.json ? house(rest[0]) : houseText(house(rest[0]))) : o.json ? HOUSES : `${HOUSES.map((h) => `${h.id.padEnd(10)} ${h.name}\n           ${h.says}`).join('\n')}\n\nOne in full: antislop house google. Any other site: antislop adopt https://…`); },
   async adopt() {
@@ -154,6 +168,11 @@ const commands = {
     if (rest[0] === 'drop') return print(`Dropped ${dropLike(rest[1]).id}.`);
     if (!rest.length) { const l = readLikes(); return print(o.json ? l : l.length ? likeText(l) : askText(o.for ? useOf(o.for) : null)); }
     const e = await addLike(rest.join(' '), { parts: o.for, why: o.why }); print(o.json ? e : `${likeText([e])}${e.notes.length ? `\n\n${e.notes.join('\n')}` : ''}`);
+  },
+  async ask() {
+    if (rest[0] === 'save') { const { brief, notes } = saveBrief(parseAnswers(rest.slice(1).join(' '))), left = missing(brief); return print(o.json ? { brief, notes, missing: left.map((q) => q.key) } : [briefText(brief), ...notes, left.length ? `Still to ask: ${left.map((q) => q.ask).join(' ')}` : 'Kept. Next: antislop research, then antislop direct.'].join('\n\n')); }
+    if (o.out) { const { askPage } = await import('./lib/askpage.mjs'); mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(o.out, askPage(readBrief())); return print(`Wrote ${resolve(o.out)}. Show it to them. They click, press "Copy my answers" and paste the text back; keep it with: antislop ask save "<that text>"`); }
+    print(o.json ? { brief: readBrief(), missing: missing(readBrief()).map((q) => q.key) } : askQuestions(readBrief(), rest.join(' ')));
   },
   research() {
     const kind = rest.length ? use(rest.join(' ')) : null;

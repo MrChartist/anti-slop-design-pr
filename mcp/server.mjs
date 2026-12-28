@@ -3,6 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
+import { lch } from '../skills/anti-slop-design-pro/scripts/lib/color.mjs';
+import { LOOKS, askQuestions, parseAnswers, tidy, missing, briefText, wantsOf } from '../skills/anti-slop-design-pro/scripts/lib/ask.mjs';
 import { direct, tokensFile, MODES, MATERIALS } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 import { directText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
@@ -62,19 +64,25 @@ const Brief = {
 
 export function createServer({ local = false, project } = {}) {
   const server = new McpServer({ name: 'anti-slop-design-pro', version: '1.0.0' }, {
-    instructions: 'Design direction and checks for anything a person will look at. First, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
+    instructions: 'Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject\'s world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. “Like Apple” or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person\'s own wishes beat every rule here except the floor.',
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
+
+  server.registerTool('antislop_ask', {
+    title: 'Ask before designing', description: `The questions to put to the person before any design, in one message with choices: what kind of website, who comes and for what, which looks they love (${LOOKS.map((l) => l.id).join(', ')}), how much it should move, light or dark, colours, pages, what exists. ${local ? 'Leave everything out to get the questions still open. Send answers to keep them in the project: antislop_direct and antislop_checkup then work from them.' : 'Send what they answered as answers to have it read back; then pass the same text to antislop_direct as answers.'}`,
+    inputSchema: z.object({ answers: z.string().max(4000).optional().describe('Their answers, as “kind: local; who: …; love: glass, soft; motion: small; theme: light; colours: green; hate: purple; pages: home, prices; have: photos, data”. The text the picker page copies works as it is'), about: z.string().max(400).optional().describe('What is already known, to guess the kind and offer fitting references') }), annotations: { readOnlyHint: !local, destructiveHint: false, openWorldHint: false },
+  }, async ({ answers, about }) => { if (project) return text(project.ask(answers, about)); if (!answers) return text(askQuestions(null, about).replace(/ Easier for them:.*$/m, '').replaceAll('antislop ask save', 'antislop_direct with answers:')); const { brief, notes } = tidy(parseAnswers(answers)), left = missing(brief); return text([briefText(brief), ...notes, left.length ? `Still to ask: ${left.map((q) => q.ask).join(' ')}` : ''].filter(Boolean).join('\n\n')); });
 
   server.registerTool('antislop_direct', {
     title: 'Deal design directions',
     description: 'Deals up to five design directions that are far apart: typefaces, a solved colour palette, a first-screen composition for desktop and phone, one signature move, motion and shape. Also names the page this subject always gets, so it can be avoided. Use before designing anything new. Pick one, replace its hue with one from the subject (pins.hue), then call again with css set to get tokens.',
-    inputSchema: z.object({ ...Brief, css: z.number().int().min(1).max(5).optional().describe('Return this direction as CSS tokens instead. Send the same brief as before'), used: z.array(z.object({ voice: z.string().optional(), ground: z.string().optional(), colours: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional() })).max(6).optional().describe('What recent pages used, newest first, so it is not dealt again') }),
+    inputSchema: z.object({ ...Brief, answers: z.string().max(4000).optional().describe('What the person answered to antislop_ask, as one text. Inside a project, kept answers are used without this'), css: z.number().int().min(1).max(5).optional().describe('Return this direction as CSS tokens instead. Send the same brief as before'), used: z.array(z.object({ voice: z.string().optional(), ground: z.string().optional(), colours: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional() })).max(6).optional().describe('What recent pages used, newest first, so it is not dealt again') }),
     annotations: readOnly,
-  }, async ({ css, used, ...b }) => {
-    const r = direct({ ...b, house: b.house ?? project?.design(), likes: project?.worn() }, used ?? project?.readLog() ?? []);
+  }, async ({ css, used, answers, ...b }) => {
+    const told = answers ? tidy(parseAnswers(answers)).brief : project?.brief() ?? null;
+    const r = direct({ ...b, wants: wantsOf(told, (hex) => lch(hex).h), house: b.house ?? project?.design(), likes: project?.worn() }, used ?? project?.readLog() ?? []);
     if (css) { const d = r.directions[css - 1]; if (!d) throw new Error(`Only ${r.directions.length} directions were dealt.`); return text(tokensFile(d)); }
-    return text((project ? project.researchBrief() : '') + directText(r));
+    return text((told ? `${briefText(told)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop_ask.\n\n') + (project ? project.researchBrief() : '') + directText(r));
   });
 
   server.registerTool('antislop_use', {
@@ -168,6 +176,10 @@ export function createServer({ local = false, project } = {}) {
       title: 'Stress the page', description: 'Opens the page from 320 to 1920px, with long words, and with text at 200%, and lists what overflows, is cut off or collides. Run before calling a page done. Needs Playwright.',
       inputSchema: z.object({ target: z.string() }), annotations: { readOnlyHint: true, openWorldHint: true },
     }, async ({ target }) => text(await project.stress(target)));
+    server.registerTool('antislop_checkup', {
+      title: 'Check the finished website', description: 'The last step, once the website is complete. Opens every page of it at desktop and phone size and really uses every component: points, taps, tabs, opens and closes menus and dialogs, sends forms empty, moves sliders, follows links, loads pictures; then looks, stresses, and holds the site against what the person answered. Returns what to mend, worst first, and writes a report with pictures. Fix, then run again until nothing is left to mend. Needs Playwright; takes from ten seconds to a few minutes. Nothing is sent, and buttons on a live site are pressed only with mine: true.',
+      inputSchema: z.object({ target: z.string().max(400).describe('Its address, such as http://localhost:3000, or its folder'), pages: z.number().int().min(1).max(60).optional().describe('Most pages to open; default 12'), mine: z.boolean().optional().describe('True when a live site belongs to the person and its buttons may be pressed') }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    }, async (e) => project.checkup(e));
     server.registerTool('antislop_log', {
       title: 'Remember a choice', description: 'Records which voice, ground, composition, move and hue a finished page used (.antislop/log.json in the project), so the next deal avoids them. With no page, lists what is recorded.',
       inputSchema: z.object({ page: z.string().max(120).optional(), voice: z.string().optional(), ground: z.string().optional(), colours: z.string().optional(), composition: z.string().optional(), move: z.string().optional(), hue: z.number().optional(), why: z.string().max(300).optional() }), annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },

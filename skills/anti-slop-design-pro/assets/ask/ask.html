@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What should your website feel like?</title>
+<style>
+/*FONTS*/
+:root{color-scheme:light dark;--ground:light-dark(#eef1f0,#121716);--card:light-dark(#fff,#1c2322);--ink:light-dark(#13201d,#edf3f1);--soft:light-dark(#4a5a56,#a9b8b4);--line:light-dark(#cbd5d2,#35403d);--mark:light-dark(#0c6b58,#5fd6b8);--on:light-dark(#fff,#0b1916);--wash:light-dark(#d9ebe6,#1d3a33);--spring:cubic-bezier(.2,.9,.25,1.15)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 AskPage,system-ui,sans-serif;padding-bottom:140px}
+main{max-width:1180px;margin:auto;padding:56px 24px 0}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:1;letter-spacing:-.035em;font-weight:680;margin:0;max-width:13ch;text-wrap:balance}
+.lede{font-size:20px;max-width:46ch;margin:18px 0 0;color:var(--soft)}
+section{margin-top:72px}h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:640;margin:0 0 6px}.note{margin:0 0 22px;color:var(--soft)}
+label,button,input,textarea{font:inherit;color:inherit}
+input[type=text],textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);min-height:54px}
+textarea{resize:vertical}
+.field{display:block;font-weight:600;margin-top:22px}.field input{margin-top:8px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+:is(input[type=text],textarea,button):focus-visible,input:focus-visible+*{outline:3px solid var(--mark);outline-offset:3px}
+.hide{position:absolute;opacity:0;width:1px;height:1px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{position:relative}
+.chips span{display:block;padding:11px 18px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;transition:background .12s,transform .25s var(--spring)}
+.chips span:hover{border-color:var(--ink)}.chips :active+span,.chips span:active{transform:scale(.96)}.chips :checked+span{background:var(--mark);border-color:var(--mark);color:var(--on);font-weight:600}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+/* the ten looks */
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:30px 24px}
+.look{position:relative;cursor:pointer;display:block}
+.frame{display:block;position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s,transform .35s var(--spring);container-type:inline-size;color:#111;color-scheme:light;isolation:isolate}
+.look:hover .frame{transform:translateY(-4px)}.look:active .frame{transform:scale(.985)}
+.look :checked+.frame{box-shadow:0 0 0 4px var(--ground),0 0 0 8px var(--mark)}
+.tick{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--mark);color:var(--on);display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--spring);z-index:9}.look :checked~.tick{transform:none}
+.look b.n{display:block;margin-top:14px;font-size:19px;font-weight:640;letter-spacing:-.01em}.look .d{display:block;color:var(--soft)}
+.look.off{opacity:.45}
+.frame *{position:absolute;margin:0}.frame img{inset:0;width:100%;height:100%;object-fit:cover}.frame i{font-style:normal}
+.g .pane{left:5%;right:5%;bottom:6%;height:36%;border-radius:22px;background:linear-gradient(180deg,#ffffff4d,#ffffff24);backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 #ffffffc0,inset 0 0 0 1px #ffffff45,0 14px 34px #0a1c2a55}
+.g .shade{inset:40% 0 0;background:linear-gradient(#08161f00,#08161fa8)}
+.g .t{left:10%;bottom:29%;color:#fff;font:600 5.6cqw/1.15 AskPage;text-shadow:0 1px 8px #0009}.g .p{left:10%;bottom:11%;color:#fff;font:500 4.1cqw/1.3 AskPage;text-shadow:0 1px 6px #0009}
+.g .b{right:9%;bottom:12%;padding:2.9cqw 5cqw;border-radius:99px;background:#ffffffeb;color:#10222c;font:650 4cqw/1 AskPage;box-shadow:inset 0 1px 0 #fff,0 5px 14px #0004}
+.s1{background:#dfe5ee}.s1 .tile{left:9%;top:11%;width:36%;height:50%;border-radius:26px;overflow:hidden;box-shadow:7px 8px 18px #a9b5c8,-7px -7px 18px #fff}.s1 .tile img{inset:0}
+.s1 .t{left:52%;top:13%;right:6%;font:640 6.6cqw/1.12 AskPage;color:#25324a}.s1 .p{left:52%;top:45%;font:500 4.3cqw/1.3 AskPage;color:#46546d}
+.s1 .b{left:9%;bottom:12%;padding:4cqw 6.6cqw;border-radius:99px;background:linear-gradient(145deg,#eef3fa,#d3dbe7);color:#1d3f8f;font:680 4.3cqw/1 AskPage;box-shadow:5px 6px 13px #a6b2c6,-5px -5px 13px #fff}
+.s1 .sw{right:9%;bottom:12%;width:21cqw;height:12cqw;border-radius:99px;background:#d3dbe7;box-shadow:inset 3px 3px 7px #a6b2c6,inset -3px -3px 7px #fff}.s1 .sw i{right:1.3cqw;top:1.3cqw;width:9.4cqw;height:9.4cqw;border-radius:50%;background:linear-gradient(145deg,#4a7bf0,#2a56c4);box-shadow:2px 3px 6px #6f83ad}
+.q{background:#fff}.q .t{left:0;right:0;top:9%;text-align:center;font:620 7.4cqw/1.08 AskPage;letter-spacing:-.03em;color:#111}.q .p{left:0;right:0;top:23%;text-align:center;font:400 4.1cqw/1.3 AskPage;color:#555}.q img{inset:auto 0 0;top:37%;height:63%;object-position:50% 72%}
+.q .b{left:50%;translate:-50%;bottom:8%;padding:2.9cqw 5.4cqw;border-radius:99px;background:#fff;color:#111;font:560 3.8cqw/1 AskPage}
+.f{background:#fff6d8}.f .c1{left:5%;top:6%;width:53%;height:50%;border-radius:30px;overflow:hidden}.f .c2{right:5%;top:6%;width:33%;height:23%;border-radius:99px;background:#ff7a59}.f .c3{right:5%;top:33%;width:33%;height:23%;border-radius:26px;background:#2d6cf6;color:#fff}
+.f .c2 i,.f .c3 i{inset:0;display:grid;place-items:center;font:600 5.6cqw/1 AskKind;color:#2b0d04}.f .c3 i{color:#fff}.f .t{left:6%;bottom:20%;font:600 6.8cqw/1.05 AskKind;color:#17264a}.f .p{left:6%;bottom:9%;font:500 4.2cqw/1 AskKind;color:#4c4a3c}.f .b{right:5%;bottom:8%;padding:3.8cqw 5cqw;border-radius:99px;background:#17264a;color:#fff;font:600 4.2cqw/1 AskKind}
+.l{background:#ff4b1f}.l .t{left:5%;top:3%;right:0;white-space:nowrap;font:400 21.4cqw/1 AskLoud;color:#180400;text-transform:uppercase;letter-spacing:-.01em}.l .ph{right:5%;bottom:7%;width:42%;height:38%;overflow:hidden}.l .p{left:5%;bottom:22.5%;font:700 4cqw/1.2 AskPage;color:#180400}.l .b{left:5%;bottom:6%;padding:3.4cqw 4.6cqw;background:#180400;color:#ffd9cc;font:700 4.2cqw/1 AskPage}
+.m{background:#fff}.m .ph{left:44%;top:0;right:0;bottom:0;overflow:hidden}.m .ph img{filter:saturate(.75) contrast(1.05);object-position:78% 50%}.m .t{left:6%;top:9%;width:52%;font:500 10.4cqw/.95 AskTale;letter-spacing:-.03em;color:#111}.m .t i{position:static;background:#fff;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding-right:1.6cqw}
+.m .p{left:6%;bottom:22%;width:34%;font:400 3.9cqw/1.35 AskTale;color:#333}.m .b{left:6%;bottom:9%;font:500 4.3cqw/1 AskTale;color:#8b1d2c;border-bottom:1.5px solid;padding-bottom:1cqw}
+.c{background:#05060a}.c .shade{inset:0;background:linear-gradient(90deg,#05060af2 8%,#05060a88 45%,#05060a00 75%)}.c .t{left:7%;top:12%;width:60%;font:560 8.4cqw/1.05 AskPage;letter-spacing:-.03em;color:#f3eefc}.c .p{left:7%;top:48%;font:400 4.1cqw/1.4 AskPage;color:#c5bdd8}.c .b{left:7%;bottom:12%;padding:3.7cqw 5.6cqw;border-radius:14px;color:#fff;font:600 4.1cqw/1 AskPage;background:radial-gradient(120% 130% at 50% 120%,#c184ff,#5b34a8 60%,#3d2278);box-shadow:inset 0 1px 0 #ffffff55,0 8px 30px #8b52ff55}
+.x{background:#f4f6f8;font-variant-numeric:tabular-nums}.x .top{left:0;right:0;top:0;height:16%;background:#fff;border-bottom:1px solid #d6dce2}.x .t{left:5%;top:5%;font:650 4.4cqw/1.4 AskPage;color:#10202c}.x .row{left:0;right:0;height:13%;border-bottom:1px solid #dde3e8;background:#fff;font:500 4cqw/1 AskPage;color:#22313d}.x .row i{top:50%;translate:0 -50%}.x .row i:nth-child(1){left:5%}.x .row i:nth-child(2){left:46%;color:#566673}.x .row i:nth-child(3){right:5%}.x .on{background:#dcebff;box-shadow:inset 3px 0 #1a5fd0}
+.x .b{right:5%;bottom:6%;padding:3cqw 4cqw;border-radius:7px;background:#1a5fd0;color:#fff;font:600 3.9cqw/1 AskPage}.x kbd{left:5%;bottom:7%;font:500 3.8cqw/1 AskPage;color:#44535f}.x kbd i{position:static;display:inline-block;border:1px solid #b9c4cd;border-bottom-width:2px;border-radius:5px;background:#fff;padding:1.2cqw 2cqw;margin-right:1.4cqw}
+.h{background:#ffe9b8}.h svg{left:0;bottom:-9%;width:100%;height:80%}.h .t{left:6%;top:6%;font:600 7cqw/1.1 AskHand;color:#27303f;rotate:-1.5deg}.h .p{right:6%;top:7%;text-align:right;font:600 4.2cqw/1.3 AskHand;color:#4a4536}.h .b{left:7%;bottom:8%;padding:3.6cqw 5cqw;background:#e5533d;color:#1d0703;border:2.5px solid #27303f;border-radius:14px 11px 16px 9px;font:600 4.2cqw/1.1 AskHand;box-shadow:3px 4px 0 #27303f}
+.v .t{left:6%;bottom:6%;color:#fff;font:560 4.6cqw/1.2 AskPage;text-shadow:0 1px 10px #000c}.v .b{right:6%;bottom:6%;color:#fff;font:560 4.6cqw/1.2 AskPage;text-shadow:0 1px 10px #000c}.v .shade{inset:70% 0 0;background:linear-gradient(#0000,#0008)}
+.z{background:conic-gradient(from 210deg at 62% 58%,#1b6b5a,#e8b93c,#d6482f,#30407e,#1b6b5a)}.z .t{inset:0;display:grid;place-items:center;font:700 38cqw/1 AskPage;color:#fff;letter-spacing:-.05em;text-shadow:0 .5cqw 3cqw #0005}
+/* movement and theme */
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.demo{display:block;position:relative;height:150px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .15s}
+.look :checked+.demo{box-shadow:0 0 0 4px var(--ground),0 0 0 8px var(--mark)}
+.demo i{position:absolute;left:18px;right:18px;height:30px;border-radius:9px;background:var(--wash)}.demo i:nth-child(1){top:20px}.demo i:nth-child(2){top:60px}.demo i:nth-child(3){top:100px;background:var(--mark);right:50%}
+.look:hover .m2 i:nth-child(3),.m2.play i:nth-child(3){transform:scale(.93);transition:transform .15s}
+.m3 i{animation:in 3.2s var(--spring) infinite}.m3 i:nth-child(2){animation-delay:.12s}.m3 i:nth-child(3){animation-delay:.24s}@keyframes in{0%{transform:translateY(34px);opacity:0}16%,88%{transform:none;opacity:1}100%{opacity:0}}
+.m4 i{animation:go 4.4s ease-in-out infinite alternate}.m4 i:nth-child(1){--x:-60%;--r:-7deg}.m4 i:nth-child(2){--x:44%;--r:5deg}.m4 i:nth-child(3){--x:88%;--r:0deg}@keyframes go{to{transform:translateX(var(--x)) rotate(var(--r)) scale(1.12)}}
+.half{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}.th{display:block;height:96px;border-radius:20px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s}.th.a{background:#fff}.th.b{background:#0e1312}.th.c{background:linear-gradient(115deg,#fff 50%,#0e1312 50.3%)}.look :checked+.th{box-shadow:0 0 0 4px var(--ground),0 0 0 8px var(--mark)}
+.sw{display:flex;flex-wrap:wrap;gap:12px}.sw label{position:relative;cursor:pointer}.sw .dot{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002,0 0 0 1px var(--line);transition:transform .25s var(--spring),box-shadow .12s}.sw label:hover .dot{transform:scale(1.07)}.sw :checked+.dot{box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--ink)}
+.never :checked+.dot::after{content:"";position:absolute;inset:7px;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%);filter:drop-shadow(0 0 1px #000)}
+.sw+input{margin-top:16px}h3{font-size:18px;margin:28px 0 12px;font-weight:620}
+.site{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:14px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.site .chips span{padding:9px 14px}
+.bar{position:fixed;inset:auto 0 0;padding:14px 24px calc(14px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:20}.bar>div{max-width:1132px;margin:auto;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.bar p{margin:0;color:var(--soft)}.bar p strong{color:var(--ink);font-weight:620}
+.send{border:0;border-radius:99px;background:var(--mark);color:var(--on);font-weight:650;padding:15px 26px;cursor:pointer;white-space:nowrap;transition:transform .25s var(--spring),opacity .15s}.send:active{transform:scale(.96)}
+#line{font-size:15px;min-height:130px}
+@media(max-width:700px){main{padding:34px 18px 0}.two,.site{grid-template-columns:1fr}section{margin-top:56px}.looks{grid-template-columns:1fr 1fr;gap:24px 14px}.looks .d{display:none}.looks .frame{border-radius:16px}.look b.n{font-size:16px;line-height:1.25;margin-top:12px}.looks .tick{width:28px;height:28px;right:7px;top:7px}.four,.half{grid-template-columns:1fr 1fr;gap:20px 14px}.bar{padding-inline:18px}.bar p{font-size:15px;line-height:1.3}.send{padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>What should your website feel like?</h1><p class="lede">Tap what you love. There are no wrong answers, and you can skip whatever you have no wish about. At the end you get one short text to send back.</p>
+
+<section><h2>What are you making?</h2>
+<label class="field">Its name, and what it does, in one sentence<input type="text" id="what" autocomplete="off"></label>
+<label class="field">Who comes to it, and what do they come to do?<input type="text" id="who" autocomplete="off"></label>
+<h3 id="kindname">What kind of website is it?</h3><div class="chips" role="radiogroup" aria-labelledby="kindname">/*KINDS*/</div></section>
+
+<section><fieldset><legend class="hide">Looks</legend><h2>Which of these do you love?</h2><p class="note">The same little page, drawn eleven ways. Choose up to three; tap one again to let it go.</p><div class="looks">/*LOOKS*/</div></fieldset></section>
+
+<section><h2>How much should it move?</h2><p class="note">For people who have asked their device for less movement, it will always stay still.</p><div class="four">/*MOTION*/</div></section>
+
+<section><h2>Light, dark, colours</h2><p class="note">Leave colours empty if you would like to be shown some.</p><div class="half">/*THEMES*/</div>
+<h3>Colours you love, or must use</h3><div class="sw" data-k="colours">/*LOVED*/</div><input type="text" id="colours" aria-label="Other colours you love, in words or as a code" placeholder="In words, or a code such as #0B5D68">
+<h3>Colours you never want to see</h3><div class="sw never" data-k="hate">/*HATED*/</div><input type="text" id="hate" aria-label="Anything else you never want to see" placeholder="Anything else you cannot stand: pop-ups, stock photographs…"></section>
+
+<section><h2>Sites or apps you like</h2><p class="note">Any at all; they do not have to be in your trade. Then say what it is about each.</p>/*SITES*/</section>
+
+<section><h2>What is there already</h2><div class="chips">/*HAVE*/</div><label class="field">Which pages should it have?<input type="text" id="pages" placeholder="Home, menu, booking, contact" autocomplete="off"></label></section>
+
+<section><h2>Your answers</h2><p class="note">Send this back as it is.</p><textarea id="line" readonly aria-label="Your answers as one text"></textarea></section>
+</main>
+<div class="bar"><div><p id="left" aria-live="polite"></p><button class="send" type="button" id="send">Copy my answers</button></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],had=/*HAD*/;
+for(const k of['what','who','pages'])if(had[k])$('#'+k).value=[had[k]].flat().join(', ');
+for(const k of['kind','love','motion','theme','have'])for(const v of[had[k]].flat())if(v){const e=$(`input[name=${k}][value="${v}"]`);if(e)e.checked=true}
+for(const k of['colours','hate'])if(had[k])$('#'+k).value=had[k].join(', ');
+const picks=n=>$$(`input[name=${n}]:checked`).map(e=>e.value),clean=s=>s.trim().replace(/\s*[;\n]+\s*/g,', ');
+function tell(){
+  const love=picks('love'),full=love.length>=3;for(const e of $$('input[name=love]')){e.disabled=full&&!e.checked;e.closest('.look').classList.toggle('off',e.disabled)}
+  const like=$$('.site').map(s=>[clean($('input[type=text]',s).value),$$(':checked',s).map(e=>e.value)]).filter(([n])=>n).map(([n,p])=>n+(p.length?` for ${p.join(' and ')}`:''));
+  const a={what:clean($('#what').value),kind:picks('kind')[0],who:clean($('#who').value),love:love.join(', '),motion:picks('motion')[0],theme:picks('theme')[0],colours:[...picks('colours'),clean($('#colours').value)].filter(Boolean).join(', '),hate:[...picks('hate'),clean($('#hate').value)].filter(Boolean).join(', '),like:like.join(', '),pages:clean($('#pages').value),have:picks('have').join(', ')};
+  $('#line').value=Object.entries(a).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join(';\n');
+  const need=[['what','what it does'],['who','who it is for'],['kind','the kind of website'],['love','a look you love']].filter(([k])=>!a[k]).map(([,n])=>n);
+  $('#left').innerHTML=need.length?'Still open: <strong></strong>':'<strong></strong>';$('#left strong').textContent=need.length?(innerWidth<700&&need.length>1?`${need.length} answers`:need.join(', ')):'Everything needed is here.';
+}
+addEventListener('input',tell);addEventListener('change',tell);tell();
+$('#send').onclick=async()=>{const t=$('#line');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}const b=$('#send');b.textContent=ok?'Copied. Now paste it in the chat':'Selected. Copy it now';if(!ok)t.scrollIntoView({block:'center'});clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copy my answers',4000)};
+</script></body></html>

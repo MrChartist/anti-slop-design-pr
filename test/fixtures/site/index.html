@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halden Cycles, bicycle repairs</title><meta name="description" content="Bicycle repairs on Mill Lane."><link rel="icon" href="data:,">
+<style>:root{color-scheme:light dark}body{margin:0;font:18px/1.5 Verdana,sans-serif;background:light-dark(#fff,#111);color:light-dark(#111,#eee)}header,main,footer{padding:24px}nav a{display:inline-block;padding:12px}button,input,select{font:inherit;padding:12px;min-height:48px;max-width:100%}button{background:#0b5d3b;color:#fff;border:0}button:hover{background:#08422a}a{color:inherit}a:hover{text-decoration:none}:focus-visible{outline:3px solid #d2691e;outline-offset:3px}dialog{padding:24px}.lid{position:relative}.lid i{position:absolute;inset:0}[role=tab][aria-selected=true]{background:#d2691e;color:#111}[hidden]{display:none}</style></head><body>
+<header><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a> <a href="prices.html">Prices</a> <a href="gone.html">Contact</a></nav></header>
+<main><h1>Bicycle repairs on Mill Lane</h1><p>Open Tuesday to Friday 8:00 to 18:00. Next to the canal bridge, 14 Mill Lane. Call <a href="tel:5550142">555 0142</a>.</p>
+<p><button id="good" type="button">Show today’s hours</button> <button id="dead" type="button">Order a part</button></p><p id="says" role="status"></p>
+<p class="lid"><button id="under" type="button">Reserve a bicycle</button><i></i></p>
+<p><button id="open" type="button">Book a repair</button> <button id="rude" type="button">Read the terms</button></p>
+<dialog id="d" aria-labelledby="dt"><h2 id="dt">Book a repair</h2><p>Choose a day.</p><button type="button" onclick="d.close()">Close</button></dialog>
+<div id="box" role="dialog" aria-label="Terms" hidden><p>Parts are extra.</p></div>
+<div role="tablist" aria-label="Season" id="fine"><button role="tab" aria-selected="true" type="button">Summer</button><button role="tab" aria-selected="false" tabindex="-1" type="button">Winter</button></div>
+<details><summary>What if it takes longer?</summary><p>We ring you.</p></details>
+<form id="mute" novalidate aria-label="Ask"><label>Your question <input name="q" required></label> <button>Ask us</button></form>
+<form aria-label="News"><label>Email <input type="email" name="email" autocomplete="email" required></label> <button>Send me news</button></form>
+<p><label>How many bicycles <input type="range" min="1" max="4" value="2"></label> <label><input type="checkbox"> Needs a lock</label></p>
+<p><a href="#nowhere">To the map</a> <a href="#">More</a></p></main><footer>Halden Cycles, an example.</footer>
+<script>
+good.onclick=()=>says.textContent='Open until 18:00.';open_=document.getElementById('open');open_.onclick=()=>d.showModal();rude.onclick=()=>box.hidden=false;mute.onsubmit=e=>e.preventDefault();
+fine.onclick=e=>pick(e.target);fine.onkeydown=e=>{if(/Arrow/.test(e.key))pick([...fine.children].find(t=>t!==document.activeElement))};function pick(t){for(const x of fine.children){x.ariaSelected=String(x===t);x.tabIndex=x===t?0:-1}t.focus()}
+</script></body></html>

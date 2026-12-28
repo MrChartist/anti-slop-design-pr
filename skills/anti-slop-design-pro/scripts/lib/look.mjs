@@ -472,7 +472,7 @@ const notes = () => {
   const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT); while (w.nextNode()) out.push(w.currentNode.data);
   return [...out, ...[...document.querySelectorAll('style,script:not([src])')].map((e) => e.textContent)].filter((t) => t.includes('antislop-allow')).join('\n');
 };
-export async function look(target, { out, allow = {}, timeout = 30000, plain } = {}) {
+export async function look(target, { out, allow = {}, timeout = 30000, plain, scheme } = {}) {
   const url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(target)) ? pathToFileURL(resolve(target)).href : null;
   if (!url) throw new Error(`Nothing to open at ${target}`);
   const crashes = new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url);
@@ -480,7 +480,7 @@ export async function look(target, { out, allow = {}, timeout = 30000, plain } =
   const browser = await chromium.launch();
   try {
     const open = async (width, height, extra = {}) => {
-      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); await page.addInitScript(() => { try { window.__shift = 0; let quiet = false; addEventListener('scroll', () => { quiet = true; }, { once: true }); new PerformanceObserver((l) => { if (!quiet) for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* not this browser */ } }); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
+      const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...(scheme && { colorScheme: scheme }), ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); await page.addInitScript(() => { try { window.__shift = 0; let quiet = false; addEventListener('scroll', () => { quiet = true; }, { once: true }); new PerformanceObserver((l) => { if (!quiet) for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* not this browser */ } }); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
       await page.goto(url, { waitUntil: 'load', timeout }).catch((e) => { if (mine && /Timeout/.test(e.message)) throw new Error(`${target} never finished loading in ${timeout / 1000}s. Most often a script on it never ends (a loop whose condition never turns false), or a file it asks for never answers.`); throw e; }); await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
       if (extra.javaScriptEnabled !== false) {
         await page.addStyleTag({ content: '*{content-visibility:visible!important}' }).catch(() => {}); await page.evaluate(async () => { await document.fonts?.ready; const h = Math.min(document.documentElement.scrollHeight, 20000); for (let y = 0; y < h; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); for (const a of document.getAnimations?.() || []) { try { if (Number.isFinite(a.effect?.getComputedTiming().endTime) && !(a.timeline && !(a.timeline instanceof DocumentTimeline))) a.finish(); } catch { /* a paused or odd one: leave it */ } } await new Promise((r) => setTimeout(r, 500)); });

@@ -26,7 +26,7 @@ Run commands from the project root: `node <skill folder>/scripts/cli.mjs <comman
 
 - **Refine** ("polish", "clean up", "fix the spacing"): keep the identity, change what is broken. Go to step 4. If the trouble is what the page says or the order it says it in, that is a use question: step 1 first.
 - **Add to a product**: read the research, a neighbouring screen and the tokens, reuse them, and read `references/product.md`. Skip step 2.
-- **New or redesign**: all steps.
+- **New or redesign**: all steps, from the questions to the full checkup.
 
 And which mode. *Persuade*: one claim they believe and one action; the most room for boldness. *Operate*: the next action is obvious, dense but calm, familiar controls. *Read*: measure, rhythm, wayfinding; the design disappears. *Experience*: the interface is the piece.
 
@@ -43,6 +43,19 @@ A `DESIGN.md` in the project is law: `direct` wears it by itself, and you read i
 
 Vague request (“make it pop”)? `references/feedback.md` says what it usually means. Change only what was asked. Use the colours, type, spacing and components already there; a new one needs a reason. Anything listed as broken is put right first; anything listed as not asked for is undone, or named in your last message with the reason. See more that is worth fixing? Say so, do not do it. No research for a small edit. **A missing fact never stops the work.** Asked to make prices easy to compare on a page with one price? Build the comparison from what is there (what each job includes, how long, what is quoted), leave room for the rest, and end by asking for the numbers. Invent nothing, and never hand back an unchanged page with a reason. A redesign of the whole page is new work: start at 1, and keep every control working.
 
+## 0. Ask first
+
+**What kind of website is it, who comes, and which looks do they love?** Everything after this works from the answers, so ask before research and before any design. One message, with choices, in their language:
+
+```
+antislop ask "a bakery that takes orders"     the questions still open; fitting references to offer
+antislop ask --out ask.html                   the same as a page: one small screen drawn in every look (glass, soft touch, calm,
+                                              loud, magazine, cinema…), to click on. They paste back one text
+antislop ask save "kind: local; who: …; love: glass, soft; motion: small; theme: light; colours: …; hate: …; pages: …; have: …"
+```
+
+Show the page when you can; people know what they love when they see it, and rarely have the word for it. Leave out what the project or their message already says, and tell them what you took from it. `direct` then deals only inside what they love, never in what they hate, and `checkup` holds the finished site against it. What they love wins over your taste: make that look superbly, and avoid its lazy version, which `ask` names. Answered once, never asked again. Nobody there? Answer from what you know, mark it `(assumed)`, and say so at the end. A fix or one more page needs no questions.
+
 ## 1. Research, then material
 
 **No design before you know who it is for, what they come to do, and what good looks like to the person asking.** This holds in every project.
@@ -54,8 +67,8 @@ antislop pictures "lighthouse"                       real pictures, free to use;
 antislop like youtube --for "colour, layout"        photographs a reference and reads its system
 ```
 
-1. *Users and uses.* From the person, the project, its data and reviews. The most frequent use of the most important user is what the design serves.
-2. *References.* Ask, in one message with anything else you need: one to three sites, apps or pictures they like (Apple, Google, YouTube, a rival, anything), and **which part** of each: colour, type, shape, motion, layout or feel. None in mind? Offer three from `antislop use <kind>`, and one from outside their trade. No one to ask? Choose them yourself and say which.
+1. *Users and uses.* From their answers, the project, its data and reviews. The most frequent use of the most important user is what the design serves.
+2. *References.* Each site they named goes into `antislop like`, with **which part** they like: colour, type, shape, motion, layout or feel. None in mind? Offer three from `antislop use <kind>`, and one from outside their trade. No one to ask? Choose them yourself and say which.
 3. *Look at five real ones* for the same use, references included. Open the pictures. What do all of them do? People expect that, so keep it. What does only the best do? What look do they share? Leave that.
 4. *So we will:* three to five decisions that follow.
 
@@ -134,7 +147,24 @@ antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
 
 A clean report is not a good design. A page stripped until nothing fires is tidy and forgotten. Stop when a change would only be different and not better.
 
-## 5. Remember
+## 5. The full checkup
+
+**When the website is complete, and before you say it is, use all of it once.** `look` measures a page; this uses the site:
+
+```
+antislop checkup http://localhost:3000        or the folder of a plain site; --pages 30 for a large one
+```
+
+It opens every page at desktop and phone size and tries every component as a visitor would: points at it, tabs to it, presses it, opens and closes menus and dialogs, sends forms empty, moves sliders, follows links, loads pictures, turns on the dark version. It holds the site against their answers: the pages they asked for, light or dark, colours they hate, and what this kind of site owes its visitors. The report has a picture of each fault, worst first.
+
+1. Open the report's page pictures first, every page, both sizes. Your eyes find what no tool does.
+2. Mend everything under *Mend these*. Then the next list. Something there that is right as it is: say why in the hand-over.
+3. Run it again. A repair often breaks a neighbour. Stop when nothing is left to mend.
+4. Then the four things no machine can do, which the report lists. Do them, or say they were not done.
+
+A component this kind of site needs and does not have is a fault too: add it.
+
+## 6. Remember
 
 ```
 antislop log add --page home --voice … --hue … --composition "own: the agreement itself" --why "…"
@@ -146,7 +176,7 @@ New model, or the output has started to look alike? `antislop calibrate` measure
 
 ## Hand over
 
-What you chose and the one reason, what you checked and what it showed, what is still missing from them. Short. No adjectives about your own work.
+What you chose and the one reason, what the checkup tried and what it showed (pages, parts, what is still open), what is still missing from them. Short. No adjectives about your own work.
 
 ## Read when you need it
 
