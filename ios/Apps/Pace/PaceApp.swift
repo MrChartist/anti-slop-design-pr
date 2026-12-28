@@ -10,9 +10,10 @@ import SwiftUI
                 Tab("Week", systemImage: "calendar", value: 1) { WeekView() }
                 Tab("Ways", systemImage: "point.bottomleft.forward.to.point.topright.scurvepath", value: 2) { WaysView(tab: $tab) }
             }
-            .environment(runner).tint(.clayText)
+            .environment(runner)
             .fullScreenCover(isPresented: Binding { runner.going } set: { if !$0 { runner.stop() } }) { RunningView().environment(runner) }
             .sheet(item: Binding { runner.last } set: { runner.last = $0 }) { RunView(run: $0).environment(runner) }
+            .tint(tab == 0 && !runner.going && runner.last == nil ? .white : .clayText)
         }
     }
 }
@@ -38,7 +39,7 @@ struct ReadyView: View {
             }
             .foregroundStyle(.white).padding(.horizontal, 84).padding(.vertical, 84).dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
-        .environment(\.colorScheme, .dark)
+        .environment(\.colorScheme, .dark).toolbarColorScheme(.dark, for: .tabBar)
         .sensoryFeedback(.selection, trigger: runner.way)
     }
 }
@@ -61,7 +62,7 @@ struct RunningView: View {
                     Text(km((runner.metres / 100).rounded(.down) * 100) + " of " + km(runner.way.metres)).font(.title3).opacity(0.8)
                     Spacer()
                     if ahead != nil { Text("\(n)").font(.system(size: big * 2, weight: .black)).fontWidth(.compressed).monospacedDigit().contentTransition(.numericText()).tightLines(0.22).minimumScaleFactor(0.5).lineLimit(1) }
-                    Text(ahead == nil ? "First time here" : (n == 1 ? "second " : "seconds ") + ((ahead ?? 0) >= 0 ? "ahead" : "behind")).font(.system(size: big * 0.5, weight: .black)).fontWidth(.compressed)
+                    Text(ahead == nil ? "First time here" : (n == 1 ? "second " : "seconds ") + ((ahead ?? 0) >= 0 ? "ahead" : "behind")).font(.system(size: big * 0.5, weight: .black)).fontWidth(.compressed).minimumScaleFactor(0.5).lineLimit(1)
                     if let r = runner.rival { Text("of the you who ran here on \(r.on.formatted(.dateTime.weekday(.wide)))").font(.title3).fixedSize(horizontal: false, vertical: true) }
                     Spacer()
                     feel.animation(calm ? nil : .smooth, value: runner.next)
@@ -87,7 +88,7 @@ struct RunningView: View {
     private var figure: some View {
         VStack(alignment: .leading, spacing: 0) {
             Spacer()
-            VStack(alignment: .leading, spacing: -58) { ForEach(Array(clock(runner.pace).split(separator: ":").enumerated()), id: \.offset) { Text($0.element).font(.system(size: 270, weight: .black)).fontWidth(.compressed).monospacedDigit().minimumScaleFactor(0.3).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading) } }
+            VStack(alignment: .leading, spacing: 8) { ForEach(Array(clock(runner.pace).split(separator: ":").enumerated()), id: \.offset) { Text($0.element).font(.system(size: 270, weight: .black)).fontWidth(.compressed).monospacedDigit().minimumScaleFactor(0.3).lineLimit(1).fixedSize(horizontal: false, vertical: true).frame(height: 206).frame(maxWidth: .infinity, alignment: .leading) } }
             Text("minutes for a kilometre").font(.title3.weight(.semibold)).padding(.top, 10)
             Spacer()
         }
@@ -97,7 +98,7 @@ struct RunningView: View {
     private var paused: some View {
         VStack(alignment: .leading, spacing: 14) {
             Spacer()
-            Text("Breathe").font(.system(size: big * 1.15, weight: .black)).fontWidth(.compressed)
+            Text("Breathe").font(.system(size: big * 1.15, weight: .black)).fontWidth(.compressed).minimumScaleFactor(0.5).lineLimit(1)
             Text("\(km((runner.metres / 100).rounded(.down) * 100)) in \(clock(runner.seconds)). The clock is standing still, and so is \(runner.rival?.on.formatted(.dateTime.weekday(.wide)) ?? "everything else").").font(.title3).fixedSize(horizontal: false, vertical: true)
             Spacer()
             Button { withAnimation(calm ? nil : .smooth) { runner.goOn() } } label: { Text("Go on").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).tint(.white).foregroundStyle(Color.grass)

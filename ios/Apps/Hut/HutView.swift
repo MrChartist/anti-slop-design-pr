@@ -32,7 +32,7 @@ struct HutView: View {
                 }
                 .ignoresSafeArea(edges: .top)
                 .onChange(of: nights.count) { beds = beds.filter { bed in !nights.contains { hut.taken($0).contains(bed) } } }
-                .onAppear { prepare(); if let s = Launch.screen, ["nights", "beds", "pay"].contains(s) { scroll.scrollTo(s == "nights" ? "nights" : "beds", anchor: s == "nights" ? .top : .bottom) } }
+                .onAppear { prepare() }.task { if let s = Launch.screen, ["nights", "beds", "pay"].contains(s) { try? await Task.sleep(for: .seconds(0.8)); scroll.scrollTo(s == "nights" ? "nights" : "beds", anchor: s == "nights" ? .top : .bottom) } }
             }
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Back to the path", systemImage: "xmark", role: .cancel) { dismiss() } } }
             .safeAreaBar(edge: .bottom) { if !nights.isEmpty, !beds.isEmpty { Button { pay = true } label: { Text("Pay \(price(nights))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).padding(.bottom, 6).transition(.move(edge: .bottom).combined(with: .opacity)) } }
@@ -63,7 +63,7 @@ struct HutView: View {
     }
 }
 
-/// A night lies between two days, so nights are what one presses. How many beds are left shows in the moon.
+/// A night lies between two days, so nights are what one presses. Every bed is a mark, and a free one is filled.
 struct Nights: View {
     let hut: Hut
     @Binding var from: Date?
@@ -79,7 +79,7 @@ struct Nights: View {
                         VStack(spacing: 10) {
                             Text(night.formatted(.dateTime.weekday(.abbreviated))).font(.subheadline.weight(.medium))
                             Text(night.formatted(.dateTime.day())).font(.title2.weight(.semibold)).monospacedDigit()
-                            Moon(share: Double(free) / Double(hut.beds)).frame(width: 26, height: 26)
+                            Beds(free: free, all: hut.beds).frame(width: 30, height: 26)
                             Text(free == 0 ? "Full" : "\(free) left").font(.footnote).monospacedDigit()
                         }
                         .frame(width: 66).padding(.vertical, 14).foregroundStyle(on ? AnyShapeStyle(Color(.systemBackground)) : free == 0 ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary)).background(on ? AnyShapeStyle(Color.pine) : AnyShapeStyle(Color(.secondarySystemBackground)), in: .rect(cornerRadius: 18))
@@ -99,15 +99,19 @@ struct Nights: View {
     }
 }
 
-struct Moon: View {
-    let share: Double
+/// One mark for each bed, filled while it is free.
+struct Beds: View {
+    let free: Int
+    let all: Int
     var body: some View {
         Canvas { space, size in
-            let r = size.width / 2 - 1, c = CGPoint(x: size.width / 2, y: size.height / 2), full = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r))
-            space.stroke(full, with: .color(.primary.opacity(0.45)), lineWidth: 1.5)
-            var lit = Path(); lit.addArc(center: c, radius: r, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: false); let w = r * (1 - 2 * share)
-            lit.addCurve(to: CGPoint(x: c.x, y: c.y - r), control1: CGPoint(x: c.x + w * 1.33, y: c.y + r), control2: CGPoint(x: c.x + w * 1.33, y: c.y - r)); if share > 0 { space.fill(lit, with: .foreground) }
+            let across = all > 6 ? 4 : all > 3 ? 3 : all, rows = Int((Double(all) / Double(across)).rounded(.up)), w = min(8, size.width / Double(across) - 2.5), h = min(11, size.height / Double(rows) - 2.5), wide = Double(across) * (w + 2.5) - 2.5, high = Double(rows) * (h + 2.5) - 2.5
+            for i in 0..<all {
+                let box = CGRect(x: (size.width - wide) / 2 + Double(i % across) * (w + 2.5), y: (size.height - high) / 2 + Double(i / across) * (h + 2.5), width: w, height: h).insetBy(dx: 0.7, dy: 0.7), bed = Path(roundedRect: box, cornerRadius: 2)
+                if i < free { space.fill(bed, with: .foreground) }; space.stroke(bed, with: .foreground, lineWidth: 1.4)
+            }
         }
+        .accessibilityHidden(true)
     }
 }
 

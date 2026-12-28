@@ -20,7 +20,7 @@ struct AddView: View {
                     TextField("Dinner 48 with Sam and Noor", text: $text, axis: .vertical).font(.largeTitle.weight(.semibold)).focused($typing).submitLabel(.done)
                     if !text.isEmpty { understood(heard) } else { Text("Use the microphone on the keyboard if you like. It works spoken too.").foregroundStyle(.secondary) }
                     if let trouble { Text(trouble).foregroundStyle(.red) }
-                    ViewThatFits(in: .horizontal) { HStack(spacing: 10) { chips }.fixedSize(); VStack(alignment: .leading, spacing: 10) { chips } }
+                    ViewThatFits(in: .horizontal) { HStack(spacing: 10) { chips(heard) }.fixedSize(); VStack(alignment: .leading, spacing: 10) { chips(heard) } }
                     PhotosPicker(reading ? "Reading the receipt" : "Read it from a photograph of the receipt", selection: $picture, matching: .images).multilineTextAlignment(.leading).disabled(reading)
                 }
                 .padding(.horizontal, 24).frame(maxWidth: .infinity, alignment: .leading)
@@ -36,7 +36,7 @@ struct AddView: View {
         .presentationDetents([.large])
     }
 
-    @ViewBuilder private var chips: some View {
+    @ViewBuilder private func chips(_ heard: Heard) -> some View {
         ForEach(Book.all) { f in
             let on = heard.with.contains(f.id)
             Button(f.id) { if on { text = text.replacing(try! Regex("(?i)( and| with|,)? *\\b\(f.id)\\b"), with: "") } else { text += text.lowercased().contains(" with ") ? " and \(f.id)" : " with \(f.id)" } }

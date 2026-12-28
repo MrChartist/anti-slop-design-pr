@@ -17,7 +17,7 @@ struct StationsView: View {
             .navigationTitle("Stations").toolbarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark", role: .cancel) { dismiss() } } }
         }
-        .presentationDetents([.medium, .large]).tint(nil)
+        .presentationDetents([.medium, .large]).tint(.primary)
     }
 
     private func row(_ station: Station) -> some View {
@@ -53,7 +53,7 @@ struct SleepView: View {
             .navigationTitle("Sleep").toolbarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark", role: .cancel) { dismiss() } } }
         }
-        .presentationDetents([.height(330), .large]).tint(nil)
+        .presentationDetents([.height(330), .large]).tint(.primary)
     }
 }
 
@@ -74,6 +74,6 @@ struct AboutView: View {
             }
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark", role: .cancel) { dismiss() } } }
         }
-        .presentationDetents([.medium, .large]).tint(nil)
+        .presentationDetents([.medium, .large]).tint(.primary)
     }
 }

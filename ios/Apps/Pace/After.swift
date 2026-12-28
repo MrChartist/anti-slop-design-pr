@@ -66,8 +66,18 @@ struct Line: View {
                 let a = Double(i) / Double(n), b = Double(i + 1) / Double(n), k = run.map { r -> Double in let x = a * way.metres / 1000 - 0.5, j = max(0, min(r.splits.count - 1, Int(x.rounded(.down)))), h = min(r.splits.count - 1, j + 1), f = max(0, min(1, x - Double(j))), s = r.splits[j] * (1 - f) + r.splits[h] * f; return max(0, min(1, (s - low) / max(1, high - low))) } ?? 0.3
                 var p = Path(); p.move(to: way.point(a, in: box)); p.addLine(to: way.point(b + 0.0015, in: box)); space.stroke(p, with: .color(.clayText), style: StrokeStyle(lineWidth: 3 + 11 * k, lineCap: .round))
             }
-            for m in way.marks where m.climb || way.marks.count < 4 { let p = way.point(m.at / way.metres, in: box), left = p.x > size.width / 2; space.fill(Path(ellipseIn: CGRect(x: p.x - 4, y: p.y - 4, width: 8, height: 8)), with: .color(Color(.systemBackground))); space.draw(Text(m.what).font(.subheadline.weight(.semibold)), at: CGPoint(x: p.x + (left ? -16 : 16), y: p.y), anchor: left ? .trailing : .leading) }
-            let s = way.point(0, in: box); space.fill(Path(ellipseIn: CGRect(x: s.x - 8, y: s.y - 8, width: 16, height: 16)), with: .color(.primary)); space.draw(Text("Home").font(.subheadline.weight(.semibold)), at: CGPoint(x: s.x, y: s.y + 22))
+            // names stand outside the line, on the first free place; one that finds none is left to the list below
+            let road = (0..<160).map { way.point(Double($0) / 160, in: box) }, mid = CGPoint(x: road.reduce(0) { $0 + $1.x } / 160, y: road.reduce(0) { $0 + $1.y } / 160); var taken: [CGRect] = []
+            func name(_ words: String, at p: CGPoint) {
+                let text = space.resolve(Text(words).font(.subheadline.weight(.semibold))), s = text.measure(in: size), out = atan2(p.y - mid.y, p.x - mid.x)
+                for turn in [0, 0.5, -0.5, 1, -1, 1.5, -1.5] {
+                    let a = out + turn, c = CGPoint(x: p.x + cos(a) * (18 + s.width / 2), y: p.y + sin(a) * (16 + s.height / 2)), room = CGRect(x: c.x - s.width / 2, y: c.y - s.height / 2, width: s.width, height: s.height)
+                    guard CGRect(origin: .zero, size: size).contains(room), !taken.contains(where: { $0.insetBy(dx: -8, dy: -2).intersects(room) }), !road.contains(where: { room.insetBy(dx: -7, dy: -5).contains($0) }) else { continue }
+                    taken.append(room); space.draw(text, in: room); return
+                }
+            }
+            let s = way.point(0, in: box); space.fill(Path(ellipseIn: CGRect(x: s.x - 8, y: s.y - 8, width: 16, height: 16)), with: .color(.primary)); name("Home", at: s)
+            for m in way.marks where m.climb || way.marks.count < 4 { let p = way.point(m.at / way.metres, in: box); space.fill(Path(ellipseIn: CGRect(x: p.x - 4, y: p.y - 4, width: 8, height: 8)), with: .color(Color(.systemBackground))); name(m.what, at: p) }
         }
         .accessibilityLabel("The way seen from above")
     }

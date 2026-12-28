@@ -16,7 +16,7 @@ nonisolated struct Way: Identifiable, Hashable {
 
     /// The way as a closed line, from 0 to 1.
     func point(_ t: Double, in box: CGSize) -> CGPoint {
-        let a = t * 2 * .pi - .pi / 2, r = 1 + shape[1] * sin(2 * a + shape[2]) + shape[3] * sin(3 * a + shape[4]) + shape[5] * cos(5 * a + shape[6]), top = 1 + shape[1] + shape[3] + shape[5], s = min(box.width, box.height) / 2 / top
+        let a = t * 2 * .pi - .pi / 2, r = 1 + shape[1] * sin(2 * a + shape[2]) + shape[3] * sin(3 * a + shape[4]) + shape[5] * cos(5 * a + shape[6]), top = 1 + shape[1] + shape[3] + shape[5], s = min(box.width, box.height) / 2 / top * 0.86
         return CGPoint(x: box.width / 2 + cos(a) * r * s * 1.12, y: box.height / 2 + sin(a) * r * s)
     }
 }

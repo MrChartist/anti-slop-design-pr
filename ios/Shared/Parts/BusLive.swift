@@ -44,7 +44,7 @@ struct BusSign: View {
 }
 
 /// Switches the hall light from Control Centre, the Lock Screen or the Action button.
-nonisolated struct SetHallLight: SetValueIntent {
+struct SetHallLight: SetValueIntent {
     static let title: LocalizedStringResource = "Hall light"
     @Parameter(title: "On") var value: Bool
     init() {}
