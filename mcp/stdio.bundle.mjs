@@ -500,7 +500,7 @@ function siteOf(name2) {
 }
 function tradeText(t2, { land, short } = {}) {
   const l = inOrder(t2, land).map((s) => `  ${s.n}${where(s.c)}  ${s.u}
-      look at: ${s.see}${s.shut ? " (it would not open for our machine, so this is what is known of it: open it yourself)" : ""}`).join("\n");
+      ${s.shut ? "known for" : "look at"}: ${s.see}`).join("\n") + (t2.sites.some((s) => s.shut) ? "\n\n\u201CKnown for\u201D means the site would not open for our machine: nobody looked at it, so open it yourself." : "");
   if (short) return `Who the trade measures itself against (${t2.name.toLowerCase()}):
 ${l}`;
   return `${t2.name}

@@ -161,7 +161,7 @@ bring(JSON.parse($('#world').textContent));
   const show = (t) => {
     for (const b of $$('button', found)) b.ariaPressed = String(b.dataset.trade === t.id);
     const list = el('ol', { className: 'g-sites' });
-    list.append(...inOrder(t, mine).map((s) => { const a = el('a', { href: s.u, target: '_blank', rel: 'noopener' }); a.append(el('b', { textContent: s.n }), el('span', { textContent: s.see }), el('small', { textContent: [s.c === 'world' ? '' : lands.of(s.c), s.shut ? 'as it is known, it would not open for our machine' : ''].filter(Boolean).join(', ') })); return el('li', {}, a); }));
+    list.append(...inOrder(t, mine).map((s) => { const a = el('a', { href: s.u, target: '_blank', rel: 'noopener' }); a.append(el('b', { textContent: s.n }), el('span', { textContent: s.see }), el('small', { textContent: [s.c === 'world' ? '' : lands.of(s.c), s.shut ? 'not seen by us, it is known for this' : ''].filter(Boolean).join(', ') })); return el('li', {}, a); }));
     const take = el('button', { type: 'button', className: 'g-take', textContent: 'Copy the command' }); take.dataset.take = `antislop sites ${t.id}`;
     const side = el('div', { className: 'g-side' }); side.append(say('What their visitors ask', ...t.asks), say('Expected, so keep it', t.all), say('Worth reaching for', t.best), take);
     const both = el('div', { className: 'g-both' }); both.append(list, side); box.replaceChildren(el('h3', { textContent: t.name }), both);

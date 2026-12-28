@@ -60,6 +60,8 @@ const HELP = `antislop <command>
   pictures "mountain lake" real pictures that are free to use, laid out to look at. --from photos|commons|met|chicago|cleveland|nasa
       take <id> --as name     save the large one in ./pictures (or --out dir) with its credit beside it
       cut <file>              cut the subject from its background, so something can pass behind
+      frame <file>            your own photograph: how it is cut on phone and computer, where words can stand and how dark
+                              it has to be under them. --at 70,40 says what matters  --out frame.html draws it
   like <name|url|picture> a reference: photographs it and reads its system; --for "colour, type, shape, motion, layout, feel"
                           says which part to take. Several can each lend one. No name shows them, or what to ask
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
@@ -87,7 +89,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in', 'at'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -178,6 +180,7 @@ const commands = {
   hero() { const n = rest[0]; print(o.json ? (n && n !== 'new' ? hero(n) : HEROES) : !n ? heroesList() : n === 'new' ? makeText() : heroText(hero(n))); },
   buttons() { const n = rest[0]; print(n === 'sheet' ? sheet() : o.json ? (n ? make(n) : MAKES) : n ? buttonText(make(n)) : makesList()); },
   async pictures() {
+    if (rest[0] === 'frame') { if (!rest[1]) throw new Error('Which picture? pictures frame shop.jpg'); const { photo, photoText, photoPage } = await import('./lib/photo.mjs'), p = await photo(rest[1], { at: o.at }); if (o.out) { writeFileSync(o.out, photoPage(p)); console.error(`Look at ${o.out}`); } const { src, ...plain } = p; return print(o.json ? plain : photoText(p)); }
     const { searchPictures, takePicture, cutPicture, picturesText, SOURCES } = await import('./lib/pictures.mjs'), [what, ...more] = rest;
     if (!what) return void print(`antislop pictures "mountain lake" [--from ${Object.keys(SOURCES).join('|')}]\nantislop pictures take <id> --as peak\nantislop pictures cut pictures/peak.jpg\n\nEverything found is public domain or CC0: free to use, change and sell with. The credit is kept anyway.`);
     if (what === 'take') { if (!more[0]) throw new Error('Take which one? Give the id from the search.'); const r = await takePicture(more[0], { as: o.as, to: o.out }); return print(o.json ? r : `Saved ${r.file} (${Math.round(r.size / 1024)} KB). “${r.title}”, ${r.by}. ${r.licence}.\nThe credit is in credits.json beside it. Next: antislop pictures cut ${r.file}`); }

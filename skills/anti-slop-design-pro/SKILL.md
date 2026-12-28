@@ -64,7 +64,7 @@ Show the page when you can; people know what they love when they see it, and rar
 antislop sites "charting platform"  who to study in this trade (330 of them, the world and India), and what to look at in each
 antislop research booking        starts .antislop/research.md, or shows what an earlier page found, with what this kind of page needs
 antislop hero                                       first screens worth making; `hero new`: the steps to one nobody has
-antislop pictures "lighthouse"                       real pictures, free to use; then take, and cut
+antislop pictures "lighthouse"                       real pictures, free to use; then take, and cut. frame <file> fits their own photograph to phone and computer
 antislop like youtube --for "colour, layout"        photographs a reference and reads its system
 ```
 

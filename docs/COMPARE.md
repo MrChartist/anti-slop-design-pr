@@ -57,7 +57,7 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 | | Picking a part in the running app and trying versions of it | **Not here** |
 | [hallmark](https://github.com/Nutlope/hallmark) | A reviewer who did not build it; tokens for Tailwind, shadcn and DTCG | `references/critique.md`; `antislop tokens` |
 | | A test anyone can run | [eval/blind](../eval/blind/) |
-| [taste-skill](https://github.com/Leonxlnx/taste-skill) | Tools for your own photographs; a changelog; releases | Changelog yes. **Releases and photo framing not yet** |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | Tools for your own photographs; a changelog; releases | `antislop pictures frame shop.jpg`: how it is cut on phone and computer, where words can stand, how dark it has to be there. Changelog yes. **No releases yet** |
 | [oil](https://github.com/oil-oil/oil-ui) | Several real versions side by side with the page you have today | `antislop compare` |
 | [ui-craft](https://github.com/educlopez/ui-craft) | A score, and only the new findings | `--since`. No single score: a number invites chasing it |
 | [gesso](https://github.com/Gesso-Build/skills), [unprompted](https://github.com/mocasus/unprompted) | Mending faults by itself | **Not here**, on purpose for now: most of our faults need a decision |

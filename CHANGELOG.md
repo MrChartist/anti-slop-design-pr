@@ -19,6 +19,7 @@ Newest first. Commands, the plugin and the repository kept their old names throu
 - A finished page is read by somebody who has not seen it being made
 - The check after each edit runs in Codex too: `init --parts skill,codex`
 - `checkup` fills in and sends every form, and says when the answer opens where nobody is looking, or when a price loses its name on the phone
+- `pictures frame shop.jpg` fits the person's own photograph to phone and computer: one line of CSS, the side where words can stand, and how dark it has to be under them
 - [eval/blind](eval/blind/): the test of five builders and three judges, for anyone to run
 
 **iPhone apps.** Twelve apps and 106 native parts in SwiftUI for iOS 26, in [ios/](ios/README.md).

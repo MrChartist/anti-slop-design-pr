@@ -43,7 +43,7 @@ const lands = new Intl.DisplayNames(['en'], { type: 'region' }), where = (c) => 
 export const inOrder = (t, land) => (land ? [...t.sites.slice(0, 2), ...t.sites.slice(2).sort((a, b) => (b.c === land) - (a.c === land))] : t.sites);
 const near = (t) => { const ids = NEAR.find((l) => l[0] === t.id)?.slice(1) || [], l = ids.map((id) => trades().find((x) => x.id === id)).filter(Boolean); return l.length ? `\n\nNext door: ${l.map((x) => `${x.name.toLowerCase()} (${x.sites.slice(0, 3).map((s) => s.n).join(', ')}): antislop sites ${x.id}`).join('; ')}` : ''; };
 export function tradeText(t, { land, short } = {}) {
-  const l = inOrder(t, land).map((s) => `  ${s.n}${where(s.c)}  ${s.u}\n      look at: ${s.see}${s.shut ? ' (it would not open for our machine, so this is what is known of it: open it yourself)' : ''}`).join('\n');
+  const l = inOrder(t, land).map((s) => `  ${s.n}${where(s.c)}  ${s.u}\n      ${s.shut ? 'known for' : 'look at'}: ${s.see}`).join('\n') + (t.sites.some((s) => s.shut) ? '\n\n“Known for” means the site would not open for our machine: nobody looked at it, so open it yourself.' : '');
   if (short) return `Who the trade measures itself against (${t.name.toLowerCase()}):\n${l}`;
   return `${t.name}\n\nThe visitor asks: ${t.asks.join(' ')}\nExpected, so keep it: ${t.all}\nWorth reaching for: ${t.best}\n\n${l}${near(t)}\n\nOpen at least three, one of them from outside the first two. Then: antislop like "${t.sites[0].n}" --for layout\nTake how it works, never the name, logo, words or pictures. What they all share is expected; what they all look like is what to leave.`;
 }

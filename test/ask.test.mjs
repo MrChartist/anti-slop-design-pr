@@ -48,3 +48,14 @@ test('a form that is sent must be heard where the person is looking', { skip: !b
   const said = (part) => r.pages[0].wrong.filter((w) => w.kind === 'form' && w.part === part).map((w) => w.what).join(); assert.match(said('Send it quietly'), /says nothing/); assert.match(said('Send it far'), /off the screen/); assert.equal(said('Send it well'), '');
   assert.ok(r.pages[0].wrong.some((w) => /on the phone it says only “€95”; on a computer it says “New tyre €95”/.test(w.what)), 'a price that lost its name on the phone');
 });
+
+test('photo: finds what matters, where words can stand and how dark it has to be there', async () => {
+  const { readPhoto, veilCss } = await import('../skills/anti-slop-design-pro/scripts/lib/photo.mjs');
+  // A pale sky with a dark chequered thing at the lower right.
+  const grid = Array.from({ length: 60 }, (_, y) => Array.from({ length: 90 }, (_, x) => (x > 60 && y > 30 ? ((x + y) % 2 ? [0.1, 0.1, 0.1] : [0.7, 0.4, 0.2]) : [0.8, 0.86, 0.92])));
+  const p = readPhoto(grid, 3000, 2000), of = (id) => p.frames.find((f) => f.id === id);
+  assert.ok(p.focus[0] > 0.7 && p.focus[1] > 0.6, 'it finds the busy thing'); assert.ok(of('phone').pos[0] > 80, 'the phone moves over to it');
+  assert.equal(of('wide').words.side, 'left'); assert.equal(of('wide').words.white, false, 'black words on a pale sky'); assert.equal(veilCss(of('wide').words), '', 'and nothing under them');
+  assert.ok(of('phone').words.side === 'top'); assert.equal(of('wide').soft, false); assert.equal(readPhoto(grid, 800, 533).frames.find((f) => f.id === 'wide').soft, true);
+  assert.deepEqual(readPhoto(grid, 3000, 2000, [0.1, 0.5]).frames.find((f) => f.id === 'phone').pos[0], 0, 'the person’s word counts more than the guess');
+});

@@ -8,13 +8,15 @@ struct TodayView: View {
     @State private var warn = Launch.screen == "warn" || Launch.screen == "refused"
     @ScaledMetric(relativeTo: .largeTitle) private var big = 40.0
     @Environment(\.accessibilityReduceMotion) private var calm
+    /// Very large words need the sand to themselves: the headline names the mark that counts.
+    @Environment(\.dynamicTypeSize) private var type
 
     var body: some View {
         NavigationStack {
             TimelineView(.everyMinute) { moment in
                 let now = Launch.now ?? moment.date, at = store.chosen ?? now, level = store.beach.level(at)
                 ZStack(alignment: .bottom) {
-                    Shore(level: level, sun: store.beach.sun(at), marks: store.beach.marks, range: store.beach.range)
+                    Shore(level: level, sun: store.beach.sun(at), marks: type.isAccessibilitySize ? [] : store.beach.marks, range: store.beach.range)
                     LinearGradient(colors: [.clear, Color(red: 0.01, green: 0.10, blue: 0.20).opacity(0.62)], startPoint: .top, endPoint: .bottom).frame(height: 420).ignoresSafeArea().allowsHitTesting(false)
                     words(at, now, level)
                 }
@@ -24,6 +26,8 @@ struct TodayView: View {
                 .sensoryFeedback(.selection, trigger: store.beach.rising(at))
             }
             .toolbar { bar }
+            // The sand is pale by day, so the clock is black on it; after dark it has to turn.
+            .preferredColorScheme(store.beach.sun(store.chosen ?? Launch.now ?? .now) < 0 ? .dark : nil)
             .toolbarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .tabBar)
             .sheet(isPresented: $warn) { WarnView(beach: store.beach) }
@@ -49,7 +53,7 @@ struct TodayView: View {
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .padding(.horizontal, 24).padding(.bottom, 14)
-        .environment(\.colorScheme, .dark).preferredColorScheme(.dark)
+        .environment(\.colorScheme, .dark)
         .accessibilityElement(children: .combine)
         .accessibilityAdjustableAction { way in store.chosen = at + (way == .increment ? 1800 : -1800) }
         .accessibilityHint("Swipe up or down to move half an hour")
