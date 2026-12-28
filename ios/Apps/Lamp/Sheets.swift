@@ -67,7 +67,7 @@ struct AddView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .padding(.horizontal, 24).sensoryFeedback(.selection, trigger: new.room)
-                TextField("Name", text: $new.name).textFieldStyle(.roundedBorder).font(.title3).submitLabel(.done).padding(.horizontal, 20)
+                TextField("Name", text: $new.name).textFieldStyle(.plain).font(.title3).submitLabel(.done).padding(.horizontal, 18).padding(.vertical, 13).background(.primary.opacity(0.07), in: .rect(cornerRadius: 16, style: .continuous)).padding(.horizontal, 20)
                 Button { home.lamps.append(new); dismiss() } label: { Text("Put it in the \(House.rooms.first { $0.id == new.room }?.name.lowercased() ?? "house")").frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).disabled(new.name.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             .padding(.bottom, 10)

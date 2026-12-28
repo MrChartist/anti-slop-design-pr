@@ -63,13 +63,13 @@ struct BeachView: View {
                         Text(next.map { "until \($0.clock)" } ?? "all day").monospacedDigit()
                     } label: {
                         Text(mark.name)
-                        Label(dry ? "Dry" : "Under water", systemImage: dry ? "figure.walk" : "water.waves").foregroundStyle(dry ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint)).labelStyle(.titleAndIcon)
+                        HStack(spacing: 5) { Image(systemName: dry ? "figure.walk" : "water.waves").accessibilityHidden(true); Text(dry ? "Dry" : "Under water") }.font(.subheadline).foregroundStyle(dry ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
                     }
                 }
             } header: {
                 VStack(alignment: .leading, spacing: 10) {
-                    Photo(beach.picture).scaledToFill().frame(maxWidth: .infinity).frame(height: 330).clipped().accessibilityHidden(true)
-                    Text(beach.about).font(.title3.weight(.medium)).foregroundStyle(.primary).textCase(nil).padding(.horizontal, 20).padding(.vertical, 8)
+                    Color.clear.frame(height: 330).overlay { Photo(beach.picture).scaledToFill() }.clipped().accessibilityHidden(true)
+                    Text(beach.about).font(.title3.weight(.medium)).foregroundStyle(.primary).textCase(nil).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.vertical, 8)
                 }
                 .listRowInsets(EdgeInsets()).padding(.horizontal, -20).padding(.bottom, 6)
             }

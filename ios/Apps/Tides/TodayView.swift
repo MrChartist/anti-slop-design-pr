@@ -25,8 +25,10 @@ struct TodayView: View {
             }
             .toolbar { bar }
             .toolbarTitleDisplayMode(.inline)
+            .toolbarColorScheme(.dark, for: .tabBar)
             .sheet(isPresented: $warn) { WarnView(beach: store.beach) }
         }
+        .tint(.tide)
     }
 
     private func words(_ at: Date, _ now: Date, _ level: Double) -> some View {

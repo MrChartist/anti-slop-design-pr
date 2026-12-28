@@ -64,7 +64,7 @@ struct HouseView: View {
             }
             .padding(.vertical, 6)
         }
-        .scrollIndicators(.hidden)
+        .scrollIndicators(.hidden).scrollClipDisabled()
     }
 
     private func start() {

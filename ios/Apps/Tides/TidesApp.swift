@@ -30,6 +30,7 @@ struct Tabs: View {
             Tab("Week", systemImage: "calendar", value: Store.Tab.week) { WeekView() }
             Tab("Beaches", systemImage: "beach.umbrella", value: Store.Tab.beaches) { BeachesView() }
         }
+        .tint(store.tab == .today ? Color(red: 0.62, green: 0.90, blue: 0.92) : .tide)
         .tabBarMinimizeBehavior(.onScrollDown)
         .onAppear(perform: open)
     }

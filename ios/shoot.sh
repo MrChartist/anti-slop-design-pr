@@ -38,7 +38,7 @@ d=json.load(sys.stdin)['devices'];r=[(k,x) for k,v in d.items() if 'iOS' in k fo
 r.sort(key=lambda t:([int(n) for n in t[0].split('iOS-')[1].split('-')],t[1]['name'].endswith('Pro'),t[1]['name']));print(r[-1][1]['udid'],r[-1][1]['name'],r[-1][0].split('.')[-1])"); echo "On: $DEV"; U=${DEV%% *}
 xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; echo "phone ready in $((SECONDS-T)) s"; xcrun simctl status_bar "$U" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 # Waits until the screen has stopped changing much and is not empty
-look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1" 2>/dev/null || echo 0); [ "$b" -gt 60000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 1.5; done; }
+look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1" 2>/dev/null || echo 0); [ "$b" -gt 90000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 1.5; done; [ "$b" -gt 90000 ] || echo "PALE $(basename "$1") $b"; }
 for X in $UNITS; do A=${X%%:*}; PART=1/1; [[ $X == *:* ]] && PART=${X#*:}; [ -e "$SAID/$A.bad" ] && continue; ID=$(defaults read "$B/$A.app/Info" CFBundleIdentifier); xcrun simctl install "$U" "$B/$A.app" || { echo "NOT INSTALLED $A"; BAD=1; continue; }
   NOW=$(python3 -c "import json;print(json.load(open('Apps/$A/app.json')).get('now','2026-12-28T09:41:00Z'))"); xcrun simctl status_bar "$U" override --time "$(echo "${NOW:11:5}" | sed 's/^0//')"
   python3 -c "
