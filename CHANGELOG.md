@@ -17,6 +17,9 @@ Newest first. Commands, the plugin and the repository kept their old names throu
 - `lint --since origin/main` reports only what a change added; `--as github` puts it beside the code, `--as sarif` in the security tab
 - Two new chapters: charts, and taking the parts into React, Next, Vue, Svelte, Astro, React Native and Flutter
 - A finished page is read by somebody who has not seen it being made
+- The check after each edit runs in Codex too: `init --parts skill,codex`
+- `checkup` fills in and sends every form, and says when the answer opens where nobody is looking, or when a price loses its name on the phone
+- [eval/blind](eval/blind/): the test of five builders and three judges, for anyone to run
 
 **iPhone apps.** Twelve apps and 106 native parts in SwiftUI for iOS 26, in [ios/](ios/README.md).
 

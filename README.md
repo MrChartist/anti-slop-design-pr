@@ -143,7 +143,21 @@ Build those pages plainly, run `calibrate` on the folder, and the deal steers aw
 
 The meters separate well. Of twenty real sites, three are flagged, among them stripe.com and tailwindcss.com, which the default look was copied from. A model told "it must not look AI-generated" scored 0 to 1 on *default* and 12 on *costume*.
 
-The design advice took six rounds, judged blind each time against pages by the same model without the kit. The last three, sixteen verdicts, each round with new subjects:
+**Against the other kits.** Five builders made the same three pages: a landing page, a local shop and a working screen. Three judges used them live without knowing whose was whose. Nine rankings:
+
+| Built with | First | Last | Mean place of 5 |
+|---|---|---|---|
+| **On Purpose** | 5 | 0 | **1.6** |
+| Anthropic's frontend-design | 1 | 0 | 2.4 |
+| no kit | 2 | 0 | 2.7 |
+| UI UX Pro Max | 1 | 1 | 3.4 |
+| taste-skill | 0 | 8 | 4.9 |
+
+![The same landing page, built five times](docs/img/compare-a.jpg)
+
+What each of them does better than we do, and what we changed because of it: [docs/COMPARE.md](docs/COMPARE.md). Run it yourself, or against us: [eval/blind](eval/blind/).
+
+**Against no kit**, six rounds came before. The last three, sixteen verdicts, each round with new subjects:
 
 | | Kit won | Kit lost | Tie |
 |---|---|---|---|
@@ -152,7 +166,7 @@ The design advice took six rounds, judged blind each time against pages by the s
 | Better made | 4 | 6 | 6 |
 | Clearer to a stranger | 11 | 4 | 1 |
 
-It lost earlier rounds outright: the method had been written for an older model and was holding a newer one back, so it was cut by a third and rebuilt around the model's own ideas. Clarity turned round after round four, when the plain facts began to come first. Craft has not: on finish, a page made with the kit is no better than one made without. The judges were AI agents, the sample is small, and the first screens above have not been through a round yet.
+It lost earlier rounds outright: the method had been written for an older model and was holding a newer one back, so it was cut by a third and rebuilt around the model's own ideas. Clarity turned round after round four, when the plain facts began to come first. Finish took until round seven, where the kit led for the first time. The judges were AI agents and the samples are small.
 
 Method, every score, and the limits of this evidence: [eval/RESULTS.md](eval/RESULTS.md).
 
