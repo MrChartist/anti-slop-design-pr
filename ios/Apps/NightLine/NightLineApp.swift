@@ -5,7 +5,7 @@ import SwiftUI
     var body: some Scene { WindowGroup { Tabs().environment(night).tint(.lamp) } }
 }
 
-extension Color {
+nonisolated extension Color {
     static let lamp = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.98, green: 0.82, blue: 0.42, alpha: 1) : UIColor(red: 0.07, green: 0.33, blue: 0.27, alpha: 1) })
     static let street = Color(red: 0.03, green: 0.10, blue: 0.09)
 }

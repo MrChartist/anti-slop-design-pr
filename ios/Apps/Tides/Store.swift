@@ -22,7 +22,7 @@ enum Unit: String, CaseIterable, Identifiable {
     }
 }
 
-extension Date {
+nonisolated extension Date {
     var clock: String { formatted(date: .omitted, time: .shortened) }
     var startOfDay: Date { Calendar.current.startOfDay(for: self) }
 }

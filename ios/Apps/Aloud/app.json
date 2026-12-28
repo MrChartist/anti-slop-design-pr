@@ -1,0 +1,1 @@
+{ "name": "Aloud", "plist": { "UIBackgroundModes": ["audio"] }, "shots": ["rain", "tune", "between", "sea", "train", "crickets", "wind", "car", "stations", "sleep", "about", "tune:big", "stations:dark", "stations:big", "sleep:dark"] }

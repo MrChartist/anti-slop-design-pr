@@ -1,7 +1,7 @@
 import Foundation
 
 /// What a launch argument asks for, so a screen can be opened and photographed by itself: -screen week -now 2026-12-28T09:41:00Z
-enum Launch {
+nonisolated enum Launch {
     static let screen = value("-screen")
     static let now = value("-now").flatMap { try? Date($0, strategy: .iso8601) }
 
@@ -13,4 +13,4 @@ enum Launch {
 }
 
 /// The time, or the one a photograph was asked to show.
-func currentTime() -> Date { Launch.now ?? .now }
+nonisolated func currentTime() -> Date { Launch.now ?? .now }

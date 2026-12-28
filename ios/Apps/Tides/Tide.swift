@@ -33,7 +33,7 @@ nonisolated struct Beach: Identifiable, Hashable {
 }
 
 /// The sea as a sum of the moon's pull and the sun's. A sample: it moves like a real tide, but it is nobody's tide table.
-extension Beach {
+nonisolated extension Beach {
     static let highest = 5.2
 
     func level(_ date: Date) -> Double {

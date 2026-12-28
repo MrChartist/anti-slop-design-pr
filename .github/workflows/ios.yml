@@ -18,8 +18,19 @@ jobs:
           C=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
           if [ "${{ github.event_name }}" = workflow_dispatch ] || echo "$C" | grep -qE '^ios/(Kit/|shoot.sh)|^\.github'; then A=$(ls ios/Apps); else A=$(echo "$C" | sed -n 's#^ios/Apps/\([^/]*\)/.*#\1#p' | sort -u); fi
           echo "apps=$(echo "$A" | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
-  app:
+  # Every app in one go, without a simulator: only whether the code is right
+  read:
     needs: which
+    if: needs.which.outputs.apps != '[]'
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ios }
+      - run: READ_ONLY=1 ios/shoot.sh "$RUNNER_TEMP/shots" $(echo '${{ needs.which.outputs.apps }}' | tr -d '[]",')
+  app:
+    needs: [which, read]
+    # pictures only when every app reads right, so that no Mac is kept busy for nothing
     if: needs.which.outputs.apps != '[]'
     strategy: { fail-fast: false, matrix: { app: '${{ fromJSON(needs.which.outputs.apps) }}' } }
     # the Intel Macs start at once; the others are often all taken
@@ -29,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: ios }
-      - run: ios/shoot.sh "$RUNNER_TEMP/shots" "${{ matrix.app }}"
+      - run: ALREADY_READ=1 ios/shoot.sh "$RUNNER_TEMP/shots" "${{ matrix.app }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-${{ matrix.app }}', path: '${{ runner.temp }}/shots', retention-days: 5 }

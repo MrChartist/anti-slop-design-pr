@@ -6,7 +6,7 @@ import SwiftUI
     var body: some Scene { WindowGroup { Tabs().environment(kitchen).tint(.crust) } }
 }
 
-extension Color {
+nonisolated extension Color {
     static let crust = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.95, green: 0.68, blue: 0.38, alpha: 1) : UIColor(red: 0.60, green: 0.29, blue: 0.06, alpha: 1) })
     static let dough = Color(red: 0.96, green: 0.90, blue: 0.79)
     static let oven = Color(red: 0.17, green: 0.07, blue: 0.03)

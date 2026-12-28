@@ -125,4 +125,4 @@ struct AfterView: View {
     }
 }
 
-extension String { var lowercasedFirst: String { prefix(1).lowercased() + dropFirst() } }
+nonisolated extension String { var lowercasedFirst: String { prefix(1).lowercased() + dropFirst() } }

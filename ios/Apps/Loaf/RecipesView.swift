@@ -45,7 +45,7 @@ struct RecipesView: View {
     }
 }
 
-func spell(_ minutes: Int) -> String { Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide)) }
+nonisolated func spell(_ minutes: Int) -> String { Duration.seconds(minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide)) }
 
 /// What goes in, for as many as are coming, and one button.
 struct RecipeView: View {
