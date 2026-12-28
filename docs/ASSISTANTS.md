@@ -37,6 +37,7 @@ Windsurf is now Devin Desktop: `--for windsurf` means `devin`. `--for vscode` me
 - **One copy of the skill.** It goes where most of the named assistants look, `.agents/skills` or `.claude/skills`, or stays where a copy already is. An assistant that looks only somewhere else gets a short `SKILL.md` there that points at the copy.
 - **Instructions.** A marked block in `AGENTS.md`. Running it again renews the block and touches nothing else.
 - **JSON files** keep all they hold. Only our MCP server and our check are added, once. A file with comments, or one that cannot be read, is left alone, and `init` prints what to put into it.
+- **Helpers for Claude Code.** Four files in `.claude/agents`: one that gathers, one that builds a section, one that checks, one that reads the finished page. A file of yours with the same name is left alone. Every other assistant can give the same work to its own helpers with the text of `antislop plan give`.
 - **Nothing found?** Then it writes the skill for Claude Code, `AGENTS.md` and `antislop.json`, and tells you how to name an assistant.
 - `init --parts skill,agents,cursor,codex,ci,config` works as before.
 
