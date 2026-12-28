@@ -1,8 +1,8 @@
 # What changed
 
-Newest first. Commands, the plugin and the repository kept their old names throughout, so nothing you installed breaks.
+Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop-design-pr/releases): the last one grows when something is mended, the middle one when something is added, the first one only if something you use would break. Commands, the plugin and the repository kept their old names throughout, so nothing you installed breaks.
 
-## 28 December 2026
+## 1.1.0, 28 December 2026
 
 **You are asked first.** `ask` puts the questions that matter before anything is drawn: what kind of website, which trade, who comes, which looks you love and which you hate, how much it moves. `ask --out ask.html` is a page with every look drawn, to click on. `direct` deals only inside your answers.
 

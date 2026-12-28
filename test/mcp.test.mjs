@@ -47,3 +47,11 @@ test('http: the connector, without anything that touches the disk', async () => 
     assert.ok((await fetch(`${url}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: `{"a":"${'x'.repeat(1_200_000)}"}` })).status >= 400);
   } finally { http.close(); http.closeAllConnections(); }
 });
+
+test('one version number everywhere, and the changelog knows it', () => {
+  const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), { version } = JSON.parse(read('package.json'));
+  assert.equal(JSON.parse(read('package-lock.json')).version, version);
+  assert.equal(JSON.parse(read('.claude-plugin/plugin.json')).version, version);
+  for (const f of ['mcp/server.mjs', 'mcp/stdio.bundle.mjs']) assert.match(read(f), new RegExp(`name: ["']anti-slop-design-pro["'], version: ["']${version.replaceAll('.', '\\.')}["']`), f);
+  assert.match(read('CHANGELOG.md'), new RegExp(`^## ${version.replaceAll('.', '\\.')}, `, 'm'));
+});
