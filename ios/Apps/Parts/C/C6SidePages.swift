@@ -11,15 +11,16 @@ struct SidePages<Item: Identifiable, Page: View>: View where Item.ID: Sendable {
     let items: [Item], last: String, tint: Color
     let done: () -> Void
     let page: (Item) -> Page
-    private let edge = 22.0
+    private let edge = 22.0, start: Int
     @State private var at: Double
-    @State private var spot: ScrollPosition
+    @State private var spot = ScrollPosition(idType: Item.ID.self)
+    @State private var opened = false
     @State private var wide = 320.0
     @Environment(\.accessibilityReduceMotion) private var calm
 
     init(_ items: [Item], start: Int = 0, last: String, tint: Color = .accentColor, done: @escaping () -> Void, @ViewBuilder page: @escaping (Item) -> Page) {
-        self.items = items; self.last = last; self.tint = tint; self.done = done; self.page = page
-        _at = State(initialValue: Double(start)); _spot = State(initialValue: start > 0 ? ScrollPosition(id: items[start].id, anchor: .center) : ScrollPosition(idType: Item.ID.self))
+        self.items = items; self.last = last; self.tint = tint; self.done = done; self.page = page; self.start = start
+        _at = State(initialValue: Double(start))
     }
 
     var body: some View {
@@ -36,6 +37,11 @@ struct SidePages<Item: Identifiable, Page: View>: View where Item.ID: Sendable {
         .overlay(alignment: .bottom) { foot.padding(.horizontal, edge + 18).padding(.bottom, 18) }
         .onGeometryChange(for: Double.self) { $0.size.width } action: { wide = $0 - (22 + 18) * 2 }
         .sensoryFeedback(.selection, trigger: Int(at.rounded()))
+        .task { // a place given before the first layout is dropped by the system
+            guard !opened else { return }; opened = true
+            guard start > 0, items.indices.contains(start) else { return }
+            try? await Task.sleep(for: .milliseconds(50)); spot.scrollTo(id: items[start].id, anchor: .center)
+        }
     }
 
     private var foot: some View {

@@ -39,6 +39,19 @@ r.sort(key=lambda t:([int(n) for n in t[0].split('iOS-')[1].split('-')],t[1]['na
 xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; echo "phone ready in $((SECONDS-T)) s"; xcrun simctl status_bar "$U" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 # Waits until the screen has stopped changing much and is not empty
 look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1" 2>/dev/null || echo 0); [ "$b" -gt 90000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 1.5; done; [ "$b" -gt 90000 ] || { echo "PALE $(basename "$1") $b"; return 1; }; }
+# Is this picture the same as an earlier one of this app? A slow machine shows the first screen a while longer, and that stands still too
+twin() { sips -z 104 48 -s format bmp "$1" --out "$SAID/$2.bmp" >/dev/null 2>&1; python3 - "$SAID/$2.bmp" "$SAID/${2%%-*}"-*.bmp <<'PY'
+import sys,os
+def px(f):
+    b=open(f,'rb').read(); return b[int.from_bytes(b[10:14],'little'):], int.from_bytes(b[28:30],'little')//8
+a,n=px(sys.argv[1])
+for f in sys.argv[2:]:
+    if f==sys.argv[1]: continue
+    b,_=px(f)
+    if len(a)==len(b) and sum(abs(i-j) for i,j in zip(a,b))/len(a)*n/3<0.6: print(os.path.basename(f)[:-4]); sys.exit(0)
+sys.exit(1)
+PY
+}
 for X in $UNITS; do A=${X%%:*}; PART=1/1; [[ $X == *:* ]] && PART=${X#*:}; [ -e "$SAID/$A.bad" ] && continue; ID=$(defaults read "$B/$A.app/Info" CFBundleIdentifier); xcrun simctl install "$U" "$B/$A.app" || { echo "NOT INSTALLED $A"; BAD=1; continue; }
   NOW=$(python3 -c "import json;print(json.load(open('Apps/$A/app.json')).get('now','2026-12-28T09:41:00Z'))"); xcrun simctl status_bar "$U" override --time "$(echo "${NOW:11:5}" | sed 's/^0//')"
   xcrun simctl launch "$U" "$ID" </dev/null >/dev/null; sleep 8 # the first start of an app is slow, and the first picture would show the home screen
@@ -48,7 +61,9 @@ s=json.load(open('Apps/$A/app.json')).get('shots',['start']);i,n=map(int,'$PART'
     N="$A-$(echo "$S" | tr ':' '-')"; L=$([[ $S == *:dark* ]] && echo dark || echo light); Z=$([[ $S == *:big* ]] && echo accessibility-large || echo large); [ "$L" = "$OL" ] || xcrun simctl ui "$U" appearance $L </dev/null; [ "$Z" = "$OZ" ] || xcrun simctl ui "$U" content_size $Z </dev/null; OL=$L; OZ=$Z
     xcrun simctl launch --terminate-running-process "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; [[ $S != *:away* ]] || { sleep 5; xcrun simctl launch "$U" com.apple.Preferences </dev/null >/dev/null; }
     # An empty picture is mostly a slow start, so it is taken once more; still empty is a fault to look at
-    look "$OUT/$N.png" || { [[ $S == *:away* ]] || { xcrun simctl launch --terminate-running-process "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; sleep 4; look "$OUT/$N.png"; }; }; sips -Z 1400 -s format jpeg -s formatOptions 82 "$OUT/$N.png" --out "$OUT/$N.jpg" >/dev/null; rm -f "$OUT/$N.png"; pgrep -f "$A.app/$A" >/dev/null && echo "seen $N at $((SECONDS-T))" || echo "CRASHED $N"; done
+    look "$OUT/$N.png" || { [[ $S == *:away* ]] || { xcrun simctl launch --terminate-running-process "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; sleep 4; look "$OUT/$N.png"; }; }
+    if [[ $S != *:away* ]] && twin "$OUT/$N.png" "$N" >/dev/null; then xcrun simctl launch --terminate-running-process "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; sleep 8; look "$OUT/$N.png"; M=$(twin "$OUT/$N.png" "$N") && echo "SAME $N as $M"; fi
+    sips -Z 1400 -s format jpeg -s formatOptions 82 "$OUT/$N.png" --out "$OUT/$N.jpg" >/dev/null; rm -f "$OUT/$N.png"; pgrep -f "$A.app/$A" >/dev/null && echo "seen $N at $((SECONDS-T))" || echo "CRASHED $N"; done
   xcrun simctl uninstall "$U" "$ID" </dev/null; done # or its live activity stays on the next app's pictures
  for X in $UNITS; do A=${X%%:*}; [ -d "$B/${A}Watch.app" ] && [[ $X != *:* || $X == *:1/* ]] || continue; xcrun simctl shutdown "$U"
   WU=$(xcrun simctl list devices available -j | python3 -c "

@@ -75,7 +75,7 @@ struct A9Demo: View {
         A9Day(file: "place-19.webp", title: "Nobody on the beach", text: "Low tide at six. The stones are green on one side only."),
         A9Day(file: "soup.webp", title: "Pumpkin, again", text: "With the end of Monday’s bread, fried in butter."),
     ]
-    @State private var at: String? = ["dark": "buns.webp", "sea": "place-19.webp"][Ask.state ?? ""] ?? "agave.webp"
+    @State private var at: String? = "agave.webp"
     @State private var shaded = Ask.state != "bare"
 
     var body: some View {
@@ -86,6 +86,7 @@ struct A9Demo: View {
             .scrollTargetBehavior(.paging).scrollPosition(id: $at).scrollIndicators(.hidden)
         }
         .ignoresSafeArea().environment(\.colorScheme, .dark)
+        .task { if let day = ["dark": "buns.webp", "sea": "place-19.webp"][Ask.state ?? ""] { try? await Task.sleep(for: .milliseconds(50)); at = day } }
         .toolbar { Toggle("Shade below the words", systemImage: "circle.bottomhalf.filled", isOn: $shaded) }
     }
 
