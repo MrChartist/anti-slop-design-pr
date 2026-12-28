@@ -24,6 +24,10 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **Point at a part of the running page.** `live` puts one key on your own page: click a part, write what should change, or ask for three versions and flip through them in place. It works with a plain page and with a running dev server, by mouse or by keyboard, and never leaves your computer.
 
+**Repairs cost a fraction.** `peek` puts any views of a page on one small picture (`antislop peek page.html desktop phone "phone > Book this"`) in place of ten large ones, and `plan give mend` hands the marked faults to a fresh worker who reads nothing else. Ten repairs on a page of ours cost $1.30 that way.
+
+**One thing is the answer.** `idea.md` now asks for the real thing of the subject that can *be* the figure people came for: an island as long as the hours on it, a price that is the dog. Pages made that way were put first by eight of nine blind judges ([docs/COMPARE.md](docs/COMPARE.md) says what is unfair about that).
+
 **Learned from other kits** ([docs/COMPARE.md](docs/COMPARE.md))
 
 - `tokens tailwind`, `tokens shadcn`, `tokens dtcg`: the same tokens in the form your tools read
@@ -55,7 +59,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 **Parts.** From 387 to 1,006, group by group, and then every one looked at again. 77 were taken out: drawn toys, ideas that another part does better, parts that did not hold. 929 stayed. `npm run test:fit` tries each on a phone, a desk and a 4K screen, light and dark, with long words and with large text.
 
 - Small grey words are readable on raised cards too, in every direction and every hue
-- 33 pictures in the kit are twice as large, so they stay sharp on a 4K screen
+- Nearly every photograph in the kit was fetched again from its source in a larger size, so it stays sharp on a 4K screen; the few that exist only small are shown small
+- A line is called too pale only after a second look where a reader meets it: words that had moved, lay under something or were scrolled away were blamed before
 - `component find` understands what people call things: login, faq, weather, delivery tracking
 
 ## 27 December 2026
