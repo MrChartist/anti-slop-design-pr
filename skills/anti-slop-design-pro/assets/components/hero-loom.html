@@ -1,0 +1,69 @@
+<!--
+id: hero-loom
+title: Two pictures woven into one cloth, that opens for the words
+use: cloth, carpets, cooking or music made of two things; any pair that becomes one
+not: a picture people need to see clearly
+motion: the opening breathes slowly; under the hand the strips move aside and spring back into the weave. Without motion the cloth lies still
+keys: nothing to work here but the links; the picture buttons change the weft and are plain buttons
+picture: three photographs, one for the strips that run down and two or three to choose from for those that run across
+-->
+<style>
+.c-hero-loom{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:44rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-loom header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-loom nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-loom header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-loom nav a:nth-child(n+3){display:none}}
+.c-hero-loom h2{margin:0;font:var(--display-weight) clamp(4.2rem,11.6cqi,10.4rem)/.84 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-loom p{margin:0}
+.c-hero-loom .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-loom .go:active{scale:.96}
+.c-hero-loom :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-loom{--ground:oklch(from var(--accent) .95 .02 80);color:oklch(from var(--accent) .25 .05 20);background:var(--ground)}
+.c-hero-loom canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;touch-action:pan-y}
+.c-hero-loom header{background:var(--ground);box-shadow:0 .5px 0 rgb(0 0 0/.2),0 8px 20px -4px rgb(0 0 0/.4)}
+.c-hero-loom .say{position:absolute;left:8.4%;top:53%;width:45%;translate:0 -47%;pointer-events:none}.c-hero-loom .say>*{pointer-events:auto}.c-hero-loom h2{pointer-events:none!important}.c-hero-loom h2 span{display:block;white-space:nowrap}
+.c-hero-loom .say p{margin:20px 0 20px 4px;max-width:21rem}.c-hero-loom .row{display:flex;align-items:center;gap:20px;margin-left:4px}
+.c-hero-loom .go{background:linear-gradient(rgb(255 255 255/.2),#0000 55%),oklch(from var(--accent) .4 .13 25);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.7)}
+.c-hero-loom fieldset{all:unset;display:flex;gap:8px}.c-hero-loom label{position:relative;width:48px;height:48px;border-radius:50%;cursor:pointer;transition:scale .35s var(--spring)}.c-hero-loom label:active{scale:.92}.c-hero-loom input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-hero-loom label img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;box-shadow:0 1px 2px rgb(0 0 0/.3),0 6px 12px -4px rgb(0 0 0/.5)}.c-hero-loom label:has(:checked) img{box-shadow:0 0 0 3px var(--ground),0 0 0 5.5px oklch(from var(--accent) .4 .13 25)}.c-hero-loom label:has(:focus-visible){outline:3px solid currentColor;outline-offset:8px;border-radius:50%}
+@container (max-width:44rem){.c-hero-loom .say{left:10%;width:80%;top:50%;translate:0 -50%}.c-hero-loom h2{font-size:17.5cqi}.c-hero-loom .say p{margin:14px 0 14px 2px}.c-hero-loom .row{gap:14px;flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.c-hero-loom :is(.go,label){transition:none}}
+</style>
+<section class="c-hero-loom" aria-label="Cross and Down, weavers">
+  <canvas role="img" aria-label="A cloth of wide strips: an autumn wood from above running down, dunes running across"></canvas>
+  <header><b>Cross & Down</b><nav aria-label="Main"><a href="#/cloth">Cloth</a><a href="#/mill">The mill</a><a href="#/samples">Samples</a></nav></header>
+  <div class="say"><h2><span>Two views,</span><span>one cloth</span></h2><p></p><div class="row"><a class="go" href="#/weave">Weave my two</a><fieldset aria-label="What runs across"></fieldset></div></div>
+</section>
+<script type="module">
+/* the strips that run across: name, picture, how to say it, where to look in it */
+const ACROSS = [['Dunes', 'pictures/place-2.webp', 'dunes at noon', .5], ['Surf', 'pictures/sea-1.webp', 'surf on sand', .4], ['Cloud', 'pictures/sky-2.webp', 'a cloud at six', .5]], DOWN = 'pictures/place-11.webp';
+for (const s of document.querySelectorAll('.c-hero-loom')) {
+  const cv = s.querySelector('canvas'), x = cv.getContext('2d'), say = s.querySelector('.say p'), set = s.querySelector('fieldset'), box = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, n = `hero-loom-${Math.random().toString(36).slice(2, 7)}`;
+  set.innerHTML = ACROSS.map(([name, pic], i) => `<label><input type="radio" name="${n}" value="${i}"${i ? '' : ' checked'} aria-label="${name}"><img src="${pic}" alt=""></label>`).join('');
+  let W, H, D, warp, weft, cols, rows, cx, cy, rl, rx, ry, seen = true, due = 0, last = 0, T = 0, hx = 0, hy = 0, push = 0, pv = 0, want = 0;
+  const load = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+  /* A picture becomes cloth: fine threads along the strip, slightly uneven. */
+  const cloth = (img, down, at = .5) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), k = Math.max(W / img.width, H / img.height); g.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) * at, img.width * k, img.height * k); for (let i = 0; i < (down ? W : H); i += 2) { g.fillStyle = i % 4 ? `rgb(0 0 0/${.1 + Math.random() * .12})` : `rgb(255 255 255/${.04 + Math.random() * .1})`; down ? g.fillRect(i, 0, 1, H) : g.fillRect(0, i, W, 1); } for (let i = 0; i < (down ? H : W); i += 3) { g.fillStyle = 'rgb(0 0 0/.07)'; down ? g.fillRect(0, i, W, 1) : g.fillRect(i, 0, 1, H); } return c; };
+  const lens = (t) => (Math.abs(t) >= 1 ? 0 : Math.cos(t * Math.PI / 2) ** .46), part = (v, c, h, end) => (v < c ? v * (c - h) / c : end - (end - v) * (end - c - h) / (end - c));
+  const hand = (a, b, o) => { if (!push) return 0; const dx = a - hx, dy = b - hy, d = Math.exp(-(dx * dx + dy * dy) / 14000); return (o ? dy : dx) * d * push; };
+  const X = (u, y) => { const q = part(u, cx, (u < cx ? rl : rx) * lens((y - cy) / ry), W); return q + hand(q, y, 0); }, Y = (v, a) => { const q = part(v, cy, ry * lens((a - cx) / (a < cx ? rl : rx)), H); return q + hand(a, q, 1); };
+  /* One slice of a strip, from a to b along it, with its light: high in the middle of a crossing, dark where it goes under. */
+  const slice = (down, i, w, a, b, l0, cast) => {
+    const u0 = i * w + 1.5, u1 = u0 + w - 3, f = down ? X : Y, p0 = f(u0, a), p1 = f(u1, a), q0 = f(u0, b), q1 = f(u1, b), len = b - a, wide = Math.max(.5, (p1 - p0 + q1 - q0) / 2), at = down ? [1, 0, (q0 - p0) / len, 1, p0, a] : [1, (q0 - p0) / len, 0, 1, a, p0];
+    x.setTransform(at[0] * D, at[1] * D, at[2] * D, at[3] * D, at[4] * D, at[5] * D); const L = len + .7;
+    if (cast && Math.abs(q0 - p0) + Math.abs(q1 - p1) < len * .5 && wide > w * .62) { x.fillStyle = 'rgb(0 0 0/.2)'; for (const e of [10, 6, 3]) x.fillRect(-e + 2, 0, wide + e * 2 - 2, len); }
+    if (down) x.drawImage(warp, u0, Math.max(0, a), u1 - u0, len, 0, 0, wide, L); else x.drawImage(weft, Math.max(0, a), u0, len, u1 - u0, 0, 0, L, wide + Math.min(5, Math.abs(q0 - p0) / len * 2.4));
+    const bar = (c, o, t) => { x.fillStyle = c; down ? x.fillRect(o, 0, t, L) : x.fillRect(0, o, L, t); }; bar(`rgb(0 0 0/${l0})`, 0, wide); bar('rgb(255 255 255/.28)', 0, 1.4); bar('rgb(0 0 0/.12)', wide * .72, wide * .28); bar('rgb(0 0 0/.34)', wide - 2, 2);
+  };
+  const strip = (down, i) => {
+    const w = down ? W / cols : H / rows, m = (i + .5) * w, other = down ? H / rows : W / cols, count = down ? rows : cols, end = down ? H : W, f = down ? X : Y, g = down ? Y : X; let from = -2;
+    const run = (a, b, dark, cast) => { let bow = 0; for (let j = 0, p = f((i + .5) * w, a); j < 6; j++) { const q = f((i + .5) * w, a + (b - a) * (j + 1) / 6); bow += Math.abs(q - p); p = q; } const k = Math.max(1, Math.ceil(Math.max((b - a) / 16, bow / 4))); for (let j = 0; j < k; j++) slice(down, i, w, a + (b - a) * j / k, a + (b - a) * (j + 1) / k, dark((j + .5) / k), cast); };
+    for (let j = 0; j < count; j++) { const over = (i + j) % 2 === (down ? 0 : 1), mid = (j + .5) * other, c = f(m, mid), a = g(j * other + 1.5, c), b = g((j + 1) * other - 1.5, c), prev = j && !over; if (a > from) run(from, a, (t) => (a - from > 40 ? .1 + .3 * Math.max(0, 1 - (over ? t : 1 - t) * (a - from) / 40) : prev || over ? .3 : .4)); if (over) run(a, b, (t) => .3 * (2 * t - 1) ** 4, down); else if (!down) run(a, b, (t) => .22 + .3 * (2 * t - 1) ** 2); from = Math.max(from, b); }
+    if (from < end) run(from, end + 2, () => .3);
+  };
+  const draw = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); for (let j = 0; j < rows; j++) strip(false, j); for (let i = 0; i < cols; i++) strip(true, i); };
+  const size = () => { W = s.clientWidth; H = s.clientHeight; D = Math.min(1.5, devicePixelRatio); cv.width = W * D; cv.height = H * D; const small = W < 700; cols = small ? 8 : Math.round(W / 78); rows = small ? 10 : 8; const o = s.getBoundingClientRect(), b = box.getBoundingClientRect(); const snap = (v, w) => Math.round(v / w) * w; cx = snap(b.left - o.left + b.width * (small ? .5 : .52), W / cols); cy = snap(b.top - o.top + b.height / 2, H / rows); rl = cx - 5; rx = small ? W - cx - 5 : b.right - o.left + W * .1 - cx; ry = b.height * (small ? .74 : .8); warp = cloth(down, true); pick(); };
+  const pick = () => { const a = +set.querySelector(':checked').value; weft = cloth(pics[a], false, ACROSS[a][3]); draw(); };
+  const tick = (t) => { if (t - last < 28) { due = requestAnimationFrame(tick); return; } let dt = Math.min(.2, (t - last) / 1000); last = t; due = 0; T += dt; for (; dt > 0; dt -= .004) { pv += ((want - push) * 90 - pv * 9) * .004; push += pv * .004; } const r0 = rx, r1 = ry, r2 = rl; rl *= 1 + Math.sin(T * .9) * .01; rx *= 1 + Math.sin(T * .9) * .012; ry *= 1 + Math.sin(T * .9 + .6) * .03; draw(); rx = r0; ry = r1; rl = r2; if (seen) go(); }, go = () => { if (!due && !calm && warp) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top; want = e.target === cv ? .42 : 0; }); for (const k of ['pointerleave', 'pointerup', 'pointercancel']) s.addEventListener(k, (e) => { if (k === 'pointerleave' || e.pointerType !== 'mouse') want = 0; });
+  const tell = () => { const a = ACROSS[set.querySelector(':checked').value]; say.textContent = `An autumn wood runs down, ${a[2]} runs across. Bring us any two pictures.`; cv.ariaLabel = `A cloth of wide strips: an autumn wood from above running down, ${a[2]} running across`; };
+  let down, pics; tell(); Promise.all([load(DOWN), ...ACROSS.map((a) => load(a[1])), document.fonts.ready]).then(([d, ...rest]) => { down = d; pics = rest; new ResizeObserver(() => { if (s.clientWidth !== W) size(); go(); }).observe(s); set.onchange = () => { tell(); pick(); }; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(s);
+}
+</script>

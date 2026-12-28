@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**531 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**544 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -239,6 +239,19 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | H22 | Search and booking |  | finished | `hero-book` |
 | H23 | Portrait and huge name |  | finished | `hero-name` |
 | H24 | Bento first screen |  | finished | `hero-bento` |
+| H25 | Rain on the window | raining, wiped by hand, cleared | finished | `hero-weather` |
+| H26 | Record shelf that turns | ten sleeves, one out at a time | finished | `hero-spine` |
+| H27 | From flower to planet | four pictures, one inside the last | finished | `hero-scale` |
+| H28 | One jug, all day | light from morning to evening | finished | `hero-shadowplay` |
+| H29 | Unfold a weekend | five folded squares, one open | finished | `hero-paper` |
+| H30 | Thick letters among things | turned by hand | finished | `hero-type-room` |
+| H31 | Drawn map, three dives | the map, or one of three photographs | finished | `hero-map-dive` |
+| H32 | Pull the sun down | noon, dusk, moon | finished | `hero-night-day` |
+| H33 | Two pictures, one cloth | dunes, surf or cloud woven in | finished | `hero-loom` |
+| H34 | Fruit, taken apart | on the plate, pulled, laid out | finished | `hero-kitchen` |
+| H35 | Steps that add up | five steps, the price so far | finished | `hero-stairs` |
+| H36 | Heavy glass on a word | pushed or thrown | finished | `hero-lens-word` |
+| H37 | Words around a head | running, held, thrown | finished | `hero-ticker-depth` |
 
 ## AE. Headers
 

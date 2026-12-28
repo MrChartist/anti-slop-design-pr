@@ -1426,6 +1426,712 @@ for (const s of document.querySelectorAll('.c-bento')) {
   const t = () => { const n = new Date(); h[0].textContent = String(n.getHours()).padStart(2, '0'); h[1].textContent = String(n.getMinutes()).padStart(2, '0'); }; t(); setInterval(t, 5000);
 }
 <\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-weather"><div class="g-note"><h3>Rain on the window, and a word written in the mist</h3><p>For a place where the weather is half the reason to go: a hut, an inn, a bath house, a café by the sea.</p><p><b>Not for</b> bad news about the weather, or a page people open in a hurry.</p><p><b>Moves:</b> drops land, hang and run as they do on glass; the hand wipes the mist away and it slowly comes back; scrolling on, or the button, clears the sky. For reduced motion the rain hangs still.</p><button type="button" class="g-take" data-take="antislop component hero-weather">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-weather{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-weather header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-weather nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-weather header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-weather nav a:nth-child(n+3){display:none}}
+.c-hero-weather h2{margin:0;font:var(--display-weight) clamp(4.6rem,18.4cqi,15.5rem)/.83 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-weather p{margin:0}
+.c-hero-weather .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-weather .go:active{scale:.96}
+.c-hero-weather :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-weather{--k:0;color:#fff;background:#000}
+.c-hero-weather>:is(img,canvas,.sun){position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:46% 60%}
+.c-hero-weather>img{filter:brightness(calc(.74 + var(--k)*.42)) saturate(calc(.75 + var(--k)*.55));scale:calc(1.05 - var(--k)*.05)}
+.c-hero-weather .sun{opacity:var(--k);background:radial-gradient(70% 80% at 52% 0,oklch(from var(--accent) .92 .09 80/.6),#0000 70%),linear-gradient(#0000 55%,rgb(0 0 0/.5))}
+.c-hero-weather>canvas{z-index:-1;cursor:grab;touch-action:pan-y}
+.c-hero-weather header{color:#000}
+.c-hero-weather h2{position:absolute;left:clamp(18px,3.2cqi,36px);bottom:8rem;color:rgb(255 255 255/var(--k));pointer-events:none;text-shadow:0 2px 40px rgb(0 0 0/calc(var(--k)*.4))}.c-hero-weather h2 span{display:block;white-space:nowrap}
+.c-hero-weather .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,3cqi,32px);display:flex;align-items:center;gap:14px;pointer-events:none}.c-hero-weather .foot>*{pointer-events:auto}
+.c-hero-weather p{flex:1;max-width:25rem;margin-right:auto;text-shadow:0 1px 10px rgb(0 0 0/.6)}
+.c-hero-weather button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-hero-weather a.go{background:linear-gradient(#fff,oklch(from var(--accent) .93 .015 70));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 28px -8px rgb(0 0 0/.6)}
+@container (max-width:44rem){.c-hero-weather h2{font-size:21.5cqi;bottom:13.4rem}.c-hero-weather .foot{flex-wrap:wrap}.c-hero-weather p{flex:1 1 100%}.c-hero-weather .go{flex:1;padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.c-hero-weather .go{transition:none}}
+</style>
+<section class="c-hero-weather" aria-label="The Upper Hut">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/place-17.webp" alt="A road winding down a brown glen to the water, hills on both sides"><div class="sun"></div><canvas aria-hidden="true"></canvas>
+  <header><b>The Upper Hut</b><nav aria-label="Main"><a href="#/hut">The hut</a><a href="#/path">The path up</a><a href="#/kitchen">Kitchen</a></nav></header>
+  <h2><span>Stay till</span><span>it clears</span></h2>
+  <div class="foot"><p role="status"></p><button type="button" class="go" aria-pressed="false">Let it clear</button><a class="go" href="#/bunk">Keep me a bunk</a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-weather')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), x = cv.getContext('2d'), pic = $('img'), btn = $('button'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, R = Math.random, new2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  let W, H, D, fog, f, mist, hole, rim, drop, runs = [], feet = [], K = 0, goal = 0, on = false, seen = true, last = 0, due = 0, was;
+  const bead = (g, a, b, r) => g.drawImage(drop, a - r, b - r * 1.12, r * 2, r * 2.3);
+  /* A drop is a lens: it holds the whole view upside down. */
+  const make = () => {
+    W = s.clientWidth; H = s.clientHeight; D = Math.min(1.5, devicePixelRatio); cv.width = W * D; cv.height = H * D; const pw = pic.naturalWidth, ph = pic.naturalHeight, z = Math.max(W / pw, H / ph), cover = [(W - pw * z) * .46, (H - ph * z) * .6, pw * z, ph * z];
+    const [tiny, t] = new2(56, 36); t.imageSmoothingQuality = 'high'; t.drawImage(pic, 0, 0, 56, 36);
+    let g; [drop, g] = new2(96, 110); g.beginPath(); g.moveTo(48, 2); g.bezierCurveTo(78, 2, 94, 40, 94, 66); g.bezierCurveTo(94, 94, 72, 108, 48, 108); g.bezierCurveTo(24, 108, 2, 94, 2, 66); g.bezierCurveTo(2, 40, 18, 2, 48, 2); g.clip(); g.save(); g.scale(1, -1); g.drawImage(pic, -20, -118, 136, 126); g.restore();
+    let q = g.createRadialGradient(48, 64, 16, 48, 58, 56); q.addColorStop(0, 'rgb(255 255 255/.1)'); q.addColorStop(.7, 'rgb(0 0 0/.12)'); q.addColorStop(1, 'rgb(0 0 0/.75)'); g.fillStyle = q; g.fillRect(0, 0, 96, 110); g.fillStyle = 'rgb(255 255 255/.9)'; g.beginPath(); g.ellipse(33, 30, 9, 5, -.7, 0, 7); g.fill(); g.fillStyle = 'rgb(255 255 255/.4)'; g.beginPath(); g.ellipse(50, 95, 26, 6, 0, 0, 7); g.fill();
+    [mist, g] = new2(W, H); for (let i = 0; i < 12; i++) { g.globalAlpha = 1 / (i + 1); g.drawImage(tiny, cover[0] + Math.sin(i * 2.4) * 5 * i - 20, cover[1] + Math.cos(i * 2.4) * 5 * i - 20, cover[2] + 40, cover[3] + 40); } g.globalAlpha = 1;
+    q = g.createLinearGradient(0, 0, 0, H); for (const [a, c] of [[0, '255 255 255/.5'], [.5, '232 236 240/.62'], [.74, '205 212 218/.5'], [.84, '90 94 98/.4'], [1, '0 0 0/.5']]) q.addColorStop(a, `rgb(${c})`); g.fillStyle = q; g.fillRect(0, 0, W, H);
+    [fog, f] = new2(W * D, H * D); f.scale(D, D); f.drawImage(mist, 0, 0); f.lineCap = f.lineJoin = 'round';
+    for (let i = 0; i < W * H / 260; i++) bead(f, R() * W, R() * H, .5 + R() ** 3 * 2.4); for (let i = 0; i < W * H / 4200; i++) bead(f, R() * W, 78 + R() * (H - 78), 2.5 + R() ** 3 * 9);
+    let hg, rg; [hole, hg] = new2(W * D, H * D); [rim, rg] = new2(W * D, H * D); feet = []; const o = s.getBoundingClientRect(), h = getComputedStyle($('h2'));
+    for (const c of [hg, rg]) { c.scale(D, D); c.font = `${h.fontWeight} ${h.fontSize} ${h.fontFamily}`; c.letterSpacing = h.letterSpacing; try { c.fontStretch = h.fontStretch === '100%' ? 'normal' : h.fontStretch; } catch { /* older browsers write it plain */ } c.lineJoin = 'round'; }
+    for (const e of s.querySelectorAll('h2 span')) { const b = e.getBoundingClientRect(), m = hg.measureText(e.textContent), X = b.left - o.left, Y = b.top - o.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent; hg.lineWidth = 5; hg.strokeText(e.textContent, X, Y); hg.fillText(e.textContent, X, Y); rg.lineWidth = 7.5; rg.strokeStyle = 'rgb(255 255 255/.75)'; rg.strokeText(e.textContent, X, Y); for (let i = 0; i < 8; i++) feet.push([X + R() * m.width, Y]); }
+    rg.globalCompositeOperation = 'destination-out'; rg.drawImage(hole, 0, 0, W, H); draw();
+  };
+  const draw = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); if (K > .995) return; x.globalAlpha = 1 - K; x.drawImage(fog, 0, 0); x.globalCompositeOperation = 'destination-out'; x.globalAlpha = .94; x.drawImage(hole, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1 - K; x.drawImage(rim, 0, 0); x.scale(D, D); for (const r of runs) bead(x, r.x, r.y, r.r); x.globalAlpha = 1; };
+  const cut = (a, b, c, d, w, o = 1) => { f.globalCompositeOperation = 'destination-out'; f.strokeStyle = `rgb(0 0 0/${o})`; f.lineWidth = w; f.beginPath(); f.moveTo(a, b); f.lineTo(c, d); f.stroke(); f.globalCompositeOperation = 'source-over'; };
+  const run = (a, b, r = 3.5 + R() * 5) => runs.push({ x: a, y: b, r, v: 0, to: 0, stay: R() * .6 });
+  const tick = (now) => {
+    let dt = Math.min(.2, (now - last) / 1000); last = now; due = 0; K += (goal - K) * (calm ? 1 : 1 - Math.exp(-dt * 2.6)); if (Math.abs(goal - K) < .004) K = goal; s.style.setProperty('--k', K.toFixed(3));
+    if (!calm) { if (R() < dt * 5 * (1 - K) && runs.length < W / 40) { const n = R() < .35 && feet[R() * feet.length | 0]; n ? run(...n) : run(R() * W, 80 + R() * H * .5); } if (R() < dt * 40 * (1 - K)) bead(f, R() * W, R() * H, 1 + R() ** 3 * 5); if (R() < dt * 2) { f.globalAlpha = .035; f.drawImage(mist, 0, 0, W, H); f.globalAlpha = 1; }
+      for (const r of runs) { if ((r.stay -= dt) > 0) { r.to = 60 + R() * 260; continue; } if (R() < dt * 1.6) r.stay = R() * .9; r.v += (r.to - r.v) * Math.min(1, dt * 7); const y = r.y + r.v * dt, a = r.x + (R() - .5) * .9; cut(r.x, r.y, a, y, r.r * 1.2, .34); if (R() < dt * 9) bead(f, a + (R() - .5) * r.r, y - r.r * 2.4, r.r * (.2 + R() * .22)); r.x = a; r.y = y; r.r -= dt * .3; } runs = runs.filter((r) => r.y < H + 20 && r.r > 1.6); }
+    draw(); if (seen && ((!calm && K < .995) || K !== goal)) go();
+  }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  const sky = () => { const r = s.getBoundingClientRect(), k = on ? 1 : Math.max(0, Math.min(1, -r.top / r.height * 1.9)); if (k === goal && say.textContent) return; goal = k; const t = k > .6 ? 'And there is the glen. The path down is dry by four.' : 'Rain since breakfast. The stove is lit, there is soup, and nobody is going anywhere.'; if (say.textContent !== t) say.textContent = t; btn.textContent = on ? 'Let it rain' : 'Let it clear'; btn.ariaPressed = String(on); go(); };
+  btn.onclick = () => { on = !on; sky(); }; addEventListener('scroll', sky, { passive: true });
+  s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top]; if (was && f && !e.target.closest('a,button')) { for (let w = 86; w > 30; w -= 7) cut(...was, ...p, w, .2); if (!calm && R() < .14) run(p[0], p[1] + 30); if (calm) draw(); } was = p; }); s.addEventListener('pointerleave', () => { was = null; });
+  let w0; Promise.all([pic.decode().catch(() => {}), document.fonts.ready]).then(() => { new ResizeObserver(() => { if (s.clientWidth !== w0) { w0 = s.clientWidth; make(); sky(); go(); } }).observe(s); }); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && f) go(); }).observe(s);
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-spine"><div class="g-note"><h3>A shelf of records, the one you point at turns to face you</h3><p>For a small catalogue of things with sleeves: records, books, films, notebooks, wine.</p><p><b>Not for</b> more than a dozen, or things nobody would keep on a shelf.</p><p><b>Moves:</b> the record turns on its own corner, spine away and sleeve towards you, while its neighbours make room; half a second. The room takes its colour.</p><button type="button" class="g-take" data-take="antislop component hero-spine">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-spine{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-spine header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-spine nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-spine header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-spine nav a:nth-child(n+3){display:none}}
+.c-hero-spine h2{margin:0;font:var(--display-weight) clamp(2.9rem,5.4cqi,4.8rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-spine p{margin:0}
+.c-hero-spine .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-spine .go:active{scale:.96}
+.c-hero-spine :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-spine{color:#fff;background:oklch(from var(--accent) .27 .07 var(--hue,235));transition:background-color .7s}
+.c-hero-spine::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(75% 85% at 50% -8%,rgb(255 255 255/.34),#0000 70%),linear-gradient(#0000 60%,rgb(0 0 0/.4))}
+.c-hero-spine fieldset{all:unset;position:absolute;inset:auto clamp(14px,3.6cqi,40px) 11.2rem;--t:5.9cqw;--w:min(38cqw,27rem);display:flex;align-items:end;justify-content:center;perspective:1500px;perspective-origin:50% 30%}
+.c-hero-spine .board{position:absolute;inset:auto 0 0;height:11.2rem;z-index:-1;background:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.1) 2px 15px,rgb(0 0 0/.62) 17px,rgb(0 0 0/.3) 44px,rgb(0 0 0/.12))}
+.c-hero-spine label{position:relative;flex:none;width:var(--t);height:var(--w);cursor:pointer;transform-style:preserve-3d;transition:width .6s var(--ease-move),translate .4s var(--spring)}
+.c-hero-spine input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.c-hero-spine label>span{position:absolute;display:block;backface-visibility:hidden;transition:transform .6s var(--ease-move),filter .6s}
+.c-hero-spine .edge{inset:0 auto 0 0;width:var(--t);display:flex!important;align-items:center;justify-content:space-between;writing-mode:vertical-rl;box-sizing:border-box;padding:18px 0;color:oklch(from var(--accent) clamp(.16,(.65 - var(--l))*99,.98) .03 var(--h));transform-origin:100% 50%;border-radius:2px;
+  background:linear-gradient(90deg,rgb(0 0 0/.34),rgb(255 255 255/.24) 12%,#0000 34% 70%,rgb(0 0 0/.3)),oklch(from var(--accent) var(--l) calc(.165 - var(--l)*.11) var(--h));box-shadow:0 8px 14px -4px rgb(0 0 0/.6)}
+.c-hero-spine .edge b{font:var(--display-weight) min(3.9cqw,2.9rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}.c-hero-spine .edge small{font-size:.875rem;font-weight:600}
+.c-hero-spine .face{left:var(--t);bottom:0;width:var(--w);height:var(--w);transform-origin:0 50%;transform:rotateY(90deg);filter:brightness(.4);visibility:hidden;transition:transform .6s var(--ease-move),filter .6s,visibility 0s .6s}.c-hero-spine .face img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0 3px 3px 0}
+.c-hero-spine .face::after{content:"";position:absolute;inset:0;border-radius:0 3px 3px 0;background:linear-gradient(100deg,rgb(255 255 255/.3),rgb(255 255 255/.06) 3%,#0000 40%,rgb(255 255 255/.16) 62%,#0000 74%);box-shadow:inset 0 1px 0 rgb(255 255 255/.4)}
+.c-hero-spine label:has(:checked){width:calc(var(--w)*.93 + var(--t)*.62);z-index:2}
+.c-hero-spine label:has(:checked) .edge{transform:rotateY(-68deg);filter:brightness(.8)}.c-hero-spine label:has(:checked) .face{transform:rotateY(22deg);filter:none;visibility:visible;transition-delay:0s}
+.c-hero-spine label:has(:checked) .edge{left:calc(var(--t)*-.38)}.c-hero-spine label:has(:checked) .face{left:calc(var(--t)*.62)}
+.c-hero-spine label:has(:focus-visible)::after{content:"";position:absolute;inset:-6px;border:3px solid #fff;border-radius:8px}
+.c-hero-spine label:last-child{transform:rotate(4.4deg);transform-origin:0 100%;margin-left:1.6cqi}
+.c-hero-spine .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,30px);display:flex;align-items:end;gap:28px}.c-hero-spine h2{flex:1}.c-hero-spine .foot p{width:16rem}.c-hero-spine .foot b{display:block;font-weight:650}
+.c-hero-spine .go{background:linear-gradient(#fff,oklch(from var(--accent) .9 .03 var(--hue,235)));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.14),0 12px 28px -8px rgb(0 0 0/.7)}
+@media (hover:hover){.c-hero-spine label:not(:has(:checked)):hover{translate:0 -10px}}
+@container (max-width:44rem){.c-hero-spine fieldset{--t:46px;--w:calc(100cqw - 56px);inset:auto 28px 13.2rem;flex-direction:column;align-items:stretch;perspective:900px;perspective-origin:50% 40%}.c-hero-spine .board{height:13.2rem}.c-hero-spine label{width:auto;height:var(--t);transition-property:height}.c-hero-spine label:nth-of-type(n+7){display:none}.c-hero-spine label:last-child{transform:none;margin:0}
+  .c-hero-spine .edge{inset:auto 0 0;width:auto;height:var(--t);writing-mode:initial;padding:0 16px;transform-origin:50% 0;background:linear-gradient(rgb(255 255 255/.3),rgb(255 255 255/.12) 12%,#0000 34% 70%,rgb(0 0 0/.34)),oklch(from var(--accent) var(--l) calc(.165 - var(--l)*.11) var(--h))}.c-hero-spine .edge b{font-size:1.5rem}
+  .c-hero-spine .face{left:0;bottom:var(--t);height:15.4rem;transform-origin:50% 100%;transform:rotateX(90deg)}.c-hero-spine label:has(:checked){width:auto;height:calc(15.9rem + var(--t)*.5)}.c-hero-spine label:has(:checked) .edge{left:0;transform:rotateX(-56deg)}.c-hero-spine label:has(:checked) .edge{height:var(--t);transform-origin:50% 100%}.c-hero-spine label:has(:checked) .face{left:0;bottom:calc(var(--t)*.56);transform:rotateX(24deg)}
+  .c-hero-spine .foot{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.c-hero-spine h2{grid-column:1/-1}.c-hero-spine .foot p{width:auto}}
+@media (max-width:44rem){.c-hero-spine{height:50rem}}
+@media (prefers-reduced-motion:reduce){.c-hero-spine,.c-hero-spine :is(label,label>span,.go){transition:none}}
+</style>
+<section class="c-hero-spine" aria-label="Open Window Records">
+  <header><b>Open Window Records</b><nav aria-label="Main"><a href="#/listen">Listen</a><a href="#/shops">Shops</a><a href="#/basket">Basket</a></nav></header>
+  <div class="board"></div>
+  <fieldset aria-label="Ten records"></fieldset>
+  <div class="foot"><h2>Ten places, on record</h2><p role="status"></p><a class="go" href="#/side-a">Hear side A</a></div>
+</section>
+<script type="module">
+/* name, hue, lightness of the spine, what is on it, picture */
+const RECORDS = [['Low tide', 210, .5, 'Surf from the dune, 22 minutes a side.', '../skills/anti-slop-design-pro/assets/pictures/sea-1.webp'], ['Kelp', 95, .74, 'A microphone in a jar, nine metres down.', '../skills/anti-slop-design-pro/assets/pictures/sea-4.webp'], ['Platform 2', 250, .42, 'One morning of trains, none of them ours.', '../skills/anti-slop-design-pro/assets/pictures/city-3.webp'], ['Above it', 40, .7, 'Wind on a wing. Good for sleeping.', '../skills/anti-slop-design-pro/assets/pictures/sky-1.webp'], ['Pines, mist', 150, .36, 'Drips, mostly, and one cuckoo.', '../skills/anti-slop-design-pro/assets/pictures/green-1.webp'], ['North head', 230, .27, 'A storm, start to finish, on four sides.', '../skills/anti-slop-design-pro/assets/pictures/sky-3.webp'], ['Brick Lane, 6:00', 25, .54, 'Two bicycles and somebody whistling.', '../skills/anti-slop-design-pro/assets/pictures/city-5.webp'], ['Long jetty', 220, .88, 'Planks, water, planks.', '../skills/anti-slop-design-pro/assets/pictures/sea-3.webp'], ['Milky way', 285, .33, 'Very little happens. Play it loud.', '../skills/anti-slop-design-pro/assets/pictures/sky-4.webp'], ['Bench 4', 55, .5, 'A plane, a chisel, and the radio next door.', '../skills/anti-slop-design-pro/assets/pictures/work-2.webp']];
+for (const s of document.querySelectorAll('.c-hero-spine')) {
+  const shelf = s.querySelector('fieldset'), say = s.querySelector('p'), n = `hero-spine-${Math.random().toString(36).slice(2, 7)}`;
+  shelf.innerHTML = RECORDS.map(([name, h, l, , pic], i) => `<label style="--h:${h};--l:${l}"><input type="radio" name="${n}" value="${i}"${i === 5 ? ' checked' : ''} aria-label="${name}"><span class="edge"><b>${name}</b><small>${String(i + 1).padStart(2, '0')}</small></span><span class="face"><img src="${pic}" alt=""></span></label>`).join('');
+  const turn = () => { const [name, h, , what] = RECORDS[shelf.querySelector(':checked').value]; s.style.setProperty('--hue', h); say.innerHTML = `<b>${name}</b>${what}`; }; shelf.addEventListener('change', turn); turn();
+  /* Pointing is enough, once the hand has rested there for a moment. */
+  let wait; shelf.addEventListener('pointerover', (e) => { clearTimeout(wait); const l = e.pointerType === 'mouse' && e.target.closest('label'), i = l?.firstChild; if (i && !i.checked) wait = setTimeout(() => { i.checked = true; turn(); }, 170); }); shelf.addEventListener('pointerleave', () => clearTimeout(wait));
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-scale"><div class="g-note"><h3>From a flower to the planet in one pull</h3><p>For something that is at once very small and very large: seeds, soil, water, maps, a science museum.</p><p><b>Not for</b> four pictures that are not really inside one another.</p><p><b>Moves:</b> every picture shrinks into the place in the next where it belongs, at the speed of the hand; let go and it settles on the nearest one. Scrolling on pulls back too.</p><button type="button" class="g-take" data-take="antislop component hero-scale">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-scale{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-scale header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-scale nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-scale header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-scale nav a:nth-child(n+3){display:none}}
+.c-hero-scale h2{margin:0;font:var(--display-weight) clamp(4.4rem,14cqi,12rem)/.84 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-scale p{margin:0}
+.c-hero-scale .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-scale .go:active{scale:.96}
+.c-hero-scale :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-scale{color:#fff;background:#000}
+.c-hero-scale .stage{position:absolute;inset:0;z-index:-1;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.c-hero-scale .stage:active{cursor:grabbing}
+.c-hero-scale .stage div{position:absolute;inset:0;overflow:hidden;will-change:transform}.c-hero-scale .stage img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.c-hero-scale .stage div:first-child img{height:108%}.c-hero-scale::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.5),#0000 22%),radial-gradient(90% 75% at 8% 104%,rgb(0 0 0/.72),#0000 70%)}
+.c-hero-scale .say{position:absolute;left:clamp(18px,3.2cqi,36px);bottom:clamp(20px,2.8cqi,30px);right:18rem;pointer-events:none}.c-hero-scale h2 span{display:inline-block;white-space:nowrap}
+.c-hero-scale h2 i{font-style:normal;display:inline-block}.c-hero-scale h2 i.in{animation:c-hero-scale-in .4s var(--ease-out)}@keyframes c-hero-scale-in{from{opacity:0;transform:translateY(.22em) scale(.94)}}
+.c-hero-scale .say p{padding-left:4px;margin-top:22px;max-width:27rem;min-height:3em;text-wrap:balance}
+/* The ruler runs under a fixed needle; one step is ten times as far. */
+.c-hero-scale .rule{position:absolute;right:clamp(20px,3.6cqi,40px);top:50%;translate:0 -58%;width:104px;height:20rem;overflow:hidden;border-radius:26px;corner-shape:var(--corner);cursor:ns-resize;touch-action:none;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-hero-scale .rule ol{position:absolute;left:0;top:50%;margin:0;padding:0;list-style:none;will-change:transform;font-size:.875rem;font-weight:600;font-variant-numeric:tabular-nums}
+.c-hero-scale .rule li{position:absolute;left:46px;translate:0 -50%;white-space:nowrap}.c-hero-scale .rule li::before{content:"";position:absolute;left:-32px;top:50%;width:20px;height:2px;border-radius:2px;background:#fff}
+.c-hero-scale .rule li::after{content:"";position:absolute;left:-32px;top:calc(50% + 12px);width:11px;height:54px;background:repeating-linear-gradient(rgb(255 255 255/.6) 0 1px,#0000 1px 13px)}.c-hero-scale .rule li:last-child::after{display:none}
+.c-hero-scale .rule::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 17px);height:34px;box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 -1px 0 rgb(255 255 255/.4);background:rgb(255 255 255/.2)}
+.c-hero-scale .rule:focus-visible{border-radius:26px}
+.c-hero-scale .go{position:absolute;right:clamp(20px,3.6cqi,40px);bottom:clamp(20px,2.8cqi,30px);background:linear-gradient(#fff,oklch(from var(--accent) .93 .02 20));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 28px -8px rgb(0 0 0/.6)}
+@container (max-width:44rem){.c-hero-scale h2{font-size:19.4cqi}.c-hero-scale .say{right:20px;bottom:6.4rem}.c-hero-scale .say p{padding-left:4px;margin-top:14px}.c-hero-scale .go{left:20px;right:20px}.c-hero-scale .rule{top:9.4rem;translate:none;height:15rem;width:92px}.c-hero-scale .rule li{left:40px}.c-hero-scale .rule li::before,.c-hero-scale .rule li::after{left:-28px}}
+@media (prefers-reduced-motion:reduce){.c-hero-scale .go{transition:none}.c-hero-scale h2 i.in{animation:none}}
+</style>
+<section class="c-hero-scale" aria-label="Common Ground">
+  <div class="stage"><div><img src="../skills/anti-slop-design-pro/assets/pictures/earth.webp" alt=""></div><div><img src="../skills/anti-slop-design-pro/assets/pictures/place-12.webp" alt=""></div><div><img src="../skills/anti-slop-design-pro/assets/pictures/poppies.webp" alt=""></div><div><img src="../skills/anti-slop-design-pro/assets/pictures/poppy-close.webp" alt="A red poppy, very near"></div></div>
+  <header><b>Common Ground</b><nav aria-label="Main"><a href="#/fields">Fields</a><a href="#/seed">Seed</a><a href="#/join">Join in</a></nav></header>
+  <div class="say"><h2><span>One <i>flower</i></span></h2><p role="status"></p></div>
+  <div class="rule" role="slider" tabindex="0" aria-orientation="vertical" aria-label="How far away your eye is" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><ol aria-hidden="true"></ol></div>
+  <a class="go" href="#/metre">Look after a square metre</a>
+</section>
+<script type="module">
+/* word, how far the eye is in metres, words, and the spot in this picture where the one before it lies */
+const FAR = [['flower', .12, 'A poppy opens for one day. A bee is expected.'], ['field', 4, 'It stood in one square metre of a meadow nobody had mown.', .55, .4], ['coast', 300, 'The meadow ends at a cliff, and the cliff was shells once.', .15, .5], ['planet', 4e5, 'From here you cannot see the flower. It is still open.', .66, .5]], TEN = 78;
+const far = (m) => (m < 1 ? `${Math.round(m * 100)} cm` : m < 1000 ? `${Math.round(m)} m` : `${Math.round(m / 1000)} km`), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+for (const s of document.querySelectorAll('.c-hero-scale')) {
+  const $ = (q) => s.querySelector(q), stage = $('.stage'), rule = $('.rule'), strip = $('ol'), word = $('h2 i'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, pics = [...stage.children].reverse(), imgs = pics.map((p) => p.firstChild);
+  strip.innerHTML = [...Array(7)].map((_, i) => `<li style="top:${(i - 1) * TEN}px">${far(10 ** (i - 1))}</li>`).join('');
+  let z = 0, v = 0, base = 0, pull = 0, held, due = 0, last = 0, now0 = -1, W, H, S, spots = [];
+  const size = () => { W = stage.clientWidth; H = stage.clientHeight; S = W < 700 ? .26 : .19; spots = FAR.map(([, , , u, w], i) => { const n = imgs[i]; if (!u) { n.style.objectPosition = W < 700 ? '64% 50%' : ''; return; } const k = Math.max(W / n.naturalWidth, H / n.naturalHeight), a = n.naturalWidth * k, b = n.naturalHeight * k, want = W < 700 ? [.5, .4] : [u, w], X = clamp(W * want[0] - a * u, W - a, 0), Y = clamp(H * want[1] - b * w, H - b, 0); n.style.objectPosition = `${a - W > 1 ? X / (W - a) * 100 : 50}% ${b - H > 1 ? Y / (H - b) * 100 : 50}%`; return [(X + a * u) / W - .5, (Y + b * w) / H - .5]; }); draw(); };
+  const draw = () => {
+    const i = Math.min(2, Math.floor(z)), t = z - i, c = spots[i + 1], k = S ** (t - 1), f = c.map((q) => q / (1 - S)), at = [];
+    at[i + 1] = [k, f.map((q) => q - k * q)]; at[i] = [k * S, f.map((q, j) => q + k * (c[j] - q))]; if (i) at[i - 1] = [k * S * S, at[i][1].map((q, j) => q + k * S * spots[i][j])];
+    pics.forEach((p, n) => { const a = at[n]; p.style.visibility = a && !(n === i + 1 && t < .001) ? '' : 'hidden'; if (!a) return; const small = Math.min(1, (1 - Math.min(1, a[0])) * 5), px = 1 / a[0]; p.style.transform = `translate(${a[1][0] * W}px,${a[1][1] * H}px) scale(${a[0]})`; p.style.borderRadius = `${small * 22 * px}px`; p.style.boxShadow = small ? `0 0 0 ${small * 3 * px}px #fff,0 ${12 * px}px ${40 * px}px rgb(0 0 0/${small * .5})` : ''; });
+    const m = Math.exp(Math.log(FAR[i][1]) * (1 - t) + Math.log(FAR[i + 1][1]) * t), n = Math.round(z); strip.style.transform = `translateY(${-Math.log10(m) * TEN}px)`; rule.ariaValueNow = z.toFixed(2); rule.ariaValueText = `${far(m)} away, one ${FAR[n][0]}`;
+    if (n !== now0) { word.textContent = FAR[n][0]; say.textContent = FAR[n][2]; if (now0 >= 0) { word.className = ''; void word.offsetWidth; word.className = 'in'; } now0 = n; }
+  };
+  const tick = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; due = 0; const goal = clamp(base + (3 - base) * pull, 0, 3); if (!held) { if (calm) { z = goal; v = 0; } else for (; dt > 0; dt -= .004) { v += ((goal - z) * 46 - v * 12.5) * .004; z += v * .004; } z = clamp(z, 0, 3); } draw(); if (!held && Math.abs(goal - z) + Math.abs(v) > .002) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  const to = (n) => { base = clamp(n, 0, 3); go(); };
+  for (const el of [stage, rule]) {
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; if (el === rule) { e.preventDefault(); rule.focus({ preventScroll: true }); } held = { x: e.clientX, y: e.clientY, z, t: e.timeStamp, v: 0, far: 0 }; });
+    el.addEventListener('pointermove', (e) => { if (!held) return; const d = el === rule ? (held.y - e.clientY) / 150 : (held.x - e.clientX) / Math.min(420, W * .8); held.far = Math.max(held.far, Math.abs(d)); if (held.far > .015) el.setPointerCapture(e.pointerId); const q = clamp(held.z + d, 0, 3), dt = Math.max(1, e.timeStamp - held.t); held.v = .7 * held.v + .3 * (q - z) / dt * 1000; held.t = e.timeStamp; z = q; draw(); });
+    const up = (e) => { if (!held) return; const { v: q, far: d } = held; held = null; if (d < .015 && e.type === 'pointerup' && el === stage) { const n = Math.round(z), r = n && pics[n - 1].getBoundingClientRect(); return to(n && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom ? n - 1 : n + 1); } v = q; to(Math.round(z + clamp(q * .22, -.9, .9))); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+  rule.addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) to(Math.round(base) + d); else if (e.key === 'Home') to(0); else if (e.key === 'End') to(3); else return; e.preventDefault(); });
+  addEventListener('scroll', () => { const r = s.getBoundingClientRect(), p = clamp(-r.top / r.height * 1.7 - .1, 0, 1); if (p !== pull) { pull = p; go(); } }, { passive: true });
+  Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => new ResizeObserver(size).observe(stage));
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-shadowplay"><div class="g-note"><h3>One thing by a white wall, and the shadows of a day</h3><p>For one quiet made thing: a jug, a lamp, a chair, a scent, a loaf.</p><p><b>Not for</b> a shop with forty things, or a thing that glows by itself.</p><p><b>Moves:</b> leaves sway a little, and the sun follows the hand from morning to evening: the shadows lean, stretch and warm as they would. Leaves hang still for reduced motion.</p><button type="button" class="g-take" data-take="antislop component hero-shadowplay">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-shadowplay{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-shadowplay header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-shadowplay nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-shadowplay header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-shadowplay nav a:nth-child(n+3){display:none}}
+.c-hero-shadowplay h2{margin:0;font:var(--display-weight) clamp(4.6rem,16.4cqi,14rem)/.82 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-shadowplay p{margin:0}
+.c-hero-shadowplay .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-shadowplay .go:active{scale:.96}
+.c-hero-shadowplay :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-shadowplay{--sun:0;--low:.6;--room:oklch(from var(--accent) .93 .012 80);--warm:calc(var(--low)*var(--low));color:oklch(from var(--accent) .3 .02 60);background:var(--room)}
+.c-hero-shadowplay .wall{position:absolute;inset:0 0 21%;z-index:-3;overflow:hidden;background:linear-gradient(oklch(from var(--accent) .9 .012 80),oklch(from var(--accent) .84 .014 75))}
+/* What the window lets in: a slanted patch with the bars of the frame, warm when the sun is low. */
+.c-hero-shadowplay .patch{position:absolute;left:50%;top:-12%;width:112cqi;height:118%;margin-left:-56cqi;transform:translateX(calc(var(--sun)*-9cqi)) skewX(calc(var(--sun)*24deg));filter:blur(5px);--c:oklch(from var(--accent) calc(.995 - var(--warm)*.02) calc(.01 + var(--warm)*.032) 68);
+  background:linear-gradient(90deg,var(--c) 0 23%,#0000 24.4% 25%,var(--c) 26.4% 49%,#0000 50.4% 51%,var(--c) 52.4% 75%,#0000 76.4% 77%,var(--c) 78.4%);-webkit-mask:linear-gradient(#000 45%,#0000 46.6% 47.4%,#000 49% 92%,rgb(0 0 0/.6));mask:linear-gradient(#000 45%,#0000 46.6% 47.4%,#000 49% 92%,rgb(0 0 0/.6))}
+.c-hero-shadowplay svg{position:absolute;overflow:visible;fill:#000;pointer-events:none;translate:calc(var(--sun)*-13cqi) calc(var(--low)*-3cqi)}
+.c-hero-shadowplay svg g{transform-box:view-box;transform-origin:0 0;animation:c-hero-shadowplay-sway 7s ease-in-out infinite alternate}.c-hero-shadowplay svg g:nth-child(2){animation-duration:9.5s;animation-delay:-4s}.c-hero-shadowplay svg g:nth-child(3){animation-duration:11s;animation-delay:-7s}@keyframes c-hero-shadowplay-sway{from{rotate:-2.4deg}to{rotate:2.6deg}}
+.c-hero-shadowplay .a{left:62%;top:-8%;width:50cqi;filter:blur(3.5px);opacity:.23}.c-hero-shadowplay .b{left:-9%;top:-14%;width:58cqi;filter:blur(15px);opacity:.2}
+.c-hero-shadowplay h2{position:absolute;left:clamp(16px,3cqi,34px);top:15.5%;z-index:-2;color:oklch(from var(--accent) .47 .035 50);mix-blend-mode:multiply}.c-hero-shadowplay h2 span{display:block}
+.c-hero-shadowplay .table{position:absolute;inset:79% 0 0;z-index:-2;overflow:hidden;background:linear-gradient(rgb(0 0 0/.2),#0000 3px),linear-gradient(oklch(from var(--accent) .93 .02 74),oklch(from var(--accent) .87 .026 70));box-shadow:0 -1px 0 rgb(255 255 255/.7)}
+.c-hero-shadowplay .jug{--w:clamp(15rem,31cqi,25rem);position:absolute;left:71%;bottom:8.6%;width:var(--w);aspect-ratio:860/877;translate:-50% 0;overflow:hidden}
+.c-hero-shadowplay .jug img{position:absolute;inset:0 auto auto 0;width:300%;max-width:none}.c-hero-shadowplay .jug .gloss{left:-100%;opacity:.7}
+.c-hero-shadowplay .jug .lit{filter:brightness(1.09)}.c-hero-shadowplay .jug .dim{filter:brightness(.55) sepia(.25);-webkit-mask:var(--m);mask:var(--m);--m:linear-gradient(90deg,rgb(0 0 0/calc(var(--sun)*.75)),#0000 20%),linear-gradient(90deg,#0000 13%,rgb(0 0 0/calc(var(--sun)*-.75)) 32%)}
+/* The same jug, black and soft: standing on the wall, and lying on the table between the jug and the wall. */
+.c-hero-shadowplay .cast{--w:clamp(15rem,31cqi,25rem);position:absolute;left:71%;width:var(--w);aspect-ratio:860/877;translate:-50% 0;overflow:hidden;opacity:calc(.24 + var(--low)*.12)}.c-hero-shadowplay .cast img{width:300%;max-width:none;filter:brightness(0)}
+.c-hero-shadowplay .wall .cast{bottom:-13%;filter:blur(calc(4px + var(--low)*3px));transform-origin:50% 100%;transform:translate(calc(var(--sun)*-22cqi),calc((1 - var(--low))*7cqi)) scale(1.08,calc(1.02 + var(--low)*.1)) skewX(calc(var(--sun)*4deg))}
+.c-hero-shadowplay .table .cast{bottom:40.6%;filter:blur(5px);transform-origin:44% 94%;transform:skewX(calc(var(--sun)*58deg)) scaleY(.6)}
+.c-hero-shadowplay .hour{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.6cqi,28px);display:flex;align-items:center;gap:clamp(16px,2.6cqi,30px)}.c-hero-shadowplay .hour p{flex:1;max-width:21rem;margin-right:auto}.c-hero-shadowplay i{font-style:normal}
+.c-hero-shadowplay label{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;font-weight:600}
+.c-hero-shadowplay input{-webkit-appearance:none;appearance:none;width:clamp(9rem,20cqi,15rem);height:44px;margin:0;background:linear-gradient(rgb(0 0 0/.16),rgb(0 0 0/.08)) center/100% 10px no-repeat;border-radius:22px;cursor:grab;clip-path:inset(0 -6px)}
+.c-hero-shadowplay input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 50% 24%,#fff,oklch(from var(--accent) .9 .09 78));box-shadow:0 0 0 .5px rgb(0 0 0/.2),0 4px 10px -2px rgb(0 0 0/.4),0 0 22px oklch(from var(--accent) .88 .12 75)}.c-hero-shadowplay input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:radial-gradient(circle at 50% 24%,#fff,oklch(from var(--accent) .9 .09 78));box-shadow:0 0 0 .5px rgb(0 0 0/.2),0 4px 10px -2px rgb(0 0 0/.4)}
+.c-hero-shadowplay .go{background:linear-gradient(rgb(255 255 255/.16),#0000 60%),oklch(from var(--accent) .33 .035 50);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.36),0 14px 24px -12px rgb(0 0 0/.6)}
+@container (max-width:44rem){.c-hero-shadowplay .hour{flex-wrap:wrap;gap:4px 16px}.c-hero-shadowplay .hour p{flex:1 1 100%;max-width:none}.c-hero-shadowplay i{display:none}.c-hero-shadowplay label{flex:1 1 100%}.c-hero-shadowplay .go{flex:1}.c-hero-shadowplay input{flex:1;width:0;min-width:0}.c-hero-shadowplay .wall{bottom:32%}.c-hero-shadowplay .table{top:68%}.c-hero-shadowplay .jug{bottom:25%;left:54%}.c-hero-shadowplay .cast{left:54%}.c-hero-shadowplay .table .cast{bottom:52%}.c-hero-shadowplay h2{font-size:25cqi;top:13%}.c-hero-shadowplay .a{width:90cqi;left:38%}.c-hero-shadowplay .b{width:100cqi}.c-hero-shadowplay .wall .cast{transform:translate(calc(var(--sun)*-34cqi),calc((1 - var(--low))*12cqi)) scale(1.08,calc(1.02 + var(--low)*.1)) skewX(calc(var(--sun)*4deg))}}
+@media (prefers-reduced-motion:reduce){.c-hero-shadowplay svg g{animation:none}.c-hero-shadowplay .go{transition:none}}
+</style>
+<section class="c-hero-shadowplay" aria-label="Low Kiln">
+  <div class="wall"><div class="patch"></div><div class="cast"><img src="../skills/anti-slop-design-pro/assets/pictures/jug.webp" alt=""></div><svg class="b" viewBox="0 0 600 500" aria-hidden="true"></svg><svg class="a" viewBox="0 0 600 500" aria-hidden="true"></svg></div>
+  <header><b>Low Kiln</b><nav aria-label="Main"><a href="#/pots">Pots</a><a href="#/visit">Visit</a><a href="#/seconds">Seconds</a></nav></header>
+  <h2><span>One jug,</span><span>all day</span></h2>
+  <div class="table"><div class="cast"><img src="../skills/anti-slop-design-pro/assets/pictures/jug.webp" alt=""></div></div>
+  <div class="jug"><img class="lit" src="../skills/anti-slop-design-pro/assets/pictures/jug.webp" alt="A plain white jug on a table by a white wall"><img class="dim" src="../skills/anti-slop-design-pro/assets/pictures/jug.webp" alt=""><img class="gloss" src="../skills/anti-slop-design-pro/assets/pictures/jug.webp" alt=""></div>
+  <div class="hour"><p>White clay, a litre and a bit. <i>Stand it where the sun comes past.</i></p><label><span>16:20</span><input type="range" min="420" max="1200" step="10" value="980" aria-label="Hour of the day"></label><a class="go" href="#/jug">Take it home, €64</a></div>
+</section>
+<script type="module">
+/* A palm frond: a bent rib, and leaves that get shorter towards the tip. */
+const frond = (len, bend, turn) => { let d = '', x = 0, y = 0, a = turn; const n = 17; for (let i = 0; i <= n; i++) { const t = i / n, nx = x + Math.cos(a) * len / n, ny = y + Math.sin(a) * len / n; d += `M${x} ${y}L${nx} ${ny}l2 3L${x + 2} ${y + 4}z`; x = nx; y = ny; a += bend / n; for (const side of [-1, 1]) { const b = a + side * (1.15 - t * .75), l = len * .42 * Math.sin(Math.PI * (.14 + t * .82)) + 14, cx = x + Math.cos(b - side * .2) * l * .5, cy = y + Math.sin(b - side * .2) * l * .5, ex = x + Math.cos(b) * l, ey = y + Math.sin(b) * l + l * .12, px = -Math.sin(b) * l * .075, py = Math.cos(b) * l * .075; d += `M${x} ${y}Q${cx + px} ${cy + py} ${ex} ${ey}Q${cx - px} ${cy - py} ${x} ${y}z`; } } return `<path d="${d.replace(/(\.\d)\d+/g, '$1')}"/>`; };
+for (const s of document.querySelectorAll('.c-hero-shadowplay')) {
+  s.querySelector('.a').innerHTML = [[520, 1, .9], [430, .9, 1.7], [400, -.5, .55]].map(([l, b, t], i) => `<g transform="translate(${380 - i * 30} 0)"><g>${frond(l, b, t)}</g></g>`).join(''); s.querySelector('.b').innerHTML = [[500, .8, .5], [420, .8, 1.2]].map((f) => `<g>${frond(...f)}</g>`).join('');
+  const hour = s.querySelector('input'), out = s.querySelector('label span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = +hour.value, to = at, due = 0, last = 0;
+  const put = () => { const t = Math.round(at / 10) * 10, x = (at - 810) / 390, txt = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; s.style.setProperty('--sun', x.toFixed(4)); s.style.setProperty('--low', (x * x * .85 + .1).toFixed(4)); out.textContent = txt; hour.setAttribute('aria-valuetext', `${txt}, the light comes from the ${x < -.1 ? 'left' : x > .1 ? 'right' : 'middle'}`); };
+  const step = (now) => { at += (to - at) * (calm.matches ? 1 : 1 - Math.exp(-Math.min(.2, (now - last) / 1000) * 7)); last = now; if (Math.abs(to - at) < .5) at = to; put(); due = at === to ? 0 : requestAnimationFrame(step); }, go = (v) => { to = Math.max(420, Math.min(1200, v)); if (!due) { last = performance.now(); due = requestAnimationFrame(step); } };
+  hour.oninput = () => go(+hour.value);
+  s.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || e.buttons || e.target.closest('.hour,header')) return; const r = s.getBoundingClientRect(); go(420 + (e.clientX - r.left) / r.width * 780); hour.value = to; }); put();
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-paper"><div class="g-note"><h3>A folded sheet, big flaps that open on pictures</h3><p>For an invitation to look inside: a weekend away, a programme, a children's book, a set of recipes.</p><p><b>Not for</b> anything needed in a hurry, since half of it is behind paper.</p><p><b>Moves:</b> four flaps lift one after another, turn right over on their folds and lie flat on their neighbours; the open one closes the same way. Without motion they are simply open.</p><button type="button" class="g-take" data-take="antislop component hero-paper">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-paper{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-paper header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-paper nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-paper header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-paper nav a:nth-child(n+3){display:none}}
+.c-hero-paper h2{margin:0;font:var(--display-weight) clamp(3.6rem,10.6cqi,9.4rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-paper p{margin:0}
+.c-hero-paper .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-paper .go:active{scale:.96}
+.c-hero-paper :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-paper{--sheet:oklch(from var(--accent) .96 .018 88);color:oklch(from var(--accent) .25 .04 30);background:var(--sheet)}
+.c-hero-paper{display:grid;grid-template-rows:auto minmax(0,1fr)}.c-hero-paper header{background:linear-gradient(#0000 60%,rgb(0 0 0/.045)),var(--sheet);box-shadow:0 .5px 0 rgb(0 0 0/.2),0 5px 16px rgb(0 0 0/.26)}
+.c-hero-paper :is(.sheet,.fold){display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(4,1fr)}.c-hero-paper .sheet{perspective:1500px;perspective-origin:50% 40%}.c-hero-paper .fold{grid-area:1/1/-1/-1;transform-style:preserve-3d}.c-hero-paper .sq:nth-child(1){grid-area:1/3}.c-hero-paper .sq:nth-child(2){grid-area:1/4}.c-hero-paper .sq:nth-child(3){grid-area:2/2}.c-hero-paper .sq:nth-child(4){grid-area:2/3}.c-hero-paper .sq:nth-child(5){grid-area:2/4}
+.c-hero-paper .words,.c-hero-paper .foot{position:relative;z-index:2;background:linear-gradient(100deg,rgb(255 255 255/.5),#0000 30% 90%,rgb(0 0 0/.05)),var(--sheet);box-shadow:0 0 0 .5px rgb(0 0 0/.12),0 6px 22px rgb(0 0 0/.24)}
+.c-hero-paper .words{grid-area:1/1/2/3;display:grid;align-items:end;padding:0 clamp(18px,3.4cqi,38px) clamp(18px,2.6cqi,30px)}
+.c-hero-paper .foot{grid-area:2/1;display:grid;align-content:space-between;gap:16px;padding:clamp(18px,2.4cqi,28px) clamp(18px,3.4cqi,38px) clamp(20px,2.8cqi,30px)}.c-hero-paper .foot p b{display:block;font-size:1.25rem;line-height:1.2;margin-bottom:6px}
+.c-hero-paper .sq{all:unset;position:relative;background:rgb(0 0 0/.12);cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:#0000}.c-hero-paper .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-hero-paper .sq:not([aria-expanded=true],:hover) img{visibility:hidden;transition:visibility 0s 1s}
+.c-hero-paper .sq::before{content:"";position:absolute;inset:0;z-index:1;box-shadow:inset 0 10px 26px -8px rgb(0 0 0/.6),inset 0 0 14px rgb(0 0 0/.3)}
+.c-hero-paper .f{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;transition:transform .75s var(--ease-move) calc(var(--n)*.1s);pointer-events:none}
+.c-hero-paper .f::before,.c-hero-paper .f::after{content:"";position:absolute;inset:0;clip-path:var(--p);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c-hero-paper .f::before{background:var(--shade),var(--c)}.c-hero-paper .f::after{background:linear-gradient(rgb(255 255 255/.5),#0000),oklch(from var(--c) calc(l*.4 + .56) calc(c*.42) h)}
+.c-hero-paper .t{--n:0;bottom:50%;--p:polygon(-.2% 0,100.2% 0,50% 100.6%);--q:polygon(0 100%,100% 100%,50% 0);--shade:linear-gradient(rgb(255 255 255/.26),rgb(255 255 255/.05));transform-origin:50% 0;transform:rotateX(calc(var(--lift)*1deg))}
+.c-hero-paper .r{--n:1;left:50%;--p:polygon(100% -.2%,100% 100.2%,-.6% 50%);--q:polygon(0 0,0 100%,100% 50%);--shade:linear-gradient(-90deg,rgb(0 0 0/.1),rgb(0 0 0/.02));transform-origin:100% 50%;transform:rotateY(calc(var(--lift)*1deg))}
+.c-hero-paper .b{--n:2;top:50%;--p:polygon(-.2% 100%,100.2% 100%,50% -.6%);--q:polygon(0 0,100% 0,50% 100%);--shade:linear-gradient(0deg,rgb(0 0 0/.24),rgb(0 0 0/.12));transform-origin:50% 100%;transform:rotateX(calc(var(--lift)*-1deg))}
+.c-hero-paper .l{--n:3;right:50%;--p:polygon(0 -.2%,0 100.2%,100.6% 50%);--q:polygon(100% 0,100% 100%,0 50%);--shade:linear-gradient(90deg,rgb(255 255 255/.14),rgb(255 255 255/.02));transform-origin:0 50%;transform:rotateY(calc(var(--lift)*-1deg))}
+.c-hero-paper :is(.t,.b)::after{transform:rotateX(180deg);clip-path:var(--q)}.c-hero-paper :is(.l,.r)::after{transform:rotateY(180deg);clip-path:var(--q)}
+.c-hero-paper .sq{--lift:2}.c-hero-paper .sq[aria-expanded=true]{--lift:175}
+.c-hero-paper .sq>i{position:absolute;inset:0;z-index:3;pointer-events:none}.c-hero-paper .sq:focus-visible{outline:0}.c-hero-paper .sq:focus-visible>i{transform:translateZ(14px);inset:8px;outline:3px solid #000;box-shadow:0 0 0 6px #fff;border-radius:6px}
+@media (hover:hover){.c-hero-paper .sq:not([aria-expanded=true]):hover{--lift:26}}
+.c-hero-paper .go{background:linear-gradient(rgb(255 255 255/.2),#0000 50%),oklch(from var(--accent) .52 .2 28);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 12px 20px -12px rgb(0 0 0/.7);padding:0 18px}
+@container (max-width:44rem){.c-hero-paper .sheet,.c-hero-paper .fold{grid-template:12rem repeat(2,minmax(0,1fr)) auto/repeat(2,1fr)}.c-hero-paper .fold{grid-template-rows:repeat(2,minmax(0,1fr));grid-area:2/1/4/-1}.c-hero-paper .sq:nth-child(n){grid-area:auto}.c-hero-paper .foot{grid-area:4/1/5/-1;grid-template-columns:1fr auto;align-items:center}.c-hero-paper h2{font-size:18.6cqi}.c-hero-paper .sq:nth-child(5){display:none}}
+@media (prefers-reduced-motion:reduce){.c-hero-paper :is(.f,.go){transition:none}}
+</style>
+<section class="c-hero-paper" aria-label="Fold and Go">
+  <header><b>Fold & Go</b><nav aria-label="Main"><a href="#/weekends">Weekends</a><a href="#/trains">Trains</a></nav></header>
+  <div class="sheet"><div class="fold">
+    <button type="button" class="sq" style="--a:.64 .2 30;--b:.83 .16 82" data-name="A brick lane" data-what="Two nights over a bakery. You will wake at five, and not mind."><img src="../skills/anti-slop-design-pro/assets/pictures/city-5.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.46 .15 262;--b:.8 .09 350" data-name="The long beach" data-what="Two nights, one towel each. The tide does the rest."><img src="../skills/anti-slop-design-pro/assets/pictures/sea-2.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.5 .11 160;--b:.64 .2 30" data-name="Roofs and vines" data-what="Three nights up a hill, with a terrace nobody has swept."><img src="../skills/anti-slop-design-pro/assets/pictures/place-21.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.83 .16 82;--b:.46 .15 262" data-name="Morning at the bakery" data-what="One night only. You get an apron, and what you bake."><img src="../skills/anti-slop-design-pro/assets/pictures/food-2.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.8 .09 350;--b:.5 .11 160" data-name="The bridge in fog" data-what="Two nights in the city. On Sunday it may be there."><img src="../skills/anti-slop-design-pro/assets/pictures/place-20.webp" alt=""></button>
+  </div>
+    <div class="words"><h2>Unfold a weekend</h2></div>
+    <div class="foot"><p role="status"></p><a class="go" href="#/go">Pack for this one</a></div>
+  </div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-paper')) {
+  const all = [...s.querySelectorAll('.sq')], say = s.querySelector('p');
+  for (const b of all) { b.ariaLabel = b.dataset.name; b.insertAdjacentHTML('beforeend', `${['t', 'r', 'b', 'l'].map((c, i) => `<span class="f ${c}" style="--c:oklch(from var(--accent) var(--${i % 2 ? 'b' : 'a'}))"></span>`).join('')}<i></i>`); }
+  const open = (b) => { for (const o of all) o.ariaExpanded = String(o === b); say.innerHTML = b ? `<b>${b.dataset.name}</b>${b.dataset.what}` : '<b>Weekends, folded</b>Lift any corner.'; };
+  for (const b of all) b.onclick = () => open(b.ariaExpanded === 'true' ? null : b);
+  open(null); setTimeout(() => all.some((b) => b.ariaExpanded === 'true') || open(all[1]), 500);
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-type-room"><div class="g-note"><h3>One word as thick letters in a room, with things around them</h3><p>For a place full of objects: a prop store, a theatre, a workshop, a fair, a toy shop.</p><p><b>Not for</b> more than one short word, six letters at the most.</p><p><b>Moves:</b> drag and you walk round the word; the sides catch or lose the light, things pass in front of and behind the letters, and it swings on a little when let go.</p><button type="button" class="g-take" data-take="antislop component hero-type-room">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-type-room{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-type-room header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-type-room nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-type-room header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-type-room nav a:nth-child(n+3){display:none}}
+.c-hero-type-room h2{margin:0;font:var(--display-weight) 1em/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-type-room p{margin:0}
+.c-hero-type-room .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-type-room .go:active{scale:.96}
+.c-hero-type-room :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-type-room{--yaw:-26;color:#fff;background:radial-gradient(60% 46% at 42% 30%,oklch(from var(--accent) .62 .085 205),#0000),linear-gradient(oklch(from var(--accent) .43 .07 210) 40%,oklch(from var(--accent) .5 .078 205) 66%,oklch(from var(--accent) .36 .065 215))}
+.c-hero-type-room .room{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 26%;cursor:grab;touch-action:pan-y;font-size:clamp(7.4rem,26cqi,23rem)}.c-hero-type-room .room:active{cursor:grabbing}.c-hero-type-room .room:focus-visible{outline-offset:-8px}
+.c-hero-type-room .world,.c-hero-type-room .word{position:absolute;left:50%;top:61%;width:0;height:0;transform-style:preserve-3d}.c-hero-type-room .world{transform:rotateX(-10deg) rotateY(calc(var(--yaw)*1deg))}.c-hero-type-room .word{left:0;top:0}
+/* The word is many thin slices, so it has the thickness of the letters and not of a box. */
+.c-hero-type-room .word>*{position:absolute;left:0;bottom:0;margin:0;white-space:nowrap;line-height:.74;translate:-50% 0;transform:translateZ(calc(var(--z)*1px));color:oklch(from var(--accent) calc(var(--side,.6) - var(--d)*.16) .135 calc(74 - var(--d)*14));user-select:none;-webkit-user-select:none;font:var(--display-weight) 1em/.74 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+@supports (text-box:trim-both cap alphabetic){.c-hero-type-room .word>*{line-height:1;text-box:trim-both cap alphabetic}}
+.c-hero-type-room .word h2{color:oklch(from var(--accent) calc(.9 + var(--yaw)*.0004) .155 88)}
+.c-hero-type-room .word .floor{color:#000;transform:rotateX(90deg) skewX(-24deg) scaleY(.8);transform-origin:50% 100%;filter:blur(.05em);opacity:.42}
+.c-hero-type-room .thing{position:absolute;bottom:0;transform-style:preserve-3d;transform:translate3d(var(--x),0,var(--at)) rotateY(calc(var(--yaw)*-1deg))}.c-hero-type-room .thing img{position:absolute;bottom:0;height:var(--h);width:auto;max-width:none;translate:-50% var(--y,0);pointer-events:none;filter:brightness(var(--b,1))}
+.c-hero-type-room .thing::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--h)*var(--r,.8));height:calc(var(--h)*.3);translate:-50% 50%;background:radial-gradient(closest-side,rgb(0 0 0/.6),rgb(0 0 0/.24) 55%,#0000);filter:blur(4px)}
+.c-hero-type-room .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:flex;align-items:end;justify-content:space-between;gap:20px;pointer-events:none}.c-hero-type-room .foot p{max-width:24rem}
+.c-hero-type-room .go{pointer-events:auto;background:linear-gradient(rgb(255 255 255/.4),#0000 50%),oklch(from var(--accent) .87 .16 88);color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.16),0 14px 28px -10px rgb(0 0 0/.7)}
+@container (max-width:44rem){.c-hero-type-room .room{font-size:34cqi}.c-hero-type-room .world{top:54%}.c-hero-type-room .foot{display:grid;justify-content:stretch}}
+@media (prefers-reduced-motion:reduce){.c-hero-type-room .go{transition:none}}
+</style>
+<section class="c-hero-type-room" aria-label="The Prop Store">
+  <div class="room" role="slider" tabindex="0" aria-label="Walk round the word" aria-valuemin="-62" aria-valuemax="62" aria-valuenow="-26"><div class="world">
+    <div class="thing" style="--x:-.86em;--at:-.7em;--h:1.22em;--b:.72;--r:.5"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-1.webp" alt="A violin"></div>
+    <div class="thing" style="--x:.56em;--at:-.8em;--h:1.14em;--b:.74;--r:.6"><img src="../skills/anti-slop-design-pro/assets/pictures/vase.webp" alt="A pink glass vase"></div>
+    <div class="word"></div>
+    <div class="thing" style="--x:1.6em;--at:.3em;--h:.72em;--r:.7"><img src="../skills/anti-slop-design-pro/assets/pictures/chair.webp" alt="A green velvet armchair with gilt rope"></div>
+    <div class="thing" style="--x:-1.3em;--at:.66em;--h:.44em;--r:1.3"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-9.webp" alt="A painted teapot"></div>
+    <div class="thing" style="--x:.22em;--at:.95em;--h:.4em;--r:1"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-6.webp" alt="A steel helmet"></div>
+  </div></div>
+  <header><b>The Prop Store</b><nav aria-label="Main"><a href="#/things">Things</a><a href="#/prices">Prices</a><a href="#/van">The van</a></nav></header>
+  <div class="foot"><p>Everything here has been on a stage. Walk round it, then take it home for a night.</p><a class="go" href="#/hire">Hire the chair, €14</a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-type-room')) {
+  const room = s.querySelector('.room'), word = s.querySelector('.word'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, END = 62, N = 26; let yaw = calm ? -26 : -58, v = 0, to = -26, held, due = 0, last = 0;
+  const slices = () => { const deep = parseFloat(getComputedStyle(room).fontSize) * .2; word.innerHTML = `<span class="floor" aria-hidden="true">PROPS</span>${[...Array(N)].map((_, i) => `<span aria-hidden="true" style="--z:${(-deep / 2 + deep * i / N).toFixed(1)};--d:${(1 - i / N).toFixed(2)}">PROPS</span>`).join('')}<h2 style="--z:${deep / 2}">PROPS</h2>`; };
+  const draw = () => { s.style.setProperty('--yaw', yaw.toFixed(2)); s.style.setProperty('--side', (.6 - yaw / END * .17).toFixed(3)); room.ariaValueNow = Math.round(yaw); room.ariaValueText = Math.abs(yaw) < 4 ? 'in front' : `${Math.abs(Math.round(yaw))} degrees to the ${yaw < 0 ? 'right' : 'left'}`; };
+  const tick = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; due = 0; if (held) return; if (calm) { if (to !== null) yaw = to; v = 0; } else for (; dt > 0; dt -= .004) { const goal = to ?? (Math.abs(yaw) > END ? Math.sign(yaw) * END : null); v += (goal === null ? -v * 2.6 : (goal - yaw) * 60 - v * 13) * .004; yaw += v * .004; } draw(); if (Math.abs(v) > .15 || (to !== null && Math.abs(to - yaw) > .1)) go(); };
+  const go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  room.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.pointerType === 'mouse') { e.preventDefault(); room.focus({ preventScroll: true }); } room.setPointerCapture(e.pointerId); held = { x: e.clientX, yaw, t: e.timeStamp }; v = 0; });
+  room.addEventListener('pointermove', (e) => { if (!held) return; let q = held.yaw + (e.clientX - held.x) / s.clientWidth * 110; if (Math.abs(q) > END) q = Math.sign(q) * (END + (Math.abs(q) - END) * .3); v = .6 * v + .4 * (q - yaw) / Math.max(1, e.timeStamp - held.t) * 1000; held.t = e.timeStamp; yaw = q; draw(); });
+  for (const n of ['pointerup', 'pointercancel']) room.addEventListener(n, () => { if (held) { held = null; to = null; go(); } });
+  room.addEventListener('keydown', (e) => { const d = { ArrowLeft: -12, ArrowDown: -12, ArrowRight: 12, ArrowUp: 12 }[e.key]; if (d) to = Math.max(-END, Math.min(END, Math.round(to ?? yaw) + d)); else if (e.key === 'Home') to = -END; else if (e.key === 'End') to = END; else return; e.preventDefault(); go(); });
+  let w0; document.fonts.ready.then(() => new ResizeObserver(() => { if (s.clientWidth !== w0) { w0 = s.clientWidth; slices(); draw(); go(); } }).observe(s));
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-map-dive"><div class="g-note"><h3>A drawn map with three places, and a dive into each</h3><p>For places people have to choose between: walks, huts, beaches, branches, schools.</p><p><b>Not for</b> finding one's way, or more than five places.</p><p><b>Moves:</b> the map rushes up around the pin and the photograph opens out of it,.</p><button type="button" class="g-take" data-take="antislop component hero-map-dive">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-map-dive{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-map-dive header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-map-dive nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-map-dive header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-map-dive nav a:nth-child(n+3){display:none}}
+.c-hero-map-dive h2{margin:0;font:var(--display-weight) clamp(3.6rem,10.4cqi,9.4rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-map-dive p{margin:0}
+.c-hero-map-dive .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-map-dive .go:active{scale:.96}
+.c-hero-map-dive :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-map-dive{--ink:oklch(from var(--accent) .27 .045 215);color:var(--ink);background:oklch(from var(--accent) .8 .045 215)}
+.c-hero-map-dive .map{position:absolute;inset:0;z-index:-2;transition:transform 1s var(--ease-move)}.c-hero-map-dive canvas{width:100%;height:100%;display:block}
+.c-hero-map-dive .map em{position:absolute;font:italic 500 1.0625rem/1.1 var(--font-body);letter-spacing:.22em;color:oklch(from var(--accent) .4 .06 220);translate:-50% -50%;text-align:center}.c-hero-map-dive .sea1{left:23%;top:27%}.c-hero-map-dive .hill{left:88%;top:14%;rotate:-10deg}
+.c-hero-map-dive .photo{position:absolute;inset:0;z-index:-1;overflow:hidden;clip-path:circle(var(--lens) at var(--px) var(--py));transition:clip-path 1s var(--ease-move);--lens:2.5rem}.c-hero-map-dive .photo img{width:100%;height:100%;object-fit:cover;transform:translate(var(--tx),var(--ty)) scale(.2);transform-origin:0 0;transition:transform 1s var(--ease-move)}
+.c-hero-map-dive .photo::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s;background:linear-gradient(rgb(0 0 0/.42),#0000 24%),radial-gradient(90% 80% at 6% 104%,rgb(0 0 0/.72),#0000 72%)}.c-hero-map-dive .photo.on{clip-path:circle(150% at var(--px) var(--py));z-index:0}.c-hero-map-dive .photo.on img{transform:none}.c-hero-map-dive .photo.on::after{opacity:1}
+.c-hero-map-dive .pin{all:unset;position:absolute;left:var(--px);top:var(--py);width:5rem;height:5rem;translate:-50% -50%;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 4px #fff,inset 0 3px 8px 2px rgb(0 0 0/.4),0 14px 26px -4px rgb(0 0 0/.5);transition:scale .4s var(--spring),opacity .3s}
+.c-hero-map-dive .pin b{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;white-space:nowrap;padding:5px 12px;border-radius:99px;background:#fff;font-weight:650;font-size:1rem;box-shadow:0 2px 8px -2px rgb(0 0 0/.4)}
+.c-hero-map-dive .pin::before{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 2px #fff;opacity:0;animation:c-hero-map-dive-lit 4.5s calc(var(--n)*1.5s) var(--ease-out) infinite}@keyframes c-hero-map-dive-lit{0%{opacity:.9}34%,to{opacity:0;scale:1.7}}
+.c-hero-map-dive .pin:focus-visible{outline:3px solid var(--ink);outline-offset:4px}@media (hover:hover){.c-hero-map-dive .pin:hover{scale:1.08}}
+.c-hero-map-dive :is(.say,.acts){position:absolute;bottom:clamp(20px,2.8cqi,32px);z-index:2}.c-hero-map-dive .say{left:clamp(18px,3.2cqi,36px);pointer-events:none}.c-hero-map-dive h2 span{display:block}.c-hero-map-dive .say p{max-width:25rem;margin:18px 0 0 4px}
+.c-hero-map-dive .acts{right:clamp(20px,3.6cqi,40px);display:flex;gap:12px}.c-hero-map-dive .acts button{border:0;font:inherit;font-weight:600;cursor:pointer;color:#fff;background:rgb(0 0 0/.4);box-shadow:inset 0 0 0 1px rgb(255 255 255/.5)}.c-hero-map-dive [hidden]{display:none!important}
+.c-hero-map-dive a.go{background:linear-gradient(rgb(255 255 255/.2),#0000 55%),var(--ink);color:#fff;box-shadow:0 14px 24px -12px rgb(0 0 0/.7)}
+.c-hero-map-dive.in{color:#fff}.c-hero-map-dive.in a.go{background:#fff;color:#000}.c-hero-map-dive.in .map{transform:scale(3.4)}.c-hero-map-dive.in .pin{opacity:0;visibility:hidden}
+@container (max-width:44rem){.c-hero-map-dive h2{font-size:17cqi}.c-hero-map-dive .say{right:20px;bottom:6.2rem}.c-hero-map-dive .acts{left:20px}.c-hero-map-dive .go{flex:1;padding:0 12px}.c-hero-map-dive .sea1{display:none}.c-hero-map-dive .hill{left:80%;top:15%}}
+@media (prefers-reduced-motion:reduce){.c-hero-map-dive :is(.map,.photo,.photo img,.photo::after,.pin,.go){transition:none}.c-hero-map-dive .pin::before{animation:none}}
+</style>
+<section class="c-hero-map-dive" aria-label="Off the road">
+  <div class="map" aria-hidden="true"><canvas></canvas><em class="sea1">Quiet<br>Sound</em><em class="hill">Long Fell</em></div>
+  <header><b>Off the Road</b><nav aria-label="Main"><a href="#/walks">Walks</a><a href="#/maps">Paper maps</a><a href="#/about">Who draws them</a></nav></header>
+  <div class="say"><h2></h2><p role="status"></p></div>
+  <div class="acts"><button type="button" class="go" hidden>Back to the map</button><a class="go" href="#/map"></a></div>
+</section>
+<script type="module">
+/* name, words, link, picture, place on the map: wide, then on a phone */
+const PLACES = [['The cove', 'Down the steps cut in the cliff. Swim an hour either side of low water.', 'Walk there, 3.2 km', '../skills/anti-slop-design-pro/assets/pictures/place-24.webp', .6, .6, .27, .44, .5, .56], ['The jetty', 'Flat all the way round the tarn. Somebody has left a kettle in the boat shed.', 'Walk there, 5.5 km', '../skills/anti-slop-design-pro/assets/pictures/sea-3.webp', .72, .27, .55, .25, .66, .74], ['The straight wood', 'Planted in rows, and never thinned. You can hear the cones.', 'Walk there, 8 km', '../skills/anti-slop-design-pro/assets/pictures/green-1.webp', .885, .53, .765, .42, .5, .52]];
+const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758; return n - Math.floor(n); }, ease = (t) => t * t * (3 - 2 * t), bump = (x, y, a, b, r) => Math.exp(-((x - a) ** 2 + (y - b) ** 2) / (r * r));
+const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = ease(x - i), v = ease(y - j), mix = (k) => hash(i, k) * (1 - u) + hash(i + 1, k) * u; return mix(j) * (1 - v) + mix(j + 1) * v; };
+for (const s of document.querySelectorAll('.c-hero-map-dive')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), map = $('.map'), h = $('h2'), say = $('.say p'), back = $('.acts button'), link = $('.acts a'); let at = -1, w0;
+  map.insertAdjacentHTML('afterend', PLACES.map(([name, , , pic], i) => `<div class="photo"><img src="${pic}" alt=""></div><button type="button" class="pin" style="--n:${i}"><b>${name}</b></button>`).join(''));
+  const pins = [...s.querySelectorAll('.pin')], photos = [...s.querySelectorAll('.photo')], spot = (i, k = s.clientWidth < 700 ? 6 : 4) => PLACES[i].slice(k, k + 2);
+  const draw = () => {
+    const W = cv.width = s.clientWidth, H = cv.height = s.clientHeight, small = W < 700, x = cv.getContext('2d'), im = x.createImageData(W, H), d = im.data, Z = new Float32Array(W * H), [cove, lake, wood] = [0, 1, 2].map((i) => spot(i)), asp = W / H;
+    for (let i = 0, y = 0; y < H; y++) for (let q = 0; q < W; q++, i++) { const u = q / W * asp, v = y / H, n = noise(q / 170, y / 170) * .5 + noise(q / 74 + 9, y / 74) * .27 - .39, shore = small ? (.5 - v) * 1.5 + (q / W - .5) * .5 : q / W * 1.5 - .84 + (.5 - v) * .28;
+      let z = Math.min(.42, shore) + n * .62; z += bump(u, v, .93 * asp, .15, .3) * .34; z -= bump(u, v, lake[0] * asp, lake[1], small ? .085 : .1) * .62 + bump(u, v, cove[0] * asp - .06, cove[1] + .02, .075) * .3; Z[i] = z; }
+    const LAND = [[194, 202, 152], [212, 198, 152], [204, 178, 142], [240, 234, 222]];
+    for (let i = 0; i < Z.length; i++) { const z = Z[i], r = Z[i + 1] ?? z, b = Z[i + W] ?? z, L = Math.max(-.5, Math.min(.42, (r + b - z * 2) * 26)); let c; if (z < 0) { const m = z > -.012 ? 26 : 0, st = Math.floor(Math.min(1, -z * 2) * 7) / 7; c = [186 - st * 62 + m, 214 - st * 48 + m, 212 - st * 34 + m]; } else { const t = Math.min(2.99, z * 5), j = t | 0, f = t - j; c = LAND[j].map((a, n) => (a + (LAND[j + 1][n] - a) * f) * (1 + L * .62)); const [p, o, g] = [z, r, b].map((a) => Math.floor(a * 26)); if (p !== o || p !== g) c = c.map((a) => a * (p % 5 ? .88 : .74)); if (Math.min(r, b, Z[i - 1], Z[i - W]) < 0) c = [92, 104, 96]; }
+      d.set([...c, 255], i * 4); }
+    x.putImageData(im, 0, 0); x.lineCap = 'round';
+    for (let i = 0; i < 260; i++) { const a = hash(i, 3) * 6.28, r = hash(i, 8) ** .6 * 80, X = Math.round((wood[0] * W + Math.cos(a) * r) / 9) * 9, Y = Math.round((wood[1] * H + Math.sin(a) * r * .8) / 9) * 9; x.fillStyle = i % 2 ? '#4f7a50' : '#648f58'; x.beginPath(); x.moveTo(X, Y - 9); x.lineTo(X + 4, Y + 1); x.lineTo(X - 4, Y + 1); x.fill(); }
+    const R = small ? [[.34, -.02], [.3, .16], [.5, .34], [.62, .4], [1.02, .3]] : [[.575, -.02], [.6, .22], [.7, .42], [.735, .66], [.71, 1.02]], P = R.map(([a, b]) => [a * W, b * H]), mid = (j) => [0, 1].map((n) => (P[j][n] + P[j + 1][n]) / 2);
+    for (const [w, c] of [[8, 'rgb(0 0 0/.34)'], [6, '#fff']]) { x.lineWidth = w; x.strokeStyle = c; x.beginPath(); x.moveTo(...P[0]); for (const i of [1, 2, 3]) x.quadraticCurveTo(...P[i], ...(i < 3 ? mid(i) : P[4])); x.stroke(); }
+    x.setLineDash([1, 8]); x.lineWidth = 3.4; x.strokeStyle = 'rgb(130 34 20)'; PLACES.forEach((_, i) => { const [a, b] = spot(i), q = mid((small ? [1, 1, 2] : [2, 1, 2])[i]); x.beginPath(); x.moveTo(...q); x.quadraticCurveTo((q[0] + a * W) / 2 + 14, (q[1] + b * H) / 2 + 26, a * W, b * H); x.stroke(); });
+    PLACES.forEach((_, i) => { const [a, b] = spot(i); for (const e of [pins[i], photos[i]]) Object.entries({ px: a, py: b, tx: a - PLACES[i][8] * .2, ty: b - PLACES[i][9] * .2 }).forEach(([k, v]) => e.style.setProperty(`--${k}`, `${v * 100}%`)); });
+  };
+  const go = (i, quiet) => { const was = at, one = PLACES[at = i]; s.classList.toggle('in', i >= 0); if (i >= 0) { const [a, b] = spot(i); map.style.transformOrigin = `${a * 100}% ${b * 100}%`; } photos.forEach((p, n) => p.classList.toggle('on', n === i)); back.hidden = i < 0; h.innerHTML = i < 0 ? '<span>Three ways</span><span>off the road</span>' : `<span>${one[0]}</span>`; say.textContent = i < 0 ? 'Leave the car at the bend. The rest is on foot, and it is worth the wet socks.' : one[1]; link.textContent = i < 0 ? 'Get the map, €9' : one[2]; if (!quiet) (i < 0 ? pins[was] : back).focus({ preventScroll: true }); };
+  pins.forEach((p, i) => { p.onclick = () => go(i); }); back.onclick = () => go(-1); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at >= 0) go(-1); });
+  go(-1, true); new ResizeObserver(() => { if (s.clientWidth !== w0) { w0 = s.clientWidth; draw(); } }).observe(s);
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-night-day"><div class="g-note"><h3>A sun you pull below the horizon, and the page turns dark</h3><p>For a place or a thing with two lives: a camp, a restaurant, a museum that opens late, an app with a dark side.</p><p><b>Not for</b> a switch for light and dark on a page of text; this wants a real horizon.</p><p><b>Moves:</b> the sun follows the hand; the sky burns and goes dark, one letter sinks behind the dunes and another comes up, so noon is moon, stars and tents come on. Let go and it settles on the nearer side.</p><button type="button" class="g-take" data-take="antislop component hero-night-day">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-night-day{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-night-day header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-night-day nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-night-day header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-night-day nav a:nth-child(n+3){display:none}}
+.c-hero-night-day h2{margin:0;font:var(--display-weight) clamp(7rem,35cqi,30rem)/.74 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-night-day p{margin:0}
+.c-hero-night-day .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-night-day .go:active{scale:.96}
+.c-hero-night-day :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-night-day{--p:0;--n:0;--dusk:0;--line:56%;--ink:color-mix(in oklab,oklch(from var(--accent) .24 .05 40),#fff calc(var(--w,0)*100%));color:var(--ink);background:linear-gradient(oklch(from var(--accent) .8 .075 235),oklch(from var(--accent) .93 .045 85) 56%)}
+.c-hero-night-day :is(.dusk,.night,canvas){position:absolute;inset:0;z-index:-5;width:100%;height:100%}
+.c-hero-night-day .dusk{opacity:var(--dusk);background:linear-gradient(oklch(from var(--accent) .42 .11 300),oklch(from var(--accent) .64 .19 32) 34%,oklch(from var(--accent) .82 .16 70) 56%)}
+.c-hero-night-day .night{opacity:var(--n);background:linear-gradient(oklch(from var(--accent) .13 .035 268),oklch(from var(--accent) .24 .07 265) 40%,oklch(from var(--accent) .4 .08 262) 57%)}.c-hero-night-day canvas{opacity:calc(var(--n)*var(--n))}
+.c-hero-night-day .sun,.c-hero-night-day .moon{--d:clamp(9rem,21cqi,17rem);position:absolute;left:63%;width:var(--d);height:var(--d);translate:-50% -50%;border-radius:50%;z-index:-3}
+.c-hero-night-day .sun{border:0;padding:0;top:calc(29% + var(--p)*(var(--line) - 29% + var(--d)*.62));cursor:grab;touch-action:none;opacity:calc(1 - var(--n)*var(--n));--c:oklch(from var(--accent) calc(.97 - var(--p)*.2) calc(.06 + var(--p)*.14) calc(92 - var(--p)*52));background:radial-gradient(circle at 50% 34%,oklch(from var(--c) min(1,calc(l + .06)) calc(c*.6) h),var(--c) 62%);box-shadow:inset 0 -.8em 2em rgb(255 255 255/.3),0 0 5em 1em oklch(from var(--c) l c h/.65),0 0 14em 5em oklch(from var(--c) l c h/.4)}
+.c-hero-night-day .sun:active{cursor:grabbing}.c-hero-night-day .sun:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:50%}
+.c-hero-night-day .moon{--d:clamp(3.4rem,6.4cqi,5.4rem);left:81%;top:calc(var(--line) + 8% - var(--n)*var(--n)*(var(--line) - 9%));overflow:hidden;background:radial-gradient(circle at 30% 34%,rgb(0 0 0/.08) 0 13%,#0000 14%),radial-gradient(circle at 62% 60%,rgb(0 0 0/.07) 0 17%,#0000 18%),oklch(from var(--accent) .95 .02 95);box-shadow:0 0 3.4em .4em rgb(255 255 255/.22)}
+/* The words stand on the horizon, behind the land; one sinks as the other comes up. */
+.c-hero-night-day h2{position:absolute;left:50%;translate:-50% 0;bottom:calc(100% - var(--line) - .035em);z-index:-2;white-space:nowrap;display:flex;pointer-events:none}.c-hero-night-day h2 span{display:grid;justify-items:end}.c-hero-night-day h2 span *{grid-area:1/1;font-style:normal;font-weight:inherit}
+.c-hero-night-day h2 b{transform:translateY(calc(var(--n)*1.2em))}.c-hero-night-day h2 i{transform:translateY(calc((1 - var(--n))*1.2em))}
+.c-hero-night-day .land{position:absolute;inset:var(--line) 0 0;z-index:-1;overflow:hidden}.c-hero-night-day .land::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .5 .1 262/calc(var(--n)*.5)),oklch(from var(--accent) .1 .04 265/calc(.1 + var(--n)*.5))),linear-gradient(#0000 40%,rgb(0 0 0/.55))}
+.c-hero-night-day .land img{position:absolute;left:0;top:0;width:100%;height:max(calc(100% / .72),74.97cqi);object-fit:cover;object-position:50% 0;transform:translateY(-28.4%);filter:brightness(calc(1.06 - var(--n)*.7)) saturate(calc(1 + var(--dusk)*.4 - var(--n)*.75))}
+.c-hero-night-day svg{position:absolute;right:7%;top:calc(var(--line) - 20px);width:clamp(8rem,16cqi,12rem);z-index:0;overflow:visible;pointer-events:none}.c-hero-night-day svg .lit{opacity:var(--n)}.c-hero-night-day svg .cloth{fill:oklch(from var(--accent) calc(.86 - var(--n)*.6) .03 60)}.c-hero-night-day svg .side{fill:oklch(from var(--accent) calc(.64 - var(--n)*.46) .04 50)}.c-hero-night-day svg stop{stop-color:oklch(from var(--accent) .84 .16 68)}
+.c-hero-night-day .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:flex;align-items:end;justify-content:space-between;gap:20px;color:#fff}.c-hero-night-day .foot p{max-width:23rem}
+.c-hero-night-day .go{background:color-mix(in oklab,#fff,oklch(from var(--accent) .84 .15 72) calc(var(--n)*100%));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.14),0 14px 28px -10px rgb(0 0 0/.8)}
+@container (max-width:44rem){.c-hero-night-day h2{font-size:36cqi}.c-hero-night-day .foot{display:grid}.c-hero-night-day .sun,.c-hero-night-day .moon{left:66%}.c-hero-night-day .moon{left:78%}.c-hero-night-day svg{right:12%}}
+@media (prefers-reduced-motion:reduce){.c-hero-night-day .go{transition:none}}
+</style>
+<section class="c-hero-night-day" aria-label="Dune Camp">
+  <div class="dusk"></div><div class="night"></div><canvas aria-hidden="true"></canvas><div class="moon"></div>
+  <h2 aria-label="Noon"><span aria-hidden="true"><b>N</b><i>M</i></span><span aria-hidden="true">oon</span></h2>
+  <button type="button" class="sun" role="slider" aria-orientation="vertical" aria-label="The sun: pull it down for the night" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button>
+  <div class="land"><img src="../skills/anti-slop-design-pro/assets/pictures/place-9.webp" alt="Dunes to the horizon in low light"></div>
+  <svg viewBox="0 0 200 40" aria-hidden="true"><defs><radialGradient id="hero-night-day-lamp"><stop/><stop offset="1" stop-opacity="0"/></radialGradient></defs><g class="lit"><ellipse cx="30" cy="30" rx="46" ry="20" fill="url(#hero-night-day-lamp)"/><ellipse cx="102" cy="32" rx="60" ry="26" fill="url(#hero-night-day-lamp)"/><ellipse cx="172" cy="30" rx="40" ry="17" fill="url(#hero-night-day-lamp)"/></g><path class="cloth" d="M10 34 28 14l16 20zM74 38 100 8l24 30zM156 34l16-18 14 18z"/><path class="side" d="M28 14 44 34h10zM100 8l24 30h14zM172 16l14 18h8z"/><g class="lit" fill="url(#hero-night-day-lamp)"><path d="M10 34 28 14l16 20zM74 38 100 8l24 30zM156 34l16-18 14 18z"/><path d="M74 38 100 8l24 30z"/></g></svg>
+  <header><b>Dune Camp</b><nav aria-label="Main"><a href="#/tents">Tents</a><a href="#/table">The table</a><a href="#/road">The road in</a></nav></header>
+  <div class="foot"><p role="status"></p><a class="go" href="#/come"></a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-night-day')) {
+  const sun = s.querySelector('.sun'), cv = s.querySelector('canvas'), say = s.querySelector('p'), link = s.querySelector('.foot a'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, soft = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let p = 0, v = 0, to = 0, held, due = 0, last = 0, side;
+  const draw = () => { const q = Math.max(0, Math.min(1, p)), n = soft(.46, .98, q); s.style.setProperty('--p', p.toFixed(4)); s.style.setProperty('--n', n.toFixed(4)); s.style.setProperty('--w', soft(.2, .42, q).toFixed(3)); s.style.setProperty('--dusk', (soft(.12, .6, q) * (1 - soft(.7, 1, q) * .7)).toFixed(4)); sun.ariaValueNow = Math.round(q * 100); sun.ariaValueText = q < .3 ? 'day' : q < .7 ? 'the sun is going down' : 'night';
+    const dark = q > .6; if (dark !== side) { side = dark; s.toggleAttribute('data-night', dark); s.querySelector('h2').ariaLabel = dark ? 'Moon' : 'Noon'; say.textContent = dark ? 'Nine tents, no lamps but ours. Bring a jumper: it is cold by ten.' : 'Shade, tea and lunch at one. Pull the sun down to see the other half.'; link.textContent = dark ? 'Stay the night' : 'Come for the day'; } };
+  const tick = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; due = 0; if (held) return; if (calm) { p = to; v = 0; } else for (; dt > 0; dt -= .004) { v += ((to - p) * 38 - v * 10.5) * .004; p += v * .004; } if (Math.abs(to - p) + Math.abs(v) < .002) { p = to; v = 0; } else go(); draw(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  sun.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); sun.focus({ preventScroll: true }); sun.setPointerCapture(e.pointerId); held = { y: e.clientY, p, t: e.timeStamp, far: 0, way: s.clientHeight * .27 + sun.offsetHeight * .62 }; v = 0; });
+  sun.addEventListener('pointermove', (e) => { if (!held) return; const d = e.clientY - held.y, q = Math.max(-.12, Math.min(1.04, held.p + d / held.way)); held.far = Math.max(held.far, Math.abs(d)); v = .6 * v + .4 * (q - p) / Math.max(1, e.timeStamp - held.t) * 1000; held.t = e.timeStamp; p = q; draw(); });
+  const flip = () => { to = to > .5 ? 0 : 1; go(); };
+  for (const n of ['pointerup', 'pointercancel']) sun.addEventListener(n, () => { if (!held) return; const far = held.far; held = null; if (far < 4) return flip(); to = p + v * .18 > .5 ? 1 : 0; go(); });
+  sun.addEventListener('keydown', (e) => { const d = { ArrowDown: .1, ArrowRight: .1, ArrowUp: -.1, ArrowLeft: -.1 }[e.key]; if (d) to = Math.max(0, Math.min(1, to + d)); else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = 1; else if (e.key === 'Enter' || e.key === ' ') to = to > .5 ? 0 : 1; else return; e.preventDefault(); go(); });
+  /* The sun is behind the land: once it has set, a touch on the horizon below it brings it back. */
+  s.querySelector('.land').addEventListener('click', () => { if (to === 1) flip(); });
+  new ResizeObserver(() => { const W = cv.width = s.clientWidth * 2, H = cv.height = s.clientHeight * 2, x = cv.getContext('2d'); let a = 9; const r = () => (a = a * 16807 % 2147483647) / 2147483647; for (let i = 0; i < W * H / 5200; i++) { const y = r() ** 1.2 * .56; x.fillStyle = `rgb(255 255 255/${(.2 + r() * .8) * (1 - y * 1.5)})`; x.beginPath(); x.arc(r() * W, y * H, .6 + r() ** 6 * 2.6, 0, 7); x.fill(); } }).observe(s); draw();
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-loom"><div class="g-note"><h3>Two pictures woven into one cloth, that opens for the words</h3><p>For cloth, carpets, cooking or music made of two things; any pair that becomes one.</p><p><b>Not for</b> a picture people need to see clearly.</p><p><b>Moves:</b> the opening breathes slowly; under the hand the strips move aside and spring back into the weave. Without motion the cloth lies still.</p><button type="button" class="g-take" data-take="antislop component hero-loom">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-loom{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:44rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-loom header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-loom nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-loom header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-loom nav a:nth-child(n+3){display:none}}
+.c-hero-loom h2{margin:0;font:var(--display-weight) clamp(4.2rem,11.6cqi,10.4rem)/.84 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-loom p{margin:0}
+.c-hero-loom .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-loom .go:active{scale:.96}
+.c-hero-loom :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-loom{--ground:oklch(from var(--accent) .95 .02 80);color:oklch(from var(--accent) .25 .05 20);background:var(--ground)}
+.c-hero-loom canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;touch-action:pan-y}
+.c-hero-loom header{background:var(--ground);box-shadow:0 .5px 0 rgb(0 0 0/.2),0 8px 20px -4px rgb(0 0 0/.4)}
+.c-hero-loom .say{position:absolute;left:8.4%;top:53%;width:45%;translate:0 -47%;pointer-events:none}.c-hero-loom .say>*{pointer-events:auto}.c-hero-loom h2{pointer-events:none!important}.c-hero-loom h2 span{display:block;white-space:nowrap}
+.c-hero-loom .say p{margin:20px 0 20px 4px;max-width:21rem}.c-hero-loom .row{display:flex;align-items:center;gap:20px;margin-left:4px}
+.c-hero-loom .go{background:linear-gradient(rgb(255 255 255/.2),#0000 55%),oklch(from var(--accent) .4 .13 25);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.7)}
+.c-hero-loom fieldset{all:unset;display:flex;gap:8px}.c-hero-loom label{position:relative;width:48px;height:48px;border-radius:50%;cursor:pointer;transition:scale .35s var(--spring)}.c-hero-loom label:active{scale:.92}.c-hero-loom input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-hero-loom label img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;box-shadow:0 1px 2px rgb(0 0 0/.3),0 6px 12px -4px rgb(0 0 0/.5)}.c-hero-loom label:has(:checked) img{box-shadow:0 0 0 3px var(--ground),0 0 0 5.5px oklch(from var(--accent) .4 .13 25)}.c-hero-loom label:has(:focus-visible){outline:3px solid currentColor;outline-offset:8px;border-radius:50%}
+@container (max-width:44rem){.c-hero-loom .say{left:10%;width:80%;top:50%;translate:0 -50%}.c-hero-loom h2{font-size:17.5cqi}.c-hero-loom .say p{margin:14px 0 14px 2px}.c-hero-loom .row{gap:14px;flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.c-hero-loom :is(.go,label){transition:none}}
+</style>
+<section class="c-hero-loom" aria-label="Cross and Down, weavers">
+  <canvas role="img" aria-label="A cloth of wide strips: an autumn wood from above running down, dunes running across"></canvas>
+  <header><b>Cross & Down</b><nav aria-label="Main"><a href="#/cloth">Cloth</a><a href="#/mill">The mill</a><a href="#/samples">Samples</a></nav></header>
+  <div class="say"><h2><span>Two views,</span><span>one cloth</span></h2><p></p><div class="row"><a class="go" href="#/weave">Weave my two</a><fieldset aria-label="What runs across"></fieldset></div></div>
+</section>
+<script type="module">
+/* the strips that run across: name, picture, how to say it, where to look in it */
+const ACROSS = [['Dunes', '../skills/anti-slop-design-pro/assets/pictures/place-2.webp', 'dunes at noon', .5], ['Surf', '../skills/anti-slop-design-pro/assets/pictures/sea-1.webp', 'surf on sand', .4], ['Cloud', '../skills/anti-slop-design-pro/assets/pictures/sky-2.webp', 'a cloud at six', .5]], DOWN = '../skills/anti-slop-design-pro/assets/pictures/place-11.webp';
+for (const s of document.querySelectorAll('.c-hero-loom')) {
+  const cv = s.querySelector('canvas'), x = cv.getContext('2d'), say = s.querySelector('.say p'), set = s.querySelector('fieldset'), box = s.querySelector('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, n = `hero-loom-${Math.random().toString(36).slice(2, 7)}`;
+  set.innerHTML = ACROSS.map(([name, pic], i) => `<label><input type="radio" name="${n}" value="${i}"${i ? '' : ' checked'} aria-label="${name}"><img src="${pic}" alt=""></label>`).join('');
+  let W, H, D, warp, weft, cols, rows, cx, cy, rl, rx, ry, seen = true, due = 0, last = 0, T = 0, hx = 0, hy = 0, push = 0, pv = 0, want = 0;
+  const load = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+  /* A picture becomes cloth: fine threads along the strip, slightly uneven. */
+  const cloth = (img, down, at = .5) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), k = Math.max(W / img.width, H / img.height); g.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) * at, img.width * k, img.height * k); for (let i = 0; i < (down ? W : H); i += 2) { g.fillStyle = i % 4 ? `rgb(0 0 0/${.1 + Math.random() * .12})` : `rgb(255 255 255/${.04 + Math.random() * .1})`; down ? g.fillRect(i, 0, 1, H) : g.fillRect(0, i, W, 1); } for (let i = 0; i < (down ? H : W); i += 3) { g.fillStyle = 'rgb(0 0 0/.07)'; down ? g.fillRect(0, i, W, 1) : g.fillRect(i, 0, 1, H); } return c; };
+  const lens = (t) => (Math.abs(t) >= 1 ? 0 : Math.cos(t * Math.PI / 2) ** .46), part = (v, c, h, end) => (v < c ? v * (c - h) / c : end - (end - v) * (end - c - h) / (end - c));
+  const hand = (a, b, o) => { if (!push) return 0; const dx = a - hx, dy = b - hy, d = Math.exp(-(dx * dx + dy * dy) / 14000); return (o ? dy : dx) * d * push; };
+  const X = (u, y) => { const q = part(u, cx, (u < cx ? rl : rx) * lens((y - cy) / ry), W); return q + hand(q, y, 0); }, Y = (v, a) => { const q = part(v, cy, ry * lens((a - cx) / (a < cx ? rl : rx)), H); return q + hand(a, q, 1); };
+  /* One slice of a strip, from a to b along it, with its light: high in the middle of a crossing, dark where it goes under. */
+  const slice = (down, i, w, a, b, l0, cast) => {
+    const u0 = i * w + 1.5, u1 = u0 + w - 3, f = down ? X : Y, p0 = f(u0, a), p1 = f(u1, a), q0 = f(u0, b), q1 = f(u1, b), len = b - a, wide = Math.max(.5, (p1 - p0 + q1 - q0) / 2), at = down ? [1, 0, (q0 - p0) / len, 1, p0, a] : [1, (q0 - p0) / len, 0, 1, a, p0];
+    x.setTransform(at[0] * D, at[1] * D, at[2] * D, at[3] * D, at[4] * D, at[5] * D); const L = len + .7;
+    if (cast && Math.abs(q0 - p0) + Math.abs(q1 - p1) < len * .5 && wide > w * .62) { x.fillStyle = 'rgb(0 0 0/.2)'; for (const e of [10, 6, 3]) x.fillRect(-e + 2, 0, wide + e * 2 - 2, len); }
+    if (down) x.drawImage(warp, u0, Math.max(0, a), u1 - u0, len, 0, 0, wide, L); else x.drawImage(weft, Math.max(0, a), u0, len, u1 - u0, 0, 0, L, wide + Math.min(5, Math.abs(q0 - p0) / len * 2.4));
+    const bar = (c, o, t) => { x.fillStyle = c; down ? x.fillRect(o, 0, t, L) : x.fillRect(0, o, L, t); }; bar(`rgb(0 0 0/${l0})`, 0, wide); bar('rgb(255 255 255/.28)', 0, 1.4); bar('rgb(0 0 0/.12)', wide * .72, wide * .28); bar('rgb(0 0 0/.34)', wide - 2, 2);
+  };
+  const strip = (down, i) => {
+    const w = down ? W / cols : H / rows, m = (i + .5) * w, other = down ? H / rows : W / cols, count = down ? rows : cols, end = down ? H : W, f = down ? X : Y, g = down ? Y : X; let from = -2;
+    const run = (a, b, dark, cast) => { let bow = 0; for (let j = 0, p = f((i + .5) * w, a); j < 6; j++) { const q = f((i + .5) * w, a + (b - a) * (j + 1) / 6); bow += Math.abs(q - p); p = q; } const k = Math.max(1, Math.ceil(Math.max((b - a) / 16, bow / 4))); for (let j = 0; j < k; j++) slice(down, i, w, a + (b - a) * j / k, a + (b - a) * (j + 1) / k, dark((j + .5) / k), cast); };
+    for (let j = 0; j < count; j++) { const over = (i + j) % 2 === (down ? 0 : 1), mid = (j + .5) * other, c = f(m, mid), a = g(j * other + 1.5, c), b = g((j + 1) * other - 1.5, c), prev = j && !over; if (a > from) run(from, a, (t) => (a - from > 40 ? .1 + .3 * Math.max(0, 1 - (over ? t : 1 - t) * (a - from) / 40) : prev || over ? .3 : .4)); if (over) run(a, b, (t) => .3 * (2 * t - 1) ** 4, down); else if (!down) run(a, b, (t) => .22 + .3 * (2 * t - 1) ** 2); from = Math.max(from, b); }
+    if (from < end) run(from, end + 2, () => .3);
+  };
+  const draw = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); for (let j = 0; j < rows; j++) strip(false, j); for (let i = 0; i < cols; i++) strip(true, i); };
+  const size = () => { W = s.clientWidth; H = s.clientHeight; D = Math.min(1.5, devicePixelRatio); cv.width = W * D; cv.height = H * D; const small = W < 700; cols = small ? 8 : Math.round(W / 78); rows = small ? 10 : 8; const o = s.getBoundingClientRect(), b = box.getBoundingClientRect(); const snap = (v, w) => Math.round(v / w) * w; cx = snap(b.left - o.left + b.width * (small ? .5 : .52), W / cols); cy = snap(b.top - o.top + b.height / 2, H / rows); rl = cx - 5; rx = small ? W - cx - 5 : b.right - o.left + W * .1 - cx; ry = b.height * (small ? .74 : .8); warp = cloth(down, true); pick(); };
+  const pick = () => { const a = +set.querySelector(':checked').value; weft = cloth(pics[a], false, ACROSS[a][3]); draw(); };
+  const tick = (t) => { if (t - last < 28) { due = requestAnimationFrame(tick); return; } let dt = Math.min(.2, (t - last) / 1000); last = t; due = 0; T += dt; for (; dt > 0; dt -= .004) { pv += ((want - push) * 90 - pv * 9) * .004; push += pv * .004; } const r0 = rx, r1 = ry, r2 = rl; rl *= 1 + Math.sin(T * .9) * .01; rx *= 1 + Math.sin(T * .9) * .012; ry *= 1 + Math.sin(T * .9 + .6) * .03; draw(); rx = r0; ry = r1; rl = r2; if (seen) go(); }, go = () => { if (!due && !calm && warp) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top; want = e.target === cv ? .42 : 0; }); for (const k of ['pointerleave', 'pointerup', 'pointercancel']) s.addEventListener(k, (e) => { if (k === 'pointerleave' || e.pointerType !== 'mouse') want = 0; });
+  const tell = () => { const a = ACROSS[set.querySelector(':checked').value]; say.textContent = `An autumn wood runs down, ${a[2]} runs across. Bring us any two pictures.`; cv.ariaLabel = `A cloth of wide strips: an autumn wood from above running down, ${a[2]} running across`; };
+  let down, pics; tell(); Promise.all([load(DOWN), ...ACROSS.map((a) => load(a[1])), document.fonts.ready]).then(([d, ...rest]) => { down = d; pics = rest; new ResizeObserver(() => { if (s.clientWidth !== W) size(); go(); }).observe(s); set.onchange = () => { tell(); pick(); }; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(s);
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-kitchen"><div class="g-note"><h3>A dish from above that comes apart into what is in it</h3><p>For food where the parts are the point: a kitchen, a box of fruit, a recipe, a drink.</p><p><b>Not for</b> a dish with twenty ingredients, or one that is better not looked into.</p><p><b>Moves:</b> pull anywhere on the board and the pieces slide apart as far as the hand goes, each with its own weight; let go and they fall back into place. A tap leaves them apart.</p><button type="button" class="g-take" data-take="antislop component hero-kitchen">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-kitchen{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-kitchen header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-kitchen nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-kitchen header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-kitchen nav a:nth-child(n+3){display:none}}
+.c-hero-kitchen h2{margin:0;font:var(--display-weight) clamp(4.6rem,15.5cqi,14rem)/.84 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-kitchen p{margin:0}
+.c-hero-kitchen .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-kitchen .go:active{scale:.96}
+.c-hero-kitchen :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-kitchen{--t:0;color:oklch(from var(--accent) .27 .06 35);background:radial-gradient(80% 90% at 30% 0,rgb(255 255 255/.7),#0000 70%),repeating-linear-gradient(90deg,rgb(0 0 0/.022) 0 1px,#0000 1px 4px),repeating-linear-gradient(rgb(0 0 0/.022) 0 1px,#0000 1px 4px),oklch(from var(--accent) .87 .115 92)}
+.c-hero-kitchen h2{position:absolute;inset:0 clamp(16px,3cqi,34px);z-index:-1;display:flex;justify-content:space-between;align-items:center;padding-bottom:5%;opacity:calc(1 - var(--t)*.86);pointer-events:none}
+.c-hero-kitchen .table{position:absolute;left:50%;top:48.5%;width:0;height:0}
+.c-hero-kitchen .board{position:absolute;width:960px;height:720px;left:-586px;top:-359px;transform-origin:586px 359px;scale:var(--k,.7);rotate:calc(var(--t)*-16deg)}.c-hero-kitchen .board img{display:block;clip-path:circle(342px at 586px 359px);width:960px;height:720px;max-width:none}
+.c-hero-kitchen .board::before{content:"";position:absolute;left:246px;top:19px;width:680px;height:680px;border-radius:50%;box-shadow:0 14px 20px rgb(0 0 0/.3),0 60px 90px -10px rgb(0 0 0/.44)}
+.c-hero-kitchen .grip{all:unset;position:absolute;border-radius:50%;translate:-50% -50%;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:#0000}.c-hero-kitchen .grip:active{cursor:grabbing}
+.c-hero-kitchen .bit{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 calc(5px + var(--t)*16px) calc(5px + var(--t)*12px) rgb(0 0 0/.42))}.c-hero-kitchen .bit>i{position:absolute;left:0;top:0;display:block}.c-hero-kitchen .bit img{display:block;width:640px;height:831px;max-width:none}
+.c-hero-kitchen .name{position:absolute;white-space:nowrap;translate:-50% 0;font-weight:650;opacity:calc(var(--t)*2.4 - 1.3);text-align:center;line-height:1.25;pointer-events:none}.c-hero-kitchen .name small{display:block;font-size:.9375rem;font-weight:550}
+.c-hero-kitchen .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:flex;align-items:center;gap:12px;pointer-events:none}.c-hero-kitchen .foot>*{pointer-events:auto}.c-hero-kitchen .foot p{flex:1;max-width:20rem;margin-right:auto}
+.c-hero-kitchen .foot button{border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;background:linear-gradient(rgb(255 255 255/.85),rgb(255 255 255/.5));box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(0 0 0/.16),0 8px 16px -8px rgb(0 0 0/.4)}
+.c-hero-kitchen a.go{background:linear-gradient(rgb(255 255 255/.2),#0000 55%),oklch(from var(--accent) .5 .17 28);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.7)}
+@container (max-width:44rem){.c-hero-kitchen h2{inset:4.6rem 18px auto;font-size:21.5cqi;justify-content:start;gap:.22em;padding:0;opacity:calc(1 - var(--t)*1.3)}.c-hero-kitchen .table{top:51%}.c-hero-kitchen .foot{flex-wrap:wrap}.c-hero-kitchen .foot p{flex:1 1 100%;max-width:none}.c-hero-kitchen .go{flex:1;padding:0 10px}.c-hero-kitchen .name{font-size:.9375rem}}
+@media (prefers-reduced-motion:reduce){.c-hero-kitchen .go{transition:none}}
+</style>
+<section class="c-hero-kitchen" aria-label="Stone and Stem">
+  <header><b>Stone & Stem</b><nav aria-label="Main"><a href="#/boxes">Boxes</a><a href="#/trees">The trees</a><a href="#/when">What is ripe</a></nav></header>
+  <h2><span>Just</span> <span>fruit</span></h2>
+  <div class="table"><div class="board"><img src="../skills/anti-slop-design-pro/assets/pictures/food-4.webp" alt="A blue patterned plate on a round wooden board, from above, with fruit on it"></div><div class="grip"></div></div>
+  <div class="foot"><p role="status"></p><button type="button" class="go" aria-pressed="false">Take it apart</button><a class="go" href="#/box">Send me the plate</a></div>
+</section>
+<script type="module">
+/* name, grams, picture, its outline in the picture and its middle, then: where it lies (across, down, size, turn), where it goes, and where on a phone */
+const FRUIT = [
+  ['Leaf, for looks', 1, '../skills/anti-slop-design-pro/assets/pictures/plate-4.webp', 'M357 799Q382 762 430 724Q470 682 529 651Q590 625 639 600Q615 632 609 653Q590 690 560 726Q520 752 488 770Q450 795 400 798z', 498, 700, -108, 58, .62, 34, -300, -198, 8, -262],
+  ['Red peach', 152, '../skills/anti-slop-design-pro/assets/pictures/plate-4.webp', 'M434 382Q436 396 436 410T430 437T410 461T380 476T346 482T311 482T278 474T250 458T231 436T222 410T223 382T233 356T252 334T280 318T312 312T344 314T376 320T404 334T424 356T434 382', 329, 396, -46, 4, .62, -8, -436, -52, -118, -214],
+  ['White peach', 168, '../skills/anti-slop-design-pro/assets/pictures/plate-4.webp', 'M430 659Q432 674 430 689T420 718T400 743T372 760T338 767T304 766T270 760T240 744T222 718T214 689T215 659T225 630T244 606T272 589T304 579T338 578T372 586T401 603T421 629T430 659', 321, 674, 62, -34, .6, 14, 372, -164, 118, -206],
+  ['Purple plum', 61, '../skills/anti-slop-design-pro/assets/pictures/plate-7.webp', 'M319 180Q324 200 320 220T305 254T281 272T254 270T231 250T222 218T226 184T238 158T257 141T280 136T303 149T319 180', 267, 200, -40, -88, .62, -38, -296, 66, -142, -24],
+  ['Yellow plum', 74, '../skills/anti-slop-design-pro/assets/pictures/plate-7.webp', 'M385 672Q386 684 385 696T378 719T365 739T349 752T330 756T311 754T294 747T279 734T270 715T267 694T269 674T276 656T284 640T296 625T312 615T330 611T350 615T367 628T379 648T385 672', 321, 684, 70, 72, .62, 24, 436, 24, 138, -18],
+  ['Blue plum', 46, '../skills/anti-slop-design-pro/assets/pictures/plate-7.webp', 'M152 482Q156 496 152 509T139 531T119 542T96 540T78 527T70 507T70 486T80 468T97 456T117 454T138 462T152 482', 107, 496, -6, 98, .68, 0, -428, 150, -112, 132],
+  ['Cherries, 3', 25, '../skills/anti-slop-design-pro/assets/pictures/plate-13.webp', 'M345 660Q346 668 345 674T338 685T326 691T313 690T302 684T297 674T296 660T301 648T313 642T326 642T338 648T345 660', 320, 667, 8, -104, .86, -10, 316, 168, 104, 142],
+  ['', 0, '../skills/anti-slop-design-pro/assets/pictures/plate-13.webp', 'M546 658Q548 664 546 670T540 681T530 687T518 687T508 681T502 670T502 657T508 645T518 640T530 641T540 647T546 658', 525, 664, 44, -116, .86, 20, 288, 126, 82, 112],
+  ['', 0, '../skills/anti-slop-design-pro/assets/pictures/plate-13.webp', 'M386 695Q388 702 384 708T376 719T366 726T354 726T342 720T335 709T334 694T339 681T352 674T366 674T378 682T386 695', 360, 702, -104, -34, .86, 30, 346, 122, 122, 108]];
+for (const s of document.querySelectorAll('.c-hero-kitchen')) {
+  const table = s.querySelector('.table'), grip = s.querySelector('.grip'), btn = s.querySelector('button'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, sum = FRUIT.reduce((a, f) => a + f[1], 0);
+  const bits = FRUIT.map(([name, g, pic, d, cx, cy], i) => { const e = document.createElement('div'); e.className = 'bit'; e.innerHTML = `<i style="clip-path:path('${d}');margin:${-cy}px 0 0 ${-cx}px"><img src="${pic}" alt=""></i>`; table.insertBefore(e, grip); let l; if (name) { l = document.createElement('div'); l.className = 'name'; l.innerHTML = `${name}<small>${g} g</small>`; table.append(l); } return { e, l, t: 0, v: 0, w: 120 - i * 7, half: Math.max(...d.match(/ \d+/g)) - cy }; });
+  let to = 0, open = false, held, due = 0, last = 0, W = 0;
+  const draw = () => { const small = W < 700, u = small ? W / 390 : Math.min(1.3, W / 1100), k = small ? .6 : 1; let sum = 0; bits.forEach((b, i) => { const f = FRUIT[i], t = b.t, a = small ? 12 : 10, x = (f[6] * k * (1 - t) + f[a] * t) * u, y = (f[7] * k * (1 - t) + f[a + 1] * t) * u, z = f[8] * u * k * (1 + t * (small ? -.06 : .16)); sum += t; b.e.style.transform = `translate(${x}px,${y}px) rotate(${f[9] * (1 - t * .8)}deg) scale(${z})`; if (b.l) b.l.style.transform = `translate(${x}px,${y + (i ? b.half : 78) * z + 6}px)`; }); const t = Math.max(0, Math.min(1.1, sum / bits.length)); s.style.setProperty('--t', t.toFixed(3)); s.style.setProperty('--k', ((small ? .5 : .73) * u * (1 - t * (small ? .34 : .16))).toFixed(4)); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), busy = false; last = now; due = 0; for (; dt > 0; dt -= .004) for (const b of bits) { b.v += ((to - b.t) * b.w - b.v * 15) * .004; b.t += b.v * .004; } for (const b of bits) { if (calm) { b.t = to; b.v = 0; } if (Math.abs(to - b.t) + Math.abs(b.v) > .002) busy = true; } draw(); if (busy) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  const put = (o) => { open = o; to = o ? 1 : 0; btn.textContent = o ? 'Put it back' : 'Take it apart'; btn.ariaPressed = String(o); say.textContent = o ? `Seven names, ${sum} g. The fork is ours, please send it back.` : 'Picked this morning, washed, and put on a plate. That is the recipe.'; go(); };
+  grip.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault(); grip.setPointerCapture(e.pointerId); held = { x: e.clientX, y: e.clientY, far: 0 }; });
+  grip.addEventListener('pointermove', (e) => { if (!held) return; const d = Math.hypot(e.clientX - held.x, e.clientY - held.y); held.far = Math.max(held.far, d); if (d > 5) { to = Math.max(0, Math.min(1.08, open ? 1 - d / 190 : d / 190)); go(); } });
+  for (const n of ['pointerup', 'pointercancel']) grip.addEventListener(n, () => { if (!held) return; const f = held.far; held = null; put(f < 6 && n === 'pointerup' ? !open : false); });
+  btn.onclick = () => put(!open); put(false);
+  new ResizeObserver(() => { W = s.clientWidth; const r = W < 700 ? W * .88 : Math.min(1.3, W / 1100) * 500; grip.style.width = grip.style.height = `${r}px`; draw(); }).observe(s);
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-stairs"><div class="g-note"><h3>Coloured steps with a thing on each, climbed by a pair of shoes</h3><p>For an offer that adds up step by step: tickets, a membership, a course, a stay.</p><p><b>Not for</b> things that do not build on one another, or more than six of them.</p><p><b>Moves:</b> the shoes walk up or down one foot after the other to the step that was pressed; steps they have passed light up. Without motion they are simply there.</p><button type="button" class="g-take" data-take="antislop component hero-stairs">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-stairs{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-stairs header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-stairs nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-stairs header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-stairs nav a:nth-child(n+3){display:none}}
+.c-hero-stairs h2{margin:0;font:var(--display-weight) clamp(3.4rem,9.2cqi,8.4rem)/.88 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-stairs p{margin:0}
+.c-hero-stairs .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-stairs .go:active{scale:.96}
+.c-hero-stairs :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-stairs{--ink:oklch(from var(--accent) .27 .08 330);color:var(--ink);background:radial-gradient(70% 90% at 20% 0,#fff,#0000 75%),linear-gradient(oklch(from var(--accent) .93 .035 210),oklch(from var(--accent) .88 .05 205))}
+.c-hero-stairs h2{position:absolute;left:clamp(18px,3.4cqi,38px);top:clamp(5rem,9.6cqi,7rem)}.c-hero-stairs h2 span{display:block;white-space:nowrap}
+.c-hero-stairs fieldset{all:unset;position:absolute;inset:0;--w:20cqi;--d:4.6cqi;--e:2.9cqi}
+.c-hero-stairs label{--c:oklch(from var(--accent) var(--l) var(--ch) var(--h));position:absolute;left:calc(var(--i)*var(--w));width:calc(var(--w) + 1px);top:calc(81.5% - var(--i)*var(--rise,12.7%));bottom:0;z-index:calc(5 - var(--i));cursor:pointer;color:#fff;background:linear-gradient(rgb(0 0 0/.02),rgb(0 0 0/.34)),var(--c)}
+.c-hero-stairs label::before{content:"";position:absolute;inset:auto 0 calc(100% - .5px);height:var(--e);transform-origin:0 100%;transform:skewX(57.8deg);background:linear-gradient(90deg,#0000 60%,rgb(0 0 0/.18)),oklch(from var(--c) calc(l + .12) calc(c*.86) h);box-shadow:inset 0 -1.5px 0 rgb(255 255 255/.5);transition:background-color .3s}
+.c-hero-stairs label::after{content:"";position:absolute;top:0;right:calc(100% - .5px);width:var(--d);height:60%;transform-origin:100% 0;transform:skewY(32.2deg);background:linear-gradient(90deg,rgb(0 0 0/.1),rgb(0 0 0/.26)),linear-gradient(rgb(255 255 255/.14),#0000 40%),var(--c)}
+.c-hero-stairs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:3}
+.c-hero-stairs .txt{position:absolute;left:clamp(8px,1.8cqi,20px);top:clamp(12px,1.6cqi,18px);right:4px;line-height:1.2;font-weight:600}.c-hero-stairs .txt b{display:block;font:var(--display-weight) clamp(1.2rem,2.7cqi,2.2rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);margin-bottom:5px}
+.c-hero-stairs label:nth-of-type(5){color:#000}.c-hero-stairs .thing{position:absolute;left:calc(52% + 1.4cqi);bottom:calc(100% + var(--e)*.32);height:var(--t);width:auto;translate:-50% 0;z-index:2;pointer-events:none;transition:translate .4s var(--spring)}
+.c-hero-stairs .drop{position:absolute;left:calc(50% + 1.4cqi);bottom:calc(100% + var(--e)*.02);width:calc(var(--t)*var(--r));height:calc(var(--e)*.72);translate:-46% 0;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.55),#0000);z-index:1}
+.c-hero-stairs label:not(.lit) :is(.thing){filter:saturate(.7) brightness(.94)}.c-hero-stairs label.on .thing{translate:-50% -5px}
+.c-hero-stairs label:has(:focus-visible) .txt{outline:3px solid #fff;outline-offset:7px;border-radius:6px}.c-hero-stairs label.lit{--l:var(--l1)!important}@media (hover:hover){.c-hero-stairs label:hover .thing{translate:-50% -8px}}
+.c-hero-stairs .shoe{position:absolute;left:0;top:0;height:6.3cqi;overflow:hidden;z-index:9;pointer-events:none;will-change:transform;filter:drop-shadow(0 5px 4px rgb(0 0 0/.4))}.c-hero-stairs .shoe img{display:block;height:100%;width:auto;max-width:none}.c-hero-stairs .shoe.a{width:4.6cqi}.c-hero-stairs .shoe.b{width:8.8cqi}.c-hero-stairs .shoe.b img{margin-left:-4.78cqi}
+.c-hero-stairs .foot{position:absolute;inset:auto clamp(20px,3.4cqi,38px) clamp(20px,2.6cqi,30px);z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;pointer-events:none}.c-hero-stairs .foot p{max-width:24rem;margin-left:calc(20cqi - clamp(20px,3.4cqi,38px) + clamp(8px,1.8cqi,20px));font-weight:600}
+.c-hero-stairs .go{pointer-events:auto;background:linear-gradient(#fff,oklch(from var(--accent) .93 .03 60));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 26px -10px rgb(0 0 0/.7)}
+@container (max-width:44rem){.c-hero-stairs h2{font-size:14.4cqi;top:4.7rem}.c-hero-stairs fieldset{--rise:9.4%;--d:5cqi;--e:3.2cqi}.c-hero-stairs label{top:calc(68% - var(--i)*9.4%)}.c-hero-stairs label:nth-of-type(5){color:#000}.c-hero-stairs .thing{height:calc(var(--t)*1.35);left:50%}.c-hero-stairs .drop{left:50%}.c-hero-stairs .txt{font-size:.9375rem}.c-hero-stairs .shoe{height:7.4cqi;margin-left:-1cqi}.c-hero-stairs .shoe.a{width:5.4cqi}.c-hero-stairs .shoe.b{width:10.4cqi}.c-hero-stairs .shoe.b img{margin-left:-5.6cqi}.c-hero-stairs .foot{display:grid;justify-content:stretch;gap:14px}.c-hero-stairs .foot p{margin:0}.c-hero-stairs .txt b{font-size:1.06rem}}
+@media (prefers-reduced-motion:reduce){.c-hero-stairs :is(.go,.thing,label::before){transition:none}}
+</style>
+<section class="c-hero-stairs" aria-label="The Small Museum">
+  <header><b>The Small Museum</b><nav aria-label="Main"><a href="#/today">Today</a><a href="#/find">Find us</a><a href="#/school">Schools</a></nav></header>
+  <h2><span>As far up</span><span>as you like</span></h2>
+  <fieldset aria-label="How far up do you want to go"></fieldset>
+  <div class="foot"><p role="status"></p><a class="go" href="#/ticket"></a></div>
+</section>
+<script type="module">
+/* name, what it adds to the price, what you get so far, thing (picture, height, shadow), colour */
+const STEPS = [['The door', 0, 'Come in and look round. Nobody will ask you anything.', null, [.33, .43, .11, 325]], ['Tea', 4, 'Come in, and tea from a pot that is not in a case.', ['../skills/anti-slop-design-pro/assets/pictures/thing-9.webp', 10, 1.2], [.4, .5, .16, 350]], ['A seat', 5, 'Tea, and a chair with your name on it until five.', ['../skills/anti-slop-design-pro/assets/pictures/chair.webp', 16, .7], [.44, .54, .19, 14]], ['Music', 9, 'Tea, the chair, and an hour of the violin at six.', ['../skills/anti-slop-design-pro/assets/pictures/thing-1.webp', 17.5, .5], [.49, .585, .175, 38]], ['Armour', 12, 'All of it, and you may try the helmet on.', ['../skills/anti-slop-design-pro/assets/pictures/thing-6.webp', 11.8, 1], [.66, .81, .15, 70]]];
+for (const s of document.querySelectorAll('.c-hero-stairs')) {
+  const set = s.querySelector('fieldset'), say = s.querySelector('p'), link = s.querySelector('.foot a'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, n = `hero-stairs-${Math.random().toString(36).slice(2, 7)}`;
+  set.innerHTML = STEPS.map(([name, add, , pic, [l0, l1, c, h]], i) => `<label style="--i:${i};--l:${l0};--l1:${l1};--ch:${c};--h:${h}"><input type="radio" name="${n}" value="${i}"${i === 1 ? ' checked' : ''} aria-label="${name}, ${add ? `€${add} more` : 'free'}">${pic ? `<i class="drop" style="--t:${pic[1]}cqi;--r:${pic[2]}"></i><img class="thing" src="${pic[0]}" alt="" style="--t:${pic[1]}cqi">` : ''}<span class="txt"><b>${name}</b>${add ? `+ €${add}` : 'Free'}</span></label>`).join('') + '<div class="shoe a"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-3.webp" alt=""></div><div class="shoe b"><img src="../skills/anti-slop-design-pro/assets/pictures/thing-3.webp" alt=""></div>';
+  const steps = [...set.querySelectorAll('label')], feet = [...set.querySelectorAll('.shoe')].map((e, i) => ({ e, at: 0, from: 0, to: 0, t: 1, i })); let goal = 1, due = 0, last = 0, turn = 0;
+  const spot = (i, k) => { const l = steps[i], cq = s.clientWidth / 100, small = cq < 7; return [l.offsetLeft + (small ? [-3.4, 1.2] : [-1.2, 2.2])[k] * cq, l.offsetTop - feet[k].e.offsetHeight + (small ? .4 : .5) * cq - (small ? 1 : .8) * (1 - k) * cq]; };
+  const draw = () => { for (const f of feet) { const a = spot(f.from, f.i), b = spot(f.to, f.i), t = f.t, m = 1 - (1 - t) ** 1.6, up = 4 * t * (1 - t), x = a[0] + (b[0] - a[0]) * (b[1] < a[1] ? t * t : m), y = a[1] + (b[1] - a[1]) * m - up * s.clientHeight * .05; f.e.style.transform = `translate(${x}px,${y}px) rotate(${up * (f.to < f.from ? 16 : -20)}deg)`; } };
+  const tick = (now) => { const dt = Math.min(.2, (now - last) / 1000); last = now; due = 0; let busy = false; for (const f of feet) if (f.t < 1) { f.t = Math.min(1, f.t + dt * 3.6); busy = true; if (f.t === 1) f.at = f.to; } if (!busy) { const f = feet[turn], o = feet[1 - turn]; if (f.at !== goal && Math.abs(f.at + Math.sign(goal - f.at) - o.at) < 2) { f.from = f.at; f.to = f.at + Math.sign(goal - f.at); f.t = 0; busy = true; } else if (o.at !== goal) busy = true; turn = 1 - turn; } draw(); if (busy) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  const climb = (i) => { goal = i; steps.forEach((l, k) => { l.classList.toggle('lit', k <= i); l.classList.toggle('on', k === i); }); const sum = STEPS.slice(0, i + 1).reduce((a, q) => a + q[1], 0); say.textContent = STEPS[i][2]; link.textContent = sum ? `Go up to here, €${sum}` : 'Come in, it is free'; if (calm) { for (const f of feet) { f.at = f.from = f.to = i; f.t = 1; } draw(); } else go(); };
+  set.addEventListener('change', (e) => climb(+e.target.value)); climb(1);
+  new ResizeObserver(draw).observe(s); for (const i of set.querySelectorAll('.shoe img')) i.decode().then(draw, draw);
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-lens-word"><div class="g-note"><h3>A pale word, a pale picture, and a heavy glass that wakes them</h3><p>For something that rewards a closer look: a season, an archive, an eye test, a cloth, a collection.</p><p><b>Not for</b> a picture without colour or detail to find.</p><p><b>Moves:</b> the glass slides like a paperweight on a table: it takes a push, runs on and knocks softly against the edges. Without motion it goes straight where it is put.</p><button type="button" class="g-take" data-take="antislop component hero-lens-word">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-lens-word{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-lens-word header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-lens-word nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-lens-word header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-lens-word nav a:nth-child(n+3){display:none}}
+.c-hero-lens-word h2{margin:0;font:var(--display-weight) clamp(5rem,25.6cqi,23rem)/.8 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-lens-word p{margin:0}
+.c-hero-lens-word .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-lens-word .go:active{scale:.96}
+.c-hero-lens-word :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-lens-word{--r:clamp(6.4rem,16.6cqi,13rem);color:#fff;background:oklch(from var(--accent) .5 .01 250)}
+.c-hero-lens-word>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:grayscale(.94) contrast(.5) brightness(1.3) blur(2.5px);scale:1.02}
+.c-hero-lens-word::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.1) 26% 62%,rgb(0 0 0/.76))}
+.c-hero-lens-word h2{position:absolute;left:50%;top:47%;translate:-51% -50%;white-space:nowrap;color:rgb(255 255 255/.9);pointer-events:none}
+/* The glass: a thick rim, light through it from above, and the bright spot it throws on the table. */
+.c-hero-lens-word .glass{position:absolute;left:0;top:0;z-index:3;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border-radius:50%;cursor:grab;touch-action:none;will-change:transform;box-shadow:0 .5rem .7rem rgb(0 0 0/.34),0 2.2rem 3.4rem -.2rem rgb(0 0 0/.6)}.c-hero-lens-word .glass:active{cursor:grabbing}.c-hero-lens-word .glass:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:50%}
+.c-hero-lens-word .glass::before{content:"";position:absolute;left:18%;right:18%;top:93%;height:22%;border-radius:50%;background:radial-gradient(closest-side,oklch(from var(--accent) .95 .08 75/.85),#0000);filter:blur(7px);z-index:-1}
+.c-hero-lens-word canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.c-hero-lens-word .glass::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(60% 34% at 42% 9%,rgb(255 255 255/.75),#0000 70%),radial-gradient(circle,#0000 62%,rgb(255 255 255/.16) 66%,rgb(0 0 0/.18) 68.5%,rgb(255 255 255/.2) 70%);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.75),inset 0 .5rem .8rem rgb(255 255 255/.5),inset 0 -.7rem 1.1rem rgb(255 255 255/.36),inset 0 0 1.5rem .3rem rgb(0 0 0/.42)}
+.c-hero-lens-word .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:flex;align-items:end;justify-content:space-between;gap:20px}.c-hero-lens-word .foot p{max-width:22rem}
+.c-hero-lens-word .go{background:linear-gradient(#fff,oklch(from var(--accent) .92 .05 70));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 26px -10px rgb(0 0 0/.7)}
+@container (max-width:44rem){.c-hero-lens-word .foot{display:grid;justify-content:stretch}.c-hero-lens-word h2{top:42%}}
+@media (prefers-reduced-motion:reduce){.c-hero-lens-word .go{transition:none}}
+</style>
+<section class="c-hero-lens-word" aria-label="Ash Hill Wood">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/place-11.webp" alt="A wood from straight above, every tree a different autumn colour">
+  <header><b>Ash Hill Wood</b><nav aria-label="Main"><a href="#/paths">Paths</a><a href="#/trees">Trees</a><a href="#/open">When it is open</a></nav></header>
+  <h2>October</h2>
+  <div class="glass" role="application" tabindex="0" aria-label="A magnifying glass on the picture. Arrow keys push it."><canvas aria-hidden="true"></canvas></div>
+  <div class="foot"><p>From up here it is a grey hill. Push the glass about, then come and stand in it.</p><a class="go" href="#/walk">Walk it this Sunday</a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-lens-word')) {
+  const glass = s.querySelector('.glass'), cv = s.querySelector('canvas'), g = cv.getContext('2d'), pic = s.querySelector('img'), h = s.querySelector('h2'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, R, D, scene, x, y, vx = 0, vy = 0, held, goal, due = 0, last = 0, seen;
+  /* What the glass sees: the picture sharp and in colour, with the word on it. */
+  const make = () => { W = s.clientWidth; H = s.clientHeight; D = Math.min(2, devicePixelRatio); R = glass.offsetWidth / 2; cv.width = cv.height = R * 2 * D; scene = document.createElement('canvas'); scene.width = W * D; scene.height = H * D; const c = scene.getContext('2d'), k = Math.max(W / pic.naturalWidth, H / pic.naturalHeight), f = getComputedStyle(h), o = s.getBoundingClientRect(), b = h.getBoundingClientRect(); c.scale(D, D); c.imageSmoothingQuality = 'high'; c.drawImage(pic, (W - pic.naturalWidth * k) / 2, (H - pic.naturalHeight * k) / 2, pic.naturalWidth * k, pic.naturalHeight * k); c.globalCompositeOperation = 'soft-light'; c.fillStyle = 'rgb(255 255 255/.3)'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; c.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; c.letterSpacing = f.letterSpacing; const m = c.measureText(h.textContent); c.shadowColor = 'rgb(0 0 0/.5)'; c.shadowBlur = 18 * D; c.shadowOffsetY = 5 * D; c.fillStyle = '#fff'; c.fillText(h.textContent, b.left - o.left, b.top - o.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); if (seen) { x = seen[0] * W; y = seen[1] * H; } else { x = W * (W < 700 ? .6 : .665); y = H * (W < 700 ? .5 : .52); } draw(); };
+  /* Rings from the rim inwards, each bent a little less than the one outside it: thin where the glass bends most, so letters stay whole. */
+  const bend = (q) => 1.34 - .74 * q ** 7, RINGS = [1]; for (let q = 1, d = 9; q > .3; q -= .0005) { const v = q / bend(q) - q / 1.34; if (d === 9) d = v; if (d - v > .0045) { RINGS.push(q); d = v; } }
+  const draw = () => { if (!scene) return; seen = [x / W, y / H]; glass.style.transform = `translate(${x}px,${y}px)`; g.setTransform(D, 0, 0, D, R * D, R * D); g.fillStyle = '#000'; g.fillRect(-R, -R, R * 2, R * 2); RINGS.forEach((q, i) => { const z = bend((q + (RINGS[i + 1] ?? q)) / 2); g.save(); g.beginPath(); g.arc(0, 0, R * q, 0, 7); if (RINGS[i + 1]) { g.moveTo(0, 0); g.arc(0, 0, Math.max(0, R * RINGS[i + 1] - 1), 0, 7); } g.clip('evenodd'); g.scale(z, z); g.drawImage(scene, 0, 0, W * D, H * D, -x, -y, W, H); g.restore(); }); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; due = 0; for (; dt > 0; dt -= .004) { const to = held || goal; if (to) { vx += ((to.x - x) * 190 - vx * 21) * .004; vy += ((to.y - y) * 190 - vy * 21) * .004; } else { const v = Math.hypot(vx, vy), k = v ? Math.max(0, v - (v * 1.15 + 60) * .004) / v : 0; vx *= k; vy *= k; } x += vx * .004; y += vy * .004; for (const [a, end] of [['x', W], ['y', H]]) { const v = a === 'x' ? x : y, lo = R * .55, c = Math.max(lo, Math.min(end - lo, v)); if (c !== v) { if (a === 'x') { x = c; vx *= -.45; } else { y = c; vy *= -.45; } } } } if (goal && !held && Math.hypot(goal.x - x, goal.y - y) + Math.hypot(vx, vy) < 1) goal = null; draw(); if (held || goal || Math.hypot(vx, vy) > 1) go(); };
+  const go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } }, put = (a, b) => { if (!scene) return; a = Math.max(R * .55, Math.min(W - R * .55, a)); b = Math.max(R * .55, Math.min(H - R * .55, b)); if (calm) { x = a; y = b; draw(); } else { goal = { x: a, y: b }; go(); } };
+  glass.addEventListener('pointerdown', (e) => { if (e.button || !scene) return; e.preventDefault(); glass.focus({ preventScroll: true }); glass.setPointerCapture(e.pointerId); goal = null; held = { x, y, px: e.clientX - x, py: e.clientY - y }; });
+  glass.addEventListener('pointermove', (e) => { if (!held) return; held.x = e.clientX - held.px; held.y = e.clientY - held.py; if (calm) { x = held.x; y = held.y; draw(); } else go(); }); for (const n of ['pointerup', 'pointercancel']) glass.addEventListener(n, () => { held = null; if (!calm) go(); });
+  glass.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const o = goal || { x, y }; put(o.x + d[0] * W * .08, o.y + d[1] * W * .08); } });
+  s.addEventListener('click', (e) => { if (e.target.closest('a,.glass')) return; const r = s.getBoundingClientRect(); put(e.clientX - r.left, e.clientY - r.top); });
+  Promise.all([pic.decode().catch(() => {}), document.fonts.ready]).then(() => new ResizeObserver(() => { if (s.clientWidth !== W) make(); }).observe(s));
+}
+<\/script>
+</script></div></article>
+<article class="g-part g-whole" id="part-hero-ticker-depth"><div class="g-note"><h3>Rows of huge words that run behind and in front of one thing</h3><p>For one striking object and a few short facts: a late opening, a show, a launch, a party.</p><p><b>Not for</b> anything people must read in order, or a page with other things that move.</p><p><b>Moves:</b> three rows at three depths and speeds; pointing holds them, a hand can drag or throw them and they settle back to walking pace. They stand still for reduced motion, and there is a button to stop them.</p><button type="button" class="g-take" data-take="antislop component hero-ticker-depth">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-hero-ticker-depth{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-ticker-depth header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-ticker-depth nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-ticker-depth header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-ticker-depth nav a:nth-child(n+3){display:none}}
+.c-hero-ticker-depth h2{margin:0;font:var(--display-weight) 1em/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-ticker-depth p{margin:0}
+.c-hero-ticker-depth .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-ticker-depth .go:active{scale:.96}
+.c-hero-ticker-depth :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-ticker-depth{--ink:oklch(from var(--accent) .2 .04 130);color:var(--ink);background:radial-gradient(60% 70% at 50% 24%,oklch(from var(--accent) .95 .16 118),#0000 80%),oklch(from var(--accent) .87 .2 124)}
+.c-hero-ticker-depth .band{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.c-hero-ticker-depth .band:active{cursor:grabbing}.c-hero-ticker-depth .band:focus-visible{outline-offset:-8px}
+.c-hero-ticker-depth .line{position:absolute;left:0;display:flex;white-space:nowrap;will-change:transform;font:var(--display-weight) 1em/.8 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-ticker-depth .line span{padding-right:.34em}
+.c-hero-ticker-depth .far{top:15%;font-size:9.4cqi;color:color-mix(in oklab,var(--ink) 42%,oklch(from var(--accent) .87 .2 124))}.c-hero-ticker-depth .mid{top:29.5%;font-size:25cqi}.c-hero-ticker-depth .near{top:64%;z-index:3;font-size:14.5cqi;color:oklch(from var(--accent) .57 .235 28);text-shadow:0 .05em .12em rgb(0 0 0/.28)}
+.c-hero-ticker-depth .thing{position:absolute;left:50%;bottom:-7%;height:92%;width:auto;z-index:2;translate:-50% 0;transform-origin:50% 100%;pointer-events:none;filter:contrast(1.08) drop-shadow(1.2rem 1.6rem 1.6rem rgb(0 0 0/.42))}
+.c-hero-ticker-depth h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-hero-ticker-depth .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);z-index:5;display:flex;align-items:center;gap:12px;pointer-events:none}.c-hero-ticker-depth .foot>*{pointer-events:auto}.c-hero-ticker-depth .foot p{flex:1;max-width:17.5rem;margin-right:auto}
+.c-hero-ticker-depth .foot button{border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;background:linear-gradient(#fff,oklch(from var(--accent) .93 .08 120));box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(0 0 0/.18),0 8px 16px -8px rgb(0 0 0/.4)}
+.c-hero-ticker-depth a.go{background:linear-gradient(rgb(255 255 255/.2),#0000 55%),var(--ink);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.7)}
+@container (max-width:62rem){.c-hero-ticker-depth .thing{height:80%;bottom:9.4%}.c-hero-ticker-depth .foot{margin:0 -40px -32px;padding:16px 40px 24px;background:oklch(from var(--accent) .87 .2 124)}}
+@container (max-width:44rem){.c-hero-ticker-depth .far{top:13%;font-size:13cqi}.c-hero-ticker-depth .mid{top:22%;font-size:46cqi}.c-hero-ticker-depth .near{top:57%;font-size:25cqi}.c-hero-ticker-depth .thing{height:76%;bottom:11%}.c-hero-ticker-depth .foot{flex-wrap:wrap;margin:0 -20px -20px;padding:16px 20px 20px}.c-hero-ticker-depth .foot p{flex:1 1 100%;max-width:none}.c-hero-ticker-depth .go{flex:1;padding:0 6px;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.c-hero-ticker-depth .go{transition:none}.c-hero-ticker-depth .foot button{display:none}}
+</style>
+<section class="c-hero-ticker-depth" aria-label="The Cast Hall">
+  <header><b>The Cast Hall</b><nav aria-label="Main"><a href="#/heads">Heads</a><a href="#/hours">Hours</a><a href="#/bar">The bar</a></nav></header>
+  <h2>Stay late. Thursdays, lights down at eight. Look her in the eye.</h2>
+  <div class="band" tabindex="0" role="application" aria-label="Three rows of running words. Arrow keys push them."><div class="line far" data-depth=".45" aria-hidden="true">Thursdays, lights down at eight</div><div class="line mid" data-depth="1" aria-hidden="true">Stay late</div><img class="thing" src="carried:head-3.webp" alt="A Roman portrait bust in marble: a young woman with waved hair and long curls"><div class="line near" data-depth="1.9" aria-hidden="true">Look her in the eye</div></div>
+  <div class="foot"><p>Forty marble heads, one bar, and nobody telling you to keep moving.</p><button type="button" class="go" aria-pressed="false">Hold the words</button><a class="go" href="#/late">Come on Thursday, €7</a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-ticker-depth')) {
+  const band = s.querySelector('.band'), thing = s.querySelector('.thing'), btn = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lines = [...s.querySelectorAll('.line')].map((e) => ({ e, text: e.textContent, d: +e.dataset.depth, w: 1 }));
+  let at = 0, v = calm ? 0 : -70, held, over = false, stop = calm, seen = true, due = 0, last = 0, W0;
+  const fill = () => { for (const l of lines) { l.e.innerHTML = `<span>${l.text}</span>`; l.w = l.e.firstChild.getBoundingClientRect().width || 1; l.e.innerHTML = `<span>${l.text}</span>`.repeat(Math.ceil(s.clientWidth / l.w) + 2); } draw(); };
+  const draw = () => { const lean = Math.max(-1, Math.min(1, v / 1600)); for (const l of lines) { const m = (at * l.d) % l.w; l.e.style.transform = `translateX(${(m > 0 ? m - l.w : m).toFixed(2)}px) skewX(${(-lean * 9 * l.d).toFixed(2)}deg)`; } thing.style.transform = `rotate(${(lean * 3.4).toFixed(2)}deg)`; };
+  const tick = (now) => { const dt = Math.min(.2, (now - last) / 1000); last = now; due = 0; if (!held) { const cruise = stop || over ? 0 : -70; v += (cruise - v) * (1 - Math.exp(-dt * (Math.abs(v) > 160 ? 1.5 : 4))); if (!cruise && Math.abs(v) < 1) v = 0; at += v * dt; } else v *= Math.exp(-dt * 6); draw(); if (seen && (held || v || !(stop || over))) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  band.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault(); band.setPointerCapture(e.pointerId); held = { x: e.clientX, t: e.timeStamp }; go(); });
+  band.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !over) { over = true; } if (!held) return; const d = e.clientX - held.x, dt = Math.max(1, e.timeStamp - held.t); at += d; v = Math.max(-3600, Math.min(3600, v * .55 + d / dt * 450)); held = { x: e.clientX, t: e.timeStamp }; draw(); });
+  for (const n of ['pointerup', 'pointercancel']) band.addEventListener(n, (e) => { held = null; if (calm) v = 0; go(); }); band.addEventListener('pointerleave', () => { over = false; go(); });
+  band.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); if (calm) { at += d * 160; draw(); } else { v += d * 700; go(); } } });
+  btn.onclick = () => { stop = !stop; btn.textContent = stop ? 'Let them run' : 'Hold the words'; btn.ariaPressed = String(stop); go(); };
+  document.fonts.ready.then(() => new ResizeObserver(() => { if (s.clientWidth !== W0) { W0 = s.clientWidth; fill(); if (!calm) go(); } }).observe(s)); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !calm) go(); }).observe(s);
+}
+<\/script>
 </script></div></article><h3>Make one nobody has</h3><p class="g-lead">The one to notice in your own work: a small pill, a centred line of eight words or so, a grey sentence, two buttons side by side, then a row of company logos. About half of the hundred were this, over a different background each time. A good picture carried some of them. It is not forbidden; it is what you get when nobody chose.</p><ol class="g-make"><li><h4>Say what is true only here</h4><p>One sentence about this business that would be false for the next one: the stove, the 1669 violin, the room that shuts at two. No sentence, no first screen yet; go back to the research.</p></li><li><h4>Name the thing</h4><p>The one physical thing in that sentence. A place, an object, a hand doing something, a plate, a page. If it is software, the thing is where it is used or what it changes, never a glow.</p></li><li><h4>Find it, really</h4><p><code>antislop pictures "&lt;the thing&gt;"</code> looks through collections that give their pictures away. Look at twenty, not three. The owner’s own photograph beats all of them; ask for it. A made picture is allowed when it shows no real person, place or product as if it had been photographed, and the page says so where it matters.</p></li><li><h4>Write three, far apart</h4><p>Three first screens from three different lines of <code>antislop hero</code>, one sentence each. Cross out the one you thought of first. If two would look alike with the colours removed, they are one.</p></li><li><h4>Take it apart</h4><p>Cut the subject from its ground (<code>antislop pictures cut</code>), so something can pass behind. Take the ground colour from the picture. Two layers make depth; five make a mess.</p></li><li><h4>Give the visitor one thing to do</h4><p>Turn it, open it, slow it, ask it, come closer. It must show something they could not see before. If it only decorates, leave it out.</p></li><li><h4>Set the words last</h4><p>Four words or fewer, very large, or one plain sentence, small, where the picture is quiet. Never middling. Then one line of fact and one action named by its result.</p></li><li><h4>Look, at both sizes</h4><p><code>antislop look</code>. On the phone it is a different picture, not a smaller one: crop again, move the words, check nothing covers a face or a whole letter.</p></li><li><h4>Ask the hard question</h4><p>Cover the name. Could a competitor use this tomorrow? Then change the thing, not the styling, and go round again. Two rounds is normal.</p></li></ol></section>
 
 <section class="g-chapter" id="colour">

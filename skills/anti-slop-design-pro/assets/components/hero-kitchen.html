@@ -1,0 +1,62 @@
+<!--
+id: hero-kitchen
+title: A dish from above that comes apart into what is in it
+use: food where the parts are the point: a kitchen, a box of fruit, a recipe, a drink
+not: a dish with twenty ingredients, or one that is better not looked into
+motion: pull anywhere on the board and the pieces slide apart as far as the hand goes, each with its own weight; let go and they fall back into place. A tap leaves them apart
+keys: the button takes it apart and puts it together
+picture: food-4.webp for the board and plate; fruit cut out of three plates engraved in the years 1805 to 1812
+-->
+<style>
+.c-hero-kitchen{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-kitchen header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-kitchen nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-kitchen header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-kitchen nav a:nth-child(n+3){display:none}}
+.c-hero-kitchen h2{margin:0;font:var(--display-weight) clamp(4.6rem,15.5cqi,14rem)/.84 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-kitchen p{margin:0}
+.c-hero-kitchen .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-kitchen .go:active{scale:.96}
+.c-hero-kitchen :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-kitchen{--t:0;color:oklch(from var(--accent) .27 .06 35);background:radial-gradient(80% 90% at 30% 0,rgb(255 255 255/.7),#0000 70%),repeating-linear-gradient(90deg,rgb(0 0 0/.022) 0 1px,#0000 1px 4px),repeating-linear-gradient(rgb(0 0 0/.022) 0 1px,#0000 1px 4px),oklch(from var(--accent) .87 .115 92)}
+.c-hero-kitchen h2{position:absolute;inset:0 clamp(16px,3cqi,34px);z-index:-1;display:flex;justify-content:space-between;align-items:center;padding-bottom:5%;opacity:calc(1 - var(--t)*.86);pointer-events:none}
+.c-hero-kitchen .table{position:absolute;left:50%;top:48.5%;width:0;height:0}
+.c-hero-kitchen .board{position:absolute;width:960px;height:720px;left:-586px;top:-359px;transform-origin:586px 359px;scale:var(--k,.7);rotate:calc(var(--t)*-16deg)}.c-hero-kitchen .board img{display:block;clip-path:circle(342px at 586px 359px);width:960px;height:720px;max-width:none}
+.c-hero-kitchen .board::before{content:"";position:absolute;left:246px;top:19px;width:680px;height:680px;border-radius:50%;box-shadow:0 14px 20px rgb(0 0 0/.3),0 60px 90px -10px rgb(0 0 0/.44)}
+.c-hero-kitchen .grip{all:unset;position:absolute;border-radius:50%;translate:-50% -50%;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:#0000}.c-hero-kitchen .grip:active{cursor:grabbing}
+.c-hero-kitchen .bit{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 calc(5px + var(--t)*16px) calc(5px + var(--t)*12px) rgb(0 0 0/.42))}.c-hero-kitchen .bit>i{position:absolute;left:0;top:0;display:block}.c-hero-kitchen .bit img{display:block;width:640px;height:831px;max-width:none}
+.c-hero-kitchen .name{position:absolute;white-space:nowrap;translate:-50% 0;font-weight:650;opacity:calc(var(--t)*2.4 - 1.3);text-align:center;line-height:1.25;pointer-events:none}.c-hero-kitchen .name small{display:block;font-size:.9375rem;font-weight:550}
+.c-hero-kitchen .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:flex;align-items:center;gap:12px;pointer-events:none}.c-hero-kitchen .foot>*{pointer-events:auto}.c-hero-kitchen .foot p{flex:1;max-width:20rem;margin-right:auto}
+.c-hero-kitchen .foot button{border:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;background:linear-gradient(rgb(255 255 255/.85),rgb(255 255 255/.5));box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(0 0 0/.16),0 8px 16px -8px rgb(0 0 0/.4)}
+.c-hero-kitchen a.go{background:linear-gradient(rgb(255 255 255/.2),#0000 55%),oklch(from var(--accent) .5 .17 28);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 14px 24px -12px rgb(0 0 0/.7)}
+@container (max-width:44rem){.c-hero-kitchen h2{inset:4.6rem 18px auto;font-size:21.5cqi;justify-content:start;gap:.22em;padding:0;opacity:calc(1 - var(--t)*1.3)}.c-hero-kitchen .table{top:51%}.c-hero-kitchen .foot{flex-wrap:wrap}.c-hero-kitchen .foot p{flex:1 1 100%;max-width:none}.c-hero-kitchen .go{flex:1;padding:0 10px}.c-hero-kitchen .name{font-size:.9375rem}}
+@media (prefers-reduced-motion:reduce){.c-hero-kitchen .go{transition:none}}
+</style>
+<section class="c-hero-kitchen" aria-label="Stone and Stem">
+  <header><b>Stone & Stem</b><nav aria-label="Main"><a href="#/boxes">Boxes</a><a href="#/trees">The trees</a><a href="#/when">What is ripe</a></nav></header>
+  <h2><span>Just</span> <span>fruit</span></h2>
+  <div class="table"><div class="board"><img src="pictures/food-4.webp" alt="A blue patterned plate on a round wooden board, from above, with fruit on it"></div><div class="grip"></div></div>
+  <div class="foot"><p role="status"></p><button type="button" class="go" aria-pressed="false">Take it apart</button><a class="go" href="#/box">Send me the plate</a></div>
+</section>
+<script type="module">
+/* name, grams, picture, its outline in the picture and its middle, then: where it lies (across, down, size, turn), where it goes, and where on a phone */
+const FRUIT = [
+  ['Leaf, for looks', 1, 'pictures/plate-4.webp', 'M357 799Q382 762 430 724Q470 682 529 651Q590 625 639 600Q615 632 609 653Q590 690 560 726Q520 752 488 770Q450 795 400 798z', 498, 700, -108, 58, .62, 34, -300, -198, 8, -262],
+  ['Red peach', 152, 'pictures/plate-4.webp', 'M434 382Q436 396 436 410T430 437T410 461T380 476T346 482T311 482T278 474T250 458T231 436T222 410T223 382T233 356T252 334T280 318T312 312T344 314T376 320T404 334T424 356T434 382', 329, 396, -46, 4, .62, -8, -436, -52, -118, -214],
+  ['White peach', 168, 'pictures/plate-4.webp', 'M430 659Q432 674 430 689T420 718T400 743T372 760T338 767T304 766T270 760T240 744T222 718T214 689T215 659T225 630T244 606T272 589T304 579T338 578T372 586T401 603T421 629T430 659', 321, 674, 62, -34, .6, 14, 372, -164, 118, -206],
+  ['Purple plum', 61, 'pictures/plate-7.webp', 'M319 180Q324 200 320 220T305 254T281 272T254 270T231 250T222 218T226 184T238 158T257 141T280 136T303 149T319 180', 267, 200, -40, -88, .62, -38, -296, 66, -142, -24],
+  ['Yellow plum', 74, 'pictures/plate-7.webp', 'M385 672Q386 684 385 696T378 719T365 739T349 752T330 756T311 754T294 747T279 734T270 715T267 694T269 674T276 656T284 640T296 625T312 615T330 611T350 615T367 628T379 648T385 672', 321, 684, 70, 72, .62, 24, 436, 24, 138, -18],
+  ['Blue plum', 46, 'pictures/plate-7.webp', 'M152 482Q156 496 152 509T139 531T119 542T96 540T78 527T70 507T70 486T80 468T97 456T117 454T138 462T152 482', 107, 496, -6, 98, .68, 0, -428, 150, -112, 132],
+  ['Cherries, 3', 25, 'pictures/plate-13.webp', 'M345 660Q346 668 345 674T338 685T326 691T313 690T302 684T297 674T296 660T301 648T313 642T326 642T338 648T345 660', 320, 667, 8, -104, .86, -10, 316, 168, 104, 142],
+  ['', 0, 'pictures/plate-13.webp', 'M546 658Q548 664 546 670T540 681T530 687T518 687T508 681T502 670T502 657T508 645T518 640T530 641T540 647T546 658', 525, 664, 44, -116, .86, 20, 288, 126, 82, 112],
+  ['', 0, 'pictures/plate-13.webp', 'M386 695Q388 702 384 708T376 719T366 726T354 726T342 720T335 709T334 694T339 681T352 674T366 674T378 682T386 695', 360, 702, -104, -34, .86, 30, 346, 122, 122, 108]];
+for (const s of document.querySelectorAll('.c-hero-kitchen')) {
+  const table = s.querySelector('.table'), grip = s.querySelector('.grip'), btn = s.querySelector('button'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, sum = FRUIT.reduce((a, f) => a + f[1], 0);
+  const bits = FRUIT.map(([name, g, pic, d, cx, cy], i) => { const e = document.createElement('div'); e.className = 'bit'; e.innerHTML = `<i style="clip-path:path('${d}');margin:${-cy}px 0 0 ${-cx}px"><img src="${pic}" alt=""></i>`; table.insertBefore(e, grip); let l; if (name) { l = document.createElement('div'); l.className = 'name'; l.innerHTML = `${name}<small>${g} g</small>`; table.append(l); } return { e, l, t: 0, v: 0, w: 120 - i * 7, half: Math.max(...d.match(/ \d+/g)) - cy }; });
+  let to = 0, open = false, held, due = 0, last = 0, W = 0;
+  const draw = () => { const small = W < 700, u = small ? W / 390 : Math.min(1.3, W / 1100), k = small ? .6 : 1; let sum = 0; bits.forEach((b, i) => { const f = FRUIT[i], t = b.t, a = small ? 12 : 10, x = (f[6] * k * (1 - t) + f[a] * t) * u, y = (f[7] * k * (1 - t) + f[a + 1] * t) * u, z = f[8] * u * k * (1 + t * (small ? -.06 : .16)); sum += t; b.e.style.transform = `translate(${x}px,${y}px) rotate(${f[9] * (1 - t * .8)}deg) scale(${z})`; if (b.l) b.l.style.transform = `translate(${x}px,${y + (i ? b.half : 78) * z + 6}px)`; }); const t = Math.max(0, Math.min(1.1, sum / bits.length)); s.style.setProperty('--t', t.toFixed(3)); s.style.setProperty('--k', ((small ? .5 : .73) * u * (1 - t * (small ? .34 : .16))).toFixed(4)); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), busy = false; last = now; due = 0; for (; dt > 0; dt -= .004) for (const b of bits) { b.v += ((to - b.t) * b.w - b.v * 15) * .004; b.t += b.v * .004; } for (const b of bits) { if (calm) { b.t = to; b.v = 0; } if (Math.abs(to - b.t) + Math.abs(b.v) > .002) busy = true; } draw(); if (busy) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  const put = (o) => { open = o; to = o ? 1 : 0; btn.textContent = o ? 'Put it back' : 'Take it apart'; btn.ariaPressed = String(o); say.textContent = o ? `Seven names, ${sum} g. The fork is ours, please send it back.` : 'Picked this morning, washed, and put on a plate. That is the recipe.'; go(); };
+  grip.addEventListener('pointerdown', (e) => { if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault(); grip.setPointerCapture(e.pointerId); held = { x: e.clientX, y: e.clientY, far: 0 }; });
+  grip.addEventListener('pointermove', (e) => { if (!held) return; const d = Math.hypot(e.clientX - held.x, e.clientY - held.y); held.far = Math.max(held.far, d); if (d > 5) { to = Math.max(0, Math.min(1.08, open ? 1 - d / 190 : d / 190)); go(); } });
+  for (const n of ['pointerup', 'pointercancel']) grip.addEventListener(n, () => { if (!held) return; const f = held.far; held = null; put(f < 6 && n === 'pointerup' ? !open : false); });
+  btn.onclick = () => put(!open); put(false);
+  new ResizeObserver(() => { W = s.clientWidth; const r = W < 700 ? W * .88 : Math.min(1.3, W / 1100) * 500; grip.style.width = grip.style.height = `${r}px`; draw(); }).observe(s);
+}
+</script>

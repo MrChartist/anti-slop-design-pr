@@ -1,0 +1,71 @@
+<!--
+id: hero-weather
+title: Rain on the window, and a word written in the mist
+use: a place where the weather is half the reason to go: a hut, an inn, a bath house, a café by the sea
+not: bad news about the weather, or a page people open in a hurry
+motion: drops land, hang and run as they do on glass; the hand wipes the mist away and it slowly comes back; scrolling on, or the button, clears the sky. For reduced motion the rain hangs still
+keys: Tab to the button that lets it clear, then to the link
+picture: place-17.webp, or any wide view with a bright sky and dark ground
+-->
+<style>
+.c-hero-weather{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-weather header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-weather nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-weather header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-weather nav a:nth-child(n+3){display:none}}
+.c-hero-weather h2{margin:0;font:var(--display-weight) clamp(4.6rem,18.4cqi,15.5rem)/.83 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-weather p{margin:0}
+.c-hero-weather .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-weather .go:active{scale:.96}
+.c-hero-weather :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-weather{--k:0;color:#fff;background:#000}
+.c-hero-weather>:is(img,canvas,.sun){position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:46% 60%}
+.c-hero-weather>img{filter:brightness(calc(.74 + var(--k)*.42)) saturate(calc(.75 + var(--k)*.55));scale:calc(1.05 - var(--k)*.05)}
+.c-hero-weather .sun{opacity:var(--k);background:radial-gradient(70% 80% at 52% 0,oklch(from var(--accent) .92 .09 80/.6),#0000 70%),linear-gradient(#0000 55%,rgb(0 0 0/.5))}
+.c-hero-weather>canvas{z-index:-1;cursor:grab;touch-action:pan-y}
+.c-hero-weather header{color:#000}
+.c-hero-weather h2{position:absolute;left:clamp(18px,3.2cqi,36px);bottom:8rem;color:rgb(255 255 255/var(--k));pointer-events:none;text-shadow:0 2px 40px rgb(0 0 0/calc(var(--k)*.4))}.c-hero-weather h2 span{display:block;white-space:nowrap}
+.c-hero-weather .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,3cqi,32px);display:flex;align-items:center;gap:14px;pointer-events:none}.c-hero-weather .foot>*{pointer-events:auto}
+.c-hero-weather p{flex:1;max-width:25rem;margin-right:auto;text-shadow:0 1px 10px rgb(0 0 0/.6)}
+.c-hero-weather button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-hero-weather a.go{background:linear-gradient(#fff,oklch(from var(--accent) .93 .015 70));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 28px -8px rgb(0 0 0/.6)}
+@container (max-width:44rem){.c-hero-weather h2{font-size:21.5cqi;bottom:13.4rem}.c-hero-weather .foot{flex-wrap:wrap}.c-hero-weather p{flex:1 1 100%}.c-hero-weather .go{flex:1;padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.c-hero-weather .go{transition:none}}
+</style>
+<section class="c-hero-weather" aria-label="The Upper Hut">
+  <img src="pictures/place-17.webp" alt="A road winding down a brown glen to the water, hills on both sides"><div class="sun"></div><canvas aria-hidden="true"></canvas>
+  <header><b>The Upper Hut</b><nav aria-label="Main"><a href="#/hut">The hut</a><a href="#/path">The path up</a><a href="#/kitchen">Kitchen</a></nav></header>
+  <h2><span>Stay till</span><span>it clears</span></h2>
+  <div class="foot"><p role="status"></p><button type="button" class="go" aria-pressed="false">Let it clear</button><a class="go" href="#/bunk">Keep me a bunk</a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-weather')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), x = cv.getContext('2d'), pic = $('img'), btn = $('button'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, R = Math.random, new2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  let W, H, D, fog, f, mist, hole, rim, drop, runs = [], feet = [], K = 0, goal = 0, on = false, seen = true, last = 0, due = 0, was;
+  const bead = (g, a, b, r) => g.drawImage(drop, a - r, b - r * 1.12, r * 2, r * 2.3);
+  /* A drop is a lens: it holds the whole view upside down. */
+  const make = () => {
+    W = s.clientWidth; H = s.clientHeight; D = Math.min(1.5, devicePixelRatio); cv.width = W * D; cv.height = H * D; const pw = pic.naturalWidth, ph = pic.naturalHeight, z = Math.max(W / pw, H / ph), cover = [(W - pw * z) * .46, (H - ph * z) * .6, pw * z, ph * z];
+    const [tiny, t] = new2(56, 36); t.imageSmoothingQuality = 'high'; t.drawImage(pic, 0, 0, 56, 36);
+    let g; [drop, g] = new2(96, 110); g.beginPath(); g.moveTo(48, 2); g.bezierCurveTo(78, 2, 94, 40, 94, 66); g.bezierCurveTo(94, 94, 72, 108, 48, 108); g.bezierCurveTo(24, 108, 2, 94, 2, 66); g.bezierCurveTo(2, 40, 18, 2, 48, 2); g.clip(); g.save(); g.scale(1, -1); g.drawImage(pic, -20, -118, 136, 126); g.restore();
+    let q = g.createRadialGradient(48, 64, 16, 48, 58, 56); q.addColorStop(0, 'rgb(255 255 255/.1)'); q.addColorStop(.7, 'rgb(0 0 0/.12)'); q.addColorStop(1, 'rgb(0 0 0/.75)'); g.fillStyle = q; g.fillRect(0, 0, 96, 110); g.fillStyle = 'rgb(255 255 255/.9)'; g.beginPath(); g.ellipse(33, 30, 9, 5, -.7, 0, 7); g.fill(); g.fillStyle = 'rgb(255 255 255/.4)'; g.beginPath(); g.ellipse(50, 95, 26, 6, 0, 0, 7); g.fill();
+    [mist, g] = new2(W, H); for (let i = 0; i < 12; i++) { g.globalAlpha = 1 / (i + 1); g.drawImage(tiny, cover[0] + Math.sin(i * 2.4) * 5 * i - 20, cover[1] + Math.cos(i * 2.4) * 5 * i - 20, cover[2] + 40, cover[3] + 40); } g.globalAlpha = 1;
+    q = g.createLinearGradient(0, 0, 0, H); for (const [a, c] of [[0, '255 255 255/.5'], [.5, '232 236 240/.62'], [.74, '205 212 218/.5'], [.84, '90 94 98/.4'], [1, '0 0 0/.5']]) q.addColorStop(a, `rgb(${c})`); g.fillStyle = q; g.fillRect(0, 0, W, H);
+    [fog, f] = new2(W * D, H * D); f.scale(D, D); f.drawImage(mist, 0, 0); f.lineCap = f.lineJoin = 'round';
+    for (let i = 0; i < W * H / 260; i++) bead(f, R() * W, R() * H, .5 + R() ** 3 * 2.4); for (let i = 0; i < W * H / 4200; i++) bead(f, R() * W, 78 + R() * (H - 78), 2.5 + R() ** 3 * 9);
+    let hg, rg; [hole, hg] = new2(W * D, H * D); [rim, rg] = new2(W * D, H * D); feet = []; const o = s.getBoundingClientRect(), h = getComputedStyle($('h2'));
+    for (const c of [hg, rg]) { c.scale(D, D); c.font = `${h.fontWeight} ${h.fontSize} ${h.fontFamily}`; c.letterSpacing = h.letterSpacing; try { c.fontStretch = h.fontStretch === '100%' ? 'normal' : h.fontStretch; } catch { /* older browsers write it plain */ } c.lineJoin = 'round'; }
+    for (const e of s.querySelectorAll('h2 span')) { const b = e.getBoundingClientRect(), m = hg.measureText(e.textContent), X = b.left - o.left, Y = b.top - o.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent; hg.lineWidth = 5; hg.strokeText(e.textContent, X, Y); hg.fillText(e.textContent, X, Y); rg.lineWidth = 7.5; rg.strokeStyle = 'rgb(255 255 255/.75)'; rg.strokeText(e.textContent, X, Y); for (let i = 0; i < 8; i++) feet.push([X + R() * m.width, Y]); }
+    rg.globalCompositeOperation = 'destination-out'; rg.drawImage(hole, 0, 0, W, H); draw();
+  };
+  const draw = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); if (K > .995) return; x.globalAlpha = 1 - K; x.drawImage(fog, 0, 0); x.globalCompositeOperation = 'destination-out'; x.globalAlpha = .94; x.drawImage(hole, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1 - K; x.drawImage(rim, 0, 0); x.scale(D, D); for (const r of runs) bead(x, r.x, r.y, r.r); x.globalAlpha = 1; };
+  const cut = (a, b, c, d, w, o = 1) => { f.globalCompositeOperation = 'destination-out'; f.strokeStyle = `rgb(0 0 0/${o})`; f.lineWidth = w; f.beginPath(); f.moveTo(a, b); f.lineTo(c, d); f.stroke(); f.globalCompositeOperation = 'source-over'; };
+  const run = (a, b, r = 3.5 + R() * 5) => runs.push({ x: a, y: b, r, v: 0, to: 0, stay: R() * .6 });
+  const tick = (now) => {
+    let dt = Math.min(.2, (now - last) / 1000); last = now; due = 0; K += (goal - K) * (calm ? 1 : 1 - Math.exp(-dt * 2.6)); if (Math.abs(goal - K) < .004) K = goal; s.style.setProperty('--k', K.toFixed(3));
+    if (!calm) { if (R() < dt * 5 * (1 - K) && runs.length < W / 40) { const n = R() < .35 && feet[R() * feet.length | 0]; n ? run(...n) : run(R() * W, 80 + R() * H * .5); } if (R() < dt * 40 * (1 - K)) bead(f, R() * W, R() * H, 1 + R() ** 3 * 5); if (R() < dt * 2) { f.globalAlpha = .035; f.drawImage(mist, 0, 0, W, H); f.globalAlpha = 1; }
+      for (const r of runs) { if ((r.stay -= dt) > 0) { r.to = 60 + R() * 260; continue; } if (R() < dt * 1.6) r.stay = R() * .9; r.v += (r.to - r.v) * Math.min(1, dt * 7); const y = r.y + r.v * dt, a = r.x + (R() - .5) * .9; cut(r.x, r.y, a, y, r.r * 1.2, .34); if (R() < dt * 9) bead(f, a + (R() - .5) * r.r, y - r.r * 2.4, r.r * (.2 + R() * .22)); r.x = a; r.y = y; r.r -= dt * .3; } runs = runs.filter((r) => r.y < H + 20 && r.r > 1.6); }
+    draw(); if (seen && ((!calm && K < .995) || K !== goal)) go();
+  }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } };
+  const sky = () => { const r = s.getBoundingClientRect(), k = on ? 1 : Math.max(0, Math.min(1, -r.top / r.height * 1.9)); if (k === goal && say.textContent) return; goal = k; const t = k > .6 ? 'And there is the glen. The path down is dry by four.' : 'Rain since breakfast. The stove is lit, there is soup, and nobody is going anywhere.'; if (say.textContent !== t) say.textContent = t; btn.textContent = on ? 'Let it rain' : 'Let it clear'; btn.ariaPressed = String(on); go(); };
+  btn.onclick = () => { on = !on; sky(); }; addEventListener('scroll', sky, { passive: true });
+  s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top]; if (was && f && !e.target.closest('a,button')) { for (let w = 86; w > 30; w -= 7) cut(...was, ...p, w, .2); if (!calm && R() < .14) run(p[0], p[1] + 30); if (calm) draw(); } was = p; }); s.addEventListener('pointerleave', () => { was = null; });
+  let w0; Promise.all([pic.decode().catch(() => {}), document.fonts.ready]).then(() => { new ResizeObserver(() => { if (s.clientWidth !== w0) { w0 = s.clientWidth; make(); sky(); go(); } }).observe(s); }); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && f) go(); }).observe(s);
+}
+</script>

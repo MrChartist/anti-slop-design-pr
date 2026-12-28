@@ -1,0 +1,61 @@
+<!--
+id: hero-paper
+title: A folded sheet, big flaps that open on pictures
+use: an invitation to look inside: a weekend away, a programme, a children's book, a set of recipes
+not: anything needed in a hurry, since half of it is behind paper
+motion: four flaps lift one after another, turn right over on their folds and lie flat on their neighbours; the open one closes the same way. Without motion they are simply open
+keys: every square is a button: Tab to it, Enter opens or closes
+picture: five photographs, any shape
+-->
+<style>
+.c-hero-paper{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-paper header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-paper nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-paper header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-paper nav a:nth-child(n+3){display:none}}
+.c-hero-paper h2{margin:0;font:var(--display-weight) clamp(3.6rem,10.6cqi,9.4rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-paper p{margin:0}
+.c-hero-paper .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}.c-hero-paper .go:active{scale:.96}
+.c-hero-paper :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-paper{--sheet:oklch(from var(--accent) .96 .018 88);color:oklch(from var(--accent) .25 .04 30);background:var(--sheet)}
+.c-hero-paper{display:grid;grid-template-rows:auto minmax(0,1fr)}.c-hero-paper header{background:linear-gradient(#0000 60%,rgb(0 0 0/.045)),var(--sheet);box-shadow:0 .5px 0 rgb(0 0 0/.2),0 5px 16px rgb(0 0 0/.26)}
+.c-hero-paper :is(.sheet,.fold){display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(4,1fr)}.c-hero-paper .sheet{perspective:1500px;perspective-origin:50% 40%}.c-hero-paper .fold{grid-area:1/1/-1/-1;transform-style:preserve-3d}.c-hero-paper .sq:nth-child(1){grid-area:1/3}.c-hero-paper .sq:nth-child(2){grid-area:1/4}.c-hero-paper .sq:nth-child(3){grid-area:2/2}.c-hero-paper .sq:nth-child(4){grid-area:2/3}.c-hero-paper .sq:nth-child(5){grid-area:2/4}
+.c-hero-paper .words,.c-hero-paper .foot{position:relative;z-index:2;background:linear-gradient(100deg,rgb(255 255 255/.5),#0000 30% 90%,rgb(0 0 0/.05)),var(--sheet);box-shadow:0 0 0 .5px rgb(0 0 0/.12),0 6px 22px rgb(0 0 0/.24)}
+.c-hero-paper .words{grid-area:1/1/2/3;display:grid;align-items:end;padding:0 clamp(18px,3.4cqi,38px) clamp(18px,2.6cqi,30px)}
+.c-hero-paper .foot{grid-area:2/1;display:grid;align-content:space-between;gap:16px;padding:clamp(18px,2.4cqi,28px) clamp(18px,3.4cqi,38px) clamp(20px,2.8cqi,30px)}.c-hero-paper .foot p b{display:block;font-size:1.25rem;line-height:1.2;margin-bottom:6px}
+.c-hero-paper .sq{all:unset;position:relative;background:rgb(0 0 0/.12);cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:#0000}.c-hero-paper .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-hero-paper .sq:not([aria-expanded=true],:hover) img{visibility:hidden;transition:visibility 0s 1s}
+.c-hero-paper .sq::before{content:"";position:absolute;inset:0;z-index:1;box-shadow:inset 0 10px 26px -8px rgb(0 0 0/.6),inset 0 0 14px rgb(0 0 0/.3)}
+.c-hero-paper .f{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;transition:transform .75s var(--ease-move) calc(var(--n)*.1s);pointer-events:none}
+.c-hero-paper .f::before,.c-hero-paper .f::after{content:"";position:absolute;inset:0;clip-path:var(--p);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c-hero-paper .f::before{background:var(--shade),var(--c)}.c-hero-paper .f::after{background:linear-gradient(rgb(255 255 255/.5),#0000),oklch(from var(--c) calc(l*.4 + .56) calc(c*.42) h)}
+.c-hero-paper .t{--n:0;bottom:50%;--p:polygon(-.2% 0,100.2% 0,50% 100.6%);--q:polygon(0 100%,100% 100%,50% 0);--shade:linear-gradient(rgb(255 255 255/.26),rgb(255 255 255/.05));transform-origin:50% 0;transform:rotateX(calc(var(--lift)*1deg))}
+.c-hero-paper .r{--n:1;left:50%;--p:polygon(100% -.2%,100% 100.2%,-.6% 50%);--q:polygon(0 0,0 100%,100% 50%);--shade:linear-gradient(-90deg,rgb(0 0 0/.1),rgb(0 0 0/.02));transform-origin:100% 50%;transform:rotateY(calc(var(--lift)*1deg))}
+.c-hero-paper .b{--n:2;top:50%;--p:polygon(-.2% 100%,100.2% 100%,50% -.6%);--q:polygon(0 0,100% 0,50% 100%);--shade:linear-gradient(0deg,rgb(0 0 0/.24),rgb(0 0 0/.12));transform-origin:50% 100%;transform:rotateX(calc(var(--lift)*-1deg))}
+.c-hero-paper .l{--n:3;right:50%;--p:polygon(0 -.2%,0 100.2%,100.6% 50%);--q:polygon(100% 0,100% 100%,0 50%);--shade:linear-gradient(90deg,rgb(255 255 255/.14),rgb(255 255 255/.02));transform-origin:0 50%;transform:rotateY(calc(var(--lift)*-1deg))}
+.c-hero-paper :is(.t,.b)::after{transform:rotateX(180deg);clip-path:var(--q)}.c-hero-paper :is(.l,.r)::after{transform:rotateY(180deg);clip-path:var(--q)}
+.c-hero-paper .sq{--lift:2}.c-hero-paper .sq[aria-expanded=true]{--lift:175}
+.c-hero-paper .sq>i{position:absolute;inset:0;z-index:3;pointer-events:none}.c-hero-paper .sq:focus-visible{outline:0}.c-hero-paper .sq:focus-visible>i{transform:translateZ(14px);inset:8px;outline:3px solid #000;box-shadow:0 0 0 6px #fff;border-radius:6px}
+@media (hover:hover){.c-hero-paper .sq:not([aria-expanded=true]):hover{--lift:26}}
+.c-hero-paper .go{background:linear-gradient(rgb(255 255 255/.2),#0000 50%),oklch(from var(--accent) .52 .2 28);color:#fff;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 12px 20px -12px rgb(0 0 0/.7);padding:0 18px}
+@container (max-width:44rem){.c-hero-paper .sheet,.c-hero-paper .fold{grid-template:12rem repeat(2,minmax(0,1fr)) auto/repeat(2,1fr)}.c-hero-paper .fold{grid-template-rows:repeat(2,minmax(0,1fr));grid-area:2/1/4/-1}.c-hero-paper .sq:nth-child(n){grid-area:auto}.c-hero-paper .foot{grid-area:4/1/5/-1;grid-template-columns:1fr auto;align-items:center}.c-hero-paper h2{font-size:18.6cqi}.c-hero-paper .sq:nth-child(5){display:none}}
+@media (prefers-reduced-motion:reduce){.c-hero-paper :is(.f,.go){transition:none}}
+</style>
+<section class="c-hero-paper" aria-label="Fold and Go">
+  <header><b>Fold & Go</b><nav aria-label="Main"><a href="#/weekends">Weekends</a><a href="#/trains">Trains</a></nav></header>
+  <div class="sheet"><div class="fold">
+    <button type="button" class="sq" style="--a:.64 .2 30;--b:.83 .16 82" data-name="A brick lane" data-what="Two nights over a bakery. You will wake at five, and not mind."><img src="pictures/city-5.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.46 .15 262;--b:.8 .09 350" data-name="The long beach" data-what="Two nights, one towel each. The tide does the rest."><img src="pictures/sea-2.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.5 .11 160;--b:.64 .2 30" data-name="Roofs and vines" data-what="Three nights up a hill, with a terrace nobody has swept."><img src="pictures/place-21.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.83 .16 82;--b:.46 .15 262" data-name="Morning at the bakery" data-what="One night only. You get an apron, and what you bake."><img src="pictures/food-2.webp" alt=""></button>
+    <button type="button" class="sq" style="--a:.8 .09 350;--b:.5 .11 160" data-name="The bridge in fog" data-what="Two nights in the city. On Sunday it may be there."><img src="pictures/place-20.webp" alt=""></button>
+  </div>
+    <div class="words"><h2>Unfold a weekend</h2></div>
+    <div class="foot"><p role="status"></p><a class="go" href="#/go">Pack for this one</a></div>
+  </div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-paper')) {
+  const all = [...s.querySelectorAll('.sq')], say = s.querySelector('p');
+  for (const b of all) { b.ariaLabel = b.dataset.name; b.insertAdjacentHTML('beforeend', `${['t', 'r', 'b', 'l'].map((c, i) => `<span class="f ${c}" style="--c:oklch(from var(--accent) var(--${i % 2 ? 'b' : 'a'}))"></span>`).join('')}<i></i>`); }
+  const open = (b) => { for (const o of all) o.ariaExpanded = String(o === b); say.innerHTML = b ? `<b>${b.dataset.name}</b>${b.dataset.what}` : '<b>Weekends, folded</b>Lift any corner.'; };
+  for (const b of all) b.onclick = () => open(b.ariaExpanded === 'true' ? null : b);
+  open(null); setTimeout(() => all.some((b) => b.ariaExpanded === 'true') || open(all[1]), 500);
+}
+</script>
