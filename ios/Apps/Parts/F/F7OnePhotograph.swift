@@ -27,7 +27,7 @@ struct OnePhotograph: View {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { place = $0 }
                 .accessibilityLabel(words).accessibilityAddTraits(.isImage).accessibilityHint("Fills the screen")
                 .fullScreenCover(isPresented: $open) { PhotoInFront(image: image, words: words, from: place, zoom: zoom, away: $away) { show(false) }.presentationBackground(.clear) }
-                .task { if opens { try? await Task.sleep(for: .milliseconds(500)); show(true) } }
+                .task { if opens { try? await Task.sleep(for: .milliseconds(900)); show(true) } }
         }
     }
     /// The cover itself comes and goes at once; the picture does the moving.

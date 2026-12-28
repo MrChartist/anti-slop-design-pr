@@ -99,7 +99,7 @@ struct D4Demo: View {
         .navigationTitle("Left mitten, the back").toolbarTitleDisplayMode(.inline)
         .sensoryFeedback(.impact(weight: .light), trigger: done).sensoryFeedback(.selection, trigger: shown) { $1 }
         .onChange(of: shown) { _, now in if !now { picked = nil } }
-        .task { if picked != nil { try? await Task.sleep(for: .milliseconds(300)); shown = true } }
+        .task { if picked != nil { try? await Task.sleep(for: .milliseconds(900)); shown = true } }
     }
     private func open(_ c: Int, _ r: Int) { guard (0..<25).contains(c), (0..<21).contains(r) else { return }; picked = (c, r); shown = true }
 }
