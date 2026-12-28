@@ -7,7 +7,7 @@ FLAGS=(-sdk "$SDK" -swift-version 6 -default-isolation MainActor -enable-upcomin
 swift_in() { find "$@" -name '*.swift' 2>/dev/null; }
 make_app() { local A=$1 D="$B/$1.app"; rm -rf "$D"; mkdir -p "$D" "$B/$A.tmp"
   (cd "$B/$A.tmp" && xcrun swiftc "${FLAGS[@]}" -j 4 -module-name "$A" -emit-executable -o "$D/$A" $(cd ../.. && swift_in "$PWD/Kit" "$PWD/Apps/$A" "$PWD/Shared/$A")) > "$SAID/$A" 2>&1 || { touch "$SAID/$A.bad"; return; }
-  find Kit "Apps/$A" "Shared/$A" -type f ! -name '*.swift' ! -name app.json -exec cp {} "$D/" \; 2>/dev/null
+  find Kit "Apps/$A" "Shared/$A" -type f ! -name '*.swift' ! -name app.json ! -path '*.xcassets/*' -exec cp {} "$D/" \; 2>/dev/null
   if [ -d "Widgets/$A" ]; then local W="$D/PlugIns/${A}Widgets.appex"; mkdir -p "$W"; (cd "$B/$A.tmp" && xcrun swiftc "${FLAGS[@]}" -j 4 -application-extension -module-name "${A}Widgets" -emit-executable -Xlinker -e -Xlinker _NSExtensionMain -o "$W/${A}Widgets" $(cd ../.. && swift_in "$PWD/Kit" "$PWD/Shared/$A" "$PWD/Widgets/$A")) >> "$SAID/$A" 2>&1 || { touch "$SAID/$A.bad"; return; }; fi
   python3 - "$A" "$D" <<'P'
 import json,plistlib,sys,os
@@ -20,6 +20,9 @@ plistlib.dump(p,open(d+'/Info.plist','wb'));w=f'{d}/PlugIns/{a}Widgets.appex'
 if os.path.isdir(w): p=base(a+'Widgets',i+'.widgets');p.update(CFBundlePackageType='XPC!',NSExtension=dict(NSExtensionPointIdentifier='com.apple.widgetkit-extension'));plistlib.dump(p,open(w+'/Info.plist','wb'))
 P
   [ ! -d "$D/PlugIns" ] || codesign -s - --force "$D"/PlugIns/*.appex >/dev/null 2>&1; codesign -s - --force "$D" >/dev/null 2>&1; }
+# A symbol name that does not exist leaves an empty place and no error, so every name is looked up
+grep -rhoE '(systemImage|systemName|systemImageName|symbol|icon): "[a-z0-9.]+"' Apps Shared Widgets --include='*.swift' 2>/dev/null | sed 's/.*"\(.*\)"/\1/' | sort -u > "$SAID/.names"; printf 'import AppKit\nwhile let n = readLine() { if NSImage(systemSymbolName: n, accessibilityDescription: nil) == nil { print("NO SYMBOL error: \\(n)") } }\n' > "$SAID/look.swift"
+xcrun swiftc -o "$SAID/look" "$SAID/look.swift" 2>/dev/null && "$SAID/look" < "$SAID/.names" &
 APPS=$(for X in $UNITS; do echo "${X%%:*}"; done | sort -u)
 for A in $APPS; do while [ "$(jobs -rp | wc -l)" -ge 2 ]; do sleep 0.3; done; make_app "$A" & done; wait
 for A in $APPS; do echo "$A: $([ -e "$SAID/$A.bad" ] && echo WRONG || echo right)"; grep -hE '(error|warning):' "$SAID/$A" | sed "s#$PWD/##" | sort -u | head -80; [ -e "$SAID/$A.bad" ] && { BAD=1; tail -3 "$SAID/$A" | cut -c1-300; }; done

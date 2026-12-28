@@ -29,7 +29,7 @@ struct ReadyView: View {
             Track(you: 0, rival: nil, outer: 52)
             VStack(alignment: .leading, spacing: 10) {
                 Spacer(minLength: 0)
-                Text(runner.way.name).font(.system(size: big, weight: .black)).fontWidth(.compressed).lineHeight(.multiple(factor: 0.86)).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
+                Text(runner.way.name).font(.system(size: big, weight: .black)).fontWidth(.compressed).tightLines(0.18).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
                 Text(runner.rival.map { "\(km(runner.way.metres)). You ran it on \($0.on.formatted(.dateTime.weekday(.wide))) in \(clock($0.seconds))." } ?? "\(km(runner.way.metres)). The first time sets the time to beat.").font(.title3).fixedSize(horizontal: false, vertical: true)
                 if runner.refused { Text("Pace may not see where you are, so it cannot measure. Allow it in Settings, under Location.").font(.body.weight(.semibold)).padding(.top, 6); Button("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } }.buttonStyle(.glass) } else if runner.runs.isEmpty { Text("The phone’s edge is a track, and one lap of it is 400 metres. Where you are is only used while you run, and stays on this phone.").font(.body).opacity(0.86).padding(.top, 6).fixedSize(horizontal: false, vertical: true) }
                 Spacer(minLength: 0)
@@ -60,7 +60,7 @@ struct RunningView: View {
                     Text(clock(runner.seconds)).font(.title2.weight(.semibold)).monospacedDigit().accessibilityLabel("Time \(clock(runner.seconds))")
                     Text(km((runner.metres / 100).rounded(.down) * 100) + " of " + km(runner.way.metres)).font(.title3).opacity(0.8)
                     Spacer()
-                    if ahead != nil { Text("\(n)").font(.system(size: big * 2, weight: .black)).fontWidth(.compressed).monospacedDigit().contentTransition(.numericText()).lineHeight(.multiple(factor: 0.8)).minimumScaleFactor(0.5).lineLimit(1) }
+                    if ahead != nil { Text("\(n)").font(.system(size: big * 2, weight: .black)).fontWidth(.compressed).monospacedDigit().contentTransition(.numericText()).tightLines(0.22).minimumScaleFactor(0.5).lineLimit(1) }
                     Text(ahead == nil ? "First time here" : (n == 1 ? "second " : "seconds ") + ((ahead ?? 0) >= 0 ? "ahead" : "behind")).font(.system(size: big * 0.5, weight: .black)).fontWidth(.compressed)
                     if let r = runner.rival { Text("of the you who ran here on \(r.on.formatted(.dateTime.weekday(.wide)))").font(.title3).fixedSize(horizontal: false, vertical: true) }
                     Spacer()
@@ -87,7 +87,7 @@ struct RunningView: View {
     private var figure: some View {
         VStack(alignment: .leading, spacing: 0) {
             Spacer()
-            ForEach(Array(clock(runner.pace).split(separator: ":").enumerated()), id: \.offset) { Text($0.element).font(.system(size: 280, weight: .black)).fontWidth(.compressed).monospacedDigit().minimumScaleFactor(0.3).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading).lineHeight(.multiple(factor: 0.78)) }
+            VStack(alignment: .leading, spacing: -58) { ForEach(Array(clock(runner.pace).split(separator: ":").enumerated()), id: \.offset) { Text($0.element).font(.system(size: 270, weight: .black)).fontWidth(.compressed).monospacedDigit().minimumScaleFactor(0.3).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading) } }
             Text("minutes for a kilometre").font(.title3.weight(.semibold)).padding(.top, 10)
             Spacer()
         }

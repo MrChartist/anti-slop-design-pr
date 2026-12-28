@@ -13,7 +13,7 @@ struct RunView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(gain.map { abs($0) < 2 ? "The same as last time" : "\(Int(abs($0).rounded())) seconds \($0 > 0 ? "faster" : "slower")" } ?? "Your first \(km(run.metres))").font(.system(size: big, weight: .black)).fontWidth(.compressed).lineHeight(.multiple(factor: 0.88)).fixedSize(horizontal: false, vertical: true)
+                        Text(gain.map { abs($0) < 2 ? "The same as last time" : "\(Int(abs($0).rounded())) seconds \($0 > 0 ? "faster" : "slower")" } ?? "Your first \(km(run.metres))").font(.system(size: big, weight: .black)).fontWidth(.compressed).tightLines(0.16).fixedSize(horizontal: false, vertical: true)
                         Text("\(km(run.metres)) in \(clock(run.seconds)), \(clock(run.pace)) for each kilometre\(before.map { ", against \($0.on.formatted(.dateTime.weekday(.wide)))" } ?? "").").font(.title3).foregroundStyle(.secondary)
                     }
                     Line(way: Way.named(run.way), run: run).frame(height: 270)
@@ -85,7 +85,7 @@ struct WeekView: View {
             ScrollView {
                 if runner.runs.isEmpty { ContentUnavailableView("No runs yet", systemImage: "figure.run", description: Text("The first one can be short. Down the street and back counts.")).padding(.top, 120) } else {
                     VStack(alignment: .leading, spacing: 24) {
-                        VStack(alignment: .leading, spacing: 6) { Text("\(km(sum)) in seven days").font(.system(size: big, weight: .black)).fontWidth(.compressed).lineHeight(.multiple(factor: 0.9)).fixedSize(horizontal: false, vertical: true); Text(sum >= was ? "\(km(sum - was)) more than the week before." : "\(km(was - sum)) less than the week before. Rest is part of it.").font(.title3).foregroundStyle(.secondary) }
+                        VStack(alignment: .leading, spacing: 6) { Text("\(km(sum)) in seven days").font(.system(size: big, weight: .black)).fontWidth(.compressed).tightLines(0.14).fixedSize(horizontal: false, vertical: true); Text(sum >= was ? "\(km(sum - was)) more than the week before." : "\(km(was - sum)) less than the week before. Rest is part of it.").font(.title3).foregroundStyle(.secondary) }
                         VStack(spacing: 0) {
                             ForEach(days, id: \.self) { d in
                                 let there = on(d), m = there.reduce(0) { $0 + $1.metres }
@@ -135,7 +135,7 @@ struct WaysView: View {
                     Section("Times you ran it") { let all = runner.runs.filter { $0.way == w.id }.sorted { $0.on > $1.on }; if all.isEmpty { Text("Not yet") }; ForEach(all) { r in LabeledContent(r.on.formatted(.dateTime.weekday(.wide).day().month(.wide)), value: clock(r.seconds)) } }
                 }
                 .navigationTitle(w.name).toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar).navigationTransition(.zoom(sourceID: w.id, in: space))
-                .safeAreaBar(edge: .bottom) { Button { runner.way = w; path = []; tab = 0 } label: { Text("Run this one").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.extraLarge).padding(.horizontal, 20).padding(.bottom, 8) }
+                .safeAreaBar(edge: .bottom) { Button { runner.way = w; path = []; tab = 0 } label: { Text("Run this one").frame(maxWidth: .infinity) }.mainButton().controlSize(.extraLarge).padding(.horizontal, 20).padding(.bottom, 8) }
             }
         }
     }

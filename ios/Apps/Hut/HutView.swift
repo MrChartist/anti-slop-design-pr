@@ -35,7 +35,7 @@ struct HutView: View {
                 .onAppear { prepare(); if let s = Launch.screen, ["nights", "beds", "pay"].contains(s) { scroll.scrollTo(s == "nights" ? "nights" : "beds", anchor: s == "nights" ? .top : .bottom) } }
             }
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Back to the path", systemImage: "xmark", role: .cancel) { dismiss() } } }
-            .safeAreaBar(edge: .bottom) { if !nights.isEmpty, !beds.isEmpty { Button { pay = true } label: { Text("Pay \(price(nights))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large).padding(.horizontal, 20).padding(.bottom, 6).transition(.move(edge: .bottom).combined(with: .opacity)) } }
+            .safeAreaBar(edge: .bottom) { if !nights.isEmpty, !beds.isEmpty { Button { pay = true } label: { Text("Pay \(price(nights))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).padding(.bottom, 6).transition(.move(edge: .bottom).combined(with: .opacity)) } }
             .animation(.smooth, value: nights.count).animation(.smooth, value: beds.isEmpty)
             .sheet(isPresented: $pay) { check(nights) }
         }

@@ -45,7 +45,7 @@ struct SleepView: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Quiet at \((currentTime() + minutes * 60).formatted(date: .omitted, time: .shortened))").font(.largeTitle.bold()).monospacedDigit().contentTransition(.numericText())
                 Slider(value: $minutes.animation(.snappy), in: 5...90, step: 5) { Text("Minutes") } minimumValueLabel: { Text("5") } maximumValueLabel: { Text("90") }.sensoryFeedback(.selection, trigger: minutes)
-                Button { radio.sleep(Int(minutes)); dismiss() } label: { Text("Stop in \(Int(minutes)) minutes").monospacedDigit().frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large)
+                Button { radio.sleep(Int(minutes)); dismiss() } label: { Text("Stop in \(Int(minutes)) minutes").monospacedDigit().frame(maxWidth: .infinity) }.mainButton().controlSize(.large)
                 if radio.sleepAt != nil { Button("Play on all night", role: .destructive) { radio.sleep(nil); dismiss() }.frame(maxWidth: .infinity, minHeight: 44) }
                 Spacer(minLength: 0)
             }

@@ -19,7 +19,7 @@ struct DialView: View {
                 Scale(needle: radio.needle, ink: ink).ignoresSafeArea(edges: .top)
                 VStack(alignment: .leading, spacing: 10) {
                     Text(station.at.formatted(.number.precision(.fractionLength(1)))).font(.title3.weight(.semibold)).monospacedDigit()
-                    Text(station.name).font(.system(size: car ? big * 1.45 : big, weight: .bold).width(.expanded)).tracking(-1.5).lineHeight(.multiple(factor: 0.94)).minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
+                    Text(station.name).font(.system(size: car ? big * 1.45 : big, weight: .bold).width(.expanded)).tracking(-1.5).tightLines().minimumScaleFactor(0.6).fixedSize(horizontal: false, vertical: true)
                     Text(radio.trouble ?? line).font(.body.weight(.medium)).monospacedDigit()
                 }
                 .foregroundStyle(ink).opacity(1 - radio.noise).padding(.leading, 24).padding(.trailing, 60).padding(.bottom, 18)

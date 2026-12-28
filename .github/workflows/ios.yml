@@ -1,6 +1,6 @@
 name: ios
 on:
-  push: { branches: [main, ios], paths: ['ios/**', '.github/workflows/ios.yml'] }
+  push: { branches: [main, ios, ios-check], paths: ['ios/**', '.github/workflows/ios.yml'] }
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: ios }
-      - run: ios/shoot.sh "$RUNNER_TEMP/shots" ${{ matrix.load }}
+      # on ios-check only the code is read, which takes two minutes
+      - run: READ_ONLY=${{ github.ref == 'refs/heads/ios-check' && '1' || '' }} ios/shoot.sh "$RUNNER_TEMP/shots" ${{ matrix.load }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-${{ strategy.job-index }}', path: '${{ runner.temp }}/shots', retention-days: 5 }

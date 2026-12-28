@@ -68,7 +68,7 @@ struct AddView: View {
                 }
                 .padding(.horizontal, 24).sensoryFeedback(.selection, trigger: new.room)
                 TextField("Name", text: $new.name).textFieldStyle(.roundedBorder).font(.title3).submitLabel(.done).padding(.horizontal, 20)
-                Button { home.lamps.append(new); dismiss() } label: { Text("Put it in the \(House.rooms.first { $0.id == new.room }?.name.lowercased() ?? "house")").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large).padding(.horizontal, 20).disabled(new.name.trimmingCharacters(in: .whitespaces).isEmpty)
+                Button { home.lamps.append(new); dismiss() } label: { Text("Put it in the \(House.rooms.first { $0.id == new.room }?.name.lowercased() ?? "house")").frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).disabled(new.name.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             .padding(.bottom, 10)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark", role: .cancel) { dismiss() } } }

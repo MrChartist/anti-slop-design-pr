@@ -9,7 +9,7 @@ import SwiftUI
                 Tab("The path", systemImage: "point.topleft.down.to.point.bottomright.curvepath", value: 0) { PathView(done: { tab = 1 }) }
                 Tab("My nights", systemImage: "moon.stars", value: 1) { NightsView(find: { tab = 0 }) }
             }
-            .environment(trips).tint(.pine)
+            .environment(trips).tint(tab == 0 ? Color(red: 0.72, green: 0.93, blue: 0.82) : .pine)
         }
     }
 }
@@ -37,7 +37,7 @@ struct PathView: View {
                     }
                     Ridge(at: at).frame(height: room.size.height * 0.56)
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(there ? hut.name : "\(walk(Trail.minutes(to: at)))\nfrom the road").font(.system(size: big, weight: .bold)).tracking(-0.8).lineHeight(.multiple(factor: 0.94)).contentTransition(.opacity).fixedSize(horizontal: false, vertical: true)
+                        Text(there ? hut.name : "\(walk(Trail.minutes(to: at)))\nfrom the road").font(.system(size: big, weight: .bold)).tracking(-0.8).tightLines().contentTransition(.opacity).fixedSize(horizontal: false, vertical: true)
                         Text(there ? "\(walk(Trail.minutes(to: hut.km))) on foot, and \(Int((hut.high - 860) / 10) * 10) m higher than the road." : at < hut.km ? "\(hut.name) comes in \(walk(Trail.minutes(to: hut.km) - Trail.minutes(to: at)))." : "\(hut.name) lies \((at - hut.km).formatted(.number.precision(.fractionLength(1)))) km behind you.").monospacedDigit().fixedSize(horizontal: false, vertical: true)
                         Button { open = there ? hut : nil; if !there { withAnimation(calm ? nil : .smooth(duration: 0.8)) { at = hut.km } } } label: { Text(there ? "Sleep here from \(hut.price.formatted(.currency(code: "EUR").precision(.fractionLength(0))))" : "Walk to it").frame(maxWidth: .infinity) }
                             .buttonStyle(.glassProminent).tint(.white).foregroundStyle(Color(red: 0.05, green: 0.20, blue: 0.14)).controlSize(.large).padding(.top, 8).matchedTransitionSource(id: "hut", in: space)

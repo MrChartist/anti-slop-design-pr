@@ -54,7 +54,7 @@ struct TicketView: View {
             .frame(minHeight: 230)
             VStack(alignment: .leading, spacing: 18) {
                 Stepper(value: $people, in: 1...6) { Text(people == 1 ? "One person" : "\(people) people").font(.title3) }
-                Button { asking = true } label: { Text("Buy for \((2.4 * Double(people)).formatted(.currency(code: "EUR")))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.extraLarge)
+                Button { asking = true } label: { Text("Buy for \((2.4 * Double(people)).formatted(.currency(code: "EUR")))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.mainButton().controlSize(.extraLarge)
                 Text("The hour starts when you buy, so wait until you see the bus.").font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             .padding(24).frame(maxWidth: .infinity, alignment: .leading).background(Color(.secondarySystemGroupedBackground))

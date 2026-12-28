@@ -10,7 +10,8 @@ import SwiftUI
                 Tab("Plants", systemImage: "leaf", value: 1) { PlantsView() }
                 Tab("Away", systemImage: "suitcase", value: 2) { AwayView() }
             }
-            .environment(garden).tint(.leaf)
+            // over a dark photograph the chosen tab needs a light green
+            .environment(garden).tint(tab == 0 && Launch.screen != "done" && garden.today(currentTime()) != nil ? Color(red: 0.74, green: 0.93, blue: 0.58) : .leaf)
         }
     }
 }
@@ -56,7 +57,7 @@ struct TodayView: View {
             .foregroundStyle(.white).padding(.horizontal, 24).padding(.bottom, 16).dynamicTypeSize(...DynamicTypeSize.accessibility2).environment(\.colorScheme, .dark)
         }
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("Not now", systemImage: "ellipsis") { Button("The soil is still damp", systemImage: "hand.point.down") { postpone(plant) }; Button("Somebody already did", systemImage: "checkmark") { finish(plant) } } } }
-        .id(plant.id).transition(.opacity)
+        .id(plant.id).transition(.opacity).toolbarColorScheme(.dark, for: .navigationBar)
     }
 
     private func pour() { Task { while pouring, poured < 0.9 { poured += 0.0085; try? await Task.sleep(for: .milliseconds(16)) } } }
@@ -74,7 +75,7 @@ struct TodayView: View {
             Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.07, green: 0.11, blue: 0.07, alpha: 1) : UIColor(red: 0.86, green: 0.91, blue: 0.78, alpha: 1) }).ignoresSafeArea()
             Vine(given: garden.plants.flatMap(\.given), now: now).padding(.bottom, 190)
             VStack(alignment: .leading, spacing: 8) {
-                Text("Nobody needs\nanything today").font(.system(size: big, weight: .bold)).tracking(-0.8).lineHeight(.multiple(factor: 0.94)).fixedSize(horizontal: false, vertical: true)
+                Text("Nobody needs\nanything today").font(.system(size: big, weight: .bold)).tracking(-0.8).tightLines().fixedSize(horizontal: false, vertical: true)
                 if let next { Text("\(next.name) is next, \(max(1, next.days(now)) == 1 ? "tomorrow" : "in \(max(1, next.days(now))) days").").font(.title3) }
             }
             .padding(24)
@@ -82,7 +83,7 @@ struct TodayView: View {
     }
 
     private var empty: some View {
-        ContentUnavailableView { Label("No plants yet", systemImage: "leaf") } description: { Text("Take a picture of the first one. Green tells you the one day it needs you, and is quiet on all the others.") } actions: { Button("Add a plant") { add = true }.buttonStyle(.glassProminent).controlSize(.large); Button("Use six sample plants") { garden.plants = Plant.sample(currentTime()) } }
+        ContentUnavailableView { Label("No plants yet", systemImage: "leaf") } description: { Text("Take a picture of the first one. Green tells you the one day it needs you, and is quiet on all the others.") } actions: { Button("Add a plant") { add = true }.mainButton().controlSize(.large); Button("Use six sample plants") { garden.plants = Plant.sample(currentTime()) } }
     }
 }
 

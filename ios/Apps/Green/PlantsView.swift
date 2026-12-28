@@ -6,6 +6,7 @@ struct PlantsView: View {
     @State private var path: [Plant] = []
     @State private var add = false
     @Namespace private var space
+    @ScaledMetric(relativeTo: .headline) private var wide = 168.0
     private static let order = ["In the window", "Beside the window", "Away from the window"]
 
     var body: some View {
@@ -34,7 +35,7 @@ struct PlantsView: View {
     private func tile(_ p: Plant, _ now: Date) -> some View {
         let days = p.days(now)
         return VStack(alignment: .leading, spacing: 8) {
-            Color.clear.frame(width: 168, height: 216).background { Portrait(plant: p).scaledToFill() }.clipShape(.rect(cornerRadius: 22, style: .continuous))
+            Color.clear.frame(width: min(300, wide), height: min(330, wide * 1.28)).background { Portrait(plant: p).scaledToFill() }.clipShape(.rect(cornerRadius: 22, style: .continuous))
             VStack(alignment: .leading, spacing: 1) { Text(p.name).font(.headline); Text(days <= 0 ? "Thirsty" : days == 1 ? "Water tomorrow" : "Water in \(days) days").font(.subheadline).foregroundStyle(days <= 0 ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary)) }
         }
         .accessibilityElement(children: .combine)
@@ -45,7 +46,7 @@ struct PlantView: View {
     let id: String
     @Environment(Garden.self) private var garden
     @Environment(\.dismiss) private var dismiss
-    @State private var ill = Launch.screen == "ill" || Launch.screen == "answer"
+    @State private var ill = false
 
     var body: some View {
         let now = currentTime()
@@ -66,10 +67,10 @@ struct PlantView: View {
                     .padding(.bottom, 24)
                 }
                 .ignoresSafeArea(edges: .top)
-                .onAppear { if Launch.screen == "year" { scroll.scrollTo("year", anchor: .top) } }
+                .task { guard let s = Launch.screen else { return }; try? await Task.sleep(for: .seconds(0.8)); if s == "year" { scroll.scrollTo("year", anchor: .top) }; if s == "ill" || s == "answer" { ill = true } }
             }
             .toolbarVisibility(.hidden, for: .tabBar).toolbarTitleDisplayMode(.inline)
-            .safeAreaBar(edge: .bottom) { HStack(spacing: 10) { Button { garden.water(p) } label: { Label("Watered", systemImage: "drop").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent); Button { ill = true } label: { Text("Looks ill").frame(maxWidth: .infinity) }.buttonStyle(.glass) }.controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
+            .safeAreaBar(edge: .bottom) { HStack(spacing: 10) { Button { garden.water(p) } label: { Label("Watered", systemImage: "drop").frame(maxWidth: .infinity) }.mainButton(); Button { ill = true } label: { Text("Looks ill").frame(maxWidth: .infinity) }.buttonStyle(.glass) }.controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
             .sheet(isPresented: $ill) { IllView(plant: p) }
             .sensoryFeedback(.success, trigger: p.given.count)
         }

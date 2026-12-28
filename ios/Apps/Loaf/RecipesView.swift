@@ -76,7 +76,7 @@ struct RecipeView: View {
         }
         .contentMargins(.top, 0, for: .scrollContent).ignoresSafeArea(edges: .top)
         .toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
-        .safeAreaBar(edge: .bottom) { Button { kitchen.step = 0; kitchen.cooking = recipe } label: { Text("Start cooking").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
+        .safeAreaBar(edge: .bottom) { Button { kitchen.step = 0; kitchen.cooking = recipe } label: { Text("Start cooking").frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
         .sensoryFeedback(.success, trigger: added)
     }
 }

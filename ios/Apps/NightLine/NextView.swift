@@ -35,7 +35,7 @@ struct NextView: View {
             Street(line: d.line, minutes: minutes).frame(height: 410)
             VStack(alignment: .leading, spacing: 8) {
                 if let gone { Text("The \(gone.planned.formatted(date: .omitted, time: .shortened)) \(gone.line.id) is cancelled.").font(.headline).foregroundStyle(Color(red: 1, green: 0.72, blue: 0.62)) }
-                Text(leave < 0.5 ? "Go now for\nthe \(d.line.id)" : "\(d.line.id) in\n\(Int(minutes)) minutes").font(.system(size: big, weight: .heavy).width(.condensed)).tracking(-0.5).lineHeight(.multiple(factor: 0.92)).contentTransition(.numericText()).fixedSize(horizontal: false, vertical: true)
+                Text(leave < 0.5 ? "Go now for\nthe \(d.line.id)" : "\(d.line.id) in\n\(Int(minutes)) minutes").font(.system(size: big, weight: .heavy).width(.condensed)).tracking(-0.5).tightLines(0.13).contentTransition(.numericText()).fixedSize(horizontal: false, vertical: true)
                 Text(leave < 0.5 ? "It leaves at \(d.time.formatted(date: .omitted, time: .shortened)). You need \(walk) minutes to the stop." : "Leave in \(Int(leave)) \(Int(leave) == 1 ? "minute" : "minutes"). It is \(walk) to the stop.").font(.title3.weight(.medium)).monospacedDigit().fixedSize(horizontal: false, vertical: true)
                 Menu {
                     Section("Where do you get off?") { ForEach(d.line.stops.dropFirst(), id: \.self) { stop in Button(stop) { night.board(d.line, to: stop) } } }

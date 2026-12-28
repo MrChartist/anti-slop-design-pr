@@ -20,12 +20,12 @@ struct CookView: View {
             ZStack(alignment: .topLeading) {
                 Ground(kind: step.kind, run: run)
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(step.say).font(.system(size: big, weight: .semibold, design: .serif)).tracking(-1).lineHeight(.multiple(factor: 0.94)).fixedSize(horizontal: false, vertical: true)
+                    Text(step.say).font(.system(size: big, weight: .semibold, design: .serif)).tracking(-1).tightLines().fixedSize(horizontal: false, vertical: true)
                     Text(step.more).font(.title3.weight(.medium)).fixedSize(horizontal: false, vertical: true)
                     if let run { Left(run: run).font(.system(size: big * 1.5, weight: .semibold)).tracking(-2).monospacedDigit().padding(.top, 8) }
                     Spacer(minLength: 0)
                     if step.kind != .hands, run == nil {
-                        Button { kitchen.start(recipe, n) } label: { Text("Start \(kitchen.minutes(recipe, n)) minutes").font(.title2.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 64) }.buttonStyle(.glassProminent)
+                        Button { kitchen.start(recipe, n) } label: { Text("Start \(kitchen.minutes(recipe, n)) minutes").font(.title2.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 64) }.mainButton()
                     }
                     if recipe.steps.indices.contains(n + 1) { Text("Then: \(recipe.steps[n + 1].say.lowercasedFirst)").font(.body.weight(.medium)).opacity(0.85) } else { Text("Then: see how it came out").font(.body.weight(.medium)).opacity(0.85) }
                     Text("Press anywhere to go on").font(.body.weight(.semibold))
@@ -115,7 +115,7 @@ struct AfterView: View {
                 Text("How dark did it come out?").font(.system(size: big, weight: .semibold, design: .serif)).tracking(-0.8).fixedSize(horizontal: false, vertical: true)
                 Text(change == 0 ? "Just right. Nothing changes." : "Next time \(abs(change)) \(abs(change) == 1 ? "minute" : "minutes") \(change < 0 ? "less" : "more") in the oven.").font(.title3.weight(.medium)).contentTransition(.numericText()).animation(.smooth, value: change)
                 Slider(value: $dark, in: -1...1) { Text("Colour of the crust") } minimumValueLabel: { Text("Pale") } maximumValueLabel: { Text("Burnt") }.padding(.vertical, 8)
-                Button { kitchen.learned[recipe.id, default: 0] += change; dismiss() } label: { Text("Remember it").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large)
+                Button { kitchen.learned[recipe.id, default: 0] += change; dismiss() } label: { Text("Remember it").frame(maxWidth: .infinity) }.mainButton().controlSize(.large)
                 Button("Not this time") { dismiss() }.frame(maxWidth: .infinity, minHeight: 44)
             }
             .padding(.horizontal, 24).padding(.top, 24).padding(.bottom, 8)

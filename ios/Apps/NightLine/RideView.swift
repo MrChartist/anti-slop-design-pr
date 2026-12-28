@@ -21,7 +21,7 @@ struct RideView: View {
         return NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(left == 1 ? "Yours is\nnext" : "\(left) stops\nto go").font(.system(size: big, weight: .heavy).width(.condensed)).tracking(-1).lineHeight(.multiple(factor: 0.9)).contentTransition(.numericText(countsDown: true)).fixedSize(horizontal: false, vertical: true)
+                    Text(left == 1 ? "Yours is\nnext" : "\(left) stops\nto go").font(.system(size: big, weight: .heavy).width(.condensed)).tracking(-1).tightLines(0.14).contentTransition(.numericText(countsDown: true)).fixedSize(horizontal: false, vertical: true)
                     Text("\(ride.to), about \(ride.arrives.formatted(date: .omitted, time: .shortened))").font(.title3.weight(.medium)).monospacedDigit()
                     Road(ride: ride, at: ride.at(now)).padding(.top, 22)
                 }
@@ -40,7 +40,7 @@ struct RideView: View {
     private var off: some View {
         VStack(alignment: .leading, spacing: 12) {
             Spacer()
-            Text("Get off\nhere").font(.system(size: big * 1.6, weight: .black).width(.condensed)).tracking(-2).lineHeight(.multiple(factor: 0.84)).minimumScaleFactor(0.6)
+            Text("Get off\nhere").font(.system(size: big * 1.6, weight: .black).width(.condensed)).tracking(-2).tightLines(0.19).minimumScaleFactor(0.6)
             Text(ride.to).font(.largeTitle.weight(.semibold))
             Spacer()
             Button { night.off() } label: { Text("I am off").font(.title3.weight(.bold)).frame(maxWidth: .infinity, minHeight: 56) }.buttonStyle(.glassProminent).tint(ride.route.ink).foregroundStyle(ride.route.colour)

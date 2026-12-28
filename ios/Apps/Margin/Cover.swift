@@ -10,7 +10,7 @@ struct Cover: View {
             ZStack(alignment: .topLeading) {
                 g
                 Canvas { space, size in Cover.figure(&space, size, book.id, k, g) }
-                VStack(alignment: .leading, spacing: w * 0.02) { Text(book.title).font(.system(size: w * (book.title.count > 12 ? 0.102 : 0.155), weight: .semibold, design: .serif)).tracking(-0.4).lineHeight(.multiple(factor: 0.95)); Text(book.by).font(.system(size: w * 0.058, design: .serif)) }.foregroundStyle(k).padding(w * 0.085)
+                VStack(alignment: .leading, spacing: w * 0.02) { Text(book.title).font(.system(size: w * (book.title.count > 12 ? 0.102 : 0.155), weight: .semibold, design: .serif)).tracking(-0.4).tightLines(0.10); Text(book.by).font(.system(size: w * 0.058, design: .serif)) }.foregroundStyle(k).padding(w * 0.085)
                 LinearGradient(stops: [.init(color: .black.opacity(0.22), location: 0), .init(color: .white.opacity(0.14), location: 0.022), .init(color: .clear, location: 0.05)], startPoint: .leading, endPoint: .trailing)
             }
         }

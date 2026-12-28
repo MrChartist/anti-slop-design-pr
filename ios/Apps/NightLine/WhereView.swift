@@ -52,6 +52,6 @@ struct PlaceView: View {
             Section("If you miss it") { ForEach(next.dropFirst().prefix(4)) { d in LabeledContent("Leaves \(d.time.formatted(date: .omitted, time: .shortened))", value: "there \((d.time + ride + Double(place.walk) * 60).formatted(date: .omitted, time: .shortened))").monospacedDigit() } }
         }
         .navigationTitle(place.name).toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
-        .safeAreaBar(edge: .bottom) { Button { night.board(line, to: place.stop) } label: { Text("I am on it").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
+        .safeAreaBar(edge: .bottom) { Button { night.board(line, to: place.stop) } label: { Text("I am on it").frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
     }
 }

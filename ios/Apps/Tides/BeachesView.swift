@@ -80,7 +80,7 @@ struct BeachView: View {
         .navigationTitle(beach.name).toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Warn me", systemImage: "bell") { warn = true } } }
         .safeAreaBar(edge: .bottom) {
-            Button { store.beach = beach; store.chosen = nil; store.tab = .today } label: { Text("Watch this beach").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8)
+            Button { store.beach = beach; store.chosen = nil; store.tab = .today } label: { Text("Watch this beach").frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8)
         }
         .sheet(isPresented: $warn) { WarnView(beach: beach) }
     }
