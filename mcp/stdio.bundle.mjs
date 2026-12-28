@@ -29460,7 +29460,7 @@ function parts() {
       o.fresh = e.target === "_blank";
     }
     if (kind === "picture") Object.assign(o, { src: e.currentSrc || e.src || "", bad: e.complete && e.naturalWidth === 0 && Boolean(e.currentSrc || e.src), nw: e.naturalWidth, alt: e.getAttribute("alt"), hush: Boolean(e.closest("[aria-hidden=true]")) || e.getAttribute("role") === "presentation", lone: Boolean(e.closest("a,button")) && !text2(e.closest("a,button")) });
-    if (kind === "field" || kind === "choice" || kind === "slider") Object.assign(o, { label: clean2(e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.labels?.[0]?.innerText || e.labels?.[0]?.querySelector("[aria-label],img")?.outerHTML || e.title), hint: e.placeholder || "", need: Boolean(e.required || e.ariaRequired === "true"), fill: e.autocomplete || "", id: `${e.name || ""} ${e.id || ""}` });
+    if (kind === "field" || kind === "choice" || kind === "slider") Object.assign(o, { label: clean2(e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.labels?.[0]?.innerText || e.labels?.[0]?.textContent || e.labels?.[0]?.querySelector("[aria-label],img")?.outerHTML || e.title), hint: e.placeholder || "", need: Boolean(e.required || e.ariaRequired === "true"), fill: e.autocomplete || "", id: `${e.name || ""} ${e.id || ""}` });
     if (kind === "table") Object.assign(o, { heads: e.querySelectorAll("th,[role=columnheader]").length, rows: e.querySelectorAll("tr,[role=row]").length, layout: e.getAttribute("role") === "presentation", wide: b.right > innerWidth + 2 && !(() => {
       for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true;
       return false;
@@ -29967,7 +29967,14 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   const queue = start(target), seen = /* @__PURE__ */ new Set(), sites = [], left = [], shots = join7(resolve8(out), "pictures");
   mkdirSync6(shots, { recursive: true });
   const origin = queue[0].startsWith("file:") ? null : new URL(queue[0]).origin, base = queue[0].startsWith("file:") ? dirname5(fileURLToPath3(queue[0])) : null;
-  const { chromium } = await findPlaywright(), browser = await chromium.launch(), began = Date.now();
+  const { chromium } = await findPlaywright(), began = Date.now();
+  let browser = await chromium.launch(), fresh = null;
+  const again = (was) => browser !== was && browser.isConnected() ? browser : fresh ??= was.close().catch(() => {
+  }).then(() => chromium.launch()).then((b) => {
+    browser = b;
+    fresh = null;
+    return b;
+  });
   try {
     while (queue.length) {
       const pair = [];
@@ -29989,9 +29996,20 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     async function one(site) {
       const { url: url2, id } = site;
       let sizes;
+      const both = (b) => Promise.all(Object.keys(SIZES2).map((s) => usePage(b, url2, s, { yours: mine, shots, id, seconds }))), fell = (e) => /has been closed|crashed/i.test(e.message), first = browser;
       try {
-        sizes = await Promise.all(Object.keys(SIZES2).map((s) => usePage(browser, url2, s, { yours: mine, shots, id, seconds })));
+        sizes = await both(first).catch(async (e) => {
+          if (!fell(e)) throw e;
+          await again(first);
+          const out2 = [];
+          for (const s of Object.keys(SIZES2)) out2.push(await usePage(browser, url2, s, { yours: mine, shots, id, seconds }));
+          return out2;
+        });
       } catch (e) {
+        if (fell(e)) {
+          site.wrong = [{ level: 1, kind: "page", part: name(url2), what: "the browser fell over twice on this page, so nothing here was checked", fix: "Close other programs and run it again for this page alone. If it happens again, the page asks for more memory than a phone has.", sizes: ["desktop", "phone"] }];
+          return;
+        }
         site.wrong = [{ level: 1, kind: "page", part: name(url2), what: `the page does not open: ${e.message.split("\n")[0].slice(0, 120)}`, fix: "Mend the page or the link to it.", sizes: ["desktop", "phone"] }];
         return;
       }

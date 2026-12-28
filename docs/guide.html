@@ -9,6 +9,7 @@
 <!-- antislop-allow: count-up — the motion chapter shows the lazy version on purpose, beside the better one -->
 <!-- antislop-allow: hover-lift — shown as the lazy example in the motion chapter -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b5cad'/%3E%3Ccircle cx='16' cy='16' r='8.500' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3Ccircle cx='16' cy='16' r='2.700' fill='%23fff'/%3E%3C/svg%3E">
 <style id="wear"></style>
 <style>
 *{box-sizing:border-box}
@@ -95,7 +96,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 .g-take{justify-self:start;background:none;color:var(--ink);padding:0;text-decoration:underline;text-underline-offset:.25em}
 .g-live{min-width:0;container-type:inline-size}
 /* A whole page is shown in a window of its own, and read by scrolling inside it. */
-.g-chapter:focus{outline:0}.g-live[data-page]{margin-inline:max(16px,2.4vw);height:min(86svh,58rem);overflow:auto;border-radius:var(--r-l,24px);corner-shape:var(--corner,round);box-shadow:0 0 0 1px rgb(0 0 0/.12),0 40px 80px -40px rgb(0 0 0/.5)}.g-live[data-page]:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.g-chapter:focus:not(:focus-visible){outline:0}.g-live[data-page]{margin-inline:max(16px,2.4vw);height:min(86svh,58rem);overflow:auto;border-radius:var(--r-l,24px);corner-shape:var(--corner,round);box-shadow:0 0 0 1px rgb(0 0 0/.12),0 40px 80px -40px rgb(0 0 0/.5)}.g-live[data-page]:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .g-whole{grid-template-columns:minmax(0,1fr);contain-intrinsic-size:auto 66rem}.g-whole .g-note{grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto;gap:.3rem clamp(1.25rem,3.4vw,3.5rem)}.g-whole .g-note h3{grid-row:1/5}.g-whole .g-note p{grid-column:2;max-width:70ch}.g-whole .g-note button{grid-area:1/3/4;align-self:start}.g-whole{margin-inline:calc(-1*clamp(1.25rem,3.4vw,3.5rem))}.g-whole .g-note{padding-inline:clamp(1.25rem,3.4vw,3.5rem)}
 .g-make{list-style:none;margin:0;padding:0;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem clamp(1.25rem,3.4vw,3.5rem)}.g-make li{counter-increment:n}.g-make h4{margin:0 0 .4rem;font-size:var(--text-3);line-height:1.2}.g-make h4::before{content:counter(n) ". "}.g-make p{max-width:46ch}.g-make code{font:500 .9em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 
@@ -181,7 +182,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 .g-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.58),rgb(0 0 0/.12) 62%),url(../skills/anti-slop-design-pro/assets/pictures/peak.webp) 50% 40%/cover}
 .g-say{padding:clamp(.75rem,1.6vw,1.75rem)}.g-say h1{font-size:clamp(2.6rem,6.1vw,6.4rem);max-width:9ch;text-shadow:0 2px 50px rgb(0 0 0/.3)}.g-say p{text-shadow:0 1px 18px rgb(0 0 0/.6)}
 .g-racks{align-self:center;gap:clamp(.75rem,1.2vw,1.25rem);min-width:0}
-.g-racks>div{min-width:0;padding:8px;border-radius:30px;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/.05) 40%,rgb(255 255 255/.1)),rgb(0 0 0/.3);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(.78);backdrop-filter:blur(22px) saturate(1.7) brightness(.78);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 1px 1.5px .5px -.5px rgb(255 255 255/.8),inset -1px -1.5px .5px -.5px rgb(255 255 255/.5),0 24px 60px -20px rgb(0 0 0/.5)}
+.g-racks>div{min-width:0;padding:8px;border-radius:30px;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/.05) 40%,rgb(255 255 255/.1)),rgb(0 0 0/.42);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(.66);backdrop-filter:blur(22px) saturate(1.7) brightness(.66);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 1px 1.5px .5px -.5px rgb(255 255 255/.8),inset -1px -1.5px .5px -.5px rgb(255 255 255/.5),0 24px 60px -20px rgb(0 0 0/.5)}
 .g-racks h2{padding:.7rem 1rem .6rem}
 .g-rack{gap:3px}.g-rack button{min-height:2.9rem;padding:4px 5px 4px 1rem;border-radius:22px;background:none;color:#fff;transition:background-color .2s,scale .35s var(--spring)}
 .g-rack button:active{scale:.98}.g-rack .g-chips{height:1.9rem;gap:0;border-radius:17px;overflow:hidden;box-shadow:0 0 0 .5px rgb(255 255 255/.5)}
@@ -593,21 +594,21 @@ for (const box of document.querySelectorAll('.c-ring')) {
 .c-field>img{position:absolute;left:50%;height:var(--wh);width:auto;max-width:none;translate:var(--slide,-50%) 0;pointer-events:none}
 .c-field .all{top:var(--top);z-index:-2}
 .c-field .front{top:calc(var(--top) + var(--wh)*.0493 + var(--part,0)*1px);height:calc(var(--wh)*.9507);z-index:1}
-.c-field::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(18 40 104/.5),rgb(18 40 104/.16) 46%,transparent 60%)}
+.c-field::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(16 36 96/.66),rgb(16 36 96/.52) 34%,rgb(18 40 104/.14) 54%,transparent 64%)}
 .c-field header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);font-weight:700}
-.c-field .words{position:absolute;left:54%;right:var(--space-4);top:9%;max-width:44rem;z-index:2}
+.c-field .words{position:absolute;left:56.5%;right:var(--space-4);top:9%;max-width:44rem;z-index:2}
 .c-field h4{margin:0 0 var(--space-3);font:var(--display-weight) min(6cqi,10.5svh)/.92 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-field p{margin:0 0 var(--space-4);max-width:46ch;font-size:var(--text-3);line-height:1.35}
 .c-field a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:linear-gradient(#fff,#ece9dc);box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 14px 28px -10px rgb(10 22 60/.7);color:#1a2216;font-weight:600;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
 .c-field a:active{scale:.97}.c-field a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.c-field .window{position:absolute;left:max(var(--space-4),17cqi);top:14%;width:min(32cqi,26rem);padding:var(--space-4) var(--space-4) 11rem;border-radius:max(var(--r-m),14px);background:linear-gradient(rgb(255 254 249/.93),rgb(251 250 244/.86));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);corner-shape:var(--corner);color:#1a2216;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(10 22 60/.2),0 2.5rem 5rem -1rem rgb(10 22 60/.5)}
+.c-field .window{position:absolute;left:max(var(--space-4),21.5cqi);top:9%;width:min(32cqi,26rem);padding:var(--space-3) var(--space-4) 12rem;border-radius:max(var(--r-m),14px);background:linear-gradient(rgb(255 254 249/.93),rgb(251 250 244/.86));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);corner-shape:var(--corner);color:#1a2216;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(10 22 60/.2),0 2.5rem 5rem -1rem rgb(10 22 60/.5)}
 .c-field .window h2{margin:0;font:700 var(--text-3)/1.2 var(--font-body)}
-.c-field .window .sum{margin:2px 0 var(--space-3);font-size:var(--text-2);color:#55604d}
+.c-field .window .sum{margin:2px 0 var(--space-2);font-size:var(--text-2);color:#55604d}
 .c-field ul{margin:0;padding:0;list-style:none}
-.c-field li{display:grid;grid-template-columns:16px 1fr auto auto;gap:12px;align-items:center;min-height:56px;border-top:1px solid rgb(26 34 22/.12)}
+.c-field li{display:grid;grid-template-columns:16px 1fr auto auto;gap:12px;align-items:center;min-height:clamp(46px,6.2svh,56px);border-top:1px solid rgb(26 34 22/.12)}
 .c-field li i{width:14px;height:14px;border-radius:50%;background:var(--c)}
 .c-field li b{min-width:3ch;text-align:right;font:700 var(--text-3)/1 var(--font-body);font-variant-numeric:tabular-nums}
-.c-field li button{width:46px;height:46px;border:0;border-radius:var(--radius-control);background:linear-gradient(#fff,#f1f0e6);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(26 34 22/.2),0 4px 8px -2px rgb(26 34 22/.28);color:inherit;font:700 1.3rem/1 var(--font-body);cursor:pointer;transition:scale var(--t-press) var(--ease-out),background-color var(--t-small)}
+.c-field li button{width:44px;height:44px;border:0;border-radius:var(--radius-control);background:linear-gradient(#fff,#f1f0e6);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgb(26 34 22/.2),0 4px 8px -2px rgb(26 34 22/.28);color:inherit;font:700 1.3rem/1 var(--font-body);cursor:pointer;transition:scale var(--t-press) var(--ease-out),background-color var(--t-small)}
 .c-field li button:hover{background:#fff}.c-field li button:active{scale:.92}.c-field li button:focus-visible{outline:3px solid #1a2216;outline-offset:2px}
 @container (max-width:47.99rem){.c-field>*{--wh:calc(var(--h)*.5);--top:calc(var(--h)*.5);--slide:-38%}.c-field .all{mask:linear-gradient(transparent,#000 34%);-webkit-mask:linear-gradient(transparent,#000 34%)}.c-field .words{left:var(--space-4);top:8%;right:var(--space-4);max-width:none}.c-field h4{font-size:13.4cqi}.c-field p{margin-bottom:var(--space-3)}.c-field .window{left:var(--space-4);right:var(--space-4);top:36%;width:auto;padding-bottom:9rem}.c-field::before{background:linear-gradient(rgb(18 40 104/.5),transparent 50%)}}
 @container (min-width:34rem) and (max-width:47.99rem){.c-field>*{--wh:max(calc(var(--h)*.5),61cqi);--top:calc(var(--h)*.56);--slide:-50%}.c-field h4{font-size:9cqi}.c-field .window{top:max(31%,18rem)}}
@@ -7669,7 +7670,7 @@ for (const s of document.querySelectorAll('.c-btn-long-arrow')) {
 .c-btn-stack-actions .fan button{all:unset;position:absolute;width:76px;height:76px;translate:-50% -50%;display:grid;justify-items:center;align-content:center;gap:3px;border-radius:50%;font-weight:600;font-size:.9375rem;line-height:1.1;cursor:pointer;transition:color .15s;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .c-btn-stack-actions .fan button.at{color:#000}.c-btn-stack-actions .fan button[aria-checked=true] svg{fill:currentColor;fill-opacity:.9}
 .c-btn-stack-actions button svg{width:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c-btn-stack-actions .fan button:focus-visible{outline:none}
+.c-btn-stack-actions .fan button:focus-visible{outline:2px solid transparent}
 .c-btn-stack-actions .main{all:unset;left:0;top:0;width:88px;height:88px;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:linear-gradient(rgb(255 255 255/.24),rgb(255 255 255/.04) 50%,rgb(255 255 255/.14)),rgb(0 0 0/.22);-webkit-backdrop-filter:blur(12px) saturate(1.7) brightness(.8);backdrop-filter:blur(12px) saturate(1.7) brightness(.8);box-shadow:var(--glass-edge);transition:scale .35s var(--spring),background .2s,color .2s;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .c-btn-stack-actions .main svg{width:32px;stroke-width:2;transition:rotate .45s var(--spring)}.c-btn-stack-actions.on .main svg{rotate:135deg}.c-btn-stack-actions .main:active{scale:.93}.c-btn-stack-actions .main:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @container (max-width:40rem){.c-btn-stack-actions .cap{text-wrap:balance;bottom:auto;top:clamp(26px,4.6cqi,50px)}.c-btn-stack-actions .cap b{font-size:3.6rem}}
@@ -19795,7 +19796,7 @@ for (const s of document.querySelectorAll('.c-head-event')) {
 .c-head-collection ol{list-style:none;margin:0;padding:41.5rem clamp(20px,4.6cqi,52px) 4rem}
 .c-head-collection li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:center;padding:22px 0;border-top:1.5px solid rgb(44 42 28/.16)}
 .c-head-collection h3{margin:0 0 8px;font:var(--display-weight) clamp(1.7rem,4.2cqi,2.8rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-head-collection li p{margin:0;font-weight:500;font-size:1.0625rem;line-height:1.5;max-width:28ch}.c-head-collection li img{width:100%;height:15rem;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner)}
-.c-head-collection li:focus{outline:none}.c-head-collection li:focus-visible h3{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:3px}
+.c-head-collection li:focus:not(:focus-visible){outline:none}.c-head-collection li:focus-visible h3{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:3px}
 @container (max-width:40rem){.c-head-collection li{grid-template-columns:1fr;gap:14px}.c-head-collection li img{height:12rem;order:-1}.c-head-collection h2{font-size:21cqi}}
 </style>
 <div class="c-head-collection"><div class="run" tabindex="0" role="region" aria-label="Five roads">
@@ -38892,8 +38893,8 @@ for (const [n, s] of document.querySelectorAll('.c-form-huge-questions').entries
   <div class="sc" aria-hidden="true"><div class="cd"><div class="fc fr"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-1.webp" alt=""><div class="mid"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-1.webp" alt=""></div><div><div class="tp"><span>Tern</span><svg viewBox="0 0 58 34"><path d="M3 20C12 6 22 8 29 20C36 8 46 6 55 20"/></svg></div><div class="nu"></div><div class="ft"><span class="nm"></span><span class="ex"></span></div></div></div>
     <div class="fc bk"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-1.webp" alt=""><div class="mid"><img src="../skills/anti-slop-design-pro/assets/pictures/sea-1.webp" alt=""></div><div><div class="st"></div><div class="co"></div><p>An invented card. It opens no door and buys no ferry.</p></div></div></div></div>
   <form novalidate autocomplete="off"><h2>Two on the ferry, €38</h2><p>A sample. Nothing you type leaves this page.</p>
-    <label>Card number<input name="n" inputmode="numeric" maxlength="19" placeholder="9700 0000 0000 0000" autocomplete="off"></label><label>Name on the card<input name="w" maxlength="26" autocomplete="off" placeholder="As it is printed"></label>
-    <div class="tw"><label>Good until<input name="e" inputmode="numeric" maxlength="7" placeholder="MM / YY" autocomplete="off"></label><label>Code on the back<input name="c" inputmode="numeric" maxlength="3" placeholder="3 figures" autocomplete="off"></label></div>
+    <label>Card number<input name="n" inputmode="numeric" maxlength="19" placeholder="9700 0000 0000 0000" autocomplete="cc-number"></label><label>Name on the card<input name="w" maxlength="26" autocomplete="cc-name" placeholder="As it is printed"></label>
+    <div class="tw"><label>Good until<input name="e" inputmode="numeric" maxlength="7" placeholder="MM / YY" autocomplete="cc-exp"></label><label>Code on the back<input name="c" inputmode="numeric" maxlength="3" placeholder="3 figures" autocomplete="cc-csc"></label></div>
     <p class="er" role="alert">Never type a real card into a sample.</p><button class="go" type="submit">Pay €38</button><button class="li" type="button">Fill in the sample card</button></form></div></section>
 <script type="module">
 for (const s of document.querySelectorAll('.c-form-card-glass')) {
@@ -51443,9 +51444,9 @@ for (const s of document.querySelectorAll('.c-shop-basket')) {
       <button class="way" type="button" data-way="this phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="3"/><path d="M10.500 18.500h3"/></svg>Pay with this phone</button>
       <button class="way" type="button" data-way="your bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500L12 4.500l8.500 5zM5.500 10v7M10 10v7M14 10v7M18.500 10v7M3.500 19.500h17"/></svg>Pay from my bank</button>
       <p class="or">or by card</p>
-      <div class="card"><div class="f"><label for="shop-pay-n">Card number</label><input id="shop-pay-n" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="23" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
-        <div class="f"><label for="shop-pay-d">Good until</label><input id="shop-pay-d" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="7" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
-        <div class="f"><label for="shop-pay-c">Code</label><input id="shop-pay-c" inputmode="numeric" autocomplete="off" placeholder="3 digits" maxlength="3" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div></div>
+      <div class="card"><div class="f"><label for="shop-pay-n">Card number</label><input id="shop-pay-n" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <div class="f"><label for="shop-pay-d">Good until</label><input id="shop-pay-d" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <div class="f"><label for="shop-pay-c">Code</label><input id="shop-pay-c" inputmode="numeric" autocomplete="cc-csc" placeholder="3 digits" maxlength="3" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div></div>
       <p class="err" id="shop-pay-e" role="status"></p>
       <button class="go" type="submit"></button>
       <button class="lend" type="button">Lend me a sample card</button>

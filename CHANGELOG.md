@@ -1,0 +1,32 @@
+# What changed
+
+Newest first. Commands, the plugin and the repository kept their old names throughout, so nothing you installed breaks.
+
+## 28 December 2026
+
+**You are asked first.** `ask` puts the questions that matter before anything is drawn: what kind of website, which trade, who comes, which looks you love and which you hate, how much it moves. `ask --out ask.html` is a page with every look drawn, to click on. `direct` deals only inside your answers.
+
+**You see who to study.** `sites "charting platform"` names the sites everybody in a trade is held against, in the world and in India, and what to look at in each. 330 trades, from stock charts to dairy farms.
+
+**The finished site is gone through whole.** `checkup` points at, tabs to, presses and fills in every component on every page, at desktop and phone size, and writes a report with a picture of each fault.
+
+**Learned from other kits** ([docs/COMPARE.md](docs/COMPARE.md))
+
+- `tokens tailwind`, `tokens shadcn`, `tokens dtcg`: the same tokens in the form your tools read
+- `compare a.html b.html --now old.html`: two to five versions side by side, live
+- `lint --since origin/main` reports only what a change added; `--as github` puts it beside the code, `--as sarif` in the security tab
+- Two new chapters: charts, and taking the parts into React, Next, Vue, Svelte, Astro, React Native and Flutter
+- A finished page is read by somebody who has not seen it being made
+
+**iPhone apps.** Twelve apps and 106 native parts in SwiftUI for iOS 26, in [ios/](ios/README.md).
+
+**Parts.** From 387 to 1,006, group by group.
+
+## 27 December 2026
+
+- A new finish: glass over real pictures, soft touch, one light. All 387 parts of the first full list redone in it, in order
+- First screens, clocks, footers, calls to action, dropdowns, filters, backgrounds, share buttons, dashboards and whole pages
+- Every part drawn the same in Safari's engine
+- Research and references before design; `keep` and `kept` for editing a page that works; `DESIGN.md` read and written
+- Six rounds of blind judging, losses included, in [eval/RESULTS.md](eval/RESULTS.md)
+- Renamed **On Purpose**

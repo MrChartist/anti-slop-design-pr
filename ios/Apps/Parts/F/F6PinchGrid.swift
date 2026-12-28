@@ -104,7 +104,7 @@ struct F6Demo: View {
 
     var body: some View {
         PinchGrid(pictures, near: $near, first: $first, name: { "\($0.name), \($0.day.formatted(date: .abbreviated, time: .omitted))" }) { p, near in
-            F6Tile(file: "\(p.file).webp", turn: p.id, large: near > 2.2)
+            Color.clear.overlay { F6Tile(file: "\(p.file).webp", turn: p.id, large: near > 2.2) }.clipped()
                 .overlay(alignment: .bottomLeading) {
                     if near > 2.5 { VStack(alignment: .leading, spacing: 0) { Text(p.name).font(.title2.bold()); Text(p.day, format: .dateTime.weekday(.wide).day().month(.wide)).font(.body) }.foregroundStyle(.white).padding(16).padding(.top, 50).frame(maxWidth: .infinity, alignment: .leading).background { LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .top, endPoint: .bottom) }.opacity((near - 2.5) * 2) }
                 }

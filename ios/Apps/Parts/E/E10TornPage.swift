@@ -68,7 +68,7 @@ struct E10Demo: View {
         ScrollView {
             TornPage(state, paper: paper) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Saturday’s boats").font(.largeTitle.bold()).tracking(-0.6).fixedSize(horizontal: false, vertical: true).padding(.top, 24).padding(.bottom, 6).accessibilityAddTraits(.isHeader)
+                    Text("Saturday’s boats").font(.largeTitle.bold()).tracking(-0.6).fixedSize(horizontal: false, vertical: true).padding(.top, 24).padding(.bottom, 6).padding(.horizontal, 24).accessibilityAddTraits(.isHeader)
                     boats(morning)
                 }
                 .foregroundStyle(.black)

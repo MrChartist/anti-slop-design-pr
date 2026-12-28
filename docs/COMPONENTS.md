@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**1029 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**1029 kinds of part in 31 groups.** Some are one part worn another way, so there are fewer files than lines. All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 

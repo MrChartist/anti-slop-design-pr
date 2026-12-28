@@ -52,13 +52,13 @@ struct E9Demo: View {
             switch kind {
             case .first:
                 EmptyPlace(hung == 0 ? "The wall is still bare" : hung < 4 ? "\(hung) of four" : "That is a good wall", text: hung == 0 ? "Hang up what you would lend. When somebody borrows it, its outline stays, so you know what is missing." : "Take a thing down when somebody borrows it. Its outline keeps the place.") { wall(hung) } acts: {
-                    if hung < 4 { Button(hung == 0 ? "Hang up the first thing" : "Hang up one more") { withAnimation(calm ? nil : .spring(duration: 0.5, bounce: 0.3)) { hung += 1 } }.buttonStyle(.glassProminent) }
+                    if hung < 4 { Button { withAnimation(calm ? nil : .spring(duration: 0.5, bounce: 0.3)) { hung += 1 } } label: { Text(hung == 0 ? "Hang up the first thing" : "Hang up one more").foregroundStyle(.white) }.buttonStyle(.glassProminent) }
                 }
             case .cleared:
                 EmptyPlace("Everything is back", text: "Nobody owes you anything and nothing is late. The teapot came home last, on Sunday.") { wall(4) } acts: { Button("Lend something out") { kind = .first; hung = 4 }.buttonStyle(.glass) }
             case .nothing:
                 EmptyPlace("No kettle on this wall", text: "Nothing here is called “kettle”. The nearest thing is the teapot, and it is at home.") { E9Thing(file: "teapot.webp", home: true, mark: .clear).padding(34) } acts: {
-                    Button("Lend the teapot") { kind = .cleared }.buttonStyle(.glassProminent); Button("Show all") { kind = .cleared }.buttonStyle(.glass)
+                    Button { kind = .cleared } label: { Text("Lend the teapot").foregroundStyle(.white) }.buttonStyle(.glassProminent); Button("Show all") { kind = .cleared }.buttonStyle(.glass)
                 }
             }
         }

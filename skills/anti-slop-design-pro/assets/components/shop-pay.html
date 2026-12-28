@@ -49,9 +49,9 @@ picture: the thing that is being paid for, with calm around it
       <button class="way" type="button" data-way="this phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="2.500" width="11" height="19" rx="3"/><path d="M10.500 18.500h3"/></svg>Pay with this phone</button>
       <button class="way" type="button" data-way="your bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500L12 4.500l8.500 5zM5.500 10v7M10 10v7M14 10v7M18.500 10v7M3.500 19.500h17"/></svg>Pay from my bank</button>
       <p class="or">or by card</p>
-      <div class="card"><div class="f"><label for="shop-pay-n">Card number</label><input id="shop-pay-n" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="23" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
-        <div class="f"><label for="shop-pay-d">Good until</label><input id="shop-pay-d" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="7" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
-        <div class="f"><label for="shop-pay-c">Code</label><input id="shop-pay-c" inputmode="numeric" autocomplete="off" placeholder="3 digits" maxlength="3" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div></div>
+      <div class="card"><div class="f"><label for="shop-pay-n">Card number</label><input id="shop-pay-n" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <div class="f"><label for="shop-pay-d">Good until</label><input id="shop-pay-d" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div>
+        <div class="f"><label for="shop-pay-c">Code</label><input id="shop-pay-c" inputmode="numeric" autocomplete="cc-csc" placeholder="3 digits" maxlength="3" aria-describedby="shop-pay-e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div></div>
       <p class="err" id="shop-pay-e" role="status"></p>
       <button class="go" type="submit"></button>
       <button class="lend" type="button">Lend me a sample card</button>
