@@ -1,0 +1,78 @@
+<!--
+id: soc-album
+title: A shared album that lays itself out
+use: photographs from several people about one trip, one day, one job
+not: pictures that must keep an order or a size; that is a gallery
+motion: every picture glides to its new place and size in 560ms and can be interrupted; a new one flies up from the tray it was in
+keys: Tab to a picture’s cross to take it away, Tab to the tray to put one in
+picture: whatever people bring; nothing is cropped, the wall is worked out from their shapes
+-->
+<style>
+.c-soc-album{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-soc-album .wall{position:relative;margin:0;padding:0;list-style:none}
+.c-soc-album .wall>*{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;will-change:transform}
+.c-soc-album .t{container-type:inline-size;display:grid;align-content:space-between;gap:16px;padding:clamp(4px,1cqi,12px) 0}
+.c-soc-album h2{margin:0;font:var(--display-weight) clamp(2.5rem,17cqi,5.25rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-album .t p{margin:0;max-width:30ch;font-weight:500;color:color-mix(in oklab,currentColor 82%,#0000)}
+.c-soc-album .p{overflow:hidden;border-radius:clamp(14px,2cqi,22px);corner-shape:var(--corner);background:var(--well);box-shadow:0 0 0 .5px rgb(0 0 0/.16),0 18px 34px -22px rgb(0 0 0/.55)}
+.c-soc-album .p img{display:block;width:100%;height:100%;object-fit:cover}
+.c-soc-album .by{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:99px;background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-size:var(--text-1);line-height:1.2}
+.c-soc-album .by i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgb(255 255 255/.92);color:#000;font-style:normal;font-size:.75rem}
+.c-soc-album button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-soc-album .x{position:absolute;right:2px;top:2px;display:grid;place-items:center;width:48px;height:48px;color:var(--glass-ink)}
+.c-soc-album .x svg{box-sizing:border-box;width:32px;height:32px;padding:8px;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .3s var(--spring)}
+.c-soc-album svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-soc-album .x:active svg{scale:.86}
+.c-soc-album .tray{display:flex;align-items:center;gap:clamp(12px,2cqi,20px);width:fit-content;max-width:100%;box-sizing:border-box;margin:clamp(18px,2.6cqi,28px) auto 0;padding:10px 10px 10px 24px;min-height:84px;border-radius:min(var(--r-m),42px);background:var(--well);box-shadow:var(--well-edge)}
+.c-soc-album .tray p{margin:0;font-weight:600;line-height:1.3}
+.c-soc-album .tray small{display:block;font-weight:500;font-size:var(--text-1);color:var(--muted)}
+.c-soc-album .tray div{display:flex;gap:10px}
+.c-soc-album .add{position:relative;width:64px;height:64px;border-radius:18px;corner-shape:var(--corner);overflow:hidden;color:#fff;box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}
+.c-soc-album .add:active{scale:.93}.c-soc-album .add img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.c-soc-album .add svg{position:absolute;inset:20px;width:24px;height:24px}
+.c-soc-album :focus-visible{outline:3px solid var(--accent);outline-offset:3px}.c-soc-album .x:focus-visible{outline:0}.c-soc-album .x:focus-visible svg{outline:3px solid #fff;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.c-soc-album .x{opacity:0;transition:opacity .16s}.c-soc-album .p:hover .x,.c-soc-album .x:focus-visible{opacity:1}.c-soc-album .add:hover{scale:1.05}}
+@media (forced-colors:active){.c-soc-album :is(.by,.x svg,.tray){border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-soc-album *{transition:none!important}}
+</style>
+<section class="c-soc-album" aria-labelledby="soc-album-h">
+  <ul class="wall"><li class="t"><h2 id="soc-album-h">Four days up north</h2><p role="status"></p></li></ul>
+  <div class="tray"><p><span></span><small>Press one to put it in</small></p><div></div></div>
+</section>
+<script type="module">
+/* file, width over height, what it shows, who brought it */
+const ALBUM = [['pictures/place-18.webp', 1.489, 'A snowed-over road through firs', 'Runa'], ['pictures/room-3.webp', .75, 'The cabin bed with both lamps lit', 'Otto'], ['pictures/place-13.webp', 1.488, 'Green northern lights over a hill', 'Runa'], ['pictures/food-6.webp', 1.5, 'Tomato soup with bread', 'You'], ['pictures/green-1.webp', .75, 'A straight path between pines in mist', 'Pim'], ['pictures/place-26.webp', 1.488, 'Northern lights over a still, icy bay', 'Pim'], ['pictures/sea-3.webp', 1.5, 'A jetty on a flat grey lake', 'Otto'],
+  ['pictures/sky-4.webp', 1.5, 'The Milky Way over bare trees', 'You'], ['pictures/place-7.webp', 1.372, 'A violet dusk doubled in the lake', 'You'], ['pictures/food-1.webp', 1.5, 'A coffee with a leaf drawn in the milk', 'You']];
+const WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'], CROSS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.500 3.500 9 9m0-9-9 9"/></svg>';
+for (const s of document.querySelectorAll('.c-soc-album')) {
+  const $ = (q) => s.querySelector(q), wall = $('.wall'), title = $('.t'), say = $('[role=status]'), tray = $('.tray div'), left = $('.tray span'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const inn = [0, 1, 2, 3, 4, 5, 6], out = [7, 8, 9], tile = {};
+  const make = (i) => { const [src, , alt, by] = ALBUM[i], e = document.createElement('li'); e.className = 'p'; e.innerHTML = `<img src="${src}" alt="${alt}"><span class="by"><i aria-hidden="true">${by[0]}</i>${by}</span><button class="x" type="button" aria-label="Take away: ${alt}">${CROSS}</button>`; e.lastChild.onclick = () => take(i); return (tile[i] = e); };
+  /* Break the pictures into rows so that every row comes out as near as it can to one height, and every row is full. */
+  const plan = (W) => {
+    const wide = W >= 640, gap = wide ? 12 : 8, want = wide ? Math.min(270, W * .255) : W * .46, A = [...(wide ? [1.62] : []), ...inn.map((i) => ALBUM[i][1])], n = A.length, best = [0], cut = [0];
+    for (let j = 1; j <= n; j++) { best[j] = Infinity; for (let i = Math.max(0, j - 5), k; i < j; i++) { const l = A.slice(i, j), h = (W - gap * (l.length - 1)) / l.reduce((a, b) => a + b, 0); k = best[i] + (Math.log(h / want)) ** 2 * (i ? 1 : 1.6); if (k < best[j]) { best[j] = k; cut[j] = i; } } }
+    const rows = []; for (let j = n; j > 0; j = cut[j]) rows.unshift([cut[j], j]); const box = []; let y = 0;
+    if (!wide) { title.style.cssText = `width:${W}px;height:auto`; const h = title.offsetHeight; box.push({ x: 0, y: 0, w: W, h: null }); y = h + 18; }
+    for (const [i, j] of rows) { const l = A.slice(i, j), h = Math.min((W - gap * (l.length - 1)) / l.reduce((a, b) => a + b, 0), wide ? 420 : 520); let x = 0; for (const a of l) { box.push({ x, y, w: a * h, h }); x += a * h + gap; } y += h + gap; } return { box, high: Math.max(0, y - gap) };
+  };
+  const lay = (move, from = {}) => {
+    const els = [title, ...inn.map((i) => tile[i])], R = wall.getBoundingClientRect(), was = els.map((e) => from[e.dataset.n] || (e.isConnected && e.offsetWidth ? e.getBoundingClientRect() : null)); els.forEach((e) => { e.getAnimations().forEach((a) => a.cancel()); if (!e.isConnected) wall.append(e); });
+    inn.forEach((i) => wall.append(tile[i])); const { box, high } = plan(wall.clientWidth); wall.style.height = `${high}px`;
+    els.forEach((e, k) => { const b = box[k], a = was[k]; e.style.cssText = `width:${b.w}px;height:${b.h ? b.h + 'px' : 'auto'};transform:translate(${b.x}px,${b.y}px)`; if (!move || calm.matches || !a) return;
+      const fly = from[e.dataset.n], z = fly ? a.height / b.h : a.width / b.w, x = a.left - R.left + (fly ? (a.width - b.w * z) / 2 : 0), y = a.top - R.top; if (Math.abs(x - b.x) + Math.abs(y - b.y) + Math.abs(z - 1) * 90 < 1) return;
+      e.style.zIndex = fly ? 5 : Math.abs(z - 1) > .1 ? 2 : 1; e.animate([{ transform: `translate(${x}px,${y}px) scale(${z})` }, { transform: `translate(${b.x}px,${b.y}px)` }], { duration: fly ? 640 : 560, easing: 'cubic-bezier(.3,1.18,.4,1)' }).onfinish = () => { e.style.zIndex = ''; }; });
+  };
+  const draw = (text) => {
+    const who = new Set(inn.map((i) => ALBUM[i][3])), n = inn.length; say.textContent = `${text || ''} ${WORD[n]} photograph${n === 1 ? '' : 's'}${n ? ` from ${who.size === 1 ? 'one person' : `${WORD[who.size].toLowerCase()} people`}` : ' yet'}.`.trim();
+    left.textContent = out.length ? `${out.length} not in yet` : 'All of them are in'; $('.tray small').hidden = !out.length; tray.innerHTML = ''; for (const i of out) { const b = document.createElement('button'); b.className = 'add'; b.type = 'button'; b.ariaLabel = `Put in: ${ALBUM[i][2]}`; b.innerHTML = `<img src="${ALBUM[i][0]}" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`; b.onclick = () => put(i, b); tray.append(b); }
+  };
+  const put = (i, b) => { const r = b.getBoundingClientRect(), k = out.indexOf(i); out.splice(k, 1); inn.splice(Math.min(1, inn.length), 0, i); const e = tile[i] || make(i); e.dataset.n = `n${i}`; draw('It is in.'); lay(true, { [`n${i}`]: r }); (tray.children[Math.min(k, out.length - 1)] || e.querySelector('.x')).focus({ preventScroll: true }); };
+  const take = (i) => {
+    const e = tile[i], r = e.getBoundingClientRect(), R = wall.getBoundingClientRect(), k = inn.indexOf(i); inn.splice(k, 1); out.push(i); e.remove(); draw('Taken away. It waits below.'); lay(true); const b = tray.lastChild, q = b.getBoundingClientRect(); (tile[inn[Math.min(k, inn.length - 1)]]?.querySelector('.x') || b).focus({ preventScroll: true });
+    if (calm.matches) return; const g = e.firstChild.cloneNode(); g.alt = ''; g.style.cssText = `position:absolute;left:0;top:0;width:${r.width}px;height:${r.height}px;z-index:6;border-radius:18px;transform-origin:0 0;pointer-events:none`; const li = document.createElement('li'); li.ariaHidden = 'true'; li.append(g); wall.append(li); b.style.opacity = 0; const z = q.height / r.height;
+    g.animate([{ transform: `translate(${r.left - R.left}px,${r.top - R.top}px)` }, { transform: `translate(${q.left - R.left + (q.width - r.width * z) / 2}px,${q.top - R.top}px) scale(${z})`, borderRadius: `${18 / z}px` }], { duration: 480, easing: 'cubic-bezier(.4,0,.1,1)' }).onfinish = () => { li.remove(); b.style.opacity = ''; };
+  };
+  inn.forEach((i) => { make(i).dataset.n = `n${i}`; }); draw(); lay(false); let w = 0; new ResizeObserver(() => { if (wall.clientWidth !== w) { w = wall.clientWidth; lay(false); } }).observe(s); document.fonts?.ready.then(() => lay(false));
+}
+</script>

@@ -601,6 +601,20 @@ Quote card | | *soc-quote
 Story, tall | | *soc-story
 Comments | | *soc-talk
 Vote | | *soc-vote
+Hand a photo to someone near | drifting, held, swallowed, taken back | *soc-nearby
+Shared album that lays itself out | seven pictures, one added, one taken away | *soc-album
+Hold a message to answer | pill of signs, landed | *soc-react-hold
+Who is here now | stack, spread out, followed, speaking | *soc-here-now
+Invite link with an end | seats, time, filling, shut | *soc-invite
+Save to a folder | three folders, saved, new one | *soc-save-to
+Nine pictures that open | wall, full, swiped, put back | *soc-grid
+Words where they can be read | calm place, dragged, why | *soc-word-picture
+Round number made of hearts | rolling, formed, with you | *soc-milestone
+Lift words into a card | wide, square, tall | *soc-pull-quote
+Name people with @ and # | people, subjects, sent | *soc-mention
+Voice message with lit words | still, playing, three speeds | *soc-voice-note
+Share where I am | an hour, until I stop, stopped | *soc-where
+End of the feed | settled, older, the first ones | *soc-caught-up
 ## V. Pictures, sound and film | media | Media | Play, hold, look closer. The controls stay out of the picture until a hand comes near.
 Music player | small, full | *med-music
 Voice message | | *med-voice

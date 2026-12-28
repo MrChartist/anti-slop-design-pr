@@ -1,0 +1,70 @@
+<!--
+id: soc-invite
+title: An invite link that says what it does
+use: letting people into a room, a list, an album, with a limit on time and heads
+not: one named person; write to them. Never a link with no end that nobody is told about
+motion: only the words that change roll over, 340ms; seats rise when they are free and drop in when someone takes one
+keys: arrows on the time track, Tab to the seats, Enter sets the last one, Enter copies
+-->
+<style>
+.c-soc-invite{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-invite .in{--surface:oklch(from var(--accent) .9 .06 178);--ink:oklch(from var(--accent) .22 .05 190);box-sizing:border-box;min-height:min(46rem,92vh);display:grid;grid-template-rows:1fr auto;gap:clamp(28px,4cqi,48px);padding:clamp(24px,5cqi,60px) clamp(18px,5cqi,60px) clamp(20px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);
+  background:radial-gradient(120% 90% at 50% -20%,oklch(from var(--accent) .97 .035 170),#0000 70%),oklch(from var(--accent) .87 .075 180);color:var(--ink)}
+.c-soc-invite h2{align-self:center;margin:0 auto;max-width:15ch;min-height:3.2em;display:grid;align-content:center;text-align:center;font:var(--display-weight) clamp(2.5rem,8.6cqi,6rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-soc-invite h2 span{display:block}.c-soc-invite h2 b{display:inline-block;font-weight:inherit;color:oklch(from var(--accent) .46 .1 195)}
+.c-soc-invite .set{display:grid;gap:clamp(20px,3cqi,30px)}
+.c-soc-invite .row{display:grid;gap:clamp(18px,2.4cqi,26px)}
+.c-soc-invite button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.c-soc-invite .seats{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.4cqi,14px);margin:0;padding:0;border:0;min-width:0}
+.c-soc-invite :is(legend,label.l){display:block;padding:0;margin:0 0 10px;font-weight:600}
+.c-soc-invite .seats button{position:relative;aspect-ratio:1;max-height:76px;width:100%;max-width:76px;justify-self:center;display:grid;place-items:center;border-radius:50%;font-weight:600;font-variant-numeric:tabular-nums;background:oklch(from var(--accent) .82 .07 182);box-shadow:var(--well-edge);color:oklch(from var(--accent) .36 .05 190);transition:box-shadow .25s,scale .4s var(--spring)}
+.c-soc-invite .seats .free{background:linear-gradient(168deg,#fff,oklch(from var(--accent) .93 .04 178) 80%);box-shadow:var(--soft-edge);color:var(--ink)}
+.c-soc-invite .seats .in-it{background:linear-gradient(rgb(255 255 255/.2),#0000 60%),oklch(from var(--accent) .42 .09 var(--h,195));color:#fff;box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.3),0 10px 18px -8px rgb(0 0 0/.5)}
+.c-soc-invite .seats button:active{scale:.92}
+.c-soc-invite .time{position:relative;display:block;height:64px}
+.c-soc-invite .time::before{content:"";position:absolute;inset:8px 0;border-radius:99px;background:oklch(from var(--accent) .82 .07 182);box-shadow:var(--well-edge)}
+.c-soc-invite .time i{position:absolute;top:50%;left:calc(32px + (100% - 64px)*var(--k));width:6px;height:6px;margin:-3px;border-radius:50%;background:oklch(from var(--accent) .5 .06 190)}
+.c-soc-invite .time u{position:absolute;top:2px;left:calc((100% - 64px)*var(--at,.5) + 2px);width:60px;height:60px;border-radius:50%;background:linear-gradient(168deg,#fff,oklch(from var(--accent) .93 .04 178) 80%);box-shadow:var(--soft-edge);display:grid;place-items:center;transition:left .36s var(--spring),scale .3s var(--spring)}
+.c-soc-invite .time u svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;rotate:calc(var(--at,.5)*300deg)}
+.c-soc-invite input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+.c-soc-invite input:active+u{scale:1.06}.c-soc-invite input:focus-visible+u{outline:3px solid var(--ink);outline-offset:3px}
+.c-soc-invite .do{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.c-soc-invite .k{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;white-space:nowrap;background:linear-gradient(rgb(255 255 255/.16),#0000 50%),oklch(from var(--accent) .25 .055 195);color:#fff;box-shadow:var(--shine-edge);transition:scale .35s var(--spring)}
+.c-soc-invite .k:active,.c-soc-invite .g:active{scale:.96}.c-soc-invite .k span{font-weight:500;opacity:.86}
+.c-soc-invite .g{display:grid;place-items:center;min-height:58px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;background:linear-gradient(168deg,#fff,oklch(from var(--accent) .93 .04 178) 80%);box-shadow:var(--soft-edge);transition:scale .35s var(--spring)}
+.c-soc-invite .do p{margin:0;flex:1 1 14rem;font-weight:500;min-height:1.5em}
+.c-soc-invite :is(button):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (min-width:40rem){.c-soc-invite .seats{grid-template-columns:repeat(12,1fr);gap:clamp(4px,.8cqi,10px)}}
+@container (max-width:34rem){.c-soc-invite .do>button{flex:1 1 100%;justify-content:center;padding:0 12px}}
+@media (hover:hover){.c-soc-invite .g:hover,.c-soc-invite .seats .free:hover{box-shadow:var(--soft-over)}}
+@media (forced-colors:active){.c-soc-invite :is(button,.time::before,.time u){border:1px solid ButtonText}.c-soc-invite .seats .in-it{background:Highlight;forced-color-adjust:none;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-soc-invite *{transition:none!important}}
+</style>
+<section class="c-soc-invite" aria-labelledby="soc-invite-h"><div class="in">
+  <h2 id="soc-invite-h"></h2>
+  <div class="set">
+    <div class="row"><fieldset class="seats"><legend>How many may use it</legend></fieldset>
+      <div><label class="l" for="soc-invite-t">How long it works</label><span class="time"><input id="soc-invite-t" type="range" min="0" max="4" value="2" step="1"><u><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12V6.500"/></svg></u></span></div></div>
+    <div class="do"><button class="k" type="button">Copy the link <span>example.com/in/boat</span></button><button class="g" type="button">Let a sample guest in</button><p role="status"></p></div>
+  </div>
+</div></section>
+<script type="module">
+const N = ['Nobody', 'One person', 'Two people', 'Three people', 'Four people', 'Five people', 'Six people', 'Seven people', 'Eight people', 'Nine people', 'Ten people', 'Eleven people', 'Twelve people'], HOURS = [1, 24, 72, 168, 0], LONG = ['one hour', 'a day', 'three days', 'a week', 'until you shut it'], GUESTS = ['Ru', 'Ot', 'Pi', 'Bo', 'Ka', 'Lu', 'Em', 'Jo', 'An', 'Si', 'Mo', 'Vi'];
+for (const s of document.querySelectorAll('.c-soc-invite')) {
+  const $ = (q) => s.querySelector(q), h = $('h2'), seats = $('.seats'), time = $('input'), say = $('[role=status]'), guest = $('.g'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let max = 6, used = 0, made = new Date(), was = [];
+  for (let k = 0; k < 5; k++) { const i = document.createElement('i'); i.style.setProperty('--k', k / 4); time.before(i); }
+  const keys = GUESTS.map((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => { if (i + 1 < used) { say.textContent = `${N[used]} already came in. It cannot be fewer.`; return; } max = i + 1; draw(); say.textContent = ''; }; seats.append(b); return b; });
+  /* The end is a real moment, worked out from when the link was made. */
+  const until = () => { const n = HOURS[time.value]; if (!n) return ['until', 'you shut it']; const d = new Date(+made + n * 36e5), far = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(made).setHours(0, 0, 0, 0)) / 864e5), clock = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); return ['until', far === 0 ? `${clock} today` : far === 1 ? `${clock} tomorrow` : far < 7 ? `${d.toLocaleDateString('en', { weekday: 'long' })} at ${clock}` : `${d.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}`]; };
+  const draw = () => {
+    const left = max - used, u = until(), full = !left, say3 = full ? [['The link is ', 'shut'], [`${max === 1 ? 'The only seat is' : `All ${N[max].split(' ')[0].toLowerCase()} seats are`} `, 'taken']] : [['', used ? `${N[left].split(' ')[0]} more` : N[left]], ['can come in until', ''], ['', u[1]]];
+    const now = say3.map(([, b]) => b); h.innerHTML = say3.map(([a, b]) => `<span>${a}${b ? `<b>${b}</b>` : ''}</span>`).join(' ');
+    if (!calm.matches && was.length) h.querySelectorAll('span').forEach((e, i) => { const b = e.querySelector('b'); if (b && was[i] !== now[i]) b.animate([{ opacity: 0, translate: '0 .38em', filter: 'blur(8px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' }); }); was = now;
+    keys.forEach((b, i) => { b.className = i < used ? 'in-it' : i < max ? 'free' : ''; b.textContent = i < used ? GUESTS[i] : i + 1; b.style.setProperty('--h', 195 + i * 26); b.ariaLabel = i < used ? `Seat ${i + 1}, taken by ${GUESTS[i]}` : i + 1 === 1 ? 'One person may use it' : `${N[i + 1]} may use it`; b.ariaPressed = String(i + 1 === max); });
+    time.parentNode.style.setProperty('--at', time.value / 4); time.setAttribute('aria-valuetext', LONG[time.value]); guest.textContent = full ? 'Start again' : 'Let a sample guest in';
+  };
+  time.oninput = () => { draw(); }; $('.k').onclick = async () => { if (used === max) { say.textContent = 'This link is shut. Start again for a new one.'; return; } try { await navigator.clipboard.writeText('https://example.com/in/boat'); say.textContent = 'Copied. It works from now.'; } catch { say.textContent = 'This browser did not allow copying. The address is on the button.'; } };
+  guest.onclick = () => { if (used === max) { used = 0; made = new Date(); draw(); say.textContent = 'A new link, nobody in yet.'; return; } used++; draw(); if (!calm.matches) keys[used - 1].animate([{ translate: '0 -34px', scale: 1.15, opacity: 0 }, { translate: '0 0', scale: .94, opacity: 1, offset: .6 }, { scale: 1 }], { duration: 460, easing: 'cubic-bezier(.3,.7,.3,1)' }); say.textContent = `${GUESTS[used - 1]} came in with the link. ${used} of ${max} seats used.`; };
+  draw();
+}
+</script>

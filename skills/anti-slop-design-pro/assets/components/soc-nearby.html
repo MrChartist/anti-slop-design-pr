@@ -1,0 +1,74 @@
+<!--
+id: soc-nearby
+title: Give a photograph to someone near
+use: sending one thing to a person or a screen in the same room or house
+not: sending to many at once, or to someone who is not there; that is a share sheet
+motion: the photograph follows the hand and shrinks as it nears a bubble; the bubble swells, swallows it, and a ring fills in 1.3s; everything drifts slowly until touched
+keys: Tab to a person or screen, Enter gives it to them, Enter again takes it back
+picture: the one being given; the room around it is the same picture, far out of focus
+-->
+<style>
+.c-soc-nearby{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-nearby .in{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;height:clamp(43rem,70cqi,47rem);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-soc-nearby .far{position:absolute;inset:-14%;width:128%;height:128%;object-fit:cover;object-position:50% 40%;filter:blur(44px) saturate(1.55) brightness(.92);z-index:-1}
+.c-soc-nearby .in::after{content:"";position:absolute;inset:45% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.58) 80%)}
+.c-soc-nearby .air{position:relative;touch-action:pan-y}
+.c-soc-nearby .pic{position:absolute;left:50%;top:50%;z-index:3;width:clamp(132px,27cqi,290px);aspect-ratio:4/5;margin:0;translate:-50% -50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}
+.c-soc-nearby .pic.held{cursor:grabbing}
+.c-soc-nearby .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 50%;border-radius:calc(28px + var(--n,0)*110px);box-shadow:0 0 0 .5px rgb(255 255 255/.3),0 2px 4px rgb(0 0 0/.2),0 40px 70px -24px rgb(0 0 0/.7);pointer-events:none;transition:box-shadow .3s}
+.c-soc-nearby .held img{box-shadow:0 0 0 .5px rgb(255 255 255/.3),0 6px 12px rgb(0 0 0/.2),0 64px 90px -24px rgb(0 0 0/.75)}
+.c-soc-nearby .b{all:unset;box-sizing:border-box;position:absolute;left:50%;top:50%;z-index:2;width:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);display:grid;justify-items:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.c-soc-nearby .orb{position:relative;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:560;font-size:calc(var(--d)*.3);letter-spacing:-.02em;scale:calc(1 + var(--n,0)*.34);transition:scale .3s var(--spring)}
+.c-soc-nearby .orb>svg:first-child{width:40%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.c-soc-nearby .orb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;opacity:0}.c-soc-nearby .got .orb img{opacity:1}
+.c-soc-nearby .ring{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:6;rotate:-90deg}
+.c-soc-nearby .ring circle{stroke-dasharray:1;stroke-dashoffset:1}.c-soc-nearby .got .ring circle{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.5,.1,.3,1)}
+.c-soc-nearby .b b{font-weight:600;font-size:var(--text-1);line-height:1.2;white-space:nowrap;text-shadow:0 1px 10px rgb(0 0 0/.55);translate:0 calc(var(--n,0)*var(--d)*.18)}
+.c-soc-nearby .foot{display:grid;justify-items:center;gap:14px;padding:0 20px clamp(22px,3.4cqi,38px);text-align:center;pointer-events:none}
+.c-soc-nearby h2{margin:0;font:var(--display-weight) clamp(2.125rem,6cqi,4.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 40px rgb(0 0 0/.3)}
+.c-soc-nearby .foot div{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;align-content:start;min-height:48px}
+@container (max-width:34rem){.c-soc-nearby .foot div{min-height:82px}}
+.c-soc-nearby p{margin:0;text-wrap:balance;font-weight:500;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-soc-nearby .back{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:48px;padding:0 22px;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5);font-weight:600;cursor:pointer;pointer-events:auto;transition:scale .35s var(--spring)}
+.c-soc-nearby .back:active{scale:.95}.c-soc-nearby [hidden]{display:none}
+.c-soc-nearby :is(.back,.b):focus-visible{outline:0}.c-soc-nearby .back:focus-visible,.c-soc-nearby .b:focus-visible .orb{outline:3px solid #fff;outline-offset:4px}
+@media (hover:hover){.c-soc-nearby .b:hover .orb{scale:1.07}}
+@media (forced-colors:active){.c-soc-nearby :is(.orb,.back){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-soc-nearby *{transition:none!important}}
+</style>
+<section class="c-soc-nearby" aria-labelledby="soc-nearby-h"><div class="in">
+  <img class="far" src="pictures/green-4.webp" alt="">
+  <div class="air" role="group" aria-label="Who is near"><figure class="pic"><img src="pictures/green-4.webp" alt="The photograph to give: one pink coneflower on its stem" draggable="false"></figure></div>
+  <div class="foot"><h2 id="soc-nearby-h">Hand it to someone</h2><div><p role="status">Five are near. Drag the flower onto one.</p><button class="back" type="button" hidden>Take it back</button></div></div>
+</div></section>
+<script type="module">
+/* name, what is in the bubble, size, place when wide (share of half the room), place on a phone */
+const NEAR = [['Runa', 'Ru', 1.12, [-.62, -.5], [-.68, -.56]], ['Kitchen screen', '<svg viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12" rx="2.200"/><path d="M9 20h6M12 16.500V20"/></svg>', .9, [-.8, .42], [-.62, .62]], ['Otto', 'Ot', 1.3, [.6, .4], [.6, .7]], ['Mum’s phone', '<svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.600"/><path d="M11 18.500h2"/></svg>', .84, [.84, -.42], [.58, -.62]], ['Pim', 'Pi', .96, [-.44, .8], [-.02, -.84]]];
+for (const s of document.querySelectorAll('.c-soc-nearby')) {
+  const $ = (q) => s.querySelector(q), air = $('.air'), pic = $('.pic'), h = $('h2'), say = $('[role=status]'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const all = NEAR.map(([name, face, size, wide, tall], i) => { const e = document.createElement('button'); e.className = 'b'; e.type = 'button'; e.ariaPressed = 'false'; e.innerHTML = `<span class="orb">${face}<img src="${pic.firstChild.getAttribute('src')}" alt=""><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="1"/></svg></span><b>${name}</b>`; air.append(e); return { e, name, size, wide, tall, i, x: 0, y: 0, got: false }; });
+  const X = { x: 0, y: 0, vx: 0, vy: 0 }, last = []; let held = null, busy = false, wish = null, W = 0, H = 0, t = 0, was = 0, seen = false;
+  const room = () => { W = air.clientWidth; H = air.clientHeight; const w = W >= 620; for (const b of all) { const d = Math.round((w ? 104 : 74) * b.size), at = w ? b.wide : b.tall; b.e.style.setProperty('--d', d + 'px'); b.d = d; b.hx = at[0] * (W / 2 - (w ? 0 : 6)); b.hy = Math.max(-H / 2 + d / 2 + 14, Math.min(H / 2 - d / 2 - 46, at[1] * H / 2)); } };
+  const nearest = () => all.map((b) => ({ b, n: Math.max(0, Math.min(1, 1.5 - Math.hypot(b.x - X.x, b.y - X.y) / (b.d * 1.25 + 40))) })).sort((a, b) => b.n - a.n)[0];
+  const paint = () => {
+    const n = held ? nearest() : { n: 0 }; for (const b of all) { b.x = b.hx + (calm.matches ? 0 : Math.sin(t * .5 + b.i * 2.1) * 7); b.y = b.hy + (calm.matches ? 0 : Math.cos(t * .42 + b.i * 1.4) * 9); b.e.style.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px)`; b.e.style.setProperty('--n', b === n.b ? n.n.toFixed(2) : 0); }
+    if (!busy) { pic.style.transform = `translate(${X.x.toFixed(1)}px,${X.y.toFixed(1)}px) rotate(${Math.max(-9, Math.min(9, X.vx * .006)).toFixed(2)}deg) scale(${(1 + (held ? .04 : 0) - n.n * .6).toFixed(3)})`; pic.style.setProperty('--n', n.n.toFixed(2)); } return n;
+  };
+  const loop = (now) => { if (!seen) return; let dt = Math.min(.2, (now - was) / 1000 || 0); was = now; if (!air.querySelector('.b:is(:hover,:focus-visible)')) t += dt; if (!held && !busy) for (; dt > 0; dt -= .004) { X.vx += (-170 * X.x - 19 * X.vx) * .004; X.vy += (-170 * X.y - 19 * X.vy) * .004; X.x += X.vx * .004; X.y += X.vy * .004; } if (calm.matches && !held && !busy) X.x = X.y = X.vx = X.vy = 0; paint(); requestAnimationFrame(loop); };
+  const tell = (text) => { const l = all.filter((b) => b.got).map((b) => b.name), n = l.length; say.textContent = text; back.hidden = !n; h.textContent = !n ? 'Hand it to someone' : n === 1 ? `${l[0]} has it` : `${n === all.length ? 'All five' : ['', '', 'Two', 'Three', 'Four'][n]} have it`; back.textContent = n > 1 ? `Take back ${last.at(-1).name}’s` : 'Take it back'; };
+  const give = async (b) => {
+    if (b.got) return; if (busy) { wish = () => give(b); return; } busy = true; b.got = true; last.push(b); b.e.ariaPressed = 'true'; say.textContent = `On its way to ${b.name}.`; const k = b.d / pic.offsetWidth;
+    if (!calm.matches) await pic.animate([{ transform: pic.style.transform }, { transform: `translate(${b.x}px,${b.y}px) scale(${k * 1.05})`, offset: .8, easing: 'ease-out' }, { transform: `translate(${b.x}px,${b.y}px) scale(${k * .8})`, opacity: 0 }], { duration: 340, easing: 'cubic-bezier(.4,0,.2,1)' }).finished;
+    b.e.classList.add('got'); if (!calm.matches) b.e.firstChild.animate([{ scale: 1.34 }, { scale: .93, offset: .45 }, { scale: 1 }], { duration: 480, easing: 'ease-out' }); X.x = X.y = X.vx = X.vy = 0; busy = false; paint(); const w = wish; wish = null;
+    if (!calm.matches) pic.animate([{ opacity: 0, scale: .86 }, { opacity: 1, scale: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    setTimeout(() => { if (b.got) tell(`Arrived. You still have yours.`); }, calm.matches ? 0 : 1300); if (w) w();
+  };
+  const take = (b) => { if (!b) return; b.got = false; last.splice(last.indexOf(b), 1); b.e.ariaPressed = 'false'; b.e.classList.remove('got'); if (!calm.matches) b.e.firstChild.animate([{ scale: .9 }, { scale: 1.06 }, { scale: 1 }], 380); const focus = document.activeElement === back; tell(`Taken back. ${b.name} no longer has it.`); if (focus && back.hidden) b.e.focus({ preventScroll: true }); };
+  for (const b of all) b.e.onclick = () => { if (!b.got) give(b); else if (busy && last.at(-1) === b) return; else take(b); }; back.onclick = () => { if (busy) wish = () => take(last.at(-1)); else take(last.at(-1)); };
+  pic.onpointerdown = (e) => { if (e.button || busy) return; e.preventDefault(); pic.setPointerCapture(e.pointerId); held = { x: e.clientX - X.x, y: e.clientY - X.y, t: e.timeStamp }; pic.classList.add('held'); };
+  pic.onpointermove = (e) => { if (!held) return; const x = e.clientX - held.x, y = e.clientY - held.y, d = Math.max(8, e.timeStamp - held.t) / 1000; X.vx = X.vx * .6 + (x - X.x) / d * .4; X.vy = X.vy * .6 + (y - X.y) / d * .4; X.x = x; X.y = y; held.t = e.timeStamp; const n = paint(); const text = n.n > .5 ? n.b.got ? `${n.b.name} already has it.` : `Let go and ${n.b.name} has it.` : 'Bring it to a bubble.'; if (say.textContent !== text) say.textContent = text; };
+  const drop = (e) => { if (!held) return; const n = nearest(); held = null; pic.classList.remove('held'); if (e.type === 'pointerup' && n.n > .5 && !n.b.got) give(n.b); else tell(all.some((b) => b.got) ? 'Back in the middle.' : 'Five are near. Drag the flower onto one.'); };
+  pic.onpointerup = pic.onpointercancel = drop;
+  new ResizeObserver(() => { room(); paint(); }).observe(air); new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on && !seen) { seen = true; was = performance.now(); requestAnimationFrame(loop); } seen = on; }).observe(s);
+}
+</script>

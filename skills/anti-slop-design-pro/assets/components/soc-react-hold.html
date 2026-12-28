@@ -1,0 +1,85 @@
+<!--
+id: soc-react-hold
+title: Hold a message and answer it with a sign
+use: conversations, where an answer is often smaller than a word
+not: the only way to answer; keep the field for real words. If nobody will find holding, show a button too
+motion: the held message lifts and the rest goes out of focus; the pill rises from it and grows under the finger with no delay; the chosen sign flies in an arc and lands, 460ms
+keys: Tab to a message, Enter opens the signs, arrows go along them, Enter picks, Escape shuts
+picture: a soft one behind the talk
+-->
+<style>
+.c-soc-react-hold{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-react-hold .in{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:min(47rem,94vh);padding:clamp(76px,10cqi,96px) clamp(16px,6cqi,72px) clamp(20px,3cqi,32px);display:grid;align-content:end;gap:8px;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
+.c-soc-react-hold .in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:scale .5s var(--ease-out)}
+.c-soc-react-hold .in:has(.up)>img{scale:1.05}
+.c-soc-react-hold ol{display:grid;gap:clamp(8px,1.2cqi,14px);margin:0;padding:0;list-style:none}
+.c-soc-react-hold li{position:relative;width:fit-content;max-width:min(82%,33rem);transition:filter .3s,opacity .3s,scale .4s var(--spring)}
+.c-soc-react-hold .me{justify-self:end}.c-soc-react-hold li.gap{margin-top:14px}
+.c-soc-react-hold ol:has(.up) li:not(.up){filter:blur(7px);opacity:.55;scale:.97}
+.c-soc-react-hold .up{z-index:3}
+.c-soc-react-hold button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.c-soc-react-hold .m{position:relative;display:block;padding:clamp(12px,1.6cqi,18px) clamp(18px,2.4cqi,26px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:500;font-size:clamp(1.1875rem,2.5cqi,1.75rem);line-height:1.25;letter-spacing:-.015em;text-wrap:pretty;transition:scale .42s var(--spring),box-shadow .3s;touch-action:pan-y}
+.c-soc-react-hold .me .m{background:linear-gradient(#fff,rgb(255 255 255/.92));color:#000;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 -2px 4px rgb(0 0 0/.06),0 1px 2px rgb(0 0 0/.12),0 16px 30px -16px rgb(0 0 0/.45)}
+.c-soc-react-hold .photo{padding:0;overflow:hidden;width:min(25rem,62cqi)}.c-soc-react-hold .photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 70%}
+@container (max-width:34rem){.c-soc-react-hold .pill{--w:44px}.c-soc-react-hold .photo{width:72cqi}.c-soc-react-hold .photo img{aspect-ratio:1}.c-soc-react-hold li{max-width:86%}}
+.c-soc-react-hold .press .m{scale:.95;transition:scale .34s ease-out}.c-soc-react-hold .up .m{scale:1.05}
+.c-soc-react-hold li:not(.me) .m{transform-origin:0 60%}.c-soc-react-hold .me .m{transform-origin:100% 60%}
+/* The signs: small lit discs in the pill, and the same disc, smaller, on the message. */
+.c-soc-react-hold .s{--k:var(--accent);display:grid;place-items:center;aspect-ratio:1;border-radius:50%;color:#fff;background:linear-gradient(rgb(255 255 255/.34),#0000 60%),var(--k);box-shadow:inset 0 1px 1px rgb(255 255 255/.5),inset 0 -1px 2px rgb(0 0 0/.2),0 2px 5px -1px rgb(0 0 0/.4)}
+.c-soc-react-hold .s svg{width:62%;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}.c-soc-react-hold .s .d{fill:currentColor;stroke:none}
+.c-soc-react-hold .s0{--k:oklch(from var(--wrong) .6 .21 18)}.c-soc-react-hold .s1{--k:oklch(from var(--accent) .8 .16 82);color:#000}.c-soc-react-hold .s2{--k:oklch(from var(--good) .62 .15 150)}.c-soc-react-hold .s3{--k:oklch(from var(--accent) .68 .18 46)}.c-soc-react-hold .s4{--k:oklch(from var(--accent) .62 .14 240)}.c-soc-react-hold .s5{--k:oklch(from var(--accent) .42 .04 260)}
+.c-soc-react-hold .pill{position:absolute;z-index:4;left:-4px;bottom:calc(100% + 14px);display:flex;align-items:end;padding:7px;border-radius:99px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transform-origin:36px 130%;touch-action:none}
+.c-soc-react-hold .me .pill{left:auto;right:-4px;transform-origin:calc(100% - 36px) 130%}
+.c-soc-react-hold .pill button{--g:0;position:relative;display:grid;place-items:end center;width:calc(var(--w,48px) + var(--g)*20px);height:48px;transition:width .12s var(--ease-out)}
+.c-soc-react-hold .pill .s{width:calc(var(--w,48px) - 8px);margin-bottom:4px;transform-origin:50% 100%;transform:translateY(calc(var(--g)*-10px)) scale(calc(1 + var(--g)*.7));transition:transform .12s var(--ease-out)}
+.c-soc-react-hold .pill b{position:absolute;bottom:calc(100% + 34px);left:50%;translate:-50% 5px;padding:5px 12px;border-radius:99px;background:#fff;color:#000;font-weight:600;font-size:var(--text-1);white-space:nowrap;opacity:0;transition:opacity .12s,translate .2s var(--ease-out);pointer-events:none;box-shadow:0 8px 20px -8px rgb(0 0 0/.5)}
+.c-soc-react-hold .pill .at b{opacity:1;translate:-50% 0}
+.c-soc-react-hold .on{position:absolute;z-index:2;right:-16px;top:-20px;display:flex;pointer-events:none}.c-soc-react-hold .me .on{right:auto;left:-7px}
+.c-soc-react-hold .on .s{width:34px;margin-left:-9px;outline:2.500px solid rgb(255 255 255/.94)}
+.c-soc-react-hold .fly{position:absolute;left:0;top:0;z-index:9;width:40px;pointer-events:none}
+.c-soc-react-hold [role=status]{margin:clamp(12px,2cqi,22px) 0 0;text-align:center;font-weight:600;min-height:1.5em;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-soc-react-hold :focus-visible{outline:3px solid #fff;outline-offset:4px}.c-soc-react-hold .pill :focus-visible{outline:0}.c-soc-react-hold .pill :focus-visible .s{outline:3px solid #fff;outline-offset:1px}
+@media (max-height:46rem){.c-soc-react-hold .in{min-height:40rem}}
+@media (forced-colors:active){.c-soc-react-hold :is(.m,.pill){border:1px solid ButtonText}.c-soc-react-hold .s{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-soc-react-hold *{transition:none!important}}
+</style>
+<section class="c-soc-react-hold" aria-label="A talk with Bo"><div class="in">
+  <img src="pictures/sky-2.webp" alt="">
+  <ol>
+    <li><button class="m photo" type="button" aria-label="Bo sent a picture: a jetty running out into a still lake"><img src="pictures/sea-3.webp" alt="" draggable="false"></button></li>
+    <li data-has="1"><button class="m" type="button">The dog found the lake before we did</button></li>
+    <li class="me gap"><button class="m" type="button">Is it warm enough to swim?</button></li>
+    <li class="gap"><button class="m" type="button">It is the first of May. No.</button></li>
+    <li class="me gap"><button class="m" type="button">Swimming anyway. Keep me a towel by the stove</button></li>
+  </ol>
+  <p role="status">Press and hold a message</p>
+</div></section>
+<script type="module">
+const SIGNS = [['Love it', '<path class="d" d="M12 20s-7.500-4.600-7.500-10.100A4.200 4.200 0 0 1 12 7.300a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20Z"/>'], ['Made my day', '<circle class="d" cx="12" cy="12" r="4.200"/><path d="M12 2.800v2M12 19.200v2M2.800 12h2M19.200 12h2M5.500 5.500l1.400 1.400M17.100 17.100l1.400 1.400M18.500 5.500l-1.400 1.400M6.900 17.100l-1.400 1.400"/>'], ['Yes', '<path stroke-width="3" d="m5.500 12.800 4.200 4.200 9-9.800"/>'], ['Ha', '<path d="M7 9.500c.700-1.500 2.600-1.500 3.300 0M13.700 9.500c.700-1.500 2.600-1.500 3.300 0"/><path class="d" d="M6.500 12.800h11c0 3.700-2.300 6-5.500 6s-5.500-2.300-5.500-6z"/>'], ['Oh no', '<path class="d" d="M12 3.200c3.800 4.600 6 7.600 6 10.600a6 6 0 0 1-12 0c0-3 2.200-6 6-10.600z"/>'], ['What?', '<path stroke-width="2.800" d="M8.300 8.600A3.800 3.800 0 0 1 12 5.200c2.200 0 3.900 1.400 3.900 3.400 0 2.800-3.900 3-3.900 5.900M12 18.800v.1"/>']];
+const sign = (i) => `<span class="s s${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${SIGNS[i][1]}</svg></span>`;
+for (const s of document.querySelectorAll('.c-soc-react-hold')) {
+  const inn = s.querySelector('.in'), say = s.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'), pill = document.createElement('div'); pill.className = 'pill'; pill.role = 'group'; pill.ariaLabel = 'Answer with a sign';
+  pill.innerHTML = SIGNS.map(([n], i) => `<button type="button" aria-label="${n}">${sign(i)}<b aria-hidden="true">${n}</b></button>`).join(''); const keys = [...pill.children]; let li = null, at = -1, press = null, slid = false, opened = 0;
+  const near = (i, x) => { at = i; keys.forEach((b, k) => { const c = k * 48 + 24; b.style.setProperty('--g', x === undefined ? (k === i ? 1 : 0) : Math.max(0, 1 - Math.abs(x - c) / 84).toFixed(3)); b.classList.toggle('at', k === i); }); };
+  const open = (l, key) => { li = l; opened = performance.now(); l.classList.remove('press'); l.classList.add('up'); l.append(pill); near(-1); if (!calm.matches) pill.animate([{ opacity: 0, scale: .4, translate: '0 22px' }, { opacity: 1, scale: 1, translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' }); const own = +(l.dataset.mine ?? -1); say.textContent = 'Slide to a sign and let go'; if (key) { const b = keys[Math.max(0, own)]; b.focus({ preventScroll: true }); near(Math.max(0, own)); } navigator.vibrate?.(8); };
+  const shut = (text, focus) => { if (!li) return; const l = li; li = null; l.classList.remove('up'); pill.remove(); if (focus) l.querySelector('.m').focus({ preventScroll: true }); say.textContent = text; };
+  const badge = (l) => { l.querySelector('.on')?.remove(); const o = [l.dataset.has, l.dataset.mine].filter((v) => v !== undefined); if (!o.length) return; const e = document.createElement('span'); e.className = 'on'; e.role = 'img'; e.ariaLabel = [l.dataset.has !== undefined ? `Runa: ${SIGNS[l.dataset.has][0]}` : '', l.dataset.mine !== undefined ? `You: ${SIGNS[l.dataset.mine][0]}` : ''].filter(Boolean).join(', '); e.innerHTML = o.map(sign).join(''); l.append(e); return e.lastChild; };
+  const pick = (i, focus) => {
+    const l = li, from = keys[i].querySelector('.s').getBoundingClientRect(), same = l.dataset.mine === String(i); if (same) delete l.dataset.mine; else l.dataset.mine = i; shut(same ? 'Taken off again' : `${SIGNS[i][0]}, on ${l.classList.contains('me') ? 'your' : 'Bo’s'} message`, focus); const to = badge(l); if (same || calm.matches) return;
+    const R = inn.getBoundingClientRect(), b = to.getBoundingClientRect(), f = document.createElement('span'); f.innerHTML = sign(i); const e = f.firstChild; e.classList.add('fly'); inn.append(e); to.style.opacity = 0; const p = (x, y, z) => `translate(${x - R.left}px,${y - R.top}px) scale(${z})`, z0 = from.width / 40, z1 = b.width / 40; e.style.transformOrigin = '0 0';
+    e.animate([{ transform: p(from.left, from.top, z0) }, { transform: p((from.left + b.left) / 2, Math.min(from.top, b.top) - 46, (z0 + z1) / 2 * 1.15), offset: .45, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: p(b.left, b.top, z1) }], { duration: 460, easing: 'cubic-bezier(.2,.6,.5,1)' }).onfinish = () => { e.remove(); to.style.opacity = ''; to.animate([{ scale: '1.3 .7' }, { scale: '.88 1.14' }, { scale: 1 }], 320); l.querySelector('.m').animate([{ translate: '0 0' }, { translate: '0 4px' }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' }); };
+  };
+  const over = (e) => { const r = pill.getBoundingClientRect(), x = (e.clientX - r.left - 7) * 288 / (r.width - 14); return e.clientY > r.top - 60 && e.clientY < r.bottom + 34 && x > -14 && x < 304 ? { x: Math.max(2, Math.min(x, 286)), i: Math.max(0, Math.min(5, Math.floor(x / 48))) } : null; };
+  for (const l of s.querySelectorAll('li')) { const m = l.querySelector('.m'); badge(l);
+    m.onpointerdown = (e) => { if (e.button) return; if (li) return; press = { x: e.clientX, y: e.clientY, l, id: e.pointerId, t: setTimeout(() => { open(l); slid = false; try { m.setPointerCapture(press.id); } catch { /* the finger has gone */ } }, 330) }; l.classList.add('press'); };
+    m.oncontextmenu = (e) => { e.preventDefault(); if (e.button === 2 && !li) open(l, true); };
+    m.onclick = (e) => { if (e.detail === 0 && !li) { open(l, true); say.textContent = 'Arrows to go along, Enter to pick'; } }; }
+  inn.addEventListener('pointermove', (e) => { if (press && !li && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) end(); if (!li || (!press && e.pointerType === 'touch')) return; const o = over(e); if (o) { slid = true; near(o.i, o.x); } else if (at > -1 && !pill.contains(document.activeElement)) near(-1); });
+  const end = () => { if (!press) return; clearTimeout(press.t); press.l.classList.remove('press'); press = null; };
+  inn.addEventListener('pointerup', (e) => { const was = press; end(); if (!li) { if (was && e.target.closest('.m')) say.textContent = 'Hold it a little longer'; return; } if (was && !slid) { say.textContent = 'Now choose one'; return; } const o = over(e); if (o) { pick(o.i); } });
+  inn.addEventListener('pointercancel', () => { if (press) { end(); shut('Press and hold a message'); } }); inn.addEventListener('touchmove', (e) => { if (li) e.preventDefault(); }, { passive: false });
+  inn.addEventListener('pointerdown', (e) => { if (li && !pill.contains(e.target)) { shut('Press and hold a message'); e.preventDefault(); } }, true);
+  keys.forEach((b, i) => { b.onclick = (e) => { if (e.detail === 0 && li) pick(i, true); }; b.onfocus = () => { if (b.matches(':focus-visible')) near(i); }; });
+  pill.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = keys.indexOf(document.activeElement); if (d) { e.preventDefault(); keys[(i + d + 6) % 6].focus(); near((i + d + 6) % 6); } else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); shut('Shut, nothing changed', true); } };
+}
+</script>

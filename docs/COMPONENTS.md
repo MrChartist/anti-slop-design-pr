@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**739 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**753 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -691,6 +691,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | U12 | Story, tall |  | finished | `soc-story` |
 | U13 | Comments |  | finished | `soc-talk` |
 | U14 | Vote |  | finished | `soc-vote` |
+| U15 | Hand a photo to someone near | drifting, held, swallowed, taken back | finished | `soc-nearby` |
+| U16 | Shared album that lays itself out | seven pictures, one added, one taken away | finished | `soc-album` |
+| U17 | Hold a message to answer | pill of signs, landed | finished | `soc-react-hold` |
+| U18 | Who is here now | stack, spread out, followed, speaking | finished | `soc-here-now` |
+| U19 | Invite link with an end | seats, time, filling, shut | finished | `soc-invite` |
+| U20 | Save to a folder | three folders, saved, new one | finished | `soc-save-to` |
+| U21 | Nine pictures that open | wall, full, swiped, put back | finished | `soc-grid` |
+| U22 | Words where they can be read | calm place, dragged, why | finished | `soc-word-picture` |
+| U23 | Round number made of hearts | rolling, formed, with you | finished | `soc-milestone` |
+| U24 | Lift words into a card | wide, square, tall | finished | `soc-pull-quote` |
+| U25 | Name people with @ and # | people, subjects, sent | finished | `soc-mention` |
+| U26 | Voice message with lit words | still, playing, three speeds | finished | `soc-voice-note` |
+| U27 | Share where I am | an hour, until I stop, stopped | finished | `soc-where` |
+| U28 | End of the feed | settled, older, the first ones | finished | `soc-caught-up` |
 
 ## V. Pictures, sound and film
 

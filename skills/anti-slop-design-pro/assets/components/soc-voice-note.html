@@ -1,0 +1,72 @@
+<!--
+id: soc-voice-note
+title: A voice message whose words light up as they are said
+use: spoken messages between people, where the words should be readable without listening
+not: music, or a sound with no words
+motion: each word lights in the moment it is said and stays lit; the wave is worked out from the sound itself and follows a finger with no delay
+keys: Space or Enter on the big button plays and stops, arrows on the wave go one word, the three speeds are ordinary buttons; every word can be pressed
+-->
+<style>
+.c-soc-voice-note{container-type:inline-size;font-family:var(--font-body)}
+.c-soc-voice-note .in{--ink:oklch(from var(--accent) .24 .06 62);--deep:oklch(from var(--accent) .7 .15 66);position:relative;overflow:hidden;box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:clamp(20px,3cqi,34px);min-height:min(45rem,92vh);padding:clamp(24px,5cqi,60px) clamp(20px,5cqi,60px) clamp(18px,3.6cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(90% 90% at 88% 0,oklch(from var(--accent) .93 .09 92),#0000 70%),oklch(from var(--accent) .84 .155 82)}
+.c-soc-voice-note .say{align-self:center;margin:0;font:var(--display-weight) clamp(2.125rem,6.9cqi,5rem)/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:pretty;max-width:15em}
+.c-soc-voice-note .say span{cursor:pointer;border-radius:.2em;color:oklch(from var(--accent) .6 .115 66);transition:color .16s}
+.c-soc-voice-note .fresh .say span,.c-soc-voice-note .say .lit{color:var(--ink)}
+.c-soc-voice-note .wave{position:relative;height:clamp(92px,13cqi,132px);touch-action:pan-y;cursor:pointer;border-radius:20px}
+.c-soc-voice-note .wave svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-soc-voice-note .wave path{fill:oklch(from var(--accent) .7 .14 68)}.c-soc-voice-note .wave .b{clip-path:inset(-10% calc(100% - var(--at,0)*100%) -10% 0)}.c-soc-voice-note .wave .b path{fill:var(--ink)}
+.c-soc-voice-note .wave i{position:absolute;top:-4px;bottom:-4px;left:calc(var(--at,0)*100%);width:4px;margin-left:-2px;border-radius:4px;background:var(--ink)}
+.c-soc-voice-note .wave i::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;translate:-50% -50%;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .94 .04 84));box-shadow:0 0 0 .5px rgb(0 0 0/.16),0 2px 4px rgb(0 0 0/.2),0 10px 18px -6px rgb(0 0 0/.45);transition:scale .3s var(--spring)}
+.c-soc-voice-note .wave.held i::after{scale:1.25}
+.c-soc-voice-note .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(14px,2.2cqi,24px)}
+.c-soc-voice-note button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-soc-voice-note .play{display:grid;place-items:center;width:76px;height:76px;border-radius:min(var(--radius-control),50%);color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 55%),var(--ink);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),0 2px 4px rgb(0 0 0/.25),0 22px 34px -14px rgb(0 0 0/.7);transition:scale .35s var(--spring)}.c-soc-voice-note .play:active{scale:.93}
+.c-soc-voice-note .play svg{width:30px;height:30px;fill:currentColor}.c-soc-voice-note .play .p2,.c-soc-voice-note .on .play .p1{display:none}.c-soc-voice-note .on .play .p2{display:block}
+.c-soc-voice-note .row p{margin:0;font-weight:600;line-height:1.35;flex:1 1 9rem}.c-soc-voice-note .row small{display:block;font-size:var(--text-1);font-weight:500;font-variant-numeric:tabular-nums}
+.c-soc-voice-note .sp{display:flex;padding:4px;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .75 .14 78);box-shadow:var(--well-edge);font-weight:600;font-variant-numeric:tabular-nums}
+.c-soc-voice-note .sp button{display:grid;place-items:center;min-width:58px;height:46px;border-radius:min(var(--radius-control),99px)}
+.c-soc-voice-note .sp [aria-pressed=true]{background:linear-gradient(168deg,#fff,oklch(from var(--accent) .95 .04 88));box-shadow:var(--soft-edge)}
+.c-soc-voice-note :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-soc-voice-note .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:34rem){.c-soc-voice-note .sp{flex:1 0 100%}.c-soc-voice-note .sp button{flex:1}}
+@media (hover:hover){.c-soc-voice-note .say span:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}}
+@media (forced-colors:active){.c-soc-voice-note .wave .b path{fill:Highlight}.c-soc-voice-note .wave i{background:Highlight}.c-soc-voice-note button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-soc-voice-note *{transition:none!important}}
+</style>
+<section class="c-soc-voice-note" aria-label="Voice message from Runa"><div class="in fresh">
+  <p class="say">I am on the early boat. Bring the red tin, and please do not tell Otto about the cake.</p>
+  <div class="wave" role="slider" tabindex="0" aria-label="Place in the message" aria-valuemin="0" aria-valuenow="0"><svg preserveAspectRatio="none" aria-hidden="true"><path/></svg><svg class="b" preserveAspectRatio="none" aria-hidden="true"><path/></svg><i></i></div>
+  <div class="row"><button class="play" type="button" aria-label="Play"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.800v14.400a1 1 0 0 0 1.500.860l12-7.200a1 1 0 0 0 0-1.720l-12-7.200A1 1 0 0 0 7 4.800z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="4" width="4.500" height="16" rx="1.400"/><rect x="14" y="4" width="4.500" height="16" rx="1.400"/></svg></button>
+    <p>Runa<small><span class="t"></span></small></p>
+    <div class="sp" role="group" aria-label="Speed"><button type="button" aria-pressed="true" data-v="1" aria-label="Normal speed">1×</button><button type="button" aria-pressed="false" data-v="1.5" aria-label="One and a half times as fast">1.5×</button><button type="button" aria-pressed="false" data-v="2" aria-label="Twice as fast">2×</button></div></div>
+  <p class="sr" role="status"></p>
+</div></section>
+<script type="module">
+const RATE = 16000, FORM = { a: [760, 1250], e: [540, 1850], i: [320, 2250], o: [500, 900], u: [350, 850], y: [340, 2050] };
+/* A made voice: every syllable is a hum through two mouths’ worth of resonance, with a little breath for the consonant before it. Made faster it is spoken faster, not higher. */
+const speak = (text, speed) => {
+  const words = [], syl = []; let t = .18 / speed; for (const m of text.matchAll(/\S+/g)) { const w = m[0], v = w.toLowerCase().replace(/[^a-z]/g, '').replace(/e$/, (x, i, a) => /[aeiouy]/.test(a.slice(0, i)) ? '' : x).match(/[^aeiouy]*[aeiouy]+[^aeiouy]*(?![aeiouy])|[^aeiouy]*[aeiouy]+/g) || ['a'], at = t; v.forEach((q, k) => { const d = (.1 + q.length * .023 + (k === v.length - 1 && /[.,]/.test(w) ? .09 : 0)) / speed; syl.push({ at: t, d, f: FORM[/[aeiouy]/.exec(q)?.[0] || 'a'], hiss: /^[sfthckp]/.test(q) ? .5 : .12, p: 1.12 - .22 * ((words.length % 9) / 9) + (k ? 0 : .06) }); t += d; }); words.push({ from: at, to: t, i: m.index }); t += (/\.$/.test(w) ? .42 : /,$/.test(w) ? .24 : .055) / speed; }
+  const N = Math.ceil((t + .1) * RATE), out = new Float32Array(N); let ph = 0, z = 9; for (const { at, d, f, hiss, p } of syl) { const n = Math.floor(d * RATE), s0 = Math.floor(at * RATE), st = f.map((F) => { const r = Math.exp(-Math.PI * 95 / RATE); return { a: 2 * r * Math.cos(2 * Math.PI * F / RATE), b: -r * r, y1: 0, y2: 0 }; });
+    for (let j = 0; j < n; j++) { const u = j / n, env = Math.min(1, u * 7) * Math.min(1, (1 - u) * 3.4) ** 1.2, hz = 196 * p * (1.05 - .1 * u) * (1 + .012 * Math.sin(j / RATE * 34)); ph = (ph + hz / RATE) % 1; z = (z * 16807) % 2147483647; const no = z / 1073741823 - 1, src = (1 - 2 * ph) * .32 * (u > .1 ? 1 : u * 10) + no * hiss * Math.max(0, 1 - u * 6) * .5 + no * .012; let y = src * .1; st.forEach((q, k) => { const o = src * (k ? .1 : .16) + q.a * q.y1 + q.b * q.y2; q.y2 = q.y1; q.y1 = o; y += o * (k ? .5 : .8); }); if (s0 + j < N) out[s0 + j] = y * env; } }
+  let top = 0; for (const v of out) top = Math.max(top, Math.abs(v)); for (let i = 0; i < N; i++) out[i] *= .8 / top; return { out, words, long: N / RATE };
+};
+for (const s of document.querySelectorAll('.c-soc-voice-note')) {
+  const $ = (q) => s.querySelector(q), inn = $('.in'), p = $('.say'), wave = $('.wave'), play = $('.play'), say = $('[role=status]'), time = $('.t'), text = p.textContent.trim(), made = {}, get = (v) => (made[v] ??= speak(text, v)); let speed = 1, at = 0, ctx = null, node = null, start = 0, on = false, held = false;
+  p.innerHTML = text.replace(/\S+/g, '<span>$&</span>'); const spans = [...p.children]; const V = () => get(speed);
+  /* The height of the ribbon is the loudest moment in each slice of the real sound. */
+  const ribbon = () => { const { out } = get(1), n = Math.max(60, Math.min(150, Math.round(wave.clientWidth / 6.5))), k = Math.floor(out.length / n), a = []; for (let i = 0; i < n; i++) { let m = 0; for (let j = i * k; j < (i + 1) * k; j++) m = Math.max(m, Math.abs(out[j])); a.push(m); } const w = 100 / n; let d = ''; a.forEach((v, i) => { const h = Math.max(2.2, v ** .8 * 50), x = i * w + w * .2, e = w * .6; d += `M${x.toFixed(2)} ${(50 - h).toFixed(1)}h${e.toFixed(2)}v${(h * 2).toFixed(1)}h${(-e).toFixed(2)}z`; }); s.querySelectorAll('.wave svg').forEach((q) => { q.setAttribute('viewBox', '0 0 100 100'); q.firstChild.setAttribute('d', d); }); };
+  const clock = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+  const draw = () => { const v = V(), x = at * v.long; wave.style.setProperty('--at', at.toFixed(4)); spans.forEach((e, i) => e.classList.toggle('lit', x >= v.words[i].from - .02 && at > 0)); time.textContent = `${clock(x)} of ${clock(v.long)}, a made voice`; wave.ariaValueMax = v.long.toFixed(1); wave.ariaValueNow = x.toFixed(1); const i = v.words.findLastIndex((w) => x >= w.from - .02); wave.setAttribute('aria-valuetext', `${x.toFixed(0)} seconds${i > -1 && at > 0 ? `, “${spans[i].textContent}”` : ''}`); };
+  const quiet = () => { if (node) { node.onended = null; try { node.stop(); } catch { /* it had ended */ } node = null; } };
+  const now = () => ctx && ctx.state === 'running' ? ctx.currentTime : performance.now() / 1000;
+  const go = () => { quiet(); const v = V(); if (at >= .999) at = 0; try { ctx ??= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.(); const b = ctx.createBuffer(1, v.out.length, RATE); b.copyToChannel(v.out, 0); node = ctx.createBufferSource(); node.buffer = b; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3600; const g = ctx.createGain(); g.gain.value = .7; node.connect(f).connect(g).connect(ctx.destination); node.start(0, at * v.long); } catch { node = null; } base = at * v.long; clk = ctx?.state === 'running'; start = now(); };
+  let base = 0, clk = false; const step = () => { if (!on) return; const r = ctx?.state === 'running'; if (r !== clk) { base = at * V().long; clk = r; start = now(); } if (!held) at = Math.min(1, (base + now() - start) / V().long); draw(); if (at >= 1) { stop(); say.textContent = 'That was all of it.'; return; } requestAnimationFrame(step); };
+  const run = () => { on = true; inn.classList.remove('fresh'); inn.classList.add('on'); play.ariaLabel = 'Stop'; go(); requestAnimationFrame(step); }, stop = () => { on = false; quiet(); inn.classList.remove('on'); play.ariaLabel = 'Play'; draw(); };
+  const seek = (x, sound = true) => { at = Math.max(0, Math.min(1, x)); inn.classList.toggle('fresh', at === 0 && !on); if (on && sound) go(); draw(); }, word = (i) => seek((V().words[i].from + .001) / V().long);
+  play.onclick = () => on ? stop() : run(); spans.forEach((e, i) => { e.onclick = () => { word(i); if (!on) run(); }; });
+  s.querySelectorAll('[data-v]').forEach((b) => { b.onclick = () => { const v = V(), x = at * v.long, i = v.words.findLastIndex((w) => x >= w.from), part = i < 0 ? 0 : (x - v.words[i].from) / ((v.words[i + 1]?.from ?? v.long) - v.words[i].from); speed = +b.dataset.v; const n = V(); if (i > -1 && at > 0) at = (n.words[i].from + part * ((n.words[i + 1]?.from ?? n.long) - n.words[i].from)) / n.long; s.querySelectorAll('[data-v]').forEach((q) => { q.ariaPressed = String(q === b); }); if (on) go(); draw(); say.textContent = `${b.ariaLabel}. ${Math.round(n.long)} seconds in all.`; }; });
+  const to = (e) => { const r = wave.getBoundingClientRect(); seek((e.clientX - r.left) / r.width, false); }; wave.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); wave.focus({ preventScroll: true }); wave.setPointerCapture(e.pointerId); held = true; quiet(); wave.classList.add('held'); to(e); }; wave.onpointermove = (e) => { if (held) to(e); }; wave.onpointerup = wave.onpointercancel = () => { if (!held) return; held = false; wave.classList.remove('held'); if (on) go(); };
+  wave.onkeydown = (e) => { const v = V(), x = at * v.long, i = at ? v.words.findLastIndex((w) => x >= w.from) : -1, n = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: -1, End: v.words.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); if (n < 0) seek(0); else word(Math.min(v.words.length - 1, n)); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); play.click(); } };
+  let w = 0; new ResizeObserver(() => { if (wave.clientWidth !== w) { w = wave.clientWidth; ribbon(); } }).observe(wave); draw();
+}
+</script>
