@@ -77,7 +77,10 @@ Every line says where it came from: a link, who told you, or `(assumed)`. Nothin
 
 **Material.** List what truly exists: facts, prices, photographs, screenshots, data, names. If nothing does, ask for the one most useful thing, or draw the product and say so. Never invent proof, customers, quotes or statistics; mark the gap instead.
 
-Then write **the plain version**: the first screen as five to ten lines of text in the order a stranger needs them. What it is, for whom, what they get, the price if it matters, the action. Save it as `.antislop/plain.txt`, one fact a line; `look` holds the page against it. The finished page must be at least as quick to understand as this list.
+Then write **the plain version**: the first screen as five to ten lines of text in the order a stranger needs them. What it is, for whom, what they get, the price if it matters, the action. Save it as `.antislop/plain.txt`, one fact a line; `look` holds the page against it. The finished page must be at least as quick to understand as this list. Two more lines go in it:
+
+- **The doubt.** What makes this visitor close the page? “One more tool to learn”, “they will say it costs more when I bring it in”. Name it in their words and answer it within the first two screens, with a fact.
+- **The ledger.** Every fact, price, label and action the page will carry. All of them are there at every size: on the phone they are arranged differently, never dropped, and never without the word that says what they are.
 
 ## 2. The idea, yours first
 
@@ -95,7 +98,7 @@ Choose by these, then commit:
 
 - **It serves the first use.** Not only the subject: the person, at that moment, with that worry.
 - **Swap test.** Put a competitor's name on it. If nothing breaks, it is a style and not an idea.
-- **It explains.** Finish the sentence: "The bold part shows a stranger that ___". If there is no good ending, choose another. A fine object lying beside the headline explains nothing: a drawn pencil lost to a wall of meeting talk that faded until only the decisions were left. Let the thing do the job in front of them.
+- **It explains.** Finish the sentence: "The bold part shows a stranger that ___". If there is no good ending, choose another. A fine object lying beside the headline explains nothing: a drawn pencil lost to a wall of meeting talk that faded until only the decisions were left. Let the thing do the job in front of them: the first picture already shows the result, whole and readable; then it goes back and shows how it came about, once, and again when asked. A visitor who looks for one second must not catch it half done.
 - **It is made of something.** Water, engraving, tile, thread, a ledger, a map, drawn with care. If the plan is coloured rectangles with big type, it is the poster.
 - **Not your habit.** If this is the face or colour you would give any subject from this country or trade, it is a reflex. Change it. `antislop log` shows what this project used before.
 
@@ -135,6 +138,9 @@ antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
    - a headline longer than three lines on a computer, or a sentence set at headline size
    - on the phone: a price, dot or icon that lost the word that names it
    - a form that says “we have you down” when nothing was sent, or answers where nobody is looking
+   - an order, booking or change whose sum and day stand below the button that sends it: what they agree to comes before it, at every step
+   - a state without its story: “Shut” wants since when, until when, and what to do instead
+   - on the phone, a target smaller than a fingertip (44px), or two of them touching
    - an instrument with too many scales at once, or trim that says nothing (metal caps, screws, frames)
    - the weakest section, usually a price chart or a last illustration: remake it or cut it
    - one colour meaning two things
@@ -147,7 +153,7 @@ antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
 
 **Then the numbers.** `antislop fix <paths>` shows the faults that have one right answer; read the lines, then `--write`. Fix the rest of the floor and everything under *Unfinished*. The rest is two meters, *default* and *costume*; one tell proves nothing, but 7 on either or 10 together means the page has drifted into a look. Do not fix a tell by swapping it for its opposite: ask what it was for, and usually delete it. If it is right for this subject, say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`.
 
-**Then someone who did not make it.** You know what the page means, so you cannot see what it says. If you can start a sub-agent, give it the pictures and the brief and nothing of your reasoning, with the words in `references/critique.md`. Fix what a stranger did not understand and what looked unfinished. Keep what they said was better than expected.
+**Then someone who did not make it, with a mark.** You know what the page means, so you cannot see what it says. If you can start a sub-agent, give it the pictures, the address and the brief and nothing of your reasoning, with the words in `references/critique.md`. It marks six things from 1 to 10 and says what holds each one down. Mend that, deepest first, and ask a *new* reader. Ready means that the last mark, “would you put it live”, is 9 or more. After three rounds stop and say where it stands: a page that is still at 7 has the wrong idea, not the wrong spacing. Keep what they said was better than expected.
 
 `antislop stress page.html` tries 320 to 1920px, long words and text at 200%. No browser? Run `lint`, say that nothing was seen rendered, and do not claim it looks good.
 

@@ -43,9 +43,14 @@ A sub-agent, another model or a person. Give them the screenshots, the address a
 > 2. The five things that make it look unfinished, each with where it is.
 > 3. What have you seen before on other pages like this?
 > 4. One thing that is better than you would expect. It must survive the repairs.
-> 5. Would you put it live for a paying client today? If not, what is the one reason?
+> 5. What would make a visitor hesitate, and does the page answer it?
+> 6. Compare the phone with the computer: which fact, price, label or button is missing or lost its name?
+> 7. Marks from 1 to 10. Use the whole scale: 5 is ordinary, 7 is good, 9 you would show other people. For each, the one thing that keeps it from being higher.
+>    *clear*: a stranger knows in five seconds what it is, whether it is for them, and what to do. *own*: it could only be this subject. *made*: alignment, type, spacing, pictures, nothing stranded, both sizes. *works*: controls answer, forms help, a keyboard gets everywhere. *brief*: does what was asked, invents nothing. *live*: would you put it live for a paying client today?
 
-Take 1 and 2 as faults, not opinions, and fix them. For 3 decide yourself. Then look again with your own eyes: repairs made to please a reader flatten a page. One round; a second only if the answer to 5 was no. If you judge alone, say so when you report.
+Take 1, 2 and 6 as faults, not opinions, and fix them. For 3 decide yourself. Then the lowest mark, at its deepest layer. Look again with your own eyes: repairs made to please a reader flatten a page, so what they named under 4 stays.
+
+Then a new reader, who has seen nothing. Stop at *live* 9, or after three rounds. If it does not rise from one round to the next, the fault lies deeper than you are mending: go back to the idea or the order of things, or cut the weakest section. Report the last marks as they are, and who gave them. If you judge alone, say so: marks you give yourself are worth little.
 
 ## Stop
 
