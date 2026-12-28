@@ -129,6 +129,7 @@ struct E4Demo: View {
             }
             .padding(.horizontal, 20).padding(.vertical, 12)
         }
+        .navigationTitle("Set list").toolbarTitleDisplayMode(.inline)
         .background { E4Floor().ignoresSafeArea() }
         .environment(\.colorScheme, .dark)
     }

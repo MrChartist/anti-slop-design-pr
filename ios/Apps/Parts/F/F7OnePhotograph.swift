@@ -134,6 +134,7 @@ struct F7Demo: View {
             }
             .font(.title3).lineSpacing(3).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 22).padding(.vertical, 10)
         }
+        .navigationTitle("Photographs").toolbarTitleDisplayMode(.inline)
         .background { (scheme == .dark ? Color(red: 0.09, green: 0.08, blue: 0.12) : Color(red: 0.95, green: 0.94, blue: 0.97)).ignoresSafeArea() }
     }
 }
