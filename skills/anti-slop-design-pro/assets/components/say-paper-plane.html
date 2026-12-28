@@ -1,0 +1,85 @@
+<!--
+id: say-paper-plane
+title: A letter that folds into a plane, and can be called back until it is over the edge
+use: after sending something that a person may regret at once: a message, an answer, an order
+not: things that cannot be stopped once pressed, or a save nobody needs to hear about
+motion: the sheet folds in 1.1 s along true creases, then flies for nine seconds, which is the time you have; calm looks see it move once a second
+keys: write, Tab to the button, Enter sends; Enter again, or Escape, calls it back
+picture: a sky with room to fly in, sky-1.webp
+-->
+<style>
+.c-say-paper-plane{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-say-paper-plane *{box-sizing:border-box}.c-say-paper-plane [hidden]{display:none!important}
+.c-say-paper-plane h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-say-paper-plane p{margin:0;font-weight:500;text-wrap:pretty}
+.c-say-paper-plane .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-say-paper-plane .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-say-paper-plane .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-say-paper-plane *,.c-say-paper-plane ::before,.c-say-paper-plane ::after{transition:none!important;animation:none!important}}
+.c-say-paper-plane{color:#fff;background:#000}
+.c-say-paper-plane .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.c-say-paper-plane .in{position:relative;display:grid;grid-template-columns:minmax(0,21rem) minmax(0,1fr);gap:clamp(28px,7cqi,84px);min-height:36rem;padding:clamp(20px,4.6cqi,52px)}
+.c-say-paper-plane .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 34%,rgb(0 0 0/.58))}
+.c-say-paper-plane .sheet{align-self:center;display:grid;grid-template-rows:auto 1fr;aspect-ratio:3/4;width:100%;padding:28px 26px 20px;border-radius:3px;rotate:-2deg;color:oklch(from var(--accent) .24 .03 250);background:linear-gradient(170deg,#fff,oklch(from var(--accent) .955 .012 80));box-shadow:0 1px 1px rgb(0 0 0/.2),0 30px 50px -18px rgb(0 0 0/.55)}
+.c-say-paper-plane .sheet label{font-weight:600;font-size:1.0625rem}
+.c-say-paper-plane textarea{all:unset;box-sizing:border-box;width:100%;height:100%;margin-top:8px;font:500 1.3125rem/2rem var(--font-body);letter-spacing:-.01em;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;background:repeating-linear-gradient(#0000 0 calc(2rem - 1px),oklch(from var(--accent) .86 .035 245) calc(2rem - 1px) 2rem) local}
+.c-say-paper-plane .sheet:focus-within{outline:3px solid #fff;outline-offset:4px}
+.c-say-paper-plane .sheet.off{visibility:hidden}
+.c-say-paper-plane svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.c-say-paper-plane svg g{pointer-events:auto;cursor:pointer}.c-say-paper-plane svg path{fill:none;stroke:rgb(255 255 255/.75);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.c-say-paper-plane polygon{fill:#fff;stroke:#fff;stroke-width:.6;stroke-linejoin:round}.c-say-paper-plane .d{fill:oklch(from var(--accent) .35 .06 255);stroke:none}
+.c-say-paper-plane .say{align-self:end;position:relative;text-shadow:0 1px 22px rgb(0 0 0/.5)}
+.c-say-paper-plane .say h2{--h:clamp(2.75rem,7.6cqi,5.25rem);text-shadow:none}
+.c-say-paper-plane .say p{max-width:27em;margin:16px 0 24px;min-height:3em;font-size:1.125rem}
+.c-say-paper-plane .k{min-width:11.5rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.88));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -10px rgb(0 0 0/.6)}
+.c-say-paper-plane .k:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:44rem){.c-say-paper-plane .in{grid-template-columns:1fr;gap:26px;min-height:0;padding:28px 20px 26px}.c-say-paper-plane .say{order:-1;min-height:15.5rem;display:grid;align-content:start}.c-say-paper-plane .sheet{width:min(17.5rem,86%);justify-self:center}.c-say-paper-plane .in::before{background:linear-gradient(rgb(0 0 0/.5),#0000 55%)}.c-say-paper-plane .say p{margin:12px 0 18px}.c-say-paper-plane .k{justify-self:start}}
+</style>
+<section class="c-say-paper-plane" aria-labelledby="say-paper-plane-h"><img class="bg" src="pictures/sky-1.webp" alt="">
+<div class="in">
+  <div class="sheet"><label for="say-paper-plane-t">Ingrid,</label><textarea id="say-paper-plane-t" maxlength="150" spellcheck="false">the key is under the blue pot. The cat will tell you she has not been fed. She has.</textarea></div>
+  <div class="say"><h2 id="say-paper-plane-h">A note next door</h2><p class="p">Change your mind while it is in the air.</p><button class="k" type="button">Send it to Ingrid</button></div>
+  <svg aria-hidden="true"><path/><g></g></svg><p class="vh" role="status"></p>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-say-paper-plane')) {
+  const $ = (q) => s.querySelector(q), sheet = $('.sheet'), text = $('textarea'), h = $('h2'), p = $('.p'), go = $('.k'), live = $('[role=status]'), g = $('g'), trail = $('path'), box = $('.in'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const FOLD = 1.1, FLY = 9, H = 2.667, K = .34, { sin, cos, PI, hypot, min, max } = Math, ease = (t) => (t = max(0, min(1, t)), t * t * (3 - 2 * t));
+  let state = 'paper', t0 = 0, raf = 0, from = 0, size, seen = [];
+  // One half of a sheet two wide and H high, already creased: [points, on the wing, a corner turned in]. The other half is its mirror.
+  const c = K / H, HALF = [[[[0, H], [0, 0], [K, 0]], 0, 0], [[[0, H], [K, 0], [1, 0], [1, H - 1]], 1, 0], [[[0, H], [0, H - 1], [c, H - 1]], 0, 1], [[[0, H], [c, H - 1], [1, H - 1]], 1, 1]];
+  // Turn a point about a line through the nose.
+  const turn = ([x, y, z], [a, b], w) => { const l = hypot(a, b), u = a / l, v = b / l, px = x, py = y - H, d = u * px + v * py, C = cos(w), S = sin(w); return [px * C + v * z * S + u * d * (1 - C), py * C - u * z * S + v * d * (1 - C) + H, z * C + (u * py - v * px) * S]; };
+  const norm = (a) => { const l = hypot(...a) || 1; return a.map((x) => x / l); }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const draw = (f, x, y, dir, roll) => {
+    const f1 = ease(f / .42), f2 = ease((f - .42) / .38), f3 = ease((f - .5) / .5), up = [sin(roll) * .5, .88, .47], mix = (a, b) => a.map((v, i) => v + (b[i] - v) * f3);
+    const Y = norm(mix([sin(.035), cos(.035), 0], [cos(dir) * .93, sin(dir) * .93, .3])), Z0 = mix([0, 0, 1], up), Z = norm(Z0.map((v, i) => v - Y[i] * dot(Z0, Y))), X = cross(Y, Z), k = size * (1 - .5 * f3);
+    const faces = HALF.flatMap(([pts, wing, flap]) => [1, -1].map((m) => {
+      const q = pts.map(([a, b]) => { let v = [a, b, flap ? .012 : 0]; if (flap) v = turn(v, [1, -1], (1 - f1) * PI); if (wing) v = turn(v, [-K, H], f2 * 1.3); v = turn(v, [0, 1], -f2 * 1.45); v[0] *= m; v[1] -= H / 2; const [i, j, l] = [0, 1, 2].map((n) => X[n] * v[0] + Y[n] * v[1] + Z[n] * v[2]), z = 9 / (9 - l); return [x + i * k * z, y - j * k * z, l]; });
+      const n = norm(cross(q[1].map((v, i) => (v - q[0][i]) * (i === 1 ? -1 : 1) / (i < 2 ? k : 1)), q[2].map((v, i) => (v - q[0][i]) * (i === 1 ? -1 : 1) / (i < 2 ? k : 1)))), light = Math.abs(dot(n, norm([-.5, .75, .5]))); return [q.reduce((a, v) => a + v[2], 0) / q.length + (flap ? .02 : 0), q.map((v) => `${v[0].toFixed(1)},${v[1].toFixed(1)}`).join(' '), light];
+    })).sort((a, b) => a[0] - b[0]);
+    g.innerHTML = faces.map(([, pts, l]) => `<polygon points="${pts}"/><polygon class="d" points="${pts}" fill-opacity="${(max(0, .97 - l) * .62 * f2 + .02).toFixed(3)}"/>`).join('');
+  };
+  // Where the plane is at t, 0 to 1: a dip, a long climb, over the edge.
+  const at = (t) => { const W = box.clientWidth, T = box.clientHeight, x0 = sheet.offsetLeft + sheet.offsetWidth / 2, y0 = sheet.offsetTop + sheet.offsetHeight / 2, small = W < 704, a = [x0, y0], b = small ? [W * .2, y0 + 150] : [W * .5, y0 + T * .2], d = small ? [W * .6, y0 - 60] : [W * .64, -T * .1], e = [W + 130, small ? T * .3 : T * .2], u = 1 - t; return [0, 1].map((i) => u * u * u * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * d[i] + t * t * t * e[i]); };
+  const air = (t) => { const [x, y] = at(t), [i, j] = at(min(1.02, t + .015)); draw(1, x, y, Math.atan2(y - j, i - x), sin(t * 11) * .5); };
+  const line = () => { trail.setAttribute('d', seen.length > 2 ? 'M' + seen.map((q) => q.map((v) => v.toFixed(0)).join()).join('L') : ''); };
+  const tell = (a, b, c, say) => { h.textContent = a; p.textContent = b; go.textContent = c; if (say) live.textContent = say; };
+  const clear = () => { cancelAnimationFrame(raf); g.innerHTML = ''; seen = []; line(); };
+  const tick = () => {
+    const t = (performance.now() - t0) / 1000;
+    if (state === 'fold') { if (t < FOLD && !calm) draw(t / FOLD, ...at(0), 0, 0); else { state = 'air'; t0 = performance.now(); } }
+    else if (state === 'air') {
+      const left = Math.ceil(FLY - t); if (left <= 0) return landed(); const u = calm ? Math.floor(t) / FLY : t / FLY; from = u; air(u); if (seen.length < u * 60) seen.push(at(u)); line();
+      const w = `It has not reached her yet. ${left} ${left === 1 ? 'second' : 'seconds'} left to call it back.`; if (p.textContent !== w) p.textContent = w;
+    } else if (state === 'back') { const u = from * (1 - ease(t / .7)); if (t < .7) { const [x, y] = at(u); draw(1, x, y, PI - .2, .4); } else if (t < 1.5) draw(1 - (t - .7) / .8, ...at(0), 0, 0); else return home(); }
+    raf = requestAnimationFrame(tick);
+  };
+  const landed = () => { const d = new Date(); clear(); state = 'gone'; tell('It is with Ingrid', `Sent at ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. A copy is in your sent letters, so nothing is lost here.`, 'Write another', 'The note is with Ingrid. It can no longer be called back.'); text.value = ''; };
+  const home = () => { clear(); state = 'paper'; sheet.classList.remove('off'); };
+  const send = () => { if (!text.value.trim()) { tell('Still blank', 'Write a line first, then it can fly.', 'Send it to Ingrid', 'The sheet is blank. Write a line first.'); text.focus(); return; } size = sheet.offsetWidth / 2; sheet.classList.add('off'); state = 'fold'; t0 = performance.now(); tell('In the air', `It has not reached her yet. ${FLY} seconds left to call it back.`, 'Call it back', `Folded and flying. You have ${FLY} seconds to call it back.`); tick(); };
+  const recall = () => { if (state !== 'air' && state !== 'fold') return; if (state === 'fold') from = 0; state = 'back'; t0 = performance.now(); seen = []; line(); tell('Back in your hand', 'Nothing was sent. Every word is still here.', 'Send it to Ingrid', 'Called back. Nothing was sent, and your words are still here.'); if (calm) { cancelAnimationFrame(raf); home(); } };
+  go.onclick = () => { if (state === 'paper') send(); else if (state === 'gone') { home(); tell('A note next door', 'Change your mind while it is in the air.', 'Send it to Ingrid'); text.focus(); } else if (state === 'air' || performance.now() - t0 > 500) recall(); };
+  g.onpointerdown = recall; s.addEventListener('keydown', (e) => { if (e.key === 'Escape') recall(); });
+}
+</script>

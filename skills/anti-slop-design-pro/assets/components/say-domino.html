@@ -1,0 +1,77 @@
+<!--
+id: say-domino
+title: Five dominoes: two went over, the third is stuck, two still stand
+use: when one step of several failed: an import, an order, a print run; it shows how far it got and goes on from there
+not: a mistake in one field, or a failure where nothing before it is kept
+motion: every domino leans on the next one and falls by its own weight; the whole run takes a second and a half
+keys: Tab to the button, Enter sets it up again; each domino is a button that says what its step did
+scene: ivory dominoes on red lacquer
+-->
+<style>
+.c-say-domino{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-say-domino *{box-sizing:border-box}.c-say-domino [hidden]{display:none!important}
+.c-say-domino h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-say-domino p{margin:0;font-weight:500;text-wrap:pretty}
+.c-say-domino .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-say-domino .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-say-domino .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-say-domino *,.c-say-domino ::before,.c-say-domino ::after{transition:none!important;animation:none!important}}
+.c-say-domino{color:#fff;background:radial-gradient(80% 90% at 26% 0,oklch(from var(--accent) .66 .215 30),oklch(from var(--accent) .5 .2 27) 60%,oklch(from var(--accent) .4 .165 26))}
+.c-say-domino .in{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0 40px;min-height:37rem;padding:clamp(20px,4.6cqi,52px)}
+.c-say-domino h2{--h:clamp(2.75rem,8cqi,5.5rem);max-width:8em}
+.c-say-domino .p{align-self:end;max-width:24em;font-size:1.125rem}.c-say-domino .p b{display:block;margin-bottom:4px;font-weight:650;font-size:1.25rem}
+.c-say-domino .row{grid-area:2/2;align-self:end;margin-top:22px}
+.c-say-domino .k{color:oklch(from var(--accent) .3 .1 28);background:linear-gradient(#fff,oklch(from var(--accent) .93 .02 60));box-shadow:inset 0 -2px 4px rgb(60 0 0/.14),0 1px 2px rgb(60 0 0/.4),0 16px 26px -10px rgb(60 0 0/.8)}
+.c-say-domino .text{grid-area:1/2;display:grid;align-content:end}
+.c-say-domino .table{position:absolute;inset:0;font-size:min(1.02cqi,11.4px);perspective:120em;perspective-origin:50% -30%;pointer-events:none}
+.c-say-domino .run{position:absolute;left:29em;top:43em;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(27deg)}
+.c-say-domino .d{all:unset;position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-say-domino .d i{position:absolute;backface-visibility:hidden;background:oklch(from var(--accent) .94 .025 88)}
+.c-say-domino .d .face{width:11em;height:21em;left:-5.500em;top:-21em;border-radius:.9em;transform:translateX(-3.400em) rotateY(-90deg);background:linear-gradient(105deg,#fff,#0000 55%),oklch(from var(--accent) .94 .025 88)}
+.c-say-domino .d .face::before{content:"";position:absolute;left:1.200em;right:1.200em;top:50%;height:.26em;margin-top:-.13em;background:rgb(60 30 0/.42);box-shadow:0 .1em 0 #fff}
+.c-say-domino .d .back{width:11em;height:21em;left:-5.500em;top:-21em;border-radius:.9em;transform:rotateY(90deg);background:oklch(from var(--accent) .72 .04 70)}
+.c-say-domino .d .side{width:3.4em;height:21em;left:-3.4em;top:-21em;border-radius:.5em;transform:translateZ(5.5em);background:linear-gradient(oklch(from var(--accent) .86 .035 80),oklch(from var(--accent) .7 .045 66))}
+.c-say-domino .d .top{width:3.4em;height:11em;left:-3.4em;top:-26.5em;border-radius:.5em;transform:rotateX(90deg);background:#fff}
+.c-say-domino .d u{position:absolute;width:2.100em;height:2.100em;margin:-1.050em;border-radius:50%;background:radial-gradient(circle at 50% 85%,rgb(255 255 255/.4),#0000 50%),oklch(from var(--accent) .27 .04 30);box-shadow:inset 0 .3em .3em rgb(0 0 0/.6),0 .1em .1em #fff}
+.c-say-domino .d .shade{background:#000;opacity:0;transform:translateX(-3.450em) rotateY(-90deg)}
+.c-say-domino .sh{position:absolute;left:0;top:0;height:11em;margin-top:-5.500em;transform-origin:0 50%;border-radius:.6em;background:linear-gradient(90deg,rgb(50 0 0/.6),rgb(50 0 0/.12));transform:rotateX(90deg)}
+.c-say-domino .ball{position:absolute;left:0;top:0;width:8em;height:8em;margin:-8em -4em 0;border-radius:50%;transition:opacity .3s;background:radial-gradient(circle at 38% 22%,#fff,rgb(255 255 255/.55) 7%,#0000 24%),radial-gradient(circle at 60% 96%,rgb(255 120 90/.5),#0000 40%),oklch(from var(--accent) .2 .02 30)}
+.c-say-domino .bs{position:absolute;width:9em;height:9em;margin:-4.500em -3em;border-radius:50%;background:radial-gradient(closest-side,rgb(40 0 0/.7),#0000);transition:opacity .3s}
+.c-say-domino .cap{grid-area:2/1;align-self:end;justify-self:start;margin-bottom:8px;padding:7px 15px 8px;border-radius:99px;font-weight:600;font-size:.9375rem;line-height:1.25;color:#fff;background:oklch(from var(--accent) .27 .1 27)}
+.c-say-domino .d.on .face:not(.shade){background:linear-gradient(105deg,#fff,#0000 55%),oklch(from var(--accent) .9 .11 92)}
+.c-say-domino .d:focus-visible .face{outline:.5em solid #fff;outline-offset:.4em}.c-say-domino .k:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:44rem){.c-say-domino .in{display:flex;flex-direction:column;gap:0;min-height:49rem;padding:28px 20px 24px}.c-say-domino .text{order:1;display:block;margin-top:auto}.c-say-domino .cap{margin:14px 0 0;align-self:flex-start;font-size:.875rem}.c-say-domino .row{order:2;margin-top:18px;align-self:flex-start}.c-say-domino .p{min-height:7.6em;font-size:1.0625rem}.c-say-domino .table{font-size:min(1.58cqi,5.7px)}.c-say-domino .run{left:calc(50% - 20em);top:94em;transform:rotateX(-24deg) rotateY(52deg)}}
+</style>
+<section class="c-say-domino" aria-labelledby="say-domino-h"><div class="in">
+  <h2 id="say-domino-h"></h2>
+  <div class="table"><div class="run"></div></div><p class="cap"></p>
+  <div class="text"><p class="p"></p></div><div class="row"><button class="k" type="button"></button></div>
+  <p class="vh" role="status"></p>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-say-domino')) {
+  const $ = (q) => s.querySelector(q), run = $('.run'), h = $('h2'), p = $('.p'), go = $('.k'), live = $('[role=status]'), cap = $('.cap'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, { sin, cos, min, max, PI } = Math;
+  const STEP = [['Pages read', '48 pages'], ['Pictures made small', '31 pictures'], ['Sent to the printer', 'no answer after 30 seconds'], ['One proof', 'not begun'], ['240 copies', 'not begun']];
+  const T = 3.4, H = 21, GAP = 14.6, R = 4, STUCK = .42, BALL = (R + R * sin(STUCK)) / cos(STUCK), PIPS = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8]];
+  const half = (n, y) => PIPS[n].map((i) => `<u style="left:${2.5 + (i % 3) * 3}em;top:${y + 2.250 + Math.floor(i / 3) * 3}em"></u>`).join('');
+  run.innerHTML = STEP.map((_, i) => `<span class="sh"></span><button class="d" type="button" aria-label=""><i class="back"></i><i class="side"></i><i class="top"></i><i class="face">${half(i + 1, 0)}${half(0, 10.5)}</i><i class="face shade"></i></button>`).join('') + '<span class="bs"></span><span class="ball"></span>';
+  const D = [...run.querySelectorAll('.d')], S = [...run.querySelectorAll('.sh')], ball = $('.ball'), bs = $('.bs'), x = (i) => i * GAP;
+  // How far can one lean if the next one leans by b? Its corner meets the back of the next, or its front meets the corner of the next.
+  const lean = (b) => { const s1 = GAP - T * cos(b), c1 = T * sin(b); let lo = 0, hi = PI / 2; const over = (a) => (H * sin(a) - s1) * cos(b) - (H * cos(a) - c1) * sin(b) > 0 && (H * sin(a) - s1) * sin(b) + (H * cos(a) - c1) * cos(b) < H; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (over(m)) hi = m; else lo = m; } return min(lo, b > .02 ? Math.atan2(s1, c1) : 9); };
+  let A = [0, 0, 0, 0, 0], done = 0, state = 'stuck', raf = 0;
+  const paint = () => { A.forEach((a, i) => { D[i].style.transform = `translate3d(${x(i)}em,0,0) rotateZ(${a}rad)`; D[i].lastElementChild.style.opacity = (.16 * (1 - sin(a))).toFixed(3); const from = x(i) - T * cos(a), to = x(i) + H * sin(a) + 3.5; S[i].style.width = `${to - from}em`; S[i].style.transform = `translate3d(${from}em,0,0) rotateX(90deg)`; });
+    ball.style.transform = `translate3d(${x(2) + BALL}em,0,4em) rotateY(-27deg) rotateX(20deg)`; bs.style.transform = `translate3d(${x(2) + BALL}em,-.05em,4em) rotateX(90deg)`; };
+  const chain = (k) => { for (let i = k - 1; i >= 0; i--) A[i] = lean(A[i + 1]); };
+  const label = () => D.forEach((d, i) => { d.ariaLabel = `Step ${i + 1}, ${STEP[i][0]}: ${i < done ? 'done' : i === done && state === 'stuck' ? STEP[i][1] : 'not begun'}`; });
+  const show = (i, words) => { D.forEach((d, k) => d.classList.toggle('on', k === i)); cap.textContent = words || `Step ${i + 1}. ${STEP[i][0]}: ${i < done ? (i < 2 ? STEP[i][1] : 'done') : i === done && state === 'stuck' ? STEP[i][1] : 'not begun'}`; };
+  const say = (a, b, c, d) => { h.textContent = a; p.innerHTML = `<b>${b}</b>${c}`; go.textContent = d; label(); };
+  // One domino after another takes the lead; all behind it rest on it.
+  const fall = (k, w, end) => { let last = performance.now(), v = w; cancelAnimationFrame(raf); const f = (now) => { let dt = min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { v += (3 + 26 * sin(A[k])) * .004; A[k] += v * .004; const stop = k === 2 && end === 2 ? STUCK : k === 4 ? PI / 2 : 9, hit = Math.asin((GAP - T) / H); if (A[k] >= stop) { A[k] = stop; chain(k); paint(); return rest(end); } if (k < end && A[k] >= hit) { k++; v *= .62; done = k; label(); } } chain(k); paint(); show(min(k, 4)); raf = requestAnimationFrame(f); };
+    if (calm) { A = [0, 0, 0, 0, 0]; A[end] = end === 2 ? STUCK : PI / 2; chain(end); paint(); rest(end); } else raf = requestAnimationFrame(f); };
+  const rest = (end) => { if (end === 2) { state = 'stuck'; done = 2; say('It stopped at step 3 of 5', 'The printer did not answer.', 'The first two steps are done and stay done. Nothing was printed, nothing was charged.', 'Go on from step 3'); live.textContent = `${h.textContent}. ${p.textContent}`; show(2); } else { state = 'done'; done = 5; say('All five are down', '240 copies are printed.', 'Steps 1 and 2 did not have to be done again.', 'Stand them up again'); live.textContent = `${h.textContent}. ${p.textContent}`; show(4, '5  240 copies: done'); } };
+  const lift = () => { state = 'up'; h.textContent = 'Once more, from step 3'; p.innerHTML = '<b>The way is clear.</b>Steps 1 and 2 stay as they are.'; ball.style.opacity = bs.style.opacity = 0; if (calm) return fall(2, .5, 4); const a = A[2], t0 = performance.now(); const f = (now) => { const t = min(1, (now - t0) / 380), e = 1 - (1 - t) ** 3; A[2] = a * (1 - e); chain(2); paint(); show(2); if (t < 1) raf = requestAnimationFrame(f); else setTimeout(() => fall(2, 1.2, 4), 120); }; raf = requestAnimationFrame(f); };
+  go.onclick = () => { if (state === 'stuck') lift(); else if (state === 'done') { A = [0, 0, 0, 0, 0]; done = 0; state = 'up'; ball.style.opacity = bs.style.opacity = 1; label(); paint(); h.textContent = 'Printing the paper'; p.innerHTML = '<b>Step 1 of 5</b>Reading the pages.'; setTimeout(() => fall(0, 1.2, 2), calm ? 0 : 350); } };
+  D.forEach((d, i) => { d.onclick = () => { show(i); live.textContent = d.ariaLabel; }; d.onfocus = () => { if (d.matches(':focus-visible')) show(i); }; d.onpointerenter = (e) => { if (e.pointerType === 'mouse' && state !== 'up') show(i); }; });
+  A[2] = STUCK; done = 2; chain(2); say('It stopped at step 3 of 5', 'The printer did not answer.', 'The first two steps are done and stay done. Nothing was printed, nothing was charged.', 'Go on from step 3'); paint(); show(2);
+}
+</script>

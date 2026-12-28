@@ -1,0 +1,81 @@
+<!--
+id: say-lighthouse
+title: A lighthouse that points at the hours, and goes dark for the hours we are away
+use: planned work on a service: when it begins and ends in the reader's own time, and what still works meanwhile
+not: something that is broken right now
+motion: the beam sweeps once over the night in five seconds and then stands just before the dark hours; after that it only follows the hand
+keys: Tab to the beam, arrows move it by ten minutes, Home and End go to the ends of the night
+picture: a headland under a dark sky, sky-3.webp
+-->
+<style>
+.c-say-lighthouse{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-say-lighthouse *{box-sizing:border-box}.c-say-lighthouse [hidden]{display:none!important}
+.c-say-lighthouse h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-say-lighthouse p{margin:0;font-weight:500;text-wrap:pretty}
+.c-say-lighthouse .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-say-lighthouse .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-say-lighthouse .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-say-lighthouse *,.c-say-lighthouse ::before,.c-say-lighthouse ::after{transition:none!important;animation:none!important}}
+.c-say-lighthouse{color:#fff;background:#000}
+.c-say-lighthouse .in{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:37rem;padding:clamp(20px,4.4cqi,48px)}
+.c-say-lighthouse .bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 56%;filter:brightness(.86) saturate(.9) hue-rotate(20deg)}
+.c-say-lighthouse .in::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(rgb(0 8 20/.6),rgb(0 8 20/.12) 46%,rgb(0 6 16/.78) 76%)}
+.c-say-lighthouse .art{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.c-say-lighthouse .beam{transition:opacity .35s}
+.c-say-lighthouse .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 40px}
+.c-say-lighthouse h2{--h:clamp(2.75rem,8cqi,5.5rem);font-variant-numeric:tabular-nums}
+.c-say-lighthouse .top p{margin-top:18px;max-width:25em;font-size:1.125rem}
+.c-say-lighthouse .foot{grid-row:3;display:grid;grid-template-columns:1fr auto;gap:20px 24px;align-items:end}
+.c-say-lighthouse .now{font-size:1.125rem;min-height:3em;display:grid;align-content:end}.c-say-lighthouse .now b{font-weight:650;font-size:1.375rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.c-say-lighthouse .row{display:flex;gap:10px}
+.c-say-lighthouse .k{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86));box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 14px 24px -10px #000}
+.c-say-lighthouse .g{color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-say-lighthouse .scale{grid-column:1/-1;position:relative;height:74px;touch-action:none;cursor:ew-resize;outline:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-say-lighthouse .bar{position:absolute;left:0;right:0;top:14px;height:16px;border-radius:9px;background:linear-gradient(rgb(255 236 190/.95),rgb(255 214 140/.85));box-shadow:0 0 0 1px rgb(255 230 180/.2),0 6px 20px -2px rgb(255 200 110/.35)}
+.c-say-lighthouse .dark{position:absolute;top:9px;height:26px;border-radius:7px;background:repeating-linear-gradient(115deg,rgb(255 255 255/.16) 0 2px,#0000 2px 8px),rgb(6 12 24);box-shadow:inset 0 1px 3px #000,0 0 0 1.500px rgb(255 255 255/.75)}
+.c-say-lighthouse .at{position:absolute;top:0;width:44px;height:44px;margin-left:-22px;display:grid;place-items:center}.c-say-lighthouse .at::before{content:"";width:26px;height:34px;border-radius:9px;background:linear-gradient(#fff,rgb(230 230 235));box-shadow:0 1px 2px #000,0 8px 14px -2px #000}
+.c-say-lighthouse .scale:focus-visible .at::before{outline:3px solid #fff;outline-offset:4px}
+.c-say-lighthouse .h{position:absolute;top:44px;translate:-50%;font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000}
+.c-say-lighthouse .k:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:44rem){.c-say-lighthouse .in{min-height:45rem;padding:28px 22px 22px}.c-say-lighthouse .top{grid-template-columns:1fr}.c-say-lighthouse .top p{margin-top:12px;font-size:1.0625rem}.c-say-lighthouse .foot{grid-template-columns:1fr;gap:14px}.c-say-lighthouse .now{order:-1}.c-say-lighthouse .row .k{flex:1;padding:6px 12px}.c-say-lighthouse .row{order:3}}
+@media (forced-colors:active){.c-say-lighthouse .dark{border:3px double CanvasText}}
+</style>
+<section class="c-say-lighthouse" aria-labelledby="say-lighthouse-h"><img class="bg" src="pictures/sky-3.webp" alt="">
+<div class="in">
+  <svg class="art" aria-hidden="true"><defs><linearGradient id="say-lighthouse-g" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".2" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><radialGradient id="say-lighthouse-l"><stop stop-color="#fff"/><stop offset=".14" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="say-lighthouse-w"><stop stop-opacity=".62"/><stop offset=".3" stop-opacity="0"/><stop offset=".55" stop-opacity=".16"/><stop offset="1" stop-opacity=".78"/></linearGradient></defs>
+    <g class="beam"><polygon fill="url(#say-lighthouse-g)"/><polygon fill="url(#say-lighthouse-g)"/><polygon fill="url(#say-lighthouse-g)"/><polygon fill="url(#say-lighthouse-g)"/><polygon fill="url(#say-lighthouse-g)"/></g>
+    <g class="house"><path d="M-19 150-12.500 22h25L19 150z" fill="#fff"/><path d="M-13.900 50h27.800l1.300 26h-30.400zM-16.500 102h33l1.200 24h-35.400z" style="fill:oklch(.5 .18 28)"/><path d="M-19 150-12.500 22h25L19 150z" fill="url(#say-lighthouse-w)"/><path d="M-3 150v-13a3 3 0 0 1 6 0v13zM-2 90h4v7h-4zM-2 38h4v7h-4z"/><path d="M-17 22h34v-5h-34z"/><path d="M-15 17v-7h30v7" fill="none" stroke="#000" stroke-width="1.500"/><path d="M-8-1H8v18H-8z" class="lamp" fill="#fff"/><path d="M-9-1v18M9-1v18M-3-1v18M3-1v18" stroke="#000" stroke-width="1.500"/><path d="M-12-1C-10-13 10-13 12-1z"/><path d="M0-11v-9" stroke="#000" stroke-width="2"/></g>
+    <circle class="glow" r="95" fill="url(#say-lighthouse-l)"/></svg>
+  <div class="top"><h2 id="say-lighthouse-h"></h2><p class="p"></p></div>
+  <div class="foot"><p class="now"></p><div class="row"><button class="k g cal" type="button">Put it in my calendar</button><button class="k ok" type="button">Understood</button></div>
+    <div class="scale" role="slider" tabindex="0" aria-label="Point the beam at an hour"><span class="bar"></span><span class="dark"></span><span class="at"></span></div></div>
+  <p class="vh" role="status"></p>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-say-lighthouse')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), scale = $('.scale'), at = $('.at'), now = $('.now'), beam = $('.beam'), glow = $('.glow'), house = $('.house'), lamp = $('.lamp'), grad = $('linearGradient'), live = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, MIN = 6e4, HR = 36e5;
+  // The work is planned in world time; everything shown is the reader's own.
+  const d = new Date(), from = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 1)), to = new Date(+from + 150 * MIN), clock = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), day = (t) => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const a = new Date(+from - 5 * HR); a.setMinutes(0, 0, 0); const A = +a, B = A + 11 * HR, k = (t) => (t - A) / (B - A); let t = A, hand = false, raf = 0, dark = null;
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replace(/_/g, ' ');
+  $('h2').textContent = `Dark from ${clock(from)} to ${clock(to)}`; $('.p').textContent = `Night of ${day(+from - 6 * HR)}. We are changing the machine that takes the payments. This is your own time${/UTC|GMT/.test(zone) ? '' : `, in ${zone}`}.`;
+  const dk = $('.dark'); dk.style.left = `${k(+from) * 100}%`; dk.style.width = `${(k(+to) - k(+from)) * 100}%`;
+  for (let i = 0; i <= 11; i++) { const e = document.createElement('span'); e.className = 'h'; e.textContent = clock(A + i * HR).slice(0, 2); e.style.left = `${i / 11 * 100}%`; scale.append(e); }
+  const draw = () => {
+    const W = box.clientWidth, T = box.clientHeight, small = W < 704, x = W * (small ? .74 : .665), base = T * (small ? .585 : .63), say = $('.p'), c = Math.max(.7, Math.min(small ? .92 : 1.22, (base - say.offsetTop - say.offsetHeight - 26) / 170)), y = base - 142 * c, r = scale.offsetLeft + scale.offsetParent.offsetLeft * 0, px = r + k(t) * scale.clientWidth, py = scale.offsetTop + 14, off = t >= +from && t < +to;
+    house.setAttribute('transform', `translate(${x} ${base - 150 * c}) scale(${c})`); glow.setAttribute('transform', `translate(${x} ${y})`); beam.childNodes.forEach((q, i) => { const v = W * (.018 + i * .009); q.setAttribute('points', `${x - 3},${y - 4} ${x + 3},${y + 4} ${px + v},${py} ${px - v},${py}`); }); for (const [n, v] of [['x1', x], ['y1', y], ['x2', px], ['y2', py]]) grad.setAttribute(n, v);
+    beam.style.opacity = off ? .1 : .82; glow.style.opacity = off ? .12 : 1; lamp.style.fillOpacity = off ? .25 : 1; at.style.left = `${k(t) * 100}%`;
+    const m = clock(t), words = off ? 'Pay later. You can still read, and what you fill in is kept.' : t < +from ? 'Everything works. Pay before the lamp goes out.' : 'Everything works again.';
+    if (dark !== off || hand || document.activeElement === scale || !now.firstChild) now.innerHTML = `<b>${m}</b><span>${words}</span>`; else now.firstChild.textContent = m; dark = off;
+    scale.ariaValueMin = '0'; scale.ariaValueMax = '66'; scale.ariaValueNow = String(Math.round((t - A) / 6e5)); scale.ariaValueText = `${m}. ${words}`;
+  };
+  const go = (v) => { cancelAnimationFrame(raf); raf = 0; t = Math.max(A, Math.min(B, Math.round(v / 6e5) * 6e5)); draw(); };
+  const sweep = () => { const t0 = performance.now(), end = +from - 40 * MIN, f = (n) => { const u = Math.min(1, (n - t0) / 5000), e = u < .72 ? u / .72 : 1 - (u - .72) / .28, z = u < .72 ? A + (B - A) * (e * e * (3 - 2 * e)) : end + (B - end) * (e * e * (3 - 2 * e)); t = z; draw(); if (u < 1) raf = requestAnimationFrame(f); else go(end); }; raf = requestAnimationFrame(f); };
+  const pick = (e) => { const r = scale.getBoundingClientRect(); go(A + (B - A) * (e.clientX - r.left) / r.width); };
+  scale.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); scale.focus({ preventScroll: true, focusVisible: false }); scale.setPointerCapture(e.pointerId); hand = true; pick(e); }; scale.onpointermove = (e) => { if (hand) pick(e); }; scale.onpointerup = scale.onpointercancel = () => { hand = false; };
+  scale.onkeydown = (e) => { const v = { ArrowRight: t + 6e5, ArrowUp: t + 6e5, ArrowLeft: t - 6e5, ArrowDown: t - 6e5, PageUp: t + HR, PageDown: t - HR, Home: A, End: B }[e.key]; if (v === undefined) return; e.preventDefault(); go(v); };
+  $('.cal').onclick = () => { const z = (v) => new Date(v).toISOString().replace(/[-:]|\.\d+/g, ''), l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//notice//EN\r\nBEGIN:VEVENT\r\nUID:work-${+from}\r\nDTSTAMP:${z(Date.now())}\r\nDTSTART:${z(+from)}\r\nDTEND:${z(+to)}\r\nSUMMARY:No payments, planned work\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`], { type: 'text/calendar' })); l.download = 'planned-work.ics'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000); live.textContent = 'A calendar file with these hours is saved.'; };
+  $('.ok').onclick = (e) => { const b = e.currentTarget, on = b.textContent === 'Understood'; b.textContent = on ? 'Show it again' : 'Understood'; $('.p').textContent = on ? 'Noted. We will not say it again before the lamp goes out.' : `Night of ${day(+from - 6 * HR)}. We are changing the machine that takes the payments.`; live.textContent = $('.p').textContent; };
+  new ResizeObserver(draw).observe(box); if (calm) go(+from - 40 * MIN); else { draw(); new IntersectionObserver(([e], o) => { if (e.isIntersecting && !raf) { o.disconnect(); sweep(); } }, { threshold: .4 }).observe(s); }
+}
+</script>

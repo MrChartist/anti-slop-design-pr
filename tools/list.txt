@@ -365,6 +365,14 @@ Film of a customer | | *ppl-film
 Row of logos | still, moving | *ppl-logos
 Awards and press | | *ppl-press
 Case study | | *ppl-case
+Tool wall, a person per tool | all hung up, one taken down | *ppl-tool-wall
+Five photographs of working hands | text follows pointer, key or finger | *ppl-hands
+Lit windows by local time | in, away, asleep, look ahead 24 hours | *ppl-shift-window
+Chalk voices, room for yours | writing itself, examples, yours, left | *ppl-chalk-voices
+Long table, ask who knows | found, neighbours, nobody knows | *ppl-seat-plan
+Brass scale, claim against proof | not yet, holds, up in the air, too big a word | *ppl-proof-scale
+Stool on a belt, five makers | five stations, dragged by hand, whole run | *ppl-family-tree-work
+Vincent, as close as you like | far, near, four places with facts | *ppl-portrait-sitting
 ## M. Page sections | blocks | Sections | The shape of a section comes from what is in it. A price list is a list, a comparison is a table, a place is a map.
 Questions and answers | | *disclosure
 Price table | month or year | *plans
@@ -508,6 +516,14 @@ Permission question | | *say-may
 It worked | | *say-done
 Something went wrong | | *say-wrong
 Coach mark | | *say-coach
+Letter that folds and flies | paper, folding, in the air, called back, sent | *say-paper-plane
+Two tins on a string | offline, kept, tried again, back online, sent | *say-tin-telephone
+Kettle for work that takes a while | heating, whistle on or off, stopped, ready | *say-kettle
+Dominoes stuck at step three | stopped, going on, all down | *say-domino
+Lighthouse for planned work | works, dark hours, works again, calendar file, understood | *say-lighthouse
+Rubber stamp with who and why | approved, change one thing, refused | *say-stamp
+Bell board for kinds of notice | rings, tied up, always rings; silent, soft, loud | *say-bell-pull
+Crumbs back through seven steps | latest, gone back, forward again, new way, start | *say-crumbs
 ## T. Clocks and time | clocks | Clocks | A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.
 Four faces | | *clock-faces
 Flaps | | *clock-flap

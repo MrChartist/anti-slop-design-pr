@@ -1,0 +1,66 @@
+<!--
+id: ppl-shift-window
+title: A house at night: a lit window is somebody who is in right now
+use: a team spread over the world, when the first question is who is awake
+not: people who sit in one office with one set of hours
+motion: lights go on and off within half a second of the hour you point at; a rung window shakes its curtain once
+keys: Tab to a window, Enter rings; the slider looks ahead, arrows move it by half an hour
+scene: a blue brick house front after dark
+-->
+<style>
+.c-ppl-shift-window{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ppl-shift-window *{box-sizing:border-box}.c-ppl-shift-window [hidden]{display:none!important}
+.c-ppl-shift-window h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-shift-window p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ppl-shift-window .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-shift-window .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-ppl-shift-window .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-ppl-shift-window *,.c-ppl-shift-window ::before,.c-ppl-shift-window ::after{transition:none!important;animation:none!important}}
+.c-ppl-shift-window{color:#fff;background:linear-gradient(oklch(from var(--accent) .2 .06 262),oklch(from var(--accent) .36 .085 248))}
+.c-ppl-shift-window .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);min-height:38rem}
+.c-ppl-shift-window .sky{position:relative;display:grid;grid-template-rows:1fr auto;padding:clamp(20px,4.2cqi,46px) clamp(18px,2.6cqi,30px) clamp(20px,3.6cqi,40px) clamp(20px,4.2cqi,46px)}
+.c-ppl-shift-window .sky::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.8;background:radial-gradient(1.500px 1.500px at 14% 46%,#fff,#0000),radial-gradient(1px 1px at 42% 52%,#fff,#0000),radial-gradient(1.500px 1.500px at 72% 40%,#fff,#0000),radial-gradient(1px 1px at 86% 58%,#fff,#0000),radial-gradient(1px 1px at 28% 62%,#fff,#0000),radial-gradient(1px 1px at 60% 66%,#fff,#0000)}
+.c-ppl-shift-window h2{--h:clamp(2.5rem,6cqi,4.2rem)}
+.c-ppl-shift-window .note{min-height:7.4em;font-size:1.0625rem}.c-ppl-shift-window .note b{display:block;margin-bottom:4px;font-weight:650;font-size:1.25rem;line-height:1.25}
+.c-ppl-shift-window .when{margin-top:18px}.c-ppl-shift-window .when label{display:flex;justify-content:space-between;font-weight:600;font-size:1rem}
+.c-ppl-shift-window input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.c-ppl-shift-window input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:rgb(0 0 0/.42);box-shadow:inset 0 1px 3px rgb(0 0 0/.7),0 1px 0 rgb(255 255 255/.2)}.c-ppl-shift-window input::-moz-range-track{height:8px;border-radius:4px;background:rgb(0 0 0/.42);box-shadow:inset 0 1px 3px rgb(0 0 0/.7)}
+.c-ppl-shift-window input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,oklch(from var(--accent) .93 .06 92) 60%,oklch(from var(--accent) .8 .1 85));box-shadow:0 0 22px rgb(255 225 150/.55),0 3px 7px rgb(0 0 0/.6)}.c-ppl-shift-window input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:oklch(from var(--accent) .93 .06 92)}
+.c-ppl-shift-window .ex{margin-top:6px;font-size:.875rem;color:rgb(255 255 255/.84)}
+.c-ppl-shift-window .front{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:clamp(14px,2cqi,24px) clamp(12px,2.2cqi,26px);padding:clamp(40px,5cqi,56px) clamp(18px,3.4cqi,38px) clamp(30px,4cqi,44px);background:linear-gradient(rgb(255 255 255/.2),#0000 5px) 0 0/100% 22px no-repeat,linear-gradient(oklch(from var(--accent) .6 .05 245),oklch(from var(--accent) .44 .05 248)) 0 0/100% 22px no-repeat,linear-gradient(90deg,rgb(0 0 20/.5),#0000 26px),linear-gradient(rgb(0 0 20/.42),#0000 60px) 0 22px/100% 70px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 0h48M0 12h48M0 0v12M24 12v12M48 0v12' stroke='%23000' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M0 1.500h48M0 13.500h48' stroke='%23fff' stroke-opacity='.07'/%3E%3C/svg%3E"),oklch(from var(--accent) .35 .075 252);box-shadow:-14px 0 30px -6px rgb(0 0 20/.6)}
+.c-ppl-shift-window .w{all:unset;display:grid;grid-template-rows:1fr auto;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-ppl-shift-window .pane{position:relative;min-height:9.4rem;border-radius:4px 4px 0 0;border:7px solid oklch(from var(--accent) .87 .025 90);border-bottom-width:5px;background:oklch(from var(--accent) .19 .045 255);box-shadow:0 0 0 1px rgb(0 0 20/.5),0 9px 0 1px oklch(from var(--accent) .72 .03 85),0 10px 0 2px rgb(0 0 20/.5),0 18px 14px -2px rgb(0 0 20/.6);transition:box-shadow .45s}
+.c-ppl-shift-window .pane svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.c-ppl-shift-window .lit{opacity:0;transition:opacity .45s}.c-ppl-shift-window .w.on .lit{opacity:1}
+.c-ppl-shift-window .w.on .pane{border-color:oklch(from var(--accent) .93 .04 88);box-shadow:0 0 0 1px rgb(0 0 20/.5),0 9px 0 1px oklch(from var(--accent) .82 .05 85),0 10px 0 2px rgb(0 0 20/.5),0 18px 14px -2px rgb(0 0 20/.5),0 0 60px 6px rgb(255 190 90/.3)}
+.c-ppl-shift-window .pane::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 calc(50% - 2.500px),oklch(from var(--accent) .87 .025 90) 0 calc(50% + 2.500px),#0000 0),linear-gradient(#0000 calc(44% - 2.500px),oklch(from var(--accent) .87 .025 90) 0 calc(44% + 2.500px),#0000 0);box-shadow:inset 0 5px 8px rgb(0 0 20/.5)}
+.c-ppl-shift-window .w.ring .pane{animation:c-ppl-shift-window-r .12s linear 4 alternate}@keyframes c-ppl-shift-window-r{from{translate:-2px}to{translate:2px}}
+.c-ppl-shift-window .who{font-weight:650;font-size:1.0625rem;line-height:1.25}.c-ppl-shift-window .who small{display:block;font-weight:500;font-size:.875rem;color:rgb(255 255 255/.86);font-variant-numeric:tabular-nums}
+.c-ppl-shift-window .w[aria-pressed=true] .who{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.c-ppl-shift-window .who small{display:inline-block;width:100%}
+@media (hover:hover){.c-ppl-shift-window .w:hover .pane{translate:0 -2px}}
+.c-ppl-shift-window .w:focus-visible .pane,.c-ppl-shift-window input:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@container (max-width:44rem) and (min-width:32rem){.c-ppl-shift-window .in .front{grid-template-columns:repeat(4,1fr)}}
+@container (max-width:44rem){.c-ppl-shift-window .in{grid-template-columns:1fr}.c-ppl-shift-window .sky{padding:28px 20px 24px;gap:14px}.c-ppl-shift-window .note{min-height:6.4em}.c-ppl-shift-window .front{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:20px 18px;padding:42px 20px 30px}.c-ppl-shift-window .pane{min-height:8.4rem}}
+</style>
+<section class="c-ppl-shift-window" aria-labelledby="ppl-shift-window-h"><div class="in">
+  <div class="sky"><h2 id="ppl-shift-window-h"></h2><div><p class="note" role="status"></p><div class="when"><label for="ppl-shift-window-r"><span>Look ahead</span><output></output></label><input id="ppl-shift-window-r" type="range" min="0" max="48" value="0"></div><p class="ex">These people are examples. The clocks are real.</p></div></div>
+  <div class="front"></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ppl-shift-window')) {
+  // name, town, time zone, in from and to by their own clock, what to ask them
+  const P = [['Lucía', 'Bogotá', 'America/Bogota', 8, 17, 'bookings'], ['Sam', 'Halifax', 'America/Halifax', 7, 16, 'lost luggage'], ['Marta', 'Lisbon', 'Europe/Lisbon', 9, 18, 'invoices'], ['Amina', 'Nairobi', 'Africa/Nairobi', 8, 17, 'routes'], ['Dev', 'Pune', 'Asia/Kolkata', 10, 19, 'anything broken'], ['Mai', 'Hanoi', 'Asia/Ho_Chi_Minh', 8, 17, 'refunds'], ['Kenji', 'Osaka', 'Asia/Tokyo', 9, 18, 'trains'], ['Aroha', 'Nelson', 'Pacific/Auckland', 8, 17, 'boats']];
+  const $ = (q) => s.querySelector(q), front = $('.front'), note = $('.note'), r = $('input'), F = P.map((p) => new Intl.DateTimeFormat('en-GB', { timeZone: p[2], hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })); let at = -1;
+  // A room behind each window: lamp, person, and one thing of their own.
+  const OWN = ['M8 104V84h12v20zM14 84c-8-6-10-16-7-22 5 5 7 12 7 22zm0 0c8-8 9-16 6-24-6 6-7 14-6 24z', 'M74 30h20v26H74z', 'M6 104c0-14 4-16 6-22l3 5h5l3-5c2 8 3 14 3 22zM26 102c8 0 8-10 5-14', 'M76 104V72h6v32zM84 104V66h7v38zM92 104V76h4v28z', 'M8 104V88h14v16zM22 91h5v8h-5z', 'M82 104V60h2v44zM70 62c0-18 26-18 26 0z', 'M6 104l6-26 6 26zM12 78V58', 'M74 104c2-20 6-28 14-34-1 14-2 26-4 34z'], HAIR = ['M39 58c-4 20 26 20 22 0 6 14 6 24 2 28H37c-4-6-4-16 2-28z', '', 'M43 45a8 8 0 1 1 14 0z', 'M36 62c-3-24 31-24 28 0-4-12-24-12-28 0z', '', 'M38 58c-3-22 27-22 24 0v22h-5V58H43v22h-5z', 'M39 54c2-14 20-14 22 0z', 'M37 60c-8-26 34-26 26 0 4 10 2 16-2 18H39c-4-4-6-10-2-18z'];
+  front.innerHTML = P.map(([n], i) => `<button class="w" type="button" aria-pressed="false"><span class="pane"><svg viewBox="0 0 100 104" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 0h42L0 60zM66 0h22L12 104H0V94z" fill="#fff" fill-opacity=".07"/><g class="lit"><path d="M-40-90h180v210H-40z" style="fill:oklch(${['.84 .14 78', '.88 .12 92', '.8 .14 66', '.86 .13 84', '.83 .12 74', '.9 .1 96', '.82 .14 72', '.87 .13 88'][i]})"/><circle cx="50" cy="20" r="70" fill="url(#ppl-shift-window-g)"/><g style="fill:oklch(.33 .07 40)"><g transform="translate(${i % 2 || i === 4 ? (OWN[i][1] === '8' || OWN[i][1] === '7' ? -13 : 14) : 14} 0)"><circle cx="50" cy="58" r="10"/><path d="${HAIR[i]}"/><path d="M46 64h8v9c9 2 17 7 19 31H27c2-24 10-29 19-31z"/></g><path d="${OWN[i]}" stroke="currentColor" stroke-width="0"/><path d="M-40 98h180v20H-40z"/></g><path d="M-40-90h${50 + i % 3 * 3}c4 90-2 150-10 210h-40zM140-90H${92 - i % 2 * 4}c-4 90 2 150 10 210h38z" fill="#fff" fill-opacity=".5"/></g></svg></span><span class="who">${n}<small></small></span></button>`).join('') + '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><radialGradient id="ppl-shift-window-g"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></svg>';
+  const all = [...front.querySelectorAll('.w')], span = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`, num = ['No windows are', 'One window is', 'Two windows are', 'Three windows are', 'Four windows are', 'Five windows are', 'Six windows are', 'Seven windows are', 'All eight windows are'];
+  const look = () => { const t = Date.now() + r.value * 18e5; return P.map((p, i) => { const h = F[i].format(t), [a, b] = h.split(':').map(Number), m = a * 60 + b, on = m >= p[3] * 60 && m < p[4] * 60; return { h, on, left: on ? p[4] * 60 - m : (p[3] * 60 - m + 1440) % 1440 }; }); };
+  const draw = () => { const L = look(), n = L.filter((l) => l.on).length, far = +r.value; all.forEach((b, i) => { b.classList.toggle('on', L[i].on); b.querySelector('small').textContent = `${L[i].h} in ${P[i][1]}`; b.ariaLabel = `${P[i][0]}, ${P[i][1]}, ${L[i].h}, ${L[i].on ? 'in' : 'not in'}. Ring`; }); $('h2').textContent = `${num[n]} lit`; const o = far ? `in ${span(far * 30)}` : 'now'; $('output').textContent = o; r.setAttribute('aria-valuetext', `${o}: ${num[n].toLowerCase()} lit`); return L; };
+  const tell = (a, b) => { note.innerHTML = `<b>${a}</b>${b}`; };
+  const ring = (i) => { const [l, p] = [draw()[i], P[i]], far = +r.value; at = i; all.forEach((b, k) => { b.ariaPressed = String(k === i); b.classList.remove('ring'); }); void all[i].offsetWidth; all[i].classList.add('ring'); tell(l.on ? `${p[0]} ${far ? 'will be in' : 'is in'}` : `${p[0]} ${far ? 'will be' : 'is'} asleep, or should be`, `${l.on ? `For ${span(l.left)} more. Ask about ${p[5]}.` : `It is ${l.h} there. The light comes on in ${span(l.left)}. A note about ${p[5]} would be read then.`}`); };
+  all.forEach((b, i) => { b.onclick = () => ring(i); });
+  const hint = () => tell('Ring at a window', 'Lit means awake and at the desk, by the clock of that town.');
+  r.oninput = () => { at = -1; all.forEach((b) => { b.ariaPressed = 'false'; }); draw(); hint(); }; draw(); hint(); setInterval(draw, 2e4);
+}
+</script>

@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**653 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**669 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -419,6 +419,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | L9 | Row of logos | still, moving | finished | `ppl-logos` |
 | L10 | Awards and press |  | finished | `ppl-press` |
 | L11 | Case study |  | finished | `ppl-case` |
+| L12 | Tool wall, a person per tool | all hung up, one taken down | finished | `ppl-tool-wall` |
+| L13 | Five photographs of working hands | text follows pointer, key or finger | finished | `ppl-hands` |
+| L14 | Lit windows by local time | in, away, asleep, look ahead 24 hours | finished | `ppl-shift-window` |
+| L15 | Chalk voices, room for yours | writing itself, examples, yours, left | finished | `ppl-chalk-voices` |
+| L16 | Long table, ask who knows | found, neighbours, nobody knows | finished | `ppl-seat-plan` |
+| L17 | Brass scale, claim against proof | not yet, holds, up in the air, too big a word | finished | `ppl-proof-scale` |
+| L18 | Stool on a belt, five makers | five stations, dragged by hand, whole run | finished | `ppl-family-tree-work` |
+| L19 | Vincent, as close as you like | far, near, four places with facts | finished | `ppl-portrait-sitting` |
 
 ## M. Page sections
 
@@ -590,6 +598,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | S7 | It worked |  | finished | `say-done` |
 | S8 | Something went wrong |  | finished | `say-wrong` |
 | S9 | Coach mark |  | finished | `say-coach` |
+| S10 | Letter that folds and flies | paper, folding, in the air, called back, sent | finished | `say-paper-plane` |
+| S11 | Two tins on a string | offline, kept, tried again, back online, sent | finished | `say-tin-telephone` |
+| S12 | Kettle for work that takes a while | heating, whistle on or off, stopped, ready | finished | `say-kettle` |
+| S13 | Dominoes stuck at step three | stopped, going on, all down | finished | `say-domino` |
+| S14 | Lighthouse for planned work | works, dark hours, works again, calendar file, understood | finished | `say-lighthouse` |
+| S15 | Rubber stamp with who and why | approved, change one thing, refused | finished | `say-stamp` |
+| S16 | Bell board for kinds of notice | rings, tied up, always rings; silent, soft, loud | finished | `say-bell-pull` |
+| S17 | Crumbs back through seven steps | latest, gone back, forward again, new way, start | finished | `say-crumbs` |
 
 ## T. Clocks and time
 

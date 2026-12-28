@@ -1,0 +1,75 @@
+<!--
+id: ppl-proof-scale
+title: A brass balance: what you claim in one pan, what you can show in the other
+use: a page that makes promises, when each promise has papers behind it that people can open
+not: ratings, or claims without a source; those show themselves up here
+motion: the beam swings as a real one does and settles within two seconds; a weight drops into the pan from the hand
+keys: arrows choose the claim; Tab to a weight, Enter puts it in the pan or takes it out
+scene: a brass balance on a pale apricot ground
+-->
+<style>
+.c-ppl-proof-scale{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ppl-proof-scale *{box-sizing:border-box}.c-ppl-proof-scale [hidden]{display:none!important}
+.c-ppl-proof-scale h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-proof-scale p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ppl-proof-scale .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-proof-scale .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-ppl-proof-scale .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-ppl-proof-scale *,.c-ppl-proof-scale ::before,.c-ppl-proof-scale ::after{transition:none!important;animation:none!important}}
+.c-ppl-proof-scale{color:oklch(from var(--accent) .29 .06 42);}
+.c-ppl-proof-scale .in{background:radial-gradient(60% 70% at 66% 6%,rgb(255 255 255/.85),#0000),linear-gradient(oklch(from var(--accent) .9 .055 62) 54%,oklch(from var(--accent) .8 .08 54) 54.200%,oklch(from var(--accent) .87 .065 58));position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);grid-template-rows:1fr auto;gap:0 clamp(16px,3cqi,34px);min-height:38rem;padding:clamp(20px,4.2cqi,46px)}
+.c-ppl-proof-scale .say{align-self:start}.c-ppl-proof-scale h2{--h:clamp(2.6rem,6.4cqi,4.5rem)}.c-ppl-proof-scale .say p{margin-top:12px;min-height:4.4em;font-size:1.125rem;max-width:22em}
+.c-ppl-proof-scale fieldset{align-self:end;margin:0;padding:0;border:0;min-width:0;display:grid;gap:2px}
+.c-ppl-proof-scale .c{position:relative;display:grid;align-items:center;min-height:46px;padding:7px 16px 8px 40px;border-radius:min(var(--radius-control),24px);font-weight:600;font-size:1.0625rem;line-height:1.25;cursor:pointer}
+.c-ppl-proof-scale .c input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.c-ppl-proof-scale .c::before{content:"";position:absolute;left:13px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+.c-ppl-proof-scale .c:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(90 30 0/.2),0 12px 18px -12px rgb(90 30 0/.6)}.c-ppl-proof-scale .c:has(:checked)::before{background:currentColor}
+.c-ppl-proof-scale .c:has(:focus-visible),.c-ppl-proof-scale .e:focus-visible{outline:3px solid oklch(from var(--accent) .29 .06 42);outline-offset:2px}
+.c-ppl-proof-scale .art{grid-area:1/2;width:100%;height:100%;min-height:22rem;overflow:visible;align-self:end}
+.c-ppl-proof-scale .art text{font:650 15px var(--font-body);text-anchor:middle;fill:oklch(from var(--accent) .98 .02 80)}
+.c-ppl-proof-scale .b1{stop-color:oklch(from var(--accent) .97 .05 98)}.c-ppl-proof-scale .b2{stop-color:oklch(from var(--accent) .8 .12 85)}.c-ppl-proof-scale .b3{stop-color:oklch(from var(--accent) .5 .09 68)}.c-ppl-proof-scale .b4{stop-color:oklch(from var(--accent) .68 .115 80)}
+.c-ppl-proof-scale .wt{transition:opacity .2s}
+.c-ppl-proof-scale .shelf{grid-area:2/2;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:5.4rem;align-items:center}
+.c-ppl-proof-scale .e{all:unset;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;flex:0 1 15rem;min-height:62px;padding:8px 18px 9px 11px;border-radius:min(var(--radius-control),20px);cursor:pointer;color:oklch(from var(--accent) .29 .06 42);background:linear-gradient(#fff,oklch(from var(--accent) .965 .015 70));box-shadow:0 1px 2px rgb(90 30 0/.26),0 14px 20px -12px rgb(90 30 0/.7);-webkit-tap-highlight-color:transparent;transition:scale .3s var(--spring),opacity .2s}
+.c-ppl-proof-scale .e:active{scale:.97}.c-ppl-proof-scale .e b{display:block;font-weight:650;font-size:1rem;line-height:1.2}.c-ppl-proof-scale .e small{display:block;font-weight:500;font-size:.875rem;line-height:1.3}
+.c-ppl-proof-scale .e i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 1.0625rem/1 var(--font-body);background:radial-gradient(circle at 38% 24%,#fff,#0000 46%),radial-gradient(circle,oklch(from var(--accent) .8 .12 85) 58%,oklch(from var(--accent) .55 .1 70));box-shadow:inset 0 0 0 1px rgb(80 40 0/.35),0 4px 5px -1px rgb(80 30 0/.5);transition:opacity .2s,scale .3s var(--spring)}
+.c-ppl-proof-scale .e[aria-pressed=true]{background:rgb(255 255 255/.4);box-shadow:inset 0 0 0 1.500px rgb(120 60 10/.42)}.c-ppl-proof-scale .e[aria-pressed=true] i{opacity:.28;scale:.8}
+.c-ppl-proof-scale .none{font-weight:600;font-size:1.0625rem}.c-ppl-proof-scale .ex{grid-column:1/-1;margin-top:14px;font-size:.875rem}
+@container (max-width:44rem){.c-ppl-proof-scale .in{background:radial-gradient(90% 50% at 50% 20%,rgb(255 255 255/.8),#0000),oklch(from var(--accent) .88 .06 60);display:flex;flex-direction:column;padding:26px 20px;gap:14px;min-height:0}.c-ppl-proof-scale fieldset{order:4;align-self:flex-start;margin-inline:0}.c-ppl-proof-scale .say p{min-height:5.8em;font-size:1.0625rem}.c-ppl-proof-scale .art{min-height:0;height:auto}.c-ppl-proof-scale .shelf{min-height:9.6rem;align-content:start}.c-ppl-proof-scale .e{flex:1 1 100%}.c-ppl-proof-scale .ex{order:5;margin:0}}
+</style>
+<section class="c-ppl-proof-scale" aria-labelledby="ppl-proof-scale-h"><div class="in">
+  <div class="say" role="status"><h2 id="ppl-proof-scale-h"></h2><p></p></div>
+  <fieldset><legend class="vh">The claim to weigh</legend></fieldset>
+  <svg class="art" viewBox="0 0 640 430" role="img"><defs><linearGradient id="ppl-proof-scale-m"><stop class="b3"/><stop offset=".22" class="b2"/><stop offset=".38" class="b1"/><stop offset=".55" class="b2"/><stop offset="1" class="b3"/></linearGradient><linearGradient id="ppl-proof-scale-n" x2="0" y2="1"><stop class="b1"/><stop offset=".35" class="b2"/><stop offset="1" class="b3"/></linearGradient><linearGradient id="ppl-proof-scale-i" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-opacity=".4"/></linearGradient><radialGradient id="ppl-proof-scale-s"><stop stop-opacity=".42"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="320" cy="412" rx="210" ry="17" fill="url(#ppl-proof-scale-s)"/><ellipse class="sa" cy="412" rx="100" ry="11" fill="url(#ppl-proof-scale-s)"/><ellipse class="sb" cy="412" rx="100" ry="11" fill="url(#ppl-proof-scale-s)"/>
+    <path d="M206 408c0-14 60-14 80-26h68c20 12 80 12 80 26z" fill="url(#ppl-proof-scale-m)"/><path d="M206 406h228v5H206z" class="b" fill="url(#ppl-proof-scale-m)"/><path d="M286 382c14-3 54-3 68 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M311 382c4-60 2-110 0-160 0-60 4-100 5-138h8c1 38 5 78 5 138-2 50-4 100 0 160z" fill="url(#ppl-proof-scale-m)"/><ellipse cx="320" cy="300" rx="16" ry="8" fill="url(#ppl-proof-scale-m)"/><ellipse cx="320" cy="222" rx="13" ry="7" fill="url(#ppl-proof-scale-m)"/>
+    <path d="M292 158a60 60 0 0 1 56 0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.500" stroke-dasharray="1.500 4.500"/>
+    <g class="pa"></g><g class="pb"></g>
+    <g class="beam"><path d="M320 62c40 0 90 14 196 14a8 8 0 0 1 0 14c-120 2-150 14-196 14S244 92 124 90a8 8 0 0 1 0-14c106 0 156-14 196-14zM320 74c-26 0-50 5-80 8 30 4 54 9 80 9s50-5 80-9c-30-3-54-8-80-8z" fill="url(#ppl-proof-scale-n)" fill-rule="evenodd"/><path d="M317 100h6l-3 60z" fill="url(#ppl-proof-scale-n)"/><circle cx="124" cy="83" r="6" fill="url(#ppl-proof-scale-n)"/><circle cx="516" cy="83" r="6" fill="url(#ppl-proof-scale-n)"/></g>
+    <circle cx="320" cy="82" r="13" fill="url(#ppl-proof-scale-n)"/><circle cx="320" cy="82" r="4" fill-opacity=".5"/><path d="M312 66c0-12 16-12 16 0z" fill="url(#ppl-proof-scale-m)"/><circle cx="320" cy="50" r="8" fill="url(#ppl-proof-scale-m)"/></svg>
+  <div class="shelf" role="group" aria-label="What can be shown for it"></div>
+  <p class="ex">The jacket and its papers are examples.</p>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ppl-proof-scale')) {
+  // claim, the word on its iron, how much it takes, what can be shown for it [name, where, weight], then what to say when it holds or never can
+  const C = [
+    ['Dry for three hours in hard rain', 'DRY 3 H', 5, [['Rain test, sheet 2217', '190 minutes, 12 March', 3], ['The second jacket', '184 minutes, same day', 2]], 'Two jackets stood under the shower for more than three hours, and both papers are here to read.'],
+    ['We mend it for as long as you have it', 'MENDED', 4, [['The mending book', '214 jackets last year', 2], ['Zips on the shelf', 'every size since 2009', 1], ['Printed on the bill', 'so you can hold us to it', 1]], 'The book, the zips and the bill all say the same thing.'],
+    ['The softest in the world', 'SOFTEST', 9, [['Asked in the shop', 'six people, one Saturday', 1]], '', 'Six people are not the world. Write: six of us find it soft. That would hold.'],
+    ['Everybody loves it', 'LOVED', 7, [], '', 'There is nothing to put in the other pan, so it hangs in the air. Leave this one out.'],
+  ];
+  const $ = (q) => s.querySelector(q), beam = $('.beam'), pa = $('.pa'), pb = $('.pb'), sa = $('.sa'), sb = $('.sb'), shelf = $('.shelf'), set = $('fieldset'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, on = [0], a = 0, v = 0, goal = 0, swing = [0, 0], sv = [0, 0], raf = 0, last = 0, drop = -1, dy = 0;
+  const pan = '<path d="M0 0-86 176M0 0 86 176M0 0-20 184M0 0 24 184" fill="none" style="stroke:oklch(.52 .09 68)" stroke-width="1.800"/>', dish = '<path d="M-92 176h184c-6 26-46 38-92 38s-86-12-92-38z" fill="url(#ppl-proof-scale-n)"/><ellipse cy="176" rx="92" ry="9" fill="url(#ppl-proof-scale-m)"/><path d="M-90 175q90 14 180 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.500"/>';
+  const iron = (w, k) => { const h = 46 + k * 5, b = 46 + k * 3.4; return `<path d="M-12 ${180 - h}c-10-26 34-26 24 0" fill="none" style="stroke:oklch(.33 .02 40)" stroke-width="8"/><path d="M${-b} 180 ${-b + 13} ${180 - h}q2-6 8-6H${b - 21}q6 0 8 6L${b} 180q-${b} 10-${2 * b} 0z" style="fill:oklch(.37 .025 40)"/><path d="M${-b} 180 ${-b + 13} ${180 - h}q2-6 8-6H${b - 21}q6 0 8 6L${b} 180q-${b} 10-${2 * b} 0z" fill="url(#ppl-proof-scale-i)"/><text y="${184 - h / 2}">${w}</text>`; };
+  const brass = (x, k) => { const w = 15 + k * 4, h = 26 + k * 12; return `<g class="wt" data-x="${x}"><path d="M${x - 4} ${170 - h}h8v12h-8z" fill="url(#ppl-proof-scale-m)"/><ellipse cx="${x}" cy="${165 - h}" rx="${w * .5}" ry="6" fill="url(#ppl-proof-scale-n)"/><path d="M${x - w} ${182 - h}q${w}-8 ${2 * w} 0V179q-${w} 8-${2 * w} 0z" fill="url(#ppl-proof-scale-m)"/><path d="M${x - w} ${182 - h}q${w} 8 ${2 * w} 0" fill="none" stroke="#fff" stroke-opacity=".7"/><text x="${x}" y="${189 - h / 2}" style="fill:oklch(.3 .06 60)">${k}</text></g>`; };
+  const put = () => { a += v * 0; const A = a * Math.PI / 180, c = Math.cos(A), d = Math.sin(A), lx = 320 - 196 * c, ly = 82 - 196 * d, rx = 320 + 196 * c, ry = 82 + 196 * d; beam.setAttribute('transform', `rotate(${a} 320 82)`); pa.setAttribute('transform', `translate(${lx} ${ly + 4}) rotate(${swing[0]})`); pb.setAttribute('transform', `translate(${rx} ${ry + 4}) rotate(${swing[1]})`); for (const [e, x, y] of [[sa, lx, ly], [sb, rx, ry]]) { e.setAttribute('cx', x); e.style.opacity = Math.max(.15, Math.min(1, (y - 10) / 130)); } if (drop >= 0) pb.querySelectorAll('.wt')[drop]?.setAttribute('transform', `translate(0 ${dy})`); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { if (dy < 0) { dy = Math.min(0, dy + (260 + (170 + dy) * 5) * .004); if (dy === 0) v += 14; } const f = dy < 0 ? v * 0 : 1; v += ((goal - a) * 26 * f - v * 2.7) * .004; a += v * .004; [0, 1].forEach((i) => { sv[i] += (-swing[i] * 44 - sv[i] * 2.6 + v * .5) * .004; swing[i] += sv[i] * .004; }); } put(); raf = Math.abs(goal - a) + Math.abs(v) + Math.abs(swing[0]) + Math.abs(sv[0]) * .3 > .06 || dy < 0 ? requestAnimationFrame(tick) : 0; };
+  const weigh = (say) => { const [t, w, need, E, yes, never] = C[at], have = on.reduce((x, i) => x + E[i][2], 0), all = E.reduce((x, e) => x + e[2], 0), ok = have >= need; goal = Math.max(-15, Math.min(15, (have - need) * 3.4)); pa.innerHTML = pan + iron(w, need) + dish; const xs = [[0], [-32, 30], [-46, 0, 46]][on.length - 1] || []; pb.innerHTML = pan + on.map((i, k) => brass(xs[k], E[i][2])).join('') + dish;
+    $('h2').textContent = ok ? 'It holds' : !E.length ? 'Up in the air' : never && have === all ? 'Too big a word' : 'Not yet'; $('.say p').textContent = ok ? yes : !E.length || (never && have === all) ? never : `The claim takes ${need}. ${have ? `There is ${have} in the pan` : 'The pan is empty'}. Put in what you can show for it.`; $('.art').ariaLabel = `A balance. ${t}: ${need}. Shown for it: ${have}.`;
+    shelf.querySelectorAll('.e').forEach((e, i) => { e.ariaPressed = String(on.includes(i)); }); if (calm) { a = goal; v = 0; drop = -1; dy = 0; put(); } else { put(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } } };
+  const load = (i, first) => { at = i; on = first ? [0] : []; drop = -1; dy = 0; const E = C[i][3]; shelf.innerHTML = E.length ? E.map(([n, w, k]) => `<button class="e" type="button" aria-pressed="false"><i>${k}</i><span><b>${n}</b><small>${w}</small></span></button>`).join('') : '<p class="none">No paper, no number, no name.</p>'; [...shelf.querySelectorAll('.e')].forEach((e, k) => { e.onclick = () => { if (on.includes(k)) { on = on.filter((x) => x !== k); drop = -1; dy = 0; } else { on.push(k); if (!calm) { drop = on.length - 1; dy = -170; } } weigh(); }; }); weigh(); };
+  set.insertAdjacentHTML('beforeend', C.map((c, i) => `<label class="c"><input type="radio" name="ppl-proof-scale" value="${i}" ${i ? '' : 'checked'}>${c[0]}</label>`).join('')); set.onchange = (e) => load(+e.target.value); a = -9; load(0, true);
+}
+</script>

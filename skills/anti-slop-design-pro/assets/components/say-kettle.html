@@ -1,0 +1,87 @@
+<!--
+id: say-kettle
+title: A copper kettle that heats while the work runs, and whistles when it is ready
+use: work of half a minute to an hour that a person should not have to sit and watch
+not: anything under ten seconds, or work that stops when the page is closed and does not say so
+motion: the needle climbs with the work that is really done; steam follows the heat; the lid rattles for two seconds at the end
+keys: Tab to the whistle or to stop, Enter or Space presses
+scene: a copper kettle on a gas ring, dark green tiles, a lamp in the hood above
+-->
+<style>
+.c-say-kettle{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-say-kettle *{box-sizing:border-box}.c-say-kettle [hidden]{display:none!important}
+.c-say-kettle h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-say-kettle p{margin:0;font-weight:500;text-wrap:pretty}
+.c-say-kettle .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-say-kettle .k{all:unset;box-sizing:border-box;display:inline-grid;place-content:center;min-height:50px;padding:6px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-say-kettle .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-say-kettle *,.c-say-kettle ::before,.c-say-kettle ::after{transition:none!important;animation:none!important}}
+.c-say-kettle{color:#fff;background:oklch(from var(--accent) .2 .03 165)}
+.c-say-kettle .in{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:37rem;padding:clamp(20px,4.6cqi,52px)}
+.c-say-kettle .wall{position:absolute;inset:0 0 21%;z-index:-1;background:radial-gradient(46% 90% at 30% -6%,rgb(255 236 190/.6),rgb(255 226 170/.2) 48%,#0000 74%),linear-gradient(90deg,rgb(0 0 0/.2),#0000 20% 45%,rgb(0 0 0/.55)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.26'/%3E%3Cstop offset='.12' stop-color='%23fff' stop-opacity='.06'/%3E%3Cstop offset='.6' stop-opacity='0'/%3E%3Cstop offset='1' stop-opacity='.3'/%3E%3C/linearGradient%3E%3Cpath d='M0 0h112v1H0zM0 54h112v3H0zM0 110h112v2H0zM0 0h2v55H0zM110 0h2v55h-2zM54 56h4v56h-4z' fill-opacity='.4'/%3E%3Cg fill='url(%23a)'%3E%3Cpath d='M2 1h108v53H2z'/%3E%3Cpath d='M-54 57H54v53H-54z'/%3E%3Cpath d='M58 57h108v53H58z'/%3E%3C/g%3E%3C/svg%3E") 0 -10px,oklch(from var(--accent) .4 .075 163)}
+.c-say-kettle .hob{position:absolute;inset:79% 0 0;z-index:-1;background:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.05) 4px,#0000 30%),radial-gradient(40% 100% at 28% 0,rgb(255 226 180/.24),#0000),oklch(from var(--accent) .17 .012 165)}
+.c-say-kettle .art{position:absolute;left:3%;bottom:7%;width:min(49%,34rem);overflow:visible}
+.c-say-kettle .cu{fill:oklch(from var(--accent) .66 .125 48)}.c-say-kettle .cd{fill:oklch(from var(--accent) .45 .1 42)}.c-say-kettle .cl{stop-color:oklch(from var(--accent) .93 .07 70)}.c-say-kettle .cm{stop-color:oklch(from var(--accent) .7 .13 48)}.c-say-kettle .cx{stop-color:oklch(from var(--accent) .36 .085 38)}.c-say-kettle .cr{stop-color:oklch(from var(--accent) .58 .12 42)}
+.c-say-kettle .fb{fill:oklch(from var(--accent) .62 .17 255)}.c-say-kettle .fc{fill:oklch(from var(--accent) .86 .09 225)}
+.c-say-kettle .flame{transform-origin:50% 100%;transform-box:fill-box;animation:c-say-kettle-f .5s ease-in-out infinite alternate}.c-say-kettle .flame:nth-child(odd){animation-delay:-.27s;animation-duration:.63s}
+@keyframes c-say-kettle-f{to{transform:scale(.94,.84)}}
+.c-say-kettle .off .flame{opacity:0;transition:opacity .4s}
+.c-say-kettle .puff{opacity:0;animation:c-say-kettle-p 2.8s linear infinite;transform-origin:50% 50%;transform-box:fill-box}
+@keyframes c-say-kettle-p{0%{opacity:0;transform:scale(.3)}18%{opacity:var(--s)}100%{opacity:0;transform:translate(-64px,-128px) scale(2.5)}}
+.c-say-kettle .lid{transform-origin:200px 128px}.c-say-kettle .done .lid{animation:c-say-kettle-l .11s linear 18 alternate}
+@keyframes c-say-kettle-l{from{transform:rotate(-1.6deg)}to{transform:translateY(-4px) rotate(1.8deg)}}
+.c-say-kettle .needle{transition:rotate .9s var(--ease-out);transform-origin:200px 236px}
+.c-say-kettle .say{grid-column:2;align-self:center;text-shadow:0 1px 20px rgb(0 0 0/.5)}
+.c-say-kettle h2{--h:clamp(3rem,8cqi,5.5rem);min-height:2em;display:grid;align-content:end;text-shadow:none}
+.c-say-kettle .say p{max-width:25em;margin:18px 0 28px;font-size:1.125rem;min-height:5.8em}.c-say-kettle .say p span{display:block;margin-top:10px;color:rgb(255 255 255/.86)}
+.c-say-kettle .row{display:flex;flex-wrap:wrap;gap:12px}
+.c-say-kettle .k{text-shadow:none;color:#fff;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/.07));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 1px .5px rgb(255 255 255/.5),0 12px 22px -10px #000}
+.c-say-kettle .w{grid-auto-flow:column;align-items:center;gap:10px;color:oklch(from var(--accent) .24 .05 45);background:linear-gradient(rgb(255 255 255/.55),#0000 50%),oklch(from var(--accent) .8 .11 62);box-shadow:inset 0 1px .5px rgb(255 255 255/.8),inset 0 -2px 3px rgb(80 30 0/.3),0 14px 24px -10px #000}
+.c-say-kettle .w svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-say-kettle .w[aria-pressed=false] .on,.c-say-kettle .w[aria-pressed=true] .no{display:none}
+.c-say-kettle .k:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:62rem){.c-say-kettle .art{width:45%}}
+@container (max-width:44rem){.c-say-kettle .in{grid-template-columns:1fr;min-height:47rem;align-content:start;padding:26px 20px}.c-say-kettle .say{grid-column:1;align-self:start}.c-say-kettle h2{min-height:1em}.c-say-kettle .say p{margin:12px 0 18px;min-height:6.6em;font-size:1.0625rem}.c-say-kettle .art{left:50%;translate:-52%;width:min(80%,19rem);bottom:4.5%}.c-say-kettle .wall{inset:0 0 13%}.c-say-kettle .hob{inset:87% 0 0}.c-say-kettle .k{padding:6px 20px}}
+</style>
+<section class="c-say-kettle" aria-labelledby="say-kettle-h"><div class="in"><div class="wall"></div><div class="hob"></div>
+  <svg class="art" viewBox="0 0 440 420" role="img" aria-label="A copper kettle on a gas ring"><defs>
+    <linearGradient id="say-kettle-b" x2="1"><stop class="cr"/><stop offset=".13" class="cx"/><stop offset=".25" class="cm"/><stop offset=".35" class="cl"/><stop offset=".45" class="cm"/><stop offset=".72" class="cr"/><stop offset=".9" class="cx"/><stop offset="1" class="cr"/></linearGradient>
+    <linearGradient id="say-kettle-t" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-opacity="0"/><stop offset="1" stop-opacity=".62"/></linearGradient>
+    <radialGradient id="say-kettle-s"><stop stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <g class="steam"></g>
+    <g class="ring"><path d="M96 372h208l12 14H84z" fill="#000"/><g class="flames"></g><path d="M70 392h260M92 392l14-24M308 392l-14-24M200 394v-26" stroke="#000" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M70 389h260" stroke="#fff" stroke-opacity=".35" stroke-width="1.500"/></g>
+    <path d="M318 262c44-6 52-58 74-104l22 9c-12 58-30 122-92 144z" fill="url(#say-kettle-b)"/><path d="M318 262c44-6 52-58 74-104l22 9c-12 58-30 122-92 144z" fill="url(#say-kettle-t)"/><ellipse cx="403" cy="162" rx="13" ry="6" transform="rotate(22 403 162)" fill="#000" fill-opacity=".8"/>
+    <path d="M72 164C40 30 360 30 328 164" fill="none" stroke="#000" stroke-width="17"/><path d="M83 118C108 48 292 48 317 118" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3"/><path d="M124 66c44-22 108-22 152 0" fill="none" class="grip" stroke="#000" stroke-width="29" stroke-linecap="round"/><path d="M126 57c44-20 104-20 148 0" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="4" stroke-linecap="round"/>
+    <path d="M118 140C56 170 34 252 48 330c5 26 18 36 40 36h224c22 0 35-10 40-36 14-78-8-160-70-190z" fill="url(#say-kettle-b)"/><path d="M118 140C56 170 34 252 48 330c5 26 18 36 40 36h224c22 0 35-10 40-36 14-78-8-160-70-190z" fill="url(#say-kettle-t)"/>
+    <path d="M50 318c90 14 210 14 300 0" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2"/><path d="M50 320c90 14 210 14 300 0" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.500"/>
+    <g class="lid"><path d="M112 142c10-26 48-38 88-38s78 12 88 38c-40 12-136 12-176 0z" fill="url(#say-kettle-b)"/><path d="M112 142c10-26 48-38 88-38s78 12 88 38c-40 12-136 12-176 0z" fill="url(#say-kettle-t)"/><circle cx="200" cy="96" r="14"/><ellipse cx="196" cy="90" rx="6" ry="4" fill="#fff" fill-opacity=".5"/></g>
+    <g><circle cx="200" cy="236" r="56" class="cd"/><circle cx="200" cy="235" r="54" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><circle cx="200" cy="236" r="48" style="fill:oklch(.96 .02 90)"/><g class="marks"></g><path class="needle" d="M197.500 246 199.500 198h1L202.500 246z" style="fill:oklch(.55 .2 28)"/><circle cx="200" cy="236" r="6"/><path d="M162 214a44 44 0 0 1 50-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/></g>
+  </svg>
+  <div class="say"><h2 id="say-kettle-h"></h2><p></p><div class="row"><button class="k w" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500L12 18V6L7.500 10z"/><path class="on" d="M15.500 9.500a4 4 0 0 1 0 5M18 7a8 8 0 0 1 0 10"/><path class="no" d="m16 10 4 4m0-4-4 4"/></svg><span></span></button><button class="k stop" type="button"></button></div></div>
+  <p class="vh" role="status"></p>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-say-kettle')) {
+  const $ = (q) => s.querySelector(q), art = $('.art'), h = $('h2'), p = $('.say p'), w = $('.w'), stop = $('.stop'), live = $('[role=status]'), needle = $('.needle'), ALL = 1240;
+  $('.marks').innerHTML = Array.from({ length: 9 }, (_, i) => `<path d="M200 192v${i % 2 ? 5 : 9}" stroke="#000" stroke-width="${i % 2 ? 1.5 : 2.5}" transform="rotate(${-120 + i * 30} 200 236)"/>`).join('');
+  $('.flames').innerHTML = [106, 130, 154, 178, 202, 226, 250, 274, 296].map((x) => `<g class="flame"><path class="fb" d="M${x - 11} 374c-3-14 6-20 11-34 5 14 14 20 11 34z" fill-opacity=".8"/><path class="fc" d="M${x - 5} 374c-1-7 3-10 5-16 2 6 6 9 5 16z"/></g>`).join('');
+  $('.steam').innerHTML = Array.from({ length: 6 }, (_, i) => `<ellipse class="puff" cx="404" cy="150" rx="34" ry="30" fill="url(#say-kettle-s)" style="animation-delay:${-i * .47}s"/>`).join('');
+  let done, seen, began, run, timer, ac, tone, sound = false;
+  const span = (t) => { const v = Math.round(t); return v < 60 ? `${v} seconds` : `${Math.floor(v / 60)} min ${v % 60} s`; };
+  // An honest guess: what is left, at the speed of the last ten seconds, rounded to what can be known.
+  const guess = () => { const a = seen[0], b = seen.at(-1), v = (b[1] - a[1]) / (b[0] - a[0] || 1); return (ALL - done) / (v || 12); };
+  const say = (t) => t < 8 ? 'Any second now' : t < 50 ? `About ${Math.ceil(t / 10) * 10} seconds` : t < 100 ? 'About a minute' : `About ${Math.round(t / 60)} minutes`;
+  const show = () => { const k = done / ALL; needle.style.rotate = `${-120 + 240 * k}deg`; $('.steam').style.setProperty('--s', Math.max(0, (k - .3) * 1.15).toFixed(2)); };
+  const line = (a, b) => { p.replaceChildren(a); const q = document.createElement('span'); q.textContent = b; p.append(q); };
+  let told = ''; const tick = () => {
+    const t = (Date.now() - began) / 1000; done = Math.min(ALL, Math.max(done, Math.round(410 + t * 15 + Math.sin(t / 7) * 26))); seen.push([t, done]); while (seen[1][0] < t - 10) seen.shift(); if (done >= ALL) return ready(t); show(); const g = say(guess()); if (h.textContent !== g) h.textContent = g; line(`${done.toLocaleString('en')} of ${ALL.toLocaleString('en')} photographs are sorted by day.`, sound ? 'Go and do something else. You will hear it, even from another tab.' : 'You need not wait here. Turn the whistle on and it will call you.'); if (told !== g && /minute|10|Any/.test(g)) live.textContent = told = g;
+  };
+  // Two notes a little apart, sliding up with the steam. Only if you asked for it.
+  const whistle = () => { if (!sound || !ac) return; const t = ac.currentTime, v = ac.createGain(); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.055, t + .5); v.gain.setValueAtTime(.055, t + 1.7); v.gain.linearRampToValueAtTime(0, t + 2.2); v.connect(ac.destination); tone = [1, 1.19].map((m) => { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(1100 * m, t); o.frequency.exponentialRampToValueAtTime(1860 * m, t + .7); o.connect(v); o.start(t); o.stop(t + 2.3); return o; }); };
+  const ready = (t) => { clearInterval(timer); run = false; show(); art.classList.add('done', 'off'); h.textContent = 'It is ready'; line(`${ALL.toLocaleString('en')} photographs, sorted by day.`, `The last ${(ALL - 410)} took ${span(t)}. Nothing was left out.`); live.textContent = `Ready. ${p.textContent}`; stop.textContent = 'Boil it again'; whistle(); };
+  const start = () => { done = 410; seen = [[-10, 260]]; told = ''; began = Date.now(); run = true; art.classList.remove('done', 'off'); stop.textContent = 'Stop here'; clearInterval(timer); timer = setInterval(tick, 500); tick(); };
+  const name = () => { w.ariaPressed = String(sound); w.lastElementChild.textContent = sound ? 'It will whistle' : 'Whistle when ready'; };
+  w.onclick = () => { sound = !sound; if (sound) { try { ac ??= new AudioContext(); ac.resume(); } catch { sound = false; } } else for (const o of tone || []) try { o.stop(); } catch { /* it has already ended */ } name(); live.textContent = sound ? 'It will whistle when it is ready.' : 'No whistle.'; if (run) tick(); };
+  stop.onclick = () => { if (!run) return start(); clearInterval(timer); run = false; art.classList.add('off'); h.textContent = 'Off the heat'; line(`${done.toLocaleString('en')} photographs are sorted and stay that way.`, `${(ALL - done).toLocaleString('en')} are as they were. Nothing is lost.`); live.textContent = `Stopped. ${p.textContent}`; stop.textContent = 'Boil it again'; };
+  name(); start();
+}
+</script>
