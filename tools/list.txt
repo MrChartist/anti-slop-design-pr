@@ -464,6 +464,12 @@ Price range | with small bars | *find-price
 Date filter | | *find-date
 Active filters | remove one, clear all | *find-active
 Nothing found | | *find-none
+Sieve out sizes and colours | three sizes, three colours, shake, nothing left, bagged | *filter-sieve
+Looking glass over a town | move, resize by the handle, list nearest first, nothing here | *filter-map-lens
+Find pictures by their colour | turn, tap the wheel, press a picture, nearest first | *filter-colour-wheel
+Stretch a window over years | two floats, move the whole window, nothing from those years | *filter-time-river
+Card cabinet that opens itself | one drawer, several with a match, empty drawer, no such name | *find-drawer-index
+The search word is the lamp | one or more words, quick words, press a print, nothing found, dark | *find-spotlight
 ## R. Forms | forms | Forms | Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.
 Text field | plain, glass, soft | *field
 Long text | grows | *form-long
@@ -482,6 +488,16 @@ Edit in place | | *form-inline
 Signature | | *form-sign
 Save bar | | *form-save
 Field errors | | *form-errors
+Address on a luggage label | empty, a line missing, tied on, untied again | *form-luggage-label
+One question at a time | choice, text, phone number, go back to an answer, read back, sent | *form-one-question
+Choose a night by its moon | free, cloud expected, taken, month before and after, kept | *form-date-moon
+See the stage from your seat | free, chosen, taken, four at most, sum, held | *form-seats
+A password that lifts the pins | six pins: length, not common, not about you; show, locked, change | *form-lock-word
+Code in six wooden tiles | typing, pasted, wrong (the tiles jump out), put back, open | *form-code-tiles
+Point at what is wrong | nine parts of a bicycle, what each does, take off, booked in | *form-body-map
+Say it, then mend it | sample voice, own microphone, unsure words, typed, sent | *form-voice-note
+Put dishes before who ate | for one, between two, for everybody, tip, asked | *form-split-bill
+Scan a paper, correct it | being read, found, one doubtful, mended, your own picture | *form-slip-tray
 ## S. Messages from the page | messages | Messages | Say what happened, whether anything was lost, and what to do now. Then go away.
 Toast | one, stack | *toast-undo
 Notice in the page | | *notice

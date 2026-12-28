@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**621 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**637 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -538,6 +538,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Q8 | Date filter |  | finished | `find-date` |
 | Q9 | Active filters | remove one, clear all | finished | `find-active` |
 | Q10 | Nothing found |  | finished | `find-none` |
+| Q11 | Sieve out sizes and colours | three sizes, three colours, shake, nothing left, bagged | finished | `filter-sieve` |
+| Q12 | Looking glass over a town | move, resize by the handle, list nearest first, nothing here | finished | `filter-map-lens` |
+| Q13 | Find pictures by their colour | turn, tap the wheel, press a picture, nearest first | finished | `filter-colour-wheel` |
+| Q14 | Stretch a window over years | two floats, move the whole window, nothing from those years | finished | `filter-time-river` |
+| Q15 | Card cabinet that opens itself | one drawer, several with a match, empty drawer, no such name | finished | `find-drawer-index` |
+| Q16 | The search word is the lamp | one or more words, quick words, press a print, nothing found, dark | finished | `find-spotlight` |
 
 ## R. Forms
 
@@ -560,6 +566,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | R15 | Signature |  | finished | `form-sign` |
 | R16 | Save bar |  | finished | `form-save` |
 | R17 | Field errors |  | finished | `form-errors` |
+| R18 | Address on a luggage label | empty, a line missing, tied on, untied again | finished | `form-luggage-label` |
+| R19 | One question at a time | choice, text, phone number, go back to an answer, read back, sent | finished | `form-one-question` |
+| R20 | Choose a night by its moon | free, cloud expected, taken, month before and after, kept | finished | `form-date-moon` |
+| R21 | See the stage from your seat | free, chosen, taken, four at most, sum, held | finished | `form-seats` |
+| R22 | A password that lifts the pins | six pins: length, not common, not about you; show, locked, change | finished | `form-lock-word` |
+| R23 | Code in six wooden tiles | typing, pasted, wrong (the tiles jump out), put back, open | finished | `form-code-tiles` |
+| R24 | Point at what is wrong | nine parts of a bicycle, what each does, take off, booked in | finished | `form-body-map` |
+| R25 | Say it, then mend it | sample voice, own microphone, unsure words, typed, sent | finished | `form-voice-note` |
+| R26 | Put dishes before who ate | for one, between two, for everybody, tip, asked | finished | `form-split-bill` |
+| R27 | Scan a paper, correct it | being read, found, one doubtful, mended, your own picture | finished | `form-slip-tray` |
 
 ## S. Messages from the page
 
