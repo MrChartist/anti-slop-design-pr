@@ -37,8 +37,10 @@ struct HutView: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Back to the path", systemImage: "xmark", role: .cancel) { dismiss() } } }
             .safeAreaBar(edge: .bottom) { if !nights.isEmpty, !beds.isEmpty { Button { pay = true } label: { Text("Pay \(price(nights))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.horizontal, 20).padding(.bottom, 6).transition(.move(edge: .bottom).combined(with: .opacity)) } }
             .animation(.smooth, value: nights.count).animation(.smooth, value: beds.isEmpty)
-            .sheet(isPresented: $pay) { check(nights) }
+            .sheet(isPresented: $pay) { check(nights).tint(.pine) }
         }
+        // the path lends its pale tab colour to what it opens
+        .tint(.pine)
     }
 
     private var stay: [Date] { guard let from else { return [] }; let end = to ?? from + 86400; return stride(from: from, to: end, by: 86400).map { $0 } }
@@ -49,11 +51,11 @@ struct HutView: View {
         NavigationStack {
             List {
                 Section { LabeledContent("Where", value: hut.name); if let f = n.first, let l = n.last { LabeledContent("Come", value: f.formatted(.dateTime.weekday(.wide).day().month(.wide))); LabeledContent("Go", value: (l + 86400).formatted(.dateTime.weekday(.wide).day().month(.wide))) }; LabeledContent("Beds", value: beds.sorted().map { "\($0 + 1)" }.formatted(.list(type: .and))); LabeledContent("In all") { Text(price(n)).font(.headline).foregroundStyle(.primary) } } footer: { Text("You can give it back until noon the day before, and get everything back.") }
-                Section { Button { if let f = n.first { trips.stays.insert(Stay(hut: hut.id, from: f, nights: n.count, beds: beds.sorted(), code: "\(Int.random(in: 1000...9999))"), at: 0) }; pay = false; done() } label: { Text("Book it").frame(maxWidth: .infinity) } } footer: { Text("A sample. The huts are made up and no money moves.") }
+                Section { Button { if let f = n.first { trips.stays.insert(Stay(hut: hut.id, from: f, nights: n.count, beds: beds.sorted(), code: "\(Int.random(in: 1000...9999))"), at: 0) }; pay = false; done() } label: { Text("Book it").frame(maxWidth: .infinity) }.mainButton().controlSize(.large).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) } footer: { Text("A sample. The huts are made up and no money moves.") }
             }
             .navigationTitle("Is this right?").toolbarTitleDisplayMode(.inline)
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.fraction(0.68), .large])
     }
 
     private func prepare() {
@@ -105,7 +107,7 @@ struct Beds: View {
     let all: Int
     var body: some View {
         Canvas { space, size in
-            let across = all > 6 ? 4 : all > 3 ? 3 : all, rows = Int((Double(all) / Double(across)).rounded(.up)), w = min(8, size.width / Double(across) - 2.5), h = min(11, size.height / Double(rows) - 2.5), wide = Double(across) * (w + 2.5) - 2.5, high = Double(rows) * (h + 2.5) - 2.5
+            let across = all > 6 ? 4 : all > 4 ? 3 : all, rows = Int((Double(all) / Double(across)).rounded(.up)), w = min(8, size.width / Double(across) - 2.5), h = min(11, size.height / Double(rows) - 2.5), wide = Double(across) * (w + 2.5) - 2.5, high = Double(rows) * (h + 2.5) - 2.5
             for i in 0..<all {
                 let box = CGRect(x: (size.width - wide) / 2 + Double(i % across) * (w + 2.5), y: (size.height - high) / 2 + Double(i / across) * (h + 2.5), width: w, height: h).insetBy(dx: 0.7, dy: 0.7), bed = Path(roundedRect: box, cornerRadius: 2)
                 if i < free { space.fill(bed, with: .foreground) }; space.stroke(bed, with: .foreground, lineWidth: 1.4)

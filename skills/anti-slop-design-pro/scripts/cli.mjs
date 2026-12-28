@@ -82,7 +82,7 @@ const HELP = `antislop <command>
   log [add --page p --voice v …]   what this project already used, so it is not dealt again;
                           for a composition or move of your own, describe it: --composition "own: a pool cut open"
   rules [id|family]       the rule book
-  init [--parts skill,agents,cursor,ci,config]   put the kit inside this project
+  init [--parts skill,agents,cursor,codex,ci,config]   put the kit inside this project
   mcp [--http] [--port 8787]       run as an MCP server
 
   --json works on direct, component, lint, look, stress, log and rules.`;

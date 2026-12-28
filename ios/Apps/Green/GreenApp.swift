@@ -34,7 +34,7 @@ struct TodayView: View {
             }
             .animation(calm ? nil : .smooth(duration: 0.6), value: plant)
         }
-        .sheet(isPresented: $add) { AddView() }
+        .sheet(isPresented: $add) { AddView().tint(.leaf) }
         .sensoryFeedback(.impact(weight: .light, intensity: 0.6), trigger: Int(poured * 14)).sensoryFeedback(.success, trigger: thanked) { $1 != nil }
     }
 

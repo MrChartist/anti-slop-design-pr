@@ -93,6 +93,8 @@ test('command line: exit codes, init and log', () => {
 test('the hook speaks only when needed', () => {
   const hook = (file) => spawnSync(process.execPath, [new URL('../hooks/after-edit.mjs', import.meta.url).pathname], { input: JSON.stringify({ tool_input: { file_path: file }, cwd: tmpdir() }), encoding: 'utf8' });
   assert.equal(hook(fx('clean').pathname).stdout, ''); const r = hook(fx('costume').pathname); assert.equal(r.status, 0); assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/); assert.equal(hook('/nowhere.html').status, 0);
+  const codex = (command) => spawnSync(process.execPath, [new URL('../hooks/after-edit.mjs', import.meta.url).pathname], { input: JSON.stringify({ tool_name: 'apply_patch', tool_input: { command }, cwd: new URL('./fixtures', import.meta.url).pathname }), encoding: 'utf8' });
+  const page = fx('costume').pathname.split('/').pop(); assert.match(JSON.parse(codex(`*** Begin Patch\n*** Update File: ${page}\n@@\n-a\n+b\n*** End Patch`).stdout).hookSpecificOutput.additionalContext, /costume \d+\/7/, 'Codex sends a patch, not a file name'); assert.equal(codex('*** Begin Patch\n*** Delete File: gone.html\n*** End Patch').stdout, '');
 });
 test('a focus ring drawn on a part or a neighbour counts', () => {
   const ids = (css) => lintSource(`<!doctype html><html lang="en"><title>t</title><style>${css}</style><h1>Orders</h1>`, 'x.html').map((f) => f.id);

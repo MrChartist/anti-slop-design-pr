@@ -75,7 +75,7 @@ npx skills add MrChartist/anti-slop-design-pr
 **Inside a project**, for any agent that reads `AGENTS.md`, skills or Cursor rules. Your existing `AGENTS.md` is kept and added to:
 
 ```bash
-npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,config
+npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,codex,ci,config
 ```
 
 **MCP server only**, for Cursor, Codex, VS Code, Claude Desktop and others. From a clone, with nothing to install:

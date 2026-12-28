@@ -29,7 +29,7 @@ struct NightsView: View {
                 Text(s.from == today ? "Tonight, \(s.place.name)" : s.place.name).font(.title2.bold())
                 Text("\(s.nights == 1 ? "One night" : "\(s.nights) nights"), \(s.beds.count == 1 ? "bed" : "beds") \(s.beds.map { "\($0 + 1)" }.formatted(.list(type: .and))). Leave the road by \((sunset(today) - (Trail.minutes(to: s.place.km) + 30) * 60).formatted(date: .omitted, time: .shortened)) to arrive in daylight.").foregroundStyle(.secondary).monospacedDigit()
                 Button { shown = true } label: { Label("Door code", systemImage: "key").frame(maxWidth: .infinity) }.mainButton().controlSize(.large).padding(.top, 10)
-                Button("Give it back", role: .destructive) { withAnimation { trips.stays.removeAll { $0.id == s.id } } }.frame(maxWidth: .infinity, minHeight: 44).disabled(s.from == today)
+                if s.from != today { Button("Give it back", role: .destructive) { withAnimation { trips.stays.removeAll { $0.id == s.id } } }.frame(maxWidth: .infinity, minHeight: 44) }
             }
             .padding(20)
         }
