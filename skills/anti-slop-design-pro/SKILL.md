@@ -46,9 +46,9 @@ And which mode. *Persuade*: one claim, one action; most room for boldness. *Oper
 
 ## Who does what
 
-Deciding needs the strongest model. Gathering, building from a clear outline and going through a list do not. If you can start workers, stay the chief: you hold the idea, they hold the long material. Every brief is ready; say to each only “run `antislop plan give <name>` and do what it says”.
+Deciding needs the strongest model. Gathering, building from a clear outline and going through a list do not. If you can start workers, stay the chief: you hold the idea, they hold the long material. Say to each only “run `antislop plan give <name>` and do what it says”.
 
-**`antislop flow` shows the whole way**, ask, collect, decide, idea, outline, parts, build, check, read, keep: where you are, what is missing before the next step, and which question of real people is answered in which section. Run it between steps.
+**`antislop flow` shows the whole way**, ask, collect, decide, idea, outline, parts, build, check, details, read, keep: where you are and what is missing before the next step. Run it between steps.
 
 | Step | Who | Brief |
 |---|---|---|
@@ -57,9 +57,10 @@ Deciding needs the strongest model. Gathering, building from a clear outline and
 | Finding parts we have | a small model | `plan give parts` |
 | Building | a middle model for each page | `plan give home`, or one section: `plan give home/prices` |
 | Going through the finished site | a small model, after the tools | `plan give check` |
+| The small things, three rounds | a strong model | `plan give details` |
 | Seeing it for the first time | a strong model, once | `plan give read` |
 
-A page of six sections or fewer is one builder's work: two would spend more on starting than they save. Many pages: one builder for each, at once, after the first page stands. No workers? The same steps yourself, in the same order. In Claude Code they come as `antislop-gatherer`, `-builder`, `-checker` and `-reader`.
+A page of six sections or fewer is one builder's work: two would spend more on starting than they save. Many pages: one builder for each, at once, after the first page stands. No workers? The same steps yourself. In Claude Code they come as `antislop-gatherer`, `-builder`, `-checker` and `-reader`.
 
 ## 1. Ask
 
@@ -122,17 +123,19 @@ Plain HTML: `antislop plan join` puts the pages together from their sections.
 antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
 ```
 
-**Eyes first**, with `references/look.md` beside you: what a stranger reads first, what the eye hits, then down the page for everything unfinished. Blind judges chose the better finished page over the more original one. Mend all of it in one go, then look once more.
+**Eyes first**, with `references/look.md` beside you: what a stranger reads first, what the eye hits. Mend in one go, look once more.
 
-**Then the numbers.** `antislop fix <paths>` mends what has one right answer (`--write`). Two meters, *default* and *costume*: 7 on either or 10 together means the page has drifted into a look. Never fix a tell by swapping it for its opposite: ask what it was for, and usually delete it. Right for this subject? Say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`. `antislop stress` tries every width, long words, large text.
+**Then the numbers.** `antislop fix <paths>` mends what has one right answer (`--write`). Two meters, *default* and *costume*: 7 on either or 10 together means the page has drifted into a look. Never swap a tell for its opposite: ask what it was for, and usually delete it. Right for this subject? Say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`. `antislop stress` tries every width, long words, large text.
 
 No browser? Run `lint`, and say so. A clean report is not a good design.
 
 ## 7. Checkup, then a stranger
 
-**When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes and reports faults with pictures. `plan give check` sends a small model through the report to tell the real ones from false alarms. Mend, run it again, stop when nothing is left. Then do what no machine can, which it lists. More: `references/checkup.md`.
+**When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes. `plan give check` sends a small model through the report. Mend, run it again until nothing is left. Then what no machine can, which it lists. More: `references/checkup.md`.
 
-**Then one reader who did not make it**, a strong model with fresh eyes (`plan give read`). It ends by going down your outline: each promise kept, half, or not to be seen. Mend, then the same reader scores the repairs. Somebody new only when a mark was 7 or lower and its cause is gone; if it does not rise, the idea or the order is wrong, not the spacing.
+**Then the small things, three times.** Blind judges chose the better finished page over the more original one. `antislop details <page>` puts a number on every small fault, on the picture; add what your eyes find (`details mark`), mend all, run it again. Round 1 edges and gaps, 2 words, pictures and colour, 3 everything that changes.
+
+**Then one reader who did not make it**, a strong model (`plan give read`). It ends with your outline: each promise kept, half, or not to be seen. Mend; the same reader scores the repairs. If a mark does not rise, the idea or the order is wrong, not the spacing.
 
 ## 8. Remember, hand over
 

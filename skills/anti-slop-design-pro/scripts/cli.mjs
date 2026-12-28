@@ -49,7 +49,7 @@ const HELP = `antislop <command>
   research [kind]         who uses this, for what, and what good ones do: starts the file, or shows it.
                           Comes before direct, once per project
   flow                    where you are on the way from the first wish to the finished site: ask, collect, decide, idea, outline,
-                          parts, build, check, read, keep. What is still missing before the next step, who does it, and which question of
+                          parts, build, check, details, read, keep. What is still missing before the next step, who does it, and which question of
                           real people is answered in which section
   plan                    the outline of the site: every section named by its place (home/prices), what is built, what is next
       new "<subject>" --pages home,order     starts .antislop/outline.md with the questions this kind of page must answer
@@ -95,6 +95,9 @@ const HELP = `antislop <command>
                           touch, keyboard, empty forms, dead links), held against what \`ask\` kept. One report with pictures.
                           --pages 12  --out dir  --mine (press buttons on your own live site too)  --no-outside (skip other sites' links)
                           --as "name password" (sign in and check behind the door as well; or put it in ANTISLOP_AS)
+  details <file|url>      the small things, three rounds: photographs the page close up and draws a number on every small fault it
+                          can measure (edges, gaps, middles, corners, a word alone, sizes that nearly match); the rest is for eyes
+      mark "…" --at desktop:320,1480,420,160   what your eyes found, on the picture     done 4 7     leave 9 --why "…"
   stress <file|url>       five widths, long words, 200% text
   house [id]              what each house is known for, its lazy copy, and what to do instead
   adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
@@ -133,6 +136,13 @@ const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, n
 const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] : []), ...csv(o.pin)].map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
 
 const studyText = (s) => { const t = tradesOf(s || '', 1)[0]; return t ? `In this trade everyone is held against ${t.sites.slice(0, 5).map((x) => x.n).join(', ')}. What to look at in each: antislop sites ${t.id}\n\n` : ''; };
+async function detail() {
+  const { closeDetail, details, detailsText, markDetail } = await import('./lib/details.mjs'), [what, ...more] = rest; if (!what) throw new Error('Which page?');
+  if (what === 'mark') return print(`Mark ${markDetail(more.join(' '), o.at)}.`);
+  if (what === 'done' || what === 'leave') { const left = closeDetail(more, what === 'done' ? 'mended' : 'left', o.why); return print(`${left} still open.`); }
+  const r = await details(what, { out: o.out }); print(o.json ? r : detailsText(r));
+}
+
 async function tryParts(how, names) {
   const { fit, fitText, keepPart } = await import('./lib/fit.mjs'), seen = []; let bad = 0;
   for (const n of names) { const r = how === 'keep' ? await keepPart(n, { to: o.out, browser: !o.quick }) : await fit(existsSync(n) ? readPart(readFileSync(n, 'utf8'), n) : component(n), { browser: !o.quick }); seen.push(r); if (r.faults.length) bad++; if (!o.json) print(fitText(r) + (how === 'keep' ? (r.kept ? `\n  kept: ${r.kept}` : '\n  not kept') : '')); }
@@ -260,6 +270,7 @@ const commands = {
     const brief = readBrief(), said = rest.join(' '), line = brief?.trade ? trade(brief.trade) : tradesOf(said || subjectOf(brief) || '', 1)[0];
     print(o.json ? r : (kind ? `${useText(kind)}\n\n` : '') + (line ? `${tradeText(line, { short: true })}\nMore: antislop sites ${line.id}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
   },
+  details: () => detail(),
   flow() { const s = readFlow(); print(o.json ? s : flowText(s)); },
   plan() {
     const [what, ...more] = rest, name = more.join(' '), p = readPlan(), b = readBrief();

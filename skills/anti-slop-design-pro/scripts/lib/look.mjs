@@ -469,7 +469,7 @@ function crisp() {
   const dull = [...document.querySelectorAll('canvas')].filter((c) => on(c) && !veiled(c)).map((c) => ({ n: c.id || c.className || 'canvas', k: (c.getBoundingClientRect().width * D) / Math.max(1, c.width) })).filter((x) => x.k > 1.45);
   if (dull.length) out.push(`a drawing is blurred on a sharp screen: ${dull.slice(0, 2).map((x) => String(x.n).slice(0, 30)).join(', ')} has fewer dots than the screen. Size it by devicePixelRatio (up to 2)`);
   let l = W, r = 0; for (const e of document.body.querySelectorAll('*')) { const b = e.getBoundingClientRect(); if (b.width < 4 || b.height < 4 || b.top > H || b.bottom < 0 || !(e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true)) continue; const s = getComputedStyle(e), has = [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || /^(?:img|svg|canvas|video|input|button)$/i.test(e.tagName) || s.backgroundImage !== 'none'; if (has) { l = Math.min(l, Math.max(0, b.left)); r = Math.max(r, Math.min(W, b.right)); } }
-  if (r > l && (r - l) / W < 0.42) out.push(`on a 4K screen the first view is a strip ${Math.round(((r - l) / W) * 100)}% wide in an empty room. Let the picture, or the type, grow with the screen`);
+  if (r > l && (r - l) / W < 0.42 && document.documentElement.scrollHeight > H * 1.2) out.push(`on a 4K screen the first view is a strip ${Math.round(((r - l) / W) * 100)}% wide in an empty room. Let the picture, or the type, grow with the screen`);
   return out;
 }
 

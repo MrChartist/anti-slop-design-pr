@@ -1,9 +1,10 @@
-// The way from “make me a website” to a finished one: ten steps, each with a gate. What was learned has to arrive on the page, so every
+// The way from “make me a website” to a finished one: eleven steps, each with a gate. What was learned has to arrive on the page, so every
 // question people have and every decision taken is followed to the section that carries it. Nothing here judges taste; it only says what is missing.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { readBrief, missing, subjectOf } from './ask.mjs';
 import { readResearch } from './research.mjs';
+import { detailFaults } from './details.mjs';
 import { RESEARCHERS, coverage, partFaults, planFaults, readPlan, researchFile, startOf } from './plan.mjs';
 
 const link = /https?:\/\/([^/\s),]+)/i, count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -51,6 +52,7 @@ export function readFlow(cwd = process.cwd()) {
     step('parts', 'Parts', 'a small model looks, you choose', p ? partFaults(p) : ['There is no outline.'], 'antislop plan parts   (or hand it out: antislop plan give parts)'),
     step('build', 'Build', 'first screen you, the rest a middle model', !p ? ['Nothing to build from.'] : open.length ? [`${open.length} of ${own.length} sections open: ${open.slice(0, 6).map((s) => s.name).join(', ')}${open.length > 6 ? ' …' : ''}.`] : [], p ? 'antislop plan give home' : 'antislop plan'),
     step('check', 'Check', 'the tools, then a small model', !text(cwd, '.antislop/checked.md') ? ['Nobody has gone through the finished site.'] : late('.antislop/checked.md') ? ['It was changed after it was checked.'] : [], 'antislop plan give check'),
+    step('details', 'Details', 'a strong model, three rounds', open.length || !own.length ? ['Nothing is made yet.'] : detailFaults(cwd), 'antislop details <page>   (or hand it out: antislop plan give details)'),
     step('read', 'Read', 'a strong model that knows nothing of it', !read ? ['Nobody has seen it for the first time yet.'] : low.length ? [`Marked ${low.map(([k, n]) => `${k} ${n}`).join(', ')}. Mend the cause, then the same reader scores the repairs.`] : [], 'antislop plan give read'),
     step('keep', 'Keep', 'a middle model', p ? own.filter((s) => s.built && startOf(s).how === 'new' && !s.kept).map((s) => `${s.name} was made new. Good enough for next time? Make it a part, try it, keep it. Or say “kept: no, because …”.`) : ['Nothing is made yet.'], 'antislop component try <file>   then   antislop component keep <file>'),
   ];
@@ -60,7 +62,7 @@ const will = (r) => r?.sections['So we will']?.length;
 export function flowText(steps, cwd = process.cwd()) {
   const now = steps.findIndex((s) => !s.done), p = readPlan(cwd), r = readResearch(cwd), subject = p?.subject || subjectOf(readBrief(cwd)), at = steps[now], on = p && r ? coverage(p, r) : [];
   return [subject || 'A new website', '', ...steps.map((s, i) => `  ${s.done ? 'done' : i === now ? 'NOW ' : '    '}  ${i + 1} ${s.name.padEnd(8)} ${s.who}`), '',
-    ...(at ? [`${at.name}. Before the next step:`, ...at.faults.slice(0, 9).map((f) => `  - ${f}`), ...(at.faults.length > 9 ? [`  - and ${at.faults.length - 9} more`] : []), '', `Next: ${at.run}`] : ['All ten steps are done. Hand it over, and say what is still open.']),
+    ...(at ? [`${at.name}. Before the next step:`, ...at.faults.slice(0, 9).map((f) => `  - ${f}`), ...(at.faults.length > 9 ? [`  - and ${at.faults.length - 9} more`] : []), '', `Next: ${at.run}`] : ['All eleven steps are done. Hand it over, and say what is still open.']),
     ...(on.length && now > 3 ? ['', 'What people ask, and where it is answered:', ...on.map((c) => `  ${c.id.padEnd(4)}${c.text.slice(0, 74).padEnd(76)}${c.where.join(', ') || 'nowhere'}`)] : []),
     ...(now >= 0 && now < 3 ? ['', 'For a repair or one more section none of this is needed. A small thing takes minutes for steps 1 to 6, not none.'] : [])].join('\n');
 }
