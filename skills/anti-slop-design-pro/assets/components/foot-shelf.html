@@ -1,0 +1,57 @@
+<!--
+id: foot-shelf
+title: A shelf where every thing is a place
+use: a museum, a dealer, a maker, a shop full of things: when the things say it quicker than words
+not: abstract places such as "Solutions"; if you cannot find a thing for it, it does not go on the shelf
+motion: a thing rocks on its foot when it is touched, away from the hand, and settles in under a second; its neighbours feel it a little
+keys: Tab from thing to thing, each rocks once; Enter opens
+picture: six cut out things, thing-1 to thing-9, and the planks of made-2.webp for the shelf
+-->
+<style>
+.c-foot-shelf{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:radial-gradient(75% 90% at 50% 26%,#5d8272,#2c4f44 58%,#17302a);font-family:var(--font-body)}
+.c-foot-shelf .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 32px;padding:clamp(26px,4.4cqi,48px) clamp(20px,4.6cqi,52px) 0}
+.c-foot-shelf h2{margin:0;font:var(--display-weight) clamp(2.5rem,6.8cqi,4.6rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 24px rgb(0 20 14/.4)}
+.c-foot-shelf .head p{margin:0;font-weight:550;font-size:1.0625rem;text-shadow:0 1px 10px rgb(0 20 14/.5)}
+.c-foot-shelf nav{position:relative;display:grid;grid-template-columns:1.3fr 1.15fr .62fr .9fr 1.45fr .8fr;padding:0 clamp(10px,3cqi,36px)}
+/* The board: real planks, lit on the upper edge, dark beneath, with its shadow on the wall. */
+.c-foot-shelf .board{position:absolute;inset:auto 0 0;height:62px;overflow:hidden;box-shadow:0 26px 34px -10px rgb(0 14 10/.7),0 4px 6px rgb(0 0 0/.4)}
+.c-foot-shelf .board img{position:absolute;left:0;top:0;width:100%;height:430%;object-fit:cover;object-position:50% 0;filter:brightness(1.15) saturate(.92)}.c-foot-shelf .board::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(255 236 206/.62) 0 1.5px,rgb(255 226 190/.2) 2px 11px,rgb(0 0 0/.34) 12px,rgb(0 0 0/.12) 20px,rgb(0 0 0/.46))}
+.c-foot-shelf nav a{position:relative;z-index:1;display:grid;grid-template-rows:1fr 50px;justify-items:center;color:inherit;text-decoration:none;height:clamp(17rem,33cqi,21rem);-webkit-tap-highlight-color:transparent}
+.c-foot-shelf nav a img{align-self:end;height:var(--h);max-width:98%;object-fit:contain;object-position:50% 100%;margin-bottom:calc(var(--d,0px) - 6px);transform-origin:var(--o,50%) 100%;rotate:calc(var(--a,0)*1deg);filter:drop-shadow(12px 7px 9px rgb(0 18 12/.52)) drop-shadow(1px 1px 1px rgb(0 0 0/.3));-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+/* A dark line where each one touches the wood */
+.c-foot-shelf nav a::before{content:"";position:absolute;bottom:45px;left:18%;right:12%;height:11px;border-radius:50%;background:rgb(0 0 0/.6);filter:blur(5px)}
+.c-foot-shelf nav b{align-self:center;padding-top:6px;font-weight:600;font-size:clamp(.9375rem,1.7cqi,1.125rem);letter-spacing:-.012em;white-space:nowrap;text-shadow:0 1px 3px rgb(0 0 0/.8),0 0 12px rgb(0 0 0/.5)}
+@media (hover:hover){.c-foot-shelf nav a:hover b{text-decoration:underline;text-underline-offset:.35em}}
+.c-foot-shelf nav a:focus-visible{outline:0}.c-foot-shelf nav a:focus-visible b{outline:3px solid #fff;outline-offset:4px;border-radius:6px}
+.c-foot-shelf .low{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:34px clamp(20px,4.6cqi,52px) 16px;font-weight:550}.c-foot-shelf .low p{margin:0}.c-foot-shelf .low a{display:grid;align-items:center;min-height:44px;color:inherit;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.3em}.c-foot-shelf .low a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}.c-foot-shelf .say{margin-left:auto!important}
+/* On a phone: two shelves. */
+@container (max-width:46rem){.c-foot-shelf nav{grid-template-columns:1fr 1.05fr .72fr;padding:0 8px}.c-foot-shelf nav a{height:14.5rem}.c-foot-shelf nav a:nth-of-type(n+4){margin-top:20px;order:2}.c-foot-shelf nav a img{height:calc(var(--h)*var(--s,.72))}.c-foot-shelf .board{height:54px}.c-foot-shelf .board.two{display:block!important;bottom:252px}.c-foot-shelf nav a{grid-template-rows:1fr 42px}.c-foot-shelf nav a::before{bottom:37px}.c-foot-shelf nav a:nth-of-type(4){order:3}.c-foot-shelf nav a:nth-of-type(6){order:1}.c-foot-shelf .say{margin:0!important;flex:1 1 100%;min-height:1.5em}}
+.c-foot-shelf .board.two{display:none}
+@media (forced-colors:active){.c-foot-shelf nav b{background:Canvas}}
+@media (prefers-reduced-motion:reduce){.c-foot-shelf nav a img{rotate:none}}
+</style>
+<footer class="c-foot-shelf" data-open="10" data-shut="17" data-days="2 3 4 5 6 0" aria-label="Foot of the page">
+  <div class="head"><h2>Please do touch</h2><p class="is"></p></div>
+  <nav aria-label="The museum">
+    <span class="board two" aria-hidden="true"><img src="pictures/made-2.webp" alt=""></span><span class="board" aria-hidden="true"><img src="pictures/made-2.webp" alt=""></span>
+    <a href="#/tea-room" style="--h:11.5rem"><img src="pictures/thing-9.webp" alt="" draggable="false"><b>The tea room</b></a>
+    <a href="#/school-visits" style="--h:12.5rem;--o:44%"><img src="pictures/thing-6.webp" alt="" draggable="false"><b>School visits</b></a>
+    <a href="#/concerts" style="--h:17rem;--s:.66"><img src="pictures/thing-1.webp" alt="" draggable="false"><b>Concerts</b></a>
+    <a href="#/hours" style="--h:10rem;--o:58%"><img src="pictures/thing-4.webp" alt="" draggable="false"><b>Opening hours</b></a>
+    <a href="#/walk-here" style="--h:8rem;--s:.66"><img src="pictures/thing-3.webp" alt="" draggable="false"><b>Walking here</b></a>
+    <a href="#/shop" style="--h:14.5rem;--s:.7"><img src="pictures/thing-5.webp" alt="" draggable="false"><b>The shop</b></a>
+  </nav>
+  <div class="low"><p class="who"></p><a href="tel:01632960131">01632 960 131</a><a href="#/privacy">Privacy</a><p class="say" role="status"></p></div>
+</footer>
+<script type="module">
+for (const s of document.querySelectorAll('.c-foot-shelf')) {
+  const $ = (q) => s.querySelector(q), things = [...s.querySelectorAll('nav a')].map((el) => ({ el, img: el.querySelector('img'), a: 0, v: 0 })), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let run = 0, was = 0;
+  /* Each rocks on its foot like something with weight: a stiff spring and little to stop it. */
+  const step = (t) => { let dt = Math.min(.2, (t - was) / 1000), busy = false; was = t; for (; dt > 0; dt -= .004) for (const o of things) { o.v += (-o.a * 190 - o.v * 4.6) * Math.min(dt, .004); o.a += o.v * Math.min(dt, .004); } for (const o of things) { const live = Math.abs(o.a) > .02 || Math.abs(o.v) > .4; if (!live) o.a = o.v = 0; o.img.style.setProperty('--a', o.a.toFixed(3)); busy ||= live; } run = busy ? requestAnimationFrame(step) : 0; };
+  const push = (i, v) => { if (calm) return; things.forEach((o, k) => { const d = Math.abs(k - i); if (d < 3) o.v += v / (d ? d * 5 : 1); }); if (!run) { was = performance.now(); run = requestAnimationFrame(step); } };
+  things.forEach((o, i) => { o.el.addEventListener('pointerenter', (e) => { const r = o.el.getBoundingClientRect(); push(i, (e.clientX < r.left + r.width / 2 ? 1 : -1) * 74); }); o.el.addEventListener('pointerdown', () => push(i, i % 2 ? 60 : -60)); o.el.addEventListener('focus', () => { if (o.el.matches(':focus-visible')) push(i, 74); }); });
+  const now = new Date(), h = now.getHours() + now.getMinutes() / 60, { open, shut, days } = s.dataset, on = (d) => days.split(' ').includes(String(d % 7)), day = now.getDay(); let n = h < open && on(day) ? 0 : 1; while (!on(day + n)) n++;
+  $('.is').textContent = on(day) && h >= open && h < shut ? `Open until ${shut}:00 today` : `Open again ${n ? (n === 1 ? 'tomorrow' : new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date(+now + n * 864e5))) : 'today'} at ${open}:00`;
+  $('.who').textContent = `The Small Museum, Corn Hill © ${now.getFullYear()}`; s.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#/"]'); if (l) $('.say').textContent = `Opening: ${l.textContent}`; });
+}
+</script>

@@ -1,0 +1,55 @@
+<!--
+id: head-stack
+title: Stack of prints beside the title
+use: a trip, an album, a year: a handful of pictures, each with its own day
+not: more than about eight pictures, or pictures people need to compare
+motion: the top print follows the hand 1 to 1 with its own lean; let go past a third, or with speed, and it goes round to the back on a spring, 460ms, while title and date follow
+keys: Tab to the two buttons, or to the stack and use the arrows
+picture: your own four or more, all wide
+-->
+<style>
+.c-head-stack{--in:oklch(from var(--accent) .29 .035 45);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--in);background:radial-gradient(80% 80% at 70% 0,oklch(from var(--accent) .97 .012 80),#0000),oklch(from var(--accent) .905 .024 72);font-family:var(--font-body)}
+.c-head-stack .in{--pad:clamp(18px,4.8cqi,56px);--w:min(50cqi,34rem);position:relative;height:36rem}
+.c-head-stack h2{position:absolute;z-index:0;left:var(--pad);top:calc(var(--pad)*.9);width:36cqi;margin:0;font:var(--display-weight) clamp(3rem,7.9cqi,5.6rem)/.92 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-head-stack .day{position:absolute;left:calc(var(--pad) + 2px);bottom:calc(var(--pad) + 74px);width:min(32cqi,19rem);margin:0;font-weight:500;font-size:1.0625rem;line-height:1.5;text-wrap:pretty}.c-head-stack .day b{display:block;font-weight:600}
+.c-head-stack .do{position:absolute;left:var(--pad);bottom:var(--pad);display:flex;align-items:center;gap:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.c-head-stack .do span{padding:0 10px}
+.c-head-stack button{all:unset;display:grid;place-items:center;width:56px;height:56px;border-radius:min(var(--radius-control),99px);cursor:pointer;background:linear-gradient(168deg,#fff,oklch(from var(--accent) .95 .014 75));box-shadow:inset 0 1px 1px #fff,0 0 0 .5px oklch(from var(--in) l c h/.16),0 1px 1px oklch(from var(--in) l c h/.14),0 14px 20px -10px oklch(from var(--in) l c h/.4);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .38s var(--spring)}
+.c-head-stack button:active{scale:.93}.c-head-stack :is(button,.pile):focus-visible{outline:3px solid var(--in);outline-offset:4px}
+.c-head-stack svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-head-stack .pile{position:absolute;right:calc(var(--pad) + 1.4cqi);top:50%;width:var(--w);aspect-ratio:1.24;translate:0 -50%;border-radius:6px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.c-head-stack .pile:active{cursor:grabbing}
+.c-head-stack .print{position:absolute;inset:0;box-sizing:border-box;padding:2.6% 2.6% 9%;border-radius:3px;background:linear-gradient(170deg,#fff,oklch(from var(--accent) .965 .008 80));box-shadow:0 0 0 .5px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.16),0 22px 34px -18px rgb(0 0 0/.5)}
+.c-head-stack .print img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px}
+@container (max-width:38rem){.c-head-stack .in{--w:min(80cqi,19rem);height:39rem}.c-head-stack h2{width:66cqi;font-size:clamp(3rem,14.4cqi,5rem);height:1.84em;display:flex;align-items:end}.c-head-stack .pile{right:auto;left:50%;top:calc(var(--pad) + clamp(3rem,14.4cqi,5rem)*1.84 + 26px);translate:-50% 0}
+.c-head-stack .day{width:auto;right:var(--pad)}.c-head-stack .do{right:var(--pad)}.c-head-stack .do span{margin-left:auto;order:-1;padding:0;margin:0 auto 0 0}}
+@media (prefers-reduced-motion:reduce){.c-head-stack button{transition:none}}
+</style>
+<header class="c-head-stack"><div class="in">
+  <h2></h2><p class="day" role="status"></p>
+  <div class="pile" tabindex="0" role="group" aria-roledescription="stack of prints" aria-label="Prints of the trip"></div>
+  <div class="do"><button type="button" aria-label="The print before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button><button type="button" aria-label="The next print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button><span></span></div>
+</div></header>
+<script type="module">
+const PRINTS = [['Sand to the knees', '3 May, Colorado', 'Two hours up the dunes, four minutes down.', 'pictures/place-2.webp', 'High dunes with black shadows and two small walkers'], ['One red tower', '5 May, Utah', 'We had it to ourselves until the bus came.', 'pictures/place-22.webp', 'A single tower of red rock on a dry plain'], ['No bends at all', '8 May, further west', 'Ninety miles, one song, on repeat.', 'pictures/place-27.webp', 'An empty road running dead straight to far mountains'], ['The sea at last', '11 May, Big Sur', 'Nobody said anything for quite a while.', 'pictures/place-24.webp', 'A waterfall dropping onto a small beach in a turquoise cove']];
+const LEAN = [[0, 0, -2.2], [16, -12, 3.4], [-18, 8, -6], [10, 16, 6.6]];
+for (const s of document.querySelectorAll('.c-head-stack')) {
+  const $ = (q) => s.querySelector(q), pile = $('.pile'), h = $('h2'), day = $('.day'), [back, next] = s.querySelectorAll('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'), spring = getComputedStyle(s).getPropertyValue('--spring').trim() || 'ease-out'; let hold = null, x = 0, y = 0, v = 0;
+  const cards = PRINTS.map(([, , , src, alt]) => { const d = document.createElement('div'); d.className = 'print'; d.innerHTML = `<img src="${src}" alt="${alt}" draggable="false">`; pile.append(d); return d; }), order = cards.map((_, i) => i), N = cards.length;
+  const pose = (k, i) => { const [a, b, r] = LEAN[k % LEAN.length]; return { translate: `${a}px ${b}px`, rotate: `${k ? r : (i % 2 ? 1.8 : -2.2)}deg` }; };
+  const lay = (from) => order.forEach((i, k) => { const c = cards[i], to = pose(k, i), was = from?.get(c); Object.assign(c.style, to, { zIndex: N - k }); c.toggleAttribute('inert', !!k); if (was && !calm.matches) c.animate([was, to], { duration: 460, easing: spring }); });
+  const see = () => new Map(cards.map((c) => { const g = getComputedStyle(c); return [c, { translate: g.translate, rotate: g.rotate }]; }));
+  const say = (d) => { const [t, w, x] = PRINTS[order[0]]; h.textContent = t; day.innerHTML = `<b>${w}</b>${x}`; $('.do span').textContent = `${order[0] + 1} of ${N}`; if (d && !calm.matches) [h, day].forEach((e, i) => e.animate([{ opacity: 0, translate: `${d * 26}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 340, delay: i * 50, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' })); };
+  // To the back: out to the side past its own width, then under the others. From the back: the same way round.
+  const turn = (d, way = -1) => {
+    const from = see(); cards.forEach((c) => c.getAnimations().forEach((a) => a.cancel())); const c = cards[d > 0 ? order[0] : order[N - 1]]; if (d > 0) order.push(order.shift()); else order.unshift(order.pop()); lay(from); say(d); if (calm.matches) return;
+    c.getAnimations().forEach((a) => a.cancel()); const out = { translate: `${way * pile.offsetWidth * .86}px ${-20}px`, rotate: `${way * 9}deg` }, k = d > 0 ? N - 1 : 0, z = d > 0 ? [N + 1, 0] : [0, N + 1];
+    c.animate([{ ...from.get(c), zIndex: z[0], easing: 'cubic-bezier(.3,.6,.5,1)' }, { ...out, zIndex: z[0], offset: .42 }, { ...out, zIndex: z[1], offset: .421, easing: 'cubic-bezier(.3,.9,.3,1)' }, { ...pose(k, cards.indexOf(c)), zIndex: z[1] }], { duration: 500 });
+  };
+  next.onclick = () => turn(1); back.onclick = () => turn(-1);
+  pile.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } });
+  pile.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); pile.setPointerCapture(e.pointerId); cards.forEach((c) => c.getAnimations().forEach((a) => a.finish())); hold = { x: e.clientX, y: e.clientY, t: e.timeStamp }; x = y = v = 0; });
+  pile.addEventListener('pointermove', (e) => { if (!hold) return; const n = e.clientX - hold.x, dt = e.timeStamp - hold.t; if (dt > 0) v = v * .4 + (n - x) / dt * .6; hold.t = e.timeStamp; x = n; y = (e.clientY - hold.y) * .6; const c = cards[order[0]]; c.style.translate = `${x}px ${y}px`; c.style.rotate = `${parseFloat(pose(0, order[0]).rotate) + x * .03}deg`; });
+  const drop = (e) => { if (!hold) return; hold = null; if (e.type === 'pointerup' && (Math.abs(x) > pile.offsetWidth * .3 || Math.abs(v) > .5)) turn(1, Math.sign(x) || -1); else if (Math.hypot(x, y) < 4 && e.type === 'pointerup') { turn(1); } else { const f = see(); lay(f); } }; pile.addEventListener('pointerup', drop); pile.addEventListener('pointercancel', drop);
+  lay(); say(0);
+}
+</script>

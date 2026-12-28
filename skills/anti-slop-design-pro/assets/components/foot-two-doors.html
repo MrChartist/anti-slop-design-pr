@@ -1,0 +1,53 @@
+<!--
+id: foot-two-doors
+title: Two doors, and the one you lean to opens
+use: when people want one of two things at the end: come by or write, buy or borrow, house or garden
+not: three choices, or one that matters far more; then use one button
+motion: the door you lean to swings open and takes room from the other, 460ms on a spring; both stand ajar when nobody leans
+keys: Tab to a door opens it, Enter goes in
+picture: two, tall in the middle: city-5.webp the lane, made-6.webp the pen
+-->
+<style>
+.c-foot-two-doors{--wall:color-mix(in oklab,var(--surface),#d8b89a 44%);--dark:oklch(from var(--wall) .24 .035 40);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:var(--dark);background:linear-gradient(oklch(from var(--wall) calc(l + .03) c h),oklch(from var(--wall) calc(l - .03) c h));font-family:var(--font-body);display:grid}
+.c-foot-two-doors::before{content:"";grid-area:2/1;z-index:-2;background:linear-gradient(rgb(60 30 10/.34),#0000 14px),linear-gradient(oklch(from var(--wall) .68 calc(c*1.3) 50),oklch(from var(--wall) .82 calc(c*1.1) 56))}
+.c-foot-two-doors .pair{position:relative;grid-area:1/1;display:flex;justify-content:center;gap:clamp(18px,5.5cqi,64px);height:clamp(29rem,55cqi,35rem);padding:clamp(28px,4cqi,44px) clamp(18px,6cqi,72px) 0}
+/* A doorway: an arch cut in a thick wall, lit from above, so its left cheek and its head lie in shade. */
+.c-foot-two-doors .door{position:relative;flex:1 1 0;min-width:0;display:block;color:#fff;text-decoration:none;transition:flex-grow .46s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-foot-two-doors .see{--a:min(50cqi,17rem) min(50cqi,17rem) 0 0;position:absolute;inset:0;overflow:hidden;perspective:1100px;perspective-origin:50% 66%;border-radius:var(--a);background:var(--dark);box-shadow:0 0 0 10px oklch(from var(--wall) calc(l + .05) calc(c*.7) h),0 0 0 11px rgb(60 30 10/.16),0 14px 30px 8px rgb(60 30 10/.2)}
+.c-foot-two-doors .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.08;transition:scale .6s var(--ease-out)}
+.c-foot-two-doors .see::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;background:linear-gradient(#0000 44%,rgb(20 10 4/.78));box-shadow:inset 10px 12px 26px rgb(20 10 4/.6),inset -3px 0 10px rgb(20 10 4/.3)}
+.c-foot-two-doors .leaf{position:absolute;inset:0;border-radius:min(50cqi,17rem) min(50cqi,17rem) 0 0;transform-origin:0 50%;transform:rotateY(58deg);background:linear-gradient(90deg,rgb(0 0 0/.24),rgb(255 255 255/.12) 60%,rgb(255 255 255/.24)),var(--p);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18),0 0 34px rgb(10 4 0/.6);transition:transform .46s var(--spring)}
+.c-foot-two-doors .leaf::before{content:"";position:absolute;inset:9% 14% 54%;border-radius:min(38cqi,12rem) min(38cqi,12rem) 6px 6px;box-shadow:inset 0 3px 6px rgb(0 0 0/.44),0 1.5px 0 rgb(255 255 255/.3)}.c-foot-two-doors .leaf::after{content:"";position:absolute;inset:52% 14% 6%;border-radius:6px;box-shadow:inset 0 3px 6px rgb(0 0 0/.44),0 1.5px 0 rgb(255 255 255/.3)}
+.c-foot-two-doors .leaf i{position:absolute;right:4.5%;top:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8a650 40%,#7c5116);box-shadow:0 4px 5px rgb(0 0 0/.5)}
+.c-foot-two-doors .door:nth-child(2) .leaf{transform-origin:100% 50%;transform:rotateY(-58deg)}.c-foot-two-doors .door:nth-child(2) .leaf i{right:auto;left:4.5%}
+.c-foot-two-doors [data-lean="0"] .door:nth-child(1),.c-foot-two-doors [data-lean="1"] .door:nth-child(2){flex-grow:1.7}.c-foot-two-doors [data-lean="0"] .door:nth-child(1) img,.c-foot-two-doors [data-lean="1"] .door:nth-child(2) img{scale:1}
+.c-foot-two-doors [data-lean="0"] .door:nth-child(1) .leaf{transform:rotateY(76deg)}.c-foot-two-doors [data-lean="1"] .door:nth-child(2) .leaf{transform:rotateY(-76deg)}.c-foot-two-doors [data-lean="1"] .door:nth-child(1) .leaf{transform:rotateY(38deg)}.c-foot-two-doors [data-lean="0"] .door:nth-child(2) .leaf{transform:rotateY(-38deg)}
+.c-foot-two-doors .word{position:absolute;inset:auto 0 0;padding:0 12px clamp(18px,3cqi,32px);text-align:center;text-shadow:0 2px 16px rgb(20 10 4/.6);z-index:3}
+.c-foot-two-doors h2{margin:0;font:var(--display-weight) clamp(2rem,6cqi,4.2rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
+.c-foot-two-doors .word span{display:block;margin-top:8px;font-weight:600;font-size:clamp(.9375rem,1.7cqi,1.0625rem);line-height:1.35;text-wrap:balance}
+/* What falls out of a door that is open */
+.c-foot-two-doors .spill{position:absolute;z-index:-1;left:-8%;right:-8%;top:100%;height:90px;background:linear-gradient(rgb(255 246 226/.75),#0000);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.c-foot-two-doors .low{position:relative;grid-area:2/1;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:20px clamp(20px,6cqi,72px) 14px;font-weight:600}.c-foot-two-doors .low a{display:grid;align-items:center;min-height:46px;color:inherit;text-decoration:none}.c-foot-two-doors .low p{margin:0 0 0 auto;font-weight:550}
+@media (hover:hover){.c-foot-two-doors .low a:hover{text-decoration:underline;text-underline-offset:.35em}}
+.c-foot-two-doors .low a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}.c-foot-two-doors .door:focus-visible{outline:0}.c-foot-two-doors .door:focus-visible .word h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}.c-foot-two-doors .door:focus-visible .see{outline:4px solid var(--dark);outline-offset:12px}
+@container (max-width:44rem){.c-foot-two-doors .pair{gap:36px;padding-inline:22px}.c-foot-two-doors .low{display:grid;grid-template-columns:1fr 1fr}.c-foot-two-doors .low p{grid-column:1/-1;margin:4px 0}}
+@media (prefers-reduced-motion:reduce){.c-foot-two-doors *{transition:none!important}}
+</style>
+<footer class="c-foot-two-doors" data-open="10" data-shut="18" data-days="2 3 4 5 6" aria-label="Foot of the page">
+  <div class="pair">
+    <a class="door" href="#/come-by" style="--p:var(--accent)"><i class="spill"></i><div class="see"><img src="pictures/city-5.webp" alt="An empty cobbled lane between brick houses"><div class="leaf"><i></i></div></div><div class="word"><h2>Come by</h2><span class="is"></span></div></a>
+    <a class="door" href="mailto:hello@lanternlane.example" style="--p:var(--color-2,var(--color-1,var(--accent)))"><i class="spill"></i><div class="see"><img src="pictures/room-6.webp" alt="A desk by high windows, the city lit by a low sun"><div class="leaf"><i></i></div></div><div class="word"><h2>Write</h2><span>One of us four answers</span></div></a>
+  </div>
+  <div class="low"><a href="tel:01632960171">01632 960 171</a><a href="#/chairs">All chairs</a><a href="#/mending">Mending</a><a href="#/delivery">Delivery</a><a href="#/privacy">Privacy</a><p role="status"></p></div>
+</footer>
+<script type="module">
+for (const s of document.querySelectorAll('.c-foot-two-doors')) {
+  const pair = s.querySelector('.pair'), doors = [...s.querySelectorAll('.door')], say = s.querySelector('.low p'), lean = (i) => { if (i === null) delete pair.dataset.lean; else pair.dataset.lean = i; };
+  /* Leaning is enough: the half of the wall you are over decides, not the exact door, so nothing flickers as they change size. */
+  pair.addEventListener('pointermove', (e) => { const r = pair.getBoundingClientRect(), k = (e.clientX - r.left) / r.width, is = pair.dataset.lean; lean(k < (is === '1' ? .4 : is === '0' ? .6 : .5) ? 0 : 1); }); pair.addEventListener('pointerleave', () => { const i = doors.indexOf(document.activeElement); lean(i < 0 || !doors[i].matches(':focus-visible') ? null : i); });
+  doors.forEach((d, i) => { d.addEventListener('focus', () => lean(i)); d.addEventListener('blur', () => lean(null)); });
+  const now = new Date(), h = now.getHours() + now.getMinutes() / 60, { open, shut, days } = s.dataset, on = (d) => days.includes(d % 7), day = now.getDay(); let n = h < open && on(day) ? 0 : 1; while (!on(day + n)) n++;
+  s.querySelector('.is').textContent = on(day) && h >= open && h < shut ? `7 Lantern Lane, open until ${shut}:00` : `7 Lantern Lane, open ${n ? (n === 1 ? 'tomorrow' : new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date(+now + n * 864e5))) : 'today'} from ${open}:00`;
+  say.textContent = `Lantern Lane Chairs © ${now.getFullYear()}`; s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) say.textContent = `Opening: ${(a.querySelector('h2') || a).textContent}`; });
+}
+</script>

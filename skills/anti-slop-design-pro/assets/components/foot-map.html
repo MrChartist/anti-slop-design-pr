@@ -1,0 +1,83 @@
+<!--
+id: foot-map
+title: A model of the streets, with the walk from the station
+use: a shop, a practice, a studio with a door people have to find, near something everybody knows
+not: a business without a door, or a place reached by motorway; then use a real map
+motion: the walker follows the slider one to one, or walks the whole way in five seconds when asked; the directions change with the corner
+keys: arrows on the slider walk, Enter on the button walks it all, then the links in reading order
+-->
+<style>
+.c-foot-map{--ground2:color-mix(in oklab,var(--surface),var(--accent) 11%);--hi:oklch(from var(--surface) min(1,calc(l + .15)) calc(c*.8) h);--sd:color-mix(in oklab,var(--ink) 60%,#000);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:var(--ink);background:var(--ground2);font-family:var(--font-body)}
+.c-foot-map .in{display:grid;grid-template-rows:1fr auto;min-height:39rem}
+.c-foot-map>svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.c-foot-map::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--ground2) 4%,color-mix(in oklab,var(--ground2),#0000 34%) 30%,#0000 48%);pointer-events:none}
+.c-foot-map .top{fill:var(--hi)}.c-foot-map .f1{fill:color-mix(in oklab,var(--hi),var(--sd) 13%)}.c-foot-map .f2{fill:color-mix(in oklab,var(--hi),var(--sd) 27%)}.c-foot-map .sh{fill:color-mix(in srgb,var(--sd) 17%,transparent)}.c-foot-map .pad{fill:color-mix(in oklab,var(--surface),var(--accent) 4%)}
+.c-foot-map .park{fill:color-mix(in oklab,var(--good) 34%,var(--surface))}.c-foot-map .tree{fill:color-mix(in oklab,var(--good) 66%,var(--surface))}.c-foot-map .leaf{fill:color-mix(in oklab,var(--good) 40%,var(--hi))}.c-foot-map .water{fill:color-mix(in oklab,var(--color-1,var(--accent)) 42%,var(--surface))}.c-foot-map .rail{fill:none;stroke:color-mix(in oklab,var(--surface),var(--sd) 34%);stroke-width:.36}
+.c-foot-map .us .top{fill:oklch(from var(--accent) calc(l + .14) c h)}.c-foot-map .us .f1{fill:var(--accent)}.c-foot-map .us .f2{fill:color-mix(in oklab,var(--accent),#000 26%)}
+.c-foot-map .way{fill:none;stroke:var(--hi);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.c-foot-map .gone{fill:none;stroke:var(--accent);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}.c-foot-map .dash{fill:none;stroke:color-mix(in oklab,var(--accent) 60%,var(--surface));stroke-width:.8;stroke-dasharray:0 1.9;stroke-linecap:round}
+.c-foot-map .say{padding:clamp(24px,4.4cqi,48px) clamp(20px,4.4cqi,48px) 0;max-width:35rem}
+.c-foot-map h2{margin:0;font:var(--display-weight) clamp(2.4rem,5.8cqi,4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-map .say p{margin:16px 0 0;min-height:3.1em;max-width:19rem;font-size:1.125rem;font-weight:550;line-height:1.45;text-wrap:balance}
+.c-foot-map .walk{display:flex;align-items:center;gap:14px;margin-top:10px;max-width:21rem}
+.c-foot-map .walk button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:min(var(--radius-control),50%);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);cursor:pointer;transition:scale .35s var(--spring)}.c-foot-map .walk button:active{scale:.93}
+.c-foot-map svg.i{width:22px;height:22px;fill:currentColor}.c-foot-map .go .b{display:none}.c-foot-map .go[data-on] .a{display:none}.c-foot-map .go[data-on] .b{display:block}
+.c-foot-map .bar{position:relative;flex:1;height:44px;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-foot-map .bar i{position:absolute;top:4px;left:calc(4px + (100% - 44px)*var(--at,0));width:36px;height:36px;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-foot-map .bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.c-foot-map .bar:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+/* Two signs on posts: their feet are on the map. */
+.c-foot-map .sign{position:absolute;left:var(--x);top:var(--y);z-index:1;translate:-50% calc(-100% - 26px);padding:9px 16px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;line-height:1.35;white-space:nowrap}
+.c-foot-map .sign::after{content:"";position:absolute;left:calc(50% - 2px);top:100%;width:4px;height:26px;background:linear-gradient(90deg,var(--hi),color-mix(in oklab,var(--surface),var(--sd) 40%))}
+.c-foot-map .sign small{display:block;font-size:.9375rem;font-weight:500;color:var(--muted)}.c-foot-map .sign.shop{padding:12px 20px;font-size:1.1875rem}.c-foot-map .sign a{display:grid;align-items:center;min-height:44px;margin:-6px 0 -10px;color:inherit}
+.c-foot-map .foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;margin:0 clamp(8px,1.4cqi,14px) clamp(8px,1.4cqi,14px);padding:8px clamp(16px,3cqi,34px);border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-foot-map .foot a{display:grid;align-items:center;min-height:48px;color:inherit;font-weight:600;text-decoration:none}.c-foot-map .foot p{margin:0 0 0 auto;color:var(--muted);font-weight:500}
+@media (hover:hover){.c-foot-map .foot a:hover{text-decoration:underline;text-underline-offset:.35em}}
+.c-foot-map :is(a,button):focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+@container (max-width:48rem){.c-foot-map .in{min-height:0;grid-template-rows:auto 26rem auto}.c-foot-map .foot{grid-row:3;display:grid;grid-template-columns:1fr 1fr}.c-foot-map .foot p{grid-column:1/-1;margin:4px 0 6px}.c-foot-map .say{padding-bottom:0}.c-foot-map .say p{min-height:2.9em}.c-foot-map .sign.shop{font-size:1.0625rem;padding:9px 14px}.c-foot-map .sign small{font-size:.875rem}}
+@container (max-width:48rem){.c-foot-map .sign.shop{translate:-62% calc(-100% - 40px)}.c-foot-map .sign.shop::after{left:calc(62% - 2px)}}
+@media (prefers-reduced-motion:reduce){.c-foot-map *{transition:none!important}}
+</style>
+<footer class="c-foot-map" data-open="9" data-shut="18" data-days="1 2 3 4 5 6" aria-label="Foot of the page">
+  <svg aria-hidden="true"></svg>
+  <div class="sign st"><span>Station</span></div>
+  <div class="sign shop"><span class="hours"></span><small>14 Pump Lane</small><a href="tel:01632960114">01632 960 114</a></div>
+  <div class="in">
+    <div class="say"><h2>Six minutes from the station</h2><p role="status"></p>
+      <div class="walk"><button class="go" type="button" aria-label="Walk it with me"><svg class="i a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.200 4.5A.8.8 0 0 0 8 5.2Z"/></svg><svg class="i b" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg></button>
+      <div class="bar"><i></i><input type="range" min="0" max="360" value="0" aria-label="Along the way"></div></div></div>
+    <div class="foot"><a href="#/repairs">Repairs</a><a href="#/prices">Prices</a><a href="#/parking">Parking</a><a href="#/late">I will be late</a><a href="#/privacy">Privacy</a><p></p></div>
+  </div>
+</footer>
+<script type="module">
+/* The town, in metres divided by five. Every street here is real to the walk: change the way and the directions with it. */
+const WAY = [[35, 53], [35, 48], [55, 48], [55, 23], [80, 23], [80, 21.5]], SAY = ['Out of the station and turn right', 'Along the park, then left at the last tree', 'Up as far as the pump, then right', 'We are the coloured one. Ring, it is open', 'You are here. Come in'];
+const XS = [-30, -14, 0, 14, 28.5, 42, 55, 72, 87, 102, 118, 134], YS = [-26, -13, 0, 11, 23, 36.5, 48, 60], GAP = 2.5, T = -.35, cx = Math.cos(T), sx = Math.sin(T), P = (x, y, z = 0) => [x * cx - y * sx, (x * sx + y * cx) * .62 - z], pts = (l) => l.map((p) => P(...p).map((v) => v.toFixed(2)).join()).join(' ');
+const poly = (k, l) => `<polygon class="${k}" points="${pts(l)}"/>`, flat = (k, x, y, X, Y) => poly(k, [[x, y], [X, y], [X, Y], [x, Y]]);
+const box = (x, y, X, Y, h, us) => { const d = h * .72, e = h * .42; return [(P((x + X) / 2, (y + Y) / 2)[1]), poly('sh', [[x, y], [X, y], [X + d, y + e], [X + d, Y + e], [x + d, Y + e], [x, Y]]), `<g${us ? ' class="us"' : ''}>${poly('f1', [[x, y], [x, Y], [x, Y, h], [x, y, h]])}${poly('f2', [[x, Y], [X, Y], [X, Y, h], [x, Y, h]])}${poly('top', [[x, y, h], [X, y, h], [X, Y, h], [x, Y, h]])}</g>`]; };
+for (const s of document.querySelectorAll('.c-foot-map')) {
+  const $ = (q) => s.querySelector(q), svg = $('svg'), input = $('input'), say = $('.say p'), go = $('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let a = 9; const r = () => (a = (a * 16807) % 2147483647) / 2147483647;
+  const pads = [], tall = []; let trees = '';
+  for (let i = 0; i < XS.length - 1; i++) for (let j = 0; j < YS.length - 1; j++) {
+    const x = XS[i] + GAP, X = XS[i + 1] - GAP, y = YS[j] + GAP, Y = YS[j + 1] - GAP; if (j === 1) continue;
+    if (i === 5 && j === 5) { pads.push(flat('park', x - .6, y - .6, X + .6, Y + .6)); for (let n = 0; n < 11; n++) { const [tx, ty] = P(x + 1 + r() * (X - x - 2), y + 1 + n / 11 * (Y - y - 2)); trees += `<ellipse class="sh" cx="${tx + 1}" cy="${ty + .3}" rx="1.5" ry=".8"/><circle class="tree" cx="${tx}" cy="${ty - 1.5}" r="1.6"/><circle class="leaf" cx="${tx - .4}" cy="${ty - 2}" r=".9"/>`; } continue; }
+    pads.push(flat('pad', x - .9, y - .9, X + .9, Y + .9)); const us = i === 7 && j === 3, cut = us ? 0 : r() < .8 ? .3 + r() * .4 : 0, m = x + (X - x) * cut, low = i === 5 || (j === 4 && i > 4 && i < 9) || j === 6, h = () => (low ? 1.2 + r() : 2.4 + r() ** 2 * 5.4);
+    if (j === 6 && i === 4) { tall.push(box(x + .5, y + 4, X + 4, Y + 1, 3)); continue; } if (us) { tall.push(box(x, y, X - 5, Y, 6.4, 1), box(X - 4.4, y, X, Y, 3)); continue; }
+    if (cut) { const c = r() < .5 ? 2.4 : 0; tall.push(box(x, y + c, m - .3, Y, h()), box(m + .3, y, X, Y - (c ? 0 : 1.8), h())); } else tall.push(box(x, y, X, Y, h()));
+  }
+  tall.sort((p, q) => p[0] - q[0]); const line = (l) => `M${l.map((p) => P(...p).map((v) => v.toFixed(2)).join()).join('L')}`;
+  const rails = [63.5, 65, 67.5, 69].map((y) => `<path class="rail" d="${line([[-40, y], [150, y]])}"/>`).join('');
+  svg.innerHTML = `${flat('water', -60, -13, 170, -1)}${flat('pad', 56, -14, 59, 0)}${pads.join('')}${rails}${tall.map((t) => t[1]).join('')}<path class="way" d="${line(WAY)}"/><path class="dash" d="${line(WAY)}"/><path class="gone" pathLength="1" stroke-dasharray="0 2" d="${line(WAY)}"/>${trees}${tall.map((t) => t[2]).join('')}<g class="me"><ellipse class="sh" cx=".9" cy=".35" rx="1.7" ry=".8"/><circle r="1.7" cy="-1.4" fill="#fff"/><circle r="1.15" cy="-1.4" fill="var(--accent)"/></g>`;
+  const legs = WAY.slice(1).map((p, i) => Math.hypot(p[0] - WAY[i][0], p[1] - WAY[i][1])), all = legs.reduce((n, v) => n + v), seen = WAY.slice(1).map((p, i) => Math.hypot(...P(...p).map((v, k) => v - P(...WAY[i])[k]))), whole = seen.reduce((n, v) => n + v);
+  const show = () => { const k = input.value / 360; let left = k * all, i = 0, drawn = 0; while (i < legs.length - 1 && left > legs[i]) { left -= legs[i]; drawn += seen[i++]; } const q = left / legs[i], p = P(WAY[i][0] + (WAY[i + 1][0] - WAY[i][0]) * q, WAY[i][1] + (WAY[i + 1][1] - WAY[i][1]) * q); drawn += seen[i] * q;
+    $('.me').setAttribute('transform', `translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})`); $('.gone').setAttribute('stroke-dasharray', `${drawn / whole} 2`); $('.bar').style.setProperty('--at', k); const m = Math.round(k * 6), text = k === 1 ? SAY[4] : SAY[Math.min(3, i)]; say.textContent = text; input.setAttribute('aria-valuetext', `${m} of 6 minutes. ${text}`); };
+  /* Wide, the walk stands to the right of the words; on a phone it fills its own window. */
+  const fit = () => { const w = s.clientWidth, h = s.clientHeight; if (!w) return; const slim = w < 768, box = slim ? $('.foot').offsetTop - 416 : 0, unit = slim ? w / 62 : Math.max(w / 118, 8.6), mid = P(58, 33), vw = w / unit, vh = h / unit, vx = slim ? mid[0] - vw * .49 : mid[0] - vw * .66, vy = slim ? mid[1] - (box + 258) / unit : mid[1] - vh * .5; svg.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+    for (const [q, at] of [['.st', [36, 58, 3]], ['.shop', [76, 17, 6.4]]]) { const [px, py] = P(...at); $(q).style.setProperty('--x', `${(px - vx) * unit}px`); $(q).style.setProperty('--y', `${(py - vy) * unit}px`); } };
+  let run = 0; const stop = () => { cancelAnimationFrame(run); run = 0; delete go.dataset.on; go.ariaLabel = 'Walk it with me'; };
+  go.onclick = () => { if (run) return stop(); if (+input.value >= 360) input.value = 0; if (calm) { input.value = Math.min(360, +input.value + 72); return show(); } go.dataset.on = ''; go.ariaLabel = 'Stop here'; let was = performance.now(), v = +input.value; const step = (t) => { v += Math.min(200, t - was) * .072; was = t; input.value = v; show(); if (v < 360) run = requestAnimationFrame(step); else stop(); }; run = requestAnimationFrame(step); };
+  input.oninput = () => { stop(); show(); };
+  const now = new Date(), day = now.getDay(), h = now.getHours() + now.getMinutes() / 60, { open, shut, days } = s.dataset, on = (d) => days.includes(d % 7); let n = h < open && on(day) ? 0 : 1; while (!on(day + n)) n++;
+  $('.hours').textContent = on(day) && h >= open && h < shut ? `Open until ${shut}:00` : `Opens ${n ? (n === 1 ? 'tomorrow' : new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date(+now + n * 864e5))) : 'today'} at ${open}:00`;
+  const legal = $('.foot p'); legal.textContent = `Pump Lane Cycles © ${now.getFullYear()}`; s.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#/"]'); if (l) { legal.role = 'status'; legal.textContent = `Opening: ${l.textContent}`; } });
+  show(); new ResizeObserver(fit).observe(s);
+}
+</script>

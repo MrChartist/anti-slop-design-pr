@@ -1,0 +1,59 @@
+<!--
+id: foot-sea
+title: The page sinks to the bottom of the sea
+use: diving, boats, an aquarium, a story that ends deep down
+not: a page where the links at the foot are the reason to come; they lie one screen lower here
+motion: the light swings after the pointer on a soft spring and what it falls on gets its colours back; the depth is the scroll itself
+keys: Tab from link to link and the light goes with it; arrows scroll
+picture: sea-4.webp under water, jelly.webp cut out
+-->
+<style>
+.c-foot-sea{--h:38rem;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:var(--ground);font-family:var(--font-body)}
+.c-foot-sea .run{position:relative;height:var(--h);overflow-y:auto;scrollbar-width:none}.c-foot-sea .run::-webkit-scrollbar{display:none}
+.c-foot-sea .last{display:grid;align-content:center;height:15rem;padding:0 clamp(20px,5cqi,60px);color:var(--ink)}.c-foot-sea .last p{margin:0;max-width:28ch;font:var(--display-weight) clamp(1.6rem,3.7cqi,2.5rem)/1.15 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-sea .water{position:relative;overflow:hidden;height:calc(var(--h) + 24rem);background:linear-gradient(#a9e6e4,#35b3c2 13rem,#1386a8 27rem,#06304f 46rem,#03121f)}
+/* The skin of the water */
+.c-foot-sea .skin{position:absolute;inset:-1px 0 auto;width:100%;height:46px;fill:var(--ground)}
+.c-foot-sea .deep{position:absolute;inset:15rem 0 0;-webkit-mask:linear-gradient(#0000,#000 26rem);mask:linear-gradient(#0000,#000 26rem)}.c-foot-sea .deep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.c-foot-sea .dim{filter:brightness(.34) saturate(.7)}.c-foot-sea .deep::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 30%,rgb(2 14 26/.7) 82%)}
+.c-foot-sea .lit{z-index:1;filter:brightness(1.05) saturate(1.15);-webkit-mask:radial-gradient(17rem 15rem at var(--x,50%) var(--dy,60%),#000 6%,#0000);mask:radial-gradient(17rem 15rem at var(--x,50%) var(--dy,60%),#000 6%,#0000)}
+/* One beam from the surface to wherever the hand is */
+.c-foot-sea .beam{position:absolute;left:50%;top:-3rem;width:30rem;height:var(--len,60rem);margin-left:-15rem;transform-origin:50% 0;rotate:var(--turn,0deg);background:linear-gradient(rgb(214 255 250/.5),rgb(150 236 240/.16) 60%,#0000 98%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);mix-blend-mode:screen;pointer-events:none}
+.c-foot-sea .soft{position:absolute;inset:0;filter:blur(14px);pointer-events:none}
+.c-foot-sea .jelly{position:absolute;z-index:1;right:6%;bottom:17rem;width:clamp(8.5rem,21cqi,14rem);rotate:-18deg;opacity:.94;filter:drop-shadow(0 0 34px rgb(130 190 255/.5));animation:c-foot-sea-drift 9s ease-in-out infinite alternate;pointer-events:none}@keyframes c-foot-sea-drift{from{translate:0 14px;scale:1 1}50%{scale:1.04 .95}to{translate:-26px -24px;scale:.98 1.05}}
+.c-foot-sea .bed{position:absolute;inset:auto 0 0;z-index:2;height:calc(var(--h) - 4rem);display:grid;align-content:end;padding:0 clamp(20px,5cqi,60px) 14px}
+.c-foot-sea h2{margin:0 0 clamp(14px,2.6cqi,28px);font:var(--display-weight) clamp(2.7rem,8.6cqi,5.8rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-sea nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(28px,6cqi,76px)}
+.c-foot-sea nav a{display:grid;align-items:center;min-height:52px;font:var(--display-weight) clamp(1.25rem,2.5cqi,1.75rem)/1.1 var(--font-display);letter-spacing:-.02em;font-stretch:var(--display-stretch);text-decoration:none;color:color-mix(in oklab,#fff calc(var(--on,0)*100%),#9fc3d2);text-shadow:0 0 calc(var(--on,0)*30px) rgb(170 245 255/.8),0 2px 10px #021320}
+.c-foot-sea .low{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;margin-top:18px;font-weight:550;color:#c9dfe8}.c-foot-sea .low p{margin:0}.c-foot-sea .low a{display:grid;align-items:center;min-height:44px;color:inherit;text-underline-offset:.3em}.c-foot-sea .say{margin-left:auto!important}
+.c-foot-sea .gauge{position:absolute;z-index:3;right:clamp(16px,3cqi,32px);top:clamp(16px,3cqi,30px);margin:0;padding:10px 20px;border-radius:99px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:opacity .2s;pointer-events:none}
+.c-foot-sea a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}.c-foot-sea .run:focus-visible{outline:3px solid var(--ink);outline-offset:-5px;border-radius:var(--r-l)}
+@container (max-width:44rem){.c-foot-sea nav{grid-template-columns:1fr 1fr;gap:0 20px}.c-foot-sea .jelly{bottom:23.5rem;right:2%}.c-foot-sea .beam{width:20rem;margin-left:-10rem}.c-foot-sea .say{margin:0!important;flex:1 1 100%;min-height:1.5em}}
+@media (prefers-reduced-motion:reduce){.c-foot-sea .jelly{animation:none}.c-foot-sea .gauge{transition:none}}
+</style>
+<footer class="c-foot-sea" data-metres="18" aria-label="Foot of the page">
+  <div class="run" tabindex="0" role="region" aria-label="The end of the page">
+    <div class="last"><p>You do not need to swim well. You need to breathe slowly, and we teach that first.</p></div>
+    <div class="water"><div class="deep"><img class="dim" src="pictures/sea-4.webp" alt="Small silver fish in a kelp forest"><img class="lit" src="pictures/sea-4.webp" alt=""></div><div class="soft"><i class="beam"></i></div>
+      <svg class="skin" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v20c-90 22-170 22-260 6s-190-20-300 2-210 22-330 2S100 12 0 26Z"/></svg><img class="jelly" src="pictures/jelly.webp" alt="">
+      <div class="bed"><h2>Come down<br>with us</h2><nav aria-label="The diving school"><a href="#/first-dive">A first dive</a><a href="#/tides">Tides this week</a><a href="#/bring">What to bring</a><a href="#/afraid">If you are afraid</a><a href="#/the-boat">Find the boat</a><a href="tel:01632960139">01632 960 139</a></nav>
+        <div class="low"><p class="who"></p><a href="#/privacy">Privacy</a><p class="say" role="status"></p></div></div></div>
+  </div>
+  <p class="gauge" aria-hidden="true"></p>
+</footer>
+<script type="module">
+for (const s of document.querySelectorAll('.c-foot-sea')) {
+  const $ = (q) => s.querySelector(q), run = $('.run'), water = $('.water'), deep = $('.deep'), links = [...s.querySelectorAll('nav a')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let hand = null, x = 0, y = 0, vx = 0, vy = 0, was = 0, live = 0, seen = false;
+  /* Where the light is, in the water; everything else follows from it. */
+  const put = () => { const W = water.clientWidth, a = Math.atan2(x - W / 2, y + 48), len = Math.hypot(x - W / 2, y + 48) + 130; s.style.setProperty('--turn', `${-a}rad`); s.style.setProperty('--len', `${len}px`); s.style.setProperty('--x', `${x}px`); s.style.setProperty('--dy', `${y - deep.offsetTop}px`);
+    const w = water.getBoundingClientRect(); for (const l of links) { const r = l.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - w.left - x, x - r.right + w.left, 0), (r.top + r.height / 2 - w.top - y)); l.style.setProperty('--on', Math.max(0, 1 - d / 170).toFixed(2)); } };
+  const aim = (t) => { const W = water.clientWidth, H = water.clientHeight; if (hand) { const r = water.getBoundingClientRect(); return [hand[0] - r.left, hand[1] - r.top]; } return [W * (.4 + .24 * Math.sin(t / 3100)), H - 230 + 60 * Math.sin(t / 2300)]; };
+  const step = (t) => { let dt = Math.min(.2, (t - was) / 1000); was = t; const [ax, ay] = aim(t); for (; dt > 0; dt -= .004) { vx += ((ax - x) * 60 - vx * 13) * .004; vy += ((ay - y) * 60 - vy * 13) * .004; x += vx * .004; y += vy * .004; } put(); live = seen ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (calm) { [x, y] = aim(0); put(); } else if (!live && seen) { was = performance.now(); live = requestAnimationFrame(step); } };
+  const point = (e) => { hand = [e.clientX, e.clientY]; if (calm) go(); }; s.addEventListener('pointermove', point); s.addEventListener('pointerdown', point); s.addEventListener('pointerleave', () => { hand = null; });
+  s.addEventListener('focusin', (e) => { const r = e.target.getBoundingClientRect(); if (e.target.matches('nav a:focus-visible')) { hand = [r.left + r.width / 2, r.top + r.height / 2]; go(); } });
+  const deepness = () => { const p = Math.max(0, Math.min(1, (run.scrollTop + run.clientHeight / 2 - water.offsetTop) / (run.scrollHeight - run.clientHeight / 2 - water.offsetTop))), m = Math.round(p * s.dataset.metres); $('.gauge').textContent = `${m} m down`; $('.gauge').style.opacity = p > .02 ? 1 : 0; if (calm) go(); }; run.addEventListener('scroll', deepness, { passive: true });
+  $('.who').textContent = `Slow Breath Diving, North Quay © ${new Date().getFullYear()}`; s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) $('.say').textContent = `Opening: ${a.textContent}`; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(s); new ResizeObserver((l, o) => { if (!run.clientHeight) return; o.disconnect(); run.scrollTop = run.scrollHeight; [x, y] = aim(0); put(); deepness(); }).observe(s);
+}
+</script>

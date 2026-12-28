@@ -1,0 +1,49 @@
+<!--
+id: foot-card
+title: A business card on the desk
+use: one person or a small firm: an architect, a dentist, a translator; an address people should take with them
+not: more than eight links; a card is small
+motion: the card tips a few degrees after the hand and turns over like a card, 480ms, lifting off the desk as it goes
+keys: the turn button is the first thing on each side; the side that lies underneath cannot be reached
+picture: work-3.webp, a desk from above
+-->
+<style>
+.c-foot-card{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#211b16;background:#cfc6bb;font-family:var(--font-body)}
+.c-foot-card>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 20%}.c-foot-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 66% 34%,rgb(255 246 230/.34),#0000 60%),linear-gradient(#0000 70%,rgb(30 18 8/.66))}
+.c-foot-card .in{display:grid;grid-template-rows:1fr auto;min-height:38rem}
+.c-foot-card .desk{display:grid;place-items:center end;padding:clamp(40px,6cqi,68px) clamp(28px,8.5cqi,96px) 24px;perspective:1500px}
+.c-foot-card .card{position:relative;width:min(100%,35rem);height:21.5rem;transform-style:preserve-3d;transform:rotate(-4deg) rotateX(calc(var(--ty,0)*1deg)) rotateY(calc(var(--tx,0)*1deg));transition:transform .4s var(--ease-out)}
+.c-foot-card .turn{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(0) rotateY(0);transition:transform .48s cubic-bezier(.45,.05,.25,1)}.c-foot-card [data-side=back] .turn{transform:rotateY(var(--by,180deg))}
+.c-foot-card .card.up{animation:c-foot-card-lift .48s ease-in-out}@keyframes c-foot-card-lift{45%{scale:1.09}}
+.c-foot-card .shade{position:absolute;inset:4px 2px -4px;border-radius:14px;background:rgb(50 32 16/.5);filter:blur(12px);translate:-10px 14px;transition:filter .24s,translate .24s,opacity .24s}.c-foot-card .up .shade{filter:blur(28px);translate:-34px 46px;opacity:.7}
+.c-foot-card .face{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,3.2cqi,34px);border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c-foot-card .front{background:linear-gradient(150deg,#fffefb,#f4eee3);box-shadow:inset 0 0 0 .5px rgb(90 60 30/.16),inset 0 1.5px 0 #fff,0 1px 0 #d9cfbf,0 2px 0 #cbbfac}
+.c-foot-card .back{transform:rotateY(180deg);color:var(--accent-ink);background:linear-gradient(150deg,rgb(255 255 255/.16),#0000 50%),var(--accent);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.3),0 1px 0 color-mix(in oklab,var(--accent),#000 30%),0 2px 0 color-mix(in oklab,var(--accent),#000 44%)}
+.c-foot-card h2{margin:0;font:var(--display-weight) clamp(2.3rem,7.4cqi,5rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-foot-card .what{text-wrap:balance;margin:10px 0 0;font-weight:550;font-size:1.0625rem}
+.c-foot-card address{align-self:end;display:grid;font-style:normal;font-weight:550;line-height:1.5}.c-foot-card a{color:inherit;text-decoration:none;display:inline-grid;align-items:center;min-height:44px;font-weight:600}.c-foot-card address a{font-size:1.25rem;justify-self:start;margin-bottom:-9px}
+.c-foot-card .places{align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;font-size:1.1875rem}
+.c-foot-card button{all:unset;position:absolute;right:clamp(14px,2.4cqi,24px);top:clamp(14px,2.4cqi,24px);box-sizing:border-box;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 34%,transparent)}.c-foot-card button svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.c-foot-card a:hover{text-decoration:underline;text-underline-offset:.3em}.c-foot-card button:hover{box-shadow:inset 0 0 0 2px currentColor}}
+.c-foot-card .low{display:flex;flex-wrap:wrap;align-items:center;justify-content:end;gap:0 24px;padding:0 clamp(20px,4.6cqi,52px) 16px;color:#fff;font-weight:600;text-shadow:0 1px 3px rgb(40 20 8/.9),0 0 18px rgb(40 20 8/.7)}.c-foot-card .low p{margin:0}
+.c-foot-card :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:3px}.c-foot-card a:focus-visible{border-radius:8px}
+@container (max-width:44rem){.c-foot-card>img{object-position:22% 0}.c-foot-card .in{min-height:43rem}.c-foot-card .desk{place-items:end center;padding:150px 20px 26px}.c-foot-card .card{width:min(100%,19.5rem);height:27rem}.c-foot-card .places{grid-template-columns:1fr;font-size:1.25rem}.c-foot-card .low{justify-content:start}.c-foot-card h2{font-size:2.7rem;max-width:4em}}
+@media (prefers-reduced-motion:reduce){.c-foot-card *{transition:none!important;animation:none!important}}
+</style>
+<footer class="c-foot-card" aria-label="Foot of the page">
+  <img src="pictures/work-3.webp" alt="A pale wooden desk from above, a laptop and a phone at its edge">
+  <div class="in"><div class="desk"><div class="card" data-side="front"><i class="shade"></i><div class="turn">
+    <div class="face front"><div><h2>Ada Lind</h2><p class="what">Letters and contracts, Swedish to English</p></div><span></span><address><span>Third floor, 21 Corn Street</span><span class="is"></span><a href="tel:01632960118">01632 960 118</a></address><button type="button" aria-label="Turn the card over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8.5M20 4v4.500h-4.5M20 12a8 8 0 0 1-13.5 5.8L4 15.5M4 20v-4.5h4.500"/></svg></button></div>
+    <div class="face back" inert><button type="button" aria-label="Turn the card back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.5-5.8L20 8.5M20 4v4.500h-4.5M20 12a8 8 0 0 1-13.5 5.8L4 15.5M4 20v-4.5h4.500"/></svg></button><p class="what" style="margin:0">Where to look</p><span></span><nav class="places" aria-label="Places"><a href="#/what-it-costs">What it costs</a><a href="#/how-long">How long it takes</a><a href="#/sworn">Sworn papers</a><a href="#/send">Send me a text</a><a href="#/before">Work so far</a><a href="#/privacy">Who reads it</a></nav></div>
+  </div></div></div><div class="low"><p role="status"></p></div></div>
+</footer>
+<script type="module">
+for (const s of document.querySelectorAll('.c-foot-card')) {
+  const $ = (q) => s.querySelector(q), card = $('.card'), front = $('.front'), back = $('.back'), say = $('.low p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const now = new Date(), h = now.getHours() + now.getMinutes() / 60, d = now.getDay(), work = d > 0 && d < 6; $('.is').textContent = work && h >= 9 && h < 16 ? 'I pick up until 16:00' : `I pick up again ${work && h < 9 ? 'today' : d > 4 || !d ? (d === 0 ? 'tomorrow' : 'on Monday') : 'tomorrow'} at 9:00`;
+  const legal = `© ${now.getFullYear()} Ada Lind`; say.textContent = legal;
+  /* It turns away from the side that was pressed. */
+  const turn = (e) => { const to = card.dataset.side === 'front' ? 'back' : 'front', r = card.getBoundingClientRect(); if (to === 'back') card.style.setProperty('--by', e?.clientX && e.clientX < r.left + r.width / 2 ? '-180deg' : '180deg'); card.dataset.side = to; card.classList.remove('up'); void card.offsetWidth; card.classList.add('up'); front.inert = to === 'back'; back.inert = to === 'front'; say.textContent = to === 'back' ? 'Turned over, six places to look' : legal; (to === 'back' ? back : front).querySelector('button').focus({ preventScroll: true, focusVisible: !e?.clientX }); };
+  card.addEventListener('animationend', () => card.classList.remove('up')); card.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return turn(e); if (a.matches('[href^="#/"]')) say.textContent = `Opening: ${a.textContent}`; });
+  if (!calm) { s.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const r = card.getBoundingClientRect(), f = (v) => Math.max(-1, Math.min(1, v)); card.style.setProperty('--tx', f((e.clientX - r.left - r.width / 2) / r.width) * 9); card.style.setProperty('--ty', f((e.clientY - r.top - r.height / 2) / r.height) * -8); }); s.addEventListener('pointerleave', () => { card.style.setProperty('--tx', 0); card.style.setProperty('--ty', 0); }); }
+}
+</script>

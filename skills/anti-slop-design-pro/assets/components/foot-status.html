@@ -1,0 +1,59 @@
+<!--
+id: foot-status
+title: Everything works, and the ninety days before it
+use: software people pay for or depend on; the foot of the site and of the docs
+not: invented days; feed it from your own monitor, or leave the days out
+motion: the days under the finger rise and their neighbours lean up with them, it follows the hand; light and dark fade over in 300ms
+keys: arrows walk day by day, Home and End go to the ends; the language and light are ordinary controls
+-->
+<style>
+/* It shows both looks itself; in your page the switch only has to tell the root. */
+.c-foot-status{--g:oklch(from var(--accent) .965 .012 200);--g2:oklch(from var(--accent) .885 .045 236);--i:oklch(from var(--accent) .22 .025 255);--m:oklch(from var(--accent) .44 .025 250);--ok:oklch(from var(--good) .72 .13 158);--slow:oklch(from var(--accent) .76 .15 72);--down:oklch(from var(--accent) .63 .2 27);--key:linear-gradient(#fff,oklch(from var(--g) .955 .01 h));--ke:inset 0 1px 1px #fff,0 0 0 .5px rgb(10 20 40/.16),0 1px 1px rgb(10 20 40/.12),0 8px 14px -8px rgb(10 20 40/.3);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:var(--i);font-family:var(--font-body);background:var(--g);transition:background-color .3s,color .3s}
+.c-foot-status::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 50% 112%,color-mix(in oklab,var(--ok) 34%,transparent),#0000),linear-gradient(var(--g2),#0000 60%)}
+.c-foot-status[data-look=dark]{--g:oklch(from var(--accent) .19 .024 255);--g2:oklch(from var(--accent) .27 .05 258);--i:oklch(from var(--accent) .965 .008 240);--m:oklch(from var(--accent) .78 .02 245);--ok:oklch(from var(--good) .78 .15 160);--key:linear-gradient(oklch(from var(--g) .38 .03 h),oklch(from var(--g) .3 .03 h));--ke:inset 0 1px 1px rgb(255 255 255/.26),0 0 0 .5px #000,0 8px 14px -8px #000}
+.c-foot-status .head{display:grid;justify-items:center;text-align:center;padding:clamp(40px,6.4cqi,72px) 20px 0}
+.c-foot-status h2{display:flex;align-items:center;gap:.34em;margin:0;font:var(--display-weight) clamp(2.4rem,7.8cqi,5.4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-foot-status h2 i{flex:none;width:.36em;height:.36em;border-radius:50%;background:radial-gradient(circle at 40% 26%,#fff,var(--ok) 46%,color-mix(in oklab,var(--ok),#000 34%));box-shadow:0 .03em .1em rgb(0 40 20/.5),0 0 .5em color-mix(in oklab,var(--ok) 60%,transparent)}
+.c-foot-status .head p{margin:18px 0 0;min-height:3em;max-width:40ch;font-size:1.0625rem;font-weight:550;line-height:1.5;color:var(--m);text-wrap:balance}.c-foot-status .head p b{color:var(--i);font-weight:600}
+.c-foot-status .days{position:relative;margin:clamp(6px,1.4cqi,14px) clamp(12px,3cqi,34px) 0}.c-foot-status .days div{display:flex;align-items:end;height:132px;gap:clamp(1px,.34cqi,4px)}
+.c-foot-status .days i{flex:1;height:calc(80px + var(--n,0)*50px);border-radius:99px;background:linear-gradient(90deg,rgb(255 255 255/.4),#0000 60%,rgb(0 0 0/.12)),linear-gradient(var(--c,var(--ok)) var(--bad,0%),var(--ok) 0);box-shadow:0 6px 8px -4px rgb(0 30 20/.34);transition:height .22s var(--ease-out)}
+.c-foot-status .days i.now{outline:2px solid var(--i);outline-offset:2px}
+.c-foot-status .days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.c-foot-status .days:has(:focus-visible) i.now{outline-width:3px}
+.c-foot-status .ends{display:flex;justify-content:space-between;margin:12px clamp(12px,3cqi,34px) 0;font-weight:550;color:var(--m)}.c-foot-status .ends span{margin:0}
+.c-foot-status .low{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:clamp(24px,3.8cqi,42px) clamp(14px,3.4cqi,38px) 20px;font-weight:600}
+.c-foot-status .low>a{display:grid;align-items:center;min-height:46px;color:inherit;text-decoration:none}@media (hover:hover){.c-foot-status .low>a:hover{text-decoration:underline;text-underline-offset:.35em}}
+.c-foot-status .set{display:flex;gap:10px;margin-left:auto}.c-foot-status :is(select,button){all:unset;box-sizing:border-box;height:46px;border-radius:min(var(--radius-control),99px);background:var(--key);box-shadow:var(--ke);cursor:pointer;font-weight:600}.c-foot-status option{color:#000}
+.c-foot-status .lang{position:relative;display:grid;align-items:center}.c-foot-status select{padding:0 42px 0 20px;line-height:46px}.c-foot-status svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c-foot-status .lang svg{position:absolute;right:15px;pointer-events:none}
+.c-foot-status button{width:46px;display:grid;place-items:center;transition:scale .35s var(--spring)}.c-foot-status button:active{scale:.92}.c-foot-status .sun{display:none}.c-foot-status[data-look=dark] .sun{display:block}.c-foot-status[data-look=dark] .moon{display:none}
+.c-foot-status .legal{flex:1 1 100%;margin:0;font-weight:500;color:var(--m)}
+.c-foot-status :is(a,button,select):focus-visible{outline:3px solid var(--i);outline-offset:3px}
+@container (max-width:44rem){.c-foot-status .days div{height:138px}.c-foot-status .low{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.c-foot-status .set{grid-column:1/-1;margin:14px 0 10px}.c-foot-status .legal{grid-column:1/-1}.c-foot-status .days i{box-shadow:none}}
+@media (forced-colors:active){.c-foot-status .days i{background:CanvasText;forced-color-adjust:none}.c-foot-status :is(select,button){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-foot-status,.c-foot-status *{transition:none!important}}
+</style>
+<footer class="c-foot-status" aria-label="Foot of the page">
+  <div class="head"><h2><i></i><span data-t="all"></span></h2><p role="status"></p></div>
+  <div class="days"><div aria-hidden="true"></div><input type="range" min="0" max="89" value="89"></div>
+  <div class="ends"><span class="from"></span><span data-t="today"></span></div>
+  <div class="low"><a href="#/docs" data-t="docs"></a><a href="#/status" data-t="status"></a><a href="#/help" data-t="help"></a><a href="mailto:people@relay.example" data-t="person"></a><a href="#/privacy" data-t="privacy"></a>
+    <div class="set"><label class="lang"><select aria-label="Language"><option value="en">English</option><option value="nl">Nederlands</option><option value="de">Deutsch</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
+    <button type="button" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.6 7 7M17 17l1.400 1.4M18.400 5.6 17 7M7 17l-1.4 1.4"/></svg></button></div><p class="legal"></p></div>
+</footer>
+<script type="module">
+/* Sample days, counted back from today: how many minutes were slow or down, and what it was. */
+const BAD = { 12: [18, 0, 0], 37: [0, 6, 1], 38: [41, 0, 2], 71: [9, 0, 0] };
+const T = { en: { all: 'Everything works', today: 'Today', docs: 'Docs', status: 'Status', help: 'Help', person: 'Write to a person', privacy: 'Privacy', from: '90 days ago', fine: 'worked all day', slow: 'slow for', down: 'down for', min: 'minutes', sum: (p) => `${p} of the last 90 days without trouble. Run along them. These are sample days.`, dark: 'Dark', why: ['sign-in was waiting for email', 'one of three machines stopped', 'it was catching up'], lang: 'Language', days: 'The last 90 days', open: 'Opening' },
+  nl: { all: 'Alles werkt', today: 'Vandaag', docs: 'Uitleg', status: 'Status', help: 'Hulp', person: 'Schrijf een mens', privacy: 'Privacy', from: '90 dagen geleden', fine: 'werkte de hele dag', slow: 'traag,', down: 'plat,', min: 'minuten', sum: (p) => `${p} van de laatste 90 dagen zonder storing. Ga er eens langs. Dit zijn voorbeelddagen.`, dark: 'Donker', why: ['inloggen wachtte op e-mail', 'een van de drie machines viel uit', 'het haalde de achterstand in'], lang: 'Taal', days: 'De laatste 90 dagen', open: 'Naar' },
+  de: { all: 'Alles läuft', today: 'Heute', docs: 'Anleitung', status: 'Status', help: 'Hilfe', person: 'Einem Menschen schreiben', privacy: 'Datenschutz', from: 'Vor 90 Tagen', fine: 'lief den ganzen Tag', slow: 'langsam,', down: 'ausgefallen,', min: 'Minuten', sum: (p) => `${p} der letzten 90 Tage ohne Störung. Einfach darüberfahren. Das sind Beispieltage.`, dark: 'Dunkel', why: ['die Anmeldung wartete auf E-Mail', 'einer von drei Rechnern stand still', 'er holte auf'], lang: 'Sprache', days: 'Die letzten 90 Tage', open: 'Weiter zu' } };
+for (const s of document.querySelectorAll('.c-foot-status')) {
+  const $ = (q) => s.querySelector(q), row = $('.days div'), input = $('.days input'), say = $('.head p'), look = $('button'); let t = T.en, lang = 'en', at = null;
+  row.innerHTML = Array.from({ length: 90 }, (_, i) => { const b = BAD[89 - i]; return b ? `<i style="--c:var(--${b[1] ? 'down' : 'slow'});--bad:${Math.round(24 + Math.min(1, (b[0] + b[1]) / 45) * 50)}%"></i>` : '<i></i>'; }).join(''); const bars = [...row.children];
+  const show = (i) => { at = i; bars.forEach((b, k) => { b.classList.toggle('now', k === i); b.style.setProperty('--n', i === null ? 0 : Math.exp(-(((k - i) / 3.2) ** 2)).toFixed(3)); }); if (i === null) { say.textContent = t.sum(90 - Object.keys(BAD).length); return; }
+    const d = new Date(); d.setDate(d.getDate() - (89 - i)); const b = BAD[89 - i], day = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(d), text = b ? `${b[1] ? t.down : t.slow} ${b[0] || b[1]} ${t.min}, ${t.why[b[2]]}` : t.fine; say.innerHTML = `<b>${day}</b><br>${text[0].toUpperCase()}${text.slice(1)}`; input.value = i; input.setAttribute('aria-valuetext', `${day}: ${text}`); };
+  const speak = () => { t = T[lang]; s.lang = lang; for (const e of s.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t]; $('.from').textContent = t.from; look.ariaLabel = t.dark; input.ariaLabel = t.days; $('select').ariaLabel = t.lang; $('.legal').textContent = `Relay © ${new Date().getFullYear()}`; show(at); };
+  input.oninput = () => show(+input.value); input.onfocus = () => { if (at === null && input.matches(':focus-visible')) show(+input.value); }; input.onblur = () => show(null);
+  const box = $('.days'); box.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && !e.buttons) return; const r = row.getBoundingClientRect(), i = Math.max(0, Math.min(89, Math.floor((e.clientX - r.left) / r.width * 90))); if (i !== at) show(i); }); box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && document.activeElement !== input) show(null); });
+  $('select').onchange = (e) => { lang = e.target.value; speak(); }; look.onclick = () => { const on = look.ariaPressed !== 'true'; look.ariaPressed = String(on); s.dataset.look = on ? 'dark' : 'light'; };
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) $('.legal').textContent = `${t.open}: ${a.textContent}`; }); $('.legal').role = 'status'; speak();
+}
+</script>

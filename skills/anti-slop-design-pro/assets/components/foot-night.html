@@ -1,0 +1,68 @@
+<!--
+id: foot-night
+title: A street at night, with the links behind its windows
+use: something that is there after dark: a night chemist, a radio station, a bakery, a helpline, a late bar
+not: a long list of links; one house holds one, and more than eight is a housing estate
+motion: a window lights in 160ms when you point at it and its light falls on the canal; other people's windows go on and off by themselves, one every few seconds
+keys: Tab from house to house lights the window you are at
+scene: a row of houses on a canal, drawn
+-->
+<style>
+.c-foot-night{--lamp:#ffc873;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:linear-gradient(#070b1c,#141b3a 38%,#3a3158 60%,#80546a 74%);font-family:var(--font-body)}
+.c-foot-night .sky{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:20px 32px;padding:clamp(26px,4.6cqi,52px) clamp(20px,4.6cqi,52px) 0}
+.c-foot-night h2{margin:0;font:var(--display-weight) clamp(2.5rem,7cqi,4.8rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-night .sky p{margin:14px 0 0;font-weight:550;font-size:1.0625rem;max-width:48ch;color:rgb(255 255 255/.9)}
+.c-foot-night .bell{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff3da,var(--lamp));color:#2a1604;box-shadow:inset 0 1px 1px #fff,inset 0 -2px 4px rgb(140 70 0/.3),0 16px 30px -12px #000;font-weight:600;font-size:1.0625rem;text-decoration:none;transition:scale .35s var(--spring)}.c-foot-night .bell:active{scale:.96}.c-foot-night .bell svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-foot-night .row{position:relative;display:grid;grid-template-columns:1.05fr .94fr 1.08fr .96fr 1.02fr 1fr;align-items:end;margin-top:-14px}
+/* The street behind, only a roofline in the haze */
+.c-foot-night .row::before{content:"";position:absolute;inset:-8% 0 0;z-index:-1;background:linear-gradient(#2a2748,#4a3a5a);clip-path:polygon(0 24%,5% 14%,10% 24%,10% 18%,17% 18%,17% 9%,19% 9%,19% 30%,26% 30%,31% 20%,36% 30%,36% 14%,43% 14%,43% 26%,50% 26%,54% 12%,58% 26%,58% 21%,66% 21%,66% 6%,67.5% 0,69% 6%,69% 28%,76% 28%,81% 17%,86% 28%,86% 22%,93% 22%,97% 13%,100% 20%,100% 100%,0 100%)}
+.c-foot-night a.h{position:relative;display:grid;align-content:end;height:var(--t);padding:0 clamp(8px,1.3cqi,16px) 58px;color:inherit;text-decoration:none;isolation:isolate}
+.c-foot-night a.h::before{content:"";position:absolute;inset:0 -.5px;z-index:-1;clip-path:var(--g);background:linear-gradient(90deg,rgb(0 0 0/.34),#0000 12% 86%,rgb(255 200 180/.07)),repeating-linear-gradient(rgb(0 0 0/.16) 0 1px,#0000 1px 7px),linear-gradient(var(--c),color-mix(in oklab,var(--c),#000 44%))}
+.c-foot-night a.h::after{content:"";position:absolute;inset:-3px -.5px 0;z-index:-2;clip-path:var(--g);background:rgb(206 200 232/.55)}
+.c-foot-night .up{display:grid;grid-template-columns:repeat(3,1fr);gap:16px clamp(8px,1.5cqi,18px);padding:0 9% 22px}
+.c-foot-night .up i{height:42px;border-radius:2px;background:linear-gradient(90deg,#0000 46%,#0b0f22 46% 54%,#0000 54%),linear-gradient(#0000 40%,#0b0f22 40% 45%,#0000 45%),linear-gradient(160deg,#38456e,#1b2342 70%);box-shadow:0 0 0 2.5px rgb(214 214 236/.34),0 4px 0 2.5px rgb(0 0 0/.3);transition:filter 1.2s,background-color 1.2s}
+.c-foot-night .up i.on{background:linear-gradient(90deg,#0000 46%,#5e3b1a 46% 54%,#0000 54%),linear-gradient(#0000 40%,#5e3b1a 40% 45%,#0000 45%),linear-gradient(#e9a95a,#b56a2c);filter:brightness(.92)}
+/* The link: a wider window low down, and its word beside it */
+.c-foot-night .w{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(9px,1.2cqi,14px);min-height:78px}
+.c-foot-night .p{position:relative;width:clamp(50px,5.8cqi,60px);height:78px;overflow:hidden;border-radius:3px;background:linear-gradient(160deg,#3a4774,#1a2140 75%);box-shadow:0 0 0 3px rgb(226 224 240/.62),0 6px 0 3px rgb(0 0 0/.36)}
+.c-foot-night .p::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 30%,#fff2cf,var(--lamp) 45%,#d5762c);opacity:var(--on,.2);transition:opacity .16s}
+.c-foot-night .p svg{position:absolute;inset:auto 0 0;width:100%;fill:#341706;opacity:calc(var(--on,.2)*1.1)}
+.c-foot-night .p::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 calc(50% - 1.5px),#e6e2ee calc(50% - 1.5px) calc(50% + 1.5px),#0000 0),linear-gradient(#0000 calc(38% - 1.5px),#e6e2ee calc(38% - 1.5px) calc(38% + 1.5px),#0000 0);opacity:.72}
+.c-foot-night .w b{font-weight:600;font-size:clamp(1rem,1.75cqi,1.1875rem);line-height:1.18;letter-spacing:-.012em;text-wrap:balance;transition:color .16s,text-shadow .16s}
+.c-foot-night .glow{position:absolute;z-index:-1;left:-12%;bottom:0;width:90%;height:190px;background:radial-gradient(50% 50% at 46% 54%,rgb(255 186 96/.5),#0000);opacity:calc((var(--on,.2) - .2)*1.25);transition:opacity .2s;pointer-events:none}
+.c-foot-night a.h.lit{--on:1}.c-foot-night a.h.lit b{color:#fff0cf;text-shadow:0 0 22px rgb(255 180 80/.8)}
+.c-foot-night a.h:focus-visible{outline:0}.c-foot-night a.h:focus-visible .w{outline:3px solid #fff;outline-offset:8px;border-radius:6px}
+/* The water keeps a long smear of every light above it. */
+.c-foot-night .canal{position:relative;padding:20px clamp(20px,4.6cqi,52px) 14px;min-height:118px;display:flex;flex-wrap:wrap;align-items:end;gap:0 26px;background:linear-gradient(#0a0c1c 0 9px,#1c1b38 9px,#0a0d1f);overflow:hidden;isolation:isolate}
+.c-foot-night .canal i{position:absolute;z-index:-1;top:9px;height:130px;width:46px;translate:-50% 0;background:repeating-linear-gradient(#0000 0 5px,rgb(10 12 30/.6) 5px 8px),linear-gradient(rgb(255 196 110/.95),rgb(255 150 70/.3) 55%,#0000);filter:blur(3px);opacity:var(--on,.16);transition:opacity .25s;border-radius:40%}
+.c-foot-night .canal :is(a,p){position:relative;margin:0;display:grid;align-items:center;min-height:44px;color:inherit;font-weight:550;text-shadow:0 1px 6px #000,0 0 14px #0a0d1f}.c-foot-night .canal a{text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.3em}.c-foot-night .canal .say{margin-left:auto}
+.c-foot-night :is(.bell,.canal a):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+@container (max-width:46rem){.c-foot-night .row{grid-template-columns:1fr 1fr;margin-top:22px}.c-foot-night .row::before{inset:-3% 0 40%}.c-foot-night a.h{height:calc(var(--t)*.76);padding:0 16px 54px}.c-foot-night a.h:nth-child(n+3){margin-top:-76px;z-index:1}.c-foot-night a.h:nth-child(n+5){z-index:2}.c-foot-night .up{padding-bottom:18px;gap:12px 14px}.c-foot-night .up i{height:32px}.c-foot-night .up i:nth-child(n+4){display:none}.c-foot-night a.h:nth-child(-n+4){padding-bottom:96px}.c-foot-night a.h:nth-child(-n+4) .glow{bottom:40px}.c-foot-night .p{width:52px;height:70px}.c-foot-night .bell{width:100%;justify-content:center}.c-foot-night .canal .say{margin:0;flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.c-foot-night *,.c-foot-night *::before{transition:none!important}}
+</style>
+<footer class="c-foot-night" data-from="20" data-to="7" aria-label="Foot of the page">
+  <div class="sky"><div><h2>Somebody is up</h2><p class="is"></p></div><a class="bell" href="tel:01632960107"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1.5h-15L6 17ZM10.300 21.2h3.400"/></svg>Ring 01632 960 107</a></div>
+  <nav class="row" aria-label="Harbour Street">
+    <a class="h" href="#/in-the-cupboard" style="--t:21.5rem;--c:#3a3560;--g:polygon(0 22%,14% 22%,14% 15%,28% 15%,28% 8%,41% 8%,41% 1%,59% 1%,59% 8%,72% 8%,72% 15%,86% 15%,86% 22%,100% 22%,100% 100%,0 100%)" data-n="6"><span class="w"><span class="p"><svg viewBox="0 0 60 40"><path d="M8 40V22h9V12h8v10h3v18Zm26 0V27h16v13ZM10 9h13v3H10Z"/></svg></span><b>What we have in</b></span></a>
+    <a class="h" href="#/what-to-bring" style="--t:18.5rem;--c:#54405f;--g:polygon(0 20%,50% 0,100% 20%,100% 100%,0 100%)" data-n="3"><span class="w"><span class="p"><svg viewBox="0 0 60 40"><path d="M30 6a7 7 0 0 1 7 7c0 4-2 6-3 7 8 2 13 8 13 20H13c0-12 5-18 13-20-1-1-3-3-3-7a7 7 0 0 1 7-7Z"/></svg></span><b>What to bring</b></span></a>
+    <a class="h" href="#/what-it-costs" style="--t:22.5rem;--c:#2c3d63;--g:polygon(0 25%,4% 21%,13% 20%,20% 16%,25% 9%,33% 4%,50% 0,67% 4%,75% 9%,80% 16%,87% 20%,96% 21%,100% 25%,100% 100%,0 100%)" data-n="6"><span class="w"><span class="p"><svg viewBox="0 0 60 40"><path d="M12 40c-2-9 1-16 6-20l-2-9 6 4h5l6-4-1 10c6 3 9 9 8 15 3 0 5-3 4-8h3c2 7-2 12-8 12Z"/></svg></span><b>What it costs</b></span></a>
+    <a class="h" href="#/the-door" style="--t:19rem;--c:#4c3a4e;--g:polygon(0 14%,8% 14%,8% 9%,30% 9%,30% 0,70% 0,70% 9%,92% 9%,92% 14%,100% 14%,100% 100%,0 100%)" data-n="3"><span class="w"><span class="p"><svg viewBox="0 0 60 40"><path d="M20 4h20l7 15H13ZM28.500 19h3v14h9v7h-21v-7h9Z"/></svg></span><b>Find the door</b></span></a>
+    <a class="h" href="#/which-nights" style="--t:21rem;--c:#353a66;--g:polygon(0 21%,50% 1%,100% 21%,100% 100%,0 100%)" data-n="6"><span class="w"><span class="p"><svg viewBox="0 0 60 40"><path d="M22 40V28h16v12ZM29 28c-9-2-15-9-14-19 8 1 13 6 14 13 1-10 6-16 15-19 1 12-5 21-14 25Z"/></svg></span><b>Which nights</b></span></a>
+    <a class="h" href="#/your-details" style="--t:18rem;--c:#5a4358;--g:polygon(0 24%,13% 24%,13% 16%,27% 16%,27% 8%,40% 8%,40% 0,60% 0,60% 8%,73% 8%,73% 16%,87% 16%,87% 24%,100% 24%,100% 100%,0 100%)" data-n="3"><span class="w"><span class="p"><svg viewBox="0 0 60 40"><path d="M6 40V26h48v14ZM12 26V13h6v13Zm8 0V9h5v17Zm7 0V15h7v11Zm10 0 5-15 5 2-4 13Z"/></svg></span><b>Your details</b></span></a>
+  </nav>
+  <div class="canal"><p class="who"></p><a href="#/harm">In danger? Ring 112</a><p class="say" role="status"></p></div>
+</footer>
+<script type="module">
+for (const s of document.querySelectorAll('.c-foot-night')) {
+  const $ = (q) => s.querySelector(q), homes = [...s.querySelectorAll('.h')], canal = $('.canal'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, { from, to } = s.dataset; let a = 5; const r = () => (a = (a * 16807) % 2147483647) / 2147483647;
+  const smear = homes.map((h) => { h.insertAdjacentHTML('afterbegin', `<span class="glow"></span><span class="up" aria-hidden="true">${Array.from({ length: +h.dataset.n }, () => `<i${r() < .22 ? ' class="on"' : ''}></i>`).join('')}</span>`); const i = document.createElement('i'); canal.prepend(i); return i; });
+  /* The light on the water stands under the window it comes from. On a phone only the front houses have water. */
+  const fit = () => { const S = s.getBoundingClientRect(), last = Math.max(...homes.map((h) => h.getBoundingClientRect().bottom)); homes.forEach((h, i) => { const p = h.querySelector('.p').getBoundingClientRect(); smear[i].style.left = `${p.left - S.left + p.width / 2}px`; smear[i].hidden = h.getBoundingClientRect().bottom < last - 4; smear[i].style.display = smear[i].hidden ? 'none' : ''; }); }; new ResizeObserver(fit).observe(s);
+  let last = 0; const light = (n) => homes.forEach((h, i) => { h.classList.toggle('lit', i === n); smear[i].style.setProperty('--on', i === n ? 1 : .16); if (i === n) last = n; });
+  homes.forEach((h, i) => { h.onpointerenter = h.onfocus = h.onpointerdown = () => light(i); }); light(3);
+  const now = new Date(), t = now.getHours() + now.getMinutes() / 60, open = +from > +to ? t >= from || t < to : t >= from && t < to, z = (n) => `${String(n).padStart(2, '0')}:00`, clock = now.toTimeString().slice(0, 5);
+  $('.is').textContent = open ? `It is ${clock}. The bell is answered until ${z(to)}.` : `It is ${clock}. The bell is answered from ${z(from)} until ${z(to)}.`; if (!open) $('h2').textContent = 'Somebody will be up';
+  $('.who').textContent = `The night chemist, Harbour Street © ${now.getFullYear()}`; s.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#/"]'); if (l) $('.say').textContent = `Opening: ${(l.querySelector('b') || l).textContent}`; });
+  if (!calm) { const others = [...s.querySelectorAll('.up i')]; let seen = false; new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(s); setInterval(() => { if (seen) others[Math.floor(Math.random() * others.length)].classList.toggle('on', Math.random() < .3); }, 2600); }
+}
+</script>

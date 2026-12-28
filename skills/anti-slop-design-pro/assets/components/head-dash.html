@@ -1,0 +1,60 @@
+<!--
+id: head-dash
+title: Dashboard that says it in words
+use: the top of a page of figures for people who run something: how things stand, in one sentence, with the figures in it to press
+not: experts who compare forty numbers; give them the table
+motion: the bars go to the new figures on the spring, 480ms; a figure that changes comes up in 220ms
+keys: Tab to the period, arrows change it; Tab to a figure, Enter shows its bars
+-->
+<style>
+.c-head-dash{--in:oklch(from var(--accent) .2 .045 30);--hot:oklch(from var(--accent) .7 .175 42);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--in);background:radial-gradient(90% 70% at 24% -10%,oklch(from var(--hot) .8 .13 60),#0000),linear-gradient(var(--hot),oklch(from var(--hot) .66 .185 36));font-family:var(--font-body)}
+.c-head-dash .in{--pad:clamp(18px,4.8cqi,56px);display:flex;flex-direction:column;min-height:41rem;box-sizing:border-box;padding:calc(var(--pad)*.7) var(--pad) 0}
+.c-head-dash .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.c-head-dash fieldset{position:relative;display:flex;margin:0;padding:5px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:oklch(from var(--hot) .6 .17 36);box-shadow:inset 0 1px 2px rgb(0 0 0/.26),inset 0 5px 12px -4px rgb(0 0 0/.2),0 1px 0 rgb(255 255 255/.34)}
+.c-head-dash fieldset i{position:absolute;top:5px;bottom:5px;left:0;width:var(--w);translate:var(--x) 0;border-radius:inherit;background:linear-gradient(#fff,oklch(from var(--hot) .95 .03 50));box-shadow:0 1px 1px rgb(0 0 0/.14),0 6px 12px -4px rgb(0 0 0/.34);transition:translate .42s var(--spring),width .42s var(--spring)}
+.c-head-dash label{position:relative;display:grid;place-items:center;height:44px;padding:0 20px;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-head-dash label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-head-dash fieldset:has(:focus-visible){outline:3px solid var(--in);outline-offset:3px}
+.c-head-dash .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-head-dash h2{margin:clamp(26px,4.4cqi,48px) 0 0;max-width:16.4em;font:var(--display-weight) clamp(2.35rem,5.6cqi,3.9rem)/1.24 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:pretty}
+.c-head-dash button{all:unset;display:inline-block;padding:0 .22em;margin:0 -.02em;border-radius:min(var(--radius-control),.34em);letter-spacing:-.025em;line-height:1.08;white-space:nowrap;cursor:pointer;background:rgb(255 255 255/.24);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.1);-webkit-tap-highlight-color:transparent;transition:scale .38s var(--spring),background-color .2s,box-shadow .2s}
+.c-head-dash button span{display:inline-block}
+.c-head-dash button[aria-pressed=true]{background:linear-gradient(#fff,oklch(from var(--hot) .94 .035 50));box-shadow:inset 0 1px 0 #fff,0 1px 1px rgb(0 0 0/.12),0 12px 18px -8px rgb(0 0 0/.42)}
+.c-head-dash button:active{scale:.96}.c-head-dash button:focus-visible{outline:3px solid var(--in);outline-offset:3px}
+@media (hover:hover){.c-head-dash button:not([aria-pressed=true]):hover{background:rgb(255 255 255/.42)}}
+.c-head-dash .bars{display:flex;align-items:end;gap:clamp(5px,1cqi,10px);flex:1;min-height:11rem;margin:clamp(26px,4cqi,44px) 0 0;padding:0;list-style:none}
+.c-head-dash li{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.c-head-dash li b{font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
+.c-head-dash li i{display:flex;align-items:end;justify-content:center;height:calc(44px + (var(--room) - 44px)*var(--v));padding-bottom:14px;box-sizing:border-box;border-radius:var(--r-s) var(--r-s) 0 0;corner-shape:var(--corner);font-style:normal;background:linear-gradient(rgb(255 255 255/.32),rgb(255 255 255/.1));box-shadow:inset 0 1px 0 rgb(255 255 255/.5);transition:height .48s var(--spring)}
+.c-head-dash .best i{background:linear-gradient(#fff,rgb(255 255 255/.7))}
+@container (max-width:36rem){.c-head-dash li{font-size:.875rem;letter-spacing:-.02em}.c-head-dash fieldset{flex:1 1 100%;order:2}.c-head-dash label{flex:1;padding:0}}
+@media (prefers-reduced-motion:reduce){.c-head-dash :is(li i,button,fieldset i){transition:none}}
+@media (forced-colors:active){.c-head-dash li i{border:1px solid}.c-head-dash .best i{background:Highlight}.c-head-dash button[aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+<header class="c-head-dash"><div class="in">
+  <div class="bar"><span>Quay Lane Bakery</span><fieldset><legend class="sr">Period</legend><i></i></fieldset></div>
+  <h2 aria-live="polite"></h2>
+  <ol class="bars"></ol>
+</div></header>
+<script type="module">
+// Loaves sold and loaves left over, piece by piece, and what was sold the time before. Everything in the sentence is added up from these.
+const EACH = 4.6, KINDS = { Today: ['yesterday', 'hour', ['7', '8', '9', '10', '11', '12', '13', '14'], [22, 41, 38, 19, 14, 27, 16, 9], [0, 0, 0, 0, 1, 0, 2, 4], 171], Week: ['last week', 'day', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], [141, 156, 149, 203, 188, 241, 109], [12, 6, 9, 3, 5, 0, 18], 1102], Month: ['last month', 'week', ['1 to 7', '8 to 14', '15 to 21', '22 to 28'], [1064, 1187, 1010, 1131], [61, 53, 90, 48], 4471] };
+const FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }, sum = (l) => l.reduce((a, b) => a + b, 0), num = (n) => Math.round(n).toLocaleString('en-GB');
+let set = 0;
+for (const s of document.querySelectorAll('.c-head-dash')) {
+  const $ = (q) => s.querySelector(q), field = $('fieldset'), h = $('h2'), bars = $('.bars'), calm = matchMedia('(prefers-reduced-motion:reduce)'), id = `head-dash-${set++}`; let kind = 'Week', what = 'sold';
+  field.insertAdjacentHTML('beforeend', Object.keys(KINDS).map((k) => `<label><input type="radio" name="${id}" ${k === kind ? 'checked' : ''}>${k}</label>`).join('')); const tabs = [...field.querySelectorAll('label')];
+  h.innerHTML = '<span class="how"></span> We sold <button type="button" data-of="sold"><span></span></button> loaves, carried <button type="button" data-of="left"><span></span></button> home and took <button type="button" data-of="money"><span></span></button>. <span class="top"></span>';
+  const data = () => { const [, , , sold, left] = KINDS[kind]; return { sold, left, money: sold.map((n) => n * EACH) }[what]; }, show = (n, w = what) => w === 'money' ? `€${num(n)}` : num(n);
+  const put = (e, t) => { if (e.textContent === t) return; const was = e.textContent; e.textContent = t; if (was && !calm.matches) e.animate([{ opacity: 0, translate: '0 .3em' }, { opacity: 1, translate: '0 0' }], { duration: 220, easing: 'ease-out' }); };
+  const draw = () => {
+    const [before, , names, sold, left, was] = KINDS[kind], d = data(), max = Math.max(...d), all = sum(sold), pc = Math.round((all / was - 1) * 100), t = names[sold.indexOf(Math.max(...sold))], best = d.indexOf(max);
+    put($('.how'), pc > 0 ? `${pc}% better than ${before}.` : pc < 0 ? `${-pc}% short of ${before}.` : `Level with ${before}.`); put($('.top'), kind === 'Today' ? `The rush was at ${t}.` : kind === 'Week' ? `${FULL[t]} was best.` : `The ${t.replace(/(\d+) to (\d+)/, '$1th to the $2th')} was best.`);
+    s.querySelectorAll('h2 button').forEach((b) => { const w = b.dataset.of; put(b.firstChild, show(w === 'sold' ? all : w === 'left' ? sum(left) : all * EACH, w)); b.setAttribute('aria-pressed', w === what); });
+    if (bars.childElementCount !== d.length) bars.innerHTML = names.map(() => '<li><b></b><i style="--v:0"></i></li>').join(''); bars.offsetHeight; bars.setAttribute('aria-label', { sold: 'Loaves sold', left: 'Loaves left over', money: 'Takings' }[what]);
+    [...bars.children].forEach((l, i) => { l.className = i === best ? 'best' : ''; put(l.firstChild, show(d[i])); l.lastChild.textContent = kind === 'Today' ? `${names[i]}` : names[i]; l.lastChild.style.setProperty('--v', max ? d[i] / max : 0); });
+    const c = tabs[Object.keys(KINDS).indexOf(kind)]; field.style.setProperty('--w', `${c.offsetWidth}px`); field.style.setProperty('--x', `${c.offsetLeft}px`);
+  };
+  tabs.forEach((l) => { l.firstChild.onchange = () => { kind = l.textContent; draw(); }; }); h.onclick = (e) => { const b = e.target.closest('button'); if (b) { what = b.dataset.of; draw(); } };
+  new ResizeObserver(() => { s.style.setProperty('--room', `${bars.clientHeight - 34}px`); draw(); }).observe(s); draw();
+}
+</script>

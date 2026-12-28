@@ -1,0 +1,82 @@
+<!--
+id: foot-horizon
+title: A horizon with the links standing on it
+use: a place outdoors where light and weather matter: a camp, a farm, a park, a hut, an observatory
+not: a page that is worked in; the sky wants the full width and some quiet
+motion: the light is the real light of this minute at the place; drag across the sky and the sun, the shadows of the words and the colours follow the hand
+keys: Tab to the sky, arrows move the hour, Escape goes back to now; then the links in reading order
+scene: a sky and a field, worked out from the place and the minute
+-->
+<style>
+.c-foot-horizon{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-rows:auto 1fr auto auto;min-height:36rem;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);color:#fff;background:#0a1020;font-family:var(--font-body)}
+.c-foot-horizon canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.c-foot-horizon .top{padding:clamp(26px,4.6cqi,52px) clamp(20px,4.6cqi,52px) 0;pointer-events:none}
+.c-foot-horizon h2{margin:0;font:var(--display-weight) clamp(2.5rem,6.6cqi,4.5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-horizon .top p{margin:14px 0 0;font-size:1.0625rem;font-weight:550;text-shadow:0 1px 12px rgb(0 0 0/.3)}
+.c-foot-horizon .top button{all:unset;pointer-events:auto;cursor:pointer;display:inline-grid;align-items:center;min-height:44px;margin:-10px 0 -10px 12px;text-decoration:underline;text-underline-offset:.3em}.c-foot-horizon [hidden]{display:none!important}
+/* The whole sky is the handle. */
+.c-foot-horizon .hour{position:absolute;inset:0 0 34%;z-index:0;width:100%;height:auto;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.c-foot-horizon .hour:active{cursor:grabbing}
+.c-foot-horizon:has(.hour:focus-visible)::after{content:"";position:absolute;inset:6px 6px auto;height:63%;border:3px solid #fff;border-radius:calc(var(--r-l) - 6px);corner-shape:var(--corner);pointer-events:none}
+.c-foot-horizon nav{position:relative;grid-row:3;display:flex;justify-content:space-between;align-items:end;margin:0 clamp(20px,4.6cqi,52px);pointer-events:none}
+.c-foot-horizon nav a{position:relative;display:flex;align-items:end;min-height:48px;color:var(--w,#fff);font:var(--display-weight) clamp(1.75rem,3.9cqi,2.7rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none;white-space:nowrap;pointer-events:auto}
+.c-foot-horizon nav b{font-weight:inherit;line-height:.74;transform-origin:50% 100%;transition:scale .4s var(--spring)}
+@supports (text-box:trim-both cap alphabetic){.c-foot-horizon nav :is(b,i){line-height:1;text-box:trim-both cap alphabetic}}
+.c-foot-horizon nav i{position:absolute;left:0;bottom:0;font-style:normal;line-height:.74;color:var(--sh,#000);transform-origin:0 100%;transform:skewX(var(--k,0deg)) scaleY(var(--l,-1));opacity:var(--o,.5);filter:blur(1.2px);-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000);pointer-events:none}
+.c-foot-horizon nav a:active b{scale:1 .9}@media (hover:hover){.c-foot-horizon nav a:hover b{scale:1.03 1.16}}
+.c-foot-horizon .low{grid-row:4;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding:clamp(112px,13cqi,150px) clamp(20px,4.6cqi,52px) 18px;font-weight:550;text-shadow:0 1px 8px rgb(0 0 0/.5)}
+.c-foot-horizon .low a{display:grid;align-items:center;min-height:44px;color:inherit;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.3em}.c-foot-horizon .low p{margin:0}.c-foot-horizon .say{flex:1;text-align:right}
+.c-foot-horizon :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:8px}
+@container (max-width:44rem){.c-foot-horizon nav{margin-top:64px;display:grid;grid-template-columns:1fr auto;gap:52px 24px}.c-foot-horizon nav a:nth-child(2n+1){justify-self:start}.c-foot-horizon nav a{font-size:2.2rem}.c-foot-horizon .low{padding-top:84px}.c-foot-horizon .say{flex:1 1 100%;text-align:left;min-height:1.5em}.c-foot-horizon .hour{bottom:52%}}
+@media (prefers-reduced-motion:reduce){.c-foot-horizon nav b{transition:none}}
+</style>
+<footer class="c-foot-horizon" data-lat="52.6" data-noon="12.1" data-zone="Europe/London" aria-label="Foot of the page">
+  <canvas aria-hidden="true"></canvas>
+  <input class="hour" type="range" min="0" max="1439" step="1" aria-label="Hour of the day">
+  <div class="top"><h2></h2><p><span class="is"></span><button type="button" class="now" hidden>Back to now</button></p></div>
+  <nav aria-label="The camp"><a href="#/walks">Walks</a><a href="#/beds">Beds</a><a href="#/food">Food</a><a href="#/the-road-in">The road in</a><a href="#/weather">Weather</a><a href="#/work-here">Work here</a></nav>
+  <div class="low"><p>Low Field Camp, Fen End</p><a href="tel:01632960144">01632 960 144</a><a href="#/privacy">What we keep about you</a><p class="say" role="status"></p></div>
+</footer>
+<script type="module">
+/* Height of the sun in degrees, then: sky top, sky middle, sky at the ground, the field. */
+const LIGHT = [[-14, [5, 9, 26], [12, 21, 50], [36, 50, 88], [8, 12, 22]], [-6, [19, 28, 66], [66, 60, 112], [206, 116, 96], [20, 20, 34]], [0, [44, 52, 118], [172, 104, 126], [255, 172, 96], [58, 44, 44]], [9, [44, 92, 160], [140, 170, 200], [252, 224, 176], [112, 106, 58]], [28, [34, 96, 170], [112, 168, 214], [222, 236, 238], [98, 122, 66]]];
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k)), css = (c, o = 1) => `rgb(${c.join(' ')}/${o})`, two = (n) => String(Math.floor(n)).padStart(2, '0'), clock = (h) => { const m = Math.round(h * 60); return `${two(m / 60)}:${two(m % 60)}`; };
+for (const s of document.querySelectorAll('.c-foot-horizon')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), x = cv.getContext('2d'), hour = $('.hour'), words = [...s.querySelectorAll('nav a')], { lat, noon, zone } = s.dataset, R = Math.PI / 180; let own = false;
+  for (const a of words) { const w = a.textContent; a.innerHTML = `<b>${w}</b><i aria-hidden="true">${w}</i>`; }
+  const seed = (n) => { let a = n; return () => (a = (a * 16807) % 2147483647) / 2147483647; };
+  const draw = () => {
+    const now = new Date(), part = (o) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: zone }).format(now), [h, m] = part({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number);
+    if (!own) hour.value = h * 60 + m; const t = hour.value / 60;
+    const day = (now - Date.UTC(now.getUTCFullYear(), 0, 1)) / 864e5, tilt = -.4093 * Math.cos(2 * Math.PI * (day + 10) / 365), mid = +noon + (/\+1|BST/.test(part({ timeZoneName: 'short' })) ? 1 : 0), half = Math.acos(Math.max(-1, Math.min(1, -Math.tan(lat * R) * Math.tan(tilt)))) / R / 15, up = mid - half, down = mid + half;
+    const high = (q) => Math.asin(Math.sin(lat * R) * Math.sin(tilt) + Math.cos(lat * R) * Math.cos(tilt) * Math.cos((q - mid) * 15 * R)) / R, alt = high(t);
+    const i = Math.max(0, Math.min(LIGHT.length - 2, LIGHT.findIndex((l) => l[0] > alt) - 1 + (alt >= 28 ? LIGHT.length : 0))), A = LIGHT[i], B = LIGHT[i + 1], k = Math.max(0, Math.min(1, (alt - A[0]) / (B[0] - A[0]))), [top, middle, low, field] = [1, 2, 3, 4].map((n) => mix(A[n], B[n], k));
+    const W = s.clientWidth, H = s.clientHeight, D = Math.min(2, devicePixelRatio), S = s.getBoundingClientRect(); cv.width = W * D; cv.height = H * D; x.scale(D, D);
+    const rows = [...new Set(words.map((a) => Math.round(a.getBoundingClientRect().bottom - S.top)))].sort((a, b) => a - b), line = rows[0];
+    const g = x.createLinearGradient(0, 0, 0, line); g.addColorStop(0, css(top)); g.addColorStop(.58, css(middle)); g.addColorStop(1, css(low)); x.fillStyle = g; x.fillRect(0, 0, W, line + 2);
+    const r = seed(77), dark = Math.max(0, Math.min(1, (-4 - alt) / 8));
+    if (dark) for (let n = 0; n < W / 3; n++) { const a = r(), y = r() ** 1.3 * line * .94, z = .4 + r() ** 5 * 1.2; x.fillStyle = `rgb(255 255 255/${dark * (.25 + a * .7) * (1 - y / line * .7)})`; x.beginPath(); x.arc(r() * W, y, z, 0, 7); x.fill(); }
+    /* What is up: the sun by day; by night the moon in its true shape. */
+    const sun = t > up - .35 && t < down + .35, go = sun ? (t - up) / (down - up) : ((t - down + 24) % 24) / (24 - down + up), sx = W * (.1 + go * .8), rad = Math.max(20, W * .026), room = W < 700 ? line - rad - 10 - ($('.is').getBoundingClientRect().bottom - S.top) : line, sy = line - Math.sin(Math.max(-.12, Math.min(3.26, go * Math.PI))) * Math.min(room, line * (sun ? .22 + .5 * Math.max(0, high(mid)) / 62 : .62));
+    const halo = x.createRadialGradient(sx, sy, 0, sx, sy, W * (sun ? .42 : .2)); halo.addColorStop(0, sun ? 'rgb(255 244 214/.85)' : 'rgb(190 210 255/.26)'); halo.addColorStop(.22, sun ? `rgb(255 214 150/${.42 - Math.min(.24, Math.max(0, alt) / 120)})` : 'rgb(170 196 255/.09)'); halo.addColorStop(1, 'rgb(255 220 180/0)'); x.fillStyle = halo; x.fillRect(0, 0, W, line);
+    if (sun) { x.fillStyle = css(mix([255, 226, 170], [255, 255, 246], Math.min(1, Math.max(0, alt) / 14))); x.beginPath(); x.arc(sx, sy, rad, 0, 7); x.fill(); }
+    else { const age = ((now / 864e5 - 10962.76) / 29.530588) % 1, c = Math.cos(age * 2 * Math.PI), q = age < .5 ? 1 : -1; x.save(); x.translate(sx, sy); x.rotate(.3); x.fillStyle = 'rgb(150 168 214/.34)'; x.beginPath(); x.arc(0, 0, rad, 0, 7); x.fill(); x.fillStyle = '#f3f1e6'; x.beginPath(); x.arc(0, 0, rad, -Math.PI / 2, Math.PI / 2, q < 0); x.ellipse(0, 0, Math.abs(c) * rad, rad, 0, Math.PI / 2, -Math.PI / 2, (c > 0) === (q > 0)); x.fill(); x.clip(); x.fillStyle = 'rgb(120 126 150/.26)'; for (const [a, b, z] of [[-.38, -.3, .3], [-.05, -.42, .2], [.24, -.12, .24], [-.5, .12, .22], [.12, .3, .16]]) { x.beginPath(); x.arc(a * rad, b * rad, z * rad, 0, 7); x.fill(); } x.restore(); }
+    for (let n = 0; n < 9; n++) { const cx = r() * W, cy = line * (.3 + r() * .56), cw = W * (.12 + r() * .24), near = Math.max(0, 1 - Math.abs(cx - sx) / W * 1.5); x.save(); x.translate(cx, cy); x.scale(1, .035 + r() * .03); const c = x.createRadialGradient(0, 0, 0, 0, 0, cw); c.addColorStop(0, css(mix(low, [255, 255, 255], .2), (1 - dark * .82) * (.16 + near * .4))); c.addColorStop(1, css(low, 0)); x.fillStyle = c; x.fillRect(-cw, -cw, cw * 2, cw * 2); x.restore(); }
+    /* Far hills, a wood, then the field, one ridge for every row of words. */
+    for (const [n, h, o] of [[3, .115, .3], [8, .06, .55]]) { x.fillStyle = css(mix(low, field, o)); x.beginPath(); x.moveTo(0, line + 2); for (let q = 0; q <= W; q += 4) x.lineTo(q, line - line * h * (.55 + .3 * Math.sin(q / W * n + n) + .15 * Math.sin(q / W * n * 3.1 + 2))); x.lineTo(W, line + 2); x.fill(); }
+    rows.forEach((y, n) => {
+      const end = rows[n + 1] ?? H, f = x.createLinearGradient(0, y, 0, end), lit = mix(field, low, sun ? .2 : .1); f.addColorStop(0, css(lit)); f.addColorStop(.3, css(field)); f.addColorStop(1, css(mix(field, [0, 0, 0], .62))); x.fillStyle = f; x.fillRect(0, y, W, H - y);
+      for (let q = 0; q < W * 2.4; q++) { const d = r() ** 1.6, gy = y + 1 + d * (end - y), gh = 2 + d * 15, gx = r() * W, near = Math.max(0, 1 - Math.abs(gx - sx) / (W * .5)); x.strokeStyle = r() < .5 ? css(mix(lit, low, near * .5), .5 * (1 - d * .7)) : `rgb(0 0 0/${.12 + d * .2})`; x.lineWidth = .6 + d; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx + (r() - .4) * gh * .5, gy - gh * (d > .02 ? 1 : .6)); x.stroke(); }
+    });
+    /* The words are things: dark against a bright sky, and each throws its shadow away from the light. */
+    const bright = low[0] * .3 + low[1] * .59 + low[2] * .11 > 120; s.style.setProperty('--sh', bright ? '#000' : css(mix(low, [214, 226, 255], .5))); s.style.setProperty('--o', bright ? .62 : .3);
+    for (const a of words) { const b = a.getBoundingClientRect(), far = Math.round(b.bottom - S.top) === line; a.style.setProperty('--w', bright ? css(far ? mix([18, 16, 24], field, .16) : mix(low, [255, 255, 255], .7)) : '#fff'); const dx = b.left - S.left + b.width / 2 - sx; a.style.setProperty('--k', `${-Math.max(-62, Math.min(62, Math.atan2(dx, Math.max(60, b.bottom - S.top - sy) * .9 + 90) / R))}deg`); a.style.setProperty('--l', -Math.max(.7, Math.min(2.6, 2.6 - Math.max(0, line - sy) / line * 2.4))); }
+    $('h2').innerHTML = t < up || t >= down ? `Light again<br>at ${clock(up)}` : `Light until<br>${clock(down)}`;
+    const is = `It is ${clock(t)} at the camp`; $('.is').textContent = `${own ? is.replace('It is', 'Like') : is}, and ${t >= 8 && t < 21 ? 'the kitchen is lit until 21:00' : 'the kitchen is lit from 08:00'}`; $('.now').hidden = !own; hour.setAttribute('aria-valuetext', `${clock(t)}, ${sun ? 'the sun is up' : 'it is dark'}`);
+  };
+  const back = () => { own = false; draw(); }; let due; hour.oninput = () => { own = true; cancelAnimationFrame(due); due = requestAnimationFrame(draw); };
+  hour.onkeydown = (e) => { const by = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15 }[e.key]; if (by) { e.preventDefault(); hour.value = (+hour.value + by + 1440) % 1440; hour.oninput(); } if (e.key === 'Escape') back(); };
+  $('.now').onclick = () => { back(); hour.focus({ preventScroll: true }); };
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) $('.say').textContent = `Opening: ${a.querySelector('b')?.textContent || a.textContent}`; });
+  new ResizeObserver(draw).observe(s); document.fonts.ready.then(draw); setInterval(() => own || draw(), 30000);
+}
+</script>

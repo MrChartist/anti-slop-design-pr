@@ -1,0 +1,77 @@
+<!--
+id: head-profile
+title: Profile with a cut-out portrait
+use: the page of a person, a workshop, a band: who this is, follow, write
+not: a page people only read; a plain title is quicker
+motion: the cover moves slower than the page; on Follow the gap round the portrait is drawn full in 500ms; the letter grows out of its button on a spring
+keys: Tab to Follow and Write, Escape shuts the letter and gives the focus back
+picture: your own two: a dark wide one, and a face or a pair of hands
+-->
+<style>
+/* The bite in the cover is a true hole, so any page shows through. --R is its radius and --k the rounding of the two corners it leaves, both in px without the unit. */
+.c-head-profile{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:41rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.c-head-profile .run{--pad:clamp(18px,5cqi,60px);--R:76;--k:16;--y:0px;--d:calc(sqrt(var(--R)*var(--R) + 2*var(--R)*var(--k))*1px);--x:calc(var(--pad) + var(--R)*1px - 8px);height:100%;overflow:auto;scrollbar-width:none}
+.c-head-profile .run>*{position:relative}
+.c-head-profile .run:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-head-profile .cover{--b:calc(var(--k)*1px);--t:calc(var(--k)*var(--R)/(var(--R) + var(--k))*1px);position:relative;height:15.5rem;overflow:hidden;
+  --m:radial-gradient(circle calc(var(--R)*1px) at var(--x) calc(100% + var(--t)),#0000 calc(100% - .7px),#000) 0 0/100% calc(100% - var(--t)) no-repeat,linear-gradient(#000,#000) 0 100%/calc(var(--x) - var(--d)) calc(var(--b) + 1px) no-repeat,linear-gradient(#000,#000) 100% 100%/calc(100% - var(--x) - var(--d)) calc(var(--b) + 1px) no-repeat,radial-gradient(circle var(--b) at calc(var(--x) - var(--d)) calc(100% - var(--b)),#000 calc(100% - .7px),#0000),radial-gradient(circle var(--b) at calc(var(--x) + var(--d)) calc(100% - var(--b)),#000 calc(100% - .7px),#0000);-webkit-mask:var(--m);mask:var(--m)}
+.c-head-profile .cover img{position:absolute;inset:-4% 0 -10%;width:100%;height:114%;object-fit:cover;translate:0 calc(var(--y)*.4)}
+.c-head-profile .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.4),#0000 40%)}
+.c-head-profile .back{position:absolute;z-index:1;left:calc(var(--pad) - 14px);top:12px;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 8px;border-radius:12px;color:#fff;font-weight:600;text-decoration:none}
+.c-head-profile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-head-profile .face{position:absolute;left:var(--x);top:15.5rem;width:calc(var(--R)*2px - 16px);aspect-ratio:1;translate:-50% -50%}
+.c-head-profile .face img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;border-radius:50%}
+.c-head-profile .face svg{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);rotate:-90deg;stroke:var(--accent);stroke-width:2.6;stroke-dasharray:1.01;stroke-dashoffset:1.01;stroke-linecap:butt;transition:stroke-dashoffset .5s var(--ease-move)}
+.c-head-profile .on .face svg{stroke-dashoffset:0}
+.c-head-profile .who{display:grid;gap:22px;padding:calc(var(--R)*1px + 14px) var(--pad) 0}
+.c-head-profile h2{margin:0;font:var(--display-weight) clamp(2.6rem,8.6cqi,5.6rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-head-profile .who p{margin:12px 0 0;max-width:27rem;color:var(--muted);font-weight:500;font-size:1.0625rem;line-height:1.5;text-wrap:pretty}.c-head-profile .who p b{color:var(--ink);font-weight:600}
+.c-head-profile .do{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-self:start}
+.c-head-profile button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;background:var(--soft);box-shadow:var(--soft-edge);-webkit-tap-highlight-color:transparent;transition:scale .38s var(--spring),box-shadow .18s}
+.c-head-profile button:active{scale:.965;box-shadow:var(--soft-down)}
+.c-head-profile :is(button,a,textarea):focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-head-profile .back:focus-visible{outline-color:#fff}
+.c-head-profile .main{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}.c-head-profile .main:active{box-shadow:var(--dim-down)}
+.c-head-profile .on .follow{background:var(--well);color:var(--ink);box-shadow:var(--well-edge)}
+.c-head-profile .new{margin:30px var(--pad) 40px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.c-head-profile .new p{margin:0;padding-top:16px;border-top:1px solid var(--line);font-weight:500;line-height:1.5}.c-head-profile .new b{display:block;font-weight:600}.c-head-profile .new span{color:var(--muted)}
+.c-head-profile form{position:absolute;z-index:4;right:clamp(10px,3cqi,32px);bottom:clamp(10px,3cqi,32px);box-sizing:border-box;width:min(100% - 20px,25rem);padding:20px;display:grid;gap:14px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-head-profile form[hidden]{display:none}.c-head-profile label{font-weight:600}
+.c-head-profile textarea{box-sizing:border-box;width:100%;height:7.5rem;margin:0;padding:14px 16px;resize:none;border:0;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:500 1.0625rem/1.45 var(--font-body)}
+.c-head-profile .send{display:flex;justify-content:space-between;align-items:center;gap:12px}.c-head-profile .send button:first-child{background:none;box-shadow:none;padding:0 12px;margin-left:-8px}
+.c-head-profile .said{position:absolute;z-index:3;left:50%;bottom:24px;translate:-50% 0;margin:0;padding:14px 22px;border-radius:min(var(--radius-control),99px);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);font-weight:600;white-space:nowrap;transition:opacity .25s,translate .4s var(--spring)}
+.c-head-profile .said:empty{opacity:0;translate:-50% 24px}
+@media (hover:hover){.c-head-profile button:not(.main):hover{box-shadow:var(--soft-over)}}
+@container (min-width:46rem){.c-head-profile .run>*{--R:122;--k:24;--x:calc(100% - var(--pad) - var(--R)*1px + 8px);--d:calc(sqrt(var(--R)*var(--R) + 2*var(--R)*var(--k))*1px)}.c-head-profile .face svg{stroke-width:1.7}.c-head-profile .cover{height:18rem}.c-head-profile .face{top:18rem}
+.c-head-profile .who{grid-template-columns:minmax(0,1fr) auto;gap:40px;padding-top:34px}.c-head-profile .do{width:calc(var(--R)*2px - 16px);grid-template-columns:1fr;margin-top:calc(var(--R)*1px - 22px)}}
+@media (prefers-reduced-motion:reduce){.c-head-profile :is(button,.face svg,.said){transition:none}.c-head-profile .cover img{translate:none}}
+</style>
+<section class="c-head-profile" aria-label="Oxbow Turnery">
+  <div class="run" tabindex="0" role="region" aria-label="The workshop's page">
+    <header>
+      <div class="cover"><img src="pictures/work-2.webp" alt="A woodturner's workshop at night, lit by bench lamps, shavings on the floor"><a class="back" href="#head-profile-all" id="head-profile-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Makers</a></div>
+      <div class="face"><img src="pictures/work-1.webp" alt="Two weathered hands measuring a turned piece of walnut"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.9" pathLength="1"/></svg></div>
+      <div class="who"><div><h2>Oxbow Turnery</h2><p>Bowls, spoons and chair legs, from trees that fell on their own. <b class="fans"></b></p></div>
+        <div class="do"><button class="follow main" type="button" aria-pressed="false">Follow</button><button class="write" type="button" aria-expanded="false">Write</button></div></div>
+    </header>
+    <div class="new"><p><b>On the lathe</b><span>Six ash bowls. Two have cracked, so four.</span></p><p><b>Drying until March</b><span>A walnut from Mill Lane, cut in nine planks.</span></p><p><b>The door is open</b><span>Thursday to Saturday. Knock loudly.</span></p></div>
+  </div>
+  <form hidden aria-label="Write to the workshop"><label for="head-profile-words">What should we make?</label><textarea id="head-profile-words" placeholder="A bowl about this big"></textarea><div class="send"><button class="shut" type="button">Not now</button><button class="main" type="submit">Send it</button></div></form>
+  <p class="said" role="status"></p>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-head-profile')) {
+  const $ = (q) => s.querySelector(q), run = $('.run'), follow = $('.follow'), write = $('.write'), form = $('form'), said = $('.said'), text = $('textarea'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let fans = 318, t;
+  const count = () => { $('.fans').textContent = `${fans} people follow along.`; }; count();
+  run.addEventListener('scroll', () => run.style.setProperty('--y', `${Math.max(0, run.scrollTop)}px`), { passive: true });
+  follow.onclick = () => { const on = run.classList.toggle('on'); follow.setAttribute('aria-pressed', on); follow.textContent = on ? 'Following' : 'Follow'; fans += on ? 1 : -1; count(); };
+  const open = (on) => {
+    write.setAttribute('aria-expanded', on); if (on) form.hidden = false; const a = write.getBoundingClientRect(), b = form.getBoundingClientRect(); form.style.transformOrigin = `${a.left + a.width / 2 - b.left}px ${a.top + a.height / 2 - b.top}px`;
+    const small = { scale: .3, opacity: 0 }, big = { scale: 1, opacity: 1 }; if (!calm.matches) { const m = form.animate(on ? [small, { opacity: 1, offset: .4 }, big] : [big, small], on ? { duration: 420, easing: getComputedStyle(s).getPropertyValue('--spring') || 'ease-out' } : { duration: 180, easing: 'ease-in' }); if (!on) m.onfinish = () => { form.hidden = true; }; } else form.hidden = !on;
+    (on ? text : write).focus({ preventScroll: true });
+  };
+  write.onclick = () => open(form.hidden); $('.shut').onclick = () => open(false);
+  form.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+  form.onsubmit = (e) => { e.preventDefault(); if (!text.value.trim()) return text.focus(); text.value = ''; open(false); said.textContent = 'Sent to the workshop'; clearTimeout(t); t = setTimeout(() => { said.textContent = ''; }, 2600); };
+  $('.back').onclick = (e) => e.preventDefault();
+}
+</script>

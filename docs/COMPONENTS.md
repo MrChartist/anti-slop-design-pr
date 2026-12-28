@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**459 parts in 30 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**502 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -240,6 +240,26 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | H23 | Portrait and huge name |  | finished | `hero-name` |
 | H24 | Bento first screen |  | finished | `hero-bento` |
 
+## AE. Headers
+
+| No. | Part | Kinds and states | Now | Id |
+|---|---|---|---|---|
+| AE1 | Title across the edge of the picture | ink changes at the edge, true minutes to read | finished | `head-article` |
+| AE2 | Picture that folds into a bar | full picture to glass bar, driven by scroll | finished | `head-shrink` |
+| AE3 | Portrait cut into the cover | follow, write | finished | `head-profile` |
+| AE4 | Product on its own colour | four colours, price and stock follow | finished | `head-product` |
+| AE5 | Greeting under the hour's sky | true to the clock, or drag the day | finished | `head-greeting` |
+| AE6 | Question with a large field | answers as you type, chosen, nothing found | finished | `head-search` |
+| AE7 | List whose title counts | filters and orders, the count in words | finished | `head-list` |
+| AE8 | Drawing and photograph, one seam | drag, arrows, press a half | finished | `head-split` |
+| AE9 | Ticket with a stub | torn off, put back, seats left | finished | `head-ticket` |
+| AE10 | Recipe with a turning dish | one to eight people, true amounts | finished | `head-recipe` |
+| AE11 | Pictures that trade places | the pressed one grows into the big one | finished | `head-place` |
+| AE12 | Dashboard that says it in words | today, week, month | finished | `head-dash` |
+| AE13 | Film with letters across it | slow drift, play at full size | finished | `head-film` |
+| AE14 | Index as the header | the row you point at swells | finished | `head-index` |
+| AE15 | Stack of prints beside the title | swipe, press, arrows | finished | `head-stack` |
+
 ## I. Call-to-action parts
 
 | No. | Part | Kinds and states | Now | Id |
@@ -347,6 +367,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | N7 | Footer that is uncovered as the page ends |  | finished | `foot-under` |
 | N8 | Footer with email box |  | finished | `foot-post` |
 | N9 | App footer, one line |  | finished | `foot-app` |
+| N10 | Links on the horizon | day, sunset, night with the true moon | finished | `foot-horizon` |
+| N11 | Curtain that opens on the footer | shut, opening, open | finished | `foot-curtain` |
+| N12 | Model town with the way here | play or drag the walk, true hours | finished | `foot-map` |
+| N13 | Night street with lit windows | a window lights for each link | finished | `foot-night` |
+| N14 | Shelf of things that rock | six things as links | finished | `foot-shelf` |
+| N15 | Till receipt with a stub | printing, torn off | finished | `foot-ticket` |
+| N16 | Page that sinks to the seabed | depth as you scroll, a light in the hand | finished | `foot-sea` |
+| N17 | Hanging letters that swing | pushed, still | finished | `foot-letters` |
+| N18 | Business card on a desk | front, back, tilt | finished | `foot-card` |
+| N19 | Two doors, lean to open | even, left wide, right wide | finished | `foot-two-doors` |
+| N20 | Index of a book | letters, nothing under a letter | finished | `foot-index` |
+| N21 | Flowers through the words | growing, grown | finished | `foot-garden` |
+| N22 | Everything works, ninety days | pick a day, languages, light and dark | finished | `foot-status` |
+| N23 | Round window at the end | open now, next day we open | finished | `foot-goodbye` |
 
 ## O. Backgrounds
 
@@ -457,6 +491,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | T13 | Glass clock over a picture |  | finished | `clock-glass` |
 | T14 | Alarm |  | finished | `clock-alarm` |
 | T15 | Calendar | month, week, day | finished | `cal-month` `cal-week` `cal-day` |
+| T16 | Three worlds round a sun | now, another hour, eclipse | finished | `clock-orbit` |
+| T17 | Hourglass, one grain a second | this hour, your own hour | finished | `clock-sand` |
+| T18 | Three tapes under a glass | now, pulled, three cities | finished | `clock-ribbon` |
+| T19 | Numerals with the sun's shadow | morning, noon, evening, moonlight | finished | `clock-shadow` |
+| T20 | Wall clock with a pendulum | going, stopped, case open | finished | `clock-pendulum` |
+| T21 | The day as one ring | six stretches to bend | finished | `clock-day-ring` |
+| T22 | Twenty-four clocks, one time | the time, 24 cities | finished | `clock-hands-grid` |
+| T23 | Jar that fills in an hour | filling, a band to mark a minute | finished | `clock-water` |
+| T24 | Station clock and next trains | waits at the minute, length of the walk | finished | `clock-train` |
+| T25 | Tonight's moon | tonight, any night of thirty | finished | `clock-moon` |
+| T26 | One gigantic hour | colours with the hour, minute to drag | finished | `clock-type` |
+| T27 | Windows that spell the time | time, date, windows to switch | finished | `clock-city-window` |
+| T28 | Watch with a turning crown | hands, figures, the day | finished | `clock-wrist` |
+| T29 | One line through three skies | now, dragged, next hour that suits all | finished | `clock-meet` |
 
 ## U. Share and social
 

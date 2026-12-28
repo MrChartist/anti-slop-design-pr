@@ -1,0 +1,72 @@
+<!--
+id: head-greeting
+title: Greeting under the sky of the hour
+use: the first page of an app people open many times a day: hello, and what is next
+not: a page for visitors who have nothing planned
+motion: the sun and the sky stand where the hour puts them; drag the day and they follow the finger, 1 to 1
+keys: Tab to the day, arrows move it ten minutes, Home goes to the morning; Enter on Done brings the next thing
+picture: a mountain cut out of its sky, or your own town
+scene: the sky's colours by the hour; they are the sky's own
+-->
+<style>
+.c-head-greeting{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.c-head-greeting .top{--pad:clamp(20px,4.8cqi,56px);position:relative;height:35rem;overflow:hidden;color:#fff;background:linear-gradient(var(--a),var(--b) 62%,var(--c) 84%)}
+.c-head-greeting .stars{position:absolute;inset:0 0 30%;opacity:var(--night);background:radial-gradient(1px 1px at 12% 22%,#fff,#0000),radial-gradient(1.4px 1.4px at 31% 64%,#fff,#0000),radial-gradient(1px 1px at 47% 12%,#fff,#0000),radial-gradient(1.6px 1.6px at 66% 38%,#fff,#0000),radial-gradient(1px 1px at 79% 70%,#fff,#0000),radial-gradient(1.2px 1.2px at 92% 18%,#fff,#0000);background-size:310px 230px,410px 290px,270px 330px,530px 370px,350px 190px,470px 270px;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}
+.c-head-greeting .orb{--rise:54%;position:absolute;left:var(--sx);top:calc(74% - var(--high)*var(--rise));width:clamp(72px,9cqi,104px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:var(--sun);box-shadow:0 0 60px 20px color-mix(in oklab,var(--sun) 46%,#0000),0 0 200px 90px color-mix(in oklab,var(--sun) 30%,#0000)}
+.c-head-greeting .orb.moon{background:radial-gradient(circle at 36% 34%,rgb(0 0 0/.12),#0000 26%),radial-gradient(circle at 62% 60%,rgb(0 0 0/.16),#0000 32%),#fff;box-shadow:0 0 90px 20px rgb(255 255 255/.16);scale:.7}
+.c-head-greeting .hill{position:absolute;left:50%;bottom:-1px;width:max(134%,62rem);translate:-42% 0;filter:brightness(var(--lit)) saturate(var(--sat))}
+.c-head-greeting .hill img{display:block;width:100%;aspect-ratio:3/1.06;object-fit:cover;object-position:50% 0;margin-bottom:-4.6%}
+.c-head-greeting .hill::after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.55))}
+.c-head-greeting .hi{position:absolute;left:var(--pad);top:calc(var(--pad)*.9);right:var(--pad)}
+.c-head-greeting h2{margin:0;font:var(--display-weight) clamp(2.9rem,9.6cqi,6.4rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-head-greeting .day{margin:16px 0 0 2px;font-weight:600;font-size:1.0625rem}
+.c-head-greeting .next{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.5 + 62px);box-sizing:border-box;width:min(100% - var(--pad)*2,23rem);display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:20px 20px 20px 24px;border-radius:var(--r-m);corner-shape:var(--corner);color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-head-greeting .next b{font:var(--display-weight) 1.5rem/1.15 var(--font-display);letter-spacing:-.025em}.c-head-greeting .next span{grid-row:2;font-weight:500}
+.c-head-greeting button{all:unset;box-sizing:border-box;grid-row:1/3;grid-column:2;height:44px;padding:0 20px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:600;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86));box-shadow:0 8px 18px -8px rgb(0 0 0/.6);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .38s var(--spring)}
+.c-head-greeting button:active{scale:.95}.c-head-greeting button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-head-greeting [hidden]{display:none}
+.c-head-greeting .line{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad)*.4);height:48px}
+.c-head-greeting .line::before{content:"";position:absolute;inset:22px 0 auto;height:4px;border-radius:9px;background:linear-gradient(#fff,#fff) 0/calc(var(--t)*100%) no-repeat,rgb(255 255 255/.3)}
+.c-head-greeting .line i{position:absolute;top:19px;width:10px;height:10px;border-radius:50%;translate:-50% 0;background:#fff;box-shadow:0 0 0 3px rgb(0 0 0/.3)}
+.c-head-greeting .line output{position:absolute;left:clamp(34px,var(--t)*100%,100% - 34px);top:4px;translate:-50% 0;padding:0 14px;font:600 1rem/40px var(--font-body);font-variant-numeric:tabular-nums;color:#000;background:#fff;border-radius:min(var(--radius-control),99px);box-shadow:0 6px 16px -4px rgb(0 0 0/.5);pointer-events:none}
+.c-head-greeting input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
+.c-head-greeting .line:has(:focus-visible) output{outline:3px solid #fff;outline-offset:3px}
+.c-head-greeting .now{position:absolute;right:var(--pad);bottom:calc(var(--pad)*.5 + 62px)}
+.c-head-greeting ul{list-style:none;margin:0;padding:14px clamp(20px,4.8cqi,56px) 20px;min-height:104px;box-sizing:content-box}
+.c-head-greeting li{display:grid;grid-template-columns:4.4rem 1fr;height:52px;align-items:center;font-weight:600;font-size:1.0625rem}.c-head-greeting li+li{border-top:1px solid var(--line)}.c-head-greeting li time{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+@container (max-width:44rem){.c-head-greeting .orb{--rise:36%}.c-head-greeting .hill{translate:-52% 0;bottom:74px}.c-head-greeting .top{height:37rem}.c-head-greeting .top::after{content:"";position:absolute;inset:auto 0 0;height:76px;z-index:-1;background:#000}.c-head-greeting .hill::after{bottom:-78px;background:linear-gradient(#0000,rgb(0 0 0/.8) 70%)}.c-head-greeting .now{bottom:auto;top:calc(var(--pad)*.9 + 9.4rem);right:auto;left:var(--pad)}}
+@media (prefers-reduced-motion:reduce){.c-head-greeting button{transition:none}}
+</style>
+<section class="c-head-greeting" aria-label="Today">
+  <header class="top">
+    <div class="stars"></div><div class="orb"></div><div class="hill"><img src="pictures/peak-front.webp" alt="A lone green mountain with steps of rock"></div>
+    <div class="hi"><h2></h2><p class="day"></p></div>
+    <div class="next" role="status"><b></b><span></span><button class="done" type="button">Done</button></div>
+    <button class="now" type="button" hidden>Back to now</button>
+    <div class="line"><input type="range" min="0" max="1430" step="10" aria-label="Time of day"><output></output></div>
+  </header>
+  <ul aria-label="After that"></ul>
+</section>
+<script type="module">
+// hour, then the sky from the top down: three colours as lightness, strength, hue; then how lit the mountain is
+const SKY = [[0, '.15 .045 268', '.2 .055 268', '.28 .06 262', .2], [4.8, '.2 .06 270', '.33 .08 285', '.52 .09 10', .28], [6.6, '.45 .09 258', '.7 .07 40', '.86 .11 62', .7], [9, '.55 .13 250', '.72 .09 238', '.9 .035 225', 1.02], [13, '.5 .145 253', '.68 .115 244', '.88 .045 228', 1.1], [17, '.5 .115 254', '.72 .06 70', '.86 .1 74', .98], [19.2, '.34 .1 285', '.56 .14 15', '.77 .15 52', .6], [21, '.2 .065 275', '.28 .08 290', '.42 .1 350', .3], [24, '.15 .045 268', '.2 .055 268', '.28 .06 262', .2]];
+const DAY = [[450, 'Swim, if it is above 12°'], [555, 'Dentist, Mill Lane'], [750, 'Lunch with Ines'], [900, 'Ring the roofer'], [1125, 'Choir, bring the tall chairs'], [1290, 'Put the bins out']], RISE = 6.1, SET = 19.6;
+const clock = (m) => `${m / 60 | 0}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
+for (const s of document.querySelectorAll('.c-head-greeting')) {
+  const $ = (q) => s.querySelector(q), top = $('.top'), range = $('input'), orb = $('.orb'), done = new Set(), put = (k, v) => top.style.setProperty(k, v), real = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }; let m = real(), own = false;
+  $('.line').insertAdjacentHTML('afterbegin', DAY.map(([t]) => `<i style="left:${t / 14.4}%"></i>`).join(''));
+  const draw = () => {
+    const h = m / 60, i = Math.max(1, SKY.findIndex((k) => k[0] > h)), A = SKY[i - 1], B = SKY[i], f = (h - A[0]) / (B[0] - A[0]), up = h > RISE && h < SET, o = (x) => `oklch(from var(--accent) ${x})`;
+    ['--a', '--b', '--c'].forEach((k, j) => put(k, `color-mix(in oklab,${o(B[j + 1])} ${f * 100}%,${o(A[j + 1])})`)); const lit = A[4] + (B[4] - A[4]) * f; put('--lit', lit); put('--sat', .5 + lit * .5); put('--night', Math.max(0, 1 - lit * 2.4)); put('--t', m / 1440);
+    const d = up ? (h - RISE) / (SET - RISE) : ((h - SET + 24) % 24) / (RISE + 24 - SET), high = Math.sin(d * Math.PI); orb.classList.toggle('moon', !up); put('--sx', `${46 + d * 50}%`); put('--high', high); put('--sun', `color-mix(in oklab,#fff ${Math.min(100, high * 110)}%,${o('.86 .15 66')})`);
+    $('h2').innerHTML = `${h < 5 ? 'Still up' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : h < 22 ? 'Good evening' : 'Good night'},<br>Maren`; if (h < 5) $('h2').append('?');
+    const left = DAY.filter(([t], j) => t + 15 > m && !done.has(j)), n = left[0], by = n && Math.round(n[0] - m), b = $('.next b'), w = n ? n[1] : 'Nothing more today'; if (b.textContent !== w) b.textContent = w;
+    $('.next span').textContent = !n ? 'The evening is yours' : by <= 0 ? `Now, since ${clock(n[0])}` : `${clock(n[0])}, in ${by < 60 ? `${by} minutes` : `${by / 60 | 0} h${by % 60 ? ` ${by % 60}` : ''}`}`; $('.done').hidden = !n; $('.day').textContent = left.length ? `${['', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things', 'Six things'][left.length]} left today` : 'All done';
+    $('ul').innerHTML = left.slice(1, 3).map(([t, x]) => `<li><time>${clock(t)}</time>${x}</li>`).join('') || `<li><time></time>${left.length ? 'Then the day is done' : 'First thing tomorrow: swim, at 7:30'}</li>`;
+    $('output').textContent = clock(m); range.setAttribute('aria-valuetext', clock(m)); if (!own) range.value = m; $('.now').hidden = !own;
+  };
+  range.oninput = () => { own = true; m = +range.value; draw(); };
+  $('.now').onclick = () => { own = false; m = real(); draw(); range.focus(); };
+  $('.done').onclick = () => { const j = DAY.findIndex(([t], k) => t + 15 > m && !done.has(k)); done.add(j); draw(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $('.next b').animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'ease-out' }); };
+  setInterval(() => { if (!own) { m = real(); draw(); } }, 15000); draw();
+}
+</script>
