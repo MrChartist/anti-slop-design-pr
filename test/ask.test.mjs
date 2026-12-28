@@ -46,4 +46,5 @@ test('the checkup finds every planted fault and blames nothing that works', { sk
 test('a form that is sent must be heard where the person is looking', { skip: !browser && 'no browser here' }, async () => {
   const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(new URL('./fixtures/forms.html', import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-forms-')) });
   const said = (part) => r.pages[0].wrong.filter((w) => w.kind === 'form' && w.part === part).map((w) => w.what).join(); assert.match(said('Send it quietly'), /says nothing/); assert.match(said('Send it far'), /off the screen/); assert.equal(said('Send it well'), '');
+  assert.ok(r.pages[0].wrong.some((w) => /on the phone it says only “€95”; on a computer it says “New tyre €95”/.test(w.what)), 'a price that lost its name on the phone');
 });

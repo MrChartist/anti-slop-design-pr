@@ -29468,6 +29468,10 @@ function parts() {
     if (kind === "media") Object.assign(o, { auto: e.autoplay, loud: !e.muted && e.tagName === "VIDEO" || e.tagName === "AUDIO", keys: e.controls, dead: e.error !== null || e.networkState === 3, track: Boolean(e.querySelector("track")), clip: clean2((e.currentSrc || "").split("/").pop()) });
     if (kind === "frame") o.name = clean2(e.title);
     if (kind === "nav") Object.assign(o, { links: [...e.querySelectorAll("a[href]")].map((a) => clean2(a.innerText || a.getAttribute("aria-label"))).filter(Boolean), here: Boolean(e.querySelector("[aria-current]")) });
+    if (o.shown && /^(?:button|link|choice|menu)$/.test(o.kind)) {
+      const said = clean2((e.labels?.[0] || e).innerText), all3 = clean2((e.labels?.[0] || e).textContent);
+      if (said) o.bare = [said, all3, !new RegExp("\\p{L}{3}", "u").test(said) && new RegExp("\\p{L}{3}", "u").test(all3)];
+    }
     out.push(o);
   };
   for (const e of document.body.querySelectorAll("*")) {
@@ -30102,6 +30106,10 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   const wrongLinks = [], todo = [...links.entries()];
   let checked = 0;
   const here = new Map(live.map((s) => [plain2(s.url), s]));
+  for (const s of live) {
+    const [d, m] = s.sizes, had = new Map(d.page.list.filter((x) => x.bare && !x.bare[2]).map((x) => [x.bare[1], x.bare[0]])), lost = m.page.list.filter((x) => x.bare?.[2] && had.has(x.bare[1]));
+    if (lost.length) wrongLinks.push([s, { level: 2, kind: lost[0].kind, part: lost[0].bare[0], what: `on the phone it says only \u201C${lost[0].bare[0]}\u201D; on a computer it says \u201C${had.get(lost[0].bare[1])}\u201D`, fix: "Keep the word that names it, in fewer letters or on a second line.", more: lost.length - 1, sizes: ["phone"] }]);
+  }
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let e; e = todo.shift(); ) {
       const [k2, uses] = e, [s, l] = uses[0], bad = (level, what, fix) => wrongLinks.push([s, { level, kind: "link", part: l.name, what, fix, more: uses.length - 1, sizes: ["desktop", "phone"] }]);

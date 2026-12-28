@@ -95,7 +95,7 @@ Choose by these, then commit:
 
 - **It serves the first use.** Not only the subject: the person, at that moment, with that worry.
 - **Swap test.** Put a competitor's name on it. If nothing breaks, it is a style and not an idea.
-- **It explains.** Finish the sentence: "The bold part shows a stranger that ___". If there is no good ending, choose another.
+- **It explains.** Finish the sentence: "The bold part shows a stranger that ___". If there is no good ending, choose another. A fine object lying beside the headline explains nothing: a drawn pencil lost to a wall of meeting talk that faded until only the decisions were left. Let the thing do the job in front of them.
 - **It is made of something.** Water, engraving, tile, thread, a ledger, a map, drawn with care. If the plan is coloured rectangles with big type, it is the poster.
 - **Not your habit.** If this is the face or colour you would give any subject from this country or trade, it is a reflex. Change it. `antislop log` shows what this project used before.
 
@@ -131,7 +131,10 @@ antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
    - an empty column or half beside something long; a heading stranded over a void
    - something cut by the edge that looks like a mistake
    - a picture cut in half by the bottom of the first screen; anything blank until its animation starts
-   - text running over busy drawing, touching a neighbour, or with a marker parked on its numbers
+   - text running over busy drawing, touching a neighbour, or with a marker parked on its numbers; a chart line that climbs into the next row
+   - a headline longer than three lines on a computer, or a sentence set at headline size
+   - on the phone: a price, dot or icon that lost the word that names it
+   - a form that says “we have you down” when nothing was sent, or answers where nobody is looking
    - an instrument with too many scales at once, or trim that says nothing (metal caps, screws, frames)
    - the weakest section, usually a price chart or a last illustration: remake it or cut it
    - one colour meaning two things

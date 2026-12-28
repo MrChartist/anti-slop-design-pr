@@ -2,5 +2,6 @@
 <form id="quiet"><label>Name<input name="name" autocomplete="name"></label><button>Send it quietly</button></form>
 <form id="far"><label>Name<input name="name" autocomplete="name"></label><button>Send it far</button></form>
 <form id="fine"><label>Name<input name="name" autocomplete="name"></label><button>Send it well</button></form>
+<style>@media(max-width:700px){.tag i{display:none}}</style><button class="tag" type="button" onclick="this.append(' chosen')"><i>New tyre</i> €95</button>
 <div style="height:1500px"></div><p id="out"></p></main>
 <script>quiet.onsubmit=(e)=>e.preventDefault();far.onsubmit=(e)=>{e.preventDefault();document.getElementById('out').textContent='Thank you, it arrived.'};fine.onsubmit=(e)=>{e.preventDefault();fine.outerHTML='<p>Thank you, we ring you tomorrow.</p>'}</script></body></html>

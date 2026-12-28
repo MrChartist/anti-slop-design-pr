@@ -75,6 +75,6 @@ for (const s of document.querySelectorAll('.c-sec-price-shelf')) {
   };
   s.addEventListener('change', show); s.querySelector('form').onsubmit = (e) => { e.preventDefault(); const b = $('.go').textContent; $('.end p').textContent = `Written down: ${b.charAt(0).toLowerCase() + b.slice(1)}. Put the empty jars out, we take them back.`; };
   if (ids > 1) s.querySelectorAll('.per input').forEach((i) => { i.name += ids; });
-  new ResizeObserver(show).observe(s); show();
+  let across = 0; new ResizeObserver(() => { if (s.clientWidth !== across) { across = s.clientWidth; show(); } }).observe(s); show();
 }
 </script>
