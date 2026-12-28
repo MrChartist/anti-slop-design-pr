@@ -49,6 +49,11 @@ test('a form that is sent must be heard where the person is looking', { skip: !b
   assert.ok(r.pages[0].wrong.some((w) => /on the phone it says only “€95”; on a computer it says “New tyre €95”/.test(w.what)), 'a price that lost its name on the phone');
 });
 
+test('a page may not say that something was sent when nothing left it', { skip: !browser && 'no browser here' }, async () => {
+  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), lies = async (f) => (await checkup(new URL(`./fixtures/${f}`, import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-sent-')) })).pages[0].wrong.filter((w) => /nothing left the page/.test(w.what));
+  const [l, h] = await Promise.all([lies('sent.html'), lies('sent-honest.html')]); assert.deepEqual([...new Set(l.map((w) => w.part))].sort(), ['Ask for a cut', 'Ask for a wash']); assert.match(l.find((w) => /wash/.test(w.part)).what, /We have your request/); assert.deepEqual(h, []);
+});
+
 test('photo: finds what matters, where words can stand and how dark it has to be there', async () => {
   const { readPhoto, veilCss } = await import('../skills/anti-slop-design-pro/scripts/lib/photo.mjs');
   // A pale sky with a dark chequered thing at the lower right.

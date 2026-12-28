@@ -37,6 +37,10 @@ test('longer errands that go wrong: paging, taking back, steps, months, sliders,
 test('the same two pages done well are left alone', { skip: !pw && 'no browser here' }, async () => {
   for (const r of await Promise.all([use(`${sense}?right`), use(`${sense}?right`, true), use(`${errand}?right`)])) assert.deepEqual([r.said, r.missed], [[], 0]);
 });
+test('a panel that stays may not run over the words of the next part; cards laid on each other may', { skip: !pw && 'no browser here' }, async () => {
+  const stick = new URL('./fixtures/stick.html', import.meta.url).href, [a, b, c] = await Promise.all([use(stick), use(`${stick}?right`), use(`${stick}?right`, true)]);
+  assert.ok(a.said.some((x) => /it runs over the words of the next part/.test(x)), a.said.join('\n')); assert.deepEqual([b.said, c.said], [[], []]);
+});
 const all = new URL('./fixtures/deep.html', import.meta.url).href, door = new URL('./fixtures/door.html', import.meta.url).href;
 const DEEP = [/1480 comes before 190/, /empties the search field, and the list still shows only 1 of 6/, /whatever they enter here, no figure/, /still hears the old state/, /promises 300 characters and stops taking letters after 120/, /nothing shows when a keyboard is on it/, /after choosing another day it still says \d\d:\d\d/, /refuses “01632 960 227”/, /does not break and runs over/, /everything they had typed is gone/];
 test('a booking walked to its last step, a list sorted and cleared, a sum tried: ten faults, each found', { skip: !pw && 'no browser here' }, async () => {

@@ -80,7 +80,9 @@ export function planText(p) {
 
 const FLOOR = `Always: text at 4.5:1 or better, targets of 44px, a visible keyboard ring, labels on fields, no sideways scrolling at 320px, and still when reduced motion is asked for.
 Use the tokens for every colour, size, space and corner. Class names start with the section's own name, so sections never touch each other.
-Invent no fact, name, quote or number. Something missing? Leave it out and say so.`;
+Invent no fact, name, quote or number. Something missing? Leave it out and say so.
+A form with no address to send to never says “sent” or “thank you, we have it”. It says on the page that it is not connected yet, and gives what does work: the number, the address, a copy of what they wrote.
+What stays while people scroll stays only beside its own subject: put both in a box of their own.`;
 
 const RESEARCH = {
   users: ['Users', 'who comes and what they come to do', '## Users, ## Uses, ## Questions, in order', 'Read what is in the project first. Then reviews, forums and questions that real customers of such places ask. The most important person and the most frequent task come first, then what makes them give up.'],

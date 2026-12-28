@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sent?</title><meta name="viewport" content="width=device-width"></head><body><main><h1>Ask us</h1>
+<form id="honest" novalidate><label>Name<input name="name" autocomplete="name"></label><p role="status"></p><button>Ask for a wash</button></form>
+<form id="mail" action="mailto:hello@example.com" novalidate><label>Name<input name="name" autocomplete="name"></label><p role="status"></p><button>Ask by mail</button></form>
+</main><script>const say=(f,t)=>{f.querySelector('p').textContent=t},on=(f,go)=>f.addEventListener('submit',(e)=>{e.preventDefault();go(f)});on(honest,(f)=>say(f,'Online requests are not connected yet, so nothing was sent. Ring us and we will confirm your request.'));on(mail,(f)=>say(f,'We reply the same day.'));</script></body></html>

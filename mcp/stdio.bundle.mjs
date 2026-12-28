@@ -32478,9 +32478,13 @@ async function sober(phone) {
     for (let q2 = e; q2 && q2 !== document.body; q2 = q2.parentElement) if (/fixed|sticky/.test(css(q2).position)) return q2;
     return null;
   };
-  let covered, slid;
+  let covered, slid, over;
+  const stays = [...(document.querySelector("main") || document.body).querySelectorAll("*")].filter((e) => css(e).position === "sticky" && T3.seen(e) && e.offsetHeight > 60 && e.offsetWidth < innerWidth * 0.7 && !e.closest("nav,header")).slice(0, 6).map((e) => [e, T3.lines(e)]), solid = (from, to) => {
+    for (let q2 = from; q2 && q2 !== to.parentElement; q2 = q2.parentElement) if (Number(css(q2).opacity) > 0.9 && (/^rgb\(/.test(css(q2).backgroundColor) || css(q2).backgroundImage !== "none")) return true;
+    return false;
+  };
   const lines3 = T3.lines(document.querySelector("main") || document.body).filter(([e]) => !fixed(e) && !e.closest("svg,label,button,a,dialog,[aria-hidden=true],select,[class*=sr-only i],[class*=visually i]"));
-  for (let y = 0; y < Math.min(H2, 14e3) && !(covered && slid); y += Math.round(innerHeight * 0.45)) {
+  for (let y = 0; y < Math.min(H2, 14e3) && !(covered && slid && (over || !stays.length)); y += Math.round(innerHeight * 0.45)) {
     scrollTo({ top: y, behavior: "instant" });
     if (!covered) for (const [e, t2] of lines3) {
       const r = document.createRange();
@@ -32504,6 +32508,29 @@ async function sober(phone) {
       }
       if (covered) break;
     }
+    if (!over) for (const [box2, own3] of stays) {
+      const B3 = box2.getBoundingClientRect();
+      if (B3.bottom < 0 || B3.top > innerHeight) continue;
+      const mine = own3.map(([q2]) => q2.getBoundingClientRect()).filter((b) => b.width > 8 && b.bottom > 0 && b.top < innerHeight);
+      if (!mine.length) continue;
+      const hit = lines3.find(([e]) => {
+        if (box2.contains(e) || e.contains(box2)) return false;
+        const b = e.getBoundingClientRect();
+        if (b.width < 16 || b.bottom < 4 || b.top > innerHeight - 4) return false;
+        const m = mine.find((q2) => Math.min(q2.right, b.right) - Math.max(q2.left, b.left) > 14 && Math.min(q2.bottom, b.bottom) - Math.max(q2.top, b.top) > 6);
+        if (!m) return false;
+        const x = (Math.max(m.left, b.left) + Math.min(m.right, b.right)) / 2, yy = Math.max(2, Math.min(innerHeight - 2, (Math.max(m.top, b.top) + Math.min(m.bottom, b.bottom)) / 2)), o = document.elementFromPoint(x, yy);
+        if (!o) return false;
+        let top = e;
+        while (top.parentElement && !top.parentElement.contains(box2)) top = top.parentElement;
+        const lid = box2.contains(o) ? solid(o, box2) : top.contains(o) ? solid(o, top) : true;
+        return !lid || box2.contains(o) && (b.left < B3.left - 12 || b.right > B3.right + 12);
+      });
+      if (hit) {
+        over = [box2, hit[1]];
+        break;
+      }
+    }
     if (!slid && y) for (const a of document.querySelectorAll("header a,header button,nav a,nav button")) {
       const bar = fixed(a);
       if (!bar || !T3.seen(a)) continue;
@@ -32518,6 +32545,7 @@ async function sober(phone) {
   }
   scrollTo({ top: was, behavior: "instant" });
   if (covered) tell(1, covered[0], "reading", `something lies on these words: \u201C${covered[1].slice(0, 44)}\u201D`, "Give both their own room; a negative margin or a fixed height is the usual cause.");
+  if (over) tell(1, over[0], "layout", `while they scroll, it runs over the words of the next part: \u201C${over[1].slice(0, 44)}\u201D`, "It stays as long as its parent element is on the screen; grid rows do not let it go. Put it and what it belongs beside in a box of their own that ends before that part.");
   if (slid) tell(1, slid[0], "nav", `while they scroll, it slides over the bar at the top and covers \u201C${slid[1]}\u201D`, "Give the bar the higher z-index, and let this one stop below it (top: the height of the bar).");
   return out;
 }
@@ -34216,9 +34244,12 @@ function watch() {
 var OPEN = ":popover-open,dialog[open],[role=dialog]:not([hidden]):not([aria-hidden=true]),[role=menu]:not([hidden]),[role=listbox]:not([hidden])";
 var quote = (s) => s ? `\u201C${s}\u201D` : "one without a name";
 async function openPage(browser, url2, size, { scheme = "light", yours, as }) {
-  const c = await browser.newContext({ ...SIZES2[size], colorScheme: scheme, reducedMotion: "reduce", bypassCSP: true, serviceWorkers: "block" }), p = await c.newPage(), said = { threw: /* @__PURE__ */ new Set(), gone: /* @__PURE__ */ new Set() };
-  p.setDefaultTimeout(6e3);
   let first = true;
+  const c = await browser.newContext({ ...SIZES2[size], colorScheme: scheme, reducedMotion: "reduce", bypassCSP: true, serviceWorkers: "block" }), p = await c.newPage(), said = { threw: /* @__PURE__ */ new Set(), gone: /* @__PURE__ */ new Set(), asked: 0 };
+  p.on("request", (q2) => {
+    if (!first && /^(?:document|xhr|fetch|websocket|eventsource|ping|other)$/.test(q2.resourceType()) && !/^(?:data|blob):/.test(q2.url())) said.asked++;
+  });
+  p.setDefaultTimeout(6e3);
   p.on("pageerror", (e) => said.threw.add(e.message.split("\n")[0].slice(0, 160)));
   p.on("dialog", (d) => d.dismiss().catch(() => {
   }));
@@ -34298,6 +34329,17 @@ var hearIt = ([i, was]) => {
     const b = q2.getBoundingClientRect();
     return b.top > -8 && Math.min(b.bottom, b.top + 40) <= innerHeight + 140;
   }) ? "here" : "away";
+};
+var CLAIM = String.raw`\b(?:we(?:[’']ve| have)(?: got| received)? your (?:\w+ ){0,2}(?:request|message|order|booking|details|enquiry|inquiry|application)|(?:request|message|order|booking|enquiry|inquiry|application|form)(?: has been| was| is)? (?:sent|received|placed|confirmed|on its way)|(?:you[’']re|you are|it[’']s|it is|all) booked|sent[.!]|(?:thanks|thank you)\b[^.!]{0,40}[.!] ?we|we(?:[’']ll| will)? (?:text|email|e-mail|ring|call|write|reply|get back|be in touch|confirm)\b)`;
+var HONEST = String.raw`nothing (?:is|was|has been|will be|gets|leaves)|not (?:yet |really |actually )?(?:connected|joined up|sent|live|open yet)|(?:is|are|was)n[’']t (?:yet |really )?(?:connected|sent|live)|(?:only|just) (?:a |an )?(?:demo|sample|preview|example|sketch)|no \w+ (?:is|was|has been|will be) (?:sent|placed|charged)`;
+var claimIt = ([was, claim2, honest]) => {
+  const see = (q2) => q2.checkVisibility({ opacityProperty: true, visibilityProperty: true }), before = new Set(was), C = new RegExp(claim2, "i");
+  if (new RegExp(honest, "i").test(document.body.innerText)) return null;
+  for (const q2 of document.querySelectorAll("body *")) if ([...q2.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && see(q2) && !/^(?:LABEL|BUTTON|SCRIPT|STYLE)$/.test(q2.tagName)) {
+    const w2 = q2.textContent.replace(/\s+/g, " ").trim();
+    if (!before.has(q2.textContent.trim()) && C.test(w2)) return w2.slice(0, 90);
+  }
+  return null;
 };
 var rowActs = () => {
   const clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim(), see = (e) => e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && e.getBoundingClientRect().width > 0, m = /* @__PURE__ */ new Map();
@@ -34648,10 +34690,24 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         for (const x of forms) {
           const now = list3.find((y) => y.kind === "form" && y.sig === x.sig && y.nth === x.nth && y.shown);
           if (!now) continue;
-          const sent = await at5(now).evaluate(sendIt).catch(() => null);
+          const quiet2 = said.asked, mail = await at5(now).evaluate((e) => /^(?:mailto|sms|tel):/.test(e.action || "")).catch(() => false), sent = await at5(now).evaluate(sendIt).catch(() => null);
           if (!sent) continue;
           await p.waitForTimeout(700);
+          const lie2 = async () => {
+            let w2 = await p.evaluate(claimIt, [sent.words, CLAIM, HONEST]).catch(() => null);
+            if (!w2 && said.asked === quiet2 && await at5(now).evaluate(sendIt).catch(() => null)) {
+              await p.waitForTimeout(700);
+              w2 = await p.evaluate(claimIt, [sent.words, CLAIM, HONEST]).catch(() => null);
+            }
+            return w2 && said.asked === quiet2 && !mail ? w2 : null;
+          };
           const heard = await p.evaluate(hearIt, [now.i, sent.words]).catch(() => "here");
+          const told = await lie2();
+          if (told) {
+            ok2.form = Math.max(0, (ok2.form || 0) - 1);
+            await say(1, { ...now, name: sent.button || x.name }, `it says \u201C${told}\u201D, but nothing left the page`, "Connect the form. Until then say plainly that it is not connected, keep what they wrote, and offer what works today: a number to ring, an address to write to, their words to copy.");
+            continue;
+          }
           if (heard === "here") continue;
           ok2.form = Math.max(0, (ok2.form || 0) - 1);
           if (heard === "nothing") await say(2, { ...now, name: sent.button || x.name }, "filled in and sent, it says nothing", "Say that it arrived and what happens next, in place of the button.");
