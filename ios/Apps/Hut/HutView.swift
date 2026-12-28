@@ -55,7 +55,7 @@ struct HutView: View {
             }
             .navigationTitle("Is this right?").toolbarTitleDisplayMode(.inline)
         }
-        .presentationDetents([.fraction(0.68), .large])
+        .presentationDetents([.fraction(0.68), .large]).presentationBackground(.thickMaterial)
     }
 
     private func prepare() {

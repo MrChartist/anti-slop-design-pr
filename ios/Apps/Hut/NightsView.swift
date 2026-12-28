@@ -46,6 +46,6 @@ struct NightsView: View {
             Text("Kept on this iPhone. It shows without a signal.").foregroundStyle(.secondary).padding(.top, 4)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 24).frame(maxWidth: .infinity, alignment: .leading).presentationDetents([.height(340), .large]).presentationDragIndicator(.visible)
+        .padding(.horizontal, 24).frame(maxWidth: .infinity, alignment: .leading).presentationDetents([.height(340), .large]).presentationBackground(.thickMaterial).presentationDragIndicator(.visible)
     }
 }

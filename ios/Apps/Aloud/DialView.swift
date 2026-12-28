@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The whole screen is the dial. Drag up or down anywhere; a press anywhere plays or stops.
+/// The whole screen is the dial, so nobody has to look for a button: drag up or down anywhere, press anywhere to play or stop.
 struct DialView: View {
     @Environment(Radio.self) private var radio
     @Environment(\.accessibilityReduceMotion) private var calm
