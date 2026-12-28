@@ -114,7 +114,7 @@ struct PageView: View {
     private var typeSheet: some View {
         VStack(alignment: .leading, spacing: 24) {
             Slider(value: $size, in: 15...34, step: 1) { Text("Size of the text") } minimumValueLabel: { Text("A").font(.system(size: 15, design: .serif)) } maximumValueLabel: { Text("A").font(.system(size: 30, design: .serif)) }.sensoryFeedback(.selection, trigger: size)
-            HStack(spacing: 12) { ForEach(Light.allCases) { l in Button { withAnimation { chosen = l } } label: { Text(l.rawValue).font(.system(.headline, design: .serif)).foregroundStyle(l.ink).frame(maxWidth: .infinity, minHeight: 72).background(l.paper, in: .rect(cornerRadius: 18)).overlay { RoundedRectangle(cornerRadius: 18).strokeBorder(light == l ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator), lineWidth: light == l ? 3 : 1) } }.buttonStyle(.plain).accessibilityAddTraits(light == l ? .isSelected : []) } }
+            HStack(spacing: 12) { ForEach(Light.allCases) { l in Button { withAnimation { chosen = l } } label: { Text(l.rawValue) }.buttonStyle(Paper(light: l, on: light == l)).accessibilityAddTraits(light == l ? .isSelected : []) } }
         }
         .padding(24).presentationDetents([.height(230)]).presentationBackgroundInteraction(.enabled)
     }
@@ -122,6 +122,16 @@ struct PageView: View {
     private func line(_ at: Place) -> String { text.indices.contains(at.p) && text[at.p].indices.contains(at.s) ? String(text[at.p][at.s]).trimmingCharacters(in: .whitespaces) : "" }
     private func flip() { picked = nil; withAnimation(calm ? nil : .smooth(duration: 0.55)) { back.toggle() } }
     private func go(_ p: Int) { withAnimation(calm ? nil : .smooth) { spot.scrollTo(id: p, anchor: .center) } }
+}
+
+/// A sheet of the paper itself, to choose by looking.
+struct Paper: ButtonStyle {
+    let light: Light, on: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.system(.headline, design: .serif)).foregroundStyle(light.ink).frame(maxWidth: .infinity, minHeight: 72)
+            .background { RoundedRectangle(cornerRadius: 18).fill(light.paper).strokeBorder(on ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator), lineWidth: on ? 3 : 1) }
+            .contentShape(.rect).scaleEffect(configuration.isPressed ? 0.95 : 1).animation(.snappy(duration: 0.2), value: configuration.isPressed)
+    }
 }
 
 nonisolated struct Wanted: LayoutValueKey { static let defaultValue = 0.0 }

@@ -4,12 +4,10 @@
 set -eo pipefail; cd "$(dirname "$0")"; OUT="$1"; shift; mkdir -p "$OUT"; APPS="${*:-$(ls Apps)}"
 # Read the code first: a mistake shows in a minute, before the simulator has even started
 T=$SECONDS; BAD=0; SAID=$(mktemp -d); SDK=$(xcrun -sdk iphonesimulator --show-sdk-path)
-if [ "$ALREADY_READ" != 1 ]; then
   read_app() { xcrun swiftc -typecheck -sdk "$SDK" -swift-version 6 -default-isolation MainActor -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -target "$(uname -m)-apple-ios26.0-simulator" Kit/*.swift Apps/$1/*.swift > "$SAID/$1" 2>&1 || touch "$SAID/$1.bad"; }
   for A in $APPS; do while [ "$(jobs -rp | wc -l)" -ge 3 ]; do sleep 0.3; done; read_app $A & done; wait
   for A in $APPS; do echo "$A: $([ -e "$SAID/$A.bad" ] && echo WRONG || echo right)"; grep -hE '^/.*(error|warning):|^Apps.*(error|warning):|^Kit.*(error|warning):' "$SAID/$A" | sort -u | head -60 || true; [ -e "$SAID/$A.bad" ] && BAD=1 || true; done
   echo "read in $((SECONDS-T)) s"; [ $BAD = 0 ] || exit 1
-fi
 [ "$READ_ONLY" = 1 ] && exit 0
 DEV=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys

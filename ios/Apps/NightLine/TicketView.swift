@@ -36,7 +36,7 @@ struct TicketView: View {
             }
             .padding(28).frame(maxWidth: .infinity).background(.white)
         }
-        .clipShape(TicketCut(at: 230, radius: 13)).shadow(color: .black.opacity(0.18), radius: 22, y: 12)
+        .clipShape(TicketCut(at: 230, radius: 13))
         .padding(.horizontal, 20).padding(.top, 8)
         .accessibilityElement(children: .contain)
     }
@@ -59,7 +59,7 @@ struct TicketView: View {
             }
             .padding(24).frame(maxWidth: .infinity, alignment: .leading).background(Color(.secondarySystemGroupedBackground))
         }
-        .clipShape(TicketCut(at: 230, radius: 13)).shadow(color: .black.opacity(0.18), radius: 22, y: 12)
+        .clipShape(TicketCut(at: 230, radius: 13))
         .padding(.horizontal, 20).padding(.top, 8)
         .confirmationDialog("This is a sample. No money moves.", isPresented: $asking, titleVisibility: .visible) { Button("Make the ticket") { withAnimation(calm ? nil : .smooth) { night.ticketUntil = currentTime() + 3600 } } }
         .sensoryFeedback(.success, trigger: night.ticketUntil)
