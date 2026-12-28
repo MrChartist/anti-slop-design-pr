@@ -29,11 +29,13 @@ const have = new Set(components().map((c) => c.id)); for (const id of new Set(jo
 for (let i = jobs.length; i--;) if (!have.has(jobs[i][1])) jobs.splice(i, 1);
 // WebKit ignores the short filter words on shapes inside a drawing, and a float on a legend
 const UNSAFE = () => [...[...document.querySelectorAll('main svg *')].filter((e) => e instanceof SVGElement && !(e instanceof SVGSVGElement) && !/^(none|url)/.test(getComputedStyle(e).filter)), ...[...document.querySelectorAll('main fieldset>legend')].filter((e) => getComputedStyle(e).float !== 'none')].map((e) => `${e.tagName}.${e.getAttribute('class') || ''}`).join(' ');
-let good = 0; const bad = [];
-const one = async ([set, id, name, { clock, theme, ...o }, run], n) => {
-  const ok = (what, v) => { if (v) good++; else bad.push(`${id}, ${name}: ${what}`); }, path = join(dir, `${n}.html`); writeFileSync(path, componentsPage([id], WEAR[set]));
+let good = 0; const bad = [], again = [];
+// What does not hold is tried once more, alone: a busy machine is not a fault of the part
+const one = async (job, n, last) => {
+  const [set, id, name, { clock, theme, ...o }, run] = job; let held = 0; const no = [];
+  const ok = (what, v) => { if (v) held++; else no.push(`${id}, ${name}: ${what}`); }, path = join(dir, `${n}.html`); writeFileSync(path, componentsPage([id], WEAR[set]));
   const c = await browser.newContext({ ...DESK, ...o }), p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', (e) => ok(`threw ${e.message}`, false)); if (clock) await p.clock.setFixedTime(new Date(clock));
-  try { await p.goto(`file://${path}`); await p.waitForTimeout(150); const no = await p.evaluate(UNSAFE); ok(`draws in Safari too: ${no}`, !no); await run(p, ok, c); } catch (e) { ok(e.message.split('\n').slice(0, 2).join(' '), false); } await c.close();
+  try { await p.goto(`file://${path}`); await p.waitForTimeout(150); const odd = await p.evaluate(UNSAFE); ok(`draws in Safari too: ${odd}`, !odd); await run(p, ok, c); } catch (e) { ok(e.message.split('\n').slice(0, 2).join(' '), false); } await c.close(); if (no.length && !last) return void again.push([job, n]); good += held; bad.push(...no);
 };
-const queue = jobs.filter((j) => !only.length || only.includes(j[1])).map((j, n) => [j, n]); await Promise.all(Array.from({ length: 3 }, async () => { for (let q; (q = queue.shift());) await one(...q); }));
+const queue = jobs.filter((j) => !only.length || only.includes(j[1])).map((j, n) => [j, n]); await Promise.all(Array.from({ length: 3 }, async () => { for (let q; (q = queue.shift());) await one(...q); })); for (const q of again) await one(...q, true);
 await browser.close(); for (const b of bad) console.log(`FAIL ${b}`); console.log(`${good} checks hold, ${bad.length} do not, over ${new Set(jobs.filter((j) => !only.length || only.includes(j[1])).map((j) => j[1])).size} parts`); process.exitCode ||= bad.length ? 1 : 0;

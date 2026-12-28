@@ -34443,36 +34443,39 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
       }
     });
     await part(async () => {
-      const c = await p.evaluate(() => {
-        const T3 = window.__t, l = [...document.querySelectorAll("main select,main input[type=radio],main input[type=checkbox]")].filter((q2) => !q2.closest("dialog,[role=search]") && (T3.seen(q2) || q2.labels?.[0] && T3.seen(q2.labels[0])));
-        T3.key = (q2) => q2.name || q2.id;
-        const names2 = [...new Set(l.map(T3.key).filter(Boolean))].slice(0, 6), done = [];
-        const s0 = T3.store();
-        for (const n of names2) {
-          const k2 = l.filter((q3) => T3.key(q3) === n), q2 = k2[0];
-          if (q2.type === "radio") k2.filter((x) => !x.checked).pop()?.click();
-          else if (q2.type === "checkbox") q2.click();
-          else {
-            const o = [...q2.options].filter((x) => !x.selected && !x.disabled && x.value).pop();
-            if (o) T3.set(q2, o.value);
+      for (let turn = 0; turn < 3; turn++) {
+        const c = await p.evaluate(() => {
+          const T3 = window.__t, l = [...document.querySelectorAll("main select,main input[type=radio],main input[type=checkbox]")].filter((q2) => !q2.closest("dialog,[role=search]") && (T3.seen(q2) || q2.labels?.[0] && T3.seen(q2.labels[0])));
+          T3.key = (q2) => q2.name || q2.id;
+          const names2 = [...new Set(l.map(T3.key).filter(Boolean))].slice(0, 6), done = [];
+          const s0 = T3.store();
+          for (const n of names2) {
+            const k2 = l.filter((q3) => T3.key(q3) === n), q2 = k2[0];
+            if (q2.type === "radio") k2.filter((x) => !x.checked).pop()?.click();
+            else if (q2.type === "checkbox") q2.click();
+            else {
+              const o = [...q2.options].filter((x) => !x.selected && !x.disabled && x.value).pop();
+              if (o) T3.set(q2, o.value);
+            }
+            done.push([n, T3.val(n), T3.name(q2.closest("fieldset")?.querySelector("legend") || q2)]);
           }
-          done.push([n, T3.val(n), T3.name(q2.closest("fieldset")?.querySelector("legend") || q2)]);
+          const f3 = l[0]?.closest("form"), b = f3 && T3.send(f3);
+          return done.length ? { done, s0, send: b ? T3.mark(b).i : null } : null;
+        });
+        if (!c) return;
+        if (c.send) await tap(c.send);
+        await wait(700 + turn * 900);
+        const s1 = await p.evaluate(() => window.__t.store());
+        if (s1 === c.s0) return;
+        await load();
+        await p.evaluate(kit);
+        if (await p.evaluate(() => window.__t.store()) === c.s0) continue;
+        const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept5 = c.done.length - lost.length;
+        for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept5 > 0) {
+          const x = await p.evaluate((n2) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`), "choice"), n);
+          await say(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
         }
-        const f3 = l[0]?.closest("form"), b = f3 && T3.send(f3);
-        return done.length ? { done, s0, send: b ? T3.mark(b).i : null } : null;
-      });
-      if (!c) return;
-      if (c.send) await tap(c.send);
-      await wait(700);
-      const s1 = await p.evaluate(() => window.__t.store());
-      if (s1 === c.s0) return;
-      await load();
-      await p.evaluate(kit);
-      if (await p.evaluate(() => window.__t.store()) === c.s0) return;
-      const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept5 = c.done.length - lost.length;
-      for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept5 > 0) {
-        const x = await p.evaluate((n2) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`), "choice"), n);
-        await say(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
+        return;
       }
     });
     await truth({ p, part, say, phone, tap, sel, wait });
