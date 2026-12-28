@@ -5,7 +5,7 @@ import { basename, dirname, join } from 'node:path';
 import { components } from './components.mjs';
 
 export const OUTLINE = '.antislop/outline.md';
-const KEYS = ['says', 'does', 'looks', 'part', 'states', 'file', 'state'];
+const KEYS = ['says', 'does', 'looks', 'shows', 'part', 'states', 'file', 'state'];
 const at = (cwd) => join(cwd, OUTLINE), NAME = /^[a-z0-9][\w-]*\/[a-z0-9][\w-]*$/;
 const strip = (t) => t.replace(/<!--[\s\S]*?-->/g, '');
 
@@ -17,7 +17,7 @@ export function readPlan(cwd = process.cwd()) {
     const top = /^#\s+(?:Outline:\s*)?(.+)$/.exec(l), head = /^##\s+(\S+)\s*(.*)$/.exec(l), line = /^([a-z]+):\s*(.*)$/i.exec(l);
     if (top) p.subject = top[1].trim();
     else if (head) p.parts.push(now = { name: head[1].toLowerCase(), title: head[2].trim() });
-    else if (line && !now && ['idea', 'tokens', 'must'].includes(line[1].toLowerCase())) p[line[1].toLowerCase()] = line[2].trim();
+    else if (line && !now && ['idea', 'tokens', 'must', 'everyone'].includes(line[1].toLowerCase())) p[line[1].toLowerCase()] = line[2].trim();
     else if (line && now && KEYS.includes(line[1].toLowerCase())) now[line[1].toLowerCase()] = line[2].trim();
     else if (l.trim() && !now) p.notes += `${l.trim()}\n`; // what the chief wants every builder to know
     else if (l.trim() && now) now.more = `${now.more || ''}${l.trim()}\n`;
@@ -26,10 +26,19 @@ export function readPlan(cwd = process.cwd()) {
   return p;
 }
 
+const COMMON = new Set('with that this from they them their there what when where which each every other into onto over under above below beside between your yours ours page screen first shows show showing picture idea same like than then have has will become becomes stands stand four three five seven large small big line side'.split(' '));
+const meat = (t) => new Set((t.toLowerCase().match(/\p{L}{4,}/gu) || []).filter((w) => !COMMON.has(w)).map((w) => w.replace(/(?:ing|ed|es|s)$/, '')));
+/** The words two ideas share, when they share so much that they are one idea. Otherwise ''. */
+export function sameIdea(a, b) { const x = meat(a), y = meat(b), both = [...y].filter((w) => x.has(w)); return both.length >= 2 && both.length >= Math.min(x.size, y.size) * .5 ? both.join(', ') : ''; }
+
 /** What is wrong with the outline itself, before anybody builds from it. */
 export function planFaults(p) {
   const out = [], seen = new Set(), files = new Set(), ids = new Set(components().map((c) => c.id));
   if (!p.idea) out.push('There is no idea yet: one line under the title, “idea: …”.');
+  if (p.everyone === '') out.push('“everyone:” is empty: which picture would every other maker of this page draw first? Write it down, so that ours is another one.');
+  else if (p.everyone && p.idea && sameIdea(p.idea, p.everyone)) out.push(`The idea is the picture everyone draws (${sameIdea(p.idea, p.everyone)}). Of five makers who got one brief, four drew that; the one who did not came first. Take another thing out of this world.`);
+  const bare = p.everyone === undefined || !p.idea ? [] : p.parts.filter((s) => !s.shows && !s.name.startsWith('all/'));
+  if (bare.length) out.push(`Where does the idea show in ${bare.map((s) => s.name).join(', ')}? One line, “shows: …”, or “shows: quiet, on purpose”. After the first screen most pages fall back to ordinary cards.`);
   if (p.must === '') out.push('“must:” is empty: what must everybody be able to do here? A trading desk without a way to open a trade is not one.');
   for (const s of p.parts) {
     if (!NAME.test(s.name)) out.push(`“${s.name}” is not a name. Page and place, like home/prices.`);
@@ -45,14 +54,16 @@ export function planFaults(p) {
 export function startPlan(subject, pages, kind, cwd = process.cwd()) {
   if (existsSync(at(cwd))) return false;
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter((w) => w.length > 2 && !/^(?:what|does|this|that|the|and|for|you|how|are|did|with|much|many|can|has|have|when|where|which|who|into)$/.test(w)).slice(0, 2).join('-') || 'more';
-  const one = (name, title, says, part = '') => `## ${name}  ${title}\nsays: ${says}\ndoes:\npart: ${part}\nstates:\n`;
+  const one = (name, title, says, part = '') => `## ${name}  ${title}\nsays: ${says}\ndoes:\npart: ${part}\nshows:\nstates:\n`;
   const body = pages.flatMap((page, i) => i ? [one(`${page}/first`, 'What this page is for', '')] : [one(`${page}/first`, 'The first screen', kind ? kind.first : ''), ...(kind?.asks.slice(1) ?? []).map((q) => one(`${page}/${slug(q)}`, q, ''))]);
   const t = `# Outline: ${subject}
 
+everyone:
 idea:
 must:
 tokens: .antislop/tokens.css
 
+<!-- everyone: the picture every other maker of this page would draw first (for a dog groomer: dogs in a row, small to giant). It is taken. idea: another one, out of this world, that can carry the whole page. -->
 <!-- must: the five or six things everybody who uses such a thing has to be able to do, separated by “;”. Each needs a section that does it. -->
 
 <!-- Here, as plain lines and not inside a comment: what every builder must know. What each colour means, the sums and names already shared, the example data used everywhere, what the client has not supplied. Every brief repeats it. -->
@@ -61,6 +72,7 @@ tokens: .antislop/tokens.css
 says    the facts, in the order a stranger needs them, only true ones
 does    what people can do there, and what changes when they do
 looks   the picture or form, only where the idea needs saying
+shows   how the material of the idea is there: a heading, a list, the form, the edge between two grounds. Or “quiet, on purpose”
 part    a finished part to start from (antislop component find "price list"), or “own”
 states  empty, full, wrong, slow, closed: those this section can be in
 Sections whose name starts with all/ stand on every page. Delete, merge and reorder freely: a page of four good sections beats one of nine. -->
@@ -82,15 +94,16 @@ export function planText(p) {
     open.length ? `${open.length} of ${p.parts.length} still to build. Brief for one: antislop plan give ${open[0].name}   for a whole page: antislop plan give ${pagesOf(p)[0] || 'home'}` : unseen.length ? `All built. Join them (antislop plan join), look, then: antislop plan ok ${unseen[0].name}` : 'All built and looked at. Now the whole site: antislop checkup'].join('\n');
 }
 
-const FLOOR = `Always: text at 4.5:1 or better, targets of 44px, a visible keyboard ring, labels on fields, no sideways scrolling at 320px, and still when reduced motion is asked for.
-Use the tokens for every colour, size, space and corner. Class names start with the section's own name, so sections never touch each other.
-Invent no fact, name, quote or number. Something missing? Leave it out and say so.
-A form with no address to send to never says “sent” or “thank you, we have it”. The answer to the press says so and gives what does work: the number, the address, a copy of what they wrote. No box above the form saying it is switched off: that looks broken to a customer before they begin. What the owner still has to decide or connect goes in your report to them, never on the page as “to confirm”.
-Words and pictures agree: the thing named under a picture is the thing in it. A thing people must judge by eye is shown as it looks, not as an outline.
-The main picture is understood without a key. If it needs more than three entries explained, change the form or write the word on the thing itself. The new idea sits on the thing people came for, not in a panel beside it.
-A list to choose from stands best first, with the reason, never by alphabet.
-No page of boxes: nothing gets a border, a panel or a thin rule only to hold or separate it. What opens, opens where it is. And professional: every shape made of data can be read off exactly, few colours with one meaning each, still until something changes.
-What stays while people scroll stays only beside its own subject: put both in a box of their own.`;
+const FLOOR = `Always: text 4.5:1 or better, targets 44px, a visible keyboard ring, labels on fields, no sideways scrolling at 320px, still when reduced motion is asked for.
+Tokens for every colour, size, space and corner. Class names start with the section's own name.
+Invent no fact, name, quote or number. Missing? Leave it out and say so in your report, never on the page as “to confirm”.
+A form with no address to send to never says “sent”. The answer to the press says so and gives what does work: the number, a copy of what they wrote. No box above it saying it is switched off. After a wrong send: a list of what to mend, each a link to its field, and the reason at the field.
+Words and pictures agree. What is for sale looks like the thing itself, its cloth and its light, never a white outline.
+The main picture needs no key: more than three entries, change the form. The new idea sits on what people came for, not in a panel beside it.
+Where a choice has an answer (price, time, whether it fits), the largest words are that answer and rewrite themselves with it.
+One thing asks for attention, in a colour nothing else has. What compares comes at one press. A list to choose from stands best first, with the reason.
+No page of boxes: no border, panel or thin rule only to hold or separate. What opens, opens where it is. Professional: every shape made of data can be read off exactly, still until something changes.
+At 1440 by 900 nothing is cut through the middle at the lower edge. What stays while people scroll stays only beside its own subject.`;
 
 const RESEARCH = {
   users: ['Users', 'who comes and what they come to do', '## Users, ## Uses, ## Must do, ## Questions, in order', 'Read what is in the project first. Then reviews, forums and questions that real customers of such places ask. The most important person and the most frequent task come first, then what makes them give up. Must do: the five or six things every product of this kind lets people do, so that without one of them it is not that kind of product (a trading desk: open a trade).'],
@@ -115,7 +128,7 @@ export function giveText(p, what, { subject = p?.subject, brief = '', cwd = proc
   const first = pagesOf(p)[0] === a, whole = p.parts.filter((s) => s.name.startsWith(`${a}/`) || (first && s.name.startsWith('all/'))), mine = b ? p.parts.filter((s) => s.name === `${a}/${b}`) : whole.filter((s) => !s.built).length ? whole.filter((s) => !s.built) : whole; // a page: what is still open of it, and with the first page what stands on all of them
   if (!mine.length) throw new Error(`Nothing in the outline is called “${what}”. There are: ${p.parts.map((s) => s.name).join(', ')}.`);
   const all = components(), tokens = p.tokens && existsSync(join(cwd, p.tokens)) ? [...new Set([...readFileSync(join(cwd, p.tokens), 'utf8').matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))] : [];
-  const slice = (s) => [`${s.name}  ${s.title}`, ...['says', 'does', 'looks', 'states'].filter((k) => s[k]).map((k) => `  ${k.padEnd(7)}${s[k]}`), ...(s.more ? s.more.trim().split('\n').map((l) => `  ${l}`) : []), ...(s.part || '').split(/[,\s]+/).map((id) => all.find((c) => c.id === id)).filter(Boolean).map((c) => `  start  from antislop component ${c.id} (${c.title}). Keep its behaviour and keys; the content and the arrangement are yours`), `  file   ${s.file}`].join('\n');
+  const slice = (s) => [`${s.name}  ${s.title}`, ...['says', 'does', 'looks', 'shows', 'states'].filter((k) => s[k]).map((k) => `  ${k.padEnd(7)}${s[k]}`), ...(s.more ? s.more.trim().split('\n').map((l) => `  ${l}`) : []), ...(s.part || '').split(/[,\s]+/).map((id) => all.find((c) => c.id === id)).filter(Boolean).map((c) => `  start  from antislop component ${c.id} (${c.title}). Keep its behaviour and keys; the content and the arrangement are yours`), `  file   ${s.file}`].join('\n');
   const near = p.parts.filter((s) => !mine.includes(s) && (s.name.startsWith('all/') || s.name.startsWith(`${a}/`)));
   return [`You build ${mine.length > 1 ? `these ${mine.length} sections, one after the other` : 'this one section'} of: ${p.subject}.`, p.idea && `The idea of the whole: ${p.idea}`, p.notes && `\nFrom the chief:\n${p.notes.trim()}`, '', mine.map(slice).join('\n\n'), '',
     near.length ? `Beside it, not yours, so do not repeat or change them: ${near.map((s) => `${s.name} (${s.title || s.says})`).join('; ')}.` : '',

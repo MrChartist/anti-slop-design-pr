@@ -42,6 +42,14 @@ test('an outline names every section by its place, and says what is wrong with i
   put(d, '.antislop/outline.md', OUT); assert.deepEqual(planFaults(readPlan(d)), []);
 });
 
+test('the picture everyone draws is taken, and the idea shows in every section', () => {
+  const d = folder(), want = (e, idea, shows = '') => { put(d, '.antislop/outline.md', OUT.replace(/idea:.*/, `everyone: ${e}\nidea: ${idea}`).replaceAll('says:', `shows: ${shows}\nsays:`)); return planFaults(readPlan(d)).join('\n'); };
+  assert.match(planFaults((startPlan('a dog groomer', ['home'], null, d), readPlan(d))).join('\n'), /“everyone:” is empty/);
+  assert.match(want('dogs in a row, small to giant, the price below', 'Four dogs stand on the table, each beside its price'), /the picture everyone draws \(dog, price\)/);
+  const towels = want('dogs in a row, small to giant, the price below', 'Four towels on a rail, longer for a bigger dog, the price woven in'); assert.doesNotMatch(towels, /everyone draws/); assert.match(towels, /Where does the idea show in home\/first, home\/hours\?/);
+  assert.equal(want('dogs in a row', 'Four towels on a rail', 'quiet, on purpose'), '');
+});
+
 test('a worker gets its own slice, whole and short', () => {
   const d = folder(); put(d, '.antislop/outline.md', OUT); put(d, '.antislop/tokens.css', ':root{--paper:#fff;--ink:#111}'); const p = readPlan(d), one = giveText(p, 'home/first', { cwd: d });
   assert.match(one, /full groom £38 to £78/); assert.match(one, /antislop component tabs/); assert.match(one, /--paper --ink/); assert.match(one, /home\/hours/); assert.doesNotMatch(one, /8:30 to 17:30/); assert.ok(one.length < 3000, String(one.length));

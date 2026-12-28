@@ -77,14 +77,14 @@ None for a fix, minutes for one more page, properly for anything new. Never inve
 
 ## 3. The idea, yours first
 
-Eight physical things out of the subject's world, and three directions made of them, one line each: what the picture is, what it is made of, what moves, what the letters come from. **At least one is something paper could never do (`references/now.md`). Then deal, as a challenger:**
+**First write down the picture any other maker would draw here. It is taken** (for a dog groomer: dogs in a row; four makers of five drew it, the fifth won). Then eight physical things out of the subject's world, from three families at least, and three directions made of them, one line each: what the picture is, what it is made of, what moves, what the letters come from. **At least one is something paper could never do (`references/now.md`). Then deal, as a challenger:**
 
 ```
 antislop direct "<what it is, who for, what they come to do>" --mode persuade --material data,words
 antislop direct … --css 1 > .antislop/tokens.css
 ```
 
-Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It has to serve the first use; **break if a competitor's name is put on it**; explain (“the bold part shows a stranger that ___”); be made of something; and not be what you would give any subject like this. Doubt between two: `references/idea.md`. As many colours as the subject needs, each meaning one thing everywhere. For Apple, Google, Microsoft and six more: `antislop house apple`. First screens: `antislop hero`. High stakes: `--board board.html` and let them choose.
+Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It has to serve the first use; carry the whole page, not the first screen; on a working screen sit on what they look at all day and leave the controls as people know them; **break if a competitor's name is put on it**; explain (“the bold part shows a stranger that ___”); be made of something; and not be what you would give any subject like this. Doubt between two: `references/idea.md`. As many colours as the subject needs, each meaning one thing everywhere. For Apple, Google, Microsoft and six more: `antislop house apple`. First screens: `antislop hero`. High stakes: `--board board.html` and let them choose.
 
 ## 4. The outline
 
@@ -92,7 +92,7 @@ Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It h
 antislop plan new "a bakery that takes orders" --pages home,order
 ```
 
-It starts `.antislop/outline.md`: **every section named by its place**, `home/first`, `home/prices`, `all/nav`. The name is also its file and the start of its class names. Fill in for each: what it says, what people can do there, the part to start from, its states. This is where the thinking goes; a builder should have nothing left to decide except how to do it superbly.
+It starts `.antislop/outline.md`: **every section named by its place**, `home/first`, `home/prices`, `all/nav`. The name is also its file and the start of its class names. Above them `everyone:` (the picture that is taken), `idea:` and `must:` (what everybody must be able to do). Fill in for each: what it says, what people can do there, where the idea shows, the part to start from, its states. This is where the thinking goes; a builder should have nothing left to decide except how to do it superbly.
 
 - Every fact, price and action has one section, and is there at every size.
 - Each section shows another part of the same world. If you can afford one drawing, make the page shorter.
@@ -129,7 +129,7 @@ No browser? Run `lint`, say that nothing was seen rendered, and do not claim it 
 
 **When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes and reports faults with pictures. `plan give check` sends a small model through the report to tell the real ones from false alarms. Mend, run it again, stop when nothing is left. Then the things no machine can do, which it lists: do them, or say they were not done. More: `references/checkup.md`.
 
-**Then one reader who did not make it**, a strong model with fresh eyes (`plan give read`). Faults of fact and use are mended. A second reader only when a mark was 7 or lower and its cause is gone; if it does not rise, the idea or the order is wrong, not the spacing. Keep what they said was better than expected.
+**Then one reader who did not make it**, a strong model with fresh eyes (`plan give read`). It ends by going down your outline: each promise kept, half, or not to be seen. Mend, then the same reader scores the repairs. Somebody new only when a mark was 7 or lower and its cause is gone; if it does not rise, the idea or the order is wrong, not the spacing. Keep what they said was better than expected.
 
 ## 8. Remember, hand over
 

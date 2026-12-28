@@ -48,7 +48,15 @@ A sub-agent, another model or a person. Give them the screenshots, the address a
 > 7. At most 400 words for all of it. Marks from 1 to 10. Use the whole scale: 5 is ordinary, 7 is good, 9 you would show other people. For each, the one thing that keeps it from being higher.
 >    *clear*: a stranger knows in five seconds what it is, whether it is for them, and what to do. *own*: it could only be this subject. *made*: alignment, type, spacing, pictures, nothing stranded, both sizes. *works*: controls answer, forms help, a keyboard gets everywhere. *brief*: does what was asked, invents nothing. *live*: would you put it live for a paying client today?
 
+When that is written, and not before, give them the head of the outline and its `shows` lines:
+
+> 8. These were the promises. For each: kept, half, or not to be seen, and where. A thing that is only said in words and not to be seen in the pictures is not kept.
+
 Take 1, 2 and 6 as faults, not opinions, and fix them. For 3 decide yourself. Then the lowest mark, at its deepest layer. Look again with your own eyes: repairs made to please a reader flatten a page, so what they named under 4 stays.
+
+After mending go back to the same reader with new pictures; they know the page and it costs a tenth. They hunt for nothing new:
+
+> For each thing you named: resolved, partly, or not, by what the pictures show and not by what I say. Then at most three things the repair itself has made worse.
 
 A new reader, who has seen nothing, only when a mark was 7 or lower and you have mended its cause; three at the very most. If it does not rise from one round to the next, the fault lies deeper than you are mending: go back to the idea or the order of things, or cut the weakest section. Report the last marks as they are, and who gave them. If you judge alone, say so: marks you give yourself are worth little.
 

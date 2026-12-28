@@ -30866,7 +30866,7 @@ textarea{display:block;width:100%;min-height:84px;margin:12px 0;padding:12px 14p
 import { existsSync as existsSync15, mkdirSync as mkdirSync7, readFileSync as readFileSync14, writeFileSync as writeFileSync6 } from "node:fs";
 import { basename as basename2, dirname as dirname5, join as join7 } from "node:path";
 var OUTLINE = ".antislop/outline.md";
-var KEYS3 = ["says", "does", "looks", "part", "states", "file", "state"];
+var KEYS3 = ["says", "does", "looks", "shows", "part", "states", "file", "state"];
 var at3 = (cwd) => join7(cwd, OUTLINE);
 var strip = (t2) => t2.replace(/<!--[\s\S]*?-->/g, "");
 function readPlan(cwd = process.cwd()) {
@@ -30877,7 +30877,7 @@ function readPlan(cwd = process.cwd()) {
     const top = /^#\s+(?:Outline:\s*)?(.+)$/.exec(l), head = /^##\s+(\S+)\s*(.*)$/.exec(l), line2 = /^([a-z]+):\s*(.*)$/i.exec(l);
     if (top) p.subject = top[1].trim();
     else if (head) p.parts.push(now = { name: head[1].toLowerCase(), title: head[2].trim() });
-    else if (line2 && !now && ["idea", "tokens", "must"].includes(line2[1].toLowerCase())) p[line2[1].toLowerCase()] = line2[2].trim();
+    else if (line2 && !now && ["idea", "tokens", "must", "everyone"].includes(line2[1].toLowerCase())) p[line2[1].toLowerCase()] = line2[2].trim();
     else if (line2 && now && KEYS3.includes(line2[1].toLowerCase())) now[line2[1].toLowerCase()] = line2[2].trim();
     else if (l.trim() && !now) p.notes += `${l.trim()}
 `;
@@ -30891,6 +30891,7 @@ function readPlan(cwd = process.cwd()) {
   }
   return p;
 }
+var COMMON = new Set("with that this from they them their there what when where which each every other into onto over under above below beside between your yours ours page screen first shows show showing picture idea same like than then have has will become becomes stands stand four three five seven large small big line side".split(" "));
 var RESEARCH = {
   users: ["Users", "who comes and what they come to do", "## Users, ## Uses, ## Must do, ## Questions, in order", "Read what is in the project first. Then reviews, forums and questions that real customers of such places ask. The most important person and the most frequent task come first, then what makes them give up. Must do: the five or six things every product of this kind lets people do, so that without one of them it is not that kind of product (a trading desk: open a trade)."],
   sites: ["Sites", "what the good ones do", "## What good ones do", 'Run: antislop sites "<trade>". Open five: the two everybody is held against, one from the same country, one small one with outstanding design, and any the person named. For each: antislop like <address> --for layout photographs it; open that picture, for the code of a page does not show what it looks like. One refuses? Take another, until five are seen. What do all of them do? What does only the best do? What look do they share, to be left alone?'],
@@ -32423,9 +32424,9 @@ async function sober(phone) {
   const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), text2 = T3.clean(document.body.innerText), css = getComputedStyle;
   const d = T3.days();
   if (d) tell(1, d[0], "reading", d[3] ? `\u201C${d[1]}\u201D here, \u201C${d[3]}\u201D elsewhere on the page: one weekday is wrong` : `\u201C${d[1]}\u201D: ${d[2] ? `that day is a ${d[2]}` : "the weekday does not belong to that date"}`, "Work the weekday out from the date, in one place.");
-  const COMMON = { en: "the and of to is that with for was are this from have you", de: "und der die das nicht ist mit ein eine auf f\xFCr von dem den", fr: "le les des et est une dans pour que qui pas sur avec vous", es: "el los las que y en una por con para del es su m\xE1s", it: "il che di e la per non una con sono del della pi\xF9 gli", nl: "de het een en van niet dat is op voor met zijn aan ook", pt: "que n\xE3o uma com para os as do da em por mais seu voc\xEA", sv: "och att det som en p\xE5 \xE4r av f\xF6r med den till inte har" }, words3 = text2.toLowerCase().match(new RegExp("\\p{L}+", "gu")) || [], said = (document.documentElement.lang || "").toLowerCase().split("-")[0];
-  if (words3.length > 80 && COMMON[said]) {
-    const n = Object.entries(COMMON).map(([k2, l]) => {
+  const COMMON2 = { en: "the and of to is that with for was are this from have you", de: "und der die das nicht ist mit ein eine auf f\xFCr von dem den", fr: "le les des et est une dans pour que qui pas sur avec vous", es: "el los las que y en una por con para del es su m\xE1s", it: "il che di e la per non una con sono del della pi\xF9 gli", nl: "de het een en van niet dat is op voor met zijn aan ook", pt: "que n\xE3o uma com para os as do da em por mais seu voc\xEA", sv: "och att det som en p\xE5 \xE4r av f\xF6r med den till inte har" }, words3 = text2.toLowerCase().match(new RegExp("\\p{L}+", "gu")) || [], said = (document.documentElement.lang || "").toLowerCase().split("-")[0];
+  if (words3.length > 80 && COMMON2[said]) {
+    const n = Object.entries(COMMON2).map(([k2, l]) => {
       const s = new Set(l.split(" "));
       return [k2, words3.filter((w2) => s.has(w2)).length];
     }).sort((a, b) => b[1] - a[1]), own3 = n.find(([k2]) => k2 === said)[1];

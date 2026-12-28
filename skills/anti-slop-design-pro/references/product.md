@@ -32,7 +32,7 @@ Write down the five or six things every product of this kind lets people do, bef
 - Label above, always visible. Help below. Placeholder only for format, never as the label.
 - One column. Order by what people know first. Ask for less.
 - Right `type`, `inputmode` and `autocomplete`. Inputs at 16px on phones or iOS zooms.
-- Check on leaving the field, not on each keystroke; clear the error as soon as it is right. Put the message by the field and move focus to the first one on submit.
+- Check on leaving the field, not on each keystroke; clear the error as soon as it is right. Put the message by the field. After a wrong send, a short list above the form, “3 things to mend”, each a link to its field, and focus on that list.
 - Keep what was typed when something fails. Do not disable submit without saying why.
 - Undo beats "Are you sure?". Keep confirmation for what cannot be undone, and name the thing.
 
