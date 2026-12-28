@@ -120,7 +120,7 @@ struct PageView: View {
             Slider(value: $size, in: 15...34, step: 1) { Text("Size of the text") } minimumValueLabel: { Text("A").font(.system(size: 15, design: .serif)) } maximumValueLabel: { Text("A").font(.system(size: 30, design: .serif)) }.sensoryFeedback(.selection, trigger: size)
             HStack(spacing: 12) { ForEach(Light.allCases) { l in Button { withAnimation { chosen = l } } label: { Text(l.rawValue) }.buttonStyle(Paper(light: l, on: light == l)).accessibilityAddTraits(light == l ? .isSelected : []) } }
         }
-        .padding(24).presentationDetents([.height(230)]).presentationBackgroundInteraction(.enabled)
+        .padding(24).presentationDetents([.height(230)]).presentationBackground(.thickMaterial).presentationBackgroundInteraction(.enabled)
     }
 
     private func line(_ at: Place) -> String { text.indices.contains(at.p) && text[at.p].indices.contains(at.s) ? String(text[at.p][at.s]).trimmingCharacters(in: .whitespaces) : "" }
@@ -169,7 +169,7 @@ struct NoteView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Keep it", systemImage: "checkmark", role: .confirm) { library.notes.removeAll { $0.book == book.id && $0.at == at }; library.notes.append(Note(book: book.id, at: at, line: line, words: words.trimmingCharacters(in: .whitespacesAndNewlines), on: currentTime())); dismiss() } }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large]).presentationBackground(.thickMaterial)
         .onAppear { if let old = library.note(book, at), Launch.screen != "note" { words = old.words }; typing = Launch.screen == nil }
     }
 }
