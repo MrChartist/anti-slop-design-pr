@@ -1,6 +1,6 @@
 # On Purpose
 
-[English](../../README.md) · [हिन्दी](hi.md) · [Español](es.md) · [Português](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [简体中文](zh-CN.md) · [日本語](ja.md)
+[English](../../README.md) · [हिन्दी](hi.md) · [Español](es.md) · [Português](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [简体中文](zh-CN.md) · [日本語](ja.md) · [한국어](ko.md) · [Русский](ru.md) · [Italiano](it.md) · [Türkçe](tr.md) · [Bahasa Indonesia](id.md) · [Tiếng Việt](vi.md) · [العربية](ar.md) · [বাংলা](bn.md)
 
 **यह सोच-समझकर चुना गया था, या बस ऐसे ही हो गया?**
 

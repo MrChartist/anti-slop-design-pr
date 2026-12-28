@@ -1,4 +1,4 @@
-# In React, Vue, Svelte, Angular, server templates, React Native, Flutter, Compose
+# In React, Vue, Svelte, Angular and twenty more
 
 The parts and tokens here are plain HTML, CSS and JavaScript, so they can go anywhere. Port the behaviour, in the project's own habits: read a neighbouring component first and match how it names, styles and tests. If the project has its own dialog, menu or select, keep theirs and take only the look.
 
@@ -42,12 +42,26 @@ The parts and tokens here are plain HTML, CSS and JavaScript, so they can go any
 - Solid: the component runs once, so the part's script ports nearly line for line into `onMount`, with `onCleanup` for the rest.
 - Lit and other custom elements: tokens reach through the shadow root, page styles do not. `aria-controls` and `for` cannot point across it: keep both ends inside.
 
+## The frameworks around them: Nuxt, Remix and React Router, TanStack Start, Qwik, Preact, Ember
+
+- Nuxt: what the server cannot know (time, width, saved theme) goes in `<ClientOnly>` with a fallback of the same height. `<NuxtImg>` needs `sizes` as much as any picture.
+- Remix, React Router, TanStack Start: a form is a real `<form>` answered by an action, so it works before the script arrives. While it is sent, the button says so and keeps its width.
+- Qwik: the part's script goes in `useVisibleTask$`, and only for what must move on arrival; everything a click starts belongs in its handler, or the page loads what nobody uses.
+- Preact and Alpine: the part's own script is usually shorter than the port. Keep it, start it from the element.
+- Ember: a modifier carries the script and gives back what stops it.
+
 ## Pages drawn on a server: Rails, Laravel, Django, Phoenix, WordPress
 
 - The part goes in as a partial: markup in the template, its style and script once per page however often it appears.
 - With Turbo, Livewire, HTMX or LiveView the page is replaced without loading again. Start the part when its piece arrives (`turbo:load`, `htmx:load`, a hook's `mounted`) and stop it when it goes, or every visit adds another clock.
 - A form has to work as a plain form first: the server answers with the page, the mistakes beside their fields and what was typed still there. The part's script then makes that quicker.
 - WordPress: colours, sizes and fonts go in `theme.json`, so the person editing gets the same choices. Style the blocks they will really use, long titles and missing pictures included.
+
+## Blazor, Streamlit, Gradio, Electron, Tauri
+
+- Blazor: colours in CSS isolation files reach children only through `::deep`. Movement stays in CSS or a small script module; a round trip to the server per frame is felt.
+- Streamlit and Gradio: the theme file takes your colours and type, and that is most of the look. Order the page by the question it answers, hide the parts of the frame nobody needs, and do not fight the layout with injected CSS that the next version breaks.
+- Electron and Tauri: it is a window among others. Title bar, menus, shortcuts, selection and right click as the system has them; `-webkit-app-region: drag` where a hand expects to move it, never over a button. Text selectable where people copy.
 
 ## React Native and Expo
 

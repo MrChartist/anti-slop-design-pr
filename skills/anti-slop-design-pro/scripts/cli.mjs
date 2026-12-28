@@ -66,6 +66,8 @@ const HELP = `antislop <command>
                           says which part to take. Several can each lend one. No name shows them, or what to ask
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
                           --since origin/main (only what this change added)  --as github|sarif (notes beside the code)
+  fix <paths…>            mends by itself what has only one right answer (keyboard ring, reduced motion, zoom, stray arrows…).
+                          Shows every line first; --write does it. What needs a decision is named and left
   tokens <form> <file>    your tokens as ${Object.keys(FORMS).join(', ')}; reads any CSS with values in :root
   compare <a> <b> …       two to five versions side by side, live, desktop and phone, to choose from; name the present one
                           with --now old.html  --out compare.html
@@ -92,9 +94,9 @@ const HELP = `antislop <command>
 const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in', 'at'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['write', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
-for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'briefs', 'http', 'help', 'mine', 'no-outside'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
+for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'briefs', 'http', 'help', 'mine', 'write', 'no-outside'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
 if (cmd === 'stress' && o.out) console.error('stress saves no pictures. Use look --out for those.');
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
@@ -118,6 +120,11 @@ const commands = {
     if (o.since) r = onlyNew(r, o.since, config); if (o.as && !['github', 'sarif'].includes(o.as)) throw new Error('--as takes github or sarif.');
     print(o.json ? r : o.as === 'sarif' ? sarif(r) : o.as === 'github' ? `${githubText(r)}\n${lintText(r, files.length)}` : `${o.since ? `Only what is new since ${o.since}.\n\n` : ''}${lintText(r, files.length)}`);
     process.exitCode = r.verdict.pass ? 0 : 1;
+  },
+  async fix() {
+    if (!rest.length) throw new Error('Name a file or folder to mend.');
+    const config = readConfig(), files = collect(rest, config.ignore).filter((f) => !/\.swift$/.test(f)); if (!files.length) throw new Error('No interface files found there (html, css, jsx, tsx, vue, svelte, astro).');
+    const { fixFiles, fixText } = await import('./lib/fix.mjs'), r = fixFiles(files, { write: o.write, config }); print(o.json ? r : fixText(r));
   },
   async look() {
     if (!rest[0]) throw new Error('Name a file or address to open.');

@@ -2288,6 +2288,7 @@ function lintSource(src, name2 = "input.html", opts = {}) {
     if (t2.kids.length === 0 && [...s].length <= 3 && new RegExp("\\p{Extended_Pictographic}", "u").test(s) && !/[©®™↗→←✓✕]/.test(s)) hit("emoji-icon", t2.at, s);
   }
   for (const t2 of T3) if (/^(?:Sparkles?|WandSparkles)$/.test(t2.name)) hit("ai-sparkle", t2.at, `<${t2.name}>`);
+  for (const t2 of T3) if (/^(?:button|label|option|h[1-6])$/i.test(t2.name) && hasSparkle(t2.text || "")) hit("ai-sparkle", t2.at, t2.text);
   const reveal = [...markup.matchAll(/data-aos\b|whileInView|\b(?:fade-?up|fade-in-up|reveal|animate-on-scroll|scroll-reveal)\b(?=[^<>]*>)/gi)];
   if (reveal.length >= 4) reveal.forEach((m) => hit("reveal-everything", m.index, m[0]));
   for (const t2 of T3) if (t2.kids.length === 3 && t2.kids.every((k2) => !k2.text && !k2.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k2.cls)) && t2.kids.length === t2.kids.filter((k2) => /^(?:span|div|i)$/i.test(k2.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t2.cls + (t2.parent?.cls || ""))) hit("fake-chrome", t2.at, t2.cls);
