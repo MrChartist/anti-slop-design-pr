@@ -1,0 +1,92 @@
+<!--
+id: sec-map-sea
+title: A sea chart with the ferry on it, where the timetable says it is
+use: anything that goes round on a timetable between a few places: a ferry, a shuttle, a mobile library
+not: live positions; this is the plan, and the page should say so
+motion: the boat goes at its real speed; drag the hour and it follows the hand
+keys: harbours are radio buttons on the chart, the hour is a slider; Escape goes back to now
+scene: a nautical chart in buff, blue and magenta, drawn from numbers
+-->
+<style>
+.c-sec-map-sea{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-sec-map-sea *{box-sizing:border-box}.c-sec-map-sea [hidden]{display:none!important}
+.c-sec-map-sea h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sec-map-sea p{margin:0;font-weight:500;text-wrap:pretty}
+.c-sec-map-sea .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.c-sec-map-sea *,.c-sec-map-sea ::before,.c-sec-map-sea ::after{transition:none!important;animation:none!important}}
+.c-sec-map-sea .in{--ink:oklch(from var(--accent) .27 .05 255);--mag:oklch(from var(--accent) .5 .2 345);position:relative;height:42rem;color:var(--ink);background:oklch(from var(--accent) .97 .012 220)}
+.c-sec-map-sea .chart{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+/* It has been folded: three ways down, two across. */
+.c-sec-map-sea .fold{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000 24.6%,rgb(0 0 0/.08) 25%,rgb(255 255 255/.6) 25.2%,#0000 26.4%,#0000 49.4%,rgb(255 255 255/.6) 49.8%,rgb(0 0 0/.09) 50%,#0000 51.6%,#0000 74.6%,rgb(0 0 0/.08) 75%,rgb(255 255 255/.6) 75.2%,#0000 76.4%),linear-gradient(#0000 48.8%,rgb(0 0 0/.07) 49.9%,rgb(255 255 255/.6) 50.2%,#0000 51.8%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.14'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.c-sec-map-sea .say{position:absolute;left:clamp(34px,5cqi,58px);top:clamp(36px,5cqi,56px);width:min(24rem,42cqi)}.c-sec-map-sea .say p{margin-top:12px;font-size:1.0625rem;font-weight:550}
+.c-sec-map-sea .h{position:absolute;translate:-50% -50%;display:grid;justify-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-sec-map-sea .h input{position:absolute;opacity:0}
+.c-sec-map-sea .h i{width:44px;height:44px;display:grid;place-items:center}.c-sec-map-sea .h i::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4.5px var(--ink),0 5px 8px 3px rgb(0 20 50/.4);transition:box-shadow .2s,background .2s,scale .35s var(--spring)}
+.c-sec-map-sea .h:has(:checked) i::before{background:#fff;box-shadow:0 0 0 6.5px var(--mag),0 6px 10px 5px rgb(0 20 50/.35);scale:1.15}.c-sec-map-sea .h:has(:focus-visible) i{outline:3px solid var(--ink);outline-offset:2px;border-radius:50%}
+.c-sec-map-sea .h span{margin-top:-2px;padding:3px 10px 4px;border-radius:7px;font-weight:650;white-space:nowrap;background:rgb(255 255 255/.86);box-shadow:0 1px 3px rgb(0 20 50/.3)}
+.c-sec-map-sea .panel{position:absolute;right:clamp(26px,3.6cqi,42px);bottom:clamp(26px,3.6cqi,42px);width:21.5rem;padding:18px 20px 16px;border-radius:var(--r-m);corner-shape:var(--corner);background:rgb(255 255 255/.8);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 .5px rgb(0 20 50/.2),inset 0 1px 0 #fff,0 22px 40px -14px rgb(0 30 60/.5)}
+.c-sec-map-sea .panel h3{margin:0 0 6px;font-size:1rem;font-weight:650}
+.c-sec-map-sea ol{list-style:none;margin:0;padding:0}.c-sec-map-sea li{display:grid;grid-template-columns:4rem 1fr auto;align-items:baseline;gap:8px;padding:8px 0;border-top:1px solid oklch(from var(--accent) .27 .05 255/.16);font-weight:550;font-variant-numeric:tabular-nums}.c-sec-map-sea li b{font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:-.03em}.c-sec-map-sea li:first-child b{color:var(--mag)}.c-sec-map-sea li small{font-size:.9375rem;color:oklch(from var(--accent) .42 .05 250)}
+.c-sec-map-sea .time{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;margin-top:8px;padding-top:12px;border-top:1px solid oklch(from var(--accent) .27 .05 255/.16)}.c-sec-map-sea .time label{font-weight:600;font-variant-numeric:tabular-nums}
+.c-sec-map-sea .now{all:unset;min-height:44px;margin:-10px 0;padding:0 2px;font-weight:650;color:var(--mag);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}.c-sec-map-sea .now:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}.c-sec-map-sea .now[hidden]{display:inline-block!important;visibility:hidden}
+.c-sec-map-sea input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab;outline:none}
+.c-sec-map-sea input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:oklch(from var(--accent) .27 .05 255/.16);box-shadow:inset 0 1px 3px rgb(0 20 50/.34)}.c-sec-map-sea input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:oklch(from var(--accent) .27 .05 255/.16)}
+.c-sec-map-sea input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .93 .01 240));box-shadow:0 0 0 .5px rgb(0 0 0/.25),0 5px 9px -1px rgb(0 20 50/.5)}.c-sec-map-sea input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff;box-shadow:0 5px 9px -1px rgb(0 20 50/.5)}
+.c-sec-map-sea input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--mag);outline-offset:2px}.c-sec-map-sea input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--mag)}
+@container (max-width:44rem){.c-sec-map-sea .in{height:52rem}.c-sec-map-sea .say{left:30px;right:26px;width:auto;top:34px}.c-sec-map-sea .panel{left:22px;right:22px;bottom:22px;width:auto;padding:14px 16px 10px}.c-sec-map-sea .h span{font-size:.875rem;padding:2px 8px 3px}}
+</style>
+<section class="c-sec-map-sea" aria-labelledby="sec-map-sea-h"><div class="in">
+  <svg class="chart" aria-hidden="true"></svg><div class="fold"></div>
+  <div class="say"><h2 id="sec-map-sea-h"></h2><p role="status"></p></div>
+  <div class="panel"><h3></h3><ol></ol><div class="time"><label for="sec-map-sea-t"></label><button class="now" type="button" hidden>Back to now</button><input id="sec-map-sea-t" type="range" step="1"></div></div>
+</div></section>
+<script type="module">
+let ids = 0;
+for (const s of document.querySelectorAll('.c-sec-map-sea')) {
+  // One boat, one round, sixteen hours a day. Minutes at sea to the next harbour, minutes alongside before it leaves again.
+  const H = [['Saltby', 25, 20], ['Lesser Holm', 20, 5], ['Outer Skerry', 45, 5]], FIRST = 6 * 60, ROUND = H.reduce((a, h) => a + h[1] + h[2], 0), LAST = FIRST + ROUND * 7, END = LAST + ROUND - H[0][2];
+  const n = ++ids, $ = (q) => s.querySelector(q), svg = $('.chart'), box = $('.in'), range = $('input'), u = `sec-map-sea-${n}`; if (n > 1) { range.id += n; $('label').htmlFor = range.id; }
+  const hm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m) % 60).padStart(2, '0')}`, real = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
+  const rnd = (i) => { const v = Math.sin(i * 78.233 + 3.7) * 43758.5; return v - Math.floor(v); };
+  // When it leaves harbour h in one round, counted from the start of the round.
+  const leave = []; let q = 0; H.forEach((h, i) => { leave[i] = q; q += h[1] + H[(i + 1) % 3][2]; });
+  const where = (t) => { if (t < FIRST || t >= END) return { at: 0, idle: true }; const r = (t - FIRST) % ROUND; for (let i = 0; i < 3; i++) { if (r < leave[i]) return { at: i, until: t + leave[i] - r }; if (r < leave[i] + H[i][1]) return { from: i, to: (i + 1) % 3, k: (r - leave[i]) / H[i][1], there: t + leave[i] + H[i][1] - r }; } return { at: 0, until: t + ROUND - r }; };
+  let home = 0, view = null, legs = [], shape = ''; const P = [];
+  // Land is a circle with noise in it; the sea round it gets deeper with every step away.
+  const isle = (cx, cy, rx, ry, seed, rough = .24) => { const p = Array.from({ length: 64 }, (_, i) => { const a = i / 64 * 6.28318, k = 1 + rough * (Math.sin(a * 2 + seed) * .5 + Math.sin(a * 3 + seed * 2.3) * .42 + Math.sin(a * 5 + seed * 4.1) * .3 + Math.sin(a * 9 + seed * 1.7) * .16 + (rnd(i + seed * 50) - .5) * .26); return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]; }); return { cx, cy, rx, ry, p, d: `M${p.map((v) => v.map((z) => z.toFixed(1)).join(' ')).join('L')}z` }; };
+  const draw = () => {
+    const W = box.clientWidth, T = box.clientHeight, wide = W > 704; if (!W || `${W}` === shape) return; shape = `${W}`; svg.setAttribute('viewBox', `0 0 ${W} ${T}`);
+    const f = (x, y) => wide ? [x / 1012 * W, y] : [x, y].map((v, i) => i ? v : v / 358 * W);
+    const L = (wide ? [[-60, 640, 330, 200, 2], [430, 300, 74, 52, 5.2], [842, 176, 58, 44, 1.1], [590, 520, 26, 18, 8], [664, 118, 22, 14, 3.4], [926, 330, 26, 40, 6.6], [1010, 24, 90, 60, 4.4] ] : [[-20, 500, 130, 96, 2], [150, 262, 48, 34, 5.2], [300, 350, 40, 34, 1.1], [50, 394, 14, 10, 8], [60, 330, 14, 10, 3.4], [330, 212, 40, 24, 6.6]]).map(([x, y, a, b, c]) => { const [X, Y] = f(x, y), k = wide ? W / 1012 : 1; return isle(X, Y, a * k, b, c); });
+    P.splice(0, 3, ...(wide ? [[262, 548], [452, 346], [806, 206]] : [[106, 454], [172, 292], [276, 324]]).map((p) => f(...p)));
+    const far = (x, y) => Math.min(...L.map((l) => Math.min(...l.p.map((p) => Math.hypot(p[0] - x, p[1] - y))) * (Math.hypot((x - l.cx) / l.rx, (y - l.cy) / l.ry) < .9 ? 0 : 1)));
+    const via = wide ? [[[330, 430]], [[600, 340], [720, 300]], [[700, 310], [470, 520]]] : [[[150, 380]], [[230, 270]], [[270, 420], [190, 480]]];
+    legs = [0, 1, 2].map((i) => { const a = P[i], b = P[(i + 1) % 3], v = via[i].map((p) => f(...p)); return v.length > 1 ? `M${a}C${v[0]} ${v[1]} ${b}` : `M${a}Q${v[0]} ${b}`; });
+    const R = wide ? 64 : 0, track = legs.flatMap((d) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); const l = e.getTotalLength(); return Array.from({ length: Math.ceil(l / 14) }, (_, i) => e.getPointAtLength(i * 14)); }), busy = (x, y) => track.some((p) => Math.hypot(p.x - x, p.y - y) < 17) || P.some((p) => Math.abs(p[0] - x) < 74 && y > p[1] - 20 && y < p[1] + 58) || R && Math.hypot(x - W * .19, y - T * .53) < R + 18;
+    let deep = ''; const g = wide ? 58 : 44; for (let y = 34, r = 0; y < T - 20; y += g * .8, r++) for (let x = 34 + (r % 2) * g / 2; x < W - 24; x += g) { const X = x + (rnd(x + y) - .5) * 22, Y = y + (rnd(x * 2 + y) - .5) * 16, d = far(X, Y); if (d < 24 || busy(X, Y)) continue; const m = Math.round(1 + d * .16 + rnd(x + y * 3) * 4), hush = X < W * (wide ? .44 : 1) && Y < (wide ? 236 : 200); if (!hush) deep += `<text x="${X.toFixed(0)}" y="${Y.toFixed(0)}">${m}</text>`; }
+    const tick = (l, at) => Array.from({ length: Math.ceil(l / 36) }, (_, i) => i % 2 ? '' : at(i * 36, Math.min(36, l - i * 36))).join('');
+    const rose = R ? `<g transform="translate(${W * .19} ${T * .53})" fill="none" stroke="oklch(.5 .2 345)" opacity=".62"><circle r="${R}"/><circle r="${R - 9}"/><circle r="${R * .56}"/>${Array.from({ length: 72 }, (_, i) => `<path d="M0-${R}v${i % 9 ? i % 3 ? 5 : 9 : 15}" transform="rotate(${i * 5})"/>`).join('')}${[0, 90, 180, 270].map((a) => `<path d="M0-${R + 10}L7-9 0 0z" fill="oklch(.5 .2 345)" transform="rotate(${a})"/><path d="M0-${R + 10}L-7-9 0 0z" transform="rotate(${a})"/>`).join('')}</g>` : '';
+    svg.innerHTML = `<defs><filter id="${u}h" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter><clipPath id="${u}l">${L.map((l) => `<path d="${l.d}"/>`).join('')}</clipPath></defs><g fill="none" stroke-linejoin="round">${[[150, '.95 .025 222'], [96, '.92 .042 224'], [52, '.875 .062 226'], [22, '.82 .08 228']].map(([k, c]) => `<g stroke="oklch(${c})" stroke-width="${wide ? k : k * .66}">${L.map((l) => `<path d="${l.d}"/>`).join('')}</g>`).join('')}</g><g fill="none" stroke="oklch(.6 .09 235)" stroke-opacity=".2">${Array.from({ length: Math.ceil(W / 150) }, (_, i) => `<path d="M${i * 150 + 90} 0V${T}"/>`).join('')}${Array.from({ length: Math.ceil(T / 150) }, (_, i) => `<path d="M0 ${i * 150 + 80}H${W}"/>`).join('')}</g>
+      <g fill="oklch(.27 .05 255)" fill-opacity=".62" font-size="11.500" font-style="italic" font-weight="500" text-anchor="middle" style="font-family:var(--font-body)">${deep}</g>${rose}
+      ${L.map((l) => `<path d="${l.d}" fill="oklch(.88 .085 88)" stroke="oklch(.35 .05 90)" stroke-width="1.400"/>`).join('')}<g clip-path="url(#${u}l)" fill="none" stroke="oklch(.62 .09 78)" stroke-opacity=".75">${L.filter((l) => l.rx > 36).flatMap((l) => [.8, .6, .42, .26].map((k) => `<path d="${l.d}" stroke-width="${1.1 / k}" transform="translate(${l.cx} ${l.cy}) scale(${k}) translate(${-l.cx} ${-l.cy})"/>`)).join('')}</g>
+      <g fill="none" stroke="oklch(.5 .2 345)" stroke-width="2.600" stroke-dasharray="9 7" stroke-linecap="round">${legs.map((d) => `<path class="leg" d="${d}"/>`).join('')}</g>
+      <g class="boat"><path class="wake" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M-15-5Q-40-11-74-20M-15 5Q-40 11-74 20M-17 0H-58"/><path d="M22 6C14-2 0-6-18-6v24H-6C6 18 16 14 22 6z" fill="#000" fill-opacity=".25"/><path d="M27 0C19-8 4-11.500-17-11q-5 0-5 5V6q0 5 5 5C4 11.500 19 8 27 0z" fill="oklch(.55 .2 28)"/><path d="M20 0C14-5.500 3-8.500-15-8q-4 0-4 3.500v9q0 3.500 4 3.500C3 8.500 14 5.500 20 0z" fill="#fff"/><rect x="-12" y="-5" width="18" height="10" rx="2.500" fill="oklch(.93 .015 240)" stroke="oklch(.27 .05 255)" stroke-opacity=".35"/><rect x="-1" y="-4" width="5" height="8" rx="1.500" fill="oklch(.35 .06 250)"/><circle cx="-7.500" r="2.600" fill="oklch(.55 .2 28)"/></g>
+      <g fill="oklch(.27 .05 255)"><path fill="none" stroke="oklch(.27 .05 255)" d="M14.500 14.500h${W - 29}v${T - 29}h-${W - 29}zM20.500 20.500h${W - 41}v${T - 41}h-${W - 41}z"/>${tick(W - 41, (x, l) => `<path d="M${20.5 + x} 14.500h${l}v6h-${l}zM${20.5 + x} ${T - 20.5}h${l}v6h-${l}z"/>`)}${tick(T - 41, (y, l) => `<path d="M14.500 ${20.5 + y}h6v${l}h-6zM${W - 20.5} ${20.5 + y}h6v${l}h-6z"/>`)}</g>`;
+    box.querySelectorAll('.h').forEach((e, i) => { e.style.left = `${P[i][0]}px`; e.style.top = `${P[i][1] + 14}px`; }); show();
+  };
+  box.insertAdjacentHTML('beforeend', H.map(([t], i) => `<label class="h"><input type="radio" name="${u}-from" value="${i}" ${i ? '' : 'checked'} aria-label="Departures from ${t}"><i></i><span>${t}</span></label>`).join(''));
+  const next = (h, t) => { const l = []; for (let r = 0; l.length < 3; r++) { const day = r / 8 | 0, d = FIRST + (r % 8) * ROUND + leave[h] + day * 1440; if (d >= t - .01) l.push(d); } return l; };
+  let told = '';
+  const show = () => {
+    const t = view ?? real(), w = where(t), boat = $('.boat'); if (!boat) return; let x, y, a; const len = (i) => svg.querySelectorAll('.leg')[i];
+    if (w.from !== undefined) { const p = len(w.from), l = p.getTotalLength(), k = w.k * w.k * (3 - 2 * w.k) * .3 + w.k * .7, m = p.getPointAtLength(l * k), o = p.getPointAtLength(Math.min(l, l * k + 2)), z = p.getPointAtLength(Math.max(0, l * k - 2)); x = m.x; y = m.y; a = Math.atan2(o.y - z.y, o.x - z.x) * 57.3; } else { const p = len(w.at), m = p.getPointAtLength(18), o = p.getPointAtLength(24); x = m.x; y = m.y; a = Math.atan2(o.y - m.y, o.x - m.x) * 57.3; }
+    boat.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s.clientWidth > 704 ? 1.25 : .92})`); $('.wake').style.opacity = w.from === undefined ? 0 : .95;
+    const l = next(home, t), m0 = Math.floor(t), to = H[(home + 1) % 3][0], mins = (d) => { const v = Math.round(d - m0); return v < 1 ? 'now' : v < 60 ? `in ${v} min` : v < 1440 && d < 1440 ? `in ${Math.floor(v / 60)} h${v % 60 ? ` ${v % 60}` : ''}` : 'tomorrow'; };
+    $('h2').textContent = `Next boat from ${H[home][0]}: ${hm(l[0])}`; const line = w.idle ? `The boat sleeps in ${H[0][0]} until ${hm(FIRST)}.` : w.at !== undefined ? `The boat is in ${H[w.at][0]}. It leaves at ${hm(w.until)}.` : `The boat is on its way from ${H[w.from][0]} to ${H[w.to][0]}, there at ${hm(w.there)}.`; const all = `${view === null ? '' : `At ${hm(t)}: `}${line}`; if (all !== told) { told = all; $('[role=status]').textContent = all; }
+    $('.panel h3').textContent = `From ${H[home][0]} to ${to}`; $('ol').innerHTML = l.map((d) => `<li><b>${hm(d)}</b><span>there ${hm(d + H[home][1])}</span><small>${mins(d)}</small></li>`).join('');
+    $('label[for]').textContent = view === null ? `It is ${hm(t)}` : `At ${hm(t)}`; $('.now').hidden = view === null; if (view === null) range.value = t; range.setAttribute('aria-valuetext', `${hm(t)}. ${line}`);
+  };
+  range.min = FIRST - 60; range.max = END + 30; range.oninput = () => { view = +range.value; show(); }; $('.now').onclick = () => { view = null; show(); range.focus(); }; s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && view !== null) { view = null; show(); } });
+  box.addEventListener('change', (e) => { if (e.target.type === 'radio') { home = +e.target.value; show(); } });
+  new ResizeObserver(draw).observe(box); draw(); const tick = setInterval(() => s.isConnected ? view === null && show() : clearInterval(tick), 1000);
+}
+</script>

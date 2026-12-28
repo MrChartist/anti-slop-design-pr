@@ -1,0 +1,66 @@
+<!--
+id: sec-letters-in
+title: Letters on the doormat, and what we wrote back
+use: questions that come with a tone of voice, for a small firm that answers by hand
+not: reviews or praise, and never letters that pretend to be from real customers
+motion: the letter is picked up from the mat, comes nearer and unfolds in three, in under half a second
+keys: Tab from letter to letter, Enter opens one; arrows go to the next
+picture: five botanical plates, cut down to stamps
+-->
+<style>
+.c-sec-letters-in{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-sec-letters-in *{box-sizing:border-box}.c-sec-letters-in [hidden]{display:none!important}
+.c-sec-letters-in h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sec-letters-in p{margin:0;font-weight:500;text-wrap:pretty}
+.c-sec-letters-in .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.c-sec-letters-in *,.c-sec-letters-in ::before,.c-sec-letters-in ::after{transition:none!important;animation:none!important}}
+/* The hall, from above: old cement tiles, and light from the open door. */
+.c-sec-letters-in .in{--t:clamp(5.5rem,11cqi,7.5rem);position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(20px,3.6cqi,44px);min-height:42rem;padding:clamp(24px,4cqi,42px) clamp(18px,4cqi,44px);color:oklch(from var(--accent) .26 .04 50);background:linear-gradient(165deg,rgb(255 246 225/.55),#0000 45%,rgb(40 10 0/.34)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 -.32'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.35'/%3E%3C/svg%3E"),conic-gradient(at 50% 50%,#0000 75%,rgb(0 0 0/.0) 0) 0 0/var(--t) var(--t),repeating-linear-gradient(90deg,rgb(60 25 10/.5) 0 1.5px,#0000 1.5px var(--t)),repeating-linear-gradient(rgb(60 25 10/.5) 0 1.5px,#0000 1.5px var(--t)),repeating-conic-gradient(oklch(from var(--accent) .83 .05 78) 0 25%,oklch(from var(--accent) .6 .11 42) 0 50%) 0 0/calc(var(--t)*2) calc(var(--t)*2)}
+.c-sec-letters-in .mat{position:relative;align-self:end;height:29rem;border-radius:10px;background:radial-gradient(90% 90% at 40% 0,rgb(255 235 200/.3),#0000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23a)' opacity='.85'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.4 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 0 0 0 -.8'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23a)' opacity='.5'/%3E%3C/svg%3E"),oklch(from var(--accent) .6 .085 68);box-shadow:inset 0 0 0 11px oklch(from var(--accent) .27 .03 50),inset 0 0 0 12px rgb(255 255 255/.14),inset 0 3px 1px rgb(255 255 255/.25),0 2px 2px rgb(0 0 0/.5),0 14px 20px -6px rgb(30 8 0/.6)}
+.c-sec-letters-in .say{grid-column:1;margin-bottom:-6px}.c-sec-letters-in .l1{display:grid;grid-template-rows:auto 1fr;gap:20px}.c-sec-letters-in h2{--h:clamp(2.25rem,5.6cqi,3.75rem);max-width:10ch}
+/* Words on tiles need a ground of their own: they stand on the brass plate of the door. */
+.c-sec-letters-in .pl{justify-self:start;padding:16px 24px 18px;border-radius:14px;corner-shape:var(--corner);color:oklch(from var(--accent) .97 .02 85);background:linear-gradient(rgb(255 255 255/.16),#0000 40%),oklch(from var(--accent) .3 .06 160);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 1px 2px rgb(0 0 0/.4),0 16px 22px -10px rgb(30 8 0/.7)}
+.c-sec-letters-in .e{all:unset;position:absolute;left:var(--x);top:var(--y);width:min(14.5rem,46%);height:8.4rem;rotate:var(--a);border-radius:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:linear-gradient(150deg,rgb(255 255 255/.7),#0000 50%),oklch(from var(--accent) var(--c));box-shadow:0 0 0 .5px rgb(60 30 0/.3),0 2px 2px rgb(0 0 0/.3),0 10px 13px -3px rgb(20 6 0/.65);transition:translate .35s var(--spring),box-shadow .25s,opacity .2s}
+.c-sec-letters-in .e::before{content:"";position:absolute;right:11px;top:10px;width:36px;height:45px;background:var(--p) 50% 30%/170% auto;border:3px solid #fff;outline:1.5px dotted rgb(60 30 0/.45);outline-offset:-1.5px}
+.c-sec-letters-in .e b{position:absolute;left:18px;right:54px;bottom:16px;font:var(--display-weight) 1.1875rem/1.15 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.c-sec-letters-in .e:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:9}.c-sec-letters-in .e[aria-pressed=true]{opacity:.0;visibility:hidden}
+@media (hover:hover){.c-sec-letters-in .e:hover{translate:0 -7px;box-shadow:0 0 0 .5px rgb(60 30 0/.3),0 20px 22px -4px rgb(20 6 0/.6);z-index:8}}
+.c-sec-letters-in .open{position:relative;align-self:center;perspective:1200px}
+.c-sec-letters-in .sh{position:relative;padding:0;filter:drop-shadow(0 18px 18px rgb(30 8 0/.5)) drop-shadow(0 2px 2px rgb(0 0 0/.3))}
+.c-sec-letters-in .q,.c-sec-letters-in .a{position:relative;padding:28px 30px 26px;color:oklch(from var(--accent) .27 .05 262);transform-origin:50% 0}
+.c-sec-letters-in .q{border-radius:3px 3px 0 0;background:linear-gradient(#0000 calc(100% - 16px),rgb(0 0 0/.08)),linear-gradient(100deg,rgb(255 255 255/.8),#0000 60%),oklch(from var(--accent) var(--c))}
+.c-sec-letters-in .q p{font:var(--display-weight) clamp(1.375rem,2.7cqi,1.75rem)/1.28 var(--font-display);letter-spacing:-.022em}.c-sec-letters-in .q small{display:block;margin-top:14px;font-size:.9375rem;font-weight:500}
+.c-sec-letters-in .a{background:linear-gradient(rgb(0 0 0/.1),#0000 18px calc(100% - 14px),rgb(0 0 0/.06)),oklch(from var(--accent) .985 .006 90);border-radius:0 0 3px 3px;color:oklch(from var(--accent) .27 .05 40)}
+.c-sec-letters-in .a h3{margin:0 0 6px;font:650 1rem var(--font-body);color:oklch(from var(--accent) .45 .13 160)}.c-sec-letters-in .a p{font-size:1.125rem;line-height:1.5}
+.c-sec-letters-in .a::before{content:"";position:absolute;right:26px;top:-19px;width:15px;height:44px;border:3px solid oklch(from var(--accent) .62 .02 250);border-radius:9px;box-shadow:0 2px 2px rgb(0 0 0/.25),inset 0 2px 2px rgb(0 0 0/.2)}
+.c-sec-letters-in .note{margin-top:18px;padding:10px 16px;border-radius:10px;font-size:.9375rem;color:oklch(from var(--accent) .97 .02 85);background:oklch(from var(--accent) .3 .06 160/.92);width:fit-content}
+@container (max-width:44rem){.c-sec-letters-in .in{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 14px 18px}.c-sec-letters-in .l1{display:contents}.c-sec-letters-in .pl{padding:12px 18px 14px}.c-sec-letters-in .open{order:3}.c-sec-letters-in .mat{order:2;height:19.5rem;align-self:auto}.c-sec-letters-in .e{height:6.6rem}.c-sec-letters-in .e b{font-size:1rem;left:12px;bottom:10px;right:10px}.c-sec-letters-in .e::before{width:29px;height:36px;right:9px;top:8px}.c-sec-letters-in .q,.c-sec-letters-in .a{padding:22px 20px}}
+@media (forced-colors:active){.c-sec-letters-in .e{border:1px solid ButtonText}}
+</style>
+<section class="c-sec-letters-in" aria-labelledby="sec-letters-in-h"><div class="in">
+  <div class="l1"><div class="pl"><h2 id="sec-letters-in-h">What lands on our mat</h2></div><div class="mat"></div></div>
+  <div class="open"><div class="sh" role="status"><div class="q"><p></p><small></small></div><div class="a"><h3>We wrote back</h3><p></p></div></div><p class="note">The letters are examples. The answers are what we do.</p></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-sec-letters-in')) {
+  // outside, letter, from, answer, paper, stamp, where it fell: wide and narrow
+  const L = [
+    ['Is it worth it?', 'The chair cost eleven euros at a fair. My sister says glue costs more. Would you still mend it?', 'From someone with a wobbly chair', 'Yes. What it is worth is your business, the glue is ours. A loose leg is €18, whatever the chair cost.', '.93 .035 85', 'pictures/plate-7.webp', '4% 7% -6deg', '4% 6% -5deg'],
+    ['How long will I sit on the floor?', 'We have four chairs and five people. How long is one of them away?', 'From a family at a small table', 'Three days for a leg, nine for a new cane seat. We lend you a stool, and it is not a nice one, so you come back.', '.88 .055 220', 'pictures/plate-2.webp', '50% 5% 5deg', '51% 5% 4deg'],
+    ['The dog did it', 'He ate the front corner. The rest of the chair is fine, and so is the dog.', 'From the owner of both', 'Keep the pieces he left. We let new beech in and colour it. You will see the place for a year, and then you will not find it.', '.9 .06 40', 'pictures/plate-4.webp', '27% 36% -3deg', '27% 35% -3deg'],
+    ['May I watch?', 'I do not have a broken chair. I would only like to see how you do the cane.', 'From somebody who walks past every day', 'Thursdays after four, the door is open. Sit on anything that is not clamped.', '.95 .015 100', 'pictures/plate-9.webp', '3% 66% 5deg', '4% 65% 4deg'],
+    ['And if it breaks again?', 'It was mended once before, elsewhere, and it lasted until Christmas.', 'From somebody on the third floor', 'Then it is ours again, for two years, and it costs you nothing but the way here.', '.9 .05 145', 'pictures/plate-13.webp', '50% 65% -7deg', '50% 63% -5deg'],
+  ];
+  const $ = (q) => s.querySelector(q), mat = $('.mat'), sh = $('.sh'), q = $('.q'), a = $('.a'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = -1;
+  mat.innerHTML = L.map((l) => `<button class="e" type="button" aria-pressed="false" style="--c:${l[4]};--p:url(${l[5]})"><b>${l[0]}</b></button>`).join(''); const all = [...mat.children];
+  const lie = () => { const w = s.clientWidth > 704; all.forEach((e, i) => { const [x, y, r] = L[i][w ? 6 : 7].split(' '); e.style.setProperty('--x', x); e.style.setProperty('--y', y); e.style.setProperty('--a', r); }); };
+  const open = (i, first) => {
+    if (i === at) return; const e = all[i], r = e.getBoundingClientRect(), old = at; at = i; const [, text, from, back, c] = L[i]; q.style.setProperty('--c', c); $('.q p').textContent = text; $('.q small').textContent = from; $('.a p').textContent = back; all.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); if (first || calm) return;
+    // From the mat to the hand, then open: the lower part folds down.
+    const n = sh.getBoundingClientRect(), t = parseFloat(e.style.getPropertyValue('--a')), k = r.width / n.width; sh.animate([{ transform: `translate(${r.left + r.width / 2 - n.left - n.width / 2}px,${r.top + r.height / 2 - n.top - n.height / 4}px) rotate(${t}deg) scale(${k})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.25,1.05,.35,1)' }); a.animate([{ transform: 'rotateX(-172deg)', opacity: 0 }, { transform: 'rotateX(-90deg)', opacity: 0, offset: .3 }, { transform: 'rotateX(-88deg)', opacity: 1, offset: .32 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.3,.6,.3,1)' });
+    if (old >= 0) all[old].animate([{ opacity: 0, translate: '40px -30px', scale: 1.15 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: 300, easing: 'ease-out' });
+  };
+  all.forEach((e, i) => { e.onclick = () => { open(i); if (e.matches(':focus')) all[(i + 1) % all.length].focus({ preventScroll: true }); }; e.onkeydown = (k) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[k.key]; if (d) { k.preventDefault(); let n = i; do n = (n + d + all.length) % all.length; while (n === at); all[n].focus(); } }; });
+  new ResizeObserver(lie).observe(s); lie(); open(2, true);
+}
+</script>

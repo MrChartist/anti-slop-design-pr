@@ -1,0 +1,59 @@
+<!--
+id: sec-glossary
+title: The words of a craft, each shown on the thing itself
+use: eight to fourteen words people meet and do not know, all to be seen on one object
+not: abstract terms nobody can point at, or a hundred of them
+motion: the word opens where it stands, the glass slides to the place on the object, and its letter comes up behind, all in under half a second
+keys: the words are buttons, one after the other; letters jump to the first word they have
+picture: a steel helmet of about 1535, large, with a true-colour glass on it
+-->
+<style>
+.c-sec-glossary{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-sec-glossary *{box-sizing:border-box}.c-sec-glossary [hidden]{display:none!important}
+.c-sec-glossary h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sec-glossary p{margin:0;font-weight:500;text-wrap:pretty}
+.c-sec-glossary .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.c-sec-glossary *,.c-sec-glossary ::before,.c-sec-glossary ::after{transition:none!important;animation:none!important}}
+.c-sec-glossary .in{--bg:oklch(from var(--accent) .84 .095 8);--ink:oklch(from var(--accent) .27 .1 12);position:relative;height:43rem;color:var(--ink);background:radial-gradient(60% 70% at 70% 34%,rgb(255 255 255/.5),#0000),var(--bg);overflow:hidden}
+.c-sec-glossary .big{position:absolute;left:33%;top:50%;translate:0 -56%;font:var(--display-weight) clamp(26rem,72cqi,50rem)/.8 var(--font-display);letter-spacing:-.06em;color:oklch(from var(--accent) .72 .17 14);pointer-events:none}
+/* Cut out by hand along its edge, so that it stands before its letter. */
+.c-sec-glossary .fig{--s:min(37rem,54cqi);position:absolute;right:5%;top:calc(50% - 1.7rem);translate:0 -50%;width:var(--s);aspect-ratio:1510/1600;touch-action:manipulation}
+.c-sec-glossary .cut{position:absolute;inset:0;filter:drop-shadow(0 26px 22px oklch(from var(--accent) .3 .13 12/.55)) drop-shadow(0 3px 3px oklch(from var(--accent) .3 .13 12/.4))}.c-sec-glossary .cut img{display:block;width:100%;height:100%;filter:brightness(1.12) contrast(1.1);clip-path:polygon(1.2% 58.9%,7.9% 54.5%,13.2% 51.2%,17.4% 47.0%,14.3% 42.6%,14.8% 41.4%,19.3% 39.9%,16.8% 39.5%,17.7% 34.4%,19.9% 29.2%,23.8% 26.0%,28.5% 19.2%,34.4% 13.0%,41.1% 7.8%,48.3% 4.6%,55.6% 3.1%,62.3% 2.5%,68.2% 3.5%,73.1% 5.2%,77.9% 8.2%,82.1% 12.0%,85.8% 16.8%,87.9% 20.1%,91.4% 25.8%,94.2% 31.2%,96.3% 37.5%,96.8% 43.8%,95.4% 50.0%,92.7% 55.4%,88.9% 60.1%,86.6% 64.0%,84.8% 67.1%,87.4% 69.5%,88.6% 73.1%,87.9% 77.2%,85.4% 80.4%,78.1% 85.2%,70.2% 89.6%,62.3% 93.1%,53.0% 96.2%,42.4% 97.5%,36.0% 96.2%,29.4% 95.5%,23.8% 94.2%,18.3% 93.1%,17.7% 89.0%,15.1% 86.0%,11.0% 78.1%,6.6% 69.1%,3.2% 62.0%)}
+.c-sec-glossary .eye{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:clamp(7rem,14.500cqi,10rem);aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 5.5px rgb(0 0 0/.2),0 20px 30px -8px oklch(from var(--accent) .27 .1 12/.7);transition:left .45s cubic-bezier(.3,1.15,.4,1),top .45s cubic-bezier(.3,1.15,.4,1);pointer-events:none}
+.c-sec-glossary .eye img{position:absolute;width:calc(var(--s)*1.7);max-width:none;left:calc(50% - var(--s)*1.7*var(--x)/100);top:calc(50% - var(--s)*1.7*1.0596*var(--y)/100);transition:inherit}.c-sec-glossary .eye::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 4px 12px rgb(0 0 0/.4),inset 0 0 0 1px rgb(0 0 0/.2);background:linear-gradient(150deg,rgb(255 255 255/.34),#0000 38%)}
+.c-sec-glossary .l{display:contents}.c-sec-glossary .in h2,.c-sec-glossary dl{position:absolute;left:clamp(18px,4.6cqi,52px);top:clamp(22px,3.6cqi,38px);width:min(20rem,33cqi)}.c-sec-glossary dl{translate:0 34px}
+.c-sec-glossary h2{--h:1.25rem;line-height:1.3;letter-spacing:-.01em}
+.c-sec-glossary dl,.c-sec-glossary dt,.c-sec-glossary dd{margin:0}.c-sec-glossary dt button{all:unset;box-sizing:border-box;width:100%;min-height:44px;font:var(--display-weight) clamp(1.75rem,3.4cqi,2.25rem)/44px var(--font-display);letter-spacing:-.035em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:translate .35s var(--spring)}
+.c-sec-glossary dt button:focus-visible{outline:3px solid var(--ink);outline-offset:0;border-radius:8px}.c-sec-glossary dt [aria-expanded=true]{color:oklch(from var(--accent) .52 .21 14)}
+@media (hover:hover){.c-sec-glossary dt button:hover{translate:8px 0}}
+.c-sec-glossary dd{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .38s var(--ease-out),visibility 0s .38s}.c-sec-glossary dd.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s var(--ease-out),visibility 0s}
+.c-sec-glossary dd>p{overflow:hidden;font-size:1.0625rem}.c-sec-glossary dd>p::after{content:"";display:block;height:10px}
+.c-sec-glossary .az{position:absolute;left:clamp(12px,4cqi,44px);right:clamp(12px,4cqi,44px);bottom:16px;display:grid;grid-template-columns:repeat(26,1fr)}
+.c-sec-glossary .az button{all:unset;display:grid;place-items:center;min-width:0;height:44px;font:var(--display-weight) 1.375rem/1 var(--font-display);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.c-sec-glossary .az span{display:grid;place-items:center;height:44px;font:var(--display-weight) 1.375rem/1 var(--font-display);opacity:.32}.c-sec-glossary .az button::before{content:"";grid-area:1/1;width:38px;height:38px;border-radius:50%;background:linear-gradient(#fff,oklch(from var(--accent) .97 .02 10));box-shadow:0 4px 8px -2px oklch(from var(--accent) .27 .1 12/.5);scale:0;transition:scale .35s var(--spring)}.c-sec-glossary .az button b{grid-area:1/1;z-index:1;font-weight:inherit}.c-sec-glossary .az [aria-current]::before{scale:1}.c-sec-glossary .az button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:12px}
+@container (max-width:44rem){.c-sec-glossary .in{height:auto;padding:20px 16px 14px}.c-sec-glossary .in h2,.c-sec-glossary dl{position:relative;left:auto;top:auto;width:auto;translate:none}.c-sec-glossary dl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;column-gap:12px}.c-sec-glossary dd{grid-column:1/-1}.c-sec-glossary .fig{--s:min(80cqi,21rem);position:relative;right:auto;top:auto;translate:none;margin:14px 0 12px auto}.c-sec-glossary .big{top:12.5rem;left:-.06em;font-size:21rem}.c-sec-glossary dt button{font-size:1.75rem}.c-sec-glossary .az{position:relative;left:auto;right:auto;bottom:auto;margin-top:10px;grid-template-columns:repeat(13,1fr)}.c-sec-glossary .az button::before{width:25px;height:30px;border-radius:9px}.c-sec-glossary .az :is(button,span){font-size:1.125rem}}
+@media (forced-colors:active){.c-sec-glossary .az [aria-current]{outline:2px solid Highlight}}
+</style>
+<section class="c-sec-glossary" aria-labelledby="sec-glossary-h"><div class="in">
+  <div class="big" aria-hidden="true"></div>
+  <div class="l"><h2 id="sec-glossary-h">Ten words for one helmet</h2><div class="fig"><div class="cut"><img src="pictures/helmet.webp" alt="A steel helmet from the side, closed, with ridges over the bowl and small holes in front. German, about 1535."></div><div class="eye" aria-hidden="true"><img src="pictures/helmet.webp" alt=""></div></div><dl></dl></div>
+  <div class="az" role="group" aria-label="Letters"></div>
+</div></section>
+<script type="module">
+let ids = 0;
+for (const s of document.querySelectorAll('.c-sec-glossary')) {
+  // word, what it is, where on the picture (hundredths of its width and height)
+  const T = [['Bevor', 'The plate that guards chin and throat. It turns on the same bolt as the visor.', 72, 62], ['Breaths', 'Holes for air, and for a little of what is being shouted.', 30, 58], ['Comb', 'The ridge from front to back. It stiffens the bowl, and blows slide off it.', 62, 6.5], ['Fluting', 'Folds hammered into the plate. Thin steel with folds is as stiff as thick steel without.', 72, 22], ['Pivot', 'The bolt at the temple on which everything that opens turns.', 83.6, 40.5], ['Rivet', 'A pin hammered flat at the end. Some hold plates together, some the lining.', 86.5, 52], ['Roping', 'An edge turned over and filed to look like rope. A blade that slides along stops there.', 72, 89], ['Sight', 'The slit to look through. You see a strip of the world and turn your head a lot.', 34, 41.5], ['Skull', 'The bowl over the head. All the rest hangs from it.', 45, 20], ['Visor', 'The part in front that lifts. Down to fight, up to talk.', 47, 36]];
+  const n = ++ids, $ = (q) => s.querySelector(q), fig = $('.fig'), dl = $('dl'), az = $('.az'); let at = -1;
+  // On a wide page the figure stands outside the column; in the source it comes before the words, for the phone.
+  dl.innerHTML = T.map(([w, d], i) => `<dt><button type="button" aria-expanded="false" aria-controls="sec-glossary-${n}-${i}">${w}</button></dt><dd id="sec-glossary-${n}-${i}"><p>${d}</p></dd>`).join('');
+  az.innerHTML = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c) => { const i = T.findIndex((t) => t[0][0] === c); return i < 0 ? `<span aria-hidden="true">${c}</span>` : `<button type="button" data-i="${i}" aria-label="${c}, first word: ${T[i][0]}"><b>${c}</b></button>`; }).join('');
+  const words = [...dl.querySelectorAll('button')], defs = [...dl.querySelectorAll('dd')];
+  const show = (i) => { at = i; const [w, , x, y] = T[i]; fig.style.setProperty('--x', x); fig.style.setProperty('--y', y); if ($('.big').textContent !== w[0]) $('.big').textContent = w[0]; words.forEach((b, k) => b.setAttribute('aria-expanded', k === i)); defs.forEach((d, k) => d.classList.toggle('on', k === i)); az.querySelectorAll('button').forEach((b) => b.toggleAttribute('aria-current', T[b.dataset.i][0][0] === w[0])); };
+  words.forEach((b, i) => { b.onclick = () => show(i); b.onkeydown = (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const k = (i + d + T.length) % T.length; words[k].focus(); show(k); } }; });
+  // The same letter again goes on to its next word.
+  az.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const c = T[b.dataset.i][0][0], l = T.map((t, i) => i).filter((i) => T[i][0][0] === c), k = l.indexOf(at); show(l[(k + 1) % l.length]); };
+  // Pointing at the helmet works the other way round: the nearest thing says its name.
+  fig.onclick = (e) => { const r = fig.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100; show(T.reduce((b, t, i) => Math.hypot(t[2] - x, t[3] - y) < Math.hypot(T[b][2] - x, T[b][3] - y) ? i : b, 0)); };
+  show(7);
+}
+</script>

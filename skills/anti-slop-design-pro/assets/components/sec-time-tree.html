@@ -1,0 +1,92 @@
+<!--
+id: sec-time-tree
+title: A history read off the rings of a cut tree
+use: a long story with six to nine years that matter: a town, a family firm, a building, a garden
+not: a story of the last few months, or dates that need to be compared exactly
+motion: the pin goes with the hand from the bark to the middle; the trunk turns a little under it, heavily, and the picture of the year comes up in under half a second
+keys: the pin is a slider: arrows go from one year that matters to the next, Home to the first, End to the last
+picture: eight landscapes and one workshop, full width behind the trunk
+-->
+<style>
+.c-sec-time-tree{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-sec-time-tree *{box-sizing:border-box}.c-sec-time-tree [hidden]{display:none!important}
+.c-sec-time-tree h2{margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,5.4cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-sec-time-tree p{margin:0;font-weight:500;text-wrap:pretty}
+.c-sec-time-tree .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.c-sec-time-tree *,.c-sec-time-tree ::before,.c-sec-time-tree ::after{transition:none!important;animation:none!important}}
+.c-sec-time-tree .in{--D:min(52rem,86cqi);--px:21%;--py:69%;--an:0deg;position:relative;height:39rem;color:#fff;background:oklch(from var(--accent) .25 .02 60);touch-action:pan-y}
+.c-sec-time-tree .v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.c-sec-time-tree .v.on{opacity:1}
+.c-sec-time-tree .in::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(250deg,rgb(0 0 0/.72),rgb(0 0 0/.34) 40%,#0000 66%),linear-gradient(rgb(0 0 0/.3),#0000 50%);pointer-events:none}
+.c-sec-time-tree .log{position:absolute;z-index:2;left:var(--px);top:var(--py);width:var(--D);height:var(--D);margin:calc(var(--D)/-2) 0 0 calc(var(--D)/-2);cursor:grab;filter:drop-shadow(0 26px 34px rgb(0 0 0/.62)) drop-shadow(0 4px 5px rgb(0 0 0/.4))}
+.c-sec-time-tree .log canvas{display:block;width:100%;height:100%}
+.c-sec-time-tree .log .hl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* The rule lies still on the wood; the trunk turns beneath it. */
+.c-sec-time-tree .rule{position:absolute;z-index:3;left:var(--px);top:var(--py);width:calc(var(--D)*.48);height:0;rotate:var(--an);transform-origin:0 0;pointer-events:none}
+.c-sec-time-tree .rule::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,#fff,rgb(255 255 255/.75));box-shadow:0 2px 3px rgb(0 0 0/.6)}
+.c-sec-time-tree .rule i{position:absolute;top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.6)}
+.c-sec-time-tree .pin{all:unset;position:absolute;top:-24px;left:0;width:48px;height:48px;margin-left:-24px;display:grid;place-items:center;cursor:grab;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+.c-sec-time-tree .pin::before{content:"";width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 36% 26%,#fff,oklch(from var(--accent) .72 .19 38) 30%,oklch(from var(--accent) .55 .2 32) 70%,oklch(from var(--accent) .38 .15 30));box-shadow:0 1px 2px rgb(0 0 0/.5),0 12px 12px -3px rgb(0 0 0/.6);transition:scale .35s var(--spring)}
+.c-sec-time-tree .pin:active::before{scale:1.2}.c-sec-time-tree .pin:focus-visible::before{outline:3px solid #fff;outline-offset:3px}
+.c-sec-time-tree .say{position:absolute;z-index:4;right:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);width:min(22rem,36cqi);pointer-events:none;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-sec-time-tree h2{--h:1.25rem;line-height:1.3;letter-spacing:-.01em}
+.c-sec-time-tree .y{display:block;margin:.6rem 0 .4rem -.04em;font:var(--display-weight) clamp(4.5rem,12.4cqi,8.4rem)/.88 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);font-variant-numeric:lining-nums tabular-nums}
+.c-sec-time-tree .say b{display:block;margin-bottom:4px;font:var(--display-weight) 1.625rem/1.15 var(--font-display);letter-spacing:-.02em}.c-sec-time-tree .say p{font-size:1.125rem}
+.c-sec-time-tree .say small{display:block;margin-top:14px;font-size:.9375rem;font-weight:500;color:rgb(255 255 255/.86)}
+@container (max-width:44rem){.c-sec-time-tree .in{--D:39rem;--px:14%;--py:84%;--an:-52deg;height:46rem}.c-sec-time-tree .in::before{background:linear-gradient(rgb(0 0 0/.72),rgb(0 0 0/.42) 42%,#0000 62%)}.c-sec-time-tree .say{left:20px;right:20px;width:auto}.c-sec-time-tree .y{font-size:6rem}.c-sec-time-tree .say small{margin-top:8px}}
+</style>
+<section class="c-sec-time-tree" aria-labelledby="sec-time-tree-h"><div class="in">
+  <img class="v" src="pictures/green-3.webp" alt=""><img class="v" src="pictures/sky-2.webp" alt=""><img class="v" src="pictures/place-18.webp" alt=""><img class="v" src="pictures/place-25.webp" alt=""><img class="v" src="pictures/sky-3.webp" alt=""><img class="v" src="pictures/place-23.webp" alt=""><img class="v" src="pictures/poppies.webp" alt=""><img class="v" src="pictures/work-2.webp" alt="">
+  <div class="log"><canvas></canvas><svg class="hl" aria-hidden="true"><path fill="none"/></svg></div>
+  <div class="rule"><button class="pin" type="button" role="slider" aria-label="Year in the tree"></button></div>
+  <div class="say"><h2 id="sec-time-tree-h">What the oak on the green saw</h2><output class="y" aria-hidden="true"></output><div role="status"><b></b><p></p></div><small></small></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-sec-time-tree')) {
+  const FIRST = 1893, LAST = 2025;
+  // year, name, line. The weather is England's and is on record; the oak is a sample.
+  const Y = [[1893, 'A dry spring, and a seedling', 'Hardly any rain from March to June. An acorn comes up on the green all the same.'], [1921, 'Clouds that came to nothing', 'The driest year anybody had measured. A ring you can hardly see.'], [1947, 'Snow until the middle of March', 'Somewhere in the country it fell every day for eight weeks. Then the floods.'], [1976, 'Fifteen days above 32 degrees', 'Late June and early July. Standpipes in the street, and the thinnest ring but one.'], [1987, 'The small hours of 16 October', 'Fifteen million trees went over. This one lost a branch as thick as a man.'], [2012, 'It rained from April on', 'The wettest year England had written down. For an oak, a feast: a wide pale ring.'], [2022, 'Forty degrees in July', 'For the first time. The leaves were brown by August, and it held on.'], [2025, 'The last ring', 'The roots had gone. It came down in February. It is in the workshop now, on its way to being a table.']];
+  const $ = (q) => s.querySelector(q), box = $('.in'), log = $('.log'), cv = $('canvas'), pin = $('.pin'), rule = $('.rule'), hl = $('.hl path'), pics = [...s.querySelectorAll('.v')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rnd = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); }, soft = (x) => { const i = Math.floor(x), f = x - i, t = f * f * (3 - 2 * f); return rnd(i) * (1 - t) + rnd(i + 1) * t; };
+  // How much it grew each year: slowly at first and in old age, thin in the dry years, wide in the wet one.
+  const DRY = { 1893: .5, 1921: .28, 1922: .6, 1947: .75, 1976: .3, 1977: .55, 1988: .6, 2012: 1.9, 2022: .42 }, w = []; let sum = 0; for (let y = FIRST; y <= LAST; y++) { const a = y - FIRST, v = (.7 + Math.min(1, a / 30) * .55 - Math.max(0, a - 80) / 53 * .55) * (.72 + rnd(y) * .56) * (DRY[y] || 1); w.push(v); sum += v; }
+  const edge = []; w.reduce((r, v, i) => (edge[i] = (r + v) / sum, r + v), 0);
+  // A trunk is never round: the same swellings run through every ring, stronger towards the bark.
+  const form = (a, r) => 1 + r * (.05 * Math.sin(a * 2 + 1) + .035 * Math.sin(a * 3 + 2.4) + .02 * Math.sin(a * 5 + .5) - .05 * Math.exp(-(((a + 7.6) % 6.283 - 1.9) ** 2) * 26)) + .012 * Math.sin(a * 9 + r * 11);
+  const BARK = .455; let D = 0, turn = 0, want = 0, r = 1, to = 1, on = false, held = false, last = 0, near = -1;
+  const pt = (a, k) => { const q = BARK * D * k * form(a, k); return [D / 2 + Math.cos(a) * q, D / 2 + Math.sin(a) * q]; };
+  const paint = () => {
+    const d = Math.min(2, devicePixelRatio || 1) * (D > 700 ? .85 : 1), c = cv.getContext('2d'); cv.width = cv.height = D * d; c.scale(d, d); c.lineJoin = 'round';
+    const ring = (k, wob = 0) => { c.beginPath(); for (let i = 0; i <= 180; i++) { const a = i / 180 * 6.28318, [x, y] = pt(a, k * (1 + wob * (rnd(i % 180) - .5))); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); };
+    // bark: plates with deep gaps between them, then the thin dark line where it grew
+    const bark = (k, deep, seed, f) => { c.beginPath(); for (let i = 0; i < 900; i++) { const a = i / 900 * 6.28318, e = Math.min(1, (900 - i) / 30), n = soft(i * f + seed) * e + soft(seed) * (1 - e), m = soft(i * .9 + seed * 3) * e, [x, y] = pt(a, k - deep * (n < .34 ? (.34 - n) * 2.6 : 0) + .008 * m); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.fill(); };
+    c.fillStyle = 'oklch(.2 .02 50)'; bark(1.05, .02, 1, .3); c.fillStyle = 'oklch(.36 .03 58)'; bark(1.062, .085, 40, .24); c.fillStyle = 'oklch(.45 .035 62)'; bark(1.05, .08, 90, .31); c.fillStyle = 'oklch(.38 .04 52)'; bark(1.034, .05, 150, .27); c.fillStyle = 'oklch(.24 .04 48)'; ring(1.012); c.fill();
+    ring(1); const g = c.createRadialGradient(D / 2, D / 2, 0, D / 2, D / 2, D * BARK); g.addColorStop(0, 'oklch(.56 .09 52)'); g.addColorStop(.55, 'oklch(.66 .09 58)'); g.addColorStop(.8, 'oklch(.7 .085 64)'); g.addColorStop(.86, 'oklch(.82 .07 76)'); g.addColorStop(1, 'oklch(.85 .065 80)'); c.fillStyle = g; c.fill(); c.save(); c.clip();
+    // rays from the middle, the way oak shows them
+    for (let i = 0; i < 620; i++) { const a = rnd(i) * 6.283, k = .05 + rnd(i + 900) * .9, l = .03 + rnd(i + 300) * .12; c.beginPath(); c.moveTo(...pt(a, k)); c.lineTo(...pt(a + .004, Math.min(1, k + l))); c.strokeStyle = `oklch(.93 .04 80/${.1 + rnd(i + 77) * .16})`; c.lineWidth = .6 + rnd(i + 5) * .9; c.stroke(); }
+    w.forEach((v, i) => { const k = edge[i], n = v / sum * BARK * D; ring(k - v / sum * .3, .002); c.strokeStyle = `oklch(.4 .09 48/${.16 + rnd(i) * .12})`; c.lineWidth = n * .62; c.stroke(); ring(k, .002); c.strokeStyle = `oklch(.33 .08 44/${.5 + rnd(i + 40) * .35})`; c.lineWidth = Math.max(.7, n * .16); c.stroke(); });
+    // it dried: splits that start in the middle
+    for (const [a, l, b] of [[2.4, .82, 5], [4.9, .5, 3.4], [.75, .34, 2.6], [5.75, .22, 2]]) { c.beginPath(); c.moveTo(...pt(a, .01)); for (let i = 1; i <= 9; i++) c.lineTo(...pt(a + b / (D * .06 * i + 30) + (rnd(i + a) - .5) * .02, l * i / 9)); for (let i = 8; i > 0; i--) c.lineTo(...pt(a - b / (D * .06 * i + 30) + (rnd(i + a) - .5) * .02, l * i / 9)); c.closePath(); c.fillStyle = 'oklch(.2 .04 45)'; c.fill(); }
+    // saw marks, and the light from above
+    c.globalAlpha = .05; c.lineWidth = 2; for (let i = 0; i < 46; i++) { c.beginPath(); c.arc(-D * .6, D * 1.5, D * (.62 + i * .043), -1.4, 0); c.strokeStyle = i % 2 ? '#fff' : '#000'; c.stroke(); } c.globalAlpha = 1; c.restore(); ring(1.004); c.strokeStyle = 'oklch(.9 .06 80/.55)'; c.lineWidth = 1.5; c.stroke();
+  };
+  const ang = () => parseFloat(getComputedStyle(rule).rotate) * Math.PI / 180 || 0, yearAt = (k) => { let i = edge.findIndex((e) => e >= k); if (i < 0) i = w.length - 1; return FIRST + i; }, mid = (y) => { const i = y - FIRST; return edge[i] - w[i] / sum / 2; };
+  const show = () => {
+    const a = ang() - turn, k = Math.max(.004, Math.min(.998, r)), y = yearAt(k), i = y - FIRST; pin.style.left = `${BARK * D * k * form((a % 6.283 + 6.283) % 6.283, k)}px`; log.style.transform = `rotate(${turn}rad)`;
+    let d = ''; const kk = mid(y); for (let j = 0; j < 120; j++) { const [x, z] = pt(j / 120 * 6.28318, kk); d += `${j ? 'L' : 'M'}${x.toFixed(1)} ${z.toFixed(1)}`; } hl.setAttribute('d', d + 'z'); hl.setAttribute('stroke-width', Math.max(2.2, w[i] / sum * BARK * D * .9)); hl.setAttribute('stroke', 'oklch(.68 .21 36)');
+    $('.y').textContent = y; const n = Y.reduce((b, e, j) => Math.abs(e[0] - y) < Math.abs(Y[b][0] - y) ? j : b, 0), exact = Y[n][0] === y; $('.say small').textContent = `Ring ${i + 1} of ${w.length}, ${(w[i] * 2.4).toLocaleString(document.documentElement.lang || undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm wide`;
+    if (n !== near) { near = n; pics.forEach((p, j) => p.classList.toggle('on', j === n)); $('.say b').textContent = Y[n][1]; $('.say p').textContent = Y[n][2]; } $('.say [role=status]').style.opacity = exact || !held ? 1 : .35;
+    pin.setAttribute('aria-valuenow', y); pin.setAttribute('aria-valuetext', `${y}. ${exact ? Y[n][1] : ''}`); return n;
+  };
+  const run = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { r += (to - r) * (held ? .16 : .045); turn += (want - turn) * .014; } show(); if (held || Math.abs(to - r) > .0004 || Math.abs(want - turn) > .0006) requestAnimationFrame(run); else { r = to; turn = want; on = false; show(); } };
+  const go = (k) => { to = k; want = (1 - k) * 1.5; if (calm) { r = to; turn = want; return show(); } if (!on) { on = true; last = performance.now(); requestAnimationFrame(run); } };
+  const pick = (n) => go(mid(Y[Math.max(0, Math.min(Y.length - 1, n))][0])), close = (k) => Y.reduce((b, e, j) => Math.abs(mid(e[0]) - k) < Math.abs(mid(Y[b][0]) - k) ? j : b, 0);
+  const from = (e) => { const q = log.getBoundingClientRect(), dx = e.clientX - (q.left + q.right) / 2, dy = e.clientY - (q.top + q.bottom) / 2, k = Math.hypot(dx, dy) / (BARK * D); return Math.max(.004, Math.min(.998, k)); };
+  for (const e of [pin, log]) e.onpointerdown = (ev) => { if (ev.button) return; if (e === pin || ev.pointerType === 'mouse') { ev.preventDefault(); held = true; e.setPointerCapture(ev.pointerId); } pin.focus({ preventScroll: true, focusVisible: false }); go(from(ev)); };
+  for (const e of [pin, log]) { e.onpointermove = (ev) => { if (held) go(from(ev)); }; e.onpointerup = e.onpointercancel = (ev) => { held = false; pick(close(from(ev))); }; }
+  pin.onkeydown = (e) => { const n = close(to), m = { ArrowRight: n + 1, ArrowUp: n + 1, ArrowLeft: n - 1, ArrowDown: n - 1, Home: 0, End: Y.length - 1 }[e.key]; if (m !== undefined) { e.preventDefault(); pick(m); } };
+  pin.setAttribute('aria-valuemin', FIRST); pin.setAttribute('aria-valuemax', LAST);
+  rule.insertAdjacentHTML('afterbegin', Y.map((e) => `<i style="left:${(mid(e[0]) * BARK / .48 * 100).toFixed(2)}%"></i>`).join(''));
+  const fit = () => { const d = log.offsetWidth; if (d && d !== D) { D = d; paint(); show(); } }; new ResizeObserver(fit).observe(log);
+  r = to = mid(1987); want = turn = (1 - r) * 1.5; fit();
+}
+</script>

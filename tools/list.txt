@@ -383,6 +383,21 @@ Gallery | even, uneven, wall | *sec-gallery
 Carousel | | *sec-carousel
 Moving strip of words | | *sec-strip
 Code with copy | | *sec-code
+Questions in a button cabinet | six drawers, one out on the counter, buttons to push about | *sec-faq-drawers
+Honey jars at true size | three sizes, a month or a year | *sec-price-shelf
+History in the rings of an oak | 1893 to 2025, a pin along the rings, a picture behind each year | *sec-time-tree
+Four fields you can count | 240 cabbages, 96 pumpkins, 38 sheep, 17 trees; counted by hand or by press | *sec-numbers-fields
+Museum wall after closing time | eight works, a lamp for the one you stand at, true captions | *sec-gallery-wall
+Photographs strewn on a table | strewn, dark to light, red to blue; turn, turn over | *sec-gallery-table
+Felt letter board with the menu | lunch or supper by the clock, chosen dishes, the sum | *sec-menu-board
+One evening, four rooms, one ribbon | fits, clashes with what you miss, taken | *sec-programme
+Office from above, empty desks | five jobs, chair pulled out, chair tried | *sec-jobs-desks
+Sea chart with the ferry | three harbours, boat placed by the timetable, another hour by slider | *sec-map-sea
+Red wall of letter boxes | the words lift the right flap; press a box or carry the letter; empty letter refused | *sec-contact-pigeonholes
+Two breads that keep step | yeast and sourdough, scroll either side, differences in bands, two running clocks | *sec-compare-scroll
+Night train to the sea | six sentences, from night to morning, stops to jump to | *sec-story-window
+Ten words for one helmet | word, letter or the helmet itself opens it; a glass on the place | *sec-glossary
+Letters on the doormat | five example letters, one open with the answer | *sec-letters-in
 ## N. Footers | footers | Footers | People who reach the end did not find it, or want more. Give them the way to a person, the full list, or a name to remember.
 Simple footer | | *footer
 Huge word | | *foot-word

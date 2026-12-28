@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**590 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**605 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -441,6 +441,21 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | M15 | Carousel |  | finished | `sec-carousel` |
 | M16 | Moving strip of words |  | finished | `sec-strip` |
 | M17 | Code with copy |  | finished | `sec-code` |
+| M18 | Questions in a button cabinet | six drawers, one out on the counter, buttons to push about | finished | `sec-faq-drawers` |
+| M19 | Honey jars at true size | three sizes, a month or a year | finished | `sec-price-shelf` |
+| M20 | History in the rings of an oak | 1893 to 2025, a pin along the rings, a picture behind each year | finished | `sec-time-tree` |
+| M21 | Four fields you can count | 240 cabbages, 96 pumpkins, 38 sheep, 17 trees; counted by hand or by press | finished | `sec-numbers-fields` |
+| M22 | Museum wall after closing time | eight works, a lamp for the one you stand at, true captions | finished | `sec-gallery-wall` |
+| M23 | Photographs strewn on a table | strewn, dark to light, red to blue; turn, turn over | finished | `sec-gallery-table` |
+| M24 | Felt letter board with the menu | lunch or supper by the clock, chosen dishes, the sum | finished | `sec-menu-board` |
+| M25 | One evening, four rooms, one ribbon | fits, clashes with what you miss, taken | finished | `sec-programme` |
+| M26 | Office from above, empty desks | five jobs, chair pulled out, chair tried | finished | `sec-jobs-desks` |
+| M27 | Sea chart with the ferry | three harbours, boat placed by the timetable, another hour by slider | finished | `sec-map-sea` |
+| M28 | Red wall of letter boxes | the words lift the right flap; press a box or carry the letter; empty letter refused | finished | `sec-contact-pigeonholes` |
+| M29 | Two breads that keep step | yeast and sourdough, scroll either side, differences in bands, two running clocks | finished | `sec-compare-scroll` |
+| M30 | Night train to the sea | six sentences, from night to morning, stops to jump to | finished | `sec-story-window` |
+| M31 | Ten words for one helmet | word, letter or the helmet itself opens it; a glass on the place | finished | `sec-glossary` |
+| M32 | Letters on the doormat | five example letters, one open with the answer | finished | `sec-letters-in` |
 
 ## N. Footers
 
