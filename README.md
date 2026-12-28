@@ -187,17 +187,19 @@ Build those pages plainly, run `calibrate` on the folder, and the deal steers aw
 
 The meters separate well. Of twenty real sites, three are flagged, among them stripe.com and tailwindcss.com, which the default look was copied from. A model told "it must not look AI-generated" scored 0 to 1 on *default* and 12 on *costume*.
 
-**Against the other kits.** Five builders made the same three pages: a landing page, a local shop and a working screen. Three judges used them live without knowing whose was whose. Nine rankings:
+**Against the other kits.** The newest round: five pages, from a dog groomer to a crypto dashboard, each made by five builders and marked by three judges who did not know whose was whose. “Would you put it live”, out of ten:
 
-| Built with | First | Last | Mean place of 5 |
+| Built with | All five | First of 15 | Last of 15 |
 |---|---|---|---|
-| **On Purpose** | 5 | 0 | **1.6** |
-| Anthropic's frontend-design | 1 | 0 | 2.4 |
-| no kit | 2 | 0 | 2.7 |
-| UI UX Pro Max | 1 | 1 | 3.4 |
-| taste-skill | 0 | 8 | 4.9 |
+| Impeccable | **7.7** | 3 | 0 |
+| **On Purpose** | **7.4** | 5 | 2 |
+| Anthropic's frontend-design | 7.2 | 7 | 3 |
+| UI UX Pro Max | 5.6 | 0 | 6 |
+| no kit | 5.4 | 0 | 4 |
 
-![The same landing page, built five times](docs/img/compare-a.jpg)
+We are not first there. In the round before, with three other pages and without Impeccable, we were.
+
+![The same landing page, built six times: twice by us](docs/img/round8-books.webp)
 
 What each of them does better than we do, and what we changed because of it: [docs/COMPARE.md](docs/COMPARE.md). Run it yourself, or against us: [eval/blind](eval/blind/).
 

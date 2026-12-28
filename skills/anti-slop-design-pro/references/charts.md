@@ -23,7 +23,7 @@ More than four lines: small copies of the same chart, same scale, one each.
 ## How to draw it
 
 - **The title says what happened**, not what is measured: “Room 6 has been warming since 02:10”. Under it, small: the measure, the unit, the period.
-- **Names beside the lines**, at their end, in ink with a coloured mark. A legend makes people match colours by memory.
+- **Names beside the lines**, at their end, in ink with a coloured mark. A legend makes people match colours by memory. More than three entries and the form is wrong: three blind judges put a clever chart of ours fourth of five because it needed seven.
 - Bars start at zero. A line may start elsewhere, and then the axis shows where.
 - Three to five horizontal lines, thin and pale. No frame, no vertical lines, no shadow, no depth.
 - Round numbers on the axis, the unit once. Times in the reader's own zone, said out loud.

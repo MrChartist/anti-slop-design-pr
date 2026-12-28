@@ -22,6 +22,10 @@ Ask what decision this screen serves, then put the thing that changes the decisi
 - Charts: title states the finding, label lines directly, axis from zero for bars, one highlight colour against grey. All of it: `references/charts.md`.
 - Colour is for state. If everything is coloured, nothing is wrong.
 
+## First, what it must do
+
+Write down the five or six things every product of this kind lets people do, before any idea: a trading desk opens and closes a trade, a shop takes the order, a calendar adds a day. Then the idea, and put it on the thing people came for. A brilliant view with one of them missing loses to a plain one that has them all.
+
 ## Forms
 
 - Not connected yet? The answer to the press says so and gives the number, the address, a copy of what they wrote. Never “sent”, and never a box above the form saying it is switched off. “To confirm” notes go to the owner, not onto the page.

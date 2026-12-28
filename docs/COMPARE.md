@@ -1,8 +1,63 @@
 # Held against the other kits
 
-December 2026. The marks out of ten are in [SCORECARD.md](SCORECARD.md). We read the open kits people install for the same job, listed where each is better, and let four of them build the same three pages as ours for judges who did not know whose was whose.
+December 2026. The marks out of ten are in [SCORECARD.md](SCORECARD.md). We read the open kits people install for the same job, listed where each is better, and twice let others build the same pages as ours for judges who did not know whose was whose.
 
-## The blind test
+## The newest blind test: five pages, Impeccable included
+
+28 December 2026. A landing page (Ledgerleaf, bookkeeping), a local business (Pennywell, dog grooming), a working screen (Larkfield, a dispatch desk), a shop (Holm & Fell, bags), and one page from a single sentence: “Create a design. Create a dashboard for crypto traders.” The same strong model built all of them, each time with another kit. For each page three judges, who saw letters and not names. Fifteen rankings:
+
+| Built with | First | Second | Third | Fourth | Last | Clear | Own | New | Made | Works | Brief | Would ship |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Impeccable | 3 | 7 | 4 | 1 | 0 | 8.3 | 8.5 | 7.3 | 7.7 | 8.4 | 8.6 | **7.7** |
+| **On Purpose** | 5 | 5 | 1 | 2 | 2 | 8.3 | 8.1 | 7.2 | 7.8 | 8.8 | 8.4 | **7.4** |
+| frontend-design | 7 | 2 | 2 | 1 | 3 | 8.5 | 7.3 | 6.8 | 7.6 | 8.3 | 8.4 | **7.2** |
+| UI UX Pro Max | 0 | 1 | 5 | 3 | 6 | 8.0 | 5.1 | 5.1 | 7.6 | 8.4 | 8.8 | **5.6** |
+| no kit | 0 | 0 | 3 | 8 | 4 | 7.9 | 5.9 | 5.3 | 7.0 | 7.9 | 8.5 | **5.4** |
+
+“Would ship”, page by page:
+
+| | Landing page | Local business | Working screen | Shop | Crypto |
+|---|---|---|---|---|---|
+| Impeccable | 7.7 | **8.7** | 7.0 | 8.3 | 6.7 |
+| **On Purpose** | **9.0** | 5.7 | 8.0 | **8.7** | 5.7 |
+| frontend-design | 5.7 | 8.3 | **9.0** | 4.3 | **8.7** |
+| UI UX Pro Max | 4.3 | 4.0 | 5.7 | 7.0 | 7.0 |
+| no kit | 5.0 | 5.7 | 5.0 | 6.0 | 5.3 |
+
+So we are not first. Three kits lie close together, and each wins pages and loses pages. Ours was the best on two, and fourth on two.
+
+What the five pages took, readers included:
+
+| | Money, at list prices | Tokens written | All tokens | Working time |
+|---|---|---|---|---|
+| frontend-design | $11 | 0.33 m | 9 m | 1 h 2 min |
+| no kit | $17 | 0.33 m | 12 m | 2 h 19 min |
+| UI UX Pro Max | $19 | 0.36 m | 20 m | 2 h 35 min |
+| Impeccable | $36 | 0.63 m | 43 m | 3 h 18 min |
+| **On Purpose** | $44 | 0.73 m | 54 m | 4 h 2 min |
+
+Ours was the dearest. The way of working that `plan` sets up, with small models for the gathering, was tried on the first two pages: $9 instead of $17, and 7.0 instead of 7.3 for “would ship”. It was better on one page and worse on the other.
+
+![The crypto dashboard, five times](img/round8-crypto.webp)
+![The landing page](img/round8-books.webp)
+![The local business](img/round8-dogs.webp)
+![The working screen](img/round8-desk.webp)
+![The shop](img/round8-bags.webp)
+
+**What we lost on, and what we did.**
+
+| Said by the judges | Done |
+|---|---|
+| Crypto: “nowhere on the page can a trader open a new trade” | The outline now has a line `must:`, what everybody has to be able to do in such a thing. It says so while it is empty, and whoever goes through the finished site tries each from beginning to end |
+| Crypto: the main picture “needs a seven-item legend” | A rule for every builder: more than three entries and the form is wrong |
+| Crypto: the winner put its new idea on the price chart itself, ours beside it | The new idea belongs on the thing people came for |
+| Dogs: a box above the form says that booking is not switched on | Our own rule had asked for it. The answer to the press says so now, not the page before it |
+| Desk: drivers stand by alphabet, so the first button is one who comes 27 minutes late | A list to choose from stands best first, with the reason |
+| Bags: the things packed are white outlines, a knot when there are several | What people must judge by eye is shown as it looks |
+
+**What is unfair about it.** We ran it and wrote the briefs. The judges are AI agents. The mark for “new” was added after we had seen the crypto pages. Our reader's sheet asks much the same as the judges' sheet, which helps us. Ours had one to three rounds with a reader, Impeccable one with the reviewer it asks for, the others none, because their kits do not ask for one. Impeccable can roll a style by chance; that step waits for an answer about sharing usage data, which only a person can give, so its maker chose by hand. Several makers worked at the same time on one machine, so the hours are longer than they need be. taste-skill was not in this round.
+
+## The first blind test
 
 Three briefs: a landing page (Quorum, meeting notes), a local shop (Halden Cycles) and a working screen (Coldline, a cold store at night). Five builders: this kit, [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/Leonxlnx/taste-skill), Anthropic's [frontend-design](https://github.com/anthropics/skills), and one with no kit at all. One model built all fifteen pages, one attempt each. Three judges got the pages under letters, shuffled anew for each page and each judge, used them live at two sizes and marked them from 1 to 10.
 
@@ -31,7 +86,7 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 ![The landing page, five times](img/compare-a.jpg)
 ![The working screen, five times](img/compare-c.jpg)
 
-**What it does not show.** The judges are AI agents, not people. We ran it ourselves, and wrote the briefs. Three pages are few, and a place more or less is noise. The builder without a kit did well: a strong model needs less help than it did, and a kit earns its place only where it adds something. Impeccable is not in this test. Its detector we did run, against forty hidden faults in each of two websites: [SCORECARD.md](SCORECARD.md). Everything needed to run it again, or against us, is in [eval/blind](../eval/blind/).
+**What it does not show.** The judges are AI agents, not people. We ran it ourselves, and wrote the briefs. Three pages are few, and a place more or less is noise. The builder without a kit did well: a strong model needs less help than it did, and a kit earns its place only where it adds something. Impeccable is not in this first test. Its detector we did run, against forty hidden faults in each of two websites: [SCORECARD.md](SCORECARD.md). Everything needed to run it again, or against us, is in [eval/blind](../eval/blind/).
 
 **What ours was marked down for, and what we did.**
 

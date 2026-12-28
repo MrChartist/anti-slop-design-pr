@@ -30877,7 +30877,7 @@ function readPlan(cwd = process.cwd()) {
     const top = /^#\s+(?:Outline:\s*)?(.+)$/.exec(l), head = /^##\s+(\S+)\s*(.*)$/.exec(l), line2 = /^([a-z]+):\s*(.*)$/i.exec(l);
     if (top) p.subject = top[1].trim();
     else if (head) p.parts.push(now = { name: head[1].toLowerCase(), title: head[2].trim() });
-    else if (line2 && !now && ["idea", "tokens"].includes(line2[1].toLowerCase())) p[line2[1].toLowerCase()] = line2[2].trim();
+    else if (line2 && !now && ["idea", "tokens", "must"].includes(line2[1].toLowerCase())) p[line2[1].toLowerCase()] = line2[2].trim();
     else if (line2 && now && KEYS3.includes(line2[1].toLowerCase())) now[line2[1].toLowerCase()] = line2[2].trim();
     else if (l.trim() && !now) p.notes += `${l.trim()}
 `;
@@ -30892,7 +30892,7 @@ function readPlan(cwd = process.cwd()) {
   return p;
 }
 var RESEARCH = {
-  users: ["Users", "who comes and what they come to do", "## Users, ## Uses, ## Questions, in order", "Read what is in the project first. Then reviews, forums and questions that real customers of such places ask. The most important person and the most frequent task come first, then what makes them give up."],
+  users: ["Users", "who comes and what they come to do", "## Users, ## Uses, ## Must do, ## Questions, in order", "Read what is in the project first. Then reviews, forums and questions that real customers of such places ask. The most important person and the most frequent task come first, then what makes them give up. Must do: the five or six things every product of this kind lets people do, so that without one of them it is not that kind of product (a trading desk: open a trade)."],
   sites: ["Sites", "what the good ones do", "## What good ones do", 'Run: antislop sites "<trade>". Open five: the two everybody is held against, one from the same country, one small one with outstanding design, and any the person named. For each: antislop like <address> --for layout photographs it; open that picture, for the code of a page does not show what it looks like. One refuses? Take another, until five are seen. What do all of them do? What does only the best do? What look do they share, to be left alone?'],
   facts: ["Facts", "what is true and can be said", "## Facts, ## Not known", "Collect every price, hour, address, name, rule and number from the project and from what the person gave. Exact words, exact figures. What a visitor will ask and nobody has answered goes under Not known. Add nothing."],
   pictures: ["Pictures", "real pictures that may be used", "## Pictures", `Run: antislop pictures "<thing>" for four or five things of this subject. Look at twenty, take the best six into ./pictures. One line each: file, what it shows, where words could stand on it, its source. The person's own photographs come before any of these.`]

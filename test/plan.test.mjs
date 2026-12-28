@@ -37,6 +37,8 @@ test('an outline names every section by its place, and says what is wrong with i
   const d = folder(); assert.equal(startPlan('a dog groomer in a small town', ['home', 'book'], useOf('a dog groomer in a small town'), d), true); assert.equal(startPlan('x', ['home'], null, d), false);
   const p = readPlan(d); assert.ok(p.parts.length > 5); assert.ok(p.parts.every((s) => /^[a-z]+\/[a-z0-9-]+$/.test(s.name)), p.parts.map((s) => s.name).join()); assert.ok(p.parts.some((s) => s.name === 'book/first')); assert.match(planFaults(p).join('\n'), /no idea yet/);
   put(d, '.antislop/outline.md', OUT.replace('part: tabs', 'part: tabz').replace('home/hours ', 'home/first ')); const f = planFaults(readPlan(d)).join('\n'); assert.match(f, /there is no part “tabz”/); assert.match(f, /home\/first is there twice/);
+  assert.match(planFaults(p).join('\n'), /“must:” is empty/); // a first outline asks what everybody must be able to do, and the one who checks the site tries each
+  put(d, '.antislop/outline.md', OUT.replace('tokens:', 'must: book a groom; ring the salon\ntokens:')); const m = readPlan(d); assert.deepEqual(planFaults(m), []); assert.match(giveText(m, 'check', { cwd: d }), /from beginning to end: book a groom; ring the salon/);
   put(d, '.antislop/outline.md', OUT); assert.deepEqual(planFaults(readPlan(d)), []);
 });
 
