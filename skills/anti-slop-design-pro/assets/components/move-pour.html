@@ -1,0 +1,94 @@
+<!--
+id: move-pour
+title: A number is poured from one glass into the other, and the sum stays true
+use: sharing one amount between two: time, money, a budget, a bill, a bottle
+not: three or more shares, or amounts where the last digit has to be typed
+motion: a glass lifts and tips with the hand; it pours when its lip is lower than what is in it, faster the further it is tipped, and stops the moment it is held upright. The levels are worked out from what is really in the glass, and what is in the air is counted too
+keys: Tab to the glasses, arrow keys pour 10 ml, Page keys 50 ml, Home and End all of it; the glass does it by itself and can be sent back half way
+scene: two tumblers of blackcurrant on a pale blue table
+-->
+<style>
+.c-move-pour{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:34rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-pour *{box-sizing:border-box}.c-move-pour [hidden]{display:none!important}
+.c-move-pour h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-pour p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-move-pour .k{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:50px;padding:6px 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-move-pour .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-move-pour *,.c-move-pour ::before,.c-move-pour ::after{transition:none!important;animation:none!important}}
+.c-move-pour{--ink:oklch(from var(--accent) .25 .06 255);color:var(--ink);background:linear-gradient(oklch(from var(--accent) .93 .028 235),oklch(from var(--accent) .87 .045 232) 64%,#0000 64%),linear-gradient(#0000 64%,oklch(from var(--accent) .97 .012 232) 64%,oklch(from var(--accent) .89 .03 232))}
+.c-move-pour .say{position:absolute;left:clamp(20px,4cqi,44px);right:clamp(20px,4cqi,44px);top:clamp(22px,4cqi,40px);display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;align-items:baseline}
+.c-move-pour svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-move-pour .glass{cursor:grab}.c-move-pour .glass.held{cursor:grabbing}
+.c-move-pour .wine{fill:oklch(from var(--accent) .42 .175 2)}.c-move-pour .top{fill:oklch(from var(--accent) .54 .18 4)}.c-move-pour .pour{fill:none;stroke:oklch(from var(--accent) .46 .18 2);stroke-linecap:round}
+.c-move-pour .n{position:absolute;bottom:clamp(16px,3cqi,30px);translate:-50% 0;display:grid;justify-items:center;white-space:nowrap;font:var(--display-weight) clamp(2.75rem,8.6cqi,5.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;pointer-events:none}
+.c-move-pour .n small{font:600 1rem/1.3 var(--font-body);letter-spacing:0}
+.c-move-pour .mid{position:absolute;left:50%;bottom:clamp(22px,3.4cqi,34px);translate:-50% 0;display:grid;gap:8px;justify-items:center;z-index:2;white-space:nowrap;font-weight:600}
+.c-move-pour .k{color:#fff;background:linear-gradient(rgb(255 255 255/.22),#0000 60%),oklch(from var(--accent) .4 .165 2);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 12px 22px -10px oklch(from var(--accent) .3 .14 2)}
+.c-move-pour .k[disabled]{opacity:.5;cursor:default}.c-move-pour .k:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-move-pour input{position:absolute;left:12%;top:66%;height:8px;width:76%;margin:0;opacity:0;pointer-events:none}.c-move-pour input:focus-visible~svg .ring{opacity:1}
+.c-move-pour .ring{fill:none;stroke:var(--ink);stroke-width:3;opacity:0}
+@container (max-width:58rem){.c-move-pour .say{display:block}.c-move-pour .say p{text-align:left;margin-top:8px}}
+@container (max-width:40rem){.c-move-pour h2{font-size:clamp(2.25rem,10.6cqi,3.25rem)}.c-move-pour .n{bottom:112px;font-size:3.25rem}.c-move-pour .mid{bottom:20px;gap:6px}}
+@media (forced-colors:active){.c-move-pour .wine{fill:Highlight}}
+</style>
+<section class="c-move-pour" aria-labelledby="move-pour-h">
+  <div class="say"><h2 id="move-pour-h">Fair is fair</h2><p role="status">480 ml, and two people looking at it.</p></div>
+  <input type="range" min="0" max="480" step="10" value="150" aria-label="Millilitres in the right glass">
+  <svg aria-hidden="true"><defs><linearGradient id="move-pour-g"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".08" stop-color="#fff" stop-opacity=".12"/><stop offset=".2" stop-color="#fff" stop-opacity=".5"/><stop offset=".27" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset=".93" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient><linearGradient id="move-pour-s"><stop stop-color="#000" stop-opacity=".28"/><stop offset=".22" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient><filter id="move-pour-b" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+    <rect class="ring" rx="18"/><g class="shade"></g><path class="pour"/><g class="all"></g></svg>
+  <div class="n"><span></span><small>ml for Noor</small></div><div class="n"><span></span><small>ml for Bo</small></div>
+  <div class="mid"><span class="air" aria-hidden="true"></span><button class="k" type="button">Make it even</button></div>
+</section>
+<script type="module">
+const NS = 'http://www.w3.org/2000/svg', SUM = 480, FULL = 540;
+for (const s of document.querySelectorAll('.c-move-pour')) {
+  const $ = (q) => s.querySelector(q), svg = $('svg'), field = $('input'), say = $('[role=status]'), key = $('.k'), nums = s.querySelectorAll('.n'), airEl = $('.air'), pour = $('.pour'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), D = Math.PI / 180;
+  const make = (cls) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls); $('.all').append(g); g.innerHTML = '<path class="wine"/><path class="gloss" fill="url(#move-pour-s)"/><path class="top"/><path class="body" fill="url(#move-pour-g)" stroke="#fff" stroke-opacity=".9" stroke-width="1.6"/><path class="base" fill="#fff" fill-opacity=".42"/><path class="hit" fill="#0000"/>'; const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('fill', 'rgb(0 0 0/.3)'); e.setAttribute('filter', 'url(#move-pour-b)'); $('.shade').append(e); return { g, e, p: Object.fromEntries([...g.children].map((x) => [x.getAttribute('class'), x])) }; };
+  const G = [0, 1].map((i) => ({ ...make('glass'), side: i ? -1 : 1, ml: i ? 150 : 330, a: 0, w: 0, s: 0, sw: 0, sl: 0, sv: 0, x: 0, y: 0, vx: 0 }));
+  let W, H, gw, gh, base, cx, air = [], want = null, held = null, flow = 0, from = 0, thin = 0, seen;
+  // The inside of a glass, foot to lip, before it is moved.
+  const inner = () => [[-gw * .37, -16], [-gw * .465, -gh], [gw * .465, -gh], [gw * .37, -16]];
+  const put = (g, [x, y]) => { const c = Math.cos(g.a), n = Math.sin(g.a), Y = y + gh / 2; return [g.x + x * c - Y * n, g.y + x * n + Y * c - gh / 2]; };
+  const below = (P, y, k) => { const o = [], f = (q) => q[1] - y - k * q[0]; P.forEach((a, i) => { const b = P[(i + 1) % P.length], fa = f(a), fb = f(b); if (fa >= 0) o.push(a); if (fa * fb < 0) { const t = fa / (fa - fb); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }); return o; };
+  const area = (P) => Math.abs(P.reduce((n, a, i) => { const b = P[(i + 1) % P.length]; return n + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+  const lip = (g) => put(g, [g.side * gw * .47, -gh]), holds = (g) => area(below(inner().map((q) => put(g, q)), lip(g)[1], 0)) / g.one;
+  const place = (g) => { const i = g === G[0] ? 0 : 1; g.x = g.y = 0; const l = lip(g), nx = cx[i] + (cx[1 - i] - g.side * gw * .16 - l[0] - cx[i]) * g.s; g.x = nx; g.y = base + (base - gh - 34 - l[1] - base) * g.s; return nx; };
+  const step = (dt) => {
+    let busy = !!held;
+    if (want != null) { const d = want - G[1].ml - air.reduce((n, a) => n + (a.i ? a.ml : 0), 0), left = Math.abs(d), g = G[d > 0 ? 0 : 1]; G.forEach((q) => { q.aim = q.up = 0; }); if (left > .02 && g.ml > .001) { g.up = 1; g.lim = left; g.aim = g.side * (g.s > .8 ? 118 : 12) * D; } else { g.lim = 0; if (!air.length) want = null; } busy = true; }
+    else if (!held) G.forEach((q) => { q.aim = q.up = 0; });
+    flow = 0;
+    G.forEach((g, i) => {
+      // Lifting comes before tipping; when it goes back, it stands up before it is put down.
+      const aim = g.aim ?? 0, over = Math.max(0, g.ml - holds(g)), hand = held?.g === g, slow = want != null && over > 6;
+      g.w += ((aim - g.a) * (hand ? 260 : slow ? 0 : 38) - g.w * (hand ? 30 : slow ? 26 : 11)) * dt; g.a += g.w * dt; g.sw += (((g.up ? 1 : Math.abs(g.a) > .5 ? g.s : 0) - g.s) * 90 - g.sw * 18) * dt; g.s += g.sw * dt; const nx = place(g); g.vx = nx - (g.px ?? nx); g.px = nx;
+      let out = Math.min(Math.min(over * 9, 330) * dt, g.ml); out = Math.min(out, g.lim ?? out); if (out > 0) { g.ml -= out; air.push({ ml: out, t: .17, i: 1 - i }); flow = out / dt; from = i; if (g.lim) g.lim -= out; }
+      // What is in the glass lags behind the glass, and rocks until it is level.
+      g.sv += (-g.w * .9 - g.vx * .5 - g.sl * 190 - g.sv * 4) * dt; g.sl += g.sv * dt; if (Math.abs(g.a) + Math.abs(g.w) + g.s + Math.abs(g.sl) * 3 + Math.abs(g.sv) * .3 > .006) busy = true; else if (!hand) g.lim = null, g.a = g.w = g.s = g.sw = g.sl = g.sv = 0; });
+    for (const a of air) if ((a.t -= dt) <= 0) { G[a.i].ml += a.ml; G[a.i].sv += a.ml * .05 * G[a.i].side; } air = air.filter((a) => a.t > 0); if (air.length) busy = true;
+    if (!busy) { G[1].ml = Math.round(G[1].ml); G[0].ml = SUM - G[1].ml; tell(); } return busy; };
+  const P2 = (p) => `M${p.map((q) => q.map((x) => x.toFixed(1)).join(' ')).join('L')}Z`;
+  const draw = () => {
+    for (const g of G) { place(g); const P = inner().map((q) => put(g, q)), k = cl(g.sl, -.3, .3); let lo = Math.min(...P.map((q) => q[1])) - 400, hi = Math.max(...P.map((q) => q[1])) + 400; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; area(below(P, m, k)) / g.one > g.ml ? lo = m : hi = m; } const L = below(P, hi, k);
+      const d = g.ml < .3 || L.length < 3 ? '' : P2(L); g.p.wine.setAttribute('d', d); g.p.gloss.setAttribute('d', d);
+      const s2 = L.filter((q) => Math.abs(q[1] - hi - k * q[0]) < .6).sort((a, b) => a[0] - b[0]), a = s2[0], b = s2.at(-1), bow = 9 * (1 - Math.min(1, Math.abs(g.a)) * .3); g.p.top.setAttribute('d', d && a && b[0] - a[0] > 2 ? `M${a}Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 - bow} ${b}Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + bow} ${a}Z` : '');
+      const t = `translate(${g.x.toFixed(1)} ${(g.y - gh / 2).toFixed(1)}) rotate(${(g.a / D).toFixed(2)}) translate(0 ${gh / 2})`; for (const n of ['body', 'base', 'hit']) g.p[n].setAttribute('transform', t);
+      g.e.setAttribute('cx', g.x.toFixed(1)); g.e.setAttribute('opacity', (1 - g.s * .6).toFixed(2)); g.e.setAttribute('rx', (gw * (.44 + g.s * .1)).toFixed(1)); g.low = hi + k * g.x; }
+    const f = air.length ? G[from] : null; thin += (2.5 + cl(flow / 240) * 11 - thin) * .3;
+    if (f) { const a = lip(f), y = Math.min(G[1 - from].low, base - 18), bend = f.side * (6 + thin); pour.setAttribute('d', `M${a[0] - f.side * 2} ${a[1] + 1}Q${a[0] + bend} ${a[1] + 6} ${a[0] + bend} ${a[1] + 26}V${y}`); pour.setAttribute('stroke-width', Math.max(2, thin).toFixed(1)); } else { pour.setAttribute('d', ''); thin = 0; }
+    const up = Math.round(air.reduce((n, a) => n + a.ml, 0)), r = Math.round(G[1].ml); if (raf && r !== SUM / 2) key.disabled = false; nums[0].firstChild.textContent = SUM - r - up; nums[1].firstChild.textContent = r; airEl.textContent = up ? `${up} ml in the air` : `${SUM} ml in all`; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const tell = () => { const r = Math.round(G[1].ml), d = SUM - 2 * r; field.value = r; field.setAttribute('aria-valuetext', `${r} for Bo, ${SUM - r} for Noor`); key.disabled = !d; const t = d ? `${d > 0 ? 'Noor' : 'Bo'} has ${Math.abs(d)} ml more.` : 'To the drop. Nobody says anything.'; if (seen !== t) say.textContent = seen = t; };
+  const to = (n) => { n = cl(Math.round(n), 0, SUM); if (calm.matches) { G[1].ml = n; G[0].ml = SUM - n; draw(); tell(); svg.animate([{ opacity: .2 }, { opacity: 1 }], 220); } else { want = n; run(); } };
+  key.onclick = () => to(SUM / 2);
+  field.addEventListener('keydown', (e) => { const now = want ?? Math.round(G[1].ml), n = { ArrowRight: now + 10, ArrowUp: now + 10, ArrowLeft: now - 10, ArrowDown: now - 10, PageUp: now + 50, PageDown: now - 50, Home: 0, End: SUM }[e.key]; if (n == null) return; e.preventDefault(); to(n); }); field.addEventListener('input', () => to(+field.value));
+  G.forEach((g) => {
+    const el = g.g; el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); want = null; for (const q of G) q.lim = null; held = { g, x: e.clientX }; el.classList.add('held'); });
+    el.addEventListener('pointermove', (e) => { if (held?.g !== g) return; const d = (e.clientX - held.x) * g.side; if (calm.matches) { held.d = d; return; } g.up = d > 8 ? 1 : 0; g.aim = g.side * cl((d - 26) * .62, 0, 125) * D; run(); });
+    const drop = () => { if (held?.g !== g) return; const d = held.d; held = null; el.classList.remove('held'); if (!calm.matches) return run(); if (d > 20) to(Math.round(G[1].ml) + g.side * Math.min(g.ml, Math.round(d))); }; el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop); });
+  new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; const small = W < 640; gw = small ? W * .3 : cl(W * .165, 100, 156); gh = gw * 1.2; base = H * (small ? .63 : .705); cx = small ? [W * .25, W * .75] : [W * .29, W * .71];
+    const b = `M${-gw / 2} ${-gh - 4}L${-gw * .4} -7Q${-gw * .39} 0 ${-gw * .36} 0H${gw * .36}Q${gw * .39} 0 ${gw * .4} -7L${gw / 2} ${-gh - 4}Q0 ${-gh + 6} ${-gw / 2} ${-gh - 4}Z`; for (const g of G) { g.p.body.setAttribute('d', b); g.p.base.setAttribute('d', `M${-gw * .37} -15H${gw * .37}L${gw * .38} -5Q0 4 ${-gw * .38} -5Z`); g.p.hit.setAttribute('d', `M${-gw * .55} ${-gh - 14}H${gw * .55}V10H${-gw * .55}Z`); g.e.setAttribute('cy', base); g.e.setAttribute('ry', 9); g.one = area(inner()) / FULL; g.px = null; }
+    nums.forEach((n, i) => { n.style.left = `${cx[i]}px`; }); const r = $('.ring'); for (const [k, v] of Object.entries({ x: cx[0] - gw * .8, y: base - gh - 22, width: cx[1] - cx[0] + gw * 1.6, height: gh + 40 })) r.setAttribute(k, v); draw(); }).observe(s);
+  tell(); say.textContent = '480 ml, and two people looking at it.';
+}
+</script>

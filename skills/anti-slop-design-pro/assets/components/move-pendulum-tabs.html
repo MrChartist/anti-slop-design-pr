@@ -1,0 +1,69 @@
+<!--
+id: move-pendulum-tabs
+title: A lamp on a cord swings to the thing you chose
+use: three to six things that stand side by side, one of them looked at: pieces in a case, rooms, models, stops
+not: more than six, or things that need to be seen together
+motion: the cord runs along the ceiling and the lamp hangs behind it like a real weight, swings past and settles in about a second; what it lights is what is chosen. Take the lamp and throw it, and it stays over the thing it comes to
+keys: Tab to the things, arrow keys choose; Home and End for the ends
+picture: five pieces with their backgrounds cut away, from the Metropolitan Museum, free to use
+-->
+<style>
+.c-move-pendulum-tabs{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:34rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-pendulum-tabs *{box-sizing:border-box}.c-move-pendulum-tabs [hidden]{display:none!important}
+.c-move-pendulum-tabs h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-pendulum-tabs p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){.c-move-pendulum-tabs *,.c-move-pendulum-tabs ::before,.c-move-pendulum-tabs ::after{transition:none!important;animation:none!important}}
+.c-move-pendulum-tabs{--warm:oklch(from var(--accent) .9 .085 80);color:#fff;background:linear-gradient(oklch(from var(--accent) .19 .045 345),oklch(from var(--accent) .15 .035 340) 69%,oklch(from var(--accent) .1 .025 340) 69%,oklch(from var(--accent) .14 .03 340));touch-action:pan-y}
+.c-move-pendulum-tabs .lamp{--c:86px}
+.c-move-pendulum-tabs .glow,.c-move-pendulum-tabs .pool{position:absolute;pointer-events:none;will-change:transform}
+.c-move-pendulum-tabs .glow{z-index:1;left:0;top:0;width:1100px;height:900px;margin:0 0 0 -550px;transform-origin:50% 0;mix-blend-mode:screen;background:radial-gradient(60% 58% at 50% 0,color-mix(in oklab,var(--warm) 62%,#0000),color-mix(in oklab,var(--warm) 22%,#0000) 42%,#0000 94%);-webkit-mask:conic-gradient(from 134deg at 50% -46px,#0000,#000 12deg,#000 80deg,#0000 92deg);mask:conic-gradient(from 134deg at 50% -46px,#0000,#000 12deg,#000 80deg,#0000 92deg)}
+.c-move-pendulum-tabs .pool{z-index:1;left:0;top:69%;width:560px;height:150px;margin:-34px 0 0 -280px;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(closest-side,color-mix(in oklab,var(--warm) 74%,#0000),color-mix(in oklab,var(--warm) 26%,#0000) 55%,#0000)}
+.c-move-pendulum-tabs .row{--t:clamp(118px,21.5cqi,214px);position:absolute;z-index:2;inset:0 clamp(12px,5cqi,64px) auto;height:calc(69% + 14px);display:flex;justify-content:space-between;align-items:end}
+.c-move-pendulum-tabs .thing{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:end center;min-width:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.c-move-pendulum-tabs .thing img{grid-area:1/1;display:block;width:auto;height:calc(var(--t)*var(--k));-webkit-user-drag:none}
+.c-move-pendulum-tabs .thing .d{filter:brightness(.2) saturate(.6)}.c-move-pendulum-tabs .thing .l,.c-move-pendulum-tabs .thing .r{filter:brightness(1.12) sepia(.14) saturate(1.1);opacity:0}
+.c-move-pendulum-tabs .thing .l{-webkit-mask:linear-gradient(97deg,#000 30%,rgb(0 0 0/.28));mask:linear-gradient(97deg,#000 30%,rgb(0 0 0/.28))}.c-move-pendulum-tabs .thing .r{-webkit-mask:linear-gradient(-97deg,#000 30%,rgb(0 0 0/.28));mask:linear-gradient(-97deg,#000 30%,rgb(0 0 0/.28))}
+.c-move-pendulum-tabs .thing::before{content:"";grid-area:1/1;width:108%;height:20px;margin-bottom:-9px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.9),rgb(0 0 0/.5) 60%,#0000);transform:translateX(var(--sx,0px)) scaleX(var(--ss,1))}
+.c-move-pendulum-tabs .thing:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:12px}
+.c-move-pendulum-tabs .lamp{position:absolute;z-index:4;left:0;top:-14px;width:0;height:0;will-change:transform}
+.c-move-pendulum-tabs .lamp::before{content:"";position:absolute;left:-2.2px;top:0;width:4.4px;height:calc(var(--c) + 4px);background:linear-gradient(90deg,#000 40%,rgb(255 255 255/.3) 50%,#000 70%)}
+.c-move-pendulum-tabs .lamp svg{position:absolute;left:-66px;top:var(--c);width:132px;height:78px;overflow:visible;cursor:grab;touch-action:none}.c-move-pendulum-tabs .lamp:active svg{cursor:grabbing}
+.c-move-pendulum-tabs .say{position:absolute;z-index:5;left:clamp(20px,4cqi,44px);right:clamp(20px,4cqi,44px);bottom:clamp(20px,3.6cqi,36px);display:flex;flex-wrap:wrap;gap:4px 34px;align-items:baseline;justify-content:space-between;text-shadow:0 1px 10px rgb(0 0 0/.6);pointer-events:none}.c-move-pendulum-tabs h2{--h:clamp(2.75rem,8cqi,5.5rem)}.c-move-pendulum-tabs .say p{color:rgb(255 255 255/.86)}
+@container (max-width:40rem){.c-move-pendulum-tabs .row{inset:0 14px auto}.c-move-pendulum-tabs .lamp{--c:158px}.c-move-pendulum-tabs .lamp svg{scale:.8;transform-origin:50% 0}.c-move-pendulum-tabs .glow{width:760px;margin-left:-380px}.c-move-pendulum-tabs .pool{width:330px;margin-left:-165px;height:110px}}
+@media (forced-colors:active){.c-move-pendulum-tabs .thing[aria-selected=true]{outline:3px solid Highlight}}
+</style>
+<section class="c-move-pendulum-tabs" aria-label="Five things that were kept">
+  <div class="glow"></div><div class="pool"></div>
+  <div class="row" role="tablist" aria-label="Pieces"></div>
+  <div class="lamp"><svg aria-hidden="true"><defs><linearGradient id="move-pendulum-tabs-e"><stop stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs><g style="color:oklch(from var(--accent) .5 .12 160)"><ellipse cx="66" cy="66" rx="58" ry="11" style="fill:oklch(from var(--accent) .97 .06 90)"/><path d="M58 0H74V14C98 18 122 40 125 66Q66 52 7 66C10 40 34 18 58 14Z" fill="currentColor"/><path d="M58 0H74V14C98 18 122 40 125 66Q66 52 7 66C10 40 34 18 58 14Z" fill="url(#move-pendulum-tabs-e)"/><path d="M7 66Q66 52 125 66" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/><circle cx="66" cy="67" r="10" fill="#fff"/></g></svg></div>
+  <div class="say" role="tabpanel" id="move-pendulum-tabs-p" aria-live="polite"><h2></h2><p></p></div>
+</section>
+<script type="module">
+// picture, height against the tallest, name, what is known of it
+const THINGS = [['pictures/thing-1.webp', 1, 'Violin', 'Nicolò Amati, Cremona, 1669'], ['pictures/thing-9.webp', .52, 'Teapot', 'Chelsea, about 1752 to 1755'], ['pictures/thing-5.webp', .8, 'Vase', 'American, after 1885'], ['pictures/thing-4.webp', .5, 'Pocket watch', 'Robert Roskell, 1820 to 1821'], ['pictures/thing-3.webp', .33, 'Shoes', 'European, 1690 to 1710']];
+for (const s of document.querySelectorAll('.c-move-pendulum-tabs')) {
+  const $ = (q) => s.querySelector(q), row = $('.row'), lamp = $('.lamp'), grip = $('.lamp svg'), glow = $('.glow'), pool = $('.pool'), [h, p] = $('.say').children, calm = matchMedia('(prefers-reduced-motion:reduce)'), D = Math.PI / 180, cl = (x, a, b) => Math.max(a, Math.min(b, x));
+  row.innerHTML = THINGS.map(([src, k, n], i) => `<button class="thing" type="button" role="tab" aria-label="${n}" aria-controls="move-pendulum-tabs-p" aria-selected="${i === 2}" tabindex="${i === 2 ? 0 : -1}" style="--k:${k}">${['d', 'l', 'r'].map((c) => `<img class="${c}" src="${src}" alt="" draggable="false">`).join('')}</button>`).join('');
+  const T = [...row.children].map((b) => ({ b, l: b.querySelector('.l'), r: b.querySelector('.r'), x: 0, y: 0 })), SHADE = 60; let L = 146, n = 2, x = 0, v = 0, a = 0, w = 0, held = null, W = 0, floor = 0;
+  const draw = () => {
+    const lx = x - Math.sin(a) * L, ly = Math.cos(a) * L - 14; lamp.style.transform = `translateX(${x.toFixed(1)}px) rotate(${(a / D).toFixed(2)}deg)`; glow.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px) rotate(${(a / D).toFixed(2)}deg)`;
+    const foot = lx - Math.tan(a) * (floor - ly); pool.style.transform = `translateX(${foot.toFixed(1)}px) scaleX(${(1 + Math.abs(a) * .5).toFixed(2)})`;
+    // How far a thing is from the middle of the beam, as an angle seen from the bulb.
+    for (const t of T) { const off = Math.abs(Math.atan2(t.x - lx, Math.max(40, t.y - ly)) + a) / D, on = cl(1.16 - off / 31, 0, 1), side = cl((lx - t.x) / 120, -1, 1), e = on * on * (3 - 2 * on); t.l.style.opacity = (e * (.5 - side * .5)).toFixed(3); t.r.style.opacity = (e * (.5 + side * .5)).toFixed(3); if (Math.abs(side) < 1) { t.l.style.opacity = (e * cl(1 - side, 0, 1)).toFixed(3); t.r.style.opacity = (e * cl(1 + side, 0, 1)).toFixed(3); } t.b.style.setProperty('--sx', `${cl((t.x - lx) * .16, -60, 60).toFixed(1)}px`); t.b.style.setProperty('--ss', (1 + Math.min(.6, Math.abs(t.x - lx) * .0016)).toFixed(2)); } };
+  const step = (dt) => {
+    const to = held ? held.x : T[n].x, acc = cl((to - x) * (held ? 300 : 46) - v * (held ? 34 : 12.5), -6500, 6500); v += acc * dt; x += v * dt;
+    // The weight on the cord: it lags when the cord starts and swings on when the cord stops.
+    w += (-34 * Math.sin(a) + acc / L * 1.15 * Math.cos(a) - 2.7 * w) * dt; a = cl(a + w * dt, -1.1, 1.1);
+    if (!held && Math.abs(to - x) < .2 && Math.abs(v) < 2 && Math.abs(a) < .002 && Math.abs(w) < .02) { x = to; v = a = w = 0; return false; } return true; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const words = () => { [, , h.textContent, p.textContent] = THINGS[n]; };
+  const pick = (i, focus) => { n = i; T.forEach(({ b }, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; }); if (focus) T[i].b.focus({ preventScroll: true }); words(); if (calm.matches) { x = T[n].x; v = a = w = 0; draw(); glow.animate([{ opacity: 0 }, { opacity: 1 }], 220); } else run(); };
+  T.forEach(({ b }, i) => { b.onclick = () => pick(i); }); row.addEventListener('keydown', (e) => { const j = { ArrowRight: (n + 1) % T.length, ArrowLeft: (n + T.length - 1) % T.length, Home: 0, End: T.length - 1 }[e.key]; if (j == null) return; e.preventDefault(); pick(j, true); });
+  const near = (q) => T.reduce((k, t, i) => Math.abs(t.x - q) < Math.abs(T[k].x - q) ? i : k, 0);
+  grip.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); grip.setPointerCapture(e.pointerId); held = { x, d: e.clientX - x }; });
+  grip.addEventListener('pointermove', (e) => { if (!held) return; held.x = cl(e.clientX - held.d, 10, W - 10); const i = near(held.x); if (i !== n) { if (calm.matches) return pick(i); n = i; T.forEach(({ b }, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; }); words(); } if (!calm.matches) run(); });
+  const drop = () => { if (!held) return; held = null; pick(near(x + v * .22)); }; grip.addEventListener('pointerup', drop); grip.addEventListener('pointercancel', drop);
+  const size = () => { const o = s.getBoundingClientRect(); W = o.width; L = parseFloat(getComputedStyle(lamp).getPropertyValue('--c')) + SHADE * (W < 640 ? .8 : 1); floor = o.height * .69 + 10; for (const t of T) { const r = t.b.getBoundingClientRect(); t.x = r.left - o.left + r.width / 2; t.y = r.top - o.top + r.height * .5; } if (!raf) { x = T[n].x; draw(); } };
+  new ResizeObserver(size).observe(s); row.addEventListener('load', size, true); words(); size();
+}
+</script>

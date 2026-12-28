@@ -1,0 +1,53 @@
+<!--
+id: tiny-copy-stamp
+title: A small stamp says what was copied and what is held
+use: addresses, codes and numbers a person takes to another place, where "copied" alone leaves a doubt
+not: long texts; show those selected instead
+motion: the stamp comes down on the line in a tenth of a second, the paper gives, the ink stays a little uneven. Copy another line and the stamp lifts and moves there
+keys: Tab to a line, Enter copies it. Tab to the stamp, Enter shows what is held
+scene: a kraft parcel with a white label
+-->
+<style>
+.c-tiny-copy-stamp{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:24rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-tiny-copy-stamp *{box-sizing:border-box}.c-tiny-copy-stamp [hidden]{display:none!important}
+.c-tiny-copy-stamp h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-tiny-copy-stamp p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-tiny-copy-stamp .k{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:50px;padding:6px 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-tiny-copy-stamp .k:active{scale:.96}
+.c-tiny-copy-stamp{--ink:oklch(from var(--accent) .24 .02 250);--st:oklch(from var(--accent) .5 .2 285);color:var(--ink);display:grid;place-items:center;padding:clamp(28px,5cqi,52px) clamp(18px,5cqi,56px);background:linear-gradient(90deg,#0000 calc(50% - 42px),oklch(from var(--accent) .8 .07 72/.75) 0 calc(50% + 42px),#0000 0),repeating-linear-gradient(91deg,rgb(0 0 0/.035) 0 1px,#0000 1px 7px),linear-gradient(150deg,oklch(from var(--accent) .74 .068 68),oklch(from var(--accent) .64 .07 62))}
+.c-tiny-copy-stamp .label{position:relative;width:min(100%,38rem);background:#fff;border-radius:7px;padding:clamp(20px,4cqi,34px) clamp(18px,4cqi,36px);box-shadow:0 1px 1px rgb(0 0 0/.2),0 18px 30px -20px rgb(0 0 0/.55);transition:scale .4s var(--ease-out)}.c-tiny-copy-stamp .label.hit{scale:.993;transition-duration:.05s}
+.c-tiny-copy-stamp h2{--h:clamp(1.75rem,5cqi,2.5rem);margin-bottom:14px}
+.c-tiny-copy-stamp ul{list-style:none;margin:0;padding:0}.c-tiny-copy-stamp li{position:relative;border-top:1px solid rgb(0 0 0/.14)}
+.c-tiny-copy-stamp .line{all:unset;box-sizing:border-box;width:100%;min-height:58px;padding:8px 106px 8px 0;display:grid;align-content:center;cursor:copy;font-size:1.25rem;font-weight:600;letter-spacing:-.014em;line-height:1.2;-webkit-tap-highlight-color:transparent}.c-tiny-copy-stamp .line span{font-size:.9375rem;font-weight:500;letter-spacing:0;color:oklch(from var(--accent) .45 .02 250)}
+@media (hover:hover){.c-tiny-copy-stamp .line:hover{color:var(--st)}}.c-tiny-copy-stamp :focus-visible{outline:3px solid var(--st);outline-offset:2px;border-radius:6px}
+.c-tiny-copy-stamp .ink{all:unset;position:absolute;right:-4px;top:50%;width:92px;height:92px;margin-top:-46px;cursor:pointer;border-radius:50%;color:var(--st);rotate:var(--r,-12deg);mix-blend-mode:multiply;-webkit-tap-highlight-color:transparent;z-index:2}.c-tiny-copy-stamp .ink:focus-visible{border-radius:50%;outline-offset:-2px}.c-tiny-copy-stamp .ink svg{width:100%;height:100%;display:block;overflow:visible}
+.c-tiny-copy-stamp .ink text{font-family:var(--font-body);font-weight:700;fill:currentColor;text-anchor:middle}
+.c-tiny-copy-stamp .ink.down{animation:c-tiny-copy-stamp-down .2s cubic-bezier(.5,0,.9,.6)}@keyframes c-tiny-copy-stamp-down{0%{scale:1.7;opacity:0}60%{opacity:.5}100%{scale:1;opacity:1}}
+.c-tiny-copy-stamp .held{position:absolute;z-index:3;right:88px;width:max-content;top:50%;translate:0 -50%;max-width:min(15.25rem,62cqi);background:var(--st);color:#fff;padding:11px 15px;border-radius:10px;font-weight:600;line-height:1.3;font-size:.9375rem;overflow-wrap:anywhere;box-shadow:0 12px 22px -10px rgb(0 0 0/.55);opacity:0;scale:.9;transform-origin:100% 50%;transition:opacity .15s,scale .3s var(--ease-out),visibility 0s .15s;visibility:hidden}.c-tiny-copy-stamp .held::after{content:"";position:absolute;left:100%;top:50%;margin:-7px 0 0 -1px;border:7px solid #0000;border-left-color:var(--st);border-right:0}.c-tiny-copy-stamp .held.on{opacity:1;scale:1;visibility:visible;transition-delay:0s}
+.c-tiny-copy-stamp .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:40rem){.c-tiny-copy-stamp .line{font-size:1.125rem}}
+@media (prefers-reduced-motion:reduce){.c-tiny-copy-stamp *,.c-tiny-copy-stamp ::before,.c-tiny-copy-stamp ::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.c-tiny-copy-stamp .ink.down{animation:c-tiny-copy-stamp-in .2s!important}@keyframes c-tiny-copy-stamp-in{from{opacity:0}}}
+@media (forced-colors:active){.c-tiny-copy-stamp .ink{color:LinkText}.c-tiny-copy-stamp .held{border:1px solid}}
+</style>
+<section class="c-tiny-copy-stamp" aria-labelledby="tiny-copy-stamp-h">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tiny-copy-stamp-f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4.4 0 0 -.62" result="m"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+  <div class="label"><h2 id="tiny-copy-stamp-h">Send the boots here</h2>
+    <ul><li><button class="line" type="button" data-copy="Lindenweg 14, back door, 79102 Freiburg">Lindenweg 14, back door<span>79102 Freiburg</span></button></li><li><button class="line" type="button" data-copy="+49 761 555 0148">+49 761 555 0148<span>If nobody opens</span></button></li><li><button class="line" type="button" data-copy="7306">7306<span>Code for the box by the bins</span></button></li></ul>
+    <p class="vh" role="status"></p>
+  </div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-tiny-copy-stamp')) {
+  const label = s.querySelector('.label'), say = s.querySelector('[role=status]'), ink = document.createElement('button'), held = document.createElement('div'); let has = '', t = 0, n = 0;
+  ink.type = 'button'; ink.className = 'ink'; held.className = 'held';
+  ink.innerHTML = '<svg viewBox="0 0 92 92" aria-hidden="true"><g filter="url(#tiny-copy-stamp-f)"><circle cx="46" cy="46" r="40" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="46" cy="46" r="35" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="46" y="42" font-size="15.500">Copied</text><path d="M20 48H72" stroke="currentColor" stroke-width="1.4"/><text class="at" x="46" y="65" font-size="16"></text></g></svg>';
+  const show = (on) => { held.classList.toggle('on', on); ink.setAttribute('aria-expanded', on); clearTimeout(t); if (on) t = setTimeout(show, 6000, false); };
+  // The clipboard may be closed to a page in a frame: then the old way, by selecting.
+  const put = async (x) => { try { await navigator.clipboard.writeText(x); return true; } catch { const a = document.createElement('textarea'); a.value = x; a.style.cssText = 'position:fixed;opacity:0'; s.append(a); const was = document.activeElement; a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); was?.focus({ preventScroll: true }); return ok; } };
+  for (const b of s.querySelectorAll('.line')) b.onclick = async () => { show(false); const x = b.dataset.copy; if (!await put(x)) { say.textContent = 'This browser keeps the clipboard shut. The line is selected: press Ctrl C.'; getSelection().selectAllChildren(b); return; }
+    has = x; const at = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); ink.querySelector('.at').textContent = at; ink.setAttribute('aria-label', `Copied at ${at}. Show what is held`); ink.style.setProperty('--r', `${[-12, 7, -5, 13][n++ % 4]}deg`); held.textContent = `Held: ${x}`; b.after(ink, held); ink.classList.remove('down'); void ink.offsetWidth; ink.classList.add('down'); setTimeout(() => { label.classList.add('hit'); setTimeout(() => label.classList.remove('hit'), 60); }, 170); say.textContent = `Copied: ${x}`; };
+  ink.onclick = () => { const on = !held.classList.contains('on'); show(on); if (on) say.textContent = `You hold: ${has}`; };
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); });
+}
+</script>

@@ -1,0 +1,100 @@
+<!--
+id: move-fold-letter
+title: A letter folds in three, goes into its envelope, and comes out again
+use: sending, handing over or putting away something that was written: a note, an invitation, a form that is done
+not: chat, or anything sent many times a day; the whole way takes two seconds
+motion: the lower third comes up, the upper third comes down, the envelope rises to meet it and the flap shuts; two seconds, one line of time that can be turned round at any point and keeps its speed. Each third gets lighter or darker as it turns to the lamp, and the creases stay
+keys: Tab to the button, Enter folds it; Enter again, even half way, turns it round
+picture: plate-9.webp, a print used as the lining of the envelope
+-->
+<style>
+.c-move-fold-letter{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:34rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-fold-letter *{box-sizing:border-box}.c-move-fold-letter [hidden]{display:none!important}
+.c-move-fold-letter h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-fold-letter p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-move-fold-letter .k{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:50px;padding:6px 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
+.c-move-fold-letter .k:active{scale:.96}
+@media (prefers-reduced-motion:reduce){.c-move-fold-letter *,.c-move-fold-letter ::before,.c-move-fold-letter ::after{transition:none!important;animation:none!important}}
+.c-move-fold-letter{--ink:oklch(from var(--accent) .24 .07 32);color:var(--ink);background:radial-gradient(70% 90% at 68% 0%,oklch(from var(--accent) .8 .12 48),oklch(from var(--accent) .69 .155 38) 70%)}
+.c-move-fold-letter .say{position:absolute;z-index:9;left:clamp(20px,4cqi,44px);top:clamp(22px,4cqi,40px);bottom:clamp(22px,4cqi,40px);width:40cqi;display:grid;align-content:space-between;justify-items:start;pointer-events:none}
+.c-move-fold-letter h2{max-width:8.5ch}.c-move-fold-letter .say p{max-width:25ch;margin-bottom:18px;min-height:2.9em;display:grid;align-content:end}
+.c-move-fold-letter .k{pointer-events:auto;color:oklch(from var(--accent) .96 .02 60);background:linear-gradient(rgb(255 255 255/.14),#0000 60%),var(--ink);box-shadow:inset 0 1px .5px rgb(255 255 255/.3),0 12px 22px -10px rgb(0 0 0/.6)}
+.c-move-fold-letter :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.c-move-fold-letter .desk{--w:clamp(196px,31cqi,310px);--p:calc(var(--w)*.46);position:absolute;top:0;bottom:0;left:69%;width:0;perspective:1500px;perspective-origin:0 40%}
+.c-move-fold-letter .desk>*{position:absolute;top:0;left:0}
+.c-move-fold-letter .sheet{width:var(--w);height:var(--p);margin-left:calc(var(--w)/-2);transform-style:preserve-3d}
+.c-move-fold-letter .third{position:absolute;inset:0;transform-style:preserve-3d}.c-move-fold-letter .t1{top:-100%;bottom:100%;transform-origin:50% 100%}.c-move-fold-letter .t3{top:100%;bottom:-100%;transform-origin:50% 0}
+.c-move-fold-letter .third>*{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:calc(var(--w)*.085) calc(var(--w)*.1) 0;background:oklch(from var(--accent) .985 .008 85);box-shadow:0 0 0 .7px oklch(from var(--accent) .97 .01 85);font-weight:500;font-size:calc(var(--w)*.048);line-height:1.5}
+.c-move-fold-letter .third>*+*{transform:rotateX(180deg) translateZ(.6px);background:oklch(from var(--accent) .965 .012 85)}
+.c-move-fold-letter .third>*::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/var(--d,0));box-shadow:inset 0 0 40px rgb(255 255 255/var(--b,0))}
+.c-move-fold-letter .t2>*::after{background:linear-gradient(rgb(0 0 0/var(--c1,0)),rgb(0 0 0/calc(var(--c1,0)*.25))),linear-gradient(0deg,rgb(0 0 0/var(--c3,0)),rgb(0 0 0/calc(var(--c3,0)*.2)))}
+.c-move-fold-letter .t1>:first-child{border-radius:3px 3px 0 0}.c-move-fold-letter .t3>:first-child{border-radius:0 0 3px 3px}
+.c-move-fold-letter .crease{position:absolute;left:0;right:0;height:9px;margin-top:-4.5px;pointer-events:none;opacity:var(--cr,0);background:linear-gradient(#0000,rgb(0 0 0/.09) 44%,rgb(0 0 0/.16) 50%,#fff 56%,#0000);transform:translateZ(.4px)}
+.c-move-fold-letter .sheet strong{display:block;font:var(--display-weight) calc(var(--w)*.092)/1.1 var(--font-display);letter-spacing:var(--display-tracking);margin-bottom:.55em}
+.c-move-fold-letter .to{display:grid;place-content:center;text-align:center;padding:0!important}.c-move-fold-letter .to strong{margin:0}
+.c-move-fold-letter .under{width:var(--w);height:var(--p);margin-left:calc(var(--w)/-2);background:rgb(0 0 0/.5);filter:blur(16px);border-radius:8px}
+.c-move-fold-letter .env{--e:calc(var(--w)*1.1);width:var(--e);height:calc(var(--p) + var(--w)*.09);margin-left:calc(var(--e)/-2)}
+.c-move-fold-letter .env>*{position:absolute;inset:0;width:100%;height:100%}.c-move-fold-letter .env svg{overflow:visible;display:block}
+.c-move-fold-letter .inside{background:linear-gradient(rgb(0 0 0/.45),rgb(0 0 0/.16) 40%),oklch(from var(--accent) .7 .07 235);border-radius:5px 5px 12px 12px;box-shadow:0 20px 40px -12px rgb(0 0 0/.5)}
+.c-move-fold-letter .paper{color:oklch(from var(--accent) .86 .052 232)}
+.c-move-fold-letter .flap{height:62%!important;bottom:auto!important;transform-origin:50% 0;transform-style:preserve-3d}
+.c-move-fold-letter .flap>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c-move-fold-letter .lining{transform:rotateX(180deg);overflow:hidden;clip-path:polygon(0 0,100% 0,56% 93%,53% 98.5%,50% 100%,47% 98.5%,44% 93%);background:oklch(from var(--accent) .86 .052 232)}
+.c-move-fold-letter .lining span{position:absolute;inset:0;clip-path:polygon(3.6% 0,96.4% 0,54.5% 91%,50% 95%,45.5% 91%)}.c-move-fold-letter .lining img{width:100%;height:100%;object-fit:cover;transform:scaleY(-1)}
+.c-move-fold-letter .flap .dim{fill:rgb(0 0 0/var(--fd,0))}.c-move-fold-letter .lining::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/var(--ld,0))}
+.c-move-fold-letter .grab{width:var(--w);height:var(--p);margin-left:calc(var(--w)/-2);z-index:8;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}.c-move-fold-letter .grab:active{cursor:grabbing}
+@container (max-width:40rem){.c-move-fold-letter .say{right:20px;width:auto;bottom:auto;gap:12px}.c-move-fold-letter h2{max-width:none;font-size:clamp(2rem,9.4cqi,3rem)}.c-move-fold-letter .say p{min-height:0;margin-bottom:14px;max-width:none}.c-move-fold-letter .desk{left:50%;top:196px;--w:min(214px,60cqi)}}
+@media (forced-colors:active){.c-move-fold-letter .third>*,.c-move-fold-letter .env{border:1px solid}}
+</style>
+<section class="c-move-fold-letter" aria-labelledby="move-fold-letter-h">
+  <div class="say"><h2 id="move-fold-letter-h">Leave them a note</h2><div><p role="status">Open on the table. Fold it, or pull its lower edge up.</p><button class="k" type="button">Fold it and put it in</button></div></div>
+  <div class="desk">
+    <div class="under"></div>
+    <div class="env back"><div class="inside"></div></div>
+    <div class="env top"><div class="flap"><div class="lining"><span><img src="pictures/plate-9.webp" alt=""></span></div><svg viewBox="0 0 330 105" preserveAspectRatio="none" aria-hidden="true" class="paper"><path d="M0 0H330L185 98Q165 110 145 98Z" fill="currentColor"/><path d="M0 0H330L185 98Q165 110 145 98Z" fill="url(#move-fold-letter-g)"/><path d="M2 1 145 97Q165 109 185 97L328 1" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/><path class="dim" d="M0 0H330L185 98Q165 110 145 98Z"/></svg></div></div>
+    <article class="sheet">
+      <div class="third t2"><div>The key sticks. Lift the door a little and it turns. Milk is in the pantry, the good chair is the one by the stove.</div></div>
+      <div class="third t3"><div>If you hear steps on the roof, that is the owl. She pays no rent either.<br><br>Mind the third stair.</div><div aria-hidden="true"></div></div>
+      <div class="third t1"><div><strong>Dear next ones,</strong>We were here from Friday to Monday and it only rained twice.</div><div class="to" aria-hidden="true"><strong>For the next ones</strong></div></div>
+      <i class="crease" style="top:0"></i><i class="crease" style="top:100%"></i>
+    </article>
+    <div class="env front"><svg viewBox="0 0 330 168" preserveAspectRatio="none" aria-hidden="true" class="paper"><defs><linearGradient id="move-fold-letter-g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 0 145 92Q165 104 185 92L330 0V156Q330 168 318 168H12Q0 168 0 156Z" fill="currentColor"/><path d="M0 0 145 92Q165 104 185 92L330 0V156Q330 168 318 168H12Q0 168 0 156Z" fill="rgb(0 0 0/.07)"/><path d="M3 166 146 78Q165 67 184 78L327 166Q324 168 318 168H12Q6 168 3 166Z" fill="currentColor" stroke="rgb(0 0 0/.16)"/><path d="M3 166 146 78Q165 67 184 78L327 166" fill="none" stroke="#fff" stroke-opacity=".8" transform="translate(0 1.3)"/></svg></div>
+    <div class="grab"></div>
+  </div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-move-fold-letter')) {
+  const $ = (q) => s.querySelector(q), desk = $('.desk'), sheet = $('.sheet'), [t1, t2, t3] = ['.t1', '.t2', '.t3'].map($), envs = s.querySelectorAll('.env'), top = $('.top'), flap = $('.flap'), under = $('.under'), grab = $('.grab'), key = $('.k'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const END = 4, cl = (x) => Math.max(0, Math.min(1, x)), seg = (a, b) => { const x = cl((t - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, x) => a + (b - a) * x;
+  let t = 0, v = 0, to = 0, held = false, worn = 0;
+  // The lamp is above and in front: a third that turns its face up catches it, one that turns away goes dark.
+  const lit = (el, k, b) => { el.style.setProperty(k, Math.max(0, Math.min(.42, (1 - b) * .4)).toFixed(3)); el.style.setProperty('--b', cl((b - 1) * 3).toFixed(2)); };
+  const draw = () => {
+    const D = desk.clientHeight, P = sheet.offsetHeight, a3 = 180 * seg(0, 1), a1 = 180 * seg(.7, 1.7), R = Math.PI / 180, y0 = (D - 3 * P) / 2 - 12, eh = envs[0].offsetHeight, pocket = (D - eh) / 2 + 26, rise = seg(1.55, 2.5), y = mix(mix(y0 + P, pocket - P - 6, seg(1.6, 2.45)), pocket + eh - P - 9, seg(2.5, 3.25)), e = mix(D - Math.min(66, D * .13), pocket, rise), f = seg(3.15, 4), inIt = t >= 2.48;
+    sheet.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`; sheet.style.zIndex = inIt ? 2 : 6;
+    t3.style.transform = `translateZ(${(a3 / 180 * 1.2).toFixed(2)}px) rotateX(${a3.toFixed(2)}deg)`; t1.style.transform = `translateZ(${(a1 / 180 * 2.4).toFixed(2)}px) rotateX(${(-a1).toFixed(2)}deg)`;
+    const s3 = Math.sin(a3 * R), c3 = Math.cos(a3 * R), s1 = Math.sin(a1 * R), c1 = Math.cos(a1 * R);
+    lit(t3.children[0], '--d', .75 * s3 + c3); lit(t3.children[1], '--d', -.75 * s3 - c3); lit(t1.children[0], '--d', -.6 * s1 + c1); lit(t1.children[1], '--d', .6 * s1 - c1);
+    t2.style.setProperty('--c3', (s3 * .2 * cl(a3 / 60)).toFixed(3)); t2.style.setProperty('--c1', (s1 * .3 * cl(a1 / 60)).toFixed(3));
+    worn = Math.max(worn, Math.min(1, t)); s.style.setProperty('--cr', worn.toFixed(2));
+    for (const n of envs) n.style.transform = `translateY(${e.toFixed(1)}px)`;
+    top.style.zIndex = f > .5 ? 7 : 1; flap.style.transform = `perspective(900px) rotateX(${(180 - 180 * f).toFixed(2)}deg)`; const sf = Math.sin(f * Math.PI); flap.style.setProperty('--fd', (sf * .3).toFixed(3)); flap.style.setProperty('--ld', (sf * .35).toFixed(3));
+    const uh = P * (1 + (a3 < 90 ? c3 : 0) + (a1 < 90 ? c1 : 0)), up = inIt ? 0 : 1; under.style.transform = `translateY(${(y - (a1 < 90 ? c1 * P : 0) + 14 + 10 * seg(1.6, 2.3)).toFixed(1)}px) scaleY(${(uh / P).toFixed(3)})`; under.style.transformOrigin = '0 0'; under.style.opacity = (.6 * (1 - seg(2.4, 2.9)) * (up || .6)).toFixed(2); under.style.zIndex = 5;
+    grab.style.transform = `translateY(${(t < 1 ? y + P - s3 * 20 : inIt ? e : y).toFixed(1)}px)`;
+  };
+  $('.front').style.zIndex = 3; $('.back').style.zIndex = 0;
+  const words = () => { key.textContent = to ? 'Take it out again' : 'Fold it and put it in'; };
+  const tell = () => { say.textContent = t > 3.9 ? 'Folded, in, and shut. It goes under the kettle.' : t < .1 ? 'Open again. You can see where it was folded.' : t < 1.2 ? 'Folded once.' : 'Folded twice.'; };
+  // One value of time runs towards its end at a set pace and changes pace gently, so a turn half way is a turn and not a jump.
+  const step = (dt) => { if (held) return false; const want = Math.max(-2.1, Math.min(2.1, (to - t) * 5)); v += (want - v) * (1 - Math.exp(-9 * dt)); t += v * dt; if (Math.abs(to - t) < .003 && Math.abs(v) < .03) { t = to; v = 0; tell(); return false; } return true; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  const go = (n) => { to = n; words(); if (calm.matches) { t = to; v = 0; draw(); tell(); desk.animate([{ opacity: 0 }, { opacity: 1 }], 220); } else run(); };
+  key.onclick = () => go(to ? 0 : END);
+  let y0, t0, dir, lastY, lastT, sp, moved;
+  grab.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); grab.setPointerCapture(e.pointerId); held = true; y0 = lastY = e.clientY; lastT = e.timeStamp; t0 = t; sp = 0; moved = 0; dir = t > 2 ? -1 : 1; });
+  grab.addEventListener('pointermove', (e) => { if (!held) return; const px = sheet.offsetHeight * .95, dt = Math.max(1, e.timeStamp - lastT); moved = Math.max(moved, Math.abs(e.clientY - y0)); sp = mix(sp, (lastY - e.clientY) / dt * 1000 / px * dir, .4); lastY = e.clientY; lastT = e.timeStamp; if (calm.matches) return; t = Math.max(0, Math.min(END, t0 + dir * (y0 - e.clientY) / px)); draw(); });
+  const drop = (e) => { if (!held) return; held = false; if (moved < 5) return go(to ? 0 : END); if (e.timeStamp - lastT > 80) sp = 0; v = Math.max(-5, Math.min(5, sp)); const g = t + v * .3; if (calm.matches) return go(dir > 0 && lastY < y0 ? END : dir < 0 && lastY < y0 ? 0 : to); go(dir > 0 ? (g > .8 ? END : 0) : g < 3.2 ? 0 : END); };
+  grab.addEventListener('pointerup', drop); grab.addEventListener('pointercancel', drop);
+  new ResizeObserver(draw).observe(desk); draw();
+}
+</script>

@@ -1,0 +1,70 @@
+<!--
+id: move-shadow-day
+title: Four things on a table, and the shadows of one day
+use: to show time passing over something that stays: a product through the day, a house plan, an opening time
+not: when the exact shadow of a real place matters; that needs its map and its date
+motion: the sun goes where the hand draws it, one to one, and glides on a little when let go; shadows turn, stretch and warm as they must. Nothing moves by itself
+keys: Tab to the sun, arrow keys a quarter of an hour, Page keys an hour, Home and End sunrise and sunset
+scene: a bottle, a pear, a cup and a box of plaster, worked out point by point on the graphics card
+-->
+<style>
+.c-move-shadow-day{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:34rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-shadow-day *{box-sizing:border-box}.c-move-shadow-day [hidden]{display:none!important}
+.c-move-shadow-day h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-shadow-day p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-move-shadow-day{color:#fff;background:linear-gradient(oklch(from var(--accent) .46 .02 190),oklch(from var(--accent) .5 .05 55));touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.c-move-shadow-day canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c-move-shadow-day .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.3),#0000 34% 66%,rgb(0 0 0/.42))}
+.c-move-shadow-day .say{position:absolute;left:clamp(20px,4cqi,44px);right:clamp(20px,4cqi,44px);top:clamp(20px,3.6cqi,36px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 30px;pointer-events:none;text-shadow:0 1px 16px rgb(0 0 0/.35)}
+.c-move-shadow-day h2{--h:clamp(3.25rem,10cqi,7rem);font-variant-numeric:tabular-nums}
+.c-move-shadow-day .day{position:absolute;left:clamp(20px,4cqi,44px);right:clamp(20px,4cqi,44px);bottom:clamp(16px,2.6cqi,26px);height:52px}
+.c-move-shadow-day .day::before{content:"";position:absolute;left:0;right:0;top:25px;height:2px;border-radius:2px;background:rgb(255 255 255/.5)}
+.c-move-shadow-day .day i{position:absolute;top:12px;left:0;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:radial-gradient(circle at 42% 30%,#fff 30%,oklch(from var(--accent) .9 .12 var(--sh,85)));box-shadow:0 0 0 6px rgb(255 255 255/.2),0 3px 10px rgb(0 0 0/.35);pointer-events:none}
+.c-move-shadow-day input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab}.c-move-shadow-day input:focus-visible~i{outline:3px solid #fff;outline-offset:8px}
+.c-move-shadow-day .day span{position:absolute;bottom:46px;font-weight:600;font-size:.9375rem}.c-move-shadow-day .day span+span{right:0}
+@media (forced-colors:active){.c-move-shadow-day .day i{border:3px solid}}
+</style>
+<section class="c-move-shadow-day" aria-labelledby="move-shadow-day-h">
+  <canvas aria-hidden="true"></canvas><div class="shade"></div>
+  <div class="say"><h2 id="move-shadow-day-h"></h2><p role="status"></p></div>
+  <div class="day"><span aria-hidden="true">06:00</span><span aria-hidden="true">20:00</span><input type="range" min="360" max="1200" step="15" value="985" aria-label="Time of day"><i></i></div>
+</section>
+<script type="module">
+// A day of fourteen hours with the sun 56 degrees up at its highest, from the left in the morning to the right in the evening.
+const FRAG = `precision highp float;uniform vec2 z;uniform vec3 L,C,K;uniform vec3 P;
+float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float cy(vec3 p,float r,float h,float c){vec2 d=vec2(length(p.xz)-r+c,abs(p.y)-h+c);return min(max(d.x,d.y),0.)+length(max(d,0.))-c;}
+vec2 mp(vec3 p){
+vec3 b=p-vec3(-.62,0,-.18);float a=sm(cy(b-vec3(0,.62,0),.31,.62,.09),cy(b-vec3(0,1.5,0),.105,.36,.03),.26);a=min(a,cy(b-vec3(0,1.83,0),.13,.05,.03));vec2 r=vec2(a,1);
+vec3 e=p-vec3(.12,0,.42);e.xy=mat2(.985,.174,-.174,.985)*e.xy;a=sm(length(e-vec3(0,.3,0))-.31,length(e-vec3(0,.72,0))-.145,.24);r=a<r.x?vec2(a,2):r;
+vec3 s=e-vec3(.02,.93,0);s.x+=s.y*s.y*.8;a=cy(s,.018,.11,.01);r=a<r.x?vec2(a,5):r;
+vec3 c=p-vec3(1.52,.3,.3);a=max(cy(c,.32,.3,.03),-cy(c-vec3(0,.1,0),.275,.3,.02));vec2 t=vec2(length(vec2(c.x-.34,c.y+.01))-.16,c.z);a=min(a,max(length(t)-.036,.27-c.x));r=a<r.x?vec2(a,3):r;
+vec3 q=p-vec3(.78,.46,-.42);q.xz=mat2(.9,.436,-.436,.9)*q.xz;vec3 d=abs(q)-vec3(.4,.44,.27);a=length(max(d,0.))+min(max(d.x,max(d.y,d.z)),0.)-.02;r=a<r.x?vec2(a,4):r;return r;}
+float sh(vec3 o){float r=1.,t=.02,w=9.+L.y*22.;for(int i=0;i<44;i++){vec3 p=o+L*t;if(p.y>2.05||t>9.)break;float h=mp(p).x;r=min(r,w*h/t);if(r<.004)break;t+=clamp(h*.85,.018,.3);}r=clamp(r,0.,1.);return r*r*(3.-2.*r);}
+void main(){vec2 u=(gl_FragCoord.xy*2.-z)/z.y;vec3 o=vec3(P.x,1.6,5.8),f=normalize(vec3(P.x,P.y,0)-o),x=normalize(cross(f,vec3(0,1,0))),y=cross(x,f),d=normalize(f*P.z+u.x*x+(u.y)*y);
+float tf=o.y/-d.y,tw=(o.z+1.25)/-d.z,tb=tf>0.&&tf<tw?tf:tw,t=3.,m=0.;for(int i=0;i<70;i++){vec2 h=mp(o+d*t);if(h.x<.0012*t){m=h.y;break;}t+=h.x*.9;if(t>tb)break;}
+vec3 p,n,c;if(m>0.){p=o+d*t;vec2 e=vec2(.0014,0);n=normalize(vec3(mp(p+e.xyy).x-mp(p-e.xyy).x,mp(p+e.yxy).x-mp(p-e.yxy).x,mp(p+e.yyx).x-mp(p-e.yyx).x));c=m<1.5?vec3(.74,.71,.64):m<2.5?mix(vec3(.62,.36,.06),vec3(.36,.4,.07),smoothstep(.2,.8,p.y+p.x*.4)):m<3.5?vec3(.13,.24,.36):m<4.5?vec3(.55,.15,.09):vec3(.16,.1,.05);}
+else{p=o+d*tb;bool fl=tf>0.&&tf<tw;n=fl?vec3(0,1,0):vec3(0,0,1);c=fl?vec3(.33,.25,.19):vec3(.15,.185,.18);float g=fract(sin(dot(floor(p.xy*vec2(160.,160.)+p.z*90.),vec2(12.99,78.2)))*43758.5);c*=.985+.03*g;}
+float a=0.,w=1.;for(int i=1;i<5;i++){float h=.05*float(i)*float(i)*.6;vec3 q=p+n*h;float k=min(mp(q).x,min(q.y,q.z+1.25));a+=(h-k)*w;w*=.62;}a=clamp(1.-1.5*a,0.,1.);
+float l=max(dot(n,L),0.);l*=l>0.&&L.y>0.?sh(p+n*.006):0.;vec3 v=c*(K*a*(.72+.28*n.y)+C*l+C*.09*a*max(-n.y*.6+.4,0.)*L.y);if(m>0.){vec3 h=normalize(L-d);float g=m<1.5||m>2.5&&m<3.5?60.:22.;v+=C*pow(max(dot(n,h),0.),g)*l*(g>40.?.5:.12);}
+v=v*.82;v=v*(1.+v*.12)/(1.+v*.62);gl_FragColor=vec4(pow(v,vec3(.4545)),1);}`;
+for (const s of document.querySelectorAll('.c-move-shadow-day')) {
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), h = $('h2'), say = $('p'), f = $('input'), sun = $('.day i'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)); let t = +f.value, v = 0, to = null, held = null, W = 0, H = 0, res = .75, gl, U = {}, late = 0, told = '';
+  try { gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true }); const p = gl.createProgram(); for (const [k, x] of [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const o = gl.createShader(k); gl.shaderSource(o, x); gl.compileShader(o); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw 0; gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); for (const n of ['z', 'L', 'C', 'K', 'P']) U[n] = gl.getUniformLocation(p, n); } catch { gl = null; cv.hidden = true; }
+  const sky = () => { const u = (t - 360) / 840, el = Math.sin(u * Math.PI) * 56 * Math.PI / 180, az = (u - .5) * 150 * Math.PI / 180; return { u, el, az, low: Math.exp(-el * 2.9) }; };
+  const paint = (q) => { if (!gl || !W) return; const w = Math.max(80, Math.round(W * q)), g = Math.max(60, Math.round(H * q)); if (cv.width !== w || cv.height !== g) { cv.width = w; cv.height = g; } gl.viewport(0, 0, w, g); const { el, az, low } = sky(), c = Math.cos(el), up = cl(el * 9, 0, 1); gl.uniform2f(U.z, w, g); gl.uniform3f(U.P, ...(W < 640 ? [.52, .8, 2.15] : [.2 - .3 * cl((W / H - 1.2) / .6, 0, 1), .74, 2.95])); gl.uniform3f(U.L, Math.sin(az) * c, Math.sin(el) + .012, Math.cos(az) * c * .8 + .16); const b = (1.75 + .75 * (1 - low)) * up; gl.uniform3f(U.C, b, b * (1 - .5 * low), b * (.9 - .74 * low)); const k = .2 + .16 * (1 - low); gl.uniform3f(U.K, k * (1 - .1 * low), k, k * (1.16 + .3 * low)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const draw = () => { const { u, el, low } = sky(), m = Math.round(t), k = 1 / Math.tan(Math.max(.02, el)); h.textContent = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; sun.style.left = `${(u * 100).toFixed(2)}%`; sun.style.setProperty('--sh', (85 - low * 45).toFixed(0));
+    const cm = 30 * k, line = el < .035 ? (u < .5 ? 'The sun is on the edge of the table.' : 'The last of it. Then the lamp.') : `The bottle is 30 cm high and throws ${cm > 120 ? `${(cm / 100).toFixed(1)} metres` : `${Math.round(cm)} cm`}.`; if (line !== told) say.textContent = told = line;
+    // While the sun moves the picture may be coarser, on a slow machine; it is drawn fine as soon as it rests.
+    paint(raf ? res : Math.min(2, devicePixelRatio || 1)); };
+  const step = (dt) => { if (held) { v *= Math.exp(-9 * dt); return true; } if (to != null) { v += ((to - t) * 140 - v * 23) * dt; } else v *= Math.exp(-4.2 * dt); t = cl(t + v * dt, 360, 1200); if (t === 360 || t === 1200) v = 0; if (to == null ? Math.abs(v) < 3 : Math.abs(to - t) < .2 && Math.abs(v) < 2) { t = to ?? Math.round(t); to = null; v = 0; f.value = t; aria(); return false; } return true; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); late = 0; raf = requestAnimationFrame(tick); } }, tick = (now) => { const real = now - last; let dt = Math.min(.2, real / 1000), on = true; last = now; late += (real - late) * .3; if (late > 22) res = Math.max(.28, res * .9); else if (late < 17.5) res = Math.min(1.5, res * 1.02); for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); if (!on) raf = 0; draw(); if (on) raf = requestAnimationFrame(tick); };
+  const aria = () => f.setAttribute('aria-valuetext', `${h.textContent}. ${told}`);
+  const go = (n) => { n = cl(n, 360, 1200); f.value = n; if (calm.matches) { t = n; v = 0; draw(); aria(); } else { to = n; run(); } };
+  f.addEventListener('input', () => go(+f.value)); f.addEventListener('keydown', (e) => { const n = { PageUp: 60, PageDown: -60 }[e.key]; if (n) { e.preventDefault(); go((to ?? t) + n); } });
+  s.addEventListener('pointerdown', (e) => { if (e.button) return; const on = e.target === f, r = f.getBoundingClientRect(); if (on) { e.preventDefault(); f.focus({ preventScroll: true, focusVisible: false }); } s.setPointerCapture(e.pointerId); held = { x: e.clientX, t: e.timeStamp, k: 840 / r.width }; v = 0; to = null; if (on) { t = cl(360 + (e.clientX - r.left) * held.k, 360, 1200); } run(); });
+  s.addEventListener('pointermove', (e) => { if (!held) return; const d = (e.clientX - held.x) * held.k, dt = Math.max(1, e.timeStamp - held.t); t = cl(t + d, 360, 1200); v += (d / dt * 1000 - v) * .4; held.x = e.clientX; held.t = e.timeStamp; if (calm.matches) draw(); });
+  const drop = (e) => { if (!held) return; if (e.timeStamp - held.t > 90 || calm.matches) v = 0; v = cl(v, -1500, 1500); held = null; run(); }; s.addEventListener('pointerup', drop); s.addEventListener('pointercancel', drop);
+  new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; draw(); aria(); }).observe(s);
+}
+</script>

@@ -713,6 +713,18 @@ Follow the pointer | | *move-follow
 Press and release | | *move-press
 Drag and throw | | *move-throw
 Look here | | *move-look
+Letter folded into its envelope | open, folding, shut; pull the edge or press | *move-fold-letter
+List that falls into order | three orders, can change its mind mid-fall | *move-domino-run
+Curtain on a real rope | closed, open, next scene behind it | *move-curtain-rope
+One number poured between glasses | tilt, make even, all in one | *move-pour
+Deck thumbed by hand | one card, drag, riffle | *move-stack-deck
+Colour theme soaks the paper | five inks, from where you press | *move-ink-spread
+Swinging lamp picks one | five objects, settles over the chosen one | *move-pendulum-tabs
+Nest box built by scrolling | six steps, holds when you stop, runs backwards | *move-assemble-scroll
+Headline on three strings | pluck by hand or key, sound if asked for | *move-elastic-line
+Still life through the day | 06:00 to 20:00, shadow length read out | *move-shadow-day
+Crane sets the page down | coming down, standing, taken away | *move-crane-in
+Fridge words that snap together | push, snap, six suggestions, read out | *move-magnet-words
 ## AC. Small things | small | Small things | The ones nobody notices until they are wrong.
 Face | picture, initials, status | *bit-face
 Badge and count | | *bit-count
@@ -723,6 +735,14 @@ Link in text | | *bit-link
 List | | *bit-list
 Logo | big, small, one colour | *bit-logo
 Picture frame for a phone or laptop | | *bit-frame
+Stamp for what you copied | copied with time, press for what is held | *tiny-copy-stamp
+Ribbon that keeps your place | pull to mark, press to return, take out | *tiny-ribbon-bookmark
+Light by a lamp's bead chain | off, on, real click | *tiny-light-pull
+Zip that opens the text | shut, half, open | *tiny-zip
+Seal that breaks when changed | whole, who signed it, broken, mended | *tiny-wax-seal
+Page corner to turn over | front, lifted, back | *tiny-page-corner
+Small number on beads | add, take, flick, type; 0 to 999 | *tiny-count-abacus
+Shortcuts as keys that go down | keep, drop, undo, closer | *tiny-key-caps
 ## AD. Whole pages | pages | Whole pages | Parts put together, with one idea in charge.
 Home | | *page-home
 Product or app | | *page-app

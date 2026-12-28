@@ -1,0 +1,71 @@
+<!--
+id: move-domino-run
+title: Sort the list, and it falls into its new order like dominoes
+use: a short list people sort in two or three ways: walks, rooms, boats, offers; five to eight rows
+not: long tables, or a list that sorts itself while people read
+motion: the first tile is pushed, tips over and knocks the next; each falls by its own weight, 1.2 seconds for six, and knocks once as it lands. The place in the row is in the dots, and each tile says where its walk was before. Sort again in the middle and the run starts again from the top, while the falling ones fall on
+keys: Tab to the three ways of sorting, arrow keys choose
+scene: black dominoes on a sea-green table
+-->
+<style>
+.c-move-domino-run{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:auto;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-domino-run *{box-sizing:border-box}.c-move-domino-run [hidden]{display:none!important}
+.c-move-domino-run h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-move-domino-run p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
+.c-move-domino-run .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.c-move-domino-run *,.c-move-domino-run ::before,.c-move-domino-run ::after{transition:none!important;animation:none!important}}
+.c-move-domino-run{--ink:oklch(from var(--accent) .25 .05 195);color:var(--ink);background:radial-gradient(80% 100% at 70% -10%,oklch(from var(--accent) .9 .07 185),oklch(from var(--accent) .76 .09 192) 75%)}
+.c-move-domino-run .in{min-height:33rem;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(20px,4cqi,56px);padding:clamp(22px,4cqi,40px) clamp(20px,4cqi,44px)}
+.c-move-domino-run .say{display:grid;align-content:space-between}.c-move-domino-run h2{--h:clamp(2.25rem,5.4cqi,3.75rem)}.c-move-domino-run .say p{margin:0 0 18px;max-width:24ch;min-height:2.9em;display:grid;align-content:end}
+.c-move-domino-run fieldset{all:unset;display:grid;justify-items:start;gap:2px}.c-move-domino-run label{position:relative;display:grid;grid-template-columns:22px auto;gap:12px;align-items:center;min-height:46px;padding-right:12px;font-weight:600;font-size:1.1875rem;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-move-domino-run input{appearance:none;margin:0;width:22px;height:22px;border-radius:50%;background:rgb(0 0 0/.12);box-shadow:inset 0 2px 4px rgb(0 0 0/.35),0 1px 0 rgb(255 255 255/.5);display:grid;place-items:center;cursor:pointer}
+.c-move-domino-run input::after{content:"";width:14px;height:14px;border-radius:50%;scale:0;background:radial-gradient(circle at 40% 25%,rgb(255 255 255/.5),#0000 50%),var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.5);transition:scale .3s var(--spring)}.c-move-domino-run input:checked::after{scale:1}
+.c-move-domino-run input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-move-domino-run ol{list-style:none;margin:0;padding:0;display:grid;gap:9px;align-content:center;perspective:1100px;perspective-origin:50% 40%}
+.c-move-domino-run li{position:relative;height:62px}
+.c-move-domino-run li::before{content:"";position:absolute;inset:8px 6px -8px;border-radius:14px;background:rgb(0 0 0/.42);filter:blur(9px);opacity:var(--sh,1);transform:scaleY(var(--sy,1))}
+.c-move-domino-run .tile{position:absolute;inset:0;transform-style:preserve-3d}
+.c-move-domino-run .f{position:absolute;inset:0;display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#fff;transform:translateZ(8px);background:linear-gradient(rgb(255 255 255/.13),rgb(255 255 255/.03) 50%),oklch(from var(--accent) .2 .022 210);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.3),inset 0 -2px 2px rgb(0 0 0/.5);overflow:hidden}
+.c-move-domino-run .f.b{transform:rotateX(180deg) translateZ(8px)}.c-move-domino-run .f::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/var(--d,0));pointer-events:none}
+.c-move-domino-run .edge{position:absolute;left:7px;right:7px;height:16px;top:50%;margin-top:-8px;background:oklch(from var(--accent) .33 .03 210)}.c-move-domino-run .edge.u{transform:rotateX(90deg) translateZ(30px)}.c-move-domino-run .edge.l{transform:rotateX(-90deg) translateZ(30px);background:#000}
+.c-move-domino-run .pip{height:100%;position:relative;border-right:2px solid rgb(0 0 0/.55);box-shadow:1px 0 0 rgb(255 255 255/.16)}.c-move-domino-run .pip svg{display:block;width:46px;height:46px;margin:8px 0 0 17px}.c-move-domino-run .pip circle{fill:oklch(from var(--accent) .95 .03 90)}
+.c-move-domino-run .n{padding-left:18px;font-weight:600;font-size:1.125rem;letter-spacing:-.012em;line-height:1.2}.c-move-domino-run small{display:block;font-weight:500;font-size:.875rem;letter-spacing:0;color:rgb(255 255 255/.74)}
+.c-move-domino-run .v{padding:0 20px 0 8px;text-align:right;font-weight:600;font-size:1.125rem;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+@container (max-width:40rem){.c-move-domino-run .in{min-height:0;grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:30px}.c-move-domino-run h2{max-width:none;margin-bottom:14px}.c-move-domino-run .say p{order:3;margin:10px 0 0;min-height:0;max-width:none}.c-move-domino-run .say{display:flex;flex-direction:column}.c-move-domino-run fieldset{display:flex;flex-wrap:wrap;gap:0 14px}.c-move-domino-run label{gap:9px;font-size:1.0625rem}.c-move-domino-run .f{grid-template-columns:64px minmax(0,1fr) auto}.c-move-domino-run .pip svg{margin-left:9px}.c-move-domino-run .n{padding-left:14px}.c-move-domino-run .v{padding-right:14px}}
+@media (forced-colors:active){.c-move-domino-run .f{border:1px solid}}
+</style>
+<section class="c-move-domino-run" aria-labelledby="move-domino-run-h"><div class="in">
+  <div class="say"><h2 id="move-domino-run-h">Six walks from the door</h2><fieldset><legend class="vh">Sort the walks</legend>
+    <label><input type="radio" name="move-domino-run" value="0" checked>Shortest first</label><label><input type="radio" name="move-domino-run" value="1">Least climbing</label><label><input type="radio" name="move-domino-run" value="2">By name</label></fieldset>
+    <p role="status">Church and orchard, 30 min there and back.</p></div>
+  <ol></ol></div>
+</section>
+<script type="module">
+// name, kilometres, metres of climb. The time is worked out: five kilometres an hour, and ten minutes for every hundred metres up.
+const WALKS = [['Church and orchard', 2.1, 45], ['The mill and back', 3.2, 40], ['Quarry steps', 4.6, 210], ['Round the reservoir', 6.4, 30], ['Down to the ferry', 7.5, 90], ['The far hut', 12.4, 610]], PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]], TH = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth'];
+const time = ([, k, m]) => { const t = Math.round(k * 12 + m / 10), h = t / 60 | 0; return h ? `${h} h ${String(t % 60).padStart(2, '0')}` : `${t} min`; };
+const face = (w, i, was, by) => `<span class="pip"><svg viewBox="0 0 46 46" aria-hidden="true">${PIPS[i].map((n) => `<circle cx="${9 + n % 3 * 14}" cy="${9 + (n / 3 | 0) * 14}" r="4.4"/>`).join('')}</svg></span><span class="n">${WALKS[w][0]}<small>${was == null ? `${WALKS[w][1]} km` : was === i ? `${WALKS[w][1]} km, still ${TH[i]}` : `${WALKS[w][1]} km, was ${TH[was]}`}</small></span><span class="v">${by === 1 ? `${WALKS[w][2]} m up` : time(WALKS[w])}<small>${by === 1 ? time(WALKS[w]) : `${WALKS[w][2]} m up`}</small></span>`;
+for (const s of document.querySelectorAll('.c-move-domino-run')) {
+  const ol = s.querySelector('ol'), say = s.querySelector('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  ol.innerHTML = WALKS.map(() => '<li><div class="tile"><span class="edge u"></span><span class="edge l"></span><div class="f"></div><div class="f b" aria-hidden="true"></div></div></li>').join('');
+  const rows = [...ol.children].map((li, i) => { const tile = li.firstChild, [, , a, b] = tile.children; a.innerHTML = face(i, i, null, 0); return { li, tile, a, b, w: i, next: i, ang: 0, sp: 0, falls: false, due: false }; });
+  let order = WALKS.map((_, i) => i), was = order, by = 0;
+  const draw = () => { for (const r of rows) { const R = r.ang * Math.PI / 180, c = Math.cos(R), n = Math.sin(R); r.tile.style.transform = `translateZ(${(n * 26).toFixed(1)}px) rotateX(${(-r.ang).toFixed(2)}deg)`; r.a.style.setProperty('--d', Math.max(0, Math.min(.6, (1 - c + n * .5) * .5)).toFixed(2)); r.b.style.setProperty('--d', Math.max(0, Math.min(.5, (1 + c - n) * .4)).toFixed(2)); r.li.style.setProperty('--sy', (1 - n * .5).toFixed(2)); r.li.style.setProperty('--sh', (1 - n * .45).toFixed(2)); } };
+  const set = (r, i, el) => { r.next = order[i]; el.innerHTML = face(order[i], i, was.indexOf(order[i]), by); };
+  const push = (i, sp) => { const r = rows[i]; if (!r || !r.due) return; if (r.falls) return; r.due = false; r.falls = true; r.sp = sp; r.hit = false; set(r, i, r.b); };
+  const step = (dt) => { let on = false; rows.forEach((r, i) => { if (!r.falls) return; on = true;
+      r.sp += (Math.sin((r.ang + 4) * Math.PI / 180) * 2300 + 60) * dt; r.ang += r.sp * dt;
+      if (!r.hit && r.ang > 62) { r.hit = true; push(i + 1, 150 + r.sp * .22); r.sp *= .9; }
+      if (r.ang >= 180) { r.ang = 180; if (r.sp > 160) r.sp *= -.2; else { r.w = r.next; r.a.innerHTML = r.b.innerHTML; r.ang = r.sp = 0; r.falls = false; if (r.due) push(i, 210); } } });
+    if (!on) done(); return on; };
+  const done = () => { const w = WALKS[order[0]]; say.textContent = [`${w[0]}, ${time(w)} there and back.`, `${w[0]}, only ${w[2]} metres up.`, `From ${w[0]} to ${WALKS[order[5]][0]}.`][by]; };
+  let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
+  s.querySelector('fieldset').addEventListener('change', (e) => {
+    by = +e.target.value; was = rows.map((r) => r.falls ? r.next : r.w); order = WALKS.map((_, i) => i).sort((a, b) => by === 2 ? WALKS[a][0].localeCompare(WALKS[b][0]) : WALKS[a][by + 1] - WALKS[b][by + 1]);
+    if (calm.matches) { rows.forEach((r, i) => { set(r, i, r.a); r.w = order[i]; }); ol.animate([{ opacity: 0 }, { opacity: 1 }], 200); return done(); }
+    // A tile whose new face is still turned away takes the newest order as it falls.
+    rows.forEach((r, i) => { if (r.falls && r.ang < 88) { set(r, i, r.b); r.due = false; r.hit = false; } else r.due = true; }); push(0, 210); rows.forEach((r, i) => { if (r.falls && r.ang > 62 && i < 5 && r.hit) push(i + 1, 200); }); run();
+  });
+  draw();
+}
+</script>

@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**705 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**725 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -831,6 +831,18 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AB10 | Press and release |  | finished | `move-press` |
 | AB11 | Drag and throw |  | finished | `move-throw` |
 | AB12 | Look here |  | finished | `move-look` |
+| AB13 | Letter folded into its envelope | open, folding, shut; pull the edge or press | finished | `move-fold-letter` |
+| AB14 | List that falls into order | three orders, can change its mind mid-fall | finished | `move-domino-run` |
+| AB15 | Curtain on a real rope | closed, open, next scene behind it | finished | `move-curtain-rope` |
+| AB16 | One number poured between glasses | tilt, make even, all in one | finished | `move-pour` |
+| AB17 | Deck thumbed by hand | one card, drag, riffle | finished | `move-stack-deck` |
+| AB18 | Colour theme soaks the paper | five inks, from where you press | finished | `move-ink-spread` |
+| AB19 | Swinging lamp picks one | five objects, settles over the chosen one | finished | `move-pendulum-tabs` |
+| AB20 | Nest box built by scrolling | six steps, holds when you stop, runs backwards | finished | `move-assemble-scroll` |
+| AB21 | Headline on three strings | pluck by hand or key, sound if asked for | finished | `move-elastic-line` |
+| AB22 | Still life through the day | 06:00 to 20:00, shadow length read out | finished | `move-shadow-day` |
+| AB23 | Crane sets the page down | coming down, standing, taken away | finished | `move-crane-in` |
+| AB24 | Fridge words that snap together | push, snap, six suggestions, read out | finished | `move-magnet-words` |
 
 ## AC. Small things
 
@@ -845,6 +857,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AC7 | List |  | finished | `bit-list` |
 | AC8 | Logo | big, small, one colour | finished | `bit-logo` |
 | AC9 | Picture frame for a phone or laptop |  | finished | `bit-frame` |
+| AC10 | Stamp for what you copied | copied with time, press for what is held | finished | `tiny-copy-stamp` |
+| AC11 | Ribbon that keeps your place | pull to mark, press to return, take out | finished | `tiny-ribbon-bookmark` |
+| AC12 | Light by a lamp's bead chain | off, on, real click | finished | `tiny-light-pull` |
+| AC13 | Zip that opens the text | shut, half, open | finished | `tiny-zip` |
+| AC14 | Seal that breaks when changed | whole, who signed it, broken, mended | finished | `tiny-wax-seal` |
+| AC15 | Page corner to turn over | front, lifted, back | finished | `tiny-page-corner` |
+| AC16 | Small number on beads | add, take, flick, type; 0 to 999 | finished | `tiny-count-abacus` |
+| AC17 | Shortcuts as keys that go down | keep, drop, undo, closer | finished | `tiny-key-caps` |
 
 ## AD. Whole pages
 
