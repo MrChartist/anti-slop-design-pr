@@ -37,6 +37,7 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 - A finished page is read by somebody who has not seen it being made
 - The check after each edit runs in Codex too: `init --parts skill,codex`
 - `init` serves 20 coding assistants, and the check after each edit is set up for 11 of them: `init --for cursor,gemini,copilot`, or `init` alone for those the project already uses ([docs/ASSISTANTS.md](docs/ASSISTANTS.md))
+- Running `init` again after an update brings the new workers too, keeps those you changed yourself, and takes out of your copy the 77 parts the kit has dropped (`assets/gone.txt`), nothing else
 - `fix` mends what has only one right answer, and shows every line before it writes
 - Start pages in sixteen languages, and how to use the parts in twenty-six frameworks
 - `checkup` fills in and sends every form, and says when the answer opens where nobody is looking, or when a price loses its name on the phone

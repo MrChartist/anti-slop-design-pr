@@ -108,6 +108,16 @@ test('a copy that is there already stays the copy', () => {
   const r = spawnSync(process.execPath, [join(own, `.agents/skills/${NAME}/scripts/cli.mjs`), 'init', '--for', 'claude,codex'], { cwd: own, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /kept {5}\.agents\/skills\/anti-slop-design-pro \(this copy\)/); assert.equal(all(own).filter((f) => f.endsWith('scripts/cli.mjs')).length, 1);
 });
 
+test('an update brings new workers, keeps yours, and takes out parts the kit has dropped', () => {
+  const d = folder(); serve(d, ['claude']); const skill = `.claude/skills/${NAME}`, B = '.claude/agents/antislop-builder.md', C = '.claude/agents/antislop-checker.md';
+  const put = (rel, text) => writeFileSync(join(d, rel), text), now = read(d, B), W = `${skill}/assets/workers/antislop-builder.md`;
+  put(W, `${read(d, W)}\nAn older line.\n`); put(B, `${now}\nAn older line.\n`); put(C, 'Mine.\n'); // as an older kit left them, one changed by the person
+  const gone = read(d, `${skill}/assets/gone.txt`).split('\n')[0]; put(`${skill}/${gone}`, 'old'); put(`${skill}/assets/components/zz-mine.html`, 'mine');
+  const said = serve(d, ['claude']).join('\n'); assert.equal(read(d, B), now); assert.equal(read(d, C), 'Mine.\n'); assert.ok(!existsSync(join(d, skill, gone))); assert.ok(existsSync(join(d, skill, 'assets/components/zz-mine.html')), 'only names on the list go');
+  assert.match(said, /1 dropped part taken out/); assert.match(said, /updated +\.claude\/agents\/antislop-builder\.md/); assert.match(said, /antislop-checker\.md \(yours differs\)/);
+  for (const f of read(d, `${skill}/assets/gone.txt`).split('\n').filter(Boolean)) assert.ok(!existsSync(new URL(`../skills/anti-slop-design-pro/${f}`, import.meta.url)), `${f} is on the list and still there`);
+});
+
 test('init alone serves what the project uses, says so, and names the rest', () => {
   const d = folder({ '.cursor/rules/ours.mdc': 'x', 'GEMINI.md': '# Ours\n' }), r = cli(d, 'init'); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /found {4}Cursor \(\.cursor\)\nfound {4}Gemini CLI \(GEMINI\.md\)/); assert.match(r.stdout, /init --for claude,codex/);
   assert.ok(existsSync(join(d, '.cursor/hooks.json')) && existsSync(join(d, '.gemini/settings.json'))); assert.ok(!existsSync(join(d, '.claude')) && !existsSync(join(d, '.codex')), 'nothing for those it does not use'); assert.match(read(d, 'GEMINI.md'), /^# Ours\n/);

@@ -1,6 +1,6 @@
 // `init`: drops the kit into a project as an asset, for whichever agents it uses.
 // init() writes the parts it is told to; serve() writes what each named assistant reads, from the table in assistants.mjs.
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ASSISTANTS, HOOK_SCRIPT, IDS, SERVER, SHAPES, assistant } from './assistants.mjs';
@@ -9,6 +9,12 @@ export const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../..
 const asset = (n) => readFileSync(join(SKILL_DIR, 'assets', n), 'utf8');
 const OPEN = '<!-- anti-slop-design-pro:start -->', CLOSE = '<!-- anti-slop-design-pro:end -->';
 export const PARTS = ['skill', 'agents', 'cursor', 'codex', 'ci', 'config'];
+
+/** Takes files out of a renewed copy that the kit once had and has since dropped: only the names in assets/gone.txt. */
+function sweep(copy) {
+  let n = 0; for (const f of asset('gone.txt').split('\n')) if (/^[\w./-]+$/.test(f) && !f.includes('..') && existsSync(join(copy, f)) && !existsSync(join(SKILL_DIR, f))) { rmSync(join(copy, f)); n++; }
+  return n ? `, ${n} dropped part${n > 1 ? "s" : ""} taken out` : '';
+}
 
 /** Puts our block into a text file, or renews it. Everything else in the file stays. */
 function mark(p, body) {
@@ -28,7 +34,7 @@ export function init(cwd = process.cwd(), parts = ['skill', 'agents', 'config'])
   if (parts.includes('skill')) {
     const to = join(cwd, '.claude/skills/anti-slop-design-pro');
     if (resolve(to) === SKILL_DIR || SKILL_DIR.startsWith(resolve(to) + sep)) done.push('kept     .claude/skills/anti-slop-design-pro (this copy)');
-    else { cpSync(SKILL_DIR, to, { recursive: true, filter: (s) => !/node_modules|\.antislop/.test(s.slice(SKILL_DIR.length)) }); done.push('wrote    .claude/skills/anti-slop-design-pro/'); }
+    else { cpSync(SKILL_DIR, to, { recursive: true, filter: (s) => !/node_modules|\.antislop/.test(s.slice(SKILL_DIR.length)) }); done.push(`wrote    .claude/skills/anti-slop-design-pro/${sweep(to)}`); }
     const more = join(SKILL_DIR, '../anti-slop-improve'), at = join(cwd, '.claude/skills/anti-slop-improve'); if (existsSync(more) && resolve(more) !== resolve(at)) { cpSync(more, at, { recursive: true }); done.push('wrote    .claude/skills/anti-slop-improve/'); }
   }
   if (parts.includes('agents')) {
@@ -45,7 +51,7 @@ export function init(cwd = process.cwd(), parts = ['skill', 'agents', 'config'])
 }
 
 /** The four workers (gatherer, builder, checker, reader), knowing where the skill lies. */
-export const workers = (skill) => readdirSync(join(SKILL_DIR, 'assets/workers')).sort().map((f) => [f.slice(0, -3), readFileSync(join(SKILL_DIR, 'assets/workers', f), 'utf8').replaceAll('@SKILL@', skill)]);
+export const workers = (skill, from = SKILL_DIR) => (existsSync(join(from, 'assets/workers')) ? readdirSync(join(from, 'assets/workers')) : []).sort().map((f) => [f.slice(0, -3), readFileSync(join(from, 'assets/workers', f), 'utf8').replaceAll('@SKILL@', skill)]);
 
 const NAME = 'anti-slop-design-pro', OURS = [NAME, 'anti-slop-improve'];
 const isMap = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -82,10 +88,11 @@ export function serve(cwd = process.cwd(), names = []) {
   const reads = list.map((a) => a.skills || []), folders = [...new Set(['.agents/skills', '.claude/skills', ...reads.flat()])], full = (f) => here(`${f}/${HOOK_SCRIPT}`);
   const votes = (f) => reads.filter((r) => r.includes(f)).length, linked = (f) => lstatSync(at(`${f}/${NAME}`)).isSymbolicLink() || lstatSync(at(f)).isSymbolicLink();
   const home = folders.find((f) => full(f) && real(at(`${f}/${NAME}`)) === real(SKILL_DIR)) || folders.find((f) => full(f) && !linked(f)) || folders.find(full) || (reads.flat().length ? folders.reduce((a, b) => (votes(b) > votes(a) ? b : a)) : '.agents/skills');
+  const last = new Map(workers(`${home}/${NAME}`, at(`${home}/${NAME}`))); // the workers as the copy before this one wrote them
   for (const [name, from] of [[NAME, SKILL_DIR], ['anti-slop-improve', join(SKILL_DIR, '../anti-slop-improve')]]) {
     const rel = `${home}/${name}`; if (!existsSync(from)) continue;
     if (real(at(rel)) === real(from)) { say('kept', rel, 'this copy'); continue; }
-    const had = here(rel); cpSync(from, had ? real(at(rel)) : at(rel), { recursive: true, filter: (s) => !/node_modules|\.antislop/.test(s.slice(from.length)) }); say(had ? 'renewed' : 'wrote', `${rel}/`);
+    const had = here(rel); cpSync(from, had ? real(at(rel)) : at(rel), { recursive: true, filter: (s) => !/node_modules|\.antislop/.test(s.slice(from.length)) }); say(had ? 'renewed' : 'wrote', `${rel}/`, had && name === NAME ? sweep(real(at(rel))).slice(2) : '');
   }
   const head = readFileSync(join(SKILL_DIR, 'SKILL.md'), 'utf8').match(/^---\n[\s\S]*?\n---\n/)[0];
   const pointer = `${head}\n${OPEN}\nThis project keeps one copy of the skill. Read \`${home}/${NAME}/SKILL.md\`, from the root of the project, and follow it. Every path in it starts in that folder, and the \`anti-slop-improve\` skill lies beside it.\n${CLOSE}\n`;
@@ -95,7 +102,7 @@ export function serve(cwd = process.cwd(), names = []) {
     mkdirSync(dirname(at(rel)), { recursive: true }); writeFileSync(at(rel), pointer); say(was ? 'updated' : 'wrote', rel, `points at ${home}`);
   }
 
-  if (list.some((a) => a.id === 'claude')) for (const [name, body] of workers(home + '/' + NAME)) { const rel = `.claude/agents/${name}.md`; if (here(rel) && readFileSync(at(rel), 'utf8') !== body) { say('kept', rel, 'yours differs'); continue; } if (here(rel)) { say('kept', rel, 'already there'); continue; } mkdirSync(dirname(at(rel)), { recursive: true }); writeFileSync(at(rel), body); say('wrote', rel); }
+  if (list.some((a) => a.id === 'claude')) for (const [name, body] of workers(home + '/' + NAME)) { const rel = `.claude/agents/${name}.md`; const was = here(rel) ? readFileSync(at(rel), 'utf8') : ''; if (was === body) { say('kept', rel, 'already there'); continue; } if (was && was !== last.get(name)) { say('kept', rel, 'yours differs'); continue; } mkdirSync(dirname(at(rel)), { recursive: true }); writeFileSync(at(rel), body); say(was ? 'updated' : 'wrote', rel); }
 
   // The instructions: one block in AGENTS.md, and a line in the files of those that read something else.
   const text = asset('agents.md').trim().replaceAll('.claude/skills/', `${home}/`), block = (rel, body) => { const { was, same } = mark(at(rel), body); say(same ? 'kept' : was ? 'updated' : 'wrote', rel, same ? 'already there' : ''); };
