@@ -7,7 +7,9 @@ permissions:
 concurrency: { group: 'ios-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   ios:
-    runs-on: macos-26
+    # GitHub is often short of one kind of Mac, so both are asked
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel] } }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -15,4 +17,4 @@ jobs:
       - run: ios/shoot.sh "$RUNNER_TEMP/shots"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: shots, path: '${{ runner.temp }}/shots', retention-days: 5 }
+        with: { name: 'shots-${{ matrix.mac }}', path: '${{ runner.temp }}/shots', retention-days: 5 }
