@@ -35,7 +35,8 @@ scene: a beech sieve cut through the middle, over a tin tray, on a lilac table
 // Size: name, radius, price in cents. Colour: name, tone. STOCK: how many of each, sizes down, colours across.
 const SIZES = [['Small', 10, 10], ['Medium', 16, 25], ['Large', 24, 60]], COLS = [['Red', .58, .22, 26], ['Honey', .76, .16, 72], ['Blue', .52, .17, 255]], STOCK = [[9, 7, 8], [6, 5, 7], [3, 4, 2]], ok = (c, l = 0, a = 1) => `oklch(${Math.min(1, c[1] + l)} ${c[2]} ${c[3]}/${a})`;
 const rand = (i) => { const n = Math.sin(i * 91.7 + 3.1) * 43758.5; return n - Math.floor(n); };
-for (const s of document.querySelectorAll('.c-filter-sieve')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-filter-sieve')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), cv = $('canvas'), g = cv.getContext('2d'), h = $('h2'), p = $('p'), bag = $('.bag'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   $('.sizes').innerHTML = SIZES.map(([t, r], i) => `<label><input type="checkbox" name="size" value="${i}" checked><i style="--s:${r * 2}px;--c:oklch(.62 .02 305)"></i>${t}</label>`).join(''); $('.cols').innerHTML = COLS.map((c, i) => `<label><input type="checkbox" name="colour" value="${i}" checked><i style="--s:30px;--c:${ok(c)}"></i>${c[0]}</label>`).join('');
   const B = []; STOCK.forEach((row, z) => row.forEach((n, c) => { for (let k = 0; k < n; k++) B.push({ z, c, keep: true, up: 0 }); })); B.forEach((b, i) => { b.k = rand(i); b.a = rand(i + 50) * 6; b.i = i; }); B.sort((a, b) => a.k - b.k);
@@ -72,5 +73,5 @@ for (const s of document.querySelectorAll('.c-filter-sieve')) {
   cv.addEventListener('pointerdown', (e) => { if (e.button || e.offsetX < G.L - 20 || e.offsetY > G.net + 30 || e.offsetY < G.top - 20) return; hold = { x: e.clientX - sx, t: e.timeStamp }; cv.setPointerCapture(e.pointerId); go(); }); cv.addEventListener('pointermove', (e) => { if (!hold) return; const n = Math.max(-46, Math.min(46, e.clientX - hold.x)), dt = Math.max(4, e.timeStamp - hold.t) / 1000; sv = Math.max(-1600, Math.min(1600, (n - sx) / dt)); sx = n; hold.t = e.timeStamp; go(); }); for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, () => { hold = null; if (G) go(); });
   $('form').addEventListener('submit', (e) => { e.preventDefault(); const n = B.filter((b) => b.keep).length; p.textContent = n ? `${n} in a paper bag. The rest go back in the jar.` : 'There is nothing in the sieve to bag.'; });
   new ResizeObserver(() => { if (!cv.clientWidth) return; const n = plan(); if (G && n.W === G.W && n.H === G.H) return; G = n; sprites = {}; start(); if (calm.matches) go(); else { for (let i = 0; i < 260; i++) step(1 / 180); go(); } }).observe(cv); G = plan(); start(); for (let i = 0; i < 300; i++) step(1 / 180); sift();
-}
+})();
 </script>

@@ -27,7 +27,8 @@ scene: a white floor under the open sky; light and shadow are worked out from th
 <script type="module">
 // You look south, so the sun stands before you: mornings on the left. Set data-lat to where the page is; the clock hour stands in for solar time.
 const D = Math.PI / 180, two = (n) => String(n).padStart(2, '0'), name = (m) => `${two(Math.floor(m / 60))}:${two(Math.floor(m % 60))}`, WAYS = ['south', 'south-west', 'west', 'north-west', 'north', 'north-east', 'east', 'south-east'], calm = matchMedia('(prefers-reduced-motion:reduce)');
-for (const r of document.querySelectorAll('.c-clock-shadow')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const r of document.querySelectorAll('.c-clock-shadow')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const sun = r.querySelector('.sun'), time = r.querySelector('time'), n = [...r.querySelectorAll('.n')], p = r.querySelector('p'), back = r.querySelector('button'), lat = +r.dataset.lat * D; let set = null, W, H, words;
   const now = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
   const sky = (m) => { const d = new Date(), day = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5, dec = -23.44 * Math.cos(2 * Math.PI * (day + 10) / 365) * D, a = (m / 60 - 12) * 15 * D, up = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(a)), c = -Math.tan(lat) * Math.tan(dec), half = Math.acos(Math.max(-1, Math.min(1, c))) / D * 4; return { up, way: Math.atan2(Math.sin(a), Math.cos(a) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat)), rise: 720 - half, fall: 720 + half }; };
@@ -45,5 +46,5 @@ for (const r of document.querySelectorAll('.c-clock-shadow')) {
   back.addEventListener('click', () => { sun.focus({ preventScroll: true, focusVisible: false }); const from = set, t0 = performance.now(); if (calm.matches) { set = null; return paint(); } const run = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 800)); set = k < 1 ? Math.round(from + (now() - from) * (1 - (1 - k) ** 3)) : null; paint(); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); });
   const fit = () => { W = r.clientWidth; H = r.clientHeight; const q = document.createElement('u'); q.style.cssText = 'display:inline-block;width:1px;height:0'; const b = n[0].querySelector('b'); if (b.firstChild) { b.append(q); r.style.setProperty('--base', `${q.offsetTop}px`); q.remove(); } r.querySelector('path').setAttribute('d', `M${Array.from({ length: 73 }, (_, i) => spot(i * 20).map((v) => v.toFixed(1)).join(' ')).join('L')}`); paint(); };
   paint.call(W = 1, H = 1); new ResizeObserver(fit).observe(r); fit(); document.fonts?.ready.then(fit); setInterval(() => { if (set === null) paint(); }, 5000);
-}
+})();
 </script>

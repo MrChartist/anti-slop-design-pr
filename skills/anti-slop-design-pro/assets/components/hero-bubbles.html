@@ -39,7 +39,8 @@ picture: food-1.webp, food-2.webp, food-3.webp, green-4.webp and work-4.webp
 <script type="module">
 /* Size for a wide page, picture or word, what it is. */
 const THINGS = [[104, 'pictures/food-1.webp', 'A flat white, poured by somebody awake', '50% 60%'], [98, 'pictures/food-2.webp', 'Bread, out of the oven at six', '52% 30%'], [82, 'pictures/food-3.webp', 'Half an avocado each', '34% 90%'], [70, 'pictures/green-4.webp', 'A flower for the table, yours to take', '52% 50%'], [90, 'pictures/work-4.webp', 'Greens from the market next door', '60% 60%'], [66, 'Till eleven', 'After that it is lunch, and that is a different place'], [58, '€24', 'For both of you, coffee included'], [48, 'No rush', 'Nobody will bring the bill before you ask']];
-for (const s of document.querySelectorAll('.c-hero-bubbles')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-bubbles')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const box = s.querySelector('.field'), hush = s.querySelector('.hush'), said = s.querySelector('.far'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W = 0, H, near, still = calm, due = 0, last = 0, t = 0, held = null; if (calm) hush.hidden = true;
   box.insertAdjacentHTML('beforeend', THINGS.map(([r, a, b, at]) => `<div class="b" data-r="${r}" role="button" tabindex="0" aria-expanded="false" aria-label="${/webp/.test(a) ? b : `${a}. ${b}`}"><div class="in">${/webp/.test(a) ? `<img src="${a}" alt="" style="object-position:${at}">` : `<span class="word">${a}</span>`}<span class="tell">${b}</span></div></div>`).join(''));
   const B = [...box.children].map((e, i) => ({ e, i, base: +e.dataset.r, x: 0, y: 0, vx: 0, vy: 0, g: 1, vg: 0 }));
@@ -56,5 +57,5 @@ for (const s of document.querySelectorAll('.c-hero-bubbles')) {
   hush.onclick = () => { still = !still; hush.ariaPressed = String(still); hush.ariaLabel = still ? 'Let them drift' : 'Let them lie still'; go(); };
   new IntersectionObserver(([e]) => { near = e.isIntersecting; go(); }).observe(s);
   new ResizeObserver(() => { const first = !W; if (s.clientWidth === W) return; const f = s.clientWidth / (W || 1); W = s.clientWidth; H = s.clientHeight; const k = W < 704 ? Math.max(.6, Math.min(.86, W / 560)) : Math.min(1, W / 1000); for (const b of B) { b.r = b.base * (b.i ? k : W < 704 ? Math.min(.86, (W * .42) / 184) : k); b.e.style.setProperty('--r', b.r.toFixed(1)); if (first) { const a = b.i * 2.39996 + .5; b.x = W / 2 + (b.i ? Math.cos(a) * W * .36 : 0); b.y = H / 2 + (b.i ? Math.sin(a) * H * .36 : 0); } else b.x *= f; } if (first || calm) for (let i = 0; i < 500; i++) step(.008); put(); go(); }).observe(s);
-}
+})();
 </script>

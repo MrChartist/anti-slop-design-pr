@@ -32,7 +32,8 @@ scene: twenty-three white magnets on red enamel
 </section>
 <script type="module">
 const WORDS = 'the milk quiet we again moon dance sorry please in ate more love the kitchen I dog out you is buy tonight and'.split(' '), SAY = ['please buy more milk', 'the dog ate the moon again', 'we dance in the kitchen tonight', 'sorry the milk is out', 'you and I love the quiet kitchen', 'the moon is out again'];
-for (const s of document.querySelectorAll('.c-move-magnet-words')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-move-magnet-words')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), door = $('.door'), say = $('.low'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a, b) => Math.max(a, Math.min(b, x)); let W = 0, H = 0, h = 44, top = 110, low = 60, held = null, next = 0, told = '', first = true;
   const M = WORDS.map((t, i) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'word'; e.textContent = t; door.append(e); return { e, t, i, x: 0, y: 0, vx: 0, vy: 0, a: 0, av: 0, r: ((i * 47) % 9 - 4) * .9, to: null, wait: 0, w: 60 }; });
   const near = (m) => { let best = null, d0 = 1; for (const o of M) { if (o === m || o.to?.fly) continue; const dy = Math.abs(o.y - m.y) / 24; if (dy > 1) continue; for (const [x, side] of [[o.x + o.w, 1], [o.x - m.w, -1]]) { const d = Math.abs(m.x - x) / 34 + dy * .5; if (d < d0 && x > -2 && x + m.w < W + 2 && !M.some((q) => q !== m && q !== o && Math.abs(q.y - o.y) < h * .6 && x < q.x + q.w - 4 && x + m.w > q.x + 4)) { d0 = d; best = { x, y: o.y, o, side }; } } } return best; };
@@ -62,5 +63,5 @@ for (const s of document.querySelectorAll('.c-move-magnet-words')) {
     e.addEventListener('keydown', (ev) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key]; if (!d) return; ev.preventDefault(); const f = ev.shiftKey ? 48 : 18; m.x = cl((m.to?.x ?? m.x) + d[0] * f, 0, W - m.w); m.y = cl((m.to?.y ?? m.y) + d[1] * f, top, H - low - h); m.to = null; m.r = 0; const n = near(m), away = n && (Math.sign(n.x - m.x) === -d[0] || Math.sign(n.y - m.y) === -d[1]); if (n && !away) m.to = n; if (calm.matches && m.to) { m.x = m.to.x; m.y = m.to.y; m.to = null; } draw(); run(); settle(); }); }
   const size = () => { const w = door.clientWidth, t = $('.top'); H = s.clientHeight; h = M[0].e.offsetHeight; top = t.offsetTop + t.offsetHeight + 24; low = H - say.offsetTop + 16; if (!w) return; const re = w !== W; W = w; M.forEach((m) => { m.w = m.e.offsetWidth; }); if (first || re) { first = false; M.forEach((m) => { m.y = top + ((m.i * 61) % 97) / 97 * (H - low - top); m.x = ((m.i * 37) % 89) / 89 * W; }); lay(SAY[next++ % SAY.length]); for (const m of M) { m.x = m.to.x; m.y = m.to.y; m.r = m.keep ?? 0; m.to = null; m.wait = 0; } M.forEach((m) => { if (told.length && 0) m.r = 0; }); draw(); say.textContent = told = read(); } };
   say.textContent = 'Push two words together.'; new ResizeObserver(size).observe(door); size(); document.fonts?.ready.then(() => { W = 0; next = 0; size(); });
-}
+})();
 </script>

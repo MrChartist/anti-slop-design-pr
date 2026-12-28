@@ -38,7 +38,8 @@ picture: your own, a room or a wall in even light; the page darkens it and the l
 </div>
 <script type="module">
 const PLACES = [['Repair', 'In by six, out by eight', 'Leave it at the back door. We ring when it is done, or when it is worse than you said.'], ['Bikes', 'Eleven, all ridden', 'We buy old steel, take it apart and put it back better. This one has new cables.'], ['Hire', 'Out until midnight', 'A lamp, a lock and a map with the hills marked. Bring something with your name on.'], ['Find us', 'The door with the light', 'Under the railway, second arch. If the lamp is on, somebody is in.']];
-for (const s of document.querySelectorAll('.c-nav-lamp')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-lamp')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const ul = s.querySelector('ul'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = null, v = 0, t = 0, w = 0, at = 0, raf = 0, last = 0;
   ul.innerHTML = PLACES.map(([n]) => `<li><a href="#/${n.toLowerCase().replace(' ', '-')}">${n}</a></li>`).join(''); const links = [...ul.querySelectorAll('a')];
   const want = () => { const a = links[at].getBoundingClientRect(); return a.left + a.width / 2 - s.getBoundingClientRect().left; }, put = () => { s.style.setProperty('--x', `${x.toFixed(2)}px`); s.style.setProperty('--t', `${t.toFixed(2)}deg`); };
@@ -51,5 +52,5 @@ for (const s of document.querySelectorAll('.c-nav-lamp')) {
   const go = (i) => { at = i; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); s.querySelector('h2').textContent = PLACES[i][1]; s.querySelector('.is p').textContent = PLACES[i][2]; if (x === null || calm.matches) { x = want(); t = 0; put(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   links.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); go(i); }; }); go(0);
   new ResizeObserver(() => { if (!raf) { x = want(); put(); } }).observe(s); document.fonts?.ready.then(() => { if (!raf) { x = want(); put(); } });
-}
+})();
 </script>

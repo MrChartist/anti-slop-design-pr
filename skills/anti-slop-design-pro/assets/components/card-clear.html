@@ -34,7 +34,8 @@ picture: one with bright and dark parts, wide. The card measures it; from disk, 
 /* Where the picture is light: 88 dots across and 64 down, one bit each. */
 const MAP = '/4AB/////9/x/wD+B////wf//+H/wP/////gH//////4/////AA///////z///+AAB///////v//+AAAH//////4//+AAAH//////+D/8AAAB///////gP8AAAAf//////8A+AAAAH///////ADAAAAAAB/////gAAAAAAAAAA///wAAAAADgAAAAAAAAAAAAH8AAAAAAAAAAAAP/gAAAAAAAAAAAP/+AAAAAAAAAAAP//wAAAAAAAAAAP///AAAAAAAAAAA///8AAAAAAAAAAD///wAAAAAAAAAAP//+AAAAAAAAAAA///4AAAAAAAAAAD///gAAAAAAAAAAP//+AAAAAAAAAAA///8AAAAAAAAAAD///8AAAAAAAAAAP///8AAAAAAAAAA////+AAAAAAAAAD/////AAAAAAAAAP/////wAAAAAAAA//////+AAAAAAAD///////AAAAAAAP///////wAAAAAAP///////8AAAAAAB///////+AAAAAAf/////gH+AAAAAAf///wAH//4AAAAAB+AAA//////AAAAAAAf/////////+AAP///////////////////////////////////////////////////////////////////////////////////wH///////////+AAD//////////4AAAA/////////AAAAAAf//////4AAAAAAAD////4AAAAAAPgAAE//8AAAAAAH////z///////////////////////AP///////////AAA//////////gAAAD///////8AAAAAAP//////wAAAAAAA/////fAAAAAAAAD////AAAAAAAAAAP/+AAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', MW = 88, MH = 64;
 const SAY = [[.72, 'Shade', 'Cool under bare feet, even at noon. Sit down here and drink something.'], [.3, 'Edge', 'Walk on the line. One foot is warm and the other is not.'], [-1, 'Sun', 'By noon this sand burns bare feet. Cross it before ten, or in shoes.']];
-for (const s of document.querySelectorAll('.c-card-clear')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-card-clear')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), g = $('.g'), c = $('canvas'), x = c.getContext('2d'), img = $('img'), h2 = $('h2'), p = $('p'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   let W, H, w, h, r, d, at = null, v = [0, 0], raf = 0, last = 0, is = -1, map = [...atob(MAP)].flatMap((k) => [...k.charCodeAt(0).toString(2).padStart(8, '0')].map(Number)), marks = [], tell;
   const box = () => { const f = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * f, ih = img.naturalHeight * f; return [(W - iw) / 2, (H - ih) / 2, iw, ih]; };
@@ -71,5 +72,5 @@ for (const s of document.querySelectorAll('.c-card-clear')) {
   };
   const ready = () => { less(); try { const m = document.createElement('canvas'); m.width = MW; m.height = MH; const y = m.getContext('2d'); y.drawImage(img, 0, 0, MW, MH); const o = y.getImageData(0, 0, MW, MH).data; map = map.map((_, i) => (.2126 * o[i * 4] + .7152 * o[i * 4 + 1] + .0722 * o[i * 4 + 2]) / 255); } catch { /* from disk: the map above */ } fit(); };
   if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready, { once: true }); new ResizeObserver(() => img.naturalWidth && fit()).observe(s); document.fonts?.ready.then(() => at && fit());
-}
+})();
 </script>

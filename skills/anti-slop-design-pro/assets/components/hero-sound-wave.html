@@ -32,7 +32,8 @@ keys: Tab to the wave, arrows move the finger, Space plucks; one button for soun
   <span class="far" role="status"></span>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-hero-sound-wave')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-sound-wave')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const h = s.querySelector('h2'), box = s.querySelector('.wave'), cv = box.firstChild, g = cv.getContext('2d'), hear = s.querySelector('.hear'), hush = s.querySelector('.hush'), said = s.querySelector('.far'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, N = 260; let W, H, D, near, hold = calm, due = 0, last = 0, t = 3, px = null, was, spot = .5, au; const u = new Float32Array(N), v = new Float32Array(N), y = new Float32Array(N);
   h.innerHTML = [...'Listen'].map((l) => `<i aria-hidden="true">${l}</i>`).join(''); const ls = [...h.children]; if (calm) hush.hidden = true;
   /* A stretched string: every bar is pulled by its two neighbours and a little by rest. */
@@ -51,5 +52,5 @@ for (const s of document.querySelectorAll('.c-hero-sound-wave')) {
   hear.onclick = () => { try { au ??= sound(); } catch { said.textContent = 'This browser cannot make the sound.'; return; } const on = !au.on; quiet(!on); if (on) { pull(.3, .55, .09); pull(.7, .45, .07); go(); } };
   hush.onclick = () => { hold = !hold; hush.ariaPressed = String(hold); hush.ariaLabel = hold ? 'Let the wave run' : 'Hold the wave'; if (hold && au?.on) quiet(true); go(); };
   new IntersectionObserver(([e]) => { near = e.isIntersecting; if (!near && au?.on) quiet(true); go(); }).observe(s); document.fonts.ready.then(() => new ResizeObserver(() => { W = box.clientWidth; H = box.clientHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D; draw(); }).observe(box));
-}
+})();
 </script>

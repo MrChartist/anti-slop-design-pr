@@ -34,7 +34,8 @@ keys: the word is a button for the next one; the round button stops and starts
 const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
 /* The word, what is said about it, then the field: hue, light, colour */
 const WORDS = [['kettle', 'Kettles: mostly the switch. €12, and you can wait.', 92, .86, .17], ['radio', 'Radios: dust, or one tired wire. From €15, back on Thursday.', 22, .72, .17], ['coat', 'Coats: linings, pockets, zips. From €20, back in a week.', 155, .8, .14], ['toaster', 'Toasters: crumbs, nine times in ten. €5, and a word about crumbs.', 48, .78, .165], ['lamp', 'Lamps: new flex, new switch. €18, tested before it leaves.', 300, .76, .12], ['umbrella', 'Umbrellas: one rib at a time, €4 a rib.', 232, .78, .115]];
-for (const s of document.querySelectorAll('.c-move-text-swap-melt')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-move-text-swap-melt')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), word = $('.word'), melt = $('.melt'), [a, b] = melt.children, veil = $('.veil'), hush = $('.hush'), say = $('.foot p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, m = 1, w = 0, v = 0, to = 0, off = calm, over = false, seen = false, timer;
   const one = (e, k) => { e.style.filter = k > .995 ? 'none' : `blur(${Math.min(.5, .045 * (1 / Math.max(.01, k) - 1)).toFixed(3)}em)`; e.style.opacity = k < .01 ? 0 : k ** .42; };
   const draw = () => { word.style.setProperty('--w', `${w.toFixed(1)}px`); one(a, 1 - m); one(b, m); melt.classList.toggle('still', m >= 1); };
@@ -46,5 +47,5 @@ for (const s of document.querySelectorAll('.c-move-text-swap-melt')) {
   word.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; }); word.addEventListener('pointerleave', () => { over = false; }); word.addEventListener('focus', () => { over = word.matches(':focus-visible'); }); word.addEventListener('blur', () => { over = false; });
   hush.addEventListener('click', () => { off = !off; hush.ariaPressed = String(off); hush.ariaLabel = off ? 'Let the words run' : 'Stop the words'; tick(); }); if (calm) hush.hidden = true;
   const fit = () => { if (m < 1) return; to = w = b.offsetWidth; draw(); }; show(0, true); tick(); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(s);
-}
+})();
 </script>

@@ -33,7 +33,8 @@ picture: jelly.webp
 <script type="module">
 // One photograph, bent a little sixty times a second. The bell squeezes along its own axis and the arms follow late, as they do.
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), FRAG = 'precision mediump float;uniform sampler2D i;uniform float t;varying vec2 v;void main(){vec2 c=vec2(.62,.66),q=v-c,ax=normalize(vec2(.34,.94));float along=dot(q,ax),side=dot(q,vec2(-ax.y,ax.x)),arm=smoothstep(.0,-.62,along),beat=sin(t*1.15)*.5+.5;beat=beat*beat;side*=1.+.085*beat*(1.-arm);along*=1.-.05*beat*(1.-arm);side+=arm*.034*sin(along*9.+t*1.05-1.)+arm*.012*sin(along*23.+t*1.9);along+=arm*.03*sin(t*1.15-1.1);vec2 p=c+ax*along+vec2(-ax.y,ax.x)*side;vec4 k=texture2D(i,p);if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)k=vec4(0);gl_FragColor=k;}';
-for (const box of document.querySelectorAll('.c-drift')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const box of document.querySelectorAll('.c-drift')) (async () => { if (!box.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (box.clientWidth) { o.disconnect(); go(); } }).observe(box));
   const bodies = [...box.querySelectorAll('.body')], img = bodies[0].querySelector('img'); const hold = box.querySelector('header button'); let near = false, still = false, tick = 0, aim = [0, 0], at = [0, 0], paint = () => {};
   const setup = () => { const c = document.createElement('canvas'), f = document.createElement('canvas'), W = Math.min(1100, Math.round(bodies[0].offsetWidth * Math.min(devicePixelRatio || 1, 1.6))), H = Math.round(W * 1113 / 1200); c.width = f.width = W; c.height = f.height = H; const gl = c.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true }), x = f.getContext('2d'); if (!gl) return;
     const p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return; gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -43,5 +44,5 @@ for (const box of document.querySelectorAll('.c-drift')) {
   box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); aim = [(e.clientX - r.left - r.width / 2) * .13, (e.clientY - r.top - r.height / 2) * .13]; }); box.addEventListener('pointerleave', () => { aim = [0, 0]; });
   hold.addEventListener('click', () => { still = !still; hold.setAttribute('aria-pressed', still); hold.textContent = still ? 'Let it swim' : 'Hold it still'; if (!still && near && !tick) tick = requestAnimationFrame(step); });
   img.decode().then(setup).catch(() => {}); new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near && !still && !tick && !calm.matches) tick = requestAnimationFrame(step); }).observe(box);
-}
+})();
 </script>

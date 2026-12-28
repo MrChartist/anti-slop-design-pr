@@ -38,7 +38,8 @@ keys: Tab and Space take a line or give it back, Enter in a line writes it anew;
   <div class="ptr me" aria-hidden="true" style="opacity:0"><svg viewBox="0 0 30 32"><path d="M4 3l21 12-9.500 2.500L10.500 27z"/></svg><span>You</span></div><div class="ptr she" aria-hidden="true"><svg viewBox="0 0 30 32"><path d="M4 3l21 12-9.500 2.500L10.500 27z"/></svg><span>Mira</span></div><p class="sr" role="status"></p>
 </div></section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-feature-shared')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-feature-shared')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const LIST = [['Bread, four loaves', 'she'], ['The long table from the barn', ''], ['Candles and matches', 'me'], ['Ice', ''], ['A cake that survives the drive', ''], ['Chairs, three more', 'she'], ['Wine for six, juice for three', '']];
   const $ = (q) => s.querySelector(q), box = $('.in'), ul = $('ul'), she = $('.she'), me = $('.me'), n = $('h3 span'), say = $('[role=status]'), rest = $('.st button'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   ul.innerHTML = LIST.map(([t, w]) => `<li${w ? ` data-w="${w}"` : ''}><button type="button" aria-pressed="${w === 'me'}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg></i></button><input value="${t}" aria-label="Line"><b></b></li>`).join(''); const li = [...ul.children];
@@ -59,5 +60,5 @@ for (const s of document.querySelectorAll('.c-feature-shared')) {
   ul.onkeydown = (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } };
   rest.onclick = () => { still = !still; rest.setAttribute('aria-pressed', still); rest.textContent = still ? 'Wake her up' : 'Let her rest'; wait = 0; if (!still && li.every((l) => l.dataset.w)) { li.forEach((l, i) => { if (l.dataset.w === 'she' && i) delete l.dataset.w; }); names(); } };
   names(); [x, y] = [tx, ty] = spot(li[5]); she.style.transform = `translate(${x}px,${y}px)`; wait = 1.2; new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !on && !calm) { on = true; last = performance.now(); requestAnimationFrame(run); } }).observe(box); if (calm) setInterval(step, 3500);
-}
+})();
 </script>

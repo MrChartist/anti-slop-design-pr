@@ -40,7 +40,8 @@ keys: Tab to the period, arrows change it; Tab to a figure, Enter shows its bars
 const EACH = 4.6, KINDS = { Today: ['yesterday', 'hour', ['7', '8', '9', '10', '11', '12', '13', '14'], [22, 41, 38, 19, 14, 27, 16, 9], [0, 0, 0, 0, 1, 0, 2, 4], 171], Week: ['last week', 'day', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], [141, 156, 149, 203, 188, 241, 109], [12, 6, 9, 3, 5, 0, 18], 1102], Month: ['last month', 'week', ['1 to 7', '8 to 14', '15 to 21', '22 to 28'], [1064, 1187, 1010, 1131], [61, 53, 90, 48], 4471] };
 const FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }, sum = (l) => l.reduce((a, b) => a + b, 0), num = (n) => Math.round(n).toLocaleString('en-GB');
 let set = 0;
-for (const s of document.querySelectorAll('.c-head-dash')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-head-dash')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), field = $('fieldset'), h = $('h2'), bars = $('.bars'), calm = matchMedia('(prefers-reduced-motion:reduce)'), id = `head-dash-${set++}`; let kind = 'Week', what = 'sold';
   field.insertAdjacentHTML('beforeend', Object.keys(KINDS).map((k) => `<label><input type="radio" name="${id}" ${k === kind ? 'checked' : ''}>${k}</label>`).join('')); const tabs = [...field.querySelectorAll('label')];
   h.innerHTML = '<span class="how"></span> We sold <button type="button" data-of="sold"><span></span></button> loaves, carried <button type="button" data-of="left"><span></span></button> home and took <button type="button" data-of="money"><span></span></button>. <span class="top"></span>';
@@ -55,6 +56,6 @@ for (const s of document.querySelectorAll('.c-head-dash')) {
     const c = tabs[Object.keys(KINDS).indexOf(kind)]; field.style.setProperty('--w', `${c.offsetWidth}px`); field.style.setProperty('--x', `${c.offsetLeft}px`);
   };
   tabs.forEach((l) => { l.firstChild.onchange = () => { kind = l.textContent; draw(); }; }); h.onclick = (e) => { const b = e.target.closest('button'); if (b) { what = b.dataset.of; draw(); } };
-  new ResizeObserver(() => { s.style.setProperty('--room', `${bars.clientHeight - 34}px`); draw(); }).observe(s); draw();
-}
+  new ResizeObserver(() => { s.style.setProperty('--room', `${bars.clientHeight - 34}px`); draw(); }).observe(bars); draw();
+})();
 </script>

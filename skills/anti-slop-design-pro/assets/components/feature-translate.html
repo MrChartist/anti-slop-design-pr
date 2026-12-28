@@ -35,7 +35,8 @@ scene: a menu painted on Portuguese wall tiles
   <button class="ph" type="button" aria-label="Glass, move it with the arrows"></button><dl class="me"></dl><p class="sr" role="status"></p>
 </div></section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-feature-translate')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-feature-translate')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const MENU = [['Pão e azeite', 'Bread and olive oil', 3], ['Sopa de tomate', 'Tomato soup', 6], ['Peixe do dia', 'Fish of the day', 14], ['Arroz de pato', 'Duck rice', 12], ['Bolo de maçã', 'Apple cake', 5], ['Vinho da casa', 'House wine', 4]];
   const $ = (q) => s.querySelector(q), box = $('.in'), me = $('.me'), ph = $('.ph'), say = $('[role=status]'), sp = (t) => [...t].map((c) => `<i>${c}</i>`).join('');
   me.innerHTML = MENU.map(([p, e, n]) => `<div class="ln"><dt><span class="sr" lang="pt">${p}</span><span class="pt" aria-hidden="true">${sp(p)}</span><span class="en" aria-hidden="true">${sp(e)}</span></dt><dd>${sp(`€${n}`)}</dd></div>`).join('');
@@ -50,5 +51,5 @@ for (const s of document.querySelectorAll('.c-feature-translate')) {
   ph.onpointerup = ph.onpointercancel = (e) => { if (!d) return; if (e.timeStamp - d.t > 60 || matchMedia('(prefers-reduced-motion:reduce)').matches) vx = vy = 0; d = null; glide(y + vy * .12); };
   ph.onkeydown = (e) => { const k = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault(); x += k[0]; if (k[1]) glide((to ?? y) + k[1] * (rows[1] - rows[0])); else show(); };
   let set = false; const fit = () => { W = box.clientWidth; const small = W < 700, r = me.getBoundingClientRect(), b = box.getBoundingClientRect(); w = small ? W * .72 : Math.min(400, W * .4); h = small ? 152 : 236; box.style.setProperty('--w', `${w}px`); box.style.setProperty('--t', `${h}px`); map(); if (!set) { set = true; x = r.x - b.x - (small ? 12 : 34); y = rest(rows[small ? 1 : 2] + 9 - h / 2); } show(); }; new ResizeObserver(fit).observe(box); document.fonts?.ready.then(fit);
-}
+})();
 </script>

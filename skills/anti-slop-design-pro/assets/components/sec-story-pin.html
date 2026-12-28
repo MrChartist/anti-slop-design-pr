@@ -40,12 +40,13 @@ picture: place-21.webp, or any wide one with several things to look at
 <script type="module">
 /* For each line: the spot in the picture, how far in, and how much of night, dawn and noon lies on it. */
 const SHOTS = [[.83, .84, 2.1, .96, 0, 0], [.56, .82, 1.9, .3, .85, 0], [.2, .72, 2.2, 0, .12, 1], [.36, .53, 2.5, 0, 0, .75], [.5, .4, 1, 0, 0, 0]];
-for (const s of document.querySelectorAll('.c-sec-story-pin')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-sec-story-pin')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const st = s.querySelector('.st'), sc = s.querySelector('.sc'), ph = s.querySelector('.ph'), [ni, da, no] = ph.querySelectorAll('i'), steps = [...sc.children], nav = s.querySelector('nav'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, goal = 0, raf = 0, last = 0, now = -1;
   nav.innerHTML = steps.map((e, i) => `<button type="button" aria-label="Line ${i + 1}: ${e.querySelector('h2,h3').innerText.replace(/\s+/g, ' ')}"></button>`).join(''); const marks = [...nav.children];
   const paint = () => { const W = st.clientWidth, H = st.clientHeight, i = Math.min(SHOTS.length - 2, Math.floor(at)), f = at - i, e = f * f * (3 - 2 * f), A = SHOTS[i], B = SHOTS[i + 1], [x, y, z, a, b, c] = A.map((v, k) => v + (B[k] - v) * e), k = Math.max(W / 1280, H / 860), w = 1280 * k, h = 860 * k, zz = 1 + (z - 1) * (W < 640 ? .7 : 1); ph.style.width = `${w}px`; ph.style.height = `${h}px`; ph.style.transform = `translate(${Math.min(0, Math.max(W - w * zz, W * .5 - x * w * zz))}px,${Math.min(0, Math.max(H - h * zz, H * .5 - y * h * zz))}px) scale(${zz})`; ni.style.opacity = a; da.style.opacity = b; no.style.opacity = c; };
   const run = (t) => { const dt = Math.max(0, Math.min(.2, (t - last) / 1000)); last = t; at += (goal - at) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - at) < .001) at = goal; paint(); raf = at === goal ? 0 : requestAnimationFrame(run); };
   const put = () => { const d = steps[1].offsetTop - steps[0].offsetTop; goal = Math.max(0, Math.min(steps.length - 1, sc.scrollTop / d)); const n = Math.round(goal); if (n !== now) { now = n; marks.forEach((m, i) => i === n ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current')); } if (calm) { at = n; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); } };
   marks.forEach((m, i) => { m.onclick = () => sc.scrollTo({ top: i * (steps[1].offsetTop - steps[0].offsetTop), behavior: calm ? 'auto' : 'smooth' }); }); sc.addEventListener('scroll', put, { passive: true }); new ResizeObserver(() => { put(); paint(); }).observe(st); put(); paint();
-}
+})();
 </script>

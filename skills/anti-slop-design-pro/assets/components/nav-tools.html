@@ -60,7 +60,8 @@ const THINGS = {
   zoom: ['Zoom', 'z', () => `<path d="M25.500 46h9v44h-9z" style="fill:oklch(from var(--accent) .28 .03 h)"/><path d="M25.500 46h3v44h-3z" fill="rgb(255 255 255/.24)"/><circle cx="30" cy="30" r="19" fill="${U('g')}" stroke="${U('m')}" stroke-width="5.500"/><path d="M19 27a12 12 0 0 1 9-8.500" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`],
 };
 const W = 1100, H = 733, NS = 'http://www.w3.org/2000/svg', INK = ['c1', 'c2', 'c3', 'c4', 'c5'], INKS = ['Red', 'Blue', 'Yellow', 'Green', 'Black'], KINDS = { ring: 'M12 5.500c5 0 8.500 2.800 8.500 6.500S17 18.500 12 18.500 3.500 15.700 3.500 12 7 5.500 12 5.500Z', box: 'M4 6h16v12H4z', line: 'M5 18 19 6' };
-for (const s of document.querySelectorAll('.c-nav-tools')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-tools')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), desk = $('.desk'), world = $('.world'), ink = $('.ink'), tray = $('.tray'), rack = $('.rack'), back = $('.back'), say = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), done = []; let tool = '', kind = 'ring', col = 'c1', base = 1, x = 0, y = 0, k = 1, id = 0, act = null;
   tray.innerHTML = Object.entries(THINGS).map(([n, [w, key, art]], i) => `<button type="button" data-tool="${n}" aria-pressed="false" aria-label="${w}" aria-keyshortcuts="${key}" title="${w} (${key.toUpperCase()})"><svg viewBox="0 0 60 90" aria-hidden="true">${i || seed++ ? '' : `<defs>${G('w', '#fff', 'oklch(.86 0 0)')}${G('m', 'oklch(.95 0 0)', 'oklch(.7 0 0)')}${G('s', 'rgb(255 255 255/.4)', 'rgb(0 0 0/.12)', 1, 1)}${G('g', 'rgb(255 255 255/.8)', 'rgb(255 255 255/.24)', 1, 1)}</defs>`}${art()}</svg></button>`).join('');
   /* The view: the picture always covers the canvas, so 100% is the whole of it. */
@@ -114,5 +115,5 @@ for (const s of document.querySelectorAll('.c-nav-tools')) {
   });
   done.push(...ink.firstElementChild.children, $('.note')); let first = true;
   new ResizeObserver(() => { const was = k / base, w = desk.clientWidth, h = desk.clientHeight; base = Math.max(w / W, h / H); k = base * was; if (first) { x = w / 2 - 550 * k; y = 0; first = false; } put(); }).observe(desk); take('pen');
-}
+})();
 </script>

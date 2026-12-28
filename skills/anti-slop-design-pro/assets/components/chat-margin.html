@@ -42,7 +42,8 @@ scene: cream paper on green leather, a lamp from the left
   <div class="sheet"><div class="text"><h2 id="chat-margin-h">Note for the stairs</h2><p class="body"></p></div><ol class="notes" aria-label="Notes in the margin"></ol><svg class="lines" aria-hidden="true"></svg><i class="pencil"></i><p class="foot" role="status"></p></div>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-chat-margin')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-chat-margin')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   // A string is left alone; a list is [what stands there, what the pencil suggests, why]
   const TEXT = ['To everyone in the house. On Saturday ', ['we are going to be having', 'we have', 'Shorter, and just as friendly'], ' a few friends over for supper. ', ['It is possible that it might', 'It may', 'Say maybe once'], ' get loud until about eleven. ', ['Please do not hesitate to knock', 'Knock', 'They will believe you'], ' if it is too much, or better, come in and eat with us. There will be soup', ['.', ', and a chair for you.', 'Then it is a real invitation']];
   const $ = (q) => s.querySelector(q), body = $('.body'), notes = $('.notes'), sheet = $('.sheet'), svg = $('.lines'), foot = $('.foot'), E = TEXT.filter(Array.isArray), done = E.map(() => '');
@@ -55,5 +56,5 @@ for (const s of document.querySelectorAll('.c-chat-margin')) {
   items.forEach((li, i) => { const [a, b] = E[i]; li.querySelector('b').textContent = b === '.' ? a : b.replace(/^, /, ''); li.querySelector('.take').setAttribute('aria-label', `Take: ${b} instead of ${a === '.' ? 'the full stop' : a}`); li.querySelector('.leave').setAttribute('aria-label', `Leave: ${a === '.' ? 'end after soup' : a}`); li.querySelector('.take').onclick = () => set(i, 'took'); li.querySelector('.leave').onclick = () => set(i, 'left'); li.querySelector('.back button').onclick = () => set(i, ''); li.querySelector('.back button').setAttribute('aria-label', `Undo, change ${i + 1}`);
     for (const [on, off] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout']]) { li.addEventListener(on, () => { if (!done[i]) marks[i].classList.add('at'); }); li.addEventListener(off, () => marks[i].classList.remove('at')); } });
   new ResizeObserver(lay).observe(sheet); document.fonts?.ready.then(lay); tell(); lay();
-}
+})();
 </script>

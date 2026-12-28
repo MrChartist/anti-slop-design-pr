@@ -135,8 +135,9 @@ Twenty-eight public design skills, studied and rewritten rather than copied, and
 ```bash
 npm ci && npm run build && npm test
 npm run test:parts
+npm run test:late
 ```
 
-`node tools/build-pictures.mjs` retakes the pictures above. `test:parts` uses every part with mouse, keyboard and touch in a real browser. Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
+`node tools/build-pictures.mjs` retakes the pictures above. `test:parts` uses every part with mouse, keyboard and touch in a real browser. `test:late` shows every part at once and again after it was hidden, as in a closed tab, and fails if the two do not end the same. Rules live in `skills/anti-slop-design-pro/scripts/lib/rules.mjs`, parts in `skills/anti-slop-design-pro/assets/components`. The reference pages, the guide and the MCP bundle are built from them; the tests fail if a page is out of date.
 
 MIT. Credits in [NOTICE.md](NOTICE.md).

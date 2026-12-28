@@ -34,7 +34,8 @@ keys: Shift and arrows choose words, Tab goes into the bar, arrows along it, Esc
   <span role="status" style="position:absolute;clip-path:inset(50%)"></span>
 </div>
 <script type="module">
-for (const s of document.querySelectorAll('.c-float-toolbar-text')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-float-toolbar-text')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), text = $('.text'), bar = $('.bar'), field = $('input'), tools = [...s.querySelectorAll('.tools button')]; let at = null, down = false;
   // The text as single letters with what each one wears; whatever people type is read from here again.
   const read = () => { const out = []; let n = 0; for (const p of text.children) { const it = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); for (let t; (t = it.nextNode());) { const k = new Set(), up = t.parentElement.closest('span,a'); let href = ''; for (let e = up; e && e !== p; e = e.parentElement) { for (const c of e.classList) if (c !== 'mark') k.add(c); href ||= e.getAttribute?.('href') || ''; } for (const c of t.data) out.push({ c, k: new Set(k), href, p: n }); } n++; } return out; };
@@ -57,5 +58,5 @@ for (const s of document.querySelectorAll('.c-float-toolbar-text')) {
   text.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && /^[buk]$/i.test(e.key)) { e.preventDefault(); if (at) e.key.toLowerCase() === 'k' ? link() : wear(e.key.toLowerCase()); } else if (e.key === 'Tab' && !e.shiftKey && bar.classList.contains('on')) { e.preventDefault(); tools[0].focus(); } else if (e.key === 'Escape') { getSelection().collapseToEnd(); } });
   bar.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); if (bar.classList.contains('link')) return back(); text.focus({ preventScroll: true }); if (at) choose(...at); return; } const k = tools.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k > -1 && d) { e.preventDefault(); tools[(k + d + tools.length) % tools.length].focus(); } });
   home(); new ResizeObserver(() => (bar.classList.contains('on') ? look() : home())).observe(s); document.fonts?.ready.then(() => { if (!at) home(); });
-}
+})();
 </script>

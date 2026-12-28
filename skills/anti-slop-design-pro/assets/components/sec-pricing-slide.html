@@ -45,7 +45,8 @@ keys: Tab to the slider, arrows add one person; the plan names jump to where eac
 /* Three plans: where each begins, what it costs, and how the sum is made. */
 const PLANS = [{ n: 'Bench', from: 1, to: 3, f: 'a', sum: () => 9, how: () => 'one price for up to three' }, { n: 'Workshop', from: 4, to: 12, f: 'b', sum: (n) => n * 6, how: (n) => `${n} × €6` }, { n: 'Works', from: 13, to: 30, f: 'c', sum: (n) => 27 + n * 4, how: (n) => `€27 and ${n} × €4` }];
 const GETS = [[1, 'Quotes and bills'], [2, 'One shared week'], [4, 'Stock, with photos'], [6, 'Prices per customer'], [9, 'Second till'], [13, 'Hours and wages'], [18, 'Your own programs'], [24, 'Somebody on the phone']];
-for (const s of document.querySelectorAll('.c-sec-pricing-slide')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-sec-pricing-slide')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), st = $('.st'), inp = $('input'), sea = $('.sea path'), svg = $('.sea'), nx = $('.nx'), ul = $('ul'), tr = $('.tr'), go = $('.go'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let shown = 9, v = 0, raf = 0, last = 0, wave = 0, phase = 0, plan = null, tell;
   ul.innerHTML = GETS.map(([, t]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${t}</li>`).join('');
   for (let i = 1; i <= 30; i++) tr.insertAdjacentHTML('afterbegin', `<i style="--x:${(i - 1) / 29}"${PLANS.some((p) => p.from === i) ? ' class="big"' : ''}></i>`);
@@ -60,5 +61,5 @@ for (const s of document.querySelectorAll('.c-sec-pricing-slide')) {
     if (!first) { clearTimeout(tell); tell = setTimeout(() => { sr.textContent = `${p.n}, ${p.sum(n)} euros a month. ${GETS.filter(([m]) => n >= m).length} of ${GETS.length} things in it.`; }, 500); } if (calm) { shown = n; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); } };
   go.onclick = () => { sr.textContent = `${$('h2').textContent} is yours for a month. Nothing to pay today.`; go.textContent = 'Yours until next month'; }; inp.addEventListener('input', () => put()); new ResizeObserver(draw).observe(st); put(1); draw();
   if (!calm) new IntersectionObserver(([e]) => { run.on = e.isIntersecting; if (run.on && !raf) { last = performance.now(); raf = requestAnimationFrame(run); } }).observe(s);
-}
+})();
 </script>

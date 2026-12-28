@@ -36,12 +36,13 @@ picture: vase.webp, one object with its background cut away
   <div class="foot"><p>Air is trapped in the glass in a net of diamonds. Move the lamp and look for it.</p><a href="#/vase">See how it is made</a></div>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-light')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-light')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const calm = matchMedia('(prefers-reduced-motion:reduce)'); let x = .68, y = .24, tx = x, ty = y, raf = 0, last = 0;
   const step = (now) => { const k = calm.matches ? 1 : 1 - Math.exp(-Math.min(.2, (now - last) / 1000) * 9); last = now; x += (tx - x) * k; y += (ty - y) * k; s.style.setProperty('--x', x.toFixed(4)); s.style.setProperty('--y', y.toFixed(4)); raf = Math.abs(tx - x) + Math.abs(ty - y) > .0008 ? requestAnimationFrame(step) : 0; };
   const to = (a, b) => { tx = Math.max(.04, Math.min(.96, a)); ty = Math.max(.08, Math.min(.7, b)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
   if (s.clientWidth < 700) { ty = y = .46; tx = x = .84; s.style.setProperty('--x', x); s.style.setProperty('--y', y); }
   s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); to((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
   s.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-.06, 0], ArrowRight: [.06, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[e.key]; if (d && e.target === s) { e.preventDefault(); to(tx + d[0], ty + d[1]); } });
-}
+})();
 </script>

@@ -41,7 +41,8 @@ picture: one for each place, close and full to the edges
     <section class="leaf" id="nav-liquid-merge-4"><img src="pictures/green-3.webp" alt="A dirt track through a green field to a tree in the mist"><h2>Down the track</h2><p>Friday to Sunday, nine until four. Park by the tree and bring a box.</p></section>
   </div></div>
 <script type="module">
-for (const s of document.querySelectorAll('.c-nav-liquid-merge')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-liquid-merge')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const nav = s.querySelector('nav'), run = s.querySelector('.run'), A = [...nav.querySelectorAll('a')], skin = nav.querySelector('.skin'), glow = nav.querySelector('.glow'), P = nav.querySelectorAll('.shade path,.glow path,.rim>path'), leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)');
   // Where each drop hangs at the top of the page: share of the free width, height, and how thick the water is round the word.
   const WIDE = [[0, 4, 9], [.4, 22, 13], [.585, 74, 7], [.76, 10, 11], [1, 58, 15]], SLIM = [[0, 0, 7], [.42, 14, 9], [1, 2, 10], [.2, 88, 7], [.78, 96, 10]], G = 5, NH = 190;
@@ -62,5 +63,5 @@ for (const s of document.querySelectorAll('.c-nav-liquid-merge')) {
   run.addEventListener('scroll', go, { passive: true });
   nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); run.scrollTo({ top: Math.max(0, A.indexOf(a) - 1) * leaves[0].offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' }); });
   new ResizeObserver(() => { lay(); go(); draw(); }).observe(nav);
-}
+})();
 </script>

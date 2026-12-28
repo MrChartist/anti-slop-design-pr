@@ -71,7 +71,8 @@ const ROOMS = [['The jetty', 145, 'First floor. You hear the boats knock before 
 const gone = (room, d) => (Math.round(d / 864e5) * 7 + room * 5) % 9 < 2;
 const moon = (d) => { const f = (((d - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 / 29.530588) % 1 + 1) % 1, a = f < .5 ? 1 : 0, x = Math.abs(Math.cos(f * 2 * Math.PI)) * 10, b = f < .25 || (f >= .5 && f < .75) ? 0 : 1; return [f, `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2A10 10 0 0 ${a} 12 22A${x.toFixed(2)} 10 0 0 ${b} 12 2"/></svg>`]; };
 const phase = (f) => ['new moon', 'thin moon', 'half moon', 'nearly full', 'full moon', 'nearly full', 'half moon', 'thin moon'][Math.round(f * 8) % 8], money = (n) => `€${n % 1 ? n.toFixed(2) : n}`, say = (d, o) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', ...o });
-for (const s of document.querySelectorAll('.c-page-stay')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-page-stay')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), $$ = (q) => [...s.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion:reduce)');
   // The clock reads what is under it.
   const parts = $$('[data-at]'), face = $('.clock span'); let due = 0, over = false;
@@ -93,5 +94,5 @@ for (const s of document.querySelectorAll('.c-page-stay')) {
   $('.nights').addEventListener('click', (e) => { const i = $$('.nights button').indexOf(e.target.closest('button')); if (i < 0) return; if (i > z && free(a, i)) z = i; else if (i === a && z > a) z = a; else a = z = i; put(); });
   $('.go').onclick = () => { $('.bill small').textContent = 'This is a sample, so nothing was sent. Yours would write to you within the day.'; };
   [a, z] = seek(5); put();
-}
+})();
 </script>

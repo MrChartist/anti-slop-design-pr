@@ -46,7 +46,8 @@ const sheet = (s, get) => { const b = s.querySelector('.as'), t = s.querySelecto
 // A sample railway of 21 km: places at their distance, the branch leaves at Fen. Times are minutes after midnight: place, in, out.
 const AT = { Harbour: 0, Mill: 5, Fen: 9.6, Abbey: 15.4, Summit: 21, Lake: 14.6 }, SEC = [['Harbour', 'Mill'], ['Mill', 'Fen'], ['Fen', 'Abbey'], ['Abbey', 'Summit'], ['Fen', 'Lake']], hm = (m) => `${Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
 const PLAN = [['14:00', [['Harbour', 840, 840], ['Mill', 847, 848], ['Fen', 856, 859], ['Abbey', 869, 870], ['Summit', 881, 881]], 'Harbour to Summit'], ['14:16', [['Summit', 856, 856], ['Abbey', 867, 870], ['Fen', 880, 881], ['Mill', 889, 890], ['Harbour', 897, 897]], 'Summit to Harbour'], ['14:24', [['Fen', 864, 864], ['Lake', 876, 880], ['Fen', 892, 892]], 'Fen to Lake and back']], LATE = 4, NOW = 855;
-for (const s of document.querySelectorAll('.c-dash-train-hall')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-dash-train-hall')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), mp = $('.mp'), svg = $('.mp svg'), ck = $('input'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let t = NOW, cut = false, on = !calm, pick = 0, G = null, run = 0, seen = false, old = 0;
   // What really happens: the first train is late from Mill on; the second may not leave Abbey before the first is in.
   const real = () => { const a = PLAN[0][1].map(([n, i, o], k) => (k ? [n, i + LATE - (cut && k > 2 ? 1 : 0), o + LATE - (cut && k > 1 ? 1 : 0)] : [n, i, o])), w = Math.max(0, a[3][1] + 1 - PLAN[1][1][1][2]), b = PLAN[1][1].map(([n, i, o], k) => [n, i + (k > 1 ? w : 0), o + (k > 0 ? w : 0)]); return [a, b, PLAN[2][1]]; };
@@ -69,5 +70,5 @@ for (const s of document.querySelectorAll('.c-dash-train-hall')) {
   $('.rn').onclick = () => { on = !on; if (on && t >= 900) t = 840; draw(); go(); }; ck.oninput = () => { on = false; t = +ck.value; draw(); }; ck.onkeydown = (e) => { const n = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (n) { e.preventDefault(); on = false; t = Math.max(840, Math.min(900, Math.floor(t) + n)); draw(); } };
   $('.go').onclick = () => { cut = true; draw(); $('.rn').focus({ preventScroll: true, focusVisible: false }); }; new ResizeObserver(build).observe(mp); new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(s); draw();
   sheet(s, () => { const R = real(); return ['Sample timetable, and what it comes to', ['Train', 'Place', 'Planned', 'Really'], PLAN.flatMap((p, k) => p[1].map(([n, i], j) => [p[0], n, hm(i), hm(R[k][j][1])]))]; });
-}
+})();
 </script>

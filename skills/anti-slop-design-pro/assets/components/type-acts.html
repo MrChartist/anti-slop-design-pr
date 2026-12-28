@@ -21,7 +21,8 @@ picture: city-5.webp, a lane between two walls
 </style>
 <section class="c-actbox" aria-label="A narrow lane"><p>Number nine. Bring the sofa in through the window.</p><h2 class="c-acts" aria-label="Narrow lane"><span class="line" aria-hidden="true">Narrow</span><span class="line" aria-hidden="true">lane</span></h2><p>Pull the wall. The words make themselves as narrow as they have to.</p><div class="lane"><img src="pictures/city-5.webp" alt="A cobbled lane between two high brick walls, a gas lamp on the right"></div><button type="button" class="wall" role="slider" aria-label="How far the wall stands" aria-valuemin="0" aria-valuemax="100"></button></section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-actbox')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-actbox')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const h = s.querySelector('.c-acts'), wall = s.querySelector('.wall'), calm = matchMedia('(prefers-reduced-motion: reduce)'), lines = [...h.querySelectorAll('.line')]; let steps = false, x = 0, v = 0, lo = 0, hi = 1, raf = 0, pad = 16, held, hist = [], mid, wide = [], base = [];
   for (const l of lines) l.replaceChildren(...[...l.textContent].map((c) => Object.assign(document.createElement('i'), { textContent: c })));
   /* How long each line is at five widths of the face; between them it is near enough to a straight line */
@@ -40,5 +41,5 @@ for (const s of document.querySelectorAll('.c-actbox')) {
   if (matchMedia('(hover:hover)').matches) { h.addEventListener('pointermove', (e) => { if (calm.matches || held) return; mid ??= all.map(([q]) => { const r = q.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); const reach = h.offsetHeight * .5; all.forEach(([q, n], i) => { const d = Math.hypot(e.clientX - mid[i][0], (e.clientY - mid[i][1]) * 1.2); q.style.setProperty('--w', `${Math.round(Math.max(50, base[n] - (base[n] - 50) * Math.max(0, 1 - d / reach)))}%`); }); }); h.addEventListener('pointerleave', () => { clear(); mid = null; }); }
   let was = 0; const lay = () => { if (s.clientWidth === was && wide.length) return; const k = was ? (x - lo) / Math.max(1, hi - lo) : .46; was = s.clientWidth; measure(); x = lo + (hi - lo) * k; put(); };
   new ResizeObserver(lay).observe(s); lay(); /* Measure in the real face: the stretched ends may be a file of their own */ Promise.all(W.map((w) => document.fonts?.load(`${getComputedStyle(h).fontWeight} ${w}% 40px ${getComputedStyle(h).fontFamily}`))).catch(() => {}).then(() => document.fonts?.ready).then(() => { was = 0; lay(); if (!calm.matches && s.getBoundingClientRect().top < innerHeight) { x = hi; v = 0; run(rest()); } else { x = rest(); put(); } });
-}
+})();
 </script>

@@ -46,7 +46,8 @@ picture: chair.webp, anything cut out that can stand in one light
   </div>
 </footer>
 <script type="module">
-for (const s of document.querySelectorAll('.c-foot-curtain')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-foot-curtain')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), run = $('.run'), act = $('.act'), cv = $('canvas'), x = cv.getContext('2d'), say = $('.end p'); let W, H, half, cloth, at = -1;
   /* The next night there is a play, from the days the door is open. */
   const [hh, mm] = s.dataset.at.split(':'), nights = s.dataset.nights.split(' ').map(Number), d = new Date(); d.setHours(hh, mm, 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1); while (!nights.includes(d.getDay())) d.setDate(d.getDate() + 1);
@@ -73,5 +74,5 @@ for (const s of document.querySelectorAll('.c-foot-curtain')) {
   let due; run.addEventListener('scroll', () => { cancelAnimationFrame(due); due = requestAnimationFrame(draw); }, { passive: true });
   $('.stage').addEventListener('focusin', () => { run.scrollTop = run.scrollHeight; });
   s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) say.textContent = `Opening: ${a.textContent}`; });
-}
+})();
 </script>

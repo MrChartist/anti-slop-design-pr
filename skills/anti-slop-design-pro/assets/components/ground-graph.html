@@ -27,7 +27,8 @@ picture: made-2.webp, for the wood; one small square stands for one centimetre
 </style>
 <section class="c-ggraph" aria-label="Cut to size"><div class="in"><h2 contenteditable="plaintext-only" role="textbox" aria-label="Words to measure" spellcheck="false">Shelf, oak</h2><p>One small square is a centimetre. Pull the end of the shelf, or type over the words: the lines measure both.</p><div class="bench"><i class="leg"></i><i class="leg"></i><div class="plank"></div><img src="pictures/thing-2.webp" alt="A yellow teapot standing on the shelf"><span class="long" aria-hidden="true"><b></b></span><button type="button" class="grip" role="slider" aria-label="Length of the shelf" aria-valuemin="24" aria-valuenow="96"></button></div></div><span class="w" aria-hidden="true"><b></b></span><span class="h" aria-hidden="true"><b></b></span><span role="status" class="say"></span></section>
 <script type="module">
-for (const r of document.querySelectorAll('.c-ggraph')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const r of document.querySelectorAll('.c-ggraph')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const h = r.querySelector('h2'), [w, v, say] = r.querySelectorAll(':scope>span'), grip = r.querySelector('.grip'), long = r.querySelector('.long b'), bench = r.querySelector('.bench'); let t, raf, cm = 96, held; if (h.contentEditable !== 'plaintext-only') h.contentEditable = 'true';
   const most = () => Math.max(24, Math.floor((bench.clientWidth - 24) / 8)), set = (n) => { cm = Math.max(24, Math.min(most(), Math.round(n))); r.style.setProperty('--l', cm); long.textContent = `${cm} cm`; grip.ariaValueNow = String(cm); grip.ariaValueMax = String(most()); grip.ariaValueText = `${cm} centimetres`; };
   const measure = () => {
@@ -39,5 +40,5 @@ for (const r of document.querySelectorAll('.c-ggraph')) {
   grip.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); grip.focus({ preventScroll: true }); grip.setPointerCapture(e.pointerId); held = { x: e.clientX, cm }; }); grip.addEventListener('pointermove', (e) => { if (held) set(held.cm + (e.clientX - held.x) / 8); }); for (const n of ['pointerup', 'pointercancel']) grip.addEventListener(n, () => { held = null; });
   grip.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) set(cm + d); else if (e.key === 'Home') set(24); else if (e.key === 'End') set(999); else return; e.preventDefault(); });
   new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { measure(); set(cm); }); }).observe(r); document.fonts?.ready.then(measure);
-}
+})();
 </script>

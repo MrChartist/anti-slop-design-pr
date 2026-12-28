@@ -38,7 +38,8 @@ picture: place-8.webp; the ridge is one curve in the measure of the picture, so 
 </section>
 <script type="module">
 const DAYS = [['Mon', 'Up through the wood, slowly. The hut is where the trees give up, and there is soup.'], ['Tue', 'Boots on snow by six, and the top before the sun makes it soft.'], ['Wed', 'Down the long shoulder with the view on your left the whole way.'], ['Thu', 'Meadow, road, bus. You are home for supper and your legs know it.']];
-for (const s of document.querySelectorAll('.c-hero-horizon-line')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-horizon-line')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const line = s.querySelector('.line'), path = s.querySelector('path'), tp = s.querySelector('textPath'), lamp = s.querySelector('.lamp'), p = s.querySelector('.foot p'), ol = s.querySelector('ol'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let q = .3, to = .3, v = 0, held, due = 0, last = 0, day = -1, len, full, top = 0, gaps = [];
   ol.innerHTML = DAYS.map(([d]) => `<li><button type="button">${d}</button></li>`).join(''); const keys = [...ol.querySelectorAll('button')];
   /* What can be seen of the picture, in its own measure; the first word waits at the left edge, the last ends at the right one. */
@@ -54,5 +55,5 @@ for (const s of document.querySelectorAll('.c-hero-horizon-line')) {
   line.addEventListener('keydown', (e) => { const d = { ArrowRight: .0625, ArrowUp: .0625, ArrowLeft: -.0625, ArrowDown: -.0625 }[e.key]; if (d) send((to ?? q) + d); else if (e.key === 'Home') send(0); else if (e.key === 'End') send(1); else return; e.preventDefault(); });
   keys.forEach((k, i) => { k.onclick = () => send(rest(i)); });
   document.fonts.ready.then(() => { len = tp.getComputedTextLength(); full = path.getTotalLength(); for (let i = 0, y = 1e9; i < full; i += 4) { const g = path.getPointAtLength(i); if (g.y < y) { y = g.y; top = i; } } const T = tp.textContent; for (let i = 1; i < T.length; i++) if (T[i] === ' ') gaps.push(tp.getSubStringLength(0, i) + 8); if (!calm) q = 0; new ResizeObserver(put).observe(s); send(rest(0)); });
-}
+})();
 </script>

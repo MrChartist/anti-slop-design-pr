@@ -48,7 +48,8 @@ picture: large and dark at the top, one a page
 <script type="module">
 const PAGES = [['Baked once a day', 'Whole cakes are made to order. Tell us before Thursday and it is ready on Saturday.'], ['Out at half past six', 'Long loaves first, rolls at seven. When the shelf is empty we shut.'], ['Second door on the left', 'Down the lane, past the lamp. Saturday from eight until one.']];
 const Q = [['For how many', [['Six', 28], ['Ten', 39], ['Sixteen', 56]]], ['Inside', [['Lemon', 0], ['Almond', 4], ['Dark plum', 4]]], ['On top', [['Plain', 0], ['Sugared', 2], ['A name', 6]]], ['Collect at', [['8:00', 0], ['10:00', 0], ['12:30', 0]]]];
-for (const s of document.querySelectorAll('.c-nav-split-task')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-split-task')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), task = $('.task'), pill = $('.pill'), L = [...s.querySelectorAll('nav a')], I = [...s.querySelectorAll('.bg img')], got = [1, 0, null, null]; let ask = 2, open = false, sent = false;
   $('.qs').innerHTML = Q.map(([n, o], i) => `<div class="q"><button type="button" aria-expanded="false"><span>${n}</span><b></b></button><div class="opts" role="group" aria-label="${n}">${o.map(([w, p]) => `<button type="button">${w}${i && p ? `<small>+ €${p}</small>` : ''}</button>`).join('')}</div></div>`).join(''); const R = [...s.querySelectorAll('.q')];
   const fit = () => { task.style.setProperty('--sh', `${$('.sheet').offsetHeight}px`); const t = pill.style.cssText; pill.style.cssText = 'position:absolute;inset:0 auto 0 0'; task.style.setProperty('--pw', `${Math.ceil(pill.offsetWidth)}px`); pill.style.cssText = t; };
@@ -64,5 +65,5 @@ for (const s of document.querySelectorAll('.c-nav-split-task')) {
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); go(false); } }); document.addEventListener('pointerdown', (e) => { if (open && !task.contains(e.target)) go(false, false); });
   const page = (i) => { L.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); I.forEach((e, j) => { e.classList.toggle('on', j === i); e.ariaHidden = String(j !== i); }); $('h2').textContent = PAGES[i][0]; $('.page p').textContent = PAGES[i][1]; };
   L.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); page(i); $('[role=status]').textContent = PAGES[i][0]; }; }); page(0); show(); document.fonts?.ready.then(fit); new ResizeObserver(fit).observe($('.k'));
-}
+})();
 </script>

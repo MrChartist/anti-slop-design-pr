@@ -48,7 +48,8 @@ scene: a form on a blue leather desk, three stamps with wooden handles
 </div></section>
 <script type="module">
 let ids = 0;
-for (const s of document.querySelectorAll('.c-say-stamp')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-say-stamp')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), paper = $('.paper'), rack = $('.rack'), go = $('.k'), live = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, u = `say-stamp-${++ids}`, date = (d, y) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(y && { year: 'numeric' }) }), now = new Date(), later = new Date(+now + 42 * 864e5);
   // word on the block, word in ink, colour, answer, why, what now, button
   const V = {
@@ -78,5 +79,5 @@ for (const s of document.querySelectorAll('.c-say-stamp')) {
   }
   go.onclick = async () => { if (busy) return; if (at === 'fix') { shift = 22; $('.shed').style.translate = '-22px 0'; $('.dim').style.display = 'none'; V.yes[4] = 'It is 40 cm off the fence now.'; setTimeout(() => down(all[0], ...spot()), calm ? 0 : 650); return; } const t = `A shed behind 14 Quay Lane. ${V[at][0]}, ${date(now, 1)}. ${V[at][4]} ${V[at][5]}`; try { await navigator.clipboard.writeText(t); live.textContent = 'Copied.'; go.textContent = 'Copied'; } catch { live.textContent = go.textContent = 'This browser did not allow copying'; } };
   $('.who').textContent = 'not yet'; answer('fix'); if (calm) ink('fix', ...spot(), -7); else { let once = false; new IntersectionObserver(([e], o) => { if (e.isIntersecting && !once) { once = true; o.disconnect(); down(all[1], ...spot()); } }, { threshold: .3 }).observe(s); }
-}
+})();
 </script>

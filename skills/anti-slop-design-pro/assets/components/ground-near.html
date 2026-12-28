@@ -43,9 +43,10 @@ if(m<1.5){float e=1.5,h=C(p);vec3 n=normalize(vec3(h-C(p+vec2(e,0)),h-C(p+vec2(0
 vec2 c=r/k*(r.x>r.y?vec2(.76,.52):vec2(.62,.42));float e=1.2,h=E(p,c);vec3 n=normalize(vec3(h-E(p+vec2(e,0),c),h-E(p+vec2(0,e),c),e*2.2));return vec3(.97,.955,.925)*(.6+.44*max(0.,dot(n,T))*(.45+.55*fall));}
 void main(){vec2 p=gl_FragCoord.xy/k;vec3 c=mix(M(a,p),M(b,p),f);/* dark words need a floor to stand on */float y=dot(pow(c,vec3(2.2)),vec3(.2126,.7152,.0722));c*=pow(.5*(y+.26+sqrt((y-.26)*(y-.26)+.0016))/max(y,.004),.4545);o=vec4(c+(R(gl_FragCoord.xy)-.5)/200.,1);}`;
 const OF = ['steel', 'copper', 'paper'], REST = [[.7, .24], [.66, .3], [.5, .06]];
-for (const s of document.querySelectorAll('.c-gnear')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-gnear')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const cv = s.querySelector('canvas'); s.querySelector('fieldset').addEventListener('change', (e) => { s.dataset.of = e.target.value; });
-  const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl) { cv.remove(); s.classList.add('plain'); continue; }
+  const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl) { cv.remove(); s.classList.add('plain'); return; }
   const P = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const h = gl.createShader(t); gl.shaderSource(h, src); gl.compileShader(h); gl.attachShader(P, h); } gl.linkProgram(P); gl.useProgram(P); const U = (n) => gl.getUniformLocation(P, n);
   const u = Object.fromEntries(['r', 'l', 'a', 'b', 'f', 'k'].map((n) => [n, U(n)])), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 1, H = 1, was = 0, now = 0, mix = 1, [x, y] = REST[0], vx = 0, vy = 0, tx = x, ty = y, raf = 0, last = 0, t;
   const draw = () => { gl.uniform3f(u.l, x * W, (1 - y) * H, Math.min(W, H) * .42); gl.uniform1f(u.a, was); gl.uniform1f(u.b, now); gl.uniform1f(u.f, mix); gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -55,5 +56,5 @@ for (const s of document.querySelectorAll('.c-gnear')) {
   s.addEventListener('pointermove', (e) => { clearTimeout(t); const b = s.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width; ty = (e.clientY - b.top) / b.height; go(); if (e.pointerType !== 'mouse') home(); }); s.addEventListener('pointerleave', home);
   s.querySelector('fieldset').addEventListener('change', (e) => { was = now; now = OF.indexOf(e.target.value); mix = 0; if (!s.matches(':hover')) [tx, ty] = REST[now]; go(); });
   new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; const k = Math.min(1.5, devicePixelRatio); cv.width = W * k; cv.height = H * k; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.r, cv.width, cv.height); gl.uniform1f(u.k, k); draw(); }).observe(s);
-}
+})();
 </script>

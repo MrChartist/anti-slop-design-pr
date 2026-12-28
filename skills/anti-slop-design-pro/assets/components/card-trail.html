@@ -42,7 +42,8 @@ picture: one view for each part of the way
   <button class="flag" type="button" role="slider" aria-label="Where you are on the walk" aria-valuemin="0"><svg viewBox="0 0 64 84" aria-hidden="true"><path d="M32 72V14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M33 13c8-5 13 4 25-1v20c-12 5-17-4-25 1Z" fill="oklch(from var(--accent) .66 .21 30)" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><circle cx="32" cy="72" r="8" fill="#fff"/><circle cx="32" cy="72" r="3.500" fill="oklch(from var(--accent) .5 .19 28)"/></svg></button>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-card-trail')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-card-trail')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   // Height in metres at every kilometre, and where the land changes. Everything shown is worked out from these.
   const H = [180, 205, 290, 430, 515, 480, 620, 790, 905, 850, 690, 540, 455, 400], PART = [[0, 'The valley road'], [3, 'Into the wood'], [6.5, 'Over the cloud'], [10, 'Down to the lake']], KM = H.length - 1, TOP = 1000;
   const $ = (q) => s.querySelector(q), flag = $('.flag'), big = $('.big'), h = $('h2'), p = $('p'), views = [...s.querySelectorAll('.view img')], NS = 'http://www.w3.org/2000/svg';
@@ -69,5 +70,5 @@ for (const s of document.querySelectorAll('.c-card-trail')) {
   for (const t of ['pointerup', 'pointercancel']) s.addEventListener(t, () => { grab = undefined; });
   flag.onkeydown = (e) => { const n = { ArrowRight: k + .1, ArrowUp: k + .1, ArrowLeft: k - .1, ArrowDown: k - .1, PageUp: k + 1, PageDown: k - 1, Home: 0, End: KM }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); };
   new ResizeObserver(draw).observe(s);
-}
+})();
 </script>

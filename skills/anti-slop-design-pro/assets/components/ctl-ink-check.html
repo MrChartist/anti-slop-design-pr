@@ -41,7 +41,8 @@ picture: a pale wooden desk from above; the sheet of paper lies on it
 </section>
 <script type="module">
 const calm = matchMedia('(prefers-reduced-motion:reduce)'), NUM = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
-for (const s of document.querySelectorAll('.c-ctl-ink-check')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-ctl-ink-check')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const sheet = s.querySelector('fieldset'), say = s.querySelector('p'), rows = [...s.querySelectorAll('label')], rubber = s.querySelector('.rubber'); let seed = 7; const r = (a) => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 - .5) * a; };
   // A hand does not make the same mark twice: each tick and each line gets its own wobble, and the pen presses harder on the way down.
   const ink = (row) => { row.querySelector('svg')?.remove(); const b = row.querySelector('i'), t = row.querySelector('span'), x = b.offsetLeft, y = b.offsetTop, w = t.offsetWidth, m = t.offsetTop + t.offsetHeight * .56, x0 = t.offsetLeft - 7, n = Math.max(3, Math.round(w / 46)); const a = [x + 4 + r(4), y + 13 + r(4)], k = [x + 11 + r(3), y + 23 + r(3)], z = [x + 33 + r(7), y - 8 + r(7)];
@@ -57,5 +58,5 @@ for (const s of document.querySelectorAll('.c-ctl-ink-check')) {
     // Rubbed half and let go: the ink comes back, because the thing is still done.
     const drop = () => { if (!held) return; ate = held.on; held = null; row.classList.remove('rub'); rubber.classList.remove('on'); row.style.removeProperty('--rub'); }; row.addEventListener('pointerup', drop); row.addEventListener('pointercancel', drop); row.addEventListener('dragstart', (e) => e.preventDefault()); row.addEventListener('click', (e) => { if (ate) { e.preventDefault(); ate = false; } }); }
   let w = 0; new ResizeObserver(() => { if (w !== sheet.clientWidth) { w = sheet.clientWidth; rows.forEach(ink); } }).observe(sheet); document.fonts?.ready.then(() => rows.forEach(ink)); tell();
-}
+})();
 </script>

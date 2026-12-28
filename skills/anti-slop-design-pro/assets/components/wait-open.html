@@ -39,7 +39,8 @@ picture: your own, wide; the words lie on its lower third
   <div class="foot"><button type="button" class="see">See free weeks</button><p class="said" role="status"></p></div>
 </div></section>
 <script type="module">
-for (const r of document.querySelectorAll('.c-wait-open')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const r of document.querySelectorAll('.c-wait-open')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const $ = (q) => r.querySelector(q), veil = $('.veil'), calm = matchMedia('(prefers-reduced-motion:reduce)'), KEY = 'wait-open-seen', OUT = 'cubic-bezier(.2,.8,.2,1)'; let playing = [];
   const seen = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
   const end = () => { if (veil.hidden) return; const had = veil.contains(document.activeElement); playing.forEach((a) => a.cancel()); playing = []; veil.hidden = true; if (had) $('.again').focus({ preventScroll: true }); removeEventListener('keydown', key, true); };
@@ -54,5 +55,5 @@ for (const r of document.querySelectorAll('.c-wait-open')) {
   };
   veil.addEventListener('pointerdown', end); $('.skip').onclick = end; $('.again').onclick = play; $('.see').onclick = () => { $('.said').textContent = 'Free: the weeks of 8 June, 22 June and 7 September.'; };
   if (!seen()) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); play(); } }, { threshold: .35 }); io.observe(r); }
-}
+})();
 </script>

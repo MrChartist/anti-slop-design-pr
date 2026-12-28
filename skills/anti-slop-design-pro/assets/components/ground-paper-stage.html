@@ -42,7 +42,8 @@ scene: nine sheets of card one behind the other, lit from above left; the sky is
 </div></section>
 <script type="module">
 const PLAY = { spring: 'The swallow who came too early. Fifty minutes, from four years up.', summer: 'The longest day, told backwards. An hour, from six years up.', autumn: 'The tree that kept one leaf. Forty minutes, from three years up.', winter: 'The fox and the lit window. Fifty minutes, from four years up.' };
-for (const s of document.querySelectorAll('.c-ground-paper-stage')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-ground-paper-stage')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const my = [...document.querySelectorAll('.c-ground-paper-stage')].indexOf(s); if (my) for (const r of s.querySelectorAll('[type=radio]')) r.name += my;
   const set = s.querySelector('.set'), go = s.querySelector('.go'), note = s.querySelector('p'), stop = s.querySelector('.stop'), took = new Set(), calm = matchMedia('(prefers-reduced-motion:reduce)'), f = (v) => v.toFixed(1); let now = ['winter', 'spring', 'summer', 'autumn'][Math.floor((new Date().getMonth() + 1) % 12 / 3)];
   const show = () => { s.dataset.s = now; note.textContent = PLAY[now]; go.textContent = took.has(now) ? `Two seats for ${now} are yours` : `Two seats for ${now}`; go.ariaPressed = String(took.has(now)); };
@@ -68,5 +69,5 @@ for (const s of document.querySelectorAll('.c-ground-paper-stage')) {
   s.addEventListener('pointermove', (e) => { const b = s.getBoundingClientRect(); look(1 - 2 * (e.clientX - b.x) / b.width, 1 - 2 * (e.clientY - b.y) / b.height); }); s.addEventListener('pointerleave', () => look(0, 0)); if (window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission) addEventListener('deviceorientation', (e) => { if (e.gamma != null && s.classList.contains('on')) look(-e.gamma / 22, (40 - e.beta) / 26); });
   new IntersectionObserver(([e]) => s.classList.toggle('on', e.isIntersecting)).observe(s); stop.onclick = () => { stop.ariaLabel = s.classList.toggle('still') ? 'Let it move again' : 'Stop the movement'; };
   show(); let was = ''; new ResizeObserver(() => { const n = s.clientWidth + ' ' + s.clientHeight; if (n !== was) { was = n; draw(); } }).observe(s);
-}
+})();
 </script>

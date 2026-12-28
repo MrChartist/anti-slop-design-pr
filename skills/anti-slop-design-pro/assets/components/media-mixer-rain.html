@@ -41,7 +41,8 @@ picture: a night sky, seen through the third jar
   <div class="jar" style="left:var(--x3);--t:-4deg"><div class="glass"><img src="pictures/sky-4.webp" alt="Stars over bare trees"><canvas></canvas></div><div class="neck"></div><div class="lid"></div><div class="name">Night<b></b></div></div>
 </div></section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-media-mixer-rain')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-media-mixer-rain')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const NAMES = ['Rain', 'Fire', 'Night'], WORD = [['a little rain', 'rain', 'heavy rain'], ['embers', 'a fire going', 'a big fire'], ['a few crickets', 'crickets', 'a loud summer night']];
   const $ = (q) => s.querySelector(q), jars = [...s.querySelectorAll('.jar')], say = $('p'), sw = $('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'), v = [.5, .62, 0], near = [0, 0, 0]; let on = false, shut = false, ctx, main, gains, talk;
   const tell = () => { clearTimeout(talk); talk = setTimeout(() => { const l = v.flatMap((n, i) => n < .02 ? [] : [WORD[i][n < .34 ? 0 : n < .72 ? 1 : 2]]), t = l.length ? l.join(l.length > 2 ? ', ' : ' and ') : 'all three jars are shut'; say.textContent = `${t[0].toUpperCase()}${t.slice(1)}.`; }, 120); };
@@ -75,5 +76,5 @@ for (const s of document.querySelectorAll('.c-media-mixer-rain')) {
   new ResizeObserver(() => { W = C[0].clientWidth; H = C[0].clientHeight; C.forEach((c) => { c.width = W * D; c.height = H * D; }); paint(performance.now(), true); }).observe(C[0]);
   new IntersectionObserver(([e]) => { const y = e.isIntersecting; if (y && !seen) { seen = y; requestAnimationFrame(loop); } seen = y; }).observe(s); requestAnimationFrame(loop);
   v.forEach((n, i) => set(i, n)); level();
-}
+})();
 </script>

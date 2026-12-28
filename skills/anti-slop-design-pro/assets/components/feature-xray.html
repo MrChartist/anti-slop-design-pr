@@ -43,7 +43,8 @@ picture: made-8, a bicycle leaning on a white wall
   <div class="bar"><p role="status"></p><button class="go" type="button">Mark it</button></div>
 </div></section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-feature-xray')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-feature-xray')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   // The picture is 960 units wide; the wheel is 70 cm across and 288 units, so a centimetre is 4.1 units. A stud every 40 cm.
   const CM = 4.11, STUD = Array.from({ length: 7 }, (_, i) => 34 + i * 40 * CM), W = 4.5 * CM, CABLE = 'M-10 92H238V176H560V60H970', PIPE = [[640, 0, 640, 566]];
   const $ = (q) => s.querySelector(q), box = $('.in'), sc = $('.sc'), ins = $('.ins'), pl = $('.pl'), tell = $('[role=status]'), go = $('.go'), word = $('.pl b'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -61,5 +62,5 @@ for (const s of document.querySelectorAll('.c-feature-xray')) {
   pl.onpointerup = pl.onpointercancel = (e) => { if (!d) return; if (calm || e.timeStamp - d.t > 60) vx = vy = 0; d = null; if (!on && Math.hypot(vx, vy) > 40) { on = true; last = performance.now(); requestAnimationFrame(run); } };
   pl.onkeydown = (e) => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (k) { e.preventDefault(); const n = e.shiftKey ? 40 : 6; x += k[0] * n; y += k[1] * n; show(); } if (e.key === 'Enter') { e.preventDefault(); mark(); } };
   go.onclick = mark; new ResizeObserver(() => { if (!set) { set = true; const w = box.clientWidth; x = w > 700 ? w * .4 : w * .3; y = w > 700 ? 104 : 188; } show(); }).observe(box);
-}
+})();
 </script>

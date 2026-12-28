@@ -35,7 +35,8 @@ scene: glazed tiles, all lit from above: the shine stays where it is while the f
   <fieldset><legend class="vh">Figure</legend><label><input type="radio" name="ground-tiles-turn" value="moons" checked>Moons</label><label><input type="radio" name="ground-tiles-turn" value="waves">Waves</label><label><input type="radio" name="ground-tiles-turn" value="leaves">Leaves</label></fieldset><span class="vh" role="status"></span>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-ground-tiles-turn')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-ground-tiles-turn')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const q = (x) => s.querySelector(x), wall = q('.wall'), say = q('[role=status]'), go = q('.go'), radios = [...s.querySelectorAll('input')], my = [...document.querySelectorAll('.c-ground-tiles-turn')].indexOf(s); for (const r of radios) { r.name += my; r.checked = r.defaultChecked; } let C, R, tiles = [], at = -1, box, last = null, asked = false;
   // How the quarter lies in each figure: four that meet make a moon, a row that swings a wave, two that kiss a leaf
   const FIG = { moons: (x, y) => [[2, 3], [1, 0]][y & 1][x & 1], waves: (x, y) => (x & 1 ? 3 : 1) - (y & 1), leaves: (x, y) => (x + y & 1 ? 0 : 2) }, h = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5; return n - Math.floor(n); };
@@ -51,5 +52,5 @@ for (const s of document.querySelectorAll('.c-ground-tiles-turn')) {
   wall.onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); let { x, y } = tiles[at]; do { x += d[0]; y += d[1]; } while (tiles[y * C + x]?.plain && x >= 0 && x < C); if (x < 0 || y < 0 || x >= C || y >= R) return; mark(y * C + x); } else if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); const t = tiles[at]; turn(t); loose(); say.textContent = `Row ${t.y + 1}, tile ${t.x + 1}, turned.`; };
   q('fieldset').onchange = (e) => { figure(e.target.value); say.textContent = `The wall is laid in ${e.target.value}.`; }; go.onclick = () => { asked = !asked; words(); say.textContent = asked ? `${go.textContent} for you. Press again to put them back.` : 'They are back on the shelf.'; };
   let was = 0; new ResizeObserver(() => { if (s.clientWidth !== was) { was = s.clientWidth; build(); } }).observe(s); build(); was = s.clientWidth;
-}
+})();
 </script>

@@ -30,11 +30,12 @@ picture: the ones the page is about
 <div class="ft"><p role="status"></p><button class="ag" type="button">Load it again</button></div></div></section>
 <script type="module">
 // In this sample the pieces come after set times. On your page, call come(piece) when each one is really there.
-for (const s of document.querySelectorAll('.c-wait-glass-shape')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-wait-glass-shape')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const X = [...s.querySelectorAll('.x')], p = s.querySelector('.ft p'), see = s.querySelector('.see'); let run = 0; for (const x of X) { const g = document.createElement('div'); g.className = 'g'; g.ariaHidden = 'true'; x.append(g); }
   const place = () => { const a = s.getBoundingClientRect(); for (const x of X) { const g = x.lastChild; g.style.setProperty('--l', `${g.getBoundingClientRect().left - a.left}px`); g.style.setProperty('--w', `${a.width + 60}px`); } };
   const where = () => { const o = s.getBoundingClientRect(); return X.map((x) => { const b = x.getBoundingClientRect(); return [b.left - o.left, b.top - o.top, b.width, b.height]; }); };
   const load = () => { const me = ++run, t0 = performance.now(), was = where(); s.ariaBusy = 'true'; see.inert = true; X.forEach((x) => { x.classList.remove('ok'); }); p.textContent = 'On its way.'; let left = X.length; for (const x of X) setTimeout(async () => { if (me !== run) return; await x.querySelector('img')?.decode().catch(() => {}); x.classList.add('ok'); if (--left) return; s.ariaBusy = 'false'; see.inert = false; const now = where(), off = Math.max(...now.map((b, i) => Math.max(...b.map((v, k) => Math.abs(v - was[i][k]))))); p.textContent = `Here in ${((performance.now() - t0) / 1000).toFixed(1)} seconds. Moved by ${Math.round(off)} pixels.`; }, +x.dataset.ms); };
   s.querySelector('.ag').onclick = load; see.onclick = () => { p.textContent = 'This is a sample: the weeks would open here.'; }; new ResizeObserver(place).observe(s); place(); p.textContent = 'On its way.'; new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); document.fonts.ready.then(load); } }).observe(s);
-}
+})();
 </script>

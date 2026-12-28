@@ -52,7 +52,8 @@ const DAY = [
   ['Walk where the shade is', 'pictures/city-5.webp', 'A cobbled lane between red brick houses', 'By noon there is one cool street left, and it is the narrow one. The stones were laid for carts, so wear something with a sole.', 'Keep to the right', 'The brick on that side has had the sun since eight and gives it back. The left side has been in shadow all day and smells of water.', 'Count the lamps', 'There are not many and each one is a little different. Somebody still comes to look after them, and he does not like being asked how many.', 'Sit on the step', 'Nobody minds, as long as you move your feet when the door opens.'],
   ['Wait for the lights', 'pictures/city-2.webp', 'A skyline at dusk under purple cloud', 'There is a quarter of an hour when the sky and the windows are equally bright. It is the only time the city looks as if somebody had planned it.', 'Be across the water', 'You cannot see a skyline from inside it. Take the bridge, turn round at the end, and lean on something.', 'Do not take the picture yet', 'It gets better twice. The first time is when the clouds turn, and the second is when the offices give up and the kitchens begin.', 'Then go and eat', 'Everybody else has been standing here too, and there are only so many tables.'],
   ['Go home the long way', 'pictures/city-1.webp', 'A road with trails of light between towers at night', 'After eleven the big road stops being a noise and becomes a river. From the footbridge it runs white one way and red the other.', 'Stay for one red light', 'Everything stops at once and for a moment you can hear the trees. Then it all goes on, a little louder than before.', 'Look up, not down', 'About one window in thirty is lit. Behind one of them somebody is always ironing.', 'Take the stairs', 'The lift is quicker, but the stairs have a window on every floor, and the city gets smaller at each of them.']];
-for (const s of document.querySelectorAll('.c-nav-tab-shrink')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-tab-shrink')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), page = $('.page'), nav = $('nav'), links = [...s.querySelectorAll('a')]; let shut = 0, top = 0, timer = 0;
   const set = (v, free) => { shut = Math.max(0, Math.min(1, v)); nav.classList.toggle('free', free); nav.style.setProperty('--s', shut.toFixed(3)); };
   // About two hundred words a minute, for what is still below the fold
@@ -62,5 +63,5 @@ for (const s of document.querySelectorAll('.c-nav-tab-shrink')) {
   links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); if (shut > .5) return set(0, true); if (a.ariaCurrent === 'page' || a.getAttribute('aria-current')) return page.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); go(i); }));
   nav.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) set(0, true); });
   go(0);
-}
+})();
 </script>

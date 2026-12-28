@@ -40,7 +40,8 @@ picture: one full of colour; it is seen again, larger, through the jelly
 </section>
 <script type="module">
 const YEAR = [['October', 'saturate(1)', 'October. The maples went first, then everything at once.'], ['January', 'grayscale(.93) brightness(1.5) contrast(.82)', 'January. Snow on every crown and no wind to shake it.'], ['July', 'sepia(1) hue-rotate(52deg) saturate(1.9) brightness(.82) contrast(1.12)', 'July. So thick that rain takes a minute to reach the ground.']];
-for (const s of document.querySelectorAll('.c-btn-jelly')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-btn-jelly')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
   const $ = (q) => s.querySelector(q), b = $('.go'), lens = $('.lens'), inner = $('.in'), next = $('.next'), pic = $('.pic'), paths = s.querySelectorAll('path'), calm = matchMedia('(prefers-reduced-motion:reduce)'), N = 48, PAD = 40; let at = 0, run, raf = 0, last = 0, pts = [], W, H;
   const r = Array(N).fill(0), v = Array(N).fill(0), want = Array(N).fill(0);
@@ -62,5 +63,5 @@ for (const s of document.querySelectorAll('.c-btn-jelly')) {
     next.style.setProperty('--f', YEAR[at][1]); next.hidden = false; const c = `at ${b.offsetLeft}px ${b.offsetTop}px)`; run = next.animate({ clipPath: [`circle(60px ${c}`, `circle(${Math.hypot(s.clientWidth, s.clientHeight)}px ${c}`] }, { duration: 500, easing: 'cubic-bezier(.4,0,.3,1)' }); run.onfinish = settle;
   };
   new ResizeObserver(lay).observe(s); lay(); words();
-}
+})();
 </script>

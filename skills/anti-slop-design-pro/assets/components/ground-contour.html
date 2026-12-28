@@ -19,7 +19,8 @@ keys: one button; the map itself is decoration and is not read out
 </style>
 <section class="c-gcontour" aria-label="Walks above the tree line"><svg aria-hidden="true"></svg><div class="say"><h2>Go up before noon</h2><p>Every step is ten metres. Where they stand close it is steep; where there are none, sit down.</p><button type="button">Another valley</button></div></section>
 <script type="module">
-for (const r of document.querySelectorAll('.c-gcontour')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const r of document.querySelectorAll('.c-gcontour')) (async () => { if (!r.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (r.clientWidth) { o.disconnect(); go(); } }).observe(r));
   const svg = r.querySelector('svg'), say = r.querySelector('.say'); let seed = 11;
   const draw = (fresh) => {
     const W = r.clientWidth, H = r.clientHeight, S = 11, nx = Math.ceil(W / S) + 7, ny = Math.ceil(H / S) + 7; if (!W) return; let q = seed * 7919 % 2147483647; const rnd = () => (q = q * 16807 % 2147483647) / 2147483647;
@@ -39,5 +40,5 @@ for (const r of document.querySelectorAll('.c-gcontour')) {
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = `<defs><filter id="ground-contour-lift" x="-5%" y="-5%" width="110%" height="115%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="7" stdDeviation="6" style="flood-color:color-mix(in srgb,color-mix(in oklab,var(--land),#000 72%) 50%,#0000)"/><feDropShadow dx="0" dy="1" stdDeviation="1" style="flood-color:color-mix(in srgb,color-mix(in oklab,var(--land),#000 72%) 36%,#0000)"/></filter></defs><g${fresh === 1 ? ' class="new"' : ''}>${out + marks}</g>`;
   };
   r.querySelector('button').onclick = () => { seed += 1; draw(1); }; let t; new ResizeObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(() => draw()); }).observe(r); document.fonts?.ready.then(() => draw());
-}
+})();
 </script>

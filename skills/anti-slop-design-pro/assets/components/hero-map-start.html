@@ -47,7 +47,8 @@ const X = 13, UP = -9, Y = 15, M = 1.6, raw = (i, j) => [i * 98 - 62 + Math.sin(
 const river = (x) => 446 + Math.sin(x / 175 + .4) * 40 - x * .05, SPAN = [4, 8], HOME = [8, 3], PLACES = [['Station', 10, 2], ['School', 3, 4], ['Ferry', 3, 6], ['Old town', 6, 6], ['Hospital', 10, 6]], PARK = ['5,3', '9,5', '9,6', '1,6', '1,7', '10,1'];
 /* a corner that would stand in the water stands on the quay instead */
 const at = (i, j) => { const [x, y] = raw(i, j), r = river(x), d = y - r; return [x, Math.abs(d) < 60 ? r + (d < 0 ? -60 : 60) : y]; };
-for (const s of document.querySelectorAll('.c-hero-map-start')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-map-start')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), svg = $('.map'), home = $('.home'), me = $('.me'), said = $('.foot p'), num = $('.foot b'), ways = [...s.querySelectorAll('.way')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, top = (i, j) => at(i, j)[1] < river(at(i, j)[0]); let pin;
   const line = Array.from({ length: 62 }, (_, i) => [i * 20 - 60, river(i * 20 - 60)]), d = `M${line.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}`; $('.deep').setAttribute('d', d); $('.water').setAttribute('d', d);
   /* A block is one mesh of the grid, drawn in from the streets, with round corners, and cut where the river runs */
@@ -63,5 +64,5 @@ for (const s of document.querySelectorAll('.c-hero-map-start')) {
   const spots = PLACES.map(([n, i, j]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'at'; b.ariaPressed = 'false'; b.innerHTML = `<i></i>${n}`; b.addEventListener('click', () => go(i, j, `the ${n.toLowerCase()}`)); $('.foot').before(b); return [b, at(i, j)]; });
   svg.addEventListener('click', (e) => { const r = s.getBoundingClientRect(), v = view(), p = [(e.clientX - r.left - v.x) / v.k, (e.clientY - r.top - v.y) / v.k]; let best, n = 1e9; for (let j = UP; j < Y; j++) for (let i = 0; i < X; i++) { const [x, y] = at(i, j), l = Math.hypot(x - p[0], y - p[1]) + (top(i, j) === p[1] < river(p[0]) ? 0 : 400); if (l < n) { n = l; best = [i, j]; } } if (Math.abs(p[1] - river(p[0])) < 38) { said.textContent = 'That is the river. A little to the side?'; num.textContent = ''; return; } go(...best, 'there', p); });
   const size = () => { const v = view(); svg.setAttribute('viewBox', [-v.x / v.k, -v.y / v.k, v.W / v.k, v.H / v.k].join(' ')); put(home, at(...HOME)); const W = s.clientWidth; for (const [b, p] of spots) { put(b, p); const x = v.x + p[0] * v.k; b.hidden = false; const w = b.offsetWidth / 2 + 10; b.style.left = `${Math.max(w, Math.min(W - w, x))}px`; b.hidden = x < -10 || x > W + 10; } if (pin) put(me, pin); }; size(); new ResizeObserver(size).observe(s); document.fonts?.ready.then(size);
-}
+})();
 </script>

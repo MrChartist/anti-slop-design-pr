@@ -35,7 +35,8 @@ picture: place-17.webp, or any wide view with a bright sky and dark ground
   <div class="foot"><p role="status"></p><button type="button" class="go" aria-pressed="false">Let it clear</button><a class="go" href="#/bunk">Keep me a bunk</a></div>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-hero-weather')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-weather')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), cv = $('canvas'), x = cv.getContext('2d'), pic = $('img'), btn = $('button'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, R = Math.random, new2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   let W, H, D, fog, f, mist, hole, rim, drop, runs = [], feet = [], K = 0, goal = 0, on = false, seen = true, last = 0, due = 0, was;
   const bead = (g, a, b, r) => g.drawImage(drop, a - r, b - r * 1.12, r * 2, r * 2.3);
@@ -67,5 +68,5 @@ for (const s of document.querySelectorAll('.c-hero-weather')) {
   btn.onclick = () => { on = !on; sky(); }; addEventListener('scroll', sky, { passive: true });
   s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top]; if (was && f && !e.target.closest('a,button')) { for (let w = 86; w > 30; w -= 7) cut(...was, ...p, w, .2); if (!calm && R() < .14) run(p[0], p[1] + 30); if (calm) draw(); } was = p; }); s.addEventListener('pointerleave', () => { was = null; });
   let w0; Promise.all([pic.decode().catch(() => {}), document.fonts.ready]).then(() => { new ResizeObserver(() => { if (s.clientWidth !== w0) { w0 = s.clientWidth; make(); sky(); go(); } }).observe(s); }); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && f) go(); }).observe(s);
-}
+})();
 </script>

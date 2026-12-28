@@ -52,7 +52,8 @@ gl_FragColor=vec4(mix(bg,g,smoothstep(.25,.75,k.a)),1.);}`;
 const line = (f, n, at, st, d, v, z) => { for (let q = 1, k = (v[0] = 0, z[0] = -1e9, z[1] = 1e9, 0); q < n; q++) { let s; do { const r = v[k]; s = (f[at + q * st] + q * q - f[at + r * st] - r * r) / (2 * q - 2 * r); } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = 1e9; } for (let q = 0, k = 0; q < n; q++) { while (z[k + 1] < q) k++; const r = v[k]; d[q] = (q - r) ** 2 + f[at + r * st]; } for (let q = 0; q < n; q++) f[at + q * st] = d[q]; };
 /* Blurred twice along and twice down */
 const soft = (q, w, h, R) => { let r = new Float32Array(q.length); for (let k = 0; k < 2; k++) for (const [st, len, m, st2] of [[1, w, h, w], [w, h, w, 1]]) { for (let j = 0; j < m; j++) { let sum = 0; for (let i = -R; i < len; i++) { if (i + R < len) sum += q[j * st2 + (i + R) * st]; if (i - R - 1 >= 0) sum -= q[j * st2 + (i - R - 1) * st]; if (i >= 0) r[j * st2 + i * st] = sum / (R * 2 + 1); } } [q, r] = [r, q]; } return q; };
-for (const s of document.querySelectorAll('.c-hero-glass-letters')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-glass-letters')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const pic = s.querySelector('img'), h = s.querySelector('h2'), hush = s.querySelector('.hush'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mk = () => document.createElement('canvas'); let W, H, D, cv, gl, U, near, still = calm, due = 0, was = 0, t = 0, map, dim, box, aim, lx, ly, flat;
   if (calm) hush.hidden = true;
   const shape = () => { const f = getComputedStyle(h), o = s.getBoundingClientRect(), b = h.getBoundingClientRect(), pad = b.height * .14, w = Math.round((b.width + pad * 2) * D), ht = Math.round((b.height + pad) * D), c = mk(), x = c.getContext('2d'), n = w * ht; box = { x: b.left - o.left - pad, y: b.top - o.top - pad / 2, w: w / D, h: ht / D, bev: parseFloat(f.fontSize) * .068 }; c.width = w; c.height = ht; x.scale(D, D); x.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; x.letterSpacing = f.letterSpacing; const m = x.measureText(h.textContent); x.fillText(h.textContent, pad, pad / 2 + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent);
@@ -74,5 +75,5 @@ for (const s of document.querySelectorAll('.c-hero-glass-letters')) {
   s.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); aim = [e.clientX - r.left, e.clientY - r.top]; lx ??= aim[0]; ly ??= aim[1]; go(); });
   hush.onclick = () => { still = !still; hush.ariaPressed = String(still); hush.ariaLabel = still ? 'Let the picture move' : 'Hold the picture still'; go(); };
   new IntersectionObserver(([e]) => { near = e.isIntersecting; go(); }).observe(s); Promise.all([pic.decode().catch(() => {}), document.fonts.ready]).then(() => new ResizeObserver(size).observe(s));
-}
+})();
 </script>

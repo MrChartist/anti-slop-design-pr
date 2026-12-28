@@ -40,7 +40,8 @@ picture: the things the answer is about, cut out
 // Your stream: words as they come. `turn` says which orders change, and at which words.
 async function* source(signal) { for (const w of 'Two orders will miss the 16:00. Order 8841 is three cartons short, and the cartons are on the shelf in bay 5. Order 8852 has not been picked. Moving both to the 18:30 keeps every promised date.'.split(/(?<= )/)) { if (signal.aborted) return; await new Promise((ok) => setTimeout(ok, 45)); yield w; } }
 const turn = [[/both to the 18:30/, ['8841', '8852'], '18:30']];
-for (const root of document.querySelectorAll('.c-ans')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const root of document.querySelectorAll('.c-ans')) (async () => { if (!root.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (root.clientWidth) { o.disconnect(); go(); } }).observe(root));
   const $ = (q) => root.querySelector(q), box = $('.text'), stop = $('[data-stop]'), again = $('[data-again]'), said = $('[role=status]'), head = $('summary span'); let ctl;
   const ask = async () => {
     ctl = new AbortController(); const { signal } = ctl; box.replaceChildren(); box.ariaBusy = 'true'; const had = document.activeElement === again; stop.hidden = false; again.hidden = true; if (had) stop.focus({ preventScroll: true }); said.textContent = 'Answering'; head.textContent = 'Reading three orders'; for (const l of root.querySelectorAll('.shelf li')) { l.className = ''; l.querySelector('b').textContent = '16:00'; }
@@ -50,5 +51,5 @@ for (const root of document.querySelectorAll('.c-ans')) {
     box.ariaBusy = 'false'; const focus = document.activeElement === stop; stop.hidden = true; again.hidden = false; if (focus) again.focus({ preventScroll: true }); head.textContent = signal.aborted ? 'Stopped, so nothing was moved' : 'Read three orders'; said.textContent = signal.aborted ? 'Stopped' : box.textContent;
   };
   stop.addEventListener('click', () => ctl.abort()); again.addEventListener('click', ask); addEventListener('keydown', (e) => { if (e.key === 'Escape' && !stop.hidden) ctl.abort(); }); ask();
-}
+})();
 </script>

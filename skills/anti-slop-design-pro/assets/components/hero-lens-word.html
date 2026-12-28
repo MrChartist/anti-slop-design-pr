@@ -36,7 +36,8 @@ picture: place-11.webp, or any picture full of small colours
   <div class="foot"><p>From up here it is a grey hill. Push the glass about, then come and stand in it.</p><a class="go" href="#/walk">Walk it this Sunday</a></div>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-hero-lens-word')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-lens-word')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const glass = s.querySelector('.glass'), cv = s.querySelector('canvas'), g = cv.getContext('2d'), pic = s.querySelector('img'), h = s.querySelector('h2'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, R, D, scene, x, y, vx = 0, vy = 0, held, goal, due = 0, last = 0, seen;
   /* What the glass sees: the picture sharp and in colour, with the word on it. */
   const make = () => { W = s.clientWidth; H = s.clientHeight; D = Math.min(2, devicePixelRatio); R = glass.offsetWidth / 2; cv.width = cv.height = R * 2 * D; scene = document.createElement('canvas'); scene.width = W * D; scene.height = H * D; const c = scene.getContext('2d'), k = Math.max(W / pic.naturalWidth, H / pic.naturalHeight), f = getComputedStyle(h), o = s.getBoundingClientRect(), b = h.getBoundingClientRect(); c.scale(D, D); c.imageSmoothingQuality = 'high'; c.drawImage(pic, (W - pic.naturalWidth * k) / 2, (H - pic.naturalHeight * k) / 2, pic.naturalWidth * k, pic.naturalHeight * k); c.globalCompositeOperation = 'soft-light'; c.fillStyle = 'rgb(255 255 255/.3)'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; c.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; c.letterSpacing = f.letterSpacing; const m = c.measureText(h.textContent); c.shadowColor = 'rgb(0 0 0/.5)'; c.shadowBlur = 18 * D; c.shadowOffsetY = 5 * D; c.fillStyle = '#fff'; c.fillText(h.textContent, b.left - o.left, b.top - o.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); if (seen) { x = seen[0] * W; y = seen[1] * H; } else { x = W * (W < 700 ? .6 : .665); y = H * (W < 700 ? .5 : .52); } draw(); };
@@ -50,5 +51,5 @@ for (const s of document.querySelectorAll('.c-hero-lens-word')) {
   glass.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const o = goal || { x, y }; put(o.x + d[0] * W * .08, o.y + d[1] * W * .08); } });
   s.addEventListener('click', (e) => { if (e.target.closest('a,.glass')) return; const r = s.getBoundingClientRect(); put(e.clientX - r.left, e.clientY - r.top); });
   Promise.all([pic.decode().catch(() => {}), document.fonts.ready]).then(() => new ResizeObserver(() => { if (s.clientWidth !== W) make(); }).observe(s));
-}
+})();
 </script>

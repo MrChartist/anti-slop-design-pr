@@ -43,7 +43,8 @@ picture: your own, one for each part; the bar measures them as they pass and pic
   <section class="leaf" id="nav-glass-4"><img src="pictures/place-18.webp" alt="A snow-covered road through a white forest"><h2>One night under the snow line</h2><p>The hut has nine beds and a stove. The last bus back is on Sunday.</p></section>
 </div>
 <script type="module">
-for (const s of document.querySelectorAll('.c-nav-glass')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-glass')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const pane = s.querySelector('.pane'), to = s.querySelector('.to'), links = [...to.querySelectorAll('a')], leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)'), small = new Map(), W = 72, H = 54;
   /* What is behind the bar now, dark or bright? A small copy of each picture is enough to know. */
   const look = () => {
@@ -80,5 +81,5 @@ for (const s of document.querySelectorAll('.c-nav-glass')) {
   s.addEventListener('scroll', follow, { passive: true });
   pane.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); s.scrollTo({ top: Math.max(0, links.indexOf(a)) * leaves[0].offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' }); });
   const fit = () => { bend(); follow(); }; new ResizeObserver(fit).observe(pane); new ResizeObserver(fit).observe(s); for (const l of leaves) if (!l.firstElementChild.complete) l.firstElementChild.addEventListener('load', look, { once: true });
-}
+})();
 </script>

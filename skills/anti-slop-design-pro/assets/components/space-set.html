@@ -36,7 +36,8 @@ picture: your own page inside
   <div class="grip" role="slider" tabindex="0" aria-label="Width of the page" aria-orientation="horizontal"></div></div>
 </section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-space-set')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-space-set')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const room = s.querySelector('.room'), page = s.querySelector('.page'), grip = s.querySelector('.grip'), out = s.querySelector('output'), cols = s.querySelector('.cols'), b = s.querySelector('button'); let at = 1e4, from;
   const max = () => room.clientWidth - 20, lo = () => Math.min(max(), 300);
   const set = (w, loose) => { at = Math.max(lo(), Math.min(max(), w)); s.classList.toggle('loose', !!loose); s.style.setProperty('--at', `${at}px`); const n = at >= 832 ? 12 : at >= 544 ? 8 : 4, name = { 4: 'Phone', 8: 'Tablet', 12: 'Laptop' }[n]; out.textContent = `${name}, ${n} columns`; grip.setAttribute('aria-valuemin', Math.round(lo())); grip.setAttribute('aria-valuemax', Math.round(max())); grip.setAttribute('aria-valuenow', Math.round(at)); grip.setAttribute('aria-valuetext', out.textContent); page.style.setProperty('--n', n); if (cols.childElementCount !== n) cols.innerHTML = '<i></i>'.repeat(n); };
@@ -46,5 +47,5 @@ for (const s of document.querySelectorAll('.c-space-set')) {
   const cl = () => { const on = b.ariaPressed !== 'true'; b.ariaPressed = String(on); b.textContent = on ? 'Hide the columns' : 'Show the columns'; cols.classList.toggle('on', on); }; b.onclick = cl;
   grip.addEventListener('keydown', (e) => { const d = { ArrowLeft: -20, ArrowDown: -20, ArrowRight: 20, ArrowUp: 20 }[e.key]; if (d) set(at + d); else if (e.key === 'Home') set(0, true); else if (e.key === 'End') set(1e4, true); else if (e.key === 'g') cl(); else return; e.preventDefault(); });
   new ResizeObserver(() => { if (!from) set(at >= max() - 1 || at === 1e4 ? 1e4 : at); }).observe(room); set(1e4);
-}
+})();
 </script>

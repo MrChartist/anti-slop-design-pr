@@ -53,10 +53,11 @@ int i=gl_VertexID>>1;float s=float(i)/${SEG}.,m=float(gl_VertexID&1)*2.-1.;vec2 
 e_=smoothstep(.52,.6,s);float W=mix(mix(.9,mix(2.8,.7,smoothstep(.74,1.,s)),e_)*k,mix(4.,11.,smoothstep(0.,-16.,e))*(1.-.92*smoothstep(.35,1.,s)*smoothstep(-34.,-14.,e)),cut);P+=vec2(-T.y,T.x)*m*W;s_=s;lit=B*.75+min(.4,length(hand)*.3)+(c-.5)*.34;if(cut>.5)lit=smoothstep(4.,-24.,far(P));q=vec2(m,s);c_=c;
 gl_Position=vec4(P/r*vec2(2,-2)+vec2(-1,1),0,1);}`, FRAG = `in float s_,lit,e_,cut,c_;in vec2 q;uniform vec3 c[4];out vec4 o;
 void main(){vec3 a=mix(c[0]*.62,c[2],smoothstep(0.,.6,s_));float corn=.5+.5*sin(q.y*62.+abs(q.x)*2.2);a=mix(a,mix(c[2],c[3],.55+.5*lit)*(.82+.3*corn)*(1.-.16*q.x),e_);a*=mix(vec3(.6,.47,.34),vec3(1.12),clamp(lit,0.,1.));vec3 z=c[1]*(.99+.018*(c_-.5));z=mix(z,c[2]*.95,step(abs(q.x+c_*.4-.2),.075)*step(.7,s_)*step(s_,.97)*step(.45,c_)*.5);z*=mix(vec3(.72,.62,.5),vec3(1),lit);a=cut>.5?z:a;o=vec4(a,1);}`;
-for (const s of document.querySelectorAll('.c-ground-wheat')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-ground-wheat')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const cv = s.querySelector('canvas'), box = s.querySelector('.say'), go = s.querySelector('.go');
   go.onclick = () => { const on = go.ariaPressed !== 'true'; go.ariaPressed = String(on); go.textContent = on ? 'Your sack is on the list' : 'Grind me a sack'; s.querySelector('[role=status]').textContent = on ? 'One sack is on the list. Press again to take it off.' : 'Taken off the list.'; };
-  const gl = cv.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' }); if (!gl) { cv.remove(); s.querySelector('.stop').remove(); continue; }
+  const gl = cv.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' }); if (!gl) { cv.remove(); s.querySelector('.stop').remove(); return; }
   cv.addEventListener('webglcontextlost', () => { cv.hidden = true; });
   const { P, u } = program(gl, VERT, FRAG), X = 56, Y = 32, bend = new Float32Array(X * Y * 2), px = new Uint8Array(X * Y * 4).fill(128); let T = 3, many = 0, C, W, H, hand = null; gl.useProgram(P);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
@@ -68,5 +69,5 @@ for (const s of document.querySelectorAll('.c-ground-wheat')) {
   s.addEventListener('pointermove', (e) => { const b = s.getBoundingClientRect(); hand = [e.clientX - b.x, e.clientY - b.y]; if (!on()) { bend.fill(0); part(); draw(); } }); for (const n of ['pointerleave', 'pointercancel']) s.addEventListener(n, () => { hand = null; if (!on()) { bend.fill(0); draw(); } });
   const size = () => { W = s.clientWidth; H = s.clientHeight; const k = Math.min(devicePixelRatio || 1, 1.5) * less, g = W < 560 ? 6.4 : 7.2, a = box.getBoundingClientRect(), b = s.getBoundingClientRect(), nx = Math.ceil(W / g) + 6, ny = Math.ceil(H / g) + 9; cv.width = W * k; cv.height = H * k; gl.viewport(0, 0, cv.width, cv.height); B = [a.x - b.x - (W < 560 ? 30 : 62), a.y - b.y - 14, a.right - b.x + 8, a.bottom - b.y + 26]; many = nx * ny; C = rgb(s, ['--soil', '--stub', '--stalk', '--ear']);
     gl.uniform2f(u('r'), W, H); gl.uniform1f(u('g'), g); gl.uniform1f(u('k'), W < 560 ? .9 : 1.1); gl.uniform2i(u('n'), nx, ny); gl.uniform4f(u('box'), ...B); gl.uniform3fv(u('c'), C); draw(); }; new ResizeObserver(size).observe(s);
-}
+})();
 </script>

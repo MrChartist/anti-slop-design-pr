@@ -41,7 +41,8 @@ picture: one, with light and dark in it. Both sides are made from it with filter
 <script type="module">
 // Each setting: its name, what the screen says, the filter it moves, that filter raw and finished. The last one is the darkened edge.
 const SET = [['Light', '+18', 'brightness', .86, 1.04], ['Contrast', '+34', 'contrast', .66, 1.02], ['Colour', '+52', 'saturate', .4, 1.06], ['Warmth', '−9', 'sepia', .2, 0], ['Edges', '−40', '', 0, 1]], NUM = ['no', 'one', 'two', 'three', 'four', 'all five'];
-for (const s of document.querySelectorAll('.c-card-before-after')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-card-before-after')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), v = $('.v'), rod = $('.rod'), say = $('.f p'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let p = .46, h = false; const on = SET.map(() => false);
   $('.k').innerHTML = SET.map(([n, t]) => `<button type="button" aria-pressed="false"><span>${n}</span><b>0</b></button>`).join(''); const B = [...s.querySelectorAll('.k button')];
   const look = (l) => SET.slice(0, 4).map(([, , f, a, b], i) => `${f}(${l[i] ? b : a})`).join(' '); $('.raw').style.filter = look([]);
@@ -55,5 +56,5 @@ for (const s of document.querySelectorAll('.c-card-before-after')) {
   new ResizeObserver(() => v.style.setProperty('--vw', `${v.clientWidth}px`)).observe(v); put(p); show(' ');
   let t = []; const stop = () => { if (!t.length) return; t.forEach(clearTimeout); t = []; on.fill(true); };
   const all = () => { on.fill(true); show(); }; if (calm.matches) all(); else new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); t = SET.map((x, i) => setTimeout(() => { on[i] = true; if (i === 4) { t = []; show(); } else show(`${x[0]} ${x[1]}`); }, 350 + i * 260)); }, { threshold: .3 }).observe(v);
-}
+})();
 </script>

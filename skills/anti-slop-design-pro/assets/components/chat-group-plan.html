@@ -43,7 +43,8 @@ picture: one for every place somebody names
 <script type="module">
 /* A sample group. The other three write and vote on a clock; everything else follows from the votes. */
 const PLACE = { cliffs: ['The cliffs', 'pictures/place-12.webp', '9:40', 'by the bakery, in Bea’s car'], lake: ['The lake', 'pictures/place-1.webp', '8:15', 'at the station, platform 2'], woods: ['The woods', 'pictures/place-11.webp', '10:30', 'at the last tram stop'] }, SAY = [['Bea', 'Sunday then. I have the car until six.'], ['Oskar', 'The cliffs, if the wind is kind.', 'cliffs'], ['Nadia', 'Lake! I want to be in a boat once more this year.', 'lake'], ['Bea', 'Cliffs for me too. I know where to eat.', 'cliffs']], BRING = [['Bea', 'the car and a map'], ['Oskar', 'soup in two flasks'], ['Nadia', 'plasters, just in case']];
-for (const s of document.querySelectorAll('.c-chat-group-plan')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-chat-group-plan')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), k = $('.k'), v = $('.v'), log = $('.log'), box = $('input'), calm = matchMedia('(prefers-reduced-motion:reduce)'), votes = new Map(), opts = []; let at = 0, swayed = false;
   const say = (who, t) => { const e = document.createElement('li'); if (who) { const b = document.createElement('b'); b.textContent = who; e.append(b); } else e.className = 'me'; e.append(t); const h = log.lastElementChild?.getBoundingClientRect().top; log.append(e); if (log.children.length > 12) log.firstChild.remove(); if (calm.matches) return; const d = h - (e.previousElementSibling?.getBoundingClientRect().top ?? h); if (d) for (const q of log.children) if (q !== e) q.animate([{ translate: `0 ${d}px` }, { translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.3,1.2,.5,1)' }); e.animate([{ opacity: 0, scale: .7, transformOrigin: who ? '0 100%' : '100% 100%' }, { opacity: 1, scale: 1, transformOrigin: who ? '0 100%' : '100% 100%' }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.5,1)' }); };
   const count = (o) => [...votes].filter((x) => x[1] === o), lead = () => opts.reduce((a, b) => count(b).length > count(a).length ? b : a);
@@ -57,5 +58,5 @@ for (const s of document.querySelectorAll('.c-chat-group-plan')) {
   $('.sg').onclick = () => { const t = box.value.trim(); say('', `What about ${t}?`); const o = add(t[0].toUpperCase() + t.slice(1)); votes.set('You', o); box.value = ''; show(); box.focus({ preventScroll: true }); };
   const next = () => { const m = SAY[at++]; if (!m) return; say(m[0], m[1]); if (m[2]) votes.set(m[0], opts[Object.keys(PLACE).indexOf(m[2])]); sway(); show(); if (at < SAY.length) setTimeout(next, 1500); };
   for (const p of Object.values(PLACE)) add(p[0], p[1]); say('Bea', SAY[0][1]); say('Oskar', SAY[1][1]); votes.set('Oskar', opts[0]); at = 2; show(); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(next, 900); } }, { threshold: .4 }).observe(s);
-}
+})();
 </script>

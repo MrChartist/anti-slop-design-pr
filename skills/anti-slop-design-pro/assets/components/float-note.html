@@ -40,7 +40,8 @@ scene: a letting agreement on a raspberry desk
 </section>
 <script type="module">
 const SAID = [['Follows the index', 'If prices in the country went up 3%, the rent may go up 3%. On €940 that is €28.20.'], ['Third party', 'A deposit office. It gives the money back, not your landlord, so nobody has to ask twice.'], ['Break clause', 'After six months either of you may stop, with two months’ notice. In by 1 March: out on 1 November at the earliest.']];
-for (const s of document.querySelectorAll('.c-float-note')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-float-note')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const page = s.querySelector('.page'), say = s.querySelector('.say'), terms = [...s.querySelectorAll('.term')], cl = [...s.querySelectorAll('.cl')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let top = 2;
   const spring = (n, to, k = 190, d = 15) => { Object.assign(n.to, to); n.K = [k, d]; if (calm.matches) { Object.assign(n.at, n.to); draw(n); return; } if (n.raf) return; n.last = performance.now(); const go = (t) => { let dt = Math.min(.2, (t - n.last) / 1000), busy = false; n.last = t; for (; dt > 0; dt -= .004) for (const p in n.at) { n.v[p] += (n.K[0] * (n.to[p] - n.at[p]) - n.K[1] * n.v[p]) * .004; n.at[p] += n.v[p] * .004; } for (const p in n.at) if (Math.abs(n.to[p] - n.at[p]) > .004 || Math.abs(n.v[p]) > .02) busy = true; if (!busy) Object.assign(n.at, n.to); draw(n); n.raf = busy || n.held ? requestAnimationFrame(go) : 0; }; n.raf = requestAnimationFrame(go); };
   const draw = (n) => { const { x, y, r, lx, ly, up } = n.at, S = n.el.style; S.setProperty('--nx', `${x.toFixed(1)}px`); S.setProperty('--ny', `${y.toFixed(1)}px`); S.setProperty('--r', `${r.toFixed(2)}deg`); S.setProperty('--lx', `${lx.toFixed(2)}deg`); S.setProperty('--ly', `${ly.toFixed(2)}deg`); S.setProperty('--up', Math.max(0, up).toFixed(3)); S.setProperty('--k', (1 + up * .05).toFixed(3)); };
@@ -67,5 +68,5 @@ for (const s of document.querySelectorAll('.c-float-note')) {
   /* A note that was stuck somewhere stays there; one that was only read goes back. */
   document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.c-float-note .note,.c-float-note .term')) for (const n of notes) if (!n.moved) n.shut(); if (e.target.closest('.c-float-note .term')) for (const n of notes) if (!n.moved && n.b !== e.target.closest('.term')) n.shut(); });
   const fit = () => notes.forEach((n) => n.fit()); new ResizeObserver(fit).observe(s); fit(); document.fonts?.ready.then(fit); notes[0].show(); Object.assign(notes[0].at, notes[0].to); draw(notes[0]);
-}
+})();
 </script>

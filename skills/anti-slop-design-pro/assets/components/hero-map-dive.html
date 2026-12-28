@@ -41,7 +41,8 @@ picture: three photographs, one for each pin
 const PLACES = [['The cove', 'Down the steps cut in the cliff. Swim an hour either side of low water.', 'Walk there, 3.2 km', 'pictures/place-24.webp', .6, .6, .27, .44, .5, .56], ['The jetty', 'Flat all the way round the tarn. Somebody has left a kettle in the boat shed.', 'Walk there, 5.5 km', 'pictures/sea-3.webp', .72, .27, .55, .25, .66, .74], ['The straight wood', 'Planted in rows, and never thinned. You can hear the cones.', 'Walk there, 8 km', 'pictures/green-1.webp', .885, .53, .765, .42, .5, .52]];
 const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7) * 43758; return n - Math.floor(n); }, ease = (t) => t * t * (3 - 2 * t), bump = (x, y, a, b, r) => Math.exp(-((x - a) ** 2 + (y - b) ** 2) / (r * r));
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = ease(x - i), v = ease(y - j), mix = (k) => hash(i, k) * (1 - u) + hash(i + 1, k) * u; return mix(j) * (1 - v) + mix(j + 1) * v; };
-for (const s of document.querySelectorAll('.c-hero-map-dive')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hero-map-dive')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), cv = $('canvas'), map = $('.map'), h = $('h2'), say = $('.say p'), back = $('.acts button'), link = $('.acts a'); let at = -1, w0;
   map.insertAdjacentHTML('afterend', PLACES.map(([name, , , pic], i) => `<div class="photo"><img src="${pic}" alt=""></div><button type="button" class="pin" style="--n:${i}"><b>${name}</b></button>`).join(''));
   const pins = [...s.querySelectorAll('.pin')], photos = [...s.querySelectorAll('.photo')], spot = (i, k = s.clientWidth < 700 ? 6 : 4) => PLACES[i].slice(k, k + 2);
@@ -62,5 +63,5 @@ for (const s of document.querySelectorAll('.c-hero-map-dive')) {
   const go = (i, quiet) => { const was = at, one = PLACES[at = i]; s.classList.toggle('in', i >= 0); if (i >= 0) { const [a, b] = spot(i); map.style.transformOrigin = `${a * 100}% ${b * 100}%`; } photos.forEach((p, n) => p.classList.toggle('on', n === i)); back.hidden = i < 0; h.innerHTML = i < 0 ? '<span>Three ways</span><span>off the road</span>' : `<span>${one[0]}</span>`; say.textContent = i < 0 ? 'Leave the car at the bend. The rest is on foot, and it is worth the wet socks.' : one[1]; link.textContent = i < 0 ? 'Get the map, €9' : one[2]; if (!quiet) (i < 0 ? pins[was] : back).focus({ preventScroll: true }); };
   pins.forEach((p, i) => { p.onclick = () => go(i); }); back.onclick = () => go(-1); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at >= 0) go(-1); });
   go(-1, true); new ResizeObserver(() => { if (s.clientWidth !== w0) { w0 = s.clientWidth; draw(); } }).observe(s);
-}
+})();
 </script>

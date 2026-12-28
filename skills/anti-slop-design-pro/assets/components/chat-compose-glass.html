@@ -55,7 +55,8 @@ picture: a place with a wide, quiet sky, because the words stand in it
 </div></section>
 <script type="module">
 const TONE = ['plain', 'polite', 'friendly', 'warm', 'funny'], LEN = [['one line', 'line', '1 line'], ['a short note', 'short note', 'about 60 words'], ['a letter', 'letter', 'about 200 words'], ['a long letter', 'long letter', 'about 500 words'], ['a whole story', 'story', 'about 1,200 words']], NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six'], PICS = [['pictures/place-9.webp', 'A sea of dunes'], ['pictures/place-22.webp', 'A red rock and a road'], ['pictures/place-27.webp', 'A straight road']];
-for (const s of document.querySelectorAll('.c-chat-compose-glass')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-chat-compose-glass')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), all = (q) => [...s.querySelectorAll(q)], k = $('.k'), p = $('.p'), box = $('textarea'), go = $('.go'), h2 = $('h2'), th = $('.th'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let own = [], was = [];
   $('.pic').innerHTML = PICS.map(([f, n], i) => `<label><input type="checkbox"${i ? '' : ' checked'} aria-label="${n}"><img src="${f}" alt=""></label>`).join('') + '<label class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg><input type="file" accept="image/*" multiple aria-label="A picture of your own"></label>';
   /* The sentence is the setting: only the words that changed move. */
@@ -72,5 +73,5 @@ for (const s of document.querySelectorAll('.c-chat-compose-glass')) {
   p.onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return box.focus(); const line = h2.textContent.replace(/\.$/, ''); $('.sr').textContent = `Asked for: ${line}. ${t}. This is a sample, nothing was sent.`; box.value = ''; own = []; all('.pic [type=checkbox]').forEach((x) => { x.checked = false; }); size(); open(false); was = []; words('Asked. This is a sample, so nobody writes back.'); if (!calm.matches) h2.animate([{ opacity: 0, translate: '0 60px' }, { opacity: 1, translate: '0 0' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
   let deep = 0; k.addEventListener('dragenter', (e) => { if ([...e.dataTransfer.types].includes('Files')) { deep++; k.classList.add('dz'); } }); k.addEventListener('dragleave', () => { if (--deep <= 0) { deep = 0; k.classList.remove('dz'); } }); k.addEventListener('dragover', (e) => e.preventDefault()); k.addEventListener('drop', (e) => { e.preventDefault(); deep = 0; k.classList.remove('dz'); take(e.dataTransfer.files); });
   show(); size();
-}
+})();
 </script>

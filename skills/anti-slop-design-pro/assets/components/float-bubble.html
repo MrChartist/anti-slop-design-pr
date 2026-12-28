@@ -40,7 +40,8 @@ picture: one thing cut out on nothing, large enough to show its details; here a 
 <script type="module">
 /* The word, what it means, where it is on the thing (across, down), how far to go in. */
 const MEAN = [['Sight', 'The slit you look through. One finger high, so nothing else gets in.', 34, 40, 250], ['Breaths', 'Holes to breathe by, each smaller than the point of a lance.', 24, 66, 210], ['Fluting', 'Ridges hammered into the plate. Stiffer, and no heavier.', 62, 20, 210], ['Roping', 'An edge worked like twisted rope. It keeps the rim from bending.', 52, 4, 260]];
-for (const s of document.querySelectorAll('.c-float-bubble')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-float-bubble')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), ws = [...s.querySelectorAll('.w')], rim = $('.rim path'), ball = $('.ball'), calm = matchMedia('(prefers-reduced-motion:reduce)');
   let on = -1, raf = 0, last = 0, held = null, W = [0, 0], home = [0, 0], R = 132; const b = { x: 0, y: 0, s: 0 }, v = { x: 0, y: 0, s: 0 };
   /* One outline for bubble, neck and the bead that sits on the word. */
@@ -67,5 +68,5 @@ for (const s of document.querySelectorAll('.c-float-bubble')) {
   for (const x of ['pointerup', 'pointercancel']) ball.addEventListener(x, () => { held = null; run(); });
   const fit = () => { if (on < 0) return; place(); if (!raf) { Object.assign(b, { x: home[0], y: home[1], s: 1 }); draw(); } }; ws.forEach((w) => w.setAttribute('aria-expanded', false));
   open(0); Object.assign(b, { x: home[0], y: home[1], s: 1 }); Object.assign(v, { x: 0, y: 0, s: 0 }); draw(); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit);
-}
+})();
 </script>

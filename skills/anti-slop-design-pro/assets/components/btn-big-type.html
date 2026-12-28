@@ -34,7 +34,8 @@ picture: full of texture, so that even a slice of it can be recognised
   <div class="next" inert><img src="pictures/sea-1.webp" alt="Surf running up a beach, seen from straight above"><div><span><h3>In from sunrise to eight</h3><p>Free, all year. Someone watches from ten to six. Sample hours.</p></span><button class="back" type="button">Back to the sand</button></div></div>
 </div></section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-btn-big-type')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-btn-big-type')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), page = $('.page'), word = $('.word'), next = $('.next'), img = next.querySelector('img'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)'); word.innerHTML = [...'Swim'].map((c) => `<b aria-hidden="true">${c}</b>`).join(''); const L = [...word.children].map((el) => ({ el, a: 0, v: 0, to: 0, q: 1, w: 0, qt: 1 })); let raf = 0, last = 0;
   // As wide as the page lets it be, and every letter shows its own piece of the one picture.
   const fit = () => { const W = page.clientWidth, H = page.clientHeight; word.style.fontSize = '100px'; const w = L.reduce((n, l) => n + l.el.offsetWidth - 2, 0); word.style.fontSize = `${Math.min((W - W * .05) / w * 100, H * .92)}px`; const k = Math.max(W / (img.naturalWidth || 960), H / (img.naturalHeight || 539)), iw = (img.naturalWidth || 960) * k, ih = (img.naturalHeight || 539) * k; for (const l of L) { l.el.style.backgroundSize = `${iw}px ${ih}px`; l.el.style.backgroundPosition = `${(W - iw) / 2 - l.el.offsetLeft}px ${(H - ih) / 2 - l.el.offsetTop}px`; } };
@@ -47,5 +48,5 @@ for (const s of document.querySelectorAll('.c-btn-big-type')) {
   word.onclick = (e) => { const r = page.getBoundingClientRect(), key = !e.detail; s.style.setProperty('--x', key ? '50%' : `${e.clientX - r.left}px`); s.style.setProperty('--y', key ? '50%' : `${e.clientY - r.top}px`); open(true, key); };
   back.onclick = (e) => open(false, !e.detail); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.classList.contains('in')) open(false, true); });
   new ResizeObserver(fit).observe(page); img.addEventListener('load', fit); document.fonts?.ready.then(fit);
-}
+})();
 </script>

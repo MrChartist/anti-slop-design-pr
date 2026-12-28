@@ -46,7 +46,8 @@ picture: earth.mp4 (0.8 MB, no sound) and earth.webp before it
 </section>
 <script type="module">
 const PLACE = ['tl', 'tr', 'bl', 'br'], WORDS = ['top left', 'top right', 'bottom left', 'bottom right'];
-for (const s of document.querySelectorAll('.c-float-corner-player')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-float-corner-player')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), win = $('.win'), vid = $('video'), play = $('.play'), seat = $('.seat'), size = $('.size'), live = $('.live'), ports = [...s.querySelectorAll('.port')], calm = matchMedia('(prefers-reduced-motion:reduce)');
   let at = 3, w = 0, x = 0, y = 0, vx = 0, vy = 0, hit = 0, vh = 0, raf = 0, last = 0, held = null, grip = null, out = true; const M = 14;
   const lim = () => [Math.min(208, s.clientWidth - 2 * M), Math.min(s.clientWidth - 2 * M, 520, (s.clientHeight - 2 * M) / .5625 * .82)];
@@ -72,5 +73,5 @@ for (const s of document.querySelectorAll('.c-float-corner-player')) {
   win.addEventListener('keydown', (e) => { if (e.target !== win) return; const k = { ArrowLeft: at & 2, ArrowRight: at | 1, ArrowUp: at & 1, ArrowDown: at | 2 }[e.key]; if (k !== undefined) { e.preventDefault(); go(k, true); } else if (e.key === ' ') { e.preventDefault(); toggle(); } else if ('+=-'.includes(e.key)) { wide(w + (e.key === '-' ? -40 : 40)); [x, y] = spot(at); draw(); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && out && win.contains(document.activeElement)) set(false, true); });
   new ResizeObserver(() => { wide(w || (s.clientWidth > 704 ? 400 : 232)); [x, y] = spot(at); draw(); }).observe(s); face(); time(); if (!calm.matches) new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); if (out) vid.play().catch(() => {}); } }).observe(s);
-}
+})();
 </script>

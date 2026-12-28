@@ -46,7 +46,8 @@ scene: a button shop, a wooden cabinet over a counter
 </div></section>
 <script type="module">
 let ids = 0;
-for (const s of document.querySelectorAll('.c-sec-faq-drawers')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-sec-faq-drawers')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   // question, answer, what lies in the drawer: [colour, holes, millimetres…]
   const Q = [
     ['Can you match the one I lost?', 'Bring one of the others, or the whole coat. If we have no twin, we change all of them, and you keep the old ones.', [['.42 .12 255', 4, 20], ['.93 .02 90', 4, 15], ['.55 .19 28', 2, 23], ['.34 .05 50', 4, 25], ['.76 .14 82', 2, 18], ['.5 .1 160', 4, 15]]],
@@ -91,5 +92,5 @@ for (const s of document.querySelectorAll('.c-sec-faq-drawers')) {
   tray.addEventListener('pointermove', (e) => { if (calm) return; const r = bed.getBoundingClientRect(); hand = { x: e.clientX - r.left, y: e.clientY - r.top }; wake(); }); tray.addEventListener('pointerleave', () => { hand = null; });
   let w0 = 0; new ResizeObserver(() => { const w = bed.clientWidth; if (at >= 0 && w0 && Math.abs(w - w0) > 60) fill(Q[at][2]); w0 = w || w0; }).observe(bed);
   pull(0, true);
-}
+})();
 </script>

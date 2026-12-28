@@ -39,7 +39,8 @@ picture: hand.webp, any straight photograph of a hand with a dark screen; give t
 <script type="module">
 /* Lays a flat box exactly over four corners of a photograph: the one transform that turns a rectangle into any four-sided shape. */
 const lay = (el, w, h, [x0, y0, x1, y1, x2, y2, x3, y3]) => { const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3, d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d; el.style.transform = `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].join()})`; };
-for (const s of document.querySelectorAll('.c-hand')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-hand')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const shot = s.querySelector('.shot'), img = shot.querySelector('img'), app = s.querySelector('.app'), line = s.querySelector('.line'), n = s.querySelector('.n'), AT = [.24, .56, .9], c = shot.dataset.screen.split(' ').map(Number); let bus = 0, t0 = performance.now();
   line.innerHTML = AT.map((t, i) => `<i style="--t:${t}"></i><b style="--t:${t}">${['Old Mill', 'Market', 'Library'][i]}</b>`).join('') + '<i class="bus" style="--t:0"></i>';
   const fit = () => { const W = shot.clientWidth, H = shot.clientHeight, k = Math.max(W / 960, H / 1440), ox = (W - 960 * k) / 2, oy = (H - 1440 * k) * .4; lay(app, 300, 670, c.map((v, i) => v * k + (i % 2 ? oy : ox))); };
@@ -47,5 +48,5 @@ for (const s of document.querySelectorAll('.c-hand')) {
   /* Fourteen seconds stand for a minute, so that waiting is worth it */
   const say = () => { bus = ((performance.now() - t0) / 14000 / 7.2) % 1; line.lastChild.style.setProperty('--t', bus); const at = AT[+s.querySelector(':checked').value], left = (at - bus + 1) % 1 * 7.2; n.textContent = left < .5 ? 'now' : Math.ceil(left); n.nextSibling.hidden = left < .5; n.style.fontSize = left < .5 ? '84px' : ''; };
   let id; const run = (on) => { clearInterval(id); if (on) id = setInterval(say, 1000); }; new IntersectionObserver(([e]) => run(e.isIntersecting && !document.hidden)).observe(s); document.addEventListener('visibilitychange', () => run(!document.hidden)); s.addEventListener('change', say); say();
-}
+})();
 </script>

@@ -38,7 +38,8 @@ const P = PAL.match(/.{6}/g).map((h) => lab(...h.match(/../g).map((x) => parseIn
 const FAM = [['Slate', 262, .035], ['Violet', 298, .085], ['Plum', 335, .07], ['Clay', 50, .06], ['Sand', 82, .035], ['Moss', 135, .06]], T = []; for (let i = 0; i < 8; i++) for (const [n, h, c] of FAM) { const L = .9 - i * .092, C = c * (.45 + Math.sin(Math.min(1, (i + 1) / 6) * Math.PI / 2) * .75), a = h * Math.PI / 180; T.push([`${n} ${i + 1}`, [L, C * Math.cos(a), C * Math.sin(a)]]); }
 const far = (p, q) => Math.hypot((p[0] - q[0]) * .8, (p[1] - q[1]) * 1.9, (p[2] - q[2]) * 1.9);
 const say = ([L, a, b]) => { const c = Math.hypot(a, b), h = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360, d = L > .8 ? 'Pale' : L > .62 ? 'Light' : L > .45 ? 'Medium' : L > .3 ? 'Dark' : 'Very dark'; return `${d} ${c < .018 ? 'grey' : h < 20 || h > 345 ? 'rose' : h < 65 ? 'clay' : h < 105 ? 'sand' : h < 170 ? 'moss' : h < 235 ? 'sea grey' : h < 285 ? 'slate blue' : h < 320 ? 'violet' : 'plum'}`; };
-for (const s of document.querySelectorAll('.c-filter-photo-colour')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-filter-photo-colour')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), ph = $('.ph'), ring = $('.ring'), img = $('img'), calm = matchMedia('(prefers-reduced-motion:reduce)'), at = [.5, .2]; let wide = 1, raf = 0;
   $('ul').innerHTML = T.map(([n, c]) => `<li><button type="button" style="--t:${css(c)}" aria-label="${n}"></button></li>`).join(''); const B = [...s.querySelectorAll('li button')];
   const box = () => { const w = ph.clientWidth, h = ph.clientHeight, k = Math.max(w / 1120, h / 752), iw = 1120 * k, ih = 752 * k; return { w, h, iw, ih, ox: (w - iw) * .6, oy: (h - ih) * .5 }; };
@@ -55,5 +56,5 @@ for (const s of document.querySelectorAll('.c-filter-photo-colour')) {
   B.forEach((b, q) => { b.onclick = () => { const m = box(); let best = 9, x = .5, y = .5; D.forEach((c, i) => { const px = ((i % W + .5) / W * m.iw + m.ox) / m.w, py = ((Math.floor(i / W) + .5) / H * m.ih + m.oy) / m.h; if (px < .06 || px > .94 || py < .06 || py > .94) return; const d = far(c, T[q][1]); if (d < best) { best = d; x = px; y = py; } }); glide(x, y); }; });
   const how = [...s.querySelectorAll('.how button')]; how.forEach((b, i) => { b.onclick = () => { wide = i; how.forEach((o, j) => { o.ariaPressed = String(i === j); }); put(); }; });
   new ResizeObserver(put).observe(ph); put();
-}
+})();
 </script>

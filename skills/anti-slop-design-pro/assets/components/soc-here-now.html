@@ -52,7 +52,8 @@ picture: one in the page they are looking at
 /* name, hue, which piece of the page each starts at, where in it */
 const HERE = [['Runa', 22, 2, .6, .3], ['Otto', 150, 5, .4, .5], ['Pim', 300, 4, .7, .5]], AT = ['the title', 'the soup', 'the bread', 'the tables', 'the doors', 'the picture'];
 const PLAY = [[1, 1, 'Can we stretch to three pots?'], [0, 1, 'If you carry them'], [2, 3, 'I have the chairs'], [0, 4, 'I will be there at six'], [1, 5, 'This is the bowl I meant'], [2, 2, 'Rye for two of them, please']];
-for (const s of document.querySelectorAll('.c-soc-here-now')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-soc-here-now')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), page = $('.page'), who = $('.who'), marks = [...s.querySelectorAll('.a')], form = $('form'), field = $('input'), say = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let follow = null, step = 0, next = 1.6, was = 0, seen = false, tick = 0;
   const all = [...HERE, ['You', 255, 3, .5, .6]].map(([name, h, at, fx, fy], i) => {
     const k = `oklch(from var(--accent) .52 .16 ${h})`, e = document.createElement('div'), b = document.createElement('button'); e.className = 'ptr'; e.style.setProperty('--k', k); e.ariaHidden = 'true'; e.innerHTML = `<svg viewBox="0 0 22 22"><path d="M3 2.500 19 9.800l-7 2-3.200 7z"/></svg><div>${name}<p></p></div>`; page.append(e);
@@ -75,5 +76,5 @@ for (const s of document.querySelectorAll('.c-soc-here-now')) {
   form.onsubmit = (e) => { e.preventDefault(); const t = field.value.trim(); if (!t) { field.focus(); return; } speak(you, t, 7); field.value = ''; say.textContent = `You said “${t}” at ${AT[you.at]}.`; next = Math.max(next, 6); all.slice(0, 2).forEach((o, i) => { o.at = you.at; o.fx = .2 + i * .5; o.fy = i ? .9 : .1; o.wait = 5; }); light(); };
   const spread = (on) => who.classList.toggle('open', on); who.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && spread(true)); who.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !who.contains(document.activeElement) && spread(false)); let first = false; who.addEventListener('pointerdown', (e) => { first = e.pointerType !== 'mouse' && !who.classList.contains('open'); }, true); who.addEventListener('click', (e) => { if (first) { first = false; e.stopPropagation(); spread(true); say.textContent = 'Runa, Otto, Pim and you. Press one to follow.'; } }, true); who.addEventListener('focusin', (e) => e.target.matches(':focus-visible') && spread(true)); who.addEventListener('focusout', (e) => { if (!who.contains(e.relatedTarget)) spread(false); }); who.addEventListener('click', () => spread(true));
   new IntersectionObserver(([e]) => { const on = e.isIntersecting; if (on && !seen) { seen = true; was = performance.now(); requestAnimationFrame(loop); } seen = on; }).observe(s);
-}
+})();
 </script>

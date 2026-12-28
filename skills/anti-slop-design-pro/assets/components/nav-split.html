@@ -47,7 +47,8 @@ picture: your own, wide, one for each place
   </div>
 </div>
 <script type="module">
-for (const s of document.querySelectorAll('.c-nav-split')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-nav-split')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const nav = s.querySelector('nav'), run = s.querySelector('.run'), [A, B] = s.querySelectorAll('.isle'), skin = s.querySelector('.skin'), paths = nav.querySelectorAll('.shade path,.rim>path'), links = [...B.querySelectorAll('a')], leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)');
   let W = 0, a = 0, b = 0, r = 32, x = 0, v = 0, to = 0, t = 0, id = 0; const H = 64;
   /* The outline of both islands. When they are near, a neck grows between the round ends, as between two drops. */
@@ -70,5 +71,5 @@ for (const s of document.querySelectorAll('.c-nav-split')) {
   run.addEventListener('scroll', go, { passive: true });
   nav.addEventListener('click', (e) => { const l = e.target.closest('a'); if (!l) return; e.preventDefault(); run.scrollTo({ top: Math.max(0, links.indexOf(l)) * leaves[0].offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' }); });
   const see = new ResizeObserver(() => { W = nav.offsetWidth; a = A.offsetWidth; b = B.offsetWidth; r = Math.min(H / 2, parseFloat(getComputedStyle(links[0]).borderTopLeftRadius) + 6); go(); draw(); }); for (const e of [nav, A, B]) see.observe(e);
-}
+})();
 </script>

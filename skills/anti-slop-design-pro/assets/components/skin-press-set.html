@@ -37,7 +37,8 @@ scene: a relief worked out dot by dot and lit from the upper left
 /* word, seconds until a dent is gone, how far it gives, what is said */
 const STUFF = [['Quick', .5, .75, 'Rubber is flat again in half a second. Press anywhere.'], ['Soft', 2, 1, 'Foam lets you in and needs two seconds to forget. Press anywhere.'], ['Slow', 8, 1.25, 'Dough keeps your finger for eight seconds. Write something in it.']];
 let own = 0;
-for (const s of document.querySelectorAll('.c-skin-press-set')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-skin-press-set')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const cv = s.querySelector('canvas'), q = cv.getContext('2d'), word = s.querySelector('.word'), say = s.querySelector('p'), R = [...s.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion:reduce)'); own++; for (const r of R) r.name += own; R[1].checked = true;
   let W = 0, H = 0, k = 3, w = 0, h = 0, A, B, D, K, I, at = 1, mix = 1, hands = new Map(), raf = 0, last = 0, seen = false, keys = [0, 1, 0], kd = null, busy = 0; const C = (() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = getComputedStyle(s).color; c.fillRect(0, 0, 1, 1); return c.getImageData(0, 0, 1, 1).data; })();
   /* Any drawing becomes a relief: drawn small, made soft by running over it a few times. */
@@ -58,5 +59,5 @@ for (const s of document.querySelectorAll('.c-skin-press-set')) {
   cv.onpointerdown = (e) => { if (e.button) return; cv.setPointerCapture(e.pointerId); const [x, y] = spot(e); hands.set(e.pointerId, { x, y, ox: x, oy: y, t: 0 }); wake(); }; cv.onpointermove = (e) => { const p = hands.get(e.pointerId); if (p) [p.x, p.y] = spot(e); }; for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, (e) => { const p = hands.get(e.pointerId); if (p && p.t < .12) { p.t = .3; tick(performance.now()); } hands.delete(e.pointerId); wake(); });
   const fit = () => { if (s.clientWidth === W && s.clientHeight === H && w) return; W = s.clientWidth; H = s.clientHeight; k = W < 640 ? 2 : 3; w = Math.ceil(W / k); h = Math.ceil(H / k); cv.width = w; cv.height = h; I = q.createImageData(w, h); D = new Float32Array(w * h); const a = s.getBoundingClientRect(); K = R.map((r) => { const b = r.parentNode.getBoundingClientRect(), y = b.height; return drawn((x) => { x.beginPath(); x.roundRect(b.left - a.left + 6, b.top - a.top + 6, b.width - 12, y - 12, (y - 12) / 2); x.fill(); }, 3, 2); }); A = B = relief(STUFF[at][0]); mix = 1; say.textContent = STUFF[at][3]; tick(performance.now()); };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(s); (document.fonts?.ready || Promise.resolve()).then(() => new ResizeObserver(fit).observe(s));
-}
+})();
 </script>

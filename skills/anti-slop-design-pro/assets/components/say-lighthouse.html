@@ -52,7 +52,8 @@ picture: a headland under a dark sky, sky-3.webp
   <p class="vh" role="status"></p>
 </div></section>
 <script type="module">
-for (const s of document.querySelectorAll('.c-say-lighthouse')) {
+/* It waits until it has a size, so it may start in a closed tab or window. */
+for (const s of document.querySelectorAll('.c-say-lighthouse')) (async () => { if (!s.clientWidth) await new Promise((go) => new ResizeObserver((_, o) => { if (s.clientWidth) { o.disconnect(); go(); } }).observe(s));
   const $ = (q) => s.querySelector(q), box = $('.in'), scale = $('.scale'), at = $('.at'), now = $('.now'), beam = $('.beam'), glow = $('.glow'), house = $('.house'), lamp = $('.lamp'), grad = $('linearGradient'), live = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, MIN = 6e4, HR = 36e5;
   // The work is planned in world time; everything shown is the reader's own.
   const d = new Date(), from = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 1)), to = new Date(+from + 150 * MIN), clock = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), day = (t) => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -77,5 +78,5 @@ for (const s of document.querySelectorAll('.c-say-lighthouse')) {
   $('.cal').onclick = () => { const z = (v) => new Date(v).toISOString().replace(/[-:]|\.\d+/g, ''), l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//notice//EN\r\nBEGIN:VEVENT\r\nUID:work-${+from}\r\nDTSTAMP:${z(Date.now())}\r\nDTSTART:${z(+from)}\r\nDTEND:${z(+to)}\r\nSUMMARY:No payments, planned work\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`], { type: 'text/calendar' })); l.download = 'planned-work.ics'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000); live.textContent = 'A calendar file with these hours is saved.'; };
   $('.ok').onclick = (e) => { const b = e.currentTarget, on = b.textContent === 'Understood'; b.textContent = on ? 'Show it again' : 'Understood'; $('.p').textContent = on ? 'Noted. We will not say it again before the lamp goes out.' : `Night of ${day(+from - 6 * HR)}. We are changing the machine that takes the payments.`; live.textContent = $('.p').textContent; };
   new ResizeObserver(draw).observe(box); if (calm) go(+from - 40 * MIN); else { draw(); new IntersectionObserver(([e], o) => { if (e.isIntersecting && !raf) { o.disconnect(); sweep(); } }, { threshold: .4 }).observe(s); }
-}
+})();
 </script>
