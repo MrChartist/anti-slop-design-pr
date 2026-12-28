@@ -155,7 +155,7 @@ Checked against each assistant's own documentation on 28 December 2026, and the 
 | Compare | `compare a.html b.html --now old.html` | | Two to five versions side by side, live, desktop and phone, to choose from |
 | Tokens | `tokens tailwind tokens.css` | | The same tokens for Tailwind 4, shadcn/ui, or as W3C design tokens for Figma plugins and Style Dictionary |
 | Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro, SwiftUI. `--since origin/main` reports only what a change added; `--as github` puts it beside the code, `--as sarif` in the security tab |
-| Learn | `rules` | `antislop_rules`, `antislop_guide` | 87 rules with why, fix, and when each is fine. Chapters on craft, motion, UX, copy, charts, product and AI interfaces, Apple platforms, React to Flutter, critique |
+| Learn | `rules` | `antislop_rules`, `antislop_guide` | 88 rules with why, fix, and when each is fine. Chapters on craft, motion, UX, copy, charts, product and AI interfaces, Apple platforms, React to Flutter, critique |
 | Remember | `log` | `antislop_log` | Your next page is not dealt what the last one used |
 | Improve | `calibrate`, `lesson` | prompt `improve` | Measures what your current model does by habit and steers away from that |
 

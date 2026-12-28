@@ -2,7 +2,7 @@
 
 # Tells
 
-87 rules. The number after a name is its weight. A page fails when *default* or *costume* weights reach 7, when both together reach 10, or when anything on the floor is broken. Each rule counts once, however often it fires.
+88 rules. The number after a name is its weight. A page fails when *default* or *costume* weights reach 7, when both together reach 10, or when anything on the floor is broken. Each rule counts once, however often it fires.
 
 ## Generated defaults (45)
 
@@ -316,7 +316,7 @@ onTapGesture used as a button. VoiceOver, Switch Control and keyboards cannot te
 - Fix: Button, or .accessibilityAddTraits(.isButton).
 - Fine if: a second gesture beside a real button.
 
-## The anti-slop costume (24)
+## The anti-slop costume (25)
 
 What a model makes when told not to look like AI.
 
@@ -438,6 +438,13 @@ Hairlines over every row and section, facts as label and value. The “honest sp
 
 - Fix: Space first. Rules only inside a table that people scan.
 - Fine if: a datasheet, timetable or price list.
+
+### drawn-sheet (2)
+
+A first view held together by thin lines and hatching, like a printed form. The older format: every part fenced off, nothing nearer than anything else. It reads as paper, not as something that answers.
+
+- Fix: One thing fills the view. What you work with floats over it on glass or a soft plate; space and depth part the rest. See now.md.
+- Fine if: a real document, a timetable, or a brand that is print.
 
 ### kit-brutalism (2)
 

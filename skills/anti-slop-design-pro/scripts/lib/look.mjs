@@ -136,6 +136,14 @@ function measure() {
     }
   }
 
+  // Lines and hatching the first view is drawn with. Lines that hold rows apart in a table or a list have a job, so they are not counted.
+  const sheet = { rules: 0, hatch: 0 };
+  for (const e of boxes) {
+    const s = cs.get(e), b = box.get(e); if (/repeating-linear-gradient\((?:-?45|135|-?60|120)deg/.test(s.backgroundImage)) sheet.hatch++;
+    if (b.y + b.h < 0 || b.y > H || b.w < 8 || e.closest('table,[role=row],[role=table],[role=grid],li,dl,select,input')) continue;
+    const seen = (k) => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none' && rgba(s[`border${k}Color`])[3] > 0.04, [t, r, d, l] = ['Top', 'Right', 'Bottom', 'Left'].map(seen);
+    if (((t || d) && b.w > 160 && !(r && l)) || ((l || r) && b.h > 120 && !(t && d)) || (b.h <= 1.5 && b.h > 0 && b.w > 160 && rgba(s.backgroundColor)[3] > 0.04)) sheet.rules++;
+  }
   const grids = [], pillNav = [], tiers = [];
   const surf = { gradients: [], glow: [], hard: [], orbs: [], stripes: [], glass: 0, radii: {}, hairlines: 0, dots: 0 };
   for (const e of boxes) {
@@ -186,7 +194,7 @@ function measure() {
   const drawn = boxes.concat([...document.querySelectorAll('svg')].filter((e) => cs.has(e) && shown(e))); for (const e of new Set(drawn)) if (/^(?:img|video|canvas|svg)$/i.test(e.tagName) || /url\(/.test(cs.get(e).backgroundImage)) { const b = box.get(e); if (b.w * b.h > 25000) shown2 += b.w * b.h; }
   let vis = 0; for (const e of boxes) if (/^(?:img|video|canvas|picture|svg)$/i.test(e.tagName)) { const b = box.get(e); if (b.y < H && b.w * b.h > 20000) vis += b.w * Math.min(b.h, H - b.y); }
   return {
-    W, H, height: de.scrollHeight, grids, pillNav, tiers, title: document.title, page: rootBg.slice(0, 3), texts, heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === 'H2' ? beside(h) : undefined })), above, trios, kpis, tiles, nested: nested.map(name), plates: plates.length, surf, chrome, unnamed, fields, small, wide, wideBy: de.scrollWidth - W,
+    W, H, height: de.scrollHeight, sheet, grids, pillNav, tiers, title: document.title, page: rootBg.slice(0, 3), texts, heads: heads.map((h) => ({ tag: h.tagName, t: say(h).slice(0, 200), y: box.get(h).y, x: box.get(h).x, s: parseFloat(cs.get(h).fontSize), pic: h.tagName === 'H2' ? beside(h) : undefined })), above, trios, kpis, tiles, nested: nested.map(name), plates: plates.length, surf, chrome, unnamed, fields, small, wide, wideBy: de.scrollWidth - W,
     h1: h1 && { t: say(h1), x: h1b.x, y: h1b.y, w: h1b.w, h: h1b.h, align: cs.get(h1).textAlign, size: parseFloat(cs.get(h1).fontSize), face: face(cs.get(h1)), serif: /(?<!sans-)\bserif\b/.test(cs.get(h1).fontFamily), stack: cs.get(h1).fontFamily, color: rgba(cs.get(h1).color).slice(0, 3),
       odd: [...h1.querySelectorAll('*')].filter((k) => cs.has(k) && say(k) && say(k).length < say(h1).length * 0.7 && (cs.get(k).color !== cs.get(h1).color || cs.get(k).fontStyle !== cs.get(h1).fontStyle || face(cs.get(k)) !== face(cs.get(h1)) || cs.get(k).backgroundImage !== 'none' || rgba(cs.get(k).backgroundColor)[3] > 0.1)).map(say) },
     bodyFace: (() => { const n = {}; for (const t of texts) if (t.size >= 13 && t.size <= 22) n[t.face] = (n[t.face] || 0) + t.chars; return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0]; })(),
@@ -312,6 +320,7 @@ export function judge(m, phone, bare) {
   if (m.nested.length >= 2) hit('nested-cards', list(m.nested), m.nested.length);
   const kpi = m.kpis.find((k) => k.y < m.H * 0.6 && k.n >= 3); if (kpi) hit('kpi-row', kpi.t.join(' / '));
   if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit('ruled-ledger', `${surf.hairlines} hairline rows outside a table`, 1);
+  if (m.sheet.rules >= 7 || m.sheet.hatch >= 3) hit('drawn-sheet', [m.sheet.rules >= 7 && `${m.sheet.rules} lines in the first view, tables and lists not counted`, m.sheet.hatch >= 3 && `${m.sheet.hatch} hatched areas`].filter(Boolean).join(', '), 1);
   if (surf.dots >= 2) hit('status-dot', undefined, surf.dots);
   if (m.chrome) hit('fake-chrome');
   if (m.grids.length) hit('grid-backdrop', list(m.grids), m.grids.length);

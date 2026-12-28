@@ -92,3 +92,8 @@ test('a button that lies under the bar at the bottom of the screen is judged on 
 test('letters with an outline of their own are held against the ground, not against their outline', { skip }, async () => {
   const bad = (await look(fx('stroke'))).findings.filter((f) => f.id === 'low-contrast'); assert.deepEqual(bad.map((f) => f.sample), []);
 });
+
+test('a first view drawn with lines and hatching is named; a table and a list are not', { skip }, async () => {
+  const [a, b] = await Promise.all(['sheet', 'sheet-table'].map((n) => look(fx(n)))); const of = (r) => r.findings.find((f) => f.id === 'drawn-sheet');
+  assert.match(of(a)?.sample || '', /\d+ lines in the first view.*3 hatched areas/); assert.equal(of(b), undefined);
+});

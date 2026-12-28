@@ -23,6 +23,18 @@ Test: cover the words. If the shapes left over are rectangles with a line round 
 
 Three of these done superbly make a page new. All eight done halfway make a demo.
 
+## New and professional
+
+Where money, health, work or law is at stake, new must also look like something people would trust with it. What separates an instrument from a toy:
+
+- **It can be read off, exactly.** A shape made of data has its scale, its units and its value at the end. If the beautiful form hides the figure, change the form.
+- **Few colours, each with one meaning.** Neutral material, one accent, one colour for danger. Sweet colours on round things say game.
+- **A precise typeface,** figures of equal width, decimals under each other. Round friendly letters belong to a snack.
+- **Still until something changes.** Then short and damped. Nothing wobbles, bobs or bounces to be noticed.
+- **Everything the job needs is at rest on the screen:** for a trader price, entry, stop and size. The spectacle never replaces them.
+- **Named by the act:** “New position”, not “Pull up to open”. Before anything that cannot be undone, the page says what it will cost.
+- **Nothing runs through words or numbers,** and no smudge behind them to rescue them.
+
 ## How to get there
 
 - Before drawing: what could this never have been on paper, or on the web ten years ago? Build that part first.

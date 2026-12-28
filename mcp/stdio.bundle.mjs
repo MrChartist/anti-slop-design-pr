@@ -1847,6 +1847,7 @@ var init_rules = __esm({
       R("footer-signoff", "costume", 1, "both", "copy", "\u201CMade with care in \u2026\u201D", "A closing line for a page that already closed.", "End on the last useful thing.", "where it is made is the product", ["taste-skill"]),
       R("paper-grain", "costume", 2, "both", "surface", "Noise, grain or paper texture over the page", "Fakes a material.", "A real photograph of the material, or a flat surface.", "printed or analogue subject", ["no-slop-design", "impeccable", "design-anti-slop"]),
       R("ruled-ledger", "costume", 2, "render", "structure", "Hairlines over every row and section, facts as label and value", "The \u201Chonest spec sheet\u201D used as a layout for everything.", "Space first. Rules only inside a table that people scan.", "a datasheet, timetable or price list", ["anthropic", "no-slop-design", "hallmark"]),
+      R("drawn-sheet", "costume", 2, "render", "structure", "A first view held together by thin lines and hatching, like a printed form", "The older format: every part fenced off, nothing nearer than anything else. It reads as paper, not as something that answers.", "One thing fills the view. What you work with floats over it on glass or a soft plate; space and depth part the rest. See now.md.", "a real document, a timetable, or a brand that is print", ["on-purpose"]),
       R("kit-brutalism", "costume", 2, "both", "surface", "Thick black borders and hard offset shadows", "A personality from a kit.", "If the subject is loud, let scale and colour be loud.", "the brief names it, or a counter-culture subject with a point of view", ["impeccable", "no-slop-design", "hallmark"]),
       R("status-dot", "costume", 1, "both", "surface", "A small coloured dot before a label", "Pretends something is live.", "Remove it, or connect it to a real state and name the state.", "a real status", ["hallmark", "no-slop-design", "no-slop-ui"]),
       // ---- floor
@@ -2652,6 +2653,14 @@ function measure() {
       if (next) tiles.push(say(next).slice(0, 30));
     }
   }
+  const sheet2 = { rules: 0, hatch: 0 };
+  for (const e of boxes) {
+    const s = cs.get(e), b = box2.get(e);
+    if (/repeating-linear-gradient\((?:-?45|135|-?60|120)deg/.test(s.backgroundImage)) sheet2.hatch++;
+    if (b.y + b.h < 0 || b.y > H2 || b.w < 8 || e.closest("table,[role=row],[role=table],[role=grid],li,dl,select,input")) continue;
+    const seen = (k2) => parseFloat(s[`border${k2}Width`]) > 0 && s[`border${k2}Style`] !== "none" && rgba(s[`border${k2}Color`])[3] > 0.04, [t2, r, d, l] = ["Top", "Right", "Bottom", "Left"].map(seen);
+    if ((t2 || d) && b.w > 160 && !(r && l) || (l || r) && b.h > 120 && !(t2 && d) || b.h <= 1.5 && b.h > 0 && b.w > 160 && rgba(s.backgroundColor)[3] > 0.04) sheet2.rules++;
+  }
   const grids = [], pillNav = [], tiers = [];
   const surf = { gradients: [], glow: [], hard: [], orbs: [], stripes: [], glass: 0, radii: {}, hairlines: 0, dots: 0 };
   for (const e of boxes) {
@@ -2771,6 +2780,7 @@ function measure() {
     W,
     H: H2,
     height: de.scrollHeight,
+    sheet: sheet2,
     grids,
     pillNav,
     tiers,
@@ -2991,6 +3001,7 @@ function judge(m, phone, bare3) {
   const kpi = m.kpis.find((k2) => k2.y < m.H * 0.6 && k2.n >= 3);
   if (kpi) hit("kpi-row", kpi.t.join(" / "));
   if (surf.hairlines >= 14 && surf.hairlines > m.sample * 0.05) hit("ruled-ledger", `${surf.hairlines} hairline rows outside a table`, 1);
+  if (m.sheet.rules >= 7 || m.sheet.hatch >= 3) hit("drawn-sheet", [m.sheet.rules >= 7 && `${m.sheet.rules} lines in the first view, tables and lists not counted`, m.sheet.hatch >= 3 && `${m.sheet.hatch} hatched areas`].filter(Boolean).join(", "), 1);
   if (surf.dots >= 2) hit("status-dot", void 0, surf.dots);
   if (m.chrome) hit("fake-chrome");
   if (m.grids.length) hit("grid-backdrop", list2(m.grids), m.grids.length);
