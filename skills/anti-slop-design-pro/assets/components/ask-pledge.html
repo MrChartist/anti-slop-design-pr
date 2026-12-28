@@ -1,0 +1,88 @@
+<!--
+id: ask-pledge
+title: A long table of lights, one for each person who promised
+use: a promise people make together, where the number is real: a petition, a pledge, a vigil
+not: money, or a number you would round up; every light must be somebody
+motion: the flames move a little; yours catches where you put it and its light runs out over the table; for reduced motion they stand still
+keys: Tab to the candle, arrows move it over the table, Enter lights it
+scene: a dark table seen from its end, drawn
+-->
+<style>
+.c-ask-pledge{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ask-pledge *{box-sizing:border-box}.c-ask-pledge [hidden]{display:none!important}
+.c-ask-pledge h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-pledge p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ask-pledge .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-ask-pledge .go:active{scale:.965;box-shadow:var(--dim-down)}
+.c-ask-pledge .alt{all:unset;box-sizing:border-box;display:inline-grid;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-ask-pledge :is(.go,.alt):focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px;border-radius:min(var(--radius-control),99px)}
+.c-ask-pledge .in{height:33rem;color:#fff;background:radial-gradient(70% 60% at 62% 40%,oklch(from var(--accent) .2 .035 55),#0000),oklch(from var(--accent) .1 .012 50)}
+.c-ask-pledge canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.c-ask-pledge .say{position:absolute;z-index:2;left:clamp(20px,4.4cqi,48px);top:clamp(24px,4.2cqi,46px);display:grid;gap:14px;max-width:min(25rem,86%);pointer-events:none}
+.c-ask-pledge .say p{color:rgb(255 255 255/.8);font-size:1.0625rem}.c-ask-pledge .say b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+/* The candle in your hand: a real button that sits where it would be lit. */
+.c-ask-pledge .mine{all:unset;position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:64px;height:64px;margin:-46px 0 0 -32px;border-radius:50%;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.c-ask-pledge .mine::before{content:"";width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 7px rgb(255 255 255/.18);transition:scale .4s var(--spring)}
+.c-ask-pledge .mine span{position:absolute;top:100%;left:50%;translate:-50% -4px;padding:7px 14px 8px;border-radius:99px;background:#fff;color:oklch(from var(--accent) .2 .03 50);font-weight:600;white-space:nowrap;box-shadow:0 8px 18px rgb(0 0 0/.6)}
+.c-ask-pledge .mine:focus-visible{outline:3px solid #fff;outline-offset:4px}@media (hover:hover){.c-ask-pledge .mine:hover::before{scale:1.12}}
+.c-ask-pledge .lit .mine span{background:rgb(0 0 0/.55);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.3)}
+.c-ask-pledge .back{position:absolute;z-index:3;right:clamp(20px,4.4cqi,48px);top:clamp(20px,4cqi,42px)}
+@container (max-width:44rem){.c-ask-pledge .in{height:35rem}.c-ask-pledge .back{top:auto;right:auto;left:20px;bottom:10px}}
+@media (prefers-reduced-motion:reduce){.c-ask-pledge *,.c-ask-pledge ::before,.c-ask-pledge ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ask-pledge" aria-labelledby="ask-pledge-h" data-people="211"><div class="in">
+  <canvas aria-hidden="true"></canvas>
+  <div class="say"><h2 id="ask-pledge-h">Fridays without the car</h2><p role="status"></p></div>
+  <button class="mine" type="button"><span></span></button>
+  <button class="alt back" type="button" hidden>Take my light back</button>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ask-pledge')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), cv = $('canvas'), c = cv.getContext('2d'), b = $('.mine'), tag = b.firstElementChild, say = $('[role=status]'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, n = +s.dataset.people || 0;
+  let W = 1, H = 1, me = { u: .16, v: .17 }, lit = 0, seen = true, seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  // Places on the table: u across, v away from us. Laid in rows with a hand's unevenness, and the place in front of you left free.
+  const rows = Math.ceil(Math.sqrt(n * 3.4)), spots = [], per = n / rows;
+  for (let r = 0, k = 0; r < rows; r++) for (const end = Math.round((r + 1) * per), m = end - k, k0 = k; k < end; k++) spots.push({ u: ((k - k0 + .5) / m * 2 - 1) * .86 + (rnd() - .5) * .2, v: (r + .5) / rows + (rnd() - .5) * .018, f: rnd() * 9 });
+  spots.sort((a, z) => z.v - a.v);
+  // The others move up a little, so that there is always room where you hold yours.
+  const room = (p) => { const x = p.u - me.u, y = (p.v - me.v) * 3.2, d = Math.hypot(x, y) || .01, k = d < .42 ? (.42 - d) * .62 / d : 0; return k ? { u: p.u + x * k, v: p.v + y * k / 3.2 } : p; };
+  const lens = () => { const small = W < 704; return small ? { x: W * .52, x2: W * .2, y: H * .4, h: H * .54, w: W * .62 } : { x: W * .58, x2: W * .16, y: H * .24, h: H * .66, w: W * .56 }; };
+  const at = ({ u, v }) => { const l = lens(), z = 1 + v * 5.5; return { x: l.x + l.x2 * (1 - 1 / z) + u * l.w / z, y: l.y + l.h / z, k: 1 / z * (W < 704 ? .8 : 1) }; };
+  const from = (x, y) => { const l = lens(), z = l.h / Math.max(1, y - l.y), u = (x - l.x - l.x2 * (1 - 1 / z)) * z / l.w, v = (z - 1) / 5.5; return { u, v }; };
+  const hue = (l, ch, h, a = 1) => `oklch(${l} ${ch} ${h}/${a})`;
+  // One glow and one glass, drawn once and stamped for everybody.
+  const make = (w, h, f) => { const k = document.createElement('canvas'); k.width = w; k.height = h; f(k.getContext('2d')); return k; };
+  const glow = make(256, 256, (g) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, hue(.9, .12, 75, .8)); r.addColorStop(.12, hue(.82, .11, 68, .4)); r.addColorStop(.4, hue(.65, .11, 55, .12)); r.addColorStop(1, hue(.5, .15, 45, 0)); g.fillStyle = r; g.fillRect(0, 0, 256, 256); });
+  const cup = (on) => make(120, 150, (g) => {
+    const wall = g.createLinearGradient(20, 0, 100, 0); wall.addColorStop(0, hue(.72, on ? .15 : .01, 55, on ? .95 : .5)); wall.addColorStop(.3, hue(on ? .93 : .5, on ? .11 : .01, 78, on ? .95 : .35)); wall.addColorStop(1, hue(on ? .6 : .3, on ? .16 : .01, 45, on ? .95 : .6));
+    g.fillStyle = wall; g.beginPath(); g.moveTo(22, 72); g.lineTo(29, 132); g.ellipse(60, 132, 31, 9, 0, Math.PI, 0, true); g.lineTo(98, 72); g.closePath(); g.fill();
+    g.fillStyle = hue(on ? .97 : .8, on ? .06 : .012, 85); g.beginPath(); g.ellipse(60, 84, 33, 9.5, 0, 0, 7); g.fill(); g.strokeStyle = 'rgb(255 255 255/.75)'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(60, 72, 38, 11, 0, 0, 7); g.stroke();
+    if (!on) { g.strokeStyle = 'rgb(0 0 0/.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(60, 84); g.lineTo(61, 70); g.stroke(); }
+  });
+  const full = cup(true), empty = cup(false), flame = make(60, 120, (g) => { const r = g.createRadialGradient(30, 84, 2, 30, 66, 52); r.addColorStop(0, '#fff'); r.addColorStop(.5, hue(.95, .12, 90)); r.addColorStop(1, hue(.75, .18, 55, 0)); g.fillStyle = r; g.beginPath(); g.moveTo(30, 4); g.bezierCurveTo(56, 58, 54, 104, 30, 108); g.bezierCurveTo(6, 104, 4, 58, 30, 4); g.fill(); });
+  const light = (p, t, on, f, big = 1) => {
+    const { x, y, k } = at(p), w = 78 * k * big; if (on > 0) { const fl = calm ? 1 : 1 + .1 * Math.sin(t / 130 + f * 7) * Math.sin(t / 310 + f * 3); c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, .1 + k * .62) * (W < 704 ? .55 : .85) * on * fl; const g = 300 * k * big * (.3 + .7 * on); c.drawImage(glow, x - g, y - g * .32, g * 2, g * .64); c.drawImage(glow, x - g * .42, y - w - g * .42, g * .84, g * .84); }
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.drawImage(on > 0 ? full : empty, x - w / 2, y - w * 1.12, w, w * 1.25); if (on > 0) { const h = w * .92 * on * (calm ? 1 : 1 + .06 * Math.sin(t / 90 + f * 5)); c.drawImage(flame, x - h * .23, y - w * .42 - h, h * .46, h); }
+  };
+  const draw = (t = 0) => {
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, W, H);
+    const a = [at({ u: -1, v: -.03 }), at({ u: 1, v: -.03 }), at({ u: 1, v: 1.02 }), at({ u: -1, v: 1.02 })], g = c.createLinearGradient(0, a[2].y, 0, a[0].y); g.addColorStop(0, hue(.3, .055, 52)); g.addColorStop(.5, hue(.22, .04, 48)); g.addColorStop(1, hue(.15, .022, 45)); c.fillStyle = g; c.beginPath(); a.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p.x, p.y)); c.fill();
+    c.strokeStyle = 'rgb(0 0 0/.4)'; c.lineWidth = 1.5; for (const u of [-.5, 0, .5]) { const p = at({ u, v: -.03 }), q = at({ u, v: 1.02 }); c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); }
+    c.strokeStyle = hue(.6, .08, 65, .5); c.beginPath(); c.moveTo(a[0].x, a[0].y); c.lineTo(a[1].x, a[1].y); c.stroke();
+    let put = false; const mine = () => { put = true; light(me, t, lit, 4, 1.12); }; for (const p of spots) { if (!put && p.v < me.v) mine(); light(room(p), t, 1, p.f); } if (!put) mine();
+  };
+  const place = () => { const p = at(me); b.style.transform = `translate(${p.x}px,${p.y - 22 * p.k}px)`; };
+  const words = () => { const m = n + (lit ? 1 : 0); s.querySelector('.in').classList.toggle('lit', !!lit); say.innerHTML = lit ? `<b>${m} lights are on the table</b>, and the one with the ring is yours. See you on foot on Friday.` : `<b>${m} people have each put a light on the table</b> and leave the car at home on Fridays. There is room for yours.`; tag.textContent = lit ? 'Yours' : 'Light mine here'; b.setAttribute('aria-label', lit ? `Your light, one of ${m}` : 'Light mine here'); back.hidden = !lit; };
+  const free = (p) => { me = { u: Math.min(.9, Math.max(-.9, p.u)), v: Math.min(.55, Math.max(.0, p.v)) }; place(); draw(performance.now()); };
+  const go = () => { if (lit) return; if (calm) { lit = 1; words(); return draw(); } lit = .01; words(); const t0 = performance.now(), up = (t) => { if (!lit) return; lit = Math.min(1, Math.max(.01, (t - t0) / 480)); if (lit < 1) requestAnimationFrame(up); }; requestAnimationFrame(up); };
+  let held = false, moved = false; b.onpointerdown = (e) => { if (lit || e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); held = true; moved = false; b.setPointerCapture(e.pointerId); };
+  b.onpointermove = (e) => { if (!held) return; const r = box.getBoundingClientRect(); if (Math.abs(e.movementX) + Math.abs(e.movementY) > 1) moved = true; if (moved) free(from(e.clientX - r.left, e.clientY - r.top + 10)); };
+  b.onpointerup = b.onpointercancel = () => { held = false; }; b.onclick = go;
+  b.onkeydown = (e) => { const d = { ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, .03], ArrowDown: [0, -.03] }[e.key]; if (d && !lit) { e.preventDefault(); free({ u: me.u + d[0], v: me.v + d[1] }); } };
+  cv.onclick = (e) => { if (lit) return; const r = box.getBoundingClientRect(), p = from(e.clientX - r.left, e.clientY - r.top + 8); if (Math.abs(p.u) > 1 || p.v < -.04 || p.v > .7 || e.clientY - r.top < lens().y) return; free(p); go(); };
+  back.onclick = () => { lit = 0; words(); draw(); b.focus({ preventScroll: true }); };
+  new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio); W = box.clientWidth; H = box.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); place(); draw(); }).observe(box);
+  words(); new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(s);
+  if (!calm) { let last = 0; const run = (t) => { if (!s.isConnected) return; if (seen && t - last > 45) { last = t; draw(t); } requestAnimationFrame(run); }; requestAnimationFrame(run); }
+}
+</script>

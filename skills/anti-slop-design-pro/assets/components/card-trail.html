@@ -1,0 +1,73 @@
+<!--
+id: card-trail
+title: A walk cut out of paper; run along the ridge and see where you are
+use: one route with ups and downs: a walk, a ride, a stage of a race
+not: finding the way; that needs a map
+motion: the flag runs along the line with the hand, the paper layers move by their depth, and the view changes where the land does
+keys: Tab to the flag, arrows walk a hundred metres, Page Up and Page Down a kilometre, Home and End
+scene: layers of rust and plum paper before the real view
+picture: one view for each part of the way
+-->
+<style>
+.c-card-trail{position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:oklch(from var(--accent) .3 .06 30);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.c-card-trail::before{content:"";display:block;height:37rem}
+.c-card-trail .view{position:absolute;inset:0 -4% 22%;translate:calc((.5 - var(--x,0))*6%) 0}
+.c-card-trail .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.04;transition:opacity .45s,scale .5s var(--ease-out)}
+.c-card-trail .view .on{opacity:1;scale:1}
+.c-card-trail .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.12) 46%,#0000)}
+.c-card-trail>svg{position:absolute;left:-3%;bottom:0;width:106%;height:100%;overflow:visible;pointer-events:none}
+.c-card-trail .leaf{filter:drop-shadow(0 -1.5px 0 rgb(255 255 255/.36)) drop-shadow(0 -8px 9px rgb(0 0 0/.36));translate:calc((.5 - var(--x,0))*var(--z)) 0}
+.c-card-trail .line{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:none}
+.c-card-trail .line .all{stroke:rgb(255 255 255/.5);stroke-dasharray:.1 8;stroke-width:3}
+.c-card-trail .flag{all:unset;position:absolute;left:0;top:0;width:64px;height:84px;margin:-72px 0 0 -32px;transform:translate(calc(var(--fx,0)*1px),calc(var(--fy,0)*1px));cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.c-card-trail .flag:active{cursor:grabbing}
+.c-card-trail .flag svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 4px rgb(0 0 0/.4))}
+.c-card-trail .flag path+path{transform-origin:32px 20px;transform:skewY(calc(var(--lean,0)*1deg))}
+.c-card-trail .say{position:absolute;left:clamp(22px,4.6cqi,52px);right:clamp(22px,4.6cqi,52px);top:2.3rem;display:flex;justify-content:space-between;gap:24px;text-shadow:0 1px 18px rgb(0 0 0/.45);pointer-events:none}
+.c-card-trail .big{display:block;font:var(--display-weight) clamp(4.8rem,12.6cqi,8.6rem)/.86 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.c-card-trail .big small{font-size:.36em;letter-spacing:-.02em;margin-left:.12em}
+.c-card-trail h2{margin:0;font:var(--display-weight) clamp(1.5rem,3.2cqi,2.1rem)/1.1 var(--font-display);letter-spacing:var(--display-tracking);text-align:right}
+.c-card-trail p{margin:.5rem 0 0;font-weight:600;font-size:1rem;line-height:1.45;text-align:right;font-variant-numeric:tabular-nums}
+.c-card-trail .km{position:absolute;inset:auto 0 1.15rem;height:1.2rem;font-weight:600;font-size:.8125rem;color:rgb(255 255 255/.86);pointer-events:none}
+.c-card-trail .km span{position:absolute;translate:-50% 0;white-space:nowrap}.c-card-trail .km span:first-child{translate:max(-50%,-6px) 0}.c-card-trail .km span:last-child{translate:-76% 0}
+.c-card-trail .flag:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}
+@container (max-width:44rem){.c-card-trail::before{height:41rem}.c-card-trail .say{display:block;top:1.5rem}.c-card-trail :is(h2,p){text-align:left}.c-card-trail h2{margin-top:.9rem}.c-card-trail p{margin-top:.2rem}}
+@media (forced-colors:active){.c-card-trail .flag{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-trail .view img{transition:none}}
+</style>
+<section class="c-card-trail" aria-labelledby="card-trail-h">
+  <div class="view"><img src="pictures/place-17.webp" alt="A road winding through a brown valley to the sea"><img src="pictures/place-23.webp" alt="Autumn trees with cloud between them"><img src="pictures/place-4.webp" alt="Hills standing out of low fog"><img src="pictures/place-3.webp" alt="A turquoise lake among firs, from above"></div>
+  <div class="say"><span class="big" aria-hidden="true"></span><div><h2 id="card-trail-h"></h2><p></p></div></div>
+  <div class="km" aria-hidden="true"></div>
+  <button class="flag" type="button" role="slider" aria-label="Where you are on the walk" aria-valuemin="0"><svg viewBox="0 0 64 84" aria-hidden="true"><path d="M32 72V14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M33 13c8-5 13 4 25-1v20c-12 5-17-4-25 1Z" fill="oklch(from var(--accent) .66 .21 30)" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><circle cx="32" cy="72" r="8" fill="#fff"/><circle cx="32" cy="72" r="3.500" fill="oklch(from var(--accent) .5 .19 28)"/></svg></button>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-trail')) {
+  // Height in metres at every kilometre, and where the land changes. Everything shown is worked out from these.
+  const H = [180, 205, 290, 430, 515, 480, 620, 790, 905, 850, 690, 540, 455, 400], PART = [[0, 'The valley road'], [3, 'Into the wood'], [6.5, 'Over the cloud'], [10, 'Down to the lake']], KM = H.length - 1, TOP = 1000;
+  const $ = (q) => s.querySelector(q), flag = $('.flag'), big = $('.big'), h = $('h2'), p = $('p'), views = [...s.querySelectorAll('.view img')], NS = 'http://www.w3.org/2000/svg';
+  // a smooth line through the points, so the land has no corners
+  const high = (k) => { k = Math.max(0, Math.min(KM, k)); const i = Math.min(KM - 1, k | 0), t = k - i, g = (n) => H[Math.max(0, Math.min(KM, n))], a = g(i), b = g(i + 1), m = (b - g(i - 1)) / 2, n = (g(i + 2) - a) / 2; return (2 * t ** 3 - 3 * t * t + 1) * a + (t ** 3 - 2 * t * t + t) * m + (3 * t * t - 2 * t ** 3) * b + (t ** 3 - t * t) * n; };
+  const up = (k) => { let n = 0; for (let i = 0; i < k * 10 - 1e-6; i++) n += Math.max(0, high(Math.min(k, (i + 1) / 10)) - high(i / 10)); return n; };
+  const LEAF = Array.from({ length: 6 }, (_, i) => { const v = document.createElementNS(NS, 'svg'), e = document.createElementNS(NS, 'path'); v.classList.add('leaf'); v.setAttribute('aria-hidden', 'true'); v.style.setProperty('--z', `${i * i * 5}px`); e.setAttribute('fill', `oklch(from var(--accent) ${[.74, .64, .54, .44, .35, .26][i]} ${[.12, .14, .145, .125, .1, .075][i]} ${[66, 48, 34, 22, 10, 0][i]})`); v.append(e); s.insertBefore(v, $('.km')); if (!i) { const l = document.createElementNS(NS, 'svg'); l.classList.add('line'); l.style.cssText = 'left:0;width:100%'; l.innerHTML = '<path class="all"/><path class="gone"/>'; v.after(l); v.style.setProperty('--z', '0px'); } return e; });
+  const line = s.querySelectorAll('.line path'); let k = -1, W, T, grab, part = -1;
+  const X = (n) => W * (.05 + .9 * n / KM), Y = (n) => T * (W < 700 ? .84 : .86) - n / TOP * T * (W < 700 ? .4 : .47);
+  const path = (a, b) => { const o = []; for (let i = a; i < b; i += .1) o.push(`${X(i).toFixed(1)} ${Y(high(i)).toFixed(1)}`); o.push(`${X(b).toFixed(1)} ${Y(high(b)).toFixed(1)}`); return `M${o.join('L')}`; };
+  const draw = () => { W = s.clientWidth; T = s.clientHeight; const off = W * .03;
+    LEAF.forEach((e, i) => { const P = []; for (let x = -20; x <= W * 1.06 + 20; x += 10) { const n = ((x - off) / W - .05) / .9 * KM; let a = 0; for (let j = -3; j <= 3; j++) a += high(n + j * i * .16 + i * .22); P.push(`${x} ${(Y(a / 7 * (1 - i * .075)) + i * T * .035).toFixed(1)}`); } e.setAttribute('d', `M${P.join('L')}V${T + 20}H-20Z`); });
+    line[0].setAttribute('d', path(0, KM)); $('.km').innerHTML = [0, 3, 6, 9, 13].map((n) => `<span style="left:${X(n)}px">${n || 'Start'}${n ? ' km' : ''}</span>`).join(''); const was = k; k = -1; set(was < 0 ? 3.4 : was); };
+  const set = (n) => {
+    n = Math.max(0, Math.min(KM, Math.round(n * 10) / 10)); if (n === k) return; k = n; const m = Math.round(high(k)), a = Math.round(up(k) / 5) * 5, min = Math.round((k * 12 + a / 10) / 5) * 5, t = min < 60 ? `${min} min` : `${min / 60 | 0} h ${String(min % 60).padStart(2, '0')}`; // five kilometres an hour, and one more for every 600 metres up
+    let i = PART.length - 1; while (PART[i][0] > k) i--; if (i !== part) { part = i; h.textContent = PART[i][1]; views.forEach((v, j) => { v.classList.toggle('on', j === i); v.ariaHidden = String(j !== i); }); }
+    big.innerHTML = `${m}<small>m</small>`; p.innerHTML = k ? `${k.toFixed(1)} km, ${t} from the gate<br>${a} m of climbing behind you` : `${KM} km to go<br>${Math.round(up(KM) / 5) * 5} m of climbing in all`;
+    line[1].setAttribute('d', path(0, Math.max(.01, k))); for (const [n, v] of Object.entries({ x: k / KM, fx: X(k), fy: Y(high(k)), lean: (high(k + .3) - high(k - .3)) * -.08 })) s.style.setProperty(`--${n}`, v.toFixed(3));
+    flag.ariaValueNow = k; flag.ariaValueText = `${k.toFixed(1)} kilometres, ${m} metres up. ${PART[i][1]}`;
+  };
+  flag.ariaValueMax = KM;
+  s.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); flag.focus({ preventScroll: true, focusVisible: false }); s.setPointerCapture(e.pointerId); const x = e.clientX - s.getBoundingClientRect().left; grab = { d: e.target.closest('.flag') ? x - X(k) : 0, y: e.clientY }; if (e.pointerType === 'mouse' || e.target.closest('.flag')) set(((x - grab.d) / W - .05) / .9 * KM); });
+  s.addEventListener('pointermove', (e) => { if (grab) set(((e.clientX - s.getBoundingClientRect().left - grab.d) / W - .05) / .9 * KM); });
+  for (const t of ['pointerup', 'pointercancel']) s.addEventListener(t, () => { grab = undefined; });
+  flag.onkeydown = (e) => { const n = { ArrowRight: k + .1, ArrowUp: k + .1, ArrowLeft: k - .1, ArrowDown: k - .1, PageUp: k + 1, PageDown: k - 1, Home: 0, End: KM }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); };
+  new ResizeObserver(draw).observe(s);
+}
+</script>

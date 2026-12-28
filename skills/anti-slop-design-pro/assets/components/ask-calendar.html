@@ -1,0 +1,73 @@
+<!--
+id: ask-calendar
+title: A tear-off calendar that shows the next free day
+use: one kind of visit with a free hour on most days: a repair, a fitting, a lesson, a haircut
+not: many hours a day to choose from; use the slot picker
+motion: a day torn off swings from its binding and falls; the ring is drawn round the day you keep
+keys: the two buttons, or arrows on the block: right tears one off, left puts it back
+picture: made-8.webp, a bicycle against a white wall; the block hangs on that wall
+-->
+<style>
+.c-ask-calendar{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ask-calendar *{box-sizing:border-box}.c-ask-calendar [hidden]{display:none!important}
+.c-ask-calendar h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-calendar p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ask-calendar .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-ask-calendar .go:active{scale:.965;box-shadow:var(--dim-down)}
+.c-ask-calendar .alt{all:unset;box-sizing:border-box;display:inline-grid;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-ask-calendar :is(.go,.alt):focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px;border-radius:min(var(--radius-control),99px)}
+.c-ask-calendar .in{min-height:34rem;padding:clamp(24px,4cqi,44px);color:oklch(from var(--accent) .25 .03 262);background:linear-gradient(105deg,oklch(from var(--accent) .955 .004 280),oklch(from var(--accent) .9 .008 280))}
+.c-ask-calendar .bike{position:absolute;right:0;bottom:0;width:72%;height:92%;object-fit:cover;object-position:50% 100%;mask:linear-gradient(#0000 85.5%,#000 86.2%) add,linear-gradient(90deg,#0000,#000 34%) intersect,linear-gradient(#0000,#000 26%)}
+/* The same floor, turned round, runs on under the calendar. */
+.c-ask-calendar .floor{right:72%;width:108%;object-fit:fill;mask:linear-gradient(#0000 85.5%,#000 86.2%);transform:scaleX(-1)}
+.c-ask-calendar .cal{position:relative;width:16.5rem;height:19rem;margin-top:10px;outline:0;perspective:1200px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* The block: a hundred leaves, a tin binding, one nail. */
+.c-ask-calendar .pad{position:absolute;inset:1.1rem 0 0;border-radius:3px;background:repeating-linear-gradient(#fff 0 1px,oklch(from var(--accent) .82 .008 270) 1px 2.5px);box-shadow:0 0 0 .5px rgb(0 0 0/.12),-3px 5px 4px rgb(20 20 50/.16),-16px 26px 34px -4px rgb(20 20 50/.34)}
+.c-ask-calendar .leaf{position:absolute;inset:1.1rem 0 9px;display:grid;grid-template-rows:auto 1fr auto;padding:1.9rem 1.1rem .9rem;border-radius:2px;background:linear-gradient(rgb(0 0 0/.1),#0000 2.2rem),linear-gradient(115deg,#fff,oklch(from var(--accent) .965 .004 90));box-shadow:0 1px 0 rgb(0 0 0/.18),0 2px 3px rgb(0 0 0/.08);text-align:center;font-weight:600;transform-origin:50% 0;cursor:grab}
+.c-ask-calendar .leaf span:first-child{color:oklch(from var(--accent) .52 .2 27);font-size:1.125rem}.c-ask-calendar .leaf b{position:relative;align-self:center;font:var(--display-weight) 9.4rem/.8 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);font-variant-numeric:lining-nums}
+.c-ask-calendar .leaf span:last-child{font-size:1.0625rem}
+.c-ask-calendar .leaf svg{position:absolute;inset:-18% -16%;width:132%;height:136%;overflow:visible;fill:none;stroke:oklch(from var(--accent) .55 .21 27);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;pointer-events:none}.c-ask-calendar .kept .leaf svg{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s ease-out}
+.c-ask-calendar .bind{position:absolute;inset:0 -3px auto;height:2.1rem;border-radius:4px 4px 2px 2px;background:linear-gradient(rgb(255 255 255/.35),#0000 30%,rgb(0 0 0/.2)),oklch(from var(--accent) .52 .2 27);box-shadow:0 2px 3px rgb(0 0 0/.3)}
+.c-ask-calendar .bind::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff,oklch(from var(--accent) .7 .01 260) 40%,oklch(from var(--accent) .35 .01 260));box-shadow:-1px 3px 3px rgb(0 0 0/.45)}
+.c-ask-calendar .cal:focus-visible{outline:3px solid oklch(from var(--accent) .25 .03 262);outline-offset:8px;border-radius:6px}
+.c-ask-calendar .off{pointer-events:none;animation:c-ask-calendar-off .52s cubic-bezier(.45,.05,.8,.6) forwards}@keyframes c-ask-calendar-off{35%{transform:rotateX(22deg) rotate(-4deg) translate(-6px,10px)}to{transform:rotateX(-20deg) rotate(-17deg) translate(-70px,30rem);opacity:.9}}
+.c-ask-calendar .on-it{animation:c-ask-calendar-on .34s var(--ease-out)}@keyframes c-ask-calendar-on{from{transform:translateY(-1.4rem) rotateX(50deg);opacity:0}}
+.c-ask-calendar .say{position:relative;z-index:2;display:grid;gap:12px;justify-items:start}.c-ask-calendar .say p{font-size:1.0625rem;max-width:22em;min-height:2.9em}
+.c-ask-calendar .do{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.c-ask-calendar .go{--go:oklch(from var(--accent) .27 .035 262);--on:#fff}
+@container (min-width:44rem){.c-ask-calendar .in{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5cqi,60px);height:34rem}.c-ask-calendar .cal{scale:1.08;transform-origin:0 0}.c-ask-calendar .say{align-content:start;padding-left:24px}.c-ask-calendar .say p{max-width:17.5em}.c-ask-calendar h2{max-width:none;white-space:nowrap}.c-ask-calendar .do{position:absolute;left:calc(-16.5rem - clamp(28px,5cqi,60px) + 1px);top:23.4rem}}
+@container (max-width:44rem){.c-ask-calendar .in{display:grid;gap:18px;padding-bottom:17rem}.c-ask-calendar .say{order:-1}.c-ask-calendar .cal{margin:0 auto;width:14.6rem;height:16.4rem}.c-ask-calendar .leaf b{font-size:7.8rem}.c-ask-calendar .bike{width:100%;height:16.5rem;mask:linear-gradient(#0000,#000 30%)}.c-ask-calendar .floor{display:none}.c-ask-calendar .do{position:absolute;left:0;right:0;top:calc(100% + 18.6rem);justify-content:center;width:max-content;max-width:100%;margin:auto}}
+@container (min-width:28rem) and (max-width:44rem){.c-ask-calendar .bike{width:24.7rem;mask:linear-gradient(#0000 85.5%,#000 86.2%) add,linear-gradient(90deg,#0000,#000 14%) intersect,linear-gradient(#0000,#000 26%)}.c-ask-calendar .floor{display:block;right:24.7rem;width:120%;mask:linear-gradient(#0000 85.5%,#000 86.2%)}}
+@container (max-width:21.9rem){.c-ask-calendar .do{flex-wrap:nowrap;gap:12px;max-width:none;white-space:nowrap}.c-ask-calendar .go{padding-inline:15px}}
+@media (forced-colors:active){.c-ask-calendar .leaf{border:1px solid}}
+@media (prefers-reduced-motion:reduce){.c-ask-calendar *,.c-ask-calendar ::before,.c-ask-calendar ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ask-calendar" aria-labelledby="ask-calendar-h" data-full="1 2 6 7" data-shut="0"><div class="in">
+  <img class="bike floor" src="pictures/made-8.webp" alt=""><img class="bike" src="pictures/made-8.webp" alt="A black racing bicycle leaning against a white wall">
+  <div class="cal" tabindex="0" role="group" aria-label="Calendar block. Right arrow tears a day off, left arrow puts it back."><div class="pad"></div><div class="bind"></div></div>
+  <div class="say"><h2 id="ask-calendar-h">Bring the bike in</h2><p role="status"></p><div class="do"><button class="go" type="button"></button><button class="alt" type="button">Not that day</button></div></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ask-calendar')) {
+  // data-full: days from today that are taken. data-shut: weekdays nobody is there (0 is Sunday). Put your own diary here.
+  const $ = (q) => s.querySelector(q), nums = (v) => (v || '').split(/\s+/).filter(Boolean).map(Number), full = nums(s.dataset.full), shut = nums(s.dataset.shut), lang = document.documentElement.lang || undefined, cal = $('.cal'), say = $('[role=status]'), keep = $('.go'), next = $('.alt'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const day = (n) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }, f = (d, o) => d.toLocaleDateString(lang, o), wd = (n) => f(day(n), { weekday: 'long' });
+  const free = []; for (let n = 1; free.length < 14; n++) if (!full.includes(n) && !shut.includes(day(n).getDay())) free.push(n);
+  let i = 0, top = null, kept = false;
+  const leaf = (n) => { const e = document.createElement('div'); e.className = 'leaf'; e.innerHTML = `<span>${f(day(n), { month: 'long' })}</span><b>${day(n).getDate()}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M62 5C30-2 3 22 4 52c1 32 26 46 52 43 28-3 42-26 39-52C92 18 70 3 44 9"/></svg></b><span>${wd(n)}, 10:00</span>`; return e; };
+  const words = (from) => { const n = free[i], name = f(day(n), { weekday: 'long', day: 'numeric', month: 'long' }); cal.classList.toggle('kept', kept); keep.textContent = kept ? 'Give it back' : `Keep ${f(day(n), { weekday: 'short', day: 'numeric', month: 'short' })}`; next.hidden = kept || i === free.length - 1;
+    if (kept) return void (say.textContent = `${name} at 10:00 is yours. Bring the key to the lock, we ring you by four.`);
+    const gone = []; let no = ''; for (let k = from ?? 1; k < n; k++) if (shut.includes(day(k).getDay())) no = `We are shut on ${wd(k)}. `; else gone.push(wd(k));
+    say.textContent = `${gone.length ? `${gone.join(' and ')} ${gone.length > 1 ? 'are' : 'is'} full. ` : ''}${no}${name} at 10:00 is free.`; };
+  const put = (cls = '') => { const e = leaf(free[i]); e.className += cls; $('.pad').after(e); return top = e; };
+  const tear = () => { if (kept || i === free.length - 1) return; const old = top, was = free[i]; i++; put(); if (calm) old.remove(); else { old.classList.add('off'); old.style.zIndex = 2; old.onanimationend = () => old.remove(); } words(was + 1); };
+  const back = () => { if (kept || !i) return; i--; top.remove(); put(' on-it'); words(i ? free[i - 1] + 1 : undefined); };
+  next.onclick = tear; keep.onclick = () => { kept = !kept; words(i ? free[i - 1] + 1 : undefined); };
+  cal.onkeydown = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); tear(); } if (e.key === 'ArrowLeft') { e.preventDefault(); back(); } };
+  // By hand: take the leaf at the bottom and pull. It lifts as far as you pull it, and lets go when you mean it.
+  let y0 = null, x0 = 0; cal.onpointerdown = (e) => { if (kept || e.button) return; e.preventDefault(); cal.focus({ preventScroll: true }); x0 = e.clientX; y0 = e.clientY; cal.setPointerCapture(e.pointerId); };
+  cal.onpointermove = (e) => { if (y0 === null) return; const d = Math.hypot(e.clientX - x0, e.clientY - y0); top.style.transform = `rotateX(${Math.min(50, d * .35)}deg) rotate(${(e.clientX - x0) * .05}deg)`; if (d > 110) { y0 = null; top.style.transform = ''; tear(); } };
+  cal.onpointerup = cal.onpointercancel = () => { if (y0 !== null) top.style.transform = ''; y0 = null; };
+  put(); words();
+}
+</script>

@@ -1,0 +1,73 @@
+<!--
+id: ask-sign
+title: Sign on the dotted line and the paper is stamped
+use: borrowing, joining, a promise between two people, where a name in ink means something
+not: anything the law requires a qualified electronic signature for
+motion: ink follows the hand, thin when quick and full when slow; the stamp comes down once, 260ms
+keys: Type it instead puts your name on the same line; Enter signs
+picture: made-2.webp, a camera on dark planks, seen from above like the paper
+-->
+<style>
+.c-ask-sign{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ask-sign *{box-sizing:border-box}.c-ask-sign [hidden]{display:none!important}
+.c-ask-sign h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-sign p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ask-sign .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-ask-sign .go:active{scale:.965;box-shadow:var(--dim-down)}
+.c-ask-sign .alt{all:unset;box-sizing:border-box;display:inline-grid;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-ask-sign :is(.go,.alt):focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px;border-radius:min(var(--radius-control),99px)}
+.c-ask-sign .in{position:relative;height:34rem;background:oklch(from var(--accent) .2 .03 40)}
+.c-ask-sign .desk{position:absolute;left:-52%;top:50%;width:156%;max-width:none;translate:0 -50%}
+.c-ask-sign .in::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 66% 10%,rgb(255 230 190/.2),#0000),linear-gradient(90deg,#0000 30%,rgb(0 0 0/.34));pointer-events:none}
+/* Two sheets of heavy paper, the upper one yours. */
+.c-ask-sign .paper{position:absolute;z-index:1;right:clamp(12px,5cqi,58px);top:clamp(20px,3.4cqi,38px);width:min(35rem,calc(100% - 24px));height:29.6rem;padding:clamp(20px,3.6cqi,38px);display:flex;flex-direction:column;gap:12px;color:oklch(from var(--accent) .24 .025 262);rotate:1.1deg}
+.c-ask-sign .paper::before,.c-ask-sign .paper::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .3 -.09'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23a)' opacity='.5'/%3E%3C/svg%3E"),linear-gradient(168deg,oklch(from var(--accent) .985 .008 88),oklch(from var(--accent) .94 .016 82));box-shadow:0 1px 1px rgb(0 0 0/.4),0 3px 5px rgb(0 0 0/.3),-10px 26px 34px -6px rgb(0 0 0/.62)}
+.c-ask-sign .paper::before{rotate:-2.2deg;translate:-7px 5px;filter:brightness(.88)}
+.c-ask-sign .paper p{max-width:27em}.c-ask-sign .paper [role=status]{min-height:2.9em}
+/* The line. The ink lies on it, over everything, so that a long tail is not cut off. */
+.c-ask-sign .line{position:relative;flex:1;min-height:7.6rem;margin-top:auto}
+.c-ask-sign .line::after{content:"";position:absolute;left:0;right:0;bottom:30px;height:3px;background:radial-gradient(circle,currentColor 1.4px,#0000 1.8px) 0 0/9px 3px;pointer-events:none}
+.c-ask-sign .line::before{content:"Sign here";position:absolute;left:0;bottom:0;font-weight:500;font-size:.9375rem;color:oklch(from var(--accent) .42 .03 262)}
+.c-ask-sign canvas{position:absolute;inset:-1.4rem -1rem 0;width:calc(100% + 2rem);height:calc(100% + 1.4rem);touch-action:none;cursor:crosshair}
+.c-ask-sign .line input{position:absolute;inset:auto 0 22px;width:100%;height:4.4rem;padding:0 6px;border:0;background:none;color:oklch(from var(--accent) .32 .13 266);font:italic 500 clamp(2rem,7.6cqi,3.1rem)/1 var(--font-display);letter-spacing:-.03em;outline:0;rotate:-1.6deg}.c-ask-sign .line:has(input:focus-visible)::after{height:3px;background:currentColor;bottom:28px}
+.c-ask-sign .do{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}.c-ask-sign .go{--go:oklch(from var(--accent) .27 .04 262);--on:#fff}.c-ask-sign .go[aria-disabled=true]{background:oklch(from var(--accent) .87 .015 80);color:oklch(from var(--accent) .4 .02 262);box-shadow:inset 0 1px 2px rgb(0 0 0/.16)}
+.c-ask-sign .stamp{position:absolute;right:7%;bottom:31%;width:clamp(8.6rem,21cqi,12rem);color:oklch(from var(--accent) .5 .2 27);mix-blend-mode:multiply;rotate:-11deg;pointer-events:none;opacity:0}
+.c-ask-sign .stamp :is(rect,path){fill:none;stroke:currentColor}.c-ask-sign .stamp text{fill:currentColor;font-family:var(--font-display);font-weight:700;text-anchor:middle}
+.c-ask-sign .done .stamp{opacity:.86;animation:c-ask-sign-hit .26s cubic-bezier(.3,0,.2,1)}@keyframes c-ask-sign-hit{from{opacity:0;scale:1.7}60%{opacity:1;scale:.96}}
+.c-ask-sign .done :is(canvas,.line input){pointer-events:none}
+@container (max-width:44rem){.c-ask-sign .in{height:43rem}.c-ask-sign .desk{left:50%;top:0;width:64.5rem;translate:-50% -33%;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}.c-ask-sign .in::after{background:linear-gradient(#0000 30%,rgb(0 0 0/.3))}.c-ask-sign .stamp{bottom:33%}.c-ask-sign .paper{top:auto;bottom:20px;height:27.6rem}.c-ask-sign h2{--h:clamp(1.9rem,8.8cqi,2.4rem)}}
+@container (max-width:21.9rem){.c-ask-sign .do{gap:4px 14px}.c-ask-sign .go{padding-inline:16px}.c-ask-sign .in{height:45rem}.c-ask-sign .paper{height:30.5rem}}
+@media (forced-colors:active){.c-ask-sign .line{border-bottom:1px solid}}
+@media (prefers-reduced-motion:reduce){.c-ask-sign *,.c-ask-sign ::before,.c-ask-sign ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ask-sign" aria-labelledby="ask-sign-h" data-days="7"><form class="in">
+  <img class="desk" src="pictures/made-2.webp" alt="A small black camera with its strap on dark wooden boards">
+  <div class="paper"><h2 id="ask-sign-h">Borrow the camera</h2><p>There is a film in it with 24 pictures. Take them, bring it back by <time></time>, and we develop them for you.</p>
+    <div class="line"><canvas aria-hidden="true"></canvas><input aria-label="Your name" autocomplete="name" maxlength="28" hidden></div>
+    <p role="status" class="s"></p>
+    <div class="do"><button class="go" aria-disabled="true">I bring it back</button><button class="alt how" type="button">Type it instead</button><button class="alt no" type="button" hidden>Start again</button></div>
+    <svg class="stamp" viewBox="0 0 200 104" aria-hidden="true"><rect x="4" y="4" width="192" height="96" rx="12" stroke-width="6"/><path d="M18 62h164" stroke-width="2.5"/><text x="100" y="49" font-size="40" letter-spacing="2">LENT</text><text class="d" x="100" y="87" font-size="21"></text></svg></div>
+</form></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ask-sign')) {
+  const $ = (q) => s.querySelector(q), form = $('form'), cv = $('canvas'), c = cv.getContext('2d'), name = $('.line input'), go = $('.go'), how = $('.how'), no = $('.no'), say = $('.s'), lang = document.documentElement.lang || undefined;
+  const now = new Date(), due = new Date(now.getFullYear(), now.getMonth(), now.getDate() + +s.dataset.days), back = due.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }); $('time').textContent = back; $('.d').textContent = now.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' });
+  let lines = [], long = 0, on = null, done = false; const ink = getComputedStyle(name).color;
+  const seg = (a, b) => { c.lineWidth = b.w; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); };
+  const size = () => { const r = devicePixelRatio || 1; cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; c.setTransform(r, 0, 0, r, 0, 0); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = ink; for (const l of lines) l.forEach((p, i) => i && seg(l[i - 1], p)); };
+  const ready = () => name.hidden ? long > 90 : name.value.trim().length > 1;
+  const show = () => { go.setAttribute('aria-disabled', !ready()); go.hidden = done; how.hidden = done; how.textContent = name.hidden ? 'Type it instead' : 'Write it instead'; no.hidden = !(done || (name.hidden && lines.length)); no.textContent = done ? 'Tear it up' : 'Start again'; form.classList.toggle('done', done); name.readOnly = done; if (!done) say.textContent = ''; };
+  // The nib: quick strokes run thin, slow ones fill. Each width leans on the one before, so the line swells and never steps.
+  const at = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.clientWidth / r.width, y: (e.clientY - r.top) * cv.clientHeight / r.height, t: e.timeStamp }; };
+  cv.onpointerdown = (e) => { if (done || e.button) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); on = [{ ...at(e), w: 3.4 }]; lines.push(on); c.beginPath(); c.arc(on[0].x, on[0].y, 1.8, 0, 7); c.fill(); };
+  cv.onpointermove = (e) => { if (!on) return; for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const a = on.at(-1), b = at(q), d = Math.hypot(b.x - a.x, b.y - a.y); if (d < 1.2) continue; const v = d / Math.max(1, b.t - a.t), want = q.pointerType === 'pen' && q.pressure ? 1 + q.pressure * 5 : Math.max(1.3, 5 - v * 2.3); b.w = a.w + (want - a.w) * .22; b.x = a.x + (b.x - a.x) * .86; b.y = a.y + (b.y - a.y) * .86; long += d; on.push(b); seg(a, b); } };
+  cv.onpointerup = cv.onpointercancel = () => { if (on) { on = null; show(); } };
+  const clear = () => { lines = []; long = 0; size(); };
+  how.onclick = () => { clear(); name.hidden = !name.hidden; cv.style.display = name.hidden ? '' : 'none'; name.value = ''; show(); if (!name.hidden) name.focus(); else size(); };
+  no.onclick = () => { done = false; clear(); name.value = ''; show(); say.textContent = 'A clean sheet.'; how.focus(); };
+  name.oninput = show;
+  form.onsubmit = (e) => { e.preventDefault(); if (done) return; if (!ready()) { say.textContent = 'Your name goes on the dotted line first.'; return name.hidden ? 0 : name.focus(); }
+    done = true; show(); say.textContent = `It is yours until ${back}. The camera waits at the desk, strap and all.`; no.focus({ preventScroll: true }); };
+  new ResizeObserver(size).observe(cv); show();
+}
+</script>

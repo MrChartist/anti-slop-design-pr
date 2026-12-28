@@ -235,6 +235,20 @@ Letter | | *ask-letter
 Download the app | | *ask-app
 Sticky bar at the bottom | | *ask-sticky
 Two-way choice | | *ask-two
+Knock on a coloured door | shut, opened with one field, sent | *ask-doorbell-row
+Table of promised lights | place yours, lit, taken back | *ask-pledge
+Three spoons, then the jar | three flavours, asked for | *ask-taste
+Tear-off calendar | next free day, kept, given back | *ask-calendar
+Pay what you can, on a scale | part, exact, more, a second seat | *ask-slider-price
+Sign on the dotted line | drawn or typed, stamped, torn up | *ask-sign
+Plant a bulb | hold to plant, reminder, taken out | *ask-plant
+Balloon up to your offer | three heights, by drag or keys | *ask-ladder
+Gift that paints the page | four sums or drag the edge | *ask-half-page
+Suitcase packed with three things | packing, shut, sent | *ask-suitcase
+Radio tuned to your reason | four stations, static, writing | *ask-radio-dial
+One free chair in the circle | free, seated, heads turn | *ask-chair-circle
+Write, stamp and post a card | three pictures, stamped, posted | *ask-postcard
+Countdown to the last train | days, last hour, ended | *ask-last-train
 ## J. Feature parts | features | Features | Three boxes with an icon, a word and two lines say nothing. Show the one thing: let people do it, look into it, count it.
 Bento grid | five to eight tiles, mixed | *feature-bento
 Works inside the card | | *feature-works
@@ -265,6 +279,21 @@ Place card | | *card-place
 Price card | | *plans
 Number card | | *figures
 Bank or member card | | *card-member
+Card with a real window | shutters open and shut, the view shifts | *card-window
+Record that leaves its sleeve | in the sleeve, playing, stopped | *card-record
+Seed packet that tears open | shut, torn, days until sowing | *card-seed
+Boarding card on glass | minutes to boarding, lifted code | *card-boarding
+Wooden box of recipe cards | six cards, tabs, a flick | *card-recipe
+Tomorrow as a paper stage | sun dragged through the day | *card-weather
+Plant that wilts by the clock | dry, watered, full | *card-pet
+Fan of paint cards | the wall takes the one pulled out | *card-swatch
+Words pressed into thick paper | light follows, corner folds | *card-letterpress
+Bust under a lamp you carry | light from left to right, plate turns | *card-museum
+Parcel unwrapped day by day | posted, on the road, open | *card-parcel
+Gift card with a dial | amount, signed, in its sleeve | *card-gift
+Paper ridge with a flag | distance, height, four views | *card-trail
+Hello from a new neighbour | face made from the name, two questions | *card-chat-guest
+Five cards for one day | in the hand, on the table, day full | *card-hand
 ## L. Team, people and proof | people | People | Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.
 Team grid | | *ppl-grid
 Faces and what to ask them | | *team-ask

@@ -1,0 +1,72 @@
+<!--
+id: card-window
+title: A thick card with a real window cut in it, and shutters that shut
+use: a room, a cabin or a seat sold for what is outside it, one at a time
+not: a long list of rooms; there a plain picture is quicker to compare
+motion: the picture lies deeper than the card and follows the hand slower than the frame; shutters follow the drag and fall to with a spring
+keys: Tab to the window, left and right arrows move the shutters, Home and End open and shut them; the button does the same
+scene: an ivory card on a plaster wall in the morning
+picture: two layers of one place, the far one whole and the near one cut out
+-->
+<style>
+.c-card-window{--x:0;--y:0;--o:0;--ink:oklch(from var(--accent) .25 .03 60);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;display:grid;place-items:center;height:35rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:linear-gradient(118deg,#0000 30%,rgb(255 255 255/.5) 30.4% 44%,#0000 44.6% 48%,rgb(255 255 255/.42) 48.6% 63%,#0000 63.6%),linear-gradient(oklch(from var(--accent) .87 .032 70),oklch(from var(--accent) .8 .04 62))}
+.c-card-window::after{content:"";position:absolute;inset:0;z-index:-1;background:oklch(from var(--accent) .3 .05 260);opacity:calc(var(--o)*.42);mix-blend-mode:multiply}
+.c-card-window .card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 37rem;align-items:center;width:min(60rem,93cqi);height:29rem;border-radius:26px;background:linear-gradient(170deg,#fff,oklch(from var(--accent) .955 .014 80) 70%);box-shadow:inset 0 1px 0 #fff,0 1px 0 oklch(from var(--accent) .84 .03 75),0 2px 0 oklch(from var(--accent) .9 .025 75),0 3px 0 oklch(from var(--accent) .82 .03 75),0 4px 0 oklch(from var(--accent) .88 .025 75),0 5px 0 oklch(from var(--accent) .76 .035 70),0 9px 9px -3px rgb(0 0 0/.28),14px 44px 50px -22px rgb(0 0 0/.44)}
+.c-card-window .say{padding:0 0 0 clamp(20px,3.6cqi,40px);display:grid;gap:12px;align-content:center;height:100%}
+.c-card-window h2{margin:0;font:var(--display-weight) clamp(2.25rem,4.9cqi,3.4rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-window p{margin:0;font-weight:500;line-height:1.45;max-width:24ch;min-height:4.4em}
+.c-card-window .act{all:unset;box-sizing:border-box;justify-self:start;display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:#fff;background:linear-gradient(rgb(255 255 255/.2),#0000 60%),oklch(from var(--accent) .42 .07 200);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.3),0 12px 20px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-card-window .act:active{scale:.955}
+/* The hole. Its four walls are the card's own thickness, and you see more of the wall you look at. */
+.c-card-window .win{position:relative;justify-self:center;width:19.4rem;height:22rem;translate:-.9rem 0;perspective:60rem;touch-action:pan-y;cursor:grab;border-radius:2px;-webkit-tap-highlight-color:transparent}
+.c-card-window .win:active{cursor:grabbing}
+.c-card-window .win::before{content:"";position:absolute;inset:14px calc(-8.4rem*(1 - var(--o))) -26px;border-radius:30px;background:rgb(0 0 0/.3);filter:blur(17px)}
+.c-card-window .hole{position:absolute;inset:0;overflow:hidden;border-radius:2px;background:#000}
+.c-card-window .hole img{position:absolute;inset:-13%;width:126%;height:126%;object-fit:cover;object-position:62% 50%;translate:calc(var(--x)*-9%) calc(var(--y)*-7%);pointer-events:none}
+.c-card-window .hole .near{translate:calc(var(--x)*-4.2%) calc(var(--y)*-3% + 5%);scale:1.12;transform-origin:50% 100%}
+.c-card-window .hole i{position:absolute;inset:0;border-style:solid;border-width:calc(17px - var(--y)*7px) calc(15px + var(--x)*9px) calc(15px + var(--y)*7px) calc(15px - var(--x)*9px);border-color:oklch(from var(--accent) .66 .035 65) oklch(from var(--accent) .88 .025 75) oklch(from var(--accent) .97 .012 80) oklch(from var(--accent) .78 .03 70);box-shadow:inset 0 2px 3px rgb(0 0 0/.4)}
+.c-card-window .hole b{position:absolute;inset:12px;box-shadow:inset 0 16px 26px -8px rgb(0 0 0/.6),inset 0 0 14px rgb(0 0 0/.35)}
+.c-card-window .leaf{position:absolute;inset:-7px 50% -7px -7px;transform-origin:0 50%;transform:rotateY(calc((1 - var(--o))*-131deg));transform-style:preserve-3d;--p:oklch(from var(--accent) .56 .075 200);--q:oklch(from var(--accent) .4 .065 205)}
+.c-card-window .leaf+.leaf{inset:-7px -7px -7px 50%;transform-origin:100% 50%;transform:rotateY(calc((1 - var(--o))*131deg))}
+.c-card-window .leaf>*{position:absolute;inset:0;border:15px solid var(--p);border-width:17px 15px;border-radius:5px;background:linear-gradient(var(--p),var(--p)) 0 50%/100% 16px no-repeat,repeating-linear-gradient(var(--q) 0 1px,color-mix(in oklab,var(--p),#fff 16%) 2px,var(--p) 11px,var(--q) 14px,oklch(from var(--accent) .3 .04 205/.75) 14.5px 16px);background-clip:padding-box;box-shadow:inset 0 1px 2px rgb(0 0 0/.6),inset 0 0 0 1px rgb(0 0 0/.24),0 1px 0 rgb(255 255 255/.35) inset;backface-visibility:hidden}
+.c-card-window .leaf>*+*{transform:rotateY(180deg);filter:brightness(.92)}
+.c-card-window .leaf>*::after{content:"";position:absolute;inset:-17px -15px;border-radius:5px;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.45),inset 0 -2px 1px rgb(0 0 0/.3),inset 1px 0 0 rgb(255 255 255/.18)}
+.c-card-window .leaf .knob{border:0;background:radial-gradient(circle at 40% 30%,#fff,oklch(from var(--accent) .8 .09 85) 30%,oklch(from var(--accent) .5 .09 70));inset:calc(50% - 7px) 1px auto auto;width:14px;height:14px;border-radius:50%;box-shadow:0 3px 4px rgb(0 0 0/.5);transform:translateZ(3px)}
+.c-card-window .leaf+.leaf .knob{inset:calc(50% - 7px) auto auto 1px}.c-card-window .leaf .knob::after{content:none}
+.c-card-window :is(.act,.win):focus-visible{outline:3px solid var(--ink);outline-offset:4px}.c-card-window .win:focus-visible{outline-offset:16px}
+@container (max-width:58rem){.c-card-window .card{grid-template-columns:minmax(0,1fr) min(35rem,62cqi)}.c-card-window .win{width:31cqi;height:36cqi}}
+@container (max-width:44rem){.c-card-window .card{grid-template:auto 1fr/1fr;height:33rem;justify-items:stretch}.c-card-window .win{order:-1;width:50cqi;max-width:19rem;height:17rem;translate:0 0;margin-top:30px}.c-card-window .say{padding:24px 22px 18px;gap:8px;grid-template-columns:1fr auto;align-content:space-between;align-items:end}.c-card-window :is(h2,p){grid-column:1/-1}.c-card-window p{max-width:none;min-height:2.9em}.c-card-window .act{grid-column:1/-1;justify-self:stretch}}
+@media (forced-colors:active){.c-card-window :is(.act,.card){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-window .act{transition:none}}
+</style>
+<section class="c-card-window" aria-labelledby="card-window-h">
+  <div class="card">
+    <div class="say"><h2 id="card-window-h">Room 2, field side</h2><p role="status">€84 for tonight. One bed, one chair, and this until it gets dark.</p><button class="act" type="button">Take it tonight</button></div>
+    <div class="win" role="slider" tabindex="0" aria-label="Shutters" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="wide open">
+      <div class="hole"><img src="pictures/poppies.webp" alt="A field of red poppies under a low sun"><img class="near" src="pictures/poppies-front.webp" alt=""><b></b><i></i></div>
+      <div class="leaf"><span></span><span></span><span class="knob"></span></div><div class="leaf"><span></span><span></span><span class="knob"></span></div>
+    </div>
+  </div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-window')) {
+  const $ = (q) => s.querySelector(q), win = $('.win'), act = $('.act'), say = $('p'), OPEN = say.textContent, calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const now = { x: 0, y: 0, o: 0 }, to = { x: .25, y: -.1, o: 0 }, v = { x: 0, y: 0, o: 0 }, K = { x: 70, y: 70, o: 130 }; let shut = false, grab, raf = 0, last;
+  const paint = () => { for (const k in now) s.style.setProperty(`--${k}`, now[k].toFixed(4)); };
+  const run = (t) => { let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000), busy; last = t; for (; dt > 0; dt -= .004) for (const k in now) if (!(k === 'o' && grab?.leaf)) { v[k] += ((to[k] - now[k]) * K[k] - v[k] * 17) * .004; now[k] += v[k] * .004; if (now.o > 1) { now.o = 1; v.o *= -.3; } }
+    busy = Object.keys(now).some((k) => Math.abs(to[k] - now[k]) > .0005 || Math.abs(v[k]) > .005); paint(); raf = busy ? requestAnimationFrame(run) : 0; if (!busy) last = undefined; };
+  const go = () => { if (calm.matches) { Object.assign(now, to); return paint(); } raf ||= requestAnimationFrame(run); };
+  const tell = () => { const n = Math.round(to.o * 100); win.ariaValueNow = n; win.ariaValueText = n < 5 ? 'wide open' : n > 95 ? 'shut' : `${n} percent shut`; };
+  const set = (o) => { to.o = Math.max(0, Math.min(1, o)); const was = shut; shut = to.o > .95; if (was !== shut) { act.textContent = shut ? 'Let it go again' : 'Take it tonight'; say.textContent = shut ? 'Yours tonight. The key is in the door, and nobody will knock before nine.' : OPEN; } tell(); go(); };
+  act.onclick = () => set(shut ? 0 : 1);
+  win.onkeydown = (e) => { const o = { ArrowRight: to.o + .1, ArrowUp: to.o + .1, ArrowLeft: to.o - .1, ArrowDown: to.o - .1, Home: 0, End: 1 }[e.key]; if (o === undefined) return; e.preventDefault(); set(Math.round(o * 10) / 10); };
+  s.addEventListener('pointermove', (e) => { if (grab?.leaf) return; const r = win.getBoundingClientRect(); to.x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / r.width)); to.y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / r.height)); go(); });
+  s.addEventListener('pointerleave', () => { to.x = .25; to.y = -.1; go(); });
+  // A shutter is taken where it stands: outside the hole when open, over it when shut. The picture itself only moves.
+  win.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); win.focus({ preventScroll: true, focusVisible: false }); const leaf = e.target.closest('.leaf'); grab = { leaf, x: e.clientX, o: now.o, d: leaf && leaf === win.querySelector('.leaf') ? 1 : -1 }; win.setPointerCapture(e.pointerId); });
+  win.addEventListener('pointermove', (e) => { if (!grab?.leaf) return; const n = Math.max(0, Math.min(1, grab.o + grab.d * (e.clientX - grab.x) / (win.clientWidth * .78))); v.o = 0; now.o = to.o = n; paint(); tell(); });
+  const drop = () => { const g = grab; grab = undefined; if (g?.leaf) set(Math.abs(now.o - g.o) < .02 ? (g.o > .5 ? 0 : 1) : now.o > (g.o > .5 ? .7 : .3) ? 1 : 0); };
+  win.addEventListener('pointerup', drop); win.addEventListener('pointercancel', drop);
+  now.x = to.x; now.y = to.y; paint();
+}
+</script>

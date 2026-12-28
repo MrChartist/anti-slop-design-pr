@@ -1,0 +1,77 @@
+<!--
+id: card-letterpress
+title: Very thick paper with words pressed into it, and a corner to lift
+use: an invitation, a certificate or a thank-you that should feel like paper
+not: text people have to read fast, or on a phone in the sun
+motion: the light follows the pointer over the dents; the corner folds along a true crease with the hand and falls back with a spring
+keys: Tab to the corner, Enter lifts it and lets it down, arrows lift it bit by bit
+scene: cotton paper on dark red cloth, one lamp
+-->
+<style>
+.c-card-letterpress{--ink:oklch(from var(--accent) .37 .11 18);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);background:radial-gradient(46rem 32rem at calc(var(--lx,30)*1%) calc(var(--ly,10)*1%),oklch(from var(--accent) .47 .13 20),#0000),oklch(from var(--accent) .25 .085 16)}
+.c-card-letterpress::before{content:"";display:block;height:36rem}
+.c-card-letterpress .cloth{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light;opacity:.75;pointer-events:none}
+.c-card-letterpress .card{position:absolute;left:50%;top:50%;width:min(43rem,86cqi);height:27rem;translate:-50% -51%}
+.c-card-letterpress .edge{position:absolute;inset:0;border-radius:3px;filter:drop-shadow(0 1px 0 oklch(from var(--accent) .8 .03 70)) drop-shadow(0 2px 0 oklch(from var(--accent) .88 .025 75)) drop-shadow(0 2px 0 oklch(from var(--accent) .72 .04 60)) drop-shadow(0 8px 8px rgb(0 0 0/.4)) drop-shadow(0 26px 26px rgb(0 0 0/.42))}
+.c-card-letterpress .side{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:oklch(from var(--accent) .965 .013 82)}
+.c-card-letterpress .under{position:absolute;inset:auto 0 0 auto;width:78%;height:86%;background:radial-gradient(closest-side,rgb(0 0 0/.55),#0000);opacity:var(--f,0)}
+.c-card-letterpress .press{position:absolute;inset:0;filter:url(#card-letterpress-in);mix-blend-mode:multiply;color:oklch(from var(--accent) .83 .03 60)}
+.c-card-letterpress .press>*{position:absolute;margin:0;left:clamp(26px,6cqi,60px)}.c-card-letterpress .ink{left:clamp(26px,6cqi,60px)}
+.c-card-letterpress h2{top:clamp(26px,5cqi,50px);font:var(--display-weight) clamp(3.6rem,11.6cqi,7.6rem)/.88 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch)}
+.c-card-letterpress .ink{position:absolute;margin:0;text-shadow:0 1px 0 rgb(255 255 255/.6);bottom:clamp(26px,5cqi,48px);color:var(--ink);font-weight:600;font-size:clamp(1.0625rem,2.4cqi,1.3125rem);line-height:1.36;letter-spacing:-.005em}
+.c-card-letterpress .press .sun{left:auto;right:clamp(26px,6cqi,60px);top:clamp(30px,5.4cqi,56px);width:clamp(4.4rem,12cqi,7.6rem);color:var(--ink)}
+.c-card-letterpress .press .rule{inset:17px;border:3px solid;border-radius:1px}
+.c-card-letterpress .back{background:linear-gradient(#0000,#0000),oklch(from var(--accent) .4 .125 20);color:oklch(from var(--accent) .95 .03 80)}
+.c-card-letterpress .back>div{position:absolute;inset:0;scale:-1 1}
+.c-card-letterpress .back p{position:absolute;left:clamp(20px,4cqi,38px);bottom:clamp(20px,4cqi,34px);margin:0;width:36%;font-weight:600;font-size:1.125rem;line-height:1.36}
+.c-card-letterpress .back p b{display:block;margin-bottom:.4rem;font:var(--display-weight) clamp(1.8rem,4.4cqi,2.7rem)/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-card-letterpress .shade{position:absolute;inset:-50%}
+.c-card-letterpress .corner{all:unset;position:absolute;width:5.4rem;height:5.4rem;right:0;bottom:0;translate:calc(var(--px,0)*1px) calc(var(--py,0)*1px);cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.c-card-letterpress .corner:active{cursor:grabbing}
+.c-card-letterpress .corner:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.c-card-letterpress.up .corner:focus-visible{outline-color:#fff}
+@container (max-width:44rem){.c-card-letterpress::before{height:38rem}.c-card-letterpress .card{height:31.5rem;width:87cqi}.c-card-letterpress :is(.press>:not(.rule),.ink){left:34px}.c-card-letterpress h2{top:9.4rem;font-size:15.2cqi}.c-card-letterpress .ink{bottom:36px;font-size:.9375rem}.c-card-letterpress .press .sun{right:auto;top:38px;width:5rem}.c-card-letterpress .back p{width:39%;font-size:.9375rem}}
+@media (forced-colors:active){.c-card-letterpress .press{filter:none;color:CanvasText}.c-card-letterpress .side{border:1px solid CanvasText}}
+</style>
+<section class="c-card-letterpress" aria-labelledby="card-letterpress-h">
+  <svg class="cloth" aria-hidden="true"><defs><filter id="card-letterpress-felt"><feTurbulence type="fractalNoise" baseFrequency=".55 .8" numOctaves="3"/><feColorMatrix values=".8 .8 0 0 -.3 .8 .8 0 0 -.3 .8 .8 0 0 -.3 0 0 0 0 1"/></filter>
+    <filter id="card-letterpress-in" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".2 .24" numOctaves="4" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 .1 0 0 0" result="fibre"/><feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="b"/><feComponentTransfer in="b" result="dent"><feFuncA type="table" tableValues=".8 .74 .3 .1 .06"/></feComponentTransfer><feComposite in="dent" in2="fibre" operator="arithmetic" k2="1" k3=".34" result="h"/><feDiffuseLighting in="h" surfaceScale="4.5" diffuseConstant="1.18" lighting-color="#fff" result="lit"><fePointLight x="200" y="-60" z="260"/></feDiffuseLighting><feComponentTransfer in="lit" result="lit"><feFuncR type="linear" slope=".66" intercept=".39"/><feFuncG type="linear" slope=".68" intercept=".365"/><feFuncB type="linear" slope=".72" intercept=".32"/></feComponentTransfer><feMerge result="ink"><feMergeNode in="SourceGraphic"/></feMerge><feFlood flood-color="#fff"/><feComposite in2="ink" operator="over" result="w"/><feMerge result="p"><feMergeNode in="w"/><feMergeNode in="ink"/></feMerge><feBlend in="p" in2="lit" mode="multiply"/></filter></defs><rect width="100%" height="100%" filter="url(#card-letterpress-felt)"/></svg>
+  <div class="card">
+    <div class="edge"><div class="side front"><div class="press"><span class="rule"></span><svg class="sun" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"></svg><h2 id="card-letterpress-h">Stay<br>for supper</h2></div><p class="ink">Saturday 12 June, from four o’clock<br>The long table, under the walnut</p></div></div>
+    <span class="under"></span>
+    <div class="edge flap" hidden><div class="side back"><div aria-hidden="true"><p><b>Bring a chair</b>We have eleven, and there are nineteen of you.</p></div><span class="shade"></span></div></div>
+    <button class="corner" type="button" aria-expanded="false" aria-label="Lift the corner"></button>
+  </div>
+  <p class="note" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-letterpress')) {
+  const $ = (q) => s.querySelector(q), card = $('.card'), front = $('.front'), flap = $('.flap'), back = $('.back'), corner = $('.corner'), lamp = s.querySelector('fePointLight'), calm = matchMedia('(prefers-reduced-motion:reduce)'), note = $('.note');
+  $('.sun').innerHTML = '<circle cx="50" cy="50" r="17"/>' + Array.from({ length: 12 }, (_, i) => `<path d="M50 ${i % 2 ? 25 : 23}V${i % 2 ? 15 : 7}" transform="rotate(${i * 30} 50 50)"/>`).join('');
+  const REST = 26; let W = 1, H = 1, x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0, grab, raf = 0, last, lit = 0;
+  // The crease is the line halfway between the corner and where the hand has it. What lies beyond is folded over, mirrored in that line.
+  const fold = () => {
+    const cx = W, cy = H, px = W + x, py = H + y, dx = cx - px, dy = cy - py, d = Math.hypot(dx, dy) || .001, nx = dx / d, ny = dy / d, mx = (cx + px) / 2, my = (cy + py) / 2, side = (p) => (p[0] - mx) * nx + (p[1] - my) * ny, R = [[0, 0], [W, 0], [W, H], [0, H]];
+    const cut = (k) => { const o = []; R.forEach((a, i) => { const b = R[(i + 1) % 4], u = side(a) * k, v = side(b) * k; if (u <= 0) o.push(a); if (u * v < 0) { const t = u / (u - v); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }); return `polygon(${o.map((p) => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`; };
+    flap.hidden = d < 2; front.style.clipPath = d < 2 ? '' : cut(1); back.style.clipPath = cut(-1);
+    const a = 1 - 2 * nx * nx, b = -2 * nx * ny, e = 1 - 2 * ny * ny, q = 2 * (mx * nx + my * ny); flap.style.transformOrigin = '0 0'; flap.style.transform = `matrix(${a},${b},${b},${e},${q * nx},${q * ny})`;
+    // paper bends before it lies flat: a bright ridge at the crease, a soft dark behind it
+    const t = Math.atan2(nx, -ny), g = Math.abs(2 * W * Math.sin(t)) + Math.abs(2 * H * Math.cos(t)), at = g / 2 + (mx - W / 2) * nx + (my - H / 2) * ny; $('.shade').style.background = `linear-gradient(${t}rad,#0000 ${at - 1}px,rgb(0 0 0/.34) ${at}px,rgb(255 255 255/.34) ${at + d * .1}px,rgb(255 255 255/.06) ${at + d * .24}px,#0000 ${at + d * .5}px)`;
+    s.style.setProperty('--px', x.toFixed(1)); s.style.setProperty('--py', y.toFixed(1)); s.style.setProperty('--f', Math.min(1, d / 240).toFixed(3));
+  };
+  const hold = (nx, ny) => [Math.max(-W * 1.04, Math.min(-1, nx)), Math.max(-H * .96, Math.min(-1, ny))];
+  const run = (t) => { let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000); last = t; for (; dt > 0; dt -= .004) { vx += ((tx - x) * 120 - vx * 16) * .004; vy += ((ty - y) * 120 - vy * 16) * .004; x += vx * .004; y += vy * .004; } [x, y] = hold(x, y); fold(); if (Math.hypot(tx - x, ty - y) > .3 || Math.hypot(vx, vy) > 4) raf = requestAnimationFrame(run); else { x = tx; y = ty; fold(); raf = 0; last = undefined; } };
+  let up = false; const FAR = () => [-W * (W > 500 ? .88 : 1.02), -H * (W > 500 ? .13 : .07)];
+  const go = (y1) => { if (y1 !== up) { up = y1; s.classList.toggle('up', up); corner.ariaExpanded = String(up); corner.ariaLabel = up ? 'Let the corner down' : 'Lift the corner'; note.textContent = up ? $('.back p').innerText.replace(/\s+/g, ' ') : 'The corner is down.'; } [tx, ty] = up ? hold(...FAR()) : [-REST, -REST]; if (calm.matches) { x = tx; y = ty; fold(); } else raf ||= requestAnimationFrame(run); };
+  corner.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); corner.focus({ preventScroll: true, focusVisible: false }); corner.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; last = undefined; grab = { x: e.clientX - x, y: e.clientY - y, sx: e.clientX, sy: e.clientY }; });
+  corner.addEventListener('pointermove', (e) => { if (!grab) return; if (Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) > 5) grab.moved = true; if (grab.moved) { [x, y] = hold(e.clientX - grab.x, e.clientY - grab.y); fold(); } });
+  const drop = () => { const g = grab; grab = undefined; if (!g) return; vx = vy = 0; go(g.moved ? Math.hypot(x, y) > Math.min(W, H) * .5 : !up); };
+  corner.addEventListener('pointerup', drop); corner.addEventListener('pointercancel', drop);
+  corner.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) go(!up); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(true); } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(false); } };
+  // The lamp: at most one new light a frame.
+  const shine = (px, py) => { lamp.setAttribute('x', px.toFixed(0)); lamp.setAttribute('y', py.toFixed(0)); const S = s.getBoundingClientRect(), c = card.getBoundingClientRect(); s.style.setProperty('--lx', ((c.left - S.left + px) / S.width * 100).toFixed(1)); s.style.setProperty('--ly', ((c.top - S.top + py) / S.height * 100).toFixed(1)); };
+  s.addEventListener('pointermove', (e) => { if (grab) return; const r = card.getBoundingClientRect(), a = e.clientX - r.left, b = e.clientY - r.top; cancelAnimationFrame(lit); lit = requestAnimationFrame(() => shine(a, b)); });
+  s.addEventListener('pointerleave', () => { cancelAnimationFrame(lit); lit = requestAnimationFrame(() => shine(W * .3, -70)); });
+  new ResizeObserver(() => { W = card.clientWidth; H = card.clientHeight; [tx, ty] = up ? hold(...FAR()) : [-REST, -REST]; x = tx; y = ty; fold(); shine(W * .3, -70); }).observe(card);
+}
+</script>

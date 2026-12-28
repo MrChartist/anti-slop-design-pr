@@ -1,0 +1,67 @@
+<!--
+id: card-chat-guest
+title: Someone new says hello, with a face made from their name
+use: a first message from a person without a photograph: a neighbour, a colleague, a guest, a new member
+not: people you know, who have a face; or a machine that should say it is one
+motion: the face grows a bump for every letter, on a spring; it looks at the pointer, and it is visibly pleased with an answer
+keys: Tab to the name and to the answers, Enter answers; a given answer can be changed
+scene: a large paper face on yellow
+-->
+<style>
+.c-card-chat-guest{--ink:oklch(from var(--accent) .24 .05 70);--h:20;position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:radial-gradient(60% 80% at 24% 0,oklch(from var(--accent) .95 .1 98),#0000),oklch(from var(--accent) .87 .16 90)}
+.c-card-chat-guest .in{display:grid;grid-template-columns:minmax(0,43cqi) minmax(0,1fr);min-height:35rem;align-items:center}
+.c-card-chat-guest .face{width:100%;max-width:29rem;justify-self:center;overflow:visible;touch-action:pan-y}
+.c-card-chat-guest .eye,.c-card-chat-guest .pupil{transition:transform .12s ease-out}
+.c-card-chat-guest .face .lid{animation:c-card-chat-guest-blink 5.2s infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes c-card-chat-guest-blink{0%,95.5%,100%{transform:scaleY(0)}97%,98.4%{transform:scaleY(1)}}
+.c-card-chat-guest .words{padding:2.4rem clamp(22px,5cqi,58px) 2.4rem clamp(6px,2cqi,24px)}
+.c-card-chat-guest h2{margin:0;font:var(--display-weight) clamp(2.8rem,7.4cqi,5.2rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-card-chat-guest h2 input{all:unset;box-sizing:border-box;width:100%;border-bottom:3px solid oklch(from var(--ink) l c h/.24);padding-bottom:.04em;cursor:text;transition:border-color .2s}
+.c-card-chat-guest h2 input:focus{border-color:var(--ink)}
+.c-card-chat-guest .why{margin:.9rem 0 1.6rem;font-weight:500;font-size:1rem;line-height:1.4;min-height:1.4em}
+.c-card-chat-guest fieldset{margin:0;padding:0;border:0;min-width:0}
+.c-card-chat-guest fieldset+fieldset{margin-top:1.15rem}
+.c-card-chat-guest legend{padding:0;font-weight:600;font-size:1.1875rem;letter-spacing:-.01em;margin-bottom:.6rem}
+.c-card-chat-guest .pick{display:flex;flex-wrap:wrap;gap:8px}
+.c-card-chat-guest .pick button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:48px;padding:0 19px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:linear-gradient(#fff,oklch(from var(--accent) .97 .035 95));box-shadow:inset 0 -2px 3px rgb(0 0 0/.05),0 0 0 .5px oklch(from var(--ink) l c h/.22),0 1px 1px oklch(from var(--ink) l c h/.2),0 10px 14px -8px oklch(from var(--ink) l c h/.5);transition:scale .35s var(--spring),background-color .2s}
+.c-card-chat-guest .pick button:active{scale:.94}
+.c-card-chat-guest .pick button[aria-pressed=true]{color:#fff;background:var(--ink);box-shadow:inset 0 1px .5px rgb(255 255 255/.3),0 1px 2px rgb(0 0 0/.3)}
+.c-card-chat-guest .say{margin:1.4rem 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4;min-height:2.8em}
+.c-card-chat-guest :is(.pick button,h2 input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}.c-card-chat-guest h2 input:focus-visible{outline:0}
+@container (max-width:46rem){.c-card-chat-guest .in{grid-template-columns:1fr;min-height:0}.c-card-chat-guest .face{width:min(78cqi,20rem);margin:.2rem auto -.5rem}.c-card-chat-guest .words{padding:0 22px 1.4rem}.c-card-chat-guest .why{margin:.6rem 0 1.1rem}.c-card-chat-guest .say{margin-top:1rem}}
+@media (forced-colors:active){.c-card-chat-guest .pick button{border:1px solid ButtonText}.c-card-chat-guest .pick button[aria-pressed=true]{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-card-chat-guest *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-card-chat-guest" aria-label="A new neighbour says hello"><div class="in">
+  <svg class="face" viewBox="0 0 400 400" role="img"><defs>
+    <radialGradient id="card-chat-guest-a" cx=".42" cy=".2" r=".95"><stop stop-color="oklch(from var(--accent) .8 .13 var(--h))"/><stop offset=".5" stop-color="oklch(from var(--accent) .66 .175 var(--h))"/><stop offset="1" stop-color="oklch(from var(--accent) .5 .16 calc(var(--h) - 12))"/></radialGradient>
+    <filter id="card-chat-guest-s" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dy="3" stdDeviation="2" flood-opacity=".22"/><feDropShadow dy="22" stdDeviation="17" flood-opacity=".28"/></filter><filter id="card-chat-guest-t" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dy="3" stdDeviation="2.500" flood-opacity=".28"/></filter></defs>
+    <g filter="url(#card-chat-guest-s)"><path class="body" fill="url(#card-chat-guest-a)"/></g><path class="rim" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.500"/>
+    <g class="look"><g class="dots" fill="oklch(from var(--accent) .4 .13 calc(var(--h) - 8)/.5)"></g><g class="eyes"></g><path class="mouth" fill="none" stroke="oklch(from var(--accent) .22 .06 var(--h))" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+  <div class="words"><h2>Hello, I’m<br><input type="text" value="Ottilie" maxlength="11" autocomplete="off" spellcheck="false" aria-label="Name of the new neighbour"></h2><p class="why"></p>
+    <fieldset><legend>Does the lift always hum?</legend><div class="pick"><button type="button" data-r="Good. I thought it was me.">Always</button><button type="button" data-r="Then I will take the stairs on Mondays.">Only on Mondays</button></div></fieldset>
+    <fieldset><legend>Where do you get your bread?</legend><div class="pick"><button type="button" data-r="Quay Lane it is. I will be there at eight.">Quay Lane</button><button type="button" data-r="The market, then. I need carrots anyway.">The market</button><button type="button" data-r="You bake? I am moving in with you.">I bake it</button></div></fieldset>
+    <p class="say" role="status">New on the second floor since Friday.</p></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-chat-guest')) {
+  const $ = (q) => s.querySelector(q), svg = $('.face'), input = $('input'), say = $('.say'), look = $('.look'), body = $('.body'), rim = $('.rim'), calm = matchMedia('(prefers-reduced-motion:reduce)'), WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+  // The rules: a bump for each letter, a freckle for each vowel, the colour from the first letter, the eyes from the last.
+  let to = [7, 0], now = { n: 3, a: 0, j: 0 }, v = { n: 0, a: 0, j: 0 }, aim = { n: 7, a: .06, j: 0 }, raf = 0, last, joy = 0;
+  const shape = () => { const n = now.n, lo = Math.floor(n), f = n - lo, P = []; for (let i = 0; i < 180; i++) { const t = i / 180 * Math.PI * 2, w = Math.cos(lo * t) * (1 - f) + Math.cos((lo + 1) * t) * f, r = 150 * (1 + now.a * w); P.push(`${(200 + Math.sin(t) * r * (1 + now.j * .05)).toFixed(1)} ${(204 - Math.cos(t) * r * (1 - now.j * .05)).toFixed(1)}`); } const d = `M${P.join('L')}Z`; body.setAttribute('d', d); rim.setAttribute('d', d); const m = Math.max(0, Math.min(1.2, joy ? .5 + joy * .25 + now.j * .3 : .32)), w = 30 + m * 22, y = 252; $('.mouth').setAttribute('d', m > .6 ? `M${200 - w} ${y}Q200 ${y + m * 14} ${200 + w} ${y}Q${200 + w * .5} ${y + m * 62} 200 ${y + m * 62}Q${200 - w * .5} ${y + m * 62} ${200 - w} ${y}Z` : `M${200 - w} ${y}Q200 ${y + m * 60} ${200 + w} ${y}`); $('.mouth').setAttribute('fill', m > .6 ? 'oklch(from var(--accent) .3 .09 var(--h))' : 'none'); };
+  const run = (t) => { let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000); last = t; for (; dt > 0; dt -= .004) for (const k in now) { v[k] += ((aim[k] - now[k]) * 130 - v[k] * 12) * .004; now[k] += v[k] * .004; } const busy = Object.keys(now).some((k) => Math.abs(aim[k] - now[k]) > .001 || Math.abs(v[k]) > .01); if (!busy) Object.assign(now, aim); shape(); raf = busy ? requestAnimationFrame(run) : 0; if (!busy) last = undefined; };
+  const go = () => { if (calm.matches) { Object.assign(now, aim); shape(); } else raf ||= requestAnimationFrame(run); };
+  const make = () => {
+    const name = input.value.trim(), L = [...name.toLowerCase()].filter((c) => /\p{L}/u.test(c)), n = L.length, plain = (c = 'a') => (c.normalize('NFD').charCodeAt(0) - 97 + 26) % 26, vow = L.filter((c) => /[aeiouy]/.test(c.normalize('NFD')[0])).length, first = plain(L[0]), end = plain(L.at(-1));
+    s.style.setProperty('--h', [22, 145, 262, 350, 180, 300, 40, 235, 8, 160, 330, 210, 280, 130, 18, 250, 195, 312, 30, 168, 340, 222, 290, 152, 0, 200][first]);
+    aim = { n: Math.max(2, n), a: n < 2 ? 0 : [.05, .075, .07, .065][n % 4] * (n > 8 ? .75 : 1.1), j: 0 };
+    const gap = 40 + end % 5 * 5, r = 21 + end % 4 * 3; $('.eyes').innerHTML = [-1, 1].map((k) => `<g transform="translate(${200 + k * gap} 182)"><circle r="${r}" fill="#fff" filter="url(#card-chat-guest-t)"/><circle class="pupil" r="${(r * .5).toFixed(1)}" fill="oklch(from var(--accent) .2 .04 60)"/><rect class="lid" x="${-r - 1}" y="${-r - 1}" width="${r * 2 + 2}" height="${r * 2 + 2}" rx="${r}" fill="oklch(from var(--accent) .62 .17 var(--h))"/></g>`).join('');
+    $('.dots').innerHTML = Array.from({ length: vow }, (_, i) => { const k = i % 2 ? 1 : -1, m = i >> 1; return `<circle cx="${200 + k * (74 + m % 2 * 17)}" cy="${222 + m * 11}" r="4.500"/>`; }).join('');
+    const w = (k) => WORD[k] ?? k, cap = w(n)[0].toUpperCase() + w(n).slice(1); $('.why').textContent = n ? `${cap} ${n === 1 ? 'letter' : 'letters'}, so ${n < 2 ? 'a round face' : `${w(n)} bumps`}. ${vow ? `${w(vow)[0].toUpperCase()}${w(vow).slice(1)} ${vow === 1 ? 'freckle, for the vowel' : 'freckles, for the vowels'}` : 'No vowels, no freckles'}.` : 'Write a name and there is a face.'; svg.setAttribute('aria-label', n ? `A round paper face with ${n} bumps, made from the name ${name}` : 'A plain round face'); go();
+  };
+  input.oninput = make;
+  for (const b of s.querySelectorAll('.pick button')) { b.ariaPressed = 'false'; b.onclick = () => { for (const x of b.parentNode.children) x.ariaPressed = String(x === b); joy = s.querySelectorAll('[aria-pressed=true]').length; say.textContent = b.dataset.r + (joy === 2 ? ' See you on the stairs.' : ''); v.j = 9; go(); shape(); }; }
+  s.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(), x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 420)), y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 320)); look.setAttribute('transform', `translate(${(x * 15).toFixed(1)} ${(y * 11).toFixed(1)})`); for (const p of s.querySelectorAll('.pupil')) p.style.transform = `translate(${(x * 11).toFixed(1)}px,${(y * 10).toFixed(1)}px)`; });
+  make();
+}
+</script>

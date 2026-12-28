@@ -1,0 +1,72 @@
+<!--
+id: ask-plant
+title: Put a bulb in the ground and see when it flowers
+use: something begun now that shows much later: planting, saving, a course, a letter to next year
+not: when the wait is not yours to foresee
+motion: hold the earth and the bulb goes down with your hand, let go early and it comes up again; then the flower it will be draws itself, 900ms
+keys: hold Space or Enter to plant, or press once with reduced motion; then one field
+picture: plate-6.webp, the turban lily by De Gouy; the date is worked out from today
+-->
+<style>
+.c-ask-plant{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-ask-plant *{box-sizing:border-box}.c-ask-plant [hidden]{display:none!important}
+.c-ask-plant h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ask-plant p{margin:0;font-weight:500;text-wrap:pretty}
+.c-ask-plant .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-ask-plant .go:active{scale:.965;box-shadow:var(--dim-down)}
+.c-ask-plant .alt{all:unset;box-sizing:border-box;display:inline-grid;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-ask-plant :is(.go,.alt):focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px;border-radius:min(var(--radius-control),99px)}
+.c-ask-plant .in{--p:0;--g:56%;position:relative;height:34rem;color:oklch(from var(--accent) .26 .04 40);background:linear-gradient(oklch(from var(--accent) .95 .012 84),oklch(from var(--accent) .915 .022 78) 56%)}
+/* The flower that is coming: only the plant from the plate, printed on this paper, let up out of the ground. */
+.c-ask-plant .fl{position:absolute;left:69%;bottom:calc(100% - var(--g) - 6px);height:calc(var(--g)*.98);aspect-ratio:.77;translate:-56%;overflow:hidden;mix-blend-mode:multiply;clip-path:inset(100% 0 0);transition:clip-path .9s cubic-bezier(.3,0,.2,1)}
+.c-ask-plant .fl img{position:absolute;left:-12%;top:-9%;width:124%;filter:contrast(1.3) brightness(1.22);clip-path:polygon(16% 8%,84% 8%,84% 40%,62% 44%,60% 66%,67% 74%,67% 88%,40.3% 88%,40.3% 74%,43% 64%,43% 48%,40% 36%,16% 40%)}
+.c-ask-plant .up .fl{clip-path:inset(0)}
+/* Before that, only a thought of it in pencil. */
+.c-ask-plant .gh{clip-path:none;opacity:.2;filter:grayscale(1) contrast(1.1)}.c-ask-plant .up .gh{opacity:0}
+/* The ground, cut open. */
+.c-ask-plant .soil{position:absolute;inset:var(--g) 0 0;color:oklch(from var(--accent) .95 .025 80);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='300'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .07' numOctaves='6' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='7' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='250' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='500' height='300' filter='url(%23a)'/%3E%3C/svg%3E"),linear-gradient(oklch(from var(--accent) .42 .055 52),oklch(from var(--accent) .3 .045 44) 45%,oklch(from var(--accent) .23 .035 38));background-blend-mode:multiply}
+/* The top of it is crumbs, no two alike for a hand's width. */
+.c-ask-plant .soil::before{content:"";position:absolute;inset:-13px 0 auto;height:26px;--a:oklch(from var(--accent) .3 .045 48) 94%,#0000;--b:oklch(from var(--accent) .36 .05 52) 94%,#0000;background:radial-gradient(14px 9px at 12px 15px,var(--a)),radial-gradient(26px 11px at 47px 16px,var(--b)),radial-gradient(8px 6px at 80px 13px,var(--a)),radial-gradient(34px 9px at 113px 17px,var(--a)),radial-gradient(11px 10px at 152px 14px,var(--b)),radial-gradient(5px 4px at 168px 9px,var(--a)),radial-gradient(30px 12px at 196px 18px,var(--a)),radial-gradient(15px 9px at 236px 15px,var(--b)),radial-gradient(22px 7px at 268px 16px,var(--a)),linear-gradient(#0000 15px,oklch(from var(--accent) .31 .046 48) 0);background-size:290px 26px;-webkit-mask:linear-gradient(#000 58%,#0000);mask:linear-gradient(#000 58%,#0000)}
+.c-ask-plant .hole{position:absolute;left:69%;top:-10px;width:7.6rem;height:calc(12.4rem*.92);translate:-50%;border-radius:12px 12px 50% 50%/8px 8px 38% 38%;background:linear-gradient(90deg,rgb(0 0 0/.5),#0000 26% 74%,rgb(0 0 0/.34)),linear-gradient(oklch(from var(--accent) .2 .03 40),oklch(from var(--accent) .13 .02 36));box-shadow:inset 0 14px 18px rgb(0 0 0/.55),0 1px 0 rgb(255 255 255/.12);clip-path:inset(0 0 0 0);transition:opacity .35s}
+.c-ask-plant .bulb{position:absolute;left:69%;top:0;width:5.4rem;translate:-50% calc(-4.1rem + var(--p)*8.7rem);filter:drop-shadow(0 6px 5px rgb(0 0 0/.36));pointer-events:none}
+.c-ask-plant .bulb svg{display:block;width:100%;overflow:visible}.c-ask-plant .roots{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s .2s}.c-ask-plant .up .roots{stroke-dashoffset:0}
+/* The earth that goes back: it slides over the bulb once it is down. */
+.c-ask-plant .fill{position:absolute;left:69%;top:-12px;width:7.7rem;height:6.6rem;translate:-50%;border-radius:46% 46% 8px 8px/22px 22px 8px 8px;opacity:0;background:inherit;background-blend-mode:inherit;background-position:-120px 0;transition:opacity .3s;box-shadow:inset 0 2px 1px rgb(255 255 255/.14)}.c-ask-plant .up .fill{opacity:.93}.c-ask-plant .up .hole{opacity:.55}
+.c-ask-plant .deep{position:absolute;left:calc(69% + 5rem);top:0;height:10.7rem;width:4.6rem;border-left:1.5px solid rgb(255 255 255/.55);font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums}.c-ask-plant .deep::before{content:"";position:absolute;inset:0 auto 0 0;width:9px;background:linear-gradient(rgb(255 255 255/.7) 1.5px,#0000 0) 0 0/100% calc(100%/3 - .5px)}.c-ask-plant .deep output{position:absolute;left:16px;top:calc(var(--p)*9rem);white-space:nowrap}
+.c-ask-plant .press{all:unset;position:absolute;left:69%;top:-5.6rem;width:15rem;height:17.8rem;translate:-50%;cursor:pointer;border-radius:26px;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}.c-ask-plant .press:focus-visible{outline:3px solid #fff;outline-offset:-4px;box-shadow:0 0 0 3px oklch(from var(--accent) .26 .04 40)}
+.c-ask-plant .say{position:absolute;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);width:min(33rem,52cqi);display:grid;gap:14px}.c-ask-plant .say p{font-size:1.0625rem;max-width:23em}
+.c-ask-plant .up .how{display:none}
+.c-ask-plant .next{position:absolute;left:clamp(20px,4.6cqi,52px);top:clamp(22px,3.4cqi,36px);width:min(27rem,48cqi);display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.c-ask-plant .next p{font-size:1.0625rem}
+.c-ask-plant .next label{display:flex;gap:8px}.c-ask-plant .next input{flex:1;min-width:0;height:54px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.42);box-shadow:inset 0 2px 5px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.16);color:#fff;font:500 1.0625rem var(--font-body)}.c-ask-plant .next input::placeholder{color:rgb(255 255 255/.72);opacity:1}.c-ask-plant .next input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-ask-plant .go{--go:oklch(from var(--accent) .95 .025 80);--on:oklch(from var(--accent) .26 .04 40);padding:0 22px}
+@container (max-width:44rem){.c-ask-plant .in{--g:22.4rem;height:41rem}.c-ask-plant .fl{left:50%;height:16.4rem}.c-ask-plant .gh{height:11.4rem}.c-ask-plant .say{width:auto;right:20px}.c-ask-plant .up .say{right:42%}.c-ask-plant .hole,.c-ask-plant .bulb,.c-ask-plant .press,.c-ask-plant .fill{left:50%}.c-ask-plant .deep{left:calc(50% + 4.6rem)}.c-ask-plant .up :is(.hole,.bulb,.fill,.deep){visibility:hidden}.c-ask-plant .next{right:20px;width:auto;top:auto;bottom:18px}.c-ask-plant .up .next{top:26px;bottom:auto}.c-ask-plant .up .say{right:20px}.c-ask-plant .up .say p{display:none}}
+@container (max-width:21.9rem){.c-ask-plant .say{gap:8px}.c-ask-plant .say p{font-size:1rem}.c-ask-plant .gh{height:9.6rem}}
+@media (prefers-reduced-motion:reduce){.c-ask-plant *,.c-ask-plant ::before,.c-ask-plant ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ask-plant" aria-labelledby="ask-plant-h" data-flowers="06-20"><form class="in" novalidate>
+  <div class="fl gh" aria-hidden="true"><img src="pictures/plate-6.webp" alt=""></div><div class="fl" aria-hidden="true"><img src="pictures/plate-6.webp" alt=""></div>
+  <div class="say"><h2 id="ask-plant-h">One lily for the bank behind the station</h2><p>It has been bare since they moved the fence. <span class="how">Hold the earth until the bulb is down. </span>We do the real one on Saturday.</p></div>
+  <div class="soil"><div class="hole"></div><div class="bulb"><svg viewBox="0 0 90 104" aria-hidden="true"></svg></div><div class="fill"></div><div class="deep" aria-hidden="true"><output></output></div>
+    <button class="press" type="button" aria-label="Hold to plant the bulb"></button>
+    <div class="next"><p role="status">Lilies go in three times as deep as they are tall.</p><label hidden><input type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email"><button class="go">Tell me when</button></label><button class="alt" type="button" hidden>Take it out again</button></div></div>
+</form></section>
+<script type="module">
+let ids = 0;
+for (const s of document.querySelectorAll('.c-ask-plant')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), b = $('.press'), say = $('[role=status]'), first = say.textContent, out = $('output'), field = $('label'), mail = $('input'), undo = $('.alt'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, lang = document.documentElement.lang || undefined, g = `ask-plant-${++ids}`;
+  const c = (l, k, h) => `oklch(${l} ${k} ${h})`; $('.bulb svg').innerHTML = `<defs><radialGradient id="${g}" cx=".36" cy=".3" r=".85"><stop stop-color="${c(.96, .05, 88)}"/><stop offset=".45" stop-color="${c(.8, .1, 72)}"/><stop offset="1" stop-color="${c(.46, .1, 48)}"/></radialGradient></defs><g fill="none" stroke="${c(.88, .04, 85)}" stroke-width="2" stroke-linecap="round">${[[-26, 26], [-14, 34], [-3, 38], [9, 35], [22, 27]].map(([x, y]) => `<path class="roots" pathLength="1" d="M45 82q${x * .3} ${y * .5} ${x} ${y}"/>`).join('')}</g>
+    <path d="M45 4c3 12 5 18 12 25 14 10 26 18 26 34 0 15-17 23-38 23S7 78 7 63c0-16 12-24 26-34C40 22 42 16 45 4z" fill="url(#${g})"/><path d="M45 6c-2 20-20 30-26 46-3 10 0 22 12 30M45 6c2 20 20 30 26 46 3 10 0 22-12 30M45 10c-1 22-8 34-8 52 0 9 2 16 6 22M45 10c1 22 8 34 8 52 0 9-2 16-6 22" fill="none" stroke="${c(.42, .09, 46)}" stroke-opacity=".5" stroke-width="1.6"/><path d="M24 38c-6 6-9 12-9 20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>`;
+  // Lilies want a hundred days in the ground; if this year's flowering is nearer than that, it is next year's.
+  const [m, d] = s.dataset.flowers.split('-').map(Number), now = new Date(), DAY = 864e5; let when = new Date(now.getFullYear(), m - 1, d); if (when - now < 100 * DAY) when = new Date(now.getFullYear() + 1, m - 1, d);
+  const weeks = Math.round((when - now) / DAY / 7), date = when.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  let p = 0, down = false, in_ = false, last = 0, going = false; const set = (v) => { p = v; box.style.setProperty('--p', v.toFixed(3)); out.textContent = `${Math.round(v * 15)} cm`; };
+  const plant = () => { in_ = true; down = false; set(1); box.classList.add('up'); b.hidden = true; say.textContent = `It is in, 15 cm down. Look for it around ${date}, ${weeks} weeks from now.`; field.hidden = undo.hidden = false; mail.focus({ preventScroll: true }); };
+  const run = (t) => { const dt = Math.min(.2, (t - last) / 1000); last = t; if (in_) { going = false; return; } set(Math.min(1, Math.max(0, p + dt * (down ? 1 / .9 : -3)))); if (p >= 1) { going = false; return plant(); } if (down || p > 0) requestAnimationFrame(run); else going = false; };
+  const start = () => { if (in_) return; if (calm) return plant(); down = true; if (!going) { going = true; last = performance.now(); requestAnimationFrame(run); } }, stop = () => { if (down && !in_ && p < .9) say.textContent = 'A little longer. It has to go all the way down.'; down = false; };
+  b.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true }); b.setPointerCapture(e.pointerId); start(); }; b.onpointerup = b.onpointercancel = stop; b.oncontextmenu = (e) => e.preventDefault();
+  b.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } }; b.onkeyup = stop; b.onblur = stop; b.onclick = (e) => { if (!e.detail && calm) plant(); };
+  undo.onclick = () => { in_ = false; box.classList.remove('up'); b.hidden = false; field.hidden = undo.hidden = true; set(0); say.textContent = first; b.focus({ preventScroll: true }); };
+  box.onsubmit = (e) => { e.preventDefault(); if (!in_) return; if (!mail.value.trim() || !mail.checkValidity()) { say.textContent = 'That address is missing something.'; return mail.focus(); } field.hidden = undo.hidden = true; say.textContent = `One letter goes to ${mail.value.trim()} in ${when.toLocaleDateString(lang, { month: 'long', year: 'numeric' })}, with a photograph of your lily. Nothing before that.`; };
+  set(0);
+}
+</script>

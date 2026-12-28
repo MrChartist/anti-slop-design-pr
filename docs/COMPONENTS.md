@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**502 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**531 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -277,6 +277,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | I11 | Download the app |  | finished | `ask-app` |
 | I12 | Sticky bar at the bottom |  | finished | `ask-sticky` |
 | I13 | Two-way choice |  | finished | `ask-two` |
+| I14 | Knock on a coloured door | shut, opened with one field, sent | finished | `ask-doorbell-row` |
+| I15 | Table of promised lights | place yours, lit, taken back | finished | `ask-pledge` |
+| I16 | Three spoons, then the jar | three flavours, asked for | finished | `ask-taste` |
+| I17 | Tear-off calendar | next free day, kept, given back | finished | `ask-calendar` |
+| I18 | Pay what you can, on a scale | part, exact, more, a second seat | finished | `ask-slider-price` |
+| I19 | Sign on the dotted line | drawn or typed, stamped, torn up | finished | `ask-sign` |
+| I20 | Plant a bulb | hold to plant, reminder, taken out | finished | `ask-plant` |
+| I21 | Balloon up to your offer | three heights, by drag or keys | finished | `ask-ladder` |
+| I22 | Gift that paints the page | four sums or drag the edge | finished | `ask-half-page` |
+| I23 | Suitcase packed with three things | packing, shut, sent | finished | `ask-suitcase` |
+| I24 | Radio tuned to your reason | four stations, static, writing | finished | `ask-radio-dial` |
+| I25 | One free chair in the circle | free, seated, heads turn | finished | `ask-chair-circle` |
+| I26 | Write, stamp and post a card | three pictures, stamped, posted | finished | `ask-postcard` |
+| I27 | Countdown to the last train | days, last hour, ended | finished | `ask-last-train` |
 
 ## J. Feature parts
 
@@ -315,6 +329,21 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | K13 | Price card |  | finished | `plans` |
 | K14 | Number card |  | finished | `figures` |
 | K15 | Bank or member card |  | finished | `card-member` |
+| K16 | Card with a real window | shutters open and shut, the view shifts | finished | `card-window` |
+| K17 | Record that leaves its sleeve | in the sleeve, playing, stopped | finished | `card-record` |
+| K18 | Seed packet that tears open | shut, torn, days until sowing | finished | `card-seed` |
+| K19 | Boarding card on glass | minutes to boarding, lifted code | finished | `card-boarding` |
+| K20 | Wooden box of recipe cards | six cards, tabs, a flick | finished | `card-recipe` |
+| K21 | Tomorrow as a paper stage | sun dragged through the day | finished | `card-weather` |
+| K22 | Plant that wilts by the clock | dry, watered, full | finished | `card-pet` |
+| K23 | Fan of paint cards | the wall takes the one pulled out | finished | `card-swatch` |
+| K24 | Words pressed into thick paper | light follows, corner folds | finished | `card-letterpress` |
+| K25 | Bust under a lamp you carry | light from left to right, plate turns | finished | `card-museum` |
+| K26 | Parcel unwrapped day by day | posted, on the road, open | finished | `card-parcel` |
+| K27 | Gift card with a dial | amount, signed, in its sleeve | finished | `card-gift` |
+| K28 | Paper ridge with a flag | distance, height, four views | finished | `card-trail` |
+| K29 | Hello from a new neighbour | face made from the name, two questions | finished | `card-chat-guest` |
+| K30 | Five cards for one day | in the hand, on the table, day full | finished | `card-hand` |
 
 ## L. Team, people and proof
 

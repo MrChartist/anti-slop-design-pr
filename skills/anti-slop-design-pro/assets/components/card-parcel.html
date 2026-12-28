@@ -1,0 +1,83 @@
+<!--
+id: card-parcel
+title: A parcel on its way, unwrapped a day at a time
+use: an order, a present or a loan in the post, when waiting is half of it
+not: a warehouse with forty parcels; use rows with a state
+motion: each day takes something off: the string slips, the paper opens outwards, the lid lifts, and the thing rises on a spring; a day back wraps it up again
+keys: Tab to the days, left and right arrows, or press a day; the parcel itself is a button for the next day
+scene: a paper parcel on a blue table
+picture: the thing inside, cut out
+-->
+<style>
+.c-card-parcel{--p:oklch(from var(--accent) .7 .085 66);--ink:oklch(from var(--accent) .22 .07 262);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:radial-gradient(60% 70% at 68% 0,oklch(from var(--accent) .66 .13 262),#0000),oklch(from var(--accent) .5 .16 264)}
+.c-card-parcel::before{content:"";display:block;height:37rem}
+.c-card-parcel .say{position:absolute;left:clamp(22px,4.6cqi,52px);top:2.8rem;width:min(21rem,34cqi)}
+.c-card-parcel h2{margin:0;font:var(--display-weight) clamp(2.5rem,6.2cqi,4.3rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-parcel p{margin:1rem 0 0;font-weight:500;font-size:1.0625rem;line-height:1.42;max-width:27ch}
+.c-card-parcel .box{all:unset;position:absolute;right:clamp(2.5rem,8.5cqi,6.4rem);top:5.6rem;width:27rem;height:20rem;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:rotate(-3deg);perspective:80rem;transition:transform .5s var(--spring)}
+.c-card-parcel .box>*{position:absolute;transition:transform .5s var(--spring),opacity .3s,visibility .3s}
+.c-card-parcel .floor{inset:9% 1% -7%;border-radius:20px;background:oklch(from var(--accent) .26 .12 266/.75);filter:blur(24px)}
+.c-card-parcel .base{inset:0;background:linear-gradient(rgb(0 0 0/.16),#0000 30%),oklch(from var(--p) .6 c h);box-shadow:0 2px 4px rgb(0 0 0/.25)}
+/* The card box under the paper, and what is in it */
+.c-card-parcel .tray{inset:14px 18px;border-radius:7px;background:linear-gradient(oklch(from var(--accent) .5 .05 60),oklch(from var(--accent) .68 .055 66) 30%);box-shadow:inset 0 0 0 12px oklch(from var(--accent) .84 .045 74),inset 0 26px 26px 4px rgb(0 0 0/.42),inset 0 -6px 14px 8px rgb(0 0 0/.12),0 2px 3px rgb(0 0 0/.3)}
+.c-card-parcel .tray::after{content:"";position:absolute;inset:12px;background:radial-gradient(circle at 20% 30%,#fff 0 4%,#0000 22%),radial-gradient(circle at 78% 70%,#fff 0 5%,#0000 26%),radial-gradient(circle at 60% 20%,#fff 0 3%,#0000 18%),conic-gradient(from 20deg at 40% 60%,oklch(from var(--accent) .97 .01 80),oklch(from var(--accent) .87 .02 75) 12%,oklch(from var(--accent) .99 .01 80) 24%,oklch(from var(--accent) .88 .02 75) 39%,oklch(from var(--accent) .97 .01 80) 52%,oklch(from var(--accent) .86 .02 75) 66%,oklch(from var(--accent) .98 .01 80) 80%,oklch(from var(--accent) .89 .02 75));opacity:.92;box-shadow:inset 0 14px 22px rgb(0 0 0/.36)}
+.c-card-parcel .thing{left:11%;top:5%;width:78%;height:90%;object-fit:contain;transform:scale(.72) translateY(6%);filter:drop-shadow(0 6px 5px rgb(0 0 0/.4))}
+.c-card-parcel .lid{inset:10px 14px;border-radius:7px;transform-origin:50% 0;background:linear-gradient(90deg,#0000 calc(50% - 23px),rgb(255 255 255/.26) calc(50% - 23px) calc(50% + 23px),#0000 calc(50% + 23px)),linear-gradient(rgb(255 255 255/.22),#0000 40%),oklch(from var(--accent) .82 .05 74);box-shadow:inset 0 0 0 1px rgb(255 255 255/.25),0 2px 4px rgb(0 0 0/.35)}
+/* Four flaps of wrapping paper */
+.c-card-parcel .flap{inset:0;background:linear-gradient(var(--g,180deg),rgb(255 255 255/.2),#0000 46%,rgb(0 0 0/.1)),var(--p);backface-visibility:visible}
+.c-card-parcel .l{clip-path:polygon(0 0,52% 50%,52% 50%,0 100%);transform-origin:0 50%;--g:90deg}.c-card-parcel .r{clip-path:polygon(100% 0,48% 50%,100% 100%);transform-origin:100% 50%;--g:270deg}
+.c-card-parcel .t{clip-path:polygon(0 0,100% 0,56% 56%,44% 56%);transform-origin:50% 0}.c-card-parcel .b{clip-path:polygon(0 100%,100% 100%,57% 40%,43% 40%);transform-origin:50% 100%;--g:0deg}
+.c-card-parcel .seam{inset:0;border-radius:5px;filter:none;background:linear-gradient(rgb(255 255 255/.34) 1px,#0000 3px);box-shadow:inset 0 -3px 4px rgb(0 0 0/.22),inset 3px 0 5px -2px rgb(255 255 255/.3),inset -4px 0 6px -2px rgb(0 0 0/.24);pointer-events:none}
+.c-card-parcel .seam svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-card-parcel .string{inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;filter:drop-shadow(0 3px 2px rgb(0 0 0/.4))}
+.c-card-parcel .label{left:7%;top:53%;width:47%;height:36%;box-sizing:border-box;padding:.8rem 1rem;border-radius:4px;background:linear-gradient(160deg,#fff,oklch(from var(--accent) .95 .02 85));color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.3),0 5px 8px -4px rgb(0 0 0/.35);font-weight:600;font-size:.875rem;line-height:1.4;transform:rotate(1.6deg)}
+.c-card-parcel .label b{display:block;font:var(--display-weight) 1.45rem/1.1 var(--font-display);letter-spacing:var(--display-tracking);margin-bottom:.15rem}
+.c-card-parcel .stamps{right:5.5%;top:8%;display:flex;gap:7px;transform:rotate(2.4deg)}
+.c-card-parcel .stamps span{width:4.5rem;height:5.4rem;padding:6px;background:radial-gradient(circle at 50% 50%,#0000 2.4px,#fff 2.8px) -4.5px -4.5px/9px 9px,linear-gradient(#fff,#fff) 50%/calc(100% - 9px) calc(100% - 9px) no-repeat;filter:drop-shadow(0 1px 1px rgb(0 0 0/.35));box-sizing:border-box}
+.c-card-parcel .stamps img{display:block;width:100%;height:100%;object-fit:cover}
+.c-card-parcel .mark{right:13%;top:3%;width:8.4rem;overflow:visible;fill:none;stroke:oklch(from var(--accent) .25 .06 262/.75);stroke-width:2.4;transform:rotate(-9deg)}
+.c-card-parcel .mark text{fill:oklch(from var(--accent) .25 .06 262/.85);stroke:none;font:600 13px var(--font-body);text-anchor:middle}
+/* What each day has taken off */
+.c-card-parcel:not([data-d="0"]) .string{transform:translateY(46%) rotate(14deg) scale(1.05);opacity:0;visibility:hidden}
+.c-card-parcel:is([data-d="2"],[data-d="3"]) .l{transform:rotateY(-158deg) scaleX(.62)}.c-card-parcel:is([data-d="2"],[data-d="3"]) .r{transform:rotateY(158deg) scaleX(.62)}.c-card-parcel:is([data-d="2"],[data-d="3"]) .t{transform:rotateX(156deg) scaleY(.5)}.c-card-parcel:is([data-d="2"],[data-d="3"]) .b{transform:rotateX(-156deg) scaleY(.5)}
+.c-card-parcel:is([data-d="2"],[data-d="3"]) .flap{filter:brightness(.86)}
+.c-card-parcel:is([data-d="2"],[data-d="3"]) :is(.label,.stamps,.mark,.seam){opacity:0;visibility:hidden;transform:scale(.94)}
+.c-card-parcel[data-d="3"] .lid{transform:rotateX(74deg) translateY(-22%);opacity:0;visibility:hidden}
+.c-card-parcel[data-d="3"] .thing{transform:scale(1.2) translateY(-7%) rotate(3deg);filter:drop-shadow(0 26px 16px rgb(0 0 0/.42))}
+.c-card-parcel .days{position:absolute;left:clamp(16px,4cqi,44px);right:clamp(16px,4cqi,44px);bottom:1.7rem;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .34 .13 265);box-shadow:inset 0 2px 5px rgb(0 0 0/.34),0 1px 0 rgb(255 255 255/.18)}
+.c-card-parcel .days::before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/4);translate:calc(var(--d,0)*100%);border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,oklch(from var(--accent) .93 .025 262));box-shadow:0 1px 2px rgb(0 0 0/.3),0 8px 14px -6px rgb(0 0 0/.5);transition:translate .45s var(--spring)}
+.c-card-parcel .days button{all:unset;box-sizing:border-box;position:relative;display:grid;place-content:center;min-height:52px;text-align:center;font-weight:600;font-size:.9375rem;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s;border-radius:min(var(--radius-control),99px)}
+.c-card-parcel .days button[aria-pressed=true]{color:var(--ink)}
+.c-card-parcel .days small{font-size:.75rem;font-weight:500}
+.c-card-parcel :is(.box,.days button):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14px}.c-card-parcel .days button:focus-visible{outline-offset:-3px;outline-color:var(--ink);box-shadow:0 0 0 2px #fff}
+@container (max-width:62rem){.c-card-parcel .box{right:-1rem;transform:rotate(-3deg) scale(.86);transform-origin:100% 40%}}
+@container (max-width:46rem){.c-card-parcel::before{height:43rem}.c-card-parcel .say{width:auto;right:22px;top:1.7rem}.c-card-parcel h2{font-size:2.5rem}.c-card-parcel p{margin-top:.5rem;max-width:none;min-height:2.9em}.c-card-parcel .box{right:auto;left:50%;top:15.4rem;margin-left:-13.5rem;transform-origin:50% 0;transform:rotate(-3deg) scale(.74)}.c-card-parcel .days button{font-size:.8125rem}.c-card-parcel .days small{font-size:.6875rem}}
+@media (forced-colors:active){.c-card-parcel .days::before{background:Highlight}.c-card-parcel .days button{forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-card-parcel *,.c-card-parcel ::before{transition:none!important}}
+</style>
+<section class="c-card-parcel" data-d="0" aria-labelledby="card-parcel-h">
+  <div class="say"><h2 id="card-parcel-h"></h2><p role="status"></p></div>
+  <button class="box" type="button">
+    <span class="floor"></span><span class="base"></span><span class="tray"></span><img class="thing" src="pictures/thing-2.webp" alt=""><span class="lid"></span>
+    <span class="flap l"></span><span class="flap r"></span><span class="flap b"></span><span class="flap t"></span>
+    <span class="seam"><svg viewBox="0 0 432 320" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 0 190 179H242L432 0M0 320 186 140M432 320 246 140" stroke="rgb(0 0 0/.2)" stroke-width="1.500"/><path d="M0 1.500 190 180.500H242L432 1.500" stroke="rgb(255 255 255/.24)"/></svg></span>
+    <span class="stamps"><span><img src="pictures/plate-13.webp" alt=""></span><span><img src="pictures/plate-1.webp" alt=""></span></span>
+    <svg class="mark" viewBox="0 0 170 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><circle cx="40" cy="40" r="23"/><path d="M78 22q12-8 24 0t24 0 24 0 18 0M78 36q12-8 24 0t24 0 24 0 18 0M78 50q12-8 24 0t24 0 24 0 18 0"/><text x="40" y="45"></text></svg>
+    <span class="label"><b>For Mara</b>Quay Lane 9, second bell<br>Handle like a sleeping cat</span>
+    <svg class="string" viewBox="0 0 432 320" preserveAspectRatio="none" aria-hidden="true"><g stroke="oklch(from var(--accent) .5 .06 60)" stroke-width="7"><path d="M236-1V321M-1 142H433"/><path d="M236 142c-52-62-96-44-82-14s50 28 82 14c40-66 92-58 84-24s-52 38-84 24M236 142c-14 34-30 52-54 62M236 142c12 36 30 48 60 54"/></g><g stroke="oklch(from var(--accent) .93 .05 88)" stroke-width="5"><path d="M236-1V321M-1 142H433"/><path d="M236 142c-52-62-96-44-82-14s50 28 82 14c40-66 92-58 84-24s-52 38-84 24M236 142c-14 34-30 52-54 62M236 142c12 36 30 48 60 54"/></g><g stroke="oklch(from var(--accent) .62 .15 28)" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="butt"><path d="M236-1V321M-1 142H433"/><path d="M236 142c-52-62-96-44-82-14s50 28 82 14c40-66 92-58 84-24s-52 38-84 24M236 142c-14 34-30 52-54 62M236 142c12 36 30 48 60 54"/></g><circle cx="236" cy="142" r="10" fill="oklch(from var(--accent) .9 .05 85)" stroke="oklch(from var(--accent) .6 .08 50)"/></svg>
+  </button>
+  <div class="days" role="group" aria-label="Days"></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-parcel')) {
+  // Posted today, there in three days. Sundays do not count for the post.
+  const $ = (q) => s.querySelector(q), step = (d, by) => { const n = new Date(d); do n.setDate(n.getDate() + by); while (!n.getDay()); return n; }, now = new Date(), D = [now.getDay() ? now : step(now, -1)]; for (let i = 0; i < 3; i++) D.push(step(D[i], 1));
+  const DAY = D.map((d) => d.toLocaleDateString('en-GB', { weekday: 'long' })), SAY = [['Posted', `Left the counter in Porto on ${DAY[0]}, string and all.`], ['On the road', 'Checked at the border. They kept the string, and everything else is there.'], ['In town', 'At the depot on Mill Road. The paper gave up in the rain; the box did not.'], ['It pours', 'A teapot, with its lid, and not a chip on it. Two cups if you are honest.']];
+  const days = $('.days'), h = $('h2'), say = $('p'), box = $('.box'); let d = -1; $('.mark text').textContent = `${D[0].getDate()}.${D[0].getMonth() + 1}`;
+  const today = D.findIndex((x) => x.toDateString() === now.toDateString()), one = (i) => i === today ? 'today' : D[i].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  days.innerHTML = DAY.map((n, i) => `<button type="button">${n}<small>${one(i)}</small></button>`).join(''); const B = [...days.children];
+  const set = (i) => { if (i === d) return; d = i; s.dataset.d = i; days.style.setProperty('--d', i); h.textContent = SAY[i][0]; say.textContent = SAY[i][1]; B.forEach((b, k) => { b.ariaPressed = String(k === i); }); box.ariaLabel = i < 3 ? `The parcel. Go on to ${DAY[i + 1]}` : 'A teapot. Wrap it up again'; };
+  B.forEach((b, i) => { b.onclick = () => set(i); b.onkeydown = (e) => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: 3 }[e.key]; if (n === undefined || !B[n]) return; e.preventDefault(); B[n].focus(); set(n); }; });
+  box.onclick = () => set((d + 1) % 4); set(0);
+}
+</script>

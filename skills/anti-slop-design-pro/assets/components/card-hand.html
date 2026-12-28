@@ -1,0 +1,79 @@
+<!--
+id: card-hand
+title: Five cards in the hand; play what fits the day
+use: choosing a few out of a few when they share one budget: hours, money, seats, courses of a meal
+not: long lists, or choices that do not add up to anything
+motion: the hand fans out and the card under the pointer stands up; played, it flies to the table on a spring and the others close ranks
+keys: Tab to the hand, left and right arrows go from card to card, Enter plays one or takes it back
+scene: a hand of printed cards over a linen table
+-->
+<style>
+.c-card-hand{--cw:10.6rem;--ch:15.2rem;--ink:oklch(from var(--accent) .27 .045 300);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:radial-gradient(70% 70% at 40% 0,rgb(255 255 255/.8),#0000),oklch(from var(--accent) .9 .018 85);user-select:none;-webkit-user-select:none}
+.c-card-hand::before{content:"";display:block;height:39rem}
+.c-card-hand .linen{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.c-card-hand .say{position:absolute;left:clamp(22px,4.6cqi,52px);top:2.6rem;width:min(19rem,31cqi);pointer-events:none}
+.c-card-hand h2{margin:0;font:var(--display-weight) clamp(2.4rem,5.5cqi,3.6rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-hand p{margin:1rem 0 0;font-weight:500;font-size:1.0625rem;line-height:1.42;min-height:4.3em}
+/* The day on the cloth: six hours, stitched. A card covers the hours it takes. */
+.c-card-hand .day{position:absolute;left:36%;right:clamp(22px,4.6cqi,52px);top:2.6rem;height:15.2rem;display:grid;grid-template-columns:repeat(6,1fr);border:2px dashed oklch(from var(--ink) l c h/.3);border-radius:18px;overflow:hidden;pointer-events:none}
+.c-card-hand .day span{padding:.6rem .7rem;font-weight:600;font-size:.8125rem;color:oklch(from var(--ink) .45 c h);align-self:end}
+.c-card-hand .day i{position:absolute;inset:0 auto 0 calc(var(--f)*100%/6);width:calc(var(--n)*100%/6);background:oklch(from var(--c) l c h/.3);box-shadow:inset 1px 0 0 oklch(from var(--c) l c h/.7),inset -1px 0 0 oklch(from var(--c) l c h/.7)}
+.c-card-hand .deck{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.c-card-hand .deck button{all:unset;position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);border-radius:15px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;transform:translate(calc(var(--x,0)*1px),calc(var(--y,0)*1px)) rotate(calc(var(--a,0)*1deg)) scale(var(--s,1));transition:transform .5s var(--spring),box-shadow .3s;background:var(--c);color:var(--i);overflow:hidden;box-shadow:inset 0 0 0 7px oklch(from var(--accent) .985 .008 90),inset 0 1px 0 7px rgb(0 0 0/.14),0 0 0 .5px rgb(0 0 0/.2),0 1px 2px rgb(0 0 0/.22),0 10px 18px -8px rgb(0 0 0/.42)}
+.c-card-hand .deck button.up{box-shadow:inset 0 0 0 7px oklch(from var(--accent) .985 .008 90),inset 0 1px 0 7px rgb(0 0 0/.14),0 0 0 .5px rgb(0 0 0/.2),0 2px 3px rgb(0 0 0/.2),0 30px 34px -16px rgb(0 0 0/.55)}
+.c-card-hand .deck button.held{transition:none;cursor:grabbing}
+.c-card-hand .deck svg{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:9px}
+.c-card-hand .deck b{position:absolute;left:1.05rem;top:.85rem;font:var(--display-weight) 2.5rem/1 var(--font-display);letter-spacing:-.04em}
+.c-card-hand .deck i{position:absolute;left:1.1rem;top:3.35rem;font-style:normal;font-weight:600;font-size:1.0625rem}
+.c-card-hand .deck button::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgb(255 255 255/.2),#0000 34%);border-radius:inherit;pointer-events:none}
+.c-card-hand .deck button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@container (max-width:62rem){.c-card-hand{--k:1}.c-card-hand .say{width:28cqi}}
+@container (max-width:46rem){.c-card-hand::before{height:41rem}.c-card-hand .say{width:auto;right:22px;top:1.5rem}.c-card-hand h2{font-size:2.35rem}.c-card-hand p{margin-top:.4rem;min-height:2.9em;font-size:1rem}.c-card-hand .day{left:14px;right:14px;top:9.6rem;height:10rem}.c-card-hand .day span{padding:.35rem .4rem;font-size:.75rem}.c-card-hand .deck button{--cw:8.6rem;--ch:12.6rem;border-radius:13px}.c-card-hand .deck b{font-size:2rem}.c-card-hand .deck i{top:2.85rem;font-size:.9375rem}}
+@media (forced-colors:active){.c-card-hand .deck button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-hand .deck button{transition:none}}
+</style>
+<section class="c-card-hand" aria-labelledby="card-hand-h">
+  <svg class="linen" aria-hidden="true"><filter id="card-hand-linen" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .035" numOctaves="2" result="a"/><feTurbulence type="fractalNoise" baseFrequency=".035 .9" numOctaves="2" seed="5" result="b"/><feComposite in="a" in2="b" operator="arithmetic" k2=".5" k3=".5"/><feColorMatrix values=".7 0 0 0 .5 .7 0 0 0 .49 .7 0 0 0 .47 0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#card-hand-linen)"/></svg>
+  <div class="say"><h2 id="card-hand-h"></h2><p role="status"></p></div>
+  <div class="day" aria-hidden="true"></div>
+  <ul class="deck" aria-label="Your hand"></ul>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-hand')) {
+  const o = (l, c, h) => `oklch(from var(--accent) ${l} ${c} ${h})`, W = '#fff';
+  // name, hours, ground, ink, picture: 146 by 230, drawn from few big shapes
+  const C = [
+    ['Swim', 1, o(.55, .13, 236), W, `<path d="M0 118q18-16 36 0t37 0 37 0 36 0v112H0Z" fill="${o(.72, .11, 220)}"/><path d="M0 148q18-16 36 0t37 0 37 0 36 0v82H0Z" fill="${o(.46, .13, 245)}"/><path d="M0 180q18-16 36 0t37 0 37 0 36 0v50H0Z" fill="${o(.34, .11, 252)}"/><circle cx="98" cy="110" r="15" fill="${o(.8, .15, 60)}"/><path d="M0 130q18-16 36 0t37 0 37 0 36 0v12q-18 16-36 0t-37 0-37 0-36 0Z" fill="${o(.6, .13, 230)}"/>`],
+    ['Cook', 2, o(.64, .19, 34), W, `<path d="M56 112c-10-12 10-18 0-32M80 112c-10-12 10-18 0-32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><rect x="24" y="140" width="98" height="62" rx="14" fill="${o(.28, .07, 25)}"/><path d="M24 154h98" stroke="rgb(255 255 255/.22)" stroke-width="3"/><rect x="18" y="126" width="110" height="15" rx="7.500" fill="${o(.9, .09, 85)}"/><circle cx="73" cy="122" r="7" fill="${o(.9, .09, 85)}"/><path d="M24 160H10M122 160h14" stroke="${o(.28, .07, 25)}" stroke-width="10" stroke-linecap="round"/><path d="M0 206h146v24H0Z" fill="${o(.48, .16, 28)}"/>`],
+    ['Read', 2, o(.86, .15, 92), o(.27, .045, 300), `<path d="M73 132C56 118 34 116 12 122v78c22-6 44-4 61 10 17-14 39-16 61-10v-78c-22-6-44-4-61 10Z" fill="#fff"/><path d="M73 132v78c17-14 39-16 61-10v-78c-22-6-44-4-61 10Z" fill="${o(.92, .03, 90)}"/><path d="M24 140q20-4 38 5M24 156q20-4 38 5M24 172q20-4 38 5M84 145q18-9 38-5M84 161q18-9 38-5" fill="none" stroke="${o(.27, .045, 300)}" stroke-width="3.500" stroke-linecap="round" opacity=".55"/><path d="M92 128v52l9-8 9 6v-56Z" fill="${o(.6, .2, 28)}"/>`],
+    ['Walk', 3, o(.56, .11, 160), W, `<circle cx="104" cy="92" r="19" fill="${o(.88, .14, 88)}"/><path d="M0 166 50 98l34 46 18-22 44 58v50H0Z" fill="${o(.42, .09, 165)}"/><path d="M50 98 33 121l12 8 9-9 13 1Z" fill="#fff"/><path d="M0 190q60-34 146-6v46H0Z" fill="${o(.32, .075, 165)}"/><path d="M64 230c-10-18 34-20 22-38-6-9-18-6-16-16" fill="none" stroke="${o(.9, .07, 88)}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>`],
+    ['Nap', 1, o(.4, .12, 295), W, `<path d="M112 96a44 44 0 1 1-52-34 36 36 0 0 0 52 34Z" transform="translate(-6 46)" fill="${o(.92, .08, 95)}"/><circle cx="112" cy="104" r="3.500" fill="#fff"/><circle cx="124" cy="150" r="2.500" fill="#fff"/><circle cx="28" cy="96" r="2.500" fill="#fff"/><path d="M0 200q36-22 73-4t73-6v40H0Z" fill="${o(.3, .1, 292)}"/>`]];
+  const $ = (q) => s.querySelector(q), deck = $('.deck'), h = $('h2'), say = $('p'), DAY = 6, NOON = 12, word = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'], hrs = (n) => `${n} ${n === 1 ? 'hour' : 'hours'}`;
+  deck.innerHTML = C.map(([n, k, c, i, art]) => `<li><button type="button" style="--c:${c};--i:${i}"><svg viewBox="0 0 146 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${art}</svg><b>${k}</b><i>${n}</i></button></li>`).join('');
+  $('.day').innerHTML = Array.from({ length: DAY }, (_, i) => `<span>${NOON + i}:00</span>`).join('');
+  const B = [...deck.querySelectorAll('button')]; let hand = [0, 1, 2, 3, 4], table = [], at = -1, grab, cur = 2;
+  const used = () => table.reduce((n, i) => n + C[i][1], 0), place = (b, o) => { for (const k in o) b.style.setProperty(`--${k}`, (+o[k]).toFixed(k === 's' ? 3 : 1)); };
+  const lay = () => {
+    const w = s.clientWidth, T = s.clientHeight, ph = w < 736, d = $('.day'), cw = B[0].offsetWidth, ch = B[0].offsetHeight, n = hand.length, gap = Math.min(ph ? (w - cw - 24) / Math.max(1, n - 1) : cw * .8, ph ? 74 : 150), turn = ph ? 6 : 7;
+    hand.forEach((i, k) => { if (grab?.i === i && grab.moved) return; const q = k - (n - 1) / 2, up = i === at, near = at >= 0 && hand.includes(at) && !up ? Math.sign(k - hand.indexOf(at)) * (ph ? 9 : 22) : 0; B[i].style.zIndex = up ? 20 : k + 1; B[i].classList.toggle('up', up); place(B[i], { x: w / 2 + q * gap + near, y: T - ch * (ph ? .5 : .44) + q * q * (ph ? 6 : 8) - (up ? ch * .2 : 0), a: up ? q * 1.5 : q * turn, s: up ? 1.05 : 1 }); });
+    for (const x of d.querySelectorAll('i')) x.remove(); let t = 0; const hr = d.clientWidth / DAY, H = d.clientHeight - (ph ? 34 : 44), sc = Math.min(H / ch, ph ? .62 : .86); // a card lies in the middle of its hours
+    table.forEach((i, k) => { const c = C[i][1], up = i === at, band = document.createElement('i'); band.style.cssText = `--f:${t};--n:${c};--c:${C[i][2]}`; d.prepend(band); if (!(grab?.i === i && grab.moved)) { B[i].style.zIndex = up ? 20 : k + 1; B[i].classList.toggle('up', false); const wide = Math.min(sc, (c * hr + (ph ? 14 : 24)) / cw), half = wide * cw / 2 + 6; place(B[i], { x: Math.max(d.offsetLeft + half, Math.min(d.offsetLeft + d.offsetWidth - half, d.offsetLeft + hr * (t + c / 2))), y: d.offsetTop + 8 + H / 2 - (up ? 4 : 0), a: [-2.2, 1.6, -1, 2.4, -1.5][i], s: wide * (up ? 1.04 : 1) }); } t += c; });
+    B.forEach((b, i) => { b.tabIndex = i === cur ? 0 : -1; b.ariaPressed = String(table.includes(i)); b.ariaLabel = `${C[i][0]}, ${hrs(C[i][1])}${table.includes(i) ? ', on the table' : ''}`; });
+  };
+  const tell = (extra) => { const left = DAY - used(); h.textContent = left === DAY ? 'Sunday has six hours' : left ? `${word[left]} ${left === 1 ? 'hour' : 'hours'} left` : 'That is a Sunday'; let t = NOON; const list = table.map((i) => { const x = `${C[i][0]} at ${t}:00`; t += C[i][1]; return x; }); say.textContent = extra || (list.length ? `${list.join(', ')}.` : 'Play what fits. The rest can wait for next week.'); };
+  const play = (i) => { if (table.includes(i)) { table = table.filter((x) => x !== i); hand = [...hand, i].sort((a, b) => a - b); at = -1; tell(); return lay(); }
+    const left = DAY - used(); if (C[i][1] > left) { tell(left ? `${C[i][0]} takes ${hrs(C[i][1])}, and there ${left === 1 ? 'is' : 'are'} ${left}. Take something back first.` : 'The day is full. Press a card on the table to take it back.'); lay(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) B[i].animate({ translate: ['0 0', '-9px 0', '8px 0', '-5px 0', '0 0'] }, 300); return; }
+    hand = hand.filter((x) => x !== i); table.push(i); at = -1; tell(); lay(); };
+  B.forEach((b, i) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !grab) { at = i; lay(); } });
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); cur = i; at = i; b.focus({ preventScroll: true, focusVisible: false }); b.setPointerCapture(e.pointerId); const r = s.getBoundingClientRect(); grab = { i, x: e.clientX, y: e.clientY, ox: +b.style.getPropertyValue('--x') - (e.clientX - r.left), oy: +b.style.getPropertyValue('--y') - (e.clientY - r.top), was: table.includes(i) }; lay(); });
+    b.addEventListener('pointermove', (e) => { if (grab?.i !== i) return; if (!grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 7) return; if (!grab.moved) { grab.moved = true; b.classList.add('held', 'up'); b.style.zIndex = 30; lay(); } const r = s.getBoundingClientRect(); place(b, { x: e.clientX - r.left + grab.ox, y: e.clientY - r.top + grab.oy, a: Math.max(-12, Math.min(12, e.movementX * .8)), s: 1.02 }); });
+    const drop = (e) => { if (grab?.i !== i) return; const g = grab; grab = undefined; b.classList.remove('held'); const on = e.clientY - s.getBoundingClientRect().top < s.clientHeight * .54; if (e.type === 'pointerup' && (g.moved ? on !== g.was : true)) play(i); else lay(); if (e.pointerType !== 'mouse') { at = -1; lay(); } };
+    b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop);
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { cur = i; at = i; lay(); } });
+    b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) { play(i); at = i; lay(); } return; } const all = [...hand, ...table], n = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!n) return; e.preventDefault(); cur = at = all[(all.indexOf(i) + n + all.length) % all.length]; lay(); B[cur].focus({ preventScroll: true }); };
+  });
+  deck.addEventListener('pointerleave', () => { if (!grab) { at = -1; lay(); } }); deck.addEventListener('focusout', (e) => { if (!deck.contains(e.relatedTarget)) { at = -1; lay(); } });
+  tell(); new ResizeObserver(lay).observe(s); lay();
+}
+</script>

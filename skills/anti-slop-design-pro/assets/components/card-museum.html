@@ -1,0 +1,64 @@
+<!--
+id: card-museum
+title: One thing in a dark room; you carry the light round it
+use: a single object that deserves a slow look: a sculpture, a tool, a jewel, a prototype
+not: things to compare or buy in a hurry
+motion: the lamp follows the hand along its rail; light and shadow cross the face and the wall together; the brass plate turns over on its long edge
+keys: Tab to the lamp, arrows carry it round, Home and End to either side; the plate is a button
+scene: a marble head on a plinth, one lamp on a rail
+picture: a cut-out with soft light and clear relief
+-->
+<style>
+.c-card-museum{--a:-.5;--w:oklch(from var(--accent) .96 .045 80);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(27rem 24rem at calc(50% - var(--a)*15rem) 44%,oklch(from var(--accent) .4 .035 70),#0000),linear-gradient(oklch(from var(--accent) .17 .018 60) 78%,oklch(from var(--accent) .09 .012 60) 78.2%,oklch(from var(--accent) .15 .018 60))}
+.c-card-museum::before{content:"";display:block;height:39rem}
+.c-card-museum .rail{position:absolute;inset:1.5rem 12% auto;height:4px;border-radius:4px;background:linear-gradient(rgb(255 255 255/.32),rgb(255 255 255/.08))}
+.c-card-museum .lamp{all:unset;position:absolute;left:calc(50% + var(--a)*50%);top:-12px;width:60px;height:62px;margin-left:-30px;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.c-card-museum .lamp:active{cursor:grabbing}
+.c-card-museum .lamp svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 14px;rotate:calc(var(--a)*50deg)}
+.c-card-museum .beam{position:absolute;left:calc(12% + (1 + var(--a))*38%);top:3.4rem;width:26rem;height:34rem;margin-left:-13rem;transform-origin:50% 0;rotate:calc(var(--a)*50deg);background:linear-gradient(oklch(from var(--w) l c h/.42),oklch(from var(--w) l c h/.05) 62%,#0000);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(13px);mix-blend-mode:screen;pointer-events:none}
+.c-card-museum .thing{position:absolute;left:50%;bottom:10.4rem;height:23.4rem;aspect-ratio:300/482;translate:-50% 0;pointer-events:none;perspective:60rem}
+.c-card-museum .thing>div{position:absolute;inset:0;transform:rotateY(calc(var(--a)*-15deg))}
+.c-card-museum .thing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.c-card-museum .cast{filter:brightness(0) blur(15px);opacity:.75;transform:translate(calc(var(--a)*-13rem),.6rem) scale(1.16) skewX(calc(var(--a)*9deg))}
+.c-card-museum .dark{filter:brightness(.2) contrast(1.1) saturate(.8)}
+.c-card-museum .key{filter:brightness(1.26) contrast(1.24) sepia(.16);--at:calc(50% + var(--a)*58%);-webkit-mask:radial-gradient(76% 92% at var(--at) 26%,#000 26%,rgb(0 0 0/.55) 58%,#0000 88%);mask:radial-gradient(76% 92% at var(--at) 26%,#000 26%,rgb(0 0 0/.55) 58%,#0000 88%)}
+.c-card-museum .hot{filter:brightness(1.7) contrast(1.3) sepia(.2);--at:calc(50% + var(--a)*72%);-webkit-mask:radial-gradient(46% 70% at var(--at) 18%,#000,#0000);mask:radial-gradient(46% 70% at var(--at) 18%,#000,#0000)}
+.c-card-museum .plinth{position:absolute;left:50%;bottom:-1rem;width:19rem;height:11.6rem;translate:-50% 0;perspective:52rem;perspective-origin:50% -60%}
+.c-card-museum .plinth i{position:absolute;inset:0;background:linear-gradient(oklch(from var(--w) calc(.5 + (1 - max(var(--a),0 - var(--a)))*.24) .022 70),oklch(from var(--w) .2 .015 60) 88%);box-shadow:inset 0 2px 1px rgb(255 255 255/.35)}
+.c-card-museum .plinth i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/calc(.24 + var(--a)*.5)),#0000 46% 54%,rgb(0 0 0/calc(.24 - var(--a)*.5)))}
+.c-card-museum .plinth b{position:absolute;inset:auto 0 100%;height:1.7rem;transform-origin:50% 100%;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);background:radial-gradient(44% 90% at calc(50% - var(--a)*26%) 60%,rgb(0 0 0/.7),#0000),oklch(from var(--w) .8 .03 75)}
+.c-card-museum .plate{all:unset;position:absolute;left:50%;bottom:2rem;width:16rem;height:6rem;margin-left:-8rem;perspective:50rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-card-museum .plate>span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--spring),scale .5s var(--spring),translate .5s var(--spring)}
+.c-card-museum .plate[aria-expanded=true]>span{transform:rotateX(180deg);scale:1.28;translate:0 -1.1rem}
+.c-card-museum .plate span span{position:absolute;inset:0;display:grid;place-content:center;gap:2px;padding:0 1.1rem;text-align:center;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:oklch(from var(--w) .22 .05 65);text-shadow:0 1px 0 rgb(255 255 255/.4);font-weight:600;font-size:.8125rem;line-height:1.3;background:radial-gradient(circle at 10px 10px,oklch(from var(--w) .4 .06 65) 2px,#0000 3px),radial-gradient(circle at calc(100% - 10px) 10px,oklch(from var(--w) .4 .06 65) 2px,#0000 3px),radial-gradient(circle at 10px calc(100% - 10px),oklch(from var(--w) .4 .06 65) 2px,#0000 3px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),oklch(from var(--w) .4 .06 65) 2px,#0000 3px),linear-gradient(100deg,#0000,rgb(255 255 255/.6) calc(50% + var(--a)*44%),#0000 calc(72% + var(--a)*44%)),repeating-linear-gradient(90deg,rgb(0 0 0/.045) 0 1px,#0000 1px 3px),oklch(from var(--w) .76 .1 84);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 -1px 1px rgb(0 0 0/.4),0 1px 1px rgb(0 0 0/.7),0 5px 8px rgb(0 0 0/.5)}
+.c-card-museum .plate span span+span{transform:rotateX(180deg);font-size:.75rem;padding:0 1.4rem}
+.c-card-museum .plate b{font:var(--display-weight) 1.5rem/1.05 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-card-museum :is(.lamp,.plate):focus-visible{outline:3px solid #fff;outline-offset:5px;border-radius:8px}
+.c-card-museum .plate[aria-expanded=true]:focus-visible{outline-offset:28px}
+@container (max-width:44rem){.c-card-museum .thing{height:22rem}.c-card-museum .plate[aria-expanded=true]>span{scale:1.22}.c-card-museum .rail{inset-inline:15%}.c-card-museum .beam{left:calc(15% + (1 + var(--a))*35%);width:18rem;margin-left:-9rem;rotate:calc(var(--a)*32deg)}.c-card-museum .lamp svg{rotate:calc(var(--a)*32deg)}.c-card-museum .cast{transform:translate(calc(var(--a)*-7rem),.6rem) scale(1.12)}}
+@media (forced-colors:active){.c-card-museum .plate span span{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-museum .plate>span{transition:none}}
+</style>
+<section class="c-card-museum" aria-label="A marble head in a dark room">
+  <span class="beam"></span>
+  <div class="thing"><img class="cast" src="pictures/head-3.webp" alt=""><div><img class="dark" src="pictures/head-3.webp" alt="A marble head of a young Roman woman with waved hair and a plait on each shoulder"><img class="key" src="pictures/head-3.webp" alt=""><img class="hot" src="pictures/head-3.webp" alt=""></div></div>
+  <div class="plinth"><b></b><i></i></div>
+  <div class="rail"><button class="lamp" type="button" role="slider" aria-label="Lamp" aria-valuemin="-100" aria-valuemax="100"><svg viewBox="0 0 60 62" aria-hidden="true"><path d="M28 8h4v14h-4z" fill="oklch(from var(--w) .55 .02 70)"/><path d="M20 20h20l5 24H15Z" fill="oklch(from var(--w) .3 .02 65)"/><path d="M22 20h5l-3 24h-9Z" fill="oklch(from var(--w) .52 .02 70)"/><ellipse cx="30" cy="44" rx="15" ry="4.500" fill="#fff"/></svg></button></div>
+  <button class="plate" type="button" aria-expanded="false"><span><span><b>Claudia Octavia</b>Rome, about 50 to 70</span><span aria-hidden="true">Daughter of one emperor, first wife of the next. Nero sent her away in 62, and she did not live out the year.</span></span></button>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-museum')) {
+  const $ = (q) => s.querySelector(q), lamp = $('.lamp'), plate = $('.plate'), sides = [...s.querySelectorAll('.plate span span')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let to = -.5, a = -.5, v = 0, grab, raf = 0, last;
+  const paint = () => s.style.setProperty('--a', a.toFixed(4));
+  const run = (t) => { let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000); last = t; for (; dt > 0; dt -= .004) { v += ((to - a) * 90 - v * 17) * .004; a += v * .004; } paint(); if (Math.abs(to - a) > .0005 || Math.abs(v) > .004) raf = requestAnimationFrame(run); else { raf = 0; last = undefined; } };
+  const set = (n) => { to = Math.max(-1, Math.min(1, n)); lamp.ariaValueNow = Math.round(to * 100); lamp.ariaValueText = Math.abs(to) < .12 ? 'straight above, the face is flat' : `${Math.abs(to) > .75 ? 'far ' : ''}${to < 0 ? 'left' : 'right'}, shadow falls ${to < 0 ? 'right' : 'left'}`; if (calm.matches) { a = to; paint(); } else raf ||= requestAnimationFrame(run); };
+  s.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.plate')) return; e.preventDefault(); lamp.focus({ preventScroll: true, focusVisible: false }); s.setPointerCapture(e.pointerId); grab = { x: e.clientX, to }; });
+  s.addEventListener('pointermove', (e) => { if (grab) set(grab.to + (e.clientX - grab.x) / ($('.rail').clientWidth / 2)); });
+  for (const t of ['pointerup', 'pointercancel']) s.addEventListener(t, () => { grab = undefined; });
+  lamp.onkeydown = (e) => { const n = { ArrowRight: to + .1, ArrowUp: to + .1, ArrowLeft: to - .1, ArrowDown: to - .1, Home: -1, End: 1 }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); };
+  plate.onclick = () => { const y = plate.ariaExpanded !== 'true'; plate.ariaExpanded = String(y); sides[0].ariaHidden = String(y); sides[1].ariaHidden = String(!y); };
+  plate.onkeydown = (e) => { if (e.key === 'Escape' && plate.ariaExpanded === 'true') plate.click(); };
+  set(-.5); paint();
+}
+</script>

@@ -1,0 +1,84 @@
+<!--
+id: card-pet
+title: A plant that wilts by the clock and stands up when you water it
+use: something living, or something kept up, that needs you every few days: plants, a sourdough, a pet, a streak
+not: twenty plants at once; give those a list with the next date
+motion: leaves hang lower as the water runs out; while you hold, water falls and they rise on springs, each in its own time
+keys: Tab to the button, hold Enter or Space to pour, let go to stop
+scene: a peace lily in a pot on a pink table
+-->
+<style>
+.c-card-pet{--w:.1;--ink:oklch(from var(--accent) .3 .09 5);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:linear-gradient(oklch(from var(--accent) .89 .055 12),oklch(from var(--accent) .84 .075 8) 74%,oklch(from var(--accent) .76 .095 8) 74.3%,oklch(from var(--accent) .82 .08 8))}
+.c-card-pet::before{content:"";display:block;height:35rem}
+.c-card-pet .plant{position:absolute;right:0;bottom:0;height:100%;aspect-ratio:640/560;overflow:visible;pointer-events:none}
+.c-card-pet .pour{opacity:0;transition:opacity .18s}
+.c-card-pet .can{transform-origin:108px 109px;transform:translate(-20px,-240px);opacity:0;transition:transform .42s var(--ease-out),opacity .2s}
+.c-card-pet.on .can{transform:rotate(27deg);opacity:1}.c-card-pet.on .pour{opacity:1;transition-delay:.26s}
+.c-card-pet .pour path{stroke-dasharray:26 9;animation:c-card-pet-fall .34s linear infinite}
+@keyframes c-card-pet-fall{to{stroke-dashoffset:-35}}
+.c-card-pet .say{position:absolute;left:clamp(22px,4.6cqi,52px);top:2.7rem;bottom:2.4rem;width:min(23rem,42cqi);display:flex;flex-direction:column}
+.c-card-pet h2{margin:0;font-weight:600;font-size:1.125rem}
+.c-card-pet .left{margin:.5rem 0 0;font:var(--display-weight) clamp(3rem,7.4cqi,5rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-card-pet .left span{display:block}
+.c-card-pet p{margin:1rem 0 0;font-weight:500;font-size:1.0625rem;line-height:1.42;max-width:28ch}
+.c-card-pet .days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+.c-card-pet .days i{position:relative;height:16px;border-radius:8px;overflow:hidden;background:rgb(255 255 255/.45);box-shadow:inset 0 1px 3px oklch(from var(--ink) l c h/.3)}
+.c-card-pet .days i::before{content:"";position:absolute;inset:0;border-radius:8px;transform-origin:0 0;transform:scaleX(clamp(0,var(--w)*4 - var(--n),1));background:linear-gradient(rgb(255 255 255/.5),#0000 60%),oklch(from var(--accent) .62 .13 235)}
+.c-card-pet button{all:unset;box-sizing:border-box;align-self:start;display:inline-flex;align-items:center;gap:10px;min-height:56px;margin-top:1.15rem;padding:0 28px 0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 55%),oklch(from var(--accent) .47 .12 245);box-shadow:inset 0 1px .5px rgb(255 255 255/.5),inset 0 -2px 3px rgb(0 0 0/.2),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px oklch(from var(--accent) .4 .1 245/.8);transition:scale .35s var(--spring)}
+.c-card-pet.on button{scale:.955}
+.c-card-pet button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.c-card-pet button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@container (max-width:56rem){.c-card-pet .plant{right:-5.4rem}}
+@container (max-width:46rem){.c-card-pet::before{height:44rem}.c-card-pet .plant{height:24.5rem;left:50%;right:auto;translate:-56% 0;bottom:7.4rem}.c-card-pet .say{width:auto;right:22px;top:1.6rem;bottom:1.4rem}.c-card-pet .left{font-size:2.7rem}.c-card-pet .left span{display:inline}.c-card-pet p{margin-top:.5rem;max-width:none}.c-card-pet button{align-self:stretch;justify-content:center;margin-top:.8rem}}
+@media (prefers-reduced-motion:reduce){.c-card-pet *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-card-pet" aria-labelledby="card-pet-h">
+  <svg class="plant" viewBox="0 0 640 560" aria-hidden="true">
+    <defs><linearGradient id="card-pet-pot"><stop stop-color="#fff"/><stop offset=".34" stop-color="oklch(from var(--accent) .97 .012 80)"/><stop offset="1" stop-color="oklch(from var(--accent) .72 .05 40)"/></linearGradient><linearGradient id="card-pet-under" x2="0" y2="1"><stop stop-opacity=".42"/><stop offset="1" stop-opacity="0"/></linearGradient><filter id="card-pet-soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="11"/></filter><linearGradient id="card-pet-can" x2=".3" y2="1"><stop stop-color="oklch(from var(--accent) .95 .07 95)"/><stop offset=".4" stop-color="oklch(from var(--accent) .84 .15 88)"/><stop offset="1" stop-color="oklch(from var(--accent) .64 .14 70)"/></linearGradient><filter id="card-pet-cast" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dy="16" stdDeviation="9" flood-opacity=".24"/></filter></defs>
+    <ellipse cx="372" cy="512" rx="150" ry="19" fill="oklch(from var(--accent) .4 .11 5/.55)" filter="url(#card-pet-soft)"/>
+    <g class="back"></g>
+    <ellipse cx="360" cy="372" rx="93" ry="17" fill="oklch(from var(--accent) .3 .04 45)"/><ellipse class="wet" cx="360" cy="374" rx="84" ry="13" fill="oklch(from var(--accent) .17 .03 45)"/>
+    <g class="pour" fill="none" stroke-linecap="round"><path d="M187 94C246 98 304 190 318 372" stroke="oklch(from var(--accent) .74 .1 232)" stroke-width="7"/><path d="M194 89C256 94 318 200 332 374" stroke="oklch(from var(--accent) .9 .05 230)" stroke-width="4"/></g>
+    <g class="stems"></g>
+    <path d="M264 368h192l-19 132q-3 18-20 18H303q-17 0-20-18Z" fill="url(#card-pet-pot)"/><path d="M264 368h192l-5 34H269Z" fill="url(#card-pet-under)"/><path d="M262 366a98 19 0 0 0 196 0l-2 15a96 18 0 0 1-192 0Z" fill="#fff"/><path d="M276 428q84 22 168 0l-3 18q-81 21-162 0Z" fill="oklch(from var(--accent) .55 .13 245)"/>
+    <g class="fore"></g>
+    <g class="can" filter="url(#card-pet-cast)"><g transform="translate(-17 18) scale(.8)"><path d="M58 96C2 84 4 10 74 26q26 7 36 34" fill="none" stroke="oklch(from var(--accent) .72 .15 80)" stroke-width="13" stroke-linecap="round"/><path d="M160 128 226 50l17 11-60 104Z" fill="url(#card-pet-can)"/><path d="m216 42 36 24q5 6-1 11L208 48q0-9 8-6Z" fill="oklch(from var(--accent) .88 .13 92)"/><path d="M52 66h118q8 0 9 9l9 96q0 12-12 12H46q-12 0-12-12l9-96q1-9 9-9Z" fill="url(#card-pet-can)"/><ellipse cx="111" cy="67" rx="62" ry="9" fill="oklch(from var(--accent) .5 .11 65)"/><path d="M58 84q-7 40-7 84" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round" fill="none"/></g></g>
+  </svg>
+  <div class="say"><h2 id="card-pet-h">Lily in the hall</h2><div class="left" role="timer"></div><p role="status"></p><div class="days" role="img" aria-label="Water left"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></div><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3.500 4.300 5.500 7.100 5.500 10a5.500 5.500 0 0 1-11 0c0-2.900 2-5.700 5.500-10Z"/></svg><span>Hold to water</span></button></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-pet')) {
+  const FOUR = 4 * 864e5, $ = (q) => s.querySelector(q), btn = $('button'), left = $('.left'), say = $('p'), days = $('.days'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // When she runs dry. A sample start: three hours and some from now. Keep this one number and everything else follows from it.
+  let dry = Date.now() + 11.4e6, held = false, raf = 0, last, was = '';
+  // Each stem: angle, length, where it stands in front or behind, leaf or flower, and its own spring.
+  const L = [[-62, 285, 0, 0], [58, 290, 0, 0], [-28, 330, 0, 0], [30, 322, 0, 0], [-12, 372, 0, 1], [17, 388, 0, 1], [-46, 268, 1, 0], [44, 262, 1, 0], [2, 300, 1, 0], [-74, 212, 2, 0], [72, 218, 2, 0], [-20, 218, 1, 0], [21, 208, 1, 0]].map(([a, n, z, f], i) => ({ a, n, f, i, x: 0, v: 0, k: 46 + (i * 17) % 40, el: $(['.back', '.stems', '.fore'][z]).appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'g')) }));
+  const level = () => Math.max(0, Math.min(1, (dry - Date.now()) / FOUR)), rise = (w) => Math.min(1, (w * 1.7) ** .6);
+  // A stem bends a little at every step; the drier it is, the more. The blade is the last half of the same curve.
+  const grow = (o) => {
+    const q = 1 - o.x, sg = Math.sign(o.a) || 1, N = 26, st = o.n / N, P = []; let x = 360 + o.a * .5, y = 374, d = (o.a * (.55 + q * .3)) * Math.PI / 180;
+    for (let i = 0; i <= N; i++) { P.push([x, y, d]); d += sg * ((.012 + Math.abs(o.a) * .00022) + q * .118 * (i / N) ** 1.1 * (1.25 - Math.abs(o.a) / 130)); x += Math.sin(d) * st; y -= Math.cos(d) * st; }
+    const from = o.f ? 17 : 10, B = P.slice(from), wide = o.f ? 25 : 31 + o.n * .035, side = (k) => B.map(([a, b, c], i) => { const t = i / (B.length - 1), w = wide * Math.sin(Math.PI * t ** .72) * (1 - q * .28); return `${(a + Math.cos(c) * w * k).toFixed(1)} ${(b + Math.sin(c) * w * k).toFixed(1)}`; }), mid = B.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`), c = (l, ch, h) => `oklch(from var(--accent) ${l.toFixed(3)} ${ch} ${h})`, lit = o.i % 3 * .035, h = 146 - q * 34;
+    const stem = `<path d="M${P.slice(0, from + 2).map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}" fill="none" stroke="${c(.5 + lit, .1, h)}" stroke-width="${o.f ? 5 : 6}" stroke-linecap="round"/>`, half = (k, f) => `<path d="M${side(k).join('L')}L${[...mid].reverse().join('L')}Z" fill="${f}"/>`;
+    const a = o.f ? [c(.985, .012, 100), c(.92, .025, 110)] : [c(.62 + lit, .13, h), c(.49 + lit, .115, h + 4)]; if (o.a > 0) a.reverse();
+    o.el.innerHTML = stem + half(-1, a[0]) + half(1, a[1]) + (o.f ? `<path d="M${mid.slice(1, 6).join('L')}" fill="none" stroke="${c(.86, .13, 98)}" stroke-width="9" stroke-linecap="round"/>` : `<path d="M${mid.slice(0, -2).join('L')}" fill="none" stroke="${c(.76, .1, h)}" stroke-width="1.6"/>`);
+  };
+  const text = () => {
+    const ms = Math.max(0, dry - Date.now()), m = Math.ceil(ms / 6e4), d = m / 1440 | 0, h = (m % 1440) / 60 | 0, one = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, w = level(), t = d ? [one(d, 'day'), one(h, 'hour')] : h ? [one(h, 'hour'), `${m % 60} min`] : [`${m}`, m === 1 ? 'minute' : 'minutes'];
+    const html = t.map((x) => `<span>${x} </span>`).join(''); if (html !== was) { left.innerHTML = was = html; days.ariaLabel = `Water for ${t.join(' ')}`; } s.style.setProperty('--w', w.toFixed(4)); $('.wet').style.opacity = Math.min(1, w * 1.6);
+    if (!held) say.textContent = w > .97 ? `That is all she wants. Next drink ${new Date(dry).toLocaleDateString('en-GB', { weekday: 'long' })}.` : w < .12 ? 'until she is dry. She drinks every four days, and she sulks.' : `until she is dry. Water again on ${new Date(dry).toLocaleDateString('en-GB', { weekday: 'long' })}.`;
+  };
+  const run = (t) => {
+    let dt = Math.min(.2, (t - (last ?? t - 16)) / 1000), busy = held; last = t;
+    if (held) { dry = Math.min(Date.now() + FOUR, Math.max(dry, Date.now()) + dt * FOUR / 2.6); if (level() > .9995) stop(); text(); } // a full can takes 2.6 seconds
+    const to = rise(level()); for (const o of L) { for (let k = dt; k > 0; k -= .004) { o.v += ((to - o.x) * o.k - o.v * 7.5) * .004; o.x += o.v * .004; } if (calm.matches) { o.x = to; o.v = 0; } if (Math.abs(to - o.x) > .001 || Math.abs(o.v) > .004) busy = true; grow(o); }
+    if (busy) raf = requestAnimationFrame(run); else { raf = 0; last = undefined; }
+  };
+  const start = () => { if (held) return; if (level() > .985) { say.textContent = 'She has enough. Wet feet are worse than dry ones.'; return; } held = true; s.classList.add('on'); say.textContent = 'Slowly. Let it sink in.'; raf ||= requestAnimationFrame(run); };
+  const stop = () => { if (!held) return; held = false; s.classList.remove('on'); text(); };
+  btn.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); btn.focus({ preventScroll: true, focusVisible: false }); btn.setPointerCapture(e.pointerId); start(); });
+  for (const t of ['pointerup', 'pointercancel', 'blur']) btn.addEventListener(t, stop); btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  btn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(); } }; btn.onkeyup = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); } };
+  for (const o of L) { o.x = rise(level()); grow(o); } text(); const timer = setInterval(() => { if (!s.isConnected) return clearInterval(timer); text(); raf ||= requestAnimationFrame(run); }, 20000);
+}
+</script>
