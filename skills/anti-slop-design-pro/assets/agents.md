@@ -11,6 +11,7 @@ For anything a person will look at, use the `anti-slop-design-pro` skill (`.clau
 - Every choice must be made for this subject. If a competitor's name could go on it, it is not done.
 - Existing screens win: read a neighbour and the tokens before adding anything.
 - Only real facts. No invented customers, numbers, quotes or history.
+- **They want to change something they see?** `… cli.mjs live <page or http://localhost:3000>` lets them click the part and write it there; `… live next` waits and names the file, `… live done <n> "…"` answers on the page.
 - **Plan, then build.** `… cli.mjs plan new "<subject>" --pages home,order` starts an outline in which every section is named by its place (`home/prices`). `… cli.mjs plan give <name>` prints the brief for one worker: small quick models gather (`give research`) and go through the finished site (`give check`), a middle one builds, the strongest decides and looks.
 - New page: `node .claude/skills/anti-slop-design-pro/scripts/cli.mjs direct "<subject>" --mode persuade`. Write three directions of your own first, out of physical things in the subject's world; the deal is a challenger. Take the best.
 - Before calling it done: `… cli.mjs look <file or url> --out shots/`, open the screenshots, fix what a stranger would not understand, then the finish, then the floor.

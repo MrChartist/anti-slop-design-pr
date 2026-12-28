@@ -12,6 +12,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **Planned first, and far less to read.** `plan` keeps one outline in which every section is named by its place (`home/prices`), and `plan give <name>` prints a short brief for exactly one worker: small quick models gather research side by side and go through the finished site, a middle one builds, the strongest decides. The guide every session carries is 40% shorter, `component` answers with one screen where it used to print a thousand parts (`component find "compare prices"` gives the few that fit), and the MCP server no longer lists every name in its description.
 
+**Point at a part of the running page.** `live` puts one key on your own page: click a part, write what should change, or ask for three versions and flip through them in place. It works with a plain page and with a running dev server, by mouse or by keyboard, and never leaves your computer.
+
 **Learned from other kits** ([docs/COMPARE.md](docs/COMPARE.md))
 
 - `tokens tailwind`, `tokens shadcn`, `tokens dtcg`: the same tokens in the form your tools read

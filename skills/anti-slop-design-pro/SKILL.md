@@ -133,6 +133,8 @@ No browser? Run `lint`, say that nothing was seen rendered, and do not claim it 
 
 `antislop log add --page home --voice … --hue … --composition "own: …" --why "…"`, so the next deal avoids it. When the person corrects you: `antislop lesson add "…"`. New model, or pages that begin to look alike: the `anti-slop-improve` skill.
 
+**While they look at it, let them point.** `antislop live <page or http://localhost:3000>` puts one key on their running page: they click a part and write what should change, or ask for three versions to flip through in place. `live next` waits for it and names the file, `live done 3 "…"` tells them on the page. Keep it running and go round.
+
 Hand over in a few lines: what you chose and the one reason, what the checkup showed, what is still open, what you need from them. No adjectives about your own work.
 
 ## Read when you need it

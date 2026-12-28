@@ -17,17 +17,25 @@ import { keep, kept, keepText, keptText } from '../skills/anti-slop-design-pro/s
 import { readLikes, addLike, worn, likeText, askText } from '../skills/anti-slop-design-pro/scripts/lib/like.mjs';
 import { askPage } from '../skills/anti-slop-design-pro/scripts/lib/askpage.mjs';
 import { readBrief, saveBrief, parseAnswers, askQuestions, briefText, missing } from '../skills/anti-slop-design-pro/scripts/lib/ask.mjs';
+import * as live from '../skills/anti-slop-design-pro/scripts/lib/live.mjs';
 import { checkup, checkupText } from '../skills/anti-slop-design-pro/scripts/lib/checkup.mjs';
 import { readResearch, researchBrief } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
 import { searchPictures, takePicture, cutPicture, picturesText } from '../skills/anti-slop-design-pro/scripts/lib/pictures.mjs';
 import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 
+let running; // live mode, while this server runs
 const project = {
   brief: () => readBrief(),
   ask(answers, about) {
     if (!answers) { let page = ''; try { mkdirSync('.antislop', { recursive: true }); writeFileSync('.antislop/ask.html', askPage(readBrief())); page = resolve('.antislop/ask.html'); } catch { /* the questions in words are enough */ } return askQuestions(readBrief(), about).replace(/ Easier for them:.*$/m, page ? ` Easier for them: open ${page}, where every look is drawn to click on; they paste back the text it copies.` : '').replaceAll('antislop ask save', 'antislop_ask with answers:').replace('antislop like <site> --for <what they like in it>', 'antislop_like'); }
     const { brief, notes } = saveBrief(parseAnswers(answers)), left = missing(brief); return [briefText(brief), ...notes, left.length ? `Still to ask: ${left.map((q) => q.ask).join(' ')}` : 'Kept. Next: research, then antislop_direct.'].join('\n\n');
+  },
+  async live({ do: what, target, n, note, files = [], names = [] }) {
+    if (what === 'open') { await running?.close(); running = await live.startLive(target || '.'); return `${running.url}\nHand them this address. They press “Point at a part”, click something and write what should change. Then call this with do: next.`; }
+    if (what === 'done') { if (!n || !note) throw new Error('Say which request (n) and what is different now (note).'); live.answer(n, 'done', { note }); return `Request ${n} is done, and the page says so.`; }
+    if (what === 'ways') return `${live.giveWays(n, files, names)} versions of request ${n} are on the page. Call this with do: next to wait for the choice.`;
+    for (const until = Date.now() + 45_000; ;) { const r = live.nextOpen(); if (r) return live.requestText(r).replace(/antislop live (done|ways) (\d+)[^.\n]*/g, 'this tool with do: $1, n: $2'); if (Date.now() > until) return 'Nothing asked yet. Call this with do: next again to go on waiting.'; await new Promise((ok) => setTimeout(ok, 300)); }
   },
   async checkup({ target, pages, mine, as }) {
     const c = readConfig(), r = await checkup(target, { pages, mine, as, allow: c.allow, limits: c.limit }), dir = resolve('.antislop/checkup/pictures'), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f) => existsSync(join(dir, f)) && statSync(join(dir, f)).size < 900_000);

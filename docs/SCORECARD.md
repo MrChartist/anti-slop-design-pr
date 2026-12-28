@@ -18,7 +18,7 @@ Ten points in each column, each for something anybody can check. No points for t
 
 | | Pages | Ready parts | Checks | Reach | Working together |
 |---|---|---|---|---|---|
-| **On Purpose** | 8.4 | **10** | **10** | 6 | **9** |
+| **On Purpose** | 8.4 | **10** | **10** | 6 | **10** |
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 6.6 | 2 | 5 | **7** | 6 |
 | [Impeccable](https://github.com/pbakaus/impeccable) | ? | 0 | 8 | 6 | 8 |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 5.1 | 7 | 6 | 4 | 6 |

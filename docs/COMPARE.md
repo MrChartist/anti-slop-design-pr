@@ -54,7 +54,7 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 | | A readme in 13 languages | A start page in sixteen, the rest in English |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Findings as SARIF and as notes on the changed line | `lint --as sarif`, `--as github`, `--since main` |
 | | A check after each edit in six tools (taste-skill: three) | Set up for eleven: `init --for cursor,gemini,copilot`. Written from their documentation, not yet run inside each one ([docs/ASSISTANTS.md](ASSISTANTS.md)) |
-| | Picking a part in the running app and trying versions of it | **Not here** |
+| | Picking a part in the running app and trying versions of it | Here since 1.1.0: `live`. Click a part, write what should change, or flip through three versions in place |
 | [hallmark](https://github.com/Nutlope/hallmark) | A reviewer who did not build it; tokens for Tailwind, shadcn and DTCG | `references/critique.md`; `antislop tokens` |
 | | A test anyone can run | [eval/blind](../eval/blind/) |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | Tools for your own photographs; a changelog; releases | `antislop pictures frame shop.jpg`: how it is cut on phone and computer, where words can stand, how dark it has to be there. Changelog yes. **No releases yet** |

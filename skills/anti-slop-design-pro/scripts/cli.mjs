@@ -76,6 +76,12 @@ const HELP = `antislop <command>
   fix <paths…>            mends by itself what has only one right answer (keyboard ring, reduced motion, zoom, stray arrows…).
                           Shows every line first; --write does it. What needs a decision is named and left
   tokens <form> <file>    your tokens as ${Object.keys(FORMS).join(', ')}; reads any CSS with values in :root
+  live [page|address]     your running page with one key more: point at a part, write what should change, and it is answered right
+                          there. A file, a folder, or http://localhost:3000 passed through; only on this computer  --port 4747
+      next                    waits until something is asked, then says what, which part and in which file  --wait 110 (seconds)
+      done 3 "…"              finished: one line for the person, shown on the page
+      ways 3 a.html b.html    two to five versions of the part, to flip through in place  --names "calm, loud"
+      list                    everything asked so far
   compare <a> <b> …       two to five versions side by side, live, desktop and phone, to choose from; name the present one
                           with --now old.html  --out compare.html
   look <file|url>         open it in Chromium and measure it; --out dir saves screenshots;
@@ -106,7 +112,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in', 'at'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in', 'at', 'names', 'wait'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['js', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['write', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -161,6 +167,14 @@ const commands = {
   tokens() {
     if (rest.length < 2) throw new Error(`Say which form and which file: antislop tokens tailwind tokens.css\n${Object.entries(FORMS).map(([k, v]) => `  ${k.padEnd(9)} ${v}`).join('\n')}`);
     const t = tokensAs(rest[0], readFileSync(rest[1], 'utf8')); if (o.out) { writeFileSync(o.out, t); print(`Wrote ${resolve(o.out)}`); } else print(t.trimEnd());
+  },
+  async live() {
+    const l = await import('./lib/live.mjs'), [what, n, ...more] = rest;
+    if (what === 'list') { const all = l.requests(); return print(o.json ? all : all.map((r) => `${r.n}  ${{ ask: 'waiting for you', ways: 'they are choosing', took: 'they have chosen', done: 'done' }[r.at]}  ${r.ask.name}: ${r.ask.words || 'keep it'}`).join('\n') || 'Nothing asked yet.'); }
+    if (what === 'done') { if (!n || !more.length) throw new Error('Say which and what is different now: antislop live done 3 "The price stands first"'); l.answer(n, 'done', { note: more.join(' ') }); return print(`Request ${n} is done, and the page says so.`); }
+    if (what === 'ways') return print(`${l.giveWays(n, more, (o.names || '').split(','))} versions of request ${n} are on the page to flip through. Wait for the choice with antislop live next.`);
+    if (what === 'next') { const until = Date.now() + 1000 * Number(o.wait || 110); for (;;) { const r = l.nextOpen(); if (r) return print(o.json ? r : l.requestText(r)); if (Date.now() > until) return print('Nothing asked yet. Run antislop live next again to go on waiting.'); await new Promise((ok) => setTimeout(ok, 300)); } }
+    const s = await l.startLive(what || '.', { port: Number(o.port || 4747) }); print(`${s.url}\nThe person opens this address, presses “Point at a part”, clicks something and writes what should change.\nLeave this running, and in a second shell: antislop live next`); await new Promise(() => {});
   },
   async compare() {
     if (rest.length + (o.now ? 1 : 0) < 2) throw new Error('Name at least two pages: antislop compare a.html b.html --now old.html');
