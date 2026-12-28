@@ -5,6 +5,7 @@ import { SCHEMES, colours } from '../../skills/anti-slop-design-pro/scripts/lib/
 import { HOUSES } from '../../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
 import { MAKES } from '../../skills/anti-slop-design-pro/scripts/lib/makes.mjs';
 import { USES } from '../../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
+import { bring, inOrder, trades, tradesOf, world } from '../../skills/anti-slop-design-pro/scripts/lib/world.mjs';
 import { contrast } from '../../skills/anti-slop-design-pro/scripts/lib/color.mjs';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -61,7 +62,7 @@ $('#d-hue').oninput = (e) => tune({ hue: +e.target.value, ...(now.house ? {} : {
 for (const [id, k] of [['#d-colours', 'colours'], ['#d-ground', 'ground'], ['#d-voice', 'voice'], ['#d-shape', 'shape']]) $(id).onchange = (e) => { if (now.house && k !== 'colours') wear({ name: 'Your own', pins: { voice: 'epi', ground: 'daylight', colours: 'chord', shape: 'eased', hue: d.ground.hue, accent: d.ground.accentHue, [k]: e.target.value } }); else tune({ [k]: e.target.value }); };
 let round = 1; $('#roll').onclick = (e) => { const r = direct({ subject: SUBJECT, mode: 'persuade', material: ['words', 'data'], count: 1, round: round++ }).directions[0]; wear({ name: r.voice.display, pins: { voice: r.voice.id, ground: r.ground.id, hue: r.ground.hue, accent: Math.round(r.ground.accentHue), colours: r.colours.id, shape: r.shape.id, make: r.make.id } }, e); };
 $('#copy-css').onclick = () => copy(tokensFile(d), 'Tokens'); $('#copy-cmd').onclick = () => copy(command(), 'Command');
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-take]'); if (b) copy(b.dataset.take, 'Command'); if (!e.target.closest('#tune')) $('#tune').open = false; });
+document.addEventListener('click', (e) => { if (e.target.closest('#buttons :is(.g-bench,.g-sheet) .c-btn:not([disabled],[aria-disabled=true])')) say('A sample. There is nothing behind it.'); const b = e.target.closest('[data-take]'); if (b) copy(b.dataset.take, 'Command'); if (!e.target.closest('#tune')) $('#tune').open = false; });
 $('#tune').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#tune').open = false; $('#tune summary').focus(); } });
 
 /* ---- colour */
@@ -151,6 +152,32 @@ const race = $('#race'); for (const [n, , f] of CURVES) race.append(el('div', {}
 $('#run-race').onclick = () => $$('.g-track', race).forEach((t, i) => { const [, c, f] = CURVES[i], e = c.startsWith('--') ? css(c) : c, x = t.clientWidth - 42; const probe = t.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: e, fill: 'both' }); probe.pause(); let half = 0; for (let k = 0; k <= 300; k += 2) { probe.currentTime = k; if (+getComputedStyle(t.firstChild).opacity >= .5) { half = k; break; } } probe.cancel(); go(t.firstChild, [{ translate: '0 0' }, { translate: `${x}px 0` }], { duration: 300, easing: e }); t.nextSibling.textContent = `half done at ${half}ms`; });
 
 $('#lore').append(...HOUSES.map((h) => { const b = el('button', { type: 'button', textContent: `Wear ${h.name.split(',')[0]}` }); b.onclick = (e) => wear({ name: h.name.split(',')[0], pins: {}, house: h.id }, e); return el('article', {}, el('div', {}, el('h3', { textContent: h.name }), el('p', { textContent: h.says }), b), el('div', {}, el('h4', { textContent: 'The lazy copy' }), el('p', { textContent: h.lazy })), el('div', {}, el('h4', { textContent: 'Better' }), el('ul', {}, ...h.better.map((x) => el('li', { textContent: x.replace(/`([^`]+)`/g, '$1') }))))); }));
+
+/* ---- who to study */
+bring(JSON.parse($('#world').textContent));
+{
+  const every = trades(), field = $('#trade'), found = $('#found'), box = $('#tradebox'), lands = new Intl.DisplayNames(['en'], { type: 'region' }), mine = (navigator.language.split('-')[1] || '').toUpperCase();
+  const say = (h, ...p) => { const d = el('div'); d.append(el('h4', { textContent: h }), ...p.map((x) => el('p', { textContent: x }))); return d; };
+  const show = (t) => {
+    for (const b of $$('button', found)) b.ariaPressed = String(b.dataset.trade === t.id);
+    const list = el('ol', { className: 'g-sites' });
+    list.append(...inOrder(t, mine).map((s) => { const a = el('a', { href: s.u, target: '_blank', rel: 'noopener' }); a.append(el('b', { textContent: s.n }), el('span', { textContent: s.see }), el('small', { textContent: s.c === 'world' ? '' : lands.of(s.c) })); return el('li', {}, a); }));
+    const take = el('button', { type: 'button', className: 'g-take', textContent: 'Copy the command' }); take.dataset.take = `antislop sites ${t.id}`;
+    const side = el('div', { className: 'g-side' }); side.append(say('What their visitors ask', ...t.asks), say('Expected, so keep it', t.all), say('Only the best', t.best), take);
+    const both = el('div', { className: 'g-both' }); both.append(list, side); box.replaceChildren(el('h3', { textContent: t.name }), both);
+  };
+  const offer = (l, first = l[0]) => { found.replaceChildren(...l.map((t) => { const b = el('button', { type: 'button', textContent: t.name }); b.dataset.trade = t.id; b.onclick = () => show(t); return b; })); if (first) show(first); };
+  const pick = (b) => { for (const x of tabs) x.ariaPressed = String(x === b); };
+  const tabs = world().groups.map((g) => { const b = el('button', { type: 'button', textContent: g.name }); b.onclick = () => { field.value = ''; pick(b); offer(every.filter((t) => t.group === g.name)); }; return b; });
+  $('#groups').append(...tabs);
+  const search = () => {
+    const q = field.value.trim(); if (!q) { tabs[0].click(); return; }
+    const l = tradesOf(q, 6); pick(null); if (l.length) { offer(l); return; }
+    found.replaceChildren(); box.replaceChildren(el('p', { className: 'g-lead', textContent: `Nothing here goes by “${q}”. Say what is sold or done, such as shoes, teeth or parking, or pick a kind above.` }));
+  };
+  field.oninput = search; field.form.onsubmit = (e) => { e.preventDefault(); search(); };
+  pick(tabs[0]); offer(every.filter((t) => t.group === world().groups[0].name), every.find((t) => t.id === 'charting'));
+}
 
 /* ---- parts wake as you come near */
 // A part is text until then. Its box already has a place on the page, so nothing jumps when it wakes.

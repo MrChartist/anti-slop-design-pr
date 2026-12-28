@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), FILE = [join(HERE, '../../assets/world.json'), join(HERE, '../skills/anti-slop-design-pro/assets/world.json')].find(existsSync);
 let kept; export const world = () => (kept ??= JSON.parse(readFileSync(FILE, 'utf8')));
+/** In a page there is no disk: hand the list over instead. */
+export const bring = (data) => { kept = data; };
 export const trades = () => world().groups.flatMap((g) => g.trades.map((t) => ({ ...t, group: g.name })));
 
 const plain = (t) => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’'´]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

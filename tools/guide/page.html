@@ -29,7 +29,7 @@
 </header>
 
 <div class="g-bar" id="bar">
-  <nav aria-label="Chapters"><ul><li><a href="#uses">Uses</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><!--NAV--><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li></ul></nav>
+  <nav aria-label="Chapters"><ul><li><a href="#uses">Uses</a></li><li><a href="#study">Who to study</a></li><li><a href="#colour">Colour</a></li><li><a href="#fonts">Fonts</a></li><!--NAV--><li><a href="#motion">Motion</a></li><li><a href="#ux">UX</a></li></ul></nav>
   <details class="g-tune" id="tune"><summary><span id="worn">Look</span></summary>
     <form class="g-dials" aria-label="Change the look">
       <label>Hue <output id="hue-out"></output><input type="range" id="d-hue" min="0" max="359" step="1"></label>
@@ -52,11 +52,20 @@
     <label class="g-kindpick">What are you making?<select id="kindpick"></select></label>
     <div id="kind" class="g-kind" aria-live="polite"></div>
   </div>
+  <div class="g-run"><p><b>Rather be asked?</b> This draws a page of short questions, with every look to click on. Your answers steer all that follows.</p><code>npx github:MrChartist/anti-slop-design-pr ask --out ask.html</code><button type="button" class="g-take" data-take="npx github:MrChartist/anti-slop-design-pr ask --out ask.html">Copy it</button></div>
   <div class="g-rules g-three">
     <div><h3>Name what you like</h3><p>One to three sites, apps or pictures: Apple, Google, YouTube, a rival, a poster. Then say which part: the colour, the type, the shapes, the movement, the layout or the feel.</p></div>
     <div><h3>Take the idea</h3><p>What would you still recognise with the logo covered? That is the part worth learning. The logo, the words and the pictures are theirs.</p></div>
     <div><h3>One from outside</h3><p>A clinic that studies only clinics becomes another clinic site. Study one from your trade and one from far away.</p></div>
   </div>
+</section>
+
+<section class="g-chapter" id="study">
+  <header><h2>Who to study</h2><p>In every trade there are a few sites everybody else is held against. Have three of them open before the first line is drawn.</p></header>
+  <form class="g-ask" role="search"><label for="trade">What are you making?</label><input id="trade" type="search" autocomplete="off" spellcheck="false" placeholder="A charting platform" enterkeyhint="search"></form>
+  <div class="g-land" id="groups" role="group" aria-label="Kinds of trade"></div>
+  <div class="g-dir"><div class="g-found" id="found" role="group" aria-label="Trades" tabindex="-1"></div>
+  <div class="g-trade" id="tradebox" aria-live="polite"></div></div>
 </section>
 
 <!--FIRST-->
@@ -107,6 +116,9 @@
     <li><label><input type="checkbox"><span><b>The return.</b> Close it half way. Come back. Is everything there?</span></label></li>
     <li><label><input type="checkbox"><span><b>The removal.</b> Take one thing off each screen. If nobody notices, leave it off.</span></label></li>
   </ul>
+  <h3>Then have every part of it used</h3>
+  <p class="g-lead">When the site is finished, this goes through all its pages at desktop and phone size. It points at, tabs to, presses and fills in every component, follows the links, and hands back a picture of each fault, the worst first.</p>
+  <div class="g-run"><code>npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000</code><button type="button" class="g-take" data-take="npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000">Copy it</button></div>
 </section>
 
 <section class="g-chapter" id="company">
@@ -117,6 +129,7 @@
 <footer class="g-end"><p>Everything here comes from one place. Ask your agent to use it, or run it yourself:</p><p class="g-cmd">npx github:MrChartist/anti-slop-design-pr direct "what you are making, for whom, and what they come to do"</p></footer>
 <p id="told" class="g-told" role="status"></p>
 <!--CARRIED-->
+<!--WORLD-->
 <script>
 /*SCRIPT*/
 </script>
