@@ -1,0 +1,55 @@
+<!--
+id: hero-split-type
+title: A word cut in two, and the view that lives in the cut
+use: a place, a house, an exhibition or a film with one picture worth keeping back until it is asked for
+not: a word with a hyphen-like middle, where the cut takes away what tells the letters apart
+motion: the two halves follow the hand and part to the top and the bottom; let go and they fall shut or fly open on a spring. Without motion they go straight there
+keys: Tab to the handle; Enter opens and shuts, arrows move it by a tenth, Home and End go all the way
+picture: place-24.webp
+-->
+<style>
+.c-hero-split-type{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-split-type header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-split-type nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-split-type header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-split-type nav a:nth-child(n+3){display:none}}
+.c-hero-split-type h2{margin:0;font:var(--display-weight) 1em/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-split-type p{margin:0}.c-hero-split-type [hidden]{display:none!important}
+.c-hero-split-type .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:scale .35s var(--spring)}.c-hero-split-type .go:active{scale:.96}
+.c-hero-split-type :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-split-type{--o:0;--n:clamp(0%,calc((var(--o) - .74)*800%),100%);--gap:4.4rem;--h:43rem;--u:calc((var(--h) - var(--gap))/2);color:#000;background:#000;touch-action:pan-y}
+.c-hero-split-type .view{position:absolute;inset:0;z-index:0;overflow:hidden}.c-hero-split-type .view img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(calc(1.3 - .3*var(--o))) translateY(calc((1 - var(--o))*-10%))}
+.c-hero-split-type .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.4),#0000 24% 58%,rgb(0 0 0/.72));opacity:var(--o)}
+/* Two boards with a thickness; the word is painted across both, so each holds one half of it. */
+.c-hero-split-type .half{position:absolute;inset:0 0 auto;z-index:2;height:var(--u);overflow:hidden;background:linear-gradient(oklch(from var(--accent) .74 .175 48),oklch(from var(--accent) .7 .19 42));transform:translateY(calc(var(--o)*-101%));will-change:transform;box-shadow:0 22px 40px -8px rgb(0 0 0/.55)}
+.c-hero-split-type .half+.half{inset:auto 0 0;background:linear-gradient(oklch(from var(--accent) .7 .19 42),oklch(from var(--accent) .64 .19 38));transform:translateY(calc(var(--o)*101%));box-shadow:0 -10px 26px -6px rgb(0 0 0/.4),inset 0 1.5px 0 rgb(255 255 255/.5)}
+.c-hero-split-type .half:first-child{box-shadow:0 22px 40px -8px rgb(0 0 0/.55),inset 0 -1.5px 0 rgb(0 0 0/.14)}
+.c-hero-split-type .half :is(h2,b){position:absolute;left:50%;top:100%;translate:-50% -50%;font:700 clamp(7rem,var(--w,40cqi),27rem)/1 var(--font-display);letter-spacing:-.055em;white-space:nowrap;color:oklch(from var(--accent) .24 .07 32)}.c-hero-split-type .half+.half b{top:0}
+.c-hero-split-type header,.c-hero-split-type .foot{z-index:5;color:color-mix(in oklab,#fff var(--n),oklch(from var(--accent) .2 .06 32))}
+.c-hero-split-type .foot{position:absolute;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:flex;align-items:end;justify-content:space-between;gap:20px}.c-hero-split-type .foot p{max-width:24rem;text-wrap:balance}
+.c-hero-split-type .grip{all:unset;position:absolute;z-index:6;left:50%;top:50%;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border-radius:99px;translate:-50% -50%;font-weight:600;white-space:nowrap;cursor:grab;touch-action:none;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-hero-split-type .grip:active{cursor:grabbing}.c-hero-split-type .grip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-hero-split-type .grip{transform:translateY(calc(var(--o)*12.2rem))}
+.c-hero-split-type .grip svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-hero-split-type .go{color:color-mix(in oklab,#000 var(--n),#fff);background:linear-gradient(rgb(255 255 255/.2),#0000 60%),color-mix(in oklab,#fff var(--n),oklch(from var(--accent) .24 .07 32));box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 26px -14px rgb(0 0 0/.7)}
+@container (max-width:44rem){.c-hero-split-type{--gap:4.8rem}.c-hero-split-type .foot{display:grid;justify-content:stretch;gap:16px}.c-hero-split-type .foot p{max-width:none}.c-hero-split-type .half :is(h2,b){--w:47cqi}.c-hero-split-type .grip{transform:translateY(calc(var(--o)*9rem))}}
+@media (prefers-reduced-motion:reduce){.c-hero-split-type .go{transition:none}}
+</style>
+<section class="c-hero-split-type" aria-label="Ajar, four houses by the sea">
+  <div class="half"><h2>Ajar</h2></div><div class="half" aria-hidden="true"><b>Ajar</b></div>
+  <div class="view"><img src="pictures/place-24.webp" alt="A cove from above: turquoise water, a small beach nobody can reach, and a thin waterfall coming down the rock"></div>
+  <header><b>Ajar</b><nav aria-label="Main"><a href="#/houses">Houses</a><a href="#/weeks">Free weeks</a><a href="#/way">The way there</a></nav></header>
+  <button type="button" class="grip" aria-expanded="false" aria-label="The view, shut. Enter opens it, arrows pull it."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.200 12 5.200l4 4M8 14.800l4 4 4-4"/></svg><span>Pull it open</span></button>
+  <div class="foot"><p role="status">Four houses on a coast road. We leave the door open and the kettle full.</p><a class="go" href="#/week">Take a week</a></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-split-type')) {
+  const grip = s.querySelector('.grip'), tag = grip.querySelector('span'), p = s.querySelector('.foot p'), first = p.textContent, calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let o = 0, v = 0, to = 0, held, due = 0, last = 0, was;
+  const say = () => { const open = to > .5; if (open === was) return; was = open; grip.ariaExpanded = String(open); grip.ariaLabel = `The view, ${open ? 'open. Enter shuts it' : 'shut. Enter opens it'}, arrows pull it.`; tag.textContent = open ? 'Shut it again' : 'Pull it open'; p.textContent = open ? 'From the second house: a cove with a waterfall, and no way down to it but looking.' : first; };
+  const put = () => s.style.setProperty('--o', Math.max(0, Math.min(1.02, o)).toFixed(4));
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; due = 0; for (; dt > 0; dt -= .004) { v += ((to - o) * 120 - v * 17) * .004; o += v * .004; } if (o < 0) { o = 0; v *= -.3; } if (Math.abs(to - o) + Math.abs(v) < .001) { o = to; v = 0; } else go(); put(); };
+  const go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } }, send = (n) => { to = Math.max(0, Math.min(1, n)); say(); if (calm) { o = to; put(); } else go(); }, half = () => s.clientHeight * (s.clientWidth < 704 ? .21 : .285);
+  grip.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); grip.focus({ preventScroll: true }); grip.setPointerCapture(e.pointerId); cancelAnimationFrame(due); due = 0; const r = grip.getBoundingClientRect(); held = { y: e.clientY, o, dir: o > .5 || e.clientY >= r.top + r.height / 2 ? 1 : -1, far: 0, t: e.timeStamp, last: o }; if (o < .5) held.dir = 0; v = 0; });
+  /* From shut, up opens as well as down does */
+  grip.addEventListener('pointermove', (e) => { if (!held) return; const d = e.clientY - held.y; held.far = Math.max(held.far, Math.abs(d)); if (!held.dir && Math.abs(d) > 4) held.dir = Math.sign(d); o = Math.max(0, Math.min(1, held.o + d * (held.dir || 1) / half())); const t = Math.max(1, e.timeStamp - held.t); v = v * .6 + (o - held.last) / t * 1000 * .4; held.last = o; held.t = e.timeStamp; put(); });
+  for (const n of ['pointerup', 'pointercancel']) grip.addEventListener(n, () => { if (!held) return; const tap = held.far < 5; const from = held.o; held = null; if (tap) { v = 0; send(from > .5 ? 0 : 1); } else send(o + v * .18 > .5 ? 1 : 0); });
+  grip.addEventListener('keydown', (e) => { const d = { ArrowDown: .1, ArrowRight: .1, ArrowUp: -.1, ArrowLeft: -.1 }[e.key]; if (d) send(to + d); else if (e.key === 'Home' || e.key === 'Escape') send(0); else if (e.key === 'End') send(1); else if (e.key === 'Enter' || e.key === ' ') send(to > .5 ? 0 : 1); else return; e.preventDefault(); });
+  grip.addEventListener('click', (e) => { if (!e.detail && !e.pointerType) send(to > .5 ? 0 : 1); }); // a screen reader's press
+}
+</script>

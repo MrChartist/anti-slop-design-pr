@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**753 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**767 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -298,6 +298,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | H35 | Steps that add up | five steps, the price so far | finished | `hero-stairs` |
 | H36 | Heavy glass on a word | pushed or thrown | finished | `hero-lens-word` |
 | H37 | Words around a head | running, held, thrown | finished | `hero-ticker-depth` |
+| H38 | Word in thick clear glass | over a moving photograph, light follows the pointer, pause | finished | `hero-glass-letters` |
+| H39 | The sky of this hour | day, dusk, night, one sentence, pause | finished | `hero-calm` |
+| H40 | Glass cards in a slow ring | six small apps that work, one comes forward | finished | `hero-orbit-cards` |
+| H41 | Product put together as you scroll | six layers, steps, finished with its price | finished | `hero-scroll-build` |
+| H42 | Colour that floods the screen | five colours, headline and button too | finished | `hero-colour-ways` |
+| H43 | Letters split by a view | shut, pulled by hand, open | finished | `hero-split-type` |
+| H44 | City at night that shows the way | ask, lit route, unknown place, pause | finished | `hero-live-map` |
+| H45 | Front page you ask | suggestions, answer with picture, not known | finished | `hero-chat-first` |
+| H46 | Glass bubbles with things inside | push, throw, open one, pause | finished | `hero-bubbles` |
+| H47 | Line of type along a ridge | follows the pointer, dragged, four days | finished | `hero-horizon-line` |
+| H48 | Pages that pile up | five colours, glass counter | finished | `hero-stack-scroll` |
+| H49 | Wave you can pluck and hear | moved by pointer or keys, sound after a press | finished | `hero-sound-wave` |
+| H50 | Photographs that rearrange themselves | wall, one, loose | finished | `hero-mosaic` |
+| H51 | Magazine cover you can read and turn | three issues, stories in glass | finished | `hero-magazine` |
 
 ## AE. Headers
 

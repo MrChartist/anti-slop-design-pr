@@ -1,0 +1,61 @@
+<!--
+id: hero-colour-ways
+title: One product, five colours, and each colour is a whole page
+use: something sold in colours where the colour is the reason: headphones, a bag, a bicycle, a chair, paint
+not: colours nobody can tell apart, or a product photographed on anything but plain white
+motion: the chosen colour runs out from its swatch and covers the page in 0.75 seconds, taking the word, the product and the button with it. Without motion the page simply changes
+keys: one stop for the colours, arrows choose; then the button
+picture: made-1.webp, a dark thing on pure white; five small tables turn its greys into each colour
+-->
+<style>
+.c-hero-colour-ways{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-colour-ways header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-colour-ways nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-colour-ways header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-colour-ways nav a:nth-child(n+3){display:none}}
+.c-hero-colour-ways h2{margin:0;font:var(--display-weight) 1em/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-colour-ways p{margin:0}.c-hero-colour-ways [hidden]{display:none!important}
+.c-hero-colour-ways .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:scale .35s var(--spring)}.c-hero-colour-ways .go:active{scale:.96}
+.c-hero-colour-ways :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-colour-ways .page{--i:#000;position:absolute;inset:0;overflow:hidden;color:var(--i);background:radial-gradient(70cqi 60cqi at 50% 40%,color-mix(in oklab,var(--c),#fff 24%),#0000),linear-gradient(color-mix(in oklab,var(--c),#fff 6%),color-mix(in oklab,var(--c),#000 9%))}
+.c-hero-colour-ways .page.dark{--i:#fff}
+.c-hero-colour-ways .page.in{animation:c-hero-colour-ways-in .75s cubic-bezier(.5,.05,.2,1) both}
+@keyframes c-hero-colour-ways-in{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(var(--d) at var(--x) var(--y))}}
+.c-hero-colour-ways .page.in :is(h2,figure){animation:c-hero-colour-ways-rise .75s var(--ease-out) both}@keyframes c-hero-colour-ways-rise{from{transform:scale(.93)}}
+.c-hero-colour-ways h2{position:absolute;inset:6.6rem 0 auto;text-align:center;font-size:clamp(4.6rem,var(--f),23rem);font-weight:700;line-height:.9;letter-spacing:-.05em;white-space:nowrap;color:color-mix(in oklab,var(--i) 92%,var(--c))}
+.c-hero-colour-ways figure{position:absolute;left:50%;top:9.4rem;width:clamp(21rem,46cqi,29rem);height:clamp(21rem,46cqi,29rem);margin:0;translate:-50%}
+/* The picture is mostly white, and white becomes nothing; the thing itself is the middle 42 hundredths of it. */
+.c-hero-colour-ways img{position:absolute;left:50%;top:50%;width:230%;max-width:none;translate:-49% -43%;filter:var(--w)}
+.c-hero-colour-ways header{color:var(--i)}
+.c-hero-colour-ways .bar{position:absolute;z-index:30;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px;color:var(--i);--i:#000;transition:color .4s .1s;pointer-events:none}.c-hero-colour-ways .bar.dark{--i:#fff}.c-hero-colour-ways .bar>*{pointer-events:auto}
+.c-hero-colour-ways .bar p{max-width:17rem}
+.c-hero-colour-ways fieldset{display:flex;gap:4px;margin:0;padding:7px;border:0;border-radius:99px;background:linear-gradient(rgb(255 255 255/.42),rgb(255 255 255/.2));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.7),inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 -5px 10px -6px rgb(255 255 255/.6),0 16px 34px -14px rgb(0 0 0/.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.c-hero-colour-ways legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-hero-colour-ways label{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer}.c-hero-colour-ways label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-hero-colour-ways label i{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 36% 24%,rgb(255 255 255/.75),#0000 46%),var(--c);box-shadow:inset 0 -4px 7px -2px rgb(0 0 0/.35),0 0 0 .5px rgb(0 0 0/.3),0 3px 6px -1px rgb(0 0 0/.4);transition:scale .4s var(--spring)}
+.c-hero-colour-ways label:has(:checked) i{scale:1.22;box-shadow:inset 0 -4px 7px -2px rgb(0 0 0/.35),0 0 0 .5px rgb(0 0 0/.3),0 0 0 2.5px #fff,0 5px 9px 1px rgb(0 0 0/.4)}.c-hero-colour-ways label:has(:focus-visible){outline:3px solid var(--i);outline-offset:1px}
+.c-hero-colour-ways .go{justify-self:end;color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 60%),#000;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 26px -14px rgb(0 0 0/.7)}.c-hero-colour-ways .bar.dark .go{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86))}
+@container (max-width:45.9rem){.c-hero-colour-ways .bar{grid-template-columns:minmax(0,1fr) auto;gap:18px 12px}.c-hero-colour-ways fieldset{grid-column:1/-1;grid-row:1;justify-self:center}.c-hero-colour-ways h2{top:5.4rem}.c-hero-colour-ways figure{top:8.5rem}}
+@container (max-width:30rem){.c-hero-colour-ways .bar{gap:16px 12px}.c-hero-colour-ways .go{padding:0 20px}.c-hero-colour-ways h2{top:5rem}.c-hero-colour-ways figure{top:7.8rem;width:21rem;height:21rem}}
+@media (prefers-reduced-motion:reduce){.c-hero-colour-ways .page.in,.c-hero-colour-ways .page.in :is(h2,figure){animation:none}.c-hero-colour-ways .bar,.c-hero-colour-ways i,.c-hero-colour-ways .go{transition:none}}
+@media (forced-colors:active){.c-hero-colour-ways label i{forced-color-adjust:none}}
+</style>
+<section class="c-hero-colour-ways" aria-label="Soft Room One headphones">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" color-interpolation-filters="sRGB"></svg>
+  <div class="pages"></div>
+  <div class="bar"><p role="status"></p><fieldset><legend>Colour</legend></fieldset><a class="go" href="#/basket"></a></div>
+</section>
+<script type="module">
+/* Name, field, dark ink or light, word, size of the word, line; then the thing's own colour as red, green, blue, 0 to 1. */
+const WAYS = [['Yolk', '.84 .17 84', 0, 'Louder', '29cqi', 'The colour of a Saturday with the windows open.', [1, .7, .03]], ['Brick', '.545 .195 29', 1, 'Closer', '30cqi', 'For voices, brass and long phone calls.', [.93, .2, .09]], ['Sand', '.87 .03 78', 0, 'Hush', '36cqi', 'Goes with everything, says very little.', [.87, .76, .62]], ['Fern', '.5 .11 154', 1, 'Outside', '25cqi', 'Birds in one ear, if you leave one ear off.', [.14, .6, .32]], ['Ink', '.4 .13 264', 1, 'Midnight', '22.5cqi', 'Nobody in the house will know you are up.', [.17, .27, .75]]];
+let set = 0;
+for (const s of document.querySelectorAll('.c-hero-colour-ways')) {
+  const box = s.querySelector('.pages'), bar = s.querySelector('.bar'), field = s.querySelector('fieldset'), said = s.querySelector('[role=status]'), go = s.querySelector('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, me = set++; let top = 0, now = -1;
+  /* Grey to colour: shadows go to a deep version, the body to the colour, the shine towards white; near white it lets go, so only the soft shadow on the table is left. */
+  const lut = (v) => { const m = (a, b, t) => a + (b - a) * t, d = v * .16, stop = [d, m(d, v, .42), m(d, v, .8), v, m(v, 1, .3), m(v, 1, .45), v * .8, v * .5, v * .2, v * .12, v * .12]; return stop.map((n) => n.toFixed(3)).join(' '); };
+  s.querySelector('svg').innerHTML = WAYS.map((w, i) => `<filter id="hero-colour-ways-${me}-${i}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values=".33 .5 .17 0 0 .33 .5 .17 0 0 .33 .5 .17 0 0 .33 .5 .17 0 0"/><feComponentTransfer><feFuncR type="table" tableValues="${lut(w[6][0])}"/><feFuncG type="table" tableValues="${lut(w[6][1])}"/><feFuncB type="table" tableValues="${lut(w[6][2])}"/><feFuncA type="table" tableValues="1 1 1 1 1 1 1 .72 .42 .2 0"/></feComponentTransfer></filter>`).join('');
+  box.innerHTML = WAYS.map(([name, c, dark, word, f], i) => `<div class="page${dark ? ' dark' : ''}" style="--c:oklch(from var(--accent) ${c});--f:${f};--w:url(#hero-colour-ways-${me}-${i})" hidden><header><b>Soft Room</b><nav aria-label="Main"><a href="#/sound">Sound</a><a href="#/fit">Fit</a><a href="#/repairs">Repairs</a></nav></header><h2>${word}</h2><figure><img src="pictures/made-1.webp" alt="Over-ear headphones in ${name.toLowerCase()}, standing open"></figure></div>`).join('');
+  field.insertAdjacentHTML('beforeend', WAYS.map((w, i) => `<label style="--c:oklch(from var(--accent) ${w[1]})"><input type="radio" name="hero-colour-ways-${me}" value="${i}" aria-label="${w[0]}"${i ? '' : ' checked'}><i></i></label>`).join(''));
+  const pages = [...box.children], show = (i) => { if (i === now) return; const p = pages[i], r = s.getBoundingClientRect(), b = field.querySelectorAll('i')[i].getBoundingClientRect(), x = b.left + b.width / 2 - r.left, y = b.top + b.height / 2 - r.top, old = now; now = i; p.classList.remove('in'); p.hidden = false; p.inert = false; p.style.zIndex = ++top; for (const [k, v] of [['--x', x], ['--y', y], ['--d', Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 2]]) p.style.setProperty(k, `${v}px`);
+    const clear = () => { if (now === i) pages.forEach((q, n) => { if (n !== i) q.hidden = true; }); }; pages.forEach((q, n) => { if (n !== i) q.inert = true; }); if (old >= 0 && !calm) { void p.offsetWidth; p.classList.add('in'); p.onanimationend = (e) => { if (e.target === p) { p.classList.remove('in'); clear(); } }; } else clear();
+    bar.classList.toggle('dark', !!WAYS[i][2]); said.textContent = `${WAYS[i][0]}. ${WAYS[i][5]}`; go.textContent = `Get it in ${WAYS[i][0].toLowerCase()}, €180`; };
+  field.addEventListener('change', (e) => show(+e.target.value)); show(0);
+}
+</script>

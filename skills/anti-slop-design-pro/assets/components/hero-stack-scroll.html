@@ -1,0 +1,62 @@
+<!--
+id: hero-stack-scroll
+title: Five pages of one colour and one sentence, piling up as you go
+use: a promise made in a few plain steps: a service, a manifesto, how a thing works, a pitch
+not: pages that need more than a sentence; nobody reads small print off a pile
+motion: each page slides up over the last and stops a little lower, the one beneath sinks back and darkens; the glass counter rolls its number. All of it is the scroll itself
+keys: the pile scrolls with the arrows, Page Down and Space; the two buttons on the counter go one page
+picture: made-8.webp on the second page
+-->
+<style>
+.c-hero-stack-scroll{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-stack-scroll header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-stack-scroll nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-stack-scroll header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-stack-scroll nav a:nth-child(n+3){display:none}}
+.c-hero-stack-scroll h2{margin:0;font:var(--display-weight) 1em/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-stack-scroll p{margin:0}.c-hero-stack-scroll [hidden]{display:none!important}
+.c-hero-stack-scroll .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:scale .35s var(--spring)}.c-hero-stack-scroll .go:active{scale:.96}
+.c-hero-stack-scroll :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-stack-scroll{background:oklch(from var(--accent) .2 .03 20)}
+.c-hero-stack-scroll .sc{height:100%;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:none;scroll-snap-type:y proximity}.c-hero-stack-scroll .sc::-webkit-scrollbar{display:none}.c-hero-stack-scroll .sc:focus-visible{outline:3px solid #fff;outline-offset:-7px}
+.c-hero-stack-scroll article{--t:calc(var(--n)*16px);position:sticky;top:var(--t);height:calc(43rem - var(--t));scroll-snap-align:start;color:var(--i);transform-origin:50% 0}
+/* The sheet itself moves apart from its place in the pile, so measuring the place stays simple. */
+.c-hero-stack-scroll .sheet{position:absolute;inset:0;display:grid;overflow:hidden;padding:clamp(22px,3.6cqi,40px);padding-bottom:7.4rem;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--c),#fff 10%),var(--c) 34%,color-mix(in oklab,var(--c),#000 5%));box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),0 -14px 40px -8px rgb(0 0 0/.42);transform-origin:50% 0;transform:scale(calc(1 - var(--u,0)*.055));will-change:transform}
+.c-hero-stack-scroll article:first-child .sheet{border-radius:0;box-shadow:none}
+.c-hero-stack-scroll .sheet::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--u,0)*.3);pointer-events:none}
+.c-hero-stack-scroll h2,.c-hero-stack-scroll h3{margin:0;font:700 clamp(4.2rem,14.2cqi,10.6rem)/.88 var(--font-display);letter-spacing:-.05em;text-wrap:balance}
+.c-hero-stack-scroll .sheet p{max-width:22rem;font-size:1.1875rem;line-height:1.38}
+.c-hero-stack-scroll article:nth-child(1){--c:oklch(from var(--accent) .86 .085 352);--i:oklch(from var(--accent) .25 .1 10)}.c-hero-stack-scroll article:nth-child(2){--c:oklch(from var(--accent) .4 .085 158);--i:oklch(from var(--accent) .95 .06 140)}.c-hero-stack-scroll article:nth-child(3){--c:oklch(from var(--accent) .88 .17 98);--i:#000}.c-hero-stack-scroll article:nth-child(4){--c:oklch(from var(--accent) .78 .095 232);--i:oklch(from var(--accent) .22 .08 262)}.c-hero-stack-scroll article:nth-child(5){--c:oklch(from var(--accent) .55 .2 29);--i:#fff}
+.c-hero-stack-scroll .p1{align-content:space-between;padding-top:6.6rem}.c-hero-stack-scroll .p1 p{justify-self:end}
+.c-hero-stack-scroll .p2{grid-template-columns:1fr 40cqi;gap:30px;align-content:space-between;grid-template-rows:auto 1fr}.c-hero-stack-scroll .p2 h3{grid-column:1/-1;font-size:clamp(4rem,12.4cqi,9.2rem)}.c-hero-stack-scroll .p2 p{align-self:end}.c-hero-stack-scroll .p2 img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:78% 70%;border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:0 24px 40px -20px rgb(0 0 0/.6)}
+.c-hero-stack-scroll .p3{place-content:center;justify-items:center;text-align:center;gap:clamp(20px,4.6cqi,50px)}.c-hero-stack-scroll .p3 h3{font-size:clamp(6rem,22cqi,15.5rem);line-height:.8}
+.c-hero-stack-scroll .p4{align-content:end;gap:22px}.c-hero-stack-scroll .p4 p{order:-1}
+.c-hero-stack-scroll .p5{grid-template-columns:1fr auto;align-content:space-between;align-items:end;gap:24px}.c-hero-stack-scroll .p5 h3{grid-column:1/-1}.c-hero-stack-scroll .p5 .go{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.88));min-height:58px;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 16px 26px -12px rgb(0 0 0/.6)}
+.c-hero-stack-scroll header{position:absolute;inset:0 0 auto;z-index:2;color:oklch(from var(--accent) .25 .1 10);pointer-events:none;transition:opacity .25s}.c-hero-stack-scroll header *{pointer-events:auto}.c-hero-stack-scroll.on header{opacity:0;visibility:hidden}
+.c-hero-stack-scroll .count{position:absolute;z-index:9;left:50%;bottom:clamp(20px,2.8cqi,32px);display:flex;align-items:center;translate:-50%;padding:5px;border-radius:99px;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;font-variant-numeric:tabular-nums}
+.c-hero-stack-scroll .count button{display:grid;place-items:center;width:50px;height:50px;border:0;border-radius:50%;color:inherit;background:none;cursor:pointer;transition:background .2s,scale .3s var(--spring)}.c-hero-stack-scroll .count button:active{scale:.9}.c-hero-stack-scroll .count button[aria-disabled=true]{opacity:.4;cursor:default}.c-hero-stack-scroll .count svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.c-hero-stack-scroll .count button:hover{background:rgb(255 255 255/.16)}}
+.c-hero-stack-scroll .num{display:flex;align-items:center;gap:7px;padding:0 6px;font-size:1.25rem}.c-hero-stack-scroll .roll{height:1.5em;overflow:hidden}.c-hero-stack-scroll .roll i{display:block;font-style:normal;line-height:1.5;text-align:center;transform:translateY(calc(var(--at,0)*-100%))}
+.c-hero-stack-scroll .far{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:44rem){.c-hero-stack-scroll :is(h2,h3){font-size:19.5cqi}.c-hero-stack-scroll .p2{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;gap:18px}.c-hero-stack-scroll .p2 h3{font-size:18.4cqi}.c-hero-stack-scroll .p2 p{align-self:start}.c-hero-stack-scroll .p3 h3{font-size:31cqi}.c-hero-stack-scroll .p5{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-content:stretch}.c-hero-stack-scroll .p1 p{justify-self:start}.c-hero-stack-scroll .p5 p{align-self:start}.c-hero-stack-scroll .p5 .go{align-self:end;margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){.c-hero-stack-scroll .go,.c-hero-stack-scroll .count button,.c-hero-stack-scroll header{transition:none}.c-hero-stack-scroll .sheet{transform:none}}
+</style>
+<section class="c-hero-stack-scroll" aria-label="Slow Post">
+  <div class="sc" tabindex="0" role="region" aria-label="Five pages, scroll on">
+    <article><div class="sheet p1"><h2>Write it by hand.</h2><p>Paper from us, words from you. Crossing out is allowed.</p></div></article>
+    <article><div class="sheet p2"><h3>We go by bicycle.</h3><p>Every evening at six, from the blue door to the night train. In rain, with a better hat.</p><img src="pictures/made-8.webp" alt="A black bicycle leaning on a white wall"></div></article>
+    <article><div class="sheet p3"><h3>Three days.</h3><p>Sometimes four. That is the point of it.</p></div></article>
+    <article><div class="sheet p4"><h3>Only they will read it.</h3><p>No tracking, no copy, no summary. We cannot even see who it is from.</p></div></article>
+    <article><div class="sheet p5"><h3>The first stamp is ours.</h3><p>One letter, anywhere on the map. If it is good, write another.</p><a class="go" href="#/stamp">Post me a stamp</a></div></article>
+  </div>
+  <header><b>Slow Post</b><nav aria-label="Main"><a href="#/paper">Paper</a><a href="#/prices">Prices</a><a href="#/help">Help</a></nav></header>
+  <div class="count"><button type="button" aria-label="Page before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="num" aria-hidden="true"><span class="roll"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span>of 5</span><button type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="far" role="status"></span></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-hero-stack-scroll')) {
+  const sc = s.querySelector('.sc'), pages = [...s.querySelectorAll('article')], [up, down] = s.querySelectorAll('.count button'), said = s.querySelector('.far'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let due = 0, now = 0, goal = null;
+  pages.forEach((p, i) => p.style.setProperty('--n', i));
+  /* Where each page would lie if nothing held it: the heights above it, added up. */
+  const start = (i) => pages.slice(0, i).reduce((y, p) => y + p.offsetHeight, 0) - i * 16;
+  const put = () => { due = 0; const y = sc.scrollTop; let at = 0; pages.forEach((p, i) => { const n = pages[i + 1], u = n ? Math.max(0, Math.min(1, 1 - (start(i + 1) - y) / (start(i + 1) - start(i)))) : 0; p.style.setProperty('--u', u.toFixed(3)); if (i) at += Math.max(0, Math.min(1, 1 - (start(i) - y) / (start(i) - start(i - 1)))); }); const near = Math.round(at); s.style.setProperty('--at', calm ? near : at.toFixed(3)); s.classList.toggle('on', at > .8); if (near !== now) { now = near; pages.forEach((p, i) => { p.inert = i !== now; }); said.textContent = `Page ${now + 1} of 5: ${pages[now].querySelector('h2,h3').textContent}`; } up.setAttribute('aria-disabled', now === 0); down.setAttribute('aria-disabled', now === 4); };
+  const to = (i) => { goal = Math.max(0, Math.min(4, i)); sc.scrollTo({ top: start(goal), behavior: calm ? 'auto' : 'smooth' }); };
+  sc.addEventListener('scroll', () => { due ||= requestAnimationFrame(put); }); sc.addEventListener('scrollend', () => { goal = null; }); up.onclick = () => to((goal ?? now) - 1); down.onclick = () => to((goal ?? now) + 1); pages.forEach((p, i) => { p.inert = i > 0; }); new ResizeObserver(put).observe(s); put();
+}
+</script>

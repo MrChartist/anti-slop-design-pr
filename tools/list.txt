@@ -263,6 +263,20 @@ Fruit, taken apart | on the plate, pulled, laid out | *hero-kitchen
 Steps that add up | five steps, the price so far | *hero-stairs
 Heavy glass on a word | pushed or thrown | *hero-lens-word
 Words around a head | running, held, thrown | *hero-ticker-depth
+Word in thick clear glass | over a moving photograph, light follows the pointer, pause | *hero-glass-letters
+The sky of this hour | day, dusk, night, one sentence, pause | *hero-calm
+Glass cards in a slow ring | six small apps that work, one comes forward | *hero-orbit-cards
+Product put together as you scroll | six layers, steps, finished with its price | *hero-scroll-build
+Colour that floods the screen | five colours, headline and button too | *hero-colour-ways
+Letters split by a view | shut, pulled by hand, open | *hero-split-type
+City at night that shows the way | ask, lit route, unknown place, pause | *hero-live-map
+Front page you ask | suggestions, answer with picture, not known | *hero-chat-first
+Glass bubbles with things inside | push, throw, open one, pause | *hero-bubbles
+Line of type along a ridge | follows the pointer, dragged, four days | *hero-horizon-line
+Pages that pile up | five colours, glass counter | *hero-stack-scroll
+Wave you can pluck and hear | moved by pointer or keys, sound after a press | *hero-sound-wave
+Photographs that rearrange themselves | wall, one, loose | *hero-mosaic
+Magazine cover you can read and turn | three issues, stories in glass | *hero-magazine
 ## AE. Headers | headers | Headers | The top of an inner page: where you are, what this is, and the one thing people come here to do. Not the bar, not the home page.
 Title across the edge of the picture | ink changes at the edge, true minutes to read | *head-article
 Picture that folds into a bar | full picture to glass bar, driven by scroll | *head-shrink

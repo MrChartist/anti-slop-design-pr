@@ -1,0 +1,58 @@
+<!--
+id: hero-horizon-line
+title: One line of type that walks along the ridge of a real mountain
+use: a walk, a race, a hut, a long book, a festival in the hills; anything with a way up and a way down
+not: a photograph whose ridge is not one clean line from edge to edge; then trace another picture
+motion: the line slides along the ridge as you move, the light under your pointer walks with it; a throw runs on and slows down by itself. It rests when you do
+keys: Tab to the line, left and right walk it a step, Home and End go to the first and last day
+picture: place-8.webp; the ridge is one curve in the measure of the picture, so it stays on the rock at every width
+-->
+<style>
+.c-hero-horizon-line{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-horizon-line header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-horizon-line nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-horizon-line header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-horizon-line nav a:nth-child(n+3){display:none}}
+.c-hero-horizon-line h2{margin:0;font:var(--display-weight) 1em/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-hero-horizon-line p{margin:0}.c-hero-horizon-line [hidden]{display:none!important}
+.c-hero-horizon-line .go{display:grid;place-items:center;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:scale .35s var(--spring)}.c-hero-horizon-line .go:active{scale:.96}
+.c-hero-horizon-line :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.c-hero-horizon-line{color:#fff;background:oklch(from var(--accent) .3 .06 265)}
+.c-hero-horizon-line>img{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.c-hero-horizon-line::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(oklch(from var(--accent) .24 .11 305/.62),oklch(from var(--accent) .3 .1 290/.22) 44%,#0000 54%,oklch(from var(--accent) .16 .04 255/.86) 86%)}
+.c-hero-horizon-line .line{position:absolute;inset:0;z-index:1;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}.c-hero-horizon-line .line:focus-visible{outline-offset:-6px}
+.c-hero-horizon-line .line svg{width:100%;height:100%;overflow:hidden;display:block}
+.c-hero-horizon-line text{font:600 104px/1 var(--font-display);letter-spacing:-.035em;fill:#fff;filter:none}
+.c-hero-horizon-line .lamp{pointer-events:none}
+.c-hero-horizon-line h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-hero-horizon-line .foot{position:absolute;z-index:3;inset:auto clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px 24px;pointer-events:none}.c-hero-horizon-line .foot>*{pointer-events:auto}
+.c-hero-horizon-line ol{display:flex;gap:6px;margin:0;padding:0;list-style:none}.c-hero-horizon-line ol button{min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:99px;font:600 1.0625rem/1 var(--font-body);color:#fff;background:none;cursor:pointer;transition:background .3s,color .3s}.c-hero-horizon-line ol button[aria-current]{color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-hero-horizon-line .foot p{grid-row:2;max-width:29rem;min-height:2.84em;text-wrap:pretty}.c-hero-horizon-line .go{grid-row:2}
+.c-hero-horizon-line .go{background:linear-gradient(#fff,oklch(from var(--accent) .92 .04 300));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 26px -10px rgb(0 0 0/.7)}
+@container (max-width:40rem){.c-hero-horizon-line .foot{grid-template-columns:minmax(0,1fr)}.c-hero-horizon-line .foot>*{grid-row:auto!important}.c-hero-horizon-line ol{justify-content:space-between}.c-hero-horizon-line ol button{padding:0 14px}.c-hero-horizon-line .foot p{min-height:4.26em}}
+@media (prefers-reduced-motion:reduce){.c-hero-horizon-line .go,.c-hero-horizon-line ol button{transition:none}}
+</style>
+<section class="c-hero-horizon-line" aria-label="Over the Top, a walk of four days">
+  <img src="pictures/place-8.webp" alt="A single snow-covered mountain in a violet evening, dark woods in front of it">
+  <header><b>Over the Top</b><nav aria-label="Main"><a href="#/huts">Huts</a><a href="#/kit">What to carry</a><a href="#/guides">Guides</a></nav></header>
+  <h2>Up one side, down the other, and home by Thursday</h2>
+  <div class="line" role="slider" tabindex="0" aria-label="Along the ridge" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 1180 860" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="hero-horizon-line-glow"><stop stop-color="#fff"/><stop offset=".16" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><path id="hero-horizon-line-ridge" d="M-160 360S-93 361 -60 361S7 362 40 363S107 364 140 363S207 361 240 352S307 326 340 319S407 309 440 293S507 247 540 229S607 209 640 223S707 262 740 277S807 302 840 312S907 330 940 338S1007 354 1040 357S1107 357 1140 355S1207 352 1240 351S1307 350 1340 350"/></defs><text><textPath href="#hero-horizon-line-ridge">Up one side, down the other, and home by Thursday</textPath></text><circle class="lamp" r="46" fill="url(#hero-horizon-line-glow)"/></svg></div>
+  <div class="foot"><ol aria-label="Days"></ol><p role="status"></p><a class="go" href="#/walk">Walk it in June</a></div>
+</section>
+<script type="module">
+const DAYS = [['Mon', 'Up through the wood, slowly. The hut is where the trees give up, and there is soup.'], ['Tue', 'Boots on snow by six, and the top before the sun makes it soft.'], ['Wed', 'Down the long shoulder with the view on your left the whole way.'], ['Thu', 'Meadow, road, bus. You are home for supper and your legs know it.']];
+for (const s of document.querySelectorAll('.c-hero-horizon-line')) {
+  const line = s.querySelector('.line'), path = s.querySelector('path'), tp = s.querySelector('textPath'), lamp = s.querySelector('.lamp'), p = s.querySelector('.foot p'), ol = s.querySelector('ol'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let q = .3, to = .3, v = 0, held, due = 0, last = 0, day = -1, len, full, top = 0, gaps = [];
+  ol.innerHTML = DAYS.map(([d]) => `<li><button type="button">${d}</button></li>`).join(''); const keys = [...ol.querySelectorAll('button')];
+  /* What can be seen of the picture, in its own measure; the first word waits at the left edge, the last ends at the right one. */
+  const see = () => { const k = Math.max(s.clientWidth / 1180, s.clientHeight / 860), w = s.clientWidth / k; return [590 - w / 2, w]; };
+  const put = () => { const [x, w] = see(), a = x + 160 + w * .05, b = x + 160 + w * .95 - len; tp.setAttribute('startOffset', (a + (b - a) * q).toFixed(1)); const g = path.getPointAtLength((x + 160 + w * (.08 + .84 * q)) / 1500 * full); lamp.setAttribute('cx', g.x.toFixed(1)); lamp.setAttribute('cy', (g.y + 12).toFixed(1)); const n = Math.min(3, Math.floor(q * 4)); line.ariaValueNow = String(Math.round(q * 100)); if (n !== day) { day = n; p.textContent = DAYS[n][1]; line.ariaValueText = `Day ${n + 1}: ${DAYS[n][1]}`; keys.forEach((k, i) => i === n ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current')); } };
+  /* A day comes to rest with a space between two words on the summit, so that no word breaks over it. */
+  const rest = (n) => { const [x, w] = see(), a = x + 160 + w * .05, b = x + 160 + w * .95 - len; let best = n / 4 + .125, far = .1; for (const g of gaps) { const r = (top - g - a) / (b - a), d = Math.abs(r - n / 4 - .125); if (d < far) { far = d; best = r; } } return best; };
+ const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; due = 0; for (; dt > 0; dt -= .004) { if (held) break; if (to === null) { v *= 1 - 2.6 * .004; q += v * .004; if (Math.abs(v) < .015 || q < 0 || q > 1) { to = Math.max(0, Math.min(1, q)); } } else { v += ((to - q) * 46 - v * 13.5) * .004; q += v * .004; } } if (to !== null && Math.abs(to - q) + Math.abs(v) < .0006) { q = to; v = 0; } else if (!held) go(); put(); };
+  const go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(tick); } }, send = (n) => { to = Math.max(0, Math.min(1, n)); if (calm) { q = to; v = 0; put(); } else go(); };
+  line.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); line.focus({ preventScroll: true }); line.setPointerCapture(e.pointerId); held = { x: e.clientX, q, t: e.timeStamp, l: q }; v = 0; });
+  line.addEventListener('pointermove', (e) => { const r = s.getBoundingClientRect(); if (!held) { if (e.pointerType === 'mouse') send(((e.clientX - r.left) / r.width - .08) / .84); return; } const [, w] = see(), px = r.width / w * (len - w * .9); q = Math.max(-.04, Math.min(1.04, held.q - (e.clientX - held.x) / px)); const t = Math.max(1, e.timeStamp - held.t); v = v * .5 + (q - held.l) / t * 500; held.t = e.timeStamp; held.l = q; put(); });
+  for (const n of ['pointerup', 'pointercancel']) line.addEventListener(n, () => { if (!held) return; held = null; to = null; if (calm) send(q); else go(); });
+  line.addEventListener('keydown', (e) => { const d = { ArrowRight: .0625, ArrowUp: .0625, ArrowLeft: -.0625, ArrowDown: -.0625 }[e.key]; if (d) send((to ?? q) + d); else if (e.key === 'Home') send(0); else if (e.key === 'End') send(1); else return; e.preventDefault(); });
+  keys.forEach((k, i) => { k.onclick = () => send(rest(i)); });
+  document.fonts.ready.then(() => { len = tp.getComputedTextLength(); full = path.getTotalLength(); for (let i = 0, y = 1e9; i < full; i += 4) { const g = path.getPointAtLength(i); if (g.y < y) { y = g.y; top = i; } } const T = tp.textContent; for (let i = 1; i < T.length; i++) if (T[i] === ' ') gaps.push(tp.getSubStringLength(0, i) + 8); if (!calm) q = 0; new ResizeObserver(put).observe(s); send(rest(0)); });
+}
+</script>
