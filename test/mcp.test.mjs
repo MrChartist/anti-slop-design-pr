@@ -19,6 +19,7 @@ async function shared(client) {
   assert.match(body(await client.callTool({ name: 'antislop_guide', arguments: { chapter: 'workflow' } })), /^# On Purpose/);
   const { resources } = await client.listResources(); assert.equal(resources.length, 19); assert.match((await client.readResource({ uri: 'antislop://guide/copy' })).contents[0].text, /# Words/);
   const { prompts } = await client.listPrompts(); assert.deepEqual(prompts.map((p) => p.name).sort(), ['critique', 'design', 'improve']); assert.ok((await client.getPrompt({ name: 'design', arguments: { what: 'a menu' } })).messages.length);
+  const made = body(await client.callTool({ name: 'antislop_component', arguments: { id: 'tabs', as: 'react' } })); for (const f of [/===== Tabs\.tsx/, /===== tabs\.css/, /===== antislop-scope\.ts/, /useId/]) assert.match(made, f);
   const bad = await client.callTool({ name: 'antislop_direct', arguments: { ...brief, mode: 'nope' } }).catch((e) => ({ isError: true, content: [{ type: 'text', text: e.message }] })); assert.ok(bad.isError);
 }
 

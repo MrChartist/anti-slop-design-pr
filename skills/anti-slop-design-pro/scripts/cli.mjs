@@ -10,6 +10,7 @@ import { boardHtml } from './lib/board.mjs';
 import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
 import { components, component, componentsPage, listText, picturesNote } from './lib/components.mjs';
+import { port, portText, savePorts } from './lib/ports.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
 import { match, matchText } from './lib/match.mjs';
 import { toDesign, designHere } from './lib/designmd.mjs';
@@ -81,6 +82,8 @@ const HELP = `antislop <command>
   house [id]              what each house is known for, its lazy copy, and what to do instead
   adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
   component [id…]         finished parts (tables, sheets, menus, forms…) that wear your tokens; no id lists them
+                          --as react|vue|svelte|solid|astro|element --out src/components (as components: ids of their own, everything
+                          stopped when they leave; --js without types)
       --out page.html     draw them on one page; takes --house, --pin and --mode
   calibrate <folder>      measure what your current model does by habit, from plain pages it made; --briefs says which to make
   lesson [add "…"]        keep a correction or a proven result; shown before every deal. drop n removes one
@@ -95,9 +98,9 @@ const HELP = `antislop <command>
 const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in', 'at'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
-  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['write', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
+  options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['js', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['write', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
 });
-for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'briefs', 'http', 'help', 'mine', 'write', 'no-outside'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
+for (const k of Object.keys(o)) if (![...FLAGS, 'json', 'js', 'briefs', 'http', 'help', 'mine', 'write', 'no-outside'].includes(k)) console.error(`There is no --${k}. It was ignored.`);
 if (cmd === 'stress' && o.out) console.error('stress saves no pictures. Use look --out for those.');
 const csv = (s) => (s ? s.split(',').map((x) => x.trim()).filter(Boolean) : []);
 const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, null, 2));
@@ -161,6 +164,7 @@ const commands = {
   },
   component() {
     if (!rest.length && !o.out) return print(o.json ? components().map(({ src, html, ...c }) => c) : listText());
+    if (o.as) { const made = rest.map((id) => port(id, o.as, { js: !!o.js })); return print(o.json ? made : o.out ? savePorts(made, o.out) : portText(made)); }
     const list = rest.map(component);
     if (!o.out) return print(o.json ? list : list.map((c) => c.src + picturesNote(c)).join('\n'));
     mkdirSync(dirname(resolve(o.out)), { recursive: true }); writeFileSync(o.out, componentsPage(rest, { house: o.house, pins: pins(), ...(o.mode && { mode: o.mode }) })); print(`Wrote ${resolve(o.out)}`);

@@ -1,6 +1,8 @@
 # In React, Vue, Svelte, Angular and twenty more
 
-The parts and tokens here are plain HTML, CSS and JavaScript, so they can go anywhere. Port the behaviour, in the project's own habits: read a neighbouring component first and match how it names, styles and tests. If the project has its own dialog, menu or select, keep theirs and take only the look.
+`antislop component tabs nav-buy --as react --out src/components` writes the parts as components: `react`, `vue`, `svelte`, `solid`, `astro`, or `element` for a custom element that works in all the others. TypeScript for React and Solid, `--js` without. Every copy has ids of its own, nothing runs on the server, and everything a part started is stopped when it leaves the page. The sample content stands in the markup: turn it into props of your own as you put your content in.
+
+They fit the project better after five minutes of care: read a neighbouring component first and match how it names, styles and tests. If the project has its own dialog, menu or select, keep theirs and take only the look.
 
 ## Tokens first
 

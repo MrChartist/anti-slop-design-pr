@@ -668,7 +668,7 @@ function briefText(b) {
     b.have && `  they have ${b.have.map((h) => HAVE[h] || h).join(", ")}`
   ].filter(Boolean).join("\n");
 }
-function askQuestions(b, about = "") {
+function askQuestions(b, about2 = "") {
   const left = QUESTIONS.filter((q2) => !b?.[q2.key]?.length), first = missing(b);
   if (!left.length) return `${briefText(b)}
 
@@ -681,7 +681,7 @@ ${q2.from().map(([, n], j) => `     ${String.fromCharCode(97 + j)}) ${n}`).join(
 
 ${list2}
 
-${guess(about)}Leave out what the project or their message already answers, and say what you took from it. Easier for them: \`antislop ask --out ask.html\` draws every look as a picture to click, and gives one line to send back.
+${guess(about2)}Leave out what the project or their message already answers, and say what you took from it. Easier for them: \`antislop ask --out ask.html\` draws every look as a picture to click, and gives one line to send back.
 Then keep the answers. Codes: ${QUESTIONS.filter((q2) => q2.from && q2.key !== "kind").map((q2) => `${q2.key} ${q2.from().map(([k2]) => k2).join("|")}`).join("; ")}.
   antislop ask save "what: \u2026; kind: ${USES[0].id}; who: \u2026; love: glass, soft; motion: small; theme: light; colours: \u2026; hate: \u2026; pages: home, \u2026; have: photos, data"
 A site they like also goes into: antislop like <site> --for <what they like in it>
@@ -753,8 +753,8 @@ var init_ask = __esm({
       return k2 ? { hue: HUES[k2] } : null;
     };
     low = (s) => s[0].toLowerCase() + s.slice(1);
-    guess = (about) => {
-      const u = about && useOf(about), t2 = about && tradesOf(about, 1)[0];
+    guess = (about2) => {
+      const u = about2 && useOf(about2), t2 = about2 && tradesOf(about2, 1)[0];
       if (t2) return `${u ? `It sounds like a ${u.name.toLowerCase()}, ` : "It sounds like it is "}in this trade: ${t2.name.toLowerCase()}. Say so and let them correct you.
 Offer as sites they might like: ${t2.sites.slice(0, 6).map((s) => s.n).join(", ")}. What to look at in each: antislop sites ${t2.id}
 
@@ -1172,7 +1172,7 @@ function palette(ground, hue, accentHue) {
     field,
     "field-ink": hex(fieldInk)
   };
-  const pairs = {
+  const pairs2 = {
     "ink/ground": contrast(tokens.ink, tokens.ground),
     "ink/surface": contrast(tokens.ink, tokens.surface),
     "muted/ground": contrast(tokens.muted, tokens.ground),
@@ -1182,9 +1182,9 @@ function palette(ground, hue, accentHue) {
     "field-ink/field": contrast(tokens["field-ink"], tokens.field)
   };
   const floor = { "accent/ground": 3 };
-  const failing = Object.entries(pairs).filter(([k2, v]) => v < (floor[k2] ?? 4.5));
+  const failing = Object.entries(pairs2).filter(([k2, v]) => v < (floor[k2] ?? 4.5));
   if (failing.length) throw new Error(`palette ${ground.id} h${hue}/${accentHue} fails: ${failing.map(([k2, v]) => `${k2} ${v.toFixed(2)}`).join(", ")}`);
-  return { tokens, pairs: Object.fromEntries(Object.entries(pairs).map(([k2, v]) => [k2, +v.toFixed(2)])) };
+  return { tokens, pairs: Object.fromEntries(Object.entries(pairs2).map(([k2, v]) => [k2, +v.toFixed(2)])) };
 }
 var ink, sun, GROUNDS, isCream, isClay, isAiViolet, unmud;
 var init_grounds = __esm({
@@ -1286,7 +1286,7 @@ var init_grounds = __esm({
 
 // skills/anti-slop-design-pro/scripts/lib/designmd.mjs
 import { existsSync as existsSync3, readFileSync as readFileSync3 } from "node:fs";
-function yaml(text2, odd = []) {
+function yaml(text2, odd2 = []) {
   const root = {}, stack2 = [[-1, root]];
   for (const raw of text2.split(/\r?\n/)) {
     if (!raw.trim() || /^\s*#/.test(raw)) continue;
@@ -1300,7 +1300,7 @@ function yaml(text2, odd = []) {
     }
     const m = /^("[^"]+"|'[^']+'|[^:\s][^:]*):(?:\s+(.*))?$/.exec(line2);
     if (!m) {
-      odd.push(line2.slice(0, 60));
+      odd2.push(line2.slice(0, 60));
       continue;
     }
     const k2 = bare(m[1]);
@@ -1309,14 +1309,14 @@ function yaml(text2, odd = []) {
       const o = {};
       top[k2] = o;
       stack2.push([at4, o]);
-    } else if (/^[{[|>&*]/.test(m[2])) odd.push(line2.slice(0, 60));
+    } else if (/^[{[|>&*]/.test(m[2])) odd2.push(line2.slice(0, 60));
     else top[k2] = bare(m[2]);
   }
   return root;
 }
 function parseDesign(text2) {
-  const odd = [], front = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text2), t2 = front ? yaml(front[1], odd) : {}, body = front ? text2.slice(front[0].length) : text2;
-  for (const m of body.matchAll(/^```ya?ml[ \t]*\r?\n([\s\S]*?)^```/gm)) for (const [k2, v] of Object.entries(yaml(m[1], odd))) t2[k2] ??= v;
+  const odd2 = [], front = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text2), t2 = front ? yaml(front[1], odd2) : {}, body = front ? text2.slice(front[0].length) : text2;
+  for (const m of body.matchAll(/^```ya?ml[ \t]*\r?\n([\s\S]*?)^```/gm)) for (const [k2, v] of Object.entries(yaml(m[1], odd2))) t2[k2] ??= v;
   const sections = {};
   for (const m of body.replace(/^```[\s\S]*?^```/gm, "").matchAll(/^##[ \t]+(.+?)[ \t]*$\n([\s\S]*?)(?=^##[ \t]|(?![\s\S]))/gm)) sections[m[1]] = m[2].trim();
   const get2 = (p) => p.split(".").reduce((o, k2) => o?.[k2], t2), real = (v, n = 0) => {
@@ -1327,7 +1327,7 @@ function parseDesign(text2) {
     const r = real(v);
     return r && typeof r === "object" ? flat(r, `${p}${k2}.`) : [[`${p}${k2}`, r]];
   });
-  return { tokens: t2, sections, odd, real, colours: flat(t2.colors).filter(([, v]) => {
+  return { tokens: t2, sections, odd: odd2, real, colours: flat(t2.colors).filter(([, v]) => {
     try {
       return typeof v === "string" && parse2(v);
     } catch {
@@ -1336,7 +1336,7 @@ function parseDesign(text2) {
   }) };
 }
 function fromDesign(text2, from = "DESIGN.md") {
-  const { tokens: t2, colours: colours3, real, odd } = parseDesign(text2), notes2 = [];
+  const { tokens: t2, colours: colours3, real, odd: odd2 } = parseDesign(text2), notes2 = [];
   if (!colours3.length) return null;
   const solid = (c) => hex(lch(c)), pick2 = (list2, ...names) => {
     for (const n of names) {
@@ -1394,7 +1394,7 @@ function fromDesign(text2, from = "DESIGN.md") {
     better: ["Use what is there. A new colour, face or size needs a reason you can say in one line.", "Where the file is silent, look at a page this project already has."],
     moves: "as the file says",
     never: "a value that is not in the file, without saying so",
-    ours: [...notes2, ...odd.length ? [`could not read: ${odd.slice(0, 4).join(" | ")}`] : []].join("; ") || "nothing",
+    ours: [...notes2, ...odd2.length ? [`could not read: ${odd2.slice(0, 4).join(" | ")}`] : []].join("; ") || "nothing",
     from: [from]
   };
 }
@@ -2039,7 +2039,7 @@ var init_swift = __esm({
 // skills/anti-slop-design-pro/scripts/lib/lint.mjs
 function split(src, name2) {
   if (/\.(css|scss|less)$/i.test(name2)) return { css: src, markup: blank2(src), script: blank2(src) };
-  let css = blank2(src), script = blank2(src), markup = src;
+  let css = blank2(src), script2 = blank2(src), markup = src;
   const put = (s, i, t2) => s.slice(0, i) + t2 + s.slice(i + t2.length);
   markup = markup.replace(/<!--[\s\S]*?-->/g, blank2);
   markup = markup.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, a, b, c, i) => {
@@ -2047,17 +2047,17 @@ function split(src, name2) {
     return blank2(m);
   });
   if (/\.[jt]sx$/i.test(name2)) {
-    script = markup;
+    script2 = markup;
     markup = markup.replace(/\/\*[\s\S]*?\*\//g, blank2).replace(/^\s*\/\/.*$/gm, blank2);
   } else {
     markup = markup.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, a, b, c, i) => {
-      script = put(script, i + a.length, b);
+      script2 = put(script2, i + a.length, b);
       return a + blank2(b) + c;
     });
     if (/\.astro$/i.test(name2)) markup = markup.replace(/^---[\s\S]*?\n---/, blank2);
   }
   for (const m of markup.matchAll(/\sstyle\s*=\s*"([^"]*)"/gi)) css = put(css, m.index, `x{${m[1]}}`.padEnd(m[0].length).slice(0, m[0].length));
-  return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank2), markup, script };
+  return { css: css.replace(/\/\*[\s\S]*?\*\//g, blank2), markup, script: script2 };
 }
 function tags(markup) {
   const out = [], stack2 = [];
@@ -2079,7 +2079,7 @@ function tags(markup) {
     const t2 = { name: name2, attrs, cls: cls ? cls[1] ?? cls[2] ?? cls[3] : "", at: m.index, start: re2.lastIndex, end: re2.lastIndex, parent: stack2.at(-1) || null, kids: [] };
     if (t2.parent) t2.parent.kids.push(t2);
     out.push(t2);
-    if (!self2 && !VOID.has(name2.toLowerCase())) stack2.push(t2);
+    if (!self2 && !VOID2.has(name2.toLowerCase())) stack2.push(t2);
   }
   while (stack2.length) stack2.pop().end = markup.length;
   for (const t2 of out) t2.text = textOf(markup.slice(t2.start, t2.end));
@@ -2134,7 +2134,7 @@ function lintSource(src, name2 = "input.html", opts = {}) {
     lintSwift(src, hit);
     return finish([...found.values()], src, at4, opts.config);
   }
-  const { css, markup, script } = split(src, name2);
+  const { css, markup, script: script2 } = split(src, name2);
   const T3 = tags(markup);
   const rules = cssRules(css);
   const vars = {};
@@ -2197,8 +2197,8 @@ function lintSource(src, name2 = "input.html", opts = {}) {
     if (body) faceCheck(resolve10(decl(body.body, "font-family") || decl(body.body, "font")), body.at, body.sel);
   }
   for (const [k2, v] of Object.entries(vars)) if (/--(?:font-)?(?:display|heading|headline|title|serif)\b/.test(k2)) faceCheck(resolve10(v), src.indexOf(k2), k2);
-  for (const m of (script + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
-    const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script);
+  for (const m of (script2 + markup).matchAll(/from\s+['"]next\/font\/google['"]/g)) {
+    const im = /import\s*\{([^}]+)\}\s*from\s+['"]next\/font\/google['"]/.exec(script2);
     if (im) for (const n of im[1].split(",")) faceCheck(n.trim().split(/\s+as\s+/)[0].replace(/_/g, " "), Math.min(m.index, src.length - 1), "next/font");
   }
   const pageBg = rules.filter((r) => /(?:^|[\s,])(?:body|html)\b/.test(r.sel)).map((r) => colours2(resolve10(decl(r.body, "background(?:-color)?")))[0]).filter(Boolean)[0] || colours2(resolve10(vars["--bg"] || vars["--background"] || vars["--paper"] || vars["--ground"] || ""))[0];
@@ -2293,7 +2293,7 @@ function lintSource(src, name2 = "input.html", opts = {}) {
   if (reveal.length >= 4) reveal.forEach((m) => hit("reveal-everything", m.index, m[0]));
   for (const t2 of T3) if (t2.kids.length === 3 && t2.kids.every((k2) => !k2.text && !k2.kids.length && /dot|bg-(?:red|yellow|amber|green)|red|yellow|green/i.test(k2.cls)) && t2.kids.length === t2.kids.filter((k2) => /^(?:span|div|i)$/i.test(k2.name)).length && /chrome|browser|window|terminal|titlebar|dots|toolbar|traffic|flex/i.test(t2.cls + (t2.parent?.cls || ""))) hit("fake-chrome", t2.at, t2.cls);
   for (const m of markup.matchAll(/https?:\/\/(?:[\w-]+\.)?(?:picsum\.photos|i\.pravatar\.cc|pravatar\.cc|api\.dicebear\.com|avatars\.dicebear\.com|placehold\.co|via\.placeholder\.com|placekitten\.com|randomuser\.me|loremflickr\.com|source\.unsplash\.com|ui-avatars\.com)[^\s"'`)]*/gi)) hit("stand-in-picture", m.index, m[0]);
-  for (const m of (script + "\n" + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit("count-up", Math.min(m.index, src.length - 1), m[0]);
+  for (const m of (script2 + "\n" + markup).matchAll(/<CountUp\b|\buse(?:Count|Counter)Up\b|\bcountUp\(|\bdata-count(?:-?up|-to)?=|\banimate(?:Count|Number|Counter)s?\(/g)) hit("count-up", Math.min(m.index, src.length - 1), m[0]);
   const visible = textOf(markup.replace(/<head\b[\s\S]*?<\/head>/i, blank2));
   const prose = /\.(css|scss|less)$/i.test(name2) ? "" : visible;
   for (const p of proseFindings(prose)) {
@@ -2325,7 +2325,7 @@ function lintSource(src, name2 = "input.html", opts = {}) {
   }
   if (!opts.fragment || /@keyframes/.test(css)) {
     const moves = /@keyframes[\s\S]{0,600}?(?:translate|scale|rotate|\btop\b|\bleft\b)/i.test(css) && /animation(?:-name)?\s*:/i.test(css);
-    if (moves && !/prefers-reduced-motion/i.test(css + script)) hit("no-reduced-motion", Math.max(0, css.search(/@keyframes/)), "@keyframes");
+    if (moves && !/prefers-reduced-motion/i.test(css + script2)) hit("no-reduced-motion", Math.max(0, css.search(/@keyframes/)), "@keyframes");
   }
   for (const r of rules) if (/@keyframes/.test(r.ctx) && /(?:^|[;\s])(?:width|height|top|left|margin[\w-]*|padding[\w-]*)\s*:/i.test(r.body)) hit("layout-animation", r.at, `${r.ctx.trim()} ${r.sel}`);
   return finish([...found.values()], src, at4, opts.config);
@@ -2348,7 +2348,7 @@ function finish(list2, src, at4, config2 = {}) {
   const out = list2.map(({ samples, ...f3 }) => ({ ...f3, sample: samples.join(" | ") || void 0 }));
   return applyWaivers(out, { ...config2.allow || {}, ...waivers(src) });
 }
-var hardEdge, EXT, STOCK, VIOLET_NAMES, VOID, lineAt, blank2, textOf, decl, COLOR, colours2, layers, bare2, WAIVABLE_FLOOR;
+var hardEdge, EXT, STOCK, VIOLET_NAMES, VOID2, lineAt, blank2, textOf, decl, COLOR, colours2, layers, bare2, WAIVABLE_FLOOR;
 var init_lint = __esm({
   "skills/anti-slop-design-pro/scripts/lib/lint.mjs"() {
     init_rules();
@@ -2364,7 +2364,7 @@ var init_lint = __esm({
     EXT = /\.(html?|css|scss|less|jsx|tsx|vue|svelte|astro|mdx|swift)$/i;
     STOCK = /#(?:6366f1|4f46e5|818cf8|8b5cf6|7c3aed|a78bfa|a855f7|9333ea|c084fc|667eea|764ba2|d946ef)\b/gi;
     VIOLET_NAMES = "indigo|violet|purple|fuchsia";
-    VOID = new Set("area base br col embed hr img input link meta source track wbr path circle rect line polyline polygon ellipse stop use".split(" "));
+    VOID2 = new Set("area base br col embed hr img input link meta source track wbr path circle rect line polyline polygon ellipse stop use".split(" "));
     lineAt = (src) => {
       const starts = [0];
       for (let i = 0; i < src.length; i++) if (src[i] === "\n") starts.push(i + 1);
@@ -2379,7 +2379,7 @@ var init_lint = __esm({
       };
     };
     blank2 = (s) => s.replace(/[^\n]/g, " ");
-    textOf = (html) => html.replace(/<(script|style|code|pre|textarea)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[A-Za-z/](?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ").replace(/\{\/\*[\s\S]*?\*\/\}/g, " ").replace(/\{\s*["'`]([^"'`{}]*)["'`]\s*\}/g, "$1").replace(/\{(?!\{)[^{}]*\}(?!\})/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&middot;/g, "\xB7").replace(/&rarr;/g, "\u2192").replace(/&[a-z#\d]+;/gi, " ").replace(/\s+/g, " ").trim();
+    textOf = (html2) => html2.replace(/<(script|style|code|pre|textarea)\b[\s\S]*?<\/\1>/gi, " ").replace(/<[A-Za-z/](?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ").replace(/\{\/\*[\s\S]*?\*\/\}/g, " ").replace(/\{\s*["'`]([^"'`{}]*)["'`]\s*\}/g, "$1").replace(/\{(?!\{)[^{}]*\}(?!\})/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&middot;/g, "\xB7").replace(/&rarr;/g, "\u2192").replace(/&[a-z#\d]+;/gi, " ").replace(/\s+/g, " ").trim();
     decl = (body, prop) => {
       const m = new RegExp(`(?:^|[;{\\s])${prop}\\s*:\\s*([^;]+)`, "i").exec(body);
       return m ? m[1].trim() : null;
@@ -2427,7 +2427,7 @@ __export(look_exports, {
 });
 import { createRequire } from "node:module";
 import { pathToFileURL, fileURLToPath as fileURLToPath2 } from "node:url";
-import { existsSync as existsSync7, mkdirSync as mkdirSync3, readFileSync as readFileSync8 } from "node:fs";
+import { existsSync as existsSync8, mkdirSync as mkdirSync4, readFileSync as readFileSync9 } from "node:fs";
 import { resolve as resolve2, join as join4 } from "node:path";
 async function findPlaywright() {
   for (const base of [join4(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
@@ -2851,6 +2851,14 @@ async function paint(page, m) {
   const list2 = m.texts.filter((t2) => t2.ink);
   if (!list2.length) return;
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
+  await page.evaluate(() => {
+    const plain3 = (e) => getComputedStyle(e).backgroundImage === "none";
+    for (const e of document.body.querySelectorAll("*")) {
+      const z = getComputedStyle(e);
+      if (z.position === "fixed" && plain3(e) && /^rgb\(/.test(z.backgroundColor) && [...e.querySelectorAll("*")].every((k2) => plain3(k2) || !k2.textContent.trim())) e.style.setProperty("display", "none", "important");
+    }
+  }).catch(() => {
+  });
   const blank3 = await page.context().newPage();
   let seen = 0, vivid = 0;
   const slices = [];
@@ -2886,7 +2894,7 @@ async function paint(page, m) {
       const over = await shot(t2);
       if (!over || !under[i]) continue;
       const bgs = await blank3.evaluate(async ([a, b]) => {
-        const read3 = async (d) => {
+        const read4 = async (d) => {
           const i2 = new Image();
           i2.src = `data:image/png;base64,${d}`;
           await i2.decode();
@@ -2896,7 +2904,7 @@ async function paint(page, m) {
           const x = c.getContext("2d");
           x.drawImage(i2, 0, 0);
           return x.getImageData(0, 0, c.width, c.height).data;
-        }, A = await read3(a), B3 = await read3(b), out = [];
+        }, A = await read4(a), B3 = await read4(b), out = [];
         for (let k2 = 0; k2 < B3.length; k2 += 4) if (B3[k2] > 225 && B3[k2 + 1] < 40 && B3[k2 + 2] > 225) out.push([A[k2], A[k2 + 1], A[k2 + 2]]);
         const step = Math.max(1, Math.floor(out.length / 400));
         return out.filter((_, n) => n % step === 0);
@@ -3007,27 +3015,27 @@ function judge(m, phone, bare3) {
   if (seen.size >= 2) hit("two-cta", [...seen].slice(0, 4).join(" | "), stock.length);
   const arr = m.actions.filter((a) => hasGluedArrow(a.t) && a.t.length > 2);
   if (arr.length >= 2) hit("glued-arrow", list2(arr.map((a) => a.t)), arr.length);
-  const lines2 = m.texts;
-  const dots2 = lines2.filter((t2) => dotChain(t2.t));
+  const lines3 = m.texts;
+  const dots2 = lines3.filter((t2) => dotChain(t2.t));
   if (dots2.length) hit("dot-meta", list2(dots2.map((t2) => t2.t)), dots2.length);
-  const num2 = lines2.filter((t2) => isFalseNumber(t2.t));
+  const num2 = lines3.filter((t2) => isFalseNumber(t2.t));
   if (new Set(num2.map((t2) => t2.t)).size >= 2) hit("false-numbering", list2(num2.map((t2) => t2.t)), num2.length);
   const two = m.heads.filter((x) => isTwoBeat(x.t));
   if (two.length) hit("two-beat-heading", list2(two.map((x) => x.t)), two.length);
-  const raw = lines2.filter((t2) => !t2.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t2.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t2.t)));
+  const raw = lines3.filter((t2) => !t2.code && (/^(?:undefined|null|NaN|Invalid Date)$|\[object Object\]|\bNaN\b/.test(t2.t) || /^[A-Z]{3,}(?:_[A-Z]+)+$/.test(t2.t)));
   if (raw.length) hit("residue", list2(raw.map((t2) => t2.t)), raw.length);
-  const em = lines2.filter((t2) => onlyEmoji(t2.t) || /^h\d$/.test(t2.tag) && leadsWithEmoji(t2.t));
+  const em = lines3.filter((t2) => onlyEmoji(t2.t) || /^h\d$/.test(t2.tag) && leadsWithEmoji(t2.t));
   if (em.length) hit("emoji-icon", list2(em.map((t2) => t2.t)), em.length);
-  if (lines2.some((t2) => hasSparkle(t2.t))) hit("ai-sparkle");
+  if (lines3.some((t2) => hasSparkle(t2.t))) hit("ai-sparkle");
   if (/\b(?:trusted|loved|used) by\b.{0,60}\b(?:teams|companies|leaders|brands|startups|professionals)/i.test(m.words)) hit("logo-strip", /\b(?:trusted|loved|used) by\b.{0,60}/i.exec(m.words)[0]);
   for (const p of proseFindings(m.words)) hit(p.id, p.sample, p.count);
   if (m.transAll >= 5) hit("transition-all", void 0, m.transAll);
   return out;
 }
 function halfDone({ prop, dur, delay, ease }) {
-  const cut = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut(dur), W = cut(delay), E = cut(ease), at4 = (l, i) => l[i % l.length];
+  const cut2 = (s) => s.split(/,(?![^(]*\))/).map((x) => x.trim()), time3 = (s) => parseFloat(s) * (/ms$/.test(s) ? 1 : 1e3), D = cut2(dur), W = cut2(delay), E = cut2(ease), at4 = (l, i) => l[i % l.length];
   let worst = 0;
-  cut(prop).forEach((p, i) => {
+  cut2(prop).forEach((p, i) => {
     if (!/^(?:all|transform|translate|scale|rotate|opacity|background|background-color|color|box-shadow|border-color|filter)$/.test(p)) return;
     const d = time3(at4(D, i)), e = at4(E, i);
     if (!d) return;
@@ -3076,20 +3084,20 @@ function finish2() {
     const b = e.getBoundingClientRect();
     return b.width > 2 && b.height > 2 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
   };
-  const words2 = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+  const words3 = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
   const q2 = (e) => `\u201C${(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 36)}\u201D`;
   const cell = 20, cols = Math.ceil(W / cell), full = document.documentElement.scrollHeight, rows = Math.ceil(full / cell), grid = new Uint8Array(cols * rows);
   const mark = (r) => {
     for (let y = Math.max(0, Math.floor((r.top + scrollY) / cell)); y < Math.min(rows, Math.ceil((r.bottom + scrollY) / cell)); y++) for (let x = Math.max(0, Math.floor(r.left / cell)); x < Math.min(cols, Math.ceil(r.right / cell)); x++) grid[y * cols + x] = 1;
   };
-  const tight = [], clash = [], jam = [], cut = [];
+  const tight = [], clash = [], jam = [], cut2 = [];
   for (const e of document.querySelectorAll("h1,h2,h3,p,span,b,strong,div,a")) {
     const s = getComputedStyle(e), size = parseFloat(s.fontSize);
-    if (size < 28 || e.closest("svg") || !words2(e).length || !on(e)) continue;
+    if (size < 28 || e.closest("svg") || !words3(e).length || !on(e)) continue;
     const font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`;
     cx.font = font;
     const g = [], r = document.createRange();
-    for (const n2 of words2(e)) for (let i = 0; i < Math.min(n2.length, 160); i++) {
+    for (const n2 of words3(e)) for (let i = 0; i < Math.min(n2.length, 160); i++) {
       const ch = n2.data[i];
       if (!ch.trim()) continue;
       r.setStart(n2, i);
@@ -3130,7 +3138,7 @@ function finish2() {
     let under = e.parentElement;
     while (under && none(getComputedStyle(under).backgroundColor)) under = under.parentElement;
     const clear = none(s.backgroundColor) || s.backgroundColor === (under ? getComputedStyle(under).backgroundColor : "rgb(255, 255, 255)"), rim = ["Left", "Right"].filter((k2) => parseFloat(s[`border${k2}Width`]) > 0 && s[`border${k2}Style`] !== "none").length;
-    const own2 = words2(e), rects = own2.flatMap((n) => {
+    const own2 = words3(e), rects = own2.flatMap((n) => {
       const r = document.createRange();
       r.selectNodeContents(n);
       return [...r.getClientRects()];
@@ -3144,7 +3152,7 @@ function finish2() {
     if (/^(?:a|button|input|select)$/i.test(e.tagName) && b.left < W - 4 && b.right > W + 4 && b.width < W) {
       let roll = false;
       for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX) && p !== document.body && p !== document.documentElement) roll = true;
-      if (!roll && rects.some((r) => r.right > W + 2)) cut.push(q2(e));
+      if (!roll && rects.some((r) => r.right > W + 2)) cut2.push(q2(e));
     }
   }
   if (W >= 1200) for (const box of document.querySelectorAll("*")) {
@@ -3223,20 +3231,20 @@ function finish2() {
   if (tight.length) out.push(`lines of a heading touch each other: ${say(tight)}. Open the line height a little, or re-break the line`);
   if (clash.length) out.push(`letters run into each other: ${say(clash)}. Loosen the tracking`);
   if (jam.length) out.push(`text is jammed against the edge of its box: ${say(jam)}. Give it 8px or more`);
-  if (cut.length) out.push(`a control is cut off by the edge of the screen: ${say(cut)}`);
+  if (cut2.length) out.push(`a control is cut off by the edge of the screen: ${say(cut2)}`);
   const label = (e) => `\u201C${(e.getAttribute("aria-label") || e.textContent || e.name || e.tagName).replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, faint = (e) => {
     for (let n = e; n && n !== document.body; n = n.parentElement) if (parseFloat(getComputedStyle(n).opacity) < 0.05) return n;
     return null;
   };
   const rules = [];
-  const walk = (list2) => {
+  const walk2 = (list2) => {
     for (const r of list2) {
       if (r.selectorText) rules.push(r);
-      if (r.cssRules?.length) walk(r.cssRules);
+      if (r.cssRules?.length) walk2(r.cssRules);
     }
   };
   for (const sh3 of document.styleSheets) try {
-    walk(sh3.cssRules);
+    walk2(sh3.cssRules);
   } catch {
   }
   const shows = rules.filter((r) => {
@@ -3264,7 +3272,7 @@ function finish2() {
   }
   if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
   if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
-  const torn = els.filter((e) => words2(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words2(e).map((n) => n.data).join("")));
+  const torn = els.filter((e) => words3(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words3(e).map((n) => n.data).join("")));
   if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q2))}. Set it to 0 for this language`);
   if (gap && gap[0] < 0.05 && full > H2 * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
@@ -3287,7 +3295,10 @@ async function blindFocus(page, max = 14) {
       if (!e || e === document.body || e.tagName === "IFRAME") return null;
       let b2 = e.getBoundingClientRect();
       const l = e.labels?.[0]?.getBoundingClientRect();
-      if (l && l.width && (b2.width < 4 || getComputedStyle(e).opacity === "0" || /^(?:radio|checkbox)$/.test(e.type) && l.height < 200)) b2 = l;
+      if (l && l.width && (b2.width < 4 || getComputedStyle(e).opacity === "0" || /^(?:radio|checkbox)$/.test(e.type) && l.height < 200)) {
+        const x2 = Math.min(b2.left, l.left), y2 = Math.min(b2.top, l.top), w2 = Math.max(b2.right, l.right) - x2, h = Math.max(b2.bottom, l.bottom) - y2;
+        b2 = b2.width < 4 || h > 240 ? l : new DOMRect(x2, y2, w2, h);
+      }
       window.__at = e;
       const near4 = 14, x = Math.max(0, b2.x - near4), y = Math.max(0, b2.y - near4);
       return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near4 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near4 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
@@ -3312,7 +3323,7 @@ async function blindFocus(page, max = 14) {
   return bad;
 }
 async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, scheme } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync7(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
   const { chromium } = await findPlaywright();
@@ -3368,7 +3379,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
     };
     const said = {}, faults = [];
     const shots = [];
-    if (out) mkdirSync3(out, { recursive: true });
+    if (out) mkdirSync4(out, { recursive: true });
     const snap2 = async (page, name2, fullPage) => {
       if (out) {
         const p = join4(resolve2(out), name2);
@@ -3422,7 +3433,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
     const [m, ph, bare3] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync8(fileURLToPath2(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
+    const source = url2.startsWith("file:") ? lintSource(readFileSync9(fileURLToPath2(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare3), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
     return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain3), faults, shots };
   } finally {
@@ -3464,10 +3475,10 @@ __export(adopt_exports, {
   quiet: () => quiet,
   roles: () => roles
 });
-import { existsSync as existsSync9 } from "node:fs";
+import { existsSync as existsSync10 } from "node:fs";
 import { resolve as resolve4 } from "node:path";
 import { pathToFileURL as pathToFileURL3 } from "node:url";
-function read() {
+function read2() {
   const cv = document.createElement("canvas");
   cv.width = cv.height = 1;
   const cx = cv.getContext("2d", { willReadFrequently: true });
@@ -3482,7 +3493,7 @@ function read() {
   const add = (o, k2, v) => {
     if (k2) o[k2] = (o[k2] || 0) + v;
   }, W = innerWidth, H2 = Math.min(document.documentElement.scrollHeight, innerHeight * 8);
-  const fills = {}, inks = {}, lines2 = {}, acts = {}, faces = {}, heads = [], sizes = {}, r1 = {}, r2 = {}, dur = {}, ease = {}, gaps = {}, shadows = {};
+  const fills = {}, inks = {}, lines3 = {}, acts = {}, faces = {}, heads = [], sizes = {}, r1 = {}, r2 = {}, dur = {}, ease = {}, gaps = {}, shadows = {};
   for (const e of [document.body, ...document.body.querySelectorAll("*")].slice(0, 9e3)) {
     if (e.closest("svg,script,style,noscript,iframe")) continue;
     const s = getComputedStyle(e), b = e.getBoundingClientRect();
@@ -3512,7 +3523,7 @@ function read() {
       if (under) add(acts, `fill|${under}|${px3(s.color)}`, 30);
       if (bg || parseFloat(s.borderTopWidth)) add(r1, parseFloat(s.borderTopLeftRadius) >= b.height / 2 - 1 ? 999 : Math.round(parseFloat(s.borderTopLeftRadius)), 1);
     } else if (b.width > 160 && b.height > 90 && b.width < W * 0.9 && (bg || parseFloat(s.borderTopWidth) || s.boxShadow !== "none" || s.overflow !== "visible")) add(r2, Math.round(parseFloat(s.borderTopLeftRadius)), 1);
-    if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines2, px3(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
+    if (parseFloat(s.borderTopWidth) || parseFloat(s.borderBottomWidth)) add(lines3, px3(parseFloat(s.borderTopWidth) ? s.borderTopColor : s.borderBottomColor), 1);
     if (s.transitionDuration !== "0s") {
       const d = parseFloat(s.transitionDuration) * (/ms/.test(s.transitionDuration.split(",")[0]) ? 1 : 1e3);
       if (d) {
@@ -3524,7 +3535,7 @@ function read() {
     if (/flex|grid/.test(s.display) && parseFloat(s.columnGap)) add(gaps, parseFloat(s.columnGap), 1);
   }
   const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
-  return { title: document.title, page: px3(getComputedStyle(document.body).backgroundColor) || px3(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines2).slice(0, 5), acts: [...top(acts).filter(([k2]) => k2[0] === "f").slice(0, 12), ...top(acts).filter(([k2]) => k2[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
+  return { title: document.title, page: px3(getComputedStyle(document.body).backgroundColor) || px3(getComputedStyle(document.documentElement).backgroundColor) || "#ffffff", fills: top(fills).slice(0, 14), inks: top(inks).slice(0, 8), lines: top(lines3).slice(0, 5), acts: [...top(acts).filter(([k2]) => k2[0] === "f").slice(0, 12), ...top(acts).filter(([k2]) => k2[0] === "l").slice(0, 8)], faces: top(faces).slice(0, 4), sizes: top(sizes).slice(0, 6), heads: heads.sort((a, b) => b.size - a.size).slice(0, 12), r1: top(r1), r2: top(r2), dur: top(dur).slice(0, 5), ease: top(ease).slice(0, 5), gaps: top(gaps).slice(0, 6), words: document.body.innerText.length };
 }
 async function painted(page, ctx) {
   const png = (await page.screenshot({ fullPage: true, scale: "css", animations: "disabled", clip: { x: 0, y: 0, width: 1440, height: Math.min(3600, await page.evaluate(() => document.documentElement.scrollHeight)) } })).toString("base64"), blank3 = await ctx.newPage();
@@ -3571,7 +3582,7 @@ function roles(m) {
   return { tokens: t2, notes: notes2 };
 }
 async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync9(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync10(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright(), browser = await chromium.launch();
   try {
@@ -3590,7 +3601,7 @@ async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
         scrollTo(0, 0);
       });
       await quiet(p);
-      const m = await p.evaluate(read);
+      const m = await p.evaluate(read2);
       m.painted = await painted(p, c).catch(() => null);
       await c.close();
       return m;
@@ -3659,10 +3670,10 @@ var init_adopt = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/askpage.mjs
-import { existsSync as existsSync13, readFileSync as readFileSync12 } from "node:fs";
+import { existsSync as existsSync14, readFileSync as readFileSync13 } from "node:fs";
 function askPage(brief) {
   const draw = DRAW(pic2("day"), pic2("night")), put = {
-    FONTS: readFileSync12(at2("fonts.css"), "utf8"),
+    FONTS: readFileSync13(at2("fonts.css"), "utf8"),
     KINDS: SITES.map((id) => chip("radio", "kind", id, USES.find((u) => u.id === id).name)).join("") + chip("radio", "kind", "other", "Something else"),
     LOOKS: [...LOOKS, { id: "surprise", name: "Surprise me", say: "show me something I would not have thought of" }].map((l) => card("checkbox", "love", l.id, `frame ${draw[l.id][0]}`, draw[l.id][1], l.name, cap(l.say))).join(""),
     MOTION: Object.entries(MOVES_LIKED).map(([k2, [n]], i) => card("radio", "motion", k2, `demo m${i + 1}`, "<i></i><i></i><i></i>", n)).join(""),
@@ -3675,7 +3686,7 @@ function askPage(brief) {
     HAVE: [["photos", "Photographs"], ["product", "The product, or screens of it"], ["words", "The text"], ["data", "Prices, times, numbers"], ["logo", "A logo"], ["video", "Video"]].map(([v, n]) => chip("checkbox", "have", v, n)).join(""),
     HAD: JSON.stringify(brief || {}).replace(/</g, "\\u003c")
   };
-  return readFileSync12(at2("ask.html"), "utf8").replace(/\/\*([A-Z]+)\*\//g, (m, k2) => put[k2] ?? m);
+  return readFileSync13(at2("ask.html"), "utf8").replace(/\/\*([A-Z]+)\*\//g, (m, k2) => put[k2] ?? m);
 }
 var DIR3, at2, pic2, T2, P, B2, SITES, hut, DRAW, DOTS, TICK, card, chip, cap, dots, pageFonts;
 var init_askpage = __esm({
@@ -3683,9 +3694,9 @@ var init_askpage = __esm({
     init_ask();
     init_world();
     init_uses();
-    DIR3 = ["../../assets/ask/", "../skills/anti-slop-design-pro/assets/ask/"].map((p) => new URL(p, import.meta.url)).find((d) => existsSync13(d));
+    DIR3 = ["../../assets/ask/", "../skills/anti-slop-design-pro/assets/ask/"].map((p) => new URL(p, import.meta.url)).find((d) => existsSync14(d));
     at2 = (f3) => new URL(f3, DIR3);
-    pic2 = (f3) => `data:image/webp;base64,${readFileSync12(at2(`${f3}.webp`)).toString("base64")}`;
+    pic2 = (f3) => `data:image/webp;base64,${readFileSync13(at2(`${f3}.webp`)).toString("base64")}`;
     T2 = "Two nights at the boathouse";
     P = "Friday to Sunday, \u20AC180";
     B2 = "Keep these dates";
@@ -3712,7 +3723,7 @@ var init_askpage = __esm({
     dots = (k2, never2) => DOTS.map(([n, c]) => `<label title="${cap(n)}"><input class="hide" type="checkbox" name="${k2}" value="${n}" aria-label="${never2 ? "Never " : ""}${n}"><span class="dot" style="background:${c}"></span></label>`).join("");
     pageFonts = () => {
       try {
-        return readFileSync12(at2("fonts.css"), "utf8").split("\n").filter((l) => /AskPage|SIL/.test(l)).join("\n");
+        return readFileSync13(at2("fonts.css"), "utf8").split("\n").filter((l) => /AskPage|SIL/.test(l)).join("\n");
       } catch {
         return "";
       }
@@ -3727,14 +3738,14 @@ __export(checkuppage_exports, {
 });
 function checkupPage(r, looks = []) {
   const all3 = [...r.whole.map((w2) => ({ ...w2, on: "The whole site" })), ...r.pages.flatMap((p) => p.wrong.map((w2) => ({ ...w2, on: p.name })))], many = r.pages.length > 1;
-  const item = (w2, i) => `<li class="it${w2.shot ? "" : " bare"}"><input type="checkbox" id="f${w2.level}-${i}" aria-label="Done: ${esc3(w2.what.slice(0, 60))}">${w2.shot ? `<img src="pictures/${esc3(w2.shot)}" alt="Picture of the part: ${esc3(w2.part || w2.kind)}" loading="lazy">` : ""}<div><h3>${w2.part ? `\u201C${esc3(w2.part)}\u201D: ${esc3(w2.what)}` : esc3(w2.what[0].toUpperCase() + w2.what.slice(1))}</h3><p>${esc3(w2.fix)}</p><p class="on">${[many && w2.on, w2.sizes.length === 1 && `${w2.sizes[0]} only`, w2.more && `${w2.more} more like it`].filter(Boolean).map((t2) => `<span>${esc3(t2)}</span>`).join("")}</p></div></li>`;
+  const item = (w2, i) => `<li class="it${w2.shot ? "" : " bare"}"><input type="checkbox" id="f${w2.level}-${i}" aria-label="Done: ${esc4(w2.what.slice(0, 60))}">${w2.shot ? `<img src="pictures/${esc4(w2.shot)}" alt="Picture of the part: ${esc4(w2.part || w2.kind)}" loading="lazy">` : ""}<div><h3>${w2.part ? `\u201C${esc4(w2.part)}\u201D: ${esc4(w2.what)}` : esc4(w2.what[0].toUpperCase() + w2.what.slice(1))}</h3><p>${esc4(w2.fix)}</p><p class="on">${[many && w2.on, w2.sizes.length === 1 && `${w2.sizes[0]} only`, w2.more && `${w2.more} more like it`].filter(Boolean).map((t2) => `<span>${esc4(t2)}</span>`).join("")}</p></div></li>`;
   const group = (l) => {
     const x = all3.filter((w2) => w2.level === l);
     return x.length ? `<section><h2>${LEVEL[l][0]} <b>${x.length}</b></h2><p class="note">${LEVEL[l][1]}</p><ul class="fix">${x.map(item).join("")}</ul></section>` : "";
   };
   const asked = [...r.asked, ...r.owes], b = r.brief, love = (b?.love || []).map((id) => looks.find((l) => l.id === id)?.name).filter(Boolean);
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkup of ${esc3(b?.what || r.target)}</title><link rel="icon" href="data:,"><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkup of ${esc4(b?.what || r.target)}</title><link rel="icon" href="data:,"><style>
 ${pageFonts()}
 :root{color-scheme:light dark;--ground:light-dark(#eef1f0,#121716);--card:light-dark(#fff,#1c2322);--ink:light-dark(#13201d,#edf3f1);--soft:light-dark(#4a5a56,#a9b8b4);--line:light-dark(#cbd5d2,#35403d);--good:light-dark(#0c6b58,#5fd6b8);--bad:light-dark(#b3261e,#ff9d90);--badwash:light-dark(#fbe3df,#44211d)}
 *{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 AskPage,system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:56px 24px 96px}
@@ -3749,26 +3760,26 @@ a:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid var(
 @media(max-width:700px){main{padding:34px 18px 64px}.it{grid-template-columns:26px 1fr;gap:14px;padding:16px}.it img{grid-column:2}.it div{grid-column:2}.shots a{height:230px}.shots.three{grid-template-columns:2fr 1fr}.shots.three a:last-child{grid-column:1/-1}th,td{padding-left:14px}}
 </style></head><body><main>
 <h1>${r.must ? `${r.must} thing${r.must > 1 ? "s" : ""} to mend` : "Nothing is broken"}</h1>
-<p class="lede">${esc3(b?.what || r.target)}. ${r.pages.length} page${many ? "s" : ""} and ${r.parts.reduce((n, p) => n + p.found, 0)} parts, used at desktop and phone size with pointer, touch and keyboard on ${r.when.slice(0, 10)}.${love.length ? ` They love: ${esc3(love.join(", ").toLowerCase())}.` : ""}</p>
+<p class="lede">${esc4(b?.what || r.target)}. ${r.pages.length} page${many ? "s" : ""} and ${r.parts.reduce((n, p) => n + p.found, 0)} parts, used at desktop and phone size with pointer, touch and keyboard on ${r.when.slice(0, 10)}.${love.length ? ` They love: ${esc4(love.join(", ").toLowerCase())}.` : ""}</p>
 ${group(1)}
-${asked.length ? `<section><h2>What was asked for</h2><ul class="ask">${asked.map(([w2, y]) => `<li class="${y ? "y" : "n"}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${y ? "Yes" : "No"}"><path d="${y ? "m5 12.5 4.5 4.5L19 7" : "M6 6l12 12M18 6 6 18"}"/></svg><span>${esc3(w2[0].toUpperCase() + w2.slice(1))}</span></li>`).join("")}</ul></section>` : ""}
+${asked.length ? `<section><h2>What was asked for</h2><ul class="ask">${asked.map(([w2, y]) => `<li class="${y ? "y" : "n"}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="${y ? "Yes" : "No"}"><path d="${y ? "m5 12.5 4.5 4.5L19 7" : "M6 6l12 12M18 6 6 18"}"/></svg><span>${esc4(w2[0].toUpperCase() + w2.slice(1))}</span></li>`).join("")}</ul></section>` : ""}
 <section><h2>Every part</h2><p class="note">Found counts each page once. Tried counts desktop and phone, and a few of each when many are alike.</p><div class="scroll" tabindex="0" role="region" aria-label="Parts found and tried"><table><thead><tr><th scope="col">Kind</th><th scope="col">Found</th><th scope="col">Tried</th><th scope="col">Right</th></tr></thead><tbody>${r.parts.map((p) => `<tr><td>${p.name}</td><td>${p.found}</td><td>${p.tried || "looked at"}</td><td${p.ok < p.tried && p.kind !== "nav" ? ' class="no"' : ""}>${p.tried && p.kind !== "nav" ? p.ok : ""}</td></tr>`).join("")}</tbody></table></div></section>
 ${group(2)}${group(3)}
-<section><h2>Every page</h2>${r.pages.filter((p) => p.title || p.wrong.length).map((p) => `<div class="page"><h3>${esc3(p.name)}</h3><p class="note">${p.wrong.length ? `${p.wrong.length} note${p.wrong.length > 1 ? "s" : ""}` : "Nothing found"}${p.over.length ? `. It has drifted into a look: ${esc3(p.tells.slice(0, 3).join("; "))}` : ""}</p><div class="shots${p.dark ? " three" : ""}">${["desktop", "phone", ...p.dark ? ["dark"] : []].map((s) => `<a href="pictures/${p.id}-${s}.jpg"><img src="pictures/${p.id}-${s}.jpg" alt="${esc3(p.name)}, ${s}" loading="lazy"></a>`).join("")}</div></div>`).join("")}</section>
-<section><h2>What a machine cannot check</h2><ul class="ask"><li>A real phone in a hand, outside, with one thumb</li><li>A screen reader, by ear</li><li>Whether the words and prices are true</li><li>Whether a form that is really sent arrives</li>${r.left.length ? `<li>${r.left.length} pages were over the limit and not opened: ${esc3(r.left.slice(0, 5).join(", "))}</li>` : ""}${r.pressed ? "" : "<li>Buttons were not pressed, because this is a live site</li>"}</ul></section>
+<section><h2>Every page</h2>${r.pages.filter((p) => p.title || p.wrong.length).map((p) => `<div class="page"><h3>${esc4(p.name)}</h3><p class="note">${p.wrong.length ? `${p.wrong.length} note${p.wrong.length > 1 ? "s" : ""}` : "Nothing found"}${p.over.length ? `. It has drifted into a look: ${esc4(p.tells.slice(0, 3).join("; "))}` : ""}</p><div class="shots${p.dark ? " three" : ""}">${["desktop", "phone", ...p.dark ? ["dark"] : []].map((s) => `<a href="pictures/${p.id}-${s}.jpg"><img src="pictures/${p.id}-${s}.jpg" alt="${esc4(p.name)}, ${s}" loading="lazy"></a>`).join("")}</div></div>`).join("")}</section>
+<section><h2>What a machine cannot check</h2><ul class="ask"><li>A real phone in a hand, outside, with one thumb</li><li>A screen reader, by ear</li><li>Whether the words and prices are true</li><li>Whether a form that is really sent arrives</li>${r.left.length ? `<li>${r.left.length} pages were over the limit and not opened: ${esc4(r.left.slice(0, 5).join(", "))}</li>` : ""}${r.pressed ? "" : "<li>Buttons were not pressed, because this is a live site</li>"}</ul></section>
 </main></body></html>`;
 }
-var esc3, LEVEL;
+var esc4, LEVEL;
 var init_checkuppage = __esm({
   "skills/anti-slop-design-pro/scripts/lib/checkuppage.mjs"() {
     init_askpage();
-    esc3 = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    esc4 = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     LEVEL = [, ["Mend these before it goes out", "Something does not work, cannot be reached or cannot be read."], ["Then these", "It works, and someone will stumble here."], ["Small things", "Nobody is stopped by them. A careful site has none."]];
   }
 });
 
 // mcp/stdio.mjs
-import { existsSync as existsSync17, statSync as statSync3, readFileSync as readFileSync16, writeFileSync as writeFileSync8, mkdirSync as mkdirSync9, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { existsSync as existsSync18, statSync as statSync3, readFileSync as readFileSync17, writeFileSync as writeFileSync9, mkdirSync as mkdirSync10, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join as join10, resolve as resolve9 } from "node:path";
 import { fileURLToPath as fileURLToPath4, pathToFileURL as pathToFileURL7 } from "node:url";
@@ -3810,10 +3821,10 @@ function declares2019Dialect($schema) {
 }
 function declaredDialect(schema, remedy) {
   if (!("$schema" in schema) || typeof schema.$schema !== "string") return "2020-12";
-  const declared = schema.$schema.replace(/#$/, "");
-  if (DRAFT_2020_12_URIS.has(declared)) return "2020-12";
-  if (DRAFT_2019_09_URIS.has(declared)) return "2019-09";
-  if (DRAFT_07_URIS.has(declared) || DRAFT_06_URIS.has(declared)) return "draft-7";
+  const declared2 = schema.$schema.replace(/#$/, "");
+  if (DRAFT_2020_12_URIS.has(declared2)) return "2020-12";
+  if (DRAFT_2019_09_URIS.has(declared2)) return "2019-09";
+  if (DRAFT_07_URIS.has(declared2) || DRAFT_06_URIS.has(declared2)) return "draft-7";
   throw new Error(`JSON Schema declares an unsupported dialect ("$schema": "${schema.$schema.slice(0, 200)}"). The default validator supports JSON Schema 2020-12, 2019-09, draft-07, and draft-06; ${remedy}`);
 }
 
@@ -3947,9 +3958,9 @@ function nullish(input) {
   return input === null || input === void 0;
 }
 function cleanRegex(source) {
-  const start3 = source.startsWith("^") ? 1 : 0;
+  const start4 = source.startsWith("^") ? 1 : 0;
   const end = source.endsWith("$") ? source.length - 1 : source.length;
-  return source.slice(start3, end);
+  return source.slice(start4, end);
 }
 function floatSafeRemainder(val, step) {
   const ratio = val / step;
@@ -4420,9 +4431,9 @@ function sizeCaps(defChecks) {
   }
   return caps;
 }
-function attachSchema(issues, start3, inst) {
+function attachSchema(issues, start4, inst) {
   var _a3;
-  for (let i = start3; i < issues.length; i++) {
+  for (let i = start4; i < issues.length; i++) {
     (_a3 = issues[i]).schema ?? (_a3.schema = inst);
   }
 }
@@ -5457,9 +5468,9 @@ var Doc = class {
       return;
     }
     const content2 = arg;
-    const lines2 = content2.split("\n").filter((x) => x);
-    const minIndent = Math.min(...lines2.map((x) => x.length - x.trimStart().length));
-    const dedented = lines2.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
+    const lines3 = content2.split("\n").filter((x) => x);
+    const minIndent = Math.min(...lines3.map((x) => x.length - x.trimStart().length));
+    const dedented = lines3.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
     for (const line2 of dedented) {
       this.content.push(line2);
     }
@@ -6067,10 +6078,10 @@ function capSize(inst, size) {
     if (n > cap2 && !ctx?.skipChecks && ctx?.direction !== "backward") {
       for (const [max, ch] of sizeCaps(inst._zod.def.checks)) {
         if (n > max && ch._zod.def.when(payload)) {
-          const start3 = payload.issues.length;
+          const start4 = payload.issues.length;
           ch._zod.check(payload);
-          payload.issues[start3].continue = false;
-          attachSchema(payload.issues, start3, inst);
+          payload.issues[start4].continue = false;
+          attachSchema(payload.issues, start4, inst);
           return payload;
         }
       }
@@ -12669,11 +12680,11 @@ function requiredClientCapabilitiesForInputRequest(entry) {
       return;
   }
 }
-function missingClientCapabilities(required2, declared) {
+function missingClientCapabilities(required2, declared2) {
   const missing2 = {};
   for (const [capability, requirement] of Object.entries(required2)) {
     if (requirement === void 0) continue;
-    const declaredValue = declared === void 0 ? void 0 : declared[capability];
+    const declaredValue = declared2 === void 0 ? void 0 : declared2[capability];
     if (declaredValue === void 0) {
       missing2[capability] = requirement;
       continue;
@@ -15708,10 +15719,10 @@ function traceContextCarrier(meta2) {
   }
   return carrier;
 }
-function startScope(start3, report2) {
+function startScope(start4, report2) {
   let scope;
   try {
-    scope = start3();
+    scope = start4();
   } catch (error2) {
     report2(asInstrumentationError(error2));
     return;
@@ -17667,10 +17678,10 @@ function legacyAdvertisedCapabilities(server, capabilities) {
   const ids2 = modernOnly.get(server);
   if (ids2 === void 0 || capabilities.extensions === void 0) return capabilities;
   const { extensions, ...rest } = capabilities;
-  const kept3 = Object.fromEntries(Object.entries(extensions).filter(([id]) => !ids2.has(id)));
-  return Object.keys(kept3).length === 0 ? rest : {
+  const kept4 = Object.fromEntries(Object.entries(extensions).filter(([id]) => !ids2.has(id)));
+  return Object.keys(kept4).length === 0 ? rest : {
     ...rest,
-    extensions: kept3
+    extensions: kept4
   };
 }
 
@@ -20160,11 +20171,11 @@ var require_compile = /* @__PURE__ */ __commonJSMin(((exports) => {
     const _sch = getCompilingSchema.call(this, sch);
     if (_sch) return _sch;
     const rootId = (0, resolve_1.getFullPath)(this.opts.uriResolver, sch.root.baseId);
-    const { es5, lines: lines2 } = this.opts.code;
+    const { es5, lines: lines3 } = this.opts.code;
     const { ownProperties } = this.opts;
     const gen = new codegen_1.CodeGen(this.scope, {
       es5,
-      lines: lines2,
+      lines: lines3,
       ownProperties
     });
     let _ValidationError;
@@ -20797,10 +20808,10 @@ var require_utils = /* @__PURE__ */ __commonJSMin(((exports, module) => {
       uriTokens.push(host);
     }
     if (typeof component2.port === "number" || typeof component2.port === "string") {
-      const port = String(component2.port);
-      if (!isPort(port)) throw new TypeError("URI port is malformed.");
+      const port2 = String(component2.port);
+      if (!isPort(port2)) throw new TypeError("URI port is malformed.");
       uriTokens.push(":");
-      uriTokens.push(port);
+      uriTokens.push(port2);
     }
     return uriTokens.length ? uriTokens.join("") : void 0;
   }
@@ -21454,12 +21465,12 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
         ...opts,
         ...requiredOptions(opts)
       };
-      const { es5, lines: lines2 } = this.opts.code;
+      const { es5, lines: lines3 } = this.opts.code;
       this.scope = new codegen_2.ValueScope({
         scope: {},
         prefixes: EXT_SCOPE_NAMES,
         es5,
-        lines: lines2
+        lines: lines3
       });
       this.logger = getLogger(opts.logger);
       const formatOpt = opts.validateFormats;
@@ -22615,7 +22626,7 @@ var require_contains = /* @__PURE__ */ __commonJSMin(((exports) => {
         const count = gen.let("count", 0);
         validateItems(schValid, () => gen.if(schValid, () => checkLimits(count)));
       }
-      function validateItems(_valid, block) {
+      function validateItems(_valid, block2) {
         gen.forRange("i", 0, len, (i) => {
           cxt.subschema({
             keyword: "contains",
@@ -22623,7 +22634,7 @@ var require_contains = /* @__PURE__ */ __commonJSMin(((exports) => {
             dataPropType: util_1.Type.Num,
             compositeRule: true
           }, _valid);
-          block();
+          block2();
         });
       }
       function checkLimits(count) {
@@ -25171,12 +25182,12 @@ var LegacyInputRequiredShim = class {
       if (!hasInputRequests && requestState === void 0) throw new ProtocolError(ProtocolErrorCode.InternalError, `Handler for ${method} returned an input-required result with neither inputRequests nor requestState (every InputRequiredResult must include at least one of the two)`);
       let responses;
       if (hasInputRequests) {
-        const declared = this._host.resolvedClientCapabilities(ctx);
+        const declared2 = this._host.resolvedClientCapabilities(ctx);
         const coerced = [];
         for (const [key, entry] of Object.entries(inputRequests)) {
           const { embedded, required: required2 } = coerceEmbeddedInputRequest(method, key, entry);
           if (embedded.method !== "roots/list" && embedded.params === void 0) throw new ProtocolError(ProtocolErrorCode.InternalError, `Handler for ${method} returned an input request '${key}' of kind '${embedded.method}' without params`);
-          if (missingClientCapabilities(required2, declared) !== void 0) return legacyShimFailure(method, `Cannot request input '${key}' (${embedded.method}): the client on this 2025-era connection did not declare the required capability${declared === void 0 ? " (no client capabilities are available on this connection \u2014 per-request legacy serving cannot receive server-to-client requests)" : ""}`);
+          if (missingClientCapabilities(required2, declared2) !== void 0) return legacyShimFailure(method, `Cannot request input '${key}' (${embedded.method}): the client on this 2025-era connection did not declare the required capability${declared2 === void 0 ? " (no client capabilities are available on this connection \u2014 per-request legacy serving cannot receive server-to-client requests)" : ""}`);
           coerced.push([key, embedded]);
         }
         const roundAbort = linkedRoundAbort(outerSignal);
@@ -25505,10 +25516,10 @@ var Server = class extends Protocol {
     const hasRequestState = typeof result.requestState === "string";
     if (!hasInputRequests && !hasRequestState) throw new ProtocolError(ProtocolErrorCode.InternalError, `Handler for ${method} returned an input-required result with neither inputRequests nor requestState (every InputRequiredResult must include at least one of the two)`);
     if (hasInputRequests) {
-      const declared = this._inputRequestCapabilityView(ctx);
+      const declared2 = this._inputRequestCapabilityView(ctx);
       for (const [key, entry] of Object.entries(inputRequests)) {
         const { embedded, required: required2 } = coerceEmbeddedInputRequest(method, key, entry);
-        const missing2 = missingClientCapabilities(required2, declared);
+        const missing2 = missingClientCapabilities(required2, declared2);
         if (missing2 !== void 0) throw new MissingRequiredClientCapabilityError({ requiredCapabilities: missing2 }, `Cannot request input '${key}' (${embedded.method}): the request's client capabilities do not declare the required capability`);
       }
     }
@@ -27260,7 +27271,7 @@ function toError(value) {
 }
 
 // mcp/server.mjs
-import { readFileSync as readFileSync6 } from "node:fs";
+import { readFileSync as readFileSync7 } from "node:fs";
 
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
@@ -27987,7 +27998,7 @@ function direct(b, log = [], habits = null) {
     taken.move.add(move.id);
     taken.shape.add(shape.id);
     taken.motion.add(motion.id);
-    const { tokens, pairs } = palette(ground, hue, accent);
+    const { tokens, pairs: pairs2 } = palette(ground, hue, accent);
     roll(`scheme${i}`);
     const scheme = pins.colours ? pinned(SCHEMES, String({ 1: "one", 2: "pair", 3: "chord", 5: "full" }[pins.colours] ?? pins.colours), "colours") : pick2(loved(SCHEMES, w2.schemes), "colours", taken.scheme);
     roll(`make${i}`);
@@ -27999,7 +28010,7 @@ function direct(b, log = [], habits = null) {
     out.push({
       n: i + 1,
       voice: { id: voice.id, class: voice.class, says: voice.voice, display: voice.display.family, body: voice.body.family, loose: [.../* @__PURE__ */ new Set([voice.display.family, voice.body.family])].filter((x) => LOOSE_FIGURES.has(x)), set: voice.set, css: fontUrl(voice) },
-      ground: { id: ground.id, name: ground.name, says: ground.say, surface: ground.surface, hue, hueName: hueName(hue), accentHue: accent, tokens, pairs, moved: was },
+      ground: { id: ground.id, name: ground.name, says: ground.say, surface: ground.surface, hue, hueName: hueName(hue), accentHue: accent, tokens, pairs: pairs2, moved: was },
       colours: { id: scheme.id, name: scheme.name, says: scheme.say, set },
       composition: { id: comp.id, name: comp.name, says: comp.say, phone: comp.phone, failsWhen: comp.fails },
       move: { id: move.id, says: move.say, failsWhen: move.fails },
@@ -28424,16 +28435,988 @@ ${LEVELS.map((l, i) => `<tr><th scope="row">${["Main", "Second", "Quiet", "Destr
 // mcp/server.mjs
 init_houses();
 
+// skills/anti-slop-design-pro/scripts/lib/ports.mjs
+import { existsSync as existsSync6, mkdirSync as mkdirSync2, readFileSync as readFileSync6, writeFileSync as writeFileSync2 } from "node:fs";
+
+// skills/anti-slop-design-pro/scripts/lib/ports-read.mjs
+var VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));
+var CLOSES = { li: ["li"], dt: ["dt", "dd"], dd: ["dt", "dd"], option: ["option"], optgroup: ["option", "optgroup"], tr: ["tr", "td", "th"], td: ["td", "th"], th: ["td", "th"], tbody: ["thead", "tbody", "tr", "td", "th", "colgroup", "caption"], tfoot: ["tbody", "thead", "tr", "td", "th"], thead: ["caption", "colgroup"], rt: ["rt", "rp"], rp: ["rt", "rp"] };
+var STOPS = { li: ["ul", "ol", "menu"], dt: ["dl", "div"], dd: ["dl", "div"], option: ["select", "datalist", "optgroup"], optgroup: ["select"], rt: ["ruby"], rp: ["ruby"] };
+var ENDS_P = new Set("address article aside blockquote details dialog div dl fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr main menu nav ol p pre search section table ul".split(" "));
+var NAMED2 = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\xA0", shy: "\xAD", middot: "\xB7", mdash: "\u2014", ndash: "\u2013", hellip: "\u2026", times: "\xD7", larr: "\u2190", rarr: "\u2192", uarr: "\u2191", darr: "\u2193", copy: "\xA9", reg: "\xAE", deg: "\xB0", euro: "\u20AC", pound: "\xA3", zwj: "\u200D", zwnj: "\u200C", thinsp: "\u2009", ensp: "\u2002", emsp: "\u2003", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201C", rdquo: "\u201D", bull: "\u2022", minus: "\u2212", frac12: "\xBD", frac14: "\xBC", frac34: "\xBE", check: "\u2713", hairsp: "\u200A", ouml: "\xF6", auml: "\xE4", uuml: "\xFC", eacute: "\xE9" };
+var decode2 = (t2) => t2.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (all3, n) => {
+  if (n[0] !== "#") {
+    if (!(n in NAMED2)) throw new Error(`Unknown entity ${all3}`);
+    return NAMED2[n];
+  }
+  return String.fromCodePoint(/^#x/i.test(n) ? parseInt(n.slice(2), 16) : +n.slice(1));
+});
+var sticky = (re2, s, i) => {
+  re2.lastIndex = i;
+  return re2.exec(s);
+};
+var TAG = /<(\/?)([a-zA-Z][\w:-]*)/y;
+var ATTR = /\s*(?:(\/?)>|([^\s=>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?|\/)/y;
+var SPACE = /\s+/y;
+var WORD = /[\p{ID_Start}$_#][\p{ID_Continue}$\u200c\u200d]*/uy;
+var NUM2 = /0[xXbBoO][\da-fA-F_]+n?|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d+)?n?/y;
+function readHtml(src) {
+  const top = { tag: "#top", attrs: [], kids: [] }, stack2 = [top];
+  let i = 0;
+  const at4 = () => stack2[stack2.length - 1], text2 = (t2) => {
+    const l = at4().kids.at(-1);
+    if (l?.text != null) l.text += t2;
+    else if (t2) at4().kids.push({ text: t2 });
+  };
+  const until = (names, stops) => {
+    for (let k2 = stack2.length - 1; k2 > 0; k2--) {
+      if (names.includes(stack2[k2].tag)) return k2;
+      if (stops.includes(stack2[k2].tag)) return 0;
+    }
+    return 0;
+  };
+  while (i < src.length) {
+    const lt = src.indexOf("<", i);
+    if (lt < 0) {
+      text2(decode2(src.slice(i)));
+      break;
+    }
+    if (lt > i) text2(decode2(src.slice(i, lt)));
+    if (src.startsWith("<!--", lt)) {
+      const e = src.indexOf("-->", lt);
+      at4().kids.push({ comment: src.slice(lt + 4, e) });
+      i = e + 3;
+      continue;
+    }
+    const m = sticky(TAG, src, lt);
+    if (!m) {
+      text2("<");
+      i = lt + 1;
+      continue;
+    }
+    i = lt + m[0].length;
+    if (m[1]) {
+      const k2 = until([m[2]], []);
+      if (k2) stack2.length = k2;
+      i = src.indexOf(">", i) + 1;
+      continue;
+    }
+    const attrs = [];
+    let self2 = false;
+    for (; ; ) {
+      const a = sticky(ATTR, src, i);
+      i += a[0].length;
+      if (a[0].endsWith(">") && a[2] == null) {
+        self2 = !!a[1];
+        break;
+      }
+      if (a[2]) attrs.push([a[2], a[3] ?? a[4] ?? a[5] ?? null]);
+    }
+    for (const a of attrs) a[1] = a[1] == null ? true : decode2(a[1]);
+    const tag = m[2], svg = tag === "svg" || at4().svg && at4().tag !== "foreignObject";
+    if (!svg) {
+      if (ENDS_P.has(tag)) {
+        const k2 = until(["p"], ["button", "td", "th"]);
+        if (k2) stack2.length = k2;
+      }
+      if (CLOSES[tag]) for (let k2; k2 = until(CLOSES[tag], STOPS[tag] || ["table", .../^t[dh]$/.test(tag) ? ["tr"] : tag === "tr" ? ["tbody", "thead", "tfoot"] : []]); ) stack2.length = k2;
+      if (tag === "tr" && at4().tag === "table") {
+        const b = { tag: "tbody", attrs: [], kids: [] };
+        at4().kids.push(b);
+        stack2.push(b);
+      }
+    }
+    const el = { tag, attrs, kids: [], ...svg && { svg: true } };
+    at4().kids.push(el);
+    if (tag === "style" || tag === "script" || tag === "textarea") {
+      const e = src.indexOf(`</${tag}`, i);
+      if (e > i) el.kids.push({ text: tag === "textarea" ? decode2(src.slice(i, e).replace(/^\n/, "")) : src.slice(i, e) });
+      i = src.indexOf(">", e) + 1;
+      continue;
+    }
+    if (svg ? !self2 : !VOID.has(tag)) stack2.push(el);
+  }
+  return top.kids;
+}
+var isVoid = (tag) => VOID.has(tag);
+var walk = (kids, fn, up = null) => {
+  for (const k2 of kids) {
+    fn(k2, up);
+    if (k2.kids) walk(k2.kids, fn, k2);
+  }
+};
+var BEFORE_REGEX = /^(?:return|typeof|case|in|do|else|void|delete|throw|new|await|yield|instanceof)$/;
+function readJs(src) {
+  const out = [], deep2 = [];
+  let i = 0, last = null, dot = false;
+  const push = (t2, end) => {
+    if (end > src.length) throw new Error("The script ends in the middle of a string.");
+    const p = { t: t2, v: src.slice(i, end), at: i };
+    out.push(p);
+    if (t2 !== "com" && t2 !== "sp") {
+      dot = last?.v === "." || last?.v === "?.";
+      last = p;
+    }
+    i = end;
+  };
+  const tpl = () => {
+    let k2 = i + 1;
+    for (; ; k2++) {
+      if (k2 > src.length) push("tpl", k2);
+      if (src[k2] === "\\") {
+        k2++;
+        continue;
+      }
+      if (src[k2] === "`") {
+        push("tpl", k2 + 1);
+        return;
+      }
+      if (src[k2] === "$" && src[k2 + 1] === "{") {
+        push("tpl", k2 + 2);
+        deep2.push(0);
+        return;
+      }
+    }
+  };
+  while (i < src.length) {
+    const c = src[i], two = src.slice(i, i + 2);
+    let m;
+    if (m = sticky(SPACE, src, i)) push("sp", i + m[0].length);
+    else if (two === "//") {
+      const e = src.indexOf("\n", i);
+      push("com", e < 0 ? src.length : e);
+    } else if (two === "/*") push("com", src.indexOf("*/", i) + 2);
+    else if (c === '"' || c === "'") {
+      let k2 = i + 1;
+      while (k2 < src.length && src[k2] !== c) k2 += src[k2] === "\\" ? 2 : 1;
+      push("str", k2 + 1);
+    } else if (c === "`") tpl();
+    else if (c === "}" && deep2.length && deep2[deep2.length - 1] === 0) {
+      deep2.pop();
+      tpl();
+    } else if (m = sticky(WORD, src, i)) push("word", i + m[0].length);
+    else if (m = sticky(NUM2, src, i)) push("num", i + m[0].length);
+    else if (c === "/" && (!last || last.t === "op" && !/^(?:[)\]}]|\+\+|--)$/.test(last.v) || last.t === "tpl" && last.v.endsWith("${") || last.t === "word" && !dot && BEFORE_REGEX.test(last.v))) {
+      let k2 = i + 1, set = false;
+      for (; k2 < src.length && (set || src[k2] !== "/"); k2++) {
+        if (src[k2] === "\\") k2++;
+        else if (src[k2] === "[") set = true;
+        else if (src[k2] === "]") set = false;
+      }
+      k2++;
+      while (/[a-z]/.test(src[k2] || "")) k2++;
+      push("re", k2);
+    } else {
+      if (deep2.length) {
+        if (c === "{") deep2[deep2.length - 1]++;
+        else if (c === "}") deep2[deep2.length - 1]--;
+      }
+      push("op", two === "=>" || two === "++" || two === "--" || two === "?." && !/\d/.test(src[i + 2] || "") ? i + 2 : src.startsWith("...", i) ? i + 3 : i + 1);
+    }
+  }
+  return out;
+}
+function pairs(p) {
+  const pair = /* @__PURE__ */ new Map(), open2 = [];
+  p.forEach((x, i) => {
+    if (x.t === "tpl") {
+      if (!/^`/.test(x.v)) {
+        const o = open2.pop();
+        pair.set(o, i);
+        pair.set(i, o);
+      }
+      if (x.v.endsWith("${")) open2.push(i);
+      return;
+    }
+    if (x.t !== "op") return;
+    if (/^[([{]$/.test(x.v)) open2.push(i);
+    else if (/^[)\]}]$/.test(x.v)) {
+      const o = open2.pop();
+      pair.set(o, i);
+      pair.set(i, o);
+    }
+  });
+  if (open2.length) throw new Error("Brackets do not pair up.");
+  return pair;
+}
+
+// skills/anti-slop-design-pro/scripts/lib/ports.mjs
+var FORMS = ["react", "vue", "svelte", "solid", "astro", "element"];
+var HERE2 = ["./ports-runtime/", "../skills/anti-slop-design-pro/scripts/lib/ports-runtime/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync6(u));
+var SHARED = "antislop-scope";
+var pascal = (id) => id.replace(/(?:^|-)(\w)/g, (_, c) => c.toUpperCase());
+var lines2 = (n) => "  ".repeat(n);
+var FIX = {
+  "icon-set": [["x.id.slice(9)", "x.id.slice(OWN_ID.length + 1)"]],
+  "fill-picture": [["`c-fill-${n++}`", "`${OWN_ID}-${n++}`"]],
+  "say-tin-telephone": [["'say-tin-telephone-a'", "`${OWN_ID}-a`"], ["'say-tin-telephone-b'", "`${OWN_ID}-b`"]],
+  "dialog-sheet": [["document.addEventListener('click'", "root.addEventListener('click'"], ["document.getElementById(b.dataset.open)", "root.querySelector('.c-sheet')"]]
+};
+var REFS = new Set("id for href aria-labelledby aria-describedby aria-controls aria-owns aria-activedescendant aria-details aria-errormessage aria-flowto list form popovertarget commandfor headers".split(" "));
+var esc2 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function naming(part, prefixes, roots, js) {
+  const known2 = /* @__PURE__ */ new Set(), groups = /* @__PURE__ */ new Set(), fields = /* @__PURE__ */ new Set(), plain3 = /* @__PURE__ */ new Set();
+  walk(roots, (n, up) => {
+    if (!n.tag) return;
+    n.up = up;
+    const at4 = Object.fromEntries(n.attrs);
+    if (at4.id && at4.id !== true) known2.add(at4.id);
+    if (n.tag === "input" && at4.type === "radio" && at4.name) {
+      let f3 = n;
+      while (f3 && f3.tag !== "form") f3 = f3.up;
+      if (!f3) groups.add(at4.name);
+    }
+    if (/^(?:input|select|textarea|button)$/.test(n.tag) && at4.name) fields.add(at4.name);
+    if (n.tag === "details" && at4.name) groups.add(at4.name);
+  });
+  const ids2 = new Set(known2);
+  js.forEach((x, i) => {
+    if (x.t === "str" && /\.id\s*=\s*$/.test(js.slice(Math.max(0, i - 5), i).map((y) => y.v).join("")) && /^.[\w-]+.$/.test(x.v)) known2.add(x.v.slice(1, -1));
+  });
+  for (const x of js) if (x.t === "str" || x.t === "tpl") for (const m of x.v.matchAll(/(?:\bid=["']|\btype="radio" name=")([\w-]+)["']/g)) known2.add(m[1]);
+  for (const x of js) {
+    const start4 = x.t === "tpl" && /\bname=["']?([a-zA-Z][\w-]*-)\$\{$/.exec(x.v)?.[1];
+    if (!start4) continue;
+    const mine = [...fields].filter((n) => n.startsWith(start4));
+    if (mine.length && !mine.some((n) => groups.has(n))) {
+      plain3.add(start4);
+      for (const n of [...known2]) if (n.startsWith(start4) && !ids2.has(n)) known2.delete(n);
+    } else mine.forEach((n) => groups.add(n));
+  }
+  const rest = (x) => {
+    for (const p of prefixes) if (x.startsWith(`${p}-`)) return x.slice(p.length);
+    return x === part ? "" : `-${x}`;
+  };
+  return { known: known2, groups, plain: plain3, rest };
+}
+function cut(tag, name2, value, { known: known2, groups, rest }) {
+  if (value === true) return value;
+  const whole = (x) => [{ id: rest(x) }];
+  if (name2 === "name" && groups.has(value)) return whole(value);
+  if (name2 === "href") return value[0] === "#" && known2.has(value.slice(1)) ? ["#", ...whole(value.slice(1))] : value;
+  if (REFS.has(name2)) {
+    const l = value.split(/(\s+)/);
+    return l.some((x) => known2.has(x)) ? l.flatMap((x) => known2.has(x) ? whole(x) : [x]) : value;
+  }
+  if (name2.startsWith("data-") && known2.has(value)) return whole(value);
+  if (/url\(#/.test(value)) return value.split(/(?<=url\(#)([\w-]+)/).flatMap((x, i) => i % 2 ? known2.has(x) ? whole(x) : [x] : [x]);
+  return value;
+}
+var FROM_SCOPE = ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "requestAnimationFrame", "cancelAnimationFrame", "ResizeObserver", "IntersectionObserver", "MutationObserver", "AudioContext", "SpeechRecognition", "Worker", "getUserMedia"];
+var PAGE_WORDS = new Set("name top open close stop status length event scroll find print parent self history location screen focus blur origin performance innerWidth innerHeight scrollX scrollY scrollTo scrollBy devicePixelRatio document window navigator matchMedia getComputedStyle CSS Image Audio File Blob URL Intl Math Date JSON Number String Array Object Promise Set Map".split(" "));
+function declared(p, pair, from, to) {
+  const names = /* @__PURE__ */ new Set(), over = (i) => {
+    let e = pair.get(i);
+    while (p[e].t === "tpl" && p[e].v.endsWith("${")) e = pair.get(e);
+    return e;
+  };
+  const opens = (x) => x.t === "op" && /^[([{]$/.test(x.v) || x.t === "tpl" && x.v.endsWith("${"), real = (i) => {
+    while (p[i] && (p[i].t === "sp" || p[i].t === "com")) i++;
+    return i;
+  };
+  for (let i = from; i < to; i++) {
+    if (opens(p[i])) {
+      i = over(i);
+      continue;
+    }
+    if (p[i].t !== "word") continue;
+    if (p[i].v === "function" || p[i].v === "class") {
+      let k2 = real(i + 1);
+      if (p[k2].v === "*") k2 = real(k2 + 1);
+      if (p[k2].t === "word") names.add(p[k2].v);
+      continue;
+    }
+    if (!/^(?:const|let|var)$/.test(p[i].v)) continue;
+    for (i = real(i + 1); i < to; ) {
+      if (p[i].t === "word") names.add(p[i].v);
+      else if (opens(p[i])) {
+        const e = over(i);
+        for (let k2 = i; k2 < e; k2++) if (p[k2].t === "word") names.add(p[k2].v);
+        i = e;
+      }
+      for (; i < to && p[i].v !== "," && p[i].v !== ";"; i++) if (opens(p[i])) i = over(i);
+      if (p[i]?.v !== ",") break;
+      i = real(i + 1);
+    }
+  }
+  return names;
+}
+function script(part, src, { prefixes, rootClass, wrapped, names }) {
+  for (const [a, b] of FIX[part] || []) {
+    if (!src.includes(a)) throw new Error(`${part}: the script changed, its line in FIX no longer fits.`);
+    src = src.replace(a, () => b);
+  }
+  src = src.replace(/(?:if \([^()]*\) )?for \(const (\w+) of [^;{}]*?\) \1\.name \+?= [^;]+;[ \t]*/g, "").replace(/(?:if \([^()]*\) )?[\w$.]+(?:\((?:'[^']*')\))?\.forEach\(\((\w+)\) => \{ \1\.name \+?= (?:`[^`]*`|\w+); \}\);[ \t]*/g, "").replace(/(?<=[;{] ?)(?:if \(\w+ > 1\) )?\b\w+\.name \+= [^;}]+;[ \t]*/g, "");
+  const p = readJs(src), pair = pairs(p), words3 = new Set(p.filter((x) => x.t === "word").map((x) => x.v)), edits = [];
+  const free = (...l) => l.find((n) => !words3.has(n)) || (() => {
+    throw new Error(`${part}: no free name left of ${l}.`);
+  })();
+  const real = (i, d = 1) => {
+    do
+      i += d;
+    while (p[i] && (p[i].t === "sp" || p[i].t === "com"));
+    return i;
+  };
+  const swap = (i, v) => edits.push([p[i].at, p[i].at + p[i].v.length, v]), text2 = (a, b) => src.slice(p[a].at, p[b].at + p[b].v.length);
+  const over = (i) => {
+    let e = pair.get(i);
+    while (p[e].t === "tpl" && p[e].v.endsWith("${")) e = pair.get(e);
+    return e;
+  };
+  const id = free("id", "copy", "uid", "ownId"), signal = free("signal", "left", "unmounted"), stop = free("stop", "end", "stopAll"), took = /* @__PURE__ */ new Set();
+  let usesId = words3.has("OWN_ID"), usesSignal = false;
+  let rootName = part === "dialog-sheet" ? "root" : free("root", "host", "whole", "self_");
+  const own2 = new RegExp(`^['"]\\.${esc2(rootClass)}['"]$`);
+  let loop = null, rest = 0;
+  for (let i = 0; i < p.length; i++) {
+    if (p[i].v !== "document" || p[real(i)]?.v !== ".") continue;
+    const what = p[real(real(i))]?.v, par = real(real(real(i)));
+    if (what === "querySelector" && !wrapped && own2.test(p[real(par)]?.v) && over(par) === real(real(par))) {
+      edits.push([p[i].at, p[over(par)].at + 1, rootName]);
+      rest++;
+      continue;
+    }
+    if (what === "querySelector" || what === "getElementById") {
+      swap(i, rootName);
+      if (what === "getElementById") {
+        swap(real(real(i)), "querySelector");
+        edits.push([p[par].at + 1, p[par].at + 1, "`#${"], [p[over(par)].at, p[over(par)].at, "}`"]);
+      }
+      rest++;
+      continue;
+    }
+    if (what !== "querySelectorAll" || !/\.c-/.test(p[real(par)]?.v || "")) continue;
+    if (wrapped || !own2.test(p[real(par)].v)) {
+      swap(i, rootName);
+      rest++;
+      continue;
+    }
+    const m = /\bfor \(const (?:(\w+)|\[(\w+), (\w+)\]) of (\[\.\.\.)?$/.exec(src.slice(0, p[i].at));
+    if (!m) {
+      edits.push([p[i].at, p[over(par)].at + 1, "[]"]);
+      continue;
+    }
+    if (loop) throw new Error(`${part}: goes through its copies twice.`);
+    const head = p.findIndex((x) => x.at === m.index + 4), close2 = pair.get(head), body = real(close2);
+    let deep2 = 0;
+    for (let k2 = 0; k2 < head; k2++) if (p[k2].t === "op") deep2 += /^[([{]$/.test(p[k2].v) ? 1 : /^[)\]}]$/.test(p[k2].v) ? -1 : 0;
+    loop = { from: m.index, head, close: close2, body, s: m[1] || m[3], n: m[2], first: !deep2 };
+    edits.push([p[i].at - (m[4] ? 4 : 0), p[close2].at, m[2] ? "[[0, ]]" : "[]"]);
+    i = close2;
+  }
+  p.forEach((x, i) => {
+    if (x.t === "word" && x.v === "export" && p[real(i, -1)]?.v !== ".") edits.push([x.at, p[i + 1].at + p[i + 1].v.length, ""]);
+  });
+  p.forEach((x, i) => {
+    if (x.t !== "word") return;
+    const before = p[real(i, -1)]?.v, member = before === "." || before === "?.";
+    const call = p[real(i)]?.v === "?." ? real(real(i)) : real(i);
+    if (x.v === "addEventListener" && p[call]?.v === "(") {
+      usesSignal = true;
+      const open2 = call, end = pair.get(open2), commas = [];
+      for (let k2 = open2 + 1; k2 < end; k2++) {
+        if (pair.get(k2) > k2) k2 = over(k2);
+        else if (p[k2].v === "," && p[k2].t === "op") commas.push(k2);
+      }
+      const give = signal === "signal" ? "signal" : `signal: ${signal}`;
+      if (commas.length === 1) edits.push([p[end].at, p[end].at, `, { ${give} }`]);
+      else {
+        const a = real(commas[1]), b = real(end, -1);
+        if (p[a].v === "{" && pair.get(a) === b) {
+          const last = real(b, -1), at5 = p[last].at + p[last].v.length;
+          edits.push([at5, at5, `, ${give}`]);
+        } else edits.push([p[a].at, p[b].at + p[b].v.length, `{ capture: ${text2(a, b)}, ${give} }`]);
+      }
+    } else if (FROM_SCOPE.includes(x.v)) {
+      if (!member) {
+        if (p[real(i)]?.v !== ":") took.add(x.v);
+        return;
+      }
+      if (p[real(real(i, -1), -1)]?.v === "window") {
+        took.add(x.v);
+        const w2 = real(real(i, -1), -1);
+        edits.push([p[w2].at, x.at, ""]);
+      } else if (x.v === "getUserMedia" && p[real(i)]?.v === "(") {
+        took.add(x.v);
+        const m = /navigator\.mediaDevices\.$/.exec(src.slice(0, x.at));
+        edits.push([m.index, x.at, ""]);
+      }
+    }
+  });
+  const list2 = [...names.known, ...names.groups].sort((a, b) => b.length - a.length), any2 = list2.length ? new RegExp(`(^.|[#"'=\\s])(${list2.map(esc2).join("|")})(?![\\w-])`, "g") : null;
+  const starts = prefixes.map(esc2).join("|"), made = new RegExp(`(^\`#?|#|\\b(?:id|for|name|aria-[a-z]+|list)=["']?)((?:${starts})-[\\w-]*|(?<=(?:id|for|name|aria-[a-z]+)=["']?)[a-zA-Z][\\w-]*-)(?=$|\\$\\{)`, "g");
+  p.forEach((x, i) => {
+    if (x.t !== "str" && x.t !== "tpl") return;
+    const tpl = x.t === "tpl", from = x.v;
+    let hit = false;
+    const put = (r) => {
+      hit = usesId = true;
+      return `${r}`;
+    };
+    let v = any2 ? from.replace(any2, (all3, b, k2, at5) => {
+      const whole = at5 + all3.length === from.length - 1 && at5 === 0;
+      const ctx = from.slice(0, at5 + b.length);
+      return whole || /(?:#|\b(?:id|for|name|list|aria-[a-z]+)=["']?|\baria-[a-z]+="[\w\s-]*)$/.test(ctx) || b === "#" ? `${b}${put(names.rest(k2))}` : all3;
+    }) : from;
+    if (tpl && x.v.endsWith("${")) v = v.replace(made, (all3, b, k2, at5) => at5 + all3.length !== v.length - 2 || names.plain.has(k2) && /^name=/.test(b) ? all3 : `${b}${put(names.rest(k2))}`);
+    const own3 = !tpl && !hit && /\.name\.startsWith\($/.test(src.slice(Math.max(0, x.at - 30), x.at)) && prefixes.find((q2) => x.v.slice(1).startsWith(`${q2}-`));
+    if (own3 && !names.plain.has(`${own3}-`)) v = `${x.v[0]}${put(names.rest(x.v.slice(1, -1)))}${x.v[0]}`;
+    const said = src.slice(Math.max(0, x.at - 80), x.at), named = /\.id\s*=\s*$/.test(said) && !/^`\$\{\w+\}/.test(src.slice(x.at, x.at + 40));
+    const points = /^`[a-z]/i.test(x.v) && /setAttribute\('(?:id|for|list|aria-(?:activedescendant|controls|labelledby|describedby|owns))',\s*$/.test(said);
+    if (tpl && !hit && (named || points)) v = `\`${put("-")}${v.slice(1)}`;
+    v = v.replace(/(?<![\w./-])pictures\/(?=[\w$-])/g, "/pictures/").replace(/^(`)pictures\/$/, "$1/pictures/");
+    if (hit && !tpl) v = `\`${v.slice(1, -1).replace(/\\(['"])/g, "$1").replace(/`/g, "\\`").replace(/\$\{/g, "\\${")}\``;
+    v = v.replaceAll("", `\${${id}}`);
+    if (v !== from) swap(i, v);
+  });
+  let flat = false;
+  if (loop && !rest && loop.first) {
+    const b = loop.body, end = p[b].v === "{" || p[b].v === "(" ? over(b) : -1, after = end < 0 ? "" : src.slice(p[end].at + 1).trim();
+    const start4 = p.findIndex((x) => x.at === loop.from);
+    if (end > 0 && (p[b].v === "{" ? !after : /^\(\);?$/.test(after))) {
+      const A = declared(p, pair, 0, start4), B3 = p[b].v === "{" ? declared(p, pair, b + 1, end) : /* @__PURE__ */ new Set(), used = new Set(p.slice(0, start4).filter((x, i) => x.t === "word" && PAGE_WORDS.has(x.v) && p[real(i, -1)]?.v !== ".").map((x) => x.v));
+      const jumps = p.slice(b, end).some((x, i) => (x.v === "continue" || x.v === "break") && (() => {
+        for (let k2 = b + i, d = 0; k2 > b; k2--) {
+          if (pair.get(k2) < k2) {
+            k2 = pair.get(k2);
+            continue;
+          }
+          if (pair.get(k2) > k2 && p[k2].v === "{") d++;
+          if (/^(?:for|while|do|switch)$/.test(p[k2].v)) return false;
+        }
+        return true;
+      })());
+      const clash = [...B3].some((n) => A.has(n) || used.has(n)) || A.has(loop.s) || B3.has(loop.s) || [...B3, ...A].some((n) => FROM_SCOPE.includes(n) || n === loop.n);
+      if (!jumps && !clash) {
+        flat = true;
+        rootName = loop.s;
+        const keep2 = edits.filter(([a]) => a < loop.from || a > p[loop.close].at);
+        edits.length = 0;
+        edits.push(...keep2);
+        edits.push([loop.from, p[b].at + (p[b].v === "{" ? 1 : 0), loop.n ? `const ${loop.n} = 0; // which copy this is; ids are its own already
+` : ""]);
+        if (p[b].v === "{") edits.push([p[end].at, src.length, ""]);
+        if (p[b].v === "{") {
+          for (let k2 = b; k2 < end; k2++) if (p[k2].t === "sp" && /\n/.test(p[k2].v)) edits.push([p[k2].at, p[k2].at + p[k2].v.length, p[k2].v.replace(/\n {2}/g, "\n")]);
+        }
+      }
+    }
+  }
+  edits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let out = "", at4 = 0;
+  for (const [a, b, v] of edits) {
+    if (a < at4) throw new Error(`${part}: two changes at one place in the script.`);
+    out += src.slice(at4, a) + v;
+    at4 = b;
+  }
+  out = (out + src.slice(at4)).trim().replaceAll("", rootName).replaceAll("OWN_ID", id);
+  const says2 = [];
+  if (/\bspeechSynthesis\b/.test(src)) {
+    usesSignal = true;
+    says2.push(`${signal}.addEventListener('abort', () => speechSynthesis.cancel());`);
+  }
+  if (/\bmediaSession\.metadata\b/.test(src)) {
+    usesSignal = true;
+    says2.push(`${signal}.addEventListener('abort', () => { if (navigator.mediaSession) navigator.mediaSession.metadata = null; });`);
+  }
+  if (/\bdocument\.title\s*=/.test(src)) {
+    usesSignal = true;
+    const t2 = free("titleBefore");
+    says2.push(`const ${t2} = document.title; ${signal}.addEventListener('abort', () => { document.title = ${t2}; });`);
+  }
+  const take2 = [...usesSignal ? [signal === "signal" ? "signal" : `signal: ${signal}`] : [], ...FROM_SCOPE.filter((n) => took.has(n)), stop === "stop" ? "stop" : `stop: ${stop}`];
+  return { root: rootName, id: usesId ? id : null, flat, body: [`const { ${take2.join(", ")} } = scope(${rootName});`, ...says2, "", out, "", `return ${stop};`].join("\n") };
+}
+var indent = (code, n) => lines2(n) + readJs(code).map((x) => x.t === "sp" || x.t === "com" ? x.v.replace(/\n[ \t]*(?=\n)/g, "\n").replace(/\n(?!\n)/g, `
+${lines2(n)}`) : x.v).join("");
+var BLOCK = new Set("address article aside blockquote details dialog div dl fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr main menu nav ol p pre section table ul li dt dd legend option optgroup caption colgroup col thead tbody tfoot tr td th summary select datalist video audio source track br".split(" "));
+var TEXTS = /* @__PURE__ */ new Set(["text", "tspan", "textPath"]);
+var RAW = /* @__PURE__ */ new Set(["pre", "textarea"]);
+function tidy2(kids, parent, strict, cuts) {
+  const loose = (n) => n.comment != null || n.tag && !(cuts && n.tag === "br") && (BLOCK.has(n.tag) || n.svg && n.tag !== "svg" && !TEXTS.has(parent?.tag)), edge = parent && (BLOCK.has(parent.tag) || parent.tag === "button" || parent.svg && !TEXTS.has(parent.tag));
+  const out = [];
+  let gap = false;
+  kids.forEach((n, i) => {
+    if (n.text == null) {
+      out.push(n.kids && !RAW.has(n.tag) ? { ...n, kids: tidy2(n.kids, n, strict, cuts), gap, end: /^\s*$/.test(n.kids.at(-1)?.text ?? "x") } : { ...n, gap });
+      gap = false;
+      return;
+    }
+    let t2 = n.text.replace(/[ \t\n\r\f]+/g, " ");
+    const a = kids[i - 1], b = kids[i + 1];
+    if (parent?.svg && !TEXTS.has(parent.tag) || /^(?:table|thead|tbody|tfoot|tr|colgroup|select)$/.test(parent?.tag)) t2 = t2.trim();
+    else if (!strict || !t2.trim()) {
+      const l = a ? loose(a) : edge, r = b ? loose(b) : edge;
+      if (strict && !(l && r && !parent?.tag)) {
+      } else if (t2 === " ") t2 = l || r ? "" : t2;
+      else {
+        if (l) t2 = t2.replace(/^ /, "");
+        if (r) t2 = t2.replace(/ $/, "");
+      }
+    }
+    if (t2) out.push({ text: t2, gap });
+    gap = !t2 || / $/.test(n.text.replace(/\n/g, " ")) && !/ $/.test(t2);
+  });
+  return out;
+}
+var lit = (s) => `'${s.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n")}'`;
+var tplText = (l) => l.map((x) => typeof x === "string" ? x.replace(/[\\`]/g, "\\$&").replace(/\$\{/g, "\\${") : `\${id}${x.id}`).join("");
+var ODD = { "\xA0": "&nbsp;", "\xAD": "&shy;", "\u200B": "&#8203;", "\u2009": "&#8201;", "\u202F": "&#8239;", "\u200A": "&#8202;", "\u2002": "&#8194;", "\u2003": "&#8195;", "\u200D": "&#8205;", "\u200C": "&#8204;", "\u2060": "&#8288;" };
+var odd = (s) => s.replace(/[\u00a0\u00ad\u200a-\u200d\u2002\u2003\u2009\u202f\u2060]/g, (c) => ODD[c] || c);
+var attrText = (s) => odd(s.replace(/&/g, "&amp;").replace(/"/g, "&quot;"));
+var JSX = Object.fromEntries("className:class htmlFor:for tabIndex readOnly maxLength minLength autoComplete autoFocus autoPlay playsInline contentEditable spellCheck colSpan rowSpan srcSet crossOrigin inputMode enterKeyHint noValidate dateTime allowFullScreen popoverTarget popoverTargetAction fetchPriority hrefLang srcLang acceptCharset httpEquiv autoCapitalize autoCorrect useMap disablePictureInPicture controlsList referrerPolicy formAction formNoValidate formMethod itemProp itemScope itemType accessKey encType frameBorder srcDoc".split(" ").map((x) => {
+  const [to, from = to.toLowerCase()] = x.split(":");
+  return [from, to];
+}));
+var NUMBER = /* @__PURE__ */ new Set(["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-level", "aria-posinset", "aria-setsize", "aria-colcount", "aria-rowcount", "tabIndex", "maxLength", "minLength", "rows", "cols", "colSpan", "rowSpan", "size", "span"]);
+var YESNO = /* @__PURE__ */ new Set(["spellCheck", "draggable", "contentEditable"]);
+var cssCamel = (k2) => k2.startsWith("--") ? `'${k2}'` : k2.replace(/^-(?=ms-)/, "").replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+function styleList(s) {
+  const out = [];
+  let deep2 = 0, q2 = "", from = 0, colon = -1;
+  const end = (i) => {
+    const k2 = s.slice(from, colon).trim();
+    if (colon > 0 && k2) out.push([k2.startsWith("--") ? k2 : k2.toLowerCase(), s.slice(colon + 1, i).trim()]);
+    from = i + 1;
+    colon = -1;
+  };
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q2) {
+      if (c === q2) q2 = "";
+    } else if (c === '"' || c === "'") q2 = c;
+    else if (c === "(") deep2++;
+    else if (c === ")") deep2--;
+    else if (!deep2 && c === ":" && colon < 0) colon = i;
+    else if (!deep2 && c === ";") end(i);
+  }
+  end(s.length);
+  return out;
+}
+function jsx(kids, { react, n, root, strict }) {
+  const val = (v) => typeof v === "string" ? !react && attrText(v) !== v ? `{${lit(v)}}` : `"${attrText(v)}"` : `{\`${tplText(v)}\`}`;
+  const own2 = (el) => {
+    const at4 = Object.fromEntries(el.attrs), out = [];
+    let editable = false;
+    for (const [k0, v] of el.attrs) {
+      let k2 = k0;
+      if (react) {
+        k2 = JSX[k0.toLowerCase()] && !(el.svg && k0 === "in") ? JSX[k0.toLowerCase()] : /^(?:aria|data)-/.test(k0) ? k0 : el.svg ? k0.replace(/[-:]([a-z])/g, (_, c) => c.toUpperCase()) : k0;
+        if (k2 === "style") {
+          const flat = typeof v === "string" ? v : tplText(v), l = styleList(flat), obj = `{ ${[...new Map(l)].map(([a, b]) => `${cssCamel(a)}: ${/\$\{id\}/.test(b) && typeof v !== "string" ? `\`${b}\`` : lit(b)}`).join(", ")} }`;
+          if (el === root) {
+            root.style = obj;
+            continue;
+          }
+          out.push(`style={${obj}${/'--|cornerShape|textBox|textWrap|interpolateSize/.test(obj) ? react.ts ? " as CSSProperties" : "" : ""}}`);
+          continue;
+        }
+        if (k2 === "inert") {
+          out.push(react.ts ? `{...({ inert: 'inert' } as object)}` : `inert="inert"`);
+          continue;
+        }
+        if (k2 === "popover") {
+          const w2 = v === true ? "auto" : v;
+          out.push(react.ts ? `{...({ popover: '${w2}' } as object)}` : `popover="${w2}"`);
+          continue;
+        }
+        if (k2 === "checked") k2 = "defaultChecked";
+        if (k2 === "value" && (el.tag === "input" && !/^(?:radio|checkbox|button|submit|reset|hidden|image)$/.test(at4.type || "text") || el.tag === "select")) k2 = "defaultValue";
+        if (k2 === "selected") continue;
+        if (k2 === "contentEditable") editable = true;
+        if (YESNO.has(k2) && /^(?:true|false|)$/.test(v === true ? "" : v)) {
+          out.push(`${k2}={${v === true || v === "" ? "true" : v}}`);
+          continue;
+        }
+        if (NUMBER.has(k2) && /^-?\d+(?:\.\d+)?$/.test(v)) {
+          out.push(`${k2}={${v}}`);
+          continue;
+        }
+        if (v === true && k2 === "download") {
+          out.push('download=""');
+          continue;
+        }
+        if (v === true && k2.startsWith("data-")) {
+          out.push(`${k2}=""`);
+          continue;
+        }
+      } else if (el === root && k2 === "class") continue;
+      else if (el === root && k2 === "style") {
+        const flat = typeof v === "string" ? v : tplText(v);
+        root.style = [...new Map(styleList(flat))].map(([a, b]) => `'${a}': ${typeof v !== "string" && b.includes("${id}") ? `\`${b}\`` : lit(b)}`).join(", ");
+        continue;
+      } else if (v === true && (k2.startsWith("data-") || k2 === "download" || k2 === "popover")) {
+        out.push(k2 === "popover" ? 'popover="auto"' : `${k2}=""`);
+        continue;
+      }
+      if (el === root && k2 === "className") continue;
+      out.push(v === true ? k2 : `${k2}=${val(v)}`);
+    }
+    if (editable) out.push("suppressContentEditableWarning");
+    if (react && el.tag === "select") {
+      const s = [];
+      walk(el.kids, (o) => {
+        if (o.tag === "option" && o.attrs.some(([k2]) => k2 === "selected")) s.push(o.attrs.find(([k2]) => k2 === "value")?.[1] ?? o.kids.map((x) => x.text).join("").trim());
+      });
+      if (s.length) out.push(`defaultValue=${val(s[0])}`);
+    }
+    if (react && el.tag === "textarea" && el.kids.length) out.push(`defaultValue=${/["\\\n]/.test(el.kids[0].text) ? `{${lit(el.kids[0].text)}}` : val(el.kids[0].text)}`);
+    return el === root ? [...out, ...root.extra] : out;
+  };
+  const text2 = (t2, alone) => /[{}]|^ | $|  |\n/.test(t2) && !(alone && !/[{}\n]|  /.test(t2)) ? `{${lit(t2)}}` : odd(t2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;").replace(/"/g, "&quot;"));
+  const kidsOf = (el) => react && el.tag === "textarea" ? [] : el.kids;
+  const inline = (k2) => k2.comment != null ? `{/*${k2.comment}*/}` : k2.text != null ? text2(k2.text, true) : (() => {
+    const a = own2(k2), o = `<${k2.tag}${a.length ? ` ${a.join(" ")}` : ""}`, l = kidsOf(k2);
+    return l.length ? `${o}>${l.map(inline).join("")}</${k2.tag}>` : isVoid(k2.tag) || k2.svg || react ? `${o} />` : `${o}></${k2.tag}>`;
+  })();
+  const put = (k2, d) => {
+    if (k2.text != null || k2.comment != null) return lines2(d) + (k2.comment != null ? inline(k2) : text2(k2.text, false));
+    const l = kidsOf(k2), one = inline(k2);
+    if (k2 !== root && (!l.some((x) => x.tag && BLOCK.has(x.tag)) || l.length < 2) && one.length + d * 2 <= 130) return lines2(d) + one;
+    const a = own2(k2), long = a.join(" ").length + d * 2 > 130 && a.length > 2, o = `${lines2(d)}<${k2.tag}${long ? a.map((x) => `
+${lines2(d + 1)}${x}`).join("") + `
+${lines2(d)}` : a.length ? ` ${a.join(" ")}` : ""}`;
+    if (!l.length) return isVoid(k2.tag) || k2.svg || react ? `${o}${long ? "" : " "}/>` : `${o}></${k2.tag}>`;
+    if (l.length === 1 && l[0].text != null) return `${o}>${inline(l[0])}</${k2.tag}>`;
+    return `${o}>
+${l.map((x) => put(x, d + 1)).join("\n")}
+${lines2(d)}</${k2.tag}>`;
+  };
+  return kids.map((k2) => put(k2, n)).join("\n");
+}
+function html(kids, { hold, hide: hide2 = (t2) => t2, n, root, attr = () => null, glued = false }) {
+  const attrs = (el) => {
+    const l = el.attrs.filter(([k2]) => el !== root || !root.skip?.includes(k2)).map(([k2, v]) => attr(el, k2, v) ?? (v === true ? k2 : typeof v === "string" ? `${k2}="${hide2(attrText(v))}"` : hold(k2, v)));
+    return el === root ? [...l, ...root.extra] : l;
+  };
+  const text2 = (t2) => hide2(odd(t2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")));
+  const shut = (k2) => isVoid(k2.tag) ? "" : `</${k2.tag}>`;
+  const inline = (k2) => k2.comment != null ? `<!--${k2.comment}-->` : k2.text != null ? text2(k2.text) : (() => {
+    const a = attrs(k2), o = `<${k2.tag}${a.length ? ` ${a.join(" ")}` : ""}`;
+    return k2.svg && !k2.kids.length ? `${o} />` : `${o}>${k2.kids.map(inline).join("")}${shut(k2)}`;
+  })();
+  const loose = (n2, up) => n2.comment != null || n2.tag && (BLOCK.has(n2.tag) || n2.svg && n2.tag !== "svg" && !TEXTS.has(up.tag));
+  const put = (k2, d) => {
+    const one = inline(k2), l = k2.kids || [];
+    if (k2 !== root && (!l.some((x) => x.tag && BLOCK.has(x.tag)) || l.length < 2) && one.length + d * 2 <= 130) return lines2(d) + one;
+    const a = attrs(k2), long = a.join(" ").length + d * 2 > 130 && a.length > 2, o = `${lines2(d)}<${k2.tag}${long ? a.map((x) => `
+${lines2(d + 1)}${x}`).join("") + `
+${lines2(d)}` : a.length ? ` ${a.join(" ")}` : ""}`;
+    if (!l.length) return k2.svg ? `${o}${long ? "" : " "}/>` : `${o}>${shut(k2)}`;
+    const free = (!glued || l[0].gap && k2.end) && !RAW.has(k2.tag) && !TEXTS.has(k2.tag) && (BLOCK.has(k2.tag) || k2.tag === "button" || k2.svg), runs = [[]];
+    l.forEach((x, i) => {
+      if (i && (!glued || x.gap) && (loose(x, k2) || loose(l[i - 1], k2))) runs.push([]);
+      runs.at(-1).push(x);
+    });
+    if (!free || runs.length === 1 && runs[0].length > 1) return `${o}>${l.map(inline).join("")}${shut(k2)}`;
+    return `${o}>
+${runs.map((r) => r.length === 1 && r[0].tag ? put(r[0], d + 1) : lines2(d + 1) + r.map(inline).join("")).join("\n")}
+${lines2(d)}${shut(k2)}`;
+  };
+  return kids.map((k2) => put(k2, n)).join("\n");
+}
+var kept2;
+function read(id) {
+  if (kept2?.part.id !== id) kept2 = take(id);
+  return structuredClone(kept2);
+}
+function take(id) {
+  const part = component(id), all3 = readHtml(part.html).filter((n) => n.tag || n.text?.trim()), js = all3.filter((n) => n.tag === "script").map((n) => n.kids[0]?.text || "").join("\n").trim();
+  let css = all3.filter((n) => n.tag === "style").map((n) => n.kids[0].text).join("\n").trim(), roots = all3.filter((n) => n.tag && !/^(?:style|script)$/.test(n.tag));
+  const cls = (n) => (n.attrs.find(([k2]) => k2 === "class") || [])[1] || "", rootClass = cls(roots[0]).split(/\s+/)[0], prefixes = [.../* @__PURE__ */ new Set([part.id, rootClass.slice(2), rootClass])].sort((a, b) => b.length - a.length), wrapped = roots.length > 1;
+  if (wrapped) roots = [{ tag: "div", attrs: [["style", "display:contents"]], kids: roots }];
+  const pieces = js ? readJs(js) : [], names = naming(part.id, prefixes, roots, pieces), code = js && script(part.id, js, { prefixes, rootClass, wrapped, names });
+  const strict = /textContent[^;]{0,60}?\.(?:split|match)\(/.test(js), glued = /\.(?:childNodes|firstChild|lastChild|nextSibling|previousSibling)\b/.test(js);
+  const root = roots[0], lent = /* @__PURE__ */ new Set();
+  let usesId = !!code?.id;
+  css = css.replace(/url\((["']?)#([\w-]+)\1\)/g, (whole, _, k2) => {
+    if (!names.known.has(k2)) return whole;
+    lent.add(k2);
+    return `var(--${k2})`;
+  }).replace(/url\((["']?)pictures\//g, "url($1/pictures/");
+  if (lent.size) {
+    const s = root.attrs.find(([k2]) => k2 === "style"), more = [...lent].map((k2) => `--${k2}:url(#${k2})`).join(";");
+    if (s) s[1] = `${s[1].replace(/;$/, "")};${more}`;
+    else root.attrs.push(["style", more]);
+  }
+  walk(roots, (n) => {
+    if (n.attrs) n.attrs = n.attrs.map(([k2, v]) => {
+      const c = cut(n.tag, k2, v, names);
+      if (Array.isArray(c)) usesId = true;
+      return [k2, typeof c === "string" ? c.replace(/(?<![\w./-])pictures\//g, "/pictures/") : c];
+    });
+  });
+  root.end = !root.kids.at(-1)?.text?.trim() && root.kids.at(-1)?.text != null;
+  let cuts = /\bbr\b/.test(css);
+  walk([root], (n) => {
+    if (n.tag === "br" && n.attrs.length) cuts = true;
+  });
+  root.kids = tidy2(root.kids, root, strict, cuts);
+  root.extra = [];
+  return { part, css, root, code, usesId, glued: strict || glued, html: part.html, tag: root.tag, cls: wrapped ? "" : cls(root), js, name: pascal(part.id) };
+}
+var about = (p) => [`${p.title}. For ${p.use}.`, `Not for ${p.not}.`, `Keys: ${p.keys}.`];
+var block = (p, open2 = "/**", mid = " *", close2 = " */") => [open2, ...about(p).map((l) => `${mid} ${l.replace(/\*\//g, "* /")}`), close2].join("\n");
+var start = ({ code }, { ts, exported, idName = "id" } = {}) => {
+  const args = [code.root + (ts ? ": HTMLElement" : ""), ...code.id ? [code.id + (ts ? ": string" : "")] : []];
+  return `${exported ? "export " : ""}function start(${args.join(", ")})${ts ? ": () => void" : ""} {
+${indent(code.body, 1)}
+}`;
+};
+var shared2 = (ts) => {
+  const js = readFileSync6(new URL(`${SHARED}.js`, HERE2), "utf8");
+  return ts ? { name: `${SHARED}.ts`, text: `/* eslint-disable */
+// @ts-nocheck: plain JavaScript on purpose, the same file for every form.
+${js.replace("/** @param {HTMLElement} root */\n", "").replace("export function scope(root)", "export function scope(root: HTMLElement)")}` } : { name: `${SHARED}.js`, text: js };
+};
+var LOOSE = "/* eslint-disable */\n// @ts-nocheck: the behaviour is plain JavaScript; the component beside it is typed.\n";
+var words2 = (n) => n.kids.some((k2) => k2.text?.trim() || k2.kids && words2(k2) || k2.tag === "img" && k2.attrs.some(([a, v]) => a === "alt" && v !== true && v));
+var ACT = /^(?:a|button|input|select|textarea|summary|details|video|audio|label)$/;
+var LIVE = /^(?:button|slider|link|menuitem\w*|option|radio|checkbox|switch|tab|textbox|combobox|searchbox|spinbutton|scrollbar|treeitem|gridcell|separator|application|listbox|menu|menubar|tablist|toolbar|tree|grid|radiogroup)$/;
+function hushed(root) {
+  const l = /* @__PURE__ */ new Set();
+  walk([root], (n) => {
+    if (!n.tag) return;
+    const at4 = Object.fromEntries(n.attrs), named = at4["aria-label"] || at4["aria-labelledby"] || at4.title;
+    if (/^h[1-6]$|^a$/.test(n.tag) && !words2(n) && !named) l.add("a11y_missing_content");
+    if (/^(?:a|button)$/.test(n.tag) && !words2(n) && !named) l.add("a11y_consider_explicit_label");
+    if (n.tag === "a" && !at4.href) l.add("a11y_missing_attribute");
+    if (n.tag === "a" && (at4.href === "#" || at4.href === true)) l.add("a11y_invalid_attribute");
+    if (at4.tabindex != null && +at4.tabindex >= 0 && !ACT.test(n.tag) && !LIVE.test(at4.role || "")) l.add("a11y_no_noninteractive_tabindex");
+    if (/^(?:slider|scrollbar|combobox|checkbox|switch|radio|option|heading|separator)$/.test(at4.role || "") && !ACT.test(n.tag) || at4.role === "slider" || at4.role === "combobox") l.add("a11y_role_has_required_aria_props");
+    if (at4.role && !ACT.test(n.tag) && LIVE.test(at4.role)) l.add("a11y_no_noninteractive_element_to_interactive_role");
+    if (at4.role && ACT.test(n.tag) && !LIVE.test(at4.role)) l.add("a11y_no_interactive_element_to_noninteractive_role");
+    if (n.tag === "img" && /\b(?:image|photo|picture)\b/i.test(at4.alt || "")) l.add("a11y_img_redundant_alt");
+    if (n.tag === "figcaption") l.add("a11y_figcaption_parent");
+  });
+  return [...l];
+}
+var WRITE = {
+  react(r, { js }) {
+    const { part, code, usesId, name: name2, tag, cls, root } = r, ts = !js, owned = !!code && /<input\b/.test(r.html), hooks = [...code ? ["useEffect"] : [], ...usesId ? ["useId"] : [], ...owned ? ["useMemo"] : [], ...code ? ["useRef"] : []];
+    root.extra = ["{...rest}", ...code ? ["ref={root}"] : [], `className={${cls ? `\`${cls}\${className ? \` \${className}\` : ''}\`` : "className"}}`, "STYLE"];
+    const inside = owned ? root.kids : null;
+    if (owned) root.kids = [{ text: "" }];
+    let m = jsx([root], { react: { ts }, n: 2, root }).replace("", "{inside}");
+    const styled = !!root.style, inner = owned ? jsx(inside, { react: { ts }, n: 3, root: null }) : "";
+    m = m.replace(/( |\n +)STYLE/, (_, gap) => styled ? `${gap}style={{ ${root.style.slice(2, -2)}, ...style }${ts && root.style.includes("'--") ? " as CSSProperties" : ""}}` : "");
+    const types = ts ? ["type ComponentPropsWithoutRef", .../as CSSProperties/.test(m + inner) ? ["type CSSProperties"] : []] : [], got = [...hooks, ...types];
+    const el = ts ? `<HTMLElementTagNameMap['${tag}']>` : "";
+    const waits = !!code && /\bawait\b|\.then\(/.test(r.js);
+    const text2 = [
+      ...code ? ["'use client';", ""] : [],
+      ...got.length ? [`import { ${got.join(", ")} } from 'react';`] : [],
+      ...code ? [`import { start } from './${part.id}.script${js ? ".js" : ""}';`] : [],
+      ...waits ? [`import { soon } from './${SHARED}${js ? ".js" : ""}';`] : [],
+      `import './${part.id}.css';`,
+      "",
+      block(part),
+      `export default function ${name2}({ className, ${styled ? "style, " : ""}...rest }${ts ? `: ComponentPropsWithoutRef<'${tag}'>` : ""}) {`,
+      ...usesId ? [`  const id = \`${part.id}-\${useId().replace(/\\W/g, '')}\`; // its own for every copy, the same on the server`] : [],
+      ...code ? [`  const root = useRef${el}(null);`, `  useEffect(() => ${waits ? "soon(() => " : ""}start(root.current${ts ? "!" : ""}${code.id ? ", id" : ""})${waits ? ")" : ""}, [${code.id ? "id" : ""}]);`, ""] : usesId ? [""] : [],
+      ...owned ? ["  // Drawn once; after that the script has it. Name what it depends on if you put props in here.", "  const inside = useMemo(() => (", "    <>", inner, "    </>", `  ), [${inner.includes("${id}") ? "id" : ""}]);`, ""] : [],
+      "  return (",
+      m,
+      "  );",
+      "}",
+      ""
+    ].join("\n");
+    return [{ name: `${name2}.${js ? "jsx" : "tsx"}`, text: text2 }, { name: `${part.id}.css`, text: `${r.css}
+` }, ...code ? [{ name: `${part.id}.script.${js ? "js" : "ts"}`, text: `${js ? "" : LOOSE}import { scope } from './${SHARED}${js ? ".js" : ""}';
+
+/** What ${part.id} does, for the one element it is given. Gives back the function that stops it. */
+${start(r, { ts, exported: true })}
+` }, shared2(ts)] : []];
+  },
+  solid(r, { js }) {
+    const { part, code, usesId, name: name2, tag, cls, root } = r, ts = !js, got = [...usesId ? ["createUniqueId"] : [], ...code ? ["onCleanup"] : []];
+    root.extra = ["{...props}", ...code ? ["ref={begin}"] : [], `class={${cls ? `\`${cls}\${props.class ? \` \${props.class}\` : ''}\`` : "props.class"}}`, "STYLE"];
+    let m = jsx([root], { react: null, n: 2, root });
+    m = m.replace(/( |\n +)STYLE/, (_, gap) => root.style ? `${gap}style={{ ${root.style}, ...props.style }}` : "");
+    const text2 = [
+      ...got.length ? [`import { ${got.join(", ")} } from 'solid-js';`] : [],
+      ...code ? [`import { start } from './${part.id}.script${js ? ".js" : ""}';`] : [],
+      `import './${part.id}.css';`,
+      "",
+      block(part),
+      `export default function ${name2}(props${ts ? ": { class?: string; style?: Record<string, string>; [attribute: string]: unknown }" : ""}) {`,
+      ...usesId ? [`  const id = \`${part.id}-\${createUniqueId()}\`; // its own for every copy, the same on the server`] : [],
+      ...code ? [
+        "  // It starts once the element is in the page. Written so that it is right in Solid 1 and in 2.",
+        `  let stop${ts ? ": (() => void) | undefined" : ""}, left = false;`,
+        `  const begin = (el${ts ? ": HTMLElement" : ""}) => queueMicrotask(() => { if (!left) stop = start(el${code.id ? ", id" : ""}); });`,
+        "  onCleanup(() => { left = true; stop?.(); });",
+        ""
+      ] : usesId ? [""] : [],
+      "  return (",
+      m,
+      "  );",
+      "}",
+      ""
+    ].join("\n");
+    return [{ name: `${name2}.${js ? "jsx" : "tsx"}`, text: text2 }, { name: `${part.id}.css`, text: `${r.css}
+` }, ...code ? [{ name: `${part.id}.script.${js ? "js" : "ts"}`, text: `${js ? "" : LOOSE}import { scope } from './${SHARED}${js ? ".js" : ""}';
+
+/** What ${part.id} does, for the one element it is given. Gives back the function that stops it. */
+${start(r, { ts, exported: true })}
+` }, shared2(ts)] : []];
+  },
+  vue(r) {
+    const { part, code, usesId, root } = r, reads = /default(?:Value|Checked)|\.reset\(|\[value=|\[checked\]/.test(r.js + r.css);
+    root.extra = code ? ['ref="root"'] : [];
+    const m = html([root], { n: 1, root, hold: (k2, v) => `:${k2}="\`${tplText(v)}\`"`, hide: (t2) => t2.replace(/\{\{/g, "&#123;&#123;"), attr: (el, k2, v) => reads && el.tag === "input" && (k2 === "value" || k2 === "checked") && typeof v !== "object" ? k2 === "checked" ? `:checked.attr="''"` : `:value.attr="'${attrText(v === true ? "" : v).replace(/'/g, "\\'")}'"` : null });
+    const got = [...code ? ["onBeforeUnmount", "onMounted", "ref"] : [], ...usesId ? ["useId"] : []];
+    const setup = [
+      ...got.length ? [`import { ${got.join(", ")} } from 'vue';`] : [],
+      ...code ? [`import { scope } from './${SHARED}.js';`] : [],
+      "",
+      ...usesId ? [`const id = \`${part.id}-\${useId()}\`; // its own for every copy, the same on the server`] : [],
+      ...code ? ["const root = ref(null);", "let stop;", `onMounted(() => { stop = start(root.value${code.id ? ", id" : ""}); });`, "onBeforeUnmount(() => stop?.());", "", "// What it does, for the one element it is given. Gives back the function that stops it.", start(r)] : []
+    ];
+    const text2 = [`<!-- ${about(part).join("\n     ").replace(/--/g, "- -")} -->`, ...got.length ? ["<script setup>", ...setup, "</script>", ""] : [], "<template>", m, "</template>", "", "<style>", r.css, "</style>", ""].join("\n");
+    return [{ name: `${r.name}.vue`, text: text2 }, ...code ? [shared2()] : []];
+  },
+  svelte(r) {
+    const { part, code, usesId, root, cls } = r, hush = hushed(root), dollar = { $: "one", $$: "all" };
+    if (code) {
+      const p = readJs(code.body), has = new Set(p.map((x) => x.v)), to = {};
+      for (const x of has) if (/^\$[$\w]*$/.test(x)) {
+        const n = dollar[x] || x.slice(1);
+        to[x] = ["", "Of", "In", "_"].map((e) => n + e).find((c) => !has.has(c));
+      }
+      let last = "";
+      code.body = p.map((x) => {
+        const v = x.t === "word" && to[x.v] && last !== "." && last !== "?." ? to[x.v] : x.v;
+        if (x.t !== "sp" && x.t !== "com") last = x.v;
+        return v;
+      }).join("");
+    }
+    root.skip = ["class"];
+    root.extra = ["{...rest}", ...code ? ["bind:this={root}"] : [], cls ? `class={['${cls}', className]}` : "class={className}"];
+    walk([root], (n) => {
+      if (!n.kids?.length || RAW.has(n.tag)) return;
+      const a = n.kids[0], b = n.kids.at(-1);
+      if (a.text?.[0] === " ") a.text = `${a.text.slice(1)}`;
+      if (b.text?.at(-1) === " ") b.text = `${b.text.slice(0, -1)}`;
+    });
+    const m = html([root], { n: 0, root, glued: r.glued, hold: (k2, v) => `${k2}="${v.map((x) => typeof x === "string" ? attrText(x) : `{id}${x.id}`).join("")}"`, attr: (el, k2, v) => typeof v === "string" && /["{}]/.test(v) ? `${k2}={${lit(v)}}` : null, hide: (t2) => t2.replace(/[{}]/g, (c) => c === "{" ? "&#123;" : "&#125;") }).replaceAll("", "{' '}");
+    const setup = [
+      ...code ? ["import { onMount } from 'svelte';", `import { scope } from './${SHARED}.js';`, ""] : [],
+      "const { class: className, ...rest } = $props();",
+      ...usesId ? ["const uid = $props.id();", `const id = \`${part.id}-\${uid}\`; // its own for every copy, the same on the server`] : [],
+      ...code ? ["let root;", `onMount(() => start(root${code.id ? ", id" : ""}));`, "", "// What it does, for the one element it is given. Gives back the function that stops it.", start(r)] : []
+    ];
+    const text2 = [`<!-- ${about(part).join("\n     ").replace(/--/g, "- -")} -->`, "<script>", indent(setup.join("\n"), 1), "</script>", "", ...hush.length ? [`<!-- svelte-ignore ${hush.join(", ")} -->`] : [], m, "", "<style>", ":global {", r.css, "}", "</style>", ""].join("\n");
+    return [{ name: `${r.name}.svelte`, text: text2 }, ...code ? [shared2()] : []];
+  },
+  astro(r) {
+    const { part, code, usesId, root, cls } = r;
+    root.skip = ["class"];
+    root.extra = ["{...rest}", `class:list={[${cls ? `'${cls}', ` : ""}className]}`, `data-part="${part.id}"`, ...code?.id ? ["data-copy={id}"] : []];
+    const m = html([root], { n: 0, root, glued: r.glued, hold: (k2, v) => `${k2}={\`${tplText(v)}\`}`, hide: (t2) => t2.replace(/[{}]/g, (c) => c === "{" ? "&#123;" : "&#125;") });
+    const text2 = [
+      "---",
+      ...about(part).map((l) => `// ${l}`),
+      `const { class: className, ${usesId ? `copy = Math.random().toString(36).slice(2, 7), ` : ""}...rest } = Astro.props;`,
+      ...usesId ? [`const id = \`${part.id}-\${copy}\`; // its own for every copy; give copy="\u2026" for one that stays the same`] : [],
+      "---",
+      m,
+      "",
+      "<style is:global>",
+      r.css,
+      "</style>",
+      ...code ? [
+        "",
+        "<script>",
+        "  // @ts-nocheck",
+        `  import { scope } from './${SHARED}.js';`,
+        "",
+        "  // What it does, for the one element it is given. Gives back the function that stops it.",
+        indent(start(r), 1),
+        "",
+        "  // Once for a page, however many copies. With view transitions the page changes without loading again.",
+        "  const on = new Map();",
+        `  const begin = () => { for (const el of document.querySelectorAll('[data-part="${part.id}"]')) if (!on.has(el)) on.set(el, start(el${code.id ? ", el.dataset.copy" : ""})); };`,
+        "  begin(); document.addEventListener('astro:page-load', begin);",
+        "  document.addEventListener('astro:before-swap', () => { for (const stop of on.values()) stop(); on.clear(); });",
+        "</script>"
+      ] : [],
+      ""
+    ].join("\n");
+    return [{ name: `${r.name}.astro`, text: text2 }, ...code ? [shared2()] : []];
+  },
+  element(r) {
+    const { part, code, usesId, root } = r, tag = `part-${part.id}`, m = html([root], { n: 1, root, glued: r.glued, hold: (k2, v) => `${k2}="${v.map((x) => typeof x === "string" ? attrText(x) : `${x.id}`).join("")}"` }).replace(/[\\`]/g, "\\$&").replace(/\$\{/g, "\\${").replaceAll("", "${id}");
+    const text2 = [
+      ...code ? [`import { scope } from './${SHARED}.js';`, ""] : [],
+      block(part),
+      `// <script type="module" src="${tag}.js"></script> once, then <${tag}></${tag}> wherever it is wanted.`,
+      "",
+      `const css = \`
+${r.css.replace(/[\\`]/g, "\\$&").replace(/\$\{/g, "\\${")}
+\`;`,
+      "",
+      `const markup = (${usesId ? "id" : ""}) => \`
+${m}
+\`;`,
+      "",
+      ...code ? ["// What it does, for the one element it is given. Gives back the function that stops it.", start(r), ""] : [],
+      "let copies = 0;",
+      `class ${r.name} extends HTMLElement {`,
+      ...code ? ["  #stop;"] : [],
+      "  connectedCallback() {",
+      ...code ? ["    if (this.#stop) return; // only moved"] : [],
+      `    if (!this.firstElementChild) { this.id ||= \`${part.id}-\${++copies}\`; this.style.display = 'contents'; this.innerHTML = markup(${usesId ? "this.id" : ""}).trim(); }`,
+      `    if (!document.querySelector('style[data-part="${part.id}"]')) { const s = document.createElement('style'); s.dataset.part = '${part.id}'; s.textContent = css; document.head.append(s); }`,
+      ...code ? [`    this.#stop = start(this.firstElementChild${code.id ? ", this.id" : ""});`] : [],
+      "  }",
+      ...code ? ["  disconnectedCallback() { queueMicrotask(() => { if (!this.isConnected) { this.#stop?.(); this.#stop = undefined; } }); }"] : [],
+      "}",
+      `customElements.get('${tag}') || customElements.define('${tag}', ${r.name});`,
+      ""
+    ].join("\n");
+    return [{ name: `${tag}.js`, text: text2 }, ...code ? [shared2()] : []];
+  }
+};
+var PUBLIC2 = { react: "public/pictures/", vue: "public/pictures/", svelte: "static/pictures/", solid: "public/pictures/", astro: "public/pictures/", element: "the folder your site serves as /pictures/" };
+var NEEDS = { react: "React 18 or 19", vue: "Vue 3.5", svelte: "Svelte 5.20", solid: "Solid 1.9 or 2", astro: "Astro 4", element: "any page" };
+function port(id, as, { js = false } = {}) {
+  if (!WRITE[as]) throw new Error(`--as takes ${FORMS.join(", ")}; not "${as}".${/angular|lit|qwik|ember|alpine|htmx|rails|laravel|django|php|next|nuxt|remix|preact/i.test(as) ? ` For ${as} take ${{ next: "react", remix: "react", preact: "react", nuxt: "vue" }[as.toLowerCase()] || "element: a custom element works in all of them"}.` : ""}`);
+  const r = read(id), files = WRITE[as](r, { js }), pics = picturesOf(r.part);
+  const notes2 = [`${r.name}: for ${NEEDS[as]}. It wears your tokens: \`antislop direct \u2026 --css 1 > tokens.css\`, imported once for the whole project.`];
+  if (r.code) notes2.push(`${SHARED} is the same file for every part: keep one.`);
+  if (as === "react" && r.code) notes2.push("Next, app folder: use it from any server component. In the pages folder a .css file has to be imported in _app.");
+  if (pics.length) notes2.push(`The pictures are free to use (credits.json beside them). Copy into ${PUBLIC2[as]}, or put your own there:`, ...pics.map((p) => `  ${p.path}`));
+  return { files, notes: notes2 };
+}
+function together(made) {
+  const files = new Map(made.flatMap((m) => m.files.map((f3) => [f3.name, f3.text]))), names = [], rest = /* @__PURE__ */ new Set(), pictures = /* @__PURE__ */ new Set();
+  for (const m of made) m.notes.forEach((n, i) => {
+    if (!i) names.push(/^\w+/.exec(n)[0]);
+    if (n.startsWith("  ")) pictures.add(n);
+    else rest.add(i ? n : n.replace(/^\w+/, ""));
+  });
+  const [first, ...more] = rest, last = more.filter((n) => /Copy into/.test(n));
+  return { files, notes: [names.join(", ") + first, ...more.filter((n) => !last.includes(n)), ...last, ...pictures].join("\n") };
+}
+function portText(made) {
+  const { files, notes: notes2 } = together(made);
+  return `${[...files].map(([name2, text2]) => `===== ${name2}
+${text2.trimEnd()}`).join("\n\n")}
+
+${notes2}`;
+}
+
 // skills/anti-slop-design-pro/scripts/lib/board.mjs
-var esc2 = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+var esc3 = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 function content(c = {}, subject) {
   return {
-    name: esc2(c.name || "Name"),
-    claim: (c.claim?.length ? c.claim : ["The claim", "goes here,", "three lines"]).map(esc2),
-    lede: esc2(c.lede || subject),
-    action: esc2(c.action || "The one action"),
-    picture: esc2(c.picture || "the subject, really photographed"),
-    facts: (c.facts?.length ? c.facts : [["First fact", "1"], ["Second fact", "2"], ["Third fact", "3"], ["Fourth fact", "4"]]).map(([a, b]) => [esc2(a), esc2(b)])
+    name: esc3(c.name || "Name"),
+    claim: (c.claim?.length ? c.claim : ["The claim", "goes here,", "three lines"]).map(esc3),
+    lede: esc3(c.lede || subject),
+    action: esc3(c.action || "The one action"),
+    picture: esc3(c.picture || "the subject, really photographed"),
+    facts: (c.facts?.length ? c.facts : [["First fact", "1"], ["Second fact", "2"], ["Third fact", "3"], ["Fourth fact", "4"]]).map(([a, b]) => [esc3(a), esc3(b)])
   };
 }
 var each = (n, sel, body, from = 1) => Array.from({ length: n }, (_, i) => `${sel(`:nth-child(${n}n+${i + 1})`)}{${body((i + from - 1) % n + 1)}}`).join("");
@@ -28472,13 +29455,13 @@ ${scoped}`;
 function boardHtml(result, given = {}) {
   const c = content(given, result.subject);
   const parts3 = result.directions.map((d) => ({ d, ...screenHtml(d, c) }));
-  const links = [...new Set(result.directions.map((d) => d.voice.css).filter(Boolean))].map((u) => `<link rel="stylesheet" href="${esc2(u)}">`).join("\n");
+  const links = [...new Set(result.directions.map((d) => d.voice.css).filter(Boolean))].map((u) => `<link rel="stylesheet" href="${esc3(u)}">`).join("\n");
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Directions: ${esc2(result.subject.slice(0, 60))}</title>
+<title>Directions: ${esc3(result.subject.slice(0, 60))}</title>
 ${links}
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28503,16 +29486,16 @@ ${parts3.map((p) => p.css).join("\n")}
 </head>
 <body>
 <main>
-<p>${esc2(result.subject)}</p>
-<p>What this subject always gets, kept out of the hand: ${esc2(result.rut.join("; "))}.</p>
-${parts3.map(({ d, html }) => `<section>${html}
-<div class="notes"><h2>${d.n}. ${esc2(d.composition.name)}, ${esc2(d.ground.name.toLowerCase())} in ${esc2(d.ground.hueName)}, set in ${esc2(d.voice.display)}</h2>
+<p>${esc3(result.subject)}</p>
+<p>What this subject always gets, kept out of the hand: ${esc3(result.rut.join("; "))}.</p>
+${parts3.map(({ d, html: html2 }) => `<section>${html2}
+<div class="notes"><h2>${d.n}. ${esc3(d.composition.name)}, ${esc3(d.ground.name.toLowerCase())} in ${esc3(d.ground.hueName)}, set in ${esc3(d.voice.display)}</h2>
 <div class="sw">${[...Object.values(d.ground.tokens), ...d.colours.set.map((x) => x.fill)].map((x) => `<i style="background:${x}"></i>`).join("")}</div>
-<p>${esc2(d.composition.says)} Fails when ${esc2(d.composition.failsWhen)}</p>
-<p>Voice: ${esc2(d.voice.says)}. ${esc2(d.ground.says)}</p>
-<p>Colours: ${esc2(d.colours.says)}</p>
-<p>Remembered for: ${esc2(d.move.says)}</p>
-<p>Motion: ${esc2(d.motion.says)} Phone: ${esc2(d.composition.phone)}</p></div></section>`).join("\n")}
+<p>${esc3(d.composition.says)} Fails when ${esc3(d.composition.failsWhen)}</p>
+<p>Voice: ${esc3(d.voice.says)}. ${esc3(d.ground.says)}</p>
+<p>Colours: ${esc3(d.colours.says)}</p>
+<p>Remembered for: ${esc3(d.move.says)}</p>
+<p>Motion: ${esc3(d.motion.says)} Phone: ${esc3(d.composition.phone)}</p></div></section>`).join("\n")}
 </main>
 <script>
 // Fit display type to its frame: step --fit down until nothing spills.
@@ -28574,7 +29557,7 @@ var GUIDES = {
   improve: ["../anti-slop-improve/SKILL.md", "Keeping the kit ahead of the model that uses it: calibrate, change one thing, prove it blind."]
 };
 var cache = {};
-var guide = (k2) => cache[k2] ??= readFileSync6(new URL(GUIDES[k2][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
+var guide = (k2) => cache[k2] ??= readFileSync7(new URL(GUIDES[k2][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
 var text = (t2, structuredContent) => ({ content: [{ type: "text", text: t2 }], ...structuredContent ? { structuredContent } : {} });
 var ids = (l) => l.map((x) => x.id).join(", ");
 var Brief = {
@@ -28605,9 +29588,9 @@ function createServer({ local = false, project: project2 } = {}) {
     description: `The questions to put to the person before any design, in one message with choices: what kind of website, who comes and for what, which looks they love (${LOOKS.map((l) => l.id).join(", ")}), how much it should move, light or dark, colours, pages, what exists. ${local ? "Leave everything out to get the questions still open. Send answers to keep them in the project: antislop_direct and antislop_checkup then work from them." : "Send what they answered as answers to have it read back; then pass the same text to antislop_direct as answers."}`,
     inputSchema: object({ answers: string2().max(4e3).optional().describe("Their answers, as \u201Ckind: local; who: \u2026; love: glass, soft; motion: small; theme: light; colours: green; hate: purple; pages: home, prices; have: photos, data\u201D. The text the picker page copies works as it is"), about: string2().max(400).optional().describe("What is already known, to guess the kind and offer fitting references") }),
     annotations: { readOnlyHint: !local, destructiveHint: false, openWorldHint: false }
-  }, async ({ answers, about }) => {
-    if (project2) return text(project2.ask(answers, about));
-    if (!answers) return text(askQuestions(null, about).replace(/ Easier for them:.*$/m, "").replaceAll("antislop ask save", "antislop_direct with answers:"));
+  }, async ({ answers, about: about2 }) => {
+    if (project2) return text(project2.ask(answers, about2));
+    if (!answers) return text(askQuestions(null, about2).replace(/ Easier for them:.*$/m, "").replaceAll("antislop ask save", "antislop_direct with answers:"));
     const { brief, notes: notes2 } = tidy(parseAnswers(answers)), left = missing(brief);
     return text([briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : ""].filter(Boolean).join("\n\n"));
   });
@@ -28667,9 +29650,9 @@ Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
   server.registerTool("antislop_component", {
     title: "Get a finished part",
     description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints: ${components().map((c) => c.id).join(", ")}. Take one before writing your own; replace its sample content.`,
-    inputSchema: object({ id: _enum(components().map((c) => c.id)).optional().describe("Leave out to list them with when to use each") }),
+    inputSchema: object({ id: _enum(components().map((c) => c.id)).optional().describe("Leave out to list them with when to use each"), as: _enum(FORMS).optional().describe("The framework of the project: the part comes as component files for it, with ids of its own per copy and a clean stop. Leave out for plain HTML"), js: boolean2().optional().describe("With react or solid: plain JavaScript, no types") }),
     annotations: readOnly
-  }, async ({ id }) => text(id ? component(id).src + picturesNote(component(id)) : listText()));
+  }, async ({ id, as, js }) => text(id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : listText()));
   server.registerTool("antislop_board", {
     title: "Draw the directions",
     description: `Draws the same dealt directions as real first screens with your real words, so they can be compared by eye. Send the same brief as antislop_direct. ${local ? "Returns a picture when a browser is available, otherwise HTML." : "Returns one HTML document to save or show."}`,
@@ -28677,12 +29660,12 @@ Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
     annotations: readOnly
   }, async ({ content: content2, ...b }) => {
     const r = direct(b, project2?.readLog() ?? []);
-    const html = boardHtml(r, content2);
+    const html2 = boardHtml(r, content2);
     if (project2) {
-      const png = await project2.picture(html).catch(() => null);
+      const png = await project2.picture(html2).catch(() => null);
       if (png) return { content: [{ type: "text", text: r.directions.map((d) => `${d.n}. ${d.voice.display}, ${d.ground.name}, ${d.composition.name}`).join("\n") }, { type: "image", data: png, mimeType: "image/png" }] };
     }
-    return text(html);
+    return text(html2);
   });
   server.registerTool("antislop_lint", {
     title: "Check source code",
@@ -28729,7 +29712,7 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       description: "For editing a page that already works. Call before the edit: it remembers every word, look and place, and presses each button to see what it does. Call again with after: true: it says what is broken now, and what changed that nobody asked for. Needs Playwright; buttons are pressed only on local pages, and nothing is sent.",
       inputSchema: object({ page: string2().max(400).describe("Address or path of the page"), after: boolean2().optional().describe("True after the edit"), asked: string2().max(200).optional().describe("CSS selector of the part that was meant to change; several with commas"), words: string2().max(400).optional().describe("Words that were meant to change wherever they are, such as an old price; several with |") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
-    }, async ({ page, after, asked, words: words2 }) => text(await (after ? project2.kept(page, asked, words2) : project2.keep(page))));
+    }, async ({ page, after, asked, words: words3 }) => text(await (after ? project2.kept(page, asked, words3) : project2.keep(page))));
     server.registerTool("antislop_match", {
       title: "Same product?",
       description: "Lists every colour, typeface and corner on a page that is not in the project\u2019s DESIGN.md, with where it is used and the nearest one that is. Use after adding a page to an existing product. Needs Playwright.",
@@ -28808,15 +29791,15 @@ Read antislop_guide chapter "improve" and follow it. Change one thing, prove it 
 // skills/anti-slop-design-pro/scripts/lib/project.mjs
 init_lint();
 init_rules();
-import { readFileSync as readFileSync7, writeFileSync as writeFileSync2, readdirSync as readdirSync2, statSync, existsSync as existsSync6, mkdirSync as mkdirSync2 } from "node:fs";
+import { readFileSync as readFileSync8, writeFileSync as writeFileSync3, readdirSync as readdirSync2, statSync, existsSync as existsSync7, mkdirSync as mkdirSync3 } from "node:fs";
 import { join as join3, relative, resolve, dirname as dirname3 } from "node:path";
 var SKIP = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", "out", "coverage", "vendor", ".next", ".nuxt", ".svelte-kit", ".astro", ".antislop", ".claude", ".agents", ".cursor", "anti-slop-design-pro"]);
 function readConfig(cwd = process.cwd()) {
   const p = join3(cwd, "antislop.json");
-  if (!existsSync6(p)) return { allow: {}, ignore: [], limit: LIMIT };
+  if (!existsSync7(p)) return { allow: {}, ignore: [], limit: LIMIT };
   let c;
   try {
-    c = JSON.parse(readFileSync7(p, "utf8"));
+    c = JSON.parse(readFileSync8(p, "utf8"));
   } catch (e) {
     throw new Error(`antislop.json is not valid JSON: ${e.message}`);
   }
@@ -28825,21 +29808,21 @@ function readConfig(cwd = process.cwd()) {
 }
 function collect(paths, ignore = []) {
   const out = [];
-  const walk = (p) => {
+  const walk2 = (p) => {
     const st = statSync(p, { throwIfNoEntry: false });
     if (!st) throw new Error(`Nothing at ${p}`);
     if (st.isDirectory()) {
       for (const n of readdirSync2(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join3(p, n).includes(i))) {
         const q2 = join3(p, n);
-        if (statSync(q2).isDirectory() || EXT.test(n)) walk(q2);
+        if (statSync(q2).isDirectory() || EXT.test(n)) walk2(q2);
       }
     } else out.push(p);
   };
-  paths.forEach((p) => walk(p));
+  paths.forEach((p) => walk2(p));
   return out.filter((p) => !/\.(?:test|spec|stories)\.|\.min\./.test(p));
 }
 function lintFiles(files, config2 = readConfig()) {
-  const src = files.map((f3) => [f3, readFileSync7(f3, "utf8")]);
+  const src = files.map((f3) => [f3, readFileSync8(f3, "utf8")]);
   const every = src.map(([, s]) => s).join("\n");
   const answered = new Set([/prefers-reduced-motion|motion-(?:reduce|safe):|useReducedMotion/.test(every) && "no-reduced-motion", /:focus-visible\s*[,{]|focus-visible:(?:ring|outline)/.test(every) && "focus-removed"].filter(Boolean));
   const results = src.map(([file, s]) => ({ file: relative(process.cwd(), resolve(file)), findings: lintSource(s, file, { config: config2 }).filter((f3) => files.length === 1 || !answered.has(f3.id)) }));
@@ -28848,7 +29831,7 @@ function lintFiles(files, config2 = readConfig()) {
 var LOG = (cwd) => join3(cwd, ".antislop", "log.json");
 function readLog(cwd = process.cwd()) {
   try {
-    const l = JSON.parse(readFileSync7(LOG(cwd), "utf8"));
+    const l = JSON.parse(readFileSync8(LOG(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
@@ -28859,8 +29842,8 @@ function addLog(entry, cwd = process.cwd()) {
   const e = { date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), page: String(entry.page || "untitled") };
   for (const k2 of KEYS2) if (entry[k2] !== void 0 && entry[k2] !== "") e[k2] = k2 === "hue" ? Number(entry[k2]) : String(entry[k2]);
   const log = [e, ...readLog(cwd)].slice(0, 40);
-  mkdirSync2(dirname3(LOG(cwd)), { recursive: true });
-  writeFileSync2(LOG(cwd), JSON.stringify(log, null, 2) + "\n");
+  mkdirSync3(dirname3(LOG(cwd)), { recursive: true });
+  writeFileSync3(LOG(cwd), JSON.stringify(log, null, 2) + "\n");
   return e;
 }
 
@@ -28870,7 +29853,7 @@ init_look();
 // skills/anti-slop-design-pro/scripts/lib/stress.mjs
 init_look();
 import { pathToFileURL as pathToFileURL2 } from "node:url";
-import { existsSync as existsSync8 } from "node:fs";
+import { existsSync as existsSync9 } from "node:fs";
 import { resolve as resolve3 } from "node:path";
 function breakage() {
   const name2 = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
@@ -28927,7 +29910,7 @@ function breakage() {
     }));
     if (off.length) out.push(`${off.length} text runs off the edge of the page: ${off.slice(0, 3).map(name2).join("; ")}`);
   }
-  const cut = leaf.filter((e) => {
+  const cut2 = leaf.filter((e) => {
     const s = getComputedStyle(e);
     if (e.clientWidth < 4 || e.clientHeight < 4) return false;
     return /hidden|clip/.test(s.overflowX) && s.textOverflow !== "ellipsis" && e.scrollWidth > e.clientWidth + 2 || /hidden|clip/.test(s.overflowY) && !(s.webkitLineClamp > 0) && e.scrollHeight > e.clientHeight + 4;
@@ -28941,11 +29924,11 @@ function breakage() {
       if (/auto|scroll/.test(s.overflowY)) break;
       if (!/hidden|clip/.test(s.overflowY)) continue;
       const q2 = p.getBoundingClientRect();
-      if (q2.height > 30 && b.bottom > q2.bottom + 8 && b.left < q2.right && b.right > q2.left && !cut.includes(e) && !p.querySelector("[aria-expanded=false]")) cut.push(e);
+      if (q2.height > 30 && b.bottom > q2.bottom + 8 && b.left < q2.right && b.right > q2.left && !cut2.includes(e) && !p.querySelector("[aria-expanded=false]")) cut2.push(e);
       break;
     }
   }
-  if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name2).join("; ")}`);
+  if (cut2.length) out.push(`${cut2.length} text cut off: ${cut2.slice(0, 3).map(name2).join("; ")}`);
   const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
   if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name2).join("; ")}`);
   const pen = document.createElement("canvas").getContext("2d"), ink2 = (e, n, b) => {
@@ -29001,7 +29984,7 @@ var CASES = [
   }]
 ];
 async function stress(target) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync9(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright();
   const browser = await chromium.launch();
@@ -29037,7 +30020,7 @@ init_adopt();
 init_color();
 init_look();
 init_designmd();
-import { existsSync as existsSync10, readFileSync as readFileSync9 } from "node:fs";
+import { existsSync as existsSync11, readFileSync as readFileSync10 } from "node:fs";
 import { resolve as resolve5 } from "node:path";
 import { pathToFileURL as pathToFileURL4 } from "node:url";
 function worn() {
@@ -29062,10 +30045,10 @@ function worn() {
   return out;
 }
 async function match(target, file = "DESIGN.md") {
-  if (!existsSync10(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync10(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
+  if (!existsSync11(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync11(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
-  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync9(file, "utf8")), have2 = colours3.map(([k2, v]) => [k2, lch(v)]);
+  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync10(file, "utf8")), have2 = colours3.map(([k2, v]) => [k2, lch(v)]);
   if (!have2.length) throw new Error(`${file} names no colours.`);
   const faces = new Set(Object.values(t2.typography || {}).flatMap((v) => typeof v === "object" ? [v, ...Object.values(v)] : []).map((v) => real(v?.fontFamily)).filter(Boolean).map((f3) => String(f3).split(",")[0].replace(/["']/g, "").trim().toLowerCase())), corners2 = Object.values(t2.rounded || {}).map((v) => parseFloat(real(v))).filter(Number.isFinite);
   const { chromium } = await findPlaywright(), b = await chromium.launch();
@@ -29109,15 +30092,15 @@ init_designmd();
 
 // skills/anti-slop-design-pro/scripts/lib/keep.mjs
 init_look();
-import { existsSync as existsSync11, mkdirSync as mkdirSync4, readFileSync as readFileSync10, writeFileSync as writeFileSync3 } from "node:fs";
+import { existsSync as existsSync12, mkdirSync as mkdirSync5, readFileSync as readFileSync11, writeFileSync as writeFileSync4 } from "node:fs";
 import { join as join5, resolve as resolve6 } from "node:path";
 import { pathToFileURL as pathToFileURL5 } from "node:url";
 var DIR2 = ".antislop/kept";
 var SIZES = [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]];
 var LOCAL = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/;
-var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync11(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
+var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync12(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
 var slug = (t2) => t2.replace(/^\w+:\/+/, "").replace(/[?#].*$/, "").replace(/\.html?$/, "").split("/").filter(Boolean).slice(-2).join("-").replace(/[^\w-]+/g, "-").toLowerCase() || "page";
-function read2(asked) {
+function read3(asked) {
   const clean2 = (s) => (s || "").trim().replace(/\s+/g, " ").slice(0, 90), out = [], seen = {}, sections = /* @__PURE__ */ new Map();
   const CONTROL = "a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=switch],[role=menuitem]";
   const home = (e) => {
@@ -29139,8 +30122,8 @@ function read2(asked) {
     if (e.closest("script,style,template,noscript") || !e.checkVisibility?.({ visibilityProperty: true })) continue;
     if (n > 2500) break;
     const control = e.matches(CONTROL), pic3 = !control && (e.matches("img,video,canvas,iframe") || e.tagName === "svg" && !e.parentElement.closest("svg") && e.matches("[role=img],[aria-label]"));
-    const words2 = !control && !pic3 && !e.closest("svg") && [...e.childNodes].some((k3) => k3.nodeType === 3 && k3.data.trim());
-    if (!control && !pic3 && !words2) continue;
+    const words3 = !control && !pic3 && !e.closest("svg") && [...e.childNodes].some((k3) => k3.nodeType === 3 && k3.data.trim());
+    if (!control && !pic3 && !words3) continue;
     const kind = control ? "control" : pic3 ? "picture" : "words", text2 = control ? name2(e) : pic3 ? clean2(e.alt || e.getAttribute("aria-label") || (e.currentSrc || e.src || "").split("/").pop() || e.tagName) : clean2(e.innerText);
     if (!text2) continue;
     const s = home(e), a = s.getBoundingClientRect(), b = e.getBoundingClientRect(), c = getComputedStyle(e), k2 = `${kind}|${text2}`;
@@ -29206,7 +30189,7 @@ async function snap(target, { asked, when, shots }) {
       await p.evaluate(() => document.fonts.ready.then(() => 0));
       await p.waitForTimeout(400);
       if (asked && !await p.locator(asked).count()) throw new Error(`Nothing on the page matches "${asked}".`);
-      const r = await p.evaluate(read2, asked || "");
+      const r = await p.evaluate(read3, asked || "");
       await p.screenshot({ path: `${shots}-${size}.png`, fullPage: true });
       await p.route("**/*", (q2) => q2.request().method() === "GET" && !q2.request().isNavigationRequest() ? q2.continue() : q2.abort());
       const answers = LOCAL.test(url2) ? await p.evaluate(press).catch(() => ({})) : {};
@@ -29219,9 +30202,9 @@ async function snap(target, { asked, when, shots }) {
 }
 async function keep(target, { as, cwd = process.cwd() } = {}) {
   const id = as || slug(target), dir = join5(cwd, DIR2);
-  mkdirSync4(dir, { recursive: true });
+  mkdirSync5(dir, { recursive: true });
   const when = (/* @__PURE__ */ new Date()).toISOString(), pages = await snap(target, { when, shots: join5(dir, `${id}-before`) });
-  writeFileSync3(join5(dir, `${id}.json`), JSON.stringify({ id, target, when, pages }));
+  writeFileSync4(join5(dir, `${id}.json`), JSON.stringify({ id, target, when, pages }));
   const d = pages.desktop.items;
   return { id, target, words: d.filter((x) => x.kind === "words").length, controls: d.filter((x) => x.kind === "control").length, pressed: d.filter((x) => x.answers !== void 0).length, dead: d.filter((x) => x.answers === false).map((x) => x.text), shots: SIZES.map(([s]) => `${DIR2}/${id}-before-${s}.png`) };
 }
@@ -29229,17 +30212,17 @@ var LOOKS2 = { colour: "text colour", background: "background", font: "typeface"
 function compare(before, after, wanted = []) {
   const broken = [], said = [], looks = {}, moved = {}, meant = /* @__PURE__ */ new Set();
   for (const [size] of SIZES) {
-    const a = before[size], b = after[size], left = new Set(b.items), key = (x) => `${x.kind}|${x.text}|${x.nth}`, by = new Map(b.items.map((x) => [key(x), x])), pairs = [], lost = [];
+    const a = before[size], b = after[size], left = new Set(b.items), key = (x) => `${x.kind}|${x.text}|${x.nth}`, by = new Map(b.items.map((x) => [key(x), x])), pairs2 = [], lost = [];
     for (const x of a.items) {
       const y = by.get(key(x));
-      if (y && left.delete(y)) pairs.push([x, y]);
+      if (y && left.delete(y)) pairs2.push([x, y]);
       else lost.push(x);
     }
     for (const x of lost.splice(0)) {
       const y = [...left].find((z) => z.kind === x.kind && z.in === x.in && z.path === x.path) || [...left].find((z) => z.kind === x.kind && z.path === x.path && x.path);
       if (y) {
         left.delete(y);
-        pairs.push([x, y]);
+        pairs2.push([x, y]);
       } else lost.push(x);
     }
     const hers = (x) => wanted.some((w2) => x.text.toLowerCase().includes(w2));
@@ -29255,7 +30238,7 @@ function compare(before, after, wanted = []) {
     };
     for (const x of lost) add(x.kind === "control" ? broken : said, x.in, x.kind === "control" ? `\u201C${x.text}\u201D cannot be used any more: it is gone or hidden` : x.kind === "picture" ? `the picture \u201C${x.text}\u201D is gone` : `gone: \u201C${x.text}\u201D`, ok2(x));
     for (const x of left) add(said, x.in, `new ${x.kind === "words" ? "words" : x.kind}: \u201C${x.text}\u201D`, x.asked || hers(x));
-    for (const [x, y] of pairs) {
+    for (const [x, y] of pairs2) {
       const mine = ok2(y) || hers(x);
       if (x.text !== y.text) add(said, y.in, `\u201C${x.text}\u201D now says \u201C${y.text}\u201D`, mine);
       if (x.answers && y.answers === false) add(broken, y.in, `\u201C${y.text}\u201D did something when pressed, and now does nothing`, false);
@@ -29284,10 +30267,10 @@ function compare(before, after, wanted = []) {
   }
   return { broken, said, looks: Object.values(looks).sort((x, y) => y.items.size - x.items.size), moved: Object.entries(moved).map(([where2, m]) => ({ where: where2, ...m })), meant: [...meant] };
 }
-async function kept2(target, { as, asked, words: words2, cwd = process.cwd() } = {}) {
+async function kept3(target, { as, asked, words: words3, cwd = process.cwd() } = {}) {
   const id = as || slug(target), file = join5(cwd, DIR2, `${id}.json`);
-  if (!existsSync11(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
-  const was = JSON.parse(readFileSync10(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join5(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now, String(words2 || "").split("|").map((w2) => w2.trim().toLowerCase()).filter(Boolean));
+  if (!existsSync12(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
+  const was = JSON.parse(readFileSync11(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join5(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now, String(words3 || "").split("|").map((w2) => w2.trim().toLowerCase()).filter(Boolean));
   return { id, asked: asked || null, ...r, clean: !(r.broken.length + r.said.length + r.looks.length + r.moved.length), shots: ["before", "after"].map((s) => `${DIR2}/${id}-${s}-desktop.png`) };
 }
 var only = (s) => s.size === 1 ? ` (${[...s][0]} only)` : "";
@@ -29319,7 +30302,7 @@ after  ${r.shots[1]}`;
 init_houses();
 init_world();
 init_voices();
-import { copyFileSync, existsSync as existsSync12, mkdirSync as mkdirSync5, readFileSync as readFileSync11, writeFileSync as writeFileSync4 } from "node:fs";
+import { copyFileSync, existsSync as existsSync13, mkdirSync as mkdirSync6, readFileSync as readFileSync12, writeFileSync as writeFileSync5 } from "node:fs";
 import { basename, dirname as dirname4, extname, join as join6, relative as relative2, resolve as resolve7 } from "node:path";
 var PARTS = { colour: "colours and their jobs", type: "typefaces and sizes", shape: "corners, lines and spacing", motion: "how things move and answer", layout: "how the first screen is arranged", feel: "the mood, the voice, the nerve" };
 var MEASURED = ["colour", "type", "shape", "motion"];
@@ -29334,15 +30317,15 @@ var known = (what) => {
 };
 var readLikes = (cwd = process.cwd()) => {
   try {
-    const l = JSON.parse(readFileSync11(at(cwd), "utf8"));
+    const l = JSON.parse(readFileSync12(at(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
   }
 };
 var save = (l, cwd) => {
-  mkdirSync5(dirname4(at(cwd)), { recursive: true });
-  writeFileSync4(at(cwd), `${JSON.stringify(l, null, 2)}
+  mkdirSync6(dirname4(at(cwd)), { recursive: true });
+  writeFileSync5(at(cwd), `${JSON.stringify(l, null, 2)}
 `);
 };
 function partsIn(text2) {
@@ -29353,7 +30336,7 @@ function partsIn(text2) {
 }
 function doorOf(what) {
   if (/^(?:https?|file):/.test(what)) return what;
-  if (existsSync12(resolve7(what))) return resolve7(what);
+  if (existsSync13(resolve7(what))) return resolve7(what);
   const q2 = what.toLowerCase().trim(), h = known(what), key = h?.id || q2.replace(/^www\./, "").replace(/\.com$/, "");
   if (DOORS[key]) return DOORS[key];
   if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q2)) return `https://${q2}`;
@@ -29391,22 +30374,22 @@ async function photograph(url2, base, moves) {
   }
 }
 async function addLike(what, { parts: parts3, why, cwd = process.cwd() } = {}) {
-  const take = partsIn(parts3), door = doorOf(what), h = known(what);
-  mkdirSync5(at(cwd, PICS), { recursive: true });
+  const take2 = partsIn(parts3), door = doorOf(what), h = known(what);
+  mkdirSync6(at(cwd, PICS), { recursive: true });
   const local = !/^\w+:/.test(door), id = h?.id || (local ? basename(door, extname(door)) : /^[\w .-]+$/.test(what) && !what.includes(".") ? what : new URL(door).hostname.replace(/^www\./, "").split(".")[0] || "page").toLowerCase().replace(/[^a-z\d]+/g, "-");
-  const e = { id, from: door, take, ...why && { why }, added: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, notes2 = [];
+  const e = { id, from: door, take: take2, ...why && { why }, added: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }, notes2 = [];
   if (PICTURE.test(door)) {
     const f3 = at(cwd, `${PICS}/${id}${extname(door)}`);
     if (resolve7(f3) !== door) copyFileSync(door, f3);
     e.shots = [f3];
     e.system = null;
   } else {
-    const jobs = [photograph(/^\w+:/.test(door) ? door : new URL(`file://${door}`).href, at(cwd, `${PICS}/${id}`), /motion/.test(String(take)))];
+    const jobs = [photograph(/^\w+:/.test(door) ? door : new URL(`file://${door}`).href, at(cwd, `${PICS}/${id}`), /motion/.test(String(take2)))];
     if (h) e.system = h.id;
     else jobs.push(Promise.resolve().then(() => (init_adopt(), adopt_exports)).then(({ adopt: adopt2 }) => adopt2(door, { name: id })).then((g) => {
       const f3 = `.antislop/houses/${g.id}.json`;
-      mkdirSync5(dirname4(at(cwd, f3)), { recursive: true });
-      writeFileSync4(at(cwd, f3), `${JSON.stringify(g, null, 2)}
+      mkdirSync6(dirname4(at(cwd, f3)), { recursive: true });
+      writeFileSync5(at(cwd, f3), `${JSON.stringify(g, null, 2)}
 `);
       e.system = f3;
     }, (x) => {
@@ -29460,13 +30443,13 @@ init_ask();
 
 // skills/anti-slop-design-pro/scripts/lib/checkup.mjs
 init_look();
-import { existsSync as existsSync14, mkdirSync as mkdirSync6, readFileSync as readFileSync13, readdirSync as readdirSync3, statSync as statSync2, writeFileSync as writeFileSync5 } from "node:fs";
+import { existsSync as existsSync15, mkdirSync as mkdirSync7, readFileSync as readFileSync14, readdirSync as readdirSync3, statSync as statSync2, writeFileSync as writeFileSync6 } from "node:fs";
 import { dirname as dirname5, join as join7, relative as relative3, resolve as resolve8 } from "node:path";
 import { fileURLToPath as fileURLToPath3, pathToFileURL as pathToFileURL6 } from "node:url";
 
 // skills/anti-slop-design-pro/scripts/lib/chores.mjs
-function tidy2() {
-  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), css = getComputedStyle, lines2 = T3.lines();
+function tidy3() {
+  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), css = getComputedStyle, lines3 = T3.lines();
   for (const [at4, level, what] of [["aria-labelledby", 1, "its name"], ["aria-describedby", 2, "its hint or error"]]) for (const e of document.querySelectorAll(`[${at4}]`)) {
     const l = e.getAttribute(at4).split(/\s+/).filter(Boolean);
     if (T3.seen(e) && l.length && !l.some((i) => document.getElementById(i))) {
@@ -29474,9 +30457,9 @@ function tidy2() {
       break;
     }
   }
-  const coin = lines2.find(([, t2]) => /[$£€]\s?\d[\d,]*\.\d(?!\d|\s?(?:m|k|bn|million|billion)\b)/i.test(t2));
+  const coin = lines3.find(([, t2]) => /[$£€]\s?\d[\d,]*\.\d(?!\d|\s?(?:m|k|bn|million|billion)\b)/i.test(t2));
   if (coin) tell(2, coin[0], "reading", `a price with one figure after the point: \u201C${coin[1].slice(0, 40)}\u201D`, "Always two, or none: toFixed(2) or Intl.NumberFormat.");
-  const one = lines2.find(([, t2]) => /(?<![\d.,:/–-])\b1 (?:items|tickets|results|visits|people|products|days|nights|guests|reviews|messages|shows|pieces|hours|minutes|orders|appointments|comments|files)\b/i.test(t2));
+  const one = lines3.find(([, t2]) => /(?<![\d.,:/–-])\b1 (?:items|tickets|results|visits|people|products|days|nights|guests|reviews|messages|shows|pieces|hours|minutes|orders|appointments|comments|files)\b/i.test(t2));
   if (one) tell(3, one[0], "reading", `\u201C${one[1].slice(0, 40)}\u201D: one, and it says many`, "Choose the word by the number.");
   const m = T3.month?.();
   if (m?.wrong) tell(1, m.e, "table", m.wrong, "Begin the row at getDay() of the first, counted from the day the week starts on here.");
@@ -29553,7 +30536,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
     if (ok2) await p.evaluate(() => Boolean(window.__t));
     return ok2;
   };
-  await part(async () => all3(await p.evaluate(tidy2)));
+  await part(async () => all3(await p.evaluate(tidy3)));
   if (phone) return;
   await part(async () => {
     const x = await p.evaluate(() => {
@@ -29763,7 +30746,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       const T3 = window.__t, g = T3?.go();
       return g ? { x: T3.mark(g), s: T3.stage(), open: T3.open() } : null;
     });
-    let kept3 = [], gone = 0;
+    let kept4 = [], gone = 0;
     for (let k2 = 0; k2 < 8; k2++) {
       const a = await at4();
       if (!a) break;
@@ -29807,7 +30790,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         for (const c of f3.querySelectorAll("input[type=checkbox][required]")) if (!c.checked) c.click();
         return { out, d, t: t2, vals: T3.fields(f3).filter((e) => T3.seen(e) && e.value && !/radio|checkbox/.test(e.type)).map((e) => [e.id || e.name, e.value]) };
       });
-      kept3.push(did);
+      kept4.push(did);
       const b = await at4();
       if (!b) break;
       await press2(b.x, 420);
@@ -29817,10 +30800,10 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       gone++;
     }
     if (!gone) return;
-    const end = await p.evaluate((kept4) => {
+    const end = await p.evaluate((kept5) => {
       const T3 = window.__t, main = T3.zone(), t2 = T3.clean(main.innerText), low3 = t2.toLowerCase(), r = [];
       if (!/check|review|summary|confirm|is this right|your (?:visit|booking|order|appointment)/i.test([...main.querySelectorAll("h1,h2,h3,legend")].filter(T3.seen).map((e) => e.innerText).join(" "))) return null;
-      for (const k2 of kept4) {
+      for (const k2 of kept5) {
         for (const [own2, others] of k2.out) if (own2.length > 2 && !low3.includes(own2.toLowerCase())) {
           const o = others.find((q2) => q2.length > 2 && low3.includes(q2.toLowerCase()));
           if (o) r.push(`\u201C${own2}\u201D was chosen, and the last step says \u201C${o}\u201D`);
@@ -29835,7 +30818,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         }
       }
       return r.length ? [T3.mark([...main.querySelectorAll("h1,h2,h3")].filter(T3.seen)[0] || main, "form"), r[0]] : null;
-    }, kept3);
+    }, kept4);
     if (end) await say(1, end[0], end[1], "Write the last step from the same answers that are sent.");
     const back = await p.evaluate(() => {
       const T3 = window.__t, e = T3.back();
@@ -29863,7 +30846,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
           if (e && T3.seen(e) && !e.value) return [T3.mark(e, "field"), v];
         }
         return T3.groups().some((g) => !g.some((e) => e.checked)) && T3.groups().length ? [T3.mark(T3.groups()[0][0].labels[0], "choice"), null] : null;
-      }, kept3.flatMap((x) => x.vals));
+      }, kept4.flatMap((x) => x.vals));
       if (lost) {
         await say(1, lost[0], lost[1] ? "going back a step, what they typed here is gone" : "going back a step, what they chose here is gone", "Keep the answers of every step until it is sent.");
         return;
@@ -29957,8 +30940,8 @@ var gate = () => {
   if (pass.length !== 1 || pass[0].autocomplete === "new-password") return null;
   const f3 = pass[0].closest("form") || pass[0].closest("main,section,div"), fields = [...f3.querySelectorAll("input:not([type=hidden])")].filter((q2) => see(q2) && !/checkbox|radio|submit|button/.test(q2.type));
   if (fields.length > 2 || /\b(?:sign up|register|create (?:an |your )?account|join)\b/i.test(clean2([...f3.querySelectorAll("button")].map((b) => b.innerText).join(" ")))) return null;
-  const words2 = clean2([...document.body.querySelectorAll("*")].filter((e) => [...e.childNodes].some((k2) => k2.nodeType === 3 && k2.data.trim()) && !f3.contains(e) && see(e)).map((e) => e.innerText).join(" ")) + " " + clean2([...f3.querySelectorAll("p,small,code")].filter(see).map((e) => e.innerText).join(" "));
-  const m = /\b(?:e-?mail|user(?:\s?name)?|login|account|name)\b(?: address)?[\s:=–-]*(?:is )?[“"'‘]?([^\s“”"'‘’,;]{2,60})[”"'’]?[\s\S]{0,40}?\bpass(?:word|code|phrase)?\b[\s:=–-]*(?:is )?[“"'‘]?([^\s“”"'‘’,;]{3,40})/i.exec(words2), told = m && (/@/.test(m[1]) || /\d/.test(m[1] + m[2]) || /demo|test|guest|admin|sample/i.test(m[1])) ? [m[1], m[2].replace(/\.$/, "")] : null;
+  const words3 = clean2([...document.body.querySelectorAll("*")].filter((e) => [...e.childNodes].some((k2) => k2.nodeType === 3 && k2.data.trim()) && !f3.contains(e) && see(e)).map((e) => e.innerText).join(" ")) + " " + clean2([...f3.querySelectorAll("p,small,code")].filter(see).map((e) => e.innerText).join(" "));
+  const m = /\b(?:e-?mail|user(?:\s?name)?|login|account|name)\b(?: address)?[\s:=–-]*(?:is )?[“"'‘]?([^\s“”"'‘’,;]{2,60})[”"'’]?[\s\S]{0,40}?\bpass(?:word|code|phrase)?\b[\s:=–-]*(?:is )?[“"'‘]?([^\s“”"'‘’,;]{3,40})/i.exec(words3), told = m && (/@/.test(m[1]) || /\d/.test(m[1] + m[2]) || /demo|test|guest|admin|sample/i.test(m[1])) ? [m[1], m[2].replace(/\.$/, "")] : null;
   return { told };
 };
 async function enter(p, as) {
@@ -30279,8 +31262,8 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
         await q2.evaluate(deepKit).catch(() => {
         });
         const r = await q2.evaluate(([t2, name2]) => {
-          const T3 = window.__t, w2 = T3.stems(t2), hits = (s) => [...T3.stems(s)].filter((q3) => w2.has(q3)).length;
-          if (!w2.size) return null;
+          const T3 = window.__t, W = t2.split(/\s+/), big = W.filter((x2, i) => i && new RegExp("^\\p{Lu}", "u").test(x2)), w2 = T3.stems(W.filter((x2) => !big.includes(x2)).join(" ")), hits = (s) => [...T3.stems(s)].filter((q3) => w2.has(q3)).length + big.filter((x2) => x2.length > 2 && s.split(/[\s,.]+/).includes(x2)).length;
+          if (!w2.size && !big.length) return null;
           for (const g of T3.chosen()) {
             const on = g.find(([, o]) => o), best2 = g.filter(([, o]) => !o).sort((a, b) => hits(b[2]) - hits(a[2]) || a[2].length - b[2].length)[0];
             if (best2 && hits(best2[2]) > 0 && !hits(on[2]) && !/^(?:all|any|every)/i.test(on[2])) return [on[2].slice(0, 40), best2[2].slice(0, 40)];
@@ -30345,13 +31328,13 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
       for (const f3 of [...document.querySelectorAll("main form")].filter((q2) => T3.seen(q2) && !T3.send(q2) && q2.getAttribute("role") !== "search").slice(0, 2)) {
         const F2 = T3.fields(f3).filter((q2) => T3.seen(q2) && (q2.tagName === "SELECT" || /range|number/.test(q2.type) || /numeric|decimal/.test(q2.inputMode)));
         if (F2.length < 2) continue;
-        const words2 = (q2) => T3.lines(T3.main()).filter(([e]) => !(T3.item(q2) || q2.parentElement).contains(e) && !e.closest("option")).map(([, t2]) => t2).join("|"), moves = async (q2) => {
-          const was = q2.value, a = words2(q2), v = q2.tagName === "SELECT" ? [...q2.options].map((o) => o.value) : [q2.min || "0", q2.max || String((Number(was) || 10) * 10)];
+        const words3 = (q2) => T3.lines(T3.main()).filter(([e]) => !(T3.item(q2) || q2.parentElement).contains(e) && !e.closest("option")).map(([, t2]) => t2).join("|"), moves = async (q2) => {
+          const was = q2.value, a = words3(q2), v = q2.tagName === "SELECT" ? [...q2.options].map((o) => o.value) : [q2.min || "0", q2.max || String((Number(was) || 10) * 10)];
           let ch = false;
           for (const x of v.slice(-4)) {
             T3.set(q2, x);
             await nap2(150);
-            if (words2(q2) !== a) {
+            if (words3(q2) !== a) {
               ch = true;
               break;
             }
@@ -30425,7 +31408,10 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
             return true;
           }, i);
           if (!f3) continue;
-          const box = await sel(i).boundingBox().catch(() => null);
+          const box = await p.evaluate((i2) => {
+            const e = window.__t.at(i2), q2 = e.matches("label") ? e.control : e.labels?.[0], a3 = e.getBoundingClientRect(), c = q2?.getBoundingClientRect(), both = c && c.width > 3 && Math.max(a3.bottom, c.bottom) - Math.min(a3.top, c.top) < 240, x = both ? Math.min(a3.left, c.left) : a3.left, y = both ? Math.min(a3.top, c.top) : a3.top;
+            return { x, y, width: (both ? Math.max(a3.right, c.right) : a3.right) - x, height: (both ? Math.max(a3.bottom, c.bottom) : a3.bottom) - y };
+          }, i).catch(() => null);
           if (!box || box.width < 6) continue;
           const v = p.viewportSize(), clip = { x: Math.max(0, box.x - 8), y: Math.max(0, box.y - 8) };
           clip.width = Math.min(v.width - clip.x, box.width + 16);
@@ -30452,7 +31438,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
       const T3 = window.__t, g = T3?.go();
       return g ? { x: T3.mark(g), s: T3.stage() } : { x: null, s: T3?.stage() };
     });
-    let a = await at4(), n = 0, days = false, kept3 = [];
+    let a = await at4(), n = 0, days = false, kept4 = [];
     if (!a.x) return;
     await p.evaluate(() => {
       const T3 = window.__t;
@@ -30554,7 +31540,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
         for (const c2 of f3.querySelectorAll("input[type=checkbox][required]")) if (!c2.checked) c2.click();
         return { ex, vals: T3.fields(f3).filter((e) => T3.seen(e) && e.value && !/radio|checkbox/.test(e.type)).map((e) => [e.id || e.name, e.value]) };
       });
-      if (v.vals.length) kept3 = [...kept3, ...v.vals];
+      if (v.vals.length) kept4 = [...kept4, ...v.vals];
       const g = await at4();
       if (!g.x) break;
       await press2(g.x, 420);
@@ -30576,7 +31562,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
     }
     if (!n) return;
     await state();
-    if (!kept3.length) return;
+    if (!kept4.length) return;
     const ch = await p.evaluate(() => {
       const T3 = window.__t, e = T3.controls(T3.main()).filter((b) => b.matches("button,a") && /^(?:change|edit)\b/i.test(T3.name(b)) && !/detail|contact|name|address|email|you\b/i.test(T3.name(b)))[0];
       return e ? T3.mark(e) : null;
@@ -30590,7 +31576,7 @@ async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses
           if (e && T3.seen(e)) return e.value === v ? "kept" : e.value ? "kept" : [T3.mark(e, "field"), v];
         }
         return null;
-      }, kept3);
+      }, kept4);
       if (lost === "kept") return;
       if (lost) {
         await say(1, ch, `after changing one answer, everything they had typed is gone (\u201C${lost[0].name.slice(0, 40)}\u201D and the rest)`, "Change only that answer, and keep the others.");
@@ -30666,18 +31652,18 @@ function senses() {
       }
       if (!rows.size) continue;
       if (box.querySelectorAll("form,main,h1").length || rows.size > 12) return null;
-      const lines2 = [...rows].map(([y, [e, n]]) => {
-        const words2 = clean2(T3.lines(box).filter(([q2]) => {
+      const lines3 = [...rows].map(([y, [e, n]]) => {
+        const words3 = clean2(T3.lines(box).filter(([q2]) => {
           const b = q2.getBoundingClientRect();
           return Math.abs(b.top + b.height / 2 - y) < 12;
         }).map(([, t2]) => t2).join(" "));
-        return { words: words2, n: n > 0 && /discount|\boff\b|\bless\b|voucher|rebate|rabatt/i.test(words2) ? -n : n };
+        return { words: words3, n: n > 0 && /discount|\boff\b|\bless\b|voucher|rebate|rabatt/i.test(words3) ? -n : n };
       }).filter((r) => !/sub.?total|\bvat\b|\btax\b|incl|\beach\b|\bper\b|you save|before|deposit/i.test(r.words));
-      if (!lines2.length) return null;
-      const sum = (a) => Math.round(a.reduce((n, r) => n + r.n, 0) * 100) / 100, whole = sum(lines2);
-      if (Math.abs(whole - put) < 0.011) return { ok: true, total: put, lines: lines2 };
-      for (let i = 0; i < lines2.length; i++) if (lines2[i].n && Math.abs(sum(lines2.filter((_, j) => j !== i)) - put) < 0.011) return { ok: false, total: put, whole, lost: lines2[i].words, e: end[0], lines: lines2 };
-      return { ok: false, total: put, whole, e: end[0], lines: lines2 };
+      if (!lines3.length) return null;
+      const sum = (a) => Math.round(a.reduce((n, r) => n + r.n, 0) * 100) / 100, whole = sum(lines3);
+      if (Math.abs(whole - put) < 0.011) return { ok: true, total: put, lines: lines3 };
+      for (let i = 0; i < lines3.length; i++) if (lines3[i].n && Math.abs(sum(lines3.filter((_, j) => j !== i)) - put) < 0.011) return { ok: false, total: put, whole, lost: lines3[i].words, e: end[0], lines: lines3 };
+      return { ok: false, total: put, whole, e: end[0], lines: lines3 };
     }
     return null;
   };
@@ -30701,13 +31687,13 @@ async function sober(phone) {
   const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), text2 = T3.clean(document.body.innerText), css = getComputedStyle;
   const d = T3.days();
   if (d) tell(1, d[0], "reading", d[3] ? `\u201C${d[1]}\u201D here, \u201C${d[3]}\u201D elsewhere on the page: one weekday is wrong` : `\u201C${d[1]}\u201D: ${d[2] ? `that day is a ${d[2]}` : "the weekday does not belong to that date"}`, "Work the weekday out from the date, in one place.");
-  const COMMON = { en: "the and of to is that with for was are this from have you", de: "und der die das nicht ist mit ein eine auf f\xFCr von dem den", fr: "le les des et est une dans pour que qui pas sur avec vous", es: "el los las que y en una por con para del es su m\xE1s", it: "il che di e la per non una con sono del della pi\xF9 gli", nl: "de het een en van niet dat is op voor met zijn aan ook", pt: "que n\xE3o uma com para os as do da em por mais seu voc\xEA", sv: "och att det som en p\xE5 \xE4r av f\xF6r med den till inte har" }, words2 = text2.toLowerCase().match(new RegExp("\\p{L}+", "gu")) || [], said = (document.documentElement.lang || "").toLowerCase().split("-")[0];
-  if (words2.length > 80 && COMMON[said]) {
+  const COMMON = { en: "the and of to is that with for was are this from have you", de: "und der die das nicht ist mit ein eine auf f\xFCr von dem den", fr: "le les des et est une dans pour que qui pas sur avec vous", es: "el los las que y en una por con para del es su m\xE1s", it: "il che di e la per non una con sono del della pi\xF9 gli", nl: "de het een en van niet dat is op voor met zijn aan ook", pt: "que n\xE3o uma com para os as do da em por mais seu voc\xEA", sv: "och att det som en p\xE5 \xE4r av f\xF6r med den till inte har" }, words3 = text2.toLowerCase().match(new RegExp("\\p{L}+", "gu")) || [], said = (document.documentElement.lang || "").toLowerCase().split("-")[0];
+  if (words3.length > 80 && COMMON[said]) {
     const n = Object.entries(COMMON).map(([k2, l]) => {
       const s = new Set(l.split(" "));
-      return [k2, words2.filter((w2) => s.has(w2)).length];
+      return [k2, words3.filter((w2) => s.has(w2)).length];
     }).sort((a, b) => b[1] - a[1]), own2 = n.find(([k2]) => k2 === said)[1];
-    if (n[0][0] !== said && n[0][1] > words2.length * 0.08 && n[0][1] > own2 * 3) {
+    if (n[0][0] !== said && n[0][1] > words3.length * 0.08 && n[0][1] > own2 * 3) {
       const say = new Intl.DisplayNames("en", { type: "language" });
       tell(1, document.querySelector("h1") || document.body, "page", `the page says it is written in ${say.of(said)}, and it is ${say.of(n[0][0])}: a screen reader reads it with the wrong voice, and browsers offer to translate it`, `<html lang="${n[0][0]}">.`);
     }
@@ -30770,10 +31756,10 @@ async function sober(phone) {
     return null;
   };
   let covered, slid;
-  const lines2 = T3.lines(document.querySelector("main") || document.body).filter(([e]) => !fixed(e) && !e.closest("svg,label,button,a,dialog,[aria-hidden=true],select,[class*=sr-only i],[class*=visually i]"));
+  const lines3 = T3.lines(document.querySelector("main") || document.body).filter(([e]) => !fixed(e) && !e.closest("svg,label,button,a,dialog,[aria-hidden=true],select,[class*=sr-only i],[class*=visually i]"));
   for (let y = 0; y < Math.min(H2, 14e3) && !(covered && slid); y += Math.round(innerHeight * 0.45)) {
     scrollTo({ top: y, behavior: "instant" });
-    if (!covered) for (const [e, t2] of lines2) {
+    if (!covered) for (const [e, t2] of lines3) {
       const r = document.createRange();
       r.selectNodeContents(e);
       for (const b of r.getClientRects()) {
@@ -30906,7 +31892,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
       if (!root) return null;
       const plus = T3.controls(root).filter((e) => e.matches("button") && /^(?:\+|one more|more|add one|increase)|\bmore$/i.test(T3.name(e))), num2 = plus.length ? [] : T3.fields(root).filter((e) => (e.type === "number" || e.inputMode === "numeric") && /amount|quantit|qty|how many|number|people|guests?|nights|tickets?|seats?|adults?|pieces|copies/i.test(`${T3.name(e)} ${e.name} ${e.id}`));
       const ways = [...root.querySelectorAll("input[type=radio]")].filter((e) => !e.disabled && !e.checked && e.labels?.[0] && T3.seen(e.labels[0]) && /post|deliver|collect|ship|courier|gift|express|standard|pick.?up|insur/i.test(`${e.name} ${e.value} ${e.labels[0].innerText}`)).slice(0, 4).map((e) => T3.mark(e.labels[0], "choice"));
-      const NUM2 = { five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20 }, t2 = T3.clean(document.body.innerText), m = /(\d+)\s?(?:%|per ?cent)[^.!?]{0,70}?\b(\d+|five|six|seven|eight|nine|ten|twelve|twenty) or more|\b(\d+|five|six|seven|eight|nine|ten|twelve|twenty) or more[^.!?]{0,70}?(\d+)\s?(?:%|per ?cent)/i.exec(t2), rule = m && { off: Number(m[1] || m[4]), from: Number(NUM2[(m[2] || m[3]).toLowerCase()] || m[2] || m[3]), said: m[0].slice(0, 70) };
+      const NUM3 = { five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20 }, t2 = T3.clean(document.body.innerText), m = /(\d+)\s?(?:%|per ?cent)[^.!?]{0,70}?\b(\d+|five|six|seven|eight|nine|ten|twelve|twenty) or more|\b(\d+|five|six|seven|eight|nine|ten|twelve|twenty) or more[^.!?]{0,70}?(\d+)\s?(?:%|per ?cent)/i.exec(t2), rule = m && { off: Number(m[1] || m[4]), from: Number(NUM3[(m[2] || m[3]).toLowerCase()] || m[2] || m[3]), said: m[0].slice(0, 70) };
       for (const g of new Set([...root.querySelectorAll("input[type=radio]")].map((e) => e.name))) {
         const k2 = [...root.querySelectorAll("input[type=radio]")].filter((e) => e.name === g);
         if (!k2.some((e) => e.checked)) k2.find((e) => !e.disabled)?.click();
@@ -31013,8 +31999,8 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
 // skills/anti-slop-design-pro/scripts/lib/truth.mjs
 var PRICE = String.raw`(?:[$€£₹¥]|\bRs\.?\s?|\bUSD\s?|\bEUR\s?)\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d.]*(?:,\d\d)?)\s?(?:€|kr|zł)`;
 function plainly(phone) {
-  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), css = getComputedStyle, lines2 = T3.lines();
-  const slip = lines2.find(([e, t2]) => !e.closest("code,pre,kbd,samp") && /\bundefined\b|\bNaN\b|\[object \w+\]|\bInvalid Date\b|\{\{[^}]*\}\}|\$\{\w|\blorem ipsum\b|(?:^|[\s:£$€₹])null(?:$|[\s,.])|\d\.\d{5,}/i.test(t2));
+  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), css = getComputedStyle, lines3 = T3.lines();
+  const slip = lines3.find(([e, t2]) => !e.closest("code,pre,kbd,samp") && /\bundefined\b|\bNaN\b|\[object \w+\]|\bInvalid Date\b|\{\{[^}]*\}\}|\$\{\w|\blorem ipsum\b|(?:^|[\s:£$€₹])null(?:$|[\s,.])|\d\.\d{5,}/i.test(t2));
   if (slip) tell(1, slip[0], "reading", `the workings show: \u201C${slip[1].slice(0, 60)}\u201D`, "A value was missing or not rounded when this was written out. Give it one, or leave the line away.");
   for (const a of document.querySelectorAll('a[href^="tel:"],a[href^="mailto:"]')) {
     if (!T3.seen(a)) continue;
@@ -31087,8 +32073,8 @@ function plainly(phone) {
       break;
     }
   }
-  const here = [...document.querySelectorAll("nav [aria-current=page],header [aria-current=page]")].filter((a) => a.matches("a[href]") && T3.seen(a)), tidy3 = (u) => u.split(/[#?]/)[0].replace(/\/index\.html?$/, "/");
-  if (here.length && !here.some((a) => tidy3(a.href) === tidy3(location.href)) && [...document.querySelectorAll("nav a[href]")].some((a) => tidy3(a.href) === tidy3(location.href))) tell(2, here[0], "nav", "the menu marks this as the page they are on, and it is another", 'Set aria-current="page" on the link of this page.');
+  const here = [...document.querySelectorAll("nav [aria-current=page],header [aria-current=page]")].filter((a) => a.matches("a[href]") && T3.seen(a)), tidy4 = (u) => u.split(/[#?]/)[0].replace(/\/index\.html?$/, "/");
+  if (here.length && !here.some((a) => tidy4(a.href) === tidy4(location.href)) && [...document.querySelectorAll("nav a[href]")].some((a) => tidy4(a.href) === tidy4(location.href))) tell(2, here[0], "nav", "the menu marks this as the page they are on, and it is another", 'Set aria-current="page" on the link of this page.');
   const bars = [...document.querySelectorAll("header,nav,div,aside,footer,section")].filter((e) => /fixed|sticky/.test(css(e).position) && T3.seen(e) && !e.closest("dialog,[role=dialog]"));
   {
     const was = scrollY;
@@ -31118,7 +32104,7 @@ function plainly(phone) {
     tell(2, i, "picture", `its description is only \u201C${i.alt}\u201D`, "Say what is to be seen, or leave alt empty when it adds nothing.");
     break;
   }
-  for (const e of lines2.filter(([e2, t2]) => /^(?:sold out|fully booked|out of stock|ausverkauft|no longer available)[.!]?$/i.test(t2)).map(([e2]) => e2)) {
+  for (const e of lines3.filter(([e2, t2]) => /^(?:sold out|fully booked|out of stock|ausverkauft|no longer available)[.!]?$/i.test(t2)).map(([e2]) => e2)) {
     let b = e;
     for (let k2 = 0; k2 < 4 && b.parentElement && !b.matches("li,tr,article,fieldset,label"); k2++) b = b.parentElement;
     const go = T3.controls(b).find((x) => /^(?:book|buy|add|order|reserve|choose|get)/i.test(T3.name(x)) && x.ariaDisabled !== "true");
@@ -31151,13 +32137,13 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
       if (!await p.evaluate(() => Boolean(window.__t))) return;
       const r = await p.evaluate(([i]) => {
         const T3 = window.__t, e = T3.at(i), now = T3.lines().filter(([q2]) => !T3.n.has(q2)), open2 = e.matches("summary") ? e.parentElement.open : e.ariaExpanded === "true", box = document.getElementById(e.getAttribute("aria-controls")) || (e.matches("summary") ? e.parentElement : now[0]?.[0].closest("[id],section,div,ul"));
-        let cut = 0;
-        for (let q2 = now[0]?.[0]; q2 && q2 !== document.body && !cut; q2 = q2.parentElement) {
+        let cut2 = 0;
+        for (let q2 = now[0]?.[0]; q2 && q2 !== document.body && !cut2; q2 = q2.parentElement) {
           const s = getComputedStyle(q2);
-          if (/hidden|clip/.test(s.overflowY) && q2.scrollHeight > q2.clientHeight + 12 && q2.clientHeight > 4 && !e.contains(q2) && !q2.contains(e)) cut = q2.scrollHeight - q2.clientHeight;
+          if (/hidden|clip/.test(s.overflowY) && q2.scrollHeight > q2.clientHeight + 12 && q2.clientHeight > 4 && !e.contains(q2) && !q2.contains(e)) cut2 = q2.scrollHeight - q2.clientHeight;
           if (q2 === box) break;
         }
-        return { open: open2, came: now.length > 0 || T3.controls().length !== T3.m || Boolean(box && T3.seen(box) && box.querySelector("img,svg")), cut };
+        return { open: open2, came: now.length > 0 || T3.controls().length !== T3.m || Boolean(box && T3.seen(box) && box.querySelector("img,svg")), cut: cut2 };
       }, [x.i]);
       if (r.open && !r.came) await say(1, x, "it says it is open, and nothing has opened", "Show what it stands for, or take the button away.");
       else if (r.came && !r.open && !await p.evaluate((i) => window.__t.at(i).matches("summary"), x.i)) await say(2, x, "it opens, and tells a screen reader that it is still closed", "Set aria-expanded together with what is shown.");
@@ -31592,18 +32578,18 @@ function kit() {
 function still(phone) {
   const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), hit = (a, b, d = 0) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > d && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
   for (const svg of [...document.querySelectorAll("svg")].filter((s) => T3.seen(s) && s.getBoundingClientRect().width > 200 && s.querySelectorAll("text").length > 3)) {
-    const words2 = [...svg.querySelectorAll("text")].filter(T3.seen).map((e) => [e, e.getBoundingClientRect(), T3.clean(e.textContent)]).filter(([, , t2]) => t2);
+    const words3 = [...svg.querySelectorAll("text")].filter(T3.seen).map((e) => [e, e.getBoundingClientRect(), T3.clean(e.textContent)]).filter(([, , t2]) => t2);
     let n = 0, one;
-    for (let i = 0; i < words2.length; i++) for (let j = i + 1; j < words2.length; j++) if (hit(words2[i][1], words2[j][1], 1)) {
+    for (let i = 0; i < words3.length; i++) for (let j = i + 1; j < words3.length; j++) if (hit(words3[i][1], words3[j][1], 1)) {
       n++;
-      one ??= [words2[i][2], words2[j][2]];
+      one ??= [words3[i][2], words3[j][2]];
     }
     if (n) tell(n > 1 ? 1 : 2, svg, "picture", `words in the chart run into each other: \u201C${one[0]}\u201D and \u201C${one[1]}\u201D${n > 1 ? `, and ${n - 1} more` : ""}`, "Show every second or third label, or turn the chart so there is room.");
-    const own2 = svg.getBoundingClientRect(), off = words2.filter(([, b]) => b.right > own2.right + 3 && getComputedStyle(svg).overflow !== "visible" || b.left < own2.left - 3 && getComputedStyle(svg).overflow !== "visible");
+    const own2 = svg.getBoundingClientRect(), off = words3.filter(([, b]) => b.right > own2.right + 3 && getComputedStyle(svg).overflow !== "visible" || b.left < own2.left - 3 && getComputedStyle(svg).overflow !== "visible");
     if (off.length && !n) tell(2, svg, "picture", `\u201C${off[0][2]}\u201D is cut off at the edge of the chart`, "Leave room at the edge, or align the last label to its end.");
     let box = svg;
     for (let k2 = 0; k2 < 6 && box.parentElement && !box.matches("figure,section,article"); k2++) box = box.parentElement;
-    const said = T3.clean(box.textContent), ticks = words2.filter(([, , t2]) => /^[\d.,]+$/.test(t2));
+    const said = T3.clean(box.textContent), ticks = words3.filter(([, , t2]) => /^[\d.,]+$/.test(t2));
     if (ticks.length > 1 && !/[$€£₹¥%°]|\bin (?:kg|km|tonnes|tons|minutes|hours|thousands|millions|litres|metres|miles)\b|\((?:in )?[\p{L}/%]{1,14}\)|\d\s?(?:kg|g|t|km|m|cm|mm|mi|ms|s|min|h|hrs?|kwh|mwh|kw|mw|gb|mb|tb|l|kcal|bpm|k|p|c|f)\b|\b(?:kilo\w+|metres?|meters?|miles?|hours|minutes|seconds|litres?|liters?|tonnes?|tons|pallets|people|passengers|patients|guests|members|students|visitors?|users?|customers|orders?|sales|sold|revenue|income|profit|cost|price|spend|spent|balance|visits?|views?|clicks|calls|messages|emails|tickets|requests|errors|bookings|sign.?ups|downloads|subscribers|followers|items?|units|steps|calories|points?|score|percent|temperature|speed|weight|height|rupees|dollars|pounds|euros|lakh|crore|parcels|deliveries|trips|rides|nights|rooms)\b/iu.test(said.replace(/\bno deliveries\b[^.]*\./gi, " "))) tell(2, svg, "picture", "nothing says what the numbers in the chart count", "Name the unit in the heading or on the axis: tonnes per day, orders, minutes.");
   }
   for (const t2 of [...document.querySelectorAll("table")].filter((q2) => q2.querySelectorAll("tbody tr").length > 2)) {
@@ -31694,21 +32680,21 @@ function still(phone) {
   }
   scrollTo(...here);
   if (phone) {
-    const small = T3.controls().filter((e) => /^(?:BUTTON|SELECT|SUMMARY)$|^INPUT$/.test(e.tagName) && !/radio|checkbox|range/.test(e.type) || e.matches("[role=button],[role=tab]")).map((e) => [e, e.getBoundingClientRect()]).filter(([, b]) => b.height < 24 || b.width < 24), pairs = small.filter(([e, b]) => small.some(([f3, d]) => f3 !== e && Math.max(d.left - b.right, b.left - d.right, 0) + Math.max(d.top - b.bottom, b.top - d.bottom, 0) < 8));
-    const l = pairs.length ? pairs : small;
-    if (l.length) tell(l === pairs ? 2 : 3, l[0][0], "button", `it is ${Math.round(l[0][1].width)} by ${Math.round(l[0][1].height)}px${l === pairs ? ", with another as small right beside it" : ""}: a finger hits the wrong one${l.length > 1 ? ` (${l.length} like this)` : ""}`, "At least 24px, better 44, with 8 between.");
+    const small = T3.controls().filter((e) => /^(?:BUTTON|SELECT|SUMMARY)$|^INPUT$/.test(e.tagName) && !/radio|checkbox|range/.test(e.type) || e.matches("[role=button],[role=tab]")).map((e) => [e, e.getBoundingClientRect()]).filter(([, b]) => b.height < 24 || b.width < 24), pairs2 = small.filter(([e, b]) => small.some(([f3, d]) => f3 !== e && Math.max(d.left - b.right, b.left - d.right, 0) + Math.max(d.top - b.bottom, b.top - d.bottom, 0) < 8));
+    const l = pairs2.length ? pairs2 : small;
+    if (l.length) tell(l === pairs2 ? 2 : 3, l[0][0], "button", `it is ${Math.round(l[0][1].width)} by ${Math.round(l[0][1].height)}px${l === pairs2 ? ", with another as small right beside it" : ""}: a finger hits the wrong one${l.length > 1 ? ` (${l.length} like this)` : ""}`, "At least 24px, better 44, with 8 between.");
   }
   return out;
 }
 var columns = () => [...document.querySelectorAll("table")].filter((q2) => q2.querySelectorAll("tbody tr").length > 1).flatMap((t2, k2) => {
   const T3 = window.__t, rows = [...t2.querySelectorAll("tbody tr")].slice(0, 5), n = Math.max(...rows.map((r) => r.children.length));
   return Array.from({ length: n }, (_, c) => {
-    const h = (t2.querySelector("thead tr") || t2.querySelector("tr"))?.children[c], cells = rows.map((r) => r.children[c]).filter((e) => e && T3.clean(e.textContent)), words2 = cells.map((e) => T3.clean(e.textContent));
-    return { k: `${k2}.${c}`, name: T3.clean(h?.textContent) || words2[0] || "", shown: cells.some(T3.seen) || !cells.length || words2.every((w2) => rows.some((r) => T3.lines(r).some(([, x]) => x.includes(w2)))) };
+    const h = (t2.querySelector("thead tr") || t2.querySelector("tr"))?.children[c], cells = rows.map((r) => r.children[c]).filter((e) => e && T3.clean(e.textContent)), words3 = cells.map((e) => T3.clean(e.textContent));
+    return { k: `${k2}.${c}`, name: T3.clean(h?.textContent) || words3[0] || "", shown: cells.some(T3.seen) || !cells.length || words3.every((w2) => rows.some((r) => T3.lines(r).some(([, x]) => x.includes(w2)))) };
   });
 });
 async function trial({ p, load, say, phone, press: press2, left, inside, half }) {
-  const start3 = async () => {
+  const start4 = async () => {
     await p.evaluate(() => {
       try {
         localStorage.clear();
@@ -31734,7 +32720,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
       return false;
     }
     try {
-      await start3();
+      await start4();
       await f3();
     } catch (e) {
       broke2(e);
@@ -31900,12 +32886,12 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
       await wait(300);
       if (!await tap(r.i)) return;
       await wait(500);
-      const kept3 = await p.evaluate(() => {
+      const kept4 = await p.evaluate(() => {
         const T3 = window.__t;
         return T3.f.map((q2, k2) => [q2, /radio|checkbox/.test(q2.type) ? q2.checked : q2.value, T3.start[k2]]).filter(([q2, a, b]) => q2.isConnected && a !== b && !/\b(?:sort|order|per page|view|show as)\b/i.test(`${T3.name(q2)} ${q2.name} ${q2.id}`)).map(([q2]) => T3.name(q2));
       });
       const n = await p.evaluate(() => window.__t.f.length);
-      if (kept3.length && kept3.length < n) await say(1, r, `it does not clear everything: \u201C${kept3[0]}\u201D stays set${kept3.length > 1 ? `, and ${kept3.length - 1} more` : ""}`, "Put every filter back, and show the whole list.");
+      if (kept4.length && kept4.length < n) await say(1, r, `it does not clear everything: \u201C${kept4[0]}\u201D stays set${kept4.length > 1 ? `, and ${kept4.length - 1} more` : ""}`, "Put every filter back, and show the whole list.");
     });
     await part(async () => {
       const heads = await p.evaluate(() => {
@@ -32017,7 +33003,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
       if (gone.length && !gone.includes(r.k)) await say(1, r, `it takes away \u201C${short(r.rows[gone[0]])}\u201D and leaves \u201C${short(r.rows[r.k])}\u201D`, "Remove by the id of the thing, not by its place in the list.");
     });
     const openForm = async (o) => {
-      await start3();
+      await start4();
       if (o.path !== void 0) {
         const x = await p.evaluate((k2) => {
           const T3 = window.__t;
@@ -32146,13 +33132,13 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           const T3 = window.__t, f4 = T3.at(i), l = T3.fields(f4).filter((q2) => /^(?:date|datetime-local|month|time)$/.test(q2.type)), early = /\b(?:from|start|begin|collect|pick|arriv|depart|check.?in|open|out)/i, late = /\b(?:to|end|until|till|deliver|drop|return|leave|check.?out|clos|back|expir)/i, hint = (q2) => `${T3.name(q2)} ${q2.name} ${q2.id}`.replace(/[-_]/g, " "), a = l.find((q2) => early.test(hint(q2)) && !late.test(hint(q2))) || l[0], b = l.find((q2) => q2 !== a && q2.type === a?.type && late.test(hint(q2)));
           if (!a || !b) return null;
           T3.good(f4);
-          const base = a.type === "time" ? null : new Date(a.value || Date.now()), cut = a.type === "month" ? 7 : a.type === "date" ? 10 : 16;
+          const base = a.type === "time" ? null : new Date(a.value || Date.now()), cut2 = a.type === "month" ? 7 : a.type === "date" ? 10 : 16;
           if (a.type === "time") {
             T3.set(a, "15:00");
             T3.set(b, "09:00");
           } else {
-            T3.set(a, new Date(+base + 5 * 864e5).toISOString().slice(0, cut));
-            T3.set(b, new Date(+base + 1 * 864e5).toISOString().slice(0, cut));
+            T3.set(a, new Date(+base + 5 * 864e5).toISOString().slice(0, cut2));
+            T3.set(b, new Date(+base + 1 * 864e5).toISOString().slice(0, cut2));
           }
           T3.n = T3.wrong(document.body).length;
           return { ...T3.mark(b, "field"), first: T3.name(a), native: !f4.noValidate && !b.validity.valid };
@@ -32174,7 +33160,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
         const e = await p.evaluate(([i, mark2]) => {
           const T3 = window.__t, f4 = T3.at(i);
           T3.other = T3.fields(f4).filter((q3) => /^(?:text|textarea|search|)$/.test(q3.type) && !/e-?mail|phone|tel\b|code|post|zip|card|date|weight|number|amount|qty|quantity|price/i.test(`${q3.name} ${q3.id} ${q3.autocomplete} ${q3.inputMode} ${T3.name(q3)}`));
-          const lines2 = T3.lines().filter(([l]) => !f4.contains(l)).map(([, t2]) => t2), had = T3.other.find((q3) => q3.value.length > 2 && lines2.some((t2) => t2 === T3.clean(q3.value) || t2.includes(T3.clean(q3.value)))), q2 = had || T3.other.find((x) => !x.value) || T3.other[0];
+          const lines3 = T3.lines().filter(([l]) => !f4.contains(l)).map(([, t2]) => t2), had = T3.other.find((q3) => q3.value.length > 2 && lines3.some((t2) => t2 === T3.clean(q3.value) || t2.includes(T3.clean(q3.value)))), q2 = had || T3.other.find((x) => !x.value) || T3.other[0];
           if (!q2) return null;
           const was = T3.clean(q2.value);
           T3.good(f4);
@@ -32258,8 +33244,8 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
       await load();
       await p.evaluate(kit);
       if (await p.evaluate(() => window.__t.store()) === c.s0) return;
-      const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept3 = c.done.length - lost.length;
-      for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept3 > 0) {
+      const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept4 = c.done.length - lost.length;
+      for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept4 > 0) {
         const x = await p.evaluate((n2) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`), "choice"), n);
         await say(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
       }
@@ -32575,9 +33561,9 @@ var sendIt = (e) => {
   if (!b || b.disabled || b.ariaDisabled === "true" || b.closest("[inert]") || !seen(b)) return null;
   b.scrollIntoView({ block: "end", behavior: "instant" });
   scrollBy({ top: 48, behavior: "instant" });
-  const words2 = [...document.querySelectorAll("body *")].filter((q2) => [...q2.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && q2.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((q2) => q2.textContent.trim());
+  const words3 = [...document.querySelectorAll("body *")].filter((q2) => [...q2.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && q2.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((q2) => q2.textContent.trim());
   b.click();
-  return { words: words2, button: (b.innerText || b.value || "").trim().slice(0, 40) };
+  return { words: words3, button: (b.innerText || b.value || "").trim().slice(0, 40) };
 };
 var hearIt = ([i, was]) => {
   const e = document.querySelector(`[data-tried="${i}"]`);
@@ -32699,8 +33685,10 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
       await p.keyboard.press("Tab");
       const clip = async (x) => {
         const b = x.kind === "choice" ? await at4(x).evaluate((e) => {
-          const l = e.labels?.[0], q2 = l && l.checkVisibility() && l.getBoundingClientRect().height < 200 ? l : e, r = q2.getBoundingClientRect();
-          return { x: r.x, y: r.y, width: r.width, height: r.height };
+          const l = e.labels?.[0], r = e.getBoundingClientRect(), t2 = l && l.checkVisibility() && l.getBoundingClientRect();
+          if (!t2 || t2.height >= 200) return { x: r.x, y: r.y, width: r.width, height: r.height };
+          const both = r.width > 3 && Math.max(r.bottom, t2.bottom) - Math.min(r.top, t2.top) < 240, x2 = both ? Math.min(r.left, t2.left) : t2.left, y = both ? Math.min(r.top, t2.top) : t2.top;
+          return { x: x2, y, width: (both ? Math.max(r.right, t2.right) : t2.right) - x2, height: (both ? Math.max(r.bottom, t2.bottom) : t2.bottom) - y };
         }).catch(() => null) : await at4(x).boundingBox().catch(() => null), v = p.viewportSize();
         if (!b || b.width < 2) return null;
         const X = Math.max(0, b.x - 8), Y = Math.max(0, b.y - 8);
@@ -32906,8 +33894,8 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         const r = await at4(x).evaluate((e) => {
           const f3 = [...e.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter((q2) => q2.checkVisibility()), b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]"), must = f3.filter((q2) => q2.required || q2.ariaRequired === "true");
           for (const q2 of must) if (!/checkbox|radio/.test(q2.type) && q2.tagName !== "SELECT") q2.value = "";
-          const words2 = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
-          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words2, wasBad, sifts: Boolean(e.querySelector("input[type=search]") || e.closest("search,[role=search]") || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox/.test(q2.type)) || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox|range|number/.test(q2.type) || /numeric|decimal/.test(q2.inputMode)) && document.querySelector("main output,main [role=status],main [aria-live]")) };
+          const words3 = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
+          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words3, wasBad, sifts: Boolean(e.querySelector("input[type=search]") || e.closest("search,[role=search]") || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox/.test(q2.type)) || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox|range|number/.test(q2.type) || /numeric|decimal/.test(q2.inputMode)) && document.querySelector("main output,main [role=status],main [aria-live]")) };
         }).catch(() => null);
         if (!r) {
           tried.form--;
@@ -32988,17 +33976,17 @@ var OWES = {
 var SAID = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
 var name = (url2) => url2.startsWith("file:") ? decodeURIComponent(url2.split("/").pop()) : new URL(url2).pathname || "/";
 var plain2 = (u) => u.split("#")[0].replace(/\/index\.html?$/, "/").replace(/(\w)\/$/, "$1");
-function start(target) {
+function start2(target) {
   if (/^(?:https?|file):/.test(target)) return [target];
   const f3 = resolve8(target);
-  if (!existsSync14(f3)) throw new Error(`Nothing to open at ${target}`);
+  if (!existsSync15(f3)) throw new Error(`Nothing to open at ${target}`);
   if (!statSync2(f3).isDirectory()) return [pathToFileURL6(f3).href];
   const all3 = readdirSync3(f3, { recursive: true }).map(String).filter((x) => /\.html?$/.test(x) && !/node_modules|(?:^|\/)\./.test(x)).sort((a, b) => a.split("/").length - b.split("/").length || Number(/index/.test(b)) - Number(/index/.test(a)));
   if (!all3.length) throw new Error(`No pages in ${target}. If it needs building, start it and give its address.`);
   return all3.map((x) => pathToFileURL6(join7(f3, x)).href);
 }
 async function alive(url2) {
-  if (url2.startsWith("file:")) return existsSync14(fileURLToPath3(url2.split(/[?#]/)[0]));
+  if (url2.startsWith("file:")) return existsSync15(fileURLToPath3(url2.split(/[?#]/)[0]));
   for (const method of ["HEAD", "GET"]) {
     try {
       const r = await fetch(url2, { method, redirect: "follow", signal: AbortSignal.timeout(8e3), headers: { "user-agent": "on-purpose-design-kit/1.0" } });
@@ -33012,9 +34000,9 @@ async function alive(url2) {
 async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, mine = false, seconds, outside = true, allow = {}, limits, brief = readBrief(), as, log = () => {
 } } = {}) {
   let known2 = false;
-  const press2 = mine || LOCAL2.test(start(target)[0]);
-  const queue = start(target).map((url2) => ({ url: url2 })), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join7(resolve8(out), "pictures");
-  mkdirSync6(shots, { recursive: true });
+  const press2 = mine || LOCAL2.test(start2(target)[0]);
+  const queue = start2(target).map((url2) => ({ url: url2 })), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join7(resolve8(out), "pictures");
+  mkdirSync7(shots, { recursive: true });
   const origin = queue[0].url.startsWith("file:") ? null : new URL(queue[0].url).origin, base = origin ? null : dirname5(fileURLToPath3(queue[0].url));
   const { chromium } = await findPlaywright(), began = Date.now();
   let browser = await chromium.launch(), fresh = null;
@@ -33075,7 +34063,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
             const f3 = `${id}-dark-${night0.length}.jpg`;
             await p.locator(`[data-tried="${x.i}"]`).first().screenshot({ path: join7(shots, f3), type: "jpeg", quality: 70, timeout: 1500 }).catch(() => {
             });
-            night0.push({ level, kind: x.kind, part: x.name, what, fix, sizes: ["dark"], ...existsSync14(join7(shots, f3)) && { shot: `pictures/${f3}` } });
+            night0.push({ level, kind: x.kind, part: x.name, what, fix, sizes: ["dark"], ...existsSync15(join7(shots, f3)) && { shot: `pictures/${f3}` } });
           } }).catch(() => {
           });
         }
@@ -33097,7 +34085,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
         const same2 = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath3(f3.split("?")[0]).startsWith(base);
-        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync14(fileURLToPath3(f3.split("?")[0])) && statSync2(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
+        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync15(fileURLToPath3(f3.split("?")[0])) && statSync2(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
       }
     }
   } finally {
@@ -33193,8 +34181,8 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     for (const s of on) s.wrong = s.wrong.filter((q2) => !like(q2));
     every_.push({ ...w2, what: `${w2.what} (on ${on.length === live.length ? "every page" : `${on.length} pages`})` });
   }
-  const whole = [...every_], add = (level, what, fix) => whole.push({ level, kind: "site", part: "", what, fix, sizes: ["desktop", "phone"] }), words2 = live.map((s) => `${s.sizes[0].page.title} ${s.sizes[0].page.words}`).join("\n");
-  const sum = { words: words2, tels: 0, mails: 0, pictures: 0, kinds: {}, controls: [], search: false };
+  const whole = [...every_], add = (level, what, fix) => whole.push({ level, kind: "site", part: "", what, fix, sizes: ["desktop", "phone"] }), words3 = live.map((s) => `${s.sizes[0].page.title} ${s.sizes[0].page.words}`).join("\n");
+  const sum = { words: words3, tels: 0, mails: 0, pictures: 0, kinds: {}, controls: [], search: false };
   for (const s of live) {
     const p = s.sizes[0].page;
     sum.tels += p.tels;
@@ -33211,8 +34199,8 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     const titles = {};
     for (const s of live) if (!s.as && !titles[s.sizes[0].page.title]?.includes(s.name)) (titles[s.sizes[0].page.title] ||= []).push(s.name);
     for (const [t3, l] of Object.entries(titles)) if (l.length > 1 && t3) add(2, `${l.length} pages have the same title, \u201C${t3.slice(0, 50)}\u201D: ${l.slice(0, 4).join(", ")}`, "Name each page for what is on it.");
-    const navs = live.map((s) => [s.name, s.sizes[0].nav?.links.join(" \xB7 ") || ""]), common = navs.map(([, v]) => v).sort((a, b) => navs.filter(([, v]) => v === b).length - navs.filter(([, v]) => v === a).length)[0], odd = navs.filter(([, v]) => v !== common);
-    if (common && odd.length) add(2, `the navigation is not the same on every page: ${odd.slice(0, 4).map(([n, v]) => `${n} has ${v ? `\u201C${v.slice(0, 70)}\u201D` : "none"}`).join("; ")}`, `Use one navigation everywhere. Most pages have: ${common.slice(0, 90)}.`);
+    const navs = live.map((s) => [s.name, s.sizes[0].nav?.links.join(" \xB7 ") || ""]), common = navs.map(([, v]) => v).sort((a, b) => navs.filter(([, v]) => v === b).length - navs.filter(([, v]) => v === a).length)[0], odd2 = navs.filter(([, v]) => v !== common);
+    if (common && odd2.length) add(2, `the navigation is not the same on every page: ${odd2.slice(0, 4).map(([n, v]) => `${n} has ${v ? `\u201C${v.slice(0, 70)}\u201D` : "none"}`).join("; ")}`, `Use one navigation everywhere. Most pages have: ${common.slice(0, 90)}.`);
     if (common && !live.some((s) => s.sizes[0].page.list.some((x) => x.kind === "nav" && x.here))) add(2, "the navigation never shows which page they are on", 'Mark it with aria-current="page" and a look of its own.');
     const foot = live.filter((s) => !s.sizes[0].page.list.some((x) => x.kind === "footer"));
     if (foot.length && foot.length < live.length) add(3, `no footer on ${foot.map((s) => s.name).slice(0, 4).join(", ")}`, "Use the same one everywhere.");
@@ -33262,9 +34250,9 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   t2.link = checked;
   g.link = checked - new Set(wrongLinks.map(([, w2]) => w2.part + w2.what)).size;
   const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => `${RULE[f3.id].tell.replace(/\.$/, "")}${f3.sample ? ` (${String(f3.sample).slice(0, 60)})` : ""}`), wrong: s.wrong.map(({ same: same2, key, rule, when, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS).filter((k2) => count[k2]).map((k2) => ({ kind: k2, name: KINDS[k2], found: count[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS).filter((k2) => !count[k2]), left, same: [...same], pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
-  writeFileSync5(join7(resolve8(out), "checkup.json"), JSON.stringify(r, null, 2));
+  writeFileSync6(join7(resolve8(out), "checkup.json"), JSON.stringify(r, null, 2));
   const { checkupPage: checkupPage2 } = await Promise.resolve().then(() => (init_checkuppage(), checkuppage_exports));
-  writeFileSync5(join7(resolve8(out), "index.html"), checkupPage2(r, LOOKS));
+  writeFileSync6(join7(resolve8(out), "index.html"), checkupPage2(r, LOOKS));
   r.file = relative3(process.cwd(), join7(resolve8(out), "index.html"));
   return r;
 }
@@ -33294,22 +34282,22 @@ Report with pictures: ${r.file}`
 }
 
 // skills/anti-slop-design-pro/scripts/lib/research.mjs
-import { existsSync as existsSync15, mkdirSync as mkdirSync7, readFileSync as readFileSync14, writeFileSync as writeFileSync6 } from "node:fs";
+import { existsSync as existsSync16, mkdirSync as mkdirSync8, readFileSync as readFileSync15, writeFileSync as writeFileSync7 } from "node:fs";
 import { dirname as dirname6, join as join8 } from "node:path";
 var RESEARCH = ".antislop/research.md";
 var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
 var at3 = (cwd) => join8(cwd, RESEARCH);
 function readResearch(cwd = process.cwd()) {
-  if (!existsSync15(at3(cwd))) return null;
+  if (!existsSync16(at3(cwd))) return null;
   const sections = {};
   let now = null;
-  for (const l of readFileSync14(at3(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+  for (const l of readFileSync15(at3(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     const h = /^##\s+(.+?)\s*$/.exec(l);
     if (h) sections[now = h[1]] = [];
     else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
   }
-  const lines2 = Object.entries(sections).filter(([k2]) => !/^(?:So we will|Not known)$/.test(k2)).flatMap(([, v]) => v);
-  return { sections, empty: NEED.filter((k2) => !sections[k2]?.length), lines: lines2.length, assumed: lines2.filter((l) => /\(assumed\)/i.test(l)).length, bare: lines2.filter((l) => !/https?:\/\/|\((?:assumed|told|from|seen)\b/i.test(l)).length };
+  const lines3 = Object.entries(sections).filter(([k2]) => !/^(?:So we will|Not known)$/.test(k2)).flatMap(([, v]) => v);
+  return { sections, empty: NEED.filter((k2) => !sections[k2]?.length), lines: lines3.length, assumed: lines3.filter((l) => /\(assumed\)/i.test(l)).length, bare: lines3.filter((l) => !/https?:\/\/|\((?:assumed|told|from|seen)\b/i.test(l)).length };
 }
 function researchBrief(r) {
   if (!r || r.empty.includes("Users") || r.empty.includes("Uses")) return `Research first: ${r ? `${RESEARCH} does not say yet who uses this and for what` : "nothing is known yet about who uses this and for what"}. Run \`antislop research\` and fill it in, then deal again. A direction chosen before that is a guess.
@@ -33324,7 +34312,7 @@ ${r.sections["So we will"]?.length ? `Decided: ${r.sections["So we will"].slice(
 }
 
 // skills/anti-slop-design-pro/scripts/lib/pictures.mjs
-import { mkdirSync as mkdirSync8, writeFileSync as writeFileSync7, readFileSync as readFileSync15, existsSync as existsSync16 } from "node:fs";
+import { mkdirSync as mkdirSync9, writeFileSync as writeFileSync8, readFileSync as readFileSync16, existsSync as existsSync17 } from "node:fs";
 import { join as join9 } from "node:path";
 var UA = { "user-agent": "on-purpose-design-kit/1.0" };
 var nap = (ms) => new Promise((r) => {
@@ -33347,42 +34335,42 @@ var wiki = (url2, w2, has) => {
   return !m ? null : w2 >= has ? url2 : `${m[1]}/thumb/${m[2]}/${m[3]}/${w2}px-${m[3]}`;
 };
 var SOURCES = {
-  photos: { say: "photographs people gave away (StockSnap, Flickr, Wikimedia and others, through Openverse)", async find(words2, n, o) {
-    const r = await get(`https://api.openverse.org/v1/images/?q=${q(words2)}&license=${o.credit ? "cc0,pdm,by" : "cc0,pdm"}&page_size=${Math.min(20, n)}&page=${o.page || 1}${o.wide ? "&aspect_ratio=wide" : ""}${o.from ? `&source=${q(o.from)}` : ""}&size=large&mature=false`);
+  photos: { say: "photographs people gave away (StockSnap, Flickr, Wikimedia and others, through Openverse)", async find(words3, n, o) {
+    const r = await get(`https://api.openverse.org/v1/images/?q=${q(words3)}&license=${o.credit ? "cc0,pdm,by" : "cc0,pdm"}&page_size=${Math.min(20, n)}&page=${o.page || 1}${o.wide ? "&aspect_ratio=wide" : ""}${o.from ? `&source=${q(o.from)}` : ""}&size=large&mature=false`);
     return r.results.map((x) => ({ id: `photos:${x.id}`, title: x.title || "Untitled", by: x.creator || "unknown", licence: x.license === "by" ? `CC BY ${x.license_version}` : x.license === "cc0" ? "CC0" : "Public domain", page: x.foreign_landing_url, small: wiki(x.url, 330, x.width) || x.thumbnail, large: wiki(x.url, 1920, x.width) || x.url, w: x.width, h: x.height, from: x.source }));
   } },
-  commons: { say: "photographs on Wikimedia Commons marked CC0", async find(words2, n, o) {
-    const r = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=${Math.min(40, n * 2)}&gsroffset=${((o.page || 1) - 1) * n * 2}&gsrsearch=${q(`${words2} haswbstatement:P275=Q6938433 filetype:bitmap filew:>1800`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=330`);
+  commons: { say: "photographs on Wikimedia Commons marked CC0", async find(words3, n, o) {
+    const r = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=${Math.min(40, n * 2)}&gsroffset=${((o.page || 1) - 1) * n * 2}&gsrsearch=${q(`${words3} haswbstatement:P275=Q6938433 filetype:bitmap filew:>1800`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=330`);
     const plain3 = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&\w+;/g, " ").replace(/\s+/g, " ").trim();
     return Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index).map((x) => [x, x.imageinfo?.[0]]).filter(([, i]) => i && /CC0|public domain/i.test(i.extmetadata?.LicenseShortName?.value) && (!o.wide || i.width > i.height)).slice(0, n).map(([x, i]) => ({ id: `commons:${x.pageid}`, title: x.title.replace(/^File:|\.\w+$/g, ""), by: plain3(i.extmetadata.Artist?.value).slice(0, 80) || "unknown", licence: "CC0", page: `https://commons.wikimedia.org/w/index.php?curid=${x.pageid}`, small: i.thumburl, large: wiki(i.url, 1920, i.width) || i.url, w: i.width, h: i.height, from: "Wikimedia Commons" }));
   } },
-  met: { say: "The Met, New York: sculpture, armour, costume, prints", async find(words2, n) {
-    const r = await get(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isPublicDomain=true&limit=${n * 2}&q=${q(words2)}`), all3 = await Promise.all((r.objectIDs || []).slice(0, n * 2).map((id) => get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => null)));
+  met: { say: "The Met, New York: sculpture, armour, costume, prints", async find(words3, n) {
+    const r = await get(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isPublicDomain=true&limit=${n * 2}&q=${q(words3)}`), all3 = await Promise.all((r.objectIDs || []).slice(0, n * 2).map((id) => get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => null)));
     return all3.filter((x) => x?.isPublicDomain && x.primaryImage).slice(0, n).map((x) => ({ id: `met:${x.objectID}`, title: `${x.title}, ${x.objectDate}`, by: x.artistDisplayName || x.culture || "unknown maker", licence: "CC0", page: x.objectURL, small: x.primaryImageSmall, large: x.primaryImage, from: "The Metropolitan Museum of Art" }));
   } },
-  chicago: { say: "Art Institute of Chicago: paintings, prints, textiles", async find(words2, n) {
-    const r = await get(`https://api.artic.edu/api/v1/artworks/search?q=${q(words2)}&query[term][is_public_domain]=true&limit=${n}&fields=id,title,artist_title,date_display,image_id,thumbnail`);
+  chicago: { say: "Art Institute of Chicago: paintings, prints, textiles", async find(words3, n) {
+    const r = await get(`https://api.artic.edu/api/v1/artworks/search?q=${q(words3)}&query[term][is_public_domain]=true&limit=${n}&fields=id,title,artist_title,date_display,image_id,thumbnail`);
     return r.data.filter((x) => x.image_id).map((x) => ({ id: `chicago:${x.id}`, title: `${x.title}, ${x.date_display}`, by: x.artist_title || "unknown maker", licence: "CC0", page: `https://www.artic.edu/artworks/${x.id}`, small: `https://www.artic.edu/iiif/2/${x.image_id}/full/400,/0/default.jpg`, large: `https://www.artic.edu/iiif/2/${x.image_id}/full/1686,/0/default.jpg`, w: x.thumbnail?.width, h: x.thumbnail?.height, from: "Art Institute of Chicago" }));
   } },
-  cleveland: { say: "Cleveland Museum of Art: large, sharp files of everything", async find(words2, n) {
-    const r = await get(`https://openaccess-api.clevelandart.org/api/artworks/?q=${q(words2)}&cc0=1&has_image=1&limit=${n}`);
+  cleveland: { say: "Cleveland Museum of Art: large, sharp files of everything", async find(words3, n) {
+    const r = await get(`https://openaccess-api.clevelandart.org/api/artworks/?q=${q(words3)}&cc0=1&has_image=1&limit=${n}`);
     return r.data.map((x) => ({ id: `cleveland:${x.id}`, title: `${x.title}, ${x.creation_date}`, by: x.creators?.[0]?.description || x.culture?.[0] || "unknown maker", licence: "CC0", page: x.url, small: x.images?.web?.url, large: x.images?.print?.url || x.images?.web?.url, w: +x.images?.print?.width, h: +x.images?.print?.height, from: "The Cleveland Museum of Art" }));
   } },
-  nasa: { say: "NASA: planets, the Earth from above, people in suits", async find(words2, n) {
-    const r = await get(`https://images-api.nasa.gov/search?media_type=image&page_size=${n}&q=${q(words2)}`);
+  nasa: { say: "NASA: planets, the Earth from above, people in suits", async find(words3, n) {
+    const r = await get(`https://images-api.nasa.gov/search?media_type=image&page_size=${n}&q=${q(words3)}`);
     return r.collection.items.slice(0, n).map((x) => {
       const d = x.data[0], s = x.links?.find((l) => l.rel === "preview")?.href;
       return { id: `nasa:${d.nasa_id}`, title: d.title, by: d.photographer || d.secondary_creator || d.center || "NASA", licence: "Public domain (NASA; not for implying they endorse you)", page: `https://images.nasa.gov/details/${q(d.nasa_id)}`, small: s, large: s?.replace(/~(thumb|small|medium)/, "~large"), full: s?.replace(/~(thumb|small|medium)/, "~orig"), from: "NASA" };
     }).filter((x) => x.small);
   } }
 };
-async function findPictures(words2, { from = "photos", n = 12, ...o } = {}) {
+async function findPictures(words3, { from = "photos", n = 12, ...o } = {}) {
   const names = from === "all" ? Object.keys(SOURCES) : from.split(","), bad = names.find((x) => !SOURCES[x]);
   if (bad) throw new Error(`No source called ${bad}. There are: ${Object.keys(SOURCES).join(", ")}, or all.`);
-  const got = await Promise.allSettled(names.map((s) => SOURCES[s].find(words2, n, { ...o, from: o.site })));
+  const got = await Promise.allSettled(names.map((s) => SOURCES[s].find(words3, n, { ...o, from: o.site })));
   if (from === "photos" && !got[0].value?.length) {
     try {
-      const more = await SOURCES.commons.find(words2, n, o);
+      const more = await SOURCES.commons.find(words3, n, o);
       if (more.length) return { found: more, failed: [] };
     } catch (e) {
       return { found: [], failed: [got[0].reason && `photos: ${got[0].reason.message}`, `commons: ${e.message}`].filter(Boolean) };
@@ -33392,7 +34380,7 @@ async function findPictures(words2, { from = "photos", n = 12, ...o } = {}) {
 }
 var HOME = ".antislop/pictures";
 var slug2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "picture";
-var list = (f3) => existsSync16(f3) ? JSON.parse(readFileSync15(f3, "utf8")) : [];
+var list = (f3) => existsSync17(f3) ? JSON.parse(readFileSync16(f3, "utf8")) : [];
 var bytes = async (url2, max = 4e7) => {
   const r = await fetch(url2, { headers: UA, signal: AbortSignal.timeout(9e4) });
   if (!r.ok) throw new Error(`${new URL(url2).host} answered ${r.status}`);
@@ -33402,9 +34390,9 @@ var bytes = async (url2, max = 4e7) => {
   if (b.length > max) throw new Error(`That picture is ${Math.round(b.length / 1e6)} MB.`);
   return { b, ext: /png/.test(type) ? "png" : /webp/.test(type) ? "webp" : /tiff/.test(type) ? "tif" : "jpg" };
 };
-async function searchPictures(words2, o = {}) {
-  const r = await findPictures(words2, o), name2 = slug2(`${words2}-${o.from || "photos"}`), dir = join9(HOME, name2);
-  mkdirSync8(dir, { recursive: true });
+async function searchPictures(words3, o = {}) {
+  const r = await findPictures(words3, o), name2 = slug2(`${words3}-${o.from || "photos"}`), dir = join9(HOME, name2);
+  mkdirSync9(dir, { recursive: true });
   const queue = r.found.map((x, i) => [x, i]);
   await Promise.all([1, 2, 3].map(async () => {
     while (queue.length) {
@@ -33412,18 +34400,18 @@ async function searchPictures(words2, o = {}) {
       try {
         const { b, ext } = await bytes(x.small);
         x.file = `${i + 1}.${ext}`;
-        writeFileSync7(join9(dir, x.file), b);
+        writeFileSync8(join9(dir, x.file), b);
       } catch {
       }
     }
   }));
-  const found = r.found.filter((x) => x.file), esc4 = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  writeFileSync7(join9(dir, "found.json"), JSON.stringify(found, null, 1));
-  writeFileSync7(join9(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc4(words2)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc4(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
+  const found = r.found.filter((x) => x.file), esc5 = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  writeFileSync8(join9(dir, "found.json"), JSON.stringify(found, null, 1));
+  writeFileSync8(join9(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc5(words3)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc5(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
   return { dir, found, failed: r.failed };
 }
 async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
-  const sets = folder ? [folder] : existsSync16(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join9(HOME, d)) : [], all3 = sets.flatMap((d) => list(join9(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
+  const sets = folder ? [folder] : existsSync17(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join9(HOME, d)) : [], all3 = sets.flatMap((d) => list(join9(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
   if (!x) throw new Error(`Nothing called ${which} in the last searches. Search first: antislop pictures "mountain lake"`);
   let got, why;
   for (const u of [x.large, x.full].filter(Boolean)) try {
@@ -33434,16 +34422,16 @@ async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
   }
   if (!got) throw new Error(`Could not fetch it (${why}). Its page: ${x.page}`);
   const name2 = `${slug2(as || x.title)}.${got.ext}`;
-  mkdirSync8(to, { recursive: true });
-  writeFileSync7(join9(to, name2), got.b);
+  mkdirSync9(to, { recursive: true });
+  writeFileSync8(join9(to, name2), got.b);
   const f3 = join9(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name2);
   credits.push({ file: name2, title: x.title, by: x.by, licence: x.licence, page: x.page, from: x.from });
-  writeFileSync7(f3, `${JSON.stringify(credits, null, 2)}
+  writeFileSync8(f3, `${JSON.stringify(credits, null, 2)}
 `);
   return { ...x, file: join9(to, name2), size: got.b.length };
 }
 async function cutPicture(file, { to } = {}) {
-  if (!existsSync16(file)) throw new Error(`No file at ${file}`);
+  if (!existsSync17(file)) throw new Error(`No file at ${file}`);
   const { spawnSync } = await import("node:child_process"), out = to || file.replace(/\.\w+$/, "-cut.png"), args = ["i", "-m", "birefnet-general-lite", file, out];
   if (file.startsWith("-") || out.startsWith("-")) throw new Error("A file name cannot start with a dash.");
   for (const [cmd, pre] of [["rembg", []], ["uvx", ["--from", "rembg[cpu,cli]", "rembg"]]]) {
@@ -33454,30 +34442,30 @@ async function cutPicture(file, { to } = {}) {
   }
   throw new Error('Cutting needs rembg (MIT), which is not here. Install it with: pip install "rembg[cpu,cli]"   The first cut also fetches its model, about 220 MB. A plain sky or a plain wall can be keyed out with an SVG mask instead.');
 }
-var picturesText = (r, words2) => [r.found.length ? `${r.found.length} for \u201C${words2}\u201D, all free to use. Look at them before choosing: ${join9(r.dir, "sheet.html")}` : `Nothing for \u201C${words2}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
+var picturesText = (r, words3) => [r.found.length ? `${r.found.length} for \u201C${words3}\u201D, all free to use. Look at them before choosing: ${join9(r.dir, "sheet.html")}` : `Nothing for \u201C${words3}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
      antislop pictures take ${x.id} --as <name>`), ...r.failed.length ? ["", ...r.failed.map((f3) => `Not answered: ${f3}${/429/.test(f3) ? " (too many questions in a minute; wait and ask again)" : ""}`)] : []].join("\n");
 
 // mcp/stdio.mjs
 init_houses();
 var project = {
   brief: () => readBrief(),
-  ask(answers, about) {
+  ask(answers, about2) {
     if (!answers) {
       let page = "";
       try {
-        mkdirSync9(".antislop", { recursive: true });
-        writeFileSync8(".antislop/ask.html", askPage(readBrief()));
+        mkdirSync10(".antislop", { recursive: true });
+        writeFileSync9(".antislop/ask.html", askPage(readBrief()));
         page = resolve9(".antislop/ask.html");
       } catch {
       }
-      return askQuestions(readBrief(), about).replace(/ Easier for them:.*$/m, page ? ` Easier for them: open ${page}, where every look is drawn to click on; they paste back the text it copies.` : "").replaceAll("antislop ask save", "antislop_ask with answers:").replace("antislop like <site> --for <what they like in it>", "antislop_like");
+      return askQuestions(readBrief(), about2).replace(/ Easier for them:.*$/m, page ? ` Easier for them: open ${page}, where every look is drawn to click on; they paste back the text it copies.` : "").replaceAll("antislop ask save", "antislop_ask with answers:").replace("antislop like <site> --for <what they like in it>", "antislop_like");
     }
     const { brief, notes: notes2 } = saveBrief(parseAnswers(answers)), left = missing(brief);
     return [briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : "Kept. Next: research, then antislop_direct."].join("\n\n");
   },
   async checkup({ target, pages, mine, as }) {
-    const c = readConfig(), r = await checkup(target, { pages, mine, as, allow: c.allow, limits: c.limit }), dir = resolve9(".antislop/checkup/pictures"), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f3) => existsSync17(join10(dir, f3)) && statSync3(join10(dir, f3)).size < 9e5);
-    return { content: [...pics.slice(0, 4).map((f3) => ({ type: "image", data: readFileSync16(join10(dir, f3)).toString("base64"), mimeType: "image/jpeg" })), { type: "text", text: checkupText(r) }] };
+    const c = readConfig(), r = await checkup(target, { pages, mine, as, allow: c.allow, limits: c.limit }), dir = resolve9(".antislop/checkup/pictures"), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f3) => existsSync18(join10(dir, f3)) && statSync3(join10(dir, f3)).size < 9e5);
+    return { content: [...pics.slice(0, 4).map((f3) => ({ type: "image", data: readFileSync17(join10(dir, f3)).toString("base64"), mimeType: "image/jpeg" })), { type: "text", text: checkupText(r) }] };
   },
   researchBrief: () => researchBrief(readResearch()),
   readLog: () => readLog(),
@@ -33494,37 +34482,37 @@ var project = {
     try {
       const r = await look(target, { out, allow: c.allow, plain: plain3 });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync16(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync17(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
     }
   },
   keep: async (page) => keepText(await keep(page)).replace(/antislop kept (.*) --asked "(.*)"$/, "antislop_keep again with page $1, after: true, and asked: $2"),
-  kept: async (page, asked, words2) => {
-    const r = await kept2(page, { asked, words: words2 });
+  kept: async (page, asked, words3) => {
+    const r = await kept3(page, { asked, words: words3 });
     return keptText(r).replaceAll("--asked", "asked");
   },
   design: designHere,
   match: async (page, file) => matchText(await match(page, file)),
   worn: () => worn2(readLikes()),
-  async like({ what, take, why }) {
+  async like({ what, take: take2, why }) {
     if (!what) {
       const l = readLikes();
       return { content: [{ type: "text", text: l.length ? likeText(l) : askText(null) }] };
     }
-    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync16(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
+    const e = await addLike(what, { parts: take2, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync17(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
     return { content: [...pics, { type: "text", text: [likeText([e]), ...e.notes].join("\n\n") }] };
   },
-  async pictures({ words: words2, from, take, as, cut }) {
+  async pictures({ words: words3, from, take: take2, as, cut: cut2 }) {
     const say = (t2, pics = []) => ({ content: [...pics.map((d) => ({ type: "image", data: d, mimeType: "image/png" })), { type: "text", text: t2 }] });
-    if (take) {
-      const r2 = await takePicture(take, { as });
+    if (take2) {
+      const r2 = await takePicture(take2, { as });
       return say(`Saved ${r2.file}, with its credit in credits.json beside it: \u201C${r2.title}\u201D, ${r2.by}, ${r2.licence}.`);
     }
-    if (cut) return say(`Cut: ${await cutPicture(cut)}. Look at its edge over the colour it will stand on.`);
-    if (!words2) return say("Give one to three plain words for what to find.");
-    const r = await searchPictures(words2, { from });
+    if (cut2) return say(`Cut: ${await cutPicture(cut2)}. Look at its edge over the colour it will stand on.`);
+    if (!words3) return say("Give one to three plain words for what to find.");
+    const r = await searchPictures(words3, { from });
     let pic3 = [];
     if (r.found.length) try {
       const { chromium } = await findPlaywright(), b = await chromium.launch();
@@ -33537,13 +34525,13 @@ var project = {
       }
     } catch {
     }
-    return say(picturesText(r, words2).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic3);
+    return say(picturesText(r, words3).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic3);
   },
   async adopt(target, save2) {
     const h = await adopt(target, { name: save2 });
     if (save2) {
-      mkdirSync9(".antislop/houses", { recursive: true });
-      writeFileSync8(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
+      mkdirSync10(".antislop/houses", { recursive: true });
+      writeFileSync9(`.antislop/houses/${h.id}.json`, `${JSON.stringify(h, null, 2)}
 `);
     }
     return `${houseText(h)}
@@ -33554,12 +34542,12 @@ ${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion 
   async stress(target) {
     return stressText(await stress(target));
   },
-  async picture(html) {
+  async picture(html2) {
     const { chromium } = await findPlaywright();
     const b = await chromium.launch();
     try {
       const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
-      await p.setContent(html, { waitUntil: "networkidle" });
+      await p.setContent(html2, { waitUntil: "networkidle" });
       await p.waitForSelector("html[data-fitted]", { timeout: 5e3 }).catch(() => {
       });
       return (await p.screenshot({ fullPage: true })).toString("base64");
@@ -33568,13 +34556,13 @@ ${JSON.stringify({ light: h.light, dark: h.dark, text: h.text, motion: h.motion 
     }
   }
 };
-var start2 = () => {
+var start3 = () => {
   serveStdio(() => createServer({ local: true, project }));
   console.error("anti-slop-design-pro: MCP server on stdio");
 };
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath4(import.meta.url)) start2();
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath4(import.meta.url)) start3();
 export {
-  start2 as start
+  start3 as start
 };
 /*! Bundled license information:
 

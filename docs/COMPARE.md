@@ -1,6 +1,6 @@
 # Held against the other kits
 
-December 2026. We read the open kits people install for the same job, listed where each is better, and let four of them build the same three pages as ours for judges who did not know whose was whose.
+December 2026. The marks out of ten are in [SCORECARD.md](SCORECARD.md). We read the open kits people install for the same job, listed where each is better, and let four of them build the same three pages as ours for judges who did not know whose was whose.
 
 ## The blind test
 
@@ -31,7 +31,7 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 ![The landing page, five times](img/compare-a.jpg)
 ![The working screen, five times](img/compare-c.jpg)
 
-**What it does not show.** The judges are AI agents, not people. We ran it ourselves, and wrote the briefs. Three pages are few, and a place more or less is noise. The builder without a kit did well: a strong model needs less help than it did, and a kit earns its place only where it adds something. Impeccable is not in the test, because we only read it and ran nothing of it. Everything needed to run it again, or against us, is in [eval/blind](../eval/blind/).
+**What it does not show.** The judges are AI agents, not people. We ran it ourselves, and wrote the briefs. Three pages are few, and a place more or less is noise. The builder without a kit did well: a strong model needs less help than it did, and a kit earns its place only where it adds something. Impeccable is not in this test. Its detector we did run, against forty hidden faults in each of two websites: [SCORECARD.md](SCORECARD.md). Everything needed to run it again, or against us, is in [eval/blind](../eval/blind/).
 
 **What ours was marked down for, and what we did.**
 
@@ -53,14 +53,14 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 | | A table of which chart for which data | `references/charts.md` |
 | | A readme in 13 languages | A start page in sixteen, the rest in English |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Findings as SARIF and as notes on the changed line | `lint --as sarif`, `--as github`, `--since main` |
-| | A check after each edit in seven tools | Claude Code and Codex. **Still behind** |
+| | A check after each edit in six tools (taste-skill: three) | Claude Code and Codex. **Still behind** |
 | | Picking a part in the running app and trying versions of it | **Not here** |
 | [hallmark](https://github.com/Nutlope/hallmark) | A reviewer who did not build it; tokens for Tailwind, shadcn and DTCG | `references/critique.md`; `antislop tokens` |
 | | A test anyone can run | [eval/blind](../eval/blind/) |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | Tools for your own photographs; a changelog; releases | `antislop pictures frame shop.jpg`: how it is cut on phone and computer, where words can stand, how dark it has to be there. Changelog yes. **No releases yet** |
 | [oil](https://github.com/oil-oil/oil-ui) | Several real versions side by side with the page you have today | `antislop compare` |
 | [ui-craft](https://github.com/educlopez/ui-craft) | A score, and only the new findings | `--since`. No single score: a number invites chasing it |
-| [gesso](https://github.com/Gesso-Build/skills), [unprompted](https://github.com/mocasus/unprompted) | Mending faults by itself | **Not here**, on purpose for now: most of our faults need a decision |
+| [gesso](https://github.com/Gesso-Build/skills), [unprompted](https://github.com/mocasus/unprompted) | Mending faults by itself | `antislop fix` mends what has only one right answer, and shows every line first. The rest needs a decision |
 | [apple-design-skill](https://github.com/dickwu/apple-design-skill) | Apple's guidelines, page by page | One chapter in our words, twelve SwiftUI apps and 106 native parts to look at |
 
 ## What we found nowhere else
@@ -68,8 +68,8 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 From reading files and readmes, so something may have escaped us.
 
 - `ask` shows one screen drawn in every look, to press; the answers bind every later step, and the finished site is held against them.
-- `checkup` uses every component of a finished site at two sizes, fills in and sends its forms, and reports with pictures.
-- 1,006 parts with no dependencies, each opened, pressed and tabbed through in a browser before it was let in.
+- `checkup` uses a whole finished site as a visitor would, walks a booking to its last step, does the sums again, and reports with pictures. (taste-skill also tabs through a page, sends its forms and crops a picture of each fault, one page at a time.)
+- 1,006 parts with no dependencies, each opened, pressed and tabbed through in a browser before it was let in, and each to be had for React, Vue, Svelte, Solid, Astro or as a custom element. (taste-skill has 339 finished sections and some hundred smaller pieces, as plain HTML.)
 - 330 trades with the sites worth studying in each, from the whole world and from India.
 - Native iPhone apps and parts, photographed on a simulated iPhone.
 - Two meters: one for the look of a machine, one for the costume put on to hide it.

@@ -79,3 +79,12 @@ test('keep: quiet when only the asked-for part changed, loud when something brok
   writeFileSync(f, page.replace('900', '950').replace('padding:12px', 'padding:12px;border-radius:20px').replace("getElementById('h')", "getElementById('t')")); const bad = await kept(f, { cwd, asked: '#prices' });
   assert.match(bad.broken[0].text, /did something when pressed, and now does nothing/); assert.equal(bad.looks[0].what, 'corners'); assert.match(keptText(bad), /Nobody asked/);
 });
+
+test('a switch that stands apart from its words: its own ring counts, and no ring at all is still found', { skip }, async () => {
+  const says = (r) => /focus|keyboard/i.test(JSON.stringify(r.findings)); const [good, blind] = await Promise.all([look(`${fx('switch')}`), look(`${fx('switch')}?blind`)]);
+  assert.ok(!says(good), JSON.stringify(good.findings)); assert.ok(says(blind));
+});
+
+test('a button that lies under the bar at the bottom of the screen is judged on its own ground', { skip }, async () => {
+  const bad = (await look(fx('bar'))).findings.filter((f) => f.id === 'low-contrast'); assert.deepEqual(bad.map((f) => f.sample), []);
+});
