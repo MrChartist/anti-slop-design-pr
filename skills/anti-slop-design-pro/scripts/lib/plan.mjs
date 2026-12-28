@@ -12,13 +12,15 @@ const strip = (t) => t.replace(/<!--[\s\S]*?-->/g, '');
 /** { subject, idea, tokens, parts: [{ name, title, says, does, looks, part, states, file, state }] }, or null when there is no outline. */
 export function readPlan(cwd = process.cwd()) {
   if (!existsSync(at(cwd))) return null;
-  const p = { subject: '', idea: '', tokens: '', parts: [] }; let now = null;
+  const p = { subject: '', idea: '', tokens: '', notes: '', parts: [] }; let now = null;
   for (const l of strip(readFileSync(at(cwd), 'utf8')).split(/\r?\n/)) {
     const top = /^#\s+(?:Outline:\s*)?(.+)$/.exec(l), head = /^##\s+(\S+)\s*(.*)$/.exec(l), line = /^([a-z]+):\s*(.*)$/i.exec(l);
     if (top) p.subject = top[1].trim();
     else if (head) p.parts.push(now = { name: head[1].toLowerCase(), title: head[2].trim() });
     else if (line && !now && ['idea', 'tokens'].includes(line[1].toLowerCase())) p[line[1].toLowerCase()] = line[2].trim();
     else if (line && now && KEYS.includes(line[1].toLowerCase())) now[line[1].toLowerCase()] = line[2].trim();
+    else if (l.trim() && !now) p.notes += `${l.trim()}\n`; // what the chief wants every builder to know
+    else if (l.trim() && now) now.more = `${now.more || ''}${l.trim()}\n`;
   }
   for (const s of p.parts) { s.file ||= `src/${s.name}.html`; const f = join(cwd, s.file); s.built = existsSync(f) && readFileSync(f, 'utf8').trim().length > 0; }
   return p;
@@ -48,6 +50,8 @@ export function startPlan(subject, pages, kind, cwd = process.cwd()) {
 
 idea:
 tokens: .antislop/tokens.css
+
+<!-- Here, as plain lines and not inside a comment: what every builder must know. What each colour means, the sums and names already shared, the example data used everywhere, what the client has not supplied. Every brief repeats it. -->
 
 <!-- One heading for each section, named page/place: home/prices. The name is also its file, src/home/prices.html (or say “file: src/components/Prices.tsx”).
 says    the facts, in the order a stranger needs them, only true ones
@@ -98,13 +102,13 @@ export function giveText(p, what, { subject = p?.subject, brief = '', cwd = proc
   if (!p) throw new Error(planText(null));
   if (a === 'check') return `You use the site, you do not change it. ${p.subject}.\n\n1. Run: antislop checkup <folder or address> --out .antislop/checkup\n2. Go through what it lists. Open the picture of each. Is it really wrong for a visitor? Some alarms are false.\n3. Then use each page once yourself, as somebody who came for this: ${p.parts.filter((s) => s.does).map((s) => s.does).slice(0, 5).join('; ') || 'the main thing of each page'}. At phone size too.\n\nWrite .antislop/checked.md, worst first, at most 25 lines: section name, what happens, what should. False alarms in one line at the end.\nThe sections: ${p.parts.map((s) => s.name).join(', ')}.\nAnswer with the three worst, in one line each.`;
   if (a === 'read') return `Words for a reader who has never seen this page: references/critique.md, “If a second reader is available”. Give them the address, the brief and nothing of your reasoning. A strong model, once. A second reader only if a mark is 7 or lower and you have mended what caused it.`;
-  const mine = b ? p.parts.filter((s) => s.name === `${a}/${b}`) : p.parts.filter((s) => s.name.startsWith(`${a}/`));
+  const first = pagesOf(p)[0] === a, whole = p.parts.filter((s) => s.name.startsWith(`${a}/`) || (first && s.name.startsWith('all/'))), mine = b ? p.parts.filter((s) => s.name === `${a}/${b}`) : whole.filter((s) => !s.built).length ? whole.filter((s) => !s.built) : whole; // a page: what is still open of it, and with the first page what stands on all of them
   if (!mine.length) throw new Error(`Nothing in the outline is called “${what}”. There are: ${p.parts.map((s) => s.name).join(', ')}.`);
   const all = components(), tokens = p.tokens && existsSync(join(cwd, p.tokens)) ? [...new Set([...readFileSync(join(cwd, p.tokens), 'utf8').matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))] : [];
-  const slice = (s) => [`${s.name}  ${s.title}`, ...['says', 'does', 'looks', 'states'].filter((k) => s[k]).map((k) => `  ${k.padEnd(7)}${s[k]}`), ...(s.part || '').split(/[,\s]+/).map((id) => all.find((c) => c.id === id)).filter(Boolean).map((c) => `  start  from antislop component ${c.id} (${c.title}). Keep its behaviour and keys; the content and the arrangement are yours`), `  file   ${s.file}`].join('\n');
+  const slice = (s) => [`${s.name}  ${s.title}`, ...['says', 'does', 'looks', 'states'].filter((k) => s[k]).map((k) => `  ${k.padEnd(7)}${s[k]}`), ...(s.more ? s.more.trim().split('\n').map((l) => `  ${l}`) : []), ...(s.part || '').split(/[,\s]+/).map((id) => all.find((c) => c.id === id)).filter(Boolean).map((c) => `  start  from antislop component ${c.id} (${c.title}). Keep its behaviour and keys; the content and the arrangement are yours`), `  file   ${s.file}`].join('\n');
   const near = p.parts.filter((s) => !mine.includes(s) && (s.name.startsWith('all/') || s.name.startsWith(`${a}/`)));
-  return [`You build ${mine.length > 1 ? `these ${mine.length} sections, one after the other` : 'this one section'} of: ${p.subject}.`, p.idea && `The idea of the whole: ${p.idea}`, '', mine.map(slice).join('\n\n'), '',
-    near.length ? `Beside it, built by others, so do not repeat them: ${near.map((s) => `${s.name} (${s.title || s.says})`).join('; ')}.` : '',
+  return [`You build ${mine.length > 1 ? `these ${mine.length} sections, one after the other` : 'this one section'} of: ${p.subject}.`, p.idea && `The idea of the whole: ${p.idea}`, p.notes && `\nFrom the chief:\n${p.notes.trim()}`, '', mine.map(slice).join('\n\n'), '',
+    near.length ? `Beside it, not yours, so do not repeat or change them: ${near.map((s) => `${s.name} (${s.title || s.says})`).join('; ')}.` : '',
     tokens.length ? `Tokens in ${p.tokens}: ${tokens.slice(0, 70).join(' ')}` : `No tokens yet${p.tokens ? ` in ${p.tokens}` : ''}: antislop direct … --css 1 > ${p.tokens || '.antislop/tokens.css'} comes first.`, FLOOR,
     mine.some((s) => /\.html$/.test(s.file)) ? 'An .html section file holds <style>, then the markup in one <section>, then <script> if it needs one. No <html> or <head>: antislop plan join puts the page together.' : '',
     `Write only ${mine.length > 1 ? 'these files' : 'this file'}. Run antislop lint on ${mine.length > 1 ? 'them' : 'it'}, look at it once at 1440 and once at 390, mend, stop.`, 'Answer in five lines or fewer: what you built, what was missing, what you doubt. No code.'].filter((l) => l !== false && l != null).join('\n').replace(/\n{3,}/g, '\n\n');

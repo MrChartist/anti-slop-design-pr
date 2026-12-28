@@ -43,7 +43,8 @@ test('an outline names every section by its place, and says what is wrong with i
 test('a worker gets its own slice, whole and short', () => {
   const d = folder(); put(d, '.antislop/outline.md', OUT); put(d, '.antislop/tokens.css', ':root{--paper:#fff;--ink:#111}'); const p = readPlan(d), one = giveText(p, 'home/first', { cwd: d });
   assert.match(one, /full groom £38 to £78/); assert.match(one, /antislop component tabs/); assert.match(one, /--paper --ink/); assert.match(one, /home\/hours/); assert.doesNotMatch(one, /8:30 to 17:30/); assert.ok(one.length < 3000, String(one.length));
-  assert.match(giveText(p, 'home', { cwd: d }), /these 2 sections[\s\S]*8:30 to 17:30/); assert.throws(() => giveText(p, 'home/prices', { cwd: d }), /Nothing in the outline/);
+  assert.match(giveText(p, 'home', { cwd: d }), /these 4 sections[\s\S]*8:30 to 17:30/); assert.throws(() => giveText(p, 'home/prices', { cwd: d }), /Nothing in the outline/);
+  put(d, 'src/home/first.html', '<section>built</section>'); put(d, '.antislop/outline.md', OUT.replace('## all/nav', 'Sums live in Shop.sum().\n\n## all/nav')); const rest = giveText(readPlan(d), 'home', { cwd: d }); assert.match(rest, /these 3 sections/); assert.match(rest, /From the chief:\nSums live in Shop\.sum\(\)/); assert.match(rest, /not yours[^\n]*home\/first/);
   for (const k of ['users', 'sites', 'facts', 'pictures']) { const t = giveText(null, `research/${k}`, { subject: 'a bakery' }); assert.match(t, /At most 30 lines/); assert.ok(t.length < 1800); }
   assert.match(giveText(p, 'check', { cwd: d }), /checked\.md/);
 });
