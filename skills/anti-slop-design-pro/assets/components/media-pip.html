@@ -1,0 +1,74 @@
+<!--
+id: media-pip
+title: A film that comes along while you read
+use: an article, a recipe or a lesson with one film in it: watch and read at the same time
+not: a film nobody asked for; it only follows once it is playing
+motion: scrolled past, the film lifts out of the page and shrinks to a corner on a spring; thrown, it glides to the nearest corner with the speed of the hand, and thrown at a side it waits behind the edge with a handle showing
+keys: Tab to the window, arrows send it from corner to corner, Escape puts it back in the page, Space stops and plays
+picture: any still with water in it; the film is made from it while you watch, so there is no video file
+-->
+<style>
+.c-media-pip{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-media-pip .k{--p:clamp(20px,5cqi,56px);position:relative;isolation:isolate;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--surface) calc(l - .01) c h);box-shadow:var(--plate-edge)}
+.c-media-pip .r{position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:auto;outline:none}
+.c-media-pip .r:focus-visible{box-shadow:inset 0 0 0 3px var(--accent);border-radius:inherit}
+.c-media-pip .d{height:25rem;margin:12px;border-radius:calc(var(--r-l) - 12px);corner-shape:var(--corner);display:grid;place-items:center;font-weight:600;font-size:var(--text-2);color:var(--muted)}
+.c-media-pip .out .d{background:var(--well);box-shadow:var(--well-edge)}
+.c-media-pip .k:not(.out) .v{corner-shape:var(--corner)}
+.c-media-pip .d button{all:unset;box-sizing:border-box;display:grid;place-items:center;height:48px;padding:0 22px;cursor:pointer;color:var(--ink);border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge)}.c-media-pip .d button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-media-pip .x{padding:clamp(28px,5cqi,52px) var(--p) 9rem}
+.c-media-pip h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,6.75rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-media-pip .x p{margin:1.4em 0 0;max-width:36rem;font-size:clamp(1.125rem,2cqi,1.3125rem);line-height:1.55;text-wrap:pretty}.c-media-pip .x p:last-child{font-size:var(--text-2);color:var(--muted)}
+.c-media-pip .v{position:absolute;left:0;top:0;overflow:hidden;background:#000;color:#fff;transform-origin:0 0;border-radius:var(--rad,28px);outline-offset:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+.c-media-pip .v:focus-visible{outline:3px solid var(--accent)}
+.c-media-pip .out .v{cursor:grab;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.2),0 34px 60px -14px rgb(0 0 0/.6)}.c-media-pip .out .v:active{cursor:grabbing}
+.c-media-pip canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-media-pip .v::after{content:"";corner-shape:inherit;position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22),inset 0 1.5px 1px -.5px rgb(255 255 255/.6);background:linear-gradient(#0000 60%,rgb(0 0 0/.42))}
+.c-media-pip .c{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:14px;transition:opacity .25s}
+.c-media-pip .c button,.c-media-pip .h{all:unset;box-sizing:border-box;display:grid;place-items:center;flex:none;width:48px;height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}
+.c-media-pip .c button:active{scale:.93}.c-media-pip :is(.c button,.h):focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-media-pip .k:not(.out) .play{width:84px;height:84px;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86));box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 18px 30px -12px rgb(0 0 0/.6);-webkit-backdrop-filter:none;backdrop-filter:none}.c-media-pip .k:not(.out) .c{padding:clamp(16px,3cqi,28px);gap:20px}
+.c-media-pip svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.c-media-pip .play svg{fill:currentColor}.c-media-pip .k:not(.out) .play svg{width:34px;height:34px}
+.c-media-pip .c p{margin:0;flex:1;min-width:0;font-weight:600;font-size:clamp(1rem,1.8cqi,1.25rem);line-height:1.3}.c-media-pip .c small{display:block;font-weight:500;font-size:var(--text-1);font-variant-numeric:tabular-nums}.c-media-pip .out .c p{font-size:0}.c-media-pip .out .c small{font-size:var(--text-1)}
+.c-media-pip .k:not(.out) .in{display:none}
+.c-media-pip .l{position:absolute;z-index:1;left:0;right:0;bottom:0;height:4px;background:rgb(255 255 255/.25)}.c-media-pip .l i{display:block;height:100%;background:#fff;transform:scaleX(var(--t,0));transform-origin:0 50%}
+.c-media-pip .h{position:absolute;z-index:2;top:50%;margin-top:-40px;width:44px;height:80px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;border-radius:16px}.c-media-pip .away .h{opacity:1;visibility:visible}.c-media-pip .away .c{opacity:0;visibility:hidden}.c-media-pip .h.R{left:6px}.c-media-pip .h.L{right:6px}.c-media-pip .h.L svg{rotate:180deg}
+.c-media-pip .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){.c-media-pip .d{height:18rem}.c-media-pip .k:not(.out) .play{width:68px;height:68px}}
+@media (forced-colors:active){.c-media-pip .v,.c-media-pip button{border:1px solid}}
+@media (prefers-reduced-motion:reduce){.c-media-pip :is(.c,.c button,.h){transition:none}}
+</style>
+<section class="c-media-pip" aria-label="An article with a film"><div class="k">
+  <div class="r" tabindex="0" role="region" aria-label="The article"><div class="d"><button type="button">Bring the film back here</button></div>
+    <div class="x"><h2>Before the wind gets up</h2><p>Lake Matheson lies in the forest near Fox Glacier, on the west coast of New Zealand's South Island. Come at first light. By the middle of the morning there is usually a breeze, and then it is only a lake.</p><p>The water is brown, close to black, from what the rain washes out of the forest floor. That is why it holds a picture so well: hardly any light comes back from the bottom to spoil it.</p><p>A path goes all the way round. Leave an hour and a half for it if you do not stop. You will stop.</p><p>Bring something warm to drink and stand still. When a duck lands, the mountains take a minute to come back.</p><p>The film is one photograph, Morning Fog at Lake Matheson by Jingwei Ke. The page moves the water in it, line by line. Nothing was filmed.</p></div></div>
+  <div class="v" tabindex="0" role="group" aria-label="The film"><canvas width="1120" height="630" role="img" aria-label="A still lake at dawn; snow mountains lie upside down in the moving water"></canvas>
+    <div class="c"><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><p>The lake at first light<small></small></p><button class="in" type="button" aria-label="Back into the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5H13M10.5 13.5 4 20M4 14.5V20h5.5"/></svg></button></div><div class="l"><i></i></div>
+    <button class="h R" type="button" aria-label="Pull the film out again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button></div>
+  <span class="sr" role="status"></span>
+</div></section>
+<script type="module">
+const LONG = 24, PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z', CORNER = ['top left', 'top right', 'bottom left', 'bottom right'];
+for (const s of document.querySelectorAll('.c-media-pip')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), r = $('.r'), d = $('.d'), v = $('.v'), c = $('canvas'), x = c.getContext('2d'), play = $('.play'), pull = $('.h'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), img = new Image(); img.src = 'pictures/place-7.webp';
+  let on = false, t = 0, out = false, corner = 3, side = 0, raf = 0, last = 0, held = null, B = null, V = [0, 0, 0, 0], sent = false;
+  /* The picture above the shore stands still. Below it every line of water slides a little sideways and up, further the nearer it is. */
+  const film = () => { if (!img.naturalWidth) return; const W = c.width, H = c.height, z = 1.02 + .05 * Math.sin(t / LONG * Math.PI), sw = 1180 / z, sh = sw * H / W, sx = (1180 - sw) / 2, sy = 118 + (1 - 1 / z) * 330, f = W / sw, shore = 430; x.drawImage(img, sx, sy, sw, sh, 0, 0, W, H); for (let y = Math.max(0, (shore - sy) * f); y < H; y += 3) { const q = (y / f + sy - shore) / 430, a = q * 9 * f, dx = Math.sin(q * 90 / (q + .35) - t * 2.1) * a + Math.sin(q * 41 + t * 1.3) * a * .6, up = Math.sin(q * 130 / (q + .4) - t * 2.6) * q * 7; x.drawImage(img, sx, Math.min(855, Math.max(shore, y / f + sy + up)), sw, 3.2 / f, dx, y, W, 3.2); if (q > .02) { const g = Math.max(0, Math.sin(q * 90 / (q + .35) - t * 2.1)) ** 6 * .06; if (g > .008) { x.fillStyle = `rgb(255 255 255/${g})`; x.fillRect(0, y, W, 2); } } } };
+  const dock = () => { const a = d.getBoundingClientRect(), b = k.getBoundingClientRect(); return [a.left - b.left, a.top - b.top, a.width, a.height]; };
+  const small = () => { const W = k.clientWidth, w = Math.min(340, W * .62), h = w * .62, m = W < 640 ? 12 : 22, X = [m, W - w - m][corner % 2], Y = [m, k.clientHeight - h - m][corner >> 1]; return [side ? side > 0 ? W - 56 : 56 - w : X, Y, w, h]; };
+  const paint = () => { const [X, Y, w, h] = B; v.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; v.style.width = `${w.toFixed(1)}px`; v.style.height = `${h.toFixed(1)}px`; const n = d.clientWidth, f = Math.max(0, Math.min(1, (w - 340) / Math.max(1, n - 340))); v.style.setProperty('--rad', out ? '24px' : `calc(24px + (var(--r-l) - 36px)*${f.toFixed(2)})`); };
+  const clock = () => { s.style.setProperty('--t', t / LONG); const m = `0:${String(Math.floor(t)).padStart(2, '0')} of 0:${LONG}`; if ($('small').textContent !== m) $('small').textContent = m; };
+  const step = (now) => { let dt = Math.min(.2, (now - last) / 1000 || .016); last = now; if (on) { t = (t + dt) % LONG; film(); clock(); } let still = true; const G = out ? small() : dock(); if (!held) { if (!out && !sent || calm.matches) { B = G; V = [0, 0, 0, 0]; } else { for (; dt > 0; dt -= .004) for (let i = 0; i < 4; i++) { V[i] += ((G[i] - B[i]) * 150 - V[i] * 21) * .004; B[i] += V[i] * .004; } still = G.every((g, i) => Math.abs(g - B[i]) + Math.abs(V[i]) < .5); if (still) { B = G; V = [0, 0, 0, 0]; sent = false; } } paint(); } raf = on || !still ? requestAnimationFrame(step) : 0; };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const say = (m) => { sr.textContent = m; }, tuck = (n) => { side = n; k.classList.toggle('away', !!n); pull.className = `h ${n < 0 ? 'L' : 'R'}`; };
+  const go = (o, m) => { if (o === out) return; out = o; sent = true; tuck(0); k.classList.toggle('out', o); d.firstChild.style.visibility = o ? '' : 'hidden'; say(m || (o ? `The film is in the ${CORNER[corner]} corner.` : 'The film is back in the page.')); run(); };
+  const back = () => { r.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); go(false); };
+  const set = (y) => { on = y; play.ariaLabel = y ? 'Stop' : 'Play'; play.querySelector('path').setAttribute('d', y ? STOP : PLAY); run(); };
+  play.onclick = () => set(!on); $('.in').onclick = () => { back(); play.focus({ preventScroll: true }); }; d.firstChild.onclick = back; pull.onclick = () => { tuck(0); sent = true; say(`The film is in the ${CORNER[corner]} corner.`); v.focus({ preventScroll: true }); run(); };
+  r.addEventListener('scroll', () => { const q = dock(), gone = q[1] + q[3] < q[3] * .3; if (gone && !out && on) go(true); else if (!gone && out && q[1] + q[3] > q[3] * .62) go(false); else if (!out) { if (!sent) { B = q; paint(); } else run(); } }, { passive: true });
+  v.addEventListener('keydown', (e) => { if (e.key === ' ' && e.target === v) { e.preventDefault(); return set(!on); } if (!out) return; if (e.key === 'Escape') { back(); return play.focus({ preventScroll: true }); } const g = { ArrowLeft: [2, 0], ArrowRight: [2, 1], ArrowUp: [1, 0], ArrowDown: [1, 1] }[e.key]; if (!g) return; e.preventDefault(); if (side) tuck(0); corner = g[0] === 2 ? (corner & 2) | g[1] : (corner & 1) | g[1] << 1; sent = true; say(`${CORNER[corner]}.`); run(); });
+  v.addEventListener('pointerdown', (e) => { if (e.button || !out || e.target.closest('.c button')) return; e.preventDefault(); if (!e.target.closest('.h')) v.focus({ preventScroll: true }); held = { x: e.clientX, y: e.clientY, X: B[0], Y: B[1], px: e.clientX, py: e.clientY, t: e.timeStamp, vx: 0, vy: 0, id: e.pointerId, far: 0 }; });
+  v.addEventListener('pointermove', (e) => { const h = held; if (!h) return; h.far = Math.max(h.far, Math.hypot(e.clientX - h.x, e.clientY - h.y)); if (h.far < 5) return; if (!v.hasPointerCapture(h.id)) v.setPointerCapture(h.id); const q = Math.max(1, e.timeStamp - h.t); h.vx = h.vx * .5 + (e.clientX - h.px) / q * 500; h.vy = h.vy * .5 + (e.clientY - h.py) / q * 500; h.px = e.clientX; h.py = e.clientY; h.t = e.timeStamp; B = [h.X + e.clientX - h.x, h.Y + e.clientY - h.y, B[2], B[3]]; paint(); });
+  const up = () => { const h = held; if (!h) return; held = null; if (h.far < 5) return run(); const W = k.clientWidth, cx = B[0] + B[2] / 2 + h.vx * .18, cy = B[1] + B[3] / 2 + h.vy * .18; corner = (cx > W / 2 ? 1 : 0) | (cy > k.clientHeight / 2 ? 2 : 0); const mid = B[0] + B[2] / 2 + h.vx * .06; tuck(mid > W - 24 ? 1 : mid < 24 ? -1 : 0); V = [h.vx, h.vy, 0, 0]; sent = true; say(side ? `The film waits behind the ${side > 0 ? 'right' : 'left'} edge.` : `${CORNER[corner]}.`); run(); }; v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  d.firstChild.style.visibility = 'hidden'; img.onload = film; clock(); new ResizeObserver(() => { B = out ? small() : dock(); paint(); }).observe(k);
+}
+</script>

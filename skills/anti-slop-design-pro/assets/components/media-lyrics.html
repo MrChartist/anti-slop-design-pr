@@ -1,0 +1,81 @@
+<!--
+id: media-lyrics
+title: Words of a song, as large as the room
+use: a song that people sing along to: a player on a big screen, a rehearsal, a karaoke night, a hymn on the wall
+not: a song whose words you may not show; or text that should be read in peace, which should not run away
+motion: the sung line glides to its place and comes into focus in half a second, the others fall back into a soft blur; every word lights as it is sung. Scroll by hand and all of it turns sharp until you let the song take over
+keys: Tab to the lines, up and down move between them, Enter sings from there, Space on the round button plays and stops
+picture: the light is one photograph, enlarged and blurred, so any cover works
+-->
+<style>
+.c-media-lyrics{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-media-lyrics .k{position:relative;isolation:isolate;overflow:hidden;height:min(44rem,max(38rem,64cqi));border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-media-lyrics .g{position:absolute;inset:-40%;z-index:-1;overflow:hidden}
+.c-media-lyrics .g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(44px) saturate(2.4) brightness(.62) contrast(1.15)}
+.c-media-lyrics .g img+img{inset:18% -10% -20% 24%;opacity:.7;-webkit-mask-image:radial-gradient(closest-side,#000 30%,#0000);mask-image:radial-gradient(closest-side,#000 30%,#0000)}
+.c-media-lyrics .g img{animation:c-media-lyrics-a 46s linear infinite paused}.c-media-lyrics .g img+img{animation:c-media-lyrics-b 31s ease-in-out infinite alternate paused}.c-media-lyrics .on .g img{animation-play-state:running}
+@keyframes c-media-lyrics-a{to{transform:rotate(360deg)}}@keyframes c-media-lyrics-b{to{transform:translate(-34%,-22%) scale(1.3)}}
+.c-media-lyrics .l{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;margin:0;padding:12rem clamp(22px,5cqi,64px) 24rem;list-style:none;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 66%,#0000 84%);mask-image:linear-gradient(#0000,#000 14%,#000 66%,#0000 84%)}
+.c-media-lyrics .l::-webkit-scrollbar{display:none}
+.c-media-lyrics .l button{all:unset;box-sizing:border-box;display:block;width:100%;padding:.13em 0 .15em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:var(--display-weight) clamp(2.625rem,8.4cqi,5.75rem)/1 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance;transform-origin:0 50%;opacity:var(--o,.5);filter:blur(var(--b,0px));scale:.94;transition:opacity .5s var(--ease-out),filter .5s var(--ease-out),scale .6s var(--spring)}
+.c-media-lyrics .l .now{scale:1;filter:none;opacity:1}
+.c-media-lyrics .l button span{transition:opacity .28s,translate .5s var(--spring);display:inline-block}
+.c-media-lyrics .on .l .now span:not(.y){opacity:.42;translate:0 .03em}
+.c-media-lyrics .free .l button{filter:none;opacity:.78}.c-media-lyrics .free .l .now{opacity:1}
+@media (hover:hover){.c-media-lyrics .l button:hover{opacity:1;filter:none}}
+.c-media-lyrics .l button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:18px;filter:none;opacity:1}
+.c-media-lyrics .bar{position:absolute;left:clamp(12px,2.4cqi,24px);right:clamp(12px,2.4cqi,24px);bottom:clamp(12px,2.4cqi,24px);display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:0 20px;padding:10px 26px 10px 10px;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-media-lyrics .play{all:unset;display:grid;place-items:center;width:64px;height:64px;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.86));box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 12px 22px -8px rgb(0 0 0/.5);transition:scale .35s var(--spring)}.c-media-lyrics .play:active{scale:.94}.c-media-lyrics .play:focus-visible,.c-media-lyrics .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-media-lyrics svg{width:28px;height:28px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.c-media-lyrics p{margin:0;font-weight:600;font-size:var(--text-2);line-height:1.3}.c-media-lyrics small{display:block;font-size:var(--text-1);font-weight:500;color:rgb(255 255 255/.86)}
+.c-media-lyrics .t{position:relative;height:44px}.c-media-lyrics .t i{position:absolute;inset:19px 0;border-radius:99px;overflow:hidden;background:rgb(255 255 255/.28);transition:inset .3s var(--spring)}.c-media-lyrics .t i::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--t,0));transform-origin:0 50%}.c-media-lyrics .t:hover i{inset:17px 0}
+.c-media-lyrics .t input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y}.c-media-lyrics .t:has(:focus-visible){outline:3px solid #fff;outline-offset:2px;border-radius:14px}
+.c-media-lyrics .n{font-variant-numeric:tabular-nums}
+.c-media-lyrics .back{all:unset;box-sizing:border-box;position:absolute;right:clamp(12px,2.4cqi,24px);bottom:calc(clamp(12px,2.4cqi,24px) + 98px);display:flex;align-items:center;height:46px;padding:0 20px;cursor:pointer;font-weight:600;font-size:var(--text-2);color:#000;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.92);box-shadow:0 14px 26px -10px rgb(0 0 0/.6);transition:opacity .25s,translate .45s var(--spring),visibility .25s}.c-media-lyrics .k:not(.free) .back{opacity:0;visibility:hidden;translate:0 16px}
+@container (max-width:39.99rem){.c-media-lyrics .bar{grid-template-columns:auto 1fr auto;gap:0 14px;padding-right:20px}.c-media-lyrics .t{grid-column:1/-1;margin:0 6px 0 12px;order:1}.c-media-lyrics .bar{border-radius:min(var(--r-m),38px);corner-shape:round}.c-media-lyrics .play{border-radius:99px}.c-media-lyrics .back{bottom:150px}.c-media-lyrics .l{padding-top:9rem}}
+@media (forced-colors:active){.c-media-lyrics .l .now{color:Highlight}.c-media-lyrics .t i{border:1px solid}.c-media-lyrics .t i::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-media-lyrics :is(button,.l button span,.t i,.back){transition:none}.c-media-lyrics .g img{animation:none!important}}
+</style>
+<section class="c-media-lyrics" aria-label="Nine Lights, the words"><div class="k">
+  <div class="g" aria-hidden="true"><img src="pictures/place-11.webp" alt=""><img src="pictures/place-11.webp" alt=""></div>
+  <ol class="l"></ol>
+  <button class="back" type="button">Back to the singing</button>
+  <div class="bar"><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><p>Nine Lights<small>A song made for this page</small></p><label class="t"><i></i><input type="range" min="0" max="48" step="1" value="0" aria-label="Place in the song"></label><p class="n">0:00</p></div>
+</div></section>
+<script type="module">
+// The words are ours. Each line: how many seconds it is sung for, the words, and one note for each word, in half steps above A.
+const SONG = [[6, 'Nine lights along the harbour wall', [0, 3, 7, 7, 10, 7]], [6, 'I count them when I cannot sleep', [7, 5, 3, 5, 7, 3, 0]], [6, 'One for every boat that is small', [0, 3, 7, 10, 12, 10, 7]], [6, 'One for what the tide will keep', [7, 10, 7, 5, 3, 2, 0]], [5, 'Turn around, turn around', [12, 15, 14, 10]], [6, 'The water knows the way to town', [10, 12, 10, 7, 5, 7, 3]], [6, 'Eight lights now, the ninth is you', [0, 3, 7, 7, 10, 12, 15]], [7, 'On the stairs in your wet shoes', [14, 12, 10, 7, 5, 3, 0]]], ROOT = [0, -4, -9, -2, -4, -9, -4, 0];
+const PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z';
+let from = 0; const LINES = SONG.map(([d, text, notes]) => { const w = text.split(' '), all = w.reduce((n, x) => n + x.length + 2, 0); let at = from; const words = w.map((x) => { const s = at; at += (d - .9) * (x.length + 2) / all; return s; }), l = { from, to: from + d, w, words, notes }; from += d; return l; }), LONG = from;
+for (const s of document.querySelectorAll('.c-media-lyrics')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), l = $('.l'), bar = $('.t input'), play = $('.play'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  l.innerHTML = LINES.map((x) => `<li><button type="button" tabindex="-1">${x.w.map((w) => `<span>${w}</span>`).join(' ')}</button></li>`).join('');
+  const rows = [...l.querySelectorAll('button')], spans = rows.map((r) => [...r.children]);
+  let on = false, pos = 0, began = 0, raf = 0, last = 0, now = -1, y = 0, vy = 0, note = 0, ctx, out, hush = 0;
+  const at = () => on ? Math.min(LONG, pos + (performance.now() - began) / 1000) : pos, goal = () => { const r = rows[now].parentNode; return Math.max(0, r.offsetTop + r.offsetHeight / 2 - k.clientHeight * .36); };
+  const NOTES = LINES.flatMap((x, i) => x.words.map((t, j) => [t, 220 * 2 ** (x.notes[j] / 12), (x.words[j + 1] ?? x.to - .5) - t, 0]).concat([[x.from, 110 * 2 ** (ROOT[i] / 12), x.to - x.from, 1]])).sort((a, b) => a[0] - b[0]);
+  /* A soft voice: two waves a hair apart, opened by a filter. Under it, one held chord to a line. */
+  const sing = (f, when, d, low) => { const g = ctx.createGain(), q = ctx.createBiquadFilter(); q.type = 'lowpass'; q.frequency.value = low ? 420 : f * 3.2; g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(low ? .09 : .13, when + (low ? .5 : .06)); g.gain.setTargetAtTime(0, when + d * .8, low ? .5 : .14); q.connect(g).connect(out); for (const m of low ? [1, 1.498, 2, 2.996] : [.998, 1.003]) { const o = ctx.createOscillator(); o.type = low ? 'sawtooth' : 'triangle'; o.frequency.value = f * m; o.connect(q); o.start(when); o.stop(when + d + 1.6); } };
+  const mark = (t) => {
+    const i = Math.max(0, LINES.findIndex((x) => t < x.to));
+    if (i !== now) { now = i; rows.forEach((r, j) => { const d = Math.abs(j - i); r.classList.toggle('now', !d); r.tabIndex = d ? -1 : 0; r.setAttribute('aria-current', d ? 'false' : 'true'); r.style.setProperty('--b', `${Math.min(9, d * 2.6)}px`); r.style.setProperty('--o', Math.max(.34, .66 - d * .1)); }); run(); }
+    spans[i].forEach((e, j) => e.classList.toggle('y', t >= LINES[i].words[j] - .05));
+    s.style.setProperty('--t', t / LONG); bar.value = t; const m = `0:${String(Math.floor(t)).padStart(2, '0')}`; bar.setAttribute('aria-valuetext', `${m}, ${LINES[i].w.join(' ')}`); $('.n').textContent = m;
+  };
+  const step = (t) => {
+    let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; const n = at(); if (on) { mark(n); while (ctx && note < NOTES.length && NOTES[note][0] < n + .25) { const [a, f, d, low] = NOTES[note++]; if (a >= n - .05) sing(f, ctx.currentTime + Math.max(0, a - n), d, low); } if (n >= LONG) { set(false); pos = 0; note = 0; mark(0); } }
+    let still = true; if (!k.classList.contains('free')) { const g = goal(); if (calm.matches) y = g; for (; dt > 0; dt -= .004) { vy += ((g - y) * 60 - vy * 15) * .004; y += vy * .004; } still = Math.abs(g - y) + Math.abs(vy) < .4; if (still) { y = g; vy = 0; } l.scrollTop = y; }
+    raf = on || !still ? requestAnimationFrame(step) : 0;
+  };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = (v) => { pos = at(); on = v; began = performance.now(); note = NOTES.findIndex((x) => x[0] >= pos - .02); if (note < 0) note = NOTES.length; k.classList.toggle('on', v); play.ariaLabel = v ? 'Stop' : 'Play'; play.querySelector('path').setAttribute('d', v ? STOP : PLAY); if (v) try { if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = .8; const d = ctx.createDelay(1), f = ctx.createGain(); d.delayTime.value = .29; f.gain.value = .3; out.connect(ctx.destination); out.connect(d); d.connect(f).connect(d); f.connect(ctx.destination); } ctx.resume(); } catch { /* no sound here: the words still run */ } else ctx?.suspend(); run(); };
+  const jump = (t) => { on = false; pos = t; mark(t); follow(); }, follow = () => { clearTimeout(hush); if (k.classList.contains('free')) { y = l.scrollTop; vy = 0; k.classList.remove('free'); } run(); };
+  play.onclick = () => { follow(); set(!on); };
+  rows.forEach((r, i) => { r.onclick = () => { jump(LINES[i].from); set(true); }; });
+  l.addEventListener('keydown', (e) => { const i = rows.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d === undefined || i < 0) return; e.preventDefault(); const r = rows[Math.max(0, Math.min(rows.length - 1, i + d))]; free(); r.focus({ preventScroll: true }); r.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); });
+  const free = () => { k.classList.add('free'); clearTimeout(hush); hush = setTimeout(follow, 6000); };
+  l.addEventListener('wheel', free, { passive: true }); l.addEventListener('touchmove', free, { passive: true }); $('.back').onclick = follow;
+  bar.addEventListener('input', () => { const v = on; jump(+bar.value); if (v) set(true); });
+  mark(0); y = goal(); l.scrollTop = y; new ResizeObserver(() => { if (!k.classList.contains('free')) { y = goal(); l.scrollTop = y; } }).observe(k); document.fonts?.ready.then(() => { y = goal(); l.scrollTop = y; });
+}
+</script>

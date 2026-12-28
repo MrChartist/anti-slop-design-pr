@@ -1,0 +1,79 @@
+<!--
+id: media-equal
+title: The sound as one line you bend
+use: the sound settings of a player, a speaker or a hearing aid, where people should shape what they hear by ear
+not: a mixing desk, where every number counts; or a place where nothing plays
+motion: the line follows the hand one to one and bends softly on both sides of it; a preset melts into the next in half a second on a spring. The light under the line is the real sound, only while it plays
+keys: Tab to one of the eight places on the line, up and down bend it, left and right go to the next; the presets are radio buttons
+-->
+<style>
+.c-media-equal{--f:oklch(from var(--accent) .585 .215 32);--d:oklch(from var(--accent) .3 .11 28);container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-media-equal .k{position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(110% 80% at 50% -10%,oklch(from var(--f) calc(l + .11) c calc(h + 8)),#0000 72%),var(--f)}
+.c-media-equal h2{position:absolute;z-index:-1;left:0;right:0;top:clamp(20px,3cqi,34px);margin:0;text-align:center;font:var(--display-weight) var(--fs,20cqi)/.86 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);white-space:nowrap;color:oklch(from var(--f) calc(l + .13) calc(c*.8) calc(h + 14))}
+.c-media-equal .b{position:absolute;left:0;right:0;top:6.5rem;bottom:9.5rem;cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.c-media-equal .b:active{cursor:grabbing}
+.c-media-equal canvas,.c-media-equal .b svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-media-equal .b path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.c-media-equal .sh{translate:0 12px;filter:blur(9px)}.c-media-equal .sh path{stroke:rgb(0 0 0/.22);stroke-width:16}.c-media-equal .li path{stroke:#fff;stroke-width:9}
+.c-media-equal .p{all:unset;position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.c-media-equal .p::before{content:"";position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;background:#fff;scale:.0;transition:scale .3s var(--spring);box-shadow:0 4px 10px rgb(0 0 0/.3)}
+.c-media-equal .p:is(:focus-visible,.on)::before{scale:1.3}.c-media-equal .p:focus-visible::before{outline:3px solid var(--d);outline-offset:3px}
+@media (hover:hover){.c-media-equal .b:hover .p::before{scale:1}}
+@media (hover:none){.c-media-equal .p::before{scale:.9}}
+.c-media-equal .hz{position:absolute;left:0;right:0;bottom:7.25rem;height:1.5em;margin:0;font-weight:600;font-size:var(--text-1);font-variant-numeric:tabular-nums}.c-media-equal .hz span{position:absolute;translate:-50% 0;white-space:nowrap}
+.c-media-equal .t{position:absolute;left:clamp(14px,2.6cqi,26px);right:clamp(14px,2.6cqi,26px);bottom:clamp(14px,2.6cqi,26px);display:flex;align-items:center;gap:16px}
+.c-media-equal .play{all:unset;flex:none;display:grid;place-items:center;width:76px;height:76px;cursor:pointer;border-radius:min(var(--radius-control),99px);color:var(--d);background:linear-gradient(#fff,oklch(from var(--f) .92 .04 h));box-shadow:inset 0 -2px 4px rgb(0 0 0/.1),0 2px 4px rgb(0 0 0/.14),0 18px 28px -12px rgb(0 0 0/.5);transition:scale .35s var(--spring);-webkit-tap-highlight-color:transparent}.c-media-equal .play:active{scale:.94}.c-media-equal .play:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-media-equal .play svg{width:32px;height:32px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.c-media-equal fieldset{position:relative;flex:1;display:grid;grid-template-columns:repeat(5,1fr);min-width:0;margin:0;padding:7px;border:0;border-radius:min(var(--radius-control),99px);background:oklch(from var(--f) calc(l - .1) c h);box-shadow:inset 0 2px 6px rgb(0 0 0/.3),inset 0 0 0 .5px rgb(0 0 0/.12),0 1px 0 rgb(255 255 255/.25)}
+.c-media-equal legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-media-equal label{position:relative;display:grid;place-items:center;height:62px;font-weight:600;font-size:var(--text-2);cursor:pointer;border-radius:min(var(--radius-control),99px);-webkit-tap-highlight-color:transparent;transition:color .2s}
+.c-media-equal label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-media-equal label:has(:checked){color:var(--d);background:linear-gradient(#fff,oklch(from var(--f) .93 .035 h));box-shadow:inset 0 1px 0 #fff,0 2px 5px rgb(0 0 0/.2),0 10px 18px -8px rgb(0 0 0/.4)}.c-media-equal label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.c-media-equal .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){.c-media-equal .k{height:40rem}.c-media-equal .t{gap:12px}.c-media-equal .play{width:64px;height:64px}.c-media-equal label{height:52px;font-size:var(--text-1)}.c-media-equal .hz{bottom:6.75rem}.c-media-equal .b{bottom:9rem;top:6rem}.c-media-equal h2{top:26px}}
+@media (forced-colors:active){.c-media-equal .li path{stroke:CanvasText}.c-media-equal label:has(:checked){background:Highlight}.c-media-equal .p::before{background:Highlight;scale:1}}
+@media (prefers-reduced-motion:reduce){.c-media-equal :is(.p::before,.play,label){transition:none}}
+</style>
+<section class="c-media-equal" aria-label="Sound"><div class="k">
+  <h2></h2>
+  <div class="b"><canvas aria-hidden="true"></canvas><svg class="sh" aria-hidden="true"><path/></svg><svg class="li" aria-hidden="true"><path/></svg></div>
+  <p class="hz" aria-hidden="true"></p>
+  <div class="t"><button class="play" type="button" aria-label="Play a loop to hear it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><fieldset><legend>Presets</legend></fieldset></div>
+  <span class="sr" role="status"></span>
+</div></section>
+<script type="module">
+// Eight places in the sound, in hertz, and what each preset does there, in decibels.
+const HZ = [60, 125, 250, 500, 1000, 2500, 6000, 12000], SET = [['Flat', [0, 0, 0, 0, 0, 0, 0, 0]], ['Deep', [10, 8, 3, -2, -4, -2, 1, 2]], ['Voice', [-9, -6, -1, 5, 8, 6, 0, -5]], ['Bright', [-3, -3, -2, 0, 2, 6, 9, 8]], ['Night', [-11, -7, 0, 4, 3, -1, -6, -10]]], MAX = 13, PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z';
+document.querySelectorAll('.c-media-equal').forEach((s, no) => {
+  const $ = (q) => s.querySelector(q), k = $('.k'), b = $('.b'), c = $('canvas'), x = c.getContext('2d'), h2 = $('h2'), play = $('.play'), calm = matchMedia('(prefers-reduced-motion:reduce)'), name = `media-equal-${no}`;
+  $('fieldset').insertAdjacentHTML('beforeend', SET.map(([n], i) => `<label><input type="radio" name="${name}" value="${i}"${i === 1 ? ' checked' : ''}>${n}</label>`).join('')); $('.hz').innerHTML = HZ.map((h) => `<span>${h < 1000 ? h : `${h / 1000}k`}</span>`).join('');
+  b.insertAdjacentHTML('beforeend', HZ.map((h, i) => `<button class="p" type="button" role="slider" aria-orientation="vertical" aria-label="${h < 1000 ? `${h} hertz` : `${h / 1000} kilohertz`}" aria-valuemin="-12" aria-valuemax="12" tabindex="${i ? -1 : 0}"></button>`).join('')); const pt = [...b.querySelectorAll('.p')], hz = [...$('.hz').children], radio = [...s.querySelectorAll('input')];
+  let W = 1000, H = 400, goal = [...SET[1][1]], y = [...goal], v = y.map(() => 0), raf = 0, last = 0, held = null, on = false, ctx, fil, look, data, timer, beat = 0, next = 0, title = '';
+  const X = (i) => W * (.065 + .87 * i / 7), Y = (d) => H * (.5 - d / MAX * .44);
+  /* One soft line through all eight, and level beyond the first and the last. */
+  const line = () => { const P = [[-40, Y(y[0] * .7)], ...y.map((d, i) => [X(i), Y(d)]), [W + 40, Y(y[7] * .7)]]; let d = `M${P[0]}`; for (let i = 0; i < P.length - 1; i++) { const [a, p, q, e] = [P[i - 1] || P[i], P[i], P[i + 1], P[i + 2] || P[i + 1]]; d += `C${p[0] + (q[0] - a[0]) / 6} ${p[1] + (q[1] - a[1]) / 6} ${q[0] - (e[0] - p[0]) / 6} ${q[1] - (e[1] - p[1]) / 6} ${q[0]} ${q[1]}`; } return d; };
+  const draw = () => {
+    const d = line(); s.querySelectorAll('.b path').forEach((p) => p.setAttribute('d', d)); pt.forEach((e, i) => { e.style.transform = `translate(${X(i)}px,${Y(y[i])}px)`; });
+    x.setTransform(c.width / W, 0, 0, c.height / (H + 200), 0, 0); x.clearRect(0, 0, W, H + 200); const g = x.createLinearGradient(0, 0, 0, H + 150); g.addColorStop(0, 'rgb(255 255 255/.34)'); g.addColorStop(1, 'rgb(255 255 255/.02)'); x.fillStyle = g; const p = new Path2D(d + `V${H + 200}H-40Z`); x.fill(p);
+    /* The real sound: how much is there at each height, standing under the line. */
+    if (on && look) { look.getByteFrequencyData(data); x.save(); x.clip(p); x.fillStyle = 'rgb(255 255 255/.42)'; const n = Math.round(W / 14); for (let i = 0; i < n; i++) { const u = (i / (n - 1) - .065) / .87 * 7, j = Math.max(0, Math.min(6.99, u)), f = HZ[Math.floor(j)] * (HZ[Math.floor(j) + 1] / HZ[Math.floor(j)]) ** (j % 1), q = data[Math.min(data.length - 1, Math.round(f / ctx.sampleRate * 2 * data.length))] / 255, h = q * q * (H + 60) * 1.05; x.beginPath(); x.roundRect(i * 14 + 3, H + 120 - h, 8, h + 80, 4); x.fill(); } x.restore(); }
+    if (fil) fil.forEach((q, i) => q.gain.setTargetAtTime(y[i], ctx.currentTime, .03));
+  };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; let still = true; if (calm.matches) { y = [...goal]; v = v.map(() => 0); } else { for (; dt > 0; dt -= .004) for (let i = 0; i < 8; i++) { const K = held ? 520 : 130, C = held ? 44 : 14.5; v[i] += ((goal[i] - y[i]) * K - v[i] * C) * .004; y[i] += v[i] * .004; } still = goal.every((g, i) => Math.abs(g - y[i]) + Math.abs(v[i]) < .02); if (still) y = [...goal]; } draw(); raf = on || !still ? requestAnimationFrame(step) : 0; };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const db = (n) => `${n > 0 ? 'plus ' : n < 0 ? 'minus ' : ''}${Math.abs(n)} decibels`;
+  const words = () => { const i = SET.findIndex(([, l]) => l.every((n, j) => Math.abs(n - goal[j]) < .5)), n = i < 0 ? 'Yours' : SET[i][0]; radio.forEach((r, j) => { r.checked = i === j; }); pt.forEach((e, j) => { const q = Math.round(goal[j]); e.setAttribute('aria-valuenow', q); e.setAttribute('aria-valuetext', db(q)); }); if (n !== title) { h2.textContent = n; h2.style.setProperty('--fs', `min(${{ 4: 41, 5: 34, 6: 32 }[n.length]}cqi,${W < 640 ? 13 : 21}rem)`); if (title && !calm.matches) h2.animate([{ opacity: 0, scale: .94 }, { opacity: 1, scale: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); title = n; } };
+  radio.forEach((r, i) => r.addEventListener('change', () => { goal = [...SET[i][1]]; words(); run(); }));
+  /* Bent where the hand is, and less and less to both sides of it. */
+  const bend = (i, by, from) => { goal = from.map((n, j) => Math.max(-12, Math.min(12, n + by * Math.exp(-((j - i) ** 2) / 1.3)))); words(); run(); };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); const r = b.getBoundingClientRect(), i = Math.max(0, Math.min(7, ((e.clientX - r.left) / W - .065) / .87 * 7)), n = Math.round(i); b.setPointerCapture(e.pointerId); pt[n].focus({ preventScroll: true }); pt[n].classList.add('on'); const at = MAX * (.5 - (e.clientY - r.top) / H) / .44, i0 = Math.floor(i), here = goal[i0] + ((goal[Math.min(7, i0 + 1)]) - goal[i0]) * (i % 1); held = { i, n, y: e.clientY, from: [...goal], off: Math.abs(at - here) > 2.5 ? at - here : 0 }; if (held.off) bend(i, held.off, held.from); });
+  b.addEventListener('pointermove', (e) => { if (held) bend(held.i, held.off - (e.clientY - held.y) / H / .44 * MAX, held.from); });
+  const up = () => { if (!held) return; pt[held.n].classList.remove('on'); held = null; goal = goal.map((n) => Math.round(n * 2) / 2); words(); $('.sr').textContent = `${title}. ${HZ.map((h, i) => `${h < 1000 ? h : `${h / 1000} k`}: ${goal[i]}`).join(', ')}`; run(); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+  pt.forEach((e, i) => { e.addEventListener('focus', () => pt.forEach((q) => { q.tabIndex = q === e ? 0 : -1; })); e.addEventListener('keydown', (a) => { const d = { ArrowUp: 1, ArrowDown: -1, PageUp: 4, PageDown: -4 }[a.key], g = { ArrowRight: 1, ArrowLeft: -1 }[a.key]; if (d) bend(i, d, goal); else if (g) pt[Math.max(0, Math.min(7, i + g))].focus(); else if (a.key === 'Home') bend(i, -12 - goal[i], goal); else if (a.key === 'End') bend(i, 12 - goal[i], goal); else return; a.preventDefault(); }); });
+  /* A loop with something in every part of the sound: a kick, a bass, a chord, a pluck and a shaker. */
+  const tone = (f, when, long, g, type, to) => { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, when); if (to) o.frequency.exponentialRampToValueAtTime(to, when + .11); a.gain.setValueAtTime(0, when); a.gain.linearRampToValueAtTime(g, when + .008); a.gain.exponentialRampToValueAtTime(.0004, when + long); o.connect(a).connect(fil[0]); o.start(when); o.stop(when + long + .02); };
+  const hiss = (when, g) => { const n = ctx.createBufferSource(), a = ctx.createGain(), f = ctx.createBiquadFilter(); n.buffer = hiss.b ||= (() => { const q = ctx.createBuffer(1, 4800, ctx.sampleRate), l = q.getChannelData(0); for (let i = 0; i < 4800; i++) l[i] = Math.random() * 2 - 1; return q; })(); f.type = 'highpass'; f.frequency.value = 5000; a.gain.setValueAtTime(g, when); a.gain.exponentialRampToValueAtTime(.0004, when + .07); n.connect(f).connect(a).connect(fil[0]); n.start(when); };
+  const tick = () => { while (next < ctx.currentTime + .25) { const q = beat % 16, r = [55, 55, 65.4, 49][Math.floor(beat / 16) % 4]; if (q % 4 === 0) tone(130, next, .3, .5, 'sine', 45); if ([0, 3, 6, 10].includes(q)) tone(r * 2, next, .34, .22, 'triangle'); if (q === 0) for (const m of [4, 4.76, 6, 7.14]) tone(r * m, next, 1.9, .05, 'sawtooth'); if ([2, 5, 9, 12, 14].includes(q)) tone(r * [16, 19, 24, 12][beat % 4], next, .3, .07, 'triangle'); hiss(next, q % 2 ? .09 : .2); next += .125; beat++; } };
+  play.onclick = () => { on = !on; play.ariaLabel = on ? 'Stop' : 'Play a loop to hear it'; play.querySelector('path').setAttribute('d', on ? STOP : PLAY); if (on) try { if (!ctx) { ctx = new AudioContext(); fil = HZ.map((h, i) => { const f = ctx.createBiquadFilter(); f.type = i ? i === 7 ? 'highshelf' : 'peaking' : 'lowshelf'; f.frequency.value = i === 7 ? 9000 : h; f.Q.value = 1; f.gain.value = y[i]; return f; }); fil.reduce((a, f) => (a.connect(f), f)); const g = ctx.createGain(), l = ctx.createDynamicsCompressor(); g.gain.value = .5; look = ctx.createAnalyser(); look.fftSize = 8192; look.smoothingTimeConstant = .82; data = new Uint8Array(look.frequencyBinCount); fil[7].connect(g).connect(l).connect(look).connect(ctx.destination); } ctx.resume(); next = ctx.currentTime + .06; beat = 0; timer = setInterval(tick, 60); } catch { /* no sound here: the line still bends */ } else { clearInterval(timer); ctx?.suspend(); } run(); draw(); };
+  new ResizeObserver(() => { W = b.clientWidth; H = b.clientHeight; const d = Math.min(2, devicePixelRatio); c.style.height = `${H + 200}px`; c.width = W * d; c.height = (H + 200) * d; hz.forEach((e, i) => { e.style.left = `${X(i)}px`; }); title = ''; words(); draw(); }).observe(b);
+});
+</script>

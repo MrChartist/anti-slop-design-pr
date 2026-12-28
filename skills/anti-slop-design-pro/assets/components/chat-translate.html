@@ -1,0 +1,48 @@
+<!--
+id: chat-translate
+title: Two people, two languages, one phone on the table
+use: talking across a language face to face, each reading from their own side
+not: a contract or a doctor; that needs a person who translates
+motion: what you say comes out large on the other side, word after word, and that side grows while it is being read; the far half can be turned round
+keys: Tab to a side, Enter speaks; Enter on the round button turns the far half
+-->
+<style>
+.c-chat-translate{--b:oklch(from var(--accent) .4 .17 262);--p:oklch(from var(--accent) .87 .075 8);container-type:inline-size;font-family:var(--font-body)}
+.c-chat-translate .k{position:relative;display:flex;flex-direction:column;height:48rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);}
+.c-chat-translate .h{position:relative;flex:1 1 0;min-height:0;box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:clamp(48px,5.2cqi,58px) clamp(20px,5cqi,60px) clamp(18px,2.8cqi,32px);transition:flex-grow .7s var(--ease-move)}
+.c-chat-translate .h.big{flex-grow:1.5}
+.c-chat-translate .far{color:var(--b);background:var(--p)}.c-chat-translate .near{color:var(--p);background:var(--b)}
+.c-chat-translate .turn .far{transform:rotate(180deg)}
+.c-chat-translate .t{align-self:start;margin:0;font:var(--display-weight) clamp(2.625rem,8.8cqi,6rem)/.96 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance;transform-origin:0 0;transition:scale .6s var(--ease-move)}
+.c-chat-translate .t span{display:inline-block;white-space:pre}.c-chat-translate .h:not(.big) .t{scale:.62;width:161%}
+.c-chat-translate .f{display:flex;align-items:center;gap:18px}.c-chat-translate .f p{margin:0;font-weight:500;font-size:var(--text-2);line-height:1.35;max-width:24ch;text-wrap:balance}
+.c-chat-translate button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}.c-chat-translate button:active{scale:.95}
+.c-chat-translate .sp{flex:none;display:grid;place-items:center;min-width:9.5rem;height:68px;padding:0 30px;font:var(--display-weight) 1.375rem/1 var(--font-display);letter-spacing:-.02em;border-radius:min(var(--radius-control),99px);background:currentColor}.c-chat-translate .far .sp span{color:var(--p)}.c-chat-translate .near .sp span{color:var(--b)}
+.c-chat-translate .sp[aria-disabled=true]{background:none;box-shadow:inset 0 0 0 2px;opacity:.6;cursor:default}.c-chat-translate .k .sp[aria-disabled=true] span{color:inherit}
+.c-chat-translate .mid{position:absolute;z-index:2;right:clamp(16px,4cqi,48px);top:calc(50% - 34px);display:grid;place-items:center;width:68px;height:68px;color:#fff;border-radius:50%;background:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.08) 55%,rgb(255 255 255/.2)),rgb(0 0 0/.2);box-shadow:var(--glass-edge),0 12px 24px -10px rgb(0 0 0/.6);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:top .7s var(--ease-move),scale .35s var(--spring)}
+.c-chat-translate .mid svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .6s var(--spring)}.c-chat-translate .turn .mid svg{rotate:180deg}
+.c-chat-translate .k:has(.far.big) .mid{top:calc(60% - 34px)}.c-chat-translate .k:has(.near.big) .mid{top:calc(40% - 34px)}
+.c-chat-translate .sp:focus-visible{outline:3px solid currentColor;outline-offset:4px}.c-chat-translate .mid:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--b)}
+@container (max-width:39.99rem){.c-chat-translate .t{font-size:clamp(2.25rem,12.4cqi,3.25rem)}.c-chat-translate .h{padding:58px 20px 18px}.c-chat-translate .sp{min-width:8rem;height:60px;padding:0 24px}.c-chat-translate .h:not(.big) .t{scale:.64;width:156%}.c-chat-translate .f{gap:14px;padding-right:0}}
+@media (forced-colors:active){.c-chat-translate .h{border:1px solid}.c-chat-translate button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-chat-translate :is(.h,.t,.mid,.mid svg,button){transition:none}}
+</style>
+<section class="c-chat-translate" aria-label="A talk in two languages, a sample"><div class="k turn">
+  <div class="h far big" lang="pt" role="group" aria-label="Português"><p class="t" aria-live="polite"></p><div class="f"><button class="sp" type="button"><span></span></button><p></p></div></div>
+  <button class="mid" type="button" aria-pressed="true" aria-label="Turn the far half to face the other person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4.5M4 8.5l4-4 4 4M16 4v15.5M12 15.5l4 4 4-4"/></svg></button>
+  <div class="h near" lang="en" role="group" aria-label="English"><p class="t" aria-live="polite"></p><div class="f"><button class="sp" type="button"><span></span></button><p></p></div></div>
+</div></section>
+<script type="module">
+/* A sample talk: who says it (0 far, 1 near), then the same line in both languages. No microphone is opened. */
+const TALK = [[1, 'Há autocarro de volta hoje à noite?', 'Is there a bus back tonight?'], [0, 'O último sai às nove, ao pé da igreja.', 'The last one leaves at nine, by the church.'], [1, 'Então temos tempo para comer.', 'Then we have time to eat.'], [0, 'O meu primo cozinha. Fica a duas ruas.', 'My cousin cooks. It is two streets away.'], [1, 'Também vem?', 'Are you coming too?'], [0, 'Depois das nove, sim.', 'After nine, yes.']];
+const UI = [{ speak: 'Falar', stop: 'Um momento', turn: 'É a sua vez. Exemplo, sem microfone', wait: 'A outra pessoa está a falar', you: 'Está a falar', rest: 'À espera da resposta' }, { speak: 'Speak', stop: 'One moment', turn: 'Your turn. A sample, no microphone', wait: 'The other person is speaking', you: 'You are speaking', rest: 'Waiting for the answer' }];
+for (const s of document.querySelectorAll('.c-chat-translate')) {
+  const k = s.querySelector('.k'), sides = [s.querySelector('.far'), s.querySelector('.near')], mid = s.querySelector('.mid'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, timers = [], busy = false;
+  const put = (i, t, slow) => { const e = sides[i].querySelector('.t'), l = t.split(' '), quick = calm.matches || !slow; e.innerHTML = l.map((w, n) => `<span>${w}${n < l.length - 1 ? ' ' : ''}</span>`).join('<wbr>'); if (quick) return; [...e.querySelectorAll('span')].forEach((w, n) => w.animate([{ opacity: 0, translate: '0 .4em' }, { opacity: 1, translate: '0 0' }], { duration: 360, delay: (slow === 2 ? 260 : 0) + n * 170, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)' })); };
+  const face = () => { const next = TALK[at % TALK.length][0]; sides.forEach((h, i) => { const b = h.querySelector('.sp'); b.setAttribute('aria-disabled', String(busy || i !== next)); b.firstChild.textContent = busy && i === next ? UI[i].stop : UI[i].speak; h.querySelector('.f p').textContent = busy ? UI[i][i === next ? 'you' : 'wait'] : UI[i][i === next ? 'turn' : 'rest']; }); };
+  const speak = (i) => { const l = TALK[at % TALK.length]; if (busy || l[0] !== i) return; busy = true; sides[i].classList.remove('big'); sides[1 - i].classList.add('big'); put(i, l[1 + i], 1); put(1 - i, l[2 - i], 2); face(); timers.push(setTimeout(() => { busy = false; at++; face(); }, calm.matches ? 300 : 500 + 170 * Math.max(...l.slice(1).map((x) => x.split(' ').length)))); };
+  sides.forEach((h, i) => { h.querySelector('.sp').onclick = () => speak(i); });
+  mid.onclick = () => { const f = sides[0], y = k.classList.toggle('turn'); mid.ariaPressed = String(y); if (!calm.matches) f.animate([{ transform: `rotate(${y ? 0 : 180}deg) scale(1)` }, { transform: 'rotate(90deg) scale(.7)' }, { transform: `rotate(${y ? 180 : 360}deg) scale(1)` }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)' }); };
+  put(0, TALK[0][1]); put(1, TALK[0][2]); at = 1; face();
+}
+</script>

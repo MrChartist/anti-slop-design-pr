@@ -1,0 +1,59 @@
+<!--
+id: media-panorama
+title: A picture far wider than the window
+use: a view, a map, a mural or a long scan that is worth going through slowly, with a few places worth naming
+not: a picture that says everything at one glance; show it whole
+motion: the picture moves under the hand one to one and glides on when let go; names come up as they near the middle; the pane on the small map always shows how much you see
+keys: Tab to the picture, arrows move it; Tab through the places, Enter goes there
+picture: at least two thousand pixels wide. Every name here is something that can be seen in it
+-->
+<style>
+.c-media-panorama{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-media-panorama .k{position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-media-panorama .v{position:absolute;inset:0;z-index:-1;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none;-webkit-tap-highlight-color:transparent}.c-media-panorama .v:active{cursor:grabbing}
+.c-media-panorama .v:focus-visible{box-shadow:inset 0 0 0 4px #fff;border-radius:inherit}
+.c-media-panorama .p{position:absolute;left:0;top:0;will-change:transform}
+.c-media-panorama .p img{display:block;width:100%;height:100%;pointer-events:none}
+.c-media-panorama .o{all:unset;box-sizing:border-box;position:absolute;display:flex;align-items:center;gap:0;height:44px;min-width:44px;margin:-22px 0 0 -22px;cursor:pointer;-webkit-tap-highlight-color:transparent;font-weight:600;font-size:var(--text-2);white-space:nowrap}
+.c-media-panorama .o::before{content:"";flex:none;box-sizing:border-box;width:22px;height:22px;margin:11px;border-radius:50%;border:2px solid #fff;background:rgb(0 0 0/.35);box-shadow:0 0 0 1px rgb(0 0 0/.35);transition:background .25s,scale .35s var(--spring)}
+.c-media-panorama .o span{padding:7px 14px;border-radius:99px;background:rgb(0 0 0/.52);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.22);opacity:var(--n,0);translate:calc((1 - var(--n,0))*-10px) 0}
+.c-media-panorama .o.l{flex-direction:row-reverse;margin-left:0;transform:translateX(calc(-100% + 22px))}
+.c-media-panorama .o.on::before{background:#fff;scale:1.15}.c-media-panorama .o:focus-visible::before{outline:3px solid #fff;outline-offset:3px}
+.c-media-panorama .w{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px;padding:7rem clamp(22px,4cqi,44px) clamp(20px,3.4cqi,36px);pointer-events:none;background:linear-gradient(#0000,rgb(0 0 0/.72) 56%)}
+.c-media-panorama h2{margin:0;font:var(--display-weight) clamp(2.75rem,8cqi,5.5rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-media-panorama .w p{margin:14px 0 0;max-width:34ch;min-height:2.8em;font-weight:500;font-size:clamp(1rem,1.7cqi,1.1875rem);line-height:1.4;text-wrap:pretty}
+.c-media-panorama .m{position:relative;width:236px;height:122px;pointer-events:auto;cursor:pointer;touch-action:none;overflow:hidden;border-radius:26px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-media-panorama .m img{position:absolute;inset:0;width:100%;height:100%;opacity:.95;mix-blend-mode:screen}
+.c-media-panorama .m i{position:absolute;left:0;top:0;border-radius:12px;background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 1.5px #fff,inset 0 1px 6px rgb(255 255 255/.5),0 6px 14px rgb(0 0 0/.5)}
+.c-media-panorama .n{all:unset;box-sizing:border-box;pointer-events:auto;display:grid;place-items:center;position:absolute;right:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);height:52px;padding:0 24px;cursor:pointer;font-weight:600;font-size:var(--text-2);border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}.c-media-panorama .n:active{scale:.95}.c-media-panorama .n:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:39.99rem){.c-media-panorama .w{grid-template-columns:1fr;padding-top:6rem}.c-media-panorama .m{position:absolute;left:18px;bottom:auto;top:calc(-42rem + 100% + 18px);width:150px;height:78px;border-radius:20px}.c-media-panorama .n{right:18px;top:18px}.c-media-panorama h2{font-size:clamp(2.75rem,13cqi,4rem)}.c-media-panorama .w p{min-height:4.2em}}
+@media (forced-colors:active){.c-media-panorama .o::before{border-color:ButtonText}.c-media-panorama .m i{border:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-media-panorama :is(.o::before,.n){transition:none}}
+</style>
+<section class="c-media-panorama" aria-label="Saturn, close"><div class="k">
+  <div class="v" tabindex="0" role="group" aria-roledescription="picture you can move" aria-label="Saturn and its rings, larger than the window"><div class="p"><img src="pictures/saturn.webp" alt="Saturn, half in sunlight, with its rings around it and its own shadow lying across them" draggable="false"></div></div>
+  <div class="w"><div role="status"><h2></h2><p></p></div><div class="m" aria-hidden="true"><img src="pictures/saturn.webp" alt="" draggable="false"><i></i></div></div>
+  <button class="n" type="button">Next place</button>
+</div></section>
+<script type="module">
+/* Where it is, as shares of the picture; its name; what it is. The photograph is by NASA, JPL-Caltech and the Space Science Institute. */
+const AT = [[.0423, .49, 'Encke Gap', 'A lane 325 km wide in the outer ring. A small moon, Pan, keeps it swept.'], [.0888, .455, 'Cassini Division', 'About 4,800 km of near emptiness. From Earth it is a hair of black.'], [.128, .53, 'The B ring', 'The brightest and heaviest ring. Mostly pieces of water ice.'], [.236, .727, 'The shadow', 'Saturn stands in the sun, and this is its own shadow across the rings.'], [.415, .5, 'Night', 'The side turned away from the sun. The rings go on behind it.'], [.585, .3, 'Evening', 'Where day thins out into night, all the way across the planet.'], [.805, .5, 'The C ring', 'So thin that you look through it. It begins where the bright ring ends.', 1], [.925, .43, 'The A ring', 'The outer one of the bright rings. After this it is mostly dark.', 1]], RATIO = 2200 / 1138;
+for (const s of document.querySelectorAll('.c-media-panorama')) {
+  const $ = (q) => s.querySelector(q), v = $('.v'), p = $('.p'), m = $('.m'), pane = $('.m i'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  p.insertAdjacentHTML('beforeend', AT.map(([x, y, n, , l]) => `<button class="o${l ? ' l' : ''}" type="button" style="left:${x * 100}%;top:${y * 100}%"><span>${n}</span></button>`).join('')); const O = [...p.querySelectorAll('.o')];
+  let W, H, w, h, x = 0, y = 0, vx = 0, vy = 0, goal = null, raf = 0, last = 0, held = null, is = -1;
+  const cx = () => W * .5, cy = () => H * (W < 640 ? .4 : .42), lim = (a, lo) => Math.max(lo, Math.min(0, a)), put = (a, b) => [lim(a, W - w), lim(b, H - h)];
+  const near = () => { let b = 1e9, j = 0; AT.forEach(([a, c], i) => { const d = Math.hypot((x + a * w - cx()) / 1.2, y + c * h - cy()); O[i].style.setProperty('--n', (Math.max(0, Math.min(1, 1.9 - d / Math.min(210, W * .4))) * Math.min(1, Math.max(0, (H * .66 - y - c * h) / 40))).toFixed(2)); O[i].style.opacity = x + a * w < W * .62 && y + c * h > H * .66 ? 0 : 1; if (d < b) { b = d; j = i; } }); return j; };
+  const draw = () => { p.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; const M = m.clientWidth, N = m.clientHeight; pane.style.width = `${W / w * M}px`; pane.style.height = `${H / h * N}px`; pane.style.transform = `translate(${-x / w * M}px,${-y / h * N}px)`; const j = near(); if (j !== is && !goal) name(j); };
+  const name = (j) => { const was = is; is = j; O.forEach((e, i) => e.classList.toggle('on', i === j)); $('h2').textContent = AT[j][2]; $('.w p').textContent = AT[j][3]; if (was >= 0 && !calm.matches) for (const e of [$('h2'), $('.w p')]) e.animate([{ opacity: 0, translate: `${j > was ? 26 : -26}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; if (goal) { if (calm.matches) { [x, y] = goal; vx = vy = 0; } else for (; dt > 0; dt -= .004) { vx += ((goal[0] - x) * 26 - vx * 10) * .004; x += vx * .004; vy += ((goal[1] - y) * 26 - vy * 10) * .004; y += vy * .004; } if (Math.abs(goal[0] - x) + Math.abs(goal[1] - y) + Math.abs(vx) + Math.abs(vy) < 1) { [x, y] = goal; vx = vy = 0; goal = null; } } else if (!held) { if (calm.matches) vx = vy = 0; for (; dt > 0; dt -= .004) { x += vx * .004; y += vy * .004; vx *= .9895; vy *= .9895; const [a, b] = put(x, y); if (a !== x) { x = a; vx = 0; } if (b !== y) { y = b; vy = 0; } } } draw(); raf = goal || !held && Math.abs(vx) + Math.abs(vy) > 5 ? requestAnimationFrame(step) : 0; };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }, go = (a, b) => { goal = put(a, b); run(); }, to = (i) => { name(i); go(cx() - AT[i][0] * w, cy() - AT[i][1] * h); };
+  O.forEach((e, i) => { e.addEventListener('click', () => { if (!v.moved) to(i); }); e.addEventListener('focus', () => { v.scrollLeft = v.scrollTop = 0; if (e.matches(':focus-visible')) to(i); }); }); $('.n').onclick = () => to((is + 1) % AT.length);
+  v.addEventListener('keydown', (e) => { if (e.target !== v) return; const d = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); const [a, b] = goal || [x, y]; go(a + d[0] * 160, b + d[1] * 100); });
+  v.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); v.moved = false; if (!e.target.closest('.o')) v.focus({ preventScroll: true, focusVisible: false }); goal = null; vx = vy = 0; held = { x: e.clientX, y: e.clientY, X: x, Y: y, px: e.clientX, py: e.clientY, t: e.timeStamp }; });
+  v.addEventListener('pointermove', (e) => { if (!held) return; const dx = e.clientX - held.x, dy = e.clientY - held.y; if (!v.moved) { if (Math.hypot(dx, dy) < 5) return; v.moved = true; v.setPointerCapture(e.pointerId); } const q = Math.max(1, e.timeStamp - held.t); vx = vx * .5 + (e.clientX - held.px) / q * 500; vy = vy * .5 + (e.clientY - held.py) / q * 500; held.px = e.clientX; held.py = e.clientY; held.t = e.timeStamp; [x, y] = put(held.X + dx, held.Y + dy); draw(); });
+  const up = (e) => { if (!held) return; if (e.timeStamp - held.t > 90) vx = vy = 0; held = null; run(); }; v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  const map = (e) => { const b = m.getBoundingClientRect(), [a, c] = put(W / 2 - (e.clientX - b.left) / b.width * w, H / 2 - (e.clientY - b.top) / b.height * h); if (e.type === 'pointerdown') go(a, c); else { goal = null; vx = vy = 0; x = a; y = c; draw(); } }; m.addEventListener('pointerdown', (e) => { e.preventDefault(); m.setPointerCapture(e.pointerId); map(e); }); m.addEventListener('pointermove', (e) => { if (m.hasPointerCapture(e.pointerId)) map(e); });
+  new ResizeObserver(() => { const f = W ? [(cx() - x) / w, (cy() - y) / h] : AT[5]; W = v.clientWidth; H = v.clientHeight; h = Math.max(H * 1.62, W * 2.1 / RATIO); w = h * RATIO; p.style.width = `${w}px`; p.style.height = `${h}px`; [x, y] = put(cx() - f[0] * w, cy() - f[1] * h); draw(); }).observe(v);
+}
+</script>

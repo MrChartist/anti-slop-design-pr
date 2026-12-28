@@ -1,0 +1,70 @@
+<!--
+id: media-focus-pull
+title: Press where it should be sharp
+use: a photograph with something near and something far: a portrait mode, a camera page, a lesson about lenses
+not: a flat picture, where nothing is nearer than the rest; or to hide a part people need to see
+motion: the focus walks from one distance to the other in half a second and passes everything between them on the way, as a real lens does; the ring turns one to one with the hand and clicks into each stop
+keys: Tab to the picture, up goes further away and down comes nearer; Tab to the ring, left and right open and close it
+picture: one photograph cut by hand into five distances; the outlines are in the script, so another picture needs its own
+-->
+<style>
+.c-media-focus-pull{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-media-focus-pull .k{position:relative;isolation:isolate;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-media-focus-pull .v{position:absolute;inset:0;z-index:-2;cursor:crosshair;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overflow:hidden}
+.c-media-focus-pull .y{position:absolute;inset:0;pointer-events:none}
+.c-media-focus-pull .y img{position:absolute;max-width:none;left:var(--x);top:var(--t);width:var(--w);height:var(--h)}
+/* Soft edges where the ground simply goes on, hard ones where a roof stands before what is behind it. */
+.c-media-focus-pull .y2 img{-webkit-mask-image:linear-gradient(#0000 39%,#000 46%);mask-image:linear-gradient(#0000 39%,#000 46%)}
+.c-media-focus-pull .y3 img{-webkit-mask-image:linear-gradient(#0000 55%,#000 66%);mask-image:linear-gradient(#0000 55%,#000 66%)}
+.c-media-focus-pull .y4 img{clip-path:polygon(48.4% 74%,54% 71.2%,59.8% 69.4%,60.6% 67.4%,62.6% 67.4%,63% 69%,68.8% 71.2%,72.3% 72.8%,75% 70.7%,76.8% 68%,78.8% 68.2%,79.2% 71.2%,83% 72.2%,88.7% 70.5%,92.2% 74.4%,96% 77.8%,101% 80%,101% 101%,46% 101%)}
+.c-media-focus-pull .y5 img{clip-path:polygon(3.8% 93.4%,13% 89.6%,23.4% 85.8%,31.2% 83.1%,40.6% 80.2%,43.8% 80.2%,48.4% 80.8%,50.8% 81.6%,52.2% 84%,54.7% 89.5%,58.2% 97.6%,59.4% 101%,3.8% 101%)}
+.c-media-focus-pull .k::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(0 0 0/.5),#0000 38%,#0000 70%,rgb(0 0 0/.45))}
+.c-media-focus-pull h2{position:absolute;left:clamp(22px,4.4cqi,48px);top:clamp(24px,4cqi,42px);margin:0;pointer-events:none;font:var(--display-weight) clamp(3rem,9cqi,6rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 1px 30px rgb(0 0 0/.3)}
+.c-media-focus-pull .q{position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none;border-radius:26px;corner-shape:var(--corner);box-shadow:0 0 0 1.5px #fff,0 0 12px rgb(0 0 0/.4),inset 0 0 12px rgb(0 0 0/.25);opacity:.9}
+.c-media-focus-pull .q::after{content:"";position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:9px;background:#fff}
+.c-media-focus-pull .v:focus-visible~.q{box-shadow:0 0 0 4px #fff,0 0 0 8px rgb(0 0 0/.6)}
+.c-media-focus-pull .r{position:absolute;right:clamp(14px,2.6cqi,28px);bottom:clamp(14px,2.6cqi,28px);width:min(26rem,calc(100% - 28px));height:86px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-media-focus-pull .r:active{cursor:grabbing}.c-media-focus-pull .r:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-media-focus-pull .r div{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,#0000,#000 26%,#000 74%,#0000);mask-image:linear-gradient(90deg,#0000,#000 26%,#000 74%,#0000)}
+.c-media-focus-pull .r span{position:absolute;left:50%;top:16px;width:60px;margin-left:-30px;text-align:center;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums;will-change:transform}
+.c-media-focus-pull .r i{position:absolute;left:50%;bottom:0;width:2px;height:15px;margin-left:-1px;border-radius:2px 2px 0 0;background:rgb(255 255 255/.7);will-change:transform}.c-media-focus-pull .r i.s{height:24px;background:#fff}
+.c-media-focus-pull .r::after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:34px;margin-left:-2px;border-radius:4px 4px 0 0;background:oklch(from var(--accent) .82 .17 75);box-shadow:0 0 0 1px rgb(0 0 0/.2)}
+.c-media-focus-pull .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){.c-media-focus-pull .r{bottom:14px;height:76px}.c-media-focus-pull .r span{top:12px}.c-media-focus-pull h2{font-size:clamp(3rem,14.5cqi,4.5rem)}}
+@media (forced-colors:active){.c-media-focus-pull .r{border:2px solid ButtonText}.c-media-focus-pull .r :is(i,i.s){background:CanvasText}.c-media-focus-pull .r::after{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-media-focus-pull .q{transition:none}}
+</style>
+<section class="c-media-focus-pull" aria-label="One evening, five distances"><div class="k">
+  <div class="v" tabindex="0" role="slider" aria-label="What is sharp" aria-valuemin="0" aria-valuemax="4"><div class="y"><img src="pictures/place-21.webp" alt="Tiled roofs above a green valley, with hills and a pink evening sky behind"></div><div class="y y2"><img src="pictures/place-21.webp" alt=""></div><div class="y y3"><img src="pictures/place-21.webp" alt=""></div><div class="y y4"><img src="pictures/place-21.webp" alt=""></div><div class="y y5"><img src="pictures/place-21.webp" alt=""></div></div>
+  <h2></h2><div class="q" aria-hidden="true"></div>
+  <div class="r" tabindex="0" role="slider" aria-label="Aperture" aria-valuemin="0" aria-valuemax="7"><div></div></div>
+  <span class="sr" role="status"></span>
+</div></section>
+<script type="module">
+/* How near each layer is, from 0 (as far as the eye goes) to 1; its name; where the square rests on it, as shares of the picture. */
+const AT = [[0, 'The far hills', .42, .33], [.16, 'Down in the valley', .3, .5], [.36, 'The orchards', .19, .69], [.68, 'The houses', .62, .76], [1, 'The nearest roof', .27, .905]], STOPS = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16], RATIO = 1280 / 860;
+for (const s of document.querySelectorAll('.c-media-focus-pull')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), v = $('.v'), r = $('.r'), q = $('.q'), Y = [...s.querySelectorAll('.y')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const shape = (c) => getComputedStyle(Y[c].firstChild).clipPath.match(/[\d.]+% [\d.]+%/g).map((p) => p.split(' ').map((n) => parseFloat(n) / 100)), HOUSES = shape(3), ROOF = shape(4), inside = (P, x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if (b > y !== e > y && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
+  let W, H, w, h, ox, oy, is = 3, f = .68, vf = 0, a = 0, va = 0, goalA = 0, qx = .62, qy = .76, gx = qx, gy = qy, vx = 0, vy = 0, raf = 0, last = 0, held = null, told;
+  $('.r div').innerHTML = STOPS.map((n) => `<span>${n}</span>`).join('') + Array.from({ length: 22 }, (_, i) => `<i${i % 3 ? '' : ' class="s"'}></i>`).join(''); const nums = [...r.querySelectorAll('span')], tick = [...r.querySelectorAll('i')], GAP = 74;
+  const size = () => { W = k.clientWidth; H = k.clientHeight; w = Math.max(W, H * RATIO) * (W < 640 ? 1.02 : 1.1); h = w / RATIO; ox = -(w - W) * (W < 640 ? .6 : .5); oy = -(h - H) * .72; for (const [n, x] of [['--w', w], ['--h', h], ['--x', ox], ['--t', oy]]) v.style.setProperty(n, `${x}px`); if (!raf) { pull(is); qx = gx; qy = gy; } draw(); };
+  const draw = () => { const open = STOPS[0] * 2 ** (a / 2); Y.forEach((e, i) => { const b = Math.abs(AT[i][0] - f) * 34 / open * Math.min(1, W / 900 + .25); e.style.filter = b < .35 ? 'none' : `blur(${b.toFixed(2)}px)`; }); q.style.transform = `translate(${ox + qx * w}px,${oy + qy * h}px) scale(${1 + Math.min(.5, Math.abs(vf) * .12)})`;
+    /* The ring is round: what moves to its side turns away from you. */
+    const turn = (e, d) => { const g = d / 3.4; if (Math.abs(g) > 1.5) { e.style.visibility = 'hidden'; return; } e.style.visibility = 'visible'; e.style.transform = `translateX(${(Math.sin(g) * GAP * 3.1).toFixed(1)}px) scaleX(${Math.cos(g).toFixed(3)})`; }; nums.forEach((e, i) => { turn(e, i - a); e.style.opacity = Math.max(.6, 1 - Math.abs(i - a) * .4); }); tick.forEach((e, i) => turn(e, i / 3 - a)); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; if (calm.matches) { f = AT[is][0]; if (!held) a = goalA; qx = gx; qy = gy; vf = va = vx = vy = 0; } else for (; dt > 0; dt -= .004) { const g = (x, y, u, K, c) => u + ((y - x) * K - u * c) * .004; vf = g(f, AT[is][0], vf, 95, 19); f += vf * .004; if (!held) { va = g(a, goalA, va, 190, 24); a += va * .004; } vx = g(qx, gx, vx, 170, 23); qx += vx * .004; vy = g(qy, gy, vy, 170, 23); qy += vy * .004; }
+    const still = Math.abs(f - AT[is][0]) + Math.abs(vf) < .003 && (held || Math.abs(a - goalA) + Math.abs(va) < .004) && Math.abs(qx - gx) + Math.abs(qy - gy) + Math.abs(vx) + Math.abs(vy) < .001; if (still) { f = AT[is][0]; if (!held) a = goalA; qx = gx; qy = gy; vf = 0; } draw(); raf = still ? 0 : requestAnimationFrame(step); };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const words = () => { const n = STOPS[Math.round(goalA)], all = STOPS[0] * 2 ** (goalA / 2), soft = AT.filter((x) => Math.abs(x[0] - AT[is][0]) * 34 / all > 1.2).length, t = `${AT[is][1]} sharp at f ${n}. ${soft ? `${soft} of the other four are soft` : 'All of it is sharp'}.`; if ($('h2').textContent !== AT[is][1]) { $('h2').textContent = AT[is][1]; if (told && !calm.matches) $('h2').animate([{ filter: 'blur(14px)', opacity: .2 }, { filter: 'blur(0)', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }); } v.setAttribute('aria-valuenow', is); v.setAttribute('aria-valuetext', AT[is][1]); r.setAttribute('aria-valuenow', Math.round(goalA)); r.setAttribute('aria-valuetext', `f ${n}`); if (told && told !== t) $('.sr').textContent = t; told = t; };
+  const pull = (i, x = AT[i][2], y = AT[i][3]) => { is = i; gx = Math.max(60 - ox, Math.min(W - 60 - ox, x * w)) / w; gy = y; words(); run(); };
+  v.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); v.focus({ preventScroll: true }); });
+  v.addEventListener('click', (e) => { const b = v.getBoundingClientRect(), x = (e.clientX - b.left - ox) / w, y = (e.clientY - b.top - oy) / h; pull(inside(ROOF, x, y) ? 4 : inside(HOUSES, x, y) ? 3 : y < .425 ? 0 : y < .605 ? 1 : 2, x, y); });
+  v.addEventListener('keydown', (e) => { const d = { ArrowUp: -1, ArrowRight: -1, ArrowDown: 1, ArrowLeft: 1 }[e.key]; if (!d) return; e.preventDefault(); pull(Math.max(0, Math.min(4, is + d))); });
+  const ring = (n) => { goalA = Math.max(0, Math.min(7, n)); words(); run(); };
+  r.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (!d && e.key !== 'Home' && e.key !== 'End') return; e.preventDefault(); ring(d ? Math.round(goalA) + d : e.key === 'Home' ? 0 : 7); });
+  r.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); r.focus({ preventScroll: true }); r.setPointerCapture(e.pointerId); held = { x: e.clientX, a, px: e.clientX, t: e.timeStamp, v: 0, far: 0 }; });
+  r.addEventListener('pointermove', (e) => { if (!held) return; held.v = held.v * .5 - (e.clientX - held.px) / Math.max(1, e.timeStamp - held.t) * .5; held.px = e.clientX; held.t = e.timeStamp; held.far = Math.max(held.far, Math.abs(e.clientX - held.x)); a = Math.max(-.3, Math.min(7.3, held.a - (e.clientX - held.x) / GAP)); goalA = Math.max(0, Math.min(7, Math.round(a))); words(); draw(); });
+  const up = (e) => { if (!held) return; const g = held; held = null; if (g.far < 5 && e.type === 'pointerup') { const b = r.getBoundingClientRect(); ring(Math.round(a + (e.clientX - b.left - b.width / 2) / GAP)); } else ring(Math.round(a + g.v * 1000 / GAP * .14)); }; r.addEventListener('pointerup', up); r.addEventListener('pointercancel', up);
+  v.addEventListener('dragstart', (e) => e.preventDefault()); words(); new ResizeObserver(size).observe(k);
+}
+</script>

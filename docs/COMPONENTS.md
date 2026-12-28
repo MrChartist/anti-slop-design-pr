@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**873 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**891 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -847,6 +847,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | V15 | Picture that changes by hour | daylight, lamp, six prints | finished | `media-frame` |
 | V16 | Painting you can go into | map, faces, zoom | finished | `media-zoom-paint` |
 | V17 | Jars of rain, fire, night | three lids, sound switch | finished | `media-mixer-rain` |
+| V18 | Song words as large as the room | sing from a line, own song | finished | `media-lyrics` |
+| V19 | What plays next, as glass panes | choose, move, waiting time | finished | `media-queue-glass` |
+| V20 | Two voices as hills | seek, chapters, cut silences, speed | finished | `media-podcast` |
+| V21 | Year of photographs to one day | day, month, year, pinch | finished | `media-photo-day` |
+| V22 | Press where it should be sharp | five distances, aperture ring | finished | `media-focus-pull` |
+| V23 | Film that comes along | corners, tuck away, back | finished | `media-pip` |
+| V24 | Sound as one line you bend | eight places, five presets | finished | `media-equal` |
+| V25 | Picture wider than the window | drag, eight places, map | finished | `media-panorama` |
+| V26 | Wall of covers that leans to you | take down, play, put back | finished | `media-cover-wall` |
 
 ## W. Chat and assistants
 
@@ -865,6 +874,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | W11 | Pencil notes in the margin | take, leave, undo | finished | `chat-margin` |
 | W12 | Plan on a steel rail | reorder, strike, stop, go on, report | finished | `chat-plan` |
 | W13 | Two doors, machine and person | machine, waiting, person | finished | `chat-two-doors` |
+| W14 | Answer you can take hold of | bars, list, day plan | finished | `chat-live-canvas` |
+| W15 | Talking with light that rises | hold to talk, answer, cut in | finished | `chat-voice-wave` |
+| W16 | What it is doing, in one line | true steps, stop, answer | finished | `chat-think` |
+| W17 | Same question asked twice | side by side, swipe, go on with one | finished | `chat-branch` |
+| W18 | Glass pill everything grows out of | pictures, tone, length | finished | `chat-compose-glass` |
+| W19 | Friends decide on a day | messages, live vote, plan | finished | `chat-group-plan` |
+| W20 | Two languages across the table | speak in turn, turn the far half | finished | `chat-translate` |
+| W21 | What it knows about you | correct, pause, forget | finished | `chat-memory` |
+| W22 | Words changed where they stand | shorter, warmer, plainer, undo | finished | `chat-inline-edit` |
 
 ## X. Data
 

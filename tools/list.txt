@@ -753,6 +753,15 @@ Wooden keys and paper roll | play, record, play back, sound off | *media-piano
 Picture that changes by hour | daylight, lamp, six prints | *media-frame
 Painting you can go into | map, faces, zoom | *media-zoom-paint
 Jars of rain, fire, night | three lids, sound switch | *media-mixer-rain
+Song words as large as the room | sing from a line, own song | *media-lyrics
+What plays next, as glass panes | choose, move, waiting time | *media-queue-glass
+Two voices as hills | seek, chapters, cut silences, speed | *media-podcast
+Year of photographs to one day | day, month, year, pinch | *media-photo-day
+Press where it should be sharp | five distances, aperture ring | *media-focus-pull
+Film that comes along | corners, tuck away, back | *media-pip
+Sound as one line you bend | eight places, five presets | *media-equal
+Picture wider than the window | drag, eight places, map | *media-panorama
+Wall of covers that leans to you | take down, play, put back | *media-cover-wall
 ## W. Chat and assistants | chat | Chat | What was asked, what came back, where it came from, and how to stop it.
 Message box | | *chat-box
 Chat bubbles | | *chat-talk
@@ -767,6 +776,15 @@ Glass ball that listens | ready, listening, thinking, speaking, stopped, microph
 Pencil notes in the margin | take, leave, undo | *chat-margin
 Plan on a steel rail | reorder, strike, stop, go on, report | *chat-plan
 Two doors, machine and person | machine, waiting, person | *chat-two-doors
+Answer you can take hold of | bars, list, day plan | *chat-live-canvas
+Talking with light that rises | hold to talk, answer, cut in | *chat-voice-wave
+What it is doing, in one line | true steps, stop, answer | *chat-think
+Same question asked twice | side by side, swipe, go on with one | *chat-branch
+Glass pill everything grows out of | pictures, tone, length | *chat-compose-glass
+Friends decide on a day | messages, live vote, plan | *chat-group-plan
+Two languages across the table | speak in turn, turn the far half | *chat-translate
+What it knows about you | correct, pause, forget | *chat-memory
+Words changed where they stand | shorter, warmer, plainer, undo | *chat-inline-edit
 ## X. Data | data | Data | Start from the question. The answer is the title, the chart is the proof, and the numbers are one press away.
 Table | sort, choose, act | *sort-table
 Line chart | | *dat-line

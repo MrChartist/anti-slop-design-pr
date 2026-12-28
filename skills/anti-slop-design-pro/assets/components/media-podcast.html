@@ -1,0 +1,78 @@
+<!--
+id: media-podcast
+title: A conversation you can see, one voice above and one below
+use: talk that people come back to: a podcast, a lesson, an interview, a recorded meeting
+not: music, where nobody waits for the silence to end; or a clip of a few seconds
+motion: with the silences out, every gap closes in half a second and the length counts down to what is left; the head stays on the same word
+keys: Tab to the hills, left and right go five seconds, Page Up and Page Down go by chapter, Space plays
+-->
+<style>
+.c-media-podcast{--f:oklch(from var(--accent) .9 .115 95);--i:oklch(from var(--accent) .27 .06 70);--a:oklch(from var(--accent) .63 .2 33);--b:oklch(from var(--accent) .43 .13 255);container-type:inline-size;font-family:var(--font-body);color:var(--i)}
+.c-media-podcast .k{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(120% 90% at 50% -20%,oklch(from var(--f) calc(l + .06) calc(c*.7) h),#0000 70%),var(--f);box-shadow:var(--plate-edge)}
+.c-media-podcast .top{padding:clamp(26px,4.4cqi,48px) 24px 0;text-align:center}
+.c-media-podcast h2{margin:0;font:var(--display-weight) clamp(2.75rem,8.4cqi,5.5rem)/.96 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-media-podcast .top p{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 0;font-weight:600;font-size:var(--text-2)}
+.c-media-podcast .top i{width:13px;height:13px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--i)}.c-media-podcast .top .hi{background:var(--a);box-shadow:none}.c-media-podcast .top .lo{background:var(--b);box-shadow:none}
+.c-media-podcast .h{position:relative;align-self:center;height:17rem;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.c-media-podcast .h::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:var(--i);opacity:.14}
+.c-media-podcast .h svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-media-podcast .a{fill:var(--a)}.c-media-podcast .b{fill:var(--b)}.c-media-podcast .a.far{fill:oklch(from var(--accent) .8 .12 48)}.c-media-podcast .b.far{fill:oklch(from var(--accent) .74 .07 235)}
+.c-media-podcast .gl{position:absolute;top:-6px;bottom:-6px;left:0;width:34px;margin-left:-17px;border-radius:99px;background:linear-gradient(100deg,rgb(255 255 255/.5),rgb(255 255 255/.12) 45%,rgb(255 255 255/.34));box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),inset 1.5px 2px 1px -1px #fff,0 12px 26px -8px rgb(0 0 0/.35),0 2px 4px rgb(0 0 0/.1);-webkit-backdrop-filter:blur(1px) saturate(1.3) brightness(1.08);backdrop-filter:blur(1px) saturate(1.3) brightness(1.08)}
+.c-media-podcast .gl::before{content:"";position:absolute;left:50%;top:14px;bottom:14px;width:3px;margin-left:-1.5px;border-radius:9px;background:var(--i)}
+.c-media-podcast .h:focus-visible .gl{outline:3px solid var(--i);outline-offset:3px}
+.c-media-podcast .ch{position:absolute;inset:0;pointer-events:none}.c-media-podcast .ch i{position:absolute;bottom:0;width:2px;height:12px;margin-left:-1px;border-radius:2px;background:var(--i);opacity:.35}
+.c-media-podcast .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 clamp(20px,3.6cqi,38px) clamp(20px,3.4cqi,36px)}
+.c-media-podcast .bar p{margin:0;font-weight:600;font-size:var(--text-2);line-height:1.35;font-variant-numeric:tabular-nums}.c-media-podcast .bar p b{font-weight:600;font-size:var(--text-3);letter-spacing:-.02em}
+.c-media-podcast button,.c-media-podcast .q{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-media-podcast .mid{display:flex;align-items:center;gap:12px}
+.c-media-podcast .mid button{display:grid;place-items:center;width:58px;height:58px;border-radius:min(var(--radius-control),99px);background:linear-gradient(168deg,#fff,oklch(from var(--f) calc(l + .05) calc(c*.4) h));box-shadow:inset 0 1px 1px #fff,0 0 0 .5px rgb(0 0 0/.1),0 2px 3px rgb(0 0 0/.08),0 14px 22px -10px rgb(0 0 0/.35);transition:scale .35s var(--spring)}
+.c-media-podcast .mid .play{width:84px;height:84px;color:#fff;background:linear-gradient(oklch(from var(--i) calc(l + .13) c h),var(--i));box-shadow:inset 0 1px 1px rgb(255 255 255/.4),0 2px 4px rgb(0 0 0/.2),0 20px 30px -12px rgb(0 0 0/.55)}
+.c-media-podcast .mid button:active{scale:.94}.c-media-podcast :is(button,.q):focus-visible,.c-media-podcast .q:has(:focus-visible){outline:3px solid var(--i);outline-offset:3px}
+.c-media-podcast .mid svg{width:26px;height:26px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.c-media-podcast .play svg{width:34px;height:34px}
+.c-media-podcast .end{justify-self:end;display:flex;align-items:center;gap:10px}
+.c-media-podcast .q{position:relative;display:flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 18px;font-weight:600;font-size:var(--text-2);border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.5);box-shadow:inset 0 0 0 1px rgb(255 255 255/.5);white-space:nowrap}
+.c-media-podcast .q input{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:pointer}.c-media-podcast .q i{width:58px;height:36px;padding:3px;box-sizing:border-box;border-radius:99px;background:rgb(0 0 0/.2);box-shadow:inset 0 1px 3px rgb(0 0 0/.3);transition:background .25s}.c-media-podcast .q i::before{content:"";display:block;width:30px;height:30px;border-radius:99px;background:#fff;box-shadow:0 2px 5px rgb(0 0 0/.35);transition:translate .4s var(--spring)}.c-media-podcast .q :checked+i{background:var(--i)}.c-media-podcast .q :checked+i::before{translate:22px 0}
+.c-media-podcast .sp{height:48px;min-width:68px;padding:0 14px;text-align:center;font-weight:600;font-size:var(--text-2);border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.5);box-shadow:inset 0 0 0 1px rgb(255 255 255/.5);font-variant-numeric:tabular-nums}
+@container (max-width:39.99rem){.c-media-podcast .k{height:43rem}.c-media-podcast .h{height:14rem}.c-media-podcast .bar{grid-template-columns:auto auto;justify-content:space-between;gap:20px 12px}.c-media-podcast .mid{grid-column:1/-1;order:-1;justify-content:center;gap:18px}.c-media-podcast .end{grid-column:1/-1;justify-self:stretch;justify-content:space-between}.c-media-podcast .bar>p{grid-column:1/-1;text-align:center}.c-media-podcast h2{font-size:clamp(2.75rem,13cqi,4rem);min-height:1.94em;display:grid;align-content:end;justify-content:center}}
+@media (forced-colors:active){.c-media-podcast .a{fill:Highlight}.c-media-podcast .b{fill:CanvasText}.c-media-podcast .gl{border:2px solid}.c-media-podcast .q :checked+i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-media-podcast :is(.mid button,.q i,.q i::before){transition:none}.c-media-podcast .q i::before{transition:none}}
+</style>
+<section class="c-media-podcast" aria-label="A loaf that would not rise, a podcast"><div class="k">
+  <div class="top"><h2></h2><p></p></div>
+  <div class="h" tabindex="0" role="slider" aria-label="Place in the episode" aria-valuemin="0"><svg preserveAspectRatio="none" aria-hidden="true"><path class="a far"/><path class="b far"/><clipPath id="media-podcast-c"><rect x="0" y="-40" height="400" width="0"/></clipPath><g clip-path="url(#media-podcast-c)"><path class="a"/><path class="b"/></g></svg><div class="ch"></div><div class="gl"></div></div>
+  <div class="bar"><p class="n" role="status"></p>
+    <div class="mid"><button class="prev" type="button" aria-label="Chapter before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 6v12L10 12zM6 6v12"/></svg></button><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><button class="next" type="button" aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6v12l8.5-6zM18 6v12"/></svg></button></div>
+    <div class="end"><label class="q">Cut silences<input type="checkbox"><i></i></label><button class="sp" type="button"></button></div></div>
+</div></section>
+<script type="module">
+/* A sample episode of five chapters. Two people in turn: who (0 above, 1 below), seconds of talk, seconds of silence after it. */
+const CH = [['The cold kitchen', [[0, 14, 3], [1, 9, 8], [0, 18, 2], [1, 6, 7]]], ['A jar from 1974', [[1, 22, 9], [0, 5, 2], [1, 12, 6]]], ['Too much salt', [[0, 8, 2], [1, 7, 2], [0, 9, 11], [1, 16, 4]]], ['Ringing the mill', [[1, 6, 12], [0, 20, 3], [1, 11, 9]]], ['It rises', [[0, 7, 10], [1, 13, 2], [0, 5, 2], [1, 9, 5]]]];
+const TURNS = []; const STARTS = []; let end = 0; for (const [, l] of CH) { STARTS.push(end); for (const [w, t, q] of l) { TURNS.push({ w, a: end, b: end + t, c: end + t + q }); end += t + q; } } const LONG = end, WHO = ['Ines', 'Tomas'], SPEED = [1, 1.25, 1.5, 2, .75];
+const PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z', mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const loud = (t, u) => { const L = u.b - u.a, e = Math.min(4.5, L * .5), r = Math.min(1, (t - u.a) / e, (u.b - t) / e); return r <= 0 ? 0 : r * r * (3 - 2 * r) * (.68 + .2 * Math.sin(t * .47 + u.a * 2) + .12 * Math.sin(t * .93 + u.b)); };
+document.querySelectorAll('.c-media-podcast').forEach((s, no) => {
+  const $ = (q) => s.querySelector(q), h = $('.h'), svg = $('svg'), rect = $('rect'), play = $('.play'), calm = matchMedia('(prefers-reduced-motion:reduce)'), id = `media-podcast-c${no || ''}`; $('clipPath').id = id; $('g').setAttribute('clip-path', `url(#${id})`);
+  $('.ch').innerHTML = STARTS.slice(1).map(() => '<i></i>').join(''); const ticks = [...$('.ch').children], paths = ['.a', '.b'].map((q) => [...svg.querySelectorAll(q)]);
+  let cut = 0, want = 0, t = 21, on = false, sp = 0, raf = 0, last = 0, ch = -1, ctx, voice, amp, drag = false, told = '';
+  /* The time that is left once silence is taken out: a gap keeps a breath of .4 s. */
+  const real = (x, k = cut) => { let n = 0; for (const u of TURNS) { if (x <= u.a) break; n += Math.min(x, u.b) - u.a; if (x > u.b) n += (Math.min(x, u.c) - u.b) * (1 - k + k * .4 / (u.c - u.b)); } return n; };
+  const X = (x) => 0.02 * W + .96 * W * real(x) / real(LONG), back = (px) => { let lo = 0, hi = LONG; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (X(m) < px) lo = m; else hi = m; } return lo; };
+  let W = 900, H = 240;
+  const draw = () => { const mid = H * .5; for (const w of [0, 1]) { let d = ''; for (const u of TURNS) if (u.w === w) { const n = Math.max(8, Math.round((u.b - u.a) * 1.4)), P = []; for (let i = 0; i <= n; i++) { const q = u.a + (u.b - u.a) * i / n; P.push([X(q), mid + (w ? 1 : -1) * (1.5 + loud(q, u) * H * .5)]); } const y0 = mid + (w ? 1.5 : -1.5); d += `M${P[0][0].toFixed(1)} ${y0}L${P[0].map((v) => v.toFixed(1)).join(' ')}`; for (let i = 0; i < n; i++) { const [a, b, c, e] = [P[i - 1] || P[i], P[i], P[i + 1], P[i + 2] || P[i + 1]]; d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; } d += `V${y0}Z`; } for (const p of paths[w]) p.setAttribute('d', d); } ticks.forEach((e, i) => { e.style.left = `${X(STARTS[i + 1])}px`; }); };
+  const mark = () => { const x = X(t), i = STARTS.findLastIndex((a) => a <= t + .01), u = TURNS.find((v) => t < v.c) || TURNS.at(-1), who = t < u.b ? `${WHO[u.w]} speaks` : 'Nobody speaks', all = real(LONG) / SPEED[sp], left = (real(LONG) - real(t)) / SPEED[sp]; rect.setAttribute('width', Math.max(0, x)); $('.gl').style.left = `${x}px`;
+    if (i !== ch) { ch = i; $('h2').textContent = CH[i][0]; if (!calm.matches && raf) $('h2').animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' }); } $('.top p').innerHTML = `<i class="${t >= u.b ? '' : u.w ? 'lo' : 'hi'}"></i>${who}`;
+    const line = `<b>${mm(all)}</b><br>in all, ${mm(left)} left`; if (line !== told) { told = line; $('.n').innerHTML = line; } h.setAttribute('aria-valuemax', Math.round(LONG)); h.setAttribute('aria-valuenow', Math.round(t)); h.setAttribute('aria-valuetext', `${mm(t)}, ${CH[i][0]}, ${who}`);
+    if (amp) { amp.gain.setTargetAtTime(on && t < u.b ? loud(t, u) * .45 * (.55 + .45 * Math.sin(t * 19)) : 0, ctx.currentTime, .03); voice.frequency.setTargetAtTime((u.w ? 104 : 178) * (1 + .12 * Math.sin(t * 2.1) + .05 * Math.sin(t * 7.7)), ctx.currentTime, .05); } };
+  const step = (now) => { const dt = Math.min(.2, (now - last) / 1000 || .016); last = now; if (cut !== want) { cut = calm.matches ? want : want > cut ? Math.min(want, cut + dt * 2) : Math.max(want, cut - dt * 2); const c = cut; cut = c * c * (3 - 2 * c); draw(); mark(); cut = c; if (c === want) { draw(); } } if (on && !drag) { let d = dt * SPEED[sp]; const u = TURNS.find((v) => t < v.c); if (want && u && t > u.b) d *= (u.c - u.b) / .4; t += d; if (t >= LONG) { t = 0; set(false); } mark(); } raf = on || cut !== want ? requestAnimationFrame(step) : 0; };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = (v) => { on = v; play.ariaLabel = v ? 'Stop' : 'Play'; play.querySelector('path').setAttribute('d', v ? STOP : PLAY); if (v) try { if (!ctx) { ctx = new AudioContext(); voice = ctx.createOscillator(); voice.type = 'sawtooth'; amp = ctx.createGain(); amp.gain.value = 0; const a = ctx.createBiquadFilter(), b = ctx.createBiquadFilter(); a.type = 'lowpass'; a.frequency.value = 620; b.type = 'peaking'; b.frequency.value = 480; b.gain.value = 9; voice.connect(a).connect(b).connect(amp).connect(ctx.destination); voice.start(); } ctx.resume(); } catch { /* no sound here: the head still walks */ } else { amp?.gain.setTargetAtTime(0, ctx.currentTime, .02); } mark(); run(); };
+  const to = (x) => { t = Math.max(0, Math.min(LONG - .1, x)); mark(); }, chap = (d) => { const i = STARTS.findLastIndex((a) => a <= t + .01); to(d < 0 && t - STARTS[i] > 3 ? STARTS[i] : STARTS[Math.max(0, Math.min(CH.length - 1, i + d))]); };
+  play.onclick = () => set(!on); $('.prev').onclick = () => chap(-1); $('.next').onclick = () => chap(1);
+  $('.q input').onchange = (e) => { want = +e.target.checked; run(); };
+  const speed = () => { const b = $('.sp'); b.textContent = `${SPEED[sp]}×`; b.setAttribute('aria-label', `Speed ${SPEED[sp]} times. Change`); }; $('.sp').onclick = () => { sp = (sp + 1) % SPEED.length; speed(); mark(); };
+  const px = (e) => e.clientX - h.getBoundingClientRect().left;
+  h.addEventListener('pointerdown', (e) => { if (e.button) return; drag = true; h.setPointerCapture(e.pointerId); to(back(px(e))); }); h.addEventListener('pointermove', (e) => { if (drag) to(back(px(e))); }); for (const n of ['pointerup', 'pointercancel']) h.addEventListener(n, () => { drag = false; });
+  h.addEventListener('keydown', (e) => { const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (d) to(t + d); else if (e.key === 'Home') to(0); else if (e.key === 'End') to(LONG); else if (e.key === 'PageUp') chap(1); else if (e.key === 'PageDown') chap(-1); else if (e.key === ' ') set(!on); else return; e.preventDefault(); });
+  new ResizeObserver(() => { W = h.clientWidth; H = h.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); draw(); mark(); }).observe(h); speed();
+});
+</script>

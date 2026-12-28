@@ -1,0 +1,59 @@
+<!--
+id: chat-inline-edit
+title: Words changed where they stand, and you decide
+use: writing with help: a letter, a listing, a report, one passage at a time
+not: writing the whole thing for somebody; then the page starts empty and asks
+motion: a band of light runs once over the lines that change while the old words give way to the new; the glass bar opens between the lines and pushes them apart
+keys: Tab to a passage, Enter takes it, then Tab to the bar; hold Before to see the old words; Escape puts them back
+picture: weather that belongs to the letter, wide and quiet
+-->
+<style>
+.c-chat-inline-edit{container-type:inline-size;font-family:var(--font-body);color:#000}
+.c-chat-inline-edit .k{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:47rem;box-sizing:border-box;padding:clamp(10px,4cqi,48px);border-radius:var(--r-l);corner-shape:var(--corner);background:#fff}
+.c-chat-inline-edit .k>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-chat-inline-edit .l{width:min(45rem,100%);box-sizing:border-box;padding:clamp(24px,4.6cqi,52px) clamp(14px,4cqi,44px) clamp(18px,3cqi,30px);border-radius:min(var(--r-l),48px);corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.93),rgb(255 255 255/.8));box-shadow:inset 0 0 0 1px rgb(255 255 255/.8),inset 0 1.5px 0 #fff,0 50px 80px -40px rgb(0 0 0/.7);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5)}
+.c-chat-inline-edit :is(.x,.s){margin:0;padding:6px 12px;font-size:clamp(1.25rem,2.9cqi,1.75rem);line-height:1.36;letter-spacing:-.018em;font-weight:500;text-wrap:pretty}
+.c-chat-inline-edit .s{position:relative;overflow:hidden;cursor:pointer;border-radius:18px;corner-shape:var(--corner);-webkit-tap-highlight-color:transparent;transition:background .25s,opacity .25s}
+.c-chat-inline-edit .s.on{background:oklch(from var(--accent) .9 .07 225)}.c-chat-inline-edit .busy .s:not(.on),.c-chat-inline-edit .busy>.x{opacity:.56}
+.c-chat-inline-edit .s::selection,.c-chat-inline-edit .s ::selection{background:oklch(from var(--accent) .8 .11 225)}
+.c-chat-inline-edit .s::after{content:"";position:absolute;inset:-20% 0;pointer-events:none;translate:-110% 0;background:linear-gradient(100deg,#0000 30%,rgb(255 255 255/.95) 50%,#0000 70%)}
+.c-chat-inline-edit .s.go::after{animation:c-chat-inline-edit-g .8s var(--ease-move)}@keyframes c-chat-inline-edit-g{to{translate:110% 0}}
+.c-chat-inline-edit .s span{display:inline}.c-chat-inline-edit .s .nw{background:rgb(255 255 255/.75);border-radius:6px;box-shadow:0 0 0 2px rgb(255 255 255/.75)}
+.c-chat-inline-edit .o{display:grid;grid-template-rows:1fr;padding:0}
+.c-chat-inline-edit .bar{display:flex;width:max-content;max-width:100%;box-sizing:border-box;gap:4px;margin:8px 0 12px;padding:6px;color:#fff;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.3),rgb(255 255 255/.04) 50%,rgb(255 255 255/.16)),oklch(from var(--accent) .3 .05 235/.82);box-shadow:var(--glass-edge),0 18px 30px -14px rgb(0 0 0/.6);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-chat-inline-edit button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:50px;padding:0 22px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:var(--text-2);border-radius:min(var(--radius-control),99px);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring),background .2s}.c-chat-inline-edit button:active{scale:.95}
+@media (hover:hover){.c-chat-inline-edit .bar button:hover{background:rgb(255 255 255/.16)}.c-chat-inline-edit .s:not(.on):hover{background:rgb(0 0 0/.05)}}
+.c-chat-inline-edit .bar .kp,.c-chat-inline-edit .bar .kp:hover{color:#000;background:#fff}
+.c-chat-inline-edit .s:focus-visible{outline:3px solid #000;outline-offset:-1px}.c-chat-inline-edit .bar button:focus-visible{outline:3px solid #fff;outline-offset:-4px}.c-chat-inline-edit .bar .kp:focus-visible{outline-color:#000}.c-chat-inline-edit .ft button:focus-visible{outline:3px solid #000;outline-offset:2px}
+.c-chat-inline-edit .ft{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:0 12px;font-weight:600;font-size:var(--text-2)}.c-chat-inline-edit .ft p{margin:0}.c-chat-inline-edit .ft button{color:#fff;background:#000}
+@container (max-width:39.99rem){.c-chat-inline-edit .bar{width:100%}.c-chat-inline-edit .bar button{flex:1;padding:0 8px}.c-chat-inline-edit :is(.x,.s){padding:6px 8px}.c-chat-inline-edit .ft{padding:0 6px}}
+@media (forced-colors:active){.c-chat-inline-edit :is(.bar,.s.on,.l){border:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-chat-inline-edit :is(.s,button){transition:none}.c-chat-inline-edit .s.go::after{animation:none}}
+</style>
+<section class="c-chat-inline-edit" aria-label="A letter with help, a sample"><div class="k">
+  <img src="pictures/place-18.webp" alt="A forest under deep snow">
+  <div class="l"><p class="x">Dear Mr Lindqvist,</p><div class="b"></div><p class="x">Yours, Hanna Weir</p><div class="ft"><p role="status"></p><button type="button">Copy the letter</button></div></div>
+</div></section>
+<script type="module">
+/* A sample: the other wordings were written beforehand, one for each wish. */
+const WISH = ['Shorter', 'Warmer', 'Plainer'], TEXT = [['I am writing once again with regard to the heating in our flat, which has not been working since Monday.', 'The heating has been off since Monday.', 'I hope you are well. Our heating stopped on Monday, and we do miss it.', 'Our heating broke on Monday. It is still broken.'], ['The temperature in the bedroom was measured this morning at thirteen degrees, which I trust you will agree is not acceptable.', 'It was 13 degrees in the bedroom this morning.', 'It was thirteen degrees in the bedroom this morning, and the little one sleeps in her coat.', 'This morning the bedroom was at 13 degrees. That is too cold to sleep in.'], ['I would be grateful if somebody could be sent at your earliest convenience.', 'Please send someone tomorrow.', 'Could someone come tomorrow? I am home all day, and there will be coffee.', 'Please send someone by Thursday. I am at home all day.']];
+for (const s of document.querySelectorAll('.c-chat-inline-edit')) {
+  const $ = (q) => s.querySelector(q), l = $('.l'), b = $('.b'), note = $('.ft p'), calm = matchMedia('(prefers-reduced-motion:reduce)'), bar = document.createElement('div'); bar.className = 'o'; let on = null, was = '';
+  const ps = TEXT.map((v) => { const e = document.createElement('p'); e.className = 's'; e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-expanded', 'false'); e.textContent = v[0]; b.append(e); return { e, v, t: v[0] }; });
+  const words = () => `Dear Mr Lindqvist, ${ps.map((p) => p.t).join(' ')} Yours, Hanna Weir`.split(/\s+/).length, tell = (t) => { note.textContent = t || `${words()} words. Press any passage`; };
+  /* What the new wording has that the old one had not, by the longest run of words in common. */
+  const mark = (from, to) => { const a = from.split(' '), c = to.split(' '), g = Array.from({ length: a.length + 1 }, () => Array(c.length + 1).fill(0)); for (let i = a.length - 1; i >= 0; i--) for (let j = c.length - 1; j >= 0; j--) g[i][j] = a[i] === c[j] ? g[i + 1][j + 1] + 1 : Math.max(g[i + 1][j], g[i][j + 1]); let i = 0, j = 0, out = '', run = []; const end = () => { if (run.length) out += `<span class="nw">${run.join(' ')}</span> `; run = []; }; while (j < c.length) if (i < a.length && a[i] === c[j]) { end(); out += `${c[j]} `; i++; j++; } else if (i < a.length && g[i + 1][j] >= g[i][j + 1]) i++; else run.push(c[j++]); end(); return out.trim(); };
+  const grow = (f) => { const h = l.offsetHeight, old = ps.map((p) => p.e.getBoundingClientRect().top - l.getBoundingClientRect().top); f(); if (calm.matches || !h) return; ps.forEach((p, i) => { const d = old[i] - (p.e.getBoundingClientRect().top - l.getBoundingClientRect().top); if (Math.abs(d) > 1) p.e.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,1,.4,1)' }); }); };
+  const buttons = (l2) => { bar.innerHTML = `<div class="bar" role="toolbar" aria-label="Change this passage">${l2.map(([t, c]) => `<button type="button" class="${c}">${t}</button>`).join('')}</div>`; if (!calm.matches) bar.firstChild.animate([{ opacity: 0, scale: .9, translate: '0 -14px' }, { opacity: 1, scale: 1, translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.5,1)' }); };
+  const take = (p) => { if (on === p) return; if (on) settle(true); on = p; was = p.t; grow(() => { p.e.classList.add('on'); p.e.ariaExpanded = 'true'; l.classList.add('busy'); p.e.after(bar); buttons(WISH.filter((w, i) => p.v[i + 1] !== p.t).map((w) => [w, 'w'])); }); tell('Sample wordings, three ways'); };
+  const settle = (keep, back) => { if (!on) return; const p = on; on = null; grow(() => { if (!keep) p.t = was; p.e.textContent = p.t; p.e.classList.remove('on', 'go'); p.e.ariaExpanded = 'false'; l.classList.remove('busy'); bar.remove(); }); tell(keep ? p.t === was ? '' : `Kept. ${words()} words now` : 'As it was'); getSelection().removeAllRanges(); if (back) p.e.focus({ preventScroll: true }); };
+  const change = (w) => { const p = on; p.t = p.v[WISH.indexOf(w) + 1]; p.e.classList.add('go'); const put = () => { if (on !== p) return; grow(() => { p.e.innerHTML = mark(was, p.t); buttons([['Keep', 'kp'], ['Before', 'bf'], ['Undo', 'ud']]); }); bar.querySelector('.kp').focus({ preventScroll: true }); tell(`${p.t.split(' ').length} words, before ${was.split(' ').length}`); setTimeout(() => p.e.classList.remove('go'), 500); }; if (calm.matches) put(); else setTimeout(put, 330); };
+  const before = (y) => { if (on) on.e.innerHTML = y ? was : mark(was, on.t); };
+  b.addEventListener('click', (e) => { const p = ps.find((x) => x.e.contains(e.target)); if (p) return take(p); const c = e.target.closest('button'); if (!c || !on) return; if (c.className === 'w') { if (on.e.classList.contains('go')) return; change(c.textContent); } else if (c.className === 'kp') settle(true, true); else if (c.className === 'ud') settle(false, true); });
+  /* Words that were marked by hand count as well: the passage they lie in is taken. */
+  l.addEventListener('pointerup', () => { const g = getSelection(); if (!g.isCollapsed && !on) { const p = ps.find((x) => g.containsNode(x.e, true)); if (p) take(p); } });
+  for (const [n, y] of [['pointerdown', true], ['pointerup', false], ['pointerleave', false], ['pointercancel', false]]) bar.addEventListener(n, (e) => { if (e.target.closest?.('.bf') || (!y && n === 'pointerleave' && bar.querySelector('.bf'))) before(y); }, n === 'pointerleave');
+  bar.addEventListener('contextmenu', (e) => e.preventDefault()); l.addEventListener('keydown', (e) => { const p = ps.find((x) => x.e === e.target), bf = e.target.closest('.bf'); if (e.key === 'Escape' && on) { e.preventDefault(); settle(false, true); } else if ((e.key === 'Enter' || e.key === ' ') && p) { e.preventDefault(); take(p); bar.querySelector('button').focus({ preventScroll: true }); } else if (bf && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); before(true); } }); l.addEventListener('keyup', (e) => { if (e.target.closest('.bf')) before(false); });
+  $('.ft button').onclick = async () => { settle(true); try { await navigator.clipboard.writeText(['Dear Mr Lindqvist,', ...ps.map((p) => p.t), 'Yours, Hanna Weir'].join('\n\n')); tell('Copied'); } catch { tell('Copying was not allowed here'); } }; tell(); take(ps[1]);
+}
+</script>
