@@ -1,0 +1,55 @@
+<!--
+id: ppl-ask-person
+title: Point at what is broken and write to whoever mends it
+use: a small firm where different people know different things, and each has their own days
+not: one address for everything, or a help desk with a queue
+motion: what you point at comes forward on a spring and the others step back; person and answer time change with it
+keys: arrows go from thing to thing, Tab to the letter, Escape in the letter leaves it as it was
+picture: thing-1, thing-4 and thing-7, cut out: a violin of 1669, a pocket watch of 1820 and an armchair of about 1860, from a museum. Put your people's own photographs here if they agree
+set: data-zone is the time zone of the workshop; each person's days, hours and how long they take stand in the script; data-now="2027-05-08T11:20" shows another moment
+-->
+<style>
+.c-ppl-ask-person{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ppl-ask-person *{box-sizing:border-box}
+.c-ppl-ask-person :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-ask-person :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ppl-ask-person :where(p){text-wrap:pretty}
+.c-ppl-ask-person button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-ask-person img{display:block;max-width:none}
+.c-ppl-ask-person :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-ask-person [hidden]{display:none!important}
+.c-ppl-ask-person .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-ask-person{color:oklch(from var(--accent) .24 .05 175);background:linear-gradient(160deg,oklch(from var(--accent) .94 .05 172),oklch(from var(--accent) .87 .075 170))}
+.c-ppl-ask-person form{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:43rem}
+.c-ppl-ask-person .things{position:relative;border:0;min-width:0;min-height:26rem}
+.c-ppl-ask-person .things label{position:absolute;left:var(--x);bottom:9%;height:78%;width:34%;cursor:pointer;transform-origin:50% 100%;translate:-50% 0;transition:left .6s var(--ease-out),scale .6s var(--spring),filter .4s,opacity .4s;scale:.5;opacity:.75}.c-ppl-ask-person .things label.on{scale:1;z-index:2;opacity:1;width:auto;aspect-ratio:.7}
+.c-ppl-ask-person .things img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 16px oklch(from var(--accent) .4 .08 172/.42))}
+.c-ppl-ask-person .things input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-ppl-ask-person .things label:has(:focus-visible){outline:3px solid;outline-offset:6px;border-radius:24px}
+@media (hover:hover){.c-ppl-ask-person .things label:not(.on):hover{scale:.55;opacity:1}}
+.c-ppl-ask-person .w{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(20px,4.4cqi,50px);padding-left:0;min-width:0}
+.c-ppl-ask-person h2{font-size:clamp(2.5rem,6.2cqi,4.4rem);line-height:.95}.c-ppl-ask-person .w>div>p{margin-top:12px;font-weight:550;font-size:1.1875rem;max-width:24rem;text-wrap:balance}
+.c-ppl-ask-person .box{display:grid;border-radius:30px;corner-shape:var(--corner);background:#fff;box-shadow:0 1px 2px oklch(from var(--accent) .4 .08 172/.25),0 24px 40px -20px oklch(from var(--accent) .35 .09 172/.55);padding:10px}
+.c-ppl-ask-person textarea{min-height:8.4rem;padding:14px 16px;resize:none;border:0;background:none;font:inherit;font-size:1.125rem;color:inherit;border-radius:22px}.c-ppl-ask-person textarea::placeholder{color:oklch(from var(--accent) .5 .03 175);opacity:1}
+.c-ppl-ask-person .go{justify-self:end;height:54px;padding:0 28px;border-radius:99px;font-weight:650;color:#fff;background:oklch(from var(--accent) .4 .085 172);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 10px 18px -8px oklch(from var(--accent) .35 .09 172/.8);transition:scale .3s var(--spring)}.c-ppl-ask-person .go:active{scale:.97}
+.c-ppl-ask-person .done{padding:16px;display:grid;gap:14px;justify-items:start;font-size:1.1875rem;font-weight:550;text-wrap:balance}.c-ppl-ask-person .done b{font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.75rem;letter-spacing:-.02em}.c-ppl-ask-person .done button{height:48px;padding:0 22px;border-radius:99px;font-weight:650;background:oklch(from var(--accent) .93 .04 172)}
+.c-ppl-ask-person [hidden]{display:none}
+@container (max-width:43.99rem){.c-ppl-ask-person form{grid-template-columns:1fr}.c-ppl-ask-person .things{height:21rem;min-height:0}.c-ppl-ask-person .things label{bottom:4%;height:90%}.c-ppl-ask-person .w{padding:14px 20px 20px}}
+@media (prefers-reduced-motion:reduce){.c-ppl-ask-person *,.c-ppl-ask-person ::before,.c-ppl-ask-person ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ppl-ask-person" data-zone="Europe/Dublin" aria-labelledby="ppl-ask-person-h"><form><fieldset class="things"><legend class="sr">What is broken?</legend></fieldset><div class="w"><div aria-live="polite"><h2 id="ppl-ask-person-h"></h2><p></p></div><div class="box"><textarea aria-label="What happened to it?" name="text"></textarea><button class="go" type="submit">Send</button><div class="done" role="status" tabindex="-1" hidden><b></b><span></span><button type="button">Take it back</button></div></div></div></form></section>
+<script type="module">
+/* thing, picture, who, what they are good for, days (0 is Sunday), from, to, hours of work until they answer, what to write */
+const ASK = [['violin', 'pictures/thing-1.webp', 'Ask the string bench', 'Violins, guitars, anything with a neck.', [1, 2, 3, 4], 9, 16, 3, 'It fell off the piano and now it buzzes on the low string.'], ['pocket watch', 'pictures/thing-4.webp', 'Ask the small parts', 'Watches and clocks. Works with the radio off.', [2, 4], 10, 15, 4, 'It stops at twenty past four, every day.'], ['armchair', 'pictures/thing-7.webp', 'Ask upholstery', 'Chairs and sofas, inside and out.', [1, 2, 3, 4, 5], 8, 17, 1, 'One spring has come through and it bites.']], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+let own = 0; for (const s of document.querySelectorAll('.c-ppl-ask-person')) {
+  const $ = (q) => s.querySelector(q), F = $('form'), set = $('.things'), h = $('h2'), p = $('.w p'), ta = $('textarea'), go = $('.go'), done = $('.done'), name = `ppl-ask-person-${++own}`; let at = 0;
+  set.insertAdjacentHTML('beforeend', ASK.map(([n, src], i) => `<label><input type="radio" name="${name}" value="${i}"${i ? '' : ' checked'} aria-label="The ${n}"><img src="${src}" alt=""></label>`).join('')); const L = [...set.querySelectorAll('label')];
+  const now = () => { if (s.dataset.now) { const d = new Date(`${s.dataset.now}Z`); return [d.getUTCDay(), d.getUTCHours() * 60 + d.getUTCMinutes()]; } const q = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: s.dataset.zone, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value])); return [DAY.indexOf(q.weekday), +q.hour * 60 + +q.minute]; };
+  /* Walk through their working hours from now until the answer is due, then to the next whole quarter. */
+  const due = ([, , , , days, a, b, need]) => { let [d, m] = now(), left = need * 60, n = 0; for (;;) { if (days.includes(d)) { const x = Math.max(m, a * 60), room = b * 60 - x; if (room >= left) { m = Math.ceil((x + left) / 15) * 15; break; } if (room > 0) left -= room; } d = (d + 1) % 7; m = 0; n++; } const c = `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`; return n ? n === 1 ? `tomorrow by ${c}` : n > 6 ? `next ${DAY[d]} by ${c}` : `on ${DAY[d]} by ${c}` : `today by ${c}`; };
+  const draw = () => { const a = ASK[at], rest = ASK.map((_, i) => i).filter((i) => i !== at); L.forEach((l, i) => { l.classList.toggle('on', i === at); l.style.setProperty('--x', i === at ? '50%' : rest.indexOf(i) ? '89%' : '11%'); }); h.textContent = a[2]; p.textContent = `${a[3]} You hear back ${due(a)}.`; ta.placeholder = a[8]; };
+  set.onchange = (e) => { at = +e.target.value; draw(); };
+  const flip = (sent) => { ta.hidden = go.hidden = sent; done.hidden = !sent; set.disabled = sent; };
+  F.onsubmit = (e) => { e.preventDefault(); if (!ta.value.trim()) { ta.focus(); return; } done.children[0].textContent = 'It is on the bench.'; done.children[1].textContent = `You hear back ${due(ASK[at])}. ${DAY[now()[0]] ? 'Until then nothing happens to it.' : ''}`.trim(); flip(true); done.focus({ preventScroll: true }); }; done.querySelector('button').onclick = () => { flip(false); ta.focus({ preventScroll: true }); };
+  draw(); setInterval(() => { if (s.isConnected && !ta.hidden) draw(); }, 60000);
+}
+</script>

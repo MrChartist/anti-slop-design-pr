@@ -1,0 +1,64 @@
+<!--
+id: sec-place-hours
+title: How long have you got? The place fits itself into your hours, by the clock at its gate
+use: a garden, a museum, a park, a fair: a place with several things to see and an hour when it shuts
+not: a shop; there it is enough to say open or shut
+motion: the photographs grow and fold on a spring as minutes are given to them; a photograph is as wide as the time you spend there
+keys: the time is a slider, a quarter of an hour at a press; each photograph is a button that leaves it out or takes it back
+picture: five from one place, all calm enough at the foot for a line. These come from several places and the garden is made up
+set: data-zone is the time zone of the place; data-now="2027-05-08T11:20" shows another moment for trying out
+-->
+<style>
+.c-sec-place-hours{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-sec-place-hours *{box-sizing:border-box}
+.c-sec-place-hours :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-sec-place-hours :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-sec-place-hours :where(p){text-wrap:pretty}
+.c-sec-place-hours button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-sec-place-hours img{display:block;max-width:none}
+.c-sec-place-hours :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-sec-place-hours [hidden]{display:none!important}
+.c-sec-place-hours .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-sec-place-hours{color:oklch(from var(--accent) .25 .05 155);background:radial-gradient(100% 90% at 80% 0,oklch(from var(--accent) .97 .035 140),oklch(from var(--accent) .9 .06 152))}
+.c-sec-place-hours .in{display:grid;gap:clamp(20px,3cqi,32px);padding:clamp(22px,4.2cqi,48px) clamp(12px,2.6cqi,28px) clamp(12px,2.6cqi,28px)}
+.c-sec-place-hours .top{display:grid;grid-template-columns:1fr minmax(0,20rem);align-items:end;gap:14px 40px;padding:0 clamp(8px,1.8cqi,20px)}
+.c-sec-place-hours h2{font-size:clamp(2.8rem,8.4cqi,6rem);line-height:.92;font-variant-numeric:tabular-nums}
+.c-sec-place-hours .now{font-weight:550;text-wrap:balance}.c-sec-place-hours .now b{display:block;font-weight:650;font-size:1.25rem}
+.c-sec-place-hours .rng{padding:0 clamp(8px,1.8cqi,20px)}
+.c-sec-place-hours input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.c-sec-place-hours input[type=range]:active{cursor:grabbing}
+.c-sec-place-hours input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--fi) calc(var(--p,0)*1%),var(--tr) 0);box-shadow:inset 0 1px 3px rgb(0 0 0/.34)}
+.c-sec-place-hours input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--fi) calc(var(--p,0)*1%),var(--tr) 0);box-shadow:inset 0 1px 3px rgb(0 0 0/.34)}
+.c-sec-place-hours input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:32px;margin-top:-10px;border:0;border-radius:99px;background:linear-gradient(#fff,oklch(from var(--accent) .94 .01 h));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.3),0 8px 16px -5px rgb(0 0 0/.45)}
+.c-sec-place-hours input[type=range]::-moz-range-thumb{width:44px;height:32px;border:0;border-radius:99px;background:linear-gradient(#fff,oklch(from var(--accent) .94 .01 h));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.3),0 8px 16px -5px rgb(0 0 0/.45)}
+.c-sec-place-hours input[type=range]:focus-visible{outline-offset:2px;border-radius:14px}
+.c-sec-place-hours .rng input{--fi:oklch(from var(--accent) .42 .11 155);--tr:oklch(from var(--accent) .4 .09 155/.2)}
+.c-sec-place-hours .row{display:flex;gap:8px;height:24rem}
+.c-sec-place-hours .row button{position:relative;overflow:hidden;flex:0 0 64px;min-width:0;border-radius:var(--r-m);corner-shape:var(--corner);color:#fff;text-align:left;transition:flex .55s var(--ease-out),opacity .3s;outline-offset:3px}.c-sec-place-hours .row button.in2{flex:var(--g) 1 64px}
+.c-sec-place-hours .row img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s}.c-sec-place-hours .row button:not(.in2) img{filter:brightness(.6) saturate(.25)}
+.c-sec-place-hours .row button::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(#0000,rgb(0 0 0/.74))}
+.c-sec-place-hours .row span{position:absolute;z-index:1;left:20px;bottom:18px;width:15rem;transition:opacity .3s .15s}.c-sec-place-hours .row b{display:block;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:-.02em;font-size:clamp(1.3rem,2.4cqi,1.75rem);line-height:1.06}.c-sec-place-hours .row small{display:block;margin-top:5px;font-size:1rem;font-weight:550}
+.c-sec-place-hours .row button.slim span{left:50%;bottom:18px;width:max-content;writing-mode:vertical-rl;translate:-50% 0;rotate:180deg}.c-sec-place-hours .row .slim b{font-size:1.125rem}.c-sec-place-hours .row .slim small{display:none}
+@container (max-width:39.99rem){.c-sec-place-hours .top{grid-template-columns:1fr}.c-sec-place-hours .row{flex-direction:column;height:33rem}.c-sec-place-hours .row button{flex-basis:46px;border-radius:20px}.c-sec-place-hours .row button.in2{flex-basis:46px}.c-sec-place-hours .row span,.c-sec-place-hours .row button.slim span{left:18px;bottom:auto;top:50%;translate:0 -50%;rotate:none;writing-mode:horizontal-tb;width:auto;right:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.c-sec-place-hours .row button:not(.slim) span{top:auto;bottom:14px;translate:none}.c-sec-place-hours .row small,.c-sec-place-hours .row .slim small{display:block;margin:0;white-space:nowrap}.c-sec-place-hours .row b,.c-sec-place-hours .row .slim b{font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){.c-sec-place-hours *,.c-sec-place-hours ::before,.c-sec-place-hours ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-sec-place-hours" data-zone="Europe/Dublin" aria-labelledby="sec-place-hours-h"><div class="in"><div class="top"><h2 id="sec-place-hours-h"></h2><p class="now" role="status"></p></div><div class="rng"><input type="range" min="30" max="300" step="15" value="150" aria-label="How long you have"></div><div class="row"></div></div></section>
+<script type="module">
+/* Open 9:30 to 17:00, shut on Mondays. What there is, the minutes it takes, in the order you come to it; the last figure is what goes first when time is short. */
+const OPEN = [570, 1020], SHUT = [1], SEE = [['The pine walk', 45, 2, 'pictures/green-1.webp', 'A path between tall pines in mist'], ['Meadow', 30, 1, 'pictures/green-3.webp', 'A lone tree in a misty meadow'], ['The lake', 50, 4, 'pictures/sea-3.webp', 'A jetty on a still lake'], ['Shore hut', 40, 5, 'pictures/room-5.webp', 'A wooden shelter that looks out to sea'], ['Cake', 35, 3, 'pictures/food-5.webp', 'Pastries under a glass cover']], WALK = 5, DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hm = (m) => `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, long = (m) => { const h = m / 60 | 0, q = m % 60, f = { 15: '¼', 30: '½', 45: '¾' }[q]; return h ? f ? `${h}${f} hours` : q ? `${h} h ${q} min` : `${h} ${h > 1 ? 'hours' : 'hour'}` : `${q} minutes`; };
+for (const s of document.querySelectorAll('.c-sec-place-hours')) {
+  const h = s.querySelector('h2'), now = s.querySelector('.now'), r = s.querySelector('input'), row = s.querySelector('.row'), no = new Set();
+  row.innerHTML = SEE.map(([n, , , src, alt]) => `<button type="button"><img src="${src}" alt="${alt}"><span><b>${n}</b><small></small></span></button>`).join(''); const B = [...row.children];
+  /* The clock at the gate, whatever the clock of the reader says. */
+  const gate = () => { if (s.dataset.now) { const d = new Date(`${s.dataset.now}Z`); return [d.getUTCDay(), d.getUTCHours() * 60 + d.getUTCMinutes()]; } const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: s.dataset.zone, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value])); return [DAY.indexOf(p.weekday), +p.hour * 60 + +p.minute]; };
+  const draw = () => { const T = +r.value, [d, t] = gate(), open = !SHUT.includes(d) && t >= OPEN[0] && t < OPEN[1] - 30, room = OPEN[1] - t; r.style.setProperty('--p', (T - 30) / 2.7); h.textContent = `You have ${long(T)}`; r.setAttribute('aria-valuetext', long(T));
+    /* The best first, as long as they fit, with five minutes on foot between them. What is left over goes to those already in. */
+    const can = SEE.map((x, i) => i).filter((i) => !no.has(i)).sort((a, b) => SEE[a][2] - SEE[b][2]), pick = []; let used = 0; for (const i of can) { const m = SEE[i][1] + (pick.length ? WALK : 0); if (used + m <= T) { pick.push(i); used += m; } } const rest = T - used, more = pick.length ? Math.floor(rest / pick.length / 5) * 5 : 0;
+    B.forEach((b, i) => { const y = pick.includes(i), m = SEE[i][1] + more; b.classList.toggle('in2', y); b.style.setProperty('--g', y ? m : 0); b.lastChild.lastChild.textContent = y ? `${m} minutes` : no.has(i) ? 'left out' : 'no time'; b.ariaPressed = String(!no.has(i)); }); slim();
+    const start = open ? t : OPEN[0], end = start + T, late = open && end > OPEN[1]; let k = open ? 0 : t < OPEN[0] && !SHUT.includes(d) ? 0 : 1; if (!open) while (SHUT.includes((d + k) % 7)) k++;
+    const A = open ? `Open now, it is ${hm(t)} there` : `Shut just now, it is ${hm(t)} there`, Z = open ? late ? `The gate shuts at ${hm(OPEN[1])}, so you would lose the last ${long(end - OPEN[1])}.` : `Come in now and you are out by ${hm(end)}. Bus 44 stops at the gate.` : `Come at ${hm(OPEN[0])} ${k ? k === 1 ? 'tomorrow' : `on ${DAY[(d + k) % 7]}` : 'today'} and you are out by ${hm(end)}. Bus 44 stops at the gate.`; if (now.dataset.t !== A + Z) { now.dataset.t = A + Z; now.innerHTML = `<b>${A}</b>${Z}`; } };
+  const slim = () => { const col = getComputedStyle(row).flexDirection === 'column', S = row[col ? 'clientHeight' : 'clientWidth'], g = B.filter((b) => b.classList.contains('in2')), sum = g.reduce((a, b) => a + +b.style.getPropertyValue('--g'), 0), free = S - 8 * (B.length - 1) - (col ? 46 : 64) * B.length; B.forEach((b) => b.classList.toggle('slim', !b.classList.contains('in2') || (col ? 46 : 64) + free * b.style.getPropertyValue('--g') / sum < (col ? 74 : 118))); };
+  B.forEach((b, i) => { b.onclick = () => { if (!no.delete(i)) no.add(i); draw(); }; }); r.oninput = draw; new ResizeObserver(slim).observe(row); draw(); setInterval(() => { if (s.isConnected) draw(); }, 20000);
+}
+</script>

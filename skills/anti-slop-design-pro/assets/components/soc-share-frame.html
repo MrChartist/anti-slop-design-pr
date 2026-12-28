@@ -1,0 +1,60 @@
+<!--
+id: soc-share-frame
+title: One photograph, three shapes, and you see what each of them leaves out
+use: before a picture is sent or posted, when it can go out square, tall or wide
+not: a picture that is always used whole
+motion: the clear frame grows from one shape into the next in 420ms and follows the hand one to one; what is left out stays behind frosted glass. Shown as they get it, the piece moves into a message in half a second
+keys: arrows choose the shape; Tab to the frame and arrows move it over the photograph
+picture: place-2.webp, wide, with two small walkers one can lose. Where they are stands in the script
+-->
+<style>
+.c-soc-share-frame{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-soc-share-frame *{box-sizing:border-box}
+.c-soc-share-frame :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-soc-share-frame :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-soc-share-frame :where(p){text-wrap:pretty}
+.c-soc-share-frame button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-soc-share-frame img{display:block;max-width:none}
+.c-soc-share-frame :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-soc-share-frame [hidden]{display:none!important}
+.c-soc-share-frame .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-soc-share-frame{height:43rem;color:#fff;background:oklch(from var(--accent) .84 .05 55)}
+.c-soc-share-frame .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.c-soc-share-frame .veil{position:absolute;inset:0;background:oklch(from var(--accent) .34 .04 45/.5);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+/* The message they get lies under the frame and is empty until the piece arrives in it. */
+.c-soc-share-frame .their{position:absolute;inset:0;background:radial-gradient(90% 90% at 20% 0,oklch(from var(--accent) .97 .02 70),oklch(from var(--accent) .88 .05 52));opacity:0;transition:opacity .45s}.c-soc-share-frame.sent .their{opacity:1}
+.c-soc-share-frame .fr{position:absolute;left:0;top:0;overflow:hidden;border-radius:26px;corner-shape:var(--corner);cursor:grab;touch-action:none;outline-offset:5px;box-shadow:0 0 0 2.5px #fff,0 30px 60px -20px rgb(0 0 0/.6)}.c-soc-share-frame .fr:active{cursor:grabbing}.c-soc-share-frame.sent .fr{cursor:default;box-shadow:0 0 0 6px #fff,0 1px 2px 6px rgb(0 0 0/.12),0 26px 50px -18px rgb(80 40 10/.55)}
+.c-soc-share-frame .fr img{position:absolute}
+.c-soc-share-frame .top{position:absolute;left:clamp(20px,3.6cqi,40px);top:clamp(20px,3.6cqi,38px);max-width:calc(100% - 40px);pointer-events:none;transition:color .4s}.c-soc-share-frame .top h2{font-size:clamp(2.3rem,5cqi,3.5rem);max-width:6.6em}.c-soc-share-frame .top p{margin-top:12px;font-weight:600;font-variant-numeric:tabular-nums}.c-soc-share-frame.sent .top{color:oklch(from var(--accent) .27 .05 45)}
+.c-soc-share-frame .dock{position:absolute;left:clamp(12px,3cqi,32px);right:clamp(12px,3cqi,32px);bottom:clamp(12px,3cqi,30px);display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.c-soc-share-frame fieldset{display:flex;padding:6px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(14px) brightness(.62);backdrop-filter:blur(14px) brightness(.62);box-shadow:var(--glass-edge)}
+.c-soc-share-frame label{position:relative;display:flex;align-items:center;gap:10px;height:50px;padding:0 20px;border-radius:99px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}.c-soc-share-frame label:has(:checked){background:#fff;color:oklch(from var(--accent) .25 .04 45);box-shadow:0 4px 10px -3px rgb(0 0 0/.5)}.c-soc-share-frame label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.c-soc-share-frame label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-soc-share-frame label i{border:2px solid currentColor;border-radius:4px}.c-soc-share-frame label:nth-of-type(1) i{width:17px;height:17px}.c-soc-share-frame label:nth-of-type(2) i{width:13px;height:21px}.c-soc-share-frame label:nth-of-type(3) i{width:23px;height:13px}
+.c-soc-share-frame .go{height:62px;padding:0 28px;border-radius:99px;background:#fff;color:oklch(from var(--accent) .25 .04 45);font-weight:650;box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 12px 24px -10px rgb(0 0 0/.55);transition:scale .3s var(--spring)}.c-soc-share-frame .go:active{scale:.97}
+@container (max-width:39.99rem){.c-soc-share-frame .dock{flex-wrap:nowrap}.c-soc-share-frame label{width:52px;padding:0;justify-content:center}.c-soc-share-frame label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.c-soc-share-frame .go{flex:1;padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.c-soc-share-frame *,.c-soc-share-frame ::before,.c-soc-share-frame ::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-soc-share-frame label:has(:checked){outline:3px solid Highlight}}
+</style>
+<section class="c-soc-share-frame" aria-labelledby="soc-share-frame-h"><img class="bg" src="pictures/place-2.webp" alt="Dunes in long shadows, two small walkers at the bottom left"><div class="veil"></div><div class="their"></div>
+  <div class="fr" tabindex="0" role="group" aria-label="The frame, arrows move it"><img src="pictures/place-2.webp" alt=""></div>
+  <div class="top"><h2 id="soc-share-frame-h" role="status"></h2><p></p></div>
+  <div class="dock"><fieldset aria-label="Shape"><label><i></i><input type="radio" name="soc-share-frame-r" value="0" checked><span>Square</span></label><label><i></i><input type="radio" name="soc-share-frame-r" value="1"><span>Tall</span></label><label><i></i><input type="radio" name="soc-share-frame-r" value="2"><span>Wide</span></label></fieldset><button class="go" type="button" aria-pressed="false">As they get it</button></div></section>
+<script type="module">
+const SHAPE = [1, 4 / 5, 16 / 9], WALK = [.285, .765, .345, .865]; let own = 0;
+for (const s of document.querySelectorAll('.c-soc-share-frame')) {
+  const $ = (q) => s.querySelector(q), bg = $('.bg'), fr = $('.fr'), im = fr.firstChild, h = $('h2'), p = $('.top p'), go = $('.go'), R = [...s.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion:reduce)'); own++; for (const r of R) r.name += own; R[0].checked = true;
+  let W = 0, H = 0, k = 1, ox = 0, oy = 0, nw = 1180, nh = 860, at = 0, x = 0, y = 0, w = 0, hh = 0, sent = false, run = null;
+  const put = (a) => { fr.style.cssText = `width:${a.w}px;height:${a.h}px;transform:translate(${a.x}px,${a.y}px)`; im.style.cssText = `width:${nw * a.k}px;height:${nh * a.k}px;left:${a.l}px;top:${a.t}px`; }, live = () => ({ x, y, w, h: hh, k, l: ox - x, t: oy - y });
+  /* In a message the piece is a good deal smaller, but it is the same piece. */
+  const mini = () => { const m = W < 640 ? Math.min(W - 64, 250) : 330, z = Math.min(m / w, (H * .5) / hh), a = live(); return { x: W < 640 ? W - w * z - 24 : W * .62 - w * z / 2, y: W < 640 ? 232 : H * .44 - hh * z / 2, w: w * z, h: hh * z, k: k * z, l: a.l * z, t: a.t * z }; };
+  const to = (b) => { cancelAnimationFrame(run?.f); const a = run?.now || live(), mix = {}; if (calm.matches || !a.w) { put(b); run = { now: b }; return; } const t0 = performance.now(), f = (n) => { const u = Math.min(1, (n - t0) / 440), e = 1 - (1 - u) ** 3 * Math.cos(u * 2.2); for (const i in b) mix[i] = a[i] + (b[i] - a[i]) * e; put(mix); run.now = { ...mix }; if (u < 1) run.f = requestAnimationFrame(f); }; run = { now: a, f: requestAnimationFrame(f) }; };
+  const tell = () => { const px = [Math.round(w / k), Math.round(hh / k)], l = (x - ox) / k / nw, t = (y - oy) / k / nh, r = l + px[0] / nw, b = t + px[1] / nh, all = WALK[0] >= l && WALK[2] <= r && WALK[1] >= t && WALK[3] <= b, none = WALK[2] <= l || WALK[0] >= r || WALK[3] <= t || WALK[1] >= b, m = sent ? all ? 'They see the dunes and both of you' : none ? 'They see dunes, and nobody' : 'They see half of you' : all ? 'Both walkers are in' : none ? 'The walkers are lost' : 'You cut the walkers in half'; if (h.textContent !== m) h.textContent = m; p.textContent = `${px[0]} by ${px[1]} pixels, ${Math.round(px[0] * px[1] / nw / nh * 100)}% of the photograph`; };
+  const hold = () => { const lo = Math.max(0, ox) + 10, to2 = Math.min(W, ox + nw * k) - 10; x = Math.max(lo, Math.min(to2 - w, x)); y = Math.max(Math.max(0, oy) + 10, Math.min(Math.min(H, oy + nh * k) - 88 - hh, y)); };
+  const size = () => { const r = SHAPE[at], slim = W < 640, mw = slim ? W - 48 : W * .52, mh = H * (slim ? .5 : .63), cx = x + w / 2, cy = y + hh / 2; w = Math.min(mw, mh * r); hh = w / r; x = cx - w / 2; y = cy - hh / 2; hold(); };
+  const pick = (i) => { at = i; const a = run?.now || live(); size(); run = { now: a }; to(sent ? mini() : live()); tell(); }; R.forEach((r, i) => { r.onchange = () => pick(i); });
+  const move = (a, b) => { x = a; y = b; hold(); cancelAnimationFrame(run?.f); run = null; put(live()); tell(); };
+  let g = null; fr.onpointerdown = (e) => { if (e.button || sent) return; e.preventDefault(); fr.focus({ preventScroll: true, focusVisible: false }); fr.setPointerCapture(e.pointerId); g = [x - e.clientX, y - e.clientY]; }; fr.onpointermove = (e) => { if (g) move(e.clientX + g[0], e.clientY + g[1]); }; fr.onpointerup = fr.onpointercancel = () => { g = null; }; fr.onkeydown = (e) => { const d = { ArrowLeft: [-18, 0], ArrowRight: [18, 0], ArrowUp: [0, -18], ArrowDown: [0, 18] }[e.key]; if (d && !sent) { e.preventDefault(); move(x + d[0], y + d[1]); } };
+  const flip = (v) => { const a = run?.now || live(); sent = v; run = { now: a }; s.classList.toggle('sent', v); go.ariaPressed = String(v); go.textContent = v ? 'Back to the frame' : 'As they get it'; to(v ? mini() : live()); tell(); }; go.onclick = () => flip(!sent); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sent) { flip(false); go.focus({ preventScroll: true }); } });
+  const lay = () => { if (s.clientWidth === W) return; W = s.clientWidth; H = s.clientHeight; nw = bg.naturalWidth || nw; nh = bg.naturalHeight || nh; k = Math.max(W / nw, H / nh); ox = (W - nw * k) / 2; oy = H - nh * k; w = hh = 0; x = W * (W < 640 ? .5 : .67); y = H * (W < 640 ? .52 : W < 900 ? .53 : .46); size(); run = null; put(sent ? mini() : live()); tell(); }; new ResizeObserver(lay).observe(s); bg.onload = () => { W = 0; lay(); };
+}
+</script>

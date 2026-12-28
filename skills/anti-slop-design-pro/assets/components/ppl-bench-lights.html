@@ -1,0 +1,50 @@
+<!--
+id: ppl-bench-lights
+title: Turn on a lamp and meet whoever works under it
+use: a small workshop, kitchen or studio where each has a place, and one photograph shows them all
+not: people who have no fixed place, or a room without lamps or anything else to press
+motion: a lamp comes on in 400ms with one flicker and its light falls on the bench under it; it goes out softly. Without motion it is on or off
+keys: Tab from lamp to lamp, Space turns it on or off; one button lights all of them
+picture: work-2.webp, a real workshop at night. Where each lamp hangs and how far it reaches stands in the script; the roles are samples
+-->
+<style>
+.c-ppl-bench-lights{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ppl-bench-lights *{box-sizing:border-box}
+.c-ppl-bench-lights :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-bench-lights :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ppl-bench-lights :where(p){text-wrap:pretty}
+.c-ppl-bench-lights button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-bench-lights img{display:block;max-width:none}
+.c-ppl-bench-lights :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-bench-lights [hidden]{display:none!important}
+.c-ppl-bench-lights .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-bench-lights{color:#fff;background:oklch(from var(--accent) .1 .012 50)}
+.c-ppl-bench-lights .in{position:relative;height:45rem}
+.c-ppl-bench-lights .stage{position:absolute;top:0;right:0;overflow:clip}
+.c-ppl-bench-lights .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0}
+.c-ppl-bench-lights .off{filter:brightness(.42) contrast(1.1) saturate(.5) hue-rotate(150deg)}
+.c-ppl-bench-lights .lit{opacity:0;filter:brightness(1.75) contrast(.92);-webkit-mask:radial-gradient(var(--a) var(--b) at var(--x) var(--y),#000 22%,rgb(0 0 0/.5) 56%,#0000);mask:radial-gradient(var(--a) var(--b) at var(--x) var(--y),#000 22%,rgb(0 0 0/.5) 56%,#0000);transition:opacity .5s}.c-ppl-bench-lights .lit.on{opacity:1;animation:c-ppl-bench-lights-on .42s}
+@keyframes c-ppl-bench-lights-on{0%{opacity:0}18%{opacity:.8}34%{opacity:.25}100%{opacity:1}}
+.c-ppl-bench-lights .stage::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,oklch(from var(--accent) .1 .012 50/.88) 86%)}
+.c-ppl-bench-lights .lp{position:absolute;z-index:2;width:56px;height:56px;margin:-28px;border-radius:50%;display:grid;place-items:center}.c-ppl-bench-lights .lp::before{content:"";width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff,0 0 0 0 rgb(255 255 255/.4);transition:box-shadow .3s,opacity .3s,scale .3s var(--spring)}.c-ppl-bench-lights .lp[aria-pressed=true]::before{scale:2;opacity:.45}
+@media (hover:hover){.c-ppl-bench-lights .lp:hover::before{box-shadow:inset 0 0 0 2px #fff,0 0 0 9px rgb(255 255 255/.22)}}
+.c-ppl-bench-lights .say{position:absolute;z-index:2;left:clamp(20px,4.4cqi,50px);right:clamp(20px,4.4cqi,50px);bottom:clamp(20px,4cqi,44px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px 40px}
+.c-ppl-bench-lights h2{font-size:clamp(3.3rem,10.4cqi,7.4rem);line-height:.9}.c-ppl-bench-lights .say p{margin-top:16px;max-width:25rem;font-size:1.1875rem;font-weight:550;text-wrap:balance}
+.c-ppl-bench-lights .all{height:58px;padding:0 26px;border-radius:99px;font-weight:650;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+@container (max-width:39.99rem){.c-ppl-bench-lights .in{height:auto}.c-ppl-bench-lights .stage{position:relative;height:22rem}.c-ppl-bench-lights .stage::after{height:34%}.c-ppl-bench-lights .say{position:relative;inset:auto;padding:6px 20px 20px;grid-template-columns:1fr;align-content:space-between;min-height:19rem}.c-ppl-bench-lights .all{width:100%}}
+@media (prefers-reduced-motion:reduce){.c-ppl-bench-lights *,.c-ppl-bench-lights ::before,.c-ppl-bench-lights ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ppl-bench-lights" aria-labelledby="ppl-bench-lights-h"><div class="in"><div class="stage"><img class="off" src="pictures/work-2.webp" alt="A workshop at night: benches, a lathe, tools on the wall and five lamps"></div><div class="say"><div aria-live="polite"><h2 id="ppl-bench-lights-h"></h2><p></p></div><button class="all" type="button"></button></div></div></section>
+<script type="module">
+/* who, what they do, where the lamp hangs, the middle of its light and how far that reaches, all in hundredths of the picture */
+const LAMP = [['The carver', 'Cuts the first shape by hand. Everything here starts on this bench.', .362, .36, .4, .58, .34, .56], ['The driller', 'One hole at a time. Changes the bit before it complains, not after.', .484, .235, .52, .36, .2, .38], ['The finisher', 'Oil, a cloth, and an hour in which nobody opens the door.', .766, .29, .75, .42, .19, .34], ['The turner', 'Runs the lathe. Ask before you lean on it.', .922, .3, .92, .5, .24, .5], ['Whoever is last', 'Sweeps up, looks round once and turns this one off.', .66, .058, .66, .4, .46, 1]], NONE = ['Five lamps are out', 'Somebody works under each of them. Turn one on.'];
+for (const s of document.querySelectorAll('.c-ppl-bench-lights')) {
+  const $ = (q) => s.querySelector(q), stage = $('.stage'), h = $('h2'), p = $('.say p'), all = $('.all'), on = [], pc = (v) => `${v * 100}%`;
+  LAMP.forEach(([who], i) => { stage.insertAdjacentHTML('beforeend', `<img class="lit" src="pictures/work-2.webp" alt=""><button class="lp" type="button" aria-pressed="false" aria-label="Lamp: ${who.toLowerCase()}"></button>`); }); const G = [...s.querySelectorAll('.lit')], B = [...s.querySelectorAll('.lp')];
+  const draw = () => { B.forEach((b, i) => { const y = on.includes(i); b.ariaPressed = String(y); G[i].classList.toggle('on', y); }); [h.textContent, p.textContent] = on.length ? LAMP[on.at(-1)] : NONE; all.textContent = on.length === LAMP.length ? 'All out' : 'All on'; };
+  B.forEach((b, i) => { b.onclick = () => { const k = on.indexOf(i); if (k < 0) on.push(i); else on.splice(k, 1); draw(); }; }); all.onclick = () => { if (on.length === LAMP.length) on.length = 0; else LAMP.forEach((_, i) => { if (!on.includes(i)) on.push(i); }); draw(); };
+  /* The picture keeps its right edge and its top, since the lamps hang there; the lamps follow whatever is cut away. */
+  const lay = () => { const box = s.clientWidth, slim = box < 640, W = box, H = slim ? 352 : 720; stage.style.width = `${W}px`; if (!slim) stage.style.height = `${H}px`; else stage.style.height = ''; const k = Math.max(W / 960, H / 640), w = 960 * k, hh = 640 * k, X = (v) => W - w + v * w, Y = (v) => v * hh; LAMP.forEach(([, , x, y, a, b, r, q], i) => { B[i].style.left = `${Math.min(W - 30, Math.max(30, X(x)))}px`; B[i].style.top = `${Math.max(30, Y(y))}px`; for (const [n, v] of [['--x', X(a)], ['--y', Y(b)], ['--a', r * w], ['--b', q * hh]]) G[i].style.setProperty(n, `${v}px`); }); };
+  new ResizeObserver(lay).observe(s); lay(); on.push(0); draw();
+}
+</script>

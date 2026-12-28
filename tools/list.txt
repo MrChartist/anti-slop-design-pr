@@ -15,6 +15,12 @@ Spacing and grid | phone, tablet, laptop, wide | *space-set
 Focus ring | on every surface | *focus-set
 Text selection and cursor | colour, custom cursor for one place | *focus-set
 Motion set | springs, speeds, still version | *motion-set
+Glass from film to block | thin, thick, moved by hand | *glass-thick-set
+One soft skin that remembers a finger | rubber, foam, dough, pressed | *skin-press-set
+Frost that tells distance | near, far, by slider | *frost-far-set
+Glass that takes the colour behind it | four photographs, contrast in words | *glass-tint-set
+White sheets on a white desk | lifted, laid, true shadows | *paper-lift-set
+Dark glass for a dark room | light where the hand is, on, off | *glass-night-set
 ## B. Buttons | buttons | Buttons | A button is a promise about what happens next. One main action in a view, named by its result; the rest step back.
 Main button | rest, hover, press, focus, working, done, off | *buttons
 Second button | outline, soft, glass | *buttons
@@ -120,6 +126,10 @@ Large number, two soft discs | press, hold, pull, limit | *ctl-stepper-soft
 Exposure ruler on the picture | darker, zero, lighter, compare | *ctl-range-photo
 Seven switches, seven builds | glass, soft, bolt, three-way, sky, word, sentence | *ctl-switch-set
 Trim a clip | two handles, play the kept part | *ctl-timeline-trim
+Two geared wheels under one lens | flicked, by keys, together | *ctl-glass-dial-list
+Soft range, middle moves whole | each end, the middle | *ctl-range-soft
+Hold through four steps | held, stopped half-way, undone | *ctl-hold-steps
+Lens shows the look before you take it | dragged, pressed, by keys | *ctl-segment-photo
 ## D. Navbars for the web | navbar | Navbar | It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.
 Simple bar | logo, links, one button | *nav-site
 Floating glass bar | | *nav-glass
@@ -515,6 +525,11 @@ Word that calls its people | six words, faces | *ppl-word-faces
 One photograph, five questions | picture moves to each answer | *ppl-story-one
 Who talks to whom | discs that gather, list | *ppl-org-soft
 Open jobs as enormous lines | jobs, day, pay, letter | *ppl-join
+Turn on a lamp, meet who works there | all dark, one lamp, by keys | *ppl-bench-lights
+One number, nothing hidden | the number, who is counted | *ppl-number-proof
+A whole letter, light on one part | read whole, one part | *ppl-letter-proof
+A day as wide as its hours | pulled along, by hour | *ppl-day-with
+Point at what is broken | chosen, written, sent, time to answer | *ppl-ask-person
 ## M. Page sections | blocks | Sections | The shape of a section comes from what is in it. A price list is a list, a comparison is a table, a place is a map.
 Questions and answers | | *disclosure
 Price table | month or year | *plans
@@ -557,6 +572,11 @@ Photo wall under a glass | twelve pictures, moving lens | *sec-gallery-lens
 Ribbon of time with today | true date, near big, far small | *sec-timeline-today
 Come and see us | open or shut by the clock, map, ways | *sec-visit
 Read one letter first | three subjects, next ones, email | *sec-newsletter-issue
+One place, two hours | hold, let go, keys | *sec-before-hold
+Three steps in one photograph | one, two, three on the way | *sec-steps-photo
+Price told in sentences | words changed, true sum | *sec-price-talk
+How long have you got | time given, open, shut, way there | *sec-place-hours
+What it is made of | each material, its source and care | *sec-materials
 ## N. Footers | footers | Footers | People who reach the end did not find it, or want more. Give them the way to a person, the full list, or a name to remember.
 Simple footer | | *footer
 Huge word | | *foot-word
@@ -770,6 +790,8 @@ Focus timer | one shrinking disc | *clock-focus
 Four cities in glass | world time, true skies | *clock-cities-glass
 Alarms with a thumb wheel | alarm list, switches, wheel | *clock-wake
 Time that breathes | figures of changing width | *clock-type-breath
+Street in the light of this hour | now, another hour, back | *clock-photo-hour
+A year of days off | drawn, taken back, best stretch | *cal-year-leave
 ## U. Share and social | social | Share | Let people take a thing with them in the way they already share, and show them exactly what the other person will see.
 Share button | opens into places | *soc-share
 Share sheet | | *soc-sheet
@@ -799,6 +821,12 @@ Name people with @ and # | people, subjects, sent | *soc-mention
 Voice message with lit words | still, playing, three speeds | *soc-voice-note
 Share where I am | an hour, until I stop, stopped | *soc-where
 End of the feed | settled, older, the first ones | *soc-caught-up
+Post that is nearly all photograph | liked by double press, undo | *soc-photo-post
+One photograph, three shapes | crop, what they will see | *soc-share-frame
+Ring of light round the people | few, more, everyone, true count | *soc-who-sees
+Stories that open from their circle | closed, open, next | *soc-story-ring
+Picture that opens at the hour you set | sealed, looked ahead, sent | *soc-opens-later
+Light on what you like in it | a part of a picture, counts | *soc-point-like
 ## V. Pictures, sound and film | media | Media | Play, hold, look closer. The controls stay out of the picture until a hand comes near.
 Music player | small, full | *med-music
 Voice message | | *med-voice

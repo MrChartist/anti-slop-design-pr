@@ -1,0 +1,55 @@
+<!--
+id: sec-steps-photo
+title: Three steps in one photograph; the picture goes sharp where the step is
+use: how to get somewhere or how something goes, when one good picture holds all of it: a way to the beach, a visit, a build
+not: steps that happen in different places, or more than five
+motion: the sharp place travels along the way from one step to the next in 900ms, and the picture leans a little towards it. Without motion it is simply there
+keys: Tab to a number, Enter goes to it; left and right go from step to step
+picture: place-12.webp, a bay from above. Where each step is stands in the script, in hundredths of the picture
+-->
+<style>
+.c-sec-steps-photo{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-sec-steps-photo *{box-sizing:border-box}
+.c-sec-steps-photo :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-sec-steps-photo :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-sec-steps-photo :where(p){text-wrap:pretty}
+.c-sec-steps-photo button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-sec-steps-photo img{display:block;max-width:none}
+.c-sec-steps-photo :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-sec-steps-photo [hidden]{display:none!important}
+.c-sec-steps-photo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-sec-steps-photo{--x:0px;--y:0px;height:43rem;color:#fff;background:oklch(from var(--accent) .4 .1 240)}
+.c-sec-steps-photo .map{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.45,0,.15,1)}
+.c-sec-steps-photo .map img{position:absolute;inset:0;width:100%;height:100%}.c-sec-steps-photo .soft{filter:blur(9px) brightness(.66) saturate(.86)}
+.c-sec-steps-photo .sharp{--q:15rem;-webkit-mask:radial-gradient(circle var(--q) at var(--x) var(--y),#000 45%,#0000);mask:radial-gradient(circle var(--q) at var(--x) var(--y),#000 45%,#0000)}
+.c-sec-steps-photo svg.way{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;pointer-events:none}
+.c-sec-steps-photo ol{position:absolute;inset:0}
+.c-sec-steps-photo li{position:absolute;left:0;top:0;transition:translate .9s cubic-bezier(.45,0,.15,1)}
+.c-sec-steps-photo .no{display:grid;place-items:center;width:60px;height:60px;margin:-30px;border-radius:50%;font-family:var(--font-display);font-size:1.625rem;font-weight:var(--display-weight);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transition:scale .5s var(--spring),background .3s,color .3s}.c-sec-steps-photo [aria-current] .no,.c-sec-steps-photo .no[aria-current]{scale:1.24;background:#fff;color:oklch(from var(--accent) .28 .09 240)}
+.c-sec-steps-photo .say{position:absolute;right:clamp(20px,4.4cqi,48px);top:clamp(22px,4cqi,44px);width:min(27rem,52%);text-align:right}
+.c-sec-steps-photo .say h2{font-size:clamp(2.7rem,7.4cqi,5.4rem);line-height:.94}.c-sec-steps-photo .say p{margin:16px 0 0 auto;max-width:21rem;font-size:1.1875rem;font-weight:550}
+.c-sec-steps-photo .say{text-wrap:balance;text-shadow:0 1px 22px oklch(from var(--accent) .25 .08 240/.7)}
+.c-sec-steps-photo li.under{visibility:hidden}
+.c-sec-steps-photo::before{content:"";position:absolute;z-index:1;pointer-events:none;inset:0 0 auto auto;width:66%;height:70%;background:radial-gradient(100% 100% at 100% 0,oklch(from var(--accent) .25 .08 240/.6),#0000)}.c-sec-steps-photo ol,.c-sec-steps-photo .say,.c-sec-steps-photo .go{z-index:2}
+.c-sec-steps-photo .go{position:absolute;right:clamp(16px,4cqi,44px);bottom:clamp(16px,3.6cqi,38px);height:60px;padding:0 30px;border-radius:99px;background:#fff;color:oklch(from var(--accent) .28 .09 240);font-weight:650;box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 14px 26px -10px rgb(0 0 0/.6);transition:scale .3s var(--spring)}.c-sec-steps-photo .go:active{scale:.97}
+@container (max-width:39.99rem){.c-sec-steps-photo .say{left:20px;right:20px;width:auto;text-align:left}.c-sec-steps-photo .say p{margin-left:0}.c-sec-steps-photo .sharp{--q:11rem}.c-sec-steps-photo::before{width:auto;left:0;height:17rem;background:linear-gradient(oklch(from var(--accent) .25 .08 240/.8),#0000)}.c-sec-steps-photo .go{left:16px}}
+@media (prefers-reduced-motion:reduce){.c-sec-steps-photo *,.c-sec-steps-photo ::before,.c-sec-steps-photo ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-sec-steps-photo" aria-labelledby="sec-steps-photo-h"><div class="map"><img class="soft" src="pictures/place-12.webp" alt="A bay with a rock arch seen from above: a grassy hill, a pale path, a crowded beach, green water"><img class="sharp" src="pictures/place-12.webp" alt=""><svg class="way" aria-hidden="true"><path pathLength="100"/></svg></div>
+  <ol></ol><div class="say" aria-live="polite"><h2 id="sec-steps-photo-h"></h2><p></p></div><button class="go" type="button"></button></section>
+<script type="module">
+/* title, words, where it is (across, down), how near the picture comes. The way goes through all points of WAY. */
+const STEP = [['Leave the car on the hill', 'There is room up here until ten. After that you circle, and nobody enjoys that.', .06, .4, 1.24], ['Take the pale path down', 'Nine minutes in shoes, fourteen with a pushchair. The last bit is steps.', .222, .72, 1.3], ['Swim under the arch', 'Go in at the near end, where the bottom is sand. The water stays cold until July.', .56, .455, 1.3]], WAY = [[.06, .4], [.12, .43], [.155, .5], [.17, .6], [.222, .72], [.3, .62], [.36, .52], [.42, .47], [.56, .455]];
+for (const s of document.querySelectorAll('.c-sec-steps-photo')) {
+  const $ = (q) => s.querySelector(q), map = $('.map'), soft = $('.soft'), sharp = $('.sharp'), way = $('path'), svg = $('.way'), ol = $('ol'), h = $('h2'), say = $('.say'), p = $('.say p'), go = $('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, W = 0, H = 0, w = 0, hh = 0, pos = 0, raf = 0;
+  ol.innerHTML = STEP.map(([t], i) => `<li><button class="no" type="button" aria-label="Step ${i + 1}: ${t}">${i + 1}</button></li>`).join(''); const L = [...ol.children];
+  /* Where along the way each step stands, so that the sharp place walks the path and does not fly over the grass. */
+  let run = [], mark = []; const spot = (d) => { for (let i = 1; i < run.length; i++) if (d <= run[i] || i === run.length - 1) { const u = (d - run[i - 1]) / (run[i] - run[i - 1]); return [0, 1].map((k) => WAY[i - 1][k] + (WAY[i][k] - WAY[i - 1][k]) * u); } };
+  const light = (d) => { pos = d; const [x, y] = spot(d); sharp.style.setProperty('--x', `${x * w}px`); sharp.style.setProperty('--y', `${y * hh}px`); way.style.strokeDashoffset = 100 - d / run.at(-1) * 100; };
+  const put = () => { const [, , x, y, k] = STEP[at], slim = W < 640, mx = W * (slim ? .5 : .4), my = H * (slim ? .66 : .56), tx = Math.min(0, Math.max(W - w * k, mx - x * w * k)), ty = Math.min(0, Math.max(H - hh * k, my - y * hh * k)); map.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; L.forEach((l, i) => { const a = Math.max(38, Math.min(W - 38, tx + STEP[i][2] * w * k)), b = Math.max(38, Math.min(H - (slim ? 124 : 46), ty + STEP[i][3] * hh * k)); l.style.translate = `${a}px ${b}px`; l.classList.toggle('under', i !== at && a > say.offsetLeft - 34 && a < say.offsetLeft + say.offsetWidth + 34 && b < say.offsetTop + say.offsetHeight + 34); const e = l.firstChild; if (i === at) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); }); };
+  const step = (i, focus) => { at = (i + STEP.length) % STEP.length; [h.textContent, p.textContent] = STEP[at]; go.textContent = at === STEP.length - 1 ? 'From the top again' : `Then ${['', 'down the path', 'into the water'][at + 1]}`; put(); if (focus) L[at].firstChild.focus({ preventScroll: true }); cancelAnimationFrame(raf); const a = pos, b = mark[at]; if (calm.matches || a === b) return light(b); const t0 = performance.now(), f = (n) => { const u = Math.min(1, (n - t0) / 900); light(a + (b - a) * (u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2)); if (u < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  L.forEach((l, i) => { l.firstChild.onclick = () => step(i); }); go.onclick = () => step(at + 1); s.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); step(at + d, L.some((l) => l.contains(document.activeElement))); } });
+  const lay = () => { W = s.clientWidth; H = s.clientHeight; const nw = soft.naturalWidth || 1280, nh = soft.naturalHeight || 860, k = Math.max(W / nw, H / nh); w = nw * k; hh = nh * k; map.style.width = `${w}px`; map.style.height = `${hh}px`; svg.setAttribute('viewBox', `0 0 ${w} ${hh}`); run = [0]; for (let i = 1; i < WAY.length; i++) run.push(run[i - 1] + Math.hypot((WAY[i][0] - WAY[i - 1][0]) * w, (WAY[i][1] - WAY[i - 1][1]) * hh)); mark = STEP.map((t) => run[WAY.findIndex((q) => q[0] === t[2] && q[1] === t[3])]); const P = WAY.map(([x, y]) => [x * w, y * hh]); way.setAttribute('d', P.reduce((d, a, i) => { if (!i) return `M${a}`; const o = P[i - 2] || P[i - 1], b = P[i - 1], c = P[i + 1] || a; return `${d}C${[b[0] + (a[0] - o[0]) / 6, b[1] + (a[1] - o[1]) / 6, a[0] - (c[0] - b[0]) / 6, a[1] - (c[1] - b[1]) / 6, ...a]}`; }, '')); way.style.cssText = 'stroke-width:3.5;stroke-dasharray:100'; put(); light(mark[at]); };
+  new ResizeObserver(lay).observe(s); soft.onload = lay; lay(); step(0);
+}
+</script>

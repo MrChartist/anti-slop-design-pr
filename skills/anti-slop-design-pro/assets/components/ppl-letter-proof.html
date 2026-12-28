@@ -1,0 +1,43 @@
+<!--
+id: ppl-letter-proof
+title: A whole letter from a customer, and light on the part you ask about
+use: one long, honest answer from somebody you worked for, the bad part left in
+not: a line and a half of praise, or words nobody wrote
+motion: the light slides down the page to the part you chose in 600ms and the rest goes grey. Without motion it is there
+keys: the questions in the margin are buttons; press one again, or Escape, to read all of it
+set: this letter is a sample and says so; put in a real one with its writer's leave, and take the line away then
+-->
+<style>
+.c-ppl-letter-proof{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ppl-letter-proof *{box-sizing:border-box}
+.c-ppl-letter-proof :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-letter-proof :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ppl-letter-proof :where(p){text-wrap:pretty}
+.c-ppl-letter-proof button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-letter-proof img{display:block;max-width:none}
+.c-ppl-letter-proof :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-letter-proof [hidden]{display:none!important}
+.c-ppl-letter-proof .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-letter-proof{color:oklch(from var(--accent) .24 .025 70);background:oklch(from var(--accent) .935 .028 88)}
+.c-ppl-letter-proof .in{position:relative;padding:clamp(26px,5.2cqi,60px) clamp(20px,4.4cqi,50px) clamp(24px,4.4cqi,48px)}
+.c-ppl-letter-proof .beam{position:absolute;left:0;right:0;top:0;height:1px;opacity:0;pointer-events:none;background:radial-gradient(64% 50% at 60% 50%,#fff 40%,rgb(255 255 255/.7) 66%,#0000);transition:transform .6s cubic-bezier(.4,0,.1,1),height .6s cubic-bezier(.4,0,.1,1),opacity .4s}.c-ppl-letter-proof.one .beam{opacity:1}
+.c-ppl-letter-proof .r{position:relative;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:0 clamp(16px,3cqi,36px)}.c-ppl-letter-proof .r+.r{margin-top:clamp(16px,2.4cqi,26px)}
+.c-ppl-letter-proof .q{align-self:start;min-height:48px;margin-top:-2px;padding:0 18px;border-radius:99px;font-weight:650;white-space:nowrap;justify-self:start;background:oklch(from var(--accent) .97 .015 88);box-shadow:inset 0 0 0 1px #fff,0 1px 2px oklch(from var(--accent) .5 .06 70/.3),0 8px 14px -8px oklch(from var(--accent) .4 .06 70/.5);transition:background .25s,color .25s,scale .3s var(--spring)}.c-ppl-letter-proof .q:active{scale:.97}.c-ppl-letter-proof .q[aria-pressed=true]{background:oklch(from var(--accent) .24 .025 70);color:#fff}
+.c-ppl-letter-proof .t{font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(1.42rem,3.1cqi,2.15rem);line-height:1.26;letter-spacing:-.022em;text-wrap:pretty;transition:color .4s}.c-ppl-letter-proof.one .r:not(.on) .t{color:oklch(from var(--accent) .55 .02 75)}
+.c-ppl-letter-proof h2{grid-column:2;font-size:clamp(3rem,8.6cqi,6.2rem);line-height:.9;margin-bottom:.16em}
+.c-ppl-letter-proof .by{position:relative;display:grid;grid-template-columns:12rem minmax(0,1fr);gap:0 clamp(16px,3cqi,36px);margin-top:clamp(22px,3.4cqi,38px)}.c-ppl-letter-proof .by p{grid-column:2;font-weight:550}.c-ppl-letter-proof .by p{text-wrap:balance}.c-ppl-letter-proof .by b{display:block;font-size:1.1875rem}
+@container (max-width:43.99rem){.c-ppl-letter-proof .r,.c-ppl-letter-proof .by{grid-template-columns:1fr}.c-ppl-letter-proof h2,.c-ppl-letter-proof .by p{grid-column:1}.c-ppl-letter-proof .q{margin:8px 0 10px}.c-ppl-letter-proof .beam{background:radial-gradient(90% 50% at 50% 50%,#fff 50%,#0000)}}
+@media (prefers-reduced-motion:reduce){.c-ppl-letter-proof *,.c-ppl-letter-proof ::before,.c-ppl-letter-proof ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ppl-letter-proof" aria-labelledby="ppl-letter-proof-h"><div class="in"><div class="beam"></div><div class="r"><h2 id="ppl-letter-proof-h">Dear all,</h2></div><div class="l"></div><div class="by"><p><b>Runs a school kitchen, 340 lunches a day</b>A sample letter. Put a real one here.</p></div></div></section>
+<script type="module">
+/* what people ask, and the part of the letter that answers it, word for word */
+const LETTER = [['How was it before?', 'You asked how it is going, so here it is. Last winter we threw away two full bins a day, and I had stopped looking inside them.'], ['What went wrong?', 'The first three weeks were bad. Your scales did not speak to our till, and two of my people went back to paper. I nearly sent it all home.'], ['And now?', 'Since Easter it is half a bin. Nobody works later. The children noticed the bread first, because now it is warm when they get it.'], ['Would you again?', 'I would, but I would start in the holidays. Tell the next kitchen that.']];
+for (const s of document.querySelectorAll('.c-ppl-letter-proof')) {
+  const box = s.querySelector('.in'), l = s.querySelector('.l'), beam = s.querySelector('.beam'); let at = -1;
+  l.innerHTML = LETTER.map(([q, t]) => `<div class="r"><button class="q" type="button" aria-pressed="false">${q}</button><p class="t">${t}</p></div>`).join(''); const R = [...l.children];
+  const put = () => { if (at < 0) return; const e = R[at].querySelector('.t'), a = e.getBoundingClientRect(), b = box.getBoundingClientRect(), pad = a.height * .5 + 26; beam.style.transform = `translateY(${a.top - b.top - pad}px)`; beam.style.height = `${a.height + pad * 2}px`; };
+  const pick = (i) => { at = i === at ? -1 : i; s.classList.toggle('one', at >= 0); R.forEach((r, k) => { r.classList.toggle('on', k === at); r.firstChild.ariaPressed = String(k === at); }); put(); };
+  R.forEach((r, i) => { r.firstChild.onclick = () => pick(i); }); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at >= 0) pick(at); }); new ResizeObserver(put).observe(box); document.fonts?.ready.then(put);
+}
+</script>

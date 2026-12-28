@@ -1,0 +1,63 @@
+<!--
+id: glass-tint-set
+title: Glass that takes the colour behind it and stays readable, and says how readable
+use: one panel that has to live over pictures you do not choose: a cover, a customer's photograph, a place
+not: a brand colour that may never change; then the panel should be solid
+motion: the photograph changes in 600ms and the glass follows a moment after it; dragged, the panel takes its colour from wherever it is
+keys: arrows choose the photograph; Tab to the panel and arrows move it
+picture: four, unlike each other. The colours behind the glass are measured beforehand and stand as small grids in the script
+-->
+<style>
+.c-glass-tint-set{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-glass-tint-set *{box-sizing:border-box}
+.c-glass-tint-set :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-glass-tint-set :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-glass-tint-set :where(p){text-wrap:pretty}
+.c-glass-tint-set button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-glass-tint-set img{display:block;max-width:none}
+.c-glass-tint-set :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-glass-tint-set [hidden]{display:none!important}
+.c-glass-tint-set .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-glass-tint-set{height:42rem;color:#fff;background:oklch(from var(--accent) .3 .05 230)}
+.c-glass-tint-set .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.c-glass-tint-set .bg.on{opacity:1}
+/* --b is what was measured behind the panel, --a how thick the colour in the glass has to be. */
+.c-glass-tint-set .glass{color:var(--k,#fff);background:color-mix(in oklab,var(--b,#000) var(--a,60%),#0000);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:var(--glass-edge);transition:background-color .5s .12s,color .3s .12s}
+.c-glass-tint-set .pan{position:absolute;left:0;top:0;width:min(25rem,calc(100cqi - 32px));padding:28px 30px 26px;border-radius:min(var(--r-l),52px);corner-shape:var(--corner);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.c-glass-tint-set .pan:active{cursor:grabbing}
+.c-glass-tint-set .pan h2{font-size:clamp(2.3rem,5cqi,3.1rem)}
+.c-glass-tint-set .pan>p{margin-top:10px}
+.c-glass-tint-set .row{display:flex;align-items:center;gap:14px;margin-top:26px}
+.c-glass-tint-set .play{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:50%;background:var(--k);color:var(--b);transition:scale .3s var(--spring)}.c-glass-tint-set .play:active{scale:.94}.c-glass-tint-set .play svg{width:26px;height:26px;fill:currentColor}
+.c-glass-tint-set .bar{flex:1;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--k) var(--g,0%),color-mix(in srgb,var(--k) 28%,#0000) 0)}
+.c-glass-tint-set .row b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-glass-tint-set .told{margin-top:22px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--k) 26%,#0000);font-weight:550;min-height:4.1em}
+.c-glass-tint-set .pick{position:absolute;right:clamp(12px,2.4cqi,26px);bottom:clamp(12px,2.4cqi,26px);display:flex;gap:8px;padding:8px;border-radius:26px;corner-shape:var(--corner)}
+.c-glass-tint-set .pick label{position:relative;display:block;width:clamp(58px,9cqi,92px);height:clamp(58px,7cqi,68px);border-radius:18px;overflow:hidden;cursor:pointer}
+.c-glass-tint-set .pick img{width:100%;height:100%;object-fit:cover}.c-glass-tint-set .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-glass-tint-set .pick label:has(:checked){box-shadow:0 0 0 3px var(--k)}.c-glass-tint-set .pick label:has(:focus-visible){outline:3px solid var(--k);outline-offset:4px}
+@container (max-width:39.99rem){.c-glass-tint-set .pick{left:16px;right:16px;justify-content:space-between}.c-glass-tint-set .pick label{flex:1;width:auto}}
+@media (prefers-reduced-motion:reduce){.c-glass-tint-set *,.c-glass-tint-set ::before,.c-glass-tint-set ::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-glass-tint-set .glass{border:1px solid}.c-glass-tint-set .pick label:has(:checked){outline:3px solid Highlight}}
+</style>
+<section class="c-glass-tint-set" aria-labelledby="glass-tint-set-h">
+  <div class="glass pan" tabindex="0" role="group" aria-label="Glass panel, arrows move it"><h2 id="glass-tint-set-h">Two hours of sea</h2><p>No words, no music.</p><div class="row"><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200Z"/></svg></button><div class="bar"></div><b>0:00</b></div><p class="told" role="status"></p></div>
+  <fieldset class="glass pick" aria-label="What is behind the glass"></fieldset></section>
+<script type="module">
+/* picture, its name, and nine by six average colours, three figures each */
+const V = [['pictures/place-8.webp', 'A white mountain under a pink sky', 'b8cb8cb8cb8cb9cb9cb9cb9cb9c87b97b97b97b98c98b97b98b98b57a57a67a68b68b78b68b67b67b246246246246246246247247247246245245135135245245235134224123123234234344345234233'], ['pictures/sea-2.webp', 'A pale beach with small surf', '7ab7ab7ab8ab8ab8ab8bb9bb9bb9bb9bb9bb9bb9bbabbabcaccacc8aa8aa9bb9bb9bb8bb8ba8aa8aa9aabbbbbbbbbcbbcccdcccccddddbadbadbadbacbacbbbbbaaa9a9dbadbadbadbadbadbadbadbacbb'], ['pictures/place-3.webp', 'A turquoise lake in a forest', '7779a86776766766664554555557766765668978877765654554455554555897bb7ab7995665555554454567ab79a7aa7ab6aa589566455678455566455565576687565565675565565675665564554554565'], ['pictures/city-1.webp', 'A city road at dusk', '222223345467467468367234367223233455678678678566233233222223334555766555655333233222223233333433333443333233222233333553a85963653433443122222222654332443754853853']];
+const two = (n) => String(n).padStart(2, '0'), lin = (v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, lum = (c) => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), con = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05), mix = (a, b, k) => a.map((v, i) => v * k + b[i] * (1 - k)), hex = (c) => `rgb(${c.map(Math.round)})`;
+let own = 0;
+for (const s of document.querySelectorAll('.c-glass-tint-set')) {
+  const pan = s.querySelector('.pan'), pick = s.querySelector('.pick'), told = s.querySelector('.told'), play = s.querySelector('.play'), bar = s.querySelector('.bar'), clock = s.querySelector('.row b'), calm = matchMedia('(prefers-reduced-motion:reduce)'); own++; let at = 0, x = 0, y = 0, W = 0, H = 0, on = false, sec = 0, was = 0;
+  const bgs = V.map(([src, alt], i) => { const e = new Image(); e.className = 'bg'; e.src = src; e.alt = alt; s.insertBefore(e, pan); pick.insertAdjacentHTML('beforeend', `<label><img src="${src}" alt=""><input type="radio" name="glass-tint-set-p${own}" aria-label="${alt}"${i ? '' : ' checked'}></label>`); return e; }), cells = V.map(([, , g]) => Array.from({ length: 54 }, (_, i) => [0, 1, 2].map((k) => parseInt(g[i * 3 + k], 16) * 17)));
+  /* The cells of the photograph the box covers, object-fit:cover taken into account. */
+  const under = (e) => { const n = bgs[at], w = n.naturalWidth || 1180, h = n.naturalHeight || 860, k = Math.max(W / w, H / h), ox = (W - w * k) / 2, oy = (H - h * k) / 2, l = e.offsetLeft + (e === pan ? x : 0), t = e.offsetTop + (e === pan ? y : 0), f = (v, o, z, m) => Math.max(0, Math.min(m - 1, Math.floor((v - o) / z * m))), a = f(l, ox, w * k, 9), b = f(l + e.offsetWidth - 1, ox, w * k, 9), c = f(t, oy, h * k, 6), d = f(t + e.offsetHeight - 1, oy, h * k, 6), r = []; for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) r.push(cells[at][j * 9 + i]); return r; };
+  /* Average, pushed darker or lighter; then as thick as it must be for the worst spot to give 5 to 1. */
+  const tint = (e) => { const c = under(e), av = [0, 1, 2].map((i) => c.reduce((a, v) => a + v[i], 0) / c.length), bright = lum(av) > .36, base = bright ? mix(av, [255, 255, 255], .36) : mix(av, [0, 0, 0], .5), ink = bright ? mix(av, [0, 0, 0], .16) : [255, 255, 255], L = lum(ink), worst = (a) => Math.min(...c.map((v) => con(L, lum(mix(base, v, a))))); let a = .42; while (a < .94 && worst(a) < 5.5) a += .02; e.style.setProperty('--b', hex(base)); e.style.setProperty('--k', hex(ink)); e.style.setProperty('--a', `${Math.round(a * 100)}%`); return [worst(a), a, bright]; };
+  const read = () => { const [c, a, b] = tint(pan); tint(pick); const f = c.toFixed(1).replace('.0', ''), t = `${b ? 'Dark' : 'White'} words at ${f} to 1 where it is hardest. ${c >= 7 ? 'Easy to read, even in the sun.' : 'Easy to read.'} The glass is ${a > .7 ? 'thick' : a > .5 ? 'half clear' : 'mostly clear'} here.`; if (told.textContent !== t) told.textContent = t; };
+  const move = (a, b) => { x = Math.max(12, Math.min(W - pan.offsetWidth - 12, a)); y = Math.max(12, Math.min(H - pan.offsetHeight - (W < 640 ? 104 : 12), b)); pan.style.transform = `translate(${x}px,${y}px)`; read(); };
+  const show = (i) => { at = i; bgs.forEach((e, k) => { e.classList.toggle('on', k === i); e.ariaHidden = String(k !== i); }); read(); }; [...pick.querySelectorAll('input')].forEach((r, i) => { r.onchange = () => show(i); });
+  let h = null; pan.onpointerdown = (e) => { if (e.button || e.target.closest('button')) return; e.preventDefault(); pan.focus({ preventScroll: true, focusVisible: false }); pan.setPointerCapture(e.pointerId); h = [x - e.clientX, y - e.clientY]; }; pan.onpointermove = (e) => { if (h) move(e.clientX + h[0], e.clientY + h[1]); }; pan.onpointerup = pan.onpointercancel = () => { h = null; }; pan.onkeydown = (e) => { if (e.target !== pan) return; const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key]; if (d) { e.preventDefault(); move(x + d[0], y + d[1]); } };
+  const PLAY = play.innerHTML, STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.400v14H7zM13.600 5H17v14h-3.400z"/></svg>'; const beat = () => { if (!on || !s.isConnected) return; const n = performance.now(); sec = Math.min(7200, sec + (n - was) / 1000); was = n; clock.textContent = `${sec / 60 | 0}:${two(sec % 60 | 0)}`; bar.style.setProperty('--g', `${sec / 72}%`); setTimeout(beat, 250); }; play.onclick = () => { on = !on; play.innerHTML = on ? STOP : PLAY; play.ariaLabel = on ? 'Stop' : 'Play'; was = performance.now(); beat(); };
+  const lay = () => { if (s.clientWidth === W) return; W = s.clientWidth; H = s.clientHeight; const slim = W < 640; move(slim ? 16 : W * .055, slim ? H * .2 : H * .5 - pan.offsetHeight / 2); }; show(0); for (const e of bgs) e.onload = read; new ResizeObserver(lay).observe(s); document.fonts?.ready.then(() => { W = 0; lay(); });
+}
+</script>

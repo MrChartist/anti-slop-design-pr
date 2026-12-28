@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**1001 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**1029 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -22,6 +22,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | A12 | Focus ring | on every surface | finished | `focus-set` |
 | A13 | Text selection and cursor | colour, custom cursor for one place | finished | `focus-set` |
 | A14 | Motion set | springs, speeds, still version | finished | `motion-set` |
+| A15 | Glass from film to block | thin, thick, moved by hand | finished | `glass-thick-set` |
+| A16 | One soft skin that remembers a finger | rubber, foam, dough, pressed | finished | `skin-press-set` |
+| A17 | Frost that tells distance | near, far, by slider | finished | `frost-far-set` |
+| A18 | Glass that takes the colour behind it | four photographs, contrast in words | finished | `glass-tint-set` |
+| A19 | White sheets on a white desk | lifted, laid, true shadows | finished | `paper-lift-set` |
+| A20 | Dark glass for a dark room | light where the hand is, on, off | finished | `glass-night-set` |
 
 ## B. Buttons
 
@@ -135,6 +141,10 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | C34 | Exposure ruler on the picture | darker, zero, lighter, compare | finished | `ctl-range-photo` |
 | C35 | Seven switches, seven builds | glass, soft, bolt, three-way, sky, word, sentence | finished | `ctl-switch-set` |
 | C36 | Trim a clip | two handles, play the kept part | finished | `ctl-timeline-trim` |
+| C37 | Two geared wheels under one lens | flicked, by keys, together | finished | `ctl-glass-dial-list` |
+| C38 | Soft range, middle moves whole | each end, the middle | finished | `ctl-range-soft` |
+| C39 | Hold through four steps | held, stopped half-way, undone | finished | `ctl-hold-steps` |
+| C40 | Lens shows the look before you take it | dragged, pressed, by keys | finished | `ctl-segment-photo` |
 
 ## D. Navbars for the web
 
@@ -569,6 +579,11 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | L23 | One photograph, five questions | picture moves to each answer | finished | `ppl-story-one` |
 | L24 | Who talks to whom | discs that gather, list | finished | `ppl-org-soft` |
 | L25 | Open jobs as enormous lines | jobs, day, pay, letter | finished | `ppl-join` |
+| L26 | Turn on a lamp, meet who works there | all dark, one lamp, by keys | finished | `ppl-bench-lights` |
+| L27 | One number, nothing hidden | the number, who is counted | finished | `ppl-number-proof` |
+| L28 | A whole letter, light on one part | read whole, one part | finished | `ppl-letter-proof` |
+| L29 | A day as wide as its hours | pulled along, by hour | finished | `ppl-day-with` |
+| L30 | Point at what is broken | chosen, written, sent, time to answer | finished | `ppl-ask-person` |
 
 ## M. Page sections
 
@@ -615,6 +630,11 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | M39 | Ribbon of time with today | true date, near big, far small | finished | `sec-timeline-today` |
 | M40 | Come and see us | open or shut by the clock, map, ways | finished | `sec-visit` |
 | M41 | Read one letter first | three subjects, next ones, email | finished | `sec-newsletter-issue` |
+| M42 | One place, two hours | hold, let go, keys | finished | `sec-before-hold` |
+| M43 | Three steps in one photograph | one, two, three on the way | finished | `sec-steps-photo` |
+| M44 | Price told in sentences | words changed, true sum | finished | `sec-price-talk` |
+| M45 | How long have you got | time given, open, shut, way there | finished | `sec-place-hours` |
+| M46 | What it is made of | each material, its source and care | finished | `sec-materials` |
 
 ## N. Footers
 
@@ -856,6 +876,8 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | T34 | Four cities in glass | world time, true skies | finished | `clock-cities-glass` |
 | T35 | Alarms with a thumb wheel | alarm list, switches, wheel | finished | `clock-wake` |
 | T36 | Time that breathes | figures of changing width | finished | `clock-type-breath` |
+| T37 | Street in the light of this hour | now, another hour, back | finished | `clock-photo-hour` |
+| T38 | A year of days off | drawn, taken back, best stretch | finished | `cal-year-leave` |
 
 ## U. Share and social
 
@@ -889,6 +911,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | U26 | Voice message with lit words | still, playing, three speeds | finished | `soc-voice-note` |
 | U27 | Share where I am | an hour, until I stop, stopped | finished | `soc-where` |
 | U28 | End of the feed | settled, older, the first ones | finished | `soc-caught-up` |
+| U29 | Post that is nearly all photograph | liked by double press, undo | finished | `soc-photo-post` |
+| U30 | One photograph, three shapes | crop, what they will see | finished | `soc-share-frame` |
+| U31 | Ring of light round the people | few, more, everyone, true count | finished | `soc-who-sees` |
+| U32 | Stories that open from their circle | closed, open, next | finished | `soc-story-ring` |
+| U33 | Picture that opens at the hour you set | sealed, looked ahead, sent | finished | `soc-opens-later` |
+| U34 | Light on what you like in it | a part of a picture, counts | finished | `soc-point-like` |
 
 ## V. Pictures, sound and film
 

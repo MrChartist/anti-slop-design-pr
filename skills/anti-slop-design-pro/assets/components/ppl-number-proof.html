@@ -1,0 +1,47 @@
+<!--
+id: ppl-number-proof
+title: One number with nothing hidden: change who is counted and see what is left of it
+use: a figure you are proud of and can defend: how many came back, passed, slept better
+not: a number you cannot show the count for, or three of them in a row
+motion: the number runs to its new value in 600ms while the people who no longer count step back. Without motion both change at once
+keys: arrows choose who is counted; each dot is one person and the whole is described in words
+set: the counts at the top of the script. They are samples and the part says so until you put in your own
+-->
+<style>
+.c-ppl-number-proof{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font:500 1.0625rem/1.4 var(--font-body)}
+.c-ppl-number-proof *{box-sizing:border-box}
+.c-ppl-number-proof :where(h2,h3,p,ol,ul,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-number-proof :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);line-height:1;text-wrap:balance}
+.c-ppl-number-proof :where(p){text-wrap:pretty}
+.c-ppl-number-proof button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-number-proof img{display:block;max-width:none}
+.c-ppl-number-proof :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-number-proof [hidden]{display:none!important}
+.c-ppl-number-proof .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-number-proof{color:oklch(from var(--accent) .2 .05 35);background:oklch(from var(--accent) .74 .185 48)}
+.c-ppl-number-proof .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3.4cqi,38px) clamp(20px,4cqi,48px);padding:clamp(22px,4.4cqi,50px)}
+.c-ppl-number-proof .n{grid-column:1/-1;display:flex;align-items:end;justify-content:space-between;gap:20px clamp(16px,3cqi,36px)}
+.c-ppl-number-proof .big{font-size:clamp(8.4rem,33cqi,23rem);line-height:.74;letter-spacing:-.075em;margin-left:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}.c-ppl-number-proof .big i{font-style:normal;font-size:.56em;letter-spacing:0;vertical-align:.6em;margin-left:.06em}
+.c-ppl-number-proof .dots{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,.8cqi,8px);width:clamp(9rem,25cqi,17rem);flex:none}
+.c-ppl-number-proof .dots i{aspect-ratio:1;border-radius:50%;background:oklch(from var(--accent) .2 .05 35);transition:scale .45s var(--ease-out),opacity .45s,background .3s}.c-ppl-number-proof .dots .no{background:#0000;box-shadow:inset 0 0 0 2.5px oklch(from var(--accent) .2 .05 35)}.c-ppl-number-proof .dots .mute{background:oklch(from var(--accent) .64 .17 42);box-shadow:none}.c-ppl-number-proof .dots .out{scale:.3;opacity:.5}
+.c-ppl-number-proof .what{font-size:clamp(1.55rem,3.5cqi,2.3rem);line-height:1.1;letter-spacing:-.025em;font-family:var(--font-display);font-weight:var(--display-weight);text-wrap:balance}
+.c-ppl-number-proof .who{display:grid;gap:4px;align-content:start;padding:6px;border-radius:32px;background:oklch(from var(--accent) .66 .18 44);box-shadow:inset 0 2px 5px rgb(0 0 0/.18);border:0}
+.c-ppl-number-proof .who label{position:relative;display:flex;align-items:center;min-height:52px;padding:0 20px;border-radius:26px;font-weight:650;cursor:pointer;transition:background .25s,box-shadow .25s}.c-ppl-number-proof .who input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-ppl-number-proof .who label:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.18),0 10px 18px -8px rgb(0 0 0/.42)}.c-ppl-number-proof .who label:has(:focus-visible){outline:3px solid oklch(from var(--accent) .2 .05 35);outline-offset:2px}
+.c-ppl-number-proof .notes{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;gap:18px clamp(20px,4cqi,48px);padding-top:22px;border-top:2px solid oklch(from var(--accent) .2 .05 35/.9);font-weight:550}.c-ppl-number-proof .notes b{display:block;font-size:1.1875rem;margin-bottom:4px}.c-ppl-number-proof .notes p{max-width:29rem;text-wrap:pretty}
+@container (max-width:39.99rem){.c-ppl-number-proof .in,.c-ppl-number-proof .notes{grid-template-columns:1fr}.c-ppl-number-proof .n{flex-direction:column;align-items:start;gap:26px}.c-ppl-number-proof .dots{width:100%;grid-template-columns:repeat(13,1fr)}}
+@media (prefers-reduced-motion:reduce){.c-ppl-number-proof *,.c-ppl-number-proof ::before,.c-ppl-number-proof ::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.c-ppl-number-proof .dots i{forced-color-adjust:none}.c-ppl-number-proof .who label:has(:checked){outline:3px solid Highlight}}
+</style>
+<section class="c-ppl-number-proof" aria-labelledby="ppl-number-proof-h"><div class="in"><div class="n"><strong class="big" aria-hidden="true"><span></span><i>%</i></strong><div class="dots" role="img"></div></div><h2 class="what" id="ppl-number-proof-h" aria-live="polite"></h2><fieldset class="who"><legend class="sr">Who is counted</legend></fieldset>
+  <div class="notes"><p><b>How it was counted</b>We wrote to everybody who finished in the spring, once, and asked one question: would you do it again? Yes, or anything else.</p><p><b>What it does not say</b>Whether it was cheap, or quick, or right for you. These are sample figures.</p></div></div></section>
+<script type="module">
+/* Everybody asked, in the order of the dots: yes and here over a year, yes, no and over a year, no, and those who never wrote back. */
+const N = { yesLong: 22, yes: 19, noLong: 9, no: 2, mute: 9 }, WAY = [['Those who answered', (k) => k !== 'mute', 'who wrote back would do it again'], ['Everybody we asked', () => true, 'we asked said yes, if silence is a no'], ['A year or longer', (k) => k.endsWith('Long'), 'who stayed a year would do it again']];
+let own = 0; for (const s of document.querySelectorAll('.c-ppl-number-proof')) {
+  const $ = (q) => s.querySelector(q), num = $('.big span'), dots = $('.dots'), h = $('.what'), who = $('.who'), calm = matchMedia('(prefers-reduced-motion:reduce)'), P = Object.entries(N).flatMap(([k, n]) => Array(n).fill(k)), name = `ppl-number-proof-${++own}`; let at = 0, shown = 0, raf = 0;
+  dots.innerHTML = P.map((k) => `<i class="${k.startsWith('no') ? 'no' : k === 'mute' ? 'mute' : ''}"></i>`).join(''); who.insertAdjacentHTML('beforeend', WAY.map(([t], i) => `<label><input type="radio" name="${name}" value="${i}"${i ? '' : ' checked'}>${t}</label>`).join(''));
+  const draw = (move) => { const [, f, t] = WAY[at], inn = P.filter(f), yes = inn.filter((k) => k.startsWith('yes')).length, v = Math.round(yes / inn.length * 100); [...dots.children].forEach((e, i) => e.classList.toggle('out', !f(P[i]))); h.textContent = `${yes} of the ${inn.length} ${t}.`; dots.setAttribute('aria-label', `${P.length} people were asked. ${yes} of ${inn.length} counted here said yes, which is ${v} per cent. ${N.mute} never answered.`);
+    cancelAnimationFrame(raf); const a = shown, t0 = performance.now(), go = (n) => { const u = Math.min(1, (n - t0) / 600); shown = Math.round(a + (v - a) * (1 - (1 - u) ** 3)); num.textContent = shown; if (u < 1) raf = requestAnimationFrame(go); }; if (move && !calm.matches) raf = requestAnimationFrame(go); else num.textContent = shown = v; };
+  who.onchange = (e) => { at = +e.target.value; draw(true); }; draw();
+}
+</script>
