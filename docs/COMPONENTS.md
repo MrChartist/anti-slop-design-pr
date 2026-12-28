@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**560 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**590 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -206,6 +206,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | F13 | Edge that says there is more |  | finished | `way-more` |
 | F14 | Skip to content |  | finished | `way-skip` |
 | F15 | Command search | everything from the keyboard | finished | `command-palette` |
+| F16 | Thread sewn as you read | chalk, sewn, knotted | finished | `way-thread` |
+| F17 | Lift beside the floors | five floors, riding, arrived | finished | `way-elevator` |
+| F18 | Film strip through the gate | eight frames, pulled, pressed | finished | `way-film` |
+| F19 | Compass to what is unseen | pointing, walking, all seen | finished | `way-compass` |
+| F20 | Lamp over stepping stones | six pages, standing, in the air | finished | `way-river` |
+| F21 | Two books out of the shelf | before, next, first and last | finished | `way-books` |
+| F22 | Cards in a tin | standing, half pulled, fallen | finished | `way-peek-tabs` |
 
 ## G. Dropdowns and floating things
 
@@ -226,6 +233,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | G13 | Sheet from below | stops at halves | finished | `dialog-sheet` |
 | G14 | Drawer from the side |  | finished | `float-drawer` |
 | G15 | Cookie notice | fair, two equal buttons | finished | `float-fair` |
+| G16 | Leaflet that unfolds | folded, half pulled, open | finished | `drop-accordion-paper` |
+| G17 | Glass barrel to roll | twelve months, open, shut to a pill | finished | `drop-wheel` |
+| G18 | List and map that answer | pointed at, chosen, shut | finished | `drop-map-pick` |
+| G19 | Drawer of cloth samples | six cloths dye the chair | finished | `drop-swatch-tray` |
+| G20 | Ring of choices round the press | closed, leaning, placed | finished | `drop-orbit` |
+| G21 | Sticky note beside hard words | tab, open, stuck elsewhere | finished | `float-note` |
+| G22 | Word that blows a bubble | blown, dragged, burst | finished | `float-bubble` |
+| G23 | Messages that pile up | piled, spread, thrown, undone | finished | `float-tray-toast` |
+| G24 | Film window for any corner | playing, thrown, put back | finished | `float-corner-player` |
 
 ## H. First screens, or heroes
 
@@ -338,6 +354,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | J11 | Feature tabs |  | finished | `feature-tabs` |
 | J12 | Comparison with others |  | finished | `feature-versus` |
 | J13 | Things that connect | lines and logos | finished | `feature-joins` |
+| J14 | Lens that comes apart | seven parts, by slider or drag | finished | `feature-explode` |
+| J15 | Plate that sees through walls | timber, pipe or cable under it | finished | `feature-xray` |
+| J16 | Dial that quiets a street | waves lie down | finished | `feature-noise` |
+| J17 | Week of road a battery lights | three strengths, minutes a day | finished | `feature-battery` |
+| J18 | Balance with things you know | too light, level, too heavy | finished | `feature-weight` |
+| J19 | Lamp pulled down into the sea | depth, pressure, daylight | finished | `feature-water` |
+| J20 | Coat rolled back by cloth | three rolls, open and shut | finished | `feature-layers-cloth` |
+| J21 | Shutter held to let night in | too dark, right, too bright | finished | `feature-night-camera` |
+| J22 | Wall slid until the sofa fits | to spare or too wide | finished | `feature-room-fit` |
+| J23 | List two hands fill together | free, yours, being written | finished | `feature-shared` |
+| J24 | Undo by rowing upstream | draw, row back, go on | finished | `feature-undo-river` |
+| J25 | Menu translated under a glass | by drag or keys | finished | `feature-translate` |
+| J26 | Three ways to open a file, timed | waiting, running, timed | finished | `feature-speed` |
+| J27 | Radio you mend yourself | screws, lid, battery, mended | finished | `feature-repair` |
 
 ## K. Cards
 

@@ -1,0 +1,63 @@
+<!--
+id: feature-shared
+title: Two hands in one list, never on the same line
+use: showing that people can work in one document at the same time
+not: with a made-up colleague passed off as a real one; the demo says that it is a demo
+motion: the other pointer glides from line to line on a spring and gives way when yours comes near
+keys: Tab and Space take a line or give it back, Enter in a line writes it anew; the other hand stays off the line you are in
+-->
+<style>
+.c-feature-shared{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-feature-shared *{box-sizing:border-box}.c-feature-shared [hidden]{display:none!important}
+.c-feature-shared h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-feature-shared p{margin:0;font-weight:500;text-wrap:pretty}
+.c-feature-shared .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-feature-shared .in{--k:oklch(from var(--accent) .27 .07 300);--me:oklch(from var(--accent) .47 .2 285);--she:oklch(from var(--accent) .62 .2 32);position:relative;height:36rem;color:var(--k);background:radial-gradient(70% 80% at 24% 0,oklch(from var(--accent) .9 .05 300),#0000),oklch(from var(--accent) .8 .085 298)}
+.c-feature-shared .hd{position:absolute;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);bottom:clamp(20px,3.8cqi,42px);width:17.5rem;display:flex;flex-direction:column}
+.c-feature-shared h2{--h:clamp(2.1rem,5.4cqi,3.6rem);margin-bottom:18px}.c-feature-shared .hd p{font-size:1.0625rem}.c-feature-shared .st{margin-top:auto!important}
+.c-feature-shared .st button{all:unset;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer}.c-feature-shared .st button:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:8px}
+/* The sheet: paper with weight, a corner of a second one under it */
+.c-feature-shared .pg{position:absolute;right:clamp(20px,5cqi,58px);top:clamp(24px,4.2cqi,46px);bottom:-3rem;width:min(34rem,52cqi);padding:26px 22px;border-radius:14px 14px 0 0;background:linear-gradient(#fff,oklch(from var(--accent) .985 .006 300));box-shadow:0 1px 2px oklch(from var(--accent) .3 .1 300/.2),0 30px 60px -20px oklch(from var(--accent) .3 .12 300/.6),12px -8px 0 -2px oklch(from var(--accent) .93 .025 300),12px -8px 26px oklch(from var(--accent) .3 .1 300/.25)}
+.c-feature-shared .pg h3{margin:0 12px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;font:var(--display-weight) 1.625rem/1.1 var(--font-display);letter-spacing:-.03em}.c-feature-shared .pg h3 span{font:500 .9375rem var(--font-body);letter-spacing:0;font-variant-numeric:tabular-nums}
+.c-feature-shared ul{list-style:none;margin:0;padding:0}.c-feature-shared li{--c:#0000;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;min-height:52px;padding-right:12px;border-radius:13px;box-shadow:inset 0 0 0 2px var(--c);transition:box-shadow .25s}
+.c-feature-shared li.m{--c:oklch(from var(--me) l c h/.5)}.c-feature-shared li.s{--c:oklch(from var(--she) l c h/.6)}
+.c-feature-shared li button{all:unset;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.c-feature-shared li button i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:oklch(from var(--accent) .95 .012 300);box-shadow:inset 0 1px 2px oklch(from var(--accent) .3 .08 300/.4);transition:background-color .2s,scale .35s var(--spring)}.c-feature-shared li button:active i{scale:.86}.c-feature-shared li button:focus-visible i{outline:3px solid var(--k);outline-offset:3px}
+.c-feature-shared li svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .25s}.c-feature-shared li[data-w] svg{stroke-dashoffset:0}.c-feature-shared li[data-w=me] i{background:var(--me)}.c-feature-shared li[data-w=she] i{background:var(--she)}
+.c-feature-shared li input{all:unset;min-width:0;height:44px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;cursor:text}.c-feature-shared li b{font-weight:600;font-size:.9375rem}.c-feature-shared li[data-w=me] b{color:var(--me)}.c-feature-shared li[data-w=she] b{color:oklch(from var(--accent) .5 .18 32)}
+/* The two hands */
+.c-feature-shared .ptr{position:absolute;left:0;top:0;z-index:5;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 7px oklch(from var(--accent) .3 .1 300/.4))}.c-feature-shared .ptr svg{display:block;width:30px;height:32px;fill:var(--p);stroke:#fff;stroke-width:2.2;stroke-linejoin:round}.c-feature-shared .ptr span{position:absolute;left:22px;top:27px;padding:5px 13px 6px;border-radius:4px 99px 99px;background:var(--p);color:#fff;font-weight:600;font-size:.9375rem;white-space:nowrap}
+.c-feature-shared .she{--p:oklch(from var(--accent) .55 .19 32)}.c-feature-shared .me{--p:var(--me);transition:opacity .2s}
+@container (max-width:44rem){.c-feature-shared .in{height:46.5rem}.c-feature-shared h2 br{display:none}.c-feature-shared .pg h3{font-size:1.375rem!important;white-space:nowrap}.c-feature-shared .hd{right:20px;width:auto;bottom:16px}.c-feature-shared h2{margin-bottom:10px}.c-feature-shared .pg{left:12px;right:12px;width:auto;top:10.2rem;bottom:auto;padding:18px 6px 12px;border-radius:14px}.c-feature-shared .pg h3{margin:0 14px 8px}}
+@media (hover:none){.c-feature-shared .me{display:none}}
+@media (forced-colors:active){.c-feature-shared li.m,.c-feature-shared li.s{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-feature-shared *,.c-feature-shared ::before,.c-feature-shared ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-feature-shared" aria-labelledby="feature-shared-h"><div class="in">
+  <div class="hd"><h2 id="feature-shared-h">Two hands,<br> one list</h2><p>Take a line, or write in one. Mira never lands where you are.</p><p class="st"><span>Mira is a demo: this page moves her.</span><br><button type="button" aria-pressed="false">Let her rest</button></p></div>
+  <div class="pg"><h3>Saturday, nine of us <span></span></h3><ul></ul></div>
+  <div class="ptr me" aria-hidden="true" style="opacity:0"><svg viewBox="0 0 30 32"><path d="M4 3l21 12-9.500 2.500L10.500 27z"/></svg><span>You</span></div><div class="ptr she" aria-hidden="true"><svg viewBox="0 0 30 32"><path d="M4 3l21 12-9.500 2.500L10.500 27z"/></svg><span>Mira</span></div><p class="sr" role="status"></p>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-feature-shared')) {
+  const LIST = [['Bread, four loaves', 'she'], ['The long table from the barn', ''], ['Candles and matches', 'me'], ['Ice', ''], ['A cake that survives the drive', ''], ['Chairs, three more', 'she'], ['Wine for six, juice for three', '']];
+  const $ = (q) => s.querySelector(q), box = $('.in'), ul = $('ul'), she = $('.she'), me = $('.me'), n = $('h3 span'), say = $('[role=status]'), rest = $('.st button'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  ul.innerHTML = LIST.map(([t, w]) => `<li${w ? ` data-w="${w}"` : ''}><button type="button" aria-pressed="${w === 'me'}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg></i></button><input value="${t}" aria-label="Line"><b></b></li>`).join(''); const li = [...ul.children];
+  const names = () => { li.forEach((l) => { const w = l.dataset.w, t = l.querySelector('input').value; l.querySelector('b').textContent = w === 'me' ? 'You' : w === 'she' ? 'Mira' : ''; const b = l.querySelector('button'); b.setAttribute('aria-pressed', w === 'me'); b.setAttribute('aria-label', w === 'she' ? `${t}: Mira brings it` : `I bring it: ${t}`); }); const f = li.filter((l) => !l.dataset.w).length; n.textContent = f ? `${f} still free` : 'All taken'; };
+  // Where you are: the line under your pointer, or the one you are writing in
+  let hx = -999, hy = -999, over = null, x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, on = false, last = 0, seen = false, goal = null, wait = 0, still = false;
+  const mine = () => { const f = document.activeElement; return li.find((l) => l.contains(f)) || over; }, spot = (l) => { const a = l.getBoundingClientRect(), b = box.getBoundingClientRect(); return [a.x - b.x + a.width * .56, a.y - b.y + a.height * .52]; };
+  const mark = () => { const m = mine(); li.forEach((l) => { l.classList.toggle('m', l === m); l.classList.toggle('s', l === goal && l !== m); }); };
+  const next = () => { const m = mine(), free = li.filter((l) => !l.dataset.w && l !== m), i = m ? li.indexOf(m) : -9, far = (l) => Math.abs(li.indexOf(l) - i) > 1; goal = free.find(far) || li.filter((l) => l.dataset.w === 'she' && far(l) && l !== goal)[Math.floor(Math.random() * 2)] || null; if (goal) [tx, ty] = spot(goal); mark(); wait = 1.5 + Math.random() * 1.1; };
+  const act = () => { if (!goal || goal === mine()) return; if (!goal.dataset.w) { goal.dataset.w = 'she'; names(); say.textContent = `Mira brings: ${goal.querySelector('input').value}`; } };
+  const run = (t) => { let dt = Math.max(0, Math.min(.2, (t - last) / 1000)); last = t; if (goal && goal === mine()) next(); wait -= dt; if (wait < .5 && goal && !goal.done) { goal.done = 1; act(); } if (wait <= 0) { if (goal) goal.done = 0; still ? (goal = null, tx = box.clientWidth - 90, ty = box.clientHeight - 60, wait = 1e9, mark()) : next(); }
+    for (; dt > 0; dt -= .004) { const h = Math.min(.004, dt), dx = x - hx, dy = y - hy, d = Math.hypot(dx, dy) || 1, p = d < 150 ? (150 - d) * 95 : 0; vx += ((tx - x) * 34 - vx * 10 + dx / d * p) * h; vy += ((ty - y) * 34 - vy * 10 + dy / d * p) * h; x += vx * h; y += vy * h; } she.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; if (seen) requestAnimationFrame(run); else on = false; };
+  // With calm motion she does not glide: she is on a line, and then on another.
+  const step = () => { if (!seen || still) return; if (goal) goal.done = 0; next(); [x, y] = [tx, ty]; she.style.transform = `translate(${x}px,${y}px)`; setTimeout(act, 900); };
+  box.onpointermove = (e) => { if (e.pointerType !== 'mouse') return; const b = box.getBoundingClientRect(); hx = e.clientX - b.x; hy = e.clientY - b.y; me.style.transform = `translate(${hx + 9}px,${hy + 12}px)`; me.style.opacity = 1; const o = li.find((l) => l.contains(e.target)) || null; if (o !== over) { over = o; mark(); } }; box.onpointerleave = () => { hx = hy = -999; over = null; me.style.opacity = 0; mark(); };
+  ul.addEventListener('focusin', mark); ul.addEventListener('focusout', () => setTimeout(mark)); ul.addEventListener('input', names);
+  ul.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const l = b.closest('li'); if (l.dataset.w === 'she') return void (say.textContent = 'Mira has this one.'); l.dataset.w ? delete l.dataset.w : l.dataset.w = 'me'; names(); say.textContent = l.dataset.w ? 'You bring it.' : 'Free again.'; };
+  ul.onkeydown = (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } };
+  rest.onclick = () => { still = !still; rest.setAttribute('aria-pressed', still); rest.textContent = still ? 'Wake her up' : 'Let her rest'; wait = 0; if (!still && li.every((l) => l.dataset.w)) { li.forEach((l, i) => { if (l.dataset.w === 'she' && i) delete l.dataset.w; }); names(); } };
+  names(); [x, y] = [tx, ty] = spot(li[5]); she.style.transform = `translate(${x}px,${y}px)`; wait = 1.2; new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !on && !calm) { on = true; last = performance.now(); requestAnimationFrame(run); } }).observe(box); if (calm) setInterval(step, 3500);
+}
+</script>

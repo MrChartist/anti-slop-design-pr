@@ -1,0 +1,69 @@
+<!--
+id: drop-wheel
+title: A glass barrel of months you roll with a finger
+use: one choice out of a ring of ten to thirty: months, hours, sizes, cities, where a row of buttons is too long
+not: fewer than six choices, or a list people must search by name
+motion: the pill opens upward and downward into the barrel in 350ms; the barrel turns with the hand, keeps its speed when let go, and falls into the nearest month
+keys: Enter opens, up and down turn it, letters jump, Enter keeps the month, Escape puts the old one back
+picture: your own, a place that people come to all year round; a calm part at the lower left
+-->
+<style>
+.c-drop-wheel{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:31rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-drop-wheel>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:40% 30%;filter:brightness(var(--day,1)) saturate(var(--sat,1));transition:filter .7s}
+.c-drop-wheel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 34%,rgb(0 0 0/.34) 62%,rgb(0 0 0/.72))}
+.c-drop-wheel .say{position:absolute;left:clamp(20px,4.6cqi,52px);bottom:clamp(22px,4.4cqi,46px);width:min(52cqi,33rem)}
+.c-drop-wheel h2{margin:0;font:var(--display-weight) clamp(2.8rem,8.6cqi,5.75rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 30px rgb(0 0 0/.4)}
+.c-drop-wheel .say p{margin:.9rem 0 0;font-size:1.125rem;font-weight:550;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.7)}
+/* A day laid flat: the lit part is as long as the light is. */
+.c-drop-wheel .day{position:relative;height:10px;margin-top:1.3rem;border-radius:9px;background:rgb(0 0 0/.5);box-shadow:inset 0 1px 2px rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.22);overflow:hidden}.c-drop-wheel .day::before{content:"";position:absolute;inset:0;width:var(--w,50%);margin:auto;border-radius:inherit;background:linear-gradient(#fff,rgb(255 255 255/.8));transition:width .5s var(--ease-out)}
+.c-drop-wheel .drum{position:absolute;right:clamp(20px,7cqi,84px);top:50%;width:18rem;height:64px;translate:0 -50%;overflow:hidden;border-radius:34px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:height .35s var(--ease-out),border-radius .35s}
+.c-drop-wheel .open .drum,.c-drop-wheel .drum.open{height:19rem;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-drop-wheel .roll{position:absolute;inset:50% 0 auto;height:0;outline:0;perspective:900px}
+.c-drop-wheel .hand{position:absolute;inset:0;touch-action:none;cursor:grab}.c-drop-wheel .hand:active{cursor:grabbing}
+.c-drop-wheel ul{position:absolute;inset:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d;transform:translateZ(-140px)}
+.c-drop-wheel li{position:absolute;left:0;right:0;top:-37px;height:74px;display:grid;place-items:center;backface-visibility:hidden;font:var(--display-weight) 1.9rem/1 var(--font-display);letter-spacing:var(--display-tracking);user-select:none;-webkit-user-select:none;pointer-events:none}
+/* The milled rims at both ends turn with the names. */
+.c-drop-wheel li::before,.c-drop-wheel li::after{content:"";position:absolute;top:0;bottom:0;left:0;width:24px;background:repeating-linear-gradient(rgb(255 255 255/.5) 0 1px,rgb(255 255 255/.14) 1px 4px,rgb(0 0 0/.42) 4px 8px,rgb(0 0 0/.1) 8px 9.25px)}.c-drop-wheel li::after{left:auto;right:0}
+.c-drop-wheel .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.06) 24%,rgb(255 255 255/.16) 38%,#0000 58%,rgb(0 0 0/.12) 74%,rgb(0 0 0/.56));opacity:0;transition:opacity .3s}.c-drop-wheel .open .shade{opacity:1}
+.c-drop-wheel .btn{position:absolute;inset:50% 30px auto;height:56px;translate:0 -50%;border:0;border-radius:18px;background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:0;transition:background .3s,box-shadow .3s}
+.c-drop-wheel .open .btn{background:linear-gradient(rgb(255 255 255/.26),rgb(255 255 255/.1) 50%,rgb(255 255 255/.2));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 0 1.5px 1px -.5px rgb(255 255 255/.9),0 8px 20px -6px rgb(0 0 0/.6);pointer-events:none}
+.c-drop-wheel .btn svg{position:absolute;right:14px;top:17px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}.c-drop-wheel .open .btn svg{opacity:0}
+.c-drop-wheel .drum:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@container (max-width:44rem){.c-drop-wheel .drum{right:20px;left:20px;width:auto;top:10.4rem}.c-drop-wheel .drum.open{height:16.5rem}.c-drop-wheel .say{right:20px;width:auto}.c-drop-wheel h2{font-size:3rem}.c-drop-wheel .day{margin-top:.9rem}.c-drop-wheel .say p{margin-top:.6rem;font-size:1rem;min-height:2.8em}}
+@media (prefers-reduced-transparency:reduce){.c-drop-wheel .drum{background:rgb(0 0 0/.85);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (forced-colors:active){.c-drop-wheel .day::before{background:Highlight}.c-drop-wheel .drum{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-drop-wheel :is(.drum,.shade,.btn,.day::before,.btn svg),.c-drop-wheel>img,.c-drop-wheel .day::before{transition:none}}
+</style>
+<section class="c-drop-wheel" aria-label="When to come to Skye">
+  <img src="pictures/place-19.webp" alt="Pale sand and dark weed on a beach on Skye, snow on the mountains across the water">
+  <div class="say"><h2>Skye in<br><span></span></h2><div class="day" aria-hidden="true"></div><p role="status"></p></div>
+  <div class="drum open"><div class="hand"></div><div class="roll" role="listbox" tabindex="-1" aria-label="Month"><ul role="presentation"></ul></div><span class="shade"></span>
+    <button type="button" class="btn" aria-haspopup="listbox" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4-4 4 4M8 14l4 4 4-4"/></svg></button></div>
+</section>
+<script type="module">
+const SAY = [['January', 'Ask if the road is open before you pack.'], ['February', 'Snow on the tops, nobody on the sand.'], ['March', 'Everything is shut except the weather.'], ['April', 'Lambs. The first ferry runs again.'], ['May', 'The dry month, if there is one.'], ['June', 'It does not really get dark.'], ['July', 'Bring a net. The midges bring friends.'], ['August', 'Book the bed before the boat.'], ['September', 'The heather is out and the coaches are not.'], ['October', 'Deer on the road at six.'], ['November', 'Come for the waves and a stove.'], ['December', 'The sun clears the ridge, just.']];
+/* How long the sun is up on the 15th, at 57.2 degrees north. */
+const light = (m) => { const r = Math.PI / 180, d = -23.44 * Math.cos(2 * Math.PI * (m * 30.44 + 25) / 365.25) * r, l = 57.2 * r; return 24 / Math.PI * Math.acos((Math.sin(-.833 * r) - Math.sin(l) * Math.sin(d)) / (Math.cos(l) * Math.cos(d))); };
+for (const s of document.querySelectorAll('.c-drop-wheel')) {
+  const $ = (q) => s.querySelector(q), drum = $('.drum'), roll = $('.roll'), hand = $('.hand'), ul = $('ul'), btn = $('.btn'), calm = matchMedia('(prefers-reduced-motion:reduce)'), id = `drop-wheel-${Math.random().toString(36).slice(2, 7)}`;
+  let at = 5, pos = 5, vel = 0, to = null, raf = 0, last = 0, was = 5, held = null, open = true, typed = '', tt, wt;
+  ul.innerHTML = SAY.map(([n], i) => `<li role="option" id="${id}-${i}">${n}</li>`).join(''); const li = [...ul.children], mod = (n) => ((n % 12) + 12) % 12;
+  const say = () => { const h = light(at), m = Math.round(h * 6) * 10; li.forEach((e, i) => e.setAttribute('aria-selected', i === at)); roll.setAttribute('aria-activedescendant', li[at].id); btn.setAttribute('aria-label', `Month: ${SAY[at][0]}`); $('h2 span').textContent = SAY[at][0]; $('.say p').textContent = `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} of light. ${SAY[at][1]}`; $('.day').style.setProperty('--w', `${(h / 24 * 100).toFixed(1)}%`); s.style.setProperty('--day', (.66 + h / 40).toFixed(2)); s.style.setProperty('--sat', (.62 + h / 38).toFixed(2)); };
+  const draw = () => { li.forEach((e, i) => { let a = (i - pos) * 30; a = ((a + 180) % 360 + 360) % 360 - 180; e.style.transform = `rotateX(${(-a).toFixed(2)}deg) translateZ(138px)`; e.style.opacity = open || Math.abs(a) < 14 ? Math.max(0, 1.12 - Math.abs(a) / 110).toFixed(2) : 0; }); const n = mod(Math.round(pos)); if (n !== at) { at = n; say(); } };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { if (to === null) { vel *= 1 - 2.6 * .004; if (Math.abs(vel) < 2.2) to = Math.round(pos + vel * .12); } if (to !== null) vel += (210 * (to - pos) - 22 * vel) * .004; pos += vel * .004; } if (to !== null && Math.abs(to - pos) < .002 && Math.abs(vel) < .02) { pos = to; vel = 0; raf = 0; draw(); return; } draw(); raf = requestAnimationFrame(step); };
+  const run = () => { if (calm.matches) { pos = to ?? Math.round(pos); vel = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const turn = (n) => { to = n; run(); }, near = (m) => { const b = Math.round(to ?? pos); let d = mod(m - b); if (d > 6) d -= 12; return b + d; };
+  const set = (o, back) => { if (o === open) return; open = o; if (o) was = at; drum.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); roll.tabIndex = o ? 0 : -1; btn.tabIndex = o ? -1 : 0; draw(); if (back) (o ? roll : btn).focus({ preventScroll: true }); };
+  let shut = -999; // the click that follows the closing touch must not open it again
+  btn.onclick = (e) => { if (!e.detail || e.timeStamp - shut > 400) set(true, true); };
+  roll.addEventListener('keydown', (e) => { const b = Math.round(to ?? pos), k = { ArrowDown: b + 1, ArrowUp: b - 1, PageDown: b + 3, PageUp: b - 3, Home: near(0), End: near(11) }[e.key]; if (k !== undefined) { e.preventDefault(); turn(k); } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Tab') { if (e.key !== 'Tab') e.preventDefault(); set(false, e.key !== 'Tab'); } else if (e.key.length === 1) { typed += e.key.toLowerCase(); clearTimeout(tt); tt = setTimeout(() => { typed = ''; }, 700); const m = SAY.findIndex(([n]) => n.toLowerCase().startsWith(typed)); if (m >= 0) turn(near(m)); } });
+  document.addEventListener('keydown', (e) => { const a = document.activeElement; if (e.key === 'Escape' && open && (s.contains(a) || a === document.body)) { turn(near(was)); set(false, s.contains(a)); } });
+  document.addEventListener('pointerdown', (e) => { if (open && !drum.contains(e.target)) set(false); });
+  hand.addEventListener('pointerdown', (e) => { e.preventDefault(); if (e.button) return; if (!open) return; roll.focus({ preventScroll: true, focusVisible: false }); hand.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; to = null; held = { y: e.clientY, x: pos, t: e.timeStamp, v: 0, far: 0 }; });
+  hand.addEventListener('pointermove', (e) => { if (!held) return; const n = held.x - (e.clientY - held.y) / 74, dt = Math.max(8, e.timeStamp - held.t) / 1000; held.v = held.v * .5 + (n - pos) / dt * .5; held.t = e.timeStamp; held.far = Math.max(held.far, Math.abs(e.clientY - held.y)); pos = n; draw(); });
+  hand.addEventListener('pointerup', (e) => { if (!held) return; const h = held; held = null; if (h.far < 6) { const r = drum.getBoundingClientRect(), d = Math.round(Math.asin(Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 142))) / (Math.PI / 6)); vel = 0; if (d) turn(Math.round(pos) + d); else { turn(Math.round(pos)); set(false, true); shut = e.timeStamp; } return; } vel = e.timeStamp - h.t > 80 ? 0 : Math.max(-26, Math.min(26, h.v)); if (calm.matches) to = Math.round(pos); run(); });
+  hand.addEventListener('pointercancel', () => { held = null; turn(Math.round(pos)); });
+  drum.addEventListener('wheel', (e) => { if (!open) return; e.preventDefault(); cancelAnimationFrame(raf); raf = 0; to = null; vel = 0; pos += e.deltaY * (e.deltaMode ? 24 : 1) / 160; draw(); clearTimeout(wt); wt = setTimeout(() => turn(Math.round(pos)), 90); }, { passive: false });
+  roll.tabIndex = 0; btn.tabIndex = -1; say(); draw();
+}
+</script>

@@ -1,0 +1,74 @@
+<!--
+id: drop-orbit
+title: A ring of glass round the point you press, chosen by direction
+use: putting one of four to eight kinds of thing at a place on a picture, a map or a plan, many times over
+not: more than eight choices, or words that need reading; a list is better at those
+motion: the ring opens from the pressed point in 300ms; the lit part follows the hand round it, and the mark drops where you pressed
+keys: Tab to the picture, arrows move the cross, Enter opens the ring, arrows go round it, Enter puts the mark down, Escape closes
+picture: your own, from above or far off, with a calm upper left corner
+-->
+<style>
+.c-drop-orbit{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:31rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-drop-orbit>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.c-drop-orbit::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.5),#0000 46%)}
+.c-drop-orbit .say{position:absolute;inset:clamp(20px,3.8cqi,40px) clamp(20px,4.4cqi,48px) auto;pointer-events:none}
+.c-drop-orbit h2{margin:0;font:var(--display-weight) clamp(2.3rem,7cqi,4.5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 26px rgb(0 0 0/.35)}
+.c-drop-orbit .say p{margin:.8rem 0 0;font-size:1.0625rem;font-weight:550;text-shadow:0 1px 10px rgb(0 0 0/.6)}
+.c-drop-orbit .pad{position:absolute;inset:0;border:0;padding:0;background:none;cursor:crosshair;touch-action:pan-y;outline:0;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-drop-orbit .cross{position:absolute;left:var(--px);top:var(--py);width:44px;height:44px;margin:-22px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 6px rgb(0 0 0/.55),inset 0 0 0 3px rgb(0 0 0/.55);opacity:0;pointer-events:none}.c-drop-orbit .cross::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#fff) 50%/2px 16px no-repeat,linear-gradient(#fff,#fff) 50%/16px 2px no-repeat}.c-drop-orbit .pad:focus-visible+.cross{opacity:1}
+/* Light stays on the place, the rest steps back. */
+.c-drop-orbit .dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--cx) var(--cy),#0000 90px,rgb(0 0 0/.3) 330px);opacity:0;transition:opacity .25s}.c-drop-orbit.open .dim{opacity:1}
+.c-drop-orbit .ring{position:absolute;left:var(--cx);top:var(--cy);width:248px;height:248px;margin:-124px;border-radius:50%;outline:0;pointer-events:none;visibility:hidden;opacity:0;scale:.3;transform-origin:calc(50% + var(--ox,0px)) calc(50% + var(--oy,0px));transition:opacity .16s,scale .32s var(--spring),visibility .2s}
+.c-drop-orbit.open .ring{visibility:visible;opacity:1;scale:1}
+.c-drop-orbit .pane{position:absolute;inset:0;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);-webkit-mask:radial-gradient(circle,#0000 47.5px,#000 48.5px);mask:radial-gradient(circle,#0000 47.5px,#000 48.5px);box-shadow:var(--glass-edge)}
+.c-drop-orbit .ring::before,.c-drop-orbit .ring::after{content:"";position:absolute;border-radius:50%;inset:0;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 1px 2px 1px -.5px rgb(255 255 255/.9),inset -1px -2px 1px -.5px rgb(255 255 255/.55),0 18px 40px -12px rgb(0 0 0/.6)}.c-drop-orbit .ring::after{inset:76px;box-shadow:0 0 0 .5px rgb(255 255 255/.55),0 1.5px 1px rgb(255 255 255/.6),inset 0 6px 14px -4px rgb(0 0 0/.5)}
+.c-drop-orbit .beam{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from -30deg,#fff 60deg,#0000 0);-webkit-mask:radial-gradient(circle,#0000 47.5px,#000 48.5px);mask:radial-gradient(circle,#0000 47.5px,#000 48.5px);rotate:var(--turn,0deg);opacity:0;transition:rotate .24s var(--ease-out),opacity .15s}.c-drop-orbit .ring.aim .beam{opacity:1}
+.c-drop-orbit .op{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;display:grid;place-items:center;transform:rotate(calc(var(--i)*60deg)) translateY(-85px) rotate(calc(var(--i)*-60deg));transition:color .15s}.c-drop-orbit .op.at{color:#000}
+.c-drop-orbit svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-drop-orbit .word{position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 0;padding:9px 18px;border-radius:99px;background:#fff;color:#000;font-weight:650;letter-spacing:-.01em;white-space:nowrap;opacity:0;transition:opacity .15s;box-shadow:0 10px 22px -8px rgb(0 0 0/.6)}.c-drop-orbit .ring.aim .word{opacity:1}.c-drop-orbit .low .word{bottom:auto;top:calc(100% + 10px)}
+.c-drop-orbit .dot{position:absolute;left:calc(50% + var(--ox,0px));top:calc(50% + var(--oy,0px));width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255/.35),0 2px 6px rgb(0 0 0/.6)}
+.c-drop-orbit .mark{position:absolute;left:var(--x);top:var(--y);width:48px;height:56px;margin:-56px -24px 0;padding:0 0 8px;border:0;background:none;color:#000;display:grid;place-items:center;cursor:pointer;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 5px rgb(0 0 0/.45))}
+.c-drop-orbit .mark::before{content:"";position:absolute;z-index:-1;left:2px;top:2px;width:44px;height:44px;box-sizing:border-box;border-radius:50% 50% 4px 50%;rotate:45deg;background:linear-gradient(135deg,#fff 40%,rgb(255 255 255/.8)),#fff}.c-drop-orbit .mark svg{width:23px;height:23px}
+.c-drop-orbit .mark.new{animation:c-drop-orbit-fall .42s var(--spring)}@keyframes c-drop-orbit-fall{from{opacity:0;translate:0 -46px}}
+.c-drop-orbit .mark:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14px}
+@container (max-width:44rem){.c-drop-orbit>img{object-position:58% 60%}}
+@media (forced-colors:active){.c-drop-orbit .op.at{outline:3px solid Highlight;border-radius:50%}.c-drop-orbit .mark::before{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-drop-orbit :is(.ring,.dim,.beam,.word,.op){transition:none}.c-drop-orbit .mark.new{animation:none}}
+</style>
+<section class="c-drop-orbit open" aria-label="Plan on the picture">
+  <img src="pictures/place-12.webp" alt="A long beach under green cliffs, from the air; at its end a stone arch stands in the sea">
+  <span class="dim"></span><div class="say"><h2>Sunday,<br>mapped</h2><p role="status"></p></div>
+  <button type="button" class="pad" aria-haspopup="menu"></button><span class="cross"></span><div class="marks"></div>
+  <div class="ring" role="menu" tabindex="-1" aria-label="What is here"><span class="pane"></span><span class="beam"></span><span class="word" aria-hidden="true"></span><span class="dot"></span></div>
+</section>
+<script type="module">
+const KIND = [['Swim here', 'swim', 'M3 17c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M4 13l5-4 4 4M9 9l4.5-2.5M17.5 9.5h.01'], ['Lunch here', 'lunch', 'M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11M17 21v-7h-3c0-6 1-10 3-11v18'], ['Lie down here', 'nap', 'M4 18v-4l13-6 3 1.5V18M4 14h16M8 18v2M17 18v2'], ['Look from here', 'view', 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z'], ['Mind the edge', 'edge', 'M12 4 2.8 19.5h18.4L12 4ZM12 10v4.5M12 17v.01'], ['Leave the car', 'car', 'M4 16v-4l2-5h12l2 5v4M4 12h16M4 16h16v3h-2.5v-3M6.500 19H4v-3M7.500 14h.01M16.500 14h.01']];
+const icon = (i) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${KIND[i][2]}"/></svg>`;
+for (const s of document.querySelectorAll('.c-drop-orbit')) {
+  const $ = (q) => s.querySelector(q), pad = $('.pad'), ring = $('.ring'), marks = $('.marks'), word = $('.word'), out = $('.say p'), R = 124;
+  let at = -1, turn = 0, pt = [.655, .72], c = [0, 0], open = true, from = pad, edit = null, down = null, t = 0;
+  ring.insertAdjacentHTML('beforeend', KIND.map(([n], i) => `<span class="op" role="menuitem" id="drop-orbit-${Math.random().toString(36).slice(2, 8)}" aria-label="${n}" style="--i:${i}">${icon(i)}</span>`).join('')); const ops = [...ring.querySelectorAll('.op')];
+  const list = [[0, .86, .5], [5, .28, .74]].map(([k, x, y]) => ({ k, x, y }));
+  const tell = (lead = '') => { const n = {}; for (const m of list) n[m.k] = (n[m.k] || 0) + 1; const w = Object.entries(n).map(([k, v]) => `${v} ${KIND[k][1]}${v > 1 && k !== '1' ? 's' : v > 1 ? 'es' : ''}`); out.textContent = `${lead}${w.length ? `${w.join(', ')}.` : 'Nothing yet.'} ${lead ? '' : 'Press anywhere, lean towards what it is.'}`.trim(); };
+  const put = (fresh) => { marks.innerHTML = ''; for (const m of list) { const b = Object.assign(document.createElement('button'), { type: 'button', className: `mark${m === fresh ? ' new' : ''}`, innerHTML: icon(m.k) }); b.setAttribute('aria-label', `${KIND[m.k][0]}. Change it`); b.setAttribute('aria-haspopup', 'menu'); b.style.cssText = `--x:${m.x * 100}%;--y:${m.y * 100}%`; b.onclick = (e) => { edit = m; show(m.x, m.y, b, !e.detail); aim(m.k); }; m.b = b; marks.append(b); } };
+  const aim = (i) => { if (i === at) return; at = i; ring.classList.toggle('aim', i >= 0); ops.forEach((e, k) => e.classList.toggle('at', k === i)); if (i < 0) { ring.removeAttribute('aria-activedescendant'); return; } let d = i * 60 - turn; d -= Math.round(d / 360) * 360; turn += d; ring.style.setProperty('--turn', `${turn}deg`); ring.setAttribute('aria-activedescendant', ops[i].id); word.textContent = edit?.k === i ? 'Take it away' : KIND[i][0]; };
+  const cross = () => { s.style.setProperty('--px', `${pt[0] * 100}%`); s.style.setProperty('--py', `${pt[1] * 100}%`); pad.setAttribute('aria-label', `The picture. The cross is ${Math.round(pt[0] * 100)}% across and ${Math.round(pt[1] * 100)}% down. Enter to mark it`); };
+  /* The ring keeps inside the picture; the dot in it stays on what was pressed. */
+  const place = () => { const w = s.clientWidth, h = s.clientHeight, x = pt[0] * w, y = pt[1] * h; c = [Math.max(R + 8, Math.min(w - R - 8, x)), Math.max(R + 8, Math.min(h - R - 8, y))]; s.style.setProperty('--cx', `${c[0]}px`); s.style.setProperty('--cy', `${c[1]}px`); ring.style.setProperty('--ox', `${x - c[0]}px`); ring.style.setProperty('--oy', `${y - c[1]}px`); ring.classList.toggle('low', c[1] - R < 62); };
+  const show = (x, y, by, keys) => { pt = [x, y]; from = by; cross(); at = -2; aim(-1); place(); open = true; s.classList.add('open'); if (keys !== undefined) ring.focus({ preventScroll: true }); if (keys) aim(0); };
+  const shut = (back) => { open = false; edit = null; s.classList.remove('open'); if (back) (from.isConnected ? from : pad).focus({ preventScroll: true }); };
+  const take = (back) => { if (at < 0) return; const n = KIND[at][0]; let fresh = null; if (edit && edit.k === at) { list.splice(list.indexOf(edit), 1); tell('Taken away. '); } else if (edit) { edit.k = at; fresh = edit; tell(`${n}. `); } else { fresh = { k: at, x: pt[0], y: pt[1] }; list.push(fresh); tell(`${n}. `); } put(fresh); from = pad; shut(back); };
+  const xy = (e) => { const r = s.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width, r.height]; };
+  const lean = (e) => { const [x, y] = xy(e), dx = x - c[0], dy = y - c[1], d = Math.hypot(dx, dy); aim(d < 30 ? -1 : ((Math.round(Math.atan2(dx, -dy) / Math.PI * 3) % 6) + 6) % 6); return d; };
+  /* Press, lean, let go is one movement; press and let go leaves the ring open for a second press. */
+  pad.addEventListener('pointerdown', (e) => { if (e.button) return; const [x, y, w, h] = xy(e); if (open) { lean(e); if (Math.hypot(x - c[0], y - c[1]) < R + 16 && at >= 0) { take(true); e.preventDefault(); down = null; return; } shut(); down = null; return; } down = { x, y, w, h, id: e.pointerId, slop: e.pointerType === 'mouse' ? 0 : 1 }; const go = () => { edit = null; show(down.x / down.w, down.y / down.h, pad); down.up = true; try { pad.setPointerCapture(down.id); } catch { /* let go already */ } }; if (e.pointerType === 'mouse') { e.preventDefault(); go(); pad.focus({ preventScroll: true, focusVisible: false }); } else t = setTimeout(go, 260); });
+  pad.addEventListener('pointermove', (e) => { if (down && !down.up) { const [x, y] = xy(e); if (Math.hypot(x - down.x, y - down.y) > 10) { clearTimeout(t); down = null; } } else if (open) lean(e); });
+  pad.addEventListener('pointerup', (e) => { clearTimeout(t); if (!down) return; const d = down; down = null; if (!d.up) { edit = null; show(d.x / d.w, d.y / d.h, pad); pad.focus({ preventScroll: true, focusVisible: false }); } else if (lean(e) > 34 && Math.hypot(xy(e)[0] - d.x, xy(e)[1] - d.y) > 24) take(); });
+  pad.addEventListener('pointercancel', () => { clearTimeout(t); down = null; }); s.addEventListener('contextmenu', (e) => e.preventDefault()); pad.addEventListener('touchmove', (e) => { if (down?.up) e.preventDefault(); }, { passive: false });
+  pad.addEventListener('keydown', (e) => { if (open && at >= 0 && e.key === 'Enter') { e.preventDefault(); take(true); return; } const d = { ArrowLeft: [-.03, 0], ArrowRight: [.03, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key]; if (d) { e.preventDefault(); if (open) shut(); pt = pt.map((v, i) => Math.max(.02, Math.min(.98, v + d[i]))); cross(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); edit = null; show(pt[0], pt[1], pad, true); } });
+  ring.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); aim(at < 0 ? 0 : (at + d + 6) % 6); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); take(true); } else if (e.key === 'Tab') shut(); });
+  document.addEventListener('keydown', (e) => { const a = document.activeElement; if (e.key === 'Escape' && open && (s.contains(a) || a === document.body)) shut(s.contains(a)); });
+  document.addEventListener('pointerdown', (e) => { if (open && !s.contains(e.target)) shut(); });
+  put(); tell(); cross(); at = -2; aim(-1); place(); aim(1); new ResizeObserver(place).observe(s);
+}
+</script>

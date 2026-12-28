@@ -1,0 +1,68 @@
+<!--
+id: float-tray-toast
+title: Messages that pile up like cards at the edge
+use: several small messages that can wait, on a desk, a lock screen or an app that is open all day
+not: an error that stops the work, or a single message; one line under the thing it is about is better
+motion: a new card lands on the pile and pushes the rest back; pointed at, the pile spreads on a spring, 350ms; a card leaves with the speed of the hand
+keys: Tab to the pile spreads it, arrows go from card to card, Delete throws one away, Escape closes the pile, Undo brings back the last
+picture: your own, a calm view that stays in sight; the cards lie at its right edge
+-->
+<style>
+.c-float-tray-toast{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:32rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-float-tray-toast>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:30% 40%}
+.c-float-tray-toast::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 40%,rgb(0 0 0/.5) 66%,rgb(0 0 0/.72))}
+.c-float-tray-toast .say{position:absolute;left:clamp(20px,4.6cqi,50px);bottom:clamp(22px,4cqi,42px);width:min(46cqi,29rem)}
+.c-float-tray-toast h2{margin:0 0 1.4rem;font:var(--display-weight) clamp(2.3rem,6.6cqi,4.4rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 26px rgb(0 0 0/.5)}
+.c-float-tray-toast .row{display:flex;flex-wrap:wrap;gap:10px}
+.c-float-tray-toast .g{min-height:48px;padding:0 22px;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff;font:600 1rem var(--font-body);cursor:pointer;transition:scale .35s var(--spring),opacity .2s}.c-float-tray-toast .g:active{scale:.96}.c-float-tray-toast .g:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-float-tray-toast .g[hidden]{display:none}.c-float-tray-toast .undo{background:#fff;color:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+.c-float-tray-toast .pile{position:absolute;right:clamp(12px,3cqi,30px);bottom:clamp(14px,3cqi,30px);width:min(23.5rem,46cqi);margin:0;padding:0;list-style:none;height:var(--tall,92px)}
+.c-float-tray-toast li{position:absolute;inset:auto 0 0;height:80px;transform-origin:50% 100%;transform:translate(var(--tx,0px),calc(var(--ty,0)*-1px)) rotate(calc(var(--tx,0)/1px*.02deg)) scale(var(--sc,1));transition:transform .38s var(--spring),opacity .25s;touch-action:pan-y;outline:0;cursor:grab;user-select:none;-webkit-user-select:none}
+.c-float-tray-toast li{transform:translate(var(--tx,0px),calc(var(--ty,0)*-1px)) scale(var(--sc,1))}
+.c-float-tray-toast li.held{transition:none;cursor:grabbing}.c-float-tray-toast li.gone{transition:transform .26s cubic-bezier(.3,.2,.8,1),opacity .24s;opacity:0;pointer-events:none}
+.c-float-tray-toast li.new{animation:c-float-tray-toast-in .45s var(--spring)}@keyframes c-float-tray-toast-in{from{opacity:0;translate:0 60px;scale:.94}}
+.c-float-tray-toast .card{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:0 14px;box-sizing:border-box;height:100%;padding:0 6px 0 14px;border-radius:var(--r-m);corner-shape:var(--corner);color:oklch(from var(--accent) .22 .02 255);background:linear-gradient(rgb(255 255 255/.94),rgb(255 255 255/.82));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px rgb(255 255 255/.9),0 0 0 .5px rgb(0 0 0/.18),0 14px 26px -10px rgb(0 0 0/.55)}
+.c-float-tray-toast .card::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;background:#000;opacity:var(--back,0);pointer-events:none;transition:opacity .3s}
+.c-float-tray-toast i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(rgb(255 255 255/.26),#0000 60%),oklch(from var(--accent) .56 .13 var(--h));box-shadow:inset 0 1px .5px rgb(255 255 255/.5),0 3px 5px -2px rgb(0 0 0/.4)}
+.c-float-tray-toast svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-float-tray-toast .card b{display:block;font-weight:650;font-size:1.0313rem;letter-spacing:-.012em;line-height:1.25}.c-float-tray-toast .card span{display:block;font-size:.9375rem;font-weight:500;line-height:1.3}.c-float-tray-toast .card div{min-width:0}.c-float-tray-toast .card :is(b,span){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-float-tray-toast .x{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;opacity:0;transition:opacity .2s}.c-float-tray-toast .spread .x{opacity:.75}.c-float-tray-toast .x svg{width:18px;height:18px;margin:auto;display:block}.c-float-tray-toast .x:focus-visible{opacity:1;outline:3px solid currentColor;outline-offset:-4px}
+.c-float-tray-toast li:focus-visible .card{outline:3px solid #fff;outline-offset:3px}
+@media (hover:hover){.c-float-tray-toast .x:hover{opacity:1;background:rgb(0 0 0/.08)}}
+@container (max-width:44rem){.c-float-tray-toast .say{bottom:auto;top:24px;right:20px;width:auto}.c-float-tray-toast::before{background:linear-gradient(rgb(0 0 0/.6),#0000 54%,rgb(0 0 0/.3))}.c-float-tray-toast .pile{left:12px;width:auto}.c-float-tray-toast h2{margin-bottom:1rem}}
+@media (prefers-reduced-transparency:reduce){.c-float-tray-toast .card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (forced-colors:active){.c-float-tray-toast .card{border:1px solid ButtonText;background:Canvas}}
+@media (prefers-reduced-motion:reduce){.c-float-tray-toast :is(li,li.gone,.card::after,.x,.g){transition:none}.c-float-tray-toast li.new{animation:none}}
+</style>
+<section class="c-float-tray-toast" aria-label="This evening">
+  <img src="pictures/room-6.webp" alt="A desk at a corner window, the city outside in the last sun">
+  <div class="say"><h2></h2><div class="row"><button type="button" class="g more">Let one more in</button><button type="button" class="g undo" hidden>Undo</button></div></div>
+  <ul class="pile" aria-label="Messages"></ul>
+  <p class="live" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
+</section>
+<script type="module">
+const NEWS = [['The washing is done', 'It creases from about seven', 232, 'M5 3.500h14v17H5ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM8 6h2'], ['Six loaves left', 'Half price at Quay Lane', 62, 'M4 11c0-3 3-5 8-5s8 2 8 5c0 1.200-.7 2-1.500 2.300V18h-13v-4.700C4.700 13 4 12.200 4 11ZM9 9.500v2M12 9v2M15 9.500v2'], ['Rain from eleven', 'The kitchen window is open', 245, 'M7 15a4 4 0 0 1 .5-8A5.500 5.500 0 0 1 18 8.500a3.300 3.300 0 0 1-.5 6.500M9 17.500 8 20M13 16.500l-1.500 4M16.500 17.500l-1 2.500'], ['The fern is dry', 'Half a glass, at the root', 150, 'M12 21V9M12 13c-5 0-7-3-7-7 5 0 7 3 7 7ZM12 11c0-4 2-6 7-7 0 5-2 7-7 7Z'], ['The lift works again', 'Until the next time', 300, 'M6 3.500h12v17H6ZM10 10l2-2.500L14 10M10 14l2 2.500 2-2.500'], ['One book is due', 'The library shuts at eight', 25, 'M5 5c3-1 5-.5 7 1 2-1.500 4-2 7-1v13c-3-1-5-.5-7 1-2-1.500-4-2-7-1ZM12 6v13'], ['The 18:42 is late', 'Eleven minutes, so far', 205, 'M7 4h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM5 11h14M8.500 17 7 20.500M15.500 17l1.500 3.500']];
+const NUM = ['Nothing,', 'One thing,', 'Two things,', 'Three things,', 'Four things,', 'Five things,', 'Six things,', 'Seven things,'];
+for (const s of document.querySelectorAll('.c-float-tray-toast')) {
+  const $ = (q) => s.querySelector(q), pile = $('.pile'), undo = $('.undo'), more = $('.more'), live = $('.live'); let next = 0, spread = true, held = null; const list = [], bin = [];
+  const lay = () => {
+    const n = list.length, room = s.clientHeight - (s.clientWidth > 704 ? 60 : 196) - 80, gap = Math.min(88, n > 1 ? room / (n - 1) : 88);
+    list.forEach((li, i) => { li.style.zIndex = 50 - i; li.style.setProperty('--ty', spread ? i * gap : Math.min(i, 3) * 13); li.style.setProperty('--sc', spread ? 1 : 1 - Math.min(i, 3) * .055); li.style.setProperty('--back', spread ? 0 : Math.min(i, 3) * .07); li.style.opacity = !spread && i > 3 ? 0 : 1; li.tabIndex = i ? -1 : 0; li.querySelector('.x').tabIndex = -1; });
+    pile.style.setProperty('--tall', `${spread ? 80 + gap * Math.max(0, n - 1) : 80 + Math.min(3, Math.max(0, n - 1)) * 13}px`); pile.classList.toggle('spread', spread); $('h2').innerHTML = `${NUM[n]}<br>${n ? 'none on fire' : 'look outside'}`; undo.hidden = !bin.length; more.hidden = next >= NEWS.length;
+  };
+  const fan = (o) => { if (o !== spread) { spread = o; lay(); } };
+  const add = (quiet) => { const [t, d, h, p] = NEWS[next++], li = document.createElement('li'); li.innerHTML = `<div class="card"><i style="--h:${h}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></i><div><b>${t}</b><span>${d}</span></div><button type="button" class="x" aria-label="Throw away: ${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>`; li.t = t; list.unshift(li); pile.append(li); if (!quiet) { li.classList.add('new'); live.textContent = `${t}. ${d}`; } lay(); };
+  const drop = (li, way = 1, focus) => { const i = list.indexOf(li); if (i < 0) return; list.splice(i, 1); bin.push([li, i]); li.classList.remove('held', 'new'); li.classList.add('gone'); li.style.setProperty('--tx', `${way * (li.offsetWidth + 80)}px`); live.textContent = `Thrown away: ${li.t}`; setTimeout(() => { if (li.classList.contains('gone')) li.remove(); }, 300); lay(); if (focus) (list[Math.min(i, list.length - 1)] || undo).focus({ preventScroll: true }); };
+  undo.onclick = () => { const [li, i] = bin.pop(); pile.append(li); li.getBoundingClientRect(); li.classList.remove('gone'); li.style.setProperty('--tx', '0px'); list.splice(i, 0, li); live.textContent = `Back again: ${li.t}`; lay(); if (undo.hidden) (more.hidden ? li : more).focus({ preventScroll: true }); };
+  more.onclick = () => { add(); if (more.hidden) list[0].focus({ preventScroll: true }); };
+  pile.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') fan(true); }); pile.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !held && !pile.querySelector(':focus-visible')) fan(false); });
+  pile.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) fan(true); }); pile.addEventListener('focusout', (e) => { if (e.relatedTarget && !pile.contains(e.relatedTarget)) fan(false); });
+  document.addEventListener('pointerdown', (e) => { if (!pile.contains(e.target)) fan(false); });
+  pile.addEventListener('keydown', (e) => { const li = e.target.closest('li'), i = list.indexOf(li), k = { ArrowUp: i + 1, ArrowDown: i - 1, Home: 0, End: list.length - 1 }[e.key]; if (k !== undefined) { e.preventDefault(); fan(true); list[Math.max(0, Math.min(list.length - 1, k))]?.focus({ preventScroll: true }); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); drop(li, 1, true); } else if (e.key === 'Escape') fan(false); else if (e.key === 'Enter' && e.target === li) fan(true); });
+  /* To the right a card goes with the hand; to the left it holds on. */
+  pile.addEventListener('pointerdown', (e) => { const li = e.target.closest('li'); if (!li || e.button || e.target.closest('.x')) return; held = { li, x: e.clientX, d: 0, v: 0, t: e.timeStamp, id: e.pointerId, far: 0, touch: e.pointerType !== 'mouse' }; if (!held.touch) { e.preventDefault(); li.setPointerCapture(e.pointerId); } });
+  pile.addEventListener('pointermove', (e) => { const h = held; if (!h || e.pointerId !== h.id) return; const d = e.clientX - h.x, dt = Math.max(8, e.timeStamp - h.t); h.far = Math.max(h.far, Math.abs(d)); if (h.far > 5) { h.li.classList.remove('new'); h.li.classList.add('held'); try { h.li.setPointerCapture(h.id); } catch { /* gone */ } } h.v = h.v * .4 + (d - h.d) / dt * .6; h.t = e.timeStamp; h.d = d; h.li.style.setProperty('--tx', `${d > 0 ? d : d * .18}px`); });
+  for (const x of ['pointerup', 'pointercancel']) pile.addEventListener(x, (e) => { const h = held; if (!h) return; held = null; h.li.classList.remove('held'); if (x === 'pointerup' && (h.d > h.li.offsetWidth * .36 || (h.v > .5 && h.d > 24))) return drop(h.li); h.li.style.setProperty('--tx', '0px'); if (h.far < 6 && h.touch) fan(!spread); });
+  pile.addEventListener('click', (e) => { const b = e.target.closest('.x'); if (b && spread) drop(b.closest('li'), 1, !e.detail); });
+  for (let i = 0; i < 4; i++) add(true); new ResizeObserver(lay).observe(s);
+}
+</script>

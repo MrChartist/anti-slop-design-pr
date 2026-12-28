@@ -1,0 +1,71 @@
+<!--
+id: float-note
+title: A sticky note that peels off beside the hard words
+use: explaining a term in a contract, a recipe, a form or a plan, where people may want to keep the explanation in sight
+not: a one-word name for an icon; that is a tooltip
+motion: the note swings off its glued edge in 400ms; in the hand it lifts and leans with the speed, and it settles flat where it is let go
+keys: Enter peels it off, arrows move it about, Escape or its cross puts it back and returns to the words
+scene: a letting agreement on a raspberry desk
+-->
+<style>
+.c-float-note{--ink:oklch(from var(--accent) .24 .03 340);--y:oklch(from var(--accent) .9 .155 98);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:32rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(80% 90% at 80% -10%,oklch(from var(--accent) .68 .18 8),#0000 70%),linear-gradient(oklch(from var(--accent) .55 .19 5),oklch(from var(--accent) .42 .155 2));font-family:var(--font-body)}
+.c-float-note .page{position:absolute;left:clamp(12px,5cqi,58px);top:clamp(12px,3.6cqi,38px);width:min(39rem,64cqi);height:44rem;box-sizing:border-box;padding:clamp(22px,4.2cqi,46px) clamp(18px,4.6cqi,52px);background:linear-gradient(100deg,#fff,oklch(from var(--accent) .965 .008 80));box-shadow:0 1px 1px rgb(0 0 0/.3),0 24px 44px -12px oklch(from var(--accent) .22 .1 2/.75);rotate:-.6deg;border-radius:3px}
+.c-float-note h2{margin:0 0 1.5rem;font:var(--display-weight) clamp(1.9rem,4.8cqi,3.1rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-float-note .cl{display:grid;grid-template-columns:2.1rem 1fr;margin:0 0 1.05rem}.c-float-note .cl b{font-weight:650}.c-float-note .cl p{margin:0;font-size:1.0625rem;line-height:1.6;text-wrap:pretty}
+.c-float-note .term{all:unset;cursor:pointer;font-weight:600;background:linear-gradient(var(--y),var(--y)) 0 62%/100% .95em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.35em .12em;margin:-.35em -.12em;transition:background-size .3s var(--ease-out);-webkit-tap-highlight-color:transparent}.c-float-note .term[aria-expanded=true]{background-size:100% .22em;background-position:0 88%}
+.c-float-note .term:focus-visible{outline:3px solid var(--ink);outline-offset:1px;border-radius:4px}
+/* The end of each note sticks out of the page until it is peeled off. */
+.c-float-note .tab{position:absolute;right:-34px;width:78px;height:30px;background:linear-gradient(90deg,rgb(0 0 0/.1),#0000 40%),var(--y);box-shadow:0 2px 3px rgb(0 0 0/.3);translate:0 -50%;transition:translate .25s var(--ease-out),opacity .2s;border-radius:0 2px 2px 0;clip-path:inset(-4px -8px -8px 44px)}.c-float-note .tab.off{opacity:0;translate:-26px -50%}
+.c-float-note .note{position:absolute;left:0;top:0;z-index:2;box-sizing:border-box;width:16rem;min-height:14.5rem;padding:30px 20px 18px;transform:translate(var(--nx),var(--ny)) perspective(900px) rotate(var(--r,1.5deg)) rotateX(var(--lx,0deg)) rotateY(var(--ly,0deg)) scale(var(--k,1));transform-origin:50% 0;cursor:grab;touch-action:none;outline:0;user-select:none;-webkit-user-select:none;transition:opacity .16s}
+.c-float-note .note::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px 2px 3px 26px/2px 2px 3px 12px;background:linear-gradient(rgb(0 0 0/.09),#0000 34px),linear-gradient(12deg,rgb(0 0 0/.12),rgb(255 255 255/.32) 13%,#0000 30%),var(--y);box-shadow:0 1px 1px rgb(0 0 0/.2)}
+.c-float-note .note::after{content:"";position:absolute;z-index:-2;inset:30% 9px 7px 7px;border-radius:4px;background:rgb(0 0 0/.55);filter:blur(calc(7px + var(--up,0)*12px));transform:translate(calc(var(--up,0)*10px),calc(9px + var(--up,0)*24px)) rotate(-1.4deg);opacity:calc(.85 - var(--up,0)*.3)}
+.c-float-note .note:active{cursor:grabbing}.c-float-note .note.in{opacity:0;visibility:hidden;transition:opacity .16s,visibility .2s}
+.c-float-note .note h4{margin:0 34px .5rem 0;font:var(--display-weight) 1.45rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-float-note .note p{margin:0;font-size:1.0313rem;font-weight:500;line-height:1.45}.c-float-note .note small{display:block;margin-top:.8rem;font-size:.9375rem;font-weight:600}
+.c-float-note .shut{position:absolute;right:4px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.c-float-note .shut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-float-note .note:focus-visible::before,.c-float-note .shut:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+@media (hover:hover){.c-float-note .shut:hover{background:rgb(0 0 0/.08)}}
+@container (max-width:44rem){.c-float-note .page{width:auto;right:26px;padding:22px 18px}.c-float-note h2{margin-bottom:1rem}.c-float-note .cl{grid-template-columns:1.5rem 1fr;margin-bottom:.8rem}.c-float-note .cl p{font-size:1rem;line-height:1.5}.c-float-note .note{width:13.5rem;min-height:12rem;padding:24px 16px 14px}.c-float-note .note p{font-size:.9688rem;line-height:1.4}.c-float-note .note h4{font-size:1.25rem}.c-float-note .tab{right:-20px}}
+@media (forced-colors:active){.c-float-note .note::before{border:2px solid ButtonText}.c-float-note .term{text-decoration:underline}}
+@media (prefers-reduced-motion:reduce){.c-float-note :is(.note,.tab,.term){transition:none}}
+</style>
+<section class="c-float-note" aria-label="A letting agreement with notes">
+  <div class="page"><h2>14 Quay Lane,<br>second floor</h2>
+    <div class="cl"><b>1</b><p><b>Rent.</b> €940, due on the first of the month. After the first year it <button type="button" class="term" data-n="0">follows the index</button>, once a year and never more often.</p></div>
+    <div class="cl"><b>2</b><p><b>Deposit.</b> Two months’ rent, kept by a <button type="button" class="term" data-n="1">third party</button> and not by the landlord.</p></div>
+    <div class="cl"><b>3</b><p><b>Leaving.</b> Twelve months, with a <button type="button" class="term" data-n="2">break clause</button> after six. Notice is given in writing.</p></div>
+    <div class="cl"><b>4</b><p><b>Repairs.</b> The landlord mends what breaks by itself. You mend what you broke.</p></div>
+    <div class="cl"><b>5</b><p><b>Keys.</b> Three sets. A fourth costs €18.</p></div>
+  </div>
+  <p class="say" role="status" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)"></p>
+</section>
+<script type="module">
+const SAID = [['Follows the index', 'If prices in the country went up 3%, the rent may go up 3%. On €940 that is €28.20.'], ['Third party', 'A deposit office. It gives the money back, not your landlord, so nobody has to ask twice.'], ['Break clause', 'After six months either of you may stop, with two months’ notice. In by 1 March: out on 1 November at the earliest.']];
+for (const s of document.querySelectorAll('.c-float-note')) {
+  const page = s.querySelector('.page'), say = s.querySelector('.say'), terms = [...s.querySelectorAll('.term')], cl = [...s.querySelectorAll('.cl')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let top = 2;
+  const spring = (n, to, k = 190, d = 15) => { Object.assign(n.to, to); n.K = [k, d]; if (calm.matches) { Object.assign(n.at, n.to); draw(n); return; } if (n.raf) return; n.last = performance.now(); const go = (t) => { let dt = Math.min(.2, (t - n.last) / 1000), busy = false; n.last = t; for (; dt > 0; dt -= .004) for (const p in n.at) { n.v[p] += (n.K[0] * (n.to[p] - n.at[p]) - n.K[1] * n.v[p]) * .004; n.at[p] += n.v[p] * .004; } for (const p in n.at) if (Math.abs(n.to[p] - n.at[p]) > .004 || Math.abs(n.v[p]) > .02) busy = true; if (!busy) Object.assign(n.at, n.to); draw(n); n.raf = busy || n.held ? requestAnimationFrame(go) : 0; }; n.raf = requestAnimationFrame(go); };
+  const draw = (n) => { const { x, y, r, lx, ly, up } = n.at, S = n.el.style; S.setProperty('--nx', `${x.toFixed(1)}px`); S.setProperty('--ny', `${y.toFixed(1)}px`); S.setProperty('--r', `${r.toFixed(2)}deg`); S.setProperty('--lx', `${lx.toFixed(2)}deg`); S.setProperty('--ly', `${ly.toFixed(2)}deg`); S.setProperty('--up', Math.max(0, up).toFixed(3)); S.setProperty('--k', (1 + up * .05).toFixed(3)); };
+  const keep = (n, x, y) => [Math.max(6, Math.min(s.clientWidth - n.el.offsetWidth - 6, x)), Math.max(6, Math.min(s.clientHeight - n.el.offsetHeight - 10, y))];
+  const box = (e) => { const a = e.getBoundingClientRect(), b = s.getBoundingClientRect(); return [a.left - b.left, a.top - b.top, a.width, a.height]; };
+  const notes = terms.map((b, i) => {
+    const el = Object.assign(document.createElement('div'), { className: 'note in', tabIndex: -1, innerHTML: `<button type="button" class="shut" aria-label="Put it back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button><h4>${SAID[i][0]}</h4><p>${SAID[i][1]}</p><small hidden></small>` }); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', SAID[i][0]);
+    const tab = Object.assign(document.createElement('span'), { className: 'tab' }); page.append(tab); s.append(el); b.setAttribute('aria-expanded', false); b.setAttribute('aria-haspopup', 'dialog');
+    const n = { el, tab, b, at: { x: 0, y: 0, r: 0, lx: 0, ly: 0, up: 0 }, to: {}, v: { x: 0, y: 0, r: 0, lx: 0, ly: 0, up: 0 }, open: false, moved: false, tilt: [2.2, -2.4, 1.6][i] };
+    const rest = () => { const [x, y, w] = box(b), room = s.clientWidth > 704; return room ? keep(n, box(page)[0] + page.offsetWidth - 40, y - 62) : keep(n, x + w / 2 - el.offsetWidth / 2, y + 34); };
+    n.show = (focus) => { if (n.open) return; n.open = true; n.moved = false; el.classList.remove('in'); tab.classList.add('off'); b.setAttribute('aria-expanded', true); el.style.zIndex = ++top; el.querySelector('small').hidden = true; const [x, y] = rest(); Object.assign(n.at, { x: x - 26, y: y + 6, r: -5, lx: 64, ly: 18, up: 1 }); draw(n); spring(n, { x, y, r: n.tilt, lx: 0, ly: 0, up: 0 }); if (focus) el.focus({ preventScroll: true }); };
+    n.shut = (back) => { if (!n.open) return; n.open = false; b.setAttribute('aria-expanded', false); tab.classList.remove('off'); el.classList.add('in'); const [x, y] = rest(); spring(n, { x: x - 26, y, r: 0, lx: 40, ly: 0, up: .4 }, 300, 30); if (back) b.focus({ preventScroll: true }); };
+    /* Where it lies now, in the words of the page. */
+    n.stuck = () => { const y = n.to.y + el.offsetHeight / 2, by = cl.map((c) => { const [, t, , h] = box(c); return [Math.abs(t + h / 2 - y), c.querySelector('p b').textContent.replace('.', '')]; }).sort((a, c) => a[0] - c[0])[0][1], m = el.querySelector('small'); m.hidden = false; m.textContent = `Stuck by “${by}”`; say.textContent = `${SAID[i][0]}: stuck by ${by}`; };
+    n.fit = () => { tab.style.top = `${b.offsetTop + b.offsetHeight / 2 + b.offsetParent.offsetTop * (b.offsetParent !== page)}px`; if (n.open && !n.held) { const [x, y] = n.moved ? keep(n, n.at.x, n.at.y) : rest(); Object.assign(n.at, { x, y }); Object.assign(n.to, { x, y }); draw(n); } };
+    b.onclick = () => (n.open ? n.shut(true) : n.show(true)); el.querySelector('.shut').onclick = () => n.shut(true);
+    el.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('.shut')) return; e.preventDefault(); el.focus({ preventScroll: true, focusVisible: false }); el.setPointerCapture(e.pointerId); el.style.zIndex = ++top; n.held = { dx: e.clientX - n.at.x, dy: e.clientY - n.at.y, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }; spring(n, { up: 1 }); });
+    el.addEventListener('pointermove', (e) => { const h = n.held; if (!h) return; const vx = e.clientX - h.x, vy = e.clientY - h.y; h.x = e.clientX; h.y = e.clientY; const [x, y] = keep(n, e.clientX - h.dx, e.clientY - h.dy); n.at.x = n.to.x = x; n.at.y = n.to.y = y; n.v.x = n.v.y = 0; if (Math.hypot(h.x - h.sx, h.y - h.sy) > 6) n.moved = true; draw(n); spring(n, { r: Math.max(-9, Math.min(9, vx * .55)), ly: Math.max(-22, Math.min(22, -vx * 1.2)), lx: Math.max(-20, Math.min(26, 8 - vy)), up: 1 }); });
+    for (const x of ['pointerup', 'pointercancel']) el.addEventListener(x, () => { if (!n.held) return; n.held = null; spring(n, { r: n.moved ? (n.to.r || 1) * .3 - 1.2 : n.tilt, lx: 0, ly: 0, up: 0 }, 260, 17); if (n.moved) n.stuck(); });
+    el.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]; if (!d) return; e.preventDefault(); n.moved = true; const [x, y] = keep(n, n.to.x + d[0], n.to.y + d[1]); spring(n, { x, y }); n.stuck(); });
+    return n;
+  });
+  document.addEventListener('keydown', (e) => { const a = document.activeElement; if (e.key !== 'Escape' || !(s.contains(a) || a === document.body)) return; const n = notes.find((n) => n.el.contains(a)) || notes.filter((n) => n.open).sort((p, q) => q.el.style.zIndex - p.el.style.zIndex)[0]; n?.shut(s.contains(a)); });
+  /* A note that was stuck somewhere stays there; one that was only read goes back. */
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.c-float-note .note,.c-float-note .term')) for (const n of notes) if (!n.moved) n.shut(); if (e.target.closest('.c-float-note .term')) for (const n of notes) if (!n.moved && n.b !== e.target.closest('.term')) n.shut(); });
+  const fit = () => notes.forEach((n) => n.fit()); new ResizeObserver(fit).observe(s); fit(); document.fonts?.ready.then(fit); notes[0].show(); Object.assign(notes[0].at, notes[0].to); draw(notes[0]);
+}
+</script>

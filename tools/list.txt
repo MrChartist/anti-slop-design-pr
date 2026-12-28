@@ -179,6 +179,13 @@ Own scrollbar | | *way-more
 Edge that says there is more | | *way-more
 Skip to content | | *way-skip
 Command search | everything from the keyboard | *command-palette
+Thread sewn as you read | chalk, sewn, knotted | *way-thread
+Lift beside the floors | five floors, riding, arrived | *way-elevator
+Film strip through the gate | eight frames, pulled, pressed | *way-film
+Compass to what is unseen | pointing, walking, all seen | *way-compass
+Lamp over stepping stones | six pages, standing, in the air | *way-river
+Two books out of the shelf | before, next, first and last | *way-books
+Cards in a tin | standing, half pulled, fallen | *way-peek-tabs
 ## G. Dropdowns and floating things | dropdowns | Dropdowns | What opens has to come from where the hand is, land on the line that matters, and give the place back when it shuts.
 Dropdown menu | | *menu
 Menu inside a menu | | *drop-levels
@@ -195,6 +202,15 @@ Dialog | small, large, full screen | *dialog-sheet
 Sheet from below | stops at halves | *dialog-sheet
 Drawer from the side | | *float-drawer
 Cookie notice | fair, two equal buttons | *float-fair
+Leaflet that unfolds | folded, half pulled, open | *drop-accordion-paper
+Glass barrel to roll | twelve months, open, shut to a pill | *drop-wheel
+List and map that answer | pointed at, chosen, shut | *drop-map-pick
+Drawer of cloth samples | six cloths dye the chair | *drop-swatch-tray
+Ring of choices round the press | closed, leaning, placed | *drop-orbit
+Sticky note beside hard words | tab, open, stuck elsewhere | *float-note
+Word that blows a bubble | blown, dragged, burst | *float-bubble
+Messages that pile up | piled, spread, thrown, undone | *float-tray-toast
+Film window for any corner | playing, thrown, put back | *float-corner-player
 ## H. First screens, or heroes | first | First screens | A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.
 Full picture with type behind the subject | | *hero-peak
 Cut-out people or things | | *hero-cast
@@ -292,6 +308,20 @@ Scenes that change on scroll | | *stage
 Feature tabs | | *feature-tabs
 Comparison with others | | *feature-versus
 Things that connect | lines and logos | *feature-joins
+Lens that comes apart | seven parts, by slider or drag | *feature-explode
+Plate that sees through walls | timber, pipe or cable under it | *feature-xray
+Dial that quiets a street | waves lie down | *feature-noise
+Week of road a battery lights | three strengths, minutes a day | *feature-battery
+Balance with things you know | too light, level, too heavy | *feature-weight
+Lamp pulled down into the sea | depth, pressure, daylight | *feature-water
+Coat rolled back by cloth | three rolls, open and shut | *feature-layers-cloth
+Shutter held to let night in | too dark, right, too bright | *feature-night-camera
+Wall slid until the sofa fits | to spare or too wide | *feature-room-fit
+List two hands fill together | free, yours, being written | *feature-shared
+Undo by rowing upstream | draw, row back, go on | *feature-undo-river
+Menu translated under a glass | by drag or keys | *feature-translate
+Three ways to open a file, timed | waiting, running, timed | *feature-speed
+Radio you mend yourself | screws, lid, battery, mended | *feature-repair
 ## K. Cards | cards | Cards | A card is a thing you can pick up. If it cannot be opened, moved or bought, it is a paragraph.
 Plain card | | *cards
 Glass card | over a picture | *card-glass

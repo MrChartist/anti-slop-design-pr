@@ -1,0 +1,61 @@
+<!--
+id: feature-layers-cloth
+title: Roll back a coat, one cloth after another
+use: something made of layers people never get to see: a coat, a mattress, a wall, a road
+not: when a layer is there only for the price
+motion: each cloth rolls up under the hand and the roll grows with what is on it; let go and it settles open or shut
+keys: Tab to the edge of a cloth, Enter rolls it open or shut, arrows roll it by hand
+scene: three cloths, drawn: waxed cotton, wool fleece, satin, and the shirt under them
+-->
+<style>
+.c-feature-layers-cloth{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-feature-layers-cloth *{box-sizing:border-box}.c-feature-layers-cloth [hidden]{display:none!important}
+.c-feature-layers-cloth h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-feature-layers-cloth p{margin:0;font-weight:500;text-wrap:pretty}
+.c-feature-layers-cloth .in{position:relative;height:36rem;overflow:hidden;background:repeating-linear-gradient(90deg,oklch(from var(--accent) .62 .09 250/.5) 0 2px,#0000 2px 17px),repeating-linear-gradient(rgb(255 255 255/.22) 0 1px,#0000 1px 3px),linear-gradient(100deg,oklch(from var(--accent) .97 .008 240),oklch(from var(--accent) .9 .014 240))}
+.c-feature-layers-cloth .c1{--c:oklch(from var(--accent) .52 .145 38);--u:oklch(from var(--accent) .88 .04 82);--r:repeating-linear-gradient(90deg,oklch(from var(--accent) .5 .14 36/.62) 0 11px,#0000 11px 44px),repeating-linear-gradient(oklch(from var(--accent) .5 .14 36/.62) 0 11px,#0000 11px 44px),repeating-linear-gradient(90deg,oklch(from var(--accent) .32 .06 250/.7) 26px 29px,#0000 29px 70px),repeating-linear-gradient(oklch(from var(--accent) .32 .06 250/.7) 26px 29px,#0000 29px 70px);--t:var(--n1),repeating-linear-gradient(0deg,rgb(0 0 0/.17) 0 1px,rgb(255 255 255/.08) 1px 2px,#0000 2px 26px),repeating-linear-gradient(90deg,rgb(0 0 0/.17) 0 1px,rgb(255 255 255/.08) 1px 2px,#0000 2px 26px),repeating-linear-gradient(45deg,rgb(0 0 0/.09) 0 1px,#0000 1px 3px)}
+.c-feature-layers-cloth .c2{--c:oklch(from var(--accent) .955 .028 86);--u:oklch(from var(--accent) .93 .035 84);--t:var(--n2)}
+.c-feature-layers-cloth .c3{--c:oklch(from var(--accent) .4 .085 215);--u:oklch(from var(--accent) .34 .07 215);--t:linear-gradient(103deg,#0000 8%,rgb(255 255 255/.3) 16%,#0000 25% 36%,rgb(0 0 0/.2) 44%,rgb(255 255 255/.24) 53%,#0000 62% 74%,rgb(255 255 255/.26) 84%,#0000 93%),repeating-linear-gradient(45deg,rgb(255 255 255/.05) 0 1px,#0000 1px 3px)}
+.c-feature-layers-cloth .in{--n1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' stitchTiles='stitch' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)' opacity='.42'/%3E%3C/svg%3E");--n2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.075' numOctaves='3' stitchTiles='stitch' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 0'/%3E%3CfeDiffuseLighting surfaceScale='2.6' diffuseConstant='1.12' lighting-color='white'%3E%3CfeDistantLight azimuth='250' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23f)'/%3E%3C/svg%3E")}
+.c-feature-layers-cloth .lay{position:absolute;inset:0;background:var(--t),var(--c);will-change:clip-path}.c-feature-layers-cloth .c2.lay,.c-feature-layers-cloth .c2.rl i{background-blend-mode:multiply}
+.c-feature-layers-cloth .lay::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 20% 0,rgb(255 255 255/.2),#0000 60%)}
+/* The roll: the back of the cloth round itself */
+.c-feature-layers-cloth .rl{all:unset;position:absolute;left:0;top:0;cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-feature-layers-cloth .rl i{position:absolute;inset:0;border-radius:9px;background:var(--r,var(--t)),var(--u);background-position:var(--p) 0;box-shadow:16px 2px 26px 2px rgb(20 10 0/.5),4px 0 7px rgb(20 10 0/.45)}
+.c-feature-layers-cloth .rl i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgb(0 0 0/.42),rgb(0 0 0/.05) 18%,rgb(255 255 255/.36) 38%,rgb(255 255 255/.06) 56%,rgb(0 0 0/.5) 94%,rgb(0 0 0/.6))}
+.c-feature-layers-cloth .rl::before{content:"";position:absolute;inset:0 -14px}
+.c-feature-layers-cloth .rl b{position:absolute;left:50%;top:var(--g,62%);width:6px;height:54px;translate:-50% -50%;border-radius:9px;background:rgb(255 255 255/.92);box-shadow:0 1px 3px rgb(0 0 0/.6)}.c-feature-layers-cloth .rl:focus-visible b{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 12px rgb(0 0 0/.5)}
+.c-feature-layers-cloth .tx{position:absolute;left:0;top:0;width:var(--w);pointer-events:none;transition:opacity .25s;font-size:.9375rem}.c-feature-layers-cloth .tx b{display:block;font:var(--display-weight) 1.375rem/1.1 var(--font-display);letter-spacing:-.025em;margin-bottom:6px}
+.c-feature-layers-cloth .t2,.c-feature-layers-cloth .t4{color:oklch(from var(--accent) .27 .035 60)}.c-feature-layers-cloth .t3{color:#fff}
+.c-feature-layers-cloth .hd{position:absolute;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);color:oklch(from var(--accent) .97 .025 80);width:min(27rem,86cqi);pointer-events:none}.c-feature-layers-cloth h2{--h:clamp(2.2rem,6.4cqi,4.4rem);margin-bottom:18px}.c-feature-layers-cloth .hd p{font-size:1.0625rem;max-width:18rem}
+@container (max-width:44rem){.c-feature-layers-cloth .in{height:44rem}.c-feature-layers-cloth .tx span{display:none}.c-feature-layers-cloth .rl{cursor:ns-resize}}
+@media (forced-colors:active){.c-feature-layers-cloth .rl i{border:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-feature-layers-cloth *,.c-feature-layers-cloth ::before,.c-feature-layers-cloth ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-feature-layers-cloth" aria-labelledby="feature-layers-cloth-h"><div class="in">
+  <div class="tx t4"><b>You</b>33 degrees at the skin, and dry.</div>
+  <div class="lay c3"><div class="tx t3"><b>Satin</b>Slides over a jumper. <span>70 g a square metre.</span></div></div><button class="rl c3" type="button" aria-label="The satin"><i></i><b></b></button>
+  <div class="lay c2"><div class="tx t2"><b>Wool fleece</b>Holds the warm air still. <span>240 g a square metre.</span></div></div><button class="rl c2" type="button" aria-label="The wool fleece"><i></i><b></b></button>
+  <div class="lay c1"></div><div class="hd"><h2 id="feature-layers-cloth-h">Three coats, worn as one</h2><p role="status"></p></div><button class="rl c1" type="button" aria-label="The waxed cotton"><i></i><b></b></button>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-feature-layers-cloth')) {
+  const SAY = ['Waxed cotton outside. The rain stops here. Roll it back.', 'Under it, wool. Roll that back too.', 'Then satin, so that it slips on. One more.', 'And then you.'];
+  const $ = (q) => s.querySelector(q), box = $('.in'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, L = [1, 2, 3].map((i) => ({ el: $(`.lay.c${i}`), rl: $(`.rl.c${i}`), x: 0, v: 0, to: 0, open: false })), tx = [$('.t2'), $('.t3'), $('.t4')], say = $('[role=status]');
+  let W = 0, H = 0, N = 0, tall = false, on = false, last = 0, ready = false; const TAN = Math.tan(.13);
+  // Along N the cloth runs; open it ends at a part of N, shut a little before the end, so that the edge can still be taken.
+  const OPEN = () => tall ? [.4, .6, .8] : [.44, .63, .82], shut = (i) => N - 26 + i * 9, rad = (i, x) => Math.sqrt(121 + (N - x) * [2.1, 2.6, 1][i] * (tall ? .5 : .8)), gap = () => tall ? 64 : 70;
+  const place = () => { let deep = 0; L.forEach((l, i) => { if (i) l.x = Math.max(l.x, L[i - 1].x + (L[i - 1].x > shut(i - 1) - 12 ? 9 : gap())); const x = l.x, r = rad(i, x), q = (tall ? W : H) / 2 * TAN, a = x + q, b = x - q; l.el.style.clipPath = tall ? `polygon(0 0,100% 0,100% ${b}px,0 ${a}px)` : `polygon(0 0,${a}px 0,${b}px 100%,0 100%)`; const len = (tall ? W : H) * 1.12; l.rl.style.cssText = `width:${2 * r}px;height:${len}px;--p:${((N - x) * 1.6).toFixed(1)}px;--g:${tall ? 50 : 62}%;transform:translate(${(tall ? W / 2 : x) - r}px,${(tall ? x : H / 2) - len / 2}px) rotate(${tall ? 90 - 7.45 : 7.45}deg)`; const next = L[i + 1] ? L[i + 1].x - rad(i + 1, L[i + 1].x) : N, room = next - x - r, t = tx[i]; if (tall) t.style.cssText = `--w:${W - 48}px;transform:translate(24px,${x + r + 24}px);opacity:${room > 60 ? 1 : 0}`; else { const y = H - 158; t.style.cssText = `--w:${Math.max(118, room - 34)}px;transform:translate(${x + r + 24 - (y + 60 - H / 2) * TAN}px,${y}px);opacity:${room > 118 ? 1 : 0}`; } if (x < shut(i) - 60) deep = i + 1; }); const w = SAY[deep]; if (say.textContent !== w) say.textContent = w; };
+  const run = (t) => { let dt = Math.min(.2, (t - last) / 1000), busy = false; last = t; for (; dt > 0; dt -= .004) { const h = Math.min(.004, dt); for (const l of L) if (!l.held) { l.v += ((l.to - l.x) * 90 - l.v * 17) * h; l.x += l.v * h; } } place(); for (const l of L) if (!l.held && Math.abs(l.to - l.x) + Math.abs(l.v) > .3) busy = true; if (busy) requestAnimationFrame(run); else on = false; };
+  const go = (jump) => { L.forEach((l, i) => { l.to = l.open ? OPEN()[i] * N : shut(i); l.rl.setAttribute('aria-expanded', l.open); if (jump || calm) { l.x = l.to; l.v = 0; } }); if (jump || calm) return place(); if (!on) { on = true; last = performance.now(); requestAnimationFrame(run); } };
+  // Nothing rolls back under a cloth that is still shut, and shutting one shuts what is under it.
+  const turn = (i, o) => { L.forEach((l, k) => { if (o ? k <= i : k >= i) l.open = o; }); go(); };
+  L.forEach((l, i) => { let d = null, far = false; const at = (e) => tall ? e.clientY : e.clientX;
+    l.rl.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); l.rl.focus({ preventScroll: true }); l.rl.setPointerCapture(e.pointerId); d = at(e) - l.x; far = false; l.p = at(e); };
+    l.rl.onpointermove = (e) => { if (d === null) return; if (Math.abs(at(e) - l.p) > 5) far = l.held = true; if (!far) return; const x = Math.max((i ? L[i - 1].x + gap() : N * .3), Math.min(shut(i), at(e) - d)); l.v = (x - l.x) * 30; l.x = x; for (let k = i + 1; k < 3; k++) L[k].x = Math.max(L[k].x, x + 9); place(); };
+    l.rl.onpointerup = l.rl.onpointercancel = () => { if (d === null) return; d = null; l.held = false; if (far) { const o = OPEN()[i] * N, c = shut(i), p = l.x + Math.max(-300, Math.min(300, l.v)) * .25; turn(i, p < (o + c) / 2); } };
+    l.rl.onclick = (e) => { if (far && e.detail) return void (far = false); turn(i, !l.open); };
+    l.rl.onkeydown = (e) => { const k = { ArrowLeft: true, ArrowUp: true, ArrowRight: false, ArrowDown: false }[e.key]; if (k !== undefined) { e.preventDefault(); turn(i, k); } }; });
+  new ResizeObserver(() => { W = box.clientWidth; H = box.clientHeight; tall = W < 700; N = tall ? H : W; if (!ready) { ready = true; L[0].open = L[1].open = true; L[2].open = false; } go(true); }).observe(box);
+}
+</script>

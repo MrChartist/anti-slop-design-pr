@@ -1,0 +1,59 @@
+<!--
+id: way-peek-tabs
+title: Tabs as cards in a tin, flicked through with a finger
+use: three to seven things of one kind that people leaf through: recipes, patients, rooms, seeds
+not: settings, where people need to know the exact name; plain tabs are quicker
+motion: the front card falls forward as far as the hand pulls it and springs up again if it was not enough; a flick goes as many cards as it has speed for
+keys: Tab to a card's name, Enter brings it to the front; up and down leaf through
+picture: your own, one to a card
+-->
+<style>
+.c-way-peek-tabs{--ink:oklch(from var(--accent) .27 .045 40);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:32rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(70% 70% at 50% -6%,#fff,#0000 80%),linear-gradient(oklch(from var(--accent) .93 .055 172),oklch(from var(--accent) .83 .085 176));font-family:var(--font-body)}
+.c-way-peek-tabs .deck{position:absolute;inset:0 clamp(16px,8cqi,96px) 58px;perspective:1500px;perspective-origin:50% 20%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.c-way-peek-tabs .deck.held{cursor:grabbing}
+.c-way-peek-tabs article{--t:oklch(from var(--accent) .87 .1 var(--h));position:absolute;inset:auto 0 -26px;height:306px;transform-origin:50% 100%;will-change:transform}
+.c-way-peek-tabs .face{position:absolute;inset:0;display:grid;grid-template-columns:1fr 43%;border-radius:18px 18px 0 0;background:linear-gradient(rgb(255 255 255/.75),rgb(255 255 255/.5) 40%,rgb(255 255 255/.34)),var(--t);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.9),0 -1px 0 rgb(0 0 0/.09),0 -12px 24px -10px oklch(from var(--ink) l .05 160/.4);overflow:hidden}
+.c-way-peek-tabs .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:oklch(from var(--ink) .3 .06 170);opacity:var(--sh,0)}
+.c-way-peek-tabs h3{position:absolute;left:var(--l);bottom:calc(100% - 1px);margin:0;width:calc(100%/5 - 8px);z-index:1}
+.c-way-peek-tabs .tab{display:block;position:relative;width:100%;height:44px;padding:0 4px;border:0;border-radius:14px 14px 0 0;background:linear-gradient(rgb(255 255 255/.55),rgb(255 255 255/.72)),var(--t);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.95),inset 1px 0 0 rgb(255 255 255/.5),0 -1px 0 rgb(0 0 0/.08),0 -8px 14px -8px oklch(from var(--ink) l .05 160/.42);color:var(--ink);font:650 clamp(.875rem,2cqi,1.125rem)/1 var(--font-body);letter-spacing:-.015em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-way-peek-tabs .now .tab{background:linear-gradient(rgb(255 255 255/.4),rgb(255 255 255/.75)),var(--t)}
+.c-way-peek-tabs .tab:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+.c-way-peek-tabs .txt{padding:clamp(16px,2.8cqi,30px) clamp(16px,3cqi,34px) 34px}
+.c-way-peek-tabs h2{margin:0 0 .9rem;font:var(--display-weight) clamp(1.75rem,5.2cqi,3.4rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-way-peek-tabs .txt p{margin:0;max-width:38ch;font-size:1.0625rem;font-weight:500;line-height:1.48;text-wrap:pretty}
+.c-way-peek-tabs .face img{height:calc(100% - 40px);margin-top:16px;width:calc(100% - 16px);object-fit:cover;-webkit-user-drag:none;border-radius:10px}
+/* The tin: enamel over steel, rolled at the lip, chipped by nobody yet. */
+.c-way-peek-tabs .tin{position:absolute;z-index:3;inset:auto clamp(2px,5.600cqi,68px) 0;height:84px;border-radius:12px 12px 0 0;color:#fff;background:linear-gradient(rgb(255 255 255/.75) 0 2px,rgb(255 255 255/.12) 3px 10px,rgb(0 0 0/.3) 11px 13px,rgb(255 255 255/.24) 15px,#0000 58%,rgb(0 0 0/.24)),oklch(from var(--accent) .56 .17 30);box-shadow:0 -3px 8px rgb(0 0 0/.3),0 -14px 26px -8px rgb(0 0 0/.3);display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;padding:12px clamp(14px,3cqi,30px) 0;pointer-events:none}
+.c-way-peek-tabs .tin output{font-weight:650;font-size:1.0625rem;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgb(0 0 0/.35)}
+.c-way-peek-tabs .tin div{display:flex;gap:6px;pointer-events:auto}.c-way-peek-tabs .tin button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;color:var(--ink);background:linear-gradient(#fff,rgb(255 255 255/.84));box-shadow:inset 0 -2px 3px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.35),0 7px 10px -4px rgb(0 0 0/.45);cursor:pointer;transition:scale .3s var(--spring),opacity .2s}.c-way-peek-tabs .tin button:active{scale:.93}.c-way-peek-tabs .tin button:disabled{opacity:.45;cursor:default}.c-way-peek-tabs .tin button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-way-peek-tabs .tin svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:44rem){.c-way-peek-tabs .face{grid-template:106px 1fr/1fr}.c-way-peek-tabs .face img{grid-row:1;height:94px;width:calc(100% - 24px);margin:12px 12px 0}.c-way-peek-tabs .txt{padding:12px 16px}.c-way-peek-tabs h2{margin-bottom:.4rem;font-size:1.7rem}.c-way-peek-tabs .txt p{font-size:1rem;line-height:1.4}.c-way-peek-tabs article{height:326px}.c-way-peek-tabs h3{width:calc(100%/5 - 3px)}}
+@media (forced-colors:active){.c-way-peek-tabs :is(.face,.tab,.tin){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-way-peek-tabs .tin button{transition:none}}
+</style>
+<section class="c-way-peek-tabs" aria-label="The recipe tin">
+  <div class="deck">
+    <article style="--h:40;--l:0%"><h3><button type="button" class="tab">Soup</button></h3><div class="face"><div class="txt"><h2>Tomato soup, thick</h2><p>One onion, slowly. Two tins, a handful of red lentils so it stands up by itself, and old bread fried in butter on top.</p></div><img src="pictures/food-6.webp" alt="A white bowl of tomato soup with croutons, bread beside it"></div></article>
+    <article style="--h:85;--l:20%"><h3><button type="button" class="tab">Bread</button></h3><div class="face"><div class="txt"><h2>Rolls for tomorrow</h2><p>500 g flour, 350 g water, 10 g salt, very little yeast. In the cold overnight. In the oven before you have found your glasses.</p></div><img src="pictures/food-2.webp" alt="Rolls and baguettes on a floured dark table"></div></article>
+    <article style="--h:60;--l:40%"><h3><button type="button" class="tab">Coffee</button></h3><div class="face"><div class="txt"><h2>A flat white</h2><p>Stop the milk when the jug is too hot to hold. Pour low, then lower. The leaf happens or it does not.</p></div><img src="pictures/food-1.webp" alt="A flat white with a leaf in the foam"></div></article>
+    <article style="--h:130;--l:60%"><h3><button type="button" class="tab">Toast</button></h3><div class="face"><div class="txt"><h2>Green on toast</h2><p>It is ready for about one afternoon. Fork, lemon, salt, and nobody is allowed to say what it costs in a café.</p></div><img src="pictures/food-3.webp" alt="A halved avocado beside a whole one"></div></article>
+    <article style="--h:15;--l:80%"><h3><button type="button" class="tab">Salad</button></h3><div class="face"><div class="txt"><h2>The last tomato</h2><p>Room warm, never from the fridge. Salt it, wait ten minutes, and drink what is left on the plate.</p></div><img src="pictures/food-4.webp" alt="One small tomato on a fork over a blue plate"></div></article>
+  </div>
+  <div class="tin"><output></output><div><button type="button" data-d="-1" aria-label="Card before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14.500 6-6 6 6"/></svg></button><button type="button" data-d="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button></div></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-way-peek-tabs')) {
+  const $ = (q) => s.querySelector(q), deck = $('.deck'), cards = [...s.querySelectorAll('article')], tabs = [...s.querySelectorAll('.tab')], out = $('output'), btn = [...s.querySelectorAll('.tin button')], N = cards.length, calm = matchMedia('(prefers-reduced-motion:reduce)'); let p = 0, v = 0, to = 0, raf = 0, last = 0, held = null, now = -1, moved = false;
+  /* One number says how far through the tin we are; every card works out its own lean from it. */
+  const draw = () => cards.forEach((c, i) => { const d = i - p, S = c.style; if (d < 0) { const k = Math.min(1, -d), a = k * k * 40 + k * 46; S.transform = `translateY(${(k * 34).toFixed(1)}px) rotateX(${(-a).toFixed(2)}deg)`; S.opacity = k > .82 ? Math.max(0, (1 - k) / .18).toFixed(2) : 1; S.setProperty('--sh', (k * .5).toFixed(3)); } else { S.transform = `translateY(${(-d * 32).toFixed(1)}px) scale(${(1 - d * .026).toFixed(4)})`; S.opacity = 1; S.setProperty('--sh', Math.min(.2, d * .045).toFixed(3)); } S.zIndex = 20 - i; S.visibility = d <= -1 ? 'hidden' : ''; });
+  const tell = (n) => { if (n === now) return; now = n; cards.forEach((c, i) => { c.classList.toggle('now', i === n); c.querySelector('.txt').inert = i !== n; tabs[i].setAttribute('aria-current', i === n); }); out.textContent = `Card ${n + 1} of ${N}`; btn[0].disabled = !n; btn[1].disabled = n === N - 1; };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { v += (130 * (to - p) - 18 * v) * .004; p += v * .004; if (p < 0) { p = 0; v *= -.2; } } if (Math.abs(to - p) < .001 && Math.abs(v) < .01) { p = to; v = 0; raf = 0; draw(); return; } draw(); raf = requestAnimationFrame(step); };
+  const go = (n) => { to = Math.max(0, Math.min(N - 1, n)); tell(to); if (calm.matches) { p = to; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  tabs.forEach((t, i) => t.addEventListener('click', () => { if (!moved) go(i); })); btn.forEach((b) => { b.onclick = () => { go(to + +b.dataset.d); if (b.disabled) btn[b === btn[0] ? 1 : 0].focus({ preventScroll: true }); }; });
+  s.addEventListener('keydown', (e) => { const k = { ArrowDown: to + 1, ArrowUp: to - 1, ArrowRight: to + 1, ArrowLeft: to - 1, Home: 0, End: N - 1 }[e.key]; if (k === undefined || k < 0 || k >= N) return; e.preventDefault(); go(k); if (e.target.matches('.tab')) { cards[k].style.visibility = ''; tabs[k].focus({ preventScroll: true }); } });
+  /* Pulled down, the front card falls; pushed up, the last one stands again. */
+  deck.addEventListener('pointerdown', (e) => { if (e.button) return; const t = e.target.closest('.tab'); if (!t) e.preventDefault(); moved = false; held = { y: e.clientY, x: e.clientX, p, t: e.timeStamp, id: e.pointerId }; });
+  deck.addEventListener('pointermove', (e) => { const h = held; if (!h) return; const dy = e.clientY - h.y; if (!moved && Math.abs(dy) < 6) return; if (!moved) { moved = true; deck.setPointerCapture(h.id); deck.classList.add('held'); cancelAnimationFrame(raf); raf = 0; v = 0; h.p = p; h.y = e.clientY; return; } let n = h.p + (e.clientY - h.y) / 230; if (n < 0) n *= .2; if (n > N - 1) n = N - 1 + (n - N + 1) * .2; const dt = Math.max(8, e.timeStamp - h.t) / 1000; v = v * .5 + (n - p) / dt * .5; p = n; h.t = e.timeStamp; draw(); });
+  for (const x of ['pointerup', 'pointercancel']) deck.addEventListener(x, (e) => { const h = held; if (!h) return; held = null; deck.classList.remove('held'); if (!moved) return; if (e.timeStamp - h.t > 90) v = 0; v = Math.max(-14, Math.min(14, v)); go(Math.round(p + v * .16)); setTimeout(() => { moved = false; }, 60); });
+  tell(0); draw();
+}
+</script>

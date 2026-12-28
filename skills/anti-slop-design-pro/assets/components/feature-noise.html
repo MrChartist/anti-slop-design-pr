@@ -1,0 +1,60 @@
+<!--
+id: feature-noise
+title: A street in waves, and a dial that lays them down
+use: a product that takes something away: noise, vibration, light, wind
+not: when the effect cannot be put in a number
+motion: the waves run all the time at the pace of a street; their height is worked out from what the dial takes away
+keys: arrows turn the dial by one decibel, Home and End to the ends; one button for the sound itself
+picture: made-1, black headphones on white
+-->
+<style>
+.c-feature-noise{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-feature-noise *{box-sizing:border-box}.c-feature-noise [hidden]{display:none!important}
+.c-feature-noise h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-feature-noise p{margin:0;font-weight:500;text-wrap:pretty}
+.c-feature-noise .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-feature-noise .go:active{scale:.965;box-shadow:var(--dim-down)}.c-feature-noise .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
+.c-feature-noise .in{height:36rem;color:oklch(from var(--accent) .2 .03 80);background:oklch(from var(--accent) .87 .175 94)}
+.c-feature-noise canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-feature-noise img{position:absolute;right:-9cqi;bottom:-5.4rem;width:max(66cqi,44rem);mix-blend-mode:multiply;filter:contrast(1.5);pointer-events:none;user-select:none;-webkit-user-select:none}
+.c-feature-noise h2{position:absolute;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);--h:clamp(2.4rem,7.4cqi,5rem);max-width:9ch}
+.c-feature-noise .say{position:absolute;right:clamp(20px,4.6cqi,52px);top:clamp(26px,4.5cqi,50px);width:15rem;font-size:1.0625rem}
+.c-feature-noise .say output{display:block;font:var(--display-weight) 1.75rem/1.1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:6px}
+/* The dial: turned black rubber with a white mark */
+.c-feature-noise .dial{position:absolute;left:clamp(20px,4.6cqi,52px);bottom:clamp(22px,3.8cqi,42px);display:flex;align-items:center;gap:22px}
+.c-feature-noise .kn{position:relative;flex:none;width:9.6rem;height:9.6rem;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:repeating-conic-gradient(oklch(from var(--accent) .34 .01 80) 0 3deg,oklch(from var(--accent) .14 .01 80) 3deg 6deg);box-shadow:0 3px 3px rgb(60 40 0/.4),0 26px 30px -10px rgb(60 40 0/.6),inset 0 2px 3px rgb(255 255 255/.4)}
+.c-feature-noise .kn:active{cursor:grabbing}.c-feature-noise .kn:focus-visible{outline:3px solid oklch(from var(--accent) .2 .03 80);outline-offset:6px}
+.c-feature-noise .kn i{position:absolute;inset:11px;border-radius:50%;background:linear-gradient(oklch(from var(--accent) .42 .012 80),oklch(from var(--accent) .2 .012 80));box-shadow:inset 0 1.5px 1px rgb(255 255 255/.45),0 0 0 2px rgb(0 0 0/.6)}
+.c-feature-noise .kn i::after{content:"";position:absolute;inset:0;border-radius:50%;rotate:calc(-135deg + var(--v)*270deg);background:linear-gradient(#fff,#fff) 50% 10px/6px 24px no-repeat}
+.c-feature-noise .kn b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:var(--display-weight) 1.9rem/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c-feature-noise .go{--go:oklch(from var(--accent) .2 .03 80);--on:oklch(from var(--accent) .95 .06 96);min-width:11rem}
+@container (max-width:44rem){.c-feature-noise .in{height:42rem}.c-feature-noise img{width:42rem;right:-9.4rem;bottom:5.6rem}.c-feature-noise .say{left:20px;right:20px;top:8.4rem;width:auto}.c-feature-noise .kn{width:7.6rem;height:7.6rem}.c-feature-noise .kn b{font-size:1.5rem}.c-feature-noise .kn i::after{background-size:5px 18px}}
+@media (forced-colors:active){.c-feature-noise .kn i{border:2px solid}}
+@media (prefers-reduced-motion:reduce){.c-feature-noise *,.c-feature-noise ::before,.c-feature-noise ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-feature-noise" aria-labelledby="feature-noise-h"><div class="in">
+  <canvas aria-hidden="true"></canvas><img src="pictures/made-1.webp" alt="Black headphones, standing" draggable="false">
+  <h2 id="feature-noise-h">Turn the street down</h2><div class="say" role="status"><output></output><p></p></div>
+  <div class="dial"><div class="kn" role="slider" tabindex="0" aria-label="Decibels taken away" aria-valuemin="0" aria-valuemax="40"><i></i><b aria-hidden="true"></b></div><button class="go" type="button" aria-pressed="false">Hear it</button></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-feature-noise')) {
+  // The street: decibels at the ear, waves across the stage, pace. A bus is slow and tall, a scooter quick and thin.
+  const MAX = 40, SRC = [[78, 1.6, .5], [74, 3.1, -.8], [71, 5.3, 1.5], [68, 9.7, 2.1], [63, 17, -3.2]], LIKE = [[74, 'A street corner with a bus on it.'], [66, 'A full café at noon.'], [57, 'Two people talking at your table.'], [49, 'Rain, and nobody talking.'], [43, 'A library with one person coughing.'], [0, 'A bedroom at night.']];
+  const $ = (q) => s.querySelector(q), cv = $('canvas'), c = cv.getContext('2d'), kn = $('.kn'), num = $('.kn b'), out = $('output'), say = $('.say p'), go = $('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, all = 10 * Math.log10(SRC.reduce((a, [d]) => a + 10 ** (d / 10), 0));
+  let db = 14, now = 14, W = 0, H = 0, K = 1, seen = false, t = 0, last = 0, on = false, snd = null;
+  // Ten decibels less is a third of the height: height = 10^(-dB/20).
+  const paint = () => { c.setTransform(K, 0, 0, K, 0, 0); c.clearRect(0, 0, W, H); const f = 10 ** (-now / 20), top = 10 ** (SRC[0][0] / 20), n = W < 700 ? 13 : 17, y0 = H * (W < 700 ? .5 : .44), y1 = H + 10, ear = W < 700 ? W * .5 : W * .5, soft = W * .13; c.lineJoin = 'round'; c.strokeStyle = c.fillStyle = getComputedStyle(kn).getPropertyValue('--none') || '#000';
+    for (let l = 0; l < n; l++) { const y = y0 + (y1 - y0) * l / (n - 1), z = .5 + .5 * l / n; c.beginPath(); for (let x = -4; x <= W + 4; x += 4) { let h = 0; for (const [d, w, p] of SRC) h += 10 ** (d / 20) / top * Math.sin(x / Math.max(W, 760) * w * 6.283 + t * p * 2.2 + l * (.34 + w * .021)) * (.7 + .3 * Math.sin(t * .9 + w + l * .5)); const q = 1 / (1 + Math.exp(-(x - ear) / soft * 4)), a = 1 + (f - 1) * q; c.lineTo(x, y - h * a * 40 * z); } c.globalAlpha = .82; c.lineWidth = 1.1 + z * 1.5; c.stroke(); } c.globalAlpha = 1; };
+  const loop = (n) => { let dt = Math.min(.2, (n - last) / 1000); last = n; t += dt; now += (db - now) * (1 - Math.exp(-14 * dt)); paint(); if (seen) requestAnimationFrame(loop); else on = false; };
+  const set = (v) => { db = Math.max(0, Math.min(MAX, v)); const r = Math.round(db), left = Math.round(all - r); s.style.setProperty('--v', db / MAX); num.textContent = r ? `−${r}` : '0'; kn.setAttribute('aria-valuenow', r); kn.setAttribute('aria-valuetext', `${r} decibels less`); const m = LIKE.find(([d]) => left >= d)[1]; out.textContent = `${left} dB at your ear`; if (say.textContent !== m) say.textContent = m; if (snd) snd.g.gain.setTargetAtTime(.5 * 10 ** (-db / 20), snd.a.currentTime, .05); if (calm) { now = db; paint(); } };
+  let d = null; const ang = (e) => { const r = kn.getBoundingClientRect(); return Math.atan2(e.clientY - r.y - r.height / 2, e.clientX - r.x - r.width / 2); };
+  kn.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); kn.focus({ preventScroll: true }); kn.setPointerCapture(e.pointerId); d = { a: ang(e), v: db }; };
+  kn.onpointermove = (e) => { if (!d) return; const a = ang(e); let q = a - d.a; if (q > Math.PI) q -= 2 * Math.PI; if (q < -Math.PI) q += 2 * Math.PI; d.a = a; d.v = Math.max(-4, Math.min(MAX + 4, d.v + q / (1.5 * Math.PI) * MAX)); set(d.v); }; kn.onpointerup = kn.onpointercancel = () => { d = null; };
+  kn.onkeydown = (e) => { const k = { ArrowRight: db + 1, ArrowUp: db + 1, ArrowLeft: db - 1, ArrowDown: db - 1, PageUp: db + 10, PageDown: db - 10, Home: 0, End: MAX }[e.key]; if (k === undefined) return; e.preventDefault(); set(Math.round(k)); };
+  // The sound: brown noise, which is what a street is once you stop naming it.
+  go.onclick = () => { if (snd) { snd.a.close(); snd = null; } else { const a = new AudioContext(), b = a.createBuffer(1, a.sampleRate * 4, a.sampleRate), x = b.getChannelData(0), n = a.createBufferSource(), g = a.createGain(); for (let i = 0, q = 0; i < x.length; i++) { q = (q + .02 * (Math.random() * 2 - 1)) / 1.02; x[i] = q * 3.2 * (.75 + .25 * Math.sin(i / x.length * 6.283 * 3)); } n.buffer = b; n.loop = true; g.gain.value = .5 * 10 ** (-db / 20); n.connect(g).connect(a.destination); n.start(); snd = { a, g }; } go.setAttribute('aria-pressed', !!snd); go.textContent = snd ? 'Stop the sound' : 'Hear it'; };
+  new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; K = Math.min(2, devicePixelRatio || 1); cv.width = W * K; cv.height = H * K; paint(); }).observe(cv); set(db); now = db;
+  if (!calm) new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !on) { on = true; last = performance.now(); requestAnimationFrame(loop); } }).observe(cv);
+}
+</script>

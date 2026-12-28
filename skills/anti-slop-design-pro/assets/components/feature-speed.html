@@ -1,0 +1,60 @@
+<!--
+id: feature-speed
+title: Three ways to open a big file, really timed
+use: a claim about speed that people may check on their own machine
+not: with numbers from somebody else's computer, or when you would lose
+motion: the runners take as long as the work took, or that long times the slowing written beside them
+keys: one button runs it and runs it again; the choice of size is a group of three
+scene: a running track seen from above, three lanes, three true times
+-->
+<style>
+.c-feature-speed{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-feature-speed *{box-sizing:border-box}.c-feature-speed [hidden]{display:none!important}
+.c-feature-speed h2{margin:0;font:var(--display-weight) var(--h,clamp(2rem,5.6cqi,3.75rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-feature-speed p{margin:0;font-weight:500;text-wrap:pretty}
+.c-feature-speed .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-feature-speed .go:active{scale:.965;box-shadow:var(--dim-down)}.c-feature-speed .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
+.c-feature-speed .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-feature-speed .in{--w:oklch(from var(--accent) .97 .015 60);--l:9.2rem;position:relative;height:38rem;color:var(--w);background:oklch(from var(--accent) .53 .15 34)}
+/* Rubber crumb and white paint */
+.c-feature-speed .in::before{content:"";position:absolute;inset:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 0 0 0 -.82'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(170deg,rgb(255 255 255/.24),#0000 46%,rgb(0 0 0/.2))}
+.c-feature-speed .hd{position:absolute;left:clamp(20px,4.6cqi,52px);right:clamp(20px,4.6cqi,52px);top:clamp(24px,3.8cqi,42px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.c-feature-speed h2{--h:clamp(2.1rem,5.2cqi,3.5rem);max-width:13ch}
+.c-feature-speed .do{display:grid;gap:10px;justify-items:end}.c-feature-speed .go{--go:var(--w);--on:oklch(from var(--accent) .3 .1 34);min-width:12rem}.c-feature-speed .go[aria-disabled=true]{opacity:.7}
+.c-feature-speed fieldset{display:flex;margin:0;padding:4px;border:0;border-radius:99px;background:rgb(60 10 0/.34);box-shadow:inset 0 1px 3px rgb(60 10 0/.5)}.c-feature-speed fieldset label{position:relative;display:grid;place-items:center;min-width:4.2rem;min-height:44px;border-radius:99px;font-weight:600;font-size:.9375rem;cursor:pointer;white-space:nowrap}.c-feature-speed fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}.c-feature-speed fieldset label:has(:checked){background:rgb(255 255 255/.22)}.c-feature-speed fieldset label:has(:focus-visible){outline:3px solid var(--w);outline-offset:2px}
+.c-feature-speed ol{position:absolute;left:0;right:0;bottom:4.4rem;list-style:none;margin:0;padding:0;border-block:5px solid var(--w)}.c-feature-speed li{position:relative;height:7.3rem}.c-feature-speed li+li{border-top:5px solid var(--w)}
+.c-feature-speed li>b{position:absolute;left:clamp(20px,4.6cqi,52px);top:50%;translate:0 -50%;font:var(--display-weight) 5.6rem/1 var(--font-display);letter-spacing:-.05em;color:rgb(255 255 255/.93)}
+.c-feature-speed li p{position:absolute;left:calc(var(--l) + 1.4rem);top:12px;font-weight:600}.c-feature-speed li p span{font-weight:500;opacity:.9}
+.c-feature-speed li output{position:absolute;right:clamp(20px,4.6cqi,52px);top:50%;translate:0 -50%;width:9.4rem;text-align:right;font:var(--display-weight) 2.5rem/1 var(--font-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}.c-feature-speed li output small{font-size:.5em;letter-spacing:-.01em;margin-left:.16em}
+/* Start and finish */
+.c-feature-speed .li{position:absolute;top:0;bottom:0;width:5px;background:var(--w)}.c-feature-speed .li.a{left:var(--l)}.c-feature-speed .li.z{right:calc(clamp(20px,4.6cqi,52px) + 9.6rem);width:16px;background:repeating-conic-gradient(#fff 0 25%,oklch(from var(--accent) .22 .03 34) 0 50%) 0 0/16px 16px}
+.c-feature-speed .tr{position:absolute;left:calc(var(--l) + 5px);right:calc(clamp(20px,4.6cqi,52px) + 9.6rem + 16px);bottom:14px;height:44px}
+.c-feature-speed .tr i{position:absolute;left:0;top:50%;height:22px;width:calc(var(--p)*(100% - 58px) + 29px);translate:0 -50%;border-radius:99px 0 0 99px;background:linear-gradient(90deg,#0000,var(--c));opacity:.75}
+.c-feature-speed .tr u{position:absolute;left:calc(var(--p)*(100% - 58px));top:0;width:58px;height:44px;border-radius:99px;background:radial-gradient(60% 50% at 40% 14%,rgb(255 255 255/.85),#0000),linear-gradient(#0000 50%,rgb(0 0 0/.26)),var(--c);box-shadow:inset 0 1px 1px rgb(255 255 255/.8),0 3px 4px rgb(60 10 0/.5),0 14px 14px -6px rgb(60 10 0/.6)}
+.c-feature-speed li:nth-child(1){--c:oklch(from var(--accent) .86 .02 250)}.c-feature-speed li:nth-child(2){--c:oklch(from var(--accent) .86 .15 90)}.c-feature-speed li:nth-child(3){--c:oklch(from var(--accent) .62 .14 245)}
+.c-feature-speed .ft{position:absolute;left:clamp(20px,4.6cqi,52px);right:clamp(20px,4.6cqi,52px);bottom:0;height:4.4rem;display:flex;align-items:center;font-size:.9375rem;line-height:1.35}
+@container (max-width:44rem){.c-feature-speed .in{height:44rem;--l:3.7rem}.c-feature-speed .hd{display:block}.c-feature-speed h2{max-width:none}.c-feature-speed .do{margin-top:14px;grid-template-columns:1fr;justify-items:stretch}.c-feature-speed fieldset label{flex:1;min-width:0}.c-feature-speed li{height:7.7rem}.c-feature-speed li>b{font-size:3rem}.c-feature-speed li p{left:calc(var(--l) + .9rem);right:7.4rem;line-height:1.25;font-size:.9375rem}.c-feature-speed li p span{display:none}.c-feature-speed li output{top:32px;right:38px;width:7rem;font-size:1.625rem}.c-feature-speed .li.z{right:14px}.c-feature-speed .tr{right:30px}.c-feature-speed ol{bottom:5.6rem}.c-feature-speed .ft{height:5.6rem}}
+@media (forced-colors:active){.c-feature-speed .tr u{border:3px solid}}
+@media (prefers-reduced-motion:reduce){.c-feature-speed *,.c-feature-speed ::before,.c-feature-speed ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-feature-speed" aria-labelledby="feature-speed-h"><div class="in">
+  <div class="hd"><h2 id="feature-speed-h">Who has the first line on screen?</h2><div class="do"><button class="go" type="button">On your marks</button><fieldset><legend class="sr">Size of the file</legend></fieldset></div></div>
+  <ol></ol><p class="ft" role="status"></p>
+</div></section>
+<script type="module">
+let ids = 0;
+for (const s of document.querySelectorAll('.c-feature-speed')) {
+  const WAY = [['Reads it all, then shows it', 'every line taken apart first'], ['A piece at a time', 'shows the first piece, reads on'], ['Only what you look at', 'forty lines at a time']], $ = (q) => s.querySelector(q), go = $('.go'), say = $('[role=status]'), lang = document.documentElement.lang || undefined, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, num = (v, n = 0) => v.toLocaleString(lang, { maximumFractionDigits: n, minimumFractionDigits: n }), ms = (v) => v < .1 ? '&lt;0.1' : num(v, v < 10 ? 1 : 0), g = `feature-speed-${++ids}`;
+  $('fieldset').insertAdjacentHTML('beforeend', [8, 32, 64].map((v) => `<label><input type="radio" name="${g}" value="${v}"${v === 32 ? ' checked' : ''}>${v} MB</label>`).join(''));
+  $('ol').innerHTML = WAY.map(([n, d], i) => `<li style="--p:0"><b aria-hidden="true">${i + 1}</b><i class="li a"></i><p>${n} <span>· ${d}</span></p><div class="tr"><i></i><u></u></div><i class="li z"></i><output></output></li>`).join(''); const li = [...$('ol').children], out = li.map((l) => l.querySelector('output'));
+  // The work itself, the same in each lane: bytes to text, text to lines, lines to fields. In a worker, so that the page stays awake.
+  const work = (mb) => { const now = () => performance.now(), dec = new TextDecoder(), line = (i) => `${i};2026-03-${String(i % 28 + 1).padStart(2, '0')};Quay Lane;${(i * 7919 % 9000) / 100}\n`; let one = ''; for (let i = 0; one.length < 1 << 20; i++) one += line(i); const part = new TextEncoder().encode(one), buf = new Uint8Array(part.length * mb); for (let i = 0; i < mb; i++) buf.set(part, i * part.length);
+    const read = (b) => dec.decode(b).split('\n').map((l) => l.split(';')), n = one.split('\n').length - 1; read(part); let t = now(), r; for (let i = 0; i < 20; i++) r = read(buf.subarray(0, 1400)).slice(0, 40); const few = (now() - t) / 20; t = now(); let first = 0; for (let i = 0; i < mb; i++) { r = read(buf.subarray(i * part.length, (i + 1) * part.length)); if (!i) first = now() - t; } const whole = now() - t; r = null; t = now(); r = read(buf); const all = now() - t; return { all, first, whole, few, lines: n * mb, k: r.length }; };
+  const ask = (mb) => new Promise((ok) => { let w; const plain = () => setTimeout(() => ok(work(mb)), 60); try { const url = URL.createObjectURL(new Blob([`onmessage=(e)=>postMessage((${work})(e.data))`], { type: 'text/javascript' })); w = new Worker(url); w.onmessage = (e) => { ok(e.data); w.terminate(); URL.revokeObjectURL(url); }; w.onerror = (e) => { e.preventDefault(); w.terminate(); plain(); }; w.postMessage(mb); } catch { plain(); } });
+  const reset = () => { li.forEach((l) => l.style.setProperty('--p', 0)); out.forEach((o) => { o.textContent = ''; }); }; let busy = false;
+  go.onclick = async () => { if (busy) return; busy = true; go.setAttribute('aria-disabled', true); reset(); const mb = +$(':checked').value; go.textContent = 'Running'; say.textContent = `Reading ${mb} MB three times over, here on your machine.`; const r = await ask(mb), t = [r.all, r.first, r.few], max = Math.max(...t), slow = calm ? 1 : Math.max(1, Math.ceil(2600 / max)), put = (i) => { out[i].innerHTML = `${ms(t[i])}<small>ms</small>`; };
+    const done = () => { li.forEach((l, i) => { l.style.setProperty('--p', 1); put(i); }); busy = false; go.setAttribute('aria-disabled', false); go.textContent = 'Run it again'; say.innerHTML = `${num(r.lines)} lines, timed just now${slow > 1 ? ` and shown ${slow} times slower` : ''}. Lane 2 was through the whole file after ${ms(r.whole)} ms.<span class="sr"> Waiting time: lane 1 ${ms(t[0])} ms, lane 2 ${ms(t[1])} ms, lane 3 ${ms(t[2])} ms.</span>`; };
+    if (calm) return done(); const t0 = performance.now(), run = (n) => { const e = (n - t0) / slow; let live = false; t.forEach((v, i) => { const p = Math.max(0, Math.min(1, e / v)); li[i].style.setProperty('--p', p.toFixed(4)); if (p < 1) { live = true; out[i].innerHTML = `${num(Math.max(0, e))}<small>ms</small>`; } else put(i); }); live ? requestAnimationFrame(run) : done(); }; requestAnimationFrame(run); };
+  $('fieldset').onchange = () => { if (!busy) { reset(); idle(); } }; const idle = () => { say.textContent = `A file of ${$(':checked').value} MB is written in this page, then opened three ways. The times are your machine’s own.`; go.textContent = 'On your marks'; }; idle();
+}
+</script>
