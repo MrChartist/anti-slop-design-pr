@@ -63,3 +63,8 @@ test('links at the top that a phone loses are named, and a menu button answers f
   const { checkup, checkupText } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), run = async (f) => checkupText(await checkup(new URL(`./fixtures/${f}.html`, import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-top-')) }));
   assert.match(await run('topnav'), /How long it takes[^\n]*gone from the top, and no button opens them/); assert.doesNotMatch(await run('topnav-button'), /gone from the top/);
 });
+
+test('a send button beside its form, two labels for one choice and a small or a large dog are no faults', { skip: !browser && 'no browser here' }, async () => {
+  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(new URL('./fixtures/beside.html', import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-beside-')) });
+  assert.deepEqual(r.pages[0].wrong.filter((w) => w.level < 3).map((w) => `${w.part}: ${w.what}`), []);
+});

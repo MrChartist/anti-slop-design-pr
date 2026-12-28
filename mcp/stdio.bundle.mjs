@@ -30906,7 +30906,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         return { text: getComputedStyle(e).fontSize, zoom: getComputedStyle(document.documentElement).zoom, dark: bg(e) };
       };
       const all4 = [...main.querySelectorAll("input[type=radio],select option,button[aria-pressed=false]")].filter((e) => T3.seen(e.closest("select") || e.labels?.[0] || e)).map((e) => [e, e.matches("option") ? T3.clean(e.textContent) : T3.clean(e.labels?.[0]?.innerText || T3.name(e)), T3.clean(`${e.closest("fieldset")?.querySelector("legend")?.innerText || ""} ${e.name || ""} ${e.closest("select") ? T3.name(e.closest("select")) : ""} ${e.closest("[role=group],[role=radiogroup]")?.ariaLabel || ""}`)]), pick2 = (own2, group) => all4.find(([e, t2, g]) => own2.test(t2) && group.test(`${g} ${t2}`) && !e.checked && !e.selected && !e.disabled);
-      return [["text", pick2(/\b(?:large|larger|largest|big|bigger)\b/i, /text|font|letter|size/i)], ["dark", pick2(/^dark\b/i, /theme|appearance|look|colou?r|mode|dark/i)]].filter(([, x]) => x).map(([k2, [e]]) => ({ k: k2, v: e.matches("option") ? e.value : null, ...T3.mark(e.matches("option") ? e.closest("select") : e.labels?.[0] || e, "choice"), said: T3.clean(e.textContent || e.labels?.[0]?.innerText).slice(0, 30) }));
+      return [["text", pick2(/\b(?:large|larger|largest|big|bigger)\b/i, /text|font|letter|reading|words/i)], ["dark", pick2(/^dark\b/i, /theme|appearance|look|colou?r|mode|dark/i)]].filter(([, x]) => x).map(([k2, [e]]) => ({ k: k2, v: e.matches("option") ? e.value : null, ...T3.mark(e.matches("option") ? e.closest("select") : e.labels?.[0] || e, "choice"), said: T3.clean(e.textContent || e.labels?.[0]?.innerText).slice(0, 30) }));
     });
     for (const x of l) {
       const a = await p.evaluate(() => window.__t.air());
@@ -32028,6 +32028,7 @@ function plainly(phone) {
   for (const l of document.querySelectorAll("label[for]")) {
     const q2 = l.control;
     if (!q2 || !T3.seen(l)) continue;
+    if (/^(?:radio|checkbox)$/.test(q2.type) && [...document.getElementsByName(q2.name)].every((e) => e.labels?.length || e.ariaLabel)) continue;
     if (own2.has(q2) && T3.clean(l.innerText) !== T3.clean(own2.get(q2).innerText)) {
       tell(1, l, "field", `this label belongs to the field of \u201C${T3.clean(own2.get(q2).innerText).slice(0, 40)}\u201D: a press on it lands there`, "Each label names its own field with for.");
       break;
@@ -32428,7 +32429,7 @@ function kit() {
     q2.dispatchEvent(new Event("input", { bubbles: true }));
     q2.dispatchEvent(new Event("change", { bubbles: true }));
   };
-  T3.send = (f3) => [...f3.querySelectorAll("button,input[type=submit]")].filter((b) => T3.seen(b) && !b.disabled && (b.type === "submit" || /\b(?:save|send|submit|add|apply|done|ok|update|book|order|pay|confirm)\b/i.test(T3.name(b))) && !/cancel|close|reset|clear|remove|delete/i.test(T3.name(b))).sort((a, b) => (b.type === "submit") - (a.type === "submit"))[0];
+  T3.send = (f3) => [.../* @__PURE__ */ new Set([...f3.querySelectorAll("button,input[type=submit]"), ...f3.elements || []])].filter((b) => b.matches("button,input[type=submit]")).filter((b) => T3.seen(b) && !b.disabled && (b.type === "submit" || /\b(?:save|send|submit|add|apply|done|ok|update|book|order|pay|confirm)\b/i.test(T3.name(b))) && !/cancel|close|reset|clear|remove|delete/i.test(T3.name(b))).sort((a, b) => (b.type === "submit") - (a.type === "submit"))[0];
   T3.wrong = (f3) => [...f3.querySelectorAll("[aria-invalid=true],[role=alert],[class*=error i],[class*=invalid i],[id*=error i]")].filter((e) => T3.seen(e) && (e.matches("[aria-invalid=true]") || clean2(e.textContent) && !/^(?:thank|booked|sent|saved|done|received|ordered|confirmed)/i.test(clean2(e.textContent)))).map((e) => [e, clean2(e.innerText)]);
   T3.fields = (f3) => [...f3.querySelectorAll("input:not([type=hidden]),select,textarea")].filter((q2) => (T3.seen(q2) || /radio|checkbox/.test(q2.type)) && !q2.disabled && !q2.readOnly);
   T3.good = (f3, extra = "") => {
@@ -33892,7 +33893,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         did("form");
         await p.evaluate(() => window.__try.arm());
         const r = await at4(x).evaluate((e) => {
-          const f3 = [...e.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter((q2) => q2.checkVisibility()), b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]"), must = f3.filter((q2) => q2.required || q2.ariaRequired === "true");
+          const f3 = [...e.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter((q2) => q2.checkVisibility()), b = [...e.elements].find((q2) => q2.matches("button:not([type=button]):not([type=reset]),input[type=submit],input[type=image]")) || e.querySelector("input[type=image]"), must = f3.filter((q2) => q2.required || q2.ariaRequired === "true");
           for (const q2 of must) if (!/checkbox|radio/.test(q2.type) && q2.tagName !== "SELECT") q2.value = "";
           const words3 = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
           return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words3, wasBad, sifts: Boolean(e.querySelector("input[type=search]") || e.closest("search,[role=search]") || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox/.test(q2.type)) || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox|range|number/.test(q2.type) || /numeric|decimal/.test(q2.inputMode)) && document.querySelector("main output,main [role=status],main [aria-live]")) };
@@ -33961,7 +33962,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
 var cash = /(?:[$€£₹¥]|\bRs\.?|\bUSD|\bEUR)\s?\d|\d\s?(?:€|kr|zł|USD|EUR|euros?|rupees?)\b/i;
 var act = (re2) => (s) => s.controls.some((n) => re2.test(n));
 var OWES = {
-  local: [["opening hours", (s) => /\b(?:open|closed|hours)\b/i.test(s.words) && /\d{1,2}(?:[:.]\d\d)?\s?(?:am|pm|–|-|to)\b|\d{1,2}[:.]\d\d/i.test(s.words)], ["a phone number that can be tapped", (s) => s.tels > 0], ["where it is: an address or a map", (s) => /\b(?:street|st\.|road|lane|avenue|square|near|next to|floor|map|directions|postcode)\b/i.test(s.words)], ["prices", (s) => cash.test(s.words)], ["a way to book, order or call", act(/book|call|order|reserve|appointment|visit|quote/i)]],
+  local: [["opening hours", (s) => /\b(?:open|closed|hours)\b/i.test(s.words) && /\d{1,2}(?:[:.]\d\d)?\s?(?:am|pm|–|-|to)\b|\d{1,2}[:.]\d\d/i.test(s.words)], ["a phone number that can be tapped", (s) => s.tels > 0], ["where it is: an address or a map", (s) => new RegExp("\\b(?:street|st\\.|road|lane|avenue|square|near|next to|floor|map|directions|postcode|behind the|opposite the|corner of)\\b|\\b\\d{1,4}[a-z]?,? \\p{L}{3,} (?:row|close|court|way|drive|place|terrace|yard|hill|gate|walk|quay|wharf|mews|crescent|parade|green|market)\\b", "iu").test(s.words)], ["prices", (s) => cash.test(s.words)], ["a way to book, order or call", act(/book|call|order|reserve|appointment|visit|quote/i)]],
   landing: [["what it costs, or the way to it", (s) => cash.test(s.words) || act(/pric|plan/i)(s) || /\bfree\b/i.test(s.words)], ["one clear action", act(/start|try|get|sign ?up|download|install|join|book|buy|order/i)], ["the product itself, shown", (s) => s.pictures > 0], ["how to reach someone", (s) => s.mails + s.tels > 0 || act(/contact|support|help/i)(s)], ["a privacy page", act(/privacy/i)]],
   product: [["the price", (s) => cash.test(s.words)], ["a button to buy", act(/add|buy|bag|basket|cart|order/i)], ["delivery and returns", (s) => /deliver|shipping/i.test(s.words) && /return|refund/i.test(s.words)], ["pictures of the thing", (s) => s.pictures > 1]],
   booking: [["days or times to choose from", (s) => /\d{1,2}[:.]\d\d|\b(?:mon|tue|wed|thu|fri|sat|sun)/i.test(s.words)], ["the price", (s) => cash.test(s.words)], ["how to change or cancel", (s) => /cancel|change|move/i.test(s.words)]],
