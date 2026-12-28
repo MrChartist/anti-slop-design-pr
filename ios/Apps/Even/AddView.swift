@@ -20,14 +20,8 @@ struct AddView: View {
                     TextField("Dinner 48 with Sam and Noor", text: $text, axis: .vertical).font(.largeTitle.weight(.semibold)).focused($typing).submitLabel(.done)
                     if !text.isEmpty { understood(heard) } else { Text("Use the microphone on the keyboard if you like. It works spoken too.").foregroundStyle(.secondary) }
                     if let trouble { Text(trouble).foregroundStyle(.red) }
-                    HStack(spacing: 10) {
-                        ForEach(Book.all) { f in
-                            let on = heard.with.contains(f.id)
-                            Button(f.id) { if on { text = text.replacing(try! Regex("(?i)( and| with|,)? *\\b\(f.id)\\b"), with: "") } else { text += text.lowercased().contains(" with ") ? " and \(f.id)" : " with \(f.id)" } }
-                                .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(on ? f.colour : .secondary).accessibilityAddTraits(on ? .isSelected : [])
-                        }
-                    }
-                    PhotosPicker(reading ? "Reading the receipt" : "Read it from a photograph of the receipt", selection: $picture, matching: .images).disabled(reading)
+                    ViewThatFits(in: .horizontal) { HStack(spacing: 10) { chips }.fixedSize(); VStack(alignment: .leading, spacing: 10) { chips } }
+                    PhotosPicker(reading ? "Reading the receipt" : "Read it from a photograph of the receipt", selection: $picture, matching: .images).multilineTextAlignment(.leading).disabled(reading)
                 }
                 .padding(.horizontal, 24).frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -40,6 +34,14 @@ struct AddView: View {
         }
         .onAppear { typing = Launch.screen == nil }
         .presentationDetents([.large])
+    }
+
+    @ViewBuilder private var chips: some View {
+        ForEach(Book.all) { f in
+            let on = heard.with.contains(f.id)
+            Button(f.id) { if on { text = text.replacing(try! Regex("(?i)( and| with|,)? *\\b\(f.id)\\b"), with: "") } else { text += text.lowercased().contains(" with ") ? " and \(f.id)" : " with \(f.id)" } }
+                .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(on ? f.ink : .secondary).accessibilityAddTraits(on ? .isSelected : [])
+        }
     }
 
     private func understood(_ h: Heard) -> some View {

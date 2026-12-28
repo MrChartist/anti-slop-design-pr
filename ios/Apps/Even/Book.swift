@@ -1,6 +1,15 @@
 import SwiftUI
 
-nonisolated struct Friend: Identifiable, Hashable, Codable { let id: String; let hue: [Double]; var colour: Color { Color(red: hue[0], green: hue[1], blue: hue[2]) } }
+nonisolated struct Friend: Identifiable, Hashable, Codable { let id: String; let hue: [Double]; var colour: Color { Color(red: hue[0], green: hue[1], blue: hue[2]) }
+    /// The same colour for words: deeper by day, paler by night, until it can be read.
+    var ink: Color {
+        func light(_ c: [Double]) -> Double { let l = c.map { $0 <= 0.04 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }; return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] }
+        var day = hue, night = hue
+        while light(day) > 0.15 { day = day.map { $0 * 0.96 } }
+        while light(night) < 0.30 { night = night.map { $0 + (1 - $0) * 0.05 } }
+        return .dayNight((day[0], day[1], day[2]), (night[0], night[1], night[2]))
+    }
+}
 
 /// One thing paid for. Everybody in `for` had an equal part of it.
 nonisolated struct Paid: Identifiable, Hashable, Codable {

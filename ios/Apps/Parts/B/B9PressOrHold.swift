@@ -28,7 +28,7 @@ struct PressOrHold<More: View>: View {
 
 /// The lamp by the window at home. Press for on and off, hold for how bright and how long.
 struct B9Demo: View {
-    @State private var light = ["lit": 1.0, "low": 0.35][Ask.state ?? ""] ?? 0
+    @State private var light: Double = ["lit": 1.0, "low": 0.35][Ask.state ?? ""] ?? 0
     @State private var until = ""
     @Environment(\.accessibilityReduceMotion) private var calm
 

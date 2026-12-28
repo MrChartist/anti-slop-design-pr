@@ -48,7 +48,7 @@ struct HomeView: View {
     private func sentence(_ f: Friend) -> some View {
         let sum = book.owes(f.id), last = book.paid.first { !$0.settles && ($0.by == f.id || $0.with.contains(f.id)) && ($0.by == f.id || $0.by == Book.me) }
         return VStack(alignment: .leading, spacing: 3) {
-            Text(sum > 0 ? "\(Text(f.id).foregroundStyle(f.colour)) owes you \(money(sum))" : "You owe \(Text(f.id).foregroundStyle(f.colour)) \(money(sum))").font(.title2.weight(.semibold)).monospacedDigit()
+            Text(sum > 0 ? "\(Text(f.id).foregroundStyle(f.ink)) owes you \(money(sum))" : "You owe \(Text(f.id).foregroundStyle(f.ink)) \(money(sum))").font(.title2.weight(.semibold)).monospacedDigit()
             if let last { Text("Last: \(last.what.lowercasedFirst)").font(.subheadline).foregroundStyle(.secondary) }
         }
         .padding(.vertical, 6)

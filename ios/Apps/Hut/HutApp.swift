@@ -17,7 +17,7 @@ import SwiftUI
 /// Drag to walk. The hut you come to fills the sky.
 struct PathView: View {
     let done: () -> Void
-    @State private var at = ["path": 7.4, "between": 9.6, "top": 15.2][Launch.screen ?? ""] ?? 7.4
+    @State private var at: Double = ["path": 7.4, "between": 9.6, "top": 15.2][Launch.screen ?? ""] ?? 7.4
     @State private var from: Double?
     @State private var open: Hut? = ["hut", "nights", "beds", "pay"].contains(Launch.screen) ? Hut.named("lake") : nil
     @Environment(\.accessibilityReduceMotion) private var calm

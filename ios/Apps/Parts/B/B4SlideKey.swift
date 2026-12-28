@@ -52,7 +52,7 @@ struct SlideKey: View {
 
 /// Shutting the hens in for the night. The evening falls as the bolt goes across.
 struct B4Demo: View {
-    @State private var way = ["half": 0.5, "done": 1.0][Ask.state ?? ""] ?? 0
+    @State private var way: Double = ["half": 0.5, "done": 1.0][Ask.state ?? ""] ?? 0
     @State private var shut = Ask.state == "done"
     @State private var slipped = Ask.state == "back"
 

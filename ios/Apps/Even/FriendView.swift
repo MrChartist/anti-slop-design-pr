@@ -54,8 +54,14 @@ struct TripView: View {
                     Text("\(m.from) \(m.from == Book.me ? "give" : "gives") \(m.to == Book.me ? "you" : m.to) \(money(m.cents))").font(.title2.weight(.semibold)).monospacedDigit().padding(.vertical, 5)
                 }
             } header: { Text(moves.count == 1 ? "One payment and it is even" : "\(moves.count) payments and it is even") } footer: { Text("\(money(all.reduce(0) { $0 + $1.cents })) in all. Nothing else has to move.") }
-            Section("What was paid") { ForEach(all) { p in LabeledContent { Text(money(p.cents)).monospacedDigit().foregroundStyle(.primary) } label: { Text(p.what); Text("\(p.by), for \(listed(p.with.map { $0 == Book.me ? "you" : $0 }))") } } }
+            Section("What was paid") { ForEach(all) { p in LabeledContent { Text(money(p.cents)).monospacedDigit().foregroundStyle(.primary) } label: { Text(p.what); Text(whom(p)) } } }
         }
         .navigationTitle(trip)
     }
+}
+
+/// Who paid and who it was for, as one would say it.
+func whom(_ p: Paid) -> String {
+    let others = p.with.filter { $0 != p.by }.map { $0 == Book.me ? "you" : $0 }
+    return others.isEmpty ? "\(p.by) paid" : p.with.contains(p.by) ? "\(p.by) paid, shared with \(listed(others))" : "\(p.by) paid for \(listed(others))"
 }
