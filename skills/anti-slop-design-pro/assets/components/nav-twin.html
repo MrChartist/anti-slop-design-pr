@@ -1,0 +1,63 @@
+<!--
+id: nav-twin
+title: A rail of icons with a second panel beside it
+use: an app with a few large parts that each have places of their own: mail, calendar, files
+not: for fewer than eight places in all; one side bar is simpler
+motion: the mark runs down the rail on a spring, the new places come in from the rail, the panel slides behind it when folded, 340ms
+keys: Tab to the rail, arrows go along it, Enter opens; Tab goes on into the panel; Escape folds it
+picture: your own, a room; it can be left out
+-->
+<style>
+.c-nav-twin{container-type:inline-size;position:relative;isolation:isolate;height:40rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-twin>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 40%}.c-nav-twin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.1),rgb(0 0 0/.46))}
+.c-nav-twin svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-twin button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-nav-twin .rail{position:absolute;z-index:2;inset:14px auto 14px 14px;width:84px;display:flex;flex-direction:column;padding:10px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-nav-twin .rail ul{position:relative;display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.c-nav-twin .rail i{position:absolute;left:0;top:0;width:64px;height:64px;translate:0 calc(var(--at)*70px);border-radius:var(--r-s);corner-shape:var(--corner);background:var(--hot);box-shadow:var(--hot-edge);transition:translate .42s var(--spring)}
+.c-nav-twin .rail button{position:relative;display:grid;place-items:center;align-content:center;gap:3px;width:64px;height:64px;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600;font-size:.75rem;transition:color .2s}
+.c-nav-twin .rail [aria-current]{color:var(--hot-ink)}.c-nav-twin .rail .fold{margin-top:auto}.c-nav-twin .fold svg{transition:scale .3s var(--spring)}.c-nav-twin.shut .fold svg{scale:-1 1}
+.c-nav-twin .panel{position:absolute;z-index:1;inset:14px auto 14px 84px;width:266px;display:flex;flex-direction:column;box-sizing:border-box;padding:24px 14px 14px 28px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:var(--ink);transition:translate .34s var(--ease-move),visibility 0s,opacity .2s}
+.c-nav-twin.shut .panel{translate:-100% 0;visibility:hidden;opacity:0;transition:translate .34s var(--ease-move),visibility 0s .34s,opacity .2s .14s}
+.c-nav-twin .panel b{padding:0 14px 16px;font:var(--display-weight) 1.625rem/1.1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-nav-twin .panel ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.c-nav-twin .panel button{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600;transition:background-color .15s}.c-nav-twin .panel button span{font-weight:500;font-size:.875rem;color:var(--muted)}
+.c-nav-twin .panel [aria-current]{background:var(--soft);box-shadow:var(--soft-edge)}
+.c-nav-twin .panel li{animation:c-nav-twin-in .34s var(--ease-out) both;animation-delay:calc(var(--i)*30ms)}@keyframes c-nav-twin-in{from{opacity:0;translate:-22px 0}}
+.c-nav-twin .page{position:absolute;inset:auto clamp(20px,3.4cqi,40px) clamp(20px,3.4cqi,40px) auto;width:min(39rem,calc(100% - 420px));transition:translate .34s var(--ease-move)}
+.c-nav-twin h2{margin:0 0 18px;font:var(--display-weight) clamp(2.5rem,7cqi,4.75rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 30px rgb(0 0 0/.4)}
+.c-nav-twin ol{margin:0;padding:6px 20px;list-style:none;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-twin ol li{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;padding:13px 0;font-weight:600}.c-nav-twin ol li+li{border-top:1px solid rgb(255 255 255/.2)}.c-nav-twin ol img{width:52px;height:40px;object-fit:cover;border-radius:10px}.c-nav-twin ol span{grid-column:1;font-weight:500;font-size:.9375rem;color:rgb(255 255 255/.82)}.c-nav-twin ol em{grid-area:1/2/3/3;font-style:normal;font-weight:500;font-size:.9375rem;font-variant-numeric:tabular-nums}.c-nav-twin ol b{grid-column:1;font-weight:600}.c-nav-twin ol :has(img){grid-template-columns:auto 1fr auto}.c-nav-twin ol img{grid-row:1/3}.c-nav-twin ol img~:is(b,span){grid-column:2}.c-nav-twin ol img~em{grid-column:3}
+.c-nav-twin button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.c-nav-twin .rail button:focus-visible{outline-color:currentColor;outline-offset:-5px}
+.c-nav-twin .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.c-nav-twin .panel button:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}.c-nav-twin .rail .fold:hover{background:color-mix(in srgb,var(--shine-ink) 14%,transparent)}}
+@container (max-width:48rem){.c-nav-twin .rail{inset:auto 10px 10px;width:auto;flex-direction:row;padding:7px}.c-nav-twin .rail ul{flex:3;grid-template-columns:repeat(3,1fr);gap:0}.c-nav-twin .rail i{width:calc(100%/3);height:60px;translate:calc(var(--at)*100%) 0}.c-nav-twin .rail button{width:100%;height:60px}.c-nav-twin .rail .fold{flex:1;margin:0;width:auto}.c-nav-twin .fold svg{rotate:-90deg}
+.c-nav-twin .panel{inset:auto 10px 60px;width:auto;padding:22px 14px 38px}.c-nav-twin.shut .panel{translate:0 60%}.c-nav-twin .page{inset:30px 16px auto;width:auto}.c-nav-twin h2{padding:0 6px}.c-nav-twin ol{padding:4px 16px}}
+@media (forced-colors:active){.c-nav-twin :is(.rail,.panel){border:1px solid ButtonText}.c-nav-twin .rail i{background:Highlight}.c-nav-twin .panel [aria-current]{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-twin *{transition:none!important;animation:none!important}}
+</style>
+<div class="c-nav-twin">
+  <img src="pictures/room-6.webp" alt="A desk by a corner window, the city in evening light">
+  <nav class="rail" aria-label="Main"><ul><i></i></ul><button class="fold" type="button" aria-expanded="true" aria-controls="nav-twin-panel" aria-label="Places panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7l-5 5 5 5M18.5 7l-5 5 5 5"/></svg></button></nav>
+  <nav class="panel" id="nav-twin-panel"><b></b><ul></ul></nav>
+  <div class="page"><h2></h2><ol></ol></div><p class="say" role="status"></p>
+</div>
+<script type="module">
+const A = 'pictures/room-4.webp', B = 'pictures/city-5.webp', C = 'pictures/place-20.webp', D = 'pictures/work-3.webp';
+/* part, icon, places: name, note beside it, rows of what, second line, right side, picture */
+const PARTS = [['Mail', 'M4 7.500A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.500v9a1.5 1.5 0 0 1-1.5 1.500h-13A1.5 1.5 0 0 1 4 16.500v-9Zm.5.2L12 13l7.5-5.3', [['Inbox', '3 new', [['Window seat, second drawing', 'The bench is 4 cm too deep', '17:42'], ['Keys for the lane house', 'They are with the baker', '16:10'], ['Fog on Thursday', 'Shall we move the photographs?', '11:05']]], ['Waiting', '2', [['Roof slates', 'Asked on Monday, no answer yet', '4 days'], ['Glass for the bay', 'A price by Friday, they say', '2 days']]], ['Sent', '', [['Second drawing', 'To the lane house', '17:58'], ['Yes to Thursday', 'To the photographer', '11:20']]], ['Drafts', '1', [['About the drains', 'Begun, then the phone rang', 'Tuesday']]]]],
+  ['Calendar', 'M5 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v9.500a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8Zm0 2.500h14M9 4v3.500M15 4v3.5', [['Today', '3 things', [['Measure the kitchen', 'Bring the long tape', '9:30'], ['Lunch, no telephones', 'The place under the bridge', '12:45'], ['Slate samples', 'Three greys and a green', '15:00']]], ['This week', '', [['Photographs, if it clears', 'Wednesday or Thursday', '8:00'], ['Lane house, the walls', 'Everybody on site', 'Friday']]], ['Site days', '2', [['Lane house', 'Walls, then windows', 'Friday'], ['Bay kitchen', 'Sink goes in', 'Monday']]], ['Away', '', [['The long weekend', 'Nobody answers, and that is fine', '3 days']]]]],
+  ['Files', 'M4 7a1.5 1.5 0 0 1 1.5-1.500h4l2 2.500h7A1.5 1.5 0 0 1 20 9.500v8a1.5 1.5 0 0 1-1.5 1.500h-13A1.5 1.5 0 0 1 4 17.500V7Z', [['Photographs', '3', [['Bay kitchen, morning', 'Before the sink came out', '14', A], ['Brick lane, north end', 'For the window colours', '22', B], ['Bridge in fog', 'Not work, but keep', '1', C]]], ['Drawings', '2', [['Lane house, second drawing', 'The one with the bench', 'Today', B], ['Bay kitchen, as built', 'Signed', 'March', A]]], ['Desk', '', [['The office, from above', 'For the web page', 'Monday', D]]]]]];
+for (const s of document.querySelectorAll('.c-nav-twin')) {
+  const $ = (q) => s.querySelector(q), rail = $('.rail ul'), places = $('.panel ul'), fold = $('.fold'), small = () => s.clientWidth < 768, last = PARTS.map(() => 0); let at = 0;
+  rail.insertAdjacentHTML('beforeend', PARTS.map(([n, d]) => `<li><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button></li>`).join('')); const keys = [...rail.querySelectorAll('button')];
+  const shut = (on) => { s.classList.toggle('shut', on); fold.ariaExpanded = String(!on); s.querySelector('.page').style.translate = on && !small() ? '-212px 0' : ''; };
+  const mark = (l, i) => l.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  const go = (i, quiet) => { last[at] = i; const [n, , rows] = PARTS[at][2][i]; mark([...places.querySelectorAll('button')], i); $('h2').textContent = n; $('ol').innerHTML = rows.map(([a, b, c, p]) => `<li>${p ? `<img src="${p}" alt="">` : ''}<b>${a}</b><em>${c}</em><span>${b}</span></li>`).join(''); if (!quiet) $('.say').textContent = `${PARTS[at][0]}, ${n}`; };
+  const part = (i, quiet) => { at = i; rail.style.setProperty('--at', i); mark(keys, i); keys.forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; }); $('.panel').ariaLabel = PARTS[i][0]; $('.panel b').textContent = PARTS[i][0]; places.innerHTML = PARTS[i][2].map(([n, note], k) => `<li style="--i:${k}"><button type="button">${n}<span>${note}</span></button></li>`).join(''); [...places.querySelectorAll('button')].forEach((b, k) => { b.onclick = () => { go(k); if (small()) { shut(true); fold.focus({ preventScroll: true }); } }; }); go(last[i], quiet); };
+  keys.forEach((b, i) => { b.onclick = () => { if (i === at) return shut(!s.classList.contains('shut')); part(i); shut(false); }; }); fold.onclick = () => shut(!s.classList.contains('shut'));
+  rail.addEventListener('keydown', (e) => { const i = keys.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); keys[(to + keys.length) % keys.length].focus(); });
+  $('.panel').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); shut(true); keys[at].focus({ preventScroll: true }); } });
+  part(0, true); shut(small()); let was = small(); new ResizeObserver(() => { if (small() !== was) { was = small(); shut(was); } }).observe(s);
+}
+</script>

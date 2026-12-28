@@ -1,0 +1,52 @@
+<!--
+id: nav-tide
+title: A bar with a wave for an edge
+use: a surf school, a pool, a ferry, a swimwear shop: a site about water with three to five places
+not: for work people do all day; an edge that never rests is tiring there
+motion: the edge breathes slowly; a swell runs to the place you point at on a spring and carries the marker, about 600ms; calm people get a straight edge
+keys: Tab goes along the places and the swell comes with you, Enter opens one
+picture: your own, the sea in good light, one for each place
+-->
+<style>
+.c-nav-tide{container-type:inline-size;position:relative;isolation:isolate;height:38rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-tide .view img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .5s,scale 1.4s var(--ease-out)}.c-nav-tide .view .on{opacity:1;scale:1}
+.c-nav-tide .view::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgb(0 0 0/.6),rgb(0 0 0/.06) 58%)}
+.c-nav-tide .is{position:absolute;left:clamp(20px,4cqi,44px);right:20px;bottom:clamp(24px,4cqi,44px)}
+.c-nav-tide h2{margin:0;font:var(--display-weight) clamp(2.75rem,9.4cqi,6.5rem)/.94 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 34px rgb(0 0 0/.35)}
+.c-nav-tide .is p{margin:14px 0 0;max-width:27rem;font-weight:500;font-size:1.0625rem;line-height:1.45;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-nav-tide nav{position:absolute;inset:0 0 auto;height:92px;color:var(--ink)}
+.c-nav-tide .sea{position:absolute;left:0;top:0;width:100%;height:170px;overflow:visible;pointer-events:none;filter:drop-shadow(0 10px 16px rgb(0 0 0/.28))}
+.c-nav-tide .sea path{fill:color-mix(in oklab,var(--surface) 46%,transparent)}.c-nav-tide .sea path+path{fill:color-mix(in oklab,var(--surface) 62%,transparent)}.c-nav-tide .sea path+path+path{fill:var(--surface)}.c-nav-tide .sea circle{fill:var(--accent)}
+.c-nav-tide .row{position:relative;display:flex;align-items:center;height:100%;padding:0 clamp(12px,2.6cqi,28px) 0 clamp(24px,4cqi,44px)}
+.c-nav-tide b{flex:1;font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-nav-tide ul{display:flex;margin:0;padding:0;list-style:none}
+.c-nav-tide a{display:grid;place-items:center;justify-items:center;gap:4px;height:92px;min-width:104px;padding:0 14px;box-sizing:border-box;color:var(--muted);text-decoration:none;font-weight:600;font-size:1.125rem;letter-spacing:-.01em;border-radius:var(--r-s);-webkit-tap-highlight-color:transparent}
+.c-nav-tide a:is([aria-current],:hover){color:var(--ink)}.c-nav-tide a:focus-visible{outline:3px solid var(--accent);outline-offset:-12px}
+@container (max-width:36rem){.c-nav-tide nav{inset:auto 0 0;height:96px}.c-nav-tide .sea{top:auto;bottom:0;transform:scaleY(-1)}.c-nav-tide b{position:absolute;bottom:560px}.c-nav-tide .row{padding:0 8px}.c-nav-tide ul{flex:1}.c-nav-tide li{flex:1}.c-nav-tide a{height:96px;min-width:0;padding:0;font-size:1rem}.c-nav-tide b{display:none}.c-nav-tide .is{bottom:auto;top:32px}.c-nav-tide .view::after{background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.04) 60%)}}
+@media (forced-colors:active){.c-nav-tide .sea path{fill:Canvas;stroke:CanvasText}.c-nav-tide .sea circle{fill:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-tide .view img{transition:none;scale:1}}
+</style>
+<div class="c-nav-tide">
+  <div class="view"></div><div class="is"><h2></h2><p role="status"></p></div>
+  <nav aria-label="Main"><svg class="sea" aria-hidden="true"><path/><path/><path/><circle r="6"/></svg><div class="row"><b>Slack Water</b><ul></ul></div></nav>
+</div>
+<script type="module">
+const PLACES = [['Swell', 'Knee high at noon, shoulder high by five. Wind from the land all day.', 'pictures/sea-1.webp'], ['Lessons', 'Two hours in the white water, six to a teacher. Suits are warm and dry.', 'pictures/sea-2.webp'], ['Boards', 'Take one for the day. If it comes back in two, we talk about it.', 'pictures/place-19.webp'], ['The bay', 'Park at the top and walk down. The path is steep and worth it.', 'pictures/place-12.webp']];
+for (const s of document.querySelectorAll('.c-nav-tide')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), svg = $('.sea'), paths = [...svg.querySelectorAll('path')], dot = $('circle'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, over = null, x = null, v = 0, seen = false, raf = 0, last = 0, T = 0, mids = [], W = 0, H = 92;
+  $('.view').innerHTML = PLACES.map(([, , p]) => `<img src="${p}" alt="">`).join(''); $('ul').innerHTML = PLACES.map(([n]) => `<li><a href="#/${n.toLowerCase().replace(' ', '-')}">${n}</a></li>`).join(''); const links = [...s.querySelectorAll('a')];
+  /* Two slow waves, and one swell that stands under the place. It is lower and wider the faster it runs. */
+  const draw = () => {
+    const flat = calm.matches, fast = Math.min(1, Math.abs(v) / 1500), tall = flat ? 0 : (H > 92 ? 20 : 30) * (1 - fast * .45), wide = (W < 576 ? 40 : 66) * (1 + fast * .5), step = W < 576 ? 10 : 16;
+    const edge = (q, n) => (flat ? H : H + n * 9 + Math.sin(q / 118 + T * .9 + n * 1.7) * (3 + n) + Math.sin(q / 57 - T * 1.3 + n * 2.6) * (1.6 + n * .8) + tall * (1 + n * .16) * Math.exp(-(((q - x + n * v * .018) / (wide * (1 + n * .22))) ** 2)));
+    paths.forEach((p, k) => { const n = 2 - k; if (flat && n) return p.removeAttribute('d'); let d = `M0 0V${edge(0, n).toFixed(1)}`; for (let q = step; q < W + step; q += step) d += `L${q} ${edge(q, n).toFixed(1)}`; p.setAttribute('d', `${d}V0Z`); });
+    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', (flat ? H - 13 : edge(x, 0) - 17).toFixed(1));
+  };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; T += dt; const to = mids[over ?? at]; for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((to - x) * 130 - v * 17) * h; x += v * h; } draw(); raf = seen && !calm.matches && s.isConnected ? requestAnimationFrame(tick) : 0; };
+  const wake = () => { if (calm.matches) { x = mids[over ?? at]; v = 0; draw(); } else if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const fit = () => { const L = s.getBoundingClientRect().left; W = s.clientWidth; H = nav.offsetHeight; mids = links.map((a) => { const r = a.getBoundingClientRect(); return r.left + r.width / 2 - L; }); x = mids[over ?? at]; v = 0; draw(); };
+  const go = (i) => { at = i; links.forEach((a, k) => { k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); $('.view').children[k].classList.toggle('on', k === i); }); $('h2').textContent = PLACES[i][0]; $('.is p').textContent = PLACES[i][1]; if (mids.length) wake(); };
+  links.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); go(i); }; a.onpointerenter = (e) => { if (e.pointerType === 'mouse') { over = i; wake(); } }; a.onfocus = () => { if (a.matches(':focus-visible')) { over = i; wake(); } }; a.onblur = a.onpointerleave = () => { over = null; wake(); }; });
+  go(0); fit(); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(s);
+}
+</script>

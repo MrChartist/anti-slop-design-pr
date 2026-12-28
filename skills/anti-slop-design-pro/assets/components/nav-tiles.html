@@ -1,0 +1,78 @@
+<!--
+id: nav-tiles
+title: Menu of picture tiles that grows out of the button
+use: a phone site of five to seven places that each look like something: a garden, a museum, a town
+not: places with nothing to show; words alone are quicker
+motion: the tiles fly out of the button one after another on a spring and close back into it; the chosen one opens until it is the page, 480ms
+keys: Tab reaches the button, Enter opens it, Tab and the arrows go through the tiles, Escape closes it
+picture: one a place, filling both the tile and the page
+-->
+<style>
+.c-nav-tiles{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(100% 90% at 20% 0,oklch(from var(--accent) .46 .08 155),oklch(from var(--accent) .24 .05 160))}
+.c-nav-tiles .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-tiles svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-tiles .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-tiles .air{display:none}}
+.c-nav-tiles .phone{opacity:.999}
+.c-nav-tiles :is(.pics img,.grow img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-nav-tiles .pics::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),#0000 22%,#0000 38%,rgb(0 0 0/.76) 74%)}
+.c-nav-tiles .name{position:absolute;inset:28px 28px auto;margin:0;font-weight:600}
+.c-nav-tiles .say{position:absolute;inset:auto 28px 112px}
+.c-nav-tiles h2{margin:0 0 10px;max-width:9ch;font:var(--display-weight) 3.6rem/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-tiles .say p{margin:0;max-width:26ch;font-size:1.0625rem;font-weight:550}
+.c-nav-tiles .veil{position:absolute;inset:0;background:rgb(0 0 0/.5);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.c-nav-tiles .open .veil{opacity:1;visibility:visible;transition-delay:0s}
+.c-nav-tiles ul{position:absolute;inset:12px 12px 102px;display:grid;grid-template:"a a b" 1fr "a a b" 1fr "c d d" 1fr "c d d" 1fr "e f f" 1fr/1fr 1fr 1fr;gap:9px;margin:0;padding:0;list-style:none}
+.c-nav-tiles li{display:grid;translate:var(--x,0) var(--y,300px);scale:.08;opacity:0;visibility:hidden;transition:translate .4s var(--ease-move),scale .4s var(--ease-move),opacity .2s .16s,visibility 0s .4s}
+.c-nav-tiles .open li{translate:0 0;scale:1;opacity:1;visibility:visible;transition:translate .5s var(--spring) var(--d),scale .5s var(--spring) var(--d),opacity .15s var(--d),visibility 0s}
+.c-nav-tiles .gone li{transition:opacity .3s,visibility 0s .3s;translate:0 0;scale:1}
+.c-nav-tiles li:nth-child(1){grid-area:a}.c-nav-tiles li:nth-child(2){grid-area:b}.c-nav-tiles li:nth-child(3){grid-area:c}.c-nav-tiles li:nth-child(4){grid-area:d}.c-nav-tiles li:nth-child(5){grid-area:e}.c-nav-tiles li:nth-child(6){grid-area:f}
+.c-nav-tiles li a{position:relative;overflow:hidden;border-radius:var(--r-m);corner-shape:var(--corner);color:#fff;font:var(--display-weight) 1.25rem/1.05 var(--font-display);letter-spacing:-.01em;text-decoration:none;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),0 12px 24px -12px rgb(0 0 0/.6);transition:scale .35s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-nav-tiles li a:active{scale:.96}.c-nav-tiles li:first-child a{font-size:2rem}
+.c-nav-tiles li img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease-out)}
+.c-nav-tiles li a{isolation:isolate}.c-nav-tiles li a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 35%,rgb(0 0 0/.68))}
+.c-nav-tiles li span{position:absolute;inset:auto 14px 14px}
+.c-nav-tiles li [aria-current] span::after{content:"";display:inline-block;width:.4em;height:.4em;margin-left:.35em;border-radius:50%;background:#fff;vertical-align:.12em}
+@media (hover:hover){.c-nav-tiles li a:hover img{scale:1.06}}
+.c-nav-tiles .grow{position:absolute;inset:0;pointer-events:none}
+.c-nav-tiles .key{position:absolute;left:50%;bottom:22px;display:flex;align-items:center;justify-content:center;gap:11px;width:138px;height:62px;margin-left:-69px;padding:0;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.86));color:#000;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgb(0 0 0/.3),0 16px 30px -10px rgb(0 0 0/.6);font:600 1.0625rem var(--font-body);cursor:pointer;transition:width .45s var(--spring),margin .45s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-nav-tiles .open .key{width:62px;margin-left:-31px;gap:0}
+.c-nav-tiles .key span{max-width:4em;overflow:hidden;transition:opacity .2s,max-width .3s var(--ease-out)}.c-nav-tiles .open .key span{max-width:0;opacity:0}
+.c-nav-tiles .key svg rect{fill:currentColor;stroke:none;transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s var(--spring)}
+.c-nav-tiles .open .key rect{transform:var(--to)}
+.c-nav-tiles a:focus-visible{outline:3px solid #fff;outline-offset:2px}.c-nav-tiles .key:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (forced-colors:active){.c-nav-tiles .key,.c-nav-tiles li a{border:1px solid}}
+@media (prefers-reduced-motion:reduce){.c-nav-tiles :is(.veil,li,.open li,.gone li,li a,li img,.key,.key span,.key rect){transition:none}}
+</style>
+<div class="c-nav-tiles"><div class="phone">
+  <div class="pics"><img src="pictures/green-2.webp" alt=""></div>
+  <p class="name">Fern Court</p><div class="say" aria-live="polite"><h2></h2><p></p></div>
+  <div class="veil"></div>
+  <nav aria-label="Fern Court" id="nav-tiles-list"><ul>
+    <li><a href="#/glass" data-h="Twenty-six degrees, all winter" data-p="Leave your coat by the first door."><img src="pictures/green-2.webp" alt=""><span>The glass house</span></a></li>
+    <li><a href="#/prints" data-h="Drawn before cameras" data-p="Fourteen flower prints, in the long corridor."><img src="pictures/plate-12.webp" alt=""><span>Prints</span></a></li>
+    <li><a href="#/tea" data-h="Tea, or a flat white" data-p="Until half past four, by the warm wall."><img src="pictures/food-1.webp" alt=""><span>Café</span></a></li>
+    <li><a href="#/meadow" data-h="Walk through it, not round" data-p="Red from late May. Dogs on a lead."><img src="pictures/poppies.webp" alt=""><span>Meadow</span></a></li>
+    <li><a href="#/bees" data-h="Mostly for the bees" data-p="One bed, left alone since March."><img src="pictures/green-4.webp" alt=""><span>Bees</span></a></li>
+    <li><a href="#/here" data-h="The path from the road" data-p="Ten minutes on foot from the bus."><img src="pictures/green-3.webp" alt=""><span>Getting here</span></a></li></ul></nav>
+  <div class="grow"></div>
+  <button class="key" type="button" aria-expanded="false" aria-controls="nav-tiles-list" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" style="--to:translate(1px,1px) rotate(45deg) scale(1.4,.3)"/><rect x="13" y="4" width="7" height="7" rx="2" style="--to:translate(-1px,1px) rotate(-45deg) scale(1.4,.3)"/><rect x="4" y="13" width="7" height="7" rx="2" style="--to:translate(1px,-1px) rotate(-45deg) scale(1.4,.3)"/><rect x="13" y="13" width="7" height="7" rx="2" style="--to:translate(-1px,-1px) rotate(45deg) scale(1.4,.3)"/></svg><span>Menu</span></button></div></div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-tiles')) {
+  const $ = (q) => s.querySelector(q), phone = $('.phone'), key = $('.key'), pics = $('.pics'), grow = $('.grow'), list = [...s.querySelectorAll('li')], links = list.map((l) => l.firstChild); let at = 0, open = false;
+  const show = (v, back) => {
+    if (v) { const f = phone.getBoundingClientRect(); list.forEach((l) => { l.style.setProperty('--x', `${phone.clientWidth / 2 - 12 - l.offsetLeft - l.offsetWidth / 2}px`); l.style.setProperty('--y', `${phone.clientHeight - 65 - l.offsetTop - l.offsetHeight / 2}px`); }); [...list].sort((a, b) => b.offsetTop - a.offsetTop).forEach((l, i) => l.style.setProperty('--d', `${i * 32}ms`)); phone.classList.remove('gone'); list[0].offsetWidth; }
+    open = v; phone.classList.toggle('open', v); key.ariaExpanded = String(v); key.ariaLabel = v ? 'Close the menu' : 'Menu'; if (v) links[at].focus({ preventScroll: true }); else if (back) key.focus({ preventScroll: true });
+  };
+  const say = () => { links.forEach((a, k) => (k === at ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); $('h2').textContent = links[at].dataset.h; $('.say p').textContent = links[at].dataset.p; };
+  // the tile itself opens until it is the page
+  const go = async (i) => {
+    const im = new Image(), a = links[i].getBoundingClientRect(), f = phone.getBoundingClientRect(); im.alt = ''; im.src = links[i].firstChild.getAttribute('src'); grow.replaceChildren(im); at = i;
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { phone.classList.add('gone'); const move = im.animate([{ clipPath: `inset(${a.top - f.top}px ${f.right - a.right}px ${f.bottom - a.bottom}px ${a.left - f.left}px round 24px)` }, { clipPath: 'inset(0px 0px 0px 0px round 40px)' }], { duration: 480, easing: 'cubic-bezier(.3,.9,.2,1)' }); show(false, true); await move.finished.catch(() => {}); } else show(false, true);
+    if (im.parentNode === grow) { pics.replaceChildren(im); say(); }
+  };
+  key.addEventListener('click', () => { phone.classList.remove('gone'); show(!open); }); links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); go(i); }));
+  phone.addEventListener('keydown', (e) => { if (!open) return; const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === 'Escape') { e.preventDefault(); show(false, true); } else if (n) { e.preventDefault(); links[(links.indexOf(document.activeElement) + n + 6) % 6].focus(); } });
+  phone.addEventListener('focusout', (e) => { if (open && e.relatedTarget && !phone.contains(e.relatedTarget)) show(false); });
+  say();
+}
+</script>

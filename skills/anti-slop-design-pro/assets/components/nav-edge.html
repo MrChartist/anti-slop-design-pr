@@ -1,0 +1,63 @@
+<!--
+id: nav-edge
+title: A bar down the edge that works like a lift
+use: a house with a few floors or sides, each worth a whole picture: a restaurant, a shop on three levels, a museum
+not: long words, more than five places, or a page that scrolls a lot itself
+motion: the marker slides down the bar and the pictures slide with it, on one spring; dragging the marker moves the pictures with the hand
+keys: Tab walks the floors, Enter goes there, up and down go one floor
+picture: your own, one for each floor
+-->
+<style>
+.c-nav-edge{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-edge .floor{position:absolute;inset:0;overflow:clip;visibility:hidden}
+.c-nav-edge .floor img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover}
+.c-nav-edge .floor::after{content:"";position:absolute;inset:0;background:linear-gradient(24deg,rgb(0 0 0/.84),rgb(0 0 0/.52) 36%,#0000 66%)}
+.c-nav-edge .aside{left:0;object-position:20% 50%}
+.c-nav-edge .text{position:absolute;z-index:1;inset:auto clamp(20px,4cqi,44px) clamp(24px,4.4cqi,48px) 146px}
+.c-nav-edge h2{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.6rem,9cqi,6.25rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-edge .text p{margin:14px 0 0;max-width:38ch;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+.c-nav-edge nav{position:absolute;z-index:2;inset:16px auto 16px 16px;width:92px;padding:6px;border-radius:min(var(--radius-control),46px);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);touch-action:none}
+.c-nav-edge .shaft{position:relative;display:grid;grid-auto-rows:1fr;height:100%}
+.c-nav-edge .car{position:absolute;inset:0 0 auto;height:25%;border-radius:min(var(--radius-control),40px);background:linear-gradient(#fff,rgb(255 255 255/.88));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 2px 4px rgb(0 0 0/.24),0 14px 24px -8px rgb(0 0 0/.55)}
+.c-nav-edge a{position:relative;display:grid;place-items:center;min-height:44px;border-radius:min(var(--radius-control),40px);color:inherit;font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}
+.c-nav-edge a span{writing-mode:vertical-rl;rotate:180deg;color:color-mix(in oklab,#000 calc(var(--on,0)*100%),#fff)}
+.c-nav-edge .held a{cursor:grabbing}
+.c-nav-edge a:focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-edge a[aria-current]:focus-visible{outline-color:#000;outline-offset:-6px}
+@container (max-width:36rem){.c-nav-edge nav{inset:auto 12px 12px;width:auto;height:68px}.c-nav-edge .shaft{grid-auto-flow:column;grid-auto-columns:1fr}.c-nav-edge .car{inset:0 auto 0 0;width:25%;height:auto}.c-nav-edge a{font-size:1.1875rem}.c-nav-edge a span{writing-mode:horizontal-tb;rotate:none}.c-nav-edge .aside{left:0;object-position:20% 50%}
+.c-nav-edge .text{left:22px;bottom:106px}}
+@media (prefers-reduced-transparency:reduce){.c-nav-edge nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-nav-edge nav{border:1px solid ButtonText}.c-nav-edge .car{background:Highlight}}
+</style>
+<div class="c-nav-edge">
+  <section class="floor"><img src="pictures/city-1.webp" alt="Towers and streaks of traffic at dusk, from a rooftop"><div class="text"><h2>Up here till the lights go</h2><p>Blankets on the hooks. When it rains, everybody moves down one.</p></div></section>
+  <section class="floor"><img class="aside" src="pictures/food-1.webp" alt="A flat white with a leaf poured in the milk, on a wooden counter"><div class="text"><h2>Coffee now, wine from five</h2><p>One counter, one person behind it. There is a stool for your bag.</p></div></section>
+  <section class="floor"><img src="pictures/food-4.webp" alt="A blue patterned plate on a round wooden board, on dark cloth"><div class="text"><h2>Six plates, all to share</h2><p>The kitchen is in the room with you. Sit near it if you are cold.</p></div></section>
+  <section class="floor"><img src="pictures/work-2.webp" alt="A workshop lit by two bench lamps, shavings on the floor"><div class="text"><h2>Where the chairs are made</h2><p>The bench is open on Thursdays. Bring one that wobbles.</p></div></section>
+  <nav aria-label="Floors"><div class="shaft"><i class="car"></i><a href="#/roof"><span>Roof</span></a><a href="#/bar"><span>Bar</span></a><a href="#/table"><span>Table</span></a><a href="#/cellar"><span>Cellar</span></a></div></nav>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-edge')) {
+  const nav = s.querySelector('nav'), shaft = s.querySelector('.shaft'), car = s.querySelector('.car'), links = [...s.querySelectorAll('a')], floors = [...s.querySelectorAll('.floor')], calm = matchMedia('(prefers-reduced-motion:reduce)'), last = links.length - 1;
+  let x = 0, v = 0, to = 0, t = 0, id = 0, hold = null, flat = false;
+  const draw = () => {
+    const m = (n) => flat ? `${n}%,0` : `0,${n}%`; car.style.transform = `translate(${m(x * 100)})`;
+    links.forEach((l, i) => l.style.setProperty('--on', Math.max(0, 1 - Math.abs(i - x) * 1.6).toFixed(3)));
+    /* The picture inside goes half as fast as its floor, so there is depth between the storeys. */
+    floors.forEach((f, i) => { const d = i - x, on = Math.abs(d) < 1; f.style.visibility = on ? 'visible' : ''; if (!on) return; f.style.transform = `translate(${m(d * 100)})`; f.firstElementChild.style.transform = `translate(${m(-d * 9)})`; });
+  };
+  const step = (n) => { let dt = Math.min(.2, (n - t) / 1000); t = n; for (; dt > 0; dt -= .004) { v += ((to - x) * 150 - v * 21) * .004; x += v * .004; } if (Math.abs(to - x) < .0005 && Math.abs(v) < .005) { x = to; v = 0; id = 0; } else id = requestAnimationFrame(step); draw(); };
+  const go = (i) => { to = Math.max(0, Math.min(last, i)); links.forEach((l, k) => k === to ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current')); if (calm.matches) { x = to; v = 0; draw(); } else if (!id) { t = performance.now(); id = requestAnimationFrame(step); } };
+  const at = (e) => flat ? e.clientX : e.clientY;
+  nav.addEventListener('pointerdown', (e) => { if (!e.button) hold = { p: at(e), x, id: e.pointerId, t: e.timeStamp, moved: false }; });
+  nav.addEventListener('pointermove', (e) => {
+    if (!hold || hold.id !== e.pointerId) return; const one = (flat ? shaft.offsetWidth : shaft.offsetHeight) / links.length, d = (at(e) - hold.p) / one; if (!hold.moved && Math.abs(d * one) < 6) return;
+    if (!hold.moved) { hold.moved = true; nav.setPointerCapture(e.pointerId); nav.classList.add('held'); cancelAnimationFrame(id); id = 0; }
+    const n = Math.max(-.15, Math.min(last + .15, hold.x + d)), dt = (e.timeStamp - hold.t) / 1000; if (dt > 0) v = (n - x) / dt * .6 + v * .4; hold.t = e.timeStamp; x = n; draw();
+  });
+  const drop = () => { if (hold?.moved) { nav.classList.remove('held'); v = Math.max(-6, Math.min(6, v)); go(Math.round(x + v * .12)); nav.dataset.dragged = 1; setTimeout(() => delete nav.dataset.dragged); } hold = null; };
+  nav.addEventListener('pointerup', drop); nav.addEventListener('pointercancel', drop); nav.addEventListener('dragstart', (e) => e.preventDefault());
+  nav.addEventListener('click', (e) => { const l = e.target.closest('a'); e.preventDefault(); if (l && !nav.dataset.dragged) go(links.indexOf(l)); });
+  nav.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(to + d); links[to].focus(); } });
+  new ResizeObserver(() => { flat = nav.offsetWidth > nav.offsetHeight; draw(); }).observe(nav); go(0);
+}
+</script>

@@ -1,0 +1,56 @@
+<!--
+id: nav-name
+title: The name of the house becomes the logo
+use: a house whose name is short and is the whole message: a grower, a perfume maker, a band, a fair
+not: a long name, or a site people come back to every day to get something done
+motion: driven by the scroll and nothing else: the name comes out from behind the picture, shrinks and settles in the bar, and goes back the same way
+keys: Tab walks the bar, Enter goes to a part; the page scrolls with the arrows
+picture: your own twice: whole, and once more with its front cut out, so the name can stand behind it
+-->
+<style>
+.c-nav-name{--tall:40rem;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:var(--tall);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);font-family:var(--font-body)}
+.c-nav-name .run{height:100%;overflow:hidden auto;scrollbar-width:none}
+.c-nav-name .hold{position:sticky;top:0;z-index:2;height:0}
+.c-nav-name nav{position:absolute;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto;height:68px}
+.c-nav-name nav::before{content:"";position:absolute;inset:0;border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-nav-name .name{position:absolute;left:0;top:0;display:block;font:max(var(--display-weight),600) calc(var(--big,200)*1px)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);color:color-mix(in oklab,var(--ink) calc(var(--p,0)*100%),#fff);text-decoration:none;white-space:nowrap;transform-origin:0 0;-webkit-tap-highlight-color:transparent}
+.c-nav-name .to{position:absolute;right:6px;top:6px;display:flex}
+.c-nav-name .to a{display:grid;place-items:center;min-height:56px;padding:0 clamp(14px,2.2cqi,22px);border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.c-nav-name .to [aria-current]{background:color-mix(in oklab,var(--ink) 10%,transparent)}
+.c-nav-name a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-nav-name .name:focus-visible{outline-color:currentColor;outline-width:calc(3px/var(--k,1));outline-offset:0}.c-nav-name .run:focus-visible{outline:3px solid var(--accent);outline-offset:-5px;border-radius:var(--r-l)}
+.c-nav-name .pin{--bar:calc(clamp(12px,2cqi,20px) + 68px);height:calc(var(--tall) + 340px)}
+.c-nav-name .pin img{position:sticky;top:0;display:block;width:100%;height:var(--tall);margin-bottom:calc(var(--tall)*-1);object-fit:cover;object-position:50% 100%;pointer-events:none}
+/* The cut-out lacks the top of the picture. Behind the bar it is left out, so a tall flower passes under the glass. */
+.c-nav-name .pin .fore{--gap:calc(var(--tall)*.0493);z-index:3;top:var(--gap);height:calc(var(--tall) - var(--gap));--m:linear-gradient(#0000 calc(var(--bar) - var(--gap)),#000 0);-webkit-mask:var(--m);mask:var(--m)}.c-nav-name.in .pin .fore{z-index:1}
+.c-nav-name .leaf{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5cqi,60px);align-items:center;min-height:var(--tall);padding:112px clamp(20px,4.6cqi,52px) 40px;background:var(--surface)}
+.c-nav-name .leaf img{width:100%;height:min(29rem,60cqi);object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-name h2{margin:0;font:var(--display-weight) clamp(2.5rem,7cqi,5rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-name .leaf p{margin:18px 0 0;max-width:36ch;font-size:1.0625rem;font-weight:500;color:var(--muted);text-wrap:pretty}
+@media (hover:hover){.c-nav-name .to a:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 6%,transparent)}}
+@container (max-width:36rem){.c-nav-name .pin img{object-position:73% 100%}.c-nav-name nav{height:60px}.c-nav-name .to{right:4px;top:4px}.c-nav-name .to a{padding:0 11px;font-size:.9375rem;min-height:52px}.c-nav-name .leaf{grid-template-columns:minmax(0,1fr);align-content:start;padding-top:92px}}
+@media (forced-colors:active){.c-nav-name nav{border:1px solid ButtonText;background:Canvas}}
+@media (prefers-reduced-motion:reduce){.c-nav-name .to a{transition:none}}
+</style>
+<div class="c-nav-name"><div class="run" tabindex="0" role="region" aria-label="Meadow, a sample page">
+  <div class="hold"><nav aria-label="Main"><a class="name" href="#nav-name-top">Meadow</a><div class="to"><a href="#nav-name-1">Seeds</a><a href="#nav-name-2">Sowing</a><a href="#nav-name-3">Visit</a></div></nav></div>
+  <div class="pin" id="nav-name-top"><img src="pictures/poppies.webp" alt="Red poppies in tall grass against the sun and a blue sky"><img class="fore" src="pictures/poppies-front.webp" alt=""></div>
+  <section class="leaf" id="nav-name-1"><div><h2>One packet, a whole verge</h2><p>Corn poppy, two grams. That is about fifteen thousand seeds, for €3.20 with the stamp.</p></div><img src="pictures/poppy-close.webp" alt="A red poppy, close, with its dark middle"></section>
+  <section class="leaf" id="nav-name-2"><div><h2>Throw it, then leave it</h2><p>In September or in March, on bare ground. Do not cover it. Walk over it once.</p></div><img src="pictures/green-4.webp" alt="A pink coneflower against soft green"></section>
+  <section class="leaf" id="nav-name-3"><div><h2>Come when it is out</h2><p>The gate is open from the last week of May until we cut it, which is up to the weather.</p></div><img src="pictures/green-3.webp" alt="A track through a green field to a tree in the mist"></section>
+</div></div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-name')) {
+  const run = s.querySelector('.run'), nav = s.querySelector('nav'), name = s.querySelector('.name'), links = [...s.querySelectorAll('.to a')], leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)'), LONG = 320; let big = 200, w = 1, W = 0;
+  const draw = () => {
+    /* Sizes are multiplied, not added, so the shrinking looks even from first to last. */
+    const p = Math.min(1, run.scrollTop / LONG), small = W < 540 ? 26 : 30, k = (small / big) ** p, e = p * p * (3 - 2 * p), H = s.offsetHeight, y0 = Math.max(nav.offsetHeight + 4, H * (W < 540 ? .395 : .49) - big * .82) , y1 = (nav.offsetHeight - small) / 2 - 1, y = y0 + (y1 - y0) * p ** 1.35;
+    name.style.transform = `translate(${((W - w) / 2 * (1 - e) + 24 * e).toFixed(2)}px,${y.toFixed(2)}px) scale(${k.toFixed(4)})`; name.style.setProperty('--p', Math.max(0, Math.min(1, (nav.offsetHeight - y) / big / k - .1)).toFixed(3)); name.style.setProperty('--k', k); s.classList.toggle('in', p > .96);
+    const mid = run.scrollTop + H / 2, i = leaves.findLastIndex((l) => l.offsetTop <= mid); links.forEach((l, j) => j === i ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  };
+  /* Exactly as wide as the bar, whatever the typeface and however wide the page. */
+  const fit = () => { W = nav.offsetWidth; name.style.setProperty('--big', 100); big = 100 * (W - 8) / name.offsetWidth; name.style.setProperty('--big', big.toFixed(2)); w = name.offsetWidth; draw(); };
+  run.addEventListener('scroll', draw, { passive: true });
+  nav.addEventListener('click', (e) => { const l = e.target.closest('a'); if (!l) return; e.preventDefault(); const i = links.indexOf(l); run.scrollTo({ top: i < 0 ? 0 : leaves[i].offsetTop, behavior: calm.matches ? 'auto' : 'smooth' }); });
+  new ResizeObserver(fit).observe(s); document.fonts.ready.then(fit);
+}
+</script>

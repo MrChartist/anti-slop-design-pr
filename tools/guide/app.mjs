@@ -152,6 +152,11 @@ $('#run-race').onclick = () => $$('.g-track', race).forEach((t, i) => { const [,
 
 $('#lore').append(...HOUSES.map((h) => { const b = el('button', { type: 'button', textContent: `Wear ${h.name.split(',')[0]}` }); b.onclick = (e) => wear({ name: h.name.split(',')[0], pins: {}, house: h.id }, e); return el('article', {}, el('div', {}, el('h3', { textContent: h.name }), el('p', { textContent: h.says }), b), el('div', {}, el('h4', { textContent: 'The lazy copy' }), el('p', { textContent: h.lazy })), el('div', {}, el('h4', { textContent: 'Better' }), el('ul', {}, ...h.better.map((x) => el('li', { textContent: x.replace(/`([^`]+)`/g, '$1') }))))); }));
 
+/* ---- parts wake as you come near */
+// A part is text until then. Its box already has a place on the page, so nothing jumps when it wakes.
+const carried = JSON.parse($('#carried').textContent), wake = new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) { wake.unobserve(x.target); const t = $('script[type="text/x-part"]', x.target); if (t) t.replaceWith(document.createRange().createContextualFragment(t.textContent.replaceAll('<\\', '<').replace(/carried:[\w-]+\.webp/g, (m) => carried[m]))); } }, { rootMargin: '1400px 0px' });
+$$('.g-part').forEach((p) => wake.observe(p));
+
 /* ---- where am I */
 // Parts out of sight are not drawn yet, so their heights are guesses and a plain jump lands somewhere else. Go there, look again as things are drawn, and stop when it holds, or as soon as the reader takes over.
 const reach = (el) => { let left = 60, still = 0, mine = true; const stop = () => { mine = false; }; for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, stop, { once: true, passive: true }); const look = () => { if (!mine) return; const off = el.getBoundingClientRect().top; if (Math.abs(off) > 1) { still = 0; scrollTo({ top: scrollY + off, behavior: 'instant' }); } else still++; if (still < 12 && --left) requestAnimationFrame(look); }; look(); };

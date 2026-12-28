@@ -1,0 +1,80 @@
+<!--
+id: nav-pick
+title: Tab bar that rolls over into actions
+use: a photo, file or mail app where people choose several things and then do one thing with them
+not: things handled one at a time; put the action on the thing
+motion: the bar is a block that rolls a quarter turn to show its other face, 450ms on a spring; deleted pictures shrink away and the rest close up
+keys: Tab reaches each picture, space or Enter chooses it, then Tab to the actions; Escape lets go of all of them
+picture: your own; many, cut square
+-->
+<style>
+.c-nav-pick{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .3 .05 45)}
+.c-nav-pick .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-pick svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-pick .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-pick .air{display:none}}
+.c-nav-pick .air{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-nav-pick .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:28px 10px 7.5rem}
+.c-nav-pick .top{display:flex;align-items:end;justify-content:space-between;margin:0 14px 16px}
+.c-nav-pick h2{margin:0;font:var(--display-weight) 2.5rem/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-pick .all{height:44px;margin-right:-8px;padding:0 8px;border:0;background:none;color:var(--accent-text,var(--accent));font:600 1rem var(--font-body);cursor:pointer;border-radius:var(--r-s)}.c-nav-pick .all[hidden]{display:none}
+.c-nav-pick .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.c-nav-pick .wall button{position:relative;display:block;padding:0;border:0;aspect-ratio:1;background:none;cursor:pointer;border-radius:var(--r-s);-webkit-tap-highlight-color:transparent}
+.c-nav-pick .wall img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);transition:scale .35s var(--spring)}
+.c-nav-pick .wall [aria-pressed=true] img{scale:.86}
+.c-nav-pick .wall i{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge),0 0 0 2px #fff;opacity:0;scale:.3;transition:scale .35s var(--spring),opacity .12s}.c-nav-pick .wall [aria-pressed=true] i{opacity:1;scale:1}
+.c-nav-pick .wall i svg{width:18px;height:18px;stroke-width:2.6}
+.c-nav-pick .none{margin:10px 14px;max-width:26ch;font-weight:550;color:var(--muted)}.c-nav-pick .none:empty{display:none}
+.c-nav-pick .bar{position:absolute;inset:auto 14px 16px;height:72px;perspective:900px}
+.c-nav-pick .roll{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(-36px) rotateX(calc(var(--on,0)*90deg));transition:transform .45s var(--spring)}
+.c-nav-pick .face{position:absolute;inset:0;display:grid;align-items:center;box-sizing:border-box;padding:6px;border-radius:min(var(--radius-control),24px);corner-shape:var(--corner);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.c-nav-pick .tabs{grid-template-columns:repeat(3,1fr);transform:translateZ(36px);background:var(--soft);box-shadow:var(--frost-edge)}
+.c-nav-pick .acts{grid-template-columns:1.15fr repeat(3,1fr);transform:rotateX(-90deg) translateZ(36px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-nav-pick .face :is(a,button){display:grid;place-content:center;justify-items:center;gap:2px;height:60px;padding:0;border:0;background:none;color:inherit;font:600 .875rem/1.3 var(--font-body);text-decoration:none;cursor:pointer;border-radius:var(--r-s);corner-shape:var(--corner);transition:scale .3s var(--spring);-webkit-tap-highlight-color:transparent}.c-nav-pick .face :is(a,button):active{scale:.92}
+.c-nav-pick .tabs a[aria-current]{background:var(--well);box-shadow:var(--well-edge)}
+.c-nav-pick .tabs small{margin-left:.35em;font-size:1em;font-weight:550;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-nav-pick .acts .n{display:flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in oklab,var(--shine-ink) 16%,transparent);font:var(--display-weight) 1.75rem/1 var(--font-display);font-variant-numeric:tabular-nums}.c-nav-pick .acts .n svg{width:20px;height:20px}
+.c-nav-pick .acts [hidden]{display:none}
+.c-nav-pick .told{position:absolute;inset:auto 14px 98px;display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 6px 0 20px;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);font-weight:600;translate:0 26px;opacity:0;visibility:hidden;transition:translate .4s var(--spring),opacity .2s,visibility 0s .3s}
+.c-nav-pick .told.on{translate:0 0;opacity:1;visibility:visible;transition-delay:0s}
+.c-nav-pick .told button{height:44px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#000;font:600 1rem var(--font-body);cursor:pointer}.c-nav-pick .told button[hidden]{display:none}
+.c-nav-pick :is(.wall button,.face *,.all):focus-visible{outline:3px solid var(--accent);outline-offset:2px;z-index:1}.c-nav-pick .acts :focus-visible{outline-color:currentColor;outline-offset:-4px}.c-nav-pick .told button:focus-visible{outline:3px solid #000;outline-offset:-5px}
+@media (forced-colors:active){.c-nav-pick .face{border:1px solid}.c-nav-pick .wall [aria-pressed=true]{outline:4px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-pick :is(.wall img,.wall i,.roll,.face *,.told){transition:none}}
+</style>
+<div class="c-nav-pick"><img class="air" src="pictures/made-2.webp" alt=""><div class="phone">
+  <div class="page"><div class="top"><h2 id="nav-pick-h"></h2><button class="all" type="button"></button></div><p class="none"></p><div class="wall" role="group" aria-labelledby="nav-pick-h"></div></div>
+  <div class="told"><span role="status"></span><button type="button">Undo</button></div>
+  <div class="bar"><div class="roll">
+    <nav class="face tabs" aria-label="Shelves"><a href="#/all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="m4 16.5 4.5-4.5 4 4 2.5-2.5 5 4.5"/><circle cx="15.500" cy="9.200" r="1.200"/></svg><span>All<small></small></span></a><a href="#/album"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M6.5 5.2h11M8.5 2.8h7"/></svg><span>Album<small></small></span></a><a href="#/bin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.3h6.4a1.5 1.5 0 0 0 1.5-1.3l.8-12"/></svg><span>Bin<small></small></span></a></nav>
+    <div class="face acts" role="toolbar" aria-label="With what is chosen"><button class="n" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="2.400"/></svg><span></span></button><button data-do="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V4M8.5 7 12 3.5 15.5 7M7 11H5.5v9h13v-9H17"/></svg>Share</button><button data-do="album" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M6.5 5.2h11M12 11.5v5M9.5 14h5"/></svg><span>Album</span></button><button data-do="bin" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.3h6.4a1.5 1.5 0 0 0 1.5-1.3l.8-12"/></svg><span>Delete</span></button></div></div></div></div></div>
+<script type="module">
+const SHOTS = [['Red canoe', 'pictures/place-1.webp'], ['Poppies', 'pictures/poppies.webp'], ['Flat white', 'pictures/food-1.webp'], ['Surf from above', 'pictures/sea-1.webp'], ['Brick lane', 'pictures/city-5.webp'], ['The bicycle', 'pictures/made-8.webp'], ['Two on the dune', 'pictures/place-2.webp'], ['Market stall', 'pictures/work-4.webp'], ['Snow road', 'pictures/place-18.webp'], ['Green lights', 'pictures/place-13.webp'], ['Red armchair', 'pictures/red-chair.webp'], ['The bridge', 'pictures/city-4.webp'], ['Coneflower', 'pictures/green-4.webp'], ['The butte', 'pictures/place-22.webp'], ['Lake at dusk', 'pictures/place-7.webp'], ['Bread', 'pictures/food-2.webp'], ['Canvas shoes', 'pictures/made-4.webp'], ['Waterfall', 'pictures/place-10.webp']], NAMES = ['All pictures', 'Album', 'Bin'];
+for (const s of document.querySelectorAll('.c-nav-pick')) {
+  const $ = (q) => s.querySelector(q), wall = $('.wall'), roll = $('.roll'), told = $('.told'), tabs = [...s.querySelectorAll('.tabs a')], calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, bin = new Set(), album = new Set([1, 9]), sel = new Set(), back = null, timer = 0;
+  const on = (i) => [!bin.has(i), album.has(i) && !bin.has(i), bin.has(i)], here = (k = at) => SHOTS.flatMap((_, i) => (on(i)[k] ? [i] : [])), many = (n) => (n === 1 ? '1 picture' : `${n} pictures`);
+  const bar = () => {
+    const n = sel.size, up = n > 0; roll.style.setProperty('--on', +up); $('.tabs').inert = up; $('.acts').inert = !up; if (up) { $('.n span').textContent = n; $('.n').ariaLabel = `${n} chosen, let go of them`; }
+    $('h2').textContent = up ? `${n} chosen` : NAMES[at]; const a = $('.all'), all = here().length; a.hidden = !all; a.textContent = n === all && up ? 'None' : 'Choose all'; tabs.forEach((t, k) => { t.querySelector('small').textContent = here(k).length; k === at ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
+    $('[data-do=share]').hidden = $('[data-do=album]').hidden = at === 2; $('[data-do=album] span').textContent = at === 1 ? 'Take out' : 'Album'; $('[data-do=bin] span').textContent = at === 2 ? 'Put back' : 'Delete';
+    $('.none').textContent = all ? '' : at === 2 ? 'Nothing in the bin.' : at === 1 ? 'Nothing in the album. Choose some pictures and press Album.' : 'No pictures left. They are all in the bin.';
+  };
+  const mark = () => wall.querySelectorAll('button').forEach((b) => { b.ariaPressed = String(sel.has(+b.dataset.i)); });
+  // what stays closes up from where it was
+  const draw = (move) => { const was = new Map([...wall.children].map((b) => [b.dataset.i, [b.offsetLeft, b.offsetTop]])); wall.innerHTML = here().map((i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${SHOTS[i][0]}"><img src="${SHOTS[i][1]}" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.5 4.5 9-10"/></svg></i></button>`).join(''); if (move && !calm()) for (const b of wall.children) { const w = was.get(b.dataset.i); b.animate(w ? [{ translate: `${w[0] - b.offsetLeft}px ${w[1] - b.offsetTop}px` }, { translate: '0px 0px' }] : [{ scale: .4, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.2,.4,1)' }); } bar(); };
+  const tell = (t, undo) => { back = undo; told.querySelector('span').textContent = t; told.querySelector('button').hidden = !undo; told.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => told.classList.remove('on'), 7000); };
+  wall.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; sel.has(i) ? sel.delete(i) : sel.add(i); told.classList.remove('on'); mark(); bar(); });
+  const clear = () => { sel.clear(); mark(); bar(); };
+  $('.all').addEventListener('click', () => { const h = here(); if (sel.size === h.length) return clear(); sel = new Set(h); mark(); bar(); });
+  tabs.forEach((t, k) => t.addEventListener('click', (e) => { e.preventDefault(); at = k; $('.page').scrollTop = 0; draw(); }));
+  $('.acts').addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return; const l = [...sel], keep = [new Set(bin), new Set(album)], undo = () => { [bin, album] = keep; draw(true); }, what = b.dataset.do; if (!what) { clear(); return wall.querySelector('button')?.focus({ preventScroll: true }); }
+    if (what === 'share') { clear(); tell(`${many(l.length)} shared`); }
+    else if (what === 'album') { l.forEach((i) => (at === 1 ? album.delete(i) : album.add(i))); sel.clear(); draw(true); tell(at === 1 ? `${many(l.length)} taken out` : `${many(l.length)} in the album`, undo); }
+    else { if (!calm()) await Promise.all(l.map((i) => wall.querySelector(`[data-i="${i}"]`)?.animate([{}, { scale: .3, opacity: 0 }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).finished)); l.forEach((i) => (at === 2 ? bin.delete(i) : bin.add(i))); sel.clear(); draw(true); tell(`${many(l.length)} ${at === 2 ? 'put back' : 'deleted'}`, undo); }
+    tabs[at].focus({ preventScroll: true });
+  });
+  told.querySelector('button').addEventListener('click', () => { back?.(); told.classList.remove('on'); tabs[at].focus({ preventScroll: true }); });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel.size) { e.preventDefault(); clear(); wall.querySelector('button')?.focus({ preventScroll: true }); } });
+  draw();
+}
+</script>

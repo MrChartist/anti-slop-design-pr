@@ -1,0 +1,76 @@
+<!--
+id: nav-tab-player
+title: Glass tabs with a player resting on them
+use: a music or radio app on a phone, where what is playing has to stay in reach on every page
+not: an app where nothing goes on in the background; a bar with nothing playing is only in the way
+motion: reading on folds the tabs into one round button and drops the player beside it, 450ms on a spring; turning back parts them again
+keys: Tab reaches the tabs, then the player; the bar opens out while the focus is in it
+picture: your own; one a record, square
+-->
+<style>
+.c-nav-tab-player{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .5 .09 35)}
+.c-nav-tab-player .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .2 .035 340);color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-tab-player svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-tab-player .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-tab-player .air{display:none}}
+.c-nav-tab-player .air{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.c-nav-tab-player .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:30px 14px 11.5rem;-webkit-mask-image:linear-gradient(#000 calc(100% - 84px),#0000 calc(100% - 16px));mask-image:linear-gradient(#000 calc(100% - 84px),#0000 calc(100% - 16px))}
+.c-nav-tab-player .page:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:var(--r-l)}
+.c-nav-tab-player h2{margin:0 12px 20px;font:var(--display-weight) 2.75rem/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-tab-player .wall{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+.c-nav-tab-player .wall button{display:block;padding:0;border:0;background:none;color:inherit;font:600 .9375rem/1.3 var(--font-body);text-align:left;cursor:pointer;border-radius:var(--r-m)}
+.c-nav-tab-player .wall button:is(:first-child,:last-child){grid-column:1/-1;font-size:1.0625rem}
+.c-nav-tab-player .wall img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:9px;border-radius:var(--r-m);corner-shape:var(--corner);transition:scale .4s var(--spring)}.c-nav-tab-player .wall button:active img{scale:.97}
+.c-nav-tab-player .wall button:first-child img{aspect-ratio:1.12}.c-nav-tab-player .wall button:last-child img{aspect-ratio:1.6}
+.c-nav-tab-player .wall span{display:block;padding:0 6px}.c-nav-tab-player .wall small{display:block;padding:0 6px;font-size:.875rem;font-weight:500;color:rgb(255 255 255/.7)}
+.c-nav-tab-player .foot{position:absolute;inset:auto 14px 16px;height:132px;pointer-events:none;--fold:0}
+.c-nav-tab-player .foot>*{position:absolute;left:0;overflow:hidden;box-sizing:border-box;pointer-events:auto;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transition:width .45s var(--spring),height .45s var(--spring),translate .45s var(--spring)}
+.c-nav-tab-player nav{bottom:0;width:100%;height:66px}
+.c-nav-tab-player .play{top:0;display:flex;align-items:center;width:100%;height:60px;padding:0 6px}
+.c-nav-tab-player .low nav{width:60px;height:60px;translate:0 -3px}.c-nav-tab-player .low .play{width:calc(100% - 70px);translate:70px 69px}
+.c-nav-tab-player .play img{flex:none;width:48px;height:48px;object-fit:cover;border-radius:min(var(--radius-control),50%)}
+.c-nav-tab-player .play p{flex:1;min-width:0;margin:0 4px 0 12px;font-size:.9375rem;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-nav-tab-player .play small{display:block;font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums}
+.c-nav-tab-player .play button{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;transition:scale .3s var(--spring),opacity .2s,margin .45s var(--spring)}.c-nav-tab-player .play button:active{scale:.86}.c-nav-tab-player .play button svg{fill:currentColor}
+.c-nav-tab-player .low .on{margin-right:-48px;opacity:0;visibility:hidden}
+.c-nav-tab-player .play b{position:absolute;left:28px;right:28px;bottom:0;height:2px;background:#fff;transform-origin:0;scale:var(--t,0) 1;border-radius:2px}
+.c-nav-tab-player ul{position:absolute;inset:5px;display:flex;margin:0;padding:0;list-style:none}
+.c-nav-tab-player nav i{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/4);translate:calc(var(--at)*100%) 0;border-radius:inherit;background:rgb(255 255 255/.24);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.36),inset 0 1.5px 1px -.5px rgb(255 255 255/.75);transition:translate .42s var(--spring),opacity .2s}
+.c-nav-tab-player li{flex:1 1 0;min-width:0;transition:flex-grow .45s var(--spring),opacity .2s}
+.c-nav-tab-player nav a{display:grid;place-content:center;justify-items:center;height:56px;color:inherit;font-size:.8125rem;font-weight:600;line-height:1.35;text-decoration:none;border-radius:min(var(--radius-control),99px);-webkit-tap-highlight-color:transparent}
+.c-nav-tab-player nav a span{overflow:hidden;height:18px;transition:height .3s var(--ease-out),opacity .2s}
+.c-nav-tab-player .low nav i{opacity:0}.c-nav-tab-player .low li:not(.now){flex-grow:0;opacity:0;visibility:hidden}.c-nav-tab-player .low a{height:50px}.c-nav-tab-player .low a span{height:0;opacity:0}
+.c-nav-tab-player :is(nav a,.play button,.wall button):focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-tab-player .wall button:focus-visible{outline-offset:3px}
+@media (forced-colors:active){.c-nav-tab-player .foot>*{border:1px solid}.c-nav-tab-player nav i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-tab-player .foot :is(*,button,li),.c-nav-tab-player .foot>*,.c-nav-tab-player .wall img{transition:none}}
+</style>
+<div class="c-nav-tab-player"><img class="air" src="pictures/sky-2.webp" alt=""><div class="phone">
+  <div class="page" tabindex="0" role="region" aria-labelledby="nav-tab-player-h"><h2 id="nav-tab-player-h"></h2><div class="wall"></div></div>
+  <div class="foot">
+    <nav aria-label="Records"><i></i><ul>
+      <li><a href="#/late"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><span>Late</span></a></li>
+      <li><a href="#/early"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 6.5V9M4.8 10.3l1.5 1.5M19.2 10.3l-1.5 1.5"/></svg><span>Early</span></a></li>
+      <li><a href="#/rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14.5a4 4 0 0 1-.3-8A5.5 5.5 0 0 1 17 7.5a3.5 3.5 0 0 1 0 7M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/></svg><span>Rain</span></a></li>
+      <li><a href="#/roads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4.5 20M15.5 4l4 16M12 5v2.5M12 11v2.5M12 17v2.5"/></svg><span>Roads</span></a></li></ul></nav>
+    <div class="play" role="group" aria-label="Playing"><img src="pictures/place-13.webp" alt=""><p><span></span><small></small></p><button class="go" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button class="on" type="button" aria-label="Next record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5v11l8-5.5zM17.5 6.5v11"/></svg></button><b></b></div></div></div></div>
+<script type="module">
+// title, length in seconds, picture; six records a shelf
+const SHELVES = [['Late', [['Green over the ridge', 252, 'pictures/place-13.webp'], ['Last tram', 198, 'pictures/city-1.webp'], ['Bare branches', 305, 'pictures/sky-4.webp'], ['Purple hour', 221, 'pictures/city-2.webp'], ['Still, still water', 274, 'pictures/place-7.webp'], ['Bench by the sea', 187, 'pictures/room-5.webp']]],
+  ['Early', [['Wheat, first sun', 214, 'pictures/place-25.webp'], ['Over the cloud', 263, 'pictures/sky-1.webp'], ['The long bridge', 241, 'pictures/city-4.webp'], ['One tree', 176, 'pictures/green-3.webp'], ['Curtains', 209, 'pictures/room-2.webp'], ['Fog in the valley', 288, 'pictures/place-4.webp']]],
+  ['Rain', [['Weather coming in', 312, 'pictures/sky-3.webp'], ['Big leaves', 194, 'pictures/green-2.webp'], ['Between the pines', 247, 'pictures/green-1.webp'], ['Wet cobbles', 203, 'pictures/city-5.webp'], ['Steam off the wood', 259, 'pictures/place-23.webp'], ['Grey lake', 228, 'pictures/sea-3.webp']]],
+  ['Roads', [['Straight to the hills', 236, 'pictures/place-27.webp'], ['Down the glen', 291, 'pictures/place-17.webp'], ['Red valley', 217, 'pictures/place-14.webp'], ['Two on the dune', 268, 'pictures/place-2.webp'], ['Butte', 183, 'pictures/place-22.webp'], ['Snow road', 225, 'pictures/place-18.webp']]]];
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+for (const s of document.querySelectorAll('.c-nav-tab-player')) {
+  const $ = (q) => s.querySelector(q), page = $('.page'), foot = $('.foot'), links = [...s.querySelectorAll('nav a')], go = $('.go'); let at = -1, now = [0, 0], t = 47, on = false, last = 0, went = 0, tick = 0;
+  const low = (v) => foot.classList.toggle('low', v), rec = () => SHELVES[now[0]][1][now[1]];
+  const time = () => { const [, long] = rec(); $('.play small').textContent = `${clock(t)} of ${clock(long)}`; $('.play b').style.setProperty('--t', t / long); };
+  const show = () => { $('.play img').src = rec()[2]; $('.play span').textContent = rec()[0]; go.ariaLabel = on ? 'Pause' : 'Play'; go.querySelector('path').setAttribute('d', on ? 'M8.5 6.5v11M15.5 6.5v11' : 'M8 5.5v13l10.5-6.5z'); time(); };
+  const run = (v) => { on = v; clearInterval(tick); if (on) { let was = performance.now(); tick = setInterval(() => { if (!s.isConnected) return clearInterval(tick); const n = performance.now(); t += (n - was) / 1000; was = n; if (t >= rec()[1]) { now = [now[0], (now[1] + 1) % 6]; t = 0; show(); } else time(); }, 250); } show(); };
+  const open = (i) => { low(false); if (i === at) return page.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); at = i; foot.style.setProperty('--at', i); links.forEach((a, k) => { a.parentNode.classList.toggle('now', k === i); k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); const [h, l] = SHELVES[i]; $('h2').textContent = h; $('.wall').innerHTML = l.map(([n, d, p]) => `<button type="button" aria-label="Play ${n}"><img src="${p}" alt=""><span>${n}</span><small>${clock(d)}</small></button>`).join(''); page.scrollTop = last = went = 0; };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); foot.classList.contains('low') ? low(false) : open(i); }));
+  $('.wall').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { now = [at, [...b.parentNode.children].indexOf(b)]; t = 0; run(true); } });
+  go.addEventListener('click', () => run(!on)); $('.on').addEventListener('click', () => { now = [now[0], (now[1] + 1) % 6]; t = 0; show(); });
+  page.addEventListener('scroll', () => { const y = Math.max(0, Math.min(page.scrollTop, page.scrollHeight - page.clientHeight)), d = y - last; last = y; if (!d) return; went = Math.sign(d) === Math.sign(went) ? went + d : d; if (y < 20 || went < -14) low(false); else if (went > 30 && !foot.querySelector(':focus-visible')) low(true); }, { passive: true });
+  foot.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) low(false); });
+  open(0); show();
+}
+</script>

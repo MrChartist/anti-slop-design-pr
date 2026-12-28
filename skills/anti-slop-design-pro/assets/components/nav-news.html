@@ -1,0 +1,66 @@
+<!--
+id: nav-news
+title: A newspaper's bar with a line of headlines that rolls over
+use: a local paper, a club or a school with sections and fresh short news
+not: when the same three lines would run for weeks; then print them once
+motion: the headline turns over like a drum every five seconds, 480ms; it waits while you point at it or stand in it, and never starts by itself for people who asked for calm
+keys: Tab to the headline, Enter opens it; then the buttons before, stop and after; then the sections
+picture: your own, one for each section
+-->
+<style>
+.c-nav-news{container-type:inline-size;position:relative;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body);}
+.c-nav-news .page{--pad:clamp(16px,3.4cqi,40px);height:40rem;display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}
+.c-nav-news button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.c-nav-news button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-news .wire{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,1.8cqi,20px);height:60px;padding:0 calc(var(--pad) - 12px) 0 var(--pad);background:var(--shine);color:var(--shine-ink)}
+.c-nav-news .wire>b{font-weight:600;font-variant-numeric:tabular-nums;opacity:.8}
+.c-nav-news .drum{position:relative;height:60px;perspective:420px;overflow:hidden}
+.c-nav-news .drum a{position:absolute;inset:0;display:flex;align-items:center;color:inherit;text-decoration:none;font-weight:600;font-size:clamp(1rem,1.9cqi,1.1875rem);line-height:1.2;letter-spacing:-.01em;transform-origin:50% 50% -30px;backface-visibility:hidden;transform:rotateX(calc(var(--r)*90deg));opacity:calc(1 - var(--r)*var(--r));visibility:hidden;transition:transform .48s var(--ease-move),opacity .4s,visibility 0s .48s}
+.c-nav-news .drum a.on{visibility:visible;transition-delay:0s}.c-nav-news .drum a.cut{transition:none}
+.c-nav-news .turn{display:flex}
+.c-nav-news .stop .go,.c-nav-news .still .stop .halt{display:none}.c-nav-news .still .stop .go{display:block}
+.c-nav-news .top{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:clamp(16px,2.2cqi,24px) var(--pad) clamp(14px,1.8cqi,20px)}
+.c-nav-news .name{font:var(--display-weight) clamp(2.5rem,8.6cqi,5.75rem)/.86 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
+.c-nav-news time{text-align:right;font-weight:600;line-height:1.3;flex:none}.c-nav-news time span{display:block;font-weight:500;color:var(--muted)}
+.c-nav-news .parts{margin:0 var(--pad);padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);position:relative;border-block:1.5px solid var(--ink)}
+.c-nav-news .parts i{position:absolute;inset:0 auto 0 0;width:20%;translate:calc(var(--at)*100%) 0;background:var(--ink);transition:translate .4s var(--ease-move)}
+.c-nav-news .parts li+li{box-shadow:-1px 0 0 var(--line)}
+.c-nav-news .parts a{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 14px;line-height:52px;color:inherit;text-decoration:none;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;transition:color .2s .06s;-webkit-tap-highlight-color:transparent}.c-nav-news .parts a span{font-weight:500;font-size:.875rem;color:var(--muted);transition:color .2s .06s}
+.c-nav-news .parts [aria-current],.c-nav-news .parts [aria-current] span{color:var(--ground)}
+.c-nav-news .story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3cqi,34px);padding:clamp(16px,2.2cqi,24px) var(--pad) 0;min-height:0}
+.c-nav-news .story img{display:block;width:100%;height:100%;object-fit:cover;min-height:0;border-radius:var(--r-s) var(--r-s) 0 0;corner-shape:var(--corner)}
+.c-nav-news h2{margin:0;font:var(--display-weight) clamp(1.875rem,4.3cqi,2.875rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-news .story p{margin:14px 0 0;line-height:1.55;font-size:1.0625rem}
+.c-nav-news .also{margin:22px 0 0;padding:0;list-style:none}.c-nav-news .also li{padding:12px 0;border-top:1px solid var(--line);font-weight:600;line-height:1.35}
+.c-nav-news .new>*{animation:c-nav-news-in .4s var(--ease-out) both}@keyframes c-nav-news-in{from{opacity:0;translate:0 10px}}
+.c-nav-news :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.c-nav-news .wire :focus-visible{outline-color:currentColor}
+@media (hover:hover){.c-nav-news .turn button:hover{background:color-mix(in srgb,var(--shine-ink) 16%,transparent)}.c-nav-news .drum a:hover{text-decoration:underline;text-underline-offset:4px}.c-nav-news .parts a:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}}
+@container (max-width:36rem){.c-nav-news .page{height:42rem;grid-template-rows:auto auto minmax(0,1fr) auto}.c-nav-news .wire{height:68px;gap:8px;padding-right:6px}.c-nav-news .drum{height:68px}.c-nav-news .wire>b,.c-nav-news .turn button:first-child{display:none}.c-nav-news .wire{grid-template-columns:minmax(0,1fr) auto}.c-nav-news .top{flex-direction:column;align-items:stretch;gap:10px;padding-bottom:12px}.c-nav-news .name{font-size:13.4cqi}.c-nav-news time{display:flex;justify-content:space-between;text-align:left}
+.c-nav-news .also{display:none}.c-nav-news .story{order:1;display:flex;flex-direction:column;gap:14px;padding:0 var(--pad) 14px}.c-nav-news .story img{order:1;flex:1;height:0;border-radius:var(--r-s)}.c-nav-news .story p{margin-top:8px;font-size:1rem;line-height:1.45}
+.c-nav-news nav{order:2}.c-nav-news .parts{margin:0;border-block:1.5px solid var(--ink);border-bottom:0}.c-nav-news .parts a{justify-content:center;padding:0;line-height:60px;font-size:.9375rem}.c-nav-news .parts a span{display:none}}
+@media (forced-colors:active){.c-nav-news .parts i{background:Highlight}.c-nav-news .parts [aria-current]{color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-nav-news *{transition:none!important;animation:none!important}}
+</style>
+<div class="c-nav-news"><div class="page">
+  <div class="wire" role="group" aria-label="Headlines"><b></b><div class="drum"></div><div class="turn"><button type="button" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button class="stop" type="button"><svg class="halt" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.5-6.500L8 5.500Z" fill="currentColor"/></svg></button><button type="button" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+  <div class="top"><span class="name">The Tidewater</span><time></time></div>
+  <nav aria-label="Sections"><ul class="parts"><i></i></ul></nav>
+  <div class="story" aria-live="polite"></div>
+</div></div>
+<script type="module">
+const PARTS = [['Town', 'The gas lamps stay on Brick Row', 'The council counted the letters twice. Forty-one were for the old lamps and two were about parking.', 'pictures/city-5.webp', 'A cobbled lane between brick houses, with a gas lamp', 'Library open late from Tuesday', 'Who has the key to the bell tower'], ['Market', 'Leeks are early, carrots are late', 'A mild autumn did it. The stall by the steps opens at seven and sells out of leeks by ten.', 'pictures/work-4.webp', 'Crates of leeks, greens and carrots in the sun', 'Honey from the allotments, forty jars', 'Bring your own bag, says everyone'], ['Table', 'The last slice goes at nine', 'The café on the corner keeps one cake under glass all evening. We sat and watched who took it.', 'pictures/food-5.webp', 'Pastries under a glass cover on a dark counter', 'Soup for two, from one onion', 'A letter in defence of cold toast'], ['Weather', 'Fog until noon, then guess', 'The bridge will be there, even if you cannot see it. Ferries run at half speed and sound the horn.', 'pictures/place-20.webp', 'A bridge half gone in white fog', 'First frost by the weekend', 'Low tide at 14:50, good for the steps'], ['Sport', 'Nine by bicycle, one on foot', 'The hill race had ten starters and nine chains. The tenth walked, waved, and was cheered the most.', 'pictures/made-8.webp', 'A black city bicycle against a white wall', 'Swimmers want the lane lines back', 'Chess moves to the back room']];
+const WIRE = [['Ferry back on Thursday, first boat at 6:20', 0], ['Fog on the water until noon', 3], ['Market moves one street north this Saturday', 1], ['Hill race: the walker finishes after all', 4], ['Corner café bakes twice on Sundays', 2]];
+for (const s of document.querySelectorAll('.c-nav-news')) {
+  const $ = (q) => s.querySelector(q), wire = $('.wire'), drum = $('.drum'), ul = $('.parts'), story = $('.story'), [back, stop, next] = s.querySelectorAll('.turn button'), n = WIRE.length, d = new Date(); let at = 0, still = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = false, first = true;
+  $('time').innerHTML = `${d.toLocaleDateString('en-GB', { weekday: 'long' })} <span>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>`; $('time').dateTime = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`;
+  drum.innerHTML = WIRE.map(([t]) => `<a href="#/wire" style="--r:1">${t}</a>`).join(''); const lines = [...drum.children];
+  ul.insertAdjacentHTML('beforeend', PARTS.map(([p], i) => `<li><a href="#/${p.toLowerCase()}">${p}<span>p. ${i * 2 + 2}</span></a></li>`).join('')); const links = [...ul.querySelectorAll('a')];
+  const go = (i) => { const [, h, t, p, alt, ...also] = PARTS[i]; ul.style.setProperty('--at', i); links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); story.innerHTML = `<img src="${p}" alt="${alt}"><div><h2>${h}</h2><p>${t}</p><ul class="also">${also.map((l) => `<li>${l}</li>`).join('')}</ul></div>`; story.classList.toggle('new', !first); first = false; };
+  /* The one leaving turns away over the top, the next comes up from under. Backwards the other way. */
+  const roll = (by) => { const old = lines[at]; at = (at + by + n) % n; const now = lines[at]; if (by) { now.classList.add('cut'); now.style.setProperty('--r', by > 0 ? -1 : 1); void now.offsetWidth; now.classList.remove('cut'); old.style.setProperty('--r', by > 0 ? 1 : -1); } now.style.setProperty('--r', 0); lines.forEach((a) => a.classList.toggle('on', a === now)); $('.wire>b').textContent = `${at + 1} of ${n}`; };
+  const hold = (on) => { still = on; wire.classList.toggle('still', on); stop.ariaLabel = on ? 'Let the headlines run' : 'Stop the headlines'; };
+  lines.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); go(WIRE[i][1]); }; }); links.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); go(i); }; });
+  back.onclick = () => { hold(true); roll(-1); }; next.onclick = () => { hold(true); roll(1); }; stop.onclick = () => { hold(!still); if (!still) roll(1); };
+  drum.onpointerenter = (e) => { wait = e.pointerType === 'mouse'; }; drum.onpointerleave = () => { wait = false; };
+  setInterval(() => { if (!still && !wait && !document.hidden && !drum.contains(document.activeElement)) roll(1); }, 5000); go(0); roll(0); hold(still);
+}
+</script>

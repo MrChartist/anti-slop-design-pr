@@ -1,0 +1,66 @@
+<!--
+id: nav-buy
+title: Checkout bar that always says what comes next
+use: paying for something on a phone in three or four short steps
+not: a form of ten fields; the bar cannot make that short
+motion: the steps slide sideways under the bar, 420ms; the total rolls to its new sum and the last dash fills
+keys: Tab and the arrows work the choices, Enter on the main button goes on; with nothing chosen it takes you to what is missing
+picture: the thing being bought, wide, calm above it
+-->
+<style>
+.c-nav-buy{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(180deg,oklch(from var(--accent) .82 .045 20),oklch(from var(--accent) .74 .06 12))}
+.c-nav-buy .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-buy svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-buy .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-buy .air{display:none}}
+.c-nav-buy .shot{position:absolute;inset:0 0 auto;width:100%;height:286px;object-fit:cover;object-position:50% 80%}
+.c-nav-buy .steps{position:absolute;inset:286px 0 112px;overflow:hidden}
+.c-nav-buy .line{display:flex;height:100%;translate:calc(var(--at,0)*-100%) 0;transition:translate .42s var(--spring)}
+.c-nav-buy section{flex:0 0 100%;box-sizing:border-box;padding:22px 22px 0;visibility:hidden;transition:visibility 0s .42s}.c-nav-buy section.now{visibility:visible;transition-delay:0s}
+.c-nav-buy h2{margin:0 0 14px;font:var(--display-weight) 2.1rem/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-nav-buy h2:focus{outline:0}
+.c-nav-buy fieldset{margin:0;padding:0;border:0;min-width:0}
+.c-nav-buy .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.c-nav-buy label{position:relative;display:grid;align-items:center;cursor:pointer;font-weight:600;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--soft);box-shadow:var(--soft-edge);transition:box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.c-nav-buy label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.c-nav-buy .sizes label{height:52px;place-items:center;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-nav-buy label:has(:checked){box-shadow:var(--soft-edge),inset 0 0 0 2.500px var(--accent)}.c-nav-buy label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.c-nav-buy .ways{display:grid;gap:9px}.c-nav-buy .ways label{grid-template-columns:1fr auto;height:62px;padding:0 18px;line-height:1.3}.c-nav-buy .ways small{display:block;font-size:.9375rem;font-weight:500;color:var(--muted)}
+.c-nav-buy .many{display:flex;align-items:center;gap:4px;margin-top:16px;font-weight:600}.c-nav-buy .many span{flex:1}.c-nav-buy .many output{min-width:1.6em;text-align:center;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.c-nav-buy .many button,.c-nav-buy .back{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:min(var(--radius-control),50%);background:var(--soft);box-shadow:var(--soft-edge);color:inherit;cursor:pointer}.c-nav-buy :is(.many button,.back):active{box-shadow:var(--soft-down)}.c-nav-buy .many button:disabled{opacity:.4}
+.c-nav-buy .sum{margin:14px 0 0;color:var(--muted);font-weight:550;text-wrap:pretty}
+.c-nav-buy nav{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:14px;height:112px;box-sizing:border-box;padding:0 16px 8px;background:var(--surface);box-shadow:0 -1px 0 color-mix(in oklab,var(--ink) 9%,transparent),0 -20px 40px -18px rgb(0 0 0/.22)}
+.c-nav-buy .back{width:52px;height:52px;transition:scale .35s var(--spring),opacity .2s,margin .42s var(--spring)}.c-nav-buy .back[hidden]{display:grid;visibility:hidden;opacity:0;scale:.5;margin-right:-66px}
+.c-nav-buy .where{margin:0;min-width:58px;font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-nav-buy .where i{display:flex;gap:4px;margin-top:7px}.c-nav-buy .where b{flex:1;height:5px;border-radius:5px;background:color-mix(in oklab,var(--ink) 16%,transparent);overflow:hidden}.c-nav-buy .where b::after{content:"";display:block;height:100%;border-radius:5px;background:var(--accent);translate:-101% 0;transition:translate .4s var(--ease-out)}.c-nav-buy .where .did::after{translate:0 0}
+.c-nav-buy .main{display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden;height:64px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--hot);box-shadow:var(--hot-edge);color:var(--hot-ink);font:600 1.0625rem var(--font-body);white-space:nowrap;cursor:pointer}.c-nav-buy .main:active{box-shadow:var(--dim-down)}
+.c-nav-buy .main .t{margin-left:auto;font:var(--display-weight) 1.375rem/1 var(--font-display);font-variant-numeric:tabular-nums}.c-nav-buy .main .t:empty{display:none}
+.c-nav-buy :is(button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (forced-colors:active){.c-nav-buy label:has(:checked){outline:3px solid Highlight}.c-nav-buy .where .did{background:Highlight;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-nav-buy :is(.line,section,label,.back,.where b)::after,.c-nav-buy :is(.line,section,label,.back){transition:none}}
+</style>
+<div class="c-nav-buy"><form class="phone"><img class="shot" src="pictures/made-4.webp" alt="White canvas shoes on a table">
+  <div class="steps"><div class="line">
+    <section><h2 tabindex="-1">Which size?</h2><fieldset class="sizes"><legend hidden>Size</legend></fieldset><div class="many"><span>Pairs, €84 each</span><button type="button" aria-label="One pair fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output>1</output><button type="button" aria-label="One pair more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div></section>
+    <section><h2 tabindex="-1">How does it come?</h2><fieldset class="ways"><label><span>By post<small>Three days</small></span>€4<input type="radio" name="nav-buy-way" value="4" checked></label><label><span>By bicycle<small>Tomorrow before ten</small></span>€9<input type="radio" name="nav-buy-way" value="9"></label><label><span>You fetch it<small>Mill Street, until six</small></span>Free<input type="radio" name="nav-buy-way" value="0"></label></fieldset></section>
+    <section><h2 tabindex="-1">How do you pay?</h2><fieldset class="ways"><label><span>Card<small>The one ending 4417</small></span><input type="radio" name="nav-buy-pay" value="now" checked></label><label><span>Later<small>One bill, in thirty days</small></span><input type="radio" name="nav-buy-pay" value="later"></label></fieldset><p class="sum"></p></section>
+    <section><h2 tabindex="-1">They are yours</h2><p class="sum end"></p></section></div></div>
+  <nav aria-label="Checkout"><button class="back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><p class="where" role="status"><span></span><i aria-hidden="true"><b></b><b></b><b></b></i></p><button class="main" type="submit"><span class="w"></span><span class="t"></span></button></nav></form></div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-buy')) {
+  const $ = (q) => s.querySelector(q), form = $('form'), secs = [...s.querySelectorAll('section')], [less, more] = s.querySelectorAll('.many button'), calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, n = 1, shown = '';
+  $('.sizes').insertAdjacentHTML('beforeend', [38, 39, 40, 41, 42, 43, 44, 45].map((z) => `<label>${z}<input type="radio" name="nav-buy-size" value="${z}"></label>`).join(''));
+  const pick = (k) => form.querySelector(`[name=nav-buy-${k}]:checked`)?.value, euro = (x) => `€${x}`;
+  const draw = () => {
+    const size = pick('size'), way = +pick('way'), pay = pick('pay'), total = n * 84 + (at ? way : 0), t = at === 3 || !size ? '' : euro(total);
+    $('.main .w').textContent = at === 3 ? 'Buy another pair' : !size ? 'Choose a size' : ['Next', 'Next', pay === 'now' ? 'Pay' : 'Order'][at];
+    if (t !== shown) { const e = $('.main .t'); e.textContent = t; if (t && shown && !calm()) e.animate([{ translate: `0 ${parseInt(t.slice(1)) > parseInt(shown.slice(1)) ? 26 : -26}px`, opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.3,1.4,.5,1)' }); shown = t; }
+    $('.line').style.setProperty('--at', at); secs.forEach((x, i) => { x.classList.toggle('now', i === at); x.inert = i !== at; }); $('.back').hidden = at === 0 || at === 3; $('.where span').textContent = at === 3 ? 'Done' : `${at + 1} of 3`; s.querySelectorAll('.where b').forEach((b, i) => b.classList.toggle('did', i <= at));
+    $('.many output').textContent = n; less.disabled = n < 2; more.disabled = n > 4; const what = `${n === 1 ? 'One pair' : `${n} pairs`}, size ${size}`, how = way === 4 ? 'by post' : way === 9 ? 'by bicycle' : 'to fetch';
+    $('.sum').textContent = `${what}, ${how}. ${euro(n * 84)}${way ? ` and ${euro(way)} to bring` : ', nothing to bring'}.`; $('.end').textContent = `${what}. ${way === 4 ? 'With you in three days.' : way === 9 ? 'With you tomorrow before ten.' : 'Waiting in Mill Street until six.'} ${euro(n * 84 + way)} ${pay === 'now' ? 'paid.' : 'to pay in thirty days.'}`;
+  };
+  const go = (i) => { at = i; draw(); secs[i].querySelector('h2').focus({ preventScroll: true }); };
+  form.addEventListener('change', draw); less.addEventListener('click', () => { n--; draw(); if (less.disabled) more.focus(); }); more.addEventListener('click', () => { n++; draw(); if (more.disabled) less.focus(); });
+  $('.back').addEventListener('click', () => go(at - 1));
+  form.addEventListener('submit', (e) => { e.preventDefault(); if (at === 3) { form.reset(); n = 1; shown = ''; return go(0); } if (!pick('size')) { if (!calm()) $('.sizes').animate([{ translate: '0' }, { translate: '-7px' }, { translate: '6px' }, { translate: '0' }], { duration: 260 }); return $('.sizes input').focus({ preventScroll: true }); } go(at + 1); });
+  draw();
+}
+</script>

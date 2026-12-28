@@ -1,0 +1,70 @@
+<!--
+id: nav-folder
+title: Folder tabs in four colours
+use: one job kept in four or five parts that people flick between: a house move, a patient, a wedding, a client
+not: pages that should each have an address of their own, or more tabs than fit on a phone in one row
+motion: the chosen sheet comes up out of the folder on a spring, 420ms, and its tab stands taller than the rest
+keys: Tab goes to the chosen tab, arrows, Home and End change it, Tab again goes into the sheet
+picture: a desk from above; and your own on the sheets
+-->
+<style>
+.c-nav-folder{--r:26px;--ta:66px;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:37rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;font-family:var(--font-body)}
+.c-nav-folder>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:80% 50%;scale:1.12}
+/* Four papers of one weight: the accent, turned round the wheel. The ink is each paper gone nearly black. */
+.c-nav-folder .folder{position:absolute;inset:clamp(18px,4cqi,44px) clamp(10px,5cqi,60px) 0;filter:drop-shadow(0 26px 34px rgb(0 0 0/.34)) drop-shadow(0 2px 3px rgb(0 0 0/.2))}
+.c-nav-folder :is(.p1,.p2,.p3,.p4){--ink:oklch(from var(--p) .24 .05 h);--soft-ink:oklch(from var(--p) .39 .06 h)}
+.c-nav-folder .p1{--p:oklch(from var(--accent) .88 .085 calc(h + 192))}.c-nav-folder .p2{--p:oklch(from var(--accent) .83 .085 calc(h + 134))}.c-nav-folder .p3{--p:oklch(from var(--accent) .86 .075 calc(h - 88))}.c-nav-folder .p4{--p:oklch(from var(--accent) .84 .07 h)}
+.c-nav-folder .tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:var(--ta);padding:0 calc(var(--r)*2 + 5px)}
+.c-nav-folder .tabs button{all:unset;box-sizing:border-box;position:relative;z-index:var(--z,1);height:calc(var(--ta) + 8px);display:grid;place-items:start center;padding-top:19px;margin:0 -7px;border-radius:var(--r) var(--r) 0 0;color:var(--ink);background:linear-gradient(rgb(255 255 255/.34),#0000 26px),linear-gradient(#0000 40%,rgb(0 0 0/.13)),var(--p);box-shadow:inset 0 1px .5px rgb(255 255 255/.8);font:var(--display-weight) 1.5rem/1.2 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);translate:0 9px;cursor:pointer;transition:translate .42s var(--spring);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-nav-folder .tabs button::before,.c-nav-folder .tabs button::after{content:"";position:absolute;bottom:8px;width:var(--r);height:var(--r)}
+.c-nav-folder .tabs button::before{right:100%;background:radial-gradient(circle at 0 0,#0000 calc(var(--r) - .5px),var(--p) var(--r))}
+.c-nav-folder .tabs button::after{left:100%;background:radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .5px),var(--p) var(--r))}
+.c-nav-folder .tabs [aria-selected=true]{--z:9;translate:0 0;background:linear-gradient(rgb(255 255 255/.4),#0000 26px),var(--p)}
+.c-nav-folder .tabs [aria-selected=false]::before,.c-nav-folder .tabs [aria-selected=false]::after{opacity:0}
+.c-nav-folder .tabs span{transition:scale .42s var(--spring)}.c-nav-folder .tabs [aria-selected=true] span{scale:1.1}
+.c-nav-folder .tabs :focus-visible span{outline:3px solid var(--ink);outline-offset:6px;border-radius:8px}
+.c-nav-folder .sheet{color:var(--ink);position:absolute;inset:var(--ta) 0 0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,5cqi,60px);padding:clamp(22px,4.6cqi,52px);border-radius:var(--r) var(--r) 0 0;background:linear-gradient(#0000 30%,rgb(0 0 0/.07)),var(--p)}
+.c-nav-folder .sheet[hidden]{display:none}
+.c-nav-folder .sheet:focus-visible{outline:3px solid var(--ink);outline-offset:-8px}
+.c-nav-folder h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.6cqi,4.6rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-folder .sheet p{margin:16px 0 0;max-width:34ch;font-size:1.0625rem;font-weight:500;color:var(--soft-ink);text-wrap:pretty}
+.c-nav-folder .print{align-self:start;justify-self:center;width:min(100%,29rem);margin:0;padding:10px 10px 0;background:#fff;color:#000;rotate:2.2deg;box-shadow:0 1px 2px rgb(0 0 0/.24),0 22px 34px -16px rgb(0 0 0/.5);font-weight:500}
+.c-nav-folder .print img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.c-nav-folder .print figcaption{padding:11px 4px 14px;font-size:.9375rem}
+.c-nav-folder ul{list-style:none;margin:0;padding:0;align-self:start}
+.c-nav-folder li{border-bottom:1.5px solid color-mix(in oklab,var(--ink) 20%,transparent)}
+.c-nav-folder li,.c-nav-folder label{display:flex;align-items:center;gap:14px;min-height:74px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}
+.c-nav-folder li>:last-child:not(label){margin-left:auto;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.c-nav-folder label{flex:1;cursor:pointer;-webkit-tap-highlight-color:transparent}.c-nav-folder label b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.c-nav-folder input{appearance:none;flex:none;width:28px;height:28px;margin:0;border-radius:9px;background:rgb(255 255 255/.5);box-shadow:inset 0 1px 3px rgb(0 0 0/.3),0 1px 0 rgb(255 255 255/.6);display:grid;place-items:center;cursor:pointer}
+.c-nav-folder input::after{content:"";width:7px;height:13px;margin-top:-3px;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg;scale:0;transition:scale .35s var(--spring)}
+.c-nav-folder input:checked{background:var(--ink);box-shadow:none}.c-nav-folder input:checked::after{scale:1}.c-nav-folder input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-nav-folder .left{font-variant-numeric:tabular-nums}
+@media (hover:hover){.c-nav-folder .tabs [aria-selected=false]:hover{translate:0 4px}}
+@container (max-width:44rem){.c-nav-folder .sheet{color:var(--ink);grid-template-columns:minmax(0,1fr);align-content:start;gap:24px}.c-nav-folder .print{width:min(100%,19rem)}}
+@container (max-width:36rem){.c-nav-folder .folder{--r:17px}.c-nav-folder .tabs button{font-size:1.1875rem;padding-top:21px;margin:0 -4px}.c-nav-folder li,.c-nav-folder label{min-height:54px}}
+@media (forced-colors:active){.c-nav-folder .tabs button{border:1px solid ButtonText}.c-nav-folder .tabs [aria-selected=true]{background:Highlight;color:HighlightText}.c-nav-folder input{appearance:auto}}
+@media (prefers-reduced-motion:reduce){.c-nav-folder .tabs button,.c-nav-folder .tabs span,.c-nav-folder input::after{transition:none}}
+</style>
+<div class="c-nav-folder"><img src="pictures/work-3.webp" alt="">
+  <div class="folder">
+    <div class="tabs" role="tablist" aria-label="14 Quay Lane"><button class="p1" type="button" role="tab" id="nav-folder-t1" aria-controls="nav-folder-1" aria-selected="true"><span>Plan</span></button><button class="p2" type="button" role="tab" id="nav-folder-t2" aria-controls="nav-folder-2" aria-selected="false" tabindex="-1"><span>Costs</span></button><button class="p3" type="button" role="tab" id="nav-folder-t3" aria-controls="nav-folder-3" aria-selected="false" tabindex="-1"><span>Post</span></button><button class="p4" type="button" role="tab" id="nav-folder-t4" aria-controls="nav-folder-4" aria-selected="false" tabindex="-1"><span>Keys</span></button></div>
+    <section class="sheet p1" id="nav-folder-1" role="tabpanel" aria-labelledby="nav-folder-t1" tabindex="0"><div><h2>The sink goes under the window</h2><p>14 Quay Lane, kitchen. The wall comes down on Monday, so nothing on the shelves by Sunday night.</p></div><figure class="print"><img src="pictures/room-4.webp" alt="A white kitchen with the sink under a bay window"><figcaption>What we are after. The tap stays black.</figcaption></figure></section>
+    <section class="sheet p2" id="nav-folder-2" role="tabpanel" aria-labelledby="nav-folder-t2" tabindex="0" hidden><div><h2 class="left" role="status"></h2><p>Tick what has been paid and the sum above follows.</p></div><ul><li><label><input type="checkbox" data-sum="6400" checked>Builder<b>€6,400</b></label></li><li><label><input type="checkbox" data-sum="1150">Window<b>€1,150</b></label></li><li><label><input type="checkbox" data-sum="2280">Floor, laid<b>€2,280</b></label></li><li><label><input type="checkbox" data-sum="340">Paint<b>€340</b></label></li></ul></section>
+    <section class="sheet p3" id="nav-folder-3" role="tabpanel" aria-labelledby="nav-folder-t3" tabindex="0" hidden><div><h2>The neighbour said yes</h2><p>In writing, on the third. The skip can stand on her side until Friday.</p></div><ul><li><span>Number 16, about the skip</span><span>3 May</span></li><li><span>The council, no permit needed</span><span>28 Apr</span></li><li><span>Gas, the meter moves for free</span><span>22 Apr</span></li><li><span>The architect, last drawing</span><span>19 Apr</span></li></ul></section>
+    <section class="sheet p4" id="nav-folder-4" role="tabpanel" aria-labelledby="nav-folder-t4" tabindex="0" hidden><div><h2>Three out, one on the hook</h2><p>The blue door sticks. Lift it as you turn.</p></div><figure class="print"><img src="pictures/city-5.webp" alt="A cobbled lane between red brick houses with a gas lamp"><figcaption>Fourth door on the left, after the lamp.</figcaption></figure></section>
+  </div></div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-folder')) {
+  const tabs = [...s.querySelectorAll('[role=tab]')], sheets = [...s.querySelectorAll('.sheet')], left = s.querySelector('.left'), sums = [...s.querySelectorAll('[data-sum]')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let now = 0;
+  const go = (i, focus) => {
+    const was = now; now = i; tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; t.style.setProperty('--z', k === i ? 9 : 4 - Math.abs(k - i)); }); sheets.forEach((e, k) => { e.hidden = k !== i; });
+    if (focus) tabs[i].focus(); if (was === i || calm.matches) return;
+    /* The old colour stays a moment underneath, so the new sheet is seen to come up over it. */
+    const o = sheets[was]; o.hidden = false; o.style.zIndex = 2; o.inert = true; sheets[i].animate([{ transform: 'translateY(64px)' }, { transform: 'none' }], { duration: 420, easing: getComputedStyle(s).getPropertyValue('--spring') || 'ease-out' }).finished.then(() => { o.style.zIndex = ''; o.inert = false; o.hidden = sheets.indexOf(o) !== now; }, () => {});
+  };
+  tabs.forEach((t, i) => { t.onclick = () => go(i); });
+  s.querySelector('.tabs').addEventListener('keydown', (e) => { const n = { ArrowRight: (now + 1) % 4, ArrowLeft: (now + 3) % 4, Home: 0, End: 3 }[e.key]; if (n !== undefined) { e.preventDefault(); go(n, true); } });
+  const add = () => { const n = sums.reduce((t, c) => t + (c.checked ? 0 : +c.dataset.sum), 0); left.textContent = n ? `€${n.toLocaleString('en')} still to pay` : 'All of it is paid'; };
+  for (const c of sums) c.onchange = add; add(); go(0);
+}
+</script>

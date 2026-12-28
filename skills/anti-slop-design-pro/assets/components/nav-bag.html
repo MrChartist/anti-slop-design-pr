@@ -1,0 +1,97 @@
+<!--
+id: nav-bag
+title: A bar that is also the bag
+use: a small shop where people put a few things together and like to see them: one maker, one shelf, a museum shop
+not: a supermarket with forty lines, which needs a page of its own
+motion: the thing flies into the bag in 620ms on a curve, the count turns, and the bar opens downwards on a spring to show it
+keys: Enter adds, opens and shuts; Tab goes through the things in the bag; Escape shuts it and goes back to the bag
+picture: your own, wide, one thing on each, with quiet space above it
+-->
+<style>
+.c-nav-bag{--row:76px;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;font-family:var(--font-body)}
+.c-nav-bag .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.c-nav-bag .near{transform:scale(1.5);transform-origin:28% 5%}
+.c-nav-bag .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.62),#0000 64%);opacity:0;transition:opacity .4s}.c-nav-bag.dim .view::after{opacity:1}
+.c-nav-bag .bar{position:absolute;z-index:3;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto;height:var(--row);overflow:clip;border-radius:min(var(--radius-control),38px);color:var(--ink);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transition:height .5s var(--spring)}
+.c-nav-bag .bar.open{height:var(--h)}
+.c-nav-bag .top{display:flex;align-items:center;height:var(--row);padding:9px}
+.c-nav-bag button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-nav-bag .name{padding:0 26px 0 20px;font:max(var(--display-weight),560) 1.5rem/1 var(--font-display);letter-spacing:var(--display-tracking);white-space:nowrap}
+.c-nav-bag .to{position:relative;display:flex}
+.c-nav-bag .to button{position:relative;display:grid;place-items:center;height:58px;padding:0 20px;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}
+.c-nav-bag .to i{position:absolute;inset:0 auto 0 0;width:calc(var(--w,60)*1px);translate:calc(var(--x,0)*1px) 0;border-radius:min(var(--radius-control),99px);background:color-mix(in oklab,var(--ink) 9%,transparent);transition:translate .42s var(--spring),width .42s var(--spring)}
+.c-nav-bag .bag{display:flex;align-items:center;gap:12px;height:58px;margin-left:auto;padding:0 24px 0 18px;border-radius:min(var(--radius-control),99px);background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-nav-bag svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-bag .many{position:relative;display:grid;width:32px;height:34px;place-items:center;padding-top:8px;font-size:.9375rem;line-height:1}.c-nav-bag .many svg{position:absolute;inset:0;width:32px;height:34px;stroke-width:1.5}
+.c-nav-bag .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,17rem);gap:clamp(16px,3cqi,34px);padding:6px 14px 14px;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}.c-nav-bag .open .in{visibility:visible;opacity:1;transition:opacity .25s .08s}
+.c-nav-bag ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.500rem,1fr));gap:10px;list-style:none;margin:0;padding:0;align-content:start}
+.c-nav-bag li{display:grid;gap:12px;align-content:start}
+.c-nav-bag li img{width:100%;height:9.500rem;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-bag li>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:0 4px}
+.c-nav-bag li b{font-weight:600;letter-spacing:-.01em}.c-nav-bag li small{font-size:.9375rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.c-nav-bag .step{grid-column:1/-1;margin-top:10px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-nav-bag .step button{display:grid;place-items:center;height:44px}.c-nav-bag .step svg{width:18px}
+.c-nav-bag .sum{display:grid;align-content:end;gap:14px;padding:0 0 0 4px}
+.c-nav-bag .sum p{margin:0;font-weight:500;color:var(--muted)}.c-nav-bag .sum output{display:block;color:var(--ink);font:var(--display-weight) 3.250rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums;margin-top:6px}
+.c-nav-bag .pay{display:grid;place-items:center;min-height:58px;border-radius:min(var(--radius-control),99px);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font-weight:600;font-size:1.0625rem;transition:scale .35s var(--spring)}
+.c-nav-bag .void{margin:0;padding:14px 8px 20px;font:var(--display-weight) 1.75rem/1.1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-nav-bag .text{position:absolute;z-index:1;inset:calc(var(--row) + clamp(28px,5.5cqi,62px)) clamp(20px,4.6cqi,50px) auto;color:rgb(0 0 0/.9);transition:color .4s}
+.c-nav-bag.dim .text{color:#fff}
+.c-nav-bag h2{margin:0;max-width:15ch;font:var(--display-weight) clamp(2.7rem,8cqi,5.500rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-bag .text p{margin:14px 0 0;font-size:1.0625rem;font-weight:500}
+.c-nav-bag .add{position:absolute;z-index:1;left:clamp(16px,4.6cqi,50px);bottom:clamp(20px,4cqi,44px);display:flex;align-items:center;gap:12px;min-height:60px;padding:0 28px 0 22px;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.08),0 0 0 .5px rgb(0 0 0/.14),0 2px 4px rgb(0 0 0/.12),0 18px 30px -12px rgb(0 0 0/.42);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;transition:scale .35s var(--spring)}
+.c-nav-bag :is(.add,.pay,.bag):active{scale:.96}.c-nav-bag .bag{transition:scale .35s var(--spring)}
+.c-nav-bag .fly{position:absolute;z-index:4;left:0;top:0;width:150px;height:150px;pointer-events:none}.c-nav-bag .fly img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 5px #fff,0 24px 40px -12px rgb(0 0 0/.5)}
+.c-nav-bag button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.c-nav-bag :is(.to,.step) button:focus-visible{outline-color:var(--ink);outline-offset:-4px;border-radius:99px}
+.c-nav-bag .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:52rem){.c-nav-bag .name{padding-right:14px}.c-nav-bag .to button{padding:0 13px}}
+@container (max-width:44rem){.c-nav-bag{--row:72px}.c-nav-bag .near{transform:none}.c-nav-bag .bar{inset:auto 10px 10px}.c-nav-bag .bar>*{position:absolute;left:0;right:0}.c-nav-bag .top{bottom:0;height:72px;padding:8px}.c-nav-bag .in{bottom:72px;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 16px 6px}.c-nav-bag .name{display:none}.c-nav-bag .to button{height:56px;padding:0 11px;font-size:1rem}.c-nav-bag .bag{height:56px;padding:0 14px}.c-nav-bag .bag .cost{display:none}
+.c-nav-bag ul{grid-template-columns:minmax(0,1fr)}.c-nav-bag li{grid-template-columns:64px minmax(0,1fr);align-items:center}.c-nav-bag .step{grid-row:1/3;grid-column:2;margin:0;grid-template-columns:44px 1.2em 44px}.c-nav-bag li small{grid-row:2}.c-nav-bag li img{width:64px;height:64px;border-radius:var(--r-s)}.c-nav-bag .sum{grid-template-columns:auto minmax(0,1fr);align-items:end;gap:18px}.c-nav-bag .sum output{font-size:2.125rem}.c-nav-bag .text{top:34px}.c-nav-bag .add{bottom:98px}}
+@media (forced-colors:active){.c-nav-bag .bar,.c-nav-bag :is(.add,.bag,.pay,.step){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-bag *{transition:none!important}}
+</style>
+<div class="c-nav-bag"><div class="view"></div>
+  <nav class="bar" aria-label="Shop"><div class="top"><span class="name">Four Things</span><div class="to"><i></i></div><button class="bag" type="button" aria-expanded="false"><span class="many"><svg viewBox="0 0 32 34" aria-hidden="true"><path d="M4.500 10.500h23l1.500 20.500H3zM11 14V8a5 5 0 0 1 10 0v6"/></svg><b></b></span><span class="cost"></span></button></div><div class="in"><ul></ul><div class="sum"><p>In all<output></output></p><button class="pay" type="button">Pay</button></div></div></nav>
+  <div class="text"><h2></h2><p></p></div><button class="add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg><span></span></button><p class="sr" role="status"></p>
+</div>
+<script type="module">
+const SHELF = [
+  { word: 'Walk', name: 'Canvas shoes', price: 85, h: 'White for a week', p: 'Canvas, rubber and a few hundred stones.', src: 'pictures/made-4.webp', alt: 'A pair of white canvas shoes against a pale wall' },
+  { word: 'Hear', name: 'Headphones', price: 190, h: 'The quiet comes with it', p: 'Thirty hours, and a cable for the thirty-first.', src: 'pictures/made-1.webp', alt: 'Black headphones standing on pure white' },
+  { word: 'Look', name: 'Small camera', price: 310, h: 'No screen on the back', p: 'You will see on Thursday what you saw on Sunday.', src: 'pictures/made-2.webp', alt: 'A small old camera with its strap on dark planks', dim: true, near: true },
+  { word: 'Sit', name: 'Oak chair', price: 420, h: 'It weighs less than a cat', p: 'Oiled oak, paper cord, eleven weeks.', src: 'pictures/made-5.webp', alt: 'One wooden chair alone by a pale wall' },
+];
+for (const s of document.querySelectorAll('.c-nav-bag')) {
+  const $ = (q) => s.querySelector(q), bar = $('.bar'), inn = $('.in'), bag = $('.bag'), view = $('.view'), to = $('.to'), ul = $('ul'), add = $('.add'), say = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), have = new Map([[1, 1]]), euro = (n) => `€${n.toLocaleString('en')}`; let now = 0;
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  to.insertAdjacentHTML('beforeend', SHELF.map((t) => `<button type="button">${t.word}</button>`).join('')); const tabs = [...to.querySelectorAll('button')];
+  const fit = () => bar.style.setProperty('--h', `${$('.top').offsetHeight + inn.offsetHeight}px`);
+  const sum = () => {
+    let n = 0, all = 0; for (const [i, k] of have) { n += k; all += k * SHELF[i].price; } $('.many b').textContent = n; $('.cost').textContent = n ? euro(all) : 'Empty'; $('output').textContent = euro(all); $('.sum').hidden = !n; $('.pay').textContent = `Pay ${euro(all)}`;
+    bag.setAttribute('aria-label', `Bag, ${n} ${n === 1 ? 'thing' : 'things'}, ${euro(all)}`); return `${n} in the bag, ${euro(all)}`;
+  };
+  const list = () => { ul.innerHTML = have.size ? [...have].map(([i, k]) => { const t = SHELF[i]; return `<li data-i="${i}"><img src="${t.src}" alt=""><div><b>${t.name}</b><small>${euro(t.price * k)}</small><span class="step"><button type="button" data-by="-1" aria-label="One fewer: ${t.name}">${icon('M6 12h12')}</button><span>${k}</span><button type="button" data-by="1" aria-label="One more: ${t.name}">${icon('M6 12h12M12 6v12')}</button></span></div></li>`; }).join('') : '<li class="void" style="grid-column:1/-1">Nothing in it yet.</li>'; const line = sum(); fit(); return line; };
+  const set = (on, back) => { bar.classList.toggle('open', on); bag.setAttribute('aria-expanded', on); inn.inert = !on; fit(); if (back) bag.focus(); };
+  const go = (i, first) => {
+    now = i; const t = SHELF[i], n = new Image(); tabs.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); to.style.setProperty('--x', tabs[i].offsetLeft); to.style.setProperty('--w', tabs[i].offsetWidth);
+    n.src = t.src; n.alt = t.alt; if (t.near) n.className = 'near'; view.append(n); const end = () => { while (view.contains(n) && view.firstElementChild !== n) view.firstElementChild.remove(); }; s.classList.toggle('dim', !!t.dim); $('h2').textContent = t.h; $('.text p').textContent = t.p; add.lastElementChild.textContent = `Add for ${euro(t.price)}`;
+    if (first || calm.matches) end(); else n.animate([{ opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1 }], { duration: 480, easing: 'cubic-bezier(.23,1,.32,1)' }).finished.then(end, () => {});
+  };
+  tabs.forEach((b, i) => { b.onclick = () => { if (i !== now) go(i); set(false); }; });
+  bag.onclick = () => set(!bar.classList.contains('open'));
+  add.onclick = async () => {
+    const i = now, t = SHELF[i];
+    if (!calm.matches) { /* across and up are two movements with two curves: together they make the arc of a throw */
+      const S = s.getBoundingClientRect(), a = add.getBoundingClientRect(), b = $('.many').getBoundingClientRect(), f = document.createElement('div'), im = new Image(); f.className = 'fly'; im.src = t.src; im.alt = ''; f.append(im); s.append(f);
+      const x0 = S.width * .5 - 75, y0 = S.height * .52 - 75, x1 = b.left - S.left + b.width / 2 - 75, y1 = b.top - S.top + b.height / 2 - 75, o = { duration: 620, fill: 'forwards' };
+      f.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { ...o, easing: 'cubic-bezier(.5,0,.7,.6)' }); const up = im.animate([{ transform: `translateY(${y0}px) scale(.4)`, opacity: 0 }, { transform: `translateY(${y0 - 26}px) scale(1)`, opacity: 1, offset: .3, easing: 'cubic-bezier(.5,-.2,.7,.7)' }, { transform: `translateY(${y1}px) scale(.12)`, opacity: 1 }], { ...o, easing: 'cubic-bezier(.23,1,.32,1)' });
+      await up.finished.catch(() => {}); f.remove(); $('.many').animate([{ scale: 1 }, { scale: 1.35 }, { scale: 1 }], { duration: 360, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+    }
+    have.set(i, (have.get(i) || 0) + 1); say.textContent = `${t.name} added. ${list()}.`; set(true);
+  };
+  ul.addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (!b) return; const i = +b.closest('li').dataset.i, k = have.get(i) + +b.dataset.by, by = b.dataset.by; k ? have.set(i, k) : have.delete(i); say.textContent = list(); (ul.querySelector(`[data-i="${i}"] [data-by="${by}"]`) || ul.querySelector('[data-by]') || bag).focus({ preventScroll: true }); });
+  $('.pay').onclick = () => { say.textContent = `Next: where should it go? ${$('output').textContent} to pay.`; $('.pay').textContent = 'To the address'; };
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('open')) set(false, true); }); document.addEventListener('pointerdown', (e) => { if (bar.classList.contains('open') && !bar.contains(e.target) && !add.contains(e.target)) set(false); });
+  go(0, true); list(); set(false); const look = () => { to.style.setProperty('--x', tabs[now].offsetLeft); to.style.setProperty('--w', tabs[now].offsetWidth); fit(); }; new ResizeObserver(look).observe(s); document.fonts.ready.then(look);
+}
+</script>

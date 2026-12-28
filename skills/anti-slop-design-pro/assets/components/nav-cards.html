@@ -1,0 +1,54 @@
+<!--
+id: nav-cards
+title: A bar that unfolds into three tall cards
+use: a hotel, a farm, a small museum: three sides to one place, each with a few pages
+not: for one flat list of places, or for more than three or four groups
+motion: the cards stand up behind the bar one after another on a spring, 520ms with 60ms between; the one you point at stands a little taller
+keys: Enter or Space unfolds it and Tab goes from card to card; Escape folds it and gives the button back
+picture: your own, one for each card, tall
+-->
+<style>
+.c-nav-cards{container-type:inline-size;position:relative;isolation:isolate;height:40rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-cards .view img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .5s,scale 1.2s var(--ease-out),filter .4s}.c-nav-cards .view .on{opacity:1;scale:1}.c-nav-cards.open .view img{filter:blur(14px) brightness(.6)}
+.c-nav-cards .view::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgb(0 0 0/.72),rgb(0 0 0/.44) 26%,rgb(0 0 0/.04) 56%,rgb(0 0 0/.24))}
+.c-nav-cards .is{position:absolute;left:clamp(20px,4cqi,44px);top:clamp(24px,4cqi,44px);right:20px;transition:opacity .25s,translate .4s var(--ease-move)}.c-nav-cards.open .is{opacity:0;translate:0 -24px}
+.c-nav-cards h2{margin:0;font:var(--display-weight) clamp(2.75rem,8.6cqi,6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 34px rgb(0 0 0/.3)}
+.c-nav-cards .is p{margin:14px 0 0;max-width:27rem;font-weight:500;font-size:1.0625rem;line-height:1.45;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-nav-cards .bar{position:absolute;z-index:2;inset:auto 16px 16px;display:flex;align-items:center;gap:10px;height:76px;padding:0 11px 0 28px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--plate);color:var(--ink);box-shadow:var(--frost-edge),0 -14px 30px -10px rgb(0 0 0/.4)}
+.c-nav-cards .bar b{flex:1;font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:var(--display-tracking)}
+.c-nav-cards .bar :is(button,a){all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .3s var(--spring),box-shadow .2s}.c-nav-cards .bar :active{scale:.97}
+.c-nav-cards button{background:var(--soft)!important;box-shadow:var(--soft-edge)}.c-nav-cards .bar a{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-nav-cards svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.c-nav-cards svg{transition:rotate .42s var(--spring)}.c-nav-cards.open svg{rotate:90deg}
+.c-nav-cards .cards{position:absolute;z-index:1;inset:16px 16px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none;visibility:hidden;transition:visibility 0s .4s}.c-nav-cards.open .cards{visibility:visible;transition-delay:0s}
+.c-nav-cards .card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:end;padding:0 14px 56px;border-radius:var(--r-m) var(--r-m) 0 0;corner-shape:var(--corner);background:#000;transform-origin:50% 100%;transform:translateY(108%) rotate(calc((var(--i) - 1)*5deg));transition:transform .3s var(--ease-move) calc((2 - var(--i))*30ms);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),0 20px 50px -10px rgb(0 0 0/.7)}
+.c-nav-cards.open .card{transform:translateY(14px);transition:transform .56s var(--spring) calc(var(--i)*65ms)}
+.c-nav-cards .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.c-nav-cards .card::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 26%,rgb(0 0 0/.5) 52%,rgb(0 0 0/.84));box-shadow:inset 0 1.5px 1px -.5px rgb(255 255 255/.6);border-radius:inherit;corner-shape:inherit}
+.c-nav-cards .card>:not(img){position:relative;z-index:1}
+.c-nav-cards h3{margin:0 0 10px;padding:0 12px;font:var(--display-weight) clamp(1.75rem,4.4cqi,3rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-cards .card a{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:var(--r-s);corner-shape:var(--corner);color:#fff;text-decoration:none;font-weight:600;font-size:1.0625rem;-webkit-tap-highlight-color:transparent;transition:background-color .15s}.c-nav-cards .card [aria-current]{background:rgb(255 255 255/.2)}
+.c-nav-cards :is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}.c-nav-cards .card a:focus-visible{outline-color:#fff;outline-offset:-3px}
+@media (hover:hover){.c-nav-cards.open .card:hover{transform:translateY(0);transition:transform .4s var(--spring)}.c-nav-cards .card a:hover{background:rgb(255 255 255/.26)}.c-nav-cards button:hover{box-shadow:var(--soft-over)}}
+@container (max-width:36rem){.c-nav-cards .bar{inset:auto 10px 10px;height:70px;padding:0 8px 0 20px}.c-nav-cards .bar b{font-size:1.25rem}.c-nav-cards .bar :is(button,a){padding:0 16px}
+.c-nav-cards .cards{inset:10px 10px 56px;grid-template-columns:1fr;gap:0}.c-nav-cards .card{padding:18px 8px;justify-content:space-between;border-radius:var(--r-m) var(--r-m) 0 0;margin-bottom:-26px}.c-nav-cards .card:last-child{margin:0;padding-bottom:36px}.c-nav-cards .card div{display:flex;padding-bottom:14px}.c-nav-cards .card a{padding:0 11px;font-size:1rem}.c-nav-cards .card::after{background:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.16) 40%,rgb(0 0 0/.76))}.c-nav-cards .card img{object-position:50% 46%}}
+@media (forced-colors:active){.c-nav-cards :is(.bar,.card){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-cards *,.c-nav-cards.open .card:hover{transition:none!important}.c-nav-cards .view img{scale:1}}
+</style>
+<div class="c-nav-cards">
+  <div class="view"><img src="pictures/place-17.webp" alt=""><img src="pictures/room-3.webp" alt=""><img src="pictures/food-6.webp" alt=""><img src="pictures/green-1.webp" alt=""></div>
+  <div class="is"><h2>Over the pass</h2><p role="status">Nine rooms, one long table and the last petrol for forty miles.</p></div>
+  <nav aria-label="Main"><ul class="cards" id="nav-cards-all"></ul>
+    <div class="bar"><b>Glen Inn</b><button type="button" aria-expanded="false" aria-controls="nav-cards-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14M5 12h14M5 17.5h14"/></svg><span>Look inside</span></button><a href="#/stay">Book</a></div></nav>
+</div>
+<script type="module">
+const CARDS = [['Sleep', 'pictures/room-3.webp', [['Rooms', 'Lamps lit from four. The bed nearest the stairs is the warm one.'], ['The attic', 'Low beams, one window, no telephone signal at all.'], ['With a dog', 'Ground floor, a towel by the door and a bowl.']]], ['Eat', 'pictures/food-6.webp', [['Supper', 'One soup, one roast, one pie. We ring a bell at seven.'], ['Breakfast', 'From six for walkers, until ten for everyone else.'], ['Sundays', 'The table is full by noon. Ring on Friday.']]], ['Walk', 'pictures/green-1.webp', [['Pine loop', 'Two hours in the trees, dry even in rain.'], ['The ridge', 'Take the map and tell us when you mean to be back.'], ['Boots', 'Pairs to borrow, sizes 36 to 47, by the back door.']]]];
+for (const s of document.querySelectorAll('.c-nav-cards')) {
+  const $ = (q) => s.querySelector(q), key = $('button'), views = [...s.querySelectorAll('.view img')];
+  $('.cards').innerHTML = CARDS.map(([n, p, l], i) => `<li class="card" style="--i:${i}"><img src="${p}" alt=""><h3>${n}</h3><div>${l.map(([t]) => `<a href="#/${n.toLowerCase()}/${t.toLowerCase().replace(' ', '-')}">${t}</a>`).join('')}</div></li>`).join('');
+  const links = [...s.querySelectorAll('.card a')], all = CARDS.flatMap(([, , l], i) => l.map((x) => [...x, i + 1]));
+  const open = (on, back) => { s.classList.toggle('open', on); key.ariaExpanded = String(on); $('button span').textContent = on ? 'Fold away' : 'Look inside'; if (back) key.focus({ preventScroll: true }); };
+  key.onclick = () => open(!s.classList.contains('open'));
+  links.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); links.forEach((b) => b.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); $('h2').textContent = all[i][0]; $('.is p').textContent = all[i][1]; views.forEach((v, k) => v.classList.toggle('on', k === all[i][2])); open(false, true); }; });
+  $('.bar a').onclick = (e) => { e.preventDefault(); $('h2').textContent = 'Which nights?'; $('.is p').textContent = 'Ring 01632 960 177, or write. A person answers.'; open(false); };
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.classList.contains('open')) { e.preventDefault(); open(false, true); } }); s.addEventListener('pointerdown', (e) => { if (!e.target.closest('nav')) open(false); }); views[0].classList.add('on');
+}
+</script>

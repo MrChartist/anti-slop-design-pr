@@ -1,0 +1,74 @@
+<!--
+id: nav-split
+title: Two islands of glass that join into one bar
+use: a site that opens on one wide picture: a festival, a place, a film, where the bar should give the picture its middle back
+not: a plain page with nothing behind it, or more than four places
+motion: the islands follow the scroll, meet in the middle with a neck of glass as two drops do, and part again at the top; the marker goes to the chosen word in 420ms
+keys: Tab walks the words, Enter goes to one; the page itself scrolls with the arrows
+picture: your own, wide, one for each place
+-->
+<style>
+.c-nav-split{container-type:inline-size;position:relative;isolation:isolate;height:38rem;color:#fff;font-family:var(--font-body)}
+/* The corners belong to the page, not to the whole: Chromium stops cutting glass to a shape when a parent is cut as well. */
+.c-nav-split .run{height:100%;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;overflow:hidden auto;scroll-snap-type:y proximity;scrollbar-width:none}
+.c-nav-split nav{position:absolute;z-index:2;inset:clamp(12px,2.2cqi,22px) clamp(12px,2.2cqi,22px) auto;height:64px;pointer-events:none}
+.c-nav-split nav>*{position:absolute;top:0;left:0}
+.c-nav-split .skin,.c-nav-split nav>svg{width:100%;height:100%;overflow:visible;fill:none}
+.c-nav-split .skin{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.c-nav-split nav>.shade{fill:rgb(0 0 0/.34);filter:blur(16px);translate:0 14px}
+.c-nav-split .rim path{stroke:url(#nav-split-rim);stroke-width:1.25}
+.c-nav-split .isle{display:flex;height:64px;padding:6px;pointer-events:auto}
+.c-nav-split a{position:relative;z-index:1;display:grid;grid-auto-flow:column;align-items:center;gap:12px;padding:0 20px;border-radius:min(var(--radius-control),99px);color:inherit;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.c-nav-split .name{font:max(var(--display-weight),560) 1.375rem/1 var(--font-display);letter-spacing:var(--display-tracking);padding-inline:14px 22px}
+.c-nav-split .name svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-split .to i{position:absolute;inset:6px auto 6px 0;width:calc(var(--w,60)*1px);translate:calc(var(--x,0)*1px) 0;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.92);box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 4px 12px -3px rgb(0 0 0/.4);transition:translate .42s var(--spring),width .42s var(--spring)}
+.c-nav-split .to a{transition:color .2s}.c-nav-split .to [aria-current]{color:#000}
+.c-nav-split a:focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-split .to [aria-current]:focus-visible{outline-color:#000;outline-offset:-5px}.c-nav-split .run:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.c-nav-split .leaf{position:relative;scroll-snap-align:start;display:grid;align-content:end;height:38rem;padding:clamp(20px,4cqi,48px);overflow:clip}
+.c-nav-split .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-nav-split .leaf::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 74% at 12% 104%,rgb(0 0 0/.72),rgb(0 0 0/.36) 50%,#0000)}
+.c-nav-split .leaf>:not(img){position:relative;z-index:1;margin:0}
+.c-nav-split h2{max-width:9.5ch;font:var(--display-weight) clamp(2.6rem,9.4cqi,6.5rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-split .leaf p{margin-top:14px;max-width:44ch;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+@media (hover:hover){.c-nav-split .to a:not([aria-current]):hover{background:rgb(255 255 255/.16)}}
+@container (max-width:36rem){.c-nav-split nav{inset:auto 12px 12px}.c-nav-split .name span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.c-nav-split .name{padding:0 11px}.c-nav-split .to a{padding:0 10px;font-size:1rem}.c-nav-split nav>.shade{opacity:.5}.c-nav-split .leaf::after{background:linear-gradient(#0000 30%,rgb(0 0 0/.6) 66%,rgb(0 0 0/.74))}.c-nav-split .leaf{padding-bottom:104px}}
+@media (prefers-reduced-transparency:reduce){.c-nav-split .skin{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.86)}}
+@media (forced-colors:active){.c-nav-split .to i{background:Highlight}.c-nav-split .rim path{stroke:ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-split .to i,.c-nav-split .to a{transition:none}}
+</style>
+<div class="c-nav-split">
+  <nav aria-label="Main"><svg class="shade" aria-hidden="true"><path/></svg><div class="skin"></div><svg class="rim" aria-hidden="true"><defs><linearGradient id="nav-split-rim" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient></defs><path/></svg>
+    <div class="isle"><a class="name" href="#nav-split-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M7 20V6m10 14V6M2 13c3-1 4-4 5-7 1.500 5 8.500 5 10 0 1 3 2 6 5 7"/></svg><span>Both Banks</span></a></div>
+    <div class="isle to"><i></i><a href="#nav-split-1">Tonight</a><a href="#nav-split-2">Crossing</a><a href="#nav-split-3">Tickets</a></div></nav>
+  <div class="run" tabindex="0" role="region" aria-label="Both Banks, a sample page">
+    <section class="leaf" id="nav-split-1"><img src="pictures/city-4.webp" alt="A long cable-stayed bridge over still water at dawn"><h2>One night, both banks</h2><p>Eleven bands, two stages, one bridge between them. It shuts to cars at six and opens to you.</p></section>
+    <section class="leaf" id="nav-split-2"><img src="pictures/city-2.webp" alt="City towers and lit roads by the water under purple clouds"><h2>Walk over in the middle</h2><p>Twenty minutes on foot, and there is a brass band half way. The last tram back leaves at two.</p></section>
+    <section class="leaf" id="nav-split-3"><img src="pictures/sky-4.webp" alt="The Milky Way over bare trees, a warm glow low in the sky"><h2>One ticket, both sides</h2><p>€18 at the gate on either bank. Under twelve walks in free, with somebody taller.</p></section>
+  </div>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-split')) {
+  const nav = s.querySelector('nav'), run = s.querySelector('.run'), [A, B] = s.querySelectorAll('.isle'), skin = s.querySelector('.skin'), paths = nav.querySelectorAll('.shade path,.rim>path'), links = [...B.querySelectorAll('a')], leaves = [...s.querySelectorAll('.leaf')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let W = 0, a = 0, b = 0, r = 32, x = 0, v = 0, to = 0, t = 0, id = 0; const H = 64;
+  /* The outline of both islands. When they are near, a neck grows between the round ends, as between two drops. */
+  const draw = () => {
+    const l = (W - a - b) / 2 * x, m = W - b - l, g = m - l - a, k = Math.max(0, 1 - g / 52), arc = (R, s, X, Y) => `A${R} ${R} 0 0 ${s} ${X.toFixed(2)} ${Y.toFixed(2)}`; let d;
+    A.style.transform = `translateX(${l.toFixed(2)}px)`; B.style.transform = `translateX(${m.toFixed(2)}px)`;
+    const near = r > 28, q = near ? r : r * Math.min(1, Math.max(0, g) / 24), left = `M${l + r} 0`, end = `${arc(r, 1, l, H - r)}V${r}${arc(r, 1, l + r, 0)}Z`, far = `H${m + b - r}${arc(r, 1, m + b, r)}V${H - r}${arc(r, 1, m + b - r, H)}`;
+    if (g < .6) d = `${left}${far}H${l + r}${end}`;
+    else if (near && k) {
+      const n = r * k ** .7 * .995, D = r + g / 2, R = (D * D + n * n - r * r) / 2 / (r - n), c = r / (r + R), X = D * c, Y = (n + R) * c, p = l + a - r, o = m + r;
+      d = `${left}H${p}${arc(r, 1, p + X, r - Y)}${arc(R, 0, o - X, r - Y)}${arc(r, 1, o, 0)}${far}H${o}${arc(r, 1, o - X, r + Y)}${arc(R, 0, p + X, r + Y)}${arc(r, 1, p, H)}H${l + r}${end}`;
+    } else d = `${left}H${l + a - q}${arc(q, 1, l + a, q)}V${H - q}${arc(q, 1, l + a - q, H)}H${l + r}${end}M${m + q} 0${far}H${m + q}${arc(q, 1, m, H - q)}V${q}${arc(q, 1, m + q, 0)}Z`;
+    skin.style.clipPath = `path('${d}')`; for (const e of paths) e.setAttribute('d', d);
+  };
+  const step = (n) => { let dt = Math.min(.2, (n - t) / 1000); t = n; for (; dt > 0; dt -= .004) { v += ((to - x) * 210 - v * 25) * .004; x += v * .004; } if (Math.abs(to - x) < .0006 && Math.abs(v) < .006) { x = to; v = 0; id = 0; } else id = requestAnimationFrame(step); draw(); };
+  const go = () => {
+    to = Math.min(1, run.scrollTop / 190); if (calm.matches) { x = Math.round(to); draw(); } else if (!id) { t = performance.now(); id = requestAnimationFrame(step); }
+    const i = Math.round(run.scrollTop / leaves[0].offsetHeight), l = links[i]; links.forEach((e, k) => k === i ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current')); B.style.setProperty('--x', l.offsetLeft); B.style.setProperty('--w', l.offsetWidth);
+  };
+  run.addEventListener('scroll', go, { passive: true });
+  nav.addEventListener('click', (e) => { const l = e.target.closest('a'); if (!l) return; e.preventDefault(); run.scrollTo({ top: Math.max(0, links.indexOf(l)) * leaves[0].offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' }); });
+  const see = new ResizeObserver(() => { W = nav.offsetWidth; a = A.offsetWidth; b = B.offsetWidth; r = Math.min(H / 2, parseFloat(getComputedStyle(links[0]).borderTopLeftRadius) + 6); go(); draw(); }); for (const e of [nav, A, B]) see.observe(e);
+}
+</script>

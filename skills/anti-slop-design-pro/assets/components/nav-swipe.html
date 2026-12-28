@@ -1,0 +1,65 @@
+<!--
+id: nav-swipe
+title: Words tied to the pages you swipe
+use: a handful of pages side by side on a phone, all about one thing, that people leaf through
+not: pages of different kinds, or a page that itself scrolls sideways
+motion: the marker is driven by the swipe and nothing else: it stretches across to the next word and lets go of the last, exactly with the finger
+keys: Tab reaches each word, Enter turns to its page; a mouse can drag the pages
+picture: one a page, filling the screen, calm at the top
+-->
+<style>
+.c-nav-swipe{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(120deg,oklch(from var(--accent) .9 .014 80),oklch(from var(--accent) .8 .02 65))}
+.c-nav-swipe .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(.2 .01 70);color:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+.c-nav-swipe svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:34rem){.c-nav-swipe .phone{width:100%;margin:0;border-radius:0;box-shadow:none}.c-nav-swipe .air{display:none}}
+.c-nav-swipe .pages{position:absolute;inset:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}.c-nav-swipe .pages::-webkit-scrollbar{display:none}
+.c-nav-swipe .pages.held{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.c-nav-swipe .pages:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:var(--r-l)}
+.c-nav-swipe section{position:relative;flex:0 0 100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.c-nav-swipe section img{position:absolute;inset:0 -18%;width:136%;height:100%;object-fit:cover;translate:calc(var(--o,0)*18%) 0;-webkit-user-drag:none}
+.c-nav-swipe section::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.3),#0000 26%,#0000 52%,rgb(0 0 0/.66))}
+.c-nav-swipe section div{position:absolute;inset:auto 28px 34px;z-index:1}
+.c-nav-swipe h2{margin:0 0 8px;max-width:11ch;font:var(--display-weight) 3rem/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-swipe section p{margin:0;max-width:30ch;font-weight:550}
+.c-nav-swipe nav{position:absolute;inset:18px 14px auto;height:60px;overflow:hidden;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-swipe .row{position:absolute;inset:6px auto 6px 6px;display:flex;translate:var(--s,0) 0}
+.c-nav-swipe .row>*{display:flex}
+.c-nav-swipe nav :is(a,span){display:grid;place-items:center;padding:0 19px;height:48px;color:inherit;font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;border-radius:min(var(--radius-control),99px);-webkit-tap-highlight-color:transparent}
+.c-nav-swipe .lit{position:absolute;inset:0;pointer-events:none;background:#fff;color:#000;clip-path:inset(0 calc(100% - var(--b,0px)) 0 var(--a,0px) round min(var(--radius-control),99px))}
+.c-nav-swipe nav a:focus-visible{outline:3px solid #fff;outline-offset:-4px}.c-nav-swipe nav a:focus-visible[aria-current]{outline-color:#000;z-index:1}
+@media (forced-colors:active){.c-nav-swipe .lit{background:Highlight;color:HighlightText;forced-color-adjust:none}.c-nav-swipe nav{border:1px solid}}
+@media (prefers-reduced-motion:reduce){.c-nav-swipe section img{translate:none}}
+</style>
+<div class="c-nav-swipe"><div class="phone">
+  <div class="pages" tabindex="0" role="region" aria-label="The rooms, side by side">
+    <section><img src="pictures/room-1.webp" alt="White bedroom with a tall window"><div><h2>Wakes up before you</h2><p>East window. There is a blind, if you ask for it.</p></div></section>
+    <section><img src="pictures/room-4.webp" alt="White kitchen with a sink under a bay window"><div><h2>The sink has the view</h2><p>So nobody minds doing the plates.</p></div></section>
+    <section><img src="pictures/room-3.webp" alt="Timber room with lamps lit beside a wide bed"><div><h2>Warm by six</h2><p>The stove is behind the wall. You only get the heat.</p></div></section>
+    <section><img src="pictures/room-2.webp" alt="Low chair with a cushion by a bright curtain"><div><h2>One chair, on purpose</h2><p>Whoever is up first has it until lunch.</p></div></section>
+    <section><img src="pictures/room-5.webp" alt="Wooden shelter looking out at the sea in the evening"><div><h2>End of the garden</h2><p>Forty steps down, and then only water.</p></div></section></div>
+  <nav aria-label="Rooms"><div class="row"><div class="all"><a href="#/bedroom">Bedroom</a><a href="#/kitchen">Kitchen</a><a href="#/loft">Loft</a><a href="#/corner">Corner</a><a href="#/shelter">Shelter</a></div><div class="lit" aria-hidden="true"></div></div></nav></div></div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-swipe')) {
+  const $ = (q) => s.querySelector(q), pages = $('.pages'), nav = $('nav'), row = $('.row'), links = [...s.querySelectorAll('nav a')], secs = [...s.querySelectorAll('section')], N = links.length - 1; let at = -1, held = null;
+  $('.lit').innerHTML = links.map((a) => `<span>${a.textContent}</span>`).join('');
+  // where the pages stand decides everything: the front edge of the marker leaves first, the back edge follows
+  const draw = () => {
+    const x = Math.max(0, Math.min(N, pages.scrollLeft / (pages.clientWidth || 1))), i = Math.min(N - 1, Math.floor(x)), f = x - i, [p, n] = [links[i], links[i + 1]], a = p.offsetLeft, b = a + p.offsetWidth, mix = (from, to, k) => from + (to - from) * k;
+    const l = mix(a, n.offsetLeft, f ** 2.2), r = mix(b, n.offsetLeft + n.offsetWidth, 1 - (1 - f) ** 2.2), room = nav.clientWidth - 12, spare = row.offsetWidth - room;
+    row.style.setProperty('--a', `${l}px`); row.style.setProperty('--b', `${r}px`); row.style.setProperty('--s', `${-Math.max(0, Math.min(spare, (l + r) / 2 - room / 2))}px`);
+    secs.forEach((e, k) => e.style.setProperty('--o', Math.max(-1, Math.min(1, x - k))));
+    const now = Math.round(x); if (now !== at) { at = now; links.forEach((e, k) => (k === at ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'))); }
+  };
+  const go = (i) => pages.scrollTo({ left: i * pages.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  pages.addEventListener('scroll', draw, { passive: true }); links.forEach((a, i) => { a.addEventListener('click', (e) => { e.preventDefault(); go(i); }); a.addEventListener('focus', () => { nav.scrollLeft = 0; }); });
+  pages.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(Math.max(0, Math.min(N, at + d))); } });
+  // a finger scrolls by itself; a mouse is given the same hold
+  pages.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); pages.focus({ preventScroll: true }); held = { x: e.clientX, l: pages.scrollLeft, px: e.clientX, t: e.timeStamp, v: 0 }; pages.setPointerCapture(e.pointerId); pages.classList.add('held'); });
+  pages.addEventListener('pointermove', (e) => { if (!held) return; const dt = Math.max(1, e.timeStamp - held.t); held.v = .5 * held.v + .5 * (held.px - e.clientX) / dt; held.px = e.clientX; held.t = e.timeStamp; pages.scrollLeft = held.l + held.x - e.clientX; });
+  const free = () => { if (!held) pages.classList.remove('held'); };
+  const drop = () => { if (!held) return; const w = pages.clientWidth, from = Math.round(held.l / w), i = Math.max(0, from - 1, Math.min(N, from + 1, Math.round(pages.scrollLeft / w + held.v * .45))); held = null; go(i); setTimeout(free, 1500); };
+  pages.addEventListener('scrollend', () => { if (Math.abs(pages.scrollLeft / pages.clientWidth % 1) < .01) free(); });
+  pages.addEventListener('pointerup', drop); pages.addEventListener('pointercancel', drop);
+  new ResizeObserver(() => { pages.scrollLeft = Math.max(0, at) * pages.clientWidth; draw(); }).observe(pages); document.fonts?.ready.then(draw); draw();
+}
+</script>

@@ -1,0 +1,69 @@
+<!--
+id: nav-days
+title: The days of a festival are the bar
+use: a festival, a theatre or a course where people ask first which day, and then what is on
+not: when places are not days, or for more than about ten of them; use a month instead
+motion: the dark tile slides to the chosen day on a spring, 450ms; the sun moves to that day's hour and the light on the picture turns in 900ms
+keys: Tab to the days, arrows go along them, Home and End, Enter opens one
+picture: your own, with a calm sky; one is enough, the light is laid over it
+-->
+<style>
+.c-nav-days{container-type:inline-size;position:relative;isolation:isolate;height:39rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body);--pad:clamp(16px,3cqi,32px)}
+.c-nav-days .view,.c-nav-days .view>*{position:absolute;inset:0}.c-nav-days .view{z-index:-1}
+.c-nav-days img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:var(--f);transition:filter .9s}
+.c-nav-days .tint{background:var(--t);mix-blend-mode:multiply;transition:background-color .9s}
+.c-nav-days .sun{inset:0 auto auto 0!important;width:100%;height:100%;translate:calc(var(--sx)*1%) calc(var(--sy)*1%);opacity:var(--so);mix-blend-mode:overlay;transition:translate .9s var(--ease-move),opacity .9s}
+.c-nav-days .sun::before{content:"";position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;scale:var(--ss);transition:scale .9s var(--ease-move);background:radial-gradient(closest-side,#fff 38%,rgb(255 255 255/.5) 42%,rgb(255 255 255/.16) 62%,#0000)}
+.c-nav-days .shade{background:linear-gradient(100deg,rgb(0 0 0/.5),rgb(0 0 0/.16) 46%,#0000 66%);opacity:var(--sh);transition:opacity .9s}
+/* the hour of the first thing that day decides the light */
+.c-nav-days{--f:brightness(.9) saturate(1.1);--t:oklch(from var(--accent) .82 .09 55);--sx:62;--sy:62;--so:.8;--ss:1.2;--sh:1}
+.c-nav-days[data-light=noon]{--f:brightness(.96) saturate(1.25) hue-rotate(-8deg);--t:oklch(from var(--accent) .8 .075 235);--sx:74;--sy:34;--so:1;--ss:.86;--sh:.9}
+.c-nav-days[data-light=gold]{--f:brightness(.98) saturate(1.7) contrast(1.05);--t:oklch(from var(--accent) .78 .13 62);--sx:88;--sy:46;--so:1;--ss:1.5;--sh:.9}
+.c-nav-days[data-light=rain]{--f:brightness(.74) saturate(.2) contrast(1.1);--t:oklch(from var(--accent) .76 .03 240);--sx:70;--sy:30;--so:0;--ss:2.4;--sh:.7}
+.c-nav-days[data-light=dusk]{--f:brightness(.8) saturate(1.5);--t:oklch(from var(--accent) .62 .15 350);--sx:88;--sy:76;--so:.7;--ss:1.3;--sh:.6}
+.c-nav-days[data-light=night]{--f:brightness(.62) saturate(.9) contrast(1.2);--t:oklch(from var(--accent) .42 .11 268);--sx:80;--sy:35;--so:.92;--ss:.5;--sh:.3}
+.c-nav-days nav{position:absolute;inset:clamp(10px,1.6cqi,16px) clamp(10px,1.6cqi,16px) auto;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(12px,2.6cqi,32px);padding:8px 8px 8px clamp(18px,2.6cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:var(--ink)}
+.c-nav-days nav b{font:var(--display-weight) 1.375rem/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}.c-nav-days nav b span{display:block;margin-top:6px;font:500 .875rem/1.2 var(--font-body);letter-spacing:0;color:var(--muted)}
+.c-nav-days ul{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+.c-nav-days ul i{position:absolute;inset:0 auto 0 0;width:calc(100%/var(--n));translate:calc(var(--at)*100%) 0;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--shine);box-shadow:var(--shine-edge);transition:translate .45s var(--spring)}
+.c-nav-days a{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;height:92px;color:inherit;text-decoration:none;border-radius:var(--r-s);corner-shape:var(--corner);font-weight:600;font-size:.875rem;line-height:1.1;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.c-nav-days a span{font:var(--display-weight) clamp(1.75rem,4cqi,2.625rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-nav-days a.past{color:var(--muted)}.c-nav-days a[aria-current]{color:var(--shine-ink)}
+.c-nav-days .today::after{content:"";position:absolute;bottom:7px;width:18px;height:3px;border-radius:3px;background:var(--accent)}.c-nav-days .today[aria-current]::after{background:currentColor}
+.c-nav-days a:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}.c-nav-days a[aria-current]:focus-visible{outline-color:var(--shine-ink)}
+@media (hover:hover){.c-nav-days a:not([aria-current]):hover{background:color-mix(in oklab,var(--ink) 8%,transparent)}}
+.c-nav-days .on{position:absolute;left:var(--pad);bottom:var(--pad);max-width:min(34rem,58cqi);text-shadow:0 1px 18px rgb(0 0 0/.35)}
+.c-nav-days h2{margin:0;font:var(--display-weight) clamp(2.375rem,6.6cqi,4.5rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-days dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:clamp(16px,2.4cqi,26px) 0 0;font-weight:500;font-size:1.0625rem}.c-nav-days dt{font-weight:600;font-variant-numeric:tabular-nums}.c-nav-days dd{margin:0}
+.c-nav-days .new{animation:c-nav-days-in .5s var(--ease-out) both;animation-delay:calc(var(--i)*50ms)}@keyframes c-nav-days-in{from{opacity:0;translate:0 14px}}
+.c-nav-days .say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:36rem){.c-nav-days nav{inset:auto 10px 10px;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 6px 6px}.c-nav-days nav b{display:flex;justify-content:space-between;align-items:baseline;padding:0 12px}.c-nav-days nav b span{margin:0}
+.c-nav-days .sun{mix-blend-mode:hard-light}.c-nav-days ul{grid-auto-columns:62px;width:max-content}.c-nav-days .strip{overflow-x:auto;scrollbar-width:none;border-radius:var(--r-s)}.c-nav-days a{height:84px}.c-nav-days .on{inset:28px 22px auto;max-width:none}.c-nav-days .shade{background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.24) 50%,#0000 70%)}.c-nav-days img{object-position:36% 100%}}
+@media (forced-colors:active){.c-nav-days nav{border:1px solid ButtonText}.c-nav-days ul i{background:Highlight}.c-nav-days a[aria-current]{color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-nav-days *,.c-nav-days .sun::before{transition:none!important;animation:none!important}}
+</style>
+<!-- data-from: the first day, as 2027-06-18. Left out, the sample began two days ago. -->
+<div class="c-nav-days">
+  <div class="view"><img src="pictures/city-4.webp" alt="A long bridge over still water"><span class="tint"></span><span class="shade"></span><span class="sun"></span></div>
+  <nav aria-label="Days"><b>Bridge Week<span></span></b><div class="strip"><ul><i></i></ul></div></nav>
+  <div class="on"></div><p class="say" role="status"></p>
+</div>
+<script type="module">
+/* light, what the day is called, what is on */
+const DAYS = [['dawn', 'Breakfast on the bridge', [['6:40', 'Long table, bring a cup'], ['8:00', 'Brass, walking north'], ['11:00', 'Rowing for beginners']]], ['noon', 'Everyone in the water', [['12:00', 'The mile, in lanes'], ['14:30', 'Raft building, tape provided'], ['17:00', 'Prizes and soup']]], ['gold', 'Strings at low sun', [['19:10', 'Two cellos on a barge'], ['20:00', 'The town choir answers'], ['21:15', 'Last ferry back']]], ['rain', 'Rain plan: the boat hall', [['13:00', 'Films under the roof'], ['16:00', 'Knots, with the old crew'], ['19:00', 'Dance, boots allowed']]], ['dusk', 'The lantern walk', [['20:30', 'Lanterns from the north end'], ['21:20', 'Everyone meets in the middle'], ['22:00', 'Quiet until morning']]], ['night', 'One hour without lamps', [['22:30', 'The bridge goes dark'], ['22:40', 'Stars, with a guide'], ['23:30', 'Tea at the south end']]], ['gold', 'We take it all down', [['17:00', 'Many hands, one long line'], ['19:00', 'Whatever is left to eat'], ['20:30', 'The brass walks home']]]];
+for (const s of document.querySelectorAll('.c-nav-days')) {
+  const $ = (q) => s.querySelector(q), ul = $('ul'), strip = $('.strip'), on = $('.on'), t = new Date(); t.setHours(12, 0, 0, 0);
+  const from = s.dataset.from ? new Date(`${s.dataset.from}T12:00`) : new Date(t.getFullYear(), t.getMonth(), t.getDate() - 2, 12), day = (i) => new Date(from.getFullYear(), from.getMonth(), from.getDate() + i, 12), say = (d, o) => d.toLocaleDateString('en-GB', o);
+  ul.style.setProperty('--n', DAYS.length); $('nav span').textContent = say(from, { month: 'long', year: 'numeric' });
+  ul.insertAdjacentHTML('beforeend', DAYS.map(([, name], i) => { const d = day(i), now = +d === +t; return `<li><a href="#/${say(d, { weekday: 'long' }).toLowerCase()}" class="${now ? 'today' : d < t ? 'past' : ''}" aria-label="${now ? 'Today, ' : ''}${say(d, { weekday: 'long', day: 'numeric', month: 'long' })}: ${name}">${now ? 'Today' : say(d, { weekday: 'short' })}<span>${d.getDate()}</span></a></li>`; }).join(''));
+  const links = [...ul.querySelectorAll('a')];
+  const go = (i, first) => {
+    const [light, name, list] = DAYS[i]; s.dataset.light = light; ul.style.setProperty('--at', i); links.forEach((a, k) => { a.tabIndex = k === i ? 0 : -1; k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    on.innerHTML = `<h2 class="new" style="--i:0">${name}</h2><dl>${list.map(([h, w], k) => `<dt class="new" style="--i:${k + 1}">${h}</dt><dd class="new" style="--i:${k + 1}">${w}</dd>`).join('')}</dl>`; if (!first) $('.say').textContent = `${say(day(i), { weekday: 'long', day: 'numeric', month: 'long' })}. ${name}`;
+    strip.scrollTo({ left: links[i].parentElement.offsetLeft - (strip.clientWidth - links[i].offsetWidth) / 2, behavior: first || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+  };
+  links.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); go(i); }; });
+  ul.addEventListener('keydown', (e) => { const i = links.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: links.length - 1 }[e.key]; if (i < 0 || to === undefined) return; e.preventDefault(); const n = (to + links.length) % links.length; links.forEach((a, k) => { a.tabIndex = k === n ? 0 : -1; }); links[n].focus(); });
+  go(Math.max(0, links.findIndex((a) => a.className === 'today')), true);
+}
+</script>

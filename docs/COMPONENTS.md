@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**387 parts in 30 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**423 parts in 30 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -84,6 +84,30 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | D14 | Bar with account and notices |  | finished | `nav-account` |
 | D15 | Announcement strip | above the bar, can be closed | finished | `nav-strip` |
 | D16 | Dock | icons grow under the pointer | finished | `nav-dock` |
+| D17 | Festival days as the bar | seven dates, today marked, six lights on one picture | finished | `nav-days` |
+| D18 | Round button that opens a fan | shut, open, press and slide | finished | `nav-arc` |
+| D19 | Icon rail with a second panel | mail, calendar, files; folds away | finished | `nav-twin` |
+| D20 | Lamp on a rail | runs, swings, lights the wall | finished | `nav-lamp` |
+| D21 | Bar that shows its letters | hold a key, press the letter | finished | `nav-letters` |
+| D22 | Newspaper bar | headlines that roll, stop and step | finished | `nav-news` |
+| D23 | Whole page in small down the side | drag the frame, press a part | finished | `nav-map` |
+| D24 | Shop bar that knows if it is open | open, shut, the week unfolded | finished | `nav-shop-hours` |
+| D25 | Bar that unfolds into cards | three, one after another | finished | `nav-cards` |
+| D26 | Glass lens over the words | press or drag, really enlarges | finished | `nav-lens` |
+| D27 | Radio bar with the player inside | playing, paused | finished | `nav-radio` |
+| D28 | Bar with a wave for an edge | the swell follows the pointer | finished | `nav-tide` |
+| D29 | Two islands that join | apart, one bar, at the bottom on a phone | finished | `nav-split` |
+| D30 | Bottom bar that grows up | shut, open with picture tiles | finished | `nav-bottom` |
+| D31 | Four words in four corners | each grows out of its own corner | finished | `nav-corners` |
+| D32 | Upright bar like a lift | press or drag the marker | finished | `nav-edge` |
+| D33 | Folder tabs in colours | the page takes the colour | finished | `nav-folder` |
+| D34 | Island that tells you things | timer, parcel, files going up | finished | `nav-island` |
+| D35 | Print that peeks out | follows the pointer, swaps | finished | `nav-peek` |
+| D36 | Name that becomes the logo | full width, settled in the bar | finished | `nav-name` |
+| D37 | Chapters that fill with ink | outline, part read, read | finished | `nav-chapters` |
+| D38 | Path of switchers | search, tick, nothing found | finished | `nav-crumbs` |
+| D39 | Tray of drawing tools | hand, pen, note, shape, colour, zoom | finished | `nav-tools` |
+| D40 | Bar that is also the bag | shut, open with total, empty | finished | `nav-bag` |
 
 ## E. Navbars for the phone
 
@@ -98,6 +122,18 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | E7 | Large title that becomes small |  | finished | `nav-title` |
 | E8 | Menu button that turns into a cross |  | finished | `nav-cross` |
 | E9 | Side drawer | swipe to close | finished | `nav-drawer` |
+| E10 | Tabs, only the chosen word | the pill stretches | finished | `nav-tab-word` |
+| E11 | Tabs with a dip and a ball | press or drag the ball | finished | `nav-tab-dip` |
+| E12 | Glass tabs with a player | parted, folded into one line | finished | `nav-tab-player` |
+| E13 | Tabs that fold for search | live results, nothing found | finished | `nav-tab-find` |
+| E14 | Half wheel of places | turned by the thumb | finished | `nav-wheel` |
+| E15 | Words tied to swiped pages | the marker follows the finger | finished | `nav-swipe` |
+| E16 | Story bars along the top | sides, hold, pause | finished | `nav-story` |
+| E17 | Pull down for the places | how far decides | finished | `nav-pull` |
+| E18 | Picture tiles from the button | the tile opens into the page | finished | `nav-tiles` |
+| E19 | Hold a tab for short cuts | tap, hold and slide | finished | `nav-hold` |
+| E20 | Tab bar that turns into actions | choose, share, delete with undo | finished | `nav-pick` |
+| E21 | Checkout bar with the total | three steps, done | finished | `nav-buy` |
 
 ## F. Sub navbars and moving through a page
 

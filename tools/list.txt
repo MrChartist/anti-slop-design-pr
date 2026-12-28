@@ -65,6 +65,30 @@ Logo in the middle | | *nav-middle
 Bar with account and notices | | *nav-account
 Announcement strip | above the bar, can be closed | *nav-strip
 Dock | icons grow under the pointer | *nav-dock
+Festival days as the bar | seven dates, today marked, six lights on one picture | *nav-days
+Round button that opens a fan | shut, open, press and slide | *nav-arc
+Icon rail with a second panel | mail, calendar, files; folds away | *nav-twin
+Lamp on a rail | runs, swings, lights the wall | *nav-lamp
+Bar that shows its letters | hold a key, press the letter | *nav-letters
+Newspaper bar | headlines that roll, stop and step | *nav-news
+Whole page in small down the side | drag the frame, press a part | *nav-map
+Shop bar that knows if it is open | open, shut, the week unfolded | *nav-shop-hours
+Bar that unfolds into cards | three, one after another | *nav-cards
+Glass lens over the words | press or drag, really enlarges | *nav-lens
+Radio bar with the player inside | playing, paused | *nav-radio
+Bar with a wave for an edge | the swell follows the pointer | *nav-tide
+Two islands that join | apart, one bar, at the bottom on a phone | *nav-split
+Bottom bar that grows up | shut, open with picture tiles | *nav-bottom
+Four words in four corners | each grows out of its own corner | *nav-corners
+Upright bar like a lift | press or drag the marker | *nav-edge
+Folder tabs in colours | the page takes the colour | *nav-folder
+Island that tells you things | timer, parcel, files going up | *nav-island
+Print that peeks out | follows the pointer, swaps | *nav-peek
+Name that becomes the logo | full width, settled in the bar | *nav-name
+Chapters that fill with ink | outline, part read, read | *nav-chapters
+Path of switchers | search, tick, nothing found | *nav-crumbs
+Tray of drawing tools | hand, pen, note, shape, colour, zoom | *nav-tools
+Bar that is also the bag | shut, open with total, empty | *nav-bag
 ## E. Navbars for the phone | phonebar | Phone bars | Within reach of a thumb, and clear of the edge the phone keeps for itself. Five places at most.
 Tab bar | five places | *nav-thumb
 Glass tab bar | floats, shrinks on scroll | *nav-tabglass
@@ -75,6 +99,18 @@ Bar with one action | | *nav-one
 Large title that becomes small | | *nav-title
 Menu button that turns into a cross | | *nav-cross
 Side drawer | swipe to close | *nav-drawer
+Tabs, only the chosen word | the pill stretches | *nav-tab-word
+Tabs with a dip and a ball | press or drag the ball | *nav-tab-dip
+Glass tabs with a player | parted, folded into one line | *nav-tab-player
+Tabs that fold for search | live results, nothing found | *nav-tab-find
+Half wheel of places | turned by the thumb | *nav-wheel
+Words tied to swiped pages | the marker follows the finger | *nav-swipe
+Story bars along the top | sides, hold, pause | *nav-story
+Pull down for the places | how far decides | *nav-pull
+Picture tiles from the button | the tile opens into the page | *nav-tiles
+Hold a tab for short cuts | tap, hold and slide | *nav-hold
+Tab bar that turns into actions | choose, share, delete with undo | *nav-pick
+Checkout bar with the total | three steps, done | *nav-buy
 ## F. Sub navbars and moving through a page | moving | Moving through | The quiet parts that tell people how far they are, what is next, and how to get back.
 Sub navbar | sticks under the main bar, product name and buy | *way-sub
 Tabs | line, pill, glass, folder | *tabs

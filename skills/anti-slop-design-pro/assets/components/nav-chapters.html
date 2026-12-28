@@ -1,0 +1,50 @@
+<!--
+id: nav-chapters
+title: Chapters that fill with ink as you read
+use: one long read in a few parts: an essay, a report, a recipe with stages, a history
+not: pages people dip into for one fact, or more than five chapters
+motion: driven by the reading and nothing else: each word fills from left to right exactly as far as its chapter has been read
+keys: Tab walks the chapters, Enter goes to one; the page scrolls with the arrows
+picture: your own, one for each chapter
+-->
+<style>
+.c-nav-chapters{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body)}
+.c-nav-chapters nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;gap:4px;padding:clamp(12px,2.2cqi,20px) clamp(14px,4.4cqi,46px) clamp(16px,3cqi,30px);background:linear-gradient(var(--surface) 78%,transparent)}
+.c-nav-chapters a{position:relative;display:grid;align-content:center;min-height:52px;color:inherit;font:max(var(--display-weight),640) clamp(1.75rem,8.4cqi,5.5rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+/* An empty letter is an outline. The stroke is painted first and the page colour laid over it, so no joins show inside. */
+.c-nav-chapters a span{grid-area:1/1;-webkit-text-stroke:clamp(2px,.3cqi,3px) var(--ink);paint-order:stroke fill;color:var(--surface)}
+.c-nav-chapters a i{grid-area:1/1;font-style:normal;-webkit-text-stroke:clamp(2px,.3cqi,3px) var(--ink);paint-order:stroke fill;clip-path:inset(-20% calc(100% - var(--p,0)*100%) -20% -4%)}
+.c-nav-chapters a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px}
+.c-nav-chapters .run{height:100%;overflow:hidden auto;scrollbar-width:none;padding:clamp(92px,15.500cqi,160px) clamp(14px,4.4cqi,46px) 60px}
+.c-nav-chapters .run:focus-visible{outline:3px solid var(--accent);outline-offset:-5px;border-radius:var(--r-l)}
+.c-nav-chapters article{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(20px,5cqi,64px);padding-bottom:88px}
+.c-nav-chapters article img{position:sticky;top:0;width:100%;height:28.500rem;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner)}
+.c-nav-chapters h2{margin:0 0 22px;font:var(--display-weight) clamp(2rem,4.4cqi,3rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-nav-chapters p{margin:0 0 1.1em;max-width:34ch;font-size:clamp(1.125rem,2cqi,1.3125rem);line-height:1.55;text-wrap:pretty}
+.c-nav-chapters article>div{align-self:start}
+@container (max-width:44rem){.c-nav-chapters article{grid-template-columns:minmax(0,1fr);padding-bottom:56px}.c-nav-chapters article img{position:static;height:min(72cqi,24rem)}}
+@container (max-width:36rem){.c-nav-chapters nav{inset:auto 0 0;padding:46px 20px 12px;pointer-events:none;background:linear-gradient(transparent,var(--surface) 50%)}.c-nav-chapters a{pointer-events:auto}.c-nav-chapters a span,.c-nav-chapters a i{-webkit-text-stroke-width:1.7px}.c-nav-chapters .run{padding:14px 14px 92px}.c-nav-chapters article>div{padding:0 6px}}
+@media (prefers-reduced-motion:reduce){.c-nav-chapters .run{scroll-behavior:auto}}
+</style>
+<div class="c-nav-chapters">
+  <nav aria-label="Chapters"><a href="#nav-chapters-1"><span>Tree</span><i aria-hidden="true">Tree</i></a><a href="#nav-chapters-2"><span>Bench</span><i aria-hidden="true">Bench</i></a><a href="#nav-chapters-3"><span>Hands</span><i aria-hidden="true">Hands</i></a><a href="#nav-chapters-4"><span>Chair</span><i aria-hidden="true">Chair</i></a></nav>
+  <div class="run" tabindex="0" role="region" aria-label="How a chair is made, a sample read">
+    <article id="nav-chapters-1"><img src="pictures/green-1.webp" alt="A straight path between tall pines in mist"><div><h2>It starts by waiting</h2><p>The tree was here before the road. It comes down in January, when the sap is low and the ground is hard enough to carry a horse.</p><p>Then it lies there. A year for every inch of board, under a roof with no walls, so the wind can go through and the rain cannot.</p><p>People ask what we do in that time. We make the chairs from the tree before.</p></div></article>
+    <article id="nav-chapters-2"><img src="pictures/work-2.webp" alt="A workshop lit by two bench lamps, shavings on the floor"><div><h2>One lamp, one vice</h2><p>The boards come in on a Monday and stand against the wall for a week, to get used to the room.</p><p>You read the grain with the lamp held low. It tells you which way the leg will want to bend in ten years, and you turn the leg so that it bends inwards.</p><p>By Friday there are nine pieces on the bench and more wood on the floor than in them.</p></div></article>
+    <article id="nav-chapters-3"><img src="pictures/work-1.webp" alt="Two weathered hands measuring a turned piece of wood with calipers"><div><h2>Until it fits, and once more</h2><p>A joint is right when it goes in with the heel of the hand and does not come out again.</p><p>There is a number for that, and the calipers will give it to you. But the hands know first, and they are quicker.</p><p>No screws. In winter the wood is dry and small, in summer it swells, and a screw will not forgive either of them.</p></div></article>
+    <article id="nav-chapters-4"><img src="pictures/made-5.webp" alt="One wooden chair alone by a pale wall"><div><h2>Then somebody sits down</h2><p>It weighs less than a cat. The seat is paper cord, a hundred and twenty metres of it, and takes a morning.</p><p>It leaves here a little pale. Give it a window and three summers and it will be the colour of honey.</p><p>If it ever creaks, bring it back. It only wants to be heard.</p></div></article>
+  </div>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-chapters')) {
+  const run = s.querySelector('.run'), links = [...s.querySelectorAll('nav a')], parts = [...s.querySelectorAll('article')], calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const read = () => {
+    /* What has been read ends half way down the page at the top, and at the very foot when there is no more to scroll. */
+    const H = run.clientHeight, max = run.scrollHeight - H, line = run.scrollTop + H * (.5 + .5 * run.scrollTop / Math.max(1, max)); let now = 0;
+    parts.forEach((a, i) => { const p = Math.max(0, Math.min(1, (line - a.offsetTop) / (i === parts.length - 1 ? a.offsetHeight * .84 : a.offsetHeight))); links[i].style.setProperty('--p', p.toFixed(4)); links[i].setAttribute('aria-label', `${links[i].firstElementChild.textContent}, ${Math.round(p * 100)}% read`); if (p > 0) now = i; });
+    links.forEach((l, i) => i === now ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  };
+  run.addEventListener('scroll', read, { passive: true }); new ResizeObserver(read).observe(run);
+  links.forEach((l, i) => { l.onclick = (e) => { e.preventDefault(); run.scrollTo({ top: i ? parts[i].offsetTop - parts[0].offsetTop : 0, behavior: calm.matches ? 'auto' : 'smooth' }); }; });
+}
+</script>
