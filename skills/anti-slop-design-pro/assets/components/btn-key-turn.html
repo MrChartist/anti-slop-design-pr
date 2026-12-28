@@ -1,0 +1,59 @@
+<!--
+id: btn-key-turn
+title: Turn the key and the door comes open
+use: opening something that is yours: a room, a safe, a booking, an account after a check
+not: things used every hour; nobody turns a key that often
+motion: the key follows the finger round, one to one; past the last notch the door swings in 500ms and the light comes out
+keys: Tab to the key, Enter or Space turns it and turns it back; arrows turn it a notch at a time
+picture: the room behind the door, warm and lit
+-->
+<style>
+.c-btn-key-turn{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--a:0deg;height:28rem;color:oklch(from var(--accent) .94 .04 78);background:oklch(from var(--accent) .24 .05 50)}
+.c-btn-key-turn .room{position:absolute;inset:0 auto 0 0;width:62%;height:100%;object-fit:cover;object-position:0 20%;-webkit-mask:linear-gradient(90deg,#000 66%,#0000);mask:linear-gradient(90deg,#000 66%,#0000);filter:brightness(1.25);scale:1.12;transition:scale .5s var(--ease-out)}.c-btn-key-turn.open .room{scale:1}
+.c-btn-key-turn .swing{position:absolute;inset:0;perspective:1700px;perspective-origin:62% 50%}
+/* The door hangs on the right and opens away from you, so its near edge turns into the light. */
+.c-btn-key-turn .door{position:absolute;inset:0;transform-origin:100% 50%;transform-style:preserve-3d;background:oklch(from var(--accent) .36 .07 42);box-shadow:-3px 0 0 oklch(from var(--accent) .2 .05 40);transition:transform .5s cubic-bezier(.3,.1,.2,1)}
+.c-btn-key-turn.open .door{transform:rotateY(-23deg)}
+.c-btn-key-turn .grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:soft-light;opacity:.66}
+.c-btn-key-turn .edge{position:absolute;inset:0 auto 0 0;width:26cqi;background:linear-gradient(90deg,oklch(from var(--accent) .9 .12 76/.95),oklch(from var(--accent) .8 .13 70/.34) 5%,#0000);opacity:0;transition:opacity .35s}.c-btn-key-turn.open .edge{opacity:1}
+.c-btn-key-turn .panel{position:absolute;inset:clamp(30px,4.4cqi,46px) clamp(26px,4.4cqi,48px) clamp(30px,4.4cqi,46px) 41%;padding:clamp(18px,3.4cqi,36px);display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px;background:linear-gradient(rgb(0 0 0/.3),rgb(0 0 0/.06) 30%);box-shadow:inset 0 9px 13px -4px rgb(0 0 0/.75),inset 5px 0 9px -4px rgb(0 0 0/.5),inset 0 -2px 1px rgb(255 255 255/.22),0 0 0 1px rgb(0 0 0/.4),0 2px 1px rgb(255 255 255/.2)}
+.c-btn-key-turn h2{--h:clamp(2.25rem,6cqi,4.25rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 1px 6px rgb(0 0 0/.5)}
+.c-btn-key-turn p{margin:12px 0 0;font-weight:600;font-size:1.0625rem;text-shadow:0 1px 6px rgb(0 0 0/.6)}
+.c-btn-key-turn .lock{position:absolute;left:20.5%;top:50%;width:12rem;aspect-ratio:1;translate:-50% -50%}
+.c-btn-key-turn .plate{position:absolute;left:50%;top:50%;width:6.75rem;height:16.5rem;translate:-50% -50%;border-radius:3rem;background:radial-gradient(circle at 50% 18px,oklch(from var(--accent) .62 .08 78) 0 5px,rgb(255 255 255/.5) 5.5px 6.5px,#0000 7px),radial-gradient(circle at 50% calc(100% - 18px),oklch(from var(--accent) .62 .08 78) 0 5px,rgb(255 255 255/.5) 5.5px 6.5px,#0000 7px),linear-gradient(100deg,oklch(from var(--accent) .46 .035 60),oklch(from var(--accent) .3 .03 56) 34%,oklch(from var(--accent) .4 .035 60) 60%,oklch(from var(--accent) .24 .025 54));box-shadow:inset 0 1.5px 1px rgb(255 255 255/.5),inset 0 -2px 3px rgb(0 0 0/.4),0 2px 2px rgb(0 0 0/.6),0 10px 16px rgb(0 0 0/.45)}
+.c-btn-key-turn .hole{position:absolute;left:50%;top:50%;width:40px;height:40px;translate:-50% -50%;border-radius:50%;background:oklch(from var(--accent) .14 .02 50);box-shadow:0 1px 1px rgb(255 255 255/.5)}
+.c-btn-key-turn .key{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;inset:0;border-radius:50%;cursor:grab;touch-action:none;filter:drop-shadow(0 3px 2px rgb(0 0 0/.5)) drop-shadow(0 14px 12px rgb(0 0 0/.5))}
+.c-btn-key-turn .key:active{cursor:grabbing}
+.c-btn-key-turn .key:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.c-btn-key-turn .key svg{width:100%;height:100%;overflow:visible}
+.c-btn-key-turn .bow{transform:rotate(var(--a));transform-origin:100px 100px;transition:transform .42s var(--spring)}
+.c-btn-key-turn.held .bow{transition:none}
+.c-btn-key-turn .brass{flood-color:oklch(from var(--accent) .7 .105 80)}
+@container (max-width:44rem){.c-btn-key-turn .lock{left:50%;top:34%;width:10.5rem}.c-btn-key-turn .plate{width:6rem;height:14.5rem}.c-btn-key-turn .panel{inset:auto 0 0;padding:0 22px 22px;background:none;box-shadow:none}.c-btn-key-turn .swing{perspective:700px}.c-btn-key-turn .room{width:84%;object-position:4% 80%}.c-btn-key-turn h2{font-size:clamp(2.25rem,11cqi,3rem)}}
+@media (forced-colors:active){.c-btn-key-turn .key{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-key-turn *,.c-btn-key-turn ::before,.c-btn-key-turn ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-key-turn" aria-labelledby="btn-key-turn-h">
+  <img class="room" src="pictures/room-3.webp" alt="A timber bedroom with both lamps lit">
+  <div class="swing"><div class="door">
+    <svg class="grain" aria-hidden="true"><filter id="btn-key-turn-g" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".07 .0026" numOctaves="5" seed="7"/><feColorMatrix type="matrix" values="1.7 0 0 0 -.36 1.7 0 0 0 -.36 1.7 0 0 0 -.36 0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#btn-key-turn-g)"/></svg>
+    <div class="panel"><h2 id="btn-key-turn-h">Room four is warm</h2><p role="status">Locked. Turn the key to the right.</p></div>
+    <div class="edge"></div>
+    <div class="lock"><i class="plate"></i><i class="hole"></i><button class="key" type="button" aria-label="Turn the key"><svg viewBox="0 0 200 200" aria-hidden="true"><filter id="btn-key-turn-m" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="h"/><feFlood class="brass"/><feComposite in2="SourceAlpha" operator="in" result="base"/><feDiffuseLighting in="h" surfaceScale="8" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="262" elevation="54"/></feDiffuseLighting><feSpecularLighting in="h" surfaceScale="9" specularConstant=".75" specularExponent="26" lighting-color="#fff" result="s"><feDistantLight azimuth="262" elevation="48"/></feSpecularLighting><feComposite in="base" in2="d" operator="arithmetic" k1=".82" k2=".2" result="b"/><feComposite in="s" in2="SourceAlpha" operator="in" result="g"/><feComposite in="b" in2="g" operator="arithmetic" k2="1" k3=".85"/></filter><g filter="url(#btn-key-turn-m)"><g class="bow"><path fill-rule="evenodd" d="M100-6C122-6 126 12 125 18C142 14 156 26 154 43S136 68 122 62C119 72 110 76 100 76S81 72 78 62C64 68 48 60 46 43S58 14 75 18C74 12 78-6 100-6ZM100 10C91 10 88 18 91 25S109 32 109 25S109 10 100 10ZM70 34C62 33 58 41 63 48S79 51 81 44S78 35 70 34ZM130 34C122 35 117 37 119 44S132 55 137 48S138 33 130 34Z"/><path d="M89 70H111V92H89Z"/><path d="M80 77Q80 74 83 74H117Q120 74 120 77V81Q120 84 117 84H83Q80 84 80 81Z"/><circle cx="100" cy="100" r="17"/></g></g></svg></button></div></div></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-key-turn')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const key = s.querySelector('.key'), say = s.querySelector('p'), LAST = 90; let a = 0, open = false, from = null, moved = false;
+  const put = (v) => { a = Math.max(0, Math.min(LAST, v)); s.style.setProperty('--a', `${a.toFixed(1)}deg`); };
+  const set = (to) => { if (to !== open) { open = to; s.classList.toggle('open', open); key.ariaLabel = open ? 'Turn the key back and lock' : 'Turn the key'; say.textContent = open ? 'Open. Shoes off, the kettle is full.' : 'Locked again. The lamps stay on.'; } put(open ? LAST : 0); };
+  const angle = (e) => { const r = key.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  key.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); key.focus({ preventScroll: true, focusVisible: false }); key.setPointerCapture(e.pointerId); const r = key.getBoundingClientRect(); from = { last: Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < 14 ? null : angle(e), a, x: e.clientX, y: e.clientY }; moved = false; });
+  key.addEventListener('pointermove', (e) => { const r = key.getBoundingClientRect(); if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) < 4 && !moved ) return; moved ||= Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10; if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < 14) return; const now = angle(e); let d = now - (from.last ?? now); if (d > 180) d -= 360; if (d < -180) d += 360; from.last = now; from.a = Math.max(-20, Math.min(LAST + 20, from.a + d)); if (Math.abs(from.a - a) > 3 || moved) { moved = true; s.classList.add('held'); put(from.a); } });
+  const drop = (e) => { if (!from) return; from = null; s.classList.remove('held'); if (e.type === 'pointercancel') put(open ? LAST : 0); else set(moved ? a > (open ? 45 : 68) : !open); };
+  key.addEventListener('pointerup', drop); key.addEventListener('pointercancel', drop);
+  key.addEventListener('click', (e) => { if (!e.detail) set(!open); });
+  key.addEventListener('keydown', (e) => { const d = { ArrowRight: 22.5, ArrowDown: 22.5, ArrowLeft: -22.5, ArrowUp: -22.5 }[e.key]; if (!d) return; e.preventDefault(); put(a + d); if (a === LAST) set(true); if (!a) set(false); });
+  key.addEventListener('blur', () => put(open ? LAST : 0));
+}
+</script>

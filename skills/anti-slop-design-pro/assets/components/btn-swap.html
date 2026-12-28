@@ -1,0 +1,68 @@
+<!--
+id: btn-swap
+title: Follow, whose letters roll over into Following
+use: one yes that stays on and can be taken back: follow, join, keep, remind me
+not: actions that happen once, or for more than one in a view at this size
+motion: each letter rolls up and the next one comes from below, 24ms apart, 420ms each; the width glides along with them. The way out shows only when you come back to it
+keys: Enter follows; on Following the first Enter asks, the second leaves, and it stops asking after four seconds
+picture: pale and calm, with the subject low down
+-->
+<style>
+.c-btn-swap{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;justify-items:center;gap:14px;min-height:28rem;padding:24px 16px clamp(34px,5%,54px);border-radius:var(--r-l);corner-shape:var(--corner);text-align:center;color:#fff;background:#000;font-family:var(--font-body)}
+.c-btn-swap>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 100%;scale:1.12;transform-origin:70% 100%}
+.c-btn-swap::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(oklch(from var(--accent) .34 .07 205/.8),oklch(from var(--accent) .36 .07 205/.5) 46%,oklch(from var(--accent) .4 .07 205/0) 78%)}
+.c-btn-swap h2{margin:0;font:var(--display-weight) clamp(1.75rem,4.6cqi,3rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-btn-swap p{margin:0;min-height:1.5em;margin-bottom:10px;font-weight:500;font-size:var(--text-2);text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-btn-swap button{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;height:clamp(92px,16.5cqi,164px);padding:0 clamp(34px,6.5cqi,68px);border-radius:min(var(--radius-control),99px);font:var(--display-weight) clamp(2.7rem,10cqi,6.5rem)/1 var(--font-display);letter-spacing:-.045em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .38s var(--spring),color .3s}
+/* Two skins, one over the other: solid when it asks, glass when it is settled. */
+.c-btn-swap button::before,.c-btn-swap button::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transition:opacity .35s}
+.c-btn-swap button::before{background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);opacity:0}
+.c-btn-swap button::after{background:linear-gradient(#fff,rgb(255 255 255/.92));box-shadow:inset 0 -4px 8px rgb(0 0 0/.09),0 2px 3px rgb(0 0 0/.16),0 34px 60px -20px rgb(0 0 0/.55)}
+.c-btn-swap button{color:#000}
+.c-btn-swap .on{color:#fff}.c-btn-swap .on::before{opacity:1}.c-btn-swap .on::after{opacity:0}
+.c-btn-swap .roll{display:inline-flex;height:1.24em;overflow:hidden;margin:0 -.04em;padding:0 .04em}
+.c-btn-swap .roll>span{position:relative;display:block;height:1.24em}
+.c-btn-swap .roll b{display:block;font-weight:inherit;line-height:1.24;white-space:pre}
+.c-btn-swap .roll b+b{position:absolute;top:0;left:0}
+.c-btn-swap button:active{scale:.955}
+.c-btn-swap button:focus-visible{outline:4px solid #fff;outline-offset:5px;box-shadow:0 0 0 11px rgb(0 0 0/.45)}
+@media (hover:hover){.c-btn-swap button:hover:not(:active){scale:1.02}}
+@media (forced-colors:active){.c-btn-swap button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-swap *,.c-btn-swap *::before,.c-btn-swap *::after{transition:none!important}}
+</style>
+<section class="c-btn-swap" aria-labelledby="btn-swap-h">
+  <img src="pictures/sea-2.webp" alt="A wide pale beach at low tide, a few small figures far off">
+  <h2 id="btn-swap-h">Low tide at Penny Sands</h2>
+  <p role="status">One message a day, half an hour before the sand is widest.</p>
+  <button type="button" aria-label="Follow the tide"><span class="roll" aria-hidden="true"></span></button>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-swap')) {
+  const b = s.querySelector('button'), roll = s.querySelector('.roll'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let on = false, asks = false, away = false, timer, now = '';
+  const spring = getComputedStyle(s).getPropertyValue('--spring').trim() || 'ease-out', move = (el, k, delay, back = 'both') => { const o = { duration: 420, delay, fill: back }; try { return el.animate(k, { ...o, easing: spring }); } catch { return el.animate(k, { ...o, easing: 'ease-out' }); } };
+  const letter = (c) => { const e = document.createElement('b'); e.textContent = c; return e; };
+  const put = (word) => {
+    if (word === now) return; const was = [...roll.children], still = calm.matches || !now; now = word;
+    for (let i = 0; i < Math.max(was.length, word.length); i++) {
+      let slot = was[i]; if (!slot) { slot = document.createElement('span'); roll.append(slot); }
+      const from = slot.getBoundingClientRect().width / (b.getBoundingClientRect().width / b.offsetWidth || 1), old = [...slot.children].pop(), c = word[i] ?? '', next = letter(c);
+      for (const a of slot.getAnimations({ subtree: true })) a.cancel(); if (old?.textContent === c) { slot.replaceChildren(next); continue; }
+      slot.replaceChildren(next); const to = next.offsetWidth && slot.offsetWidth; if (still) { if (!c) slot.remove(); continue; }
+      slot.replaceChildren(old ?? letter(''), next); old && move(old, { translate: ['0 0', '0 -110%'] }, i * 24); move(next, { translate: ['0 110%', '0 0'] }, i * 24);
+      move(slot, { width: [`${from}px`, `${to || 0}px`] }, i * 24).onfinish = (e) => { e.target.cancel(); if (c) slot.replaceChildren(next); else slot.remove(); };
+    }
+  };
+  const show = (line) => { clearTimeout(timer); b.classList.toggle('on', on); put(!on ? 'Follow' : asks ? 'Leave' : 'Following'); b.setAttribute('aria-label', !on ? 'Follow the tide' : asks ? 'Stop following the tide' : 'Following the tide'); if (line) say.textContent = line; };
+  const ask = () => { asks = true; show(); };
+  b.onclick = () => {
+    if (!on) { on = true; asks = away = false; show('You have it. The next message comes at 13:30 tomorrow.'); }
+    else if (!asks) { ask(); say.textContent = 'Press once more to leave.'; timer = setTimeout(() => { asks = false; show('You have it. The next message comes at 13:30 tomorrow.'); }, 4000); }
+    else { on = asks = false; show('Left. No more messages about the sand.'); }
+    s.dispatchEvent(new CustomEvent('followed', { bubbles: true, detail: on }));
+  };
+  // The way out is for a second look: only after the pointer has been away and come back.
+  b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && on && away) ask(); });
+  b.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; away = true; if (on && asks) { asks = false; show('You have it. The next message comes at 13:30 tomorrow.'); } });
+  show();
+}
+</script>

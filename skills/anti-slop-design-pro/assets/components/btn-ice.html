@@ -1,0 +1,57 @@
+<!--
+id: btn-ice
+title: A frozen window that clears where you touch it
+use: showing something that was kept back: a view, a surprise, a price, a picture that may be too much
+not: words people need before they press; they cannot read them through the frost
+motion: the frost gives way under the pointer and closes behind it; a press clears it from that spot in half a second
+keys: Tab to the window, Enter or Space clears it and lets it freeze again
+picture: one worth waiting for, with its best part in the upper half
+-->
+<style>
+.c-btn-ice{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:size;height:28rem;color:#fff;background:linear-gradient(rgb(255 255 255/.1),rgb(0 0 0/.3)),oklch(from var(--accent) .3 .035 285);box-shadow:inset 0 1px 1px rgb(255 255 255/.24)}
+/* The window is let into a thick frame; the frame's top edge shades the glass. */
+.c-btn-ice .pane{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;inset:clamp(12px,1.8cqi,20px);overflow:hidden;border-radius:calc(var(--r-l) - 14px);corner-shape:var(--corner);touch-action:pan-y;isolation:isolate}
+.c-btn-ice .pane>*{position:absolute;inset:0;pointer-events:none}
+.c-btn-ice img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+.c-btn-ice .view{transition:scale .5s var(--ease-out);scale:1.04}.c-btn-ice.clear .view{scale:1}
+.c-btn-ice .frost{--m:radial-gradient(circle at var(--x0,-99px) var(--y0,0),#0000 calc(var(--r0,0)*66px),#000 calc(var(--r0,0)*150px)),radial-gradient(circle at var(--x1,-99px) var(--y1,0),#0000 calc(var(--r1,0)*44px),#000 calc(var(--r1,0)*130px)),radial-gradient(circle at var(--x2,-99px) var(--y2,0),#0000 calc(var(--r2,0)*16px),#000 calc(var(--r2,0)*88px));-webkit-mask:var(--m);mask:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+.c-btn-ice .frost>*{position:absolute;inset:0}
+.c-btn-ice .frost img{inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);max-width:none;filter:blur(15px) brightness(1.22) saturate(.95)}
+.c-btn-ice .milk{background:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.16) 60%,rgb(0 0 0/.14))}
+.c-btn-ice .grit{width:100%;height:100%;mix-blend-mode:soft-light;opacity:.5}.c-btn-ice canvas{width:100%;height:100%}
+.c-btn-ice .rime{box-shadow:inset 0 0 70px 8px rgb(255 255 255/.5),inset 0 0 16px 2px rgb(255 255 255/.5);border-radius:inherit;corner-shape:inherit;transition:opacity .5s}.c-btn-ice.clear .rime{opacity:.36}
+.c-btn-ice .glass{border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 9px 12px -3px rgb(0 0 0/.6),inset 0 0 0 1.5px rgb(0 0 0/.6),inset 0 -2px 1px rgb(255 255 255/.4);background:linear-gradient(112deg,rgb(255 255 255/.13) 0 22%,#0000 22.3% 30%,rgb(255 255 255/.07) 30.2% 36%,#0000 36.2%),linear-gradient(#0000 34%,rgb(0 0 0/.42) 62%,rgb(0 0 0/.74))}
+.c-btn-ice .pane:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-btn-ice .say{position:absolute;inset:auto clamp(32px,5.4cqi,64px) clamp(32px,5cqi,54px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 28px;pointer-events:none;text-shadow:0 1px 16px rgb(0 0 0/.5)}
+.c-btn-ice h2{--h:clamp(2.5rem,7cqi,4.75rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:9em}
+.c-btn-ice p{margin:0 0 .3em;font-weight:600;font-size:1.0625rem}
+@media (forced-colors:active){.c-btn-ice .pane{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-ice *,.c-btn-ice ::before,.c-btn-ice ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-ice" aria-labelledby="btn-ice-h">
+  <button class="pane" type="button" aria-pressed="false" aria-label="Wipe the window clear"><img class="view" src="pictures/place-13.webp" alt=""><span class="frost"><img src="pictures/place-13.webp" alt=""><span class="milk"></span><svg class="grit" aria-hidden="true"><filter id="btn-ice-f" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3"/><feColorMatrix type="matrix" values="1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#btn-ice-f)"/></svg><canvas></canvas></span><span class="rime"></span><span class="glass"></span></button>
+  <div class="say"><h2 id="btn-ice-h">Something is up out there</h2><p role="status">Wipe the window</p></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-ice')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), b = $('.pane'), frost = $('.frost'), calm = matchMedia('(prefers-reduced-motion:reduce)'), warm = [0, 1, 2].map(() => ({ x: 0, y: 0, r: 0 })); let to = { x: 0, y: 0, r: 0 }, clear = false, here = false, raf = 0, last = 0;
+  // Frost grows in from the edge as ferns: a stem that bends a little, and shorter leaves at sixty degrees all along it, each a fern again.
+  const grow = () => {
+    const c = $('canvas'), W = c.offsetWidth, H = c.offsetHeight, k = Math.min(2, devicePixelRatio), g = c.getContext('2d'); let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; c.width = W * k; c.height = H * k; g.scale(k, k); g.strokeStyle = '#fff'; g.lineCap = 'round';
+    const fern = (x, y, a, long, deep) => { const bend = (rnd() - .5) * .05, step = deep ? 3.2 : 7, n = Math.ceil(long / step); for (let i = 0; i < n; i++) { const u = 1 - i / n, X = x + Math.cos(a) * step, Y = y + Math.sin(a) * step; g.globalAlpha = (deep ? .55 : .9) * (.25 + u * .75); g.lineWidth = (deep ? 1 : 2) * (.35 + u * .65); g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); x = X; y = Y; a += bend * (deep ? 1.6 : 1); if (deep < 2 && i > 1) for (const d of [-1, 1]) fern(x, y, a + d * (.95 + rnd() * .12), long * (deep ? .24 : .3) * u * (.6 + rnd() * .7), deep + 1); } };
+    const n = Math.round((W + H) / 40); for (let i = 0; i < n; i++) { let t = (i + rnd()) / n * 2 * (W + H); const long = 60 + rnd() ** 2 * 190, tilt = (rnd() - .5) * 1.5; const [x, y, a] = t < W ? [t, -4, Math.PI / 2] : (t -= W) < H ? [W + 4, t, Math.PI] : (t -= H) < W ? [t, H + 4, -Math.PI / 2] : [-4, t - W, 0]; fern(x, y, a + tilt, long, 0); }
+  };
+  new ResizeObserver(grow).observe(b);
+  // Three warm spots: the first is the hand, the others follow it, so the glass stays open behind it for a moment.
+  const tick = (now) => {
+    let dt = Math.min(.2, (now - last) / 1000), move = 0; last = now; if (calm.matches) dt = 9;
+    warm.forEach((w, i) => { const lead = i ? warm[i - 1] : to, k = 1 - Math.exp(-dt * [26, 9, 5][i]), kr = 1 - Math.exp(-dt * (clear ? 9 : [9, 5, 3][i])); w.x += (lead.x - w.x) * k; w.y += (lead.y - w.y) * k; w.r += (to.r - w.r) * kr; move = Math.max(move, Math.abs(lead.x - w.x), Math.abs(lead.y - w.y), Math.abs(to.r - w.r) * 40); frost.style.setProperty(`--x${i}`, `${w.x.toFixed(1)}px`); frost.style.setProperty(`--y${i}`, `${w.y.toFixed(1)}px`); frost.style.setProperty(`--r${i}`, w.r.toFixed(3)); });
+    raf = move > .4 && s.isConnected ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { to.r = clear ? 26 : here ? 1 : 0; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const at = (e) => { const q = b.getBoundingClientRect(); to.x = e.clientX - q.left; to.y = e.clientY - q.top; if (!here && !clear && warm[2].r < .05) warm.forEach((w) => { w.x = to.x; w.y = to.y; }); here = true; go(); };
+  b.addEventListener('pointermove', at); b.addEventListener('pointerdown', at); for (const n of ['pointerleave', 'pointercancel']) b.addEventListener(n, () => { here = false; go(); });
+  b.onclick = (e) => { if (!e.detail) { to.x = b.offsetWidth / 2; to.y = b.offsetHeight / 2; warm.forEach((w) => { if (!clear) Object.assign(w, { x: to.x, y: to.y }); }); here = false; } clear = !clear; if (!clear && e.pointerType !== 'mouse') here = false; s.classList.toggle('clear', clear); b.ariaPressed = String(clear); b.ariaLabel = clear ? 'Let the window freeze over' : 'Wipe the window clear'; $('h2').textContent = clear ? 'Northern lights, over the birches' : 'Something is up out there'; $('p').textContent = clear ? 'Press and it freezes over' : 'Wipe the window'; go(); };
+}
+</script>

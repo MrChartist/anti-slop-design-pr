@@ -1,0 +1,63 @@
+<!--
+id: btn-corner
+title: A round button in the corner, holding the picture that comes next
+use: a few large cards seen one after another: days of a trip, rooms, works
+not: more than about seven cards, or when people must compare them side by side
+motion: the picture in the button spreads over the card from that corner, 480ms, and the one after it rolls into the button
+keys: Enter goes on, the left and right arrows go both ways
+picture: four or so of the same trip, each with a calm lower left
+-->
+<style>
+.c-btn-corner{container-type:inline-size;position:relative;height:28rem;color:#fff;font-family:var(--font-body)}
+.c-btn-corner>*{--d:120px}
+/* The card has a bite out of it. The path is worked out in the script, so the curve stays round at any size. */
+.c-btn-corner .card{position:absolute;inset:0;overflow:hidden;border-radius:40px;background:#000}
+.c-btn-corner article{position:absolute;inset:0;isolation:isolate}
+.c-btn-corner article[hidden]{display:none}
+.c-btn-corner article img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-btn-corner article::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 34%,rgb(0 0 0/.72))}
+.c-btn-corner article div{position:absolute;z-index:2;left:clamp(22px,4cqi,44px);bottom:clamp(22px,3.6cqi,40px);right:calc(var(--d) + 40px)}
+.c-btn-corner h3{margin:0;font:var(--display-weight) clamp(2rem,7cqi,4.75rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-btn-corner article p{margin:12px 0 0;font-weight:500;max-width:34ch;text-wrap:pretty}
+.c-btn-corner button{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .38s var(--spring)}
+.c-btn-corner .next{right:0;bottom:0;width:var(--d);height:var(--d);border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#000;box-shadow:0 1px 2px rgb(0 0 0/.3),0 18px 30px -12px rgb(0 0 0/.55)}
+.c-btn-corner .next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.02}
+.c-btn-corner .next::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgb(255 255 255/.2),#0000 40%),rgb(0 0 0/.24);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.7),inset 0 -1.5px 1px rgb(255 255 255/.34)}
+.c-btn-corner svg{position:relative;z-index:1;width:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgb(0 0 0/.6))}
+.c-btn-corner .back{left:clamp(16px,3cqi,30px);top:clamp(16px,3cqi,30px);display:grid;place-items:center;min-height:52px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .38s var(--spring),opacity .25s,visibility .25s}
+.c-btn-corner .back[aria-hidden=true]{opacity:0;visibility:hidden}
+.c-btn-corner button:active{scale:.93}
+.c-btn-corner .next:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.c-btn-corner .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-btn-corner .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.c-btn-corner .next:hover:not(:active){scale:1.05}}
+@container (max-width:34rem){.c-btn-corner>*{--d:104px}.c-btn-corner article div{right:calc(var(--d) + 20px)}.c-btn-corner article p{font-size:.9375rem}}
+@media (forced-colors:active){.c-btn-corner .next{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-corner *{transition:none!important}}
+</style>
+<section class="c-btn-corner" aria-label="Four days on the coast path"><div class="card">
+  <article><img src="pictures/place-12.webp" alt="Green cliffs from the air, a stone arch and a long beach"><div><h3>Over the arch</h3><p>Monday, nine miles. The steep part is before lunch.</p></div></article>
+  <article hidden><img src="pictures/place-24.webp" alt="A small green cove under rocks and pines"><div><h3>Down to swim</h3><p>Tuesday, six miles. The path to the cove is on the left.</p></div></article>
+  <article hidden><img src="pictures/sky-3.webp" alt="Breaking waves under a black sky"><div><h3>Let it blow</h3><p>Wednesday. Stay in, dry your boots, play cards.</p></div></article>
+  <article hidden><img src="pictures/place-21.webp" alt="Fields and stone houses in the last light"><div><h3>Inland, slowly</h3><p>Thursday, eleven miles, all of them flat.</p></div></article></div>
+  <button class="back" type="button" aria-hidden="true">A day back</button><button class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><p class="sr" role="status"></p>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-corner')) {
+  const $ = (q) => s.querySelector(q), card = $('.card'), days = [...s.querySelectorAll('article')], next = $('.next'), back = $('.back'), say = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'), n = days.length; let at = 0, run;
+  const name = (i) => days[i].querySelector('h3').textContent;
+  // A round bite in the lower right, with the same gap all round the button and soft shoulders.
+  const cut = () => { const w = card.clientWidth, h = card.clientHeight, d = next.offsetWidth, g = 12, c = d + g, K = d / 2 + g, soft = parseFloat(getComputedStyle(s).getPropertyValue('--r-m')) || 0, R = soft ? 40 : 0, q = soft ? 26 : 0; card.style.clipPath = `path("M${R} 0H${w - R}A${R} ${R} 0 0 1 ${w} ${R}V${h - c - q}A${q} ${q} 0 0 1 ${w - q} ${h - c}H${w - d / 2}A${K} ${K} 0 0 0 ${w - c} ${h - d / 2}V${h - q}A${q} ${q} 0 0 1 ${w - c - q} ${h}H${R}A${R} ${R} 0 0 1 0 ${h - R}V${R}A${R} ${R} 0 0 1 ${R} 0Z")`; card.style.borderRadius = 0; };
+  const peek = (first) => { const old = next.querySelector('img'), i = new Image(); i.src = days[(at + 1) % n].querySelector('img').src; i.alt = ''; next.prepend(i); next.setAttribute('aria-label', at === n - 1 ? 'Back to the first day' : `Next: ${name(at + 1)}`); if (first || calm.matches) return old?.remove(); old && i.before(old); i.animate({ transform: ['translateX(100%)', 'none'] }, { duration: 420, easing: 'cubic-bezier(.3,1.2,.5,1)', delay: 60, fill: 'backwards' }).finished.finally(() => { while (i.previousElementSibling?.tagName === 'IMG') i.previousElementSibling.remove(); }); };
+  const go = (to, on = true) => {
+    to = (to + n) % n; if (to === at) return; run?.finish(); const was = days[at], now = days[to]; at = to; now.hidden = false; card.append(on ? now : was); peek(); back.ariaHidden = String(!at); say.textContent = `Day ${at + 1} of ${n}: ${name(at)}`;
+    const end = () => { days.forEach((d, i) => { d.hidden = i !== at; }); }; if (calm.matches) return end();
+    // The new day grows out of the button; going back, the old one runs back into it.
+    const w = card.clientWidth, h = card.clientHeight, d = next.offsetWidth, p = `at ${w - d / 2}px ${h - d / 2}px`, k = [`circle(${d / 2}px ${p})`, `circle(${Math.hypot(w, h)}px ${p})`], a = (on ? now : was).animate({ clipPath: on ? k : k.reverse() }, { duration: 480, easing: on ? 'cubic-bezier(.3,.1,.2,1)' : 'cubic-bezier(.5,0,.5,1)', fill: 'both' });
+    run = a; now.querySelector('img').animate({ scale: [on ? 1.18 : 1.06, 1] }, { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)' }); a.onfinish = () => { if (run === a) run = null; end(); a.cancel(); };
+  };
+  next.onclick = () => go(at + 1); back.onclick = () => { go(at - 1, false); if (!at) next.focus({ preventScroll: true, focusVisible: false }); };
+  s.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(at + 1); else if (e.key === 'ArrowLeft' && at) go(at - 1, false); else return; e.preventDefault(); });
+  new ResizeObserver(cut).observe(card); peek(true);
+}
+</script>

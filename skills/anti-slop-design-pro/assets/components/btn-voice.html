@@ -1,0 +1,67 @@
+<!--
+id: btn-voice
+title: Hold to speak, and your voice runs out over the water
+use: a short spoken message: to a friend, a driver, a class
+not: long recordings, or places where speaking aloud is the only way
+motion: the button spreads into a meter, 420ms on a spring; what you say starts in the middle and runs to both ends, with its reflection below. Slide off to drop it
+keys: hold Space or Enter to speak and let go to send; Escape drops it
+picture: water with its line across the middle; the meter stands on that line
+-->
+<style>
+.c-btn-voice{--line:59%;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;font-family:var(--font-body)}
+.c-btn-voice>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.c-btn-voice::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(oklch(from var(--accent) .32 .05 235/.72),oklch(from var(--accent) .3 .05 240/.2) 50%,oklch(from var(--accent) .2 .05 245/.72))}
+.c-btn-voice h2{margin:0;padding:clamp(22px,4cqi,40px) clamp(20px,4cqi,40px) 0;text-align:center;font:var(--display-weight) clamp(1.875rem,5.4cqi,3.5rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-btn-voice .talk{all:unset;box-sizing:border-box;position:absolute;left:50%;bottom:calc(100% - var(--line));width:17rem;height:104px;translate:-50% 0;border-radius:min(var(--radius-control),52px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;transition:width .42s var(--spring),scale .3s var(--spring),opacity .2s}
+.c-btn-voice .talk span{position:absolute;inset:0;display:grid;grid-auto-flow:column;gap:14px;place-content:center;align-items:center;font-weight:600;font-size:1.375rem;letter-spacing:-.02em;transition:opacity .2s,scale .3s}
+.c-btn-voice svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.c-btn-voice canvas{position:absolute;left:50%;height:100px;translate:-50% 0;pointer-events:none}
+.c-btn-voice .talk canvas{top:2px}
+/* The same wave, upside down on the water. */
+.c-btn-voice .wet{top:calc(var(--line) + 10px);scale:1 -.8;transform-origin:50% 50%;opacity:0;-webkit-mask:linear-gradient(#0000 10%,#000);mask:linear-gradient(#0000 10%,#000);filter:blur(1.5px);transition:opacity .3s}
+.c-btn-voice .talking{width:calc(100% - clamp(28px,6cqi,64px))}
+.c-btn-voice .talking span{opacity:0;scale:.8}
+.c-btn-voice .talking~.wet,.c-btn-voice .sent~.wet{opacity:.55}
+.c-btn-voice .drop{opacity:.45;scale:.94}
+.c-btn-voice .talk:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.c-btn-voice .foot{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:4px;padding:0 16px clamp(12px,2cqi,20px);text-align:center}
+.c-btn-voice .foot p{margin:0;font:var(--display-weight) clamp(1.25rem,2.8cqi,1.625rem)/1.2 var(--font-display);letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-wrap:balance}
+.c-btn-voice .mic{all:unset;box-sizing:border-box;min-height:44px;display:grid;place-items:center;padding:0 14px;font-weight:600;font-size:.9375rem;text-align:center;text-wrap:balance;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-btn-voice .mic:focus-visible{outline:3px solid #fff;border-radius:12px}
+@media (hover:hover){.c-btn-voice .talk:hover:not(.talking){scale:1.03}}
+@media (forced-colors:active){.c-btn-voice .talk{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-voice *{transition:none!important}}
+</style>
+<section class="c-btn-voice" aria-labelledby="btn-voice-h">
+  <img src="pictures/sea-3.webp" alt="A long jetty running out over a still lake before sunrise"><h2 id="btn-voice-h">Tell them you are at the lake</h2>
+  <button class="talk" type="button" aria-describedby="btn-voice-s"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><b style="font-weight:inherit">Hold to speak</b></span><canvas aria-hidden="true"></canvas></button><canvas class="wet" aria-hidden="true"></canvas>
+  <div class="foot"><p id="btn-voice-s" role="status">Up to thirty seconds</p><button class="mic" type="button" aria-pressed="false">This is a sample voice. Use my microphone</button></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-voice')) {
+  const $ = (q) => s.querySelector(q), b = $('.talk'), [c, wet] = s.querySelectorAll('canvas'), say = $('[role=status]'), mic = $('.mic'), word = b.querySelector('b'), LONG = 30000;
+  let heard = [], began = 0, raf = 0, down = null, off = false, last = 0, ears, data, W = 0;
+  // Without a microphone: something with the pace of speech, words and gaps between them.
+  const level = (t) => { if (ears) { ears.getByteTimeDomainData(data); let m = 0; for (const v of data) m = Math.max(m, Math.abs(v - 128)); return Math.min(1, m / 60); } return Math.max(0, Math.sin(t / 310) * .55 + Math.sin(t / 127) * .3 + .35) * (.55 + .45 * Math.abs(Math.sin(t / 47))) * (Math.sin(t / 900) > -.7 ? 1 : .12); };
+  const draw = () => { const w = s.clientWidth - 40, d = Math.min(2, devicePixelRatio || 1), H = 100; if (W !== w) { W = w; for (const k of [c, wet]) { k.width = w * d; k.height = H * d; k.style.width = `${w}px`; } }
+    for (const k of [c, wet]) { const x = k.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, H); x.fillStyle = '#fff'; const gap = 9, half = Math.floor((w / 2 - 34) / gap);
+      for (let i = 0; i <= half; i++) { const v = heard[heard.length - 1 - i]; if (v === undefined) break; const h = 5 + v * 66 * (1 - (i / half) ** 3 * .6); x.globalAlpha = 1 - (i / half) ** 2 * .75; for (const g of i ? [-1, 1] : [0]) { x.beginPath(); x.roundRect(w / 2 + g * i * gap - 2.5, k === c ? (H - h) / 2 : H - h, 5, h, 2.5); x.fill(); } } } };
+  const secs = (n) => `${n} ${n === 1 ? 'second' : 'seconds'}`;
+  const tick = (t) => { if (!began) return; const e = performance.now() - began; if (e > LONG) return end(true); if (t - last > 55) { last = t; heard.push(level(e)); draw(); const n = `0:${String(Math.floor(e / 1000)).padStart(2, '0')}`; if (!off && !say.textContent.startsWith(n)) say.innerHTML = `<span aria-hidden="true">${n}, let go to send</span>`; } raf = requestAnimationFrame(tick); };
+  const start = () => { if (began) return; heard = []; off = false; began = performance.now(); b.classList.remove('sent'); b.classList.add('talking'); say.textContent = 'Speak. Let go to send, slide away to drop it'; raf = requestAnimationFrame(tick); };
+  const end = (keep) => { if (!began) return; const e = performance.now() - began; cancelAnimationFrame(raf); began = 0; down = null; b.classList.remove('talking', 'drop'); const good = keep && e > 500; b.classList.toggle('sent', good);
+    if (!good) heard = []; draw(); say.textContent = !keep ? 'Dropped. Nobody heard it' : good ? `Sent, ${secs(Math.max(1, Math.round(e / 1000)))}` : 'Too short. Keep holding while you speak'; word.textContent = good ? 'Say more' : 'Hold to speak'; c.style.opacity = 0;
+    s.dispatchEvent(new CustomEvent('spoken', { bubbles: true, detail: { sent: good, ms: Math.round(e) } })); };
+  const away = (e) => { const r = b.getBoundingClientRect(); return e.clientY < r.top - 60 || e.clientY > r.bottom + 60 || e.clientX < r.left - 30 || e.clientX > r.right + 30; };
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.focus({ preventScroll: true, focusVisible: false }); b.setPointerCapture(e.pointerId); down = e.pointerId; c.style.opacity = 1; start(); });
+  b.addEventListener('pointermove', (e) => { if (down !== e.pointerId) return; const o = away(e); if (o !== off) { off = o; b.classList.toggle('drop', o); say.textContent = o ? 'Let go here to drop it' : 'Let go to send'; } });
+  b.addEventListener('pointerup', (e) => { if (down === e.pointerId) end(!away(e)); }); b.addEventListener('pointercancel', () => end(false)); b.addEventListener('contextmenu', (e) => e.preventDefault());
+  b.addEventListener('keydown', (e) => { if (e.key === 'Escape') end(false); if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat) { c.style.opacity = 1; start(); } }); b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); end(true); } }); b.addEventListener('blur', () => end(false));
+  mic.onclick = async () => {
+    if (ears) { ears.stream.getTracks().forEach((t) => t.stop()); ears.context.close(); ears = null; mic.ariaPressed = 'false'; mic.textContent = 'This is a sample voice. Use my microphone'; return; }
+    try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), a = new AudioContext(); ears = a.createAnalyser(); ears.fftSize = 512; ears.stream = stream; data = new Uint8Array(ears.fftSize); a.createMediaStreamSource(stream).connect(ears); mic.ariaPressed = 'true'; mic.textContent = 'Your microphone is on. Turn it off'; say.textContent = 'It is only measured here, never kept'; }
+    catch { say.textContent = 'The microphone was not allowed. The sample still works'; }
+  };
+  new ResizeObserver(draw).observe(s);
+}
+</script>

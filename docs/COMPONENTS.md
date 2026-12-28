@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**423 parts in 30 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**459 parts in 30 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -47,6 +47,42 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | B18 | Magnetic button | leans to the pointer | finished | `btn-magnet` |
 | B19 | App store buttons | own drawing, no copied badge | finished | `btn-store` |
 | B20 | Button that follows the page | sticky buy or book bar | finished | `btn-follow` |
+| B21 | Button that becomes a note | closed, writing, note left | finished | `btn-becomes` |
+| B22 | Follow rolls into Following | follow, following, leave | finished | `btn-swap` |
+| B23 | Clear lens over a picture | above, gone down, back up | finished | `btn-lens` |
+| B24 | Picture strip inside a headline | strip, fully open | finished | `btn-picture` |
+| B25 | Seat button that counts down | seats left, yours, given back | finished | `btn-seats` |
+| B26 | Thing drops into the button | put in, count with minus and plus | finished | `btn-basket` |
+| B27 | Hold to speak | ready, recording, sent | finished | `btn-voice` |
+| B28 | Send with time to take it back | sealed and counting, taken back, flown | finished | `btn-undo-send` |
+| B29 | Play button with a dial | paused, playing, turned to a place | finished | `btn-play-ring` |
+| B30 | Next picture in the corner | forward and back | finished | `btn-corner` |
+| B31 | One warm light on the edge | the light follows the pointer | finished | `btn-edge-light` |
+| B32 | Words underlined by a marker | underlined, marked over | finished | `btn-marker` |
+| B33 | Words break into progress dots | ready, working, done | finished | `btn-dots` |
+| B34 | Two answers, one slanted line | open, yes, no, think again | finished | `btn-choose-two` |
+| B35 | Button that warms until ready | counting, ready, ordered | finished | `btn-countdown` |
+| B36 | Nearest three on a map | whole map, found | finished | `btn-location` |
+| B37 | One enormous word | word, opened page | finished | `btn-big-type` |
+| B38 | Button stands up as a phone | code shown, paired | finished | `btn-pair-phone` |
+| B39 | Jelly you can poke | rest, held, sprung back | finished | `btn-jelly` |
+| B40 | Brass bell push | rest, down, sound off | finished | `btn-brass` |
+| B41 | Paper tab torn off | whole, torn, put back | finished | `btn-paper` |
+| B42 | Wax seal | warm, sealed, gone | finished | `btn-wax` |
+| B43 | Leather strap that shuts | open, shut | finished | `btn-stitch` |
+| B44 | Frozen window you wipe clear | frosted, clear | finished | `btn-ice` |
+| B45 | Lit studio key | off air, on air with running time | finished | `btn-switchboard` |
+| B46 | Spring plunger | pulled by strength, let go | finished | `btn-spring` |
+| B47 | Camera shutter with two stages | half down in focus, taken | finished | `btn-shutter` |
+| B48 | Bottle that fills | empty, filling, full | finished | `btn-liquid` |
+| B49 | Two halves that snap together | apart, joined | finished | `btn-magnetic-snap` |
+| B50 | Neon sign | off, lit | finished | `btn-neon` |
+| B51 | Warm tile in a glazed wall | cold, warming outward, warm | finished | `btn-ceramic` |
+| B52 | Soft cushion that leads breathing | rest, in, out | finished | `btn-cushion` |
+| B53 | Key that opens the door | locked, turning, open | finished | `btn-key-turn` |
+| B54 | Pull cord that lights a room | dark, pulled, lit | finished | `btn-chain` |
+| B55 | Rubber stamp | stamped, fresh copy | finished | `btn-stamp` |
+| B56 | Guarded switch with a countdown | covered, lifted, counting, called back | finished | `btn-rocket-flap` |
 
 ## C. Switches and small controls
 

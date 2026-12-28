@@ -1,0 +1,52 @@
+<!--
+id: btn-lens
+title: A clear lens that bends the picture at its rim
+use: the one button on a detailed picture that must stay whole: go in, look around, start the film
+not: over plain colour, where there is nothing to bend; or for small controls
+motion: it slides up to 16px toward the pointer on a spring and what it bends slides with it; pressed, the camera goes down through the trees, 900ms
+keys: Enter or Space goes down and comes back up
+picture: two views of one place; the first full of small detail, seen from above
+-->
+<style>
+.c-btn-lens{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;font-family:var(--font-body)}
+.c-btn-lens>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.c-btn-lens .low{opacity:0}
+.c-btn-lens button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:min(29rem,86cqi);height:clamp(112px,15cqi,148px);border-radius:min(var(--radius-control),99px);font:var(--display-weight) clamp(1.75rem,4.4cqi,2.625rem)/1 var(--font-display);letter-spacing:-.035em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 2px 6px rgb(0 0 0/.3),0 40px 60px -18px rgb(0 0 0/.75)}
+.c-btn-lens canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+/* What light does on it: a bright rim above, its answer below, a soft band under the top edge. */
+.c-btn-lens button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(rgb(255 255 255/.26),#0000 30%,#0000 76%,rgb(255 255 255/.14)),rgb(0 0 0/.2);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),inset 1px 2.5px 1px -1px #fff,inset -1px -2.5px 1px -1px rgb(255 255 255/.8),inset 0 14px 18px -14px rgb(255 255 255/.8),inset 0 -20px 26px -18px rgb(0 0 0/.5);transition:background-color .2s}
+.c-btn-lens button span{position:relative;z-index:1;text-shadow:0 1px 2px rgb(0 0 0/.55),0 2px 22px rgb(0 0 0/.75)}
+.c-btn-lens button:active::after{background-color:rgb(0 0 0/.3)}
+.c-btn-lens button:focus-visible{outline:4px solid #fff;outline-offset:5px}
+.c-btn-lens p{position:absolute;inset:auto 0 0;margin:0;padding:60px 20px clamp(18px,3cqi,28px);text-align:center;font-weight:600;font-size:var(--text-2);text-wrap:balance;background:linear-gradient(#0000,rgb(0 0 0/.72))}
+@media (forced-colors:active){.c-btn-lens button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-lens button::after{transition:none}}
+</style>
+<section class="c-btn-lens" aria-label="The wood in October">
+  <img class="high" src="pictures/place-3.webp" alt="A green lake in a wood of firs, seen from high above"><img class="low" src="pictures/green-1.webp" alt="A straight path between tall pines in mist">
+  <button type="button"><canvas aria-hidden="true"></canvas><span>Go down there</span></button>
+  <p role="status">You are 200 metres above it.</p>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-lens')) {
+  const b = s.querySelector('button'), c = s.querySelector('canvas'), x = c.getContext('2d'), [hi, lo] = s.querySelectorAll('img'), word = b.querySelector('span'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const at = { x: 0, y: 0, z: 0 }, v = { x: 0, y: 0, z: 0 }, to = { x: 0, y: 0, z: 0 }; let W, H, w, h, r, d, raf = 0, last = 0, seen = true;
+  // The rim squeezes a lot of picture into a few dots, so it is drawn from a smaller copy or it would flicker.
+  const less = new Map(), small = (i, n) => { const k = i.src.slice(-20) + n; if (!less.has(k)) { let src = i, w = i.naturalWidth, q = i.naturalHeight; for (; n; n--) { w = Math.ceil(w / 2); q = Math.ceil(q / 2); const m = document.createElement('canvas'); m.width = w; m.height = q; m.getContext('2d').drawImage(src, 0, 0, w, q); src = m; } less.set(k, src); } return less.get(k); };
+  const pane = (i, X, Y, k, a, n) => { if (a <= 0 || !i.naturalWidth) return; const f = Math.max(W / i.naturalWidth, H / i.naturalHeight) * k, iw = i.naturalWidth * f, ih = i.naturalHeight * f; x.globalAlpha = a; x.drawImage(n ? small(i, n) : i, (W - iw) / 2 - X, (H - ih) / 2 - Y, iw, ih); };
+  // Rings from the rim inward. Each shows the picture at its own size, so what lies outside is pressed into the edge and the middle is a little larger.
+  const draw = () => {
+    const z = Math.max(0, at.z), kh = 1 + z * 1.6, kl = 1 + (1 - Math.min(1, z)) * .5, fade = Math.min(1, Math.max(0, (z - .3) / .45)); hi.style.scale = kh; lo.style.scale = kl; lo.style.opacity = fade; b.style.translate = `${at.x}px ${at.y}px`;
+    const cx = W / 2 + at.x, cy = H / 2 + at.y, rim = Math.min(34, h * .3), step = 1; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+    for (let e = 0; e <= rim; e += step) { const t = 1 - e / rim, out = 74 * t ** 2.4, sx = (w / 2 - e) / (w / 2 - e + out) * (1 + .16 * (1 - t)), sy = (h / 2 - e) / (h / 2 - e + out) * (1 + .16 * (1 - t));
+      x.save(); x.beginPath(); x.roundRect(e, e, w - 2 * e, h - 2 * e, Math.max(0, r - e)); x.clip(); x.translate(w / 2, h / 2); x.scale(sx, sy); const n = t > .6 ? 3 : t > .36 ? 2 : t > .12 ? 1 : 0; pane(hi, cx, cy, kh, 1, n); pane(lo, cx, cy, kl, fade, n); x.restore(); }
+    x.globalAlpha = 1;
+  };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016), busy = false; last = t; for (; dt > 0; dt -= .004) for (const k of 'xyz') { const f = k === 'z' ? 34 : 190; v[k] += ((to[k] - at[k]) * f - v[k] * (k === 'z' ? 11.6 : 15)) * .004; at[k] += v[k] * .004; } for (const k of 'xyz') if (Math.abs(v[k]) + Math.abs(to[k] - at[k]) > .002) busy = true; else at[k] = to[k]; draw(); raf = busy && seen ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (calm.matches) { Object.assign(at, to); draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; w = b.offsetWidth; h = b.offsetHeight; r = Math.min(h / 2, parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0); d = Math.min(2, devicePixelRatio || 1); c.width = w * d; c.height = h * d; draw(); };
+  s.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || calm.matches) return; const q = s.getBoundingClientRect(); to.x = ((e.clientX - q.left) / W - .5) * 32; to.y = ((e.clientY - q.top) / H - .5) * 28; go(); }); s.addEventListener('pointerleave', () => { to.x = to.y = 0; go(); });
+  b.onclick = () => { to.z = to.z ? 0 : 1; word.textContent = to.z ? 'Back up' : 'Go down there'; say.textContent = to.z ? 'On the path. Pine needles, and nobody else.' : 'You are 200 metres above it.'; go(); };
+  new ResizeObserver(fit).observe(s); for (const i of [hi, lo]) i.addEventListener('load', draw); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(s);
+}
+</script>

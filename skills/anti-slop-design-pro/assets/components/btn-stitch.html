@@ -1,0 +1,55 @@
+<!--
+id: btn-stitch
+title: A stitched leather strap with a popper that snaps shut
+use: closing and opening something that holds things: a bag, a basket, a trip, a day's work
+not: anything dangerous or quick; leather is for things people own
+motion: the strap comes down on its fold in 200ms, the popper snaps and the leather gives a little; it lifts on a spring
+keys: Tab to the strap, Enter or Space shuts and opens it
+scene: a satchel, close up, drawn
+-->
+<style>
+.c-btn-stitch{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--hide:oklch(from var(--accent) .5 .11 50);--thread:oklch(from var(--accent) .93 .04 84);height:28rem;color:var(--thread);background:var(--hide)}
+.c-btn-stitch .grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:hard-light;opacity:.34;pointer-events:none}
+.c-btn-stitch .shade{position:absolute;inset:0;background:radial-gradient(70% 90% at 62% 0,rgb(255 255 255/.24),#0000 70%),linear-gradient(#0000 55%,rgb(0 0 0/.42));pointer-events:none}
+/* The flap of the bag: a thick edge that throws a shadow, and a seam along it. */
+.c-btn-stitch .flap{position:absolute;inset:-40px -40px auto;height:calc(40px + 9.5rem);border-radius:0 0 46px 46px;overflow:hidden;background:linear-gradient(rgb(255 255 255/.06),rgb(0 0 0/.08)),var(--hide)}
+.c-btn-stitch .under{position:absolute;inset:-40px -40px auto;height:calc(40px + 9.5rem);border-radius:0 0 46px 46px;box-shadow:0 3px 0 oklch(from var(--accent) .36 .08 48),0 5px 1px rgb(0 0 0/.4),0 16px 18px rgb(0 0 0/.42)}
+.c-btn-stitch .seam{position:absolute;left:0;top:8.25rem;width:100%;height:10px;overflow:visible}
+.c-btn-stitch :is(.seam,.edge) :is(line,rect){fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:11 9}
+.c-btn-stitch .hole{stroke:rgb(0 0 0/.5);transform:translateY(2px)}.c-btn-stitch .yarn{stroke:var(--thread)}
+.c-btn-stitch .say{position:absolute;left:clamp(22px,4.4cqi,48px);bottom:clamp(22px,4cqi,42px);width:min(46cqi,27rem);text-shadow:0 -1px 0 rgb(0 0 0/.55),0 1px 0 rgb(255 255 255/.16)}
+.c-btn-stitch h2{--h:clamp(2.25rem,5.6cqi,3.75rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;color:oklch(from var(--accent) .95 .04 84)}
+.c-btn-stitch p{margin:12px 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-btn-stitch .hang{position:absolute;right:clamp(28px,11cqi,132px);top:0;width:14.5rem;height:21.5rem;perspective:1100px;perspective-origin:50% 60%}
+.c-btn-stitch .stud{position:absolute;left:50%;bottom:32px;width:60px;height:60px;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,oklch(from var(--accent) .96 .02 90) 0 7%,oklch(from var(--accent) .62 .05 80) 19% 22%,rgb(0 0 0/.55) 24% 30%,#0000 31%),conic-gradient(from 10deg,oklch(from var(--accent) .9 .05 90),oklch(from var(--accent) .55 .05 76) 20%,oklch(from var(--accent) .86 .05 88) 42%,oklch(from var(--accent) .5 .05 74) 62%,oklch(from var(--accent) .9 .05 90));box-shadow:0 2px 3px rgb(0 0 0/.5),inset 0 1px 1px #fff}
+.c-btn-stitch .cast{position:absolute;inset:0 6px 0;border-radius:0 0 60px 60px;background:rgb(0 0 0/.72);filter:blur(22px);transform-origin:50% 0;transform:translateY(4px) scale(1.02,.98);opacity:.6;transition:transform .22s var(--ease-out),opacity .22s,filter .22s}
+.c-btn-stitch .strap{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;inset:-50px 0 0;display:grid;grid-template-rows:1fr auto;justify-items:center;border-radius:0 0 64px 64px;background:radial-gradient(90% 60% at 50% 40%,rgb(255 255 255/.16),#0000),linear-gradient(rgb(0 0 0/.2),rgb(255 255 255/.12) 34%,#0000 60%,rgb(0 0 0/.2)),oklch(from var(--accent) .41 .11 40);box-shadow:inset 0 0 0 1px rgb(0 0 0/.24),inset 0 -2px 2px rgb(255 255 255/.24),0 4px 0 oklch(from var(--accent) .3 .07 40),0 5px 3px rgb(0 0 0/.4);transform-origin:50% 0;transform:translateY(var(--up,-3.75rem)) rotateX(30deg);transition:transform .5s var(--spring)}
+.c-btn-stitch .strap .grain{border-radius:inherit;overflow:hidden;opacity:.34}
+.c-btn-stitch .edge{position:absolute;inset:-20px 15px 16px;width:calc(100% - 30px);height:calc(100% + 4px);overflow:visible}
+.c-btn-stitch .word{position:relative;align-self:end;margin-bottom:26px;font:var(--display-weight) 1.875rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);text-align:center;color:oklch(from var(--accent) .95 .05 84);text-shadow:0 -1px 0 rgb(0 0 0/.6),0 1px 0 rgb(255 255 255/.16);max-width:6em}
+.c-btn-stitch .cap{position:relative;width:72px;height:72px;margin-bottom:26px;border-radius:50%;background:radial-gradient(60% 34% at 50% 20%,rgb(255 255 255/.95),#0000),radial-gradient(circle at 50% 46%,oklch(from var(--accent) .9 .07 90),oklch(from var(--accent) .66 .09 80) 58%,oklch(from var(--accent) .44 .07 70) 68%,oklch(from var(--accent) .84 .07 88) 71%);box-shadow:0 0 0 1px rgb(0 0 0/.4),0 3px 5px rgb(0 0 0/.55),0 0 0 7px rgb(0 0 0/.09)}
+.c-btn-stitch.shut .strap{transform:rotateX(0);animation:c-btn-stitch-snap .34s;transition:transform .2s cubic-bezier(.5,0,1,.7)}
+.c-btn-stitch.shut .cast{transform:translateY(6px) scale(1);filter:blur(8px);opacity:.75}
+@keyframes c-btn-stitch-snap{56%{scale:1}66%{scale:.976 .985}84%{scale:1.008}}
+.c-btn-stitch .strap:active{filter:brightness(.92)}.c-btn-stitch.shut .strap:active{scale:.985}
+.c-btn-stitch .strap:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (hover:hover){.c-btn-stitch:not(.shut) .strap:hover{transform:translateY(calc(var(--up,-3.75rem) + 8px)) rotateX(25deg)}}
+@container (max-width:44rem){.c-btn-stitch .say{width:auto;right:22px;bottom:20px}.c-btn-stitch .hang{right:50%;translate:50% 0;width:13rem;height:17.5rem}.c-btn-stitch:not(.shut) .strap{--up:-2.5rem}.c-btn-stitch :is(.flap,.under){height:calc(40px + 6rem)}.c-btn-stitch .seam{top:4.8rem}.c-btn-stitch .word{font-size:1.625rem;margin-bottom:16px}.c-btn-stitch .cap{margin-bottom:22px}.c-btn-stitch .stud{bottom:26px}}
+@media (forced-colors:active){.c-btn-stitch .strap{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-stitch *,.c-btn-stitch ::before,.c-btn-stitch ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-stitch" aria-labelledby="btn-stitch-h">
+  <svg class="grain" aria-hidden="true"><filter id="btn-stitch-g" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency=".12 .13" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 .6 0 0 0" result="n"/><feDiffuseLighting in="n" surfaceScale="2.2" diffuseConstant=".62" lighting-color="#fff"><feDistantLight azimuth="265" elevation="58"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#btn-stitch-g)"/></svg>
+  <div class="under"></div><div class="flap"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#btn-stitch-g)"/></svg></div><div class="shade"></div>
+  <svg class="seam" aria-hidden="true"><line class="hole" x1="0" y1="5" x2="100%" y2="5"/><line class="yarn" x1="0" y1="5" x2="100%" y2="5"/></svg>
+  <div class="say"><h2 id="btn-stitch-h">Keys, a notebook, one apple</h2><p role="status">All in. The bag is still open.</p></div>
+  <div class="hang"><i class="stud"></i><i class="cast"></i>
+    <button class="strap" type="button"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#btn-stitch-g)"/></svg><svg class="edge" aria-hidden="true"><rect class="hole" width="100%" height="100%" rx="50"/><rect class="yarn" width="100%" height="100%" rx="50"/></svg><span class="word">Shut the bag</span><i class="cap"></i></button></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-stitch')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const b = s.querySelector('.strap'), say = s.querySelector('p');
+  b.onclick = () => { const shut = s.classList.toggle('shut'); b.querySelector('.word').textContent = shut ? 'Open the bag' : 'Shut the bag'; say.textContent = shut ? 'Shut. It can go on your back now.' : 'Open again. Nothing has gone.'; };
+}
+</script>

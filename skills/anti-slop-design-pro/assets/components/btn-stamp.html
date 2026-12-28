@@ -1,0 +1,71 @@
+<!--
+id: btn-stamp
+title: A rubber stamp that marks the form with today's date
+use: the moment a paper is done with: paid, seen, approved, received
+not: a mark that must be able to vanish without trace; a stamp is meant to stay
+motion: the stamp comes over, strikes and goes back to its place in half a second; the ink is there from the strike on
+keys: arrows choose the word, Tab to the stamp, Enter or Space brings it down
+scene: a bill on a desk, drawn; the date is today's
+-->
+<style>
+.c-btn-stamp{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--ink2:oklch(from var(--accent) .42 .19 268);height:28rem;color:oklch(from var(--accent) .28 .06 0);background:radial-gradient(70% 90% at 70% -10%,rgb(255 255 255/.55),#0000 80%),oklch(from var(--accent) .84 .07 2)}
+.c-btn-stamp .form{position:absolute;left:clamp(16px,5cqi,56px);top:clamp(20px,3.4cqi,36px);width:min(33rem,58cqi);height:33rem;padding:clamp(18px,3cqi,34px);color:oklch(from var(--accent) .26 .02 270);rotate:-1.2deg}
+.c-btn-stamp .form::before,.c-btn-stamp .form::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:3px;background:linear-gradient(105deg,#fff,oklch(from var(--accent) .972 .006 80));box-shadow:0 0 0 .5px rgb(0 0 0/.1),0 1px 2px rgb(0 0 0/.2)}.c-btn-stamp .form::before{rotate:1.3deg;background:oklch(from var(--accent) .93 .01 80);box-shadow:0 18px 30px -8px oklch(from var(--accent) .4 .1 0/.5)}
+.c-btn-stamp h2{--h:clamp(1.75rem,4.4cqi,2.875rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-btn-stamp dl{display:grid;grid-template-columns:1fr auto;margin:clamp(14px,2.2cqi,24px) 0 0;font-weight:500;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-btn-stamp :is(dt,dd){margin:0;padding:9px 0;box-shadow:0 1px 0 rgb(0 0 0/.12)}.c-btn-stamp dd{text-align:right;padding-left:16px}
+.c-btn-stamp :is(dt,dd):nth-last-child(-n+2){font-weight:700;box-shadow:none;font-size:1.25rem}
+.c-btn-stamp .marks{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+.c-btn-stamp .marks svg{position:absolute;left:46%;top:47%;width:min(17rem,62%);translate:-50% -50%;overflow:visible;color:var(--ink2)}
+.c-btn-stamp .marks text{font-family:var(--font-display);fill:currentColor;text-anchor:middle}
+/* The stamp: a turned handle, a brass collar, a block with its word on the front, rubber under it. */
+.c-btn-stamp .stamp{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;z-index:2;right:clamp(28px,8cqi,100px);bottom:3.25rem;width:14.5rem;height:19rem;transition:translate .35s var(--spring)}
+.c-btn-stamp .stamp:focus-visible{outline:3px solid currentColor;outline-offset:8px;border-radius:18px}
+.c-btn-stamp .stamp>i{position:absolute;left:50%;translate:-50% 0}
+.c-btn-stamp .cast{bottom:-14px;width:96%;height:34px;border-radius:50%;background:oklch(from var(--accent) .34 .1 0/.6);filter:blur(11px)}
+.c-btn-stamp .grip{top:0;width:7.25rem;height:7.5rem;border-radius:46% 46% 42% 42%/52% 52% 40% 40%;background:radial-gradient(36% 22% at 42% 17%,rgb(255 255 255/.85),#0000),linear-gradient(90deg,rgb(0 0 0/.3),rgb(255 255 255/.22) 30%,#0000 55%,rgb(0 0 0/.42)),oklch(from var(--accent) .5 .12 38);box-shadow:inset 0 -9px 14px rgb(0 0 0/.3)}
+.c-btn-stamp .neck{top:6.9rem;width:3.3rem;height:5rem;background:linear-gradient(90deg,rgb(0 0 0/.34),rgb(255 255 255/.24) 32%,#0000 55%,rgb(0 0 0/.44)),linear-gradient(rgb(0 0 0/.45),#0000 26%),oklch(from var(--accent) .5 .12 38);clip-path:polygon(0 0,100% 0,86% 40%,92% 100%,8% 100%,14% 40%)}
+.c-btn-stamp .ring{top:11.4rem;width:4.5rem;height:1.35rem;border-radius:5px;background:linear-gradient(90deg,oklch(from var(--accent) .5 .09 74),oklch(from var(--accent) .96 .07 94) 32%,oklch(from var(--accent) .7 .11 82) 56%,oklch(from var(--accent) .42 .08 68));box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 2px 3px rgb(0 0 0/.4)}
+.c-btn-stamp .block{bottom:12px;width:100%;height:5.4rem;display:grid;place-items:center;border-radius:12px 12px 5px 5px;font:var(--display-weight) 2.25rem/1 var(--font-display);letter-spacing:var(--display-tracking);color:oklch(from var(--accent) .95 .04 80);background:linear-gradient(rgb(255 255 255/.3),#0000 14%,rgb(0 0 0/.3)),oklch(from var(--accent) .42 .11 36);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.5),0 4px 6px rgb(0 0 0/.2);text-shadow:0 -1px 0 rgb(0 0 0/.5)}
+.c-btn-stamp .rub{bottom:0;width:95%;height:14px;border-radius:0 0 4px 4px;background:linear-gradient(oklch(from var(--accent) .3 .05 268),oklch(from var(--accent) .42 .16 268))}
+.c-btn-stamp .stamp:active{translate:0 5px;transition-duration:.09s}
+@media (hover:hover){.c-btn-stamp .stamp:hover:not(:active){translate:0 -5px}}
+.c-btn-stamp .foot{position:absolute;z-index:3;left:clamp(16px,3.6cqi,40px);bottom:clamp(16px,3cqi,30px);display:flex;align-items:center;gap:12px}
+.c-btn-stamp .foot fieldset{display:flex;margin:0;padding:4px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);color:#fff;background:oklch(from var(--accent) .28 .06 0);box-shadow:0 10px 20px -6px oklch(from var(--accent) .3 .1 0/.6)}
+.c-btn-stamp legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-btn-stamp label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-btn-stamp label input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-btn-stamp label:has(:checked){color:oklch(from var(--accent) .28 .06 0);background:linear-gradient(#fff,oklch(from var(--accent) .93 .02 2))}
+.c-btn-stamp label:has(:focus-visible){outline:3px solid oklch(from var(--accent) .28 .06 0);outline-offset:6px}
+.c-btn-stamp .new{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;letter-spacing:-.01em;transition:scale .35s var(--spring);color:oklch(from var(--accent) .28 .06 0);background:linear-gradient(#fff,oklch(from var(--accent) .94 .02 2));box-shadow:0 1px 1px rgb(0 0 0/.2),0 10px 20px -6px oklch(from var(--accent) .3 .1 0/.5)}.c-btn-stamp .new[hidden]{display:none}.c-btn-stamp .new:active{scale:.96}.c-btn-stamp .new:focus-visible{outline:3px solid oklch(from var(--accent) .28 .06 0);outline-offset:3px}
+.c-btn-stamp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:44rem){.c-btn-stamp .form{width:calc(100% - 32px);height:19rem}.c-btn-stamp h2{font-size:clamp(1.5rem,7.6cqi,1.875rem)}.c-btn-stamp dl{margin-top:10px}.c-btn-stamp .stamp{right:14px;bottom:1.25rem;scale:.6;transform-origin:100% 100%}.c-btn-stamp .stamp:active{scale:.59}.c-btn-stamp .marks svg{top:76%;left:36%}.c-btn-stamp .foot{flex-direction:column-reverse;align-items:start}}
+@media (forced-colors:active){.c-btn-stamp .stamp{border:2px solid ButtonText}.c-btn-stamp label:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-btn-stamp *,.c-btn-stamp ::before,.c-btn-stamp ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-stamp" aria-labelledby="btn-stamp-h">
+  <div class="form"><h2 id="btn-stamp-h">Two chairs, new seats</h2><dl><dt>Cane, 14 metres</dt><dd>£22.00</dd><dt>Six hours at the bench</dt><dd>£96.00</dd><dt>To pay</dt><dd>£118.00</dd></dl><div class="marks" aria-hidden="true"></div></div>
+  <button class="stamp" type="button" aria-label="Stamp it Paid"><i class="cast"></i><i class="rub"></i><i class="neck"></i><i class="ring"></i><i class="grip"></i><i class="block">Paid</i></button>
+  <div class="foot"><fieldset><legend>What the stamp says</legend><label><input type="radio" name="btn-stamp-word" value="Paid" checked>Paid</label><label><input type="radio" name="btn-stamp-word" value="Seen">Seen</label></fieldset><button class="new" type="button" hidden>Fresh copy</button></div>
+  <p class="sr" role="status"></p>
+</section>
+<script type="module">
+let ids = 0;
+for (const s of document.querySelectorAll('.c-btn-stamp')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), b = $('.stamp'), marks = $('.marks'), fresh = $('.new'), group = `btn-stamp-word-${++ids}`, calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let busy = false, n = 0; s.querySelectorAll('input').forEach((r) => { r.name = group; });
+  const word = () => $('input:checked').value, today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  s.addEventListener('change', () => { $('.block').textContent = word(); b.ariaLabel = `Stamp it ${word()}`; });
+  // Ink never takes evenly: a coarse noise leaves places dry, a fine one roughens the edge, and each strike has a noise of its own.
+  const mark = () => {
+    const id = `btn-stamp-ink-${ids++}`, turn = -9 + Math.sin(++n * 4.1) * 6, off = n > 1 ? `margin:${(Math.sin(n * 9) * 34).toFixed(0)}px 0 0 ${(Math.cos(n * 5) * 40).toFixed(0)}px` : '';
+    marks.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 270 132" style="rotate:${turn.toFixed(1)}deg;${off}"><filter id="${id}" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="${n * 7}" result="a"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 0 -1.55" result="dry"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="${n}" result="f"/><feDisplacementMap in="SourceGraphic" in2="f" scale="3.2" result="r"/><feComposite in="r" in2="dry" operator="in"/></filter><g filter="url(#${id})" opacity=".9"><rect x="5" y="5" width="260" height="122" rx="14" fill="none" stroke="currentColor" stroke-width="6"/><text x="135" y="80" font-size="74" font-weight="800" letter-spacing="-2">${word()}</text><text x="135" y="111" font-size="22" font-weight="700">${today()}</text></g></svg>`);
+    if (marks.children.length > 4) marks.firstChild.remove(); $('.sr').textContent = `Stamped: ${word()}, ${today()}.`; fresh.hidden = false; s.dispatchEvent(new CustomEvent('stamped', { bubbles: true, detail: { word: word() } }));
+  };
+  b.onclick = () => {
+    if (busy) return; if (calm) return mark(); busy = true; const f = marks.getBoundingClientRect(), r = b.getBoundingClientRect(), k = r.width / b.offsetWidth, narrow = s.clientWidth < 704, dx = (f.left + f.width * (narrow ? .4 : .46) - r.left - r.width / 2) / k, dy = (f.top + f.height * (narrow ? .66 : .47) + 34 * k - r.bottom) / k;
+    b.animate([{ transform: 'none', easing: 'cubic-bezier(.4,0,.4,1)' }, { transform: `translate(${dx}px,${dy - 60}px) rotate(-4deg)`, offset: .42, easing: 'cubic-bezier(.6,0,1,.7)' }, { transform: `translate(${dx}px,${dy}px) scale(1.03,.95)`, offset: .56 }, { transform: `translate(${dx}px,${dy}px) scale(1.03,.95)`, offset: .62, easing: 'cubic-bezier(.3,0,.2,1)' }, { transform: 'none' }], 620).onfinish = () => { busy = false; }; setTimeout(mark, 350);
+  };
+  fresh.onclick = () => { marks.replaceChildren(); n = 0; fresh.hidden = true; $('.sr').textContent = 'A fresh copy, not stamped.'; b.focus({ preventScroll: true, focusVisible: fresh.matches(':focus-visible') }); };
+}
+</script>

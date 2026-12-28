@@ -23,7 +23,7 @@ test('every make sets only known properties, and worn on one part it puts back w
 });
 
 test('every property a make can set is used by a part, and every one a part asks for exists', () => {
-  const all = components().map((c) => c.html).join('\n'), asked = new Set([...all.matchAll(/var\(--((?:btn|key|bare)-[a-z]+)/g)].map((x) => x[1]));
+  const asked = new Set(components().flatMap((c) => [...c.html.matchAll(/var\(--((?:btn|key|bare)-[a-z-]+)/g)].map((x) => x[1]).filter((v) => !v.startsWith(`${c.id}-`))));
   for (const v of MAKE_VARS) assert.ok(asked.has(v), `${v} is used by nothing`);
   for (const v of asked) assert.ok(MAKE_VARS.includes(v), `${v} does not exist`);
 });

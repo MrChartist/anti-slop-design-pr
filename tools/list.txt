@@ -36,6 +36,42 @@ Copy button | proves it copied | *btn-copy
 Magnetic button | leans to the pointer | *btn-magnet
 App store buttons | own drawing, no copied badge | *btn-store
 Button that follows the page | sticky buy or book bar | *btn-follow
+Button that becomes a note | closed, writing, note left | *btn-becomes
+Follow rolls into Following | follow, following, leave | *btn-swap
+Clear lens over a picture | above, gone down, back up | *btn-lens
+Picture strip inside a headline | strip, fully open | *btn-picture
+Seat button that counts down | seats left, yours, given back | *btn-seats
+Thing drops into the button | put in, count with minus and plus | *btn-basket
+Hold to speak | ready, recording, sent | *btn-voice
+Send with time to take it back | sealed and counting, taken back, flown | *btn-undo-send
+Play button with a dial | paused, playing, turned to a place | *btn-play-ring
+Next picture in the corner | forward and back | *btn-corner
+One warm light on the edge | the light follows the pointer | *btn-edge-light
+Words underlined by a marker | underlined, marked over | *btn-marker
+Words break into progress dots | ready, working, done | *btn-dots
+Two answers, one slanted line | open, yes, no, think again | *btn-choose-two
+Button that warms until ready | counting, ready, ordered | *btn-countdown
+Nearest three on a map | whole map, found | *btn-location
+One enormous word | word, opened page | *btn-big-type
+Button stands up as a phone | code shown, paired | *btn-pair-phone
+Jelly you can poke | rest, held, sprung back | *btn-jelly
+Brass bell push | rest, down, sound off | *btn-brass
+Paper tab torn off | whole, torn, put back | *btn-paper
+Wax seal | warm, sealed, gone | *btn-wax
+Leather strap that shuts | open, shut | *btn-stitch
+Frozen window you wipe clear | frosted, clear | *btn-ice
+Lit studio key | off air, on air with running time | *btn-switchboard
+Spring plunger | pulled by strength, let go | *btn-spring
+Camera shutter with two stages | half down in focus, taken | *btn-shutter
+Bottle that fills | empty, filling, full | *btn-liquid
+Two halves that snap together | apart, joined | *btn-magnetic-snap
+Neon sign | off, lit | *btn-neon
+Warm tile in a glazed wall | cold, warming outward, warm | *btn-ceramic
+Soft cushion that leads breathing | rest, in, out | *btn-cushion
+Key that opens the door | locked, turning, open | *btn-key-turn
+Pull cord that lights a room | dark, pulled, lit | *btn-chain
+Rubber stamp | stamped, fresh copy | *btn-stamp
+Guarded switch with a countdown | covered, lifted, counting, called back | *btn-rocket-flap
 ## C. Switches and small controls | controls | Controls | Small things people touch all day. Show the answer while the hand is still moving, and let every one of them be worked without a mouse.
 Switch | plain, glass, with icon | *ctl-switch
 Checkbox and radio | plain, card, picture | *choice

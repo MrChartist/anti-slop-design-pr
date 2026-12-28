@@ -1,0 +1,53 @@
+<!--
+id: btn-edge-light
+title: A dark button with one warm light that runs along its edge to your hand
+use: the single action on a dark, quiet page: a night mode, a planetarium, a late booking
+not: pale pages, or more than one in a view; a light on everything is a fairground
+motion: as you come near the light runs once round and waits at the point nearest you; pressed, it fills the whole edge, 700ms
+keys: on focus the light comes round to the top; Enter sets it, Enter again puts it out
+picture: a thing in the dark, lit from one side
+-->
+<style>
+.c-btn-edge-light{--warm:oklch(from var(--accent) .88 .1 78);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;font-family:var(--font-body)}
+.c-btn-edge-light>img{position:absolute;left:50%;top:-5%;z-index:-1;width:clamp(33rem,84cqi,54rem);height:auto;translate:-50% 0;filter:contrast(1.08)}
+.c-btn-edge-light .foot{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:16px;padding:90px 16px clamp(18px,3cqi,30px);text-align:center;background:linear-gradient(#0000,#000 46%)}
+.c-btn-edge-light h2{text-wrap:balance;position:relative;margin:0 0 10px;font:var(--display-weight) clamp(1.75rem,4.6cqi,3rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-btn-edge-light p{position:relative;margin:0;min-height:1.5em;font-weight:500;color:rgb(255 255 255/.8);text-wrap:balance}
+.c-btn-edge-light button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:min(30rem,100%);height:104px;border-radius:min(var(--radius-control),52px);font:var(--display-weight) clamp(1.375rem,3.4cqi,1.75rem)/1 var(--font-display);letter-spacing:-.03em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:linear-gradient(rgb(255 255 255/.09),rgb(255 255 255/.03)),#000;box-shadow:inset 0 0 0 1px rgb(255 255 255/.16),0 20px 40px #000;transition:scale .4s var(--spring)}
+/* A little of the light falls on the face of the button too. */
+.c-btn-edge-light button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(11rem 6rem at var(--x,50%) var(--y,0%),oklch(from var(--warm) l c h/.34),#0000);opacity:var(--near,.55);transition:opacity .4s}
+.c-btn-edge-light span{position:relative}
+.c-btn-edge-light svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none}
+.c-btn-edge-light rect{stroke:var(--warm);stroke-width:2.5;stroke-linecap:round;opacity:.2}
+.c-btn-edge-light .soft{stroke-width:12;filter:url(#btn-edge-light-soft);opacity:.8}
+.c-btn-edge-light .core{stroke:#fff;opacity:.8}
+.c-btn-edge-light button:active{scale:.97}
+.c-btn-edge-light button:focus-visible{outline:3px solid #fff;outline-offset:9px}
+@media (forced-colors:active){.c-btn-edge-light button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-edge-light *,.c-btn-edge-light *::before{transition:none!important}}
+</style>
+<section class="c-btn-edge-light" aria-labelledby="btn-edge-light-h">
+  <img src="pictures/saturn.webp" alt="Saturn and its rings, lit from one side, the rest in shadow">
+  <div class="foot"><h2 id="btn-edge-light-h">Saturn clears the roof at 4:32</h2><button type="button" aria-pressed="false"><svg aria-hidden="true"><defs><filter id="btn-edge-light-soft" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8"/></filter></defs><rect class="soft"/></svg><span>Wake me for it</span></button><p role="status">Clear sky until six. Sample times.</p></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-edge-light')) {
+  const b = s.querySelector('button'), svg = b.querySelector('svg'), LONG = [.15, .24, .21, .18, .15, .12, .09, .06, .03]; svg.insertAdjacentHTML('beforeend', '<rect/>'.repeat(7) + '<rect class="core"/>');
+  // Many faint strokes of falling length make one that is bright in the middle and thins out to both ends.
+  const rects = [...svg.querySelectorAll('rect')], word = b.querySelector('span'), say = s.querySelector('p'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // at: where the light is, in turns round the edge. full: how much of the edge is lit.
+  let at = 0, v = 0, to = 0, full = 0, set = false, near = false, pts = [], top = 0, raf = 0, last = 0;
+  const draw = () => { const p = pts[Math.round((((at % 1) + 1) % 1) * 200) % 200]; if (!p) return; rects.forEach((r, i) => { const l = LONG[i] + (1 - LONG[i]) * full; r.setAttribute('stroke-dasharray', full > .995 ? 'none' : `${l} ${1 - l}`); r.setAttribute('stroke-dashoffset', l / 2 - at); }); b.style.setProperty('--x', `${p[0]}%`); b.style.setProperty('--y', `${p[1]}%`); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; for (; dt > 0; dt -= .004) { v += ((to - at) * 46 - v * 12.5) * .004; at += v * .004; full += Math.sign(+set - full) * Math.min(Math.abs(+set - full), .004 / .7); } draw(); raf = Math.abs(v) + Math.abs(to - at) + Math.abs(+set - full) > .001 ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (calm.matches) { at = to; full = +set; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const fit = () => { const w = b.offsetWidth, h = b.offsetHeight, r = Math.min(h / 2, parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0); for (const q of rects) { for (const [k, x] of Object.entries({ x: .5, y: .5, width: w - 1, height: h - 1, rx: r })) q.setAttribute(k, x); q.setAttribute('pathLength', 1); }
+    const L = rects[0].getTotalLength(); pts = Array.from({ length: 200 }, (_, i) => { const p = rects[0].getPointAtLength(L * i / 200); return [p.x / w * 100, p.y / h * 100, p.x, p.y]; }); const before = top; top = nearest(w / 2, 0); if (!near) { to += top - before; if (!raf) at = to; } draw(); };
+  const nearest = (x, y) => { let m = 0, d = 1e9; pts.forEach((p, i) => { const q = (p[2] - x) ** 2 + (p[3] - y) ** 2; if (q < d) { d = q; m = i; } }); return m / 200; };
+  const aim = (p, lap = 0) => { to += ((p - to) % 1 + 1.5) % 1 - .5 + lap; go(); };
+  s.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = b.getBoundingClientRect(), k = b.offsetWidth / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k, close = x > -120 && x < b.offsetWidth + 120 && y > -90 && y < b.offsetHeight + 90; if (!close) { if (near) leave(); return; } aim(nearest(x, y), near ? 0 : 1); near = true; b.style.setProperty('--near', 1); });
+  const leave = () => { near = false; aim(top); b.style.removeProperty('--near'); }; s.addEventListener('pointerleave', () => near && leave());
+  b.addEventListener('focus', () => { if (b.matches(':focus-visible') && !near) aim(top, 1); });
+  b.onclick = () => { set = !set; b.ariaPressed = String(set); word.textContent = set ? 'Waking you at 4:20' : 'Wake me for it'; say.textContent = set ? 'Twelve minutes to find your coat. Press again to sleep on.' : 'Put out. Sleep well.'; go(); s.dispatchEvent(new CustomEvent('woken', { bubbles: true, detail: set })); };
+  new ResizeObserver(fit).observe(b);
+}
+</script>

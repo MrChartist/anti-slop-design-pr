@@ -1,0 +1,56 @@
+<!--
+id: btn-undo-send
+title: Send, with eight seconds to take it back before it flies
+use: mail and messages that go to someone else and cannot be fetched again
+not: things that must go this second, or that can be changed after sending
+motion: the letter slides into its envelope, 420ms; a line of light runs out round the button for eight seconds; only then the envelope leaves
+keys: Enter sends, Enter again takes it back; the seconds are read out at the start and near the end
+-->
+<style>
+.c-btn-undo-send{--desk:oklch(from var(--accent) .33 .065 165);--paper:oklch(from var(--accent) .96 .02 85);--env:oklch(from var(--accent) .86 .05 75);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:30rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(80% 80% at 50% -10%,oklch(from var(--desk) calc(l + .16) c h),#0000 80%),var(--desk);font-family:var(--font-body)}
+.c-btn-undo-send h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-btn-undo-send .post{position:absolute;left:50%;top:8.1rem;width:min(23rem,88cqi);height:10.8rem;translate:-50% 0;perspective:900px;filter:drop-shadow(0 2px 2px rgb(0 0 0/.3)) drop-shadow(0 26px 24px rgb(0 0 0/.42))}
+.c-btn-undo-send .post>*{position:absolute;inset:0}
+.c-btn-undo-send .in{border-radius:6px 6px 14px 14px;background:linear-gradient(rgb(0 0 0/.36),rgb(0 0 0/.1)),var(--env)}
+.c-btn-undo-send .flap{z-index:0;height:62%;bottom:auto;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,55% 91%,52.6% 95.4%,50% 97%,47.4% 95.4%,45% 91%);background:linear-gradient(rgb(255 255 255/.24),#0000),color-mix(in oklab,var(--env),#000 10%);rotate:x 180deg;transition:rotate .42s var(--ease-move),z-index 0s .2s}
+.c-btn-undo-send .letter{z-index:1;inset:-4.4rem 5% 4.7rem;padding:18px 16px;text-align:center;border-radius:4px;color:#000;background:linear-gradient(rgb(0 0 0/.03),#0000 30%),var(--paper);box-shadow:0 1px 2px rgb(0 0 0/.3);font-weight:500;font-size:1.0625rem;line-height:1.5;transition:translate .42s var(--ease-move) .16s}
+.c-btn-undo-send .letter b{display:block;margin-bottom:4px;font:var(--display-weight) 1.5rem/1.2 var(--font-display);letter-spacing:-.03em}
+.c-btn-undo-send .front{z-index:2;border-radius:0 0 14px 14px;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);background:linear-gradient(172deg,rgb(255 255 255/.34),#0000 46%),linear-gradient(33deg,rgb(0 0 0/.09) 49.8%,#0000 50.2%),linear-gradient(-33deg,rgb(0 0 0/.09) 49.8%,#0000 50.2%),var(--env)}
+.c-btn-undo-send.shut .letter{translate:0 4.55rem;transition-delay:0s}
+.c-btn-undo-send.shut .flap{rotate:x 0deg;z-index:3;transition:rotate .42s var(--ease-move) .26s,z-index 0s .4s}
+.c-btn-undo-send.gone .post{visibility:hidden}
+.c-btn-undo-send .foot{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:10px;padding:0 16px clamp(16px,2.4cqi,24px);text-align:center}
+.c-btn-undo-send button{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:min(19rem,100%);height:80px;border-radius:min(var(--radius-control),40px);font:var(--display-weight) 1.5rem/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9)),#fff;box-shadow:inset 0 -3px 5px rgb(0 0 0/.12),0 2px 3px rgb(0 0 0/.3),0 24px 34px -14px rgb(0 0 0/.7);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),background-color .3s,color .3s}
+.c-btn-undo-send.wait button{color:#fff;background:linear-gradient(rgb(255 255 255/.12),#0000 50%),oklch(from var(--desk) .2 .04 h);box-shadow:inset 0 1px 1px rgb(255 255 255/.3),0 24px 34px -14px rgb(0 0 0/.7)}
+.c-btn-undo-send svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none}
+.c-btn-undo-send rect{stroke-width:5;stroke-linecap:round;stroke:oklch(from var(--accent) .88 .15 90);stroke-dasharray:1 1;stroke-dashoffset:var(--out,0);opacity:0;transition:opacity .25s}
+.c-btn-undo-send .wait-on{stroke:rgb(255 255 255/.16);stroke-dasharray:none}
+.c-btn-undo-send.wait rect{opacity:1}
+.c-btn-undo-send p{position:relative;margin:0;min-height:1.5em;font-weight:500;color:rgb(255 255 255/.86);text-wrap:balance}
+.c-btn-undo-send button:active{scale:.96}
+.c-btn-undo-send button:focus-visible{outline:3px solid #fff;outline-offset:7px}
+@media (hover:hover){.c-btn-undo-send button:hover:not(:active){scale:1.02}}
+@media (forced-colors:active){.c-btn-undo-send button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-undo-send *{transition:none!important}}
+</style>
+<section class="c-btn-undo-send" aria-labelledby="btn-undo-send-h"><h2 id="btn-undo-send-h">Your letter to Ada</h2>
+  <div class="post"><div class="in"></div><div class="flap"></div><div class="letter"><b>Dear Ada,</b>the blue house is for sale again. Come before I do something foolish.</div><div class="front"></div></div>
+  <div class="foot"><button type="button"><svg aria-hidden="true"><rect class="wait-on"/><rect class="run" pathLength="1"/></svg><span>Send it to Ada</span></button><p role="status">Eight seconds to change your mind.</p></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-undo-send')) {
+  const $ = (q) => s.querySelector(q), b = $('button'), word = b.querySelector('span'), run = $('.run'), say = $('p'), post = $('.post'), WAIT = 8000, calm = matchMedia('(prefers-reduced-motion:reduce)'); let is = 'ready', till = 0, timer;
+  const fit = () => { const w = b.offsetWidth, h = b.offsetHeight, r = Math.min(h / 2, parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0); for (const q of b.querySelectorAll('rect')) for (const [k, v] of Object.entries({ x: -4.5, y: -4.5, width: w + 9, height: h + 9, rx: r ? r + 4.5 : 0 })) q.setAttribute(k, v); }; new ResizeObserver(fit).observe(b);
+  const set = (to, w, line) => { is = to; s.classList.toggle('wait', to === 'wait'); s.classList.toggle('shut', to === 'wait' || to === 'sent'); word.textContent = w; if (line) say.textContent = line; };
+  const tick = () => { const left = till - Date.now(); if (!s.isConnected) return clearInterval(timer); if (left <= 0) return send(); run.style.setProperty('--out', (1 - left / WAIT).toFixed(4)); const n = Math.ceil(left / 1000), w = `Take it back, ${n}`; if (word.textContent !== w) { word.textContent = w; if (n === 3) say.textContent = 'Three seconds left.'; } };
+  // Only here does it really go. Call your server from here, or from "sent".
+  const send = () => { clearInterval(timer); set('sent', 'Write another', `Sent at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}. Ada has it.`); s.dispatchEvent(new CustomEvent('sent', { bubbles: true }));
+    const done = () => { if (is === 'sent') s.classList.add('gone'); }; if (calm.matches) return done();
+    post.animate([{ transform: 'none' }, { transform: 'translate(-3%,5%) rotate(-5deg)', offset: .22, easing: 'cubic-bezier(.5,0,.9,.5)' }, { transform: 'translate(34cqi,-32rem) rotate(24deg) scale(.55)' }], { duration: 620, easing: 'ease-out' }).finished.then(done, () => {}); };
+  b.onclick = () => {
+    if (is === 'ready') { till = Date.now() + WAIT; set('wait', 'Take it back, 8', 'Sealed, not sent. Eight seconds.'); timer = setInterval(tick, calm.matches ? 500 : 40); tick(); }
+    else if (is === 'wait') { clearInterval(timer); set('ready', 'Send it to Ada', 'Back on your desk. Nothing was sent.'); }
+    else { for (const a of post.getAnimations()) a.cancel(); s.classList.remove('gone'); set('ready', 'Send it to Ada', 'Eight seconds to change your mind.'); if (!calm.matches) post.animate({ opacity: [0, 1], transform: ['translateY(40px)', 'none'] }, { duration: 380, easing: 'ease-out' }); }
+  };
+}
+</script>

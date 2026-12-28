@@ -1,0 +1,62 @@
+<!--
+id: btn-wax
+title: Warm wax on a letter, pressed flat to send it
+use: sending something that was written with care: a letter, a long message, an invitation, a signed offer
+not: chat, where people send forty times a day
+motion: the wax spreads under the finger in 90ms and keeps the mark; the flap lies down, and a second later the letter leaves upward in 450ms
+keys: Tab to the wax, Enter or Space seals and sends; the same place then starts another
+scene: a letter on green cloth, drawn
+-->
+<style>
+.c-btn-wax{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;height:28rem;color:#fff;background:radial-gradient(80% 90% at 50% -10%,oklch(from var(--accent) .5 .075 158),oklch(from var(--accent) .27 .05 162))}
+.c-btn-wax .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.c-btn-wax .say{position:absolute;z-index:2;inset:clamp(22px,3.6cqi,38px) clamp(20px,4cqi,44px) auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 30px}
+.c-btn-wax h2{--h:clamp(2.25rem,5.6cqi,3.75rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-btn-wax p{margin:0;font-weight:500;font-size:1.0625rem}
+.c-btn-wax .letter{position:absolute;left:50%;top:9.6rem;width:clamp(31rem,64cqi,44rem);aspect-ratio:64/42;translate:-50% 0;transition:translate .5s var(--ease-out),rotate .5s var(--ease-out)}
+.c-btn-wax.gone .letter{translate:-50% -46rem;rotate:4deg;transition:translate .45s cubic-bezier(.5,0,.9,.6),rotate .45s ease-in}
+.c-btn-wax.fresh .letter{translate:-50% 24rem;transition:none}
+.c-btn-wax .letter svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-btn-wax .flap{transform-origin:50% 0;transform:scaleY(1.045);transition:transform .4s var(--spring)}
+.c-btn-wax .cast{fill:rgb(0 0 0/.42);transform:translateY(17px);transition:transform .4s var(--spring),opacity .3s;opacity:.7}
+.c-btn-wax:is(.shut,.gone) .flap{transform:none}.c-btn-wax:is(.shut,.gone) .cast{transform:translateY(3px);opacity:.8}
+.c-btn-wax .wax{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;left:50%;top:45%;width:11.5rem;aspect-ratio:1;translate:-50% -50%;border-radius:50%;filter:drop-shadow(0 2px 1px rgb(0 0 0/.35)) drop-shadow(0 8px 9px rgb(0 0 0/.28))}
+.c-btn-wax .wax svg{transition:opacity .16s,scale .34s var(--spring)}
+.c-btn-wax .set{opacity:0;scale:.9}
+.c-btn-wax .wax:active .warm{scale:1.07 1.03;transition-duration:.09s}
+.c-btn-wax:is(.shut,.gone) .warm{opacity:0;scale:1.12}.c-btn-wax:is(.shut,.gone) .set{opacity:1;scale:1}
+.c-btn-wax .red{flood-color:oklch(from var(--accent) .5 .19 26)}
+.c-btn-wax .again{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;display:inline-grid;place-items:center;min-height:48px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1rem;letter-spacing:-.01em;transition:scale .35s var(--spring);position:absolute;left:50%;top:50%;translate:-50% 0;color:oklch(from var(--accent) .27 .05 162);background:linear-gradient(#fff,oklch(from var(--accent) .95 .02 158));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.3),0 12px 24px -8px rgb(0 0 0/.5);opacity:0;visibility:hidden;transition:scale .35s var(--spring),opacity .25s,visibility .25s}
+.c-btn-wax.gone .again{opacity:1;visibility:visible;transition:scale .35s var(--spring),opacity .25s .3s}.c-btn-wax .again:active{scale:.96}
+.c-btn-wax :is(.wax,.again):focus-visible{outline:3px solid oklch(from var(--accent) .27 .05 162);outline-offset:2px;box-shadow:0 0 0 8px #fff}.c-btn-wax .again:focus-visible{outline-color:#fff;outline-offset:4px;box-shadow:none}
+@media (forced-colors:active){.c-btn-wax .wax{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-wax *,.c-btn-wax ::before,.c-btn-wax ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-wax" aria-labelledby="btn-wax-h">
+  <svg class="grain" aria-hidden="true"><filter id="btn-wax-cloth"><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="2"/><feColorMatrix type="matrix" values=".5 .5 0 0 0 .5 .5 0 0 0 .5 .5 0 0 0 0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#btn-wax-cloth)"/></svg>
+  <div class="say"><h2 id="btn-wax-h">Four pages to Ines</h2><p role="status">The wax is warm. Press it and it goes.</p></div>
+  <button class="again" type="button" tabindex="-1">Write her another</button>
+  <div class="letter"><svg viewBox="0 0 640 420" aria-hidden="true">
+    <defs><linearGradient id="btn-wax-a" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient><filter id="btn-wax-soft" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+    <rect y="14" width="640" height="412" rx="12" fill="rgb(0 0 0/.5)" filter="url(#btn-wax-soft)"/>
+    <g style="color:oklch(from var(--accent) .93 .022 82)"><rect width="640" height="420" rx="12" fill="currentColor"/><path d="M0 12 300 226Q320 240 340 226L640 12V408Q640 420 628 420H12Q0 420 0 408Z" fill="rgb(0 0 0/.035)"/><path d="M4 416 292 206Q320 188 348 206L636 416" fill="currentColor" stroke="rgb(0 0 0/.13)"/><path d="M4 417.5 292 207.5Q320 189.5 348 207.5L636 417.5" fill="none" stroke="#fff"/>
+    <path class="cast" d="M10 2H630L346 186Q320 203 294 186Z" filter="url(#btn-wax-soft)"/><g class="flap"><path d="M12 0H628Q642 0 632 8L346 193Q320 210 294 193L8 8Q-2 0 12 0Z" fill="currentColor"/><path d="M12 0H628Q642 0 632 8L346 193Q320 210 294 193L8 8Q-2 0 12 0Z" fill="url(#btn-wax-a)" opacity=".7"/><path d="M8 8 294 193Q320 210 346 193L632 8" fill="none" stroke="rgb(0 0 0/.16)" stroke-width="1.2"/></g></g></svg>
+    <button class="wax" type="button" aria-label="Seal the letter and send it">
+      <svg class="warm" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="btn-wax-warm" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="17" result="h"/><feFlood class="red"/><feComposite in2="SourceAlpha" operator="in" result="base"/><feDiffuseLighting in="h" surfaceScale="56" diffuseConstant="1.25" lighting-color="#fff"><feDistantLight azimuth="264" elevation="56"/></feDiffuseLighting><feGaussianBlur stdDeviation="4" result="d"/><feSpecularLighting in="h" surfaceScale="58" specularConstant="1.1" specularExponent="26" lighting-color="#fff"><feDistantLight azimuth="264" elevation="40"/></feSpecularLighting><feGaussianBlur stdDeviation="3.5" result="s"/><feComposite in="base" in2="d" operator="arithmetic" k1=".78" k2=".28" result="b"/><feComposite in="s" in2="SourceAlpha" operator="in" result="g"/><feComposite in="b" in2="g" operator="arithmetic" k2="1" k3=".8"/></filter>
+        <filter id="btn-wax-lit" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="h"/><feComponentTransfer in="SourceAlpha" result="shape"><feFuncA type="linear" slope="5" intercept="-.6"/></feComponentTransfer><feFlood class="red"/><feComposite in2="shape" operator="in" result="base"/><feDiffuseLighting in="h" surfaceScale="13" diffuseConstant="1.25" lighting-color="#fff" result="d"><feDistantLight azimuth="262" elevation="52"/></feDiffuseLighting><feSpecularLighting in="h" surfaceScale="9" specularConstant=".85" specularExponent="24" lighting-color="#fff" result="s"><feDistantLight azimuth="262" elevation="50"/></feSpecularLighting><feComposite in="base" in2="d" operator="arithmetic" k1=".8" k2=".22" result="b"/><feComposite in="s" in2="shape" operator="in" result="g"/><feComposite in="b" in2="g" operator="arithmetic" k2="1" k3=".9"/></filter></defs>
+        <path filter="url(#btn-wax-warm)" d="M96 34C124 30 146 42 158 62C171 84 167 98 165 112C162 134 148 154 126 163C104 171 82 168 64 157C44 145 33 124 34 102C35 82 40 66 54 51C66 39 80 36 96 34Z"/></svg>
+      <svg class="set" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#btn-wax-lit)"><path fill-rule="evenodd" d="M94 22C112 17 128 25 144 32C163 41 176 56 180 76C184 94 177 106 180 122C182 141 165 157 148 167C131 178 118 173 102 178C84 183 66 177 51 165C38 155 27 146 24 128C21 113 26 104 23 90C20 70 32 52 48 41C62 31 77 27 94 22ZM100 42A58 58 0 1 0 100 158A58 58 0 1 0 100 42Z"/><circle cx="100" cy="100" r="59" fill-opacity=".42"/><g fill="none" stroke="#000" stroke-linecap="round" stroke-width="5" stroke-opacity=".92"><path d="M100 140V74"/><path fill="#000" fill-opacity=".8" stroke-width="3" d="M100 82C92 72 93 62 100 55C107 62 108 72 100 82ZM100 104C86 104 78 96 77 84C89 84 98 92 100 104ZM100 104C114 104 122 96 123 84C111 84 102 92 100 104ZM100 126C86 126 77 118 75 106C88 106 98 114 100 126ZM100 126C114 126 123 118 125 106C112 106 102 114 100 126Z"/></g></g></svg></button></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-wax')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const $ = (q) => s.querySelector(q), wax = $('.wax'), again = $('.again'), say = $('p'), START = say.textContent, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // The post takes two days and does not run on Sundays.
+  const due = () => { const d = new Date(); for (let n = 2; n;) { d.setDate(d.getDate() + 1); if (d.getDay()) n--; } return d.toLocaleDateString('en-GB', { weekday: 'long' }); };
+  wax.onclick = (e) => {
+    if (s.classList.contains('shut')) return; s.classList.add('shut'); wax.setAttribute('aria-disabled', 'true'); say.textContent = 'Sealed.';
+    setTimeout(() => { s.classList.replace('shut', 'gone'); wax.tabIndex = -1; again.tabIndex = 0; say.textContent = `On its way. She has it on ${due()}.`; if (document.activeElement === wax) again.focus({ preventScroll: true, focusVisible: !e.detail }); }, calm ? 500 : 950);
+  };
+  again.onclick = (e) => { s.classList.remove('gone'); s.classList.add('fresh'); wax.removeAttribute('aria-disabled'); wax.tabIndex = 0; again.tabIndex = -1; void s.offsetWidth; s.classList.remove('fresh'); say.textContent = START; wax.focus({ preventScroll: true, focusVisible: !e.detail }); };
+}
+</script>

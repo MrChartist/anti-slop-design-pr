@@ -1,0 +1,62 @@
+<!--
+id: btn-seats
+title: A buy button that knows how many seats are left and tells you yours
+use: selling the last few of anything counted: seats, tables, places on a boat
+not: things you have plenty of; a count that is not true is worse than none
+motion: the seat you get lights up, 380ms; the button works for a moment, then its words change to your seat number
+keys: Enter takes a seat, and again takes the next one beside it; the second button gives all back
+picture: a still from the film; it is the only lamp in the room
+-->
+<style>
+.c-btn-seats{--room:oklch(from var(--accent) .13 .02 285);--lamp:oklch(from var(--accent) .86 .13 80);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:end;gap:18px;min-height:27rem;padding:0 clamp(16px,4%,40px) clamp(18px,3%,28px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:var(--room);font-family:var(--font-body)}
+.c-btn-seats .film{position:absolute;left:50%;top:0;z-index:-1;width:112cqi;height:13.5rem;translate:-50% 0;border-radius:0 0 50% 50%/0 0 14px 14px;overflow:hidden}
+.c-btn-seats img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.c-btn-seats>.glow{left:50%;top:-2rem;z-index:-2;height:26rem;width:120cqi;translate:-50% 0;filter:blur(56px) saturate(1.3) brightness(.8);opacity:.75;-webkit-mask:linear-gradient(#000 40%,#0000);mask:linear-gradient(#000 40%,#0000)}
+.c-btn-seats .film::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,rgb(0 0 0/.66))}
+.c-btn-seats h2{position:absolute;z-index:1;left:0;right:0;bottom:22px;margin:0;text-align:center;font:var(--display-weight) clamp(1.75rem,4.6cqi,3rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-btn-seats .hall{display:grid;gap:9px;justify-items:center;perspective:700px;padding-top:15.5rem}
+.c-btn-seats .hall div{display:flex;gap:clamp(4px,.9cqi,9px)}
+/* A seat back, lit from the screen in front. */
+.c-btn-seats .hall i{width:clamp(20px,4.4cqi,40px);height:clamp(19px,2.8cqi,26px);border-radius:8px 8px 4px 4px;background:linear-gradient(rgb(255 255 255/.2),rgb(255 255 255/.05) 40%),oklch(from var(--room) .2 .03 h);box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 5px 6px -2px rgb(0 0 0/.6);transition:background-color .3s,translate .38s var(--spring)}
+.c-btn-seats .hall .free{background-color:oklch(from var(--accent) .56 .19 25)}
+.c-btn-seats .hall .mine{background-color:var(--lamp);box-shadow:inset 0 1px 0 #fff,0 0 26px oklch(from var(--lamp) l c h/.6);translate:0 -3px}
+.c-btn-seats button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c-btn-seats .buy{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;width:min(34rem,100%);min-height:92px;padding:0 30px 0 32px;border-radius:min(var(--radius-control),30px);corner-shape:var(--corner);color:#000;background:linear-gradient(rgb(255 255 255/.55),#0000 55%,rgb(0 0 0/.08)),var(--lamp);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 -3px 5px rgb(0 0 0/.18),0 22px 40px -16px #000;transition:scale .38s var(--spring),box-shadow .2s,opacity .3s}
+.c-btn-seats .buy b{display:block;font:var(--display-weight) clamp(1.375rem,3.6cqi,1.875rem)/1.1 var(--font-display);letter-spacing:-.03em}
+.c-btn-seats .buy small{display:block;margin-top:4px;font-weight:600;font-size:.9375rem}
+.c-btn-seats .buy .price{font:var(--display-weight) clamp(1.875rem,5cqi,2.625rem)/1 var(--font-display);letter-spacing:-.04em}
+.c-btn-seats .buy:active{scale:.97;box-shadow:var(--dim-down)}
+.c-btn-seats .buy[data-busy] :is(b,small,.price){opacity:.55}
+.c-btn-seats .buy[aria-disabled=true]{color:#fff;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);cursor:default;scale:1}
+.c-btn-seats .back{min-height:44px;padding:0 18px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.c-btn-seats .foot{display:grid;place-items:center;min-height:44px}.c-btn-seats .foot p{margin:0;font-weight:500;font-size:.9375rem;text-align:center;text-wrap:balance;color:rgb(255 255 255/.8)}
+.c-btn-seats [hidden]{display:none}
+.c-btn-seats :is(.buy,.back):focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:min(var(--radius-control),30px)}
+.c-btn-seats .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.c-btn-seats .buy:hover:not(:active,[aria-disabled=true]){scale:1.015}}
+@media (forced-colors:active){.c-btn-seats .buy{border:2px solid ButtonText}.c-btn-seats .hall .mine{background:Highlight;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-btn-seats *{transition:none!important}}
+</style>
+<section class="c-btn-seats" aria-labelledby="btn-seats-h">
+  <img class="glow" src="pictures/place-26.webp" alt=""><div class="film"><img src="pictures/place-26.webp" alt="A still: green northern lights over black rocks and still water"><h2 id="btn-seats-h">North, tonight at nine</h2></div>
+  <div class="hall" aria-hidden="true"></div>
+  <button class="buy" type="button"><span><b></b><small></small></span><span class="price"></span></button>
+  <div class="foot"><p>The red seats are free. You pay when you sit down.</p><button class="back" type="button" hidden>Give it back</button></div><p class="sr" role="status"></p>
+</section>
+<script type="module">
+// The hall as your box office sends it: . is taken, o is free. Best first is nearest the middle.
+const HALL = ['..........', '......oo..', '..o...ooo.'], PRICE = 9;
+for (const s of document.querySelectorAll('.c-btn-seats')) {
+  const $ = (q) => s.querySelector(q), buy = $('.buy'), back = $('.back'), say = $('.sr'), seats = []; let mine = [], busy;
+  HALL.forEach((row, r) => { const d = document.createElement('div'); d.style.scale = .88 + r * .06; [...row].forEach((c, n) => { const i = document.createElement('i'); d.append(i); if (c === 'o') { i.className = 'free'; seats.push({ el: i, name: `${'ABC'[r]}${n + 1}`, r, n, far: Math.abs(n - 4.5) - r * .1 }); } }); $('.hall').append(d); });
+  const free = () => seats.filter((x) => !mine.includes(x)), list = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+  const show = () => { const n = free().length, left = n ? `${n} ${n === 1 ? 'seat' : 'seats'} left` : 'That was the last one'; delete buy.dataset.busy;
+    $('b').textContent = mine.length ? `${list(mine.map((x) => x.name))} ${mine.length > 1 ? 'are' : 'is'} yours` : 'Take a seat'; $('small').textContent = mine.length && n ? `One more? ${left}` : left; $('.price').textContent = `€${(mine.length || 1) * PRICE}`; buy.ariaDisabled = String(!n);
+    back.hidden = !mine.length; back.previousElementSibling.hidden = mine.length > 0; back.textContent = mine.length > 1 ? 'Give them back' : 'Give it back'; for (const x of seats) x.el.classList.toggle('mine', mine.includes(x)); };
+  buy.onclick = () => { if (busy || !free().length) return; buy.dataset.busy = ''; $('b').textContent = 'Holding a seat';
+    // Your box office answers here. Until it does, nothing is promised.
+    busy = setTimeout(() => { busy = 0; const l = mine.at(-1), near = l && free().filter((x) => x.r === l.r).sort((a, b) => Math.abs(a.n - l.n) - Math.abs(b.n - l.n))[0]; mine = [...mine, near || free().sort((a, b) => a.far - b.far)[0]]; show(); say.textContent = `${$('b').textContent}. €${mine.length * PRICE}. ${free().length} left.`; s.dispatchEvent(new CustomEvent('seated', { bubbles: true, detail: mine.map((x) => x.name) })); }, 520); };
+  back.onclick = () => { clearTimeout(busy); busy = 0; mine = []; show(); buy.focus({ preventScroll: true, focusVisible: false }); say.textContent = 'Given back. Nothing to pay.'; };
+  show();
+}
+</script>

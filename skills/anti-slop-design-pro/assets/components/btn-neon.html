@@ -1,0 +1,54 @@
+<!--
+id: btn-neon
+title: A neon sign that is its own switch
+use: open and shut, tonight and not tonight: a kitchen, a shop, a live chat, a listing
+not: pale pages, or several signs side by side
+motion: the gas catches in three stutters over 450ms, and the wall is lit by exactly what the tube gives; off it is gone at once
+keys: Tab to the sign, Enter or Space lights it and puts it out
+scene: a painted brick wall at night, lit only by the tube
+-->
+<style>
+.c-btn-neon{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);container-type:inline-size;--gas:oklch(from var(--accent) .72 .25 8);--moon:oklch(from var(--accent) .86 .15 78);height:28rem;color:#fff;background:oklch(from var(--accent) .62 .05 235)}
+.c-btn-neon .wall,.c-btn-neon .light,.c-btn-neon .light svg{position:absolute;inset:0;width:100%;height:100%}
+.c-btn-neon .brick{fill:oklch(from var(--accent) .74 .016 60)}.c-btn-neon .brick:nth-of-type(3n+1){fill:oklch(from var(--accent) .82 .014 60)}.c-btn-neon .seam{fill:oklch(from var(--accent) .5 .012 60)}
+/* What reaches the wall. This sheet is multiplied with the bricks: dark where no light falls, the colour of the gas where it does. */
+.c-btn-neon .light{mix-blend-mode:multiply;overflow:hidden;background:radial-gradient(90% 70% at 78% -20%,oklch(from var(--accent) .46 .045 245),#0000 80%),oklch(from var(--accent) .235 .035 255)}
+.c-btn-neon .far,.c-btn-neon .near{position:absolute;left:50%;top:45%;width:var(--w);height:auto;aspect-ratio:64/30;translate:-50% -50%;overflow:visible;opacity:0;fill:none;stroke:var(--gas);stroke-linecap:round;stroke-linejoin:round}
+.c-btn-neon .light .far,.c-btn-neon .light .near{inset:auto;left:50%;top:45%;width:var(--w);height:auto}
+.c-btn-neon .far{stroke-width:120;filter:blur(66px)}.c-btn-neon .near{stroke-width:34;stroke:oklch(from var(--accent) .88 .19 12);filter:blur(17px)}
+.c-btn-neon .wrap{--w:min(44rem,93cqi);position:absolute;inset:0}
+.c-btn-neon .sign{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:absolute;left:50%;top:45%;width:var(--w);aspect-ratio:64/30;translate:-50% -50%;border-radius:20px;transition:scale .35s var(--spring)}
+.c-btn-neon .sign:active{scale:.988}
+.c-btn-neon .sign:focus-visible{outline:3px solid #fff;outline-offset:14px}
+.c-btn-neon .sign svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.c-btn-neon .shade{stroke:rgb(0 0 0/.55);stroke-width:14;translate:0 15px;filter:blur(7px)}
+.c-btn-neon .tube{stroke:rgb(255 255 255/.24);stroke-width:15}.c-btn-neon .wet{stroke:rgb(255 255 255/.6);stroke-width:2.4;translate:0 -.6%}
+.c-btn-neon .clip path{stroke:oklch(from var(--accent) .2 .01 250);stroke-width:7}
+.c-btn-neon .gas{opacity:0;stroke:var(--gas);stroke-width:14}.c-btn-neon .haze{opacity:0;stroke:var(--gas);stroke-width:24;filter:blur(10px)}
+.c-btn-neon .hot{opacity:0;stroke:oklch(from var(--accent) .97 .035 20);stroke-width:6.5}
+.c-btn-neon .hot{--moon:oklch(from var(--accent) .985 .05 92)}.c-btn-neon .tube{--moon:rgb(255 255 255/.24)}.c-btn-neon .wet{--moon:rgb(255 255 255/.6)}.c-btn-neon .shade{--moon:rgb(0 0 0/.55)}
+.c-btn-neon.lit :is(.far,.near,.haze,.gas,.hot){opacity:1;animation:c-btn-neon-catch .45s linear}.c-btn-neon.lit .shade{opacity:.5}
+@keyframes c-btn-neon-catch{0%,6%{opacity:0}8%,14%{opacity:.75}15%,38%{opacity:.06}40%,50%{opacity:.85}52%,66%{opacity:.2}69%{opacity:1}80%{opacity:.8}100%{opacity:1}}
+.c-btn-neon .say{position:absolute;inset:auto clamp(20px,4cqi,44px) clamp(20px,3.4cqi,36px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 30px;text-shadow:0 1px 12px rgb(0 0 0/.5)}
+.c-btn-neon h2{--h:clamp(2rem,4.6cqi,3rem);margin:0;font:var(--display-weight) var(--h,clamp(2.25rem,6.4cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-btn-neon p{margin:0;font-weight:600;font-size:1.0625rem}
+@media (forced-colors:active){.c-btn-neon .sign{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-btn-neon *,.c-btn-neon ::before,.c-btn-neon ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-btn-neon" aria-labelledby="btn-neon-h">
+  <svg class="wall" aria-hidden="true"><defs>
+    <g id="btn-neon-t"><circle cx="106" cy="150" r="52"/><path d="M206 98V246M206 150a52 52 0 1 1 0 .1M360 152H462A52 52 0 1 0 447 187M518 202V98M518 146A46 46 0 0 1 610 146V202"/><path style="stroke:var(--moon)" d="M604 12A27 27 0 1 0 628 48A32 32 0 0 1 604 12Z"/></g>
+    <filter id="btn-neon-r" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="4" seed="3" result="n"/><feDiffuseLighting in="n" surfaceScale="2.6" diffuseConstant="1.15" lighting-color="#fff" result="d"><feDistantLight azimuth="262" elevation="60"/></feDiffuseLighting><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="s"/><feComposite in="s" in2="d" operator="arithmetic" k1="1.05"/></filter>
+    <pattern id="btn-neon-b" width="288" height="120" patternUnits="userSpaceOnUse"><rect class="seam" width="288" height="120"/><g><rect class="brick" x="3" y="3" width="90" height="34" rx="3"/><rect class="brick" x="99" y="3" width="90" height="34" rx="3"/><rect class="brick" x="195" y="3" width="90" height="34" rx="3"/><rect class="brick" x="-45" y="43" width="90" height="34" rx="3"/><rect class="brick" x="51" y="43" width="90" height="34" rx="3"/><rect class="brick" x="147" y="43" width="90" height="34" rx="3"/><rect class="brick" x="243" y="43" width="90" height="34" rx="3"/><rect class="brick" x="3" y="83" width="90" height="34" rx="3"/><rect class="brick" x="99" y="83" width="90" height="34" rx="3"/><rect class="brick" x="195" y="83" width="90" height="34" rx="3"/></g></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#btn-neon-b)" filter="url(#btn-neon-r)"/></svg>
+  <div class="wrap light" aria-hidden="true"><svg class="far" viewBox="0 0 640 300"><use href="#btn-neon-t"/></svg><svg class="near" viewBox="0 0 640 300"><use href="#btn-neon-t"/></svg></div>
+  <div class="wrap"><button class="sign" type="button" aria-pressed="false" aria-label="The open sign"><svg class="shade" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="tube" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="haze" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="gas" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="hot" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="wet" viewBox="0 0 640 300" aria-hidden="true"><use href="#btn-neon-t"/></svg><svg class="clip" viewBox="0 0 640 300" aria-hidden="true"><path d="M98 98H114M98 202H114M198 226H214M250 98H266M404 100H420M510 180H526M602 180H618"/></svg></button></div>
+  <div class="say"><h2 id="btn-neon-h">Soup until two</h2><p role="status">Dark. Press the sign to open.</p></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-neon')) {
+  s.addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); });
+  const b = s.querySelector('.sign'), say = s.querySelector('p');
+  b.onclick = () => { const lit = s.classList.toggle('lit'); b.ariaPressed = String(lit); say.textContent = lit ? 'Open. The pots are on.' : 'Shut. The last bowl is yours.'; };
+}
+</script>
