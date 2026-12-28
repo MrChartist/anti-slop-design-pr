@@ -28,7 +28,7 @@ Each app has one idea that could only be its own. None is a recolour of another.
 | 6 | **Aloud** | A radio you use without looking: the whole screen is the dial | tune, now playing, saved, sleep timer, one programme, search, in the car, no signal | finished |
 | 7 | **Even** | Money between friends told in sentences, settled in one go | who owes what, add by speaking, one friend, a trip, settle, receipts, first start, empty | finished |
 | 8 | **Lamp** | A home is a floor plan with real light in it. Touch the room, not a list | the house, one room, one lamp, scenes, away, who is home, add a lamp, a lamp is lost | finished |
-| 9 | **Green** | Plants ask for one thing a day, and nothing else | today, one plant, add by photograph, a year of leaves, it looks ill, rooms by light, on holiday, empty | built |
+| 9 | **Green** | Plants ask for one thing a day, and nothing else | today, one plant, add by photograph, a year of leaves, it looks ill, rooms by light, on holiday, empty | finished |
 | 10 | **Margin** | Reading where your notes stand beside the line they belong to | shelf, page, note beside a line, all notes, type and light, search in book, finished, first start | finished |
 | 11 | **Pace** | A run told by the next thing you will feel, not by twenty figures | ready, running, paused, the run, the week, a route, watch face, first start | finished |
 | 12 | **Post** | Letters that take a day to arrive, on purpose | desk, write, choose paper, on its way, arrived, one friend, drawer, first start | finished |

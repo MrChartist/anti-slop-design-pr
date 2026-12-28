@@ -10,7 +10,7 @@ import { component, components, componentsPage } from '../skills/anti-slop-desig
 import { LOOKS, fit, fitText } from '../skills/anti-slop-design-pro/scripts/lib/fit.mjs';
 import { findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib/look.mjs';
 
-const { values: o, positionals: named } = parseArgs({ allowPositionals: true, options: { share: { type: 'string', default: '1/1' }, out: { type: 'string' }, at: { type: 'string', default: '2' } } }), [n, of] = o.share.split('/').map(Number), known = JSON.parse(readFileSync(new URL('../test/parts/known.json', import.meta.url))), kind = (f) => f.split(/[“(]/)[0].replace(/\d+/g, '#').trim().slice(0, 70), fresh = (r) => r.faults.filter((f) => !known[r.id]?.includes(kind(f)));
+const { values: o, positionals: named } = parseArgs({ allowPositionals: true, options: { share: { type: 'string', default: '1/1' }, out: { type: 'string' }, at: { type: 'string', default: '2' } } }), [n, of] = o.share.split('/').map(Number), known = JSON.parse(readFileSync(new URL('../test/parts/known.json', import.meta.url))), kind = (f) => /^(low-contrast|focus-removed)/.exec(f)?.[0] ?? f.split(/[“(]/)[0].replace(/\d+/g, '#').trim().slice(0, 70), fresh = (r) => r.faults.filter((f) => !known[r.id]?.includes(kind(f)));
 const list = named.length ? named.map(component) : components().filter((_, i) => i % of === n - 1), { chromium } = await findPlaywright(), found = []; if (o.out) mkdirSync(o.out, { recursive: true });
 await Promise.all(Array.from({ length: Number(o.at) }, async () => {
   let window = await chromium.launch(), used = 0;

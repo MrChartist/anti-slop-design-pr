@@ -46,7 +46,7 @@ scene: five strips of sky, each in the colour of its own hour, with the sun or t
 .c-ppl-who-now .go{color:var(--k);background:linear-gradient(rgb(255 255 255/.44),rgb(255 255 255/.2));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.7),inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 -5px 10px -6px rgb(255 255 255/.6),0 16px 34px -16px rgb(0 0 0/.45);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
 .c-ppl-who-now .go.main{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}
 .c-ppl-who-now .said{font-weight:600}
-@container (max-width:39.99rem){.c-ppl-who-now .top{display:block}.c-ppl-who-now .top p{margin-top:12px}.c-ppl-who-now .o{min-height:98px}.c-ppl-who-now .sun{scale:.62;margin-left:-6.6rem}.c-ppl-who-now .name span{font-size:.94rem;line-height:1.25}.c-ppl-who-now .who{gap:14px}.c-ppl-who-now .b{padding-left:20px}.c-ppl-who-now .b p{flex-basis:100%}.c-ppl-who-now .go{flex:1}}
+@container (max-width:39.99rem){.c-ppl-who-now .top{display:block}.c-ppl-who-now .top p{margin-top:12px}.c-ppl-who-now .o{min-height:98px}.c-ppl-who-now .sun{scale:.62;margin-left:-6.6rem}.c-ppl-who-now .sun{top:2px}.c-ppl-who-now .name span{font-size:.94rem;line-height:1.25}.c-ppl-who-now .who{gap:14px}.c-ppl-who-now .b{padding-left:20px}.c-ppl-who-now .b p{flex-basis:100%}.c-ppl-who-now .go{flex:1}}
 @media (forced-colors:active){.c-ppl-who-now .lamp{border:2px solid CanvasText}.c-ppl-who-now .in .lamp{background:Highlight;forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-ppl-who-now *,.c-ppl-who-now ::before,.c-ppl-who-now ::after{transition:none!important;animation:none!important}}
 </style>
@@ -54,8 +54,8 @@ scene: five strips of sky, each in the colour of its own hour, with the sun or t
 <script type="module">
 /* name, what to ask, the town, its clock, from and until in hours, days of the week that are worked (0 is Sunday) */
 const TEAM = [['Ana', 'orders and anything lost', 'Lisbon', 'Europe/Lisbon', 9, 17, [1, 2, 3, 4, 5]], ['Joaquín', 'the small print', 'Mexico City', 'America/Mexico_City', 9, 18, [1, 2, 3, 4, 5]], ['Wanjiru', 'invoices, tax', 'Nairobi', 'Africa/Nairobi', 8, 17, [1, 2, 3, 4, 5, 6]], ['Mei', 'when it will not switch on', 'Taipei', 'Asia/Taipei', 9, 18, [1, 2, 3, 4, 5]], ['Tama', 'nights, and Sundays', 'Auckland', 'Pacific/Auckland', 7, 16, [0, 1, 2, 3, 4, 5, 6]]];
-/* hour, left of the sky, right of it, dark ink from here or not */
-const SKY = [[0, [.17, .05, 275], [.24, .07, 265], 0], [4.5, [.24, .08, 280], [.38, .1, 300], 0], [6, [.44, .11, 290], [.76, .13, 45], 0], [7.5, [.72, .09, 235], [.9, .08, 75], 1], [12, [.76, .11, 238], [.9, .055, 215], 1], [16.5, [.76, .1, 235], [.91, .07, 90], 1], [18.5, [.5, .13, 300], [.77, .15, 48], 0], [20.5, [.27, .09, 280], [.42, .11, 320], 0], [24, [.17, .05, 275], [.24, .07, 265], 0]];
+/* hour, left of the sky, right of it, dark ink from here or not. Sunrise and sunset change in one step, so no minute lies between the two inks. */
+const SKY = [[0, [.17, .05, 275], [.24, .07, 265], 0], [4.5, [.24, .08, 280], [.38, .1, 300], 0], [5.99, [.4, .12, 292], [.55, .15, 38], 0], [6, [.69, .1, 305], [.84, .11, 62], 1], [7.5, [.72, .09, 235], [.9, .08, 75], 1], [12, [.76, .11, 238], [.9, .055, 215], 1], [16.5, [.76, .1, 235], [.91, .07, 90], 1], [18.25, [.69, .12, 318], [.82, .13, 58], 1], [18.26, [.42, .14, 300], [.55, .17, 38], 0], [20.5, [.27, .09, 280], [.42, .11, 320], 0], [24, [.17, .05, 275], [.24, .07, 265], 0]];
 const NUM = ['Nobody', 'One of us', 'Two of us', 'Three of us', 'Four of us', 'All five of us'];
 for (const s of document.querySelectorAll('.c-ppl-who-now')) {
   const ul = s.querySelector('ul'), h = s.querySelector('h2'), mix = (a, b, f) => a.map((v, i) => { const d = b[i] - v; return +(v + (i > 1 ? (d + 540) % 360 - 180 : d) * f).toFixed(3); }).join(' ');
