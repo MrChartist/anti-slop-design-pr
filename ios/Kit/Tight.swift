@@ -14,7 +14,9 @@ extension View {
     func tightLines(_ by: Double = 0.11) -> some View { textRenderer(TightLines(by: by)) }
 }
 
+#if !os(watchOS)
 extension View {
     /// A sheet over large letters or moving pictures. Glass and even thick material let big words shine through the small ones; this lets only a breath of colour through.
     func quietSheet() -> some View { presentationBackground { Rectangle().fill(.thickMaterial).overlay(Color(uiColor: .systemBackground).opacity(0.88)) } }
 }
+#endif
