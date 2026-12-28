@@ -3,7 +3,7 @@ import { heroesDoc } from '../skills/anti-slop-design-pro/scripts/lib/heroes.mjs
 import { usesDoc } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 // Writes the two generated references from the engine, so the prose can never disagree with the code.
 // `--check` fails when they are out of date.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { RULES } from '../skills/anti-slop-design-pro/scripts/lib/rules.mjs';
 import { LIMIT } from '../skills/anti-slop-design-pro/scripts/lib/verdict.mjs';
 import { VOICES } from '../skills/anti-slop-design-pro/scripts/lib/voices.mjs';
@@ -11,6 +11,7 @@ import { GROUNDS } from '../skills/anti-slop-design-pro/scripts/lib/grounds.mjs'
 import { COMPOSITIONS } from '../skills/anti-slop-design-pro/scripts/lib/compositions.mjs';
 import { SCHEMES } from '../skills/anti-slop-design-pro/scripts/lib/scheme.mjs';
 import { HOUSES } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
+import { workers } from '../skills/anti-slop-design-pro/scripts/lib/kit.mjs';
 import { MOVES, MOTION } from '../skills/anti-slop-design-pro/scripts/lib/direct.mjs';
 
 const dir = new URL('../skills/anti-slop-design-pro/references/', import.meta.url);
@@ -101,9 +102,10 @@ ${h.better.map((x) => `- **Better:** ${x}`).join('\n')}
 | dark | ${list(h.dark)} |
 `).join('\n')}`;
 let stale = 0;
-for (const [name, text] of [['tells.md', tells], ['hand.md', hand], ['houses.md', houses], ['uses.md', usesDoc()], ['heroes.md', heroesDoc()], ['buttons.md', buttonsDoc()]]) {
+for (const [name, text] of [['tells.md', tells], ['hand.md', hand], ['houses.md', houses], ['uses.md', usesDoc()], ['heroes.md', heroesDoc()], ['buttons.md', buttonsDoc()],
+  ...workers('${CLAUDE_PLUGIN_ROOT}/skills/anti-slop-design-pro').map(([n, t]) => [`../../../agents/${n}.md`, t])]) { // the plugin's own four workers
   const p = new URL(name, dir); let was = ''; try { was = readFileSync(p, 'utf8'); } catch { /* first build */ }
   if (was === text) continue;
-  if (process.argv.includes('--check')) { console.error(`${name} is out of date: npm run build`); stale = 1; } else { writeFileSync(p, text); console.log(`wrote ${name}`); }
+  if (process.argv.includes('--check')) { console.error(`${name} is out of date: npm run build`); stale = 1; } else { mkdirSync(new URL('./', p), { recursive: true }); writeFileSync(p, text); console.log(`wrote ${name}`); }
 }
 process.exitCode = stale;

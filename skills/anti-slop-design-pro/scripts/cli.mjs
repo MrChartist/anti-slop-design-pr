@@ -9,7 +9,8 @@ import { direct, tokensFile, MODES, MATERIALS } from './lib/direct.mjs';
 import { boardHtml } from './lib/board.mjs';
 import { RULES, RULE } from './lib/rules.mjs';
 import { verdict } from './lib/verdict.mjs';
-import { components, component, componentsPage, listText, picturesNote } from './lib/components.mjs';
+import { components, component, componentsPage, findText, kindsText, listText, picturesNote } from './lib/components.mjs';
+import { giveText, joinPages, markPart, planText, readPlan, startPlan } from './lib/plan.mjs';
 import { port, portText, savePorts } from './lib/ports.mjs';
 import { directText, lintText, lookText, stressText } from './lib/text.mjs';
 import { match, matchText } from './lib/match.mjs';
@@ -46,6 +47,11 @@ const HELP = `antislop <command>
       save "kind: …; love: glass, soft; motion: small; …"     keep the answers; direct and checkup work from them
   research [kind]         who uses this, for what, and what good ones do: starts the file, or shows it.
                           Comes before direct, once per project
+  plan                    the outline of the site: every section named by its place (home/prices), what is built, what is next
+      new "<subject>" --pages home,order     starts .antislop/outline.md with the questions this kind of page must answer
+      give research       four gatherers, each with a brief of its own; give home/prices, give home, give check: the brief for
+                          one worker, whole and short, so nobody reads more than they need
+      join                plain HTML: puts the pages together from their section files   ok home/prices: looked at, and right
   keep <url|file>         before editing a page that works: remembers its words, looks and places, and what each button does
   kept <url|file>         after: what is broken, and what changed that nobody asked for. --asked "#pricing" names the part
                           that was meant to change (several with commas); --said "£12|£14" the words that were, wherever they are
@@ -81,7 +87,8 @@ const HELP = `antislop <command>
   stress <file|url>       five widths, long words, 200% text
   house [id]              what each house is known for, its lazy copy, and what to do instead
   adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
-  component [id…]         finished parts (tables, sheets, menus, forms…) that wear your tokens; no id lists them
+  component [id…]         finished parts (tables, sheets, menus, forms…) that wear your tokens. No id: the kinds there are
+      find "compare prices"   the few that fit; read those, not the whole list
                           --as react|vue|svelte|solid|astro|element --out src/components (as components: ids of their own, everything
                           stopped when they leave; --js without types)
       --out page.html     draw them on one page; takes --house, --pin and --mode
@@ -167,7 +174,9 @@ const commands = {
     print(o.json ? h : `${houseText(h)}\n\n${o.save ? `Saved. Use it: antislop direct "…" --house ${h.id}` : 'Keep it with --save name, then antislop direct "…" --house name'}`);
   },
   component() {
-    if (!rest.length && !o.out) return print(o.json ? components().map(({ src, html, ...c }) => c) : listText());
+    if (!rest.length && !o.out) return print(o.json ? components().map(({ src, html, ...c }) => c) : kindsText());
+    if (rest[0] === 'all') return print(listText());
+    if (rest[0] === 'find') { if (!rest[1]) throw new Error('Say what people do with it: component find "compare prices"'); return print(findText(rest.slice(1).join(' '))); }
     if (o.as) { const made = rest.map((id) => port(id, o.as, { js: !!o.js })); return print(o.json ? made : o.out ? savePorts(made, o.out) : portText(made)); }
     const list = rest.map(component);
     if (!o.out) return print(o.json ? list : list.map((c) => c.src + picturesNote(c)).join('\n'));
@@ -221,6 +230,15 @@ const commands = {
     const made = startResearch(readFileSync(new URL('../assets/research.md', import.meta.url), 'utf8')), r = readResearch();
     const brief = readBrief(), said = rest.join(' '), line = brief?.trade ? trade(brief.trade) : tradesOf(said || subjectOf(brief) || '', 1)[0];
     print(o.json ? r : (kind ? `${useText(kind)}\n\n` : '') + (line ? `${tradeText(line, { short: true })}\nMore: antislop sites ${line.id}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
+  },
+  plan() {
+    const [what, ...more] = rest, name = more.join(' '), p = readPlan(), b = readBrief();
+    if (what === 'new') { const subject = name || subjectOf(b); if (!subject) throw new Error('Of what? antislop plan new "a bakery that takes orders" --pages home,order'); const made = startPlan(subject, csv(o.pages).length ? csv(o.pages) : ['home'], useOf(subject)); return print(`${made ? 'Started the outline. Fill in every “says” from the research, delete what the page does not need.' : 'There is an outline already.'}\n\n${planText(readPlan())}`); }
+    if (what === 'give') return print(giveText(p, name, { subject: p?.subject || subjectOf(b), brief: b ? briefText(b) : '' }));
+    if (what === 'ok') { if (!name) throw new Error('Which section? plan ok home/prices'); markPart(name); return print(planText(readPlan())); }
+    if (what === 'join') { if (!p) throw new Error(planText(null)); return print(`Joined:\n${joinPages(p, o.out || '.').map((l) => `  ${l}`).join('\n')}`); }
+    if (what) throw new Error(`plan knows new, give, ok and join, not “${what}”.`);
+    print(o.json ? p : planText(p));
   },
   lesson() {
     if (rest[0] === 'add') { addLesson(rest.slice(1).join(' '), { when: o.when, proof: o.why }); return print('Kept. It is shown before every deal in this project.'); }

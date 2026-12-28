@@ -19,6 +19,7 @@
     "api",
     "hooks",
     ".claude-plugin",
+    "agents",
     "NOTICE.md",
     "docs"
   ],

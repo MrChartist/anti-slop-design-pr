@@ -44,6 +44,9 @@ export function init(cwd = process.cwd(), parts = ['skill', 'agents', 'config'])
   return done;
 }
 
+/** The four workers (gatherer, builder, checker, reader), knowing where the skill lies. */
+export const workers = (skill) => readdirSync(join(SKILL_DIR, 'assets/workers')).sort().map((f) => [f.slice(0, -3), readFileSync(join(SKILL_DIR, 'assets/workers', f), 'utf8').replaceAll('@SKILL@', skill)]);
+
 const NAME = 'anti-slop-design-pro', OURS = [NAME, 'anti-slop-improve'];
 const isMap = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const dig = (v, at) => at.reduce((o, k) => (isMap(o) ? o[k] : undefined), v);
@@ -91,6 +94,8 @@ export function serve(cwd = process.cwd(), names = []) {
     if (was === pointer || (was && !was.includes(OPEN)) || full(r[0])) { say('kept', rel, 'already there'); continue; }
     mkdirSync(dirname(at(rel)), { recursive: true }); writeFileSync(at(rel), pointer); say(was ? 'updated' : 'wrote', rel, `points at ${home}`);
   }
+
+  if (list.some((a) => a.id === 'claude')) for (const [name, body] of workers(home + '/' + NAME)) { const rel = `.claude/agents/${name}.md`; if (here(rel) && readFileSync(at(rel), 'utf8') !== body) { say('kept', rel, 'yours differs'); continue; } if (here(rel)) { say('kept', rel, 'already there'); continue; } mkdirSync(dirname(at(rel)), { recursive: true }); writeFileSync(at(rel), body); say('wrote', rel); }
 
   // The instructions: one block in AGENTS.md, and a line in the files of those that read something else.
   const text = asset('agents.md').trim().replaceAll('.claude/skills/', `${home}/`), block = (rel, body) => { const { was, same } = mark(at(rel), body); say(same ? 'kept' : was ? 'updated' : 'wrote', rel, same ? 'already there' : ''); };

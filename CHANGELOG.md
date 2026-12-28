@@ -10,6 +10,8 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **The finished site is gone through whole.** `checkup` points at, tabs to, presses and fills in every component on every page, at desktop and phone size, and writes a report with a picture of each fault.
 
+**Planned first, and far less to read.** `plan` keeps one outline in which every section is named by its place (`home/prices`), and `plan give <name>` prints a short brief for exactly one worker: small quick models gather research side by side and go through the finished site, a middle one builds, the strongest decides. The guide every session carries is 40% shorter, `component` answers with one screen where it used to print a thousand parts (`component find "compare prices"` gives the few that fit), and the MCP server no longer lists every name in its description.
+
 **Learned from other kits** ([docs/COMPARE.md](docs/COMPARE.md))
 
 - `tokens tailwind`, `tokens shadcn`, `tokens dtcg`: the same tokens in the form your tools read

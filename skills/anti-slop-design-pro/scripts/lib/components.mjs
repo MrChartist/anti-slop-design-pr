@@ -16,7 +16,23 @@ export function components() {
     return { ...c, src, html: src.slice(head[0].length) };
   }));
 }
-export const component = (id) => { const c = components().find((x) => x.id === id); if (!c) throw new Error(`No part called "${id}". Parts: ${components().map((x) => x.id).join(', ')}`); return c; };
+export const component = (id) => { const c = components().find((x) => x.id === id); if (!c) throw new Error(`No part called "${id}". ${near(id)}`); return c; };
+/** The parts that fit a few words, best first. Nobody has to read a list of a thousand. */
+export function find(words, most = 8) {
+  const ask = String(words).toLowerCase().replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, 'pick day hour').split(/[^a-z0-9€]+/).filter((w) => w.length > 2 && !/^(?:the|and|for|with|that|this|from|some|part|section)$/.test(w)).map((w) => w.replace(/(?:ies)$/, 'y').replace(/(?<=[a-z]{3})s$/, ''));
+  // A word that few parts have says more than one that fits a hundred, and a whole word more than a beginning.
+  const all = components(), fit = (text, w) => (new RegExp(`\\b${w}s?\\b`, 'i').test(text) ? 1 : new RegExp(`\\b${w}`, 'i').test(text) ? 0.4 : 0), worth = Object.fromEntries(ask.map((w) => [w, Math.log((all.length + 1) / (1 + all.filter((c) => fit(`${c.id} ${c.title} ${c.use}`, w)).length))]));
+  const score = (c) => ask.reduce((n, w) => n + worth[w] * (3 * fit(c.id.replaceAll('-', ' '), w) + 3 * fit(c.title, w) + 2 * fit(c.use, w) - fit(c.not, w)), 0);
+  const hits = components().map((c) => [score(c), c]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0] || a[1].id.length - b[1].id.length); return hits.slice(0, most).map(([, c]) => c);
+}
+const near = (id) => { const l = find(id.replaceAll('-', ' '), 5); return l.length ? `Close to it: ${l.map((x) => x.id).join(', ')}` : 'Look for one: antislop component find "price list"'; };
+export const findText = (words) => { const l = find(words); return l.length ? `${l.map((c) => `${c.id}  ${c.title}\n  use: ${c.use}\n  not: ${c.not}`).join('\n')}\n\nOne in full: antislop component ${l[0].id}` : `Nothing fits “${words}”. Say what people do with it: “choose a size”, “compare plans”.`; };
+const KIND = { nav: 'navigation bars, menus', head: 'headers of pages', foot: 'footers', hero: 'first screens', sec: 'sections of a page', feature: 'what it does', card: 'cards', btn: 'buttons, calls to act', say: 'quotes, statements', page: 'whole pages', form: 'forms and fields', ctl: 'switches, sliders, choices', drop: 'dropdowns', ask: 'dialogs, questions', find: 'search', filter: 'filters', shop: 'shop, basket, paying', dash: 'dashboards', dat: 'charts, tables, figures', clock: 'clocks, timers', cal: 'calendars', chat: 'chat and assistants', soc: 'social posts, sharing', ppl: 'people, teams', team: 'teams', acc: 'accounts, sign-in', media: 'pictures, film, sound', move: 'motion effects', ground: 'backgrounds', wait: 'loading, empty, wrong', way: 'steps, tabs, paths', tiny: 'badges, tips, small things', float: 'things that float' };
+/** What there is, on one screen. */
+export function kindsText() {
+  const n = {}; for (const c of components()) { const k = c.id.split('-')[0]; (n[KIND[k] ? k : 'other'] ??= []).push(c.id); }
+  return `${components().length} parts. Say what you need: antislop component find "compare prices"\n\n${Object.keys(KIND).filter((k) => n[k]).map((k) => `  ${k.padEnd(8)} ${String(n[k].length).padStart(3)}  ${KIND[k]}`).join('\n')}\n  other    ${String(n.other?.length || 0).padStart(3)}  ${(n.other || []).slice(0, 12).join(', ')}…\n\nEvery one with when to use it is very long: antislop component all`;
+}
 export const listText = () => components().map((c) => `${c.id}  ${c.title}\n  use:    ${c.use}\n  not:    ${c.not}\n  motion: ${c.motion}`).join('\n\n');
 
 /** The picture files a part needs, by name, and where they are on this disk. */

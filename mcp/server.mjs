@@ -14,7 +14,7 @@ import { MAKES, make, makesList, makeText as buttonText } from '../skills/anti-s
 import { sheet } from '../skills/anti-slop-design-pro/scripts/lib/sheet.mjs';
 import { HEROES, hero, heroText, heroesList, makeText } from '../skills/anti-slop-design-pro/scripts/lib/heroes.mjs';
 import { HOUSES, house, houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
-import { components, component, listText, picturesNote } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
+import { components, component, findText, kindsText, picturesNote } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 import { FORMS, port, portText } from '../skills/anti-slop-design-pro/scripts/lib/ports.mjs';
 import { boardHtml } from '../skills/anti-slop-design-pro/scripts/lib/board.mjs';
 import { RULES, FAMILY } from '../skills/anti-slop-design-pro/scripts/lib/rules.mjs';
@@ -27,6 +27,9 @@ import { COMPOSITIONS } from '../skills/anti-slop-design-pro/scripts/lib/composi
 const SKILL = new URL('../skills/anti-slop-design-pro/', import.meta.url);
 const GUIDES = {
   workflow: ['SKILL.md', 'The whole method, start to finish. Read this first.'],
+  idea: ['references/idea.md', 'Finding the idea, testing it, and what to take from a reference.'],
+  look: ['references/look.md', 'What makes a page look unfinished, as a list to go down with the pictures open.'],
+  checkup: ['references/checkup.md', 'What the full checkup tries, and how to work through its report.'],
   craft: ['references/craft.md', 'Type, colour, space, picture and motion, with numbers.'],
   copy: ['references/copy.md', 'Words: headlines, buttons, proof, errors, and what gives generated copy away.'],
   motion: ['references/motion.md', 'Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each.'],
@@ -111,9 +114,9 @@ export function createServer({ local = false, project } = {}) {
   }, async ({ id }) => text(id ? houseText(house(id)) : HOUSES.map((h) => `${h.id}: ${h.name}. ${h.says}`).join('\n')));
 
   server.registerTool('antislop_component', {
-    title: 'Get a finished part', description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints: ${components().map((c) => c.id).join(', ')}. Take one before writing your own; replace its sample content.`,
-    inputSchema: z.object({ id: z.enum(components().map((c) => c.id)).optional().describe('Leave out to list them with when to use each'), as: z.enum(FORMS).optional().describe('The framework of the project: the part comes as component files for it, with ids of its own per copy and a clean stop. Leave out for plain HTML'), js: z.boolean().optional().describe('With react or solid: plain JavaScript, no types') }), annotations: readOnly,
-  }, async ({ id, as, js }) => text(id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : listText()));
+    title: 'Get a finished part', description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints. ${components().length} of them: first find (“compare prices”, “choose a size”), then take one by id before writing your own; replace its sample content.`,
+    inputSchema: z.object({ find: z.string().max(120).optional().describe('What people do with it, in a few words. Gives the parts that fit, with their ids'), id: z.string().max(60).optional().describe('The part itself. Leave out both for the kinds there are'), as: z.enum(FORMS).optional().describe('The framework of the project: the part comes as component files for it, with ids of its own per copy and a clean stop. Leave out for plain HTML'), js: z.boolean().optional().describe('With react or solid: plain JavaScript, no types') }), annotations: readOnly,
+  }, async ({ find, id, as, js }) => text(!id && find ? findText(find) : id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : kindsText()));
 
   server.registerTool('antislop_board', {
     title: 'Draw the directions',

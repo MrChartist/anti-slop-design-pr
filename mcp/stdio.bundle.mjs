@@ -221,7 +221,7 @@ var init_uses = __esm({
         study: ["Linear", "Stripe", "Framer", "Vercel", "Notion"],
         sure: "guidance"
       }),
-      U("local", "Local business", /\b(clinic|dentist|salon|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|choir|museum|club|florist|hotel|care home|nursery|tailor)\b/i, {
+      U("local", "Local business", /\b(clinic|dentist|salon|groom(?:er|ing)|launderette|barber|restaurant|café|cafe|bakery|workshop|garage|repair|plumber|studio|gym|school|vet|choir|museum|club|florist|hotel|care home|nursery|tailor)\b/i, {
         asks: ["Do you do what I need?", "Where are you?", "Are you open now?", "What does it cost?", "How do I book or call?"],
         first: "name and trade, area, today\u2019s hours, price or menu, and call or book",
         later: "the story, the people, the gallery",
@@ -2022,8 +2022,8 @@ function lintSwift(src, hit) {
     hit("swift-unnamed-button", i, (/systemName:\s*("[^"]*"|\w+)/.exec(rest) || [])[1]);
   });
   on("swift-tap-gesture", /\.onTapGesture\s*(?:\(\s*\)\s*)?\{/g, (m, i) => {
-    const near4 = s.slice(i, Math.min(s.length, close(s, i + m[0].length - 1) + 500));
-    return !/^\s*\{?[^{}]*(?:resignFirstResponder|[fF]ocus\w*\s*=\s*(?:nil|false))/.test(s.slice(i + m[0].length)) && !/accessibility(?:AddTraits|Action|Hidden|Element)/.test(near4) && !/accessibility(?:AddTraits|Action|Hidden)/.test(s.slice(Math.max(0, i - 400), i));
+    const near5 = s.slice(i, Math.min(s.length, close(s, i + m[0].length - 1) + 500));
+    return !/^\s*\{?[^{}]*(?:resignFirstResponder|[fF]ocus\w*\s*=\s*(?:nil|false))/.test(s.slice(i + m[0].length)) && !/accessibility(?:AddTraits|Action|Hidden|Element)/.test(near5) && !/accessibility(?:AddTraits|Action|Hidden)/.test(s.slice(Math.max(0, i - 400), i));
   });
 }
 var blank, each2;
@@ -3006,8 +3006,8 @@ function judge(m, phone, bare3) {
   if (m.unseen?.length) hit("focus-removed", `no visible change on Tab: ${list2(m.unseen)}`, m.unseen.length);
   const h = m.h1;
   if (h && /center/.test(h.align) && h.y < m.H * 0.6) {
-    const near4 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
-    if (near4.length >= 2) hit("centred-stack", near4.slice(0, 2).map((a) => a.t).join(" + "));
+    const near5 = m.actions.filter((a) => a.y > h.y && a.y < h.y + h.h + 260 && a.w > 70 && a.h > 30 && a.x > m.W * 0.2 && a.x < m.W * 0.8);
+    if (near5.length >= 2) hit("centred-stack", near5.slice(0, 2).map((a) => a.t).join(" + "));
   }
   const seen = /* @__PURE__ */ new Set();
   const stock = m.actions.filter((a) => isStockCta(a.t));
@@ -3300,8 +3300,8 @@ async function blindFocus(page, max = 14) {
         b2 = b2.width < 4 || h > 240 ? l : new DOMRect(x2, y2, w2, h);
       }
       window.__at = e;
-      const near4 = 14, x = Math.max(0, b2.x - near4), y = Math.max(0, b2.y - near4);
-      return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near4 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near4 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
+      const near5 = 14, x = Math.max(0, b2.x - near5), y = Math.max(0, b2.y - near5);
+      return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near5 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near5 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
     });
     if (!at4) break;
     if (seen.has(at4.key)) break;
@@ -3610,13 +3610,13 @@ async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
     if (a.words < 200) throw new Error(`${url2} showed almost no text, so it is probably a login wall or it blocked this browser (\u201C${a.title.slice(0, 60)}\u201D). Save the page and give the file instead.`);
     const one = roles(a), two = roles(b), l1 = lch(one.tokens.ground).l, own2 = Math.abs(l1 - lch(two.tokens.ground).l) > 0.4;
     const head = a.heads[0] ? a.heads.filter((h) => h.size > a.heads[0].size * 0.6).sort((x, y) => y.n * y.size - x.n * x.size)[0] : { size: 32, fam: a.faces[0][0], w: 700, tr: 0, lh: 1.15 };
-    const body = near3(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem2 = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near3(a.r1, () => true) ?? 4, c2 = near3(a.r2, (n) => n > 0) ?? 0;
-    const small = near3(a.dur, (n) => n <= 260) || 160, panel = near3(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k2]) => k2).find((k2) => /cubic|linear\(/.test(k2)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
+    const body = near4(a.sizes, (n) => n >= 13 && n <= 20) || 16, rem2 = (n) => `${+(n / 16).toFixed(4)}rem`, big = Math.min(112, head.size), c1 = near4(a.r1, () => true) ?? 4, c2 = near4(a.r2, (n) => n > 0) ?? 0;
+    const small = near4(a.dur, (n) => n <= 260) || 160, panel = near4(a.dur, (n) => n > small && n <= 600) || Math.round(small * 1.6), curve = a.ease.map(([k2]) => k2).find((k2) => /cubic|linear\(/.test(k2)) || (/ease-in-out/.test(a.ease[0]?.[0]) ? "cubic-bezier(0.42, 0, 0.58, 1)" : "cubic-bezier(0.25, 0.1, 0.25, 1)");
     const paint2 = (c) => {
       const v = lch(c);
       return `${v.c < 0.03 ? v.l > 0.92 ? "white" : v.l < 0.25 ? "black" : "grey" : hueName(v.h)} (${c})`;
     };
-    const label = name2 || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near3(a.gaps, (n) => n >= 4 && n <= 40) || 16;
+    const label = name2 || new URL(url2).hostname.replace(/^www\./, "").split(".")[0] || "page", gap = near4(a.gaps, (n) => n >= 4 && n <= 40) || 16;
     return {
       id: label.toLowerCase().replace(/[^a-z\d]+/g, "-"),
       name: `${label}, as read from its page`,
@@ -3642,7 +3642,7 @@ async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
     await browser.close();
   }
 }
-var GENERIC, stack, near3, quiet;
+var GENERIC, stack, near4, quiet;
 var init_adopt = __esm({
   "skills/anti-slop-design-pro/scripts/lib/adopt.mjs"() {
     init_look();
@@ -3653,7 +3653,7 @@ var init_adopt = __esm({
       const p = s.split(",").map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
       return { family: p[0], fallback: [...p.slice(1, 5).map((x) => /\s|\d/.test(x) && !GENERIC.test(x) ? `"${x}"` : x), ...p.some((x) => /^(?:sans-)?serif$/.test(x)) ? [] : [fallback]].filter((x, i, a) => a.indexOf(x) === i).join(", ") };
     };
-    near3 = (list2, ok2) => list2.map(([k2, n]) => [+k2, n]).filter(([k2]) => ok2(k2)).sort((a, b) => b[1] - a[1])[0]?.[0];
+    near4 = (list2, ok2) => list2.map(([k2, n]) => [+k2, n]).filter(([k2]) => ok2(k2)).sort((a, b) => b[1] - a[1])[0]?.[0];
     quiet = (p) => p.evaluate(() => {
       const talk = /cookie|consent|privacy (?:choices|preferences)|gdpr/i;
       for (const e of document.querySelectorAll("[role=dialog],dialog,aside,div,section,form")) {
@@ -28189,13 +28189,42 @@ function components() {
 }
 var component = (id) => {
   const c = components().find((x) => x.id === id);
-  if (!c) throw new Error(`No part called "${id}". Parts: ${components().map((x) => x.id).join(", ")}`);
+  if (!c) throw new Error(`No part called "${id}". ${near3(id)}`);
   return c;
 };
-var listText = () => components().map((c) => `${c.id}  ${c.title}
-  use:    ${c.use}
-  not:    ${c.not}
-  motion: ${c.motion}`).join("\n\n");
+function find(words3, most = 8) {
+  const ask = String(words3).toLowerCase().replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "pick day hour").split(/[^a-z0-9€]+/).filter((w2) => w2.length > 2 && !/^(?:the|and|for|with|that|this|from|some|part|section)$/.test(w2)).map((w2) => w2.replace(/(?:ies)$/, "y").replace(/(?<=[a-z]{3})s$/, ""));
+  const all3 = components(), fit = (text2, w2) => new RegExp(`\\b${w2}s?\\b`, "i").test(text2) ? 1 : new RegExp(`\\b${w2}`, "i").test(text2) ? 0.4 : 0, worth = Object.fromEntries(ask.map((w2) => [w2, Math.log((all3.length + 1) / (1 + all3.filter((c) => fit(`${c.id} ${c.title} ${c.use}`, w2)).length))]));
+  const score = (c) => ask.reduce((n, w2) => n + worth[w2] * (3 * fit(c.id.replaceAll("-", " "), w2) + 3 * fit(c.title, w2) + 2 * fit(c.use, w2) - fit(c.not, w2)), 0);
+  const hits = components().map((c) => [score(c), c]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0] || a[1].id.length - b[1].id.length);
+  return hits.slice(0, most).map(([, c]) => c);
+}
+var near3 = (id) => {
+  const l = find(id.replaceAll("-", " "), 5);
+  return l.length ? `Close to it: ${l.map((x) => x.id).join(", ")}` : 'Look for one: antislop component find "price list"';
+};
+var findText = (words3) => {
+  const l = find(words3);
+  return l.length ? `${l.map((c) => `${c.id}  ${c.title}
+  use: ${c.use}
+  not: ${c.not}`).join("\n")}
+
+One in full: antislop component ${l[0].id}` : `Nothing fits \u201C${words3}\u201D. Say what people do with it: \u201Cchoose a size\u201D, \u201Ccompare plans\u201D.`;
+};
+var KIND = { nav: "navigation bars, menus", head: "headers of pages", foot: "footers", hero: "first screens", sec: "sections of a page", feature: "what it does", card: "cards", btn: "buttons, calls to act", say: "quotes, statements", page: "whole pages", form: "forms and fields", ctl: "switches, sliders, choices", drop: "dropdowns", ask: "dialogs, questions", find: "search", filter: "filters", shop: "shop, basket, paying", dash: "dashboards", dat: "charts, tables, figures", clock: "clocks, timers", cal: "calendars", chat: "chat and assistants", soc: "social posts, sharing", ppl: "people, teams", team: "teams", acc: "accounts, sign-in", media: "pictures, film, sound", move: "motion effects", ground: "backgrounds", wait: "loading, empty, wrong", way: "steps, tabs, paths", tiny: "badges, tips, small things", float: "things that float" };
+function kindsText() {
+  const n = {};
+  for (const c of components()) {
+    const k2 = c.id.split("-")[0];
+    (n[KIND[k2] ? k2 : "other"] ??= []).push(c.id);
+  }
+  return `${components().length} parts. Say what you need: antislop component find "compare prices"
+
+${Object.keys(KIND).filter((k2) => n[k2]).map((k2) => `  ${k2.padEnd(8)} ${String(n[k2].length).padStart(3)}  ${KIND[k2]}`).join("\n")}
+  other    ${String(n.other?.length || 0).padStart(3)}  ${(n.other || []).slice(0, 12).join(", ")}\u2026
+
+Every one with when to use it is very long: antislop component all`;
+}
 var picturesOf = (c) => [...new Set(c.html.match(/pictures\/[\w-]+\.(?:webp|mp4)/g) || [])].map((p) => ({ name: p.slice(9), path: decodeURIComponent(new URL(p.slice(9), PICTURES).pathname) }));
 var picturesNote = (c) => {
   const l = PICTURES ? picturesOf(c) : [];
@@ -29537,6 +29566,9 @@ init_grounds();
 var SKILL = new URL("../skills/anti-slop-design-pro/", import.meta.url);
 var GUIDES = {
   workflow: ["SKILL.md", "The whole method, start to finish. Read this first."],
+  idea: ["references/idea.md", "Finding the idea, testing it, and what to take from a reference."],
+  look: ["references/look.md", "What makes a page look unfinished, as a list to go down with the pictures open."],
+  checkup: ["references/checkup.md", "What the full checkup tries, and how to work through its report."],
   craft: ["references/craft.md", "Type, colour, space, picture and motion, with numbers."],
   copy: ["references/copy.md", "Words: headlines, buttons, proof, errors, and what gives generated copy away."],
   motion: ["references/motion.md", "Motion: when, how fast, springs, choreography, recipes with code, and the lazy version of each."],
@@ -29649,10 +29681,10 @@ Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
   }, async ({ id }) => text(id ? houseText(house(id)) : HOUSES.map((h) => `${h.id}: ${h.name}. ${h.says}`).join("\n")));
   server.registerTool("antislop_component", {
     title: "Get a finished part",
-    description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints: ${components().map((c) => c.id).join(", ")}. Take one before writing your own; replace its sample content.`,
-    inputSchema: object({ id: _enum(components().map((c) => c.id)).optional().describe("Leave out to list them with when to use each"), as: _enum(FORMS).optional().describe("The framework of the project: the part comes as component files for it, with ids of its own per copy and a clean stop. Leave out for plain HTML"), js: boolean2().optional().describe("With react or solid: plain JavaScript, no types") }),
+    description: `Working parts with all their states, keyboard use, motion and reduced motion, dressed only by the tokens antislop_direct prints. ${components().length} of them: first find (\u201Ccompare prices\u201D, \u201Cchoose a size\u201D), then take one by id before writing your own; replace its sample content.`,
+    inputSchema: object({ find: string2().max(120).optional().describe("What people do with it, in a few words. Gives the parts that fit, with their ids"), id: string2().max(60).optional().describe("The part itself. Leave out both for the kinds there are"), as: _enum(FORMS).optional().describe("The framework of the project: the part comes as component files for it, with ids of its own per copy and a clean stop. Leave out for plain HTML"), js: boolean2().optional().describe("With react or solid: plain JavaScript, no types") }),
     annotations: readOnly
-  }, async ({ id, as, js }) => text(id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : listText()));
+  }, async ({ find: find2, id, as, js }) => text(!id && find2 ? findText(find2) : id && as ? portText([port(id, as, { js })]) : id ? component(id).src + picturesNote(component(id)) : kindsText()));
   server.registerTool("antislop_board", {
     title: "Draw the directions",
     description: `Draws the same dealt directions as real first screens with your real words, so they can be compared by eye. Send the same brief as antislop_direct. ${local ? "Returns a picture when a browser is available, otherwise HTML." : "Returns one HTML document to save or show."}`,
@@ -30070,8 +30102,8 @@ async function match(target, file = "DESIGN.md") {
     } catch {
       continue;
     }
-    const near4 = have2.map(([k2, h]) => [k2, far(c, h)]).sort((x, y) => x[1] - y[1])[0];
-    if (near4[1] > 0.02) out.push({ kind: "colour", value: hex(c), ...o, near: near4[0] });
+    const near5 = have2.map(([k2, h]) => [k2, far(c, h)]).sort((x, y) => x[1] - y[1])[0];
+    if (near5[1] > 0.02) out.push({ kind: "colour", value: hex(c), ...o, near: near5[0] });
   }
   if (faces.size) {
     for (const [v, o] of Object.entries(m.face)) if (!faces.has(v.toLowerCase())) out.push({ kind: "typeface", value: v, ...o, near: [...faces][0] });
@@ -30463,7 +30495,7 @@ function tidy3() {
   if (one) tell(3, one[0], "reading", `\u201C${one[1].slice(0, 40)}\u201D: one, and it says many`, "Choose the word by the number.");
   const m = T3.month?.();
   if (m?.wrong) tell(1, m.e, "table", m.wrong, "Begin the row at getDay() of the first, counted from the day the week starts on here.");
-  const near4 = (l) => {
+  const near5 = (l) => {
     const r = l.map(([size, v]) => size / v).sort((a, b) => a - b), mid = r[Math.floor(r.length / 2)];
     return l.find(([size, v]) => Math.abs(size / v / mid - 1) > 0.14 && Math.abs(size - v * mid) > 5);
   }, num2 = (t2) => new RegExp("^[^\\d\u2212\u2013-]{0,2}\\d[\\d,. ]*(?:\\s?(?:%|\\p{L}{1,3}))?$", "u").test(t2) ? parseFloat(t2.replace(/[^\d.]/g, "")) : null;
@@ -30475,7 +30507,7 @@ function tidy3() {
       return t2.length === 1 ? [b.height, t2[0][1], t2[0][2]] : null;
     });
     if (got.some((g) => !g)) continue;
-    const bad = near4(got);
+    const bad = near5(got);
     if (bad) {
       tell(1, svg, "picture", `the bar of \u201C${T3.clean(bad[2].textContent)}\u201D is not as long as its number: the others have another scale, or the axis does not begin at 0`, "Draw every bar from the same figure that is written on it, beginning at 0.");
       break;
@@ -30491,7 +30523,7 @@ function tidy3() {
       return n.length === 1 && l.filter((o) => r.contains(o)).length === 1 ? [e.getBoundingClientRect().width, n[0], r] : null;
     });
     if (got.some((g) => !g)) continue;
-    const bad = near4(got);
+    const bad = near5(got);
     if (bad) {
       tell(1, bad[2], "picture", `its bar is not as long as its number (${bad[1]}) beside the others`, "Take the length from the same figure that is written there.");
       break;
@@ -30605,7 +30637,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
     else if (!now.every((t2) => seen.includes(t2))) await say(1, b, "it goes to a page that was not there before", "Take exactly one page away.");
   });
   await part(async () => {
-    const find = () => p.evaluate(() => {
+    const find2 = () => p.evaluate(() => {
       const T3 = window.__t, main = document.querySelector("main") || document.body, b = T3.controls(main).filter((e) => e.matches("button") && /^(?:remove|delete|cancel|archive|discard)\b/i.test(T3.name(e)) && !e.closest("dialog,form:not(li form):not(td form)")).find((e) => e.closest("li,tr,article"));
       if (!b) return null;
       const row = b.closest("li,tr,article");
@@ -30613,7 +30645,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       T3.held = () => [...document.querySelectorAll("[data-held] > *")].filter(T3.seen).map((e) => T3.clean(e.innerText)).filter((t2) => t2.length > 3);
       T3.ask = () => [...document.querySelectorAll("dialog[open],[role=dialog],[role=alertdialog]")].filter(T3.seen).pop();
       return { x: T3.mark(b), rows: T3.held() };
-    }), a = await find();
+    }), a = await find2();
     if (!a || !a.rows.length) return;
     await press2(a.x, 400);
     const no = await p.evaluate(() => {
@@ -30992,7 +31024,7 @@ function deepKit() {
       if (t2.length < 12 || e.closest("svg,button,a,label,[class*=marquee i]")) continue;
       const r = T3.ranges(e);
       let q2 = e, shut = false;
-      for (; q2 && q2 !== document.body; q2 = q2.parentElement) if (/auto|scroll/.test(css(q2).overflowX) || css(q2).position === "fixed") shut = true;
+      for (; q2 && q2 !== document.body; q2 = q2.parentElement) if (/auto|scroll/.test(css(q2).overflowX) || css(q2).position === "fixed" || css(q2).overflowX !== "visible" && Math.min(q2.clientWidth, q2.clientHeight) <= 2) shut = true;
       if (shut) continue;
       if (r.some((b) => b.right > innerWidth + 3 && b.left < innerWidth)) return [e, t2, "the edge of the screen"];
       const c = C.find((c2) => {
@@ -31068,11 +31100,11 @@ function lie(phone) {
     const w2 = k2.map((e) => e.getBoundingClientRect());
     if (Math.abs(w2.reduce((n2, b) => n2 + b.width, 0) - B3.width) > 6 * k2.length || w2.some((b) => Math.abs(b.top - w2[0].top) > 2)) continue;
     let r = box.parentElement;
-    const keys = () => [...r.querySelectorAll("li,dt,span,p,div,td")].filter((e) => !box.contains(e) && !e.contains(box) && T3.seen(e) && /\d/.test(e.innerText || "") && T3.clean(e.innerText).length < 70).map((e) => [e, [colour(e), ...["::before", "::after"].map((q2) => css(e, q2).backgroundColor), ...[...e.querySelectorAll("*")].map(colour), css(e).borderLeftColor].filter((c) => c && !flat(c))]), find = () => k2.map((e) => keys().filter(([, c]) => c.includes(colour(e))).sort((a, b) => T3.clean(a[0].innerText).length - T3.clean(b[0].innerText).length)[0]);
-    let got = find();
+    const keys = () => [...r.querySelectorAll("li,dt,span,p,div,td")].filter((e) => !box.contains(e) && !e.contains(box) && T3.seen(e) && /\d/.test(e.innerText || "") && T3.clean(e.innerText).length < 70).map((e) => [e, [colour(e), ...["::before", "::after"].map((q2) => css(e, q2).backgroundColor), ...[...e.querySelectorAll("*")].map(colour), css(e).borderLeftColor].filter((c) => c && !flat(c))]), find2 = () => k2.map((e) => keys().filter(([, c]) => c.includes(colour(e))).sort((a, b) => T3.clean(a[0].innerText).length - T3.clean(b[0].innerText).length)[0]);
+    let got = find2();
     if (got.some((g) => !g) && r.parentElement) {
       r = r.parentElement;
-      got = find();
+      got = find2();
     }
     if (got.some((g) => !g) || new Set(got.map((g) => g[0])).size !== k2.length) continue;
     const n = got.map(([e]) => {
@@ -31843,9 +31875,9 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
     if (!x || !await tap(x.i)) return;
     await wait(300);
     const c = await p.evaluate((i) => {
-      const T3 = window.__t, near4 = T3.at(i)?.closest("section,form,article,[role=search],main");
+      const T3 = window.__t, near5 = T3.at(i)?.closest("section,form,article,[role=search],main");
       if (T3.on() === T3.o0) return null;
-      const b = T3.controls(document.querySelector("main") || document).find((e) => e.matches("button,a") && !e.hasAttribute("aria-pressed") && near4?.contains(e) && !(e.closest("form") && !near4.closest("form")) && /^(?:clear|reset|show (?:everything|all)|see all|remove (?:all )?filters?|all again|start again)/i.test(T3.name(e)));
+      const b = T3.controls(document.querySelector("main") || document).find((e) => e.matches("button,a") && !e.hasAttribute("aria-pressed") && near5?.contains(e) && !(e.closest("form") && !near5.closest("form")) && /^(?:clear|reset|show (?:everything|all)|see all|remove (?:all )?filters?|all again|start again)/i.test(T3.name(e)));
       return b ? T3.mark(b) : null;
     }, x.i);
     if (!c || !await tap(c.i)) return;
@@ -32264,11 +32296,11 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
     if (!c || [a, b, c].some((r) => r.s === null)) return;
     if (q2.how === "type" && (a.at === b.at || b.at === c.at)) return;
     if (a.s === b.s && b.s === c.s) {
-      const near4 = await p.evaluate((i) => {
+      const near5 = await p.evaluate((i) => {
         const e = window.__t.at(i), f3 = e.closest("form,section,main");
         return /total/i.test(f3?.innerText || "");
       }, q2.x.i);
-      if (near4) await say(1, q2.x, `one more, and the total stays at ${c.s}`, "Work the total out again whenever a number changes.");
+      if (near5) await say(1, q2.x, `one more, and the total stays at ${c.s}`, "Work the total out again whenever a number changes.");
       return;
     }
     const d1 = b.s - a.s, d2 = c.s - b.s, known2 = (d) => c.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011) || b.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011);
@@ -32672,12 +32704,12 @@ function still(phone) {
     const key = l.some((e) => e.closest("figcaption,legend,[class*=legend i],[class*=key i]")), bare3 = l.filter((e) => !e.title && !e.getAttribute("aria-label") && !e.closest("button,[aria-label]")?.getAttribute("aria-label") && !T3.clean(e.parentElement.innerText));
     if (!key && bare3.length >= l.length * 0.7) tell(2, bare3[0], "table", `a coloured mark is all that tells these ${l.length} apart; nobody says what the colours mean`, "Write the word beside the mark: late, on its way, delivered.");
   }
-  const near4 = (r) => r.how === "off" ? r.side === "side" ? "it lies beyond the side of the screen" : "it lies beyond the end of the screen, and nothing scrolls to it" : r.how === "cut" ? "it is cut off by the box it is in, and that box does not scroll" : `something lies over it (\u201C${r.by}\u201D), wherever the page is scrolled`;
+  const near5 = (r) => r.how === "off" ? r.side === "side" ? "it lies beyond the side of the screen" : "it lies beyond the end of the screen, and nothing scrolls to it" : r.how === "cut" ? "it is cut off by the box it is in, and that box does not scroll" : `something lies over it (\u201C${r.by}\u201D), wherever the page is scrolled`;
   const here = [scrollX, scrollY];
   for (const e of T3.controls().slice(0, 160)) {
     const kin = e.closest("section,[role=region],ul,div[class]")?.querySelector("[aria-label*=next i],[class*=next i],[aria-label*=previous i]");
     const r = T3.reach(e);
-    if (r && !(kin && r.how !== "under") && !(r.how === "off" && r.side === "side" && !r.glued && document.documentElement.scrollWidth > innerWidth + 2) && !/^(?:skip|jump)/i.test(T3.name(e))) tell(1, e, "button", `it cannot be reached: ${near4(r)}`, "Let the row or box scroll or wrap, or move what covers it.");
+    if (r && !(kin && r.how !== "under") && !(r.how === "off" && r.side === "side" && !r.glued && document.documentElement.scrollWidth > innerWidth + 2) && !/^(?:skip|jump)/i.test(T3.name(e))) tell(1, e, "button", `it cannot be reached: ${near5(r)}`, "Let the row or box scroll or wrap, or move what covers it.");
   }
   scrollTo(...here);
   if (phone) {
@@ -32876,7 +32908,7 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
           else if (!/number|range|color/.test(q2.type)) T3.set(q2, "e");
         }
         const c = b || T3.controls().find((e) => e.matches("button,a,[role=button],input[type=reset]") && /^(?:clear|reset)\b/i.test(T3.name(e)));
-        const near4 = c?.closest("form,search,[role=search],fieldset,aside,section"), k2 = near4 ? f3.map((q2) => near4.contains(q2)) : f3.map(() => true);
+        const near5 = c?.closest("form,search,[role=search],fieldset,aside,section"), k2 = near5 ? f3.map((q2) => near5.contains(q2)) : f3.map(() => true);
         if (k2.filter(Boolean).length > 1) {
           T3.f = f3.filter((_, i) => k2[i]);
           T3.start = T3.start.filter((_, i) => k2[i]);
@@ -32959,13 +32991,13 @@ async function trial({ p, load, say, phone, press: press2, left, inside, half })
         const r = await p.evaluate((i) => {
           const T3 = window.__t, e = T3.at(i);
           if (!T3.copied || /^https?:/.test(T3.copied) || !e) return null;
-          let b = e.parentElement, near4 = "";
+          let b = e.parentElement, near5 = "";
           for (let k2 = 0; k2 < 4 && b && b !== document.body; k2++, b = b.parentElement) {
-            near4 = T3.clean(`${b.innerText} ${[...b.querySelectorAll("input,textarea")].map((q2) => q2.value).join(" ")} ${b.querySelector("code,pre")?.textContent || ""}`);
-            if (/\d|\S{6,}/.test(near4.replace(T3.name(e), "").replace(/\bcop(?:y|ied)\b/gi, ""))) break;
+            near5 = T3.clean(`${b.innerText} ${[...b.querySelectorAll("input,textarea")].map((q2) => q2.value).join(" ")} ${b.querySelector("code,pre")?.textContent || ""}`);
+            if (/\d|\S{6,}/.test(near5.replace(T3.name(e), "").replace(/\bcop(?:y|ied)\b/gi, ""))) break;
           }
           const s = (t2) => T3.clean(t2).replace(/\s/g, "");
-          return s(near4).includes(s(T3.copied).slice(0, 60)) ? null : [T3.copied.slice(0, 40), near4.slice(0, 60)];
+          return s(near5).includes(s(T3.copied).slice(0, 60)) ? null : [T3.copied.slice(0, 40), near5.slice(0, 60)];
         }, x.i);
         if (r) await say(1, x, `it copies \u201C${r[0]}\u201D, which is not what it stands beside (\u201C${r[1]}\u201D)`, "Copy the value that is shown next to the button.");
       }
@@ -34082,7 +34114,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       }
       const gone = d.acts.filter(([n, , on]) => on && !m.acts.some(([k2, , z]) => k2 === n && z));
       if (gone.length && !m.page.list.some((x) => x.shown && gone.some(([n]) => x.name.startsWith(n)))) night0.push({ level: 1, kind: "button", part: gone[0][0], what: `on the phone it is not there${gone.length > 1 ? `, nor \u201C${gone[1][0]}\u201D` : ""}: what can be done with a row on a computer cannot be done there`, fix: "Show the buttons of a row on the phone too, under it or in a menu.", sizes: ["phone"] });
-      const top = d.page.list.filter((x) => x.kind === "link" && x.shown && x.y < 160 && x.to && x.to !== "#"), near4 = new Set(m.page.list.filter((x) => x.kind === "link" && x.shown && x.y < 900).map((x) => x.to)), away = top.filter((x, j) => !near4.has(x.to) && top.findIndex((y) => y.to === x.to) === j);
+      const top = d.page.list.filter((x) => x.kind === "link" && x.shown && x.y < 160 && x.to && x.to !== "#"), near5 = new Set(m.page.list.filter((x) => x.kind === "link" && x.shown && x.y < 900).map((x) => x.to)), away = top.filter((x, j) => !near5.has(x.to) && top.findIndex((y) => y.to === x.to) === j);
       const way = m.page.list.some((x) => x.shown && x.y < 900 && (x.kind === "menu" || x.kind === "button" && !d.page.list.some((y) => y.i === x.i && y.shown)));
       if (away.length > 1 && !way) night0.push({ level: 2, kind: "nav", part: away.map((x) => x.name).slice(0, 4).join(", "), what: `on the phone these links are gone from the top, and no button opens them${away.some((x) => m.page.list.some((y) => y.kind === "link" && y.shown && y.to === x.to)) ? ". They stand only further down" : ""}`, fix: "Put them behind a button that says Menu, in a bar at the thumb, or in a row under the name.", sizes: ["phone"] });
       Object.assign(site, { sizes, dark, more: night0, eyes, night, tough, v: verdict(eyes.findings, limits) });
@@ -34286,18 +34318,19 @@ Report with pictures: ${r.file}`
 }
 
 // skills/anti-slop-design-pro/scripts/lib/research.mjs
-import { existsSync as existsSync16, mkdirSync as mkdirSync8, readFileSync as readFileSync15, writeFileSync as writeFileSync7 } from "node:fs";
+import { existsSync as existsSync16, mkdirSync as mkdirSync8, readdirSync as readdirSync4, readFileSync as readFileSync15, writeFileSync as writeFileSync7 } from "node:fs";
 import { dirname as dirname6, join as join8 } from "node:path";
 var RESEARCH = ".antislop/research.md";
 var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
 var at3 = (cwd) => join8(cwd, RESEARCH);
 function readResearch(cwd = process.cwd()) {
-  if (!existsSync16(at3(cwd))) return null;
+  const dir = join8(cwd, ".antislop/research"), from = [at3(cwd), ...existsSync16(dir) ? readdirSync4(dir).filter((f3) => f3.endsWith(".md")).sort().map((f3) => join8(dir, f3)) : []].filter((f3) => existsSync16(f3));
+  if (!from.length) return null;
   const sections = {};
   let now = null;
-  for (const l of readFileSync15(at3(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
-    const h = /^##\s+(.+?)\s*$/.exec(l);
-    if (h) sections[now = h[1]] = [];
+  for (const l of from.map((f3) => readFileSync15(f3, "utf8")).join("\n").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+    const h = /^##\s+(.+?)[.:]?\s*$/.exec(l);
+    if (h) sections[now = NEED.find((n) => n.toLowerCase().startsWith(h[1].toLowerCase())) || h[1]] ??= [];
     else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
   }
   const lines3 = Object.entries(sections).filter(([k2]) => !/^(?:So we will|Not known)$/.test(k2)).flatMap(([, v]) => v);

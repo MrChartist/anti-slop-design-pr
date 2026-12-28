@@ -1,5 +1,5 @@
 // The project's own research: who uses this, for what, and what good ones do. Kept in one file so every later page starts from it.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 export const RESEARCH = '.antislop/research.md';
@@ -8,9 +8,9 @@ const at = (cwd) => join(cwd, RESEARCH);
 
 /** Null when there is no file. Otherwise its sections, which needed ones are still empty, and how much of it is guesswork. */
 export function readResearch(cwd = process.cwd()) {
-  if (!existsSync(at(cwd))) return null;
+  const dir = join(cwd, '.antislop/research'), from = [at(cwd), ...(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => join(dir, f)) : [])].filter((f) => existsSync(f)); if (!from.length) return null; // what gatherers brought lies beside it, a file each
   const sections = {}; let now = null;
-  for (const l of readFileSync(at(cwd), 'utf8').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) { const h = /^##\s+(.+?)\s*$/.exec(l); if (h) sections[now = h[1]] = []; else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, '')); }
+  for (const l of from.map((f) => readFileSync(f, 'utf8')).join('\n').replace(/<!--[\s\S]*?-->/g, '').split(/\r?\n/)) { const h = /^##\s+(.+?)[.:]?\s*$/.exec(l); if (h) sections[now = NEED.find((n) => n.toLowerCase().startsWith(h[1].toLowerCase())) || h[1]] ??= []; else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, '')); }
   const lines = Object.entries(sections).filter(([k]) => !/^(?:So we will|Not known)$/.test(k)).flatMap(([, v]) => v);
   return { sections, empty: NEED.filter((k) => !sections[k]?.length), lines: lines.length, assumed: lines.filter((l) => /\(assumed\)/i.test(l)).length, bare: lines.filter((l) => !/https?:\/\/|\((?:assumed|told|from|seen)\b/i.test(l)).length };
 }
