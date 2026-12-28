@@ -22,6 +22,8 @@ picture: work-2, food-2, green-1, sea-2, city-5, room-5
 @container (max-width:40rem){.c-sec-carousel .go{display:none}.c-sec-carousel li,.c-sec-carousel li:nth-child(even){width:84cqi;height:116cqi}}
 @media (forced-colors:active){.c-sec-carousel .dots button::before{background:GrayText}.c-sec-carousel .dots [aria-current]::before{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-sec-carousel li img{transform:none}.c-sec-carousel :is(button,button::before){transition:none}}
+/* A very long word breaks and stays in its box */
+.c-sec-carousel{overflow-wrap:break-word}
 </style>
 <section class="c-sec-carousel" aria-roledescription="carousel" aria-labelledby="sec-carousel-h">
   <div class="top"><h2 id="sec-carousel-h">Six ways to spend a Sunday</h2><div class="go"><button type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></div></div>

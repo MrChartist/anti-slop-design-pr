@@ -42,6 +42,8 @@ scene: a bill on a desk, drawn; the date is today's
 @container (max-width:44rem){.c-btn-stamp .form{width:calc(100% - 32px);height:19rem}.c-btn-stamp h2{font-size:clamp(1.5rem,7.6cqi,1.875rem)}.c-btn-stamp dl{margin-top:10px}.c-btn-stamp .stamp{right:14px;bottom:1.25rem;scale:.6;transform-origin:100% 100%}.c-btn-stamp .stamp:active{scale:.59}.c-btn-stamp .marks svg{top:76%;left:36%}.c-btn-stamp .foot{flex-direction:column-reverse;align-items:start}}
 @media (forced-colors:active){.c-btn-stamp .stamp{border:2px solid ButtonText}.c-btn-stamp label:has(:checked){outline:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-btn-stamp *,.c-btn-stamp ::before,.c-btn-stamp ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-btn-stamp{overflow-wrap:break-word}.c-btn-stamp :where(*){min-width:0}.c-btn-stamp :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <section class="c-btn-stamp" aria-labelledby="btn-stamp-h">
   <div class="form"><h2 id="btn-stamp-h">Two chairs, new seats</h2><dl><dt>Cane, 14 metres</dt><dd>£22.00</dd><dt>Six hours at the bench</dt><dd>£96.00</dd><dt>To pay</dt><dd>£118.00</dd></dl><div class="marks" aria-hidden="true"></div></div>

@@ -37,6 +37,8 @@ picture: a thing with an edge the sun can go behind, cut out; the sky is drawn
 .c-ctl-theme .pick:has(:focus-visible){outline:3px solid var(--i);outline-offset:4px}
 @media (forced-colors:active){.c-ctl-theme .pick{border:1px solid ButtonText}.c-ctl-theme .pick>i{background:Highlight}.c-ctl-theme label:has(:checked){color:HighlightText;forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-ctl-theme,.c-ctl-theme *,.c-ctl-theme .sky::before{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-ctl-theme{overflow-wrap:break-word}.c-ctl-theme :where(*){min-width:0}.c-ctl-theme :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <section class="c-ctl-theme" data-is="light" aria-labelledby="ctl-theme-h">
   <div class="sky" aria-hidden="true"><span class="dusk"></span><span class="orb sun"></span><span class="orb moon"></span><img src="pictures/peak-front.webp" alt=""></div>

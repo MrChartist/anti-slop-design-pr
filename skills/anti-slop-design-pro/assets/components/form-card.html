@@ -60,6 +60,8 @@ picture: sea-1.webp, the whole ground, with the form on frosted glass over it
 @media (forced-colors:active){.c-form-card :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-form-card .plastic{transform-style:flat;rotate:none!important}.c-form-card .back-side{rotate:none;visibility:hidden}.c-form-card .flip.back .back-side{visibility:visible}.c-form-card .flip.back .front{visibility:hidden}}
 @media (forced-colors:active){.c-form-card .side{border:1px solid ButtonText}}
+/* A very long word breaks and stays in its box */
+.c-form-card{overflow-wrap:break-word}
 </style>
 <form class="c-form-card" novalidate><img class="bg" src="pictures/sea-1.webp" alt="Surf from above, white on green water">
   <div class="card">

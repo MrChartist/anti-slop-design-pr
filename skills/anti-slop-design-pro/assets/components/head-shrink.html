@@ -21,7 +21,7 @@ picture: your own; it must still be known when it is as small as a coin
 .c-head-shrink .pane{-webkit-backdrop-filter:blur(calc(var(--q)*20px));backdrop-filter:blur(calc(var(--q)*20px))}
 .c-head-shrink .coin{position:absolute;left:calc(var(--q)*10px);top:calc(var(--q)*10px);width:calc(100% + (48px - 100%)*var(--q));height:calc(100% - var(--q)*20px);--m:linear-gradient(90deg,#000 calc(100% - var(--q)*(1 - var(--q))*300%),#0000);-webkit-mask:var(--m);mask:var(--m);border-radius:calc(var(--q)*min(24px,var(--radius-control)*24));overflow:hidden}
 .c-head-shrink .coin img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.c-head-shrink .coin::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.34),#0000 30%,#0000 40%,rgb(0 0 0/.72));opacity:calc(1 - var(--q))}
+.c-head-shrink .coin::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.52),rgb(0 0 0/.14) 30%,rgb(0 0 0/.34) 46%,rgb(0 0 0/.74));opacity:calc(1 - var(--q))}
 .c-head-shrink h2{--f:clamp(2.6rem,11.6cqi,7.6rem);position:absolute;left:calc(var(--pad) + (72px - var(--pad))*var(--q));bottom:calc((var(--pad) + 88px)*(1 - var(--p)) + 24px*var(--p));margin:0;font:var(--display-weight) calc(var(--f) + (1.25rem - var(--f))*var(--p))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
 .c-head-shrink .sub{position:absolute;left:calc(var(--pad) + 2px);bottom:calc(var(--pad) + 38px);translate:0 50%;margin:0;max-width:calc(100% - var(--pad)*2 - 96px);font-weight:500;line-height:1.45;text-wrap:balance;opacity:calc(1 - var(--p)*3.4)}
 .c-head-shrink button,.c-head-shrink .back{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}

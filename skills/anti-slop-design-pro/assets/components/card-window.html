@@ -38,6 +38,8 @@ picture: two layers of one place, the far one whole and the near one cut out
 @container (max-width:44rem){.c-card-window .card{grid-template:auto 1fr/1fr;height:33rem;justify-items:stretch}.c-card-window .win{order:-1;width:50cqi;max-width:19rem;height:17rem;translate:0 0;margin-top:30px}.c-card-window .say{padding:24px 22px 18px;gap:8px;grid-template-columns:1fr auto;align-content:space-between;align-items:end}.c-card-window :is(h2,p){grid-column:1/-1}.c-card-window p{max-width:none;min-height:2.9em}.c-card-window .act{grid-column:1/-1;justify-self:stretch}}
 @media (forced-colors:active){.c-card-window :is(.act,.card){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-card-window .act{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-card-window .act{min-width:0;overflow-wrap:anywhere}@container (max-width:44rem){.c-card-window .card{height:auto;min-height:33rem}}
 </style>
 <section class="c-card-window" aria-labelledby="card-window-h">
   <div class="card">

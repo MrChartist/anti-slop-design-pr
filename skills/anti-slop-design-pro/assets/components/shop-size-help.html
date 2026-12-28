@@ -56,6 +56,10 @@ scene: two bars drawn to one scale; the clear one is ours
 @container (max-width:39.99rem){.c-shop-size-help .top{grid-template-columns:minmax(0,1fr) auto}.c-shop-size-help .why{grid-column:1/-1;min-height:7.2em}.c-shop-size-help .big{grid-area:1/2;height:7.6rem}.c-shop-size-help .big b{font-size:calc(7.6rem/var(--n,1))}.c-shop-size-help h2{font-size:2.35rem}.c-shop-size-help .qs{grid-template-columns:minmax(0,1fr)}.c-shop-size-help .gap span{left:auto;right:0;top:6.6rem;translate:0}.c-shop-size-help .m{height:17rem}}
 @media (forced-colors:active){.c-shop-size-help .me{background:Highlight;forced-color-adjust:none}.c-shop-size-help .us{border:2px solid CanvasText}.c-shop-size-help .s label:has(:checked){outline:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-shop-size-help *,.c-shop-size-help ::before,.c-shop-size-help ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-shop-size-help{overflow-wrap:break-word}.c-shop-size-help :where(*){min-width:0}.c-shop-size-help :is(button,a,td,th,label,li){overflow-wrap:anywhere}
+/* A very long word breaks and stays in its box */
+.c-shop-size-help .go{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
 <section class="c-shop-size-help" aria-labelledby="shop-size-help-h"><div class="top"><h2 id="shop-size-help-h">Bring the one that fits</h2><p class="why" role="status"></p><div class="big" aria-hidden="true"><b class="d"></b></div></div>
   <div class="m"><i class="me"></i><i class="us"></i><span class="lab l1"></span><span class="lab l2"></span><div class="gap" aria-hidden="true"><span></span></div><input type="range" min="42" max="66" step=".5" value="53" aria-label="Your jumper, laid flat, from armpit to armpit"><span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>

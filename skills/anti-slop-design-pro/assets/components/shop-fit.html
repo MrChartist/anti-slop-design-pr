@@ -33,6 +33,8 @@ scene: a footprint pressed in sand, always in daylight
 @container (max-width:36rem){.c-shop-fit .go{width:100%}.c-shop-fit .top{gap:8px 10px}.c-shop-fit .low{gap:14px 12px}.c-shop-fit .len input{width:4.6em}.c-shop-fit fieldset label{min-width:50px;padding:0 10px}.c-shop-fit .how{grid-column:1/-1}.c-shop-fit .top>div:first-child{display:contents}.c-shop-fit .size{grid-row:1;grid-column:2}}
 @media (prefers-reduced-motion:reduce){.c-shop-fit .new{animation:none}.c-shop-fit .go{transition:none}}
 @media (forced-colors:active){.c-shop-fit .print{stroke:CanvasText;stroke-width:1}.c-shop-fit fieldset label:has(:checked){outline:2px solid Highlight}}
+/* A very long word breaks and stays in its box */
+.c-shop-fit{overflow-wrap:break-word}
 </style>
 <section class="c-shop-fit" aria-labelledby="shop-fit-h">
   <svg class="sand" aria-hidden="true"><filter id="shop-fit-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="fine"/><feTurbulence type="fractalNoise" baseFrequency=".008 .026" numOctaves="3" seed="9" result="wide"/><feComposite in="fine" in2="wide" operator="arithmetic" k2=".2" k3=".62"/><feDiffuseLighting surfaceScale="6" diffuseConstant="1.06" lighting-color="#fff"><feDistantLight azimuth="250" elevation="62"/></feDiffuseLighting><feColorMatrix color-interpolation-filters="sRGB" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#shop-fit-grain)"/></svg><div class="sun"></div>

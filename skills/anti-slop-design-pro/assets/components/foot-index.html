@@ -29,6 +29,8 @@ scene: two pages of a book, always paper
 @container (max-width:44rem){.c-foot-index::before{background:linear-gradient(90deg,rgb(60 30 0/.2),#0000 9%),var(--paper)}.c-foot-index .list{columns:2;column-gap:16px}.c-foot-index li{padding-left:1.35rem;font-size:.9375rem}.c-foot-index li a{gap:4px}.c-foot-index li i{min-width:8px}.c-foot-index .list{padding:0 16px 0 20px}.c-foot-index li b{font-size:1.25rem;top:.5em}.c-foot-index li a.sub{padding-left:.6em}.c-foot-index .head{grid-template-columns:1fr;gap:16px}.c-foot-index .folio{grid-template-columns:auto 1fr}}
 @container (min-width:62rem){.c-foot-index .list{column-gap:clamp(28px,5.4cqi,60px)}}
 @media (prefers-reduced-motion:reduce){.c-foot-index *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-foot-index{overflow-wrap:break-word}.c-foot-index :where(*){min-width:0}.c-foot-index :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <footer class="c-foot-index" data-page="53" aria-label="Foot of the page">
   <div class="head"><h2>Index</h2><p role="status"></p></div>

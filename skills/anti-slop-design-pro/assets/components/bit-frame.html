@@ -29,6 +29,8 @@ keys: everything inside the screens can be reached and pressed
 .c-bit-frame .phone .app div{flex-direction:column}
 @media (forced-colors:active){.c-bit-frame :is(.lid,.phone,button){border:1px solid CanvasText}.c-bit-frame button[aria-pressed=true]{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-bit-frame :is(img,button){transition:none}}
+/* A very long word breaks and stays in its box */
+.c-bit-frame .app{overflow:auto}.c-bit-frame .app button{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere;border-radius:22px;flex-shrink:0}
 </style>
 <section class="c-bit-frame" aria-label="The cabin app on two machines"><div class="scene">
   <div class="laptop"><div class="lid"><div class="screen" role="group" aria-label="On a laptop"></div></div><div class="base" aria-hidden="true"></div></div>

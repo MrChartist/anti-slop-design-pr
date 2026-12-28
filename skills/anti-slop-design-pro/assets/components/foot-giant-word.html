@@ -27,6 +27,8 @@ picture: place-11.webp, an even picture, full of colour from edge to edge
 @container (max-width:40rem){.c-foot-giant-word .in{height:35rem}.c-foot-giant-word .top{grid-template-columns:1fr 1fr;gap:20px 16px}.c-foot-giant-word .say2{grid-column:1/-1}.c-foot-giant-word h2{font-size:2.5rem}.c-foot-giant-word .word{font-size:47cqi}.c-foot-giant-word .word span{bottom:-.13em}.c-foot-giant-word .fine{margin-top:6px}}
 @media (forced-colors:active){.c-foot-giant-word .word{color:ButtonText;background:none}}
 @media (prefers-reduced-motion:reduce){.c-foot-giant-word :is(.veil,.top){transition:none}}
+/* A very long word breaks and stays in its box */
+.c-foot-giant-word{overflow-wrap:break-word}
 </style>
 <footer class="c-foot-giant-word" aria-label="Foot of the page"><div class="in">
   <button class="word" type="button" aria-pressed="false" aria-label="Maple. Show the wood behind the name"><span aria-hidden="true">Maple</span></button>

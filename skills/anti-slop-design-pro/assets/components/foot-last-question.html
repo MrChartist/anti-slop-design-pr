@@ -36,6 +36,8 @@ picture: red-chair.webp, a room with a lamp or a candle in it
 @container (max-width:42rem){.c-foot-last-question .in{height:46rem}.c-foot-last-question .room{inset:auto -24cqi 0 -34cqi;width:auto;height:31rem;-webkit-mask:linear-gradient(#0000,#000 40%);mask:linear-gradient(#0000,#000 40%)}.c-foot-last-question .room img{object-position:42% 0}.c-foot-last-question .shade{background:linear-gradient(rgb(21 16 15/.9) 20%,#0000 56%),linear-gradient(#0000 58%,rgb(21 16 15/.94) 84%)}.c-foot-last-question form{width:auto;right:20px}.c-foot-last-question h2{font-size:clamp(3.6rem,18.5cqi,7rem)}.c-foot-last-question .foot{display:grid;grid-template-columns:1fr 1fr}.c-foot-last-question .foot p{grid-column:1/-1;margin:0;line-height:40px}}
 @media (prefers-reduced-transparency:reduce){.c-foot-last-question :is(.field,.again){background:#241a17;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){.c-foot-last-question :is(.room img,.foot,.go){transition:none}.c-foot-last-question h2.yours{animation:none}}
+/* A very long word breaks and stays in its box */
+.c-foot-last-question{overflow-wrap:break-word}
 </style>
 <footer class="c-foot-last-question" aria-label="Foot of the page"><div class="in">
   <div class="room"><img src="pictures/red-chair.webp" alt="A red wing chair by a shelf, tulips and a lit candle in front of it"><img src="pictures/red-chair.webp" alt=""></div><div class="shade"></div>

@@ -42,6 +42,8 @@ picture: what is being counted, dark enough to carry the answer
 @container (min-width:46rem){.c-dat-bar .card{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.c-dat-bar .say img{object-position:32% 50%}}
 @media (forced-colors:active){.c-dat-bar .row i::before{background:CanvasText;forced-color-adjust:none}.c-dat-bar .row.key i::before{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-dat-bar *,.c-dat-bar ::before{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-dat-bar{overflow-wrap:break-word}.c-dat-bar :where(*){min-width:0}.c-dat-bar :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <figure class="c-dat-bar"><div class="card">
   <div class="say"><img src="pictures/food-2.webp" alt="Rolls and a loaf in a paper bag on a floured table"><p class="q">Which bread should we bake more of?</p><h3></h3><p role="status"></p></div>

@@ -44,6 +44,8 @@ picture: a room in the evening; the pins are set in parts of the picture, so the
 @media (forced-colors:active){.c-shop-lookbook .pin,.c-shop-lookbook .row{border:2px solid}.c-shop-lookbook [aria-pressed=true]{border-color:Highlight}}
 @container (max-width:21rem){.c-shop-lookbook h2{--h:1.45rem}.c-shop-lookbook .go{padding:0 12px;font-size:.9375rem}}
 @media (prefers-reduced-motion:reduce){.c-shop-lookbook *,.c-shop-lookbook ::before,.c-shop-lookbook ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-shop-lookbook .two{grid-template-columns:minmax(0,auto) minmax(0,1fr)}.c-shop-lookbook .two .go{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}.c-shop-lookbook .pane{overflow-y:auto}
 </style>
 <section class="c-shop-lookbook" aria-labelledby="shop-lookbook-h"><div class="in">
   <img class="far" src="pictures/room-3.webp" alt="">

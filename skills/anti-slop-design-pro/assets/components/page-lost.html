@@ -31,6 +31,8 @@ picture: green-1.webp, any path that goes away from you, with room in the middle
 @media (hover:hover){.c-page-lost li:not(.k0) a:hover{text-decoration:underline;text-underline-offset:.2em}}
 @media (forced-colors:active){.c-page-lost li a{background:Canvas;border:1px solid}}
 @media (prefers-reduced-motion:reduce){.c-page-lost *{animation:none!important;transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-page-lost{overflow-wrap:break-word}.c-page-lost :where(*){min-width:0}
 </style>
 <div class="c-page-lost"><section class="wood" data-asked="/opning-hurs"><img src="pictures/green-1.webp" alt="A path between tall pines, going away into the fog"><div class="fog"></div>
   <header><a href="#/">Pinehold Campsite</a></header>

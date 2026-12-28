@@ -46,6 +46,8 @@ picture: your own; one a sound, calm in its lower half
 .c-nav-tab-dock :is(button,a,input):focus-visible{outline:3px solid #fff;outline-offset:-3px}.c-nav-tab-dock .rows button:focus-visible{outline-offset:-5px}.c-nav-tab-dock .big:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media (forced-colors:active){.c-nav-tab-dock :is(.play,nav){border:1px solid}}
 @media (prefers-reduced-motion:reduce){.c-nav-tab-dock :is(.rows img,.round){transition:none}}
+/* A very long word breaks and stays in its box */
+.c-nav-tab-dock{overflow-wrap:break-word}
 </style>
 <div class="c-nav-tab-dock"><div class="phone">
   <div class="page"><h2></h2><div class="rows"></div></div>

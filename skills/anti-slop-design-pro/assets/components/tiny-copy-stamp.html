@@ -29,6 +29,8 @@ scene: a kraft parcel with a white label
 @media (prefers-reduced-motion:reduce){.c-tiny-copy-stamp *,.c-tiny-copy-stamp ::before,.c-tiny-copy-stamp ::after{transition:none!important;animation:none!important}}
 @media (prefers-reduced-motion:reduce){.c-tiny-copy-stamp .ink.down{animation:c-tiny-copy-stamp-in .2s!important}@keyframes c-tiny-copy-stamp-in{from{opacity:0}}}
 @media (forced-colors:active){.c-tiny-copy-stamp .ink{color:LinkText}.c-tiny-copy-stamp .held{border:1px solid}}
+/* A very long word breaks and stays in its box */
+.c-tiny-copy-stamp .line,.c-tiny-copy-stamp .line *{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}.c-tiny-copy-stamp{height:auto;min-height:24rem}
 </style>
 <section class="c-tiny-copy-stamp" aria-labelledby="tiny-copy-stamp-h">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tiny-copy-stamp-f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4.4 0 0 -.62" result="m"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="m" operator="in"/></filter></svg>

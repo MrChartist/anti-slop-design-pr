@@ -21,6 +21,8 @@ picture: plate-9.webp on the stamp
 .c-foot-post .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;margin:clamp(26px,4.4cqi,48px) clamp(6px,1.4cqi,14px) 0;font-weight:500}.c-foot-post nav{display:flex;flex-wrap:wrap;gap:0 24px}.c-foot-post nav a{display:grid;align-items:center;min-width:44px;min-height:44px;color:inherit;font-weight:600;text-decoration:none}@media (hover:hover){.c-foot-post nav a:hover{text-decoration:underline;text-underline-offset:.3em}}.c-foot-post nav a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}.c-foot-post .foot p{margin:0}
 @container (max-width:40rem){.c-foot-post h2{padding-right:6.8rem;min-height:9rem}.c-foot-post .mark{width:7.4rem;right:.5rem;top:4.8rem}.c-foot-post button{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.c-foot-post .sent .mark{animation:none}.c-foot-post button{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-foot-post{overflow-wrap:break-word}.c-foot-post :where(*){min-width:0}
 </style>
 <footer class="c-foot-post"><div class="w">
   <form novalidate><div><h2>Four letters a year, one for each season</h2><p class="txt">What flowers, what failed, and one thing to try. About a page. We have never had anything to sell in it.</p></div>

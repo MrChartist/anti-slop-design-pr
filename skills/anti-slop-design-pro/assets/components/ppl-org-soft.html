@@ -38,6 +38,8 @@ keys: Tab goes from disc to disc, Enter gathers, Escape lets go; the same as a p
 @container (max-width:39.99rem){.c-ppl-org-soft .top{flex-direction:column}.c-ppl-org-soft .st{height:49rem}.c-ppl-org-soft .st button{font-size:1.14rem}}
 @media (forced-colors:active){.c-ppl-org-soft .st button{border:2px solid ButtonText}.c-ppl-org-soft .st .hub{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-ppl-org-soft *,.c-ppl-org-soft ::before,.c-ppl-org-soft ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-ppl-org-soft{overflow-wrap:break-word}
 </style>
 <section class="c-ppl-org-soft" aria-labelledby="ppl-org-soft-h"><div class="top"><h2 id="ppl-org-soft-h">Who talks to whom</h2><div class="sw" role="group" aria-label="Show as"><button type="button" aria-pressed="true">Round</button><button type="button" aria-pressed="false">List</button></div></div><div class="st"></div><ul class="li" hidden></ul><p class="say" role="status"></p></section>
 <script type="module">

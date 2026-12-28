@@ -49,6 +49,8 @@ keys: Tab to the line, arrows read it day by day; every bill is a switch that pu
 .c-dash-money .fig[hidden]~.days{display:none}
 @media (forced-colors:active){.c-dash-money .was,.c-dash-money .will{stroke:Highlight}.c-dash-money .sw{border:1px solid ButtonText;border-radius:min(var(--r-s),22px)}.c-dash-money .cat i::before{background:CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-dash-money *,.c-dash-money ::before,.c-dash-money ::after{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-dash-money{overflow-wrap:break-word}.c-dash-money :where(*){min-width:0}.c-dash-money :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <section class="c-dash-money" aria-label="Money until payday">
   <div class="main"><div class="top"><p class="q">Is it enough until payday, on Friday the 27th?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h2 role="status"></h2></div>

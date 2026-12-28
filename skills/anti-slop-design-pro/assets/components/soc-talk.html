@@ -38,6 +38,8 @@ picture: of what it is about; the people are pictures of things they chose
 @container (max-width:30rem){.c-soc-talk fieldset{width:100%;box-sizing:border-box;grid-template-columns:1fr 1fr 1.3fr}.c-soc-talk fieldset label{padding:0 6px}}
 @media (forced-colors:active){.c-soc-talk form button{border:1px solid ButtonText}.c-soc-talk fieldset label:has(:checked){outline:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-soc-talk button{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-soc-talk{overflow-wrap:break-word}.c-soc-talk :where(*){min-width:0}.c-soc-talk :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <section class="c-soc-talk" aria-labelledby="soc-talk-h"><div class="in">
   <div class="ask"><img src="pictures/city-5.webp" alt="A cobbled lane between red brick houses, with one gas lamp"><h2 id="soc-talk-h">Shall we shut the lane to cars this summer?</h2><p>June to September, except for deliveries before ten. The street meeting decides on the 12th and reads all of this first.</p></div>

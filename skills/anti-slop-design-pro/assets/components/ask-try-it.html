@@ -32,6 +32,8 @@ picture: your own, a little dull on purpose, so that there is something to do
 @container (max-width:40rem){.c-ask-try-it .print{inset:10px 10px 13rem;border-radius:calc(var(--r-l) - 10px)}.c-ask-try-it .under{height:13rem;flex-direction:column;align-items:stretch;justify-content:center;gap:18px}.c-ask-try-it .was-b{right:12px;bottom:12px}.c-ask-try-it .end:nth-of-type(2){left:16px;translate:0}.c-ask-try-it .desk{grid-template-columns:1fr}}
 @media (forced-colors:active){.c-ask-try-it .bead{border:3px solid}}
 @media (prefers-reduced-motion:reduce){.c-ask-try-it,.c-ask-try-it *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-ask-try-it .under{height:auto;min-height:10.5rem;overflow-wrap:anywhere}.c-ask-try-it .under .go{flex:0 1 auto;min-width:0}@container (max-width:40rem){.c-ask-try-it .under{height:auto;min-height:13rem;padding-block:12px}}
 </style>
 <section class="c-ask-try-it" aria-labelledby="ask-try-it-h">
   <div class="print"><img src="pictures/place-17.webp" alt="A road winding down a dark valley towards a loch, under low cloud"><i class="hot"></i><i class="cold"></i><i class="hair"></i>

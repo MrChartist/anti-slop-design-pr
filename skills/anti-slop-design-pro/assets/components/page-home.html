@@ -70,13 +70,13 @@ picture: made-5.webp, chair.webp, work-2.webp, work-1.webp, red-chair.webp, room
 // Your price list: what it is, what it means, euros, working days, and where on the picture it is (percent).
 const JOBS = [['Back', 'Cover torn or buttons gone', 160, 6, 49, 24], ['Arm', 'Loose, cracked or missing', 60, 3, 72, 51], ['Seat', 'It sinks when you sit', 140, 5, 40, 61], ['Leg', 'It rocks, or stands on a book', 45, 2, 9, 81]];
 for (const s of document.querySelectorAll('.c-page-home')) {
-  const $ = (q) => s.querySelector(q), set = $('fieldset'), sit = $('.sit'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let shown = 0, raf = 0;
+  const $ = (q) => s.querySelector(q), set = $('fieldset'), sit = $('.sit'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let shown = -1, raf = 0;
   set.insertAdjacentHTML('beforeend', JOBS.map(([n, t, e, d], i) => `<label><input type="checkbox" value="${i}" name="broken"${i === 3 ? ' checked' : ''}><b>${n}</b><small>${t}</small><span>€${e}</span></label>`).join(''));
   sit.insertAdjacentHTML('beforeend', JOBS.map(([, , , , x, y]) => `<i style="--x:${x}%;--y:${y}%"></i>`).join(''));
   // Working days are Tuesday to Saturday. The jobs are done side by side, so the longest one sets the day.
   const ready = (n) => { const d = new Date(); while (n) { d.setDate(d.getDate() + 1); if (d.getDay() > 1) n--; } return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
   const put = () => { const on = [...set.querySelectorAll(':checked')].map((e) => JOBS[e.value]), sum = on.reduce((a, j) => a + j[2], 0), b = $('.sum b'), from = shown, t0 = performance.now(); sit.querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', on.includes(JOBS[i]))); $('.sum span').textContent = on.length ? `Ready on ${ready(Math.max(...on.map((j) => j[3])))}` : 'Nothing chosen, so nothing to pay'; cancelAnimationFrame(raf);
-    const roll = (t) => { const k = calm.matches ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)), v = Math.round(from + (sum - from) * (1 - (1 - k) ** 3)); shown = v; b.textContent = `€${v}`; if (k < 1) raf = requestAnimationFrame(roll); }; roll(t0); };
+    const roll = (t) => { const k = calm.matches || from < 0 ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)), v = Math.round(from + (sum - from) * (1 - (1 - k) ** 3)); shown = v; b.textContent = `€${v}`; if (k < 1) raf = requestAnimationFrame(roll); }; roll(t0); };
   set.addEventListener('change', put); put();
   const now = new Date(), day = now.getDay(), h = now.getHours() + now.getMinutes() / 60, works = day > 1; let next = (day + 1) % 7; while (next < 2) next++;
   $('.open').textContent = works && h >= 9 && h < 17 ? 'We are open until five' : works && h < 9 ? 'We open at nine today' : `We open again on ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][next]} at nine`;

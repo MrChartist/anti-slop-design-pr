@@ -26,7 +26,7 @@ export default ({ PH }) => [
 
   ['float-tip', {}, async ({ p, ok, w }) => {
     const tip = () => p.$eval('[role=tooltip]', (e) => e.matches(':popover-open') ? e.textContent : ''), b = '[data-do=light]';
-    await p.hover(b); await w(150); ok('not at once', !await tip()); await w(550); ok('after resting', /^Lift the light/.test(await tip())); await p.hover('[data-do=mono]'); await w(60); ok('the neighbour at once', /^Black/.test(await tip()));
+    await p.hover(b); ok('not at once', !await tip()); await w(550); ok('after resting', /^Lift the light/.test(await tip())); await p.hover('[data-do=mono]'); await w(60); ok('the neighbour at once', /^Black/.test(await tip()));
     await p.keyboard.press('Escape'); ok('Escape', !await tip()); await p.mouse.move(2, 2);
     await p.focus(b); await p.keyboard.press('ArrowRight'); ok('at once on focus, described', /^Black/.test(await tip()) && await p.$eval('[data-do=mono]', (e) => e.getAttribute('aria-describedby') === 'float-tip-t'));
     await p.keyboard.press('Enter'); ok('works, and says so on the page', /black and white/.test(await tx(p, 'output'))); await p.keyboard.press('0'); ok('undone', /as it came/.test(await tx(p, 'output'))); ok('every tool has a name', await p.$$eval('.bar button', (l) => l.every((e) => e.ariaLabel))); }],

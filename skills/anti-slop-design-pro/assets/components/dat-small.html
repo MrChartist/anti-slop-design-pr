@@ -44,6 +44,8 @@ keys: every row is a slider: left and right go through the hours, up and down to
 @container (max-width:36rem){.c-dat-small .row{grid-template-columns:2.9rem minmax(0,1fr) 2.5rem;grid-template-rows:52px}.c-dat-small :is(.rod,.shade){left:2.9rem;right:2.5rem}.c-dat-small .hrs{margin-inline:2.9rem 2.5rem}.c-dat-small :is(.long,.row small){display:none}.c-dat-small .when{width:100%}.c-dat-small .when label{padding:0 6px}}
 @media (forced-colors:active){.c-dat-small .hill,.c-dat-small .edge,.c-dat-small .plot>i{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-dat-small *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-dat-small{overflow-wrap:break-word}.c-dat-small :where(*){min-width:0}.c-dat-small :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <figure class="c-dat-small"><div class="card">
   <div class="top"><p class="q">When is the pool quietest?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3 role="status"></h3></div>

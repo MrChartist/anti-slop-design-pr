@@ -28,6 +28,8 @@ picture: hand.webp, any straight photograph of a hand with a dark screen; give t
 @container (max-width:46rem){.c-hand .words{width:auto;order:-1;min-height:0;gap:26px;padding-bottom:0}.c-hand .foot{display:none}.c-hand header a:not(:last-child){display:none}.c-hand header{justify-content:space-between}.c-hand .shot{position:relative;inset:auto;width:200cqi;height:auto;margin:-26cqi 0 -76cqi -49cqi}.c-hand .shot>img{-webkit-mask:linear-gradient(#0000 5%,#000 15%);mask:linear-gradient(#0000 5%,#000 15%)}.c-hand h1{font-size:14cqi}.c-hand .words p{margin:14px 0 20px}}
 @container (min-width:46.01rem) and (max-width:62rem){.c-hand .shot{right:-23cqi;top:0;height:116%}.c-hand .words{width:54cqi}}
 @media (prefers-reduced-motion:reduce){.c-hand *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-hand{overflow-wrap:break-word}.c-hand :where(*){min-width:0}
 </style>
 <section class="c-hand" aria-label="When is the bus">
   <div class="shot" data-screen="334 244 630 241 629 914 342 900"><img src="pictures/hand.webp" alt="A hand holding a phone up" width="960" height="1440">

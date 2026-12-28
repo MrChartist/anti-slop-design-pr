@@ -47,6 +47,8 @@ picture: old botanical prints
 @media (hover:hover){.c-soc-save-to .f:hover .front{transform:rotateX(-14deg)}.c-soc-save-to .f:hover img:last-of-type{translate:26% -6%}.c-soc-save-to .new button:hover{background-color:rgb(0 0 0/.3)}}
 @media (forced-colors:active){.c-soc-save-to :is(.front,.new button){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-soc-save-to *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-soc-save-to{overflow-wrap:break-word}.c-soc-save-to :where(*){min-width:0}.c-soc-save-to :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <section class="c-soc-save-to" aria-labelledby="soc-save-to-h"><div class="in">
   <div class="now"><div class="pic"></div></div>

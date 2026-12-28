@@ -28,6 +28,8 @@ picture: portraits whose names are known, with their true names; cut a face out 
 @media (prefers-reduced-transparency:reduce){.c-drop-people-pick .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
 @media (forced-colors:active){.c-drop-people-pick :is(.f,.pane){border:2px solid CanvasText}.c-drop-people-pick .at{outline:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-drop-people-pick *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-drop-people-pick{overflow-wrap:break-word}
 </style>
 <div class="c-drop-people-pick"><div class="k"><div><h2>Who hangs in room three</h2><div class="pick"><div class="f"><input type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Find a portrait" placeholder="Name or year"></div><div class="pane shut" role="listbox" aria-multiselectable="true" aria-label="Portraits"></div></div></div><div class="wall"></div></div><p role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p></div>
 <script type="module">

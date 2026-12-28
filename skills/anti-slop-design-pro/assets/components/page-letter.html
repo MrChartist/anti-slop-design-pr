@@ -71,6 +71,8 @@ picture: sea-3.webp, a jetty in the evening; the letter, the island and the peop
 @media (prefers-reduced-motion:reduce){.c-page-letter .sc{scroll-behavior:auto}}
 @media (prefers-reduced-transparency:reduce){.c-page-letter .bar{background:#fff}}
 @media (prefers-reduced-motion:reduce){.c-page-letter *,.c-page-letter ::before,.c-page-letter ::after{transition:none!important;animation:none!important}}
+/* A very long word breaks and stays in its box */
+.c-page-letter .go{white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
 <div class="c-page-letter"><div class="sc" tabindex="0" role="region" aria-label="A letter, a page to scroll"><header class="hi"><img src="pictures/sea-3.webp" alt="A wooden jetty running out into still blue water in the evening"><p>From the island, the last week of October</p><h2>Dear Ines,</h2></header>
 <article class="tx">

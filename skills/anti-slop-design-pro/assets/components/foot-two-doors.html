@@ -32,6 +32,8 @@ picture: two, tall in the middle: city-5.webp the lane, made-6.webp the pen
 .c-foot-two-doors .low a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}.c-foot-two-doors .door:focus-visible{outline:0}.c-foot-two-doors .door:focus-visible .word h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}.c-foot-two-doors .door:focus-visible .see{outline:4px solid var(--dark);outline-offset:12px}
 @container (max-width:44rem){.c-foot-two-doors .pair{gap:36px;padding-inline:22px}.c-foot-two-doors .low{display:grid;grid-template-columns:1fr 1fr}.c-foot-two-doors .low p{grid-column:1/-1;margin:4px 0}}
 @media (prefers-reduced-motion:reduce){.c-foot-two-doors *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-foot-two-doors h2{white-space:normal;overflow-wrap:anywhere}
 </style>
 <footer class="c-foot-two-doors" data-open="10" data-shut="18" data-days="2 3 4 5 6" aria-label="Foot of the page">
   <div class="pair">

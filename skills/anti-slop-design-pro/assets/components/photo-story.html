@@ -36,6 +36,8 @@ picture: sky-4, city-1, city-2, city-4, food-1; nothing is cropped
 .c-story .bar button.x{background:linear-gradient(#fff,#e6e6ea);color:#0b0a0c}
 @media (min-width:44rem){.c-story .bar{min-height:6rem;grid-template-columns:minmax(0,1fr) auto auto auto auto;align-items:center;padding-inline:32px}.c-story .bar p{grid-column:auto;align-self:center}.c-story .bar span{margin-right:14px}}
 @media (prefers-reduced-motion:reduce){.c-story button{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-story{overflow-wrap:break-word}
 </style>
 <section class="c-story" aria-label="A night without sleep">
   <h3>Awake from one to seven</h3>

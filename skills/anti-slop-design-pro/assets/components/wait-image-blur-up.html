@@ -19,6 +19,8 @@ picture: very large. The bytes shown are the true size of the file
 @container (max-width:46rem){.c-wait-image-blur-up .b{grid-template-columns:1fr auto;padding:18px 16px 22px}.c-wait-image-blur-up .b>div{padding-left:6px}.c-wait-image-blur-up fieldset{grid-row:2;grid-column:1/-1}.c-wait-image-blur-up h2{font-size:1.0625rem}.c-wait-image-blur-up label{flex:1;padding:0 8px;font-size:.9375rem}}
 @media (forced-colors:active){.c-wait-image-blur-up .b::after{background:Highlight}.c-wait-image-blur-up label:has(:checked){outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-wait-image-blur-up button{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-wait-image-blur-up :is(h1,h2,h3,h4,p,button,a,td,th,label,li,b,span,small,strong,dt,dd,output,figcaption,summary,legend,em,i){overflow-wrap:anywhere;min-width:0}.c-wait-image-blur-up :where(*){min-width:0}.c-wait-image-blur-up :is(button,a,label,li,span,b,small){white-space:normal}
 </style>
 <section class="c-wait-image-blur-up" aria-label="A painting on its way"><canvas role="img" aria-label="Niagara Falls from afar, painted by Thomas Cole in 1830: white water between red autumn woods under a dark sky, two people on a rock"></canvas><img hidden src="pictures/painting.webp" alt=""><div class="in"><div class="b"><div><h2>Distant View of Niagara Falls, Thomas Cole, 1830</h2><p role="status"></p></div><fieldset aria-label="How fast is the line"></fieldset><button type="button">Again</button></div></div></section>
 <script type="module">

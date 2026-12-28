@@ -53,6 +53,8 @@ picture: a lake with red kayaks, as the sample
 @media (prefers-reduced-motion:reduce){.c-form-crop *,.c-form-crop *::before,.c-form-crop *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-crop :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-crop .frame{border:2px solid ButtonText}.c-form-crop .shape label:has(:checked){outline:2px solid Highlight}}
+/* A very long word breaks and stays in its box */
+.c-form-crop{overflow-wrap:break-word}.c-form-crop :where(*){min-width:0}.c-form-crop :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <form class="c-form-crop">
   <div class="card">

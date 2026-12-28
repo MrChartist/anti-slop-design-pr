@@ -36,6 +36,10 @@ picture: place-7, place-20, place-23, place-4, green-1, green-3, place-18, sky-1
 @container (max-width:66rem){.c-hero-mosaic .cap{bottom:12rem;max-width:min(34rem,86cqi)}}
 @container (max-width:30rem){.c-hero-mosaic .foot{justify-content:center}.c-hero-mosaic .foot>span{width:100%}.c-hero-mosaic .go{width:100%}.c-hero-mosaic fieldset{width:100%}.c-hero-mosaic label,.c-hero-mosaic fieldset i{width:calc((100cqi - 52px)/3)}.c-hero-mosaic fieldset i{transform:translateX(calc(var(--m,0)*100%))}.c-hero-mosaic .cap{bottom:13rem;max-width:90cqi}}
 @media (prefers-reduced-motion:reduce){.c-hero-mosaic,.c-hero-mosaic *,.c-hero-mosaic::after{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-hero-mosaic{overflow-wrap:anywhere}
+/* A very long word breaks and stays in its box */
+.c-hero-mosaic .foot .go{white-space:normal;max-width:100%;overflow-wrap:break-word}@container (max-width:46rem){.c-hero-mosaic .foot>span{min-width:0}}
 </style>
 <section class="c-hero-mosaic" aria-label="Fog, an exhibition">
   <header><b>Pale Hall</b><nav aria-label="Main"><a href="#/show">The show</a><a href="#/hours">Hours</a><a href="#/book">The book</a></nav></header>

@@ -29,6 +29,8 @@ picture: a road, a bridge or a street seen from the side; DECK holds the line th
 @container (max-width:45.99rem){.c-shop-way .see{min-height:31rem}.c-shop-way .pane{--fg:var(--ink);--dim:var(--muted);--in:var(--well);--in-edge:var(--well-edge);--put:var(--soft);--put-ink:var(--ink);--put-edge:var(--soft-edge);--rule:var(--line);background:var(--plate)}}
 @media (prefers-reduced-motion:reduce){.c-shop-way :is(button,label){transition:none}}
 @media (forced-colors:active){.c-shop-way label:has(:checked){outline:2px solid Highlight}}
+/* A very long word breaks and stays in its box */
+.c-shop-way :is(h1,h2,h3,h4,p,button,a,td,th,label,li,b,span,small,strong,dt,dd,output,figcaption,summary,legend,em,i){overflow-wrap:anywhere;min-width:0}.c-shop-way :where(*){min-width:0}.c-shop-way :is(button,a,label,li,span,b,small){white-space:normal}
 </style>
 <section class="c-shop-way" aria-labelledby="shop-way-h">
   <div class="see"><div class="pic"><img src="pictures/city-4.webp" alt="A long bridge on tall legs over still water at dawn"><svg viewBox="0 0 960 720" aria-hidden="true"><path class="rest"/><path class="gone"/></svg>

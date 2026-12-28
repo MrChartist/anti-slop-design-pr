@@ -49,6 +49,8 @@ keys: arrows go over the wall in all four directions, Home and End its ends; Tab
 .c-dash-machines .cell{border-radius:min(var(--r-s),clamp(12px,1.8cqi,20px))}
 @media (forced-colors:active){.c-dash-machines .cell::before{background:CanvasText;forced-color-adjust:none}.c-dash-machines .cell.full{outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-dash-machines *,.c-dash-machines ::before{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-dash-machines{overflow-wrap:break-word}.c-dash-machines :where(*){min-width:0}.c-dash-machines :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <section class="c-dash-machines" aria-label="The machines"><div class="g">
   <div class="wall"><p class="q">Does one of them need me?</p><h2 role="status"></h2>

@@ -34,6 +34,8 @@ picture: place-22.webp, with an empty sky and a clear edge between sky and land
 .c-hero-slider-time .go{min-height:76px;padding:0 32px;min-width:17.5rem}
 @container (max-width:44rem){.c-hero-slider-time .foot{grid-template-columns:1fr}.c-hero-slider-time .go{min-height:60px;justify-self:stretch;order:2}.c-hero-slider-time h2{font-size:clamp(3.4rem,16cqi,6.4rem)}.c-hero-slider-time .line{top:5.6rem}}
 @media (prefers-reduced-motion:reduce){.c-hero-slider-time *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-hero-slider-time .go{white-space:normal;max-width:100%;overflow-wrap:break-word}
 </style>
 <section class="c-hero-slider-time" aria-label="Butte Camp"><div class="view"><img src="pictures/place-22.webp" alt="A flat-topped red rock rises from a dry plain under a wide sky"><i class="dawn"></i><i class="mist"></i><i class="eve"></i><i class="glow"></i><i class="night"></i><canvas aria-hidden="true"></canvas><i class="fire"></i><i class="foot-shade"></i></div>
   <header><b>Butte Camp</b><nav aria-label="Main"><a href="#/tents">Tents</a><a href="#/table">The table</a><a href="#/way">The way here</a></nav></header>

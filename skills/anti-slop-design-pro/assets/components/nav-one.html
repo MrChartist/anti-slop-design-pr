@@ -24,6 +24,8 @@ picture: your own, one for each thing you sell
 .c-onebar :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}.c-onebar .add:focus-visible{outline-offset:2px}.c-onebar .go:focus-visible{outline-color:var(--shine-ink);outline-offset:-7px}
 @media (forced-colors:active){.c-onebar .bar [aria-current]{outline:2px solid Highlight;outline-offset:-2px}}
 @media (prefers-reduced-motion:reduce){.c-onebar .bar :is(ul,li,.go),.c-onebar .add{transition:none}}
+/* A very long word breaks and stays in its box */
+.c-onebar{overflow-wrap:break-word}
 </style>
 <div class="c-onebar"><img class="air" src="pictures/work-4.webp" alt=""><div class="phone"><div class="page" tabindex="0" role="region" aria-label="On the van today"><h2>Until the van is empty</h2><ul class="food"></ul></div>
   <nav class="bar" aria-label="Main"><ul>

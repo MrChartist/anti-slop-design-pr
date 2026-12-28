@@ -43,6 +43,8 @@ picture: the path that is run
 @container (max-width:30rem){.c-dash-body .tbl :is(th,td){padding:0 5px;font-size:.8125rem}}
 @media (forced-colors:active){.c-dash-body .plot path{stroke:Highlight}.c-dash-body .week i{background:CanvasText}.c-dash-body .week .now i{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-dash-body *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-dash-body{overflow-wrap:break-word}
 </style>
 <section class="c-dash-body" aria-label="This morning"><div class="g">
   <div class="path"><img src="pictures/green-1.webp" alt="A leaf-covered path between tall trees"><div class="word"><p class="q">Should I run today?</p><h2 role="status"></h2><p></p></div>

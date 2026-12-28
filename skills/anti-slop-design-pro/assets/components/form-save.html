@@ -50,6 +50,8 @@ keys: Tab reaches the bar after the last setting; Ctrl or Cmd S saves, Escape in
 @media (prefers-reduced-motion:reduce){.c-form-save *,.c-form-save *::before,.c-form-save *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-form-save :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-form-save .bar,.c-form-save .sw,.c-form-save .seg label:has(:checked){border:1px solid ButtonText}.c-form-save .sw:checked{background:Highlight}.c-form-save .sw::after{background:ButtonText}}
+/* A very long word breaks and stays in its box */
+.c-form-save{overflow-wrap:break-word}.c-form-save :where(*){min-width:0}.c-form-save :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <form class="c-form-save" novalidate>
   <div class="card">

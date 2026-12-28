@@ -40,6 +40,8 @@ picture: ten photographs, square crops
   .c-hero-spine .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.c-hero-spine h2{grid-column:1/-1}.c-hero-spine .foot p{width:auto}}
 @media (max-width:44rem){.c-hero-spine{height:50rem}}
 @media (prefers-reduced-motion:reduce){.c-hero-spine,.c-hero-spine :is(label,label>span,.go){transition:none}}
+/* A very long word breaks and stays in its box */
+.c-hero-spine header :is(a,b){white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
 <section class="c-hero-spine" aria-label="Open Window Records">
   <header><b>Open Window Records</b><nav aria-label="Main"><a href="#/listen">Listen</a><a href="#/shops">Shops</a><a href="#/basket">Basket</a></nav></header>

@@ -27,6 +27,8 @@ keys: type a name and press Enter; each face has its name read out
 .c-fill-face .stack{display:flex;align-items:center;flex-wrap:wrap;margin-top:28px;padding-left:14px}.c-fill-face .stack .face{--d:3rem;margin-left:-14px;outline:3px solid var(--ground)}.c-fill-face .stack p{margin:0 0 0 14px;font-weight:600}
 @media (forced-colors:active){.c-fill-face .face,.c-fill-face button{border:1px solid CanvasText}}
 @media (prefers-reduced-motion:reduce){.c-fill-face button{transition:none}.c-fill-face .you .face.pop{animation:none}}
+/* A very long word breaks and stays in its box */
+.c-fill-face button{flex:1 1 auto;white-space:normal;min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
 <section class="c-fill-face" aria-label="Faces from names"><div class="page">
   <div class="you"><span class="face" role="img"><span></span></span><form><input aria-label="Your name" placeholder="Your name" autocomplete="off" maxlength="40"><button>Sign the book</button></form></div>

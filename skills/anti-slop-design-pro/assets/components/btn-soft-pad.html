@@ -35,6 +35,8 @@ keys: Tab and arrows between the keys, Enter turns one on or off; plus opens its
 .c-btn-soft-pad .in{grid-template-columns:minmax(0,1fr)}.c-btn-soft-pad .say{gap:10px;padding:12px 8px 0}.c-btn-soft-pad p{max-width:none}.c-btn-soft-pad .pad{justify-self:center}.c-btn-soft-pad h2{font-size:clamp(3rem,12cqi,5rem)}}
 @media (forced-colors:active){.c-btn-soft-pad button{border:1px solid ButtonText}.c-btn-soft-pad [aria-pressed=true]{outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-btn-soft-pad *{transition:none!important}}
+/* A very long word breaks and stays in its box */
+.c-btn-soft-pad{overflow-wrap:break-word}
 </style>
 <section class="c-btn-soft-pad" aria-label="The small house"><div class="in">
   <div class="say"><h2 role="status"></h2><p>Hold a key a moment and it opens into its dial.</p></div>

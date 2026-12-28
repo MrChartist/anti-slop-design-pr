@@ -43,6 +43,8 @@ keys: orders are radio buttons, arrows change them; pressing the one that is on 
 @media (prefers-reduced-motion:reduce){.c-sorts *,.c-sorts *::before,.c-sorts *::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-sorts :is(.card,.well,.soft,.go){border:1px solid ButtonText}}
 @media (forced-colors:active){.c-sorts .set [aria-checked=true]{outline:2px solid Highlight}.c-sorts li{border:1px solid ButtonText}}
+/* A very long word breaks and stays in its box */
+.c-sorts{overflow-wrap:break-word}.c-sorts :where(*){min-width:0}
 </style>
 <section class="c-sorts" aria-label="Nine old things"><div class="card"><div class="by"><div class="set" role="radiogroup" aria-label="Order"></div><div class="set look" role="radiogroup" aria-label="Look"><button type="button" role="radio" aria-checked="true" value="">Pictures</button><button type="button" role="radio" aria-checked="false" value="rows" tabindex="-1">Lines</button></div><p aria-live="polite"></p></div><ol></ol></div></section>
 <script type="module">

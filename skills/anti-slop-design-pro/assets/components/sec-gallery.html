@@ -24,6 +24,8 @@ picture: painting, syndics, plate-1, 2, 4, 6, 7, 9, 11 and 13
 @media (max-width:40rem){.c-sec-gallery .under p{flex-basis:100%}.c-sec-gallery .under .x{margin-left:auto}}
 @container (max-width:40rem){.c-sec-gallery fieldset{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.c-sec-gallery .top{margin-inline:6px}.c-sec-gallery label{padding:0}}
 @media (prefers-reduced-motion:reduce){.c-sec-gallery :is(img,button){transition:none}}
+/* A very long word breaks and stays in its box */
+.c-sec-gallery{overflow-wrap:break-word}.c-sec-gallery :where(*){min-width:0}.c-sec-gallery :is(button,a,td,th,label,li){overflow-wrap:anywhere}
 </style>
 <section class="c-sec-gallery" aria-labelledby="sec-gallery-h"><div class="w">
   <div class="top"><h2 id="sec-gallery-h">Fruit, flowers and six drapers</h2><fieldset aria-label="How they hang"><label><input type="radio" name="sec-gallery" value="wall" checked>Wall</label><label><input type="radio" name="sec-gallery" value="even">Even</label><label><input type="radio" name="sec-gallery" value="uneven">Uneven</label></fieldset></div>
