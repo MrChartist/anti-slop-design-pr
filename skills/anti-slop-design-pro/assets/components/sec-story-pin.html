@@ -1,0 +1,51 @@
+<!--
+id: sec-story-pin
+title: The picture stays, five large lines in glass pass over it
+use: a short true story about one place, told in one photograph: how a shop began, where a thing comes from
+not: more than six lines; or a picture that has only one thing in it
+motion: the lines go by at the speed of your hand, and with each the picture moves to the spot it speaks of and takes the light of that hour. Calm: the picture changes without travelling
+keys: the story scrolls with arrows, Space and Page Down; the five marks jump to a line
+picture: place-21.webp, or any wide one with several things to look at
+-->
+<style>
+.c-sec-story-pin{container-type:inline-size;font:550 1.0625rem/1.42 var(--font-body);color:#fff}
+.c-sec-story-pin .st{position:relative;isolation:isolate;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000}
+.c-sec-story-pin .ph{position:absolute;left:0;top:0;z-index:-1;transform-origin:0 0;will-change:transform}.c-sec-story-pin .ph>*{position:absolute;inset:0;width:100%;height:100%}
+.c-sec-story-pin .ph i{opacity:0}.c-sec-story-pin .ni{background:oklch(from var(--accent) .56 .13 266);mix-blend-mode:multiply}.c-sec-story-pin .da{background:linear-gradient(oklch(from var(--accent) .86 .07 30),oklch(from var(--accent) .7 .08 250));mix-blend-mode:multiply}.c-sec-story-pin .no{background:oklch(from var(--accent) .93 .07 95/.42);mix-blend-mode:soft-light}
+.c-sec-story-pin .sc{height:100%;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y proximity}.c-sec-story-pin .sc::-webkit-scrollbar{display:none}.c-sec-story-pin .sc:focus-visible{outline:3px solid #fff;outline-offset:-8px;border-radius:calc(var(--r-l)*.8)}
+.c-sec-story-pin .sc>div{height:44rem;display:grid;align-items:center;padding:0 clamp(1rem,4.4cqi,3rem);scroll-snap-align:center}.c-sec-story-pin .sc>div+div{margin-top:-6rem}
+.c-sec-story-pin .g{position:relative;justify-self:start;box-sizing:border-box;max-width:min(50rem,86cqi);padding:clamp(1.5rem,3.6cqi,2.5rem) clamp(1.5rem,4cqi,2.9rem) clamp(1.7rem,3.8cqi,2.7rem);border-radius:min(calc(var(--r-l)*.86),58px);background:linear-gradient(168deg,rgb(255 255 255/.3),rgb(255 255 255/.05) 44%,rgb(255 255 255/.16)),rgb(0 0 0/.2);-webkit-backdrop-filter:blur(7px) saturate(1.35) brightness(.72);backdrop-filter:blur(7px) saturate(1.35) brightness(.72);box-shadow:inset 0 0 0 1px rgb(255 255 255/.34),inset 2px 3px 2px -1px #fff,inset -2px -3px 2px -1px rgb(255 255 255/.8),inset 0 22px 24px -22px rgb(255 255 255/.8),inset 0 -26px 30px -26px rgb(255 255 255/.6),0 3px 8px rgb(0 0 0/.24),0 44px 70px -24px rgb(0 0 0/.75)}
+.c-sec-story-pin .sc>div:nth-child(even) .g{justify-self:end;margin-right:clamp(0rem,4cqi,3.4rem)}.c-sec-story-pin .sc>div:nth-child(3) .g{justify-self:center}
+.c-sec-story-pin :is(h2,h3){margin:0;font:var(--display-weight) clamp(2.7rem,7.9cqi,5.6rem)/.99 var(--font-display);letter-spacing:-.052em;max-width:7em}
+.c-sec-story-pin p{margin:1.1rem 0 0;max-width:30rem;font-size:clamp(1.0625rem,1.9cqi,1.25rem);text-wrap:pretty}
+.c-sec-story-pin .go{display:inline-grid;place-items:center;min-height:54px;margin-top:1.4rem;padding:0 1.7rem;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,oklch(from var(--accent) .93 .04 70));color:#000;font-weight:600;text-decoration:none;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 14px 24px -10px rgb(0 0 0/.7);transition:scale .35s var(--spring)}.c-sec-story-pin .go:active{scale:.96}
+.c-sec-story-pin nav{position:absolute;right:clamp(.4rem,1.6cqi,1.1rem);top:50%;translate:0 -50%;display:grid}
+.c-sec-story-pin nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;cursor:pointer}.c-sec-story-pin nav button::before{content:"";width:9px;height:9px;border-radius:9px;background:#fff;opacity:.72;box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.6);transition:height .4s var(--spring),opacity .3s}.c-sec-story-pin nav [aria-current]::before{height:30px;opacity:1}
+.c-sec-story-pin :is(nav button,.go):focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:14px}.c-sec-story-pin .go:focus-visible{outline-offset:3px;border-radius:99px}
+@container (max-width:40rem){.c-sec-story-pin .sc>div{padding-right:2.9rem;align-items:end;padding-bottom:5.5rem}.c-sec-story-pin .sc>div .g{justify-self:start!important;max-width:none;margin:0!important}.c-sec-story-pin nav{right:0}}
+@media (prefers-reduced-transparency:reduce){.c-sec-story-pin .g{background:rgb(0 0 0/.85)}}
+@media (prefers-reduced-motion:reduce){.c-sec-story-pin *,.c-sec-story-pin nav button::before{transition:none!important}}
+</style>
+<section class="c-sec-story-pin" aria-label="How the bakery opened again"><div class="st">
+  <div class="ph"><img src="pictures/place-21.webp" alt="Tiled roofs of a small town above fields and hills, late light"><i class="ni"></i><i class="da"></i><i class="no"></i></div>
+  <div class="sc" tabindex="0" role="region" aria-label="The story, scroll on">
+    <div><div class="g"><h2>The oven had been cold for nine years.</h2></div></div>
+    <div><div class="g"><h3>One morning, smoke.</h3><p>Out of one of these roofs. The whole street looked up, and nobody asked.</p></div></div>
+    <div><div class="g"><h3>The raisins grow down there.</h3><p>Four rows are ours. The rest becomes wine, and nobody minds.</p></div></div>
+    <div><div class="g"><h3>Six loaves go down this road.</h3><p>By bicycle there. By van back, mostly.</p></div></div>
+    <div><div class="g"><h3>By evening<br>it is all gone.</h3><a class="go" href="#/bread">Keep me a loaf</a></div></div>
+  </div>
+  <nav aria-label="Lines of the story"></nav>
+</div></section>
+<script type="module">
+/* For each line: the spot in the picture, how far in, and how much of night, dawn and noon lies on it. */
+const SHOTS = [[.83, .84, 2.1, .96, 0, 0], [.56, .82, 1.9, .3, .85, 0], [.2, .72, 2.2, 0, .12, 1], [.36, .53, 2.5, 0, 0, .75], [.5, .4, 1, 0, 0, 0]];
+for (const s of document.querySelectorAll('.c-sec-story-pin')) {
+  const st = s.querySelector('.st'), sc = s.querySelector('.sc'), ph = s.querySelector('.ph'), [ni, da, no] = ph.querySelectorAll('i'), steps = [...sc.children], nav = s.querySelector('nav'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, goal = 0, raf = 0, last = 0, now = -1;
+  nav.innerHTML = steps.map((e, i) => `<button type="button" aria-label="Line ${i + 1}: ${e.querySelector('h2,h3').innerText.replace(/\s+/g, ' ')}"></button>`).join(''); const marks = [...nav.children];
+  const paint = () => { const W = st.clientWidth, H = st.clientHeight, i = Math.min(SHOTS.length - 2, Math.floor(at)), f = at - i, e = f * f * (3 - 2 * f), A = SHOTS[i], B = SHOTS[i + 1], [x, y, z, a, b, c] = A.map((v, k) => v + (B[k] - v) * e), k = Math.max(W / 1280, H / 860), w = 1280 * k, h = 860 * k, zz = 1 + (z - 1) * (W < 640 ? .7 : 1); ph.style.width = `${w}px`; ph.style.height = `${h}px`; ph.style.transform = `translate(${Math.min(0, Math.max(W - w * zz, W * .5 - x * w * zz))}px,${Math.min(0, Math.max(H - h * zz, H * .5 - y * h * zz))}px) scale(${zz})`; ni.style.opacity = a; da.style.opacity = b; no.style.opacity = c; };
+  const run = (t) => { const dt = Math.max(0, Math.min(.2, (t - last) / 1000)); last = t; at += (goal - at) * (1 - Math.exp(-dt * 9)); if (Math.abs(goal - at) < .001) at = goal; paint(); raf = at === goal ? 0 : requestAnimationFrame(run); };
+  const put = () => { const d = steps[1].offsetTop - steps[0].offsetTop; goal = Math.max(0, Math.min(steps.length - 1, sc.scrollTop / d)); const n = Math.round(goal); if (n !== now) { now = n; marks.forEach((m, i) => i === n ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current')); } if (calm) { at = n; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); } };
+  marks.forEach((m, i) => { m.onclick = () => sc.scrollTo({ top: i * (steps[1].offsetTop - steps[0].offsetTop), behavior: calm ? 'auto' : 'smooth' }); }); sc.addEventListener('scroll', put, { passive: true }); new ResizeObserver(() => { put(); paint(); }).observe(st); put(); paint();
+}
+</script>

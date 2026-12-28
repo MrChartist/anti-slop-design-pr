@@ -386,6 +386,15 @@ Undo by rowing upstream | draw, row back, go on | *feature-undo-river
 Menu translated under a glass | by drag or keys | *feature-translate
 Three ways to open a file, timed | waiting, running, timed | *feature-speed
 Radio you mend yourself | screws, lid, battery, mended | *feature-repair
+Words that light as you scroll | one sentence, pictures in the line | *feature-words-light
+Three panes you push through | drag, button or slider, warm to cold | *feature-glass-stack
+Shelf where things are tried on | shoe, chair, camera, mug | *feature-shelf
+From loud to quiet | decibel slider, road to lake | *feature-sound-hush
+True size on your screen | beside card, coin, battery, thumb | *feature-size-hand
+One photograph, four ways | portrait, night, wide, close | *feature-camera-modes
+Frost over what stays private | eight panes, only what is needed | *feature-privacy-glass
+Ask a word on the page | marked words, glass note, kept | *feature-ask-page
+Paint the wall | eight colours, morning, noon, lamp | *feature-colour-room
 ## K. Cards | cards | Cards | A card is a thing you can pick up. If it cannot be opened, moved or bought, it is a paragraph.
 Plain card | | *cards
 Glass card | over a picture | *card-glass
@@ -486,6 +495,15 @@ Two breads that keep step | yeast and sourdough, scroll either side, differences
 Night train to the sea | six sentences, from night to morning, stops to jump to | *sec-story-window
 Ten words for one helmet | word, letter or the helmet itself opens it; a glass on the place | *sec-glossary
 Letters on the doormat | five example letters, one open with the answer | *sec-letters-in
+Four numbers, four scenes | fills, days, turns, grows | *sec-numbers-glass
+Price as one slider | three plans, 1 to 30 people | *sec-pricing-slide
+Questions as soft pills | open in place, search, ask your own | *sec-questions-soft
+Picture stays, lines pass | five lines in glass, light changes | *sec-story-pin
+Who uses it, honestly made up | eight wordmarks, each opens | *sec-logos-honest
+Photo wall under a glass | twelve pictures, moving lens | *sec-gallery-lens
+Ribbon of time with today | true date, near big, far small | *sec-timeline-today
+Come and see us | open or shut by the clock, map, ways | *sec-visit
+Read one letter first | three subjects, next ones, email | *sec-newsletter-issue
 ## N. Footers | footers | Footers | People who reach the end did not find it, or want more. Give them the way to a person, the full list, or a name to remember.
 Simple footer | | *footer
 Huge word | | *foot-word

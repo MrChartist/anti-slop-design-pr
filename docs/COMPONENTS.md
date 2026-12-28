@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**835 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**853 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -432,6 +432,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | J25 | Menu translated under a glass | by drag or keys | finished | `feature-translate` |
 | J26 | Three ways to open a file, timed | waiting, running, timed | finished | `feature-speed` |
 | J27 | Radio you mend yourself | screws, lid, battery, mended | finished | `feature-repair` |
+| J28 | Words that light as you scroll | one sentence, pictures in the line | finished | `feature-words-light` |
+| J29 | Three panes you push through | drag, button or slider, warm to cold | finished | `feature-glass-stack` |
+| J30 | Shelf where things are tried on | shoe, chair, camera, mug | finished | `feature-shelf` |
+| J31 | From loud to quiet | decibel slider, road to lake | finished | `feature-sound-hush` |
+| J32 | True size on your screen | beside card, coin, battery, thumb | finished | `feature-size-hand` |
+| J33 | One photograph, four ways | portrait, night, wide, close | finished | `feature-camera-modes` |
+| J34 | Frost over what stays private | eight panes, only what is needed | finished | `feature-privacy-glass` |
+| J35 | Ask a word on the page | marked words, glass note, kept | finished | `feature-ask-page` |
+| J36 | Paint the wall | eight colours, morning, noon, lamp | finished | `feature-colour-room` |
 
 ## K. Cards
 
@@ -544,6 +553,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | M30 | Night train to the sea | six sentences, from night to morning, stops to jump to | finished | `sec-story-window` |
 | M31 | Ten words for one helmet | word, letter or the helmet itself opens it; a glass on the place | finished | `sec-glossary` |
 | M32 | Letters on the doormat | five example letters, one open with the answer | finished | `sec-letters-in` |
+| M33 | Four numbers, four scenes | fills, days, turns, grows | finished | `sec-numbers-glass` |
+| M34 | Price as one slider | three plans, 1 to 30 people | finished | `sec-pricing-slide` |
+| M35 | Questions as soft pills | open in place, search, ask your own | finished | `sec-questions-soft` |
+| M36 | Picture stays, lines pass | five lines in glass, light changes | finished | `sec-story-pin` |
+| M37 | Who uses it, honestly made up | eight wordmarks, each opens | finished | `sec-logos-honest` |
+| M38 | Photo wall under a glass | twelve pictures, moving lens | finished | `sec-gallery-lens` |
+| M39 | Ribbon of time with today | true date, near big, far small | finished | `sec-timeline-today` |
+| M40 | Come and see us | open or shut by the clock, map, ways | finished | `sec-visit` |
+| M41 | Read one letter first | three subjects, next ones, email | finished | `sec-newsletter-issue` |
 
 ## N. Footers
 
