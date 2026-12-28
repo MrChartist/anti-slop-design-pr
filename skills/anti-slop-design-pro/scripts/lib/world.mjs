@@ -11,7 +11,7 @@ export const bring = (data) => { kept = data; };
 export const trades = () => world().groups.flatMap((g) => g.trades.map((t) => ({ ...t, group: g.name })));
 
 // What people say for a trade when they name what one does there.
-const SAYS = [[/\b(?:buy(?:ing)? (?:and|or|&) sell(?:ing)?|buy sell|second ?hand goods|olx)\b/, ['marketplace', 'classifieds']], [/\b(?:shopping|online shop|online store|e ?commerce|ecom)\b/, ['marketplace', 'grocery']], [/\b(?:trading|traders?|stock market)\b/, ['charting', 'broker']]];
+const SAYS = [[/\b(?:buy(?:ing)? (?:and|or|&) sell(?:ing)?|buy sell|second ?hand goods|olx)\b/, ['marketplace', 'classifieds']], [/\b(?:shopping|online shop|online store|e ?commerce|ecom)\b/, ['marketplace', 'grocery']], [/\b(?:trading|traders?|stock market)\b/, ['charting', 'broker']], [/\btak(?:e|es|ing) orders\b/, ['shop-platform']]];
 // Next door: somebody building one should look at the other too.
 const NEAR = [['charting', 'broker', 'crypto-exchange'], ['marketplace', 'classifieds', 'quick-commerce'], ['quick-commerce', 'grocery', 'food-delivery'], ['phones', 'computers', 'refurbished'], ['bank', 'neobank', 'payments']];
 const plain = (t) => String(t).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’'´]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

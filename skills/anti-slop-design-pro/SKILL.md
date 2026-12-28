@@ -145,7 +145,7 @@ antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
 
    Fix them all. Then do it again; the second pass finds as many.
 
-**Then the numbers.** Fix all of the floor and everything under *Unfinished*. The rest is two meters, *default* and *costume*; one tell proves nothing, but 7 on either or 10 together means the page has drifted into a look. Do not fix a tell by swapping it for its opposite: ask what it was for, and usually delete it. If it is right for this subject, say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`.
+**Then the numbers.** `antislop fix <paths>` shows the faults that have one right answer; read the lines, then `--write`. Fix the rest of the floor and everything under *Unfinished*. The rest is two meters, *default* and *costume*; one tell proves nothing, but 7 on either or 10 together means the page has drifted into a look. Do not fix a tell by swapping it for its opposite: ask what it was for, and usually delete it. If it is right for this subject, say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`.
 
 **Then someone who did not make it.** You know what the page means, so you cannot see what it says. If you can start a sub-agent, give it the pictures and the brief and nothing of your reasoning, with the words in `references/critique.md`. Fix what a stranger did not understand and what looked unfinished. Keep what they said was better than expected.
 

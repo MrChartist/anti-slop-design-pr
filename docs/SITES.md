@@ -1,10 +1,10 @@
 # Who to study, in every trade
 
-190 trades and 1646 sites, gathered in December 2026. The trades follow the United Nations list of industries, so none is missing by accident. Two or more sites in each are used by the whole world, and India has its own wherever it has good ones.
+257 trades and 2206 sites, gathered in December 2026. The trades follow the United Nations list of industries, so none is missing by accident. Two or more sites in each are used by the whole world, and India has its own wherever it has good ones.
 
 In a project, ask in your own words: `antislop sites "buy sell website"`, or `--in IN` for one country first. `antislop like "Zerodha" --for layout` then photographs a site and reads how it is built.
 
-Take how a site works, never its name, logo, words or pictures. Every address was tried. 505 would not open for our machine and are marked ○: what is said of them is what is known, not what we saw, so open them yourself. Sites change; what stands here was true when it was written.
+Take how a site works, never its name, logo, words or pictures. Every address was tried. 562 would not open for our machine and are marked ○: what is said of them is what is known, not what we saw, so open them yourself. Sites change; what stands here was true when it was written.
 
 - **[Money](#money)**: [Charting and market data](#charting-and-market-data), [Stock broker and trading app](#stock-broker-and-trading-app), [Crypto exchange](#crypto-exchange), [Crypto wallet and DeFi](#crypto-wallet-and-defi), [High street bank](#high-street-bank), [App-only bank](#app-only-bank), [Payments for businesses](#payments-for-businesses), [Wallets, UPI and money transfer](#wallets-upi-and-money-transfer), [Loans and credit](#loans-and-credit), [Credit cards and rewards](#credit-cards-and-rewards), [Insurance company](#insurance-company), [Insurance comparison](#insurance-comparison), [Mutual funds and wealth](#mutual-funds-and-wealth), [Personal budgeting](#personal-budgeting), [Accounting, invoicing and tax software](#accounting-invoicing-and-tax-software), [Pensions and retirement](#pensions-and-retirement), [Crowdfunding](#crowdfunding), [Venture capital and private equity](#venture-capital-and-private-equity), [Stock exchange](#stock-exchange), [Financial news](#financial-news), [Microfinance and gold loans](#microfinance-and-gold-loans), [Buy now, pay later](#buy-now-pay-later), [Investor relations and annual reports](#investor-relations-and-annual-reports), [Holding company or conglomerate](#holding-company-or-conglomerate)
 - **[Shops for every day](#shops-for-every-day)**: [General marketplace](#general-marketplace), [Quick commerce, minutes delivery](#quick-commerce-minutes-delivery), [Supermarket and online grocery](#supermarket-and-online-grocery), [Clothing shop](#clothing-shop), [Luxury fashion house](#luxury-fashion-house), [Sneakers and streetwear](#sneakers-and-streetwear), [Beauty and cosmetics](#beauty-and-cosmetics), [Jewellery](#jewellery), [Watches](#watches), [Glasses and eyewear](#glasses-and-eyewear), [Furniture and home](#furniture-and-home), [DIY and hardware shop](#diy-and-hardware-shop), [Electronics shop](#electronics-shop), [Phone maker](#phone-maker), [Computer maker](#computer-maker), [Headphones and audio](#headphones-and-audio), [Cameras](#cameras), [Home appliances](#home-appliances), [Toys and baby](#toys-and-baby), [Bookshop](#bookshop), [Pet shop](#pet-shop), [Sports gear](#sports-gear), [Outdoor gear](#outdoor-gear), [Department store](#department-store), [Brand with one product](#brand-with-one-product)
@@ -12,6 +12,8 @@ Take how a site works, never its name, logo, words or pictures. Every address wa
 - **[Food and travel](#food-and-travel)**: [Restaurant](#restaurant), [Fine dining](#fine-dining), [Fast food chain](#fast-food-chain), [Café](#café), [Bakery](#bakery), [Food delivery](#food-delivery), [Table booking](#table-booking), [Recipes](#recipes), [Catering](#catering), [Brewery and bar](#brewery-and-bar), [Meal kits](#meal-kits), [Flight search](#flight-search), [Airline](#airline), [Airport](#airport), [Hotel chain](#hotel-chain), [Small hotel](#small-hotel), [Holiday homes](#holiday-homes), [Travel booking](#travel-booking), [Tours and experiences](#tours-and-experiences), [Trains](#trains), [Buses and coaches](#buses-and-coaches), [Ride hailing](#ride-hailing), [Car rental](#car-rental), [Cruises and ferries](#cruises-and-ferries), [Luggage and bags](#luggage-and-bags), [Tourism board](#tourism-board), [Theme park](#theme-park), [Visa and immigration help](#visa-and-immigration-help), [Camping and outdoors stays](#camping-and-outdoors-stays), [Maps and navigation](#maps-and-navigation), [City public transport](#city-public-transport)
 - **[Health, home and life](#health-home-and-life)**: [Hospital](#hospital), [Doctor booking](#doctor-booking), [Telemedicine](#telemedicine), [Dentist](#dentist), [Therapy and mental health](#therapy-and-mental-health), [Lab tests and diagnostics](#lab-tests-and-diagnostics), [Fitness app](#fitness-app), [Gym and studio](#gym-and-studio), [Meditation and sleep app](#meditation-and-sleep-app), [Spa and wellness](#spa-and-wellness), [Medical devices](#medical-devices), [Pharmaceutical company](#pharmaceutical-company), [Biotech](#biotech), [Care for older people](#care-for-older-people), [Women's health](#womens-health), [Vet](#vet), [Food and diet tracking](#food-and-diet-tracking), [Salon and barber booking](#salon-and-barber-booking), [Skin and cosmetic clinic](#skin-and-cosmetic-clinic), [Property portal](#property-portal), [Estate agent](#estate-agent), [Property developer](#property-developer), [Architect](#architect), [Interior design](#interior-design), [Construction company](#construction-company), [Home services](#home-services), [Plumber and electrician](#plumber-and-electrician), [Cleaning and laundry](#cleaning-and-laundry), [Moving house and storage](#moving-house-and-storage), [Garden and landscape](#garden-and-landscape), [Smart home](#smart-home), [Home security](#home-security), [Coworking and offices](#coworking-and-offices), [Student housing](#student-housing), [Property management software](#property-management-software), [Weddings](#weddings), [Events and party planning](#events-and-party-planning), [Funeral](#funeral), [Childcare and parenting](#childcare-and-parenting), [Dating](#dating), [Matrimony](#matrimony), [Astrology](#astrology), [Religious community](#religious-community), [Tattoo studio](#tattoo-studio), [Repair shop](#repair-shop)
 - **[Media, play and culture](#media-play-and-culture)**: [News](#news), [Magazine](#magazine), [Newsletter and blog](#newsletter-and-blog), [Podcasts](#podcasts), [Music streaming](#music-streaming), [Film and series streaming](#film-and-series-streaming), [Video sharing](#video-sharing), [Live streaming](#live-streaming), [Social network](#social-network), [Messaging](#messaging), [Forum and community](#forum-and-community), [Photo and inspiration sharing](#photo-and-inspiration-sharing), [Stock photos](#stock-photos), [Film studio and film site](#film-studio-and-film-site), [Cinema tickets](#cinema-tickets), [Concert and event tickets](#concert-and-event-tickets), [Video game](#video-game), [Mobile games company](#mobile-games-company), [Esports](#esports), [Sports league](#sports-league), [Sports club](#sports-club), [Live scores](#live-scores), [Fantasy sports](#fantasy-sports), [Museum](#museum), [Art gallery](#art-gallery), [Theatre, opera, dance](#theatre-opera-dance), [Library](#library), [Musician and label](#musician-and-label), [Book publisher and author](#book-publisher-and-author), [Comics and webtoons](#comics-and-webtoons), [Children's site](#childrens-site), [Festival](#festival), [TV channel and broadcaster](#tv-channel-and-broadcaster), [Radio](#radio), [Weather](#weather), [Encyclopedia and reference](#encyclopedia-and-reference)
+- **[Learning and professions](#learning-and-professions)**: [University](#university), [School](#school), [Online courses](#online-courses), [Language learning](#language-learning), [Exam preparation](#exam-preparation), [Learning to code](#learning-to-code), [Tutoring](#tutoring), [Classroom software](#classroom-software), [Scientific journals](#scientific-journals), [Study abroad and scholarships](#study-abroad-and-scholarships), [Driving school](#driving-school), [Music, dance and art school](#music-dance-and-art-school), [Job board](#job-board), [Freelance marketplace](#freelance-marketplace), [Recruitment agency](#recruitment-agency), [HR and payroll software](#hr-and-payroll-software), [Portfolio of one person](#portfolio-of-one-person), [Design studio](#design-studio), [Advertising agency](#advertising-agency), [Photographer](#photographer), [Consulting firm](#consulting-firm), [Law firm](#law-firm), [Legal help online](#legal-help-online), [Accountancy firm](#accountancy-firm), [PR and communications](#pr-and-communications), [Translation](#translation), [Printing house](#printing-house), [Research lab](#research-lab), [Market research and surveys](#market-research-and-surveys), [Trade fair and conference](#trade-fair-and-conference), [Franchise](#franchise), [Coach and speaker](#coach-and-speaker)
+- **[Software](#software)**: [AI assistant](#ai-assistant), [AI images, video and voice](#ai-images-video-and-voice), [AI coding tool](#ai-coding-tool), [Developer tools](#developer-tools), [Cloud and hosting](#cloud-and-hosting), [Database](#database), [API and documentation](#api-and-documentation), [Open-source project](#open-source-project), [Cybersecurity](#cybersecurity), [VPN and privacy](#vpn-and-privacy), [Analytics](#analytics), [CRM and sales](#crm-and-sales), [Project management](#project-management), [Notes and documents](#notes-and-documents), [Design tools](#design-tools), [Video editing](#video-editing), [Email marketing](#email-marketing), [Customer support software](#customer-support-software), [E-signature](#e-signature), [Video meetings](#video-meetings), [Scheduling](#scheduling), [Cloud storage](#cloud-storage), [No-code and automation](#no-code-and-automation), [Website builder](#website-builder), [Shop platform](#shop-platform), [ERP and business suite](#erp-and-business-suite), [Web browser](#web-browser), [Operating system](#operating-system), [Password manager](#password-manager), [SEO and social tools](#seo-and-social-tools), [Domain names](#domain-names), [Status page](#status-page), [Data platform](#data-platform), [Healthcare software](#healthcare-software), [Restaurant and shop till software](#restaurant-and-shop-till-software)
 
 ## Money
 
@@ -1769,7 +1771,7 @@ Take how a site works, never its name, logo, words or pictures. Every address wa
 | [RailYatri](https://www.railyatri.in) ○, India | train running status and PNR checks beside booking |
 | [SBB](https://www.sbb.ch) ○, Switzerland | a from and to timetable search with platform details |
 | [Deutsche Bahn](https://int.bahn.de), Germany | a language chooser as a grid under a welcome line |
-| [JR East](https://www.jreast.co.jp/multi/en) ○, Japan | passes and reservation guidance for visitors, in English |
+| [JR East](https://www.jreast.co.jp) ○, Japan | passes and reservation guidance for visitors, in English |
 | [Amtrak](https://www.amtrak.com), United States | booking form with rail pass and train status tabs across the top |
 | [The Man in Seat 61](https://www.seat61.com), United Kingdom | drop-down menus for routes on a long-running one-person rail guide |
 
@@ -3391,3 +3393,1181 @@ Take how a site works, never its name, logo, words or pictures. Every address wa
 | [Sahapedia](https://sahapedia.org), India | A black and white dance photograph leads an Indian arts article |
 | [Our World in Data](https://ourworldindata.org) | Topic chips and a search with counts of charts and topic pages |
 | [Atlas Obscura](https://atlasobscura.com) ○ | A guide to unusual places, each with its story and map |
+
+## Learning and professions
+
+### University
+
+*They come to ask:* Which courses can I study? Can I get in? What does it cost? How do I apply?  
+*Expected:* Puts programmes, admissions, fees and research one click from the home page, with a search.  
+*Worth reaching for:* MIT runs its home page as a daily-changing showcase of one piece of work from the institute.
+
+| Site | Look at |
+|---|---|
+| [MIT](https://www.mit.edu) | a giant "Top Research 2026" graphic with a short round-up of findings under it |
+| [Stanford University](https://www.stanford.edu) | a full-width campus lab photo with a year-on-the-Farm headline over it |
+| [University of Oxford](https://www.ox.ac.uk) ○ | undergraduate course A to Z with admission requirements on each course page |
+| [IIT Bombay](https://www.iitb.ac.in) ○, India | the institute's official site with sections for academics and admissions |
+| [IISc Bangalore](https://iisc.ac.in), India | a rotating research image above columns of events and announcements |
+| [ETH Zurich](https://ethz.ch/en.html), Switzerland | a photo mosaic with a large 2026 over it, above the news |
+| [Minerva University](https://www.minerva.edu) | "Learn. Belong. Lead." over a photo, with Apply and Request Info at top right |
+| [Rhode Island School of Design](https://www.risd.edu), United States | one long sentence about the school set huge in blue type on white |
+
+### School
+
+*They come to ask:* Which grades and curriculum? How do we apply? What are the fees? Can we visit?  
+*Expected:* Shows admissions steps, curriculum, campus photos and a way to enquire or visit.  
+*Worth reaching for:* Green School shows its real campus life, down to its own school bus, instead of staged pictures.
+
+| Site | Look at |
+|---|---|
+| [Green School Bali](https://www.greenschool.org), Indonesia | opens on a photo of the school bus among trees |
+| [UWC](https://www.uwc.org) | a bar under the hero asks what best describes you and routes you onward |
+| [Eton College](https://www.etoncollege.com), United Kingdom | a wall of tall photos with captions such as "Honouring Tradition" |
+| [The Shri Ram School](https://www.tsrs.org), India | a collage of pupil photos around a Sanskrit motto, with admissions notice on top |
+| [Woodstock School](https://www.woodstockschool.in), India | a mountain campus photo with "Asia's Oldest International Boarding School" |
+| [Dhirubhai Ambani International School](https://www.dais.edu.in), India | a full-width group photo of students with a short motto over it |
+| [Phillips Exeter Academy](https://www.exeter.edu), United States | the school name set huge over an action photo of its ice hockey team |
+| [Avenues](https://www.avenues.org) | a city skyline photo with the welcome text set directly on the sky |
+
+### Online courses
+
+*They come to ask:* What can I learn? Who teaches it? How long does it take? Do I get a certificate? What does it cost?  
+*Expected:* Offers a searchable catalogue where each course shows rating, length, level and price.  
+*Worth reaching for:* NPTEL states its scale in real numbers beside a plain promise of IIT teaching at home.
+
+| Site | Look at |
+|---|---|
+| [Coursera](https://www.coursera.org) | search box on top, then columns of popular, new and trending AI courses with ratings |
+| [Udemy](https://www.udemy.com) ○ | a marketplace of courses bought one at a time, with ratings on listings |
+| [edX](https://www.edx.org) | course search in the top bar and a subscription offer beside a learner's portrait |
+| [MasterClass](https://www.masterclass.com) ○ | video classes from well-known practitioners, sold as an annual membership |
+| [upGrad](https://www.upgrad.com), India | degree categories as an icon row, then a strip of partner university logos |
+| [NPTEL](https://nptel.ac.in), India | a side card gives yearly enrolment and course counts beside the headline |
+| [Scaler](https://www.scaler.com), India | buttons for a placement report and a callback under a large AI-career headline |
+| [Domestika](https://www.domestika.org) | round photo chips for creative fields under the course banner |
+| [Maven](https://maven.com) | a dark page listing live cohort courses with start dates and instructors' faces |
+
+### Language learning
+
+*They come to ask:* Which language? How will I practise? Is it free? How long each day?  
+*Expected:* Lets a visitor pick a language and start a first lesson before paying.  
+*Worth reaching for:* Duolingo turns daily practice into a game led by its own characters, with almost nothing to read first.
+
+| Site | Look at |
+|---|---|
+| [Duolingo](https://www.duolingo.com) | a drawn character, one line of text and a single "Get started" button |
+| [Babbel](https://www.babbel.com) | the headline is the question "Which language do you want to learn?" |
+| [Busuu](https://www.busuu.com) | a row of round flags under "I want to learn" to start at once |
+| [Memrise](https://www.memrise.com) | a full-screen clip of a native speaker with the phrase captioned on it |
+| [Preply](https://preply.com) | a pink hero with a tutor's face, then a row of review and tutor counts |
+| [Multibhashi](https://www.multibhashi.com), India | course cards for individual languages under a phone number and banner |
+| [Speak](https://www.speak.com) | a phrase card with a microphone shows the speaking practice itself |
+| [LingQ](https://www.lingq.com) | a mock reader where tapping a word opens its meanings |
+| [Language Transfer](https://www.languagetransfer.org) | a hand-drawn logo between scattered short quotes from learners |
+
+### Exam preparation
+
+*They come to ask:* Which exam? Is there a free mock test? Who are the teachers? What results did past students get? What is the fee?  
+*Expected:* Organises by exam, with batches or plans, mock tests and past results.  
+*Worth reaching for:* Khan Academy gives official-style practice free and tracks mastery skill by skill.
+
+| Site | Look at |
+|---|---|
+| [Khan Academy](https://www.khanacademy.org) ○ | free practice with mastery levels by skill, including SAT preparation |
+| [Physics Wallah](https://www.pw.live), India | a goal search box, then batch cards filtered by class and online or offline |
+| [Unacademy](https://unacademy.com), India | a mobile number box for signing up sits beside the pitch to pick your goal |
+| [Testbook](https://testbook.com), India | app store buttons and a row of student and test counts under the headline |
+| [Allen](https://www.allen.in) ○, India | JEE and NEET courses and test series listed by class |
+| [Magoosh](https://magoosh.com) | a grid of exam buttons, GRE to LSAT, straight under the headline |
+| [Drishti IAS](https://www.drishtiias.com), India | rows of buttons for apps and courses, with a switch to the Hindi site |
+| [Bluebook by College Board](https://bluebook.collegeboard.org), United States | an important-update notice about accounts sits above the sections for each audience |
+
+### Learning to code
+
+*They come to ask:* Where do I start? Can I try it in the browser? Is it free? What will I be able to build?  
+*Expected:* Offers learning paths with exercises that run in the browser.  
+*Worth reaching for:* Scrimba lets the learner pause a screencast and edit the teacher's code in place.
+
+| Site | Look at |
+|---|---|
+| [freeCodeCamp](https://www.freecodecamp.org) | one orange "Get started (it's free)" button under the promise |
+| [Codecademy](https://www.codecademy.com) | sign-up buttons sit on the hero itself, under oversized highlighted words |
+| [LeetCode](https://leetcode.com) ○ | coding problems judged in the browser, with study plans and contests |
+| [The Odin Project](https://www.theodinproject.com) | an isometric drawing of a town built from code under one curriculum button |
+| [GeeksforGeeks](https://www.geeksforgeeks.org), India | four large coloured tiles for DSA, web development, AI/ML and machine learning |
+| [CodeChef](https://www.codechef.com), India | course and practice links on top, with a certificate course card under the hero |
+| [Scrimba](https://scrimba.com) | a "try it for free" button that says two minutes, no signup, beside a video lesson |
+| [Exercism](https://exercism.org) | drawn learners and a row of language icons beside two starting buttons |
+| [Boot.dev](https://www.boot.dev) | styled like a fantasy game, with a "Write some code" button |
+
+### Tutoring
+
+*They come to ask:* Which subjects and grades? Who will teach? What does an hour cost? Can we try a lesson first?  
+*Expected:* Matches by subject and level and offers a free or cheap trial lesson.  
+*Worth reaching for:* Preply shows each tutor's video, price, rating and lesson count side by side before any booking.
+
+| Site | Look at |
+|---|---|
+| [Preply Online Tutors](https://preply.com/en/online/math-tutors) | filters over tutor cards that show price, rating, students and lessons |
+| [Vedantu](https://www.vedantu.com), India | a course banner, then tiles for JEE, NEET, olympiad and early learning |
+| [Cuemath](https://www.cuemath.com), India | one claim about your child and two buttons, one to schedule an evaluation |
+| [UrbanPro](https://www.urbanpro.com), India | a "Find a Teacher" box above counts of teachers, students and reviews |
+| [Varsity Tutors](https://www.varsitytutors.com), United States | a free-text box asking what brings you in, with subject chips below |
+| [Tutorful](https://tutorful.co.uk), United Kingdom | a phone showing a tutor chat over a learner photo with tutor names behind |
+| [MyTutor](https://www.mytutor.co.uk), United Kingdom | a subject search box above review, school and subject counts |
+| [Wyzant](https://www.wyzant.com), United States | a search box with trending subjects and a match guarantee beside it |
+
+### Classroom software
+
+*They come to ask:* What can a teacher do with it? Does it work with what we use? Is it safe for students? What does a school pay?  
+*Expected:* Speaks separately to teachers, schools and students, with a free way in for teachers.  
+*Worth reaching for:* Kahoot! shows the product as the live game a class actually plays.
+
+| Site | Look at |
+|---|---|
+| [Google Classroom](https://edu.google.com/workspace-for-education/products/classroom/) | one centred headline with buttons for contacting sales or signing in |
+| [Canvas by Instructure](https://www.instructure.com/canvas) | a navy hero with a teacher photo and a linked customer story card |
+| [Moodle](https://moodle.com) | photos of the platform on screen beside short claims about learning |
+| [Kahoot!](https://kahoot.com) | pricing cards for the plans sit on the home page under "Make learning awesome!" |
+| [ClassDojo](https://www.classdojo.com) | four round buttons let you start as teacher, parent, student or school leader |
+| [Teachmint](https://www.teachmint.com), India | the classroom display hardware is shown large with a demo video button |
+| [Classplus](https://classplusapp.com), India | buttons ask whether you run a coaching centre, teach, or are a student |
+| [Seesaw](https://seesaw.com) | a purple hero about making learning visible beside a photo of a young pupil |
+| [Gimkit](https://www.gimkit.com) | the founder's short signed note sits in a device frame above sign-up |
+
+### Scientific journals
+
+*They come to ask:* What is new? Can I read the full paper? How do I cite it? How do I submit mine?  
+*Expected:* Lists the latest articles by subject with abstract, authors, date, access status and PDF.  
+*Worth reaching for:* eLife prints the reviewers' assessment beside the paper itself.
+
+| Site | Look at |
+|---|---|
+| [Nature](https://www.nature.com) ○ | latest research browsable by subject across the Nature journals |
+| [Science](https://www.science.org) ○ | weekly issues with research articles and news, listed by issue |
+| [Cell](https://www.cell.com) ○ | current issue pages with cover story, previews and articles online ahead of print |
+| [The Lancet](https://www.thelancet.com) ○ | current issue page grouped into comment, articles and world report |
+| [eLife](https://elifesciences.org) | a headline on changing peer review beside bold diagonal colour stripes |
+| [arXiv](https://arxiv.org) | a bare index of subjects, each with new, recent and search links |
+| [Current Science](https://www.currentscience.ac.in), India | current and previous issue covers flank the fortnightly journal's articles |
+| [Quanta Magazine](https://www.quantamagazine.org) | a commissioned illustration fills the screen above the story headline |
+| [Distill](https://distill.pub) | article list with diagrams beside each title; a hiatus notice is listed |
+
+### Study abroad and scholarships
+
+*They come to ask:* Where can I go with my marks? What will it cost? Which scholarships can I get? What are the deadlines? Who helps with the visa?  
+*Expected:* Lets students search by country and course and book counselling.  
+*Worth reaching for:* Chevening puts its own scholars in the hero and splits scholarships from fellowships in the top bar.
+
+| Site | Look at |
+|---|---|
+| [Chevening](https://www.chevening.org), United Kingdom | a group photo of scholars beside a question and links to scholarships and fellowships |
+| [Fulbright India (USIEF)](https://www.usief.org.in), India | three buttons split Indian citizens, US citizens and EducationUSA |
+| [Study UK](https://study-uk.britishcouncil.org) ○, United Kingdom | search for courses and scholarships, including GREAT Scholarships |
+| [Leverage Edu](https://leverageedu.com), India | a "Book free consultation" button centred over a photo of students |
+| [Yocket](https://yocket.com), India | a graduate's portrait beside the consultants pitch and aspirant numbers |
+| [IDP](https://www.idp.com) ○ | course search and free counselling for studying abroad |
+| [Study in Japan](https://www.studyinjapan.go.jp/en/), Japan | menus run from reasons to choose Japan through study, life and jobs |
+| [Inlaks Foundation](https://www.inlaksfoundation.org), India | the mission set as large serif text on off-white, with no photo |
+
+### Driving school
+
+*They come to ask:* What do lessons cost? Where do you pick up? How many lessons will I need? How do I book?  
+*Expected:* States prices or packages, areas covered and how to book a lesson.  
+*Worth reaching for:* Coastline Academy puts a city or ZIP box beside the headline so local lessons and prices come first.
+
+| Site | Look at |
+|---|---|
+| [RED Driving School](https://www.reddrivingschool.com) ○, United Kingdom | UK driving school with online lesson booking and multi-hour packages |
+| [BSM](https://www.bsm.co.uk), United Kingdom | a postcode box with a "Get prices" button beside a drawn driver |
+| [AA Driving School](https://www.theaa.com/driving-school), United Kingdom | buttons for lesson prices and becoming an instructor on a yellow hero |
+| [Maruti Suzuki Driving School](https://www.marutisuzukidrivingschool.com), India | counts of trainers and schools, and a short driving quiz |
+| [Aceable](https://www.aceable.com), United States | course buttons for driving, real estate and insurance beside an app on phones |
+| [Coastline Academy](https://coastlineacademy.com), United States | a city or ZIP box for local lessons and prices, with parent reviews below |
+| [Zutobi](https://zutobi.com) | one "Select course" button, then a small driving scene from the app |
+
+### Music, dance and art school
+
+*They come to ask:* What can I learn? Which age and level? Who teaches? Can I try a class? What are the fees?  
+*Expected:* Shows disciplines, teachers, timetable or terms and a trial booking.  
+*Worth reaching for:* Berklee sets its promise in huge overlapping white letters that feel like a record sleeve.
+
+| Site | Look at |
+|---|---|
+| [The Juilliard School](https://www.juilliard.edu) ○ | music, dance and drama at Lincoln Center, with degrees and a preparatory division |
+| [Berklee](https://www.berklee.edu) | huge white lettering on black with overlapping letterforms |
+| [Royal College of Art](https://www.rca.ac.uk), United Kingdom | a dark moving artwork fills the hero above links to a programme finder |
+| [KM Music Conservatory](https://www.kmmc.in), India | a stage performance photo under a banner announcing the next session |
+| [Shiamak](https://www.shiamak.com), India | a black-and-white portrait of the founder above a single large line |
+| [Swarnabhoomi Academy of Music](https://www.sam.org.in), India | a yellow card over a photo states what the residential academy offers |
+| [STEEZY Studio](https://www.steezy.co) | a black block reading "Reach your dance goals" with class count and one button |
+
+### Job board
+
+*They come to ask:* Are there jobs for my role near me? What does it pay? How do I apply? Is the company any good?  
+*Expected:* Leads with a two-field search for role and place, then filters and saved alerts.  
+*Worth reaching for:* Wellfound splits the page between candidates and companies and lets candidates apply straight to founders.
+
+| Site | Look at |
+|---|---|
+| [LinkedIn Jobs](https://www.linkedin.com/jobs) | a sign-in form beside a drawing, under a line about jobs and hiring |
+| [Indeed](https://www.indeed.com) ○ | job search with filters and saved email alerts, free for candidates |
+| [Naukri](https://www.naukri.com) ○, India | job search, resume upload and alerts for India, with a fresher section |
+| [Internshala](https://internshala.com), India | sign-up buttons beside a student photo, then a strip of employer logos |
+| [Wellfound](https://wellfound.com) | two panels, one for finding a job and one for hiring, each with a live list |
+| [Welcome to the Jungle](https://www.welcometothejungle.com) ○ | company pages and editorial articles alongside job search |
+| [Himalayas](https://himalayas.app) | one centred promise about remote jobs with a free sign-up |
+
+### Freelance marketplace
+
+*They come to ask:* Who can do this task? What will it cost? Can I trust them? How is payment protected?  
+*Expected:* Browses talent by category with ratings, rates and protected payment.  
+*Worth reaching for:* Contra shows a freelancer's work as the profile and takes no commission from them.
+
+| Site | Look at |
+|---|---|
+| [Upwork](https://www.upwork.com) ○ | post a job or search talent, with work histories, reviews and payment protection |
+| [Fiverr](https://www.fiverr.com) ○ | fixed-price service listings bought as packages, with a vetted Pro tier |
+| [Toptal](https://www.toptal.com) ○ | a screened freelance network pitched as the top 3 percent |
+| [Freelancer](https://www.freelancer.com) | very large condensed type on black beside example work, with two role buttons |
+| [Truelancer](https://www.truelancer.com) ○, India | Delhi marketplace with project bidding, fixed-price listings and escrow |
+| [Contra](https://contra.com) | a wall of work cards around one search box, with commission-free tags |
+| [Dribbble Hire](https://dribbble.com/hiring) | three priced options for hiring designers sit side by side |
+| [99designs](https://99designs.com) | real packaging work with its designer named, beside a "Get a design" box |
+
+### Recruitment agency
+
+*They come to ask:* Do you recruit for my field? Are there roles for me? How do I hire through you? Who do I contact?  
+*Expected:* Splits the path between employers and candidates and lists specialisms.  
+*Worth reaching for:* Michael Page splits the candidate and employer paths in the top bar and again under the headline.
+
+| Site | Look at |
+|---|---|
+| [Randstad](https://www.randstad.com) | top menu splits job seekers, talent, employers and investors |
+| [Michael Page](https://www.michaelpage.com) | a candidate or employer switch in the top bar and two matching buttons |
+| [Robert Half](https://www.roberthalf.com) | two large buttons, "Find a job" and "Find talent", over a portrait |
+| [Korn Ferry](https://www.kornferry.com) | a motion-blurred photo behind a headline about growth and organisations |
+| [TeamLease](https://group.teamlease.com), India | a hiring report with a download button leads the page |
+| [ABC Consultants](https://www.abcconsultants.in), India | a blue-toned photo of a jeweller's loupe behind a leadership headline |
+| [Quess Corp](https://www.quesscorp.com), India | a black hero with a blue curve and a staffing leadership claim |
+| [Heidrick & Struggles](https://www.heidrick.com) | a large grey headline with thin circle line art and little else |
+| [Hays](https://www.hays.com) | the headline is about specialist talent, with the sectors listed below |
+
+### HR and payroll software
+
+*They come to ask:* Does it handle our country's payroll? What does it replace? What does it cost per employee? Can I see a demo?  
+*Expected:* Shows product screens for payroll, leave and onboarding with a demo button.  
+*Worth reaching for:* Gusto explains payroll and benefits in plain words a small employer can follow, with prices published.
+
+| Site | Look at |
+|---|---|
+| [Rippling](https://www.rippling.com) | a product dashboard on a tablet beside an email box, on deep plum |
+| [Workday](https://www.workday.com) | an "Ask us anything" box sits over the photo in the hero |
+| [Deel](https://www.deel.com) | tick boxes ask what you want to do, beside a payroll amount card |
+| [Gusto](https://gusto.com) ○, United States | payroll for small businesses with published per-month and per-person pricing |
+| [Keka](https://www.keka.com), India | product screen under the headline; visitors from abroad are offered a local site |
+| [greytHR](https://www.greythr.com), India | three tiles give countries, companies and employees served |
+| [RazorpayX Payroll](https://razorpay.com/payroll/), India | a list of product sections with tax items ticked off beside a photo |
+| [HiBob](https://www.hibob.com) | a deep red hero with one serif headline and two buttons |
+
+### Portfolio of one person
+
+*They come to ask:* Who is this? What have they made? Can they do what I need? How do I reach them?  
+*Expected:* Says who the person is in a line, shows selected work and gives a way to make contact.  
+*Worth reaching for:* Bruno Simon's site is a small world you drive around, which itself proves the skill he sells.
+
+| Site | Look at |
+|---|---|
+| [Bruno Simon](https://bruno-simon.com) ○, France | a 3D world you drive a car around to reach each section of the portfolio |
+| [Brittany Chiang](https://brittanychiang.com), United States | name and section links stay on the left while experience scrolls on the right |
+| [Josh W. Comeau](https://www.joshwcomeau.com) | a drawn sky, rainbow and 3D character above articles sorted by category |
+| [Rauno Freiberg](https://rauno.me) | one sentence about him set large over a plain yellow circle |
+| [Paco Coursey](https://paco.me) | a few lines and three small columns: building, projects, writing |
+| [Aristide Benoist](https://aristidebenoist.com) | a near-black page with a row of narrow image slices as the whole menu |
+| [Lynn Fisher](https://lynnandtonic.com), United States | the home page is a printed-style table of contents with roman numerals |
+| [Maggie Appleton](https://maggieappleton.com) | a serif sentence says she makes visual essays, above a "garden" of notes |
+| [Emil Kowalski](https://emilkowal.ski) | a single narrow column of name, today and projects |
+
+### Design studio
+
+*They come to ask:* What have you made? Do you do my kind of work? Who are you? How do we start?  
+*Expected:* Puts case studies first, with the client named and the work shown large.  
+*Worth reaching for:* Pentagram lets a visitor change one sentence to filter the work by discipline and sector.
+
+| Site | Look at |
+|---|---|
+| [Pentagram](https://www.pentagram.com) | an editable sentence, "We design ... for ...", sits over the featured work |
+| [IDEO](https://www.ideo.com) | a studio photo full of posters with line drawings laid over it |
+| [Collins](https://www.wearecollins.com), United States | a short line in serif type above a row of agency-of-the-year laurels |
+| [Koto](https://koto.com) | a full-screen film close-up with a two-line introduction at bottom left |
+| [Lollypop Design](https://lollypop.design) ○, India | Bangalore UX studio site with named clients and case studies |
+| [Obys](https://obys.agency), Ukraine | a dark screen where a small stack of pictures plays as the loader |
+| [Locomotive](https://locomotive.ca), Canada | a red-lit portrait fills the screen behind the agency's name in serif |
+| [DIA](https://www.dia.studio), United States | the home page is a dense grid of tiny work thumbnails with a filter |
+| [Mucho](https://wearemucho.com) | a close-up product photo on black with one line about meaning and value |
+
+### Advertising agency
+
+*They come to ask:* What campaigns have you done? Which brands trust you? What services do you offer? Who do I talk to?  
+*Expected:* Leads with campaign films and client names, then contact.  
+*Worth reaching for:* Mother lets its own voice and odd sense of humour run through the whole site.
+
+| Site | Look at |
+|---|---|
+| [Wieden+Kennedy](https://www.wk.com) | a full-bleed campaign film still with its title at the bottom |
+| [Ogilvy](https://www.ogilvy.com) | a red page with the logo huge over a grid of campaign thumbnails |
+| [Droga5](https://droga5.com), United States | one centred sentence on white about building influential brands |
+| [Mother](https://www.motherlondon.com), United Kingdom | the home page is a playful desktop of overlapping windows and a dog portrait |
+| [BBH](https://www.bartleboglehegarty.com), United Kingdom | a full-screen film with a small boxed menu beside the BBH sheep |
+| [Talented](https://www.talented.agency), India | the name set large over a shifting iridescent shape |
+| [Schbang](https://www.schbang.com), India | a plain headline with a scrolling strip inviting you to create with them |
+| [Uncommon](https://uncommon.studio), United Kingdom | a black flag printed with the name fills the screen behind thin rows |
+
+### Photographer
+
+*They come to ask:* What does their work look like? Do they shoot my kind of event? Are they free on my date? What does it cost?  
+*Expected:* Lets large photographs fill the page, grouped into galleries, with an enquiry form.  
+*Worth reaching for:* Steve McCurry gives one photograph the whole width, with plain links to works and exhibitions above.
+
+| Site | Look at |
+|---|---|
+| [Steve McCurry](https://www.stevemccurry.com) | a full-width photograph under links to works, prints and exhibitions |
+| [Platon](https://www.platonphoto.com), United States | a collage of his portrait subjects under a block-letter name |
+| [Nadav Kander](https://www.nadavkander.com), United Kingdom | an almost empty white page with the archive as a small text index |
+| [Joseph Radhik](https://josephradhik.com), India | a wedding film still with "play video" centred on it |
+| [The Wedding Filmer](https://www.theweddingfilmer.com), India | each wedding film is titled with the couple's names, with a film search box |
+| [Dayanita Singh](https://dayanitasingh.in), India | an installation photo showing her pictures mounted as standing wooden pillars |
+| [Alec Soth](https://alecsoth.com), United States | an orange block where he introduces himself in the first person |
+| [Brooke Shaden](https://brookeshaden.com), United States | a gallery grid of painterly self-portraits under the name |
+
+### Consulting firm
+
+*They come to ask:* Which problems do you solve? In which industries? What do you think about my issue? How do I contact you?  
+*Expected:* Organises by industry and capability and publishes articles to show thinking.  
+*Worth reaching for:* McKinsey runs its front page like a publication, with research as the headline.
+
+| Site | Look at |
+|---|---|
+| [McKinsey](https://www.mckinsey.com) ○ | research and featured insights published like a magazine |
+| [BCG](https://www.bcg.com) | article cards with graphics, including pieces on agentic AI |
+| [Bain](https://www.bain.com) | a story headline over a photo, with topic links along the bottom |
+| [Deloitte](https://www.deloitte.com) | a dark hero promoting a collection of stories, with the who and what menus |
+| [Redseer](https://redseer.com), India | a wall of client logos above the headline about deals supported in the year |
+| [Kearney](https://www.kearney.com) | a team photo behind "Impact First" with menus by industry and need |
+| [Dalberg](https://dalberg.com) | a city skyline with an anniversary line about those they serve |
+| [Stripe Partners](https://www.stripepartners.com), United Kingdom | one sentence on white above a photo, with a solid blue bottom menu |
+
+### Law firm
+
+*They come to ask:* Do you handle my kind of case? Who are the lawyers? Where are your offices? How do I get in touch?  
+*Expected:* Lists practice areas, lawyer profiles with contacts, offices and published insights.  
+*Worth reaching for:* Clifford Chance gives the top of the page to one current briefing under a plain row of expertise links.
+
+| Site | Look at |
+|---|---|
+| [Latham & Watkins](https://www.lw.com) | top menu of people, capabilities and insights over a webcast feature |
+| [A&O Shearman](https://www.aoshearman.com) | a textured photo beside a large serif headline from a research study |
+| [Clifford Chance](https://www.cliffordchance.com) | one briefing headline over a photo of curved folds |
+| [Cyril Amarchand Mangaldas](https://www.cyrilshroff.com), India | four lawyers pictured beside a "Meet our team" panel |
+| [Trilegal](https://trilegal.com), India | a welcome hero, then news and insights cards, with a Bar Council notice |
+| [Khaitan & Co](https://www.khaitanco.com), India | a Bar Council disclaimer must be accepted before the site opens |
+| [Wachtell Lipton](https://www.wlrk.com) ○, United States | a spare firm site carrying lawyer profiles and the firm's memos |
+| [Slaughter and May](https://www.slaughterandmay.com), United Kingdom | a rotating feature over soft purple curves, with five menu items |
+| [Orrick](https://www.orrick.com) | four industry sectors listed beside the logo, with a search box |
+
+### Legal help online
+
+*They come to ask:* Can you do this for me? What does it cost in full? How long will it take? Which papers do I need?  
+*Expected:* Lists services with a price, the documents needed and the steps.  
+*Worth reaching for:* Stripe Atlas reduces forming a US company to one flow with a single published fee.
+
+| Site | Look at |
+|---|---|
+| [LegalZoom](https://www.legalzoom.com), United States | a row of task cards such as run my business and create my will |
+| [Rocket Lawyer](https://www.rocketlawyer.com) ○ | document templates by category, with signing and access to attorneys |
+| [Vakilsearch](https://vakilsearch.com), India | a search box for the service you need, with quick chips beneath |
+| [IndiaFilings](https://www.indiafilings.com), India | service columns for GST, MCA, income tax and trademark under one button |
+| [LawRato](https://lawrato.com), India | city and practice-area dropdowns to find a lawyer on the first screen |
+| [Stripe Atlas](https://stripe.com/atlas) | a short pitch about starting a company beside an orange gradient panel |
+| [Clerky](https://www.clerky.com), United States | a plain white page with one "Get Started" button, aimed at startups |
+| [Farewill](https://farewill.com), United Kingdom | a drawn scene on mustard yellow with buttons for wills, probate and funerals |
+| [DoNotPay](https://donotpay.com), United States | an email or phone box in the hero above a chat preview |
+
+### Accountancy firm
+
+*They come to ask:* Do you work with businesses like mine? What services do you offer? What will it cost? Who do I speak to?  
+*Expected:* Sets out audit, tax and advisory services by client type with named people and a contact.  
+*Worth reaching for:* Crunch puts customer and review counts and an instant quote button right by the headline.
+
+| Site | Look at |
+|---|---|
+| [PwC](https://www.pwc.com) | a full-width predictions story about the year ahead |
+| [KPMG](https://kpmg.com) | insights arranged by sector under a CEO outlook feature |
+| [EY](https://www.ey.com) | a dark hero with a row of featured insights under it |
+| [Grant Thornton Bharat](https://www.grantthornton.in), India | budget coverage leads, with insight tiles along the bottom |
+| [Nangia Andersen](https://nangia.com), India | a whitepaper cover promoted over a photo of solar panels |
+| [BDO](https://www.bdo.global) | a red and white feature reporting the network's yearly revenue |
+| [Crunch](https://www.crunch.co.uk), United Kingdom | review and customer counts above an instant quote button |
+| [Pilot](https://pilot.com), United States | bookkeeping dashboard cards under the accounting and tax headline |
+| [Bench](https://www.bench.co), United States | a named bookkeeper shown beside a chart of expenses |
+
+### PR and communications
+
+*They come to ask:* Which clients and sectors? What results have you had? Where do you operate? How do I brief you?  
+*Expected:* Shows sectors, client work and a new-business contact.  
+*Worth reaching for:* Brunswick keeps to a sober editorial layout that suits crisis and boardroom clients.
+
+| Site | Look at |
+|---|---|
+| [Edelman](https://www.edelman.com) ○ | the yearly Trust Barometer research published by market |
+| [Weber Shandwick](https://webershandwick.com) | staged photo of costumed mascots on a field behind the earned-media line |
+| [Brunswick](https://www.brunswickgroup.com) | "High-stakes issues. High-impact outcomes." in capitals on cream |
+| [Burson](https://www.bursonglobal.com) | a yellow header over a huge cut-out wordmark across a photo |
+| [Adfactors PR](https://www.adfactorspr.com), India | an orange quote panel with a staff member's portrait |
+| [The PRactice](https://www.the-practice.net), India | a solitary figure under a brightly coloured tree fills the white page |
+| [Avian WE](https://www.avianwe.com), India | a rotating banner of a report over a pharmacy photo |
+| [The Romans](https://www.wearetheromans.com), United Kingdom | condensed capitals on black saying goodbye to boring PR, offices listed below |
+| [Hotwire](https://www.hotwireglobal.com) | a dark purple hero about technology and humanity |
+
+### Translation
+
+*They come to ask:* Which languages? What does it cost per word? How fast? Is it certified?  
+*Expected:* Offers a quote or upload path and states languages and turnaround.  
+*Worth reaching for:* DeepL puts the working translator box first, so quality is judged before anything is sold.
+
+| Site | Look at |
+|---|---|
+| [DeepL](https://www.deepl.com) | tabs for files, text and speech over a drag-and-drop box on the home page |
+| [RWS](https://www.rws.com) | a pale gradient hero with a count of specialists and patents |
+| [TransPerfect](https://www.transperfect.com) | large type over vertical bands of blue light, with a quote button |
+| [Smartling](https://www.smartling.com) | a purple globe promoting a report on translation trends |
+| [Devnagri](https://devnagri.com), India | a "Book a demo" button under a line about one language layer |
+| [Reverie](https://reverieinc.com), India | a solid blue page with two product offer cards for Indian languages |
+| [Lokalise](https://lokalise.com) | app screens in several languages over city landmarks |
+| [Translated](https://translated.com), Italy | drawn figures tossing letters from many alphabets beside a quote button |
+
+### Printing house
+
+*They come to ask:* Can you print this? What does it cost for my quantity? How do I send my file? When will it arrive?  
+*Expected:* Lets the buyer choose product, size, paper and quantity and see the price change.  
+*Worth reaching for:* Sticker Mule promises free proofs and fast turnaround right beside its product types.
+
+| Site | Look at |
+|---|---|
+| [Vistaprint](https://www.vistaprint.com) | search bar and a long row of product categories with photos |
+| [MOO](https://www.moo.com) | a country and language chooser drawn over blocks printed with greetings |
+| [Printo](https://printo.in), India | icon categories with a same-day delivery link and a few-hour promise on top |
+| [PrintStop](https://www.printstop.co.in), India | a gifting banner above service promises such as on-time delivery |
+| [Sticker Mule](https://www.stickermule.com) | product type icons under the headline, with a samples button |
+| [Saxoprint](https://www.saxoprint.co.uk), United Kingdom | service promises on top, then product tiles from leaflets to calendars |
+| [Newspaper Club](https://www.newspaperclub.com), United Kingdom | printed newspapers spread behind a free sample pack offer |
+| [Hato Press](https://hatopress.net), United Kingdom | shop photos beside printed work, with books, clothing and visit links |
+
+### Research lab
+
+*They come to ask:* What do you work on? What have you found? Who is in the lab? Can I join or collaborate?  
+*Expected:* Lists research areas, publications, people and openings.  
+*Worth reaching for:* Arc Institute explains its research model and discoveries with editorial care for readers outside the field.
+
+| Site | Look at |
+|---|---|
+| [CERN](https://home.cern) | a dark page with a year's highlights under the laboratory's description |
+| [Google DeepMind](https://deepmind.google) | a single model name inside a glowing ring |
+| [MIT Media Lab](https://www.media.mit.edu), United States | a cloud of small project images on black between two lines of text |
+| [Arc Institute](https://arcinstitute.org), United States | a dotted DNA helix beside a short explanation of the institute |
+| [TIFR](https://www.tifr.res.in), India | a lecture announcement above a paragraph on what the institute is |
+| [Allen Institute](https://alleninstitute.org), United States | a campus aerial behind very large white and lime type |
+| [Ink & Switch](https://www.inkandswitch.com) | line-drawn interactive letters you can click and drag |
+| [Max Planck Society](https://www.mpg.de/en), Germany | a globe visualisation labelled with the year's research highlights |
+
+### Market research and surveys
+
+*They come to ask:* Can you reach the people I need? What methods do you offer? How fast are results? What does it cost?  
+*Expected:* Shows solutions by question, sample reports and a demo or quote.  
+*Worth reaching for:* Typeform asks one question at a time, so the sample itself demonstrates the product.
+
+| Site | Look at |
+|---|---|
+| [Ipsos](https://www.ipsos.com) | a photo of a person looking over hills behind the yearly predictions |
+| [NielsenIQ](https://nielseniq.com) | a dark hero introducing an assistant you ask in plain language |
+| [Kantar](https://www.kantar.com) | an orange-to-violet gradient behind a brand growth headline |
+| [YouGov](https://yougov.com) | public opinion story cards sit on the home page |
+| [Typeform](https://www.typeform.com) | a dark hero about forms with a free start button |
+| [SurveyMonkey](https://www.surveymonkey.com) | a large line about listening to people with free start and solutions buttons |
+| [1Lattice](https://1lattice.com), India | a search box asking what you can solve, with service chips below |
+| [Zoho Survey](https://www.zoho.com/survey/), India | the signup form sits beside the headline on the first screen |
+| [Attest](https://www.askattest.com), United Kingdom | survey cards float around the headline, with demo and pricing buttons |
+
+### Trade fair and conference
+
+*They come to ask:* When and where is it? Who is speaking or exhibiting? How do I get a ticket? How do I exhibit?  
+*Expected:* States dates and city at the top, with tickets, programme, exhibitors and venue.  
+*Worth reaching for:* Web Summit leads with a press quote, next year's dates and footage of the crowd.
+
+| Site | Look at |
+|---|---|
+| [Web Summit](https://websummit.com) | a press quote and next year's Lisbon dates beside crowd footage |
+| [CES](https://www.ces.tech), United States | dates and city set huge, with a register button |
+| [Messe Frankfurt](https://www.messefrankfurt.com), Germany | a notice strip and search above photos of exhibition halls |
+| [Config by Figma](https://config.figma.com), United States | venue, city and early ticket price above a crowd photo with hand lettering |
+| [India Mobile Congress](https://www.indiamobilecongress.com), India | edition theme, sponsors, dates and venue in one blue banner |
+| [Global Fintech Fest](https://www.globalfintechfest.com), India | event name, Mumbai venue and organiser logos on the first screen |
+| [India Art Fair](https://indiaartfair.in), India | dates in the header and a patterned photo of the fair entrance |
+| [OFFF](https://www.offf.barcelona), Spain | colour-block menu with a big "Get Tickets" and next edition dates |
+| [Slush](https://slush.org), Finland | Helsinki dates in the header over a dark hall photo |
+
+### Franchise
+
+*They come to ask:* How much do I need to invest? What support do I get? Is my area available? How do I apply?  
+*Expected:* Gives investment figures, support offered and an enquiry form.  
+*Worth reaching for:* McDonald's sets out the money and training a franchisee needs in plain terms.
+
+| Site | Look at |
+|---|---|
+| [McDonald's franchising](https://corporate.mcdonalds.com/corpmcd/franchising-overview.html) ○ | US franchising pages covering the money required, training and the steps to apply |
+| [The UPS Store franchise](https://www.theupsstorefranchise.com), United States | a ranking badge beside a storefront photo and a franchise process button |
+| [Franchise India](https://www.franchiseindia.com) ○, India | franchise listings sorted by category and investment band |
+| [Amul parlour](https://www.amul.com/m/amul-franchise-business-opportunity), India | a drawn parlour kiosk beside the number of Amul parlours |
+| [Chai Sutta Bar](https://chaisuttabarindia.com), India | a counter of kulhads served above a button to get the franchise |
+| [Wingstop franchise](https://www.wingstop.com/own-a-wingstop), United States | menu runs why, process, support and investment over a shopfront photo |
+
+### Coach and speaker
+
+*They come to ask:* Who is this person? What do they speak or coach on? Can I see them in action? How do I book?  
+*Expected:* Shows a photograph, topics, a video clip, proof from clients and a booking form.  
+*Worth reaching for:* Simon Sinek's site turns one idea into books, talks and courses a visitor can start on at once.
+
+| Site | Look at |
+|---|---|
+| [Simon Sinek](https://simonsinek.com) | a course library shown on a screen beside a leadership headline |
+| [Brené Brown](https://brenebrown.com) ○, United States | an About page on her research, with books and podcasts |
+| [Mel Robbins](https://www.melrobbins.com), United States | a portrait, a short promise and buttons to listen on each podcast app |
+| [Tony Robbins](https://www.tonyrobbins.com) | a large portrait with the next event card in the corner |
+| [Priya Kumar](https://priya-kumar.com), India | tiles for speaker, books, courses and podcast behind a book sale pop-up |
+| [Marie Forleo](https://www.marieforleo.com), United States | one serif sentence on black with a free tools menu above |
+| [James Clear](https://jamesclear.com), United States | the book's pages and copies-sold badge fill the first screen |
+| [Seth Godin](https://www.sethgodin.com), United States | portrait card and buttons to the daily blog and the new book |
+
+## Software
+
+### AI assistant
+
+*They come to ask:* What can it do? Can I try it now? Is it free? What happens to my data?  
+*Expected:* Puts a prompt box or a try button first, with example tasks.  
+*Worth reaching for:* Claude keeps the screen calm around one text box, with what it makes opening beside the chat.
+
+| Site | Look at |
+|---|---|
+| [ChatGPT](https://chatgpt.com) ○ | a chat assistant for writing, code, data analysis and images |
+| [Claude](https://claude.com/product/overview) | warm off-white page with one serif headline and try and download buttons |
+| [Gemini](https://gemini.google) | the page is the app itself: a greeting over one rounded prompt box |
+| [Perplexity](https://www.perplexity.ai) ○ | a lone question box with search and computer modes, answers cited to sources |
+| [Sarvam AI](https://www.sarvam.ai), India | an orange-to-blue wash behind a serif line about AI from India |
+| [Mistral](https://mistral.ai), France | a huge sovereign-AI headline with small pixel shapes and client logos |
+| [DeepSeek](https://www.deepseek.com), China | a prompt box sits in the hero with thinking and search toggles |
+
+### AI images, video and voice
+
+*They come to ask:* What can it make? How good is the output? Can I try free? May I use it commercially?  
+*Expected:* Shows generated samples immediately and offers a free first try.  
+*Worth reaching for:* ElevenLabs lets a visitor type and hear a voice on the home page.
+
+| Site | Look at |
+|---|---|
+| [Midjourney](https://www.midjourney.com) | a field of scrolling characters behind sign up, log in and explore |
+| [Runway](https://runway.com) | trusted-by logo row right under a centred headline about generative media |
+| [ElevenLabs](https://elevenlabs.io) | coloured orbs with a play button let you hear voices on the home page |
+| [Suno](https://suno.com) | a "Chat to make music" box with a Create button in the hero |
+| [Krea](https://www.krea.ai) | a dark app-like layout with a sidebar and large feature panels |
+| [Ideogram](https://ideogram.ai) | a release video panel with a row of brand names under it |
+| [Dubverse](https://dubverse.ai), India | cards for dubbing, subtitles, text to speech and API under one button |
+| [Gnani](https://www.gnani.ai), India | scattered Indic script characters behind a large serif headline |
+| [HeyGen](https://www.heygen.com) | a prompt bar with aspect and avatar options and a Generate button |
+
+### AI coding tool
+
+*They come to ask:* What can it do in my code? Does it work with my editor? How do I install it? What does it cost?  
+*Expected:* Shows the tool working on real code, with a one-line install or download.  
+*Worth reaching for:* Zed puts large screenshots of the real editor and its agent panel directly under a one-line headline.
+
+| Site | Look at |
+|---|---|
+| [Grok Build (Cursor)](https://cursor.com) | announces the new Grok Build name with download and announcement buttons |
+| [Claude Code](https://claude.com/product/claude-code) | download button beside a worked bug fix shown in the app window |
+| [GitHub Copilot](https://github.com/features/copilot) | a black page with a download button above a shot of the app |
+| [Devin](https://devin.ai) | a session screen showing a task and its pull request under the headline |
+| [Replit](https://replit.com) ○ | an agent that builds and deploys apps from a written description |
+| [Lovable](https://lovable.dev) ○, Sweden | a prompt-to-app builder producing front end, database and hosting |
+| [Emergent](https://app.emergent.sh/landing/), India | "Describe your idea" above Google, email and phone sign-in buttons |
+| [Zed](https://zed.dev) | two large editor screenshots sit side by side under a serif headline |
+| [Amp](https://ampcode.com) | an app window floats over a dark glowing hero with platform icons |
+
+### Developer tools
+
+*They come to ask:* What does it do for my stack? Can I see code? How do I start? What is free?  
+*Expected:* Shows code or the product itself, links to docs and has a free start.  
+*Worth reaching for:* Stripe pairs each claim with live code and diagrams that move as you scroll.
+
+| Site | Look at |
+|---|---|
+| [Stripe Developers](https://docs.stripe.com) | product links beside a runnable command and test card numbers |
+| [GitHub](https://github.com) | an email signup field under a large line, with a small mascot |
+| [Linear](https://linear.app) | a dark page with the product's own issue view under the headline |
+| [Postman](https://www.postman.com) | a gradient horizon hero with an agent setup button and download |
+| [Hasura](https://hasura.io), India | two large cards split the products for AI and for APIs |
+| [Appsmith](https://www.appsmith.com), India | the GitHub star count in the top bar, above app examples by team |
+| [Raycast](https://www.raycast.com) | a download button and a Homebrew install line on a black page |
+| [Warp](https://www.warp.dev) | monospace headline over a dotted diagram labelled as a figure |
+| [Sentry](https://sentry.io) | giant hand-lettered slogan with a drawn purple monster on a keyboard |
+
+### Cloud and hosting
+
+*They come to ask:* Can it run my app? What will it cost each month? Where are the data centres? How do I deploy?  
+*Expected:* Publishes pricing and lists regions, with a free tier or credit to start.  
+*Worth reaching for:* Vercel strips its page to one black triangle beside a short list of what the platform is for.
+
+| Site | Look at |
+|---|---|
+| [AWS](https://aws.amazon.com) | a plain card about global infrastructure with a free start button |
+| [Google Cloud](https://cloud.google.com) | a free-credit line in the hero above cards for news and events |
+| [Vercel](https://vercel.com) | a large black triangle between the headline and a list for agents |
+| [Cloudflare](https://www.cloudflare.com) | a solid orange hero with a share-of-the-internet claim |
+| [DigitalOcean](https://www.digitalocean.com) | a dark hero with customer logos right under the buttons |
+| [E2E Networks](https://www.e2enetworks.com), India | a GPU price chip and a dashboard mock beside the headline |
+| [Railway](https://railway.com) | a painted mountain and bridge scene behind a Deploy button |
+| [Fly.io](https://fly.io) | drawn floating islands and creatures beside a serif headline |
+| [Hetzner](https://www.hetzner.com), Germany | a product menu split into dedicated, cloud, storage and managed |
+
+### Database
+
+*They come to ask:* What kind of data is it for? How fast and how large? How do I connect? What does it cost?  
+*Expected:* Shows a connection or query snippet, a free tier and documentation.  
+*Worth reaching for:* PlanetScale writes its front page as plain monospace text, engineer to engineer.
+
+| Site | Look at |
+|---|---|
+| [MongoDB](https://www.mongodb.com) | condensed capitals over coloured blocks, with an assistant question box |
+| [Supabase](https://supabase.com) | a grid of cards for database, auth and functions under the headline |
+| [Neon](https://neon.com) | a black page with feature tiles for storage, auth, compute and gateway |
+| [PlanetScale](https://planetscale.com) | a plain monospace text page with a logo grid of customers |
+| [Redis](https://redis.io) | tall condensed headline on dark about memory for agents |
+| [SingleStore](https://www.singlestore.com) | a chat-style query panel over flowing purple lines |
+| [Turso](https://turso.tech) | a setup code file shown beside the headline |
+| [Convex](https://www.convex.dev) | a copy-the-prompt panel and install commands over colour stripes |
+| [PostgreSQL](https://www.postgresql.org) | latest release news and a download button on the first screen |
+
+### API and documentation
+
+*They come to ask:* How do I make the first call? Where is the reference? How do I authenticate? What are the limits?  
+*Expected:* Has a sidebar, search, a quickstart and copyable examples in several languages.  
+*Worth reaching for:* Stripe fills the examples with your own test keys and keeps code beside the explanation.
+
+| Site | Look at |
+|---|---|
+| [Stripe API reference](https://docs.stripe.com/api) | reference with a left index, prose, and base URL and client libraries at right |
+| [Twilio Docs](https://www.twilio.com/docs) | a docs landing with a sidebar, photo and quickstart links |
+| [MDN Web Docs](https://developer.mozilla.org) | a monospace-styled banner with search and menus by web technology |
+| [Tailwind CSS docs](https://tailwindcss.com/docs) | sidebar, numbered install steps and code blocks side by side |
+| [Razorpay Docs](https://razorpay.com/docs/), India | an "ask the docs" box above tiles of payment methods |
+| [Cashfree Docs](https://www.cashfree.com/docs), India | a checkout code sample on the landing above link columns |
+| [Mintlify](https://www.mintlify.com) | a sample docs site with quickstart cards beside the headline |
+| [Scalar](https://scalar.com) | a painted meadow under a short line about APIs, with an ask box |
+| [Resend Docs](https://resend.com/docs) | a short intro page with a prerequisite list, outline and ask box |
+
+### Open-source project
+
+*They come to ask:* What is it? How do I install it? Where are the docs? How can I contribute?  
+*Expected:* Says in one line what it does, gives the install command and links to source and docs.  
+*Worth reaching for:* Astro states the use in the headline and puts the install command right under it.
+
+| Site | Look at |
+|---|---|
+| [Astro](https://astro.build) | the create command to copy sits right under the start button |
+| [Svelte](https://svelte.dev) | a 3D model of the logo as a machine beside the headline |
+| [Blender](https://www.blender.org) ○ | free GPL-licensed 3D suite with downloads for Windows, macOS and Linux |
+| [Rust](https://www.rust-lang.org) | a get-started button with the version number, then three strengths |
+| [Home Assistant](https://www.home-assistant.io) | a bright cyan hero with demo and integration count links |
+| [Frappe](https://frappe.io) ○, India | maker of ERPNext and the Frappe framework, all open source |
+| [ToolJet](https://www.tooljet.com), India | a box to describe the app you want, under the star count |
+| [Ghostty](https://ghostty.org) | an animated ASCII ghost in a window above download and docs buttons |
+| [Bun](https://bun.sh) | a benchmark chart and the install command beside the headline |
+
+### Cybersecurity
+
+*They come to ask:* Which threats does it stop? How does it fit our systems? Who else relies on it? Can we get a demo?  
+*Expected:* Names the threats and products, shows customer proof and offers a demo.  
+*Worth reaching for:* Wiz explains a complex cloud risk with playful pictures of the product's own graph.
+
+| Site | Look at |
+|---|---|
+| [CrowdStrike](https://www.crowdstrike.com) | a company announcement fills the hero under product menus |
+| [Wiz](https://www.wiz.io) | a drawn hand building a cloud shape beside the headline, then customer logos |
+| [Palo Alto Networks](https://www.paloaltonetworks.com) | a person against flowing lines, with recommended news cards below |
+| [Quick Heal Seqrite](https://www.seqrite.com) ○, India | enterprise security from Quick Heal: endpoint, device management and detection |
+| [CloudSEK](https://www.cloudsek.com), India | an attack graph headline beside a product mock with a demo button |
+| [Astra Security](https://www.getastra.com), India | a solid blue hero with a demo button and a start-now button |
+| [Snyk](https://snyk.io) | a black hero with a gradient on the name, above a product screen |
+| [Semgrep](https://semgrep.dev) | an email field for a demo above a diagram of findings |
+| [Tailscale](https://tailscale.com) | a blunt line about not putting it on the public internet |
+
+### VPN and privacy
+
+*They come to ask:* Is my activity logged? How fast is it? Which devices? What does it cost?  
+*Expected:* States the no-log promise, device support and price with a money-back period.  
+*Worth reaching for:* Mullvad sells one flat price with no email address needed to make an account.
+
+| Site | Look at |
+|---|---|
+| [Proton](https://proton.me), Switzerland | a row of app icons for mail, VPN, drive and more under one account button |
+| [NordVPN](https://nordvpn.com) | a bar at the top shows your IP address and unprotected status |
+| [ExpressVPN](https://www.expressvpn.com) | a discount headline with a money-back line under the button |
+| [Surfshark](https://surfshark.com) | a countdown timer above the deal price and hands holding a phone |
+| [Mullvad](https://mullvad.net), Sweden | a manifesto-style line on blue beside a phone running the app |
+| [Signal](https://signal.org) | phones showing group calls and chats beside two words about speaking freely |
+| [DuckDuckGo](https://duckduckgo.com) | a search box, then two cards to set it as default or add the extension |
+| [IVPN](https://www.ivpn.net) | a live "not connected" bar with your IP, and a no-email account button |
+| [Obscura](https://obscura.com) | pixel lettering on a sky-blue page with a connection status bar |
+
+### Analytics
+
+*They come to ask:* What can I measure? How hard is setup? Is it privacy friendly? What does it cost?  
+*Expected:* Shows real dashboard screens and a free start with a snippet to install.  
+*Worth reaching for:* Plausible publishes its own live dashboard for anyone to use.
+
+| Site | Look at |
+|---|---|
+| [Google Analytics](https://marketingplatform.google.com/about/analytics/) | a photo of a woman at a laptop behind a white headline card |
+| [Mixpanel](https://mixpanel.com) | feature tabs over a chart fragment below a lilac hero |
+| [Amplitude](https://amplitude.com) | tabs showing an agent session replay under the headline |
+| [PostHog](https://posthog.com) | styled as a desktop with windows, with a free setup card at right |
+| [CleverTap](https://clevertap.com), India | a purple gradient hero with phone screens rising from below |
+| [MoEngage](https://www.moengage.com), India | product cards with translated messages stacked beside the headline |
+| [Plausible](https://plausible.io) | the company's own live dashboard is embedded under the buttons |
+| [Fathom](https://usefathom.com) | a sample dashboard strip under the privacy-first headline |
+| [Umami](https://umami.is) | a sample dashboard with visitor numbers directly under the headline |
+
+### CRM and sales
+
+*They come to ask:* Will it fit how we sell? What does it connect to? What does it cost per user? Can I try it?  
+*Expected:* Shows the pipeline view, integrations and per-user pricing with a trial.  
+*Worth reaching for:* Attio shows the working app itself, rising under a quiet headline.
+
+| Site | Look at |
+|---|---|
+| [Salesforce](https://www.salesforce.com) ○ | CRM suite now centred on Agentforce AI agents |
+| [HubSpot](https://www.hubspot.com) | two buttons, demo and free start, under one long headline |
+| [Pipedrive](https://www.pipedrive.com) | a checklist of trial terms beside pipeline screens on green |
+| [Zoho CRM](https://www.zoho.com/crm/), India | the signup form sits in the hero beside a huge headline |
+| [LeadSquared](https://www.leadsquared.com) ○, India | India-based sales CRM for education, finance and healthcare teams |
+| [Freshsales](https://www.freshworks.com/crm/sales/), India | a serif headline beside a playable product video |
+| [Attio](https://attio.com) | a quiet white hero with the app's home screen rising below |
+| [Folk](https://www.folk.app) | a centred headline and one button above the contact list view |
+| [Close](https://www.close.com) | a call transcript with a voice agent shown under an email signup |
+
+### Project management
+
+*They come to ask:* Can my team see who does what? Which views does it have? Can we import our work? What is free?  
+*Expected:* Shows board, list and timeline views with templates and a free plan.  
+*Worth reaching for:* Linear shows the product at full fidelity and nothing decorative around it.
+
+| Site | Look at |
+|---|---|
+| [Asana](https://asana.com) | floating task chips and avatars joined by lines around the headline |
+| [monday.com](https://monday.com) | a coloured status table beside the headline and department chips |
+| [Trello](https://trello.com) | a phone inbox of cards over bright angled blocks |
+| [Jira](https://www.atlassian.com/software/jira) | a work email signup panel beside the headline |
+| [ClickUp](https://clickup.com) | a task list with statuses and priorities under the buttons |
+| [Zoho Projects](https://www.zoho.com/projects/), India | three ticked benefits over a soft grid, then signup and demo |
+| [Basecamp](https://basecamp.com) | real project screens with a handwritten arrow note pointing at them |
+| [Plane](https://plane.so), India | a kanban board of work items under a centred headline |
+| [Things](https://culturedcode.com/things/), Germany | the app icon, one paragraph and a video link, with awards below |
+
+### Notes and documents
+
+*They come to ask:* How does writing in it feel? Does it sync? Can I work offline? Who can see my notes?  
+*Expected:* Shows the editor itself, the platforms it runs on and a free download.  
+*Worth reaching for:* Craft makes documents look designed without the writer doing anything.
+
+| Site | Look at |
+|---|---|
+| [Notion](https://www.notion.com) | a centred serif-like headline above a working document window |
+| [Obsidian](https://obsidian.md) | a dark page showing notes and their link graph under the headline |
+| [Craft](https://www.craft.do) | a torn-paper sky collage behind the app's note cards |
+| [Bear](https://bear.app) | device toggles for Mac, iPhone, iPad and web above a note screenshot |
+| [Superhuman Docs (Coda)](https://coda.io) | a banner block announces that Coda is now Superhuman Docs |
+| [Capacities](https://capacities.io), Germany | a note with linked objects drawn as a canvas beside the headline |
+| [Zoho Notebook](https://www.zoho.com/notebook/), India | three one-word sentences set huge above the store badges |
+| [Anytype](https://anytype.io) | black-and-white pixel icons beside a large two-colour serif line |
+
+### Design tools
+
+*They come to ask:* What can I design? Do I need to be a designer? Can my team work together? What is free?  
+*Expected:* Shows work made with the tool, templates and a free start in the browser.  
+*Worth reaching for:* Figma makes a prompt box on its own canvas the hero.
+
+| Site | Look at |
+|---|---|
+| [Figma](https://www.figma.com) | the hero is a prompt box typing itself among grey frames |
+| [Canva](https://www.canva.com) ○ | free templates and browser-based design, with paid Pro content marked |
+| [Framer](https://www.framer.com) | a black page with a design agent chat box as the centrepiece |
+| [Sketch](https://www.sketch.com) | a serif welcome to designers above a screenshot of the Mac app |
+| [Affinity](https://www.affinity.studio) | two words in expressive serif on black, with a free button |
+| [Spline](https://spline.design) | the headline has a selection box drawn around "3D design" |
+| [Rive](https://rive.app) | a shoe configurator running live behind squared display type |
+| [Penpot](https://penpot.app), Spain | sign up and self-host buttons side by side under the headline |
+
+### Video editing
+
+*They come to ask:* Can a beginner use it? What can it do automatically? Does it add a watermark? Which devices?  
+*Expected:* Shows edited footage and the timeline with a free download or try.  
+*Worth reaching for:* Descript edits video by editing its transcript, a way in for people who cannot read a timeline.
+
+| Site | Look at |
+|---|---|
+| [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) | a full-width film frame with a tab bar listing each page of the editor |
+| [Premiere Pro](https://www.adobe.com/products/premiere.html) ○ | timeline editor with transcript-based editing and AI generation |
+| [CapCut](https://www.capcut.com) | two buttons, try online or download, with no card needed |
+| [Descript](https://www.descript.com) | a serif headline on deep wine red with the AI co-editor below |
+| [VEED](https://www.veed.io) | a describe-or-edit box for the video agent in the hero |
+| [InVideo](https://invideo.io), India | an editor timeline with a film frame under a serif headline |
+| [Final Cut Pro](https://www.apple.com/final-cut-pro/) | an edit timeline shown on a large display, filled with red footage |
+| [Kapwing](https://www.kapwing.com) | a prompt box on a pink-orange blur, ready to take a video |
+| [Screen Studio](https://screen.studio) | a download button for Mac above a looping recording window |
+
+### Email marketing
+
+*They come to ask:* How many contacts can I send to? Are there templates? Will mail reach inboxes? What does it cost?  
+*Expected:* Shows the editor and automations with pricing by subscriber count.  
+*Worth reaching for:* beehiiv shows the growth and earning tools a newsletter writer wants, not only sending.
+
+| Site | Look at |
+|---|---|
+| [Mailchimp](https://mailchimp.com) | a short quiz about your industry and goals personalises the visit |
+| [Klaviyo](https://www.klaviyo.com) | a dashboard with revenue figures beside the headline |
+| [beehiiv](https://www.beehiiv.com) | huge stacked capitals beside monetisation and analytics panels |
+| [Brevo](https://www.brevo.com), France | a lime green hero with campaign screens and customer brand names |
+| [Zoho Campaigns](https://www.zoho.com/campaigns/), India | one highlighted word in the headline, with line drawings at the sides |
+| [Loops](https://loops.so) | the app's sidebar of campaigns and workflows shown under customer logos |
+| [Buttondown](https://buttondown.com) | cheerful flat illustrations around the headline and a quoted switch story |
+
+### Customer support software
+
+*They come to ask:* Which channels does it cover? How much can AI answer? How long to set up? What does it cost per agent?  
+*Expected:* Shows the agent inbox and chat widget with per-seat pricing and a trial.  
+*Worth reaching for:* Intercom tells AI agent and human support as one system in a calm serif headline.
+
+| Site | Look at |
+|---|---|
+| [Zendesk](https://www.zendesk.com) | a portrait with headphones behind an outcomes headline and email box |
+| [Intercom](https://www.intercom.com) | a serif headline on cream about AI and human service together |
+| [Freshdesk](https://www.freshworks.com/freshdesk/), India | a black block with a large serif line about the first AI agent |
+| [Zoho Desk](https://www.zoho.com/desk/), India | drawn mountains behind the headline and a signup button |
+| [Help Scout](https://www.helpscout.com) | a hand-written blue word inside an otherwise black headline |
+| [Front](https://front.com) | a plum page with a yellow demo button above an assigned-ticket card |
+| [Plain](https://www.plain.com), United Kingdom | a radiating dot diagram beside a headline about support infrastructure |
+| [Crisp](https://crisp.chat), France | three benefit chips over a live view of the shared inbox |
+| [Kapture CX](https://www.kapture.cx), India | a centred two-colour headline with one demo button |
+
+### E-signature
+
+*They come to ask:* Is it legally valid? Does the signer need an account? How many documents can I send? What does it cost?  
+*Expected:* States legal validity and security, shows the signing steps and offers a free trial.  
+*Worth reaching for:* Documenso is open source and shows the signing experience plainly on the page.
+
+| Site | Look at |
+|---|---|
+| [Docusign](https://www.docusign.com) | an email field to start sits in the hero on deep violet |
+| [Dropbox Sign](https://sign.dropbox.com) | a signature block with handwritten names beside the headline |
+| [PandaDoc](https://www.pandadoc.com) | a serif headline with a demo button and large customer names |
+| [Leegality](https://www.leegality.com), India | a workflow dashboard beside points on Indian regulation and price |
+| [Melento (SignDesk)](https://melento.ai/en-in/), India | a giant number ten filled with photos marks the company's tenth year |
+| [Zoho Sign](https://www.zoho.com/sign/), India | a trial signup form sits on a blue hero |
+| [Documenso](https://documenso.com) | an embeddable signing frame with a Start button shows the product |
+| [SignWell](https://www.signwell.com), United States | a teal hero with Google and password sign-up buttons |
+
+### Video meetings
+
+*They come to ask:* Can guests join without installing? How many people? Is it free? Does it record?  
+*Expected:* Offers start or join at once and states limits on the free plan.  
+*Worth reaching for:* Whereby opens a room in the browser from a link, with nothing to install, and says so up front.
+
+| Site | Look at |
+|---|---|
+| [Zoom](https://www.zoom.com) | a video grid with a meeting notice beside the headline |
+| [Google Meet](https://workspace.google.com/products/meet/) | an enter-a-code link sits under the buttons beside a call grid |
+| [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams/group-chat-software) | call windows collaged on lilac with a question box |
+| [Whereby](https://whereby.com), Norway | a photo of someone on a call beside a short serif promise |
+| [Jitsi Meet](https://meet.jit.si) | a room name field and Start meeting button are the whole page |
+| [JioMeet](https://jiomeetpro.jio.com), India | three icons to start, join or plan a meeting on the first screen |
+| [Zoho Meeting](https://www.zoho.com/meeting/), India | a signup form on dark navy beside the headline |
+| [Riverside](https://riverside.com) | tick boxes for your use above a recording studio screen |
+| [Daily](https://www.daily.co) | monospace navigation and a plain statement about realtime voice and video |
+
+### Scheduling
+
+*They come to ask:* Does it work with my calendar? What will the other person see? Can I take payment? Is it free?  
+*Expected:* Shows the booking page a guest sees, calendar integrations and a free plan.  
+*Worth reaching for:* Cal.com sets small booking widgets inside the words of its own headline.
+
+| Site | Look at |
+|---|---|
+| [Calendly](https://calendly.com) | a blue-to-lilac hero with Google and Microsoft sign-up |
+| [Cal.com](https://cal.com) | small live-looking widgets set inside the words of the headline |
+| [Fantastical](https://flexibits.com/fantastical) | the icon and price line are on the first screen with floating colour tiles |
+| [Notion Calendar](https://www.notion.com/product/calendar) | a calendar date icon, two words, and the app on a laptop |
+| [SavvyCal](https://savvycal.com) | a serif headline in orange above a week view you can read |
+| [Zoho Bookings](https://www.zoho.com/bookings/), India | a trial form on a deep blue hero |
+| [TidyCal](https://tidycal.com) | a lifetime price in the top bar and one Google sign-up button |
+| [Acuity Scheduling](https://acuityscheduling.com) | a sample booking page preview under a serif headline |
+| [Amie](https://amie.so), Germany | a meeting notes document shown under the headline about agents |
+
+### Cloud storage
+
+*They come to ask:* How much free space? Is it private? How do I share? What does more space cost?  
+*Expected:* States free space and plan prices, with apps for each device.  
+*Worth reaching for:* WeTransfer lets a visitor send a file straight from the home page.
+
+| Site | Look at |
+|---|---|
+| [Dropbox](https://www.dropbox.com) | a blue gradient hero with a single try-free button |
+| [Google Drive](https://workspace.google.com/products/drive/) | a drawing of a file list with a shield beside the headline |
+| [Box](https://www.box.com) ○ | content management with sharing, governance, workflow and e-signature |
+| [iCloud](https://www.apple.com/icloud/) | app icons floating around a soft gradient cloud |
+| [WeTransfer](https://wetransfer.com) ○ | file sending with a free size limit and no account for recipients |
+| [DigiBoxx](https://digiboxx.com), India | a file manager mock beside a rupee price per terabyte |
+| [pCloud](https://www.pcloud.com), Switzerland | lifetime plan offer pops up over file type icons |
+| [Internxt](https://internxt.com), Spain | encryption features ticked beside a monthly price and file window |
+| [Filen](https://filen.io), Germany | a dark page with the file app screenshot under the headline |
+
+### No-code and automation
+
+*They come to ask:* Does it connect my apps? How hard is it to learn? Can I start from a template? What does a run cost?  
+*Expected:* Shows integrations, templates and a visual builder with a free plan.  
+*Worth reaching for:* Gumloop and n8n show the workflow canvas itself, so the idea is understood at a glance.
+
+| Site | Look at |
+|---|---|
+| [Zapier](https://zapier.com) | very large black and orange type about automations with your agent |
+| [Make](https://www.make.com) | a free-plan reassurance line with ticks under the buttons |
+| [n8n](https://n8n.io), Germany | a prompt box with example chips on a dotted canvas |
+| [Airtable](https://www.airtable.com) | a centred line about workflows with free start and demo buttons |
+| [Bubble](https://bubble.io) | an app description box on a pastel gradient, with example chips |
+| [Pabbly](https://www.pabbly.com), India | a signed note with the co-founder's photo sits in the hero |
+| [Glide](https://www.glideapps.com) | a cutaway building drawing under a describe-your-app box |
+| [Softr](https://www.softr.io) | a build box with chips for portals, CRM and inventory |
+| [Gumloop](https://www.gumloop.com) | a line drawing with a pink disc and a running count of tasks automated |
+
+### Website builder
+
+*They come to ask:* What will my site look like? Can I use my own domain? Do I need to code? What does it cost a year?  
+*Expected:* Leads with templates and a free start, then plans and domain.  
+*Worth reaching for:* Squarespace shows finished sites at full size, so the buyer judges the result.
+
+| Site | Look at |
+|---|---|
+| [Wix](https://www.wix.com) | a short headline on pale blue with one "Get Started" button |
+| [Squarespace](https://www.squarespace.com) | finished example sites in a row over a large flower photo |
+| [Webflow](https://webflow.com) | a rotating word about teams above publishing and optimising cards |
+| [WordPress.com](https://wordpress.com) | editor panels and an uptime figure on a bright blue hero |
+| [Framer Sites](https://www.framer.com/sites/) | dark page leading with a design agent and an editable canvas |
+| [Dukaan](https://mydukaan.io), India | huge capitals in white and green about launching a store, on black |
+| [Zoho Sites](https://www.zoho.com/sites/), India | a signup form on a pink hero with a templates link in the bar |
+| [Carrd](https://carrd.com) | a logo, one line and a "Choose a Starting Point" button |
+| [Super](https://super.so) | chips ask what you are building, from landing page to portfolio |
+
+### Shop platform
+
+*They come to ask:* How quickly can I sell? What fees are taken? Which payments work here? What can the shop look like?  
+*Expected:* Shows example stores, pricing with fees and a free trial.  
+*Worth reaching for:* Shopify shows real merchants' shops and the checkout as its own proof.
+
+| Site | Look at |
+|---|---|
+| [Shopify](https://www.shopify.com) | a full-screen film of a seller behind the headline |
+| [WooCommerce](https://woocommerce.com) | a merchant photo with their brand name beside the headline |
+| [BigCommerce](https://www.bigcommerce.com) | a dark hero about agentic commerce above a channel list |
+| [Zoho Commerce](https://www.zoho.com/commerce/), India | a large headline beside a smiling person, with free signup and demo |
+| [Shiprocket](https://www.shiprocket.in), India | a phone number field on a purple glow, with brand logos below |
+| [Instamojo](https://www.instamojo.com), India | a navy hero with a before-and-after slider about selling on social media |
+| [Medusa](https://medusajs.com) | columns naming admin, framework and infrastructure under the headline |
+| [Big Cartel](https://www.bigcartel.com) | condensed capitals beside a seller photo, with a zero-fee line |
+| [Fourthwall](https://fourthwall.com) | creator merchandise shown in a photo strip under the headline |
+
+### ERP and business suite
+
+*They come to ask:* Which processes does it cover? Does it suit our industry? How long is implementation? What does it cost?  
+*Expected:* Lists modules and industries with customer stories and a demo.  
+*Worth reaching for:* Odoo shows every module as an app icon and prices them openly.
+
+| Site | Look at |
+|---|---|
+| [SAP](https://www.sap.com) ○ | cloud ERP with S/4HANA, regional pages and demo requests |
+| [Oracle NetSuite](https://www.netsuite.com) ○ | cloud ERP with add-on modules for finance, stock, CRM and more |
+| [Microsoft Dynamics 365](https://www.microsoft.com/en-us/dynamics-365) | a pastel hero with a product video and pricing button |
+| [Odoo](https://www.odoo.com) ○, Belgium | business apps sold per user, with one app free |
+| [TallyPrime](https://tallysolutions.com), India | a drawn man at a desk beside a list of GST features and renew button |
+| [ERPNext](https://frappe.io/erpnext) ○, India | open-source ERP with no features held behind a paywall |
+| [Zoho One](https://www.zoho.com/one/), India | drawn people stacked beside the headline, with a product dashboard below |
+| [Acumatica](https://www.acumatica.com), United States | a project screen with budget figures beside the headline |
+| [Katana](https://katanamrp.com) | a person with integration icons beside an inventory card |
+
+### Web browser
+
+*They come to ask:* Why switch? Is it private? Which devices? Can I bring my bookmarks?  
+*Expected:* Puts one download button first, matched to the visitor's device.  
+*Worth reaching for:* Dia sells a feeling with a huge script wordmark and colour where others list features.
+
+| Site | Look at |
+|---|---|
+| [Chrome](https://www.google.com/chrome/) | one download button under a headline with an animated word |
+| [Firefox](https://www.firefox.com) | a purple page with a yellow button and a drawn fox below |
+| [Safari](https://www.apple.com/safari/) | two short claims above laptop, tablet and phone screens |
+| [Edge](https://explore.microsoft.com/en-us/edge/) | a download button above the browser shown on laptop and phone |
+| [Brave](https://brave.com) | cards for search, VPN and new features under the headline |
+| [Vivaldi](https://vivaldi.com), Norway | download button beside a store badge, above the browser with its tab stacks |
+| [Dia](https://www.diabrowser.com) | a giant script wordmark on yellow above the browser and a waitlist button |
+| [Zen](https://zen-browser.app) | serif words with one in orange italic on cream |
+| [Ulaa](https://www.ulaa.com), India | a shield icon, three words and a download button on black |
+
+### Operating system
+
+*They come to ask:* What does it look like? Will it run on my computer? How do I install it? Is it free?  
+*Expected:* Shows the desktop, requirements and a download with install guide.  
+*Worth reaching for:* Apple presents each macOS release as large screen captures of the few things that changed.
+
+| Site | Look at |
+|---|---|
+| [macOS](https://www.apple.com/os/macos/) | release name and new Siri over laptop and phone screens |
+| [Windows](https://www.microsoft.com/en-us/windows) | a full-width film of a person using a laptop |
+| [Ubuntu](https://ubuntu.com) | a dark hero about enterprise support with the desktop clock visible |
+| [Fedora](https://fedoraproject.org) | the latest release number in a large circle |
+| [elementary OS](https://elementary.io) | the desktop shown on a laptop under the name and one line |
+| [Zorin OS](https://zorin.com/os/) | a two-tone headline with one download button |
+| [Pop!_OS](https://system76.com/pop/), United States | download and donate buttons under the drawn logo |
+| [omarchy](https://omarchy.org) | pixel-art lettering on a dark terminal-style page |
+| [Android](https://www.android.com) | devices lined up under a headline with a phone finder button |
+
+### Password manager
+
+*They come to ask:* Is it safe if you are breached? Does it autofill everywhere? Can I import? What does it cost?  
+*Expected:* Explains the encryption, lists platforms and shows family and business plans.  
+*Worth reaching for:* 1Password frames access for people and AI agents together and shows the admin console under it.
+
+| Site | Look at |
+|---|---|
+| [1Password](https://1password.com) | the admin console shown under a line about people and AI agents |
+| [Bitwarden](https://bitwarden.com) | free start and sales buttons above the vault and generator views |
+| [Dashlane](https://www.dashlane.com) | an at-risk activity chart beside a breach headline |
+| [LastPass](https://www.lastpass.com) | a Business or Personal switch above the headline |
+| [Keeper](https://www.keepersecurity.com) | a black and gold hero with quote and demo buttons |
+| [Zoho Vault](https://www.zoho.com/vault/), India | a signup form beside a headline ending in passkeys |
+| [Proton Pass](https://proton.me/pass), Switzerland | a free-account button above the app on a phone |
+| [Enpass](https://www.enpass.io) ○, India | offline-first password manager from India that syncs through your own cloud |
+
+### SEO and social tools
+
+*They come to ask:* Can it show my site's standing? Which keywords should I target? Which networks can it post to? What does it cost?  
+*Expected:* Offers a free check or trial and shows the report screens.  
+*Worth reaching for:* Ahrefs says up front that it runs on its own web index and fills the screen with one claim.
+
+| Site | Look at |
+|---|---|
+| [Ahrefs](https://ahrefs.com) | a solid blue page with one very large monospace-flavoured headline |
+| [Semrush](https://www.semrush.com) | a box to enter your website in the hero |
+| [Moz](https://moz.com) | a visibility score report beside the headline on deep purple |
+| [Buffer](https://buffer.com) | network icons float around an email signup |
+| [Hootsuite](https://www.hootsuite.com) | a smiling person with sample post cards beside the headline |
+| [Zoho Social](https://www.zoho.com/social/), India | a trial form with business or agency choice in the hero |
+| [SocialPilot](https://www.socialpilot.co), India | a weekly content calendar shown under the trial buttons |
+| [Typefully](https://typefully.com) | sign-up buttons per network above sample drafts |
+
+### Domain names
+
+*They come to ask:* Is my name free? What does it cost, and at renewal? Is privacy included? How do I point it to my site?  
+*Expected:* Puts the search box first and shows price per extension.  
+*Worth reaching for:* Porkbun says its prices include ICANN fees and that renewals match its regular registration price.
+
+| Site | Look at |
+|---|---|
+| [GoDaddy](https://www.godaddy.com) ○ | a domain search box that reports availability and suggests alternatives |
+| [Namecheap](https://www.namecheap.com) ○ | domain registrar with privacy protection included free |
+| [Porkbun](https://porkbun.com) ○ | registration and renewal prices listed per extension |
+| [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) | one search box on a near-empty page |
+| [Squarespace Domains](https://domains.squarespace.com) | a search box beside a phone showing a site on that domain |
+| [Hostinger India](https://www.hostinger.com/in), India | a domain search bar above the main headline |
+| [BigRock](https://www.bigrock.in) ○, India | Indian registrar with per-extension pages showing first-year and renewal price |
+| [Name.com](https://www.name.com) | a full-screen dim photo of someone with a laptop opens the page |
+| [Instant Domain Search](https://instantdomainsearch.com) | one big box that checks names as you type, on black |
+
+### Status page
+
+*They come to ask:* Is it working now? What is broken? When did it start? Can I be told when it is fixed?  
+*Expected:* Shows an overall state, per-component status, incident history and subscribe.  
+*Worth reaching for:* OpenAI shows ninety days of uptime bars per component under one plain verdict.
+
+| Site | Look at |
+|---|---|
+| [GitHub Status](https://www.githubstatus.com) | a drawn repair scene above a green banner and component grid |
+| [OpenAI Status](https://status.openai.com) | one verdict box, then thin daily uptime bars per product |
+| [Cloudflare Status](https://www.cloudflarestatus.com) | tabs for overview, services, locations and history |
+| [Claude Status](https://status.claude.com) | a green banner and rows of daily uptime squares per model |
+| [Vercel Status](https://www.vercel-status.com) | one blue banner and a plain list of components |
+| [Atlassian Statuspage](https://www.atlassian.com/software/statuspage) | a sample status page shown under the headline |
+| [Instatus](https://instatus.com) | a headline written as a clock time and an outage |
+| [Razorpay Status](https://status.razorpay.com), India | a blue header with a card of 90-day bars per product |
+| [Openstatus](https://www.openstatus.dev) | a monospace page with a degraded example showing uptime bars |
+
+### Data platform
+
+*They come to ask:* Can it handle our volume? How is it priced? What does it connect to? Can we try it?  
+*Expected:* Explains the architecture, integrations and usage-based pricing with a trial.  
+*Worth reaching for:* MotherDuck makes a heavy subject friendly with a cream page, a small duck and plain words.
+
+| Site | Look at |
+|---|---|
+| [Snowflake](https://www.snowflake.com) ○ | data platform billed by compute, storage and transfer |
+| [Databricks](https://www.databricks.com) | the assistant's interface beside a two-line headline, customers below |
+| [BigQuery](https://cloud.google.com/bigquery) | free monthly allowance stated under the try button |
+| [ClickHouse](https://clickhouse.com) | a row of use-case tiles under a huge headline with a yellow line |
+| [MotherDuck](https://motherduck.com) | a cream page with a small duck logo, plain headline and customer names |
+| [Atlan](https://atlan.com), India | a diagram of agents feeding a shared context layer |
+| [Hevo Data](https://hevodata.com), India | a review rating over the headline and customer result cards |
+| [Fivetran](https://www.fivetran.com) | a sample question typed into a box under the headline |
+| [dbt](https://www.getdbt.com) | a code window under the headline about data transformation |
+
+### Healthcare software
+
+*They come to ask:* Does it fit a practice like ours? Is patient data protected? Does it connect to labs and insurers? Can we see a demo?  
+*Expected:* Names the care settings served, compliance standards and offers a demo.  
+*Worth reaching for:* Abridge leads with a photograph of a clinician examining a patient rather than a screen.
+
+| Site | Look at |
+|---|---|
+| [Epic](https://www.epic.com) | styled like a newspaper, with drawn art beside short news stories |
+| [athenahealth](https://www.athenahealth.com), United States | a purple hero with a close photo of hands and a tablet |
+| [Abridge](https://www.abridge.com), United States | a photo of a clinician examining a patient behind the headline |
+| [Practo Ray](https://www.practo.com/providers) ○, India | clinic software for appointments, records and billing |
+| [Eka Care](https://www.eka.care), India | health-authority and hospital logos under a clinical notes headline |
+| [HealthPlix](https://healthplix.com), India | photo cards split the product for clinics, hospitals, pharma and patients |
+| [Canvas Medical](https://www.canvasmedical.com), United States | a chart interface beside the headline and an industry award badge |
+| [Healthie](https://www.gethealthie.com), United States | booking and intake form cards floating over a client photo |
+| [Jane](https://jane.app), Canada | the schedule screen shown under sign-up and pricing buttons |
+
+### Restaurant and shop till software
+
+*They come to ask:* Does it work for my kind of outlet? What hardware do I need? Does it connect to delivery apps? What does it cost?  
+*Expected:* Shows the till screen and hardware, by outlet type, with pricing or a demo.  
+*Worth reaching for:* Square sells hardware and software together with the price of each on the page.
+
+| Site | Look at |
+|---|---|
+| [Toast](https://pos.toasttab.com), United States | a chef at a till screen, with one word circled by hand |
+| [Square](https://squareup.com) ○ | point-of-sale software and hardware with a free restaurant plan |
+| [Lightspeed](https://www.lightspeedhq.com) | a hand holding a payment device over a shop counter |
+| [Petpooja](https://www.petpooja.com), India | the billing screen shown on a tablet under the headline |
+| [POSist Restroworks](https://www.restroworks.com), India | restaurant chain logos in a row under the headline |
+| [Vyapar](https://vyaparapp.in), India | invoices on desktop and phone with rating badges and a download button |
+| [Clover](https://www.clover.com), United States | menus by business type, including restaurants and retail |
+| [SumUp](https://www.sumup.com) | card readers and till software, opening on a country and language chooser |
+| [Loyverse](https://loyverse.com) | till screen with printer and scanner beside a free POS headline |

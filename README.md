@@ -108,6 +108,7 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,codex
 | Real pictures | `pictures "lighthouse"` | `antislop_pictures` | Searches six open collections for photographs, sculpture, prints and space pictures that are free to use, lays them side by side to look at, saves the one you choose with its credit, and cuts the subject out |
 | Parts | `component` | `antislop_component` | 1006 working parts, from navbars and buttons to clocks and tables, together covering all 387 things on our list of what a website can need: [docs/COMPONENTS.md](docs/COMPONENTS.md). One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
 | Look | `look` | `antislop_look` | Opens the page on desktop and phone, measures what is painted, names unfinished work (colliding lines, jammed text, cut-off controls), returns pictures |
+| Mend | `fix src/` | | Puts right by itself what has only one right answer (keyboard ring, reduced motion, blocked zoom, stray arrows). Shows every line first and changes nothing until `--write` |
 | Stress | `stress` | `antislop_stress` | 320 to 1920px, long words, text at 200% |
 | Full checkup | `checkup` | `antislop_checkup` | When the site is finished: points at, tabs to, presses and fills in every component of every page, follows the links, and writes a report with a picture of each fault, worst first |
 | Compare | `compare a.html b.html --now old.html` | | Two to five versions side by side, live, desktop and phone, to choose from |
