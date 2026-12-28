@@ -72,6 +72,17 @@ Key that opens the door | locked, turning, open | *btn-key-turn
 Pull cord that lights a room | dark, pulled, lit | *btn-chain
 Rubber stamp | stamped, fresh copy | *btn-stamp
 Guarded switch with a countdown | covered, lifted, counting, called back | *btn-rocket-flap
+Three joined glass drops | player: at rest, playing, next place | *btn-glass-row
+Pill that grows into its form | pill, form, answer, change | *btn-morph-panel
+Buy button whose price rolls | three sizes, sent, taken back | *btn-price-roll
+Giant button of photograph | ask, coming, off the list | *btn-photo-inside
+Nine soft keys | press, hold one for its dial | *btn-soft-pad
+Glow that follows the finger | cold, lit, let go cold | *btn-gradient-follow
+Words that fill up | ready, filling, stopped, kept | *btn-progress-text
+Free hours in one row | pick, take, booked, given back | *btn-split-hours
+Hold to pay | waiting, too soon, paid | *btn-tap-in
+Arrow that brings the next page | at rest, reaching, next page, back | *btn-long-arrow
+Round button to bent glass bar | shut, open, slide to one | *btn-stack-actions
 ## C. Switches and small controls | controls | Controls | Small things people touch all day. Show the answer while the hand is still moving, and let every one of them be worked without a mouse.
 Switch | plain, glass, with icon | *ctl-switch
 Checkbox and radio | plain, card, picture | *choice
@@ -100,6 +111,15 @@ List ticked in ink | ticked, rubbed out, all done | *ctl-ink-check
 Water drop in a tray of choices | dry, mist, shower, soak | *ctl-seg-water
 Oak ring thermostat | wanted and now, heating, cooling | *ctl-temp
 Slats and stripes of sun | shut to full sun | *ctl-blinds
+Black pill that grows | timer, music, call, two at once | *ctl-island
+Glass panel of phone controls | light, sound, switches, quiet | *ctl-control-center
+Colour on a soft field | drag, keys, live contrast | *ctl-color-field
+Zoom steps to a wheel | .5 1 2 5, fine wheel | *ctl-zoom-ring
+Choice under stretching glass | night, week, month | *ctl-segment-liquid
+Large number, two soft discs | press, hold, pull, limit | *ctl-stepper-soft
+Exposure ruler on the picture | darker, zero, lighter, compare | *ctl-range-photo
+Seven switches, seven builds | glass, soft, bolt, three-way, sky, word, sentence | *ctl-switch-set
+Trim a clip | two handles, play the kept part | *ctl-timeline-trim
 ## D. Navbars for the web | navbar | Navbar | It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.
 Simple bar | logo, links, one button | *nav-site
 Floating glass bar | | *nav-glass

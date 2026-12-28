@@ -1,0 +1,50 @@
+<!--
+id: btn-long-arrow
+title: Huge words with an arrow that stretches, and the next page peeping in
+use: the way on at the end of a page or a story, when there is exactly one next thing
+not: a list of links; or where the next page has no picture to show
+motion: as the pointer comes near, the arrow reaches out across the line and the next page leans in from the right to meet it; pressed, the page slides all the way over, 550ms
+keys: Tab to the words and the arrow stretches, Enter goes; Escape or Back returns
+picture: the first picture of the next page
+-->
+<style>
+.c-btn-long-arrow{--t:oklch(from var(--accent) .24 .06 290);--n:0;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:linear-gradient(180deg,oklch(from var(--accent) .975 .012 300),oklch(from var(--accent) .92 .035 300));color:var(--t);font-family:var(--font-body)}
+.c-btn-long-arrow .in{position:relative;height:35rem}
+.c-btn-long-arrow .was{position:absolute;left:clamp(24px,5cqi,56px);top:clamp(26px,5cqi,54px);margin:0;max-width:24rem;font-weight:500;font-size:1.1875rem;line-height:1.5}
+.c-btn-long-arrow .go{position:absolute;left:0;right:0;bottom:0;display:block;padding:40px 0 clamp(26px,4.4cqi,48px) clamp(22px,4.6cqi,50px);color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
+.c-btn-long-arrow .go b{display:block;width:fit-content;font:var(--display-weight) clamp(4.4rem,16.4cqi,11rem)/.84 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch)}
+.c-btn-long-arrow .go span{white-space:nowrap}.c-btn-long-arrow .last{display:flex;align-items:center;gap:.16em}
+/* One drawn line with a head: only the line grows, the head rides on its end. */
+.c-btn-long-arrow .arrow{flex:none;position:relative;top:.075em;width:calc(.62em + var(--n)*var(--reach,3em));height:.5em;min-width:.62em;transition:width .55s var(--spring)}
+.c-btn-long-arrow .arrow::before{content:"";position:absolute;left:0;right:.03em;top:50%;height:.092em;translate:0 -50%;border-radius:1em;background:currentColor}
+.c-btn-long-arrow .arrow::after{content:"";position:absolute;right:.035em;top:50%;width:.32em;height:.32em;translate:0 -50%;rotate:45deg;border:solid currentColor;border-width:.092em .092em 0 0;border-radius:.045em}
+.c-btn-long-arrow .go:focus-visible b{outline:4px solid currentColor;outline-offset:8px;border-radius:24px}
+.c-btn-long-arrow .page{position:absolute;z-index:2;inset:0;translate:calc(100% - var(--peek) - var(--n)*var(--lean));--peek:clamp(26px,5cqi,54px);--lean:clamp(24px,7cqi,80px);overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;box-shadow:-1px 0 0 rgb(255 255 255/.5),-30px 0 60px -10px oklch(from var(--accent) .25 .09 290/.55);transition:translate .55s var(--spring)}
+.c-btn-long-arrow .page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.12;translate:-4% 0;transition:scale .9s var(--ease-out),translate .9s var(--ease-out)}
+.c-btn-long-arrow .page::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.36),#0000 40%,#0000 62%,rgb(0 0 0/.6));pointer-events:none}
+.c-btn-long-arrow .page>*:not(img){position:absolute;z-index:1;opacity:0;transition:opacity .3s}
+.c-btn-long-arrow.there .page{translate:0;transition:translate .55s var(--ease-out)}.c-btn-long-arrow.there .page img{scale:1;translate:0}.c-btn-long-arrow.there .page>*{opacity:1!important;transition-delay:.2s}
+.c-btn-long-arrow h2{left:clamp(24px,5cqi,56px);bottom:clamp(70px,9cqi,104px);margin:0;font:var(--display-weight) clamp(3.6rem,12cqi,8rem)/.86 var(--font-display);letter-spacing:-.06em}
+.c-btn-long-arrow .first{left:clamp(26px,5.2cqi,60px);right:26px;bottom:clamp(24px,4cqi,40px);margin:0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-btn-long-arrow .back{all:unset;box-sizing:border-box;left:clamp(18px,4cqi,44px);top:clamp(18px,4cqi,40px);display:flex;align-items:center;gap:8px;height:52px;padding:0 24px 0 18px;border-radius:26px;font-weight:600;font-size:1.0625rem;cursor:pointer;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}.c-btn-long-arrow .back svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.c-btn-long-arrow .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-btn-long-arrow .go:active{--n:1.15}.c-btn-long-arrow:has(.go:focus-visible){--n:1}
+@container (max-width:36rem){.c-btn-long-arrow .go b{font-size:22cqi}.c-btn-long-arrow .go{padding-bottom:36px}.c-btn-long-arrow .page{--peek:24px}.c-btn-long-arrow .was{max-width:none;right:70px}.c-btn-long-arrow h2{bottom:96px}}
+@media (prefers-reduced-motion:reduce){.c-btn-long-arrow *{transition:none!important}}
+</style>
+<section class="c-btn-long-arrow" aria-label="Day four of a walk"><div class="in">
+  <p class="was">Day four ended in rain, soup, and a stranger’s dry socks. In the morning the road goes down, and then there is no more road.</p>
+  <a class="go" href="#/day-five"><b><span>On to</span><br><span class="last">the sea<i class="arrow"></i></span></b></a>
+  <div class="page" inert><img src="pictures/place-19.webp" alt="A rocky beach at dusk, violet clouds over far mountains"><button type="button" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Day four</button><h2>Day five</h2><p class="first" role="status">Eleven kilometres, all of it along the water.</p></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-btn-long-arrow')) {
+  const go = s.querySelector('.go'), page = s.querySelector('.page'), back = s.querySelector('.back'), arrow = s.querySelector('.arrow'), box = s.querySelector('.in'); let there = false;
+  // How far the arrow may reach: from where it starts to the edge of the next page, leant in.
+  const fit = () => { const a = arrow.getBoundingClientRect().left - s.getBoundingClientRect().left, em = parseFloat(getComputedStyle(arrow).fontSize), w = s.clientWidth, lean = Math.min(80, Math.max(24, w * .07)), peek = w < 577 ? 24 : Math.min(54, Math.max(26, w * .05)); arrow.style.setProperty('--reach', Math.max(0, w - peek - lean - a - em * .62 - 22) + 'px'); };
+  s.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || there) return; const r = box.getBoundingClientRect(), y = (e.clientY - r.top) / r.height; s.style.setProperty('--n', Math.max(0, Math.min(1, (y - .22) / .4)).toFixed(3)); });
+  s.addEventListener('pointerleave', () => s.style.removeProperty('--n'));
+  const move = (to) => { there = to; s.classList.toggle('there', to); s.style.removeProperty('--n'); page.inert = !to; go.inert = s.querySelector('.was').inert = to; (to ? back : go).focus({ preventScroll: true }); };
+  go.onclick = (e) => { e.preventDefault(); move(true); }; back.onclick = () => move(false); s.addEventListener('keydown', (e) => e.key === 'Escape' && there && move(false));
+  new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit);
+}
+</script>

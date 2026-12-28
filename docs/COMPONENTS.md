@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**815 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**835 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -83,6 +83,17 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | B54 | Pull cord that lights a room | dark, pulled, lit | finished | `btn-chain` |
 | B55 | Rubber stamp | stamped, fresh copy | finished | `btn-stamp` |
 | B56 | Guarded switch with a countdown | covered, lifted, counting, called back | finished | `btn-rocket-flap` |
+| B57 | Three joined glass drops | player: at rest, playing, next place | finished | `btn-glass-row` |
+| B58 | Pill that grows into its form | pill, form, answer, change | finished | `btn-morph-panel` |
+| B59 | Buy button whose price rolls | three sizes, sent, taken back | finished | `btn-price-roll` |
+| B60 | Giant button of photograph | ask, coming, off the list | finished | `btn-photo-inside` |
+| B61 | Nine soft keys | press, hold one for its dial | finished | `btn-soft-pad` |
+| B62 | Glow that follows the finger | cold, lit, let go cold | finished | `btn-gradient-follow` |
+| B63 | Words that fill up | ready, filling, stopped, kept | finished | `btn-progress-text` |
+| B64 | Free hours in one row | pick, take, booked, given back | finished | `btn-split-hours` |
+| B65 | Hold to pay | waiting, too soon, paid | finished | `btn-tap-in` |
+| B66 | Arrow that brings the next page | at rest, reaching, next page, back | finished | `btn-long-arrow` |
+| B67 | Round button to bent glass bar | shut, open, slide to one | finished | `btn-stack-actions` |
 
 ## C. Switches and small controls
 
@@ -115,6 +126,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | C25 | Water drop in a tray of choices | dry, mist, shower, soak | finished | `ctl-seg-water` |
 | C26 | Oak ring thermostat | wanted and now, heating, cooling | finished | `ctl-temp` |
 | C27 | Slats and stripes of sun | shut to full sun | finished | `ctl-blinds` |
+| C28 | Black pill that grows | timer, music, call, two at once | finished | `ctl-island` |
+| C29 | Glass panel of phone controls | light, sound, switches, quiet | finished | `ctl-control-center` |
+| C30 | Colour on a soft field | drag, keys, live contrast | finished | `ctl-color-field` |
+| C31 | Zoom steps to a wheel | .5 1 2 5, fine wheel | finished | `ctl-zoom-ring` |
+| C32 | Choice under stretching glass | night, week, month | finished | `ctl-segment-liquid` |
+| C33 | Large number, two soft discs | press, hold, pull, limit | finished | `ctl-stepper-soft` |
+| C34 | Exposure ruler on the picture | darker, zero, lighter, compare | finished | `ctl-range-photo` |
+| C35 | Seven switches, seven builds | glass, soft, bolt, three-way, sky, word, sentence | finished | `ctl-switch-set` |
+| C36 | Trim a clip | two handles, play the kept part | finished | `ctl-timeline-trim` |
 
 ## D. Navbars for the web
 

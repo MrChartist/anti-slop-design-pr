@@ -1,0 +1,52 @@
+<!--
+id: ctl-segment-liquid
+title: A choice of three under a pane of liquid glass that stretches and enlarges
+use: the one choice a page turns on, set as large as a headline: how long, how many, which way
+not: small rows of settings, or more than four words
+motion: the front edge of the glass runs ahead and the back edge follows, so it grows long and thin on the way and gathers itself at the end, about 500ms; held, it follows the hand
+keys: arrows move the glass, as in any set of radio buttons
+-->
+<style>
+.c-ctl-segment-liquid{--t:oklch(from var(--accent) .25 .09 32);container-type:inline-size;position:relative;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 90% at 20% 0,oklch(from var(--accent) .82 .16 62),#0000),oklch(from var(--accent) .71 .195 42);color:var(--t);font-family:var(--font-body)}
+.c-ctl-segment-liquid .in{display:grid;grid-template-rows:auto 1fr auto;height:35rem;padding:clamp(24px,4.6cqi,50px) clamp(14px,2.6cqi,28px) clamp(24px,4.4cqi,46px)}
+.c-ctl-segment-liquid .in>p{margin:0 clamp(8px,2.2cqi,24px);font-weight:600;font-size:1.1875rem;line-height:1.4}
+.c-ctl-segment-liquid fieldset{align-self:center;position:relative;min-width:0;height:clamp(104px,17.6cqi,186px);margin:0;padding:0;border:0;border-radius:99px;background:oklch(from var(--accent) .5 .17 36/.24);box-shadow:inset 0 3px 7px oklch(from var(--accent) .32 .12 34/.5),inset 0 14px 26px -12px oklch(from var(--accent) .32 .12 34/.4),0 1.5px 0 rgb(255 255 255/.34);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-segment-liquid .words{position:absolute;inset:0;display:flex;padding:0 9px;box-sizing:border-box}.c-ctl-segment-liquid .words>*{flex:1;display:grid;place-items:center;font:var(--display-weight) clamp(1.85rem,8.4cqi,5.4rem)/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);cursor:pointer}
+.c-ctl-segment-liquid input{position:absolute;opacity:0;pointer-events:none}
+/* The pane. Under it the row of words is laid down three times: once enlarged for its middle, twice pressed small into the rim, so letters bend as the edge goes over them. */
+.c-ctl-segment-liquid .pane{position:absolute;left:0;top:0;overflow:hidden;border-radius:99px;pointer-events:none;background:linear-gradient(oklch(from var(--accent) .97 .035 70),oklch(from var(--accent) .87 .11 62) 60%,oklch(from var(--accent) .94 .07 66));box-shadow:0 2px 4px oklch(from var(--accent) .3 .12 34/.4),0 26px 36px -14px oklch(from var(--accent) .32 .13 32/.75)}
+.c-ctl-segment-liquid .pane .words{inset:auto;left:0;top:0;transform-origin:0 0}
+.c-ctl-segment-liquid .rim{position:absolute;inset:0;border-radius:99px;overflow:hidden;background:linear-gradient(oklch(from var(--accent) .93 .06 66),oklch(from var(--accent) .8 .14 56) 50%,oklch(from var(--accent) .95 .06 70))}.c-ctl-segment-liquid .mid{position:absolute;inset:11px;border-radius:99px;overflow:hidden;background:inherit;box-shadow:0 0 5px 1px rgb(255 255 255/.5)}.c-ctl-segment-liquid .mid::before{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .97 .035 70),oklch(from var(--accent) .885 .1 63) 62%,oklch(from var(--accent) .93 .08 66))}
+.c-ctl-segment-liquid .gleam{position:absolute;inset:0;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),inset 0 3px 2px -1px #fff,inset 0 -3px 3px -1px rgb(255 255 255/.9),inset 0 -20px 24px -16px rgb(255 255 255/.8),inset 0 10px 20px -10px oklch(from var(--accent) .5 .16 40/.3)}
+.c-ctl-segment-liquid fieldset:has(:focus-visible){outline:4px solid var(--t);outline-offset:5px}
+.c-ctl-segment-liquid .foot{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 clamp(8px,2.2cqi,24px)}
+.c-ctl-segment-liquid .foot b{font:var(--display-weight) clamp(3.6rem,9cqi,5.8rem)/.8 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums}.c-ctl-segment-liquid .foot span{max-width:20rem;text-align:right;font-weight:600;font-size:1.0625rem;line-height:1.4;text-wrap:balance}
+@container (max-width:36rem){.c-ctl-segment-liquid .in{height:32rem}.c-ctl-segment-liquid .words>*{font-size:8.3cqi}.c-ctl-segment-liquid .mid{inset:6px}.c-ctl-segment-liquid .foot{flex-direction:column;align-items:start;gap:16px}.c-ctl-segment-liquid .foot span{text-align:left}}
+@media (forced-colors:active){.c-ctl-segment-liquid fieldset{border:2px solid ButtonText}.c-ctl-segment-liquid .pane{border:4px solid Highlight}}
+</style>
+<section class="c-ctl-segment-liquid" aria-label="A room by the harbour"><div class="in">
+  <p>The room over the harbour is free. For how long?</p>
+  <fieldset aria-label="How long"><div class="words"><label><input type="radio" name="ctl-segment-liquid-stay" value="0">Night</label><label><input type="radio" name="ctl-segment-liquid-stay" value="1" checked>Week</label><label><input type="radio" name="ctl-segment-liquid-stay" value="2">Month</label></div>
+    <div class="pane" aria-hidden="true"><div class="rim"><div class="words"><span>Night</span><span>Week</span><span>Month</span></div></div><div class="mid"><div class="words"><span>Night</span><span>Week</span><span>Month</span></div></div><div class="gleam"></div></div></fieldset>
+  <div class="foot" role="status"><b></b><span></span></div>
+</div></section>
+<script type="module">
+const STAY = [['€84', 'One night, with breakfast. Out by eleven.'], ['€490', 'Seven nights, €70 each. Clean sheets on the fourth.'], ['€1,650', 'Thirty nights, €55 each. You get your own key and a shelf in the kitchen.']];
+let own = 0;
+for (const s of document.querySelectorAll('.c-ctl-segment-liquid')) {
+  const f = s.querySelector('fieldset'), R = [...s.querySelectorAll('input')], pane = s.querySelector('.pane'), [rim, mid] = pane.querySelectorAll('.words'), big = s.querySelector('.foot b'), say = s.querySelector('.foot span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); own++; for (const r of R) r.name += own; R[1].checked = true;
+  const N = R.length, PAD = 9; let i = 1, W = 0, H = 0, w = 0, l = 0, r = 0, vl = 0, vr = 0, raf = 0, last = 0, held = false, moved = false, grab = 0, x0 = 0;
+  // Two edges, each on its own spring; whichever leads is the stiffer one. Longer means thinner: the glass keeps its amount.
+  const draw = () => { const n = r - l, long = Math.max(0, n / w - 1), t = Math.min(.24, long * .3), h = (H - 2 * PAD) * (1 - t), y = (H - h) / 2, wide = n; pane.style.cssText = `width:${wide}px;height:${h}px;transform:translate(${l}px,${y}px)`; const c = (l + r) / 2, lay = (e, k, ox, oy) => { e.style.cssText = `width:${W}px;height:${H}px;transform:translate(${wide / 2 - ox - c * k}px,${h / 2 - oy - H / 2 * k}px) scale(${k})`; }; const q = mid.parentNode.offsetLeft; lay(mid, (q < 9 ? 1.1 : 1.16) + Math.min(.1, long * .12), q, q); lay(rim, .9, 0, 0); };
+  const home = (k) => PAD + k * w;
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; const a = held ? null : home(i), b = held ? null : home(i) + w; for (; dt > 0; dt -= .004) { const tl = held ? grab - w / 2 - 4 : a, tr = held ? grab + w / 2 + 4 : b, right = tl + tr > l + r, kl = right ? 105 : 250, kr = right ? 250 : 105; vl += ((tl - l) * kl - vl * 2 * Math.sqrt(kl) * .74) * .004; vr += ((tr - r) * kr - vr * 2 * Math.sqrt(kr) * .74) * .004; l += vl * .004; r += vr * .004; if (r - l < w * .8) { const m = (l + r) / 2; l = m - w * .4; r = m + w * .4; } } l = Math.max(3, l); r = Math.min(W - 3, r); draw(); raf = held || Math.abs(vl) + Math.abs(vr) + Math.abs(l - (a ?? l)) > .3 ? requestAnimationFrame(step) : 0; if (!raf) { l = a; r = b; draw(); } };
+  const go = () => { if (calm.matches) { l = held ? grab - w / 2 : home(i); r = l + w; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { [big.textContent, say.textContent] = STAY[i]; }, pick = (k) => { if (k !== i) navigator.vibrate?.(6); i = k; R[k].checked = true; tell(); go(); };
+  R.forEach((x, k) => { x.onchange = () => pick(k); });
+  const at = (e) => e.clientX - f.getBoundingClientRect().left, near = (x) => Math.max(0, Math.min(N - 1, Math.floor((x - PAD) / w)));
+  f.addEventListener('pointerdown', (e) => { if (e.button) return; const x = at(e); x0 = e.clientX; moved = false; if (x > l && x < r) { f.setPointerCapture(e.pointerId); held = true; f.off = x - (l + r) / 2; grab = (l + r) / 2; } });
+  f.addEventListener('pointermove', (e) => { if (!held) return; if (Math.abs(e.clientX - x0) > 4) moved = true; if (!moved) return; grab = Math.max(PAD + w / 2, Math.min(W - PAD - w / 2, at(e) - f.off)); const k = near(grab); if (k !== i) { i = k; R[k].checked = true; tell(); navigator.vibrate?.(6); } go(); });
+  for (const t of ['pointerup', 'pointercancel']) f.addEventListener(t, () => { if (!held) return; held = false; go(); }); f.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } });
+  new ResizeObserver(() => { W = f.clientWidth; H = f.clientHeight; w = (W - 2 * PAD) / N; l = home(i); r = l + w; vl = vr = 0; draw(); }).observe(f); tell();
+}
+</script>
