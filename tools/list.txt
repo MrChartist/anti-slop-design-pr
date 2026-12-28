@@ -623,11 +623,13 @@ Find pictures by their colour | turn, tap the wheel, press a picture, nearest fi
 Stretch a window over years | two floats, move the whole window, nothing from those years | *filter-time-river
 Card cabinet that opens itself | one drawer, several with a match, empty drawer, no such name | *find-drawer-index
 The search word is the lamp | one or more words, quick words, press a print, nothing found, dark | *find-spotlight
+One search for everything | search, sheet, preview, sums | *find-glass-everything
+Photographs that answer to words | search, gallery, filter | *find-photo-words
 ## R. Forms | forms | Forms | Every field costs people. Ask for less, keep what they typed, and say what is wrong where it is wrong.
 Text field | plain, glass, soft | *field
 Long text | grows | *form-long
 Password | show, strength | *form-password
-Six-figure code | | *form-code
+Six-digit code | | *form-code
 Phone with country | | *form-phone
 Address | | *form-address
 Card number | | *form-card
@@ -651,6 +653,12 @@ Point at what is wrong | nine parts of a bicycle, what each does, take off, book
 Say it, then mend it | sample voice, own microphone, unsure words, typed, sent | *form-voice-note
 Put dishes before who ate | for one, between two, for everybody, tip, asked | *form-split-bill
 Scan a paper, correct it | being read, found, one doubtful, mended, your own picture | *form-slip-tray
+One huge question at a time | form, steps, choices | *form-huge-questions
+Clear glass card that fills | form, payment, card | *form-card-glass
+Address found as you type | form, address, suggestions | *form-address-finder
+Six-digit code in soft wells | form, code, paste | *form-code-soft
+Pictures dropped on glass | form, upload, crop, order | *form-photo-drop
+Booking as one sentence | form, sliders, sentence | *form-slider-sentence
 ## S. Messages from the page | messages | Messages | Say what happened, whether anything was lost, and what to do now. Then go away.
 Toast | one, stack | *toast-undo
 Notice in the page | | *notice
@@ -809,6 +817,13 @@ Ten years between two poles | five ropes, rising or falling | *dat-slope-ropes
 Daylight around the year | three places, turn the hand to a day | *dat-ring-calendar
 Shots on the court | both halves, first, second; four spots | *dat-shot-map
 Draw your guess, then look | drawing, result, try again; keys too | *dat-guess-line
+One number that explains itself | number, sentence, slider | *dat-one-number
+Week in glass columns | bars, hours, photograph | *dat-glass-bars
+Soft line over a year | line, compare, scrub | *dat-soft-line
+Day as a ring | ring, drag, shares | *dat-ring-day
+Year of small squares | calendar, zoom, legend | *dat-heat-year
+Hundred dots that regroup | people, question, dots | *dat-dots-people
+Falling drop true to scale | photograph, time, scale | *dat-photo-scale
 ## Y. Dashboards | dashboards | Dashboards | What needs me now, then the rest. A dashboard that shows everything has decided nothing.
 Overview | | *dash-day
 Sales and shop | | *dash-shop
@@ -831,6 +846,11 @@ Control panel, small railway | running or stopped, clock slider, a minute less w
 Eight rooms at night | lit where something changed, all dark, notes for seven o'clock | *dash-night-ward
 A house cut open | rooms on or off, sun against street, what you pay | *dash-energy-house
 Parcels through one depot | piles waiting, move people, when each clears | *dash-post-office
+House energy now | dashboard, flow, day scrub | *dash-home-energy
+Shopkeeper's day | dashboard, stock, one task | *dash-shop-today
+Week of rest and steps | dashboard, health, week | *dash-body-week
+What is left this month | dashboard, bills, drag | *dash-money-month
+Crew's week | dashboard, people, drag | *dash-crew-board
 ## Z. Shop | shop | Shop | See it closely, know it fits, know what it costs in all, and know when it comes.
 Product page | | *shop-page
 Product pictures | | *shop-look

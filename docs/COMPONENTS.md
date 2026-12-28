@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**891 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**911 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -697,6 +697,8 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Q14 | Stretch a window over years | two floats, move the whole window, nothing from those years | finished | `filter-time-river` |
 | Q15 | Card cabinet that opens itself | one drawer, several with a match, empty drawer, no such name | finished | `find-drawer-index` |
 | Q16 | The search word is the lamp | one or more words, quick words, press a print, nothing found, dark | finished | `find-spotlight` |
+| Q17 | One search for everything | search, sheet, preview, sums | finished | `find-glass-everything` |
+| Q18 | Photographs that answer to words | search, gallery, filter | finished | `find-photo-words` |
 
 ## R. Forms
 
@@ -705,7 +707,7 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | R1 | Text field | plain, glass, soft | finished | `field` |
 | R2 | Long text | grows | finished | `form-long` |
 | R3 | Password | show, strength | finished | `form-password` |
-| R4 | Six-figure code |  | finished | `form-code` |
+| R4 | Six-digit code |  | finished | `form-code` |
 | R5 | Phone with country |  | finished | `form-phone` |
 | R6 | Address |  | finished | `form-address` |
 | R7 | Card number |  | finished | `form-card` |
@@ -729,6 +731,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | R25 | Say it, then mend it | sample voice, own microphone, unsure words, typed, sent | finished | `form-voice-note` |
 | R26 | Put dishes before who ate | for one, between two, for everybody, tip, asked | finished | `form-split-bill` |
 | R27 | Scan a paper, correct it | being read, found, one doubtful, mended, your own picture | finished | `form-slip-tray` |
+| R28 | One huge question at a time | form, steps, choices | finished | `form-huge-questions` |
+| R29 | Clear glass card that fills | form, payment, card | finished | `form-card-glass` |
+| R30 | Address found as you type | form, address, suggestions | finished | `form-address-finder` |
+| R31 | Six-digit code in soft wells | form, code, paste | finished | `form-code-soft` |
+| R32 | Pictures dropped on glass | form, upload, crop, order | finished | `form-photo-drop` |
+| R33 | Booking as one sentence | form, sliders, sentence | finished | `form-slider-sentence` |
 
 ## S. Messages from the page
 
@@ -911,6 +919,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | X21 | Daylight around the year | three places, turn the hand to a day | finished | `dat-ring-calendar` |
 | X22 | Shots on the court | both halves, first, second; four spots | finished | `dat-shot-map` |
 | X23 | Draw your guess, then look | drawing, result, try again; keys too | finished | `dat-guess-line` |
+| X24 | One number that explains itself | number, sentence, slider | finished | `dat-one-number` |
+| X25 | Week in glass columns | bars, hours, photograph | finished | `dat-glass-bars` |
+| X26 | Soft line over a year | line, compare, scrub | finished | `dat-soft-line` |
+| X27 | Day as a ring | ring, drag, shares | finished | `dat-ring-day` |
+| X28 | Year of small squares | calendar, zoom, legend | finished | `dat-heat-year` |
+| X29 | Hundred dots that regroup | people, question, dots | finished | `dat-dots-people` |
+| X30 | Falling drop true to scale | photograph, time, scale | finished | `dat-photo-scale` |
 
 ## Y. Dashboards
 
@@ -937,6 +952,11 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Y19 | Eight rooms at night | lit where something changed, all dark, notes for seven o'clock | finished | `dash-night-ward` |
 | Y20 | A house cut open | rooms on or off, sun against street, what you pay | finished | `dash-energy-house` |
 | Y21 | Parcels through one depot | piles waiting, move people, when each clears | finished | `dash-post-office` |
+| Y22 | House energy now | dashboard, flow, day scrub | finished | `dash-home-energy` |
+| Y23 | Shopkeeper's day | dashboard, stock, one task | finished | `dash-shop-today` |
+| Y24 | Week of rest and steps | dashboard, health, week | finished | `dash-body-week` |
+| Y25 | What is left this month | dashboard, bills, drag | finished | `dash-money-month` |
+| Y26 | Crew's week | dashboard, people, drag | finished | `dash-crew-board` |
 
 ## Z. Shop
 

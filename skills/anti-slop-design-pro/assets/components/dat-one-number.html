@@ -1,0 +1,59 @@
+<!--
+id: dat-one-number
+title: One enormous number that explains itself
+use: a figure people will doubt or want to change: a saving, a loss, a footprint, a price
+not: several figures of equal weight, or one nobody can work out from its parts
+motion: a pressed figure rises into the big place and the old one goes back into the sentence, .45s; when it is the drops, one falls at the true pace
+keys: the figures in the sentence are buttons; the slider takes arrows, Home and End
+-->
+<style>
+.c-dat-one-number{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);font-weight:500;line-height:1.4}
+.c-dat-one-number *{box-sizing:border-box}.c-dat-one-number [hidden]{display:none!important}.c-dat-one-number :is(h2,h3,p,ul,ol,dl,dt,dd,figure,fieldset){margin:0;padding:0;border:0;list-style:none;min-width:0}.c-dat-one-number p{text-wrap:pretty}
+.c-dat-one-number h2{font:var(--display-weight) var(--h,clamp(2.1rem,5cqi,3.6rem))/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-dat-one-number button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.c-dat-one-number :focus-visible{outline:3px solid var(--fo,currentColor);outline-offset:3px}
+.c-dat-one-number .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-dat-one-number .in{--b:oklch(from var(--accent) .47 .2 262);min-height:41rem;display:grid;grid-template-rows:1fr auto auto;padding:clamp(24px,4.4cqi,52px);color:#fff;background:radial-gradient(70% 60% at 50% -12%,rgb(255 255 255/.3),#0000),linear-gradient(oklch(from var(--b) calc(l + .06) c h),var(--b) 60%,oklch(from var(--b) calc(l - .08) c h))}
+.c-dat-one-number .n{position:relative;align-self:center;display:flex;justify-content:center;font:var(--display-weight) min(calc(160cqi/var(--l)),25rem)/.8 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);padding:.06em 0 .12em}
+.c-dat-one-number .n i{display:inline-block;font-style:normal;will-change:transform}
+.c-dat-one-number .drop{position:absolute;left:94%;top:-6rem;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 50% 50%/70% 70% 34% 34%;background:linear-gradient(110deg,#fff,rgb(255 255 255/.55));opacity:0}.c-dat-one-number .drip .drop{animation:c-dat-one-number-fall var(--t) cubic-bezier(.5,0,.9,.6) infinite}
+@keyframes c-dat-one-number-fall{0%{translate:0 0;opacity:0;scale:.4}16%{opacity:1;scale:1}96%{translate:0 40rem;opacity:1}100%{translate:0 41rem;opacity:0}}
+.c-dat-one-number .y{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px clamp(20px,4cqi,56px);align-items:start;min-height:8.6rem;padding-top:1.4rem}
+.c-dat-one-number .y h3{font:var(--display-weight) clamp(1.7rem,3.8cqi,2.6rem)/1.04 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.c-dat-one-number .y p{font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-dat-one-number .s{margin-top:1rem;padding-top:1.7rem;border-top:1px solid rgb(255 255 255/.26);font:var(--display-weight) clamp(1.45rem,3.3cqi,2.35rem)/1.72 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.c-dat-one-number .s button{display:inline-block;min-height:44px;padding:0 .5em;margin:0 .04em;line-height:1.4;border-radius:min(var(--radius-control),.62em);font:inherit;line-height:1.36;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:rgb(255 255 255/.15);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),inset 0 1.5px 1px -.5px rgb(255 255 255/.6);transition:background-color .2s,color .2s,scale .35s var(--spring)}.c-dat-one-number .s button:active{scale:.94}
+.c-dat-one-number .s [aria-pressed=true]{background:#fff;color:var(--b);box-shadow:0 10px 20px -8px rgb(0 0 0/.45)}
+@media (hover:hover){.c-dat-one-number .s [aria-pressed=false]:hover{background:rgb(255 255 255/.27)}}
+.c-dat-one-number input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:2px 0 0;background:none;cursor:pointer}
+.c-dat-one-number input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#fff var(--p),rgb(255 255 255/.26) 0);box-shadow:inset 0 1px 2px rgb(0 0 0/.2)}.c-dat-one-number input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,#fff var(--p),rgb(255 255 255/.26) 0)}
+.c-dat-one-number input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.3),0 8px 16px -4px rgb(0 0 0/.5)}.c-dat-one-number input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 8px 16px -4px rgb(0 0 0/.5)}
+@container (max-width:40rem){.c-dat-one-number .in{min-height:42rem}.c-dat-one-number .y{grid-template-columns:minmax(0,1fr);min-height:13.2rem;align-content:start}.c-dat-one-number .s{line-height:1.86;text-wrap:wrap}}
+@media (forced-colors:active){.c-dat-one-number .s [aria-pressed=true]{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-dat-one-number *,.c-dat-one-number ::before,.c-dat-one-number ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-dat-one-number" aria-label="What one dripping tap comes to"><div class="in">
+  <div class="n" aria-hidden="true"></div>
+  <div class="y"><h3></h3><div><p></p><input type="range"></div></div>
+  <p class="s">A tap lets go <button type="button" data-k="r"></button> drops a minute, each of <button type="button" data-k="m"></button> millilitres. After <button type="button" data-k="d"></button> <span></span> that is <button type="button" data-k="l"></button> litres.</p>
+  <p class="sr" role="status"></p></div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-dat-one-number')) {
+  const $ = (q) => s.querySelector(q), n = $('.n'), r = $('input'), calm = matchMedia('(prefers-reduced-motion:reduce)'), v = { r: 60, m: .05, d: 365 }, R = { r: [5, 120, 1], m: [.03, .08, .01], d: [1, 365, 1] };
+  const f = (x, d = 0) => x.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }), day = () => v.r * 1440 * v.m / 1000, all = () => day() * v.d, big = (x) => f(x, x < 10 ? 1 : 0), txt = (k) => k === 'l' ? big(all()) : f(v[k], k === 'm' ? 2 : 0), few = (x) => x === 1 ? '' : 's';
+  let at = 'l', tell;
+  const why = { r: () => ['drops a minute', `Listen and count. At this pace ${f(v.r * 1440)} fall in a day and a night.`], m: () => ['millilitres in a drop', `Twenty drops to a millilitre is the old rule of thumb, so one is 0.05. A wide, slow tap lets go of larger ones.`], d: () => [`day${few(v.d)} until it is mended`, `Every day adds ${f(day(), 1)} litres. Nobody hears it, so it is often a long time.`],
+    l: () => { const b = Math.floor(all() / 150); return ['litres down the drain', `${v.r} drops × 1,440 minutes × ${f(v.m, 2)} ml is ${f(day(), 2)} litres a day, times ${v.d}. ${b ? `That fills a bath of 150 litres ${b === 1 ? 'once' : `${b} times`}` : 'Not yet a bath of 150 litres'}.`]; } };
+  const put = (roll) => {
+    const t = txt(at), old = [...n.querySelectorAll('i')].map((e) => e.textContent).join(''); n.style.setProperty('--l', [...t].reduce((a, c) => a + (/[.,]/.test(c) ? .5 : 1), .15) + (t.length < 3 ? .5 : 0));
+    n.innerHTML = '<span class="drop"></span>' + [...t].map((c) => `<i>${c}</i>`).join('');
+    if (roll && !calm.matches) [...n.querySelectorAll('i')].forEach((e, i) => e.animate([{ transform: 'translateY(38%) scale(.7)', opacity: 0, filter: 'blur(14px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 460, delay: i * 34, easing: 'cubic-bezier(.2,1.2,.4,1)', fill: 'backwards' }));
+    else if (!calm.matches) [...n.querySelectorAll('i')].forEach((e, i) => old.at(i - t.length) !== t[i] && e.animate([{ transform: 'translateY(-7%)' }, { transform: 'none' }], 160));
+    n.classList.toggle('drip', at === 'r'); n.style.setProperty('--t', `${60 / v.r}s`);
+    const [a, b] = why[at](); $('h3').textContent = a; $('.y p').textContent = b; r.hidden = at === 'l'; if (at !== 'l') { [r.min, r.max, r.step] = R[at]; r.value = v[at]; r.style.setProperty('--p', `calc(${(v[at] - r.min) / (r.max - r.min)}*(100% - 32px) + 16px)`); r.setAttribute('aria-label', a); r.setAttribute('aria-valuetext', `${txt(at)} ${a}, ${big(all())} litres in all`); }
+    s.querySelectorAll('.s button').forEach((x) => { const k = x.dataset.k; x.textContent = txt(k); x.setAttribute('aria-pressed', k === at); x.setAttribute('aria-label', `${txt(k)}, where it comes from`); }); $('.s span').textContent = `day${few(v.d)}`;
+  };
+  s.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; at = b.dataset.k; put(true); $('.sr').textContent = `${txt(at)} ${$('h3').textContent}. ${$('.y p').textContent}`; });
+  r.addEventListener('input', () => { v[at] = +r.value; put(); clearTimeout(tell); tell = setTimeout(() => { $('.sr').textContent = `${big(all())} litres in ${v.d} day${few(v.d)}`; }, 500); });
+  put();
+}
+</script>
