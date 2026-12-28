@@ -99,7 +99,7 @@ struct H10Demo: View {
             }
             .padding(.bottom, 24).animation(calm ? nil : .smooth(duration: 0.35), value: filter.on)
         }
-        .ignoresSafeArea(edges: .top).background(Color(.systemBackground)).navigationTitle("Walks").toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
+        .ignoresSafeArea(edges: .top).background(Color(.systemBackground)).toolbarVisibility(.hidden, for: .tabBar)
         .sheet(isPresented: $sheet) { FilterSheet(filter: $filter, items: H10Walk.all, noun: "walks").tint(Color(red: 0.05, green: 0.50, blue: 0.56)) }
     }
 
@@ -127,9 +127,9 @@ nonisolated struct H10Walk: Identifiable, Sendable {
         FilterChoice(id: "tea", name: "Tea on the way", symbol: "cup.and.saucer") { $0.has.contains("tea") }, FilterChoice(id: "swim", name: "A place to swim", symbol: "figure.pool.swim") { $0.has.contains("swim") }
     ]
     static let all = [
-        H10Walk(id: "The arch and back", minutes: 45, x: 0.52, y: 0.33, has: ["dogs", "swim"]), H10Walk(id: "Upper cliff path", minutes: 110, x: 0.24, y: 0.42, has: ["dogs", "round"]), H10Walk(id: "Steps to the shingle", minutes: 25, x: 0.60, y: 0.55, has: ["swim"]),
-        H10Walk(id: "Sheep field round", minutes: 50, x: 0.14, y: 0.55, has: ["round", "pram"]), H10Walk(id: "To the old kiln", minutes: 75, x: 0.33, y: 0.60, has: ["dogs", "round", "tea"]), H10Walk(id: "Long beach", minutes: 95, x: 0.74, y: 0.68, has: ["dogs", "swim", "tea"]),
-        H10Walk(id: "The headland", minutes: 65, x: 0.40, y: 0.28, has: ["round"]), H10Walk(id: "Farm track", minutes: 40, x: 0.10, y: 0.70, has: ["dogs", "pram", "tea"]), H10Walk(id: "Coastguard's row", minutes: 35, x: 0.45, y: 0.72, has: ["round", "pram", "tea"]),
-        H10Walk(id: "The far cove", minutes: 150, x: 0.86, y: 0.76, has: ["swim"]), H10Walk(id: "Ridge at sunset", minutes: 80, x: 0.22, y: 0.30, has: ["dogs"]), H10Walk(id: "Meadow loop", minutes: 55, x: 0.30, y: 0.74, has: ["dogs", "round", "pram"])
+        H10Walk(id: "The arch and back", minutes: 45, x: 0.60, y: 0.39, has: ["dogs", "swim"]), H10Walk(id: "Upper cliff path", minutes: 110, x: 0.24, y: 0.42, has: ["dogs", "round"]), H10Walk(id: "Steps to the shingle", minutes: 25, x: 0.43, y: 0.52, has: ["swim"]),
+        H10Walk(id: "Sheep field round", minutes: 50, x: 0.14, y: 0.55, has: ["round", "pram"]), H10Walk(id: "To the old kiln", minutes: 75, x: 0.33, y: 0.60, has: ["dogs", "round", "tea"]), H10Walk(id: "Long beach", minutes: 95, x: 0.55, y: 0.68, has: ["dogs", "swim", "tea"]),
+        H10Walk(id: "The headland", minutes: 65, x: 0.10, y: 0.29, has: ["round"]), H10Walk(id: "Farm track", minutes: 40, x: 0.10, y: 0.70, has: ["dogs", "pram", "tea"]), H10Walk(id: "Coastguard's row", minutes: 35, x: 0.42, y: 0.77, has: ["round", "pram", "tea"]),
+        H10Walk(id: "The far cove", minutes: 150, x: 0.72, y: 0.77, has: ["swim"]), H10Walk(id: "Ridge at sunset", minutes: 80, x: 0.22, y: 0.30, has: ["dogs"]), H10Walk(id: "Meadow loop", minutes: 55, x: 0.30, y: 0.74, has: ["dogs", "round", "pram"])
     ]
 }

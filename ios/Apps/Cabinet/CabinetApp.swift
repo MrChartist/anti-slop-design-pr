@@ -6,7 +6,7 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             Group { if Launch.screen?.hasPrefix("dark") == true || Launch.screen == "lit" || (!seen && Launch.screen == nil) { DarkView { withAnimation(.smooth) { seen = true } } } else { Tabs() } }
-                .environment(shelf).tint(Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.96, green: 0.84, blue: 0.62, alpha: 1) : UIColor(red: 0.42, green: 0.16, blue: 0.13, alpha: 1) }))
+                .environment(shelf).tint(Color.dayNight((0.42, 0.16, 0.13), (0.96, 0.84, 0.62)))
         }
     }
 }

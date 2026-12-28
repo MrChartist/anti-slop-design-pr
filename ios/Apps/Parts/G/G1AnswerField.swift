@@ -93,7 +93,7 @@ struct G1Demo: View {
                 AnswerField("Number on the bow", text: $number, help: "Two letters and four figures", verdict: numberAnswer).textInputAutocapitalization(.characters).autocorrectionDisabled()
                 AnswerField("Length in metres", text: $long, help: "Measure with the rudder on", opens: Ask.state == "typing").keyboardType(.decimalPad)
                 AnswerField("Berth", text: $berth, help: "The harbour office chooses this one").disabled(true)
-                Button(asked ? "Asked. The office answers by noon" : "Ask for the berth") { asked = true }.buttonStyle(.glassProminent).controlSize(.large).disabled(!ready || asked).padding(.top, 6)
+                Button(asked ? "Asked. The office answers by noon" : "Ask for the berth") { asked = true }.buttonStyle(.glassProminent).tint(Color(red: 0.0, green: 0.38, blue: 0.5)).controlSize(.large).disabled(!ready || asked).padding(.top, 6)
             }
             .padding(24)
         }

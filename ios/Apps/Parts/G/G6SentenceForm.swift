@@ -96,7 +96,7 @@ struct G6Demo: View {
                 if at == nil {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(sent ? "This was a sample. Nobody was asked, and nothing left your phone." : "Read it once more. Press any part to change it.").font(.title3).fixedSize(horizontal: false, vertical: true)
-                        if !sent { Button { sent = true; UserDefaults.standard.removeObject(forKey: "G6.answers") } label: { Text("Ask for it").font(.headline).frame(maxWidth: .infinity, minHeight: 34) }.buttonStyle(.glassProminent).controlSize(.large) }
+                        if !sent { Button { sent = true; UserDefaults.standard.removeObject(forKey: "G6.answers") } label: { Text("Ask for it").font(.headline).frame(maxWidth: .infinity, minHeight: 34) }.buttonStyle(.glassProminent).tint(Color(red: 0.62, green: 0.05, blue: 0.2)).controlSize(.large) }
                     }
                     .transition(.opacity)
                 }

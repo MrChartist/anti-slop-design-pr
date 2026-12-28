@@ -2,7 +2,7 @@
 # Builds the apps straight with the Swift compiler (seconds, not the ten minutes xcodebuild needs) and photographs every screen listed in app.json on a simulated iPhone.
 # shoot.sh OUT [App | App:2/3 …]      App:2/3 takes only the second third of that app's pictures. READ_ONLY=1 stops after compiling.
 # Screens open with the launch argument -screen <id>. The real Xcode project is built by the job "xcode" in .github/workflows/ios.yml.
-set -o pipefail; cd "$(dirname "$0")"; OUT="$1"; shift; mkdir -p "$OUT"; UNITS="${*:-$(ls Apps)}"; T=$SECONDS; BAD=0; SAID=$(mktemp -d); SDK=$(xcrun -sdk iphonesimulator --show-sdk-path); B="$PWD/.build"; mkdir -p "$B"
+set -o pipefail; cd "$(dirname "$0")"; OUT="$1"; shift; mkdir -p "$OUT"; UNITS="${*:-$(ls Apps)}"; T=$SECONDS; BAD=0; SAID=$(mktemp -d); SDK=$(xcrun -sdk iphonesimulator --show-sdk-path); export SDKROOT="$SDK"; B="$PWD/.build"; mkdir -p "$B"
 FLAGS=(-sdk "$SDK" -swift-version 6 -default-isolation MainActor -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -target "$(uname -m)-apple-ios26.0-simulator" -Onone -parse-as-library)
 swift_in() { find "$@" -name '*.swift' 2>/dev/null; }
 make_app() { local A=$1 D="$B/$1.app"; rm -rf "$D"; mkdir -p "$D" "$B/$A.tmp"
@@ -22,7 +22,7 @@ P
   [ ! -d "$D/PlugIns" ] || codesign -s - --force "$D"/PlugIns/*.appex >/dev/null 2>&1; codesign -s - --force "$D" >/dev/null 2>&1; }
 # A symbol name that does not exist leaves an empty place and no error, so every name is looked up
 grep -rhoE '(systemImage|systemName|systemImageName|symbol|icon): "[a-z0-9.]+"' Apps Shared Widgets --include='*.swift' 2>/dev/null | sed 's/.*"\(.*\)"/\1/' | sort -u > "$SAID/.names"; printf 'import AppKit\nwhile let n = readLine() { if NSImage(systemSymbolName: n, accessibilityDescription: nil) == nil { print("NO SYMBOL error: \\(n)") } }\n' > "$SAID/look.swift"
-xcrun swiftc -o "$SAID/look" "$SAID/look.swift" 2>/dev/null && "$SAID/look" < "$SAID/.names" &
+SDKROOT=$(xcrun -sdk macosx --show-sdk-path) xcrun swiftc -o "$SAID/look" "$SAID/look.swift" 2>/dev/null && "$SAID/look" < "$SAID/.names" &
 APPS=$(for X in $UNITS; do echo "${X%%:*}"; done | sort -u)
 for A in $APPS; do while [ "$(jobs -rp | wc -l)" -ge 2 ]; do sleep 0.3; done; make_app "$A" & done; wait
 for A in $APPS; do echo "$A: $([ -e "$SAID/$A.bad" ] && echo WRONG || echo right)"; grep -hE '(error|warning):' "$SAID/$A" | sed "s#$PWD/##" | sort -u | head -80; [ -e "$SAID/$A.bad" ] && { BAD=1; tail -3 "$SAID/$A" | cut -c1-300; }; done

@@ -17,7 +17,7 @@ import SwiftUI
 
 nonisolated extension Color {
     /// The blue-green just behind the breaking wave.
-    static let tide = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.45, green: 0.80, blue: 0.84, alpha: 1) : UIColor(red: 0.00, green: 0.38, blue: 0.45, alpha: 1) })
+    static let tide = Color.dayNight((0.00, 0.38, 0.45), (0.45, 0.80, 0.84))
 }
 
 struct Tabs: View {

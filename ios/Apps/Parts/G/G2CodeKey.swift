@@ -90,13 +90,13 @@ nonisolated struct CutKey: Shape {
     func path(in room: CGRect) -> Path {
         let w: Double = room.width, h: Double = room.height, top: Double = h * 0.27, low: Double = h * 0.73, from: Double = w * CutKey.start, to: Double = w * (1 - CutKey.tip)
         let n = max(1, cuts.deep.count), step: Double = (to - from) / Double(n)
-        var key = Path(); key.move(to: CGPoint(x: h * 0.86, y: top)); key.addLine(to: CGPoint(x: from, y: top))
+        var key = Path(); key.move(to: CGPoint(x: h * 0.944, y: top)); key.addLine(to: CGPoint(x: from, y: top))
         for (i, d) in cuts.deep.enumerated() {
             let x: Double = from + step * Double(i), y: Double = top + d * h * 0.36
             key.addLine(to: CGPoint(x: x + step * 0.06, y: top)); key.addLine(to: CGPoint(x: x + step * 0.32, y: y)); key.addLine(to: CGPoint(x: x + step * 0.68, y: y)); key.addLine(to: CGPoint(x: x + step * 0.94, y: top))
         }
-        key.addLine(to: CGPoint(x: to, y: top)); key.addLine(to: CGPoint(x: w, y: h * 0.52)); key.addLine(to: CGPoint(x: to, y: low)); key.addLine(to: CGPoint(x: h * 0.86, y: low))
-        key.addArc(center: CGPoint(x: h / 2, y: h / 2), radius: h / 2, startAngle: .degrees(33), endAngle: .degrees(327), clockwise: false); key.closeSubpath()
+        key.addLine(to: CGPoint(x: to, y: top)); key.addLine(to: CGPoint(x: w, y: h * 0.52)); key.addLine(to: CGPoint(x: to, y: low)); key.addLine(to: CGPoint(x: h * 0.944, y: low))
+        key.addArc(center: CGPoint(x: h / 2, y: h / 2), radius: h / 2, startAngle: .degrees(27.4), endAngle: .degrees(332.6), clockwise: false); key.closeSubpath()
         key.addEllipse(in: CGRect(x: h * 0.16, y: h * 0.36, width: h * 0.28, height: h * 0.28))
         return key
     }

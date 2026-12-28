@@ -29,7 +29,7 @@ struct SleepRing: View {
                 knob("moon.zzz.fill", from, r, middle).accessibilityLabel("Asleep").accessibilityValue(SleepRing.clock(from)).accessibilityAdjustableAction { way in from = SleepRing.round(from + (way == .increment ? 15 : -15)) }
                 knob("alarm.fill", to, r, middle).accessibilityLabel("Awake").accessibilityValue(SleepRing.clock(to)).accessibilityAdjustableAction { way in to = SleepRing.round(to + (way == .increment ? 15 : -15)) }
             }
-            .contentShape(Circle().inset(by: -8)).gesture(DragGesture(minimumDistance: 0).onChanged { pull($0, middle, r) }.onEnded { _ in held = nil })
+            .contentShape(Circle().inset(by: -8)).highPriorityGesture(DragGesture(minimumDistance: 0).onChanged { pull($0, middle, r) }.onEnded { _ in held = nil })
         }
         .aspectRatio(1, contentMode: .fit).sensoryFeedback(.selection, trigger: from).sensoryFeedback(.selection, trigger: to)
     }

@@ -16,7 +16,7 @@ struct SoftKey: ButtonStyle {
 }
 
 /// The colour a panel must have for the keys to look cut from the same piece.
-nonisolated extension ShapeStyle where Self == Color { static var softPanel: Color { Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.145, green: 0.165, blue: 0.180, alpha: 1) : UIColor(red: 0.815, green: 0.845, blue: 0.860, alpha: 1) }) } }
+nonisolated extension ShapeStyle where Self == Color { static var softPanel: Color { Color.dayNight((0.815, 0.845, 0.860), (0.145, 0.165, 0.180)) } }
 
 private struct SoftKeyCap<Label: View>: View {
     let label: Label, down: Bool, lit: Bool, light: Color, size: Double

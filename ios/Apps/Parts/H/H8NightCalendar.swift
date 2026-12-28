@@ -123,7 +123,7 @@ struct H8Demo: View {
     private let taken: Set<Date>
 
     init() {
-        let start = Calendar.current.dateInterval(of: .month, for: currentTime() + 28 * 86400)?.start ?? currentTime()
+        let start = Calendar.current.dateInterval(of: .month, for: currentTime() + 32 * 86400)?.start ?? currentTime()
         func day(_ n: Int) -> Date { Calendar.current.date(byAdding: .day, value: n - 1, to: start) ?? start }
         taken = Set([3, 4, 14, 15, 16, 17, 18, 26, 27].map(day)); _boat = State(initialValue: day(19))
         _from = State(initialValue: day(Ask.state == "taken" ? 12 : 19)); _to = State(initialValue: Ask.state == "taken" || Ask.state == "start" ? nil : day(22)); sample = day(14)

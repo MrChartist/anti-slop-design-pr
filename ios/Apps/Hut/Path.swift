@@ -65,4 +65,4 @@ nonisolated struct Stay: Identifiable, Hashable, Codable {
 
 nonisolated func walk(_ minutes: Double) -> String { let m = Int((minutes / 5).rounded()) * 5; return m < 60 ? "\(m) minutes" : m % 60 == 0 ? "\(m / 60) \(m == 60 ? "hour" : "hours")" : "\(m / 60) h \(m % 60) min" }
 
-extension Color { nonisolated static let pine = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.60, green: 0.83, blue: 0.68, alpha: 1) : UIColor(red: 0.08, green: 0.30, blue: 0.21, alpha: 1) }) }
+extension Color { nonisolated static let pine = Color.dayNight((0.08, 0.30, 0.21), (0.60, 0.83, 0.68)) }

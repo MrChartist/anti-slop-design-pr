@@ -17,8 +17,11 @@ import SwiftUI
     }
     func late() { state.late += 4; state.comes += 240; send() }
     func arrive() { state.here = true; send() }
-    func end() { let r = ride, s = state; ride = nil; going = false; Task { await r?.end(ActivityContent(state: s, staleDate: nil), dismissalPolicy: .after(.now + 60)) } }
-    private func send() { let r = ride, s = state; Task { await r?.update(ActivityContent(state: s, staleDate: s.comes + 120)) } }
+    func end() { let id = ride?.id, s = state; ride = nil; going = false; Task { await Self.tell(id, s, last: true) } }
+    private func send() { let id = ride?.id, s = state; Task { await Self.tell(id, s, last: false) } }
+    private nonisolated static func tell(_ id: String?, _ s: BusRide.ContentState, last: Bool) async {
+        for one in Activity<BusRide>.activities where one.id == id { if last { await one.end(ActivityContent(state: s, staleDate: nil), dismissalPolicy: .after(.now + 60)) } else { await one.update(ActivityContent(state: s, staleDate: s.comes + 120)) } }
+    }
 }
 
 struct I3Demo: View {

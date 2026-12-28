@@ -109,7 +109,7 @@ struct G7Demo: View {
             if picture != nil {
                 ToolbarItem(placement: .bottomBar) { Menu("Other picture", systemImage: "photo.on.rectangle") { sources } }
                 ToolbarSpacer(.flexible, placement: .bottomBar)
-                ToolbarItem(placement: .bottomBar) { Button(hung ? "Take it down" : "Hang it up") { withAnimation(.bouncy) { hung.toggle() } }.buttonStyle(.glassProminent) }
+                ToolbarItem(placement: .bottomBar) { Button(hung ? "Take it down" : "Hang it up") { withAnimation(.bouncy) { hung.toggle() } }.buttonStyle(.glassProminent).tint(Color(red: 0.66, green: 0.12, blue: 0.08)) }
             }
         }
         .toolbar(.hidden, for: .tabBar).sensoryFeedback(.impact, trigger: hung)

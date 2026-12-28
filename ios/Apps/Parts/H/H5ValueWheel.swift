@@ -62,7 +62,7 @@ struct H5Demo: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(one ? "How many loaves?" : "Dough for tomorrow").font(.largeTitle.bold()).tracking(-0.6).fixedSize(horizontal: false, vertical: true)
-            Text(one ? "\(loaves * 500) g of flour and \(loaves * 340) g of water. It fits in \(loaves > 3 ? "two bowls" : "one bowl")." : joined ? "\(Int((part * 100).rounded())) parts of water to 100 of flour. Turn one, the other follows." : "Now each turns alone. It would be \(Int((Double(water) / Double(flour) * 100).rounded())) parts of water.").font(.title3).monospacedDigit().fixedSize(horizontal: false, vertical: true)
+            Text(second).font(.title3).monospacedDigit().fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 12)
             if one { ValueWheel("Loaves", value: $loaves, of: Array(1...12), unit: "loaves").background { band }.frame(maxWidth: .infinity) } else {
                 HStack(spacing: 0) { Text("Flour, g").frame(maxWidth: .infinity); Text("Water, g").frame(maxWidth: .infinity) }.font(.headline).accessibilityHidden(true)
@@ -78,6 +78,12 @@ struct H5Demo: View {
         .foregroundStyle(.white).tint(.white).padding(24).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background { ZStack { Color.black.overlay { Photo("bread.webp").scaledToFill() }.clipped(); Color.black.opacity(0.64) }.ignoresSafeArea() }.environment(\.colorScheme, .dark).sensoryFeedback(.impact(weight: .medium), trigger: joined).toolbar(.hidden, for: .tabBar)
         .toolbar { Menu("What to choose", systemImage: "scalemass") { Picker("What to choose", selection: $one) { Text("Flour and water").tag(false); Text("Loaves").tag(true) } } }
+    }
+
+    private var second: String {
+        if one { return "\(loaves * 500) g of flour and \(loaves * 340) g of water. It fits in \(loaves > 3 ? "two bowls" : "one bowl")." }
+        let now = joined ? part : Double(water) / Double(flour), wet = Int((now * 100).rounded())
+        return joined ? "\(wet) parts of water to 100 of flour. Turn one, the other follows." : "Now each turns alone. It would be \(wet) parts of water."
     }
 
     /// One piece of glass under both figures while they are joined, two when not.

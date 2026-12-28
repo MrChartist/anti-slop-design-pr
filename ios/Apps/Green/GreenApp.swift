@@ -72,7 +72,7 @@ struct TodayView: View {
     private func rest(_ now: Date) -> some View {
         let next = garden.plants.min { $0.due(now) < $1.due(now) }
         return ZStack(alignment: .bottomLeading) {
-            Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.07, green: 0.11, blue: 0.07, alpha: 1) : UIColor(red: 0.86, green: 0.91, blue: 0.78, alpha: 1) }).ignoresSafeArea()
+            Color.dayNight((0.86, 0.91, 0.78), (0.07, 0.11, 0.07)).ignoresSafeArea()
             Vine(given: garden.plants.flatMap(\.given), now: now).padding(.bottom, 190)
             VStack(alignment: .leading, spacing: 8) {
                 Text("Nobody needs\nanything today").font(.system(size: big, weight: .bold)).tracking(-0.8).tightLines().fixedSize(horizontal: false, vertical: true)

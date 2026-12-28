@@ -154,7 +154,7 @@ struct G4Demo: View {
                 }
                 CardFields(number: $number, until: $until, code: $code)
                 Text("This is a sample. Nothing is charged, kept or sent, so please do not type a real card. 4242 4242 4242 4242 is a number for trying.").font(.subheadline).fixedSize(horizontal: false, vertical: true)
-                Button { paid = true } label: { Text(paid ? "Sample done, nothing was charged" : "Pay for two").font(.headline).frame(maxWidth: .infinity, minHeight: 34) }.buttonStyle(.glassProminent).controlSize(.large).disabled(!ready || paid)
+                Button { paid = true } label: { Text(paid ? "Sample done, nothing was charged" : "Pay for two").font(.headline).frame(maxWidth: .infinity, minHeight: 34) }.buttonStyle(.glassProminent).tint(Color(red: 0.68, green: 0.17, blue: 0.09)).controlSize(.large).disabled(!ready || paid)
             }
             .padding(24)
         }

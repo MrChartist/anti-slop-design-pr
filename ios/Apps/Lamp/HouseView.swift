@@ -27,7 +27,7 @@ struct HouseView: View {
                 scenes
             }
             .padding(.bottom, 8)
-            .background(Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.055, green: 0.06, blue: 0.075, alpha: 1) : UIColor(red: 0.92, green: 0.92, blue: 0.90, alpha: 1) }))
+            .background(Color.dayNight((0.92, 0.92, 0.90), (0.055, 0.06, 0.075)))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("Who is home", systemImage: "person.2") { sheet = .people } }
                 ToolbarItem(placement: .topBarTrailing) { Button("Add a lamp", systemImage: "plus") { sheet = .add } }
@@ -36,7 +36,7 @@ struct HouseView: View {
             .sheet(item: $open) { RoomView(room: $0) }
             .sheet(item: $sheet) { which in if which == .people { PeopleView() } else { AddView() } }
         }
-        .tint(Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 0.80, blue: 0.48, alpha: 1) : UIColor(red: 0.52, green: 0.29, blue: 0.02, alpha: 1) }))
+        .tint(Color.dayNight((0.52, 0.29, 0.02), (1, 0.80, 0.48)))
         .sensoryFeedback(.impact(weight: .light), trigger: home.lamps.map(\.on))
         .onAppear(perform: start)
     }

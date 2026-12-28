@@ -81,5 +81,5 @@ struct B6Demo: View {
     }
 }
 
-nonisolated private enum B6Ink { static let brown = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.97, green: 0.68, blue: 0.36, alpha: 1) : UIColor(red: 0.55, green: 0.24, blue: 0.05, alpha: 1) }) }
+nonisolated private enum B6Ink { static let brown = Color.dayNight((0.55, 0.24, 0.05), (0.97, 0.68, 0.36)) }
 nonisolated private struct B6Bake: Identifiable { let id: String, price: Double, most: Int; var count: Int }

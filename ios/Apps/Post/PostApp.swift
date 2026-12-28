@@ -2,7 +2,7 @@ import SwiftUI
 
 @main struct PostApp: App {
     @State private var desk = Desk()
-    var body: some SwiftUI.Scene { WindowGroup { DeskView().environment(desk).tint(Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.96, green: 0.86, blue: 0.72, alpha: 1) : UIColor(red: 0.13, green: 0.22, blue: 0.17, alpha: 1) })) } }
+    var body: some SwiftUI.Scene { WindowGroup { DeskView().environment(desk).tint(Color.dayNight((0.13, 0.22, 0.17), (0.96, 0.86, 0.72))) } }
 }
 
 /// The desk, with whatever the post has brought lying on it.

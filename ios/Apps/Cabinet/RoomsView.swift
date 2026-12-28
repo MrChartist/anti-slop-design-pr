@@ -58,6 +58,6 @@ struct Standing: View {
 }
 
 nonisolated extension Color {
-    static let wall = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.075, green: 0.070, blue: 0.066, alpha: 1) : UIColor(red: 0.905, green: 0.890, blue: 0.862, alpha: 1) })
-    static let wallEdge = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.17, green: 0.158, blue: 0.147, alpha: 1) : UIColor(red: 0.78, green: 0.755, blue: 0.715, alpha: 1) })
+    static let wall = Color.dayNight((0.905, 0.890, 0.862), (0.075, 0.070, 0.066))
+    static let wallEdge = Color.dayNight((0.78, 0.755, 0.715), (0.17, 0.158, 0.147))
 }

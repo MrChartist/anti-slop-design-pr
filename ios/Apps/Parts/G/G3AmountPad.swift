@@ -105,7 +105,7 @@ struct G3Demo: View {
         .animation(calm ? nil : .snappy, value: typed).animation(calm ? nil : .smooth, value: done)
         .padding(.horizontal, 24).padding(.bottom, 8).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background { ZStack { dark ? Color(red: 0.13, green: 0.11, blue: 0.08) : Color(red: 0.93, green: 0.92, blue: 0.90); PurseGround(left: left, of: purse, colour: dark ? Color(red: 0.42, green: 0.31, blue: 0.02) : Color(red: 1, green: 0.80, blue: 0.16)) }.ignoresSafeArea() }
-        .tint(dark ? Color(red: 0.80, green: 0.62, blue: 0.10) : Color(red: 0.16, green: 0.13, blue: 0.08))
+        .tint(dark ? Color(red: 0.55, green: 0.40, blue: 0.02) : Color(red: 0.16, green: 0.13, blue: 0.08))
         .sensoryFeedback(.warning, trigger: much) { $1 }.sensoryFeedback(.success, trigger: done) { $1 }.toolbar(.hidden, for: .tabBar)
     }
     private func money(_ x: Double) -> String { x.formatted(.currency(code: "EUR")) }

@@ -40,7 +40,7 @@ nonisolated struct Plant: Identifiable, Hashable, Codable {
     func water(_ p: Plant) { if let i = plants.firstIndex(where: { $0.id == p.id }) { plants[i].given.append(currentTime()) } }
 }
 
-extension Color { nonisolated static let leaf = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.66, green: 0.86, blue: 0.50, alpha: 1) : UIColor(red: 0.13, green: 0.35, blue: 0.14, alpha: 1) }) }
+extension Color { nonisolated static let leaf = Color.dayNight((0.13, 0.35, 0.14), (0.66, 0.86, 0.50)) }
 
 /// The plant's picture, its own or one that was taken.
 struct Portrait: View {

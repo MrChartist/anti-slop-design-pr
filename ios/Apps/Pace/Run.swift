@@ -56,5 +56,5 @@ nonisolated func km(_ m: Double) -> String { (m / 1000).formatted(.number.precis
 
 nonisolated extension Color {
     static let clay = Color(red: 0.70, green: 0.24, blue: 0.16), grass = Color(red: 0.055, green: 0.20, blue: 0.155)
-    static let clayText = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 0.56, blue: 0.44, alpha: 1) : UIColor(red: 0.66, green: 0.21, blue: 0.13, alpha: 1) })
+    static let clayText = Color.dayNight((0.66, 0.21, 0.13), (1, 0.56, 0.44))
 }

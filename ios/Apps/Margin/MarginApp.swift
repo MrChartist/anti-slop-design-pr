@@ -2,7 +2,7 @@ import SwiftUI
 
 @main struct MarginApp: App {
     @State private var library = Library()
-    var body: some Scene { WindowGroup { ShelfView().environment(library).tint(Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 1, green: 0.68, blue: 0.54, alpha: 1) : UIColor(red: 0.66, green: 0.15, blue: 0.10, alpha: 1) })) } }
+    var body: some Scene { WindowGroup { ShelfView().environment(library).tint(Color.dayNight((0.66, 0.15, 0.10), (1, 0.68, 0.54))) } }
 }
 
 struct ShelfView: View {

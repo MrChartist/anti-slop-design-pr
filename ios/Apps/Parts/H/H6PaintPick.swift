@@ -125,7 +125,7 @@ nonisolated struct PictureColours {
 
 /// A front door that needs new paint.
 struct H6Demo: View {
-    enum Way: String, CaseIterable { case chart = "Chart", photo = "Photograph", few = "Six" }
+    nonisolated enum Way: String, CaseIterable { case chart = "Chart", photo = "Photograph", few = "Six" }
     @State private var way: Way = Ask.state == "photo" ? .photo : Ask.state == "six" ? .few : .chart
     @State private var tone = Ask.state == "photo" ? PaintTone(r: 0.80, g: 0.16, b: 0.09) : PaintChart.chips[31]
     @State private var six: [PaintTone] = []

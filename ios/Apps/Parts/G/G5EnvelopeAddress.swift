@@ -120,7 +120,7 @@ struct G5Demo: View {
                     .rotationEffect(.degrees(sent ? -2 : 0))
                 if sent { Text("A sample. No seeds were ordered and no address was kept.").font(.body) } else {
                     if to.street.isEmpty || byHand { Button(byHand ? "Look it up instead" : "It is not on any map") { withAnimation { byHand.toggle() } }.font(.body.weight(.semibold)).frame(minHeight: 44) }
-                    if ready { Button { withAnimation(.bouncy) { sent = true } } label: { Text("Send three packets").font(.headline).frame(maxWidth: .infinity, minHeight: 34) }.buttonStyle(.glassProminent).controlSize(.large) }
+                    if ready { Button { withAnimation(.bouncy) { sent = true } } label: { Text("Send three packets").font(.headline).frame(maxWidth: .infinity, minHeight: 34) }.buttonStyle(.glassProminent).tint(Color(red: 0.07, green: 0.27, blue: 0.58)).controlSize(.large) }
                 }
             }
             .padding(24)

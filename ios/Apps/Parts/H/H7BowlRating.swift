@@ -18,19 +18,19 @@ struct BowlRating: View {
     var body: some View {
         GeometryReader { room in
             BowlArt(value: value ?? 0, kick: kick, fine: true).contentShape(.rect)
-                .gesture(DragGesture(minimumDistance: 4).onChanged { finger in
-                    if from == nil { from = value ?? 0 }
-                    let wish: Double = (from ?? 0) + finger.translation.height / (room.size.height * 0.62) * 5; set(wish)
-                }.onEnded { _ in from = nil })
+                .highPriorityGesture(DragGesture(minimumDistance: 4).onChanged { pull($0.translation.height / (room.size.height * 0.62)) }.onEnded { _ in from = nil })
         }
         .aspectRatio(1.62, contentMode: .fit).animation(calm ? nil : .smooth(duration: 0.3), value: value)
-        .sensoryFeedback(trigger: value) { _, now in now == 5 ? .success : .impact(weight: .light, intensity: 0.7) }
-        .accessibilityElement().accessibilityLabel("How it was").accessibilityValue(value.map { "\(BowlRating.spoken($0)) of 5. \(says[min(says.count - 1, Int($0 * 2))])" } ?? "Not answered").accessibilityAdjustableAction { way in set((value ?? 0) + (way == .increment ? 0.5 : -0.5)) }
+        .onChange(of: value) { if !calm { withAnimation(.linear(duration: 0.8)) { kick += 1 } } }
+        .sensoryFeedback(.impact(weight: .light, intensity: 0.7), trigger: value).sensoryFeedback(.success, trigger: (value ?? 0) >= 5) { $1 }
+        .accessibilityElement().accessibilityLabel("How it was").accessibilityValue(heard).accessibilityAdjustableAction { way in let by: Double = way == .increment ? 0.5 : -0.5; set((value ?? 0) + by) }
     }
 
+    private var heard: String { if let value { "\(BowlRating.spoken(value)) of 5. \(says[min(says.count - 1, Int(value * 2))])" } else { "Not answered" } }
+    private func pull(_ far: Double) { if from == nil { from = value ?? 0 }; set((from ?? 0) + far * 5) }
     private func set(_ wish: Double) {
         let next = min(5, max(0, (wish * 2).rounded() / 2)); guard next != value else { return }
-        value = next; if !calm { withAnimation(.linear(duration: 0.8)) { kick += 1 } }
+        value = next
     }
     static func spoken(_ v: Double) -> String { v == 0.5 ? "a half" : v == v.rounded() ? "\(Int(v))" : "\(Int(v)) and a half" }
 }

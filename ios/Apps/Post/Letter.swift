@@ -46,6 +46,6 @@ nonisolated struct Pal: Identifiable, Hashable { let id: String; let place: Stri
 }
 
 nonisolated extension Color {
-    static let desk = Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.085, green: 0.125, blue: 0.11, alpha: 1) : UIColor(red: 0.72, green: 0.78, blue: 0.71, alpha: 1) })
+    static let desk = Color.dayNight((0.72, 0.78, 0.71), (0.085, 0.125, 0.11))
     static let seal = Color(red: 0.70, green: 0.15, blue: 0.12)
 }
