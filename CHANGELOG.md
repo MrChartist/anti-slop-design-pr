@@ -28,6 +28,7 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 - `fix` mends what has only one right answer, and shows every line before it writes
 - Start pages in sixteen languages, and how to use the parts in twenty-six frameworks
 - `checkup` fills in and sends every form, and says when the answer opens where nobody is looking, or when a price loses its name on the phone
+- A form that is not connected yet says so when it is pressed, not in a box above it. Our kit used to ask for that box, and three blind judges marked our dog-grooming page down for it: it looks broken before anybody has begun.
 - `checkup` says when a page tells people their message was sent although nothing left it, and when a panel that stays beside the text runs on over the next part. Both stood on pages of ours that every check had passed; readers found them
 - `checkup` says when the links at the top of a page are gone on the phone and no button opens them. An outside reader found that on two pages of ours that every check had passed
 - `checkup` no longer takes a small or a large dog for a text size, misses a send button that stands beside its form, or blames a second label for one choice

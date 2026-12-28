@@ -81,7 +81,8 @@ export function planText(p) {
 const FLOOR = `Always: text at 4.5:1 or better, targets of 44px, a visible keyboard ring, labels on fields, no sideways scrolling at 320px, and still when reduced motion is asked for.
 Use the tokens for every colour, size, space and corner. Class names start with the section's own name, so sections never touch each other.
 Invent no fact, name, quote or number. Something missing? Leave it out and say so.
-A form with no address to send to never says “sent” or “thank you, we have it”. It says on the page that it is not connected yet, and gives what does work: the number, the address, a copy of what they wrote.
+A form with no address to send to never says “sent” or “thank you, we have it”. The answer to the press says so and gives what does work: the number, the address, a copy of what they wrote. No box above the form saying it is switched off: that looks broken to a customer before they begin. What the owner still has to decide or connect goes in your report to them, never on the page as “to confirm”.
+Words and pictures agree: the thing named under a picture is the thing in it.
 No page of boxes: nothing gets a border, a panel or a thin rule only to hold or separate it. What opens, opens where it is. And professional: every shape made of data can be read off exactly, few colours with one meaning each, still until something changes.
 What stays while people scroll stays only beside its own subject: put both in a box of their own.`;
 

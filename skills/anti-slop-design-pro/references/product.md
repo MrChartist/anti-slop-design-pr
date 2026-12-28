@@ -24,6 +24,7 @@ Ask what decision this screen serves, then put the thing that changes the decisi
 
 ## Forms
 
+- Not connected yet? The answer to the press says so and gives the number, the address, a copy of what they wrote. Never “sent”, and never a box above the form saying it is switched off. “To confirm” notes go to the owner, not onto the page.
 - Label above, always visible. Help below. Placeholder only for format, never as the label.
 - One column. Order by what people know first. Ask for less.
 - Right `type`, `inputmode` and `autocomplete`. Inputs at 16px on phones or iOS zooms.
