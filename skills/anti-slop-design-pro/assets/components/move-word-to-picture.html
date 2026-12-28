@@ -1,0 +1,60 @@
+<!--
+id: move-word-to-picture
+title: A letter of the headline opens and becomes the page
+use: a chapter, a place or a product whose name has a tall straight letter near its end, and one upright thing in the picture to put behind it
+not: a name with only round letters, or a picture whose subject lies flat
+motion: the last letter is already the photograph; it grows to the top and the foot, then widens and pushes the rest of the word out of the way. A spring of about half a second, or the hand's own speed. Without motion it is simply open
+keys: the button opens it, the round button or Escape shuts it; focus follows
+picture: place-10.webp; say in the script where its upright thing stands (AT)
+-->
+<style>
+.c-move-word-to-picture{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-move-word-to-picture :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-move-word-to-picture p{margin:0}.c-move-word-to-picture [hidden]{display:none!important}
+.c-move-word-to-picture :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-move-word-to-picture .go{display:inline-grid;place-items:center;box-sizing:border-box;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;color:var(--go-ink,#fff);background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--go,#000);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 -2px 4px rgb(0 0 0/.2),0 16px 26px -14px rgb(0 0 0/.6);transition:scale .35s var(--spring)}.c-move-word-to-picture .go:active{scale:.96}
+.c-move-word-to-picture .orb{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:pointer;transition:scale .35s var(--spring)}.c-move-word-to-picture .orb:active{scale:.94}.c-move-word-to-picture .orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-move-word-to-picture{height:40rem;color:oklch(from var(--accent) .25 .06 150);background:linear-gradient(oklch(from var(--accent) .95 .06 112),oklch(from var(--accent) .88 .105 118));--go:oklch(from var(--accent) .27 .07 150);touch-action:pan-y}
+.c-move-word-to-picture h2{position:absolute;left:0;top:45%;translate:0 -54%;font-size:clamp(10.4rem,46cqi,33rem);font-weight:650;line-height:1;letter-spacing:-.035em;white-space:nowrap;will-change:transform}
+.c-move-word-to-picture h2 i{display:inline-block}
+.c-move-word-to-picture.set h2 b{color:#0000}.c-move-word-to-picture h2 b{font-weight:inherit}
+.c-move-word-to-picture .photo{position:absolute;inset:0;z-index:1;visibility:hidden;will-change:clip-path}.c-move-word-to-picture.set .photo{visibility:visible}
+.c-move-word-to-picture .photo img{width:100%;height:100%;object-fit:cover;object-position:var(--px,78%) 0}
+.c-move-word-to-picture .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#0000 46%,rgb(0 0 0/.62));opacity:var(--o,0)}
+.c-move-word-to-picture .grab{all:unset;position:absolute;z-index:2;cursor:grab;touch-action:pan-y}.c-move-word-to-picture.open .grab{display:none}
+.c-move-word-to-picture .first{position:absolute;left:clamp(22px,4cqi,44px);right:clamp(22px,4cqi,44px);bottom:clamp(22px,3.4cqi,36px);display:flex;align-items:end;gap:20px 28px;transition:opacity .25s}.c-move-word-to-picture .first p{max-width:19rem}.c-move-word-to-picture.open .first{opacity:0;visibility:hidden}
+.c-move-word-to-picture .then{position:absolute;z-index:3;inset:auto clamp(22px,4cqi,44px) clamp(22px,3.4cqi,36px);display:grid;gap:14px;color:#fff;visibility:hidden}.c-move-word-to-picture.open .then{visibility:visible}
+.c-move-word-to-picture .then h3{font-size:clamp(2.7rem,8cqi,5.6rem);line-height:.98;max-width:9em}.c-move-word-to-picture .then p{max-width:25rem}
+.c-move-word-to-picture .then>*{opacity:0;transform:translateY(22px)}.c-move-word-to-picture.open .then>*{opacity:1;transform:none;transition:opacity .5s .32s,transform .7s .32s var(--ease-out)}.c-move-word-to-picture.open .then>p{transition-delay:.42s}
+.c-move-word-to-picture .orb{position:absolute;z-index:4;right:clamp(14px,2.4cqi,26px);top:clamp(14px,2.4cqi,26px);opacity:0;visibility:hidden}.c-move-word-to-picture.open .orb{opacity:1;visibility:visible;transition:opacity .3s .4s,scale .35s var(--spring)}.c-move-word-to-picture .orb:focus-visible{outline-color:#fff}
+@container (max-width:40rem){.c-move-word-to-picture h2{top:41%;font-size:53cqi}.c-move-word-to-picture .first{display:grid;justify-items:start}}
+@media (prefers-reduced-motion:reduce){.c-move-word-to-picture *{transition:none!important}}
+</style>
+<section class="c-move-word-to-picture" aria-label="Fall, a walk to the water">
+  <h2 aria-label="Fall">Fal<b>l</b><i></i></h2>
+  <div class="photo"><img src="pictures/place-10.webp" alt="A tall waterfall drops off a green cliff under a pink evening sky, with a river winding away over the plain" draggable="false"></div>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="first"><button type="button" class="go">Open the last letter</button><p>Forty minutes from the car park, and you hear it for the last ten.</p></div>
+  <div class="then" role="group" aria-label="The walk"><h3 tabindex="-1">Bring a coat.</h3><p>The spray reaches the path long before you do. Go in the evening: the buses have left and the sun comes in from the side.</p></div>
+  <button type="button" class="orb" aria-label="Back into the letter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</section>
+<script type="module">
+const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
+const AT = .787, SIZE = [1280, 860]; // where the water stands across the picture, and the picture's own size
+for (const s of document.querySelectorAll('.c-move-word-to-picture')) {
+  const $ = (q) => s.querySelector(q), h = $('h2'), last = $('b'), photo = $('.photo'), grab = $('.grab'), go = $('.go'), orb = $('.orb'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, pen = document.createElement('canvas').getContext('2d');
+  let W, H, a, o = 0, v = 0, to = 0, held;
+  const ease = (x) => (x = Math.max(0, Math.min(1, x))) * x * (3 - 2 * x);
+  /* The letter as it is really drawn, not the space it stands in */
+  const measure = () => { h.style.transform = ''; const r = s.getBoundingClientRect(), f = getComputedStyle(h); W = r.width; H = r.height; pen.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; const m = pen.measureText('l'), b = last.getBoundingClientRect(), base = $('h2 i').getBoundingClientRect().bottom - r.top, left = b.left - r.left - m.actualBoundingBoxLeft, one = pen.measureText('I'), wide = Math.min(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, one.actualBoundingBoxLeft + one.actualBoundingBoxRight);
+    const k = Math.max(W / SIZE[0], H / SIZE[1]), pw = SIZE[0] * k, end = W < 640 ? W * .86 : Math.min(W * AT, W - 90), px = Math.max(0, Math.min(1, pw - W < 1 ? .5 : (pw * AT - end) / (pw - W))), x = (W - pw) * px + pw * AT; s.style.setProperty('--px', `${px * 100}%`);
+    a = { move: x - left - wide / 2, l: x - wide / 2, r: W - x - wide / 2, t: base - m.actualBoundingBoxAscent, b: H - base - m.actualBoundingBoxDescent, w: wide }; s.classList.add('set'); draw(); };
+  const draw = () => { const y = 1 - ease(o / .52), x = 1 - ease((o - .2) / .8), over = Math.max(0, o - 1) * 30, l = a.l * x; photo.style.clipPath = `inset(${a.t * y}px ${a.r * x}px ${a.b * y}px ${l}px round ${Math.min(24, (1 - x) * 260) * Math.min(1, x * 5)}px)`; h.style.transform = `translateX(${a.move - (a.l - l) - over}px)`; s.style.setProperty('--o', ease((o - .3) / .7)); if (o < .05) grab.style.cssText = `left:${a.l - 22}px;width:${a.w + 44}px;top:${a.t}px;bottom:${a.b}px`; };
+  const run = steps((dt) => { v += ((to - o) * 74 - v * 16) * dt; o += v * dt; if (Math.abs(to - o) + Math.abs(v) < .0006) { o = to; v = 0; return false; } return true; }, draw);
+  const send = (n, focus = true) => { const was = s.classList.contains('open'); to = n; s.classList.toggle('open', !!n); if (calm) { o = n; draw(); } else run(); if (focus && was !== !!n) (n ? $('.then h3') : go).focus({ preventScroll: true }); };
+  grab.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); grab.setPointerCapture(e.pointerId); run.stop(); held = { x: e.clientX, far: 0, last: o, t: e.timeStamp }; v = 0; });
+  grab.addEventListener('pointermove', (e) => { if (!held) return; held.far = Math.max(held.far, Math.abs(e.clientX - held.x)); o = Math.min(1, held.far / (W * .55)); const d = Math.max(1, e.timeStamp - held.t); v = v * .5 + (o - held.last) / d * 500; held.last = o; held.t = e.timeStamp; draw(); });
+  for (const n of ['pointerup', 'pointercancel']) grab.addEventListener(n, () => { if (!held) return; const tap = held.far < 5; held = null; send(tap || o + v * .15 > .32 ? 1 : 0); });
+  go.addEventListener('click', () => send(1)); orb.addEventListener('click', () => send(0)); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && to) { e.stopPropagation(); send(0); } });
+  measure(); new ResizeObserver(measure).observe(s); document.fonts?.ready.then(measure);
+}
+</script>

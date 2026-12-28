@@ -1,0 +1,59 @@
+<!--
+id: move-shared-photo
+title: The small picture in the list grows into the page, and goes home again
+use: a short list of places, rooms or works, each with one good photograph
+not: items without a picture of their own, or more than about seven
+motion: the picture itself travels from its line and grows on a spring, the other lines step aside, and the words come last. It can be turned round halfway, and pulled down by hand to put it back. Without motion it changes at once
+keys: each line is a button; focus goes to the title, Escape puts the picture back and returns focus to its line
+picture: room-3, room-5, room-2, room-6; one file for the small and the large
+-->
+<style>
+.c-move-shared-photo{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-move-shared-photo :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-move-shared-photo p{margin:0}.c-move-shared-photo [hidden]{display:none!important}
+.c-move-shared-photo :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-move-shared-photo .go{display:inline-grid;place-items:center;box-sizing:border-box;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;color:var(--go-ink,#fff);background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--go,#000);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 -2px 4px rgb(0 0 0/.2),0 16px 26px -14px rgb(0 0 0/.6);transition:scale .35s var(--spring)}.c-move-shared-photo .go:active{scale:.96}
+.c-move-shared-photo .orb{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:pointer;transition:scale .35s var(--spring)}.c-move-shared-photo .orb:active{scale:.94}.c-move-shared-photo .orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-move-shared-photo{height:42rem;color:oklch(from var(--accent) .28 .05 40);background:linear-gradient(170deg,oklch(from var(--accent) .945 .022 60),oklch(from var(--accent) .87 .04 48));--go:#fff;--go-ink:#000}
+.c-move-shared-photo ul{display:grid;grid-auto-rows:1fr;height:100%;margin:0;padding:clamp(10px,2cqi,20px) clamp(20px,4cqi,44px);box-sizing:border-box;list-style:none}
+.c-move-shared-photo li{display:grid}.c-move-shared-photo li+li{border-top:1px solid color-mix(in srgb,currentColor 18%,#0000)}
+.c-move-shared-photo li button{all:unset;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-move-shared-photo li button:focus-visible{outline:3px solid currentColor;outline-offset:-4px;border-radius:var(--r-s)}
+.c-move-shared-photo li b{display:block;font:var(--display-weight) clamp(2.6rem,7.6cqi,5.2rem)/1.02 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch);transition:translate .5s var(--ease-out)}.c-move-shared-photo li small{display:block;margin-top:8px;font-size:1rem}
+.c-move-shared-photo li i{display:block;width:clamp(7.2rem,20cqi,12.5rem);aspect-ratio:4/3;max-height:8.8rem}
+@media (hover:hover){.c-move-shared-photo li button:hover b{translate:.14em 0}}
+.c-move-shared-photo figure{position:absolute;z-index:2;margin:0;overflow:hidden;border-radius:22px;corner-shape:var(--corner);box-shadow:0 1px 2px rgb(0 0 0/.2),0 18px 26px -16px rgb(0 0 0/.55);pointer-events:none;background:#000;will-change:left,top,width,height}
+.c-move-shared-photo figure img{display:block;width:100%;height:100%;object-fit:cover}.c-move-shared-photo figure.top{z-index:5;pointer-events:auto;cursor:grab;touch-action:none}.c-move-shared-photo figure.top:active{cursor:grabbing}
+.c-move-shared-photo figure::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.18),#0000 30% 42%,rgb(0 0 0/.74));opacity:var(--p,0)}
+.c-move-shared-photo .words{position:absolute;z-index:6;inset:auto clamp(24px,4.4cqi,50px) clamp(24px,4.4cqi,46px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px 30px;color:#fff;visibility:hidden;pointer-events:none}.c-move-shared-photo .words :is(a,button){pointer-events:auto}
+.c-move-shared-photo .words h3{grid-column:1/-1;font-size:clamp(3rem,12cqi,8rem);line-height:.94;letter-spacing:-.045em}.c-move-shared-photo .words h3:focus{outline:0}.c-move-shared-photo .words p{max-width:27rem}
+.c-move-shared-photo .words>*{opacity:0;transform:translateY(26px)}.c-move-shared-photo.read .words{visibility:visible}.c-move-shared-photo.read .words>*{opacity:1;transform:none;transition:opacity .45s,transform .7s var(--ease-out)}.c-move-shared-photo.read .words p{transition-delay:.07s}.c-move-shared-photo.read .words .go{transition-delay:.13s}
+.c-move-shared-photo .orb{position:absolute;z-index:6;right:clamp(22px,3cqi,32px);top:clamp(22px,3cqi,32px);opacity:0;visibility:hidden}.c-move-shared-photo.read .orb{opacity:1;visibility:visible;transition:opacity .3s,scale .35s var(--spring)}.c-move-shared-photo .orb:focus-visible,.c-move-shared-photo .go:focus-visible{outline-color:#fff}
+@container (max-width:40rem){.c-move-shared-photo .words{grid-template-columns:1fr}.c-move-shared-photo .words .go{justify-self:start}}
+@media (prefers-reduced-motion:reduce){.c-move-shared-photo *{transition:none!important}}
+</style>
+<section class="c-move-shared-photo" aria-label="Four places to sleep"><ul></ul>
+  <div class="words"><h3 tabindex="-1"></h3><p></p><a class="go" href="#/room"></a></div>
+  <button type="button" class="orb" aria-label="Back to the four"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+</section>
+<script type="module">
+const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
+const ROOMS = [['Timber', 'Two people, €120', 'pictures/room-3.webp', 'A bed in a timber room with two lamps lit and a woven hanging on the wall', 'Two lamps, thick walls and a bed as wide as it is long. You hear rain here and not much else.', '50% 62%', 'Sleep in Timber'], ['Shelter', 'Outdoors, €40', 'pictures/room-5.webp', 'A dark wooden shelter with a bench, open to the grass and the evening sea', 'Three walls and a bench; the fourth wall is the sea. Bring the warm sleeping bag.', '50% 50%', 'Sleep in Shelter'], ['Linen', 'One person, €85', 'pictures/room-2.webp', 'A low wooden armchair with a cushion beside a window with thin white curtains', 'The small one with the good chair. Morning comes in through the curtains and does not knock.', '60% 50%', 'Sleep in Linen'], ['Corner', 'With a desk, €140', 'pictures/room-6.webp', 'A desk with a screen by corner windows, high over a city in evening sun', 'For the night before the big day. A desk, two windows, and a city that is up as late as you are.', '50% 50%', 'Sleep in Corner']];
+for (const s of document.querySelectorAll('.c-move-shared-photo')) {
+  const $ = (q) => s.querySelector(q), ul = $('ul'), orb = $('.orb'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = -1, p = 0, v = 0, to = 0, held, home = [], dx = 0, dy = 0;
+  ul.innerHTML = ROOMS.map(([n, m]) => `<li><button type="button"><span><b>${n}</b><small>${m}</small></span><i></i></button></li>`).join('');
+  const rows = [...ul.children], figs = ROOMS.map(([, , src, alt, , pos]) => { const f = document.createElement('figure'); f.innerHTML = `<img src="${src}" alt="${alt}" draggable="false" style="object-position:${pos}">`; ul.after(f); return f; });
+  const box = (f, x, y, w, h, r) => { f.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;--p:${f.style.getPropertyValue('--p') || 0}`; };
+  const draw = () => { const W = s.clientWidth, H = s.clientHeight; figs.forEach((f, i) => { const [x, y, w, h] = home[i]; if (i !== at) { const k = at < 0 ? 0 : Math.max(0, Math.min(1, p)); box(f, x, y + (i < at ? -1 : 1) * k * 90, w, h, 22); f.style.opacity = 1 - k; return; } const m = 10, q = p; box(f, x + (m - x) * q + dx, y + (m - y) * q + dy, w + (W - 2 * m - w) * q, h + (H - 2 * m - h) * q, 22 + 14 * q); f.style.setProperty('--p', Math.max(0, Math.min(1, q))); }); rows.forEach((r, i) => { const k = at < 0 ? 0 : Math.max(0, Math.min(1, p * 1.5)); r.style.opacity = 1 - k; r.style.transform = i === at ? '' : `translateY(${(i < at ? -1 : 1) * k * 60}px)`; }); };
+  const place = () => { const o = s.getBoundingClientRect(); rows.forEach((r) => { r.style.transform = ''; }); home = rows.map((r) => { const b = r.querySelector('i').getBoundingClientRect(); return [b.left - o.left, b.top - o.top, b.width, b.height]; }); draw(); };
+  const read = (on) => { if (s.classList.contains('read') === on) return; s.classList.toggle('read', on); if (on) $('.words h3').focus({ preventScroll: true }); };
+  const done = () => { if (!to && at >= 0) { figs[at].classList.remove('top'); at = -1; draw(); } };
+  const run = steps((dt) => { v += ((to - p) * 150 - v * 19.5) * dt; p += v * dt; if (!held) { dx *= 1 - 11 * dt; dy *= 1 - 11 * dt; } if (Math.abs(to - p) + Math.abs(v) + Math.abs(dx) + Math.abs(dy) < .002) { p = to; v = dx = dy = 0; return false; } return true; }, () => { draw(); if (to && p > .72) read(true); if (!to && p === 0) done(); });
+  const open = (i) => { if (at >= 0 && at !== i) { figs[at].classList.remove('top'); p = 0; } at = i; to = 1; figs[i].classList.add('top'); const [n, , , , w, , a] = ROOMS[i]; $('h3').textContent = n; $('.words p').textContent = w; $('.go').textContent = a; ul.inert = true; if (calm) { p = 1; draw(); read(true); } else run(); };
+  const shut = () => { if (at < 0 || !to) return; to = 0; const i = at; s.classList.remove('read'); ul.inert = false; rows[i].firstChild.focus({ preventScroll: true }); if (calm) { p = dx = dy = 0; draw(); done(); } else run(); };
+  rows.forEach((r, i) => r.firstChild.addEventListener('click', () => open(i))); orb.addEventListener('click', shut); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && to) { e.stopPropagation(); shut(); } });
+  figs.forEach((f) => { f.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); f.setPointerCapture(e.pointerId); run.stop(); held = { x: e.clientX, y: e.clientY, t: e.timeStamp, l: e.clientY, s: 0 }; });
+    f.addEventListener('pointermove', (e) => { if (!held) return; const y = Math.max(0, e.clientY - held.y); held.s = held.s * .5 + (e.clientY - held.l) / Math.max(1, e.timeStamp - held.t) * .5; held.l = e.clientY; held.t = e.timeStamp; p = 1 - Math.min(.55, y / 760); const [x0, y0, w0] = home[at], W = s.clientWidth, fx = (held.x - s.getBoundingClientRect().left) / W; dx = e.clientX - held.x + (1 - p) * ((10 - x0) + (W - 20 - w0) * fx) * (y ? 1 : 0); dy = y * .8 + (1 - p) * (10 - y0); s.classList.toggle('read', y < 40); draw(); });
+    for (const n of ['pointerup', 'pointercancel']) f.addEventListener(n, () => { if (!held) return; const go = p < .84 || held.s > .55; held = null; v = 0; if (go) shut(); else run(); }); });
+  place(); new ResizeObserver(place).observe(s); document.fonts?.ready.then(place);
+}
+</script>

@@ -1,0 +1,59 @@
+<!--
+id: hero-word-window
+title: Frosted glass, and one polished word you look through
+use: a word somebody would put on a door or a window, and a business that makes it: lettering, glass, a name for a house
+not: a grey picture, or more than nine letters
+motion: the picture behind drifts slowly and leans after the pointer, so the letters show another piece of it all the time. A button holds it still; without motion it stands still
+keys: one field for your own word, a button that holds the picture, one action
+picture: city-1.webp; anything with lights and strong colour
+-->
+<style>
+.c-hero-word-window{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-word-window :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-hero-word-window p{margin:0}.c-hero-word-window [hidden]{display:none!important}
+.c-hero-word-window :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-hero-word-window header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-word-window nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-word-window header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-word-window nav a:nth-child(n+3){display:none}}
+.c-hero-word-window .go{display:inline-grid;place-items:center;box-sizing:border-box;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;color:var(--go-ink,#fff);background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--go,#000);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 -2px 4px rgb(0 0 0/.2),0 16px 26px -14px rgb(0 0 0/.6);transition:scale .35s var(--spring)}.c-hero-word-window .go:active{scale:.96}
+.c-hero-word-window .orb{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:pointer;transition:scale .35s var(--spring)}.c-hero-word-window .orb:active{scale:.94}.c-hero-word-window .orb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-hero-word-window{--x:0;--y:0;color:#fff;background:oklch(from var(--accent) .3 .05 250);--go:#fff;--go-ink:#000}
+.c-hero-word-window .far{position:absolute;inset:0;z-index:-2;overflow:hidden}.c-hero-word-window .far img{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;object-position:50% 62%;filter:blur(20px) saturate(1.75) brightness(1.5);transform:translate(calc(var(--x)*2.4%),calc(var(--y)*2.4%))}
+/* the skin of the frosted pane: a milky light from above and a fine grain */
+.c-hero-word-window .far::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% -10%,rgb(255 255 255/.42),#0000),linear-gradient(rgb(255 255 255/.4),rgb(255 255 255/.24))}
+.c-hero-word-window h2{position:absolute;inset:0;z-index:-1;font-size:var(--f,18rem);line-height:1}
+.c-hero-word-window h2 span{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:3.2rem;font-weight:700;letter-spacing:-.04em;white-space:nowrap;user-select:none}
+.c-hero-word-window h2 :is(.pic,.rim){color:#0000;-webkit-text-fill-color:#0000;-webkit-background-clip:text;background-clip:text;background-size:auto 118%;background-repeat:no-repeat;background-position:calc(50% + var(--x)*12%) calc(62% + var(--y)*24%)}
+.c-hero-word-window h2 .rim{-webkit-text-stroke:.036em #0000;background-size:auto 156%;filter:brightness(2.1) saturate(1.5)}
+.c-hero-word-window h2 .pic{filter:brightness(1.35) saturate(1.3) contrast(1.06)}
+/* the polished edge: light where it looks up, dark where it looks down, and a shadow on the inside */
+.c-hero-word-window h2 .up{color:#fff;-webkit-text-stroke:.03em #fff;transform:translate(-.006em,-.008em)}.c-hero-word-window h2 .down{color:rgb(0 0 0/.5);transform:translate(.016em,.022em);filter:blur(.006em)}
+.c-hero-word-window .foot{position:absolute;inset:auto clamp(14px,2.6cqi,28px) clamp(14px,2.6cqi,28px);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 14px;padding:9px;border-radius:99px;color:var(--glass-ink);background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.04) 50%,rgb(255 255 255/.1)),rgb(0 0 0/.42);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.c-hero-word-window label{padding-left:22px;font-weight:600;white-space:nowrap}
+.c-hero-word-window .foot input{min-width:0;height:52px;box-sizing:border-box;padding:0 18px;border:0;border-radius:99px;color:#fff;caret-color:#fff;font:600 1.1875rem/1 var(--font-body);background:rgb(0 0 0/.4);box-shadow:inset 0 1px 3px rgb(0 0 0/.6),inset 0 0 0 .5px rgb(255 255 255/.2)}
+.c-hero-word-window .hush svg{width:22px;fill:currentColor;stroke:none}.c-hero-word-window .hush[aria-pressed=true] .a,.c-hero-word-window .hush:not([aria-pressed=true]) .b{display:none}.c-hero-word-window .hush{background:rgb(255 255 255/.14);-webkit-backdrop-filter:none;backdrop-filter:none}.c-hero-word-window .foot :focus-visible{outline-color:#fff}.c-hero-word-window .go{min-width:12.6rem}
+.c-hero-word-window header{color:oklch(from var(--accent) .2 .05 255)}
+@container (max-width:44rem){.c-hero-word-window h2 span{padding-bottom:10rem}.c-hero-word-window .foot{grid-template-columns:minmax(0,1fr) auto;border-radius:34px;padding:14px;gap:10px}.c-hero-word-window label{padding-left:8px;grid-column:1/-1}.c-hero-word-window .go{grid-column:1/-1}.c-hero-word-window .foot input{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.c-hero-word-window *{transition:none!important}}
+@media (forced-colors:active){.c-hero-word-window h2 .pic{color:CanvasText;-webkit-text-fill-color:CanvasText}.c-hero-word-window h2 :is(.rim,.up,.down){display:none}}
+</style>
+<section class="c-hero-word-window" aria-label="Plain Pane, lettering for glass"><div class="far"><img src="pictures/city-1.webp" alt="Through frosted glass: a city road at dusk with lines of light between dark towers"></div>
+  <header><b>Plain Pane</b><nav aria-label="Main"><a href="#/doors">Doors</a><a href="#/windows">Windows</a><a href="#/fitting">Fitting</a></nav></header>
+  <h2></h2>
+  <form class="foot"><label for="">On your door</label><input maxlength="9" autocomplete="off" spellcheck="false" value="Late"><button type="button" class="orb hush" aria-pressed="false" aria-label="Hold the picture still"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M8.6 5.4v13.200M15.4 5.4v13.200" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path class="b" d="M8.4 5.9v12.2c0 .8.8 1.3 1.5.9l9.8-6.1c.7-.4.7-1.4 0-1.8L9.900 5c-.7-.4-1.500.1-1.500.9z"/></svg></button><button class="go" type="submit"></button></form>
+</section>
+<script type="module">
+let set = 0; const LETTER = 14;
+for (const s of document.querySelectorAll('.c-hero-word-window')) {
+  const $ = (q) => s.querySelector(q), h = $('h2'), inp = $('input'), hush = $('.hush'), go = $('.go'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let still = calm, x = 0, y = 0, px = 0, py = 0, t = 0, last = 0, raf = 0, seen = false, kept;
+  inp.id = `hero-word-window-${set++}`; $('label').htmlFor = inp.id; if (calm) hush.hidden = true;
+  h.innerHTML = '<span class="down" aria-hidden="true"></span><span class="up" aria-hidden="true"></span><span class="rim" aria-hidden="true"></span><span class="pic"></span>'; const spans = [...h.children]; for (const e of spans.slice(2)) e.style.backgroundImage = "url('pictures/city-1.webp')";
+  /* As large as the screen allows, however long the word is */
+  const fit = () => { const pen = document.createElement('canvas').getContext('2d'), f = getComputedStyle(spans[0]); pen.font = `700 100px ${f.fontFamily}`; const w = pen.measureText(spans[0].textContent).width / 100 - .04 * spans[0].textContent.length; h.style.setProperty('--f', `${Math.min(s.clientWidth * .86 / Math.max(.5, w), s.clientHeight * .62).toFixed(1)}px`); };
+  const word = () => { const t = inp.value.trim() || 'Yours', n = [...t.replace(/\s/g, '')].length; spans.forEach((e) => { e.textContent = t; }); if (!inp.value.trim()) go.textContent = `€${LETTER} a letter`; else go.textContent = kept === t ? 'Kept. Measure it next' : `Cut ${n === 1 ? 'it' : `these ${n}`} for €${n * LETTER}`; fit(); };
+  const put = () => { s.style.setProperty('--x', (x + Math.sin(t * .23) * .9).toFixed(4)); s.style.setProperty('--y', (y + Math.sin(t * .31 + 1) * .5).toFixed(4)); };
+  const tick = (now) => { const dt = Math.min(.1, (now - last) / 1000); last = now; if (!still) t += dt; x += (px - x) * Math.min(1, dt * 4); y += (py - y) * Math.min(1, dt * 4); put(); raf = seen && (!still || Math.abs(px - x) + Math.abs(py - y) > .001) ? requestAnimationFrame(tick) : 0; }, wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  s.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || calm) return; const b = s.getBoundingClientRect(); px = ((e.clientX - b.left) / b.width - .5) * -1.6; py = ((e.clientY - b.top) / b.height - .5) * -1; wake(); });
+  hush.addEventListener('click', () => { still = !still; hush.ariaPressed = String(still); hush.ariaLabel = still ? 'Let the picture move' : 'Hold the picture still'; wake(); });
+  inp.addEventListener('input', word); $('form').addEventListener('submit', (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; } kept = t; word(); });
+  word(); put(); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!calm) wake(); }).observe(s);
+}
+</script>

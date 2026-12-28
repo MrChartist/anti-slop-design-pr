@@ -1,0 +1,43 @@
+<!--
+id: tiny-glass-tags
+title: Tags of clear glass, laid on the picture they describe
+use: naming what is in a photograph, a note or a product, a few words at a time
+not: tags that must be read against a very bright picture, or more than a dozen
+motion: a new tag comes out of the field and clears like breath from a window; the others make room on a spring. Without motion they are simply there
+keys: type and press Enter; Backspace in the empty field takes the last one; every tag is a button that takes itself away
+picture: place-21.webp
+-->
+<style>
+.c-tiny-glass-tags{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-tiny-glass-tags :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-tiny-glass-tags p{margin:0}.c-tiny-glass-tags [hidden]{display:none!important}
+.c-tiny-glass-tags :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-tiny-glass-tags{min-height:30rem;display:grid;color:var(--glass-ink);background:#000}.c-tiny-glass-tags>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 70%}.c-tiny-glass-tags::after{content:"";position:absolute;inset:0;z-index:-1;background:rgb(0 0 0/.12)}
+.c-tiny-glass-tags .set{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px;margin:clamp(18px,4cqi,44px) clamp(14px,4cqi,44px) 7.2rem;padding:0;list-style:none}
+.c-tiny-glass-tags .set button,.c-tiny-glass-tags form,.c-tiny-glass-tags .more button{border:0;border-radius:99px;color:inherit;background:linear-gradient(rgb(255 255 255/.24),rgb(255 255 255/.05) 46%,rgb(255 255 255/.14)),rgb(0 0 0/.2);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(11px) saturate(1.8) brightness(.78);backdrop-filter:blur(11px) saturate(1.8) brightness(.78)}
+.c-tiny-glass-tags .set button{display:flex;align-items:center;gap:10px;min-height:64px;padding:0 20px 3px 26px;font:var(--display-weight) clamp(1.5rem,3.6cqi,2.25rem)/1 var(--font-display);letter-spacing:-.03em;cursor:pointer;text-shadow:0 1px 8px rgb(0 0 0/.3)}.c-tiny-glass-tags svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.c-tiny-glass-tags .set svg{opacity:.75;margin-top:3px}
+.c-tiny-glass-tags .set button:active{scale:.96}@media (hover:hover){.c-tiny-glass-tags .set button:hover svg{opacity:1;rotate:90deg}.c-tiny-glass-tags .set svg{transition:rotate .35s var(--spring)}}
+.c-tiny-glass-tags .foot{position:absolute;inset:auto clamp(14px,2.6cqi,28px) clamp(14px,2.6cqi,28px);display:flex;align-items:center;gap:10px}
+.c-tiny-glass-tags form{display:grid;grid-template-columns:1fr auto;flex:0 1 20rem;min-width:14rem;padding:5px;min-height:60px;box-sizing:border-box}.c-tiny-glass-tags input{min-width:0;height:50px;padding:0 6px 0 20px;border:0;border-radius:99px;outline:0;color:#fff;background:none;font:600 1.125rem/1 var(--font-body)}.c-tiny-glass-tags input::placeholder{color:rgb(255 255 255/.86)}.c-tiny-glass-tags form:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.c-tiny-glass-tags form button{display:grid;place-items:center;width:50px;height:50px;padding:0;border:0;border-radius:50%;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.82));cursor:pointer}
+.c-tiny-glass-tags .more{display:flex;flex:1;min-width:0;gap:8px;overflow:hidden;padding:4px;margin:-4px;-webkit-mask:linear-gradient(90deg,#000 92%,#0000);mask:linear-gradient(90deg,#000 92%,#0000)}.c-tiny-glass-tags .more button{flex:none;min-height:48px;padding:0 18px;font:600 1.0625rem/1 var(--font-body);cursor:pointer;background:rgb(0 0 0/.56);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.42)}
+.c-tiny-glass-tags .hid{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (max-width:40rem){.c-tiny-glass-tags .foot{flex-direction:column-reverse;align-items:stretch}.c-tiny-glass-tags form{flex:none}.c-tiny-glass-tags .more{flex:none}.c-tiny-glass-tags .set{margin-bottom:10rem;gap:8px}.c-tiny-glass-tags .set button{min-height:54px;padding:0 15px 2px 20px}}
+@media (prefers-reduced-motion:reduce){.c-tiny-glass-tags *{transition:none!important}}
+</style>
+<section class="c-tiny-glass-tags" aria-label="Tags for one photograph"><img src="pictures/place-21.webp" alt="Tiled roofs and a wall with green shutters above green hills, under a pink evening sky">
+  <ul class="set"></ul>
+  <div class="foot"><form><input maxlength="18" autocomplete="off" aria-label="Another tag" placeholder="Name something you see"><button type="submit" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button></form><div class="more" role="group" aria-label="Suggestions"></div></div><p class="hid" role="status"></p>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-tiny-glass-tags')) {
+  const $ = (q) => s.querySelector(q), ul = $('.set'), inp = $('input'), more = $('.more'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let tags = ['evening', 'rooftops', 'green shutters', 'hills'], ideas = ['chimney', 'pink cloud', 'old tiles', 'far away', 'summer'];
+  /* Where each one was, then from there to where it is now */
+  const draw = (fresh) => { const was = new Map([...ul.children].map((l) => [l.dataset.t, l.getBoundingClientRect()])); for (const l of [...ul.children]) if (!tags.includes(l.dataset.t)) l.remove(); for (const t of tags) { let l = [...ul.children].find((x) => x.dataset.t === t); if (!l) { l = document.createElement('li'); l.dataset.t = t; const b = document.createElement('button'); b.type = 'button'; b.ariaLabel = `${t}, take it off`; b.append(t); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 7.500l9 9M16.500 7.500l-9 9"/></svg>'); l.append(b); ul.append(l); } }
+    more.innerHTML = ''; for (const t of ideas.filter((i) => !tags.includes(i))) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; more.append(b); }
+    if (calm) return; const from = inp.getBoundingClientRect(); for (const l of ul.children) { const a = was.get(l.dataset.t), b = l.getBoundingClientRect(); if (a) l.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: 620, easing: getComputedStyle(s).getPropertyValue('--spring') || 'ease-out' }); else if (fresh) l.animate([{ transform: `translate(${from.left - b.left}px,${from.top - b.top}px) scale(.7)`, opacity: 0, filter: 'blur(14px)' }, { opacity: 1, filter: 'blur(9px)', offset: .5 }, { transform: 'none', filter: 'none' }], { duration: 720, easing: 'cubic-bezier(.3,.9,.3,1)' }); } };
+  const say = (t) => { $('[role=status]').textContent = t; }, add = (t) => { t = t.trim().toLowerCase(); if (!t) return; if (tags.includes(t)) { say(`${t} is there already`); return; } if (tags.length > 9) { say('Ten is enough for one picture'); return; } tags.push(t); draw(true); say(`${t} added, ${tags.length} tags`); };
+  const drop = (t) => { const i = tags.indexOf(t); tags.splice(i, 1); draw(); say(`${t} taken off, ${tags.length} left`); (ul.children[Math.min(i, tags.length - 1)]?.firstChild || inp).focus({ preventScroll: true }); };
+  ul.addEventListener('click', (e) => { const l = e.target.closest('li'); if (l) drop(l.dataset.t); }); more.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { add(b.textContent); (more.firstChild || inp).focus({ preventScroll: true }); } });
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); add(inp.value); inp.value = ''; inp.focus({ preventScroll: true }); }); inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !inp.value && tags.length) { const t = tags.pop(); draw(); say(`${t} taken off`); } }); draw();
+}
+</script>

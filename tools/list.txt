@@ -317,6 +317,13 @@ Pages that pile up | five colours, glass counter | *hero-stack-scroll
 Wave you can pluck and hear | moved by pointer or keys, sound after a press | *hero-sound-wave
 Photographs that rearrange themselves | wall, one, loose | *hero-mosaic
 Magazine cover you can read and turn | three issues, stories in glass | *hero-magazine
+Place through one day | dawn, noon, evening, night | *hero-slider-time
+Glass ticket over the place | day, people, torn off, changed | *hero-glass-ticket
+Your own word cut clear in frosted glass | typed, picture held still, kept | *hero-word-window
+Two pictures, hold the one you want | hold, keys, even again | *hero-split-hold
+One object that turns in soft light | pointer, drag, keys, without WebGL | *hero-product-soft
+Map that answers how far it is | five places, anywhere, over the bridge | *hero-map-start
+Raised paper letters, the light follows | pointer, at rest | *hero-quiet-type
 ## AE. Headers | headers | Headers | The top of an inner page: where you are, what this is, and the one thing people come here to do. Not the bar, not the home page.
 Title across the edge of the picture | ink changes at the edge, true minutes to read | *head-article
 Picture that folds into a bar | full picture to glass bar, driven by scroll | *head-shrink
@@ -947,6 +954,15 @@ Headline on three strings | pluck by hand or key, sound if asked for | *move-ela
 Still life through the day | 06:00 to 20:00, shadow length read out | *move-shadow-day
 Crane sets the page down | coming down, standing, taken away | *move-crane-in
 Fridge words that snap together | push, snap, six suggestions, read out | *move-magnet-words
+Letter that opens into its picture | press, drag, back into the letter | *move-word-to-picture
+Small photo that grows into its page | open, pull down to go back | *move-shared-photo
+Large number whose digits roll | up, down, by slider | *move-number-odometer-soft
+Wall of pictures that makes room for the hand | near, kept, arrows | *move-magnet-grid
+Room that wakes with morning light | by itself, by hand, again | *move-light-sweep
+Picture in a clear block that tilts | pointer, drag, keys | *move-tilt-gloss
+Word that melts into the next | by itself, by press, stopped | *move-text-swap-melt
+One picture that turns out to be a wall | scroll out, fly into one, back | *move-scroll-zoom-out
+Spring to set and copy | stiffness, calm, copy as CSS | *move-spring-settle
 ## AC. Small things | small | Small things | The ones nobody notices until they are wrong.
 Face | picture, initials, status | *bit-face
 Badge and count | | *bit-count
@@ -965,6 +981,12 @@ Seal that breaks when changed | whole, who signed it, broken, mended | *tiny-wax
 Page corner to turn over | front, lifted, back | *tiny-page-corner
 Small number on beads | add, take, flick, type; 0 to 999 | *tiny-count-abacus
 Shortcuts as keys that go down | keep, drop, undo, closer | *tiny-key-caps
+Glass tags on a photograph | type, suggested, take off | *tiny-glass-tags
+Pile of faces that opens | closed, open, met | *tiny-avatars-hello
+Stars under one sliding finger | half steps, word and colour change, told | *tiny-rating-soft
+Large code that light runs through | copied, not allowed to copy | *tiny-copy-code
+Small living glass chips | battery, rain, bus, door; each opens | *tiny-living-chips
+Hint that magnifies the thing itself | point, finger, arrows, chosen | *tiny-tooltip-lens
 ## AD. Whole pages | pages | Whole pages | Parts put together, with one idea in charge.
 Home | | *page-home
 Product or app | | *page-app

@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**953 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**975 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -352,6 +352,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | H49 | Wave you can pluck and hear | moved by pointer or keys, sound after a press | finished | `hero-sound-wave` |
 | H50 | Photographs that rearrange themselves | wall, one, loose | finished | `hero-mosaic` |
 | H51 | Magazine cover you can read and turn | three issues, stories in glass | finished | `hero-magazine` |
+| H52 | Place through one day | dawn, noon, evening, night | finished | `hero-slider-time` |
+| H53 | Glass ticket over the place | day, people, torn off, changed | finished | `hero-glass-ticket` |
+| H54 | Your own word cut clear in frosted glass | typed, picture held still, kept | finished | `hero-word-window` |
+| H55 | Two pictures, hold the one you want | hold, keys, even again | finished | `hero-split-hold` |
+| H56 | One object that turns in soft light | pointer, drag, keys, without WebGL | finished | `hero-product-soft` |
+| H57 | Map that answers how far it is | five places, anywhere, over the bridge | finished | `hero-map-start` |
+| H58 | Raised paper letters, the light follows | pointer, at rest | finished | `hero-quiet-type` |
 
 ## AE. Headers
 
@@ -1065,6 +1072,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AB22 | Still life through the day | 06:00 to 20:00, shadow length read out | finished | `move-shadow-day` |
 | AB23 | Crane sets the page down | coming down, standing, taken away | finished | `move-crane-in` |
 | AB24 | Fridge words that snap together | push, snap, six suggestions, read out | finished | `move-magnet-words` |
+| AB25 | Letter that opens into its picture | press, drag, back into the letter | finished | `move-word-to-picture` |
+| AB26 | Small photo that grows into its page | open, pull down to go back | finished | `move-shared-photo` |
+| AB27 | Large number whose digits roll | up, down, by slider | finished | `move-number-odometer-soft` |
+| AB28 | Wall of pictures that makes room for the hand | near, kept, arrows | finished | `move-magnet-grid` |
+| AB29 | Room that wakes with morning light | by itself, by hand, again | finished | `move-light-sweep` |
+| AB30 | Picture in a clear block that tilts | pointer, drag, keys | finished | `move-tilt-gloss` |
+| AB31 | Word that melts into the next | by itself, by press, stopped | finished | `move-text-swap-melt` |
+| AB32 | One picture that turns out to be a wall | scroll out, fly into one, back | finished | `move-scroll-zoom-out` |
+| AB33 | Spring to set and copy | stiffness, calm, copy as CSS | finished | `move-spring-settle` |
 
 ## AC. Small things
 
@@ -1087,6 +1103,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AC15 | Page corner to turn over | front, lifted, back | finished | `tiny-page-corner` |
 | AC16 | Small number on beads | add, take, flick, type; 0 to 999 | finished | `tiny-count-abacus` |
 | AC17 | Shortcuts as keys that go down | keep, drop, undo, closer | finished | `tiny-key-caps` |
+| AC18 | Glass tags on a photograph | type, suggested, take off | finished | `tiny-glass-tags` |
+| AC19 | Pile of faces that opens | closed, open, met | finished | `tiny-avatars-hello` |
+| AC20 | Stars under one sliding finger | half steps, word and colour change, told | finished | `tiny-rating-soft` |
+| AC21 | Large code that light runs through | copied, not allowed to copy | finished | `tiny-copy-code` |
+| AC22 | Small living glass chips | battery, rain, bus, door; each opens | finished | `tiny-living-chips` |
+| AC23 | Hint that magnifies the thing itself | point, finger, arrows, chosen | finished | `tiny-tooltip-lens` |
 
 ## AD. Whole pages
 

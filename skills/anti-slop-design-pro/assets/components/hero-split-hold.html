@@ -1,0 +1,60 @@
+<!--
+id: hero-split-hold
+title: Two sides of one place; the one you hold grows
+use: a real choice between two good things: stay or go, hot or cold, tonight or tomorrow
+not: a choice where one side is only there to make the other look good
+motion: the seam leans to the hand, bulges while a side is held and pushes the other away; held long enough it stays, let go too soon and it swings back. Without motion one press is enough
+keys: Tab to a word, Enter opens that side, Escape goes back to half and half; then its action
+picture: room-3.webp and place-18.webp, one warm and one cold
+-->
+<style>
+.c-hero-split-hold{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:43rem;font:550 1.0625rem/1.42 var(--font-body)}
+.c-hero-split-hold :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-hero-split-hold p{margin:0}.c-hero-split-hold [hidden]{display:none!important}
+.c-hero-split-hold :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-hero-split-hold header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(10px,1.6cqi,18px) clamp(20px,3.6cqi,40px)}
+.c-hero-split-hold nav{display:flex;gap:clamp(18px,2.6cqi,34px)}.c-hero-split-hold header :is(a,b){display:grid;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap;border-radius:8px}@container (max-width:30rem){.c-hero-split-hold nav a:nth-child(n+3){display:none}}
+.c-hero-split-hold .go{display:inline-grid;place-items:center;box-sizing:border-box;min-height:52px;padding:0 26px;border:0;border-radius:min(var(--radius-control),99px);font:600 1.0625rem/1.2 var(--font-body);text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;color:var(--go-ink,#fff);background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--go,#000);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),inset 0 -2px 4px rgb(0 0 0/.2),0 16px 26px -14px rgb(0 0 0/.6);transition:scale .35s var(--spring)}.c-hero-split-hold .go:active{scale:.96}
+.c-hero-split-hold{height:44rem;color:#fff;background:#000;--go:#fff;--go-ink:#000;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-hero-split-hold .side{position:absolute;inset:0;overflow:hidden}.c-hero-split-hold .side>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:translate(var(--dx,0),var(--dy,0)) scale(1.06)}
+.c-hero-split-hold .side::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.62),#0000 26% 46%,rgb(0 0 0/.72));pointer-events:none}
+.c-hero-split-hold .stay>img{object-position:50% 88%}.c-hero-split-hold .go-out{z-index:2;filter:none}.c-hero-split-hold .go-out>img{object-position:50% 60%}
+.c-hero-split-hold .edge{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;fill:none;stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 0 14px rgb(0 0 0/.6))}
+.c-hero-split-hold .hold{all:unset;position:absolute;z-index:4;inset:0 auto 0 0;width:50%;cursor:pointer}.c-hero-split-hold .hold.b{inset:0 0 0 auto}.c-hero-split-hold .hold:focus-visible{outline:0}.c-hero-split-hold .hold:focus-visible+.words h2{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
+.c-hero-split-hold .words{position:absolute;z-index:5;bottom:clamp(22px,3.4cqi,38px);width:min(46cqi,32rem);display:grid;gap:12px;pointer-events:none;will-change:transform}.c-hero-split-hold .words.a{left:clamp(20px,3.6cqi,40px);justify-items:start}.c-hero-split-hold .words.b{right:clamp(20px,3.6cqi,40px);justify-items:end;text-align:right}
+.c-hero-split-hold h2{font-size:clamp(5rem,17.5cqi,13.5rem);line-height:.92;padding-bottom:.1em;letter-spacing:-.06em;transform-origin:0 100%;scale:var(--z,1);translate:0 calc(var(--mh,0px) - 34px);transition:translate .6s var(--ease-out)}.c-hero-split-hold .less h2{translate:0 var(--mh,0px)}.c-hero-split-hold .open h2{translate:none}.c-hero-split-hold .b h2{transform-origin:100% 100%}
+.c-hero-split-hold .more{display:grid;gap:18px;justify-items:inherit;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .2s,transform .5s var(--ease-out),visibility 0s .2s}.c-hero-split-hold .open .more{opacity:1;visibility:visible;transform:none;transition:opacity .35s .06s,transform .6s .06s var(--ease-out);pointer-events:auto}.c-hero-split-hold .more p{max-width:21rem}
+.c-hero-split-hold .hint{position:absolute;left:0;bottom:0;white-space:nowrap;transition:opacity .2s}.c-hero-split-hold .b .hint{left:auto;right:0}.c-hero-split-hold .open .hint,.c-hero-split-hold .less .hint{opacity:0}
+.c-hero-split-hold header{z-index:6;pointer-events:none}.c-hero-split-hold header>*{pointer-events:auto}
+@container (max-width:44rem){.c-hero-split-hold .hold{width:100%;height:50%;inset:0 0 auto}.c-hero-split-hold .hold.b{inset:auto 0 0}.c-hero-split-hold .words{width:auto}.c-hero-split-hold .words.a{bottom:auto;top:calc(var(--s,50%) - 24px);translate:0 -100%;right:20px}.c-hero-split-hold .words.b{bottom:26px;left:20px}.c-hero-split-hold h2{font-size:clamp(5rem,27cqi,10rem)}.c-hero-split-hold .side.stay::after{background:linear-gradient(rgb(0 0 0/.55),#0000 16%,rgb(0 0 0/.1) 30%,rgb(0 0 0/.55))}}
+@media (prefers-reduced-motion:reduce){.c-hero-split-hold *{transition:none!important}}
+</style>
+<section class="c-hero-split-hold" aria-label="Fir House in winter">
+  <div class="side stay"><img src="pictures/room-3.webp" alt="A timber bedroom with two lamps lit and a wide bed" draggable="false"></div><div class="side go-out"><img src="pictures/place-18.webp" alt="A snowed track between white fir trees" draggable="false"></div><svg class="edge" aria-hidden="true"><path/></svg>
+  <header><b>Fir House</b><nav aria-label="Main"><a href="#/rooms">Rooms</a><a href="#/snow">Snow today</a><a href="#/way">The way up</a></nav></header>
+  <button type="button" class="hold a" aria-expanded="false" aria-label="Stay"></button><div class="words a"><h2>Stay</h2><div class="more"><p>Two lamps, one door, nobody expecting you. Supper can come to the room.</p><a class="go" href="#/room">Keep the room, €120</a></div><span class="hint" aria-hidden="true">Hold this side</span></div>
+  <button type="button" class="hold b" aria-expanded="false" aria-label="Go"></button><div class="words b"><h2>Go</h2><div class="more"><p>The track begins behind the house and comes back to it. 6 km, and we lend the skis.</p><a class="go" href="#/skis">Put two pairs aside</a></div><span class="hint" aria-hidden="true">Or this one</span></div>
+</section>
+<script type="module">
+const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
+for (const s of document.querySelectorAll('.c-hero-split-hold')) {
+  const $ = (q) => s.querySelector(q), right = $('.go-out'), line = $('.edge path'), holds = [...s.querySelectorAll('.hold')], words = [...s.querySelectorAll('.words')], imgs = [...s.querySelectorAll('.side>img')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, tall, a = .5, v = 0, to = .5, b = 0, vb = 0, at = .5, held = -1, kept = -1, t0 = 0, lean = 0;
+  /* a: how much the first side has; b: how far the seam bulges, at the height of the hand */
+  const draw = () => { const L = tall ? H : W, M = tall ? W : H, x = a * L, k = b * L, y = at * M, p = tall ? `M0 ${x}C${y * .5} ${x} ${y * .55} ${x + k} ${y} ${x + k}S${y + (M - y) * .5} ${x} ${M} ${x}` : `M${x} 0C${x} ${y * .5} ${x + k} ${y * .55} ${x + k} ${y}S${x} ${y + (M - y) * .5} ${x} ${M}`; line.setAttribute('d', p); right.style.clipPath = `path("${p}${tall ? `V${H}H0Z` : `H${W}V0Z`}")`;
+    imgs[0].style.setProperty(tall ? '--dy' : '--dx', `${-(1 - a) * L * (tall ? .42 : .1)}px`); imgs[1].style.setProperty(tall ? '--dy' : '--dx', `${a * L * .5 * .55}px`); s.style.setProperty('--s', `${x}px`); words.forEach((w, i) => { const mine = i ? 1 - a : a, z = Math.max(tall ? .5 : .42, Math.min(1, .78 + (mine - .5) * (mine > .5 ? .7 : 1.15))); w.style.setProperty('--z', z.toFixed(3)); }); };
+  const run = steps((dt) => { if (held >= 0 && performance.now() - t0 > 130) { to = held ? Math.max(.14, to - dt * .62) : Math.min(.86, to + dt * .62); } const bt = held < 0 ? 0 : (held ? -1 : 1) * .055; v += ((to - a) * 90 - v * 13.5) * dt; a += v * dt; vb += ((bt - b) * 160 - vb * 12) * dt; b += vb * dt; if (held < 0 && Math.abs(to - a) + Math.abs(v) + Math.abs(b) + Math.abs(vb) < .0008) { a = to; v = b = vb = 0; return false; } return true; }, draw);
+  const settle = (i) => { kept = i; to = i < 0 ? .5 + lean : i ? .18 : .82; holds.forEach((h, n) => { h.ariaExpanded = String(n === i); }); words.forEach((w, n) => { w.classList.toggle('open', n === i); w.classList.toggle('less', i >= 0 && n !== i); }); if (calm) { a = to; b = 0; draw(); } else run(); };
+  const size = () => { W = s.clientWidth; H = s.clientHeight; tall = W < 704; imgs.forEach((m) => m.style.removeProperty(tall ? '--dx' : '--dy')); words.forEach((w) => w.style.setProperty('--mh', `${w.querySelector('.more').offsetHeight + 12}px`)); draw(); };
+  const along = (e) => { const r = s.getBoundingClientRect(); return tall ? (e.clientX - r.left) / W : (e.clientY - r.top) / H; }, side = (e) => { const r = s.getBoundingClientRect(); return +((tall ? (e.clientY - r.top) / H : (e.clientX - r.left) / W) > a); };
+  for (const h of holds) {
+    h.addEventListener('pointerdown', (e) => { if (e.button) return; if (calm) return; h.setPointerCapture(e.pointerId); held = side(e); at = Math.max(.2, Math.min(.8, along(e))); t0 = performance.now(); if (kept >= 0 && kept !== held) settle(-1); run(); });
+    h.addEventListener('pointermove', (e) => { if (held >= 0) at += (Math.max(.2, Math.min(.8, along(e))) - at) * .3; else if (e.pointerType === 'mouse' && kept < 0 && !calm) { lean = side(e) ? -.035 : .035; to = .5 + lean; run(); } });
+    for (const n of ['pointerup', 'pointercancel']) h.addEventListener(n, (e) => { if (held < 0) return; const i = held, mine = i ? 1 - to : to; held = -1; settle(n === 'pointerup' && mine > .66 ? i : kept === i ? i : -1); });
+    h.addEventListener('contextmenu', (e) => e.preventDefault());
+    /* a key, a screen reader's press, or any press when things stand still */
+    h.addEventListener('click', (e) => { if (calm && e.detail) { const i = side(e); settle(kept === i ? -1 : i); } else if (!e.detail) { const i = holds.indexOf(h); settle(kept === i ? -1 : i); } });
+  }
+  s.addEventListener('pointerleave', () => { lean = 0; if (held < 0 && kept < 0 && !calm) { to = .5; run(); } });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kept >= 0) { holds[kept].focus({ preventScroll: true }); settle(-1); } });
+  size(); new ResizeObserver(size).observe(s);
+}
+</script>

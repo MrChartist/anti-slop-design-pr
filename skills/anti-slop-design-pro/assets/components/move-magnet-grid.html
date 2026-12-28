@@ -1,0 +1,44 @@
+<!--
+id: move-magnet-grid
+title: A wall of pictures that gives way to the one you touch
+use: nine to sixteen photographs that belong together and should all be seen at once
+not: pictures that must keep their shape, such as paintings or screens
+motion: the picture under the hand swells and its neighbours are squeezed, each on its own spring, so the wall moves like something soft. Press to keep one open. Without motion the sizes change at once
+keys: Tab reaches the wall, arrows go from picture to picture, Enter keeps one open, Escape lets go
+picture: twelve places; names and photographers as in credits.json
+-->
+<style>
+.c-move-magnet-grid{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font:550 1.0625rem/1.42 var(--font-body)}
+.c-move-magnet-grid :is(h2,h3){margin:0;font:var(--display-weight) 1em/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-move-magnet-grid p{margin:0}.c-move-magnet-grid [hidden]{display:none!important}
+.c-move-magnet-grid :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-move-magnet-grid .hid{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-move-magnet-grid{height:42rem;background:var(--surface);color:#fff;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.c-move-magnet-grid button{all:unset;position:absolute;left:0;top:0;overflow:hidden;cursor:pointer;background:#000;border-radius:var(--r);corner-shape:var(--corner);will-change:transform,width,height;box-shadow:inset 0 0 0 .5px rgb(255 255 255/.2)}
+.c-move-magnet-grid button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;z-index:2}
+.c-move-magnet-grid img{position:absolute;left:50%;top:50%;width:max(100%,26rem);height:max(100%,20rem);object-fit:cover;translate:-50% -50%;pointer-events:none}
+.c-move-magnet-grid button::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,rgb(0 0 0/.72));opacity:var(--o,0)}
+.c-move-magnet-grid span{position:absolute;z-index:1;left:20px;bottom:16px;width:17rem;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*14px));text-align:left;line-height:1.3;pointer-events:none}.c-move-magnet-grid b{display:block;font:var(--display-weight) 1.75rem/1.08 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);margin-bottom:4px;text-wrap:balance}.c-move-magnet-grid span{font-size:1rem}
+@container (max-width:40rem){.c-move-magnet-grid span{left:15px;bottom:12px;width:11.5rem;font-size:.9375rem}.c-move-magnet-grid b{font-size:1.375rem}}
+</style>
+<section class="c-move-magnet-grid" aria-label="Twelve places"><h2 class="hid">Twelve places to look at from a chair</h2></section>
+<script type="module">
+const steps = (step, draw) => { let due = 0, last = 0; const t = (now) => { let dt = Math.min(.2, (now - last) / 1000), more = true; last = now; due = 0; for (; dt > 0; dt -= .004) more = step(.004); draw(); if (more) go(); }, go = () => { if (!due) { last = performance.now(); due = requestAnimationFrame(t); } }; go.stop = () => { cancelAnimationFrame(due); due = 0; }; return go; };
+const ALL = [['pictures/place-3.webp', 'Mountain lake', 'Volker Schnäbele', 'A turquoise lake between dark firs'], ['pictures/place-17.webp', 'Zigzag road', 'Blair Fraser', 'A pale road winding down a brown valley'], ['pictures/sky-2.webp', 'Evening cloud', 'Matt Bango', 'Pink and orange cloud filling the sky'], ['pictures/place-24.webp', 'McWay fall, Big Sur', 'Michael DePetris', 'A turquoise cove under rocks'], ['pictures/place-22.webp', 'Goblin Valley', 'Greg Rakozy', 'A flat-topped red rock on a plain'], ['pictures/green-2.webp', 'Leaves', 'Matt Bango', 'Long pleated green leaves'], ['pictures/place-26.webp', 'Lake in Iceland', 'Vincent Guth', 'Green northern lights over a still lake'], ['pictures/sea-1.webp', 'Surf from above', 'Lance Asper', 'A line of white surf between sand and deep blue'], ['pictures/place-9.webp', 'Sea of dunes', 'Chiara Ferroni', 'Orange dunes to the horizon'], ['pictures/place-19.webp', 'Black Cuillin', 'Ian Campbell', 'A rocky beach under a purple sky'], ['pictures/city-2.webp', 'City at dusk', 'Joe deSousa', 'A skyline under purple cloud'], ['pictures/place-25.webp', 'Wheat, last light', 'Erik-Jan Leusink', 'Ears of wheat against a low sun']];
+for (const s of document.querySelectorAll('.c-move-magnet-grid')) {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let W, H, C, R, kept = -1, at = null;
+  const tiles = ALL.map(([src, n, by, alt], i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = i ? -1 : 0; b.ariaPressed = 'false'; b.innerHTML = `<img src="${src}" alt="${alt}" draggable="false"><span><b>${n}</b>${by}</span>`; s.append(b); return { b, w: 1, v: 0, to: 1 }; }), rows = Array.from({ length: 6 }, () => ({ w: 1, v: 0, to: 1 }));
+  const put = () => { const g = W < 640 ? 7 : 10, m = g, th = rows.slice(0, R).reduce((a, r) => a + r.w, 0), fh = H - m * 2 - g * (R - 1); let y = m; for (let r = 0; r < R; r++) { const h = rows[r].w / th * fh, l = tiles.slice(r * C, r * C + C), tw = l.reduce((a, t) => a + t.w, 0), fw = W - m * 2 - g * (C - 1); let x = m; l.forEach((t) => { const w = t.w / tw * fw, o = Math.max(0, Math.min(1, (w - (W < 640 ? 126 : 300)) / 60)) * Math.max(0, Math.min(1, (h - 160) / 50)); t.b.style.cssText = `transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px);width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;--r:${Math.min(44, 20 + Math.min(w, h) * .085).toFixed(1)}px;--o:${o.toFixed(3)}`; x += w + g; }); y += h + g; } };
+  const run = steps((dt) => { let more = false; for (const t of [...tiles, ...rows]) { t.v += ((t.to - t.w) * 130 - t.v * 15) * dt; t.w = Math.max(.12, t.w + t.v * dt); if (Math.abs(t.to - t.w) + Math.abs(t.v) < .001) { t.w = t.to; t.v = 0; } else more = true; } return more; }, put);
+  /* How near the hand is decides how much room each picture and each row asks for */
+  const ask = (x, y, k = 1) => { at = x == null ? null : [x, y]; tiles.forEach((t, i) => { const c = i % C, r = i / C | 0; t.to = x == null ? 1 : .62 + 1.9 * k * Math.exp(-((c - x) ** 2) * 1.5 - ((r - y) ** 2) * .75); }); rows.forEach((o, r) => { o.to = x == null ? 1 : .6 + 1.3 * k * Math.exp(-((r - y) ** 2) * 1.3); }); if (calm) { for (const t of [...tiles, ...rows]) t.w = t.to; put(); } else run(); };
+  const rest = () => kept >= 0 ? ask(kept % C, kept / C | 0, 1.7) : ask(null);
+  const keep = (i) => { kept = kept === i ? -1 : i; tiles.forEach((t, k) => { t.b.ariaPressed = String(k === kept); }); if (kept < 0) ask(i % C, i / C | 0); else rest(); };
+  const size = () => { W = s.clientWidth; H = s.clientHeight; C = W < 640 ? 3 : 4; R = 12 / C; rest(); for (const t of [...tiles, ...rows]) { t.w = t.to; t.v = 0; } put(); };
+  /* The hand is read against the wall at rest, so a moving wall cannot run away from it */
+  s.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' || kept >= 0) return; const b = s.getBoundingClientRect(); ask((e.clientX - b.left) / W * C - .5, (e.clientY - b.top) / H * R - .5); });
+  s.addEventListener('pointerleave', () => rest());
+  tiles.forEach((t, i) => { t.b.addEventListener('click', () => { tiles.forEach((o) => { o.b.tabIndex = o === t ? 0 : -1; }); keep(i); }); t.b.addEventListener('focus', () => { if (t.b.matches(':focus-visible')) { if (kept >= 0) keep(kept); ask(i % C, i / C | 0); } }); t.b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: C, ArrowUp: -C }[e.key]; if (d) { const n = tiles[i + d]; if (n) { t.b.tabIndex = -1; n.b.tabIndex = 0; n.b.focus(); } e.preventDefault(); } else if (e.key === 'Escape') { if (kept >= 0) keep(kept); rest(); } }); });
+  s.addEventListener('focusout', (e) => { if (!s.contains(e.relatedTarget)) rest(); });
+  size(); new ResizeObserver(size).observe(s);
+}
+</script>
