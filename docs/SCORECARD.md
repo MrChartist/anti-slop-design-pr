@@ -18,15 +18,15 @@ Ten points in each column, each for something anybody can check. No points for t
 
 | | Pages | Ready parts | Checks | Reach | Working together |
 |---|---|---|---|---|---|
-| **On Purpose** | 8.4 | **10** | **10** | 6 | **10** |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 6.6 | 2 | 5 | **7** | 6 |
+| **On Purpose** | **8.4** | **10** | **10** | **8** | **10** |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 6.6 | 2 | 5 | 7 | 6 |
 | [Impeccable](https://github.com/pbakaus/impeccable) | ? | 0 | 8 | 6 | 8 |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 5.1 | 7 | 6 | 4 | 6 |
 | [ui-craft](https://github.com/educlopez/ui-craft) | ? | 2 | 6 | 4 | 7 |
 | [hallmark](https://github.com/Nutlope/hallmark) | ? | 3 | 5 | 2 | 5 |
 | [frontend-design](https://github.com/anthropics/skills) | 7.7 | 0 | 0 | ? | 1 |
 
-We wrote the list, so it asks for what we think matters, and that favours us. In Reach we are behind UI UX Pro Max. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the checks we can show how far from perfect:
+We wrote the list, so it asks for what we think matters, and that favours us. In Reach two things are still missing: numbered releases, and a guide to look at without downloading. A full column means that each thing on the list is there. It does not mean that it is perfect, and for the checks we can show how far from perfect:
 
 ## How much the checks really find
 
