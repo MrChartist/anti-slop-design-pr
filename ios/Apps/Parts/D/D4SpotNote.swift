@@ -27,7 +27,7 @@ private struct SpotNote<Note: View>: ViewModifier {
             ScrollView { note().fixedSize(horizontal: false, vertical: true).onGeometryChange(for: Double.self) { $0.size.height } action: { tall = $0 } }
                 .scrollBounceBehavior(.basedOnSize)
                 .frame(width: width == .regular ? 340 : nil, height: width == .regular ? min(tall, 520) : nil)
-                .presentationCompactAdaptation(.sheet).presentationDetents([.height(tall + 16)]).presentationDragIndicator(.visible)
+                .presentationCompactAdaptation(.sheet).presentationDetents([.height(tall + 16)]).presentationDragIndicator(.visible).presentationBackground(.thickMaterial)
         }
     }
 }

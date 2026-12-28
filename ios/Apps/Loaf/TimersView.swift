@@ -24,6 +24,6 @@ struct TimersView: View {
             .navigationTitle("Timers").toolbarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done", systemImage: "checkmark", role: .confirm) { dismiss() } } }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large]).presentationBackground(.thickMaterial)
     }
 }

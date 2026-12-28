@@ -46,13 +46,13 @@ struct TodayView: View {
             HStack {
                 Text(store.chosen == nil ? "Now, \(at.clock)" : said(at, now)).font(.subheadline.weight(.semibold)).monospacedDigit()
                 Spacer()
-                if store.chosen != nil { Button("Back to now") { withAnimation(calm ? nil : .smooth(duration: 0.9)) { store.chosen = nil } }.buttonStyle(.glass).font(.subheadline.weight(.semibold)) } else { Text("Drag along the day").font(.subheadline) }
+                if store.chosen != nil { Button("Back to now") { withAnimation(calm ? nil : .smooth(duration: 0.9)) { store.chosen = nil } }.buttonStyle(.glass).font(.subheadline.weight(.semibold)) } else if !type.isAccessibilitySize { Text("Drag along the day").font(.subheadline) }
             }
             .frame(minHeight: 44)
         }
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .padding(.horizontal, 24).padding(.bottom, 14)
+        .padding(.horizontal, 24).padding(.bottom, type.isAccessibilitySize ? 34 : 14)
         .environment(\.colorScheme, .dark)
         .accessibilityElement(children: .combine)
         .accessibilityAdjustableAction { way in store.chosen = at + (way == .increment ? 1800 : -1800) }

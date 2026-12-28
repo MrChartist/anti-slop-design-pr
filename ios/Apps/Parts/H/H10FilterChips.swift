@@ -72,7 +72,7 @@ struct FilterSheet<Item>: View {
             }
             .animation(calm ? nil : .snappy, value: filter.on)
         }
-        .sensoryFeedback(.selection, trigger: filter.on).presentationDetents([.medium, .large]).presentationBackgroundInteraction(.enabled(upThrough: .medium))
+        .sensoryFeedback(.selection, trigger: filter.on).presentationDetents([.medium, .large]).presentationBackground(.thickMaterial).presentationBackgroundInteraction(.enabled(upThrough: .medium))
     }
     private func turn(_ id: String, _ on: Bool) { if on { filter.on.insert(id) } else { filter.on.remove(id) } }
 }

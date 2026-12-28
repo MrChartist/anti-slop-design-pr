@@ -40,7 +40,7 @@ struct HarmSheet<Thing: Identifiable, Small: View>: View {
             .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 24).padding(.top, 34).padding(.bottom, 12)
             .onGeometryChange(for: Double.self) { $0.size.height } action: { tall = $0 }
         }
-        .scrollBounceBehavior(.basedOnSize).presentationDetents([.height(tall)]).presentationDragIndicator(.visible)
+        .scrollBounceBehavior(.basedOnSize).presentationDetents([.height(tall)]).presentationDragIndicator(.visible).presentationBackground(.thickMaterial)
         .task { guard !parted else { return }; try? await Task.sleep(for: .milliseconds(calm ? 0 : 450)); withAnimation(calm ? nil : .spring(duration: 0.7, bounce: 0.18)) { parted = true } }
         .sensoryFeedback(.warning, trigger: parted) { $1 }
     }

@@ -44,7 +44,7 @@ struct WarnView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Set", systemImage: "checkmark", role: .confirm, action: set).disabled(working || refused) }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large]).presentationBackground(.thickMaterial)
         .task {
             if Launch.screen == nil { refused = await Warning.refused() }
             if let old = try? JSONDecoder().decode(Warning.self, from: stored), old.beach == beach.id { mark = old.mark; minutes = old.minutes; on = true }
