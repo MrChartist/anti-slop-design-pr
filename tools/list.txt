@@ -381,6 +381,22 @@ Gift card with a dial | amount, signed, in its sleeve | *card-gift
 Paper ridge with a flag | distance, height, four views | *card-trail
 Hello from a new neighbour | face made from the name, two questions | *card-chat-guest
 Five cards for one day | in the hand, on the table, day full | *card-hand
+Clear glass card you carry | in the shade, on the edge, in the sun | *card-clear
+Card that breathes with you | rest, in, out, counts your breaths | *card-breath
+Playing card with four covers | turn, play, stop, move in the tune | *card-now-playing
+Flight, live | large, small pill, look ahead along the way | *card-flight-live
+Weather over a real field | 24 hours, sun, rain, dusk, night | *card-weather-glass
+Row of pictures that open | open, closed, place kept | *card-expand-row
+Cards to keep or pass | keep, pass, look closer, take back, the end | *card-swipe
+Three rings that unroll | today, one more, the week as lines | *card-ring
+Room priced by the night | nights stroked, nights taken, asked for | *card-room
+Messages in piles | piled, fanned out, cleared, brought back | *card-message-stack
+One enormous figure | three figures, one pushes the next | *card-spec
+Invitation that lights the lamps | dark, coming, taken back | *card-invite
+Note that finds its place | writing, four colours, pinned, kept | *card-note
+Place on a deep map | card up, card down, map dragged, open or shut | *card-map-place
+Code with numbers you turn | CSS, JS, JSON, dark, light, copied | *card-code
+Raw and finished, one photograph | glass rod, five settings on or off | *card-before-after
 ## L. Team, people and proof | people | People | Say what each one is good for, when they are there, and how to reach them. Real photographs of real work, or none.
 Team grid | | *ppl-grid
 Faces and what to ask them | | *team-ask

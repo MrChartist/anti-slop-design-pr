@@ -1,0 +1,59 @@
+<!--
+id: card-before-after
+title: One photograph, raw and finished, with every setting on the table
+use: showing what your edit, print or clean-up does, and that it is honest
+not: two different photographs; people will compare what was never the same
+motion: the rod follows the finger one to one; a setting pressed off lets go of the picture in 400ms; at first sight they come on one after another
+keys: arrows move the rod, Home and End to the sides; Space switches a setting
+picture: one, with light and dark in it. Both sides are made from it with filters, and the card says so
+-->
+<style>
+.c-card-before-after{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-card-before-after .s{overflow:hidden;padding:clamp(8px,1.2cqi,14px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge)}
+.c-card-before-after .v{--w:44px;position:relative;isolation:isolate;overflow:hidden;height:clamp(24rem,51cqi,33rem);border-radius:min(calc(var(--r-l) - 10px),60px);corner-shape:var(--corner);background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.c-card-before-after .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.c-card-before-after .fin{position:absolute;inset:0;clip-path:inset(0 0 0 calc(var(--p)*100%))}
+.c-card-before-after .fin img,.c-card-before-after .rod img{transition:filter .4s}
+.c-card-before-after .fin::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 80% at 50% 48%,#0000 48%,rgb(0 0 0/.66));opacity:var(--edge);transition:opacity .4s}
+/* A glass rod: what is behind it is turned round and pressed together, as a real one does. */
+.c-card-before-after .rod{position:absolute;z-index:2;top:0;bottom:0;left:calc(var(--p)*100%);width:var(--w);margin-left:calc(var(--w)/-2);overflow:hidden;outline:0;box-shadow:0 0 0 .5px rgb(0 0 0/.24),0 0 26px 2px rgb(0 0 0/.42)}
+.c-card-before-after .rod img{left:0;right:auto;width:var(--vw);max-width:none;transform-origin:0 0;transform:translateX(calc(var(--w)/2 + var(--p)*var(--vw)*.34)) scaleX(-.34)}
+.c-card-before-after .rod::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.42),rgb(255 255 255/.5) 9%,rgb(255 255 255/.1) 24%,#0000 46%,rgb(255 255 255/.08) 66%,rgb(255 255 255/.72) 80%,rgb(255 255 255/.16) 90%,rgb(0 0 0/.36))}
+.c-card-before-after .hold{position:absolute;z-index:3;top:50%;left:calc(var(--p)*100%);width:64px;height:64px;margin:-32px;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring);pointer-events:none}.c-card-before-after .v:active .hold{scale:1.12}.c-card-before-after .v:has(.rod:focus-visible) .hold{outline:3px solid #fff;outline-offset:3px}
+.c-card-before-after svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-card-before-after .tag{position:absolute;z-index:1;top:clamp(14px,2.2cqi,24px);margin:0;padding:0 20px;min-height:44px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:opacity .2s}.c-card-before-after .a{left:clamp(14px,2.2cqi,24px);opacity:clamp(0,(var(--p) - .14)*14,1)}.c-card-before-after .z{right:clamp(14px,2.2cqi,24px);opacity:clamp(0,(.84 - var(--p))*14,1)}
+.c-card-before-after .f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3cqi,36px);align-items:center;padding:clamp(18px,2.4cqi,26px) clamp(10px,2cqi,22px) clamp(10px,1.4cqi,16px)}
+.c-card-before-after h2{margin:0;font:var(--display-weight) clamp(1.7rem,3.2cqi,2.25rem)/1.04 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch)}.c-card-before-after .f p{margin:7px 0 0;max-width:34ch;font-weight:500;color:var(--muted);line-height:1.4;text-wrap:pretty}
+.c-card-before-after .k{display:grid;grid-template-columns:repeat(5,5.9rem);gap:8px}
+.c-card-before-after .k button{all:unset;box-sizing:border-box;display:grid;align-content:space-between;height:96px;padding:13px 14px;border-radius:min(var(--r-m),26px);corner-shape:var(--corner);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-weight:600;font-size:var(--text-1);color:var(--muted);background:var(--well);box-shadow:var(--well-edge);transition:scale .35s var(--spring),box-shadow .2s,background-color .2s}
+.c-card-before-after .k b{font:var(--display-weight) 1.75rem/1 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.c-card-before-after .k [aria-pressed=true]{color:var(--ink);background:var(--soft);box-shadow:var(--soft-edge)}
+.c-card-before-after .k button:active{scale:.95}.c-card-before-after .k button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card-before-after .k [aria-pressed=true]:hover:not(:active){box-shadow:var(--soft-over)}}
+@container (max-width:57.99rem){.c-card-before-after .f{grid-template-columns:minmax(0,1fr)}.c-card-before-after .k{grid-template-columns:repeat(5,minmax(0,1fr))}.c-card-before-after .f p{max-width:52ch}}
+@container (max-width:34rem){.c-card-before-after .a{opacity:clamp(0,(var(--p) - .34)*14,1)}.c-card-before-after .z{opacity:clamp(0,(.62 - var(--p))*14,1)}.c-card-before-after .v{height:27rem;--w:36px}.c-card-before-after .v img{object-position:var(--ox) 50%}.c-card-before-after .k{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.c-card-before-after .k button{grid-column:span 2;height:82px;padding:12px;border-radius:min(var(--r-m),22px)}.c-card-before-after .k button:nth-child(n+4){grid-column:span 3}}
+@media (forced-colors:active){.c-card-before-after .k button{border:1px solid ButtonText}.c-card-before-after .k [aria-pressed=true]{outline:2px solid Highlight}.c-card-before-after .rod{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-card-before-after *,.c-card-before-after .fin::after{transition:none!important}}
+</style>
+<section class="c-card-before-after" aria-labelledby="card-before-after-h"><div class="s">
+  <div class="v"><img class="raw" src="pictures/place-10.webp" alt="A waterfall off a green cliff, flat and grey as a raw file looks" draggable="false"><div class="fin"><img src="pictures/place-10.webp" alt="The same waterfall with its light and colour brought out" draggable="false"></div>
+    <p class="tag a">Raw</p><p class="tag z">Finished</p><div class="rod" tabindex="0" role="slider" aria-label="From raw to finished" aria-valuemin="0" aria-valuemax="100"><img src="pictures/place-10.webp" alt="" draggable="false"></div><span class="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+  <div class="f"><div><h2 id="card-before-after-h">Five steps, nothing added</h2><p role="status"></p></div><div class="k" role="group" aria-label="Settings on the finished side"></div></div>
+</div></section>
+<script type="module">
+// Each setting: its name, what the screen says, the filter it moves, that filter raw and finished. The last one is the darkened edge.
+const SET = [['Light', '+18', 'brightness', .86, 1.04], ['Contrast', '+34', 'contrast', .66, 1.02], ['Colour', '+52', 'saturate', .4, 1.06], ['Warmth', '−9', 'sepia', .2, 0], ['Edges', '−40', '', 0, 1]], NUM = ['no', 'one', 'two', 'three', 'four', 'all five'];
+for (const s of document.querySelectorAll('.c-card-before-after')) {
+  const $ = (q) => s.querySelector(q), v = $('.v'), rod = $('.rod'), say = $('.f p'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let p = .46, h = false; const on = SET.map(() => false);
+  $('.k').innerHTML = SET.map(([n, t]) => `<button type="button" aria-pressed="false"><span>${n}</span><b>0</b></button>`).join(''); const B = [...s.querySelectorAll('.k button')];
+  const look = (l) => SET.slice(0, 4).map(([, , f, a, b], i) => `${f}(${l[i] ? b : a})`).join(' '); $('.raw').style.filter = look([]);
+  const show = (word) => { for (const q of ['.fin img', '.rod img']) $(q).style.filter = look(on); v.style.setProperty('--edge', on[4] ? 1 : 0); B.forEach((b, i) => { b.ariaPressed = String(on[i]); b.lastChild.textContent = on[i] ? SET[i][1] : '0'; }); const n = on.filter(Boolean).length; say.textContent = word || (n === 5 ? 'One photograph on both sides. The raw look and the finish are filters, and you can press each one off.' : n ? `${NUM[n][0].toUpperCase()}${NUM[n].slice(1)} of five on. Press the rest to bring them back.` : 'Nothing is on, so both sides are the raw picture.'); };
+  const put = (x) => { p = Math.max(0, Math.min(1, x)); v.style.setProperty('--p', p.toFixed(4)); v.style.setProperty('--ox', '72%'); rod.setAttribute('aria-valuenow', Math.round(100 - p * 100)); rod.setAttribute('aria-valuetext', `${Math.round(100 - p * 100)} percent of the picture is finished`); };
+  B.forEach((b, i) => { b.onclick = () => { stop(); on[i] = !on[i]; show(); }; });
+  const aim = (e) => { const r = v.getBoundingClientRect(); put((e.clientX - r.left) / r.width); };
+  v.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); rod.focus({ preventScroll: true }); h = { x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse' }; if (!h.touch) { v.setPointerCapture(e.pointerId); aim(e); } });
+  v.addEventListener('pointermove', (e) => { if (!h) return; if (h.touch && !h.on) { if (Math.abs(e.clientX - h.x) < 5) return; h.on = true; v.setPointerCapture(e.pointerId); } aim(e); }); v.addEventListener('pointerup', (e) => { if (h && h.touch && !h.on) aim(e); h = false; }); v.addEventListener('pointercancel', () => { h = false; });
+  rod.addEventListener('keydown', (e) => { const n = { ArrowLeft: p - .03, ArrowDown: p - .03, ArrowRight: p + .03, ArrowUp: p + .03, Home: 0, End: 1 }[e.key]; if (n === undefined) return; e.preventDefault(); put(n); });
+  new ResizeObserver(() => v.style.setProperty('--vw', `${v.clientWidth}px`)).observe(v); put(p); show(' ');
+  let t = []; const stop = () => { if (!t.length) return; t.forEach(clearTimeout); t = []; on.fill(true); };
+  const all = () => { on.fill(true); show(); }; if (calm.matches) all(); else new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); t = SET.map((x, i) => setTimeout(() => { on[i] = true; if (i === 4) { t = []; show(); } else show(`${x[0]} ${x[1]}`); }, 350 + i * 260)); }, { threshold: .3 }).observe(v);
+}
+</script>

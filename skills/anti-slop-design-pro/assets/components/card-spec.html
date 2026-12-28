@@ -1,0 +1,47 @@
+<!--
+id: card-spec
+title: One enormous figure behind the thing itself
+use: a product with two to four numbers worth knowing, shown one at a time
+not: a full table of data; link to it under this
+motion: the new figure pushes the old one out from the side you chose, on one spring; the thing takes the pose that fits the number
+keys: arrows between the three, or drag the figure sideways
+picture: the thing on pure white; the page multiplies it into the colour, so nothing has to be cut out
+-->
+<style>
+.c-card-spec{--f:oklch(from var(--accent) .66 .19 146);--k:oklch(from var(--accent) .17 .045 150);container-type:inline-size;font-family:var(--font-body);color:var(--k)}
+.c-card-spec .s{position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(80% 90% at 50% -14%,oklch(from var(--f) calc(l + .07) calc(c*.72) h),#0000 78%),var(--f);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.c-card-spec .n{position:absolute;inset:clamp(8px,1cqi,14px) 0 auto;display:flex;align-items:flex-start;justify-content:center;font:var(--display-weight) 45cqi/.86 var(--font-display);letter-spacing:-.075em;font-stretch:var(--display-stretch);font-variant-numeric:lining-nums;white-space:nowrap;color:#fff;translate:calc(var(--o)*100cqi) 0;pointer-events:none}
+.c-card-spec .n small{font-size:.15em;line-height:1;letter-spacing:-.03em;margin:.9em 0 0 .7em}
+.c-card-spec img{position:absolute;z-index:1;left:50%;top:50%;width:max(66rem,104cqi);max-width:none;margin:0;translate:-49.2% -46%;mix-blend-mode:multiply;filter:contrast(1.3) brightness(1.04);transform-origin:49.2% 44%;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--z));pointer-events:none}
+.c-card-spec .dk{mix-blend-mode:darken;filter:contrast(1.5)}
+.c-card-spec .b{position:absolute;z-index:2;inset:auto clamp(20px,3.6cqi,38px) clamp(20px,3.2cqi,34px);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.c-card-spec .w{max-width:21rem}.c-card-spec h2{margin:0;font:var(--display-weight) clamp(1.5rem,2.9cqi,2rem)/1.06 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch)}.c-card-spec p{margin:8px 0 0;font-weight:500;line-height:1.4;text-wrap:pretty}
+.c-card-spec fieldset{position:relative;flex:none;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:5px;border:0;min-width:0;width:21rem;box-sizing:border-box;border-radius:min(var(--radius-control),99px);background:oklch(from var(--f) calc(l - .05) c h);box-shadow:inset 0 1px 3px oklch(from var(--k) l c h/.34),inset 0 6px 12px -5px oklch(from var(--k) l c h/.26),0 1px 0 rgb(255 255 255/.32)}
+.c-card-spec legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-card-spec fieldset i{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);translate:calc(var(--at,0)*100%) 0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,oklch(from var(--f) .96 .04 h));box-shadow:inset 0 1px 1px #fff,0 1px 2px oklch(from var(--k) l c h/.3),0 8px 14px -7px oklch(from var(--k) l c h/.5)}
+.c-card-spec label{position:relative;z-index:1;display:grid;place-items:center;min-height:50px;font-weight:600;cursor:pointer}.c-card-spec input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.c-card-spec fieldset:has(:focus-visible){outline:3px solid var(--k);outline-offset:4px}
+@container (max-width:45.99rem){.c-card-spec .s{height:39rem}.c-card-spec .n{font-size:clamp(11rem,54cqi,22rem);top:14px}.c-card-spec .three{font-size:clamp(8rem,41cqi,19rem);padding-top:.12em}.c-card-spec img{width:max(48rem,120cqi);top:46%}.c-card-spec .b{flex-direction:column;align-items:stretch;gap:18px}.c-card-spec fieldset{width:100%}}
+@media (forced-colors:active){.c-card-spec fieldset i{background:Highlight}.c-card-spec img{mix-blend-mode:normal}.c-card-spec .dk{display:none}}
+</style>
+<section class="c-card-spec" aria-label="Sample headphones in three figures"><div class="s">
+  <div class="n" aria-hidden="true"></div><div class="n" aria-hidden="true"></div><img src="pictures/made-1.webp" alt="Black headphones standing on their own" draggable="false"><img class="dk" src="pictures/made-1.webp" alt="" draggable="false">
+  <div class="b"><div class="w" role="status"><h2></h2><p></p></div><fieldset><legend>Which figure</legend><i></i><label><input type="radio" name="card-spec" value="0" checked>Battery</label><label><input type="radio" name="card-spec" value="1">Weight</label><label><input type="radio" name="card-spec" value="2">Reach</label></fieldset></div>
+</div></section>
+<script type="module">
+// Sample figures. Then the pose: across and down in hundredths of the card, the turn, the size.
+const ALL = [['38', 'hours', '38 hours on one charge', 'A sample figure: Monday to Friday at a desk, and the train home.', 0, 0, 0, 1], ['246', 'grams', '246 grams on your head', 'A sample figure. About two apples, hung from a wide soft band.', 1, 2, -17, .96], ['20', 'metres', '20 metres from the phone', 'A sample figure, in the open. Two walls take half of it away.', 7, -3, 9, .46]];
+for (const s of document.querySelectorAll('.c-card-spec')) {
+  const $ = (q) => s.querySelector(q), box = $('.s'), two = [...s.querySelectorAll('.n')], imgs = [...s.querySelectorAll('img')], set = $('fieldset'), R = [...s.querySelectorAll('input')], calm = matchMedia('(prefers-reduced-motion:reduce)'), N = ALL.length; let at = 0, p = 0, v = 0, raf = 0, last = 0, h = null;
+  const num = (e, i) => { if (e.dataset.i !== String(i)) { e.dataset.i = i; e.classList.toggle('three', ALL[i][0].length > 2); e.innerHTML = `${ALL[i][0]}<small>${ALL[i][1]}</small>`; } };
+  // p is where the row of figures stands; two of them are ever in view, side by side, touching: one pushes the other.
+  const draw = () => { const i = Math.max(0, Math.min(N - 2, Math.floor(p))), f = p - i; two.forEach((e, k) => { num(e, i + k); e.style.setProperty('--o', (k - f).toFixed(4)); e.style.visibility = Math.abs(k - f) < 1 ? '' : 'hidden'; }); const q = Math.max(0, Math.min(1, f)), a = ALL[i], b = ALL[i + 1], m = (n) => a[n] + (b[n] - a[n]) * q, w = s.clientWidth / 100; for (const [k, t] of [['--x', `${m(4) * w}px`], ['--y', `${m(5) * w}px`], ['--r', `${m(6) - v * 1.6}deg`], ['--z', m(7)]]) for (const g of imgs) g.style.setProperty(k, t); set.style.setProperty('--at', Math.max(-.04, Math.min(N - .96, p)).toFixed(4)); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; for (; dt > 0; dt -= .004) { v += ((at - p) * 150 - v * 19) * .004; p += v * .004; } if (Math.abs(at - p) + Math.abs(v) < .002) { p = at; v = 0; } draw(); raf = p === at ? 0 : requestAnimationFrame(step); };
+  const go = (i) => { at = Math.max(0, Math.min(N - 1, i)); R[at].checked = true; $('h2').textContent = ALL[at][2]; $('p').textContent = ALL[at][3]; if (calm.matches) { p = at; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  set.addEventListener('change', (e) => go(+e.target.value));
+  box.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('fieldset')) return; h = { x: e.clientX, p, px: e.clientX, t: e.timeStamp, v: 0 }; });
+  box.addEventListener('pointermove', (e) => { if (!h) return; const W = s.clientWidth, dx = e.clientX - h.x; if (!h.on) { if (Math.abs(dx) < 6) return; h.on = true; box.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; } h.v = h.v * .5 - (e.clientX - h.px) / Math.max(1, e.timeStamp - h.t) * 500 / W; h.px = e.clientX; h.t = e.timeStamp; let q = h.p - dx / W; if (q < 0) q *= .3; if (q > N - 1) q = N - 1 + (q - N + 1) * .3; p = q; draw(); });
+  const drop = (e) => { if (!h) return; const g = h; h = null; if (!g.on) return; v = e.timeStamp - g.t > 90 ? 0 : g.v; const to = p + v * .2; go(to > at + .28 ? at + 1 : to < at - .28 ? at - 1 : at); }; box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
+  new ResizeObserver(draw).observe(s); go(0);
+}
+</script>

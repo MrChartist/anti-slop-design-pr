@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**767 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**783 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -431,6 +431,22 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | K28 | Paper ridge with a flag | distance, height, four views | finished | `card-trail` |
 | K29 | Hello from a new neighbour | face made from the name, two questions | finished | `card-chat-guest` |
 | K30 | Five cards for one day | in the hand, on the table, day full | finished | `card-hand` |
+| K31 | Clear glass card you carry | in the shade, on the edge, in the sun | finished | `card-clear` |
+| K32 | Card that breathes with you | rest, in, out, counts your breaths | finished | `card-breath` |
+| K33 | Playing card with four covers | turn, play, stop, move in the tune | finished | `card-now-playing` |
+| K34 | Flight, live | large, small pill, look ahead along the way | finished | `card-flight-live` |
+| K35 | Weather over a real field | 24 hours, sun, rain, dusk, night | finished | `card-weather-glass` |
+| K36 | Row of pictures that open | open, closed, place kept | finished | `card-expand-row` |
+| K37 | Cards to keep or pass | keep, pass, look closer, take back, the end | finished | `card-swipe` |
+| K38 | Three rings that unroll | today, one more, the week as lines | finished | `card-ring` |
+| K39 | Room priced by the night | nights stroked, nights taken, asked for | finished | `card-room` |
+| K40 | Messages in piles | piled, fanned out, cleared, brought back | finished | `card-message-stack` |
+| K41 | One enormous figure | three figures, one pushes the next | finished | `card-spec` |
+| K42 | Invitation that lights the lamps | dark, coming, taken back | finished | `card-invite` |
+| K43 | Note that finds its place | writing, four colours, pinned, kept | finished | `card-note` |
+| K44 | Place on a deep map | card up, card down, map dragged, open or shut | finished | `card-map-place` |
+| K45 | Code with numbers you turn | CSS, JS, JSON, dark, light, copied | finished | `card-code` |
+| K46 | Raw and finished, one photograph | glass rod, five settings on or off | finished | `card-before-after` |
 
 ## L. Team, people and proof
 

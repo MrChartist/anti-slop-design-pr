@@ -1,0 +1,66 @@
+<!--
+id: card-message-stack
+title: Notices in soft glass piles, one for each sender
+use: what came in while someone was away, from a few senders who each wrote more than once
+not: talk that needs answers; open the talk itself
+motion: a pressed pile fans open from under its top card, each card a little later than the one above; a card thrown sideways leaves with your speed and the rest close up
+keys: Enter opens a pile, arrows move between the cards, Delete clears one, Escape shuts it
+picture: soft and pale, so white glass reads on it
+-->
+<style>
+.c-card-message-stack{container-type:inline-size;font-family:var(--font-body);color:#000}
+.c-card-message-stack .s{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:46rem;padding:clamp(28px,4.6cqi,52px) clamp(14px,3cqi,32px);display:grid;justify-items:center;align-content:start;gap:clamp(22px,3cqi,34px);border-radius:var(--r-l);corner-shape:var(--corner);background:#fff}
+.c-card-message-stack .s>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;filter:brightness(1.3) saturate(.86) contrast(.9)}
+.c-card-message-stack h2{margin:0;max-width:16ch;text-align:center;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-card-message-stack .col{position:relative;width:min(100%,32rem);transition:height .42s var(--spring)}
+.c-card-message-stack .m{position:absolute;left:0;right:0;top:0;transform:translateY(var(--y)) scale(var(--z,1));transform-origin:50% 100%;opacity:var(--o,1);transition:transform .46s var(--spring) calc(var(--i)*22ms),opacity .24s calc(var(--i)*22ms);touch-action:pan-y}
+.c-card-message-stack .m.held{transition:none}
+.c-card-message-stack .m>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:2px 14px;align-items:start;width:100%;min-height:92px;padding:16px 20px 16px 16px;border-radius:min(calc(var(--r-l)*.6),40px);corner-shape:var(--corner);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(rgb(255 255 255/.72),rgb(255 255 255/.5) 60%,rgb(255 255 255/.62));-webkit-backdrop-filter:blur(20px) saturate(1.6) brightness(1.06);backdrop-filter:blur(20px) saturate(1.6) brightness(1.06);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 1.5px 1px -.5px #fff,inset 0 -1px 1px rgb(255 255 255/.7),0 1px 2px rgb(0 0 0/.07),0 18px 30px -16px rgb(0 0 0/.26)}
+.c-card-message-stack .m>button:focus-visible{outline:3px solid #000;outline-offset:3px}
+.c-card-message-stack .f{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:min(var(--r-s),17px);corner-shape:var(--corner);font-weight:600;color:#fff;background:linear-gradient(rgb(255 255 255/.26),#0000 60%),var(--c);box-shadow:inset 0 1px 1px rgb(255 255 255/.5),0 1px 2px rgb(0 0 0/.2)}
+.c-card-message-stack .m b{font-weight:600}.c-card-message-stack .m time{font-weight:500;font-size:var(--text-1);font-variant-numeric:tabular-nums}
+.c-card-message-stack .m>button>*{transition:opacity .2s}.c-card-message-stack .m.lone:not(.out,.top)>button>*{opacity:0}
+.c-card-message-stack .m p{grid-column:2/4;margin:0;font-weight:500;line-height:1.35;text-wrap:pretty}
+.c-card-message-stack .m em{display:block;margin-top:4px;font-style:normal;font-weight:600;font-size:var(--text-1)}
+.c-card-message-stack .m.lone em,.c-card-message-stack .m.out em{display:none}
+.c-card-message-stack .bar{display:flex;gap:10px;justify-content:center;min-height:48px}
+.c-card-message-stack .bar button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:48px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:rgb(255 255 255/.6);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 1.5px 1px -.5px #fff,0 10px 18px -10px rgb(0 0 0/.24);transition:scale .35s var(--spring)}.c-card-message-stack .bar button:active{scale:.95}.c-card-message-stack .bar button:focus-visible{outline:3px solid #000;outline-offset:3px}.c-card-message-stack .bar [hidden]{display:none}
+.c-card-message-stack .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (forced-colors:active){.c-card-message-stack button{border:2px solid ButtonText}}
+@media (prefers-reduced-transparency:reduce){.c-card-message-stack .m>button{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
+@media (prefers-reduced-motion:reduce){.c-card-message-stack :is(.m,.col,.bar button){transition:none}}
+</style>
+<section class="c-card-message-stack" aria-labelledby="card-message-stack-h"><div class="s"><img src="pictures/sky-2.webp" alt="">
+  <h2 id="card-message-stack-h"></h2><div class="col"></div><div class="bar"><button class="shut" type="button" hidden>Close the pile</button><button class="all" type="button">Clear all</button><button class="back" type="button" hidden>Bring back</button></div><span class="sr" role="status"></span>
+</div></section>
+<script type="module">
+// Sample senders. In each pile the newest is on top.
+const FROM = [['Runa', 'R', 285, [['11:42', 'On the 12:10. Save me the window seat.'], ['11:20', 'Found your grey scarf, it was in my bag all along.'], ['09:05', 'Are we still on for lunch?']]], ['Quay Bakery', 'QB', 40, [['10:30', 'Your two loaves are ready. We are here until six.'], ['08:00', 'Rye is back this week.']]], ['Hill School', 'HS', 160, [['10:02', 'Thursday’s trip leaves at 8:15, not 8:30.'], ['Mon', 'Please send boots, the field is wet.'], ['Mon', 'The autumn concert has a date: 14 November.'], ['Sun', 'Lost: one blue lunch box with a whale on it.']]]];
+const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+for (const s of document.querySelectorAll('.c-card-message-stack')) {
+  const $ = (q) => s.querySelector(q), col = $('.col'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let open = -1, gone = [];
+  let piles = FROM.map(([n, f, hue, list], g) => list.map(([t, w]) => { const e = document.createElement('div'); e.className = 'm'; e.style.setProperty('--c', `oklch(from var(--accent) .56 .15 ${hue})`); e.innerHTML = `<button type="button"><span class="f" aria-hidden="true">${f}</span><b>${n}</b><time>${t}</time><p>${w}<em></em></p></button>`; const m = { e, g, n, w }; e.m = m; col.append(e); return m; }));
+  const flat = () => piles.flat(), put = (m, y, i, z, o, top) => { const c = m.e; c.style.setProperty('--y', `${y}px`); c.style.setProperty('--i', i); c.style.setProperty('--z', z); c.style.setProperty('--o', o); c.style.zIndex = 60 - i - m.g; const b = c.firstChild; b.tabIndex = top ? 0 : -1; c.ariaHidden = String(!top); };
+  const lay = () => {
+    let y = 0; piles.forEach((p, g) => { if (!p.length) return; const out = open === g, h0 = p[0].e.offsetHeight; p.forEach((m, i) => { m.e.classList.toggle('lone', i > 0 || p.length === 1); m.e.classList.toggle('out', out); m.e.classList.toggle('top', !i); });
+      p[0].e.querySelector('em').textContent = p.length > 1 ? `and ${NUM[p.length - 1].toLowerCase()} before it` : ''; if (p.length > 1) p[0].e.firstChild.ariaExpanded = String(out); else p[0].e.firstChild.removeAttribute('aria-expanded'); let yy = y; const h = p[0].e.offsetHeight;
+      p.forEach((m, i) => { if (out) { put(m, yy, i, 1, 1, true); yy += m.e.offsetHeight + 10; } else put(m, y + h - m.e.offsetHeight + Math.min(i, 2) * 11, i, 1 - Math.min(i, 2) * .055, i > 2 ? 0 : 1, !i); }); y = out ? yy + 14 : y + h + Math.min(p.length - 1, 2) * 11 + 24; });
+    const n = flat().length, w = piles.filter((p) => p.length).length; col.style.height = `${Math.max(0, y - 24)}px`; $('h2').textContent = n ? `${NUM[n]} ${n === 1 ? 'thing' : 'things'} from ${NUM[w].toLowerCase()} ${w === 1 ? 'sender' : 'senders'}` : 'Nothing is waiting';
+    $('.shut').hidden = open < 0; $('.all').hidden = !n; $('.all').textContent = open >= 0 ? `Clear ${FROM[open][0]}` : 'Clear all'; $('.back').hidden = !gone.length;
+  };
+  const clear = (list, dir = 1, from = 0, v = 0) => { if (!list.length) return; gone.push(piles.map((p) => [...p])); for (const [i, m] of list.entries()) { const y = m.e.style.getPropertyValue('--y'), z = m.e.style.getPropertyValue('--z'), far = dir * (s.clientWidth * .6 + 340); piles[m.g] = piles[m.g].filter((x) => x !== m); m.e.inert = true; m.e.classList.remove('held'); m.e.style.transform = ''; if (calm.matches) { m.e.style.display = 'none'; continue; } m.off = m.e.animate([{ transform: `translate(${from}px,${y}) scale(${z})`, opacity: 1 }, { transform: `translate(${far}px,${y}) scale(${z})`, opacity: .3 }], { duration: Math.max(170, Math.min(420, 420 - Math.abs(v) * 90)), delay: i * 26, easing: v ? 'cubic-bezier(.2,.5,.6,1)' : 'cubic-bezier(.5,0,.8,.6)', fill: 'both' }); m.off.finished.then(() => { m.e.style.display = 'none'; m.off.cancel(); }, () => {}); }
+    if (open >= 0 && piles[open].length < 1) open = -1; const n = flat().length; sr.textContent = `${list.length === 1 ? `Cleared one from ${list[0].n}` : `Cleared ${list.length}`}. ${n ? `${n} left.` : 'Nothing is waiting.'}`; lay(); };
+  const fan = (g) => { open = g; lay(); sr.textContent = g >= 0 ? `${FROM[g][0]}, ${piles[g].length} open.` : 'Closed.'; };
+  $('.shut').onclick = () => { const g = open; fan(-1); piles[g][0]?.e.firstChild.focus({ preventScroll: true }); }; $('.all').onclick = () => { clear(open >= 0 ? [...piles[open]] : flat()); (flat().length ? piles.find((p) => p.length)[0].e.firstChild : $('.back')).focus({ preventScroll: true }); };
+  $('.back').onclick = () => { piles = gone.pop(); for (const m of flat()) { if (m.e.inert) { m.off?.cancel(); m.e.inert = false; m.e.style.display = ''; } } lay(); sr.textContent = `${flat().length} are back.`; if ($('.back').hidden) $('.all').focus({ preventScroll: true }); };
+  let h = null;
+  col.addEventListener('pointerdown', (e) => { const c = e.target.closest('.m'); if (!c || e.button) return; const p = piles[c.m.g]; h = { list: open === c.m.g ? [c.m] : [...p], x: e.clientX, y: e.clientY, d: 0, v: 0, px: e.clientX, t: e.timeStamp, id: e.pointerId, c }; });
+  col.addEventListener('pointermove', (e) => { if (!h) return; const dx = e.clientX - h.x; if (!h.on) { if (Math.abs(e.clientY - h.y) > 12) { h = null; return; } if (Math.abs(dx) < 7) return; h.on = true; h.x = e.clientX; h.c.setPointerCapture(h.id); for (const m of h.list) m.e.classList.add('held'); } h.d = e.clientX - h.x; h.v = h.v * .4 + (e.clientX - h.px) / Math.max(1, e.timeStamp - h.t) * .6; h.px = e.clientX; h.t = e.timeStamp; h.list.forEach((m, i) => { m.e.style.transform = `translate(${h.d * (1 - Math.min(i, 2) * .12)}px,${m.e.style.getPropertyValue('--y')}) scale(${m.e.style.getPropertyValue('--z')})`; }); });
+  const drop = (e) => { if (!h) return; const g = h; h = null; if (!g.on) return; col.addEventListener('click', (x) => { x.stopPropagation(); }, { capture: true, once: true }); setTimeout(() => col.dispatchEvent(new Event('click')), 60); if (e.type === 'pointerup' && (Math.abs(g.d + g.v * 170) > g.c.offsetWidth * .4)) return clear(g.list, Math.sign(g.d), g.d, g.v); for (const m of g.list) { m.e.classList.remove('held'); m.e.style.transform = ''; } };
+  col.addEventListener('pointerup', drop); col.addEventListener('pointercancel', drop);
+  col.addEventListener('click', (e) => { const c = e.target.closest?.('.m'); if (!c) return; const g = c.m.g; if (open !== g && piles[g].length > 1) fan(g); else if (open === g && c.m === piles[g][0]) fan(-1); });
+  col.addEventListener('keydown', (e) => { const c = e.target.closest('.m'); if (!c) return; const L = flat().filter((m) => m.e.firstChild.tabIndex === 0), i = L.indexOf(c.m), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (n) { e.preventDefault(); L[i + n]?.e.firstChild.focus(); } else if (e.key === 'Escape' && open >= 0) { const g = open; fan(-1); piles[g][0].e.firstChild.focus(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); clear(open === c.m.g ? [c.m] : [...piles[c.m.g]]); const M = flat().filter((m) => m.e.firstChild.tabIndex === 0); (M[Math.min(i, M.length - 1)]?.e.firstChild || $('.back')).focus(); } });
+  new ResizeObserver(lay).observe(s); document.fonts?.ready.then(lay); lay();
+}
+</script>

@@ -1,0 +1,72 @@
+<!--
+id: card-now-playing
+title: A playing card that is the colour of its cover
+use: the one thing that is playing now: a record, an episode, a sound for a film or a place
+not: a long list to choose from; show the list and let this follow
+motion: the cover follows the finger one to one and the next colour flows over the card behind it; let go past a quarter, or with speed, and it goes on
+keys: Tab to the buttons, arrows move along the tune, Space plays
+picture: one cover for each; the colour is the cover itself, enlarged and blurred, so any picture works
+-->
+<style>
+.c-card-now-playing{container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-card-now-playing .k{position:relative;isolation:isolate;overflow:hidden;height:35rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.c-card-now-playing .k.held{cursor:grabbing}
+/* Each colour lies over the one before and is let in from the right by a soft edge. */
+.c-card-now-playing .c{--in:clamp(0,var(--p) - var(--i) + 1,1);position:absolute;inset:0;z-index:-3;overflow:hidden;-webkit-mask-image:linear-gradient(100deg,#0000 33%,#000 66%);mask-image:linear-gradient(100deg,#0000 33%,#000 66%);-webkit-mask-size:310% 100%;mask-size:310% 100%;-webkit-mask-position:calc(var(--in)*100%) 0;mask-position:calc(var(--in)*100%) 0}
+.c-card-now-playing .c:first-child{-webkit-mask:none;mask:none}
+.c-card-now-playing .c img{position:absolute;inset:-22%;width:144%;height:144%;object-fit:cover;filter:blur(64px) saturate(1.5) brightness(.6)}
+.c-card-now-playing .k::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0000 46%,rgb(0 0 0/.22) 70%),linear-gradient(#0000 60%,rgb(0 0 0/.2))}
+.c-card-now-playing .v{position:absolute;inset:0;z-index:-2}
+.c-card-now-playing .v img{position:absolute;left:-10%;top:0;width:68%;height:100%;object-fit:cover;object-position:76% 50%;translate:calc((var(--i) - var(--p))*118%) 0;opacity:calc(1.7 - max(var(--i) - var(--p),var(--p) - var(--i))*1.7);-webkit-mask-image:linear-gradient(90deg,#0000,#000 15%,#000 56%,#0000);mask-image:linear-gradient(90deg,#0000,#000 15%,#000 56%,#0000)}
+.c-card-now-playing .w{position:absolute;right:clamp(28px,5cqi,60px);top:clamp(28px,4.4cqi,48px);bottom:clamp(28px,4.4cqi,48px);width:41%;display:grid;grid-template-rows:auto 1fr auto auto;gap:18px}
+.c-card-now-playing h2{margin:0;font:var(--display-weight) clamp(3.5rem,11.6cqi,8rem)/.9 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch)}
+.c-card-now-playing .w>p{margin:2px 0 0;font-weight:600;font-size:var(--text-2);color:rgb(255 255 255/.86);text-wrap:balance}
+.c-card-now-playing .bar{display:block;position:relative;height:44px}
+.c-card-now-playing .bar i{position:absolute;inset:16px 0;overflow:hidden;border-radius:99px;background:rgb(255 255 255/.24);box-shadow:inset 0 1px 2px rgb(0 0 0/.3);transition:inset .3s var(--spring)}
+.c-card-now-playing .bar i::before{content:"";position:absolute;inset:0;width:calc(var(--t,0)*100%);background:#fff}
+.c-card-now-playing .bar:active i{inset:12px 0}
+.c-card-now-playing .bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:none}.c-card-now-playing .bar:has(:focus-visible){outline:3px solid #fff;outline-offset:2px;border-radius:14px}
+.c-card-now-playing .n{display:flex;justify-content:space-between;margin:-10px 0 0;font-weight:600;font-size:var(--text-1);font-variant-numeric:tabular-nums;color:rgb(255 255 255/.86)}
+.c-card-now-playing .do{display:flex;align-items:center;gap:14px}
+.c-card-now-playing button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:60px;height:60px;border-radius:min(var(--radius-control),99px);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}
+.c-card-now-playing .play{width:84px;height:84px;background:linear-gradient(#fff,rgb(255 255 255/.88));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 1px 2px rgb(0 0 0/.25),0 20px 34px -12px rgb(0 0 0/.6);-webkit-backdrop-filter:none;backdrop-filter:none}
+.c-card-now-playing button:active{scale:.93}.c-card-now-playing button:focus-visible{outline:3px solid #fff;outline-offset:4px}.c-card-now-playing svg{width:26px;height:26px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.c-card-now-playing .play svg{width:34px;height:34px}
+@container (max-width:39.99rem){.c-card-now-playing .k{height:43rem}.c-card-now-playing .v img{left:0;width:100%;height:62%;translate:calc((var(--i) - var(--p))*104%) 0;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}.c-card-now-playing .w{left:26px;right:26px;top:auto;bottom:30px;width:auto;grid-template-rows:none}.c-card-now-playing .do{justify-content:center;gap:22px}.c-card-now-playing h2{font-size:clamp(3.75rem,20cqi,6rem)}.c-card-now-playing .k::after{background:linear-gradient(#0000 44%,rgb(0 0 0/.26) 66%)}}
+@media (forced-colors:active){.c-card-now-playing button{border:2px solid ButtonText}.c-card-now-playing .bar i{border:1px solid}.c-card-now-playing .bar i::before{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-card-now-playing :is(button,.bar i){transition:none}}
+</style>
+<section class="c-card-now-playing" aria-label="Playing now"><div class="k">
+  <div class="v"></div>
+  <div class="w"><h2></h2><p role="status"></p>
+    <div><label class="bar"><i></i><input type="range" min="0" max="40" step="1" value="0" aria-label="Place in the tune"></label><p class="n"><span>0:00</span><span>0:40</span></p></div>
+    <div class="do"><button class="prev" type="button" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 6v12L10 12zM6 6v12" /></svg></button><button class="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5v14L19 12z"/></svg></button><button class="next" type="button" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6v12l8.5-6zM18 6v12"/></svg></button></div></div>
+</div></section>
+<script type="module">
+// Four short tunes the page plays itself, note by note: the lowest note, the steps, beats a second, the kind of wave.
+const ALL = [['Poppy', 'Quick and bright, for a clear morning', 'pictures/poppy-close.webp', 220, [0, 4, 7, 11, 12, 7, 16, 11], 3.2, 'triangle'], ['Kelp', 'Slow, from under the water', 'pictures/sea-4.webp', 98, [0, 7, 10, 14, 15, 10, 7, 19], 1.4, 'sine'], ['Wheat', 'Warm and even, for the way home', 'pictures/place-25.webp', 147, [0, 7, 12, 16, 14, 12, 7, 9], 2.2, 'triangle'], ['Aurora', 'Thin and high, for a cold night', 'pictures/place-13.webp', 294, [0, 2, 7, 14, 12, 19, 14, 7], 1.8, 'sine']], LONG = 40;
+const PLAY = 'M7.5 5v14L19 12z', STOP = 'M7 5.5h3v13H7zM14 5.5h3v13h-3z';
+for (const s of document.querySelectorAll('.c-card-now-playing')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), v = $('.v'), say = $('.w>p'), bar = $('.bar input'), play = $('.play'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  v.insertAdjacentHTML('beforebegin', ALL.map((a, i) => `<div class="c" style="--i:${i}"><img src="${a[2]}" alt="" draggable="false"></div>`).join('')); v.innerHTML = ALL.map((a, i) => `<img src="${a[2]}" alt="" style="--i:${i}" draggable="false">`).join('');
+  let at = 0, p = 0, vel = 0, raf = 0, last = 0, on = false, pos = 0, began = 0, note = 0, ctx, out, timer;
+  const now = () => on ? Math.min(LONG, pos + (performance.now() - began) / 1000) : pos, mm = (t) => `0:${String(Math.floor(t)).padStart(2, '0')}`;
+  const show = () => { const t = now(); s.style.setProperty('--t', t / LONG); bar.value = t; bar.setAttribute('aria-valuetext', `${Math.floor(t)} of ${LONG} seconds`); $('.n').firstChild.textContent = mm(t); };
+  const ring = (f, when, long, kind) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = kind; o.frequency.value = f; g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(.16, when + .03); g.gain.exponentialRampToValueAtTime(.0008, when + long); o.connect(g).connect(out); o.start(when); o.stop(when + long + .05); };
+  const tick = () => { const t = now(), [, , , low, steps, rate, kind] = ALL[at]; show(); if (t >= LONG) return go(at + 1 < ALL.length ? at + 1 : 0);
+    while (ctx && note / rate < t + .3) { const when = ctx.currentTime + Math.max(0, note / rate - t), bar4 = Math.floor(note / 8) % 4; if (note / rate >= t - .02) { ring(low * 2 ** ((steps[note % 8] + [0, -5, -3, -7][bar4]) / 12), when, 2.4 / rate + .5, kind); if (note % 8 === 0) ring(low / 2 * 2 ** ([0, -5, -3, -7][bar4] / 12), when, 8 / rate, 'sine'); } note++; } };
+  const set = (y) => { pos = now(); on = y; began = performance.now(); note = Math.ceil(pos * ALL[at][5]); clearInterval(timer); play.ariaLabel = y ? 'Stop' : 'Play'; play.querySelector('path').setAttribute('d', y ? STOP : PLAY); k.classList.toggle('on', y);
+    if (y) { try { if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = .7; const d = ctx.createDelay(1), f = ctx.createGain(); d.delayTime.value = .34; f.gain.value = .32; out.connect(ctx.destination); out.connect(d); d.connect(f).connect(d); f.connect(ctx.destination); } ctx.resume(); } catch { /* no sound here: the card still keeps time */ } timer = setInterval(tick, 100); } else ctx?.suspend(); show(); };
+  const words = () => { $('h2').textContent = ALL[at][0]; say.textContent = ALL[at][1]; $('.prev').disabled = false; };
+  const paint = () => k.style.setProperty('--p', p.toFixed(4));
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; for (; dt > 0; dt -= .004) { vel += ((at - p) * 130 - vel * 21) * .004; p += vel * .004; } if (calm.matches || Math.abs(at - p) + Math.abs(vel) < .002) { p = at; vel = 0; } paint(); raf = p === at ? 0 : requestAnimationFrame(step); };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const go = (i) => { const was = on; if (i !== at) { if (was) set(false); at = Math.max(0, Math.min(ALL.length - 1, i)); pos = 0; words(); const h = $('.w'); if (!calm.matches) for (const e of [$('h2'), say]) e.animate([{ opacity: 0, transform: `translateX(${i > p ? 40 : -40}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); if (was) set(true); show(); } else if (on && now() >= LONG) { pos = 0; began = performance.now(); note = 0; } run(); };
+  play.onclick = () => set(!on); $('.next').onclick = () => go((at + 1) % ALL.length); $('.prev').onclick = () => { if (now() > 3) { const y = on; on = false; pos = 0; if (y) set(true); show(); } else go((at + ALL.length - 1) % ALL.length); };
+  bar.addEventListener('input', () => { const y = on; on = false; pos = +bar.value; if (y) set(true); show(); });
+  let h = null;
+  k.addEventListener('pointerdown', (e) => { if (e.button || e.target.closest('button,.bar')) return; h = { x: e.clientX, p, px: e.clientX, t: e.timeStamp, v: 0, on: false }; });
+  k.addEventListener('pointermove', (e) => { if (!h) return; const W = k.clientWidth * .8, dx = e.clientX - h.x; if (!h.on) { if (Math.abs(dx) < 6) return; h.on = true; k.setPointerCapture(e.pointerId); k.classList.add('held'); cancelAnimationFrame(raf); raf = 0; } h.v = h.v * .5 + (e.clientX - h.px) / Math.max(1, e.timeStamp - h.t) * 500; h.px = e.clientX; h.t = e.timeStamp; let q = h.p - dx / W; if (q < 0) q *= .3; if (q > ALL.length - 1) q = ALL.length - 1 + (q - ALL.length + 1) * .3; p = q; paint(); });
+  const drop = (e) => { if (!h) return; const g = h; h = null; k.classList.remove('held'); if (!g.on) return; vel = -g.v / k.clientWidth; const goal = e.type === 'pointercancel' ? at : p + vel * .22; go(Math.max(0, Math.min(ALL.length - 1, goal > at + .24 ? at + 1 : goal < at - .24 ? at - 1 : at))); }; k.addEventListener('pointerup', drop); k.addEventListener('pointercancel', drop);
+  words(); paint(); show();
+}
+</script>

@@ -1,0 +1,100 @@
+<!--
+id: card-map-place
+title: A place on a small deep map, with the true walk to it
+use: one address people walk to: a shop, a clinic, a meeting point
+not: many places at once, or directions by car
+motion: the town moves under the finger and glides on; the way and the minutes are worked out again at every step; the card slides up in 480ms
+keys: arrows move the map, with Shift further; Enter on the pin or the card opens and closes it
+scene: a made-up town, drawn: streets, houses with height, a river with two bridges, a park
+-->
+<style>
+.c-card-map-place{container-type:inline-size;font-family:var(--font-body);color:var(--ink)}
+.c-card-map-place .s{position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .93 .012 95)}
+.c-card-map-place canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;cursor:grab;touch-action:none;outline:0;color:oklch(from var(--accent) min(l,.56) c h);user-select:none;-webkit-user-select:none}.c-card-map-place canvas:active{cursor:grabbing}
+.c-card-map-place canvas:not(.by):focus-visible{outline:4px solid #000;outline-offset:-10px;border-radius:var(--r-l)}
+.c-card-map-place .g{position:absolute;left:clamp(12px,2.4cqi,26px);bottom:clamp(12px,2.4cqi,26px);width:25rem;box-sizing:border-box;border-radius:min(calc(var(--r-l)*.75),50px);corner-shape:var(--corner);--k:oklch(from var(--accent) .23 .025 255);--q:oklch(from var(--accent) .42 .025 255);color:var(--k);background:rgb(255 255 255/.8);box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),0 26px 44px -18px rgb(0 0 0/.4),0 3px 10px rgb(0 0 0/.12);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);overflow:hidden}
+.c-card-map-place button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-card-map-place .t{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:20px 26px}
+.c-card-map-place .t::before{content:"";position:absolute;left:50%;top:9px;width:38px;height:5px;translate:-50% 0;border-radius:9px;background:rgb(0 0 0/.24)}
+.c-card-map-place .t .h{margin:8px 0 0;color:var(--k);font:var(--display-weight) clamp(1.6rem,3cqi,1.95rem)/1.04 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch)}.c-card-map-place .t span{display:block;margin-top:5px;text-wrap:balance;font-weight:500;color:var(--q)}
+.c-card-map-place .t b{margin-top:8px;font:var(--display-weight) 3.6rem/.86 var(--font-display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}.c-card-map-place .t b small{font-size:.32em;letter-spacing:-.02em;margin-left:.2em}
+.c-card-map-place .m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .48s var(--spring)}.c-card-map-place .up .m{grid-template-rows:1fr}
+.c-card-map-place .m>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .4s}.c-card-map-place .up .m>div{visibility:visible}
+.c-card-map-place .p{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:center;padding:2px 26px 0}.c-card-map-place .p img{width:128px;height:128px;object-fit:cover;object-position:46% 50%;border-radius:min(var(--r-m),28px);corner-shape:var(--corner)}
+.c-card-map-place .p p{margin:0;font-weight:600;line-height:1.35}.c-card-map-place .p p+p{margin-top:9px;font-weight:500;color:var(--q)}
+.c-card-map-place .go{display:grid;place-items:center;width:calc(100% - 28px);min-height:58px;margin:18px 14px 14px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;color:#fff;background:linear-gradient(rgb(255 255 255/.16),#0000 55%),var(--k);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 12px 20px -10px rgb(0 0 0/.55);transition:scale .35s var(--spring)}.c-card-map-place .go:active{scale:.97}
+.c-card-map-place button:focus-visible{outline:3px solid var(--k);outline-offset:-5px}.c-card-map-place .go:focus-visible{outline-offset:3px}
+.c-card-map-place .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:39.99rem){.c-card-map-place .s{height:44rem}.c-card-map-place .g{left:10px;right:10px;bottom:10px;width:auto}.c-card-map-place .t{padding:18px 22px}.c-card-map-place .p{grid-template-columns:104px minmax(0,1fr);padding:0 22px}.c-card-map-place .p img{width:104px;height:104px}}
+@media (forced-colors:active){.c-card-map-place :is(.g,.go){border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-map-place *{transition:none!important}}
+</style>
+<section class="c-card-map-place" aria-label="The way to the Corner Cup, a sample place"><div class="s">
+  <canvas tabindex="0" role="application" aria-label="Map. Arrows move you through the town" aria-describedby="card-map-place-s"></canvas>
+  <div class="g up"><button class="t" type="button" aria-expanded="true"><span style="margin:0"><span class="h">The Corner Cup</span><span class="d"></span></span><b></b></button>
+    <div class="m"><div><div class="p"><img src="pictures/food-1.webp" alt="A flat white in a glass on a wooden counter"><div><p class="o"></p><p class="w"></p></div></div><button class="go" type="button">Walk me there</button></div></div></div>
+  <span class="sr" id="card-map-place-s" role="status"></span>
+</div></section>
+<script type="module">
+// The town, in metres: blocks of 96 by 74 with streets of 14 between. The river lies between two streets and is crossed on two bridges.
+const BX = 110, BY = 88, ST = 14, COLS = 9, ROWS = 8, RIVER = 1, BRIDGE = [-2, 1], GOAL = [-1, -1], PARK = [[-2, 1], [-2, 2], [3, -2]], PACE = 75, OPEN = 7.5, SHUT = 18;
+const X = (i) => i * BX, Y = (j) => j * BY, wet = (x) => x > X(RIVER) + 20 && x < X(RIVER + 1) - 20;
+let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, houses = [], trees = [];
+for (let j = -ROWS; j < ROWS; j++) for (let i = -COLS; i < COLS; i++) {
+  if (i === RIVER) { for (let k = 0; k < 4; k++) if (rnd() > .3) { trees.push([X(i) + 13, Y(j) + 14 + k * 20, 5]); trees.push([X(i + 1) - 13, Y(j) + 16 + k * 20, 5]); } continue; }
+  const x0 = X(i) + ST / 2 + 3, y0 = Y(j) + ST / 2 + 3, w = BX - ST - 6, h = BY - ST - 6; if (PARK.some(([a, b]) => a === i && b === j)) { for (let k = 0; k < 15; k++) trees.push([x0 + 8 + rnd() * (w - 16), y0 + 8 + rnd() * (h - 16), 5 + rnd() * 4]); continue; }
+  const cut = [0, .3 + rnd() * .12, .64 + rnd() * .1, 1], row = .46 + rnd() * .1; for (let a = 0; a < 3; a++) for (const [b0, b1] of rnd() > .72 ? [[0, 1]] : [[0, row], [row, 1]]) { if (rnd() > .93) { trees.push([x0 + w * (cut[a] + .15), y0 + h * (b0 + .2), 6]); continue; } houses.push([x0 + w * cut[a] + 1.4, y0 + h * b0 + 1.4, x0 + w * cut[a + 1] - 1.4, y0 + h * b1 - 1.4, 9 + rnd() * rnd() * 34, rnd()]); }
+}
+for (const s of document.querySelectorAll('.c-card-map-place')) {
+  const $ = (q) => s.querySelector(q), box = $('.s'), cv = $('canvas'), g = cv.getContext('2d'), sr = $('.sr'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W, H, d, me = [2.25 * BX, 1 * BY], v = [0, 0], raf = 0, last = 0, h = null, k = 1.55, mid = [0, 0], walk = null, way, tell;
+  const css = (l, c, hue, a = 1) => `oklch(${l} ${c} ${hue}/${a})`, accent = getComputedStyle(cv).color;
+  // One eye above the town, leaning back: what is higher is nearer, so it is larger and moves away from the middle.
+  const at = (x, y, z = 0) => { const f = k * (1 + z * .0052), dy = (y - me[1]) * .8; return [mid[0] + (x - me[0]) * f, mid[1] + (dy - z * .5) * f]; };
+  const poly = (P, c) => { g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = c; g.fill(); }, flat = (x0, y0, x1, y1, c) => poly([at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)], c);
+  /* The walk: to the nearest street, along streets only, and over a bridge when the river lies between. */
+  const route = () => {
+    const [x, y] = me, gx = X(GOAL[0]), gy = Y(GOAL[1]), rx = Math.round(x / BX), ry = Math.round(y / BY), i = wet(x) ? (x - X(RIVER) < BX / 2 ? RIVER : RIVER + 1) : rx, side = (n) => n <= RIVER, ways = [], up = Math.abs(x - X(i)) <= Math.abs(y - Y(ry)) || wet(x) && !BRIDGE.includes(ry), P = [[x, y], up ? [X(i), y] : [x, Y(ry)]];
+    const cross = side(i) !== side(GOAL[0]), near = [Math.floor(x / BX), Math.ceil(x / BX)].filter((n) => side(n) === side(i)); if (!cross) ways.push(up ? [...P, [X(i), gy], [gx, gy]] : [...P, [gx, Y(ry)], [gx, gy]]); else for (const b of BRIDGE) for (const n of up ? [i] : near) ways.push(up || b === ry ? [...P, [up ? X(i) : x, Y(b)], [X(RIVER), Y(b)], [X(RIVER), gy], [gx, gy]] : [...P, [X(n), Y(ry)], [X(n), Y(b)], [X(RIVER), Y(b)], [X(RIVER), gy], [gx, gy]]);
+    const long = (Q) => Q.reduce((n, p, j) => j ? n + Math.hypot(p[0] - Q[j - 1][0], p[1] - Q[j - 1][1]) : 0, 0), best = ways.map((Q) => [long(Q), Q]).sort((a, b) => a[0] - b[0])[0]; return { m: best[0], P: best[1], over: cross ? (best[1].some((p) => p[1] === Y(BRIDGE[0])) && best[1].filter((p) => p[1] === Y(BRIDGE[0])).length > 1 ? 'over the north bridge' : 'over the south bridge') : 'this side of the river' };
+  };
+  const draw = () => {
+    g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = css(.955, .008, 95); g.fillRect(0, 0, W, H); const seen = ([x0, y0, x1, y1], m = 60) => { const a = at(x0, y0), b = at(x1, y1); return b[0] > -m && a[0] < W + m && b[1] > -m && a[1] < H + m * 2; };
+    for (let j = -ROWS; j < ROWS; j++) for (let i = -COLS; i < COLS; i++) { const r = [X(i) + ST / 2, Y(j) + ST / 2, X(i + 1) - ST / 2, Y(j + 1) - ST / 2]; if (i !== RIVER && seen(r)) flat(...r, PARK.some(([a, b]) => a === i && b === j) ? css(.86, .09, 142) : css(.905, .012, 90)); }
+    const R = [X(RIVER) + 20, -ROWS * BY, X(RIVER + 1) - 20, ROWS * BY]; flat(R[0] - 3, R[1], R[2] + 3, R[3], css(.84, .014, 90)); { const a = at(R[0], 0), b = at(R[2], 0), l = g.createLinearGradient(a[0], 0, b[0], 0); l.addColorStop(0, css(.66, .1, 226)); l.addColorStop(.16, css(.75, .09, 222)); l.addColorStop(1, css(.8, .08, 216)); poly([at(R[0], R[1]), at(R[2], R[1]), at(R[2], R[3]), at(R[0], R[3])], l); }
+    for (const b of BRIDGE) { flat(R[0] - 6, Y(b) - 1, R[2] + 6, Y(b) + 13, css(.5, .07, 235, .4)); flat(R[0] - 8, Y(b) - 8, R[2] + 8, Y(b) + 8, css(.985, .006, 95)); flat(R[0] - 8, Y(b) + 7, R[2] + 8, Y(b) + 10, css(.8, .015, 90)); }
+    const line = (P, w, c) => { g.beginPath(); P.forEach((p, i) => { const q = at(...p); i ? g.lineTo(...q) : g.moveTo(...q); }); g.lineWidth = w; g.strokeStyle = c; g.lineJoin = g.lineCap = 'round'; g.stroke(); };
+    // Shadows first, all of them, then the way, then what stands up from far to near.
+    const L = houses.filter((b) => seen(b)); g.fillStyle = css(.45, .03, 265, .2); for (const [x0, y0, x1, y1, z] of L) { const e = z * .75, f = z * .42; g.beginPath(); [[x0, y0], [x1, y0], [x1 + e, y0 + f], [x1 + e, y1 + f], [x0 + e, y1 + f], [x0, y1]].forEach((p, i) => { const q = at(...p); i ? g.lineTo(...q) : g.moveTo(...q); }); g.fill(); }
+    const w = Math.max(4.5, 6 * k / 1.55); line(way.P, w + 4, '#fff'); line(way.P, w, accent);
+    const all = [...L.map((b) => [b[3], 0, b]), ...trees.filter((t) => seen([t[0], t[1], t[0], t[1]])).map((t) => [t[1], 1, t])].sort((a, b) => a[0] - b[0]);
+    for (const [, tree, o] of all) {
+      if (tree) { const [x, y, r] = o, q = at(x, y, r * 1.6), a = at(x + 3, y + 3), z = r * k; g.fillStyle = css(.4, .05, 150, .22); g.beginPath(); g.ellipse(a[0], a[1], z, z * .7, 0, 0, 7); g.fill(); const c = g.createRadialGradient(q[0] - z * .35, q[1] - z * .45, 0, q[0], q[1], z * 1.1); c.addColorStop(0, css(.84, .13, 135)); c.addColorStop(1, css(.6, .12, 148)); g.fillStyle = c; g.beginPath(); g.arc(q[0], q[1], z, 0, 7); g.fill(); continue; }
+      const [x0, y0, x1, y1, z, t] = o, T = [at(x0, y0, z), at(x1, y0, z), at(x1, y1, z), at(x0, y1, z)], B = [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)], hue = 70 + t * 30, c = .012 + t * .016;
+      if (T[0][0] > B[0][0]) poly([B[0], T[0], T[3], B[3]], css(.9, c, hue)); if (T[1][0] < B[1][0]) poly([B[1], T[1], T[2], B[2]], css(.76, c * 1.3, hue)); if (T[3][1] < B[3][1]) poly([B[3], T[3], T[2], B[2]], css(.83, c * 1.2, hue)); poly(T, css(.985, c * .5, hue)); g.strokeStyle = 'rgb(255 255 255/.9)'; g.lineWidth = 1; g.stroke();
+    }
+    // The way shows faintly through the houses it passes behind.
+    g.globalAlpha = .34; line(way.P, 5 * k / 1.55, accent); g.globalAlpha = 1;
+    const p = at(X(GOAL[0]), Y(GOAL[1])), top = p[1] - 62; g.fillStyle = 'rgb(0 0 0/.28)'; g.beginPath(); g.ellipse(p[0], p[1], 11, 5, 0, 0, 7); g.fill(); g.strokeStyle = css(.3, .02, 260); g.lineWidth = 3; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[0], top); g.stroke(); g.save(); g.shadowColor = 'rgb(0 0 0/.4)'; g.shadowBlur = 16; g.shadowOffsetY = 9; g.fillStyle = accent; g.beginPath(); g.arc(p[0], top, 25, 0, 7); g.fill(); g.restore(); const sh = g.createLinearGradient(0, top - 25, 0, top + 10); sh.addColorStop(0, 'rgb(255 255 255/.45)'); sh.addColorStop(1, 'rgb(255 255 255/0)'); g.fillStyle = sh; g.beginPath(); g.arc(p[0], top, 25, 0, 7); g.fill();
+    g.save(); g.translate(p[0] - 1.5, top + .5); g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-9, -5); g.lineTo(7, -5); g.lineTo(7, 1); g.arc(-1, 1, 8, 0, Math.PI); g.closePath(); g.moveTo(7, -3); g.arc(8, 0, 4, -1.5, 1.6); g.stroke(); g.restore();
+    const m = at(...me); g.save(); g.shadowColor = 'rgb(0 0 0/.35)'; g.shadowBlur = 10; g.shadowOffsetY = 4; g.fillStyle = '#fff'; g.beginPath(); g.arc(m[0], m[1], 13, 0, 7); g.fill(); g.restore(); g.fillStyle = css(.28, .02, 260); g.beginPath(); g.arc(m[0], m[1], 8, 0, 7); g.fill();
+  };
+  const words = () => {
+    const min = Math.max(way.m < 25 ? 0 : 1, Math.round(way.m / PACE)), now = new Date(), t = now.getHours() + now.getMinutes() / 60, left = Math.round((SHUT - t) * 60), then = new Date(+now + min * 6e4), hm = (n) => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}` : `${n} min`, isOpen = t >= OPEN && t < SHUT;
+    $('.t b').innerHTML = min ? `${min}<small>min</small>` : 'Here'; $('.d').textContent = min ? `${Math.round(way.m / 10) * 10} m on foot, ${way.over}` : 'You are at the door'; $('.o').textContent = isOpen ? `Open until 18:00, ${hm(left)} more` : `Shut now, opens at 7:30`;
+    $('.w').textContent = !min ? 'The door is on the corner.' : !isOpen ? `To be the first one in, leave at ${new Date(new Date(2020, 0, 1, 7, 30) - min * 6e4).toTimeString().slice(0, 5)}.` : left <= min ? 'You would find it shut.' : `Leave now and you are there at ${then.toTimeString().slice(0, 5)}.`; $('.go').textContent = walk ? 'Stop here' : min ? 'Walk me there' : 'Back to the start'; clearTimeout(tell); if (!walk) tell = setTimeout(() => { sr.textContent = min ? `${min} minutes, ${$('.d').textContent}.` : 'You are at the door.'; }, 500);
+  };
+  const put = (x, y) => { me = [Math.max(X(-5), Math.min(X(6), x)), Math.max(Y(-5), Math.min(Y(5), y))]; way = route(); draw(); words(); };
+  const step = (t) => {
+    const dt = Math.min(.2, (t - last) / 1000 || .016); last = t;
+    if (walk) { let go = Math.max(170, walk.m / 5) * dt; const P = walk.P; while (go > 0 && P.length > 1) { const [a, b] = P, l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l <= go) { P.shift(); go -= l; } else { P[0] = [a[0] + (b[0] - a[0]) * go / l, a[1] + (b[1] - a[1]) * go / l]; go = 0; } } const e = P[0]; if (P.length < 2) walk = null; put(...e); } else { put(me[0] - v[0] * dt, me[1] - v[1] * dt); const f = Math.exp(-dt * 4.5); v = v.map((q) => q * f); }
+    raf = walk || Math.hypot(...v) > 5 ? requestAnimationFrame(step) : 0; };
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }, still = () => { cancelAnimationFrame(raf); raf = 0; v = [0, 0]; if (walk) { walk = null; words(); } };
+  const lift = (y) => { $('.g').classList.toggle('up', y); $('.t').ariaExpanded = String(y); }; $('.t').onclick = () => lift(!$('.g').classList.contains('up'));
+  cv.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); cv.classList.add('by'); cv.focus({ preventScroll: true }); still(); cv.setPointerCapture(e.pointerId); h = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: e.timeStamp }; });
+  cv.addEventListener('pointermove', (e) => { if (!h) return; const dx = (e.clientX - h.x) / k, dy = (e.clientY - h.y) / k / .8, dt = Math.max(1, e.timeStamp - h.t) / 1000; v = [v[0] * .5 + dx / dt * .5, v[1] * .5 + dy / dt * .5]; h.x = e.clientX; h.y = e.clientY; h.t = e.timeStamp; put(me[0] - dx, me[1] - dy); });
+  const drop = (e) => { if (!h) return; const o = h; h = null; if (e.timeStamp - o.t > 80 || calm.matches) v = [0, 0]; if (Math.hypot(e.clientX - o.sx, e.clientY - o.sy) < 6) { v = [0, 0]; const p = at(X(GOAL[0]), Y(GOAL[1])), r = cv.getBoundingClientRect(); if (Math.hypot(e.clientX - r.left - p[0], e.clientY - r.top - p[1] + 50) < 46) lift(!$('.g').classList.contains('up')); return; } run(); }; cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+  cv.addEventListener('blur', () => cv.classList.remove('by')); cv.addEventListener('keydown', (e) => { cv.classList.remove('by'); const q = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === 'Enter') lift(!$('.g').classList.contains('up')); if (!q) return; e.preventDefault(); still(); const n = e.shiftKey ? 80 : 20; put(me[0] + q[0] * n, me[1] + q[1] * n); });
+  $('.go').onclick = () => { if (walk) return still(); still(); if (way.m < 25) return put(2.25 * BX, BY); if (calm.matches) return put(X(GOAL[0]), Y(GOAL[1])); walk = { m: way.m, P: way.P.map((p) => [...p]) }; run(); };
+  const fit = () => { W = box.clientWidth; H = box.clientHeight; d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; k = W < 640 ? .7 : W < 960 ? 1.1 : 1.5; mid = W < 640 ? [W * .82, H * .36] : W < 960 ? [W * .8, H * .435] : [W * .72, H * .56]; put(...me); }; new ResizeObserver(fit).observe(box); fit(); const beat = setInterval(() => s.isConnected ? words() : clearInterval(beat), 30000);
+}
+</script>

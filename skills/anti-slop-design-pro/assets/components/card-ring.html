@@ -1,0 +1,74 @@
+<!--
+id: card-ring
+title: Three glass rings of a day, and each unrolls to its week
+use: three small habits with a goal each: water, air, pages; or three meters of one machine
+not: things without a goal, or more than three
+motion: a ring fills on a spring when you add to it; pressed, it lets go at one end and rolls out flat in 700ms, then the six days before it come in above
+keys: Tab to the names and the plus keys, Enter unrolls, Escape rolls it up again
+-->
+<style>
+.c-card-ring{--bg:oklch(from var(--accent) .235 .06 330);container-type:inline-size;font-family:var(--font-body);color:#fff}
+.c-card-ring .k{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:center;gap:clamp(20px,5cqi,64px);padding:clamp(22px,4cqi,44px) clamp(22px,5cqi,60px) clamp(22px,4cqi,44px) clamp(18px,3.4cqi,40px);border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(70% 90% at 24% -10%,oklch(from var(--bg) calc(l + .16) calc(c*1.5) h),#0000 74%),radial-gradient(60% 70% at 40% 116%,oklch(from var(--bg) calc(l + .12) calc(c*1.7) 20),#0000 80%),var(--bg)}
+.c-card-ring svg{display:block;width:100%;height:auto;max-height:37rem;overflow:visible;fill:none;stroke-linecap:round;touch-action:manipulation}
+.c-card-ring .tr{stroke:rgb(255 255 255/.36)}.c-card-ring .ri{stroke:oklch(from var(--bg) calc(l + .085) calc(c*1.1) h)}.c-card-ring .dp{stroke:oklch(from var(--bg) calc(l - .03) c h)}
+.c-card-ring .ring{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-card-ring text{fill:#fff;font:600 clamp(17px,40px - 2.17cqi,25px) var(--font-body);font-variant-numeric:tabular-nums}
+.c-card-ring .days text{font-size:clamp(18px,40px - 2.17cqi,25px)}.c-card-ring .days text.v{text-anchor:end}
+.c-card-ring .row{display:grid;gap:clamp(6px,1.2cqi,14px)}
+.c-card-ring .h{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:6px 0;border-top:1px solid rgb(255 255 255/.16)}.c-card-ring .h:first-child{border:0}
+.c-card-ring button{all:unset;box-sizing:border-box;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-card-ring button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:18px}
+.c-card-ring .n{padding:14px 0;transition:opacity .25s}.c-card-ring .k.open .h:not(.on) .n{opacity:.62}
+.c-card-ring .n b{display:block;font:var(--display-weight) clamp(3rem,7.2cqi,4.75rem)/.9 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:var(--c)}
+.c-card-ring .n b small{font-size:.36em;letter-spacing:-.02em;margin-left:.35em;color:#fff;font-weight:600}
+.c-card-ring .n span{display:block;margin-top:9px;font-weight:500;font-size:var(--text-2)}
+.c-card-ring .p{display:grid;place-items:center;width:64px;height:64px;border-radius:50%!important;background:linear-gradient(rgb(255 255 255/.2),rgb(255 255 255/.06) 60%),oklch(from var(--bg) calc(l + .1) c h);box-shadow:inset 0 1.5px 1px -.5px rgb(255 255 255/.7),inset 0 0 0 .5px rgb(255 255 255/.24),0 1px 2px rgb(0 0 0/.4),0 14px 22px -10px rgb(0 0 0/.6);transition:scale .35s var(--spring)}.c-card-ring .p:active{scale:.92}
+.c-card-ring .p svg{width:26px;height:26px;stroke:var(--c);stroke-width:2.4}
+.c-card-ring .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (hover:hover){.c-card-ring .p:hover{background-color:oklch(from var(--bg) calc(l + .16) c h)}}
+@container (max-width:39.99rem){.c-card-ring .k{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 22px 18px}.c-card-ring text{font-size:24px}.c-card-ring .days text{font-size:25px}.c-card-ring .n{padding:8px 0}.c-card-ring .p{width:56px;height:56px}}
+@media (forced-colors:active){.c-card-ring :is(text){fill:CanvasText}.c-card-ring .p{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-ring :is(.n,.p){transition:none}}
+</style>
+<section class="c-card-ring" aria-label="Today, three small things"><div class="k">
+  <svg viewBox="0 0 600 600" aria-hidden="true"><g class="days"></g><g class="rings"></g></svg>
+  <div class="row"></div><span class="sr" role="status"></span>
+</div></section>
+<script type="module">
+// A sample week: the six days before today, then today. The last number is what one press adds.
+const ALL = [['glasses', 'Water', 8, [7, 8, 5, 9, 6, 8, 5], 1, 'oklch(.83 .12 215)', 'glass'], ['minutes', 'Outside', 60, [35, 80, 20, 64, 15, 48, 40], 5, 'oklch(.85 .17 125)', 'minute'], ['pages', 'Read', 30, [12, 30, 24, 0, 41, 18, 9], 3, 'oklch(.82 .13 62)', 'page']];
+const NS = 'http://www.w3.org/2000/svg', R = [252, 190, 128], W = 44;
+for (const s of document.querySelectorAll('.c-card-ring')) {
+  const $ = (q) => s.querySelector(q), k = $('.k'), calm = matchMedia('(prefers-reduced-motion:reduce)'), sr = $('.sr'); let sel = -1, last = 0, raf = 0;
+  const now = ALL.map((a) => a[3][6]), fill = ALL.map(() => 0), fv = [0, 0, 0], roll = [0, 0, 0], away = [0, 0, 0]; let days = 0, shown = -1;
+  const el = (n, at, up) => { const e = document.createElementNS(NS, n); for (const [a, b] of Object.entries(at)) e.setAttribute(a, b); up.append(e); return e; };
+  // A tube of glass is five strokes along one path: its edge, its wall, its hollow, what is in it, and the light along its upper side.
+  const tube = (up, c) => { const g = el('g', { class: 'ring' }, up); return { g, track: el('path', { class: 'tr', 'stroke-width': W }, g), rim: el('path', { class: 'ri', 'stroke-width': W - 2.6 }, g), deep: el('path', { class: 'dp', 'stroke-width': W - 11 }, g), fill: el('path', { stroke: c, 'stroke-width': W - 14 }, g), sheen: el('path', { stroke: 'rgb(255 255 255/.55)', 'stroke-width': 3.5 }, g) }; };
+  const rings = ALL.map((a, i) => { const t = tube($('.rings'), a[5]); t.name = el('text', { x: 300 - 40, y: 300 - R[i] + 6, 'text-anchor': 'end' }, t.g); t.name.textContent = a[1]; t.g.addEventListener('click', () => open(sel === i ? -1 : i)); return t; });
+  const rows = Array.from({ length: 6 }, () => { const t = tube($('.days'), '#fff'); t.g.style.cursor = 'default'; return t; }), label = Array.from({ length: 7 }, (_, i) => [el('text', { x: 6, y: 0 }, $('.days')), el('text', { x: 596, y: 0, class: 'v' }, $('.days'))]);
+  $('.row').innerHTML = ALL.map((a, i) => `<div class="h" style="--c:${a[5]}"><button class="n" type="button" aria-expanded="false"><b></b><span></span></button><button class="p" type="button" aria-label="${a[4]} more ${a[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>`).join('');
+  const names = [...s.querySelectorAll('.n')], Y = (i) => 48 + i * 83, X0 = 108, X1 = 512;
+  /* From three quarters of a circle to a straight line: the length and the curve change together, the first point stays where the light is. */
+  const line = (r, u, from, to, off = 0) => { const L = (r * Math.PI * 1.5) * (1 - u) + (X1 - X0) * u, k = (1 - u) / r, sx = 300 * (1 - u) + X0 * u, sy = (300 - r) * (1 - u) + Y(6) * u, N = Math.max(2, Math.ceil(56 * (to - from))); let d = ''; for (let j = 0; j <= N; j++) { const l = L * (from + (to - from) * j / N), a = l * k, x = k > 1e-5 ? sx + Math.sin(a) / k : sx + l, y = k > 1e-5 ? sy + (1 - Math.cos(a)) / k : sy; d += `${j ? 'L' : 'M'}${(x + Math.sin(a) * off).toFixed(1)} ${(y - Math.cos(a) * off).toFixed(1)}`; } return d; };
+  const put = (t, r, u, f, o) => { t.g.style.opacity = o; t.g.style.display = o < .01 ? 'none' : ''; if (o < .01) return; const p = line(r, u, 0, 1); t.track.setAttribute('d', p); t.rim.setAttribute('d', p); t.deep.setAttribute('d', p); const y = f > .002; t.fill.style.display = t.sheen.style.display = y ? '' : 'none'; if (y) { t.fill.setAttribute('d', line(r, u, 0, Math.min(1, f))); t.sheen.setAttribute('d', line(r, u, 0, Math.min(1, f), 8)); } };
+  const draw = () => {
+    const S = (x) => x * x * (3 - 2 * x);
+    rings.forEach((t, i) => { put(t, R[i], S(roll[i]), fill[i], 1 - away[i]); t.name.style.opacity = Math.max(0, 1 - roll[i] * 4); });
+    if (shown >= 0) { const a = ALL[shown]; rows.forEach((t, i) => { const q = Math.max(0, Math.min(1, days * 2.2 - (5 - i) * .22)); t.fill.setAttribute('stroke', a[5]); t.g.setAttribute('transform', `translate(0 ${Y(i) - Y(6) + (1 - q) * 26})`); put(t, 100, 1, a[3][i] / a[2] * q, q); }); }
+    label.forEach(([d, v], i) => { const q = Math.max(0, Math.min(1, days * 2.2 - (6 - i) * .2)); for (const e of [d, v]) { e.setAttribute('y', Y(i) + 7); e.style.opacity = q; } });
+  };
+  const step = (t) => {
+    let dt = Math.min(.2, (t - last) / 1000 || .016), busy = false; last = t; const cm = calm.matches; if (cm) dt = 0;
+    ALL.forEach((a, i) => { const f = now[i] / a[2]; for (let q = dt; q > 0; q -= .004) { fv[i] += ((f - fill[i]) * 80 - fv[i] * 13) * .004; fill[i] += fv[i] * .004; } if (cm) { fill[i] = f; fv[i] = 0; } const r = sel === i ? 1 : 0, o = sel >= 0 && sel !== i ? 1 : 0; if (r || !days || cm) roll[i] = cm ? r : r ? Math.min(1, roll[i] + dt / .7) : Math.max(0, roll[i] - dt / .6); away[i] = cm ? o : o ? Math.min(1, away[i] + dt / .22) : roll.every((x) => x < .35) ? Math.max(0, away[i] - dt / .3) : away[i]; if (Math.abs(f - fill[i]) + Math.abs(fv[i]) > .001 || roll[i] !== r || away[i] !== o) busy = true; });
+    const g = sel >= 0 && roll[sel] > .72 && shown === sel ? 1 : 0; days = cm ? (sel >= 0 ? 1 : 0) : g ? Math.min(1, days + dt / .6) : Math.max(0, days - dt / .18); if (!days && sel >= 0) { shown = sel; tell(); } if (sel < 0 ? days > 0 : days < 1) busy = true; if (cm && sel >= 0) { shown = sel; tell(); }
+    draw(); raf = busy ? requestAnimationFrame(step) : 0;
+  };
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { const a = ALL[shown]; label.forEach(([d, v], i) => { const t = new Date(); t.setDate(t.getDate() - 6 + i); d.textContent = i === 6 ? 'Today' : t.toLocaleDateString('en-GB', { weekday: 'short' }); v.textContent = i === 6 ? now[shown] : a[3][i]; }); };
+  const words = () => ALL.forEach((a, i) => { const left = a[2] - now[i], v = [...a[3].slice(0, 6), now[i]], met = v.filter((x) => x >= a[2]).length; names[i].innerHTML = `<b>${now[i]}<small>of ${a[2]} ${a[0]}</small></b><span>${sel === i ? `${met ? `${met} of 7 days` : 'No day yet'} reached it, ${Math.round(v.reduce((x, y) => x + y) / 7)} on average` : `${a[1]}: ${left > 0 ? `${left} to go` : 'done for today'}`}</span>`; names[i].ariaExpanded = String(sel === i); names[i].parentNode.classList.toggle('on', sel === i); });
+  const open = (i) => { sel = i; k.classList.toggle('open', i >= 0); words(); sr.textContent = i >= 0 ? `${ALL[i][1]}, seven days: ${[...ALL[i][3].slice(0, 6), now[i]].join(', ')} ${ALL[i][0]}.` : 'Back to today.'; go(); };
+  names.forEach((b, i) => { b.onclick = () => open(sel === i ? -1 : i); b.nextElementSibling.onclick = () => { now[i] += ALL[i][4]; words(); if (shown === i) tell(); sr.textContent = `${ALL[i][1]}: ${now[i]} of ${ALL[i][2]} ${ALL[i][0]}${now[i] >= ALL[i][2] ? ', done for today' : ''}.`; go(); }; });
+  k.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel >= 0) { const b = names[sel]; open(-1); b.focus(); } });
+  words(); if (calm.matches) ALL.forEach((a, i) => { fill[i] = now[i] / a[2]; }); draw(); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); go(); } }).observe(k);
+}
+</script>

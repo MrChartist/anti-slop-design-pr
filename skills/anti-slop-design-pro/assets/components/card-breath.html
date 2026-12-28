@@ -1,0 +1,57 @@
+<!--
+id: card-breath
+title: A soft card that gives way where you press it
+use: something to do slowly with a hand on the screen: a minute of breathing, a pause between two calls
+not: for a quick press, or as a health device; it counts seconds and nothing more
+motion: the card sinks under the finger for as long as you breathe in, up to five seconds, and rises on the way out; it leans toward the finger and is lit from the far side
+keys: hold Space to breathe in, let go to breathe out; arrows choose the side that sinks
+-->
+<style>
+.c-card-breath{--b:oklch(from var(--accent) .83 .085 42);--up:oklch(from var(--accent) .93 .05 58);--lo:oklch(from var(--accent) .52 .115 32);--tx:oklch(from var(--accent) .33 .085 28);--d:0;--x:50;--y:50;--fx:0;--fy:0;container-type:inline-size;position:relative;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--tx);background:radial-gradient(90% 80% at 50% -8%,var(--up),#0000 80%),var(--b);font-family:var(--font-body)}
+.c-card-breath .in{display:grid;justify-items:center;align-content:center;gap:clamp(30px,4.6cqi,48px);min-height:clamp(34rem,60cqi,41rem);padding:clamp(24px,5cqi,56px) clamp(20px,5cqi,56px);box-sizing:border-box;perspective:1100px}
+.c-card-breath .pad{all:unset;box-sizing:border-box;position:relative;overflow:hidden;display:grid;place-items:center;width:min(100%,46rem);height:clamp(20rem,38cqi,25.5rem);border-radius:min(calc(var(--r-l)*1.9),130px);corner-shape:var(--corner);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;
+  background:linear-gradient(170deg,var(--up),var(--b) 62%,oklch(from var(--b) calc(l - .035) calc(c*1.08) h));
+  transform:rotateX(calc(var(--fy)*var(--d)*-9deg)) rotateY(calc(var(--fx)*var(--d)*9deg)) scale(calc(1 - var(--d)*.022));
+  box-shadow:inset 0 2px 2px rgb(255 255 255/.75),inset 0 -3px 6px color-mix(in srgb,var(--lo) 20%,#0000),0 1px 2px color-mix(in srgb,var(--lo) 34%,#0000),0 calc(12px - var(--d)*8px) calc(18px - var(--d)*10px) -6px color-mix(in srgb,var(--lo) 40%,#0000),0 calc(56px - var(--d)*42px) calc(70px - var(--d)*46px) -26px color-mix(in srgb,var(--lo) calc(78% - var(--d)*20%),#0000)}
+/* Light on the rim that has been lifted: the side away from the finger. */
+.c-card-breath .pad::before{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;pointer-events:none;opacity:calc(var(--d)*1);background:radial-gradient(85% 95% at calc(50% - var(--fx)*52%) calc(50% - var(--fy)*56%),rgb(255 255 255/.72),#0000 70%)}
+.c-card-breath .dent{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:27rem;height:27rem;margin:-13.5rem;border-radius:50%;pointer-events:none;scale:calc(.45 + var(--d)*.6);opacity:min(1,calc(var(--d)*1.7));
+  background:radial-gradient(38% 30% at 50% 74%,rgb(255 255 255/.6),#0000),radial-gradient(42% 34% at 50% 41%,color-mix(in srgb,var(--lo) 74%,#0000),#0000),radial-gradient(closest-side,color-mix(in srgb,var(--lo) 44%,#0000) 20%,color-mix(in srgb,var(--lo) 18%,#0000) 58%,#0000)}
+.c-card-breath .pad:not(.by):focus-visible{outline:4px solid var(--tx);outline-offset:8px}
+.c-card-breath .w{position:relative;display:grid;justify-items:center;gap:8px;pointer-events:none}
+.c-card-breath .w b{font:var(--display-weight) clamp(4rem,min(20cqi,5rem + 5cqi),8.75rem)/.94 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-card-breath .w span{font-weight:600;font-size:var(--text-2)}
+.c-card-breath .t{margin:0;min-height:3em;max-width:34ch;text-align:center;font-weight:600;font-size:clamp(1.0625rem,1.9cqi,1.25rem);line-height:1.45;text-wrap:balance}
+@media (forced-colors:active){.c-card-breath .pad{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-card-breath .pad{transform:none}}
+</style>
+<section class="c-card-breath" aria-label="A minute of slow breathing"><div class="in">
+  <button class="pad" type="button" aria-describedby="card-breath-t"><i class="dent"></i><span class="w"><b>Breathe</b><span>Press, and hold</span></span></button>
+  <p class="t" id="card-breath-t" role="status">Down for as long as you breathe in, up while you breathe out.</p>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-card-breath')) {
+  const pad = s.querySelector('.pad'), big = s.querySelector('b'), sub = s.querySelector('.w span'), say = s.querySelector('.t'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  let d = 0, v = 0, is = 'rest', t0 = 0, raf = 0, last = 0, ins = [], outs = [], side = [0, 0];
+  const mean = (l) => l.reduce((a, b) => a + b, 0) / l.length, n1 = (k) => k.toFixed(1), spot = (x, y) => { for (const [k, q] of [['--x', x * 100], ['--y', y * 100], ['--fx', x * 2 - 1], ['--fy', y * 2 - 1]]) s.style.setProperty(k, q.toFixed(3)); };
+  const step = (t) => {
+    let dt = Math.min(.2, (t - last) / 1000 || .016); last = t; const now = (performance.now() - t0) / 1000, to = is === 'in' ? .42 + .58 * Math.min(1, now / 5) ** .8 : 0;
+    for (; dt > 0; dt -= .004) { const f = is === 'in' ? 90 : 14; v += ((to - d) * f - v * (is === 'in' ? 17 : 7.4)) * .004; d += v * .004; } if (calm.matches) { d = to; v = 0; }
+    s.style.setProperty('--d', Math.max(0, d).toFixed(4)); if (is !== 'rest') big.textContent = n1(now);
+    if (is === 'out' && now > 14) end(); raf = is !== 'rest' || Math.abs(d) + Math.abs(v) > .002 ? requestAnimationFrame(step) : 0;
+  };
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const end = () => { is = 'rest'; big.textContent = 'Breathe'; sub.textContent = 'Press, and hold'; if (ins.length) say.textContent = `${ins.length} ${ins.length === 1 ? 'breath' : 'breaths'}, then a rest. Press when you want to go on.`; ins = []; outs = []; };
+  const down = () => { if (is === 'in') return; if (is === 'out') outs.push((performance.now() - t0) / 1000); is = 'in'; t0 = performance.now(); sub.textContent = 'In'; go(); };
+  const up = () => {
+    if (is !== 'in') return; const k = (performance.now() - t0) / 1000; if (k < .5) { is = ins.length ? 'out' : 'rest'; if (is === 'rest') { big.textContent = 'Breathe'; sub.textContent = 'Press, and hold'; say.textContent = 'A little longer. Keep it down until your breath is in.'; } t0 = performance.now(); return go(); }
+    ins.push(k); is = 'out'; t0 = performance.now(); sub.textContent = 'Out'; const i = mean(ins);
+    say.textContent = outs.length ? `${ins.length} breaths. In ${n1(i)} s, out ${n1(mean(outs))} s: about ${Math.max(1, Math.round(60 / (i + mean(outs))))} a minute.` : `${n1(k)} seconds in. Now let it go, and press again when you are empty.`; go();
+  };
+  pad.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); pad.classList.add('by'); pad.focus({ preventScroll: true }); pad.setPointerCapture(e.pointerId); aim(e); down(); });
+  const aim = (e) => { const r = s.querySelector('.in').getBoundingClientRect(), W = pad.offsetWidth, H = pad.offsetHeight; spot(Math.max(.04, Math.min(.96, (e.clientX - r.left - pad.offsetLeft + s.querySelector('.in').offsetLeft) / W)), Math.max(.05, Math.min(.95, (e.clientY - r.top - pad.offsetTop + s.querySelector('.in').offsetTop) / H))); };
+  pad.addEventListener('pointermove', (e) => { if (is === 'in' && pad.hasPointerCapture(e.pointerId)) aim(e); }); pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up); pad.addEventListener('contextmenu', (e) => e.preventDefault());
+  pad.addEventListener('keydown', (e) => { pad.classList.remove('by'); const a = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (a) { e.preventDefault(); side = a; spot(.5 + a[0] * .32, .5 + a[1] * .3); if (is === 'rest') { d = .5; go(); } } else if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); spot(.5 + side[0] * .32, .5 + side[1] * .3); down(); } });
+  pad.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } }); pad.addEventListener('blur', () => { pad.classList.remove('by'); up(); });
+}
+</script>
