@@ -69,6 +69,24 @@ async function openPage(browser, url, size, { scheme = 'light', yours }) {
   const r = await load(); if (r && r.status() >= 400) throw new Error(`${url} answers ${r.status()}`); return { p, c, said, load, press: yours || LOCAL.test(url) };
 }
 
+/** In the page: fills a form in with samples and presses its button. */
+const sendIt = (e) => {
+  const seen = (q) => q.checkVisibility(), day = new Date(Date.now() + 864e5).toISOString(), put = (q, v) => { Object.getOwnPropertyDescriptor(Object.getPrototypeOf(q), 'value').set.call(q, v); };
+  const kinds = { email: 'sample@example.com', tel: '07700900123', url: 'https://example.com', date: day.slice(0, 10), month: day.slice(0, 7), time: '10:30', 'datetime-local': day.slice(0, 16), password: 'Sample-pass-42' }, radios = new Set();
+  for (const q of e.querySelectorAll('input:not([type=hidden]),select,textarea')) { if (!seen(q) && !/radio|checkbox/.test(q.type) || q.disabled || q.readOnly) continue; if (q.type === 'radio') { if (radios.has(q.name) || e.querySelector(`input[type=radio][name="${CSS.escape(q.name)}"]:checked`)) continue; radios.add(q.name); q.click(); continue; } if (q.type === 'checkbox') { if (q.required && !q.checked) q.click(); continue; } if (/submit|button|image|reset|file|range|color/.test(q.type) || q.value) continue;
+    if (q.tagName === 'SELECT') q.selectedIndex = [...q.options].findIndex((o) => o.value && !o.disabled); else put(q, kinds[q.type] || (q.type === 'number' || q.inputMode === 'numeric' ? q.min || '1' : 'Sample words'));
+    q.dispatchEvent(new Event('input', { bubbles: true })); q.dispatchEvent(new Event('change', { bubbles: true })); }
+  if (!e.checkValidity()) return null; if (e.getAttribute('role') === 'search' || e.closest('[role=search],search') || e.querySelector('input[type=search]')) return null; const b = e.querySelector('button:not([type=button]):not([type=reset]),input[type=submit]'); if (!b || b.disabled) return null; // People scroll until the button is there, no further: it stands low on their screen.
+  b.scrollIntoView({ block: 'end', behavior: 'instant' }); scrollBy({ top: 48, behavior: 'instant' });
+  const words = [...document.querySelectorAll('body *')].filter((q) => [...q.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && q.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((q) => q.textContent.trim()); b.click(); return { words, button: (b.innerText || b.value || '').trim().slice(0, 40) };
+};
+/** In the page: what is there now that was not, and can it be seen? */
+const hearIt = ([i, was]) => {
+  const e = document.querySelector(`[data-tried="${i}"]`); if (!e) return 'here'; const before = new Set(was), fresh = [...document.querySelectorAll('body *')].filter((q) => [...q.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && q.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !before.has(q.textContent.trim()) && q.textContent.trim().length > 2 && q.getBoundingClientRect().width > 2);
+  if (!fresh.length) return e.isConnected && e.checkVisibility() && ![...document.querySelectorAll('[aria-invalid=true]')].length ? 'nothing' : 'here';
+  return fresh.some((q) => { const b = q.getBoundingClientRect(); return b.top > -8 && Math.min(b.bottom, b.top + 40) <= innerHeight; }) ? 'here' : 'away';
+};
+
 /** Uses one page at one size. Returns what is there and what is wrong with it. */
 async function usePage(browser, url, size, { yours, shots, id, most = 90, seconds = 45 }) {
   let until = Date.now() + seconds * 1000, late = 0; const spent = () => Date.now() > until && ++late;
@@ -135,9 +153,17 @@ async function usePage(browser, url, size, { yours, shots, id, most = 90, second
       for (const x of page.list.filter((y) => y.kind === 'fold' && y.shown).slice(0, 12)) { did('fold'); const r = await at(x).evaluate((e) => { const was = e.open, s = e.querySelector('summary'); if (!s) return 'none'; s.click(); const now = e.open; s.click(); return now !== was; }).catch(() => true); if (r === true) good('fold'); else await say(1, x, 'it does not open', 'Give details a summary, and do not stop its click.'); }
       // A form sent empty has to say what is missing.
       for (const x of page.list.filter((y) => y.kind === 'form' && y.shown).slice(0, 6)) {
-        did('form'); await p.evaluate(() => window.__try.arm()); const r = await at(x).evaluate((e) => { const f = [...e.querySelectorAll('input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea')].filter((q) => q.checkVisibility()), b = e.querySelector('button:not([type=button]):not([type=reset]),input[type=submit]'), must = f.filter((q) => q.required || q.ariaRequired === 'true'); for (const q of must) if (!/checkbox|radio/.test(q.type) && q.tagName !== 'SELECT') q.value = ''; const words = e.innerText.length, wasBad = e.querySelectorAll('[aria-invalid=true]').length; return { fields: f.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q) => !q.validity.valid), words, wasBad, search: f.length === 1 }; }).catch(() => null); if (!r) continue;
+        did('form'); await p.evaluate(() => window.__try.arm()); const r = await at(x).evaluate((e) => { const f = [...e.querySelectorAll('input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea')].filter((q) => q.checkVisibility()), b = e.querySelector('button:not([type=button]):not([type=reset]),input[type=submit]'), must = f.filter((q) => q.required || q.ariaRequired === 'true'); for (const q of must) if (!/checkbox|radio/.test(q.type) && q.tagName !== 'SELECT') q.value = ''; const words = e.innerText.length, wasBad = e.querySelectorAll('[aria-invalid=true]').length; return { fields: f.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q) => !q.validity.valid), words, wasBad, search: f.length === 1 }; }).catch(() => null); if (!r) { tried.form--; continue; }
         if (!r.button && r.fields > 1) { await say(2, x, 'the form has no button to send it', 'Add one that says what happens, such as “Book the 14:15”.'); continue; }
-        if (r.must && !r.native) { await at(x).evaluate((e) => (e.requestSubmit ? e.requestSubmit() : 0)).catch(() => {}); await p.waitForTimeout(250); const told = await at(x).evaluate((e, w) => e.innerText.length !== w.words || e.querySelectorAll('[aria-invalid=true]').length > w.wasBad || Boolean(e.querySelector('[role=alert]')?.textContent.trim()), r).catch(() => true); if (!told) { await say(1, x, 'sent empty, it says nothing', 'Say which answer is missing, beside that field, and move there.'); continue; } } good('form');
+        if (r.must && !r.native) { await at(x).evaluate((e) => (e.requestSubmit ? e.requestSubmit() : 0)).catch(() => {}); await p.waitForTimeout(250); const told = await at(x).evaluate((e, w) => e.innerText.length !== w.words || e.querySelectorAll('[aria-invalid=true]').length > w.wasBad || Boolean(e.querySelector('[role=alert]')?.textContent.trim()), r).catch(() => true); if (!told) { await say(1, x, 'sent empty, it says nothing', 'Say which answer is missing, beside that field, and move there.'); continue; } }
+        good('form');
+      }
+      // Filled in and sent, on a fresh page. Nothing leaves this computer: openPage lets no request but reading through.
+      const forms = page.list.filter((y) => y.kind === 'form' && y.shown).slice(0, 6); if (press && forms.length && !spent()) {
+        await load(); const list = (await p.evaluate(parts)).list;
+        for (const x of forms) { const now = list.find((y) => y.kind === 'form' && y.sig === x.sig && y.nth === x.nth && y.shown); if (!now) continue;
+          const sent = await at(now).evaluate(sendIt).catch(() => null); if (!sent) continue; await p.waitForTimeout(700); const heard = await p.evaluate(hearIt, [now.i, sent.words]).catch(() => 'here'); if (heard === 'here') continue; ok.form = Math.max(0, (ok.form || 0) - 1);
+          if (heard === 'nothing') await say(2, { ...now, name: sent.button || x.name }, 'filled in and sent, it says nothing', 'Say that it arrived and what happens next, in place of the button.'); else await say(2, { ...now, name: sent.button || x.name }, 'filled in and sent, the answer appears off the screen, so it looks as if nothing happened', 'Put the answer where the button was, or bring it into view and move there.'); }
       }
     }
     for (const t of said.threw) await say(1, null, `a script fails: ${t}`, 'Open the console on this page and follow the first error.'); for (const g of said.gone) await say(/favicon/.test(g) ? 3 : 1, null, `a file is not there: ${g}`, 'Put it back or take the request out.');

@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Forms</title><meta name="viewport" content="width=device-width"></head><body><main><h1>Forms</h1>
+<form id="quiet"><label>Name<input name="name" autocomplete="name"></label><button>Send it quietly</button></form>
+<form id="far"><label>Name<input name="name" autocomplete="name"></label><button>Send it far</button></form>
+<form id="fine"><label>Name<input name="name" autocomplete="name"></label><button>Send it well</button></form>
+<div style="height:1500px"></div><p id="out"></p></main>
+<script>quiet.onsubmit=(e)=>e.preventDefault();far.onsubmit=(e)=>{e.preventDefault();document.getElementById('out').textContent='Thank you, it arrived.'};fine.onsubmit=(e)=>{e.preventDefault();fine.outerHTML='<p>Thank you, we ring you tomorrow.</p>'}</script></body></html>

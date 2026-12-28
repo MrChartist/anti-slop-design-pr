@@ -42,3 +42,8 @@ test('the checkup finds every planted fault and blames nothing that works', { sk
   for (const fine of ['Show today’s hours', 'Book a repair', 'Send me news', 'Winter', 'Your question', 'How many bicycles', 'Needs a lock', '555 0142']) assert.ok(!r.pages.flatMap((p) => p.wrong).some((w) => w.level < 3 && w.part === fine), `${fine} works`);
   assert.equal(r.pages.length, 2); assert.ok(existsSync(join(out, 'index.html'))); assert.ok(existsSync(join(out, 'pictures/p1-phone.jpg'))); assert.ok(r.parts.find((p) => p.kind === 'dialog').ok >= 2);
 });
+
+test('a form that is sent must be heard where the person is looking', { skip: !browser && 'no browser here' }, async () => {
+  const { checkup } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), r = await checkup(new URL('./fixtures/forms.html', import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-forms-')) });
+  const said = (part) => r.pages[0].wrong.filter((w) => w.kind === 'form' && w.part === part).map((w) => w.what).join(); assert.match(said('Send it quietly'), /says nothing/); assert.match(said('Send it far'), /off the screen/); assert.equal(said('Send it well'), '');
+});
