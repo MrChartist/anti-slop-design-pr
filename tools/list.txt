@@ -197,6 +197,13 @@ Picture tiles from the button | the tile opens into the page | *nav-tiles
 Hold a tab for short cuts | tap, hold and slide | *nav-hold
 Tab bar that turns into actions | choose, share, delete with undo | *nav-pick
 Checkout bar with the total | three steps, done | *nav-buy
+Clear lens over the tabs | pressed, dragged | *nav-tab-lens
+Tabs that close round your place | open, closing, minutes left | *nav-tab-shrink
+Search on its own glass keys | tabs, typing, found | *nav-tab-keys
+Player that pulls up to full | bar, half way, full | *nav-tab-dock
+Tabs that go round the corner | upright, turned | *nav-tab-rail
+Glass dome of three to make | shut, open, made | *nav-tab-make
+Bar that carries your pictures | tabs, carrying, undo | *nav-tab-carry
 ## F. Sub navbars and moving through a page | moving | Moving through | The quiet parts that tell people how far they are, what is next, and how to get back.
 Sub navbar | sticks under the main bar, product name and buy | *way-sub
 Tabs | line, pill, glass, folder | *tabs
@@ -220,6 +227,12 @@ Compass to what is unseen | pointing, walking, all seen | *way-compass
 Lamp over stepping stones | six pages, standing, in the air | *way-river
 Two books out of the shelf | before, next, first and last | *way-books
 Cards in a tin | standing, half pulled, fallen | *way-peek-tabs
+Letters that swell at the edge | resting, sliding | *way-glass-index
+Pictures in glass bars | running, held, stopped | *way-story-taps
+Table of pictures with a map | dragged, jumped, marked | *way-minimap
+Titles that melt together | still, melting, last | *way-section-melt
+Photographs in depth, named dots | dragged, by name | *way-carousel-depth
+Next page as one huge word | reading, coming, back | *way-pager-word
 ## G. Dropdowns and floating things | dropdowns | Dropdowns | What opens has to come from where the hand is, land on the line that matters, and give the place back when it shuts.
 Dropdown menu | | *menu
 Menu inside a menu | | *drop-levels
@@ -245,6 +258,13 @@ Sticky note beside hard words | tab, open, stuck elsewhere | *float-note
 Word that blows a bubble | blown, dragged, burst | *float-bubble
 Messages that pile up | piled, spread, thrown, undone | *float-tray-toast
 Film window for any corner | playing, thrown, put back | *float-corner-player
+Picture that lifts with its menu | pressed, held, undone | *drop-lens-menu
+Nights as one soft bar | shut, drawn, over two months | *drop-date-soft
+Tray of small signs | all, search, lately | *drop-emoji-sky
+One pill, three questions | kind, colour, size | *drop-filter-tree
+Glass bar that comes to your words | resting, over words, link | *float-toolbar-text
+Sheets on sheets | one, two, three, pulled down | *float-stack-sheets
+Tour where a light moves | asked, note, asked again | *float-spotlight-tour
 ## H. First screens, or heroes | first | First screens | A real thing, close up, and a few words that know where to stand. The pictures are photographs, museum objects and one planet, all free to use.
 Full picture with type behind the subject | | *hero-peak
 Cut-out people or things | | *hero-cast

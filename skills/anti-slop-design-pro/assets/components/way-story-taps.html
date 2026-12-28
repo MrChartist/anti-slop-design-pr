@@ -1,0 +1,53 @@
+<!--
+id: way-story-taps
+title: Pictures that develop in glass bars while you look
+use: five or six pictures that belong in an order, told in half a minute across the full width
+not: anything people have to read; the pictures do not wait
+motion: each picture stays six seconds and leans in very slowly; the next one opens out of the finger, 450ms; holding stops the time
+keys: left and right step, space stops and starts it; Tab reaches the bars and the pause button
+picture: your own, one an hour, filling the screen
+-->
+<style>
+.c-way-story-taps{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.c-way-story-taps .stage{position:absolute;inset:0;z-index:-1;touch-action:pan-y;cursor:pointer}.c-way-story-taps .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.02 + var(--in,0)*.07));pointer-events:none}
+.c-way-story-taps .stage::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(rgb(0 0 0/.3),#0000 26%,#0000 34%,rgb(0 0 0/.36) 62%,rgb(0 0 0/.7));pointer-events:none}
+.c-way-story-taps .say{position:absolute;left:clamp(22px,4cqi,46px);bottom:124px;right:22px;pointer-events:none;transition:opacity .25s}
+.c-way-story-taps time{display:block;font-size:clamp(5.5rem,21cqi,14rem);line-height:.82;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);letter-spacing:-.06em;font-variant-numeric:tabular-nums;text-shadow:0 4px 50px rgb(0 0 0/.3)}
+.c-way-story-taps .say p{margin:18px 0 0;max-width:24rem;font-size:1.125rem;font-weight:550;line-height:1.4;text-shadow:0 1px 14px rgb(0 0 0/.6)}
+.c-way-story-taps .bars{position:absolute;inset:auto clamp(14px,3cqi,34px) 26px;display:flex;gap:8px;height:72px;transition:opacity .25s}
+.c-way-story-taps .bars button{position:relative;height:100%;padding:0;border:0;color:#fff;cursor:pointer;font:600 .9375rem var(--font-body);-webkit-tap-highlight-color:transparent}
+.c-way-story-taps .part{flex:1 1 0;min-width:0;overflow:hidden;border-radius:min(var(--radius-control),24px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);transition:flex-grow .5s var(--spring)}.c-way-story-taps .part[aria-current]{flex-grow:2.1}
+/* A picture lies in each bar, blurred, and comes clear from the left as its time goes by. */
+.c-way-story-taps .part img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-way-story-taps .part .dim{filter:blur(7px) brightness(.62) saturate(.7);scale:1.15}.c-way-story-taps .part .clear{clip-path:inset(0 calc(100% - var(--f,0)*100%) 0 0)}
+.c-way-story-taps .part i{position:absolute;top:0;bottom:0;left:calc(var(--f,0)*100%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px #fff;opacity:var(--run,0)}
+.c-way-story-taps .part::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.45),inset 1px 2px 1px -1px rgb(255 255 255/.95),inset 0 14px 16px -12px rgb(255 255 255/.6),inset 0 -10px 16px -10px rgb(255 255 255/.4)}
+.c-way-story-taps .stop{flex:none;display:grid;place-items:center;width:72px;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}.c-way-story-taps .stop svg{width:26px;height:26px;fill:currentColor}.c-way-story-taps .stop .go,.c-way-story-taps.still .stop .halt{display:none}.c-way-story-taps.still .stop .go{display:inline}
+.c-way-story-taps.hold :is(.say,.bars){opacity:0}
+.c-way-story-taps button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:40rem){.c-way-story-taps .bars{gap:5px;height:60px}.c-way-story-taps .bars .stop{width:54px}.c-way-story-taps .part[aria-current]{flex-grow:1.5}.c-way-story-taps .say{bottom:108px}}
+@media (forced-colors:active){.c-way-story-taps .part[aria-current]{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-way-story-taps *{transition:none!important}.c-way-story-taps .stage img{transform:none}}
+</style>
+<div class="c-way-story-taps" role="group" aria-roledescription="story" aria-label="One day on foot"><div class="stage"></div>
+  <div class="say" role="status"><time></time><p></p></div>
+  <div class="bars"><button class="stop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="halt" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 5v14l11-7z"/></svg></button></div>
+</div>
+<script type="module">
+const DAY = [['07:10', 'The cloud is still asleep in the valley. We are not.', 'pictures/place-23.webp'], ['11:30', 'Nobody has walked here since the wind did.', 'pictures/place-6.webp'], ['15:45', 'It looked close at breakfast. It is not close.', 'pictures/place-22.webp'], ['19:20', 'Twenty minutes of this, and everybody stopped talking.', 'pictures/place-9.webp'], ['23:05', 'Boots off. Lights out. Look up.', 'pictures/sky-4.webp']], LONG = 6000;
+for (const s of document.querySelectorAll('.c-way-story-taps')) {
+  const $ = (q) => s.querySelector(q), stage = $('.stage'), bars = $('.bars'), stop = $('.stop'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = -1, t = 0, on = !calm.matches, held = null, last = 0, raf = 0, seen = false;
+  bars.insertAdjacentHTML('afterbegin', DAY.map(([h, , p]) => `<button class="part" type="button" aria-label="${h}"><img class="dim" src="${p}" alt=""><img class="clear" src="${p}" alt=""><i></i></button>`).join('')); const parts = [...s.querySelectorAll('.part')];
+  const put = () => parts.forEach((b, i) => { b.style.setProperty('--f', i < at ? 1 : i > at ? 0 : Math.min(1, t / LONG).toFixed(4)); b.style.setProperty('--run', i === at && t < LONG ? 1 : 0); });
+  const go = (i, x = 50, y = 55) => { at = Math.max(0, Math.min(DAY.length - 1, i)); t = 0; const [h, w, p] = DAY[at], im = new Image(); im.src = p; im.alt = ''; stage.append(im); const old = [...stage.querySelectorAll('img')].slice(0, -1), done = () => old.forEach((o) => o.remove()); if (calm.matches || !old.length) done(); else im.animate([{ clipPath: `circle(0% at ${x}% ${y}%)` }, { clipPath: `circle(150% at ${x}% ${y}%)` }], { duration: 620, easing: 'cubic-bezier(.3,0,.2,1)' }).finished.then(done, done); $('time').textContent = h; $('.say p').textContent = w; parts.forEach((b, k) => (k === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'))); put(); wake(); };
+  const tick = (n) => { if (!s.isConnected) return; const dt = Math.min(200, n - last); last = n; if (on && !held?.long && seen) { t += dt; stage.lastElementChild?.style.setProperty('--in', Math.min(1, t / LONG).toFixed(4)); if (t >= LONG) { if (at < DAY.length - 1) go(at + 1, 96, 50); else run(false); } put(); } raf = on && seen ? requestAnimationFrame(tick) : 0; }, wake = () => { if (!raf && on && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const run = (v) => { on = v; s.classList.toggle('still', !v); stop.ariaLabel = v ? 'Pause' : at === DAY.length - 1 && t >= LONG ? 'Once more' : 'Play'; if (v && at === DAY.length - 1 && t >= LONG) go(0, 4, 50); wake(); };
+  stop.addEventListener('click', () => run(!on)); parts.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  const free = () => { if (!held) return; clearTimeout(held.timer); s.classList.remove('hold'); held = null; };
+  stage.addEventListener('pointerdown', (e) => { if (e.button) return; held = { x: e.clientX, y: e.clientY, long: false }; held.timer = setTimeout(() => { if (held) { held.long = true; s.classList.add('hold'); } }, 230); });
+  stage.addEventListener('pointerup', (e) => { if (!held) return; const long = held.long, far = Math.hypot(e.clientX - held.x, e.clientY - held.y) > 12; free(); if (long || far) return; const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, back = x < .33; if (!back && at === DAY.length - 1) return go(0, 50, 50); if (back && !at) return go(0); go(at + (back ? -1 : 1), x * 100, (e.clientY - r.top) / r.height * 100); });
+  for (const n of ['pointercancel', 'pointerleave']) stage.addEventListener(n, free); stage.addEventListener('contextmenu', (e) => { if (held) e.preventDefault(); });
+  s.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(at + d, d > 0 ? 96 : 4, 50); if (parts.includes(document.activeElement)) parts[at].focus(); } });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }, { threshold: .35 }).observe(s);
+  go(0); run(on);
+}
+</script>

@@ -1,0 +1,43 @@
+<!--
+id: way-section-melt
+title: Pinned title that melts into the next one
+use: a long page in four to six chapters, each with a one-word name and a strong picture
+not: chapters with long titles; two lines do not melt, they smear
+motion: tied to the scroll: the letters of one word run together and come out as the next, while the next picture comes up from below
+keys: the page scrolls with the usual keys once it has the focus; the round button goes to the next chapter
+picture: your own, one a chapter, with a calm lower half
+-->
+<style>
+.c-way-section-melt{container-type:size;position:relative;isolation:isolate;overflow:hidden;height:44rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-way-section-melt .page{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;border-radius:inherit;corner-shape:var(--corner)}.c-way-section-melt .page:focus-visible{outline:3px solid #fff;outline-offset:-6px;corner-shape:var(--corner)}
+.c-way-section-melt section{position:relative;height:150cqh}.c-way-section-melt section:last-child{height:100cqh}
+.c-way-section-melt figure{position:sticky;top:0;height:100cqh;margin:0;overflow:hidden}
+.c-way-section-melt figure img{width:100%;height:100%;object-fit:cover;display:block}.c-way-section-melt figure::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.1),#0000 34%,rgb(0 0 0/.5) 64%,rgb(0 0 0/.7))}
+.c-way-section-melt section p{position:absolute;z-index:1;left:clamp(24px,4.4cqi,52px);bottom:0;width:min(23rem,100cqi - 124px);margin:0;padding-bottom:36px;min-height:104px;box-sizing:border-box;font-size:1.125rem;font-weight:550;line-height:1.42;text-shadow:0 1px 14px rgb(0 0 0/.55)}
+.c-way-section-melt section .in{position:sticky;top:100cqh;height:0;opacity:var(--on,1)}
+.c-way-section-melt h3{position:absolute;clip-path:inset(50%);margin:0}
+/* Two words, both blurred, then cut hard where they are half there: what is left behaves like a liquid. */
+.c-way-section-melt .melt{position:absolute;left:0;right:0;bottom:132px;height:1.25em;font-size:min(23.5cqi,17rem);line-height:1.2;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);letter-spacing:-.055em;pointer-events:none;filter:url(#way-section-melt-f)}
+.c-way-section-melt .melt span{position:absolute;left:calc(clamp(24px,4.4cqi,52px) - .04em);bottom:0;white-space:nowrap}
+.c-way-section-melt :is(.melt,.next){z-index:1}
+.c-way-section-melt .next{position:absolute;right:clamp(18px,3.4cqi,38px);bottom:34px;display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);cursor:pointer}.c-way-section-melt .next svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .4s var(--spring)}.c-way-section-melt.end .next svg{rotate:180deg}
+.c-way-section-melt .next:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.c-way-section-melt .next svg{transition:none}}
+</style>
+<div class="c-way-section-melt"><div class="page" tabindex="0" role="region" aria-label="One hillside, four seasons"></div>
+  <div class="melt" aria-hidden="true"><span></span><span></span></div>
+  <button class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="way-section-melt-f" x="-5%" y="-10%" width="110%" height="120%"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -10"/></filter></svg>
+</div>
+<script type="module">
+const YEAR = [['Winter', 'The road is there. You find it by driving where the trees are not.', 'pictures/place-18.webp', 'A snowed road under white firs'], ['Spring', 'Everything is wet and nobody minds. The tree is always the last to believe it.', 'pictures/green-3.webp', 'A lone tree in mist beside a green field'], ['Summer', 'The hour when the whole field is lit from behind and dinner has to wait.', 'pictures/place-25.webp', 'Ears of wheat against a low sun'], ['Autumn', 'The cloud comes down to look at the colours and stays until noon.', 'pictures/place-23.webp', 'Cloud over an orange and green hillside']];
+for (const s of document.querySelectorAll('.c-way-section-melt')) {
+  const $ = (q) => s.querySelector(q), page = $('.page'), next = $('.next'), [a, b] = s.querySelectorAll('.melt span'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let now = -1;
+  page.innerHTML = YEAR.map(([n, w, p, alt]) => `<section aria-label="${n}"><h3>${n}</h3><figure><img src="${p}" alt="${alt}"></figure><div class="in"><p>${w}</p></div></section>`).join(''); const parts = [...page.children];
+  const word = (e, t, m) => { if (e.textContent !== t) e.textContent = t; e.style.filter = m > .995 ? 'none' : m < .005 ? 'blur(40px)' : `blur(${Math.min(40, .05 * (1 / m - 1) * parseFloat(getComputedStyle(e).fontSize)).toFixed(2)}px)`; e.style.opacity = m < .005 ? 0 : m ** .42; if (m > .995) e.parentElement.style.filter = 'none'; else if (m > .005) e.parentElement.style.filter = ''; };
+  const draw = () => { const H = page.clientHeight, y = page.scrollTop; let i = parts.findLastIndex((e) => e.offsetTop <= y + 1); const n = parts[i + 1], up = n ? Math.max(0, Math.min(1, (y + H - n.offsetTop) / H)) : 0, q = Math.max(0, Math.min(1, (up - .22) / .5)), m = calm.matches ? +(q > .5) : q * q * (3 - 2 * q); word(a, YEAR[i][0], 1 - m); word(b, YEAR[i + 1]?.[0] ?? '', m); parts.forEach((e, k) => e.style.setProperty('--on', k === i ? 1 - Math.min(1, up * 4) : k === i + 1 ? Math.max(0, up * 4 - 3) : 0)); const at = i + +(m > .5); if (at !== now) { now = at; const last = at === YEAR.length - 1; s.classList.toggle('end', last); next.ariaLabel = last ? 'Back to Winter' : `On to ${YEAR[at + 1][0]}`; } };
+  let raf = 0; page.addEventListener('scroll', () => { raf ||= requestAnimationFrame(() => { raf = 0; draw(); }); }, { passive: true });
+  next.addEventListener('click', () => page.scrollTo({ top: now === YEAR.length - 1 ? 0 : parts[now + 1].offsetTop, behavior: calm.matches ? 'auto' : 'smooth' }));
+  draw(); new ResizeObserver(draw).observe(s); document.fonts?.ready.then(draw);
+}
+</script>

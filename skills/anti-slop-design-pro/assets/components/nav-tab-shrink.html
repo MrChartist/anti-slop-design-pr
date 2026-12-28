@@ -1,0 +1,66 @@
+<!--
+id: nav-tab-shrink
+title: Tab bar that closes round the place you are in
+use: a phone app for reading, where the bar should give the page its room and still say where you are and how much is left
+not: an app where people jump between places all the time
+motion: the bar closes one to one with the scrolling finger and finishes on a spring, about 400ms; it opens again on the way up
+keys: Tab into the bar opens it; Enter goes to a place
+picture: your own, one wide picture a place
+-->
+<style>
+.c-nav-tab-shrink{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-nav-tab-shrink .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+@container (max-width:34rem){.c-nav-tab-shrink .phone{width:100%;margin:0;border-radius:0;box-shadow:none}}
+.c-nav-tab-shrink{background:linear-gradient(160deg,oklch(from var(--accent) .93 .035 300),oklch(from var(--accent) .8 .075 292))}
+.c-nav-tab-shrink .phone{background:var(--surface);color:var(--ink)}
+.c-nav-tab-shrink svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-tab-shrink .page{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:7rem;-webkit-mask-image:linear-gradient(#000 calc(100% - 96px),#0000 calc(100% - 20px));mask-image:linear-gradient(#000 calc(100% - 96px),#0000 calc(100% - 20px))}.c-nav-tab-shrink .page:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
+.c-nav-tab-shrink .page img{display:block;width:100%;height:21rem;object-fit:cover}
+.c-nav-tab-shrink .page>div{padding:26px 24px 0}
+.c-nav-tab-shrink h2{margin:0 0 18px;font-size:3.1rem;line-height:.98;text-wrap:balance;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-nav-tab-shrink h3{margin:30px 0 6px;font-size:1.4rem;line-height:1.15;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);letter-spacing:-.02em}
+.c-nav-tab-shrink .page p{margin:0;font-size:1.0625rem;line-height:1.6}
+.c-nav-tab-shrink nav{--s:0;--m:calc(1 - var(--s));position:absolute;left:50%;bottom:18px;translate:-50% 0;overflow:hidden;box-sizing:border-box;width:calc(100% - 28px - var(--s)*(100% - 28px - 188px));height:calc(68px - var(--s)*12px);border-radius:min(var(--radius-control),99px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge)}
+.c-nav-tab-shrink nav.free,.c-nav-tab-shrink nav.free *{transition:width .42s var(--spring),height .42s var(--spring),flex-grow .42s var(--spring),transform .42s var(--spring),opacity .22s,background-color .2s}
+.c-nav-tab-shrink ul{display:flex;height:100%;margin:0;padding:5px;box-sizing:border-box;list-style:none}
+.c-nav-tab-shrink li{position:relative;flex:var(--m) 1 0;min-width:0;overflow:hidden;opacity:var(--m)}.c-nav-tab-shrink li.now{flex-grow:1;opacity:1;overflow:visible}
+.c-nav-tab-shrink a{position:absolute;inset:0;color:inherit;text-decoration:none;font-size:.875rem;font-weight:600;line-height:1;border-radius:min(var(--radius-control),99px);-webkit-tap-highlight-color:transparent}
+.c-nav-tab-shrink .now a{background:color-mix(in oklab,var(--ink) calc(9%*var(--m)),transparent)}
+.c-nav-tab-shrink a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.c-nav-tab-shrink a>*{position:absolute;left:50%;top:50%}
+.c-nav-tab-shrink a>span{transform:translate(-50%,calc(-50% + 13px));white-space:nowrap}
+.c-nav-tab-shrink a>i{width:36px;height:36px;margin:-18px;transform:translateY(-9px);display:grid;place-items:center;border-radius:50%}
+.c-nav-tab-shrink .now i{transform:translate(calc(var(--s)*-67px),calc(-9px*var(--m)))}
+.c-nav-tab-shrink .now span{transform:translate(calc(-50% + var(--s)*(50% - 40px)),calc(-50% + 13px*var(--m) - 8px*var(--s))) scale(calc(1 + .14*var(--s)));transform-origin:0 50%}
+.c-nav-tab-shrink .now i::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:var(--s);background:conic-gradient(var(--accent) calc(var(--read,0)*1turn),color-mix(in oklab,var(--ink) 14%,transparent) 0);-webkit-mask:radial-gradient(circle 15px,#0000 97%,#000);mask:radial-gradient(circle 15px,#0000 97%,#000)}
+.c-nav-tab-shrink .now i svg{scale:calc(1 - .2*var(--s))}
+.c-nav-tab-shrink small{font-size:.8125rem;font-weight:550;color:var(--muted);white-space:nowrap;position:absolute;left:50%;top:50%;opacity:var(--s);transform:translate(-40px,4px)}
+@media (forced-colors:active){.c-nav-tab-shrink nav{border:1px solid}.c-nav-tab-shrink .now a{outline:2px solid Highlight;outline-offset:-3px}}
+@media (prefers-reduced-motion:reduce){.c-nav-tab-shrink nav.free,.c-nav-tab-shrink nav.free *{transition:none}}
+</style>
+<div class="c-nav-tab-shrink"><div class="phone">
+  <div class="page" tabindex="0" role="region" aria-label="The page"></div>
+  <nav aria-label="Hours of the day" class="free"><ul>
+    <li><a href="#/morning"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.500 6.500 12 4l2.500 2.500M4 12l1.500 1M20 12l-1.500 1"/></svg></i><span>Morning</span></a></li>
+    <li><a href="#/midday"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></i><span>Midday</span></a></li>
+    <li><a href="#/evening"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.500 6.500 12 9l2.500-2.500M4 12l1.500 1M20 12l-1.500 1"/></svg></i><span>Evening</span></a></li>
+    <li><a href="#/night"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14A8 8 0 1 1 10 4.500 6.500 6.500 0 0 0 19.500 14Z"/></svg></i><span>Night</span></a></li></ul><small aria-hidden="true"></small></nav>
+</div></div>
+<script type="module">
+const DAY = [
+  ['Take the first train', 'pictures/city-3.webp', 'An empty elevated platform between tall buildings', 'Before seven the platform belongs to nobody. You hear the rails before you see the train, a thin singing that comes round the bend by itself.', 'Stand at the far end', 'The last carriage stops where the roof stops. In winter that is a mistake. In June it is the best seat in the city, because the doors open on to sky.', 'Look left at the third stop', 'For about four seconds you can see straight down a street to the river. People who have lived here for thirty years still lift their heads for it.', 'Get off one too early', 'Walk the rest. The bakeries put their first trays in the window at ten past, and you want to be going past them slowly.'],
+  ['Walk where the shade is', 'pictures/city-5.webp', 'A cobbled lane between red brick houses', 'By noon there is one cool street left, and it is the narrow one. The stones were laid for carts, so wear something with a sole.', 'Keep to the right', 'The brick on that side has had the sun since eight and gives it back. The left side has been in shadow all day and smells of water.', 'Count the lamps', 'There are not many and each one is a little different. Somebody still comes to look after them, and he does not like being asked how many.', 'Sit on the step', 'Nobody minds, as long as you move your feet when the door opens.'],
+  ['Wait for the lights', 'pictures/city-2.webp', 'A skyline at dusk under purple cloud', 'There is a quarter of an hour when the sky and the windows are equally bright. It is the only time the city looks as if somebody had planned it.', 'Be across the water', 'You cannot see a skyline from inside it. Take the bridge, turn round at the end, and lean on something.', 'Do not take the picture yet', 'It gets better twice. The first time is when the clouds turn, and the second is when the offices give up and the kitchens begin.', 'Then go and eat', 'Everybody else has been standing here too, and there are only so many tables.'],
+  ['Go home the long way', 'pictures/city-1.webp', 'A road with trails of light between towers at night', 'After eleven the big road stops being a noise and becomes a river. From the footbridge it runs white one way and red the other.', 'Stay for one red light', 'Everything stops at once and for a moment you can hear the trees. Then it all goes on, a little louder than before.', 'Look up, not down', 'About one window in thirty is lit. Behind one of them somebody is always ironing.', 'Take the stairs', 'The lift is quicker, but the stairs have a window on every floor, and the city gets smaller at each of them.']];
+for (const s of document.querySelectorAll('.c-nav-tab-shrink')) {
+  const $ = (q) => s.querySelector(q), page = $('.page'), nav = $('nav'), links = [...s.querySelectorAll('a')]; let shut = 0, top = 0, timer = 0;
+  const set = (v, free) => { shut = Math.max(0, Math.min(1, v)); nav.classList.toggle('free', free); nav.style.setProperty('--s', shut.toFixed(3)); };
+  // About two hundred words a minute, for what is still below the fold
+  const read = () => { const way = page.scrollHeight - page.clientHeight, r = way > 0 ? Math.min(1, page.scrollTop / way) : 1, words = page.textContent.trim().split(/\s+/).length, left = words * (1 - r) / 200; nav.style.setProperty('--read', r.toFixed(3)); $('small').textContent = r > .985 ? 'Read to the end' : left < 1 ? 'Under a minute left' : `${Math.ceil(left)} minutes left`; };
+  const go = (i) => { const [h, p, alt, lead, ...rest] = DAY[i]; page.innerHTML = `<img src="${p}" alt="${alt}"><div><h2>${h}</h2><p>${lead}</p>${rest.map((t, k) => (k % 2 ? `<p>${t}</p>` : `<h3>${t}</h3>`)).join('')}</div>`; page.scrollTop = top = 0; links.forEach((a, k) => { a.parentNode.classList.toggle('now', k === i); k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); set(0, true); read(); };
+  page.addEventListener('scroll', () => { const y = page.scrollTop, d = y - top; top = y; read(); if (nav.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return; if (Math.abs(d) > 1) set(y < 8 ? 0 : shut + d / 130, false); clearTimeout(timer); timer = setTimeout(() => set(top < 40 ? 0 : shut > .5 ? 1 : 0, true), 110); }, { passive: true });
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); if (shut > .5) return set(0, true); if (a.ariaCurrent === 'page' || a.getAttribute('aria-current')) return page.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); go(i); }));
+  nav.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) set(0, true); });
+  go(0);
+}
+</script>

@@ -1,0 +1,72 @@
+<!--
+id: nav-tab-lens
+title: Clear lens that rolls along the tab bar
+use: a phone app with four or five places that a drawing alone does not quite explain
+not: places with long names, or more than five of them
+motion: the lens runs on a spring, about 450ms, and lengthens with its speed; under a finger it follows one to one and settles on the nearest place
+keys: Tab goes along the places, Enter brings the lens there
+picture: your own, one for each place, filling the screen
+-->
+<style>
+.c-nav-tab-lens{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-nav-tab-lens .phone{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(100%,25rem);height:44rem;margin:clamp(34px,5cqi,56px) 0;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);box-shadow:0 0 0 .5px rgb(0 0 0/.3),0 2px 6px rgb(0 0 0/.16),0 50px 80px -34px rgb(0 0 0/.6)}
+@container (max-width:34rem){.c-nav-tab-lens .phone{width:100%;margin:0;border-radius:0;box-shadow:none}}
+.c-nav-tab-lens{background:radial-gradient(90% 80% at 50% 0,rgb(255 255 255/.4),#0000),oklch(from var(--accent) .83 .13 85)}
+.c-nav-tab-lens .phone{background:#000;color:#fff}
+.c-nav-tab-lens svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-tab-lens .view,.c-nav-tab-lens .view img{position:absolute;inset:0;width:100%;height:100%}.c-nav-tab-lens .view img{object-fit:cover;opacity:0;transition:opacity 0s .4s}.c-nav-tab-lens .view .on{z-index:1;opacity:1;transition:opacity .4s}
+.c-nav-tab-lens .phone>.view{z-index:-1}.c-nav-tab-lens .phone>.view::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgb(0 0 0/.68),rgb(0 0 0/.42) 22%,#0000 42%,#0000 62%,rgb(0 0 0/.3))}
+.c-nav-tab-lens .is{position:absolute;inset:34px 26px auto}
+.c-nav-tab-lens h2{margin:0;font-size:4.25rem;line-height:.95;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 30px rgb(0 0 0/.35)}
+.c-nav-tab-lens .is p{margin:12px 0 0;max-width:19rem;font-weight:550;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-nav-tab-lens nav{position:absolute;inset:auto 14px 34px;height:64px;touch-action:none;user-select:none;-webkit-user-select:none}
+.c-nav-tab-lens .pane{position:absolute;inset:0;border-radius:min(var(--radius-control),99px);color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-tab-lens ul{position:absolute;inset:0;display:flex;margin:0;padding:0 18px;list-style:none}.c-nav-tab-lens li{flex:1;display:grid}
+.c-nav-tab-lens a{display:grid;place-items:center;color:#fff;border-radius:22px;-webkit-tap-highlight-color:transparent}.c-nav-tab-lens a:focus-visible{outline:3px solid #fff;outline-offset:-8px}
+/* The lens carries a second, larger copy of what lies under it and slides that copy the other way. */
+.c-nav-tab-lens .lens{--r:56px;position:absolute;left:0;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);transform:translateX(var(--x,60px)) scale(var(--sx,1),var(--sy,1));border-radius:50%;cursor:grab;box-shadow:0 2px 5px rgb(0 0 0/.3),0 24px 38px -10px rgb(0 0 0/.7)}.c-nav-tab-lens .held{cursor:grabbing}
+.c-nav-tab-lens .in{position:absolute;inset:0;overflow:hidden;border-radius:50%;background:#000;isolation:isolate}
+.c-nav-tab-lens .in .view{inset:auto;left:0;top:0;width:var(--W);height:var(--H);transform-origin:0 0;transform:translate(calc(var(--r) - (var(--x,60px) + 14px)*1.5),calc(var(--r) - (var(--H) - 66px)*1.5)) scale(1.5);filter:brightness(.8) saturate(1.2)}
+.c-nav-tab-lens .strip{position:absolute;inset:0 auto;left:var(--r);display:flex;transform:translateX(calc(var(--g,0)*-104px))}
+.c-nav-tab-lens .strip span{display:grid;place-content:center;justify-items:center;gap:3px;flex:none;width:104px;margin-left:-52px;margin-right:52px;font-size:1rem;font-weight:650;line-height:1;text-shadow:0 1px 6px rgb(0 0 0/.6)}
+.c-nav-tab-lens .strip svg{width:42px;height:42px;stroke-width:1.5;filter:drop-shadow(0 1px 4px rgb(0 0 0/.5))}
+.c-nav-tab-lens .in::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(255 255 255/.55),inset 2px 3px 1px -1px rgb(255 255 255/.95),inset -2px -3px 1px -1px rgb(255 255 255/.7),inset 0 0 0 5px rgb(255 255 255/.1),inset 0 16px 18px -12px rgb(255 255 255/.6),inset 0 -14px 20px -10px rgb(255 255 255/.4),inset 0 0 20px rgb(0 0 0/.5)}
+@container (max-width:24rem){.c-nav-tab-lens .lens{--r:50px}}
+@media (forced-colors:active){.c-nav-tab-lens .lens{border:3px solid Highlight}.c-nav-tab-lens .pane{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-nav-tab-lens .view img{transition:none}}
+</style>
+<div class="c-nav-tab-lens"><div class="phone">
+  <div class="view"></div><div class="is"><h2></h2><p role="status"></p></div>
+  <nav aria-label="Places to swim"><span class="pane"></span><ul>
+    <li><a href="#/below" aria-label="Below"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4.500 9.500-5.500 13.500 0-4 5.500-10.500 4.500-13.500 0ZM16.500 12l4-3.500v7z"/><circle cx="7.500" cy="11.200" r=".6" fill="currentColor"/></svg></a></li>
+    <li><a href="#/surf" aria-label="Surf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c0-7 4.500-11 9.500-11 3.500 0 6 2.300 6 5 0 2-1.500 3.400-3.200 3.400-1.500 0-2.600-1-2.600-2.300M3 17h18"/></svg></a></li>
+    <li><a href="#/cove" aria-label="Cove"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.500" r="2"/><path d="M12 7.500V20M8.500 11h7M4.500 14c.5 3.500 3.500 6 7.500 6s7-2.500 7.500-6"/></svg></a></li>
+    <li><a href="#/cliffs" aria-label="Cliffs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 5 7l5-1.500 2.500 4.500 4 1.500L18 19M14 19c2-1.500 5-1.500 7 0"/></svg></a></li>
+    <li><a href="#/storm" aria-label="Storm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.500a4 4 0 0 1 .3-8 5 5 0 0 1 9.500 1.300 3.400 3.400 0 0 1 .4 6.700M12.500 12l-2.500 4h4l-2.500 4"/></svg></a></li></ul>
+    <div class="lens" aria-hidden="true"><div class="in"><div class="view"></div><div class="strip"></div></div></div></nav>
+</div></div>
+<script type="module">
+const PLACES = [['Below', 'A thousand small fish that turn all at once. Stay still and they come round you.', 'pictures/sea-4.webp'], ['Surf', 'Three lines of it today. Go in between the second and the third.', 'pictures/sea-1.webp'], ['Cove', 'The only calm water on this side, and the only waterfall on a beach.', 'pictures/place-24.webp'], ['Cliffs', 'Down the long steps to the beach, then left as far as the arch.', 'pictures/place-12.webp'], ['Storm', 'Not today. Bring a coat and watch it from the grass.', 'pictures/sky-3.webp']];
+for (const s of document.querySelectorAll('.c-nav-tab-lens')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), lens = $('.lens'), links = [...s.querySelectorAll('a')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, seen = -1, x = null, v = 0, raf = 0, last = 0, held = null, moved = false;
+  for (const e of s.querySelectorAll('.view')) e.innerHTML = PLACES.map(([, , p]) => `<img src="${p}" alt="" draggable="false">`).join('');
+  $('.strip').innerHTML = links.map((a, i) => `<span>${a.innerHTML}${PLACES[i][0]}</span>`).join('');
+  const set = (o) => { for (const k in o) lens.style.setProperty(k, o[k]); }, mids = () => links.map((a) => a.offsetLeft + a.offsetWidth / 2), near = (q = x) => mids().reduce((b, c, i, m) => (Math.abs(c - q) < Math.abs(m[b] - q) ? i : b), 0);
+  const show = (i) => { if (i === seen) return; seen = i; for (const e of s.querySelectorAll('.view')) [...e.children].forEach((g, k) => g.classList.toggle('on', k === i)); $('h2').textContent = PLACES[i][0]; $('.is p').textContent = PLACES[i][1]; };
+  const put = () => { const m = mids(), q = Math.min(.18, Math.abs(v) / 7000); set({ '--x': `${x.toFixed(2)}px`, '--g': ((x - m[0]) / (m[1] - m[0])).toFixed(4), '--sx': 1 + q, '--sy': 1 - q * .6 }); if (held) show(near()); };
+  const tick = (now) => {
+    const m = mids(), to = held ? Math.max(m[0], Math.min(m.at(-1), held.to)) : m[at]; let dt = Math.min(.2, (now - last) / 1000); last = now; const k = held ? 900 : 210, c = held ? 52 : 21;
+    for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((to - x) * k - v * c) * h; x += v * h; } const rest = !held && Math.abs(to - x) < .15 && Math.abs(v) < 3; if (rest) { x = to; v = 0; } put(); raf = rest || !s.isConnected ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => { if (calm.matches) { x = held ? held.to : mids()[at]; v = 0; put(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const go = (i) => { at = i; links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); show(i); if (x !== null) wake(); };
+  links.forEach((a, i) => { a.draggable = false; a.onclick = (e) => { e.preventDefault(); if (!moved) go(i); }; });
+  // Anywhere on the bar: the lens comes to the finger, then goes with it.
+  s.addEventListener('keydown', () => { moved = false; }, true);
+  nav.addEventListener('pointerdown', (e) => { if (e.button) return; moved = false; const L = nav.getBoundingClientRect().left; held = { from: e.clientX, by: lens.contains(e.target) ? x - e.clientX : -L, to: x, on: false, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!held) return; if (!held.on) { if (Math.abs(e.clientX - held.from) < 5) return; held.on = moved = true; nav.setPointerCapture(held.id); lens.classList.add('held'); } const m = mids(); held.to = Math.max(m[0], Math.min(m.at(-1), e.clientX + held.by)); wake(); });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (!held) return; const h = held; held = null; lens.classList.remove('held'); if (h.on) go(near(h.to + v * .04)); setTimeout(() => { moved = false; }); });
+  const fit = () => { const S = $('.phone'); set({ '--W': `${S.clientWidth}px`, '--H': `${S.clientHeight}px` }); if (!raf) { x = mids()[at]; v = 0; put(); } };
+  go(0); fit(); new ResizeObserver(fit).observe(s);
+}
+</script>

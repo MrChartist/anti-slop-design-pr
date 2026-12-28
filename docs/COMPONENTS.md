@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**853 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**873 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -220,6 +220,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | E19 | Hold a tab for short cuts | tap, hold and slide | finished | `nav-hold` |
 | E20 | Tab bar that turns into actions | choose, share, delete with undo | finished | `nav-pick` |
 | E21 | Checkout bar with the total | three steps, done | finished | `nav-buy` |
+| E22 | Clear lens over the tabs | pressed, dragged | finished | `nav-tab-lens` |
+| E23 | Tabs that close round your place | open, closing, minutes left | finished | `nav-tab-shrink` |
+| E24 | Search on its own glass keys | tabs, typing, found | finished | `nav-tab-keys` |
+| E25 | Player that pulls up to full | bar, half way, full | finished | `nav-tab-dock` |
+| E26 | Tabs that go round the corner | upright, turned | finished | `nav-tab-rail` |
+| E27 | Glass dome of three to make | shut, open, made | finished | `nav-tab-make` |
+| E28 | Bar that carries your pictures | tabs, carrying, undo | finished | `nav-tab-carry` |
 
 ## F. Sub navbars and moving through a page
 
@@ -247,6 +254,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | F20 | Lamp over stepping stones | six pages, standing, in the air | finished | `way-river` |
 | F21 | Two books out of the shelf | before, next, first and last | finished | `way-books` |
 | F22 | Cards in a tin | standing, half pulled, fallen | finished | `way-peek-tabs` |
+| F23 | Letters that swell at the edge | resting, sliding | finished | `way-glass-index` |
+| F24 | Pictures in glass bars | running, held, stopped | finished | `way-story-taps` |
+| F25 | Table of pictures with a map | dragged, jumped, marked | finished | `way-minimap` |
+| F26 | Titles that melt together | still, melting, last | finished | `way-section-melt` |
+| F27 | Photographs in depth, named dots | dragged, by name | finished | `way-carousel-depth` |
+| F28 | Next page as one huge word | reading, coming, back | finished | `way-pager-word` |
 
 ## G. Dropdowns and floating things
 
@@ -276,6 +289,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | G22 | Word that blows a bubble | blown, dragged, burst | finished | `float-bubble` |
 | G23 | Messages that pile up | piled, spread, thrown, undone | finished | `float-tray-toast` |
 | G24 | Film window for any corner | playing, thrown, put back | finished | `float-corner-player` |
+| G25 | Picture that lifts with its menu | pressed, held, undone | finished | `drop-lens-menu` |
+| G26 | Nights as one soft bar | shut, drawn, over two months | finished | `drop-date-soft` |
+| G27 | Tray of small signs | all, search, lately | finished | `drop-emoji-sky` |
+| G28 | One pill, three questions | kind, colour, size | finished | `drop-filter-tree` |
+| G29 | Glass bar that comes to your words | resting, over words, link | finished | `float-toolbar-text` |
+| G30 | Sheets on sheets | one, two, three, pulled down | finished | `float-stack-sheets` |
+| G31 | Tour where a light moves | asked, note, asked again | finished | `float-spotlight-tour` |
 
 ## H. First screens, or heroes
 
