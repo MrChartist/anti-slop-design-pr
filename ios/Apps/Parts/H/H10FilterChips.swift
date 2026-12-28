@@ -29,7 +29,7 @@ struct FilterChips<Item>: View {
         ScrollView(.horizontal) {
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
-                    Button("All filters", systemImage: "line.3.horizontal.decrease", action: more).labelStyle(.iconOnly).buttonStyle(.glass).buttonBorderShape(.circle)
+                    Button("All filters", systemImage: "line.3.horizontal.decrease", action: more).labelStyle(.iconOnly).buttonStyle(.glass).buttonBorderShape(.circle).tint(.primary)
                     ForEach(filter.choices.sorted { filter.on.contains($0.id) && !filter.on.contains($1.id) }) { chip($0) }
                 }
             }
@@ -44,7 +44,7 @@ struct FilterChips<Item>: View {
             HStack(spacing: 6) { Image(systemName: on ? "checkmark" : c.symbol).contentTransition(.symbolEffect(.replace)); Text(c.name).fontWeight(.semibold); if !on { Text(left.formatted()).monospacedDigit().opacity(0.75).contentTransition(.numericText(value: Double(left))) } }.font(.subheadline)
         }
         .disabled(!on && left == 0).accessibilityLabel(c.name).accessibilityValue("\(left) left").accessibilityAddTraits(on ? .isSelected : [])
-        if on { key.buttonStyle(.glassProminent) } else { key.buttonStyle(.glass) }
+        if on { key.buttonStyle(.glassProminent) } else { key.buttonStyle(.glass).tint(.primary) }
     }
 }
 

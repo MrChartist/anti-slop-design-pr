@@ -76,7 +76,7 @@ struct H5Demo: View {
             Spacer(minLength: 0)
         }
         .foregroundStyle(.white).tint(.white).padding(24).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background { ZStack { Color.black.overlay { Photo("bread.webp").scaledToFill() }.clipped(); Color.black.opacity(0.64) }.ignoresSafeArea() }.environment(\.colorScheme, .dark).sensoryFeedback(.impact(weight: .medium), trigger: joined).toolbar(.hidden, for: .tabBar)
+        .background { ZStack { Color.black.overlay { Photo("bread.webp").scaledToFill() }.clipped(); Color.black.opacity(0.64) }.ignoresSafeArea() }.environment(\.colorScheme, .dark).preferredColorScheme(.dark).sensoryFeedback(.impact(weight: .medium), trigger: joined).toolbar(.hidden, for: .tabBar)
         .toolbar { Menu("What to choose", systemImage: "scalemass") { Picker("What to choose", selection: $one) { Text("Flour and water").tag(false); Text("Loaves").tag(true) } } }
     }
 

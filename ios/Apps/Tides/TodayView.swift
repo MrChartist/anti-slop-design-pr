@@ -49,7 +49,7 @@ struct TodayView: View {
         .foregroundStyle(.white)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .padding(.horizontal, 24).padding(.bottom, 14)
-        .environment(\.colorScheme, .dark)
+        .environment(\.colorScheme, .dark).preferredColorScheme(.dark)
         .accessibilityElement(children: .combine)
         .accessibilityAdjustableAction { way in store.chosen = at + (way == .increment ? 1800 : -1800) }
         .accessibilityHint("Swipe up or down to move half an hour")

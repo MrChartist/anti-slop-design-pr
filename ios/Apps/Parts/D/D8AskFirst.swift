@@ -67,7 +67,7 @@ struct D8Demo: View {
         }
         .defaultScrollAnchor(.bottom).scrollBounceBehavior(.basedOnSize)
         .background { ZStack { Color.clear.pictureGround("place-19.webp"); LinearGradient(colors: [.black.opacity(0.1), .black.opacity(0.80)], startPoint: UnitPoint(x: 0.5, y: 0.2), endPoint: UnitPoint(x: 0.5, y: 0.72)) }.ignoresSafeArea() }
-        .tint(Color(red: 0.52, green: 0.24, blue: 0.56)).environment(\.colorScheme, .dark).toolbarVisibility(.hidden, for: .tabBar)
+        .tint(Color(red: 0.52, green: 0.24, blue: 0.56)).environment(\.colorScheme, .dark).preferredColorScheme(.dark).toolbarVisibility(.hidden, for: .tabBar)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("See the other answers", systemImage: "ellipsis") { Picker("Answer", selection: $answer.animation(.smooth)) { Text("Asking").tag(AskAnswer.open); Text("Not now").tag(AskAnswer.later); Text("Allowed").tag(AskAnswer.given); Text("Was refused").tag(AskAnswer.refused) } } } }
         // Somebody may come back from Settings with another answer.
         .onChange(of: phase) { _, now in if now == .active, answer == .refused { Task { if await Self.allowed() { withAnimation(.smooth) { answer = .given } } } } }

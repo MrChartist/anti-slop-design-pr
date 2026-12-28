@@ -88,6 +88,7 @@ It belongs to the layer that floats over content: tab bar, toolbar, sidebar, she
   - Two stops of a hard-edged gradient both below 0% painted the first colour. Clamp them.
   - A font service may send fixed widths of a variable face, so in-between `font-stretch` values jump. Measure what was drawn.
 - `color-scheme: light dark`, and the right `type`, `inputmode` and `autocomplete`.
+- The clock and the battery belong to the page too. A page that is dark in both modes says so with `.preferredColorScheme(.dark)`; `.environment(\.colorScheme, .dark)` alone leaves a black clock on a black sky. The tint does not reach over a picture either: glass keys on a photograph take `.tint(.primary)`.
 - Feeling at home comes from behaviour. A drawn phone, a fake status bar and SF Symbols on the web are imitation, and the last is not licensed.
 
 Colours, corners and motion as tokens: `antislop direct "…" --house apple`, `ios` or `macos`.

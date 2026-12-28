@@ -58,7 +58,7 @@ struct DarkView: View {
             }.onEnded { _ in withAnimation(.smooth) { found = true } })
             .accessibilityAction(named: "Light it") { on = 1; found = true }
         }
-        .environment(\.colorScheme, .dark).statusBarHidden(!found)
+        .environment(\.colorScheme, .dark).preferredColorScheme(.dark).statusBarHidden(!found)
         .sensoryFeedback(.success, trigger: found)
     }
 }

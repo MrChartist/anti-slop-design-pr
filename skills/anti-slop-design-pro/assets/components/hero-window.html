@@ -14,7 +14,7 @@ picture: place-4.webp, or any wide landscape; it is mirrored so it never ends
 .c-window .far{position:absolute;inset:0 auto 0 0;z-index:-3;display:flex;height:100%;width:max-content;animation:c-window-go 120s linear infinite}
 .c-window .far img{height:100%;width:auto;min-width:100cqi;object-fit:cover;object-position:50% 60%;flex:none;margin-right:-1px}.c-window .far img:nth-child(even){transform:scaleX(-1)}
 .c-window .near{position:absolute;inset:auto auto 0 0;height:74%;z-index:-2;display:flex;filter:blur(3px);opacity:.92;animation:c-window-by 4.4s linear infinite}.c-window .near svg{height:100%;width:max(1500px,170cqi);flex:none;fill:#16241f;margin-right:-1px}
-.c-window .glass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(24 18 22/.62),rgb(24 18 22/.46) 34%,rgb(24 18 22/.1) 58%,#0000 70%)}
+.c-window .glass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(24 18 22/.62),rgb(24 18 22/.58) 38%,rgb(24 18 22/.18) 60%,#0000 70%)}
 /* The pane itself: a reflection of the lamp behind you, and the light on the rubber */
 .c-window .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,#0000 30%,rgb(255 255 255/.12) 38% 44%,#0000 45% 48%,rgb(255 255 255/.07) 49% 52%,#0000 53%);box-shadow:inset 0 3px 10px rgb(0 0 0/.6),inset 0 -1px 1px rgb(255 255 255/.4),inset 0 0 60px rgb(0 0 0/.34)}
 .c-window .words{background:radial-gradient(46% 40% at 50% 38%,rgb(10 16 22/.62),rgb(10 16 22/.4) 52%,transparent);position:absolute;inset:0;display:grid;justify-items:center;align-content:start;padding:clamp(54px,9cqi,120px) 24px 0;text-align:center}

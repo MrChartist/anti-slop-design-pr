@@ -56,7 +56,7 @@ struct B3Demo: View {
         }
         .foregroundStyle(.white).padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
         .background { ZStack { Photo("wood.webp").scaledToFill(); LinearGradient(colors: [.clear, .black.opacity(0.78)], startPoint: UnitPoint(x: 0.5, y: 0.3), endPoint: .bottom) }.ignoresSafeArea() }
-        .environment(\.colorScheme, .dark)
+        .environment(\.colorScheme, .dark).preferredColorScheme(.dark)
         .toolbar { if open { Button("Lock again", systemImage: "arrow.counterclockwise") { withAnimation { open = false; again += 1 } } } }
     }
 }

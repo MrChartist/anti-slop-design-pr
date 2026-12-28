@@ -72,7 +72,7 @@ struct B4Demo: View {
             }
             .ignoresSafeArea()
         }
-        .environment(\.colorScheme, .dark).animation(.smooth, value: slipped)
+        .environment(\.colorScheme, .dark).preferredColorScheme(.dark).animation(.smooth, value: slipped)
         .onChange(of: way) { old, new in if new == 0, old > 0.05, old < 0.95, !shut { slipped = true } }
         .toolbar { if shut { Button("Open the door", systemImage: "door.left.hand.open") { withAnimation(.smooth(duration: 0.6)) { shut = false; way = 0; slipped = false } } } }
     }

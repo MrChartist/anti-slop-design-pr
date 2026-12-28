@@ -23,7 +23,7 @@ picture: one the letter is about; it lies under the sheet and on the stamp
 .c-letter .end{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:4px}.c-letter .end p{font-size:1rem;font-weight:500;color:var(--muted)}
 .c-letter .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
 .c-letter .go:active{scale:.965;box-shadow:var(--dim-down)}.c-letter .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-letter .mine{white-space:pre-wrap;line-height:2.25rem;padding-left:18px;box-shadow:inset 3px 0 var(--accent)}.c-letter .mine:focus{outline:0}.c-letter [hidden]{display:none}
+.c-letter .mine{white-space:pre-wrap;line-height:2.25rem;padding-left:18px;box-shadow:inset 3px 0 var(--accent)}.c-letter .mine:focus{outline:0;box-shadow:inset 6px 0 var(--accent);background:oklch(from var(--accent) l c h/.07)}.c-letter [hidden]{display:none}
 @container (max-width:26rem){.c-letter .stamp{width:5.4rem}.c-letter .go{width:100%}.c-letter .mark{width:4.8rem;height:4.8rem;left:-1.9rem}}
 @container (min-width:52rem){.c-letter form{width:41rem;margin:44px 0 44px 44px}.c-letter .bed{left:auto;width:62%;object-position:50% 30%}.c-letter .bed{mask:linear-gradient(90deg,#0000,#000 45%)}}
 @media (prefers-reduced-motion:reduce){.c-letter :is(.mark,.go){transition:none}}

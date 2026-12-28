@@ -116,7 +116,7 @@ struct H1Demo: View {
                 .font(.title3).padding(.horizontal, 24).padding(.bottom, 24)
             }
         }
-        .foregroundStyle(.white).background(Color(red: 0.02, green: 0.05, blue: 0.11)).environment(\.colorScheme, .dark).tint(Color(red: 0.20, green: 0.52, blue: 0.88)).ignoresSafeArea(edges: .top)
+        .foregroundStyle(.white).background(Color(red: 0.02, green: 0.05, blue: 0.11)).environment(\.colorScheme, .dark).preferredColorScheme(.dark).tint(Color(red: 0.20, green: 0.52, blue: 0.88)).ignoresSafeArea(edges: .top)
         .toolbar { Menu("Look", systemImage: "paintbrush") { Picker("Look", selection: $dressed.animation()) { Text("As the system draws it").tag(false); Text("Dressed").tag(true) } } }
     }
 

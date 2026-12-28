@@ -84,7 +84,7 @@ struct G10Demo: View {
         }
         .foregroundStyle(.white).tint(Color(red: 0.56, green: 0.16, blue: 0.34)).padding(24).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background { ZStack { Color.black.overlay { Photo("place-19.webp").scaledToFill() }.clipped(); LinearGradient(colors: [.clear, .black.opacity(0.80)], startPoint: UnitPoint(x: 0.5, y: 0.22), endPoint: UnitPoint(x: 0.5, y: 0.78)) }.ignoresSafeArea() }
-        .environment(\.colorScheme, .dark).sensoryFeedback(.success, trigger: end) { $1 != nil }.toolbar(.hidden, for: .tabBar)
+        .environment(\.colorScheme, .dark).preferredColorScheme(.dark).sensoryFeedback(.success, trigger: end) { $1 != nil }.toolbar(.hidden, for: .tabBar)
         .toolbar { if end == nil { Menu("Show it as", systemImage: "person.2") { Button("Someone new") { withAnimation { last = nil; writing = false } }; Button("Someone who used a passkey") { withAnimation { last = .passkey; writing = false } }; Button("Someone who used mail") { withAnimation { last = .email; writing = false } } } } }
     }
     private func finish(_ how: End) { withAnimation(calm ? nil : .smooth) { end = how } }

@@ -35,7 +35,6 @@ struct A10Demo: View {
     @State private var goal = 450
     @State private var pan: [Int] = ["done": [250, 100, 100], "over": [250, 250, 100]][Ask.state ?? ""] ?? [250]
     @Environment(\.accessibilityReduceMotion) private var calm
-    @Environment(\.colorScheme) private var scheme
     @ScaledMetric(relativeTo: .headline) private var grown = 1.0
 
     private var grams: Int { pan.reduce(0, +) }
@@ -52,7 +51,7 @@ struct A10Demo: View {
         }
         .scrollBounceBehavior(.basedOnSize).foregroundStyle(.white)
         .navigationTitle("Kitchen scale").toolbarTitleDisplayMode(.inline)
-        .background(scheme == .dark ? Color(red: 0.30, green: 0.04, blue: 0.05) : Color(red: 0.72, green: 0.10, blue: 0.09)).environment(\.colorScheme, .dark)
+        .background(Color(red: 0.64, green: 0.08, blue: 0.08)).environment(\.colorScheme, .dark).preferredColorScheme(.dark)
         .feel(goal) { _, _ in .detent }
         .feel(pan) { old, new in answer(old, new) }
         .animation(.smooth, value: advice)

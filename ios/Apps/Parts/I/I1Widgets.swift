@@ -22,7 +22,7 @@ struct I1Demo: View {
         }
         .frame(maxWidth: .infinity).background { Photo("place-12.webp").scaledToFill().overlay(.black.opacity(0.42)).ignoresSafeArea() }
         .safeAreaBar(edge: .bottom) { Slider(value: $hour, in: 0...12) { Text("Hours from now") } minimumValueLabel: { Text("Now") } maximumValueLabel: { Text("12 h") }.padding(.horizontal, 20).padding(.vertical, 12).glassEffect(.regular, in: .capsule).padding(.horizontal, 20).padding(.bottom, 8) }
-        .navigationTitle("The tide").toolbarTitleDisplayMode(.inline)
+        .navigationTitle("The tide").toolbarTitleDisplayMode(.inline).preferredColorScheme(.dark)
     }
 }
 

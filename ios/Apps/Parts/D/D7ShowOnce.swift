@@ -106,7 +106,7 @@ struct D7Demo: View {
             .fixedSize(horizontal: false, vertical: true).foregroundStyle(.white).padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 16)
         }
         .background { D7Neck.varnish.ignoresSafeArea() }
-        .toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
+        .toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar).preferredColorScheme(.dark)
         .toolbar { if known { ToolbarItem(placement: .topBarTrailing) { Button("Show me again how", systemImage: "hand.point.up.left") { count = 0; withAnimation { known = false } } } } }
         .sensoryFeedback(.impact(flexibility: .rigid, intensity: 0.7), trigger: count) { $1 > $0 }
         .task(id: count) { guard count > 0 else { return }; moving = true; try? await Task.sleep(for: .seconds(3)); if !Task.isCancelled { moving = false } }

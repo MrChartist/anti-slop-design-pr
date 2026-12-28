@@ -80,7 +80,7 @@ struct C10Demo: View {
         .safeAreaInset(edge: .bottom) {
             WayBar(C10Demo.all.prefix(now + 1).map(\.short), scrolled: gone[now] == true) { step in path.removeLast(now - step) } top: { up += 1 }.padding(.horizontal, 16).padding(.bottom, 6)
         }
-        .tint(.white).environment(\.colorScheme, .dark).toolbarVisibility(.hidden, for: .navigationBar)
+        .tint(.white).environment(\.colorScheme, .dark).preferredColorScheme(.dark).toolbarVisibility(.hidden, for: .navigationBar)
         .sensoryFeedback(.impact(weight: .light), trigger: now)
     }
 

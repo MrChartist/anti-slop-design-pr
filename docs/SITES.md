@@ -1,16 +1,17 @@
 # Who to study, in every trade
 
-154 trades and 1337 sites, gathered in December 2026. The trades follow the United Nations list of industries, so none is missing by accident. Two or more sites in each are used by the whole world, and India has its own wherever it has good ones.
+190 trades and 1646 sites, gathered in December 2026. The trades follow the United Nations list of industries, so none is missing by accident. Two or more sites in each are used by the whole world, and India has its own wherever it has good ones.
 
 In a project, ask in your own words: `antislop sites "buy sell website"`, or `--in IN` for one country first. `antislop like "Zerodha" --for layout` then photographs a site and reads how it is built.
 
-Take how a site works, never its name, logo, words or pictures. Every address was tried. 428 would not open for our machine and are marked ○: what is said of them is what is known, not what we saw, so open them yourself. Sites change; what stands here was true when it was written.
+Take how a site works, never its name, logo, words or pictures. Every address was tried. 505 would not open for our machine and are marked ○: what is said of them is what is known, not what we saw, so open them yourself. Sites change; what stands here was true when it was written.
 
 - **[Money](#money)**: [Charting and market data](#charting-and-market-data), [Stock broker and trading app](#stock-broker-and-trading-app), [Crypto exchange](#crypto-exchange), [Crypto wallet and DeFi](#crypto-wallet-and-defi), [High street bank](#high-street-bank), [App-only bank](#app-only-bank), [Payments for businesses](#payments-for-businesses), [Wallets, UPI and money transfer](#wallets-upi-and-money-transfer), [Loans and credit](#loans-and-credit), [Credit cards and rewards](#credit-cards-and-rewards), [Insurance company](#insurance-company), [Insurance comparison](#insurance-comparison), [Mutual funds and wealth](#mutual-funds-and-wealth), [Personal budgeting](#personal-budgeting), [Accounting, invoicing and tax software](#accounting-invoicing-and-tax-software), [Pensions and retirement](#pensions-and-retirement), [Crowdfunding](#crowdfunding), [Venture capital and private equity](#venture-capital-and-private-equity), [Stock exchange](#stock-exchange), [Financial news](#financial-news), [Microfinance and gold loans](#microfinance-and-gold-loans), [Buy now, pay later](#buy-now-pay-later), [Investor relations and annual reports](#investor-relations-and-annual-reports), [Holding company or conglomerate](#holding-company-or-conglomerate)
 - **[Shops for every day](#shops-for-every-day)**: [General marketplace](#general-marketplace), [Quick commerce, minutes delivery](#quick-commerce-minutes-delivery), [Supermarket and online grocery](#supermarket-and-online-grocery), [Clothing shop](#clothing-shop), [Luxury fashion house](#luxury-fashion-house), [Sneakers and streetwear](#sneakers-and-streetwear), [Beauty and cosmetics](#beauty-and-cosmetics), [Jewellery](#jewellery), [Watches](#watches), [Glasses and eyewear](#glasses-and-eyewear), [Furniture and home](#furniture-and-home), [DIY and hardware shop](#diy-and-hardware-shop), [Electronics shop](#electronics-shop), [Phone maker](#phone-maker), [Computer maker](#computer-maker), [Headphones and audio](#headphones-and-audio), [Cameras](#cameras), [Home appliances](#home-appliances), [Toys and baby](#toys-and-baby), [Bookshop](#bookshop), [Pet shop](#pet-shop), [Sports gear](#sports-gear), [Outdoor gear](#outdoor-gear), [Department store](#department-store), [Brand with one product](#brand-with-one-product)
 - **[Special shops](#special-shops)**: [Bicycles](#bicycles), [Musical instruments](#musical-instruments), [Second-hand clothes](#second-hand-clothes), [Refurbished phones and electronics](#refurbished-phones-and-electronics), [Classified ads](#classified-ads), [Auctions and collectibles](#auctions-and-collectibles), [Art marketplace](#art-marketplace), [Handmade and craft](#handmade-and-craft), [Flowers and gifts](#flowers-and-gifts), [Stationery and office supply](#stationery-and-office-supply), [Online pharmacy](#online-pharmacy), [Wine and spirits](#wine-and-spirits), [Coffee and tea](#coffee-and-tea), [Packaged food brand](#packaged-food-brand), [Soft drinks brand](#soft-drinks-brand), [Chocolate and sweets](#chocolate-and-sweets), [Vitamins and supplements](#vitamins-and-supplements), [Custom printing](#custom-printing), [Wholesale and B2B marketplace](#wholesale-and-b2b-marketplace), [Coupons and cashback](#coupons-and-cashback), [Price comparison](#price-comparison), [Subscription boxes](#subscription-boxes), [Renting clothes and goods](#renting-clothes-and-goods), [Mattresses and sleep](#mattresses-and-sleep), [Lighting](#lighting), [Kitchens and bathrooms](#kitchens-and-bathrooms), [Paint and wall coverings](#paint-and-wall-coverings), [Household goods maker](#household-goods-maker), [Personal care brand](#personal-care-brand)
 - **[Food and travel](#food-and-travel)**: [Restaurant](#restaurant), [Fine dining](#fine-dining), [Fast food chain](#fast-food-chain), [Café](#café), [Bakery](#bakery), [Food delivery](#food-delivery), [Table booking](#table-booking), [Recipes](#recipes), [Catering](#catering), [Brewery and bar](#brewery-and-bar), [Meal kits](#meal-kits), [Flight search](#flight-search), [Airline](#airline), [Airport](#airport), [Hotel chain](#hotel-chain), [Small hotel](#small-hotel), [Holiday homes](#holiday-homes), [Travel booking](#travel-booking), [Tours and experiences](#tours-and-experiences), [Trains](#trains), [Buses and coaches](#buses-and-coaches), [Ride hailing](#ride-hailing), [Car rental](#car-rental), [Cruises and ferries](#cruises-and-ferries), [Luggage and bags](#luggage-and-bags), [Tourism board](#tourism-board), [Theme park](#theme-park), [Visa and immigration help](#visa-and-immigration-help), [Camping and outdoors stays](#camping-and-outdoors-stays), [Maps and navigation](#maps-and-navigation), [City public transport](#city-public-transport)
 - **[Health, home and life](#health-home-and-life)**: [Hospital](#hospital), [Doctor booking](#doctor-booking), [Telemedicine](#telemedicine), [Dentist](#dentist), [Therapy and mental health](#therapy-and-mental-health), [Lab tests and diagnostics](#lab-tests-and-diagnostics), [Fitness app](#fitness-app), [Gym and studio](#gym-and-studio), [Meditation and sleep app](#meditation-and-sleep-app), [Spa and wellness](#spa-and-wellness), [Medical devices](#medical-devices), [Pharmaceutical company](#pharmaceutical-company), [Biotech](#biotech), [Care for older people](#care-for-older-people), [Women's health](#womens-health), [Vet](#vet), [Food and diet tracking](#food-and-diet-tracking), [Salon and barber booking](#salon-and-barber-booking), [Skin and cosmetic clinic](#skin-and-cosmetic-clinic), [Property portal](#property-portal), [Estate agent](#estate-agent), [Property developer](#property-developer), [Architect](#architect), [Interior design](#interior-design), [Construction company](#construction-company), [Home services](#home-services), [Plumber and electrician](#plumber-and-electrician), [Cleaning and laundry](#cleaning-and-laundry), [Moving house and storage](#moving-house-and-storage), [Garden and landscape](#garden-and-landscape), [Smart home](#smart-home), [Home security](#home-security), [Coworking and offices](#coworking-and-offices), [Student housing](#student-housing), [Property management software](#property-management-software), [Weddings](#weddings), [Events and party planning](#events-and-party-planning), [Funeral](#funeral), [Childcare and parenting](#childcare-and-parenting), [Dating](#dating), [Matrimony](#matrimony), [Astrology](#astrology), [Religious community](#religious-community), [Tattoo studio](#tattoo-studio), [Repair shop](#repair-shop)
+- **[Media, play and culture](#media-play-and-culture)**: [News](#news), [Magazine](#magazine), [Newsletter and blog](#newsletter-and-blog), [Podcasts](#podcasts), [Music streaming](#music-streaming), [Film and series streaming](#film-and-series-streaming), [Video sharing](#video-sharing), [Live streaming](#live-streaming), [Social network](#social-network), [Messaging](#messaging), [Forum and community](#forum-and-community), [Photo and inspiration sharing](#photo-and-inspiration-sharing), [Stock photos](#stock-photos), [Film studio and film site](#film-studio-and-film-site), [Cinema tickets](#cinema-tickets), [Concert and event tickets](#concert-and-event-tickets), [Video game](#video-game), [Mobile games company](#mobile-games-company), [Esports](#esports), [Sports league](#sports-league), [Sports club](#sports-club), [Live scores](#live-scores), [Fantasy sports](#fantasy-sports), [Museum](#museum), [Art gallery](#art-gallery), [Theatre, opera, dance](#theatre-opera-dance), [Library](#library), [Musician and label](#musician-and-label), [Book publisher and author](#book-publisher-and-author), [Comics and webtoons](#comics-and-webtoons), [Children's site](#childrens-site), [Festival](#festival), [TV channel and broadcaster](#tv-channel-and-broadcaster), [Radio](#radio), [Weather](#weather), [Encyclopedia and reference](#encyclopedia-and-reference)
 
 ## Money
 
@@ -2754,3 +2755,639 @@ Take how a site works, never its name, logo, words or pictures. Every address wa
 | [SoJo](https://sojo.uk), United Kingdom | Full-colour photo with fix an item and partner with us buttons |
 | [Timpson](https://timpson.co.uk) ○, United Kingdom | UK high street shops for shoe repair, keys and more |
 | [Leather Spa](https://leatherspa.com), United States | A find a store button on the hero and a mail-in drop-off bar |
+
+## Media, play and culture
+
+### News
+
+*They come to ask:* What just happened? Why does it matter? What else is going on? Can I trust this?  
+*Expected:* Nearly every good one has a clear headline order, sections across the top, timestamps and live pages for big events.  
+*Worth reaching for:* Semafor splits stories into the facts and the writer's view, so a reader can tell them apart.
+
+| Site | Look at |
+|---|---|
+| [The New York Times](https://nytimes.com) ○ | The New York Times front page, known for its column grid and live coverage |
+| [BBC News](https://bbc.com/news) | Two rows of section links above one large lead story |
+| [The Guardian](https://theguardian.com) | Coloured section bar under a large serif masthead with a live-updates label |
+| [Reuters](https://reuters.com) ○ | Reuters' wire news site, organised by world, business and markets |
+| [The Indian Express](https://indianexpress.com), India | Centred masthead over a section row that includes Explained and UPSC |
+| [The Hindu](https://thehindu.com), India | Traditional masthead with crest and a three-column lead area |
+| [NDTV](https://ndtv.com) ○, India | NDTV's Indian news site with video and live updates |
+| [Semafor](https://semafor.com) | Cream page with city clocks beside the masthead and a world-economy section |
+| [Zetland](https://zetland.dk), Denmark | Danish member-funded paper sold on the fact that you can listen to it |
+
+### Magazine
+
+*They come to ask:* What is worth reading now? What is this publication about? Can I read free? How do I subscribe?  
+*Expected:* Nearly every good one has strong art direction on covers and features, sections and a subscribe button.  
+*Worth reaching for:* The New Yorker keeps its own display typeface and illustration style recognisable on every page.
+
+| Site | Look at |
+|---|---|
+| [The New Yorker](https://newyorker.com) | Centred masthead on white with a headline set in the magazine's own capitals |
+| [The Atlantic](https://theatlantic.com) ○ | The Atlantic's essays and reporting, known for large serif headlines |
+| [National Geographic](https://nationalgeographic.com) | Black latest-stories column beside one large photo feature |
+| [Wired](https://wired.com) | Condensed headlines over saturated artwork with monospaced section labels |
+| [The Caravan](https://caravanmagazine.in), India | Black masthead with the current cover beside the lead reportage |
+| [Monocle](https://monocle.com) | Sponsored illustrated banner above the header with shop and radio links |
+| [It's Nice That](https://itsnicethat.com), United Kingdom | Creative stories with its own named columns across the top |
+| [Kinfolk](https://kinfolk.com) | The current issue cover alone on white with buy and read links |
+
+### Newsletter and blog
+
+*They come to ask:* What will I get in my inbox? Who writes it? How often? Is it free?  
+*Expected:* Nearly every good one has an email box high on the page, an archive and a free or paid choice.  
+*Worth reaching for:* Platformer states its beat in one sentence with the email field directly under it.
+
+| Site | Look at |
+|---|---|
+| [Substack](https://substack.com) | Start a newsletter panel over topic chips and short posts |
+| [beehiiv](https://beehiiv.com) | Huge capital headline beside dashboard cards on dark navy |
+| [Ghost](https://ghost.org) | A large headline over a dashboard showing member counts |
+| [Stratechery](https://stratechery.com), United States | A plain single-column reading page with a subscription box in the sidebar |
+| [The Ken](https://the-ken.com) ○, India | The Ken, subscription business journalism from India |
+| [Finshots](https://finshots.in), India | A phone shows one story beside an email subscribe box |
+| [Morning Brew](https://morningbrew.com), United States | Lead story with a dated list of latest items beside it |
+| [Platformer](https://platformer.news), United States | Email field and paid subscriber button on a purple band |
+| [Dense Discovery](https://densediscovery.com) ○, Australia | A weekly curated issue of links with its own visual identity |
+
+### Podcasts
+
+*They come to ask:* What is it about? Which episode should I start with? Where can I listen? Is it free?  
+*Expected:* Nearly every good one has cover art grids, a play button on each episode and links to the listening apps.  
+*Worth reaching for:* 99% Invisible treats each episode as an illustrated article with its own player.
+
+| Site | Look at |
+|---|---|
+| [Apple Podcasts](https://podcasts.apple.com) | Top Shows as ranked square covers under large editorial cards |
+| [Spotify Podcasts](https://open.spotify.com/genre/podcasts-web) | A big Podcasts heading on green, then episode cards with date and length |
+| [Pocket Casts](https://pocketcasts.com) ○ | Pocket Casts, a cross-platform player known for its filters and queue |
+| [Overcast](https://overcast.fm) | A large orange logo, one sentence and two named listening features |
+| [Kuku FM](https://kukufm.com), India | Dark catalogue with free trial buttons and category chips |
+| [IVM Podcasts](https://ivmpodcasts.com), India | Indian podcast network with a video-style show banner as hero |
+| [Radiolab](https://radiolab.org), United States | Latest episode beside a collage illustration with a listen button |
+| [99% Invisible](https://99percentinvisible.org), United States | Bold tabbed navigation and an episode card with play button and art |
+| [Serial](https://serialpodcast.org) ○, United States | The narrative series that made long-form audio a habit, now run by The New York Times |
+
+### Music streaming
+
+*They come to ask:* Is my music here? Can I play it now? What does premium cost? Does it work offline?  
+*Expected:* Nearly every good one has cover art rows, a persistent player, search and a free trial.  
+*Worth reaching for:* Bandcamp shows how much listeners have paid artists, putting support at the centre.
+
+| Site | Look at |
+|---|---|
+| [Spotify](https://open.spotify.com) | The web player opens on a dark three-panel shell with library at the left |
+| [Apple Music](https://music.apple.com) | White web player with large editorial mix tiles and a floating play bar |
+| [YouTube Music](https://music.youtube.com) | YouTube Music's player, built around mixes and videos |
+| [TIDAL](https://tidal.com) ○ | TIDAL, streaming that sells itself on sound quality |
+| [JioSaavn](https://jiosaavn.com) ○, India | JioSaavn's Indian and international catalogue, organised by language |
+| [Gaana](https://gaana.com) ○, India | Gaana, Indian music streaming with language and mood playlists |
+| [Deezer](https://deezer.com) | Very large capital headline with a free sign-up button |
+| [Bandcamp](https://bandcamp.com) | Recent sales strip of album covers under a figure for money paid to artists |
+| [SoundCloud](https://soundcloud.com) | Artist photo hero with a search box for artists, tracks and podcasts |
+
+### Film and series streaming
+
+*They come to ask:* What can I watch? What does it cost? Can I try it? Which devices work?  
+*Expected:* Nearly every good one has a poster-filled hero, a price or plan table and one start button.  
+*Worth reaching for:* The Criterion Channel sells curation, with programmed collections and writing instead of endless rows.
+
+| Site | Look at |
+|---|---|
+| [Netflix](https://netflix.com) | Price and email sign-up in the middle of a tilted wall of posters |
+| [Prime Video](https://primevideo.com) | Full-width featured show with add and info buttons and a ranked row below |
+| [Disney+](https://disneyplus.com) | Three bundle plan cards side by side under a short slogan |
+| [JioHotstar](https://jiohotstar.com), India | India's merged JioCinema and Hotstar service, with live cricket |
+| [ZEE5](https://zee5.com) ○, India | ZEE5, Indian originals and films in many languages |
+| [SonyLIV](https://sonyliv.com) ○, India | Dark page with skeleton placeholders while the catalogue loads |
+| [MUBI](https://mubi.com) ○ | MUBI, a hand-picked film service with its own editorial notebook |
+| [Apple TV](https://tv.apple.com) | A slanted wall of show art with a trial offer at lower left |
+| [Criterion Channel](https://criterionchannel.com), United States | Full-bleed still from a featured collection with a movie row beneath |
+
+### Video sharing
+
+*They come to ask:* What can I watch? Can I upload? Is it free? Who can see my video?  
+*Expected:* Nearly every good one has a thumbnail grid, search, upload and creator pages.  
+*Worth reaching for:* Vimeo leads with staff-picked films and ad-free hosting instead of an endless feed.
+
+| Site | Look at |
+|---|---|
+| [YouTube](https://youtube.com) | Signed out, the home page is just search and a prompt to try searching |
+| [Vimeo](https://vimeo.com) | Hosting banner above a staff picks grid with filter tabs |
+| [TikTok](https://tiktok.com) | Topic chips over a grid of tall cards with a sidebar rail |
+| [Dailymotion](https://dailymotion.com) | A row of creator avatar cards to follow above explore thumbnails |
+| [ShareChat Moj](https://mojapp.in), India | One vertical video in a phone-shaped column with install buttons |
+| [Josh](https://myjosh.in), India | Neon lettering on black with app store buttons |
+| [Bilibili](https://bilibili.com), China | Chinese video site with a login dialog with QR code over a dense grid |
+| [Nebula](https://nebula.tv), United States | Creator-owned service with a gift offer dialog over a full-screen still |
+| [Loom](https://loom.com) | A one-line proverb headline with record and extension buttons |
+
+### Live streaming
+
+*They come to ask:* Who is live now? Can I watch without an account? How do I start streaming? What does it cost?  
+*Expected:* Nearly every good one has a player that starts by itself, live badges with viewer counts and categories.  
+*Worth reaching for:* Restream states the whole product in four words about one video going to many places.
+
+| Site | Look at |
+|---|---|
+| [Twitch](https://twitch.tv) | A playing featured channel, a live sidebar with counts and live cards |
+| [Kick](https://kick.com) | Dark layout with a featured player and top live categories |
+| [YouTube Live](https://youtube.com/live) | A wide featured stream card with a live badge and watch button |
+| [Rooter](https://rooter.gg), India | Game recharge store cards sit directly below the live stream carousel |
+| [Loco](https://loco.com) ○, India | Loco, an Indian platform for live game streams |
+| [Restream](https://restream.io) | Short centred headline on black with sign-up buttons |
+| [StreamYard](https://streamyard.com) | A presenter's face fills the hero with the sign-up card over it |
+| [SOOP](https://sooplive.com), South Korea | Korean live portal with a large featured stream and popular live grid |
+| [Picarto](https://picarto.tv) | Artists streaming their drawing, with commissions and shop in the header |
+
+### Social network
+
+*They come to ask:* Who is here? How do I join? What can I post? Is my data safe?  
+*Expected:* Nearly every good one has a sign-up or log-in box, a preview of the feed and app links.  
+*Worth reaching for:* Mastodon explains in plain words why its feed is not for sale and lets you pick a server.
+
+| Site | Look at |
+|---|---|
+| [Instagram](https://instagram.com) | Log-in form beside a collage of photos and a close friends line |
+| [Facebook](https://facebook.com) | A QR code for phone log-in next to the email and password form |
+| [X](https://x.com) ○ | X, the public short-post network |
+| [LinkedIn](https://linkedin.com) | Sign-in buttons beside a flat illustration, then topic chips |
+| [Threads](https://threads.com) | A real feed is visible behind a join dialog |
+| [Bluesky](https://bsky.app) | A sky-themed card with three short lines and create account |
+| [ShareChat](https://sharechat.com) ○, India | Indian-language social feed with greetings and status images |
+| [Mastodon](https://joinmastodon.org) | Deep purple page with a mascot and two buttons to join a server |
+
+### Messaging
+
+*They come to ask:* Is it private? Are my friends on it? Which devices work? Is it free?  
+*Expected:* Nearly every good one has download buttons for each platform, screenshots of chats and privacy claims.  
+*Worth reaching for:* Signal puts its nonprofit status on the first screen and asks for donations instead of selling anything.
+
+| Site | Look at |
+|---|---|
+| [WhatsApp](https://whatsapp.com) | A photo of a person messaging with a create account card beside it |
+| [Telegram](https://telegram.org) | Logo, two phone screenshots and a dated news column |
+| [Signal](https://signal.org) | Two phones over a blue field with a donation banner on top |
+| [Messenger](https://messenger.com) | Log-in form on white beside a playful phone mock-up |
+| [Discord](https://discord.com) | Illustrated mascots around an app window on deep blue |
+| [Arattai](https://arattai.in), India | Yellow page with a QR code and a Built in India line |
+| [LINE](https://line.me/en), Japan | Lifestyle photo behind a very large headline with platform icons |
+| [WeChat](https://wechat.com), China | Green header with four platform download circles |
+| [Beeper](https://beeper.com) | Avatars with network badges floating around a one-inbox headline |
+
+### Forum and community
+
+*They come to ask:* What are people talking about? Is my question answered? Do I need an account? What are the rules?  
+*Expected:* Nearly every good one has a list of topics with reply counts, search, categories and sign-up.  
+*Worth reaching for:* Hacker News shows that a plain ranked list with no images can carry a huge community.
+
+| Site | Look at |
+|---|---|
+| [Reddit](https://reddit.com) | Reddit, communities organised by topic with voting and nested replies |
+| [Discourse](https://discourse.org) | Product page for forum software with a live example below the headline |
+| [Stack Overflow](https://stackoverflow.com) ○ | The programming question and answer site with voted answers and tags |
+| [Quora](https://quora.com) ○ | Question and answer network organised around topics |
+| [TechEnclave](https://techenclave.com) ○, India | TechEnclave, a long-running Indian tech forum |
+| [Team-BHP](https://team-bhp.com/forum) ○, India | Team-BHP, the Indian car owners' forum known for detailed reviews |
+| [Hacker News](https://news.ycombinator.com) | A dense numbered list on beige with an orange bar and nothing else |
+| [Circle](https://circle.so) | Email field under a large headline about running a community business |
+| [Indie Hackers](https://indiehackers.com) ○ | Founders sharing revenue figures and milestones |
+
+### Photo and inspiration sharing
+
+*They come to ask:* What can I find here? Can I save things? Can I post my work? Is it free?  
+*Expected:* Nearly every good one has an image grid, search, collections and follow.  
+*Worth reaching for:* Are.na explains itself as a plain lettered list and keeps ads and ranking out of view.
+
+| Site | Look at |
+|---|---|
+| [Pinterest](https://pinterest.com) | A search bar in the header and a stack of tilted image cards |
+| [Flickr](https://flickr.com) | Enormous capital headline overlapping a photograph |
+| [500px](https://500px.com) | Pick up to four photo categories before the feed appears |
+| [VSCO](https://vsco.co) ○ | VSCO, a photo community known for presets and quiet profiles |
+| [Behance](https://behance.net) ○ | Adobe's network of design case studies in a project grid |
+| [Dribbble](https://dribbble.com) | A designer's shot fills one side and hiring copy the other |
+| [Are.na](https://are.na) | Black text list on white defining the product, then sign up |
+| [Cosmos](https://cosmos.so) | A search box whose example query types itself under a large line |
+| [Glass](https://glass.photo) ○ | Paid photography community without ads or like counts |
+
+### Stock photos
+
+*They come to ask:* Is there a photo of what I need? Can I use it commercially? What does it cost? What licence do I get?  
+*Expected:* Nearly every good one has a large search box, licence terms, categories and a result grid.  
+*Worth reaching for:* Death to Stock sells a point of view, laying its images out as an editorial collage.
+
+| Site | Look at |
+|---|---|
+| [Unsplash](https://unsplash.com) ○ | The free photo library known for a large search bar over a wall of images |
+| [Getty Images](https://gettyimages.com) ○ | Editorial and creative licensed imagery with deep search filters |
+| [Shutterstock](https://shutterstock.com) ○ | Huge licensed catalogue with search by image |
+| [Adobe Stock](https://stock.adobe.com) ○ | Stock assets tied into Adobe's creative apps |
+| [Pexels](https://pexels.com) ○ | Free photos and videos with a search-first page |
+| [ImagesBazaar](https://imagesbazaar.com) ○, India | Indian stock photo library specialising in Indian people and places |
+| [Stocksy](https://stocksy.com) ○ | Artist-owned cooperative with curated licensed photos |
+| [Death to Stock](https://deathtothestockphoto.com) | A collage of photos behind a two-line headline, brand names along the foot |
+| [Magnum Photos](https://magnumphotos.com) | A large documentary photograph under links to photographers, store and prints |
+
+### Film studio and film site
+
+*They come to ask:* What is coming out? Where is the trailer? Where can I watch it? What else have they made?  
+*Expected:* Nearly every good one has key art, trailers, release dates and ticket or streaming links.  
+*Worth reaching for:* A24 lets one film's still and giant title take the whole screen.
+
+| Site | Look at |
+|---|---|
+| [A24](https://a24films.com), United States | A cast photo with the title set larger than the screen |
+| [Pixar](https://pixar.com) | The newest film's characters fill the hero under a three-word menu |
+| [Warner Bros.](https://warnerbros.com) | Now playing and favourites shown as two poster carousels |
+| [Universal Pictures](https://universalpictures.com) | A trailer still with get tickets and a tab strip of current releases |
+| [Yash Raj Films](https://yashrajfilms.com), India | Red header and a poster hero with a release date and film slate below |
+| [Dharma Productions](https://dharma-production.com), India | Orange header with upcoming and released toggle over posters |
+| [Studio Ghibli](https://ghibli.jp), Japan | A hand-drawn character outline on flat blue with a list of news |
+| [NEON](https://neonrated.com), United States | A floating small menu pill over a full-screen still with giant title |
+| [Aardman](https://aardman.com), United Kingdom | The British stop-motion studio's films and characters |
+
+### Cinema tickets
+
+*They come to ask:* What is on? Where and when? Which seats are free? What does it cost?  
+*Expected:* Nearly every good one has a city or cinema picker, posters, showtimes and seat selection.  
+*Worth reaching for:* Alamo Drafthouse sounds like itself everywhere, turning a gift card sale into a poster.
+
+| Site | Look at |
+|---|---|
+| [Fandango](https://fandango.com), United States | A search by city, zip or movie in a bar above theatre listings |
+| [AMC Theatres](https://amctheatres.com) ○, United States | The large US chain's showtimes and seat booking |
+| [BookMyShow](https://in.bookmyshow.com) ○, India | India's main ticketing service, organised by city |
+| [PVR INOX](https://pvrcinemas.com) ○, India | PVR INOX showtimes and food ordering across Indian cinemas |
+| [District](https://district.in), India | A locality picker and one search for events, movies and restaurants |
+| [Odeon](https://odeon.co.uk) ○, United Kingdom | UK cinema chain with film and cinema pickers |
+| [Everyman](https://everymancinema.com), United Kingdom | Wide serif wordmark over a pink menu bar with a venue chooser |
+| [Alamo Drafthouse](https://drafthouse.com), United States | Hot pink hand-lettered promotion under a bold location menu |
+| [Curzon](https://curzon.com) ○, United Kingdom | London-led independent cinema group with membership |
+
+### Concert and event tickets
+
+*They come to ask:* What is on near me? When and where? What does it cost? Are the tickets real?  
+*Expected:* Nearly every good one has search by city and date, event pages with venue and price, and resale or protection notes.  
+*Worth reaching for:* DICE is built for phones and shows the full price up front.
+
+| Site | Look at |
+|---|---|
+| [Ticketmaster](https://ticketmaster.com) ○ | The largest primary ticket seller, with seat maps |
+| [StubHub](https://stubhub.com) ○ | Resale marketplace with price-ranked seat listings |
+| [Eventbrite](https://eventbrite.com) | A music banner over round category icons and a location line |
+| [DICE](https://dice.fm) ○ | Gig discovery app with upfront pricing and a dark, poster-led look |
+| [BookMyShow Events](https://in.bookmyshow.com/explore/events-mumbai) ○, India | City event listings with poster cards and filters |
+| [District Events](https://district.in/events), India | Events tab with a locality picker and an FAQ block below |
+| [SeatGeek](https://seatgeek.com) ○, United States | Ticket search that scores deals on the seat map |
+| [AXS](https://axs.com) ○ | Venue-partnered ticketing for arenas and festivals |
+| [Resident Advisor](https://ra.co) ○ | Electronic music listings and editorial by city |
+
+### Video game
+
+*They come to ask:* What is the game? What does it look like? Which platforms? When is it out and what does it cost?  
+*Expected:* Nearly every good one has key art or a trailer, platform badges, news and a buy or wishlist button.  
+*Worth reaching for:* The Silksong site is a single game's world, told in its own art and short lines.
+
+| Site | Look at |
+|---|---|
+| [Rockstar Games](https://rockstargames.com) ○ | Rockstar's site, built around full-screen trailers for each title |
+| [Nintendo](https://nintendo.com) | Red bundle banners with a thumbnail strip to switch them |
+| [PlayStation](https://playstation.com) | A year-ahead banner with game art in diamond tiles |
+| [Riot Games](https://riotgames.com) | A single cinematic character image with three plain menu words |
+| [Larian Studios](https://larian.com) | Teaser headline over dark game art for the next title |
+| [Hollow Knight: Silksong](https://hollowknightsilksong.com) | Painted key art and the logo, then short lines over the world art |
+| [Supergiant Games](https://supergiantgames.com), United States | A menu strip with each game's own art and a studio news grid |
+| [thatgamecompany](https://thatgamecompany.com), United States | A mission sentence with key words picked out in blue on charcoal |
+
+### Mobile games company
+
+*They come to ask:* Which games do you make? Where can I download? Who are you? Are you hiring?  
+*Expected:* Nearly every good one has game art, store badges, studio story, news and careers.  
+*Worth reaching for:* Ludo King puts the board itself and the play buttons on the first screen.
+
+| Site | Look at |
+|---|---|
+| [Supercell](https://supercell.com) | Company name over a lineup of game characters |
+| [King](https://king.com) | A full-screen Candy Crush scene with the logo in the centre |
+| [Scopely](https://scopely.com) | A moving scene from a licensed game fills the hero |
+| [Nazara](https://nazara.com), India | A starfield with a drawn N mark as the opening screen |
+| [Gametion Ludo King](https://ludoking.com), India | A game board and mode buttons with a download count |
+| [SuperGaming](https://supergaming.com), India | The studio name set wider than the screen on black |
+| [HoYoverse](https://hoyoverse.com), China | Anime character art with a beta announcement over it |
+| [Voodoo](https://voodoo.io), France | Black page with one centred line about entertaining the world |
+| [ustwo games](https://ustwogames.co.uk), United Kingdom | Studio office photo behind rounded menu pills |
+
+### Esports
+
+*They come to ask:* When is the next match? Who is on the roster? What happened last? Where can I buy the shirt?  
+*Expected:* Nearly every good one has rosters, match schedule, news, a merch store and sponsor logos.  
+*Worth reaching for:* LoL Esports is built as a schedule board, so today's matches come before any story.
+
+| Site | Look at |
+|---|---|
+| [T1](https://t1.gg), South Korea | A player video with a play button under a sparse black header |
+| [Fnatic](https://fnatic.com), United Kingdom | A countdown to the next match beside a community discussion column |
+| [Team Liquid](https://teamliquid.com) | A champions headline over a team photo |
+| [LoL Esports](https://lolesports.com) | Today's matches list with a power ranking column on the side |
+| [NODWIN Gaming](https://nodwingaming.com), India | A circular radial menu around the company logo |
+| [100 Thieves](https://100thieves.com), United States | New merchandise laid out flat as the hero |
+| [Esports World Cup](https://esportsworldcup.com) | Red and gold key art with the event months |
+
+### Sports league
+
+*They come to ask:* Who plays next? What is the table? What happened? How do I watch or get tickets?  
+*Expected:* Nearly every good one has fixtures, table, clubs, video highlights and ticket or broadcast links.  
+*Worth reaching for:* The Premier League puts a results column beside the lead story, so scores need no click.
+
+| Site | Look at |
+|---|---|
+| [NBA](https://nba.com) ○ | Scores strip, video highlights and stats for the US basketball league |
+| [Premier League](https://premierleague.com) | Latest results column beside the lead video story |
+| [Formula 1](https://formula1.com) ○ | The championship's race calendar, standings and live timing |
+| [NFL](https://nfl.com), United States | A strip of final scores across the very top |
+| [IPL](https://iplt20.com), India | Centred league mark over a video story carousel and auction tiles |
+| [Indian Super League](https://indiansuperleague.com) ○, India | India's top football league: fixtures, table and clubs |
+| [MotoGP](https://motogp.com) | A rider close-up with headline and a menu of calendar, results, standings |
+| [Pro Kabaddi](https://prokabaddi.com) ○, India | The kabaddi league's schedule, standings and teams |
+| [SailGP](https://sailgp.com) ○ | The sail racing championship, with race video and tracking |
+
+### Sports club
+
+*They come to ask:* When is the next game? How do I get tickets? Who is in the squad? Where is the shop?  
+*Expected:* Nearly every good one has news, fixtures, squad pages, tickets, shop and membership.  
+*Worth reaching for:* FC Barcelona writes headlines in its own condensed lettering, so the club's voice shows in the type.
+
+| Site | Look at |
+|---|---|
+| [Real Madrid](https://realmadrid.com) | Members, tickets, tour and shop links along the top of the news |
+| [FC Barcelona](https://fcbarcelona.com) | A ticket strip above a huge condensed headline on a match photo |
+| [Manchester City](https://mancity.com) ○ | Manchester City's news, tickets and video hub |
+| [Liverpool FC](https://liverpoolfc.com) | A player portrait feature with a partner banner below |
+| [Chennai Super Kings](https://chennaisuperkings.com) ○, India | The IPL side's news, squad and fan store |
+| [Mumbai Indians](https://mumbaiindians.com), India | A merchandise banner, squad menu and a men's and women's toggle |
+| [Royal Challengers Bengaluru](https://royalchallengers.com), India | Result panel with scores beside a match report |
+| [Golden State Warriors](https://nba.com/warriors) ○, United States | The Golden State Warriors' schedule, tickets and news |
+| [Venezia FC](https://veneziafc.it), Italy | Full-screen supporters photo with buy tickets and shop buttons |
+
+### Live scores
+
+*They come to ask:* What is the score now? What just happened? When is the next match? Can I follow my team?  
+*Expected:* Nearly every good one has a dense live list with status marks, date picker, sport tabs and fast updates.  
+*Worth reaching for:* CREX shows each match as a compact card with result line, so several games read at once.
+
+| Site | Look at |
+|---|---|
+| [ESPN](https://espn.com) | Video lead with a column of top headlines beside it |
+| [FlashScore](https://flashscore.com) | Sport tabs, filter chips for live and finished, and rows by competition |
+| [Sofascore](https://sofascore.com) ○ | Dense scores with player ratings and match graphs |
+| [FotMob](https://fotmob.com) | A date stepper with live and on-TV toggles beside a news column |
+| [Cricbuzz](https://cricbuzz.com) ○, India | Ball-by-ball cricket commentary with a strip of current matches |
+| [ESPNcricinfo](https://espncricinfo.com) ○, India | Scorecards, commentary and statistics for cricket |
+| [CREX](https://crex.com), India | Live match cards with scores across the top of the page |
+| [OneFootball](https://onefootball.com) | Football news with matches and competitions in the top bar |
+| [LiveScore](https://livescore.com) | A dark list of fixtures by league with sport tabs above |
+
+### Fantasy sports
+
+*They come to ask:* How does it work? Is it free? How do I join a league? When is the deadline?  
+*Expected:* Nearly every good one has rules, a team builder, leagues with friends and deadline reminders.  
+*Worth reaching for:* Sleeper reads like a chat-era app: dark score grids and leagues built around friends.
+
+| Site | Look at |
+|---|---|
+| [Fantasy Premier League](https://fantasy.premierleague.com) | Phone and card previews of squads and mini-leagues |
+| [ESPN Fantasy](https://espn.com/fantasy), United States | Create a league button under ESPN's sport bar |
+| [Yahoo Fantasy](https://sports.yahoo.com/fantasy), United States | Player news and waiver advice surround the game entry points |
+| [Sleeper](https://sleeper.com), United States | A dark grid of live scores by sport with picks tabs |
+| [Dream11](https://dream11.com), India | Player art bursting from a phone with app store badges |
+| [My11Circle](https://my11circle.com), India | A prize banner with register link for new members |
+| [F1 Fantasy](https://fantasy.formula1.com) | A podium of top players with team names and points |
+| [Superbru](https://superbru.com) | Prediction games across many sports, with tournament cards |
+
+### Museum
+
+*They come to ask:* What is on? When are you open? How much are tickets? How do I get there?  
+*Expected:* Nearly every good one has opening hours, tickets, current exhibitions and a searchable collection.  
+*Worth reaching for:* The Rijksmuseum lets its most famous painting fill the screen behind its name.
+
+| Site | Look at |
+|---|---|
+| [The Met](https://metmuseum.org) ○, United States | The Met's online collection of artworks with open-access images |
+| [MoMA](https://moma.org) ○, United States | MoMA's exhibitions and collection, known for bold typography |
+| [Rijksmuseum](https://rijksmuseum.nl), Netherlands | The name in huge letters over a dimmed masterpiece |
+| [Louvre](https://louvre.fr/en), France | Visit, exhibitions and explore menus with booking buttons at the side |
+| [Museum of Art and Photography](https://map-india.org), India | Current exhibitions as two large cards with a ticket button |
+| [CSMVS Mumbai](https://csmvs.in), India | A single jade bowl spotlit on black |
+| [Tate](https://tate.org.uk), United Kingdom | Exhibition art beside its title, then photos of the four galleries |
+| [V&A](https://vam.ac.uk), United Kingdom | Current exhibition as a full-screen image with membership button |
+| [Louisiana Museum](https://louisiana.dk/en), Denmark | A painting fills the page behind a large seasonal headline |
+
+### Art gallery
+
+*They come to ask:* What is showing? Which artists do you represent? Where are you? Can I ask about a work?  
+*Expected:* Nearly every good one has large installation images, artist index, exhibitions with dates and an enquiry link.  
+*Worth reaching for:* Pace hands the first screen to one artist's image with only a small boxed logo above it.
+
+| Site | Look at |
+|---|---|
+| [Gagosian](https://gagosian.com) ○ | The multi-city gallery, with artist pages and its own quarterly |
+| [David Zwirner](https://davidzwirner.com) ○ | Exhibitions and online viewing rooms from a large gallery |
+| [Pace Gallery](https://pacegallery.com) | A full-bleed close-up with the artist's name and a tiny logo |
+| [Hauser & Wirth](https://hauserwirth.com) ○ | Exhibitions, artists and publications from an international gallery |
+| [DAG](https://dagworld.com), India | A faded artwork hero introducing a destination for Indian art |
+| [Nature Morte](https://naturemorte.com), India | Installation view with the show title and city centred over it |
+| [Chemould Prescott Road](https://gallerychemould.com), India | The Mumbai gallery's exhibitions, loading behind a cookie bar |
+| [White Cube](https://whitecube.com) | Spaced wordmark over an exhibition image with dates and city |
+| [Perrotin](https://perrotin.com) | A white-room installation photo with a link to current shows |
+
+### Theatre, opera, dance
+
+*They come to ask:* What is on? When and where? What does a seat cost? How do I get there?  
+*Expected:* Nearly every good one has a what's-on calendar, show pages with cast and running time, and book buttons.  
+*Worth reaching for:* Paris Opera presents each production as a full-screen scene with trailer and book side by side.
+
+| Site | Look at |
+|---|---|
+| [National Theatre](https://nationaltheatre.org.uk) ○, United Kingdom | The London company's what's-on with productions and streaming |
+| [Royal Ballet and Opera](https://rbo.org.uk), United Kingdom | Stacked wordmark, a clear menu and an on stage row of productions |
+| [The Metropolitan Opera](https://metopera.org) ○, United States | The New York opera house's season calendar and tickets |
+| [Paris Opera](https://operadeparis.fr/en), France | Production title and dates over a stage photo with a book button |
+| [Prithvi Theatre](https://prithvitheatre.org), India | A photo of the theatre door, then posters under Now Playing |
+| [NCPA Mumbai](https://ncpamumbai.com), India | Illustrated season artwork with view festival and book now |
+| [Sydney Opera House](https://sydneyoperahouse.com), Australia | A crowd photo with a short line and a what's on button |
+| [Dutch National Opera and Ballet](https://operaballet.nl/en) ○, Netherlands | The Amsterdam company's season and tickets |
+| [Complicite](https://complicite.org), United Kingdom | A dark full-screen production photo for a touring company |
+
+### Library
+
+*They come to ask:* Do you have this book? Are you open? How do I join? What can I use online?  
+*Expected:* Nearly every good one has a catalogue search, opening hours, membership and events.  
+*Worth reaching for:* Oodi puts today's opening hours in the header above a photo of the building.
+
+| Site | Look at |
+|---|---|
+| [New York Public Library](https://nypl.org) ○, United States | The New York system's catalogue, branch finder and digital collections |
+| [British Library](https://bl.uk), United Kingdom | A welcome line saying it is open to everyone, over a reading room photo |
+| [Library of Congress](https://loc.gov), United States | Large collection photography with a donation dialog on arrival |
+| [National Digital Library of India](https://ndl.iitkgp.ac.in), India | One Library All of India line with category columns by learner type |
+| [Oodi Helsinki](https://oodihelsinki.fi/en), Finland | Today's opening hours beside the name, building photo below |
+| [Internet Archive](https://archive.org) ○ | The Wayback Machine search bar above icons for each media type |
+| [Deichman](https://deichman.no), Norway | A wide search field, then reading lists as colour blocks |
+| [State Library Victoria](https://slv.vic.gov.au), Australia | An acknowledgement of Traditional Owners on black comes first |
+
+### Musician and label
+
+*They come to ask:* Is there new music? When is the tour? Where can I listen? Is there merch?  
+*Expected:* Nearly every good one has latest release, tour dates with ticket links, store and mailing list.  
+*Worth reaching for:* Radiohead prints the tour as a plain timetable laid over the artwork.
+
+| Site | Look at |
+|---|---|
+| [Taylor Swift](https://taylorswift.com) | A portrait for the newest release fills the screen |
+| [Radiohead](https://radiohead.com) | Condensed wordmark above a table of tour dates and venues |
+| [Coldplay](https://coldplay.com) | Album artwork sets the whole page's colours |
+| [A.R. Rahman](https://arrahman.com), India | A concert photo with menu words spread wide and streaming icons |
+| [Prateek Kuhad](https://prateekkuhad.com), India | A landscape portrait with only the name across it |
+| [T-Series](https://tseries.com), India | New release posters carousel above videos and a track chart |
+| [XL Recordings](https://xlrecordings.com), United Kingdom | Four very large text links over one release image |
+| [Ninja Tune](https://ninjatune.net) | A sale headline with format, label and artist filters over sleeves |
+
+### Book publisher and author
+
+*They come to ask:* What is new? Is there a book for me? Who is the author? Where do I buy it?  
+*Expected:* Nearly every good one has covers, new and bestselling lists, author pages and buy links.  
+*Worth reaching for:* Fitzcarraldo Editions reduces its whole identity to a blue field, a white mark and a serif name.
+
+| Site | Look at |
+|---|---|
+| [Penguin Random House](https://penguinrandomhouse.com) | A recommendation headline beside tilted book covers, quiz link on top |
+| [HarperCollins](https://harpercollins.com) ○ | Catalogue by genre and author with preorder pages |
+| [Penguin India](https://penguin.co.in), India | A shelf of covers in two rows under one line |
+| [Juggernaut](https://juggernaut.in), India | Large capital headline about Indian stories over featured covers |
+| [Fitzcarraldo Editions](https://fitzcarraldoeditions.com), United Kingdom | Solid blue field with one white star |
+| [Brandon Sanderson](https://brandonsanderson.com), United States | A weekly video update from the author is the hero |
+| [Phaidon](https://phaidon.com) | Art books shop with a first-order offer on arrival |
+| [Tara Books](https://tarabooks.com), India | Handmade books photographed flat, filling the hero |
+| [James Clear](https://jamesclear.com), United States | The book cover, sales badge and one-line promise on cream |
+
+### Comics and webtoons
+
+*They come to ask:* What is popular? Is it free? Where do I start? When is the next episode?  
+*Expected:* Nearly every good one has cover grids, rankings, genre filters and a reader that works on phones.  
+*Worth reaching for:* WEBTOON ranks series with big numbers over tall covers, so choosing takes seconds.
+
+| Site | Look at |
+|---|---|
+| [WEBTOON](https://webtoons.com) | Numbered tall covers under a trending and popular toggle |
+| [Marvel](https://marvel.com) ○ | Comics, characters and the digital subscription |
+| [DC](https://dc.com) | Characters, comics, films and games in one top menu |
+| [Manga Plus](https://mangaplus.shueisha.co.jp), Japan | Official manga reader with a large new-title banner on black |
+| [Amar Chitra Katha](https://amarchitrakatha.com), India | India's illustrated classics, with read, shop and digital access links |
+| [Toonsutra](https://toonsutra.com), India | A featured series with synopsis, languages and start reading |
+| [xkcd](https://xkcd.com) | One strip with previous, random and next buttons above and below |
+| [GlobalComix](https://globalcomix.com) | Hand-circled words and a phone showing a story page |
+
+### Children's site
+
+*They come to ask:* What can my child play or watch? Is it safe? Is it free? What age is it for?  
+*Expected:* Nearly every good one has big picture buttons, characters, little text and a separate area for parents.  
+*Worth reaching for:* PBS Kids can be used before reading: two huge round buttons for games and videos.
+
+| Site | Look at |
+|---|---|
+| [PBS Kids](https://pbskids.org), United States | Giant Games and Videos circles around an animated room |
+| [National Geographic Kids](https://kids.nationalgeographic.com) | Icon menu for games, videos and animals over a video tile |
+| [CBeebies](https://bbc.co.uk/cbeebies), United Kingdom | A row of character-style icons as the menu |
+| [Sesame Workshop](https://sesameworkshop.org) | Familiar puppet characters in a donation dialog on arrival |
+| [Khan Academy Kids](https://khanacademy.org/kids) ○ | Free early-learning app with animal characters |
+| [ChuChu TV](https://chuchutv.com), India | Nursery rhyme characters on a purple banner with a parents link |
+| [Toca Boca](https://tocaboca.com), Sweden | Play-world apps with shop and account links in a plain header |
+| [Sago Mini](https://sagomini.com), Canada | A photo of children playing under a short line about play |
+| [Scratch](https://scratch.mit.edu) | Start creating and join buttons over a shelf of featured projects |
+
+### Festival
+
+*They come to ask:* When and where is it? Who is on? How much is a pass? How do I get there?  
+*Expected:* Nearly every good one has dates and place up front, a lineup, tickets and travel information.  
+*Worth reaching for:* Jaipur Literature Festival opens on just its mark, dates and venue on deep blue.
+
+| Site | Look at |
+|---|---|
+| [Glastonbury](https://glastonburyfestivals.co.uk), United Kingdom | Hand-drawn festival artwork and lineup news |
+| [Coachella](https://coachella.com), United States | Passes sold out notice, resale buttons and the lineup poster |
+| [Tomorrowland](https://tomorrowland.com) | Fantasy stage imagery with the next edition's dates |
+| [Jaipur Literature Festival](https://jaipurliteraturefestival.org), India | Dates and hotel venue centred under an animated mark |
+| [Sunburn](https://sunburn.in), India | A tour poster listing city by city dates |
+| [Primavera Sound](https://primaverasound.com), Spain | Festivals, tours, radio and shop in one top bar |
+| [Edinburgh Festival Fringe](https://edfringe.com), United Kingdom | Performer photo with plan your Fringe and for artists menus |
+| [Roskilde Festival](https://roskilde-festival.dk/en) ○, Denmark | The Danish non-profit festival's lineup and tickets |
+
+### TV channel and broadcaster
+
+*They come to ask:* What is on now? Can I watch live? Can I catch up? Is it available where I am?  
+*Expected:* Nearly every good one has a featured programme, live button, schedule and categories.  
+*Worth reaching for:* ARTE shows its categories as pill buttons over a full-screen still.
+
+| Site | Look at |
+|---|---|
+| [BBC iPlayer](https://bbc.co.uk/iplayer), United Kingdom | Outside the UK, a clear full-art message says it is not available |
+| [ARTE](https://arte.tv/en), France | A full-screen documentary still with category pills at the foot |
+| [PBS](https://pbs.org), United States | Featured special with watch preview over a shows row |
+| [Channel 4](https://channel4.com), United Kingdom | A hero programme with play button and a row of seasonal shows |
+| [Doordarshan Prasar Bharati WAVES](https://wavesott.com), India | Public broadcaster's streaming page with trending list and live sport |
+| [Al Jazeera](https://aljazeera.com) | A live button in the header and a topic strip over the lead |
+| [HBO](https://hbo.com), United States | One film or series still with trailer button, then latest titles |
+
+### Radio
+
+*They come to ask:* What is playing now? Can I listen right away? What else is on? Can I hear it later?  
+*Expected:* Nearly every good one has a live play button, current track or show, schedule and archive.  
+*Worth reaching for:* Radio Garden turns station finding into spinning a globe.
+
+| Site | Look at |
+|---|---|
+| [BBC Audio](https://bbc.com/audio), United Kingdom | Podcast and radio tabs over a featured episode with play and save |
+| [NPR](https://npr.org), United States | Dense story list with music, podcasts and search in a dark bar |
+| [Radio Garden](https://radio.garden) | A globe with one Press play to start button |
+| [TuneIn](https://tunein.com) | Bright featured station with a search for stations and podcasts |
+| [Akashvani](https://akashvani.gov.in), India | India's public radio service and its live streams |
+| [Radio Mirchi](https://mirchi.in) ○, India | Radio Mirchi's stations, podcasts and celebrity content |
+| [NTS Radio](https://nts.live) | Two live channels in the header over full-bleed show images on black |
+| [KEXP](https://kexp.org), United States | A now-playing bar with the track, then listen live and archive buttons |
+| [FIP](https://radiofrance.fr/fip), France | Hot pink live player with a row of themed web radios |
+
+### Weather
+
+*They come to ask:* What is it like now? Will it rain today? What about this week? Are there warnings?  
+*Expected:* Nearly every good one has place search, current conditions, hourly and daily forecast, maps and warnings.  
+*Worth reaching for:* Windy makes the animated map the whole site.
+
+| Site | Look at |
+|---|---|
+| [AccuWeather](https://accuweather.com) ○ | Minute-by-minute and long-range forecasts by place |
+| [The Weather Channel](https://weather.com) | Card layout with a forecast panel and storm story |
+| [Windy](https://windy.com) ○ | A full-screen animated wind map with layer controls at the side |
+| [Met Office](https://metoffice.gov.uk), United Kingdom | A large Find a forecast box over a landscape photo |
+| [India Meteorological Department](https://mausam.imd.gov.in) ○, India | India's official forecasts, warnings and monsoon information |
+| [Skymet](https://skymetweather.com), India | City conditions with air quality and a sunrise panel |
+| [Ventusky](https://ventusky.com) ○ | Animated global weather layers on a map |
+| [Yr](https://yr.no/en), Norway | A plain table of places by weekday with icons and warning links |
+| [(Not Boring) Weather](https://notbor.ing) | Makers of a weather app styled like a game, with playful software line |
+
+### Encyclopedia and reference
+
+*They come to ask:* What is this? Is it accurate? Where is it from? What is related?  
+*Expected:* Nearly every good one has a big search box, articles with contents and citations, and cross links.  
+*Worth reaching for:* Our World in Data answers with charts, offering example searches in its box.
+
+| Site | Look at |
+|---|---|
+| [Wikipedia](https://wikipedia.org) | A globe ringed by language names and one search field |
+| [Britannica](https://britannica.com) ○ | Edited reference articles with contents and related topics |
+| [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu) | Search and browse in two columns with named editors |
+| [Merriam-Webster](https://merriam-webster.com) | Dictionary and thesaurus toggle on a red search bar, word of the day below |
+| [Sahapedia](https://sahapedia.org), India | A black and white dance photograph leads an Indian arts article |
+| [Our World in Data](https://ourworldindata.org) | Topic chips and a search with counts of charts and topic pages |
+| [Atlas Obscura](https://atlasobscura.com) ○ | A guide to unusual places, each with its story and map |

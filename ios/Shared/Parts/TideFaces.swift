@@ -80,7 +80,7 @@ struct TideGround: View {
     var body: some View {
         GeometryReader { room in
             let level = (SeaLevel.metres(now) - 0.3) / 4.9
-            ZStack(alignment: .bottom) { Color(red: 0.36, green: 0.30, blue: 0.22); Color(red: 0.02, green: 0.33, blue: 0.40).frame(height: room.size.height * level).overlay(alignment: .top) { Rectangle().fill(.white.opacity(0.75)).frame(height: 2) } }
+            ZStack(alignment: .bottom) { Color(red: 0.36, green: 0.30, blue: 0.22); /* No line on the water: at some hour it would run through the words. */ Color(red: 0.02, green: 0.33, blue: 0.40).frame(height: room.size.height * level) }
         }
     }
 }

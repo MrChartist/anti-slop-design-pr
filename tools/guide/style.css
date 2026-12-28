@@ -165,7 +165,7 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 /* ---- the finish: a real place behind, glass in front, quiet headings, one floating bar */
 .g-top{position:relative;isolation:isolate;margin:10px;min-height:calc(100svh - 20px);gap:clamp(1rem,3vw,3rem);padding:clamp(1rem,2vw,1.75rem);border-radius:clamp(26px,3vw,44px);corner-shape:squircle;overflow:hidden;color:#fff;background:#000}
 @supports (corner-shape:squircle){.g-top{border-radius:clamp(44px,5vw,76px)}}
-.g-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.58),rgb(0 0 0/.12) 62%),url(../skills/anti-slop-design-pro/assets/pictures/peak.webp) 50% 40%/cover}
+.g-top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgb(0 0 0/.64),rgb(0 0 0/.3) 30%,rgb(0 0 0/.12) 62%),url(../skills/anti-slop-design-pro/assets/pictures/peak.webp) 50% 40%/cover}
 .g-say{padding:clamp(.75rem,1.6vw,1.75rem)}.g-say h1{font-size:clamp(2.6rem,6.1vw,6.4rem);max-width:9ch;text-shadow:0 2px 50px rgb(0 0 0/.3)}.g-say p{text-shadow:0 1px 18px rgb(0 0 0/.6)}
 .g-racks{align-self:center;gap:clamp(.75rem,1.2vw,1.25rem);min-width:0}
 .g-racks>div{min-width:0;padding:8px;border-radius:30px;background:linear-gradient(rgb(255 255 255/.18),rgb(255 255 255/.05) 40%,rgb(255 255 255/.1)),rgb(0 0 0/.42);-webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(.66);backdrop-filter:blur(22px) saturate(1.7) brightness(.66);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.34),inset 1px 1.5px .5px -.5px rgb(255 255 255/.8),inset -1px -1.5px .5px -.5px rgb(255 255 255/.5),0 24px 60px -20px rgb(0 0 0/.5)}
@@ -190,8 +190,8 @@ main{padding:0 clamp(1.25rem,3.4vw,3.5rem)}
 .g-first,.g-palette{border-radius:min(var(--radius-plate),32px);overflow:hidden}.g-palette{margin:0}
 .g-later{border-radius:0 0 min(var(--radius-plate),32px) min(var(--radius-plate),32px)}.g-first:has(+.g-later){border-radius:min(var(--radius-plate),32px) min(var(--radius-plate),32px) 0 0}
 .g-kinds{border:0;display:grid;gap:2px}.g-kinds button{border:0;border-radius:var(--radius-control);padding-inline:1rem}
-@media (max-width:60rem){.g-top{min-height:0;margin:8px}.g-say h1{font-size:clamp(2.6rem,11vw,5rem);max-width:none}.g-bar{margin:10px 8px 0}}
-@media (max-width:40rem){.g-racks{grid-template-columns:minmax(0,1fr)}.g-racks>div+div h2{padding-left:1rem}.g-rack button{min-height:3rem}}
+@media (max-width:60rem){.g-top{min-height:0;margin:8px}.g-top::before{background-image:linear-gradient(rgb(0 0 0/.62),rgb(0 0 0/.5) 26rem,rgb(0 0 0/.2)),url(../skills/anti-slop-design-pro/assets/pictures/peak.webp)}.g-say h1{font-size:clamp(2.6rem,11vw,5rem);max-width:none}.g-bar{margin:10px 8px 0}}
+@media (max-width:40rem){.g-rack .g-chips i,.g-rack button[aria-pressed=true] .g-chips i{width:.95rem}.g-racks{grid-template-columns:minmax(0,1fr)}.g-racks>div+div h2{padding-left:1rem}.g-rack button{min-height:3rem}}
 @media (prefers-reduced-motion:reduce){.g-rack button,.g-bar a{transition:none}}
 .flat .g-bench :is(.c-btn,.face){border-radius:0}
 .g-first{background:var(--surface);color:var(--ink);box-shadow:0 0 0 .5px color-mix(in oklab,var(--ink) 14%,transparent),0 24px 50px -30px color-mix(in srgb,var(--ink) 34%,transparent)}
