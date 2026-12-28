@@ -521,7 +521,7 @@ var init_world = __esm({
     FILE = [join(HERE, "../../assets/world.json"), join(HERE, "../skills/anti-slop-design-pro/assets/world.json")].find(existsSync);
     world = () => kept ??= JSON.parse(readFileSync(FILE, "utf8"));
     trades = () => world().groups.flatMap((g) => g.trades.map((t2) => ({ ...t2, group: g.name })));
-    SAYS = [[/\b(?:buy(?:ing)? (?:and|or|&) sell(?:ing)?|buy sell|second ?hand goods|olx)\b/, ["marketplace", "classifieds"]], [/\b(?:shopping|online shop|online store|e ?commerce|ecom)\b/, ["marketplace", "grocery"]], [/\b(?:trading|traders?|stock market)\b/, ["charting", "broker"]]];
+    SAYS = [[/\b(?:buy(?:ing)? (?:and|or|&) sell(?:ing)?|buy sell|second ?hand goods|olx)\b/, ["marketplace", "classifieds"]], [/\b(?:shopping|online shop|online store|e ?commerce|ecom)\b/, ["marketplace", "grocery"]], [/\b(?:trading|traders?|stock market)\b/, ["charting", "broker"]], [/\btak(?:e|es|ing) orders\b/, ["shop-platform"]]];
     NEAR = [["charting", "broker", "crypto-exchange"], ["marketplace", "classifieds", "quick-commerce"], ["quick-commerce", "grocery", "food-delivery"], ["phones", "computers", "refurbished"], ["bank", "neobank", "payments"]];
     plain = (t2) => String(t2).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f’'´]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
     stem = (w2) => w2.length > 4 ? w2.replace(/ies$/, "y").replace(/(ch|sh|x|ss)es$/, "$1").replace(/(?:ing|ed)$/, "").replace(/([^s])s$/, "$1") : w2.length > 3 ? w2.replace(/([^s])s$/, "$1") : w2;
