@@ -1,0 +1,18 @@
+name: ios
+on:
+  push: { branches: [main, ios], paths: ['ios/**', '.github/workflows/ios.yml'] }
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: 'ios-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes | grep iOS
+      - run: ios/shoot.sh "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: '${{ runner.temp }}/shots', retention-days: 5 }
