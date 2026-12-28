@@ -1,0 +1,91 @@
+<!--
+id: shop-checkout-one
+title: The whole checkout in one card, and every finished step folds into a line
+use: a shop where people buy one or two things and want to be done
+not: companies with purchase numbers and three addresses
+motion: a finished step folds to one line and the next opens under it, both in 450ms; the total never moves
+keys: Enter goes on, focus goes to the first field of the next step, or to the first one that is wrong; Change opens a line again
+picture: sky-2.webp behind, vase.webp for the thing. A sample: nothing typed here leaves the page
+-->
+<style>
+.c-shop-checkout-one{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-shop-checkout-one *{box-sizing:border-box}
+.c-shop-checkout-one :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-shop-checkout-one :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-checkout-one :where(p){text-wrap:pretty}
+.c-shop-checkout-one :is(button,input){font:inherit;color:inherit}
+.c-shop-checkout-one button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-shop-checkout-one a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-shop-checkout-one img{display:block;max-width:none}
+.c-shop-checkout-one :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-shop-checkout-one [hidden]{display:none!important}
+.c-shop-checkout-one .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-shop-checkout-one .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-shop-checkout-one .go:active{scale:.96}
+.c-shop-checkout-one{--k:oklch(from var(--accent) .24 .07 20);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);display:grid;justify-items:center;padding:clamp(14px,4cqi,48px) clamp(10px,3cqi,30px);color:var(--k);min-height:48rem;align-content:start;background:oklch(from var(--accent) .8 .1 40)}
+.c-shop-checkout-one .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(1.18) saturate(.9)}
+.c-shop-checkout-one form,.c-shop-checkout-one .bye{width:min(100%,33rem);border-radius:min(var(--r-l),64px);corner-shape:var(--corner);background:linear-gradient(rgb(255 255 255/.82),rgb(255 255 255/.66));box-shadow:inset 0 0 0 1px rgb(255 255 255/.8),inset 0 2px 1px #fff,0 40px 70px -34px oklch(from var(--accent) .35 .13 20/.7);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);overflow:hidden}
+.c-shop-checkout-one .hd{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;padding:30px 34px 14px;position:relative}
+.c-shop-checkout-one .hd img{position:absolute;right:30px;top:16px;height:8.6rem;filter:drop-shadow(0 14px 12px oklch(from var(--accent) .35 .13 20/.4))}
+.c-shop-checkout-one h2{font-size:clamp(2.6rem,8cqi,3.7rem);line-height:.95;font-variant-numeric:tabular-nums}
+.c-shop-checkout-one .hd p{font-weight:600;margin-top:8px;min-height:2.84em;max-width:16em}
+.c-shop-checkout-one .st{border-top:1px solid oklch(from var(--accent) .3 .08 20/.16)}
+.c-shop-checkout-one .li{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:8px 34px;font-weight:600}
+.c-shop-checkout-one .li:focus-visible{outline-offset:-5px;border-radius:20px}
+.c-shop-checkout-one .li i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:650 1rem/1 var(--font-body);background:oklch(from var(--accent) .3 .08 20/.1);transition:background-color .3s,color .3s}
+.c-shop-checkout-one .li i svg{width:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.c-shop-checkout-one .li span{flex:1;min-width:0;text-align:left}
+.c-shop-checkout-one .li em{font-style:normal;text-decoration:underline;text-underline-offset:4px}
+.c-shop-checkout-one .li small{display:block;font-size:1rem;font-weight:550}
+.c-shop-checkout-one .did .li i{background:oklch(from var(--accent) .55 .13 155);color:#fff}
+.c-shop-checkout-one .st.on .li i{background:var(--k);color:#fff}
+.c-shop-checkout-one .st:not(.did) .li em,.c-shop-checkout-one .st.on .li em{visibility:hidden}
+.c-shop-checkout-one .st:not(.did):not(.on) .li{opacity:.74;cursor:default}
+.c-shop-checkout-one .on .li span{font-size:1.375rem}
+.c-shop-checkout-one .on .li small{display:none}
+.c-shop-checkout-one .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,1.05,.4,1)}
+.c-shop-checkout-one .on .bd{grid-template-rows:1fr}
+.c-shop-checkout-one .bd>div{overflow:hidden;visibility:hidden;transition:visibility 0s .4s}
+.c-shop-checkout-one .on .bd>div{visibility:visible;transition:none}
+.c-shop-checkout-one .fs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 34px 26px}
+.c-shop-checkout-one .w{grid-column:1/-1}
+.c-shop-checkout-one .f{position:relative;display:grid;align-content:center;min-height:62px;padding:8px 18px;border-radius:20px;corner-shape:var(--corner);background:rgb(255 255 255/.7);box-shadow:inset 0 1px 2px oklch(from var(--accent) .3 .1 20/.26),0 1px 0 #fff;font-size:.94rem;font-weight:600;cursor:text}
+.c-shop-checkout-one .f input{width:100%;padding:0;border:0;background:none;outline:0;font-size:1.0625rem;font-weight:550}
+.c-shop-checkout-one .f input::placeholder{color:oklch(from var(--accent) .3 .05 20/.68)}
+.c-shop-checkout-one .f:focus-within{box-shadow:0 0 0 2.5px var(--k)}
+.c-shop-checkout-one .f.bad{box-shadow:0 0 0 2.5px oklch(from var(--accent) .5 .2 25)}
+.c-shop-checkout-one .er{grid-column:1/-1;font-weight:600;color:oklch(from var(--accent) .44 .19 25);min-height:1.42em}
+.c-shop-checkout-one .pk{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:0 20px;border-radius:20px;corner-shape:var(--corner);font-weight:600;background:rgb(255 255 255/.4);cursor:pointer;transition:background-color .2s,box-shadow .2s}
+.c-shop-checkout-one .pk:has(:checked){background:#fff;box-shadow:0 0 0 2.5px var(--k),0 12px 20px -14px oklch(from var(--accent) .3 .1 20/.8)}
+.c-shop-checkout-one .pk:has(:focus-visible){outline:3px solid var(--k);outline-offset:4px}
+.c-shop-checkout-one .pk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-shop-checkout-one .go{grid-column:1/-1;color:#fff;background:linear-gradient(rgb(255 255 255/.2),#0000 60%),var(--k);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 26px -14px oklch(from var(--accent) .2 .1 20/.9)}
+.c-shop-checkout-one .fill{grid-column:1/-1;justify-self:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-bottom:-8px}
+.c-shop-checkout-one .sm{padding:16px 34px 26px;border-top:1px solid oklch(from var(--accent) .3 .08 20/.16);font-weight:600}
+.c-shop-checkout-one .bye{padding:44px 38px}
+.c-shop-checkout-one .bye p{margin-top:16px;font-size:1.1875rem}
+.c-shop-checkout-one .bye .go{margin-top:26px}
+@container (max-width:39.99rem){.c-shop-checkout-one .hd,.c-shop-checkout-one .li,.c-shop-checkout-one .fs,.c-shop-checkout-one .sm{padding-left:22px;padding-right:22px}.c-shop-checkout-one .hd img{right:20px;height:7.4rem}.c-shop-checkout-one .bye{padding:34px 24px}}
+@media (prefers-reduced-transparency:reduce){.c-shop-checkout-one form,.c-shop-checkout-one .bye{background:#fff}}
+@media (prefers-reduced-motion:reduce){.c-shop-checkout-one *,.c-shop-checkout-one ::before,.c-shop-checkout-one ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-shop-checkout-one" aria-labelledby="shop-checkout-one-h"><img class="bg" src="pictures/sky-2.webp" alt=""><form novalidate><div class="hd"><div><h2 id="shop-checkout-one-h"></h2><p></p></div><img src="pictures/vase.webp" alt="A tall pink glass vase"></div><div class="all"></div><p class="sm">A sample. Nothing you type leaves this page.</p></form><div class="bye" hidden tabindex="-1"><h2>It is yours</h2><p></p><button class="go" type="button">Start the sample again</button></div><span class="sr" role="status"></span></section>
+<script type="module">
+/* The thing, and the ways it can come: name, price, days from now. */
+const THING = ['The tall vase', 62], WAYS = [['By bicycle, the day after tomorrow', 9, 2], ['With the post, in four days', 5, 4], ['I fetch it from the shop', 0, 1]];
+const F = { name: ['Your name', 'name', 'As it is on the door', 'w', (v) => v.trim().length > 1 || 'Whose door is it? Write your name.'], street: ['Street and number', 'address-line1', 'Quay Lane 4', 'w', (v) => /\d/.test(v) && /[a-z]{2}/i.test(v) || 'The number of the house is missing.'], code: ['Postcode', 'postal-code', '1024', '', (v) => /^[\w -]{3,9}$/.test(v.trim()) || 'That postcode looks too short.'], town: ['Town', 'address-level2', 'Harbour', '', (v) => v.trim().length > 1 || 'Which town is it?'], card: ['Card number', 'cc-number', '16 digits', 'w', (v) => v.replace(/\D/g, '').length === 16 || `A card has 16 digits, this has ${v.replace(/\D/g, '').length}.`], till: ['Good until', 'cc-exp', 'MM / YY', '', (v) => { const m = v.match(/^(\d\d) ?\/ ?(\d\d)$/); return m && +m[1] > 0 && +m[1] < 13 && new Date(2000 + +m[2], +m[1], 1) > new Date() || (m ? 'That card has run out.' : 'Two digits for the month, two for the year.'); }], safe: ['Safety code', 'cc-csc', '3 digits', '', (v) => /^\d{3}$/.test(v) || 'It has three digits and is on the back.'] };
+const STEPS = [['Where to', ['name', 'street', 'code', 'town'], 'On to the day'], ['Which way', [], 'On to paying'], ['Pay', ['card', 'till', 'safe'], '']], SAMPLE = { name: 'Asha', street: 'Quay Lane 4', code: '1024', town: 'Harbour', card: '4000 0000 0000 0000', till: '08 / 31', safe: '123' };
+let set = 0; const TICK = '<svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>';
+for (const s of document.querySelectorAll('.c-shop-checkout-one')) {
+  const $ = (q) => s.querySelector(q), form = $('form'), sr = $('.sr'), bye = $('.bye'), me = set++, done = [false, false, false]; let at = 0;
+  $('.all').innerHTML = STEPS.map(([t, f, next], i) => `<div class="st"><button class="li" type="button" aria-expanded="false" aria-controls="shop-checkout-one-${me}-b${i}"><i>${i + 1}</i><span>${t}<small></small></span><em>Change</em></button><div class="bd" id="shop-checkout-one-${me}-b${i}"><div><div class="fs">${i === 1 ? WAYS.map(([n, p], k) => `<label class="pk w"><input type="radio" name="shop-checkout-one-${me}-way" value="${k}"${k === 1 ? ' checked' : ''}><span>${n}</span><span>${p ? `€${p}` : 'free'}</span></label>`).join('') : f.map((k) => `<label class="f ${F[k][3]}">${F[k][0]}<input name="${k}" autocomplete="${F[k][1]}" placeholder="${F[k][2]}"${/card|till|safe/.test(k) ? ' inputmode="numeric"' : ''}></label>`).join('')}${i === 1 ? '' : '<p class="er" role="alert"></p>'}<button class="go" type="button">${next}</button>${i === 1 ? '' : '<button class="fill" type="button">Fill in a sample</button>'}</div></div></div></div>`).join('');
+  const st = [...s.querySelectorAll('.st')], way = () => WAYS[+s.querySelector('.pk :checked').value], sum = () => THING[1] + way()[1], get = (k) => s.querySelector(`[name="${k}"]`), day = () => { const d = new Date(); d.setDate(d.getDate() + way()[2]); return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
+  const put = () => { const w = way(); $('h2').textContent = `€${sum()}`; $('.hd p').textContent = `${THING[0]}, €${THING[1]}${w[1] ? `, and €${w[1]} to bring it` : ', and nothing to bring it'}`; st.forEach((e, i) => { e.classList.toggle('on', i === at); e.classList.toggle('did', done[i]); e.querySelector('.li i').innerHTML = done[i] && i !== at ? TICK : i + 1; e.querySelector('.li').ariaExpanded = String(i === at); e.querySelector('.li').ariaDisabled = String(!done[i] && i !== at); }); st[0].querySelector('small').textContent = done[0] ? `${get('name').value}, ${get('street').value}, ${get('code').value} ${get('town').value}` : ''; st[1].querySelector('small').textContent = done[1] ? `${w[0]}` : ''; st[2].querySelector('.go').textContent = `Pay €${sum()}`; };
+  const open = (i, focus = true) => { at = i; put(); if (focus) st[i].querySelector(i === 1 ? '.pk :checked' : 'input').focus({ preventScroll: true }); sr.textContent = `${STEPS[i][0]}, step ${i + 1} of 3`; };
+  const next = () => { const i = at, er = st[i].querySelector('.er'); for (const k of STEPS[i][1]) { const v = F[k][4](get(k).value), l = get(k).parentElement; l.classList.toggle('bad', v !== true); get(k).setAttribute('aria-invalid', String(v !== true)); if (v !== true) { er.textContent = v; get(k).focus(); return; } } if (er) er.textContent = ''; done[i] = true; const n = done.indexOf(false); if (n >= 0) return open(n); form.hidden = true; bye.hidden = false; bye.querySelector('p').textContent = `${get('name').value}, ${way()[2] === 1 ? 'you can fetch it from' : 'it is with you on'} ${day()}. This was a sample, so €${sum()} stay where they are.`; bye.focus({ preventScroll: true }); };
+  st.forEach((e, i) => { e.querySelector('.li').onclick = () => { if (done[i] && i !== at) { done[i] = false; open(i); } }; e.querySelector('.go').onclick = next; const f = e.querySelector('.fill'); if (f) f.onclick = () => { for (const k of STEPS[i][1]) get(k).value = SAMPLE[k]; next(); }; });
+  form.addEventListener('submit', (e) => e.preventDefault()); form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); next(); } }); form.addEventListener('change', put);
+  form.addEventListener('input', (e) => { const t = e.target, d = t.value.replace(/\D/g, ''); if (t.selectionEnd === t.value.length) { if (t.name === 'card') t.value = d.slice(0, 16).replace(/(.{4})(?=.)/g, '$1 '); if (t.name === 'till' && e.inputType !== 'deleteContentBackward') t.value = d.length > 1 ? `${d.slice(0, 2)} / ${d.slice(2, 4)}` : d; } t.parentElement.classList.remove('bad'); });
+  bye.querySelector('.go').onclick = () => { done.fill(false); form.reset(); bye.hidden = true; form.hidden = false; open(0); }; put(); open(0, false);
+}
+</script>

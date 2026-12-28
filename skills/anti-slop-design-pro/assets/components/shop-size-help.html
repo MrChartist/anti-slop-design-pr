@@ -1,0 +1,74 @@
+<!--
+id: shop-size-help
+title: Which size: your own one laid under ours, to the centimetre
+use: clothes that lie flat: jumpers, shirts, coats, trousers
+not: shoes or rings, or a shop that has not measured its own things
+motion: your width follows the hand 1:1; our size slides over it on a spring and the letter rolls to the next one
+keys: Tab to the width, arrows by half a centimetre; then two rows of answers, arrows choose
+scene: two bars drawn to one scale; the clear one is ours
+-->
+<style>
+.c-shop-size-help{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-shop-size-help *{box-sizing:border-box}
+.c-shop-size-help :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-shop-size-help :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-size-help :where(p){text-wrap:pretty}
+.c-shop-size-help :is(button,input){font:inherit;color:inherit}
+.c-shop-size-help button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-shop-size-help a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-shop-size-help img{display:block;max-width:none}
+.c-shop-size-help :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-shop-size-help [hidden]{display:none!important}
+.c-shop-size-help .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-shop-size-help .go:active{scale:.96}
+.c-shop-size-help{--k:oklch(from var(--accent) .24 .07 255);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:radial-gradient(60cqi 30rem at 80% 0,#fff,#0000),linear-gradient(oklch(from var(--accent) .93 .035 230),oklch(from var(--accent) .83 .075 240))}
+.c-shop-size-help .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding:clamp(24px,4cqi,44px) clamp(20px,4cqi,44px) 0}
+.c-shop-size-help h2{font-size:clamp(2.5rem,6.6cqi,4.6rem);line-height:.95;max-width:7em}
+.c-shop-size-help .why{grid-column:1;margin-top:16px;max-width:27rem;min-height:4.3em;font-size:1.1875rem;font-weight:550}
+.c-shop-size-help .big{grid-area:1/2/3/3;align-self:start;height:clamp(8rem,22cqi,15.5rem);overflow:hidden;margin-top:-.02em}
+.c-shop-size-help .big b{display:block;font-size:clamp(8.6rem,24cqi,17rem);line-height:.92;letter-spacing:-.07em;text-align:right}
+.c-shop-size-help .big b.new{animation:c-shop-size-help-in .5s cubic-bezier(.3,1.3,.4,1)}
+@keyframes c-shop-size-help-in{from{translate:0 var(--d,60%);opacity:0}}
+.c-shop-size-help .m{position:relative;height:15.5rem;margin-top:clamp(8px,2cqi,22px)}
+.c-shop-size-help .m i{position:absolute;left:0;height:8.1rem;border-radius:0 26px 26px 0;corner-shape:var(--corner)}
+.c-shop-size-help .me{top:3.7rem;width:var(--me);background:linear-gradient(rgb(255 255 255/.24),#0000 40%),oklch(from var(--accent) .7 .17 48);box-shadow:inset 0 1px 1px rgb(255 255 255/.6),0 22px 30px -18px oklch(from var(--accent) .4 .12 40/.7)}
+.c-shop-size-help .us{top:1.4rem;width:var(--us);height:12.3rem!important;border-radius:0 38px 38px 0!important;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.16) 40%,rgb(255 255 255/.3));box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),inset -2px 2px 1px rgb(255 255 255/.95),inset -14px 0 18px -12px rgb(255 255 255/.9),0 26px 44px -22px oklch(from var(--accent) .3 .1 250/.55);transition:width .6s cubic-bezier(.3,1.2,.4,1)}
+.c-shop-size-help .lab{position:absolute;font-weight:650;white-space:nowrap;pointer-events:none}
+.c-shop-size-help .l1{left:clamp(20px,4cqi,44px);top:7.2rem;translate:0 -50%;color:oklch(from var(--accent) .22 .07 40);font-size:clamp(1.3rem,3.4cqi,2.1rem);font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-shop-size-help .l2{left:clamp(20px,4cqi,44px);top:1.95rem}
+.c-shop-size-help .gap{position:absolute;top:7.6rem;height:2px;left:var(--me);width:calc(var(--us) - var(--me));background:var(--k);opacity:var(--go);transition:width .6s cubic-bezier(.3,1.2,.4,1)}
+.c-shop-size-help .gap span{position:absolute;left:100%;top:50%;translate:14px -50%;font-weight:650;white-space:nowrap}
+.c-shop-size-help .m input{position:absolute;top:3.2rem;left:var(--l);width:var(--w);height:9.5rem;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.c-shop-size-help .grip{position:absolute;top:7.55rem;left:var(--me);width:52px;height:52px;margin:-26px 0 0 -40px;border-radius:50%;display:grid;place-items:center;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55);pointer-events:none;transition:scale .3s var(--spring)}
+.c-shop-size-help .grip svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-shop-size-help .m:has(input:active) .grip{scale:1.12}
+.c-shop-size-help .m:has(:focus-visible) .grip{outline:3px solid var(--k);outline-offset:3px}
+.c-shop-size-help .qs{display:grid;grid-template-columns:1.35fr 1fr auto;align-items:end;gap:18px 26px;padding:10px clamp(20px,4cqi,44px) clamp(22px,3.6cqi,38px)}
+.c-shop-size-help legend{font-weight:600;margin-bottom:9px}
+.c-shop-size-help .s{display:flex;padding:5px;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .62 .1 245/.3);box-shadow:inset 0 2px 4px oklch(from var(--accent) .35 .1 250/.34),0 1px 0 rgb(255 255 255/.7)}
+.c-shop-size-help .s label{position:relative;flex:1;display:grid;place-items:center;min-height:46px;padding:0 14px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer;transition:background-color .2s}
+.c-shop-size-help .s label:has(:checked){background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.16),0 8px 14px -8px rgb(0 0 0/.5)}
+.c-shop-size-help .s label:has(:focus-visible){outline:3px solid var(--k);outline-offset:2px}
+.c-shop-size-help .s input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-shop-size-help .go{color:#fff;background:linear-gradient(rgb(255 255 255/.22),#0000 60%),var(--k);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 26px -14px oklch(from var(--accent) .2 .1 255/.9)}
+.c-shop-size-help .gap.low span{left:auto;right:0;top:6.4rem;translate:0}
+@container (max-width:45.99rem){.c-shop-size-help .qs{grid-template-columns:1fr 1fr}.c-shop-size-help .go{grid-column:1/-1}}
+@container (max-width:39.99rem){.c-shop-size-help .top{grid-template-columns:minmax(0,1fr) auto}.c-shop-size-help .why{grid-column:1/-1;min-height:7.2em}.c-shop-size-help .big{grid-area:1/2;height:7.6rem}.c-shop-size-help .big b{font-size:calc(7.6rem/var(--n,1))}.c-shop-size-help h2{font-size:2.35rem}.c-shop-size-help .qs{grid-template-columns:minmax(0,1fr)}.c-shop-size-help .gap span{left:auto;right:0;top:6.6rem;translate:0}.c-shop-size-help .m{height:17rem}}
+@media (forced-colors:active){.c-shop-size-help .me{background:Highlight;forced-color-adjust:none}.c-shop-size-help .us{border:2px solid CanvasText}.c-shop-size-help .s label:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-shop-size-help *,.c-shop-size-help ::before,.c-shop-size-help ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-shop-size-help" aria-labelledby="shop-size-help-h"><div class="top"><h2 id="shop-size-help-h">Bring the one that fits</h2><p class="why" role="status"></p><div class="big" aria-hidden="true"><b class="d"></b></div></div>
+  <div class="m"><i class="me"></i><i class="us"></i><span class="lab l1"></span><span class="lab l2"></span><div class="gap" aria-hidden="true"><span></span></div><input type="range" min="42" max="66" step=".5" value="53" aria-label="Your jumper, laid flat, from armpit to armpit"><span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+  <div class="qs"><fieldset><legend>How should ours sit?</legend><div class="s"><label><input type="radio" name="shop-size-help-sit" value="1">Close</label><label><input type="radio" name="shop-size-help-sit" value="4" checked>Easy</label><label><input type="radio" name="shop-size-help-sit" value="8">Roomy</label></div></fieldset><fieldset><legend>Washed how?</legend><div class="s"><label><input type="radio" name="shop-size-help-wash" value="0" checked>Cold</label><label><input type="radio" name="shop-size-help-wash" value="2">Warm</label></div></fieldset><button class="go" type="button"></button></div></section>
+<script type="module">
+/* Our jumper laid flat, from armpit to armpit, in centimetres. Wool loses about two of them in a warm wash. */
+const SIZES = [['XS', 46], ['S', 49], ['M', 53], ['L', 57], ['XL', 61], ['XXL', 66], ['3XL', 71]], cm = (n) => `${+n.toFixed(1)} cm`, FULL = 76;
+for (const s of document.querySelectorAll('.c-shop-size-help')) {
+  const $ = (q) => s.querySelector(q), m = $('.m'), r = $('.m input'), big = $('.big b'), go = $('.go'), pick = (n) => +s.querySelector(`[name$="${n}"]:checked`).value; let now = -1, kept = false;
+  const put = () => { const W = m.clientWidth, k = W / FULL, v = +r.value, want = pick('sit'), lose = pick('wash'), air = (i) => SIZES[i][1] - lose - v; let i = 0; SIZES.forEach((_, j) => { if (Math.abs(air(j) - want) < Math.abs(air(i) - want)) i = j; }); const [n, w] = SIZES[i], a = air(i), up = SIZES[i + 1], down = SIZES[i - 1], set = (p, x) => m.style.setProperty(p, x);
+    set('--me', `${(v * k).toFixed(1)}px`); set('--us', `${((w - lose) * k).toFixed(1)}px`); set('--l', `${(42 * k - 22).toFixed(1)}px`); set('--w', `${(24 * k + 44).toFixed(1)}px`); set('--go', a > 0 ? 1 : 0); $('.l1').textContent = `Yours, ${cm(v)}`; $('.l2').textContent = lose ? `Our ${n} once washed, ${cm(w - lose)}` : `Our ${n}, ${cm(w)}`; $('.gap').classList.toggle('low', W - (w - lose) * k < 130); $('.gap span').textContent = a > 0 ? `${cm(a)} of air` : ''; r.ariaValueText = `${cm(v)}, so size ${n}`;
+    const off = a - want, next = off > 0 ? down : up, other = off > 0 ? i - 1 : i + 1; $('.why').textContent = `${a > 0 ? `Our ${n} leaves you ${cm(a)} of air` : `Our ${n} is ${a ? `${cm(-a)} narrower than yours` : 'exactly as wide as yours'}`}${lose ? ', after the warm wash' : ''}. ${Math.abs(off) < .3 ? 'That is just what you asked for.' : next ? `You asked for ${want}. The ${next[0]} would ${air(other) > 0 ? `leave ${cm(air(other))}` : 'be too narrow'}, and that is further off.` : `You asked for ${want}, and we do not make one that comes closer.`}`;
+    if (i !== now) { big.textContent = n; big.style.setProperty('--n', Math.max(1, n.length * .58)); if (now >= 0) { big.style.setProperty('--d', i > now ? '60%' : '-60%'); big.classList.remove('new'); void big.offsetWidth; big.classList.add('new'); } now = i; kept = false; } go.textContent = kept ? `Size ${n} is kept for you` : `Show me jumpers in ${n}`; };
+  s.addEventListener('input', put); go.onclick = () => { kept = true; put(); }; new ResizeObserver(put).observe(m); put();
+}
+</script>

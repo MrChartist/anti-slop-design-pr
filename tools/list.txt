@@ -482,6 +482,12 @@ Long table, ask who knows | found, neighbours, nobody knows | *ppl-seat-plan
 Brass scale, claim against proof | not yet, holds, up in the air, too big a word | *ppl-proof-scale
 Stool on a belt, five makers | five stations, dragged by hand, whole run | *ppl-family-tree-work
 Vincent, as close as you like | far, near, four places with facts | *ppl-portrait-sitting
+Four faces in glass | one pane open, questions | *ppl-glass-row
+Who can answer now | true time zones, sky per person | *ppl-who-now
+Word that calls its people | six words, faces | *ppl-word-faces
+One photograph, five questions | picture moves to each answer | *ppl-story-one
+Who talks to whom | discs that gather, list | *ppl-org-soft
+Open jobs as enormous lines | jobs, day, pay, letter | *ppl-join
 ## M. Page sections | blocks | Sections | The shape of a section comes from what is in it. A price list is a list, a comparison is a table, a place is a map.
 Questions and answers | | *disclosure
 Price table | month or year | *plans
@@ -872,6 +878,14 @@ Gift box with three hollows | empty, part full, full, lid on with ribbon, open a
 Jar that knows its refill | offered, on, one left out, stopped; any day looked at | *shop-refill
 Return on the parcel's label | nothing ticked, one to three things, three ways, done | *shop-return
 Painted vase turned by hand | five places, drag, keys, in the basket | *shop-gallery-spin
+Bring the one that fits | size help, fit, wash | *shop-size-help
+Bag in glass | colours, amounts, later, bring back | *shop-bag-glass
+Chair in five velvets | swipe the wall, press a colour | *shop-colour-photo
+Three things on a shelf | bundle, saving counted | *shop-bundle-build
+Where the parcel is | hour window, day, neighbour, locker | *shop-track-parcel
+Two teapots and a seam | compare, either side, what is the same | *shop-compare-two
+Checkout in one card | three steps, mistakes, done | *shop-checkout-one
+Sending back in three presses | sentence, dates, change of mind | *shop-return-easy
 ## AA. Accounts and settings | accounts | Accounts | The shortest way in, and an easy way out.
 Sign in | | *acc-in
 Make an account | | *acc-new
@@ -943,3 +957,9 @@ Portfolio | | *page-work
 Not found | | *page-lost
 Back soon | | *page-back
 Coming soon | | *page-soon
+One jug that pours and opens | five colours, seen through glass, price bar | *page-one-thing
+Day in one town | light follows the hour, stops, copy the day | *page-city-day
+Two metres, a print studio | words open into pictures, print size | *page-studio-dark
+Evening, turned down | live phone, lamps, rain sound | *page-app-soft
+Long letter, read or heard | side notes, voice, type size | *page-letter
+Painted by the leaf | three rooms, plates, tickets by day | *page-exhibition

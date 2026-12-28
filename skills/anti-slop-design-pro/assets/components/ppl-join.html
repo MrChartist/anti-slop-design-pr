@@ -1,0 +1,66 @@
+<!--
+id: ppl-join
+title: Open jobs as enormous lines, and one of them opens in its place
+use: two to six jobs in a small place, when you want the person and not the paper
+not: a long list that needs filters, or pay you do not want to name
+motion: the line stays where it is and its room opens under it in 500ms, the photograph sliding in from the side it stands on
+keys: Tab to a line, Enter opens it; the days of the week are read as text
+picture: one place for each job: work-2.webp, sea-3.webp, food-5.webp and room-3.webp
+-->
+<style>
+.c-ppl-join{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-ppl-join *{box-sizing:border-box}
+.c-ppl-join :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-ppl-join :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ppl-join :where(p){text-wrap:pretty}
+.c-ppl-join button{font:inherit;color:inherit}
+.c-ppl-join button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-ppl-join a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-ppl-join img{display:block;max-width:none}
+.c-ppl-join :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-ppl-join [hidden]{display:none!important}
+.c-ppl-join .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-ppl-join .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-ppl-join .go:active{scale:.96}
+.c-ppl-join{--k:oklch(from var(--accent) .2 .05 70);overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:linear-gradient(oklch(from var(--accent) .92 .15 100),oklch(from var(--accent) .86 .17 88))}
+.c-ppl-join .top{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;padding:clamp(24px,4cqi,44px) clamp(20px,4cqi,44px) 18px;font-weight:600}
+.c-ppl-join h2{font-size:1.375rem;line-height:1.2}
+.c-ppl-join .top p{max-width:20rem}
+.c-ppl-join .i{border-top:2px solid var(--k)}
+.c-ppl-join .o{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:clamp(8px,1.4cqi,14px) clamp(20px,4cqi,44px);transition:padding .4s var(--ease-out)}
+.c-ppl-join .o:focus-visible{outline-offset:-8px;border-radius:20px}
+.c-ppl-join .o b{font-size:clamp(3rem,12.4cqi,8.4rem);line-height:1;letter-spacing:-.055em;font-family:var(--font-display);font-weight:650}
+.c-ppl-join .o span{flex:none;text-align:right;font-weight:600}
+.c-ppl-join .x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,1.06,.4,1)}
+.c-ppl-join .on .x{grid-template-rows:1fr}
+.c-ppl-join .x>div{overflow:hidden;visibility:hidden;transition:visibility 0s .5s}
+.c-ppl-join .on .x>div{visibility:visible;transition:none}
+.c-ppl-join .g{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3cqi,36px);padding:4px clamp(20px,4cqi,44px) clamp(24px,4cqi,40px)}
+.c-ppl-join .g img{width:100%;height:100%;min-height:23rem;object-fit:cover;border-radius:var(--r-m);corner-shape:var(--corner);translate:-24px 0;opacity:0;transition:translate .7s var(--ease-out),opacity .4s}
+.c-ppl-join .on .g img{translate:none;opacity:1}
+.c-ppl-join .t{display:grid;gap:20px;align-content:space-between}
+.c-ppl-join .t p{font-size:1.1875rem;max-width:30em}
+.c-ppl-join .day{display:flex;gap:3px;height:58px;border-radius:var(--r-s);corner-shape:var(--corner);overflow:hidden}
+.c-ppl-join .day span{flex:var(--f) 1 0;display:grid;align-content:center;padding:0 clamp(5px,1cqi,10px);font-weight:650;font-size:clamp(.8125rem,1.45cqi,.94rem);letter-spacing:-.015em;line-height:1.15;background:oklch(from var(--accent) .2 .05 70/.12);min-width:min-content;overflow:hidden}
+.c-ppl-join .day .hot{background:var(--k);color:#fff}
+.c-ppl-join .hrs{display:flex;justify-content:space-between;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
+.c-ppl-join .t .pay{font-size:clamp(2.3rem,5cqi,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.c-ppl-join .t .pay+p{font-weight:600;font-size:1.0625rem;margin-top:6px}
+.c-ppl-join .b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.c-ppl-join .b p{flex:1 1 11rem;font-size:1.0625rem;font-weight:600}
+.c-ppl-join .go{color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 60%),#000;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.3),0 16px 26px -14px rgb(0 0 0/.7)}
+@media (hover:hover){.c-ppl-join .i:not(.on) .o:hover{padding-left:calc(clamp(20px,4cqi,44px) + 16px)}}
+@container (max-width:39.99rem){.c-ppl-join .top{display:block}.c-ppl-join .top p{margin-top:8px}.c-ppl-join .g{grid-template-columns:minmax(0,1fr)}.c-ppl-join .g img{min-height:0;height:15rem}.c-ppl-join .o span{font-size:.94rem}.c-ppl-join .day span{padding:0 7px;font-size:.84rem;letter-spacing:-.02em}.c-ppl-join .o b{font-size:clamp(2.7rem,14.6cqi,5rem)}}
+@media (prefers-reduced-motion:reduce){.c-ppl-join *,.c-ppl-join ::before,.c-ppl-join ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-ppl-join" aria-labelledby="ppl-join-h"><div class="top"><h2 id="ppl-join-h">Work at the lake house</h2><p>Four places, from the first of March. Sample jobs, true sums.</p></div><div class="l"></div><p class="sr" role="status"></p></section>
+<script type="module">
+/* job, days a week, picture, words for it, what it is, the day as [what, hours, is it the main thing], start, lowest and highest pay a year, who reads the letter */
+const JOBS = [['Joiner', 4, 'pictures/work-2.webp', 'A workshop with bench lamps lit and shavings on the floor', 'Boats in winter, windows in summer. The bench is yours and so is the radio.', [['Coffee', 1], ['At the bench', 4, 1], ['Lunch', 1], ['On the water', 2]], 8, 34000, 41000, 'The boatbuilder reads it herself, on Sunday evening.'], ['Ferryman', 5, 'pictures/sea-3.webp', 'A long wooden jetty on a still lake', 'Eleven crossings a day, twelve people at most, one dog without a ticket.', [['Oil', 1], ['Crossings', 3, 1], ['Lunch', 1], ['Crossings', 3, 1]], 7, 29500, 35000, 'The two who do it now read it, on the boat.'], ['Baker', 5, 'pictures/food-5.webp', 'Pastries under a glass cover on a dark counter', 'Thirty for breakfast, sixty on Sunday. Nobody will stand behind you.', [['Oven', 2, 1], ['Bread', 2, 1], ['Breakfast', 2], ['Sweep', 1]], 5, 31000, 36500, 'The cook reads it, and bakes with you once before you both decide.'], ['Rooms', 3, 'pictures/room-3.webp', 'A timber bedroom with two lamps lit', 'Nine rooms between two of you, and all the windows open.', [['Linen', 1], ['Nine rooms', 3, 1], ['Lunch', 1]], 10, 17400, 19800, 'The house reads it at breakfast, all of us.']];
+for (const s of document.querySelectorAll('.c-ppl-join')) {
+  const l = s.querySelector('.l'), sr = s.querySelector('.sr'), e = (n) => `€${n.toLocaleString('en-GB')}`, hm = (h) => `${Math.floor(h)}:${h % 1 ? '30' : '00'}`, NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
+  l.innerHTML = JOBS.map(([n, d, src, alt, what, day, from, lo, hi, reads], i) => { const h = day.reduce((a, x) => a + x[1], 0), work = h - (day.find((x) => x[0] === 'Lunch')?.[1] || 0); return `<div class="i"><button class="o" type="button" aria-expanded="false" aria-controls="ppl-join-x${i}"><b>${n}</b><span>${NUM[d]} days<br>${d * work} hours</span></button><div class="x" id="ppl-join-x${i}"><div><div class="g"><img src="${src}" alt="${alt}" loading="lazy"><div class="t"><p>${what}</p><div><div class="day">${day.map(([w, f, k]) => `<span class="${k ? 'hot' : ''}" style="--f:${f}" title="${w}">${w}</span>`).join('')}</div><div class="hrs"><span>${hm(from)}</span><span>${hm(from + h)}</span></div></div><div><p class="pay d">${e(lo)} to ${e(hi)}</p><p>a year before tax, €${(Math.floor(lo / 52 / (d * work) * 10) / 10).toFixed(2)} an hour at the least</p></div><div class="b"><button class="go" type="button">Write to us</button><p>${reads}</p></div></div></div></div></div></div>`; }).join('');
+  const all = [...l.children], open = (i) => all.forEach((r, k) => { const y = k === i && !r.classList.contains('on'); r.classList.toggle('on', y); r.querySelector('.o').ariaExpanded = String(y); });
+  all.forEach((r, i) => { r.querySelector('.o').onclick = () => open(i); r.querySelector('.go').onclick = (ev) => { r.querySelector('.b p').textContent = 'Here your letter would open. This is a sample, nobody is waiting.'; sr.textContent = `Letter for ${JOBS[i][0]}: a sample, nothing is sent.`; }; }); open(1);
+}
+</script>

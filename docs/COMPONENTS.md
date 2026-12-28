@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**911 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**931 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -536,6 +536,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | L17 | Brass scale, claim against proof | not yet, holds, up in the air, too big a word | finished | `ppl-proof-scale` |
 | L18 | Stool on a belt, five makers | five stations, dragged by hand, whole run | finished | `ppl-family-tree-work` |
 | L19 | Vincent, as close as you like | far, near, four places with facts | finished | `ppl-portrait-sitting` |
+| L20 | Four faces in glass | one pane open, questions | finished | `ppl-glass-row` |
+| L21 | Who can answer now | true time zones, sky per person | finished | `ppl-who-now` |
+| L22 | Word that calls its people | six words, faces | finished | `ppl-word-faces` |
+| L23 | One photograph, five questions | picture moves to each answer | finished | `ppl-story-one` |
+| L24 | Who talks to whom | discs that gather, list | finished | `ppl-org-soft` |
+| L25 | Open jobs as enormous lines | jobs, day, pay, letter | finished | `ppl-join` |
 
 ## M. Page sections
 
@@ -982,6 +988,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Z18 | Jar that knows its refill | offered, on, one left out, stopped; any day looked at | finished | `shop-refill` |
 | Z19 | Return on the parcel's label | nothing ticked, one to three things, three ways, done | finished | `shop-return` |
 | Z20 | Painted vase turned by hand | five places, drag, keys, in the basket | finished | `shop-gallery-spin` |
+| Z21 | Bring the one that fits | size help, fit, wash | finished | `shop-size-help` |
+| Z22 | Bag in glass | colours, amounts, later, bring back | finished | `shop-bag-glass` |
+| Z23 | Chair in five velvets | swipe the wall, press a colour | finished | `shop-colour-photo` |
+| Z24 | Three things on a shelf | bundle, saving counted | finished | `shop-bundle-build` |
+| Z25 | Where the parcel is | hour window, day, neighbour, locker | finished | `shop-track-parcel` |
+| Z26 | Two teapots and a seam | compare, either side, what is the same | finished | `shop-compare-two` |
+| Z27 | Checkout in one card | three steps, mistakes, done | finished | `shop-checkout-one` |
+| Z28 | Sending back in three presses | sentence, dates, change of mind | finished | `shop-return-easy` |
 
 ## AA. Accounts and settings
 
@@ -1069,3 +1083,9 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AD11 | Not found |  | finished | `page-lost` |
 | AD12 | Back soon |  | finished | `page-back` |
 | AD13 | Coming soon |  | finished | `page-soon` |
+| AD14 | One jug that pours and opens | five colours, seen through glass, price bar | finished | `page-one-thing` |
+| AD15 | Day in one town | light follows the hour, stops, copy the day | finished | `page-city-day` |
+| AD16 | Two metres, a print studio | words open into pictures, print size | finished | `page-studio-dark` |
+| AD17 | Evening, turned down | live phone, lamps, rain sound | finished | `page-app-soft` |
+| AD18 | Long letter, read or heard | side notes, voice, type size | finished | `page-letter` |
+| AD19 | Painted by the leaf | three rooms, plates, tickets by day | finished | `page-exhibition` |

@@ -1,0 +1,103 @@
+<!--
+id: shop-bag-glass
+title: The bag as a pane of clear glass that slides in over the kitchen
+use: a shop with up to a dozen things in a bag, where people change their mind about colour as well as number
+not: a till for forty lines; that is a table
+motion: the pane slides in from the edge it belongs to in 450ms; a thing taken out folds away and can be fetched back for as long as the pane is open
+keys: Enter opens, focus goes into the pane; Escape shuts it and gives the focus back to the bag; colours are radio buttons
+picture: room-4.webp behind; jug.webp, which takes any glaze, vase.webp and thing-9.webp cut out
+-->
+<style>
+.c-shop-bag-glass{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-shop-bag-glass *{box-sizing:border-box}
+.c-shop-bag-glass :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-shop-bag-glass :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-bag-glass :where(p){text-wrap:pretty}
+.c-shop-bag-glass :is(button,input){font:inherit;color:inherit}
+.c-shop-bag-glass button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-shop-bag-glass a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-shop-bag-glass img{display:block;max-width:none}
+.c-shop-bag-glass :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-shop-bag-glass [hidden]{display:none!important}
+.c-shop-bag-glass .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-shop-bag-glass .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-shop-bag-glass .go:active{scale:.96}
+.c-shop-bag-glass{overflow:hidden;height:47rem;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .7 .02 200);color:#fff}
+.c-shop-bag-glass .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;z-index:-2;transition:scale .7s var(--ease-out)}
+.c-shop-bag-glass:has(.sh.on) .bg{scale:1.04}
+.c-shop-bag-glass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 40%,oklch(from var(--accent) .2 .04 200/.72))}
+.c-shop-bag-glass .page{position:absolute;inset:0;padding:clamp(20px,3.6cqi,40px);display:flex;flex-direction:column;justify-content:space-between;align-items:start}
+.c-shop-bag-glass h2{font-size:clamp(3rem,8.4cqi,6rem);line-height:.92}
+.c-shop-bag-glass .bag{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 22px;border-radius:min(var(--radius-control),99px);font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:scale .35s var(--spring)}
+.c-shop-bag-glass .bag:active{scale:.96}
+.c-shop-bag-glass .bag b{display:grid;place-items:center;min-width:28px;height:28px;border-radius:99px;background:#fff;color:#000;font-weight:650;margin-right:-8px}
+.c-shop-bag-glass .sh{position:absolute;right:clamp(10px,1.6cqi,18px);top:clamp(10px,1.6cqi,18px);bottom:clamp(10px,1.6cqi,18px);width:min(27rem,calc(100% - 20px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-radius:min(calc(var(--r-l)*.85),56px);corner-shape:var(--corner);overflow:hidden;color:oklch(from var(--accent) .2 .03 220);background:linear-gradient(rgb(255 255 255/.62),rgb(255 255 255/.4) 40%,rgb(255 255 255/.56));box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),inset 2px 2px 1px -1px #fff,inset 0 -14px 22px -14px #fff,0 30px 60px -20px rgb(0 0 0/.5);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .34s cubic-bezier(.5,0,.8,.4),visibility 0s .34s}
+.c-shop-bag-glass .sh.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,1,.3,1),visibility 0s}
+.c-shop-bag-glass .hd{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 8px 28px}
+.c-shop-bag-glass h3{font-size:1.9rem;line-height:1.1}
+.c-shop-bag-glass .x{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgb(255 255 255/.5);box-shadow:inset 0 1px 1px #fff,0 2px 5px rgb(0 0 0/.14)}
+.c-shop-bag-glass svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-shop-bag-glass .in{overflow-y:auto;overscroll-behavior:contain;padding:0 28px;scrollbar-width:none}
+.c-shop-bag-glass .in:focus-visible{outline-offset:-4px}
+.c-shop-bag-glass .r{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s var(--ease-out),opacity .25s}
+.c-shop-bag-glass .r.gone{grid-template-rows:0fr;opacity:0}
+.c-shop-bag-glass .r>div{overflow:hidden;min-height:0}
+.c-shop-bag-glass .k{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;align-items:start}
+.c-shop-bag-glass .pic{grid-row:span 2;position:relative;display:grid;place-items:center;height:108px;border-radius:22px;corner-shape:var(--corner);background:rgb(255 255 255/.46);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 .5px rgb(255 255 255/.8)}
+.c-shop-bag-glass .pic :is(img,canvas){max-width:80%;max-height:88px;filter:var(--f,none) drop-shadow(0 8px 8px rgb(0 0 0/.24))}
+.c-shop-bag-glass .k b,.c-shop-bag-glass .un .t{white-space:nowrap}
+.c-shop-bag-glass .k b,.c-shop-bag-glass .un .t{white-space:nowrap}
+.c-shop-bag-glass .k b{font-size:1.125rem;font-weight:650;line-height:1.2}
+.c-shop-bag-glass .k .pr{font-weight:650;font-variant-numeric:tabular-nums}
+.c-shop-bag-glass .k small{display:block;font-size:.94rem;font-weight:550}
+.c-shop-bag-glass .c{display:flex;margin:0 -9px}
+.c-shop-bag-glass .c label{position:relative;display:grid;place-items:center;width:36px;height:44px;cursor:pointer}
+.c-shop-bag-glass .c input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-shop-bag-glass .c i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 36% 26%,rgb(255 255 255/.7),#0000 50%),var(--c);box-shadow:inset 0 -2px 4px rgb(0 0 0/.3),0 0 0 .5px rgb(0 0 0/.3);transition:scale .3s var(--spring)}
+.c-shop-bag-glass .c :checked+i{scale:1.18;box-shadow:inset 0 -2px 4px rgb(0 0 0/.3),0 0 0 2px #fff,0 0 0 3.5px oklch(from var(--accent) .2 .03 220)}
+.c-shop-bag-glass .c :focus-visible+i{outline:3px solid oklch(from var(--accent) .2 .03 220);outline-offset:5px}
+.c-shop-bag-glass .n{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between}
+.c-shop-bag-glass .st{display:flex;align-items:center;border-radius:min(var(--radius-control),99px);background:oklch(from var(--accent) .3 .03 220/.13);box-shadow:inset 0 1px 3px oklch(from var(--accent) .2 .03 220/.28)}
+.c-shop-bag-glass .st button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.c-shop-bag-glass .st output{min-width:1.3em;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+.c-shop-bag-glass .t{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.c-shop-bag-glass .later{border-top:1px solid oklch(from var(--accent) .2 .03 220/.2);margin-top:6px;padding:12px 0}
+.c-shop-bag-glass .later h4{font-weight:600;font-size:1rem}
+.c-shop-bag-glass .later li{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.c-shop-bag-glass .none{padding:22px 0;font-size:1.1875rem;font-weight:600}
+.c-shop-bag-glass .ft{padding:14px 28px 24px;border-top:1px solid oklch(from var(--accent) .2 .03 220/.2);background:rgb(255 255 255/.2)}
+.c-shop-bag-glass .un{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;margin:-6px 0 4px}
+.c-shop-bag-glass dl div{display:flex;justify-content:space-between;font-weight:550;line-height:1.6;font-variant-numeric:tabular-nums}
+.c-shop-bag-glass dl .all{align-items:baseline;font-weight:650;margin:4px 0 12px}
+.c-shop-bag-glass .all dd{font-size:2.4rem;line-height:1.1}
+.c-shop-bag-glass .go{width:100%;color:#fff;background:linear-gradient(rgb(255 255 255/.24),#0000 60%),#000;box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.3),0 16px 26px -14px rgb(0 0 0/.7)}
+@media (hover:hover){.c-shop-bag-glass .x:hover,.c-shop-bag-glass .st button:hover{background:rgb(255 255 255/.7)}}
+@container (max-width:45.99rem){.c-shop-bag-glass h2{font-size:2.6rem}}
+@container (max-width:39.99rem){.c-shop-bag-glass h2{font-size:3rem}.c-shop-bag-glass{height:53rem}.c-shop-bag-glass .sh{left:10px;right:10px;width:auto;top:5.4rem;transform:translateY(calc(100% + 30px))}.c-shop-bag-glass .hd{padding-left:22px}.c-shop-bag-glass .in{padding:0 22px}.c-shop-bag-glass .ft{padding:12px 22px 20px}.c-shop-bag-glass .bg{object-position:50% 50%}}
+@media (prefers-reduced-transparency:reduce){.c-shop-bag-glass .sh{background:#fff}}
+@media (prefers-reduced-motion:reduce){.c-shop-bag-glass *,.c-shop-bag-glass ::before,.c-shop-bag-glass ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-shop-bag-glass" aria-labelledby="shop-bag-glass-h"><img class="bg" src="pictures/room-4.webp" alt="A white farmhouse kitchen with a sink under a bay window"><div class="page"><button class="bag" type="button" aria-expanded="false" aria-controls="shop-bag-glass-s">Bag <b></b></button><h2 id="shop-bag-glass-h">Things for<br>the sill</h2></div>
+  <div class="sh" id="shop-bag-glass-s" role="dialog" aria-labelledby="shop-bag-glass-t"><div class="hd"><h3 id="shop-bag-glass-t"></h3><button class="x" type="button" aria-label="Shut the bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="in"><ul class="l"></ul><p class="none" hidden>Nothing in it. The window is still open.</p><div class="later" hidden><h4>For later</h4><ul></ul></div></div><div class="ft"><div class="un" hidden><span></span><button class="t" type="button">Bring it back</button></div><dl></dl><button class="go" type="button"></button></div><span class="sr" role="status"></span></div></section>
+<script type="module">
+/* Sending costs SEND, and nothing from FREE on. Colours of the jug are a glaze over a white one; colours of the vase turn its own pink. */
+const SEND = 6, FREE = 180, SHOP = [{ id: 'jug', n: 'The jug', p: 54, q: 1, c: 1, ways: [['White', 'oklch(from var(--accent) .97 .01 90)'], ['Butter', 'oklch(from var(--accent) .88 .13 92)'], ['Tomato', 'oklch(from var(--accent) .62 .19 32)'], ['Ink', 'oklch(from var(--accent) .42 .12 260)']] }, { id: 'vase', n: 'The tall vase', p: 62, q: 1, c: 0, src: 'pictures/vase.webp', ways: [['Rose', 'oklch(from var(--accent) .62 .2 10)', 'none'], ['Violet', 'oklch(from var(--accent) .55 .2 300)', 'hue-rotate(-62deg)'], ['Sea', 'oklch(from var(--accent) .62 .12 220)', 'hue-rotate(-150deg) saturate(.8)']] }, { id: 'pot', n: 'The red teapot', p: 38.5, q: 1, src: 'pictures/thing-9.webp', note: 'Two cups, one flower' }];
+const eur = (n) => `€${n % 1 ? n.toFixed(2) : n}`, pic = new Image(); pic.src = 'pictures/jug.webp';
+const glaze = (c, tone) => { const go = () => { c.width = 430; c.height = 438; const q = c.getContext('2d'), d = (x) => q.drawImage(pic, x, 0, 860, 877, 0, 0, 430, 438); d(0); q.globalCompositeOperation = 'multiply'; q.fillStyle = tone; q.fillRect(0, 0, 430, 438); q.globalCompositeOperation = 'destination-in'; d(0); q.globalCompositeOperation = 'source-over'; d(860); }; if (pic.complete && pic.naturalWidth) go(); else pic.addEventListener('load', go, { once: true }); };
+let set = 0;
+for (const s of document.querySelectorAll('.c-shop-bag-glass')) {
+  const $ = (q) => s.querySelector(q), bag = $('.bag'), sh = $('.sh'), ul = $('.l'), sr = $('.sr'), me = set++, items = SHOP.map((x) => ({ ...x, now: x.q })), NUM = ['Nothing', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things', 'Six things']; let last = null;
+  const real = (tone) => { const i = document.createElement('i'); i.style.color = tone; s.append(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+  ul.innerHTML = items.map((x) => `<li class="r" data-id="${x.id}"><div><div class="k"><div class="pic">${x.src ? `<img src="${x.src}" alt="">` : '<canvas></canvas>'}</div><div><b>${x.n}</b>${x.ways ? `<small class="cn"></small><div class="c" role="radiogroup" aria-label="Colour of ${x.n.replace('The', 'the')}">${x.ways.map(([n, c], i) => `<label style="--c:${c}"><input type="radio" name="shop-bag-glass-${me}-${x.id}" value="${i}" aria-label="${n}"${i === x.c ? ' checked' : ''}><i></i></label>`).join('')}</div>` : `<small>${x.note}</small>`}</div><span class="pr"></span><div class="n"><div class="st"><button type="button" data-d="-1" aria-label="One fewer: ${x.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><output></output><button type="button" data-d="1" aria-label="One more: ${x.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div><button class="t save" type="button" aria-label="Keep ${x.n.replace('The', 'the')} for later">Later</button></div></div></div></li>`).join(''); const rows = [...ul.children];
+  const dress = (x, r) => { if (!x.ways) return; const w = x.ways[x.c]; r.querySelector('.cn').textContent = w[0]; if (x.src) r.querySelector('.pic').style.setProperty('--f', w[2] === 'none' ? 'brightness(1)' : w[2]); else glaze(r.querySelector('canvas'), real(w[1])); };
+  const put = (say) => { const inBag = items.filter((x) => !x.later && x.now), n = inBag.reduce((a, x) => a + x.now, 0), sum = inBag.reduce((a, x) => a + x.now * x.p, 0), send = !n || sum >= FREE ? 0 : SEND, late = items.filter((x) => x.later);
+    rows.forEach((r, i) => { const x = items[i], y = !x.later && x.now > 0; r.classList.toggle('gone', !y); r.inert = !y; r.querySelector('output').textContent = Math.max(1, x.now); r.querySelector('.pr').textContent = eur(x.p * Math.max(1, x.now)); });
+    $('.bag b').textContent = n; bag.ariaLabel = `Bag, ${NUM[n] || `${n} things`}`; $('h3').textContent = NUM[n] || `${n} things`; $('.none').hidden = !!n; $('.later').hidden = !late.length; $('.later ul').innerHTML = late.map((x) => `<li>${x.n}, ${eur(x.p)}<button class="t" type="button" data-id="${x.id}">Put it in</button></li>`).join('');
+    $('dl').innerHTML = n ? `<div><dt>The things</dt><dd>${eur(sum)}</dd></div><div><dt>${send ? `Sent, free from ${eur(FREE)}` : 'Sent'}</dt><dd>${send ? eur(send) : 'free'}</dd></div><div class="all"><dt>In all, tax in it</dt><dd class="d">${eur(sum + send)}</dd></div>` : ''; $('.go').hidden = !n; $('.go').textContent = 'To the till'; $('.un').hidden = !last; if (last) $('.un span').textContent = `${last.x.n} is ${last.how}.`; if (say) sr.textContent = `${say} In all ${eur(sum + send)}.`; };
+  rows.forEach((r, i) => { const x = items[i]; dress(x, r); r.querySelectorAll('[data-d]').forEach((b) => { b.onclick = () => { const d = +b.dataset.d; if (x.now + d > 9) return; if (x.now + d < 1) { last = { x, how: 'out', was: { now: x.now } }; x.now = 0; put(`${x.n} is out.`); $('.un .t').focus(); } else { x.now += d; last = null; put(`${x.n}: ${x.now}.`); } }; }); r.querySelector('.save').onclick = () => { last = { x, how: 'kept for later', was: { later: false } }; x.later = true; put(`${x.n} is kept for later.`); $('.un .t').focus(); }; r.addEventListener('change', (e) => { x.c = +e.target.value; dress(x, r); sr.textContent = `${x.n} in ${x.ways[x.c][0].toLowerCase()}`; }); });
+  $('.un .t').onclick = () => { const { x, was } = last; Object.assign(x, was); last = null; put(`${x.n} is back.`); rows[items.indexOf(x)].querySelector('[data-d="1"]').focus(); };
+  $('.later').addEventListener('click', (e) => { const x = items.find((y) => y.id === e.target.dataset?.id); if (!x) return; x.later = false; x.now ||= 1; last = null; put(`${x.n} is in the bag.`); rows[items.indexOf(x)].querySelector('[data-d="1"]').focus(); });
+  $('.go').onclick = () => { $('.go').textContent = 'A sample: it ends here'; };
+  const open = (y, focus = true) => { sh.classList.toggle('on', y); bag.ariaExpanded = String(y); sh.inert = !y; if (focus) (y ? $('.x') : bag).focus({ preventScroll: true }); }; bag.onclick = () => open(!sh.classList.contains('on')); $('.x').onclick = () => open(false); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sh.classList.contains('on')) open(false); }); put(); open(true, false);
+}
+</script>

@@ -1,0 +1,112 @@
+<!--
+id: page-exhibition
+title: An exhibition: three rooms side by side with the walls they have, and a ticket for a day you choose
+use: a museum, a gallery, a library with a show that has rooms
+not: a list of all exhibitions of the year
+motion: the rooms go sideways under the hand and stop at a door; a picture that is pressed comes off the wall, large, and goes back to its nail
+keys: the rooms are a field that scrolls sideways, the three names go to a room; a picture opens with Enter and closes with Escape; days are radio buttons
+picture: ten botanical plates from the Cleveland Museum of Art, all CC0, with their true titles, years and makers; the museum and its prices are samples
+-->
+<style>
+.c-page-exhibition{container-type:inline-size;position:relative;isolation:isolate;font:500 1.0625rem/1.42 var(--font-body)}
+.c-page-exhibition *{box-sizing:border-box}
+.c-page-exhibition :where(h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,legend){margin:0;padding:0;border:0;list-style:none;min-width:0}
+.c-page-exhibition :where(h2,h3,.d){font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-page-exhibition :where(p){text-wrap:pretty}
+.c-page-exhibition :is(button,input){font:inherit;color:inherit}
+.c-page-exhibition button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.c-page-exhibition a{color:inherit;-webkit-tap-highlight-color:transparent}
+.c-page-exhibition img{display:block;max-width:none}
+.c-page-exhibition :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.c-page-exhibition [hidden]{display:none!important}
+.c-page-exhibition .go{display:inline-grid;place-items:center;min-height:54px;padding:0 28px;border-radius:min(var(--radius-control),99px);font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;transition:scale .35s var(--spring)}
+.c-page-exhibition .go:active{scale:.96}
+/* It scrolls inside a frame 46rem high. On a page of its own give the root height:100svh. */
+.c-page-exhibition{--k:oklch(from var(--accent) .26 .09 320);overflow:hidden;height:46rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:oklch(from var(--accent) .95 .02 330)}
+.c-page-exhibition .sc{position:absolute;inset:0;overflow:hidden auto;scroll-behavior:smooth;scrollbar-width:none;--p:clamp(18px,4.4cqi,52px)}
+.c-page-exhibition :is(.sc,.rs):focus-visible{outline-offset:-6px;border-radius:inherit}
+.c-page-exhibition .hi{position:relative;height:42rem;overflow:hidden;isolation:isolate;padding:clamp(72px,7cqi,84px) var(--p) 0;background:radial-gradient(50cqi 30rem at 76% 30%,oklch(from var(--accent) .93 .06 330),#0000),oklch(from var(--accent) .83 .1 318)}
+.c-page-exhibition h2{font-size:clamp(4rem,15.4cqi,10.8rem);line-height:.82;max-width:3.7em;margin-left:-.04em}
+.c-page-exhibition .hi p{font-size:1.25rem;margin-top:26px;max-width:17em}
+.c-page-exhibition .hi img{position:absolute;z-index:-1;right:clamp(18px,7cqi,84px);top:5.4rem;width:min(39cqi,27.5rem);border-radius:3px;box-shadow:0 1px 2px rgb(0 0 0/.4),0 34px 50px -20px oklch(from var(--accent) .3 .13 315/.8)}
+.c-page-exhibition .rs{position:relative;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;height:46rem}
+.c-page-exhibition .rm{position:relative;flex:none;height:100%;scroll-snap-align:start;padding:clamp(28px,4cqi,44px) var(--p) 0;min-width:100%;display:grid;grid-template-columns:auto 1fr;gap:0 clamp(28px,5cqi,64px);align-items:start;color:var(--i);background:linear-gradient(#0000 calc(100% - 7.2rem),rgb(0 0 0/.2) calc(100% - 7.2rem),rgb(0 0 0/.34)),radial-gradient(60% 60% at 55% 30%,rgb(255 255 255/.2),#0000),var(--w);box-shadow:inset -34px 0 34px -34px rgb(0 0 0/.55)}
+.c-page-exhibition .rm h3{font-size:clamp(2.9rem,8cqi,5.9rem);line-height:.88;max-width:5em}
+.c-page-exhibition .rm>div>p{margin-top:20px;max-width:19em;font-size:1.125rem}
+.c-page-exhibition .pc{display:flex;gap:clamp(20px,3cqi,38px);align-items:flex-end;padding:3rem 0 5.4rem;align-self:center}
+.c-page-exhibition .pc button{flex:none;width:clamp(17rem,27cqi,21rem)}
+.c-page-exhibition .pc button:nth-child(even){width:clamp(13.5rem,20cqi,16rem);align-self:center}
+.c-page-exhibition .pc img{width:100%;height:auto;aspect-ratio:640/831;border-radius:2px;box-shadow:0 1px 2px rgb(0 0 0/.5),0 26px 34px -16px rgb(0 0 0/.7);transition:translate .4s var(--spring)}
+.c-page-exhibition .pc span{display:block;margin-top:14px;font-weight:600;line-height:1.3}
+.c-page-exhibition .pc small{display:block;font-size:1rem;font-weight:500}
+@media (hover:hover){.c-page-exhibition .pc button:hover img{translate:0 -6px}}
+.c-page-exhibition .wg{position:relative}
+.c-page-exhibition .go2{position:absolute;z-index:2;inset:auto 0 16px;display:flex;justify-content:center;pointer-events:none}
+.c-page-exhibition .go2 div{pointer-events:auto}
+.c-page-exhibition .go2 div{display:flex;padding:5px;border-radius:min(var(--radius-control),99px);color:#fff;background:rgb(0 0 0/.34);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 0 1.5px 1px rgb(255 255 255/.5),0 20px 34px -14px rgb(0 0 0/.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.c-page-exhibition .go2 button{min-height:50px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-weight:600;white-space:nowrap;transition:background-color .3s,color .3s}
+.c-page-exhibition .go2 [aria-current=true]{color:#000;background:#fff}
+.c-page-exhibition .tk{padding:clamp(60px,9cqi,104px) var(--p) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px clamp(28px,6cqi,80px);align-items:start}
+.c-page-exhibition .tk h3{font-size:clamp(2.9rem,8.6cqi,6.2rem);line-height:.88}
+.c-page-exhibition .tk h3+p{margin-top:20px;max-width:20em;font-size:1.125rem}
+.c-page-exhibition fieldset{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.c-page-exhibition legend{position:absolute;opacity:0;pointer-events:none}
+.c-page-exhibition .dy{position:relative;display:grid;place-content:center;text-align:center;min-height:74px;border-radius:22px;corner-shape:var(--corner);font-weight:600;line-height:1.1;cursor:pointer;background:rgb(255 255 255/.7);box-shadow:inset 0 1px 1px #fff,0 8px 14px -10px oklch(from var(--accent) .3 .1 320/.6);transition:background-color .25s,color .25s}
+.c-page-exhibition .dy b{display:block;font-size:1.6rem;font-weight:650;letter-spacing:-.03em}
+.c-page-exhibition .dy small{font-size:1rem}
+.c-page-exhibition .dy input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-page-exhibition .dy:has(:checked){color:#fff;background:var(--k)}
+.c-page-exhibition .dy:has(:disabled){background:none;box-shadow:none;opacity:.5}
+.c-page-exhibition .dy:has(:disabled) b{text-decoration:line-through;text-decoration-thickness:2px}
+.c-page-exhibition .dy:has(:focus-visible){outline:3px solid;outline-offset:3px}
+.c-page-exhibition .nn{margin-top:18px}
+.c-page-exhibition .nn>div{display:flex;align-items:center;justify-content:space-between;min-height:70px;border-top:1px solid oklch(from var(--accent) .26 .09 320/.24);font-weight:600}
+.c-page-exhibition .st{display:flex;align-items:center;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.8);box-shadow:inset 0 1px 1px #fff,0 8px 14px -10px oklch(from var(--accent) .3 .1 320/.6)}
+.c-page-exhibition .st button{width:50px;height:50px;text-align:center;font-size:1.5rem;line-height:1;border-radius:50%}
+.c-page-exhibition .st output{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.c-page-exhibition .st [disabled]{opacity:.35}
+.c-page-exhibition .pay{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px}
+.c-page-exhibition .pay strong{font-size:3.4rem;line-height:1;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-weight:var(--display-weight);font-variant-numeric:tabular-nums}
+.c-page-exhibition .pay .go{color:#fff;background:linear-gradient(rgb(255 255 255/.2),#0000 60%),var(--k);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 16px 26px -14px oklch(from var(--accent) .2 .1 320/.9)}
+.c-page-exhibition .tk [role=status]{min-height:1.42em;font-weight:600;margin-top:12px}
+.c-page-exhibition .ft{margin:0 var(--p);padding:20px 0 30px;border-top:1px solid;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
+.c-page-exhibition .ft p{max-width:36em}
+.c-page-exhibition nav{position:absolute;z-index:2;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto auto;display:flex;padding:4px;border-radius:min(var(--radius-control),99px);color:#000;background:rgb(255 255 255/.5);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 1.5px 1px #fff,0 12px 24px -14px rgb(0 0 0/.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.c-page-exhibition nav button{min-height:46px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600}
+.c-page-exhibition .big{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:min(48cqi,32rem) minmax(0,23rem);justify-content:center;align-items:center;gap:clamp(24px,5cqi,64px);padding:24px var(--q);--q:clamp(18px,4.4cqi,52px);color:var(--i);background:var(--w);transition:opacity .3s;opacity:0}
+.c-page-exhibition .big.on{opacity:1}
+.c-page-exhibition .big img{width:100%;height:auto;border-radius:3px;box-shadow:0 30px 60px -20px rgb(0 0 0/.7);transform-origin:0 0;transition:transform .5s cubic-bezier(.3,1,.35,1)}
+.c-page-exhibition .big h4{font-size:clamp(1.8rem,3.6cqi,2.6rem);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.c-page-exhibition .big p{margin-top:14px;max-width:21em}
+.c-page-exhibition .big .x{position:absolute;right:18px;top:18px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}
+.c-page-exhibition .x svg{width:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@container (max-width:45.99rem){.c-page-exhibition .rm{grid-template-columns:auto;grid-template-rows:auto 1fr;gap:26px}.c-page-exhibition .pc{padding:0;align-self:start}.c-page-exhibition .rm h3{max-width:none}.c-page-exhibition .rm>div>p{max-width:30em;margin-top:12px}.c-page-exhibition .pc button{width:15rem}.c-page-exhibition .pc button:nth-child(even){width:12.4rem}.c-page-exhibition .tk{grid-template-columns:minmax(0,1fr)}.c-page-exhibition .big{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:20px;text-align:center}.c-page-exhibition .big img{width:min(100%,22rem)}}
+@container (max-width:39.99rem){.c-page-exhibition .rm{padding-top:5.2rem}.c-page-exhibition h2{font-size:5.1rem}.c-page-exhibition .hi{height:47.5rem}.c-page-exhibition .hi p{margin-top:16px}.c-page-exhibition .hi img{width:15.6rem;top:auto;bottom:1.6rem;right:18px}.c-page-exhibition .rm>div:first-child{position:sticky;left:var(--p);max-width:calc(100cqi - 2*var(--p))}.c-page-exhibition .pc button{width:12.6rem}.c-page-exhibition .pc button:nth-child(even){width:10.4rem}.c-page-exhibition .pc{align-items:flex-start}.c-page-exhibition .pc button:nth-child(even){align-self:flex-start;margin-top:1.6rem}.c-page-exhibition .go2 button{padding:0 14px}.c-page-exhibition fieldset{gap:4px}.c-page-exhibition .dy{min-height:66px;border-radius:16px}.c-page-exhibition .dy b{font-size:1.35rem}}
+@media (forced-colors:active){.c-page-exhibition .go2 [aria-current=true],.c-page-exhibition .dy:has(:checked){outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-page-exhibition .sc,.c-page-exhibition .rs{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.c-page-exhibition *,.c-page-exhibition ::before,.c-page-exhibition ::after{transition:none!important;animation:none!important}}
+</style>
+<div class="c-page-exhibition"><div class="sc" tabindex="0" role="region" aria-label="Painted by the leaf, a page to scroll">
+  <header class="hi"><h2>Painted by the leaf</h2><p>Flowers and fruit from the years when a garden could come to you on paper. Ten plates in three rooms.</p><img src="pictures/plate-12.webp" alt="A pontic rhododendron with purple flowers and a yellow butterfly, coloured print"></header>
+  <div class="wg"><div class="rs" tabindex="0" role="region" aria-label="The three rooms, they go sideways"></div><div class="go2"><div role="group" aria-label="Rooms"></div></div></div>
+  <section class="tk" aria-labelledby="page-exhibition-t"><div><h3 id="page-exhibition-t">Come on a quiet day</h3><p>Open from ten to six, never on a Monday. A ticket is for the whole day, so go out for lunch and come back.</p></div><div><fieldset><legend>Your day</legend></fieldset><div class="nn"><div><span>Grown up, €11</span><div class="st" data-k="0"></div></div><div><span>Under eighteen, free</span><div class="st" data-k="1"></div></div></div><div class="pay"><strong></strong><button class="go" type="button"></button></div><p role="status"></p></div></section>
+  <footer class="ft"><p>A sample museum with sample prices. The plates are real: they belong to the Cleveland Museum of Art, which gives its pictures away under CC0.</p></footer></div>
+<nav aria-label="Parts of this page"><button type="button" data-to=".rs">Rooms</button><button type="button" data-to=".tk">Tickets</button></nav>
+<div class="big" role="dialog" aria-modal="true" aria-labelledby="page-exhibition-b" hidden><img alt=""><div><h4 id="page-exhibition-b"></h4><p></p></div><button class="x" type="button" aria-label="Back on the wall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>
+<script type="module">
+/* Name on the button, name on the wall, words, wall and ink, then the plates: file, title, year, maker. From the museum's own record. */
+const FLORA = 'Robert John Thornton', FRUIT = 'George Brookshaw', ROOMS = [['Night', 'The Temple of Flora', 'Thornton put his flowers in front of mountains and bad weather, and paid several painters for it. It was a very costly book to make.', 'oklch(from var(--accent) .36 .075 172)', '#fff', [['pictures/plate-1.webp', 'The Dragon Arum', '1799 to 1807', FLORA], ['pictures/plate-3.webp', 'A Group of Auriculas', '1803', FLORA], ['pictures/plate-9.webp', 'The Blue Passion-flower', '1799 to 1807', FLORA], ['pictures/plate-12.webp', 'The Pontic Rhododendron', '1799 to 1807', FLORA]]], ['Fruit', 'Pomona Britannica', 'Brookshaw painted fruit on brown and black, as if somebody had just left it on a dark table. The numbers are his.', 'oklch(from var(--accent) .74 .15 32)', 'oklch(from var(--accent) .2 .07 25)', [['pictures/plate-7.webp', 'No. 17, Plums', '1806', FRUIT], ['pictures/plate-4.webp', 'No. 33, Peaches', '1805, published 1812', FRUIT], ['pictures/plate-13.webp', 'No. 10, Cherries', '1805, published 1812', FRUIT], ['pictures/plate-11.webp', 'No. 72, Melon', 'published 1812', FRUIT]]], ['Lilies', 'Three lilies', 'No mountains here, only paper. These were made so that a gardener would know the plant again.', 'oklch(from var(--accent) .86 .13 98)', 'oklch(from var(--accent) .27 .07 70)', [['pictures/plate-2.webp', 'Umbel-Flowering Bulb-Bearing Orange-Lily', '1807', 'The Botanical Magazine'], ['pictures/plate-6.webp', 'Turban Lily, plate 7 from Les Liliacées', '1802 to 1816', 'De Gouy'], ['pictures/plate-10.webp', 'White Cape-Coast Lily', '1806', 'Sydenham Edwards']]]];
+let set = 0;
+for (const s of document.querySelectorAll('.c-page-exhibition')) {
+  const $ = (q) => s.querySelector(q), sc = $('.sc'), rs = $('.rs'), big = $('.big'), me = set++, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, n = [2, 0]; let from = null, taken = false;
+  rs.innerHTML = ROOMS.map(([, t, p, w, i, l], r) => `<section class="rm" style="--w:${w};--i:${i}"><div><h3>${t}</h3><p>${p}</p></div><div class="pc">${l.map(([f, t, y], k) => `<button type="button" data-p="${r},${k}" aria-label="${t}, ${y}. See it large"><img src="${f}" alt="" loading="lazy" width="640" height="831"><span>${t}<small>${y}</small></span></button>`).join('')}</div></section>`).join(''); const rms = [...s.querySelectorAll('.rm')], tabs = $('.go2 div'); tabs.innerHTML = ROOMS.map(([t], i) => `<button type="button" data-r="${i}">${t}</button>`).join('');
+  const where = () => { const x = rs.scrollLeft + rs.clientWidth * .5; let i = rms.findIndex((e) => x < e.offsetLeft + e.offsetWidth); if (i < 0) i = rms.length - 1; tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i))); }; rs.addEventListener('scroll', where, { passive: true }); new ResizeObserver(where).observe(s);
+  /* From its nail to the middle and back: the large picture starts exactly where the small one hangs. */
+  const nail = () => { const a = from.querySelector('img').getBoundingClientRect(), p = big.querySelector('img'), t = p.style.transform; p.style.transition = 'none'; p.style.transform = ''; const b = p.getBoundingClientRect(); p.style.transform = t; p.offsetWidth; p.style.transition = ''; return `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width})`; };
+  const open = async (b) => { const [r, k] = b.dataset.p.split(',').map(Number), [f, t, y, by] = ROOMS[r][5][k], p = big.querySelector('img'); from = b; big.style.setProperty('--w', ROOMS[r][3]); big.style.setProperty('--i', ROOMS[r][4]); p.src = f; p.alt = t; big.querySelector('h4').textContent = t; big.querySelector('p').innerHTML = `${by}, ${y}.<br>Coloured print. The Cleveland Museum of Art, CC0.`; big.hidden = false; try { await p.decode(); } catch { /* it is shown all the same */ } p.style.transition = 'none'; p.style.transform = calm ? '' : nail(); p.style.transition = 'none'; p.offsetWidth; p.style.transition = ''; big.classList.add('on'); p.style.transform = ''; sc.inert = true; $('.x').focus({ preventScroll: true }); };
+  const shut = () => { if (!big.classList.contains('on')) return; big.classList.remove('on'); if (!calm) big.querySelector('img').style.transform = nail(); sc.inert = false; from.focus({ preventScroll: true }); setTimeout(() => { if (!big.classList.contains('on')) big.hidden = true; }, calm ? 0 : 320); };
+  const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; }), first = days.findIndex((d) => d.getDay() !== 1); $('fieldset').insertAdjacentHTML('beforeend', days.map((d, i) => `<label class="dy"><input type="radio" name="page-exhibition-${me}" value="${i}" aria-label="${d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}"${d.getDay() === 1 ? ' disabled' : ''}${i === first ? ' checked' : ''}><small>${d.toLocaleDateString('en-GB', { weekday: 'short' })}</small><b>${d.getDate()}</b></label>`).join('')); s.querySelectorAll('.st').forEach((e, k) => { e.innerHTML = `<button type="button" data-d="-1" aria-label="One fewer">−</button><output></output><button type="button" data-d="1" aria-label="One more">+</button>`; });
+  const put = () => { const d = days[+$('fieldset :checked').value], total = n[0] * 11, all = n[0] + n[1]; s.querySelectorAll('.st').forEach((e, k) => { e.querySelector('output').textContent = n[k]; e.querySelector('[data-d="-1"]').disabled = !n[k]; e.querySelector('[data-d="1"]').disabled = n[k] > 7; }); $('.pay strong').textContent = `€${total}`; $('.pay .go').disabled = !all; $('.pay .go').textContent = taken ? 'Give them back' : all === 1 ? 'Take the ticket' : 'Take the tickets'; $('.tk [role=status]').textContent = taken ? `Yours for ${d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. A sample, nothing was bought.` : all ? '' : 'Somebody has to come.'; };
+  s.addEventListener('change', () => { taken = false; put(); }); s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.p) open(b); else if (b.matches('.x')) shut(); else if (d.r) rs.scrollTo({ left: rms[d.r].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); else if (d.to) sc.scrollTo({ top: $(d.to).getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop }); else if (d.d) { n[b.parentElement.dataset.k] += +d.d; taken = false; put(); } else { taken = !taken; put(); } }); big.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); if (e.key === 'Tab') e.preventDefault(); }); put(); where();
+}
+</script>
