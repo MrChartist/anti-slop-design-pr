@@ -17,7 +17,7 @@ picture: your own, wide
 .c-ask-sticky h3{margin:0;font:var(--display-weight) clamp(1.35rem,3cqi,1.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;line-height:1.1}
 .c-ask-sticky .page p{margin:0;max-width:46ch}
 .c-ask-sticky .buy{display:grid;gap:18px;align-content:end;justify-items:start}
-.c-ask-sticky fieldset{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,24rem);margin:0;padding:5px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
+.c-ask-sticky fieldset{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,24rem);margin:0;padding:5px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}
 .c-ask-sticky fieldset i{position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);translate:calc(var(--at,0)*100%) 0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);transition:translate .42s var(--spring)}
 .c-ask-sticky label{position:relative;display:grid;place-items:center;min-height:46px;font-weight:600;color:var(--muted);cursor:pointer;transition:color .2s}.c-ask-sticky label:has(:checked){color:var(--ink)}.c-ask-sticky label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.c-ask-sticky fieldset:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .c-ask-sticky :is(.first,.go){all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
@@ -36,6 +36,7 @@ picture: your own, wide
 @container (min-width:46rem){.c-ask-sticky .head{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.c-ask-sticky .more{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
 @media (prefers-reduced-transparency:reduce){.c-ask-sticky .bar{background:var(--surface)}}
 @media (prefers-reduced-motion:reduce){.c-ask-sticky :is(.bar,.see img,.bar img,fieldset i,.first,.go){transition:none}}
+.c-ask-sticky fieldset label{min-width:0;overflow-wrap:anywhere;text-align:center}
 </style>
 <section class="c-ask-sticky"><div class="page">
   <div class="head"><div class="see"><img class="on" src="pictures/place-5.webp" alt="A wooden boathouse on a green lake"><img src="pictures/place-23.webp" alt="Mist rising through an autumn forest"><img src="pictures/place-10.webp" alt="A tall waterfall over green cliffs at sunset"></div>
@@ -45,7 +46,7 @@ picture: your own, wide
   <div class="in"><img src="pictures/room-1.webp" alt="A white bedroom with a tall window, one lamp and one bed"><img src="pictures/room-2.webp" alt="A wooden armchair with a cushion beside a curtained window"></div>
   <div class="more"><div><h3>What is there</h3><p>Two beds, a stove, forty books, sharp knives and a radio that gets one station.</p></div><div><h3>What is not</h3><p>No television and no signal. The nearest telephone is at the mill, twenty minutes on foot.</p></div><div><h3>If you have to cancel</h3><p>Until fourteen days before, you pay nothing. After that, half. If we cancel, we find you another.</p></div></div>
   <div class="bar away"><span aria-hidden="true"><img class="on" src="pictures/place-5.webp" alt=""><img src="pictures/place-23.webp" alt=""><img src="pictures/place-10.webp" alt=""></span><div aria-live="polite"><b></b><small></small></div><button class="go" type="button">Choose a week</button></div>
-  <footer><span>The Lake Houses, open April to October</span><a href="#rules">House rules</a><a href="#way">How to get there</a></footer>
+  <footer><span>The Lake Houses, open April to October</span><a href="https://example.com/rules">House rules</a><a href="https://example.com/way">How to get there</a></footer>
 </div></section>
 <script type="module">
 const HOUSES = [['The Boat House', 640, 'It stands in the water. You swim from the kitchen.'], ['The Forest House', 560, 'Fir trees on every side and a path to the lake.'], ['The Hill House', 720, 'You see the weather an hour before it comes.']];

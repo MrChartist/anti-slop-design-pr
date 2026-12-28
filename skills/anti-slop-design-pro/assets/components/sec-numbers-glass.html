@@ -22,7 +22,7 @@ picture: sea-4.webp, or any tall one under water
 .c-sec-numbers-glass .fill .w{position:absolute;inset:0;z-index:-1;translate:0 calc((1 - var(--v))*100%);transition:translate 1.1s var(--ease-out)}
 .c-sec-numbers-glass .w svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:26px;animation:c-sec-numbers-glass-w 7s linear infinite}.c-sec-numbers-glass .w svg+svg{opacity:.5;animation-duration:11s;animation-direction:reverse;bottom:calc(100% - 3px)}
 @keyframes c-sec-numbers-glass-w{to{transform:translateX(-50%)}}
-.c-sec-numbers-glass .w::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .72 .13 205/.9),oklch(from var(--accent) .4 .12 240/.92))}.c-sec-numbers-glass .w path{fill:oklch(from var(--accent) .72 .13 205/.9)}
+.c-sec-numbers-glass .w::after{content:"";position:absolute;inset:0;background:linear-gradient(oklch(from var(--accent) .6 .11 215/.92),oklch(from var(--accent) .4 .12 240/.92))}.c-sec-numbers-glass .w path{fill:oklch(from var(--accent) .6 .11 215/.92)}
 /* The turns: a wheel with one spoke for each time, a day in twenty-four seconds. */
 .c-sec-numbers-glass :is(.turn,.grow){display:flex;flex-direction:column;justify-content:space-between}
 .c-sec-numbers-glass .turn svg{position:absolute;right:.6rem;top:.6rem;width:clamp(5.6rem,12cqi,8.6rem);z-index:-1;fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round}.c-sec-numbers-glass .turn g{transform-origin:50px 50px;animation:c-sec-numbers-glass-t calc(24s/var(--n)) linear infinite}@keyframes c-sec-numbers-glass-t{to{transform:rotate(1turn)}}

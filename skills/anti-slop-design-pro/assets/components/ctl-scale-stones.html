@@ -24,6 +24,7 @@ picture: a wide pale beach at low water; the stones are drawn on it
 @media (hover:hover){.c-ctl-scale-stones label:hover svg{filter:brightness(1.07)}}
 @container (max-width:44rem){.c-ctl-scale-stones fieldset{height:33rem}.c-ctl-scale-stones .say{width:auto;right:22px}}
 @media (forced-colors:active){.c-ctl-scale-stones label{border:2px solid ButtonText;border-radius:50%}.c-ctl-scale-stones label:has(:checked){border-color:Highlight}}
+.c-ctl-scale-stones .say{isolation:isolate}.c-ctl-scale-stones .say::before{content:"";position:absolute;z-index:-1;inset:-48px -70px;background:radial-gradient(closest-side,rgb(255 255 255/.82),rgb(255 255 255/.6) 62%,#0000);pointer-events:none}
 </style>
 <section class="c-ctl-scale-stones"><fieldset aria-labelledby="ctl-scale-stones-h">
   <img src="pictures/sea-2.webp" alt="A wide pale beach at low water, a few people far away"><div class="sand"></div>

@@ -35,6 +35,7 @@ picture: bright and full of colour, so the light bar has something to dim
 @container (max-width:24rem){.c-ctl-control-center .quiet{gap:8px;padding:0 10px}.c-ctl-control-center .quiet .dot{width:38px;height:38px}.c-ctl-control-center .quiet small{font-size:.8125rem;white-space:nowrap}}
 @media (forced-colors:active){.c-ctl-control-center :is(button,.level){border:1px solid ButtonText}.c-ctl-control-center .level i{background:Highlight;forced-color-adjust:none}.c-ctl-control-center [aria-pressed=true]{outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-ctl-control-center *{transition:none!important}}
+.c-ctl-control-center .say{isolation:isolate}.c-ctl-control-center .say::before{content:"";position:absolute;z-index:-1;inset:-30px -60px;background:radial-gradient(closest-side,rgb(0 0 0/.46),rgb(0 0 0/.3) 62%,#0000);pointer-events:none}.c-ctl-control-center .say{position:relative}
 </style>
 <section class="c-ctl-control-center" aria-label="Controls"><div class="in">
   <img src="pictures/place-24.webp" alt="A cove of turquoise water below cliffs, a thin waterfall onto the sand"><img class="torch" src="pictures/place-24.webp" alt=""><span class="wash warm"></span>

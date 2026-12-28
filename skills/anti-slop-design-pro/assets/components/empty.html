@@ -3,68 +3,49 @@ id: empty
 title: Four kinds of empty
 use: the first visit, a search that finds nothing, everything done, and a door you have no key to
 not: waiting for something to load, or a failure; those need their own words
-motion: hanging the first tool drops it onto its peg in 260ms, once, because it is the first thing the person made
+motion: the first tool comes into focus, or its name settles on a card, once, because it is the first thing the person made
 keys: Enter in the first box adds; every next step is a real button or field in reading order; focus goes to what the step produced
+picture: tools-1.webp holds four photographs: the hooks, the full board and the lock three to a row, the shears cut out below them
 -->
 <style>
-.c-empty{container-type:inline-size;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink);font-family:var(--font-body)}
-.c-empties{container-type:inline-size}
-.c-empties>.set{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
-.c-empty .in{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,4cqi,26px);height:100%;padding:8px 8px 26px;align-content:start}
-.c-empty .in>div{padding:0 clamp(8px,3cqi,18px)}
-/* The board: warm, drilled, lit from above. What is missing is painted on it; what is there hangs in front and throws a shadow. */
-.c-empty svg.board{display:block;width:100%;height:auto;padding:clamp(18px,5cqi,36px) clamp(12px,4cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);box-shadow:var(--well-edge);color:var(--ink);background:radial-gradient(circle,color-mix(in oklab,var(--ink) 20%,#0000) 0 2.2px,#0000 3px) 0 0/22px 22px,linear-gradient(rgb(255 255 255/.14),#0000 40%),color-mix(in oklab,var(--color-3,var(--accent)) 17%,var(--well))}
-.c-empty .t{fill:currentColor;filter:url(#c-empty-lift)}
-.c-empty .gap .t,.c-empty .t.gap{fill:color-mix(in oklab,var(--ink) 9%,#0000);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4;filter:none}
-.c-empty .rail{stroke:var(--muted);stroke-width:5;fill:none;stroke-linecap:round}
-.c-empty h3{margin:0 0 8px;font:var(--display-weight) 1.5rem/1.1 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:anywhere}
-.c-empty.first h3{font-size:clamp(2.2rem,6cqi,3.5rem);line-height:1}
-.c-empty h3:focus{outline:none}
-.c-empty h3:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.c-empty p{margin:0;max-width:40ch;color:var(--muted);font-weight:500;text-wrap:pretty}
-.c-empty form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:22px}
-.c-empty label{flex:1 1 12rem;min-width:0;font-weight:600;font-size:.9375rem}
-.c-empty input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);color:var(--ink);box-shadow:var(--well-edge);font:500 max(16px,1em) var(--font-body)}
-.c-empty input::placeholder{color:var(--muted);opacity:1}
-.c-empty button{min-height:48px;max-width:100%;padding:8px 1.4em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 .9375rem var(--font-body);overflow-wrap:anywhere;cursor:pointer;transition:scale .35s var(--spring),box-shadow .18s}
-.c-empty form button{min-height:52px;padding:0 1.8em;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
-.c-empty button:active{scale:.96}.c-empty .go button:active{box-shadow:var(--soft-down)}
-@media (hover:hover){.c-empty .go button:hover{box-shadow:var(--soft-over)}}
-.c-empty :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.c-empty .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.c-empty ul{list-style:none;margin:14px 0 0;padding:0}
-.c-empty li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-weight:500}
-.c-empty li b{white-space:nowrap}
-.c-empty li+li{border-top:1px solid color-mix(in oklab,var(--ink) 9%,#0000)}
-.c-empty mark{background:color-mix(in oklab,var(--accent) 20%,#0000);color:inherit;padding:0 .18em;border-radius:.25em}
-.c-empty.first .in>div{padding-top:16px}
-@container (min-width:40rem){.c-empties>.set{grid-template-columns:repeat(3,minmax(0,1fr))}.c-empty.first{grid-column:1/-1}.c-empty.first .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:32px;padding:10px}.c-empty.first .in>div{padding:20px 0 20px 28px}.c-empty.first svg.board{padding:72px 30px}}
+.c-empties{container-type:inline-size}.c-empties>.set{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.6cqi,24px)}
+.c-empty{container-type:inline-size;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.45}.c-empty *{box-sizing:border-box}
+.c-empty .in{display:flex;flex-direction:column;height:100%;padding:8px}.c-empty .in>div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:24px clamp(14px,5cqi,22px) 18px}
+.c-empty .pic{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:calc(var(--r-l) - 8px);corner-shape:var(--corner)}.c-empty .pic i{position:absolute;inset:0;background:url(pictures/tools-1.webp) var(--at,0) 0/300% auto no-repeat}.c-empty .pic::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),inset 0 1px 1px rgb(255 255 255/.3)}
+.c-empty h3{margin:0;font:var(--display-weight) clamp(1.625rem,7.4cqi,2.125rem)/1.06 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}.c-empty h3:focus{outline:none}.c-empty h3:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:4px}
+.c-empty p{margin:10px 0 0;max-width:36ch;color:var(--muted);font-weight:500;text-wrap:pretty}.c-empty p:empty{display:none}
+.c-empty form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;width:100%;max-width:32rem;margin-top:28px}.c-empty label{flex:1 1 13rem;min-width:0;font-weight:600}
+.c-empty input{display:block;width:100%;min-height:56px;margin-top:8px;padding:0 22px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);color:var(--ink);box-shadow:var(--well-edge);font:500 1.0625rem var(--font-body)}.c-empty input::placeholder{color:var(--muted);opacity:1}
+.c-empty button{min-height:50px;max-width:100%;padding:8px 1.4em;border:0;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);color:var(--ink);font:600 1rem var(--font-body);overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring),box-shadow .18s}.c-empty form button{min-height:56px;padding:0 1.8em;background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
+.c-empty button:active{scale:.96}.c-empty .go button:active{box-shadow:var(--soft-down)}@media (hover:hover){.c-empty .go button:hover{box-shadow:var(--soft-over)}}.c-empty :is(button,input):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-empty .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.c-empty ul{list-style:none;width:100%;margin:auto 0 0;padding:16px 0 0}.c-empty li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-weight:500}.c-empty li b{white-space:nowrap;font-weight:600}.c-empty li+li{border-top:1px solid color-mix(in oklab,var(--ink) 12%,#0000)}
+/* The first visit: one tool, still out of focus, on a table in one soft light. */
+.c-empty.first h3{font-size:clamp(2.6rem,6cqi,6rem);line-height:.98}.c-empty.first p{margin-top:clamp(14px,1.6cqi,24px);font-size:clamp(1.0625rem,1.4cqi,1.3rem)}
+.c-empty .pic.table{aspect-ratio:5/4;background:radial-gradient(70% 70% at 26% 14%,rgb(255 255 255/.8),#0000),linear-gradient(150deg,oklch(from var(--accent) .945 .008 80),oklch(from var(--accent) .85 .016 70))}
+.c-empty .table i{inset:0;margin:auto;width:78%;height:auto;aspect-ratio:1056/900;background-position:0 100%;background-size:204.55% auto;filter:blur(15px) opacity(.5);scale:1.05}.c-empty .hung i{filter:drop-shadow(0 2px 2px oklch(from var(--accent) .25 .04 60/.6)) drop-shadow(0 22px 18px oklch(from var(--accent) .25 .04 60/.4));scale:1}.c-empty .named i{opacity:0}
+.c-empty .tag{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:82%;padding:clamp(22px,4cqi,56px) clamp(26px,5cqi,72px);border-radius:var(--r-m);corner-shape:var(--corner);background:linear-gradient(#fff,oklch(from var(--accent) .975 .005 80));box-shadow:inset 0 -1.500px 1px oklch(from var(--accent) .5 .03 60/.18),0 2px 3px oklch(from var(--accent) .3 .04 60/.18),0 40px 50px -20px oklch(from var(--accent) .3 .04 60/.45);font:var(--display-weight) clamp(2rem,5cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:oklch(from var(--accent) .25 .03 50)}.c-empty .pic:not(.named) .tag{display:none}
+@container (min-width:46rem){.c-empties>.set{grid-template-columns:repeat(3,minmax(0,1fr))}.c-empty.first{grid-column:1/-1}.c-empty.first .in{flex-direction:row-reverse;align-items:stretch;min-height:clamp(28rem,46cqi,48rem)}.c-empty.first .in>div:last-child{flex:0 0 43%;justify-content:center;padding:32px 36px 32px clamp(28px,4cqi,64px)}.c-empty .pic.table{flex:1;width:auto;aspect-ratio:auto}.c-empty .table i{width:min(86%,46cqi)}}
+@container (max-width:27rem){.c-empty form button{flex:1 1 100%}}
 @media (forced-colors:active){.c-empty :is(button,input){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-empty button{transition:none}}
 </style>
 <div class="c-empties"><div class="set">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="c-empty-lift" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="4" style="flood-color:rgb(0 0 0/.3)"/></filter>
-  <symbol id="c-empty-saw" viewBox="0 0 60 120" overflow="visible"><path d="M8 4H44Q52 4 52 14V32Q52 38 46 38L38 116 30 114 10 38Q6 36 6 30V8Q6 4 8 4ZM18 13V29H40V13Z" fill-rule="evenodd"/></symbol>
-  <symbol id="c-empty-hammer" viewBox="0 0 60 120" overflow="visible"><path d="M4 22Q14 4 36 8H54V28H36V114Q36 118 30 118T24 114V28Q14 24 4 22Z"/></symbol>
-  <symbol id="c-empty-spanner" viewBox="0 0 60 120" overflow="visible"><path d="M20 3V20L30 26 40 20V3Q52 10 50 24 48 36 38 40V84Q50 90 50 103 48 118 30 118T10 103Q10 90 22 84V40Q12 36 10 24 8 10 20 3ZM30 94a8 8 0 1 0 .1 0Z" fill-rule="evenodd"/></symbol>
-  <symbol id="c-empty-shears" viewBox="0 0 60 120" overflow="visible"><path d="M12 4Q20 2 24 14L30 54 36 14Q40 2 48 4 52 8 48 22L37 72Q50 74 50 94T38 116 31 94V80H29V94Q32 114 22 116T10 94 23 72L12 22Q8 8 12 4ZM18 88q-3 14 4 18 4-6 1-18ZM42 88q3 14-4 18-4-6-1-18Z" fill-rule="evenodd"/></symbol>
-  <symbol id="c-empty-drill" viewBox="0 0 90 120" overflow="visible"><path d="M24 26H62Q74 26 74 38V46Q74 54 66 54L70 92H80V112H46V92H54L48 54H24V46H14V42H-2V38H14V34H24Z"/></symbol>
-</svg>
 <section class="c-empty first" aria-label="First visit"><div class="in">
+  <span class="pic table" role="img" aria-label="An old pair of shears, still out of focus"><i></i><b class="tag"></b></span>
   <div><h3 tabindex="-1">Hang up the first tool</h3><p>Everyone on Alder Street can then see it, borrow it, and see whose turn it is.</p>
     <form><label>What can you lend?<input name="tool" autocomplete="off" placeholder="Hedge shears" required></label><button>Hang it up</button></form></div>
-  <svg class="board" viewBox="0 0 470 156" role="img" aria-label="A tool board with a painted outline for each tool, and nothing on it yet"><path class="rail" d="M0 6H470"/><g class="gap"><use class="t" href="#c-empty-saw" x="8" y="20" width="60" height="120"/><use class="t" href="#c-empty-hammer" x="104" y="20" width="60" height="120"/><use class="t" href="#c-empty-shears" x="194" y="20" width="60" height="120"/><use class="t" href="#c-empty-drill" x="286" y="20" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="396" y="20" width="60" height="120"/></g></svg>
 </div></section>
 <section class="c-empty lost" aria-label="Nothing found"><div class="in">
-  <svg class="board" viewBox="0 0 280 140" role="img" aria-label="A gap on the board between a saw and a spanner"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-saw" x="14" y="16" width="60" height="120"/><use class="t gap" href="#c-empty-drill" x="92" y="16" width="90" height="120"/><use class="t" href="#c-empty-spanner" x="206" y="16" width="60" height="120"/></svg>
-  <div><h3 tabindex="-1">No <mark>drill</mark> free this weekend on Alder Street</h3><p>There are two a little further away.</p><div class="go"><button type="button" data-far>Look within 2 km</button><button type="button" class="quiet" data-any>Any day</button></div></div>
+  <span class="pic" style="--at:0" role="img" aria-label="Two empty hooks on a workshop wall"><i></i></span>
+  <div><h3 tabindex="-1">No drill free this weekend</h3><p>None on Alder Street. There are two a little further away.</p><div class="go"><button type="button" data-far>Look within 2 km</button><button type="button" data-any>Any day</button></div></div>
 </div></section>
 <section class="c-empty done" aria-label="All done"><div class="in">
-  <svg class="board" viewBox="0 0 280 140" role="img" aria-label="The board full, every tool in its place"><path class="rail" d="M0 6H280"/><use class="t" href="#c-empty-hammer" x="0" y="16" width="60" height="120"/><use class="t" href="#c-empty-saw" x="68" y="16" width="60" height="120"/><use class="t" href="#c-empty-drill" x="136" y="16" width="90" height="120"/><use class="t" href="#c-empty-shears" x="220" y="16" width="60" height="120"/></svg>
+  <span class="pic" style="--at:50%" role="img" aria-label="A board hung full of old spanners, each in its place"><i></i></span>
   <div><h3>Every tool is back</h3><p>Nothing for you to do until Thursday, when Joan returns the ladder at about 18:00.</p></div>
 </div></section>
 <section class="c-empty shut" aria-label="No permission"><div class="in">
-  <svg class="board" viewBox="0 0 280 140" role="img" aria-label="The cupboard, closed and locked"><path class="rail" d="M2 2H278V136H2ZM140 2V136M20 20H122V118H20ZM158 20H260V118H158Z"/><path class="t" d="M118 66H162V98H118ZM126 66V58Q126 45 140 45T154 58V66H147V58Q147 52 140 52T133 58V66Z"/></svg>
+  <span class="pic" style="--at:100%" role="img" aria-label="An old keyhole plate on a wooden door"><i></i></span>
   <div><h3>The door code is for keyholders</h3><p>Priya and Tom can add you. They usually answer the same day.</p><div class="go"><button type="button" data-ask>Ask them to add me</button></div><p role="status"></p></div>
 </div></section>
 </div></div>
@@ -73,16 +54,17 @@ keys: Enter in the first box adds; every next step is a real button or field in 
 for (const root of document.querySelectorAll('.c-empties')) {
   const first = root.querySelector('.first'), lost = root.querySelector('.lost'), head = (el, text) => { const h = el.querySelector('h3'); h.textContent = text; h.focus({ preventScroll: true }); };
   first.querySelector('form').addEventListener('submit', (e) => {
-    e.preventDefault(); const name = new FormData(e.target).get('tool').trim(), gap = first.querySelector('.gap'); if (!name || !gap) return;
-    const kind = ['saw', 'hammer', 'spanner', 'drill'].find((k) => name.toLowerCase().includes(k)) || 'shears', tool = gap.querySelector(`[href="#c-empty-${kind}"]`); gap.after(tool);
-    const css = getComputedStyle(root), t = parseFloat(css.getPropertyValue('--t-panel')); if (t) tool.animate([{ translate: '0 -28px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: t, easing: css.getPropertyValue('--ease-out').trim() });
-    first.querySelector('p').textContent = 'It is on the board. You will get a message when somebody asks for it.'; e.target.remove(); head(first, `${name[0].toUpperCase()}${name.slice(1)}, lent by you`);
+    e.preventDefault(); const name = new FormData(e.target).get('tool').trim(), pic = first.querySelector('.pic'); if (!name) return;
+    // Shears are the one tool there is a picture of; any other gets its name on a card.
+    const Name = `${name[0].toUpperCase()}${name.slice(1)}`, seen = /shear|scissor|clipper/i.test(name), tag = pic.querySelector('.tag'), tool = pic.querySelector('i'), from = getComputedStyle(tool).filter; tag.textContent = Name; pic.classList.add('hung'); pic.classList.toggle('named', !seen); pic.ariaLabel = seen ? 'An old pair of shears' : `A card that says ${Name}`;
+    const css = getComputedStyle(root), t = parseFloat(css.getPropertyValue('--t-panel')), easing = css.getPropertyValue('--ease-out').trim() || 'ease-out'; if (t && !matchMedia('(prefers-reduced-motion:reduce)').matches) { if (seen) tool.animate([{ filter: 'blur(15px) opacity(.5)', scale: 1.05 }, { filter: 'blur(0px) opacity(1)', scale: 1 }], { duration: t * 1.8, easing }); else { tool.animate([{ filter: from, opacity: 1 }, { filter: from, opacity: 0 }], { duration: t * 1.4, easing }); tag.animate([{ translate: '0 -26px', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: t * 1.4, easing }); } }
+    first.querySelector('p').textContent = 'It is on the board. You will get a message when somebody asks for it.'; e.target.remove(); head(first, `${Name}, lent by you`);
   });
   lost.addEventListener('click', (e) => {
     const far = e.target.closest('[data-far]'); if (!far && !e.target.closest('[data-any]')) return;
     head(lost, far ? 'Two drills within 2 km' : 'One drill on Alder Street, from Tuesday'); lost.querySelector('p').remove();
     lost.querySelector('.go').outerHTML = `<ul>${(far ? [['Cordless drill, Marsh Lane', '900 m'], ['Hammer drill, Station Road', '1.6 km']] : [['Cordless drill, number 14', 'Tuesday']]).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>`;
   });
-  root.querySelector('[data-ask]').addEventListener('click', (e) => { e.target.closest('.go').remove(); const s = root.querySelector('.shut [role=status]'); s.textContent = 'Asked just now. You will get a message as soon as one of them says yes.'; s.style.marginTop = 'var(--space-3)'; s.style.fontWeight = 650; s.tabIndex = -1; s.style.outline = 'none'; s.focus({ preventScroll: true }); });
+  root.querySelector('[data-ask]').addEventListener('click', (e) => { e.target.closest('.go').remove(); const s = root.querySelector('.shut [role=status]'); s.textContent = 'Asked just now. You will get a message as soon as one of them says yes.'; s.style.cssText = 'color:inherit;font-weight:600;outline:none'; s.tabIndex = -1; s.focus({ preventScroll: true }); });
 }
 </script>

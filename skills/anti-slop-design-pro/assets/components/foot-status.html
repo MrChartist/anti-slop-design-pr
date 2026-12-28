@@ -30,6 +30,7 @@ keys: arrows walk day by day, Home and End go to the ends; the language and ligh
 @container (max-width:44rem){.c-foot-status .days div{height:138px}.c-foot-status .low{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.c-foot-status .set{grid-column:1/-1;margin:14px 0 10px}.c-foot-status .legal{grid-column:1/-1}.c-foot-status .days i{box-shadow:none}}
 @media (forced-colors:active){.c-foot-status .days i{background:CanvasText;forced-color-adjust:none}.c-foot-status :is(select,button){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-foot-status,.c-foot-status *{transition:none!important}}
+.c-foot-status .days:has(input:focus-visible){outline:2px solid currentColor;outline-offset:4px;border-radius:6px}
 </style>
 <footer class="c-foot-status" aria-label="Foot of the page">
   <div class="head"><h2><i></i><span data-t="all"></span></h2><p role="status"></p></div>

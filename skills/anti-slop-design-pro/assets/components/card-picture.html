@@ -30,14 +30,15 @@ picture: one for each card; for words on it, one that is quiet at the bottom
 .c-card-picture .go{position:relative;z-index:1;width:100%;margin-bottom:4px;min-height:48px}.c-card-picture .go:focus-visible{outline-offset:-4px;outline-color:#000;box-shadow:none}
 @media (prefers-reduced-transparency:reduce){.c-card-picture .up .w{background:rgb(0 0 0/.86)}}
 @media (prefers-reduced-motion:reduce){.c-card-picture :is(.pic img,.up .w,.more,.go){transition:none}.c-card-picture li:hover .pic img{scale:none}}
+.c-card-picture:not(.js) .up .w{grid-template-rows:auto auto}.c-card-picture:not(.js) .up .more{visibility:visible;opacity:1}
 </style>
 <section class="c-card-picture" aria-label="Three days out"><ul>
-  <li class="on" style="--p:50% 60%"><div class="pic"><img src="pictures/place-22.webp" alt="A desert rock standing alone in evening light"></div><div class="w"><h3><a class="all" href="#hill">Up for the last light</a></h3><p>Leave at three, down by lamp</p></div></li>
-  <li class="under" style="--p:36% 50%"><div class="pic"><img src="pictures/place-2.webp" alt="Two people walking along the foot of a tall dune, long shadows"></div><div class="w"><h3><a class="all" href="#sand">A morning on the sand</a></h3><p>Nine kilometres, most of them flat</p></div></li>
-  <li class="up" style="--p:58% 50%"><div class="pic"><img src="pictures/place-17.webp" alt="A road winding down a brown valley towards water"></div><div class="w"><h3><button type="button" aria-expanded="false" aria-controls="card-picture-m">Down to the water</button></h3><div class="more" id="card-picture-m"><p>Eleven bends and no house until the last one. The bus takes you back up at six, if you wave.</p><a class="go" href="#water">Go on Saturday</a></div></div></li>
+  <li class="on" style="--p:50% 60%"><div class="pic"><img src="pictures/place-22.webp" alt="A desert rock standing alone in evening light"></div><div class="w"><h3><a class="all" href="https://example.com/days/hill">Up for the last light</a></h3><p>Leave at three, down by lamp</p></div></li>
+  <li class="under" style="--p:36% 50%"><div class="pic"><img src="pictures/place-2.webp" alt="Two people walking along the foot of a tall dune, long shadows"></div><div class="w"><h3><a class="all" href="https://example.com/days/sand">A morning on the sand</a></h3><p>Nine kilometres, most of them flat</p></div></li>
+  <li class="up" style="--p:58% 50%"><div class="pic"><img src="pictures/place-17.webp" alt="A road winding down a brown valley towards water"></div><div class="w"><h3><button type="button" aria-expanded="false" aria-controls="card-picture-m">Down to the water</button></h3><div class="more" id="card-picture-m"><p>Eleven bends and no house until the last one. The bus takes you back up at six, if you wave.</p><a class="go" href="https://example.com/days/water">Go on Saturday</a></div></div></li>
 </ul></section>
 <script type="module">
-for (const [n, s] of [...document.querySelectorAll('.c-card-picture')].entries()) for (const up of s.querySelectorAll('.up')) {
+for (const [n, s] of [...document.querySelectorAll('.c-card-picture')].entries()) for (const up of (s.classList.add('js'), s.querySelectorAll('.up'))) {
   const b = up.querySelector('button'), more = up.querySelector('.more'); if (n) { more.id += n; b.setAttribute('aria-controls', more.id); } let by = '', quiet = false;
   const open = (v) => { up.classList.toggle('open', v); b.setAttribute('aria-expanded', v); };
   up.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(true); }); up.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !up.contains(document.activeElement)) open(false); });

@@ -13,7 +13,7 @@ picture: green-1.webp, green-4.webp, sea-2.webp, green-3.webp, one for each seas
 @container (min-width:52rem){.c-cal-month .all{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}}
 .c-cal-month .art{position:relative;isolation:isolate;display:grid;align-content:space-between;gap:16px;min-height:13rem;padding:24px;color:#fff;background:#17231c}
 .c-cal-month .art img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.c-cal-month .art img.on{opacity:1}
-.c-cal-month .art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.06) 40%,rgb(0 0 0/.6))}
+.c-cal-month .art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.46) 20%,rgb(0 0 0/.06) 40%,rgb(0 0 0/.6))}
 .c-cal-month .now b{display:block;font:var(--display-weight) 6rem/.9 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:-.04em}.c-cal-month .now span{font-weight:600;font-size:var(--text-3)}
 .c-cal-month .ahead{margin:0;padding:14px 16px;list-style:none;display:grid;gap:10px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font-size:var(--text-1);font-weight:600;line-height:1.3}.c-cal-month .ahead small{display:block;font-weight:500;font-size:inherit;opacity:.85}
 @container (max-width:51.99rem){.c-cal-month .art{grid-template-columns:auto minmax(0,1fr);align-items:end}.c-cal-month .now b{font-size:4.5rem}.c-cal-month .ahead{justify-self:end;max-width:17rem}}
@@ -30,13 +30,13 @@ picture: green-1.webp, green-4.webp, sea-2.webp, green-3.webp, one for each seas
 .c-cal-month .grid.fwd{animation:c-cal-month-fwd .32s var(--ease-out)}.c-cal-month .grid.back{animation:c-cal-month-back .32s var(--ease-out)}@keyframes c-cal-month-fwd{from{translate:40px 0;opacity:0}}@keyframes c-cal-month-back{from{translate:-40px 0;opacity:0}}
 .c-cal-month .cell{display:grid;align-content:start;justify-items:center;gap:3px;min-width:0;min-height:clamp(3.4rem,10cqi,5.6rem);padding:5px 2px;background:none;border-radius:var(--r-s);corner-shape:var(--corner);text-align:center;font-weight:600;font-variant-numeric:tabular-nums;transition:background .2s,scale .35s var(--spring)}.c-cal-month .cell:active{scale:.95}
 .c-cal-month .cell b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:600}
-.c-cal-month .cell.out{color:color-mix(in oklab,var(--muted) 75%,var(--surface))}
+.c-cal-month .cell.out{color:color-mix(in oklab,var(--muted) 92%,var(--surface))}
 .c-cal-month .cell[aria-current=date] b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
 .c-cal-month .cell[aria-expanded=true]{background:var(--well);box-shadow:var(--well-edge)}
 @media (hover:hover){.c-cal-month .cell:hover{background:var(--well)}}
 .c-cal-month .cell:focus-visible,.c-cal-month .go button:focus-visible,.c-cal-month .open button:focus-visible{outline:3px solid var(--ink);outline-offset:-2px}
 .c-cal-month .ev{display:flex;gap:4px;justify-content:center}.c-cal-month .ev i{display:block;width:6px;height:6px;border-radius:50%;background:var(--k)}.c-cal-month .ev span{display:none}
-@container (min-width:44rem){.c-cal-month .cell{justify-items:stretch;padding:4px 3px}.c-cal-month .cell b{justify-self:center}.c-cal-month .ev{display:grid;gap:3px}.c-cal-month .ev i{display:none}.c-cal-month .ev span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:1px 6px;border-radius:7px;font-size:.75rem;line-height:1.5;text-align:left;font-weight:600;background:color-mix(in oklab,var(--k) 18%,var(--surface));color:var(--ink)}.c-cal-month .cell.out .ev{opacity:.55}}
+@container (min-width:44rem){.c-cal-month .cell{justify-items:stretch;padding:4px 3px}.c-cal-month .cell b{justify-self:center}.c-cal-month .ev{display:grid;gap:3px}.c-cal-month .ev i{display:none}.c-cal-month .ev span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:1px 6px;border-radius:7px;font-size:.75rem;line-height:1.5;text-align:left;font-weight:600;background:color-mix(in oklab,var(--k) 18%,var(--surface));color:var(--ink)}.c-cal-month .cell.out .ev{opacity:.82}}
 .c-cal-month .open{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease-out)}.c-cal-month .open.up{grid-template-rows:1fr}
 .c-cal-month .open>div{min-height:0;overflow:hidden}
 .c-cal-month .sheet{margin:6px 2px 10px;padding:14px 14px 14px 18px;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:var(--well-edge)}
@@ -47,6 +47,7 @@ picture: green-1.webp, green-4.webp, sea-2.webp, green-3.webp, one for each seas
 .c-cal-month .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (forced-colors:active){.c-cal-month .cell[aria-current=date] b{border:2px solid Highlight}.c-cal-month .ev i{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-cal-month *{transition:none!important;animation:none!important}}
+.c-cal-month .art .now,.c-cal-month .ahead li{min-width:0;overflow-wrap:anywhere}
 </style>
 <div class="c-cal-month"><div class="all">
   <div class="art"><img src="pictures/green-1.webp" alt="A path between tall pines in mist"><img src="pictures/green-4.webp" alt="A single coneflower against soft green"><img src="pictures/sea-2.webp" alt="A wide pale beach"><img src="pictures/green-3.webp" alt="A track through a field to a lone tree in mist">

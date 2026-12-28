@@ -12,7 +12,7 @@ picture: your own, wide, one thing on each, with quiet space above it
 .c-nav-bag .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .c-nav-bag .near{transform:scale(1.5);transform-origin:28% 5%}
 .c-nav-bag .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.62),#0000 64%);opacity:0;transition:opacity .4s}.c-nav-bag.dim .view::after{opacity:1}
-.c-nav-bag .bar{position:absolute;z-index:3;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto;height:var(--row);overflow:clip;border-radius:min(var(--radius-control),38px);color:var(--ink);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transition:height .5s var(--spring)}
+.c-nav-bag .bar{position:absolute;z-index:3;inset:clamp(12px,2cqi,20px) clamp(12px,2cqi,20px) auto;height:var(--row);overflow:clip;border-radius:min(var(--radius-control),38px);color:var(--ink);background:linear-gradient(color-mix(in srgb,var(--ground) 45%,#0000),color-mix(in srgb,var(--ground) 45%,#0000)),var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);transition:height .5s var(--spring)}
 .c-nav-bag .bar.open{height:var(--h)}
 .c-nav-bag .top{display:flex;align-items:center;height:var(--row);padding:9px}
 .c-nav-bag button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}

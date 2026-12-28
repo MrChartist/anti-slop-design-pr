@@ -8,7 +8,7 @@ keys: Enter or the down arrow unfolds, arrows go from stop to stop, Enter takes 
 scene: a printed timetable on a pale blue table
 -->
 <style>
-.c-drop-accordion-paper{--ink:oklch(from var(--accent) .27 .07 256);--red:oklch(from var(--accent) .58 .2 30);--paper:oklch(from var(--accent) .965 .022 92);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:31rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(80% 90% at 74% -8%,oklch(from var(--accent) .95 .03 228),#0000 70%),linear-gradient(oklch(from var(--accent) .86 .065 232),oklch(from var(--accent) .76 .09 240));font-family:var(--font-body)}
+.c-drop-accordion-paper{--ink:oklch(from var(--accent) .27 .07 256);--red:oklch(from var(--accent) .555 .2 30);--paper:oklch(from var(--accent) .965 .022 92);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:31rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink);background:radial-gradient(80% 90% at 74% -8%,oklch(from var(--accent) .95 .03 228),#0000 70%),linear-gradient(oklch(from var(--accent) .86 .065 232),oklch(from var(--accent) .76 .09 240));font-family:var(--font-body)}
 .c-drop-accordion-paper .say{position:absolute;left:clamp(20px,5cqi,56px);bottom:clamp(24px,5cqi,52px);width:min(46cqi,27rem)}
 .c-drop-accordion-paper h2{margin:0;font:var(--display-weight) clamp(2.6rem,8.4cqi,5.6rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
 .c-drop-accordion-paper .say p{margin:1.1rem 0 0;max-width:32ch;font-size:1.125rem;font-weight:500;line-height:1.45;text-wrap:pretty}.c-drop-accordion-paper .say b{font-weight:650}
@@ -33,6 +33,7 @@ scene: a printed timetable on a pale blue table
 @container (max-width:44rem){.c-drop-accordion-paper .leaf{--h:49px;left:20px;right:20px;width:auto;top:22px}.c-drop-accordion-paper .say{left:20px;right:20px;width:auto;bottom:20px}.c-drop-accordion-paper h2{font-size:2.3rem}.c-drop-accordion-paper h2 br{display:none}.c-drop-accordion-paper .say p{margin-top:.4rem;max-width:none;font-size:1rem;line-height:1.35}}
 @media (forced-colors:active){.c-drop-accordion-paper .f{border:1px solid ButtonText}.c-drop-accordion-paper .o.is{outline:2px solid Highlight;outline-offset:-4px}}
 @media (prefers-reduced-motion:reduce){.c-drop-accordion-paper :is(path,circle,.cover svg){transition:none}}
+.c-drop-accordion-paper .say :is(h2,p){overflow-wrap:anywhere}
 </style>
 <section class="c-drop-accordion-paper" aria-label="Bus 14 to the coast">
   <div class="say" role="status"><h2></h2><p></p></div>

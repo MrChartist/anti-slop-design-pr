@@ -21,7 +21,7 @@ picture: one flower with quiet ground around it
 /* The strip has two halves of one drawing: what still holds, and what the hand has torn loose. */
 .c-card-seed .strip{all:unset;position:absolute;inset:-6px 0 auto;height:52px;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .c-card-seed .strip::after{content:none}
-.c-card-seed .strip i{position:absolute;inset:0;padding-top:6px;background:repeating-linear-gradient(90deg,rgb(0 0 0/.13) 0 1px,rgb(255 255 255/.5) 2px 3px,#0000 4px 5px) 0 6px/100% 13px no-repeat,linear-gradient(90deg,#0000 50%,rgb(0 0 0/.35) 0) 0 100%/9px 1.5px repeat-x,linear-gradient(oklch(from var(--accent) .67 .17 350),oklch(from var(--accent) .62 .18 350));background-clip:border-box,border-box,content-box;clip-path:inset(0 0 0 calc(var(--t)*100%))}
+.c-card-seed .strip i{position:absolute;inset:0;padding-top:6px;background:repeating-linear-gradient(90deg,rgb(0 0 0/.13) 0 1px,rgb(255 255 255/.5) 2px 3px,#0000 4px 5px) 0 6px/100% 13px no-repeat,linear-gradient(90deg,#0000 50%,rgb(0 0 0/.35) 0) 0 100%/9px 1.5px repeat-x,linear-gradient(oklch(from var(--accent) .57 .18 350),oklch(from var(--accent) .53 .19 350));background-clip:border-box,border-box,content-box;clip-path:inset(0 0 0 calc(var(--t)*100%))}
 .c-card-seed .strip i+i{clip-path:inset(0 calc(100% - var(--t)*100%) 0 0);transform-origin:calc(var(--t)*100%) 100%;rotate:calc(var(--t)*19deg);translate:0 calc(var(--t)*-9px);filter:brightness(1.06)}
 .c-card-seed .strip span{position:absolute;left:14px;top:23px;color:#fff;font-weight:600;font-size:.875rem;transition:opacity .2s}
 .c-card-seed.open .strip{opacity:0;translate:7rem -9rem;rotate:50deg;transition:opacity .4s .12s,translate .5s var(--ease-out),rotate .5s var(--ease-out);pointer-events:none}
@@ -35,7 +35,7 @@ picture: one flower with quiet ground around it
 .c-card-seed .year .sow::before{background:oklch(from var(--accent) .62 .18 350);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 2px 3px rgb(0 0 0/.16)}
 .c-card-seed .year .now::after{content:"";position:absolute;left:calc(var(--d)*100% - 1.5px);top:-6px;width:3px;height:26px;border-radius:2px;background:var(--ink)}
 .c-card-seed .facts{position:absolute;z-index:1;inset:auto clamp(16px,4cqi,44px) 1.9rem max(25rem,39cqi);height:12rem;margin:0;padding:0;list-style:none}
-.c-card-seed .facts li{position:absolute;left:calc(var(--l)*1%);top:var(--h);display:grid;gap:1px;padding:13px 19px 14px;border-radius:26px 30px 28px 32px;font-weight:500;font-size:.9375rem;line-height:1.25;white-space:nowrap;color:oklch(from var(--accent) .95 .025 80);background:radial-gradient(90% 70% at 40% 0,rgb(255 255 255/.24),#0000),oklch(from var(--accent) .34 .045 50);box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -5px 8px rgb(0 0 0/.3),0 2px 2px rgb(0 0 0/.3),0 12px 14px -7px oklch(from var(--ink) l c h/.6);rotate:var(--r);opacity:0;visibility:hidden}
+.c-card-seed .facts li{position:absolute;left:calc(var(--l)*1%);top:var(--h);display:grid;gap:1px;padding:13px 19px 14px;border-radius:26px 30px 28px 32px;font-weight:500;font-size:.9375rem;line-height:1.25;white-space:nowrap;color:oklch(from var(--accent) .95 .025 80);background:radial-gradient(90% 70% at 40% 0,rgb(255 255 255/.24),#0000),oklch(from var(--accent) .34 .045 50);box-shadow:inset 0 1px 1px rgb(255 255 255/.3),inset 0 -5px 8px rgb(0 0 0/.3),0 2px 2px rgb(0 0 0/.3),0 12px 14px -7px oklch(from var(--ink) l c h/.6);rotate:var(--r)}.c-card-seed.js .facts li{opacity:0;visibility:hidden}
 .c-card-seed .facts b{font:var(--display-weight) 1.5rem/1.05 var(--font-display);letter-spacing:var(--display-tracking)}
 .c-card-seed canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .c-card-seed .strip:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
@@ -57,7 +57,7 @@ picture: one flower with quiet ground around it
 </section>
 <script type="module">
 for (const s of document.querySelectorAll('.c-card-seed')) {
-  const $ = (q) => s.querySelector(q), strip = $('.strip'), back = $('.back'), say = $('p'), facts = [...s.querySelectorAll('.facts li')], cv = $('canvas'), x = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  s.classList.add('js'); const $ = (q) => s.querySelector(q), strip = $('.strip'), back = $('.back'), say = $('p'), facts = [...s.querySelectorAll('.facts li')], cv = $('canvas'), x = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const FROM = 1, TO = 3, now = new Date(), y = now.getFullYear(), m = now.getMonth(), DAY = 864e5, midnight = (a, b, c) => Math.round((Date.UTC(a, b, c) - Date.UTC(y, m, now.getDate())) / DAY), days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
   const month = (i, w = 'long') => new Date(2024, i, 1).toLocaleDateString('en-GB', { month: w });
   $('.year').innerHTML = Array.from({ length: 12 }, (_, i) => `<li class="${i >= FROM && i <= TO ? 'sow' : ''}${i === m ? ' now' : ''}" ${i === m ? `style="--d:${((now.getDate() - .5) / new Date(y, m + 1, 0).getDate()).toFixed(3)}" aria-current="date"` : ''}><span aria-hidden="true">${month(i, 'narrow')}</span><span style="position:absolute;clip-path:inset(50%)">${month(i)}${i >= FROM && i <= TO ? ', sow' : ''}</span></li>`).join('');

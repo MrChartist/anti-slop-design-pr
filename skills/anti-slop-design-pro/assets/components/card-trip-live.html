@@ -13,7 +13,7 @@ picture: four of your own, one a stage; the third should be wide, it runs past t
 .c-card-trip-live [data-at="1"]{--a:oklch(from var(--accent) .82 .1 225);--e:oklch(from var(--accent) .22 .07 250)}
 .c-card-trip-live [data-at="2"]{--a:oklch(from var(--accent) .32 .07 155);--e:oklch(from var(--accent) .95 .05 130)}
 .c-card-trip-live [data-at="3"]{--a:oklch(from var(--accent) .3 .06 30);--e:#fff}
-.c-card-trip-live .pic{position:absolute;overflow:hidden;z-index:-1;right:clamp(22px,4cqi,44px);top:clamp(22px,4cqi,44px);width:30%;height:42%;border-radius:calc(var(--r-l)*.8);corner-shape:var(--corner);transition:all .6s var(--ease-move)}
+.c-card-trip-live .pic{position:absolute;overflow:hidden;z-index:-1;right:clamp(22px,4cqi,44px);top:clamp(22px,4cqi,44px);width:min(60%,58rem);height:40%;border-radius:calc(var(--r-l)*.8);corner-shape:var(--corner);transition:all .6s var(--ease-move)}
 .c-card-trip-live [data-at="1"] .pic{right:0;top:0;width:100%;height:46%;border-radius:0}
 .c-card-trip-live [data-at="2"] .pic{right:clamp(22px,4cqi,44px);top:clamp(22px,4cqi,44px);width:58%;height:46%;border-radius:clamp(60px,9cqi,100px);corner-shape:round}
 .c-card-trip-live [data-at="3"] .pic{right:0;top:0;width:100%;height:100%;border-radius:0}
@@ -36,6 +36,7 @@ picture: four of your own, one a stage; the third should be wide, it runs past t
 @container (max-width:39.99rem){.c-card-trip-live .k{height:42rem}.c-card-trip-live .pic{width:56%;height:32%}.c-card-trip-live [data-at="1"] .pic{height:42%}.c-card-trip-live [data-at="2"] .pic{width:calc(100% - 44px);height:36%}.c-card-trip-live .say{grid-template-columns:1fr;bottom:158px;gap:14px}.c-card-trip-live .do{max-width:30ch;padding:0;min-height:5.2em}.c-card-trip-live h2{font-size:clamp(2.9rem,14.4cqi,4rem)}.c-card-trip-live .line{grid-template-columns:1fr}.c-card-trip-live button{grid-area:auto;margin-top:12px;min-height:46px}.c-card-trip-live .st span:nth-child(2){display:none}}
 @media (forced-colors:active){.c-card-trip-live .bar i{border:1px solid CanvasText}.c-card-trip-live .bar i::before,.c-card-trip-live .bar u{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-card-trip-live *,.c-card-trip-live *::after{transition:none!important;animation:none!important}}
+.c-card-trip-live h2{min-width:0;overflow-wrap:anywhere}
 </style>
 <section class="c-card-trip-live" aria-label="Your train to Norvik, a sample journey"><div class="k" data-at="0">
   <div class="pic"><img class="on" src="pictures/room-6.webp" alt="A desk by corner windows, the city in low sun outside"><img src="pictures/city-3.webp" alt="An empty station platform between tall buildings, the track running away"><img src="pictures/place-4.webp" alt="Fog lying between wooded hills, seen from the train"><img src="pictures/city-5.webp" alt="A cobbled lane between red brick houses"></div>

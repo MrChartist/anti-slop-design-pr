@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**1029 kinds of part in 31 groups.** Some are one part worn another way, so there are fewer files than lines. All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**952 kinds of part in 31 groups.** Some are one part worn another way, so there are fewer files than lines. All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -78,28 +78,25 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | B43 | Leather strap that shuts | open, shut | finished | `btn-stitch` |
 | B44 | Frozen window you wipe clear | frosted, clear | finished | `btn-ice` |
 | B45 | Lit studio key | off air, on air with running time | finished | `btn-switchboard` |
-| B46 | Spring plunger | pulled by strength, let go | finished | `btn-spring` |
-| B47 | Camera shutter with two stages | half down in focus, taken | finished | `btn-shutter` |
-| B48 | Bottle that fills | empty, filling, full | finished | `btn-liquid` |
-| B49 | Two halves that snap together | apart, joined | finished | `btn-magnetic-snap` |
-| B50 | Neon sign | off, lit | finished | `btn-neon` |
-| B51 | Warm tile in a glazed wall | cold, warming outward, warm | finished | `btn-ceramic` |
-| B52 | Soft cushion that leads breathing | rest, in, out | finished | `btn-cushion` |
-| B53 | Key that opens the door | locked, turning, open | finished | `btn-key-turn` |
-| B54 | Pull cord that lights a room | dark, pulled, lit | finished | `btn-chain` |
-| B55 | Rubber stamp | stamped, fresh copy | finished | `btn-stamp` |
-| B56 | Guarded switch with a countdown | covered, lifted, counting, called back | finished | `btn-rocket-flap` |
-| B57 | Three joined glass drops | player: at rest, playing, next place | finished | `btn-glass-row` |
-| B58 | Pill that grows into its form | pill, form, answer, change | finished | `btn-morph-panel` |
-| B59 | Buy button whose price rolls | three sizes, sent, taken back | finished | `btn-price-roll` |
-| B60 | Giant button of photograph | ask, coming, off the list | finished | `btn-photo-inside` |
-| B61 | Nine soft keys | press, hold one for its dial | finished | `btn-soft-pad` |
-| B62 | Glow that follows the finger | cold, lit, let go cold | finished | `btn-gradient-follow` |
-| B63 | Words that fill up | ready, filling, stopped, kept | finished | `btn-progress-text` |
-| B64 | Free hours in one row | pick, take, booked, given back | finished | `btn-split-hours` |
-| B65 | Hold to pay | waiting, too soon, paid | finished | `btn-tap-in` |
-| B66 | Arrow that brings the next page | at rest, reaching, next page, back | finished | `btn-long-arrow` |
-| B67 | Round button to bent glass bar | shut, open, slide to one | finished | `btn-stack-actions` |
+| B46 | Camera shutter with two stages | half down in focus, taken | finished | `btn-shutter` |
+| B47 | Bottle that fills | empty, filling, full | finished | `btn-liquid` |
+| B48 | Two halves that snap together | apart, joined | finished | `btn-magnetic-snap` |
+| B49 | Neon sign | off, lit | finished | `btn-neon` |
+| B50 | Warm tile in a glazed wall | cold, warming outward, warm | finished | `btn-ceramic` |
+| B51 | Soft cushion that leads breathing | rest, in, out | finished | `btn-cushion` |
+| B52 | Pull cord that lights a room | dark, pulled, lit | finished | `btn-chain` |
+| B53 | Rubber stamp | stamped, fresh copy | finished | `btn-stamp` |
+| B54 | Three joined glass drops | player: at rest, playing, next place | finished | `btn-glass-row` |
+| B55 | Pill that grows into its form | pill, form, answer, change | finished | `btn-morph-panel` |
+| B56 | Buy button whose price rolls | three sizes, sent, taken back | finished | `btn-price-roll` |
+| B57 | Giant button of photograph | ask, coming, off the list | finished | `btn-photo-inside` |
+| B58 | Nine soft keys | press, hold one for its dial | finished | `btn-soft-pad` |
+| B59 | Glow that follows the finger | cold, lit, let go cold | finished | `btn-gradient-follow` |
+| B60 | Words that fill up | ready, filling, stopped, kept | finished | `btn-progress-text` |
+| B61 | Free hours in one row | pick, take, booked, given back | finished | `btn-split-hours` |
+| B62 | Hold to pay | waiting, too soon, paid | finished | `btn-tap-in` |
+| B63 | Arrow that brings the next page | at rest, reaching, next page, back | finished | `btn-long-arrow` |
+| B64 | Round button to bent glass bar | shut, open, slide to one | finished | `btn-stack-actions` |
 
 ## C. Switches and small controls
 
@@ -116,35 +113,34 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | C9 | Light and dark switch |  | finished | `ctl-theme` |
 | C10 | Volume and brightness | thick phone-style bars | finished | `soft-set` |
 | C11 | Chips | choose, remove, add | finished | `status-chip` |
-| C12 | Lamp cord you draw down | off, lit, swings back | finished | `ctl-pull-cord` |
-| C13 | Brass bolt on a door | open, locked, half way | finished | `ctl-latch` |
-| C14 | Drop that lets go | plain, sweet, the neck stretches | finished | `ctl-rope-switch` |
-| C15 | Silver in a tilting tube | off, on | finished | `ctl-tilt-switch` |
-| C16 | Four faders on felt | rain, wind, sea, fire | finished | `ctl-fader-bank` |
-| C17 | Wheel sunk in the table | grams, runs on, sums follow | finished | `ctl-tuner` |
-| C18 | Soft stick, warm and bright | stays or springs back | finished | `ctl-joystick` |
-| C19 | Kitchen timer you wind | off, running, ringing | finished | `ctl-hourglass-time` |
-| C20 | Counting frame with beads | none to forty | finished | `ctl-beads` |
-| C21 | Stones piled one to five | five states, lean and sway | finished | `ctl-scale-stones` |
-| C22 | Face on a slider | seven words, awful to wonderful | finished | `ctl-mood` |
-| C23 | Price flags on a hill | two handles, true count | finished | `ctl-range-two` |
-| C24 | List ticked in ink | ticked, rubbed out, all done | finished | `ctl-ink-check` |
-| C25 | Water drop in a tray of choices | dry, mist, shower, soak | finished | `ctl-seg-water` |
-| C26 | Oak ring thermostat | wanted and now, heating, cooling | finished | `ctl-temp` |
-| C27 | Slats and stripes of sun | shut to full sun | finished | `ctl-blinds` |
-| C28 | Black pill that grows | timer, music, call, two at once | finished | `ctl-island` |
-| C29 | Glass panel of phone controls | light, sound, switches, quiet | finished | `ctl-control-center` |
-| C30 | Colour on a soft field | drag, keys, live contrast | finished | `ctl-color-field` |
-| C31 | Zoom steps to a wheel | .5 1 2 5, fine wheel | finished | `ctl-zoom-ring` |
-| C32 | Choice under stretching glass | night, week, month | finished | `ctl-segment-liquid` |
-| C33 | Large number, two soft discs | press, hold, pull, limit | finished | `ctl-stepper-soft` |
-| C34 | Exposure ruler on the picture | darker, zero, lighter, compare | finished | `ctl-range-photo` |
-| C35 | Seven switches, seven builds | glass, soft, bolt, three-way, sky, word, sentence | finished | `ctl-switch-set` |
-| C36 | Trim a clip | two handles, play the kept part | finished | `ctl-timeline-trim` |
-| C37 | Two geared wheels under one lens | flicked, by keys, together | finished | `ctl-glass-dial-list` |
-| C38 | Soft range, middle moves whole | each end, the middle | finished | `ctl-range-soft` |
-| C39 | Hold through four steps | held, stopped half-way, undone | finished | `ctl-hold-steps` |
-| C40 | Lens shows the look before you take it | dragged, pressed, by keys | finished | `ctl-segment-photo` |
+| C12 | Brass bolt on a door | open, locked, half way | finished | `ctl-latch` |
+| C13 | Drop that lets go | plain, sweet, the neck stretches | finished | `ctl-rope-switch` |
+| C14 | Silver in a tilting tube | off, on | finished | `ctl-tilt-switch` |
+| C15 | Four faders on felt | rain, wind, sea, fire | finished | `ctl-fader-bank` |
+| C16 | Wheel sunk in the table | grams, runs on, sums follow | finished | `ctl-tuner` |
+| C17 | Soft stick, warm and bright | stays or springs back | finished | `ctl-joystick` |
+| C18 | Kitchen timer you wind | off, running, ringing | finished | `ctl-hourglass-time` |
+| C19 | Counting frame with beads | none to forty | finished | `ctl-beads` |
+| C20 | Stones piled one to five | five states, lean and sway | finished | `ctl-scale-stones` |
+| C21 | Face on a slider | seven words, awful to wonderful | finished | `ctl-mood` |
+| C22 | Price flags on a hill | two handles, true count | finished | `ctl-range-two` |
+| C23 | List ticked in ink | ticked, rubbed out, all done | finished | `ctl-ink-check` |
+| C24 | Water drop in a tray of choices | dry, mist, shower, soak | finished | `ctl-seg-water` |
+| C25 | Oak ring thermostat | wanted and now, heating, cooling | finished | `ctl-temp` |
+| C26 | Slats and stripes of sun | shut to full sun | finished | `ctl-blinds` |
+| C27 | Black pill that grows | timer, music, call, two at once | finished | `ctl-island` |
+| C28 | Glass panel of phone controls | light, sound, switches, quiet | finished | `ctl-control-center` |
+| C29 | Colour on a soft field | drag, keys, live contrast | finished | `ctl-color-field` |
+| C30 | Zoom steps to a wheel | .5 1 2 5, fine wheel | finished | `ctl-zoom-ring` |
+| C31 | Choice under stretching glass | night, week, month | finished | `ctl-segment-liquid` |
+| C32 | Large number, two soft discs | press, hold, pull, limit | finished | `ctl-stepper-soft` |
+| C33 | Exposure ruler on the picture | darker, zero, lighter, compare | finished | `ctl-range-photo` |
+| C34 | Seven switches, seven builds | glass, soft, bolt, three-way, sky, word, sentence | finished | `ctl-switch-set` |
+| C35 | Trim a clip | two handles, play the kept part | finished | `ctl-timeline-trim` |
+| C36 | Two geared wheels under one lens | flicked, by keys, together | finished | `ctl-glass-dial-list` |
+| C37 | Soft range, middle moves whole | each end, the middle | finished | `ctl-range-soft` |
+| C38 | Hold through four steps | held, stopped half-way, undone | finished | `ctl-hold-steps` |
+| C39 | Lens shows the look before you take it | dragged, pressed, by keys | finished | `ctl-segment-photo` |
 
 ## D. Navbars for the web
 
@@ -171,45 +167,43 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | D19 | Icon rail with a second panel | mail, calendar, files; folds away | finished | `nav-twin` |
 | D20 | Lamp on a rail | runs, swings, lights the wall | finished | `nav-lamp` |
 | D21 | Bar that shows its letters | hold a key, press the letter | finished | `nav-letters` |
-| D22 | Newspaper bar | headlines that roll, stop and step | finished | `nav-news` |
-| D23 | Whole page in small down the side | drag the frame, press a part | finished | `nav-map` |
-| D24 | Shop bar that knows if it is open | open, shut, the week unfolded | finished | `nav-shop-hours` |
-| D25 | Bar that unfolds into cards | three, one after another | finished | `nav-cards` |
-| D26 | Glass lens over the words | press or drag, really enlarges | finished | `nav-lens` |
-| D27 | Radio bar with the player inside | playing, paused | finished | `nav-radio` |
-| D28 | Bar with a wave for an edge | the swell follows the pointer | finished | `nav-tide` |
-| D29 | Two islands that join | apart, one bar, at the bottom on a phone | finished | `nav-split` |
-| D30 | Bottom bar that grows up | shut, open with picture tiles | finished | `nav-bottom` |
-| D31 | Four words in four corners | each grows out of its own corner | finished | `nav-corners` |
-| D32 | Upright bar like a lift | press or drag the marker | finished | `nav-edge` |
-| D33 | Folder tabs in colours | the page takes the colour | finished | `nav-folder` |
-| D34 | Island that tells you things | timer, parcel, files going up | finished | `nav-island` |
-| D35 | Print that peeks out | follows the pointer, swaps | finished | `nav-peek` |
-| D36 | Name that becomes the logo | full width, settled in the bar | finished | `nav-name` |
-| D37 | Chapters that fill with ink | outline, part read, read | finished | `nav-chapters` |
-| D38 | Path of switchers | search, tick, nothing found | finished | `nav-crumbs` |
-| D39 | Tray of drawing tools | hand, pen, note, shape, colour, zoom | finished | `nav-tools` |
-| D40 | Bar that is also the bag | shut, open with total, empty | finished | `nav-bag` |
-| D41 | Drop of water as the marker | runs, stretches, snaps, dragged | finished | `nav-drop` |
-| D42 | Four words that fill with pictures | words, then the bar | finished | `nav-picture-words` |
-| D43 | Slim bar that wipes the screen | the cut follows the hand | finished | `nav-stage` |
-| D44 | Type or say what you want | shut, results with preview, done | finished | `nav-command` |
-| D45 | Glass bar that takes the colour below | ink cut at the edge, thick, thin | finished | `nav-tint` |
-| D46 | Greeting that changes language | six languages, bar mirrored for Arabic | finished | `nav-hello` |
-| D47 | Two halves with the bar as seam | middle, stay open, eat open | finished | `nav-two-doors` |
-| D48 | Pages as tall columns | five, one open; rows on a phone | finished | `nav-columns` |
-| D49 | Pull back to see every page | in a page, all pages, travelling | finished | `nav-overview` |
-| D50 | Product bar that slides in | four glazes, chapters, in the bag | finished | `nav-buy-bar` |
-| D51 | Checkout that is the bar | bag, address, pay, done | finished | `nav-steps` |
-| D52 | Beads for either thumb | right, left, reordered by use | finished | `nav-either-hand` |
-| D53 | The week as the bar | today, other days, light and hours | finished | `nav-week` |
-| D54 | Line of words that swells | rest, under the hand, chosen | finished | `nav-whisper` |
-| D55 | Glass drops that become a bar | drops, one bar, on scroll | finished | `nav-liquid-merge` |
-| D56 | Bar that turns into a sentence | words, choice, back | finished | `nav-context-words` |
-| D57 | Menu with a clear slit | shut, open, picture by place | finished | `nav-photo-preview` |
-| D58 | Side rail that swells | near, chosen, keys | finished | `nav-side-rail-soft` |
-| D59 | Bar that keeps your order | asked, unfinished, done | finished | `nav-split-task` |
-| D60 | Bar that shrinks to a lens | top, reading, opened again | finished | `nav-reading-lens` |
+| D22 | Whole page in small down the side | drag the frame, press a part | finished | `nav-map` |
+| D23 | Shop bar that knows if it is open | open, shut, the week unfolded | finished | `nav-shop-hours` |
+| D24 | Bar that unfolds into cards | three, one after another | finished | `nav-cards` |
+| D25 | Glass lens over the words | press or drag, really enlarges | finished | `nav-lens` |
+| D26 | Radio bar with the player inside | playing, paused | finished | `nav-radio` |
+| D27 | Bar with a wave for an edge | the swell follows the pointer | finished | `nav-tide` |
+| D28 | Two islands that join | apart, one bar, at the bottom on a phone | finished | `nav-split` |
+| D29 | Bottom bar that grows up | shut, open with picture tiles | finished | `nav-bottom` |
+| D30 | Four words in four corners | each grows out of its own corner | finished | `nav-corners` |
+| D31 | Upright bar like a lift | press or drag the marker | finished | `nav-edge` |
+| D32 | Island that tells you things | timer, parcel, files going up | finished | `nav-island` |
+| D33 | Print that peeks out | follows the pointer, swaps | finished | `nav-peek` |
+| D34 | Name that becomes the logo | full width, settled in the bar | finished | `nav-name` |
+| D35 | Chapters that fill with ink | outline, part read, read | finished | `nav-chapters` |
+| D36 | Path of switchers | search, tick, nothing found | finished | `nav-crumbs` |
+| D37 | Tray of drawing tools | hand, pen, note, shape, colour, zoom | finished | `nav-tools` |
+| D38 | Bar that is also the bag | shut, open with total, empty | finished | `nav-bag` |
+| D39 | Drop of water as the marker | runs, stretches, snaps, dragged | finished | `nav-drop` |
+| D40 | Four words that fill with pictures | words, then the bar | finished | `nav-picture-words` |
+| D41 | Slim bar that wipes the screen | the cut follows the hand | finished | `nav-stage` |
+| D42 | Type or say what you want | shut, results with preview, done | finished | `nav-command` |
+| D43 | Glass bar that takes the colour below | ink cut at the edge, thick, thin | finished | `nav-tint` |
+| D44 | Greeting that changes language | six languages, bar mirrored for Arabic | finished | `nav-hello` |
+| D45 | Two halves with the bar as seam | middle, stay open, eat open | finished | `nav-two-doors` |
+| D46 | Pages as tall columns | five, one open; rows on a phone | finished | `nav-columns` |
+| D47 | Pull back to see every page | in a page, all pages, travelling | finished | `nav-overview` |
+| D48 | Product bar that slides in | four glazes, chapters, in the bag | finished | `nav-buy-bar` |
+| D49 | Checkout that is the bar | bag, address, pay, done | finished | `nav-steps` |
+| D50 | Beads for either thumb | right, left, reordered by use | finished | `nav-either-hand` |
+| D51 | The week as the bar | today, other days, light and hours | finished | `nav-week` |
+| D52 | Line of words that swells | rest, under the hand, chosen | finished | `nav-whisper` |
+| D53 | Glass drops that become a bar | drops, one bar, on scroll | finished | `nav-liquid-merge` |
+| D54 | Bar that turns into a sentence | words, choice, back | finished | `nav-context-words` |
+| D55 | Menu with a clear slit | shut, open, picture by place | finished | `nav-photo-preview` |
+| D56 | Side rail that swells | near, chosen, keys | finished | `nav-side-rail-soft` |
+| D57 | Bar that keeps your order | asked, unfinished, done | finished | `nav-split-task` |
+| D58 | Bar that shrinks to a lens | top, reading, opened again | finished | `nav-reading-lens` |
 
 ## E. Navbars for the phone
 
@@ -263,19 +257,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | F13 | Edge that says there is more |  | finished | `way-more` |
 | F14 | Skip to content |  | finished | `way-skip` |
 | F15 | Command search | everything from the keyboard | finished | `command-palette` |
-| F16 | Thread sewn as you read | chalk, sewn, knotted | finished | `way-thread` |
-| F17 | Lift beside the floors | five floors, riding, arrived | finished | `way-elevator` |
-| F18 | Film strip through the gate | eight frames, pulled, pressed | finished | `way-film` |
-| F19 | Compass to what is unseen | pointing, walking, all seen | finished | `way-compass` |
-| F20 | Lamp over stepping stones | six pages, standing, in the air | finished | `way-river` |
-| F21 | Two books out of the shelf | before, next, first and last | finished | `way-books` |
-| F22 | Cards in a tin | standing, half pulled, fallen | finished | `way-peek-tabs` |
-| F23 | Letters that swell at the edge | resting, sliding | finished | `way-glass-index` |
-| F24 | Pictures in glass bars | running, held, stopped | finished | `way-story-taps` |
-| F25 | Table of pictures with a map | dragged, jumped, marked | finished | `way-minimap` |
-| F26 | Titles that melt together | still, melting, last | finished | `way-section-melt` |
-| F27 | Photographs in depth, named dots | dragged, by name | finished | `way-carousel-depth` |
-| F28 | Next page as one huge word | reading, coming, back | finished | `way-pager-word` |
+| F16 | Lift beside the floors | five floors, riding, arrived | finished | `way-elevator` |
+| F17 | Compass to what is unseen | pointing, walking, all seen | finished | `way-compass` |
+| F18 | Two books out of the shelf | before, next, first and last | finished | `way-books` |
+| F19 | Cards in a tin | standing, half pulled, fallen | finished | `way-peek-tabs` |
+| F20 | Letters that swell at the edge | resting, sliding | finished | `way-glass-index` |
+| F21 | Pictures in glass bars | running, held, stopped | finished | `way-story-taps` |
+| F22 | Table of pictures with a map | dragged, jumped, marked | finished | `way-minimap` |
+| F23 | Titles that melt together | still, melting, last | finished | `way-section-melt` |
+| F24 | Photographs in depth, named dots | dragged, by name | finished | `way-carousel-depth` |
+| F25 | Next page as one huge word | reading, coming, back | finished | `way-pager-word` |
 
 ## G. Dropdowns and floating things
 
@@ -351,36 +342,32 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | H26 | Record shelf that turns | ten sleeves, one out at a time | finished | `hero-spine` |
 | H27 | From flower to planet | four pictures, one inside the last | finished | `hero-scale` |
 | H28 | One jug, all day | light from morning to evening | finished | `hero-shadowplay` |
-| H29 | Unfold a weekend | five folded squares, one open | finished | `hero-paper` |
-| H30 | Thick letters among things | turned by hand | finished | `hero-type-room` |
-| H31 | Drawn map, three dives | the map, or one of three photographs | finished | `hero-map-dive` |
-| H32 | Pull the sun down | noon, dusk, moon | finished | `hero-night-day` |
-| H33 | Two pictures, one cloth | dunes, surf or cloud woven in | finished | `hero-loom` |
-| H34 | Fruit, taken apart | on the plate, pulled, laid out | finished | `hero-kitchen` |
-| H35 | Steps that add up | five steps, the price so far | finished | `hero-stairs` |
-| H36 | Heavy glass on a word | pushed or thrown | finished | `hero-lens-word` |
-| H37 | Words around a head | running, held, thrown | finished | `hero-ticker-depth` |
-| H38 | Word in thick clear glass | over a moving photograph, light follows the pointer, pause | finished | `hero-glass-letters` |
-| H39 | The sky of this hour | day, dusk, night, one sentence, pause | finished | `hero-calm` |
-| H40 | Glass cards in a slow ring | six small apps that work, one comes forward | finished | `hero-orbit-cards` |
-| H41 | Product put together as you scroll | six layers, steps, finished with its price | finished | `hero-scroll-build` |
-| H42 | Colour that floods the screen | five colours, headline and button too | finished | `hero-colour-ways` |
-| H43 | Letters split by a view | shut, pulled by hand, open | finished | `hero-split-type` |
-| H44 | City at night that shows the way | ask, lit route, unknown place, pause | finished | `hero-live-map` |
-| H45 | Front page you ask | suggestions, answer with picture, not known | finished | `hero-chat-first` |
-| H46 | Glass bubbles with things inside | push, throw, open one, pause | finished | `hero-bubbles` |
-| H47 | Line of type along a ridge | follows the pointer, dragged, four days | finished | `hero-horizon-line` |
-| H48 | Pages that pile up | five colours, glass counter | finished | `hero-stack-scroll` |
-| H49 | Wave you can pluck and hear | moved by pointer or keys, sound after a press | finished | `hero-sound-wave` |
-| H50 | Photographs that rearrange themselves | wall, one, loose | finished | `hero-mosaic` |
-| H51 | Magazine cover you can read and turn | three issues, stories in glass | finished | `hero-magazine` |
-| H52 | Place through one day | dawn, noon, evening, night | finished | `hero-slider-time` |
-| H53 | Glass ticket over the place | day, people, torn off, changed | finished | `hero-glass-ticket` |
-| H54 | Your own word cut clear in frosted glass | typed, picture held still, kept | finished | `hero-word-window` |
-| H55 | Two pictures, hold the one you want | hold, keys, even again | finished | `hero-split-hold` |
-| H56 | One object that turns in soft light | pointer, drag, keys, without WebGL | finished | `hero-product-soft` |
-| H57 | Map that answers how far it is | five places, anywhere, over the bridge | finished | `hero-map-start` |
-| H58 | Raised paper letters, the light follows | pointer, at rest | finished | `hero-quiet-type` |
+| H29 | Thick letters among things | turned by hand | finished | `hero-type-room` |
+| H30 | Drawn map, three dives | the map, or one of three photographs | finished | `hero-map-dive` |
+| H31 | Pull the sun down | noon, dusk, moon | finished | `hero-night-day` |
+| H32 | Fruit, taken apart | on the plate, pulled, laid out | finished | `hero-kitchen` |
+| H33 | Heavy glass on a word | pushed or thrown | finished | `hero-lens-word` |
+| H34 | Words around a head | running, held, thrown | finished | `hero-ticker-depth` |
+| H35 | Word in thick clear glass | over a moving photograph, light follows the pointer, pause | finished | `hero-glass-letters` |
+| H36 | The sky of this hour | day, dusk, night, one sentence, pause | finished | `hero-calm` |
+| H37 | Glass cards in a slow ring | six small apps that work, one comes forward | finished | `hero-orbit-cards` |
+| H38 | Product put together as you scroll | six layers, steps, finished with its price | finished | `hero-scroll-build` |
+| H39 | Colour that floods the screen | five colours, headline and button too | finished | `hero-colour-ways` |
+| H40 | Letters split by a view | shut, pulled by hand, open | finished | `hero-split-type` |
+| H41 | City at night that shows the way | ask, lit route, unknown place, pause | finished | `hero-live-map` |
+| H42 | Front page you ask | suggestions, answer with picture, not known | finished | `hero-chat-first` |
+| H43 | Glass bubbles with things inside | push, throw, open one, pause | finished | `hero-bubbles` |
+| H44 | Line of type along a ridge | follows the pointer, dragged, four days | finished | `hero-horizon-line` |
+| H45 | Pages that pile up | five colours, glass counter | finished | `hero-stack-scroll` |
+| H46 | Wave you can pluck and hear | moved by pointer or keys, sound after a press | finished | `hero-sound-wave` |
+| H47 | Photographs that rearrange themselves | wall, one, loose | finished | `hero-mosaic` |
+| H48 | Magazine cover you can read and turn | three issues, stories in glass | finished | `hero-magazine` |
+| H49 | Place through one day | dawn, noon, evening, night | finished | `hero-slider-time` |
+| H50 | Glass ticket over the place | day, people, torn off, changed | finished | `hero-glass-ticket` |
+| H51 | Your own word cut clear in frosted glass | typed, picture held still, kept | finished | `hero-word-window` |
+| H52 | Two pictures, hold the one you want | hold, keys, even again | finished | `hero-split-hold` |
+| H53 | One object that turns in soft light | pointer, drag, keys, without WebGL | finished | `hero-product-soft` |
+| H54 | Raised paper letters, the light follows | pointer, at rest | finished | `hero-quiet-type` |
 
 ## AE. Headers
 
@@ -399,15 +386,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AE11 | Pictures that trade places | the pressed one grows into the big one | finished | `head-place` |
 | AE12 | Dashboard that says it in words | today, week, month | finished | `head-dash` |
 | AE13 | Film with letters across it | slow drift, play at full size | finished | `head-film` |
-| AE14 | Index as the header | the row you point at swells | finished | `head-index` |
-| AE15 | Stack of prints beside the title | swipe, press, arrows | finished | `head-stack` |
-| AE16 | Article with a strip of glass | time to read, listen, slim bar with progress | finished | `head-article-glass` |
-| AE17 | One photograph, work and face | cover folds, name goes into the bar | finished | `head-person` |
-| AE18 | Huge word behind a rolling product | four glass pills, drag, colour follows | finished | `head-category` |
-| AE19 | Title you go on typing in | count, narrower words, nothing found | finished | `head-search-results` |
-| AE20 | Date as large as the sky | true days to go, falling stars, slim bar | finished | `head-event` |
-| AE21 | Five photographs that make room | spread, gathered into the bar | finished | `head-collection` |
-| AE22 | Large title that goes into the bar | search slides out, melting edge, switches | finished | `head-settings` |
+| AE14 | Stack of prints beside the title | swipe, press, arrows | finished | `head-stack` |
+| AE15 | Article with a strip of glass | time to read, listen, slim bar with progress | finished | `head-article-glass` |
+| AE16 | One photograph, work and face | cover folds, name goes into the bar | finished | `head-person` |
+| AE17 | Huge word behind a rolling product | four glass pills, drag, colour follows | finished | `head-category` |
+| AE18 | Title you go on typing in | count, narrower words, nothing found | finished | `head-search-results` |
+| AE19 | Date as large as the sky | true days to go, falling stars, slim bar | finished | `head-event` |
+| AE20 | Five photographs that make room | spread, gathered into the bar | finished | `head-collection` |
+| AE21 | Large title that goes into the bar | search slides out, melting edge, switches | finished | `head-settings` |
 
 ## I. Call-to-action parts
 
@@ -432,23 +418,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | I17 | Tear-off calendar | next free day, kept, given back | finished | `ask-calendar` |
 | I18 | Pay what you can, on a scale | part, exact, more, a second seat | finished | `ask-slider-price` |
 | I19 | Sign on the dotted line | drawn or typed, stamped, torn up | finished | `ask-sign` |
-| I20 | Plant a bulb | hold to plant, reminder, taken out | finished | `ask-plant` |
-| I21 | Balloon up to your offer | three heights, by drag or keys | finished | `ask-ladder` |
-| I22 | Gift that paints the page | four sums or drag the edge | finished | `ask-half-page` |
-| I23 | Suitcase packed with three things | packing, shut, sent | finished | `ask-suitcase` |
-| I24 | Radio tuned to your reason | four stations, static, writing | finished | `ask-radio-dial` |
-| I25 | One free chair in the circle | free, seated, heads turn | finished | `ask-chair-circle` |
-| I26 | Write, stamp and post a card | three pictures, stamped, posted | finished | `ask-postcard` |
-| I27 | Countdown to the last train | days, last hour, ended | finished | `ask-last-train` |
-| I28 | Look through the glass | picture, reeded glass that clears | finished | `ask-glass-window` |
-| I29 | One big word | soft relief, no picture | finished | `ask-one-word` |
-| I30 | Slide through the day | picture, slider, price by the hour | finished | `ask-slide-day` |
-| I31 | Dial for how many | cut-out jugs, dial, price | finished | `ask-price-dial` |
-| I32 | Try it right here | picture, light tool, sliders | finished | `ask-try-it` |
-| I33 | Over or under | two pictures, one waterline | finished | `ask-two-paths` |
-| I34 | Pick a free light | night picture, places to choose | finished | `ask-spots` |
-| I35 | Letter with words to change | type, small lists | finished | `ask-letter-short` |
-| I36 | Asks once at the end | picture, email, takes no for an answer | finished | `ask-quiet-foot` |
+| I20 | Balloon up to your offer | three heights, by drag or keys | finished | `ask-ladder` |
+| I21 | Gift that paints the page | four sums or drag the edge | finished | `ask-half-page` |
+| I22 | Radio tuned to your reason | four stations, static, writing | finished | `ask-radio-dial` |
+| I23 | Write, stamp and post a card | three pictures, stamped, posted | finished | `ask-postcard` |
+| I24 | Countdown to the last train | days, last hour, ended | finished | `ask-last-train` |
+| I25 | Look through the glass | picture, reeded glass that clears | finished | `ask-glass-window` |
+| I26 | One big word | soft relief, no picture | finished | `ask-one-word` |
+| I27 | Slide through the day | picture, slider, price by the hour | finished | `ask-slide-day` |
+| I28 | Dial for how many | cut-out jugs, dial, price | finished | `ask-price-dial` |
+| I29 | Try it right here | picture, light tool, sliders | finished | `ask-try-it` |
+| I30 | Over or under | two pictures, one waterline | finished | `ask-two-paths` |
+| I31 | Pick a free light | night picture, places to choose | finished | `ask-spots` |
+| I32 | Letter with words to change | type, small lists | finished | `ask-letter-short` |
+| I33 | Asks once at the end | picture, email, takes no for an answer | finished | `ask-quiet-foot` |
 
 ## J. Feature parts
 
@@ -471,25 +454,21 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | J15 | Plate that sees through walls | timber, pipe or cable under it | finished | `feature-xray` |
 | J16 | Dial that quiets a street | waves lie down | finished | `feature-noise` |
 | J17 | Week of road a battery lights | three strengths, minutes a day | finished | `feature-battery` |
-| J18 | Balance with things you know | too light, level, too heavy | finished | `feature-weight` |
-| J19 | Lamp pulled down into the sea | depth, pressure, daylight | finished | `feature-water` |
-| J20 | Coat rolled back by cloth | three rolls, open and shut | finished | `feature-layers-cloth` |
-| J21 | Shutter held to let night in | too dark, right, too bright | finished | `feature-night-camera` |
-| J22 | Wall slid until the sofa fits | to spare or too wide | finished | `feature-room-fit` |
-| J23 | List two hands fill together | free, yours, being written | finished | `feature-shared` |
-| J24 | Undo by rowing upstream | draw, row back, go on | finished | `feature-undo-river` |
-| J25 | Menu translated under a glass | by drag or keys | finished | `feature-translate` |
-| J26 | Three ways to open a file, timed | waiting, running, timed | finished | `feature-speed` |
-| J27 | Radio you mend yourself | screws, lid, battery, mended | finished | `feature-repair` |
-| J28 | Words that light as you scroll | one sentence, pictures in the line | finished | `feature-words-light` |
-| J29 | Three panes you push through | drag, button or slider, warm to cold | finished | `feature-glass-stack` |
-| J30 | Shelf where things are tried on | shoe, chair, camera, mug | finished | `feature-shelf` |
-| J31 | From loud to quiet | decibel slider, road to lake | finished | `feature-sound-hush` |
-| J32 | True size on your screen | beside card, coin, battery, thumb | finished | `feature-size-hand` |
-| J33 | One photograph, four ways | portrait, night, wide, close | finished | `feature-camera-modes` |
-| J34 | Frost over what stays private | eight panes, only what is needed | finished | `feature-privacy-glass` |
-| J35 | Ask a word on the page | marked words, glass note, kept | finished | `feature-ask-page` |
-| J36 | Paint the wall | eight colours, morning, noon, lamp | finished | `feature-colour-room` |
+| J18 | Lamp pulled down into the sea | depth, pressure, daylight | finished | `feature-water` |
+| J19 | Shutter held to let night in | too dark, right, too bright | finished | `feature-night-camera` |
+| J20 | Wall slid until the sofa fits | to spare or too wide | finished | `feature-room-fit` |
+| J21 | List two hands fill together | free, yours, being written | finished | `feature-shared` |
+| J22 | Menu translated under a glass | by drag or keys | finished | `feature-translate` |
+| J23 | Radio you mend yourself | screws, lid, battery, mended | finished | `feature-repair` |
+| J24 | Words that light as you scroll | one sentence, pictures in the line | finished | `feature-words-light` |
+| J25 | Three panes you push through | drag, button or slider, warm to cold | finished | `feature-glass-stack` |
+| J26 | Shelf where things are tried on | shoe, chair, camera, mug | finished | `feature-shelf` |
+| J27 | From loud to quiet | decibel slider, road to lake | finished | `feature-sound-hush` |
+| J28 | True size on your screen | beside card, coin, battery, thumb | finished | `feature-size-hand` |
+| J29 | One photograph, four ways | portrait, night, wide, close | finished | `feature-camera-modes` |
+| J30 | Frost over what stays private | eight panes, only what is needed | finished | `feature-privacy-glass` |
+| J31 | Ask a word on the page | marked words, glass note, kept | finished | `feature-ask-page` |
+| J32 | Paint the wall | eight colours, morning, noon, lamp | finished | `feature-colour-room` |
 
 ## K. Cards
 
@@ -515,40 +494,37 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | K18 | Seed packet that tears open | shut, torn, days until sowing | finished | `card-seed` |
 | K19 | Boarding card on glass | minutes to boarding, lifted code | finished | `card-boarding` |
 | K20 | Wooden box of recipe cards | six cards, tabs, a flick | finished | `card-recipe` |
-| K21 | Tomorrow as a paper stage | sun dragged through the day | finished | `card-weather` |
-| K22 | Plant that wilts by the clock | dry, watered, full | finished | `card-pet` |
-| K23 | Fan of paint cards | the wall takes the one pulled out | finished | `card-swatch` |
-| K24 | Words pressed into thick paper | light follows, corner folds | finished | `card-letterpress` |
-| K25 | Bust under a lamp you carry | light from left to right, plate turns | finished | `card-museum` |
-| K26 | Parcel unwrapped day by day | posted, on the road, open | finished | `card-parcel` |
-| K27 | Gift card with a dial | amount, signed, in its sleeve | finished | `card-gift` |
-| K28 | Paper ridge with a flag | distance, height, four views | finished | `card-trail` |
-| K29 | Hello from a new neighbour | face made from the name, two questions | finished | `card-chat-guest` |
-| K30 | Five cards for one day | in the hand, on the table, day full | finished | `card-hand` |
-| K31 | Clear glass card you carry | in the shade, on the edge, in the sun | finished | `card-clear` |
-| K32 | Card that breathes with you | rest, in, out, counts your breaths | finished | `card-breath` |
-| K33 | Playing card with four covers | turn, play, stop, move in the tune | finished | `card-now-playing` |
-| K34 | Flight, live | large, small pill, look ahead along the way | finished | `card-flight-live` |
-| K35 | Weather over a real field | 24 hours, sun, rain, dusk, night | finished | `card-weather-glass` |
-| K36 | Row of pictures that open | open, closed, place kept | finished | `card-expand-row` |
-| K37 | Cards to keep or pass | keep, pass, look closer, take back, the end | finished | `card-swipe` |
-| K38 | Three rings that unroll | today, one more, the week as lines | finished | `card-ring` |
-| K39 | Room priced by the night | nights stroked, nights taken, asked for | finished | `card-room` |
-| K40 | Messages in piles | piled, fanned out, cleared, brought back | finished | `card-message-stack` |
-| K41 | One enormous figure | three figures, one pushes the next | finished | `card-spec` |
-| K42 | Invitation that lights the lamps | dark, coming, taken back | finished | `card-invite` |
-| K43 | Note that finds its place | writing, four colours, pinned, kept | finished | `card-note` |
-| K44 | Place on a deep map | card up, card down, map dragged, open or shut | finished | `card-map-place` |
-| K45 | Code with numbers you turn | CSS, JS, JSON, dark, light, copied | finished | `card-code` |
-| K46 | Raw and finished, one photograph | glass rod, five settings on or off | finished | `card-before-after` |
-| K47 | Glass pane that tips up | shut, tipped up, by hand | finished | `card-glass-peel` |
-| K48 | Weather coloured by the hour | now, any hour, by slider | finished | `card-weather-now` |
-| K49 | Journey that knows its stage | before, on the way, there | finished | `card-trip-live` |
-| K50 | Five glass cards to pull | in the pile, pulled out, back | finished | `card-stack-wallet` |
-| K51 | Photo story in three depths | glance, open, full story | finished | `card-photo-story` |
-| K52 | Room by part of day | morning, evening, night, booked | finished | `card-room-pick` |
-| K53 | Recipe for one to sixteen | fewer, more, amounts follow | finished | `card-recipe-scale` |
-| K54 | Hold one side to compare | hold, let go, keys | finished | `card-compare-hold` |
+| K21 | Fan of paint cards | the wall takes the one pulled out | finished | `card-swatch` |
+| K22 | Words pressed into thick paper | light follows, corner folds | finished | `card-letterpress` |
+| K23 | Bust under a lamp you carry | light from left to right, plate turns | finished | `card-museum` |
+| K24 | Parcel unwrapped day by day | posted, on the road, open | finished | `card-parcel` |
+| K25 | Gift card with a dial | amount, signed, in its sleeve | finished | `card-gift` |
+| K26 | Paper ridge with a flag | distance, height, four views | finished | `card-trail` |
+| K27 | Hello from a new neighbour | face made from the name, two questions | finished | `card-chat-guest` |
+| K28 | Clear glass card you carry | in the shade, on the edge, in the sun | finished | `card-clear` |
+| K29 | Card that breathes with you | rest, in, out, counts your breaths | finished | `card-breath` |
+| K30 | Playing card with four covers | turn, play, stop, move in the tune | finished | `card-now-playing` |
+| K31 | Flight, live | large, small pill, look ahead along the way | finished | `card-flight-live` |
+| K32 | Weather over a real field | 24 hours, sun, rain, dusk, night | finished | `card-weather-glass` |
+| K33 | Row of pictures that open | open, closed, place kept | finished | `card-expand-row` |
+| K34 | Cards to keep or pass | keep, pass, look closer, take back, the end | finished | `card-swipe` |
+| K35 | Three rings that unroll | today, one more, the week as lines | finished | `card-ring` |
+| K36 | Room priced by the night | nights stroked, nights taken, asked for | finished | `card-room` |
+| K37 | Messages in piles | piled, fanned out, cleared, brought back | finished | `card-message-stack` |
+| K38 | One enormous figure | three figures, one pushes the next | finished | `card-spec` |
+| K39 | Invitation that lights the lamps | dark, coming, taken back | finished | `card-invite` |
+| K40 | Note that finds its place | writing, four colours, pinned, kept | finished | `card-note` |
+| K41 | Place on a deep map | card up, card down, map dragged, open or shut | finished | `card-map-place` |
+| K42 | Code with numbers you turn | CSS, JS, JSON, dark, light, copied | finished | `card-code` |
+| K43 | Raw and finished, one photograph | glass rod, five settings on or off | finished | `card-before-after` |
+| K44 | Glass pane that tips up | shut, tipped up, by hand | finished | `card-glass-peel` |
+| K45 | Weather coloured by the hour | now, any hour, by slider | finished | `card-weather-now` |
+| K46 | Journey that knows its stage | before, on the way, there | finished | `card-trip-live` |
+| K47 | Five glass cards to pull | in the pile, pulled out, back | finished | `card-stack-wallet` |
+| K48 | Photo story in three depths | glance, open, full story | finished | `card-photo-story` |
+| K49 | Room by part of day | morning, evening, night, booked | finished | `card-room-pick` |
+| K50 | Recipe for one to sixteen | fewer, more, amounts follow | finished | `card-recipe-scale` |
+| K51 | Hold one side to compare | hold, let go, keys | finished | `card-compare-hold` |
 
 ## L. Team, people and proof
 
@@ -565,25 +541,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | L9 | Row of logos | still, moving | finished | `ppl-logos` |
 | L10 | Awards and press |  | finished | `ppl-press` |
 | L11 | Case study |  | finished | `ppl-case` |
-| L12 | Tool wall, a person per tool | all hung up, one taken down | finished | `ppl-tool-wall` |
-| L13 | Five photographs of working hands | text follows pointer, key or finger | finished | `ppl-hands` |
-| L14 | Lit windows by local time | in, away, asleep, look ahead 24 hours | finished | `ppl-shift-window` |
-| L15 | Chalk voices, room for yours | writing itself, examples, yours, left | finished | `ppl-chalk-voices` |
-| L16 | Long table, ask who knows | found, neighbours, nobody knows | finished | `ppl-seat-plan` |
-| L17 | Brass scale, claim against proof | not yet, holds, up in the air, too big a word | finished | `ppl-proof-scale` |
-| L18 | Stool on a belt, five makers | five stations, dragged by hand, whole run | finished | `ppl-family-tree-work` |
-| L19 | Vincent, as close as you like | far, near, four places with facts | finished | `ppl-portrait-sitting` |
-| L20 | Four faces in glass | one pane open, questions | finished | `ppl-glass-row` |
-| L21 | Who can answer now | true time zones, sky per person | finished | `ppl-who-now` |
-| L22 | Word that calls its people | six words, faces | finished | `ppl-word-faces` |
-| L23 | One photograph, five questions | picture moves to each answer | finished | `ppl-story-one` |
-| L24 | Who talks to whom | discs that gather, list | finished | `ppl-org-soft` |
-| L25 | Open jobs as enormous lines | jobs, day, pay, letter | finished | `ppl-join` |
-| L26 | Turn on a lamp, meet who works there | all dark, one lamp, by keys | finished | `ppl-bench-lights` |
-| L27 | One number, nothing hidden | the number, who is counted | finished | `ppl-number-proof` |
-| L28 | A whole letter, light on one part | read whole, one part | finished | `ppl-letter-proof` |
-| L29 | A day as wide as its hours | pulled along, by hour | finished | `ppl-day-with` |
-| L30 | Point at what is broken | chosen, written, sent, time to answer | finished | `ppl-ask-person` |
+| L12 | Five photographs of working hands | text follows pointer, key or finger | finished | `ppl-hands` |
+| L13 | Brass scale, claim against proof | not yet, holds, up in the air, too big a word | finished | `ppl-proof-scale` |
+| L14 | Vincent, as close as you like | far, near, four places with facts | finished | `ppl-portrait-sitting` |
+| L15 | Four faces in glass | one pane open, questions | finished | `ppl-glass-row` |
+| L16 | Who can answer now | true time zones, sky per person | finished | `ppl-who-now` |
+| L17 | Word that calls its people | six words, faces | finished | `ppl-word-faces` |
+| L18 | One photograph, five questions | picture moves to each answer | finished | `ppl-story-one` |
+| L19 | Who talks to whom | discs that gather, list | finished | `ppl-org-soft` |
+| L20 | Open jobs as enormous lines | jobs, day, pay, letter | finished | `ppl-join` |
+| L21 | Turn on a lamp, meet who works there | all dark, one lamp, by keys | finished | `ppl-bench-lights` |
+| L22 | One number, nothing hidden | the number, who is counted | finished | `ppl-number-proof` |
+| L23 | A whole letter, light on one part | read whole, one part | finished | `ppl-letter-proof` |
+| L24 | A day as wide as its hours | pulled along, by hour | finished | `ppl-day-with` |
+| L25 | Point at what is broken | chosen, written, sent, time to answer | finished | `ppl-ask-person` |
 
 ## M. Page sections
 
@@ -609,32 +580,27 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | M18 | Questions in a button cabinet | six drawers, one out on the counter, buttons to push about | finished | `sec-faq-drawers` |
 | M19 | Honey jars at true size | three sizes, a month or a year | finished | `sec-price-shelf` |
 | M20 | History in the rings of an oak | 1893 to 2025, a pin along the rings, a picture behind each year | finished | `sec-time-tree` |
-| M21 | Four fields you can count | 240 cabbages, 96 pumpkins, 38 sheep, 17 trees; counted by hand or by press | finished | `sec-numbers-fields` |
-| M22 | Museum wall after closing time | eight works, a lamp for the one you stand at, true captions | finished | `sec-gallery-wall` |
-| M23 | Photographs strewn on a table | strewn, dark to light, red to blue; turn, turn over | finished | `sec-gallery-table` |
-| M24 | Felt letter board with the menu | lunch or supper by the clock, chosen dishes, the sum | finished | `sec-menu-board` |
-| M25 | One evening, four rooms, one ribbon | fits, clashes with what you miss, taken | finished | `sec-programme` |
-| M26 | Office from above, empty desks | five jobs, chair pulled out, chair tried | finished | `sec-jobs-desks` |
-| M27 | Sea chart with the ferry | three harbours, boat placed by the timetable, another hour by slider | finished | `sec-map-sea` |
-| M28 | Red wall of letter boxes | the words lift the right flap; press a box or carry the letter; empty letter refused | finished | `sec-contact-pigeonholes` |
-| M29 | Two breads that keep step | yeast and sourdough, scroll either side, differences in bands, two running clocks | finished | `sec-compare-scroll` |
-| M30 | Night train to the sea | six sentences, from night to morning, stops to jump to | finished | `sec-story-window` |
-| M31 | Ten words for one helmet | word, letter or the helmet itself opens it; a glass on the place | finished | `sec-glossary` |
-| M32 | Letters on the doormat | five example letters, one open with the answer | finished | `sec-letters-in` |
-| M33 | Four numbers, four scenes | fills, days, turns, grows | finished | `sec-numbers-glass` |
-| M34 | Price as one slider | three plans, 1 to 30 people | finished | `sec-pricing-slide` |
-| M35 | Questions as soft pills | open in place, search, ask your own | finished | `sec-questions-soft` |
-| M36 | Picture stays, lines pass | five lines in glass, light changes | finished | `sec-story-pin` |
-| M37 | Who uses it, honestly made up | eight wordmarks, each opens | finished | `sec-logos-honest` |
-| M38 | Photo wall under a glass | twelve pictures, moving lens | finished | `sec-gallery-lens` |
-| M39 | Ribbon of time with today | true date, near big, far small | finished | `sec-timeline-today` |
-| M40 | Come and see us | open or shut by the clock, map, ways | finished | `sec-visit` |
-| M41 | Read one letter first | three subjects, next ones, email | finished | `sec-newsletter-issue` |
-| M42 | One place, two hours | hold, let go, keys | finished | `sec-before-hold` |
-| M43 | Three steps in one photograph | one, two, three on the way | finished | `sec-steps-photo` |
-| M44 | Price told in sentences | words changed, true sum | finished | `sec-price-talk` |
-| M45 | How long have you got | time given, open, shut, way there | finished | `sec-place-hours` |
-| M46 | What it is made of | each material, its source and care | finished | `sec-materials` |
+| M21 | Museum wall after closing time | eight works, a lamp for the one you stand at, true captions | finished | `sec-gallery-wall` |
+| M22 | Photographs strewn on a table | strewn, dark to light, red to blue; turn, turn over | finished | `sec-gallery-table` |
+| M23 | Felt letter board with the menu | lunch or supper by the clock, chosen dishes, the sum | finished | `sec-menu-board` |
+| M24 | One evening, four rooms, one ribbon | fits, clashes with what you miss, taken | finished | `sec-programme` |
+| M25 | Sea chart with the ferry | three harbours, boat placed by the timetable, another hour by slider | finished | `sec-map-sea` |
+| M26 | Two breads that keep step | yeast and sourdough, scroll either side, differences in bands, two running clocks | finished | `sec-compare-scroll` |
+| M27 | Ten words for one helmet | word, letter or the helmet itself opens it; a glass on the place | finished | `sec-glossary` |
+| M28 | Four numbers, four scenes | fills, days, turns, grows | finished | `sec-numbers-glass` |
+| M29 | Price as one slider | three plans, 1 to 30 people | finished | `sec-pricing-slide` |
+| M30 | Questions as soft pills | open in place, search, ask your own | finished | `sec-questions-soft` |
+| M31 | Picture stays, lines pass | five lines in glass, light changes | finished | `sec-story-pin` |
+| M32 | Who uses it, honestly made up | eight wordmarks, each opens | finished | `sec-logos-honest` |
+| M33 | Photo wall under a glass | twelve pictures, moving lens | finished | `sec-gallery-lens` |
+| M34 | Ribbon of time with today | true date, near big, far small | finished | `sec-timeline-today` |
+| M35 | Come and see us | open or shut by the clock, map, ways | finished | `sec-visit` |
+| M36 | Read one letter first | three subjects, next ones, email | finished | `sec-newsletter-issue` |
+| M37 | One place, two hours | hold, let go, keys | finished | `sec-before-hold` |
+| M38 | Three steps in one photograph | one, two, three on the way | finished | `sec-steps-photo` |
+| M39 | Price told in sentences | words changed, true sum | finished | `sec-price-talk` |
+| M40 | How long have you got | time given, open, shut, way there | finished | `sec-place-hours` |
+| M41 | What it is made of | each material, its source and care | finished | `sec-materials` |
 
 ## N. Footers
 
@@ -650,28 +616,26 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | N8 | Footer with email box |  | finished | `foot-post` |
 | N9 | App footer, one line |  | finished | `foot-app` |
 | N10 | Links on the horizon | day, sunset, night with the true moon | finished | `foot-horizon` |
-| N11 | Curtain that opens on the footer | shut, opening, open | finished | `foot-curtain` |
-| N12 | Model town with the way here | play or drag the walk, true hours | finished | `foot-map` |
-| N13 | Night street with lit windows | a window lights for each link | finished | `foot-night` |
-| N14 | Shelf of things that rock | six things as links | finished | `foot-shelf` |
-| N15 | Till receipt with a stub | printing, torn off | finished | `foot-ticket` |
-| N16 | Page that sinks to the seabed | depth as you scroll, a light in the hand | finished | `foot-sea` |
-| N17 | Hanging letters that swing | pushed, still | finished | `foot-letters` |
-| N18 | Business card on a desk | front, back, tilt | finished | `foot-card` |
-| N19 | Two doors, lean to open | even, left wide, right wide | finished | `foot-two-doors` |
-| N20 | Index of a book | letters, nothing under a letter | finished | `foot-index` |
-| N21 | Flowers through the words | growing, grown | finished | `foot-garden` |
-| N22 | Everything works, ninety days | pick a day, languages, light and dark | finished | `foot-status` |
-| N23 | Round window at the end | open now, next day we open | finished | `foot-goodbye` |
-| N24 | Evening that goes down as you scroll | good evening, good night, lamps on the bridge | finished | `foot-dusk` |
-| N25 | Name filled with a wood | a round hole follows the hand, whole picture | finished | `foot-giant-word` |
-| N26 | Dock whose tiles swell | six tiles, links rise out of them | finished | `foot-dock` |
-| N27 | Question that dims the room | asks, repeats your words, asks again | finished | `foot-last-question` |
-| N28 | Page that folds back like a sheet | flat, folding, footer under it | finished | `foot-shelf-lift` |
-| N29 | Large clock of the shop | open is yellow, shut is blue, seven days | finished | `foot-open-now` |
-| N30 | Phone with three live screens | tide, path, bag to tick, sample code | finished | `foot-get-app` |
-| N31 | Two colours with a soft seam | buyers, makers, even | finished | `foot-two-tone` |
-| N32 | One line that grows into a sheet | folded, open with eight links | finished | `foot-tiny` |
+| N11 | Model town with the way here | play or drag the walk, true hours | finished | `foot-map` |
+| N12 | Night street with lit windows | a window lights for each link | finished | `foot-night` |
+| N13 | Shelf of things that rock | six things as links | finished | `foot-shelf` |
+| N14 | Till receipt with a stub | printing, torn off | finished | `foot-ticket` |
+| N15 | Page that sinks to the seabed | depth as you scroll, a light in the hand | finished | `foot-sea` |
+| N16 | Hanging letters that swing | pushed, still | finished | `foot-letters` |
+| N17 | Business card on a desk | front, back, tilt | finished | `foot-card` |
+| N18 | Two doors, lean to open | even, left wide, right wide | finished | `foot-two-doors` |
+| N19 | Index of a book | letters, nothing under a letter | finished | `foot-index` |
+| N20 | Everything works, ninety days | pick a day, languages, light and dark | finished | `foot-status` |
+| N21 | Round window at the end | open now, next day we open | finished | `foot-goodbye` |
+| N22 | Evening that goes down as you scroll | good evening, good night, lamps on the bridge | finished | `foot-dusk` |
+| N23 | Name filled with a wood | a round hole follows the hand, whole picture | finished | `foot-giant-word` |
+| N24 | Dock whose tiles swell | six tiles, links rise out of them | finished | `foot-dock` |
+| N25 | Question that dims the room | asks, repeats your words, asks again | finished | `foot-last-question` |
+| N26 | Page that folds back like a sheet | flat, folding, footer under it | finished | `foot-shelf-lift` |
+| N27 | Large clock of the shop | open is yellow, shut is blue, seven days | finished | `foot-open-now` |
+| N28 | Phone with three live screens | tide, path, bag to tick, sample code | finished | `foot-get-app` |
+| N29 | Two colours with a soft seam | buyers, makers, even | finished | `foot-two-tone` |
+| N30 | One line that grows into a sheet | folded, open with eight links | finished | `foot-tiny` |
 
 ## O. Backgrounds
 
@@ -697,18 +661,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | O18 | Late sun through a blind | hour slider; rod turns the slats | finished | `ground-venetian` |
 | O19 | Wheat field cut for words | wind; parts under the hand; pause button | finished | `ground-wheat` |
 | O20 | Marbled paper with a comb | comb, new ink, keep the sheet | finished | `ground-marble-ink` |
-| O21 | Rain on a night window | misted, wiped clear; pause button | finished | `ground-rain-pane` |
-| O22 | Paper theatre with four seasons | spring, summer, autumn, winter; pause button | finished | `ground-paper-stage` |
-| O23 | Terrazzo floor without an end | walk over it, numbered floors | finished | `ground-terrazzo` |
-| O24 | White cliffs cut from card | light by the hour, path on or off | finished | `ground-chalk-cliffs` |
-| O25 | Velvet curtain on a cord | drawn to any height; pause button | finished | `ground-drapery` |
-| O26 | Tiled wall that turns | moons, waves, leaves, or by hand | finished | `ground-tiles-turn` |
-| O27 | Lamp behind reeded glass | lamp off, ribs | finished | `ground-reeded-light` |
-| O28 | Soft colour that leans to the hand | four flavours | finished | `ground-soft-mesh-hand` |
-| O29 | Photograph that breathes | depth, hold | finished | `ground-photo-breathe` |
-| O30 | Window shadow on white paper | by the hour, night lamp | finished | `ground-paper-light` |
-| O31 | Lines that make room | type your own words | finished | `ground-lines-field` |
-| O32 | Sky by hour and latitude | places, stars at night | finished | `ground-dusk-gradient` |
+| O21 | Terrazzo floor without an end | walk over it, numbered floors | finished | `ground-terrazzo` |
+| O22 | White cliffs cut from card | light by the hour, path on or off | finished | `ground-chalk-cliffs` |
+| O23 | Velvet curtain on a cord | drawn to any height; pause button | finished | `ground-drapery` |
+| O24 | Tiled wall that turns | moons, waves, leaves, or by hand | finished | `ground-tiles-turn` |
+| O25 | Lamp behind reeded glass | lamp off, ribs | finished | `ground-reeded-light` |
+| O26 | Soft colour that leans to the hand | four flavours | finished | `ground-soft-mesh-hand` |
+| O27 | Photograph that breathes | depth, hold | finished | `ground-photo-breathe` |
+| O28 | Window shadow on white paper | by the hour, night lamp | finished | `ground-paper-light` |
+| O29 | Lines that make room | type your own words | finished | `ground-lines-field` |
+| O30 | Sky by hour and latitude | places, stars at night | finished | `ground-dusk-gradient` |
 
 ## P. Fillers
 
@@ -732,13 +694,10 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | P16 | Scarf knitted row by row | running, put down, dropped stitch, done | finished | `wait-knit` |
 | P17 | Sand glass you turn again | asking, nobody answered, answer, taken | finished | `wait-sand-timer` |
 | P18 | Nest with one blank egg | empty, first egg coloured, more eggs, unknown bird | finished | `empty-nest` |
-| P19 | Coat hooks with name plates | none, some, all taken | finished | `empty-hooks` |
-| P20 | Fishing net pulled up empty | empty, caught after dropping a filter | finished | `empty-search-net` |
-| P21 | Moving boxes with room labels | ready, coming on a date, write to me | finished | `wait-moving-house` |
-| P22 | Page in glass shapes first | measured, nothing moves | finished | `wait-glass-shape` |
-| P23 | Enormous number that fills | opens into the picture | finished | `wait-number-big` |
-| P24 | Long job, step by step | leave it running, told when done | finished | `wait-steps-calm` |
-| P25 | Painting down a slow line | line speeds, tiles nearest the hand first | finished | `wait-image-blur-up` |
+| P19 | Page in glass shapes first | measured, nothing moves | finished | `wait-glass-shape` |
+| P20 | Enormous number that fills | opens into the picture | finished | `wait-number-big` |
+| P21 | Long job, step by step | leave it running, told when done | finished | `wait-steps-calm` |
+| P22 | Painting down a slow line | line speeds, tiles nearest the hand first | finished | `wait-image-blur-up` |
 
 ## Q. Filters and search
 
@@ -754,20 +713,17 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Q8 | Date filter |  | finished | `find-date` |
 | Q9 | Active filters | remove one, clear all | finished | `find-active` |
 | Q10 | Nothing found |  | finished | `find-none` |
-| Q11 | Sieve out sizes and colours | three sizes, three colours, shake, nothing left, bagged | finished | `filter-sieve` |
-| Q12 | Looking glass over a town | move, resize by the handle, list nearest first, nothing here | finished | `filter-map-lens` |
-| Q13 | Find pictures by their colour | turn, tap the wheel, press a picture, nearest first | finished | `filter-colour-wheel` |
-| Q14 | Stretch a window over years | two floats, move the whole window, nothing from those years | finished | `filter-time-river` |
-| Q15 | Card cabinet that opens itself | one drawer, several with a match, empty drawer, no such name | finished | `find-drawer-index` |
-| Q16 | The search word is the lamp | one or more words, quick words, press a print, nothing found, dark | finished | `find-spotlight` |
-| Q17 | One search for everything | search, sheet, preview, sums | finished | `find-glass-everything` |
-| Q18 | Photographs that answer to words | search, gallery, filter | finished | `find-photo-words` |
-| Q19 | Colour ring on a photograph | dragged, keys, nothing near | finished | `filter-photo-colour` |
-| Q20 | Wishes on a glass shelf | put up, taken down, none left | finished | `filter-glass-shelf` |
-| Q21 | Price range over soft hills | both ends, narrow, all | finished | `filter-range-hills` |
-| Q22 | Walk pulled over the streets | shorter, longer, list follows | finished | `filter-map-ring` |
-| Q23 | Paint your free hours | painted, rubbed out, keys | finished | `filter-when-week` |
-| Q24 | Two photographs, choose one | halved, back, the last one | finished | `filter-this-or-that` |
+| Q11 | Looking glass over a town | move, resize by the handle, list nearest first, nothing here | finished | `filter-map-lens` |
+| Q12 | Find pictures by their colour | turn, tap the wheel, press a picture, nearest first | finished | `filter-colour-wheel` |
+| Q13 | Stretch a window over years | two floats, move the whole window, nothing from those years | finished | `filter-time-river` |
+| Q14 | Card cabinet that opens itself | one drawer, several with a match, empty drawer, no such name | finished | `find-drawer-index` |
+| Q15 | One search for everything | search, sheet, preview, sums | finished | `find-glass-everything` |
+| Q16 | Photographs that answer to words | search, gallery, filter | finished | `find-photo-words` |
+| Q17 | Colour ring on a photograph | dragged, keys, nothing near | finished | `filter-photo-colour` |
+| Q18 | Wishes on a glass shelf | put up, taken down, none left | finished | `filter-glass-shelf` |
+| Q19 | Price range over soft hills | both ends, narrow, all | finished | `filter-range-hills` |
+| Q20 | Paint your free hours | painted, rubbed out, keys | finished | `filter-when-week` |
+| Q21 | Two photographs, choose one | halved, back, the last one | finished | `filter-this-or-that` |
 
 ## R. Forms
 
@@ -790,22 +746,19 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | R15 | Signature |  | finished | `form-sign` |
 | R16 | Save bar |  | finished | `form-save` |
 | R17 | Field errors |  | finished | `form-errors` |
-| R18 | Address on a luggage label | empty, a line missing, tied on, untied again | finished | `form-luggage-label` |
-| R19 | One question at a time | choice, text, phone number, go back to an answer, read back, sent | finished | `form-one-question` |
-| R20 | Choose a night by its moon | free, cloud expected, taken, month before and after, kept | finished | `form-date-moon` |
-| R21 | See the stage from your seat | free, chosen, taken, four at most, sum, held | finished | `form-seats` |
-| R22 | A password that lifts the pins | six pins: length, not common, not about you; show, locked, change | finished | `form-lock-word` |
-| R23 | Code in six wooden tiles | typing, pasted, wrong (the tiles jump out), put back, open | finished | `form-code-tiles` |
-| R24 | Point at what is wrong | nine parts of a bicycle, what each does, take off, booked in | finished | `form-body-map` |
-| R25 | Say it, then mend it | sample voice, own microphone, unsure words, typed, sent | finished | `form-voice-note` |
-| R26 | Put dishes before who ate | for one, between two, for everybody, tip, asked | finished | `form-split-bill` |
-| R27 | Scan a paper, correct it | being read, found, one doubtful, mended, your own picture | finished | `form-slip-tray` |
-| R28 | One huge question at a time | form, steps, choices | finished | `form-huge-questions` |
-| R29 | Clear glass card that fills | form, payment, card | finished | `form-card-glass` |
-| R30 | Address found as you type | form, address, suggestions | finished | `form-address-finder` |
-| R31 | Six-digit code in soft wells | form, code, paste | finished | `form-code-soft` |
-| R32 | Pictures dropped on glass | form, upload, crop, order | finished | `form-photo-drop` |
-| R33 | Booking as one sentence | form, sliders, sentence | finished | `form-slider-sentence` |
+| R18 | One question at a time | choice, text, phone number, go back to an answer, read back, sent | finished | `form-one-question` |
+| R19 | Choose a night by its moon | free, cloud expected, taken, month before and after, kept | finished | `form-date-moon` |
+| R20 | See the stage from your seat | free, chosen, taken, four at most, sum, held | finished | `form-seats` |
+| R21 | Point at what is wrong | nine parts of a bicycle, what each does, take off, booked in | finished | `form-body-map` |
+| R22 | Say it, then mend it | sample voice, own microphone, unsure words, typed, sent | finished | `form-voice-note` |
+| R23 | Put dishes before who ate | for one, between two, for everybody, tip, asked | finished | `form-split-bill` |
+| R24 | Scan a paper, correct it | being read, found, one doubtful, mended, your own picture | finished | `form-slip-tray` |
+| R25 | One huge question at a time | form, steps, choices | finished | `form-huge-questions` |
+| R26 | Clear glass card that fills | form, payment, card | finished | `form-card-glass` |
+| R27 | Address found as you type | form, address, suggestions | finished | `form-address-finder` |
+| R28 | Six-digit code in soft wells | form, code, paste | finished | `form-code-soft` |
+| R29 | Pictures dropped on glass | form, upload, crop, order | finished | `form-photo-drop` |
+| R30 | Booking as one sentence | form, sliders, sentence | finished | `form-slider-sentence` |
 
 ## S. Messages from the page
 
@@ -821,20 +774,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | S8 | Something went wrong |  | finished | `say-wrong` |
 | S9 | Coach mark |  | finished | `say-coach` |
 | S10 | Letter that folds and flies | paper, folding, in the air, called back, sent | finished | `say-paper-plane` |
-| S11 | Two tins on a string | offline, kept, tried again, back online, sent | finished | `say-tin-telephone` |
-| S12 | Kettle for work that takes a while | heating, whistle on or off, stopped, ready | finished | `say-kettle` |
-| S13 | Dominoes stuck at step three | stopped, going on, all down | finished | `say-domino` |
-| S14 | Lighthouse for planned work | works, dark hours, works again, calendar file, understood | finished | `say-lighthouse` |
-| S15 | Rubber stamp with who and why | approved, change one thing, refused | finished | `say-stamp` |
-| S16 | Bell board for kinds of notice | rings, tied up, always rings; silent, soft, loud | finished | `say-bell-pull` |
-| S17 | Crumbs back through seven steps | latest, gone back, forward again, new way, start | finished | `say-crumbs` |
-| S18 | Pile of glass notices | spread out, clear all, undo | finished | `say-glass-stack` |
-| S19 | Undo in a ring of time | ten seconds, can be stopped | finished | `say-undo-ring` |
-| S20 | Out of reach, back again | what still works, look again | finished | `say-offline-soft` |
-| S21 | May we use the camera | camera, place, notices | finished | `say-may-camera` |
-| S22 | Booked, and day breaks | calendar file, give it back | finished | `say-done-bloom` |
-| S23 | Delete all of it? | type the word, hold, put away | finished | `say-delete-sure` |
-| S24 | Live run that grows | line, card, whole screen | finished | `say-live-run` |
+| S11 | Kettle for work that takes a while | heating, whistle on or off, stopped, ready | finished | `say-kettle` |
+| S12 | Dominoes stuck at step three | stopped, going on, all down | finished | `say-domino` |
+| S13 | Lighthouse for planned work | works, dark hours, works again, calendar file, understood | finished | `say-lighthouse` |
+| S14 | Pile of glass notices | spread out, clear all, undo | finished | `say-glass-stack` |
+| S15 | Undo in a ring of time | ten seconds, can be stopped | finished | `say-undo-ring` |
+| S16 | Out of reach, back again | what still works, look again | finished | `say-offline-soft` |
+| S17 | May we use the camera | camera, place, notices | finished | `say-may-camera` |
+| S18 | Booked, and day breaks | calendar file, give it back | finished | `say-done-bloom` |
+| S19 | Delete all of it? | type the word, hold, put away | finished | `say-delete-sure` |
+| S20 | Live run that grows | line, card, whole screen | finished | `say-live-run` |
 
 ## T. Clocks and time
 
@@ -844,40 +793,38 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | T2 | Flaps |  | finished | `clock-flap` |
 | T3 | Filling digits |  | finished | `clock-digits` |
 | T4 | In words |  | finished | `clock-words` |
-| T5 | World clock |  | finished | `clock-world` |
-| T6 | Daylight |  | finished | `clock-daylight` |
-| T7 | Timer |  | finished | `clock-timer` |
-| T8 | Stopwatch |  | finished | `clock-stopwatch` |
-| T9 | Countdown |  | finished | `clock-until` |
-| T10 | Seven bars |  | finished | `clock-segments` |
-| T11 | Sundial |  | finished | `clock-sundial` |
-| T12 | From when to when |  | finished | `clock-hours` |
-| T13 | Glass clock over a picture |  | finished | `clock-glass` |
-| T14 | Alarm |  | finished | `clock-alarm` |
-| T15 | Calendar | month, week, day | finished | `cal-month` `cal-week` `cal-day` |
-| T16 | Three worlds round a sun | now, another hour, eclipse | finished | `clock-orbit` |
-| T17 | Hourglass, one grain a second | this hour, your own hour | finished | `clock-sand` |
-| T18 | Three tapes under a glass | now, pulled, three cities | finished | `clock-ribbon` |
-| T19 | Numerals with the sun's shadow | morning, noon, evening, moonlight | finished | `clock-shadow` |
-| T20 | Wall clock with a pendulum | going, stopped, case open | finished | `clock-pendulum` |
-| T21 | The day as one ring | six stretches to bend | finished | `clock-day-ring` |
-| T22 | Twenty-four clocks, one time | the time, 24 cities | finished | `clock-hands-grid` |
-| T23 | Jar that fills in an hour | filling, a band to mark a minute | finished | `clock-water` |
-| T24 | Station clock and next trains | waits at the minute, length of the walk | finished | `clock-train` |
-| T25 | Tonight's moon | tonight, any night of thirty | finished | `clock-moon` |
-| T26 | One gigantic hour | colours with the hour, minute to drag | finished | `clock-type` |
-| T27 | Windows that spell the time | time, date, windows to switch | finished | `clock-city-window` |
-| T28 | Watch with a turning crown | hands, figures, the day | finished | `clock-wrist` |
-| T29 | One line through three skies | now, dragged, next hour that suits all | finished | `clock-meet` |
-| T30 | Clock under a lens | picture, thick glass | finished | `clock-lens` |
-| T31 | Soft rings in daylight | soft relief, light from the true sun | finished | `clock-soft-rings` |
-| T32 | Time behind the poppies | cut-out picture, true sky | finished | `clock-photo-day` |
-| T33 | Focus timer | one shrinking disc | finished | `clock-focus` |
-| T34 | Four cities in glass | world time, true skies | finished | `clock-cities-glass` |
-| T35 | Alarms with a thumb wheel | alarm list, switches, wheel | finished | `clock-wake` |
-| T36 | Time that breathes | figures of changing width | finished | `clock-type-breath` |
-| T37 | Street in the light of this hour | now, another hour, back | finished | `clock-photo-hour` |
-| T38 | A year of days off | drawn, taken back, best stretch | finished | `cal-year-leave` |
+| T5 | Daylight |  | finished | `clock-daylight` |
+| T6 | Timer |  | finished | `clock-timer` |
+| T7 | Stopwatch |  | finished | `clock-stopwatch` |
+| T8 | Countdown |  | finished | `clock-until` |
+| T9 | Seven bars |  | finished | `clock-segments` |
+| T10 | Sundial |  | finished | `clock-sundial` |
+| T11 | From when to when |  | finished | `clock-hours` |
+| T12 | Glass clock over a picture |  | finished | `clock-glass` |
+| T13 | Alarm |  | finished | `clock-alarm` |
+| T14 | Calendar | month, week, day | finished | `cal-month` `cal-week` `cal-day` |
+| T15 | Three worlds round a sun | now, another hour, eclipse | finished | `clock-orbit` |
+| T16 | Hourglass, one grain a second | this hour, your own hour | finished | `clock-sand` |
+| T17 | Numerals with the sun's shadow | morning, noon, evening, moonlight | finished | `clock-shadow` |
+| T18 | Wall clock with a pendulum | going, stopped, case open | finished | `clock-pendulum` |
+| T19 | The day as one ring | six stretches to bend | finished | `clock-day-ring` |
+| T20 | Twenty-four clocks, one time | the time, 24 cities | finished | `clock-hands-grid` |
+| T21 | Jar that fills in an hour | filling, a band to mark a minute | finished | `clock-water` |
+| T22 | Station clock and next trains | waits at the minute, length of the walk | finished | `clock-train` |
+| T23 | Tonight's moon | tonight, any night of thirty | finished | `clock-moon` |
+| T24 | One gigantic hour | colours with the hour, minute to drag | finished | `clock-type` |
+| T25 | Windows that spell the time | time, date, windows to switch | finished | `clock-city-window` |
+| T26 | Watch with a turning crown | hands, figures, the day | finished | `clock-wrist` |
+| T27 | One line through three skies | now, dragged, next hour that suits all | finished | `clock-meet` |
+| T28 | Clock under a lens | picture, thick glass | finished | `clock-lens` |
+| T29 | Soft rings in daylight | soft relief, light from the true sun | finished | `clock-soft-rings` |
+| T30 | Time behind the poppies | cut-out picture, true sky | finished | `clock-photo-day` |
+| T31 | Focus timer | one shrinking disc | finished | `clock-focus` |
+| T32 | Four cities in glass | world time, true skies | finished | `clock-cities-glass` |
+| T33 | Alarms with a thumb wheel | alarm list, switches, wheel | finished | `clock-wake` |
+| T34 | Time that breathes | figures of changing width | finished | `clock-type-breath` |
+| T35 | Street in the light of this hour | now, another hour, back | finished | `clock-photo-hour` |
+| T36 | A year of days off | drawn, taken back, best stretch | finished | `cal-year-leave` |
 
 ## U. Share and social
 
@@ -893,30 +840,29 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | U8 | Profile card |  | finished | `soc-profile` |
 | U9 | Picture for a link |  | finished | `soc-og` |
 | U10 | Square, tall and wide card |  | finished | `soc-sizes` |
-| U11 | Quote card |  | finished | `soc-quote` |
-| U12 | Story, tall |  | finished | `soc-story` |
-| U13 | Comments |  | finished | `soc-talk` |
-| U14 | Vote |  | finished | `soc-vote` |
-| U15 | Hand a photo to someone near | drifting, held, swallowed, taken back | finished | `soc-nearby` |
-| U16 | Shared album that lays itself out | seven pictures, one added, one taken away | finished | `soc-album` |
-| U17 | Hold a message to answer | pill of signs, landed | finished | `soc-react-hold` |
-| U18 | Who is here now | stack, spread out, followed, speaking | finished | `soc-here-now` |
-| U19 | Invite link with an end | seats, time, filling, shut | finished | `soc-invite` |
-| U20 | Save to a folder | three folders, saved, new one | finished | `soc-save-to` |
-| U21 | Nine pictures that open | wall, full, swiped, put back | finished | `soc-grid` |
-| U22 | Words where they can be read | calm place, dragged, why | finished | `soc-word-picture` |
-| U23 | Round number made of hearts | rolling, formed, with you | finished | `soc-milestone` |
-| U24 | Lift words into a card | wide, square, tall | finished | `soc-pull-quote` |
-| U25 | Name people with @ and # | people, subjects, sent | finished | `soc-mention` |
-| U26 | Voice message with lit words | still, playing, three speeds | finished | `soc-voice-note` |
-| U27 | Share where I am | an hour, until I stop, stopped | finished | `soc-where` |
-| U28 | End of the feed | settled, older, the first ones | finished | `soc-caught-up` |
-| U29 | Post that is nearly all photograph | liked by double press, undo | finished | `soc-photo-post` |
-| U30 | One photograph, three shapes | crop, what they will see | finished | `soc-share-frame` |
-| U31 | Ring of light round the people | few, more, everyone, true count | finished | `soc-who-sees` |
-| U32 | Stories that open from their circle | closed, open, next | finished | `soc-story-ring` |
-| U33 | Picture that opens at the hour you set | sealed, looked ahead, sent | finished | `soc-opens-later` |
-| U34 | Light on what you like in it | a part of a picture, counts | finished | `soc-point-like` |
+| U11 | Story, tall |  | finished | `soc-story` |
+| U12 | Comments |  | finished | `soc-talk` |
+| U13 | Vote |  | finished | `soc-vote` |
+| U14 | Hand a photo to someone near | drifting, held, swallowed, taken back | finished | `soc-nearby` |
+| U15 | Shared album that lays itself out | seven pictures, one added, one taken away | finished | `soc-album` |
+| U16 | Hold a message to answer | pill of signs, landed | finished | `soc-react-hold` |
+| U17 | Who is here now | stack, spread out, followed, speaking | finished | `soc-here-now` |
+| U18 | Invite link with an end | seats, time, filling, shut | finished | `soc-invite` |
+| U19 | Save to a folder | three folders, saved, new one | finished | `soc-save-to` |
+| U20 | Nine pictures that open | wall, full, swiped, put back | finished | `soc-grid` |
+| U21 | Words where they can be read | calm place, dragged, why | finished | `soc-word-picture` |
+| U22 | Round number made of hearts | rolling, formed, with you | finished | `soc-milestone` |
+| U23 | Lift words into a card | wide, square, tall | finished | `soc-pull-quote` |
+| U24 | Name people with @ and # | people, subjects, sent | finished | `soc-mention` |
+| U25 | Voice message with lit words | still, playing, three speeds | finished | `soc-voice-note` |
+| U26 | Share where I am | an hour, until I stop, stopped | finished | `soc-where` |
+| U27 | End of the feed | settled, older, the first ones | finished | `soc-caught-up` |
+| U28 | Post that is nearly all photograph | liked by double press, undo | finished | `soc-photo-post` |
+| U29 | One photograph, three shapes | crop, what they will see | finished | `soc-share-frame` |
+| U30 | Ring of light round the people | few, more, everyone, true count | finished | `soc-who-sees` |
+| U31 | Stories that open from their circle | closed, open, next | finished | `soc-story-ring` |
+| U32 | Picture that opens at the hour you set | sealed, looked ahead, sent | finished | `soc-opens-later` |
+| U33 | Light on what you like in it | a part of a picture, counts | finished | `soc-point-like` |
 
 ## V. Pictures, sound and film
 
@@ -929,25 +875,19 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | V5 | Now playing |  | finished | `med-now` |
 | V6 | Picture with places to press |  | finished | `marked-up` |
 | V7 | Reorder pictures |  | finished | `reorder-list` |
-| V8 | Clear cassette with turning reels | two sides, play, wind by hand or key | finished | `media-cassette` |
-| V9 | Recording as hills at night | walk, press a hill, five named places | finished | `media-wave-hills` |
-| V10 | Negatives, loupe and red pencil | ring, push the loupe, print | finished | `media-contact-sheet` |
-| V11 | Slide projector in the dark | next, back, soft then sharp | finished | `media-slides` |
-| V12 | One lane at two hours | drag, keys, tilt | finished | `media-stereo` |
-| V13 | Film in thick coloured chapters | preview, seek, play, upright on a phone | finished | `media-chapters` |
-| V14 | Wooden keys and paper roll | play, record, play back, sound off | finished | `media-piano` |
-| V15 | Picture that changes by hour | daylight, lamp, six prints | finished | `media-frame` |
-| V16 | Painting you can go into | map, faces, zoom | finished | `media-zoom-paint` |
-| V17 | Jars of rain, fire, night | three lids, sound switch | finished | `media-mixer-rain` |
-| V18 | Song words as large as the room | sing from a line, own song | finished | `media-lyrics` |
-| V19 | What plays next, as glass panes | choose, move, waiting time | finished | `media-queue-glass` |
-| V20 | Two voices as hills | seek, chapters, cut silences, speed | finished | `media-podcast` |
-| V21 | Year of photographs to one day | day, month, year, pinch | finished | `media-photo-day` |
-| V22 | Press where it should be sharp | five distances, aperture ring | finished | `media-focus-pull` |
-| V23 | Film that comes along | corners, tuck away, back | finished | `media-pip` |
-| V24 | Sound as one line you bend | eight places, five presets | finished | `media-equal` |
-| V25 | Picture wider than the window | drag, eight places, map | finished | `media-panorama` |
-| V26 | Wall of covers that leans to you | take down, play, put back | finished | `media-cover-wall` |
+| V8 | Recording as hills at night | walk, press a hill, five named places | finished | `media-wave-hills` |
+| V9 | One lane at two hours | drag, keys, tilt | finished | `media-stereo` |
+| V10 | Picture that changes by hour | daylight, lamp, six prints | finished | `media-frame` |
+| V11 | Painting you can go into | map, faces, zoom | finished | `media-zoom-paint` |
+| V12 | Song words as large as the room | sing from a line, own song | finished | `media-lyrics` |
+| V13 | What plays next, as glass panes | choose, move, waiting time | finished | `media-queue-glass` |
+| V14 | Two voices as hills | seek, chapters, cut silences, speed | finished | `media-podcast` |
+| V15 | Year of photographs to one day | day, month, year, pinch | finished | `media-photo-day` |
+| V16 | Press where it should be sharp | five distances, aperture ring | finished | `media-focus-pull` |
+| V17 | Film that comes along | corners, tuck away, back | finished | `media-pip` |
+| V18 | Sound as one line you bend | eight places, five presets | finished | `media-equal` |
+| V19 | Picture wider than the window | drag, eight places, map | finished | `media-panorama` |
+| V20 | Wall of covers that leans to you | take down, play, put back | finished | `media-cover-wall` |
 
 ## W. Chat and assistants
 
@@ -960,21 +900,18 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | W5 | Suggestions |  | finished | `chat-ideas` |
 | W6 | Sources |  | finished | `chat-from` |
 | W7 | Chat button in the corner |  | finished | `chat-corner` |
-| W8 | Letters under a door | write, send, answer comes, older letters | finished | `chat-letter` |
-| W9 | Answers laid on the table | move, keep, lay back, three questions | finished | `chat-table` |
-| W10 | Glass ball that listens | ready, listening, thinking, speaking, stopped, microphone | finished | `chat-voice-orb` |
-| W11 | Pencil notes in the margin | take, leave, undo | finished | `chat-margin` |
-| W12 | Plan on a steel rail | reorder, strike, stop, go on, report | finished | `chat-plan` |
-| W13 | Two doors, machine and person | machine, waiting, person | finished | `chat-two-doors` |
-| W14 | Answer you can take hold of | bars, list, day plan | finished | `chat-live-canvas` |
-| W15 | Talking with light that rises | hold to talk, answer, cut in | finished | `chat-voice-wave` |
-| W16 | What it is doing, in one line | true steps, stop, answer | finished | `chat-think` |
-| W17 | Same question asked twice | side by side, swipe, go on with one | finished | `chat-branch` |
-| W18 | Glass pill everything grows out of | pictures, tone, length | finished | `chat-compose-glass` |
-| W19 | Friends decide on a day | messages, live vote, plan | finished | `chat-group-plan` |
-| W20 | Two languages across the table | speak in turn, turn the far half | finished | `chat-translate` |
-| W21 | What it knows about you | correct, pause, forget | finished | `chat-memory` |
-| W22 | Words changed where they stand | shorter, warmer, plainer, undo | finished | `chat-inline-edit` |
+| W8 | Glass ball that listens | ready, listening, thinking, speaking, stopped, microphone | finished | `chat-voice-orb` |
+| W9 | Pencil notes in the margin | take, leave, undo | finished | `chat-margin` |
+| W10 | Plan on a steel rail | reorder, strike, stop, go on, report | finished | `chat-plan` |
+| W11 | Answer you can take hold of | bars, list, day plan | finished | `chat-live-canvas` |
+| W12 | Talking with light that rises | hold to talk, answer, cut in | finished | `chat-voice-wave` |
+| W13 | What it is doing, in one line | true steps, stop, answer | finished | `chat-think` |
+| W14 | Same question asked twice | side by side, swipe, go on with one | finished | `chat-branch` |
+| W15 | Glass pill everything grows out of | pictures, tone, length | finished | `chat-compose-glass` |
+| W16 | Friends decide on a day | messages, live vote, plan | finished | `chat-group-plan` |
+| W17 | Two languages across the table | speak in turn, turn the far half | finished | `chat-translate` |
+| W18 | What it knows about you | correct, pause, forget | finished | `chat-memory` |
+| W19 | Words changed where they stand | shorter, warmer, plainer, undo | finished | `chat-inline-edit` |
 
 ## X. Data
 
@@ -999,17 +936,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | X17 | A year of rain gauges | month by month against the usual | finished | `dat-rain-gauges` |
 | X18 | Sleep by age, in ridges | seven ages, middle night and spread | finished | `dat-ridge-lines` |
 | X19 | Where the water goes | five ends, each followed back to its source | finished | `dat-flow-pipes` |
-| X20 | Ten years between two poles | five ropes, rising or falling | finished | `dat-slope-ropes` |
-| X21 | Daylight around the year | three places, turn the hand to a day | finished | `dat-ring-calendar` |
-| X22 | Shots on the court | both halves, first, second; four spots | finished | `dat-shot-map` |
-| X23 | Draw your guess, then look | drawing, result, try again; keys too | finished | `dat-guess-line` |
-| X24 | One number that explains itself | number, sentence, slider | finished | `dat-one-number` |
-| X25 | Week in glass columns | bars, hours, photograph | finished | `dat-glass-bars` |
-| X26 | Soft line over a year | line, compare, scrub | finished | `dat-soft-line` |
-| X27 | Day as a ring | ring, drag, shares | finished | `dat-ring-day` |
-| X28 | Year of small squares | calendar, zoom, legend | finished | `dat-heat-year` |
-| X29 | Hundred dots that regroup | people, question, dots | finished | `dat-dots-people` |
-| X30 | Falling drop true to scale | photograph, time, scale | finished | `dat-photo-scale` |
+| X20 | Daylight around the year | three places, turn the hand to a day | finished | `dat-ring-calendar` |
+| X21 | Shots on the court | both halves, first, second; four spots | finished | `dat-shot-map` |
+| X22 | Draw your guess, then look | drawing, result, try again; keys too | finished | `dat-guess-line` |
+| X23 | One number that explains itself | number, sentence, slider | finished | `dat-one-number` |
+| X24 | Week in glass columns | bars, hours, photograph | finished | `dat-glass-bars` |
+| X25 | Soft line over a year | line, compare, scrub | finished | `dat-soft-line` |
+| X26 | Day as a ring | ring, drag, shares | finished | `dat-ring-day` |
+| X27 | Year of small squares | calendar, zoom, legend | finished | `dat-heat-year` |
+| X28 | Hundred dots that regroup | people, question, dots | finished | `dat-dots-people` |
+| X29 | Falling drop true to scale | photograph, time, scale | finished | `dat-photo-scale` |
 
 ## Y. Dashboards
 
@@ -1031,16 +967,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Y14 | Night watch at the helm | rock ahead or clear water, steer by 1° or 10° | finished | `dash-cockpit-boat` |
 | Y15 | Three beds under glass | dry or fine, water a bed, vent open or shut | finished | `dash-greenhouse` |
 | Y16 | Order rail over the pass | late, next, all out; plates still to cook | finished | `dash-kitchen-pass` |
-| Y17 | Money on a cork wall | bills late, asked, paid; hours as tally marks | finished | `dash-studio-wall` |
-| Y18 | Control panel, small railway | running or stopped, clock slider, a minute less waiting | finished | `dash-train-hall` |
-| Y19 | Eight rooms at night | lit where something changed, all dark, notes for seven o'clock | finished | `dash-night-ward` |
-| Y20 | A house cut open | rooms on or off, sun against street, what you pay | finished | `dash-energy-house` |
-| Y21 | Parcels through one depot | piles waiting, move people, when each clears | finished | `dash-post-office` |
-| Y22 | House energy now | dashboard, flow, day scrub | finished | `dash-home-energy` |
-| Y23 | Shopkeeper's day | dashboard, stock, one task | finished | `dash-shop-today` |
-| Y24 | Week of rest and steps | dashboard, health, week | finished | `dash-body-week` |
-| Y25 | What is left this month | dashboard, bills, drag | finished | `dash-money-month` |
-| Y26 | Crew's week | dashboard, people, drag | finished | `dash-crew-board` |
+| Y17 | Eight rooms at night | lit where something changed, all dark, notes for seven o'clock | finished | `dash-night-ward` |
+| Y18 | House energy now | dashboard, flow, day scrub | finished | `dash-home-energy` |
+| Y19 | Shopkeeper's day | dashboard, stock, one task | finished | `dash-shop-today` |
+| Y20 | Week of rest and steps | dashboard, health, week | finished | `dash-body-week` |
+| Y21 | What is left this month | dashboard, bills, drag | finished | `dash-money-month` |
+| Y22 | Crew's week | dashboard, people, drag | finished | `dash-crew-board` |
 
 ## Z. Shop
 
@@ -1056,24 +988,21 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Z8 | Size guide |  | finished | `shop-fit` |
 | Z9 | Order on its way |  | finished | `shop-way` |
 | Z10 | Receipt |  | finished | `shop-slip` |
-| Z11 | Market stall with paper bag | empty, filling, paid; six crates, scales, last one back | finished | `shop-market-stall` |
-| Z12 | Wicker basket you see into | full, things out, empty; drag, press or keys | finished | `shop-basket-real` |
-| Z13 | Receipt that prints your order | four questions, one line changed, ready to pay, paid, cash later | finished | `shop-till-roll` |
-| Z14 | Room photo with buying pins | nothing taken, some, all six, in the basket | finished | `shop-lookbook` |
-| Z15 | Tailor's tape finds your size | chest, waist, hips; five sizes, made to fit | finished | `shop-size-tape` |
-| Z16 | Name cut as you type | brass, walnut, leather; empty, up to 14 letters | finished | `shop-engrave` |
-| Z17 | Gift box with three hollows | empty, part full, full, lid on with ribbon, open again | finished | `shop-bundle-box` |
-| Z18 | Jar that knows its refill | offered, on, one left out, stopped; any day looked at | finished | `shop-refill` |
-| Z19 | Return on the parcel's label | nothing ticked, one to three things, three ways, done | finished | `shop-return` |
-| Z20 | Painted vase turned by hand | five places, drag, keys, in the basket | finished | `shop-gallery-spin` |
-| Z21 | Bring the one that fits | size help, fit, wash | finished | `shop-size-help` |
-| Z22 | Bag in glass | colours, amounts, later, bring back | finished | `shop-bag-glass` |
-| Z23 | Chair in five velvets | swipe the wall, press a colour | finished | `shop-colour-photo` |
-| Z24 | Three things on a shelf | bundle, saving counted | finished | `shop-bundle-build` |
-| Z25 | Where the parcel is | hour window, day, neighbour, locker | finished | `shop-track-parcel` |
-| Z26 | Two teapots and a seam | compare, either side, what is the same | finished | `shop-compare-two` |
-| Z27 | Checkout in one card | three steps, mistakes, done | finished | `shop-checkout-one` |
-| Z28 | Sending back in three presses | sentence, dates, change of mind | finished | `shop-return-easy` |
+| Z11 | Wicker basket you see into | full, things out, empty; drag, press or keys | finished | `shop-basket-real` |
+| Z12 | Receipt that prints your order | four questions, one line changed, ready to pay, paid, cash later | finished | `shop-till-roll` |
+| Z13 | Room photo with buying pins | nothing taken, some, all six, in the basket | finished | `shop-lookbook` |
+| Z14 | Tailor's tape finds your size | chest, waist, hips; five sizes, made to fit | finished | `shop-size-tape` |
+| Z15 | Name cut as you type | brass, walnut, leather; empty, up to 14 letters | finished | `shop-engrave` |
+| Z16 | Jar that knows its refill | offered, on, one left out, stopped; any day looked at | finished | `shop-refill` |
+| Z17 | Return on the parcel's label | nothing ticked, one to three things, three ways, done | finished | `shop-return` |
+| Z18 | Painted vase turned by hand | five places, drag, keys, in the basket | finished | `shop-gallery-spin` |
+| Z19 | Bring the one that fits | size help, fit, wash | finished | `shop-size-help` |
+| Z20 | Bag in glass | colours, amounts, later, bring back | finished | `shop-bag-glass` |
+| Z21 | Chair in five velvets | swipe the wall, press a colour | finished | `shop-colour-photo` |
+| Z22 | Three things on a shelf | bundle, saving counted | finished | `shop-bundle-build` |
+| Z23 | Two teapots and a seam | compare, either side, what is the same | finished | `shop-compare-two` |
+| Z24 | Checkout in one card | three steps, mistakes, done | finished | `shop-checkout-one` |
+| Z25 | Sending back in three presses | sentence, dates, change of mind | finished | `shop-return-easy` |
 
 ## AA. Accounts and settings
 
@@ -1086,17 +1015,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AA5 | Profile |  | finished | `acc-me` |
 | AA6 | Plan and payments |  | finished | `acc-pay` |
 | AA7 | First visit |  | finished | `acc-first` |
-| AA8 | Your key off the rack | rack, code or passkey, wrong code, in, add, take away, hang back | finished | `acc-key-rack` |
-| AA9 | Plan on a ship's telegraph | same, more from today, less from next bill, stop, done, put back | finished | `acc-plan-dial` |
-| AA10 | House front with your curtains | everyone, friends, nobody; seen by a stranger or a friend | finished | `acc-privacy-curtains` |
-| AA11 | Your devices on a table | five lit, one dark, all others dark, brought back | finished | `acc-devices-table` |
-| AA12 | Leaving with a packed box | nothing packed, some, all, box closed, come back | finished | `acc-pack-up` |
-| AA13 | Paper face you cut yourself | six pieces, five cuts, ten colours, tilt, shuffle, save as PNG | finished | `acc-avatar-studio` |
-| AA14 | Come in with one press | sign in, stop, other ways | finished | `acc-face-glass` |
-| AA15 | Settings in your own words | search by the trouble | finished | `acc-settings-search` |
-| AA16 | Who may do what at home | family, said as a sentence | finished | `acc-family` |
-| AA17 | Choose how it looks | light, dark, by the sun, my picture | finished | `acc-theme-wall` |
-| AA18 | What we keep about you | squares true to size, take it, delete it | finished | `acc-data-yours` |
+| AA8 | Plan on a ship's telegraph | same, more from today, less from next bill, stop, done, put back | finished | `acc-plan-dial` |
+| AA9 | Your devices on a table | five lit, one dark, all others dark, brought back | finished | `acc-devices-table` |
+| AA10 | Paper face you cut yourself | six pieces, five cuts, ten colours, tilt, shuffle, save as PNG | finished | `acc-avatar-studio` |
+| AA11 | Come in with one press | sign in, stop, other ways | finished | `acc-face-glass` |
+| AA12 | Settings in your own words | search by the trouble | finished | `acc-settings-search` |
+| AA13 | Who may do what at home | family, said as a sentence | finished | `acc-family` |
+| AA14 | Choose how it looks | light, dark, by the sun, my picture | finished | `acc-theme-wall` |
+| AA15 | What we keep about you | squares true to size, take it, delete it | finished | `acc-data-yours` |
 
 ## AB. Motion
 
@@ -1114,27 +1040,25 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AB10 | Press and release |  | finished | `move-press` |
 | AB11 | Drag and throw |  | finished | `move-throw` |
 | AB12 | Look here |  | finished | `move-look` |
-| AB13 | Letter folded into its envelope | open, folding, shut; pull the edge or press | finished | `move-fold-letter` |
-| AB14 | List that falls into order | three orders, can change its mind mid-fall | finished | `move-domino-run` |
-| AB15 | Curtain on a real rope | closed, open, next scene behind it | finished | `move-curtain-rope` |
-| AB16 | One number poured between glasses | tilt, make even, all in one | finished | `move-pour` |
-| AB17 | Deck thumbed by hand | one card, drag, riffle | finished | `move-stack-deck` |
-| AB18 | Colour theme soaks the paper | five inks, from where you press | finished | `move-ink-spread` |
-| AB19 | Swinging lamp picks one | five objects, settles over the chosen one | finished | `move-pendulum-tabs` |
-| AB20 | Nest box built by scrolling | six steps, holds when you stop, runs backwards | finished | `move-assemble-scroll` |
-| AB21 | Headline on three strings | pluck by hand or key, sound if asked for | finished | `move-elastic-line` |
-| AB22 | Still life through the day | 06:00 to 20:00, shadow length read out | finished | `move-shadow-day` |
-| AB23 | Crane sets the page down | coming down, standing, taken away | finished | `move-crane-in` |
-| AB24 | Fridge words that snap together | push, snap, six suggestions, read out | finished | `move-magnet-words` |
-| AB25 | Letter that opens into its picture | press, drag, back into the letter | finished | `move-word-to-picture` |
-| AB26 | Small photo that grows into its page | open, pull down to go back | finished | `move-shared-photo` |
-| AB27 | Large number whose digits roll | up, down, by slider | finished | `move-number-odometer-soft` |
-| AB28 | Wall of pictures that makes room for the hand | near, kept, arrows | finished | `move-magnet-grid` |
-| AB29 | Room that wakes with morning light | by itself, by hand, again | finished | `move-light-sweep` |
-| AB30 | Picture in a clear block that tilts | pointer, drag, keys | finished | `move-tilt-gloss` |
-| AB31 | Word that melts into the next | by itself, by press, stopped | finished | `move-text-swap-melt` |
-| AB32 | One picture that turns out to be a wall | scroll out, fly into one, back | finished | `move-scroll-zoom-out` |
-| AB33 | Spring to set and copy | stiffness, calm, copy as CSS | finished | `move-spring-settle` |
+| AB13 | List that falls into order | three orders, can change its mind mid-fall | finished | `move-domino-run` |
+| AB14 | Curtain on a real rope | closed, open, next scene behind it | finished | `move-curtain-rope` |
+| AB15 | One number poured between glasses | tilt, make even, all in one | finished | `move-pour` |
+| AB16 | Deck thumbed by hand | one card, drag, riffle | finished | `move-stack-deck` |
+| AB17 | Colour theme soaks the paper | five inks, from where you press | finished | `move-ink-spread` |
+| AB18 | Swinging lamp picks one | five objects, settles over the chosen one | finished | `move-pendulum-tabs` |
+| AB19 | Nest box built by scrolling | six steps, holds when you stop, runs backwards | finished | `move-assemble-scroll` |
+| AB20 | Headline on three strings | pluck by hand or key, sound if asked for | finished | `move-elastic-line` |
+| AB21 | Still life through the day | 06:00 to 20:00, shadow length read out | finished | `move-shadow-day` |
+| AB22 | Fridge words that snap together | push, snap, six suggestions, read out | finished | `move-magnet-words` |
+| AB23 | Letter that opens into its picture | press, drag, back into the letter | finished | `move-word-to-picture` |
+| AB24 | Small photo that grows into its page | open, pull down to go back | finished | `move-shared-photo` |
+| AB25 | Large number whose digits roll | up, down, by slider | finished | `move-number-odometer-soft` |
+| AB26 | Wall of pictures that makes room for the hand | near, kept, arrows | finished | `move-magnet-grid` |
+| AB27 | Room that wakes with morning light | by itself, by hand, again | finished | `move-light-sweep` |
+| AB28 | Picture in a clear block that tilts | pointer, drag, keys | finished | `move-tilt-gloss` |
+| AB29 | Word that melts into the next | by itself, by press, stopped | finished | `move-text-swap-melt` |
+| AB30 | One picture that turns out to be a wall | scroll out, fly into one, back | finished | `move-scroll-zoom-out` |
+| AB31 | Spring to set and copy | stiffness, calm, copy as CSS | finished | `move-spring-settle` |
 
 ## AC. Small things
 
@@ -1158,11 +1082,10 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AC16 | Small number on beads | add, take, flick, type; 0 to 999 | finished | `tiny-count-abacus` |
 | AC17 | Shortcuts as keys that go down | keep, drop, undo, closer | finished | `tiny-key-caps` |
 | AC18 | Glass tags on a photograph | type, suggested, take off | finished | `tiny-glass-tags` |
-| AC19 | Pile of faces that opens | closed, open, met | finished | `tiny-avatars-hello` |
-| AC20 | Stars under one sliding finger | half steps, word and colour change, told | finished | `tiny-rating-soft` |
-| AC21 | Large code that light runs through | copied, not allowed to copy | finished | `tiny-copy-code` |
-| AC22 | Small living glass chips | battery, rain, bus, door; each opens | finished | `tiny-living-chips` |
-| AC23 | Hint that magnifies the thing itself | point, finger, arrows, chosen | finished | `tiny-tooltip-lens` |
+| AC19 | Stars under one sliding finger | half steps, word and colour change, told | finished | `tiny-rating-soft` |
+| AC20 | Large code that light runs through | copied, not allowed to copy | finished | `tiny-copy-code` |
+| AC21 | Small living glass chips | battery, rain, bus, door; each opens | finished | `tiny-living-chips` |
+| AC22 | Hint that magnifies the thing itself | point, finger, arrows, chosen | finished | `tiny-tooltip-lens` |
 
 ## AD. Whole pages
 

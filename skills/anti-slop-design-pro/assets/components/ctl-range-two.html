@@ -5,65 +5,62 @@ use: a range over things people look for: price, size, age, distance; with the t
 not: fewer than about twenty things; show them all
 motion: the flags follow the hand 1:1; the windows between them light one by one as a flag goes by
 keys: two sliders: arrows ten euros, Page keys fifty, Home and End to the edges; they cannot cross
-picture: an evening sky over a wooded hill; the hill is as high as the count at each price
+picture: one real mountain at nightfall, with a window for every cabin; the dear ones are to the right
 -->
 <style>
-.c-ctl-range-two{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
-.c-ctl-range-two .in{position:relative;isolation:isolate;height:28rem;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-.c-ctl-range-two img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.c-ctl-range-two .sky{z-index:-1;object-position:50% 40%;filter:brightness(.62) saturate(1.1)}
-.c-ctl-range-two .in::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(oklch(from var(--accent) .24 .07 275/.7),oklch(from var(--accent) .4 .09 300/.3) 48%,#0000 74%)}
-.c-ctl-range-two .hill,.c-ctl-range-two .land{position:absolute;inset:0}
-.c-ctl-range-two .hill img{object-position:50% 96%}
-.c-ctl-range-two .far img{filter:brightness(.44) saturate(.6)}.c-ctl-range-two .far .land::after,.c-ctl-range-two .near .land::after{content:"";position:absolute;inset:0}
-.c-ctl-range-two .far .land::after{background:oklch(from var(--accent) .22 .06 275/.5)}
-.c-ctl-range-two .near img{filter:brightness(.74) saturate(1.25) contrast(1.08)}.c-ctl-range-two .near .land::after{background:linear-gradient(oklch(from var(--accent) .8 .12 55/.3),#0000 74%)}
+.c-ctl-range-two{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body)}
+.c-ctl-range-two .in{position:relative;isolation:isolate;height:max(33rem,52cqi);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(oklch(from var(--accent) .2 .055 268),oklch(from var(--accent) .3 .08 272) 36%,oklch(from var(--accent) .43 .085 300) 58%,oklch(from var(--accent) .6 .09 350) 74%,oklch(from var(--accent) .76 .1 48) 92%)}
+/* The same mountain twice: dark, and in the light of its windows between the flags */
+.c-ctl-range-two .hill{position:absolute;left:50%;bottom:0;z-index:-1;width:max(100%,52rem);height:auto;translate:-50% 12%}
+.c-ctl-range-two .hill img{display:block;width:100%;height:auto;filter:brightness(.2) saturate(.55) contrast(1.05)}
+.c-ctl-range-two .near{clip-path:inset(0 var(--r) 0 var(--l))}.c-ctl-range-two .near img{filter:brightness(.5) sepia(.42) saturate(1.5)}
+.c-ctl-range-two .in::after{content:"";position:absolute;inset:auto 0 0;height:20%;z-index:-1;background:linear-gradient(#0000,oklch(from var(--accent) .13 .035 268/.92))}
 .c-ctl-range-two svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.c-ctl-range-two .edge{fill:none;stroke:oklch(from var(--accent) .88 .09 62);stroke-width:1.5;stroke-opacity:.6}
-.c-ctl-range-two .hut path{fill:oklch(from var(--accent) .13 .03 275)}.c-ctl-range-two .hut rect{fill:oklch(from var(--accent) .4 .04 275);transition:fill .3s}
-.c-ctl-range-two .hut circle{fill:oklch(from var(--accent) .84 .15 72);opacity:0;transition:opacity .3s}
-.c-ctl-range-two .hut.on rect{fill:oklch(from var(--accent) .93 .13 86);transition-duration:.08s}.c-ctl-range-two .hut.on circle{opacity:.3;transition-duration:.08s}
+.c-ctl-range-two .hut .w{fill:oklch(from var(--accent) .46 .04 268);transition:fill .3s}.c-ctl-range-two .hut .g{fill:url(#ctl-range-two-g);opacity:0;transition:opacity .3s}
+.c-ctl-range-two .hut.on .w{fill:oklch(from var(--accent) .95 .1 88);transition-duration:.08s}.c-ctl-range-two .hut.on .g{opacity:1;transition-duration:.08s}
 .c-ctl-range-two .flag{position:absolute;top:0;left:0;width:0;height:100%;pointer-events:none}
-.c-ctl-range-two .flag::before{content:"";position:absolute;left:-1.5px;width:3px;top:var(--t,10rem);bottom:0;border-radius:2px;background:linear-gradient(90deg,#fff,rgb(255 255 255/.55));box-shadow:0 0 5px rgb(0 0 0/.5)}
-.c-ctl-range-two .flag b{position:absolute;top:var(--t,10rem);display:grid;place-items:center;min-width:4.6rem;height:46px;padding:0 12px;font-weight:650;font-size:1.0625rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:oklch(from var(--accent) .26 .06 275);background:linear-gradient(#fff,oklch(from var(--accent) .9 .025 70));box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px rgb(0 0 0/.16),0 3px 4px rgb(0 0 0/.3),0 12px 20px -4px rgb(0 0 0/.55);cursor:grab;pointer-events:auto;touch-action:none}
+.c-ctl-range-two .flag::before{content:"";position:absolute;left:-1px;width:2px;top:calc(var(--t) + 26px);bottom:0;background:linear-gradient(#fff,rgb(255 255 255/.16))}
+.c-ctl-range-two .flag b{position:absolute;top:var(--t);display:grid;place-items:center;min-width:5.2rem;height:52px;padding:0 16px;border-radius:min(var(--radius-control),99px);translate:-50% 0;font-weight:600;font-size:1.25rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#111;background:linear-gradient(#fff,#eeedf0);box-shadow:inset 0 -1px 2px rgb(0 0 0/.1),0 14px 28px -8px rgb(0 0 0/.6);cursor:grab;pointer-events:auto;touch-action:none}
 .c-ctl-range-two .flag b::after{content:"";position:absolute;inset:-8px -6px}
 .c-ctl-range-two .flag b:active{cursor:grabbing}
-.c-ctl-range-two .lo b{right:-1.5px;border-radius:15px 4px 4px 15px}.c-ctl-range-two .hi b{left:-1.5px;border-radius:4px 15px 15px 4px}
-.c-ctl-range-two .flag input{position:absolute;left:-20px;top:var(--t,10rem);width:40px;height:44px;margin:0;opacity:0;pointer-events:none}
+.c-ctl-range-two .flag input{position:absolute;left:-20px;top:var(--t);width:40px;height:44px;margin:0;opacity:0;pointer-events:none}
 .c-ctl-range-two .flag:has(:focus-visible) b{outline:3px solid #fff;outline-offset:3px}
-.c-ctl-range-two .say{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);pointer-events:none}
-.c-ctl-range-two h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
-.c-ctl-range-two p{margin:10px 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-ctl-range-two .say{position:absolute;left:0;right:0;top:clamp(26px,3.6cqi,64px);padding:0 20px;text-align:center;pointer-events:none}
+.c-ctl-range-two h2{margin:0;font:var(--display-weight) clamp(3rem,9cqi,9rem)/.95 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-ctl-range-two p{margin:12px 0 0;font-weight:500;font-size:clamp(1.0625rem,1.7cqi,1.625rem);line-height:1.4;text-wrap:balance}
+@container (max-width:40rem){.c-ctl-range-two .flag b{min-width:4.4rem;height:48px;padding:0 12px;font-size:1.125rem}}
 @media (forced-colors:active){.c-ctl-range-two .flag b{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-ctl-range-two *{transition:none!important}}
 </style>
 <section class="c-ctl-range-two" aria-labelledby="ctl-range-two-h"><div class="in">
-  <img class="sky" src="pictures/sky-2.webp" alt="Soft evening clouds"><div class="hill far"><div class="land"><img src="pictures/place-23.webp" alt="A wooded hillside in autumn"></div></div><div class="hill near"><div class="land"><img src="pictures/place-23.webp" alt=""></div></div>
-  <svg aria-hidden="true"><path class="edge"/><g class="huts"></g></svg>
+  <div class="hill"><img src="pictures/peak-front.webp" width="1920" height="640" alt="A steep mountain at nightfall"></div><div class="hill near"><img src="pictures/peak-front.webp" width="1920" height="640" alt=""></div>
+  <svg aria-hidden="true"><defs><radialGradient id="ctl-range-two-g"><stop style="stop-color:oklch(from var(--accent) .86 .14 74/.8)"/><stop offset=".3" style="stop-color:oklch(from var(--accent) .78 .15 62/.3)"/><stop offset="1" style="stop-color:oklch(from var(--accent) .78 .15 62/0)"/></radialGradient></defs><g class="huts"></g></svg>
   <div class="say"><h2 id="ctl-range-two-h"></h2><p role="status"></p></div>
-  <div class="flag lo"><input type="range" name="from" min="40" max="400" step="10" value="110" aria-label="From"><b></b></div>
-  <div class="flag hi"><input type="range" name="to" min="40" max="400" step="10" value="230" aria-label="Up to"><b></b></div>
+  <div class="flag lo"><input type="range" name="from" min="40" max="400" step="10" value="140" aria-label="From"><b></b></div>
+  <div class="flag hi"><input type="range" name="to" min="40" max="400" step="10" value="290" aria-label="Up to"><b></b></div>
 </div></section>
 <script type="module">
-// One number for each cabin, what a night costs. Put your own here; hill, lights and count are made from it.
-const PRICES = [48, 55, 62, 64, 71, 74, 76, 79, 83, 85, 88, 92, 94, 95, 97, 99, 103, 105, 108, 109, 112, 114, 115, 117, 118, 119, 122, 124, 125, 127, 128, 129, 132, 134, 135, 137, 138, 139, 142, 145, 147, 149, 153, 155, 158, 159, 163, 165, 168, 174, 177, 179, 184, 189, 195, 198, 205, 209, 214, 219, 224, 228, 235, 239, 245, 249, 255, 259, 264, 268, 273, 279, 285, 289, 298, 305, 312, 319, 329, 345, 358, 372, 389];
-const clip = (v, a, b) => Math.max(a, Math.min(b, v)), MIN = 40, MAX = 400, BIN = 20, GAP = 20, bins = Array.from({ length: (MAX - MIN) / BIN }, (_, i) => PRICES.filter((p) => p >= MIN + i * BIN && (p < MIN + (i + 1) * BIN)));
+// One number for each cabin, what a night costs. Put your own here; the lights and the count are made from it.
+const PRICES = [48, 56, 84, 96, 112, 124, 132, 146, 158, 164, 168, 176, 184, 188, 192, 198, 204, 206, 209, 212, 216, 219, 224, 227, 232, 238, 244, 248, 256, 262, 274, 286, 292, 306, 318, 334, 352, 384];
+const clip = (v, a, b) => Math.max(a, Math.min(b, v)), MIN = 40, MAX = 400, GAP = 20;
+// The mountain’s own outline in the picture, left to right, as parts of its width and height: no window hangs in the sky.
+const RIDGE = [[0, .81], [.06, .81], [.12, .81], [.18, .78], [.24, .72], [.3, .62], [.34, .55], [.38, .47], [.42, .32], [.45, .18], [.48, .09], [.5, .1], [.52, .14], [.55, .26], [.58, .4], [.62, .52], [.68, .62], [.74, .72], [.8, .79], [.88, .81], [1, .81]];
+const ridge = (x) => { const i = clip(RIDGE.findIndex((p) => p[0] >= x), 1, RIDGE.length - 1), [a, b] = RIDGE[i - 1], [c, d] = RIDGE[i]; return b + (d - b) * (x - a) / (c - a); };
 for (const s of document.querySelectorAll('.c-ctl-range-two')) {
-  const $ = (q) => s.querySelector(q), box = $('.in'), [lo, hi] = s.querySelectorAll('.flag'), kl = lo.querySelector('input'), kh = hi.querySelector('input'), near = $('.near'), g = $('.huts'); let v = [+kl.value, +kh.value], W = 1, H = 1, pad = 60, held = null;
-  g.innerHTML = PRICES.map(() => '<g class="hut"><circle r="13"/><path d="M-7 7V-1L0-8 7-1V7z"/><rect x="-2.6" y="-1" width="5.2" height="5"/></g>').join(''); const huts = [...g.children], X = (p) => pad + (p - MIN) / (MAX - MIN) * (W - pad * 2), P = (x) => MIN + (x - pad) / (W - pad * 2) * (MAX - MIN);
-  const show = () => { const n = PRICES.map((p, i) => { const on = p >= v[0] && p <= v[1]; huts[i].classList.toggle('on', on); return on; }).filter(Boolean).length; [lo, hi].forEach((f, i) => { f.style.transform = `translateX(${X(v[i]).toFixed(1)}px)`; f.querySelector('b').textContent = `€${Math.round(v[i] / 10) * 10}`; f.style.zIndex = 1 + (held?.i === i); }); near.style.clipPath = `inset(0 ${(W - X(v[1])).toFixed(1)}px 0 ${X(v[0]).toFixed(1)}px)`; $('h2').textContent = n ? `${n} ${n === 1 ? 'cabin' : 'cabins'}` : 'No cabin'; $('p').textContent = `lit for the night, of ${PRICES.length} on the hill.`; };
+  const $ = (q) => s.querySelector(q), box = $('.in'), [lo, hi] = s.querySelectorAll('.flag'), kl = lo.querySelector('input'), kh = hi.querySelector('input'), near = $('.near'), hill = $('.hill'), g = $('.huts'); let v = [+kl.value, +kh.value], W = 1, H = 1, pad = 60, off = 0, wide = 1, held = null;
+  g.innerHTML = PRICES.map(() => '<g class="hut"><circle class="g" r="26"/><rect class="w" x="-4" y="-5" width="8" height="10" rx="1.6"/></g>').join(''); const huts = [...g.children], X = (p) => pad + (p - MIN) / (MAX - MIN) * (W - pad * 2), P = (x) => MIN + (x - pad) / (W - pad * 2) * (MAX - MIN);
+  const show = () => { const n = PRICES.map((p, i) => { const on = p >= v[0] && p <= v[1]; huts[i].classList.toggle('on', on); return on; }).filter(Boolean).length; [lo, hi].forEach((f, i) => { f.style.transform = `translateX(${X(v[i]).toFixed(1)}px)`; f.querySelector('b').textContent = `€${Math.round(v[i] / 10) * 10}`; f.style.zIndex = 1 + (held?.i === i); }); near.style.setProperty('--l', `${(X(v[0]) - off).toFixed(1)}px`); near.style.setProperty('--r', `${(off + wide - X(v[1])).toFixed(1)}px`); $('h2').textContent = n ? `${n} ${n === 1 ? 'cabin' : 'cabins'}` : 'No cabin'; $('p').textContent = `with a light on tonight, of ${PRICES.length} on the hill`; };
   const keys = () => { kl.value = v[0]; kh.value = v[1]; kl.setAttribute('aria-valuetext', `${kl.value} euros a night`); kh.setAttribute('aria-valuetext', `${kh.value} euros a night`); };
   const set = (i, p, done) => { p = clip(p, i ? v[0] + GAP : MIN, i ? MAX : v[1] - GAP); if (done) p = Math.round(p / 10) * 10; v[i] = p; show(); if (done) { keys(); (i ? kh : kl).dispatchEvent(new Event('range', { bubbles: true })); } };
-  const draw = () => { W = box.clientWidth; H = box.clientHeight; pad = W < 600 ? 74 : 92; const floor = H - (W < 600 ? 34 : 38), top = Math.max(...bins.map((b) => b.length)), up = (H * (W < 600 ? .44 : .47)) / top, cw = (W - pad * 2) / bins.length, k = clip(cw / 34, .62, 1.15);
-    // the hill passes over the middle of every step of twenty euros at the height of its count
-    const pts = [[-20, floor + 14], [pad * .4, floor + 2], ...bins.map((b, i) => [pad + (i + .5) * cw, floor - 12 - b.length * up]), [W - pad * .4, floor], [W + 20, floor + 12]]; let d = `M${pts[0].join(' ')}`; for (let i = 0; i < pts.length - 1; i++) { const [a, b, c, e] = [pts[i - 1] || pts[i], pts[i], pts[i + 1], pts[i + 2] || pts[i + 1]]; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, ...c].map((n) => n.toFixed(1)).join(' ')}`; }
-    $('.edge').setAttribute('d', d); const shut = `${d}L${W + 20} ${H + 9}L-20 ${H + 9}z`; for (const m of s.querySelectorAll('.land')) m.style.clipPath = `path("${shut}")`; let n = 0; bins.forEach((b) => { const odd = b.map((p) => Math.sin(p * 91.7)), row = odd.map((o) => odd.filter((q) => q < o).length); b.forEach((p, j) => huts[n++].setAttribute('transform', `translate(${(X(p) + odd[j] * 3).toFixed(1)} ${(floor + 6 - row[j] * up + Math.sin(p * 7.3) * up * .22).toFixed(1)}) scale(${k.toFixed(2)})`)); });
-    box.style.setProperty('--t', `${H * (W < 600 ? .29 : .315)}px`); show(); };
+  const draw = () => { W = box.clientWidth; H = box.clientHeight; pad = W < 600 ? 44 : Math.max(70, W * .08); wide = hill.offsetWidth; const tall = hill.offsetHeight, top = H - tall * .88, k = clip(W / 1000, .8, 2.2); off = (W - wide) / 2;
+    // each window stands on the face of the mountain, somewhere between its edge and its foot
+    PRICES.forEach((p, i) => { const x = X(p), y0 = top + ridge((x - off) / wide) * tall + 24 * k, y1 = H - 34 * k, r = i * .618034 % 1; huts[i].setAttribute('transform', `translate(${x.toFixed(1)} ${Math.min(y1, y0 + (y1 - y0) * (.06 + r * .9)).toFixed(1)}) scale(${k.toFixed(2)})`); });
+    box.style.setProperty('--t', `${($('.say').offsetTop + $('.say').offsetHeight + (W < 600 ? 22 : 18)).toFixed(0)}px`); show(); };
   [lo, hi].forEach((f, i) => { const b = f.querySelector('b'), k = f.querySelector('input'); b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); k.focus({ preventScroll: true, focusVisible: false }); held = { i, off: e.clientX - X(v[i]) }; });
     b.addEventListener('pointermove', (e) => { if (held?.i === i) set(i, P(e.clientX - held.off)); }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { if (held?.i === i) { held = null; set(i, v[i], true); } });
     k.addEventListener('input', () => set(i, +k.value, true)); k.addEventListener('keydown', (e) => { const by = { PageUp: 50, PageDown: -50 }[e.key]; if (by) { e.preventDefault(); set(i, v[i] + by, true); } }); });
   // A press on the hill itself fetches the nearer flag.
   box.addEventListener('click', (e) => { if (e.target.closest('b')) return; const r = box.getBoundingClientRect(); if (e.clientY - r.top < H * .4) return; const p = P(e.clientX - r.left); set(+(Math.abs(p - v[1]) < Math.abs(p - v[0])), p, true); });
-  new ResizeObserver(draw).observe(box); draw(); keys();
+  const ro = new ResizeObserver(draw); ro.observe(box); ro.observe($('.say')); draw(); keys();
 }
 </script>

@@ -20,7 +20,7 @@ picture: place-2.webp, wide, with two small walkers one can lose. Where they are
 .c-soc-share-frame .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .c-soc-share-frame{height:43rem;color:#fff;background:oklch(from var(--accent) .84 .05 55)}
 .c-soc-share-frame .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.c-soc-share-frame .veil{position:absolute;inset:0;background:oklch(from var(--accent) .34 .04 45/.5);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+.c-soc-share-frame .veil{position:absolute;inset:0;background:oklch(from var(--accent) .28 .04 45/.58);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
 /* The message they get lies under the frame and is empty until the piece arrives in it. */
 .c-soc-share-frame .their{position:absolute;inset:0;background:radial-gradient(90% 90% at 20% 0,oklch(from var(--accent) .97 .02 70),oklch(from var(--accent) .88 .05 52));opacity:0;transition:opacity .45s}.c-soc-share-frame.sent .their{opacity:1}
 .c-soc-share-frame .fr{position:absolute;left:0;top:0;overflow:hidden;border-radius:26px;corner-shape:var(--corner);cursor:grab;touch-action:none;outline-offset:5px;box-shadow:0 0 0 2.5px #fff,0 30px 60px -20px rgb(0 0 0/.6)}.c-soc-share-frame .fr:active{cursor:grabbing}.c-soc-share-frame.sent .fr{cursor:default;box-shadow:0 0 0 6px #fff,0 1px 2px 6px rgb(0 0 0/.12),0 26px 50px -18px rgb(80 40 10/.55)}
@@ -34,6 +34,7 @@ picture: place-2.webp, wide, with two small walkers one can lose. Where they are
 @container (max-width:39.99rem){.c-soc-share-frame .dock{flex-wrap:nowrap}.c-soc-share-frame label{width:52px;padding:0;justify-content:center}.c-soc-share-frame label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.c-soc-share-frame .go{flex:1;padding:0 12px}}
 @media (prefers-reduced-motion:reduce){.c-soc-share-frame *,.c-soc-share-frame ::before,.c-soc-share-frame ::after{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.c-soc-share-frame label:has(:checked){outline:3px solid Highlight}}
+.c-soc-share-frame .fr:not([style]){visibility:hidden}
 </style>
 <section class="c-soc-share-frame" aria-labelledby="soc-share-frame-h"><img class="bg" src="pictures/place-2.webp" alt="Dunes in long shadows, two small walkers at the bottom left"><div class="veil"></div><div class="their"></div>
   <div class="fr" tabindex="0" role="group" aria-label="The frame, arrows move it"><img src="pictures/place-2.webp" alt=""></div>

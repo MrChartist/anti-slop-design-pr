@@ -31,6 +31,7 @@ picture: a storm over a rocky headland; rain, wind, swell and firelight are draw
 .c-ctl-fader-bank .ch.held .cap{filter:brightness(1.06)}
 @container (max-width:46rem){.c-ctl-fader-bank .all{height:35rem;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 19rem}.c-ctl-fader-bank .desk{box-shadow:0 -1px 0 rgb(255 255 255/.16),0 -14px 30px rgb(0 0 0/.55)}}
 @media (forced-colors:active){.c-ctl-fader-bank .cap{border:3px solid ButtonText}}
+.c-ctl-fader-bank .say p{isolation:isolate}.c-ctl-fader-bank .say p::before{content:"";position:absolute;z-index:-1;inset:-18px -30px;background:radial-gradient(closest-side,rgb(0 0 0/.55),rgb(0 0 0/.42) 62%,#0000);pointer-events:none}.c-ctl-fader-bank .say p{position:relative;width:fit-content;max-width:100%}
 </style>
 <section class="c-ctl-fader-bank" aria-labelledby="ctl-fader-bank-h"><div class="all">
   <div class="view"><img src="pictures/sky-3.webp" alt="A dark sky over a rocky headland, the sea breaking on it"><canvas aria-hidden="true"></canvas><div class="say"><h2 id="ctl-fader-bank-h">Weather to sleep by</h2><p>Heavy rain, a fire going.</p></div></div>

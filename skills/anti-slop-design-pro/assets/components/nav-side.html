@@ -12,14 +12,14 @@ picture: any calm one behind the menu; it only gives the frost something to hold
 .c-side>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
 .c-side nav{position:relative;flex:none;display:flex;flex-direction:column;width:var(--w,64px);min-width:0}
 /* The frost goes on behind the page, so its round corners have frost behind them too. */
-.c-side nav::before{content:"";position:absolute;inset:0 -22rem 0 0;z-index:-1;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-side nav::before{content:"";position:absolute;inset:0 -22rem 0 0;z-index:-1;background:linear-gradient(color-mix(in oklab,var(--surface) 34%,transparent),color-mix(in oklab,var(--surface) 34%,transparent)),var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
 .c-side .scroll{flex:1;min-height:0;overflow:hidden auto;scrollbar-width:none;padding:14px 8px}
 .c-side ul{list-style:none;margin:0;padding:0}
-.c-side h3{margin:0;padding:18px 14px 5px;font:600 .875rem/1.3 var(--font-body);color:color-mix(in oklab,var(--ink) 80%,transparent)}
+.c-side h3{margin:0;padding:18px 14px 5px;font:600 .875rem/1.3 var(--font-body);color:color-mix(in oklab,var(--ink) 94%,transparent)}
 .c-side nav :is(a,button){position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:44px;padding:6px 14px;border:0;border-radius:min(var(--radius-control),22px);background:none;color:inherit;font:600 1rem/1.25 var(--font-body);letter-spacing:-.01em;text-align:left;text-decoration:none;cursor:pointer}
 .c-side svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.c-side .t{flex:1;min-width:0;overflow-wrap:anywhere}
-.c-side .n{font-size:.9375rem;color:color-mix(in oklab,var(--ink) 80%,transparent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-side .t{flex:1 1 3.5em;min-width:0;overflow-wrap:anywhere}
+.c-side .n{font-size:.9375rem;color:color-mix(in oklab,var(--ink) 94%,transparent);font-variant-numeric:tabular-nums;max-width:100%}.c-side:not(.icons) nav a{flex-wrap:wrap}
 .c-side .n.late{padding:2px 9px;border-radius:min(var(--radius-control),12px);background:var(--shine);color:var(--shine-ink);font-weight:600}
 .c-side nav [aria-current]{background:var(--soft);box-shadow:var(--soft-edge)}
 .c-side [aria-current] svg{fill:color-mix(in oklab,currentColor 16%,transparent)}

@@ -28,6 +28,8 @@ scene: glazed tiles, all lit from above: the shine stays where it is while the f
 .c-ground-tiles-turn .go{--go:var(--egg)}
 @container (max-width:40rem){.c-ground-tiles-turn h2{font-size:13cqi}.c-ground-tiles-turn p{font-size:1rem;margin:10px 0 16px}.c-ground-tiles-turn .say{left:22px;width:calc(100% - 40px)}.c-ground-tiles-turn fieldset{left:50%;right:auto;translate:-50% 50%}}
 @media (forced-colors:active){.c-ground-tiles-turn .t{forced-color-adjust:none}}
+/* The cleared place is one smooth slab: no joint runs through the words. */
+.c-ground-tiles-turn .t.plain{margin:0;border-radius:0}.c-ground-tiles-turn .t.plain::after{display:none}
 </style>
 <section class="c-ground-tiles-turn" aria-label="Quarter-circle tiles">
   <div class="wall" tabindex="0" role="group" aria-label="The wall. Arrow keys go from tile to tile and turn them"></div>

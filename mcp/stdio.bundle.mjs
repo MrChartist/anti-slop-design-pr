@@ -1149,9 +1149,12 @@ function palette(ground, hue, accentHue) {
     const dark2 = { l: 0.16, c: 0.03, h };
     return contrast(hex(light), bgHex) >= contrast(hex(dark2), bgHex) ? light : dark2;
   };
-  const inkC = worst(raw.ink, 7);
+  let inkC = worst(raw.ink, 7);
   const dark = contrast("#ffffff", g) > contrast("#000000", g);
-  const muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
+  const sc = lch(s), deepest = hex(dark ? { ...sc, l: sc.l + 0.07 } : { ...sc, l: sc.l + (inkC.l - sc.l) * 0.08 });
+  let muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
+  if (contrast(hex(muted), deepest) < 4.6) muted = solve(muted, deepest, 4.6, dark ? 1 : -1) ?? muted;
+  if (dark && contrast(hex(inkC), hex(muted)) < 1.6) inkC = { ...inkC, l: Math.max(inkC.l, 0.985), c: Math.min(inkC.c, 0.012) };
   let accent = raw.accent;
   if (Math.min(contrast(hex(accent), g), contrast(hex(accent), s)) < 3) accent = worst(accent, 3.05);
   const accentHex = hex(accent);
@@ -2527,7 +2530,7 @@ function measure() {
     x0 = Math.max(x0, 0);
     x1 = Math.min(x1, W);
     if (x1 - x0 < 3 || y1 - y0 < 3) return null;
-    if (y0 >= 0 && y1 <= H2) {
+    if (y0 >= 0 && y1 <= H2 && Number.isFinite(x0 + x1 + y0 + y1)) {
       const top = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2);
       if (top && !e.contains(top) && !top.contains(e) && getComputedStyle(e).pointerEvents !== "none") return null;
     }
@@ -3355,7 +3358,24 @@ async function blindFocus(page, max = 14) {
     await page.waitForTimeout(25);
     const b = await page.screenshot(opts);
     await page.evaluate(() => window.__at.focus({ preventScroll: true }));
-    if (a.equals(b)) bad.push(at6.n);
+    if (!a.equals(b)) continue;
+    const wide = async () => page.screenshot({ ...opts, clip: await page.evaluate(() => {
+      let e = window.__at, b2 = e.getBoundingClientRect();
+      for (let p = e.parentElement, k2 = 0; p && k2 < 4 && p !== document.body; p = p.parentElement, k2++) {
+        const q2 = p.getBoundingClientRect();
+        if (q2.width > 700 || q2.height > 500) break;
+        b2 = q2;
+      }
+      const x = Math.max(0, b2.x - 16), y = Math.max(0, b2.y - 16);
+      return { x, y, width: Math.max(8, Math.min(innerWidth - x, b2.width + 32)), height: Math.max(8, Math.min(innerHeight - y, b2.height + 32)) };
+    }) });
+    await page.waitForTimeout(300);
+    const on = await wide(), still2 = await wide();
+    await page.evaluate(() => window.__at.blur());
+    await page.waitForTimeout(300);
+    const off = await wide();
+    await page.evaluate(() => window.__at.focus({ preventScroll: true }));
+    if (!on.equals(still2) || on.equals(off)) bad.push(at6.n);
   }
   await page.evaluate(() => {
     document.activeElement?.blur?.();
@@ -3364,7 +3384,7 @@ async function blindFocus(page, max = 14) {
   await page.waitForTimeout(120);
   return bad;
 }
-async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, scheme, browser: given } = {}) {
+async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, scheme, browser: given, fonts = true } = {}) {
   const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
@@ -3383,9 +3403,14 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
           }, { once: true });
           new PerformanceObserver((l) => {
             if (!quiet2) {
-              for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value;
+              for (const e of l.getEntries()) if (!e.hadRecentInput) {
+                window.__shift += e.value;
+                (window.__jumps ??= []).push([e.startTime, e.value, e.sources?.length > 0 && e.sources.every((s) => s.node?.nodeType === 3)]);
+              }
             }
           }).observe({ type: "layout-shift", buffered: true });
+          window.__swaps = [];
+          document.fonts?.addEventListener?.("loadingdone", () => window.__swaps.push(performance.now()));
         } catch {
         }
       });
@@ -3433,7 +3458,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
       const m2 = await page.evaluate(measure);
       m2.loops = await page.evaluate(moving);
       if (label === "desktop") {
-        m2.shift = await page.evaluate(() => window.__shift || 0);
+        m2.shift = await page.evaluate((swap) => swap ? window.__shift || 0 : (window.__jumps || []).filter(([at6, , words3]) => !words3 && !window.__swaps.some((s) => Math.abs(s - at6) < 300)).reduce((n, [, v]) => n + v, 0), fonts);
         if (m2.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m2.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`);
       }
       Object.assign(said, waivers(await page.evaluate(notes)));
@@ -3599,7 +3624,12 @@ function breakage() {
     }
   }
   if (cut2.length) out.push(`${cut2.length} text cut off: ${cut2.slice(0, 3).map(name2).join("; ")}`);
-  const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
+  const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0 && [...e.childNodes].some((n) => {
+    if (n.nodeType !== 3 || !n.textContent.trim()) return false;
+    const r = document.createRange(), q2 = e.getBoundingClientRect();
+    r.selectNodeContents(n);
+    return [...r.getClientRects()].some((b) => b.right > q2.right + 2 || b.left < q2.left - 2);
+  }));
   if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name2).join("; ")}`);
   const pen = document.createElement("canvas").getContext("2d"), ink2 = (e, n, b) => {
     const c = getComputedStyle(e), z = parseFloat(c.fontSize);
@@ -3613,16 +3643,37 @@ function breakage() {
     r.selectNodeContents(n);
     return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, ink2(e, n, b))]);
   })).filter(([, r]) => r.width > 4 && r.height > 4);
+  const away = (e) => {
+    let back = false;
+    for (let p = e; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.backfaceVisibility === "hidden") {
+        let q2 = new DOMMatrix();
+        for (let u = p; u && u !== document.body; u = u.parentElement) {
+          const v = getComputedStyle(u);
+          if (v.transform !== "none") q2 = new DOMMatrix(v.transform).multiply(q2);
+          if (u !== p && v.transformStyle !== "preserve-3d") break;
+        }
+        if (q2.m33 < 0) back = true;
+      }
+    }
+    return back;
+  };
+  const clear = (e) => /(?:rgba\([^)]*, 0\)|transparent)/.test(getComputedStyle(e).webkitTextFillColor), words3 = (e) => e.textContent.trim().toLowerCase(), hid = /* @__PURE__ */ new Map();
+  const gone = (e) => {
+    if (!hid.has(e)) hid.set(e, clear(e) && getComputedStyle(e).backgroundClip !== "text" || away(e));
+    return hid.get(e);
+  };
   const over = [];
   for (let i = 0; i < rects.length && over.length < 6; i++) for (let j = i + 1; j < rects.length; j++) {
     const [a, p] = rects[i], [b, q2] = rects[j];
-    if (a === b || a.contains(b) || b.contains(a)) continue;
+    if (a === b || a.contains(b) || b.contains(a) || words3(a) === words3(b)) continue;
     if ([a, b].some((e) => {
       for (let n = e; n; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true;
       return false;
     })) continue;
     const x = Math.min(p.right, q2.right) - Math.max(p.left, q2.left), y = Math.min(p.bottom, q2.bottom) - Math.max(p.top, q2.top);
-    if (x > 6 && y > Math.min(p.height, q2.height) * 0.45) {
+    if (x > 6 && y > Math.min(p.height, q2.height) * 0.45 && !gone(a) && !gone(b)) {
       over.push(`${name2(a)} over ${name2(b)}`);
       break;
     }
@@ -27507,7 +27558,7 @@ var sh = (n) => `color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) ${n}%
 var w = (n) => `rgb(255 255 255/${n / 100})`;
 var k = (n) => `rgb(0 0 0/${n / 100})`;
 var DARK = () => {
-  const hi2 = "oklch(from var(--surface) calc(l + .15) calc(c*.8) h)", mid = "oklch(from var(--surface) calc(l + .085) c h)", rim = w(26);
+  const hi2 = "oklch(from var(--surface) calc(l + .12) calc(c*.8) h)", mid = "oklch(from var(--surface) calc(l + .065) c h)", rim = w(26);
   return {
     frost: `color-mix(in oklab,${mid} 80%,transparent)`,
     "frost-edge": `inset 0 0 0 .5px ${w(16)},inset 0 1px 0 ${w(16)},0 2px 4px -1px ${k(24)},0 18px 44px -14px ${k(64)}`,
@@ -28419,11 +28470,18 @@ var component = (id) => {
   if (!c) throw new Error(`No part called "${id}". ${near3(id)}`);
   return c;
 };
+var SAID = [[/\bnav(?:igation|bar)?s?\b|\bmenu bar|\btop bar|\bsite menu/, "nav"], [/\bhero\b|first screen|landing/, "hero"], [/\bfooters?\b/, "foot"], [/\bheaders?\b/, "head"], [/\bbuttons?\b|\bcta\b/, "btn"], [/\bforms?\b|sign.?up|check.?out|address|password|\bfields?\b/, "form"], [/\blog.?in\b|sign.?in\b|\bsettings?\b|\baccount\b|\bprofile/, "acc"], [/\bcharts?\b|\bgraphs?\b|\bplots?\b|\bdata\b|\bstatistics/, "dat"], [/\bdashboards?\b|\boverview\b|\banalytics|\bwidgets?\b/, "dash"], [/\bfilters?\b/, "filter"], [/\bsearch/, "find"], [/\bclocks?\b|\btimers?\b|\bcountdown/, "clock"], [/\bcalendars?\b/, "cal"], [/\bchat|\bassistant|\bmessag/, "chat"], [/\bteam\b|\bpeople\b|\bstaff\b/, "ppl"], [/\bvideo|\bplayer\b|\bmusic|\baudio|\bpodcast|\bgallery/, "media"], [/\bdrop.?downs?\b|\bselect\b/, "drop"], [/\bbackgrounds?\b/, "ground"], [/\bcards?\b/, "card"], [/\bshop|\bbasket|\bcart\b|\bproduct|\bdelivery|\btracking/, "shop"], [/\bempty\b|no results?/, "empty"], [/\bsliders?\b|\bswitch(?:es)?\b|\btoggles?\b|\bstepper/, "ctl"], [/\bdialogs?\b|\bmodals?\b|\bpop.?ups?\b/, "ask"], [/\bnotif|\btoasts?\b|\balerts?\b/, "say"], [/\bshare\b|\bsocial\b/, "soc"], [/\btabs?\b/, "nav"], [/\bfeatures?\b/, "feature"], [/\bloading|\bskeleton|\bprogress/, "wait"], [/\bsection|\bfaq\b|\bquestions\b|\bpricing\b|\bprices?\b|\btimeline/, "sec"]];
+var LIKE = [["timetable", "schedule departure train bus programme times leave"], ["schedule", "timetable programme week plan"], ["login", "sign code password back account"], ["signin", "sign code password account"], ["signup", "join account email"], ["stock", "price shares market"], ["share", "price market"], ["crypto", "price market money"], ["trading", "price market money"], ["review", "say customers stars praise"], ["testimonial", "quote said voices"], ["pricing", "price plans pay"], ["price", "cost plans"], ["plan", "price compare"], ["video", "film play chapters"], ["music", "song play listen"], ["opening", "open hours today shut"], ["booking", "pick day hour reserve seats"], ["book", "pick day hour reserve"], ["reserve", "pick day hour seats"], ["table", "seats evening"], ["map", "place walk route near"], ["location", "map place walk"], ["faq", "questions answers"], ["question", "answer"], ["checkout", "pay card address basket"], ["cart", "basket bag"], ["payment", "pay card"], ["tracking", "parcel way delivery"], ["delivery", "parcel way day"], ["weather", "sun rain hours"], ["upload", "drop picture file"], ["photo", "picture"], ["image", "picture"], ["gallery", "pictures wall"], ["team", "people who work"], ["staff", "people who work"], ["newsletter", "email letter"], ["subscribe", "email letter"], ["contact", "write call reach"], ["notification", "notice bell"], ["health", "body sleep steps"], ["fitness", "body run steps"], ["energy", "house battery kwh"], ["menu", "dishes courses"], ["recipe", "steps cook"], ["donate", "give money"], ["calculator", "slide costs save"]];
 function find(words3, most = 8) {
-  const ask2 = String(words3).toLowerCase().replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "pick day hour").split(/[^a-z0-9€]+/).filter((w2) => w2.length > 2 && !/^(?:the|and|for|with|that|this|from|some|part|section)$/.test(w2)).map((w2) => w2.replace(/(?:ies)$/, "y").replace(/(?<=[a-z]{3})s$/, ""));
-  const all3 = components(), fit2 = (text3, w2) => new RegExp(`\\b${w2}s?\\b`, "i").test(text3) ? 1 : new RegExp(`\\b${w2}`, "i").test(text3) ? 0.4 : 0, worth = Object.fromEntries(ask2.map((w2) => [w2, Math.log((all3.length + 1) / (1 + all3.filter((c) => fit2(`${c.id} ${c.title} ${c.use}`, w2)).length))]));
-  const score = (c) => ask2.reduce((n, w2) => n + worth[w2] * (3 * fit2(c.id.replaceAll("-", " "), w2) + 3 * fit2(c.title, w2) + 2 * fit2(c.use, w2) - fit2(c.not, w2)), 0) * (c.own ? 1.2 : 1);
-  const hits = components().map((c) => [score(c), c]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0] || a[1].id.length - b[1].id.length);
+  const said = String(words3).toLowerCase(), root = (w2) => w2.replace(/(?:ies)$/, "y").replace(/(?<=[a-z]{3})s$/, ""), split2 = (s) => s.split(/[^a-z0-9€]+/).filter((w2) => w2.length > 2 && !/^(?:the|and|for|with|that|this|from|some|part|section)$/.test(w2)).map(root);
+  const ask2 = split2(said.replace(/\blog in\b/g, "login").replace(/\bbook(?:ing)?\b(?= (?:a|an|in|the|time|day)\b)/, "book")), kinds = new Set(SAID.filter(([re2]) => re2.test(said)).map(([, k2]) => k2)), also = [...new Set(LIKE.filter(([w2]) => ask2.includes(root(w2))).flatMap(([, l]) => split2(l)))].filter((w2) => !ask2.includes(w2));
+  const all3 = components(), fit2 = (text3, w2) => new RegExp(`\\b${w2}s?\\b`, "i").test(text3) ? 1 : new RegExp(`\\b${w2}`, "i").test(text3) ? 0.4 : 0, worth = Object.fromEntries([...ask2, ...also].map((w2) => [w2, Math.log((all3.length + 1) / (1 + all3.filter((c) => fit2(`${c.id} ${c.title} ${c.use}`, w2)).length))]));
+  const mark = (c, l) => l.reduce((n, w2) => n + worth[w2] * (3 * fit2(c.id.replaceAll("-", " "), w2) + 3 * fit2(c.title, w2) + 2 * fit2(c.use, w2) - fit2(c.not, w2)), 0);
+  const score = (c) => {
+    const n = mark(c, ask2) + 0.45 * mark(c, also), k2 = kinds.has(c.id.split("-")[0]) || kinds.has("media") && /^med-/.test(c.id);
+    return (n + (k2 ? 9 : 0)) * (k2 && n > 0 ? 1.35 : 1) * (c.own ? 1.2 : 1);
+  };
+  const hits = all3.map((c) => [score(c), c]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0] || a[1].id.length - b[1].id.length);
   return hits.slice(0, most).map(([, c]) => c);
 }
 var near3 = (id) => {
@@ -28928,7 +28986,6 @@ var lines2 = (n) => "  ".repeat(n);
 var FIX = {
   "icon-set": [["x.id.slice(9)", "x.id.slice(OWN_ID.length + 1)"]],
   "fill-picture": [["`c-fill-${n++}`", "`${OWN_ID}-${n++}`"]],
-  "say-tin-telephone": [["'say-tin-telephone-a'", "`${OWN_ID}-a`"], ["'say-tin-telephone-b'", "`${OWN_ID}-b`"]],
   "dialog-sheet": [["document.addEventListener('click'", "root.addEventListener('click'"], ["document.getElementById(b.dataset.open)", "root.querySelector('.c-sheet')"]]
 };
 var REFS = new Set("id for href aria-labelledby aria-describedby aria-controls aria-owns aria-activedescendant aria-details aria-errormessage aria-flowto list form popovertarget commandfor headers".split(" "));
@@ -30575,8 +30632,8 @@ init_ask();
 import { createServer as createServer2, request as ask } from "node:http";
 import { connect } from "node:net";
 import { randomBytes } from "node:crypto";
-import { existsSync as existsSync16, mkdirSync as mkdirSync8, readFileSync as readFileSync15, readdirSync as readdirSync3, realpathSync, renameSync, statSync as statSync2, writeFileSync as writeFileSync7 } from "node:fs";
-import { basename as basename3, dirname as dirname6, extname as extname2, isAbsolute, join as join9, relative as relative3, resolve as resolve8, sep } from "node:path";
+import { existsSync as existsSync17, mkdirSync as mkdirSync9, readFileSync as readFileSync16, readdirSync as readdirSync4, realpathSync, renameSync, statSync as statSync2, writeFileSync as writeFileSync8 } from "node:fs";
+import { basename as basename3, dirname as dirname6, extname as extname2, isAbsolute, join as join10, relative as relative3, resolve as resolve9, sep } from "node:path";
 
 // skills/anti-slop-design-pro/scripts/lib/livepage.mjs
 function overlay(tag) {
@@ -30942,18 +30999,44 @@ textarea{display:block;width:100%;min-height:84px;margin:12px 0;padding:12px 14p
 }
 
 // skills/anti-slop-design-pro/scripts/lib/plan.mjs
-import { existsSync as existsSync15, mkdirSync as mkdirSync7, readFileSync as readFileSync14, writeFileSync as writeFileSync6 } from "node:fs";
-import { basename as basename2, dirname as dirname5, join as join8 } from "node:path";
+import { existsSync as existsSync16, mkdirSync as mkdirSync8, readFileSync as readFileSync15, writeFileSync as writeFileSync7 } from "node:fs";
+import { basename as basename2, dirname as dirname5, join as join9 } from "node:path";
+
+// skills/anti-slop-design-pro/scripts/lib/details.mjs
+import { existsSync as existsSync15, mkdirSync as mkdirSync7, readFileSync as readFileSync14, readdirSync as readdirSync3, rmSync, writeFileSync as writeFileSync6 } from "node:fs";
+import { join as join8, resolve as resolve8 } from "node:path";
+var DETAILS = ".antislop/details.json";
+var ROUNDS = [
+  ["Edges and gaps", "Edges that nearly line up, gaps that are nearly equal, things nearly in the middle, corners inside corners, anything that touches, is cut, or lies on something else. Follow each edge with your eye from the top of the page to the bottom."],
+  ["Words, pictures, colour", "Every line as a reader: a word alone on the last line, bad breaks, straight quotes, two sizes that nearly match, a label that says nothing, units, plurals, a name spelt two ways. Then every picture: what is crude, soft, crooked, lit from another side, not the thing the words say. Then colours that nearly match."],
+  ["Everything that changes", "Open, press, hover, focus, empty, fill wrongly, choose the longest, the last, none. What jumps, what covers something, what loses its name, what comes too late, what is left behind afterwards. Then the phone from top to bottom with a thumb, and the 4K screen."]
+];
+var at3 = (cwd) => join8(cwd, DETAILS);
+var readDetails = (cwd = process.cwd()) => {
+  try {
+    return JSON.parse(readFileSync14(at3(cwd), "utf8"));
+  } catch {
+    return { rounds: [], marks: [] };
+  }
+};
+function detailFaults(cwd = process.cwd()) {
+  const d = readDetails(cwd), open2 = d.marks.filter((m) => m.state === "open").length, out = [];
+  if (d.rounds.length < 3) out.push(`${d.rounds.length ? `Only ${d.rounds.length} of 3 rounds` : "Nobody has gone through it"} for the small things. Next, ${ROUNDS[Math.min(d.rounds.length, 2)][0].toLowerCase()}.`);
+  if (open2) out.push(`${open2} mark${open2 > 1 ? "s" : ""} open.`);
+  return out;
+}
+
+// skills/anti-slop-design-pro/scripts/lib/plan.mjs
 var OUTLINE = ".antislop/outline.md";
 var KEYS3 = ["says", "does", "answers", "kept", "looks", "shows", "part", "states", "file", "state"];
-var at3 = (cwd) => join8(cwd, OUTLINE);
+var at4 = (cwd) => join9(cwd, OUTLINE);
 var NAME = /^[a-z0-9][\w-]*\/[a-z0-9][\w-]*$/;
 var strip = (t2) => t2.replace(/<!--[\s\S]*?-->/g, "");
 function readPlan(cwd = process.cwd()) {
-  if (!existsSync15(at3(cwd))) return null;
+  if (!existsSync16(at4(cwd))) return null;
   const p = { subject: "", idea: "", tokens: "", notes: "", parts: [] };
   let now = null;
-  for (const l of strip(readFileSync14(at3(cwd), "utf8")).split(/\r?\n/)) {
+  for (const l of strip(readFileSync15(at4(cwd), "utf8")).split(/\r?\n/)) {
     const top = /^#\s+(?:Outline:\s*)?(.+)$/.exec(l), head = /^##\s+(\S+)\s*(.*)$/.exec(l), line2 = /^([a-z]+):\s*(.*)$/i.exec(l);
     if (top) p.subject = top[1].trim();
     else if (head) p.parts.push(now = { name: head[1].toLowerCase(), title: head[2].trim() });
@@ -30966,8 +31049,8 @@ function readPlan(cwd = process.cwd()) {
   }
   for (const s of p.parts) {
     s.file ||= `src/${s.name}.html`;
-    const f3 = join8(cwd, s.file);
-    s.built = existsSync15(f3) && readFileSync14(f3, "utf8").trim().length > 0;
+    const f3 = join9(cwd, s.file);
+    s.built = existsSync16(f3) && readFileSync15(f3, "utf8").trim().length > 0;
   }
   return p;
 }
@@ -31006,7 +31089,7 @@ function planFaults(p, r = null) {
   return out;
 }
 function startPlan(subject, pages, kind, cwd = process.cwd(), r = null) {
-  if (existsSync15(at3(cwd))) return false;
+  if (existsSync16(at4(cwd))) return false;
   const asked = r ? coverage({ parts: [] }, r).filter((c) => c.id[0] === "Q") : [], able = r?.sections?.["Must do"]?.map(plainOf).join("; ") || "";
   const slug3 = (t3) => t3.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ").filter((w2) => w2.length > 2 && !/^(?:what|does|this|that|the|and|for|you|how|are|did|with|much|many|can|has|have|when|where|which|who|into)$/.test(w2)).slice(0, 2).join("-") || "more";
   const one = (name2, title, says2, part = "", answers = "") => `## ${name2}  ${title}
@@ -31050,8 +31133,8 @@ Sections whose name starts with all/ stand on every page. Delete, merge and reor
 ${one("all/nav", "The way round the site", pages.join(", "))}
 ${body.join("\n")}
 ${one("all/foot", "The end of every page", "address, hours, contact, the small links")}`;
-  mkdirSync7(dirname5(at3(cwd)), { recursive: true });
-  writeFileSync6(at3(cwd), t2);
+  mkdirSync8(dirname5(at4(cwd)), { recursive: true });
+  writeFileSync7(at4(cwd), t2);
   return true;
 }
 var pagesOf = (p) => [...new Set(p.parts.map((s) => s.name.split("/")[0]))].filter((n) => n !== "all");
@@ -31149,16 +31232,28 @@ ${p.parts.filter((s) => !startOf(s).how).map((s) => `${s.name}  ${s.title}
   does ${s.does || "\u2026"}`).join("\n\n")}
 
 Write .antislop/parts.md: a line for each section, \u201Cname: id, id | why\u201D, or \u201Cname: new, because \u2026\u201D. The chief decides and writes it into the outline. Change nothing else.`;
-  if (a === "details") return `You look after the small things. The large thing is decided: do not change the idea, the order, the words' meaning or the look. ${p.subject}.
+  const files = p.parts.map((s) => `${s.name} ${s.file}`).join(", ");
+  if (a === "details") return `You see the small things. You change nothing: a second worker mends what you mark. ${p.subject}.
 
-Three rounds, one after the other, never two in one:
-1. antislop details <page>. It says what this round is about, draws numbers on what it can measure and saves the page close up, a picture for each screen height.
-2. Open every one of those pictures. Put a number on each small thing you see: antislop details mark "\u2026" --at desktop:left,top,width,height. Ten or more in the first round is normal; none means you looked at the whole and not at the parts.
-3. Mend them all, at their cause (a token, a grid, a shared rule), then antislop details done <numbers>. What is right on purpose: details leave <number> --why.
-Then the next round, on new pictures. In the third use everything: open, press, hover, tab, empty, wrong, longest, none.
+The large thing is decided: no marks about the idea, the order or the look as a whole.
+1. antislop details <page>. It says what this round is about, draws numbers on what it can measure and saves the page, a picture for each screen height.
+2. Look at every one of those pictures. Put a number on each small thing you see, with what would be right: antislop details mark "the hours start 6px right of the prices: one edge" --at desktop:left,top,width,height. Ten or more in the first round is normal; none means you looked at the whole and not at the parts. In the third round use everything too: antislop peek <page> "phone > Book this" shows it opened, pressed, wrong.
+3. What is right on purpose: antislop details leave <number> --why "\u2026".
 
-The sections: ${p.parts.map((s) => `${s.name} ${s.file}`).join(", ")}.
-Answer in ten lines: how many marked and mended in each round, what you left and why, the three that mattered most.`;
+Answer in five lines: how many, and the three that matter most.`;
+  if (a === "mend") {
+    const open2 = readDetails(cwd).marks.filter((m) => m.state === "open"), read5 = existsSync16(join9(cwd, ".antislop/read.md"));
+    if (!open2.length && !read5) throw new Error("Nothing is marked. antislop details <page> comes first, or the reader (.antislop/read.md).");
+    return `You mend what others have marked. The idea, the order, the facts and the look stand: do not touch them. ${p.subject}.
+${open2.length ? `
+Marked (place: left, top, width, height on the page at ${"1440 or 390"} wide):
+${open2.map((m) => `  ${String(m.n).padStart(3)}  ${m.view} ${m.box.join(",")}  ${m.kind === "eyes" ? m.say : `\u201C${m.about}\u201D ${m.say}`}`).join("\n")}
+` : ""}${read5 ? "\nAlso what the reader wrote in .antislop/read.md, the heaviest first.\n" : ""}
+The sections: ${files}.
+Find the lines that do it (grep), do not read the whole page. Mend at the cause: a token, a grid, a shared rule; one rule may close five marks. Change those lines only, never write a file out again.
+Then look once: antislop peek <page> desktop phone, and the marked places close up on the same sheet (desktop:left,top,width,height). When it is right: antislop details done <numbers>. A mark you think is wrong: details leave <number> --why.
+Answer in five lines: mended, left and why, what you doubt.`;
+  }
   if (a === "check") return `You use the site, you do not change it. ${p.subject}.
 
 1. Run: antislop checkup <folder or address> --out .antislop/checkup
@@ -31171,7 +31266,7 @@ Answer with the three worst, in one line each.`;
   if (a === "read") return `Words for a reader who has never seen this page: references/critique.md, \u201CIf a second reader is available\u201D. Give them the address, the brief and nothing of your reasoning. Their answer goes into .antislop/read.md. A strong model, once. A second reader only if a mark is 7 or lower and you have mended what caused it.`;
   const first = pagesOf(p)[0] === a, whole = p.parts.filter((s) => s.name.startsWith(`${a}/`) || first && s.name.startsWith("all/")), mine = b ? p.parts.filter((s) => s.name === `${a}/${b}`) : whole.filter((s) => !s.built).length ? whole.filter((s) => !s.built) : whole;
   if (!mine.length) throw new Error(`Nothing in the outline is called \u201C${what}\u201D. There are: ${p.parts.map((s) => s.name).join(", ")}.`);
-  const all3 = components(), tokens = p.tokens && existsSync15(join8(cwd, p.tokens)) ? [...new Set([...readFileSync14(join8(cwd, p.tokens), "utf8").matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))] : [];
+  const all3 = components(), tokens = p.tokens && existsSync16(join9(cwd, p.tokens)) ? [...new Set([...readFileSync15(join9(cwd, p.tokens), "utf8").matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))] : [];
   const slice = (s) => [`${s.name}  ${s.title}`, ...["says", "does", "looks", "shows", "states"].filter((k2) => s[k2]).map((k2) => `  ${k2.padEnd(7)}${s[k2]}`), ...s.more ? s.more.trim().split("\n").map((l) => `  ${l}`) : [], ...(s.part || "").split(/[,\s]+/).map((id) => all3.find((c) => c.id === id)).filter(Boolean).map((c) => `  start  from antislop component ${c.id} (${c.title}). Keep its behaviour and keys; ${startOf(s, all3).how === "changed" ? `change this: ${startOf(s, all3).why}` : "the content and the arrangement are yours"}`), `  file   ${s.file}`].join("\n");
   const near5 = p.parts.filter((s) => !mine.includes(s) && (s.name.startsWith("all/") || s.name.startsWith(`${a}/`)));
   return [
@@ -31187,36 +31282,36 @@ ${p.notes.trim()}`,
     tokens.length ? `Tokens in ${p.tokens}: ${tokens.slice(0, 70).join(" ")}` : `No tokens yet${p.tokens ? ` in ${p.tokens}` : ""}: antislop direct \u2026 --css 1 > ${p.tokens || ".antislop/tokens.css"} comes first.`,
     FLOOR,
     mine.some((s) => /\.html$/.test(s.file)) ? "An .html section file holds <style>, then the markup in one <section>, then <script> if it needs one. No <html> or <head>: antislop plan join puts the page together." : "",
-    `Write only ${mine.length > 1 ? "these files" : "this file"}. Run antislop lint on ${mine.length > 1 ? "them" : "it"}, look at it once at 1440 and once at 390, mend, stop.`,
+    `Write only ${mine.length > 1 ? "these files" : "this file"}. Run antislop lint on ${mine.length > 1 ? "them" : "it"}, look at it once (antislop peek <file> desktop phone: one small picture), mend, stop.`,
     "Answer in five lines or fewer: what you built, what was missing, what you doubt. No code."
   ].filter((l) => l !== false && l != null).join("\n").replace(/\n{3,}/g, "\n\n");
 }
 function markPart(name2, state = "checked", cwd = process.cwd()) {
-  const t2 = readFileSync14(at3(cwd), "utf8"), lines3 = t2.split("\n"), i = lines3.findIndex((l) => new RegExp(`^##\\s+${name2}(?:\\s|$)`, "i").test(l));
+  const t2 = readFileSync15(at4(cwd), "utf8"), lines3 = t2.split("\n"), i = lines3.findIndex((l) => new RegExp(`^##\\s+${name2}(?:\\s|$)`, "i").test(l));
   if (i < 0) throw new Error(`Nothing in the outline is called \u201C${name2}\u201D.`);
   let end = lines3.findIndex((l, k2) => k2 > i && /^##\s/.test(l));
   if (end < 0) end = lines3.length;
   const was = lines3.findIndex((l, k2) => k2 > i && k2 < end && /^state:/i.test(l));
   if (was > 0) lines3[was] = `state: ${state}`;
   else lines3.splice(i + 1, 0, `state: ${state}`);
-  writeFileSync6(at3(cwd), lines3.join("\n"));
+  writeFileSync7(at4(cwd), lines3.join("\n"));
 }
 
 // skills/anti-slop-design-pro/scripts/lib/live.mjs
 var HERE3 = "/__antislop/";
 var MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".gif": "image/gif", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf", ".mp4": "video/mp4", ".webm": "video/webm", ".txt": "text/plain; charset=utf-8", ".ico": "image/x-icon" };
-var box = (cwd) => join9(cwd, ".antislop", "live");
+var box = (cwd) => join10(cwd, ".antislop", "live");
 var read4 = (f3) => {
   try {
-    return JSON.parse(readFileSync15(f3, "utf8"));
+    return JSON.parse(readFileSync16(f3, "utf8"));
   } catch {
     return null;
   }
 };
 var put = (cwd, n, step, data) => {
-  mkdirSync8(box(cwd), { recursive: true });
-  const to = join9(box(cwd), `${n}-${step}.json`), half = `${to}.${process.pid}.half`;
-  writeFileSync7(half, JSON.stringify({ ...data, when: (/* @__PURE__ */ new Date()).toISOString() }, null, 1));
+  mkdirSync9(box(cwd), { recursive: true });
+  const to = join10(box(cwd), `${n}-${step}.json`), half = `${to}.${process.pid}.half`;
+  writeFileSync8(half, JSON.stringify({ ...data, when: (/* @__PURE__ */ new Date()).toISOString() }, null, 1));
   renameSync(half, to);
 };
 var own2 = (host) => /^(localhost|127\.0\.0\.1|\[::1\]|[a-z0-9-]+\.localhost)$/i.test(host);
@@ -31225,10 +31320,10 @@ var short = (s, n) => {
   return t2.length > n ? `${t2.slice(0, n - 1)}\u2026` : t2;
 };
 function requests(cwd = process.cwd()) {
-  if (!existsSync16(box(cwd))) return [];
+  if (!existsSync17(box(cwd))) return [];
   const all3 = /* @__PURE__ */ new Map();
-  for (const f3 of readdirSync3(box(cwd))) {
-    const m = /^(\d+)-(ask|ways|took|done)\.json$/.exec(f3), d = m && read4(join9(box(cwd), f3));
+  for (const f3 of readdirSync4(box(cwd))) {
+    const m = /^(\d+)-(ask|ways|took|done)\.json$/.exec(f3), d = m && read4(join10(box(cwd), f3));
     if (d) {
       const n = Number(m[1]);
       all3.set(n, { n, ...all3.get(n), [m[2]]: d });
@@ -31240,8 +31335,8 @@ var nextOpen = (cwd) => requests(cwd).find((r) => r.at === "ask" || r.at === "to
 function whereIs(a, cwd = process.cwd()) {
   const out = [];
   if (a.source) {
-    const [, f3, l] = /^(.*?)(?::(\d+)(?::\d+)?)?$/.exec(a.source), abs = isAbsolute(f3) ? f3 : join9(cwd, f3);
-    if (abs.startsWith(cwd + sep) && existsSync16(abs)) out.push(`${relative3(cwd, abs)}${l ? `:${l}` : ""}`);
+    const [, f3, l] = /^(.*?)(?::(\d+)(?::\d+)?)?$/.exec(a.source), abs = isAbsolute(f3) ? f3 : join10(cwd, f3);
+    if (abs.startsWith(cwd + sep) && existsSync17(abs)) out.push(`${relative3(cwd, abs)}${l ? `:${l}` : ""}`);
   }
   const plan = readPlan(cwd), names2 = [a.name, ...a.names || []].map((x) => String(x || "").toLowerCase()), part = plan?.parts.find((p) => p.built && names2.some((x) => x === p.name || x.startsWith(p.name.replace("/", "-")) || x === p.name.split("/")[1]));
   if (part && !out.length) out.push(part.file);
@@ -31249,13 +31344,13 @@ function whereIs(a, cwd = process.cwd()) {
   const words3 = short(a.text, 400).split(/(?<=[.!?])\s|\s{2,}/)[0].split(" ").slice(0, 5).join(" "), marks2 = [...a.id ? [a.id] : [], ...a.classes || []].filter((c) => c.length > 2).slice(0, 6);
   let files = [];
   try {
-    files = collect(["."].map((x) => resolve8(cwd, x)), [".antislop", "dist", "build", ".next"]);
+    files = collect(["."].map((x) => resolve9(cwd, x)), [".antislop", "dist", "build", ".next"]);
   } catch {
   }
   const found = files.slice(0, 1500).map((f3) => {
     let t2 = "";
     try {
-      t2 = readFileSync15(f3, "utf8");
+      t2 = readFileSync16(f3, "utf8");
     } catch {
       return null;
     }
@@ -31297,15 +31392,15 @@ function answer(n, step, data, cwd = process.cwd()) {
 function giveWays(n, files, names2 = [], cwd = process.cwd()) {
   if (files.length < 2 || files.length > 5) throw new Error("Two to five versions, so that a person can still compare them.");
   const list2 = files.map((f3, i) => {
-    const abs = resolve8(cwd, f3);
-    if (!existsSync16(abs)) throw new Error(`Nothing at ${f3}`);
-    const html2 = readFileSync15(abs, "utf8").trim();
+    const abs = resolve9(cwd, f3);
+    if (!existsSync17(abs)) throw new Error(`Nothing at ${f3}`);
+    const html2 = readFileSync16(abs, "utf8").trim();
     if (/<html\b|<body\b/i.test(html2)) throw new Error(`${f3} is a whole page. Give only the part's own markup.`);
     return { name: names2[i]?.trim() || `Version ${i + 1}`, file: relative3(cwd, abs), html: html2 };
   });
   const r = answer(n, "ways", { list: list2 }, cwd);
-  const old = join9(box(cwd), `${r.n}-took.json`);
-  if (existsSync16(old)) renameSync(old, join9(box(cwd), `${r.n}-took-before-${Date.now()}.json`));
+  const old = join10(box(cwd), `${r.n}-took.json`);
+  if (existsSync17(old)) renameSync(old, join10(box(cwd), `${r.n}-took-before-${Date.now()}.json`));
   return list2.length;
 }
 async function startLive(at6 = ".", { cwd = process.cwd(), port: port2 = 4747 } = {}) {
@@ -31316,8 +31411,8 @@ async function startLive(at6 = ".", { cwd = process.cwd(), port: port2 = 4747 } 
     if (far.protocol !== "http:") throw new Error("Give the http address of the dev server; https is not passed through.");
     first = far.pathname + far.search;
   } else {
-    const abs = resolve8(cwd, at6);
-    if (!existsSync16(abs)) throw new Error(`Nothing at ${at6}`);
+    const abs = resolve9(cwd, at6);
+    if (!existsSync17(abs)) throw new Error(`Nothing at ${at6}`);
     const dir = statSync2(abs).isDirectory();
     root = realpathSync(dir ? abs : dirname6(abs));
     first = dir ? "/" : `/${encodeURIComponent(basename3(abs))}`;
@@ -31382,20 +31477,20 @@ async function startLive(at6 = ".", { cwd = process.cwd(), port: port2 = 4747 } 
       return send(res, 400, "text/plain", "bad address");
     }
     if (p.split(/[\\/]/).some((x) => x.startsWith(".")) || p.includes("\0")) return send(res, 404, "text/plain", "not here");
-    let f3 = join9(root, p);
-    if (existsSync16(f3) && statSync2(f3).isDirectory()) {
+    let f3 = join10(root, p);
+    if (existsSync17(f3) && statSync2(f3).isDirectory()) {
       if (!p.endsWith("/")) {
         res.writeHead(302, { location: `${encodeURI(p)}/` });
         return res.end();
       }
-      f3 = join9(f3, "index.html");
+      f3 = join10(f3, "index.html");
     }
-    if (!existsSync16(f3) && existsSync16(`${f3}.html`)) f3 += ".html";
-    if (!existsSync16(f3) || !statSync2(f3).isFile()) return send(res, 404, "text/plain; charset=utf-8", `Nothing at ${p}`);
+    if (!existsSync17(f3) && existsSync17(`${f3}.html`)) f3 += ".html";
+    if (!existsSync17(f3) || !statSync2(f3).isFile()) return send(res, 404, "text/plain; charset=utf-8", `Nothing at ${p}`);
     const real = realpathSync(f3);
     if (!real.startsWith(root + sep)) return send(res, 404, "text/plain", "not here");
     seen.add(real);
-    const type = MIME[extname2(f3).toLowerCase()] || "application/octet-stream", body = readFileSync15(real);
+    const type = MIME[extname2(f3).toLowerCase()] || "application/octet-stream", body = readFileSync16(real);
     if (type.startsWith("text/html")) return send(res, 200, type, withTag(body.toString("utf8")));
     const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
     if (r && Number(r[1]) < body.length) {
@@ -31483,8 +31578,8 @@ ${Object.entries(heads(req)).map(([k2, v]) => `${k2}: ${v}`).join("\r\n")}\r
 // skills/anti-slop-design-pro/scripts/lib/checkup.mjs
 init_look();
 init_stress();
-import { existsSync as existsSync17, mkdirSync as mkdirSync9, readFileSync as readFileSync16, readdirSync as readdirSync4, statSync as statSync3, writeFileSync as writeFileSync8 } from "node:fs";
-import { dirname as dirname7, join as join10, relative as relative4, resolve as resolve9 } from "node:path";
+import { existsSync as existsSync18, mkdirSync as mkdirSync10, readFileSync as readFileSync17, readdirSync as readdirSync5, statSync as statSync3, writeFileSync as writeFileSync9 } from "node:fs";
+import { dirname as dirname7, join as join11, relative as relative4, resolve as resolve10 } from "node:path";
 import { fileURLToPath as fileURLToPath3, pathToFileURL as pathToFileURL6 } from "node:url";
 
 // skills/anti-slop-design-pro/scripts/lib/chores.mjs
@@ -34686,7 +34781,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
       scrollTo(0, 0);
       await new Promise((r) => setTimeout(r, 150));
     });
-    await p.screenshot({ path: join10(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70, fullPage: true, animations: "disabled" }).catch(() => p.screenshot({ path: join10(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70 }));
+    await p.screenshot({ path: join11(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70, fullPage: true, animations: "disabled" }).catch(() => p.screenshot({ path: join11(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70 }));
     let page = await p.evaluate(parts2);
     const door = as ? null : await p.evaluate(gate).catch(() => null), acts = await p.evaluate(rowActs).catch(() => []);
     const at6 = (x) => p.locator(`[data-tried="${x.i}"]`).first();
@@ -34706,7 +34801,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         }).catch(() => null);
         if (box2 && box2[2] > 1 && box2[3] > 1) {
           const v = p2.viewportSize(), m = 36, W = Math.min(v.width, Math.max(380, Math.min(box2[2] + 2 * m, 560))), H2 = Math.min(v.height, Math.max(210, Math.min(box2[3] + 2 * m, 400))), clip = { x: Math.max(0, Math.min(v.width - W, box2[0] - Math.max(m, (W - box2[2]) / 2))), y: Math.max(0, Math.min(v.height - H2, box2[1] - Math.max(m, (H2 - box2[3]) / 2))), width: W, height: H2 };
-          if (await p2.screenshot({ path: join10(shots, f3), type: "jpeg", quality: 80, clip }).then(() => 1, () => 0)) {
+          if (await p2.screenshot({ path: join11(shots, f3), type: "jpeg", quality: 80, clip }).then(() => 1, () => 0)) {
             w2.shot = f3;
             n++;
           }
@@ -35070,20 +35165,20 @@ var OWES = {
   dashboard: [["when the figures were last updated", (s) => /updated|as of|live|ago|\d{1,2}:\d\d/i.test(s.words)]],
   video: [["something to play", (s) => s.kinds.media || s.kinds.frame || act(/play/i)(s)]]
 };
-var SAID = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
+var SAID2 = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
 var name = (url2) => url2.startsWith("file:") ? decodeURIComponent(url2.split("/").pop()) : new URL(url2).pathname || "/";
 var plain2 = (u) => u.split("#")[0].replace(/\/index\.html?$/, "/").replace(/(\w)\/$/, "$1");
 function start2(target) {
   if (/^(?:https?|file):/.test(target)) return [target];
-  const f3 = resolve9(target);
-  if (!existsSync17(f3)) throw new Error(`Nothing to open at ${target}`);
+  const f3 = resolve10(target);
+  if (!existsSync18(f3)) throw new Error(`Nothing to open at ${target}`);
   if (!statSync3(f3).isDirectory()) return [pathToFileURL6(f3).href];
-  const all3 = readdirSync4(f3, { recursive: true }).map(String).filter((x) => /\.html?$/.test(x) && !/node_modules|(?:^|\/)\./.test(x)).sort((a, b) => a.split("/").length - b.split("/").length || Number(/index/.test(b)) - Number(/index/.test(a)));
+  const all3 = readdirSync5(f3, { recursive: true }).map(String).filter((x) => /\.html?$/.test(x) && !/node_modules|(?:^|\/)\./.test(x)).sort((a, b) => a.split("/").length - b.split("/").length || Number(/index/.test(b)) - Number(/index/.test(a)));
   if (!all3.length) throw new Error(`No pages in ${target}. If it needs building, start it and give its address.`);
-  return all3.map((x) => pathToFileURL6(join10(f3, x)).href);
+  return all3.map((x) => pathToFileURL6(join11(f3, x)).href);
 }
 async function alive(url2) {
-  if (url2.startsWith("file:")) return existsSync17(fileURLToPath3(url2.split(/[?#]/)[0]));
+  if (url2.startsWith("file:")) return existsSync18(fileURLToPath3(url2.split(/[?#]/)[0]));
   for (const method of ["HEAD", "GET"]) {
     try {
       const r = await fetch(url2, { method, redirect: "follow", signal: AbortSignal.timeout(8e3), headers: { "user-agent": "on-purpose-design-kit/1.0" } });
@@ -35098,8 +35193,8 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
 } } = {}) {
   let known2 = false;
   const press2 = mine || LOCAL2.test(start2(target)[0]);
-  const queue = start2(target).map((url2) => ({ url: url2 })), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join10(resolve9(out), "pictures");
-  mkdirSync9(shots, { recursive: true });
+  const queue = start2(target).map((url2) => ({ url: url2 })), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join11(resolve10(out), "pictures");
+  mkdirSync10(shots, { recursive: true });
   const origin = queue[0].url.startsWith("file:") ? null : new URL(queue[0].url).origin, base = origin ? null : dirname7(fileURLToPath3(queue[0].url));
   const { chromium } = await findPlaywright(), began = Date.now();
   let browser = await chromium.launch(), fresh = null;
@@ -35153,14 +35248,14 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       }
       const [d, m] = sizes, night0 = [], dark = await openPage(browser, url2, "desktop", { scheme: "dark", yours: mine, as: site.as }).then(async ({ p, c, load, press: press3 }) => {
         const g2 = (await p.evaluate(parts2)).ground, own3 = g2 !== d.page.ground;
-        if (own3) await p.screenshot({ path: join10(shots, `${id}-dark.jpg`), type: "jpeg", quality: 70 });
+        if (own3) await p.screenshot({ path: join11(shots, `${id}-dark.jpg`), type: "jpeg", quality: 70 });
         if (own3 && press3 && !site.twin) {
           const by2 = Date.now() + 25e3;
           await atNight({ p, load, left: () => by2 - Date.now(), say: async (level, x, what, fix) => {
             const f3 = `${id}-dark-${night0.length}.jpg`;
-            await p.locator(`[data-tried="${x.i}"]`).first().screenshot({ path: join10(shots, f3), type: "jpeg", quality: 70, timeout: 1500 }).catch(() => {
+            await p.locator(`[data-tried="${x.i}"]`).first().screenshot({ path: join11(shots, f3), type: "jpeg", quality: 70, timeout: 1500 }).catch(() => {
             });
-            night0.push({ level, kind: x.kind, part: x.name, what, fix, sizes: ["dark"], ...existsSync17(join10(shots, f3)) && { shot: `pictures/${f3}` } });
+            night0.push({ level, kind: x.kind, part: x.name, what, fix, sizes: ["dark"], ...existsSync18(join11(shots, f3)) && { shot: `pictures/${f3}` } });
           } }).catch(() => {
           });
         }
@@ -35185,7 +35280,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
         const same2 = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath3(f3.split("?")[0]).startsWith(base);
-        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync17(fileURLToPath3(f3.split("?")[0])) && statSync3(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
+        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync18(fileURLToPath3(f3.split("?")[0])) && statSync3(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
       }
     }
   } finally {
@@ -35262,7 +35357,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     }
     const heard = (re2) => all3.some((w2) => re2.test(w2.what));
     for (const [r2, when2] of [[s.eyes, ""], [s.night, " in the dark version"]]) if (r2) for (const f3 of r2.findings.filter((q2) => !q2.waived && RULE[q2.id].family === "floor" && !(when2 && s.eyes.findings.some((z) => z.id === q2.id)))) {
-      if (SAID[f3.id] && heard(SAID[f3.id])) continue;
+      if (SAID2[f3.id] && heard(SAID2[f3.id])) continue;
       const twin2 = all3.find((w2) => w2.rule === f3.id && w2.when === when2);
       if (twin2) {
         if (f3.view && f3.view !== "source" && !twin2.sizes.includes(f3.view)) twin2.sizes.push(f3.view);
@@ -35350,10 +35445,10 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   t2.link = checked;
   g.link = checked - new Set(wrongLinks.map(([, w2]) => w2.part + w2.what)).size;
   const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => `${RULE[f3.id].tell.replace(/\.$/, "")}${f3.sample ? ` (${String(f3.sample).slice(0, 60)})` : ""}`), wrong: s.wrong.map(({ same: same2, key, rule, when: when2, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS).filter((k2) => count2[k2]).map((k2) => ({ kind: k2, name: KINDS[k2], found: count2[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS).filter((k2) => !count2[k2]), left, same: [...same], pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
-  writeFileSync8(join10(resolve9(out), "checkup.json"), JSON.stringify(r, null, 2));
+  writeFileSync9(join11(resolve10(out), "checkup.json"), JSON.stringify(r, null, 2));
   const { checkupPage: checkupPage2 } = await Promise.resolve().then(() => (init_checkuppage(), checkuppage_exports));
-  writeFileSync8(join10(resolve9(out), "index.html"), checkupPage2(r, LOOKS));
-  r.file = relative4(process.cwd(), join10(resolve9(out), "index.html"));
+  writeFileSync9(join11(resolve10(out), "index.html"), checkupPage2(r, LOOKS));
+  r.file = relative4(process.cwd(), join11(resolve10(out), "index.html"));
   return r;
 }
 function checkupText(r) {
@@ -35382,17 +35477,17 @@ Report with pictures: ${r.file}`
 }
 
 // skills/anti-slop-design-pro/scripts/lib/research.mjs
-import { existsSync as existsSync18, mkdirSync as mkdirSync10, readdirSync as readdirSync5, readFileSync as readFileSync17, writeFileSync as writeFileSync9 } from "node:fs";
-import { dirname as dirname8, join as join11 } from "node:path";
+import { existsSync as existsSync19, mkdirSync as mkdirSync11, readdirSync as readdirSync6, readFileSync as readFileSync18, writeFileSync as writeFileSync10 } from "node:fs";
+import { dirname as dirname8, join as join12 } from "node:path";
 var RESEARCH2 = ".antislop/research.md";
 var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
-var at4 = (cwd) => join11(cwd, RESEARCH2);
+var at5 = (cwd) => join12(cwd, RESEARCH2);
 function readResearch(cwd = process.cwd()) {
-  const dir = join11(cwd, ".antislop/research"), from = [at4(cwd), ...existsSync18(dir) ? readdirSync5(dir).filter((f3) => f3.endsWith(".md")).sort().map((f3) => join11(dir, f3)) : []].filter((f3) => existsSync18(f3));
+  const dir = join12(cwd, ".antislop/research"), from = [at5(cwd), ...existsSync19(dir) ? readdirSync6(dir).filter((f3) => f3.endsWith(".md")).sort().map((f3) => join12(dir, f3)) : []].filter((f3) => existsSync19(f3));
   if (!from.length) return null;
   const sections = {};
   let now = null;
-  for (const l of from.map((f3) => readFileSync17(f3, "utf8")).join("\n").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+  for (const l of from.map((f3) => readFileSync18(f3, "utf8")).join("\n").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     const h = /^##\s+(.+?)[.:]?\s*$/.exec(l);
     if (h) sections[now = NEED.find((n) => n.toLowerCase().startsWith(h[1].toLowerCase())) || h[1]] ??= [];
     else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
@@ -35413,8 +35508,8 @@ ${r.sections["So we will"]?.length ? `Decided: ${r.sections["So we will"].slice(
 }
 
 // skills/anti-slop-design-pro/scripts/lib/pictures.mjs
-import { mkdirSync as mkdirSync11, writeFileSync as writeFileSync10, readFileSync as readFileSync18, existsSync as existsSync19 } from "node:fs";
-import { join as join12 } from "node:path";
+import { mkdirSync as mkdirSync12, writeFileSync as writeFileSync11, readFileSync as readFileSync19, existsSync as existsSync20 } from "node:fs";
+import { join as join13 } from "node:path";
 var UA = { "user-agent": "on-purpose-design-kit/1.0" };
 var nap = (ms) => new Promise((r) => {
   setTimeout(r, ms);
@@ -35432,8 +35527,8 @@ var get = async (url2, again = true) => {
 };
 var q = encodeURIComponent;
 var wiki = (url2, w2, has) => {
-  const m = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/(.\/..)\/(.+)$/.exec(url2 || "");
-  return !m ? null : w2 >= has ? url2 : `${m[1]}/thumb/${m[2]}/${m[3]}/${w2}px-${m[3]}`;
+  const m = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/(.\/..)\/(.+)$/.exec((url2 || "").split("?")[0]);
+  return !m ? null : w2 >= has ? m[0] : `${m[1]}/thumb/${m[2]}/${m[3]}/${w2}px-${m[3]}`;
 };
 var SOURCES = {
   photos: { say: "photographs people gave away (StockSnap, Flickr, Wikimedia and others, through Openverse)", async find(words3, n, o) {
@@ -35481,7 +35576,7 @@ async function findPictures(words3, { from = "photos", n = 12, ...o } = {}) {
 }
 var HOME = ".antislop/pictures";
 var slug2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "picture";
-var list = (f3) => existsSync19(f3) ? JSON.parse(readFileSync18(f3, "utf8")) : [];
+var list = (f3) => existsSync20(f3) ? JSON.parse(readFileSync19(f3, "utf8")) : [];
 var bytes = async (url2, max = 4e7) => {
   const r = await fetch(url2, { headers: UA, signal: AbortSignal.timeout(9e4) });
   if (!r.ok) throw new Error(`${new URL(url2).host} answered ${r.status}`);
@@ -35492,8 +35587,8 @@ var bytes = async (url2, max = 4e7) => {
   return { b, ext: /png/.test(type) ? "png" : /webp/.test(type) ? "webp" : /tiff/.test(type) ? "tif" : "jpg" };
 };
 async function searchPictures(words3, o = {}) {
-  const r = await findPictures(words3, o), name2 = slug2(`${words3}-${o.from || "photos"}`), dir = join12(HOME, name2);
-  mkdirSync11(dir, { recursive: true });
+  const r = await findPictures(words3, o), name2 = slug2(`${words3}-${o.from || "photos"}`), dir = join13(HOME, name2);
+  mkdirSync12(dir, { recursive: true });
   const queue = r.found.map((x, i) => [x, i]);
   await Promise.all([1, 2, 3].map(async () => {
     while (queue.length) {
@@ -35501,18 +35596,18 @@ async function searchPictures(words3, o = {}) {
       try {
         const { b, ext } = await bytes(x.small);
         x.file = `${i + 1}.${ext}`;
-        writeFileSync10(join12(dir, x.file), b);
+        writeFileSync11(join13(dir, x.file), b);
       } catch {
       }
     }
   }));
   const found = r.found.filter((x) => x.file), esc5 = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  writeFileSync10(join12(dir, "found.json"), JSON.stringify(found, null, 1));
-  writeFileSync10(join12(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc5(words3)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc5(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
+  writeFileSync11(join13(dir, "found.json"), JSON.stringify(found, null, 1));
+  writeFileSync11(join13(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc5(words3)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc5(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
   return { dir, found, failed: r.failed };
 }
 async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
-  const sets = folder ? [folder] : existsSync19(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join12(HOME, d)) : [], all3 = sets.flatMap((d) => list(join12(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
+  const sets = folder ? [folder] : existsSync20(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join13(HOME, d)) : [], all3 = sets.flatMap((d) => list(join13(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
   if (!x) throw new Error(`Nothing called ${which} in the last searches. Search first: antislop pictures "mountain lake"`);
   let got, why;
   for (const u of [x.large, x.full].filter(Boolean)) try {
@@ -35523,16 +35618,16 @@ async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
   }
   if (!got) throw new Error(`Could not fetch it (${why}). Its page: ${x.page}`);
   const name2 = `${slug2(as || x.title)}.${got.ext}`;
-  mkdirSync11(to, { recursive: true });
-  writeFileSync10(join12(to, name2), got.b);
-  const f3 = join12(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name2);
+  mkdirSync12(to, { recursive: true });
+  writeFileSync11(join13(to, name2), got.b);
+  const f3 = join13(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name2);
   credits.push({ file: name2, title: x.title, by: x.by, licence: x.licence, page: x.page, from: x.from });
-  writeFileSync10(f3, `${JSON.stringify(credits, null, 2)}
+  writeFileSync11(f3, `${JSON.stringify(credits, null, 2)}
 `);
-  return { ...x, file: join12(to, name2), size: got.b.length };
+  return { ...x, file: join13(to, name2), size: got.b.length };
 }
 async function cutPicture(file, { to } = {}) {
-  if (!existsSync19(file)) throw new Error(`No file at ${file}`);
+  if (!existsSync20(file)) throw new Error(`No file at ${file}`);
   const { spawnSync } = await import("node:child_process"), out = to || file.replace(/\.\w+$/, "-cut.png"), args = ["i", "-m", "birefnet-general-lite", file, out];
   if (file.startsWith("-") || out.startsWith("-")) throw new Error("A file name cannot start with a dash.");
   for (const [cmd, pre] of [["rembg", []], ["uvx", ["--from", "rembg[cpu,cli]", "rembg"]]]) {
@@ -35543,7 +35638,7 @@ async function cutPicture(file, { to } = {}) {
   }
   throw new Error('Cutting needs rembg (MIT), which is not here. Install it with: pip install "rembg[cpu,cli]"   The first cut also fetches its model, about 220 MB. A plain sky or a plain wall can be keyed out with an SVG mask instead.');
 }
-var picturesText = (r, words3) => [r.found.length ? `${r.found.length} for \u201C${words3}\u201D, all free to use. Look at them before choosing: ${join12(r.dir, "sheet.html")}` : `Nothing for \u201C${words3}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
+var picturesText = (r, words3) => [r.found.length ? `${r.found.length} for \u201C${words3}\u201D, all free to use. Look at them before choosing: ${join13(r.dir, "sheet.html")}` : `Nothing for \u201C${words3}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
      antislop pictures take ${x.id} --as <name>`), ...r.failed.length ? ["", ...r.failed.map((f3) => `Not answered: ${f3}${/429/.test(f3) ? " (too many questions in a minute; wait and ask again)" : ""}`)] : []].join("\n");
 
 // mcp/stdio.mjs
@@ -35552,9 +35647,9 @@ init_houses();
 
 // skills/anti-slop-design-pro/scripts/lib/fit.mjs
 init_rules();
-import { existsSync as existsSync20, mkdirSync as mkdirSync12, mkdtempSync, readFileSync as readFileSync19, rmSync, writeFileSync as writeFileSync11 } from "node:fs";
+import { existsSync as existsSync21, mkdirSync as mkdirSync13, mkdtempSync, readFileSync as readFileSync20, rmSync as rmSync2, writeFileSync as writeFileSync12 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename as basename4, join as join13, resolve as resolve10 } from "node:path";
+import { basename as basename4, join as join14, resolve as resolve11 } from "node:path";
 var NEED2 = { title: "what it is, in one plain line", use: "what people do with it", not: "when to leave it", motion: "what moves, or \u201Cnone\u201D", keys: "how it works from the keyboard" };
 var styles = (h) => [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");
 var names = (re2, t2) => new Set([...t2.matchAll(re2)].map((m) => m[1]));
@@ -35622,19 +35717,19 @@ async function fit(c, { all: all3 = components(), browser = true, out, window: g
   const faults = contract(c, all3), t2 = twin(c, all3);
   if (t2.share > 0.7) faults.push(`${Math.round(t2.share * 100)}% of it is ${t2.id}. Change that one, or say what this does that it cannot.`);
   if (browser && c.html) {
-    const { look: look2, findPlaywright: findPlaywright2 } = await Promise.resolve().then(() => (init_look(), look_exports)), { stress: stress2 } = await Promise.resolve().then(() => (init_stress(), stress_exports)), window2 = given || await (await findPlaywright2()).chromium.launch(), dir = mkdtempSync(join13(tmpdir(), "fit-"));
+    const { look: look2, findPlaywright: findPlaywright2 } = await Promise.resolve().then(() => (init_look(), look_exports)), { stress: stress2 } = await Promise.resolve().then(() => (init_stress(), stress_exports)), window2 = given || await (await findPlaywright2()).chromium.launch(), dir = mkdtempSync(join14(tmpdir(), "fit-"));
     try {
       for (const [say, brief] of Object.entries(LOOKS3)) {
-        const f3 = join13(dir, `${say}.html`);
-        writeFileSync11(f3, componentsPage([c], brief));
-        const r = await look2(f3, { browser: window2, ...out && { out: join13(out, c.id, say) } });
-        for (const x of r.findings.filter((k2) => RULE[k2.id]?.family === "floor" && !k2.waived)) faults.push(`${x.id}, ${say}: ${String(x.sample || x.count).slice(0, 140)}`);
+        const f3 = join14(dir, `${say}.html`);
+        writeFileSync12(f3, componentsPage([c], brief));
+        const r = await look2(f3, { browser: window2, fonts: false, ...out && { out: join14(out, c.id, say) } });
+        for (const x of r.findings.filter((k2) => RULE[k2.id]?.family === "floor" && !k2.waived && !(k2.id === "layout-animation" && !/@keyframes/.test(k2.sample)))) faults.push(`${x.id}, ${say}: ${String(x.sample || x.count).slice(0, 140)}`);
         for (const x of r.faults) faults.push(`${say}: ${x.slice(0, 180)}`);
       }
-      for (const x of await stress2(join13(dir, "light.html"), { browser: window2 })) for (const b of x.broken) faults.push(`${x.name}: ${b.slice(0, 180)}`);
+      for (const x of await stress2(join14(dir, "light.html"), { browser: window2 })) for (const b of x.broken) faults.push(`${x.name}: ${b.slice(0, 180)}`);
     } finally {
       if (!given) await window2.close();
-      rmSync(dir, { recursive: true, force: true });
+      rmSync2(dir, { recursive: true, force: true });
     }
   }
   const both = new Set(faults.filter((f3) => /, light: |^light: /.test(f3) && faults.includes(f3.replace(/\blight: /, "dark: ")))), list2 = faults.filter((f3) => !both.has(f3.replace(/\bdark: /, "light: ")) || both.has(f3)).map((f3) => both.has(f3) ? f3.replace(/(?:, )?light: /, (m) => m[0] === "," ? ": " : "") : f3);
@@ -35645,12 +35740,12 @@ ${r.faults.map((f3) => `  - ${f3}`).join("\n")}` : "fits"}${r.twin.share > 0.45 
   nearest: ${r.twin.id}, ${Math.round(r.twin.share * 100)}% the same` : ""}${r.near.length ? `
   does the same work: ${r.near.join(", ")}` : ""}`;
 async function keepPart(file, { to = OWN_PARTS, cwd = process.cwd(), browser = true } = {}) {
-  if (!existsSync20(resolve10(cwd, file))) throw new Error(`Nothing at ${file}.`);
-  const src = readFileSync19(resolve10(cwd, file), "utf8"), c = readPart(src, basename4(file)), r = await fit(c, { browser });
+  if (!existsSync21(resolve11(cwd, file))) throw new Error(`Nothing at ${file}.`);
+  const src = readFileSync20(resolve11(cwd, file), "utf8"), c = readPart(src, basename4(file)), r = await fit(c, { browser });
   if (r.faults.length) return { ...r, kept: "" };
-  const dir = resolve10(cwd, to), path = join13(dir, `${c.id}.html`);
-  mkdirSync12(dir, { recursive: true });
-  writeFileSync11(path, src);
+  const dir = resolve11(cwd, to), path = join14(dir, `${c.id}.html`);
+  mkdirSync13(dir, { recursive: true });
+  writeFileSync12(path, src);
   return { ...r, kept: path };
 }
 
@@ -35658,32 +35753,6 @@ async function keepPart(file, { to = OWN_PARTS, cwd = process.cwd(), browser = t
 init_ask();
 import { existsSync as existsSync22, readFileSync as readFileSync21, statSync as statSync4 } from "node:fs";
 import { join as join15 } from "node:path";
-
-// skills/anti-slop-design-pro/scripts/lib/details.mjs
-import { existsSync as existsSync21, mkdirSync as mkdirSync13, readFileSync as readFileSync20, readdirSync as readdirSync6, rmSync as rmSync2, writeFileSync as writeFileSync12 } from "node:fs";
-import { join as join14, resolve as resolve11 } from "node:path";
-var DETAILS = ".antislop/details.json";
-var ROUNDS = [
-  ["Edges and gaps", "Edges that nearly line up, gaps that are nearly equal, things nearly in the middle, corners inside corners, anything that touches, is cut, or lies on something else. Follow each edge with your eye from the top of the page to the bottom."],
-  ["Words, pictures, colour", "Every line as a reader: a word alone on the last line, bad breaks, straight quotes, two sizes that nearly match, a label that says nothing, units, plurals, a name spelt two ways. Then every picture: what is crude, soft, crooked, lit from another side, not the thing the words say. Then colours that nearly match."],
-  ["Everything that changes", "Open, press, hover, focus, empty, fill wrongly, choose the longest, the last, none. What jumps, what covers something, what loses its name, what comes too late, what is left behind afterwards. Then the phone from top to bottom with a thumb, and the 4K screen."]
-];
-var at5 = (cwd) => join14(cwd, DETAILS);
-var readDetails = (cwd = process.cwd()) => {
-  try {
-    return JSON.parse(readFileSync20(at5(cwd), "utf8"));
-  } catch {
-    return { rounds: [], marks: [] };
-  }
-};
-function detailFaults(cwd = process.cwd()) {
-  const d = readDetails(cwd), open2 = d.marks.filter((m) => m.state === "open").length, out = [];
-  if (d.rounds.length < 3) out.push(`${d.rounds.length ? `Only ${d.rounds.length} of 3 rounds` : "Nobody has gone through it"} for the small things. Next, ${ROUNDS[Math.min(d.rounds.length, 2)][0].toLowerCase()}.`);
-  if (open2) out.push(`${open2} mark${open2 > 1 ? "s" : ""} open.`);
-  return out;
-}
-
-// skills/anti-slop-design-pro/scripts/lib/flow.mjs
 var link = /https?:\/\/([^/\s),]+)/i;
 var count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 var text2 = (cwd, f3) => existsSync22(join15(cwd, f3)) ? readFileSync21(join15(cwd, f3), "utf8").trim() : "";
@@ -35729,7 +35798,7 @@ function readFlow2(cwd = process.cwd()) {
     step("parts", "Parts", "a small model looks, you choose", p ? partFaults(p) : ["There is no outline."], "antislop plan parts   (or hand it out: antislop plan give parts)"),
     step("build", "Build", "first screen you, the rest a middle model", !p ? ["Nothing to build from."] : open2.length ? [`${open2.length} of ${own3.length} sections open: ${open2.slice(0, 6).map((s) => s.name).join(", ")}${open2.length > 6 ? " \u2026" : ""}.`] : [], p ? "antislop plan give home" : "antislop plan"),
     step("check", "Check", "the tools, then a small model", !text2(cwd, ".antislop/checked.md") ? ["Nobody has gone through the finished site."] : late(".antislop/checked.md") ? ["It was changed after it was checked."] : [], "antislop plan give check"),
-    step("details", "Details", "a strong model, three rounds", open2.length || !own3.length ? ["Nothing is made yet."] : detailFaults(cwd), "antislop details <page>   (or hand it out: antislop plan give details)"),
+    step("details", "Details", "a strong model marks, a middle one mends", open2.length || !own3.length ? ["Nothing is made yet."] : detailFaults(cwd), "antislop plan give details   then   antislop plan give mend   (three times)"),
     step("read", "Read", "a strong model that knows nothing of it", !read5 ? ["Nobody has seen it for the first time yet."] : low3.length ? [`Marked ${low3.map(([k2, n]) => `${k2} ${n}`).join(", ")}. Mend the cause, then the same reader scores the repairs.`] : [], "antislop plan give read"),
     step("keep", "Keep", "a middle model", p ? own3.filter((s) => s.built && startOf(s).how === "new" && !s.kept).map((s) => `${s.name} was made new. Good enough for next time? Make it a part, try it, keep it. Or say \u201Ckept: no, because \u2026\u201D.`) : ["Nothing is made yet."], "antislop component try <file>   then   antislop component keep <file>")
   ];

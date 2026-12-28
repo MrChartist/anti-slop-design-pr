@@ -11,7 +11,7 @@ picture: the thing being passed on; the panel carries a small copy, so it is cle
 .c-soc-share{container-type:inline-size;font-family:var(--font-body)}
 .c-soc-share .in{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:space-between;gap:24px;min-height:min(42rem,84vh);padding:clamp(20px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000}
 .c-soc-share .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:40% 100%}
-.c-soc-share .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.42),#0000 46%,#0000 56%,rgb(0 0 0/.56) 86%)}
+.c-soc-share .in::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.56),rgb(0 0 0/.42) 30%,#0000 52%,#0000 56%,rgb(0 0 0/.56) 86%)}
 .c-soc-share h2{margin:0;max-width:11ch;font:var(--display-weight) clamp(2.5rem,8.4cqi,5.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;text-shadow:0 2px 44px rgb(0 0 0/.35)}
 .c-soc-share .foot{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;min-height:60px}
 .c-soc-share .foot p{margin:0;max-width:30ch;font-size:clamp(1.0625rem,1.9cqi,1.25rem);font-weight:500;line-height:1.4;text-shadow:0 1px 16px rgb(0 0 0/.7)}
@@ -43,7 +43,7 @@ picture: the thing being passed on; the panel carries a small copy, so it is cle
 .c-soc-share :focus-visible{outline:3px solid #fff;outline-offset:3px}.c-soc-share .open:focus-visible{box-shadow:0 0 0 9px rgb(0 0 0/.5)}
 .c-soc-share [hidden]{display:none}
 @media (hover:hover){.c-soc-share .to:hover i{scale:1.07}.c-soc-share .to:active i{scale:.92}.c-soc-share .shut:hover{background:rgb(255 255 255/.16)}}
-@container (max-width:36rem){.c-soc-share .in::before{background:linear-gradient(rgb(0 0 0/.42),#0000 40%,#0000 52%,rgb(0 0 0/.6) 74%)}.c-soc-share .share{width:calc(100% - 28px);right:14px;bottom:14px}.c-soc-share .open{width:100%;justify-content:center}.c-soc-share .panel{--in:calc(100% - 60px) 0 0}.c-soc-share .in{padding-bottom:98px}.c-soc-share .foot{min-height:0}.c-soc-share .bg{object-position:34% 100%}}
+@container (max-width:36rem){.c-soc-share .in::before{background:linear-gradient(rgb(0 0 0/.56),rgb(0 0 0/.4) 28%,#0000 44%,#0000 52%,rgb(0 0 0/.6) 74%)}.c-soc-share .share{width:calc(100% - 28px);right:14px;bottom:14px}.c-soc-share .open{width:100%;justify-content:center}.c-soc-share .panel{--in:calc(100% - 60px) 0 0}.c-soc-share .in{padding-bottom:98px}.c-soc-share .foot{min-height:0}.c-soc-share .bg{object-position:34% 100%}}
 @media (forced-colors:active){.c-soc-share :is(.open,.panel,.to i){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-soc-share :is(.panel,.on .panel,.open,li,.to i,.to path,.to rect){transition:none}}
 </style>

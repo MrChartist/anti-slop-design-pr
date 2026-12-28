@@ -26,7 +26,7 @@ picture: painting.webp, Distant View of Niagara Falls by Thomas Cole, 1830; the 
 .c-ask-half-page .brush{all:unset;position:absolute;left:calc(var(--e)*1%);top:0;height:52%;width:64px;translate:-50%;cursor:ew-resize;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .c-ask-half-page .brush::before{content:"";position:absolute;left:50%;top:34%;width:60px;height:60px;translate:-50% -50%;border-radius:50%;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 .c-ask-half-page .brush svg{position:absolute;left:50%;top:34%;width:26px;height:26px;translate:-50% -50%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.c-ask-half-page .brush b{position:absolute;left:50%;top:calc(34% + 40px);translate:-50%;padding:5px 13px 6px;border-radius:99px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 6px 14px rgb(0 0 0/.3)}
+.c-ask-half-page .brush b{position:absolute;left:50%;top:calc(34% + 46px);translate:-50%;padding:5px 13px 6px;border-radius:99px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 6px 14px rgb(0 0 0/.3)}
 .c-ask-half-page .brush:focus-visible{outline:3px solid oklch(from var(--accent) .24 .03 60);outline-offset:-2px;border-radius:32px}
 .c-ask-half-page .say{position:absolute;left:clamp(18px,4cqi,44px);top:clamp(22px,3.8cqi,42px);width:min(17.5rem,26cqi)}.c-ask-half-page h2{--h:clamp(1.9rem,4.4cqi,2.9rem)}
 /* Controls lie on the page like a slip of paper. */
@@ -52,7 +52,8 @@ for (const s of document.querySelectorAll('.c-ask-half-page')) {
   set.insertAdjacentHTML('beforeend', [10, 30, 60, 120].map((v) => `<label><input type="radio" name="ask-half-page-${k}" value="${v}">${money(v)}</label>`).join('')); br.setAttribute('aria-valuemax', max);
   // The edge of the paint: strokes laid from the right, each ending where the brush was lifted. The mean of them is the true share.
   let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, N = 15, TIP = [.9, .3, 0, .1, .5, 1.1], rag = Array.from({ length: N }, () => rnd() * 3.4), mean = rag.reduce((a, b) => a + b) / N + .48;
-  const cut = (x) => `polygon(${rag.map((r, i) => TIP.map((t, j) => `${(x + r - mean + t).toFixed(2)}% ${((i + j / 5) / N * 100).toFixed(1)}%`).join()).join()},100% 100%,100% 0)`;
+  const fray = Array.from({ length: N * TIP.length }, () => (rnd() - .5) * 2.4), even = fray.reduce((a, b) => a + b) / fray.length;
+  const cut = (x) => `polygon(${rag.map((r, i) => TIP.map((t, j) => `${(x + r - mean + t + fray[i * TIP.length + j] - even).toFixed(2)}% ${((i + j / 5) / N * 100).toFixed(1)}%`).join()).join()},100% 100%,100% 0)`;
   const edge = (v) => 100 - (had + v) / goal * 100; let gift = 0, seen = 0, raf = 0, done = false; $('.old').style.clipPath = cut(edge(0));
   const paint = (v) => { seen = v; box.style.setProperty('--e', edge(v).toFixed(2)); $('.new').style.clipPath = cut(edge(v)); };
   const words = () => { tag.textContent = money(gift); br.setAttribute('aria-valuenow', gift); const t = had + gift; say.textContent = done ? `Thank you. ${pc(t / goal)} of the page is in colour now, and ${pc(gift / goal)} of it is yours.` : `${money(had)} of ${money(goal)} is here. Yours colours ${pc(gift / goal)} of the page, and then ${pc(t / goal)} is painted.`; br.setAttribute('aria-valuetext', `${money(gift)}, ${pc(gift / goal)} of the page`); go.textContent = done ? `${money(gift)} given` : `Give ${money(gift)}`; for (const r of set.querySelectorAll('input')) r.checked = +r.value === gift; };

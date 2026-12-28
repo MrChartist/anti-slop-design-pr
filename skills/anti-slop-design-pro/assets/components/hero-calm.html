@@ -30,6 +30,9 @@ scene: the sky; its colours are the subject, so they do not come from the page
 .c-hero-calm .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(20px,3.6cqi,40px) clamp(20px,2.8cqi,32px);font-size:1rem;font-weight:600}
 .c-hero-calm .hush{width:44px;height:44px;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px currentColor;-webkit-backdrop-filter:none;backdrop-filter:none}.c-hero-calm .hush svg{width:17px}
 .c-hero-calm .far{flex:1;text-align:right;padding-right:6px;text-wrap:balance}
+/* Nothing is shown until the script has written the words, so that nothing moves as they arrive. */
+.c-hero-calm:has(h2:empty) :is(.say,.foot){visibility:hidden}
+.c-hero-calm:not([style*="--x"]) :is(.air i,.sun){visibility:hidden}
 .c-hero-calm.still .air i{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.c-hero-calm,.c-hero-calm .go{transition:none}.c-hero-calm .air i{animation:none}.c-hero-calm .hush{display:none}}
 </style>

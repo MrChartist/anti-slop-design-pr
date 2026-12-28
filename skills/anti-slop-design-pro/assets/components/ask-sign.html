@@ -20,7 +20,7 @@ picture: made-2.webp, a camera on dark planks, seen from above like the paper
 .c-ask-sign .desk{position:absolute;left:-52%;top:50%;width:156%;max-width:none;translate:0 -50%}
 .c-ask-sign .in::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 66% 10%,rgb(255 230 190/.2),#0000),linear-gradient(90deg,#0000 30%,rgb(0 0 0/.34));pointer-events:none}
 /* Two sheets of heavy paper, the upper one yours. */
-.c-ask-sign .paper{position:absolute;z-index:1;right:clamp(12px,5cqi,58px);top:clamp(20px,3.4cqi,38px);width:min(35rem,calc(100% - 24px));height:29.6rem;padding:clamp(20px,3.6cqi,38px);display:flex;flex-direction:column;gap:12px;color:oklch(from var(--accent) .24 .025 262);rotate:1.1deg}
+.c-ask-sign .paper{position:absolute;z-index:1;right:clamp(12px,5cqi,58px);top:clamp(20px,3.4cqi,38px);width:min(35rem,calc(100% - 24px));min-height:29.6rem;padding:clamp(20px,3.6cqi,38px);display:flex;flex-direction:column;gap:12px;color:oklch(from var(--accent) .24 .025 262);rotate:1.1deg}
 .c-ask-sign .paper::before,.c-ask-sign .paper::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .3 -.09'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23a)' opacity='.5'/%3E%3C/svg%3E"),linear-gradient(168deg,oklch(from var(--accent) .985 .008 88),oklch(from var(--accent) .94 .016 82));box-shadow:0 1px 1px rgb(0 0 0/.4),0 3px 5px rgb(0 0 0/.3),-10px 26px 34px -6px rgb(0 0 0/.62)}
 .c-ask-sign .paper::before{rotate:-2.2deg;translate:-7px 5px;filter:brightness(.88)}
 .c-ask-sign .paper p{max-width:27em}.c-ask-sign .paper [role=status]{min-height:2.9em}
@@ -39,6 +39,7 @@ picture: made-2.webp, a camera on dark planks, seen from above like the paper
 @container (max-width:21.9rem){.c-ask-sign .do{gap:4px 14px}.c-ask-sign .go{padding-inline:16px}.c-ask-sign .in{height:45rem}.c-ask-sign .paper{height:30.5rem}}
 @media (forced-colors:active){.c-ask-sign .line{border-bottom:1px solid}}
 @media (prefers-reduced-motion:reduce){.c-ask-sign *,.c-ask-sign ::before,.c-ask-sign ::after{transition:none!important;animation:none!important}}
+.c-ask-sign .do>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 </style>
 <section class="c-ask-sign" aria-labelledby="ask-sign-h" data-days="7"><form class="in">
   <img class="desk" src="pictures/made-2.webp" alt="A small black camera with its strap on dark wooden boards">

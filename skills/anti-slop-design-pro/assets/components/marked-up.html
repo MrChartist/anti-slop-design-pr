@@ -22,6 +22,8 @@ picture: painting.webp, large enough to walk up to
 .c-marks h3,.c-marks li b{display:block;margin:0 0 8px;font:var(--display-weight) clamp(1.7rem,3cqi,2.2rem)/1.06 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-marks p{margin:0;font-weight:500;line-height:1.5;text-wrap:pretty}
 .c-marks .do{display:flex;gap:8px;align-items:center}.c-marks .do button{min-height:48px;padding:0 20px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,#f1e6da);color:#23150b;font:600 1rem var(--font-body);box-shadow:0 8px 18px -8px rgb(0 0 0/.7);cursor:pointer;transition:scale .3s var(--spring)}.c-marks .do button:active{scale:.95}.c-marks .do .back{background:rgb(255 255 255/.16);color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.2)}.c-marks .do button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-marks:not(.near) .back{display:none}
 .c-marks .do span{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+/* Without the script there is no walking: the four notes stand under one another on the whole picture. */
+@media (scripting:none){.c-marks .thing{height:auto}.c-marks .in{width:100%;height:100%}.c-marks .in img{object-fit:cover}.c-marks .cap{position:relative;left:0;bottom:0;margin:18rem 12px 12px}.c-marks .see>div,.c-marks ol,.c-marks li{grid-area:auto;opacity:1;visibility:visible;translate:none}.c-marks li{margin-top:18px}.c-marks .do{display:none}}
 @media (prefers-reduced-motion:reduce){.c-marks *,.c-marks *::before,.c-marks *::after{transition:none!important}}
 </style>
 <figure class="c-marks"><div class="thing">

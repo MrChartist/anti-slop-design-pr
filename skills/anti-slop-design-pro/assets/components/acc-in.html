@@ -31,6 +31,7 @@ picture: your own, tall or wide, behind the panel
 .c-acc-in .in{animation:c-acc-in-up .4s var(--spring) both}@keyframes c-acc-in-up{from{opacity:0;translate:0 14px}}
 @container (min-width:46rem){.c-acc-in .pane{justify-self:end;align-self:center}}
 @media (prefers-reduced-motion:reduce){.c-acc-in .in{animation:none}.c-acc-in button{transition:none}}
+.c-acc-in .low .lost{all:unset;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:.25em}.c-acc-in .low .lost:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.c-acc-in .low small{min-width:0}
 </style>
 <div class="c-acc-in">
   <img src="pictures/place-7.webp" alt="A still lake under mountains at dusk">
@@ -43,7 +44,7 @@ picture: your own, tall or wide, behind the panel
         <div><label for="acc-in-e">Email</label><div class="box"><input id="acc-in-e" type="email" autocomplete="username webauthn" inputmode="email" aria-describedby="acc-in-ee"></div><span class="err" id="acc-in-ee" role="status"></span></div>
         <div><label for="acc-in-p">Password</label><div class="box"><input id="acc-in-p" type="password" autocomplete="current-password" aria-describedby="acc-in-pe"><button type="button" class="show" aria-pressed="false" aria-label="Show the password">Show</button></div><span class="err" id="acc-in-pe" role="status"></span></div>
         <button class="go">Sign in</button>
-        <div class="low"><a href="#acc-lost">Forgotten it?</a><small>A sample: nothing is sent.</small></div>
+        <div class="low"><button type="button" class="lost">Forgotten it?</button><small>A sample: nothing is sent.</small></div>
       </form>
     </div>
     <div class="done" hidden><h2 tabindex="-1">You are in</h2><p></p><button type="button" class="out">Sign out</button></div>
@@ -59,6 +60,7 @@ for (const r of document.querySelectorAll('.c-acc-in')) {
   f.onsubmit = (e) => { e.preventDefault(); const a = checkMail(), b = say(1, pw, !pw.value ? 'Type your password.' : pw.value.length < 8 ? 'That password is too short to be yours.' : ''); if (a && b) enter(`Signed in as ${mail.value.trim()}. This is a sample, so no account was opened.`); else (a ? pw : mail).focus(); };
   mail.addEventListener('input', () => errs[0].textContent && checkMail()); pw.addEventListener('input', () => errs[1].textContent && say(1, pw, ''));
   $('.key').onclick = () => enter('Your device would ask for your face or finger here. This is a sample, so no passkey was used.');
+  $('.lost').onclick = () => { $('.low small').textContent = 'A sample: a letter with a way back in would go to your email.'; };
   $('.out').onclick = () => { done.hidden = true; ask.hidden = false; ask.className = 'ask in'; mail.focus({ preventScroll: true }); };
 }
 </script>

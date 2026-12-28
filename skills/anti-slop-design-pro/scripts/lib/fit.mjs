@@ -50,7 +50,7 @@ export async function fit(c, { all = components(), browser = true, out, window: 
     try {
       for (const [say, brief] of Object.entries(LOOKS)) {
         const f = join(dir, `${say}.html`); writeFileSync(f, componentsPage([c], brief));
-        const r = await look(f, { browser: window, ...(out && { out: join(out, c.id, say) }) }); for (const x of r.findings.filter((k) => RULE[k.id]?.family === 'floor' && !k.waived && !(k.id === 'layout-animation' && !/@keyframes/.test(k.sample)))) faults.push(`${x.id}, ${say}: ${String(x.sample || x.count).slice(0, 140)}`);
+        const r = await look(f, { browser: window, fonts: false, ...(out && { out: join(out, c.id, say) }) }); for (const x of r.findings.filter((k) => RULE[k.id]?.family === 'floor' && !k.waived && !(k.id === 'layout-animation' && !/@keyframes/.test(k.sample)))) faults.push(`${x.id}, ${say}: ${String(x.sample || x.count).slice(0, 140)}`);
         for (const x of r.faults) faults.push(`${say}: ${x.slice(0, 180)}`);
       }
       for (const x of await stress(join(dir, 'light.html'), { browser: window })) for (const b of x.broken) faults.push(`${x.name}: ${b.slice(0, 180)}`);

@@ -63,8 +63,8 @@ const key = (m) => `${m.view}|${m.kind}|${m.about}`, VIEWS = [['desktop', 1440, 
 
 /** One round: photographs the page close up, draws every mark on it, and says what became of the last round's. */
 export async function details(target, { cwd = process.cwd(), out = '.antislop/details', state = '', browser: given } = {}) {
-  const { findPlaywright } = await import('./look.mjs'), url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(cwd, target)) ? pathToFileURL(resolve(cwd, target)).href : null; if (!url) throw new Error(`Nothing to open at ${target}`);
-  const browser = given || await (await findPlaywright()).chromium.launch(), dir = resolve(cwd, out), d = readDetails(cwd), found = [], shots = []; mkdirSync(dir, { recursive: true }); for (const f of readdirSync(dir)) if (/^(?:desktop|phone)-\d+\.jpg$/.test(f)) rmSync(join(dir, f)); let print = '';
+  const { findPlaywright } = await import('./look.mjs'), { sheet } = await import('./peek.mjs'), url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(cwd, target)) ? pathToFileURL(resolve(cwd, target)).href : null; if (!url) throw new Error(`Nothing to open at ${target}`);
+  const browser = given || await (await findPlaywright()).chromium.launch(), dir = resolve(cwd, out), d = readDetails(cwd), found = [], shots = [], close = []; mkdirSync(dir, { recursive: true }); for (const f of readdirSync(dir)) if (/^(?:(?:desktop|phone)-\d+|close)\.jpg$/.test(f)) rmSync(join(dir, f)); let print = '';
   try {
     for (const [view, w, h] of VIEWS) {
       const c = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: 'reduce', bypassCSP: true, ...(view === 'phone' && { hasTouch: true, isMobile: true }) }), p = await c.newPage(); await p.goto(url, { waitUntil: 'load' }); await p.evaluate(() => document.fonts?.ready.then(() => 0)); await p.waitForTimeout(900);
@@ -73,15 +73,23 @@ export async function details(target, { cwd = process.cwd(), out = '.antislop/de
       c.marks = [here, eyes]; for (const m of [...here, ...eyes]) { const old = d.marks.find((o) => key(o) === key(m)); m.n = old?.n ?? (d.last = (d.last || 0) + 1); if (old?.state === 'left') m.left = true; }
       // One picture for each screen height, so that a pixel can be seen; the marks lie over it as numbered frames.
       await p.evaluate((ms) => { const l = document.createElement('div'); l.id = '__marks'; l.style.cssText = 'position:absolute;inset:0 0 auto 0;height:0;z-index:2147483647;pointer-events:none'; for (const m of ms) { const [x, y, a, b] = m.box, f = document.createElement('div'); f.style.cssText = `position:absolute;left:${x - 4}px;top:${y - 4}px;width:${a + 8}px;height:${b + 8}px;border:2px ${m.by === 'eyes' ? 'dashed' : 'solid'} #ff0a78;border-radius:4px;box-sizing:border-box`; const t = document.createElement('b'); t.textContent = m.n; t.style.cssText = `position:absolute;left:${x > 30 ? -2 : a + 8}px;top:-18px;background:#ff0a78;color:#fff;font:700 12px/16px system-ui;padding:0 5px;border-radius:3px`; f.append(t); l.append(f); } document.body.append(l); }, [...here, ...eyes].filter((m) => !m.left));
-      const step = Math.round(h * 0.92); for (let y = 0, i = 1; y < H && i <= 14; y += step, i++) { const f = join(dir, `${view}-${i}.jpg`); await p.screenshot({ path: f, type: 'jpeg', quality: 78, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(h, H - y) }, animations: 'disabled' }); shots.push(f); }
+      // At the size of the screen, not twice that: a model pays for a picture by its size. What is marked is shown sharp on a sheet of its own.
+      const step = Math.round(h * 0.92), tiles = [], marked = [...here, ...eyes].filter((m) => !m.left); for (let y = 0, i = 1; y < H && i <= 14; y += step, i++) {
+        const clip = { x: 0, y, width: w, height: Math.min(h, H - y) }, data = await p.screenshot({ type: 'jpeg', quality: 80, fullPage: true, clip, animations: 'disabled', ...(view === 'desktop' && { scale: 'css' }) }), k = `${view}-${i}`, print = createHash('sha1').update(data).digest('hex').slice(0, 12); d.seen ??= {};
+        const old = d.seen[k] === print; d.seen[k] = print;
+        if (view === 'desktop') { const f = join(dir, `${k}.jpg`); writeFileSync(f, data); shots.push({ file: f, say: `the page from ${y} down`, old }); } else tiles.push({ data, old, width: 378, label: `phone, from ${y} down` });
+      }
+      for (let i = 0; i < tiles.length; i += 4) { const f = join(dir, `phone-${i / 4 + 1}.jpg`); await sheet(browser, tiles.slice(i, i + 4), f); shots.push({ file: f, say: tiles.slice(i, i + 4).map((q) => q.label.slice(7)).join('; '), old: tiles.slice(i, i + 4).every((q) => q.old) }); }
+      for (const m of marked.slice(0, 18 - close.length)) { const [x, y, a, b] = m.box, W2 = Math.min(w, 250), H2 = 150, cx = Math.max(0, Math.min(w - W2, x + Math.min(a, W2) / 2 - W2 / 2)), cy = Math.max(0, Math.min(H - H2, y + Math.min(b, H2) / 2 - H2 / 2)); close.push({ data: await p.screenshot({ type: 'jpeg', quality: 86, fullPage: true, clip: { x: cx, y: cy, width: W2, height: H2 }, animations: 'disabled' }), width: W2 * 2, label: `${m.n}  ${m.kind === 'eyes' ? m.say : m.about}` }); }
       await c.close();
     }
+    if (close.length) { const f = join(dir, 'close.jpg'); await sheet(browser, close, f); shots.unshift({ file: f, say: 'every mark, twice as sharp' }); }
   } finally { if (!given) await browser.close(); }
   delete d.pending; const sum = createHash('sha1').update(print + state).digest('hex').slice(0, 12), again = d.rounds.at(-1)?.sum === sum, before = d.marks.filter((m) => m.state === 'open');
   for (const m of d.marks) if (m.by === 'tool' && m.state === 'open' && !found.some((f) => key(f) === key(m))) m.state = 'mended';
   const fresh = []; for (const f of found) { const o = d.marks.find((m) => key(m) === key(f)); if (o) { if (o.state === 'mended') { o.state = 'open'; fresh.push(o); } Object.assign(o, { say: f.say, box: f.box }); } else { d.marks.push({ ...f, state: 'open', round: d.rounds.length + 1 }); fresh.push(f); } }
   if (!again) d.rounds.push({ sum, marked: 0 }); const open = d.marks.filter((m) => m.state === 'open'); d.rounds.at(-1).marked = open.length; save(d, cwd);
-  return { round: d.rounds.length, again, open, mended: before.filter((m) => d.marks.find((x) => x.n === m.n)?.state === 'mended'), shots };
+  return { round: d.rounds.length, again, open, mended: before.filter((m) => d.marks.find((x) => x.n === m.n)?.state === 'mended'), shots: again ? shots : shots.filter((s) => !s.old), same: again ? 0 : shots.filter((s) => s.old).length };
 }
 
 /** What your own eyes found: a place on the picture and what is wrong there. */
@@ -96,6 +104,6 @@ export function detailFaults(cwd = process.cwd()) { const d = readDetails(cwd), 
 
 export function detailsText(r) {
   const n = Math.min(r.round, 3), [name, what] = ROUNDS[n - 1], line = (m) => `  ${String(m.n).padStart(3)}  ${m.view.padEnd(8)}${m.kind === 'eyes' ? m.say : `“${m.about}” ${m.say}`}`;
-  return [`Round ${r.round}${r.round <= 3 ? ' of 3' : ''}: ${name}.${r.again ? ' The page has not changed since the last look, so this is still the same round.' : ''}`, r.mended.length ? `Mended since: ${r.mended.map((m) => m.n).join(', ')}.` : '', r.open.length ? `\nMarked, each with its number on the picture:\n${r.open.map(line).join('\n')}` : '\nThe tool marks nothing. That is where your eyes begin.', `\nNow your eyes, on every picture, at full size:\n${what}\n${r.shots.map((s) => `  ${s}`).join('\n')}`,
+  return [`Round ${r.round}${r.round <= 3 ? ' of 3' : ''}: ${name}.${r.again ? ' The page has not changed since the last look, so this is still the same round.' : ''}`, r.mended.length ? `Mended since: ${r.mended.map((m) => m.n).join(', ')}.` : '', r.open.length ? `\nMarked, each with its number on the picture:\n${r.open.map(line).join('\n')}` : '\nThe tool marks nothing. That is where your eyes begin.', `\nNow your eyes, on every picture:\n${what}\n${r.shots.map((s) => `  ${s.file}   ${s.say}`).join('\n')}${r.same ? `\n${r.same} more show not a pixel different from last time.` : ''}\nA place you are not sure of: antislop peek <page> desktop:left,top,width,height`,
     '\nPut a number on what you see:  antislop details mark "…" --at desktop:left,top,width,height\nMend all of them in one go.     antislop details done 4 7     antislop details leave 9 --why "…"', r.round < 3 ? `Then the same command again: round ${r.round + 1}, ${ROUNDS[r.round][0].toLowerCase()}.` : 'When nothing is open, a stranger may read it.'].filter(Boolean).join('\n');
 }

@@ -3,7 +3,7 @@ id: sec-compare-scroll
 title: Two ways to bake one bread, side by side, that keep step while you read
 use: two methods, two contracts, two versions of the same steps, where some steps are longer on one side
 not: three or more things, or a list of features with ticks
-motion: read one side and the other keeps to the same step; the bands between them bend with the hand, nothing moves by itself
+motion: read one side and the other keeps to the same step; one white plate lies under the step you are at, on both sides at once, and bends from one to the other as you go. Nothing moves by itself
 keys: each side is a stop that scrolls with the arrows and Page keys, and takes the other along
 picture: loaves on a floured board, behind the title
 -->
@@ -14,57 +14,59 @@ picture: loaves on a floured board, behind the title
 .c-sec-compare-scroll p{margin:0;font-weight:500;text-wrap:pretty}
 .c-sec-compare-scroll .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.c-sec-compare-scroll *,.c-sec-compare-scroll ::before,.c-sec-compare-scroll ::after{transition:none!important;animation:none!important}}
-.c-sec-compare-scroll .in{--a:oklch(from var(--accent) .97 .012 85);--b:oklch(from var(--accent) .26 .035 50);--hot:oklch(from var(--accent) .72 .17 62);position:relative;height:43rem;display:grid;grid-template-rows:auto minmax(0,1fr);color:oklch(from var(--accent) .28 .04 50);background:var(--b)}
-.c-sec-compare-scroll .top{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:clamp(22px,3.8cqi,42px) clamp(18px,4.6cqi,52px) 20px;color:#fff;overflow:hidden}
-.c-sec-compare-scroll .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%}.c-sec-compare-scroll .top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.35),rgb(0 0 0/.62))}.c-sec-compare-scroll .top>*:not(img){position:relative;z-index:1}
-.c-sec-compare-scroll h2{grid-column:1/-1;margin-bottom:clamp(16px,2.6cqi,28px)}
-.c-sec-compare-scroll .hd{display:grid;gap:2px}.c-sec-compare-scroll .hd+.hd{padding-left:calc(var(--mid)/2)}.c-sec-compare-scroll .hd span{font-weight:600;font-size:1.0625rem}.c-sec-compare-scroll .hd b{font:var(--display-weight) clamp(2.1rem,5.4cqi,3.5rem)/1 var(--font-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.c-sec-compare-scroll .in{--mid:clamp(3rem,11cqi,7.5rem)}
-.c-sec-compare-scroll .two{position:relative;display:grid;grid-template-columns:1fr var(--mid) 1fr;min-height:0;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
-.c-sec-compare-scroll .col{overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none;padding:34px 0;position:relative}.c-sec-compare-scroll .col::-webkit-scrollbar{display:none}
-.c-sec-compare-scroll .col:first-of-type{padding-left:clamp(18px,4.6cqi,52px)}.c-sec-compare-scroll .col:last-of-type{padding-right:clamp(18px,4.6cqi,52px);color:oklch(from var(--accent) .95 .02 85)}
-.c-sec-compare-scroll .col:focus-visible{box-shadow:inset 0 0 0 3px var(--hot)}
-.c-sec-compare-scroll .st{margin:0;padding:15px 12px 17px;border-radius:0}.c-sec-compare-scroll .st h3{margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;font:var(--display-weight) clamp(1.1875rem,2.5cqi,1.625rem)/1.15 var(--font-display);letter-spacing:-.022em}.c-sec-compare-scroll .st h3 small{font:600 1rem var(--font-body);letter-spacing:0;font-variant-numeric:tabular-nums}.c-sec-compare-scroll .st p{font-size:1.0625rem}
-.c-sec-compare-scroll .st.no{padding-block:9px}.c-sec-compare-scroll .st.no p{opacity:.78}
-.c-sec-compare-scroll .dif{background:color-mix(in oklab,var(--hot) 26%,#0000)}.c-sec-compare-scroll .col:first-of-type .dif{border-radius:12px 0 0 12px}.c-sec-compare-scroll .col:last-of-type .dif{border-radius:0 12px 12px 0;background:color-mix(in oklab,var(--hot) 34%,#0000)}
-.c-sec-compare-scroll svg{display:block;width:100%;height:100%;overflow:hidden}
-/* The middle belongs to both; a line shows where you are. */
-.c-sec-compare-scroll .at{fill:none;stroke-width:2.5;stroke-linecap:round}
-.c-sec-compare-scroll .two::before,.c-sec-compare-scroll .two::after{content:"";position:absolute;z-index:2;left:0;right:0;height:30px;pointer-events:none}.c-sec-compare-scroll .two::before{top:0;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}.c-sec-compare-scroll .two::after{bottom:0;height:34px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
-@container (max-width:44rem){.c-sec-compare-scroll .in{height:44rem;--mid:1.9rem}.c-sec-compare-scroll .hd span{font-size:.9375rem}.c-sec-compare-scroll .st{padding:12px 7px 14px}.c-sec-compare-scroll .st h3{display:block}.c-sec-compare-scroll .st h3 small{display:block;font-size:.875rem;margin-top:2px}.c-sec-compare-scroll .st p{font-size:.9375rem;line-height:1.4}.c-sec-compare-scroll .col:first-of-type{padding-left:10px}.c-sec-compare-scroll .col:last-of-type{padding-right:10px}}
-@media (forced-colors:active){.c-sec-compare-scroll .dif{border:1px solid Highlight}}
+.c-sec-compare-scroll .in{--mid:clamp(1.5rem,7cqi,6rem);--side:clamp(14px,4cqi,56px);position:relative;height:clamp(47rem,64cqi,66rem);display:grid;grid-template-rows:auto minmax(0,1fr);color:var(--ink);background:var(--well)}
+.c-sec-compare-scroll .top{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;align-content:space-between;min-height:clamp(17rem,27cqi,28rem);padding:clamp(24px,3.6cqi,48px) calc(var(--side) + clamp(8px,2cqi,26px)) clamp(18px,2.4cqi,32px);color:#fff;overflow:hidden}
+.c-sec-compare-scroll .top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}.c-sec-compare-scroll .top::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(12 8 6/.5),rgb(12 8 6/.3) 45%,rgb(12 8 6/.74))}.c-sec-compare-scroll .top>*:not(img){position:relative;z-index:1}
+.c-sec-compare-scroll h2{--h:clamp(2.5rem,6.6cqi,5.75rem);grid-column:1/-1;margin-bottom:24px}
+.c-sec-compare-scroll .hd{display:grid;gap:4px}.c-sec-compare-scroll .hd+.hd{padding-left:calc(var(--mid)/2 + 6px)}.c-sec-compare-scroll .hd span{font-weight:600;font-size:1.125rem}.c-sec-compare-scroll .hd b{font:var(--display-weight) clamp(1.75rem,4.6cqi,4rem)/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-sec-compare-scroll .two{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--mid);min-height:0;padding:0 var(--side)}
+.c-sec-compare-scroll .col{position:relative;z-index:1;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none;padding:34px 0}.c-sec-compare-scroll .col::-webkit-scrollbar{display:none}
+.c-sec-compare-scroll .col:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:var(--r-m)}
+.c-sec-compare-scroll .st{padding:clamp(18px,2.2cqi,28px) clamp(8px,2cqi,26px) clamp(20px,2.4cqi,30px);opacity:calc(.68 + var(--on,0)*.32)}.c-sec-compare-scroll .st h3{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;font:var(--display-weight) clamp(1.375rem,2.7cqi,2.375rem)/1.12 var(--font-display);letter-spacing:-.03em}.c-sec-compare-scroll .st h3 small{font:inherit;font-size:.72em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.c-sec-compare-scroll .st p{max-width:27em;font-size:clamp(1.0625rem,1.5cqi,1.3125rem);line-height:1.42}
+/* One plate under one step, across both sides: long where the step takes more words, short where there is nothing to do. */
+.c-sec-compare-scroll svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.c-sec-compare-scroll svg path{fill:var(--plate)}.c-sec-compare-scroll feDropShadow{flood-color:color-mix(in oklab,var(--ink) 50%,#000)}
+.c-sec-compare-scroll .two::before,.c-sec-compare-scroll .two::after{content:"";position:absolute;z-index:2;left:0;right:0;height:34px;pointer-events:none;background:var(--well)}.c-sec-compare-scroll .two::before{top:0;height:22px;-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}.c-sec-compare-scroll .two::after{bottom:0;height:64px;-webkit-mask:linear-gradient(#0000,#000);mask:linear-gradient(#0000,#000)}
+@container (max-width:44rem){.c-sec-compare-scroll .in{height:50rem;--mid:.75rem;--side:10px}.c-sec-compare-scroll .top{min-height:16rem}.c-sec-compare-scroll h2{--h:11.4cqi}.c-sec-compare-scroll .hd span{font-size:1rem}.c-sec-compare-scroll .hd+.hd{padding-left:10px}.c-sec-compare-scroll .st{padding:16px 10px 18px}.c-sec-compare-scroll .st h3{display:block;hyphens:auto;overflow-wrap:break-word}.c-sec-compare-scroll .st h3 small{display:block;font-size:1rem;letter-spacing:0;margin-top:5px}.c-sec-compare-scroll .st p{font-size:1rem;line-height:1.4}}
+@media (forced-colors:active){.c-sec-compare-scroll svg path{fill:Canvas;stroke:Highlight;stroke-width:3}}
 </style>
 <section class="c-sec-compare-scroll" aria-labelledby="sec-compare-scroll-h"><div class="in">
   <div class="top"><img src="pictures/food-2.webp" alt=""><h2 id="sec-compare-scroll-h">Same flour, two clocks</h2><div class="hd"><span>With yeast</span><b></b></div><div class="hd"><span>With sourdough</span><b></b></div></div>
-  <div class="two"><div class="col" tabindex="0" role="region" aria-label="With yeast"></div><svg aria-hidden="true"></svg><div class="col" tabindex="0" role="region" aria-label="With sourdough"></div></div>
+  <div class="two"><svg aria-hidden="true"></svg><div class="col" tabindex="0" role="region" aria-label="With yeast"></div><div class="col" tabindex="0" role="region" aria-label="With sourdough"></div></div>
 </div></section>
 <script type="module">
 let ids = 0;
 for (const s of document.querySelectorAll('.c-sec-compare-scroll')) {
   // A step on each side: [minutes, name, what you do]. Null: this side has nothing to do then.
   const STEPS = [
-    [null, [480, 'Wake the starter', 'Flour, water, a spoon of the old. Leave it on the shelf overnight, until it floats.']],
+    [null, [480, 'Wake the starter', 'Flour, water, a spoon of the old. Overnight on the shelf, until it floats.']],
     [[10, 'Mix', '500 g of flour, 340 g of water, 10 g of salt, 3 g of dry yeast.'], [10, 'Mix', '500 g of flour, 340 g of water, 10 g of salt, 100 g of the starter.']],
-    [[60, 'Let it rise', 'Under a cloth, until it is twice as large. It does not need you.'], [240, 'Let it rise', 'Under a cloth, near the oven. It grows by half, not more. Look for bubbles at the edge.']],
+    [[60, 'Let it rise', 'Until it is twice as large. It does not need you.'], [240, 'Let it rise', 'Near the oven. It grows by half, not more. Look for bubbles at the edge.']],
     [null, [5, 'Fold it', 'Wet hands. Pull each side up and over, once round. That is the kneading.']],
     [[5, 'Shape', 'Push it flat, roll it up, seam down.'], [5, 'Shape', 'Push it flat, roll it up, seam down.']],
-    [[40, 'Let it rise again', 'On the tray. Heat the oven meanwhile, as hot as it goes.'], [720, 'A night in the fridge', 'In a bowl with a floured cloth. This is where the taste comes from, and the crust.']],
-    [[35, 'Bake', 'At 220 degrees, on the tray, with a cup of water in the oven.'], [45, 'Bake', 'At 240 degrees in an iron pot, twenty of them with the lid on.']],
+    [[40, 'Let it rise again', 'On the tray. Heat the oven meanwhile.'], [720, 'A night in the fridge', 'This is where the taste comes from, and the crust.']],
+    [[35, 'Bake', 'At 220 degrees, with a cup of water in the oven.'], [45, 'Bake', 'At 240 degrees in an iron pot, twenty minutes with the lid on.']],
     [[30, 'Wait', 'Cut it warm and it sticks to the knife. Everybody does it anyway.'], [60, 'Wait', 'It still bakes inside. It crackles while it cools; listen.']],
   ];
-  const $ = (q) => s.querySelector(q), two = $('.two'), svg = $('.two svg'), col = [...s.querySelectorAll('.col')], out = [...s.querySelectorAll('.hd b')], dur = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`, REST = ['Nothing yet. Sleep.', 'Nothing. Read the paper.'];
-  const same = (r) => r[0] && r[1] && r[0][0] === r[1][0] && r[0][2] === r[1][2], kinds = STEPS.map((r) => same(r) ? 0 : r[0] && r[1] ? 1 : 2);
-  col.forEach((c, k) => { let none = 0; c.innerHTML = STEPS.map((r, i) => { const x = r[k]; return `<div class="st ${x ? '' : 'no'} ${kinds[i] ? 'dif' : ''}">${x ? `<h3>${x[1]}<small>${dur(x[0])}</small></h3><p>${x[2]}</p>` : `<p>${REST[none++ % 2]}</p>`}</div>`; }).join(''); });
+  const $ = (q) => s.querySelector(q), two = $('.two'), svg = $('.two svg'), col = [...s.querySelectorAll('.col')], out = [...s.querySelectorAll('.hd b')], dur = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`, REST = [['Nothing yet', 'Sleep.'], ['Nothing', 'Read the paper.']];
+  col.forEach((c, k) => { let none = 0; c.innerHTML = STEPS.map((r, i) => { const x = r[k]; return `<div class="st">${x ? `<h3>${x[1]}<small>${dur(x[0])}</small></h3><p>${x[2]}</p>` : `<h3>${REST[none][0]}</h3><p>${REST[none++][1]}</p>`}</div>`; }).join(''); });
   const sum = [0, 1].map((k) => STEPS.reduce((a, r) => [...a, a[a.length - 1] + (r[k]?.[0] || 0)], [0]));
-  let edge = [[], []], driver = 0; const id = `sec-compare-scroll-g${++ids}`;
+  let edge = [[], []], driver = 0; const id = `sec-compare-scroll-s${++ids}`, steps = col.map((c) => [...c.children]);
   const measure = () => { edge = col.map((c) => { const e = [...c.children]; return [...e.map((x) => x.offsetTop), e[e.length - 1].offsetTop + e[e.length - 1].offsetHeight]; }); follow(driver); };
   // The line you read at wanders from the top of the window to its foot, so that both ends are reached.
   const G = 34, slope = (k) => 1 + (col[k].clientHeight - 2 * G) / Math.max(1, col[k].scrollHeight - col[k].clientHeight), eye = (k) => { const c = col[k]; return c.scrollTop > c.scrollHeight - c.clientHeight - 2 ? c.scrollHeight - G : G + c.scrollTop * slope(k); };
   const spot = (k) => { const y = eye(k), e = edge[k]; let i = 0; while (i < e.length - 2 && y >= e[i + 1]) i++; return [i, Math.max(0, Math.min(1, (y - e[i]) / (e[i + 1] - e[i])))]; };
   const follow = (k) => { const [i, f] = spot(k), o = 1 - k, e = edge[o], y = (e[i] + (e[i + 1] - e[i]) * f - G) / slope(o); if (Math.abs(col[o].scrollTop - y) > .5) col[o].scrollTop = y; draw(i, f); };
+  // The plate always comes to rest under one whole step; as the next is reached it goes over, on both sides at once.
+  const still = matchMedia('(prefers-reduced-motion:reduce)'); let pos = -1, want = 0, raf = 0, was = 0;
+  const go = (now) => { const d = want - pos; pos = Math.abs(d) < .004 ? want : pos + d * (1 - Math.exp(-Math.max(0, Math.min(40, now - was)) / 75)); was = now; plate(); raf = pos === want ? 0 : requestAnimationFrame(go); };
+  const plate = () => {
+    const last = STEPS.length - 1, i = Math.floor(pos), t = pos - i, W = two.clientWidth, x = [col[0].offsetLeft, col[0].offsetLeft + col[0].offsetWidth, col[1].offsetLeft, col[1].offsetLeft + col[1].offsetWidth], [a, b, c, e] = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([k, d]) => edge[k][i + d] + (edge[k][Math.min(last + 1, i + 1 + d)] - edge[k][i + d]) * t - col[k].scrollTop), m = (x[1] + x[2]) / 2, R = Math.min(28, (b - a) / 2, (e - c) / 2), Z = Math.min(26, W * .02), p = (n) => n.toFixed(1);
+    steps.forEach((l) => l.forEach((z, n) => z.style.setProperty('--on', n === i ? 1 - t : n === i + 1 ? t : 0)));
+    svg.innerHTML = `<filter id="${id}" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".16"/></filter><path filter="url(#${id})" d="M${x[0]} ${p(a + R)}q0 ${-R} ${R} ${-R}H${x[1] - Z}C${m} ${p(a)} ${m} ${p(c)} ${x[2] + Z} ${p(c)}H${x[3] - R}q${R} 0 ${R} ${R}V${p(e - R)}q0 ${R} ${-R} ${R}H${x[2] + Z}C${m} ${p(e)} ${m} ${p(b)} ${x[1] - Z} ${p(b)}H${x[0] + R}q${-R} 0 ${-R} ${-R}z"/>`;
+  };
   const draw = (i, f) => {
-    const w = svg.clientWidth, d = STEPS.map((_, n) => { const [a, b, c, e] = [edge[0][n] - col[0].scrollTop, edge[0][n + 1] - col[0].scrollTop, edge[1][n] - col[1].scrollTop, edge[1][n + 1] - col[1].scrollTop], m = w / 2, p = `M0 ${a}C${m} ${a} ${m} ${c} ${w} ${c}`; return kinds[n] ? `<path d="${p}V${e}C${m} ${e} ${m} ${b} 0 ${b}z" fill="var(--hot)" fill-opacity="${n === i ? .85 : .4}"/>` : `<path d="${p}M0 ${b}C${m} ${b} ${m} ${e} ${w} ${e}" fill="none" stroke="var(--hot)" stroke-opacity=".5" stroke-width="1.500"/>`; }).join('');
-    const [y0, y1] = [0, 1].map((k) => eye(k) - col[k].scrollTop); svg.innerHTML = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x2="${w}"><stop offset=".5" stop-color="var(--b)"/><stop offset=".5" stop-color="var(--a)"/></linearGradient>${d}<path class="at" stroke="url(#${id})" d="M2 ${y0}C${w / 2} ${y0} ${w / 2} ${y1} ${w - 2} ${y1 + .01}"/>`; out.forEach((e, k) => { const m = Math.round(sum[k][i] + (sum[k][i + 1] - sum[k][i]) * f), t = m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; if (e.textContent !== t) e.textContent = t; });
+    want = i; if (pos < 0 || still.matches) pos = i; if (pos !== want && !raf) { was = performance.now(); raf = requestAnimationFrame(go); } plate();
+    out.forEach((e, k) => { const m = Math.round(sum[k][i] + (sum[k][i + 1] - sum[k][i]) * f), t = m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; if (e.textContent !== t) e.textContent = t; });
   };
   col.forEach((c, k) => { for (const n of ['pointerenter', 'pointerdown', 'wheel', 'touchstart', 'keydown', 'focus']) c.addEventListener(n, () => { driver = k; }, { passive: true }); c.onscroll = () => { if (driver === k) follow(k); }; });
   // The two sums, for whoever cannot see the bands.

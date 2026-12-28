@@ -21,7 +21,7 @@ picture: your own, a place that people come to all year round; a calm part at th
 .c-drop-wheel .roll{position:absolute;inset:50% 0 auto;height:0;outline:0;perspective:900px}
 .c-drop-wheel .hand{position:absolute;inset:0;touch-action:none;cursor:grab}.c-drop-wheel .hand:active{cursor:grabbing}
 .c-drop-wheel ul{position:absolute;inset:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d;transform:translateZ(-140px)}
-.c-drop-wheel li{position:absolute;left:0;right:0;top:-37px;height:74px;display:grid;place-items:center;backface-visibility:hidden;font:var(--display-weight) 1.9rem/1 var(--font-display);letter-spacing:var(--display-tracking);user-select:none;-webkit-user-select:none;pointer-events:none}
+.c-drop-wheel li{position:absolute;left:0;right:0;top:-37px;height:74px;display:grid;place-items:center;backface-visibility:hidden;white-space:nowrap;font:var(--display-weight) min(1.9rem,42px)/1 var(--font-display);letter-spacing:var(--display-tracking);user-select:none;-webkit-user-select:none;pointer-events:none}
 /* The milled rims at both ends turn with the names. */
 .c-drop-wheel li::before,.c-drop-wheel li::after{content:"";position:absolute;top:0;bottom:0;left:0;width:24px;background:repeating-linear-gradient(rgb(255 255 255/.5) 0 1px,rgb(255 255 255/.14) 1px 4px,rgb(0 0 0/.42) 4px 8px,rgb(0 0 0/.1) 8px 9.25px)}.c-drop-wheel li::after{left:auto;right:0}
 .c-drop-wheel .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.06) 24%,rgb(255 255 255/.16) 38%,#0000 58%,rgb(0 0 0/.12) 74%,rgb(0 0 0/.56));opacity:0;transition:opacity .3s}.c-drop-wheel .open .shade{opacity:1}
@@ -33,6 +33,7 @@ picture: your own, a place that people come to all year round; a calm part at th
 @media (prefers-reduced-transparency:reduce){.c-drop-wheel .drum{background:rgb(0 0 0/.85);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (forced-colors:active){.c-drop-wheel .day::before{background:Highlight}.c-drop-wheel .drum{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-drop-wheel :is(.drum,.shade,.btn,.day::before,.btn svg),.c-drop-wheel>img,.c-drop-wheel .day::before{transition:none}}
+.c-drop-wheel .say :is(h2,p){overflow-wrap:anywhere}
 </style>
 <section class="c-drop-wheel" aria-label="When to come to Skye">
   <img src="pictures/place-19.webp" alt="Pale sand and dark weed on a beach on Skye, snow on the mountains across the water">

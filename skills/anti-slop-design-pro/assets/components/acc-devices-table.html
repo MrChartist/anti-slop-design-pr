@@ -1,61 +1,60 @@
 <!--
 id: acc-devices-table
-title: Where you are signed in, as things on a table
+title: Where you are signed in, as things standing on a table
 use: the list of devices in an account, where one of them may not be yours
 not: fifty machines in a company; that is a table with a search
-motion: a screen goes dark from its edge in 350ms; brought back, it lights up again
+motion: a screen goes dark from its edge in 400ms; brought back, it lights up again
 keys: every device is a button that switches it off or, straight after, on again
-scene: five devices on a pale oak table in the morning, from above, drawn
-picture: what is on three of the screens
+picture: what is on four of the screens; the devices stand side by side in their true sizes
 -->
 <style>
-.c-acc-devices-table{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
-.c-acc-devices-table *{box-sizing:border-box}.c-acc-devices-table [hidden]{display:none!important}
-.c-acc-devices-table h2{margin:0;font:var(--display-weight) var(--h,clamp(2.2rem,6cqi,4.1rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-acc-devices-table p{margin:0;font-weight:500;text-wrap:pretty}
-.c-acc-devices-table .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.c-acc-devices-table .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
-.c-acc-devices-table .go:active{scale:.965;box-shadow:var(--dim-down)}.c-acc-devices-table .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
-.c-acc-devices-table .in{position:relative;height:38rem;--u:calc(100cqi/63.4);--k:oklch(from var(--accent) .27 .035 60);color:var(--k);--oak:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0018 .03' numOctaves='5' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .2 0 0 0 0 .08 1.5 0 0 0 -.56'/%3E%3C/filter%3E%3Crect width='1200' height='700' filter='url(%23f)' opacity='.75'/%3E%3C/svg%3E");background:repeating-linear-gradient(#0000 0 152px,rgb(70 35 10/.4) 152px 153.5px,rgb(255 255 255/.4) 153.5px 155px),var(--oak),linear-gradient(100deg,oklch(from var(--accent) .9 .042 78),oklch(from var(--accent) .83 .055 74))}
-/* Morning through a window, and the shadow of a plant that stands beside it */
-.c-acc-devices-table .sun{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#0000 14%,rgb(255 246 220/.62) 15% 33%,#0000 34% 37%,rgb(255 246 220/.62) 38% 58%,#0000 59.5%);filter:blur(5px)}
-.c-acc-devices-table .leaf{position:absolute;right:-3rem;bottom:-5rem;width:30rem;fill:rgb(60 30 10/.2);filter:blur(5px);pointer-events:none}
-.c-acc-devices-table h2{position:absolute;left:clamp(20px,4.2cqi,46px);top:clamp(22px,3.8cqi,40px);width:calc(26*var(--u));--h:clamp(2.2rem,5.6cqi,3.7rem)}
-.c-acc-devices-table .d{all:unset;position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.c-acc-devices-table .bd{position:relative;display:block;height:calc(var(--h)*var(--u));rotate:var(--a);transition:translate .35s var(--spring)}
-.c-acc-devices-table .d:active .bd{translate:0 2px}@media (hover:hover){.c-acc-devices-table .d:hover .bd{translate:0 -3px}}
-.c-acc-devices-table .d:focus-visible .bd{outline:3px solid var(--k);outline-offset:5px;border-radius:18px}
-.c-acc-devices-table .cap{display:block;margin-top:.9rem;font-weight:500;font-size:.9375rem;line-height:1.3}.c-acc-devices-table .cap{white-space:nowrap}.c-acc-devices-table .cap b{display:block;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}.c-acc-devices-table .cap .odd{color:oklch(from var(--accent) .47 .18 28);font-weight:600}
-/* A slab: its body, and a screen of glass let into it */
-.c-acc-devices-table .sl{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(135deg,rgb(255 255 255/.5),#0000 30% 70%,rgb(0 0 0/.35)),var(--c);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),0 1px 1px rgb(40 20 0/.6),3px 9px 10px -2px rgb(60 30 0/.45),8px 26px 30px -10px rgb(60 30 0/.5)}
-.c-acc-devices-table .sc{position:absolute;inset:var(--i,5px);border-radius:var(--q,16px);overflow:hidden;background:#000;color:#fff;text-align:center;font-weight:600}
-.c-acc-devices-table .sc>*{transition:opacity .3s}.c-acc-devices-table .sc img{display:block;width:100%;height:100%;object-fit:cover}
-.c-acc-devices-table .sc::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(closest-side,rgb(6 8 12/.6),rgb(6 8 12) 70%) 50% 50%/300% 300%;opacity:0;transition:opacity .35s var(--ease-out)}
-.c-acc-devices-table .sc::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,rgb(255 255 255/.2) 22%,rgb(255 255 255/.03) 38%,#0000 38.5%)}
-.c-acc-devices-table .off .sc::before{opacity:1;background:oklch(from var(--accent) .15 .012 250)}.c-acc-devices-table .sc time{position:absolute;inset:13% 0 auto;font:var(--display-weight) calc(1.9*var(--u))/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgb(0 0 0/.5)}
-.c-acc-devices-table .lap .sl:nth-child(1){inset:0 0 36%;--r:14px 14px 3px 3px}.c-acc-devices-table .lap .sc{inset:7px 7px calc(36% + 7px);border-radius:8px}
-.c-acc-devices-table .lap .sl:nth-child(3){inset:64% -.5% 0;--r:3px 3px 15px 15px;box-shadow:inset 0 3px 3px rgb(0 0 0/.35),inset 0 0 0 1px rgb(255 255 255/.4),0 2px 2px rgb(40 20 0/.5),6px 24px 28px -8px rgb(60 30 0/.55)}
-.c-acc-devices-table .ky{position:absolute;inset:8% 6% 46%;border-radius:5px;background:linear-gradient(90deg,#0000 1.5px,oklch(from var(--accent) .2 .01 250) 0) 0 0/calc(100%/14) 100%,oklch(from var(--accent) .2 .01 250);-webkit-mask:linear-gradient(#0000 2px,#000 0) 0 0/calc(100%/14) 25%,linear-gradient(#000,#000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 2.5px,#000 0) 0 0/calc(100%/14) 100%,linear-gradient(#0000 2.5px,#000 0) 0 0/100% 25%;mask-composite:intersect}
-.c-acc-devices-table .pd{position:absolute;left:34%;right:34%;top:60%;bottom:7%;border-radius:7px;background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 1px rgb(0 0 0/.2)}
-.c-acc-devices-table .rd .sc{background:oklch(from var(--accent) .9 .008 95);color:oklch(from var(--accent) .3 .01 95)}.c-acc-devices-table .rd .sc p{position:absolute;inset:9% 11% auto;text-align:left;font-size:calc(.74*var(--u));line-height:1.5;font-weight:500}.c-acc-devices-table .rd .off .sc{background:oklch(from var(--accent) .72 .008 95)}.c-acc-devices-table .rd.off .sc::before{background:oklch(from var(--accent) .62 .01 95)}
-.c-acc-devices-table .ms{position:absolute;inset:auto 7% 9%;padding:7px;border-radius:9px;background:rgb(255 255 255/.9);color:#000;font-size:calc(.68*var(--u));line-height:1.3}
-.c-acc-devices-table .act{position:absolute;left:calc(31.6*var(--u));top:calc(24.8*var(--u) + 1rem);width:calc(15*var(--u));display:grid;gap:12px;justify-items:start}.c-acc-devices-table .act p{font-size:1rem;line-height:1.4;min-height:5.6em}
-.c-acc-devices-table .go{--go:var(--k);--on:#fff;padding:0 22px}.c-acc-devices-table .go[aria-disabled=true]{opacity:.5}
-@container (max-width:64rem){.c-acc-devices-table .cap{font-size:.8125rem}.c-acc-devices-table .cap b{font-size:.875rem}.c-acc-devices-table .act .go{padding:0 15px;font-size:.9375rem;white-space:nowrap}.c-acc-devices-table .act p{font-size:.9375rem}}
-@container (max-width:46rem){.c-acc-devices-table .in{--u:min(100cqi/22.4,1.5rem);--m:calc(50cqi - 11.2*var(--u));height:calc(45.5*var(--u) + 13.4rem)}.c-acc-devices-table h2{left:calc(20px + var(--m));width:auto;right:20px;--h:2.1rem}.c-acc-devices-table .d{left:calc(var(--m) + var(--px)*var(--u));top:calc(var(--py)*var(--u));width:calc(var(--pw)*var(--u))}.c-acc-devices-table .bd{height:calc(var(--ph)*var(--u))}.c-acc-devices-table .cap{font-size:.875rem;margin-top:.6rem}.c-acc-devices-table .cap b{font-size:.9375rem}.c-acc-devices-table .cap{line-height:1.25}.c-acc-devices-table .lap .cap{position:absolute;left:calc(100% + 1.2rem);top:0;width:5.6rem}.c-acc-devices-table .act{left:calc(20px + var(--m));right:calc(20px + var(--m));width:auto;top:auto;bottom:1.4rem}.c-acc-devices-table .act p{min-height:2.8em}.c-acc-devices-table .act .go{width:100%}.c-acc-devices-table .sc time{font-size:calc(1.4*var(--u))}.c-acc-devices-table .leaf{width:18rem}.c-acc-devices-table .rd .sc p{font-size:calc(.66*var(--u));line-height:1.4}}
-@media (forced-colors:active){.c-acc-devices-table .sl{border:2px solid}}
-@container (max-width:21rem){.c-acc-devices-table h2{--h:1.85rem;white-space:nowrap}}
+.c-acc-devices-table{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.4;color:var(--ink);background:linear-gradient(color-mix(in oklab,var(--surface),var(--ink) 7%),var(--surface) 72%);box-shadow:var(--plate-edge)}
+.c-acc-devices-table *{box-sizing:border-box}
+.c-acc-devices-table .in{--u:calc((100cqi - 2*var(--p))/94);--p:clamp(20px,4.4cqi,72px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5.4cqi,88px);padding:clamp(28px,4.2cqi,64px) var(--p) clamp(28px,3.8cqi,60px)}
+.c-acc-devices-table header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:start}
+.c-acc-devices-table h2{margin:0;font:var(--display-weight) clamp(2.2rem,6.2cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-acc-devices-table p{margin:14px 0 0;max-width:34ch;min-height:2.8em;font-size:clamp(1.0625rem,1.6cqi,1.5rem);font-weight:500;text-wrap:pretty;color:var(--muted)}
+.c-acc-devices-table .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:8px 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;overflow-wrap:anywhere;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--shine-ink);background:var(--shine);box-shadow:var(--shine-edge);transition:scale .35s var(--spring),opacity .2s}
+.c-acc-devices-table .go:active{scale:.965}.c-acc-devices-table :is(.go,.d):focus-visible{outline:3px solid var(--ink);outline-offset:4px}.c-acc-devices-table .go[aria-disabled=true]{opacity:.45;cursor:default}
+.c-acc-devices-table .row{display:flex;justify-content:space-between;align-items:flex-end}
+.c-acc-devices-table .d{all:unset;box-sizing:border-box;flex:none;width:calc(var(--s,var(--w))*var(--u));border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.c-acc-devices-table .bd{position:relative;display:block;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transition:translate .4s var(--spring)}
+.c-acc-devices-table .d:active .bd{translate:0 1px}@media (hover:hover){.c-acc-devices-table .d:hover .bd{translate:0 -4px}}
+/* where it touches the table */
+.c-acc-devices-table .bd::before{content:"";position:absolute;z-index:-1;inset:auto -3% -9px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.42),rgb(0 0 0/.16) 55%,#0000);filter:blur(3px)}
+.c-acc-devices-table .cap{display:block;margin-top:clamp(20px,2.4cqi,38px);min-height:4.2em;font-weight:500;font-size:clamp(.9375rem,1.35cqi,1.25rem);line-height:1.35;white-space:nowrap;color:var(--muted)}.c-acc-devices-table .cap b{display:block;font-weight:600;font-size:1.1em;letter-spacing:-.01em;color:var(--ink)}
+.c-acc-devices-table .cap .odd{color:oklch(from var(--ink) calc(.6 + (l - .5)*.5) .17 27);font-weight:600}
+/* A device from the front: a thin metal rim, black glass, and the picture let into it */
+.c-acc-devices-table .rim{position:absolute;inset:0;border-radius:var(--r);corner-shape:var(--corner);background:#0b0b0d;box-shadow:inset 0 0 0 1.5px var(--m,oklch(from var(--accent) .5 .008 260)),inset 0 0 0 2.5px #000,0 0 0 .5px rgb(0 0 0/.5),0 24px 40px -22px rgb(0 0 0/.5)}
+.c-acc-devices-table .sc{position:absolute;inset:var(--i);border-radius:var(--q);corner-shape:var(--corner);overflow:hidden;color:#fff;text-align:center;font-weight:600}
+.c-acc-devices-table .sc img{display:block;width:100%;height:100%;object-fit:cover}
+.c-acc-devices-table .sc::before{content:"";position:absolute;inset:-1px;z-index:1;background:radial-gradient(farthest-corner,#0000 calc(var(--adt-open)*100% - 40%),#060608 calc(var(--adt-open)*100%));--adt-open:1.4;transition:--adt-open .4s var(--ease-out)}
+@property --adt-open{syntax:"<number>";inherits:false;initial-value:1.4}
+.c-acc-devices-table .off .sc::before{--adt-open:0}
+/* and the light of the room on a dark one */
+.c-acc-devices-table .sc::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(120deg,rgb(255 255 255/.14),#0000 46%);opacity:0;transition:opacity .4s}.c-acc-devices-table .off .sc::after{opacity:1}
+.c-acc-devices-table .sc time{position:absolute;inset:0 0 auto;padding:18% 0 34%;background:linear-gradient(rgb(0 0 0/.74) 46%,#0000);font:var(--display-weight) max(15px,calc(1.9*var(--u)))/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.c-acc-devices-table .lap .rim,.c-acc-devices-table .lap .sc{bottom:calc(var(--i) + .95*var(--u))}.c-acc-devices-table .lap .rim{bottom:calc(.95*var(--u));border-bottom-left-radius:0;border-bottom-right-radius:0}
+.c-acc-devices-table .lap .bd{margin-left:calc(2*var(--u))}.c-acc-devices-table .lap .base{position:absolute;inset:auto -7% 0;height:calc(1.15*var(--u));border-radius:2px 2px calc(1*var(--u)) calc(1*var(--u))/2px 2px 100% 100%;background:linear-gradient(90deg,rgb(0 0 0/.36),#0000 2.5% 97.5%,rgb(0 0 0/.36)),linear-gradient(oklch(from var(--accent) .93 .004 260),oklch(from var(--accent) .78 .006 260) 34%,oklch(from var(--accent) .5 .008 260));box-shadow:0 .5px 0 rgb(0 0 0/.4)}
+.c-acc-devices-table .lap .base::after{content:"";position:absolute;left:43%;right:43%;top:0;height:42%;border-radius:0 0 6px 6px;background:rgb(0 0 0/.24)}
+.c-acc-devices-table .rd .rim{background:oklch(from var(--accent) .27 .006 260)}.c-acc-devices-table .rd .sc{background:oklch(from var(--accent) .9 .008 95);color:oklch(from var(--accent) .24 .01 95)}
+.c-acc-devices-table .rd .sc span{position:absolute;inset:0;display:grid;place-content:center;padding:0 8%;font:var(--display-weight) max(15px,calc(1.95*var(--u)))/1.1 var(--font-display);letter-spacing:-.02em}
+.c-acc-devices-table .rd.off .sc::before{background:oklch(from var(--accent) .74 .008 95)}
+@container (max-width:50rem){.c-acc-devices-table .cap{font-size:.875rem}}
+@container (max-width:44rem){.c-acc-devices-table .in{--u:calc((100cqi - 40px)/42);gap:26px;padding:26px 20px 22px}.c-acc-devices-table header{display:contents}.c-acc-devices-table h2{font-size:clamp(2.1rem,10cqi,3rem)}.c-acc-devices-table .go{order:3;width:100%}.c-acc-devices-table p{margin-top:10px}
+.c-acc-devices-table .row{display:grid;grid-template-columns:1fr 1fr;gap:20px 0;align-items:end;justify-items:center}.c-acc-devices-table .d{display:grid;justify-items:center;text-align:center;width:auto}.c-acc-devices-table .lap{grid-column:1/-1}.c-acc-devices-table .lap .bd{margin:0}.c-acc-devices-table .cap{margin-top:16px;min-height:0;font-size:.9375rem}.c-acc-devices-table .d:nth-child(n+4) .cap{min-height:4.05em}}
+@media (forced-colors:active){.c-acc-devices-table .bd{border:2px solid}.c-acc-devices-table .go{border:2px solid}}
 @media (prefers-reduced-motion:reduce){.c-acc-devices-table *,.c-acc-devices-table ::before,.c-acc-devices-table ::after{transition:none!important;animation:none!important}}
 </style>
 <section class="c-acc-devices-table" aria-labelledby="acc-devices-table-h"><div class="in">
-  <div class="sun"></div><svg class="leaf" viewBox="0 0 300 300" aria-hidden="true"><path d="M300 300C240 250 190 170 150 60C220 100 280 180 300 300ZM300 300C220 280 120 250 40 180C130 180 240 220 300 300ZM300 300C200 310 110 300 30 270C120 240 230 250 300 300ZM300 300C290 210 290 120 260 20C320 100 330 220 300 300Z"/></svg>
-  <h2 id="acc-devices-table-h"></h2>
-  <button class="d lap" type="button" style="--x:3;--y:10.6;--w:24;--h:21;--a:-1deg;--px:1.4;--py:6.2;--pw:13.6;--ph:11.9"><span class="bd"><span class="sl" style="--c:oklch(from var(--accent) .78 .008 240)"></span><span class="sc"><img src="pictures/place-24.webp" alt=""></span><span class="sl" style="--c:oklch(from var(--accent) .8 .008 240)"><span class="ky"></span><span class="pd"></span></span></span><span class="cap"></span></button>
-  <button class="d" type="button" style="--x:31.6;--y:2.6;--w:13.6;--h:18;--a:3deg;--px:1.4;--py:19.6;--pw:8.8;--ph:11.7"><span class="bd"><span class="sl" style="--r:20px;--c:oklch(from var(--accent) .34 .02 250)"></span><span class="sc" style="--i:11px;--q:11px"><img src="pictures/food-6.webp" alt=""></span></span><span class="cap"></span></button>
-  <button class="d rd" type="button" style="--x:49.4;--y:2.2;--w:9.4;--h:12.4;--a:-4deg;--px:13;--py:19.6;--pw:7.6;--ph:10.2"><span class="bd"><span class="sl" style="--r:12px;--c:oklch(from var(--accent) .28 .008 80)"></span><span class="sc" style="--i:12px 11px 26px;--q:3px"><p>The ferry was late, and nobody on the quay minded. Someone had brought a kettle.</p></span></span><span class="cap"></span></button>
-  <button class="d" type="button" style="--x:47.6;--y:19.7;--w:5.6;--h:11.3;--a:5deg;--px:1.8;--py:34.8;--pw:5;--ph:10.3"><span class="bd"><span class="sl" style="--r:18px;--c:oklch(from var(--accent) .3 .03 250)"></span><span class="sc" style="--i:5px;--q:14px"><img src="pictures/place-26.webp" alt=""><time></time></span></span><span class="cap"></span></button>
-  <button class="d odd" type="button" style="--x:55.6;--y:19.7;--w:5.6;--h:11.3;--a:-7deg;--px:13.4;--py:34.8;--pw:5;--ph:10.3"><span class="bd"><span class="sl" style="--r:20px;--c:oklch(from var(--accent) .82 .16 88)"></span><span class="sc" style="--i:7px;--q:14px"><img src="pictures/place-11.webp" alt=""><time></time><span class="ms">Asha’s letters</span></span></span><span class="cap"></span></button>
-  <div class="act"><p role="status"></p><button class="go" type="button"></button></div>
+  <header><div><h2 id="acc-devices-table-h"></h2><p role="status"></p></div><button class="go" type="button"></button></header>
+  <div class="row">
+    <button class="d lap" type="button" style="--s:32;--w:28;--h:19.5;--r:calc(1.1*var(--u));--i:calc(.7*var(--u));--q:calc(.5*var(--u))"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/place-24.webp" alt=""></span><span class="base"></span></span><span class="cap"></span></button>
+    <button class="d" type="button" style="--w:16.4;--h:22.6;--r:calc(1.5*var(--u));--i:calc(.95*var(--u));--q:calc(.65*var(--u))"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/food-6.webp" alt=""></span></span><span class="cap"></span></button>
+    <button class="d rd" type="button" style="--s:13;--w:11.4;--h:15.8;--r:calc(.9*var(--u));--i:calc(.9*var(--u)) calc(.9*var(--u)) calc(2*var(--u));--q:2px"><span class="bd"><span class="rim"></span><span class="sc"><span aria-hidden="true">The late ferry</span></span></span><span class="cap"></span></button>
+    <button class="d" type="button" style="--s:11.6;--w:7.2;--h:14.8;--r:calc(1.35*var(--u));--i:calc(.42*var(--u));--q:calc(.98*var(--u))"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/place-26.webp" alt=""><time></time></span></span><span class="cap"></span></button>
+    <button class="d odd" type="button" style="--s:11.6;--w:7.2;--h:14.8;--r:calc(1.35*var(--u));--i:calc(.42*var(--u));--q:calc(.98*var(--u));--m:oklch(from var(--accent) .8 .13 85)"><span class="bd"><span class="rim"></span><span class="sc"><img src="pictures/place-9.webp" alt=""><time></time></span></span><span class="cap"></span></button>
+  </div>
 </div></section>
 <script type="module">
 for (const s of document.querySelectorAll('.c-acc-devices-table')) {

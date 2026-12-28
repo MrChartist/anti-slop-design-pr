@@ -45,7 +45,9 @@ picture: your own, wide; the glass measures it and picks dark or light words
 @container (max-width:34rem){.c-glass .top{flex-wrap:wrap}.c-glass .hours{order:3}.c-glass .foot>:not(.say){flex:1 1 auto}}
 @media (prefers-reduced-transparency:reduce){.c-glass .pane{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(0 0 0/.82);color:#fff}.c-glass .pane[data-on=bright]{background:#fff;color:#000}}
 @media (forced-colors:active){.c-glass :is(.pane,.solid){border:1px solid ButtonText}.c-glass .hours i{background:Highlight}}
-@media (prefers-reduced-motion:reduce){.c-glass :is(.view img,.pane,.solid,.hours i){transition:none}.c-glass .view img{scale:1}}
+/* A press answers at once; only the change of ink with the view takes its time. */
+.c-glass button.pane{transition:color .2s var(--ease-out),background-color .2s var(--ease-out),box-shadow .2s,scale .35s var(--spring)}
+@media (prefers-reduced-motion:reduce){.c-glass :is(.view img,.pane,button.pane,.solid,.hours i){transition:none}.c-glass .view img{scale:1}}
 </style>
 <section class="c-glass" aria-labelledby="c-glass-h">
   <div class="view"><img src="pictures/place-7.webp" alt="A still lake at dusk, snow on the far mountains"><img src="pictures/place-1.webp" alt="A red canoe on a jetty in morning mist"><img src="pictures/place-5.webp" alt="A wooden boathouse on a green lake at noon"></div><span class="veil"></span>

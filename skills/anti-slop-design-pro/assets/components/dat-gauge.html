@@ -41,6 +41,7 @@ picture: the place that is measured
 @container (min-width:46rem){.c-dat-gauge .card{justify-items:end;align-content:center;padding-top:clamp(14px,2.6cqi,28px)}.c-dat-gauge .pane{width:27rem}}
 @media (forced-colors:active){.c-dat-gauge .good,.c-dat-gauge .hand::after{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-dat-gauge *,.c-dat-gauge ::after{transition:none!important}}
+.c-dat-gauge .pane{background:linear-gradient(rgb(0 0 0/.34),rgb(0 0 0/.34)),var(--glass)}
 </style>
 <figure class="c-dat-gauge"><div class="card"><img src="pictures/room-1.webp" alt="A white bedroom with a tall window and a lamp by the bed"><div class="fresh"></div>
   <div class="pane"><div class="top"><p class="q">Is the air in here all right?</p><button class="as" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16M10 6.5v11"/></svg><span>Table</span></button><h3 role="status"></h3></div>

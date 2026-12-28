@@ -2,7 +2,7 @@
 
 Every picture here is CC0 or in the public domain: free to use, change and sell with, no credit owed. The people who made them are named because they made them.
 
-The photographs marked with a Wikimedia page were given to the public as CC0 before their first home changed its licence. Those marked with a StockSnap page are CC0 on that page; the rest come from museums, the Library of Congress and NASA, each marked free to use there. No person in them is known to have signed a release, so never let a face here speak for a product. NASA does not endorse this kit. They are samples: put your own subject there.
+The photographs marked with a Wikimedia page were given to the public as CC0 before their first home changed its licence. Those marked with a StockSnap, WordPress Photo Directory, PxHere or rawpixel page are CC0 on that page; the rest come from museums, the Library of Congress and NASA, each marked free to use there. No person in them is known to have signed a release, so never let a face here speak for a product. NASA does not endorse this kit. They are samples: put your own subject there.
 
 | File | Picture | By | Licence | Where | What was done |
 |---|---|---|---|---|---|
@@ -120,3 +120,19 @@ The photographs marked with a Wikimedia page were given to the public as CC0 bef
 | `place-25.webp` | Wheat field sunset | Erik-Jan Leusink | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61849791) | made smaller |
 | `place-26.webp` | Iceland lake Northern Lights | Vincent Guth | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=62066421) | made smaller |
 | `place-27.webp` | Long road into the mountains | Bruno Bergher | CC0 | [page](https://commons.wikimedia.org/w/index.php?curid=61867130) | made smaller |
+| `bicycle-1.webp` | Bicycle Wheels | Rob Bye | CC0 | [page](https://stocksnap.io/photo/bicycle-wheels-S28MUJMXYJ) | the wall drawn out to the left, the maker's name taken off the frame |
+| `island-1.webp` | An aerial view of Lady Elliot island | Nahuai Badiola | CC0 | [page](https://wordpress.org/photos/photo/6516a2a747/) | the sea made wider on the left |
+| `laptop-1.webp` | Two SODIMM RAM modules installed on a laptop motherboard | dumanag | CC0 | [page](https://wordpress.org/photos/photo/8806a6146f/) | made smaller |
+| `loaf.webp` | Bread Baguette | Krzysztof Puszczyński | CC0 | [page](https://stocksnap.io/photo/bread-baguette-9J9OUZYDZ3) | one loaf, background cut away |
+| `pen-nib.webp` | Gold pen nib | Unknown, via rawpixel | CC0 | [page](https://www.rawpixel.com/image/3304307/free-photo-image-law-book-gold-pen) | cut out, enlarged from 904 to 1400 wide |
+| `rope-tassel.webp` | Tassel | Unknown maker, Cooper Hewitt, Smithsonian Design Museum | CC0 | [page](https://www.rawpixel.com/image/7799156/tassel) | cut out, its cord made longer |
+| `seats.webp` | Movie theater seats (Unsplash) | Elijah Flores | CC0 | [page](https://commons.wikimedia.org/wiki/File:Movie_theater_seats_(Unsplash).jpg) | made smaller |
+| `shelf-1.webp` | Faded wood grain, a large knot | Topher | CC0 | [page](https://wordpress.org/photos/photo/3326860389/) | two strips of it, put together as the top and the front of a shelf |
+| `six-1.webp` | Six photographs on one sheet: three eggs in a glass bowl, a table lamp, the full moon, a loaf of bread, a pier on a lake, a glass being filled | ams67, Nilo Velez, fiolss, Alina Kakshapati, Sujata Paul, Tomek Lach | CC0 | [1](https://wordpress.org/photos/photo/964672a81e/) [2](https://wordpress.org/photos/photo/436678507a/) [3](https://wordpress.org/photos/photo/4906a5fcf9/) [4](https://wordpress.org/photos/photo/96468a2130/) [5](https://wordpress.org/photos/photo/6556b013cd/) [6](https://wordpress.org/photos/photo/732645e2f7/) | made smaller |
+| `sofa-1.webp` | Sofa, c. 1820, America | The Cleveland Museum of Art | CC0 | [page](https://clevelandart.org/art/1971.29) | cut out, and shown in three lengths made from the one photograph |
+| `sundial.webp` | A disc of limestone, rendered for this kit | On Purpose | CC0 | [page](https://github.com/MrChartist/anti-slop-design-pr) | rendered |
+| `supper-1.webp` | Six dishes from above | Manjil Aryal, Joan Namunina, Uttkrista Chhetri, genrodri04, Mohammed Kateregga, Nilo Velez | CC0 | [1](https://wordpress.org/photos/photo/781695e5c9/) [2](https://wordpress.org/photos/photo/9846a5bdbd/) [3](https://wordpress.org/photos/photo/34169f20d9/) [4](https://wordpress.org/photos/photo/6856b0d134/) [5](https://wordpress.org/photos/photo/906ad23570/) [6](https://wordpress.org/photos/photo/27165bdf93/) | cut out of six photographs: a pizza, a bowl of Chinese noodles, dumplings in soup, grilled fish with vegetables, blueberry cheesecake, a cup of coffee |
+| `tomatoes.webp` | Tomatoes on the plant in a greenhouse | unknown, by way of PxHere | CC0 | [page](https://pxhere.com/en/photo/810552) | made smaller |
+| `tools-1.webp` | Four photographs on one sheet: two empty hooks on a workshop wall, a board hung full of spanners, an old keyhole plate, a pair of shears cut out | Jennifer Bourn, Michelle Frechette, Bigul Malayi, Nilo Velez | CC0 | [1](https://wordpress.org/photos/photo/395634db9b/) [2](https://wordpress.org/photos/photo/921690289d/) [3](https://wordpress.org/photos/photo/8906b28b52/) [4](https://wordpress.org/photos/photo/95867eadaa/) | made smaller |
+| `water-under.webp` | Nature Water | Krystian Tambur | CC0 | [page](https://stocksnap.io/photo/nature-water-NJYSFZJTG7) | made smaller |
+| `wheat-1.webp` | Wheat fields and lens flare | Chuck Grimmett | CC0 | [page](https://wordpress.org/photos/photo/27461ffbf8/) | the sky made taller |

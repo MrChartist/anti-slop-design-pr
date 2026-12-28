@@ -5,49 +5,73 @@ use: sharing one amount between two: time, money, a budget, a bill, a bottle
 not: three or more shares, or amounts where the last digit has to be typed
 motion: a glass lifts and tips with the hand; it pours when its lip is lower than what is in it, faster the further it is tipped, and stops the moment it is held upright. The levels are worked out from what is really in the glass, and what is in the air is counted too
 keys: Tab to the glasses, arrow keys pour 10 ml, Page keys 50 ml, Home and End all of it; the glass does it by itself and can be sent back half way
-scene: two tumblers of blackcurrant on a pale blue table
+scene: two heavy tumblers of blackcurrant in daylight, worked out point by point in WebGL: thick foot, light through the wine, its red on the table; without WebGL plain shapes
 -->
 <style>
-.c-move-pour{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:34rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-move-pour{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:clamp(36rem,53cqi,58rem);border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
 .c-move-pour *{box-sizing:border-box}.c-move-pour [hidden]{display:none!important}
 .c-move-pour h2{margin:0;font:var(--display-weight) var(--h,clamp(2.5rem,6cqi,4.25rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
 .c-move-pour p{margin:0;font-weight:500;font-size:1.0625rem;text-wrap:pretty}
 .c-move-pour .k{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;gap:10px;place-content:center;align-items:center;min-height:50px;padding:6px 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;line-height:1.2;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .25s,background-color .25s}
 .c-move-pour .k:active{scale:.96}
 @media (prefers-reduced-motion:reduce){.c-move-pour *,.c-move-pour ::before,.c-move-pour ::after{transition:none!important;animation:none!important}}
-.c-move-pour{--ink:oklch(from var(--accent) .25 .06 255);color:var(--ink);background:linear-gradient(oklch(from var(--accent) .93 .028 235),oklch(from var(--accent) .87 .045 232) 64%,#0000 64%),linear-gradient(#0000 64%,oklch(from var(--accent) .97 .012 232) 64%,oklch(from var(--accent) .89 .03 232))}
+.c-move-pour{--ink:oklch(from var(--accent) .25 .06 255);--g0:oklch(from var(--accent) .875 .036 235);--g1:oklch(from var(--accent) .965 .012 232);--w:oklch(from var(--accent) .37 .14 16);color:var(--ink);background:linear-gradient(var(--g0),var(--g1) 78%)}
+.c-move-pour canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .c-move-pour .say{position:absolute;left:clamp(20px,4cqi,44px);right:clamp(20px,4cqi,44px);top:clamp(22px,4cqi,40px);display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;align-items:baseline}
 .c-move-pour svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .c-move-pour .glass{cursor:grab}.c-move-pour .glass.held{cursor:grabbing}
-.c-move-pour .wine{fill:oklch(from var(--accent) .42 .175 2)}.c-move-pour .top{fill:oklch(from var(--accent) .54 .18 4)}.c-move-pour .pour{fill:none;stroke:oklch(from var(--accent) .46 .18 2);stroke-linecap:round}
-.c-move-pour .n{position:absolute;bottom:clamp(16px,3cqi,30px);translate:-50% 0;display:grid;justify-items:center;white-space:nowrap;font:var(--display-weight) clamp(2.75rem,8.6cqi,5.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;pointer-events:none}
-.c-move-pour .n small{font:600 1rem/1.3 var(--font-body);letter-spacing:0}
+.c-move-pour .wine{fill:var(--w)}.c-move-pour .body{fill:rgb(255 255 255/.4);stroke:#fff;stroke-width:3}.c-move-pour.gl :is(.wine,.body){display:none}
+.c-move-pour .n{position:absolute;left:29%;bottom:clamp(16px,3cqi,30px);translate:-50% 0;display:grid;justify-items:center;white-space:nowrap;font:var(--display-weight) clamp(2.75rem,8.6cqi,5.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;pointer-events:none}
+.c-move-pour .n+.n{left:71%}.c-move-pour .n small{font:600 1rem/1.3 var(--font-body);letter-spacing:0}
 .c-move-pour .mid{position:absolute;left:50%;bottom:clamp(22px,3.4cqi,34px);translate:-50% 0;display:grid;gap:8px;justify-items:center;z-index:2;white-space:nowrap;font-weight:600}
-.c-move-pour .k{color:#fff;background:linear-gradient(rgb(255 255 255/.22),#0000 60%),oklch(from var(--accent) .4 .165 2);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 12px 22px -10px oklch(from var(--accent) .3 .14 2)}
+.c-move-pour .k{color:#fff;background:linear-gradient(rgb(255 255 255/.22),#0000 60%),oklch(from var(--accent) .37 .14 14);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 12px 22px -10px oklch(from var(--accent) .3 .12 14)}
 .c-move-pour .k[disabled]{opacity:.5;cursor:default}.c-move-pour .k:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .c-move-pour input{position:absolute;left:12%;top:66%;height:8px;width:76%;margin:0;opacity:0;pointer-events:none}.c-move-pour input:focus-visible~svg .ring{opacity:1}
 .c-move-pour .ring{fill:none;stroke:var(--ink);stroke-width:3;opacity:0}
 @container (max-width:58rem){.c-move-pour .say{display:block}.c-move-pour .say p{text-align:left;margin-top:8px}}
-@container (max-width:40rem){.c-move-pour h2{font-size:clamp(2.25rem,10.6cqi,3.25rem)}.c-move-pour .n{bottom:112px;font-size:3.25rem}.c-move-pour .mid{bottom:20px;gap:6px}}
+@container (max-width:40rem){.c-move-pour .n{left:25%}.c-move-pour .n+.n{left:75%}.c-move-pour h2{font-size:clamp(2.25rem,10.6cqi,3.25rem)}.c-move-pour .n{bottom:112px;font-size:3.25rem}.c-move-pour .mid{bottom:20px;gap:6px}}
 @media (forced-colors:active){.c-move-pour .wine{fill:Highlight}}
 </style>
 <section class="c-move-pour" aria-labelledby="move-pour-h">
   <div class="say"><h2 id="move-pour-h">Fair is fair</h2><p role="status">480 ml, and two people looking at it.</p></div>
   <input type="range" min="0" max="480" step="10" value="150" aria-label="Millilitres in the right glass">
-  <svg aria-hidden="true"><defs><linearGradient id="move-pour-g"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".08" stop-color="#fff" stop-opacity=".12"/><stop offset=".2" stop-color="#fff" stop-opacity=".5"/><stop offset=".27" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset=".93" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient><linearGradient id="move-pour-s"><stop stop-color="#000" stop-opacity=".28"/><stop offset=".22" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient><filter id="move-pour-b" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-    <rect class="ring" rx="18"/><g class="shade"></g><path class="pour"/><g class="all"></g></svg>
-  <div class="n"><span></span><small>ml for Noor</small></div><div class="n"><span></span><small>ml for Bo</small></div>
-  <div class="mid"><span class="air" aria-hidden="true"></span><button class="k" type="button">Make it even</button></div>
+  <canvas aria-hidden="true"></canvas><svg aria-hidden="true"><rect class="ring" rx="26"/><g class="all"></g></svg>
+  <div class="n"><span>330</span><small>ml for Noor</small></div><div class="n"><span>150</span><small>ml for Bo</small></div>
+  <div class="mid"><span class="air" aria-hidden="true">480 ml in all</span><button class="k" type="button">Make it even</button></div>
 </section>
 <script type="module">
+const FRAG = `precision highp float;uniform vec2 z;uniform float q,gw,gh,base,foot,turn,pour;uniform vec4 G[2],S[2],P;uniform vec2 M;uniform vec3 g0,g1,wn;const float E=.115;
+vec3 bg(vec2 p){vec2 d=(p-z*vec2(.4,.34))/z;return mix(g0,g1,smoothstep(.0,.8,p.y/z.y))+.05*exp(-dot(d,d)*7.);}
+float in1(float x){return clamp(x*q+.5,0.,1.);}
+/* What a glass does to the table: its shade to the right, and the red the light has taken through the wine. */
+vec3 fall(vec3 c,vec4 g,float m){vec2 d=(p0()-vec2(g.x,base-gw*.03));float up=1.-g.w*.85;vec2 a=d/vec2(gw*.45,gw*.055),b=(d-vec2(gw*.24,gw*.045))/vec2(gw*.6,gw*.12),e=(d-vec2(gw*.3,gw*.05))/vec2(gw*.36,gw*.055);c*=1.-up*(.34*exp(-dot(a,a)*1.6)+.24*exp(-dot(b,b)*1.5));c=mix(c,c*pow(wn,vec3(.34))*1.5,up*m*.75*exp(-dot(e,e)*1.5));e=(d-vec2(gw*.34,gw*.04))/vec2(gw*.17,gw*.02);return c+up*.2*exp(-dot(e,e)*1.4);}
+vec3 glass(vec3 col,vec2 p,vec4 g,vec4 s,float m){float C=cos(g.z),N=sin(g.z);vec2 d=p-vec2(g.x,g.y-gh*.5),l=vec2(d.x*C+d.y*N,-d.x*N+d.y*C);float y=l.y-gh*.5,t=clamp(-y/gh,-.1,1.1),R=gw*mix(.4,.5,t),nx=l.x/R,ax=abs(nx),Rt=gw*.5,Rb=gw*.4,c=sqrt(max(0.,1.-nx*nx));
+float m0=in1((1.-ax)*R)*in1(-y-Rb*E*(1.-sqrt(max(0.,1.-min(1.,pow(ax,3.))))))*in1(y+gh+Rt*E*sqrt(max(0.,1.-l.x*l.x/Rt/Rt)));if(m0<=0.)return col;
+vec3 B=bg(p),k=col*vec3(.965,.985,.985);k*=1.-.2*smoothstep(.6,.94,ax);
+float ri=R*.925,lx=l.x/ri,lc=sqrt(max(0.,1.-lx*lx)),inn=in1((1.-abs(lx))*ri)*in1(-foot-y-Rb*E*(1.-lc)*1.6);
+/* the thick foot: a lens, clear in the middle, bright where it stands */
+float f=clamp((y+foot)/foot,0.,1.),low=1.-in1(-foot-y-Rb*E*(1.-lc)*1.6);vec3 K=mix(B*.86,B*1.04+.02,smoothstep(.1,.8,f));K=mix(K,pow(wn,vec3(.42))*1.15,m*(1.-smoothstep(0.,.62,f))*(.1+.8*c));K+=.5*exp(-pow((f-.74+.2*nx*nx)/.09,2.))*c;K*=1.-.3*exp(-pow((f-.95)/.05,2.))-.16*smoothstep(.55,1.,ax);k=mix(k,K,low);
+/* the wine: the longer the way through it, the darker */
+vec2 o=(s.xy+s.zw)*.5,v=s.zw-s.xy;float L=max(1.,length(v)*.5);v/=2.*L;vec2 w=p-o;float u=dot(w,v)/L,h=dot(w,vec2(-v.y,v.x)),el=length(vec2(u,h/(L*E)));
+if(m>0.){float dep=clamp(h/(gh*.7),0.,1.);vec3 T=pow(wn,vec3(.36+1.02*lc+.16*dep));T=T*(1.12-.2*lx)+pow(wn,vec3(.5))*.3*smoothstep(-.3,1.,lx)*smoothstep(.0,.9,dep)*lc;T=mix(T,pow(wn,vec3(.4)),.5*smoothstep(.86,1.,abs(lx)));T+=.05*exp(-h/7.);k=mix(k,T,inn*in1(h));
+float on=in1((1.-el)*L*E)*step(abs(lx),1.02);vec3 O=pow(wn,vec3(.62))*(1.08-.26*u)+.13*smoothstep(.2,-1.,h/(L*E));O=mix(O,vec3(1.,.93,.95),.3*smoothstep(.5,.0,length(vec2((u+.42)/.36,(h/(L*E)+.1)/.42))));O=mix(O,pow(wn,vec3(.25))*1.25,.6*smoothstep(.9,.97,el));k=mix(k,O,on);}
+/* the wall seen along itself, its two edges, and the window */
+float wall=smoothstep(.915,.935,ax)*(1.-low*.6);k=mix(k,mix(B*.74,vec3(1.),.8*smoothstep(.93,.95,ax)*(1.-smoothstep(.958,.975,ax))),wall*.8);k=mix(k,B*.6,.65*smoothstep(.975,1.,ax));
+float yy=-y/gh,win=smoothstep(-.8,-.765,nx)*(1.-smoothstep(-.56,-.5,nx))*smoothstep(.19,.23,yy)*(1.-smoothstep(.84,.88,yy)),str=smoothstep(.7,.74,nx)*(1.-smoothstep(.79,.82,nx))*smoothstep(.16,.3,yy)*(1.-smoothstep(.6,.92,yy));k+=(1.-k)*(win*mix(.28,.6,yy)+str*.3);
+float r=length(vec2(l.x/Rt,(y+gh)/(Rt*E))),ring=smoothstep(.85,.915,r)*in1((1.-r)*Rt*E+.6);k=mix(k,mix(vec3(1.),B*.72,smoothstep(-.2,1.,nx)*.55+.25*step(0.,y+gh)*c),ring*.85);
+return mix(col,k,m0);}
+void main(){vec2 p=p0();vec3 c=bg(p);c=fall(c,G[0],M.x);c=fall(c,G[1],M.y);
+if(P.w>0.&&p.y>P.y-3.&&p.y<P.z){float a=1.-exp(-max(0.,p.y-P.y)/9.),x=P.x+turn*(5.+P.w*.5)*a,hw=P.w*.5*mix(1.,.74,clamp((p.y-P.y)/220.,0.,1.)),n=(p.x-x)/hw,e=in1((1.-abs(n))*hw);vec3 T=pow(wn,vec3(.34+.8*sqrt(max(0.,1.-n*n))));T+=.5*exp(-pow((n+.42)/.16,2.));c=mix(c,T,e);}
+if(pour>.5){c=glass(c,p,G[0],S[0],M.x);c=glass(c,p,G[1],S[1],M.y);}else{c=glass(c,p,G[1],S[1],M.y);c=glass(c,p,G[0],S[0],M.x);}
+gl_FragColor=vec4(c,1);}`.replace('const float E', 'vec2 p0(){return vec2(gl_FragCoord.x,z.y*q-gl_FragCoord.y)/q;}const float E');
 const NS = 'http://www.w3.org/2000/svg', SUM = 480, FULL = 540;
 for (const s of document.querySelectorAll('.c-move-pour')) {
-  const $ = (q) => s.querySelector(q), svg = $('svg'), field = $('input'), say = $('[role=status]'), key = $('.k'), nums = s.querySelectorAll('.n'), airEl = $('.air'), pour = $('.pour'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), D = Math.PI / 180;
-  const make = (cls) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls); $('.all').append(g); g.innerHTML = '<path class="wine"/><path class="gloss" fill="url(#move-pour-s)"/><path class="top"/><path class="body" fill="url(#move-pour-g)" stroke="#fff" stroke-opacity=".9" stroke-width="1.6"/><path class="base" fill="#fff" fill-opacity=".42"/><path class="hit" fill="#0000"/>'; const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('fill', 'rgb(0 0 0/.3)'); e.setAttribute('filter', 'url(#move-pour-b)'); $('.shade').append(e); return { g, e, p: Object.fromEntries([...g.children].map((x) => [x.getAttribute('class'), x])) }; };
+  const $ = (q) => s.querySelector(q), svg = $('svg'), field = $('input'), say = $('[role=status]'), key = $('.k'), nums = s.querySelectorAll('.n'), airEl = $('.air'), cv = $('canvas'), calm = matchMedia('(prefers-reduced-motion:reduce)'), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), D = Math.PI / 180;
+  const make = (cls) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls); $('.all').append(g); g.innerHTML = '<path class="body"/><path class="wine"/><path class="hit" fill="#0000"/>'; return { g, p: Object.fromEntries([...g.children].map((x) => [x.getAttribute('class'), x])) }; };
   const G = [0, 1].map((i) => ({ ...make('glass'), side: i ? -1 : 1, ml: i ? 150 : 330, a: 0, w: 0, s: 0, sw: 0, sl: 0, sv: 0, x: 0, y: 0, vx: 0 }));
-  let W, H, gw, gh, base, cx, air = [], want = null, held = null, flow = 0, from = 0, thin = 0, seen;
+  let W, H, gw, gh, base, cx, foot = 16, gl, U, air = [], want = null, held = null, flow = 0, from = 0, thin = 0, seen;
   // The inside of a glass, foot to lip, before it is moved.
-  const inner = () => [[-gw * .37, -16], [-gw * .465, -gh], [gw * .465, -gh], [gw * .37, -16]];
+  const inner = () => [[-gw * .379, -foot], [-gw * .4625, -gh], [gw * .4625, -gh], [gw * .379, -foot]];
   const put = (g, [x, y]) => { const c = Math.cos(g.a), n = Math.sin(g.a), Y = y + gh / 2; return [g.x + x * c - Y * n, g.y + x * n + Y * c - gh / 2]; };
   const below = (P, y, k) => { const o = [], f = (q) => q[1] - y - k * q[0]; P.forEach((a, i) => { const b = P[(i + 1) % P.length], fa = f(a), fb = f(b); if (fa >= 0) o.push(a); if (fa * fb < 0) { const t = fa / (fa - fb); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }); return o; };
   const area = (P) => Math.abs(P.reduce((n, a, i) => { const b = P[(i + 1) % P.length]; return n + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
@@ -70,25 +94,25 @@ for (const s of document.querySelectorAll('.c-move-pour')) {
   const P2 = (p) => `M${p.map((q) => q.map((x) => x.toFixed(1)).join(' ')).join('L')}Z`;
   const draw = () => {
     for (const g of G) { place(g); const P = inner().map((q) => put(g, q)), k = cl(g.sl, -.3, .3); let lo = Math.min(...P.map((q) => q[1])) - 400, hi = Math.max(...P.map((q) => q[1])) + 400; for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; area(below(P, m, k)) / g.one > g.ml ? lo = m : hi = m; } const L = below(P, hi, k);
-      const d = g.ml < .3 || L.length < 3 ? '' : P2(L); g.p.wine.setAttribute('d', d); g.p.gloss.setAttribute('d', d);
-      const s2 = L.filter((q) => Math.abs(q[1] - hi - k * q[0]) < .6).sort((a, b) => a[0] - b[0]), a = s2[0], b = s2.at(-1), bow = 9 * (1 - Math.min(1, Math.abs(g.a)) * .3); g.p.top.setAttribute('d', d && a && b[0] - a[0] > 2 ? `M${a}Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 - bow} ${b}Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 + bow} ${a}Z` : '');
-      const t = `translate(${g.x.toFixed(1)} ${(g.y - gh / 2).toFixed(1)}) rotate(${(g.a / D).toFixed(2)}) translate(0 ${gh / 2})`; for (const n of ['body', 'base', 'hit']) g.p[n].setAttribute('transform', t);
-      g.e.setAttribute('cx', g.x.toFixed(1)); g.e.setAttribute('opacity', (1 - g.s * .6).toFixed(2)); g.e.setAttribute('rx', (gw * (.44 + g.s * .1)).toFixed(1)); g.low = hi + k * g.x; }
-    const f = air.length ? G[from] : null; thin += (2.5 + cl(flow / 240) * 11 - thin) * .3;
-    if (f) { const a = lip(f), y = Math.min(G[1 - from].low, base - 18), bend = f.side * (6 + thin); pour.setAttribute('d', `M${a[0] - f.side * 2} ${a[1] + 1}Q${a[0] + bend} ${a[1] + 6} ${a[0] + bend} ${a[1] + 26}V${y}`); pour.setAttribute('stroke-width', Math.max(2, thin).toFixed(1)); } else { pour.setAttribute('d', ''); thin = 0; }
+      const d = g.ml < .3 || L.length < 3 ? '' : P2(L), s2 = d ? L.filter((q) => Math.abs(q[1] - hi - k * q[0]) < .6).sort((a, b) => a[0] - b[0]) : [], a = s2[0], b = s2.at(-1); g.sf = a && b[0] - a[0] > 2 ? [...a, ...b] : null; g.p.wine.setAttribute('d', d);
+      const t = `translate(${g.x.toFixed(1)} ${(g.y - gh / 2).toFixed(1)}) rotate(${(g.a / D).toFixed(2)}) translate(0 ${gh / 2})`; for (const n of ['body', 'hit']) g.p[n].setAttribute('transform', t); g.low = hi + k * g.x; }
+    const f = air.length ? G[from] : null; thin += (2.5 + cl(flow / 240) * 13 - thin) * .3; if (!f) thin = 0;
+    if (gl) { const l = f ? lip(f) : [0, 0]; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U('z'), W, H); for (const [k, x] of Object.entries({ q: cv.width / W, gw, gh, base, foot, turn: G[from].side, pour: from })) gl.uniform1f(U(k), x); gl.uniform4fv(U('G[0]'), G.flatMap((g) => [g.x, g.y, g.a, cl(g.s)])); gl.uniform4fv(U('S[0]'), G.flatMap((g) => g.sf || [0, 0, 1, 0])); gl.uniform2f(U('M'), ...G.map((g) => +!!g.sf)); gl.uniform4f(U('P'), l[0] - (f?.side || 0) * 3, l[1] + 1, f ? Math.min(G[1 - from].low, base - foot) : 0, f ? Math.max(2, thin) : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     const up = Math.round(air.reduce((n, a) => n + a.ml, 0)), r = Math.round(G[1].ml); if (raf && r !== SUM / 2) key.disabled = false; nums[0].firstChild.textContent = SUM - r - up; nums[1].firstChild.textContent = r; airEl.textContent = up ? `${up} ml in the air` : `${SUM} ml in all`; };
   let raf = 0, last = 0; const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }, tick = (now) => { let dt = Math.min(.2, (now - last) / 1000), on = true; last = now; for (; dt > 0 && on; dt -= .004) on = step(Math.min(dt, .004)); draw(); raf = on ? requestAnimationFrame(tick) : 0; };
   const tell = () => { const r = Math.round(G[1].ml), d = SUM - 2 * r; field.value = r; field.setAttribute('aria-valuetext', `${r} for Bo, ${SUM - r} for Noor`); key.disabled = !d; const t = d ? `${d > 0 ? 'Noor' : 'Bo'} has ${Math.abs(d)} ml more.` : 'To the drop. Nobody says anything.'; if (seen !== t) say.textContent = seen = t; };
-  const to = (n) => { n = cl(Math.round(n), 0, SUM); if (calm.matches) { G[1].ml = n; G[0].ml = SUM - n; draw(); tell(); svg.animate([{ opacity: .2 }, { opacity: 1 }], 220); } else { want = n; run(); } };
+  const to = (n) => { n = cl(Math.round(n), 0, SUM); if (calm.matches) { G[1].ml = n; G[0].ml = SUM - n; draw(); tell(); cv.animate([{ opacity: .2 }, { opacity: 1 }], 220); } else { want = n; run(); } };
   key.onclick = () => to(SUM / 2);
   field.addEventListener('keydown', (e) => { const now = want ?? Math.round(G[1].ml), n = { ArrowRight: now + 10, ArrowUp: now + 10, ArrowLeft: now - 10, ArrowDown: now - 10, PageUp: now + 50, PageDown: now - 50, Home: 0, End: SUM }[e.key]; if (n == null) return; e.preventDefault(); to(n); }); field.addEventListener('input', () => to(+field.value));
   G.forEach((g) => {
     const el = g.g; el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); want = null; for (const q of G) q.lim = null; held = { g, x: e.clientX }; el.classList.add('held'); });
     el.addEventListener('pointermove', (e) => { if (held?.g !== g) return; const d = (e.clientX - held.x) * g.side; if (calm.matches) { held.d = d; return; } g.up = d > 8 ? 1 : 0; g.aim = g.side * cl((d - 26) * .62, 0, 125) * D; run(); });
     const drop = () => { if (held?.g !== g) return; const d = held.d; held = null; el.classList.remove('held'); if (!calm.matches) return run(); if (d > 20) to(Math.round(G[1].ml) + g.side * Math.min(g.ml, Math.round(d))); }; el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop); });
-  new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; const small = W < 640; gw = small ? W * .3 : cl(W * .165, 100, 156); gh = gw * 1.2; base = H * (small ? .63 : .705); cx = small ? [W * .25, W * .75] : [W * .29, W * .71];
-    const b = `M${-gw / 2} ${-gh - 4}L${-gw * .4} -7Q${-gw * .39} 0 ${-gw * .36} 0H${gw * .36}Q${gw * .39} 0 ${gw * .4} -7L${gw / 2} ${-gh - 4}Q0 ${-gh + 6} ${-gw / 2} ${-gh - 4}Z`; for (const g of G) { g.p.body.setAttribute('d', b); g.p.base.setAttribute('d', `M${-gw * .37} -15H${gw * .37}L${gw * .38} -5Q0 4 ${-gw * .38} -5Z`); g.p.hit.setAttribute('d', `M${-gw * .55} ${-gh - 14}H${gw * .55}V10H${-gw * .55}Z`); g.e.setAttribute('cy', base); g.e.setAttribute('ry', 9); g.one = area(inner()) / FULL; g.px = null; }
-    nums.forEach((n, i) => { n.style.left = `${cx[i]}px`; }); const r = $('.ring'); for (const [k, v] of Object.entries({ x: cx[0] - gw * .8, y: base - gh - 22, width: cx[1] - cx[0] + gw * 1.6, height: gh + 40 })) r.setAttribute(k, v); draw(); }).observe(s);
+  const rgb = (n) => { const x = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); cv.style.backgroundColor = `var(--${n})`; x.fillStyle = getComputedStyle(cv).backgroundColor; cv.style.backgroundColor = ''; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map((y) => Math.max(.012, y / 255)); };
+  try { gl = cv.getContext('webgl', { antialias: false }); const pr = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); gl.attachShader(pr, x); } gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0; gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const p = gl.getAttribLocation(pr, 'p'), loc = {}; gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0); U = (k) => loc[k] ??= gl.getUniformLocation(pr, k); s.classList.add('gl'); } catch { gl = null; }
+  new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; const small = W < 640, q = Math.min(2, devicePixelRatio || 1); cv.width = W * q; cv.height = H * q; gw = small ? W * .37 : cl(W * .2, 130, 290); gh = gw * 1.08; foot = gh * .13; base = H * (small ? .635 : .715); cx = small ? [W * .25, W * .75] : [W * .29, W * .71];
+    for (const g of G) { g.p.body.setAttribute('d', `M${-gw / 2} ${-gh}L${-gw * .4} 0H${gw * .4}L${gw / 2} ${-gh}Z`); g.p.hit.setAttribute('d', `M${-gw * .55} ${-gh - 14}H${gw * .55}V10H${-gw * .55}Z`); g.one = area(inner()) / FULL; g.px = null; }
+    if (gl) for (const [k, n] of [['g0', 'g0'], ['g1', 'g1'], ['wn', 'w']]) gl.uniform3fv(U(k), rgb(n)); const r = $('.ring'); for (const [k, v] of Object.entries({ x: cx[0] - gw * .62, y: base - gh - 34, width: cx[1] - cx[0] + gw * 1.24, height: gh + 62 })) r.setAttribute(k, v); draw(); }).observe(s);
   tell(); say.textContent = '480 ml, and two people looking at it.';
 }
 </script>

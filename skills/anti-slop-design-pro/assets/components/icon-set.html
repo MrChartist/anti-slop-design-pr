@@ -7,18 +7,18 @@ motion: on hover a few do what they mean, once: the bell swings, the heart beats
 keys: type to find one, Tab to it, Enter copies its markup
 -->
 <style>
-.c-icon-set{--sw:1.75;container-type:inline-size;display:grid;gap:clamp(16px,3cqi,28px);padding:clamp(16px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink);font-family:var(--font-body)}
+.c-icon-set{--sw:1.75;container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;gap:clamp(16px,3cqi,28px);padding:clamp(16px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--plate);box-shadow:var(--plate-edge);color:var(--ink);font-family:var(--font-body)}
 .c-icon-set>svg{position:absolute;width:0;height:0}
 .c-icon-set .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .c-icon-set .find{flex:1 1 13rem;min-width:0;height:52px;padding:0 22px;border:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge);color:inherit;font:500 1.0625rem var(--font-body)}.c-icon-set .find::placeholder{color:var(--muted);opacity:1}
-.c-icon-set fieldset{position:relative;display:flex;margin:0;padding:4px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}.c-icon-set legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.c-icon-set fieldset{position:relative;display:flex;flex-wrap:wrap;margin:0;padding:4px;border:0;min-width:0;border-radius:min(var(--radius-control),99px);background:var(--well);box-shadow:var(--well-edge)}.c-icon-set legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .c-icon-set fieldset label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);font-weight:600;cursor:pointer}.c-icon-set fieldset input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
 .c-icon-set fieldset label:has(:checked){background:var(--soft);box-shadow:var(--soft-edge)}
 .c-icon-set :is(.find,button):focus-visible,.c-icon-set label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 .c-icon-set ul{display:grid;grid-template-columns:repeat(var(--in,4),minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
 /* Forty-eight divides by 4, 6, 8 and 12, so the last row is always full */
-@container (min-width:560px){.c-icon-set ul{--in:6}}@container (min-width:760px){.c-icon-set ul{--in:8}}@container (min-width:1080px){.c-icon-set ul{--in:12}}
-.c-icon-set li button{all:unset;box-sizing:border-box;width:100%;display:grid;justify-items:center;gap:12px;padding:20px 4px 14px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-size:.8125rem;font-weight:500;color:var(--muted);transition:scale .35s var(--spring),background-color .15s}
+@container (max-width:17rem){.c-icon-set ul{--in:3}}@container (min-width:35rem){.c-icon-set ul{--in:6}}@container (min-width:47.5rem){.c-icon-set ul{--in:8}}@container (min-width:67.5rem){.c-icon-set ul{--in:12}}
+.c-icon-set li button{all:unset;box-sizing:border-box;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:12px;padding:20px 4px 14px;border-radius:var(--r-s);corner-shape:var(--corner);cursor:pointer;font-size:.8125rem;font-weight:500;color:var(--muted);transition:scale .35s var(--spring),background-color .15s}
 .c-icon-set li svg{width:30px;height:30px;color:var(--ink);fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .c-icon-set li button:active{scale:.94}
 .c-icon-set[data-as=two] li svg{fill:color-mix(in oklab,var(--accent) 26%,var(--surface))}

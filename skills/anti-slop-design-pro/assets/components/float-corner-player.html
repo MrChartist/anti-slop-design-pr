@@ -30,6 +30,9 @@ picture: earth.mp4 (0.8 MB, no sound) and earth.webp before it
 @container (max-width:44rem){.c-float-corner-player .cols{columns:1;font-size:1.0625rem}}
 @media (forced-colors:active){.c-float-corner-player .win{border:2px solid ButtonText}.c-float-corner-player .port.next{border-color:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-float-corner-player :is(.win,.port){transition:none}}
+/* The words go out softly at the foot, so no line is sliced. */
+.c-float-corner-player::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4rem;z-index:1;pointer-events:none;background:linear-gradient(#0000,oklch(from var(--accent) .84 .06 246))}
+@media (hover:hover){.c-float-corner-player .size{opacity:0;transition:opacity .2s}.c-float-corner-player .win:is(:hover,:focus-within) .size{opacity:1}}
 </style>
 <section class="c-float-corner-player" aria-label="An article with a film">
   <div class="page" tabindex="0" role="region" aria-label="The article"><h2>Round in<br>ninety-two</h2><div class="cols">

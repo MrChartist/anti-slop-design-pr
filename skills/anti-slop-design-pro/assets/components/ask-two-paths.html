@@ -13,7 +13,7 @@ picture: two of your own that can meet in a line; here a cove, and the kelp that
 .c-ask-two-paths .half img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
 .c-ask-two-paths .under img{top:0;height:104%;object-position:50% 0}
 .c-ask-two-paths .half::after{content:"";position:absolute;inset:0;transform:translateY(calc(var(--at,50%)));background:linear-gradient(oklch(from var(--accent) .24 .075 238/.78),oklch(from var(--accent) .3 .08 235/.3) 15rem,#0000 22rem)}
-.c-ask-two-paths .over::after{inset:-100% 0 100%;background:linear-gradient(#0000 calc(100% - 17rem),rgb(0 0 0/.6))}
+.c-ask-two-paths .over::after{inset:-100% 0 100%;background:linear-gradient(#0000 calc(100% - 24rem),rgb(0 0 0/.3) calc(100% - 15rem),rgb(0 0 0/.62))}
 .c-ask-two-paths .line{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;fill:none;overflow:visible}.c-ask-two-paths .line path{stroke:rgb(255 255 255/.9);stroke-width:2.5}.c-ask-two-paths .line path+path{stroke:rgb(255 255 255/.13);stroke-width:14}
 /* Each half hangs on the line: one stands on it, the other hangs under it. */
 .c-ask-two-paths .way{position:absolute;z-index:2;left:clamp(22px,4.4cqi,48px);right:clamp(22px,4.4cqi,48px);top:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;will-change:transform}
@@ -25,6 +25,7 @@ picture: two of your own that can meet in a line; here a cove, and the kelp that
 .c-ask-two-paths .way{transition:opacity .25s,visibility .25s}.c-ask-two-paths .way.gone{opacity:0;visibility:hidden}
 @container (max-width:38rem){.c-ask-two-paths .way{flex-direction:column;align-items:flex-start;gap:12px}.c-ask-two-paths .way.b{flex-direction:column}.c-ask-two-paths h2{font-size:30cqi}.c-ask-two-paths .do{justify-items:start;text-align:left;padding:0}.c-ask-two-paths .b .do{padding:0}}
 @media (prefers-reduced-motion:reduce){.c-ask-two-paths :is(p,button,.way){transition:none}}
+.c-ask-two-paths .do{min-width:0;max-width:100%}.c-ask-two-paths :is(p,button){max-width:min(17rem,100%);overflow-wrap:anywhere}.c-ask-two-paths button{white-space:normal}
 </style>
 <section class="c-ask-two-paths" aria-label="Over or under">
   <div class="half over"><img src="pictures/place-24.webp" alt="A cove with turquoise water between dark rocks, and the open sea beyond"></div>

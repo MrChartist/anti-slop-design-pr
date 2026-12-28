@@ -11,9 +11,9 @@ picture: your own, one for each chapter
 .c-nav-chapters{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:40rem;border-radius:var(--r-l);corner-shape:var(--corner);background:var(--surface);color:var(--ink);box-shadow:var(--plate-edge);font-family:var(--font-body)}
 .c-nav-chapters nav{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;gap:4px;padding:clamp(12px,2.2cqi,20px) clamp(14px,4.4cqi,46px) clamp(16px,3cqi,30px);background:linear-gradient(var(--surface) 78%,transparent)}
 .c-nav-chapters a{position:relative;display:grid;align-content:center;min-height:52px;color:inherit;font:max(var(--display-weight),640) clamp(1.75rem,8.4cqi,5.5rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-/* An empty letter is an outline. The stroke is painted first and the page colour laid over it, so no joins show inside. */
-.c-nav-chapters a span{grid-area:1/1;-webkit-text-stroke:clamp(2px,.3cqi,3px) var(--ink);paint-order:stroke fill;color:var(--surface)}
-.c-nav-chapters a i{grid-area:1/1;font-style:normal;-webkit-text-stroke:clamp(2px,.3cqi,3px) var(--ink);paint-order:stroke fill;clip-path:inset(-20% calc(100% - var(--p,0)*100%) -20% -4%)}
+/* An unread letter is pale; it fills with ink as the chapter is read. */
+.c-nav-chapters a span{grid-area:1/1;color:color-mix(in srgb,var(--ink) 56%,var(--surface))}
+.c-nav-chapters a i{grid-area:1/1;font-style:normal;clip-path:inset(-20% calc(100% - var(--p,0)*100%) -20% -4%)}
 .c-nav-chapters a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px}
 .c-nav-chapters .run{height:100%;overflow:hidden auto;scrollbar-width:none;padding:clamp(92px,15.500cqi,160px) clamp(14px,4.4cqi,46px) 60px}
 .c-nav-chapters .run:focus-visible{outline:3px solid var(--accent);outline-offset:-5px;border-radius:var(--r-l)}
@@ -23,7 +23,7 @@ picture: your own, one for each chapter
 .c-nav-chapters p{margin:0 0 1.1em;max-width:34ch;font-size:clamp(1.125rem,2cqi,1.3125rem);line-height:1.55;text-wrap:pretty}
 .c-nav-chapters article>div{align-self:start}
 @container (max-width:44rem){.c-nav-chapters article{grid-template-columns:minmax(0,1fr);padding-bottom:56px}.c-nav-chapters article img{position:static;height:min(72cqi,24rem)}}
-@container (max-width:36rem){.c-nav-chapters nav{inset:auto 0 0;padding:46px 20px 12px;pointer-events:none;background:linear-gradient(transparent,var(--surface) 50%)}.c-nav-chapters a{pointer-events:auto}.c-nav-chapters a span,.c-nav-chapters a i{-webkit-text-stroke-width:1.7px}.c-nav-chapters .run{padding:14px 14px 92px}.c-nav-chapters article>div{padding:0 6px}}
+@container (max-width:36rem){.c-nav-chapters nav{inset:auto 0 0;padding:46px 20px 12px;pointer-events:none;background:linear-gradient(transparent,var(--surface) 50%)}.c-nav-chapters a{pointer-events:auto}.c-nav-chapters .run{padding:14px 14px 92px}.c-nav-chapters article>div{padding:0 6px}}
 @media (prefers-reduced-motion:reduce){.c-nav-chapters .run{scroll-behavior:auto}}
 </style>
 <div class="c-nav-chapters">

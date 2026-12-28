@@ -56,7 +56,7 @@ for (const s of document.querySelectorAll('.c-gsilk')) {
   const pick = async (first) => { const img = s.querySelector('label:has(:checked) img'); await img?.decode().catch(() => {}); goal = new Float32Array((img ? read(img) : page()).flat()); if (first === true || calm.matches || still) { now = goal; draw(); } else fade = 40; };
   s.querySelector('fieldset').addEventListener('change', pick);
   /* Cloth is soft, so half the size is enough */
-  new ResizeObserver(() => { const k = Math.min(1, 900 / s.clientWidth); cv.width = s.clientWidth * k; cv.height = s.clientHeight * k; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.r, cv.width, cv.height); gl.uniform1f(u.w, s.clientWidth > 560 ? 1 : 0); draw(); }).observe(s); pick(true);
+  new ResizeObserver(() => { const k = Math.min(devicePixelRatio || 1, 2, 2400 / s.clientWidth); cv.width = s.clientWidth * k; cv.height = s.clientHeight * k; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.r, cv.width, cv.height); gl.uniform1f(u.w, s.clientWidth > 560 ? 1 : 0); draw(); }).observe(s); pick(true);
   const stop = s.querySelector('.stop'); stop.onclick = () => { still = s.classList.toggle('still'); stop.ariaLabel = still ? 'Let it move again' : 'Stop the movement'; live(); };
 }
 </script>

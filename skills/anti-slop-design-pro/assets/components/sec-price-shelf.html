@@ -31,10 +31,12 @@ scene: a pantry shelf in window light, honey you can see through
 .c-sec-price-shelf .jar{position:absolute;left:50%;bottom:4px;width:100px;height:130px;margin-left:-50px;transform-origin:50% 100%;transform:translate(calc(var(--x)*1px),calc(var(--y)*-1px)) scale(var(--s));opacity:var(--o);transition:transform .55s cubic-bezier(.3,1.15,.4,1) calc(var(--i)*14ms),opacity .2s calc(var(--i)*14ms)}
 .c-sec-price-shelf .jar svg{display:block;width:100%;height:100%;overflow:visible}
 /* Light that has been through honey lands as honey. */
-.c-sec-price-shelf .glow{position:absolute;left:50%;bottom:-6px;width:calc(var(--g)*1.5px);height:calc(var(--g)*1.35px);translate:-14% 0;border-radius:50%;background:radial-gradient(closest-side,oklch(from var(--accent) .84 .15 78/.5),#0000);mix-blend-mode:multiply;opacity:.55;transition:opacity .3s}.c-sec-price-shelf .size:has(:checked) .glow{opacity:1}
+.c-sec-price-shelf .glow{position:absolute;left:50%;bottom:-9px;width:calc(var(--g)*1.5px);height:calc(var(--g)*.26px);translate:-34% 0;border-radius:50%;background:radial-gradient(closest-side,oklch(from var(--accent) .72 .17 70/.6),#0000);opacity:.55;transition:opacity .3s}.c-sec-price-shelf .size:has(:checked) .glow{opacity:1}
 .c-sec-price-shelf .say{position:relative;z-index:1;display:grid;gap:2px;justify-items:center;padding:58px 8px 14px;text-align:center}
 .c-sec-price-shelf .say b{font:var(--display-weight) clamp(2rem,4cqi,2.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
 .c-sec-price-shelf .say .w{position:absolute;top:0;height:29px;display:grid;place-items:center;font-weight:650;font-size:1.0625rem}
+/* The jar wears its size; the line under it is only for the twelve. */
+.c-sec-price-shelf:not(.year) .say .w{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);position:absolute;white-space:nowrap}
 .c-sec-price-shelf .say small{font-size:.9375rem;font-weight:500;color:oklch(from var(--accent) .42 .05 60)}
 .c-sec-price-shelf .tick{position:absolute;left:50%;top:44px;width:4.5rem;height:3px;border-radius:3px;translate:-50%;background:oklch(from var(--accent) .62 .15 62);scale:0 1;transition:scale .35s var(--spring)}.c-sec-price-shelf .size:has(:checked) .tick{scale:1}
 @media (hover:hover){.c-sec-price-shelf .size:hover .tick{scale:.4 1}.c-sec-price-shelf .size:has(:checked):hover .tick{scale:1}}
@@ -63,7 +65,7 @@ for (const s of document.querySelectorAll('.c-sec-price-shelf')) {
   const show = () => {
     const y = +s.querySelector('.per :checked').value, year = y > 1, n = +shelf.querySelector(':checked').value, wide = s.clientWidth > 704;
     // Millimetres to pixels: the same for all three, so what you see is to scale.
-    const mm = wide ? (year ? Math.min(.74, sets[0].clientWidth / 410) : 1.72) : (year ? .39 : 1.12); s.style.setProperty('--mm', mm);
+    const mm = wide ? (year ? Math.min(.74, sets[0].clientWidth / 410) : 1.72) : (year ? .39 : 1.12); s.style.setProperty('--mm', mm); s.classList.toggle('year', year);
     SIZES.forEach(([w, p], k) => {
       const e = sets[k], size = Math.cbrt(w / 500) * .78 * mm, W = size * 100, H = size * 130;
       e.style.setProperty('--g', ((year ? 4 : 1) * W).toFixed(0));

@@ -4,50 +4,61 @@ title: A sundial that works
 use: a garden, a villa, an outdoor place, a page about the season: anywhere slow time is the point
 not: telling people when to be somewhere; on cloudy days and at night it honestly says nothing
 motion: the shadow moves as fast as the real one, which nobody can see; drag along the day to watch it go round
-keys: the slider under it takes arrows by ten minutes; Now brings back the present
-picture: green-3.webp
+keys: the slider takes arrows by five minutes; Now brings back the present
+picture: a disc of honed limestone from above; the hour lines are cut into it for your latitude, and the ground takes the light of the hour
 -->
 <style>
-.c-sun{container-type:inline-size;--stone:oklch(from var(--accent) .86 .035 80);--cut:oklch(from var(--accent) .32 .04 60);--brass:oklch(from var(--accent) .68 .11 75);font-family:var(--font-body)}
-.c-sun .garden{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:clamp(20px,4cqi,40px);justify-items:center;align-content:end;min-height:38rem;padding:clamp(14px,4cqi,44px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#16201a}
-.c-sun .garden>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:30% 50%;transition:filter .5s}
-.c-sun .garden:has(.night)>img{filter:brightness(.46) saturate(.8) hue-rotate(20deg)}
-.c-sun .garden::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 55%,rgb(0 0 0/.42))}
-.c-sun svg{display:block;width:100%;max-width:42rem;height:auto;overflow:visible}
-.c-sun .plate{fill:url(#clock-sundial-stone)}.c-sun .side{fill:oklch(from var(--stone) .6 c h);filter:url(#clock-sundial-lift)}
-.c-sun .cut{stroke:var(--cut);stroke-width:1.1;fill:none}.c-sun .cut.half{stroke-width:.5}.c-sun .lip{stroke:rgb(255 255 255/.65);stroke-width:.7;fill:none;translate:0 1px}
-.c-sun text{fill:var(--cut);font:var(--display-weight) 12.500px var(--font-display);text-anchor:middle;dominant-baseline:central}
-.c-sun .shade{fill:oklch(from var(--cut) .2 c h/.55)}.c-sun .fin{fill:var(--brass)}.c-sun .fin2{fill:oklch(from var(--brass) .46 c h)}.c-sun .edge{stroke:oklch(from var(--brass) .9 c h);stroke-width:1.2;stroke-linecap:round}
-.c-sun svg:has(.night){filter:brightness(.74) saturate(.5) hue-rotate(170deg)}.c-sun .night .shade{fill:none}
-.c-sun .under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;justify-self:stretch;max-width:44rem;width:100%;margin-inline:auto;box-sizing:border-box;padding:clamp(16px,2.6cqi,24px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
-.c-sun p{margin:0;font-size:var(--text-3);font-weight:600;line-height:1.35;min-height:2.7em;grid-column:1/-1;text-wrap:balance}
-.c-sun input{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
-.c-sun input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:rgb(0 0 0/.4);box-shadow:inset 0 1px 3px rgb(0 0 0/.55),0 1px 0 rgb(255 255 255/.24)}.c-sun input::-moz-range-track{height:10px;border-radius:99px;background:rgb(0 0 0/.4)}
-.c-sun input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;margin-top:-10px;border:0;border-radius:50%;background:linear-gradient(#fff,#e4e4e6);box-shadow:inset 0 -2px 3px rgb(0 0 0/.14),0 4px 10px rgb(0 0 0/.45)}.c-sun input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#fff}
-.c-sun button{min-height:46px;padding:0 1.3em;border:0;border-radius:min(var(--radius-control),99px);background:#fff;color:#141414;box-shadow:inset 0 -2px 3px rgb(0 0 0/.12),0 8px 16px -8px rgb(0 0 0/.6);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-sun button:active{scale:.95}
-.c-sun input:focus-visible,.c-sun button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media (prefers-reduced-transparency:reduce){.c-sun .under{background:rgb(0 0 0/.85)}}
-@media (prefers-reduced-motion:reduce){.c-sun img,.c-sun button{transition:none!important}}
+.c-sun{container-type:inline-size;font-family:var(--font-body)}
+.c-sun .garden{--in:oklch(from var(--accent) .25 .03 60);--on:oklch(from var(--accent) .99 .01 80);position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) min(47cqi,46rem);gap:clamp(28px,6cqi,96px);align-items:center;padding:clamp(28px,5cqi,80px);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--in);background:oklch(from var(--accent) .9 .025 88);transition:background-color .9s,color .4s}
+.c-sun .garden::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top left,rgb(255 255 255/.5),#0000 62%)}
+.c-sun .low{background-color:oklch(from var(--accent) .87 .065 62)}
+.c-sun .garden:has(.night){--in:oklch(from var(--accent) .96 .015 250);--on:oklch(from var(--accent) .3 .05 262);color:var(--in);background-color:oklch(from var(--accent) .24 .045 262)}.c-sun .garden:has(.night)::before{opacity:.12}
+/* The stone, its shadow on the ground, and the light on its rim: all three from where the sun is */
+.c-sun .dial{position:relative;aspect-ratio:1;border-radius:50%}
+.c-sun .dial::before{content:"";position:absolute;inset:3%;z-index:-1;border-radius:50%;background:rgb(0 0 0/.42);translate:calc(var(--sx,0)*1%) calc(var(--sy,-1)*1%);filter:blur(calc(4px + 1.1cqi))}
+.c-sun .dial::after{content:"";position:absolute;inset:1%;border-radius:50%;background:linear-gradient(calc(var(--az,180)*1deg),rgb(0 0 0/.34),#0000 40% 60%,rgb(255 255 255/.6));-webkit-mask:radial-gradient(closest-side,#0000 94%,#000 96%);mask:radial-gradient(closest-side,#0000 94%,#000 96%);pointer-events:none}
+.c-sun img,.c-sun svg{position:absolute;inset:0;width:100%;height:100%}.c-sun svg{overflow:visible}
+.c-sun img{filter:contrast(1.25) saturate(1.5) sepia(.12) brightness(.97)}.c-sun .tone{mix-blend-mode:multiply;transition:opacity .9s}.c-sun .moon{opacity:0;fill:url(#clock-sundial-moon)}.c-sun .night .moon{opacity:1}.c-sun .sun{fill:oklch(from var(--accent) .86 .09 62);opacity:0}.c-sun .low .sun{opacity:.75}
+/* A cut: dark inside, and light caught on its far lip */
+.c-sun .lip{stroke:rgb(255 255 255/.6);translate:0 .8px}.c-sun .cut{stroke:oklch(from var(--accent) .3 .03 60/.86)}.c-sun :is(.lip,.cut){fill:none;stroke-width:1.5;stroke-linecap:round}.c-sun .half{stroke-width:1}
+.c-sun text{font:var(--display-weight) 15px var(--font-display);letter-spacing:.02em;text-anchor:middle;dominant-baseline:central}.c-sun .dn{font-size:13px;letter-spacing:.02em}@container (max-width:46rem){.c-sun .dn{display:none}}
+.c-sun text.cut{stroke:none;fill:oklch(from var(--accent) .3 .03 60/.86)}.c-sun text.lip{stroke:none;fill:rgb(255 255 255/.6)}.c-sun .night .lip{opacity:.3}.c-sun .night path.cut{stroke:oklch(from var(--accent) .17 .04 262/.9)}.c-sun .night text.cut{fill:oklch(from var(--accent) .17 .04 262/.9)}
+.c-sun .shade{fill:oklch(from var(--accent) .2 .03 262/.5);filter:url(#clock-sundial-soft)}.c-sun .night .shade{display:none}.c-sun .night .fin{opacity:.6}
+.c-sun .say{min-width:0;container-type:inline-size}
+.c-sun p{margin:0;min-height:8.6rem}.c-sun p b{display:block;font:var(--display-weight) clamp(2.2rem,15.5cqi,6rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums;text-wrap:balance}.c-sun p span{display:block;margin-top:16px;font-size:clamp(1.0625rem,3.4cqi,1.5rem);font-weight:500;line-height:1.4;text-wrap:balance}
+.c-sun .set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:clamp(20px,6cqi,40px)}
+.c-sun input{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+/* the part of the day with sun in it is the light part of the track */
+.c-sun input::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#0000 var(--a),color-mix(in oklab,var(--on) 86%,#0000) 0 var(--z),#0000 0),color-mix(in oklab,var(--in) 26%,#0000);box-shadow:inset 0 1px 2px rgb(0 0 0/.16)}
+.c-sun input::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,#0000 var(--a),color-mix(in oklab,var(--on) 86%,#0000) 0 var(--z),#0000 0),color-mix(in oklab,var(--in) 26%,#0000)}
+.c-sun input::-webkit-slider-thumb{appearance:none;width:32px;height:32px;margin-top:-10px;border:0;border-radius:50%;background:linear-gradient(#fff,#ececee);box-shadow:0 0 0 .5px rgb(0 0 0/.12),0 5px 12px -2px rgb(0 0 0/.4)}.c-sun input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 5px 12px -2px rgb(0 0 0/.4)}
+.c-sun button{min-height:46px;padding:0 1.4em;border:0;border-radius:min(var(--radius-control),99px);background:var(--in);color:var(--on);font:inherit;font-size:1rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring)}.c-sun button:active{scale:.95}
+.c-sun input:focus-visible,.c-sun button:focus-visible{outline:3px solid var(--in);outline-offset:3px;border-radius:99px}
+@container (max-width:46rem){.c-sun .garden{grid-template-columns:minmax(0,1fr);gap:26px;padding:22px 20px 24px}.c-sun .dial{order:-1;width:min(100%,30rem);justify-self:center}.c-sun p{min-height:7.4rem}.c-sun p b{font-size:clamp(2rem,11.6cqi,3.4rem)}.c-sun p span{margin-top:10px}}
+@media (forced-colors:active){.c-sun .dial{forced-color-adjust:none}.c-sun button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-sun *{transition:none!important}}
 </style>
-<div class="c-sun" data-lat="38.7"><div class="garden"><img src="pictures/green-3.webp" alt="A track through a misty field to a lone tree"><svg viewBox="0 0 400 244" aria-hidden="true"></svg><div class="under"><p aria-live="polite"></p><input type="range" min="0" max="1435" step="5" aria-label="Time of day"><button type="button">Now</button></div></div></div>
+<div class="c-sun" data-lat="38.7"><div class="garden"><div class="say"><p aria-live="polite"></p><div class="set"><input type="range" min="0" max="1435" step="5" aria-label="Time of day"><button type="button">Now</button></div></div><div class="dial"><img src="pictures/sundial.webp" alt=""><svg viewBox="0 0 400 400" aria-hidden="true"></svg></div></div></div>
 <script type="module">
 // The hour lines are not evenly spread. On a flat plate each one lies at atan(sin(latitude) × tan(hour angle)), so set data-lat to where the page is.
-const R = Math.PI / 180, ROMAN = { 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII', 13: 'I', 14: 'II', 15: 'III', 16: 'IV', 17: 'V', 18: 'VI' }, two = (n) => String(n).padStart(2, '0');
+const R = Math.PI / 180, ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'], two = (n) => String(n).padStart(2, '0'), HOURS = Array.from({ length: 15 }, (_, i) => i + 5);
 for (const r of document.querySelectorAll('.c-sun')) {
-  const lat = +r.dataset.lat, svg = r.querySelector('svg'), input = r.querySelector('input'), p = r.querySelector('p'), O = [200, 208]; let live = true, wait;
-  const angle = (h) => { const a = (h - 12) * 15 * R; return Math.atan2(Math.sin(lat * R) * Math.sin(a), Math.cos(a)); }, end = (h, l) => { const a = angle(h); return [O[0] + l * Math.sin(a), O[1] - l * Math.cos(a)]; };
-  // Sunrise by the sun’s height today: declination from the day of the year, no equation of time, which is as exact as a sundial is.
-  const today = () => { const d = new Date(), n = (d - new Date(d.getFullYear(), 0, 0)) / 86400000, dec = -23.44 * Math.cos(2 * Math.PI * (n + 10) / 365) * R, c = -Math.tan(lat * R) * Math.tan(dec), half = c <= -1 ? 12 : c >= 1 ? 0 : Math.acos(c) / R / 15; return [12 - half, 12 + half]; };
-  const line = (h, half) => { const [a, b] = end(h, half ? 158 : 34), [x, y] = end(h, half ? 172 : 172); return `<path class="cut${half ? ' half' : ''}" d="M${a} ${b}L${x} ${y}"/>`; };
-  const SLAB = 'M4 208a196 196 0 0 1 392 0v18a10 10 0 0 1-10 10H14a10 10 0 0 1-10-10z';
-  svg.innerHTML = `<g><defs><linearGradient id="clock-sundial-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(from var(--stone) .93 c h)"/><stop offset="1" stop-color="oklch(from var(--stone) .8 c h)"/></linearGradient><filter id="clock-sundial-lift" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="16" stdDeviation="14" style="flood-color:rgb(0 0 0/.5)"/></filter></defs><path class="side" d="${SLAB}" transform="translate(0 8)"/><path class="plate" d="${SLAB}"/><path class="lip" d="M4 208a196 196 0 0 1 392 0"/>${[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((h) => line(h) + `<text x="${end(h, 184)[0]}" y="${end(h, 184)[1]}">${ROMAN[h]}</text>`).join('')}${Array.from({ length: 24 }, (_, i) => 6.25 + i / 2 + (i % 2 ? 0 : 0.25)).filter((h) => h % 1 === 0.5).map((h) => line(h, true)).join('')}<path class="cut" d="M28 208a172 172 0 0 1 344 0M166 208a34 34 0 0 1 68 0"/><polygon class="shade"/><path class="fin" d="M195 208L200 96L200 208z"/><path class="fin2" d="M200 208V96L205 208z"/><path class="edge" d="M200 206V97"/></g>`;
-  const g = svg.querySelector('g'), shade = svg.querySelector('.shade');
+  const lat = +r.dataset.lat, S = Math.sin(lat * R), C = Math.cos(lat * R), $ = (q) => r.querySelector(q), svg = $('svg'), input = $('input'), p = $('p'), dial = $('.dial'), FIN = 74; let live = true, wait;
+  const end = (h, l) => { const a = (h - 12) * 15 * R, b = Math.atan2(S * Math.sin(a), Math.cos(a)); return [200 + l * Math.sin(b), 200 - l * Math.cos(b)].map((n) => n.toFixed(2)); };
+  // Where the sun is: its height today from the day of the year, no equation of time, which is as exact as a sundial is.
+  const d = new Date(), dec = -23.44 * Math.cos(2 * Math.PI * ((d - new Date(d.getFullYear(), 0, 0)) / 864e5 + 10) / 365) * R, c = -Math.tan(lat * R) * Math.tan(dec), half = c <= -1 ? 12 : c >= 1 ? 0 : Math.acos(c) / R / 15, rise = 12 - half, set = 12 + half;
+  const sun = (h) => { const a = (h - 12) * 15 * R; return [-Math.cos(dec) * Math.sin(a), C * Math.sin(dec) - S * Math.cos(dec) * Math.cos(a), S * Math.sin(dec) + C * Math.cos(dec) * Math.cos(a)]; };
+  const cut = (f) => f('lip') + f('cut'), line = (h, a, b, k = '') => cut((n) => `<path class="${n}${k}" d="M${end(h, a)}L${end(h, b)}"/>`);
+  svg.innerHTML = `<defs><filter id="clock-sundial-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter><clipPath id="clock-sundial-face"><circle cx="200" cy="200" r="193"/></clipPath><linearGradient id="clock-sundial-fin"><stop style="stop-color:oklch(from var(--accent) .92 .09 88)"/><stop offset=".46" style="stop-color:oklch(from var(--accent) .8 .11 82)"/><stop offset=".54" style="stop-color:oklch(from var(--accent) .56 .09 72)"/><stop offset="1" style="stop-color:oklch(from var(--accent) .44 .07 66)"/></linearGradient><radialGradient id="clock-sundial-moon" cx=".3" cy=".22" r=".95"><stop style="stop-color:oklch(from var(--accent) .74 .045 255)"/><stop offset=".55" style="stop-color:oklch(from var(--accent) .5 .06 262)"/><stop offset="1" style="stop-color:oklch(from var(--accent) .33 .06 266)"/></radialGradient></defs><g><circle class="tone sun" cx="200" cy="200" r="196"/><circle class="tone moon" cx="200" cy="200" r="196"/>${HOURS.map((h) => { const [x, y] = end(h, 148); return line(h, 34, 128) + cut((n) => `<text class="${n}" x="${x}" y="${y}">${ROMAN[(h + 11) % 12 + 1]}</text>`); }).join('')}${HOURS.slice(1).map((h) => line(h - .5, 114, 128, ' half')).join('')}${cut((n) => `<text class="${n} dn" x="200" y="342">${Math.abs(lat)}° ${lat < 0 ? 'S' : 'N'}</text>`)}<g clip-path="url(#clock-sundial-face)"><polygon class="shade"/></g><path class="fin" d="M196.8 204L198.4 ${200 - FIN}h3.2L203.2 204z" fill="url(#clock-sundial-fin)"/></g>`;
+  input.style.setProperty('--a', `${rise / .24}%`); input.style.setProperty('--z', `${set / .24}%`); const g = $('svg>g'), shade = $('.shade');
   const paint = () => {
-    const m = +input.value, h = m / 60, [rise, set] = today(), up = h > rise && h < set, name = `${two(Math.floor(h))}:${two(m % 60)}`; g.classList.toggle('night', !up); input.ariaValueText = name;
-    if (up) { const a = angle(h), high = Math.sin(Math.PI * (h - rise) / (set - rise)), long = Math.min(168, 70 + 60 / Math.max(0.12, high)), tip = [O[0] + long * Math.sin(a), O[1] - long * Math.cos(a)], w = 5; shade.setAttribute('points', `${O[0] - w * Math.cos(a)},${O[1] - w * Math.sin(a)} ${tip} ${O[0] + w * Math.cos(a)},${O[1] + w * Math.sin(a)}`); }
-    const clock = (x) => `${two(Math.floor(x))}:${two(Math.floor(x % 1 * 60))}`, line = up ? `${live ? 'The shadow says' : 'At'} ${name}. Sun until about ${clock(set)}.` : `${name}, and nothing to read. The sun comes up at about ${clock(rise)}.`; clearTimeout(wait); wait = setTimeout(() => { p.textContent = line; }, live ? 0 : 90);
+    const m = +input.value, h = m / 60, up = h > rise && h < set, name = `${two(Math.floor(h))}:${two(m % 60)}`, [e, n, u] = sun(h), z = Math.max(.02, u); g.classList.toggle('night', !up); $('.garden').classList.toggle('low', up && u < .2); input.ariaValueText = name;
+    // the fin stands on the line to the pole; what it throws is the triangle between its foot and the shadow of its tip
+    if (up) { const t = FIN * S / C / z; shade.setAttribute('points', `200,200 ${200 - e * t},${200 - FIN + n * t} 200,${200 - FIN}`); }
+    dial.style.setProperty('--az', up ? Math.atan2(e, n) / R : 320); dial.style.setProperty('--sx', up ? -e * 5 : 2); dial.style.setProperty('--sy', up ? n * 5 : 4);
+    const clock = (x) => `${two(Math.floor(x))}:${two(Math.floor(x % 1 * 60))}`, say = up ? [`${live ? 'The shadow says' : 'At'} ${name}.`, `Sun until about ${clock(set)}.`] : [`${name}, and nothing to read.`, `The sun comes up at about ${clock(rise)}.`]; clearTimeout(wait); wait = setTimeout(() => { p.innerHTML = `<b>${say[0]}</b> <span>${say[1]}</span>`; }, live || !p.textContent ? 0 : 90);
   };
-  const now = () => { if (!live) return; const d = new Date(); input.value = d.getHours() * 60 + d.getMinutes(); paint(); };
-  input.addEventListener('input', () => { live = false; paint(); }); r.querySelector('button').addEventListener('click', () => { live = true; now(); }); now(); setInterval(now, 30000);
+  const now = () => { if (!live) return; const t = new Date(); input.value = t.getHours() * 60 + t.getMinutes(); paint(); };
+  input.addEventListener('input', () => { live = false; paint(); }); $('button').addEventListener('click', () => { live = true; now(); }); now(); setInterval(now, 30000);
 }
 </script>

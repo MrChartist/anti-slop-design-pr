@@ -39,6 +39,7 @@ picture: a chair by a white curtain; its light is what you set
 @container (max-width:44rem){.c-ctl-joystick .in{height:36rem}.c-ctl-joystick .base{top:28px;translate:0;left:50%;margin-left:-9.5rem;width:19rem}.c-ctl-joystick .say{left:22px}}
 @media (forced-colors:active){.c-ctl-joystick .cap{border:3px solid ButtonText}.c-ctl-joystick .spring :checked~i{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-ctl-joystick *{transition:none!important}}
+.c-ctl-joystick .say{isolation:isolate}.c-ctl-joystick .say::before{content:"";position:absolute;z-index:-1;inset:-44px -70px;background:radial-gradient(closest-side,rgb(0 0 0/.55),rgb(0 0 0/.36) 62%,#0000);pointer-events:none}
 </style>
 <section class="c-ctl-joystick" aria-labelledby="ctl-joystick-h"><div class="in">
   <div class="room"><img src="pictures/room-2.webp" alt="A wooden armchair with a leaf pattern cushion beside a white curtain"><div class="warm"></div><div class="cool"></div></div>

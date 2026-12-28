@@ -29,6 +29,8 @@ picture: place-20.webp, a picture that is nearly nothing
 @container (max-width:27rem){.c-foot-tiny .line{font-size:1rem;gap:9px}.c-foot-tiny:not(.open) .y{display:none}.c-foot-tiny.open .more{width:0;overflow:clip}}
 @media (prefers-reduced-transparency:reduce){.c-foot-tiny footer{background:#eef3fb;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){.c-foot-tiny,.c-foot-tiny *,.c-foot-tiny.open footer,.c-foot-tiny.open .all>*>*{transition:none!important}}
+/* With no script there is nothing to open it, so it lies open. */
+.c-foot-tiny:not(.js) .in{height:auto;min-height:41rem;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14rem;box-sizing:border-box}.c-foot-tiny:not(.js) footer{position:relative;left:auto;bottom:auto;translate:none;width:auto;height:auto;margin:0 14px 14px;flex:none}.c-foot-tiny:not(.js) .all{position:static;visibility:visible}.c-foot-tiny:not(.js) .all>*>*{opacity:1;transform:none}.c-foot-tiny:not(.js) .line{display:none}
 </style>
 <div class="c-foot-tiny"><div class="in">
   <img src="pictures/place-20.webp" alt="A bridge and a city, nearly gone in blue fog">
@@ -41,7 +43,7 @@ picture: place-20.webp, a picture that is nearly nothing
 </div></div>
 <script type="module">
 for (const s of document.querySelectorAll('.c-foot-tiny')) {
-  const $ = (q) => s.querySelector(q), line = $('.line'), all = $('.all'), say = $('[role=status]'), id = `foot-tiny-${Math.random().toString(36).slice(2, 7)}`; all.id = id; line.setAttribute('aria-controls', id);
+  const $ = (q) => s.querySelector(q), line = (s.classList.add('js'), $('.line')), all = $('.all'), say = $('[role=status]'), id = `foot-tiny-${Math.random().toString(36).slice(2, 7)}`; all.id = id; line.setAttribute('aria-controls', id);
   $('.c').textContent = `Slow Morning © ${new Date().getFullYear()}`; $('.c').innerHTML = $('.c').textContent.replace(/ ©.*/, '<span class="y">$&</span>'); let n = 0; for (const g of all.children) for (const e of g.children) e.style.setProperty('--n', n++);
   const open = (o, inside) => { if (o) { s.classList.add('open'); fit(); } else s.classList.remove('open'); line.ariaExpanded = String(o); $('.see').ariaHidden = String(o); $('.shut').ariaHidden = String(!o); say.textContent = o ? 'Everything else, eight links' : 'Folded up'; if (o && inside) all.querySelector('a').focus({ preventScroll: true }); };
   /* The sheet is as tall as what is in it, once it is as wide as it will be. */

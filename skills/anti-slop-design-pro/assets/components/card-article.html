@@ -29,10 +29,11 @@ picture: one, wide
 .c-card-article .go:active{scale:.965;box-shadow:var(--dim-down)}.c-card-article .go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @container (max-width:30rem){.c-card-article .go{width:100%}}
 @media (prefers-reduced-motion:reduce){.c-card-article :is(article,.open,.open>div,.go,.keep){transition:none}}
+.c-card-article h3{min-width:0}
 </style>
 <section class="c-card-article"><article>
   <div class="see"><img src="pictures/place-4.webp" alt="Firs and hills standing out of thick morning fog"><button class="keep" type="button" aria-pressed="false" aria-label="Keep for later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4Z"/></svg></button></div>
-  <div class="w"><p class="meta"></p><h3><a href="#read/fog">The hour the valley is not there</a></h3>
+  <div class="w"><p class="meta"></p><h3><a href="https://example.com/read/fog">The hour the valley is not there</a></h3>
     <div class="open" id="card-article-t"><div><div class="line" aria-hidden="true"><i></i></div><div class="text" tabindex="0" role="region" aria-label="The article">
       <p>You set out in the dark because the fog keeps office hours. It comes up from the river at about four, fills the valley to the height of the church, and by nine it has gone back down again as if somebody had asked it to.</p>
       <p>The first half hour is only walking. You see your boots, the lamp, and a wall of grey that moves back one step for every step you take. The dogs in the farms bark at the sound of you and not at you.</p>
@@ -47,6 +48,7 @@ for (const [n, s] of [...document.querySelectorAll('.c-card-article')].entries()
   // The time is worked out from the words, at two hundred and twenty a minute.
   const words = text.textContent.trim().split(/\s+/).length, all = Math.max(1, Math.round(words / 220)), min = (m) => `${m} ${m === 1 ? 'minute' : 'minutes'}`; $('.meta').textContent = `Walking, ${words} words, ${min(all)}`;
   const read = () => { const at = Math.min(1, (text.scrollTop + 1) / Math.max(1, text.scrollHeight - text.clientHeight)); s.style.setProperty('--at', at.toFixed(3)); const left = Math.ceil((1 - at) * words / 220 * 60 / 10) * 10; say.textContent = at > .985 ? 'That was all of it' : `${left} seconds left`; };
+  $('h3 a').onclick = (e) => { e.preventDefault(); if (!card.classList.contains('on')) go.click(); };
   go.onclick = () => { const on = card.classList.toggle('on'); go.setAttribute('aria-expanded', on); go.textContent = on ? 'Close it' : 'Start reading here'; if (on) { read(); text.focus({ preventScroll: true }); } else say.textContent = text.scrollTop > 20 ? 'We keep your place' : ''; };
   text.addEventListener('scroll', () => { if (card.classList.contains('on')) read(); }, { passive: true }); text.onkeydown = (e) => { if (e.key === 'Escape') { go.click(); go.focus(); } };
   keep.onclick = () => { const on = keep.ariaPressed !== 'true'; keep.ariaPressed = String(on); keep.ariaLabel = on ? 'Kept. Take it out again' : 'Keep for later'; };

@@ -55,7 +55,7 @@ for (const s of document.querySelectorAll('.c-sec-time-tree')) {
   const BARK = .455; let D = 0, turn = 0, want = 0, r = 1, to = 1, on = false, held = false, last = 0, near = -1;
   const pt = (a, k) => { const q = BARK * D * k * form(a, k); return [D / 2 + Math.cos(a) * q, D / 2 + Math.sin(a) * q]; };
   const paint = () => {
-    const d = Math.min(2, devicePixelRatio || 1) * (D > 700 ? .85 : 1), c = cv.getContext('2d'); cv.width = cv.height = D * d; c.scale(d, d); c.lineJoin = 'round';
+    const d = Math.min(2, devicePixelRatio || 1), c = cv.getContext('2d'); cv.width = cv.height = D * d; c.scale(d, d); c.lineJoin = 'round';
     const ring = (k, wob = 0) => { c.beginPath(); for (let i = 0; i <= 180; i++) { const a = i / 180 * 6.28318, [x, y] = pt(a, k * (1 + wob * (rnd(i % 180) - .5))); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); };
     // bark: plates with deep gaps between them, then the thin dark line where it grew
     const bark = (k, deep, seed, f) => { c.beginPath(); for (let i = 0; i < 900; i++) { const a = i / 900 * 6.28318, e = Math.min(1, (900 - i) / 30), n = soft(i * f + seed) * e + soft(seed) * (1 - e), m = soft(i * .9 + seed * 3) * e, [x, y] = pt(a, k - deep * (n < .34 ? (.34 - n) * 2.6 : 0) + .008 * m); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.fill(); };

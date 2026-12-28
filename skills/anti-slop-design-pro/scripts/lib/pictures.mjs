@@ -10,7 +10,7 @@ const get = async (url, again = true) => { const r = await fetch(url, { headers:
 const q = encodeURIComponent;
 
 // Wikimedia only makes pictures in certain widths, and asks people to use those.
-const wiki = (url, w, has) => { const m = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/(.\/..)\/(.+)$/.exec(url || ''); return !m ? null : w >= has ? url : `${m[1]}/thumb/${m[2]}/${m[3]}/${w}px-${m[3]}`; };
+const wiki = (url, w, has) => { const m = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/commons)\/(.\/..)\/(.+)$/.exec((url || '').split('?')[0]); return !m ? null : w >= has ? m[0] : `${m[1]}/thumb/${m[2]}/${m[3]}/${w}px-${m[3]}`; };
 
 export const SOURCES = {
   photos: { say: 'photographs people gave away (StockSnap, Flickr, Wikimedia and others, through Openverse)', async find(words, n, o) {

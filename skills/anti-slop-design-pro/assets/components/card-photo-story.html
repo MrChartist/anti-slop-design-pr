@@ -24,6 +24,7 @@ picture: one, tall enough, with its subject in the upper half
 .c-card-photo-story .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @container (max-width:39.99rem){.c-card-photo-story .b{grid-template-columns:1fr;gap:16px}.c-card-photo-story .b p{font-size:1rem;line-height:1.4}.c-card-photo-story img{object-position:64% 40%}.c-card-photo-story .a{font-size:1.1875rem;padding-bottom:22px}.c-card-photo-story h2{padding-bottom:18px}}
 @media (prefers-reduced-motion:reduce){.c-card-photo-story *,.c-card-photo-story *::before,.c-card-photo-story *::after{transition:none!important}.c-card-photo-story img:not(.soft){scale:1.02;translate:none}}
+.c-card-photo-story:not(.js) .k{--p:2;--v:700}
 </style>
 <article class="c-card-photo-story" aria-label="How to see the northern lights"><div class="k" data-at="0"><img src="pictures/place-26.webp" alt="Green northern lights in a violet night sky over a rock and a still, half frozen lake in Iceland"><img class="soft" src="pictures/place-26.webp" alt="">
   <div class="t"><h2>Wait for the green</h2><p class="a">Northern lights need three things: a dark night, a clear sky and somebody willing to stand still.</p>
@@ -31,7 +32,7 @@ picture: one, tall enough, with its subject in the upper half
   <button type="button"><i><b></b></i><span>More</span></button><p class="vh" role="status"></p></div></article>
 <script type="module">
 for (const s of document.querySelectorAll('.c-card-photo-story')) {
-  const $ = (q) => s.querySelector(q), k = $('.k'), b = $('button'), t = $('.t'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let V = [200, 300, 500], p = 0, v = 0, to = 0, id = 0, last = 0, g = null, moved = false, back = false;
+  s.classList.add('js'); const $ = (q) => s.querySelector(q), k = $('.k'), b = $('button'), t = $('.t'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let V = [200, 300, 500], p = 0, v = 0, to = 0, id = 0, last = 0, g = null, moved = false, back = false;
   const h = (p) => { const i = Math.min(1, Math.floor(Math.max(0, p))); return V[i] + (V[i + 1] - V[i]) * (p - i); };
   const draw = () => { k.style.setProperty('--p', Math.max(0, p).toFixed(4)); k.style.setProperty('--v', h(p).toFixed(1)); k.style.setProperty('--d', (V[2] - h(p)).toFixed(1)); };
   const step = (n) => { let d = Math.min(.2, (n - last) / 1000); last = n; for (; d > 0; d -= .004) { v += ((to - p) * 150 - v * 21) * .004; p += v * .004; } if (Math.abs(to - p) < .001 && Math.abs(v) < .01) { p = to; v = 0; id = 0; } else id = requestAnimationFrame(step); draw(); };

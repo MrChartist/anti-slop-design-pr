@@ -36,6 +36,8 @@ picture: a table seen from above, with room for the slip
 /* On paper only the slip is left, black on white, without its table. */
 @media print{.c-shop-slip{background:none;overflow:visible;color:#000}.c-shop-slip>img,.c-shop-slip .pane{display:none}.c-shop-slip .in{display:block;padding:0}.c-shop-slip .paper{width:88mm;margin:0 auto;filter:none;break-inside:avoid}.c-shop-slip .code{height:36px;margin-top:16px;break-after:avoid}.c-shop-slip .no{break-before:avoid}.c-shop-slip .slip{-webkit-mask:none;mask:none;background:none;padding:0}
 :root:has(.c-shop-slip[data-print]) body :not(:has(.c-shop-slip[data-print]),.c-shop-slip[data-print],.c-shop-slip[data-print] *){display:none!important}:root:has(.c-shop-slip[data-print]) :has(.c-shop-slip[data-print]){margin:0;padding:0;min-height:0}}
+/* The slip comes out printed, not empty and then full. */
+@media (scripting:enabled){.c-shop-slip:not(.on) :is(.slip,.pane){visibility:hidden}}
 </style>
 <section class="c-shop-slip" aria-labelledby="shop-slip-h"><img src="pictures/work-3.webp" alt="A pale wooden desk from above with a laptop, a tablet and a phone at one side">
   <div class="in"><div class="paper"><div class="slip"><h2 id="shop-slip-h">Paper and desk</h2><p class="date"></p><ul class="got"></ul><dl></dl><p class="sum"><span></span><b></b></p>
@@ -69,6 +71,6 @@ for (const s of document.querySelectorAll('.c-shop-slip')) {
   $('.do').onclick = () => { const sel = gone(pick); if (!sel) return; pick.forEach((n, i) => { back[i] += n; }); s.dispatchEvent(new CustomEvent('giveback', { bubbles: true, detail: { sum: sel, things: GOT.flatMap((g, i) => pick[i] ? [[g[0], pick[i]]] : []) } })); to('', `${money(sel)} is on its way to your card. Show the code at any post counter.`, '.send'); };
   $('.mail').onsubmit = (e) => { e.preventDefault(); const m = $('#shop-slip-m'), v = m.value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { $('.pane .s').textContent = v ? 'That address is missing a piece. Is there an @ and a dot?' : 'Which address should it go to?'; m.setAttribute('aria-invalid', 'true'); m.focus(); return; } m.removeAttribute('aria-invalid'); to('', `Sent to ${v}. A sample: nothing really left.`, '.send'); };
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode) { e.stopPropagation(); to('', '', mode === 'give' ? '.give' : '.send'); } });
-  $('.print').onclick = () => { s.dataset.print = ''; const done = () => { delete s.dataset.print; }; addEventListener('afterprint', done, { once: true }); print(); }; draw();
+  $('.print').onclick = () => { s.dataset.print = ''; const done = () => { delete s.dataset.print; }; addEventListener('afterprint', done, { once: true }); print(); }; draw(); s.classList.add('on');
 }
 </script>

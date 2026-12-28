@@ -34,17 +34,20 @@ function breakage() {
   // A box with a fixed height cuts what no longer fits, though the lines themselves are whole.
   for (const e of leaf) { const b = e.getBoundingClientRect(); let k = 0; for (const p of ancestors(e)) { if (++k > 4) break; const s = getComputedStyle(p); if (/auto|scroll/.test(s.overflowY)) break; if (!/hidden|clip/.test(s.overflowY)) continue; const q = p.getBoundingClientRect(); if (q.height > 30 && b.bottom > q.bottom + 8 && b.left < q.right && b.right > q.left && !cut.includes(e) && !p.querySelector('[aria-expanded=false]')) cut.push(e); break; } }
   if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name).join('; ')}`);
-  const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
+  const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0 && [...e.childNodes].some((n) => { if (n.nodeType !== 3 || !n.textContent.trim()) return false; const r = document.createRange(), q = e.getBoundingClientRect(); r.selectNodeContents(n); return [...r.getClientRects()].some((b) => b.right > q.right + 2 || b.left < q.left - 2); }));
   if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name).join('; ')}`);
   // Large letters sit in a much taller box than their ink. Two boxes may overlap by a line while the words are far apart, so measure the ink.
   const pen = document.createElement('canvas').getContext('2d'), ink = (e, n, b) => { const c = getComputedStyle(e), z = parseFloat(c.fontSize); if (z < 30) return b; pen.font = `${c.fontStyle} ${c.fontWeight} ${z}px ${c.fontFamily}`; const m = pen.measureText(c.textTransform === 'uppercase' ? n.data.toUpperCase() : n.data), up = Math.max(0, m.fontBoundingBoxAscent - m.actualBoundingBoxAscent), down = Math.max(0, m.fontBoundingBoxDescent - m.actualBoundingBoxDescent); return up + down < b.height * 0.8 ? { left: b.left, right: b.right, top: b.top + up, bottom: b.bottom - down } : b; };
   const rects = leaf.slice(0, 900).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, ink(e, n, b))]); })).filter(([, r]) => r.width > 4 && r.height > 4);
+  // The back of a turned card is there and is not seen, and two layers of one word are one word.
+  const away = (e) => { let back = false; for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.backfaceVisibility === 'hidden') { let q = new DOMMatrix(); for (let u = p; u && u !== document.body; u = u.parentElement) { const v = getComputedStyle(u); if (v.transform !== 'none') q = new DOMMatrix(v.transform).multiply(q); if (u !== p && v.transformStyle !== 'preserve-3d') break; } if (q.m33 < 0) back = true; } } return back; };
+  const clear = (e) => /(?:rgba\([^)]*, 0\)|transparent)/.test(getComputedStyle(e).webkitTextFillColor), words = (e) => e.textContent.trim().toLowerCase(), hid = new Map(); const gone = (e) => { if (!hid.has(e)) hid.set(e, clear(e) && getComputedStyle(e).backgroundClip !== 'text' || away(e)); return hid.get(e); };
   const over = [];
   for (let i = 0; i < rects.length && over.length < 6; i++) for (let j = i + 1; j < rects.length; j++) {
-    const [a, p] = rects[i], [b, q] = rects[j]; if (a === b || a.contains(b) || b.contains(a)) continue;
+    const [a, p] = rects[i], [b, q] = rects[j]; if (a === b || a.contains(b) || b.contains(a) || words(a) === words(b)) continue;
     if ([a, b].some((e) => { for (let n = e; n; n = n.parentElement) if (/fixed|sticky/.test(getComputedStyle(n).position)) return true; return false; })) continue;
     const x = Math.min(p.right, q.right) - Math.max(p.left, q.left), y = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
-    if (x > 6 && y > Math.min(p.height, q.height) * 0.45) { over.push(`${name(a)} over ${name(b)}`); break; }
+    if (x > 6 && y > Math.min(p.height, q.height) * 0.45 && !gone(a) && !gone(b)) { over.push(`${name(a)} over ${name(b)}`); break; }
   }
   if (over.length) out.push(`words on top of words: ${over.slice(0, 3).join('; ')}`);
   return out;

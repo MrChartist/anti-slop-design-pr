@@ -10,10 +10,10 @@ picture: your own, with a calm sky; one is enough, the light is laid over it
 <style>
 .c-nav-days{container-type:inline-size;position:relative;isolation:isolate;height:39rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body);--pad:clamp(16px,3cqi,32px)}
 .c-nav-days .view,.c-nav-days .view>*{position:absolute;inset:0}.c-nav-days .view{z-index:-1}
-.c-nav-days img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:var(--f);transition:filter .9s}
+.c-nav-days img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scaleX(-1);filter:var(--f);transition:filter .9s}
 .c-nav-days .tint{background:var(--t);mix-blend-mode:multiply;transition:background-color .9s}
 .c-nav-days .sun{inset:0 auto auto 0!important;width:100%;height:100%;translate:calc(var(--sx)*1%) calc(var(--sy)*1%);opacity:var(--so);mix-blend-mode:overlay;transition:translate .9s var(--ease-move),opacity .9s}
-.c-nav-days .sun::before{content:"";position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;scale:var(--ss);transition:scale .9s var(--ease-move);background:radial-gradient(closest-side,#fff 38%,rgb(255 255 255/.5) 42%,rgb(255 255 255/.16) 62%,#0000)}
+.c-nav-days .sun::before{content:"";position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;scale:var(--ss);transition:scale .9s var(--ease-move);background:radial-gradient(closest-side,#fff,rgb(255 255 255/.62) 22%,rgb(255 255 255/.24) 52%,#0000)}
 .c-nav-days .shade{background:linear-gradient(100deg,rgb(0 0 0/.5),rgb(0 0 0/.16) 46%,#0000 66%);opacity:var(--sh);transition:opacity .9s}
 /* the hour of the first thing that day decides the light */
 .c-nav-days{--f:brightness(.9) saturate(1.1);--t:oklch(from var(--accent) .82 .09 55);--sx:62;--sy:62;--so:.8;--ss:1.2;--sh:1}

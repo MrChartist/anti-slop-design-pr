@@ -23,6 +23,8 @@ picture: your own, one a chapter, with a calm lower half
 .c-way-section-melt .next{position:absolute;right:clamp(18px,3.4cqi,38px);bottom:34px;display:grid;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:50%;color:var(--glass-ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);cursor:pointer}.c-way-section-melt .next svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .4s var(--spring)}.c-way-section-melt.end .next svg{rotate:180deg}
 .c-way-section-melt .next:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.c-way-section-melt .next svg{transition:none}}
+/* The ring lies over the pictures, where an outline of the page itself would be painted under them. */
+.c-way-section-melt:has(.page:focus-visible)::after{content:"";position:absolute;inset:6px;z-index:2;border:3px solid #fff;border-radius:calc(var(--r-l) - 6px);corner-shape:var(--corner);pointer-events:none}
 </style>
 <div class="c-way-section-melt"><div class="page" tabindex="0" role="region" aria-label="One hillside, four seasons"></div>
   <div class="melt" aria-hidden="true"><span></span><span></span></div>

@@ -3,52 +3,55 @@ id: btn-seats
 title: A buy button that knows how many seats are left and tells you yours
 use: selling the last few of anything counted: seats, tables, places on a boat
 not: things you have plenty of; a count that is not true is worse than none
-motion: the seat you get lights up, 380ms; the button works for a moment, then its words change to your seat number
+motion: the seat you get lights up, 500ms; the button works for a moment, then its words change to your seat number
 keys: Enter takes a seat, and again takes the next one beside it; the second button gives all back
-picture: a still from the film; it is the only lamp in the room
+picture: rows of seats in the dark; the free ones are the photograph itself, lit red, and yours in lamplight
 -->
 <style>
-.c-btn-seats{--room:oklch(from var(--accent) .13 .02 285);--lamp:oklch(from var(--accent) .86 .13 80);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:end;gap:18px;min-height:27rem;padding:0 clamp(16px,4%,40px) clamp(18px,3%,28px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:var(--room);font-family:var(--font-body)}
-.c-btn-seats .film{position:absolute;left:50%;top:0;z-index:-1;width:112cqi;height:13.5rem;translate:-50% 0;border-radius:0 0 50% 50%/0 0 14px 14px;overflow:hidden}
-.c-btn-seats img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.c-btn-seats>.glow{left:50%;top:-2rem;z-index:-2;height:26rem;width:120cqi;translate:-50% 0;filter:blur(56px) saturate(1.3) brightness(.8);opacity:.75;-webkit-mask:linear-gradient(#000 40%,#0000);mask:linear-gradient(#000 40%,#0000)}
-.c-btn-seats .film::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,rgb(0 0 0/.66))}
-.c-btn-seats h2{position:absolute;z-index:1;left:0;right:0;bottom:22px;margin:0;text-align:center;font:var(--display-weight) clamp(1.75rem,4.6cqi,3rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
-.c-btn-seats .hall{display:grid;gap:9px;justify-items:center;perspective:700px;padding-top:15.5rem}
-.c-btn-seats .hall div{display:flex;gap:clamp(4px,.9cqi,9px)}
-/* A seat back, lit from the screen in front. */
-.c-btn-seats .hall i{width:clamp(20px,4.4cqi,40px);height:clamp(19px,2.8cqi,26px);border-radius:8px 8px 4px 4px;background:linear-gradient(rgb(255 255 255/.2),rgb(255 255 255/.05) 40%),oklch(from var(--room) .2 .03 h);box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 5px 6px -2px rgb(0 0 0/.6);transition:background-color .3s,translate .38s var(--spring)}
-.c-btn-seats .hall .free{background-color:oklch(from var(--accent) .56 .19 25)}
-.c-btn-seats .hall .mine{background-color:var(--lamp);box-shadow:inset 0 1px 0 #fff,0 0 26px oklch(from var(--lamp) l c h/.6);translate:0 -3px}
+.c-btn-seats{--room:#000;--lamp:oklch(from var(--accent) .87 .12 82);--free:oklch(from var(--accent) .64 .24 26);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:var(--room);font-family:var(--font-body)}
+.c-btn-seats .in{display:grid;justify-items:center;align-content:end;min-height:max(35rem,64cqi);padding:0 clamp(16px,3cqi,40px) clamp(14px,2cqi,24px)}
+.c-btn-seats .hall{position:absolute;z-index:-1;left:50%;top:0;width:max(100cqi,37rem);aspect-ratio:3/2;translate:-50% 0}
+.c-btn-seats .hall svg{display:block;width:100%;height:100%}
+.c-btn-seats .hall::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 62%,rgb(0 0 0/.72) 84%,#000)}
+.c-btn-seats h2{position:absolute;left:0;right:0;top:clamp(30px,4.6cqi,64px);margin:0;padding:0 20px;text-align:center;text-wrap:balance;font:var(--display-weight) clamp(2.1rem,6.2cqi,5.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+/* One seat: the same photograph, brighter, with a coloured light on it. */
+.c-btn-seats .s{isolation:isolate;transition:opacity .5s var(--ease-out)}
+.c-btn-seats .s image{filter:url(#btn-seats-lit)}
+.c-btn-seats .s rect{mix-blend-mode:multiply;fill:var(--free);transition:fill .5s var(--ease-out)}
+.c-btn-seats .s.mine image{filter:url(#btn-seats-warm)}.c-btn-seats .s.mine rect{fill:oklch(from var(--accent) .87 .13 72)}
 .c-btn-seats button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.c-btn-seats .buy{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;width:min(34rem,100%);min-height:92px;padding:0 30px 0 32px;border-radius:min(var(--radius-control),30px);corner-shape:var(--corner);color:#000;background:linear-gradient(rgb(255 255 255/.55),#0000 55%,rgb(0 0 0/.08)),var(--lamp);box-shadow:inset 0 1.5px 1px rgb(255 255 255/.8),inset 0 -3px 5px rgb(0 0 0/.18),0 22px 40px -16px #000;transition:scale .38s var(--spring),box-shadow .2s,opacity .3s}
-.c-btn-seats .buy b{display:block;font:var(--display-weight) clamp(1.375rem,3.6cqi,1.875rem)/1.1 var(--font-display);letter-spacing:-.03em}
-.c-btn-seats .buy small{display:block;margin-top:4px;font-weight:600;font-size:.9375rem}
-.c-btn-seats .buy .price{font:var(--display-weight) clamp(1.875rem,5cqi,2.625rem)/1 var(--font-display);letter-spacing:-.04em}
-.c-btn-seats .buy:active{scale:.97;box-shadow:var(--dim-down)}
+.c-btn-seats .buy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:min(32rem,100%);min-height:88px;padding:12px 32px;border-radius:min(var(--radius-control),44px);corner-shape:var(--corner);color:#000;background:linear-gradient(rgb(255 255 255/.5),#0000 60%),var(--lamp);box-shadow:inset 0 1px 1px rgb(255 255 255/.8),inset 0 -2px 4px rgb(0 0 0/.12),0 24px 50px -18px #000;transition:scale .38s var(--spring),opacity .3s}
+.c-btn-seats .buy b{display:block;font:var(--display-weight) clamp(1.375rem,2.8cqi,1.75rem)/1.1 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.c-btn-seats .buy small{display:block;margin-top:4px;font-weight:600;font-size:1rem;line-height:1.25}
+.c-btn-seats .price{font:var(--display-weight) clamp(2rem,4cqi,2.75rem)/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c-btn-seats .buy:active{scale:.97}
 .c-btn-seats .buy[data-busy] :is(b,small,.price){opacity:.55}
-.c-btn-seats .buy[aria-disabled=true]{color:#fff;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);cursor:default;scale:1}
-.c-btn-seats .back{min-height:44px;padding:0 18px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.c-btn-seats .foot{display:grid;place-items:center;min-height:44px}.c-btn-seats .foot p{margin:0;font-weight:500;font-size:.9375rem;text-align:center;text-wrap:balance;color:rgb(255 255 255/.8)}
+.c-btn-seats .buy[aria-disabled=true]{color:#fff;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:default;scale:1}
+.c-btn-seats .back{min-height:44px;padding:0 18px;display:grid;place-items:center;font-weight:600;border-radius:min(var(--radius-control),99px)}
+.c-btn-seats .foot{display:grid;place-items:center;min-height:44px;margin-top:10px;font-size:1rem}.c-btn-seats .foot p{margin:0;font-weight:500;line-height:1.4;text-align:center;text-wrap:balance;color:rgb(255 255 255/.8)}
 .c-btn-seats [hidden]{display:none}
-.c-btn-seats :is(.buy,.back):focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:min(var(--radius-control),30px)}
+.c-btn-seats :is(.buy,.back):focus-visible{outline:3px solid #fff;outline-offset:4px}.c-btn-seats .back:focus-visible{outline-offset:-3px}
 .c-btn-seats .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-@media (hover:hover){.c-btn-seats .buy:hover:not(:active,[aria-disabled=true]){scale:1.015}}
-@media (forced-colors:active){.c-btn-seats .buy{border:2px solid ButtonText}.c-btn-seats .hall .mine{background:Highlight;forced-color-adjust:none}}
+@media (hover:hover){.c-btn-seats .buy:hover:not(:active,[aria-disabled=true]){scale:1.015}.c-btn-seats .back:hover{background:rgb(255 255 255/.12)}}
+@container (max-width:40rem){.c-btn-seats .in{min-height:33rem}.c-btn-seats .hall{top:1.5rem}.c-btn-seats .buy{padding:12px 26px;border-radius:min(var(--radius-control),32px)}}
+@media (forced-colors:active){.c-btn-seats .buy{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-seats *{transition:none!important}}
 </style>
-<section class="c-btn-seats" aria-labelledby="btn-seats-h">
-  <img class="glow" src="pictures/place-26.webp" alt=""><div class="film"><img src="pictures/place-26.webp" alt="A still: green northern lights over black rocks and still water"><h2 id="btn-seats-h">North, tonight at nine</h2></div>
-  <div class="hall" aria-hidden="true"></div>
+<section class="c-btn-seats" aria-labelledby="btn-seats-h"><div class="in">
+  <div class="hall" aria-hidden="true"><svg viewBox="0 0 1920 1280"><defs><filter id="btn-seats-lit" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1.3" exponent=".66"/><feFuncG type="gamma" amplitude="1.3" exponent=".66"/><feFuncB type="gamma" amplitude="1.3" exponent=".66"/></feComponentTransfer></filter><filter id="btn-seats-warm" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1.75" exponent=".72"/><feFuncG type="gamma" amplitude="1.75" exponent=".72"/><feFuncB type="gamma" amplitude="1.75" exponent=".72"/></feComponentTransfer></filter></defs><image href="pictures/seats.webp" width="1920" height="1280"/></svg></div>
+  <h2 id="btn-seats-h">North, tonight at nine</h2>
   <button class="buy" type="button"><span><b></b><small></small></span><span class="price"></span></button>
-  <div class="foot"><p>The red seats are free. You pay when you sit down.</p><button class="back" type="button" hidden>Give it back</button></div><p class="sr" role="status"></p>
-</section>
+  <div class="foot"><p>The red seats are free.</p><button class="back" type="button" hidden>Give it back</button></div><p class="sr" role="status"></p>
+</div></section>
 <script type="module">
-// The hall as your box office sends it: . is taken, o is free. Best first is nearest the middle.
-const HALL = ['..........', '......oo..', '..o...ooo.'], PRICE = 9;
+// The free seats as your box office sends them: a name, its row and number, and where it is in the photograph.
+const PRICE = 9, FREE = { A7: 'M290 454Q540 420 775 452L773 500 779 577 700 580 566 591 424 587 281 576Z', A8: 'M860 456Q1100 424 1343 456L1343 500 1349 583Q1220 586 1149 597L1069 594Q960 579 853 576Z', B7: 'M566 598Q820 568 1069 603L1068 640 1072 741 1012 747 913 737Q740 719 650 720L557 723Z', B8: 'M1149 604Q1400 576 1657 606L1657 660 1664 747 1541 750Q1410 734 1270 734L1140 738Z', C7: 'M384 742Q650 712 913 746L913 800 919 926 760 927 602 942 470 942 370 932 378 870Z', C8: 'M1013 754Q1278 726 1541 758L1543 800 1549 930 1420 934 1296 944 1164 942 1000 927 1007 870Z' };
+let ids = 0;
 for (const s of document.querySelectorAll('.c-btn-seats')) {
-  const $ = (q) => s.querySelector(q), buy = $('.buy'), back = $('.back'), say = $('.sr'), seats = []; let mine = [], busy;
-  HALL.forEach((row, r) => { const d = document.createElement('div'); d.style.scale = .88 + r * .06; [...row].forEach((c, n) => { const i = document.createElement('i'); d.append(i); if (c === 'o') { i.className = 'free'; seats.push({ el: i, name: `${'ABC'[r]}${n + 1}`, r, n, far: Math.abs(n - 4.5) - r * .1 }); } }); $('.hall').append(d); });
+  const $ = (q) => s.querySelector(q), buy = $('.buy'), back = $('.back'), say = $('.sr'), svg = $('svg'), id = `btn-seats-${++ids}`, pic = $('image').getAttribute('href'); let mine = [], busy;
+  svg.insertAdjacentHTML('beforeend', Object.entries(FREE).map(([n, d]) => `<clipPath id="${id}${n}"><path d="${d}"/></clipPath><g class="s free" data-n="${n}" clip-path="url(#${id}${n})"><image href="${pic}" width="1920" height="1280"/><rect width="1920" height="1280"/></g>`).join(''));
+  // Best first is nearest the middle, and nearer the screen.
+  const seats = [...s.querySelectorAll('.s')].map((el) => { const name = el.dataset.n, r = name.charCodeAt(0) - 65, n = +name.slice(1); return { el, name, r, n, far: Math.abs(n - 7) - r * .1 }; });
   const free = () => seats.filter((x) => !mine.includes(x)), list = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
   const show = () => { const n = free().length, left = n ? `${n} ${n === 1 ? 'seat' : 'seats'} left` : 'That was the last one'; delete buy.dataset.busy;
     $('b').textContent = mine.length ? `${list(mine.map((x) => x.name))} ${mine.length > 1 ? 'are' : 'is'} yours` : 'Take a seat'; $('small').textContent = mine.length && n ? `One more? ${left}` : left; $('.price').textContent = `€${(mine.length || 1) * PRICE}`; buy.ariaDisabled = String(!n);

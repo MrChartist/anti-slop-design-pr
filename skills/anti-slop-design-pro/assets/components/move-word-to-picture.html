@@ -27,6 +27,7 @@ picture: place-10.webp; say in the script where its upright thing stands (AT)
 .c-move-word-to-picture .then>*{opacity:0;transform:translateY(22px)}.c-move-word-to-picture.open .then>*{opacity:1;transform:none;transition:opacity .5s .32s,transform .7s .32s var(--ease-out)}.c-move-word-to-picture.open .then>p{transition-delay:.42s}
 .c-move-word-to-picture .orb{position:absolute;z-index:4;right:clamp(14px,2.4cqi,26px);top:clamp(14px,2.4cqi,26px);opacity:0;visibility:hidden}.c-move-word-to-picture.open .orb{opacity:1;visibility:visible;transition:opacity .3s .4s,scale .35s var(--spring)}.c-move-word-to-picture .orb:focus-visible{outline-color:#fff}
 @container (max-width:40rem){.c-move-word-to-picture h2{top:41%;font-size:53cqi}.c-move-word-to-picture .first{display:grid;justify-items:start}}
+@media (scripting:none){.c-move-word-to-picture .photo,.c-move-word-to-picture .then{visibility:visible}.c-move-word-to-picture .photo{--o:1}.c-move-word-to-picture .then>*{opacity:1;transform:none}.c-move-word-to-picture :is(.first,h2,.grab){display:none}}
 @media (prefers-reduced-motion:reduce){.c-move-word-to-picture *{transition:none!important}}
 </style>
 <section class="c-move-word-to-picture" aria-label="Fall, a walk to the water">

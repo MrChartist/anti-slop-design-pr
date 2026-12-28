@@ -12,7 +12,7 @@ keys: Tab goes from tool to tool, arrows inside alignment and colour; the size c
 /* The wall, with the light of a window on it, and the board on its cord */
 .c-tools .wall{position:relative;display:grid;place-items:center;min-height:clamp(20rem,46cqi,30rem);padding:clamp(64px,9cqi,96px) clamp(18px,7cqi,84px) clamp(28px,5cqi,56px);background:linear-gradient(112deg,#0000 22%,color-mix(in oklab,var(--surface),#fff 24%) 24.500% 39%,#0000 41.500% 43%,color-mix(in oklab,var(--surface),#fff 24%) 45.500% 59%,#0000 62%),color-mix(in oklab,var(--surface),var(--ink) 11%)}
 .c-tools .hang{position:relative;width:100%;max-width:44rem;transform-origin:50% -58px}
-.c-tools .hang>svg{position:absolute;left:50%;bottom:calc(100% - 9px);width:56%;height:67px;translate:-50% 0;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2}
+.c-tools .hang>svg{position:absolute;left:50%;bottom:calc(100% - 9px);width:56%;height:67px;translate:-50% 0;overflow:visible;fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .c-tools .sign{--b:var(--color-1,var(--field));--i:var(--color-1-ink,var(--field-ink));display:grid;align-content:center;min-height:clamp(11rem,26cqi,16rem);padding:clamp(20px,4cqi,44px);border-radius:var(--r-s);background:linear-gradient(rgb(255 255 255/.16),#0000 40%,rgb(0 0 0/.06)),var(--b);color:var(--i);box-shadow:inset 0 1px 1px rgb(255 255 255/.5),inset 0 -2px 2px rgb(0 0 0/.18),inset 0 0 0 9px var(--b),inset 0 0 0 10.500px color-mix(in oklab,var(--i) 62%,var(--b)),0 2px 3px rgb(0 0 0/.24),0 26px 34px -14px rgb(0 0 0/.46);overflow:clip}
 .c-tools .c2{--b:var(--color-2,var(--accent));--i:var(--color-2-ink,var(--accent-ink))}.c-tools .c3{--b:var(--color-3,var(--surface));--i:var(--color-3-ink,var(--ink))}.c-tools .c4{--b:var(--ink);--i:var(--ground)}
 .c-tools .c1{--b:var(--color-1,var(--field));--i:var(--color-1-ink,var(--field-ink))}
@@ -48,6 +48,8 @@ keys: Tab goes from tool to tool, arrows inside alignment and colour; the size c
 @media (hover:hover){.c-tools :is(button,label):not([aria-pressed=true],[aria-disabled=true],.dot,.apart,:has(:checked)):hover{background:color-mix(in oklab,var(--ink) 9%,transparent)}.c-tools .apart:not([aria-disabled=true]):hover{box-shadow:var(--soft-over)}}
 @media (forced-colors:active){.c-tools :is([aria-pressed=true],label:has(:checked)){outline:2px solid Highlight}.c-tools :is(.tray,.apart){border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-tools *,.c-tools ::before{transition:none!important}}
+/* On a painted board the lettering is white or black by how deep the paint is. */
+.c-tools .c1{--i:oklch(from var(--color-1,var(--field)) clamp(0,(.68 - l)*1000,1) 0 0)}
 </style>
 <div class="c-tools"><div class="all">
   <div class="wall"><div class="hang"><svg viewBox="0 0 200 67" preserveAspectRatio="none" aria-hidden="true"><path d="M2 67 100 3l98 64" vector-effect="non-scaling-stroke"/></svg><div class="sign c1" style="--size:64"><p contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="What the sign says" spellcheck="false">Alphonso, ₹120 a kilo</p></div></div></div>

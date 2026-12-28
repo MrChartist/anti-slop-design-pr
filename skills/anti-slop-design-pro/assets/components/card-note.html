@@ -31,6 +31,7 @@ keys: Ctrl or Command with Enter keeps it; Tab to the pin and the colours, arrow
 @container (max-width:29.99rem){.c-card-note .n{padding:16px}.c-card-note .w{padding:22px 18px 18px}.c-card-note .c{width:36px}.c-card-note .keep{padding:0 18px}.c-card-note .w .r{gap:4px}}
 @media (forced-colors:active){.c-card-note :is(.n,button){border:1px solid ButtonText}.c-card-note .c::after{forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-card-note :is(.n,.b,.pin,.pin svg,.keep,.c::after){transition:none}.c-card-note .n.in{animation:none}}
+.c-card-note textarea:focus-visible{outline:2px solid var(--k);outline-offset:3px;border-radius:6px}.c-card-note .w .r{flex-wrap:wrap}
 </style>
 <section class="c-card-note" aria-label="Notes for the cabin"><div class="s"><div class="b">
   <div class="n w"><textarea rows="1" maxlength="240" aria-label="A new note" placeholder="Write it down before the boat leaves"></textarea><div class="r"><fieldset><legend>Colour</legend></fieldset><button class="pin" type="button" aria-pressed="false" aria-label="Pin it"></button><button class="keep" type="button" disabled>Keep it</button></div></div>

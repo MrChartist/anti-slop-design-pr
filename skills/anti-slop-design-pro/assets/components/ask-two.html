@@ -11,7 +11,7 @@ picture: one for each door, upright, with somebody or something to stand for it
 .c-ask-two{--gap:clamp(8px,1.4cqi,14px);container-type:inline-size;font-family:var(--font-body)}
 .c-ask-two h2{margin:0;font:var(--display-weight) clamp(2rem,5.6cqi,3.6rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;margin-bottom:clamp(18px,3cqi,32px)}
 .c-ask-two .doors{display:flex;gap:var(--gap);height:clamp(28rem,54cqi,36rem)}
-.c-ask-two .door{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;min-height:0;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;transition:flex-grow .46s var(--ease-move)}
+.c-ask-two .door{position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;min-height:0;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;transition:flex-grow .34s var(--ease-out)}
 .c-ask-two .open{flex-grow:2.6}
 .c-ask-two .door>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:var(--p,50% 50%);transition:scale .9s var(--ease-out)}.c-ask-two .open>img{scale:1.04}
 .c-ask-two .door::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 26%,rgb(0 0 0/.62))}
@@ -21,7 +21,7 @@ picture: one for each door, upright, with somebody or something to stand for it
 .c-ask-two .who:focus-visible{outline:3px solid #fff;outline-offset:-10px;border-radius:var(--r-l);corner-shape:var(--corner)}
 .c-ask-two .open .who{opacity:0;pointer-events:none;transition-delay:0s}.c-ask-two .open .who:focus-visible{opacity:1;color:#0000;text-shadow:none}
 .c-ask-two .in{position:absolute;inset:auto clamp(12px,2.2cqi,24px) clamp(12px,2.2cqi,24px);max-width:30rem;display:grid;gap:14px;justify-items:start;padding:clamp(20px,3cqi,30px);border-radius:var(--r-m);corner-shape:var(--corner);background:var(--glass);color:var(--glass-ink);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:opacity .26s .16s,translate .4s .12s var(--ease-out),visibility .3s}
-.c-ask-two .door:not(.open) .in{opacity:0;visibility:hidden;translate:0 26px;transition-delay:0s}
+.c-ask-two.js .door:not(.open) .in{opacity:0;visibility:hidden;translate:0 26px;transition-delay:0s}
 .c-ask-two .in b{margin:0;font:var(--display-weight) clamp(1.6rem,3.6cqi,2.25rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-ask-two .in p{margin:0;max-width:40ch;font-weight:500}
 .c-ask-two .open .in{transition:opacity .26s .16s,translate .4s .12s var(--ease-out)}
 .c-ask-two .go{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:linear-gradient(#fff,rgb(255 255 255/.9));color:#000;box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 34px -10px rgb(0 0 0/.5)}
@@ -29,6 +29,7 @@ picture: one for each door, upright, with somebody or something to stand for it
 @media (hover:hover){.c-ask-two .door:not(.open):hover>img{scale:1.03}}
 @container (max-width:44rem){.c-ask-two .doors{flex-direction:column;height:42rem}.c-ask-two .open{flex-grow:3.4}}
 @media (prefers-reduced-motion:reduce){.c-ask-two :is(.door,.door>img,.who,.who i,.in,.go){transition:none}}
+.c-ask-two:not(.js) .who{align-content:start;padding-right:90px}
 </style>
 <section class="c-ask-two" aria-labelledby="ask-two-h"><h2 id="ask-two-h">Which one are you today?</h2>
   <div class="doors">
@@ -40,7 +41,7 @@ picture: one for each door, upright, with somebody or something to stand for it
 </section>
 <script type="module">
 for (const s of document.querySelectorAll('.c-ask-two')) {
-  const doors = [...s.querySelectorAll('.door')], who = doors.map((d) => d.querySelector('.who'));
+  s.classList.add('js'); const doors = [...s.querySelectorAll('.door')], who = doors.map((d) => d.querySelector('.who'));
   const open = (i) => doors.forEach((d, k) => { d.classList.toggle('open', k === i); who[k].setAttribute('aria-expanded', k === i); });
   who.forEach((b, i) => { b.onclick = () => open(i); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d && who[i + d]) { e.preventDefault(); who[i + d].focus(); open(i + d); } }; });
 }

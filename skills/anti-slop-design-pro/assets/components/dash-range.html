@@ -49,6 +49,9 @@ keys: Tab to an end of the window, arrows move it a day, Page Up and Down a week
 @container (max-width:46rem){.c-dash-range .quick,.c-dash-range .dates{width:100%}.c-dash-range .quick label{padding:0 2px;font-size:.8125rem}.c-dash-range .dates input{flex:1 1 0;width:0;padding:0 10px}.c-dash-range .dates input::-webkit-calendar-picker-indicator{margin:0}.c-dash-range .plot{margin-top:58px}.c-dash-range .wrap{margin-left:0}}
 @media (forced-colors:active){.c-dash-range .plot path{stroke:Highlight}.c-dash-range .plot .old{stroke:CanvasText}.c-dash-range :is(.who i,.days i,.kinds li::before){forced-color-adjust:none}}
 @media (prefers-reduced-motion:reduce){.c-dash-range *,.c-dash-range ::before{transition:none!important}}
+.c-dash-range .quick{min-width:0}.c-dash-range .quick label{min-width:0;overflow-wrap:anywhere}
+.c-dash-range :is(.dates input,select){font-size:max(16px,var(--text-1))}
+.c-dash-range .bar{grid-template-columns:minmax(0,1fr)}.c-dash-range .dates{min-width:0;flex-wrap:wrap}
 </style>
 <section class="c-dash-range" aria-label="Visitors of the museum">
   <div class="bar"><div class="pick"><fieldset class="quick"><legend class="off">Days</legend><label>7 days<input type="radio" name="dash-range-q" value="7"></label><label>30 days<input type="radio" name="dash-range-q" value="30" checked></label><label>90 days<input type="radio" name="dash-range-q" value="90"></label><label>May<input type="radio" name="dash-range-q" value="may"></label><label>Year<input type="radio" name="dash-range-q" value="365"></label></fieldset>

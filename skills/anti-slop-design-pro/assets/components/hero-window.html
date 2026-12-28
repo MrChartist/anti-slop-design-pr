@@ -29,7 +29,7 @@ picture: place-4.webp, or any wide landscape; it is mirrored so it never ends
 .c-window .sill p{margin:0;font-size:1.0625rem}.c-window .sill b{display:block;font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
 .c-window :is(.sill button,.sill a){all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:56px;padding:0 24px;border-radius:99px;font-weight:600;cursor:pointer;transition:scale .35s var(--spring);background:rgb(255 255 255/.14);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.34)}
 .c-window .sill a{background:linear-gradient(#fff,#efe9e2);color:#2c140e;box-shadow:inset 0 -2px 4px rgb(0 0 0/.12),0 10px 22px -8px rgb(0 0 0/.6)}.c-window .sill :active{scale:.96}
-.c-window :is(button,a,.bar):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-window .bar:focus-visible{outline-offset:-4px;border-radius:12px}
+.c-window :is(button,a,.bar):focus-visible{outline:3px solid #fff;outline-offset:3px}.c-window .bar:focus-visible{outline-color:transparent}.c-window .bar:focus-visible i{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #2c140e}
 .c-window.still :is(.far,.near){animation-play-state:paused}
 @keyframes c-window-go{to{transform:translateX(-50%)}}@keyframes c-window-by{to{transform:translateX(-50%)}}
 @container (max-width:44rem){.c-window .sill{grid-template-columns:1fr 1fr;padding-top:38px}.c-window .sill p{grid-column:1/-1}.c-window .glass{border-radius:60px;box-shadow:0 0 0 6px #1a1210,0 0 0 14px #6d3b2c,0 0 0 15px rgb(0 0 0/.35)}}

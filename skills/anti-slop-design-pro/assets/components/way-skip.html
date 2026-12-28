@@ -9,7 +9,7 @@ picture: your own, wide; it is only the page behind
 -->
 <style>
 .c-way-skip{container-type:inline-size;position:relative;isolation:isolate;height:36rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff}
-.c-way-skip .back{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.c-way-skip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.06) 24%,rgb(0 0 0/.5) 58%,rgb(0 0 0/.76))}
+.c-way-skip .back{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.c-way-skip::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.58),rgb(0 0 0/.06) 24%,rgb(0 0 0/.5) 58%,rgb(0 0 0/.76))}
 .c-way-skip .skip{position:absolute;z-index:3;top:clamp(12px,2cqi,20px);left:50%;display:flex;align-items:center;width:max-content;max-width:calc(100% - 20px);padding:7px;border-radius:min(var(--radius-control),35px);background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:var(--frost-edge);color:var(--ink);translate:-50% calc(-100% - 40px);opacity:0;transition:translate .22s var(--ease-out),opacity .15s}
 .c-way-skip .skip:focus-within{translate:-50% 0;opacity:1;transition:translate .4s var(--spring),opacity .1s}
 .c-way-skip .skip p{margin:0;padding:0 14px 0 18px;color:var(--muted);font-weight:500;white-space:nowrap}
@@ -27,7 +27,7 @@ picture: your own, wide; it is only the page behind
 .c-way-skip :is(header a,.try,input):focus-visible{outline:3px solid #fff;outline-offset:2px}
 .c-way-skip .lit{animation:c-way-skip-lit 1.1s var(--ease-out)}@keyframes c-way-skip-lit{0%,40%{box-shadow:0 0 0 14px rgb(255 255 255/.2)}to{box-shadow:0 0 0 30px rgb(255 255 255/0)}}
 .c-way-skip .story:focus-visible{outline:3px solid #fff;outline-offset:14px}
-@container (max-width:46rem){.c-way-skip::before{background:linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.1) 20%,rgb(0 0 0/.56) 48%,rgb(0 0 0/.78))}.c-way-skip header nav{display:none}.c-way-skip .skip p{display:none}.c-way-skip .skip a{padding:0 15px;font-size:1rem}.c-way-skip .skip a:focus svg{display:none}.c-way-skip form{flex:1 1 100%}}
+@container (max-width:46rem){.c-way-skip::before{background:linear-gradient(rgb(0 0 0/.58),rgb(0 0 0/.1) 20%,rgb(0 0 0/.56) 48%,rgb(0 0 0/.78))}.c-way-skip header nav{display:none}.c-way-skip .skip p{display:none}.c-way-skip .skip a{padding:0 15px;font-size:1rem}.c-way-skip .skip a:focus svg{display:none}.c-way-skip form{flex:1 1 100%}}
 @media (forced-colors:active){.c-way-skip .skip a:focus{outline:3px solid Highlight}}
 @media (prefers-reduced-motion:reduce){.c-way-skip .skip,.c-way-skip .skip:focus-within{transition:none}.c-way-skip .lit{animation:none}}
 </style>

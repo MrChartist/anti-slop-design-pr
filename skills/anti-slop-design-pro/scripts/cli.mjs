@@ -89,6 +89,8 @@ const HELP = `antislop <command>
       list                    everything asked so far
   compare <a> <b> …       two to five versions side by side, live, desktop and phone, to choose from; name the present one
                           with --now old.html  --out compare.html
+  peek <page> [views]     a quick look for little: all on one small picture. peek a.html desktop phone@900 "phone > Book this"
+                          desktop:320,1480,420,160 (that place, twice as sharp)   1024x768
   look <file|url>         open it in Chromium and measure it; --out dir saves screenshots;
                           --plain facts.txt says which of those facts a stranger cannot see without scrolling
   checkup <url|folder>    when the site is finished: every page, every component, really used at desktop and phone size (pointer,
@@ -271,6 +273,7 @@ const commands = {
     print(o.json ? r : (kind ? `${useText(kind)}\n\n` : '') + (line ? `${tradeText(line, { short: true })}\nMore: antislop sites ${line.id}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
   },
   details: () => detail(),
+  async peek() { const { peek, peekText } = await import('./lib/peek.mjs'), [page, ...views] = rest; if (!page) throw new Error('Which page?'); const r = await peek(page, views, { out: o.out }); print(o.json ? r : peekText(r)); },
   flow() { const s = readFlow(); print(o.json ? s : flowText(s)); },
   plan() {
     const [what, ...more] = rest, name = more.join(' '), p = readPlan(), b = readBrief();

@@ -26,6 +26,8 @@ picture: room-3.webp and place-18.webp, one warm and one cold
 .c-hero-split-hold .hint{position:absolute;left:0;bottom:0;white-space:nowrap;transition:opacity .2s}.c-hero-split-hold .b .hint{left:auto;right:0}.c-hero-split-hold .open .hint,.c-hero-split-hold .less .hint{opacity:0}
 .c-hero-split-hold header{z-index:6;pointer-events:none}.c-hero-split-hold header>*{pointer-events:auto}
 @container (max-width:44rem){.c-hero-split-hold .hold{width:100%;height:50%;inset:0 0 auto}.c-hero-split-hold .hold.b{inset:auto 0 0}.c-hero-split-hold .words{width:auto}.c-hero-split-hold .words.a{bottom:auto;top:calc(var(--s,50%) - 24px);translate:0 -100%;right:20px}.c-hero-split-hold .words.b{bottom:26px;left:20px}.c-hero-split-hold h2{font-size:clamp(5rem,27cqi,10rem)}.c-hero-split-hold .side.stay::after{background:linear-gradient(rgb(0 0 0/.55),#0000 16%,rgb(0 0 0/.1) 30%,rgb(0 0 0/.55))}}
+/* Without the script nothing can be held open, so both sides say their part. */
+@media (scripting:none){.c-hero-split-hold .more{opacity:1;visibility:visible;transform:none;pointer-events:auto}.c-hero-split-hold .words h2{translate:none}.c-hero-split-hold .hint{display:none}}
 @media (prefers-reduced-motion:reduce){.c-hero-split-hold *{transition:none!important}}
 </style>
 <section class="c-hero-split-hold" aria-label="Fir House in winter">

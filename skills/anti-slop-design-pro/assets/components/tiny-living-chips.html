@@ -21,6 +21,7 @@ picture: sky-1.webp. The readings are samples; the clock times are counted from 
 .c-tiny-living-chips .drop{animation:c-tiny-living-chips-fall 1.5s linear infinite}.c-tiny-living-chips .drop:nth-of-type(2){animation-delay:-.5s}.c-tiny-living-chips .drop:nth-of-type(3){animation-delay:-1s}@keyframes c-tiny-living-chips-fall{0%{transform:translate(1px,-3px);opacity:0}30%,70%{opacity:1}100%{transform:translate(-2px,7px);opacity:0}}
 .c-tiny-living-chips .hand{transform-origin:19px 19px;transform:rotate(calc(var(--a)*1deg))}.c-tiny-living-chips .leaf{transform-origin:12px 19px;transform:scaleX(var(--d,.55)) skewY(calc((1 - var(--d,.55))*-16deg));transition:transform .6s var(--spring);fill:rgb(255 255 255/.28)}
 @media (prefers-reduced-motion:reduce){.c-tiny-living-chips *{transition:none!important;animation:none!important}}
+.c-tiny-living-chips article:not([style*=width]){visibility:hidden}
 </style>
 <section class="c-tiny-living-chips" aria-label="At home, just now"><img src="pictures/sky-1.webp" alt="">
   <article data-n="power" style="--p:.64"><button type="button" class="face" aria-expanded="false"><svg viewBox="0 0 38 38" aria-hidden="true"><clipPath id="tiny-living-chips-c"><rect x="6" y="13" width="24" height="12" rx="3"/></clipPath><rect x="3.500" y="10.500" width="29" height="17" rx="5.500"/><path d="M35.500 17v4"/><g clip-path="url(#tiny-living-chips-c)"><path class="lev" d="M6 13h24c-1.500 3 1.500 9 0 12H6z"/></g></svg><span>64%</span></button><div class="in"><p></p><button type="button"></button></div></article>

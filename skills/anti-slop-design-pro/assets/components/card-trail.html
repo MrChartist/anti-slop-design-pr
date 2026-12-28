@@ -14,7 +14,7 @@ picture: one view for each part of the way
 .c-card-trail .view{position:absolute;inset:0 -4% 22%;translate:calc((.5 - var(--x,0))*6%) 0}
 .c-card-trail .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.04;transition:opacity .45s,scale .5s var(--ease-out)}
 .c-card-trail .view .on{opacity:1;scale:1}
-.c-card-trail .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.12) 46%,#0000)}
+.c-card-trail .view::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.62),rgb(0 0 0/.42) 26%,rgb(0 0 0/.08) 52%,#0000)}
 .c-card-trail>svg{position:absolute;left:-3%;bottom:0;width:106%;height:100%;overflow:visible;pointer-events:none}
 .c-card-trail .leaf{filter:drop-shadow(0 -1.5px 0 rgb(255 255 255/.36)) drop-shadow(0 -8px 9px rgb(0 0 0/.36));translate:calc((.5 - var(--x,0))*var(--z)) 0}
 .c-card-trail .line{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:none}
@@ -34,6 +34,7 @@ picture: one view for each part of the way
 @container (max-width:44rem){.c-card-trail::before{height:41rem}.c-card-trail .say{display:block;top:1.5rem}.c-card-trail :is(h2,p){text-align:left}.c-card-trail h2{margin-top:.9rem}.c-card-trail p{margin-top:.2rem}}
 @media (forced-colors:active){.c-card-trail .flag{border:1px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-card-trail .view img{transition:none}}
+.c-card-trail .km span:first-child{padding:0 6px;border-radius:99px;background:oklch(from var(--accent) .26 .075 0/.94)}
 </style>
 <section class="c-card-trail" aria-labelledby="card-trail-h">
   <div class="view"><img src="pictures/place-17.webp" alt="A road winding through a brown valley to the sea"><img src="pictures/place-23.webp" alt="Autumn trees with cloud between them"><img src="pictures/place-4.webp" alt="Hills standing out of low fog"><img src="pictures/place-3.webp" alt="A turquoise lake among firs, from above"></div>

@@ -13,11 +13,11 @@ picture: city-4.webp, sea-3.webp, city-2.webp, sky-4.webp
 .c-say .scene[data-light="2"],.c-say .scene[data-light="3"]{--on:#fff}
 .c-say img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 80%;opacity:0;transition:opacity 1.2s}.c-say img.on{opacity:1}
 .c-say .scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(255 255 255/.72),rgb(255 255 255/.5) 52%,#0000 72%)}
-.c-say .scene[data-light="2"]::before,.c-say .scene[data-light="3"]::before{background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/.18) 60%,#0000)}
+.c-say .scene[data-light="2"]::before,.c-say .scene[data-light="3"]::before{background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.44) 56%,#0000 82%)}
 .c-say p{margin:0;max-width:13ch;font:var(--display-weight) clamp(2.5rem,8.2cqi,5.5rem)/1.02 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-say .w{display:inline-block;transition:translate var(--t-panel) var(--ease-out),opacity var(--t-panel)}
 /* The words that are the time stand solid; the rest are said more softly. */
-.c-say .w:not(.key){color:color-mix(in oklab,var(--on) 74%,#0000)}
+.c-say .w:not(.key){color:color-mix(in oklab,var(--on) 84%,#0000)}
 .c-say .w.out{translate:0 -.4em;opacity:0}.c-say .w.in{translate:0 .5em;opacity:0;transition:none}
 .c-say small{align-self:end;display:grid;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-size:var(--text-2);font-weight:600;color:var(--glass-ink);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 @media (prefers-reduced-motion:reduce){.c-say .w,.c-say img{transition:none}}

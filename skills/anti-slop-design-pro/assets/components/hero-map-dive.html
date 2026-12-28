@@ -20,8 +20,9 @@ picture: three photographs, one for each pin
 .c-hero-map-dive .photo{position:absolute;inset:0;z-index:-1;overflow:hidden;clip-path:circle(var(--lens) at var(--px) var(--py));transition:clip-path 1s var(--ease-move);--lens:2.5rem}.c-hero-map-dive .photo img{width:100%;height:100%;object-fit:cover;transform:translate(var(--tx),var(--ty)) scale(.2);transform-origin:0 0;transition:transform 1s var(--ease-move)}
 .c-hero-map-dive .photo::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .6s;background:linear-gradient(rgb(0 0 0/.42),#0000 24%),radial-gradient(90% 80% at 6% 104%,rgb(0 0 0/.72),#0000 72%)}.c-hero-map-dive .photo.on{clip-path:circle(150% at var(--px) var(--py));z-index:0}.c-hero-map-dive .photo.on img{transform:none}.c-hero-map-dive .photo.on::after{opacity:1}
 .c-hero-map-dive .pin{all:unset;position:absolute;left:var(--px);top:var(--py);width:5rem;height:5rem;translate:-50% -50%;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 4px #fff,inset 0 3px 8px 2px rgb(0 0 0/.4),0 14px 26px -4px rgb(0 0 0/.5);transition:scale .4s var(--spring),opacity .3s}
-.c-hero-map-dive .pin b{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;white-space:nowrap;padding:5px 12px;border-radius:99px;background:#fff;font-weight:650;font-size:1rem;box-shadow:0 2px 8px -2px rgb(0 0 0/.4)}
+.c-hero-map-dive .pin b{position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 0;white-space:nowrap;padding:5px 12px;border-radius:99px;background:#fff;font-weight:650;font-size:1rem;box-shadow:0 2px 8px -2px rgb(0 0 0/.4)}
 .c-hero-map-dive .pin::before{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 2px #fff;opacity:0;animation:c-hero-map-dive-lit 4.5s calc(var(--n)*1.5s) var(--ease-out) infinite}@keyframes c-hero-map-dive-lit{0%{opacity:.9}34%,to{opacity:0;scale:1.7}}
+.c-hero-map-dive .pin:not([style*="--px"]){visibility:hidden}
 .c-hero-map-dive .pin:focus-visible{outline:3px solid var(--ink);outline-offset:4px}@media (hover:hover){.c-hero-map-dive .pin:hover{scale:1.08}}
 .c-hero-map-dive :is(.say,.acts){position:absolute;bottom:clamp(20px,2.8cqi,32px);z-index:2}.c-hero-map-dive .say{left:clamp(18px,3.2cqi,36px);pointer-events:none}.c-hero-map-dive h2 span{display:block}.c-hero-map-dive .say p{max-width:25rem;margin:18px 0 0 4px}
 .c-hero-map-dive .acts{right:clamp(20px,3.6cqi,40px);display:flex;gap:12px}.c-hero-map-dive .acts button{border:0;font:inherit;font-weight:600;cursor:pointer;color:#fff;background:rgb(0 0 0/.4);box-shadow:inset 0 0 0 1px rgb(255 255 255/.5)}.c-hero-map-dive [hidden]{display:none!important}
@@ -33,8 +34,8 @@ picture: three photographs, one for each pin
 <section class="c-hero-map-dive" aria-label="Off the road">
   <div class="map" aria-hidden="true"><canvas></canvas><em class="sea1">Quiet<br>Sound</em><em class="hill">Long Fell</em></div>
   <header><b>Off the Road</b><nav aria-label="Main"><a href="#/walks">Walks</a><a href="#/maps">Paper maps</a><a href="#/about">Who draws them</a></nav></header>
-  <div class="say"><h2></h2><p role="status"></p></div>
-  <div class="acts"><button type="button" class="go" hidden>Back to the map</button><a class="go" href="#/map"></a></div>
+  <div class="say"><h2><span>Three ways</span><span>off the road</span></h2><p role="status">Leave the car at the bend. The rest is on foot, and it is worth the wet socks.</p></div>
+  <div class="acts"><button type="button" class="go" hidden>Back to the map</button><a class="go" href="#/map">Get the map, €9</a></div>
 </section>
 <script type="module">
 /* name, words, link, picture, place on the map: wide, then on a phone */
@@ -47,17 +48,19 @@ for (const s of document.querySelectorAll('.c-hero-map-dive')) (async () => { if
   map.insertAdjacentHTML('afterend', PLACES.map(([name, , , pic], i) => `<div class="photo"><img src="${pic}" alt=""></div><button type="button" class="pin" style="--n:${i}"><b>${name}</b></button>`).join(''));
   const pins = [...s.querySelectorAll('.pin')], photos = [...s.querySelectorAll('.photo')], spot = (i, k = s.clientWidth < 700 ? 6 : 4) => PLACES[i].slice(k, k + 2);
   const draw = () => {
-    const W = cv.width = s.clientWidth, H = cv.height = s.clientHeight, small = W < 700, x = cv.getContext('2d'), im = x.createImageData(W, H), d = im.data, Z = new Float32Array(W * H), [cove, lake, wood] = [0, 1, 2].map((i) => spot(i)), asp = W / H;
+    const W = s.clientWidth, H = s.clientHeight, small = W < 700, k = Math.min(devicePixelRatio || 1, 2), land = document.createElement('canvas'), out = cv.getContext('2d'); land.width = W; land.height = H; const x = land.getContext('2d'), im = x.createImageData(W, H), d = im.data, Z = new Float32Array(W * H), [cove, lake, wood] = [0, 1, 2].map((i) => spot(i)), asp = W / H;
     for (let i = 0, y = 0; y < H; y++) for (let q = 0; q < W; q++, i++) { const u = q / W * asp, v = y / H, n = noise(q / 170, y / 170) * .5 + noise(q / 74 + 9, y / 74) * .27 - .39, shore = small ? (.5 - v) * 1.5 + (q / W - .5) * .5 : q / W * 1.5 - .84 + (.5 - v) * .28;
       let z = Math.min(.42, shore) + n * .62; z += bump(u, v, .93 * asp, .15, .3) * .34; z -= bump(u, v, lake[0] * asp, lake[1], small ? .085 : .1) * .62 + bump(u, v, cove[0] * asp - .06, cove[1] + .02, .075) * .3; Z[i] = z; }
     const LAND = [[194, 202, 152], [212, 198, 152], [204, 178, 142], [240, 234, 222]];
     for (let i = 0; i < Z.length; i++) { const z = Z[i], r = Z[i + 1] ?? z, b = Z[i + W] ?? z, L = Math.max(-.5, Math.min(.42, (r + b - z * 2) * 26)); let c; if (z < 0) { const m = z > -.012 ? 26 : 0, st = Math.floor(Math.min(1, -z * 2) * 7) / 7; c = [186 - st * 62 + m, 214 - st * 48 + m, 212 - st * 34 + m]; } else { const t = Math.min(2.99, z * 5), j = t | 0, f = t - j; c = LAND[j].map((a, n) => (a + (LAND[j + 1][n] - a) * f) * (1 + L * .62)); const [p, o, g] = [z, r, b].map((a) => Math.floor(a * 26)); if (p !== o || p !== g) c = c.map((a) => a * (p % 5 ? .88 : .74)); if (Math.min(r, b, Z[i - 1], Z[i - W]) < 0) c = [92, 104, 96]; }
       d.set([...c, 255], i * 4); }
-    x.putImageData(im, 0, 0); x.lineCap = 'round';
-    for (let i = 0; i < 260; i++) { const a = hash(i, 3) * 6.28, r = hash(i, 8) ** .6 * 80, X = Math.round((wood[0] * W + Math.cos(a) * r) / 9) * 9, Y = Math.round((wood[1] * H + Math.sin(a) * r * .8) / 9) * 9; x.fillStyle = i % 2 ? '#4f7a50' : '#648f58'; x.beginPath(); x.moveTo(X, Y - 9); x.lineTo(X + 4, Y + 1); x.lineTo(X - 4, Y + 1); x.fill(); }
+    x.putImageData(im, 0, 0);
+    /* The ground is soft by nature; what is drawn on it is drawn at the screen's own fineness. */
+    cv.width = Math.round(W * k); cv.height = Math.round(H * k); out.drawImage(land, 0, 0, cv.width, cv.height); out.scale(k, k); out.lineCap = 'round';
+    for (let i = 0; i < 260; i++) { const a = hash(i, 3) * 6.28, r = hash(i, 8) ** .6 * 80, X = Math.round((wood[0] * W + Math.cos(a) * r) / 9) * 9, Y = Math.round((wood[1] * H + Math.sin(a) * r * .8) / 9) * 9; out.fillStyle = i % 2 ? '#4f7a50' : '#648f58'; out.beginPath(); out.moveTo(X, Y - 9); out.lineTo(X + 4, Y + 1); out.lineTo(X - 4, Y + 1); out.fill(); }
     const R = small ? [[.34, -.02], [.3, .16], [.5, .34], [.62, .4], [1.02, .3]] : [[.575, -.02], [.6, .22], [.7, .42], [.735, .66], [.71, 1.02]], P = R.map(([a, b]) => [a * W, b * H]), mid = (j) => [0, 1].map((n) => (P[j][n] + P[j + 1][n]) / 2);
-    for (const [w, c] of [[8, 'rgb(0 0 0/.34)'], [6, '#fff']]) { x.lineWidth = w; x.strokeStyle = c; x.beginPath(); x.moveTo(...P[0]); for (const i of [1, 2, 3]) x.quadraticCurveTo(...P[i], ...(i < 3 ? mid(i) : P[4])); x.stroke(); }
-    x.setLineDash([1, 8]); x.lineWidth = 3.4; x.strokeStyle = 'rgb(130 34 20)'; PLACES.forEach((_, i) => { const [a, b] = spot(i), q = mid((small ? [1, 1, 2] : [2, 1, 2])[i]); x.beginPath(); x.moveTo(...q); x.quadraticCurveTo((q[0] + a * W) / 2 + 14, (q[1] + b * H) / 2 + 26, a * W, b * H); x.stroke(); });
+    for (const [w, c] of [[8, 'rgb(0 0 0/.34)'], [6, '#fff']]) { out.lineWidth = w; out.strokeStyle = c; out.beginPath(); out.moveTo(...P[0]); for (const i of [1, 2, 3]) out.quadraticCurveTo(...P[i], ...(i < 3 ? mid(i) : P[4])); out.stroke(); }
+    out.setLineDash([1, 8]); out.lineWidth = 3.4; out.strokeStyle = 'rgb(130 34 20)'; PLACES.forEach((_, i) => { const [a, b] = spot(i), q = mid((small ? [1, 1, 2] : [2, 1, 2])[i]); out.beginPath(); out.moveTo(...q); out.quadraticCurveTo((q[0] + a * W) / 2 + 14, (q[1] + b * H) / 2 + 26, a * W, b * H); out.stroke(); });
     PLACES.forEach((_, i) => { const [a, b] = spot(i); for (const e of [pins[i], photos[i]]) Object.entries({ px: a, py: b, tx: a - PLACES[i][8] * .2, ty: b - PLACES[i][9] * .2 }).forEach(([k, v]) => e.style.setProperty(`--${k}`, `${v * 100}%`)); });
   };
   const go = (i, quiet) => { const was = at, one = PLACES[at = i]; s.classList.toggle('in', i >= 0); if (i >= 0) { const [a, b] = spot(i); map.style.transformOrigin = `${a * 100}% ${b * 100}%`; } photos.forEach((p, n) => p.classList.toggle('on', n === i)); back.hidden = i < 0; h.innerHTML = i < 0 ? '<span>Three ways</span><span>off the road</span>' : `<span>${one[0]}</span>`; say.textContent = i < 0 ? 'Leave the car at the bend. The rest is on foot, and it is worth the wet socks.' : one[1]; link.textContent = i < 0 ? 'Get the map, €9' : one[2]; if (!quiet) (i < 0 ? pins[was] : back).focus({ preventScroll: true }); };

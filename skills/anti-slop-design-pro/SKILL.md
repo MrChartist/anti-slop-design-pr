@@ -28,11 +28,11 @@ So the test for every choice is not "is this on a list?" It is: **was this chose
 
 Reading again costs more than writing: whatever is opened is carried through every later step. So:
 
-- One chapter at a time, when its step comes, never all of them. Never this page twice.
+- One chapter at a time, when its step comes. Never this page twice.
 - Ask for the few that fit: `component find "compare prices"`, `sites "bakery"`. Not whole lists.
 - Sections in small files of their own. Change lines; do not print a file to see what you just wrote.
-- Look once at each size after a round of repairs, not after each.
-- Long reading goes to a small model.
+- **Pictures cost by their size.** Never photograph the page yourself: `antislop peek page.html desktop "phone > Book this" desktop:320,900,400,200` puts every view on one small sheet, once after a round of repairs.
+- **When the page stands, hand it on.** On three pages of ours the repairs cost twice the first build. Marks go to a fresh middle model: `plan give mend`.
 
 ## Which job is this
 
@@ -46,7 +46,7 @@ And which mode. *Persuade*: one claim, one action; most room for boldness. *Oper
 
 ## Who does what
 
-Deciding needs the strongest model. Gathering, building from a clear outline and going through a list do not. If you can start workers, stay the chief: you hold the idea, they hold the long material. Say to each only “run `antislop plan give <name>` and do what it says”.
+Deciding needs the strongest model. Gathering, building from a clear outline and going through a list do not. With workers, stay the chief: you hold the idea, they hold the long material. Say to each only “run `antislop plan give <name>` and do what it says”.
 
 **`antislop flow` shows the whole way**, ask, collect, decide, idea, outline, parts, build, check, details, read, keep: where you are and what is missing before the next step. Run it between steps.
 
@@ -56,11 +56,11 @@ Deciding needs the strongest model. Gathering, building from a clear outline and
 | Idea, tokens, outline, first screen | you, the strongest | |
 | Finding parts we have | a small model | `plan give parts` |
 | Building | a middle model for each page | `plan give home`, or one section: `plan give home/prices` |
-| Going through the finished site | a small model, after the tools | `plan give check` |
-| The small things, three rounds | a strong model | `plan give details` |
+| Going through the site | a small model, after the tools | `plan give check` |
+| The small things, three rounds | a strong model marks, a middle one mends | `plan give details`, `plan give mend` |
 | Seeing it for the first time | a strong model, once | `plan give read` |
 
-A page of six sections or fewer is one builder's work: two would spend more on starting than they save. Many pages: one builder for each, at once, after the first page stands. No workers? The same steps yourself. In Claude Code they come as `antislop-gatherer`, `-builder`, `-checker` and `-reader`.
+A page of six sections or fewer is one builder's work. Many pages: one builder for each, at once, after the first stands. No workers? The same steps yourself. In Claude Code they come as `antislop-gatherer`, `-builder`, `-checker` and `-reader`.
 
 ## 1. Ask
 
@@ -71,13 +71,13 @@ antislop ask "a bakery that takes orders"     the open questions, with choices  
 antislop ask save "kind: local; who: …; love: glass, soft; motion: small; theme: light; colours: …; hate: …; pages: …; have: …"
 ```
 
-Leave out what they already said. What they love wins over your taste: make that look superbly. Never ask twice. Nobody there? Answer yourself, marked `(assumed)`. Sites they like go into `antislop like youtube --for "colour, layout"`.
+Leave out what they already said. What they love wins over your taste. Never ask twice. Nobody there? Answer yourself, `(assumed)`. Sites they like go into `antislop like youtube --for "colour, layout"`.
 
 ## 2. Research
 
 **No design before you know who it is for, what they come to do, and what good looks like.** `antislop plan give research` splits it in five: users (in their own words), sites (three of the same size), flows (the main task done step by step on three of them), facts, pictures. Each brings back at most thirty lines with sources, and nothing the brief said already. `antislop research` shows it together. Open two or three sources yourself. Then write three to seven decisions under **So we will**, each “…, because … (home/first)”, and `.antislop/plain.txt`: the first screen as five to ten facts, one a line, in the order a stranger needs them, with **the doubt** that makes this visitor close the page and the fact that answers it. The finished page must be at least as quick to understand as that list.
 
-None for a fix, minutes for one more page, properly for anything new. Never invent proof, customers, quotes or statistics; mark the gap.
+Never invent proof, customers, quotes or statistics; mark the gap.
 
 ## 3. The idea, yours first
 
@@ -100,7 +100,7 @@ It starts `.antislop/outline.md`: **every section named by its place**, `home/fi
 
 - Every fact, price and action has one section, at every size. Each shows another part of the same world.
 - Form follows content: a price list is a list, a comparison a table, a place a map. Result before process.
-- Four good sections beat nine. `antislop use <kind>` says what this kind of page owes its visitor.
+- `antislop use <kind>` says what this kind of page owes its visitor.
 
 **Then our library before your own hand:** `antislop plan parts` holds a thousand tested parts against every section. Take one as it is, change it, or `new, because …`. The picture of the idea is nearly always new; dates, forms, menus, dialogs, tables nearly never.
 
@@ -123,19 +123,19 @@ Plain HTML: `antislop plan join` puts the pages together from their sections.
 antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
 ```
 
-**Eyes first**, with `references/look.md` beside you: what a stranger reads first, what the eye hits. Mend in one go, look once more.
+**Eyes first**, with `references/look.md`: what a stranger reads first, what the eye hits. Mend in one go, look once more.
 
 **Then the numbers.** `antislop fix <paths>` mends what has one right answer (`--write`). Two meters, *default* and *costume*: 7 on either or 10 together means the page has drifted into a look. Never swap a tell for its opposite: ask what it was for, and usually delete it. Right for this subject? Say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`. `antislop stress` tries every width, long words, large text.
 
-No browser? Run `lint`, and say so. A clean report is not a good design.
+No browser? Run `lint`, and say so.
 
 ## 7. Checkup, then a stranger
 
-**When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes. `plan give check` sends a small model through the report. Mend, run it again until nothing is left. Then what no machine can, which it lists. More: `references/checkup.md`.
+**When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes. `plan give check` sends a small model through the report. Mend until nothing is left. More: `references/checkup.md`.
 
-**Then the small things, three times.** Blind judges chose the better finished page over the more original one. `antislop details <page>` puts a number on every small fault, on the picture; add what your eyes find (`details mark`), mend all, run it again. Round 1 edges and gaps, 2 words, pictures and colour, 3 everything that changes.
+**Then the small things, three times.** Blind judges chose the better finished page over the more original one. `antislop details <page>` numbers every small fault on the picture; eyes add theirs (`details mark`), then all are mended, and again. 1 edges and gaps, 2 words, pictures, colour, 3 everything that changes.
 
-**Then one reader who did not make it**, a strong model (`plan give read`). It ends with your outline: each promise kept, half, or not to be seen. Mend; the same reader scores the repairs. If a mark does not rise, the idea or the order is wrong, not the spacing.
+**Then one reader who did not make it**, a strong model (`plan give read`). It ends with your outline: each promise kept, half, or not to be seen. `plan give mend`; the same reader scores the repairs. If a mark does not rise, the idea or the order is wrong, not the spacing.
 
 ## 8. Remember, hand over
 

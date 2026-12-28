@@ -8,17 +8,17 @@ keys: the half-circle is one stop; left and right bring the next thing to the to
 picture: thing-1.webp to thing-9.webp
 -->
 <style>
-.c-objects{--R:min(42cqi,64svh,40rem);--top:17%;position:relative;isolation:isolate;height:clamp(40rem,100svh,60rem);overflow:clip;background:var(--ground);color:var(--ink);container-type:inline-size;user-select:none}
+.c-objects{--R:min(38cqi,64svh,34rem);--top:17%;position:relative;isolation:isolate;height:clamp(40rem,100svh,60rem);overflow:clip;background:var(--ground);color:var(--ink);container-type:inline-size;user-select:none}
 .c-objects header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-4);font-weight:700}
 .c-objects .wheel{position:absolute;inset:0;touch-action:pan-y;cursor:grab;outline:0}.c-objects .wheel:active{cursor:grabbing}
 .c-objects .thing{position:absolute;left:50%;top:calc(var(--top) + var(--R));width:calc(var(--R)*.47);height:calc(var(--R)*.47);margin:calc(var(--R)*-.235);transform:rotate(calc(var(--a)*1deg)) translateY(calc(var(--R)*-1)) rotate(calc(var(--a)*-.72deg)) scale(var(--k,1));opacity:calc((var(--lim,112) - max(var(--a),-1*var(--a)))/26)}
 .c-objects .thing img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 .5rem .55rem rgb(20 14 8/.26)) drop-shadow(0 2px 2px rgb(20 14 8/.2))}
 .c-objects .wheel:focus-visible .thing[data-on]{outline:3px solid var(--accent);outline-offset:8px;border-radius:var(--radius-control)}
 .c-objects .words{position:absolute;left:50%;top:calc(var(--top) + var(--R)*.48);width:min(100% - 2*var(--space-4),calc(var(--R)*1.12));translate:-50% 0;text-align:center;pointer-events:none}
-.c-objects .words>*{pointer-events:auto}
-.c-objects h1{margin:0 auto var(--space-3);font:var(--display-weight) min(5.9cqi,9svh)/.94 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
+.c-objects .words>*{pointer-events:auto}.c-objects .words{overflow-wrap:anywhere}
+.c-objects h1{margin:0 auto var(--space-3);font:var(--display-weight) min(5.9cqi,9svh,6rem)/.94 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);text-wrap:balance}
 .c-objects p{margin:0 auto var(--space-4);max-width:34ch;font-size:var(--text-3);line-height:1.35}
-.c-objects a{display:inline-flex;align-items:center;min-height:54px;padding:0 1.7em;border-radius:var(--radius-control);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
+.c-objects a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;min-height:54px;padding:6px 1.7em;border-radius:var(--radius-control);background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge);font-weight:700;text-decoration:none;transition:scale var(--t-press) var(--ease-out)}
 .c-objects a:active{scale:.97}.c-objects a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .c-objects .label{position:absolute;inset:auto auto 0 0;margin:0;padding:var(--space-4);max-width:18rem;text-align:left;pointer-events:none}.c-objects .label b{display:block}.c-objects .label span{color:var(--muted)}
 @container (max-width:47.99rem){.c-objects>*{--R:min(96cqi,28rem);--top:20%;--lim:66}.c-objects .words{top:calc(var(--top) + var(--R)*.46);width:calc(100% - 2*var(--space-4))}.c-objects h1{font-size:12.4cqi}.c-objects .label{inset-inline:0;max-width:none;text-align:center}}

@@ -30,7 +30,7 @@ picture: each thing cut out; give its width in decimetres and all are shown to o
 .c-card p b{display:block;margin-top:4px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .c-card button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .18s,background-color .18s;background:var(--soft);color:var(--ink);box-shadow:var(--soft-edge)}
 .c-card button:active{scale:.965;box-shadow:var(--soft-down)}.c-card button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media (hover:hover){.c-card button:hover:not(:active){box-shadow:var(--soft-over)}}
-.c-card button{grid-area:4/1;z-index:2;position:relative;justify-self:start;align-self:end;margin:16px 14px 14px;max-width:calc(100% - 28px);min-height:44px;padding:0 18px;gap:7px}
+.c-card button{grid-area:4/1;z-index:2;position:relative;justify-self:start;align-self:end;margin:16px 18px 14px;max-width:calc(100% - 36px);min-height:44px;padding:0 18px;gap:7px}
 .c-card button[aria-pressed=true]{background:var(--shine);color:var(--shine-ink);box-shadow:var(--shine-edge)}
 .c-card button[aria-pressed=true]::before{content:"";width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -2px}
 .c-card span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

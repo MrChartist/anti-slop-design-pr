@@ -35,6 +35,7 @@ picture: one small photograph a card, any shape
 .c-card-recipe .tab:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}.c-card-recipe .knob:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @container (max-width:44rem){.c-card-recipe .cards>li{height:23rem;transform:translateY(calc((22.2rem + var(--i)*.62rem)*(1 - var(--up)) + 3rem*var(--up))) rotate(calc(var(--tilt)*(1 - var(--up)))) scale(calc(.965 + var(--i)*.007 + var(--up)*.035))}.c-card-recipe .two{grid-template-columns:1fr;font-size:.9375rem}.c-card-recipe .two p{grid-column:1;padding:0}.c-card-recipe .pic{width:6.7rem;right:1rem;top:4.2rem}.c-card-recipe .two ul{padding-right:7.4rem}.c-card-recipe .box{left:-6px;width:calc(100% + 12px);height:8.4rem}}
 @media (prefers-reduced-motion:reduce){.c-card-recipe .knob{transition:none}}
+@media (max-width:22rem){.c-card-recipe{height:40rem}.c-card-recipe .cards>li{height:27rem;transform:translateY(calc((26.2rem + var(--i)*.62rem)*(1 - var(--up)) + 3rem*var(--up))) rotate(calc(var(--tilt)*(1 - var(--up)))) scale(calc(.965 + var(--i)*.007 + var(--up)*.035))}}
 </style>
 <section class="c-card-recipe" aria-label="Recipes in a box">
   <ul class="cards"></ul>

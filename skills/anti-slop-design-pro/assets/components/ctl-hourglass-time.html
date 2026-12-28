@@ -36,6 +36,7 @@ scene: green tiles, an oak shelf, a red tin case; all drawn. It goes by the cloc
 @container (max-width:46rem){.c-ctl-hourglass-time .in{height:34rem}.c-ctl-hourglass-time .timer{width:18.5rem;right:50%;margin-right:-9.25rem}}
 @media (forced-colors:active){.c-ctl-hourglass-time .case{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-ctl-hourglass-time *{animation:none!important}.c-ctl-hourglass-time .rings .air{opacity:.9}}
+.c-ctl-hourglass-time .say p{isolation:isolate}.c-ctl-hourglass-time .say p::before{content:"";position:absolute;z-index:-1;inset:-20px -40px;background:radial-gradient(closest-side,rgb(0 0 0/.42),rgb(0 0 0/.34) 62%,#0000);pointer-events:none}.c-ctl-hourglass-time .say p{position:relative;width:fit-content}
 </style>
 <section class="c-ctl-hourglass-time" data-minutes="8" aria-label="Kitchen timer"><div class="in">
   <div class="tiles"></div><div class="shelf"></div>
