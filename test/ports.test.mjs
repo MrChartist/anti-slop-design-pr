@@ -107,3 +107,7 @@ test('from the command line: files where they are wanted, and a hint for a frame
     const no = run('tabs', '--as', 'Angular'); assert.notEqual(no.status, 0); assert.match(no.stdout + no.stderr, /For Angular take element/);
   } finally { rmSync(dir, { recursive: true }); }
 });
+
+test('words that can be edited keep no space of the layout around them', () => {
+  for (const as of ['element', 'astro', 'vue', 'svelte']) assert.match(port('type-set', as).files.map((f) => f.text).join('\n'), /contenteditable="plaintext-only"[^>]*>Bread at seven, gone by nine</, as);
+});

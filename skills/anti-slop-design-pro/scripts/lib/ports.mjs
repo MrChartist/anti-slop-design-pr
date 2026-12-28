@@ -272,7 +272,8 @@ function html(kids, { hold, hide = (t) => t, n, root, attr = () => null, glued =
     // A line may only end where a space cannot be seen.
     const free = (!glued || (l[0].gap && k.end)) && !RAW.has(k.tag) && !TEXTS.has(k.tag) && (BLOCK.has(k.tag) || k.tag === 'button' || k.svg), runs = [[]];
     l.forEach((x, i) => { if (i && (!glued || x.gap) && (loose(x, k) || loose(l[i - 1], k))) runs.push([]); runs.at(-1).push(x); });
-    if (!free || (runs.length === 1 && runs[0].length > 1)) return `${o}>${l.map(inline).join('')}${shut(k)}`;
+    // Words that can be edited, or that a script takes apart, count every space: they stay tight between their tags.
+    if (!free || k.attrs.some(([n]) => n === 'contenteditable') || (runs.length === 1 && (runs[0].length > 1 || !runs[0][0].tag))) return `${o}>${l.map(inline).join('')}${shut(k)}`;
     return `${o}>\n${runs.map((r) => r.length === 1 && r[0].tag ? put(r[0], d + 1) : lines(d + 1) + r.map(inline).join('')).join('\n')}\n${lines(d)}${shut(k)}`;
   };
   return kids.map((k) => put(k, n)).join('\n');

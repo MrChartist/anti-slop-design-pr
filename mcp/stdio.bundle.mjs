@@ -29108,7 +29108,7 @@ ${lines2(d)}` : a.length ? ` ${a.join(" ")}` : ""}`;
       if (i && (!glued || x.gap) && (loose(x, k2) || loose(l[i - 1], k2))) runs.push([]);
       runs.at(-1).push(x);
     });
-    if (!free || runs.length === 1 && runs[0].length > 1) return `${o}>${l.map(inline).join("")}${shut(k2)}`;
+    if (!free || k2.attrs.some(([n2]) => n2 === "contenteditable") || runs.length === 1 && (runs[0].length > 1 || !runs[0][0].tag)) return `${o}>${l.map(inline).join("")}${shut(k2)}`;
     return `${o}>
 ${runs.map((r) => r.length === 1 && r[0].tag ? put(r[0], d + 1) : lines2(d + 1) + r.map(inline).join("")).join("\n")}
 ${lines2(d)}${shut(k2)}`;
