@@ -590,6 +590,12 @@ Terrazzo floor without an end | walk over it, numbered floors | *ground-terrazzo
 White cliffs cut from card | light by the hour, path on or off | *ground-chalk-cliffs
 Velvet curtain on a cord | drawn to any height; pause button | *ground-drapery
 Tiled wall that turns | moons, waves, leaves, or by hand | *ground-tiles-turn
+Lamp behind reeded glass | lamp off, ribs | *ground-reeded-light
+Soft colour that leans to the hand | four flavours | *ground-soft-mesh-hand
+Photograph that breathes | depth, hold | *ground-photo-breathe
+Window shadow on white paper | by the hour, night lamp | *ground-paper-light
+Lines that make room | type your own words | *ground-lines-field
+Sky by hour and latitude | places, stars at night | *ground-dusk-gradient
 ## P. Fillers | waiting | Fillers | Nobody minds waiting as much as not knowing. Show the thing that is coming, say how long in round numbers, and offer the next step when it goes wrong.
 Loading placeholder | text, picture, card, table | *loading
 Picture that is nearly there | | *wait-picture
@@ -612,6 +618,10 @@ Nest with one blank egg | empty, first egg coloured, more eggs, unknown bird | *
 Coat hooks with name plates | none, some, all taken | *empty-hooks
 Fishing net pulled up empty | empty, caught after dropping a filter | *empty-search-net
 Moving boxes with room labels | ready, coming on a date, write to me | *wait-moving-house
+Page in glass shapes first | measured, nothing moves | *wait-glass-shape
+Enormous number that fills | opens into the picture | *wait-number-big
+Long job, step by step | leave it running, told when done | *wait-steps-calm
+Painting down a slow line | line speeds, tiles nearest the hand first | *wait-image-blur-up
 ## Q. Filters and search | filters | Filters | A filter is a question. Ask it in words people use, say how many are behind each answer, and never leave them with nothing and no way back.
 Search box | small, large, with voice | *find-box
 Search answers as you type | | *find-live
@@ -683,6 +693,13 @@ Lighthouse for planned work | works, dark hours, works again, calendar file, und
 Rubber stamp with who and why | approved, change one thing, refused | *say-stamp
 Bell board for kinds of notice | rings, tied up, always rings; silent, soft, loud | *say-bell-pull
 Crumbs back through seven steps | latest, gone back, forward again, new way, start | *say-crumbs
+Pile of glass notices | spread out, clear all, undo | *say-glass-stack
+Undo in a ring of time | ten seconds, can be stopped | *say-undo-ring
+Out of reach, back again | what still works, look again | *say-offline-soft
+May we use the camera | camera, place, notices | *say-may-camera
+Booked, and day breaks | calendar file, give it back | *say-done-bloom
+Delete all of it? | type the word, hold, put away | *say-delete-sure
+Live run that grows | line, card, whole screen | *say-live-run
 ## T. Clocks and time | clocks | Clocks | A clock earns its place when it says something a phone does not: how much light is left, who is awake, how long until the doors open.
 Four faces | | *clock-faces
 Flaps | | *clock-flap
@@ -900,6 +917,11 @@ House front with your curtains | everyone, friends, nobody; seen by a stranger o
 Your devices on a table | five lit, one dark, all others dark, brought back | *acc-devices-table
 Leaving with a packed box | nothing packed, some, all, box closed, come back | *acc-pack-up
 Paper face you cut yourself | six pieces, five cuts, ten colours, tilt, shuffle, save as PNG | *acc-avatar-studio
+Come in with one press | sign in, stop, other ways | *acc-face-glass
+Settings in your own words | search by the trouble | *acc-settings-search
+Who may do what at home | family, said as a sentence | *acc-family
+Choose how it looks | light, dark, by the sun, my picture | *acc-theme-wall
+What we keep about you | squares true to size, take it, delete it | *acc-data-yours
 ## AB. Motion | live | Motion parts | Whole behaviours, ready to take. Each move says where something came from or where it went.
 Words that arrive | line, word, letter | *type-acts
 Digits that roll | | *move-digits

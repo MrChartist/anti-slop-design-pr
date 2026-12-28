@@ -1,0 +1,41 @@
+<!--
+id: ground-photo-breathe
+title: A photograph that breathes: the road comes nearer and the mountains stay where they are
+use: one strong landscape with a far edge and a floor that runs up to your feet
+not: portraits, rooms or anything with a tall thing standing near; it would bend
+motion: each line of the picture moves by how near it is; one breath takes fourteen seconds, and the pointer leans the whole view
+keys: a slider for how deep it goes, a pause button; it is a still photograph where less motion is asked for
+picture: open country with a clear line where land meets sky. Set HORIZON to that line, 0 at the top and 1 at the bottom
+-->
+<style>
+.c-ground-photo-breathe{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--k:oklch(from var(--accent) .24 .06 240);color:var(--k);background:oklch(from var(--accent) .75 .08 220)}
+.c-ground-photo-breathe :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.c-ground-photo-breathe::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.62));pointer-events:none}
+.c-ground-photo-breathe .in{display:grid;grid-template-rows:1fr auto;min-height:46rem;padding:clamp(22px,3.6cqi,40px)}
+.c-ground-photo-breathe h2{margin:clamp(4px,2cqi,26px) 0 0;text-align:center;font:var(--display-weight) clamp(3.6rem,13.4cqi,9.4rem)/.86 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.062em;text-wrap:balance}.c-ground-photo-breathe h2 span{display:block}
+.c-ground-photo-breathe .ft{display:flex;flex-wrap:wrap;align-items:end;gap:14px 12px;color:#fff}.c-ground-photo-breathe p{margin:0 auto 0 0;flex:1 1 16rem;font-weight:600;font-size:1.125rem;line-height:1.45;max-width:36ch;text-wrap:balance}
+.c-ground-photo-breathe .g{display:flex;align-items:center;gap:14px;height:54px;padding:0 22px;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600}
+.c-ground-photo-breathe input{width:9rem;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer}.c-ground-photo-breathe input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:rgb(255 255 255/.4)}.c-ground-photo-breathe input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.4)}.c-ground-photo-breathe input::-moz-range-track{height:6px;border-radius:9px;background:rgb(255 255 255/.4)}.c-ground-photo-breathe input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff}.c-ground-photo-breathe .g:has(:focus-visible),.c-ground-photo-breathe button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-ground-photo-breathe input:focus-visible{outline:none}
+.c-ground-photo-breathe button{all:unset;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;cursor:pointer;background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);-webkit-tap-highlight-color:transparent}.c-ground-photo-breathe svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;stroke-width:2.6}.c-ground-photo-breathe [aria-pressed=true] .b,.c-ground-photo-breathe [aria-pressed=false] .a{display:none}
+@media (prefers-reduced-motion:reduce){.c-ground-photo-breathe :is(canvas,.g,button){display:none}}
+</style>
+<section class="c-ground-photo-breathe" aria-label="A drive with nothing on the way"><img src="pictures/place-27.webp" alt="A straight road over a dry plain towards snowy mountains, under a wide blue sky"><canvas aria-hidden="true"></canvas><div class="in"><h2><span>Nothing</span> <span>on the way</span></h2>
+<div class="ft"><p>That is the plan. Fill the tank here, and put the phone in the glove box.</p><label class="g">Depth<input type="range" min="0" max="100" value="60"></label><button type="button" aria-pressed="false" aria-label="Hold its breath"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z"/></svg></button></div></div></section>
+<script type="module">
+const HORIZON = .555, BREATH = 14, NEAR = .5;
+for (const s of document.querySelectorAll('.c-ground-photo-breathe')) {
+  const img = s.querySelector('img'), cv = s.querySelector('canvas'), c = cv.getContext('2d'), h = s.querySelector('h2'), deep = s.querySelector('input'), hold = s.querySelector('button'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, d = 1, t = 0, last = 0, raf = 0, seen = true, stop = false, amt = .6, a = 0, lx = 0, ly = 0, tx = 0, ty = 0;
+  const draw = () => {
+    const iw = img.naturalWidth, ih = img.naturalHeight; if (!iw || !W) return; const k = Math.max(W / iw, H / ih) * 1.035, iy = Math.min(0, Math.max(H - ih * k, H * .56 - HORIZON * ih * k)), hz = iy + HORIZON * ih * k, z = (.5 - .5 * Math.cos(t / BREATH * Math.PI * 2)) * .2 * a, X = lx * W * .07 * a, sway = Math.sin(t / BREATH * Math.PI) * W * .012 * a, st = 2;
+    /* One line at a time, from the horizon outwards: the floor comes towards you, the sky only a little. */
+    for (let y = 0; y < H; y += st) { const q = y - hz, n = q > 0 ? q / (H - hz) : -q / hz * .4, f = 1 + z * n + Math.max(0, ly) * n * .05 * a, sx = X * n * n + (X * .12) + sway * n, w = W / (k * f), x = iw / 2 - w / 2 - sx / (k * f), yy = (hz + q / (1 + (f - 1) * NEAR) - iy) / k; c.drawImage(img, Math.max(0, Math.min(iw - w, x)), Math.max(0, Math.min(ih - 2, yy)), w, st / k, 0, y * d, W * d, st * d + 1); }
+    h.style.transform = `translate(${-X * .16}px,${-z * 26}px)`;
+  };
+  const step = (n) => { const e = Math.min(.12, (n - last) / 1000 || 0); last = n; if (!stop) t += e; const f = 1 - Math.exp(-e * 3.4); a += (amt - a) * f; lx += (tx - lx) * f; ly += (ty - ly) * f; draw(); raf = seen && s.isConnected && !document.hidden && !calm.matches && (!stop || Math.abs(amt - a) + Math.abs(tx - lx) > .002) ? requestAnimationFrame(step) : 0; };
+  const wake = () => { if (!raf && !calm.matches) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; d = Math.min(1.5, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; draw(); wake(); };
+  deep.oninput = () => { amt = deep.value / 100; wake(); }; hold.onclick = () => { stop = !stop; hold.ariaPressed = String(stop); hold.ariaLabel = stop ? 'Let it breathe' : 'Hold its breath'; wake(); };
+  s.addEventListener('pointermove', (e) => { const b = s.getBoundingClientRect(); tx = -((e.clientX - b.left) / W - .5) * 2; ty = (e.clientY - b.top) / H * 2 - 1; wake(); }); for (const n of ['pointerleave', 'pointercancel']) s.addEventListener(n, () => { tx = ty = 0; wake(); });
+  new IntersectionObserver((v) => { seen = v[0].isIntersecting; if (seen) wake(); }).observe(s); document.addEventListener('visibilitychange', wake); new ResizeObserver(fit).observe(s); if (!img.complete) img.addEventListener('load', fit);
+}
+</script>

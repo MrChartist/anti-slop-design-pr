@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**931 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**953 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -656,6 +656,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | O24 | White cliffs cut from card | light by the hour, path on or off | finished | `ground-chalk-cliffs` |
 | O25 | Velvet curtain on a cord | drawn to any height; pause button | finished | `ground-drapery` |
 | O26 | Tiled wall that turns | moons, waves, leaves, or by hand | finished | `ground-tiles-turn` |
+| O27 | Lamp behind reeded glass | lamp off, ribs | finished | `ground-reeded-light` |
+| O28 | Soft colour that leans to the hand | four flavours | finished | `ground-soft-mesh-hand` |
+| O29 | Photograph that breathes | depth, hold | finished | `ground-photo-breathe` |
+| O30 | Window shadow on white paper | by the hour, night lamp | finished | `ground-paper-light` |
+| O31 | Lines that make room | type your own words | finished | `ground-lines-field` |
+| O32 | Sky by hour and latitude | places, stars at night | finished | `ground-dusk-gradient` |
 
 ## P. Fillers
 
@@ -682,6 +688,10 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | P19 | Coat hooks with name plates | none, some, all taken | finished | `empty-hooks` |
 | P20 | Fishing net pulled up empty | empty, caught after dropping a filter | finished | `empty-search-net` |
 | P21 | Moving boxes with room labels | ready, coming on a date, write to me | finished | `wait-moving-house` |
+| P22 | Page in glass shapes first | measured, nothing moves | finished | `wait-glass-shape` |
+| P23 | Enormous number that fills | opens into the picture | finished | `wait-number-big` |
+| P24 | Long job, step by step | leave it running, told when done | finished | `wait-steps-calm` |
+| P25 | Painting down a slow line | line speeds, tiles nearest the hand first | finished | `wait-image-blur-up` |
 
 ## Q. Filters and search
 
@@ -765,6 +775,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | S15 | Rubber stamp with who and why | approved, change one thing, refused | finished | `say-stamp` |
 | S16 | Bell board for kinds of notice | rings, tied up, always rings; silent, soft, loud | finished | `say-bell-pull` |
 | S17 | Crumbs back through seven steps | latest, gone back, forward again, new way, start | finished | `say-crumbs` |
+| S18 | Pile of glass notices | spread out, clear all, undo | finished | `say-glass-stack` |
+| S19 | Undo in a ring of time | ten seconds, can be stopped | finished | `say-undo-ring` |
+| S20 | Out of reach, back again | what still works, look again | finished | `say-offline-soft` |
+| S21 | May we use the camera | camera, place, notices | finished | `say-may-camera` |
+| S22 | Booked, and day breaks | calendar file, give it back | finished | `say-done-bloom` |
+| S23 | Delete all of it? | type the word, hold, put away | finished | `say-delete-sure` |
+| S24 | Live run that grows | line, card, whole screen | finished | `say-live-run` |
 
 ## T. Clocks and time
 
@@ -1014,6 +1031,11 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AA11 | Your devices on a table | five lit, one dark, all others dark, brought back | finished | `acc-devices-table` |
 | AA12 | Leaving with a packed box | nothing packed, some, all, box closed, come back | finished | `acc-pack-up` |
 | AA13 | Paper face you cut yourself | six pieces, five cuts, ten colours, tilt, shuffle, save as PNG | finished | `acc-avatar-studio` |
+| AA14 | Come in with one press | sign in, stop, other ways | finished | `acc-face-glass` |
+| AA15 | Settings in your own words | search by the trouble | finished | `acc-settings-search` |
+| AA16 | Who may do what at home | family, said as a sentence | finished | `acc-family` |
+| AA17 | Choose how it looks | light, dark, by the sun, my picture | finished | `acc-theme-wall` |
+| AA18 | What we keep about you | squares true to size, take it, delete it | finished | `acc-data-yours` |
 
 ## AB. Motion
 

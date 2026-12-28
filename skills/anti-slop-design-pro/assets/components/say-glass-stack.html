@@ -1,0 +1,73 @@
+<!--
+id: say-glass-stack
+title: Notices gather as one deep pile of glass, with their number standing behind it
+use: small notices from one place that come in over a day and can wait until somebody looks
+not: anything that must be answered now, or a talk with people in it
+motion: each pane arrives from the front and pushes the pile back; spread, they slide apart to a grid in half a second; one thrown sideways leaves with your speed
+keys: Enter spreads the pile, up and down bring the next pane forward, Delete clears it, Escape gathers them
+picture: your own place, with a wide quiet part
+-->
+<style>
+.c-say-glass-stack{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff}
+.c-say-glass-stack>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.c-say-glass-stack::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.34),#0000 34%,#0000 60%,rgb(0 0 0/.4))}
+.c-say-glass-stack .in{display:grid;grid-template-rows:auto 1fr auto;min-height:44rem;padding:clamp(22px,3.4cqi,38px)}
+.c-say-glass-stack .hd{display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:1.125rem;line-height:1.35;text-shadow:0 1px 14px rgb(0 0 0/.4)}.c-say-glass-stack .hd p{margin:0}
+.c-say-glass-stack .stage{position:relative;margin:14px 0 26px;transition:height .5s var(--ease-out)}
+.c-say-glass-stack .n{position:absolute;left:-.05em;top:.05em;font:var(--display-weight) clamp(15rem,56cqi,36rem)/.8 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);font-variant-numeric:lining-nums;pointer-events:none;transition:opacity .4s}
+.c-say-glass-stack .out .n{opacity:0}
+.c-say-glass-stack ul{list-style:none;margin:0;padding:0}
+.c-say-glass-stack li{position:absolute;left:0;top:0;width:var(--w);height:var(--h);opacity:var(--o);transform:translate(var(--x),var(--y)) scale(var(--z));transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,1.16,.4,1) calc(var(--i)*18ms),width .5s cubic-bezier(.3,1.16,.4,1) calc(var(--i)*18ms),height .5s cubic-bezier(.3,1.16,.4,1) calc(var(--i)*18ms),opacity .3s calc(var(--i)*18ms)}
+.c-say-glass-stack li.held{transition:none}
+.c-say-glass-stack .g{all:unset;box-sizing:border-box;display:grid;grid-template:auto 1fr/1fr auto;align-items:start;gap:8px 16px;width:100%;height:100%;padding:clamp(20px,2.4cqi,28px) clamp(22px,2.6cqi,30px);border-radius:min(calc(var(--r-l)*.72),46px);corner-shape:var(--corner);overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:blur(16px) saturate(1.5) brightness(var(--b,.8));backdrop-filter:blur(16px) saturate(1.5) brightness(var(--b,.8))}
+.c-say-glass-stack li.under{--b:.98}.c-say-glass-stack .g:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-say-glass-stack .g>*{transition:opacity .3s}.c-say-glass-stack li.under .g>*{opacity:0}
+.c-say-glass-stack .g b{font-weight:600;font-size:1.0625rem}.c-say-glass-stack .g time{font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums}
+.c-say-glass-stack .g span{grid-column:1/3;align-self:end;font:var(--display-weight) clamp(1.75rem,3.9cqi,2.6rem)/1.06 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.04em;text-wrap:balance;transition:font-size .4s var(--ease-out)}
+.c-say-glass-stack .out .g span{font-size:clamp(1.3rem,2.2cqi,1.5rem);line-height:1.16;letter-spacing:-.025em;padding-right:44px}
+.c-say-glass-stack .x{all:unset;position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transition:opacity .2s .15s}.c-say-glass-stack .x::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgb(255 255 255/.2)}.c-say-glass-stack .x svg{position:relative;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;stroke-width:2.2}
+.c-say-glass-stack .out .x{opacity:1;visibility:visible}.c-say-glass-stack .x:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.c-say-glass-stack .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:50px}
+.c-say-glass-stack .bar button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-say-glass-stack .bar .go{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55);-webkit-backdrop-filter:none;backdrop-filter:none}.c-say-glass-stack .bar button:active{scale:.95}.c-say-glass-stack .bar button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-say-glass-stack .bar [hidden]{display:none}
+.c-say-glass-stack .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (forced-colors:active){.c-say-glass-stack button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-say-glass-stack :is(li,.stage,.n,.g>*,.g span,.x,.bar button){transition:none!important}}
+</style>
+<section class="c-say-glass-stack" aria-labelledby="say-glass-stack-h"><img src="pictures/place-12.webp" alt="A green headland with a stone arch, a long beach and a blue sea, from the air">
+<div class="in"><div class="hd"><h2 class="sr" id="say-glass-stack-h"></h2><p>Long Beach camp</p><p class="when">Today</p></div>
+<div class="stage"><div class="n" aria-hidden="true"></div><ul></ul></div>
+<div class="bar"><button class="go" type="button" aria-expanded="false">Spread them out</button><button class="all" type="button">Clear all</button><button class="un" type="button" hidden>Undo</button></div><span class="sr" role="status"></span></div></section>
+<script type="module">
+// A sample day at a made-up camp. The newest comes first.
+const DAY = [['Wind', '14:10', 'Gusts after four. Peg the big tent down.'], ['Boat', '13:42', 'Two seats left on the three o’clock.'], ['Kitchen', '12:30', 'Soup is on until it is gone.'], ['Pitch 12', '11:05', 'Your neighbours come at five, with a dog.'], ['Showers', '09:50', 'Hot again. Sorry about this morning.'], ['Shop', '08:15', 'Your bread is in the blue box.'], ['Beach', '07:30', 'The steps are open. Mind the last one.']];
+const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
+for (const s of document.querySelectorAll('.c-say-glass-stack')) {
+  const $ = (q) => s.querySelector(q), st = $('.stage'), ul = $('ul'), sr = $('[role=status]'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let out = false, at = 0, lean = 0, last = [], here = calm.matches ? DAY.length : 0, h = null;
+  const all = DAY.map(([who, t, w]) => { const e = document.createElement('li'); e.innerHTML = `<button class="g" type="button"><b>${who}</b><time>${t}</time><span>${w}</span></button><button class="x" type="button" aria-label="Clear ${who}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`; ul.append(e); return { e, who, g: e.firstChild, x: e.lastChild }; }); let list = [...all];
+  const live = () => list.slice(list.length - here), put = (e, o) => { for (const [k, v] of Object.entries(o)) e.style.setProperty(`--${k}`, v); };
+  const lay = () => {
+    const W = st.clientWidth, L = live(), c = W > 860 ? 3 : W > 560 ? 2 : 1, gap = 12, gw = (W - gap * (c - 1)) / c, gh = c > 1 ? 168 : 132, pw = Math.min(W, 560), ph = W < 500 ? 216 : 232, k = W < 500 ? 25 : 30, rows = Math.ceil(L.length / c), H = Math.max(476, out ? rows * (gh + gap) - gap : 0), left = W > 700 ? W - pw : (W - pw) / 2, y0 = W > 700 ? 230 : 256; at = Math.max(0, Math.min(at, L.length - 1)); st.style.height = `${H}px`; st.classList.toggle('out', out);
+    const top = out ? Math.max(0, (476 - rows * (gh + gap) + gap) / 2) : 0;
+    all.forEach((m) => { const i = L.indexOf(m), gone = i < 0, d = i - at; m.e.style.zIndex = 40 - i; m.e.inert = gone || (!out && d !== 0); m.g.tabIndex = 0; m.x.tabIndex = out ? 0 : -1; m.e.classList.toggle('under', !out && d > 0);
+      if (gone) { if (!m.off) put(m.e, { w: `${pw}px`, h: `${ph}px`, x: `${left}px`, y: `${y0 + 120}px`, z: 1.16, o: 0, i: 0 }); return; }
+      if (out) put(m.e, { w: `${gw}px`, h: `${gh}px`, x: `${(i % c) * (gw + gap)}px`, y: `${top + Math.floor(i / c) * (gh + gap)}px`, z: 1, o: 1, i });
+      else put(m.e, { w: `${pw}px`, h: `${ph}px`, x: `${left + lean * d * 9}px`, y: `${d < 0 ? y0 + 120 : y0 - d * k}px`, z: d < 0 ? 1.16 : 1 / (1 + d * .09), o: d < 0 || d > 5 ? 0 : 1, i: 0 }); });
+    $('.n').textContent = L.length; $('h2').textContent = L.length ? `${NUM[L.length]} ${L.length === 1 ? 'notice' : 'notices'} from the camp` : 'No notices from the camp'; $('.go').hidden = L.length < 2; $('.go').textContent = out ? 'Gather them' : 'Spread them out'; $('.go').ariaExpanded = String(out); $('.all').hidden = !L.length; $('.un').hidden = !last.length;
+  };
+  const say = (t) => { sr.textContent = t; }, front = () => (live()[out ? 0 : at]?.g || $('.un')).focus({ preventScroll: true });
+  const clear = (L, dir = 1, from = 0, v = 0) => { last.push([...list]); L.forEach((m, i) => { const q = m.e.style, a = `translate(calc(${q.getPropertyValue('--x')} + `; m.e.classList.remove('held'); q.transform = ''; list = list.filter((x) => x !== m); here--; if (calm.matches) return; const y = `),${q.getPropertyValue('--y')}) scale(${q.getPropertyValue('--z')})`; m.off = m.e.animate([{ transform: `${a}${from}px${y}`, opacity: q.getPropertyValue('--o') }, { transform: `${a}${dir * s.clientWidth}px${y}`, opacity: 0 }], { duration: Math.max(180, 440 - Math.abs(v) * 90), delay: i * 28, easing: v ? 'cubic-bezier(.2,.5,.6,1)' : 'cubic-bezier(.5,0,.8,.5)', fill: 'both' }); m.off.finished.then(() => { const o = m.off; m.off = 0; lay(); o.cancel(); }, () => {}); });
+    if (live().length < 2) out = false; lay(); say(`${L.length === 1 ? `${L[0].who} cleared` : `All ${L.length} cleared`}. ${live().length ? `${live().length} left.` : 'Nothing is waiting.'}`); };
+  $('.go').onclick = () => { out = !out; at = 0; lay(); say(out ? `${live().length} side by side.` : 'One pile.'); }; $('.all').onclick = () => { clear(live()); $('.un').focus({ preventScroll: true }); };
+  $('.un').onclick = () => { list = last.pop(); for (const m of list) { m.off?.cancel(); m.off = 0; } here = list.length; lay(); say(`Back: ${here} are waiting.`); if ($('.un').hidden) front(); };
+  all.forEach((m) => { m.x.onclick = () => { const i = live().indexOf(m); clear([m]); (live()[Math.min(i, live().length - 1)]?.x.tabIndex === 0 ? live()[Math.min(i, live().length - 1)].x : live()[0]?.g || $('.un')).focus({ preventScroll: true }); }; m.g.onclick = () => { if (h === 'done') { h = null; return; } if (!out && live().length > 1) $('.go').click(); }; });
+  ul.addEventListener('keydown', (e) => { const m = all.find((x) => x.e.contains(e.target)), L = live(), i = L.indexOf(m), d = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); if (out) L[i + d]?.g.focus(); else { at = Math.max(0, Math.min(L.length - 1, at + d)); lay(); front(); } } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); clear([m]); front(); } else if (e.key === 'Escape' && out) { out = false; at = i; lay(); front(); say('One pile.'); } });
+  // Sideways with the hand: past a third, or fast, and it is cleared.
+  ul.addEventListener('pointerdown', (e) => { const m = all.find((x) => x.g.contains(e.target)); if (m && !e.button) h = { m, x: e.clientX, y: e.clientY, p: e.clientX, t: e.timeStamp, v: 0, d: 0, id: e.pointerId }; });
+  ul.addEventListener('pointermove', (e) => { if (!h?.m) return; const dx = e.clientX - h.x; if (!h.on) { if (Math.abs(e.clientY - h.y) > 14) { h = null; return; } if (Math.abs(dx) < 8) return; h.on = 1; h.x = e.clientX; h.m.g.setPointerCapture(h.id); h.m.e.classList.add('held'); } h.d = e.clientX - h.x; h.v = h.v * .4 + (e.clientX - h.p) / Math.max(1, e.timeStamp - h.t) * .6; h.p = e.clientX; h.t = e.timeStamp; h.m.e.style.transform = `translate(calc(var(--x) + ${h.d}px),var(--y)) scale(var(--z)) rotate(${h.d * .008}deg)`; });
+  const drop = (e) => { const g = h; if (!g?.m) return; h = g.on ? 'done' : null; if (!g.on) return; setTimeout(() => { if (h === 'done') h = null; }, 60); if (e.type === 'pointerup' && Math.abs(g.d + g.v * 170) > g.m.e.offsetWidth * .34) { clear([g.m], Math.sign(g.d), g.d, g.v); return; } g.m.e.classList.remove('held'); g.m.e.style.transform = ''; }; for (const t of ['pointerup', 'pointercancel']) ul.addEventListener(t, drop);
+  if (matchMedia('(hover:hover)').matches && !calm.matches) st.addEventListener('pointermove', (e) => { if (h?.on || out) return; const b = st.getBoundingClientRect(); lean = ((e.clientX - b.left) / b.width - .5) * -2; lay(); });
+  new ResizeObserver(lay).observe(s); lay();
+  // They gather once, when somebody can see it.
+  if (here < DAY.length) new IntersectionObserver((v, o) => { if (!v[0].isIntersecting) return; o.disconnect(); const more = () => { if (list.length < DAY.length || here >= DAY.length) return; here++; lay(); setTimeout(more, 90); }; more(); }).observe(s);
+}
+</script>

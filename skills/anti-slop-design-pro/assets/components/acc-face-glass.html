@@ -1,0 +1,49 @@
+<!--
+id: acc-face-glass
+title: One press to come in: the picture behind the glass is yours, and stays soft until it knows you
+use: people who come back to something private and carry a phone or a key that can vouch for them
+not: the first visit; somebody has to be known before they can be recognised
+motion: rings close in on the disc while it waits; when it knows you the glass opens from the disc to the corners in under a second
+keys: the disc is one button; Escape stops the waiting; the other ways open under it
+picture: the person's own, blurred in the page until they are in. On your page, send a blurred one, not this one
+-->
+<style>
+.c-acc-face-glass{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--y:19rem;color:#fff;background:#000}
+.c-acc-face-glass .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.c-acc-face-glass .far{inset:-6%;width:112%;height:112%;filter:blur(34px) brightness(.66) saturate(1.3)}
+.c-acc-face-glass .near{clip-path:circle(var(--r) at 50% var(--y));--r:8.6rem;filter:blur(13px) brightness(.8) saturate(1.2);scale:1.04;transform-origin:50% var(--y);transition:clip-path .9s cubic-bezier(.35,0,.15,1),filter .8s,scale .9s cubic-bezier(.35,0,.15,1)}
+.c-acc-face-glass[data-s=wait] .near{filter:blur(5px) brightness(.86) saturate(1.1);transition-duration:.9s,1.5s,.9s}.c-acc-face-glass[data-s=in] .near{--r:150%;filter:none;scale:1}
+.c-acc-face-glass::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.72));opacity:0;transition:opacity .6s;pointer-events:none}.c-acc-face-glass[data-s=in]::after{opacity:1}
+.c-acc-face-glass .in{position:relative;z-index:1;height:44rem}
+.c-acc-face-glass .disc{all:unset;position:absolute;left:calc(50% - 8.6rem);top:calc(var(--y) - 8.6rem);width:17.2rem;height:17.2rem;border-radius:50%;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 50% 0,rgb(255 255 255/.3),#0000 52%),radial-gradient(circle at 50% 108%,rgb(255 255 255/.24),#0000 40%);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.5),inset 1.5px 2.5px 1px -1px #fff,inset -1.5px -2px 1px -1px rgb(255 255 255/.7),inset 0 -20px 34px -18px rgb(255 255 255/.5),0 30px 60px -20px rgb(0 0 0/.6);transition:scale .5s var(--spring),opacity .3s}
+.c-acc-face-glass .disc span{font:var(--display-weight) 2.9rem/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);text-shadow:0 1px 20px rgb(0 0 0/.4);transition:opacity .2s}.c-acc-face-glass[data-s=wait] .disc span{opacity:0}
+.c-acc-face-glass .disc:active{scale:.95}.c-acc-face-glass .disc:focus-visible{outline:3px solid #fff;outline-offset:8px}.c-acc-face-glass[data-s=in] .disc{opacity:0;scale:1.5;visibility:hidden;transition:scale .6s,opacity .3s,visibility 0s .3s}
+.c-acc-face-glass .rg{position:absolute;left:50%;top:var(--y);width:0;height:0;pointer-events:none}.c-acc-face-glass .rg i{position:absolute;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%;box-sizing:border-box;border:2px solid #fff;opacity:0}
+.c-acc-face-glass[data-s=wait] .rg i{animation:c-acc-face-glass-ring 1.8s calc(var(--i)*.6s) cubic-bezier(.3,0,.3,1) infinite}
+@keyframes c-acc-face-glass-ring{from{scale:1.26;opacity:0}40%{opacity:.75}to{scale:1;opacity:0}}
+.c-acc-face-glass .t{position:absolute;left:0;right:0;top:calc(var(--y) + 10.6rem);display:grid;justify-items:center;gap:16px;padding:0 20px;text-align:center}
+.c-acc-face-glass .t p{margin:0;font-weight:600;font-size:1.125rem;line-height:1.45;max-width:36ch;text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-acc-face-glass .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.c-acc-face-glass .row button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(255 255 255/.15)}.c-acc-face-glass .row button:active{scale:.95}.c-acc-face-glass .row button:focus-visible{outline:3px solid #fff;outline-offset:3px}.c-acc-face-glass [hidden]{display:none!important}
+.c-acc-face-glass .hi{position:absolute;left:clamp(22px,4cqi,44px);right:clamp(22px,4cqi,44px);bottom:clamp(22px,4cqi,42px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;opacity:0;visibility:hidden;translate:0 20px}.c-acc-face-glass[data-s=in] .hi{opacity:1;visibility:visible;translate:none;transition:opacity .4s .45s,translate .6s .45s var(--ease-out)}
+.c-acc-face-glass h2{margin:0;font:var(--display-weight) clamp(3rem,9cqi,6.2rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.056em;outline:none;text-wrap:balance}.c-acc-face-glass .hi p{margin:14px 0 0;font-weight:600;font-size:1.0625rem}.c-acc-face-glass .out{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}.c-acc-face-glass .out:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:34rem){.c-acc-face-glass .in{--y:14.5rem}.c-acc-face-glass .near{--y:14.5rem}.c-acc-face-glass .hi{align-items:start;flex-direction:column}}
+@media (forced-colors:active){.c-acc-face-glass button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-acc-face-glass::after,.c-acc-face-glass :is(.near,.disc,.disc span,.hi,button){transition:none!important}.c-acc-face-glass[data-s=wait] .rg i{animation:none;opacity:.6;scale:calc(1.1 + var(--i)*.14)}}
+</style>
+<section class="c-acc-face-glass" aria-label="Sign in, a sample" data-s="idle"><img class="im far" src="pictures/city-2.webp" alt=""><img class="im near" src="pictures/city-2.webp" alt="">
+<div class="in"><div class="rg" aria-hidden="true"><i style="--i:0;--d:17.6rem"></i><i style="--i:1;--d:17.6rem"></i><i style="--i:2;--d:17.6rem"></i></div>
+<button class="disc" type="button"><span>Come in</span></button>
+<div class="t"><p role="status">One press, and your phone or key says it is you. No password.</p><div class="row"><button class="stop" type="button" hidden>Stop</button><button class="oth" type="button" aria-expanded="false">Another way</button></div><div class="row ways" hidden><button type="button">Send me a code</button><button type="button">Ask my other phone</button><button type="button">I have lost them all</button></div></div>
+<div class="hi"><div><h2 tabindex="-1"></h2><p>Your 1,204 pictures are here. A sample: nothing was sent.</p></div><button class="out" type="button">Sign out</button></div></div></section>
+<script type="module">
+const WAYS = ['We would send six figures to the email you gave us. They work for ten minutes.', 'Your other phone would light up and ask. Press yes on it, and you are in here.', 'Then a person helps you, and it takes a day. That is slow on purpose: it keeps others out.'];
+for (const s of document.querySelectorAll('.c-acc-face-glass')) {
+  const $ = (q) => s.querySelector(q), p = $('.t p'), disc = $('.disc'), ways = $('.ways'), oth = $('.oth'); let wait = 0; $('.hi').inert = true;
+  const state = (n) => { s.dataset.s = n; if (n === 'wait') { ways.hidden = true; oth.ariaExpanded = 'false'; } $('.stop').hidden = n !== 'wait'; oth.hidden = n === 'wait' || !ways.hidden; $('.hi').inert = n !== 'in'; $('.t').inert = n === 'in'; $('.t').style.opacity = n === 'in' ? 0 : 1; disc.ariaLabel = n === 'wait' ? 'Waiting for your phone or key' : 'Come in'; };
+  const stop = (t) => { clearTimeout(wait); state('idle'); p.textContent = t; disc.focus({ preventScroll: true }); };
+  // Here two seconds pass and the answer is yes. On your page: navigator.credentials.get({ publicKey, signal }), with the signal stopped by the button.
+  disc.onclick = () => { if (s.dataset.s === 'wait') return; state('wait'); p.textContent = 'Look at your phone, or touch your key.'; wait = setTimeout(() => { const h = new Date().getHours(); $('h2').textContent = `Good ${h < 5 ? 'night' : h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}, Asha`; state('in'); $('h2').focus({ preventScroll: true }); }, 2200); };
+  $('.stop').onclick = () => stop('Stopped. Nobody came in, and nothing changed.'); s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && s.dataset.s === 'wait') stop('Stopped. Nobody came in, and nothing changed.'); });
+  oth.onclick = () => { ways.hidden = !ways.hidden; oth.ariaExpanded = String(!ways.hidden); oth.hidden = !ways.hidden; if (!ways.hidden) ways.firstChild.focus({ preventScroll: true }); }; [...ways.children].forEach((b, i) => { b.onclick = () => { p.textContent = WAYS[i]; }; }); $('.out').onclick = () => stop('You are out. The picture is soft again.');
+}
+</script>

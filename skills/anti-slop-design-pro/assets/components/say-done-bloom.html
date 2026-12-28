@@ -1,0 +1,48 @@
+<!--
+id: say-done-bloom
+title: It worked: day breaks from the button over the whole card
+use: the end of something people waited for or paid for: a berth, a table, a place on a course
+not: saving a form or ticking a box; a small word is enough
+motion: light opens from the pressed button to the corners in under a second, the same picture goes from night to morning, and then the three next things come in one after another
+keys: Enter books; the hand then stands on the headline, with the calendar and the way back after it
+picture: a dawn. The night is made from the same picture, darkened
+-->
+<style>
+.c-say-done-bloom{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--px:50%;--py:60%;--n:oklch(from var(--accent) .2 .06 275);--k:oklch(from var(--accent) .25 .07 290);color:#fff;background:var(--n)}
+.c-say-done-bloom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 100%}
+.c-say-done-bloom .night{filter:brightness(.62) saturate(.9)}.c-say-done-bloom .veil{position:absolute;inset:0;background:linear-gradient(oklch(from var(--n) l .09 h/.86),oklch(from var(--n) .3 .1 290/.62) 60%,oklch(from var(--n) l .08 h/.4))}
+.c-say-done-bloom .day{position:absolute;inset:0;clip-path:circle(0 at var(--px) var(--py));transition:clip-path .32s}
+.c-say-done-bloom .day::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(255 255 255/.3),#0000 70%)}
+.c-say-done-bloom .lit{position:absolute;left:var(--px);top:var(--py);width:200cqmax;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#fff 18%,oklch(from var(--accent) .95 .07 85/.9) 34%,oklch(from var(--accent) .86 .12 60/.4) 48%,#0000 62%);scale:0;opacity:0;pointer-events:none}
+.c-say-done-bloom.yes .day{clip-path:circle(142% at var(--px) var(--py));transition:clip-path .95s cubic-bezier(.3,0,.15,1)}.c-say-done-bloom.yes .lit{animation:c-say-done-bloom-lit 1.05s cubic-bezier(.3,0,.2,1)}
+@keyframes c-say-done-bloom-lit{0%{scale:.02;opacity:1}55%{opacity:.95}100%{scale:1.15;opacity:0}}
+.c-say-done-bloom .in{position:relative;z-index:1;display:grid;min-height:45rem}
+.c-say-done-bloom .a,.c-say-done-bloom .b{grid-area:1/1;display:grid;justify-items:center;align-content:start;text-align:center;padding:clamp(40px,7cqi,78px) clamp(20px,3.6cqi,40px) clamp(24px,3.6cqi,40px)}
+.c-say-done-bloom .a{transition:opacity .2s}.c-say-done-bloom.yes .a{opacity:0;visibility:hidden}
+.c-say-done-bloom h2{margin:0;font:var(--display-weight) clamp(3rem,9.6cqi,6.6rem)/.94 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.058em;text-wrap:balance;max-width:11ch;outline:none}
+.c-say-done-bloom .a p{margin:22px 0 34px;font-weight:600;font-size:1.1875rem;line-height:1.5;text-wrap:balance;max-width:34ch}
+.c-say-done-bloom .go{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);min-height:64px;padding:0 38px;font-size:1.25rem;color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}.c-say-done-bloom button:active{scale:.95}.c-say-done-bloom .go:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.c-say-done-bloom .b{color:var(--k);opacity:0;visibility:hidden;grid-template-rows:auto auto 1fr auto}.c-say-done-bloom.yes .b{opacity:1;visibility:visible;transition:opacity .3s .42s}
+.c-say-done-bloom .b>p{margin:16px 0 0;font-weight:600;font-size:1.1875rem}
+.c-say-done-bloom ol{list-style:none;align-self:end;margin:40px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;color:#fff}
+.c-say-done-bloom li{box-sizing:border-box;padding:18px 22px;border-radius:min(calc(var(--r-l)*.55),36px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);opacity:0;translate:0 26px}.c-say-done-bloom.yes li{opacity:1;translate:none;transition:opacity .35s,translate .6s var(--spring);transition-delay:calc(.6s + var(--i)*.09s)}
+.c-say-done-bloom li b{display:block;font-size:1.375rem;font-weight:600;letter-spacing:-.025em;line-height:1.2}.c-say-done-bloom li span{display:block;margin-top:5px;font-weight:500;line-height:1.4;text-wrap:pretty}
+.c-say-done-bloom .ft{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.c-say-done-bloom .ft button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}.c-say-done-bloom .ft .cal{color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55);-webkit-backdrop-filter:none;backdrop-filter:none}.c-say-done-bloom .ft button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:44rem){.c-say-done-bloom ol{grid-template-columns:1fr;gap:8px}.c-say-done-bloom li{padding:14px 20px}.c-say-done-bloom .ft button{flex:1}.c-say-done-bloom img{object-position:50% 100%}}
+@media (forced-colors:active){.c-say-done-bloom button,.c-say-done-bloom li{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-say-done-bloom :is(.day,.a,.b,li,button){transition:none!important}.c-say-done-bloom.yes .lit{animation:none}}
+</style>
+<section class="c-say-done-bloom" aria-label="A berth on a night train, a sample booking"><img class="night" src="pictures/city-4.webp" alt=""><div class="veil"></div><div class="day"><img src="pictures/city-4.webp" alt="A long bridge on tall cables over still water at dawn"></div><div class="lit"></div>
+<div class="in"><div class="a"><h2>Sleep over the river</h2><p>Night train, Friday 22:10. Berth 14, lower, with sheets and a reading lamp. €89</p><button class="go" type="button">Book berth 14</button></div>
+<div class="b" role="group" aria-label="Booked"><h2 class="d" tabindex="-1">Berth 14 is yours</h2><p></p><ol><li style="--i:0"><b>Now</b><span>Your ticket is in your post. It opens without a connection.</span></li><li style="--i:1"><b>Friday 21:40</b><span>Doors open, carriage 6. The kettle is already on.</span></li><li style="--i:2"><b>Saturday 6:50</b><span>We knock before the bridge, so you see it.</span></li></ol><div class="ft"><button class="cal" type="button">Add to calendar</button><button class="no" type="button">Give it back</button></div></div></div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-say-done-bloom')) {
+  const $ = (q) => s.querySelector(q), go = $('.go'), b = $('.b'), a = $('.a'), fri = new Date(); fri.setHours(22, 10, 0, 0); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7)); const say = fri.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); b.inert = true;
+  $('.b>p').textContent = `${say}, 22:10. Paid, €89.`;
+  const at = () => { const r = s.getBoundingClientRect(), q = go.getBoundingClientRect(); s.style.setProperty('--px', `${q.left + q.width / 2 - r.left}px`); s.style.setProperty('--py', `${q.top + q.height / 2 - r.top}px`); };
+  go.onclick = () => { at(); s.classList.add('yes'); a.inert = true; b.inert = false; $('.d').focus({ preventScroll: true }); };
+  $('.no').onclick = () => { at(); s.classList.remove('yes'); b.inert = true; a.inert = false; go.focus({ preventScroll: true }); };
+  // A real calendar file, made here.
+  $('.cal').onclick = (e) => { const f = (d) => d.toISOString().replace(/[-:]|\.\d+/g, ''), end = new Date(fri); end.setDate(end.getDate() + 1); end.setHours(7, 20); const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//sample//night train//EN', 'BEGIN:VEVENT', `UID:berth-14-${+fri}@sample`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(fri)}`, `DTEND:${f(end)}`, 'SUMMARY:Night train\\, berth 14', 'LOCATION:Carriage 6', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' })); l.download = 'night-train.ics'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000); e.target.textContent = 'File saved'; };
+}
+</script>

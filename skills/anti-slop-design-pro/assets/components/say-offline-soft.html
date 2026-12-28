@@ -1,0 +1,52 @@
+<!--
+id: say-offline-soft
+title: The connection goes and the page cools; it comes back and warmth runs out from your hand
+use: an app that still does most things without a connection, and wants to say which
+not: a page that is only a page; one line in the corner is enough there
+motion: colour drains in a second and a half when the connection goes; when it comes back, warmth runs outward from the button in under a second
+keys: one button to try again, reached with Tab; the page also listens to the browser going on and off line
+picture: one with a lot of warm colour in it, so its going is felt
+-->
+<style>
+.c-say-offline-soft{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);--px:50%;--py:92%;color:#fff}
+.c-say-offline-soft :is(.cold,.warm){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:50% 40%}
+.c-say-offline-soft .cold{filter:grayscale(.9) brightness(.74) contrast(.86)}.c-say-offline-soft .warm{filter:brightness(.8) saturate(1.1);opacity:0;transition:opacity 1.5s ease-in-out}
+.c-say-offline-soft::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(oklch(from var(--accent) .34 .055 240/.62),oklch(from var(--accent) .4 .05 240/.42) 60%,oklch(from var(--accent) .28 .05 245/.6));transition:opacity 1.2s}
+.c-say-offline-soft.on::after{opacity:0}.c-say-offline-soft.on .warm{opacity:1;transition:none}.c-say-offline-soft.on.run .warm{animation:c-say-offline-soft-warm .95s cubic-bezier(.35,0,.2,1) both}
+@keyframes c-say-offline-soft-warm{from{clip-path:circle(0 at var(--px) var(--py))}to{clip-path:circle(150% at var(--px) var(--py))}}
+.c-say-offline-soft .in{display:grid;grid-template-rows:1fr auto auto;min-height:44rem;padding:clamp(24px,3.6cqi,40px)}
+.c-say-offline-soft .hd{position:relative;isolation:isolate;align-self:center;justify-self:center;text-align:center;padding:24px 0 34px;text-shadow:0 2px 30px rgb(0 0 0/.55),0 1px 3px rgb(0 0 0/.3)}
+.c-say-offline-soft .hd::before{content:"";position:absolute;inset:-22% -26%;z-index:-1;background:radial-gradient(closest-side,rgb(0 0 0/.62),rgb(0 0 0/.34) 60%,#0000)}
+.c-say-offline-soft h2{margin:0;font:var(--display-weight) clamp(3.6rem,12.4cqi,8.4rem)/.92 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.06em}
+.c-say-offline-soft .hd p{margin:18px auto 0;max-width:36ch;font-weight:600;font-size:1.1875rem;line-height:1.45;text-wrap:balance}
+.c-say-offline-soft ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.c-say-offline-soft li{display:grid;grid-template:auto 1fr auto/1fr auto;gap:4px 10px;min-height:10.5rem;box-sizing:border-box;padding:20px 22px;border-radius:min(calc(var(--r-l)*.6),40px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);transition:color .4s}
+.c-say-offline-soft li b{align-self:end;grid-area:3/1/4/3;font-weight:600;line-height:1.35;font-size:1rem;text-wrap:pretty}.c-say-offline-soft li span{font-size:1.375rem;font-weight:600;letter-spacing:-.02em}
+.c-say-offline-soft li i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#000;transition:background .4s,color .4s}.c-say-offline-soft li svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px;stroke-width:2.4}
+.c-say-offline-soft li.no{color:rgb(255 255 255/.82)}.c-say-offline-soft li.no i{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.7)}
+.c-say-offline-soft .ft{display:flex;justify-content:center;margin-top:20px}
+.c-say-offline-soft .ft button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55);min-width:15rem}.c-say-offline-soft .ft button:active{scale:.96}.c-say-offline-soft .ft button:focus-visible{outline:3px solid #fff;outline-offset:4px}.c-say-offline-soft .ft button[aria-disabled=true]{opacity:.75}
+@container (max-width:46rem){.c-say-offline-soft ul{grid-template-columns:1fr 1fr}}
+@container (max-width:30rem){.c-say-offline-soft li{min-height:9rem;padding:16px 17px}.c-say-offline-soft li span{font-size:1.1875rem}.c-say-offline-soft ul{gap:9px}}
+@media (forced-colors:active){.c-say-offline-soft li,.c-say-offline-soft button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-say-offline-soft::after,.c-say-offline-soft :is(.warm,li,li i,button){transition:none!important;animation:none!important}}
+</style>
+<section class="c-say-offline-soft" aria-label="A walking app without a connection, a sample"><img class="cold" src="pictures/place-11.webp" alt="" ><img class="warm" src="pictures/place-11.webp" alt="An autumn forest from above, crowns in red, orange and green">
+<div class="in"><div class="hd" role="status"><h2></h2><p></p></div>
+<ul aria-label="What works now"></ul>
+<div class="ft"><button type="button"></button></div></div></section>
+<script type="module">
+const YES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>', LATE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5.5l3.2 2"/></svg>', clock = (t) => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+for (const s of document.querySelectorAll('.c-say-offline-soft')) {
+  const h = s.querySelector('h2'), p = s.querySelector('p'), ul = s.querySelector('ul'), b = s.querySelector('button'); let on = false, since = Date.now(), busy = 0;
+  const draw = () => {
+    const at = clock(since), rows = [['Walks', 1, 'All 14 are on this phone'], ['Map', 1, 'This valley, to every path'], ['Weather', on, on ? '8 degrees, dry until six' : `As it was at ${at}`], ['Photos', on, on ? 'Both have gone up' : 'Two wait here, and go later']];
+    ul.innerHTML = rows.map(([n, ok, t]) => `<li${ok ? '' : ' class="no"'}><span>${n}</span><i>${ok ? YES : LATE}</i><b>${t}</b></li>`).join('');
+    h.textContent = on ? 'Back again' : 'Out of reach'; p.textContent = on ? `Everything is as you left it. You were away for ${busy || 'a moment'}.` : `No connection since ${at}. Keep walking: nothing you do here is lost.`; b.textContent = on ? 'Lose it again' : 'Look for a connection'; s.classList.toggle('on', on);
+  };
+  const set = (v) => { if (v === on) return; if (v) { const n = Math.max(1, Math.round((Date.now() - since) / 1000)); busy = n < 60 ? `${n} ${n === 1 ? 'second' : 'seconds'}` : `${Math.round(n / 60)} min`; const a = s.getBoundingClientRect(), c = b.getBoundingClientRect(); s.style.setProperty('--px', `${c.left + c.width / 2 - a.left}px`); s.style.setProperty('--py', `${c.top + c.height / 2 - a.top}px`); s.classList.add('run'); } else { since = Date.now(); s.classList.remove('run'); } on = v; draw(); };
+  // In this sample the search takes a second and always finds something. On your page, ask your own server.
+  b.onclick = () => { if (b.ariaDisabled === 'true') return; if (on) return set(false); b.textContent = 'Looking…'; b.ariaDisabled = 'true'; setTimeout(() => { b.ariaDisabled = 'false'; set(true); }, 900); };
+  addEventListener('offline', () => set(false)); addEventListener('online', () => set(true)); draw();
+}
+</script>

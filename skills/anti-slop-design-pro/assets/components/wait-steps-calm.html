@@ -1,0 +1,52 @@
+<!--
+id: wait-steps-calm
+title: A long job told step by step, that you may leave and be told about
+use: work of five minutes to an hour with real stages: a book to print, a move of many files, a film to cut
+not: a wait of seconds, or stages you would have to invent
+motion: when a step is done the column moves up one line on a spring; left alone, everything folds into one quiet line
+keys: Tab to Leave it running, Enter; the line is a button that brings it all back
+picture: something still, with fog or sky in it
+-->
+<style>
+.c-wait-steps-calm{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:#000}
+.c-wait-steps-calm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:50% 62%;filter:brightness(.62) saturate(1.05);transition:filter .8s}.c-wait-steps-calm.away img{filter:brightness(.92) saturate(1.1)}.c-wait-steps-calm.done img{filter:brightness(.84) saturate(1.15)}
+.c-wait-steps-calm .in{position:relative;height:46rem}
+.c-wait-steps-calm .col{position:absolute;left:clamp(22px,8cqi,90px);right:22px;top:15.4rem;transition:opacity .35s,translate .5s var(--ease-out)}
+.c-wait-steps-calm ol{list-style:none;margin:0;padding:0;transform:translateY(calc(var(--at)*-4.7rem));transition:transform .7s cubic-bezier(.3,1.25,.4,1)}
+.c-wait-steps-calm li{height:4.7rem;display:flex;align-items:center;gap:20px;font:var(--display-weight) clamp(2.3rem,7.6cqi,5rem)/1 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.052em;white-space:nowrap;transform-origin:0 50%;opacity:calc(1 - var(--f)*.2);scale:.54;transition:scale .7s cubic-bezier(.3,1.25,.4,1),opacity .5s;color:rgb(255 255 255/.9)}.c-wait-steps-calm li.now{scale:1;opacity:1;color:#fff}.c-wait-steps-calm li.off{opacity:0}
+.c-wait-steps-calm li small{font:600 1.875rem/1 var(--font-body);letter-spacing:-.01em}.c-wait-steps-calm li.now small{font-size:1.0625rem;letter-spacing:0}
+.c-wait-steps-calm .ln{height:4px;width:min(30rem,calc(100% - 22px));border-radius:9px;background:rgb(255 255 255/.26);overflow:hidden;position:absolute;top:5.2rem;left:3px}.c-wait-steps-calm .ln i{display:block;height:100%;background:#fff;border-radius:9px;transform-origin:0 50%;transform:scaleX(var(--s))}
+.c-wait-steps-calm li.now~li{translate:0 1.4rem}
+.c-wait-steps-calm .ft{position:absolute;left:clamp(22px,8cqi,90px);right:clamp(22px,4cqi,44px);bottom:clamp(22px,4cqi,44px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;transition:opacity .3s}.c-wait-steps-calm p{margin:0;font-weight:600;font-size:1.0625rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.c-wait-steps-calm button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);color:#000;background:linear-gradient(#fff,rgb(255 255 255/.9));box-shadow:inset 0 -2px 4px rgb(0 0 0/.09),0 1px 2px rgb(0 0 0/.2),0 16px 30px -12px rgb(0 0 0/.55)}.c-wait-steps-calm button:active{scale:.96}.c-wait-steps-calm button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-wait-steps-calm .free{position:absolute;inset:0;display:grid;place-items:center;padding:0 22px 5rem;text-align:center;opacity:0;visibility:hidden;transition:opacity .4s}.c-wait-steps-calm h2{margin:0;font:var(--display-weight) clamp(3rem,10.6cqi,7.2rem)/.92 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.06em;text-wrap:balance;max-width:10ch;outline:none;text-shadow:0 2px 40px rgb(0 0 0/.35)}
+.c-wait-steps-calm .pill{position:absolute;left:50%;bottom:clamp(20px,3cqi,32px);translate:-50% 90px;display:flex;justify-content:space-between;gap:18px;width:min(28rem,100cqi - 32px);min-height:62px;padding:0 26px;background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);opacity:0;visibility:hidden;transition:translate .55s var(--spring),opacity .3s,scale .35s var(--spring);overflow:hidden}.c-wait-steps-calm .pill::after{content:"";position:absolute;left:26px;right:26px;bottom:9px;height:3px;border-radius:9px;background:#fff;transform-origin:0 50%;transform:scaleX(var(--all))}.c-wait-steps-calm .pill span:last-child{font-variant-numeric:tabular-nums}
+.c-wait-steps-calm:is(.away,.done) :is(.col,.ft){opacity:0;visibility:hidden}.c-wait-steps-calm.away .col{translate:0 60px}.c-wait-steps-calm:is(.away,.done) .free{opacity:1;visibility:visible}.c-wait-steps-calm.away .pill{opacity:1;visibility:visible;translate:-50% 0}
+.c-wait-steps-calm .rd{display:grid;justify-items:center;gap:26px}.c-wait-steps-calm .rd [hidden]{display:none}.c-wait-steps-calm .rd p{font-size:1.1875rem;text-shadow:0 1px 14px rgb(0 0 0/.5)}
+.c-wait-steps-calm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:34rem){.c-wait-steps-calm li{height:3.6rem;font-size:9.6cqi}.c-wait-steps-calm ol{transform:translateY(calc(var(--at)*-3.6rem))}.c-wait-steps-calm .ln{top:4rem}.c-wait-steps-calm li:not(.now) small{display:none}.c-wait-steps-calm li.now small{position:absolute;top:4.9rem;left:0}.c-wait-steps-calm li.now~li{translate:0 3.2rem}}
+@media (forced-colors:active){.c-wait-steps-calm button{border:2px solid ButtonText}.c-wait-steps-calm .ln i,.c-wait-steps-calm .pill::after{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-wait-steps-calm :is(img,ol,li,.col,.ft,.free,.pill,button){transition:none!important}}
+</style>
+<section class="c-wait-steps-calm" aria-label="Your book is being made, a sample"><img src="pictures/green-1.webp" alt="A straight path between tall pines in morning fog"><div class="in">
+<div class="col"><ol></ol><div class="ln"><i></i></div></div><div class="ft"><button class="go" type="button">Leave it running</button><p class="left"></p></div>
+<div class="free"><div class="rd"><h2 tabindex="-1"></h2><p hidden></p><button class="ag" type="button" hidden>Make another</button></div></div><button class="pill" type="button"><span></span><span></span></button><span class="sr" role="status"></span></div></section>
+<script type="module">
+// Minutes are what your own server says each step takes. In this sample a minute passes in a second and a half.
+const STEP = [['Reading 48 pages', 2], ['Checking the names', 3], ['Setting the type', 5], ['Making a proof', 3], ['Folding and sewing', 4]], ALL = STEP.reduce((a, s) => a + s[1], 0), MIN = 1500, mins = (n) => n < 1 ? 'less than a minute' : `${Math.ceil(n)} ${Math.ceil(n) === 1 ? 'minute' : 'minutes'}`;
+for (const s of document.querySelectorAll('.c-wait-steps-calm')) {
+  const $ = (q) => s.querySelector(q), ol = $('ol'), h = $('h2'), pill = $('.pill'), sr = $('.sr'); let t = 0, last = 0, at = -1, away = false, raf = 0;
+  ol.innerHTML = STEP.map(([n, m]) => `<li><span>${n}</span><small>${mins(m)}</small></li>`).join(''); const L = [...ol.children];
+  const show = () => { const over = t >= ALL; s.classList.toggle('away', away && !over); s.classList.toggle('done', over); $('.col').inert = $('.ft').inert = away || over; pill.inert = !away || over; $('.free').inert = !away && !over; h.textContent = over ? 'Your book is made' : 'Go for a walk'; $('.rd p').hidden = $('.ag').hidden = !over; $('.rd p').textContent = `48 pages, sewn, in ${ALL} minutes. It is on the shelf.`; };
+  const draw = () => {
+    let i = 0, a = 0; while (i < STEP.length - 1 && a + STEP[i][1] <= t) a += STEP[i++][1]; const left = ALL - t, f = Math.min(1, (t - a) / STEP[i][1]); s.style.setProperty('--s', f.toFixed(4)); s.style.setProperty('--all', (t / ALL).toFixed(4));
+    if (i !== at) { at = i; ol.style.setProperty('--at', i); L.forEach((l, k) => { const d = Math.abs(k - i); l.classList.toggle('now', !d); l.classList.toggle('off', d > 2); l.style.setProperty('--f', d); if (d) l.removeAttribute('aria-current'); else l.setAttribute('aria-current', 'step'); }); sr.textContent = `${STEP[i][0]}. ${mins(left)} still.`; }
+    L.forEach((l, k) => { const w = k < i ? 'done' : k > i ? mins(STEP[k][1]) : `${mins(STEP[k][1] * (1 - f))} left`; if (l.lastChild.textContent !== w) l.lastChild.textContent = w; }); const w = `About ${mins(left)} in all. We tell you when it is done.`; if ($('.left').textContent !== w) { $('.left').textContent = w; pill.firstChild.textContent = STEP[i][0]; pill.lastChild.textContent = mins(left).replace('less than a minute', 'nearly'); }
+    if (pill.firstChild.textContent !== STEP[i][0]) pill.firstChild.textContent = STEP[i][0];
+  };
+  const tick = (n) => { t += Math.min(400, n - last) / MIN; last = n; if (t >= ALL) { t = ALL; const mine = s.contains(document.activeElement); draw(); show(); if (mine) h.focus({ preventScroll: true }); else sr.textContent = 'Your book is made.'; away = false; raf = 0; return; } draw(); raf = requestAnimationFrame(tick); };
+  const go = () => { cancelAnimationFrame(raf); t = 0; at = -1; away = false; draw(); show(); last = performance.now(); raf = requestAnimationFrame(tick); };
+  $('.go').onclick = () => { away = true; show(); pill.focus({ preventScroll: true }); sr.textContent = 'It goes on by itself. We tell you when it is done.'; }; pill.onclick = () => { away = false; show(); $('.go').focus({ preventScroll: true }); }; $('.ag').onclick = () => { go(); $('.go').focus({ preventScroll: true }); };
+  draw(); show(); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); go(); } }).observe(s);
+}
+</script>

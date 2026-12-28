@@ -1,0 +1,40 @@
+<!--
+id: wait-number-big
+title: One enormous number that fills with the picture it is counting for
+use: one large thing that takes two to twenty seconds: a picture, a film, a map of a whole country
+not: when the share is not known; a number that guesses is a lie
+motion: the picture rises inside the figures as it comes; at a hundred the figures open and you go through them into it, in most of a second
+keys: nothing to do while it comes; afterwards one button plays it again
+picture: strong and dark enough to read as a number on white
+-->
+<style>
+.c-wait-number-big{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);background:#fff;color:#000}
+.c-wait-number-big .in{position:relative;height:42rem}
+.c-wait-number-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.c-wait-number-big .pl{position:absolute;inset:0;display:grid;align-items:center;background:#fff;mix-blend-mode:screen;overflow:hidden}
+.c-wait-number-big .n{display:flex;justify-content:start;gap:.12em;align-items:end;margin:-1.5rem clamp(22px,3.6cqi,42px) 0;font:var(--display-weight) min(56cqi,38rem)/.9 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.075em;font-variant-numeric:tabular-nums;padding:0 0 .06em;color:#0000;background:linear-gradient(to top,#000 calc(14% + var(--p)*.66%),rgb(0 0 0/.17) calc(14.4% + var(--p)*.66%));-webkit-background-clip:text;background-clip:text;transform-origin:var(--ox,.36em) 50%}
+.c-wait-number-big .n small{font-size:.44em;letter-spacing:-.03em}.c-wait-number-big.full small{display:none}
+.c-wait-number-big.full .pl{opacity:0;visibility:hidden;transition:opacity .34s .42s,visibility 0s .8s}.c-wait-number-big.full .n{transform:scale(44);transition:transform .84s cubic-bezier(.6,0,.9,.5)}
+.c-wait-number-big .cap{position:absolute;left:0;right:0;bottom:clamp(22px,3.4cqi,38px);display:flex;justify-content:space-between;gap:20px;padding:0 clamp(22px,3.6cqi,42px);margin:0;font-weight:600;font-size:1.125rem;line-height:1.4;font-variant-numeric:tabular-nums;transition:opacity .2s}.c-wait-number-big.full .cap{opacity:0}
+.c-wait-number-big .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:18px;padding:clamp(22px,3.6cqi,42px);color:#fff;opacity:0;visibility:hidden;background:linear-gradient(rgb(0 0 0/.3),#0000 44%)}.c-wait-number-big.full .end{opacity:1;visibility:visible;transition:opacity .4s .8s}
+.c-wait-number-big h2{margin:0;font:var(--display-weight) clamp(3rem,10cqi,7rem)/.9 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);letter-spacing:-.06em}.c-wait-number-big .end p{margin:12px 0 0;font-weight:600;font-size:1.0625rem}.c-wait-number-big button{all:unset;box-sizing:border-box;display:inline-grid;grid-auto-flow:column;place-items:center;place-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:min(var(--radius-control),99px);font-weight:600;font-size:1.0625rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring);background:var(--glass);box-shadow:var(--glass-edge);color:var(--glass-ink);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);align-self:end}.c-wait-number-big button:active{scale:.95}.c-wait-number-big button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:34rem){.c-wait-number-big .n{font-size:68cqi}.c-wait-number-big .n small{font-size:.3em;padding-bottom:.18em}}
+@media (forced-colors:active){.c-wait-number-big .pl{mix-blend-mode:normal;background:Canvas}.c-wait-number-big .n{color:CanvasText;background:none}}
+@media (prefers-reduced-motion:reduce){.c-wait-number-big.full .n{transform:none;transition:none}.c-wait-number-big.full :is(.pl,.end,.cap),.c-wait-number-big .cap{transition:none}}
+</style>
+<section class="c-wait-number-big" aria-label="A photograph on its way"><div class="in"><img src="pictures/place-14.webp" alt="Red sand and dark red cliffs under a deep blue sky, with one small car"><div class="pl" aria-hidden="true"><div class="n"></div></div><p class="cap"><span class="a"></span><span class="b"></span></p><div class="end"><div><h2>Wadi Rum</h2><p>Jordan. Photograph by Evan Qu.</p></div><button type="button">Play it again</button></div><span role="progressbar" aria-label="Photograph" aria-valuemin="0" aria-valuemax="100"></span></div></section>
+<script type="module">
+// The file is 140 KB and here already; this sample lets it in slowly. On your page, read the body of fetch() and add up the lengths of its pieces.
+const KB = 140, TIME = 5200;
+for (const s of document.querySelectorAll('.c-wait-number-big')) {
+  const $ = (q) => s.querySelector(q), n = $('.n'), bar = $('[role=progressbar]'), end = $('.end'); let raf = 0, t0 = 0;
+  const put = (v) => { const p = Math.floor(v * 100); s.style.setProperty('--p', v * 100); if (n.dataset.p !== String(p)) { n.dataset.p = p; n.innerHTML = `<span>${p}</span><small>%</small>`; bar.ariaValueNow = p; } $('.a').textContent = `${Math.round(v * KB)} of ${KB} KB`; const left = Math.ceil((1 - v) * TIME / 1000); $('.b').textContent = left > 1 ? `${left} seconds` : 'nearly'; };
+  // Lines do not run evenly: it comes in bursts, but never goes back.
+  const tick = (t) => { const x = Math.min(1, (t - t0) / TIME), v = x >= 1 ? 1 : Math.max(0, Math.min(.999, x + Math.sin(x * 19) * .03 * (1 - x))); s.v = Math.max(s.v, v); put(s.v); if (x < 1) { raf = requestAnimationFrame(tick); return; } done(); };
+  // The way in is through the stem of the 1, wherever this font has it: found by drawing the figure and looking half way up.
+  const stem = () => { const f = getComputedStyle(n), px = parseFloat(f.fontSize), k = document.createElement('canvas'); k.width = 200; k.height = 200; const c = k.getContext('2d', { willReadFrequently: true }); c.font = `${f.fontWeight} 200px ${f.fontFamily}`; const w = c.measureText('1').width, top = c.measureText('1').actualBoundingBoxAscent; c.fillText('1', 20, 190); const row = c.getImageData(0, Math.round(190 - top / 2), 200, 1).data; let a = -1, b = 0; for (let x = 0; x < 200; x++) if (row[x * 4 + 3] > 128) { if (a < 0) a = x; b = x; } const R = document.createRange(), t = n.querySelector('span').firstChild; R.setStart(t, 0); R.setEnd(t, 1); const cell = R.getBoundingClientRect().width / px * 200 - parseFloat(f.letterSpacing) / px * 200; return ((a + b) / 2 - 20 + (cell - w) / 2) / 200; };
+  const done = () => { s.style.setProperty('--ox', `${stem()}em`); s.classList.add('full'); end.inert = false; bar.ariaValueText = 'The photograph is here'; };
+  const go = () => { cancelAnimationFrame(raf); s.classList.remove('full'); end.inert = true; bar.removeAttribute('aria-valuetext'); s.v = 0; t0 = performance.now(); raf = requestAnimationFrame(tick); };
+  $('button').onclick = () => { bar.tabIndex = -1; bar.focus({ preventScroll: true }); go(); }; end.inert = true; s.v = 0; put(0); new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: .2 }).observe(s);
+}
+</script>
