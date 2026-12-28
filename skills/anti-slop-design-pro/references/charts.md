@@ -29,6 +29,8 @@ More than four lines: small copies of the same chart, same scale, one each.
 - Round numbers on the axis, the unit once. Times in the reader's own zone, said out loud.
 - A line is 2px. Bars are thick enough to compare and never fat; the gap is smaller than the bar.
 - Today is not finished: draw it dashed or hatched, and say so. A gap in the data is a gap in the line, not a slope and not a zero.
+- A small line in a table row stays inside its row. One room that runs away makes every other line flat or climbs into its neighbour: hold the row's scale, cut the line at its edge with a mark, and let the figure say how far it went.
+- On a phone a chart keeps its words. If they do not fit, drop marks, not names.
 - Figures line up right, in digits of equal width. As many decimals as change a decision.
 - Colour: one hue from pale to dark for more and less; two hues from a grey middle for above and below; separate hues only for separate things, in the same order everywhere. A thing keeps its colour when others are filtered away. Red and green always come with a sign or a word.
 - Dark version: the same hues chosen again for the dark ground, not turned around.
