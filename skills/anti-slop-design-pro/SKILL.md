@@ -159,7 +159,7 @@ What you chose and the one reason, what you checked and what it showed, what is 
 - `references/ux.md` flows, errors, waiting, undo, choices, trust
 - `references/copy.md` headlines, buttons, proof, what gives generated copy away
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces
-- `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`)
+- `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`). Working SwiftUI for 106 native parts is in the repository under `ios/Apps/Parts`: look there before drawing one from nothing
 - `references/houses.md` nine company systems and their lazy copies
 - `references/critique.md` judging a page that already passes
 - `references/conflicts.md` where good sources disagree, and what each rule does when overdone

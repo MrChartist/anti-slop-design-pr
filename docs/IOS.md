@@ -12,7 +12,7 @@ Rules for all of it are in [`references/apple.md`](../skills/anti-slop-design-pr
 
 **Done means:** it builds without errors, opens without a crash, reads well in light and dark, holds at the very large text size, every control has a name for VoiceOver, and somebody has looked at its pictures.
 
-State: `to do`, `built` (compiles and opens), `finished` (also looked at in all four ways).
+State: `to do`, `written` (the code is there, not yet looked at), `built` (compiles and opens), `finished` (also looked at in all four ways).
 
 ## 1. Whole apps
 
@@ -189,7 +189,7 @@ Each works in any SwiftUI app. "System" means Apple's own control is used and on
 | K9 | Delete my account | easy to find, honest |
 | K10 | Rate us | asked once, after something good |
 
-11 groups, 106 parts, each with its kinds and states.
+11 groups, 106 parts, each with its kinds and states. All 106 are written, one file each, in `ios/Apps/Parts`. The watch (I7) is also a small app of its own in `ios/Watch/Parts`.
 
 ## 3. Order of work
 

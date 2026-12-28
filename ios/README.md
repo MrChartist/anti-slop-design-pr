@@ -26,6 +26,8 @@ On a Mac with Xcode 26 or later:
 2. Choose an app in the bar at the top, choose an iPhone beside it, press Run.
 3. On your own iPhone: under *Signing & Capabilities* choose your team, and change `com.example.onpurpose` to a name of your own.
 
+The watch app is *PartsWatch* in the same list: choose it, choose a watch, press Run.
+
 ## Copy a part
 
 Every file in `Apps/Parts/<group>/` has two halves. The upper one, below `MARK: The part`, stands on its own: copy it into any SwiftUI project. The lower one shows it in use.
