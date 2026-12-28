@@ -42,7 +42,7 @@ struct DeskView: View {
             .fullScreenCover(item: $write) { WriteView(to: $0) }
             .fullScreenCover(item: $read) { ReadView(letter: $0).navigationTransition(.zoom(sourceID: $0.id, in: space)) }
         }
-        .onAppear { switch Launch.screen { case "write", "paper", "fold", "seal": write = Pal.all[0]; case "read", "envelope": read = desk.letters.first; default: break } }
+        .task { guard Launch.screen != nil else { return }; try? await Task.sleep(for: .seconds(0.8)); switch Launch.screen { case "write", "paper", "fold", "seal": write = Pal.all[0]; case "read", "envelope": read = desk.letters.first; default: break } }
     }
 }
 

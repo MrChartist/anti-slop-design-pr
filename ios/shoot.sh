@@ -44,8 +44,8 @@ for X in $UNITS; do A=${X%%:*}; PART=1/1; [[ $X == *:* ]] && PART=${X#*:}; [ -e 
   python3 -c "
 import json
 s=json.load(open('Apps/$A/app.json')).get('shots',['start']);i,n=map(int,'$PART'.split('/'));print('\n'.join(s[len(s)*(i-1)//n:len(s)*i//n]))" | while read -r S; do # id[:dark][:big][:away], away: another app is opened on top, to see the Dynamic Island
-    N="$A-$(echo "$S" | tr ':' '-')"; xcrun simctl ui "$U" appearance "$([[ $S == *:dark* ]] && echo dark || echo light)" </dev/null; xcrun simctl ui "$U" content_size "$([[ $S == *:big* ]] && echo accessibility-large || echo large)" </dev/null
-    xcrun simctl terminate "$U" "$ID" </dev/null 2>/dev/null; xcrun simctl launch "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; [[ $S != *:away* ]] || { sleep 5; xcrun simctl launch "$U" com.apple.Preferences </dev/null >/dev/null; }
+    N="$A-$(echo "$S" | tr ':' '-')"; L=$([[ $S == *:dark* ]] && echo dark || echo light); Z=$([[ $S == *:big* ]] && echo accessibility-large || echo large); [ "$L" = "$OL" ] || xcrun simctl ui "$U" appearance $L </dev/null; [ "$Z" = "$OZ" ] || xcrun simctl ui "$U" content_size $Z </dev/null; OL=$L; OZ=$Z
+    xcrun simctl launch --terminate-running-process "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; [[ $S != *:away* ]] || { sleep 5; xcrun simctl launch "$U" com.apple.Preferences </dev/null >/dev/null; }
     look "$OUT/$N.png"; sips -Z 1400 -s format jpeg -s formatOptions 82 "$OUT/$N.png" --out "$OUT/$N.jpg" >/dev/null; rm -f "$OUT/$N.png"; pgrep -f "$A.app/$A" >/dev/null && echo "seen $N at $((SECONDS-T))" || echo "CRASHED $N"; done; done; for X in $UNITS; do A=${X%%:*}; [ -d "$B/${A}Watch.app" ] && [[ $X != *:* || $X == *:1/* ]] || continue; xcrun simctl shutdown "$U"
   WU=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys

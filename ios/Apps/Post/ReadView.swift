@@ -38,7 +38,7 @@ struct WayView: View {
     @Environment(Desk.self) private var desk
     var body: some View {
         let now = currentTime(), going = desk.letters.filter { $0.arrives > now }
-        ScrollView { VStack(alignment: .leading, spacing: 34) { ForEach(going) { l in VStack(alignment: .leading, spacing: 20) { Envelope(letter: l).rotationEffect(.degrees(-1)); Journey(letter: l, now: now); Text("It can not be called back. That is part of it.").foregroundStyle(.secondary) } } }.padding(24) }
+        ScrollView { VStack(alignment: .leading, spacing: 34) { ForEach(going) { l in VStack(alignment: .leading, spacing: 20) { Envelope(letter: l).rotationEffect(.degrees(-1)); Journey(letter: l, now: now); Text("It cannot be called back. That is part of it.").foregroundStyle(.secondary) } } }.padding(24) }
             .background(Color.desk).overlay { if going.isEmpty { ContentUnavailableView("Nothing is on its way", systemImage: "envelope") } }.navigationTitle("On its way").toolbarTitleDisplayMode(.inline)
     }
 }

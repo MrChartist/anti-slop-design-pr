@@ -36,7 +36,7 @@ struct ThingView: View {
             ToolbarItem(placement: .topBarTrailing) { Button("What it is", systemImage: "info") { facts = true } }
         }
         .toolbarVisibility(.hidden, for: .tabBar)
-        .environment(\.colorScheme, .dark)
+        .preferredColorScheme(.dark)
         .sheet(isPresented: $facts) { FactsView(thing: thing) }
         .sensoryFeedback(.impact(weight: .light), trigger: shelf.things)
         .onAppear { if Launch.screen == "side" { held = CGPoint(x: 1.0, y: 0.1) }; if Launch.screen == "listen" { voice.show(thing.tell, at: 96) } }
@@ -75,13 +75,14 @@ struct ThingView: View {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         let speech = AVSpeechUtterance(string: words); speech.rate = 0.46; synth.speak(speech)
     }
-    func show(_ words: String, at place: Int) { text = words; said = place; speaking = true }
+    func show(_ words: String, at place: Int) { let all = Array(words); text = words; said = all[min(place, all.count)...].firstIndex(of: " ") ?? all.count; speaking = true }
     func stop() { synth.stopSpeaking(at: .word); speaking = false; text = "" }
 
     /// The sentence being said, white up to the word that is spoken now.
     var painted: AttributedString {
         let all = Array(text), at = min(said, all.count), start = (all[..<at].lastIndex { ".:".contains($0) }).map { $0 + 1 } ?? 0, end = (all[at...].firstIndex { ".:".contains($0) }).map { $0 + 1 } ?? all.count
-        var before = AttributedString(String(all[start..<at]).trimmingCharacters(in: .whitespaces)), after = AttributedString((start < at ? " " : "") + String(all[at..<end]).trimmingCharacters(in: .whitespaces))
+        let first = all[start..<at].firstIndex { $0 != " " } ?? at
+        var before = AttributedString(String(all[first..<at])), after = AttributedString(first == at ? String(all[at..<end]).trimmingCharacters(in: .whitespaces) : String(all[at..<end]))
         before.foregroundColor = .white; after.foregroundColor = .white.opacity(0.42)
         return before + after
     }

@@ -46,7 +46,7 @@ struct Envelope: View {
             Rectangle().fill(Color(red: c[0] * 0.965, green: c[1] * 0.96, blue: c[2] * 0.95))
             if letter.paper == .blue { AirEdge().accessibilityHidden(true) }
             Stamp(name: letter.stamp, wide: 60).rotationEffect(.degrees(1.6)).padding(18)
-            if marked { Postmark(date: letter.posted).stroke(letter.paper.pen.opacity(0.62), lineWidth: 1.6).frame(width: 128, height: 56).rotationEffect(.degrees(-7)).padding(.top, 24).padding(.trailing, 50) }
+            if marked { Postmark(date: letter.posted).stroke(letter.paper.pen.opacity(0.62), lineWidth: 1.6).frame(width: 128, height: 56).overlay(alignment: .leading) { VStack(spacing: -2) { Text(letter.posted, format: .dateTime.day()).font(.system(size: 13, weight: .bold)); Text(letter.posted, format: .dateTime.month(.abbreviated)).font(.system(size: 9, weight: .semibold)) }.foregroundStyle(letter.paper.pen.opacity(0.75)).frame(width: 56, height: 56) }.rotationEffect(.degrees(-7)).padding(.top, 24).padding(.trailing, 50) }
             VStack(alignment: .leading, spacing: 2) { Text(letter.to == Letter.me ? "From \(name)" : "To \(name)"); Text(Pal.all.first { $0.id == name }?.place ?? "").font(.system(.body, design: .serif).italic()) }
                 .font(.system(.title2, design: .serif).italic()).foregroundStyle(letter.paper.pen).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading).padding(24)
         }
