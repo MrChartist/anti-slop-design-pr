@@ -1,0 +1,84 @@
+<!--
+id: media-cassette
+title: A clear cassette whose reels hand the tape across as time goes
+use: a mixtape, a voice archive or an album side, where how much is left should be seen in the thing itself
+not: long lists of tracks; there is one tape and two sides
+motion: one reel gives and the other takes, each as fast as the tape on it asks; a hand turns a reel one to one; the shell turns over in 480ms
+keys: Tab to the tape, left and right arrows wind it five seconds, Page Up and Down thirty; four keys under it wind back, play, wind on and turn it over
+scene: a clear cassette on sunlit yellow
+-->
+<style>
+.c-media-cassette{--ink:oklch(from var(--accent) .23 .05 70);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink);background:radial-gradient(60% 90% at 74% 0,oklch(from var(--accent) .94 .1 98),#0000),linear-gradient(160deg,oklch(from var(--accent) .88 .165 92),oklch(from var(--accent) .8 .165 80))}
+.c-media-cassette::before{content:"";display:block;height:34rem}
+.c-media-cassette .words{position:absolute;left:clamp(20px,4.2cqi,46px);top:2.5rem;bottom:2.4rem;width:min(21rem,31cqi);display:flex;flex-direction:column}
+.c-media-cassette h2{margin:0;font:var(--display-weight) clamp(2.3rem,5.2cqi,3.6rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-media-cassette .time{margin:auto 0 0;font:var(--display-weight) clamp(3.6rem,8.6cqi,6rem)/.9 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.c-media-cassette p{margin:.8rem 0 0;min-height:2.9em;font-weight:560;line-height:1.45}
+.c-media-cassette .deck{position:absolute;right:clamp(16px,4cqi,44px);top:2.2rem;width:min(38rem,59cqi);perspective:1400px}
+.c-media-cassette .tape{position:relative;aspect-ratio:640/404;outline:0;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;border-radius:3.6% / 5.6%;box-shadow:0 1px 2px oklch(from var(--accent) .3 .1 70/.5),0 10px 14px -6px oklch(from var(--accent) .4 .12 70/.5),0 46px 50px -24px oklch(from var(--accent) .42 .13 65/.75)}
+.c-media-cassette .tape.held{cursor:grabbing}
+.c-media-cassette .tape svg{display:block;width:100%;height:100%;overflow:visible}
+.c-media-cassette .tape:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.c-media-cassette .pack{fill:oklch(from var(--accent) .27 .045 50)}.c-media-cassette .film{fill:none;stroke:oklch(from var(--accent) .27 .045 50);stroke-width:3;stroke-linejoin:round}
+.c-media-cassette .hub{fill:oklch(from var(--accent) .97 .01 90);stroke:rgb(0 0 0/.28)}
+.c-media-cassette .paper{fill:oklch(from var(--accent) .97 .018 90)}
+.c-media-cassette text{font-family:var(--font-display);font-weight:600;fill:var(--ink);letter-spacing:-.01em}
+.c-media-cassette .keys{display:grid;grid-template-columns:1fr 1.7fr 1fr 1.35fr;gap:6px;margin:2.2rem 0 0}
+.c-media-cassette button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;min-height:60px;border-radius:8px 8px 14px 14px;color:var(--ink);font-weight:620;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:linear-gradient(#fff,oklch(from var(--accent) .93 .035 90) 70%,oklch(from var(--accent) .86 .06 88));box-shadow:inset 0 1px 0 #fff,inset 0 -5px 0 oklch(from var(--accent) .78 .08 85),0 1px 1px rgb(0 0 0/.3),0 10px 14px -7px oklch(from var(--accent) .4 .12 70/.7);transition:translate .16s var(--spring),box-shadow .16s}
+.c-media-cassette button:is(:active,[aria-pressed=true]){translate:0 4px;box-shadow:inset 0 2px 4px rgb(0 0 0/.2),inset 0 -1px 0 oklch(from var(--accent) .78 .08 85),0 1px 1px rgb(0 0 0/.3)}
+.c-media-cassette button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c-media-cassette button svg{width:22px;height:22px;fill:currentColor;flex:none}
+@container (max-width:46rem){.c-media-cassette::before{height:36rem}.c-media-cassette .deck{left:16px;right:16px;width:auto;top:16px}.c-media-cassette .keys{margin-top:1.3rem}.c-media-cassette .words{left:22px;right:22px;width:auto;top:auto;bottom:1.3rem;height:13rem}.c-media-cassette .words p{margin-top:.5rem}.c-media-cassette .time{font-size:4.4rem}}
+@container (max-width:30rem){.c-media-cassette .turn svg{display:none}.c-media-cassette .keys{grid-template-columns:1fr 1.6fr 1fr 1.75fr}}
+@media (forced-colors:active){.c-media-cassette :is(button,.tape){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-media-cassette *{transition:none!important}}
+</style>
+<section class="c-media-cassette" aria-labelledby="media-cassette-h">
+  <div class="words"><h2 id="media-cassette-h">Tape for the long drive</h2><div class="time" aria-hidden="true">0:00</div><p role="status"></p></div>
+  <div class="deck">
+    <div class="tape" role="slider" tabindex="0" aria-label="The tape. Turn a reel to wind it" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0">
+      <svg viewBox="0 0 640 404" aria-hidden="true"><defs>
+        <linearGradient id="media-cassette-g" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".42" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".36"/></linearGradient>
+        <linearGradient id="media-cassette-r" x1="0" y1="0" x2="1" y2="1"><stop offset=".12" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".44" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity=".16"/><stop offset=".92" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <rect width="640" height="404" rx="23" fill="url(#media-cassette-g)"/>
+        <path d="M112 404 128 330H512L528 404" fill="#fff" fill-opacity=".26" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+        <path class="film"/>
+        <g class="reel"><circle class="pack"/><circle class="shine" fill="url(#media-cassette-r)"/><g class="spin"/></g><g class="reel"><circle class="pack"/><circle class="shine" fill="url(#media-cassette-r)"/><g class="spin"/></g>
+        <g fill="#fff" stroke="#000" stroke-opacity=".22"><circle cx="42" cy="372" r="11"/><circle cx="598" cy="372" r="11"/></g>
+        <g class="bolts"></g>
+        <rect class="paper" x="34" y="22" width="572" height="52" rx="7"/><rect x="34" y="66" width="572" height="8" fill="oklch(from var(--accent) .6 .2 28)"/>
+        <text class="side" x="52" y="55" font-size="30">A</text><text class="on" x="92" y="53" font-size="21"></text><text class="len" x="588" y="53" font-size="17" text-anchor="end">5 minutes</text>
+        <path d="M23 1.5H617A21.500 21.500 0 0 1 638.500 23V381A21.500 21.500 0 0 1 617 402.500H23A21.500 21.500 0 0 1 1.500 381V23A21.500 21.500 0 0 1 23 1.500Z" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".9"/><rect x="3.500" y="3.500" width="633" height="397" rx="20" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".3"/><rect x="7" y="7" width="626" height="390" rx="17" fill="none" stroke="#000" stroke-opacity=".12"/>
+        <path d="M0 23A23 23 0 0 1 23 0H300L150 404H23A23 23 0 0 1 0 381Z" fill="#fff" fill-opacity=".13"/><path d="M330 0H372L222 404H180Z" fill="#fff" fill-opacity=".13"/></svg></div>
+    <div class="keys"><button class="back" type="button" aria-label="Wind back, hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12l-9-6zM21 6v12l-9-6z"/></svg></button><button class="play" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Play</span></button><button class="fwd" type="button" aria-label="Wind on, hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12l9-6zM12 6v12l9-6z"/></svg></button><button class="turn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 11a8 5 0 0 1 14.500-2.500M19 4v5h-5M20 13a8 5 0 0 1-14.500 2.500M5 20v-5h5"/></svg>Turn over</button></div>
+  </div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-media-cassette')) {
+  const SIDES = [[['Leaving the ring road', 74], ['Rain on the roof', 88], ['Crisps at the pump', 62], ['First sight of the sea', 76]], [['Windows down', 81], ['Wrong turning', 57], ['Everyone asleep', 96], ['Keys on the hook', 66]]], ALL = 300;
+  // One tape, wound as a spiral: 60 units go by each second and it is 2.19 thick, so the packs, and how fast they turn, follow from the time.
+  const HUB = 62, FULL = 128, U = 60, TH = Math.PI * (FULL ** 2 - HUB ** 2) / (U * ALL), pack = (t) => Math.sqrt(HUB ** 2 + U * t * TH / Math.PI), C = [[184, 208], [456, 208]];
+  const $ = (q) => s.querySelector(q), tape = $('.tape'), say = $('p'), play = $('.play'), calm = matchMedia('(prefers-reduced-motion:reduce)'), clock = (n) => `${n / 60 | 0}:${String(n % 60 | 0).padStart(2, '0')}`;
+  const reels = [...s.querySelectorAll('.reel')].map((g, i) => { const [x, y] = C[i], sp = g.querySelector('.spin'); sp.innerHTML = `<circle class="hub" cx="${x}" cy="${y}" r="${HUB - 3}"/><circle cx="${x}" cy="${y}" r="30" fill="oklch(from var(--accent) .84 .165 88)" stroke="#000" stroke-opacity=".25"/>${[0, 60, 120, 180, 240, 300].map((a) => `<rect x="${x - 4.5}" y="${y - 31}" width="9" height="13" rx="2" fill="oklch(from var(--accent) .97 .01 90)" stroke="#000" stroke-opacity=".2" transform="rotate(${a} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y - 45}" r="4.5" fill="oklch(from var(--accent) .6 .2 28)"/>`; for (const c of g.querySelectorAll('.pack,.shine')) { c.setAttribute('cx', x); c.setAttribute('cy', y); } return { c: g.querySelectorAll('.pack,.shine'), sp, x, y }; });
+  $('.bolts').innerHTML = [[24, 24], [616, 24], [24, 330], [616, 330], [320, 356]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff" fill-opacity=".8" stroke="#000" stroke-opacity=".3"/><path d="M${x - 4} ${y}h8M${x} ${y - 4}v8" stroke="#000" stroke-opacity=".5" stroke-width="1.6" transform="rotate(${i * 31} ${x} ${y})"/>`).join('');
+  let t = 0, side = 0, on = false, wind = 0, grab, raf = 0, last, was = '';
+  const track = () => { let n = 0, i = 0; while (i < 3 && t >= n + SIDES[side][i][1]) n += SIDES[side][i++][1]; return SIDES[side][i][0]; };
+  const tan = (px, py, i, r) => { const [x, y] = C[i], d = Math.hypot(px - x, py - y), a = Math.atan2(py - y, px - x) + (i ? -1 : 1) * Math.acos(r / d); return [x + r * Math.cos(a), y + r * Math.sin(a)].map((n) => n.toFixed(1)); };
+  const draw = () => { const r = [pack(ALL - t), pack(t)], turn = [-(FULL - r[0]) / TH, -(r[1] - HUB) / TH]; reels.forEach((g, i) => { for (const c of g.c) c.setAttribute('r', r[i].toFixed(2)); g.sp.setAttribute('transform', `rotate(${(turn[i] % 1 * 360).toFixed(2)} ${g.x} ${g.y})`); });
+    $('.film').setAttribute('d', `M${tan(31, 372, 0, r[0])}L31 372Q31 383 42 383H598Q609 383 609 372L${tan(609, 372, 1, r[1])}`);
+    $('.time').textContent = clock(t); $('.on').textContent = track(); tape.setAttribute('aria-valuenow', Math.round(t)); tape.setAttribute('aria-valuetext', `${clock(t)} of ${clock(ALL)}, side ${'AB'[side]}, ${track()}`); const w = `${side}${on}${track()}${t >= ALL}`; if (w !== was) { was = w; tell(); } };
+  const tell = () => { say.textContent = t >= ALL ? `Side ${'AB'[side]} has run out. Turn it over for the other half.` : `${on ? 'Playing' : t ? 'Stopped in' : 'Side'} ${t || on ? track() : `${'AB'[side]}, wound to the start`}. ${on ? 'The tape runs, without sound.' : 'Turn a reel by hand.'}`; };
+  const go = (n) => { t = Math.max(0, Math.min(ALL, n)); if (t >= ALL && on && !grab) set(false); draw(); };
+  const loop = (now) => { const dt = Math.min(.2, (now - (last ?? now)) / 1000); last = now; if (!grab) go(t + dt * (wind ? wind * 22 : on ? 1 : 0)); raf = on || wind ? requestAnimationFrame(loop) : (last = undefined, 0); }, wake = () => { raf ||= requestAnimationFrame(loop); };
+  const set = (y) => { on = y; if (y && t >= ALL) t = 0; play.setAttribute('aria-pressed', y); play.lastChild.textContent = y ? 'Stop' : 'Play'; play.querySelector('path').setAttribute('d', y ? 'M6 6h12v12H6z' : 'M7 5v14l12-7z'); draw(); if (y) wake(); };
+  play.onclick = () => set(!on);
+  for (const [q, d] of [['.back', -1], ['.fwd', 1]]) { const b = $(q), stop = () => { wind = 0; b.held = false; }; b.addEventListener('pointerdown', (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); b.held = true; b.at = t; wind = d; wake(); }); for (const n of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(n, stop); b.onclick = () => { if (b.at === undefined || Math.abs(t - b.at) < 3) go((b.at ?? t) + d * 10); b.at = undefined; }; b.oncontextmenu = (e) => e.preventDefault(); }
+  $('.turn').onclick = async () => { const half = (a, b, ease) => calm.matches ? 0 : tape.animate([{ transform: `rotateY(${a}deg)` }, { transform: `rotateY(${b}deg)` }], { duration: 240, easing: ease }).finished; await half(0, 90, 'ease-in'); side = 1 - side; t = ALL - t; $('.side').textContent = 'AB'[side]; draw(); await half(-90, 0, 'cubic-bezier(.2,.9,.3,1.2)'); };
+  const angle = (e, i) => { const b = tape.getBoundingClientRect(), k = 640 / b.width; return Math.atan2((e.clientY - b.top) * k - C[i][1], (e.clientX - b.left) * k - C[i][0]); };
+  tape.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); tape.focus({ preventScroll: true }); tape.setPointerCapture(e.pointerId); const b = tape.getBoundingClientRect(), i = e.clientX > b.left + b.width / 2 ? 1 : 0; grab = { i, a: angle(e, i) }; tape.classList.add('held'); });
+  tape.addEventListener('pointermove', (e) => { if (!grab) return; const a = angle(e, grab.i); let d = a - grab.a; d -= Math.round(d / 2 / Math.PI) * 2 * Math.PI; grab.a = a; go(t - d * pack(grab.i ? t : ALL - t) / U); });
+  for (const n of ['pointerup', 'pointercancel']) tape.addEventListener(n, () => { grab = undefined; tape.classList.remove('held'); });
+  tape.onkeydown = (e) => { const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30, Home: -ALL, End: ALL }[e.key]; if (e.key === ' ') { e.preventDefault(); set(!on); } if (d) { e.preventDefault(); go(t + d); } };
+  go(112);
+}
+</script>

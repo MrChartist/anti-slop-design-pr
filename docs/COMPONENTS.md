@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**605 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**621 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -639,6 +639,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | V5 | Now playing |  | finished | `med-now` |
 | V6 | Picture with places to press |  | finished | `marked-up` |
 | V7 | Reorder pictures |  | finished | `reorder-list` |
+| V8 | Clear cassette with turning reels | two sides, play, wind by hand or key | finished | `media-cassette` |
+| V9 | Recording as hills at night | walk, press a hill, five named places | finished | `media-wave-hills` |
+| V10 | Negatives, loupe and red pencil | ring, push the loupe, print | finished | `media-contact-sheet` |
+| V11 | Slide projector in the dark | next, back, soft then sharp | finished | `media-slides` |
+| V12 | One lane at two hours | drag, keys, tilt | finished | `media-stereo` |
+| V13 | Film in thick coloured chapters | preview, seek, play, upright on a phone | finished | `media-chapters` |
+| V14 | Wooden keys and paper roll | play, record, play back, sound off | finished | `media-piano` |
+| V15 | Picture that changes by hour | daylight, lamp, six prints | finished | `media-frame` |
+| V16 | Painting you can go into | map, faces, zoom | finished | `media-zoom-paint` |
+| V17 | Jars of rain, fire, night | three lids, sound switch | finished | `media-mixer-rain` |
 
 ## W. Chat and assistants
 
@@ -651,6 +661,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | W5 | Suggestions |  | finished | `chat-ideas` |
 | W6 | Sources |  | finished | `chat-from` |
 | W7 | Chat button in the corner |  | finished | `chat-corner` |
+| W8 | Letters under a door | write, send, answer comes, older letters | finished | `chat-letter` |
+| W9 | Answers laid on the table | move, keep, lay back, three questions | finished | `chat-table` |
+| W10 | Glass ball that listens | ready, listening, thinking, speaking, stopped, microphone | finished | `chat-voice-orb` |
+| W11 | Pencil notes in the margin | take, leave, undo | finished | `chat-margin` |
+| W12 | Plan on a steel rail | reorder, strike, stop, go on, report | finished | `chat-plan` |
+| W13 | Two doors, machine and person | machine, waiting, person | finished | `chat-two-doors` |
 
 ## X. Data
 

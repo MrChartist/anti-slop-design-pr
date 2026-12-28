@@ -1,0 +1,73 @@
+<!--
+id: media-piano
+title: Eight wooden keys that sound, and a paper roll that remembers
+use: a small place to make a sound, for children, a music school or a shop of instruments
+not: a serious instrument; there are eight notes
+motion: a key goes down 7px and comes back on felt; the paper climbs at a fixed pace while you play and climbs again by itself when it is played
+keys: A S D F G H J K play the eight keys, or Tab to one and press Enter
+scene: walnut, maple and red felt
+-->
+<style>
+.c-media-piano{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0033 .06' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.500 -.45'/%3E%3C/filter%3E%3Crect width='600' height='400' filter='url(%23n)'/%3E%3C/svg%3E");--fine:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.07 .003' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .05 0 0 0 1.200 -.4'/%3E%3C/filter%3E%3Crect width='600' height='400' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");--cream:oklch(from var(--accent) .95 .035 85);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--cream);background:radial-gradient(80% 70% at 40% 0,rgb(255 255 255/.2),#0000 70%),var(--grain),linear-gradient(oklch(from var(--accent) .43 .075 48),oklch(from var(--accent) .31 .065 42));background-blend-mode:normal,soft-light}
+.c-media-piano .in{position:relative;height:34rem}
+.c-media-piano .words{position:absolute;left:clamp(20px,4.2cqi,46px);top:2.3rem;bottom:2.3rem;width:min(17rem,27cqi);display:flex;flex-direction:column;align-items:start}
+.c-media-piano h2{margin:0;font:var(--display-weight) clamp(2.4rem,5.6cqi,3.9rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 1px 1px rgb(0 0 0/.5)}
+.c-media-piano p{margin:.9rem 0 auto;font-weight:540;line-height:1.45;min-height:4.4em}
+.c-media-piano .words button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;margin-top:10px;border-radius:min(var(--radius-control),99px);font-weight:620;cursor:pointer;color:var(--cream);background:rgb(0 0 0/.24);box-shadow:inset 0 1px 3px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.16);transition:scale .3s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-media-piano .words .again{color:oklch(from var(--accent) .25 .05 45);background:linear-gradient(#fff,var(--cream) 60%,oklch(from var(--accent) .87 .05 80));box-shadow:inset 0 -2px 3px rgb(0 0 0/.14),0 1px 2px rgb(0 0 0/.5),0 14px 22px -10px rgb(0 0 0/.7)}
+.c-media-piano .words button:active{scale:.96}.c-media-piano .words svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-media-piano .words [aria-pressed=false] .waves{display:none}.c-media-piano .words [aria-pressed=true] .cross{display:none}
+.c-media-piano .box{position:absolute;right:clamp(14px,3.8cqi,42px);left:auto;width:62cqi;top:0;bottom:0}
+.c-media-piano .slot{position:absolute;inset:0 0 13.6rem;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(0 0 0/.4);background:oklch(from var(--accent) .14 .02 45)}
+.c-media-piano .paper{position:absolute;inset:-1px 1.2% 0;background:linear-gradient(90deg,rgb(0 0 0/.16),#0000 5% 95%,rgb(0 0 0/.16)),repeating-linear-gradient(90deg,oklch(from var(--accent) .8 .05 75/.7) 0 1px,#0000 1px 12.5%),repeating-linear-gradient(#0000 0 73px,oklch(from var(--accent) .8 .05 75/.8) 73px 74px) 0 var(--y,0),oklch(from var(--accent) .95 .035 88)}
+.c-media-piano .slot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(0 0 0/.55),#0000 26% 74%,rgb(0 0 0/.42)),linear-gradient(#0000 88%,rgb(255 255 255/.4) 92%,#0000 97%)}
+.c-media-piano .roll{position:absolute;inset:auto 0 0;height:0;will-change:transform}
+.c-media-piano .roll i{position:absolute;width:5.4%;min-height:13px;border-radius:99px;background:oklch(from var(--accent) .17 .03 45);box-shadow:inset 0 2px 3px #000,0 1px 0 #fff}
+.c-media-piano .roll .lit{background:oklch(from var(--accent) .56 .2 27)}
+.c-media-piano .felt{position:absolute;inset:auto -4px 12.700rem;z-index:2;height:1.3rem;border-radius:3px;background:linear-gradient(rgb(255 255 255/.2),#0000 40%,rgb(0 0 0/.35)),oklch(from var(--accent) .47 .19 25);box-shadow:0 5px 9px rgb(0 0 0/.6),0 -1px 0 rgb(0 0 0/.5)}
+.c-media-piano .keys{position:absolute;inset:auto 0 1.7rem;height:11.200rem;display:flex;gap:3px;padding:0 1.2%;background:linear-gradient(#000,oklch(from var(--accent) .18 .03 45));touch-action:none}
+.c-media-piano .keys button{all:unset;box-sizing:border-box;position:relative;flex:1;min-width:0;border-radius:2px 2px 7px 7px;display:grid;place-items:end center;padding-bottom:1.500rem;font-weight:640;color:oklch(from var(--accent) .36 .06 50);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:linear-gradient(rgb(0 0 0/.34),#0000 14%),linear-gradient(90deg,rgb(255 255 255/.5),#0000 7% 92%,rgb(0 0 0/.14)),var(--fine),linear-gradient(oklch(from var(--accent) .9 .055 80),oklch(from var(--accent) .86 .065 75));background-size:auto,auto,600px 400px,auto;background-position:0 0,0 0,calc(var(--i)*-97px) calc(var(--i)*-31px),0 0;box-shadow:inset 0 -11px 0 -1px oklch(from var(--accent) .74 .08 65),inset 0 -12px 0 rgb(255 255 255/.6),0 5px 7px rgb(0 0 0/.6);transition:translate .12s var(--ease-out),box-shadow .12s}
+.c-media-piano .keys button.down{translate:0 7px;box-shadow:inset 0 -4px 0 -1px oklch(from var(--accent) .74 .08 65),inset 0 -5px 0 rgb(255 255 255/.6),inset 0 12px 16px -8px rgb(0 0 0/.35),0 1px 1px rgb(0 0 0/.6);transition-duration:.04s}
+.c-media-piano .keys small{font-size:.76rem;font-weight:560;color:oklch(from var(--accent) .45 .05 55)}
+.c-media-piano button:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:1}.c-media-piano .keys button:focus-visible{outline-offset:-6px;outline-color:oklch(from var(--accent) .45 .19 25)}
+@media (pointer:coarse){.c-media-piano .keys small{display:none}}
+@container (max-width:48rem){.c-media-piano .in{height:42rem}.c-media-piano .words{left:20px;right:20px;width:auto;top:1.4rem;bottom:auto;display:grid;grid-template-columns:1fr auto;gap:0 10px}.c-media-piano .words :is(h2,p){grid-column:1/-1}.c-media-piano h2 br{display:none}.c-media-piano p{margin:.5rem 0 .2rem;min-height:2.9em}.c-media-piano .words button{justify-content:center;padding:0 16px;white-space:nowrap}.c-media-piano .box{left:12px;right:12px;width:auto;top:13.500rem}}
+@media (forced-colors:active){.c-media-piano button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-media-piano *{transition:none!important}}
+</style>
+<section class="c-media-piano" aria-labelledby="media-piano-h"><div class="in">
+  <div class="words"><h2 id="media-piano-h">Leave a<br> tune here</h2><p role="status"></p><button class="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 4"/></svg><span>Play the roll</span></button><button class="mute" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.500l4.500 4V6L7.500 10z"/><path class="waves" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="cross" d="m16 10 4 4m0-4-4 4"/></svg><span>Sound on</span></button></div>
+  <div class="box"><div class="slot" aria-hidden="true"><div class="paper"></div><div class="roll"></div></div><div class="felt"></div><div class="keys" role="group" aria-label="Eight keys, C to C"></div></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-media-piano')) {
+  const HZ = [261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25], NAMES = 'CDEFGABC', LETTERS = 'asdfghjk', PX = 74;
+  const $ = (q) => s.querySelector(q), box = $('.keys'), roll = $('.roll'), say = $('p'), again = $('.again'), mute = $('.mute'), secs = (n) => `${n.toFixed(1)} seconds`;
+  box.innerHTML = [...NAMES].map((n, i) => `<button type="button" style="--i:${i}" aria-label="${i === 7 ? 'high C' : n}"><span>${n} <small>${LETTERS[i].toUpperCase()}</small></span></button>`).join(''); const keys = [...box.children];
+  // A note is [key, start, length] in seconds. This one was here before you; your first key takes a clean roll.
+  let notes = [[2, 0, .4], [4, .5, .4], [5, 1, .9], [4, 2, .3], [2, 2.4, .3], [1, 2.8, .5], [0, 3.4, .3], [2, 3.4, .3]], guest = true, clock = 3.9, end = 3.9, mode = '', raf = 0, last, quiet = 0, loud = true, ctx, out, held = new Map();
+  const tone = (i) => { if (!loud) return; if (!ctx) { ctx = new AudioContext(); out = ctx.createDynamicsCompressor(); out.connect(ctx.destination); } ctx.resume(); const t = ctx.currentTime, g = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(HZ[i] * 6, t); f.frequency.exponentialRampToValueAtTime(HZ[i] * 1.6, t + .5); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.34, t + .008); g.gain.exponentialRampToValueAtTime(.09, t + .45); g.gain.exponentialRampToValueAtTime(.0008, t + 2.4); f.connect(g).connect(out);
+    for (const [m, type, v] of [[1, 'triangle', .8], [2.003, 'sine', .22], [3.01, 'sine', .07]]) { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = type; o.frequency.value = HZ[i] * m; a.gain.value = v; o.connect(a).connect(f); o.start(t); o.stop(t + 2.5); } return g; };
+  const damp = (g) => { if (g) { const t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t + .06, .09); } };
+  const hole = ([i, a, d]) => { const h = document.createElement('i'); h.style.cssText = `left:${i * 12.5 + 3.55}%;bottom:${-a * PX - Math.max(13, d * PX)}px;height:${Math.max(13, d * PX)}px`; return h; };
+  // The paper: what was played first lies highest; the line of the felt is now
+  let holes = []; const lay = () => { roll.replaceChildren(...(holes = notes.map(hole))); }, move = () => { roll.style.transform = `translateY(${(-clock * PX).toFixed(1)}px)`; s.style.setProperty('--y', `${(-clock * PX % 74).toFixed(1)}px`); };
+  const loop = (t) => { const dt = Math.min(.2, (t - (last ?? t)) / 1000); last = t;
+    if (mode === 'rec') { clock += dt; quiet = held.size ? 0 : quiet + dt; for (const h of held.values()) { h.n[2] = Math.max(.1, clock - h.n[1]); const l = Math.max(13, h.n[2] * PX); h.el.style.height = `${l}px`; h.el.style.bottom = `${-h.n[1] * PX - l}px`; } if (quiet > 1.2 || clock > 60) { mode = ''; end = clock = Math.max(...notes.map((n) => n[1] + n[2])); tell(); } }
+    if (mode === 'play') { const was = clock; clock += dt; notes.forEach(([i, a, d], k) => { if (a >= was && a < clock) { keys[i].classList.add('down'); holes[k].classList.add('lit'); keys[i].g = tone(i); } if (a + d >= was && a + d < clock) { keys[i].classList.remove('down'); holes[k].classList.remove('lit'); damp(keys[i].g); } }); if (clock > end + .1) { clock = end; stop(); } }
+    move(); raf = mode ? requestAnimationFrame(loop) : (last = undefined, 0); }, wake = () => { raf ||= requestAnimationFrame(loop); };
+  const tell = () => { again.lastChild.textContent = mode === 'play' ? 'Stop' : 'Play the roll'; again.querySelector('path').setAttribute('d', mode === 'play' ? 'M7 7h10v10H7z' : 'M5 5v5h5M5.500 10a7.500 7.500 0 1 1-1 4'); say.textContent = mode === 'play' ? 'The roll is playing itself.' : guest ? 'Eight notes are on the roll already. Your first key takes a clean one.' : `${notes.length} ${notes.length === 1 ? 'note' : 'notes'} in ${secs(end)}, exactly as you left them.`; };
+  const stop = () => { mode = ''; keys.forEach((k) => k.classList.remove('down')); holes.forEach((h) => h.classList.remove('lit')); tell(); };
+  const down = (i, id) => { if (held.has(id)) return; if (mode === 'play') stop(); if (guest) { guest = false; notes = []; clock = 0; lay(); } if (!mode) { mode = 'rec'; if (notes.length) clock = end + .25; say.textContent = 'Playing. The roll writes it down.'; } quiet = 0; const n = [i, clock, .1], el = hole(n); notes.push(n); holes.push(el); roll.append(el); held.set(id, { i, n, el, g: tone(i) }); keys[i].classList.add('down'); wake(); };
+  const up = (id) => { const h = held.get(id); if (!h) return; held.delete(id); damp(h.g); if (![...held.values()].some((o) => o.i === h.i)) keys[h.i].classList.remove('down'); };
+  const under = (e) => keys.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.keys button'));
+  box.addEventListener('pointerdown', (e) => { const i = under(e); if (e.button || i < 0) return; e.preventDefault(); keys[i].focus({ preventScroll: true, focusVisible: false }); box.setPointerCapture(e.pointerId); down(i, e.pointerId); });
+  box.addEventListener('pointermove', (e) => { const h = held.get(e.pointerId); if (!h) return; const i = under(e); if (i >= 0 && i !== h.i) { up(e.pointerId); down(i, e.pointerId); } });
+  for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, (e) => up(e.pointerId));
+  s.addEventListener('keydown', (e) => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; let i = LETTERS.indexOf(e.key.toLowerCase()); if (e.key.length > 1 || e.key === ' ') i = e.key === 'Enter' || e.key === ' ' ? keys.indexOf(e.target) : -1; if (i < 0) return; e.preventDefault(); down(i, e.code); });
+  s.addEventListener('keyup', (e) => up(e.code)); s.addEventListener('focusout', (e) => { if (!s.contains(e.relatedTarget)) for (const k of [...held.keys()]) up(k); });
+  again.onclick = () => { if (mode === 'play') { stop(); clock = end; move(); return; } mode = 'play'; clock = 0; tell(); wake(); };
+  mute.onclick = () => { loud = !loud; mute.setAttribute('aria-pressed', loud); mute.lastChild.textContent = loud ? 'Sound on' : 'Sound off'; if (!loud) ctx?.suspend(); };
+  lay(); move(); tell();
+}
+</script>

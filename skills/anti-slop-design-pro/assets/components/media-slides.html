@@ -1,0 +1,62 @@
+<!--
+id: media-slides
+title: A slide projector in a dark room, one slide at a time
+use: a handful of pictures shown to somebody, slowly, in an order that matters
+not: many pictures, or pictures people want to compare
+motion: the slide goes up, the tray moves one on, the next drops, 460ms; the picture on the wall comes soft and is drawn sharp in 700ms, as a lens does
+keys: Tab to Next and Back; Left and Right arrows work while either has the focus
+scene: a living room with the lights out
+picture: three to eight of one shape, wide
+-->
+<style>
+.c-media-slides{--w:oklch(from var(--accent) .9 .06 80);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff;background:linear-gradient(90deg,#0000 calc(100% - 1px),rgb(0 0 0/.3)) 0 0/5.5rem 100%,radial-gradient(70% 80% at 72% 38%,oklch(from var(--accent) .36 .045 45),oklch(from var(--accent) .17 .03 40) 80%)}
+.c-media-slides>*{--wh:min(24.5rem,35.3cqi)}.c-media-slides::before{content:"";display:block;height:34rem}
+.c-media-slides .floor{position:absolute;inset:auto 0 0;height:5.4rem;background:linear-gradient(oklch(from var(--accent) .25 .05 50),oklch(from var(--accent) .1 .02 45));box-shadow:0 -1px 0 rgb(255 255 255/.08),0 -8px 18px rgb(0 0 0/.35)}.c-media-slides .floor::after{content:"";position:absolute;inset:0;background:radial-gradient(42% 100% at 70% 0,oklch(from var(--w) l c h/.3),#0000);opacity:var(--lit,1);transition:opacity .2s}
+.c-media-slides h2{position:absolute;left:clamp(20px,4.2cqi,46px);top:2.4rem;margin:0;max-width:11ch;font:var(--display-weight) clamp(2.5rem,6cqi,4.3rem)/.97 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-media-slides .beam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 90% at 35.5% 81%,oklch(from var(--w) l c h/.85),oklch(from var(--w) l c h/.2) 55%,oklch(from var(--w) l c h/.05));clip-path:polygon(35.9% 77.5%,44% 6.4%,96.2% 4.8%,96.2% calc(var(--wh) + .9rem),44% calc(var(--wh) + .8rem),35.9% 85%);opacity:calc(.35 + .65*var(--lit,1));transition:opacity .16s}
+.c-media-slides .wall{position:absolute;left:43%;top:1.9rem;width:53cqi;height:var(--wh);perspective:1500px}
+.c-media-slides .shot{position:absolute;inset:0;transform:rotateY(-9deg);border-radius:5px;overflow:hidden;background:oklch(from var(--w) .93 .03 80);box-shadow:0 0 70px 8px oklch(from var(--w) l c h/.3);-webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000)}
+.c-media-slides .shot img{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;opacity:0}.c-media-slides .shot .on{opacity:1}
+.c-media-slides .shot::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 55%,rgb(0 0 0/.35));mix-blend-mode:multiply}
+.c-media-slides .kit{all:unset;position:absolute;left:4cqi;bottom:2.5rem;width:29cqi;height:11rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-media-slides .kit i{position:absolute;display:block}
+.c-media-slides .body{inset:3.6rem 0 .7rem;border-radius:16px 20px 12px 12px;background:linear-gradient(90deg,#0000 86%,rgb(0 0 0/.34)),linear-gradient(oklch(from var(--accent) .82 .035 85),oklch(from var(--accent) .64 .04 75) 22%,oklch(from var(--accent) .42 .04 65));box-shadow:inset 0 1.500px 0 rgb(255 255 255/.65),inset 0 -8px 12px rgb(0 0 0/.35),0 26px 30px -10px rgb(0 0 0/.8)}
+.c-media-slides .vent{left:8%;bottom:1.9rem;width:34%;height:2.2rem;border-radius:5px;background:repeating-linear-gradient(90deg,oklch(from var(--accent) .82 .16 65) 0 4px,#000 4.500px 9px);opacity:.85;box-shadow:0 0 22px oklch(from var(--accent) .75 .15 60/.6)}
+.c-media-slides .lens{right:-1.7rem;top:5.1rem;width:3rem;height:3.9rem;border-radius:4px 7px 7px 4px;background:linear-gradient(rgb(255 255 255/.45),#0000 18% 80%,rgb(255 255 255/.12)),repeating-linear-gradient(#000 0 3px,oklch(from var(--accent) .34 .01 60) 3px 5px);box-shadow:4px 0 0 #000,12px 0 26px 4px oklch(from var(--w) l c h/calc(.75*var(--lit,1)))}
+.c-media-slides .band{inset:7.3rem 0 .7rem;border-radius:3px 0 12px 12px;background:linear-gradient(90deg,#0000 84%,rgb(0 0 0/.5)),linear-gradient(oklch(from var(--accent) .4 .09 38),oklch(from var(--accent) .24 .06 35));box-shadow:inset 0 1px 0 rgb(255 255 255/.3),inset 0 -7px 10px rgb(0 0 0/.4)}
+.c-media-slides .dial{right:15%;bottom:1.75rem;width:1.9rem;height:1.9rem;border-radius:50%;background:linear-gradient(#0000 46%,#000 46% 54%,#0000 54%) 50%/40% 100% no-repeat,linear-gradient(oklch(from var(--accent) .95 .02 85),oklch(from var(--accent) .6 .03 75));box-shadow:0 2px 4px rgb(0 0 0/.6),inset 0 1px 0 #fff;rotate:calc(28deg + var(--n,0)*60deg);transition:rotate .3s var(--ease-move)}
+.c-media-slides .foot{left:9%;right:12%;bottom:0;height:.7rem;background:linear-gradient(90deg,#000 1.4rem,#0000 0 calc(100% - 1.4rem),#000 0);border-radius:0 0 4px 4px}
+.c-media-slides .gate{left:calc(46% - 2.1rem);top:3.7rem;width:4.2rem;height:.5rem;border-radius:3px;background:#000;box-shadow:0 1px 0 rgb(255 255 255/.5)}
+.c-media-slides .rack{left:-1cqi;right:-1cqi;top:0;height:3.800rem;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
+.c-media-slides .tray{left:46%;top:.5rem;display:flex!important;gap:.35rem;translate:calc(-1.7rem - var(--n,0)*3.75rem) 0;transition:translate .24s var(--ease-move) .1s}
+.c-media-slides .mount{position:relative!important;flex:none;width:3.4rem;height:3.4rem;border-radius:5px;background:linear-gradient(#fff,oklch(from var(--accent) .86 .02 85));box-shadow:0 1px 2px rgb(0 0 0/.5)}
+.c-media-slides .mount img{position:absolute;inset:.55rem .3rem;width:2.8rem;height:2.3rem;object-fit:cover;border-radius:2px;filter:brightness(.7)}
+.c-media-slides .mount.in{translate:0 3.6rem}.c-media-slides .mount{transition:translate .2s var(--ease-move)}.c-media-slides .mount.in{transition:translate .22s .3s cubic-bezier(.5,0,.9,.5)}
+.c-media-slides .hand{position:absolute;right:4cqi;bottom:1.3rem;left:43%;display:flex;align-items:center;gap:10px}
+.c-media-slides p{margin:0 auto 0 0;font-weight:560;line-height:1.35}.c-media-slides p b{display:block;font:var(--display-weight) 1.45rem/1.15 var(--font-display);letter-spacing:-.02em}
+.c-media-slides .hand button{all:unset;flex:none;box-sizing:border-box;display:grid;place-items:center;min-height:52px;min-width:52px;border-radius:min(var(--radius-control),99px);font-weight:620;cursor:pointer;background:rgb(255 255 255/.14);box-shadow:inset 0 1px .5px rgb(255 255 255/.3),inset 0 0 0 .5px rgb(255 255 255/.25);transition:scale .3s var(--spring),background-color .2s;-webkit-tap-highlight-color:transparent}
+.c-media-slides .hand .next{padding:0 28px;white-space:nowrap;color:#000;background:linear-gradient(#fff,var(--w));box-shadow:inset 0 -2px 3px rgb(0 0 0/.1),0 12px 24px -10px #000}
+.c-media-slides .hand button:active{scale:.95}.c-media-slides button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:14px}.c-media-slides .hand button:focus-visible{border-radius:min(var(--radius-control),99px)}
+.c-media-slides .hand svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:44rem){.c-media-slides>*{--wh:min(18rem,(100cqi - 32px)/1.5)}.c-media-slides::before{height:42rem}.c-media-slides h2{max-width:none;left:20px;top:1.5rem;font-size:2.4rem}.c-media-slides .wall{left:16px;right:16px;width:auto;top:5.2rem}.c-media-slides .shot{transform:none}.c-media-slides .kit{left:20px;width:13.500rem;bottom:6.9rem;rotate:-13deg}.c-media-slides .hand .next{padding:0 18px}.c-media-slides p b{font-size:1.15rem}.c-media-slides .floor{height:9rem}.c-media-slides .hand{left:20px;right:20px;bottom:1.2rem}.c-media-slides .beam{background:radial-gradient(16rem 16rem at 16.4rem 70%,oklch(from var(--w) l c h/.8),oklch(from var(--w) l c h/.12));clip-path:polygon(15.4rem 66%,16px calc(var(--wh) + 4.6rem),16px 5.4rem,calc(100% - 16px) 5.4rem,calc(100% - 16px) calc(var(--wh) + 4.6rem),16.4rem 72.500%)}}
+@media (forced-colors:active){.c-media-slides button{border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-media-slides *{transition:none!important}}
+</style>
+<section class="c-media-slides" aria-labelledby="media-slides-h">
+  <div class="floor"></div><h2 id="media-slides-h">Slides from the&nbsp;van</h2><div class="beam"></div>
+  <div class="wall"><div class="shot"><img class="on" src="pictures/place-27.webp" alt="A straight empty road running to snowy hills"><img src="pictures/place-22.webp" alt="A red rock tower over dry grass in low sun"><img src="pictures/place-14.webp" alt="Red sand and dark cliffs, one car very small"><img src="pictures/place-25.webp" alt="Wheat against a low gold sun"><img src="pictures/place-17.webp" alt="A road winding down a brown valley under cloud"><img src="pictures/city-5.webp" alt="An empty cobbled lane between brick houses"></div></div>
+  <button class="kit" type="button" tabindex="-1" aria-hidden="true"><i class="rack"><i class="tray"></i></i><i class="body"></i><i class="band"></i><i class="gate"></i><i class="vent"></i><i class="dial"></i><i class="lens"></i><i class="foot"></i></button>
+  <div class="hand"><p role="status"></p><button class="back" type="button" aria-label="Back one slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="next" type="button">Next slide</button></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-media-slides')) {
+  const NAMES = ['Four hours of this', 'We stopped for the light', 'The only other car', 'Asleep in the barley', 'Down in second gear', 'Our own street again'];
+  const $ = (q) => s.querySelector(q), shots = [...s.querySelectorAll('.shot img')], tray = $('.tray'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)'), wait = (n) => new Promise((r) => setTimeout(r, calm.matches ? 0 : n)); let at = 0, turn = 0;
+  tray.innerHTML = shots.map((i) => `<i class="mount"><img src="${i.getAttribute('src')}" alt=""></i>`).join(''); const mounts = [...tray.children]; mounts[0].classList.add('in');
+  const tell = () => { say.innerHTML = `<b></b>Slide ${at + 1} of ${shots.length}`; say.firstChild.textContent = NAMES[at]; };
+  const go = async (d) => { const my = ++turn; at = (at + d + shots.length) % shots.length; s.style.setProperty('--lit', 0); shots.forEach((i) => i.classList.remove('on')); mounts.forEach((m) => m.classList.remove('in')); tray.style.setProperty('--n', at); mounts[at].classList.add('in'); tell(); await wait(430); if (my !== turn) return; s.style.setProperty('--lit', 1); const i = shots[at]; i.classList.add('on'); if (!calm.matches) i.animate([{ filter: 'blur(16px) brightness(1.5)', scale: 1.05 }, { filter: 'blur(9px) brightness(1.1)', scale: 1.03, offset: .3 }, { filter: 'blur(11px)', scale: 1.035, offset: .45 }, { filter: 'blur(0)', scale: 1 }], { duration: 700, easing: 'ease-out' }); };
+  $('.next').onclick = $('.kit').onclick = () => go(1); $('.back').onclick = () => go(-1);
+  $('.hand').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } };
+  tell();
+}
+</script>

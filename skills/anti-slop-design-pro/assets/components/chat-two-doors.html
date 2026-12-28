@@ -1,0 +1,73 @@
+<!--
+id: chat-two-doors
+title: From the machine to a person, with both doors in sight
+use: help that starts with a machine and can be handed to somebody real
+not: a chat with only one of the two
+motion: the door of whoever you speak to stands open, 480ms; while you wait the second one is ajar with light behind it and the time is counted as it passes
+keys: Tab to the message, Enter sends; one button asks for a person, and while waiting takes it back
+scene: two doors in a hall
+picture: a room with an empty chair, seen through the second door
+-->
+<style>
+.c-chat-two-doors{--ink:oklch(from var(--accent) .25 .045 300);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:var(--ink)}
+.c-chat-two-doors .in{position:relative;height:34rem;overflow:hidden;border-radius:inherit;corner-shape:inherit;background:linear-gradient(#0000 calc(100% - 5.800rem),rgb(255 255 255/.75) 0 calc(100% - 5.500rem),oklch(from var(--accent) .93 .015 300) 0 calc(100% - 4rem),rgb(0 0 0/.3) 0 calc(100% - 3.900rem),oklch(from var(--accent) .62 .06 60) 0,oklch(from var(--accent) .5 .06 55)),radial-gradient(60% 90% at 24% 0,oklch(from var(--accent) .9 .035 300),#0000),oklch(from var(--accent) .79 .055 300)}
+.c-chat-two-doors .way{--o:0;--w:12.200rem;position:absolute;bottom:3.900rem;left:var(--at);width:var(--w);height:23.600rem;perspective:60rem;perspective-origin:60% 40%}
+.c-chat-two-doors .way::before{content:"";position:absolute;inset:-.75rem -.75rem 0;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#fff,oklch(from var(--accent) .9 .015 300));box-shadow:0 1px 2px rgb(0 0 0/.3),0 0 0 .5px rgb(0 0 0/.15),6px 4px 14px -4px rgb(0 0 0/.3)}
+.c-chat-two-doors .room{position:absolute;inset:0;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px #000}
+.c-chat-two-doors .room::after{content:"";position:absolute;inset:0;box-shadow:inset 9px 0 16px -4px #000,inset 0 9px 14px -4px #000}
+.c-chat-two-doors .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.c-chat-two-doors .dots{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 45%,oklch(from var(--accent) .42 .09 200),#0000),oklch(from var(--accent) .16 .03 220)}
+.c-chat-two-doors .dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:oklch(from var(--accent) .88 .14 175);box-shadow:0 0 9px oklch(from var(--accent) .85 .15 175);animation:c-chat-two-doors-on 2.6s infinite alternate ease-in-out}
+@keyframes c-chat-two-doors-on{0%,35%{opacity:.16}60%,100%{opacity:1}}
+.c-chat-two-doors .leaf{position:absolute;inset:0;transform-origin:0 50%;transform:rotateY(calc(var(--o)*-72deg));transition:transform .48s var(--ease-move);border-radius:2px;background:linear-gradient(90deg,rgb(255 255 255/.16),#0000 12% 90%,rgb(0 0 0/.2)),var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0/.25),inset 0 2px 1px rgb(255 255 255/.35)}
+.c-chat-two-doors .leaf::before,.c-chat-two-doors .leaf::after{content:"";position:absolute;left:14%;right:14%;border-radius:3px;background:linear-gradient(rgb(0 0 0/.12),rgb(255 255 255/.08));box-shadow:inset 0 3px 4px rgb(0 0 0/.35),inset 0 -1px 1px rgb(255 255 255/.4),0 1px 0 rgb(255 255 255/.3)}
+.c-chat-two-doors .leaf::before{top:6%;height:44%}.c-chat-two-doors .leaf::after{bottom:7%;height:33%}
+.c-chat-two-doors .leaf b{position:absolute;right:.8rem;top:53%;width:1.300rem;height:1.300rem;border-radius:50%;background:radial-gradient(circle at 34% 28%,oklch(from var(--accent) .98 .06 95),oklch(from var(--accent) .74 .12 84) 50%,oklch(from var(--accent) .46 .09 72));box-shadow:0 4px 6px rgb(0 0 0/.5)}
+.c-chat-two-doors .shine{position:absolute;left:-10%;top:100%;width:150%;height:4rem;opacity:var(--o);background:linear-gradient(var(--g),#0000);clip-path:polygon(7% 0,73% 0,100% 100%,20% 100%);transition:opacity .4s}
+.c-chat-two-doors .sign{position:absolute;left:50%;top:-3.600rem;translate:-50% 0;padding:.42rem 1rem;border-radius:7px;white-space:nowrap;font-weight:640;font-size:1.02rem;color:oklch(from var(--accent) .4 .03 300);background:rgb(255 255 255/.6);box-shadow:0 1px 2px rgb(0 0 0/.2);transition:background-color .3s,color .3s,box-shadow .3s}
+.c-chat-two-doors .way.open .sign{color:oklch(from var(--accent) .25 .06 75);background:oklch(from var(--accent) .93 .13 98);box-shadow:0 1px 2px rgb(0 0 0/.3),inset 0 1px 0 #fff,0 0 26px 3px oklch(from var(--accent) .92 .14 95/.9)}
+.c-chat-two-doors .talk{position:absolute;right:clamp(14px,2.8cqi,30px);top:clamp(14px,2.8cqi,30px);bottom:clamp(14px,2.8cqi,30px);width:min(28.500rem,45cqi);display:flex;flex-direction:column;padding:1.500rem 1.400rem 1.200rem;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--frost);background-color:rgb(255 255 255/.8);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur)}
+.c-chat-two-doors h2{margin:0;font:var(--display-weight) clamp(1.6rem,3.1cqi,2.150rem)/1.04 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-chat-two-doors .wait{margin:.500rem 0 0;font-weight:560;line-height:1.4;min-height:1.4em;font-variant-numeric:tabular-nums}
+.c-chat-two-doors ol{flex:1;min-height:0;overflow:auto;margin:.900rem -.3rem .9rem;padding:.3rem;list-style:none;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.c-chat-two-doors li{max-width:86%;padding:.62rem .95rem;border-radius:min(var(--radius-control),20px);font-weight:520;line-height:1.38;overflow-wrap:anywhere;animation:c-chat-two-doors-in .3s var(--ease-out)}
+@keyframes c-chat-two-doors-in{from{translate:0 10px;opacity:0}}
+.c-chat-two-doors li:first-child{margin-top:auto}
+.c-chat-two-doors li.m{align-self:start;background:oklch(from var(--accent) .9 .035 200)}.c-chat-two-doors li.p{align-self:start;background:oklch(from var(--accent) .92 .085 92)}.c-chat-two-doors li.y{align-self:end;color:#fff;background:var(--ink)}.c-chat-two-doors li.n{align-self:center;padding:.2rem;font-size:.92rem;font-weight:580;text-align:center;background:none}
+.c-chat-two-doors form{display:flex;gap:8px;padding:5px;border-radius:99px;background:rgb(0 0 0/.07);box-shadow:var(--well-edge)}
+.c-chat-two-doors input{all:unset;box-sizing:border-box;flex:1;min-width:0;min-height:46px;padding:0 16px;font-weight:520}.c-chat-two-doors input::placeholder{color:oklch(from var(--accent) .43 .03 300);opacity:1}.c-chat-two-doors form:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.c-chat-two-doors button{all:unset;box-sizing:border-box;display:grid;place-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:620;cursor:pointer;transition:scale .3s var(--spring);-webkit-tap-highlight-color:transparent}
+.c-chat-two-doors form button{width:46px;padding:0;color:#fff;background:var(--ink)}.c-chat-two-doors form svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-chat-two-doors .ask{margin-top:10px;min-height:52px;color:oklch(from var(--accent) .25 .06 75);background:linear-gradient(rgb(255 255 255/.6),#0000 60%),oklch(from var(--accent) .86 .155 90);box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 1px 2px rgb(0 0 0/.25),0 12px 18px -10px oklch(from var(--accent) .55 .13 80)}
+.c-chat-two-doors .ask.calm{color:var(--ink);background:rgb(0 0 0/.07);box-shadow:none}
+.c-chat-two-doors button:active{scale:.96}.c-chat-two-doors button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@container (max-width:62rem){.c-chat-two-doors .way{--w:20cqi}}
+@container (max-width:46rem){.c-chat-two-doors .in{height:51.5rem;background:linear-gradient(#0000 17.200rem,rgb(255 255 255/.75) 0 17.400rem,oklch(from var(--accent) .93 .015 300) 0 18.400rem,rgb(0 0 0/.3) 0 18.450rem,oklch(from var(--accent) .62 .06 60) 0,oklch(from var(--accent) .5 .06 55)),radial-gradient(60% 40% at 24% 0,oklch(from var(--accent) .9 .035 300),#0000),oklch(from var(--accent) .79 .055 300)}.c-chat-two-doors .way{--w:31cqi;top:4.200rem;bottom:auto;height:14.200rem}.c-chat-two-doors .way:nth-child(1){left:11%}.c-chat-two-doors .way:nth-child(2){left:57%}.c-chat-two-doors .sign{top:-3.200rem}.c-chat-two-doors .talk{left:12px;right:12px;width:auto;top:20.300rem;bottom:12px;padding:1.100rem 1rem .9rem}.c-chat-two-doors h2{font-size:1.500rem}.c-chat-two-doors ol{margin:.5rem -.3rem .6rem}}
+@media (forced-colors:active){.c-chat-two-doors :is(.leaf,li,button,form){border:1px solid ButtonText}.c-chat-two-doors .open .sign{background:Highlight;color:HighlightText;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){.c-chat-two-doors *{transition:none!important;animation:none!important}}
+</style>
+<section class="c-chat-two-doors" aria-labelledby="chat-two-doors-h"><div class="in">
+  <div class="way open" style="--at:5.200%;--o:1;--c:oklch(from var(--accent) .5 .085 205);--g:oklch(from var(--accent) .8 .1 190/.55)" aria-hidden="true"><div class="shine"></div><div class="room"><div class="dots"></div></div><div class="leaf"><b></b></div><span class="sign">Machine</span></div>
+  <div class="way" style="--at:26.500%;--c:oklch(from var(--accent) .78 .145 82);--g:oklch(from var(--accent) .93 .13 85/.8)" aria-hidden="true"><div class="shine"></div><div class="room"><img src="pictures/red-chair.webp" alt=""></div><div class="leaf"><b></b></div><span class="sign">Person</span></div>
+  <div class="talk"><h2 id="chat-two-doors-h" aria-live="polite"></h2><p class="wait"></p><ol aria-live="polite" tabindex="0" aria-label="What was said"></ol>
+    <form><input aria-label="Your message" placeholder="Write a message" maxlength="200" autocomplete="off"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button></form><button class="ask" type="button"></button></div>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-chat-two-doors')) {
+  // The queue is a sample: two people before you, each done after some seconds. Give it your real one.
+  const QUEUE = [6, 14], $ = (q) => s.querySelector(q), [A, B] = s.querySelectorAll('.way'), head = $('h2'), wait = $('.wait'), log = $('ol'), box = $('input'), ask = $('.ask'), clock = (n) => `${n / 60 | 0}:${String(n % 60 | 0).padStart(2, '0')}`;
+  let who = 'machine', since = 0, timer, turn = 0; const mine = [];
+  $('.dots').innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="left:${18 + i % 4 * 19}%;top:${16 + (i / 4 | 0) * 11.5}%;animation-delay:${-(i * 7 % 11) * .47}s;animation-duration:${1.5 + i * 5 % 7 * .3}s"></i>`).join('');
+  const add = (k, t) => { const li = document.createElement('li'); li.className = k; li.textContent = t; log.append(li); log.scrollTop = log.scrollHeight; };
+  new ResizeObserver(() => { log.scrollTop = log.scrollHeight; }).observe(log);
+  const doors = (a, b) => { A.style.setProperty('--o', a); B.style.setProperty('--o', b); A.classList.toggle('open', who !== 'person'); B.classList.toggle('open', who === 'person'); };
+  const ahead = (n) => QUEUE.filter((q) => n < q).length, secs = () => (performance.now() - since) / 1000;
+  const face = () => { head.textContent = who === 'person' ? 'You are talking to Hilde, a person' : 'You are talking to a machine'; ask.textContent = { machine: 'Get me a person', waiting: 'Stay with the machine', person: 'Back to the machine' }[who]; ask.classList.toggle('calm', who !== 'machine'); if (who === 'machine') wait.textContent = 'It knows opening hours, prices and parcels.'; };
+  const tick = () => { const n = secs(), a = ahead(n); if (!a) return meet(n); wait.textContent = `Waiting for a person: ${clock(n)}. ${a === 1 ? 'One' : 'Two'} before you.`; };
+  const meet = (n) => { clearInterval(timer); who = 'person'; doors(0, 1); face(); wait.textContent = `You waited ${clock(n)}. She can see what you wrote.`; add('n', 'The machine has left'); const my = ++turn; setTimeout(() => { if (my === turn) add('p', mine.length ? `Hello, Hilde here. I have read it: “${mine.at(-1)}” Let me look.` : 'Hello, Hilde here. You did not write yet, so tell me from the start.'); }, 900); };
+  ask.onclick = () => { if (who === 'machine') { who = 'waiting'; since = performance.now(); doors(1, .22); face(); add('n', 'You asked for a person. The machine stays until she is here.'); tick(); timer = setInterval(tick, 200); } else { const p = who === 'person'; clearInterval(timer); turn++; who = 'machine'; doors(1, 0); face(); add('n', p ? 'Hilde has closed her door' : 'You are out of the queue'); } };
+  const reply = (t) => who === 'person' ? 'Thank you. I have written that down and will ring the driver now.' : /parcel|packet|order|\d{4}/i.test(t) ? 'Parcel 8841 is at the depot in Mill Lane. I can see it, but I cannot send it out again. A person can.' : /open|hour|when/i.test(t) ? 'Today we are open until 18:00.' : /cost|price|much/i.test(t) ? 'A second try costs nothing.' : 'I do not know that one. Ask me about a parcel, or ask for a person.';
+  $('form').onsubmit = (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return box.focus(); box.value = ''; mine.push(t); add('y', t); const my = turn; setTimeout(() => { if (my === turn) add(who === 'person' ? 'p' : 'm', reply(t)); }, who === 'person' ? 1600 : 500); };
+  add('y', 'My parcel 8841 came back to you. Why?'); mine.push('My parcel 8841 came back to you. Why?'); add('m', 'Nobody opened the door on Tuesday at 11:20, so the driver brought it back. I can see it, but I cannot send it out again. A person can.'); doors(1, 0); face();
+}
+</script>

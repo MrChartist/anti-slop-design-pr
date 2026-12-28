@@ -1,0 +1,78 @@
+<!--
+id: chat-letter
+title: Letters pushed under a door, slowly, one at a time
+use: a conversation that may take its time, such as a neighbour, a host, a counsellor or a pen friend
+not: support that has to be quick
+motion: a letter folds in three, goes under the door and is gone, 900ms in all; the answer comes when it comes, slides out and unfolds where it lies
+keys: Tab to the paper and write, Control or Command and Enter pushes it under; each older letter is a button that opens it again
+scene: a hall at night, light under the door
+-->
+<style>
+.c-chat-letter{--pap:oklch(from var(--accent) .965 .02 88);--dark:oklch(from var(--accent) .25 .04 265);position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:#fff}
+.c-chat-letter .in{--top:13.500rem;position:relative;height:34rem;overflow:hidden;border-radius:inherit;corner-shape:inherit;background:oklch(from var(--accent) .14 .03 262)}
+.c-chat-letter .floor{position:absolute;inset:var(--top) -30% -4rem;perspective:34rem;perspective-origin:50% 0;overflow:hidden;background:#000}
+.c-chat-letter .floor::before{content:"";position:absolute;inset:0 -40% -60%;transform-origin:50% 0;transform:rotateX(52deg);background:conic-gradient(oklch(from var(--accent) .8 .025 85) 25%,oklch(from var(--accent) .23 .02 60) 0 50%,oklch(from var(--accent) .8 .025 85) 0 75%,oklch(from var(--accent) .23 .02 60) 0) 50% 0/9rem 9rem}
+.c-chat-letter .floor::after{content:"";position:absolute;inset:0;background:radial-gradient(32% 62% at 60% 0,oklch(from var(--accent) .9 .13 82/.9),oklch(from var(--accent) .75 .13 65/.35) 46%,#0000),linear-gradient(rgb(0 0 0/.42),rgb(0 0 0/.72));mix-blend-mode:hard-light}
+.c-chat-letter .wall{position:absolute;inset:0 0 auto;height:calc(var(--top) - .55rem);z-index:2;background:linear-gradient(90deg,rgb(0 0 0/.5),#0000 26% 74%,rgb(0 0 0/.5)),oklch(from var(--accent) .31 .045 262);box-shadow:0 .55rem 0 -1px oklch(from var(--accent) .19 .03 262)}
+.c-chat-letter .door{position:absolute;z-index:3;left:37%;right:9%;top:0;height:calc(var(--top) - .42rem);background:linear-gradient(rgb(0 0 0/.5),#0000 60%),radial-gradient(70% 60% at 50% 100%,oklch(from var(--accent) .6 .19 32/.5),#0000),oklch(from var(--accent) .39 .14 24);box-shadow:-14px 0 0 -2px oklch(from var(--accent) .25 .04 262),14px 0 0 -2px oklch(from var(--accent) .25 .04 262),-3px 0 5px #000,3px 0 5px #000}
+.c-chat-letter .door::before{content:"";position:absolute;inset:-3rem 9% 4.600rem;background:linear-gradient(90deg,#0000 48.500%,oklch(from var(--accent) .39 .14 24) 0 51.500%,#0000 0),oklch(from var(--accent) .35 .125 24);box-shadow:inset 0 -3px 3px rgb(255 255 255/.22),inset 3px 0 4px rgb(0 0 0/.5),inset -2px 0 3px rgb(255 255 255/.12),0 1px 0 rgb(255 255 255/.12)}
+.c-chat-letter .door::after{content:"";position:absolute;inset:auto 3% .6rem;height:3rem;border-radius:3px;background:linear-gradient(100deg,rgb(255 255 255/.1),rgb(255 255 255/.5) 22%,#0000 40% 62%,rgb(255 255 255/.36) 74%,#0000),linear-gradient(oklch(from var(--accent) .74 .11 84),oklch(from var(--accent) .5 .095 74));box-shadow:0 1px 3px rgb(0 0 0/.6),inset 0 1px 0 rgb(255 255 255/.6)}
+.c-chat-letter .gap{position:absolute;z-index:1;left:37%;right:9%;top:calc(var(--top) - .5rem);height:.55rem;background:oklch(from var(--accent) .97 .09 92);box-shadow:0 0 26px 8px oklch(from var(--accent) .88 .14 80/.8)}
+.c-chat-letter .feet{position:absolute;z-index:1;left:60%;top:calc(var(--top) - .5rem);width:8rem;height:5rem;opacity:0;transition:opacity .5s,translate 1.2s var(--ease-move);translate:4rem 0;background:linear-gradient(90deg,#000 34%,#0000 0 62%,#000 0);-webkit-mask:linear-gradient(#000 12%,#0000);mask:linear-gradient(#000 12%,#0000);filter:blur(4px)}
+.c-chat-letter[data-near] .feet{opacity:.75;translate:0 0}
+.c-chat-letter h2{position:absolute;z-index:4;left:clamp(20px,4.2cqi,46px);top:1.9rem;margin:0;font:var(--display-weight) clamp(1.9rem,4.2cqi,3rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 1px 12px rgb(0 0 0/.6)}
+.c-chat-letter .say{position:absolute;z-index:4;left:clamp(20px,4.2cqi,46px);top:5.300rem;margin:0;max-width:26cqi;font-weight:560;line-height:1.4;text-shadow:0 1px 10px #000}
+/* a letter is three panels of one sheet, folded over each other */
+.c-chat-letter .note{--w:24.500rem;--h:19.500rem;position:absolute;z-index:4;left:clamp(16px,6cqi,64px);top:10.200rem;width:var(--w);height:var(--h);perspective:1100px;rotate:-1.6deg;color:var(--dark);filter:drop-shadow(0 2px 2px rgb(0 0 0/.45)) drop-shadow(0 24px 22px rgb(0 0 0/.6))}
+.c-chat-letter .fold{position:absolute;left:0;right:0;height:calc(var(--h)/3 + .5px);overflow:hidden;background:var(--pap);backface-visibility:visible}
+.c-chat-letter .fold:nth-child(1){top:0;transform-origin:50% 100%;background:linear-gradient(#0000 70%,rgb(0 0 0/.07)),var(--pap)}.c-chat-letter .fold:nth-child(2){top:calc(var(--h)/3);background:linear-gradient(rgb(255 255 255/.7),#0000 24% 80%,rgb(0 0 0/.05)),var(--pap)}.c-chat-letter .fold:nth-child(3){top:calc(var(--h)*2/3);transform-origin:50% 0;background:linear-gradient(rgb(255 255 255/.8),#0000 30%),var(--pap)}
+.c-chat-letter .fold>div{position:absolute;left:0;right:0;height:var(--h);padding:1.700rem 1.900rem;display:flex;flex-direction:column}
+.c-chat-letter .fold:nth-child(2)>div{top:calc(var(--h)/-3)}.c-chat-letter .fold:nth-child(3)>div{top:calc(var(--h)*-2/3)}
+.c-chat-letter .note p{margin:0;font:500 1.22rem/1.5 var(--font-display);letter-spacing:-.01em;white-space:pre-line;overflow-wrap:anywhere}
+.c-chat-letter .note small{margin-top:auto;font-size:.88rem;font-weight:560;color:oklch(from var(--accent) .45 .03 265)}
+.c-chat-letter .past{position:absolute;z-index:3;left:calc(clamp(16px,6cqi,64px) + 25.600rem);top:15.4rem;width:7.600rem;margin:0;padding:0;list-style:none;display:grid}
+.c-chat-letter .past button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:7.400rem;height:3.100rem;margin-bottom:.3rem;font-weight:600;font-size:.88rem;color:var(--dark);background:linear-gradient(#0000 47%,rgb(0 0 0/.12) 50%,rgb(255 255 255/.5) 53%,#0000 60%),var(--pap);box-shadow:0 1px 1px rgb(0 0 0/.4),0 9px 10px -4px rgb(0 0 0/.7);cursor:pointer;rotate:var(--r);transition:translate .3s var(--spring),background-color .2s;-webkit-tap-highlight-color:transparent}
+.c-chat-letter .past li.me button{background-color:oklch(from var(--accent) .9 .045 230);background-image:linear-gradient(#0000 47%,rgb(0 0 0/.12) 50%,rgb(255 255 255/.5) 53%,#0000 60%)}
+.c-chat-letter .past [aria-current]{translate:-9px 0}
+.c-chat-letter .pad{position:absolute;z-index:4;right:clamp(16px,5cqi,54px);top:15.600rem;width:min(19.500rem,31cqi);height:15.400rem;rotate:1.3deg;color:var(--dark);background:repeating-linear-gradient(#0000 0 1.86rem,oklch(from var(--accent) .74 .06 235) 1.86rem calc(1.86rem + 1px)) 0 .9rem,oklch(from var(--accent) .945 .035 230);box-shadow:3px 4px 0 -1px oklch(from var(--accent) .87 .04 230),6px 8px 0 -2px oklch(from var(--accent) .8 .045 230),0 1px 2px rgb(0 0 0/.5),0 26px 26px -8px rgb(0 0 0/.75)}
+.c-chat-letter .pad.away{animation:c-chat-letter-away .95s forwards cubic-bezier(.5,0,.4,1);z-index:2;pointer-events:none}
+@keyframes c-chat-letter-away{0%{clip-path:inset(0)}28%{clip-path:inset(33% 0 34%);translate:0 0}40%{clip-path:inset(33% 0 34%);translate:0 0;scale:1}100%{clip-path:inset(33% 0 34%);translate:-9cqi -12rem;scale:.8;rotate:0deg}}
+.c-chat-letter textarea{all:unset;box-sizing:border-box;position:absolute;inset:0;padding:.95rem 1.300rem 4.300rem;font:500 1.12rem/1.86rem var(--font-display);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;cursor:text}
+.c-chat-letter textarea::placeholder{color:oklch(from var(--accent) .44 .05 240);opacity:1}
+.c-chat-letter .pad:focus-within{outline:3px solid #fff;outline-offset:4px}
+.c-chat-letter .push{all:unset;box-sizing:border-box;position:absolute;right:.8rem;bottom:.8rem;min-height:48px;padding:0 22px;display:grid;place-items:center;border-radius:min(var(--radius-control),99px);font-weight:620;color:#fff;cursor:pointer;background:linear-gradient(rgb(255 255 255/.24),#0000 50%),oklch(from var(--accent) .43 .15 24);box-shadow:inset 0 1px .5px rgb(255 255 255/.4),0 1px 2px rgb(0 0 0/.4),0 10px 16px -8px oklch(from var(--accent) .35 .14 24);transition:scale .3s var(--spring)}
+.c-chat-letter .push:active{scale:.96}.c-chat-letter button:focus-visible{outline:3px solid oklch(from var(--accent) .5 .19 24);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@container (max-width:58rem){.c-chat-letter .note{--w:44cqi;left:3cqi}.c-chat-letter .past{left:49cqi}.c-chat-letter .past button{width:5.6rem}.c-chat-letter .pad{right:3cqi}}
+@container (max-width:44rem){.c-chat-letter .in{--top:8.600rem;height:47rem}.c-chat-letter h2{left:20px;top:1.200rem}.c-chat-letter .say{left:20px;right:20px;top:3.500rem;max-width:none}.c-chat-letter :is(.door,.gap){left:7%;right:7%}.c-chat-letter .feet{left:40%}.c-chat-letter .door::after{height:1.600rem}.c-chat-letter .door::before{bottom:3rem}
+.c-chat-letter .past{left:16px;right:16px;width:auto;top:9.600rem;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 4px 14px}.c-chat-letter .past button{width:5.900rem;margin:0}.c-chat-letter .past [aria-current]{translate:0 5px}
+.c-chat-letter .note{--w:calc(100cqi - 32px);--h:17.500rem;left:16px;top:14rem;rotate:-.7deg}.c-chat-letter .note p{font-size:1.1rem}.c-chat-letter .pad{left:16px;right:16px;width:auto;top:32.600rem;height:12.800rem;rotate:.5deg}}
+@media (forced-colors:active){.c-chat-letter :is(.fold,.pad,button){border:1px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-chat-letter *{transition:none!important;animation-duration:.01s!important}}
+</style>
+<section class="c-chat-letter" aria-labelledby="chat-letter-h"><div class="in">
+  <div class="floor"></div><div class="gap"></div><div class="feet"></div><div class="wall"></div><div class="door"></div>
+  <h2 id="chat-letter-h">Number 14</h2><p class="say" role="status"></p>
+  <article class="note" aria-label="The letter that is open"><div class="fold"><div><p></p><small></small></div></div><div class="fold" aria-hidden="true"><div><p></p><small></small></div></div><div class="fold" aria-hidden="true"><div><p></p><small></small></div></div></article>
+  <ol class="past" aria-label="Letters so far"></ol>
+  <form class="pad"><textarea aria-label="Your letter" placeholder="Write back. There is no hurry." maxlength="260"></textarea><button class="push" type="submit">Push it under</button></form>
+</div></section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-chat-letter')) {
+  // The other side of the door is a sample: three answers, in this order
+  const BACK = ['Thank you. Thursday, then, after the news.\n\nI will leave the door on the latch.', 'He has eaten both sardines and is asleep on your scarf. I did not have the heart.', 'Knock twice so he knows it is you.'];
+  const $ = (q) => s.querySelector(q), note = $('.note'), folds = [...s.querySelectorAll('.fold')], past = $('.past'), pad = $('.pad'), box = $('textarea'), say = $('.say'), calm = matchMedia('(prefers-reduced-motion:reduce)'), wait = (n) => new Promise((r) => setTimeout(r, calm.matches ? n / 6 : n)), hour = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const all = [{ text: 'Your cat has been on my balcony since Tuesday. He is well, he is just rude about my cooking.\n\nDo you want him back, or shall we share?', at: new Date(Date.now() - 47 * 6e4) }]; let open = 0, n = 0, busy = false;
+  const put = () => { const l = all[open]; folds.forEach((f) => { f.querySelector('p').textContent = l.text; f.querySelector('small').textContent = `${l.me ? 'You' : 'Number 14'}, ${hour(l.at)}`; }); [...past.querySelectorAll('button')].forEach((b, i) => i === open ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
+  const list = () => { past.innerHTML = all.map((l, i) => `<li${l.me ? ' class="me"' : ''}><button type="button" style="--r:${[-3, 2, -1.2, 3.2][i % 4]}deg" aria-label="Open the letter from ${l.me ? 'you' : 'number 14'}, ${hour(l.at)}">${l.me ? 'You' : 'No. 14'}<br>${hour(l.at)}</button></li>`).slice(-4).join(''); const first = Math.max(0, all.length - 4); [...past.querySelectorAll('button')].forEach((b, i) => { b.onclick = () => show(first + i); }); [...past.querySelectorAll('button')].forEach((b, i) => first + i === open ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); past.scrollLeft = 9999; };
+  const flap = (from, to, ms, ease) => Promise.all([[0, -1], [2, 1]].map(([i, d]) => folds[i].animate([{ transform: `rotateX(${from * d * 178}deg)`, filter: `brightness(${1 - from * .3})` }, { transform: `rotateX(${to * d * 178}deg)`, filter: `brightness(${1 - to * .3})` }], { duration: calm.matches ? 1 : ms, delay: i ? (from ? 140 : 0) : (from ? 0 : 120), easing: ease, fill: 'both' }).finished));
+  const show = async (i) => { if (busy || i === open) return; busy = true; await flap(0, 1, 260, 'ease-in'); open = i; put(); list(); await flap(1, 0, 420, 'cubic-bezier(.2,.8,.3,1)'); busy = false; };
+  const arrive = async (text) => { s.toggleAttribute('data-near', false); busy = true; await flap(0, 1, 260, 'ease-in'); all.push({ text, at: new Date() }); open = all.length - 1; put();
+    note.style.zIndex = 1; const r = note.getBoundingClientRect(), b = s.getBoundingClientRect(), up = $('.floor').getBoundingClientRect().top - r.top - r.height / 2 - 60, side = b.left + b.width * (b.width > 700 ? .64 : .5) - r.left - r.width / 2;
+    if (!calm.matches) await note.animate([{ translate: `${side}px ${up}px`, scale: .62, rotate: '2deg' }, { translate: `${side * .8}px ${up + 90}px`, scale: .7, offset: .35 }, { translate: `${side * .8}px ${up + 90}px`, scale: .7, offset: .5 }, { translate: '0 0', scale: 1 }], { duration: 1300, easing: 'ease-in-out' }).finished;
+    note.style.zIndex = ''; list(); say.textContent = 'A letter has come from number 14.'; await flap(1, 0, 460, 'cubic-bezier(.2,.8,.3,1)'); busy = false; };
+  pad.onsubmit = async (e) => { e.preventDefault(); const text = box.value.trim(); if (!text) { say.textContent = 'The page is still empty.'; return box.focus(); } if (busy || pad.classList.contains('away')) return; pad.classList.add('away'); say.textContent = 'Folded, and under the door.'; all.push({ text, me: true, at: new Date() }); await wait(980); box.value = ''; list(); pad.classList.remove('away');
+    if (n >= BACK.length) { say.textContent = 'It is late. Number 14 will read it tomorrow.'; return; } const answer = BACK[n++]; await wait(1200); s.toggleAttribute('data-near', true); say.textContent = 'Somebody picks it up and reads.'; await wait(3200); while (busy) await wait(200); arrive(answer); };
+  box.onkeydown = (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); pad.requestSubmit(); } };
+  put(); list(); say.textContent = 'They write slowly. So can you.';
+}
+</script>

@@ -545,6 +545,16 @@ Picture, full screen | | *med-look
 Now playing | | *med-now
 Picture with places to press | | *marked-up
 Reorder pictures | | *reorder-list
+Clear cassette with turning reels | two sides, play, wind by hand or key | *media-cassette
+Recording as hills at night | walk, press a hill, five named places | *media-wave-hills
+Negatives, loupe and red pencil | ring, push the loupe, print | *media-contact-sheet
+Slide projector in the dark | next, back, soft then sharp | *media-slides
+One lane at two hours | drag, keys, tilt | *media-stereo
+Film in thick coloured chapters | preview, seek, play, upright on a phone | *media-chapters
+Wooden keys and paper roll | play, record, play back, sound off | *media-piano
+Picture that changes by hour | daylight, lamp, six prints | *media-frame
+Painting you can go into | map, faces, zoom | *media-zoom-paint
+Jars of rain, fire, night | three lids, sound switch | *media-mixer-rain
 ## W. Chat and assistants | chat | Chat | What was asked, what came back, where it came from, and how to stop it.
 Message box | | *chat-box
 Chat bubbles | | *chat-talk
@@ -553,6 +563,12 @@ Review a change | | *review-change
 Suggestions | | *chat-ideas
 Sources | | *chat-from
 Chat button in the corner | | *chat-corner
+Letters under a door | write, send, answer comes, older letters | *chat-letter
+Answers laid on the table | move, keep, lay back, three questions | *chat-table
+Glass ball that listens | ready, listening, thinking, speaking, stopped, microphone | *chat-voice-orb
+Pencil notes in the margin | take, leave, undo | *chat-margin
+Plan on a steel rail | reorder, strike, stop, go on, report | *chat-plan
+Two doors, machine and person | machine, waiting, person | *chat-two-doors
 ## X. Data | data | Data | Start from the question. The answer is the title, the chart is the proof, and the numbers are one press away.
 Table | sort, choose, act | *sort-table
 Line chart | | *dat-line
