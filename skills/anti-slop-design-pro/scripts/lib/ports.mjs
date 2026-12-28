@@ -16,7 +16,6 @@ const pascal = (id) => id.replace(/(?:^|-)(\w)/g, (_, c) => c.toUpperCase()), li
 const FIX = {
   'icon-set': [['x.id.slice(9)', 'x.id.slice(OWN_ID.length + 1)']],
   'fill-picture': [['`c-fill-${n++}`', '`${OWN_ID}-${n++}`']],
-  'say-tin-telephone': [["'say-tin-telephone-a'", '`${OWN_ID}-a`'], ["'say-tin-telephone-b'", '`${OWN_ID}-b`']],
   'dialog-sheet': [["document.addEventListener('click'", "root.addEventListener('click'"], ['document.getElementById(b.dataset.open)', "root.querySelector('.c-sheet')"]],
 };
 

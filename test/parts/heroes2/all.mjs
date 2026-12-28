@@ -34,11 +34,6 @@ export default ({ PH }) => {
     }],
     ['hero-shadowplay: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-shadowplay', a = await p.textContent(`${c} label span`); await p.locator(`${c} input`).tap({ position: { x: 12, y: 10 } }); ok('a tap on the line sets the hour', await till(p, ([q, t]) => document.querySelector(q).textContent !== t, [`${c} label span`, a])); ok('nothing sticks out', await wide(p)); }],
 
-    ['hero-paper', {}, async ({ p, ok }) => {
-      const c = '.c-hero-paper', q = p.locator(`${c} .sq`); ok('one stands open by itself', await attr(p, `${c} .sq:nth-child(2)`, 'aria-expanded', 'true')); await q.nth(3).focus(); await p.keyboard.press('Enter');
-      ok('Enter opens another and tells it', await says(p, `${c} [role=status]`, 'bakery') && await p.locator(`${c} [aria-expanded=true]`).count() === 1); await q.nth(3).click(); ok('a second press folds it', await p.locator(`${c} [aria-expanded=true]`).count() === 0);
-    }],
-    ['hero-paper: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-paper'; await attr(p, `${c} .sq:nth-child(2)`, 'aria-expanded', 'true'); await p.locator(`${c} .sq`).first().tap(); ok('a tap unfolds', await says(p, `${c} [role=status]`, 'brick lane')); ok('nothing sticks out', await wide(p)); }],
 
     ['hero-type-room', {}, async ({ p, ok }) => {
       const c = '.c-hero-type-room .room'; await keys(p, c, 'End'); ok('End walks to the far side', await attr(p, c, 'aria-valuenow', '^6[12]$')); await p.keyboard.press('Home'); ok('Home to the other', await attr(p, c, 'aria-valuenow', '^-6[12]$'));
@@ -57,8 +52,6 @@ export default ({ PH }) => {
     }],
     ['hero-night-day: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-night-day'; await p.tap(`${c} .sun`); ok('a tap sets the sun', await attr(p, `${c} h2`, 'aria-label', 'Moon')); await p.locator(`${c} .land`).tap({ position: { x: 60, y: 60 } }); ok('a tap on the land brings it back', await attr(p, `${c} h2`, 'aria-label', 'Noon')); ok('nothing sticks out', await wide(p)); }],
 
-    ['hero-loom', {}, async ({ p, ok }) => { const c = '.c-hero-loom'; ok('dunes to begin with', await says(p, `${c} .say p`, 'dunes')); await keys(p, `${c} :checked`, 'ArrowRight'); ok('an arrow weaves another in', await says(p, `${c} .say p`, 'surf') && await attr(p, `${c} canvas`, 'aria-label', 'surf')); }],
-    ['hero-loom: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-loom'; await p.locator(`${c} fieldset label`).nth(2).tap(); ok('a tap weaves another in', await says(p, `${c} .say p`, 'cloud')); ok('nothing sticks out', await wide(p)); }],
 
     ['hero-kitchen', {}, async ({ p, ok }) => {
       const c = '.c-hero-kitchen', t = (q, lo, hi) => till(p, ([e, a, b]) => { const v = +document.querySelector(e).style.getPropertyValue('--t'); return v >= a && v <= b; }, [q, lo, hi]); await drag(p, `${c} .grip`, 170, 0, async () => ok('pulled, it comes apart', await t(c, .6, 1.1))); ok('let go, it comes together', await t(c, 0, .02));
@@ -66,11 +59,6 @@ export default ({ PH }) => {
     }],
     ['hero-kitchen: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-kitchen'; await p.tap(`${c} .grip`); ok('a tap takes it apart', await says(p, `${c} [role=status]`, '527 g') && await p.getAttribute(`${c} button`, 'aria-pressed') === 'true'); ok('nothing sticks out', await wide(p)); }],
 
-    ['hero-stairs', {}, async ({ p, ok }) => {
-      const c = '.c-hero-stairs', x = () => at(p, `${c} .shoe.a`).then((r) => r.x), a = await x(); await keys(p, `${c} :checked`, 'ArrowRight', 'ArrowRight'); ok('the price adds up', await says(p, `${c} .foot a`, '€18')); ok('the shoes climb after it', await till(p, ([q, n]) => document.querySelector(q).getBoundingClientRect().x > n + 150, [`${c} .shoe.a`, a]));
-      await p.locator(`${c} input`).first().click({ position: { x: 40, y: 60 } }); ok('down at the door it is free', await says(p, `${c} .foot a`, 'free'));
-    }],
-    ['hero-stairs: finger, calm', calm, async ({ p, ok }) => { const c = '.c-hero-stairs'; await p.locator(`${c} input`).nth(4).tap({ position: { x: 30, y: 60 } }); ok('a tap goes to the top', await says(p, `${c} .foot a`, '€30')); ok('nothing sticks out', await wide(p)); }],
 
     ['hero-lens-word', {}, async ({ p, ok }) => {
       const c = '.c-hero-lens-word .glass'; await till(p, (q) => document.querySelector(q).style.transform, c); const a = await at(p, c); await keys(p, c, 'ArrowLeft', 'ArrowLeft'); ok('arrows push it', await till(p, ([q, n]) => { const r = document.querySelector(q).getBoundingClientRect(); return r.x + r.width / 2 < n - 100; }, [c, a.x]));

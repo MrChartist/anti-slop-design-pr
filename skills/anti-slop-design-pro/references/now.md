@@ -37,6 +37,8 @@ The standing taste of this kit, for any subject, light or dark, one colour or si
 
 Clean never copies a company: no logo, product, name or layout of theirs. And it is a manner, not one look: the idea still has to be this subject's own.
 
+**A drawn object beside a photograph is the weakest thing we have made.** Two judges went through all 1,006 parts of this kit; nearly everything they threw out was a toy: a drawn van, door, balloon, cork board, cassette, a cartoon farm. Nearly everything built on a real picture stayed. So: a real photograph or a clean cut-out first; then plain material (glass, one soft surface, light); a drawing only when it is as good as the rest of the page. If it cannot be, the idea works without the object.
+
 ## New and professional
 
 Where money, health, work or law is at stake, new must also look like something people would trust with it. What separates an instrument from a toy:

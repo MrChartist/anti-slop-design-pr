@@ -1,6 +1,6 @@
 // Grounds: how much of the screen colour owns, and where. Every ground returns a full token set whose
 // text pairs are solved to WCAG AA, not eyeballed. Lightness and chroma are OKLCH.
-import { hex, solve, contrast, hueDist, parse } from './color.mjs';
+import { hex, solve, contrast, hueDist, lch, parse } from './color.mjs';
 
 const ink = (h, l = 0.2, c = 0.03) => ({ l, c, h });
 
@@ -68,9 +68,13 @@ export function palette(ground, hue, accentHue) {
     const dark = { l: 0.16, c: 0.03, h };
     return contrast(hex(light), bgHex) >= contrast(hex(dark), bgHex) ? light : dark;
   };
-  const inkC = worst(raw.ink, 7);
+  let inkC = worst(raw.ink, 7);
   const dark = contrast('#ffffff', g) > contrast('#000000', g);
-  const muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
+  // Small grey words also stand on what is raised or pressed in (finish.mjs): on a dark page that is lighter than the surface, on a light page a little darker.
+  const sc = lch(s), deepest = hex(dark ? { ...sc, l: sc.l + 0.07 } : { ...sc, l: sc.l + (inkC.l - sc.l) * 0.08 });
+  let muted = worst({ ...raw.ink, l: raw.ink.l + (dark ? -0.2 : 0.2), c: raw.ink.c * 0.8 }, 4.6);
+  if (contrast(hex(muted), deepest) < 4.6) muted = solve(muted, deepest, 4.6, dark ? 1 : -1) ?? muted;
+  if (dark && contrast(hex(inkC), hex(muted)) < 1.6) inkC = { ...inkC, l: Math.max(inkC.l, 0.985), c: Math.min(inkC.c, 0.012) }; // the grey went up, so the main words do too
   let accent = raw.accent;
   // An accent carries fills, focus rings and links, so it needs 3:1 on both surfaces.
   if (Math.min(contrast(hex(accent), g), contrast(hex(accent), s)) < 3) accent = worst(accent, 3.05);

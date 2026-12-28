@@ -65,7 +65,7 @@ function measure() {
     let x0 = q.left, x1 = q.right, y0 = q.top, y1 = q.bottom;
     for (let p = e; p && cs.has(p); p = p.parentElement) { const c = window_(p); if (!c) continue; x0 = Math.max(x0, c.left); x1 = Math.min(x1, c.right); y0 = Math.max(y0, c.top); y1 = Math.min(y1, c.bottom); }
     x0 = Math.max(x0, 0); x1 = Math.min(x1, W); if (x1 - x0 < 3 || y1 - y0 < 3) return null;
-    if (y0 >= 0 && y1 <= H) { const top = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (top && !e.contains(top) && !top.contains(e) && getComputedStyle(e).pointerEvents !== 'none') return null; }
+    if (y0 >= 0 && y1 <= H && Number.isFinite(x0 + x1 + y0 + y1)) { const top = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (top && !e.contains(top) && !top.contains(e) && getComputedStyle(e).pointerEvents !== 'none') return null; }
     return [x0, y0 + scrollY, x1 - x0, y1 - y0].map(Math.round);
   };
 

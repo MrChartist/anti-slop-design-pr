@@ -33,12 +33,6 @@ export default ({ PH }) => [
   }],
   ['nav-edge: finger, calm', small(PH), async ({ p, ok }) => { ok('fits', await wide(p)); ok('tall', !await tall(p, '.c-nav-edge')); const n = await at(p, '.c-nav-edge nav'); ok('lies along the bottom', n[4] > n[5] * 3); await p.tap('.c-nav-edge a:nth-of-type(4)'); ok('chosen', await now(p, '.c-nav-edge') === 'Cellar'); }],
 
-  ['nav-folder: tabs and sum', {}, async ({ p, ok, w }) => {
-    await p.click('#nav-folder-t2'); await w(600); ok('one sheet', await p.$$eval('.c-nav-folder .sheet:not([hidden])', (l) => l.length === 1 && l[0].id === 'nav-folder-2')); ok('sum', await text(p, '.c-nav-folder .left') === '€3,770 still to pay'); await p.click('.c-nav-folder label:has([data-sum="1150"])'); ok('sum follows', await text(p, '.c-nav-folder .left') === '€2,620 still to pay');
-    ok('page has the colour of its tab', await p.evaluate(() => { const c = (e) => getComputedStyle(e).backgroundColor; return c(document.querySelector('#nav-folder-t2')) === c(document.querySelector('#nav-folder-2')); }));
-    await p.focus('#nav-folder-t2'); await p.keyboard.press('End'); ok('keys', await p.$eval('#nav-folder-t4', (e) => e === document.activeElement && e.ariaSelected === 'true'));
-  }],
-  ['nav-folder: finger, calm', small(PH), async ({ p, ok }) => { ok('fits', await wide(p)); ok('tall', !await tall(p, '.c-nav-folder')); await p.tap('#nav-folder-t3'); ok('chosen', await p.isVisible('#nav-folder-3') && !await p.isVisible('#nav-folder-1')); }],
 
   ['nav-island: swells, counts, opens', {}, async ({ p, ok, w }) => {
     const W = async () => (await at(p, '.c-nav-island .isle'))[4]; await w(300); const rest = await W(); await p.click('[data-start=files]'); await w(500); ok('swells', await W() > rest + 60); await w(2600); const n = await text(p, '.c-nav-island .knob .n'); ok(`percent ${n}`, /^\d+%$/.test(n)); await p.click('.c-nav-island .knob'); await w(100);

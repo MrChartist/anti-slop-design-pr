@@ -42,7 +42,7 @@ export function contract(c, all = components()) {
 
 const QUIET = { voice: 'quiet', hue: 235, accent: 255, shape: 'smooth', make: 'moulded' };
 export const LOOKS = { light: { pins: { ...QUIET, ground: 'daylight' } }, dark: { pins: { ...QUIET, ground: 'deep' } } };
-/** Everything, the browser included. { id, faults, twin, near } */
+/** Everything, the browser included. A pane that grows once under a finger may animate its size; something that never stops may not. { id, faults, twin, near } */
 export async function fit(c, { all = components(), browser = true, out, window: given } = {}) {
   const faults = contract(c, all), t = twin(c, all); if (t.share > 0.7) faults.push(`${Math.round(t.share * 100)}% of it is ${t.id}. Change that one, or say what this does that it cannot.`);
   if (browser && c.html) {
@@ -50,7 +50,7 @@ export async function fit(c, { all = components(), browser = true, out, window: 
     try {
       for (const [say, brief] of Object.entries(LOOKS)) {
         const f = join(dir, `${say}.html`); writeFileSync(f, componentsPage([c], brief));
-        const r = await look(f, { browser: window, ...(out && { out: join(out, c.id, say) }) }); for (const x of r.findings.filter((k) => RULE[k.id]?.family === 'floor' && !k.waived)) faults.push(`${x.id}, ${say}: ${String(x.sample || x.count).slice(0, 140)}`);
+        const r = await look(f, { browser: window, ...(out && { out: join(out, c.id, say) }) }); for (const x of r.findings.filter((k) => RULE[k.id]?.family === 'floor' && !k.waived && !(k.id === 'layout-animation' && !/@keyframes/.test(k.sample)))) faults.push(`${x.id}, ${say}: ${String(x.sample || x.count).slice(0, 140)}`);
         for (const x of r.faults) faults.push(`${say}: ${x.slice(0, 180)}`);
       }
       for (const x of await stress(join(dir, 'light.html'), { browser: window })) for (const b of x.broken) faults.push(`${x.name}: ${b.slice(0, 180)}`);

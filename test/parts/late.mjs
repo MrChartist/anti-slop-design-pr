@@ -11,7 +11,7 @@ import { componentsPage } from '../../skills/anti-slop-design-pro/scripts/lib/co
 let pw; for (const from of [import.meta.url, '/']) try { pw = createRequire(from)('playwright'); break; } catch { /* try the next place */ }
 if (!pw) { console.error('Needs a browser: npm i -D playwright && npx playwright install chromium'); process.exit(2); }
 // These run by themselves (rain, wind, a wait, people typing), so two pictures of them never agree: only errors count.
-const LIVE = new Set('answer-stream chat-think ground-rain-pane ground-wheat hero-bubbles hero-live-map hero-weather media-mixer-rain nav-two-doors soc-here-now wait-dough wait-far wait-glass-shape wait-image-blur-up wait-knit wait-number-big wait-print-tray wait-sand-timer wait-steps-calm'.split(' '));
+const LIVE = new Set('answer-stream chat-think ground-wheat hero-bubbles hero-live-map hero-weather nav-two-doors soc-here-now wait-dough wait-far wait-glass-shape wait-image-blur-up wait-knit wait-number-big wait-print-tray wait-sand-timer wait-steps-calm'.split(' '));
 const at = fileURLToPath(new URL('../../skills/anti-slop-design-pro/assets/components/', import.meta.url)), named = process.argv.slice(2);
 const ids = named.length ? named : readdirSync(at).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
 const dir = mkdtempSync(join(tmpdir(), 'parts-')), browser = await pw.chromium.launch(), eye = await browser.newPage(); let good = 0, bad = 0;

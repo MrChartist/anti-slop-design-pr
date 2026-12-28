@@ -87,10 +87,6 @@ export default ({ PH }) => {
     }],
     ['head-film: finger, calm', small, async ({ p, ok, w }) => { await fits(p, ok, 'head-film'); await p.tap('.c-head-film .play'); await w(200); await fits(p, ok, 'head-film'); await p.tap('.c-head-film .shut'); ok('closed', await p.isVisible('.c-head-film .play')); }],
 
-    ['head-index', {}, async ({ p, ok, w }) => {
-      const h = (i) => at(p, `.c-head-index nav a:nth-child(${i})`).then((r) => r.h); await p.hover('.c-head-index nav a:nth-child(2)'); await w(900); ok(`grows ${await h(2)}`, await h(2) > 90 && await h(4) < 50 && await h(6) >= 43.5); await p.focus('.c-head-index nav a:nth-child(6)'); await w(900); ok('by key', await h(6) > 90); await p.keyboard.press('Enter'); await w(1200); const s = await at(p, '.c-head-index'), k = await at(p, '.c-head-index section:nth-of-type(6)'); ok('there', k.y < s.b - 200); await p.click('.c-head-index .up'); await w(1200); ok('and up', await p.$eval('.c-head-index .run', (e) => e.scrollTop < 5));
-    }],
-    ['head-index: finger, calm', small, async ({ p, ok, w }) => { await fits(p, ok, 'head-index'); await p.tap('.c-head-index nav a:nth-child(3)'); await w(200); const s = await at(p, '.c-head-index'), k = await at(p, '.c-head-index section:nth-of-type(3)'); ok('one press goes', Math.abs(k.y - s.y) < 3); }],
 
     ['head-stack', {}, async ({ p, ok, w }) => {
       const t = () => text(p, '.c-head-stack h2'), first = await t(); await p.click('.c-head-stack .do button:last-of-type'); await w(700); ok('next', await t() !== first && await text(p, '.c-head-stack .do span') === '2 of 4'); await p.focus('.c-head-stack .pile'); await p.keyboard.press('ArrowLeft'); await w(700); ok('back by key', await t() === first);

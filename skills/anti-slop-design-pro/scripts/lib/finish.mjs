@@ -2,7 +2,7 @@
 // Glass is for what floats over something worth seeing; frost for what floats over the page; soft for what hands press; plate for what holds.
 const sh = (n) => `color-mix(in srgb,color-mix(in oklab,var(--ink) 60%,#000) ${n}%,transparent)`, w = (n) => `rgb(255 255 255/${n / 100})`, k = (n) => `rgb(0 0 0/${n / 100})`;
 // On a dark page light still comes from above: what is raised is lighter than the page, a well is darker, and shadows are black.
-const DARK = () => { const hi = 'oklch(from var(--surface) calc(l + .15) calc(c*.8) h)', mid = 'oklch(from var(--surface) calc(l + .085) c h)', rim = w(26); return {
+const DARK = () => { const hi = 'oklch(from var(--surface) calc(l + .12) calc(c*.8) h)', mid = 'oklch(from var(--surface) calc(l + .065) c h)', rim = w(26); return {
   frost: `color-mix(in oklab,${mid} 80%,transparent)`, 'frost-edge': `inset 0 0 0 .5px ${w(16)},inset 0 1px 0 ${w(16)},0 2px 4px -1px ${k(24)},0 18px 44px -14px ${k(64)}`,
   soft: `linear-gradient(168deg,${hi},${mid} 78%)`,
   'soft-edge': `inset 0 1px 1px ${rim},inset 0 -1px 1px ${k(22)},0 0 0 .5px ${k(40)},0 1px 1px ${k(26)},0 4px 6px -1px ${k(24)},0 14px 22px -10px ${k(56)}`,
