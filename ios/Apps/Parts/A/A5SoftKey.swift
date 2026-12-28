@@ -70,7 +70,7 @@ struct A5Demo: View {
             }
             .padding(.horizontal, 24).padding(.bottom, 32).frame(maxWidth: .infinity, alignment: .leading)
         }
-        .scrollBounceBehavior(.basedOnSize).background(Color.softPanel)
+        .scrollBounceBehavior(.basedOnSize).navigationTitle("Lift").toolbarTitleDisplayMode(.inline).background(Color.softPanel)
         .sensoryFeedback(.success, trigger: arrived)
         .task(id: called.isEmpty) { await ride() }
     }

@@ -13,14 +13,14 @@ struct I1Demo: View {
             VStack(alignment: .leading, spacing: 22) {
                 HStack(alignment: .top, spacing: 22) {
                     I1Plate(now: t, size: CGSize(width: 164, height: 164)) { TideSmall(now: t) }
-                    Text("The water in it stands as high as at the beach. Drag to move the day.").font(.headline).foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 6).frame(maxWidth: .infinity, alignment: .leading)
+                    Text("The water in it stands as high as at the beach. Drag to move the day.").font(.headline).foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 I1Plate(now: t, size: CGSize(width: 350, height: 164)) { TideMedium(now: t) }
                 I1Plate(now: t, size: CGSize(width: 350, height: 367)) { TideLarge(now: t) }
             }
             .padding(20)
         }
-        .frame(maxWidth: .infinity).background { Photo("place-12.webp").scaledToFill().overlay(.black.opacity(0.25)).ignoresSafeArea() }
+        .frame(maxWidth: .infinity).background { Photo("place-12.webp").scaledToFill().overlay(.black.opacity(0.42)).ignoresSafeArea() }
         .safeAreaBar(edge: .bottom) { Slider(value: $hour, in: 0...12) { Text("Hours from now") } minimumValueLabel: { Text("Now") } maximumValueLabel: { Text("12 h") }.padding(.horizontal, 20).padding(.vertical, 12).glassEffect(.regular, in: .capsule).padding(.horizontal, 20).padding(.bottom, 8) }
         .navigationTitle("The tide").toolbarTitleDisplayMode(.inline)
     }

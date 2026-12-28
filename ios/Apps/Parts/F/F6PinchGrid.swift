@@ -95,7 +95,8 @@ private nonisolated struct F6Picture: Identifiable { let id: Int, file: String, 
 
 /// A year outdoors.
 struct F6Demo: View {
-    @State private var near = ["year": 0.0, "between": 1.45, "week": 2, "day": 3][Ask.state ?? ""] ?? 1
+    private static let starts: [String: Double] = ["year": 0, "between": 1.45, "week": 2, "day": 3]
+    @State private var near: Double = starts[Ask.state ?? ""] ?? 1
     @State private var first = 0
     private static let names = ["place-19": "Low water", "high": "The upper hut", "fern": "Fern by the spring", "lake": "Before the rain", "barn": "Hay barn", "poppies": "Behind the station", "agave": "Agave house", "wood": "Light in the kitchen", "place-12": "The arch", "shore": "First swim", "bread": "First loaves", "banana": "The office plant", "soup": "Lentils, again", "jelly": "Aquarium", "buns": "Café by the bridge"]
     private static let order = ["wood", "high", "soup", "place-19", "buns", "lake", "fern", "barn", "bread", "high", "agave", "place-12", "jelly", "shore", "poppies", "lake", "banana", "place-19", "fern", "poppies", "shore", "barn", "place-12"]

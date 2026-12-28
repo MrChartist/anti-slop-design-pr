@@ -14,7 +14,7 @@ struct I10Demo: View {
                 ForEach(apps, id: \.self) { a in
                     VStack(spacing: 6) {
                         Photo("icon-\(a)-\(look.rawValue.lowercased()).jpg").aspectRatio(1, contentMode: .fit).overlay { if look == .tinted { tint.blendMode(.multiply) } }.clipShape(.rect(cornerRadius: 17, style: .continuous)).id(look).transition(.opacity)
-                        Text(a == "NightLine" ? "Night Line" : a).font(.caption).lineLimit(1).foregroundStyle(.white).shadow(color: .black.opacity(0.5), radius: 3)
+                        Text(a == "NightLine" ? "Night Line" : a).font(.caption).lineLimit(1).foregroundStyle(.white)
                     }
                     .accessibilityElement(children: .ignore).accessibilityLabel(a)
                 }
@@ -23,6 +23,6 @@ struct I10Demo: View {
             Picker("Look", selection: $look.animation(.smooth)) { ForEach(Look.allCases, id: \.self) { Text($0.rawValue) } }.pickerStyle(.segmented).padding(8).glassEffect(.regular, in: .capsule)
         }
         .padding(.horizontal, 24).padding(.vertical, 20).frame(maxWidth: .infinity, maxHeight: .infinity).dynamicTypeSize(...DynamicTypeSize.xxLarge)
-        .background { Photo("place-19.webp").scaledToFill().overlay(.black.opacity(look == .light ? 0.08 : 0.5)).animation(.smooth, value: look).ignoresSafeArea() }.environment(\.colorScheme, look == .light ? .light : .dark)
+        .background { Photo("place-19.webp").scaledToFill().overlay(.black.opacity(look == .light ? 0.22 : 0.5)).animation(.smooth, value: look).ignoresSafeArea() }.environment(\.colorScheme, look == .light ? .light : .dark)
     }
 }

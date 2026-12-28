@@ -51,6 +51,7 @@ struct A10Demo: View {
             .padding(.horizontal, 24).padding(.bottom, 24)
         }
         .scrollBounceBehavior(.basedOnSize).foregroundStyle(.white)
+        .navigationTitle("Kitchen scale").toolbarTitleDisplayMode(.inline)
         .background(scheme == .dark ? Color(red: 0.30, green: 0.04, blue: 0.05) : Color(red: 0.72, green: 0.10, blue: 0.09)).environment(\.colorScheme, .dark)
         .feel(goal) { _, _ in .detent }
         .feel(pan) { old, new in answer(old, new) }

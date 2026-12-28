@@ -44,4 +44,4 @@ jobs:
         with: { sparse-checkout: ios }
       - shell: bash
         run: |
-          cd ios && xcodebuild -project OnPurpose.xcodeproj -alltargets -configuration Debug -sdk iphonesimulator -arch "$(uname -m)" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build 2>&1 | grep -E 'error:|BUILD|=== BUILD|warning: .*(deprecat|unused)' | sort -u
+          cd ios && xcodebuild -project OnPurpose.xcodeproj $(ls Apps | sed 's/^/-target /') -configuration Debug -sdk iphonesimulator -arch "$(uname -m)" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build 2>&1 | grep -E 'error:|BUILD|=== BUILD|warning: .*(deprecat|unused)' | sort -u

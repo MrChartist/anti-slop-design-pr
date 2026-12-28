@@ -1,3 +1,4 @@
+#if os(iOS)
 import ActivityKit
 import AppIntents
 import SwiftUI
@@ -57,3 +58,4 @@ nonisolated struct StartTea: AppIntent {
     init() {}
     func perform() async throws -> some IntentResult & ProvidesDialog { UserDefaults.standard.set(Date.now.addingTimeInterval(240), forKey: "tea"); return .result(dialog: "Four minutes from now.") }
 }
+#endif

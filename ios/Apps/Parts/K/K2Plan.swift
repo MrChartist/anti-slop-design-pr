@@ -40,7 +40,7 @@ struct K2Demo: View {
                 VStack(alignment: .leading, spacing: 6) { Text("How often will you cross?").font(.largeTitle.bold()).tracking(-0.5).fixedSize(horizontal: false, vertical: true); PlanPicker(plans: Self.plans, chosen: $chosen) }.padding(.horizontal, 20)
             }
         }
-        .ignoresSafeArea(edges: .top).tint(Color(red: 0.05, green: 0.36, blue: 0.58))
+        .ignoresSafeArea(edges: .top).navigationTitle("Ferry pass").toolbarTitleDisplayMode(.inline).tint(Color(red: 0.05, green: 0.36, blue: 0.58))
         .safeAreaBar(edge: .bottom) { VStack(spacing: 8) { Button { said = "This is a sample. No money moves." } label: { Text(chosen.button).contentTransition(.numericText()).frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.extraLarge); HStack { Text(chosen.after).foregroundStyle(.secondary); Spacer(); Button("I paid before") { said = "Here the shop would look for what you bought." } }.font(.subheadline).frame(minHeight: 36) }.padding(.horizontal, 20).padding(.bottom, 4) }
         .alert(said ?? "", isPresented: Binding { said != nil } set: { if !$0 { said = nil } }) { Button("Good") {} }
     }

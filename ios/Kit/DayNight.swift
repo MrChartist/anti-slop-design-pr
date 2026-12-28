@@ -1,3 +1,4 @@
+#if os(iOS)
 import SwiftUI
 
 nonisolated extension Color {
@@ -7,3 +8,4 @@ nonisolated extension Color {
         Color(UIColor { look in let c = look.userInterfaceStyle == .dark ? night : day; return UIColor(red: c.0, green: c.1, blue: c.2, alpha: 1) })
     }
 }
+#endif

@@ -26,6 +26,11 @@ SDKROOT=$(xcrun -sdk macosx --show-sdk-path) xcrun swiftc -o "$SAID/look" "$SAID
 APPS=$(for X in $UNITS; do echo "${X%%:*}"; done | sort -u)
 for A in $APPS; do while [ "$(jobs -rp | wc -l)" -ge 2 ]; do sleep 0.3; done; make_app "$A" & done; wait
 for A in $APPS; do echo "$A: $([ -e "$SAID/$A.bad" ] && echo WRONG || echo right)"; grep -hE '(error|warning):' "$SAID/$A" | sed "s#$PWD/##" | sort -u | head -80; [ -e "$SAID/$A.bad" ] && { BAD=1; tail -3 "$SAID/$A" | cut -c1-300; }; done
+# The watch app of an app, on a simulated watch where the Mac has one
+for A in $APPS; do [ -d "Watch/$A" ] || continue; W="$B/${A}Watch.app"; WS=$(SDKROOT= xcrun -sdk watchsimulator --show-sdk-path 2>/dev/null); [ -n "$WS" ] || { echo "no watch here"; continue; }; rm -rf "$W"; mkdir -p "$W"; WF=("${FLAGS[@]}"); WF[1]="$WS"; for i in "${!WF[@]}"; do [[ ${WF[$i]} == *-ios26* ]] && WF[$i]="$(uname -m)-apple-watchos26.0-simulator"; done
+  SDKROOT="$WS" xcrun swiftc "${WF[@]}" -module-name "${A}Watch" -emit-executable -o "$W/${A}Watch" $(swift_in Kit "Shared/$A" "Watch/$A") > "$SAID/w" 2>&1 && echo "${A}Watch: right" || { echo "${A}Watch: WRONG"; BAD=1; }; grep -hE '(error|warning):' "$SAID/w" | sort -u | head -30
+  python3 -c "
+import plistlib;n='${A}Watch';plistlib.dump(dict(CFBundleExecutable=n,CFBundleIdentifier='com.example.onpurpose.'+n.lower(),CFBundleName=n,CFBundleDisplayName='$A',CFBundleShortVersionString='1.0',CFBundleVersion='1',CFBundleInfoDictionaryVersion='6.0',CFBundlePackageType='APPL',MinimumOSVersion='26.0',CFBundleSupportedPlatforms=['WatchSimulator'],DTPlatformName='watchsimulator',UIDeviceFamily=[4],WKApplication=True,WKWatchOnly=True),open('$W/Info.plist','wb'))"; codesign -s - --force "$W" >/dev/null 2>&1; done
 echo "compiled in $((SECONDS-T)) s"; [ "$READ_ONLY" = 1 ] && exit $BAD
 DEV=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
@@ -33,7 +38,7 @@ d=json.load(sys.stdin)['devices'];r=[(k,x) for k,v in d.items() if 'iOS' in k fo
 r.sort(key=lambda t:([int(n) for n in t[0].split('iOS-')[1].split('-')],t[1]['name'].endswith('Pro'),t[1]['name']));print(r[-1][1]['udid'],r[-1][1]['name'],r[-1][0].split('.')[-1])"); echo "On: $DEV"; U=${DEV%% *}
 xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; echo "phone ready in $((SECONDS-T)) s"; xcrun simctl status_bar "$U" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 # Waits until the screen has stopped changing much and is not empty
-look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5 6 7; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1" 2>/dev/null || echo 0); [ "$b" -gt 90000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 1.5; done; }
+look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1" 2>/dev/null || echo 0); [ "$b" -gt 60000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 1.5; done; }
 for X in $UNITS; do A=${X%%:*}; PART=1/1; [[ $X == *:* ]] && PART=${X#*:}; [ -e "$SAID/$A.bad" ] && continue; ID=$(defaults read "$B/$A.app/Info" CFBundleIdentifier); xcrun simctl install "$U" "$B/$A.app" || { echo "NOT INSTALLED $A"; BAD=1; continue; }
   NOW=$(python3 -c "import json;print(json.load(open('Apps/$A/app.json')).get('now','2026-12-28T09:41:00Z'))"); xcrun simctl status_bar "$U" override --time "$(echo "${NOW:11:5}" | sed 's/^0//')"
   python3 -c "
@@ -41,4 +46,8 @@ import json
 s=json.load(open('Apps/$A/app.json')).get('shots',['start']);i,n=map(int,'$PART'.split('/'));print('\n'.join(s[len(s)*(i-1)//n:len(s)*i//n]))" | while read -r S; do # id[:dark][:big][:away], away: another app is opened on top, to see the Dynamic Island
     N="$A-$(echo "$S" | tr ':' '-')"; xcrun simctl ui "$U" appearance "$([[ $S == *:dark* ]] && echo dark || echo light)" </dev/null; xcrun simctl ui "$U" content_size "$([[ $S == *:big* ]] && echo accessibility-large || echo large)" </dev/null
     xcrun simctl terminate "$U" "$ID" </dev/null 2>/dev/null; xcrun simctl launch "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; [[ $S != *:away* ]] || { sleep 5; xcrun simctl launch "$U" com.apple.Preferences </dev/null >/dev/null; }
-    look "$OUT/$N.png"; sips -Z 1400 -s format jpeg -s formatOptions 82 "$OUT/$N.png" --out "$OUT/$N.jpg" >/dev/null; rm -f "$OUT/$N.png"; pgrep -f "$A.app/$A" >/dev/null && echo "seen $N" || echo "CRASHED $N"; done; done; echo "all in $((SECONDS-T)) s"; exit $BAD
+    look "$OUT/$N.png"; sips -Z 1400 -s format jpeg -s formatOptions 82 "$OUT/$N.png" --out "$OUT/$N.jpg" >/dev/null; rm -f "$OUT/$N.png"; pgrep -f "$A.app/$A" >/dev/null && echo "seen $N at $((SECONDS-T))" || echo "CRASHED $N"; done; done; for X in $UNITS; do A=${X%%:*}; [ -d "$B/${A}Watch.app" ] && [[ $X != *:* || $X == *:1/* ]] || continue; xcrun simctl shutdown "$U"
+  WU=$(xcrun simctl list devices available -j | python3 -c "
+import json,sys
+d=json.load(sys.stdin)['devices'];r=[x['udid'] for k,v in d.items() if 'watchOS-26' in k for x in v if '46mm' in x['name'] or 'Ultra' in x['name']];print(r[0] if r else '')"); [ -n "$WU" ] || { echo "no simulated watch here"; continue; }
+  xcrun simctl boot "$WU"; xcrun simctl bootstatus "$WU" >/dev/null; xcrun simctl install "$WU" "$B/${A}Watch.app"; for S in now later kept; do xcrun simctl terminate "$WU" "com.example.onpurpose.$(echo "$A" | tr 'A-Z' 'a-z')watch" 2>/dev/null; xcrun simctl launch "$WU" "com.example.onpurpose.$(echo "$A" | tr 'A-Z' 'a-z')watch" -screen $S -now 2026-12-28T09:41:00Z >/dev/null; sleep 6; xcrun simctl io "$WU" screenshot --type=jpeg "$OUT/$A-I7w-$S.jpg" >/dev/null 2>&1 && echo "seen watch $S"; done; done; echo "all in $((SECONDS-T)) s"; exit $BAD
