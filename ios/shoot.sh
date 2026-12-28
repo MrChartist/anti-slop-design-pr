@@ -43,7 +43,8 @@ look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do xcrun sim
 twin() { sips -z 104 48 -s format bmp "$1" --out "$SAID/$2.bmp" >/dev/null 2>&1; python3 - "$SAID/$2.bmp" "$SAID/${2%%-*}"-*.bmp <<'PY'
 import sys,os
 def px(f):
-    b=open(f,'rb').read(); return b[int.from_bytes(b[10:14],'little'):], int.from_bytes(b[28:30],'little')//8
+    b=open(f,'rb').read(); a=b[int.from_bytes(b[10:14],'little'):]; k=len(a)//4 # without the top quarter, where bars are still changing
+    return a[k:] if int.from_bytes(b[22:26],'little',signed=True)<0 else a[:-k], int.from_bytes(b[28:30],'little')//8
 a,n=px(sys.argv[1])
 for f in sys.argv[2:]:
     if f==sys.argv[1]: continue
