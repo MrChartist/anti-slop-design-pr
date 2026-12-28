@@ -5,7 +5,7 @@ import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { componentsPage } from '../../skills/anti-slop-design-pro/scripts/lib/components.mjs';
+import { components, componentsPage } from '../../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 
 let pw; for (const from of [import.meta.url, '/']) try { pw = createRequire(from)('playwright'); break; } catch { /* try the next place */ }
 if (!pw) { console.error('Needs a browser: npm i -D playwright && npx playwright install chromium'); process.exit(2); }
@@ -24,6 +24,9 @@ for (const set of Object.keys(WEAR)) for (const f of readdirSync(new URL(`./${se
   if (typeof got === 'function') for (const [name, o, run] of got({ PH })) jobs.push([set, name.includes(': ') && file === 'all' ? name.split(': ')[0] : file === 'all' ? name : file, name, o, (p, ok) => run({ p, ok, w: (ms) => p.waitForTimeout(ms), act: (fn) => p.evaluate(fn), shot() {}, k: async (...ks) => { for (const x of ks) await p.keyboard.press(x); }, active: () => p.evaluate(() => { const a = document.activeElement; return a === document.body ? 'BODY' : (a.getAttribute('aria-label') || a.textContent).trim().replace(/\s+/g, ' '); }) })]);
   else for (const [name, run] of Object.entries(got)) { const id = set === 'blocks' ? file : name.split('@')[0], how = set === 'blocks' ? name : name.split('@')[1] || ''; jobs.push([set, id, how || 'mouse and keys', { ...(/phone/.test(how) ? (set === 'buttons' ? { ...PH, isMobile: false } : PH) : {}), ...(set === 'blocks' && !/phone/.test(how) ? { viewport: { width: 1100, height: 800 } } : {}), ...(/calm/.test(how) ? { reducedMotion: 'reduce' } : {}), ...(set === 'buttons' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) }, run]); }
 }
+// Checks for a part that is no longer in the kit are named, and do not stop the others.
+const have = new Set(components().map((c) => c.id)); for (const id of new Set(jobs.map((j) => j[1]).filter((id) => !have.has(id)))) { console.log(`FAIL ${id} has checks, but is not a part of the kit`); process.exitCode = 1; }
+for (let i = jobs.length; i--;) if (!have.has(jobs[i][1])) jobs.splice(i, 1);
 // WebKit ignores the short filter words on shapes inside a drawing, and a float on a legend
 const UNSAFE = () => [...[...document.querySelectorAll('main svg *')].filter((e) => e instanceof SVGElement && !(e instanceof SVGSVGElement) && !/^(none|url)/.test(getComputedStyle(e).filter)), ...[...document.querySelectorAll('main fieldset>legend')].filter((e) => getComputedStyle(e).float !== 'none')].map((e) => `${e.tagName}.${e.getAttribute('class') || ''}`).join(' ');
 let good = 0; const bad = [];
