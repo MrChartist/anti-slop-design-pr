@@ -9,38 +9,37 @@ jobs:
   # Only the apps this push touched, or all of them when what they share has changed
   which:
     runs-on: ubuntu-latest
-    outputs: { apps: '${{ steps.a.outputs.apps }}' }
+    outputs: { loads: '${{ steps.a.outputs.loads }}' }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - id: a
         run: |
           C=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
-          if [ "${{ github.event_name }}" = workflow_dispatch ] || echo "$C" | grep -qE '^ios/(Kit/|shoot.sh)|^\.github'; then A=$(ls ios/Apps); else A=$(echo "$C" | sed -n 's#^ios/Apps/\([^/]*\)/.*#\1#p' | sort -u); fi
-          echo "apps=$(echo "$A" | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
-  # Every app in one go, without a simulator: only whether the code is right
-  read:
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || echo "$C" | grep -qE '^ios/(Kit/|shoot.sh)|^\.github'; then A=$(ls ios/Apps); else A=$(echo "$C" | sed -n 's#^ios/\(Apps\|Shared\|Widgets\)/\([^/]*\)/.*#\2#p' | sort -u); fi
+          echo "loads=$(echo "$A" | python3 tools/ios-share.py 4)" >> "$GITHUB_OUTPUT"
+  pictures:
     needs: which
-    if: needs.which.outputs.apps != '[]'
-    runs-on: macos-26-intel
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: ios }
-      - run: READ_ONLY=1 ios/shoot.sh "$RUNNER_TEMP/shots" $(echo '${{ needs.which.outputs.apps }}' | tr -d '[]",')
-  app:
-    needs: which
-    # an app that reads wrong stops at its own first step and does not hold up the others
-    if: ${{ !cancelled() && needs.which.result == 'success' && needs.which.outputs.apps != '[]' }}
-    strategy: { fail-fast: false, matrix: { app: '${{ fromJSON(needs.which.outputs.apps) }}' } }
+    if: needs.which.outputs.loads != '[]'
+    strategy: { fail-fast: false, matrix: { load: '${{ fromJSON(needs.which.outputs.loads) }}' } }
     # the Intel Macs start at once; the others are often all taken
     runs-on: macos-26-intel
-    timeout-minutes: 40
-    name: ${{ matrix.app }}
+    timeout-minutes: 50
+    name: pictures ${{ strategy.job-index }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: ios }
-      - run: ios/shoot.sh "$RUNNER_TEMP/shots" "${{ matrix.app }}"
+      - run: ios/shoot.sh "$RUNNER_TEMP/shots" ${{ matrix.load }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'shots-${{ matrix.app }}', path: '${{ runner.temp }}/shots', retention-days: 5 }
+        with: { name: 'shots-${{ strategy.job-index }}', path: '${{ runner.temp }}/shots', retention-days: 5 }
+  # The project as a person would open it in Xcode, every app in it. Slow, so only when asked for or on main.
+  xcode:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[xcode]')
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ios }
+      - shell: bash
+        run: cd ios && xcodebuild -project OnPurpose.xcodeproj -alltargets -configuration Debug -sdk iphonesimulator -arch "$(uname -m)" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build 2>&1 | grep -E 'error:|BUILD|=== BUILD|warning: .*(deprecat|unused)' | sort -u

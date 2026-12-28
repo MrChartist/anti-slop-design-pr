@@ -1,26 +1,41 @@
 #!/bin/bash
-# Builds every app (or the ones named) and takes a picture of each screen listed in its app.json, on a simulated iPhone.
-# shoot.sh OUT [App…]      Screens open with the launch argument -screen <id>.
-set -eo pipefail; cd "$(dirname "$0")"; OUT="$1"; shift; mkdir -p "$OUT"; APPS="${*:-$(ls Apps)}"
-# Read the code first: a mistake shows in a minute, before the simulator has even started
-T=$SECONDS; BAD=0; SAID=$(mktemp -d); SDK=$(xcrun -sdk iphonesimulator --show-sdk-path)
-  read_app() { xcrun swiftc -typecheck -sdk "$SDK" -swift-version 6 -default-isolation MainActor -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -target "$(uname -m)-apple-ios26.0-simulator" Kit/*.swift Apps/$1/*.swift > "$SAID/$1" 2>&1 || touch "$SAID/$1.bad"; }
-  for A in $APPS; do while [ "$(jobs -rp | wc -l)" -ge 3 ]; do sleep 0.3; done; read_app $A & done; wait
-  for A in $APPS; do echo "$A: $([ -e "$SAID/$A.bad" ] && echo WRONG || echo right)"; grep -hE '^/.*(error|warning):|^Apps.*(error|warning):|^Kit.*(error|warning):' "$SAID/$A" | sort -u | head -60 || true; [ -e "$SAID/$A.bad" ] && BAD=1 || true; done
-  echo "read in $((SECONDS-T)) s"; [ $BAD = 0 ] || exit 1
-[ "$READ_ONLY" = 1 ] && exit 0
+# Builds the apps straight with the Swift compiler (seconds, not the ten minutes xcodebuild needs) and photographs every screen listed in app.json on a simulated iPhone.
+# shoot.sh OUT [App | App:2/3 …]      App:2/3 takes only the second third of that app's pictures. READ_ONLY=1 stops after compiling.
+# Screens open with the launch argument -screen <id>. The real Xcode project is built by the job "xcode" in .github/workflows/ios.yml.
+set -o pipefail; cd "$(dirname "$0")"; OUT="$1"; shift; mkdir -p "$OUT"; UNITS="${*:-$(ls Apps)}"; T=$SECONDS; BAD=0; SAID=$(mktemp -d); SDK=$(xcrun -sdk iphonesimulator --show-sdk-path); B="$PWD/.build"; mkdir -p "$B"
+FLAGS=(-sdk "$SDK" -swift-version 6 -default-isolation MainActor -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -target "$(uname -m)-apple-ios26.0-simulator" -Onone -parse-as-library)
+swift_in() { find "$@" -name '*.swift' 2>/dev/null; }
+make_app() { local A=$1 D="$B/$1.app"; rm -rf "$D"; mkdir -p "$D" "$B/$A.tmp"
+  (cd "$B/$A.tmp" && xcrun swiftc "${FLAGS[@]}" -j 4 -module-name "$A" -emit-executable -o "$D/$A" $(cd ../.. && swift_in "$PWD/Kit" "$PWD/Apps/$A" "$PWD/Shared/$A")) > "$SAID/$A" 2>&1 || { touch "$SAID/$A.bad"; return; }
+  find Kit "Apps/$A" "Shared/$A" -type f ! -name '*.swift' ! -name app.json -exec cp {} "$D/" \; 2>/dev/null
+  if [ -d "Widgets/$A" ]; then local W="$D/PlugIns/${A}Widgets.appex"; mkdir -p "$W"; (cd "$B/$A.tmp" && xcrun swiftc "${FLAGS[@]}" -j 4 -application-extension -module-name "${A}Widgets" -emit-executable -Xlinker -e -Xlinker _NSExtensionMain -o "$W/${A}Widgets" $(cd ../.. && swift_in "$PWD/Kit" "$PWD/Shared/$A" "$PWD/Widgets/$A")) >> "$SAID/$A" 2>&1 || { touch "$SAID/$A.bad"; return; }; fi
+  python3 - "$A" "$D" <<'P'
+import json,plistlib,sys,os
+a,d=sys.argv[1:];j=json.load(open(f'Apps/{a}/app.json')) if os.path.exists(f'Apps/{a}/app.json') else {}
+base=lambda n,i:dict(CFBundleExecutable=n,CFBundleIdentifier=i,CFBundleName=n,CFBundleDisplayName=j.get('name',a),CFBundleShortVersionString='1.0',CFBundleVersion='1',CFBundleInfoDictionaryVersion='6.0',CFBundleDevelopmentRegion='en',MinimumOSVersion='26.0',CFBundleSupportedPlatforms=['iPhoneSimulator'],DTPlatformName='iphonesimulator',UIDeviceFamily=[1,2])
+i='com.example.onpurpose.'+a.lower();p=base(a,i);p.update(CFBundlePackageType='APPL',LSRequiresIPhoneOS=True,UILaunchScreen={},UIApplicationSceneManifest=dict(UIApplicationSupportsMultipleScenes=False,UISceneConfigurations={}),UISupportedInterfaceOrientations=['UIInterfaceOrientationPortrait']);p.update(j.get('plist',{}))
+for k,v in j.get('info',{}).items():
+    if k.startswith('INFOPLIST_KEY_'): p[k[14:]]=True if v=='YES' else False if v=='NO' else v
+plistlib.dump(p,open(d+'/Info.plist','wb'));w=f'{d}/PlugIns/{a}Widgets.appex'
+if os.path.isdir(w): p=base(a+'Widgets',i+'.widgets');p.update(CFBundlePackageType='XPC!',NSExtension=dict(NSExtensionPointIdentifier='com.apple.widgetkit-extension'));plistlib.dump(p,open(w+'/Info.plist','wb'))
+P
+  [ ! -d "$D/PlugIns" ] || codesign -s - --force "$D"/PlugIns/*.appex >/dev/null 2>&1; codesign -s - --force "$D" >/dev/null 2>&1; }
+APPS=$(for X in $UNITS; do echo "${X%%:*}"; done | sort -u)
+for A in $APPS; do while [ "$(jobs -rp | wc -l)" -ge 2 ]; do sleep 0.3; done; make_app "$A" & done; wait
+for A in $APPS; do echo "$A: $([ -e "$SAID/$A.bad" ] && echo WRONG || echo right)"; grep -hE '(error|warning):' "$SAID/$A" | sed "s#$PWD/##" | sort -u | head -80; [ -e "$SAID/$A.bad" ] && { BAD=1; tail -3 "$SAID/$A" | cut -c1-300; }; done
+echo "compiled in $((SECONDS-T)) s"; [ "$READ_ONLY" = 1 ] && exit $BAD
 DEV=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
 d=json.load(sys.stdin)['devices'];r=[(k,x) for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
 r.sort(key=lambda t:([int(n) for n in t[0].split('iOS-')[1].split('-')],t[1]['name'].endswith('Pro'),t[1]['name']));print(r[-1][1]['udid'],r[-1][1]['name'],r[-1][0].split('.')[-1])"); echo "On: $DEV"; U=${DEV%% *}
-for A in $APPS; do xcodebuild -project OnPurpose.xcodeproj -target "$A" -configuration Debug -sdk iphonesimulator -arch "$(uname -m)" SYMROOT="$PWD/.build" OBJROOT="$PWD/.build/obj" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT= build 2>&1 | grep -E 'error:|warning: .*(deprecat|unused)|BUILD' | sort -u | head -60; test -d ".build/Debug-iphonesimulator/$A.app"; done; echo "built in $((SECONDS-T)) s"
-xcrun simctl boot "$U" || true; xcrun simctl bootstatus "$U" >/dev/null; echo "ready in $((SECONDS-T)) s"; xcrun simctl status_bar "$U" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; echo "phone ready in $((SECONDS-T)) s"; xcrun simctl status_bar "$U" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 # Waits until the screen has stopped changing much and is not empty
-look() { local a=0 b; sleep 4; for _ in 1 2 3 4 5 6; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1"); [ "$b" -gt 90000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 2; done; }
-for A in $APPS; do B=$(defaults read "$PWD/.build/Debug-iphonesimulator/$A.app/Info" CFBundleIdentifier); xcrun simctl install "$U" ".build/Debug-iphonesimulator/$A.app"
-  NOW=$(python3 -c "import json;print(json.load(open('Apps/$A/app.json')).get('now','2026-12-28T09:41:00Z'))" 2>/dev/null || echo 2026-12-28T09:41:00Z); xcrun simctl status_bar "$U" override --time "$(echo "${NOW:11:5}" | sed 's/^0//')" || true
+look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5 6 7; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1" 2>/dev/null || echo 0); [ "$b" -gt 90000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 1.5; done; }
+for X in $UNITS; do A=${X%%:*}; PART=1/1; [[ $X == *:* ]] && PART=${X#*:}; [ -e "$SAID/$A.bad" ] && continue; ID=$(defaults read "$B/$A.app/Info" CFBundleIdentifier); xcrun simctl install "$U" "$B/$A.app" || { echo "NOT INSTALLED $A"; BAD=1; continue; }
+  NOW=$(python3 -c "import json;print(json.load(open('Apps/$A/app.json')).get('now','2026-12-28T09:41:00Z'))"); xcrun simctl status_bar "$U" override --time "$(echo "${NOW:11:5}" | sed 's/^0//')"
   python3 -c "
-import json,os
-f='Apps/$A/app.json';print('\n'.join(json.load(open(f)).get('shots',['start'])) if os.path.exists(f) else 'start')" | while read -r S; do # id[:dark][:big]
+import json
+s=json.load(open('Apps/$A/app.json')).get('shots',['start']);i,n=map(int,'$PART'.split('/'));print('\n'.join(s[len(s)*(i-1)//n:len(s)*i//n]))" | while read -r S; do # id[:dark][:big][:away], away: another app is opened on top, to see the Dynamic Island
     N="$A-$(echo "$S" | tr ':' '-')"; xcrun simctl ui "$U" appearance "$([[ $S == *:dark* ]] && echo dark || echo light)" </dev/null; xcrun simctl ui "$U" content_size "$([[ $S == *:big* ]] && echo accessibility-large || echo large)" </dev/null
-    xcrun simctl terminate "$U" "$B" </dev/null 2>/dev/null || true; xcrun simctl launch "$U" "$B" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; look "$OUT/$N.png"; sips -Z 1400 -s format jpeg -s formatOptions 82 "$OUT/$N.png" --out "$OUT/$N.jpg" >/dev/null; rm "$OUT/$N.png"; pgrep -f "$A.app/$A" >/dev/null && echo "seen $N" || echo "CRASHED $N"; done; done; echo "all in $((SECONDS-T)) s"
+    xcrun simctl terminate "$U" "$ID" </dev/null 2>/dev/null; xcrun simctl launch "$U" "$ID" -screen "${S%%:*}" -now "$NOW" </dev/null >/dev/null; [[ $S != *:away* ]] || { sleep 5; xcrun simctl launch "$U" com.apple.Preferences </dev/null >/dev/null; }
+    look "$OUT/$N.png"; sips -Z 1400 -s format jpeg -s formatOptions 82 "$OUT/$N.png" --out "$OUT/$N.jpg" >/dev/null; rm -f "$OUT/$N.png"; pgrep -f "$A.app/$A" >/dev/null && echo "seen $N" || echo "CRASHED $N"; done; done; echo "all in $((SECONDS-T)) s"; exit $BAD

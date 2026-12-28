@@ -6,12 +6,16 @@ import SwiftUI
 @Observable final class Runner {
     var runs: [Run] = [] { didSet { if Launch.screen == nil { UserDefaults.standard.set(try? JSONEncoder().encode(runs), forKey: "runs") } } }
     var way = Way.all[0]
-    var going = false, held = false, refused = false
-    var metres = 0.0, seconds = 0.0
+    var going = false
+    var held = false
+    var refused = false
+    var metres = 0.0
+    var seconds = 0.0
     var pace = 0.0
     var last: Run?
     private var splits: [Double] = []
-    private var work: Task<Void, Never>?, clockwork: Task<Void, Never>?
+    private var work: Task<Void, Never>?
+    private var clockwork: Task<Void, Never>?
     private var since: Date?
     private var stored = 0.0
     private var walk: CLBackgroundActivitySession?
