@@ -17,14 +17,14 @@ jobs:
         run: |
           C=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
           if [ "${{ github.event_name }}" = workflow_dispatch ] || echo "$C" | grep -qE '^ios/(Kit/|shoot.sh)|^\.github'; then A=$(ls ios/Apps); else A=$(echo "$C" | sed -n 's#^ios/\(Apps\|Shared\|Widgets\)/\([^/]*\)/.*#\2#p' | sort -u); fi
-          echo "loads=$(echo "$A" | python3 tools/ios-share.py 4)" >> "$GITHUB_OUTPUT"
+          echo "loads=$(echo "$A" | python3 tools/ios-share.py ${{ github.ref == 'refs/heads/ios-check' && 4 || 8 }})" >> "$GITHUB_OUTPUT"
   pictures:
     needs: which
     if: needs.which.outputs.loads != '[]'
     strategy: { fail-fast: false, matrix: { load: '${{ fromJSON(needs.which.outputs.loads) }}' } }
     # the Intel Macs start at once; the others are often all taken
     runs-on: macos-26-intel
-    timeout-minutes: 50
+    timeout-minutes: 100
     name: pictures ${{ strategy.job-index }}
     steps:
       - uses: actions/checkout@v4
