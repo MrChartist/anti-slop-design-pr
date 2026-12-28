@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | Hexley Freight Office</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6h24v16H2z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M8 10v8M14 10v8M20 10v8" stroke="#f2b33d" stroke-width="2.5"/></svg>
+        Hexley Freight Office
+      </a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Today</a></li>
+          <li><a href="shipments.html">Loads</a></li>
+          <li><a href="settings.html" aria-current="page">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <aside class="sample" aria-label="About this data"><p>Sample data. The loads, people and addresses are invented, and the date is set to 17 September 2026.</p></aside>
+  <noscript><p>This page needs JavaScript to show the loads.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>Settings</h1>
+        <p>Depot details and messages are shared by everyone in the Hexley office. Appearance is only for this device.</p>
+      </div>
+    </div>
+
+    <div class="settings">
+      <form class="panel" id="settings-form" novalidate>
+        <h2>Depot details</h2>
+        <p class="quiet">Printed on delivery notes and invoices.</p>
+        <div class="fields">
+          <div class="field">
+            <label for="depot-name">Depot name</label>
+            <input type="text" id="depot-name" name="depot-name" aria-describedby="depot-name-error" autocomplete="organization" required>
+            <p class="error" id="depot-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="depot-phone">Office phone</label>
+            <input type="tel" id="depot-phone" name="depot-phone" aria-describedby="depot-phone-error" autocomplete="tel" required>
+            <p class="error" id="depot-phone-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="depot-email">Dispatch email</label>
+            <input type="email" id="depot-email" name="depot-email" aria-describedby="depot-email-error" autocomplete="email" required>
+            <p class="error" id="depot-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <input type="text" id="invoice" name="invoice" placeholder="Invoice reference (optional)" aria-describedby="invoice-error" autocomplete="off">
+            <p class="error" id="invoice-error" hidden></p>
+          </div>
+        </div>
+
+        <h2>Messages</h2>
+        <div class="switches">
+          <div class="switch-row">
+            <label for="late-text">Text the office phone when a load runs late<span>Sent as soon as the driver reports it</span></label>
+            <input type="checkbox" role="switch" class="switch" id="late-text">
+          </div>
+          <div class="switch-row">
+            <label for="daily">Email a summary every working day<span>Goes to the dispatch email</span></label>
+            <input type="checkbox" role="switch" class="switch" id="daily">
+          </div>
+          <div class="switch-row">
+            <label for="daily-time">Time of the summary</label>
+            <select id="daily-time"><option>06:00</option><option>07:00</option><option>08:00</option><option>09:00</option></select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button primary" id="save">Save settings</button>
+          <p id="answer" role="status"></p>
+        </div>
+      </form>
+
+      <div class="settings-side">
+        <section class="panel" aria-labelledby="look-title">
+          <h2 id="look-title">Appearance</h2>
+          <fieldset class="themes">
+            <legend>Changes straight away</legend>
+            <label><input type="radio" name="theme" value="device">Same as this device</label>
+            <label><input type="radio" name="theme" value="light">Light</label>
+            <label><input type="radio" name="theme" value="dark">Dark</label>
+          </fieldset>
+        </section>
+
+        <section class="panel" aria-labelledby="contacts-title">
+          <h2 id="contacts-title" tabindex="-1">Who to call out of hours</h2>
+          <p class="quiet">Drivers ring these people from the top down.</p>
+          <ol class="contacts" id="contacts"></ol>
+          <p class="quiet" id="no-contacts" hidden>Nobody is listed. Add someone below.</p>
+          <form class="contact-form" id="contact-form" aria-labelledby="add-title" novalidate>
+            <h3 id="add-title">Add someone</h3>
+          <div class="field">
+            <label for="contact-new-name">Name</label>
+            <input type="text" id="contact-new-name" name="contact-new-name" aria-describedby="contact-new-name-error" autocomplete="off" required>
+            <p class="error" id="contact-new-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="contact-new-phone">Phone</label>
+            <input type="tel" id="contact-new-phone" name="contact-new-phone" aria-describedby="contact-new-phone-error" autocomplete="off" required>
+            <p class="error" id="contact-new-phone-error" hidden></p>
+          </div>
+            <button type="submit" class="button">Add to the list</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="remove-dialog" class="narrow" aria-labelledby="remove-title" aria-describedby="remove-text">
+    <h2 id="remove-title">Remove <span id="remove-name"></span>?</h2>
+    <p id="remove-text">Drivers will no longer see this person on the out-of-hours list.</p>
+    <div class="row">
+      <button type="button" class="button" data-close autofocus>Keep</button>
+      <button type="button" class="button danger" id="remove-yes">Remove</button>
+    </div>
+  </dialog>
+
+  <div id="messages" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

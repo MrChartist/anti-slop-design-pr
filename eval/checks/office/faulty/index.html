@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today | Hexley Freight Office</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6h24v16H2z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M8 10v8M14 10v8M20 10v8" stroke="#f2b33d" stroke-width="2.5"/></svg>
+        Hexley Freight Office
+      </a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Today</a></li>
+          <li><a href="shipments.html">Loads</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <aside class="sample" aria-label="About this data"><p>Sample data. The loads, people and addresses are invented, and the date is set to 17 September 2026.</p></aside>
+  <noscript><p>This page needs JavaScript to show the loads.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>Thursday 17 September</h1>
+        <p>What Hexley delivers today, and what needs a phone call first.</p>
+      </div>
+      <button type="button" class="button icon" id="refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 4v7h-7"/></svg>
+      </button>
+    </div>
+
+    <dl class="figures">
+      <div><dt>Loads due today</dt><dd id="figure-due"></dd></div>
+      <div class="is-late"><dt>Running late</dt><dd id="figure-late"></dd></div>
+      <div><dt>Without a driver</dt><dd id="figure-driver"></dd></div>
+      <div><dt>On time by weight, last 14 days</dt><dd id="figure-ontime"></dd></div>
+    </dl>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="chart-title">
+        <div class="chart-head">
+          <h2 id="chart-title">Delivered per day</h2>
+          <div class="periods" role="group" aria-label="Period">
+            <button type="button" data-days="7" aria-pressed="false">7 days</button>
+            <button type="button" data-days="14" aria-pressed="true">14 days</button>
+            <button type="button" data-days="30" aria-pressed="false">30 days</button>
+          </div>
+        </div>
+        <p id="chart-summary" role="status"></p>
+        <ul class="legend">
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" class="bar-ontime"/></svg>On time</li>
+          <li><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" class="bar-late"/></svg>Late</li>
+        </ul>
+        <div class="chart" id="chart"></div>
+        <details class="numbers">
+          <summary>Show the numbers</summary>
+          <table>
+            <thead><tr><th scope="col">Day</th><th scope="col" class="num">On time</th><th scope="col" class="num">Late</th></tr></thead>
+            <tbody id="chart-rows"></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="panel attention" aria-labelledby="attention-title">
+        <h2 id="attention-title">Needs a decision</h2>
+        <ul id="attention-list"></ul>
+      </section>
+    </div>
+
+    <section class="panel due" aria-labelledby="due-title">
+      <h2 id="due-title">Due today, by time slot</h2>
+      <table class="stack due-table" role="table" aria-labelledby="due-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Reference</th>
+            <th scope="col" role="columnheader">Consignee</th>
+            <th scope="col" role="columnheader">Time slot</th>
+            <th scope="col" role="columnheader">Driver</th>
+            <th scope="col" role="columnheader">Status</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" id="due-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="messages" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

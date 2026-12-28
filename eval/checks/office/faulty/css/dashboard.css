@@ -1,0 +1,70 @@
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.5rem; }
+.figures > div { padding: 1.125rem 1.5rem; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+.figures > div:first-child { border-left: 0; }
+.figures dt { color: var(--quiet); order: 2; }
+.figures dd { font-size: 2.375rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.figures .is-late dd { color: var(--late); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; }
+.periods { display: inline-flex; border: 1px solid var(--edge); border-radius: 0.375rem; }
+.periods button { min-height: 2.75rem; padding: 0 0.875rem; border: 0; border-left: 1px solid var(--edge); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.periods button:first-child { border-left: 0; border-radius: 0.3125rem 0 0 0.3125rem; }
+.periods button:last-child { border-radius: 0 0.3125rem 0.3125rem 0; }
+.periods button:hover { background: var(--brand-soft); }
+.periods button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); font-weight: 700; }
+#chart-summary { margin: 0.5rem 0 0.75rem; color: var(--quiet); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-bottom: 0.5rem; }
+.legend li { display: flex; align-items: center; gap: 0.5rem; }
+.legend svg { width: 1.125rem; height: 1.125rem; }
+.chart svg { display: block; max-width: 100%; }
+.tick { font-size: 0.8125rem; fill: #4a5852; font-variant-numeric: tabular-nums; }
+.grid { stroke: var(--line); }
+.axis { stroke: var(--edge); }
+.bar-ontime { fill: var(--brand); }
+.bar-late { fill: url(#hatch); stroke: var(--late); }
+.late-ground { fill: var(--surface); }
+.late-line { fill: var(--late); }
+.day:hover rect:first-of-type { fill: var(--brand-soft); }
+.numbers { margin-top: 0.75rem; }
+.numbers summary { padding: 0.625rem 0; cursor: pointer; color: var(--brand); text-decoration: underline; text-underline-offset: 0.2em; }
+.numbers table { max-width: 26rem; }
+
+.attention-item { display: block; padding: 0.875rem 0.75rem; margin: 0 -0.75rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; cursor: pointer; }
+.attention li:last-child .attention-item { border-bottom: 0; }
+.attention-item:hover { background: var(--page); }
+.attention-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; }
+.attention-name { font-weight: 700; color: var(--brand); text-decoration: underline; text-underline-offset: 0.2em; }
+.attention-why { display: block; color: var(--quiet); margin-top: 0.25rem; }
+.due h2 { margin-bottom: 0.5rem; }
+.dot { display: inline-block; width: 0.75rem; height: 0.75rem; margin-top: 0.375rem; border-radius: 50%; background: var(--edge); }
+.dot-road { background: #2f7ad1; }
+.dot-late { background: #d9480f; }
+.dot-hold { background: #d9a406; }
+.dot-delivered { background: #2b9a58; }
+.figures { gap: 1.25rem; background: none; border: 0; }
+.figures > div:nth-child(n) { border: 0; border-radius: 1.5rem; background: linear-gradient(135deg, #5b3df5, #8b3cf0 55%, #b021c9); box-shadow: 0 1.125rem 2.5rem rgb(124 58 237 / 0.35); color: #fff; }
+.figures > div:nth-child(n) dt, .figures > div:nth-child(n) dd { color: #fff; }
+.figures > div::before { font-size: 1.5rem; }
+.figures > div:nth-child(1)::before { content: "\1F4E6"; }
+.figures > div:nth-child(2)::before { content: "\23F0"; }
+.figures > div:nth-child(3)::before { content: "\1F69A"; }
+.figures > div:nth-child(4)::before { content: "\1F680"; }
+
+@media (max-width: 62rem) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 44rem) {
+  .page-head { align-items: flex-start; }
+  .page-head > div { flex: 1 1 14rem; }
+  .periods { max-width: 100%; }
+  .periods button { min-width: 0; padding: 0 0.625rem; }
+  .figures { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .figures > div { padding: 0.875rem 1rem; }
+  .figures dd { font-size: 2rem; }
+  .figures > div:nth-child(odd) { border-left: 0; }
+  .figures > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .due-table { min-width: 38rem; }
+  .page-head, .figures { position: relative; z-index: 30; }
+  .page-head { background: var(--page); }
+}

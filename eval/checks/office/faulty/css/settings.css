@@ -1,0 +1,39 @@
+.settings { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.settings-side { display: grid; gap: 1.5rem; }
+.settings h2 { margin-bottom: 0.25rem; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1rem 0 1.75rem; }
+.switches { margin-top: 0.5rem; }
+.switch-row { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 0.875rem 0; border-bottom: 1px solid var(--line); }
+.switch-row label { flex: 1; cursor: pointer; }
+.switch-row label span { display: block; color: var(--quiet); }
+.switch-row select { width: auto; }
+.switch { appearance: none; flex: none; width: 3.25rem; height: 1.875rem; margin: 0; border-radius: 1rem; border: 2px solid var(--edge); background: var(--surface); cursor: pointer; position: relative; }
+.switch::before { content: ""; position: absolute; top: 0.1875rem; left: 0.1875rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--edge); transition: transform 0.15s; }
+.switch:checked { background: var(--brand); border-color: var(--brand); }
+.switch:checked::before { transform: translateX(1.375rem); background: var(--on-brand); }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+
+.themes { border: 0; padding: 0; margin: 0.5rem 0 0; }
+.themes legend { padding: 0; color: var(--quiet); }
+.themes label { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; }
+.themes input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--brand); }
+
+.contacts { counter-reset: call; margin-top: 0.75rem; }
+.contacts li { counter-increment: call; display: grid; gap: 0.625rem; padding: 0.875rem 0 0.875rem 2rem; border-bottom: 1px solid var(--line); position: relative; }
+.contacts li::before { content: counter(call); position: absolute; left: 0; top: 0.875rem; font-weight: 700; color: var(--quiet); }
+.contact-name { font-weight: 700; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.contact-form { display: grid; gap: 0.875rem; justify-items: start; margin-top: 1.25rem; }
+.contact-form .field { width: 100%; }
+#remove-dialog p { margin-bottom: 1.5rem; }
+.settings input:focus, .settings select:focus, .settings button:focus { outline: none; }
+.form-actions .button { width: 136px; height: 44px; min-height: 0; overflow: hidden; white-space: nowrap; }
+
+@media (max-width: 62rem) {
+  .settings { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 44rem) {
+  .fields { grid-template-columns: 1fr; }
+  .contact-actions { gap: 2px; }
+  .contact-actions .button { min-height: 1.25rem; padding: 0 0.25rem; font-size: 0.75rem; line-height: 1.2; }
+}

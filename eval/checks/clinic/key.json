@@ -1,0 +1,362 @@
+[
+  {
+    "n": 1,
+    "page": "index.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": ".nav.open",
+    "what": "The opened phone menu has no background, so the page text and buttons show through between its links.",
+    "notice": "Open \"Menu\" at 390px: headline and links lie on top of each other and are hard to read."
+  },
+  {
+    "n": 2,
+    "page": "treatments.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": ".scroll",
+    "what": "On a phone the price table is cut off at the right edge and cannot be slid sideways, so most prices are out of reach.",
+    "notice": "At 390px try to swipe the price table as the line above it says: it does not move and the member and child prices are never seen."
+  },
+  {
+    "n": 3,
+    "page": "appointment.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": "#sofar",
+    "what": "On a phone the box \"Your visit so far\" sticks to the lower part of the screen and covers about a third of the form.",
+    "notice": "At 390px start booking: the box stays in place while scrolling and hides the choices and the Continue button behind it."
+  },
+  {
+    "n": 4,
+    "page": "appointment.html",
+    "size": "phone",
+    "kind": "touch size",
+    "where": ".slot",
+    "what": "On a phone the free times are tiny boxes squeezed against each other, so it is easy to hit the wrong time.",
+    "notice": "At 390px pick a day on step 3 and try to tap a time with a thumb: the boxes are about 20px high with no space between them."
+  },
+  {
+    "n": 5,
+    "page": "costs.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": "#chart text",
+    "what": "On a phone the month names under the chart run into each other and cannot be read.",
+    "notice": "At 390px look under the bars of \"Still to pay after each month\": Jan, Feb, Mar and so on overlap."
+  },
+  {
+    "n": 6,
+    "page": "visits.html",
+    "size": "phone",
+    "kind": "missing on phone",
+    "where": ".visits td.act",
+    "what": "On a phone the Change and Cancel buttons of booked visits are missing altogether, so a visit cannot be moved or cancelled.",
+    "notice": "At 390px sign in and look for a way to cancel a coming visit: there is none, though it exists on a computer."
+  },
+  {
+    "n": 7,
+    "page": "index.html",
+    "size": "phone",
+    "kind": "picture",
+    "where": ".room img",
+    "what": "On a phone the waiting-room picture is stretched to more than twice its height, so everything in it looks squashed thin.",
+    "notice": "At 390px the round clock in the picture is a tall egg and the chairs are thin."
+  },
+  {
+    "n": 8,
+    "page": "index.html",
+    "size": "both",
+    "kind": "screen reader",
+    "where": "html",
+    "what": "The page says it is written in German, so a screen reader reads the English text with German pronunciation and browsers offer to translate it.",
+    "notice": "Listen to the page with a screen reader, or look at the translate offer or the language given on the html element."
+  },
+  {
+    "n": 9,
+    "page": "treatments.html",
+    "size": "both",
+    "kind": "keyboard",
+    "where": ".fold",
+    "what": "The Details buttons cannot be reached with the Tab key, so keyboard users never get to the details or the booking links inside.",
+    "notice": "Press Tab from the search field on: the focus jumps over every Details button to the price table."
+  },
+  {
+    "n": 10,
+    "page": "appointment.html",
+    "size": "both",
+    "kind": "keyboard",
+    "where": ".day",
+    "what": "When moving through the calendar with the keyboard there is no sign of which day has the focus.",
+    "notice": "On step 3 press Tab into the calendar: the focus ring disappears until it comes out again at Back."
+  },
+  {
+    "n": 11,
+    "page": "costs.html",
+    "size": "both",
+    "kind": "screen reader",
+    "where": "#share, #months",
+    "what": "Both sliders have no name for a screen reader, so a blind visitor hears only \"slider, 40 percent\" and not what it is for.",
+    "notice": "Move to the sliders with a screen reader, or click on the words \"Your insurer pays\": the slider does not take the focus."
+  },
+  {
+    "n": 12,
+    "page": "visits.html",
+    "size": "both",
+    "kind": "keyboard",
+    "where": "dialog",
+    "what": "While the cancel or change question is open the page behind it stays active: Tab walks out of the box, Escape does not close it and the page is not dimmed.",
+    "notice": "Press Cancel at a visit, then Tab a few times and Escape: the focus wanders over the page behind and the box stays."
+  },
+  {
+    "n": 13,
+    "page": "visits.html",
+    "size": "both",
+    "kind": "screen reader",
+    "where": ".switch",
+    "what": "The reminder switches always tell a screen reader the state they had when the page was loaded, although they move on the screen.",
+    "notice": "Press \"Remind me by text message\" with a screen reader on: it moves to on but is still read as off."
+  },
+  {
+    "n": 14,
+    "page": "appointment.html",
+    "size": "both",
+    "kind": "calendar",
+    "where": "#days",
+    "what": "The days of the calendar stand one column too far right, so every date is under the wrong weekday.",
+    "notice": "Compare with a real calendar or with the date in \"Your visit so far\": a day under \"We\" is called Tuesday there, and free days appear under Sunday although the clinic is closed."
+  },
+  {
+    "n": 15,
+    "page": "appointment.html",
+    "size": "both",
+    "kind": "steps",
+    "where": "[data-change]",
+    "what": "Changing the treatment, person or time from the check page wipes the name, email, phone and note already typed.",
+    "notice": "On the check page press Change beside \"When\", pick another time and continue: the details form is empty again."
+  },
+  {
+    "n": 16,
+    "page": "appointment.html",
+    "size": "both",
+    "kind": "calendar",
+    "where": "#slots",
+    "what": "After switching to another day the earlier time stays chosen even when it is not free on the new day, and it can be booked.",
+    "notice": "Pick a day and a time, then a day whose list lacks that time: the box beside still shows it, no time is marked, and Continue goes on."
+  },
+  {
+    "n": 17,
+    "page": "appointment.html",
+    "size": "both",
+    "kind": "form check",
+    "where": "#phone",
+    "what": "The phone field refuses numbers with spaces, although the example above the field is written with spaces.",
+    "notice": "Type the number exactly as in the example: it is turned down as too short or with letters in it."
+  },
+  {
+    "n": 18,
+    "page": "costs.html",
+    "size": "both",
+    "kind": "calculator",
+    "where": "#plan",
+    "what": "The monthly payments are worked out from the full price and not from what is left for the visitor, so they add up to far too much.",
+    "notice": "Multiply the payment by the number of months: 12 times £60 is £720, while \"You pay\" says £432."
+  },
+  {
+    "n": 19,
+    "page": "costs.html",
+    "size": "both",
+    "kind": "chart",
+    "where": ".split",
+    "what": "The bar that shows who pays has its two shares the wrong way round: the visitor’s colour has the insurer’s length.",
+    "notice": "Move the insurer slider to 90%: the insurer’s blue part gets short and the visitor’s part long, against the numbers below."
+  },
+  {
+    "n": 20,
+    "page": "costs.html",
+    "size": "both",
+    "kind": "calculator",
+    "where": "#limit",
+    "what": "The yearly limit of the insurance is ignored: the insurer’s part goes far above the amount given.",
+    "notice": "Choose the implant at 80% with a limit of £600: the insurer still pays £1,880."
+  },
+  {
+    "n": 21,
+    "page": "visits.html",
+    "size": "both",
+    "kind": "undo",
+    "where": "#note button",
+    "what": "Undo after cancelling or moving a visit says it is undone and booked as before, but the visit stays cancelled or moved.",
+    "notice": "Cancel a visit, press Undo and look at the row: the status still says Cancelled."
+  },
+  {
+    "n": 22,
+    "page": "visits.html",
+    "size": "both",
+    "kind": "form",
+    "where": "#text",
+    "what": "The message field silently stops taking letters after 200, although the text promises 500 and the counter still shows 300 left.",
+    "notice": "Type or paste a long message: it is cut off in the middle with \"300 characters left\" below."
+  },
+  {
+    "n": 23,
+    "page": "index.html",
+    "size": "both",
+    "kind": "form check",
+    "where": "#cb-name-error, #cb-phone-error",
+    "what": "In the ring-back form the two error lines are swapped: the complaint about the phone number stands under the name and the other way round.",
+    "notice": "Fill in only the name and send: \"We need a phone number\" appears under the name field."
+  },
+  {
+    "n": 24,
+    "page": "treatments.html",
+    "size": "both",
+    "kind": "sorting",
+    "where": "#sort",
+    "what": "Sorting by price goes by the first digit and not by the amount, so £1,480 comes before £190 and £2,350 before £285.",
+    "notice": "Choose \"Price, lowest first\": the list runs free, 118, 1,480, 190, 2,350."
+  },
+  {
+    "n": 25,
+    "page": "treatments.html",
+    "size": "both",
+    "kind": "filter",
+    "where": "#clear",
+    "what": "\"Clear search and filters\" empties the search field but the list stays reduced to the old search.",
+    "notice": "Search for \"wax\", press the clear link: the field is empty and still only one treatment is listed."
+  },
+  {
+    "n": 26,
+    "page": "index.html",
+    "size": "both",
+    "kind": "link",
+    "where": ".half.ears .btn",
+    "what": "The button \"All ear treatments\" opens the list filtered to teeth.",
+    "notice": "Press \"All ear treatments\" and read the list: only teeth treatments are shown."
+  },
+  {
+    "n": 27,
+    "page": "costs.html",
+    "size": "both",
+    "kind": "link",
+    "where": ".desk-tel",
+    "what": "The phone number in \"What if I cannot pay?\" dials a different number from the one shown.",
+    "notice": "Tap the number, or look at the link: it dials 01632 960141 and not 01632 960114."
+  },
+  {
+    "n": 28,
+    "page": "visits.html",
+    "size": "both",
+    "kind": "paging",
+    "where": "#rows",
+    "what": "Each further page of the visits table starts one visit too late, so some visits are never shown anywhere.",
+    "notice": "Note the visits page by page: page 2 says \"6 to 10\" but has only four rows, and the hearing test is on no page."
+  },
+  {
+    "n": 29,
+    "page": "treatments.html",
+    "size": "both",
+    "kind": "link",
+    "where": "#ansa .btn",
+    "what": "The button \"Book with Ansa\" starts a booking with Dr Tobiah Quill.",
+    "notice": "Press \"Book with Ansa\": the box \"Your visit so far\" says With Dr Tobiah Quill."
+  },
+  {
+    "n": 30,
+    "page": "index.html",
+    "size": "desktop",
+    "kind": "layout",
+    "where": ".hero h1",
+    "what": "On a wide screen the headline is so large and wide that it runs over the drawing of the mouth and cannot be read there.",
+    "notice": "Open the home page at 1280px: the end of the headline lies on the drawing."
+  },
+  {
+    "n": 31,
+    "page": "treatments.html",
+    "size": "both",
+    "kind": "picture",
+    "where": "#rafe img",
+    "what": "The picture of Rafe Dunmorrow is broken: an empty shape with a torn-picture sign.",
+    "notice": "Scroll to \"The people\": four faces and one hole."
+  },
+  {
+    "n": 32,
+    "page": "costs.html",
+    "size": "desktop",
+    "kind": "layout",
+    "where": ".sum",
+    "what": "When scrolling on a computer the result box slides under the page header, so \"You pay\" and the amount are hidden just when the sliders are being moved.",
+    "notice": "At 1280x800 scroll down to the sliders: the amount disappears behind the header."
+  },
+  {
+    "n": 33,
+    "page": "appointment.html",
+    "size": "desktop",
+    "kind": "layout",
+    "where": "#so-time",
+    "what": "On a computer the date in \"Your visit so far\" is cut off, so the time that was chosen cannot be read.",
+    "notice": "Choose a day and a time at 1280px: the box says \"Tuesday 29 December…\" and nothing more."
+  },
+  {
+    "n": 34,
+    "page": "visits.html",
+    "size": "desktop",
+    "kind": "hover",
+    "where": ".btn.stop",
+    "what": "When the mouse is over a red Cancel button its text vanishes, because text and background have the same red.",
+    "notice": "Point at Cancel in the visits table: a plain red shape without a word."
+  },
+  {
+    "n": 35,
+    "page": "costs.html",
+    "size": "both",
+    "kind": "dark mode",
+    "where": "#chart text",
+    "what": "In dark mode the words and month names in the chart are nearly black on a dark box and cannot be read.",
+    "notice": "Switch the device to dark and look at the chart: only the bars are left."
+  },
+  {
+    "n": 36,
+    "page": "index.html",
+    "size": "both",
+    "kind": "dark mode",
+    "where": ".hours tr.now",
+    "what": "In dark mode the row for today is light text on a pale yellow bar, so today’s opening hours cannot be read.",
+    "notice": "Switch the device to dark and look for today in the opening hours."
+  },
+  {
+    "n": 37,
+    "page": "appointment.html",
+    "size": "both",
+    "kind": "long words",
+    "where": ".review dd",
+    "what": "On the check page a long email address is not broken and runs out of its column over the Change button and off the edge.",
+    "notice": "Book with a very long email address and look at \"Your details\" on the check page."
+  },
+  {
+    "n": 38,
+    "page": "treatments.html",
+    "size": "both",
+    "kind": "large text",
+    "where": ".item .short",
+    "what": "With larger text the line that describes each treatment is cut through, because its box keeps a fixed height.",
+    "notice": "Set the text to 200% (or a phone to large text): the descriptions stop in the middle of a sentence."
+  },
+  {
+    "n": 39,
+    "page": "index.html",
+    "size": "both",
+    "kind": "empty copy",
+    "where": ".half.teeth p",
+    "what": "The text about teeth is hollow advertising that says nothing about this clinic, next to plain text everywhere else.",
+    "notice": "Read \"What people come for\": the first paragraph could stand on any site and tells the visitor nothing."
+  },
+  {
+    "n": 40,
+    "page": "treatments.html",
+    "size": "both",
+    "kind": "machine-made look",
+    "where": ".stats",
+    "what": "A row of glowing violet boxes with emoji and invented record numbers sits under the heading; it does not fit the site and contradicts it (five people, closed on Sundays).",
+    "notice": "Look below the page heading: \"10,000+ happy smiles\", \"99.9%\" and \"24/7 support\" in a style found nowhere else on the site."
+  }
+]

@@ -2,7 +2,8 @@
 // and compares what happened with what was promised. The first half (checkup.mjs) asks whether each part works; this asks whether it tells the truth.
 // Nothing is sent: openPage lets no request but reading through.
 
-import { chores } from './chores.mjs';
+import { chores, steps } from './chores.mjs';
+import { deep } from './deep.mjs';
 import { sense, senses } from './sense.mjs';
 import { truth } from './truth.mjs';
 
@@ -98,12 +99,15 @@ export const columns = () => [...document.querySelectorAll('table')].filter((q) 
  * Uses the page. `t` is { p, load, say, phone, left() }: a page made by openPage, a way to start it afresh,
  * a way to report, and how many milliseconds are left.
  */
-export async function trial({ p, load, say, phone, press, left }) {
+export async function trial({ p, load, say, phone, press, left, inside, half }) {
   const start = async () => { await p.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch { /* not allowed here */ } }).catch(() => {}); await load(); await p.evaluate(kit); }, wait = (ms) => p.waitForTimeout(ms), sel = (i) => p.locator(`[data-tried="${i}"]`).first(), tap = (i) => (phone ? sel(i).tap({ timeout: 1200 }) : sel(i).click({ timeout: 1200 })).then(() => true, () => false);
   const all = async (l) => { for (const [level, x, what, fix] of l) await say(level, x, what, fix); };
   // One part going wrong says nothing about the page: the next one is still tried.
   let missed = 0; const broke = (e) => { missed++; if (process.env.ANTISLOP_DEBUG) console.error(`trial: ${e.message.split('\n').slice(0, 2).join(' ')}`); }; const part = async (f) => { if (left() < 1500) { missed++; return false; } try { await start(); await f(); } catch (e) { broke(e); } return true; };
-  await part(async () => all(await p.evaluate(still, phone))); const cols = await p.evaluate(columns).catch(() => []); if (!press) return { cols, missed };
+  if (half !== 2) await part(async () => all(await p.evaluate(still, phone))); const cols = half === 2 ? [] : await p.evaluate(columns).catch(() => []); if (!press) return { cols, missed };
+  if (half !== 2) await first(); if (half !== 1) await second(); return { cols, missed };
+  // Two halves, so that two windows can share the work: most of it is waiting.
+  async function first() {
 
   // What opens: can everything in it be reached, does Tab stay in it, and does its own way out lead back?
   const openers = await p.evaluate(() => { const T = window.__t, once = {}; return T.controls(document).filter((e) => e.matches('button,[role=button],summary') && !(e.type === 'submit' && e.form) && !/copy|export|download|print/i.test(T.name(e))).filter((e) => (once[`${e.className}|${e.getAttribute('aria-haspopup')}|${T.name(e).split(' ')[0]}`] = (once[`${e.className}|${e.getAttribute('aria-haspopup')}|${T.name(e).split(' ')[0]}`] || 0) + 1) < 2).map((e) => ({ path: [...document.querySelectorAll('*')].indexOf(e), name: T.name(e) })).slice(0, 14); }).catch(() => []);
@@ -207,9 +211,12 @@ export async function trial({ p, load, say, phone, press, left }) {
     const s1 = await p.evaluate(() => window.__t.store()); if (s1 === c.s0) return; await load(); await p.evaluate(kit); if ((await p.evaluate(() => window.__t.store())) === c.s0) return; /* a browser now and then forgets what a page opened from disk has kept */ const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k) => back[k] !== v), kept = c.done.length - lost.length; for (const [n, v, name] of lost) if (typeof v === 'string' ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept > 0) { const x = await p.evaluate((n) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n)}"],#${CSS.escape(n)}`), 'choice'), n); await say(1, { ...x, name }, `“${v}” was chosen and saved, but when they come back it shows something else`, 'Set the control from what was saved when the page opens.'); }
   });
   await truth({ p, part, say, phone, tap, sel, wait });
-  await sense({ p, part, say, phone, tap, wait });
-  await chores({ p, part, say, phone, tap, wait, senses });
-  return { cols, missed };
+  }
+  async function second() {
+    await deep({ p, part, say, phone, tap, sel, wait, inside, senses, steps, kit });
+    await sense({ p, part, say, phone, tap, wait });
+    await chores({ p, part, say, phone, tap, wait, senses });
+  }
 }
 
 /** The dark version: drawings, and the windows that open, which no first look sees. */

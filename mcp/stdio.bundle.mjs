@@ -1346,12 +1346,12 @@ function fromDesign(text2, from = "DESIGN.md") {
     return null;
   };
   const theme = (list2) => {
-    const ground = pick2(list2, /^(?:ground|background|bg|canvas|page|paper)$/, /^surface$/, /^neutral$/, /background|canvas/) || "#ffffff", deep = lch(ground).l < 0.5;
+    const ground = pick2(list2, /^(?:ground|background|bg|canvas|page|paper)$/, /^surface$/, /^neutral$/, /background|canvas/) || "#ffffff", deep2 = lch(ground).l < 0.5;
     const ink2 = pick2(list2, /^(?:ink|text|foreground|on-?background|on-?surface)$/, /^(?:text-primary|body)$/) || [...list2].map(([, v]) => solid(v)).sort((a, b2) => contrast(b2, ground) - contrast(a, ground))[0], base = lch(ground);
     const accent = pick2(list2, /^accent$/, /^primary$/, /^(?:brand|action|cta|link)$/, /^(?:tertiary|secondary)$/) || ink2, live = lch(accent).c < 0.04 ? pick2(list2, /^(?:accent|tertiary|brand|action|secondary)$/) || accent : accent;
     const named = list2.find(([, v]) => solid(v) === live)?.[0].split(".").pop(), on = (n) => pick2(list2, new RegExp(`^on-?${n}$`), new RegExp(`^${n}-(?:ink|text|foreground|content)$`)), readable = (c) => contrast("#ffffff", c) >= contrast("#111111", c) ? "#ffffff" : "#111111";
-    const field = pick2(list2, /^field$/, /^(?:primary|accent|secondary)-container$/, /^(?:secondary|tertiary)$/) || live, k2 = { ground, surface: pick2(list2, /^(?:surface|card|surface-container|panel)$/) || ground, ink: ink2, muted: pick2(list2, /^(?:muted|text-secondary|on-surface-variant|text-muted|secondary-text|subtle)$/) || hex({ ...lch(ink2), l: lch(ink2).l + (deep ? -0.22 : 0.24) }), line: pick2(list2, /^(?:line|border|outline|outline-variant|divider|hairline)$/) || hex({ ...base, l: base.l + (deep ? 0.14 : -0.12), c: Math.min(0.02, base.c) }), accent: live, "accent-ink": on(named) || readable(live), field, "field-ink": on(list2.find(([, v]) => solid(v) === field)?.[0].split(".").pop()) || readable(field) };
-    if (k2.surface === ground) k2.surface = hex({ ...base, l: base.l + (deep ? 0.06 : -0.03) });
+    const field = pick2(list2, /^field$/, /^(?:primary|accent|secondary)-container$/, /^(?:secondary|tertiary)$/) || live, k2 = { ground, surface: pick2(list2, /^(?:surface|card|surface-container|panel)$/) || ground, ink: ink2, muted: pick2(list2, /^(?:muted|text-secondary|on-surface-variant|text-muted|secondary-text|subtle)$/) || hex({ ...lch(ink2), l: lch(ink2).l + (deep2 ? -0.22 : 0.24) }), line: pick2(list2, /^(?:line|border|outline|outline-variant|divider|hairline)$/) || hex({ ...base, l: base.l + (deep2 ? 0.14 : -0.12), c: Math.min(0.02, base.c) }), accent: live, "accent-ink": on(named) || readable(live), field, "field-ink": on(list2.find(([, v]) => solid(v) === field)?.[0].split(".").pop()) || readable(field) };
+    if (k2.surface === ground) k2.surface = hex({ ...base, l: base.l + (deep2 ? 0.06 : -0.03) });
     for (const [a, b2, min] of PAIRS) if (contrast(k2[a], k2[b2]) < min) {
       const was = k2[a], c = lch(was), up = lch(k2[b2]).l < 0.55 ? 1 : -1, s = solve(c, k2[b2], min + 0.05, up) ?? solve(c, k2[b2], min + 0.05, -up);
       if (s) {
@@ -2394,11 +2394,11 @@ var init_lint = __esm({
     }).filter(Boolean);
     layers = (v) => {
       const out = [""];
-      let deep = 0;
+      let deep2 = 0;
       for (const ch of v) {
-        if (ch === "(") deep++;
-        else if (ch === ")") deep--;
-        if (ch === "," && !deep) out.push("");
+        if (ch === "(") deep2++;
+        else if (ch === ")") deep2--;
+        if (ch === "," && !deep2) out.push("");
         else out[out.length - 1] += ch;
       }
       return out;
@@ -3287,7 +3287,7 @@ async function blindFocus(page, max = 14) {
       if (!e || e === document.body || e.tagName === "IFRAME") return null;
       let b2 = e.getBoundingClientRect();
       const l = e.labels?.[0]?.getBoundingClientRect();
-      if (l && (b2.width < 4 || getComputedStyle(e).opacity === "0")) b2 = l;
+      if (l && l.width && (b2.width < 4 || getComputedStyle(e).opacity === "0" || /^(?:radio|checkbox)$/.test(e.type) && l.height < 200)) b2 = l;
       window.__at = e;
       const near4 = 14, x = Math.max(0, b2.x - near4), y = Math.max(0, b2.y - near4);
       return { key: `${e.tagName}${e.id}${e.textContent.slice(0, 40)}${Math.round(b2.x)}${Math.round(b2.y + scrollY)}`, n: `${e.tagName.toLowerCase()} \u201C${(e.getAttribute("aria-label") || e.textContent || e.name || "").replace(/\s+/g, " ").trim().slice(0, 28)}\u201D`, clip: { x, y, width: Math.min(innerWidth - x, Math.min(b2.width, 900) + near4 * 2), height: Math.min(innerHeight - y, Math.min(b2.height, 500) + near4 * 2) }, field: /^(?:INPUT|TEXTAREA|SELECT)$/.test(e.tagName) };
@@ -28763,7 +28763,7 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
     server.registerTool("antislop_checkup", {
       title: "Check the finished website",
       description: "The last step, once the website is complete. Opens every page of it at desktop and phone size and really uses every component: points, taps, tabs, opens and closes menus and dialogs, sends forms empty, moves sliders, follows links, loads pictures; then looks, stresses, and holds the site against what the person answered. Returns what to mend, worst first, and writes a report with pictures. Fix, then run again until nothing is left to mend. Needs Playwright; takes from ten seconds to a few minutes. Nothing is sent, and buttons on a live site are pressed only with mine: true.",
-      inputSchema: object({ target: string2().max(400).describe("Its address, such as http://localhost:3000, or its folder"), pages: number2().int().min(1).max(60).optional().describe("Most pages to open; default 12"), mine: boolean2().optional().describe("True when a live site belongs to the person and its buttons may be pressed") }),
+      inputSchema: object({ target: string2().max(400).describe("Its address, such as http://localhost:3000, or its folder"), pages: number2().int().min(1).max(60).optional().describe("Most pages to open; default 12"), mine: boolean2().optional().describe("True when a live site belongs to the person and its buttons may be pressed"), as: tuple([string2().max(120), string2().max(120)]).optional().describe("Name and password of a practice account, to check the pages behind the sign-in as well. Never a real person\u2019s account. An account the page itself prints is used without asking") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
     }, async (e) => project2.checkup(e));
     server.registerTool("antislop_log", {
@@ -29516,6 +29516,31 @@ function tidy2() {
   }
   return out;
 }
+function steps() {
+  const T3 = window.__t, main = document.querySelector("main") || document.body;
+  T3.fuller = async (day) => {
+    if (!T3.month() || day().length > 4) return;
+    const y = T3.month().e.getBoundingClientRect().top, e = T3.controls(main).filter((q2) => q2.matches("button,a") && /^(?:next|later|›|»|→|>)(?: month)?$|(?:next|later) month/i.test(T3.name(q2)) && Math.abs(q2.getBoundingClientRect().top - y) < 120)[0];
+    if (e) {
+      e.click();
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  };
+  T3.go = () => T3.controls(main).filter((e) => e.matches("button,input[type=submit]") && /^(?:next(?: step)?|continue|go on|on to|check (?:your|my|the)|review|weiter)\b/i.test(T3.name(e)) && !/month|week|page|picture|photo|slide/i.test(T3.name(e)) && !e.closest("dialog,[class*=carousel i],[class*=pagin i],[class*=month i],[class*=calendar i]") && (e.closest("form") || !/^next$/i.test(T3.name(e)) || /\bstep \d/i.test(main.innerText))).sort((a, b) => Boolean(b.closest("form")) - Boolean(a.closest("form")))[0];
+  T3.stage = () => [...main.querySelectorAll("h1,h2,h3,legend,[aria-current=step]")].filter(T3.seen).map((e) => T3.clean(e.innerText)).join("|") + (/step \d+ of \d+/i.exec(main.innerText)?.[0] || "");
+  T3.groups = () => {
+    const m = /* @__PURE__ */ new Map();
+    for (const e of main.querySelectorAll("input[type=radio]")) if (e.labels?.[0] && T3.seen(e.labels[0]) && !e.disabled) (m.get(e.name) || m.set(e.name, []).get(e.name)).push(e);
+    return [...m.values()];
+  };
+  T3.open = () => T3.groups().some((g) => !g.some((e) => e.checked)) || T3.fields(main).some((e) => e.required && T3.seen(e) && !e.value && !/radio|checkbox/.test(e.type));
+  const f3 = T3.go()?.closest("form");
+  T3.zone = () => f3 && f3.isConnected && T3.seen(f3) ? f3 : main;
+  T3.back = () => {
+    const l = T3.controls(main).filter((q2) => q2.matches("button,a") && /^(?:back|previous(?: step)?|go back|zurück)\b/i.test(T3.name(q2)) && !/^back to|month|page|picture/i.test(T3.name(q2)) && !q2.closest("dialog"));
+    return l.find((q2) => T3.zone().contains(q2)) || l.find((q2) => !/^previous$/i.test(T3.name(q2)));
+  };
+}
 async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }) {
   const all3 = async (l) => {
     for (const [level, x, what, fix] of l) await say(level, x, what, fix);
@@ -29733,28 +29758,12 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
     }
   });
   await part(async () => {
-    await p.evaluate(() => {
-      const T3 = window.__t, main = document.querySelector("main") || document.body;
-      T3.go = () => T3.controls(main).filter((e) => e.matches("button,input[type=submit]") && /^(?:next(?: step)?|continue|go on|on to|check (?:your|my|the)|review|weiter)\b/i.test(T3.name(e)) && !/month|week|page|picture|photo|slide/i.test(T3.name(e)) && !e.closest("dialog,[class*=carousel i],[class*=pagin i],[class*=month i],[class*=calendar i]") && (e.closest("form") || !/^next$/i.test(T3.name(e)) || /\bstep \d/i.test(main.innerText))).sort((a, b) => Boolean(b.closest("form")) - Boolean(a.closest("form")))[0];
-      T3.stage = () => [...main.querySelectorAll("h1,h2,h3,legend,[aria-current=step]")].filter(T3.seen).map((e) => T3.clean(e.innerText)).join("|") + (/step \d+ of \d+/i.exec(main.innerText)?.[0] || "");
-      T3.groups = () => {
-        const m = /* @__PURE__ */ new Map();
-        for (const e of main.querySelectorAll("input[type=radio]")) if (e.labels?.[0] && T3.seen(e.labels[0]) && !e.disabled) (m.get(e.name) || m.set(e.name, []).get(e.name)).push(e);
-        return [...m.values()];
-      };
-      T3.open = () => T3.groups().some((g) => !g.some((e) => e.checked)) || T3.fields(main).some((e) => e.required && T3.seen(e) && !e.value && !/radio|checkbox/.test(e.type));
-      const f3 = T3.go()?.closest("form");
-      T3.zone = () => f3 && f3.isConnected && T3.seen(f3) ? f3 : main;
-      T3.back = () => {
-        const l = T3.controls(main).filter((q2) => q2.matches("button,a") && /^(?:back|previous(?: step)?|go back|zurück)\b/i.test(T3.name(q2)) && !/^back to|month|page|picture/i.test(T3.name(q2)) && !q2.closest("dialog"));
-        return l.find((q2) => T3.zone().contains(q2)) || l.find((q2) => !/^previous$/i.test(T3.name(q2)));
-      };
-    });
+    await p.evaluate(steps);
     const at4 = () => p.evaluate(() => {
       const T3 = window.__t, g = T3?.go();
       return g ? { x: T3.mark(g), s: T3.stage(), open: T3.open() } : null;
     });
-    let kept3 = [], steps = 0;
+    let kept3 = [], gone = 0;
     for (let k2 = 0; k2 < 8; k2++) {
       const a = await at4();
       if (!a) break;
@@ -29766,7 +29775,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
           await say(1, a.x, "it goes on although nothing was chosen or filled in on this step", "Say what is missing, and stay.");
           return;
         }
-        steps++;
+        gone++;
         continue;
       }
       const did = await p.evaluate(async () => {
@@ -29779,7 +29788,8 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         }
         const day = () => T3.controls(main).filter((e) => e.matches("button,[role=gridcell]") && e.ariaDisabled !== "true" && /^\d{1,2}$/.test(T3.clean(e.innerText).split(" ")[0]) && T3.month()), clock = () => T3.controls(main).filter((e) => e.matches("button") && /^\d{1,2}[:.]\d\d/.test(T3.clean(e.innerText)));
         let d = null;
-        if (day().length > 6) {
+        await T3.fuller(day);
+        if (day().length > 3) {
           const m = T3.month(), e = day()[2];
           d = { d: Number(T3.clean(e.innerText).split(" ")[0]), m: m.m };
           e.click();
@@ -29804,9 +29814,9 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       const s2 = await p.evaluate(() => window.__t?.stage());
       if (s2 === void 0) return;
       if (s2 === a.s) break;
-      steps++;
+      gone++;
     }
-    if (!steps) return;
+    if (!gone) return;
     const end = await p.evaluate((kept4) => {
       const T3 = window.__t, main = T3.zone(), t2 = T3.clean(main.innerText), low3 = t2.toLowerCase(), r = [];
       if (!/check|review|summary|confirm|is this right|your (?:visit|booking|order|appointment)/i.test([...main.querySelectorAll("h1,h2,h3,legend")].filter(T3.seen).map((e) => e.innerText).join(" "))) return null;
@@ -29832,7 +29842,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
       return e ? T3.mark(e) : null;
     });
     if (!back) return;
-    for (let k2 = 0; k2 < steps; k2++) {
+    for (let k2 = 0; k2 < gone; k2++) {
       const b = await p.evaluate(() => {
         const T3 = window.__t, e = T3?.back();
         return e ? T3.mark(e) : null;
@@ -29869,11 +29879,12 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         if (!count()) r = r.parentElement;
         if (!r || !count() || q2.value) continue;
         const max = q2.maxLength > 0 ? q2.maxLength : Math.max(...(T3.clean(r.innerText).match(/\d+/g) || [0]).map(Number));
+        const zero = T3.lines(r).map(([, t2]) => t2);
         T3.set(q2, "seven w");
         q2.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
         await nap2(200);
-        const c = count();
-        if (c && max > 7 && ![7, max - 7].includes(Number(c[1]))) out.push([2, T3.mark(q2, "field"), `with 7 letters typed, the counter says ${c[1]}`, "Count the field\u2019s own value, on every input."]);
+        const c = T3.lines(r).filter(([e, t2]) => !e.matches("textarea,button") && !zero.includes(t2)).map(([, t2]) => /(\d+)\s*(?:\/|of|out of|characters?|letters?|signs|left|remaining|to go)/i.exec(t2)).find(Boolean);
+        if (c && max > 7 && ![7, max - 7, ...(T3.clean(r.innerText).match(/\d+/g) || []).map((n) => n - 7)].includes(Number(c[1]))) out.push([2, T3.mark(q2, "field"), `with 7 letters typed, the counter says ${c[1]}`, "Count the field\u2019s own value, on every input."]);
         T3.set(q2, "");
       }
       for (const q2 of [...main.querySelectorAll("input[type=password]")].filter(T3.seen).slice(0, 2)) {
@@ -29911,7 +29922,7 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         };
         return { text: getComputedStyle(e).fontSize, zoom: getComputedStyle(document.documentElement).zoom, dark: bg(e) };
       };
-      const all4 = [...main.querySelectorAll("input[type=radio],select option,button[aria-pressed=false]")].map((e) => [e, e.matches("option") ? T3.clean(e.textContent) : T3.clean(e.labels?.[0]?.innerText || T3.name(e)), T3.clean(`${e.closest("fieldset")?.querySelector("legend")?.innerText || ""} ${e.name || ""} ${e.closest("select") ? T3.name(e.closest("select")) : ""} ${e.closest("[role=group],[role=radiogroup]")?.ariaLabel || ""}`)]), pick2 = (own2, group) => all4.find(([e, t2, g]) => own2.test(t2) && group.test(`${g} ${t2}`) && !e.checked && !e.selected && !e.disabled);
+      const all4 = [...main.querySelectorAll("input[type=radio],select option,button[aria-pressed=false]")].filter((e) => T3.seen(e.closest("select") || e.labels?.[0] || e)).map((e) => [e, e.matches("option") ? T3.clean(e.textContent) : T3.clean(e.labels?.[0]?.innerText || T3.name(e)), T3.clean(`${e.closest("fieldset")?.querySelector("legend")?.innerText || ""} ${e.name || ""} ${e.closest("select") ? T3.name(e.closest("select")) : ""} ${e.closest("[role=group],[role=radiogroup]")?.ariaLabel || ""}`)]), pick2 = (own2, group) => all4.find(([e, t2, g]) => own2.test(t2) && group.test(`${g} ${t2}`) && !e.checked && !e.selected && !e.disabled);
       return [["text", pick2(/\b(?:large|larger|largest|big|bigger)\b/i, /text|font|letter|size/i)], ["dark", pick2(/^dark\b/i, /theme|appearance|look|colou?r|mode|dark/i)]].filter(([, x]) => x).map(([k2, [e]]) => ({ k: k2, v: e.matches("option") ? e.value : null, ...T3.mark(e.matches("option") ? e.closest("select") : e.labels?.[0] || e, "choice"), said: T3.clean(e.textContent || e.labels?.[0]?.innerText).slice(0, 30) }));
     });
     for (const x of l) {
@@ -29935,6 +29946,667 @@ async function chores({ p, part: whole, say, phone, tap, wait, senses: senses2 }
         }
         if (same()) await say(1, x, x.k === "text" ? `\u201C${x.said || x.name}\u201D is chosen, and the words stay as small as they were` : `\u201C${x.said || x.name}\u201D is chosen, and the page stays as it was`, "Let the choice reach the page: a class or data attribute on html.");
       }
+    }
+  });
+}
+
+// skills/anti-slop-design-pro/scripts/lib/deep.mjs
+var gate = () => {
+  const see = (e) => e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && e.getBoundingClientRect().width > 0, clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim();
+  const pass = [...document.querySelectorAll("input[type=password]")].filter(see);
+  if (pass.length !== 1 || pass[0].autocomplete === "new-password") return null;
+  const f3 = pass[0].closest("form") || pass[0].closest("main,section,div"), fields = [...f3.querySelectorAll("input:not([type=hidden])")].filter((q2) => see(q2) && !/checkbox|radio|submit|button/.test(q2.type));
+  if (fields.length > 2 || /\b(?:sign up|register|create (?:an |your )?account|join)\b/i.test(clean2([...f3.querySelectorAll("button")].map((b) => b.innerText).join(" ")))) return null;
+  const words2 = clean2([...document.body.querySelectorAll("*")].filter((e) => [...e.childNodes].some((k2) => k2.nodeType === 3 && k2.data.trim()) && !f3.contains(e) && see(e)).map((e) => e.innerText).join(" ")) + " " + clean2([...f3.querySelectorAll("p,small,code")].filter(see).map((e) => e.innerText).join(" "));
+  const m = /\b(?:e-?mail|user(?:\s?name)?|login|account|name)\b(?: address)?[\s:=–-]*(?:is )?[“"'‘]?([^\s“”"'‘’,;]{2,60})[”"'’]?[\s\S]{0,40}?\bpass(?:word|code|phrase)?\b[\s:=–-]*(?:is )?[“"'‘]?([^\s“”"'‘’,;]{3,40})/i.exec(words2), told = m && (/@/.test(m[1]) || /\d/.test(m[1] + m[2]) || /demo|test|guest|admin|sample/i.test(m[1])) ? [m[1], m[2].replace(/\.$/, "")] : null;
+  return { told };
+};
+async function enter(p, as) {
+  if (!as || !await p.evaluate(gate).catch(() => null)) return false;
+  const q2 = p.locator("input[type=password]:visible").first(), user = await q2.evaluate((e) => {
+    const f3 = e.closest("form") || e.closest("main,section,div"), u = [...f3.querySelectorAll("input:not([type=hidden])")].find((x) => x !== e && !/checkbox|radio|submit|button/.test(x.type) && x.checkVisibility());
+    if (u) u.dataset.door = "name";
+    const b = [...f3.querySelectorAll("button,input[type=submit]")].filter((x) => x.checkVisibility() && !x.disabled).sort((x, y) => (y.type === "submit") - (x.type === "submit"))[0];
+    if (b) b.dataset.door = "go";
+    return Boolean(u);
+  }).catch(() => false);
+  if (user) await p.locator("[data-door=name]").fill(as[0]).catch(() => {
+  });
+  await q2.fill(as[1]).catch(() => {
+  });
+  await p.locator("[data-door=go]").click({ timeout: 1500 }).catch(() => q2.press("Enter").catch(() => {
+  }));
+  await p.waitForFunction(() => ![...document.querySelectorAll("input[type=password]")].some((e) => e.checkVisibility()), null, { timeout: 5e3 }).catch(() => {
+  });
+  await p.waitForTimeout(250);
+  return !await p.evaluate(gate).catch(() => null);
+}
+function deepKit() {
+  const T3 = window.__t, css = getComputedStyle, main = () => document.querySelector("main") || document.body;
+  if (T3.deep) return;
+  T3.deep = true;
+  T3.main = main;
+  T3.ranges = (e) => {
+    const out = [];
+    for (const k2 of e.childNodes) if (k2.nodeType === 3 && k2.data.trim()) {
+      const r = document.createRange();
+      r.selectNodeContents(k2);
+      out.push(...r.getClientRects());
+    }
+    return out;
+  };
+  T3.cut = () => T3.lines(main()).filter(([e, t2]) => {
+    if (t2.length < 4 || e.closest("svg,select,option,[class*=marquee i]") || e.title) return false;
+    for (let q2 = e, k2 = 0; q2 && k2 < 3; q2 = q2.parentElement, k2++) {
+      const s = css(q2);
+      if (/hidden|clip/.test(s.overflowX) && q2.clientWidth > 24 && q2.scrollWidth > q2.clientWidth + 3 && T3.ranges(e).some((r) => r.right > q2.getBoundingClientRect().right + 3) && (s.textOverflow === "ellipsis" || s.whiteSpace === "nowrap")) return true;
+    }
+    return false;
+  });
+  T3.spill = () => {
+    const C = T3.controls(main()).filter((c) => c.matches("a[href],button"));
+    for (const [e, t2] of T3.lines(main())) {
+      if (t2.length < 12 || e.closest("svg,button,a,label,[class*=marquee i]")) continue;
+      const r = T3.ranges(e);
+      let q2 = e, shut = false;
+      for (; q2 && q2 !== document.body; q2 = q2.parentElement) if (/auto|scroll/.test(css(q2).overflowX) || css(q2).position === "fixed") shut = true;
+      if (shut) continue;
+      if (r.some((b) => b.right > innerWidth + 3 && b.left < innerWidth)) return [e, t2, "the edge of the screen"];
+      const c = C.find((c2) => {
+        const B3 = c2.getBoundingClientRect();
+        return !c2.contains(e) && !e.contains(c2) && r.some((b) => Math.min(b.right, B3.right) - Math.max(b.left, B3.left) > 8 && Math.min(b.bottom, B3.bottom) - Math.max(b.top, B3.top) > 5) && css(c2).position !== "fixed" && css(c2).position !== "absolute";
+      });
+      if (c) return [e, t2, `\u201C${T3.name(c)}\u201D`];
+    }
+    return null;
+  };
+  T3.item = (e) => {
+    for (let q2 = e.parentElement; q2 && q2 !== main(); q2 = q2.parentElement) if (q2.querySelectorAll("input:not([type=hidden]),select,textarea").length > 1) return null;
+    else if (q2.querySelector("p,small,span[id],[role=alert]") && q2.contains(e)) return q2;
+    return null;
+  };
+  T3.example = (q2) => {
+    const hint = [q2.placeholder, ...(q2.getAttribute("aria-describedby") || "").split(/\s+/).map((i) => document.getElementById(i)?.innerText), ...[...q2.labels || []].map((l) => l.innerText)].filter(Boolean).join(" | "), m = /(?:for example|such as|e\.\s?g\.|example:?|like this:?|as in)[\s:“"‘]*([^|”"’()]{3,40})/i.exec(hint);
+    let v = m ? m[1].trim().replace(/[.,;]$/, "") : null;
+    if (!v && /^[+\d][\d\s()/-]{5,}$/.test(q2.placeholder || "")) v = q2.placeholder;
+    const kind = `${q2.type} ${q2.name} ${q2.id} ${q2.autocomplete}`;
+    return v && (/tel|phone|mobile/i.test(kind) && /\d{3}/.test(v) || /post ?code|postal|zip|plate|iban|\bref|number|code/i.test(kind) && /\d/.test(v) || q2.type === "email" && /@/.test(v)) ? v : null;
+  };
+  T3.bad = (q2) => q2.matches("[aria-invalid=true]") || (q2.getAttribute("aria-describedby") || "").split(/\s+/).some((i) => /err/i.test(i) && T3.seen(document.getElementById(i)) && T3.clean(document.getElementById(i).innerText));
+  const stem3 = (w2) => w2.toLowerCase().replace(/(?:ies|es|s)$/, "").slice(0, 5);
+  T3.stems = (t2) => new Set((t2.match(new RegExp("\\p{L}{3,}", "gu")) || []).filter((w2) => !/^(?:the|all|and|for|with|our|your|you|see|book|only|show|view|more|read|get|any|from|this|that|about|treatments?|products?|now|new|visit|page|open|find|shop|buy|look|every|das|die|der|und)$/i.test(w2)).map(stem3));
+  T3.chosen = () => {
+    const g = /* @__PURE__ */ new Map(), put = (k2, e, on, t2) => (g.get(k2) || g.set(k2, []).get(k2)).push([e, on, T3.clean(t2)]);
+    for (const e of main().querySelectorAll("input[type=radio]")) if (e.labels?.[0] && T3.seen(e.labels[0])) put(e.name, e, e.checked, e.labels[0].innerText);
+    for (const e of main().querySelectorAll("[aria-pressed],[role=tab],[aria-current]:not([aria-current=page])")) if (T3.seen(e)) put(e.parentElement, e, e.ariaPressed === "true" || e.ariaSelected === "true" || e.hasAttribute("aria-current") && e.getAttribute("aria-current") !== "false", e.innerText || e.ariaLabel);
+    for (const s of main().querySelectorAll("select")) if (T3.seen(s)) for (const o of s.options) put(s, o, o.selected, o.textContent);
+    return [...g.values()].filter((l) => l.length > 1 && l.filter(([, on]) => on).length === 1);
+  };
+}
+function lie(phone) {
+  const T3 = window.__t, out = [], css = getComputedStyle, tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]);
+  const pics = [...T3.main().querySelectorAll("img,svg,video,canvas")].filter((e) => {
+    const b = e.getBoundingClientRect();
+    return T3.seen(e) && b.width > 120 && b.height > 90;
+  });
+  for (const [e, t2] of T3.lines(T3.main())) {
+    if (t2.length < 4 || e.closest("svg,figcaption")) continue;
+    const hit = pics.find((q2) => {
+      if (q2.contains(e) || e.contains(q2)) return false;
+      let c = e;
+      while (!c.contains(q2)) c = c.parentElement;
+      let a = e, b = q2;
+      for (let x = e; x !== c; x = x.parentElement) {
+        if (/absolute|fixed|sticky/.test(css(x).position)) return false;
+        a = x;
+      }
+      for (let x = q2; x !== c; x = x.parentElement) {
+        if (/absolute|fixed|sticky/.test(css(x).position)) return false;
+        b = x;
+      }
+      const A = a.getBoundingClientRect(), B3 = b.getBoundingClientRect(), P2 = q2.getBoundingClientRect();
+      if (Math.min(A.right, B3.right) - Math.max(A.left, B3.left) > 12 && Math.min(A.bottom, B3.bottom) - Math.max(A.top, B3.top) > 12) return false;
+      return T3.ranges(e).some((r) => Math.min(r.right, P2.right) - Math.max(r.left, P2.left) > 20 && Math.min(r.bottom, P2.bottom) - Math.max(r.top, P2.top) > 8);
+    });
+    if (hit) {
+      tell(1, e, "reading", "the words run out of their column and over the picture beside it, where they cannot be read", "Let the words break inside their column: no fixed or max-content width, and a smaller size.");
+      break;
+    }
+  }
+  const lone = T3.controls(T3.main()).filter((e) => e.matches("button,a[href],input,select,textarea,[role=button]") && e.tabIndex < 0 && !e.closest("[role=tablist],[role=listbox],[role=grid],[role=menu],[role=menubar],[role=toolbar],[role=radiogroup],[role=tree],[role=combobox],[aria-haspopup]") && !e.matches("[role=tab],[role=option],[aria-hidden=true]")), like = lone.filter((e) => {
+    const r = e.parentElement?.closest("ul,ol,div,section");
+    return !(r && [...r.querySelectorAll('[tabindex="0"]')].some((o) => o !== e && o.tagName === e.tagName && o.className === e.className)) && !/^(?:clear|show|hide|increase|decrease|[+−–-])/i.test(T3.name(e)) && !(T3.name(e) && T3.controls(T3.main()).some((o) => o !== e && o.tabIndex >= 0 && o.matches("a[href]") && e.matches("a[href]") && o.href === e.href));
+  });
+  if (like.length && !phone) tell(1, like[0], "button", `Tab never comes to it${like.length > 1 ? `, nor to ${like.length - 1} more like it` : ""}: with a keyboard it cannot be pressed`, 'Take tabindex="-1" away.');
+  const colour = (e) => css(e).backgroundColor, flat = (c) => /, 0\)$/.test(c);
+  if (!phone) for (const box of T3.main().querySelectorAll("div,figure,p,ul,svg")) {
+    const k2 = [...box.children].filter((e) => T3.seen(e) && !T3.clean(e.textContent) && !flat(colour(e)) && e.getBoundingClientRect().height < 80), B3 = box.getBoundingClientRect();
+    if (k2.length < 2 || k2.length > 6 || k2.length !== [...box.children].filter(T3.seen).length || B3.width < 160) continue;
+    const w2 = k2.map((e) => e.getBoundingClientRect());
+    if (Math.abs(w2.reduce((n2, b) => n2 + b.width, 0) - B3.width) > 6 * k2.length || w2.some((b) => Math.abs(b.top - w2[0].top) > 2)) continue;
+    let r = box.parentElement;
+    const keys = () => [...r.querySelectorAll("li,dt,span,p,div,td")].filter((e) => !box.contains(e) && !e.contains(box) && T3.seen(e) && /\d/.test(e.innerText || "") && T3.clean(e.innerText).length < 70).map((e) => [e, [colour(e), ...["::before", "::after"].map((q2) => css(e, q2).backgroundColor), ...[...e.querySelectorAll("*")].map(colour), css(e).borderLeftColor].filter((c) => c && !flat(c))]), find = () => k2.map((e) => keys().filter(([, c]) => c.includes(colour(e))).sort((a, b) => T3.clean(a[0].innerText).length - T3.clean(b[0].innerText).length)[0]);
+    let got = find();
+    if (got.some((g) => !g) && r.parentElement) {
+      r = r.parentElement;
+      got = find();
+    }
+    if (got.some((g) => !g) || new Set(got.map((g) => g[0])).size !== k2.length) continue;
+    const n = got.map(([e]) => {
+      const t2 = T3.clean(e.innerText), pc = /(\d+(?:[.,]\d+)?)\s?%/.exec(t2), c = T3.coins?.(t2) || [];
+      return pc ? parseFloat(pc[1].replace(",", ".")) : c.length ? c[0] : null;
+    });
+    if (n.some((v) => v === null) || !n.some((v) => v)) continue;
+    const sum = n.reduce((a, b) => a + b, 0), i = n.findIndex((v, j) => Math.abs(v / sum - w2[j].width / B3.width) > 0.06);
+    if (i >= 0) {
+      tell(1, got[i][0], "picture", `it is ${Math.round(n[i] / sum * 100)}% of the whole, and its share of the bar is ${Math.round(w2[i].width / B3.width * 100)}%`, "Take the width from the same figure that stands in the key.");
+      break;
+    }
+  }
+  for (const q2 of T3.main().querySelectorAll("textarea[maxlength],input[maxlength]")) {
+    if (!T3.seen(q2)) continue;
+    const hint = (T3.item(q2) || q2.parentElement).innerText, m = /(?:up to|at most|maximum(?: of)?|max\.?|no more than)\s+(\d{2,5})\s*(?:characters|letters|signs)/i.exec(hint);
+    if (m && Number(m[1]) > q2.maxLength) {
+      tell(1, q2, "field", `it promises ${m[1]} characters and stops taking letters after ${q2.maxLength}`, "Take both numbers from one place.");
+      break;
+    }
+  }
+  return out;
+}
+async function deep({ p, part: whole, say, phone, tap, sel, wait, inside, senses: senses2, steps: steps2, kit: kit2 }) {
+  const all3 = async (l) => {
+    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+  }, part = (f3) => whole(async () => {
+    await p.evaluate(senses2);
+    await p.evaluate(steps2);
+    await p.evaluate(deepKit);
+    await f3();
+  }), press2 = async (x, ms = 340) => {
+    const ok2 = await tap(x.i);
+    await wait(ms);
+    return ok2;
+  };
+  await part(async () => all3(await p.evaluate(lie, phone)));
+  if (inside && !phone) await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t;
+      return T3.faint(document.body).slice(0, 1).map(([e, r]) => [T3.mark(e, "reading"), r]);
+    });
+    for (const [x, r] of l) await say(1, x, `it can hardly be read against what is behind it (${r.toFixed(1)}:1)`, "At least 4.5 to 1.");
+  });
+  if (!phone) await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t;
+      T3.see = (e) => [e, ...e.querySelectorAll("*"), ...e.labels?.[0] ? [e.labels[0]] : []].flatMap((q2) => [null, "::before", "::after"].map((x) => {
+        const s = getComputedStyle(q2, x);
+        return [s.backgroundColor, s.transform, s.translate, s.left, s.opacity, s.content, s.color, s.borderColor, s.boxShadow, s.marginLeft, s.justifyContent].join();
+      })).join("|") + T3.clean(e.innerText);
+      T3.ear = (e) => `${e.ariaChecked}${e.ariaPressed}${e.checked}`;
+      return T3.controls(T3.main()).filter((e) => e.matches("[role=switch],[role=checkbox],button[aria-pressed]") && !e.matches("input")).slice(0, 5).map((e) => T3.mark(e, "choice"));
+    });
+    for (const x of l) {
+      const a = await p.evaluate((i) => {
+        const T3 = window.__t, e = T3.at(i);
+        return [T3.see(e), T3.ear(e)];
+      }, x.i);
+      if (!await tap(x.i)) continue;
+      await p.mouse.move(2, 2);
+      await wait(520);
+      const b = await p.evaluate((i) => {
+        const T3 = window.__t, e = T3?.at(i);
+        return e ? [T3.see(e), T3.ear(e)] : null;
+      }, x.i);
+      if (!b) return;
+      if (a[0] !== b[0] && a[1] === b[1] && a[1] !== "nullnullundefined") {
+        await p.evaluate(() => document.activeElement?.blur?.());
+        await wait(300);
+        const c = await p.evaluate((i) => window.__t.see(window.__t.at(i)), x.i);
+        if (c === a[0]) continue;
+        if (await p.evaluate((i) => {
+          const e = window.__t.at(i), g = e.parentElement;
+          return e.ariaPressed === "true" && g.querySelectorAll("[aria-pressed]").length > 1;
+        }, x.i)) continue;
+        await say(1, x, "it changes to the eye, and a screen reader still hears the old state", "Set aria-checked or aria-pressed in the same line that changes the look.");
+        return;
+      }
+    }
+  });
+  if (!phone) await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t;
+      return [...T3.main().querySelectorAll("*")].filter((e) => getComputedStyle(e).position === "sticky" && T3.seen(e) && e.offsetHeight > 90 && e.offsetHeight < innerHeight && e.parentElement.offsetHeight > e.offsetHeight + 160).slice(0, 3).map((e) => T3.mark(e, "layout"));
+    });
+    for (const x of l) {
+      const r = await p.evaluate(async (i) => {
+        const T3 = window.__t, e = T3.at(i), P2 = e.parentElement.getBoundingClientRect(), y = P2.top + scrollY;
+        for (const k2 of [0.35, 0.6, 0.85]) {
+          scrollTo({ top: y + (P2.height - e.offsetHeight) * k2, behavior: "instant" });
+          await new Promise((r2) => setTimeout(r2, 90));
+          const b = e.getBoundingClientRect(), Q = e.parentElement.getBoundingClientRect();
+          if (b.bottom > Q.bottom - 4 || b.top < Q.top + 4) continue;
+          const line2 = T3.lines(e).map(([q2, t2]) => [q2.getBoundingClientRect(), t2]).filter(([q2]) => q2.height > 4).sort((a, z) => a[0].top - z[0].top)[0];
+          if (!line2) return null;
+          if (line2[0].bottom < 6) return [line2[1], "out of the screen"];
+          const o = document.elementFromPoint(Math.min(innerWidth - 2, line2[0].left + Math.min(20, line2[0].width / 2)), Math.max(1, line2[0].top + line2[0].height / 2));
+          for (let q2 = o; q2 && q2 !== document.body; q2 = q2.parentElement) if (/fixed|sticky/.test(getComputedStyle(q2).position) && !q2.contains(e) && !e.contains(q2)) return [line2[1], "under the bar at the top"];
+        }
+        return null;
+      }, x.i);
+      if (r) await say(1, x, `while they scroll, its top slides ${r[1]}: \u201C${r[0].slice(0, 40)}\u201D is hidden`, "Set top to the height of the bar and a little more.");
+    }
+  });
+  if (!phone) await part(async () => {
+    const x = await p.evaluate(() => {
+      const T3 = window.__t, s = [...T3.main().querySelectorAll("select")].find((q2) => T3.seen(q2) && [...q2.options].filter((o) => /\b(?:lowest|highest|cheap\w*|expensive|price|newest|oldest|latest|shortest|longest|a\s?(?:–|-|to)\s?z|z\s?(?:–|-|to)\s?a|name)\b/i.test(o.textContent)).length > 1);
+      if (!s) return null;
+      const list2 = [...T3.main().querySelectorAll("tbody,ul,ol,[role=list],div,section")].filter((b) => T3.seen(b) && !b.closest("nav,form") && !b.contains(s)).map((b) => [b, [...b.children].filter((c) => T3.seen(c) && T3.clean(c.innerText).length > 10)]).filter(([, k2]) => k2.length > 3 && k2.every((c) => c.tagName === k2[0].tagName)).sort((a, b) => (s.compareDocumentPosition(b[0]) & 4) - (s.compareDocumentPosition(a[0]) & 4) || b[1].length - a[1].length)[0];
+      if (!list2) return null;
+      T3.sorted = list2[0];
+      return { ...T3.mark(s, "field"), o: [...s.options].filter((o) => !o.disabled).map((o) => [o.value, T3.clean(o.textContent)]).slice(0, 7) };
+    });
+    if (!x) return;
+    for (const [v, t2] of x.o) {
+      const by = /price|cheap|expensive|cost/i.test(t2) ? "coin" : /short|long|quick|minute|duration/i.test(t2) ? "time" : /\bname\b|\ba\s?(?:–|-|to)\s?z\b|\bz\s?(?:–|-|to)\s?a\b|alphabet/i.test(t2) ? "name" : null;
+      if (!by) continue;
+      const down = /high\w*(?: price)? first|high\w* to|expensive|longest|descending|\bz\s?(?:–|-|to)\s?a\b|^highest/i.test(t2);
+      await p.evaluate(([i, v2]) => window.__t.set(window.__t.at(i), v2), [x.i, v]);
+      await wait(420);
+      const r = await p.evaluate(([by2, down2]) => {
+        const T3 = window.__t, box = T3.sorted?.isConnected ? T3.sorted : null;
+        if (!box) return null;
+        const get2 = (c) => {
+          const t3 = T3.clean(c.innerText);
+          if (by2 === "name") return T3.clean((c.querySelector("h2,h3,h4,th,strong,b,a") || c).childNodes[0]?.textContent || "");
+          if (by2 === "time") {
+            const m = /(\d+)\s*(?:min|hour|day|week)/i.exec(t3);
+            return m && /min/i.test(m[0]) ? Number(m[1]) : null;
+          }
+          const c1 = T3.coins(t3);
+          return c1.length === 1 ? c1[0] : /\bfree\b/i.test(t3) && !c1.length ? 0 : null;
+        }, v2 = [...box.children].filter(T3.seen).map(get2);
+        if (v2.length < 4 || v2.some((q2) => q2 === null || q2 === "") || new Set(v2).size < 3) return null;
+        const cmp = (a, b) => (by2 === "name" ? a.localeCompare(b, document.documentElement.lang || "en", { sensitivity: "base" }) : a - b) * (down2 ? -1 : 1), k2 = v2.findIndex((q2, j) => j && cmp(v2[j - 1], q2) > 0);
+        return k2 > 0 ? [v2[k2 - 1], v2[k2]] : null;
+      }, [by, down]);
+      if (r) {
+        await say(1, x, `in the order \u201C${t2}\u201D, ${r[0]} comes before ${r[1]}`, by === "coin" ? "Compare the prices as numbers, not as text." : "Sort by the value that is shown.");
+        return;
+      }
+    }
+  });
+  if (!phone) await part(async () => {
+    const q2 = await p.evaluate(() => {
+      const T3 = window.__t, q3 = [...T3.main().querySelectorAll("input")].find((e) => T3.seen(e) && (e.type === "search" || /search|find|filter/i.test(`${e.name} ${e.id} ${T3.name(e)}`)));
+      if (!q3) return null;
+      T3.whole = () => T3.lines(T3.main()).filter(([e]) => e.closest("li,tr,article")).length;
+      T3.rowsOf = [...T3.main().querySelectorAll("tbody,ul,ol")].filter((b) => T3.seen(b) && !b.closest("nav") && b.children.length > 3).sort((a, b) => (q3.compareDocumentPosition(b) & 4) - (q3.compareDocumentPosition(a) & 4) || b.children.length - a.children.length)[0];
+      if (!T3.rowsOf) return null;
+      T3.many = () => [...T3.rowsOf.children].filter(T3.seen).length;
+      const k2 = [...T3.rowsOf.children].filter(T3.seen), w2 = k2.map((c2) => new RegExp("\\p{L}{5,}", "u").exec(T3.clean((c2.querySelector("h2,h3,h4,th,b,a") || c2).innerText))?.[0]).filter(Boolean);
+      return { ...T3.mark(q3, "field"), n: T3.many(), w: w2[Math.min(2, w2.length - 1)] };
+    });
+    if (!q2?.w) return;
+    await sel(q2.i).fill(q2.w);
+    await wait(420);
+    const some = await p.evaluate(() => window.__t.many());
+    if (!some || some === q2.n) return;
+    const c = await p.evaluate(() => {
+      const T3 = window.__t, e = T3.controls(T3.main()).find((b) => b.matches("button,a") && /^(?:clear|reset|show (?:all|everything)|remove (?:all )?filters?)\b/i.test(T3.name(b)));
+      return e ? T3.mark(e) : null;
+    });
+    if (!c || !await press2(c)) return;
+    const r = await p.evaluate((i) => [window.__t.many(), window.__t.at(i)?.value], q2.i);
+    if (r[0] < q2.n && !r[1]) await say(1, c, `it empties the search field, and the list still shows only ${r[0]} of ${q2.n}`, "Forget the word as well, then draw the list again.");
+  });
+  if (!phone) await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t, once = /* @__PURE__ */ new Set(), heads = [...T3.main().querySelectorAll("h2,h3,h4")].map((e) => T3.clean(e.innerText));
+      return [...T3.main().querySelectorAll('a[href*="?"]')].filter((a) => T3.seen(a) && a.origin === location.origin && !a.matches("[download]") && !once.has(a.href + T3.name(a)) && once.add(a.href + T3.name(a))).sort((a, b) => !/book|buy|all/i.test(T3.name(a)) - !/book|buy|all/i.test(T3.name(b))).slice(0, 12).map((a) => {
+        const t2 = T3.name(a), name2 = [...t2.matchAll(new RegExp("(?<=\\s)\\p{Lu}\\p{L}{2,}", "gu"))].map((m) => m[0]).filter((n) => heads.some((h) => h.includes(n)));
+        return { ...T3.mark(a, "link"), to: a.href, t: t2, who: name2 };
+      });
+    });
+    if (!l.length) return;
+    const q2 = await p.context().newPage();
+    q2.setDefaultTimeout(5e3);
+    try {
+      await q2.route("**/*", (r) => r.request().method() === "GET" ? r.continue() : r.abort());
+      for (const x of l) {
+        await q2.goto(x.to, { waitUntil: "load", timeout: 8e3 }).catch(() => null);
+        await q2.waitForTimeout(250);
+        await q2.evaluate(kit2).catch(() => {
+        });
+        await q2.evaluate(deepKit).catch(() => {
+        });
+        const r = await q2.evaluate(([t2, name2]) => {
+          const T3 = window.__t, w2 = T3.stems(t2), hits = (s) => [...T3.stems(s)].filter((q3) => w2.has(q3)).length;
+          if (!w2.size) return null;
+          for (const g of T3.chosen()) {
+            const on = g.find(([, o]) => o), best2 = g.filter(([, o]) => !o).sort((a, b) => hits(b[2]) - hits(a[2]) || a[2].length - b[2].length)[0];
+            if (best2 && hits(best2[2]) > 0 && !hits(on[2]) && !/^(?:all|any|every)/i.test(on[2])) return [on[2].slice(0, 40), best2[2].slice(0, 40)];
+          }
+          const text2 = T3.main().innerText;
+          for (const n of name2) if (!text2.includes(n)) return [null, n];
+          return null;
+        }, [x.t, x.who]).catch(() => null);
+        if (r) await say(1, x, r[0] ? `it opens a page where \u201C${r[0]}\u201D is chosen, not \u201C${r[1]}\u201D` : `it says ${r[1]}, and the page it opens does not know ${r[1]}`, "Correct what stands behind the ? in the address.");
+      }
+    } finally {
+      await q2.close();
+    }
+  });
+  if (!phone) await part(async () => {
+    const l = await p.evaluate(async () => {
+      const T3 = window.__t, out = [], nap2 = (n) => new Promise((r) => setTimeout(r, n));
+      for (const f3 of [...document.querySelectorAll("main form")].filter((q2) => T3.seen(q2) && T3.send(q2)).slice(0, 4)) {
+        const F2 = T3.fields(f3).filter((q2) => T3.seen(q2) && !/radio|checkbox/.test(q2.type) && !q2.value);
+        if (F2.length < 2) continue;
+        T3.send(f3).click();
+        await nap2(350);
+        const w2 = F2.map((q2) => {
+          const box = T3.item(q2), own2 = T3.stems([...q2.labels || []].map((x) => x.innerText).join(" ")), t2 = box ? T3.wrong(box).filter(([e]) => !e.matches("input,select,textarea")).map(([, t3]) => t3).join(" ") : "";
+          return { q: q2, own: own2, said: T3.stems(t2), t: t2 };
+        }).filter((x) => x.own.size && x.t), has = (a, b) => [...a.said].some((s) => b.own.has(s));
+        for (const a of w2) {
+          const b = w2.find((z) => z !== a && has(a, z) && has(z, a) && !has(a, a) && !has(z, z));
+          if (b) {
+            out.push([1, T3.mark(a.q, "field"), `sent empty, the words under it are about another field: \u201C${a.t.slice(0, 60)}\u201D`, "Each complaint belongs under its own field; the two ids are changed over."]);
+            break;
+          }
+        }
+      }
+      return out;
+    });
+    await all3(l);
+  });
+  if (!phone) await part(async () => {
+    const l = await p.evaluate(async () => {
+      const T3 = window.__t, out = [], nap2 = (n) => new Promise((r) => setTimeout(r, n));
+      for (const f3 of [...document.querySelectorAll("main form")].filter((q2) => T3.seen(q2) && T3.send(q2)).slice(0, 4)) {
+        const x = T3.fields(f3).map((q2) => [q2, T3.seen(q2) && !q2.value && T3.example(q2)]).filter(([, v]) => v);
+        if (!x.length) continue;
+        for (const [q2, v] of x) T3.set(q2, v);
+        T3.good(f3);
+        for (const c of f3.querySelectorAll("input[type=checkbox][required]")) if (!c.checked) c.click();
+        T3.send(f3).click();
+        await nap2(400);
+        for (const [q2, v] of x) if (q2.isConnected && q2.value === v && T3.bad(q2)) {
+          out.push([1, T3.mark(q2, "field"), `it refuses \u201C${v}\u201D, the example it gives itself`, "Take spaces, brackets and dashes out before you check it."]);
+          break;
+        }
+      }
+      return out;
+    });
+    await all3(l);
+  });
+  if (!phone) await part(async () => {
+    const l = await p.evaluate(async () => {
+      const T3 = window.__t, nap2 = (n) => new Promise((r) => setTimeout(r, n)), out = [];
+      for (const f3 of [...document.querySelectorAll("main form")].filter((q2) => T3.seen(q2) && !T3.send(q2) && q2.getAttribute("role") !== "search").slice(0, 2)) {
+        const F2 = T3.fields(f3).filter((q2) => T3.seen(q2) && (q2.tagName === "SELECT" || /range|number/.test(q2.type) || /numeric|decimal/.test(q2.inputMode)));
+        if (F2.length < 2) continue;
+        const words2 = (q2) => T3.lines(T3.main()).filter(([e]) => !(T3.item(q2) || q2.parentElement).contains(e) && !e.closest("option")).map(([, t2]) => t2).join("|"), moves = async (q2) => {
+          const was = q2.value, a = words2(q2), v = q2.tagName === "SELECT" ? [...q2.options].map((o) => o.value) : [q2.min || "0", q2.max || String((Number(was) || 10) * 10)];
+          let ch = false;
+          for (const x of v.slice(-4)) {
+            T3.set(q2, x);
+            await nap2(150);
+            if (words2(q2) !== a) {
+              ch = true;
+              break;
+            }
+          }
+          T3.set(q2, was);
+          await nap2(120);
+          return ch;
+        };
+        const s = F2.find((q2) => q2.tagName === "SELECT");
+        if (s) {
+          const o = [...s.options].map((x) => [x.value, T3.coins(x.textContent)[0] || 0]).sort((a, b) => b[1] - a[1])[0];
+          if (o[1]) {
+            T3.set(s, o[0]);
+            await nap2(150);
+          }
+        }
+        const r = [];
+        for (const q2 of F2) r.push([q2, await moves(q2)]);
+        if (r.filter(([, m]) => m).length > 1) {
+          for (const [q2, m] of r) if (!m) out.push([1, T3.mark(q2, "field"), "whatever they enter here, no figure on the page changes", "Let the sum take it into account, or take the field away."]);
+        }
+      }
+      return out;
+    });
+    await all3(l);
+  });
+  await part(async () => {
+    const shown = /* @__PURE__ */ new Set(), state = async () => {
+      const r = await p.evaluate((phone2) => {
+        const T3 = window.__t, out = [], b = T3.burst(T3.main())[0], s = !b && !T3.toldSpill && T3.spill(), c = T3.cut().filter(([e, t2]) => !T3.cutAtFirst?.has(t2) && !T3.toldCut?.has(e))[0];
+        T3.toldCut ||= /* @__PURE__ */ new Set();
+        if (c) T3.toldCut.add(c[0]);
+        T3.cutAtFirst ||= /* @__PURE__ */ new Set();
+        if (b) out.push([1, T3.mark(b[0], "reading"), `\u201C${b[1].slice(0, 44)}\u201D runs ${b[2]}px out of its box`, "overflow-wrap: anywhere, and min-width: 0 on the column."]);
+        if (s) {
+          T3.toldSpill = true;
+          out.push([1, T3.mark(s[0], "reading"), `\u201C${s[1].slice(0, 44)}\u201D does not break and runs over ${s[2]}`, "overflow-wrap: anywhere, and min-width: 0 on the column."]);
+        }
+        if (c) out.push([1, T3.mark(c[0], "reading"), `cut off: \u201C${c[1].slice(0, 60)}\u201D cannot be read to its end`, "Let it wrap to a second line."]);
+        const m = T3.month();
+        if (m?.wrong && !T3.toldMonth && (T3.toldMonth = true)) out.push([1, T3.mark(m.e, "table"), m.wrong, "Begin the row at getDay() of the first, counted from the day the week starts on here."]);
+        const kinds = /* @__PURE__ */ new Map();
+        for (const e of [...T3.main().querySelectorAll("button,a[href],input[type=radio],input[type=checkbox]")].map((e2) => e2.matches("input") ? e2.labels?.[0] : e2).filter((e2) => e2 && T3.seen(e2))) {
+          const k2 = `${e.tagName}.${e.className}`;
+          (kinds.get(k2) || kinds.set(k2, []).get(k2)).push(e);
+        }
+        if (phone2 && !T3.toldTight) {
+          for (const [, l] of kinds) if (l.length > 3) {
+            const s2 = l.map((e) => e.getBoundingClientRect()), tight = s2.filter((b2, i) => Math.min(b2.width, b2.height) < 24 && s2.some((q2, j) => j !== i && Math.max(q2.left - b2.right, b2.left - q2.right, 0) < 6 && Math.max(q2.top - b2.bottom, b2.top - q2.bottom, 0) < 6));
+            if (tight.length > 3) {
+              T3.toldTight = true;
+              out.push([1, T3.mark(l[0], "choice"), `${l.length} like it stand edge to edge, ${Math.round(s2[0].width)} by ${Math.round(s2[0].height)}px each: a finger takes the wrong one`, "At least 44px high with 8px between; fewer in a row."]);
+              break;
+            }
+          }
+        }
+        return { out, kinds: [...kinds].map(([k2, l]) => [k2, T3.mark(l[Math.min(1, l.length - 1)], "choice").i, T3.name(l[Math.min(1, l.length - 1)])]) };
+      }, phone);
+      await all3(r.out);
+      if (!phone) {
+        let n2 = 0;
+        for (const [k2, i, name2] of r.kinds) {
+          if (shown.has(k2) || n2 > 3) continue;
+          shown.add(k2);
+          n2++;
+          const f3 = await p.evaluate(async (i2) => {
+            const T3 = window.__t, e = T3.at(i2), q2 = e?.matches("label") ? e.control : e;
+            if (!q2 || document.activeElement === q2) return null;
+            e.scrollIntoView({ block: "center", behavior: "instant" });
+            document.activeElement?.blur?.();
+            return true;
+          }, i);
+          if (!f3) continue;
+          const box = await sel(i).boundingBox().catch(() => null);
+          if (!box || box.width < 6) continue;
+          const v = p.viewportSize(), clip = { x: Math.max(0, box.x - 8), y: Math.max(0, box.y - 8) };
+          clip.width = Math.min(v.width - clip.x, box.width + 16);
+          clip.height = Math.min(v.height - clip.y, box.height + 16);
+          if (clip.width < 6 || clip.height < 6) continue;
+          await p.mouse.move(2, 2);
+          const a2 = await p.screenshot({ clip, animations: "disabled" }).catch(() => null);
+          await p.keyboard.press("Shift");
+          await p.evaluate((i2) => {
+            const e = window.__t.at(i2), q2 = e?.matches("label") ? e.control : e;
+            q2?.focus({ preventScroll: true, focusVisible: true });
+          }, i);
+          await wait(60);
+          const b = await p.screenshot({ clip, animations: "disabled" }).catch(() => null), on = await p.evaluate((i2) => {
+            const e = window.__t.at(i2), q2 = e?.matches("label") ? e.control : e;
+            return document.activeElement === q2;
+          }, i);
+          await p.evaluate(() => document.activeElement?.blur?.());
+          if (a2 && b && on && a2.equals(b)) await say(1, { i, kind: "choice", name: name2, sig: `deep|${k2}` }, "nothing shows when a keyboard is on it", "Give :focus-visible an outline of its own, at least 2px and easy to see.");
+        }
+      }
+    };
+    const at4 = () => p.evaluate(() => {
+      const T3 = window.__t, g = T3?.go();
+      return g ? { x: T3.mark(g), s: T3.stage() } : { x: null, s: T3?.stage() };
+    });
+    let a = await at4(), n = 0, days = false, kept3 = [];
+    if (!a.x) return;
+    await p.evaluate(() => {
+      const T3 = window.__t;
+      T3.cutAtFirst = new Set(T3.cut().map(([, t2]) => t2));
+    });
+    for (let k2 = 0; k2 < 9 && a.x; k2++) {
+      await state();
+      const c = await p.evaluate(async () => {
+        const T3 = window.__t, main = T3.main(), nap2 = () => new Promise((r) => setTimeout(r, 160));
+        const DAY = new RegExp("^(?:(?:mon|tue|wed|thu|fri|sat|sun)\\p{L}*[\\s,.]*)?\\d{1,2}(?:st|nd|rd|th)?[\\s.]+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|^(?:mon|tue|wed|thu|fri|sat|sun)\\p{L}*[\\s,.]*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\p{L}*\\s*)?\\d{1,2}\\b", "iu");
+        T3.days = () => {
+          const l = T3.controls(main).filter((e) => e.matches("button,[role=gridcell],[role=option]") && !e.disabled && e.ariaDisabled !== "true");
+          if (T3.month()) {
+            const g2 = l.filter((e) => /^\d{1,2}$/.test(T3.clean(e.innerText).split(" ")[0]));
+            if (g2.length) return g2;
+          }
+          const s = l.filter((e) => DAY.test(T3.clean(e.innerText)) && T3.clean(e.innerText).length < 40);
+          return s.length > 2 ? s : [];
+        };
+        T3.times = () => {
+          const b2 = T3.controls(main).filter((e) => e.matches("button") && /^\d{1,2}[:.]\d\d/.test(T3.clean(e.innerText))).map((e) => [e, T3.clean(e.innerText).slice(0, 5), e.ariaPressed === "true"]), r = [...main.querySelectorAll("input[type=radio]")].filter((e) => e.labels?.[0] && T3.seen(e.labels[0]) && !e.disabled && /^\d{1,2}[:.]\d\d/.test(T3.clean(e.labels[0].innerText))).map((e) => [e, T3.clean(e.labels[0].innerText).slice(0, 5), e.checked]);
+          return b2.length ? b2 : r;
+        };
+        const time3 = (g2) => g2.some((e) => /^\d{1,2}[:.]\d\d/.test(T3.clean(e.labels[0].innerText)));
+        for (const g2 of T3.groups()) if (!time3(g2) && !g2.some((e) => e.checked)) {
+          g2[Math.min(1, g2.length - 1)].click();
+          await nap2();
+        }
+        await T3.fuller(T3.days);
+        if (T3.days().length) {
+          T3.days()[Math.min(2, T3.days().length - 1)].click();
+          await nap2();
+        }
+        return { days: T3.days().length, times: T3.times().length };
+      });
+      await wait(160);
+      if (c.times || c.days) await state();
+      if (c.times) {
+        const r = await p.evaluate(async (test) => {
+          const T3 = window.__t, nap2 = () => new Promise((r2) => setTimeout(r2, 200));
+          let l = T3.times();
+          const pick2 = async (q2) => {
+            q2[0].click();
+            await nap2();
+          };
+          if (!test || T3.days().length < 4) {
+            await pick2(l[Math.min(1, l.length - 1)]);
+            return null;
+          }
+          const mark = T3.days().length;
+          for (let i = 0; i < Math.min(mark, 9); i++) {
+            T3.days()[i]?.click();
+            await nap2();
+            const have2 = T3.times().map(([, t2]) => t2);
+            for (let j = 0; j < Math.min(mark, 9); j++) {
+              if (i === j) continue;
+              T3.days()[j]?.click();
+              await nap2();
+              const other = T3.times().map(([, t2]) => t2), gone = have2.find((t2) => !other.includes(t2));
+              if (!gone) continue;
+              T3.days()[i].click();
+              await nap2();
+              const q2 = T3.times().find(([, t2]) => t2 === gone);
+              if (!q2) continue;
+              await pick2(q2);
+              const zone = T3.times()[0]?.[0].closest("fieldset,ul,[role=group],[role=radiogroup],div"), says2 = () => T3.lines(T3.main()).filter(([e, t2]) => !zone?.contains(e) && !e.closest("button") && t2.includes(gone)).map(([e]) => e);
+              if (!says2().length) return "mute";
+              T3.days()[j].click();
+              await nap2();
+              const s = says2()[0];
+              if (s && !T3.times().some(([, t2]) => t2 === gone)) return [T3.mark(s, "reading"), gone];
+              return "fine";
+            }
+          }
+          return "same";
+        }, !days);
+        if (Array.isArray(r)) await say(1, r[0], `after choosing another day it still says ${r[1]}, a time that day does not have`, "When the day changes, let go of a time that is not free on it.");
+        if (r) days = true;
+        await state();
+        await p.evaluate(async () => {
+          const T3 = window.__t, l = T3.times();
+          if (l.length && !l.some(([, , on]) => on)) {
+            l[Math.min(1, l.length - 1)][0].click();
+            await new Promise((r2) => setTimeout(r2, 160));
+          }
+        });
+      }
+      const v = await p.evaluate(() => {
+        const T3 = window.__t, f3 = T3.zone(), ex = [];
+        for (const q2 of T3.fields(f3)) {
+          if (!T3.seen(q2) || q2.value) continue;
+          const e = T3.example(q2);
+          if (e) {
+            T3.set(q2, e);
+            ex.push([T3.mark(q2, "field"), e]);
+          } else if (q2.type === "email") T3.set(q2, "bartholomewfeatherstonehaughcholmondeley@riversidesurgery.example");
+        }
+        T3.good(f3);
+        for (const c2 of f3.querySelectorAll("input[type=checkbox][required]")) if (!c2.checked) c2.click();
+        return { ex, vals: T3.fields(f3).filter((e) => T3.seen(e) && e.value && !/radio|checkbox/.test(e.type)).map((e) => [e.id || e.name, e.value]) };
+      });
+      if (v.vals.length) kept3 = [...kept3, ...v.vals];
+      const g = await at4();
+      if (!g.x) break;
+      await press2(g.x, 420);
+      let b = await at4();
+      if (b.s === void 0) return;
+      if (b.s === g.s) {
+        for (const [x, e] of v.ex) if (await p.evaluate(([i, e2]) => {
+          const T3 = window.__t, q2 = T3.at(i);
+          if (!q2 || !T3.seen(q2) || q2.value !== e2 || !T3.bad(q2)) return false;
+          T3.set(q2, e2.replace(/[^\d+]/g, ""));
+          return true;
+        }, [x.i, e])) await say(1, x, `it refuses \u201C${e}\u201D, the example it gives itself`, "Take spaces, brackets and dashes out before you check it.");
+        await press2(g.x, 420);
+        b = await at4();
+        if (b.s === g.s || b.s === void 0) break;
+      }
+      n++;
+      a = b;
+    }
+    if (!n) return;
+    await state();
+    if (!kept3.length) return;
+    const ch = await p.evaluate(() => {
+      const T3 = window.__t, e = T3.controls(T3.main()).filter((b) => b.matches("button,a") && /^(?:change|edit)\b/i.test(T3.name(b)) && !/detail|contact|name|address|email|you\b/i.test(T3.name(b)))[0];
+      return e ? T3.mark(e) : null;
+    });
+    if (!ch || !await press2(ch, 420)) return;
+    for (let k2 = 0; k2 < 7; k2++) {
+      const lost = await p.evaluate((vals) => {
+        const T3 = window.__t;
+        for (const [n2, v] of vals) {
+          const e = document.getElementById(n2) || document.getElementsByName(n2)[0];
+          if (e && T3.seen(e)) return e.value === v ? "kept" : e.value ? "kept" : [T3.mark(e, "field"), v];
+        }
+        return null;
+      }, kept3);
+      if (lost === "kept") return;
+      if (lost) {
+        await say(1, ch, `after changing one answer, everything they had typed is gone (\u201C${lost[0].name.slice(0, 40)}\u201D and the rest)`, "Change only that answer, and keep the others.");
+        return;
+      }
+      const g = await at4();
+      if (!g.x) return;
+      await p.evaluate(async () => {
+        const T3 = window.__t;
+        for (const q2 of T3.groups()) if (!q2.some((e) => e.checked)) q2[Math.min(1, q2.length - 1)].click();
+        if (T3.days?.().length && !T3.times().length) T3.days()[0].click();
+        await new Promise((r) => setTimeout(r, 160));
+        const l = T3.times?.() || [];
+        if (l.length && !l.some(([, , on]) => on)) l[0][0].click();
+      });
+      await press2(g.x, 420);
     }
   });
 }
@@ -30055,7 +30727,7 @@ async function sober(phone) {
     if (!l || q2.tagName !== "OPTION" && !T3.seen(l)) continue;
     const t2 = T3.clean(l.textContent);
     if (/\b(?:sold out|fully booked|out of stock|ausverkauft|unavailable|no seats left)\b/i.test(t2) && !/waiting|waitlist|notify|show|hide|include/i.test(t2)) {
-      tell(1, q2.tagName === "OPTION" ? q2.parentElement : l, "choice", `\u201C${t2.slice(0, 50)}\u201D can still be chosen`, "Set disabled on it, or offer a waiting list.");
+      tell(1, q2.tagName === "OPTION" ? q2.parentElement : l, "choice", "it can still be chosen", "Set disabled on it, or offer a waiting list.");
       break;
     }
   }
@@ -30243,6 +30915,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
     });
     if (!q2) return;
     let told = false, held = false;
+    const sum = (v) => Number.isInteger(v) ? v : v.toFixed(2);
     const look2 = async () => {
       await wait(260);
       const r = await p.evaluate(() => {
@@ -30258,7 +30931,7 @@ async function sense({ p, part: whole, say, phone, tap, wait }) {
       }
       if (r.b?.ok && r.b.total) held = true;
       if (r.b && !r.b.ok && r.b.n && (r.b.lost || held && r.b.n > 1)) {
-        await say(1, r.b.x, r.b.lost ? `\u201C${r.b.lost.slice(0, 40)}\u201D is on the bill and not in the total: the lines make ${r.b.whole}, it says ${r.b.total}` : `the lines of the bill make ${r.b.whole}, and the total says ${r.b.total}`, "Add up the same list that is printed.");
+        await say(1, r.b.x, r.b.lost ? `\u201C${r.b.lost.slice(0, 40)}\u201D is on the bill and not in the total: the lines make ${sum(r.b.whole)}, it says ${sum(r.b.total)}` : `the lines of the bill make ${sum(r.b.whole)}, and the total says ${sum(r.b.total)}`, "Add up the same list that is printed.");
         return "wrong";
       }
       return r.b;
@@ -30500,7 +31173,7 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
     const g = await p.evaluate((turn2) => {
       let nth = 0;
       const T3 = window.__t, groups = [], own2 = (e) => T3.clean(e.innerText || e.textContent).replace(/\s*\(?\d+\)?$/, "");
-      for (const s of document.querySelectorAll("main select")) if (T3.seen(s) && !s.closest("dialog") && s.options.length > 2 && !/sort|order|per page|amount|quantity|how many/i.test(`${T3.name(s)} ${s.name} ${s.id}`)) groups.push([...s.options].map((o) => ({ s: T3.mark(s, "field").i, v: o.value, t: T3.clean(o.textContent) })));
+      for (const s of document.querySelectorAll("main select")) if (T3.seen(s) && !s.closest("dialog") && !s.closest("form")?.querySelector("textarea,input[type=email],input[type=tel],input[type=password]") && s.options.length > 2 && !/sort|order|per page|amount|quantity|how many/i.test(`${T3.name(s)} ${s.name} ${s.id}`)) groups.push([...s.options].map((o) => ({ s: T3.mark(s, "field").i, v: o.value, t: T3.clean(o.textContent) })));
       for (const b of document.querySelectorAll("main ul,main div,main nav,main fieldset,main [role=group]")) {
         const k2 = [...b.querySelectorAll('button,input[type=radio],a[href^="#"],a[href^="?"]')].filter((e) => T3.seen(e) || e.labels?.[0] && T3.seen(e.labels[0]));
         if (k2.length > 2 && k2.length < 14 && k2.every((e) => e.closest("ul,div,nav,fieldset,[role=group]") === b || e.closest("li")?.parentElement === b || e.closest("label")?.parentElement === b) && k2.some((e) => e.matches("[aria-pressed],[aria-selected],[aria-current],:checked,[class*=active i],[class*=on]")) && !b.closest("dialog,[role=tablist]")) groups.push(k2.map((e) => ({ i: T3.mark(e.matches("input") ? e.labels?.[0] || e : e, "choice").i, t: own2(e.matches("input") ? e.labels?.[0] || e : e) })));
@@ -30510,12 +31183,13 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
       T3.word = (t2) => new RegExp(`(?<!\\p{L})${DAY.test(t2) && !/ /.test(t2) ? `${t2.slice(0, 3)}(?:${t2.slice(3)})?` : t2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu");
       T3.shown = () => (T3.list?.isConnected ? [...T3.list.children] : []).filter((c) => T3.seen(c) && T3.clean(c.innerText).length > 14).map((c) => T3.clean(c.innerText).toLowerCase());
       for (const opts of groups) {
-        const o = opts.filter((x) => new RegExp("\\p{L}{3}", "u").test(x.t) && !/^(?:all|any|every|everything|both|alle|tous)\b/i.test(x.t));
+        const o = opts.filter((x) => new RegExp("\\p{L}{3}", "u").test(x.t) && !/^(?:all|any|anyone|anybody|every|everyone|everything|whoever|both|alle|tous)\b/i.test(x.t));
         if (o.length < 2) continue;
         for (const [b, k2] of lists.sort((x, y) => y[1].length - x[1].length)) {
           if (opts.some((x) => b.contains(T3.at(x.i || x.s)))) continue;
           const has = k2.map((c) => o.filter((x) => T3.word(x.t).test(T3.clean(c.innerText))));
           const day = o.filter((x) => DAY.test(x.t)).length > 1;
+          if (!day && k2.length <= o.length + 1 && o.every((x) => has.filter((h) => h.includes(x)).length < 2)) continue;
           if (has.filter((h) => day ? h.length : h.length === 1).length < k2.length * 0.85) continue;
           if (nth++ < turn2) break;
           T3.list = b;
@@ -30611,8 +31285,9 @@ async function truth({ p, part, say, phone, tap, sel, wait }) {
       return;
     }
     const d1 = b.s - a.s, d2 = c.s - b.s, known2 = (d) => c.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011) || b.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011);
-    if (d2 < 0 || Math.abs(d1 - d2) > 0.011 && !known2(d1) && !known2(d2)) await say(1, q2.x, `one more each time, and the total goes ${a.s}, ${b.s}, ${c.s}`, "Work it out from the numbers and prices on the page each time, not from the last total.");
-    else if (!known2(d2) && Math.abs(d1 - d2) < 0.011) await say(2, q2.x, `one more adds ${Math.round(d2 * 100) / 100} to the total, and that price stands nowhere on the page`, "Use the price that is shown, or show the one that is used.");
+    if (d2 < 0 || Math.abs(d1 - d2) > 0.011 && !known2(d1) && !known2(d2)) {
+      if (!await p.evaluate(() => /\b(?:limit|capped|at most|maximum|up to)\b/i.test((document.querySelector("main") || document.body).textContent))) await say(1, q2.x, `one more each time, and the total goes ${a.s}, ${b.s}, ${c.s}`, "Work it out from the numbers and prices on the page each time, not from the last total.");
+    } else if (!known2(d2) && Math.abs(d1 - d2) < 0.011) await say(2, q2.x, `one more adds ${Math.round(d2 * 100) / 100} to the total, and that price stands nowhere on the page`, "Use the price that is shown, or show the one that is used.");
   });
   await part(async () => {
     const l = await p.evaluate(() => {
@@ -31032,7 +31707,7 @@ var columns = () => [...document.querySelectorAll("table")].filter((q2) => q2.qu
     return { k: `${k2}.${c}`, name: T3.clean(h?.textContent) || words2[0] || "", shown: cells.some(T3.seen) || !cells.length || words2.every((w2) => rows.some((r) => T3.lines(r).some(([, x]) => x.includes(w2)))) };
   });
 });
-async function trial({ p, load, say, phone, press: press2, left }) {
+async function trial({ p, load, say, phone, press: press2, left, inside, half }) {
   const start3 = async () => {
     await p.evaluate(() => {
       try {
@@ -31066,529 +31741,536 @@ async function trial({ p, load, say, phone, press: press2, left }) {
     }
     return true;
   };
-  await part(async () => all3(await p.evaluate(still, phone)));
-  const cols = await p.evaluate(columns).catch(() => []);
+  if (half !== 2) await part(async () => all3(await p.evaluate(still, phone)));
+  const cols = half === 2 ? [] : await p.evaluate(columns).catch(() => []);
   if (!press2) return { cols, missed };
-  const openers = await p.evaluate(() => {
-    const T3 = window.__t, once = {};
-    return T3.controls(document).filter((e) => e.matches("button,[role=button],summary") && !(e.type === "submit" && e.form) && !/copy|export|download|print/i.test(T3.name(e))).filter((e) => (once[`${e.className}|${e.getAttribute("aria-haspopup")}|${T3.name(e).split(" ")[0]}`] = (once[`${e.className}|${e.getAttribute("aria-haspopup")}|${T3.name(e).split(" ")[0]}`] || 0) + 1) < 2).map((e) => ({ path: [...document.querySelectorAll("*")].indexOf(e), name: T3.name(e) })).slice(0, 14);
-  }).catch(() => []);
-  const forms = [];
-  for (const o of openers) await part(async () => {
-    const x = await p.evaluate((k2) => {
-      const T3 = window.__t, e = document.querySelectorAll("*")[k2];
-      T3.was = new Set(T3.controls());
-      return T3.mark(e, "dialog");
-    }, o.path);
-    if (!await tap(x.i)) return;
-    await wait(420);
-    const got = await p.evaluate((i) => {
-      const T3 = window.__t, px4 = (c) => c === "transparent" ? 0 : /[,/]\s*([\d.]+%?)\)$/.test(c) && /rgba|\//.test(c) ? parseFloat(RegExp.$1) : 1, new_ = T3.controls().filter((e) => !T3.was.has(e)), out = [];
-      if (!new_.length) return null;
-      const box = [...document.querySelectorAll("dialog[open],[role=dialog],[role=alertdialog]")].filter(T3.seen).pop(), modal = Boolean(box && (box.matches("dialog:modal") || box.ariaModal === "true" || getComputedStyle(box).position === "fixed" && box.getBoundingClientRect().height > innerHeight * 0.3 && T3.fields(box).length));
-      for (const e of new_.slice(0, 30)) {
-        const r = T3.reach(e);
-        if (r) out.push([T3.mark(e, "dialog"), r]);
-      }
-      const faint = T3.faint(box || new_[0].closest("[role=menu],ul,nav,div") || document.body), f3 = box ? [...box.querySelectorAll("form"), box].find((q2) => T3.fields(q2).length) : new_.map((e) => e.form).find((q2) => q2 && !T3.at(i)?.closest("form")?.isSameNode(q2));
-      const pane = !box && new_[0].closest("nav,[role=menu],ul,div"), clear = pane && (() => {
-        for (let q2 = new_[0]; q2 && q2 !== document.body; q2 = q2.parentElement) {
-          const s = getComputedStyle(q2);
-          if (px4(s.backgroundColor) > 0.6 || s.backgroundImage !== "none" || s.backdropFilter && s.backdropFilter !== "none" && px4(s.backgroundColor) > 0.3) return false;
-          if (/absolute|fixed/.test(s.position)) return true;
+  if (half !== 2) await first();
+  if (half !== 1) await second();
+  return { cols, missed };
+  async function first() {
+    const openers = await p.evaluate(() => {
+      const T3 = window.__t, once = {};
+      return T3.controls(document).filter((e) => e.matches("button,[role=button],summary") && !(e.type === "submit" && e.form) && !/copy|export|download|print/i.test(T3.name(e))).filter((e) => (once[`${e.className}|${e.getAttribute("aria-haspopup")}|${T3.name(e).split(" ")[0]}`] = (once[`${e.className}|${e.getAttribute("aria-haspopup")}|${T3.name(e).split(" ")[0]}`] || 0) + 1) < 2).map((e) => ({ path: [...document.querySelectorAll("*")].indexOf(e), name: T3.name(e) })).slice(0, 14);
+    }).catch(() => []);
+    const forms = [];
+    for (const o of openers) await part(async () => {
+      const x = await p.evaluate((k2) => {
+        const T3 = window.__t, e = document.querySelectorAll("*")[k2];
+        T3.was = new Set(T3.controls());
+        return T3.mark(e, "dialog");
+      }, o.path);
+      if (!await tap(x.i)) return;
+      await wait(420);
+      const got = await p.evaluate((i) => {
+        const T3 = window.__t, px4 = (c) => c === "transparent" ? 0 : /[,/]\s*([\d.]+%?)\)$/.test(c) && /rgba|\//.test(c) ? parseFloat(RegExp.$1) : 1, new_ = T3.controls().filter((e) => !T3.was.has(e)), out = [];
+        if (!new_.length) return null;
+        const box = [...document.querySelectorAll("dialog[open],[role=dialog],[role=alertdialog]")].filter(T3.seen).pop(), modal = Boolean(box && (box.matches("dialog:modal") || box.ariaModal === "true" || getComputedStyle(box).position === "fixed" && box.getBoundingClientRect().height > innerHeight * 0.3 && T3.fields(box).length));
+        for (const e of new_.slice(0, 30)) {
+          const r = T3.reach(e);
+          if (r) out.push([T3.mark(e, "dialog"), r]);
         }
-        return false;
-      })(), mess = clear && T3.lines().filter(([e]) => !new_.some((k2) => k2.contains(e) || e.contains(k2)) && !pane.contains(e)).find(([e]) => {
-        const r = document.createRange();
-        r.selectNodeContents(e);
-        const b = r.getBoundingClientRect();
-        return new_.some((k2) => {
-          const c = k2.getBoundingClientRect(), x2 = Math.min(b.right, c.right) - Math.max(b.left, c.left), y = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top);
-          return x2 > 12 && y > Math.min(b.height, c.height) * 0.4;
+        const faint = T3.faint(box || new_[0].closest("[role=menu],ul,nav,div") || document.body), f3 = box ? [...box.querySelectorAll("form"), box].find((q2) => T3.fields(q2).length) : new_.map((e) => e.form).find((q2) => q2 && !T3.at(i)?.closest("form")?.isSameNode(q2));
+        const pane = !box && new_[0].closest("nav,[role=menu],ul,div"), clear = pane && (() => {
+          for (let q2 = new_[0]; q2 && q2 !== document.body; q2 = q2.parentElement) {
+            const s = getComputedStyle(q2);
+            if (px4(s.backgroundColor) > 0.6 || s.backgroundImage !== "none" || s.backdropFilter && s.backdropFilter !== "none" && px4(s.backgroundColor) > 0.3) return false;
+            if (/absolute|fixed/.test(s.position)) return true;
+          }
+          return false;
+        })(), mess = clear && T3.lines().filter(([e]) => !new_.some((k2) => k2.contains(e) || e.contains(k2)) && !pane.contains(e)).find(([e]) => {
+          const r = document.createRange();
+          r.selectNodeContents(e);
+          const b = r.getBoundingClientRect();
+          return new_.some((k2) => {
+            const c = k2.getBoundingClientRect(), x2 = Math.min(b.right, c.right) - Math.max(b.left, c.left), y = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top);
+            return x2 > 12 && y > Math.min(b.height, c.height) * 0.4;
+          });
         });
-      });
-      return { mess: mess ? [T3.mark(new_[0], "menu"), mess[1].slice(0, 40)] : null, out, modal, faint: faint.slice(0, 1).map(([e, r]) => [T3.mark(e, "dialog"), r, faint.length]), box: box && T3.mark(box, "dialog"), form: Boolean(f3), same: T3.at(i) !== null };
-    }, x.i);
-    if (!got) return;
-    const why = (r) => r.how === "under" ? `behind \u201C${r.by}\u201D` : r.how === "cut" ? "cut off by the box around it" : "beyond the edge of the screen, and nothing scrolls to it";
-    for (const [e, r] of got.out.slice(0, 2)) await say(1, e, `after pressing \u201C${o.name}\u201D it opens where nobody can reach it: ${why(r)}`, "Keep what opens inside the screen, above the rest, and let it scroll when it is tall.");
-    for (const [e, r, n] of got.faint) await say(1, e, `in what \u201C${o.name}\u201D opens it can hardly be read (${r.toFixed(1)}:1)${n > 1 ? `, and ${n - 1} more` : ""}`, "Give the opened part its own checked pair of colours.");
-    if (got.form) forms.push(o);
-    if (got.mess) await say(1, got.mess[0], `what \u201C${o.name}\u201D opens has no ground of its own: its words lie on \u201C${got.mess[1]}\u201D`, "Give the opened part an opaque background.");
-    if (got.modal && !phone) {
-      let out = null;
-      for (let k2 = 0; k2 < 24 && out === null; k2++) {
-        await p.keyboard.press("Tab");
-        out = await p.evaluate((i) => {
-          const a = document.activeElement, b = window.__t.at(i);
-          return !b || !a || a === document.body || a === document.documentElement || b.contains(a) ? null : window.__t.name(a) || a.tagName;
-        }, got.box.i);
-      }
-      if (out !== null) await say(2, { ...x, name: o.name }, `Tab walks out of the open window and on through the page behind it (\u201C${out.slice(0, 40)}\u201D)`, "dialog.showModal() keeps it inside; otherwise make the rest inert.");
-    }
-    if (got.box) {
-      const shut = await p.evaluate((i) => {
-        const T3 = window.__t, b = T3.controls(T3.at(i)).find((e) => /^(?:close|cancel|done|not now|back|keep|no\b|never mind|dismiss|×|✕)/i.test(T3.name(e)));
-        return b ? T3.mark(b, "dialog") : null;
-      }, got.box.i);
-      if (shut && await tap(shut.i)) {
-        await wait(350);
-        const s = await p.evaluate(([i, j]) => {
-          const T3 = window.__t, a = document.activeElement;
-          return { open: T3.seen(T3.at(i)), lost: !a || a === document.body, back: a === T3.at(j) };
-        }, [got.box.i, x.i]);
-        if (s.open) await say(1, { ...shut }, `pressed, but what \u201C${o.name}\u201D opened stays open`, "Close it, and give the focus back.");
-        else if (s.lost && !phone) await say(2, { ...x, name: o.name }, `closed with \u201C${shut.name}\u201D, the keyboard has lost its place: the next Tab starts at the top of the page`, "Give the focus back to the button that opened it.");
-      }
-    }
-  });
-  await part(async () => {
-    const t2 = await p.evaluate(() => {
-      const T3 = window.__t;
-      return [...document.querySelectorAll("[role=tab]")].filter((e) => T3.seen(e) && !e.closest("dialog")).slice(0, 10).map((e) => T3.mark(e));
-    });
-    for (const x of t2) {
-      if (!await tap(x.i)) continue;
-      await wait(250);
-      const empty = await p.evaluate((i) => {
-        const T3 = window.__t, e = T3.at(i), b = document.getElementById(e?.getAttribute("aria-controls")) || [...document.querySelectorAll("[role=tabpanel]")].find((q2) => q2.getAttribute("aria-labelledby") === e?.id);
-        return b && e.ariaSelected === "true" ? !T3.seen(b) || !T3.clean(b.innerText) && !b.querySelector("img,svg,canvas,video,iframe,input") : false;
+        return { mess: mess ? [T3.mark(new_[0], "menu"), mess[1].slice(0, 40)] : null, out, modal, faint: faint.slice(0, 1).map(([e, r]) => [T3.mark(e, "dialog"), r, faint.length]), box: box && T3.mark(box, "dialog"), form: Boolean(f3), same: T3.at(i) !== null };
       }, x.i);
-      if (empty) await say(1, x, "it opens an empty space", "Show what belongs to it, or take the tab away.");
-    }
-  });
-  await part(async () => {
-    const q2 = await p.evaluate(() => {
-      const T3 = window.__t, e = [...document.querySelectorAll("input")].find((i) => T3.seen(i) && (i.type === "search" || /\b(?:search|find|filter)/i.test(`${T3.name(i)} ${i.placeholder} ${i.name} ${i.id}`)));
-      if (!e) return null;
-      T3.items = () => {
-        const best2 = [...document.querySelectorAll("tbody,ul,ol,[role=list],main div,main section")].map((b) => [b, [...b.children].filter(T3.seen)]).filter(([b, k2]) => k2.length > 2 && !b.closest("nav,header,footer,form,select") && k2.every((c) => c.tagName === k2[0].tagName) && k2.some((c) => T3.clean(c.innerText).length > 8)).sort((a, b) => b[1].length - a[1].length)[0];
-        return best2?.[0];
-      };
-      T3.box = T3.items();
-      T3.count = () => T3.box ? [...T3.box.children].filter((c) => T3.seen(c) && T3.clean(c.innerText)).length : null;
-      T3.before = T3.lines().map(([l, t2]) => [l, t2]);
-      const first = T3.box && T3.clean([...T3.box.children].find(T3.seen).innerText).match(new RegExp("\\p{L}{4,}", "u"))?.[0];
-      return { ...T3.mark(e, "field"), n: T3.count(), first };
+      if (!got) return;
+      const why = (r) => r.how === "under" ? `behind \u201C${r.by}\u201D` : r.how === "cut" ? "cut off by the box around it" : "beyond the edge of the screen, and nothing scrolls to it";
+      for (const [e, r] of got.out.slice(0, 2)) await say(1, e, `after pressing \u201C${o.name}\u201D it opens where nobody can reach it: ${why(r)}`, "Keep what opens inside the screen, above the rest, and let it scroll when it is tall.");
+      for (const [e, r, n] of got.faint) await say(1, e, `in what \u201C${o.name}\u201D opens it can hardly be read (${r.toFixed(1)}:1)${n > 1 ? `, and ${n - 1} more` : ""}`, "Give the opened part its own checked pair of colours.");
+      if (got.form) forms.push(o);
+      if (got.mess) await say(1, got.mess[0], `what \u201C${o.name}\u201D opens has no ground of its own: its words lie on \u201C${got.mess[1]}\u201D`, "Give the opened part an opaque background.");
+      if (got.modal && !phone) {
+        let out = null;
+        for (let k2 = 0; k2 < 24 && out === null; k2++) {
+          await p.keyboard.press("Tab");
+          out = await p.evaluate((i) => {
+            const a = document.activeElement, b = window.__t.at(i);
+            return !b || !a || a === document.body || a === document.documentElement || b.contains(a) ? null : window.__t.name(a) || a.tagName;
+          }, got.box.i);
+        }
+        if (out !== null) await say(2, { ...x, name: o.name }, `Tab walks out of the open window and on through the page behind it (\u201C${out.slice(0, 40)}\u201D)`, "dialog.showModal() keeps it inside; otherwise make the rest inert.");
+      }
+      if (got.box) {
+        const shut = await p.evaluate((i) => {
+          const T3 = window.__t, b = T3.controls(T3.at(i)).find((e) => /^(?:close|cancel|done|not now|back|keep|no\b|never mind|dismiss|×|✕)/i.test(T3.name(e)));
+          return b ? T3.mark(b, "dialog") : null;
+        }, got.box.i);
+        if (shut && await tap(shut.i)) {
+          await wait(350);
+          const s = await p.evaluate(([i, j]) => {
+            const T3 = window.__t, a = document.activeElement;
+            return { open: T3.seen(T3.at(i)), lost: !a || a === document.body, back: a === T3.at(j) };
+          }, [got.box.i, x.i]);
+          if (s.open) await say(1, { ...shut }, `pressed, but what \u201C${o.name}\u201D opened stays open`, "Close it, and give the focus back.");
+          else if (s.lost && !phone) await say(2, { ...x, name: o.name }, `closed with \u201C${shut.name}\u201D, the keyboard has lost its place: the next Tab starts at the top of the page`, "Give the focus back to the button that opened it.");
+        }
+      }
     });
-    if (!q2 || !q2.n) return;
-    if (q2.first) {
-      await sel(q2.i).fill(q2.first);
+    await part(async () => {
+      const t2 = await p.evaluate(() => {
+        const T3 = window.__t;
+        return [...document.querySelectorAll("[role=tab]")].filter((e) => T3.seen(e) && !e.closest("dialog")).slice(0, 10).map((e) => T3.mark(e));
+      });
+      for (const x of t2) {
+        if (!await tap(x.i)) continue;
+        await wait(250);
+        const empty = await p.evaluate((i) => {
+          const T3 = window.__t, e = T3.at(i), b = document.getElementById(e?.getAttribute("aria-controls")) || [...document.querySelectorAll("[role=tabpanel]")].find((q2) => q2.getAttribute("aria-labelledby") === e?.id);
+          return b && e.ariaSelected === "true" ? !T3.seen(b) || !T3.clean(b.innerText) && !b.querySelector("img,svg,canvas,video,iframe,input") : false;
+        }, x.i);
+        if (empty) await say(1, x, "it opens an empty space", "Show what belongs to it, or take the tab away.");
+      }
+    });
+    await part(async () => {
+      const q2 = await p.evaluate(() => {
+        const T3 = window.__t, e = [...document.querySelectorAll("input")].find((i) => T3.seen(i) && (i.type === "search" || /\b(?:search|find|filter)/i.test(`${T3.name(i)} ${i.placeholder} ${i.name} ${i.id}`)));
+        if (!e) return null;
+        T3.items = () => {
+          const best2 = [...document.querySelectorAll("tbody,ul,ol,[role=list],main div,main section")].map((b) => [b, [...b.children].filter(T3.seen)]).filter(([b, k2]) => k2.length > 2 && !b.closest("nav,header,footer,form,select") && k2.every((c) => c.tagName === k2[0].tagName) && k2.some((c) => T3.clean(c.innerText).length > 8)).sort((a, b) => b[1].length - a[1].length)[0];
+          return best2?.[0];
+        };
+        T3.box = T3.items();
+        T3.count = () => T3.box ? [...T3.box.children].filter((c) => T3.seen(c) && T3.clean(c.innerText)).length : null;
+        T3.before = T3.lines().map(([l, t2]) => [l, t2]);
+        const first2 = T3.box && T3.clean([...T3.box.children].find(T3.seen).innerText).match(new RegExp("\\p{L}{4,}", "u"))?.[0];
+        return { ...T3.mark(e, "field"), n: T3.count(), first: first2 };
+      });
+      if (!q2 || !q2.n) return;
+      if (q2.first) {
+        await sel(q2.i).fill(q2.first);
+        await sel(q2.i).press("Enter").catch(() => {
+        });
+        await wait(700);
+        const quiet2 = await p.evaluate(() => {
+          const T3 = window.__t, was = new Map(T3.before), ch = T3.lines().filter(([e, t2]) => !T3.box.contains(e) && /\d/.test(t2) && t2.length < 90 && was.get(e) !== t2 && !e.closest("label,button,option"));
+          return ch.length && !ch.some(([e]) => e.closest("[aria-live]:not([aria-live=off]),[role=status],[role=alert],output")) && ![...document.querySelectorAll("[aria-live]:not([aria-live=off]),[role=status],output")].some((l) => T3.clean(l.textContent) && ![...was.values()].includes(T3.clean(l.textContent))) ? [T3.mark(ch[0][0], "table"), ch[0][1]] : null;
+        });
+        if (quiet2 && !phone) await say(3, quiet2[0], `the count changes (\u201C${quiet2[1].slice(0, 50)}\u201D) and a screen reader hears nothing of it`, 'Put role="status" on the line that says how many there are.');
+      }
+      await sel(q2.i).fill("zzqxv");
       await sel(q2.i).press("Enter").catch(() => {
       });
       await wait(700);
-      const quiet2 = await p.evaluate(() => {
-        const T3 = window.__t, was = new Map(T3.before), ch = T3.lines().filter(([e, t2]) => !T3.box.contains(e) && /\d/.test(t2) && t2.length < 90 && was.get(e) !== t2 && !e.closest("label,button,option"));
-        return ch.length && !ch.some(([e]) => e.closest("[aria-live]:not([aria-live=off]),[role=status],[role=alert],output")) && ![...document.querySelectorAll("[aria-live]:not([aria-live=off]),[role=status],output")].some((l) => T3.clean(l.textContent) && ![...was.values()].includes(T3.clean(l.textContent))) ? [T3.mark(ch[0][0], "table"), ch[0][1]] : null;
+      const none = await p.evaluate(() => {
+        const T3 = window.__t, was = new Set(T3.before.map(([, t2]) => t2)), n = T3.count(), fresh = T3.lines().map(([, t2]) => t2).filter((t2) => !was.has(t2));
+        return { n: T3.seen(T3.box) ? n : 0, told: fresh.some((t2) => t2.length > 28 || /\b(?:no|none|nothing|not found|try|couldn.t|sorry)\b/i.test(t2) || !/^[\x00-\x7f]*$/.test(t2) && t2.length > 6) };
       });
-      if (quiet2 && !phone) await say(3, quiet2[0], `the count changes (\u201C${quiet2[1].slice(0, 50)}\u201D) and a screen reader hears nothing of it`, 'Put role="status" on the line that says how many there are.');
-    }
-    await sel(q2.i).fill("zzqxv");
-    await sel(q2.i).press("Enter").catch(() => {
+      if (none.n === 0 && !none.told) await say(1, q2, "a search that finds nothing leaves an empty space: no word that nothing was found, and no way on", "Say what was looked for, and offer to clear it.");
     });
-    await wait(700);
-    const none = await p.evaluate(() => {
-      const T3 = window.__t, was = new Set(T3.before.map(([, t2]) => t2)), n = T3.count(), fresh = T3.lines().map(([, t2]) => t2).filter((t2) => !was.has(t2));
-      return { n: T3.seen(T3.box) ? n : 0, told: fresh.some((t2) => t2.length > 28 || /\b(?:no|none|nothing|not found|try|couldn.t|sorry)\b/i.test(t2) || !/^[\x00-\x7f]*$/.test(t2) && t2.length > 6) };
-    });
-    if (none.n === 0 && !none.told) await say(1, q2, "a search that finds nothing leaves an empty space: no word that nothing was found, and no way on", "Say what was looked for, and offer to clear it.");
-  });
-  await part(async () => {
-    const r = await p.evaluate(() => {
-      const T3 = window.__t, b = T3.controls().find((e) => e.matches("button,a,[role=button],input[type=reset]") && /^(?:clear|reset|remove)(?: all)?(?: the)?(?: filters?| search| all| everything)?$/i.test(T3.name(e)) && !/^remove$/i.test(T3.name(e)) && !e.closest("dialog,[role=dialog]"));
-      const f3 = [...document.querySelectorAll("main input,main select")].filter((q2) => T3.seen(q2) && !q2.closest("dialog,table,[role=dialog]"));
-      if (f3.length < 2) return null;
-      T3.f = f3;
-      T3.start = f3.map((q2) => /radio|checkbox/.test(q2.type) ? q2.checked : q2.value);
-      for (const q2 of f3) {
-        if (q2.type === "radio") continue;
-        if (q2.type === "checkbox") q2.click();
-        else if (q2.tagName === "SELECT") {
-          const o = [...q2.options].find((x) => !x.selected && !x.disabled);
-          if (o) T3.set(q2, o.value);
-        } else if (q2.type === "date") T3.set(q2, (/* @__PURE__ */ new Date()).toISOString().slice(0, 10));
-        else if (!/number|range|color/.test(q2.type)) T3.set(q2, "e");
-      }
-      const c = b || T3.controls().find((e) => e.matches("button,a,[role=button],input[type=reset]") && /^(?:clear|reset)\b/i.test(T3.name(e)));
-      const near4 = c?.closest("form,search,[role=search],fieldset,aside,section"), k2 = near4 ? f3.map((q2) => near4.contains(q2)) : f3.map(() => true);
-      if (k2.filter(Boolean).length > 1) {
-        T3.f = f3.filter((_, i) => k2[i]);
-        T3.start = T3.start.filter((_, i) => k2[i]);
-      }
-      return c ? T3.mark(c) : null;
-    });
-    if (!r) return;
-    await wait(300);
-    if (!await tap(r.i)) return;
-    await wait(500);
-    const kept3 = await p.evaluate(() => {
-      const T3 = window.__t;
-      return T3.f.map((q2, k2) => [q2, /radio|checkbox/.test(q2.type) ? q2.checked : q2.value, T3.start[k2]]).filter(([q2, a, b]) => q2.isConnected && a !== b && !/\b(?:sort|order|per page|view|show as)\b/i.test(`${T3.name(q2)} ${q2.name} ${q2.id}`)).map(([q2]) => T3.name(q2));
-    });
-    const n = await p.evaluate(() => window.__t.f.length);
-    if (kept3.length && kept3.length < n) await say(1, r, `it does not clear everything: \u201C${kept3[0]}\u201D stays set${kept3.length > 1 ? `, and ${kept3.length - 1} more` : ""}`, "Put every filter back, and show the whole list.");
-  });
-  await part(async () => {
-    const heads = await p.evaluate(() => {
-      const T3 = window.__t;
-      return [...document.querySelectorAll("thead th,tr:first-child th")].filter((h) => T3.seen(h) && h.scope !== "row").map((h) => {
-        const b = h.querySelector("button,a,[role=button]") || (getComputedStyle(h).cursor === "pointer" ? h : null);
-        return b ? { ...T3.mark(b), c: h.cellIndex, t: [...document.querySelectorAll("table")].indexOf(h.closest("table")) } : null;
-      }).filter(Boolean).slice(0, 8);
-    });
-    for (const h of heads) {
-      if (left() < 1500) return;
-      if (!await tap(h.i)) continue;
+    await part(async () => {
+      const r = await p.evaluate(() => {
+        const T3 = window.__t, b = T3.controls().find((e) => e.matches("button,a,[role=button],input[type=reset]") && /^(?:clear|reset|remove)(?: all)?(?: the)?(?: filters?| search| all| everything)?$/i.test(T3.name(e)) && !/^remove$/i.test(T3.name(e)) && !e.closest("dialog,[role=dialog]"));
+        const f3 = [...document.querySelectorAll("main input,main select")].filter((q2) => T3.seen(q2) && !q2.closest("dialog,table,[role=dialog]"));
+        if (f3.length < 2) return null;
+        T3.f = f3;
+        T3.start = f3.map((q2) => /radio|checkbox/.test(q2.type) ? q2.checked : q2.value);
+        for (const q2 of f3) {
+          if (q2.type === "radio") continue;
+          if (q2.type === "checkbox") q2.click();
+          else if (q2.tagName === "SELECT") {
+            const o = [...q2.options].find((x) => !x.selected && !x.disabled);
+            if (o) T3.set(q2, o.value);
+          } else if (q2.type === "date") T3.set(q2, (/* @__PURE__ */ new Date()).toISOString().slice(0, 10));
+          else if (!/number|range|color/.test(q2.type)) T3.set(q2, "e");
+        }
+        const c = b || T3.controls().find((e) => e.matches("button,a,[role=button],input[type=reset]") && /^(?:clear|reset)\b/i.test(T3.name(e)));
+        const near4 = c?.closest("form,search,[role=search],fieldset,aside,section"), k2 = near4 ? f3.map((q2) => near4.contains(q2)) : f3.map(() => true);
+        if (k2.filter(Boolean).length > 1) {
+          T3.f = f3.filter((_, i) => k2[i]);
+          T3.start = T3.start.filter((_, i) => k2[i]);
+        }
+        return c ? T3.mark(c) : null;
+      });
+      if (!r) return;
       await wait(300);
-      const r = await p.evaluate(({ c, t: t2 }) => {
-        const T3 = window.__t, v = [...document.querySelectorAll("table")[t2].querySelectorAll("tbody tr")].filter(T3.seen).map((r2) => T3.clean(r2.children[c]?.textContent)).filter(Boolean), num2 = v.map((x) => /^[^\p{L}\d]{0,2}\d[\d\s.,]*(?:\s?[\p{L}%/]{1,8})?$/u.test(x) && !/\d[:.]\d\d$/.test(x) ? parseFloat(x.replace(/[^\d.,-]/g, "").replace(/,(?=\d{3}\b)/g, "").replace(",", ".")) : NaN);
-        if (v.length < 4) return null;
-        const up = (l) => l.every((x, k2) => !k2 || l[k2 - 1] <= x), down = (l) => l.every((x, k2) => !k2 || l[k2 - 1] >= x);
-        if (num2.every((x) => !Number.isNaN(x))) {
-          if (up(num2) || down(num2)) return null;
-          const k2 = num2.findIndex((x, j) => j && (up(v.slice(0, j + 1)) ? num2[j - 1] > x : num2[j - 1] < x));
-          return { a: v[Math.max(0, k2 - 1)], b: v[Math.max(1, k2)], as: up(v) || down(v) };
-        }
-        return null;
-      }, h);
-      if (r) await say(1, h, `sorted by it, \u201C${r.a}\u201D comes before \u201C${r.b}\u201D: ${r.as ? "the figures are sorted like words" : "the order is not that of the figures"}`, "Compare the values as numbers, not as the text in the cell.");
-    }
-  });
-  await part(async () => {
-    const g = await p.evaluate(() => {
-      const T3 = window.__t, re2 = /^(?:last )?\d+\s?(?:h|d|w|m|y|hours?|days?|weeks?|months?|years?)$|^(?:today|week|month|quarter|year|all|day|this (?:week|month|year)|max)$/i, l = T3.controls().filter((e) => e.matches("button,[role=tab],[role=radio],input[type=radio]") && re2.test(T3.name(e)));
-      if (l.length < 2) return null;
-      const off = l.filter((e) => !e.matches("[aria-pressed=true],[aria-selected=true],[aria-checked=true],[aria-current],:checked"));
-      let box = l[0];
-      while (box.parentElement && ![...box.querySelectorAll("svg,canvas")].some((s) => s.getBoundingClientRect().width > 160)) box = box.parentElement;
-      const d = [...box.querySelectorAll("svg,canvas")].filter((s) => s.getBoundingClientRect().width > 160)[0];
-      if (!d) return null;
-      T3.mark(d, "picture");
-      T3.pic = () => {
-        const e = [...box.querySelectorAll("svg,canvas")].filter((s) => s.getBoundingClientRect().width > 160)[0];
-        return e ? e.tagName === "CANVAS" ? e.toDataURL() : e.innerHTML.replace(/ data-tried="[^"]*"/g, "") : "";
-      };
-      return (off.length ? off : l.slice(1)).slice(0, 3).map((e) => T3.mark(e));
-    });
-    if (!g) return;
-    let moved = 0;
-    for (const x of g) {
-      const a = await p.evaluate(() => window.__t.pic());
-      await tap(x.i);
-      await wait(800);
-      if (await p.evaluate(() => window.__t.pic()) !== a) moved++;
-    }
-    if (!moved) await say(1, g[0], "it is marked as chosen, but the chart stays as it was", "Draw the chart again from the chosen days.");
-  });
-  await part(async () => {
-    for (const x of await p.evaluate(() => {
-      const T3 = window.__t;
-      return T3.controls().filter((e) => e.matches("button,[role=button]") && /\bcopy\b/i.test(`${T3.name(e)} ${e.title}`)).slice(0, 4).map((e) => T3.mark(e));
-    })) {
-      await p.evaluate(() => {
-        window.__t.copied = null;
+      if (!await tap(r.i)) return;
+      await wait(500);
+      const kept3 = await p.evaluate(() => {
+        const T3 = window.__t;
+        return T3.f.map((q2, k2) => [q2, /radio|checkbox/.test(q2.type) ? q2.checked : q2.value, T3.start[k2]]).filter(([q2, a, b]) => q2.isConnected && a !== b && !/\b(?:sort|order|per page|view|show as)\b/i.test(`${T3.name(q2)} ${q2.name} ${q2.id}`)).map(([q2]) => T3.name(q2));
       });
-      if (!await tap(x.i)) continue;
-      await wait(350);
-      const r = await p.evaluate((i) => {
-        const T3 = window.__t, e = T3.at(i);
-        if (!T3.copied || /^https?:/.test(T3.copied) || !e) return null;
-        let b = e.parentElement, near4 = "";
-        for (let k2 = 0; k2 < 4 && b && b !== document.body; k2++, b = b.parentElement) {
-          near4 = T3.clean(`${b.innerText} ${[...b.querySelectorAll("input,textarea")].map((q2) => q2.value).join(" ")} ${b.querySelector("code,pre")?.textContent || ""}`);
-          if (/\d|\S{6,}/.test(near4.replace(T3.name(e), "").replace(/\bcop(?:y|ied)\b/gi, ""))) break;
-        }
-        const s = (t2) => T3.clean(t2).replace(/\s/g, "");
-        return s(near4).includes(s(T3.copied).slice(0, 60)) ? null : [T3.copied.slice(0, 40), near4.slice(0, 60)];
-      }, x.i);
-      if (r) await say(1, x, `it copies \u201C${r[0]}\u201D, which is not what it stands beside (\u201C${r[1]}\u201D)`, "Copy the value that is shown next to the button.");
-    }
-  });
-  await part(async () => {
-    const r = await p.evaluate(() => {
-      const T3 = window.__t, l = T3.controls().filter((e) => e.matches("button,[role=button]") && /^(?:remove|delete|take off|×|✕)/i.test(T3.name(e)) && !e.closest("dialog,[role=dialog]")), row = (e) => {
-        let b = e;
-        while (b.parentElement && !l.some((o) => o !== e && b.parentElement.contains(o))) b = b.parentElement;
-        return b;
-      };
-      if (l.length < 2) return null;
-      const rows = l.map(row), say2 = (b) => T3.clean(b.innerText).slice(0, 80);
-      if (new Set(rows.map(say2)).size < rows.length) return null;
-      T3.rows = rows.map(say2);
-      T3.home = rows[0].parentElement;
-      return { ...T3.mark(l[1]), k: 1, rows: T3.rows };
+      const n = await p.evaluate(() => window.__t.f.length);
+      if (kept3.length && kept3.length < n) await say(1, r, `it does not clear everything: \u201C${kept3[0]}\u201D stays set${kept3.length > 1 ? `, and ${kept3.length - 1} more` : ""}`, "Put every filter back, and show the whole list.");
     });
-    if (!r) return;
-    if (!await tap(r.i)) return;
-    await wait(400);
-    const yes = await p.evaluate(() => {
-      const T3 = window.__t, d = [...document.querySelectorAll("dialog[open],[role=dialog],[role=alertdialog]")].filter(T3.seen).pop(), b = d && T3.controls(d).filter((e) => e.matches("button") && /\b(?:remove|delete|yes|confirm|ok)\b/i.test(T3.name(e)) && !/cancel|keep|don.t/i.test(T3.name(e))).pop();
-      return b ? T3.mark(b) : null;
-    });
-    if (yes) {
-      await tap(yes.i);
-    }
-    await wait(600);
-    const now = await p.evaluate((rows) => {
-      const all4 = window.__t.clean(document.querySelector("main")?.innerText || document.body.innerText);
-      return rows.map((t2) => all4.includes(window.__t.clean(t2).split(/ (?=remove|delete|move|edit)/i)[0].slice(0, 40)));
-    }, r.rows);
-    const gone = now.map((x, k2) => x ? -1 : k2).filter((k2) => k2 >= 0);
-    const short = (t2) => t2.replace(/\b(?:remove|delete|move up|move down|edit)\b.*/i, "").trim().slice(0, 40);
-    if (gone.length && !gone.includes(r.k)) await say(1, r, `it takes away \u201C${short(r.rows[gone[0]])}\u201D and leaves \u201C${short(r.rows[r.k])}\u201D`, "Remove by the id of the thing, not by its place in the list.");
-  });
-  const openForm = async (o) => {
-    await start3();
-    if (o.path !== void 0) {
-      const x = await p.evaluate((k2) => {
+    await part(async () => {
+      const heads = await p.evaluate(() => {
         const T3 = window.__t;
-        T3.had = new Set([...document.querySelectorAll("form,[role=form]")].filter(T3.seen));
-        return T3.mark(document.querySelectorAll("*")[k2]);
-      }, o.path);
-      if (!await tap(x.i)) return null;
-      await wait(400);
-    }
-    return p.evaluate(({ path, k: k2 }) => {
-      const T3 = window.__t, box = path === void 0 ? null : [...document.querySelectorAll("dialog[open],[role=dialog]")].filter(T3.seen).pop(), l = [...(box || document).querySelectorAll("form,[role=form]")].filter((f4) => T3.seen(f4) && T3.fields(f4).length && f4.getAttribute("role") !== "search" && !f4.querySelector("input[type=search]") && (box || !f4.closest("dialog")) && (box || path === void 0 || !T3.had.has(f4))), f3 = box ? l[0] || box : l[k2 || 0];
-      if (!f3) return null;
-      const b = T3.send(f3);
-      if (!b) return null;
-      return { ...T3.mark(f3, "form"), send: T3.mark(b).i, name: T3.name(b) };
-    }, o);
-  };
-  const page = await p.evaluate(() => [...document.querySelectorAll("form,[role=form]")].filter((f3) => window.__t.seen(f3) && !f3.closest("dialog")).length).catch(() => 0), list2 = [...Array.from({ length: Math.min(page, 4) }, (_, k2) => ({ k: k2 })), ...forms.slice(0, 3)];
-  for (const o of list2) {
-    if (left() < 2500) break;
-    try {
-      const f3 = await openForm(o);
-      if (!f3) continue;
-      const bad = await p.evaluate((i) => {
-        const T3 = window.__t, f4 = T3.at(i);
-        T3.good(f4);
-        const l = T3.fields(f4).filter((q2) => !/radio|checkbox|date|time|range|color|file/.test(q2.type) && q2.tagName !== "SELECT"), hint = (q2) => `${q2.type} ${q2.inputMode} ${q2.name} ${q2.id} ${q2.autocomplete} ${T3.name(q2)}`, w2 = l.find((q2) => /tel|phone|mobile/i.test(hint(q2))) || l.find((q2) => /e-?mail/i.test(hint(q2)));
-        if (!w2) return null;
-        const other = l.find((q2) => q2 !== w2 && !/e-?mail|numeric|number|decimal|code|card|post|zip/i.test(hint(q2)));
-        T3.w = w2;
-        T3.set(w2, /e-?mail/i.test(hint(w2)) && !/tel|phone/i.test(hint(w2)) ? "nobody at example" : "abc");
-        if (other) T3.set(other, "Kept words 47");
-        T3.typed = l.filter((q2) => q2 !== w2 && q2.value.length > 2).map((q2) => [q2, q2.id, q2.name, q2.value, T3.name(q2)]);
-        T3.before = new Set(T3.words());
-        return { ...T3.mark(w2, "field"), put: w2.value, native: !f4.noValidate && w2.validity && !w2.validity.valid };
-      }, f3.i);
-      if (bad && !bad.native) {
-        await tap(f3.send);
-        await wait(700);
-        const r = await p.evaluate(([i, put, w2]) => {
-          const T3 = window.__t, f4 = T3.at(i), x = T3.at(w2) || T3.w;
-          if (!f4 || !T3.seen(f4)) return { gone: true };
-          const errs = T3.wrong(f4.closest("dialog,main") || f4).map(([, t2]) => t2).filter(Boolean), o2 = T3.typed.map(([q2, id, n, v, t2]) => [q2.isConnected ? q2 : id && document.getElementById(id) || n && f4.querySelector(`[name="${CSS.escape(n)}"]`), v, t2]).find(([q2, v]) => q2 && q2.value !== v && q2.value.replace(/\s/g, "").toLowerCase() !== v.replace(/\s/g, "").toLowerCase()), thanks = T3.words().find((t2) => !T3.before.has(t2) && t2.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|done|saved)\b/i.test(t2));
-          return { errs, bad: errs.length > 0 || Boolean(document.querySelector("[aria-invalid=true]")), lost: o2 ? o2[2] : null, thanks, reset: x?.isConnected && x.value !== put };
-        }, [f3.i, bad.put, bad.i]);
-        if (!r.bad && !r.gone && r.thanks) await say(1, bad, `it takes \u201C${bad.put}\u201D for an answer and says \u201C${r.thanks.slice(0, 60)}\u201D`, "Look at what was typed before thanking for it.");
-        if (r.bad) {
-          const bare3 = r.errs.find((t2) => /^(?:error[:.]?\s*)?(?:invalid|wrong|incorrect|bad|not valid|error|required field|please (?:check|try))(?:\s+(?:value|input|entry|data|format|field|entered|again))*[.!]?$/i.test(t2));
-          if (bare3) await say(2, bad, `the answer to a mistake is only \u201C${bare3}\u201D: not what is wrong, nor what is wanted`, "Say what to write, with an example: \u201CUse a full number, such as 020 7946 0123.\u201D");
-          if (r.lost) await say(1, { ...f3, name: f3.name }, `one wrong field, and what they typed in the others is thrown away (\u201C${r.lost}\u201D)`, "Keep everything they typed; mark only what is wrong.");
-        }
-      }
-    } catch (e) {
-      broke2(e);
-    }
-    if (left() < 2500) break;
-    try {
-      const f3 = await openForm(o);
-      if (!f3) continue;
-      const n = await p.evaluate((i) => {
-        const T3 = window.__t, f4 = T3.at(i), l = T3.fields(f4).filter((q2) => !/radio|checkbox|range|color/.test(q2.type) && q2.tagName !== "SELECT");
-        T3.before = new Set(T3.words());
-        if (!l.length || l.some((q2) => q2.value) || !f4.noValidate && l.some((q2) => q2.required)) return 0;
-        return l.length;
-      }, f3.i);
-      if (n) {
-        await tap(f3.send);
-        await wait(700);
-        const t2 = await p.evaluate(() => window.__t?.before ? window.__t.words().find((t3) => !window.__t.before.has(t3) && t3.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|saved|added)\b/i.test(t3) && !/\b(?:not|no|nothing|please|enter|write|choose|could)\b/i.test(t3)) : null);
-        if (t2) await say(1, { ...f3, i: f3.send, name: f3.name }, `sent with nothing in it, it says \u201C${t2.slice(0, 60)}\u201D`, "Say what is missing instead.");
-      }
-    } catch (e) {
-      broke2(e);
-    }
-    if (left() < 2500) break;
-    try {
-      const f3 = await openForm(o);
-      if (!f3) continue;
-      const q2 = await p.evaluate((i) => {
-        const T3 = window.__t, f4 = T3.at(i), hint = (q3) => `${q3.type} ${q3.name} ${q3.id} ${q3.autocomplete} ${T3.name(q3)}`, l = T3.fields(f4).filter((q3) => !/radio|checkbox|date|time|range|color|file/.test(q3.type) && q3.tagName !== "SELECT");
-        if (l.length < 2 && !/e-?mail/i.test(l[0] ? hint(l[0]) : "")) return [];
-        return l.map((q3) => {
-          const h = hint(q3), k2 = /e-?mail/i.test(h) ? "mail" : /post.?code|postal|zip|pin.?code/i.test(h) ? "post" : /tel\b|phone|mobile/i.test(h) ? "tel" : /card.?number|cc-number/i.test(h) ? "card" : null;
-          return k2 ? { ...T3.mark(q3, "field"), k: k2 } : null;
-        }).filter(Boolean);
-      }, f3.i);
-      const WAYS = { mail: [["ana@mill.org", "ana.b+news@post.mill.theatre", "ana@mill.info"]], post: [["LS6 2AB", "ls6 2ab", "LS62AB"], ["560001", "560 001"], ["10115"], ["90210"]], tel: [["020 7946 0123", "02079460123", "+44 20 7946 0123"], ["98765 43210", "9876543210", "+91 98765 43210"], ["(212) 555-0123", "2125550123"]], card: [["4242 4242 4242 4242", "4242424242424242"]] };
-      const judge2 = async (x, v) => {
-        await p.evaluate(([i, j, v2]) => {
-          const T3 = window.__t, f4 = T3.at(i), q3 = T3.at(j);
-          for (const o2 of T3.fields(f4)) if (o2 !== q3 && !/radio|checkbox|date|time|range|color|file/.test(o2.type) && o2.tagName !== "SELECT" && o2.value) T3.set(o2, "");
-          T3.set(q3, v2);
-          q3.dispatchEvent(new Event("blur"));
-          q3.dispatchEvent(new Event("focusout", { bubbles: true }));
-        }, [f3.i, x.i, v]);
-        await tap(f3.send);
+        return [...document.querySelectorAll("thead th,tr:first-child th")].filter((h) => T3.seen(h) && h.scope !== "row").map((h) => {
+          const b = h.querySelector("button,a,[role=button]") || (getComputedStyle(h).cursor === "pointer" ? h : null);
+          return b ? { ...T3.mark(b), c: h.cellIndex, t: [...document.querySelectorAll("table")].indexOf(h.closest("table")) } : null;
+        }).filter(Boolean).slice(0, 8);
+      });
+      for (const h of heads) {
+        if (left() < 1500) return;
+        if (!await tap(h.i)) continue;
         await wait(300);
-        return p.evaluate((j) => {
-          const T3 = window.__t, q3 = T3?.at(j);
-          return !q3 || !q3.isConnected ? null : q3.matches("[aria-invalid=true]") || !q3.validity.valid;
-        }, x.i);
-      };
-      for (const x of q2) {
-        let first = null;
-        for (const w2 of WAYS[x.k]) {
-          const a = await judge2(x, w2[0]);
-          if (a === null) break;
-          if (a) continue;
-          first = w2;
-          break;
-        }
-        if (!first) continue;
-        for (const v of first.slice(1)) if (await judge2(x, v)) {
-          await say(1, x, `it takes \u201C${first[0]}\u201D and refuses \u201C${v}\u201D, which is ${x.k === "mail" ? "an address too" : "the same"}`, x.k === "mail" ? "Ask only for something, an @ and a dot; endings can be long, and a plus is allowed." : "Take out spaces and make the letters large yourself before you judge it.");
-          break;
-        }
+        const r = await p.evaluate(({ c, t: t2 }) => {
+          const T3 = window.__t, v = [...document.querySelectorAll("table")[t2].querySelectorAll("tbody tr")].filter(T3.seen).map((r2) => T3.clean(r2.children[c]?.textContent)).filter(Boolean), num2 = v.map((x) => /^[^\p{L}\d]{0,2}\d[\d\s.,]*(?:\s?[\p{L}%/]{1,8})?$/u.test(x) && !/\d[:.]\d\d$/.test(x) ? parseFloat(x.replace(/[^\d.,-]/g, "").replace(/,(?=\d{3}\b)/g, "").replace(",", ".")) : NaN);
+          if (v.length < 4) return null;
+          const up = (l) => l.every((x, k2) => !k2 || l[k2 - 1] <= x), down = (l) => l.every((x, k2) => !k2 || l[k2 - 1] >= x);
+          if (num2.every((x) => !Number.isNaN(x))) {
+            if (up(num2) || down(num2)) return null;
+            const k2 = num2.findIndex((x, j) => j && (up(v.slice(0, j + 1)) ? num2[j - 1] > x : num2[j - 1] < x));
+            return { a: v[Math.max(0, k2 - 1)], b: v[Math.max(1, k2)], as: up(v) || down(v) };
+          }
+          return null;
+        }, h);
+        if (r) await say(1, h, `sorted by it, \u201C${r.a}\u201D comes before \u201C${r.b}\u201D: ${r.as ? "the figures are sorted like words" : "the order is not that of the figures"}`, "Compare the values as numbers, not as the text in the cell.");
       }
-    } catch (e) {
-      broke2(e);
-    }
-    if (left() < 2500) break;
-    try {
-      const f3 = await openForm(o);
-      if (!f3) continue;
-      const d = await p.evaluate((i) => {
-        const T3 = window.__t, f4 = T3.at(i), l = T3.fields(f4).filter((q2) => /^(?:date|datetime-local|month|time)$/.test(q2.type)), early = /\b(?:from|start|begin|collect|pick|arriv|depart|check.?in|open|out)/i, late = /\b(?:to|end|until|till|deliver|drop|return|leave|check.?out|clos|back|expir)/i, hint = (q2) => `${T3.name(q2)} ${q2.name} ${q2.id}`.replace(/[-_]/g, " "), a = l.find((q2) => early.test(hint(q2)) && !late.test(hint(q2))) || l[0], b = l.find((q2) => q2 !== a && q2.type === a?.type && late.test(hint(q2)));
-        if (!a || !b) return null;
-        T3.good(f4);
-        const base = a.type === "time" ? null : new Date(a.value || Date.now()), cut = a.type === "month" ? 7 : a.type === "date" ? 10 : 16;
-        if (a.type === "time") {
-          T3.set(a, "15:00");
-          T3.set(b, "09:00");
-        } else {
-          T3.set(a, new Date(+base + 5 * 864e5).toISOString().slice(0, cut));
-          T3.set(b, new Date(+base + 1 * 864e5).toISOString().slice(0, cut));
-        }
-        T3.n = T3.wrong(document.body).length;
-        return { ...T3.mark(b, "field"), first: T3.name(a), native: !f4.noValidate && !b.validity.valid };
-      }, f3.i);
-      if (d && !d.native) {
-        await wait(150);
-        await tap(f3.send);
-        await wait(900);
-        if (await p.evaluate(() => window.__t.wrong(document.body).length <= window.__t.n && !document.querySelector("[aria-invalid=true]"))) await say(1, d, `a date or time before \u201C${d.first}\u201D is taken without a word`, "Say that it cannot be earlier, and leave both to be corrected.");
+    });
+    await part(async () => {
+      const g = await p.evaluate(() => {
+        const T3 = window.__t, re2 = /^(?:last )?\d+\s?(?:h|d|w|m|y|hours?|days?|weeks?|months?|years?)$|^(?:today|week|month|quarter|year|all|day|this (?:week|month|year)|max)$/i, l = T3.controls().filter((e) => e.matches("button,[role=tab],[role=radio],input[type=radio]") && re2.test(T3.name(e)));
+        if (l.length < 2) return null;
+        const off = l.filter((e) => !e.matches("[aria-pressed=true],[aria-selected=true],[aria-checked=true],[aria-current],:checked"));
+        let box = l[0];
+        while (box.parentElement && ![...box.querySelectorAll("svg,canvas")].some((s) => s.getBoundingClientRect().width > 160)) box = box.parentElement;
+        const d = [...box.querySelectorAll("svg,canvas")].filter((s) => s.getBoundingClientRect().width > 160)[0];
+        if (!d) return null;
+        T3.mark(d, "picture");
+        T3.pic = () => {
+          const e = [...box.querySelectorAll("svg,canvas")].filter((s) => s.getBoundingClientRect().width > 160)[0];
+          return e ? e.tagName === "CANVAS" ? e.toDataURL() : e.innerHTML.replace(/ data-tried="[^"]*"/g, "") : "";
+        };
+        return (off.length ? off : l.slice(1)).slice(0, 3).map((e) => T3.mark(e));
+      });
+      if (!g) return;
+      let moved = 0;
+      for (const x of g) {
+        const a = await p.evaluate(() => window.__t.pic());
+        await tap(x.i);
+        await wait(800);
+        if (await p.evaluate(() => window.__t.pic()) !== a) moved++;
       }
-    } catch (e) {
-      broke2(e);
-    }
-    if (left() < 2500) break;
-    try {
-      const f3 = await openForm(o);
-      if (!f3) continue;
-      const mark = "Fresh 4711";
-      const e = await p.evaluate(([i, mark2]) => {
-        const T3 = window.__t, f4 = T3.at(i);
-        T3.other = T3.fields(f4).filter((q3) => /^(?:text|textarea|search|)$/.test(q3.type) && !/e-?mail|phone|tel\b|code|post|zip|card|date|weight|number|amount|qty|quantity|price/i.test(`${q3.name} ${q3.id} ${q3.autocomplete} ${q3.inputMode} ${T3.name(q3)}`));
-        const lines2 = T3.lines().filter(([l]) => !f4.contains(l)).map(([, t2]) => t2), had = T3.other.find((q3) => q3.value.length > 2 && lines2.some((t2) => t2 === T3.clean(q3.value) || t2.includes(T3.clean(q3.value)))), q2 = had || T3.other.find((x) => !x.value) || T3.other[0];
-        if (!q2) return null;
-        const was = T3.clean(q2.value);
-        T3.good(f4);
-        for (const m of T3.fields(f4)) if (/e-?mail/i.test(`${m.type} ${m.name} ${m.id}`)) T3.set(m, "alexandra.featherstonehaugh@northfellcommunityhospital.example");
-        T3.set(q2, mark2);
-        T3.before = new Set(T3.words());
-        return { ...T3.mark(q2, "field"), was, had: Boolean(had) };
-      }, [f3.i, mark]);
-      if (!e) continue;
-      await p.evaluate((i) => {
-        const b = window.__t.at(i);
-        b.click();
-        setTimeout(() => b.isConnected && !b.disabled && b.click(), 40);
-      }, f3.send);
-      await wait(1700);
-      const r = await p.evaluate(([mark2, was, had, i]) => {
+      if (!moved) await say(1, g[0], "it is marked as chosen, but the chart stays as it was", "Draw the chart again from the chosen days.");
+    });
+    await part(async () => {
+      for (const x of await p.evaluate(() => {
         const T3 = window.__t;
-        if (!T3?.before) return {};
-        const f4 = T3.at(i), l = T3.lines().filter(([x]) => !f4 || !f4.contains(x) || !T3.seen(f4)), hits = l.filter(([x, t2]) => t2.includes(mark2) && !l.some(([y, u]) => y !== x && x.contains(y) && u.includes(mark2))), said = l.map(([, t2]) => t2).filter((t2) => !T3.before.has(t2)), claim2 = said.find((t2) => /\b(?:saved|updated|changed|done)\b/i.test(t2) && t2.length < 120);
-        const twins = hits.filter(([x]) => hits.some(([y]) => y !== x && y.tagName === x.tagName && y.className === x.className && (y.parentElement === x.parentElement || y.parentElement?.className === x.parentElement?.className)));
-        const out = T3.burst().find(([, t2]) => !T3.before.has(t2));
-        return { out: out ? [T3.mark(out[0], "reading"), out[1].slice(0, 44), out[2]] : null, twice: twins.length, claim: claim2, old: had && !hits.length && l.some(([, t2]) => t2.includes(was)) };
-      }, [mark, e.was, e.had, f3.i]);
-      if (r.out) await say(2, r.out[0], `after sending, a long name or address runs ${r.out[2]}px out of its box: \u201C${r.out[1]}\u201D`, "overflow-wrap: anywhere on what repeats their words.");
-      if (r.twice > 1) await say(1, { ...f3, i: f3.send, name: f3.name }, "pressed twice in a hurry, it does the same thing twice", "Shut the button while it works, and take each sending once.");
-      if (r.claim && r.old) await say(1, { ...f3, i: f3.send, name: f3.name }, `it says \u201C${r.claim.slice(0, 50)}\u201D, and the page still shows the old words (\u201C${e.was.slice(0, 40)}\u201D)`, "Draw the page again from what was saved.");
-    } catch (e) {
-      broke2(e);
-    }
-  }
-  await part(async () => {
-    const l = await p.evaluate(() => {
-      const T3 = window.__t;
-      return [...document.querySelectorAll("input[type=number],input[inputmode=numeric]")].filter((q2) => T3.seen(q2) && !q2.disabled && !q2.readOnly && /amount|quantit|qty|how many|number of|people|guests?|nights|tickets|seats|adults|children|pieces|items/i.test(`${T3.name(q2)} ${q2.name} ${q2.id} ${q2.getAttribute("aria-label")}`)).slice(0, 3).map((q2) => T3.mark(q2, "field"));
-    });
-    for (const x of l) {
-      const r = await p.evaluate(async (i) => {
-        const T3 = window.__t, q2 = T3.at(i);
-        T3.before = new Set(T3.words());
-        q2.focus();
-        T3.set(q2, "-3");
-        q2.blur();
-        await new Promise((r2) => setTimeout(r2, 200));
-        const own2 = q2.value;
-        let b = q2.parentElement;
-        while (b.parentElement && !T3.controls(b).some((e) => e.matches("button") && /add|book|buy|basket|cart|bag|order|continue|next|pay|reserve/i.test(T3.name(e)))) b = b.parentElement;
-        const go = T3.controls(b).find((e) => e.matches("button") && /add|book|buy|basket|cart|bag|order|continue|next|pay|reserve/i.test(T3.name(e)));
-        if (go) go.click();
-        await new Promise((r2) => setTimeout(r2, 500));
-        if (!q2.isConnected) return false;
-        const said = T3.words().find((t2) => !T3.before.has(t2) && /\b(?:at least|minimum|must|cannot|can.t|enter|choose|between|from 1|one or more|more than)\b/i.test(t2));
-        return Number(own2) < 0 && Number(q2.value) < 0 && q2.validity.valid && !q2.matches("[aria-invalid=true]") && !said;
-      }, x.i);
-      if (r) await say(1, x, "it takes a minus number: \u22123 of something", 'Set min="1", and hold to it when the figure is read.');
-    }
-  });
-  await part(async () => {
-    const c = await p.evaluate(() => {
-      const T3 = window.__t, l = [...document.querySelectorAll("main select,main input[type=radio],main input[type=checkbox]")].filter((q2) => !q2.closest("dialog,[role=search]") && (T3.seen(q2) || q2.labels?.[0] && T3.seen(q2.labels[0])));
-      T3.key = (q2) => q2.name || q2.id;
-      const names = [...new Set(l.map(T3.key).filter(Boolean))].slice(0, 6), done = [];
-      const s0 = T3.store();
-      for (const n of names) {
-        const k2 = l.filter((q3) => T3.key(q3) === n), q2 = k2[0];
-        if (q2.type === "radio") k2.filter((x) => !x.checked).pop()?.click();
-        else if (q2.type === "checkbox") q2.click();
-        else {
-          const o = [...q2.options].filter((x) => !x.selected && !x.disabled && x.value).pop();
-          if (o) T3.set(q2, o.value);
-        }
-        done.push([n, T3.val(n), T3.name(q2.closest("fieldset")?.querySelector("legend") || q2)]);
+        return T3.controls().filter((e) => e.matches("button,[role=button]") && /\bcopy\b/i.test(`${T3.name(e)} ${e.title}`)).slice(0, 4).map((e) => T3.mark(e));
+      })) {
+        await p.evaluate(() => {
+          window.__t.copied = null;
+        });
+        if (!await tap(x.i)) continue;
+        await wait(350);
+        const r = await p.evaluate((i) => {
+          const T3 = window.__t, e = T3.at(i);
+          if (!T3.copied || /^https?:/.test(T3.copied) || !e) return null;
+          let b = e.parentElement, near4 = "";
+          for (let k2 = 0; k2 < 4 && b && b !== document.body; k2++, b = b.parentElement) {
+            near4 = T3.clean(`${b.innerText} ${[...b.querySelectorAll("input,textarea")].map((q2) => q2.value).join(" ")} ${b.querySelector("code,pre")?.textContent || ""}`);
+            if (/\d|\S{6,}/.test(near4.replace(T3.name(e), "").replace(/\bcop(?:y|ied)\b/gi, ""))) break;
+          }
+          const s = (t2) => T3.clean(t2).replace(/\s/g, "");
+          return s(near4).includes(s(T3.copied).slice(0, 60)) ? null : [T3.copied.slice(0, 40), near4.slice(0, 60)];
+        }, x.i);
+        if (r) await say(1, x, `it copies \u201C${r[0]}\u201D, which is not what it stands beside (\u201C${r[1]}\u201D)`, "Copy the value that is shown next to the button.");
       }
-      const f3 = l[0]?.closest("form"), b = f3 && T3.send(f3);
-      return done.length ? { done, s0, send: b ? T3.mark(b).i : null } : null;
     });
-    if (!c) return;
-    if (c.send) await tap(c.send);
-    await wait(700);
-    const s1 = await p.evaluate(() => window.__t.store());
-    if (s1 === c.s0) return;
-    await load();
-    await p.evaluate(kit);
-    if (await p.evaluate(() => window.__t.store()) === c.s0) return;
-    const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept3 = c.done.length - lost.length;
-    for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept3 > 0) {
-      const x = await p.evaluate((n2) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`), "choice"), n);
-      await say(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
+    await part(async () => {
+      const r = await p.evaluate(() => {
+        const T3 = window.__t, l = T3.controls().filter((e) => e.matches("button,[role=button]") && /^(?:remove|delete|take off|×|✕)/i.test(T3.name(e)) && !e.closest("dialog,[role=dialog]")), row = (e) => {
+          let b = e;
+          while (b.parentElement && !l.some((o) => o !== e && b.parentElement.contains(o))) b = b.parentElement;
+          return b;
+        };
+        if (l.length < 2) return null;
+        const rows = l.map(row), say2 = (b) => T3.clean(b.innerText).slice(0, 80);
+        if (new Set(rows.map(say2)).size < rows.length) return null;
+        T3.rows = rows.map(say2);
+        T3.home = rows[0].parentElement;
+        return { ...T3.mark(l[1]), k: 1, rows: T3.rows };
+      });
+      if (!r) return;
+      if (!await tap(r.i)) return;
+      await wait(400);
+      const yes = await p.evaluate(() => {
+        const T3 = window.__t, d = [...document.querySelectorAll("dialog[open],[role=dialog],[role=alertdialog]")].filter(T3.seen).pop(), b = d && T3.controls(d).filter((e) => e.matches("button") && /\b(?:remove|delete|yes|confirm|ok)\b/i.test(T3.name(e)) && !/cancel|keep|don.t/i.test(T3.name(e))).pop();
+        return b ? T3.mark(b) : null;
+      });
+      if (yes) {
+        await tap(yes.i);
+      }
+      await wait(600);
+      const now = await p.evaluate((rows) => {
+        const all4 = window.__t.clean(document.querySelector("main")?.innerText || document.body.innerText);
+        return rows.map((t2) => all4.includes(window.__t.clean(t2).split(/ (?=remove|delete|move|edit)/i)[0].slice(0, 40)));
+      }, r.rows);
+      const gone = now.map((x, k2) => x ? -1 : k2).filter((k2) => k2 >= 0);
+      const short = (t2) => t2.replace(/\b(?:remove|delete|move up|move down|edit)\b.*/i, "").trim().slice(0, 40);
+      if (gone.length && !gone.includes(r.k)) await say(1, r, `it takes away \u201C${short(r.rows[gone[0]])}\u201D and leaves \u201C${short(r.rows[r.k])}\u201D`, "Remove by the id of the thing, not by its place in the list.");
+    });
+    const openForm = async (o) => {
+      await start3();
+      if (o.path !== void 0) {
+        const x = await p.evaluate((k2) => {
+          const T3 = window.__t;
+          T3.had = new Set([...document.querySelectorAll("form,[role=form]")].filter(T3.seen));
+          return T3.mark(document.querySelectorAll("*")[k2]);
+        }, o.path);
+        if (!await tap(x.i)) return null;
+        await wait(400);
+      }
+      return p.evaluate(({ path, k: k2 }) => {
+        const T3 = window.__t, box = path === void 0 ? null : [...document.querySelectorAll("dialog[open],[role=dialog]")].filter(T3.seen).pop(), l = [...(box || document).querySelectorAll("form,[role=form]")].filter((f4) => T3.seen(f4) && T3.fields(f4).length && f4.getAttribute("role") !== "search" && !f4.querySelector("input[type=search]") && (box || !f4.closest("dialog")) && (box || path === void 0 || !T3.had.has(f4))), f3 = box ? l[0] || box : l[k2 || 0];
+        if (!f3) return null;
+        const b = T3.send(f3);
+        if (!b) return null;
+        return { ...T3.mark(f3, "form"), send: T3.mark(b).i, name: T3.name(b) };
+      }, o);
+    };
+    const page = await p.evaluate(() => [...document.querySelectorAll("form,[role=form]")].filter((f3) => window.__t.seen(f3) && !f3.closest("dialog")).length).catch(() => 0), list2 = [...Array.from({ length: Math.min(page, 4) }, (_, k2) => ({ k: k2 })), ...forms.slice(0, 3)];
+    for (const o of list2) {
+      if (left() < 2500) break;
+      try {
+        const f3 = await openForm(o);
+        if (!f3) continue;
+        const bad = await p.evaluate((i) => {
+          const T3 = window.__t, f4 = T3.at(i);
+          T3.good(f4);
+          const l = T3.fields(f4).filter((q2) => !/radio|checkbox|date|time|range|color|file/.test(q2.type) && q2.tagName !== "SELECT"), hint = (q2) => `${q2.type} ${q2.inputMode} ${q2.name} ${q2.id} ${q2.autocomplete} ${T3.name(q2)}`, w2 = l.find((q2) => /tel|phone|mobile/i.test(hint(q2))) || l.find((q2) => /e-?mail/i.test(hint(q2)));
+          if (!w2) return null;
+          const other = l.find((q2) => q2 !== w2 && !/e-?mail|numeric|number|decimal|code|card|post|zip/i.test(hint(q2)));
+          T3.w = w2;
+          T3.set(w2, /e-?mail/i.test(hint(w2)) && !/tel|phone/i.test(hint(w2)) ? "nobody at example" : "abc");
+          if (other) T3.set(other, "Kept words 47");
+          T3.typed = l.filter((q2) => q2 !== w2 && q2.value.length > 2).map((q2) => [q2, q2.id, q2.name, q2.value, T3.name(q2)]);
+          T3.before = new Set(T3.words());
+          return { ...T3.mark(w2, "field"), put: w2.value, native: !f4.noValidate && w2.validity && !w2.validity.valid };
+        }, f3.i);
+        if (bad && !bad.native) {
+          await tap(f3.send);
+          await wait(700);
+          const r = await p.evaluate(([i, put, w2]) => {
+            const T3 = window.__t, f4 = T3.at(i), x = T3.at(w2) || T3.w;
+            if (!f4 || !T3.seen(f4)) return { gone: true };
+            const errs = T3.wrong(f4.closest("dialog,main") || f4).map(([, t2]) => t2).filter(Boolean), o2 = T3.typed.map(([q2, id, n, v, t2]) => [q2.isConnected ? q2 : id && document.getElementById(id) || n && f4.querySelector(`[name="${CSS.escape(n)}"]`), v, t2]).find(([q2, v]) => q2 && q2.value !== v && q2.value.replace(/\s/g, "").toLowerCase() !== v.replace(/\s/g, "").toLowerCase()), thanks = T3.words().find((t2) => !T3.before.has(t2) && t2.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|done|saved)\b/i.test(t2));
+            return { errs, bad: errs.length > 0 || Boolean(document.querySelector("[aria-invalid=true]")), lost: o2 ? o2[2] : null, thanks, reset: x?.isConnected && x.value !== put };
+          }, [f3.i, bad.put, bad.i]);
+          if (!r.bad && !r.gone && r.thanks) await say(1, bad, `it takes \u201C${bad.put}\u201D for an answer and says \u201C${r.thanks.slice(0, 60)}\u201D`, "Look at what was typed before thanking for it.");
+          if (r.bad) {
+            const bare3 = r.errs.find((t2) => /^(?:error[:.]?\s*)?(?:invalid|wrong|incorrect|bad|not valid|error|required field|please (?:check|try))(?:\s+(?:value|input|entry|data|format|field|entered|again))*[.!]?$/i.test(t2));
+            if (bare3) await say(2, bad, `the answer to a mistake is only \u201C${bare3}\u201D: not what is wrong, nor what is wanted`, "Say what to write, with an example: \u201CUse a full number, such as 020 7946 0123.\u201D");
+            if (r.lost) await say(1, { ...f3, name: f3.name }, `one wrong field, and what they typed in the others is thrown away (\u201C${r.lost}\u201D)`, "Keep everything they typed; mark only what is wrong.");
+          }
+        }
+      } catch (e) {
+        broke2(e);
+      }
+      if (left() < 2500) break;
+      try {
+        const f3 = await openForm(o);
+        if (!f3) continue;
+        const n = await p.evaluate((i) => {
+          const T3 = window.__t, f4 = T3.at(i), l = T3.fields(f4).filter((q2) => !/radio|checkbox|range|color/.test(q2.type) && q2.tagName !== "SELECT");
+          T3.before = new Set(T3.words());
+          if (!l.length || l.some((q2) => q2.value) || !f4.noValidate && l.some((q2) => q2.required)) return 0;
+          return l.length;
+        }, f3.i);
+        if (n) {
+          await tap(f3.send);
+          await wait(700);
+          const t2 = await p.evaluate(() => window.__t?.before ? window.__t.words().find((t3) => !window.__t.before.has(t3) && t3.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|saved|added)\b/i.test(t3) && !/\b(?:not|no|nothing|please|enter|write|choose|could)\b/i.test(t3)) : null);
+          if (t2) await say(1, { ...f3, i: f3.send, name: f3.name }, `sent with nothing in it, it says \u201C${t2.slice(0, 60)}\u201D`, "Say what is missing instead.");
+        }
+      } catch (e) {
+        broke2(e);
+      }
+      if (left() < 2500) break;
+      try {
+        const f3 = await openForm(o);
+        if (!f3) continue;
+        const q2 = await p.evaluate((i) => {
+          const T3 = window.__t, f4 = T3.at(i), hint = (q3) => `${q3.type} ${q3.name} ${q3.id} ${q3.autocomplete} ${T3.name(q3)}`, l = T3.fields(f4).filter((q3) => !/radio|checkbox|date|time|range|color|file/.test(q3.type) && q3.tagName !== "SELECT");
+          if (l.length < 2 && !/e-?mail/i.test(l[0] ? hint(l[0]) : "")) return [];
+          return l.map((q3) => {
+            const h = hint(q3), k2 = /e-?mail/i.test(h) ? "mail" : /post.?code|postal|zip|pin.?code/i.test(h) ? "post" : /tel\b|phone|mobile/i.test(h) ? "tel" : /card.?number|cc-number/i.test(h) ? "card" : null;
+            return k2 ? { ...T3.mark(q3, "field"), k: k2 } : null;
+          }).filter(Boolean);
+        }, f3.i);
+        const WAYS = { mail: [["ana@mill.org", "ana.b+news@post.mill.theatre", "ana@mill.info"]], post: [["LS6 2AB", "ls6 2ab", "LS62AB"], ["560001", "560 001"], ["10115"], ["90210"]], tel: [["020 7946 0123", "02079460123", "+44 20 7946 0123"], ["98765 43210", "9876543210", "+91 98765 43210"], ["(212) 555-0123", "2125550123"]], card: [["4242 4242 4242 4242", "4242424242424242"]] };
+        const judge2 = async (x, v) => {
+          await p.evaluate(([i, j, v2]) => {
+            const T3 = window.__t, f4 = T3.at(i), q3 = T3.at(j);
+            for (const o2 of T3.fields(f4)) if (o2 !== q3 && !/radio|checkbox|date|time|range|color|file/.test(o2.type) && o2.tagName !== "SELECT" && o2.value) T3.set(o2, "");
+            T3.set(q3, v2);
+            q3.dispatchEvent(new Event("blur"));
+            q3.dispatchEvent(new Event("focusout", { bubbles: true }));
+          }, [f3.i, x.i, v]);
+          await tap(f3.send);
+          await wait(300);
+          return p.evaluate((j) => {
+            const T3 = window.__t, q3 = T3?.at(j);
+            return !q3 || !q3.isConnected ? null : q3.matches("[aria-invalid=true]") || !q3.validity.valid;
+          }, x.i);
+        };
+        for (const x of q2) {
+          let first2 = null;
+          for (const w2 of WAYS[x.k]) {
+            const a = await judge2(x, w2[0]);
+            if (a === null) break;
+            if (a) continue;
+            first2 = w2;
+            break;
+          }
+          if (!first2) continue;
+          for (const v of first2.slice(1)) if (await judge2(x, v)) {
+            await say(1, x, `it takes \u201C${first2[0]}\u201D and refuses \u201C${v}\u201D, which is ${x.k === "mail" ? "an address too" : "the same"}`, x.k === "mail" ? "Ask only for something, an @ and a dot; endings can be long, and a plus is allowed." : "Take out spaces and make the letters large yourself before you judge it.");
+            break;
+          }
+        }
+      } catch (e) {
+        broke2(e);
+      }
+      if (left() < 2500) break;
+      try {
+        const f3 = await openForm(o);
+        if (!f3) continue;
+        const d = await p.evaluate((i) => {
+          const T3 = window.__t, f4 = T3.at(i), l = T3.fields(f4).filter((q2) => /^(?:date|datetime-local|month|time)$/.test(q2.type)), early = /\b(?:from|start|begin|collect|pick|arriv|depart|check.?in|open|out)/i, late = /\b(?:to|end|until|till|deliver|drop|return|leave|check.?out|clos|back|expir)/i, hint = (q2) => `${T3.name(q2)} ${q2.name} ${q2.id}`.replace(/[-_]/g, " "), a = l.find((q2) => early.test(hint(q2)) && !late.test(hint(q2))) || l[0], b = l.find((q2) => q2 !== a && q2.type === a?.type && late.test(hint(q2)));
+          if (!a || !b) return null;
+          T3.good(f4);
+          const base = a.type === "time" ? null : new Date(a.value || Date.now()), cut = a.type === "month" ? 7 : a.type === "date" ? 10 : 16;
+          if (a.type === "time") {
+            T3.set(a, "15:00");
+            T3.set(b, "09:00");
+          } else {
+            T3.set(a, new Date(+base + 5 * 864e5).toISOString().slice(0, cut));
+            T3.set(b, new Date(+base + 1 * 864e5).toISOString().slice(0, cut));
+          }
+          T3.n = T3.wrong(document.body).length;
+          return { ...T3.mark(b, "field"), first: T3.name(a), native: !f4.noValidate && !b.validity.valid };
+        }, f3.i);
+        if (d && !d.native) {
+          await wait(150);
+          await tap(f3.send);
+          await wait(900);
+          if (await p.evaluate(() => window.__t.wrong(document.body).length <= window.__t.n && !document.querySelector("[aria-invalid=true]"))) await say(1, d, `a date or time before \u201C${d.first}\u201D is taken without a word`, "Say that it cannot be earlier, and leave both to be corrected.");
+        }
+      } catch (e) {
+        broke2(e);
+      }
+      if (left() < 2500) break;
+      try {
+        const f3 = await openForm(o);
+        if (!f3) continue;
+        const mark = "Fresh 4711";
+        const e = await p.evaluate(([i, mark2]) => {
+          const T3 = window.__t, f4 = T3.at(i);
+          T3.other = T3.fields(f4).filter((q3) => /^(?:text|textarea|search|)$/.test(q3.type) && !/e-?mail|phone|tel\b|code|post|zip|card|date|weight|number|amount|qty|quantity|price/i.test(`${q3.name} ${q3.id} ${q3.autocomplete} ${q3.inputMode} ${T3.name(q3)}`));
+          const lines2 = T3.lines().filter(([l]) => !f4.contains(l)).map(([, t2]) => t2), had = T3.other.find((q3) => q3.value.length > 2 && lines2.some((t2) => t2 === T3.clean(q3.value) || t2.includes(T3.clean(q3.value)))), q2 = had || T3.other.find((x) => !x.value) || T3.other[0];
+          if (!q2) return null;
+          const was = T3.clean(q2.value);
+          T3.good(f4);
+          for (const m of T3.fields(f4)) if (/e-?mail/i.test(`${m.type} ${m.name} ${m.id}`)) T3.set(m, "alexandra.featherstonehaugh@northfellcommunityhospital.example");
+          T3.set(q2, mark2);
+          T3.before = new Set(T3.words());
+          return { ...T3.mark(q2, "field"), was, had: Boolean(had) };
+        }, [f3.i, mark]);
+        if (!e) continue;
+        await p.evaluate((i) => {
+          const b = window.__t.at(i);
+          b.click();
+          setTimeout(() => b.isConnected && !b.disabled && b.click(), 40);
+        }, f3.send);
+        await wait(1700);
+        const r = await p.evaluate(([mark2, was, had, i]) => {
+          const T3 = window.__t;
+          if (!T3?.before) return {};
+          const f4 = T3.at(i), l = T3.lines().filter(([x]) => !f4 || !f4.contains(x) || !T3.seen(f4)), hits = l.filter(([x, t2]) => t2.includes(mark2) && !l.some(([y, u]) => y !== x && x.contains(y) && u.includes(mark2))), said = l.map(([, t2]) => t2).filter((t2) => !T3.before.has(t2)), claim2 = said.find((t2) => /\b(?:saved|updated|changed|done)\b/i.test(t2) && t2.length < 120);
+          const twins = hits.filter(([x]) => hits.some(([y]) => y !== x && y.tagName === x.tagName && y.className === x.className && (y.parentElement === x.parentElement || y.parentElement?.className === x.parentElement?.className)));
+          const out = T3.burst().find(([, t2]) => !T3.before.has(t2));
+          return { out: out ? [T3.mark(out[0], "reading"), out[1].slice(0, 44), out[2]] : null, twice: twins.length, claim: claim2, old: had && !hits.length && l.some(([, t2]) => t2.includes(was)) };
+        }, [mark, e.was, e.had, f3.i]);
+        if (r.out) await say(2, r.out[0], `after sending, a long name or address runs ${r.out[2]}px out of its box: \u201C${r.out[1]}\u201D`, "overflow-wrap: anywhere on what repeats their words.");
+        if (r.twice > 1) await say(1, { ...f3, i: f3.send, name: f3.name }, "pressed twice in a hurry, it does the same thing twice", "Shut the button while it works, and take each sending once.");
+        if (r.claim && r.old) await say(1, { ...f3, i: f3.send, name: f3.name }, `it says \u201C${r.claim.slice(0, 50)}\u201D, and the page still shows the old words (\u201C${e.was.slice(0, 40)}\u201D)`, "Draw the page again from what was saved.");
+      } catch (e) {
+        broke2(e);
+      }
     }
-  });
-  await truth({ p, part, say, phone, tap, sel, wait });
-  await sense({ p, part, say, phone, tap, wait });
-  await chores({ p, part, say, phone, tap, wait, senses });
-  return { cols, missed };
+    await part(async () => {
+      const l = await p.evaluate(() => {
+        const T3 = window.__t;
+        return [...document.querySelectorAll("input[type=number],input[inputmode=numeric]")].filter((q2) => T3.seen(q2) && !q2.disabled && !q2.readOnly && /amount|quantit|qty|how many|number of|people|guests?|nights|tickets|seats|adults|children|pieces|items/i.test(`${T3.name(q2)} ${q2.name} ${q2.id} ${q2.getAttribute("aria-label")}`)).slice(0, 3).map((q2) => T3.mark(q2, "field"));
+      });
+      for (const x of l) {
+        const r = await p.evaluate(async (i) => {
+          const T3 = window.__t, q2 = T3.at(i);
+          T3.before = new Set(T3.words());
+          q2.focus();
+          T3.set(q2, "-3");
+          q2.blur();
+          await new Promise((r2) => setTimeout(r2, 200));
+          const own2 = q2.value;
+          let b = q2.parentElement;
+          while (b.parentElement && !T3.controls(b).some((e) => e.matches("button") && /add|book|buy|basket|cart|bag|order|continue|next|pay|reserve/i.test(T3.name(e)))) b = b.parentElement;
+          const go = T3.controls(b).find((e) => e.matches("button") && /add|book|buy|basket|cart|bag|order|continue|next|pay|reserve/i.test(T3.name(e)));
+          if (go) go.click();
+          await new Promise((r2) => setTimeout(r2, 500));
+          if (!q2.isConnected) return false;
+          const said = T3.words().find((t2) => !T3.before.has(t2) && /\b(?:at least|minimum|must|cannot|can.t|enter|choose|between|from 1|one or more|more than)\b/i.test(t2));
+          return Number(own2) < 0 && Number(q2.value) < 0 && q2.validity.valid && !q2.matches("[aria-invalid=true]") && !said;
+        }, x.i);
+        if (r) await say(1, x, "it takes a minus number: \u22123 of something", 'Set min="1", and hold to it when the figure is read.');
+      }
+    });
+    await part(async () => {
+      const c = await p.evaluate(() => {
+        const T3 = window.__t, l = [...document.querySelectorAll("main select,main input[type=radio],main input[type=checkbox]")].filter((q2) => !q2.closest("dialog,[role=search]") && (T3.seen(q2) || q2.labels?.[0] && T3.seen(q2.labels[0])));
+        T3.key = (q2) => q2.name || q2.id;
+        const names = [...new Set(l.map(T3.key).filter(Boolean))].slice(0, 6), done = [];
+        const s0 = T3.store();
+        for (const n of names) {
+          const k2 = l.filter((q3) => T3.key(q3) === n), q2 = k2[0];
+          if (q2.type === "radio") k2.filter((x) => !x.checked).pop()?.click();
+          else if (q2.type === "checkbox") q2.click();
+          else {
+            const o = [...q2.options].filter((x) => !x.selected && !x.disabled && x.value).pop();
+            if (o) T3.set(q2, o.value);
+          }
+          done.push([n, T3.val(n), T3.name(q2.closest("fieldset")?.querySelector("legend") || q2)]);
+        }
+        const f3 = l[0]?.closest("form"), b = f3 && T3.send(f3);
+        return done.length ? { done, s0, send: b ? T3.mark(b).i : null } : null;
+      });
+      if (!c) return;
+      if (c.send) await tap(c.send);
+      await wait(700);
+      const s1 = await p.evaluate(() => window.__t.store());
+      if (s1 === c.s0) return;
+      await load();
+      await p.evaluate(kit);
+      if (await p.evaluate(() => window.__t.store()) === c.s0) return;
+      const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept3 = c.done.length - lost.length;
+      for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept3 > 0) {
+        const x = await p.evaluate((n2) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`), "choice"), n);
+        await say(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
+      }
+    });
+    await truth({ p, part, say, phone, tap, sel, wait });
+  }
+  async function second() {
+    await deep({ p, part, say, phone, tap, sel, wait, inside, senses, steps, kit });
+    await sense({ p, part, say, phone, tap, wait });
+    await chores({ p, part, say, phone, tap, wait, senses });
+  }
 }
 async function atNight({ p, load, say, left }) {
   await load();
@@ -31698,7 +32380,7 @@ function parts2() {
       o.fresh = e.target === "_blank";
     }
     if (kind === "picture") Object.assign(o, { src: e.currentSrc || e.src || "", bad: e.complete && e.naturalWidth === 0 && Boolean(e.currentSrc || e.src), nw: e.naturalWidth, alt: e.getAttribute("alt"), hush: Boolean(e.closest("[aria-hidden=true]")) || e.getAttribute("role") === "presentation", lone: Boolean(e.closest("a,button")) && !text2(e.closest("a,button")) });
-    if (kind === "field" || kind === "choice" || kind === "slider") Object.assign(o, { label: clean2(e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.labels?.[0]?.innerText || e.labels?.[0]?.textContent || e.labels?.[0]?.querySelector("[aria-label],img")?.outerHTML || e.title), hint: e.placeholder || "", need: Boolean(e.required || e.ariaRequired === "true"), fill: e.autocomplete || "", id: `${e.name || ""} ${e.id || ""}` });
+    if (kind === "field" || kind === "choice" || kind === "slider") Object.assign(o, { label: clean2(e.getAttribute("aria-label") || e.getAttribute("aria-labelledby") || e.labels?.[0]?.innerText || e.labels?.[0]?.textContent || e.labels?.[0]?.querySelector("[aria-label],img")?.outerHTML || e.getAttribute("role") && e.tagName !== "INPUT" && e.innerText || e.title), hint: e.placeholder || "", need: Boolean(e.required || e.ariaRequired === "true"), fill: e.autocomplete || "", id: `${e.name || ""} ${e.id || ""}` });
     if (kind === "table") Object.assign(o, { heads: e.querySelectorAll("th,[role=columnheader]").length, rows: e.querySelectorAll("tr,[role=row]").length, layout: e.getAttribute("role") === "presentation", wide: b.right > innerWidth + 2 && !(() => {
       for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true;
       return false;
@@ -31733,7 +32415,7 @@ function parts2() {
   const h = [...document.querySelectorAll("h1")].filter(shown).length, ids2 = {};
   for (const e of document.querySelectorAll("[id]")) ids2[e.id] = (ids2[e.id] || 0) + 1;
   const bare3 = (t2) => String(t2 || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), other = [...document.querySelectorAll("a[href][aria-label],button[aria-label],[role=button][aria-label],[role=tab][aria-label]")].filter((e) => shown(e) && bare3(e.innerText).length > 2 && !bare3(e.getAttribute("aria-label")).includes(bare3(e.innerText))).map((e) => `\u201C${clean2(e.innerText).slice(0, 30)}\u201D is called \u201C${e.getAttribute("aria-label").slice(0, 40)}\u201D`);
-  const steps = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(shown).map((e) => [Number(e.tagName[1]), clean2(e.innerText)]), leap = steps.find(([n], j) => j && n > steps[j - 1][0] + 1);
+  const steps2 = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(shown).map((e) => [Number(e.tagName[1]), clean2(e.innerText)]), leap = steps2.find(([n], j) => j && n > steps2[j - 1][0] + 1);
   const drawn = [...document.querySelectorAll('svg,canvas,[style*="background-image"]')].filter((e) => shown(e) && e.getBoundingClientRect().width > 140 && e.getBoundingClientRect().height > 90).length;
   return { list: out, mouse, drawn, other: other.slice(0, 3), others: other.length, leap: leap ? `h${leap[0]} \u201C${leap[1].slice(0, 40)}\u201D` : null, routes: Boolean(window.__routes || window.onhashchange || window.onpopstate), main: Boolean(document.querySelector("main,[role=main]")), title: document.title, lang: document.documentElement.lang, view: document.querySelector("meta[name=viewport]")?.content || "", about: document.querySelector("meta[name=description]")?.content || "", icon: Boolean(document.querySelector("link[rel~=icon]")), h1: h, twice: Object.entries(ids2).filter(([, n]) => n > 1).map(([k2]) => k2).slice(0, 6), words: document.body.innerText.slice(0, 6e4), ids: Object.keys(ids2).concat([...document.querySelectorAll("a[name]")].map((a) => a.name)), tels: document.querySelectorAll('a[href^="tel:"]').length, mails: document.querySelectorAll('a[href^="mailto:"]').length, ground: (() => {
     for (const e of [document.body, document.documentElement]) {
@@ -31823,7 +32505,7 @@ function watch() {
 }
 var OPEN = ":popover-open,dialog[open],[role=dialog]:not([hidden]):not([aria-hidden=true]),[role=menu]:not([hidden]),[role=listbox]:not([hidden])";
 var quote = (s) => s ? `\u201C${s}\u201D` : "one without a name";
-async function openPage(browser, url2, size, { scheme = "light", yours }) {
+async function openPage(browser, url2, size, { scheme = "light", yours, as }) {
   const c = await browser.newContext({ ...SIZES2[size], colorScheme: scheme, reducedMotion: "reduce", bypassCSP: true, serviceWorkers: "block" }), p = await c.newPage(), said = { threw: /* @__PURE__ */ new Set(), gone: /* @__PURE__ */ new Set() };
   p.setDefaultTimeout(6e3);
   let first = true;
@@ -31850,6 +32532,12 @@ async function openPage(browser, url2, size, { scheme = "light", yours }) {
     });
     await p.evaluate(() => document.fonts?.ready.then(() => 0));
     await p.waitForTimeout(350);
+    if (as && await enter(p, as) && plain2(p.url()) !== plain2(url2)) {
+      await p.goto(url2, { waitUntil: "load", timeout: 3e4 }).catch(() => {
+      });
+      await p.waitForTimeout(350);
+      await enter(p, as);
+    }
     first = false;
     await p.route("**/*", (q2) => q2.request().method() === "GET" && !(q2.request().isNavigationRequest() && q2.request().frame() === p.mainFrame()) ? q2.continue() : q2.abort());
     return r2;
@@ -31901,10 +32589,22 @@ var hearIt = ([i, was]) => {
     return b.top > -8 && Math.min(b.bottom, b.top + 40) <= innerHeight + 140;
   }) ? "here" : "away";
 };
-async function usePage(browser, url2, size, { yours, shots, id, most = 90, seconds = 45, twin = false }) {
+var rowActs = () => {
+  const clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim(), see = (e) => e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && e.getBoundingClientRect().width > 0, m = /* @__PURE__ */ new Map();
+  for (const e of (document.querySelector("main") || document.body).querySelectorAll("tr button,tr a[href],li button,article button")) {
+    if (e.closest("nav,dialog")) continue;
+    const n = clean2(e.innerText || e.textContent || e.getAttribute("aria-label")).slice(0, 40);
+    if (!n) continue;
+    const o = m.get(n) || m.set(n, [n, 0, 0]).get(n);
+    o[1]++;
+    if (see(e)) o[2]++;
+  }
+  return [...m.values()];
+};
+async function usePage(browser, url2, size, { yours, shots, id, most = 90, seconds = 45, twin = false, as }) {
   let until = Date.now() + seconds * 1e3, late = 0;
   const spent = () => Date.now() > until && ++late;
-  const { p, c, said, load, press: press2 } = await openPage(browser, url2, size, { yours }), wrong = [], tried = {}, ok2 = {};
+  const { p, c, said, load, press: press2 } = await openPage(browser, url2, size, { yours, as }), wrong = [], tried = {}, ok2 = {};
   let n = 0;
   const phone = size === "phone";
   try {
@@ -31919,8 +32619,10 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
     });
     await p.screenshot({ path: join7(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70, fullPage: true, animations: "disabled" }).catch(() => p.screenshot({ path: join7(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70 }));
     let page = await p.evaluate(parts2);
+    const door = as ? null : await p.evaluate(gate).catch(() => null), acts = await p.evaluate(rowActs).catch(() => []);
     const at4 = (x) => p.locator(`[data-tried="${x.i}"]`).first();
-    const say = async (level, x, what, fix) => {
+    const sayOn = (p2) => async (level, x, what, fix) => {
+      const at5 = (x2) => p2.locator(`[data-tried="${x2.i}"]`).first();
       const w2 = { level, size, kind: x?.kind || "page", part: x?.name ?? "", what, fix, same: /keyboard is on it|answer the pointer/.test(what) ? what : `${level}|${x?.sig || ""}|${what}` }, twin2 = wrong.find((y) => y.same === w2.same);
       if (twin2) {
         twin2.more = (twin2.more || 0) + 1;
@@ -31928,21 +32630,21 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
       }
       wrong.push(w2);
       if (x?.i !== void 0 && n < 24 && level < 3) {
-        const f3 = `${id}-${size}-${n}.jpg`, box = await at4(x).evaluate((e) => {
+        const f3 = `${id}-${size}-${n}.jpg`, box = await at5(x).evaluate((e) => {
           e.scrollIntoView({ block: "center", behavior: "instant" });
           const b = e.getBoundingClientRect();
           return [b.left, b.top, b.width, b.height];
         }).catch(() => null);
         if (box && box[2] > 1 && box[3] > 1) {
-          const v = p.viewportSize(), m = 36, X = Math.max(0, box[0] - m), Y = Math.max(0, box[1] - m), clip = { x: X, y: Y, width: Math.max(8, Math.min(v.width - X, box[2] + 2 * m, 560)), height: Math.max(8, Math.min(v.height - Y, box[3] + 2 * m, 400)) };
-          if (await p.screenshot({ path: join7(shots, f3), type: "jpeg", quality: 80, clip }).then(() => 1, () => 0)) {
+          const v = p2.viewportSize(), m = 36, W = Math.min(v.width, Math.max(380, Math.min(box[2] + 2 * m, 560))), H2 = Math.min(v.height, Math.max(210, Math.min(box[3] + 2 * m, 400))), clip = { x: Math.max(0, Math.min(v.width - W, box[0] - Math.max(m, (W - box[2]) / 2))), y: Math.max(0, Math.min(v.height - H2, box[1] - Math.max(m, (H2 - box[3]) / 2))), width: W, height: H2 };
+          if (await p2.screenshot({ path: join7(shots, f3), type: "jpeg", quality: 80, clip }).then(() => 1, () => 0)) {
             w2.shot = f3;
             n++;
           }
         }
       }
     };
-    const good = (k2) => {
+    const say = sayOn(p), good = (k2) => {
       ok2[k2] = (ok2[k2] || 0) + 1;
     }, did = (k2) => {
       tried[k2] = (tried[k2] || 0) + 1;
@@ -31996,7 +32698,10 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
     if (!phone) {
       await p.keyboard.press("Tab");
       const clip = async (x) => {
-        const b = await at4(x).boundingBox().catch(() => null), v = p.viewportSize();
+        const b = x.kind === "choice" ? await at4(x).evaluate((e) => {
+          const l = e.labels?.[0], q2 = l && l.checkVisibility() && l.getBoundingClientRect().height < 200 ? l : e, r = q2.getBoundingClientRect();
+          return { x: r.x, y: r.y, width: r.width, height: r.height };
+        }).catch(() => null) : await at4(x).boundingBox().catch(() => null), v = p.viewportSize();
         if (!b || b.width < 2) return null;
         const X = Math.max(0, b.x - 8), Y = Math.max(0, b.y - 8);
         const w2 = Math.min(v.width - X, b.width + 16), h = Math.min(v.height - Y, b.height + 16);
@@ -32202,7 +32907,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           const f3 = [...e.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter((q2) => q2.checkVisibility()), b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]"), must = f3.filter((q2) => q2.required || q2.ariaRequired === "true");
           for (const q2 of must) if (!/checkbox|radio/.test(q2.type) && q2.tagName !== "SELECT") q2.value = "";
           const words2 = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
-          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words2, wasBad, sifts: Boolean(e.querySelector("input[type=search]") || e.closest("search,[role=search]") || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox/.test(q2.type))) };
+          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words2, wasBad, sifts: Boolean(e.querySelector("input[type=search]") || e.closest("search,[role=search]") || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox/.test(q2.type)) || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox|range|number/.test(q2.type) || /numeric|decimal/.test(q2.inputMode)) && document.querySelector("main output,main [role=status],main [aria-live]")) };
         }).catch(() => null);
         if (!r) {
           tried.form--;
@@ -32245,18 +32950,22 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
     let cols = [];
     if (!twin) {
       const by = Date.now() + seconds * 2e3, once = /* @__PURE__ */ new Set();
-      const got = await trial({ p, load, phone, press: press2, left: () => by - Date.now(), say: async (level, x, what, fix) => {
-        const k2 = `${x?.name}|${what}`;
-        if (once.has(k2) || /^it cannot be reached/.test(what) && wrong.some((w2) => w2.part === x?.name && /^it cannot be pressed/.test(w2.what))) return;
-        once.add(k2);
-        await say(level, x, what, fix);
-      } });
-      cols = got.cols;
-      late += got.missed;
+      const other = press2 ? await openPage(browser, url2, size, { yours, as }).catch(() => null) : null, run = (w2, half) => {
+        const tell = sayOn(w2.p);
+        return trial({ p: w2.p, load: w2.load, phone, press: press2, half, inside: Boolean(as), left: () => by - Date.now(), say: async (level, x, what, fix) => {
+          const k2 = `${x?.name}|${what}`;
+          if (once.has(k2) || /^it cannot be reached/.test(what) && wrong.some((w3) => w3.part === x?.name && /^it cannot be pressed/.test(w3.what))) return;
+          once.add(k2);
+          await tell(level, x, what, fix);
+        } });
+      };
+      const [a, b] = await Promise.all([run({ p, load }, other ? 1 : void 0), other && run(other, 2)]).finally(() => other?.c.close());
+      cols = a.cols;
+      late += a.missed + (b?.missed || 0);
     }
     for (const t2 of said.threw) await say(1, null, `a script fails: ${t2}`, "Open the console on this page and follow the first error.");
     for (const g of said.gone) await say(/favicon/.test(g) ? 3 : 1, null, `a file is not there: ${g}`, "Put it back or take the request out.");
-    return { size, page, cols, wrong, tried, ok: ok2, skipped: skipped + late, pressed: press2, nav: nav[0] || null, controls: all3.length };
+    return { size, page, cols, door, acts, wrong, tried, ok: ok2, skipped: skipped + late, pressed: press2, nav: nav[0] || null, controls: all3.length };
   } finally {
     await c.close();
   }
@@ -32300,11 +33009,13 @@ async function alive(url2) {
   }
   return false;
 }
-async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, mine = false, seconds, outside = true, allow = {}, limits, brief = readBrief(), log = () => {
+async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, mine = false, seconds, outside = true, allow = {}, limits, brief = readBrief(), as, log = () => {
 } } = {}) {
-  const queue = start(target), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join7(resolve8(out), "pictures");
+  let known2 = false;
+  const press2 = mine || LOCAL2.test(start(target)[0]);
+  const queue = start(target).map((url2) => ({ url: url2 })), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join7(resolve8(out), "pictures");
   mkdirSync6(shots, { recursive: true });
-  const origin = queue[0].startsWith("file:") ? null : new URL(queue[0]).origin, base = queue[0].startsWith("file:") ? dirname5(fileURLToPath3(queue[0])) : null;
+  const origin = queue[0].url.startsWith("file:") ? null : new URL(queue[0].url).origin, base = origin ? null : dirname5(fileURLToPath3(queue[0].url));
   const { chromium } = await findPlaywright(), began = Date.now();
   let browser = await chromium.launch(), fresh = null;
   const again = (was) => browser !== was && browser.isConnected() ? browser : fresh ??= was.close().catch(() => {
@@ -32317,14 +33028,14 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     while (queue.length) {
       const pair = [];
       while (queue.length && pair.length < 2) {
-        const url2 = queue.shift(), k2 = plain2(url2);
+        const { url: url2, as: way } = queue.shift(), k2 = plain2(url2) + (way ? " in" : "");
         if (seen.has(k2)) continue;
         seen.add(k2);
         if (sites.length >= limit) {
           left.push(name(url2));
           continue;
         }
-        const road = k2.split("?")[0], s = { id: `p${sites.length + 1}`, url: url2, name: name(url2), sizes: [], wrong: [], twin: sites.some((q2) => plain2(q2.url).split("?")[0] === road) };
+        const road = k2.split("?")[0], s = { id: `p${sites.length + 1}`, url: url2, as: way || known2 && as, name: `${name(url2)}${way ? " (signed in)" : ""}`, sizes: [], wrong: [], twin: !way && sites.some((q2) => plain2(q2.url).split("?")[0] === road) };
         if (s.twin && sites.filter((q2) => plain2(q2.url).split("?")[0] === road).length > 1) {
           same.add(name(url2));
           continue;
@@ -32338,13 +33049,13 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     async function one(site) {
       const { url: url2, id } = site;
       let sizes;
-      const both = (b) => Promise.all(Object.keys(SIZES2).map((s) => usePage(b, url2, s, { yours: mine, shots, id, seconds, twin: site.twin }))), fell = (e) => /has been closed|crashed/i.test(e.message), first = browser;
+      const how = { yours: mine, shots, id, seconds, twin: site.twin, as: site.as }, both = (b) => Promise.all(Object.keys(SIZES2).map((s) => usePage(b, url2, s, how))), fell = (e) => /has been closed|crashed/i.test(e.message), first = browser;
       try {
         sizes = await both(first).catch(async (e) => {
           if (!fell(e)) throw e;
           await again(first);
           const out2 = [];
-          for (const s of Object.keys(SIZES2)) out2.push(await usePage(browser, url2, s, { yours: mine, shots, id, seconds, twin: site.twin }));
+          for (const s of Object.keys(SIZES2)) out2.push(await usePage(browser, url2, s, how));
           return out2;
         });
       } catch (e) {
@@ -32355,10 +33066,10 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
         site.wrong = [{ level: 1, kind: "page", part: name(url2), what: `the page does not open: ${e.message.split("\n")[0].slice(0, 120)}`, fix: "Mend the page or the link to it.", sizes: ["desktop", "phone"] }];
         return;
       }
-      const [d, m] = sizes, night0 = [], dark = await openPage(browser, url2, "desktop", { scheme: "dark", yours: mine }).then(async ({ p, c, load, press: press2 }) => {
+      const [d, m] = sizes, night0 = [], dark = await openPage(browser, url2, "desktop", { scheme: "dark", yours: mine, as: site.as }).then(async ({ p, c, load, press: press3 }) => {
         const g2 = (await p.evaluate(parts2)).ground, own2 = g2 !== d.page.ground;
         if (own2) await p.screenshot({ path: join7(shots, `${id}-dark.jpg`), type: "jpeg", quality: 70 });
-        if (own2 && press2 && !site.twin) {
+        if (own2 && press3 && !site.twin) {
           const by2 = Date.now() + 25e3;
           await atNight({ p, load, left: () => by2 - Date.now(), say: async (level, x, what, fix) => {
             const f3 = `${id}-dark-${night0.length}.jpg`;
@@ -32371,16 +33082,22 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
         await c.close();
         return own2;
       }, () => false);
-      const [eyes, night, tough] = await Promise.all([look(url2, { allow }), dark ? look(url2, { allow, scheme: "dark" }).catch(() => null) : null, stress(url2).catch(() => [])]);
+      if (d.door && press2 && (as || d.door.told)) {
+        queue.unshift({ url: url2, as: as || d.door.told });
+        if (as) known2 = true;
+      }
+      const [eyes, night, tough] = site.as ? [{ findings: [], faults: [] }, null, []] : await Promise.all([look(url2, { allow }), dark ? look(url2, { allow, scheme: "dark" }).catch(() => null) : null, stress(url2).catch(() => [])]);
       for (const x of d.cols) {
         const y = m.cols.find((q2) => q2.k === x.k);
         if (x.shown && y && !y.shown && x.name) night0.push({ level: 2, kind: "table", part: x.name, what: "on the phone this column is gone, and what it says is nowhere else in the row", fix: "Give each row a second line, or let the table scroll sideways inside its own box.", sizes: ["phone"] });
       }
+      const gone = d.acts.filter(([n, , on]) => on && !m.acts.some(([k2, , z]) => k2 === n && z));
+      if (gone.length && !m.page.list.some((x) => x.shown && gone.some(([n]) => x.name.startsWith(n)))) night0.push({ level: 1, kind: "button", part: gone[0][0], what: `on the phone it is not there${gone.length > 1 ? `, nor \u201C${gone[1][0]}\u201D` : ""}: what can be done with a row on a computer cannot be done there`, fix: "Show the buttons of a row on the phone too, under it or in a menu.", sizes: ["phone"] });
       Object.assign(site, { sizes, dark, more: night0, eyes, night, tough, v: verdict(eyes.findings, limits) });
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
         const same2 = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath3(f3.split("?")[0]).startsWith(base);
-        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync14(fileURLToPath3(f3.split("?")[0])) && statSync2(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push(f3);
+        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync14(fileURLToPath3(f3.split("?")[0])) && statSync2(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push({ url: f3 });
       }
     }
   } finally {
@@ -32466,7 +33183,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       all3.push({ rule: f3.id, when, level: 1, kind: "reading", part: "", what: `${RULE[f3.id].tell.replace(/\.$/, "")}${when}${f3.sample ? ` (${String(f3.sample).slice(0, 110)})` : ""}`, fix: RULE[f3.id].fix, sizes: [f3.view === "source" ? "in the code" : f3.view || "desktop"] });
     }
     for (const f3 of new Set((s.eyes.faults || []).map((q2) => q2.replace(/ \[(?:phone|desktop)\]$/, "")))) if (!/links? go(?:es)? nowhere|image did not load|script threw/.test(f3)) all3.push({ level: 2, kind: "finish", part: "", what: f3, fix: "Look at it, then fix it or know why it stays.", sizes: ["desktop", "phone"] });
-    const first = s.twin && live.find((q2) => q2 !== s && q2.url.split(/[?#]/)[0] === s.url.split(/[?#]/)[0]);
+    const first = (s.twin || s.as) && live.find((q2) => q2 !== s && q2.url.split(/[?#]/)[0] === s.url.split(/[?#]/)[0]);
     s.wrong = all3.filter((w2) => !first || !first.wrong.some((q2) => q2.kind === w2.kind && q2.what.replace(/[“\d].*/, "") === w2.what.replace(/[“\d].*/, ""))).sort((a, b) => a.level - b.level);
   }
   const every_ = [];
@@ -32492,7 +33209,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   }
   if (live.length > 1) {
     const titles = {};
-    for (const s of live) if (!titles[s.sizes[0].page.title]?.includes(s.name)) (titles[s.sizes[0].page.title] ||= []).push(s.name);
+    for (const s of live) if (!s.as && !titles[s.sizes[0].page.title]?.includes(s.name)) (titles[s.sizes[0].page.title] ||= []).push(s.name);
     for (const [t3, l] of Object.entries(titles)) if (l.length > 1 && t3) add(2, `${l.length} pages have the same title, \u201C${t3.slice(0, 50)}\u201D: ${l.slice(0, 4).join(", ")}`, "Name each page for what is on it.");
     const navs = live.map((s) => [s.name, s.sizes[0].nav?.links.join(" \xB7 ") || ""]), common = navs.map(([, v]) => v).sort((a, b) => navs.filter(([, v]) => v === b).length - navs.filter(([, v]) => v === a).length)[0], odd = navs.filter(([, v]) => v !== common);
     if (common && odd.length) add(2, `the navigation is not the same on every page: ${odd.slice(0, 4).map(([n, v]) => `${n} has ${v ? `\u201C${v.slice(0, 70)}\u201D` : "none"}`).join("; ")}`, `Use one navigation everywhere. Most pages have: ${common.slice(0, 90)}.`);
@@ -32758,8 +33475,8 @@ var project = {
     const { brief, notes: notes2 } = saveBrief(parseAnswers(answers)), left = missing(brief);
     return [briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : "Kept. Next: research, then antislop_direct."].join("\n\n");
   },
-  async checkup({ target, pages, mine }) {
-    const c = readConfig(), r = await checkup(target, { pages, mine, allow: c.allow, limits: c.limit }), dir = resolve9(".antislop/checkup/pictures"), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f3) => existsSync17(join10(dir, f3)) && statSync3(join10(dir, f3)).size < 9e5);
+  async checkup({ target, pages, mine, as }) {
+    const c = readConfig(), r = await checkup(target, { pages, mine, as, allow: c.allow, limits: c.limit }), dir = resolve9(".antislop/checkup/pictures"), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f3) => existsSync17(join10(dir, f3)) && statSync3(join10(dir, f3)).size < 9e5);
     return { content: [...pics.slice(0, 4).map((f3) => ({ type: "image", data: readFileSync16(join10(dir, f3)).toString("base64"), mimeType: "image/jpeg" })), { type: "text", text: checkupText(r) }] };
   },
   researchBrief: () => researchBrief(readResearch()),

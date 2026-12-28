@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Load | Hexley Freight Office</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/shipment.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6h24v16H2z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M8 10v8M14 10v8M20 10v8" stroke="#f2b33d" stroke-width="2.5"/></svg>
+        Hexley Freight Office
+      </a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Today</a></li>
+          <li><a href="shipments.html" aria-current="true">Loads</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <aside class="sample" aria-label="About this data"><p>Sample data. The loads, people and addresses are invented, and the date is set to 17 September 2026.</p></aside>
+  <noscript><p>This page needs JavaScript to show the loads.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <div id="missing" hidden>
+      <h1>We cannot find that load</h1>
+      <p>There is no load with the reference <strong id="missing-ref"></strong>. <a href="shipments.html">Go back to all loads</a></p>
+    </div>
+
+    <div id="shipment" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol><li><a href="shipments.html">Loads</a></li><li aria-current="page" id="crumb"></li></ol>
+      </nav>
+
+      <section class="panel shipment-head" aria-labelledby="title">
+        <div class="head-top">
+          <div>
+            <div class="head-title"><h1 id="title"></h1><span id="badge"></span></div>
+            <p class="head-for" id="for"></p>
+            <p class="head-why" id="why"></p>
+          </div>
+          <div class="actions">
+            <button type="button" class="button primary" id="edit">Edit load</button>
+            <div class="more">
+              <button type="button" class="button" id="more" aria-expanded="false" aria-controls="more-menu">More actions</button>
+              <ul class="more-menu" id="more-menu" hidden>
+                <li><button type="button" id="print">Print the delivery note</button></li>
+                <li><button type="button" id="delivered">Mark as delivered</button></li>
+                <li><button type="button" id="hold">Put on hold</button></li>
+                <li><a id="email" href="#">Email the consignee</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <dl class="head-facts">
+          <div><dt>Tracking number</dt><dd><span id="tracking"></span><button type="button" class="button copy" id="copy" aria-label="Copy tracking number">Copy</button></dd></div>
+          <div><dt>Due</dt><dd id="due"></dd></div>
+          <div><dt>Driver</dt><dd id="driver"></dd></div>
+          <div><dt>Load</dt><dd id="weight"></dd></div>
+        </dl>
+      </section>
+
+      <div class="columns">
+        <div class="panel tab-panel">
+          <div class="tabs" role="tablist" aria-label="Load details">
+            <button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="true">Summary</button>
+            <button type="button" role="tab" id="tab-goods" aria-controls="panel-goods" aria-selected="false" tabindex="-1">Goods</button>
+            <button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+            <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">Notes</button>
+            <button type="button" role="tab" id="tab-papers" aria-controls="panel-papers" aria-selected="false" tabindex="-1">Papers</button>
+          </div>
+          <div role="tabpanel" id="panel-summary" aria-labelledby="tab-summary" tabindex="0">
+            <dl class="facts two">
+              <div><dt>Collection</dt><dd id="collect"></dd></div>
+              <div><dt>Delivery</dt><dd id="deliver"></dd></div>
+              <div><dt>Time slot</dt><dd id="slot"></dd></div>
+              <div><dt>Loading bay</dt><dd id="bay"></dd></div>
+              <div class="wide"><dt>Instructions for the driver</dt><dd id="instructions"></dd></div>
+            </dl>
+          </div>
+          <div role="tabpanel" id="panel-goods" aria-labelledby="tab-goods" tabindex="0" hidden>
+            <table class="goods">
+              <thead><tr><th scope="col">Goods</th><th scope="col" class="num">Pallets</th><th scope="col" class="num">Weight (kg)</th></tr></thead>
+              <tbody id="goods-rows"></tbody>
+              <tfoot><tr><th scope="row">Total</th><td class="num" id="goods-pallets"></td><td class="num" id="goods-weight"></td></tr></tfoot>
+            </table>
+          </div>
+          <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0" hidden>
+            <ol class="history" id="history"></ol>
+          </div>
+          <div role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" tabindex="0" hidden>
+            <ul class="notes" id="notes"></ul>
+            <p class="quiet" id="no-notes" hidden>No notes on this load yet.</p>
+            <form class="note-form" id="note-form" novalidate>
+              <div class="field">
+                <label for="note-text">New note</label>
+                <textarea id="note-text" aria-describedby="note-text-error" required></textarea>
+                <p class="error" id="note-text-error" hidden></p>
+              </div>
+              <button type="submit" class="button" id="note-add">Add note</button>
+            </form>
+          </div>
+          <div role="tabpanel" id="panel-papers" aria-labelledby="tab-papers" tabindex="0" hidden>
+            <ul class="papers" id="papers"></ul>
+          </div>
+        </div>
+
+        <section class="panel contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Who receives it</h2>
+          <dl class="facts">
+            <div><dt>Name</dt><dd id="contact-name"></dd></div>
+            <div><dt>Email</dt><dd id="contact-email"></dd></div>
+            <div><dt>Phone</dt><dd id="contact-phone"></dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <h2 id="edit-title">Edit load</h2>
+      <p class="quiet">Email, driver and instructions can be left empty.</p>
+      <div class="fields">
+          <div class="field">
+            <label for="edit-consignee">Consignee</label>
+            <input type="text" id="edit-consignee" name="edit-consignee" aria-describedby="edit-consignee-error" autocomplete="off" required autofocus>
+            <p class="error" id="edit-consignee-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="edit-email">Contact email</label>
+            <input type="email" id="edit-email" name="edit-email" aria-describedby="edit-email-error" autocomplete="off">
+            <p class="error" id="edit-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="edit-collect">Collection date</label>
+            <input type="date" id="edit-collect" name="edit-collect" aria-describedby="edit-collect-error" required>
+            <p class="error" id="edit-collect-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="edit-deliver">Delivery date</label>
+            <input type="date" id="edit-deliver" name="edit-deliver" aria-describedby="edit-deliver-error" required>
+            <p class="error" id="edit-deliver-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="edit-window">Time slot</label>
+            <select id="edit-window" name="edit-window" aria-describedby="edit-window-error"></select>
+            <p class="error" id="edit-window-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="edit-bay">Loading bay</label>
+            <select id="edit-bay" name="edit-bay" aria-describedby="edit-bay-error"></select>
+            <p class="error" id="edit-bay-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="edit-weight">Weight in kg</label>
+            <input type="number" id="edit-weight" name="edit-weight" aria-describedby="edit-weight-error" min="1" max="26000" inputmode="numeric" required>
+            <p class="error" id="edit-weight-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="edit-pallets">Pallets</label>
+            <input type="number" id="edit-pallets" name="edit-pallets" aria-describedby="edit-pallets-error" min="1" max="26" inputmode="numeric" required>
+            <p class="error" id="edit-pallets-error" hidden></p>
+          </div>
+          <div class="field wide">
+            <label for="edit-driver">Driver</label>
+            <select id="edit-driver" name="edit-driver" aria-describedby="edit-driver-error"><option value="">None yet</option></select>
+            <p class="error" id="edit-driver-error" hidden></p>
+          </div>
+          <div class="field wide">
+            <label for="edit-instructions">Instructions for the driver</label>
+            <textarea id="edit-instructions" name="edit-instructions" aria-describedby="edit-instructions-error"></textarea>
+            <p class="error" id="edit-instructions-error" hidden></p>
+          </div>
+      </div>
+      <div class="row">
+        <button type="submit" class="button primary">Save changes</button>
+        <button type="button" class="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="messages" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shipment.js"></script>
+</body>
+</html>

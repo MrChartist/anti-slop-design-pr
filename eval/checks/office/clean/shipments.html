@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loads | Hexley Freight Office</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/shipments.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 6h24v16H2z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M8 10v8M14 10v8M20 10v8" stroke="#f2b33d" stroke-width="2.5"/></svg>
+        Hexley Freight Office
+      </a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Today</a></li>
+          <li><a href="shipments.html" aria-current="page">Loads</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <aside class="sample" aria-label="About this data"><p>Sample data. The loads, people and addresses are invented, and the date is set to 17 September 2026.</p></aside>
+  <noscript><p>This page needs JavaScript to show the loads.</p></noscript>
+
+  <main id="main" tabindex="-1">
+    <div class="page-head">
+      <div>
+        <h1>Loads</h1>
+        <p>Everything booked through Hexley for delivery since 10 September 2026.</p>
+      </div>
+      <div class="row">
+        <button type="button" class="button" id="export">Export to CSV</button>
+        <button type="button" class="button primary book-top" data-book>Book a load</button>
+      </div>
+    </div>
+
+    <form class="filters" id="filters" role="search" aria-label="Loads">
+      <div class="field search-field">
+        <label for="search">Search by reference, consignee, town or driver</label>
+        <input type="search" id="search" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status">
+          <option value="">Any status</option>
+          <option value="booked">Booked</option>
+          <option value="road">On the road</option>
+          <option value="late">Late</option>
+          <option value="hold">On hold</option>
+          <option value="delivered">Delivered</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="due">Due</label>
+        <select id="due">
+          <option value="">Any day</option>
+          <option value="today">Today</option>
+          <option value="later">After today</option>
+          <option value="past">Before today</option>
+        </select>
+      </div>
+      <div class="field sort-field">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="deliver-up">Due, soonest first</option>
+          <option value="deliver-down">Due, latest first</option>
+          <option value="weight-down">Heaviest first</option>
+          <option value="weight-up">Lightest first</option>
+          <option value="consignee-up">Consignee, A to Z</option>
+          <option value="consignee-down">Consignee, Z to A</option>
+          <option value="ref-up">Reference, lowest first</option>
+          <option value="ref-down">Reference, highest first</option>
+          <option value="status-up">Status, A to Z</option>
+          <option value="status-down">Status, Z to A</option>
+        </select>
+      </div>
+      <button type="button" class="button" id="clear">Clear filters</button>
+    </form>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title" tabindex="-1">All matching loads</h2>
+        <p id="count" role="status"></p>
+      </div>
+      <div id="table-box">
+        <table class="stack loads" role="table" aria-labelledby="list-title">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader"><button type="button" class="sorter" data-sort="ref">Reference</button></th>
+              <th scope="col" role="columnheader"><button type="button" class="sorter" data-sort="consignee">Consignee</button></th>
+              <th scope="col" role="columnheader"><button type="button" class="sorter" data-sort="deliver">Due</button></th>
+              <th scope="col" role="columnheader" class="cell-weight"><button type="button" class="sorter" data-sort="weight">Weight</button></th>
+              <th scope="col" role="columnheader"><button type="button" class="sorter" data-sort="status">Status</button></th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup" id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <h3>No loads match</h3>
+        <p>Try fewer words, or clear the filters to see every load.</p>
+        <button type="button" class="button" id="clear-empty">Clear filters</button>
+      </div>
+      <nav class="pager" id="pager" aria-label="Pages">
+        <button type="button" class="button" id="previous">Previous</button>
+        <span id="page-number"></span>
+        <button type="button" class="button" id="next">Next</button>
+      </nav>
+    </section>
+  </main>
+
+  <div class="book-bar"><button type="button" class="button primary" data-book>Book a load</button></div>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <form id="booking-form" novalidate>
+      <h2 id="booking-title">Book a load</h2>
+      <p class="quiet">All four are needed. You can add the driver and goods later.</p>
+      <div class="fields">
+          <div class="field">
+            <label for="book-consignee">Consignee</label>
+            <input type="text" id="book-consignee" name="book-consignee" aria-describedby="book-consignee-error" autocomplete="off" required autofocus>
+            <p class="error" id="book-consignee-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="book-town">Town</label>
+            <input type="text" id="book-town" name="book-town" aria-describedby="book-town-error" autocomplete="off" required>
+            <p class="error" id="book-town-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="book-date">Delivery date</label>
+            <input type="date" id="book-date" name="book-date" aria-describedby="book-date-error" min="2026-09-17" required>
+            <p class="error" id="book-date-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="book-weight">Weight in kg</label>
+            <input type="number" id="book-weight" name="book-weight" aria-describedby="book-weight-error" min="1" max="26000" inputmode="numeric" required>
+            <p class="error" id="book-weight-error" hidden></p>
+          </div>
+      </div>
+      <div class="row">
+        <button type="submit" class="button primary">Book it</button>
+        <button type="button" class="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="messages" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shipments.js"></script>
+</body>
+</html>

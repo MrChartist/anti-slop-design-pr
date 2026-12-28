@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People and treatments | Molar &amp; Murmur</title>
+<meta name="description" content="All 14 dental and hearing treatments with prices and length, a price table to compare, and the five people who do them.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#271822" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/treatments.css">
+<script src="js/start.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/treatments.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="20" fill="#3a1730" stroke="#cdb9c6" stroke-width="1.5"/><g fill="#fff"><path d="M12 5h7v9a3.5 3.5 0 0 1-7 0zM21 3h7v15a3.5 3.5 0 0 1-7 0zM39 3h7v11a3.5 3.5 0 0 1-7 0zM48 6h6v6a3 3 0 0 1-6 0zM12 39h7v-7a3.5 3.5 0 0 0-7 0zM21 41h7V27a3.5 3.5 0 0 0-7 0zM39 41h7V25a3.5 3.5 0 0 0-7 0zM48 38h6v-9a3 3 0 0 0-6 0zM30 41h7v-9a3.5 3.5 0 0 0-7 0z"/></g><path d="M30 3h7v19a3.5 3.5 0 0 1-7 0z" fill="#ffc94d"/></svg><span>Molar &amp; Murmur</span></a>
+    <button type="button" class="btn line small menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="treatments.html" aria-current="page">People &amp; treatments</a></li>
+        <li><a href="appointment.html">Book a visit</a></li>
+        <li><a href="costs.html">Costs</a></li>
+        <li><a href="visits.html">Your visits</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="band">
+  <div class="wrap">
+    <h1>People and treatments</h1>
+    <p class="lead">Fourteen things we do, what each costs, and who does it. If yours is not here, ring us and we will tell you who does.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <h2>Find a treatment</h2>
+    <noscript><div class="wrap"><p>This part of the page needs JavaScript. You can also ring us on 01632 960 114.</p></div></noscript>
+    <form id="tools" role="search">
+      <div class="tools">
+        <div class="field"><label for="search">Search</label><input type="search" id="search" placeholder="For example wax or crown" autocomplete="off"></div>
+        <div class="field"><label for="who">Done by</label><select id="who"><option value="all">Anyone</option></select></div>
+        <div class="field"><label for="sort">Order</label><select id="sort"><option value="name">Name, A to Z</option><option value="cheap">Price, lowest first</option><option value="dear">Price, highest first</option><option value="short">Shortest visit first</option></select></div>
+      </div>
+      <div class="chips" role="group" aria-label="Teeth or ears">
+        <button type="button" class="chip" data-area="all" aria-pressed="true">Teeth and ears</button>
+        <button type="button" class="chip" data-area="teeth" aria-pressed="false">Only teeth</button>
+        <button type="button" class="chip" data-area="ears" aria-pressed="false">Only ears</button>
+      </div>
+    </form>
+    <div class="found"><p id="found" role="status"></p><button type="button" class="textbtn" id="clear" hidden>Clear search and filters</button></div>
+    <ul class="list" id="list"></ul>
+    <p class="none" id="none" hidden>Nothing fits. Try fewer words, or clear the filters.</p>
+  </div>
+</section>
+<section class="prices" id="price-table">
+  <div class="wrap">
+    <h2>Prices side by side</h2>
+    <p>House members pay £9 a month and get 10% off everything. Children up to 16 pay 60% of the full price.</p>
+    <p class="slide">Slide the table sideways to see every price.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Price table">
+      <table>
+        <caption>One treatment each, in pounds, all visits included</caption>
+        <thead><tr><th scope="col">Treatment</th><th scope="col">Visit</th><th scope="col">Full price</th><th scope="col">House member</th><th scope="col">Child up to 16</th></tr></thead>
+        <tbody id="prices"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>The people</h2>
+    <ul class="people">
+      <li class="person" id="imke">
+        <img src="img/imke.svg" width="240" height="280" alt="Drawing of Dr Imke Vossberg">
+        <div>
+          <h3>Dr Imke Vossberg</h3>
+          <p class="role">Dentist: root canals, crowns, implants</p>
+          <p>Hums while she works. Twenty-two years of root canals, and still explains each one as if it were the first.</p>
+          <p class="muted">Here on Mondays, Tuesdays and Thursdays.</p>
+          <a class="btn line small" href="appointment.html?person=imke">Book with Imke</a>
+        </div>
+      </li>
+      <li class="person" id="tobiah">
+        <img src="img/tobiah.svg" width="240" height="280" alt="Drawing of Dr Tobiah Quill">
+        <div>
+          <h3>Dr Tobiah Quill</h3>
+          <p class="role">Dentist: children and fillings</p>
+          <p>Keeps a drawer of dinosaurs. Good with people who have not dared to come for ten years.</p>
+          <p class="muted">Here on Tuesdays, Wednesdays, Fridays and Saturdays.</p>
+          <a class="btn line small" href="appointment.html?person=tobiah">Book with Tobiah</a>
+        </div>
+      </li>
+      <li class="person" id="ansa">
+        <img src="img/ansa.svg" width="240" height="280" alt="Drawing of Ansa Lindqvarn">
+        <div>
+          <h3>Ansa Lindqvarn</h3>
+          <p class="role">Hygienist</p>
+          <p>Shows you where your brush never goes. Speaks Swedish and sign language.</p>
+          <p class="muted">Here on weekdays.</p>
+          <a class="btn line small" href="appointment.html?person=ansa">Book with Ansa</a>
+        </div>
+      </li>
+      <li class="person" id="perpetua">
+        <img src="img/perpetua.svg" width="240" height="280" alt="Drawing of Perpetua Okello-Bray">
+        <div>
+          <h3>Perpetua Okello-Bray</h3>
+          <p class="role">Audiologist</p>
+          <p>Played the trombone until her own ears rang. Runs our tinnitus talks.</p>
+          <p class="muted">Here on Mondays, Wednesdays and Thursdays.</p>
+          <a class="btn line small" href="appointment.html?person=perpetua">Book with Perpetua</a>
+        </div>
+      </li>
+      <li class="person" id="rafe">
+        <img src="img/rafe.svg" width="240" height="280" alt="Drawing of Rafe Dunmorrow">
+        <div>
+          <h3>Rafe Dunmorrow</h3>
+          <p class="role">Hearing aid specialist</p>
+          <p>Repaired radios before he repaired hearing aids. Wears two himself.</p>
+          <p class="muted">Here on Tuesdays, Thursdays, Fridays and Saturdays.</p>
+          <a class="btn line small" href="appointment.html?person=rafe">Book with Rafe</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Molar &amp; Murmur</h2>
+      <p>4 Tanner’s Steps, Quillmere</p>
+      <p><a href="tel:+441632960114">01632 960 114</a></p>
+      <p><a href="mailto:desk@molarmurmur.example">desk@molarmurmur.example</a></p>
+    </div>
+    <div>
+      <h2>Go to</h2>
+      <ul>
+        <li><a href="index.html#find">Opening hours and map</a></li>
+        <li><a href="treatments.html#price-table">Price table</a></li>
+        <li><a href="visits.html">Change or cancel a visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About this site</h2>
+      <p>The clinic, its people and its prices are invented for practice. Nothing you type is sent anywhere; it stays in this browser.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

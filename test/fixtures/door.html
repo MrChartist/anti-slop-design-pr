@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Your lessons</title><meta name="viewport" content="width=device-width">
+<style>body{font:16px/1.5 system-ui;margin:0;padding:24px;color:#222;background:#fff}input,button{font:inherit;min-height:44px}[hidden]{display:none}</style></head>
+<body><main><h1>Your lessons</h1><form id="door"><p id="told">To try it out, sign in with the e-mail rider@example.org and the password hay-loft-7.</p><p><label for="mail">E-mail</label> <input id="mail" type="email" autocomplete="username"></p><p><label for="pass">Password</label> <input id="pass" type="password" autocomplete="current-password"></p><p id="no" role="alert"></p><button>Sign in</button></form><div id="in" hidden><p>Bramble, 4 May at 09:00.</p></div></main>
+<script>
+const $ = (i) => document.getElementById(i); if (location.search.includes('silent')) $('told').textContent = 'Sign in to see your lessons.';
+$('door').onsubmit = (e) => { e.preventDefault(); if ($('mail').value === 'rider@example.org' && $('pass').value === 'hay-loft-7') { $('door').hidden = true; $('in').hidden = false; } else $('no').textContent = 'That e-mail and password do not belong together.'; };
+</script></body></html>

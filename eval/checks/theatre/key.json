@@ -1,0 +1,362 @@
+[
+ {
+  "n": 1,
+  "page": "all pages",
+  "size": "phone",
+  "kind": "phone navigation",
+  "where": "#nav li:last-child",
+  "what": "The opened phone menu is cut off after four entries, so \"Visit us\" is missing.",
+  "notice": "Open the menu on a phone and look for the page with the address and hours: it is not there, while the desktop menu has it."
+ },
+ {
+  "n": 2,
+  "page": "all pages",
+  "size": "phone",
+  "kind": "screen reader",
+  "where": "#main",
+  "what": "After the phone menu has been opened and closed again, the whole page content stays hidden from screen readers.",
+  "notice": "With a screen reader on, open and close the menu: afterwards swiping goes from the menu button to nothing, the page is silent (aria-hidden=\"true\" is still on the main area and footer)."
+ },
+ {
+  "n": 3,
+  "page": "index.html",
+  "size": "phone",
+  "kind": "phone layout",
+  "where": "#filters",
+  "what": "The filter panel stays stuck under the header while scrolling and covers about half of the phone screen, so the list can only be read through a narrow slot.",
+  "notice": "Scroll down the programme on a phone: the month and kind buttons never leave and only half the screen shows shows."
+ },
+ {
+  "n": 4,
+  "page": "index.html",
+  "size": "both",
+  "kind": "keyboard",
+  "where": ".chip",
+  "what": "The filter buttons show no sign of keyboard focus.",
+  "notice": "Go through the page with the Tab key: the frame vanishes when you reach the filters, for ten presses you do not know where you are."
+ },
+ {
+  "n": 5,
+  "page": "index.html",
+  "size": "both",
+  "kind": "machine-made look and copy",
+  "where": ".why",
+  "what": "A block \"Why choose Tallow House?\" with three identical cards, emoji on gradient tiles and empty phrases tells the visitor nothing and looks generated.",
+  "notice": "Read it: \"immersive experiences\", \"vibrant community\", \"timeless magic\" could stand on any website, and it matches nothing else on the page."
+ },
+ {
+  "n": 6,
+  "page": "index.html",
+  "size": "both",
+  "kind": "filter",
+  "where": ".chip[data-month=\"march\"]",
+  "what": "Shows that run over several months are found only under their first month: The Salt Ledger and Wet Paint are missing in March, Wet Paint also in April.",
+  "notice": "Press \"March\": The Salt Ledger, which plays until 6 March according to its own date, is not listed."
+ },
+ {
+  "n": 7,
+  "page": "index.html",
+  "size": "both",
+  "kind": "wrong state",
+  "where": "#clear",
+  "what": "\"Show everything again\" brings back all shows, but the filter buttons still show the old choice as pressed.",
+  "notice": "Press March and Play, then \"Show everything again\": all nine shows are there, yet March and Play stay dark."
+ },
+ {
+  "n": 8,
+  "page": "index.html",
+  "size": "both",
+  "kind": "picture",
+  "where": ".show:nth-child(3) .show-pic",
+  "what": "The picture of Tidal Brass is a tiny file blown up; it is blurred and blocky among sharp ones.",
+  "notice": "Look down the list: the third picture is out of focus."
+ },
+ {
+  "n": 9,
+  "page": "index.html",
+  "size": "both",
+  "kind": "after pressing",
+  "where": ".more-text",
+  "what": "\"More about it\" opens a text that is cut off in the middle, with no way to see the rest.",
+  "notice": "Open one of the texts: it stops in mid-sentence and the running time below it is missing."
+ },
+ {
+  "n": 10,
+  "page": "play.html",
+  "size": "phone",
+  "kind": "phone layout",
+  "where": ".table-box .dates",
+  "what": "The table of dates is wider than the phone and simply cut off, so the seats column and the Book buttons cannot be reached.",
+  "notice": "Look at the dates on a phone: the right part of the table is missing and neither the page nor the table can be moved sideways."
+ },
+ {
+  "n": 11,
+  "page": "play.html",
+  "size": "phone",
+  "kind": "phone layout",
+  "where": ".foot-last",
+  "what": "The fixed booking bar at the bottom of the phone screen covers the last lines of the footer, even when scrolled to the very end.",
+  "notice": "Scroll to the end of the page on a phone: the last sentence of the footer lies under the bar and cannot be brought out."
+ },
+ {
+  "n": 12,
+  "page": "play.html",
+  "size": "both",
+  "kind": "keyboard",
+  "where": ".actor-head",
+  "what": "The cast entries open only with the mouse or a finger; the keyboard skips them and a screen reader does not call them buttons.",
+  "notice": "Press Tab from the pictures onwards: focus jumps over the whole cast to the footer."
+ },
+ {
+  "n": 13,
+  "page": "play.html",
+  "size": "both",
+  "kind": "wrong link",
+  "where": ".dates tbody tr:nth-child(4) a",
+  "what": "The Book button beside Saturday 20 February leads to the booking page with Friday 19 February chosen.",
+  "notice": "Press Book in the row for 20 February and compare the date on the next page."
+ },
+ {
+  "n": 14,
+  "page": "play.html",
+  "size": "desktop",
+  "kind": "legibility",
+  "where": ".play-text",
+  "what": "At desktop size the white opening text lies on top of the bright picture; parts of it, such as the author line and the button \"See all dates\", vanish in the white salt.",
+  "notice": "Open the play page on a computer: the first paragraph is hard or impossible to read."
+ },
+ {
+  "n": 15,
+  "page": "play.html",
+  "size": "both",
+  "kind": "after pressing",
+  "where": "#viewer-cap",
+  "what": "In the large picture view the caption stays the same when going to the next or previous picture, so it describes the wrong picture.",
+  "notice": "Open the first picture and press Next: the old man at the door is captioned as the clerk at her desk."
+ },
+ {
+  "n": 16,
+  "page": "play.html",
+  "size": "both",
+  "kind": "large text",
+  "where": ".fact",
+  "what": "With text enlarged to 200% the key facts (dates, length, age, price) are cut off because their boxes keep a fixed height.",
+  "notice": "Set the browser text size to double: the first line of each fact is sliced and the second line is missing."
+ },
+ {
+  "n": 17,
+  "page": "booking.html",
+  "size": "phone",
+  "kind": "touch size",
+  "where": ".step-btn",
+  "what": "On the phone the plus and minus buttons are only about 20 pixels big and touch the number field, so they are hard to hit.",
+  "notice": "Try to add tickets with a thumb: you hit the field or the wrong button."
+ },
+ {
+  "n": 18,
+  "page": "booking.html",
+  "size": "phone",
+  "kind": "phone keyboard",
+  "where": "#postcode",
+  "what": "The postcode field opens the number keyboard, although a UK postcode needs letters.",
+  "notice": "Choose \"By post\", tap the postcode field on a phone: only digits are offered and HQ3 7TL cannot be typed."
+ },
+ {
+  "n": 19,
+  "page": "booking.html",
+  "size": "both",
+  "kind": "screen reader",
+  "where": ".step-btn[data-kind=\"young\"]",
+  "what": "The plus and minus buttons for under-26 tickets are read out as buttons for full-price tickets.",
+  "notice": "Listen with a screen reader, or use voice control: two rows both say \"One full-price ticket more\", and the under-26 row has no name of its own."
+ },
+ {
+  "n": 20,
+  "page": "booking.html",
+  "size": "both",
+  "kind": "sum",
+  "where": "#sum-total",
+  "what": "With delivery by post the line \"Post £2.00\" is listed but not added, so the total is £2 too low.",
+  "notice": "Choose one full-price ticket and post: 18.00 and 2.00 are listed, the total says 18.00."
+ },
+ {
+  "n": 21,
+  "page": "booking.html",
+  "size": "both",
+  "kind": "price rule",
+  "where": "#sum-lines",
+  "what": "The page promises 10% off for 8 or more tickets, but with exactly 8 nothing is taken off; it starts at 9.",
+  "notice": "Choose 8 tickets and look for the group line: missing; add one more and it appears."
+ },
+ {
+  "n": 22,
+  "page": "booking.html",
+  "size": "both",
+  "kind": "dates",
+  "where": "#dates input[value=\"2027-02-12\"]",
+  "what": "The performance marked \"sold out\" can be chosen and requested like any other.",
+  "notice": "Click Fri 12 February, sold out: it is taken, appears on the ticket and the request goes through."
+ },
+ {
+  "n": 23,
+  "page": "booking.html",
+  "size": "both",
+  "kind": "dates",
+  "where": "#sum-date",
+  "what": "The summary and the written request name the wrong weekday: always one day late.",
+  "notice": "Choose Sat 13 February: the ticket beside it says \"Sunday 13 February\"."
+ },
+ {
+  "n": 24,
+  "page": "booking.html",
+  "size": "both",
+  "kind": "validation",
+  "where": "#book",
+  "what": "A request without any ticket is accepted: the page writes a finished request for \"No tickets\", total £0.00.",
+  "notice": "Fill in everything but leave all three numbers at 0 and send: no objection, \"Your request is written\"."
+ },
+ {
+  "n": 25,
+  "page": "booking.html",
+  "size": "desktop",
+  "kind": "layering",
+  "where": ".sum",
+  "what": "When scrolling, the yellow ticket summary slides over the fixed header and covers the right half of the menu.",
+  "notice": "Scroll down the booking page on a computer: News and Visit us disappear behind the yellow box and cannot be clicked."
+ },
+ {
+  "n": 26,
+  "page": "booking.html",
+  "size": "both",
+  "kind": "dark mode",
+  "where": ".error",
+  "what": "In dark mode the error messages of the booking form are dark red on nearly black and very hard to read.",
+  "notice": "With the device set to dark, press the button on the empty form: the messages under the fields can hardly be made out."
+ },
+ {
+  "n": 27,
+  "page": "news.html",
+  "size": "phone",
+  "kind": "picture",
+  "where": ".story-pic img",
+  "what": "The main picture of the story is stretched to more than twice its proper height on the phone; people and seats look pulled long.",
+  "notice": "Open the story on a phone: the figures are thin and tall and the wheelchair wheel is an egg."
+ },
+ {
+  "n": 28,
+  "page": "news.html",
+  "size": "both",
+  "kind": "screen reader",
+  "where": "html",
+  "what": "The page says it is written in German, so a screen reader reads the English story with German pronunciation and browsers offer to translate it.",
+  "notice": "Let the story be read aloud: it is gibberish; or the browser asks whether to translate from German."
+ },
+ {
+  "n": 29,
+  "page": "news.html",
+  "size": "both",
+  "kind": "validation",
+  "where": "#l-email",
+  "what": "The monthly e-mail form refuses correct addresses whose ending has more than three letters, such as .info or .theatre.",
+  "notice": "Enter anna@harbour.info: \"This is not a complete e-mail address.\""
+ },
+ {
+  "n": 30,
+  "page": "news.html",
+  "size": "both",
+  "kind": "dead button",
+  "where": "#earlier-btn",
+  "what": "The button \"Show earlier news\" does nothing at all.",
+  "notice": "Press it: no news, no change, no message."
+ },
+ {
+  "n": 31,
+  "page": "news.html",
+  "size": "desktop",
+  "kind": "readability",
+  "where": ".story-text",
+  "what": "The story runs in lines of well over 100 characters, too long to find the start of the next line easily.",
+  "notice": "Read the story on a computer: the eye loses the line."
+ },
+ {
+  "n": 32,
+  "page": "news.html",
+  "size": "both",
+  "kind": "dark mode",
+  "where": ".pull",
+  "what": "In dark mode the large quotation is dark text on a dark ground and practically invisible.",
+  "notice": "Switch the device to dark: beside the yellow bar in the story there is an empty space."
+ },
+ {
+  "n": 33,
+  "page": "news.html",
+  "size": "desktop",
+  "kind": "long word",
+  "where": "#side-h + .side-list li:nth-child(2) h3",
+  "what": "The very long German heading does not break; it runs out of its column and off the edge of the page.",
+  "notice": "Look at the second item under More news: the word is cut off at the edge of the window and the page can be moved sideways."
+ },
+ {
+  "n": 34,
+  "page": "visit.html",
+  "size": "phone",
+  "kind": "phone legibility",
+  "where": ".map img",
+  "what": "The phone shows the wide desktop map shrunk to the screen, so its street names are about 7 pixels high and cannot be read.",
+  "notice": "Look at the map on a phone: the names are specks."
+ },
+ {
+  "n": 35,
+  "page": "visit.html",
+  "size": "both",
+  "kind": "keyboard",
+  "where": "#c-text",
+  "what": "Once in the message field the Tab key is caught there, so keyboard users never get to the send button.",
+  "notice": "Tab into the message and press Tab again: the text gets a gap instead of moving on, and Shift+Tab does the same."
+ },
+ {
+  "n": 36,
+  "page": "visit.html",
+  "size": "both",
+  "kind": "lost input",
+  "where": "#contact",
+  "what": "If one field is wrong or missing, the contact form empties everything, including the long message already written.",
+  "notice": "Write a message, leave out the e-mail and press the button: name and message are gone."
+ },
+ {
+  "n": 37,
+  "page": "visit.html",
+  "size": "both",
+  "kind": "missing answer",
+  "where": "#c-answer",
+  "what": "After a successful send the answer with the link to go on appears at the very top of the page, far out of sight of the button.",
+  "notice": "Fill in the contact form correctly and press the button: nothing seems to happen; only after scrolling up three screens do you find the message."
+ },
+ {
+  "n": 38,
+  "page": "visit.html",
+  "size": "both",
+  "kind": "wrong link",
+  "where": "#ring",
+  "what": "The big phone number shows 01632 960214 but dials 01632 960241.",
+  "notice": "Tap the number on a phone and compare the digits in the dialler, or hover over it on a computer."
+ },
+ {
+  "n": 39,
+  "page": "visit.html",
+  "size": "desktop",
+  "kind": "overlap",
+  "where": ".address-box .pc",
+  "what": "On the desktop the map is pushed up over the address and hides its last line, the postcode.",
+  "notice": "Look at the address above the map on a computer: it ends with Harrow Quay, the postcode is missing."
+ },
+ {
+  "n": 40,
+  "page": "visit.html",
+  "size": "both",
+  "kind": "after pressing",
+  "where": ".jump a",
+  "what": "The links to Hours, Getting here, Access and Write to us jump too far: the heading ends up hidden behind the fixed header.",
+  "notice": "Press \"Access\" at the top: you land in the middle of text with no heading in sight."
+ }
+]

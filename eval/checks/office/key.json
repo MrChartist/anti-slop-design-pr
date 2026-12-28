@@ -1,0 +1,362 @@
+[
+  {
+    "n": 1,
+    "page": "index.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": ".due-table",
+    "what": "The list of loads due today is wider than the phone, so the whole page slides sideways and every value sits off the screen.",
+    "notice": "Open the page on a phone and scroll down to \"Due today\": only the labels show until you push the page left."
+  },
+  {
+    "n": 2,
+    "page": "shipments.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": "#next",
+    "what": "The fixed \"Book a load\" bar covers the Previous and Next buttons at the end of the list, so the other pages cannot be reached by touch.",
+    "notice": "Scroll to the very end on a phone and look for a way to page 2."
+  },
+  {
+    "n": 3,
+    "page": "index.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": "#site-nav",
+    "what": "The opened menu lies behind the page heading, so \"Loads\" and \"Settings\" are covered and cannot be tapped.",
+    "notice": "Tap Menu on the first page on a phone."
+  },
+  {
+    "n": 4,
+    "page": "shipment.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": "#edit-dialog",
+    "what": "The edit window is taller than the phone and does not scroll, so Save and Cancel are out of reach.",
+    "notice": "Tap \"Edit load\" on a phone and try to swipe down to Save."
+  },
+  {
+    "n": 5,
+    "page": "settings.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": ".contact-actions .button",
+    "what": "On a phone \"Move up\" and \"Remove\" shrink to about 20 pixels high and nearly touch, so it is easy to hit Remove by mistake.",
+    "notice": "Try to tap \"Move up\" with a thumb."
+  },
+  {
+    "n": 6,
+    "page": "shipments.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": ".loads .cell-status",
+    "what": "On a phone the status of every load is missing from the list, so late loads look like all others.",
+    "notice": "Compare the list on a phone with the desktop: no \"Late\" or \"Delivered\" anywhere."
+  },
+  {
+    "n": 7,
+    "page": "shipment.html",
+    "size": "phone",
+    "kind": "phone layout",
+    "where": "#tab-papers",
+    "what": "The row of tabs is cut off at the edge on a phone and does not scroll, so the \"Papers\" tab cannot be reached.",
+    "notice": "Look at the tabs on a phone: they end at \"Notes\", while the desktop has five."
+  },
+  {
+    "n": 8,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "keyboard and screen reader",
+    "where": ".settings input, .settings select, .settings button",
+    "what": "No field or button on the settings page shows where the keyboard focus is.",
+    "notice": "Press Tab through the form and watch for a visible ring or change."
+  },
+  {
+    "n": 9,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "keyboard and screen reader",
+    "where": "#edit-dialog",
+    "what": "Tab leaves the open edit window and wanders through the dimmed page behind it.",
+    "notice": "Open \"Edit load\" and keep pressing Tab past Cancel."
+  },
+  {
+    "n": 10,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "keyboard and screen reader",
+    "where": ".tabs [role=\"tab\"]",
+    "what": "The other tabs cannot be opened from the keyboard: Tab skips them and the arrow keys do nothing.",
+    "notice": "Put the focus on \"Summary\" and press the right arrow key, then Tab."
+  },
+  {
+    "n": 11,
+    "page": "index.html",
+    "size": "both",
+    "kind": "keyboard and screen reader",
+    "where": "#refresh",
+    "what": "The round-arrow button has no name, so a screen reader only says \"button\" and nobody is told what it is for.",
+    "notice": "Move to it with a screen reader, or hover it and wait for a hint."
+  },
+  {
+    "n": 12,
+    "page": "shipments.html",
+    "size": "both",
+    "kind": "keyboard and screen reader",
+    "where": "#count",
+    "what": "The number of loads found changes silently, so a screen reader user does not hear what a search or filter did.",
+    "notice": "Type in the search box with a screen reader running: nothing is announced."
+  },
+  {
+    "n": 13,
+    "page": "index.html",
+    "size": "both",
+    "kind": "keyboard and screen reader",
+    "where": ".attention-item",
+    "what": "The entries under \"Needs a decision\" open only with a mouse; they are not links and the keyboard skips them.",
+    "notice": "Press Tab from the chart: the focus jumps straight to the table below."
+  },
+  {
+    "n": 14,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "keyboard and screen reader",
+    "where": "#remove-dialog",
+    "what": "After closing the remove question the focus is lost and the next Tab starts again at the top of the page.",
+    "notice": "Press Remove, then Escape or Keep, then Tab."
+  },
+  {
+    "n": 15,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "forms",
+    "where": "#depot-phone-error",
+    "what": "A wrong phone number is answered only with \"Invalid value.\", without saying what is wrong or what is expected.",
+    "notice": "Enter \"12\" as the office phone and save."
+  },
+  {
+    "n": 16,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "forms",
+    "where": "#invoice",
+    "what": "The invoice reference field has no label; its name is only grey text inside the field, which is gone as soon as it is filled.",
+    "notice": "Look at the fourth depot field: it says \"HEX-FRT-26\" and nothing tells what that is."
+  },
+  {
+    "n": 17,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "forms",
+    "where": "#settings-form",
+    "what": "When one field is wrong, saving throws away everything typed in the form and puts the old values back.",
+    "notice": "Change the depot name, enter a bad phone number, save, and look at the name."
+  },
+  {
+    "n": 18,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "forms",
+    "where": "#edit-deliver",
+    "what": "A delivery date before the collection date is accepted without a word.",
+    "notice": "Edit the load, set delivery to 1 September and save."
+  },
+  {
+    "n": 19,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "forms",
+    "where": "#note-add",
+    "what": "Pressing \"Add note\" twice while it is saving adds the same note twice.",
+    "notice": "Write a note and double-click the button."
+  },
+  {
+    "n": 20,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "forms",
+    "where": "#answer",
+    "what": "Saving the settings gives no answer at all, so nobody knows whether it worked.",
+    "notice": "Change the depot name, press \"Save settings\" and look for any confirmation."
+  },
+  {
+    "n": 21,
+    "page": "index.html",
+    "size": "both",
+    "kind": "controls",
+    "where": "[data-days]",
+    "what": "Choosing 7 or 30 days marks the button and changes the sentence, but the chart keeps showing 14 days.",
+    "notice": "Press \"7 days\" and count the bars."
+  },
+  {
+    "n": 22,
+    "page": "shipments.html",
+    "size": "both",
+    "kind": "controls",
+    "where": "#export",
+    "what": "\"Export to CSV\" does nothing: no file and no message.",
+    "notice": "Press it and wait for a download."
+  },
+  {
+    "n": 23,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "controls",
+    "where": "#copy",
+    "what": "The copy button next to the tracking number says it was copied, but puts the load reference on the clipboard instead.",
+    "notice": "Press Copy and paste somewhere: \"HX-20418\" comes out, not 4471 3018 5526."
+  },
+  {
+    "n": 24,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "controls",
+    "where": "[name=\"theme\"]",
+    "what": "After coming back, the appearance choice always says \"Same as this device\", even though Dark or Light is saved and in use.",
+    "notice": "Choose Dark, reload the page and look at which option is marked."
+  },
+  {
+    "n": 25,
+    "page": "shipments.html",
+    "size": "both",
+    "kind": "controls",
+    "where": "#clear",
+    "what": "\"Clear filters\" empties only the search box; status and due day stay set and keep hiding loads.",
+    "notice": "Set the status to \"Late\", press \"Clear filters\" and read the status box."
+  },
+  {
+    "n": 26,
+    "page": "index.html",
+    "size": "both",
+    "kind": "chart and table",
+    "where": "#chart",
+    "what": "Neither the heading, the axis, the sentence nor the number table says what is counted (tonnes), so 60 could be loads, pallets or tonnes.",
+    "notice": "Read the chart and try to say \"60 what?\"."
+  },
+  {
+    "n": 27,
+    "page": "index.html",
+    "size": "both",
+    "kind": "chart and table",
+    "where": "#chart .tick",
+    "what": "The dates under the chart run into each other and cannot be read.",
+    "notice": "Look at the bottom edge of the chart."
+  },
+  {
+    "n": 28,
+    "page": "shipments.html",
+    "size": "desktop",
+    "kind": "chart and table",
+    "where": ".loads td.cell-weight",
+    "what": "The weights are centred instead of lined up on the right, so large and small loads cannot be compared at a glance.",
+    "notice": "Run an eye down the weight column: the digits do not line up."
+  },
+  {
+    "n": 29,
+    "page": "index.html",
+    "size": "both",
+    "kind": "chart and table",
+    "where": ".dot",
+    "what": "The status of the loads due today is only a coloured dot, with no word and no legend.",
+    "notice": "Ask what the grey or blue dot means, or view the page without colours."
+  },
+  {
+    "n": 30,
+    "page": "shipments.html",
+    "size": "both",
+    "kind": "chart and table",
+    "where": "[data-sort=\"weight\"]",
+    "what": "Sorting by weight sorts the digits like words, so 1,090 kg comes before 210 kg and the order is wrong.",
+    "notice": "Press \"Weight\" and read the column from top to bottom."
+  },
+  {
+    "n": 31,
+    "page": "shipments.html",
+    "size": "both",
+    "kind": "after pressing",
+    "where": "#rows",
+    "what": "A search with no result leaves an empty table with no message and no way out offered.",
+    "notice": "Type \"zzz\" into the search box."
+  },
+  {
+    "n": 32,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "after pressing",
+    "where": "#shipment",
+    "what": "After editing, the message says the changes are saved but the page still shows the old values until it is reloaded.",
+    "notice": "Change the weight, save, and read the weight on the page."
+  },
+  {
+    "n": 33,
+    "page": "shipment.html",
+    "size": "desktop",
+    "kind": "after pressing",
+    "where": "#more-menu",
+    "what": "The \"More actions\" menu is cut off at the edge of its box, so \"Email the consignee\" cannot be seen or pressed.",
+    "notice": "Press \"More actions\" on a desktop screen."
+  },
+  {
+    "n": 34,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "after pressing",
+    "where": "#remove-yes",
+    "what": "Removing a person removes somebody else from the call list.",
+    "notice": "Remove Jonah Beck and look who is still there."
+  },
+  {
+    "n": 35,
+    "page": "index.html",
+    "size": "both",
+    "kind": "dark mode",
+    "where": "#chart .tick",
+    "what": "In dark mode the numbers and dates on the chart are dark grey on near-black and can hardly be read.",
+    "notice": "Switch the device to dark and read the chart axis."
+  },
+  {
+    "n": 36,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "dark mode",
+    "where": "#edit-dialog input, #edit-dialog select, #edit-dialog textarea",
+    "what": "In dark mode the edit fields are white with nearly white text, so their contents are invisible.",
+    "notice": "Switch to dark and press \"Edit load\"."
+  },
+  {
+    "n": 37,
+    "page": "shipment.html",
+    "size": "both",
+    "kind": "long words and large text",
+    "where": "#contact-email a",
+    "what": "A long email address runs out of its box and over the edge.",
+    "notice": "Look at \"Who receives it\" on the first load; on a phone it also makes the page slide sideways."
+  },
+  {
+    "n": 38,
+    "page": "settings.html",
+    "size": "both",
+    "kind": "long words and large text",
+    "where": "#save",
+    "what": "With text at 200% the save button does not grow and its words are cut off.",
+    "notice": "Set the browser text size to 200% and look at \"Save settings\"."
+  },
+  {
+    "n": 39,
+    "page": "shipments.html",
+    "size": "both",
+    "kind": "machine-made look or copy",
+    "where": ".page-head p",
+    "what": "The line under \"Loads\" is an empty advertising sentence that says nothing about the list.",
+    "notice": "Read it aloud and ask what it tells an office worker."
+  },
+  {
+    "n": 40,
+    "page": "index.html",
+    "size": "both",
+    "kind": "machine-made look or copy",
+    "where": ".figures",
+    "what": "The four figures are glossy violet gradient cards with glow and emoji, which fit nothing else in this plain green office tool, and the late figure no longer stands out.",
+    "notice": "Look at the first page as a whole."
+  }
+]

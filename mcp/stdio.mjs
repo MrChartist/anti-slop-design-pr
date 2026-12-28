@@ -29,8 +29,8 @@ const project = {
     if (!answers) { let page = ''; try { mkdirSync('.antislop', { recursive: true }); writeFileSync('.antislop/ask.html', askPage(readBrief())); page = resolve('.antislop/ask.html'); } catch { /* the questions in words are enough */ } return askQuestions(readBrief(), about).replace(/ Easier for them:.*$/m, page ? ` Easier for them: open ${page}, where every look is drawn to click on; they paste back the text it copies.` : '').replaceAll('antislop ask save', 'antislop_ask with answers:').replace('antislop like <site> --for <what they like in it>', 'antislop_like'); }
     const { brief, notes } = saveBrief(parseAnswers(answers)), left = missing(brief); return [briefText(brief), ...notes, left.length ? `Still to ask: ${left.map((q) => q.ask).join(' ')}` : 'Kept. Next: research, then antislop_direct.'].join('\n\n');
   },
-  async checkup({ target, pages, mine }) {
-    const c = readConfig(), r = await checkup(target, { pages, mine, allow: c.allow, limits: c.limit }), dir = resolve('.antislop/checkup/pictures'), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f) => existsSync(join(dir, f)) && statSync(join(dir, f)).size < 900_000);
+  async checkup({ target, pages, mine, as }) {
+    const c = readConfig(), r = await checkup(target, { pages, mine, as, allow: c.allow, limits: c.limit }), dir = resolve('.antislop/checkup/pictures'), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f) => existsSync(join(dir, f)) && statSync(join(dir, f)).size < 900_000);
     return { content: [...pics.slice(0, 4).map((f) => ({ type: 'image', data: readFileSync(join(dir, f)).toString('base64'), mimeType: 'image/jpeg' })), { type: 'text', text: checkupText(r) }] };
   },
   researchBrief: () => researchBrief(readResearch()), readLog: () => readLog(), addLog: (e) => addLog(e),

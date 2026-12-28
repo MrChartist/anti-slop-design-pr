@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All brushes | Tolley Brushes</title>
+<meta name="description" content="The eight brushes and brooms we make: for floors, kitchen, clothes, hands and high corners.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<script>
+document.documentElement.classList.add('js');
+try { var t = localStorage.getItem('tolley-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="page-catalogue">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/icon.svg" alt="" width="36" height="36"> Tolley Brushes</a>
+    <button type="button" class="menu-button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalogue.html" aria-current="page">Brushes</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button type="button" class="theme-button">Dark colours</button></li>
+      </ul>
+    </nav>
+    <a class="basket-link" href="checkout.html">Basket <span class="basket-count">0</span></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap shelf">
+  <div class="intro">
+    <h1>All eight brushes</h1>
+    <p>Everything here is made in Saltby, and a brush with a wooden back can be filled again when it is worn. If you are not sure which bristle you need, the guide explains it in a minute.</p>
+  </div>
+  <div class="finder">
+    <div class="field">
+      <label for="search">Search the brushes</label>
+      <input class="input" id="search" type="search" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="sort">Put in order</label>
+      <select class="input" id="sort">
+        <option value="ours">Our order</option>
+        <option value="low">Lowest price first</option>
+        <option value="high">Highest price first</option>
+      </select>
+    </div>
+    <button type="button" class="button line guide-open">Which bristle do I need?</button>
+  </div>
+  <div class="chips" role="group" aria-label="Show brushes for">
+    <button type="button" class="chip" data-kind="all" aria-pressed="true">Everything</button>
+    <button type="button" class="chip" data-kind="floors" aria-pressed="false">Floors</button>
+    <button type="button" class="chip" data-kind="kitchen" aria-pressed="false">Kitchen</button>
+    <button type="button" class="chip" data-kind="clothes" aria-pressed="false">Clothes and hands</button>
+    <button type="button" class="chip" data-kind="corners" aria-pressed="false">High corners</button>
+  </div>
+  <h2 class="vh">Brushes</h2>
+  <p class="found soft" role="status">8 brushes</p>
+  <ul class="cards">
+      <li class="card" data-kind="floors" data-price="3400">
+        <img class="card-picture" src="img/yard-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=yard">Long-handled broom for yards</a></h3>
+          <p class="card-blurb">Stiff palm fibre for wet leaves, gravel and sawdust.</p>
+          <p class="price">£34.00</p>
+          <button type="button" class="button line" data-add="yard">Add to basket<span class="vh">: Long-handled broom for yards</span></button>
+        </div>
+      </li>
+      <li class="card" data-kind="floors" data-price="2900">
+        <img class="card-picture" src="img/hearth-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=hearth">Long-handled broom for hearths</a></h3>
+          <p class="card-blurb">Dark horsehair that picks up fine ash without spreading it.</p>
+          <p class="price">£29.00</p>
+          <button type="button" class="button line" data-add="hearth">Add to basket<span class="vh">: Long-handled broom for hearths</span></button>
+        </div>
+      </li>
+      <li class="card" data-kind="kitchen" data-price="1200">
+        <img class="card-picture" src="img/dish-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=dish">Dish brush with spare head</a></h3>
+          <p class="card-blurb">The head clicks off, so only the worn part is replaced.</p>
+          <p class="price">£12.00</p>
+          <button type="button" class="button line" data-add="dish">Add to basket<span class="vh">: Dish brush with spare head</span></button>
+        </div>
+      </li>
+      <li class="card" data-kind="corners" data-price="2400">
+        <img class="card-picture" src="img/cobweb-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=cobweb">Cobweb brush</a></h3>
+          <p class="card-blurb">For ceilings and stairwells.</p>
+          <p class="price">£24.00</p>
+          <button type="button" class="button line" data-add="cobweb">Add to basket<span class="vh">: Cobweb brush</span></button>
+        </div>
+      </li>
+      <li class="card" data-kind="kitchen" data-price="900">
+        <img class="card-picture" src="img/bottle-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=bottle">Bottle brush</a></h3>
+          <p class="card-blurb">Bends to fit any flask or jar.</p>
+          <p class="price">£9.00</p>
+          <button type="button" class="button line" data-add="bottle">Add to basket<span class="vh">: Bottle brush</span></button>
+        </div>
+      </li>
+      <li class="card" data-kind="clothes" data-price="2600">
+        <img class="card-picture" src="img/clothes-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=clothes">Clothes brush</a></h3>
+          <p class="card-blurb">For wool coats, hats and anything that should not be washed often.</p>
+          <p class="price">£26.00</p>
+          <button type="button" class="button line" data-add="clothes">Add to basket<span class="vh">: Clothes brush</span></button>
+        </div>
+      </li>
+      <li class="card" data-kind="clothes" data-price="1100">
+        <img class="card-picture" src="img/nail-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=nail">Nail brush</a></h3>
+          <p class="card-blurb">Two sides: firm for hands, narrow and stiff for nails.</p>
+          <p class="price">£11.00</p>
+          <button type="button" class="button line" data-add="nail">Add to basket<span class="vh">: Nail brush</span></button>
+        </div>
+      </li>
+      <li class="card" data-kind="floors" data-price="1800">
+        <img class="card-picture" src="img/dust-1.jpg" alt="" width="800" height="600" loading="lazy">
+        <div class="card-text">
+          <h3><a href="product.html?id=dust">Bench and dustpan brush</a></h3>
+          <p class="card-blurb">Long pale fibre that sweeps crumbs and wood shavings alike.</p>
+          <p class="price">£18.00</p>
+          <button type="button" class="button line" data-add="dust">Add to basket<span class="vh">: Bench and dustpan brush</span></button>
+        </div>
+      </li>
+  </ul>
+  <div class="none" hidden>
+    <p>No brush matches that. Try a shorter word, such as "dust" or "wool".</p>
+    <p><button type="button" class="button line clear">Show all brushes</button></p>
+  </div>
+</div>
+<dialog class="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">Which bristle do I need?</h2>
+  <dl>
+    <dt>Piassava palm</dt><dd>Very stiff. For yards, gravel and anything wet.</dd>
+    <dt>Tampico agave</dt><dd>Firm, takes hot water. For dishes and hands.</dd>
+    <dt>Horsehair</dt><dd>Soft, holds fine dust. For ash and smooth floors.</dd>
+    <dt>Pig bristle</dt><dd>Springy, does not scratch. For clothes and bottles.</dd>
+    <dt>Goat hair</dt><dd>The softest. For cobwebs and painted walls.</dd>
+  </dl>
+  <button type="button" class="button guide-close">Close the guide</button>
+</dialog>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Tolley Brushes</h2>
+      <p>14 Quay Lane, Saltby TB4 7QX</p>
+      <p><a href="tel:+441632960142">01632 960142</a></p>
+    </div>
+    <div>
+      <h2>Open</h2>
+      <p>Tuesday to Friday, 9 to 5</p>
+      <p>Saturday, 10 to 2</p>
+    </div>
+    <div>
+      <h2>Help</h2>
+      <p><a href="contact.html#repairs">Repairs</a></p>
+      <p><a href="contact.html#returns">Post and returns</a></p>
+    </div>
+    <p class="small">This is a demonstration shop. Tolley Brushes is invented; no order, payment or message leaves your device.</p>
+  </div>
+</footer>
+<p class="toast" role="status"></p>
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script src="js/catalogue.js"></script>
+</body>
+</html>

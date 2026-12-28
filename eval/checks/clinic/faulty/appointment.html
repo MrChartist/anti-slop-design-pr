@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit | Molar &amp; Murmur</title>
+<meta name="description" content="Book a dental or hearing visit in five short steps: treatment, person, day and time, your details, check.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#271822" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/appointment.css">
+<script src="js/start.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/appointment.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="20" fill="#3a1730" stroke="#cdb9c6" stroke-width="1.5"/><g fill="#fff"><path d="M12 5h7v9a3.5 3.5 0 0 1-7 0zM21 3h7v15a3.5 3.5 0 0 1-7 0zM39 3h7v11a3.5 3.5 0 0 1-7 0zM48 6h6v6a3 3 0 0 1-6 0zM12 39h7v-7a3.5 3.5 0 0 0-7 0zM21 41h7V27a3.5 3.5 0 0 0-7 0zM39 41h7V25a3.5 3.5 0 0 0-7 0zM48 38h6v-9a3 3 0 0 0-6 0zM30 41h7v-9a3.5 3.5 0 0 0-7 0z"/></g><path d="M30 3h7v19a3.5 3.5 0 0 1-7 0z" fill="#ffc94d"/></svg><span>Molar &amp; Murmur</span></a>
+    <button type="button" class="btn line small menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="treatments.html">People &amp; treatments</a></li>
+        <li><a href="appointment.html" aria-current="page">Book a visit</a></li>
+        <li><a href="costs.html">Costs</a></li>
+        <li><a href="visits.html">Your visits</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="band">
+  <div class="wrap">
+    <h1>Book a visit</h1>
+    <p class="lead">Five short steps. You can go back at any time, and your choices stay if you reload the page.</p>
+  </div>
+</div>
+<section id="booking">
+  <div class="wrap">
+    <noscript><div class="wrap"><p>This part of the page needs JavaScript. You can also ring us on 01632 960 114.</p></div></noscript>
+    <ol class="progress" id="progress" aria-label="Steps">
+      <li>Treatment</li><li>Person</li><li>Day and time</li><li>Your details</li><li>Check</li>
+    </ol>
+    <div class="desk">
+      <div>
+      <div class="step" id="step-treatment" hidden>
+        <h2 tabindex="-1">What do you need?</h2>
+        <p>Not sure? Take a check-up or a hearing test; we sort out the rest there.</p>
+        <form novalidate>
+          <fieldset><legend class="big">Teeth</legend><div class="picks two" id="pick-teeth"></div></fieldset>
+          <fieldset><legend class="big">Ears</legend><div class="picks two" id="pick-ears"></div></fieldset>
+          <div class="actions"><button type="submit" class="btn">Continue</button><p class="answer" id="treatment-answer" role="status"></p></div>
+        </form>
+      </div>
+      <div class="step" id="step-person" hidden>
+        <h2 tabindex="-1">Who would you like to see?</h2>
+        <p id="person-for"></p>
+        <form novalidate>
+          <fieldset><legend class="vh">Person</legend><div class="picks" id="pick-person"></div></fieldset>
+          <div class="actions"><button type="button" class="btn line" data-back="treatment">Back</button><button type="submit" class="btn">Continue</button><p class="answer" id="person-answer" role="status"></p></div>
+        </form>
+      </div>
+      <div class="step" id="step-time" hidden>
+        <h2 tabindex="-1">When suits you?</h2>
+        <p>Days in a frame have free times. We book from tomorrow until about three months ahead.</p>
+        <form novalidate>
+          <div class="when">
+            <div>
+              <div class="cal-top">
+                <button type="button" class="arrow" id="earlier" aria-label="Earlier month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5L5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <h3 id="month" aria-live="polite"></h3>
+                <button type="button" class="arrow" id="later" aria-label="Later month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5L11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <table class="cal" aria-labelledby="month">
+                <thead><tr><th scope="col"><span aria-hidden="true">Mo</span><span class="vh">Monday</span></th><th scope="col"><span aria-hidden="true">Tu</span><span class="vh">Tuesday</span></th><th scope="col"><span aria-hidden="true">We</span><span class="vh">Wednesday</span></th><th scope="col"><span aria-hidden="true">Th</span><span class="vh">Thursday</span></th><th scope="col"><span aria-hidden="true">Fr</span><span class="vh">Friday</span></th><th scope="col"><span aria-hidden="true">Sa</span><span class="vh">Saturday</span></th><th scope="col"><span aria-hidden="true">Su</span><span class="vh">Sunday</span></th></tr></thead>
+                <tbody id="days"></tbody>
+              </table>
+            </div>
+            <div>
+              <p class="muted" id="slot-none">Pick a day and its free times appear here.</p>
+              <fieldset id="slot-box" hidden><legend id="slot-day"></legend><div class="slots" id="slots"></div></fieldset>
+            </div>
+          </div>
+          <div class="actions"><button type="button" class="btn line" data-back="person">Back</button><button type="submit" class="btn">Continue</button><p class="answer" id="time-answer" role="status"></p></div>
+        </form>
+      </div>
+      <div class="step" id="step-details" hidden>
+        <h2 tabindex="-1">How do we reach you?</h2>
+        <p>All fields are needed unless marked otherwise.</p>
+        <form novalidate>
+          <div class="field"><label for="name">Name</label><input type="text" id="name" autocomplete="name" required aria-describedby="name-error"><p class="err" id="name-error"></p></div>
+          <div class="pair">
+            <div class="field"><label for="email">Email</label><p class="hint" id="email-hint">For the confirmation</p><input type="email" id="email" autocomplete="email" required aria-describedby="email-hint email-error"><p class="err" id="email-error"></p></div>
+            <div class="field"><label for="phone">Phone</label><p class="hint" id="phone-hint">For example 01632 960 227</p><input type="tel" id="phone" autocomplete="tel" required aria-describedby="phone-hint phone-error"><p class="err" id="phone-error"></p></div>
+          </div>
+          <div class="field"><label for="note">Anything we should know? (optional)</label><p class="hint" id="note-hint">Allergies, medicines, a wheelchair, fear of needles</p><textarea id="note" rows="4" aria-describedby="note-hint note-error"></textarea><p class="err" id="note-error"></p></div>
+          <details><summary>What happens to these details?</summary><p>At a real clinic they would be kept with your visit and deleted when you ask. Here they stay in this browser tab and are gone when you close it.</p></details>
+          <div class="field"><label class="tick" for="agree"><input type="checkbox" id="agree" required aria-describedby="agree-error"><span>You may keep my details to arrange this visit.</span></label><p class="err" id="agree-error"></p></div>
+          <div class="actions"><button type="button" class="btn line" data-back="time">Back</button><button type="submit" class="btn">Continue</button><p class="answer" id="details-answer" role="status"></p></div>
+        </form>
+      </div>
+      <div class="step" id="step-check" hidden>
+        <h2 tabindex="-1">Is everything right?</h2>
+        <p>Nothing is booked until you press the button below.</p>
+        <dl class="review">
+          <div><dt>Treatment</dt><dd><b id="re-treatment"></b><span id="re-price"></span></dd><dd><button type="button" class="textbtn" data-change="treatment">Change<span class="vh"> treatment</span></button></dd></div>
+          <div><dt>With</dt><dd id="re-person"></dd><dd><button type="button" class="textbtn" data-change="person">Change<span class="vh"> person</span></button></dd></div>
+          <div><dt>When</dt><dd id="re-time"></dd><dd><button type="button" class="textbtn" data-change="time">Change<span class="vh"> day and time</span></button></dd></div>
+          <div><dt>Your details</dt><dd id="re-details"></dd><dd><button type="button" class="textbtn" data-change="details">Change<span class="vh"> your details</span></button></dd></div>
+        </dl>
+        <p class="muted">You pay at the clinic. Cancelling is free until the evening before.</p>
+        <div class="actions"><button type="button" class="btn line" data-back="details">Back</button><button type="button" class="btn" id="book">Book this visit</button></div>
+      </div>
+      <div class="step" id="step-done" hidden>
+        <h2 tabindex="-1">Your visit is booked</h2>
+        <div class="ticket">
+          <p class="muted">Your reference</p>
+          <p class="ref" id="done-ref"></p>
+          <p><b id="done-what"></b></p>
+          <p id="done-when"></p>
+          <p>4 Tanner’s Steps, Quillmere</p>
+        </div>
+        <p>A real clinic would now write to <b id="done-mail" style="overflow-wrap:anywhere"></b>. You can see, move or cancel the visit under <a href="visits.html">Your visits</a>.</p>
+        <div class="row"><button type="button" class="btn" id="ics">Save to my calendar</button><button type="button" class="btn line" id="again">Book another visit</button><p class="answer" id="ics-answer" role="status"></p></div>
+      </div>
+      </div>
+      <aside class="sofar" id="sofar" aria-labelledby="sofar-title">
+        <h2 id="sofar-title">Your visit so far</h2>
+        <dl><dt>Treatment</dt><dd id="so-treatment"></dd><dt>With</dt><dd id="so-person"></dd><dt>When</dt><dd id="so-time"></dd></dl>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Molar &amp; Murmur</h2>
+      <p>4 Tanner’s Steps, Quillmere</p>
+      <p><a href="tel:+441632960114">01632 960 114</a></p>
+      <p><a href="mailto:desk@molarmurmur.example">desk@molarmurmur.example</a></p>
+    </div>
+    <div>
+      <h2>Go to</h2>
+      <ul>
+        <li><a href="index.html#find">Opening hours and map</a></li>
+        <li><a href="treatments.html#price-table">Price table</a></li>
+        <li><a href="visits.html">Change or cancel a visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About this site</h2>
+      <p>The clinic, its people and its prices are invented for practice. Nothing you type is sent anywhere; it stays in this browser.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

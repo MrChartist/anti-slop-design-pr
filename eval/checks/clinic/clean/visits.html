@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your visits | Molar &amp; Murmur</title>
+<meta name="description" content="See past and coming visits, move or cancel one, write to the clinic, and set reminders and text size.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#271822" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/visits.css">
+<script src="js/start.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/visits.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="20" fill="#3a1730" stroke="#cdb9c6" stroke-width="1.5"/><g fill="#fff"><path d="M12 5h7v9a3.5 3.5 0 0 1-7 0zM21 3h7v15a3.5 3.5 0 0 1-7 0zM39 3h7v11a3.5 3.5 0 0 1-7 0zM48 6h6v6a3 3 0 0 1-6 0zM12 39h7v-7a3.5 3.5 0 0 0-7 0zM21 41h7V27a3.5 3.5 0 0 0-7 0zM39 41h7V25a3.5 3.5 0 0 0-7 0zM48 38h6v-9a3 3 0 0 0-6 0zM30 41h7v-9a3.5 3.5 0 0 0-7 0z"/></g><path d="M30 3h7v19a3.5 3.5 0 0 1-7 0z" fill="#ffc94d"/></svg><span>Molar &amp; Murmur</span></a>
+    <button type="button" class="btn line small menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="treatments.html">People &amp; treatments</a></li>
+        <li><a href="appointment.html">Book a visit</a></li>
+        <li><a href="costs.html">Costs</a></li>
+        <li><a href="visits.html" aria-current="page">Your visits</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<noscript><div class="wrap"><p>This part of the page needs JavaScript. You can also ring us on 01632 960 114.</p></div></noscript>
+<div id="outside" hidden>
+  <div class="band"><div class="wrap"><h1 id="sign-title" tabindex="-1">Your visits</h1><p class="lead">Sign in to see, move or cancel a visit and to write to us.</p></div></div>
+  <section><div class="wrap door">
+    <form id="sign" class="panel" novalidate>
+      <h2 style="margin-bottom:1.25rem">Sign in</h2>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="username" required aria-describedby="email-error"><p class="err" id="email-error"></p></div>
+      <div class="field"><label for="pass">Password</label><div class="secret"><input type="password" id="pass" autocomplete="current-password" required aria-describedby="pass-error"><button type="button" class="btn line small" id="peek" aria-label="Show password">Show</button></div><p class="err" id="pass-error"></p></div>
+      <div class="row"><button type="submit" class="btn">Sign in</button><p class="answer" id="sign-answer" role="status"></p></div>
+    </form>
+    <div class="try">
+      <h2 style="font-size:1.35rem">Practice account</h2>
+      <p style="margin:.5rem 0 0">This sign-in is only pretend. Juniper Talavera is invented, and so are her visits.</p>
+      <dl><dt>Email</dt><dd>juniper@post.example</dd><dt>Password</dt><dd>bluebird-7</dd></dl>
+    </div>
+  </div></section>
+</div>
+<div id="inside" hidden>
+  <div class="band"><div class="wrap hello"><div><h1 id="hello" tabindex="-1">Hello, Juniper</h1><p class="lead">Your visits, your messages and your settings.</p></div><button type="button" class="btn line" id="out">Sign out</button></div></div>
+  <section><div class="wrap">
+    <h2 id="visits-title">Your visits</h2>
+    <div class="note" id="note" role="status" tabindex="-1"></div>
+    <div class="bar">
+      <div class="field"><label for="show">Show</label><select id="show"><option value="all">All visits</option><option value="next">Coming visits</option><option value="past">Past visits</option></select></div>
+      <a class="btn" href="appointment.html">Book a new visit</a>
+    </div>
+    <div class="tablebox">
+    <table class="visits" role="table" aria-labelledby="visits-title">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">When</th><th role="columnheader" scope="col">Visit</th><th role="columnheader" scope="col">With</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col" class="cost">Price</th><th role="columnheader" scope="col" class="act"><span class="vh">Change or cancel</span></th></tr></thead>
+      <tbody id="rows" role="rowgroup"></tbody>
+    </table>
+    </div>
+    <div class="pages" role="group" aria-label="Pages of visits"><p id="range" role="status"></p><div class="row"><button type="button" class="btn line small" id="newer">Newer</button><button type="button" class="btn line small" id="older">Older</button></div></div>
+  </div></section>
+  <section style="background:var(--soft)"><div class="wrap two">
+    <div>
+      <h2 style="margin-bottom:1.25rem">Write to us</h2>
+      <form id="message" novalidate>
+        <div class="field"><label for="to">To</label><select id="to"><option value="the front desk">The front desk</option><option>Dr Imke Vossberg</option><option>Dr Tobiah Quill</option><option>Ansa Lindqvarn</option><option>Perpetua Okello-Bray</option><option>Rafe Dunmorrow</option></select></div>
+        <div class="field"><label for="text">Message</label><p class="hint" id="text-hint">Up to 500 characters. If you are in pain, please ring instead.</p><textarea id="text" maxlength="500" rows="5" required aria-describedby="text-hint count text-error"></textarea><p class="count" id="count"></p><p class="err" id="text-error"></p></div>
+        <div class="row"><button type="submit" class="btn">Send message</button><p class="answer" id="message-answer" role="status"></p></div>
+      </form>
+    </div>
+    <div>
+      <h2 style="margin-bottom:.75rem">Settings</h2>
+      <form id="settings">
+        <button type="button" class="switch" role="switch" aria-checked="false" data-pref="email"><span><b>Remind me by email</b><br><span class="muted">To juniper@post.example</span></span><i aria-hidden="true"></i></button>
+        <button type="button" class="switch" role="switch" aria-checked="false" data-pref="sms"><span><b>Remind me by text message</b><br><span class="muted">To the mobile number we have</span></span><i aria-hidden="true"></i></button>
+        <div class="field" style="margin-top:1.35rem"><label for="days">Send reminders</label><select id="days"><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">A week before</option></select></div>
+        <fieldset class="sizes"><legend>Text size on this site</legend>
+          <label class="tick"><input type="radio" name="size" value="normal" checked><span>Normal</span></label>
+          <label class="tick"><input type="radio" name="size" value="large"><span style="font-size:1.125em">Large</span></label>
+          <label class="tick"><input type="radio" name="size" value="largest"><span style="font-size:1.25em">Largest</span></label>
+        </fieldset>
+        <div class="row"><button type="submit" class="btn">Save settings</button><p class="answer" id="settings-answer" role="status"></p></div>
+      </form>
+    </div>
+  </div></section>
+  <dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-what">
+    <h2 id="ask-title">Cancel this visit?</h2>
+    <p id="ask-what"></p>
+    <div class="row"><button type="button" class="btn line" data-close>Keep it</button><button type="button" class="btn stop" id="ask-yes">Yes, cancel it</button></div>
+  </dialog>
+  <dialog id="move" aria-labelledby="move-title" aria-describedby="move-what">
+    <h2 id="move-title">Move this visit</h2>
+    <p id="move-what"></p>
+    <form id="move-form" novalidate>
+      <div class="field"><label for="slot">New day and time</label><select id="slot" aria-describedby="slot-error"></select><p class="err" id="slot-error"></p></div>
+      <div class="row"><button type="button" class="btn line" data-close>Keep it</button><button type="submit" class="btn">Move visit</button></div>
+    </form>
+  </dialog>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Molar &amp; Murmur</h2>
+      <p>4 Tanner’s Steps, Quillmere</p>
+      <p><a href="tel:+441632960114">01632 960 114</a></p>
+      <p><a href="mailto:desk@molarmurmur.example">desk@molarmurmur.example</a></p>
+    </div>
+    <div>
+      <h2>Go to</h2>
+      <ul>
+        <li><a href="index.html#find">Opening hours and map</a></li>
+        <li><a href="treatments.html#price-table">Price table</a></li>
+        <li><a href="visits.html">Change or cancel a visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About this site</h2>
+      <p>The clinic, its people and its prices are invented for practice. Nothing you type is sent anywhere; it stays in this browser.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

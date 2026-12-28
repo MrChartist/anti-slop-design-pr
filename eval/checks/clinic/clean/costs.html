@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What will it cost you? | Molar &amp; Murmur</title>
+<meta name="description" content="Work out your own share of a dental or hearing treatment, after insurance, and what you would pay each month.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#271822" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/costs.css">
+<script src="js/start.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/costs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="1" y="1" width="62" height="42" rx="20" fill="#3a1730" stroke="#cdb9c6" stroke-width="1.5"/><g fill="#fff"><path d="M12 5h7v9a3.5 3.5 0 0 1-7 0zM21 3h7v15a3.5 3.5 0 0 1-7 0zM39 3h7v11a3.5 3.5 0 0 1-7 0zM48 6h6v6a3 3 0 0 1-6 0zM12 39h7v-7a3.5 3.5 0 0 0-7 0zM21 41h7V27a3.5 3.5 0 0 0-7 0zM39 41h7V25a3.5 3.5 0 0 0-7 0zM48 38h6v-9a3 3 0 0 0-6 0zM30 41h7v-9a3.5 3.5 0 0 0-7 0z"/></g><path d="M30 3h7v19a3.5 3.5 0 0 1-7 0z" fill="#ffc94d"/></svg><span>Molar &amp; Murmur</span></a>
+    <button type="button" class="btn line small menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="treatments.html">People &amp; treatments</a></li>
+        <li><a href="appointment.html">Book a visit</a></li>
+        <li><a href="costs.html" aria-current="page">Costs</a></li>
+        <li><a href="visits.html">Your visits</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="band">
+  <div class="wrap">
+    <h1>What will it cost you?</h1>
+    <p class="lead">Move the sliders until they match your insurance and your purse. The sum on the page is the sum on the bill.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap calc">
+    <noscript><div class="wrap"><p>This part of the page needs JavaScript. You can also ring us on 01632 960 114.</p></div></noscript>
+    <form id="calc" novalidate>
+      <h2 style="margin-bottom:1.25rem">Your treatment</h2>
+      <div class="field"><label for="what">Treatment</label><select id="what"></select></div>
+      <div class="field narrow"><label for="many">How many</label><input type="number" id="many" value="1" min="1" max="6" step="1" inputmode="numeric" aria-describedby="many-error"><p class="err" id="many-error"></p></div>
+      <div class="field"><label class="tick" for="member"><input type="checkbox" id="member"><span>I am a house member (10% off)</span></label></div>
+      <h2 style="margin:2.25rem 0 1.25rem">Your insurance</h2>
+      <div class="field">
+        <div class="slider"><label for="share">Your insurer pays</label><output id="share-out" for="share"></output></div>
+        <input type="range" id="share" min="0" max="100" step="5" value="40">
+        <div class="ends" aria-hidden="true"><span>nothing</span><span>all of it</span></div>
+      </div>
+      <div class="field narrow"><label for="limit">But at most, in a year</label><div class="pound"><input type="text" id="limit" value="600" inputmode="decimal" aria-describedby="limit-hint limit-error"></div><p class="hint" id="limit-hint" style="margin-top:.4rem">Look for “yearly limit” in your papers</p><p class="err" id="limit-error"></p></div>
+      <h2 style="margin:2.25rem 0 1.25rem">Your payments</h2>
+      <div class="field">
+        <div class="slider"><label for="months">Spread over</label><output id="months-out" for="months"></output></div>
+        <input type="range" id="months" min="1" max="24" step="1" value="12">
+        <div class="ends" aria-hidden="true"><span>1 month</span><span>24 months</span></div>
+      </div>
+    </form>
+    <div class="panel sum">
+      <h2>You pay</h2>
+      <p id="no-result" hidden>Please correct the marked field and the sum comes back.</p>
+      <div id="result">
+        <p class="big" id="mine" role="status"></p>
+        <p id="plan"></p>
+        <dl class="lines">
+          <div><dt>Full price</dt><dd id="line-full"></dd></div>
+          <div><dt>Member discount</dt><dd id="line-off"></dd></div>
+          <div><dt>Insurer pays</dt><dd id="line-theirs"></dd></div>
+          <div><dt>Left for you</dt><dd id="line-mine"></dd></div>
+        </dl>
+        <p id="capped" hidden>Your insurer’s yearly limit is reached, so the rest is yours.</p>
+        <a class="btn" id="book-this" href="appointment.html">Book this treatment</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap pictures" id="pictures">
+    <div>
+      <h2>Who pays what</h2>
+      <div class="split" aria-hidden="true"><span class="mine" id="bar-mine"></span><span class="theirs" id="bar-theirs"></span></div>
+      <ul class="key"><li class="mine" id="key-mine"></li><li class="theirs" id="key-theirs"></li></ul>
+    </div>
+    <div>
+      <h2>Still to pay after each month</h2>
+      <div class="chart" id="chart"></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2 style="margin-bottom:1.5rem">Three things people ask</h2>
+    <div class="facts">
+      <div><h3>Does paying monthly cost more?</h3><p>No. There is no interest and no fee. You can pay the rest off early whenever you like.</p></div>
+      <div><h3>Who talks to the insurer?</h3><p>We do. You sign one form and we send them the plan. Most answer within two weeks.</p></div>
+      <div><h3>What if I cannot pay?</h3><p>Tell us before we start. Ring the desk on <a class="desk-tel" href="tel:+441632960114">01632 960 114</a> and ask for a longer plan; nobody will argue.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Molar &amp; Murmur</h2>
+      <p>4 Tanner’s Steps, Quillmere</p>
+      <p><a href="tel:+441632960114">01632 960 114</a></p>
+      <p><a href="mailto:desk@molarmurmur.example">desk@molarmurmur.example</a></p>
+    </div>
+    <div>
+      <h2>Go to</h2>
+      <ul>
+        <li><a href="index.html#find">Opening hours and map</a></li>
+        <li><a href="treatments.html#price-table">Price table</a></li>
+        <li><a href="visits.html">Change or cancel a visit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About this site</h2>
+      <p>The clinic, its people and its prices are invented for practice. Nothing you type is sent anywhere; it stays in this browser.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

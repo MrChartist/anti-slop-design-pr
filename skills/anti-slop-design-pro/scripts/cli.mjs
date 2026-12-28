@@ -76,6 +76,7 @@ const HELP = `antislop <command>
   checkup <url|folder>    when the site is finished: every page, every component, really used at desktop and phone size (pointer,
                           touch, keyboard, empty forms, dead links), held against what \`ask\` kept. One report with pictures.
                           --pages 12  --out dir  --mine (press buttons on your own live site too)  --no-outside (skip other sites' links)
+                          --as "name password" (sign in and check behind the door as well; or put it in ANTISLOP_AS)
   stress <file|url>       five widths, long words, 200% text
   house [id]              what each house is known for, its lazy copy, and what to do instead
   adopt <url|file>        read the theme of any site; --save name keeps it for direct --house name
@@ -139,7 +140,8 @@ const commands = {
   },
   async checkup() {
     if (!rest[0]) throw new Error('Name the finished site: its address, such as http://localhost:3000, or its folder.');
-    const { checkup, checkupText } = await import('./lib/checkup.mjs'), c = readConfig(), r = await checkup(rest[0], { out: o.out, pages: o.pages && Number(o.pages), mine: o.mine, outside: !o['no-outside'], allow: c.allow, limits: c.limit, log: (t) => o.json || console.error(t) });
+    const way = o.as || process.env.ANTISLOP_AS, key = way ? /^(\S+)\s+(.+)$/.exec(way)?.slice(1) : undefined; if (way && !key) throw new Error('--as wants a name and a password: --as "sam@example.com secret"');
+    const { checkup, checkupText } = await import('./lib/checkup.mjs'), c = readConfig(), r = await checkup(rest[0], { out: o.out, pages: o.pages && Number(o.pages), mine: o.mine, as: key, outside: !o['no-outside'], allow: c.allow, limits: c.limit, log: (t) => o.json || console.error(t) });
     print(o.json ? r : checkupText(r)); process.exitCode = r.must ? 1 : 0;
   },
   tokens() {

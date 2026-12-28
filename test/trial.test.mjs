@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib/look.mjs';
 import { trial } from '../skills/anti-slop-design-pro/scripts/lib/trial.mjs';
+import { enter, gate } from '../skills/anti-slop-design-pro/scripts/lib/deep.mjs';
 
 const word = new URL('./fixtures/word.html', import.meta.url).href, WORD = [/workings show: “Open for NaN/, /dials \+442079460999/, /points at a field that is not there/, /takes only 18 letters/, /refuses what is pasted/, /pressing Enter in a field/, /another order than the eye/, /marks this as the page they are on/, /of it while they read/, /it never appears/, /asks for less movement/, /only “IMG_2041/, /says sold out/, /nothing has opened/, /still closed/, /is cut off: \d+px/, /asked for “Tour”/, /the total stays at 12\.5/, /button still cannot be pressed/, /already over is taken/, /hidden under the bar/, /with the pointer on it/];
 const sense = new URL('./fixtures/sense.html', import.meta.url).href, errand = new URL('./fixtures/errand.html', import.meta.url).href;
@@ -35,4 +36,18 @@ test('longer errands that go wrong: paging, taking back, steps, months, sliders,
 });
 test('the same two pages done well are left alone', { skip: !pw && 'no browser here' }, async () => {
   for (const r of await Promise.all([use(`${sense}?right`), use(`${sense}?right`, true), use(`${errand}?right`)])) assert.deepEqual([r.said, r.missed], [[], 0]);
+});
+const all = new URL('./fixtures/deep.html', import.meta.url).href, door = new URL('./fixtures/door.html', import.meta.url).href;
+const DEEP = [/1480 comes before 190/, /empties the search field, and the list still shows only 1 of 6/, /whatever they enter here, no figure/, /still hears the old state/, /promises 300 characters and stops taking letters after 120/, /nothing shows when a keyboard is on it/, /after choosing another day it still says \d\d:\d\d/, /refuses “01632 960 227”/, /does not break and runs over/, /everything they had typed is gone/];
+test('a booking walked to its last step, a list sorted and cleared, a sum tried: ten faults, each found', { skip: !pw && 'no browser here' }, async () => {
+  const { said, missed } = await use(all); assert.equal(missed, 0); assert.deepEqual(DEEP.filter((f) => !said.some((x) => f.test(x))).map(String), [], said.join('\n'));
+});
+test('the same booking done well is left alone, on a computer and on a phone', { skip: !pw && 'no browser here' }, async () => {
+  for (const r of await Promise.all([use(`${all}?right`), use(`${all}?right`, true)])) assert.deepEqual([r.said, r.missed], [[], 0]);
+});
+test('it comes in through a sign-in with the account it is given or the one the page prints, and nowhere else', { skip: !pw && 'no browser here' }, async () => {
+  const b = await pw.chromium.launch(), p = await b.newPage(); try {
+    await p.goto(door); const { told } = await p.evaluate(gate); assert.deepEqual(told, ['rider@example.org', 'hay-loft-7']); assert.equal(await enter(p, told), true); assert.ok(await p.locator('text=Bramble').isVisible()); assert.equal(await p.evaluate(gate), null);
+    await p.goto(`${door}?silent`); assert.ok(!(await p.evaluate(gate)).told); assert.equal(await enter(p, ['rider@example.org', 'wrong']), false);
+  } finally { await b.close(); }
 });

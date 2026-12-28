@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="page-booking">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book tickets | Tallow House Theatre</title>
+<meta name="description" content="Choose a show, a date and your tickets at Tallow House Theatre. The page works out the price and writes the request for you to send.">
+<meta property="og:title" content="Book tickets | Tallow House Theatre">
+<meta property="og:description" content="Choose a show, a date and your tickets at Tallow House Theatre. The page works out the price and writes the request for you to send.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.png">
+<meta property="og:image:alt" content="Tallow House, a gabled theatre with candles on its stage">
+<meta name="theme-color" content="#14222b">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/site.js" defer></script>
+<script src="js/shows.js" defer></script>
+<script src="js/booking.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><img src="img/icon.svg" alt="" width="40" height="40"><span>Tallow House</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Programme</a></li>
+        <li><a href="play.html">The Salt Ledger</a></li>
+        <li><a href="booking.html" aria-current="page">Book tickets</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="visit.html">Visit us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+  <header class="page-head">
+    <h1>Book tickets</h1>
+    <p class="lead">We have no online till. This page adds up your tickets and writes the request, you send it from your own e-mail, and we hold the seats for 48 hours. Pay by phone or at the desk.</p>
+  </header>
+  <noscript><p class="note">This page needs JavaScript to add up your tickets. You can also ring the box office on 01632 960214.</p></noscript>
+    <form id="book" class="book" novalidate>
+    <div class="steps">
+      <fieldset class="step">
+        <legend>Show and date</legend>
+        <div class="field">
+          <label for="show">Show</label>
+          <select id="show" name="show">
+            <option value="salt-ledger">The Salt Ledger</option>
+            <option value="wet-paint">Wet Paint</option>
+            <option value="tidal-brass">Tidal Brass</option>
+            <option value="goose">The Goose Who Kept the Post Office</option>
+            <option value="lighthouse">Letters to a Lighthouse</option>
+            <option value="paper-boats">Paper Boats</option>
+            <option value="penhallow">Mrs Penhallow Regrets</option>
+            <option value="small-hours">Small Hours</option>
+            <option value="colonel">A Kettle for the Colonel</option>
+          </select>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="date-label" aria-describedby="date-error" id="date-group">
+          <p class="label" id="date-label">Date</p>
+          <div class="dates-pick" id="dates"></div>
+          <p class="error" id="date-error"></p>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>Tickets</legend>
+        <p class="hint">Up to 12 in one request. 8 or more cost 10% less.</p>
+        <div class="tick">
+          <div class="tick-name"><label for="n-full">Full price</label> <span class="tick-price" id="p-full"></span></div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-kind="full" data-by="-1" aria-label="One full-price ticket fewer">&minus;</button>
+            <input id="n-full" name="n-full" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off">
+            <button type="button" class="step-btn" data-kind="full" data-by="1" aria-label="One full-price ticket more">+</button>
+          </div>
+        </div>
+        <div class="tick">
+          <div class="tick-name"><label for="n-conc">Concession</label> <span class="tick-price" id="p-conc"></span></div>
+          <p class="tick-hint" id="h-conc">Over 65, on benefits, or disabled. A companion comes free: tell us below.</p>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-kind="conc" data-by="-1" aria-label="One concession ticket fewer">&minus;</button>
+            <input id="n-conc" name="n-conc" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off" aria-describedby="h-conc">
+            <button type="button" class="step-btn" data-kind="conc" data-by="1" aria-label="One concession ticket more">+</button>
+          </div>
+        </div>
+        <div class="tick">
+          <div class="tick-name"><label for="n-young">Under 26</label> <span class="tick-price" id="p-young"></span></div>
+          <p class="tick-hint" id="h-young">Bring something with your date of birth.</p>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-kind="young" data-by="-1" aria-label="One under-26 ticket fewer">&minus;</button>
+            <input id="n-young" name="n-young" type="text" inputmode="numeric" value="0" maxlength="2" autocomplete="off" aria-describedby="h-young">
+            <button type="button" class="step-btn" data-kind="young" data-by="1" aria-label="One under-26 ticket more">+</button>
+          </div>
+        </div>
+        <p class="error" id="tickets-error" role="alert"></p>
+        <div class="field" role="radiogroup" aria-labelledby="where-label">
+          <p class="label" id="where-label">Where would you like to sit?</p>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="where" value="Stalls" checked> <span>Stalls</span></label>
+            <label class="pick"><input type="radio" name="where" value="Gallery"> <span>Gallery, by stairs or lift</span></label>
+            <label class="pick"><input type="radio" name="where" value="Wheelchair space"> <span>Wheelchair space</span></label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>How you get them</legend>
+        <div class="picks picks-col">
+          <label class="pick"><input type="radio" name="how" value="desk" checked> <span>Collect at the desk, free</span></label>
+          <label class="pick"><input type="radio" name="how" value="post"> <span>By post within the UK, £2</span></label>
+        </div>
+        <div id="address" class="address" hidden>
+        <div class="field">
+          <label for="street">House number and street</label>
+          <input id="street" name="street" type="text" autocomplete="address-line1" aria-describedby="street-error">
+          <p class="error" id="street-error"></p>
+        </div>
+        <div class="field">
+          <label for="town">Town</label>
+          <input id="town" name="town" type="text" autocomplete="address-level2" aria-describedby="town-error">
+          <p class="error" id="town-error"></p>
+        </div>
+        <div class="field">
+          <label for="postcode">Postcode</label>
+          <input id="postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" class="short" aria-describedby="postcode-error">
+          <p class="error" id="postcode-error"></p>
+        </div>
+        </div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>About you</legend>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="opt">(you can leave this out)</span></label>
+          <p class="hint" id="phone-hint">We ring only if something changes on the day.</p>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint phone-error">
+          <p class="error" id="phone-error"></p>
+        </div>
+        <div class="field">
+          <label for="needs">Anything we should know? <span class="opt">(you can leave this out)</span></label>
+          <p class="hint" id="needs-hint">For example a companion seat, an aisle seat or an assistance dog.</p>
+          <textarea id="needs" name="needs" rows="3" aria-describedby="needs-hint"></textarea>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="agree" name="agree" aria-describedby="agree-error"> <span>I understand that the seats go back on sale if I have not paid within 48 hours.</span></label>
+          <p class="error" id="agree-error"></p>
+        </div>
+      </fieldset>
+    </div>
+    <aside class="sum" aria-labelledby="sum-h">
+      <h2 id="sum-h">Your tickets</h2>
+      <p class="sum-show" id="sum-show"></p>
+      <p id="sum-date"></p>
+      <dl class="sum-lines" id="sum-lines"></dl>
+      <p class="sum-total"><span>Total</span> <strong id="sum-total">£0.00</strong></p>
+    </aside>
+      <div class="send">
+        <button class="btn btn-big" type="submit">Write my request</button>
+        <p class="answer" id="answer" role="status"></p>
+        <div class="done" id="done" hidden>
+          <h2>Your request is written</h2>
+          <p>It reaches us once you send it. Open it in your e-mail, or copy the text.</p>
+          <p class="done-text" id="done-text"></p>
+          <p class="acts"><a class="btn" id="done-mail" href="#done">Open it in my e-mail</a> <button class="btn btn-line" type="button" id="done-copy">Copy the text</button></p>
+          <p class="answer" id="copy-answer" role="status"></p>
+        </div>
+      </div>
+    </form>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <h2>Tallow House Theatre</h2>
+      <p>14 Chandler Lane<br>Harrow Quay HQ3 7TL</p>
+    </div>
+    <div>
+      <h2>Box office</h2>
+      <p><a href="tel:+441632960214">01632&nbsp;960214</a><br>Tuesday to Saturday, noon to 6 pm,<br>and one hour before each show</p>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <ul>
+        <li><a href="visit.html#access">Access and step-free seats</a></li>
+        <li><a href="visit.html#privacy">What happens to your details</a></li>
+        <li><a href="news.html">The new lift</a></li>
+      </ul>
+    </div>
+    <p class="foot-last">Run by the Tallow House Theatre Trust: six paid staff and about forty volunteers.</p>
+  </div>
+</footer>
+</body>
+</html>

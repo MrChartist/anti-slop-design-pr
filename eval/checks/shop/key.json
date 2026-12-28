@@ -1,0 +1,362 @@
+[
+  {
+    "n": 1,
+    "page": "index.html",
+    "size": "phone",
+    "kind": "layout",
+    "where": "table.hours",
+    "what": "The table of opening hours is wider than the phone, so the whole page slides sideways.",
+    "notice": "Swipe left on the home page at 390px: the page moves and the text and coloured bands are cut off."
+  },
+  {
+    "n": 2,
+    "page": "catalogue.html",
+    "size": "phone",
+    "kind": "layout",
+    "where": ".chips",
+    "what": "The row of filter buttons runs off the right edge and cannot be scrolled, so the last filters cannot be reached.",
+    "notice": "On a phone only the first filters are visible, one is cut in half, and swiping the row does nothing."
+  },
+  {
+    "n": 3,
+    "page": "product.html",
+    "size": "phone",
+    "kind": "layout",
+    "where": ".buy-bar, .foot .small",
+    "what": "The buy bar fixed to the bottom of the phone screen lies over the last lines of the page and they can never be read.",
+    "notice": "Scroll to the very end on a phone: the last lines of the footer stay hidden behind the bar."
+  },
+  {
+    "n": 4,
+    "page": "checkout.html",
+    "size": "phone",
+    "kind": "layout",
+    "where": ".item-price",
+    "what": "In the basket on a phone the price of each line is cut off after the first signs, so the amount cannot be read.",
+    "notice": "Look at the right of each line in the basket: it says something like \"£3\" instead of \"£34.00\"."
+  },
+  {
+    "n": 5,
+    "page": "contact.html",
+    "size": "phone",
+    "kind": "readability",
+    "where": ".visit .address, .visit .hours",
+    "what": "On a phone the address, telephone number and opening hours are set so small that they can hardly be read.",
+    "notice": "Hold the phone at normal distance: the workshop details are about 10px high, much smaller than all other text."
+  },
+  {
+    "n": 6,
+    "page": "product.html",
+    "size": "phone",
+    "kind": "touch",
+    "where": ".step-button",
+    "what": "The minus and plus buttons for the amount are tiny on a phone and sit close beside the field, so a thumb misses them.",
+    "notice": "Try to raise the amount with a thumb: the buttons are about 18px and you hit the field or nothing."
+  },
+  {
+    "n": 7,
+    "page": "catalogue.html",
+    "size": "phone",
+    "kind": "content",
+    "where": ".card h3 a",
+    "what": "On a phone the brush names are cut to one line with dots, so the two long-handled brooms carry the same name.",
+    "notice": "The first two cards both read \"Long-handled ...\" and you cannot tell the yard broom from the hearth broom."
+  },
+  {
+    "n": 8,
+    "page": "index.html",
+    "size": "phone",
+    "kind": "layout",
+    "where": ".hero-picture",
+    "what": "On a phone the big picture slides up over the second button in the opening section and hides it.",
+    "notice": "Below \"See the eight brushes\" the picture covers most of another button; its words cannot be read and it cannot be tapped."
+  },
+  {
+    "n": 9,
+    "page": "catalogue.html",
+    "size": "both",
+    "kind": "keyboard",
+    "where": ".chip",
+    "what": "The filter buttons show nothing when they have the keyboard focus.",
+    "notice": "Press Tab from the search field: the focus mark appears on every other control but vanishes for five presses on the filters."
+  },
+  {
+    "n": 10,
+    "page": "product.html",
+    "size": "both",
+    "kind": "keyboard",
+    "where": ".view",
+    "what": "The small pictures that change the big one cannot be reached with the keyboard.",
+    "notice": "Press Tab from \"Back to all brushes\": the focus jumps straight to the amount; the other views can be opened only with a mouse or finger."
+  },
+  {
+    "n": 11,
+    "page": "contact.html",
+    "size": "both",
+    "kind": "screen reader",
+    "where": "#message",
+    "what": "The label \"Your question\" is not joined to its field, so a screen reader announces a field without a name.",
+    "notice": "With a screen reader the third field is only \"edit, multi-line\"; clicking the words \"Your question\" does not put the cursor in the field either."
+  },
+  {
+    "n": 12,
+    "page": "checkout.html",
+    "size": "both",
+    "kind": "screen reader",
+    "where": ".remove",
+    "what": "The crosses that take a brush out of the basket have no name for a screen reader.",
+    "notice": "A screen reader says only \"button\" for each of them, so a blind person does not know what they do or for which brush."
+  },
+  {
+    "n": 13,
+    "page": "index.html",
+    "size": "both",
+    "kind": "keyboard",
+    "where": "#news-email",
+    "what": "The first press of Tab jumps to the newsletter field at the bottom of the page instead of starting at the top.",
+    "notice": "Open the page and press Tab once: the page scrolls down to the email field; the menu comes only afterwards."
+  },
+  {
+    "n": 14,
+    "page": "catalogue.html",
+    "size": "both",
+    "kind": "keyboard",
+    "where": "#search",
+    "what": "Whoever enters the search field with the keyboard cannot leave it again; Tab and Shift+Tab are swallowed.",
+    "notice": "Put the cursor in the search field and press Tab as often as you like: the focus stays there."
+  },
+  {
+    "n": 15,
+    "page": "checkout.html",
+    "size": "phone",
+    "kind": "form",
+    "where": "#phone",
+    "what": "The telephone field opens the letter keyboard on a phone instead of the number keys.",
+    "notice": "Tap \"Phone number\" on a real phone: letters come up and you must switch to digits yourself."
+  },
+  {
+    "n": 16,
+    "page": "checkout.html",
+    "size": "both",
+    "kind": "form",
+    "where": "#postcode",
+    "what": "A correct postcode is refused when it is typed in small letters or without the space.",
+    "notice": "Type \"tb47qx\" or \"TB47QX\" and place the order: it says a full postcode is needed although it is complete."
+  },
+  {
+    "n": 17,
+    "page": "checkout.html",
+    "size": "both",
+    "kind": "form",
+    "where": ".order .post-only",
+    "what": "When one answer is wrong, everything typed in the address is wiped and must be typed again.",
+    "notice": "Fill in the address, make a mistake in the email and place the order: street, town and postcode are empty afterwards."
+  },
+  {
+    "n": 18,
+    "page": "contact.html",
+    "size": "both",
+    "kind": "form",
+    "where": ".write .form-error",
+    "what": "When something is missing, the form says only \"Invalid input.\" and does not tell which field or what is wrong.",
+    "notice": "Send the form with a wrong email: two words appear at the bottom, no field is marked and you have to guess."
+  },
+  {
+    "n": 19,
+    "page": "contact.html",
+    "size": "both",
+    "kind": "form",
+    "where": ".answer",
+    "what": "After sending, the answer appears at the very top of the page, far above what is on the screen, and the emptied form looks as if nothing had happened.",
+    "notice": "Fill in the form and send it: the fields go blank and no word appears near the button; only by scrolling all the way up do you find the thank-you."
+  },
+  {
+    "n": 20,
+    "page": "index.html",
+    "size": "both",
+    "kind": "form",
+    "where": ".news form",
+    "what": "The newsletter form thanks you and claims you are on the list even when the field is empty or holds nonsense.",
+    "notice": "Press the button without typing anything: \"Thank you, you are on the list. Please check your inbox.\""
+  },
+  {
+    "n": 21,
+    "page": "product.html",
+    "size": "both",
+    "kind": "form",
+    "where": "#amount",
+    "what": "The amount field accepts minus numbers, and the basket then holds fewer than no brushes.",
+    "notice": "Type -5 and add: it says \"-5 × ... added to your basket\" and the basket number in the header drops below zero."
+  },
+  {
+    "n": 22,
+    "page": "index.html",
+    "size": "both",
+    "kind": "dead link",
+    "where": "#repair-link",
+    "what": "The button \"How a repair works\" leads nowhere.",
+    "notice": "Press it: no page opens, you are only thrown back to the top of the home page."
+  },
+  {
+    "n": 23,
+    "page": "catalogue.html",
+    "size": "both",
+    "kind": "dead link",
+    "where": "a[href=\"cobweb-brush.html\"]",
+    "what": "The cobweb brush links to a page that does not exist.",
+    "notice": "Click the cobweb brush in the catalogue: the browser shows \"page not found\"."
+  },
+  {
+    "n": 24,
+    "page": "contact.html",
+    "size": "both",
+    "kind": "dead link",
+    "where": ".plain-links a",
+    "what": "The link \"How to find us\" at the top of the page does nothing.",
+    "notice": "Click it: the page does not move to the map or anywhere else."
+  },
+  {
+    "n": 25,
+    "page": "product.html",
+    "size": "both",
+    "kind": "dead button",
+    "where": ".copy",
+    "what": "The button \"Copy a link to this brush\" cannot be pressed with a mouse or finger because something invisible lies over it.",
+    "notice": "Click it: the pointer does not turn into a hand, nothing is copied and no answer appears."
+  },
+  {
+    "n": 26,
+    "page": "checkout.html",
+    "size": "both",
+    "kind": "dead button",
+    "where": ".voucher .button",
+    "what": "The button \"Use code\" beside the voucher field does nothing.",
+    "notice": "Type a code and click the button: no discount, no message, no change."
+  },
+  {
+    "n": 27,
+    "page": "index.html",
+    "size": "desktop",
+    "kind": "finish",
+    "where": ".favourites .card-picture",
+    "what": "The pictures of the three brushes on the home page are squashed flat.",
+    "notice": "On a desktop the brooms look strangely wide and short compared with the same pictures in the catalogue."
+  },
+  {
+    "n": 28,
+    "page": "catalogue.html",
+    "size": "desktop",
+    "kind": "layout",
+    "where": ".cards",
+    "what": "The cards in one row have different heights, so their lower edges, prices and buttons do not line up.",
+    "notice": "Look along a row on a desktop: the bottoms of the cards and the buttons form a jagged line."
+  },
+  {
+    "n": 29,
+    "page": "product.html",
+    "size": "desktop",
+    "kind": "readability",
+    "where": "#panel-details .long",
+    "what": "On a wide screen the description runs across the whole page in lines of well over a hundred letters, and the facts are pushed below.",
+    "notice": "Read the \"Details\" text on a desktop: the eye loses the line on the long way back to the left."
+  },
+  {
+    "n": 30,
+    "page": "checkout.html",
+    "size": "desktop",
+    "kind": "layout",
+    "where": ".summary",
+    "what": "On a desktop the basket box is too wide and lies over the left end of the order form.",
+    "notice": "The first letters of \"Your name\", \"Email address\" and the other labels, and the left edge of the fields, are hidden behind the white box."
+  },
+  {
+    "n": 31,
+    "page": "contact.html",
+    "size": "both",
+    "kind": "contrast",
+    "where": ".way p",
+    "what": "The directions under the map are pale grey on a pale ground and very hard to read.",
+    "notice": "In light colours the two paragraphs about walking and parking are hard work to read, and outdoors on a phone they are gone."
+  },
+  {
+    "n": 32,
+    "page": "contact.html",
+    "size": "phone",
+    "kind": "after pressing",
+    "where": ".nav.open",
+    "what": "The opened phone menu has no ground of its own, so its entries lie on top of the page text and both become unreadable.",
+    "notice": "Tap \"Menu\" on a phone: \"Home\", \"Brushes\" and \"Contact\" are mixed up with the big heading and the text behind."
+  },
+  {
+    "n": 33,
+    "page": "catalogue.html",
+    "size": "both",
+    "kind": "after pressing",
+    "where": ".guide-close",
+    "what": "The button \"Close the guide\" in the bristle guide does not close it.",
+    "notice": "Open \"Which bristle do I need?\" and press the close button: the window stays; on a phone there is no Esc key, so you must reload the page."
+  },
+  {
+    "n": 34,
+    "page": "product.html",
+    "size": "both",
+    "kind": "after pressing",
+    "where": "#tab-post",
+    "what": "The tab \"Post and returns\" opens an empty space.",
+    "notice": "Press the third tab: the other text disappears and nothing comes in its place, so the cost of the post cannot be found here."
+  },
+  {
+    "n": 35,
+    "page": "checkout.html",
+    "size": "both",
+    "kind": "dark mode",
+    "where": ".order .input",
+    "what": "In dark colours, what you type in the order form is almost black on a dark ground.",
+    "notice": "Switch the device to dark, type your name: the field seems to stay empty."
+  },
+  {
+    "n": 36,
+    "page": "index.html",
+    "size": "both",
+    "kind": "dark mode",
+    "where": ".steps",
+    "what": "In dark colours the section about how a brush is made stays white while its text turns pale, so it cannot be read.",
+    "notice": "With the device set to dark, a glaring white band appears in the middle of the page with hardly visible words."
+  },
+  {
+    "n": 37,
+    "page": "catalogue.html",
+    "size": "desktop",
+    "kind": "large text",
+    "where": ".intro",
+    "what": "With the text size set to 200% the introduction is cut off in the middle, because its box has a fixed height.",
+    "notice": "Set the text size of the browser to twice the normal size on a desktop: the paragraph under \"All eight brushes\" ends in the middle of a line or is missing."
+  },
+  {
+    "n": 38,
+    "page": "contact.html",
+    "size": "phone",
+    "kind": "long words",
+    "where": ".answer",
+    "what": "A long email address in the answer after sending runs out of its box and over the edge of the phone.",
+    "notice": "Send the form on a phone with an address such as wilhelmina.featherstonehaugh.workshop@example-brushmakers.com: the line sticks out and the page can be pushed sideways."
+  },
+  {
+    "n": 39,
+    "page": "index.html",
+    "size": "both",
+    "kind": "generic copy",
+    "where": ".hero-text",
+    "what": "The opening words are empty advertising phrases that would fit any shop; they no longer say that brushes are made and mended here.",
+    "notice": "Read the first screen: after \"elevate\", \"seamless\" and \"passion\" you still do not know what is sold."
+  },
+  {
+    "n": 40,
+    "page": "product.html",
+    "size": "both",
+    "kind": "generic look",
+    "where": ".why",
+    "what": "Instead of the makers there is a stock block with a purple gradient, small picture signs and boasts such as \"Trusted by 10,000+ happy customers\".",
+    "notice": "The block does not match the rest of the shop, looks as if it came from a template, and says nothing that could be checked."
+  }
+]
