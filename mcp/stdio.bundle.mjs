@@ -2850,7 +2850,7 @@ async function readBehind({ png, boxes, top }) {
 async function paint(page, m) {
   const list2 = m.texts.filter((t2) => t2.ink);
   if (!list2.length) return;
-  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
+  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}" });
   await page.evaluate(() => {
     const plain3 = (e) => getComputedStyle(e).backgroundImage === "none";
     for (const e of document.body.querySelectorAll("*")) {

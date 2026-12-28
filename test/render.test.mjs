@@ -88,3 +88,7 @@ test('a switch that stands apart from its words: its own ring counts, and no rin
 test('a button that lies under the bar at the bottom of the screen is judged on its own ground', { skip }, async () => {
   const bad = (await look(fx('bar'))).findings.filter((f) => f.id === 'low-contrast'); assert.deepEqual(bad.map((f) => f.sample), []);
 });
+
+test('letters with an outline of their own are held against the ground, not against their outline', { skip }, async () => {
+  const bad = (await look(fx('stroke'))).findings.filter((f) => f.id === 'low-contrast'); assert.deepEqual(bad.map((f) => f.sample), []);
+});

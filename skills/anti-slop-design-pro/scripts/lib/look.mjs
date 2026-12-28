@@ -221,7 +221,7 @@ async function readBehind({ png, boxes, top }) {
 const SLICE = 8000;
 async function paint(page, m) {
   const list = m.texts.filter((t) => t.ink); if (!list.length) return;
-  await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' });
+  await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;content-visibility:visible!important}body *:not(svg *){color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}' });
   // A bar that stays on the screen lies over whatever is under it in a picture of the whole page. Its own words are judged on its own ground (flat), so it can go.
   await page.evaluate(() => { const plain = (e) => getComputedStyle(e).backgroundImage === 'none'; for (const e of document.body.querySelectorAll('*')) { const z = getComputedStyle(e); if (z.position === 'fixed' && plain(e) && /^rgb\(/.test(z.backgroundColor) && [...e.querySelectorAll('*')].every((k) => plain(k) || !k.textContent.trim())) e.style.setProperty('display', 'none', 'important'); } }).catch(() => {});
   const blank = await page.context().newPage();
