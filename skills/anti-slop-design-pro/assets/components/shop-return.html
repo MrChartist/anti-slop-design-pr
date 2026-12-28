@@ -1,0 +1,69 @@
+<!--
+id: shop-return
+title: Sending something back, on the parcel’s own label
+use: a shop that takes things back: three answers, one date, and what comes home to you
+not: as a wall of reasons to keep it; nobody is asked why
+motion: what goes back is ticked with a pen stroke; when the label is ready the bars are printed across it and it is pressed on, 400ms
+keys: Tab through ticks, radio buttons and one button
+scene: the top of a cardboard parcel with tape and a white label, drawn
+picture: three things from the order, each in a small square
+-->
+<style>
+.c-shop-return{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-shop-return *{box-sizing:border-box}.c-shop-return [hidden]{display:none!important}
+.c-shop-return h2{margin:0;font:var(--display-weight) var(--h,clamp(2.2rem,6cqi,4.1rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-return p{margin:0;font-weight:500;text-wrap:pretty}
+.c-shop-return .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-shop-return .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-shop-return .go:active{scale:.965;box-shadow:var(--dim-down)}.c-shop-return .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
+.c-shop-return .in{position:relative;height:38rem;display:grid;place-items:center;--k:oklch(from var(--accent) .22 .03 55);--b:oklch(from var(--accent) .5 .17 262);color:var(--k);--fib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5 .34' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .14 0 0 0 0 .02 1.3 .5 0 0 -.72'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23f)'/%3E%3C/svg%3E");background:repeating-linear-gradient(90deg,rgb(60 25 0/.05) 0 3px,rgb(255 240 220/.05) 5px 8px,rgb(60 25 0/.05) 10px),var(--fib),radial-gradient(70% 90% at 30% -10%,rgb(255 255 255/.4),#0000 70%),linear-gradient(oklch(from var(--accent) .75 .072 70),oklch(from var(--accent) .66 .075 64))}
+/* Two flaps meet under a strip of tape */
+.c-shop-return .in::before{content:"";position:absolute;inset:0 auto 0 50%;width:3px;translate:-50%;background:linear-gradient(90deg,rgb(60 25 0/.7),rgb(255 240 220/.5))}
+.c-shop-return .tape{position:absolute;inset:-4px auto -4px 50%;width:8.4rem;translate:-50%;background:linear-gradient(97deg,rgb(255 255 255/.36) 8%,rgb(255 255 255/.06) 24% 46%,rgb(255 255 255/.3) 58%,rgb(255 255 255/.04) 72%),oklch(from var(--accent) .83 .1 78/.5);box-shadow:0 0 2px rgb(80 40 0/.5)}
+.c-shop-return .mk{position:absolute;width:7.6rem;fill:none;stroke:oklch(from var(--accent) .32 .06 45/.62);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.c-shop-return .m1{right:4.4cqi;top:.7rem;width:3.4rem}.c-shop-return .m2{left:3.4cqi;bottom:1.2rem;width:8.6rem}
+.c-shop-return .lb{position:relative;width:min(58rem,88cqi);background:linear-gradient(102deg,rgb(255 255 255/.7),#0000 40%),oklch(from var(--accent) .965 .008 90);border-radius:12px;box-shadow:0 1px 1px rgb(50 20 0/.4),0 7px 12px -3px rgb(60 25 0/.42);rotate:-.8deg;padding:26px 32px 24px;transition:rotate .4s var(--spring),box-shadow .3s}
+.c-shop-return .ready .lb{rotate:0deg;box-shadow:0 1px 1px rgb(50 20 0/.5),0 2px 4px rgb(60 25 0/.35)}
+.c-shop-return .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:18px;border-bottom:3px solid var(--k)}
+.c-shop-return h2{--h:clamp(2.1rem,5.2cqi,3.7rem);max-width:12ch}.c-shop-return .hd p{text-align:right;font-size:.9375rem;max-width:15rem;line-height:1.4}
+.c-shop-return .st{display:grid;grid-template-columns:1.12fr 1fr 1fr}.c-shop-return fieldset,.c-shop-return .pr{border:0;margin:0;padding:16px 24px 0 0;min-width:0}.c-shop-return fieldset+fieldset,.c-shop-return .pr{padding-left:24px;border-left:2px dashed oklch(from var(--accent) .22 .03 55/.34)}.c-shop-return .pr{padding-right:0;display:flex;flex-direction:column}
+.c-shop-return legend,.c-shop-return h3{float:none;padding:0;margin:0 0 8px;font:600 1.0625rem/1.3 var(--font-body);letter-spacing:-.01em;display:flex;gap:9px;align-items:baseline}.c-shop-return legend{translate:0 16px;margin-bottom:24px}.c-shop-return :is(legend,h3) b{font:var(--display-weight) 1.75rem/1 var(--font-display);color:var(--b)}
+.c-shop-return label{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;min-height:58px;font-weight:600;font-size:.9375rem;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.c-shop-return label span span{display:block;font-weight:500;font-size:.875rem}.c-shop-return label img{width:50px;height:50px;object-fit:cover;object-position:var(--p,50% 50%);border-radius:9px;transition:opacity .2s}
+.c-shop-return label input{all:unset;position:absolute;inset:0;cursor:inherit}.c-shop-return label:has(:focus-visible){outline:3px solid var(--b);outline-offset:1px;border-radius:12px}
+.c-shop-return .bx{order:-1;width:26px;height:26px;border:2.2px solid var(--k);border-radius:6px}.c-shop-return .rd .bx{border-radius:50%}
+.c-shop-return .bx svg{display:block;width:38px;height:38px;margin:-12px 0 0 -5px;overflow:visible;fill:none;stroke:var(--b);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .28s var(--ease-out)}.c-shop-return :checked~.bx svg{stroke-dashoffset:0;opacity:1}
+.c-shop-return .bars{flex:1;min-height:74px;margin-bottom:12px;position:relative;border-radius:4px;overflow:hidden;background:repeating-linear-gradient(135deg,oklch(from var(--accent) .22 .03 55/.1) 0 2px,#0000 2px 9px)}
+.c-shop-return .bars svg{position:absolute;inset:0;width:100%;height:100%;background:oklch(from var(--accent) .965 .008 90);clip-path:inset(0 100% 0 0);transition:clip-path .4s steps(14)}.c-shop-return .ready .bars svg{clip-path:inset(0)}
+.c-shop-return .bk{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:12px;font-variant-numeric:tabular-nums}.c-shop-return .bk b{font:var(--display-weight) 2.2rem/1 var(--font-display);letter-spacing:-.04em}
+.c-shop-return .go{--go:var(--b);--on:#fff;width:100%}.c-shop-return .go[aria-disabled=true]{opacity:.55}
+@container (max-width:54rem){.c-shop-return .lb{padding:20px 20px}.c-shop-return fieldset,.c-shop-return .pr{padding-right:14px}.c-shop-return fieldset+fieldset,.c-shop-return .pr{padding-left:14px}}
+@container (max-width:51rem){.c-shop-return .in{height:auto;min-height:44rem;padding:34px 0}.c-shop-return .lb{width:min(100cqi - 32px,32rem);padding:18px 18px 20px}.c-shop-return .hd{display:block;padding-bottom:12px}.c-shop-return .hd p{text-align:left;max-width:none;margin-top:6px}.c-shop-return .st{grid-template-columns:1fr}.c-shop-return fieldset,.c-shop-return .pr{padding:8px 0 10px!important;border-left:0!important}.c-shop-return fieldset+fieldset,.c-shop-return .pr{position:relative}.c-shop-return fieldset+fieldset::before,.c-shop-return .pr::before{content:"";position:absolute;inset:-2.7rem 0 auto;border-top:2px dashed oklch(from var(--accent) .22 .03 55/.34)}.c-shop-return .pr::before{top:0}.c-shop-return .pr{padding-top:14px!important}.c-shop-return .lb{rotate:-.4deg}.c-shop-return label{min-height:50px}.c-shop-return label img{width:42px;height:42px}.c-shop-return legend{margin-bottom:18px;translate:0 8px}.c-shop-return .bars{flex:none;height:64px;min-height:0}.c-shop-return .mk{display:none}}
+@media (forced-colors:active){.c-shop-return .bx svg{stroke:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-shop-return *,.c-shop-return ::before,.c-shop-return ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-shop-return" aria-labelledby="shop-return-h"><div class="in">
+  <div class="tape"></div>
+  <svg class="mk m1" viewBox="0 0 100 110" aria-hidden="true"><path d="M28 84V26M10 44L28 24L46 44M72 84V26M54 44L72 24L90 44M8 100H92"/></svg><svg class="mk m2" viewBox="0 0 172 84" aria-hidden="true"><path d="M20 14H62V34C62 50 52 56 41 56S20 50 20 34ZM41 56V74M26 76H56M34 16L44 28L36 34L46 42M96 40C96 14 152 14 152 40ZM124 40V68q0 8 -9 7M124 14V10M104 58v8M142 52v8"/></svg>
+  <div class="lb"><div class="hd"><h2 id="shop-return-h"></h2><p></p></div>
+    <div class="st"><fieldset><legend><b>1</b>What goes back</legend></fieldset><fieldset class="rd"><legend><b>2</b>How it travels</legend></fieldset>
+    <div class="pr"><h3><b>3</b>Stick this on</h3><div class="bars"><svg preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="bk"><span>Back to you</span><b></b></div><button class="go" type="button"></button><p class="sr" role="status"></p></div></div></div>
+</div></section>
+<script type="module">
+let ids = 0;
+for (const s of document.querySelectorAll('.c-shop-return')) {
+  const g = `shop-return-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), [one, two] = s.querySelectorAll('fieldset'), go = $('.go'), say = $('[role=status]'), eur = (c) => `€${(c / 100).toFixed(2)}`;
+  // It came five days ago; there are thirty to change your mind.
+  const now = new Date(), day = (n, f) => { const d = new Date(now); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-GB', f); }, CAME = 5, DAYS = 30, LAST = DAYS - CAME;
+  const T = [['White shoes, 41', 9500, 'pictures/made-4.webp', '62% 88%'], ['Plain white mug', 1250, 'pictures/made-6.webp', '50% 60%'], ['Black headphones', 12900, 'pictures/made-1.webp', '50% 50%']], W = [['Hand it in at Mill Road', 'Open until seven', 0], ['Any post box', 'It has to fit the slot', 0], ['Picked up at your door', 'Tomorrow, 9 to 12', 390]];
+  const tick = '<span class="bx"><svg viewBox="0 0 38 38" aria-hidden="true"><path pathLength="1" d="M5 20Q10 23 14 32Q20 14 35 3"/></svg></span>', on = new Set(); let way = 0, done = false;
+  one.insertAdjacentHTML('beforeend', T.map(([n, c, p, at], i) => `<label><input type="checkbox" value="${i}">${tick}<span>${n}<span>${eur(c)}</span></span><img src="${p}" alt="" style="--p:${at}"></label>`).join(''));
+  two.insertAdjacentHTML('beforeend', W.map(([n, t, c], i) => `<label><input type="radio" name="${g}" value="${i}"${i ? '' : ' checked'}>${tick}<span>${n}<span>${t}</span></span><span>${c ? eur(c) : 'free'}</span></label>`).join(''));
+  $('h2').textContent = `Back by ${day(LAST, { weekday: 'long', day: 'numeric', month: 'long' })}`; $('.hd p').textContent = `It came on ${day(-CAME, { day: 'numeric', month: 'long' })}, and you have ${DAYS} days. We do not ask why.`;
+  const sum = () => [...on].reduce((t, i) => t + T[i][1], 0) - W[way][2];
+  const bars = () => { let x = 0, h = '', n = 7 + [...on].reduce((t, i) => t + 3 ** (i + 1), 0) * 7 + way * 31; while (x < 236) { n = (n * 1103 + 12345) % 65536; const w = 1 + n % 4, q = 1 + (n >> 5) % 4; h += `<path d="M${x} 0h${w}V80h-${w}Z"/>`; x += w + q; } const v = $('.bars svg'); v.setAttribute('viewBox', '0 0 240 80'); v.innerHTML = h; };
+  const tell = () => { box.classList.toggle('ready', !!on.size); $('.bk b').textContent = on.size ? eur(sum()) : eur(0); go.setAttribute('aria-disabled', !on.size); go.textContent = !on.size ? 'Tick what goes back' : done ? 'Send it again' : way === 2 ? 'Book the pick-up' : 'Send me the label'; if (on.size) bars();
+    say.textContent = done ? `Done. ${eur(sum())} comes back within three days of the parcel.` : on.size ? `${on.size} of 3 going back. ${eur(sum())} comes back to you${way === 2 ? ', less €3.90 for the pick-up' : ''}.` : 'Nothing ticked.'; if (done) $('.bk span').textContent = 'On its way to you'; else $('.bk span').textContent = 'Back to you'; };
+  one.onchange = (e) => { const i = +e.target.value; e.target.checked ? on.add(i) : on.delete(i); done = false; tell(); }; two.onchange = (e) => { way = +e.target.value; done = false; tell(); };
+  go.onclick = () => { if (!on.size) return one.querySelector('input').focus(); done = true; tell(); }; tell();
+}
+</script>

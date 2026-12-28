@@ -1,0 +1,85 @@
+<!--
+id: shop-refill
+title: A jar that empties by the day and says when the next one comes
+use: things that run out: coffee, pet food, lenses, washing powder
+not: things people buy once, or to hide a subscription; the way out is on the same line as the way in
+motion: the lines on the jar move apart as you use more; drawn down by hand, the beans sink with the finger
+keys: cups a day and the day are two sliders with arrows; everything else is a button
+scene: a glass jar of coffee beans, drawn, on a white worktop
+picture: a bright kitchen, out of focus behind it
+-->
+<style>
+.c-shop-refill{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);line-height:1.45}
+.c-shop-refill *{box-sizing:border-box}.c-shop-refill [hidden]{display:none!important}
+.c-shop-refill h2{margin:0;font:var(--display-weight) var(--h,clamp(2.2rem,6cqi,4.1rem))/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-shop-refill p{margin:0;font-weight:500;text-wrap:pretty}
+.c-shop-refill .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.c-shop-refill .go{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:min(var(--radius-control),99px);font-weight:600;letter-spacing:-.01em;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--on);background:linear-gradient(rgb(255 255 255/.2),#0000 48%,rgb(0 0 0/.1)),var(--go);box-shadow:inset 0 1px .5px rgb(255 255 255/.45),inset 0 -1.5px 2px rgb(0 0 0/.18),0 1px 2px rgb(0 0 0/.3),0 14px 22px -10px rgb(0 0 0/.5);transition:scale .35s var(--spring)}
+.c-shop-refill .go:active{scale:.965;box-shadow:var(--dim-down)}.c-shop-refill .go:focus-visible{outline:3px solid var(--ring,currentColor);outline-offset:3px}
+.c-shop-refill .in{position:relative;height:38rem;--k:oklch(from var(--accent) .25 .03 60);--b:oklch(from var(--accent) .56 .15 48);color:var(--k)}
+.c-shop-refill .bg{position:absolute;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);object-fit:cover;object-position:50% 78%;filter:blur(7px) brightness(1.06) saturate(1.1)}
+.c-shop-refill .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgb(255 255 255/.86) 22%,rgb(255 255 255/.62) 44%,rgb(255 255 255/.06) 66%)}
+.c-shop-refill .top{position:absolute;inset:auto 0 0;height:6.2rem;background:linear-gradient(#fff,#0000 3px),linear-gradient(oklch(from var(--accent) .965 .006 90),oklch(from var(--accent) .88 .012 80));box-shadow:0 -10px 24px rgb(255 255 255/.5)}
+.c-shop-refill .say{position:absolute;z-index:3;left:clamp(20px,4.6cqi,52px);top:clamp(24px,4.2cqi,46px);bottom:clamp(20px,3.6cqi,38px);width:min(26rem,46cqi);display:flex;flex-direction:column;align-items:flex-start}
+.c-shop-refill h2{--h:clamp(2.3rem,6.2cqi,4.3rem)}.c-shop-refill .say p{margin-top:1rem;font-size:1.0625rem;max-width:23rem;min-height:4.4em}
+.c-shop-refill .use{width:min(23rem,100%);margin:auto 0 1.3rem}.c-shop-refill .use label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:1.0625rem}.c-shop-refill .use output{font:var(--display-weight) 1.6rem/1.2 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* As many cups as you drink, in a row you can drag along */
+.c-shop-refill .cups{position:relative;height:60px;margin-top:4px}.c-shop-refill .cups svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-shop-refill .cups input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.c-shop-refill .cups:has(:focus-visible){outline:3px solid var(--b);outline-offset:3px;border-radius:16px}
+.c-shop-refill .cp{fill:rgb(255 255 255/.75);stroke:var(--k);stroke-width:1.8;transition:fill .2s,translate .35s var(--spring)}.c-shop-refill .cp.on{fill:var(--b);stroke:var(--b);translate:0 -3px}
+.c-shop-refill .acts{display:flex;flex-wrap:wrap;gap:10px}.c-shop-refill .go{--go:var(--b);--on:#fff}.c-shop-refill .soft{color:var(--k);background:linear-gradient(#fff,rgb(255 255 255/.8))}
+.c-shop-refill .jar{position:absolute;z-index:2;right:clamp(1rem,8cqi,7rem);bottom:1.7rem;width:22rem;height:33.4rem;cursor:ns-resize;touch-action:pan-x;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.c-shop-refill .jar svg{width:100%;height:100%;overflow:visible;display:block}
+.c-shop-refill .jar:focus-visible .gl{stroke:var(--b);stroke-width:4}
+.c-shop-refill .jar text{font:600 12.5px var(--font-body);fill:var(--k);font-variant-numeric:tabular-nums}
+.c-shop-refill .tagg{position:absolute;right:calc(100% - 3.1rem);top:0;translate:0 -50%;transform:translateY(var(--ty,0));display:grid;align-content:center;min-height:52px;padding:4px 24px 4px 14px;white-space:nowrap;font-weight:600;font-size:.9375rem;line-height:1.2;color:#fff;background:linear-gradient(rgb(255 255 255/.2),#0000),var(--b);clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%);border-radius:9px;pointer-events:none;transition:opacity .2s}
+.c-shop-refill .tagg b{font-weight:500}.c-shop-refill .off .tagg{opacity:0}
+.c-shop-refill .now{position:absolute;left:calc(100% - 3.4rem);top:0;translate:0 -50%;transform:translateY(var(--ny,0));padding:8px 14px;border-radius:14px;white-space:nowrap;font-size:.9375rem;font-weight:600;line-height:1.25;color:var(--k);background:var(--frost,#fff);background:linear-gradient(#fff,rgb(255 255 255/.84));box-shadow:0 1px 2px rgb(0 0 0/.2),0 10px 18px -8px rgb(0 0 0/.4);pointer-events:none}.c-shop-refill .now b{display:block;font-variant-numeric:tabular-nums}.c-shop-refill .now span{font-weight:500}
+@container (max-width:64rem){.c-shop-refill .jar{right:4.4rem;transform:scale(.86);transform-origin:100% 100%}}
+@container (max-width:50rem){.c-shop-refill .in{height:52rem}.c-shop-refill .veil{background:linear-gradient(rgb(255 255 255/.88) 24%,rgb(255 255 255/.3) 50%,rgb(255 255 255/.9) 76%)}.c-shop-refill .top{height:19rem}.c-shop-refill .say{width:auto;right:20px;pointer-events:none}.c-shop-refill .say>:not(p,h2){pointer-events:auto}.c-shop-refill .say p{margin-top:.5rem;max-width:none}.c-shop-refill .use{width:100%}.c-shop-refill .acts{width:100%}.c-shop-refill .acts .go{flex:1;padding:0 12px;white-space:nowrap}.c-shop-refill .jar{right:50%;bottom:13.6rem;translate:52%;transform:scale(.64);transform-origin:50% 100%}.c-shop-refill :is(.now,.tagg){font-size:1.3rem;border-radius:18px}.c-shop-refill .tagg{min-height:74px}.c-shop-refill .jar text{font-size:17px}}
+@media (forced-colors:active){.c-shop-refill .cp.on{fill:Highlight}}
+@container (max-width:21rem){.c-shop-refill .jar{translate:56%}}
+@media (prefers-reduced-motion:reduce){.c-shop-refill *,.c-shop-refill ::before,.c-shop-refill ::after{transition:none!important;animation:none!important}}
+</style>
+<section class="c-shop-refill" aria-labelledby="shop-refill-h"><div class="in">
+  <img class="bg" src="pictures/room-4.webp" alt=""><div class="veil"></div><div class="top"></div>
+  <div class="say"><h2 id="shop-refill-h"></h2><p role="status"></p>
+    <div class="use"><label for="shop-refill-cups">Cups a day<output for="shop-refill-cups"></output></label><div class="cups"><svg viewBox="0 0 368 60" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><input id="shop-refill-cups" type="range" min="1" max="8" value="3"></div></div>
+    <div class="acts"></div></div>
+  <div class="jar" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Look at another day" aria-valuemin="0"><svg viewBox="0 0 352 534" aria-hidden="true"></svg><div class="tagg"></div><div class="now"><b></b><span></span></div></div>
+</div></section>
+<script type="module">
+let ids = 0;
+for (const s of document.querySelectorAll('.c-shop-refill')) {
+  const g = `shop-refill-${++ids}`, $ = (q) => s.querySelector(q), box = $('.in'), jar = $('.jar'), rng = $('input'), acts = $('.acts'), o = (c) => `oklch(${c})`, u = (n) => `url(#${g}${n})`;
+  // 500 g in the jar, 15 g in a cup. The parcel is there two days before the last bean.
+  const G = 500, CUP = 15, TOP = 150, BOT = 494, day0 = new Date(), date = (n, o2 = { weekday: 'long', day: 'numeric', month: 'long' }) => { const d = new Date(day0); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-GB', o2); };
+  let cups = 3, at = 0, state = 'off', jump = 0, seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, days = () => Math.floor(G / (CUP * cups)), left = (d) => Math.max(0, G - CUP * cups * d), y = (gr) => BOT - (BOT - TOP) * gr / G;
+  // A heap of beans: rows from the bottom up, every one a little turned
+  const beans = []; for (let r = 0; r < 24; r++) for (let c = 0; c < 15; c++) beans.push([54 + c * 17.2 + (r % 2 ? 8 : 0) + rnd() * 7 - 3.5, BOT - 6 - r * 14.6 + rnd() * 7 - 3.5, rnd() * 180, r * 15 + c]);
+  const J = `M74 92C74 112 44 116 44 152V474Q44 504 74 504H278Q308 504 308 474V152C308 116 278 112 278 92Z`;
+  $('.jar svg').innerHTML = `<defs><radialGradient id="${g}b" cx=".35" cy=".3" r=".8"><stop stop-color="${o('.58 .09 52')}"/><stop offset=".5" stop-color="${o('.38 .075 46')}"/><stop offset="1" stop-color="${o('.2 .05 42')}"/></radialGradient><symbol id="${g}s" viewBox="-13 -10 26 20" overflow="visible"><ellipse rx="12.5" ry="8.6" fill="${u('b')}"/><path d="M-11 1.5Q-4 -4 0 0T11 -1.500" fill="none" stroke="${o('.16 .04 40')}" stroke-width="2"/><path d="M-10 0Q-4 -5.500 0 -1.500T10 -3" fill="none" stroke="${o('.72 .08 60/.4')}" stroke-width=".9"/></symbol><clipPath id="${g}c"><path d="${J}"/></clipPath><linearGradient id="${g}l"><stop stop-color="rgb(255 255 255/.75)"/><stop offset=".07" stop-color="rgb(255 255 255/.16)"/><stop offset=".13" stop-color="rgb(255 255 255/.62)"/><stop offset=".2" stop-color="rgb(255 255 255/.06)"/><stop offset=".8" stop-color="rgb(255 255 255/0)"/><stop offset=".93" stop-color="rgb(255 255 255/.4)"/><stop offset="1" stop-color="rgb(60 80 90/.3)"/></linearGradient><linearGradient id="${g}i"><stop stop-color="rgb(40 15 0/.55)"/><stop offset=".25" stop-color="rgb(40 15 0/0)"/><stop offset=".75" stop-color="rgb(40 15 0/0)"/><stop offset="1" stop-color="rgb(40 15 0/.6)"/></linearGradient><linearGradient id="${g}k" x2="0" y2="1"><stop stop-color="${o('.86 .07 74')}"/><stop offset=".3" stop-color="${o('.74 .09 68')}"/><stop offset="1" stop-color="${o('.56 .085 58')}"/></linearGradient><radialGradient id="${g}f"><stop stop-color="rgb(30 20 10/.55)"/><stop offset="1" stop-color="rgb(30 20 10/0)"/></radialGradient></defs>
+    <ellipse cx="180" cy="506" rx="190" ry="17" fill="${u('f')}"/><path d="${J}" fill="rgb(255 255 255/.3)" stroke="rgb(50 70 80/.4)" stroke-width="5"/><g clip-path="${u('c')}"><g class="bs">${beans.map(([a, b, r]) => `<use href="#${g}s" x="-13" y="-10" width="26" height="20" transform="translate(${a.toFixed(1)} ${b.toFixed(1)}) rotate(${r | 0})"/>`).join('')}</g><rect class="sh" x="44" y="140" width="264" height="370" fill="${u('i')}"/></g><g class="ln"></g>
+    <path class="gl" d="${J}" fill="${u('l')}" stroke="rgb(255 255 255/.95)" stroke-width="2.5"/><path d="M62 170Q58 320 64 470" fill="none" stroke="rgb(255 255 255/.85)" stroke-width="7" stroke-linecap="round"/><path d="M82 176Q79 260 81 330" fill="none" stroke="rgb(255 255 255/.5)" stroke-width="3" stroke-linecap="round"/>
+    <rect x="66" y="78" width="220" height="18" rx="9" fill="rgb(255 255 255/.7)" stroke="rgb(255 255 255/.95)" stroke-width="2"/><path d="M84 36Q84 26 94 26H258Q268 26 268 36L262 86H90Z" fill="${u('k')}"/><path d="M84 36Q84 26 94 26H258Q268 26 268 36Q268 44 258 44H94Q84 44 84 36Z" fill="${o('.88 .065 78')}"/>${[[110, 60], [140, 70], [172, 56], [203, 68], [234, 58], [246, 74], [122, 77], [188, 78]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="5" ry="2" fill="rgb(80 40 10/.3)"/>`).join('')}`.replace(/(\d)\.500/g, '$1.5');
+  $('.cups svg').innerHTML = Array.from({ length: 8 }, (_, i) => `<g class="cp" transform="translate(${2 + i * 46} 14)"><path d="M1 6H29V18A11 11 0 0 1 18 29H12A11 11 0 0 1 1 18ZM29 10h3.500a5 5 0 0 1 0 11H29"/></g>`).join('').replace(/\.500/g, '.5');
+  const B = [...s.querySelectorAll('.bs use')], C = [...s.querySelectorAll('.cp')];
+  const lines = () => { const n = days(), gap = (BOT - TOP) * CUP * cups / G, every = Math.ceil(17 / gap); $('.ln').innerHTML = Array.from({ length: n + 1 }, (_, d) => { const q = y(left(d)).toFixed(1), big = !(d % every); return `<path d="M${big ? 254 : 276} ${q}H300" stroke="#fff" stroke-width="${big ? 2.2 : 1.4}" stroke-linecap="round" opacity="${big ? 1 : .8}"/>`; }).join(''); };
+  const tell = (what) => {
+    const n = days(), come = Math.max(0, n - 2) + jump, gr = left(at), lvl = y(gr);
+    B.forEach((b, i) => { b.style.display = gr > 0 && beans[i][1] > lvl + 6 + Math.abs(beans[i][0] - 176) * .05 ? '' : 'none'; }); $('.sh').setAttribute('y', lvl + 6);
+    C.forEach((c, i) => c.classList.toggle('on', i < cups)); $('output').textContent = cups; jar.ariaValueMax = n; jar.ariaValueNow = at; jar.ariaValueText = `${at ? date(at) : 'Today'}, ${gr} grams left`;
+    jar.style.setProperty('--ty', `${jar.offsetHeight * y(left(n - 2)) / 534}px`); jar.style.setProperty('--ny', `${jar.offsetHeight * Math.min(lvl, 480) / 534}px`); $('.tagg').innerHTML = `<b>Parcel</b><span>${date(Math.max(0, n - 2), { weekday: 'short', day: 'numeric', month: 'short' })}</span>`; $('.now b').textContent = `${gr} g`; $('.now span').textContent = at ? date(at, { weekday: 'short', day: 'numeric', month: 'short' }) : 'today'; box.classList.toggle('off', state === 'stop' || jump > 0);
+    const cup = `${cups} ${cups > 1 ? 'cups' : 'cup'} a day`; $('h2').textContent = state === 'stop' ? 'Stopped. Nothing more comes.' : `${state === 'on' ? 'The next one:' : 'You would run out on'} ${date(state === 'on' ? come : n)}`;
+    if (what !== 'day') $('[role=status]').textContent = state === 'stop' ? 'Nothing to pay, nothing to send back. The jar you have is yours.' : state === 'on' ? jump ? 'One left out. Nothing is charged until the next one leaves.' : `500 g for €14.50, two days before the jar is empty. You pay when it leaves, not before.` : `${cup} is ${CUP * cups} g, so 500 g lasts ${n} days. We could bring the next on ${date(Math.max(0, n - 2), { weekday: 'long' })}, two days before.`;
+  };
+  const buttons = (focus) => { const L = { off: [['on', 'Send it like that, €14.50 a jar']], on: [['skip', 'Leave one out'], ['stop', 'Stop it']], stop: [['on', 'Start again']] }[state]; acts.innerHTML = L.map(([k, t]) => `<button class="go${state === 'off' ? '' : ' soft'}" type="button" data-k="${k}">${t}</button>`).join(''); if (focus) acts.firstElementChild.focus({ preventScroll: true }); };
+  acts.onclick = (e) => { const k = e.target.closest('button')?.dataset.k; if (!k) return; if (k === 'skip') { jump += days(); return tell(); } state = k; jump = 0; buttons(true); tell(); };
+  rng.oninput = () => { cups = +rng.value; at = Math.min(at, days()); jump = 0; lines(); tell(); };
+  const to = (n) => { const v = Math.max(0, Math.min(days(), n)); if (v !== at) { at = v; tell('day'); } }; let on = false;
+  const move = (e) => { const r = jar.getBoundingClientRect(), q = (e.clientY - r.y) / r.height * 534, gr = (BOT - q) / (BOT - TOP) * G; to(Math.round((G - gr) / (CUP * cups))); };
+  jar.onpointerdown = (e) => { if (e.button) return; if (e.pointerType !== 'touch') e.preventDefault(); jar.focus({ preventScroll: true, focusVisible: false }); jar.setPointerCapture(e.pointerId); on = true; move(e); }; jar.onpointermove = (e) => { if (on) move(e); }; jar.onpointerup = jar.onpointercancel = () => { on = false; };
+  jar.onkeydown = (e) => { const n = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, PageDown: at + 7, PageUp: at - 7, Home: 0, End: days() }[e.key]; if (n === undefined) return; e.preventDefault(); to(n); };
+  new ResizeObserver(() => tell('day')).observe(jar); lines(); buttons(); tell();
+}
+</script>

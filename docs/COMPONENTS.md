@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**637 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**653 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -734,6 +734,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | Z8 | Size guide |  | finished | `shop-fit` |
 | Z9 | Order on its way |  | finished | `shop-way` |
 | Z10 | Receipt |  | finished | `shop-slip` |
+| Z11 | Market stall with paper bag | empty, filling, paid; six crates, scales, last one back | finished | `shop-market-stall` |
+| Z12 | Wicker basket you see into | full, things out, empty; drag, press or keys | finished | `shop-basket-real` |
+| Z13 | Receipt that prints your order | four questions, one line changed, ready to pay, paid, cash later | finished | `shop-till-roll` |
+| Z14 | Room photo with buying pins | nothing taken, some, all six, in the basket | finished | `shop-lookbook` |
+| Z15 | Tailor's tape finds your size | chest, waist, hips; five sizes, made to fit | finished | `shop-size-tape` |
+| Z16 | Name cut as you type | brass, walnut, leather; empty, up to 14 letters | finished | `shop-engrave` |
+| Z17 | Gift box with three hollows | empty, part full, full, lid on with ribbon, open again | finished | `shop-bundle-box` |
+| Z18 | Jar that knows its refill | offered, on, one left out, stopped; any day looked at | finished | `shop-refill` |
+| Z19 | Return on the parcel's label | nothing ticked, one to three things, three ways, done | finished | `shop-return` |
+| Z20 | Painted vase turned by hand | five places, drag, keys, in the basket | finished | `shop-gallery-spin` |
 
 ## AA. Accounts and settings
 
@@ -746,6 +756,12 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AA5 | Profile |  | finished | `acc-me` |
 | AA6 | Plan and payments |  | finished | `acc-pay` |
 | AA7 | First visit |  | finished | `acc-first` |
+| AA8 | Your key off the rack | rack, code or passkey, wrong code, in, add, take away, hang back | finished | `acc-key-rack` |
+| AA9 | Plan on a ship's telegraph | same, more from today, less from next bill, stop, done, put back | finished | `acc-plan-dial` |
+| AA10 | House front with your curtains | everyone, friends, nobody; seen by a stranger or a friend | finished | `acc-privacy-curtains` |
+| AA11 | Your devices on a table | five lit, one dark, all others dark, brought back | finished | `acc-devices-table` |
+| AA12 | Leaving with a packed box | nothing packed, some, all, box closed, come back | finished | `acc-pack-up` |
+| AA13 | Paper face you cut yourself | six pieces, five cuts, ten colours, tilt, shuffle, save as PNG | finished | `acc-avatar-studio` |
 
 ## AB. Motion
 

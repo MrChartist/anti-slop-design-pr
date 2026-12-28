@@ -624,6 +624,16 @@ Compare | | *shop-beside
 Size guide | | *shop-fit
 Order on its way | | *shop-way
 Receipt | | *shop-slip
+Market stall with paper bag | empty, filling, paid; six crates, scales, last one back | *shop-market-stall
+Wicker basket you see into | full, things out, empty; drag, press or keys | *shop-basket-real
+Receipt that prints your order | four questions, one line changed, ready to pay, paid, cash later | *shop-till-roll
+Room photo with buying pins | nothing taken, some, all six, in the basket | *shop-lookbook
+Tailor's tape finds your size | chest, waist, hips; five sizes, made to fit | *shop-size-tape
+Name cut as you type | brass, walnut, leather; empty, up to 14 letters | *shop-engrave
+Gift box with three hollows | empty, part full, full, lid on with ribbon, open again | *shop-bundle-box
+Jar that knows its refill | offered, on, one left out, stopped; any day looked at | *shop-refill
+Return on the parcel's label | nothing ticked, one to three things, three ways, done | *shop-return
+Painted vase turned by hand | five places, drag, keys, in the basket | *shop-gallery-spin
 ## AA. Accounts and settings | accounts | Accounts | The shortest way in, and an easy way out.
 Sign in | | *acc-in
 Make an account | | *acc-new
@@ -632,6 +642,12 @@ Settings | | *acc-set
 Profile | | *acc-me
 Plan and payments | | *acc-pay
 First visit | | *acc-first
+Your key off the rack | rack, code or passkey, wrong code, in, add, take away, hang back | *acc-key-rack
+Plan on a ship's telegraph | same, more from today, less from next bill, stop, done, put back | *acc-plan-dial
+House front with your curtains | everyone, friends, nobody; seen by a stranger or a friend | *acc-privacy-curtains
+Your devices on a table | five lit, one dark, all others dark, brought back | *acc-devices-table
+Leaving with a packed box | nothing packed, some, all, box closed, come back | *acc-pack-up
+Paper face you cut yourself | six pieces, five cuts, ten colours, tilt, shuffle, save as PNG | *acc-avatar-studio
 ## AB. Motion | live | Motion parts | Whole behaviours, ready to take. Each move says where something came from or where it went.
 Words that arrive | line, word, letter | *type-acts
 Digits that roll | | *move-digits
