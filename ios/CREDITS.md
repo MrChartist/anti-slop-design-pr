@@ -33,3 +33,7 @@ All are CC0: free to use, change and ship. Credit is given because it is fair, n
 | Green | agave | [Aloe Plant](https://stocksnap.io/photo/aloe-plant-NKQWPR6KVP) | Matt Bango |
 | Green | cactus | [Cactus Plant](https://stocksnap.io/photo/cactus-plant-BQSH5CKMHU) | Beauty and Fashion |
 | Green | banana | [Banana Tree](https://stocksnap.io/photo/banana-tree-WO21V5NTPY) | Burst |
+
+## Text in the apps
+
+Margin carries one chapter each of *Walden* (Henry David Thoreau, 1854), *Moby-Dick* (Herman Melville, 1851) and *Alice’s Adventures in Wonderland* (Lewis Carroll, 1865). All three are in the public domain.

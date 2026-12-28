@@ -104,7 +104,7 @@ struct Moon: View {
     var body: some View {
         Canvas { space, size in
             let r = size.width / 2 - 1, c = CGPoint(x: size.width / 2, y: size.height / 2), full = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r))
-            space.stroke(full, with: .foreground.opacity(0.45), lineWidth: 1.5)
+            space.stroke(full, with: .color(.primary.opacity(0.45)), lineWidth: 1.5)
             var lit = Path(); lit.addArc(center: c, radius: r, startAngle: .degrees(-90), endAngle: .degrees(90), clockwise: false); let w = r * (1 - 2 * share)
             lit.addCurve(to: CGPoint(x: c.x, y: c.y - r), control1: CGPoint(x: c.x + w * 1.33, y: c.y + r), control2: CGPoint(x: c.x + w * 1.33, y: c.y - r)); if share > 0 { space.fill(lit, with: .foreground) }
         }

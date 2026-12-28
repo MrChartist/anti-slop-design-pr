@@ -20,18 +20,18 @@ Each app has one idea that could only be its own. None is a recolour of another.
 
 | No. | App | The one idea | Screens | State |
 |---|---|---|---|---|
-| 1 | **Tides** | The day is a sea level. Drag along the day: the water on the screen rises and falls with it, and the light turns | today, the week, one beach, all beaches, warn me, first start, no signal, settings | to do |
-| 2 | **Loaf** | Cooking with floury hands: one step fills the screen, the elbow is enough, timers live on the Lock Screen | recipes, one recipe, step by step, timers, shopping, how it went, first start, empty | to do |
-| 3 | **Night Line** | The next bus is the size of its urgency. The ride counts stops, not minutes | where to, departures, on the way, get off now, saved places, ticket, late or cancelled, settings | to do |
-| 4 | **Hut** | Booking a place to sleep by the walk to it, not by stars | huts on the path, one hut, choose nights, who comes, pay, the booking, door code offline, past stays | to do |
-| 5 | **Cabinet** | A museum in the pocket: an object fills the screen, turn it, light it, hear it | rooms, one object, light it, listen, my shelf, tickets, first start, search | to do |
-| 6 | **Aloud** | A radio you use without looking: the whole screen is the dial | tune, now playing, saved, sleep timer, one programme, search, in the car, no signal | to do |
-| 7 | **Even** | Money between friends told in sentences, settled in one go | who owes what, add by speaking, one friend, a trip, settle, receipts, first start, empty | to do |
-| 8 | **Lamp** | A home is a floor plan with real light in it. Touch the room, not a list | the house, one room, one lamp, scenes, away, who is home, add a lamp, a lamp is lost | to do |
-| 9 | **Green** | Plants ask for one thing a day, and nothing else | today, one plant, add by photograph, a year of leaves, it looks ill, rooms by light, on holiday, empty | to do |
-| 10 | **Margin** | Reading where your notes stand beside the line they belong to | shelf, page, note beside a line, all notes, type and light, search in book, finished, first start | to do |
-| 11 | **Pace** | A run told by the next thing you will feel, not by twenty figures | ready, running, paused, the run, the week, a route, watch face, first start | to do |
-| 12 | **Post** | Letters that take a day to arrive, on purpose | desk, write, choose paper, on its way, arrived, one friend, drawer, first start | to do |
+| 1 | **Tides** | The day is a sea level. Drag along the day: the water on the screen rises and falls with it, and the light turns | today, the week, one beach, all beaches, warn me, first start, no signal, settings | written |
+| 2 | **Loaf** | Cooking with floury hands: one step fills the screen, the elbow is enough, timers live on the Lock Screen | recipes, one recipe, step by step, timers, shopping, how it went, first start, empty | written |
+| 3 | **Night Line** | The next bus is the size of its urgency. The ride counts stops, not minutes | where to, departures, on the way, get off now, saved places, ticket, late or cancelled, settings | written |
+| 4 | **Hut** | Booking a place to sleep by the walk to it, not by stars | huts on the path, one hut, choose nights, who comes, pay, the booking, door code offline, past stays | written |
+| 5 | **Cabinet** | A museum in the pocket: an object fills the screen, turn it, light it, hear it | rooms, one object, light it, listen, my shelf, tickets, first start, search | written |
+| 6 | **Aloud** | A radio you use without looking: the whole screen is the dial | tune, now playing, saved, sleep timer, one programme, search, in the car, no signal | written |
+| 7 | **Even** | Money between friends told in sentences, settled in one go | who owes what, add by speaking, one friend, a trip, settle, receipts, first start, empty | written |
+| 8 | **Lamp** | A home is a floor plan with real light in it. Touch the room, not a list | the house, one room, one lamp, scenes, away, who is home, add a lamp, a lamp is lost | written |
+| 9 | **Green** | Plants ask for one thing a day, and nothing else | today, one plant, add by photograph, a year of leaves, it looks ill, rooms by light, on holiday, empty | written |
+| 10 | **Margin** | Reading where your notes stand beside the line they belong to | shelf, page, note beside a line, all notes, type and light, search in book, finished, first start | written |
+| 11 | **Pace** | A run told by the next thing you will feel, not by twenty figures | ready, running, paused, the run, the week, a route, watch face, first start | written |
+| 12 | **Post** | Letters that take a day to arrive, on purpose | desk, write, choose paper, on its way, arrived, one friend, drawer, first start | written |
 
 12 apps, 96 screens. Each also gets, where it earns it: a Home Screen widget, a Lock Screen widget, a Live Activity, a control for Control Centre, and an iPad layout.
 

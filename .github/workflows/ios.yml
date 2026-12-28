@@ -29,9 +29,9 @@ jobs:
         with: { sparse-checkout: ios }
       - run: READ_ONLY=1 ios/shoot.sh "$RUNNER_TEMP/shots" $(echo '${{ needs.which.outputs.apps }}' | tr -d '[]",')
   app:
-    needs: [which, read]
-    # pictures only when every app reads right, so that no Mac is kept busy for nothing
-    if: needs.which.outputs.apps != '[]'
+    needs: which
+    # an app that reads wrong stops at its own first step and does not hold up the others
+    if: ${{ !cancelled() && needs.which.result == 'success' && needs.which.outputs.apps != '[]' }}
     strategy: { fail-fast: false, matrix: { app: '${{ fromJSON(needs.which.outputs.apps) }}' } }
     # the Intel Macs start at once; the others are often all taken
     runs-on: macos-26-intel
@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: ios }
-      - run: ALREADY_READ=1 ios/shoot.sh "$RUNNER_TEMP/shots" "${{ matrix.app }}"
+      - run: ios/shoot.sh "$RUNNER_TEMP/shots" "${{ matrix.app }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-${{ matrix.app }}', path: '${{ runner.temp }}/shots', retention-days: 5 }

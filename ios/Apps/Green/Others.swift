@@ -14,6 +14,7 @@ struct AddView: View {
     @State private var thirst = 7.0
 
     var body: some View {
+        let data = data
         NavigationStack {
             Form {
                 Section {
