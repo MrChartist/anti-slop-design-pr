@@ -59,3 +59,7 @@ test('photo: finds what matters, where words can stand and how dark it has to be
   assert.ok(of('phone').words.side === 'top'); assert.equal(of('wide').soft, false); assert.equal(readPhoto(grid, 800, 533).frames.find((f) => f.id === 'wide').soft, true);
   assert.deepEqual(readPhoto(grid, 3000, 2000, [0.1, 0.5]).frames.find((f) => f.id === 'phone').pos[0], 0, 'the person’s word counts more than the guess');
 });
+test('links at the top that a phone loses are named, and a menu button answers for them', { skip: !browser && 'no browser here' }, async () => {
+  const { checkup, checkupText } = await import('../skills/anti-slop-design-pro/scripts/lib/checkup.mjs'), run = async (f) => checkupText(await checkup(new URL(`./fixtures/${f}.html`, import.meta.url).pathname, { out: mkdtempSync(join(tmpdir(), 'antislop-top-')) }));
+  assert.match(await run('topnav'), /How long it takes[^\n]*gone from the top, and no button opens them/); assert.doesNotMatch(await run('topnav-button'), /gone from the top/);
+});

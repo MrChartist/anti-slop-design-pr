@@ -34081,6 +34081,9 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       }
       const gone = d.acts.filter(([n, , on]) => on && !m.acts.some(([k2, , z]) => k2 === n && z));
       if (gone.length && !m.page.list.some((x) => x.shown && gone.some(([n]) => x.name.startsWith(n)))) night0.push({ level: 1, kind: "button", part: gone[0][0], what: `on the phone it is not there${gone.length > 1 ? `, nor \u201C${gone[1][0]}\u201D` : ""}: what can be done with a row on a computer cannot be done there`, fix: "Show the buttons of a row on the phone too, under it or in a menu.", sizes: ["phone"] });
+      const top = d.page.list.filter((x) => x.kind === "link" && x.shown && x.y < 160 && x.to && x.to !== "#"), near4 = new Set(m.page.list.filter((x) => x.kind === "link" && x.shown && x.y < 900).map((x) => x.to)), away = top.filter((x, j) => !near4.has(x.to) && top.findIndex((y) => y.to === x.to) === j);
+      const way = m.page.list.some((x) => x.shown && x.y < 900 && (x.kind === "menu" || x.kind === "button" && !d.page.list.some((y) => y.i === x.i && y.shown)));
+      if (away.length > 1 && !way) night0.push({ level: 2, kind: "nav", part: away.map((x) => x.name).slice(0, 4).join(", "), what: `on the phone these links are gone from the top, and no button opens them${away.some((x) => m.page.list.some((y) => y.kind === "link" && y.shown && y.to === x.to)) ? ". They stand only further down" : ""}`, fix: "Put them behind a button that says Menu, in a bar at the thumb, or in a row under the name.", sizes: ["phone"] });
       Object.assign(site, { sizes, dark, more: night0, eyes, night, tough, v: verdict(eyes.findings, limits) });
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
