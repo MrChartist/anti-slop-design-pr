@@ -2541,7 +2541,18 @@ function measure() {
     const clip = s.webkitBackgroundClip === "text" || s.backgroundClip === "text";
     const c = rgba(s.webkitTextFillColor || s.color);
     const ink2 = clip ? null : inkBox(e), twin = ink2 && !e.closest('[aria-hidden="true"]') && twins.find((k2) => k2.t === t2 && k2.e !== e && (k2.b ??= inkBox(k2.e)) && Math.abs(k2.b[0] - ink2[0]) < 3 && Math.abs(k2.b[1] - ink2[1]) < 3 && Math.abs(k2.b[2] - ink2[2]) < 4);
+    let flat = null;
+    for (let n = e, solid = null; n && cs.has(n); n = n.parentElement) {
+      const z = cs.get(n), g = rgba(z.backgroundColor);
+      if (z.backgroundImage !== "none") break;
+      if (!solid && g[3] > 0.99) solid = g.slice(0, 3);
+      if (z.position === "fixed") {
+        flat = solid;
+        break;
+      }
+    }
     texts.push({
+      flat,
       t: t2.slice(0, 200),
       n: name2(e),
       tag: e.tagName.toLowerCase(),
@@ -2857,6 +2868,7 @@ async function paint(page, m) {
   }
   if (seen) m.vivid = vivid / seen;
   for (const t2 of list2) {
+    if (t2.flat) t2.px = [t2.flat];
     if (!t2.px) continue;
     const row = t2.px.map((bg) => {
       const fg = bg.map((v, i) => t2.raw[i] * t2.raw[3] + v * (1 - t2.raw[3]));
@@ -28920,6 +28932,19 @@ function breakage() {
     if (e.clientWidth < 4 || e.clientHeight < 4) return false;
     return /hidden|clip/.test(s.overflowX) && s.textOverflow !== "ellipsis" && e.scrollWidth > e.clientWidth + 2 || /hidden|clip/.test(s.overflowY) && !(s.webkitLineClamp > 0) && e.scrollHeight > e.clientHeight + 4;
   });
+  for (const e of leaf) {
+    const b = e.getBoundingClientRect();
+    let k2 = 0;
+    for (const p of ancestors(e)) {
+      if (++k2 > 4) break;
+      const s = getComputedStyle(p);
+      if (/auto|scroll/.test(s.overflowY)) break;
+      if (!/hidden|clip/.test(s.overflowY)) continue;
+      const q2 = p.getBoundingClientRect();
+      if (q2.height > 30 && b.bottom > q2.bottom + 8 && b.left < q2.right && b.right > q2.left && !cut.includes(e) && !p.querySelector("[aria-expanded=false]")) cut.push(e);
+      break;
+    }
+  }
   if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name2).join("; ")}`);
   const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
   if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name2).join("; ")}`);
@@ -28962,13 +28987,13 @@ var CASES = [
   ["long words, phone", 390, 844, (w2) => {
     for (const e of document.querySelectorAll("h1,h2,h3,button,a,td,th,label,li")) {
       const n = [...e.childNodes].filter((k2) => k2.nodeType === 3 && k2.textContent.trim()).pop();
-      if (n && new RegExp("\\p{L}{4}", "u").test(n.data)) n.textContent += ` ${w2}`;
+      if (n && new RegExp("\\p{L}{4}", "u").test(n.data)) n.textContent += ` ${/^(?:BUTTON|A)$/.test(e.tagName) && n.data.trim().length < 10 ? w2.slice(0, 6) : w2}`;
     }
   }],
   ["long words, desktop", 1440, 900, (w2) => {
     for (const e of document.querySelectorAll("h1,h2,h3,button,a,td,th,label,li")) {
       const n = [...e.childNodes].filter((k2) => k2.nodeType === 3 && k2.textContent.trim()).pop();
-      if (n && new RegExp("\\p{L}{4}", "u").test(n.data)) n.textContent += ` ${w2}`;
+      if (n && new RegExp("\\p{L}{4}", "u").test(n.data)) n.textContent += ` ${/^(?:BUTTON|A)$/.test(e.tagName) && n.data.trim().length < 10 ? w2.slice(0, 6) : w2}`;
     }
   }],
   ["text at 200%", 1280, 900, () => {
@@ -29438,6 +29463,1283 @@ init_look();
 import { existsSync as existsSync14, mkdirSync as mkdirSync6, readFileSync as readFileSync13, readdirSync as readdirSync3, statSync as statSync2, writeFileSync as writeFileSync5 } from "node:fs";
 import { dirname as dirname5, join as join7, relative as relative3, resolve as resolve8 } from "node:path";
 import { fileURLToPath as fileURLToPath3, pathToFileURL as pathToFileURL6 } from "node:url";
+
+// skills/anti-slop-design-pro/scripts/lib/truth.mjs
+var PRICE = String.raw`(?:[$€£₹¥]|\bRs\.?\s?|\bUSD\s?|\bEUR\s?)\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d.]*(?:,\d\d)?)\s?(?:€|kr|zł)`;
+function plainly(phone) {
+  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), css = getComputedStyle, lines2 = T3.lines();
+  const slip = lines2.find(([e, t2]) => !e.closest("code,pre,kbd,samp") && /\bundefined\b|\bNaN\b|\[object \w+\]|\bInvalid Date\b|\{\{[^}]*\}\}|\$\{\w|\blorem ipsum\b|(?:^|[\s:£$€₹])null(?:$|[\s,.])|\d\.\d{5,}/i.test(t2));
+  if (slip) tell(1, slip[0], "reading", `the workings show: \u201C${slip[1].slice(0, 60)}\u201D`, "A value was missing or not rounded when this was written out. Give it one, or leave the line away.");
+  for (const a of document.querySelectorAll('a[href^="tel:"],a[href^="mailto:"]')) {
+    if (!T3.seen(a)) continue;
+    const tel = a.protocol === "tel:", to = decodeURIComponent(a.getAttribute("href").replace(/^\w+:/, "").split("?")[0]), t2 = T3.clean(a.innerText);
+    if (tel) {
+      const x = t2.replace(/\D/g, ""), y = to.replace(/\D/g, "");
+      if (x.length > 6 && y.length > 5 && x.slice(-6) !== y.slice(-6)) {
+        tell(1, a, "link", `it shows ${t2} and dials ${to}`, "Make both the same number.");
+        break;
+      }
+      if (y.length < 3) {
+        tell(1, a, "link", "it dials no number", "Put the number after tel:.");
+        break;
+      }
+    } else if (/@/.test(t2) && to && !t2.toLowerCase().includes(to.toLowerCase())) {
+      tell(1, a, "link", `it shows ${t2} and writes to ${to}`, "Make both the same address.");
+      break;
+    }
+  }
+  for (const l of document.querySelectorAll("label[for]")) if (T3.seen(l) && !document.getElementById(l.htmlFor)) {
+    tell(2, l, "field", "a press on this label does nothing: it points at a field that is not there", "Give the field that id.");
+    break;
+  }
+  const own2 = /* @__PURE__ */ new Map();
+  for (const l of document.querySelectorAll("label[for]")) {
+    const q2 = l.control;
+    if (!q2 || !T3.seen(l)) continue;
+    if (own2.has(q2) && T3.clean(l.innerText) !== T3.clean(own2.get(q2).innerText)) {
+      tell(1, l, "field", `this label belongs to the field of \u201C${T3.clean(own2.get(q2).innerText).slice(0, 40)}\u201D: a press on it lands there`, "Each label names its own field with for.");
+      break;
+    }
+    own2.set(q2, l);
+  }
+  for (const q2 of document.querySelectorAll("input,textarea")) {
+    if (!T3.seen(q2) || q2.disabled || q2.readOnly) continue;
+    const h = `${q2.type} ${q2.name} ${q2.id} ${q2.autocomplete} ${T3.name(q2)}`, m = q2.maxLength;
+    if (m > 0 && (/e-?mail/i.test(h) && m < 40 || /\b(?:name|surname)\b/i.test(h) && !/user/i.test(h) && m < 24 || /phone|\btel\b|mobile/i.test(h) && m < 13 || /address|street/i.test(h) && m < 30)) {
+      tell(2, q2, "field", `it takes only ${m} letters; real ones are longer`, "Take the limit out, or make it far larger.");
+      break;
+    }
+  }
+  for (const q2 of document.querySelectorAll("input,textarea")) {
+    if (!T3.seen(q2) || q2.disabled || q2.readOnly) continue;
+    if (/text|email|tel|password|textarea|search/.test(q2.type)) {
+      const ev = new ClipboardEvent("paste", { bubbles: true, cancelable: true, clipboardData: new DataTransfer() });
+      q2.dispatchEvent(ev);
+      if (ev.defaultPrevented) {
+        tell(1, q2, "field", "it refuses what is pasted", "Let people paste; password managers and long addresses depend on it.");
+        break;
+      }
+    }
+  }
+  for (const f3 of document.querySelectorAll("form")) {
+    const b = [...f3.querySelectorAll("button,input[type=submit]")].find((x) => x.type === "submit" && !x.disabled);
+    if (b && f3.querySelector("input:not([type=hidden])") && T3.seen(b) && /^(?:remove|delete|cancel|clear|reset|back|close|×|✕|−|-|\+|fewer|more|less)\b/i.test(T3.name(b)) && [...f3.querySelectorAll("button")].filter((x) => x.type === "submit").length > 1) {
+      tell(1, b, "form", "pressing Enter in a field of this form presses this button, because it comes first", 'Give it type="button".');
+      break;
+    }
+  }
+  if (!phone) for (const box of document.querySelectorAll("nav,ul,form,div,header,footer,section")) {
+    const s = css(box);
+    if (!/flex|grid/.test(s.display)) continue;
+    const k2 = [...box.children].filter((e) => T3.seen(e) && (e.matches("a[href],button,input,select") || e.querySelector("a[href],button,input,select")));
+    if (k2.length < 2) continue;
+    const back = /reverse/.test(s.flexDirection), moved = k2.some((e) => css(e).order !== "0");
+    if (!back && !moved) continue;
+    const at4 = k2.map((e) => e.getBoundingClientRect()), off = at4.some((b, i) => i && (b.bottom <= at4[i - 1].top + 2 || Math.abs(b.top - at4[i - 1].top) < 8 && b.right <= at4[i - 1].left + 2));
+    if (off) {
+      tell(2, k2[0], "button", "Tab goes through this group in another order than the eye", "Put them in the page in the order they are seen, without order or row-reverse.");
+      break;
+    }
+  }
+  const here = [...document.querySelectorAll("nav [aria-current=page],header [aria-current=page]")].filter((a) => a.matches("a[href]") && T3.seen(a)), tidy2 = (u) => u.split(/[#?]/)[0].replace(/\/index\.html?$/, "/");
+  if (here.length && !here.some((a) => tidy2(a.href) === tidy2(location.href)) && [...document.querySelectorAll("nav a[href]")].some((a) => tidy2(a.href) === tidy2(location.href))) tell(2, here[0], "nav", "the menu marks this as the page they are on, and it is another", 'Set aria-current="page" on the link of this page.');
+  const bars = [...document.querySelectorAll("header,nav,div,aside,footer,section")].filter((e) => /fixed|sticky/.test(css(e).position) && T3.seen(e) && !e.closest("dialog,[role=dialog]"));
+  {
+    const was = scrollY;
+    scrollTo({ top: Math.min(1200, document.documentElement.scrollHeight / 2), behavior: "instant" });
+    const tall = bars.map((e) => [e, e.getBoundingClientRect()]).filter(([, b]) => b.width > innerWidth * 0.8 && b.top < innerHeight && b.bottom > 0 && b.top > -4), sum = tall.filter(([e]) => !tall.some(([o]) => o !== e && o.contains(e))).reduce((n, [, b]) => n + Math.min(b.bottom, innerHeight) - Math.max(b.top, 0), 0);
+    if (tall.length && sum > innerHeight * 0.33 && document.documentElement.scrollHeight > innerHeight * 1.6) tell(2, tall[0][0], "nav", `what stays on the screen takes ${Math.round(sum / innerHeight * 100)}% of it while they read`, "Keep only one low bar, or let it go when they scroll down.");
+    scrollTo({ top: was, behavior: "instant" });
+  }
+  const ghosts = [...document.querySelectorAll("main p,main h1,main h2,main h3,main li,main figure,main article")].filter((e) => {
+    if (e.closest("[aria-hidden=true],[hidden],dialog,[role=menu],[role=tabpanel],[inert]") || !T3.clean(e.textContent)) return false;
+    const b = e.getBoundingClientRect();
+    if (b.width < 60 || b.height < 12) return false;
+    let o = 1;
+    for (let q2 = e; q2 && q2 !== document.body; q2 = q2.parentElement) {
+      const s = css(q2);
+      if (s.visibility === "hidden" && q2 !== e || /absolute|fixed/.test(s.position)) return false;
+      o *= Number(s.opacity);
+    }
+    return o < 0.06;
+  });
+  if (ghosts.length) tell(1, ghosts[0], "reading", `it never appears: \u201C${T3.clean(ghosts[0].textContent).slice(0, 44)}\u201D takes room but stays invisible${ghosts.length > 1 ? ` (${ghosts.length} like this)` : ""}`, "Show it from the start, and let the script only add the movement.");
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const a = document.getAnimations().find((x) => x.playState === "running" && x.effect?.getTiming().iterations === Infinity && x.effect.target && T3.seen(x.effect.target) && x.effect.target.getBoundingClientRect().width > 60 && !x.effect.target.closest("[role=progressbar],[class*=spin i],[class*=load i],[aria-busy=true]"));
+    if (a) tell(2, a.effect.target, "picture", "it goes on moving for people whose device asks for less movement", "Stop it inside @media (prefers-reduced-motion: reduce).");
+  }
+  for (const i of document.querySelectorAll("img[alt]")) if (T3.seen(i) && /^(?:img|dsc|image|photo|picture|untitled|screenshot|banner|hero)?[-_ ]?\d*(?:\.\w{3,4})?$|\.(?:jpe?g|png|webp|svg|gif)$/i.test(i.alt.trim()) && i.alt.trim()) {
+    tell(2, i, "picture", `its description is only \u201C${i.alt}\u201D`, "Say what is to be seen, or leave alt empty when it adds nothing.");
+    break;
+  }
+  for (const e of lines2.filter(([e2, t2]) => /^(?:sold out|fully booked|out of stock|ausverkauft|no longer available)[.!]?$/i.test(t2)).map(([e2]) => e2)) {
+    let b = e;
+    for (let k2 = 0; k2 < 4 && b.parentElement && !b.matches("li,tr,article,fieldset,label"); k2++) b = b.parentElement;
+    const go = T3.controls(b).find((x) => /^(?:book|buy|add|order|reserve|choose|get)/i.test(T3.name(x)) && x.ariaDisabled !== "true");
+    if (go && b.matches("li,tr,article,label")) {
+      tell(2, go, "button", "it says sold out, and can still be pressed", "Take the button away, or offer a waiting list.");
+      break;
+    }
+  }
+  return out;
+}
+async function truth({ p, part, say, phone, tap, sel, wait }) {
+  const all3 = async (l) => {
+    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+  };
+  await part(async () => all3(await p.evaluate(plainly, phone)));
+  await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t, once = {};
+      return [...document.querySelectorAll("[aria-expanded],summary")].filter((e) => T3.seen(e) && !e.disabled && !e.matches("input") && e.getAttribute("aria-expanded") !== "true" && !e.closest("dialog,[role=menu]")).filter((e) => (once[e.className] = (once[e.className] || 0) + 1) < 4).slice(0, 10).map((e) => T3.mark(e, "fold"));
+    });
+    for (const x of l) {
+      const n = await p.evaluate((i) => {
+        const T3 = window.__t;
+        T3.n = new Set(T3.lines().map(([e]) => e));
+        T3.m = T3.controls().length;
+        return T3.n.size;
+      }, x.i);
+      if (!await tap(x.i)) continue;
+      await wait(450);
+      if (!await p.evaluate(() => Boolean(window.__t))) return;
+      const r = await p.evaluate(([i]) => {
+        const T3 = window.__t, e = T3.at(i), now = T3.lines().filter(([q2]) => !T3.n.has(q2)), open2 = e.matches("summary") ? e.parentElement.open : e.ariaExpanded === "true", box = document.getElementById(e.getAttribute("aria-controls")) || (e.matches("summary") ? e.parentElement : now[0]?.[0].closest("[id],section,div,ul"));
+        let cut = 0;
+        for (let q2 = now[0]?.[0]; q2 && q2 !== document.body && !cut; q2 = q2.parentElement) {
+          const s = getComputedStyle(q2);
+          if (/hidden|clip/.test(s.overflowY) && q2.scrollHeight > q2.clientHeight + 12 && q2.clientHeight > 4 && !e.contains(q2) && !q2.contains(e)) cut = q2.scrollHeight - q2.clientHeight;
+          if (q2 === box) break;
+        }
+        return { open: open2, came: now.length > 0 || T3.controls().length !== T3.m || Boolean(box && T3.seen(box) && box.querySelector("img,svg")), cut };
+      }, [x.i]);
+      if (r.open && !r.came) await say(1, x, "it says it is open, and nothing has opened", "Show what it stands for, or take the button away.");
+      else if (r.came && !r.open && !await p.evaluate((i) => window.__t.at(i).matches("summary"), x.i)) await say(2, x, "it opens, and tells a screen reader that it is still closed", "Set aria-expanded together with what is shown.");
+      else if (r.cut) await say(1, x, `what it opens is cut off: ${r.cut}px of it cannot be seen`, "Let the opened part be as high as its content.");
+      if (r.came) {
+        await tap(x.i);
+        await wait(300);
+      }
+    }
+  });
+  await part(async () => {
+    const g = await p.evaluate(() => {
+      const T3 = window.__t, groups = [], own2 = (e) => T3.clean(e.innerText || e.textContent).replace(/\s*\(?\d+\)?$/, "");
+      for (const s of document.querySelectorAll("main select")) if (T3.seen(s) && !s.closest("dialog") && s.options.length > 2 && !/sort|order|per page|amount|quantity|how many/i.test(`${T3.name(s)} ${s.name} ${s.id}`)) groups.push([...s.options].map((o) => ({ s: T3.mark(s, "field").i, v: o.value, t: T3.clean(o.textContent) })));
+      for (const b of document.querySelectorAll("main ul,main div,main nav,main fieldset,main [role=group]")) {
+        const k2 = [...b.querySelectorAll('button,input[type=radio],a[href^="#"],a[href^="?"]')].filter((e) => T3.seen(e) || e.labels?.[0] && T3.seen(e.labels[0]));
+        if (k2.length > 2 && k2.length < 14 && k2.every((e) => e.closest("ul,div,nav,fieldset,[role=group]") === b || e.closest("li")?.parentElement === b || e.closest("label")?.parentElement === b) && k2.some((e) => e.matches("[aria-pressed],[aria-selected],[aria-current],:checked,[class*=active i],[class*=on]")) && !b.closest("dialog,[role=tablist]")) groups.push(k2.map((e) => ({ i: T3.mark(e.matches("input") ? e.labels?.[0] || e : e, "choice").i, t: own2(e.matches("input") ? e.labels?.[0] || e : e) })));
+      }
+      const lists = [...document.querySelectorAll("main ul,main ol,main tbody,main div,main section")].map((b) => [b, [...b.children].filter((c) => T3.clean(c.textContent).length > 14)]).filter(([b, k2]) => k2.length > 2 && k2.every((c) => c.tagName === k2[0].tagName) && !b.closest("nav,form,dialog"));
+      T3.shown = () => (T3.list?.isConnected ? [...T3.list.children] : []).filter((c) => T3.seen(c) && T3.clean(c.innerText).length > 14).map((c) => T3.clean(c.innerText).toLowerCase());
+      for (const opts of groups) {
+        const o = opts.filter((x) => new RegExp("\\p{L}{3}", "u").test(x.t) && !/^(?:all|any|every|everything|both|alle|tous)\b/i.test(x.t));
+        if (o.length < 2) continue;
+        for (const [b, k2] of lists.sort((x, y) => y[1].length - x[1].length)) {
+          if (opts.some((x) => b.contains(T3.at(x.i || x.s)))) continue;
+          const has = k2.map((c) => o.filter((x) => new RegExp(`(?<!\\p{L})${x.t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu").test(T3.clean(c.innerText))));
+          if (has.filter((h) => h.length === 1).length < k2.length * 0.85) continue;
+          T3.list = b;
+          return { o: o.map((x) => ({ ...x, n: has.filter((h) => h.length === 1 && h[0] === x).length })), total: k2.length };
+        }
+      }
+      return null;
+    });
+    if (!g) return;
+    const before = await p.evaluate(() => window.__t.shown().length);
+    let same = 0, tried = 0;
+    for (const o of g.o.slice(0, 5)) {
+      if (o.s) await p.evaluate(([i, v]) => window.__t.set(window.__t.at(i), v), [o.s, o.v]);
+      else if (!await tap(o.i)) continue;
+      await wait(400);
+      const r = await p.evaluate((t2) => {
+        const T3 = window.__t;
+        if (!T3) return null;
+        const l = T3.shown(), re2 = new RegExp(`(?<!\\p{L})${t2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu");
+        return { n: l.length, other: l.filter((x2) => !re2.test(x2)), live: T3.list.isConnected };
+      }, o.t);
+      if (!r || !r.live) return;
+      tried++;
+      if (r.n === before && r.other.length === before - o.n) {
+        same++;
+        continue;
+      }
+      const x = { i: o.i || o.s, kind: "choice", name: o.t, sig: `filter|${o.t}` };
+      if (r.other.length) {
+        await say(1, x, `asked for \u201C${o.t}\u201D, the list also shows \u201C${r.other[0].slice(0, 40)}\u201D`, "Compare the same field the list prints.");
+        return;
+      }
+      if (r.n < o.n && !await p.evaluate(() => document.querySelectorAll("[aria-label*=page i],[class*=pag i]").length)) {
+        await say(1, x, `asked for \u201C${o.t}\u201D, the list shows ${r.n} of the ${o.n} it has`, "Compare the same field the list prints.");
+        return;
+      }
+    }
+    if (tried > 1 && same === tried) await say(1, { i: g.o[0].i || g.o[0].s, kind: "choice", name: g.o[0].t, sig: "filter|dead" }, "it is marked as chosen, but the list stays as it was", "Filter the list by the chosen word.");
+  });
+  await part(async () => {
+    const q2 = await p.evaluate((re2) => {
+      const T3 = window.__t, R2 = new RegExp(re2, "gi");
+      T3.money = (t2) => [...t2.matchAll(R2)].map((m) => parseFloat((m[1] || m[2].replace(/\.(?=\d{3})/g, "").replace(",", ".")).replace(/,/g, "")));
+      T3.sum = () => {
+        const l = T3.lines().map(([e, t2]) => [e, t2, T3.money(t2)]), at4 = l.filter(([e, t2]) => /\b(?:total|to pay|sum|altogether|you pay|amount due|gesamt)\b/i.test(t2) && !/subtotal/i.test(t2));
+        for (const [e, t2, m] of at4.reverse()) {
+          if (m.length) return m[m.length - 1];
+          let b2 = e;
+          for (let k2 = 0; k2 < 3 && b2.parentElement; k2++) {
+            b2 = b2.parentElement;
+            const n2 = T3.money(T3.clean(b2.innerText));
+            if (n2.length) return n2[n2.length - 1];
+          }
+        }
+        return null;
+      };
+      const s = T3.sum();
+      if (s === null) return null;
+      const n = [...document.querySelectorAll("main input[type=number],main input[inputmode=numeric],main select")].filter((e) => T3.seen(e) && !e.disabled && /amount|quantit|qty|how many|number|people|guests?|nights|tickets?|seats?|adults?|child|senior|student|full|concession|pieces|copies/i.test(`${T3.name(e)} ${e.name} ${e.id}`) && (e.tagName !== "SELECT" || [...e.options].filter((o) => /^\d+\b/.test(o.textContent.trim())).length > 1)), plus = T3.controls().filter((e) => e.matches("button") && /^(?:\+|one more|more|add one|increase)|\bone more\b/i.test(T3.name(e)));
+      T3.all = () => T3.money(T3.clean(document.querySelector("main").innerText));
+      return n.length ? { x: T3.mark(n[0], "field"), how: "type" } : plus.length ? { x: T3.mark(plus[0]), how: "press" } : null;
+    }, PRICE);
+    if (!q2) return;
+    const step = async () => {
+      if (q2.how === "press") await tap(q2.x.i);
+      else await p.evaluate((i) => {
+        const T3 = window.__t, e = T3.at(i);
+        if (e.tagName === "SELECT") {
+          const o = [...e.options], k2 = Math.min(o.length - 1, e.selectedIndex + 1);
+          T3.set(e, o[k2].value);
+        } else {
+          e.focus();
+          T3.set(e, String(Number(e.value || 0) + 1));
+          e.blur();
+        }
+      }, q2.x.i);
+      await wait(350);
+      return p.evaluate((i) => {
+        const T3 = window.__t, e = T3?.at(i);
+        return T3 ? { s: T3.sum(), m: T3.all(), at: e?.value } : null;
+      }, q2.x.i);
+    };
+    const a = await step(), b = a && await step(), c = b && await step();
+    if (!c || [a, b, c].some((r) => r.s === null)) return;
+    if (q2.how === "type" && (a.at === b.at || b.at === c.at)) return;
+    if (a.s === b.s && b.s === c.s) {
+      const near4 = await p.evaluate((i) => {
+        const e = window.__t.at(i), f3 = e.closest("form,section,main");
+        return /total/i.test(f3?.innerText || "");
+      }, q2.x.i);
+      if (near4) await say(1, q2.x, `one more, and the total stays at ${c.s}`, "Work the total out again whenever a number changes.");
+      return;
+    }
+    const d1 = b.s - a.s, d2 = c.s - b.s, known2 = (d) => c.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011) || b.m.some((m) => Math.abs(m - Math.abs(d)) < 0.011);
+    if (d2 < 0 || Math.abs(d1 - d2) > 0.011 && !known2(d1) && !known2(d2)) await say(1, q2.x, `one more each time, and the total goes ${a.s}, ${b.s}, ${c.s}`, "Work it out from the numbers and prices on the page each time, not from the last total.");
+    else if (!known2(d2) && Math.abs(d1 - d2) < 0.011) await say(2, q2.x, `one more adds ${Math.round(d2 * 100) / 100} to the total, and that price stands nowhere on the page`, "Use the price that is shown, or show the one that is used.");
+  });
+  await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t;
+      return [...document.querySelectorAll("form")].filter((f3) => T3.seen(f3) && !f3.closest("dialog")).slice(0, 4).map((f3) => {
+        const b = [...f3.querySelectorAll("button,input[type=submit]")].filter((x) => x.type === "submit" && T3.seen(x));
+        if (!b.length || !b.every((x) => x.disabled || x.ariaDisabled === "true")) return null;
+        T3.good(f3);
+        for (const c of f3.querySelectorAll("input[type=checkbox]")) if (!c.checked) c.click();
+        for (const q2 of T3.fields(f3)) {
+          q2.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
+          q2.dispatchEvent(new Event("blur"));
+        }
+        return { f: T3.mark(b[0], "form") };
+      }).filter(Boolean);
+    });
+    await wait(500);
+    for (const x of l) if (await p.evaluate((i) => {
+      const b = window.__t.at(i);
+      return b && T_off(b);
+      function T_off(q2) {
+        return q2.disabled || q2.ariaDisabled === "true";
+      }
+    }, x.f.i)) await say(2, x.f, "everything is filled in, and the button still cannot be pressed: nobody says what is missing", "Leave it pressable, and let the form say what it needs.");
+  });
+  await part(async () => {
+    const d = await p.evaluate(() => {
+      const T3 = window.__t, q2 = [...document.querySelectorAll("input[type=date]")].find((e) => T3.seen(e) && !e.disabled && !/birth|born|from|since|issued|bought|purchase|start/i.test(`${T3.name(e)} ${e.name} ${e.id}`) && /book|reserv|visit|appointment|deliver|collect|come|arriv|table|ticket|when|day/i.test(`${T3.name(e)} ${e.name} ${e.id} ${document.title} ${e.form?.innerText.slice(0, 300) || ""}`)), f3 = q2?.form;
+      if (!f3) return null;
+      T3.good(f3);
+      T3.set(q2, new Date(Date.now() - 9 * 864e5).toISOString().slice(0, 10));
+      q2.dispatchEvent(new Event("blur"));
+      if (!q2.validity.valid) return null;
+      const b = T3.send(f3);
+      T3.n = T3.wrong(document.body).length;
+      return b ? { x: T3.mark(q2, "field"), b: T3.mark(b).i } : null;
+    });
+    if (!d) return;
+    await tap(d.b);
+    await wait(700);
+    if (await p.evaluate((i) => {
+      const T3 = window.__t, q2 = T3?.at(i);
+      return Boolean(T3) && T3.wrong(document.body).length <= T3.n && !q2?.matches("[aria-invalid=true]");
+    }, d.x.i)) await say(1, d.x, "a day that is already over is taken without a word", "Set min to today, and say so when an earlier day is typed.");
+  });
+  await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t;
+      return [...document.querySelectorAll('a[href^="#"]')].filter((a) => T3.seen(a) && a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1))) && !/skip|top/i.test(T3.name(a))).slice(0, 4).map((a) => T3.mark(a, "link"));
+    });
+    for (const x of l) {
+      if (!await tap(x.i)) continue;
+      await wait(700);
+      const r = await p.evaluate((i) => {
+        const T3 = window.__t, a = T3.at(i), e = document.getElementById(decodeURIComponent(a.hash.slice(1))), h = e.matches("h1,h2,h3,h4") ? e : e.querySelector("h1,h2,h3,h4") || e, b = h.getBoundingClientRect();
+        if (b.top > innerHeight || b.bottom < -40) return null;
+        const o = document.elementFromPoint(Math.max(2, Math.min(innerWidth - 2, b.left + Math.min(60, b.width / 2))), Math.max(1, b.top + Math.min(b.height / 2, 20)));
+        if (b.bottom < 4) return T3.clean(h.innerText).slice(0, 40);
+        for (let q2 = o; q2 && q2 !== document.body; q2 = q2.parentElement) if (/fixed|sticky/.test(getComputedStyle(q2).position) && !q2.contains(h)) return T3.clean(h.innerText).slice(0, 40);
+        return null;
+      }, x.i);
+      if (r) {
+        await say(2, x, `it lands with \u201C${r}\u201D hidden under the bar at the top`, "scroll-margin-top on the target, as high as the bar.");
+        return;
+      }
+    }
+  });
+  if (!phone) await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t, once = /* @__PURE__ */ new Set();
+      return T3.controls().filter((e) => e.matches("a,button") && T3.clean(e.innerText) && !once.has(`${e.tagName}${e.className}`) && once.add(`${e.tagName}${e.className}`)).slice(0, 16).map((e) => T3.mark(e));
+    });
+    for (const x of l) {
+      const was = await p.evaluate((i) => {
+        const T3 = window.__t, e = T3.at(i);
+        e.scrollIntoView({ block: "center", behavior: "instant" });
+        return T3.faint(e).length || T3.faint(e.parentElement).some(([q2]) => q2 === e);
+      }, x.i);
+      if (was) continue;
+      await sel(x.i).hover({ timeout: 800 }).catch(() => {
+      });
+      await wait(260);
+      const r = await p.evaluate((i) => {
+        const T3 = window.__t, e = T3.at(i), b = [...T3.faint(e), ...T3.faint(e.parentElement).filter(([q2]) => q2 === e)];
+        return b.length ? b[0][1] : 0;
+      }, x.i);
+      if (r) {
+        await say(1, x, `with the pointer on it, it can hardly be read (${r.toFixed(1)}:1)`, "Check the pair of colours of :hover too.");
+        return;
+      }
+    }
+  });
+  if (!phone) await part(async () => {
+    for (let k2 = 0; k2 < 45; k2++) {
+      await p.keyboard.press("Tab");
+      const r = await p.evaluate(() => {
+        const T3 = window.__t, e = document.activeElement;
+        if (!e || e === document.body) return "end";
+        const b = e.getBoundingClientRect();
+        if (b.height < 4 || b.top > innerHeight) return null;
+        const o = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 2, b.left + b.width / 2)), Math.max(1, Math.min(innerHeight - 2, b.top + b.height / 2)));
+        for (let q2 = o; q2 && q2 !== document.body; q2 = q2.parentElement) if (/fixed|sticky/.test(getComputedStyle(q2).position) && !q2.contains(e)) return T3.mark(e);
+        return null;
+      });
+      if (r === "end") break;
+      if (r) {
+        await say(2, r, "when the keyboard gets here, a bar that stays lies over it", "scroll-padding on html, as high as the bar.");
+        break;
+      }
+    }
+  });
+}
+
+// skills/anti-slop-design-pro/scripts/lib/trial.mjs
+function kit() {
+  if (window.__t) return;
+  let n = 0;
+  const T3 = window.__t = {}, clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim();
+  T3.clean = clean2;
+  T3.seen = (e) => {
+    if (!e?.isConnected || e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return false;
+    const b = e.getBoundingClientRect();
+    return b.width > 0 && b.height > 0;
+  };
+  T3.name = (e) => clean2(e.getAttribute("aria-label") || (e.getAttribute("aria-labelledby") || "").split(/\s+/).map((i) => document.getElementById(i)?.textContent || "").join(" ") || e.labels?.[0] && [...e.labels[0].childNodes].filter((k2) => k2 !== e && !(k2.contains?.(e) && k2.nodeType === 1 && k2.children.length === 1 && !k2.textContent.replace(e.textContent, "").trim())).map((k2) => k2 === e ? "" : k2.nodeType === 3 ? k2.data : k2.contains(e) ? k2.innerText.replace(e.innerText || "\0", "") : k2.innerText).join(" ").trim() || e.innerText || e.value || e.title || e.placeholder || "").slice(0, 60);
+  T3.mark = (e, kind = "button") => {
+    e.dataset.tried ??= `t${++n}`;
+    return { i: e.dataset.tried, kind, name: T3.name(e), sig: `trial|${kind}|${e.tagName}|${e.id || e.className}` };
+  };
+  T3.at = (i) => document.querySelector(`[data-tried="${i}"]`);
+  T3.controls = (root = document) => [...root.querySelectorAll("a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=menuitem],[role=switch]")].filter((e) => T3.seen(e) && !e.disabled && !e.closest("[inert],[aria-hidden=true]"));
+  T3.lines = (root = document.body) => [...root.querySelectorAll("*")].filter((e) => !/^(?:SCRIPT|STYLE|OPTION|NOSCRIPT|TEMPLATE)$/.test(e.tagName) && [...e.childNodes].some((k2) => k2.nodeType === 3 && k2.data.trim()) && T3.seen(e)).map((e) => [e, clean2(e.textContent)]);
+  T3.words = () => T3.lines().map(([, t2]) => t2);
+  T3.set = (q2, v) => {
+    const p = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(q2), "value");
+    p?.set ? p.set.call(q2, v) : q2.value = v;
+    q2.dispatchEvent(new Event("input", { bubbles: true }));
+    q2.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+  T3.send = (f3) => [...f3.querySelectorAll("button,input[type=submit]")].filter((b) => T3.seen(b) && !b.disabled && (b.type === "submit" || /\b(?:save|send|submit|add|apply|done|ok|update|book|order|pay|confirm)\b/i.test(T3.name(b))) && !/cancel|close|reset|clear|remove|delete/i.test(T3.name(b))).sort((a, b) => (b.type === "submit") - (a.type === "submit"))[0];
+  T3.wrong = (f3) => [...f3.querySelectorAll("[aria-invalid=true],[role=alert],[class*=error i],[class*=invalid i],[id*=error i]")].filter((e) => T3.seen(e) && (e.matches("[aria-invalid=true]") || clean2(e.textContent) && !/^(?:thank|booked|sent|saved|done|received|ordered|confirmed)/i.test(clean2(e.textContent)))).map((e) => [e, clean2(e.innerText)]);
+  T3.fields = (f3) => [...f3.querySelectorAll("input:not([type=hidden]),select,textarea")].filter((q2) => (T3.seen(q2) || /radio|checkbox/.test(q2.type)) && !q2.disabled && !q2.readOnly);
+  T3.good = (f3, extra = "") => {
+    const day = (k2) => new Date(Date.now() + k2 * 864e5).toISOString().slice(0, 10), v = { email: "sample@example.com", tel: "020 7946 0123", url: "https://example.com", date: day(3), time: "10:30", month: day(3).slice(0, 7), "datetime-local": `${day(3)}T10:30`, password: "Sample-pass-42" };
+    for (const q2 of T3.fields(f3)) {
+      if (/radio|checkbox/.test(q2.type)) {
+        if (q2.required && !q2.checked && ![...f3.querySelectorAll(`[name="${CSS.escape(q2.name)}"]`)].some((r) => r.checked)) q2.click();
+        continue;
+      }
+      if (q2.value || /file|range|color|submit|button|image|reset/.test(q2.type)) continue;
+      if (q2.tagName === "SELECT") {
+        const o = [...q2.options].find((x2) => x2.value && !x2.disabled);
+        if (o) T3.set(q2, o.value);
+      } else {
+        const hint = `${q2.type} ${q2.inputMode} ${q2.name} ${q2.id} ${q2.autocomplete} ${T3.name(q2)}`;
+        T3.set(q2, v[q2.type] || (/e-?mail/i.test(hint) ? v.email : /phone|mobile|tel\b/i.test(hint) ? v.tel : q2.type === "number" || /numeric|decimal/.test(q2.inputMode) ? q2.min || "12" : `Sample words${extra}`));
+      }
+    }
+  };
+  T3.val = (n2) => {
+    const k2 = [...document.querySelectorAll(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`)].filter((q2) => q2.matches("input,select")), r = k2.find((q2) => q2.type === "radio");
+    return r ? k2.find((q2) => q2.checked)?.value ?? null : k2[0]?.type === "checkbox" ? k2[0].checked : k2[0]?.value;
+  };
+  T3.store = () => JSON.stringify([{ ...localStorage }, document.cookie]);
+  const c = navigator.clipboard;
+  if (c) try {
+    const w2 = c.writeText?.bind(c);
+    c.writeText = (t2) => {
+      T3.copied = String(t2);
+      return w2 ? w2(t2).catch(() => {
+      }) : Promise.resolve();
+    };
+  } catch {
+  }
+  const x = document.execCommand?.bind(document);
+  document.execCommand = (k2, ...a) => {
+    if (k2 === "copy") {
+      const e = document.activeElement;
+      T3.copied = String(getSelection()) || (e?.value ?? "").slice(e?.selectionStart ?? 0, e?.selectionEnd ?? void 0);
+    }
+    return x(k2, ...a);
+  };
+  T3.burst = (root = document.body) => T3.lines(root).filter(([e]) => !e.closest("svg,pre,code,[class*=marquee i]") && getComputedStyle(e).position !== "absolute").map(([e, t2]) => {
+    let right = 0, wide = 0;
+    for (const k2 of e.childNodes) if (k2.nodeType === 3 && k2.data.trim()) {
+      const r = document.createRange();
+      r.selectNodeContents(k2);
+      for (const b of r.getClientRects()) {
+        right = Math.max(right, b.right);
+        wide = Math.max(wide, b.width);
+      }
+    }
+    let q2 = e, box = null;
+    for (let k2 = 0; k2 < 8 && q2 && q2 !== document.body; k2++, q2 = q2.parentElement) {
+      const s = getComputedStyle(q2);
+      if (/auto|scroll|hidden|clip/.test(s.overflowX) || s.transform !== "none" || s.position === "absolute" && q2.getBoundingClientRect().width < 3) return null;
+      if (parseFloat(s.borderRightWidth) > 0 && !/, 0\)$/.test(s.borderRightColor) || !/, 0\)$/.test(s.backgroundColor) || s.boxShadow !== "none") {
+        if (s.display === "inline") continue;
+        box = q2;
+        break;
+      }
+    }
+    const edge = box ? box.getBoundingClientRect().right : innerWidth;
+    return wide > 20 && right > edge + 3 && right < innerWidth * 3 ? [e, t2, Math.round(right - edge)] : null;
+  }).filter(Boolean);
+  T3.reach = (e) => {
+    const r0 = e.getBoundingClientRect();
+    if (r0.width < 3 || r0.height < 3 || /radio|checkbox|file/.test(e.type) && Number(getComputedStyle(e).opacity) < 0.1) return null;
+    if (e.closest("marquee") || getComputedStyle(e).pointerEvents === "none") return null;
+    const fixedPage = [document.documentElement, document.body].some((q2) => /hidden|clip/.test(getComputedStyle(q2).overflowY)), shut = [];
+    let glued = false;
+    for (let q2 = e; q2 && q2 !== document.body && q2 !== document.documentElement; q2 = q2.parentElement) {
+      const s = getComputedStyle(q2);
+      if (s.position === "fixed") glued = true;
+      if (q2 === e) continue;
+      if (/hidden|clip/.test(s.overflowX + s.overflowY)) shut.push([q2, q2.scrollLeft, q2.scrollTop, /hidden|clip/.test(s.overflowX), /hidden|clip/.test(s.overflowY)]);
+      if (q2.getAnimations().some((a) => a.effect?.getTiming().iterations === Infinity)) return null;
+    }
+    const top = scrollY, left = scrollX;
+    e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    for (const [q2, x2, y, h2, v] of shut) {
+      if (h2) q2.scrollLeft = x2;
+      if (v) q2.scrollTop = y;
+    }
+    if (fixedPage) scrollTo({ top, left, behavior: "instant" });
+    else if (scrollX !== left) scrollTo({ top: scrollY, left, behavior: "instant" });
+    const b = e.getBoundingClientRect(), w2 = { l: Math.max(0, b.left), r: Math.min(innerWidth, b.right), t: Math.max(0, b.top), b: Math.min(innerHeight, b.bottom) };
+    if (w2.r - w2.l < Math.min(12, b.width * 0.35) || w2.b - w2.t < Math.min(10, b.height * 0.35)) return { how: "off", side: b.left >= innerWidth || b.right <= 0 ? "side" : "end", glued: glued || fixedPage };
+    for (const [q2, , , h2, v] of shut) {
+      const p = q2.getBoundingClientRect();
+      if (h2) {
+        w2.l = Math.max(w2.l, p.left);
+        w2.r = Math.min(w2.r, p.right);
+      }
+      if (v) {
+        w2.t = Math.max(w2.t, p.top);
+        w2.b = Math.min(w2.b, p.bottom);
+      }
+    }
+    if (w2.r - w2.l < Math.min(12, b.width * 0.35) || w2.b - w2.t < Math.min(10, b.height * 0.35)) return { how: "cut" };
+    const pts = [[0.5, 0.5], [0.25, 0.5], [0.75, 0.5]].map(([x2, y]) => document.elementFromPoint(w2.l + (w2.r - w2.l) * x2, w2.t + (w2.b - w2.t) * y)), mine = (h2) => h2 && (h2 === e || e.contains(h2) || h2.contains(e) && !/^(?:DIALOG|BODY|HTML|MAIN|SECTION)$/.test(h2.tagName) && T3.controls(h2).length < 2 || [...e.labels || []].some((l) => l.contains(h2)) || h2.closest?.("label")?.control === e);
+    if (pts.some(mine)) return null;
+    const h = pts[0];
+    if (!h || h.contains(e)) return null;
+    return { how: "under", by: clean2(h.innerText || h.getAttribute("aria-label")).slice(0, 40) || h.tagName.toLowerCase() };
+  };
+  T3.faint = (root, svg) => {
+    const c2 = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), px3 = (v) => {
+      c2.clearRect(0, 0, 1, 1);
+      c2.fillStyle = "#000";
+      c2.fillStyle = v;
+      c2.fillRect(0, 0, 1, 1);
+      return [...c2.getImageData(0, 0, 1, 1).data].map((q2, i) => i === 3 ? q2 / 255 : q2);
+    }, over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])), lum = (a) => {
+      const [r, g, b] = a.map((q2) => {
+        q2 /= 255;
+        return q2 <= 0.03928 ? q2 / 12.92 : ((q2 + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }, out = [];
+    const list2 = svg ? [...root.querySelectorAll("svg text")].filter((e) => T3.seen(e) && clean2(e.textContent)) : [...T3.lines(root).map(([e]) => e), ...T3.fields(root).filter((q2) => T3.seen(q2) && (q2.value || q2.tagName === "SELECT") && !/radio|checkbox|range|color|file/.test(q2.type))];
+    for (const e of [...new Set(list2)]) {
+      const s = getComputedStyle(e), stack2 = [];
+      let ok2 = true, o = 1;
+      for (let q2 = e; q2; q2 = q2.parentElement) {
+        const z = getComputedStyle(q2);
+        o *= Number(z.opacity);
+        if (z.backgroundImage !== "none" || z.backdropFilter !== "none" && z.backdropFilter) {
+          ok2 = false;
+          break;
+        }
+        const bg = px3(z.backgroundColor);
+        if (bg[3] > 0) {
+          stack2.push(bg);
+          if (bg[3] > 0.99) break;
+        }
+      }
+      if (!ok2 || o < 0.99) continue;
+      let g = px3(getComputedStyle(document.documentElement).colorScheme.includes("dark") && matchMedia("(prefers-color-scheme:dark)").matches ? "#121212" : "#fff");
+      for (const bg of stack2.reverse()) g = [...over(bg, g), 1];
+      const f3 = over(px3(e.closest("svg") ? s.fill : s.color), g), a = lum(f3), b = lum(g), r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), size = parseFloat(s.fontSize), need = size >= 24 || size >= 18.6 && Number(s.fontWeight) >= 700 ? 3 : 4.5;
+      if (r < need - 0.4) out.push([e, r]);
+    }
+    return out.sort((a, b) => a[1] - b[1]);
+  };
+}
+function still(phone) {
+  const T3 = window.__t, out = [], tell = (level, e, kind, what, fix) => out.push([level, T3.mark(e, kind), what, fix]), hit = (a, b, d = 0) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > d && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
+  for (const svg of [...document.querySelectorAll("svg")].filter((s) => T3.seen(s) && s.getBoundingClientRect().width > 200 && s.querySelectorAll("text").length > 3)) {
+    const words2 = [...svg.querySelectorAll("text")].filter(T3.seen).map((e) => [e, e.getBoundingClientRect(), T3.clean(e.textContent)]).filter(([, , t2]) => t2);
+    let n = 0, one;
+    for (let i = 0; i < words2.length; i++) for (let j = i + 1; j < words2.length; j++) if (hit(words2[i][1], words2[j][1], 1)) {
+      n++;
+      one ??= [words2[i][2], words2[j][2]];
+    }
+    if (n) tell(n > 1 ? 1 : 2, svg, "picture", `words in the chart run into each other: \u201C${one[0]}\u201D and \u201C${one[1]}\u201D${n > 1 ? `, and ${n - 1} more` : ""}`, "Show every second or third label, or turn the chart so there is room.");
+    const own2 = svg.getBoundingClientRect(), off = words2.filter(([, b]) => b.right > own2.right + 3 && getComputedStyle(svg).overflow !== "visible" || b.left < own2.left - 3 && getComputedStyle(svg).overflow !== "visible");
+    if (off.length && !n) tell(2, svg, "picture", `\u201C${off[0][2]}\u201D is cut off at the edge of the chart`, "Leave room at the edge, or align the last label to its end.");
+    let box = svg;
+    for (let k2 = 0; k2 < 6 && box.parentElement && !box.matches("figure,section,article"); k2++) box = box.parentElement;
+    const said = T3.clean(box.textContent), ticks = words2.filter(([, , t2]) => /^[\d.,]+$/.test(t2));
+    if (ticks.length > 1 && !/[$€£₹¥%°]|\bin (?:kg|km|tonnes|tons|minutes|hours|thousands|millions|litres|metres|miles)\b|\((?:in )?[\p{L}/%]{1,14}\)|\d\s?(?:kg|g|t|km|m|cm|mm|mi|ms|s|min|h|hrs?|kwh|mwh|kw|mw|gb|mb|tb|l|kcal|bpm|k|p|c|f)\b|\b(?:kilo\w+|metres?|meters?|miles?|hours|minutes|seconds|litres?|liters?|tonnes?|tons|pallets|people|passengers|patients|guests|members|students|visitors?|users?|customers|orders?|sales|sold|revenue|income|profit|cost|price|spend|spent|balance|visits?|views?|clicks|calls|messages|emails|tickets|requests|errors|bookings|sign.?ups|downloads|subscribers|followers|items?|units|steps|calories|points?|score|percent|temperature|speed|weight|height|rupees|dollars|pounds|euros|lakh|crore|parcels|deliveries|trips|rides|nights|rooms)\b/iu.test(said.replace(/\bno deliveries\b[^.]*\./gi, " "))) tell(2, svg, "picture", "nothing says what the numbers in the chart count", "Name the unit in the heading or on the axis: tonnes per day, orders, minutes.");
+  }
+  for (const t2 of [...document.querySelectorAll("table")].filter((q2) => q2.querySelectorAll("tbody tr").length > 2)) {
+    const rows = [...t2.querySelectorAll("tbody tr")], heads = [...(t2.querySelector("thead tr") || t2.querySelector("tr")).children];
+    heads.forEach((h, c) => {
+      const cells = rows.map((r) => r.children[c]).filter(Boolean), say = cells.map((e) => T3.clean(e.textContent)), nums = say.filter((v) => /^[^\p{L}\d]{0,2}[\d.,\s]*\d[\d.,\s]*(?:\s?[\p{L}%/²³]{1,8})?$/u.test(v) && !/^\d{1,2}[:.]\d\d$|\d{4}-\d\d|^0\d{4,}/.test(v)), name2 = T3.clean(h.innerText || h.textContent) || `column ${c + 1}`;
+      if (!phone && nums.length > say.length * 0.8 && nums.length > 2 && new Set(nums.map((v) => v.replace(/\D/g, "").length)).size > 1) {
+        const ends = cells.filter(T3.seen).map((e) => {
+          const r = document.createRange();
+          r.selectNodeContents(e);
+          return r.getBoundingClientRect();
+        }).filter((b) => b.width);
+        const spread = (l) => Math.max(...l) - Math.min(...l);
+        if (ends.length > 2 && spread(ends.map((b) => b.right)) > 4) tell(3, h, "table", `the figures under \u201C${name2}\u201D are not lined up at the right, so big and small ones cannot be compared`, "text-align: end, with font-variant-numeric: tabular-nums.");
+      }
+    });
+  }
+  const burst = T3.burst();
+  if (burst.length) tell(1, burst[0][0], "reading", `the words run ${burst[0][2]}px out of their box: \u201C${burst[0][1].slice(0, 44)}\u201D${burst.length > 1 ? `, and ${burst.length - 1} more` : ""}`, "overflow-wrap: anywhere, and min-width: 0 on what holds it in a grid or a row.");
+  for (const e of [...document.querySelectorAll("img")].filter((q2) => T3.seen(q2) && q2.naturalWidth > 8 && q2.clientWidth > 60)) {
+    const s = getComputedStyle(e), r = (e.clientWidth - parseFloat(s.paddingLeft) * 2) / (e.clientHeight - parseFloat(s.paddingTop) * 2) / (e.naturalWidth / e.naturalHeight);
+    if (s.objectFit === "fill" && (r > 1.12 || r < 0.89)) {
+      tell(2, e, "picture", `the picture is squashed: drawn ${e.naturalWidth} by ${e.naturalHeight}, shown ${e.clientWidth} by ${e.clientHeight}`, "object-fit: cover, or leave one side to height: auto.");
+      break;
+    }
+  }
+  if (!phone) {
+    const long = [...document.querySelectorAll("p,li,dd,blockquote")].filter((e) => T3.seen(e) && e.innerText.length > 220 && !e.closest("table,pre,footer")).map((e) => [e, e.innerText.length / Math.max(1, Math.round(e.getBoundingClientRect().height / (parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.5)))]).filter(([, n]) => n > 105);
+    if (long.length) tell(2, long[0][0], "reading", `the lines are about ${Math.round(long[0][1])} letters long: the eye loses its place`, "max-width: 65ch.");
+    for (const box of [...document.querySelectorAll("ul,ol,div,section")].filter((b) => b.children.length > 2 && b.children.length < 40)) {
+      const k2 = [...box.children].filter(T3.seen), dressed = (e) => {
+        const s = getComputedStyle(e);
+        return parseFloat(s.borderBottomWidth) > 0 && parseFloat(s.borderLeftWidth) > 0 || !/, 0\)$/.test(s.backgroundColor) || s.boxShadow !== "none";
+      };
+      if (k2.length < 3 || !k2.every((e) => e.tagName === k2[0].tagName && dressed(e) && e.innerText.trim().length > 12)) continue;
+      const rows = {};
+      for (const e of k2) {
+        const b = e.getBoundingClientRect();
+        (rows[Math.round(b.top / 4)] ??= []).push(b);
+      }
+      const row = Object.values(rows).find((r) => r.length > 2 && Math.max(...r.map((b) => b.height)) - Math.min(...r.map((b) => b.height)) > 14 && Math.max(...r.map((b) => b.width)) - Math.min(...r.map((b) => b.width)) < 4);
+      if (row) {
+        tell(2, k2[0], "layout", `the cards of one row end at different heights (${row.map((b) => Math.round(b.height)).slice(0, 4).join(", ")}px)`, "align-items: stretch, and push the price or button down with margin-top: auto.");
+        break;
+      }
+    }
+  }
+  const dots3 = [...document.querySelectorAll("h1,h2,h3,h4,a,button,td,dt,dd,span,p,strong")].filter((e) => T3.seen(e) && [...e.childNodes].some((k2) => k2.nodeType === 3 && k2.data.trim()) && (getComputedStyle(e).textOverflow === "ellipsis" && e.scrollWidth > e.clientWidth + 2 || getComputedStyle(e.parentElement).textOverflow === "ellipsis" && e.parentElement.scrollWidth > e.parentElement.clientWidth + 2) && !e.title), named = dots3.filter((e) => e.closest("h1,h2,h3,h4,th,dt,button,nav"));
+  if (named.length) {
+    const t2 = named.map((e) => T3.clean(e.textContent)), alike = t2.find((x, i) => t2.some((y, k2) => k2 !== i && x !== y && x.slice(0, 12) === y.slice(0, 12)));
+    tell(alike ? 1 : 2, named[0], "reading", `the name is cut short: \u201C${(alike || t2[0]).slice(0, 50)}\u201D${alike ? ", and two of them then read the same" : ""}${named.length > 1 ? ` (${named.length} like this)` : ""}`, "Let names run on to a second line.");
+  }
+  const jump = [...document.querySelectorAll("[tabindex]")].filter((e) => e.tabIndex > 0 && T3.seen(e));
+  if (jump.length && !phone) tell(2, jump[0], "button", "the first Tab jumps here, past everything before it", "Take the tabindex number out; the order of the page is the order of Tab.");
+  {
+    const was = [scrollX, scrollY];
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+    const over = T3.lines().filter(([e]) => !e.closest("svg")).map(([e, t2]) => {
+      const r = document.createRange();
+      r.selectNodeContents(e);
+      const b = [...r.getClientRects()].pop();
+      if (!b || b.bottom < innerHeight * 0.5 || b.top > innerHeight || b.width < 8) return null;
+      let h = document.elementFromPoint(Math.min(innerWidth - 2, Math.max(2, b.left + b.width / 2)), Math.min(innerHeight - 2, b.top + b.height / 2));
+      if (!h || e.contains(h) || h.contains(e)) return null;
+      for (let q2 = h; q2 && q2 !== document.body; q2 = q2.parentElement) if (/fixed|sticky/.test(getComputedStyle(q2).position)) return q2.contains(e) ? null : [e, t2];
+      return null;
+    }).filter(Boolean);
+    if (over.length && document.documentElement.scrollHeight > innerHeight + 40) tell(2, over[0][0], "layout", `at the end of the page a bar that stays lies over the last words, and nothing scrolls them free: \u201C${over[0][1].slice(0, 44)}\u201D`, "Leave room under the page as high as the bar: padding-bottom on the body.");
+    scrollTo(...was);
+  }
+  const dots2 = [...document.querySelectorAll("span,i,b,em,div,td")].filter((e) => {
+    if (e.children.length || T3.clean(e.textContent) || !T3.seen(e)) return false;
+    const b = e.getBoundingClientRect();
+    return b.width <= 18 && b.height <= 18 && b.width >= 5 && Math.abs(b.width - b.height) < 3 && !/, 0\)$/.test(getComputedStyle(e).backgroundColor) && !/%|url/.test(getComputedStyle(e).backgroundImage);
+  }), sets = Map.groupBy?.(dots2, (e) => `${e.tagName}${String(e.className).split(/\s+/)[0]}`) || /* @__PURE__ */ new Map();
+  for (const l of sets.values()) {
+    const hues = new Set(l.map((e) => getComputedStyle(e).backgroundColor));
+    if (l.length < 3 || hues.size < 2) continue;
+    const key = l.some((e) => e.closest("figcaption,legend,[class*=legend i],[class*=key i]")), bare3 = l.filter((e) => !e.title && !e.getAttribute("aria-label") && !e.closest("button,[aria-label]")?.getAttribute("aria-label") && !T3.clean(e.parentElement.innerText));
+    if (!key && bare3.length >= l.length * 0.7) tell(2, bare3[0], "table", `a coloured mark is all that tells these ${l.length} apart; nobody says what the colours mean`, "Write the word beside the mark: late, on its way, delivered.");
+  }
+  const near4 = (r) => r.how === "off" ? r.side === "side" ? "it lies beyond the side of the screen" : "it lies beyond the end of the screen, and nothing scrolls to it" : r.how === "cut" ? "it is cut off by the box it is in, and that box does not scroll" : `something lies over it (\u201C${r.by}\u201D), wherever the page is scrolled`;
+  const here = [scrollX, scrollY];
+  for (const e of T3.controls().slice(0, 160)) {
+    const kin = e.closest("section,[role=region],ul,div[class]")?.querySelector("[aria-label*=next i],[class*=next i],[aria-label*=previous i]");
+    const r = T3.reach(e);
+    if (r && !(kin && r.how !== "under") && !(r.how === "off" && r.side === "side" && !r.glued && document.documentElement.scrollWidth > innerWidth + 2) && !/^(?:skip|jump)/i.test(T3.name(e))) tell(1, e, "button", `it cannot be reached: ${near4(r)}`, "Let the row or box scroll or wrap, or move what covers it.");
+  }
+  scrollTo(...here);
+  if (phone) {
+    const small = T3.controls().filter((e) => /^(?:BUTTON|SELECT|SUMMARY)$|^INPUT$/.test(e.tagName) && !/radio|checkbox|range/.test(e.type) || e.matches("[role=button],[role=tab]")).map((e) => [e, e.getBoundingClientRect()]).filter(([, b]) => b.height < 24 || b.width < 24), pairs = small.filter(([e, b]) => small.some(([f3, d]) => f3 !== e && Math.max(d.left - b.right, b.left - d.right, 0) + Math.max(d.top - b.bottom, b.top - d.bottom, 0) < 8));
+    const l = pairs.length ? pairs : small;
+    if (l.length) tell(l === pairs ? 2 : 3, l[0][0], "button", `it is ${Math.round(l[0][1].width)} by ${Math.round(l[0][1].height)}px${l === pairs ? ", with another as small right beside it" : ""}: a finger hits the wrong one${l.length > 1 ? ` (${l.length} like this)` : ""}`, "At least 24px, better 44, with 8 between.");
+  }
+  return out;
+}
+var columns = () => [...document.querySelectorAll("table")].filter((q2) => q2.querySelectorAll("tbody tr").length > 1).flatMap((t2, k2) => {
+  const T3 = window.__t, rows = [...t2.querySelectorAll("tbody tr")].slice(0, 5), n = Math.max(...rows.map((r) => r.children.length));
+  return Array.from({ length: n }, (_, c) => {
+    const h = (t2.querySelector("thead tr") || t2.querySelector("tr"))?.children[c], cells = rows.map((r) => r.children[c]).filter((e) => e && T3.clean(e.textContent)), words2 = cells.map((e) => T3.clean(e.textContent));
+    return { k: `${k2}.${c}`, name: T3.clean(h?.textContent) || words2[0] || "", shown: cells.some(T3.seen) || !cells.length || words2.every((w2) => rows.some((r) => T3.lines(r).some(([, x]) => x.includes(w2)))) };
+  });
+});
+async function trial({ p, load, say, phone, press: press2, left }) {
+  const start3 = async () => {
+    await p.evaluate(() => {
+      try {
+        localStorage.clear();
+        sessionStorage.clear();
+      } catch {
+      }
+    }).catch(() => {
+    });
+    await load();
+    await p.evaluate(kit);
+  }, wait = (ms) => p.waitForTimeout(ms), sel = (i) => p.locator(`[data-tried="${i}"]`).first(), tap = (i) => (phone ? sel(i).tap({ timeout: 1200 }) : sel(i).click({ timeout: 1200 })).then(() => true, () => false);
+  const all3 = async (l) => {
+    for (const [level, x, what, fix] of l) await say(level, x, what, fix);
+  };
+  let missed = 0;
+  const broke2 = (e) => {
+    missed++;
+    if (process.env.ANTISLOP_DEBUG) console.error(`trial: ${e.message.split("\n").slice(0, 2).join(" ")}`);
+  };
+  const part = async (f3) => {
+    if (left() < 1500) {
+      missed++;
+      return false;
+    }
+    try {
+      await start3();
+      await f3();
+    } catch (e) {
+      broke2(e);
+    }
+    return true;
+  };
+  await part(async () => all3(await p.evaluate(still, phone)));
+  const cols = await p.evaluate(columns).catch(() => []);
+  if (!press2) return { cols, missed };
+  const openers = await p.evaluate(() => {
+    const T3 = window.__t, once = {};
+    return T3.controls(document).filter((e) => e.matches("button,[role=button],summary") && !(e.type === "submit" && e.form) && !/copy|export|download|print/i.test(T3.name(e))).filter((e) => (once[`${e.className}|${e.getAttribute("aria-haspopup")}|${T3.name(e).split(" ")[0]}`] = (once[`${e.className}|${e.getAttribute("aria-haspopup")}|${T3.name(e).split(" ")[0]}`] || 0) + 1) < 2).map((e) => ({ path: [...document.querySelectorAll("*")].indexOf(e), name: T3.name(e) })).slice(0, 14);
+  }).catch(() => []);
+  const forms = [];
+  for (const o of openers) await part(async () => {
+    const x = await p.evaluate((k2) => {
+      const T3 = window.__t, e = document.querySelectorAll("*")[k2];
+      T3.was = new Set(T3.controls());
+      return T3.mark(e, "dialog");
+    }, o.path);
+    if (!await tap(x.i)) return;
+    await wait(420);
+    const got = await p.evaluate((i) => {
+      const T3 = window.__t, px4 = (c) => c === "transparent" ? 0 : /[,/]\s*([\d.]+%?)\)$/.test(c) && /rgba|\//.test(c) ? parseFloat(RegExp.$1) : 1, new_ = T3.controls().filter((e) => !T3.was.has(e)), out = [];
+      if (!new_.length) return null;
+      const box = [...document.querySelectorAll("dialog[open],[role=dialog],[role=alertdialog]")].filter(T3.seen).pop(), modal = Boolean(box && (box.matches("dialog:modal") || box.ariaModal === "true" || getComputedStyle(box).position === "fixed" && box.getBoundingClientRect().height > innerHeight * 0.3 && T3.fields(box).length));
+      for (const e of new_.slice(0, 30)) {
+        const r = T3.reach(e);
+        if (r) out.push([T3.mark(e, "dialog"), r]);
+      }
+      const faint = T3.faint(box || new_[0].closest("[role=menu],ul,nav,div") || document.body), f3 = box ? [...box.querySelectorAll("form"), box].find((q2) => T3.fields(q2).length) : new_.map((e) => e.form).find((q2) => q2 && !T3.at(i)?.closest("form")?.isSameNode(q2));
+      const pane = !box && new_[0].closest("nav,[role=menu],ul,div"), clear = pane && (() => {
+        for (let q2 = new_[0]; q2 && q2 !== document.body; q2 = q2.parentElement) {
+          const s = getComputedStyle(q2);
+          if (px4(s.backgroundColor) > 0.6 || s.backgroundImage !== "none" || s.backdropFilter && s.backdropFilter !== "none" && px4(s.backgroundColor) > 0.3) return false;
+          if (/absolute|fixed/.test(s.position)) return true;
+        }
+        return false;
+      })(), mess = clear && T3.lines().filter(([e]) => !new_.some((k2) => k2.contains(e) || e.contains(k2)) && !pane.contains(e)).find(([e]) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        const b = r.getBoundingClientRect();
+        return new_.some((k2) => {
+          const c = k2.getBoundingClientRect(), x2 = Math.min(b.right, c.right) - Math.max(b.left, c.left), y = Math.min(b.bottom, c.bottom) - Math.max(b.top, c.top);
+          return x2 > 12 && y > Math.min(b.height, c.height) * 0.4;
+        });
+      });
+      return { mess: mess ? [T3.mark(new_[0], "menu"), mess[1].slice(0, 40)] : null, out, modal, faint: faint.slice(0, 1).map(([e, r]) => [T3.mark(e, "dialog"), r, faint.length]), box: box && T3.mark(box, "dialog"), form: Boolean(f3), same: T3.at(i) !== null };
+    }, x.i);
+    if (!got) return;
+    const why = (r) => r.how === "under" ? `behind \u201C${r.by}\u201D` : r.how === "cut" ? "cut off by the box around it" : "beyond the edge of the screen, and nothing scrolls to it";
+    for (const [e, r] of got.out.slice(0, 2)) await say(1, e, `after pressing \u201C${o.name}\u201D it opens where nobody can reach it: ${why(r)}`, "Keep what opens inside the screen, above the rest, and let it scroll when it is tall.");
+    for (const [e, r, n] of got.faint) await say(1, e, `in what \u201C${o.name}\u201D opens it can hardly be read (${r.toFixed(1)}:1)${n > 1 ? `, and ${n - 1} more` : ""}`, "Give the opened part its own checked pair of colours.");
+    if (got.form) forms.push(o);
+    if (got.mess) await say(1, got.mess[0], `what \u201C${o.name}\u201D opens has no ground of its own: its words lie on \u201C${got.mess[1]}\u201D`, "Give the opened part an opaque background.");
+    if (got.modal && !phone) {
+      let out = null;
+      for (let k2 = 0; k2 < 24 && out === null; k2++) {
+        await p.keyboard.press("Tab");
+        out = await p.evaluate((i) => {
+          const a = document.activeElement, b = window.__t.at(i);
+          return !b || !a || a === document.body || a === document.documentElement || b.contains(a) ? null : window.__t.name(a) || a.tagName;
+        }, got.box.i);
+      }
+      if (out !== null) await say(2, { ...x, name: o.name }, `Tab walks out of the open window and on through the page behind it (\u201C${out.slice(0, 40)}\u201D)`, "dialog.showModal() keeps it inside; otherwise make the rest inert.");
+    }
+    if (got.box) {
+      const shut = await p.evaluate((i) => {
+        const T3 = window.__t, b = T3.controls(T3.at(i)).find((e) => /^(?:close|cancel|done|not now|back|keep|no\b|never mind|dismiss|×|✕)/i.test(T3.name(e)));
+        return b ? T3.mark(b, "dialog") : null;
+      }, got.box.i);
+      if (shut && await tap(shut.i)) {
+        await wait(350);
+        const s = await p.evaluate(([i, j]) => {
+          const T3 = window.__t, a = document.activeElement;
+          return { open: T3.seen(T3.at(i)), lost: !a || a === document.body, back: a === T3.at(j) };
+        }, [got.box.i, x.i]);
+        if (s.open) await say(1, { ...shut }, `pressed, but what \u201C${o.name}\u201D opened stays open`, "Close it, and give the focus back.");
+        else if (s.lost && !phone) await say(2, { ...x, name: o.name }, `closed with \u201C${shut.name}\u201D, the keyboard has lost its place: the next Tab starts at the top of the page`, "Give the focus back to the button that opened it.");
+      }
+    }
+  });
+  await part(async () => {
+    const t2 = await p.evaluate(() => {
+      const T3 = window.__t;
+      return [...document.querySelectorAll("[role=tab]")].filter((e) => T3.seen(e) && !e.closest("dialog")).slice(0, 10).map((e) => T3.mark(e));
+    });
+    for (const x of t2) {
+      if (!await tap(x.i)) continue;
+      await wait(250);
+      const empty = await p.evaluate((i) => {
+        const T3 = window.__t, e = T3.at(i), b = document.getElementById(e?.getAttribute("aria-controls")) || [...document.querySelectorAll("[role=tabpanel]")].find((q2) => q2.getAttribute("aria-labelledby") === e?.id);
+        return b && e.ariaSelected === "true" ? !T3.seen(b) || !T3.clean(b.innerText) && !b.querySelector("img,svg,canvas,video,iframe,input") : false;
+      }, x.i);
+      if (empty) await say(1, x, "it opens an empty space", "Show what belongs to it, or take the tab away.");
+    }
+  });
+  await part(async () => {
+    const q2 = await p.evaluate(() => {
+      const T3 = window.__t, e = [...document.querySelectorAll("input")].find((i) => T3.seen(i) && (i.type === "search" || /\b(?:search|find|filter)/i.test(`${T3.name(i)} ${i.placeholder} ${i.name} ${i.id}`)));
+      if (!e) return null;
+      T3.items = () => {
+        const best2 = [...document.querySelectorAll("tbody,ul,ol,[role=list],main div,main section")].map((b) => [b, [...b.children].filter(T3.seen)]).filter(([b, k2]) => k2.length > 2 && !b.closest("nav,header,footer,form,select") && k2.every((c) => c.tagName === k2[0].tagName) && k2.some((c) => T3.clean(c.innerText).length > 8)).sort((a, b) => b[1].length - a[1].length)[0];
+        return best2?.[0];
+      };
+      T3.box = T3.items();
+      T3.count = () => T3.box ? [...T3.box.children].filter((c) => T3.seen(c) && T3.clean(c.innerText)).length : null;
+      T3.before = T3.lines().map(([l, t2]) => [l, t2]);
+      const first = T3.box && T3.clean([...T3.box.children].find(T3.seen).innerText).match(new RegExp("\\p{L}{4,}", "u"))?.[0];
+      return { ...T3.mark(e, "field"), n: T3.count(), first };
+    });
+    if (!q2 || !q2.n) return;
+    if (q2.first) {
+      await sel(q2.i).fill(q2.first);
+      await sel(q2.i).press("Enter").catch(() => {
+      });
+      await wait(700);
+      const quiet2 = await p.evaluate(() => {
+        const T3 = window.__t, was = new Map(T3.before), ch = T3.lines().filter(([e, t2]) => !T3.box.contains(e) && /\d/.test(t2) && t2.length < 90 && was.get(e) !== t2 && !e.closest("label,button,option"));
+        return ch.length && !ch.some(([e]) => e.closest("[aria-live]:not([aria-live=off]),[role=status],[role=alert],output")) && ![...document.querySelectorAll("[aria-live]:not([aria-live=off]),[role=status],output")].some((l) => T3.clean(l.textContent) && ![...was.values()].includes(T3.clean(l.textContent))) ? [T3.mark(ch[0][0], "table"), ch[0][1]] : null;
+      });
+      if (quiet2 && !phone) await say(3, quiet2[0], `the count changes (\u201C${quiet2[1].slice(0, 50)}\u201D) and a screen reader hears nothing of it`, 'Put role="status" on the line that says how many there are.');
+    }
+    await sel(q2.i).fill("zzqxv");
+    await sel(q2.i).press("Enter").catch(() => {
+    });
+    await wait(700);
+    const none = await p.evaluate(() => {
+      const T3 = window.__t, was = new Set(T3.before.map(([, t2]) => t2)), n = T3.count(), fresh = T3.lines().map(([, t2]) => t2).filter((t2) => !was.has(t2));
+      return { n: T3.seen(T3.box) ? n : 0, told: fresh.some((t2) => t2.length > 28 || /\b(?:no|none|nothing|not found|try|couldn.t|sorry)\b/i.test(t2) || !/^[\x00-\x7f]*$/.test(t2) && t2.length > 6) };
+    });
+    if (none.n === 0 && !none.told) await say(1, q2, "a search that finds nothing leaves an empty space: no word that nothing was found, and no way on", "Say what was looked for, and offer to clear it.");
+  });
+  await part(async () => {
+    const r = await p.evaluate(() => {
+      const T3 = window.__t, b = T3.controls().find((e) => e.matches("button,a,[role=button],input[type=reset]") && /^(?:clear|reset|remove)(?: all)?(?: the)?(?: filters?| search| all| everything)?$/i.test(T3.name(e)) && !e.closest("dialog,[role=dialog]"));
+      const f3 = [...document.querySelectorAll("main input,main select")].filter((q2) => T3.seen(q2) && !q2.closest("dialog,table,[role=dialog]"));
+      if (f3.length < 2) return null;
+      T3.f = f3;
+      T3.start = f3.map((q2) => /radio|checkbox/.test(q2.type) ? q2.checked : q2.value);
+      for (const q2 of f3) {
+        if (q2.type === "radio") continue;
+        if (q2.type === "checkbox") q2.click();
+        else if (q2.tagName === "SELECT") {
+          const o = [...q2.options].find((x) => !x.selected && !x.disabled);
+          if (o) T3.set(q2, o.value);
+        } else if (q2.type === "date") T3.set(q2, (/* @__PURE__ */ new Date()).toISOString().slice(0, 10));
+        else if (!/number|range|color/.test(q2.type)) T3.set(q2, "e");
+      }
+      const c = b || T3.controls().find((e) => e.matches("button,a,[role=button],input[type=reset]") && /^(?:clear|reset)\b/i.test(T3.name(e)));
+      const near4 = c?.closest("form,search,[role=search],fieldset,aside,section"), k2 = near4 ? f3.map((q2) => near4.contains(q2)) : f3.map(() => true);
+      if (k2.filter(Boolean).length > 1) {
+        T3.f = f3.filter((_, i) => k2[i]);
+        T3.start = T3.start.filter((_, i) => k2[i]);
+      }
+      return c ? T3.mark(c) : null;
+    });
+    if (!r) return;
+    await wait(300);
+    if (!await tap(r.i)) return;
+    await wait(500);
+    const kept3 = await p.evaluate(() => {
+      const T3 = window.__t;
+      return T3.f.map((q2, k2) => [q2, /radio|checkbox/.test(q2.type) ? q2.checked : q2.value, T3.start[k2]]).filter(([q2, a, b]) => q2.isConnected && a !== b && !/\b(?:sort|order|per page|view|show as)\b/i.test(`${T3.name(q2)} ${q2.name} ${q2.id}`)).map(([q2]) => T3.name(q2));
+    });
+    const n = await p.evaluate(() => window.__t.f.length);
+    if (kept3.length && kept3.length < n) await say(1, r, `it does not clear everything: \u201C${kept3[0]}\u201D stays set${kept3.length > 1 ? `, and ${kept3.length - 1} more` : ""}`, "Put every filter back, and show the whole list.");
+  });
+  await part(async () => {
+    const heads = await p.evaluate(() => {
+      const T3 = window.__t;
+      return [...document.querySelectorAll("thead th,tr:first-child th")].filter((h) => T3.seen(h) && h.scope !== "row").map((h) => {
+        const b = h.querySelector("button,a,[role=button]") || (getComputedStyle(h).cursor === "pointer" ? h : null);
+        return b ? { ...T3.mark(b), c: h.cellIndex, t: [...document.querySelectorAll("table")].indexOf(h.closest("table")) } : null;
+      }).filter(Boolean).slice(0, 8);
+    });
+    for (const h of heads) {
+      if (left() < 1500) return;
+      if (!await tap(h.i)) continue;
+      await wait(300);
+      const r = await p.evaluate(({ c, t: t2 }) => {
+        const T3 = window.__t, v = [...document.querySelectorAll("table")[t2].querySelectorAll("tbody tr")].filter(T3.seen).map((r2) => T3.clean(r2.children[c]?.textContent)).filter(Boolean), num2 = v.map((x) => /^[^\p{L}\d]{0,2}\d[\d\s.,]*(?:\s?[\p{L}%/]{1,8})?$/u.test(x) && !/\d[:.]\d\d$/.test(x) ? parseFloat(x.replace(/[^\d.,-]/g, "").replace(/,(?=\d{3}\b)/g, "").replace(",", ".")) : NaN);
+        if (v.length < 4) return null;
+        const up = (l) => l.every((x, k2) => !k2 || l[k2 - 1] <= x), down = (l) => l.every((x, k2) => !k2 || l[k2 - 1] >= x);
+        if (num2.every((x) => !Number.isNaN(x))) {
+          if (up(num2) || down(num2)) return null;
+          const k2 = num2.findIndex((x, j) => j && (up(v.slice(0, j + 1)) ? num2[j - 1] > x : num2[j - 1] < x));
+          return { a: v[Math.max(0, k2 - 1)], b: v[Math.max(1, k2)], as: up(v) || down(v) };
+        }
+        return null;
+      }, h);
+      if (r) await say(1, h, `sorted by it, \u201C${r.a}\u201D comes before \u201C${r.b}\u201D: ${r.as ? "the figures are sorted like words" : "the order is not that of the figures"}`, "Compare the values as numbers, not as the text in the cell.");
+    }
+  });
+  await part(async () => {
+    const g = await p.evaluate(() => {
+      const T3 = window.__t, re2 = /^(?:last )?\d+\s?(?:h|d|w|m|y|hours?|days?|weeks?|months?|years?)$|^(?:today|week|month|quarter|year|all|day|this (?:week|month|year)|max)$/i, l = T3.controls().filter((e) => e.matches("button,[role=tab],[role=radio],input[type=radio]") && re2.test(T3.name(e)));
+      if (l.length < 2) return null;
+      const off = l.filter((e) => !e.matches("[aria-pressed=true],[aria-selected=true],[aria-checked=true],[aria-current],:checked"));
+      let box = l[0];
+      while (box.parentElement && ![...box.querySelectorAll("svg,canvas")].some((s) => s.getBoundingClientRect().width > 160)) box = box.parentElement;
+      const d = [...box.querySelectorAll("svg,canvas")].filter((s) => s.getBoundingClientRect().width > 160)[0];
+      if (!d) return null;
+      T3.mark(d, "picture");
+      T3.pic = () => {
+        const e = [...box.querySelectorAll("svg,canvas")].filter((s) => s.getBoundingClientRect().width > 160)[0];
+        return e ? e.tagName === "CANVAS" ? e.toDataURL() : e.innerHTML.replace(/ data-tried="[^"]*"/g, "") : "";
+      };
+      return (off.length ? off : l.slice(1)).slice(0, 3).map((e) => T3.mark(e));
+    });
+    if (!g) return;
+    let moved = 0;
+    for (const x of g) {
+      const a = await p.evaluate(() => window.__t.pic());
+      await tap(x.i);
+      await wait(800);
+      if (await p.evaluate(() => window.__t.pic()) !== a) moved++;
+    }
+    if (!moved) await say(1, g[0], "it is marked as chosen, but the chart stays as it was", "Draw the chart again from the chosen days.");
+  });
+  await part(async () => {
+    for (const x of await p.evaluate(() => {
+      const T3 = window.__t;
+      return T3.controls().filter((e) => e.matches("button,[role=button]") && /\bcopy\b/i.test(`${T3.name(e)} ${e.title}`)).slice(0, 4).map((e) => T3.mark(e));
+    })) {
+      await p.evaluate(() => {
+        window.__t.copied = null;
+      });
+      if (!await tap(x.i)) continue;
+      await wait(350);
+      const r = await p.evaluate((i) => {
+        const T3 = window.__t, e = T3.at(i);
+        if (!T3.copied || /^https?:/.test(T3.copied) || !e) return null;
+        let b = e.parentElement, near4 = "";
+        for (let k2 = 0; k2 < 4 && b && b !== document.body; k2++, b = b.parentElement) {
+          near4 = T3.clean(`${b.innerText} ${[...b.querySelectorAll("input,textarea")].map((q2) => q2.value).join(" ")} ${b.querySelector("code,pre")?.textContent || ""}`);
+          if (/\d|\S{6,}/.test(near4.replace(T3.name(e), "").replace(/\bcop(?:y|ied)\b/gi, ""))) break;
+        }
+        const s = (t2) => T3.clean(t2).replace(/\s/g, "");
+        return s(near4).includes(s(T3.copied).slice(0, 60)) ? null : [T3.copied.slice(0, 40), near4.slice(0, 60)];
+      }, x.i);
+      if (r) await say(1, x, `it copies \u201C${r[0]}\u201D, which is not what it stands beside (\u201C${r[1]}\u201D)`, "Copy the value that is shown next to the button.");
+    }
+  });
+  await part(async () => {
+    const r = await p.evaluate(() => {
+      const T3 = window.__t, l = T3.controls().filter((e) => e.matches("button,[role=button]") && /^(?:remove|delete|take off|×|✕)/i.test(T3.name(e)) && !e.closest("dialog,[role=dialog]")), row = (e) => {
+        let b = e;
+        while (b.parentElement && !l.some((o) => o !== e && b.parentElement.contains(o))) b = b.parentElement;
+        return b;
+      };
+      if (l.length < 2) return null;
+      const rows = l.map(row), say2 = (b) => T3.clean(b.innerText).slice(0, 80);
+      if (new Set(rows.map(say2)).size < rows.length) return null;
+      T3.rows = rows.map(say2);
+      T3.home = rows[0].parentElement;
+      return { ...T3.mark(l[1]), k: 1, rows: T3.rows };
+    });
+    if (!r) return;
+    if (!await tap(r.i)) return;
+    await wait(400);
+    const yes = await p.evaluate(() => {
+      const T3 = window.__t, d = [...document.querySelectorAll("dialog[open],[role=dialog],[role=alertdialog]")].filter(T3.seen).pop(), b = d && T3.controls(d).filter((e) => e.matches("button") && /\b(?:remove|delete|yes|confirm|ok)\b/i.test(T3.name(e)) && !/cancel|keep|don.t/i.test(T3.name(e))).pop();
+      return b ? T3.mark(b) : null;
+    });
+    if (yes) {
+      await tap(yes.i);
+    }
+    await wait(600);
+    const now = await p.evaluate((rows) => {
+      const all4 = window.__t.clean(document.querySelector("main")?.innerText || document.body.innerText);
+      return rows.map((t2) => all4.includes(window.__t.clean(t2).split(/ (?=remove|delete|move|edit)/i)[0].slice(0, 40)));
+    }, r.rows);
+    const gone = now.map((x, k2) => x ? -1 : k2).filter((k2) => k2 >= 0);
+    const short = (t2) => t2.replace(/\b(?:remove|delete|move up|move down|edit)\b.*/i, "").trim().slice(0, 40);
+    if (gone.length && !gone.includes(r.k)) await say(1, r, `it takes away \u201C${short(r.rows[gone[0]])}\u201D and leaves \u201C${short(r.rows[r.k])}\u201D`, "Remove by the id of the thing, not by its place in the list.");
+  });
+  const openForm = async (o) => {
+    await start3();
+    if (o.path !== void 0) {
+      const x = await p.evaluate((k2) => {
+        const T3 = window.__t;
+        T3.had = new Set([...document.querySelectorAll("form,[role=form]")].filter(T3.seen));
+        return T3.mark(document.querySelectorAll("*")[k2]);
+      }, o.path);
+      if (!await tap(x.i)) return null;
+      await wait(400);
+    }
+    return p.evaluate(({ path, k: k2 }) => {
+      const T3 = window.__t, box = path === void 0 ? null : [...document.querySelectorAll("dialog[open],[role=dialog]")].filter(T3.seen).pop(), l = [...(box || document).querySelectorAll("form,[role=form]")].filter((f4) => T3.seen(f4) && T3.fields(f4).length && f4.getAttribute("role") !== "search" && !f4.querySelector("input[type=search]") && (box || !f4.closest("dialog")) && (box || path === void 0 || !T3.had.has(f4))), f3 = box ? l[0] || box : l[k2 || 0];
+      if (!f3) return null;
+      const b = T3.send(f3);
+      if (!b) return null;
+      return { ...T3.mark(f3, "form"), send: T3.mark(b).i, name: T3.name(b) };
+    }, o);
+  };
+  const page = await p.evaluate(() => [...document.querySelectorAll("form,[role=form]")].filter((f3) => window.__t.seen(f3) && !f3.closest("dialog")).length).catch(() => 0), list2 = [...Array.from({ length: Math.min(page, 4) }, (_, k2) => ({ k: k2 })), ...forms.slice(0, 3)];
+  for (const o of list2) {
+    if (left() < 2500) break;
+    try {
+      const f3 = await openForm(o);
+      if (!f3) continue;
+      const bad = await p.evaluate((i) => {
+        const T3 = window.__t, f4 = T3.at(i);
+        T3.good(f4);
+        const l = T3.fields(f4).filter((q2) => !/radio|checkbox|date|time|range|color|file/.test(q2.type) && q2.tagName !== "SELECT"), hint = (q2) => `${q2.type} ${q2.inputMode} ${q2.name} ${q2.id} ${q2.autocomplete} ${T3.name(q2)}`, w2 = l.find((q2) => /tel|phone|mobile/i.test(hint(q2))) || l.find((q2) => /e-?mail/i.test(hint(q2)));
+        if (!w2) return null;
+        const other = l.find((q2) => q2 !== w2 && !/e-?mail|numeric|number|decimal|code|card|post|zip/i.test(hint(q2)));
+        T3.w = w2;
+        T3.set(w2, /e-?mail/i.test(hint(w2)) && !/tel|phone/i.test(hint(w2)) ? "nobody at example" : "abc");
+        if (other) T3.set(other, "Kept words 47");
+        T3.typed = l.filter((q2) => q2 !== w2 && q2.value.length > 2).map((q2) => [q2, q2.id, q2.name, q2.value, T3.name(q2)]);
+        T3.before = new Set(T3.words());
+        return { ...T3.mark(w2, "field"), put: w2.value, native: !f4.noValidate && w2.validity && !w2.validity.valid };
+      }, f3.i);
+      if (bad && !bad.native) {
+        await tap(f3.send);
+        await wait(700);
+        const r = await p.evaluate(([i, put, w2]) => {
+          const T3 = window.__t, f4 = T3.at(i), x = T3.at(w2) || T3.w;
+          if (!f4 || !T3.seen(f4)) return { gone: true };
+          const errs = T3.wrong(f4.closest("dialog,main") || f4).map(([, t2]) => t2).filter(Boolean), o2 = T3.typed.map(([q2, id, n, v, t2]) => [q2.isConnected ? q2 : id && document.getElementById(id) || n && f4.querySelector(`[name="${CSS.escape(n)}"]`), v, t2]).find(([q2, v]) => q2 && q2.value !== v && q2.value.replace(/\s/g, "").toLowerCase() !== v.replace(/\s/g, "").toLowerCase()), thanks = T3.words().find((t2) => !T3.before.has(t2) && t2.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|done|saved)\b/i.test(t2));
+          return { errs, bad: errs.length > 0 || Boolean(document.querySelector("[aria-invalid=true]")), lost: o2 ? o2[2] : null, thanks, reset: x?.isConnected && x.value !== put };
+        }, [f3.i, bad.put, bad.i]);
+        if (!r.bad && !r.gone && r.thanks) await say(1, bad, `it takes \u201C${bad.put}\u201D for an answer and says \u201C${r.thanks.slice(0, 60)}\u201D`, "Look at what was typed before thanking for it.");
+        if (r.bad) {
+          const bare3 = r.errs.find((t2) => /^(?:error[:.]?\s*)?(?:invalid|wrong|incorrect|bad|not valid|error|required field|please (?:check|try))(?:\s+(?:value|input|entry|data|format|field|entered|again))*[.!]?$/i.test(t2));
+          if (bare3) await say(2, bad, `the answer to a mistake is only \u201C${bare3}\u201D: not what is wrong, nor what is wanted`, "Say what to write, with an example: \u201CUse a full number, such as 020 7946 0123.\u201D");
+          if (r.lost) await say(1, { ...f3, name: f3.name }, `one wrong field, and what they typed in the others is thrown away (\u201C${r.lost}\u201D)`, "Keep everything they typed; mark only what is wrong.");
+        }
+      }
+    } catch (e) {
+      broke2(e);
+    }
+    if (left() < 2500) break;
+    try {
+      const f3 = await openForm(o);
+      if (!f3) continue;
+      const n = await p.evaluate((i) => {
+        const T3 = window.__t, f4 = T3.at(i), l = T3.fields(f4).filter((q2) => !/radio|checkbox|range|color/.test(q2.type) && q2.tagName !== "SELECT");
+        T3.before = new Set(T3.words());
+        if (!l.length || l.some((q2) => q2.value) || !f4.noValidate && l.some((q2) => q2.required)) return 0;
+        return l.length;
+      }, f3.i);
+      if (n) {
+        await tap(f3.send);
+        await wait(700);
+        const t2 = await p.evaluate(() => window.__t?.before ? window.__t.words().find((t3) => !window.__t.before.has(t3) && t3.length < 200 && /\b(?:thank|thanks|sent|received|subscribed|on (?:the|our) list|booked|confirmed|saved|added)\b/i.test(t3) && !/\b(?:not|no|nothing|please|enter|write|choose|could)\b/i.test(t3)) : null);
+        if (t2) await say(1, { ...f3, i: f3.send, name: f3.name }, `sent with nothing in it, it says \u201C${t2.slice(0, 60)}\u201D`, "Say what is missing instead.");
+      }
+    } catch (e) {
+      broke2(e);
+    }
+    if (left() < 2500) break;
+    try {
+      const f3 = await openForm(o);
+      if (!f3) continue;
+      const q2 = await p.evaluate((i) => {
+        const T3 = window.__t, f4 = T3.at(i), hint = (q3) => `${q3.type} ${q3.name} ${q3.id} ${q3.autocomplete} ${T3.name(q3)}`, l = T3.fields(f4).filter((q3) => !/radio|checkbox|date|time|range|color|file/.test(q3.type) && q3.tagName !== "SELECT");
+        if (l.length < 2) return [];
+        return l.map((q3) => {
+          const h = hint(q3), k2 = /post.?code|postal|zip|pin.?code/i.test(h) ? "post" : /tel\b|phone|mobile/i.test(h) ? "tel" : /card.?number|cc-number/i.test(h) ? "card" : null;
+          return k2 ? { ...T3.mark(q3, "field"), k: k2 } : null;
+        }).filter(Boolean);
+      }, f3.i);
+      const WAYS = { post: [["LS6 2AB", "ls6 2ab", "LS62AB"], ["560001", "560 001"], ["10115"], ["90210"]], tel: [["020 7946 0123", "02079460123", "+44 20 7946 0123"], ["98765 43210", "9876543210", "+91 98765 43210"], ["(212) 555-0123", "2125550123"]], card: [["4242 4242 4242 4242", "4242424242424242"]] };
+      const judge2 = async (x, v) => {
+        await p.evaluate(([i, j, v2]) => {
+          const T3 = window.__t, f4 = T3.at(i), q3 = T3.at(j);
+          for (const o2 of T3.fields(f4)) if (o2 !== q3 && !/radio|checkbox|date|time|range|color|file/.test(o2.type) && o2.tagName !== "SELECT" && o2.value) T3.set(o2, "");
+          T3.set(q3, v2);
+          q3.dispatchEvent(new Event("blur"));
+          q3.dispatchEvent(new Event("focusout", { bubbles: true }));
+        }, [f3.i, x.i, v]);
+        await tap(f3.send);
+        await wait(300);
+        return p.evaluate((j) => {
+          const T3 = window.__t, q3 = T3?.at(j);
+          return !q3 || !q3.isConnected ? null : q3.matches("[aria-invalid=true]") || !q3.validity.valid;
+        }, x.i);
+      };
+      for (const x of q2) {
+        let first = null;
+        for (const w2 of WAYS[x.k]) {
+          const a = await judge2(x, w2[0]);
+          if (a === null) break;
+          if (a) continue;
+          first = w2;
+          break;
+        }
+        if (!first) continue;
+        for (const v of first.slice(1)) if (await judge2(x, v)) {
+          await say(1, x, `it takes \u201C${first[0]}\u201D and refuses \u201C${v}\u201D, which is the same`, "Take out spaces and make the letters large yourself before you judge it.");
+          break;
+        }
+      }
+    } catch (e) {
+      broke2(e);
+    }
+    if (left() < 2500) break;
+    try {
+      const f3 = await openForm(o);
+      if (!f3) continue;
+      const d = await p.evaluate((i) => {
+        const T3 = window.__t, f4 = T3.at(i), l = T3.fields(f4).filter((q2) => /^(?:date|datetime-local|month|time)$/.test(q2.type)), early = /\b(?:from|start|begin|collect|pick|arriv|depart|check.?in|open|out)/i, late = /\b(?:to|end|until|till|deliver|drop|return|leave|check.?out|clos|back|expir)/i, hint = (q2) => `${T3.name(q2)} ${q2.name} ${q2.id}`.replace(/[-_]/g, " "), a = l.find((q2) => early.test(hint(q2)) && !late.test(hint(q2))) || l[0], b = l.find((q2) => q2 !== a && q2.type === a?.type && late.test(hint(q2)));
+        if (!a || !b) return null;
+        T3.good(f4);
+        const base = a.type === "time" ? null : new Date(a.value || Date.now()), cut = a.type === "month" ? 7 : a.type === "date" ? 10 : 16;
+        if (a.type === "time") {
+          T3.set(a, "15:00");
+          T3.set(b, "09:00");
+        } else {
+          T3.set(a, new Date(+base + 5 * 864e5).toISOString().slice(0, cut));
+          T3.set(b, new Date(+base + 1 * 864e5).toISOString().slice(0, cut));
+        }
+        T3.n = T3.wrong(document.body).length;
+        return { ...T3.mark(b, "field"), first: T3.name(a), native: !f4.noValidate && !b.validity.valid };
+      }, f3.i);
+      if (d && !d.native) {
+        await wait(150);
+        await tap(f3.send);
+        await wait(900);
+        if (await p.evaluate(() => window.__t.wrong(document.body).length <= window.__t.n && !document.querySelector("[aria-invalid=true]"))) await say(1, d, `a date or time before \u201C${d.first}\u201D is taken without a word`, "Say that it cannot be earlier, and leave both to be corrected.");
+      }
+    } catch (e) {
+      broke2(e);
+    }
+    if (left() < 2500) break;
+    try {
+      const f3 = await openForm(o);
+      if (!f3) continue;
+      const mark = "Fresh 4711";
+      const e = await p.evaluate(([i, mark2]) => {
+        const T3 = window.__t, f4 = T3.at(i);
+        T3.other = T3.fields(f4).filter((q3) => /^(?:text|textarea|search|)$/.test(q3.type) && !/e-?mail|phone|tel\b|code|post|zip|card|date|weight|number|amount|qty|quantity|price/i.test(`${q3.name} ${q3.id} ${q3.autocomplete} ${q3.inputMode} ${T3.name(q3)}`));
+        const lines2 = T3.lines().filter(([l]) => !f4.contains(l)).map(([, t2]) => t2), had = T3.other.find((q3) => q3.value.length > 2 && lines2.some((t2) => t2 === T3.clean(q3.value) || t2.includes(T3.clean(q3.value)))), q2 = had || T3.other.find((x) => !x.value) || T3.other[0];
+        if (!q2) return null;
+        const was = T3.clean(q2.value);
+        T3.good(f4);
+        for (const m of T3.fields(f4)) if (/e-?mail/i.test(`${m.type} ${m.name} ${m.id}`)) T3.set(m, "alexandra.featherstonehaugh@northfellcommunityhospital.example");
+        T3.set(q2, mark2);
+        T3.before = new Set(T3.words());
+        return { ...T3.mark(q2, "field"), was, had: Boolean(had) };
+      }, [f3.i, mark]);
+      if (!e) continue;
+      await p.evaluate((i) => {
+        const b = window.__t.at(i);
+        b.click();
+        setTimeout(() => b.isConnected && !b.disabled && b.click(), 40);
+      }, f3.send);
+      await wait(1700);
+      const r = await p.evaluate(([mark2, was, had, i]) => {
+        const T3 = window.__t;
+        if (!T3?.before) return {};
+        const f4 = T3.at(i), l = T3.lines().filter(([x]) => !f4 || !f4.contains(x) || !T3.seen(f4)), hits = l.filter(([x, t2]) => t2.includes(mark2) && !l.some(([y, u]) => y !== x && x.contains(y) && u.includes(mark2))), said = l.map(([, t2]) => t2).filter((t2) => !T3.before.has(t2)), claim2 = said.find((t2) => /\b(?:saved|updated|changed|done)\b/i.test(t2) && t2.length < 120);
+        const twins = hits.filter(([x]) => hits.some(([y]) => y !== x && y.tagName === x.tagName && y.className === x.className && (y.parentElement === x.parentElement || y.parentElement?.className === x.parentElement?.className)));
+        const out = T3.burst().find(([, t2]) => !T3.before.has(t2));
+        return { out: out ? [T3.mark(out[0], "reading"), out[1].slice(0, 44), out[2]] : null, twice: twins.length, claim: claim2, old: had && !hits.length && l.some(([, t2]) => t2.includes(was)) };
+      }, [mark, e.was, e.had, f3.i]);
+      if (r.out) await say(2, r.out[0], `after sending, a long name or address runs ${r.out[2]}px out of its box: \u201C${r.out[1]}\u201D`, "overflow-wrap: anywhere on what repeats their words.");
+      if (r.twice > 1) await say(1, { ...f3, i: f3.send, name: f3.name }, "pressed twice in a hurry, it does the same thing twice", "Shut the button while it works, and take each sending once.");
+      if (r.claim && r.old) await say(1, { ...f3, i: f3.send, name: f3.name }, `it says \u201C${r.claim.slice(0, 50)}\u201D, and the page still shows the old words (\u201C${e.was.slice(0, 40)}\u201D)`, "Draw the page again from what was saved.");
+    } catch (e) {
+      broke2(e);
+    }
+  }
+  await part(async () => {
+    const l = await p.evaluate(() => {
+      const T3 = window.__t;
+      return [...document.querySelectorAll("input[type=number],input[inputmode=numeric]")].filter((q2) => T3.seen(q2) && !q2.disabled && !q2.readOnly && /amount|quantit|qty|how many|number of|people|guests?|nights|tickets|seats|adults|children|pieces|items/i.test(`${T3.name(q2)} ${q2.name} ${q2.id} ${q2.getAttribute("aria-label")}`)).slice(0, 3).map((q2) => T3.mark(q2, "field"));
+    });
+    for (const x of l) {
+      const r = await p.evaluate(async (i) => {
+        const T3 = window.__t, q2 = T3.at(i);
+        T3.before = new Set(T3.words());
+        q2.focus();
+        T3.set(q2, "-3");
+        q2.blur();
+        await new Promise((r2) => setTimeout(r2, 200));
+        const own2 = q2.value;
+        let b = q2.parentElement;
+        while (b.parentElement && !T3.controls(b).some((e) => e.matches("button") && /add|book|buy|basket|cart|bag|order|continue|next|pay|reserve/i.test(T3.name(e)))) b = b.parentElement;
+        const go = T3.controls(b).find((e) => e.matches("button") && /add|book|buy|basket|cart|bag|order|continue|next|pay|reserve/i.test(T3.name(e)));
+        if (go) go.click();
+        await new Promise((r2) => setTimeout(r2, 500));
+        if (!q2.isConnected) return false;
+        const said = T3.words().find((t2) => !T3.before.has(t2) && /\b(?:at least|minimum|must|cannot|can.t|enter|choose|between|from 1|one or more|more than)\b/i.test(t2));
+        return Number(own2) < 0 && Number(q2.value) < 0 && q2.validity.valid && !q2.matches("[aria-invalid=true]") && !said;
+      }, x.i);
+      if (r) await say(1, x, "it takes a minus number: \u22123 of something", 'Set min="1", and hold to it when the figure is read.');
+    }
+  });
+  await part(async () => {
+    const c = await p.evaluate(() => {
+      const T3 = window.__t, l = [...document.querySelectorAll("main select,main input[type=radio],main input[type=checkbox]")].filter((q2) => !q2.closest("dialog,[role=search]") && (T3.seen(q2) || q2.labels?.[0] && T3.seen(q2.labels[0])));
+      T3.key = (q2) => q2.name || q2.id;
+      const names = [...new Set(l.map(T3.key).filter(Boolean))].slice(0, 6), done = [];
+      const s0 = T3.store();
+      for (const n of names) {
+        const k2 = l.filter((q3) => T3.key(q3) === n), q2 = k2[0];
+        if (q2.type === "radio") k2.filter((x) => !x.checked).pop()?.click();
+        else if (q2.type === "checkbox") q2.click();
+        else {
+          const o = [...q2.options].filter((x) => !x.selected && !x.disabled && x.value).pop();
+          if (o) T3.set(q2, o.value);
+        }
+        done.push([n, T3.val(n), T3.name(q2.closest("fieldset")?.querySelector("legend") || q2)]);
+      }
+      const f3 = l[0]?.closest("form"), b = f3 && T3.send(f3);
+      return done.length ? { done, s0, send: b ? T3.mark(b).i : null } : null;
+    });
+    if (!c) return;
+    if (c.send) await tap(c.send);
+    await wait(700);
+    const s1 = await p.evaluate(() => window.__t.store());
+    if (s1 === c.s0) return;
+    await load();
+    await p.evaluate(kit);
+    if (await p.evaluate(() => window.__t.store()) === c.s0) return;
+    const back = await p.evaluate((l) => l.map(([n]) => window.__t.val(n)), c.done.map((d) => [d[0]])), lost = c.done.filter(([, v], k2) => back[k2] !== v), kept3 = c.done.length - lost.length;
+    for (const [n, v, name2] of lost) if (typeof v === "string" ? s1.includes(`"${v}`) || s1.includes(`:${v}`) || s1.includes(v) && v.length > 2 : kept3 > 0) {
+      const x = await p.evaluate((n2) => window.__t.mark(document.querySelector(`[name="${CSS.escape(n2)}"],#${CSS.escape(n2)}`), "choice"), n);
+      await say(1, { ...x, name: name2 }, `\u201C${v}\u201D was chosen and saved, but when they come back it shows something else`, "Set the control from what was saved when the page opens.");
+    }
+  });
+  await truth({ p, part, say, phone, tap, sel, wait });
+  return { cols, missed };
+}
+async function atNight({ p, load, say, left }) {
+  await load();
+  await p.evaluate(kit);
+  const f3 = await p.evaluate(() => {
+    const T3 = window.__t, l2 = T3.faint(document.body, true);
+    return l2.length ? [T3.mark(l2[0][0].closest("svg"), "picture"), T3.clean(l2[0][0].textContent), l2[0][1], l2.length] : null;
+  }).catch(() => null);
+  if (f3) await say(1, { ...f3[0], name: "" }, `in the dark version the words in the chart can hardly be read: \u201C${f3[1]}\u201D ${f3[2].toFixed(1)}:1${f3[3] > 1 ? `, and ${f3[3] - 1} more` : ""}`, "Give them the text colour: fill: currentColor.");
+  const typed = await p.evaluate(() => {
+    const T3 = window.__t;
+    for (const q2 of T3.fields(document)) if (!q2.value && /^(?:text|email|tel|search|url|textarea|number|)$/.test(q2.type)) {
+      const s = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(q2), "value").set;
+      s.call(q2, q2.type === "number" ? "12" : "Sample");
+    }
+    const l2 = T3.faint(document.body).filter(([e]) => e.matches("input,select,textarea"));
+    return l2.length ? [T3.mark(l2[0][0], "field"), l2[0][1], l2.length] : null;
+  }).catch(() => null);
+  if (typed) await say(1, typed[0], `in the dark version what is typed here can hardly be read (${typed[1].toFixed(1)}:1)${typed[2] > 1 ? `, and in ${typed[2] - 1} more` : ""}`, "Set the letters and the ground of fields together, for both versions.");
+  const l = await p.evaluate(() => {
+    const T3 = window.__t, once = /* @__PURE__ */ new Set();
+    return T3.controls().filter((e) => e.matches("button,[role=button],summary") && !(e.type === "submit" && e.form) && !/copy|export|download|print/i.test(T3.name(e)) && !once.has(e.className + T3.name(e).split(" ")[0]) && once.add(e.className + T3.name(e).split(" ")[0])).slice(0, 12).map((e) => [[...document.querySelectorAll("*")].indexOf(e), T3.name(e)]);
+  }).catch(() => []);
+  for (const [k2, name2] of l) {
+    if (left() < 1200) break;
+    try {
+      await load();
+      await p.evaluate(kit);
+      const x = await p.evaluate((n) => {
+        const T3 = window.__t, e = document.querySelectorAll("*")[n];
+        T3.was = new Set(T3.controls());
+        return T3.mark(e, "dialog");
+      }, k2);
+      await p.locator(`[data-tried="${x.i}"]`).first().click({ timeout: 1e3 });
+      await p.waitForTimeout(350);
+      const r = await p.evaluate(() => {
+        const T3 = window.__t, n = T3.controls().filter((e) => !T3.was.has(e));
+        if (!n.length) return null;
+        const box = [...document.querySelectorAll("dialog[open],[role=dialog]")].filter(T3.seen).pop() || n[0].closest("[role=menu],ul,nav,div"), bad = T3.faint(box);
+        return bad.length ? [T3.mark(bad[0][0], "dialog"), bad[0][1], bad.length] : null;
+      });
+      if (r) await say(1, r[0], `in the dark version, what \u201C${name2}\u201D opens can hardly be read (${r[1].toFixed(1)}:1)${r[2] > 1 ? `, and ${r[2] - 1} more` : ""}`, "Set the ground and the letters of its fields together, for both versions.");
+    } catch {
+    }
+  }
+}
+
+// skills/anti-slop-design-pro/scripts/lib/checkup.mjs
 init_rules();
 init_ask();
 init_uses();
@@ -29538,20 +30840,30 @@ function parts2() {
 }
 function watch() {
   const noisy = /* @__PURE__ */ new Set();
-  let on = false, learnt = false, hits = 0;
+  let once = /* @__PURE__ */ new WeakMap(), on = false, learnt = false, hits = 0;
   const top = (n) => n.nodeType === 1 ? n : n.parentElement;
   new MutationObserver((l) => {
     for (const m of l) {
       const e = top(m.target);
-      if (!e || m.type === "attributes" && m.attributeName === "data-tried") continue;
-      if (!learnt) noisy.add(e);
-      else if (!on) continue;
-      else if (!noisy.has(e)) hits++;
+      if (!e || m.type === "attributes" && (m.attributeName === "data-tried" || m.oldValue === m.target.getAttribute(m.attributeName))) continue;
+      if (!on) {
+        const t2 = performance.now(), w2 = once.get(e);
+        if (w2 === void 0) once.set(e, t2);
+        else if (t2 - w2 > 700 && !learnt) noisy.add(e);
+        continue;
+      }
+      if (!noisy.has(e)) hits++;
     }
-  }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  }).observe(document, { subtree: true, childList: true, attributes: true, attributeOldValue: true, characterData: true });
   addEventListener("load", () => setTimeout(() => {
-    if (!learnt) noisy.clear();
+    if (!learnt) {
+      noisy.clear();
+      once = /* @__PURE__ */ new WeakMap();
+    }
   }, 120));
+  for (const t2 of ["keydown", "pointerdown", "focusin"]) addEventListener(t2, () => {
+    learnt = true;
+  }, true);
   const listen = window.addEventListener;
   window.addEventListener = function(t2, ...a) {
     if (t2 === "hashchange" || t2 === "popstate") window.__routes = true;
@@ -29673,10 +30985,10 @@ var hearIt = ([i, was]) => {
   if (!fresh.length) return e.isConnected && e.checkVisibility() && ![...document.querySelectorAll("[aria-invalid=true]")].length ? "nothing" : "here";
   return fresh.some((q2) => {
     const b = q2.getBoundingClientRect();
-    return b.top > -8 && Math.min(b.bottom, b.top + 40) <= innerHeight;
+    return b.top > -8 && Math.min(b.bottom, b.top + 40) <= innerHeight + 140;
   }) ? "here" : "away";
 };
-async function usePage(browser, url2, size, { yours, shots, id, most = 90, seconds = 45 }) {
+async function usePage(browser, url2, size, { yours, shots, id, most = 90, seconds = 45, twin = false }) {
   let until = Date.now() + seconds * 1e3, late = 0;
   const spent = () => Date.now() > until && ++late;
   const { p, c, said, load, press: press2 } = await openPage(browser, url2, size, { yours }), wrong = [], tried = {}, ok2 = {};
@@ -29696,9 +31008,9 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
     let page = await p.evaluate(parts2);
     const at4 = (x) => p.locator(`[data-tried="${x.i}"]`).first();
     const say = async (level, x, what, fix) => {
-      const w2 = { level, size, kind: x?.kind || "page", part: x?.name ?? "", what, fix, same: `${level}|${x?.sig || ""}|${what}` }, twin = wrong.find((y) => y.same === w2.same);
-      if (twin) {
-        twin.more = (twin.more || 0) + 1;
+      const w2 = { level, size, kind: x?.kind || "page", part: x?.name ?? "", what, fix, same: /keyboard is on it|answer the pointer/.test(what) ? what : `${level}|${x?.sig || ""}|${what}` }, twin2 = wrong.find((y) => y.same === w2.same);
+      if (twin2) {
+        twin2.more = (twin2.more || 0) + 1;
         return;
       }
       wrong.push(w2);
@@ -29802,7 +31114,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
             await p.mouse.move(q2.x + q2.width / 2, q2.y + q2.height / 2);
             await p.waitForTimeout(180);
             const h = await clip(x);
-            if (h && a.equals(h)) await say(3, x, "it does not answer the pointer", "A small change of tone is enough.");
+            if (h && a.equals(h) && !await at4(x).evaluate((e) => e.matches("[aria-current],[aria-selected=true],[aria-pressed=true],[aria-checked=true]")).catch(() => true)) await say(3, x, "it does not answer the pointer", "A small change of tone is enough.");
           }
         }
       }
@@ -29827,13 +31139,19 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
     }
     if (press2) {
       await p.evaluate(() => window.__try.links());
-      const fresh = async () => {
+      const known2 = page.list, fresh = async () => {
         await load();
         page = await p.evaluate(parts2);
         await p.evaluate(() => window.__try.links());
+        const left = [...page.list];
+        for (const x of known2) {
+          let k2 = left.findIndex((y) => y.kind === x.kind && y.name === x.name && y.sig === x.sig);
+          if (k2 < 0) k2 = left.findIndex((y) => y.kind === x.kind && y.sig === x.sig && y.nth === x.nth);
+          x.i = k2 < 0 ? "gone" : left.splice(k2, 1)[0].i;
+        }
       };
       for (const x of list2.filter((y) => ["button", "menu", "choice", "slider"].includes(y.kind))) {
-        if (spent()) continue;
+        if (spent() || x.i === "gone") continue;
         if (!await at4(x).isVisible().catch(() => false)) {
           await fresh();
           if (!await at4(x).isVisible().catch(() => false)) continue;
@@ -29876,6 +31194,10 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         }
         await p.waitForTimeout(260);
         const answered = await p.evaluate(() => window.__try.done()).catch(() => true), pressed = x.kind === "choice" && x.type === "radio" && await at4(x).evaluate((e) => e.checked).catch(() => false), here = await at4(x).evaluate((e) => e.matches("[aria-current],[aria-selected=true],[aria-pressed=true],[aria-checked=true]")).catch(() => false);
+        if (!answered && !pressed && !here && /^(?:one )?(?:fewer|less)|^[-−–]$|decrease|minus|^remove one/i.test(x.name)) {
+          good(x.kind);
+          continue;
+        }
         if (!answered && !pressed && !here) {
           await say(1, x, "nothing happens when it is pressed", x.type === "submit" ? "Let the form answer: say what is missing, or that it went." : "Make it do what it says, or take it away.");
           continue;
@@ -29959,6 +31281,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         if (r === true) good("fold");
         else await say(1, x, "it does not open", "Give details a summary, and do not stop its click.");
       }
+      if (page.list.some((y) => y.kind === "form" && y.shown)) await fresh();
       for (const x of page.list.filter((y) => y.kind === "form" && y.shown).slice(0, 6)) {
         did("form");
         await p.evaluate(() => window.__try.arm());
@@ -29966,13 +31289,13 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
           const f3 = [...e.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter((q2) => q2.checkVisibility()), b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]"), must = f3.filter((q2) => q2.required || q2.ariaRequired === "true");
           for (const q2 of must) if (!/checkbox|radio/.test(q2.type) && q2.tagName !== "SELECT") q2.value = "";
           const words2 = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
-          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words2, wasBad, search: f3.length === 1 };
+          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words2, wasBad, sifts: Boolean(e.querySelector("input[type=search]") || e.closest("search,[role=search]") || f3.every((q2) => q2.tagName === "SELECT" || /radio|checkbox/.test(q2.type))) };
         }).catch(() => null);
         if (!r) {
           tried.form--;
           continue;
         }
-        if (!r.button && r.fields > 1) {
+        if (!r.button && r.fields > 1 && !r.sifts) {
           await say(2, x, "the form has no button to send it", "Add one that says what happens, such as \u201CBook the 14:15\u201D.");
           continue;
         }
@@ -30006,9 +31329,21 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90, secon
         }
       }
     }
+    let cols = [];
+    if (!twin) {
+      const by = Date.now() + seconds * 2e3, once = /* @__PURE__ */ new Set();
+      const got = await trial({ p, load, phone, press: press2, left: () => by - Date.now(), say: async (level, x, what, fix) => {
+        const k2 = `${x?.name}|${what}`;
+        if (once.has(k2) || /^it cannot be reached/.test(what) && wrong.some((w2) => w2.part === x?.name && /^it cannot be pressed/.test(w2.what))) return;
+        once.add(k2);
+        await say(level, x, what, fix);
+      } });
+      cols = got.cols;
+      late += got.missed;
+    }
     for (const t2 of said.threw) await say(1, null, `a script fails: ${t2}`, "Open the console on this page and follow the first error.");
     for (const g of said.gone) await say(/favicon/.test(g) ? 3 : 1, null, `a file is not there: ${g}`, "Put it back or take the request out.");
-    return { size, page, wrong, tried, ok: ok2, skipped: skipped + late, pressed: press2, nav: nav[0] || null, controls: all3.length };
+    return { size, page, cols, wrong, tried, ok: ok2, skipped: skipped + late, pressed: press2, nav: nav[0] || null, controls: all3.length };
   } finally {
     await c.close();
   }
@@ -30054,7 +31389,7 @@ async function alive(url2) {
 }
 async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, mine = false, seconds, outside = true, allow = {}, limits, brief = readBrief(), log = () => {
 } } = {}) {
-  const queue = start(target), seen = /* @__PURE__ */ new Set(), sites = [], left = [], shots = join7(resolve8(out), "pictures");
+  const queue = start(target), seen = /* @__PURE__ */ new Set(), sites = [], left = [], same = /* @__PURE__ */ new Set(), shots = join7(resolve8(out), "pictures");
   mkdirSync6(shots, { recursive: true });
   const origin = queue[0].startsWith("file:") ? null : new URL(queue[0]).origin, base = queue[0].startsWith("file:") ? dirname5(fileURLToPath3(queue[0])) : null;
   const { chromium } = await findPlaywright(), began = Date.now();
@@ -30076,7 +31411,11 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
           left.push(name(url2));
           continue;
         }
-        const s = { id: `p${sites.length + 1}`, url: url2, name: name(url2), sizes: [], wrong: [] };
+        const road = k2.split("?")[0], s = { id: `p${sites.length + 1}`, url: url2, name: name(url2), sizes: [], wrong: [], twin: sites.some((q2) => plain2(q2.url).split("?")[0] === road) };
+        if (s.twin && sites.filter((q2) => plain2(q2.url).split("?")[0] === road).length > 1) {
+          same.add(name(url2));
+          continue;
+        }
         sites.push(s);
         pair.push(s);
         log(`page ${sites.length}: ${s.name}`);
@@ -30086,13 +31425,13 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     async function one(site) {
       const { url: url2, id } = site;
       let sizes;
-      const both = (b) => Promise.all(Object.keys(SIZES2).map((s) => usePage(b, url2, s, { yours: mine, shots, id, seconds }))), fell = (e) => /has been closed|crashed/i.test(e.message), first = browser;
+      const both = (b) => Promise.all(Object.keys(SIZES2).map((s) => usePage(b, url2, s, { yours: mine, shots, id, seconds, twin: site.twin }))), fell = (e) => /has been closed|crashed/i.test(e.message), first = browser;
       try {
         sizes = await both(first).catch(async (e) => {
           if (!fell(e)) throw e;
           await again(first);
           const out2 = [];
-          for (const s of Object.keys(SIZES2)) out2.push(await usePage(browser, url2, s, { yours: mine, shots, id, seconds }));
+          for (const s of Object.keys(SIZES2)) out2.push(await usePage(browser, url2, s, { yours: mine, shots, id, seconds, twin: site.twin }));
           return out2;
         });
       } catch (e) {
@@ -30103,18 +31442,32 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
         site.wrong = [{ level: 1, kind: "page", part: name(url2), what: `the page does not open: ${e.message.split("\n")[0].slice(0, 120)}`, fix: "Mend the page or the link to it.", sizes: ["desktop", "phone"] }];
         return;
       }
-      const [d] = sizes, dark = await openPage(browser, url2, "desktop", { scheme: "dark" }).then(async ({ p, c }) => {
+      const [d, m] = sizes, night0 = [], dark = await openPage(browser, url2, "desktop", { scheme: "dark", yours: mine }).then(async ({ p, c, load, press: press2 }) => {
         const g2 = (await p.evaluate(parts2)).ground, own2 = g2 !== d.page.ground;
         if (own2) await p.screenshot({ path: join7(shots, `${id}-dark.jpg`), type: "jpeg", quality: 70 });
+        if (own2 && press2 && !site.twin) {
+          const by2 = Date.now() + 25e3;
+          await atNight({ p, load, left: () => by2 - Date.now(), say: async (level, x, what, fix) => {
+            const f3 = `${id}-dark-${night0.length}.jpg`;
+            await p.locator(`[data-tried="${x.i}"]`).first().screenshot({ path: join7(shots, f3), type: "jpeg", quality: 70, timeout: 1500 }).catch(() => {
+            });
+            night0.push({ level, kind: x.kind, part: x.name, what, fix, sizes: ["dark"], ...existsSync14(join7(shots, f3)) && { shot: `pictures/${f3}` } });
+          } }).catch(() => {
+          });
+        }
         await c.close();
         return own2;
       }, () => false);
       const [eyes, night, tough] = await Promise.all([look(url2, { allow }), dark ? look(url2, { allow, scheme: "dark" }).catch(() => null) : null, stress(url2).catch(() => [])]);
-      Object.assign(site, { sizes, dark, eyes, night, tough, v: verdict(eyes.findings, limits) });
+      for (const x of d.cols) {
+        const y = m.cols.find((q2) => q2.k === x.k);
+        if (x.shown && y && !y.shown && x.name) night0.push({ level: 2, kind: "table", part: x.name, what: "on the phone this column is gone, and what it says is nowhere else in the row", fix: "Give each row a second line, or let the table scroll sideways inside its own box.", sizes: ["phone"] });
+      }
+      Object.assign(site, { sizes, dark, more: night0, eyes, night, tough, v: verdict(eyes.findings, limits) });
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
-        const same = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath3(f3.split("?")[0]).startsWith(base);
-        if (same && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync14(fileURLToPath3(f3.split("?")[0])) && statSync2(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push(f3);
+        const same2 = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath3(f3.split("?")[0]).startsWith(base);
+        if (same2 && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync14(fileURLToPath3(f3.split("?")[0])) && statSync2(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push(f3);
       }
     }
   } finally {
@@ -30140,7 +31493,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       for (const [t3, m] of uses) if (/^\s*(?:javascript:|#?$)/.test(m.to)) wrongLinks.push([t3, { level: /top|logo|home/i.test(m.name) ? 3 : 1, kind: "link", part: m.name, what: "the link goes nowhere", fix: "Give it a real address, or make it a button.", sizes: ["desktop", "phone"] }]);
       if (/^\s*(?:javascript:|#?$)/.test(l.to) && uses.length === 1) continue;
       if (/^mailto:|^tel:|^sms:/.test(l.to)) {
-        if (/@example\.|YOUR|xxx/i.test(l.to)) bad(2, `the address is a placeholder: ${l.to}`, "Put in the real one.");
+        if (/@example\.|\bYOUR[_-]?[A-Z]|\bxxx/.test(l.to.split("?")[0])) bad(2, `the address is a placeholder: ${l.to}`, "Put in the real one.");
         continue;
       }
       if (!/^(?:https?|file):/.test(l.full || "")) continue;
@@ -30166,6 +31519,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       else all3.push({ ...w2, sizes: [z.size] });
     }
     for (const [t3, w2] of wrongLinks) if (t3 === s) all3.push(w2);
+    all3.push(...s.more);
     const p = s.sizes[0].page, add2 = (level, what, fix, kind2 = "page") => all3.push({ level, kind: kind2, part: "", what, fix, sizes: ["desktop", "phone"] });
     if (!p.title.trim()) add2(1, "the page has no title", "Say what the page is, then the name of the site.");
     if (!p.lang) add2(2, "the page does not say which language it is in", "Set lang on html.");
@@ -30199,9 +31553,17 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       all3.push({ rule: f3.id, when, level: 1, kind: "reading", part: "", what: `${RULE[f3.id].tell.replace(/\.$/, "")}${when}${f3.sample ? ` (${String(f3.sample).slice(0, 110)})` : ""}`, fix: RULE[f3.id].fix, sizes: [f3.view === "source" ? "in the code" : f3.view || "desktop"] });
     }
     for (const f3 of new Set((s.eyes.faults || []).map((q2) => q2.replace(/ \[(?:phone|desktop)\]$/, "")))) if (!/links? go(?:es)? nowhere|image did not load|script threw/.test(f3)) all3.push({ level: 2, kind: "finish", part: "", what: f3, fix: "Look at it, then fix it or know why it stays.", sizes: ["desktop", "phone"] });
-    s.wrong = all3.sort((a, b) => a.level - b.level);
+    const first = s.twin && live.find((q2) => q2 !== s && q2.url.split(/[?#]/)[0] === s.url.split(/[?#]/)[0]);
+    s.wrong = all3.filter((w2) => !first || !first.wrong.some((q2) => q2.kind === w2.kind && q2.what.replace(/[“\d].*/, "") === w2.what.replace(/[“\d].*/, ""))).sort((a, b) => a.level - b.level);
   }
-  const whole = [], add = (level, what, fix) => whole.push({ level, kind: "site", part: "", what, fix, sizes: ["desktop", "phone"] }), words2 = live.map((s) => `${s.sizes[0].page.title} ${s.sizes[0].page.words}`).join("\n");
+  const every_ = [];
+  if (live.length > 2) for (const w2 of live[0].wrong.filter((q2) => q2.kind === "page" && q2.level > 1)) {
+    const on = live.filter((s) => s.wrong.some((q2) => q2.kind === "page" && q2.what === w2.what));
+    if (on.length < 3) continue;
+    for (const s of on) s.wrong = s.wrong.filter((q2) => !(q2.kind === "page" && q2.what === w2.what));
+    every_.push({ ...w2, kind: "site", what: `${w2.what} (on ${on.length === live.length ? "every page" : `${on.length} pages`})` });
+  }
+  const whole = [...every_], add = (level, what, fix) => whole.push({ level, kind: "site", part: "", what, fix, sizes: ["desktop", "phone"] }), words2 = live.map((s) => `${s.sizes[0].page.title} ${s.sizes[0].page.words}`).join("\n");
   const sum = { words: words2, tels: 0, mails: 0, pictures: 0, kinds: {}, controls: [], search: false };
   for (const s of live) {
     const p = s.sizes[0].page;
@@ -30269,7 +31631,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   count.dialog = Math.max(count.dialog || 0, t2.dialog ? Math.ceil(t2.dialog / 2) : 0);
   t2.link = checked;
   g.link = checked - new Set(wrongLinks.map(([, w2]) => w2.part + w2.what)).size;
-  const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => RULE[f3.id].tell), wrong: s.wrong.map(({ same, key, rule, when, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS).filter((k2) => count[k2]).map((k2) => ({ kind: k2, name: KINDS[k2], found: count[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS).filter((k2) => !count[k2]), left, pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
+  const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => `${RULE[f3.id].tell.replace(/\.$/, "")}${f3.sample ? ` (${String(f3.sample).slice(0, 60)})` : ""}`), wrong: s.wrong.map(({ same: same2, key, rule, when, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS).filter((k2) => count[k2]).map((k2) => ({ kind: k2, name: KINDS[k2], found: count[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS).filter((k2) => !count[k2]), left, same: [...same], pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
   writeFileSync5(join7(resolve8(out), "checkup.json"), JSON.stringify(r, null, 2));
   const { checkupPage: checkupPage2 } = await Promise.resolve().then(() => (init_checkuppage(), checkuppage_exports));
   writeFileSync5(join7(resolve8(out), "index.html"), checkupPage2(r, LOOKS));
@@ -30290,10 +31652,10 @@ function checkupText(r) {
     ...show(1, "MEND THESE"),
     ...show(2, "Then these"),
     ...show(3, "Small things", 12),
-    ...r.pages.filter((p) => p.over.length).map((p) => `
-${p.name} has drifted into a look (${p.over.join(", ")}): ${p.tells.slice(0, 4).join("; ")}`),
+    ...r.pages.some((p) => p.tells.length) ? ["", "Looks or sounds machine-made (a matter of taste: keep it only with a reason)", ...r.pages.filter((p) => p.tells.length).map((p) => `  - ${p.name}: ${p.tells.slice(0, 5).join("; ")}${p.over.length ? ` (drifted: ${p.over.join(", ")})` : ""}`)] : [],
     "",
     ...r.left.length ? [`Not opened, over the limit of ${r.pages.length}: ${r.left.slice(0, 8).join(", ")}${r.left.length > 8 ? " \u2026" : ""}. Raise it with --pages.`] : [],
+    ...r.same?.length ? [`Not opened, because two like it were: ${r.same.join(", ")}.`] : [],
     ...r.pressed ? [] : ["Buttons were not pressed: this is a live site. If it is yours, add --mine."],
     "A machine cannot check: a real phone in a hand, a screen reader by ear, whether the words are true, whether a sent form arrives. Do these yourself, or say they were not done.",
     `

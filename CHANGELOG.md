@@ -21,6 +21,7 @@ Newest first. Commands, the plugin and the repository kept their old names throu
 - `fix` mends what has only one right answer, and shows every line before it writes
 - Start pages in sixteen languages, and how to use the parts in twenty-six frameworks
 - `checkup` fills in and sends every form, and says when the answer opens where nobody is looking, or when a price loses its name on the phone
+- `checkup` uses the page for what it is for, and finds what only use shows: a total that does not follow the number, a filter that shows something else, a sort that lies, a wrong item removed, a dialog out of reach, a form that thanks people for nonsense
 - `pictures frame shop.jpg` fits the person's own photograph to phone and computer: one line of CSS, the side where words can stand, and how dark it has to be under them
 - [eval/blind](eval/blind/): the test of five builders and three judges, for anyone to run
 

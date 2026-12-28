@@ -31,6 +31,8 @@ function breakage() {
   const leaf = [...document.body.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !e.closest('svg,script,style,option,[aria-hidden="true"]') && e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && !srOnly(e));
   if (hidden) { const off = leaf.filter((e) => ![...ancestors(e)].some((p) => /auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) && [...e.childNodes].some((n) => { if (n.nodeType !== 3 || !n.textContent.trim()) return false; const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].some((b) => b.width > 4 && b.left < innerWidth && b.right > innerWidth + 3); })); if (off.length) out.push(`${off.length} text runs off the edge of the page: ${off.slice(0, 3).map(name).join('; ')}`); }
   const cut = leaf.filter((e) => { const s = getComputedStyle(e); if (e.clientWidth < 4 || e.clientHeight < 4) return false; return (/hidden|clip/.test(s.overflowX) && s.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 2) || (/hidden|clip/.test(s.overflowY) && !(s.webkitLineClamp > 0) && e.scrollHeight > e.clientHeight + 4); });
+  // A box with a fixed height cuts what no longer fits, though the lines themselves are whole.
+  for (const e of leaf) { const b = e.getBoundingClientRect(); let k = 0; for (const p of ancestors(e)) { if (++k > 4) break; const s = getComputedStyle(p); if (/auto|scroll/.test(s.overflowY)) break; if (!/hidden|clip/.test(s.overflowY)) continue; const q = p.getBoundingClientRect(); if (q.height > 30 && b.bottom > q.bottom + 8 && b.left < q.right && b.right > q.left && !cut.includes(e) && !p.querySelector('[aria-expanded=false]')) cut.push(e); break; } }
   if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name).join('; ')}`);
   const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
   if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name).join('; ')}`);
@@ -51,8 +53,8 @@ function breakage() {
 const LONG = 'Thiruvananthapuram-Kazhakkoottam';
 const CASES = [
   ['320px phone', 320, 640], ['390px phone', 390, 844], ['768px tablet', 768, 1024], ['1024px laptop', 1024, 720], ['1920px desktop', 1920, 1080],
-  ['long words, phone', 390, 844, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${w}`; } }],
-  ['long words, desktop', 1440, 900, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${w}`; } }],
+  ['long words, phone', 390, 844, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${/^(?:BUTTON|A)$/.test(e.tagName) && n.data.trim().length < 10 ? w.slice(0, 6) : w}`; } }],
+  ['long words, desktop', 1440, 900, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${/^(?:BUTTON|A)$/.test(e.tagName) && n.data.trim().length < 10 ? w.slice(0, 6) : w}`; } }],
   ['text at 200%', 1280, 900, () => { document.documentElement.style.fontSize = '200%'; }],
 ];
 

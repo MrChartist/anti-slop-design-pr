@@ -79,7 +79,9 @@ function measure() {
     const c = rgba(s.webkitTextFillColor || s.color);
     // The same words drawn a second time on top (a sliding highlight) are what is read; the copy underneath is not.
     const ink = clip ? null : inkBox(e), twin = ink && !e.closest('[aria-hidden="true"]') && twins.find((k) => k.t === t && k.e !== e && (k.b ??= inkBox(k.e)) && Math.abs(k.b[0] - ink[0]) < 3 && Math.abs(k.b[1] - ink[1]) < 3 && Math.abs(k.b[2] - ink[2]) < 4);
-    texts.push({
+    // A bar that stays while the page scrolls is not where a picture of the whole page shows it: take its own ground.
+    let flat = null; for (let n = e, solid = null; n && cs.has(n); n = n.parentElement) { const z = cs.get(n), g = rgba(z.backgroundColor); if (z.backgroundImage !== 'none') break; if (!solid && g[3] > 0.99) solid = g.slice(0, 3); if (z.position === 'fixed') { flat = solid; break; } }
+    texts.push({ flat,
       t: t.slice(0, 200), n: name(e), tag: e.tagName.toLowerCase(), size: parseFloat(s.fontSize), weight: +s.fontWeight, face: face(s), serif: /(?<!sans-)\bserif\b/.test(s.fontFamily), stack: s.fontFamily,
       caps: s.textTransform === 'uppercase' || (t.length > 3 && t === t.toUpperCase() && /[A-Z]{3}/.test(t)), cssCaps: s.textTransform === 'uppercase', track: (parseFloat(s.letterSpacing) || 0) / parseFloat(s.fontSize),
       align: s.textAlign, raw: [c[0], c[1], c[2], c[3] * op], ink: twin ? null : ink, clip, bgImage: clip ? s.backgroundImage : '', y: b.y, x: b.x, w: b.w, h: b.h,
@@ -229,7 +231,7 @@ async function paint(page, m) {
   }
   if (seen) m.vivid = vivid / seen;
   for (const t of list) {
-    if (!t.px) continue;
+    if (t.flat) t.px = [t.flat]; if (!t.px) continue;
     // Judge on the poorer fifth of the backdrop, so a line crossing a bright patch in a photo is caught and an edge pixel is not.
     const row = t.px.map((bg) => { const fg = bg.map((v, i) => t.raw[i] * t.raw[3] + v * (1 - t.raw[3])); return { r: contrast(unit(fg), unit(bg)), fg, bg }; }).sort((a, b) => a.r - b.r);
     Object.assign(t, row[Math.floor(row.length * 0.2)]); delete t.px;
