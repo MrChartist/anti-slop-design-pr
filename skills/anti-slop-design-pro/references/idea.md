@@ -19,7 +19,10 @@ And there everything stands still. We did as the last paragraph says, showed the
 - A panel lies *over* the scene or beside it. Nothing under it changes place or size.
 - At rest only what the data moves is moving, and only as far as the data says. No swaying, no floating.
 - Paint grounds and glass once and keep them; redraw what changed; no loop while nothing changes. Try it without a graphics card: 25 pictures a second while something is pulled, a press answered within 100 ms.
+- A control that spends money or takes something away names what it acts on: “Halve SOL”, not “Reduce by half” beside another chart.
 - Open every panel once at 1440 × 900 and look at the *whole* screen, not at the panel.
+
+Still and fast, it came back to 7.3, against 7.7 for a page that had put its new idea *into* the price chart. So the first question for a working screen: can the thing they already look at all day become the new form itself? Only when it cannot, put one beside it.
 
 Choose by these, then commit:
 

@@ -26,7 +26,7 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **Repairs cost a fraction.** `peek` puts any views of a page on one small picture (`antislop peek page.html desktop phone "phone > Book this"`) in place of ten large ones, and `plan give mend` hands the marked faults to a fresh worker who reads nothing else. Ten repairs on a page of ours cost $1.30 that way.
 
-**One thing is the answer.** `idea.md` now asks for the real thing of the subject that can *be* the figure people came for: an island as long as the hours on it, a price that is the dog. Pages made that way were put first by eight of nine blind judges ([docs/COMPARE.md](docs/COMPARE.md) says what is unfair about that).
+**One thing is the answer.** `idea.md` now asks for the real thing of the subject that can *be* the figure people came for: an island as long as the hours on it, a price that is the dog. Pages made that way were put first by seven of nine blind judges ([docs/COMPARE.md](docs/COMPARE.md) says what is unfair about that).
 
 **Learned from other kits** ([docs/COMPARE.md](docs/COMPARE.md))
 

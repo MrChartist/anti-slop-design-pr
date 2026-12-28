@@ -8,25 +8,34 @@ December 2026. The marks out of ten are in [SCORECARD.md](SCORECARD.md). We read
 
 | Built with | Pages | First | Clear | Own | New | Made | Works | Brief | Would ship |
 |---|---|---|---|---|---|---|---|---|---|
-| **On Purpose** | 3 | 8 of 9 | 8.2 | 9.4 | 8.9 | 7.9 | 8.4 | 8.0 | **8.6** |
-| frontend-design | 3 | 1 of 9 | 8.4 | 7.6 | 5.9 | 7.4 | 8.8 | 8.7 | **7.1** |
-| Impeccable | 3 | 0 of 9 | 7.8 | 7.9 | 5.9 | 7.3 | 8.8 | 8.9 | **6.6** |
+| **On Purpose** | 3 | 7 of 9 | 8.0 | 9.3 | 8.8 | 7.7 | 8.3 | 8.0 | **8.3** |
+| frontend-design | 3 | 2 of 9 | 8.4 | 7.7 | 6.0 | 7.4 | 8.8 | 8.7 | **7.1** |
+| Impeccable | 3 | 0 of 9 | 7.8 | 7.7 | 5.8 | 7.4 | 8.8 | 9.0 | **6.3** |
 | UI UX Pro Max | 2 | 0 of 6 | 8.3 | 5.0 | 4.0 | 7.8 | 8.8 | 9.0 | **5.5** |
 
 | “Would ship” | Ferry, new for everyone | Dog grooming, again | Crypto, again |
 |---|---|---|---|
-| **On Purpose** | **8.7** | **9.0** | **8.0** |
-| frontend-design | 6.0 | 7.7 | 7.7 |
-| Impeccable | 7.0 | 6.7 | 6.0 |
+| **On Purpose** | **8.7** | **9.0** | 7.3 |
+| frontend-design | 6.0 | 7.7 | **7.7** |
+| Impeccable | 7.0 | 6.7 | 5.3 |
 | UI UX Pro Max | | 5.3 | 5.7 |
 
-**Read this before you believe it.** On two of the three pages ours is a second attempt, made after we had read what judges wrote about the first; the others stood there with the pages they had made the first time. Only the ferry was new for everybody. There ours had more rounds with a reader than the others too, because our way of working asks for them. The judges are AI agents, we wrote the briefs, and the mark “new” asks for something we care about. In “works” and in “keeps to the brief” we were behind all of them.
+**Read this before you believe it.** On two of the three pages ours is a later attempt, made after we had read what judges wrote about the one before (on crypto the fourth); the others stood there with the pages they had made the first time. Only the ferry was new for everybody. There ours had more rounds with a reader than the others too, because our way of working asks for them. The judges are AI agents, we wrote the briefs, and the mark “new” asks for something we care about. In “works” and in “keeps to the brief” we were behind all of them.
 
-It also cost more: list prices of $17, $12 and $23 for our three, against $3 for frontend-design, $7 for Impeccable and $4 for Pro Max for one page. Most of ours went on small changes by the dearest worker, who carried everything it had ever read. The last ten repairs of the grooming page were given to a fresh, middle-sized one instead, with nothing but the list: $1.30 and 24 minutes. It mended all ten, spoiled one picture, and two judges saw it. That is how `antislop details` hands on now.
+It also cost more: list prices of $17, $12 and $35 for our three, against $3 for frontend-design, $7 for Impeccable and $4 for Pro Max for one page. Most of ours went on small changes by the dearest worker, who carried everything it had ever read. The last ten repairs of the grooming page were given to a fresh, middle-sized one instead, with nothing but the list: $1.30 and 24 minutes. It mended all ten, spoiled one picture, and two judges saw it. That is how `antislop details` hands on now.
 
 **What won, and what did not.** One real thing that is the answer: an island as long as the hours you have on it, a price that is the dog, a position that hangs as high as it is safe. Against us all three crypto judges wrote the same: the real price chart was a press away, while the account total took a quarter of the screen. The rule that came out of it stands in [idea.md](../skills/anti-slop-design-pro/references/idea.md), and the page was changed by it.
 
-**Then it fell.** With the large price chart on the first screen the crypto page went to three new judges, against the same three pages. frontend-design won: 7.7. Ours got 6.7 (8, 7 and 5), Pro Max 6.0, Impeccable 5.7. Ours was still marked newest and most its own (9.0 and 9.0), but a panel that opened pressed the chart flat, the positions drifted, and it ran slowly on a computer without a graphics card. All three are now rules in [idea.md](../skills/anti-slop-design-pro/references/idea.md). The tables above show the round before that; where the two differ, believe the later one.
+**The crypto page was judged three times in this round, each time by three new judges, against the same three pages.** The tables show the last one, though the first was kinder to us:
+
+| “Would ship” | A chart one press away | A large chart, but it moved | Large, still and fast |
+|---|---|---|---|
+| **On Purpose** | **8.0** | 6.7 | 7.3 |
+| frontend-design | 7.7 | **7.7** | **7.7** |
+| Pro Max | 5.7 | 6.0 | 5.7 |
+| Impeccable | 6.0 | 5.7 | 5.3 |
+
+In the second, a panel that opened pressed the chart flat, the positions drifted, and it ran at five pictures a second without a graphics card. In the third nothing moves, and it runs at 56 or more. It is still marked newest, and still not first: two of the three would rather work on the page of frontend-design, which put its one new idea *into* the price chart, where ours stands beside it. That sentence was already in our own [idea.md](../skills/anti-slop-design-pro/references/idea.md) (“the one move sits on what they look at all day”), and our page did not keep it. What the judges found after that, an action that did not say which position it acts on, is mended; no mark counts it.
 
 ![The grooming page, four times](img/round9-dogs.webp)
 ![The crypto dashboard, four times](img/round9-crypto.webp)

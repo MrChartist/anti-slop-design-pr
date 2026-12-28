@@ -194,12 +194,12 @@ The meters separate well. Of twenty real sites, three are flagged, among them st
 
 | Built with | Newest round | First of 9 | Round before |
 |---|---|---|---|
-| **On Purpose** | **8.6** | 8 | 7.4 |
-| Anthropic's frontend-design | 7.1 | 1 | 7.2 |
-| Impeccable | 6.6 | 0 | **7.7** |
+| **On Purpose** | **8.3** | 7 | 7.4 |
+| Anthropic's frontend-design | 7.1 | 2 | 7.2 |
+| Impeccable | 6.3 | 0 | **7.7** |
 | UI UX Pro Max (two pages) | 5.5 | 0 | 5.6 |
 
-Be careful with the first column: the groomer and the dashboard were our second try, made after we had read the judges, and the others' first. The ferry was new for everyone: 8.7 for ours, 7.0 for Impeccable, 6.0 for frontend-design. Ours also cost the most.
+Be careful with the first column: the groomer and the dashboard were later tries of ours, made after we had read the judges, and the others' first. On the dashboard frontend-design still came first, 7.7 to 7.3. The ferry was new for everyone: 8.7 for ours, 7.0 for Impeccable, 6.0 for frontend-design. Ours also cost the most.
 
 ![The same dog groomer, built four times: the first is ours](docs/img/round9-dogs.webp)
 
