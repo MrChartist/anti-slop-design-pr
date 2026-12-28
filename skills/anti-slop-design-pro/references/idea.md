@@ -14,6 +14,13 @@ The first two were put first by five of six blind judges, against kits that drew
 
 On a screen people work at all day, the new form comes *with* the thing they came to work on, never instead of it. Our traders' page was put first by two of three judges, and all three wrote the same against it: the price chart stood there as a thumbnail, the real one a press away, while the account total took a quarter of the screen. Name that thing in the outline (`must:`), then give it a large part of the first screen, with its scale and its controls, moved by the same press that moves the new form. What is only nice to know, a total or a greeting, stays small.
 
+And there everything stands still. We did as the last paragraph says, showed the page to three new judges, and it fell from 8.0 to 6.7. A panel that opened pressed the chart flat, the positions drifted and changed places, and without a graphics card a press was answered late. So, on a working screen:
+
+- A panel lies *over* the scene or beside it. Nothing under it changes place or size.
+- At rest only what the data moves is moving, and only as far as the data says. No swaying, no floating.
+- Paint grounds and glass once and keep them; redraw what changed; no loop while nothing changes. Try it without a graphics card: 25 pictures a second while something is pulled, a press answered within 100 ms.
+- Open every panel once at 1440 × 900 and look at the *whole* screen, not at the panel.
+
 Choose by these, then commit:
 
 - **It serves the first use.** Not only the subject: the person, at that moment, with that worry.
