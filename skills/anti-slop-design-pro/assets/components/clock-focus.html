@@ -1,0 +1,60 @@
+<!--
+id: clock-focus
+title: A disc as large as the time you have left
+use: one stretch of work or rest: writing, reading, breathing, a batch in the oven
+not: several timers at once, or anything timed to the second
+motion: the disc draws in as slowly as the time goes; its edge follows the finger one to one, with a small spring when let go
+keys: the edge is a slider, arrows one minute, Page Up and Page Down five; the middle is a button that starts and pauses
+-->
+<style>
+.c-clock-focus{--f:oklch(from var(--accent) .66 .185 32);--deep:oklch(from var(--accent) .3 .1 30);--r:120px;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body);background:radial-gradient(80% 70% at 50% -10%,oklch(from var(--f) .73 .16 42),#0000),linear-gradient(var(--f),oklch(from var(--f) .56 .19 26));user-select:none;-webkit-user-select:none}
+.c-clock-focus .mid{position:absolute;left:50%;top:var(--cy,50%);width:0;height:0}
+.c-clock-focus .mid>*{position:absolute;translate:-50% -50%}
+/* A shallow ring pressed into the ground for every quarter of an hour. */
+.c-clock-focus .mark{width:calc(var(--q)*2px);height:calc(var(--q)*2px);border-radius:50%;box-shadow:inset 0 1.5px 2px rgb(0 0 0/.2),0 1.5px 0 rgb(255 255 255/.24)}.c-clock-focus .mark b{position:absolute;left:50%;bottom:-1px;translate:-50% 50%;padding:0 9px;background:oklch(from var(--f) .605 .19 29);border-radius:9px;font:600 .9375rem/1.3 var(--font-body);font-variant-numeric:lining-nums}
+.c-clock-focus .disc{width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;cursor:grab;touch-action:none;outline:0;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 50% 12%,#fff,oklch(from var(--f) .955 .03 50) 55%,oklch(from var(--f) .89 .06 44));box-shadow:inset 0 3px 3px #fff,inset 0 -8px 16px oklch(from var(--f) .7 .14 36/.4),0 3px 5px rgb(0 0 0/.2),0 26px 44px -8px oklch(from var(--deep) l c h/.6),0 60px 80px -30px oklch(from var(--deep) l c h/.6)}.c-clock-focus .disc:active{cursor:grabbing}
+.c-clock-focus .disc::after{content:"";position:absolute;left:50%;bottom:9px;width:44px;height:6px;margin-left:-22px;border-radius:9px;background:oklch(from var(--f) .72 .13 36);box-shadow:inset 0 1px 1px rgb(0 0 0/.25),0 1px 0 #fff}
+.c-clock-focus .disc:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.c-clock-focus .go{width:calc(var(--r)*.5 + 100px);height:calc(var(--r)*.5 + 100px);padding:0;border:0;border-radius:50%;background:none;color:var(--deep);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:6px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .35s var(--spring),box-shadow .15s}
+.c-clock-focus .go:active{scale:.96;box-shadow:inset 0 3px 8px oklch(from var(--deep) l c h/.3)}.c-clock-focus .go:focus-visible{outline:3px solid var(--deep);outline-offset:-4px}
+.c-clock-focus .go b{font:var(--display-weight) calc(clamp(4.6rem,var(--r)*.66,11rem))/.8 var(--font-display);letter-spacing:-.065em;font-variant-numeric:lining-nums tabular-nums}.c-clock-focus .go span{display:flex;align-items:center;gap:6px;font:600 1.0625rem/1.2 var(--font-body);letter-spacing:-.01em}.c-clock-focus .go svg{width:15px;fill:currentColor}
+.c-clock-focus h2{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(22px,3.6cqi,40px);margin:0;max-width:7.5em;font:var(--display-weight) clamp(2rem,4.6cqi,3.25rem)/1 var(--font-display);letter-spacing:-.045em;font-stretch:var(--display-stretch);text-wrap:balance}
+.c-clock-focus .end{max-width:9.5em;position:absolute;left:clamp(22px,4cqi,44px);bottom:clamp(24px,3.6cqi,40px);margin:0;font-weight:600;font-size:1.125rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.c-clock-focus .back{position:absolute;right:clamp(16px,3.2cqi,34px);bottom:clamp(16px,3cqi,30px);min-height:52px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:rgb(255 255 255/.2);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),inset 0 1px 0 rgb(255 255 255/.5),0 12px 20px -10px rgb(0 0 0/.35);color:#fff;font:600 1.0625rem/1 var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-clock-focus .back[hidden]{display:none}.c-clock-focus .back:active{scale:.95}.c-clock-focus .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@container (max-width:38rem){.c-clock-focus .mark:nth-child(-n+3) b{display:none}}
+@media (forced-colors:active){.c-clock-focus .disc{border:3px solid}}
+@media (prefers-reduced-motion:reduce){.c-clock-focus button{transition:none}}
+</style>
+<section class="c-clock-focus" data-minutes="25" aria-label="Focus timer">
+  <h2></h2>
+  <div class="mid"><div class="disc" role="slider" tabindex="0" aria-label="How long" aria-valuemin="1" aria-valuemax="60"></div><button class="go" type="button"><b role="timer"></b><span></span></button></div>
+  <p class="end"></p><button class="back" type="button" hidden></button>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</section>
+<script type="module">
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg>', HOLD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/></svg>';
+for (const s of document.querySelectorAll('.c-clock-focus')) {
+  const $ = (q) => s.querySelector(q), mid = $('.mid'), disc = $('.disc'), go = $('.go'), back = $('.back'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  /* left is in milliseconds; while it runs only the moment it ends is kept, so it is right after a sleep too. */
+  let goal = +s.dataset.minutes, left = goal * 6e4, ends = 0, r = 0, v = 0, r0 = 84, R = 240, held = null, raf = 0, last = 0, seen = false, done = false, told = '', small = false;
+  mid.insertAdjacentHTML('afterbegin', [15, 30, 45, 60].map((n) => `<i class="mark" data-n="${n}" aria-hidden="true"><b>${n}</b></i>`).join(''));
+  const rest = () => (ends ? Math.max(0, ends - Date.now()) : left), size = (ms) => r0 + (R - r0) * Math.min(60, ms / 6e4) / 60;
+  const words = () => {
+    const ms = rest(), min = Math.ceil(ms / 6e4 - 1e-6), sec = Math.ceil(ms / 1000), last60 = ends && ms < 6e4 && ms > 0, key = [last60 ? sec : min, !!ends, done, goal, ends ? 0 : Math.floor(Date.now() / 6e4)].join(); if (key === told) return; told = key; const at = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(new Date(Date.now() + ms)), n = (m) => `${m} ${m === 1 ? 'minute' : 'minutes'}`;
+    go.firstChild.textContent = done ? goal : last60 ? sec : min; go.lastChild.innerHTML = done ? 'done' : last60 ? 'seconds' : ends ? `${HOLD}Pause` : `${PLAY}Start`; go.setAttribute('aria-label', done ? `Start another ${n(goal)}` : `${ends ? 'Pause' : 'Start'}, ${last60 ? `${sec} seconds` : n(min)} left`);
+    $('h2').textContent = done ? 'Look at something far away' : ends ? 'Only this, for now' : left < goal * 6e4 ? 'Paused. It keeps' : 'How long do you need?'; $('.end').textContent = done ? `${n(goal)}, all of it` : ends ? `Until ${at}` : `Start now and you are free at ${at}`; disc.ariaValueNow = Math.max(1, min); disc.ariaValueText = `${n(min)}, until ${at}`; back.hidden = !(done || ends || left < goal * 6e4); back.textContent = done ? `${goal} more` : `Back to ${goal}`;
+  };
+  const draw = () => { s.style.setProperty('--r', `${r.toFixed(2)}px`); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; if (ends && rest() <= 0) finish(); const to = done ? size(0) : size(rest()); if (held) { r = to; v = 0; } else for (; dt > 0; dt -= .004) { v += ((to - r) * 150 - v * 17) * .004; r += v * .004; } if (Math.abs(to - r) < .05 && Math.abs(v) < .5) { r = to; v = 0; } draw(); words(); raf = seen && s.isConnected && (ends || held || r !== to) ? requestAnimationFrame(tick) : 0; };
+  const wake = () => { words(); if (calm.matches) { r = size(done ? 0 : rest()); draw(); } else if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const say = (t) => { $('[role=status]').textContent = t; }, finish = () => { ends = 0; left = 0; done = true; told = ''; words(); say(`${goal} minutes are over.`); s.dispatchEvent(new CustomEvent('done', { bubbles: true, detail: goal })); if (!calm.matches) disc.animate([{ scale: 1 }, { scale: 1.12 }, { scale: 1 }, { scale: 1.07 }, { scale: 1 }], { duration: 1800, easing: 'ease-in-out' }); };
+  const set = (m) => { m = Math.max(1, Math.min(60, m)); done = false; const run = ends; goal = Math.round(m); left = goal * 6e4; ends = run ? Date.now() + left : 0; told = ''; wake(); }, start = (ms) => { done = false; left = ms; ends = Date.now() + ms; told = ''; wake(); };
+  go.addEventListener('click', () => { if (done) { start(goal * 6e4); say(`${goal} minutes, going.`); } else if (ends) { left = rest(); ends = 0; told = ''; wake(); say('Paused.'); } else { start(left); say('Going.'); } });
+  back.addEventListener('click', () => { if (done) { start(goal * 6e4); say(`${goal} minutes, going.`); } else { ends = 0; left = goal * 6e4; told = ''; wake(); say(`Back to ${goal} minutes.`); } go.focus({ preventScroll: true, focusVisible: false }); });
+  const far = (e) => { const b = mid.getBoundingClientRect(); return Math.hypot(e.clientX - b.left, e.clientY - b.top); };
+  disc.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); disc.focus({ preventScroll: true, focusVisible: false }); disc.setPointerCapture(e.pointerId); held = { by: r - far(e) }; }); disc.addEventListener('pointermove', (e) => { if (held) { const m = Math.round((far(e) + held.by - r0) / (R - r0) * 60); if (m !== goal || left !== goal * 6e4) set(m); } }); for (const n of ['pointerup', 'pointercancel']) disc.addEventListener(n, () => { if (!held) return; held = null; wake(); say(disc.ariaValueText); });
+  disc.addEventListener('keydown', (e) => { const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key]; if (by) { e.preventDefault(); set(Math.ceil(rest() / 6e4 - 1e-6) + by); } });
+  new ResizeObserver(() => { const W = s.clientWidth, H = s.clientHeight; small = W < 700; r0 = small ? 80 : 88; R = Math.min(W / 2 - 14, H / 2 - (W < 1000 ? 66 : 26)); s.style.setProperty('--cy', W < 1000 && !small ? `${H / 2 + 30}px` : '50%'); for (const e of s.querySelectorAll('.mark')) e.style.setProperty('--q', r0 + (R - r0) * e.dataset.n / 60); r = size(done ? 0 : rest()); draw(); }).observe(s);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(s); words(); setInterval(() => { if (ends && rest() <= 0) finish(); if (calm.matches && !held) wake(); else words(); }, 1000);
+}
+</script>

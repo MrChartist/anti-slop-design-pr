@@ -329,6 +329,15 @@ Radio tuned to your reason | four stations, static, writing | *ask-radio-dial
 One free chair in the circle | free, seated, heads turn | *ask-chair-circle
 Write, stamp and post a card | three pictures, stamped, posted | *ask-postcard
 Countdown to the last train | days, last hour, ended | *ask-last-train
+Look through the glass | picture, reeded glass that clears | *ask-glass-window
+One big word | soft relief, no picture | *ask-one-word
+Slide through the day | picture, slider, price by the hour | *ask-slide-day
+Dial for how many | cut-out jugs, dial, price | *ask-price-dial
+Try it right here | picture, light tool, sliders | *ask-try-it
+Over or under | two pictures, one waterline | *ask-two-paths
+Pick a free light | night picture, places to choose | *ask-spots
+Letter with words to change | type, small lists | *ask-letter-short
+Asks once at the end | picture, email, takes no for an answer | *ask-quiet-foot
 ## J. Feature parts | features | Features | Three boxes with an icon, a word and two lines say nothing. Show the one thing: let people do it, look into it, count it.
 Bento grid | five to eight tiles, mixed | *feature-bento
 Works inside the card | | *feature-works
@@ -632,6 +641,13 @@ One gigantic hour | colours with the hour, minute to drag | *clock-type
 Windows that spell the time | time, date, windows to switch | *clock-city-window
 Watch with a turning crown | hands, figures, the day | *clock-wrist
 One line through three skies | now, dragged, next hour that suits all | *clock-meet
+Clock under a lens | picture, thick glass | *clock-lens
+Soft rings in daylight | soft relief, light from the true sun | *clock-soft-rings
+Time behind the poppies | cut-out picture, true sky | *clock-photo-day
+Focus timer | one shrinking disc | *clock-focus
+Four cities in glass | world time, true skies | *clock-cities-glass
+Alarms with a thumb wheel | alarm list, switches, wheel | *clock-wake
+Time that breathes | figures of changing width | *clock-type-breath
 ## U. Share and social | social | Share | Let people take a thing with them in the way they already share, and show them exactly what the other person will see.
 Share button | opens into places | *soc-share
 Share sheet | | *soc-sheet

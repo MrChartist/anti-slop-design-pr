@@ -1,0 +1,53 @@
+<!--
+id: clock-soft-rings
+title: Three soft rings, lit from where the sun is
+use: a calm page about a day: a spa, a ceramics shop, a meditation app, a waiting room
+not: on a loud ground; the light on the rings needs a quiet one of its own
+motion: the ring of seconds moves on once a second with a small spring; turned by hand, the light goes round with the hours
+keys: the rings are a slider, arrows one minute, Page Up and Page Down one hour; Now brings back the present
+scene: one soft material under one light, whose side, height and warmth are worked out from the date and the hour
+-->
+<style>
+.c-clock-soft-rings{--lx:0;--ly:-1;--low:0;--night:0;--sz:min(91cqi,35rem);--b:color-mix(in oklab,color-mix(in oklab,oklch(from var(--accent) .915 .035 165),oklch(from var(--accent) .87 .075 55) calc(var(--low)*100%)),oklch(from var(--accent) .33 .055 262) calc(var(--night)*100%));--hi:color-mix(in oklab,color-mix(in oklab,#fff,oklch(from var(--accent) .96 .07 80) calc(var(--low)*100%)),oklch(from var(--accent) .64 .08 255) calc(var(--night)*100%));--lo:color-mix(in oklab,color-mix(in oklab,oklch(from var(--accent) .6 .06 185),oklch(from var(--accent) .52 .1 25) calc(var(--low)*100%)),oklch(from var(--accent) .13 .04 268) calc(var(--night)*100%));
+  container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:42rem;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);color:color-mix(in oklab,oklch(from var(--accent) .3 .045 185),#fff calc(var(--night)*100%));background:radial-gradient(75% 85% at calc(50% + var(--lx)*46%) calc(50% + var(--ly)*52%),color-mix(in oklab,var(--b),var(--hi) 62%),#0000),color-mix(in oklab,var(--b),var(--lo) 7%)}
+.c-clock-soft-rings .dial{position:absolute;left:50%;top:calc(50% - 1.6rem);width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2);border-radius:50%;cursor:grab;touch-action:none;outline:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.c-clock-soft-rings .dial:active{cursor:grabbing}.c-clock-soft-rings .dial:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+/* A groove is a dip with a step inside it; both turn their shadows with the sun. */
+.c-clock-soft-rings .dial u{position:absolute;inset:calc(var(--i)*1%);border-radius:50%;background:color-mix(in oklab,var(--b),var(--lo) 13%);box-shadow:inset calc(var(--lx)*-9px) calc(var(--ly)*-9px) 16px color-mix(in oklab,var(--lo) 52%,#0000),inset calc(var(--lx)*9px) calc(var(--ly)*9px) 14px color-mix(in oklab,var(--hi) 75%,#0000)}
+.c-clock-soft-rings .dial u::after{content:"";position:absolute;inset:var(--g);border-radius:50%;background:linear-gradient(var(--deg),color-mix(in oklab,var(--b),var(--hi) 34%),color-mix(in oklab,var(--b),var(--lo) 5%));box-shadow:calc(var(--lx)*5px) calc(var(--ly)*5px) 9px var(--hi),calc(var(--lx)*-5px) calc(var(--ly)*-5px) 9px color-mix(in oklab,var(--lo) 46%,#0000)}
+.c-clock-soft-rings svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none;filter:drop-shadow(calc(var(--lx)*-3px) calc(var(--ly)*-3px) 2px color-mix(in oklab,var(--lo) 62%,#0000)) drop-shadow(calc(var(--lx)*-9px) calc(var(--ly)*-9px) 10px color-mix(in oklab,var(--lo) 50%,#0000))}
+.c-clock-soft-rings svg circle{stroke-linecap:round;transform-origin:50% 50%;transform:rotate(-90deg)}.c-clock-soft-rings .arc{stroke:color-mix(in oklab,var(--b),var(--hi) 88%);translate:calc(var(--lx)*.42px) calc(var(--ly)*.42px);transition:stroke-dashoffset .38s var(--spring)}.c-clock-soft-rings .rim{stroke:color-mix(in oklab,var(--b),var(--hi) 22%);transition:stroke-dashoffset .38s var(--spring)}
+.c-clock-soft-rings .s .arc{stroke:color-mix(in oklab,oklch(from var(--accent) .74 .15 42),var(--hi) calc(var(--night)*20%))}.c-clock-soft-rings .s .rim{stroke:oklch(from var(--accent) .62 .16 36)}
+.c-clock-soft-rings time{position:absolute;inset:0;display:grid;place-content:center;font:var(--display-weight) calc(var(--sz)*.155)/1 var(--font-display);letter-spacing:-.055em;font-variant-numeric:lining-nums tabular-nums;pointer-events:none;translate:-.03em 0}
+.c-clock-soft-rings p{position:absolute;left:clamp(20px,3.6cqi,40px);bottom:clamp(20px,3.2cqi,34px);margin:0;max-width:17rem;font-weight:550;font-size:1.0625rem;line-height:1.4;text-wrap:balance}
+.c-clock-soft-rings button{position:absolute;right:clamp(16px,3.2cqi,34px);bottom:clamp(16px,3cqi,30px);min-height:50px;padding:0 24px;border:0;border-radius:min(var(--radius-control),99px);background:color-mix(in oklab,var(--b),var(--hi) 60%);box-shadow:inset 0 1px 1px var(--hi),0 1px 2px color-mix(in oklab,var(--lo) 50%,#0000),0 12px 20px -8px color-mix(in oklab,var(--lo) 80%,#0000);color:inherit;font:600 1.0625rem/1 var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-clock-soft-rings button[hidden]{display:none}.c-clock-soft-rings button:active{scale:.95}.c-clock-soft-rings button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@container (max-width:44rem){.c-clock-soft-rings .dial{top:calc(50% - 3.2rem)}}
+@media (forced-colors:active){.c-clock-soft-rings .arc{stroke:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-clock-soft-rings :is(.arc,.rim,button){transition:none}}
+</style>
+<section class="c-clock-soft-rings" data-lat="48" aria-label="Clock">
+  <div class="dial" role="slider" tabindex="0" aria-label="The time" aria-valuemin="0" aria-valuemax="1439"><time aria-hidden="true"></time></div>
+  <p></p><button type="button" hidden>Now</button>
+</section>
+<script type="module">
+// The clock's own zone says how far east it is; data-lat says how far north. Three rings: radius, width, turns of the ring in a minute-count.
+const RAD = Math.PI / 180, two = (n) => String(n).padStart(2, '0'), WAYS = ['south', 'south‑west', 'west', 'north‑west', 'north', 'north‑east', 'east', 'south‑east'], RINGS = [['h', 45.4, 6.6], ['m', 34.6, 6.6], ['s', 24, 5.8]], BIGC = 2 * Math.PI;
+const sunAt = (ms, lat, lon) => { const d = (ms - 946728e6) / 864e5, g = (357.529 + .98560028 * d) * RAD, l = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * RAD, e = 23.44 * RAD, dec = Math.asin(Math.sin(e) * Math.sin(l)), ha = (280.46062 + 360.98564737 * d + lon) * RAD - Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), p = lat * RAD; return { up: Math.asin(Math.sin(p) * Math.sin(dec) + Math.cos(p) * Math.cos(dec) * Math.cos(ha)) / RAD, way: Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(p) - Math.tan(dec) * Math.cos(p)) }; };
+for (const s of document.querySelectorAll('.c-clock-soft-rings')) {
+  const dial = s.querySelector('.dial'), time = s.querySelector('time'), p = s.querySelector('p'), back = s.querySelector('button'), lat = +s.dataset.lat, calm = matchMedia('(prefers-reduced-motion:reduce)'); let off = 0, turns = {};
+  time.insertAdjacentHTML('beforebegin', RINGS.map(([, r, w]) => `<u style="--i:${50 - r - w / 2};--g:${(w / (2 * r + w) * 100).toFixed(3)}%"></u>`).join('') + RINGS.map(([n, r, w]) => `<svg class="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle class="rim" cx="50" cy="50" r="${r}" stroke-width="${w - .9}" stroke-dasharray="${BIGC * r} ${BIGC * r}"/><circle class="arc" cx="50" cy="50" r="${r}" stroke-width="${w - 1.9}" stroke-dasharray="${BIGC * r} ${BIGC * r}"/></svg>`).join(''));
+  /* A ring that comes round to the top starts again from nothing. */
+  const ring = (n, part) => { const [, r] = RINGS.find((q) => q[0] === n), len = BIGC * r, fresh = part < (turns[n] ?? 0) - .5; for (const e of dial.querySelectorAll(`.${n} circle`)) { if (fresh) { e.style.transition = 'none'; e.style.strokeDashoffset = len; e.getBoundingClientRect(); e.style.transition = ''; } e.style.strokeDashoffset = (len * (1 - Math.max(.0015, Math.min(.9985, part)))).toFixed(3); } turns[n] = part; };
+  const paint = () => {
+    const now = new Date(Date.now() + off * 6e4), h = now.getHours(), m = now.getMinutes(), sec = calm.matches ? 0 : now.getSeconds(); ring('h', ((h % 12) + m / 60) / 12); ring('m', (m + sec / 60) / 60); ring('s', sec / 60);
+    const { up, way } = sunAt(+now, lat, -now.getTimezoneOffset() / 4), day = up > -3, a = day ? way : -.5, css = (k, n) => s.style.setProperty(k, n.toFixed(3)); /* you look south: east is on your left, and the higher the sun the more it lights from above */
+    const x = Math.sin(a), y = -Math.max(.35, Math.cos(a) * .6 + Math.max(0, up) / 90); const len = Math.hypot(x, y); css('--lx', x / len); css('--ly', y / len); s.style.setProperty('--deg', `${(Math.atan2(-x, y) / RAD).toFixed(1)}deg`); css('--low', day ? Math.max(0, Math.min(1, 1 - (up - 2) / 16)) : 0); css('--night', Math.max(0, Math.min(1, (1 - up) / 8)));
+    const t = `${two(h)}:${two(m)}`, words = day ? `The light comes from the ${WAYS[(Math.round(way / RAD / 45) + 8) % 8]}, ${up < 1 ? 'right along the ground' : `${Math.round(up)}° above the ground`}, as it does now at ${lat}° north.` : `The sun is down at ${lat}° north. This is the light of a night sky.`; if (time.textContent !== t) time.textContent = t; if (p.textContent !== words) p.textContent = off ? words.replace(' now ', ' then ') : words; dial.ariaValueNow = h * 60 + m; dial.ariaValueText = `${t}${off ? ', not now' : ''}. ${words}`; back.hidden = !off;
+  };
+  /* The outer ring turns the hours, the others the minutes. */
+  let held = null; const at = (e) => { const b = dial.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = b.top + b.height / 2 - e.clientY; return [Math.atan2(x, y) / BIGC, Math.hypot(x, y) / b.width]; };
+  dial.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); dial.focus({ preventScroll: true, focusVisible: false }); dial.setPointerCapture(e.pointerId); const [a, r] = at(e); held = { a, sum: 0, off, turn: r > .4 ? 720 : 60 }; });
+  dial.addEventListener('pointermove', (e) => { if (!held) return; const [a] = at(e); held.sum += ((a - held.a + 1.5) % 1) - .5; held.a = a; off = held.off + Math.round(held.sum * held.turn); paint(); }); for (const n of ['pointerup', 'pointercancel']) dial.addEventListener(n, () => { held = null; });
+  dial.addEventListener('keydown', (e) => { const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 60, PageDown: -60 }[e.key]; if (by) { e.preventDefault(); off += by; paint(); } }); back.addEventListener('click', () => { off = 0; paint(); dial.focus({ preventScroll: true, focusVisible: false }); });
+  const loop = () => { paint(); setTimeout(loop, 1000 - Date.now() % 1000 + 8); }; loop();
+}
+</script>

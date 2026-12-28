@@ -1,0 +1,48 @@
+<!--
+id: ask-one-word
+title: One soft word as large as the page, and it is the button
+use: a thing people already want, where one word says yes: swim, stay, sing, come
+not: when they must first learn what it is, or when a press costs money
+motion: the letters stand up out of the page; they sink under the finger in 130ms, and once pressed the sea runs up inside them in 900ms
+keys: Tab to the word, Enter or Space; the way back is a small button after it
+picture: sea-1.webp fills the letters once they are pressed
+-->
+<style>
+.c-ask-one-word{--f:oklch(from var(--accent) .865 .062 200);--deep:oklch(from var(--accent) .3 .06 225);--x:50%;--y:50%;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:clamp(30rem,58vw,37rem);border-radius:var(--r-l);corner-shape:var(--corner);color:var(--deep);font-family:var(--font-body);background:radial-gradient(90% 80% at 50% -12%,oklch(from var(--f) .97 .03 h),#0000 72%),linear-gradient(#0000 55%,oklch(from var(--f) .74 .08 h/.5)),var(--f)}
+.c-ask-one-word h2{position:absolute;left:clamp(24px,4cqi,44px);top:clamp(24px,3.8cqi,42px);margin:0;font:var(--display-weight) clamp(1.5rem,2.8cqi,1.875rem)/1.1 var(--font-display);letter-spacing:-.035em}
+.c-ask-one-word .word{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;background:none;color:inherit;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:700 38.5cqi/1.1 var(--font-display);letter-spacing:-.055em;user-select:none;-webkit-user-select:none}
+.c-ask-one-word .word>span{position:relative;display:block;padding:0 .06em;transition:scale .4s var(--spring)}
+.c-ask-one-word .word i{display:block;font-style:normal;padding:inherit}.c-ask-one-word .word i+i{position:absolute;inset:0}
+/* Raised: a light rim above, a dark one below, and a shadow that falls straight down. */
+.c-ask-one-word .up{color:oklch(from var(--f) .89 .055 h);text-shadow:0 -.005em .003em rgb(255 255 255/.95),0 -.014em .02em rgb(255 255 255/.55),0 .006em .004em oklch(from var(--deep) .5 .08 h/.45),0 .016em .014em oklch(from var(--deep) .45 .08 h/.3),0 .05em .05em oklch(from var(--deep) .42 .08 h/.32),0 .12em .13em oklch(from var(--deep) .42 .08 h/.34);transition:text-shadow .13s,opacity .13s}
+.c-ask-one-word .sheen{color:#0000;background:radial-gradient(circle 1.1em at var(--x) var(--y),oklch(from var(--deep) .45 .09 h/var(--dent,0)),#0000 70%),linear-gradient(rgb(255 255 255/.75) 18%,rgb(255 255 255/.1) 48%,oklch(from var(--f) .66 .09 h/.35) 82%);-webkit-background-clip:text;background-clip:text;transition:opacity .13s}
+/* Sunk: a hole of the same shape, dark at its upper edge, lit at its lower lip. */
+.c-ask-one-word .lip{color:oklch(from var(--f) .62 .085 225);text-shadow:0 .007em .002em rgb(255 255 255/.9),0 -.004em .003em oklch(from var(--deep) .4 .08 h/.5);opacity:0;transition:opacity .13s}
+.c-ask-one-word .sea{color:#0000;background:url(pictures/sea-1.webp) 50% 100%/auto 200%;-webkit-background-clip:text;background-clip:text;clip-path:inset(100% 0 0);transition:clip-path .9s var(--ease-out)}
+.c-ask-one-word .dim{color:#0000;background:linear-gradient(rgb(0 0 0/.42) 20%,rgb(0 0 0/.1) 34%,#0000 52%);-webkit-background-clip:text;background-clip:text;opacity:0;transition:opacity .13s}
+.c-ask-one-word .word:active>span{scale:.986}.c-ask-one-word :is(.word:active,.word[aria-pressed=true]) :is(.up,.sheen){opacity:0}.c-ask-one-word :is(.word:active,.word[aria-pressed=true]) :is(.lip,.dim){opacity:1}
+.c-ask-one-word .word[aria-pressed=true] .sea{clip-path:inset(0)}
+.c-ask-one-word .word:focus-visible::after{content:"";position:absolute;inset:14px;border:3px solid var(--deep);border-radius:calc(var(--r-l) - 14px);corner-shape:var(--corner)}
+.c-ask-one-word .foot{position:absolute;inset:auto clamp(24px,4cqi,44px) clamp(24px,3.6cqi,40px);display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:48px;pointer-events:none}
+.c-ask-one-word .foot p{margin:0;max-width:34rem;font-weight:550;font-size:1.125rem;line-height:1.4;text-wrap:balance}
+.c-ask-one-word .no{flex:none;pointer-events:auto;min-height:48px;padding:0 22px;border:0;border-radius:min(var(--radius-control),99px);background:linear-gradient(rgb(255 255 255/.85),rgb(255 255 255/.5));box-shadow:inset 0 1px 0 #fff,0 1px 1px oklch(from var(--deep) l c h/.2),0 10px 20px -8px oklch(from var(--deep) l c h/.4);color:inherit;font:600 1.0625rem/1 var(--font-body);cursor:pointer;transition:scale .35s var(--spring)}.c-ask-one-word .no:active{scale:.95}.c-ask-one-word .no[hidden]{display:none}.c-ask-one-word .no:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+@media (hover:hover){.c-ask-one-word .word:hover{--dent:.34}}
+@container (max-width:40rem){.c-ask-one-word .word{font-size:40cqi;place-items:center}.c-ask-one-word .foot{flex-direction:column;align-items:flex-start;gap:14px}}
+@media (forced-colors:active){.c-ask-one-word .up{color:ButtonText;opacity:1!important}.c-ask-one-word :is(.sheen,.sea,.dim,.lip){display:none}}
+@media (prefers-reduced-motion:reduce){.c-ask-one-word,.c-ask-one-word *{transition:none!important}}
+</style>
+<section class="c-ask-one-word" aria-labelledby="ask-one-word-h">
+  <h2 id="ask-one-word-h">Saturdays, seven o’clock,<br>before anyone is up</h2>
+  <button class="word" type="button" aria-pressed="false" aria-describedby="ask-one-word-p" aria-label="Swim"><span aria-hidden="true"><i class="up">Swim</i><i class="sheen">Swim</i><i class="lip">Swim</i><i class="sea">Swim</i><i class="dim">Swim</i></span></button>
+  <div class="foot"><p id="ask-one-word-p" role="status">Press it and we look out for you. No list, no fee, no wetsuit needed.</p><button class="no" type="button" hidden>Not this week</button></div>
+</section>
+<script type="module">
+for (const s of document.querySelectorAll('.c-ask-one-word')) {
+  const $ = (q) => s.querySelector(q), word = $('.word'), p = $('p'), no = $('.no'), first = p.textContent;
+  /* The next Saturday at seven that is still to come. */
+  const next = () => { const n = new Date(), d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + (6 - n.getDay() + 7) % 7, 7); if (d <= n) d.setDate(d.getDate() + 7); return new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(d); };
+  word.addEventListener('pointermove', (e) => { const b = word.firstElementChild.getBoundingClientRect(); s.style.setProperty('--x', `${e.clientX - b.left}px`); s.style.setProperty('--y', `${e.clientY - b.top}px`); });
+  const set = (on) => { word.setAttribute('aria-pressed', on); no.hidden = !on; p.textContent = on ? `Good. ${next()}, 7:00, at the end of the jetty. Bring a towel, we bring the tea.` : first; s.dispatchEvent(new CustomEvent('answer', { bubbles: true, detail: on })); };
+  word.addEventListener('click', () => set(word.getAttribute('aria-pressed') !== 'true')); no.addEventListener('click', () => { set(false); word.focus({ preventScroll: true }); });
+}
+</script>

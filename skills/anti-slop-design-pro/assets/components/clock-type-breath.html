@@ -1,0 +1,52 @@
+<!--
+id: clock-type-breath
+title: Drawn figures that grow wide as they near their change
+use: a poster of a page, a studio, a festival, a screen in a hall: the time is the picture
+not: small places; the figures live from their size
+motion: the last figure breathes in over its minute and gives the room back as it changes, the others stand aside; pressed, a figure opens on a spring
+keys: Tab to a figure, Enter opens it wide and says how long until it changes, Enter again lets it go
+-->
+<style>
+.c-clock-type-breath{--ink-x:oklch(from var(--accent) .965 .045 110);container-type:inline-size;position:relative;isolation:isolate;overflow:clip;height:38rem;border-radius:var(--r-l);corner-shape:var(--corner);background:radial-gradient(90% 80% at 50% -14%,oklch(from var(--accent) .64 .15 152),#0000),linear-gradient(oklch(from var(--accent) .5 .13 155),oklch(from var(--accent) .4 .1 160));color:var(--ink-x);font-family:var(--font-body)}
+.c-clock-type-breath svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;overflow:visible;pointer-events:none}
+.c-clock-type-breath button{position:absolute;left:0;top:0;padding:0;border:0;border-radius:36px;background:none;color:inherit;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.c-clock-type-breath button:focus-visible{outline:3px solid currentColor;outline-offset:0}
+.c-clock-type-breath p{position:absolute;left:clamp(24px,4cqi,44px);right:24px;bottom:clamp(18px,2.6cqi,28px);margin:0;font-weight:600;font-size:1.125rem;line-height:1.35;font-variant-numeric:tabular-nums}
+@media (forced-colors:active){.c-clock-type-breath svg{stroke:CanvasText}}
+@media (prefers-reduced-motion:reduce){.c-clock-type-breath button{transition:none}}
+</style>
+<section class="c-clock-type-breath" aria-label="Clock"><span role="timer" style="position:absolute;opacity:0;pointer-events:none"></span><svg aria-hidden="true"><path/><path/><path/><path/><path class="dots"/></svg><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button><p></p></section>
+<script type="module">
+// Every figure is a line through a box of any width: the bends keep their size, only the straights grow. x, y is the corner of the box, w and h its size.
+const figure = (n, x, y, w, h) => {
+  const X = x + w, Y = y + h, m = y + h / 2, r = Math.min(w / 2, h / 4), R = Math.min(w / 2, h * .36), a = (r, s, x, y) => `A${r} ${r} 0 0 ${s} ${x} ${y}`, c = x + w / 2;
+  return [
+    `M${c} ${y}H${X - R}${a(R, 1, X, y + R)}V${Y - R}${a(R, 1, X - R, Y)}H${x + R}${a(R, 1, x, Y - R)}V${y + R}${a(R, 1, x + R, y)}Z`,
+    `M${x} ${y + h * .17}L${c} ${y}V${Y}M${x} ${Y}H${X}`,
+    `M${x} ${y + r}${a(r, 1, x + r, y)}H${X - r}${a(r, 1, X, y + r)}V${m - r}${a(r, 1, X - r, m)}H${x + r}${a(r, 0, x, m + r)}V${Y}H${X}`,
+    `M${x} ${y + r}${a(r, 1, x + r, y)}H${X - r}${a(r, 1, X, y + r)}V${m - r}${a(r, 1, X - r, m)}H${x + w * .42}M${X - r} ${m}${a(r, 1, X, m + r)}V${Y - r}${a(r, 1, X - r, Y)}H${x + r}${a(r, 1, x, Y - r)}`,
+    `M${x} ${y}V${y + h * .6 - r}${a(r, 0, x + r, y + h * .6)}H${X}M${X} ${y + h * .28}V${Y}`,
+    `M${X} ${y}H${x}V${m}H${X - r}${a(r, 1, X, m + r)}V${Y - r}${a(r, 1, X - r, Y)}H${x + r}${a(r, 1, x, Y - r)}`,
+    `M${X} ${y + r}${a(r, 0, X - r, y)}H${x + r}${a(r, 0, x, y + r)}V${Y - r}${a(r, 0, x + r, Y)}H${X - r}${a(r, 0, X, Y - r)}V${m + r}${a(r, 0, X - r, m)}H${x}`,
+    `M${x} ${y}H${X}L${x + w * .3} ${Y}`,
+    `M${c} ${y}H${X - r}${a(r, 1, X, y + r)}V${m - r}${a(r, 1, X - r, m)}H${x + r}${a(r, 1, x, m - r)}V${y + r}${a(r, 1, x + r, y)}ZM${c} ${m}H${X - r}${a(r, 1, X, m + r)}V${Y - r}${a(r, 1, X - r, Y)}H${x + r}${a(r, 1, x, Y - r)}V${m + r}${a(r, 1, x + r, m)}Z`,
+    `M${x} ${Y - r}${a(r, 0, x + r, Y)}H${X - r}${a(r, 0, X, Y - r)}V${y + r}${a(r, 0, X - r, y)}H${x + r}${a(r, 0, x, y + r)}V${m - r}${a(r, 0, x + r, m)}H${X}`,
+  ][n];
+};
+const two = (n) => String(n).padStart(2, '0'), NAMES = ['The first figure of the hour', 'The hour', 'The tens of minutes', 'The minute'];
+for (const s of document.querySelectorAll('.c-clock-type-breath')) {
+  const paths = [...s.querySelectorAll('path')], keys = [...s.querySelectorAll('button')], p = s.querySelector('p'), timer = s.querySelector('[role=timer]'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let W = 0, H = 0, w = [1, 1, 1, 1], v = [0, 0, 0, 0], pick = -1, over = -1, seen = false, raf = 0, last = 0, said = '';
+  /* How near each figure is to its change, from 0 to 1, and how long that still takes. */
+  const state = () => { const d = new Date(), h = d.getHours(), m = d.getMinutes(), q = calm.matches ? 0 : d.getSeconds() + d.getMilliseconds() / 1000, min = m * 60 + q, day = h * 3600 + min, ten = h < 10 ? 0 : h < 20 ? 10 : 20, len = h < 20 ? 36e3 : 144e2; return { t: two(h) + two(m), near: [(day - ten * 3600) / len, min / 3600, (min % 600) / 600, q / 60], left: [ten * 3600 + len - day, 3600 - min, 600 - min % 600, 60 - q] }; };
+  const goal = ({ near }) => near.map((n, i) => { const g = i === 3 ? .04 + 2.7 * n ** 1.4 : .34 + .4 * n ** 2, o = pick >= 0 ? pick : over; return o < 0 ? g : i === o ? 4 : .05; });
+  const draw = ({ t }) => {
+    const tall = W < 620, gx = tall ? W * .075 : W * .046, gy = tall ? H * .055 : H * .085, foot = 66, rows = tall ? [[0, 1], [2, 3]] : [[0, 1, 2, 3]], room = H - gy - foot - (tall ? gy : 0), h = room / rows.length, T = Math.min(h * (tall ? .17 : .155), W * (tall ? .085 : .064)), gap = T * .5, min = T * 1.24;
+    rows.forEach((row, j) => { const colon = tall ? 0 : T + gap * 1.6, free = W - 2 * gx - gap * (row.length - 1) - colon - row.length * T, sum = row.reduce((a, i) => a + w[i], 0), y = gy + j * (h + gy) + T / 2; let x = gx + T / 2;
+      row.forEach((i) => { const wide = min + (free - row.length * min) * Math.max(0, w[i]) / sum; paths[i].setAttribute('d', figure(+t[i], x, y, wide, h - T)); paths[i].setAttribute('stroke-width', T); Object.assign(keys[i].style, { transform: `translate(${x - T / 2}px,${y - T / 2}px)`, width: `${wide + T}px`, height: `${h}px` }); x += wide + T + gap; if (i === 1 && !tall) { const cx = x - T / 2 + T / 2; paths[4].setAttribute('d', `M${cx} ${y + (h - T) * .3}v.1M${cx} ${y + (h - T) * .7}v.1`); paths[4].setAttribute('stroke-width', T * 1.05); x += colon; } }); }); if (tall) paths[4].setAttribute('d', '');
+  };
+  const say = ({ t, left }) => { const o = pick >= 0 ? pick : over, n = Math.ceil(left[o < 0 ? 3 : o]), m = Math.floor(n / 60), time = `${t.slice(0, 2)}:${t.slice(2)}`, long = n < 60 ? `${n} s` : m < 60 ? `${m} min${n % 60 && !calm.matches ? ` ${n % 60} s` : ''}` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`, words = o < 0 ? (calm.matches ? 'A figure is as wide as its change is near' : `Next breath in ${n} s`) : `${NAMES[o]} changes in ${long}`; if (p.textContent !== words) p.textContent = words; if (said !== time) { said = time; timer.textContent = time; } keys.forEach((k, i) => k.setAttribute('aria-label', `${NAMES[i]}: ${t[i]}`)); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; const q = state(), to = goal(q); for (; dt > 0; dt -= .004) to.forEach((g, i) => { v[i] += ((g - w[i]) * 90 - v[i] * 14) * .004; w[i] += v[i] * .004; }); draw(q); say(q); raf = seen && s.isConnected && !calm.matches ? requestAnimationFrame(tick) : 0; };
+  const still = () => { const q = state(); w = goal(q); if (W) draw(q); say(q); }, wake = () => { if (calm.matches) still(); else if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  keys.forEach((k, i) => { k.addEventListener('click', () => { pick = pick === i ? -1 : i; over = -1; keys.forEach((e, n) => e.setAttribute('aria-pressed', n === pick)); wake(); }); });
+  new ResizeObserver(() => { W = s.clientWidth; H = s.clientHeight; still(); }).observe(s); still(); new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(s); setInterval(() => { if (calm.matches) still(); }, 1000);
+}
+</script>

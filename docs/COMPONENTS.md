@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**799 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**815 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -371,6 +371,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | I25 | One free chair in the circle | free, seated, heads turn | finished | `ask-chair-circle` |
 | I26 | Write, stamp and post a card | three pictures, stamped, posted | finished | `ask-postcard` |
 | I27 | Countdown to the last train | days, last hour, ended | finished | `ask-last-train` |
+| I28 | Look through the glass | picture, reeded glass that clears | finished | `ask-glass-window` |
+| I29 | One big word | soft relief, no picture | finished | `ask-one-word` |
+| I30 | Slide through the day | picture, slider, price by the hour | finished | `ask-slide-day` |
+| I31 | Dial for how many | cut-out jugs, dial, price | finished | `ask-price-dial` |
+| I32 | Try it right here | picture, light tool, sliders | finished | `ask-try-it` |
+| I33 | Over or under | two pictures, one waterline | finished | `ask-two-paths` |
+| I34 | Pick a free light | night picture, places to choose | finished | `ask-spots` |
+| I35 | Letter with words to change | type, small lists | finished | `ask-letter-short` |
+| I36 | Asks once at the end | picture, email, takes no for an answer | finished | `ask-quiet-foot` |
 
 ## J. Feature parts
 
@@ -718,6 +727,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | T27 | Windows that spell the time | time, date, windows to switch | finished | `clock-city-window` |
 | T28 | Watch with a turning crown | hands, figures, the day | finished | `clock-wrist` |
 | T29 | One line through three skies | now, dragged, next hour that suits all | finished | `clock-meet` |
+| T30 | Clock under a lens | picture, thick glass | finished | `clock-lens` |
+| T31 | Soft rings in daylight | soft relief, light from the true sun | finished | `clock-soft-rings` |
+| T32 | Time behind the poppies | cut-out picture, true sky | finished | `clock-photo-day` |
+| T33 | Focus timer | one shrinking disc | finished | `clock-focus` |
+| T34 | Four cities in glass | world time, true skies | finished | `clock-cities-glass` |
+| T35 | Alarms with a thumb wheel | alarm list, switches, wheel | finished | `clock-wake` |
+| T36 | Time that breathes | figures of changing width | finished | `clock-type-breath` |
 
 ## U. Share and social
 
