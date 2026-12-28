@@ -50,8 +50,10 @@ for (const s of document.querySelectorAll('.c-nav-swipe')) {
     secs.forEach((e, k) => e.style.setProperty('--o', Math.max(-1, Math.min(1, x - k))));
     const now = Math.round(x); if (now !== at) { at = now; links.forEach((e, k) => (k === at ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'))); }
   };
+  // a word the keyboard reaches beyond the edge of the bar is pulled into it
+  const show = (a) => { const room = nav.clientWidth - 12, x = -parseFloat(row.style.getPropertyValue('--s') || 0); row.style.setProperty('--s', `${-Math.max(0, Math.min(row.offsetWidth - room, Math.max(a.offsetLeft + a.offsetWidth - room, Math.min(a.offsetLeft, x))))}px`); };
   const go = (i) => pages.scrollTo({ left: i * pages.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-  pages.addEventListener('scroll', draw, { passive: true }); links.forEach((a, i) => { a.addEventListener('click', (e) => { e.preventDefault(); go(i); }); a.addEventListener('focus', () => { nav.scrollLeft = 0; }); });
+  pages.addEventListener('scroll', draw, { passive: true }); links.forEach((a, i) => { a.addEventListener('click', (e) => { e.preventDefault(); go(i); }); a.addEventListener('focus', () => { nav.scrollLeft = 0; if (a.matches(':focus-visible')) show(a); }); a.addEventListener('blur', draw); });
   pages.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(Math.max(0, Math.min(N, at + d))); } });
   // a finger scrolls by itself; a mouse is given the same hold
   pages.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); pages.focus({ preventScroll: true }); held = { x: e.clientX, l: pages.scrollLeft, px: e.clientX, t: e.timeStamp, v: 0 }; pages.setPointerCapture(e.pointerId); pages.classList.add('held'); });

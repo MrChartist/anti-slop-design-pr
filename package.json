@@ -30,6 +30,7 @@
     "test": "node tools/build-references.mjs --check && node tools/build-guide.mjs --check && node tools/build-list.mjs --check && node --test test/*.test.mjs",
     "test:parts": "node test/parts/run.mjs",
     "test:late": "node test/parts/late.mjs",
+    "test:keys": "node test/parts/keys.mjs",
     "test:fonts": "node tools/check-fonts.mjs",
     "start": "node mcp/http.mjs"
   },

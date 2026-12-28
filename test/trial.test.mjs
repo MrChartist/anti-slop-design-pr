@@ -4,6 +4,9 @@ import { findPlaywright } from '../skills/anti-slop-design-pro/scripts/lib/look.
 import { trial } from '../skills/anti-slop-design-pro/scripts/lib/trial.mjs';
 
 const word = new URL('./fixtures/word.html', import.meta.url).href, WORD = [/workings show: “Open for NaN/, /dials \+442079460999/, /points at a field that is not there/, /takes only 18 letters/, /refuses what is pasted/, /pressing Enter in a field/, /another order than the eye/, /marks this as the page they are on/, /of it while they read/, /it never appears/, /asks for less movement/, /only “IMG_2041/, /says sold out/, /nothing has opened/, /still closed/, /is cut off: \d+px/, /asked for “Tour”/, /the total stays at 12\.5/, /button still cannot be pressed/, /already over is taken/, /hidden under the bar/, /with the pointer on it/];
+const sense = new URL('./fixtures/sense.html', import.meta.url).href, errand = new URL('./fixtures/errand.html', import.meta.url).href;
+const SENSE = [/that day is a Friday/, /written in German, and it is English/, /beside “12 March” and leads to 19\/3/, /can still be chosen/, /says “One grown-up more” here too/, /covers “Tickets”/, /leaves the page hidden from screen readers/, /“Short” still looks chosen/, /its words stay/, /exactly 5 nothing comes off: it starts at 6/, /“Post £2\.00” is on the bill and not in the total/, /sent with none chosen/];
+const ERRAND = [/nothing on the page is called that/, /one figure after the point/, /stands under Saturday; it is a Friday/, /the bar of “60”/, /stands on two pages/, /pressed “Keep it”, and it happens all the same/, /0 for the same word in capitals/, /the number beside it does not say so/, /that sum stands nowhere/, /it goes on although nothing was chosen/, /the counter says 8/, /the password stays hidden/, /says it may be left out/, /the words stay as small/], LATE = [/there are 12, and all pages together show 11/, /does not bring back what was there/, /it goes to 3\/2027/, /“Filling” was chosen, and the last step says “Cleaning”/];
 const pw = await findPlaywright().catch(() => null), file = new URL('./fixtures/used.html', import.meta.url).href;
 async function use(url, phone = false) {
   const b = await pw.chromium.launch(), c = await b.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce' }), p = await c.newPage(), said = []; p.setDefaultTimeout(5000);
@@ -22,4 +25,14 @@ test('a page that does not keep its word: twenty-two faults, each found', { skip
 });
 test('the same page keeping its word is left alone', { skip: !pw && 'no browser here' }, async () => {
   for (const r of await Promise.all([use(`${word}?right`), use(`${word}?right`, true)])) assert.deepEqual([r.said, r.missed], [[], 0]);
+});
+test('a page whose words, sums and dates do not make sense: each is found, and on a phone what only a phone shows', { skip: !pw && 'no browser here' }, async () => {
+  const [a, b] = await Promise.all([use(sense), use(sense, true)]); assert.deepEqual([a.missed, b.missed], [0, 0]); assert.deepEqual(SENSE.filter((f) => !a.said.some((x) => f.test(x))).map(String), [], a.said.join('\n'));
+  for (const f of [/a postcode has letters/, /something lies on these words/]) assert.ok(b.said.some((x) => f.test(x)), String(f));
+});
+test('longer errands that go wrong: paging, taking back, steps, months, sliders, settings', { skip: !pw && 'no browser here' }, async () => {
+  const [a, b] = await Promise.all([use(errand), use(`${errand}?late`)]); assert.deepEqual([a.missed, b.missed], [0, 0]); assert.deepEqual(ERRAND.filter((f) => !a.said.some((x) => f.test(x))).map(String), [], a.said.join('\n')); assert.deepEqual(LATE.filter((f) => !b.said.some((x) => f.test(x))).map(String), [], b.said.join('\n'));
+});
+test('the same two pages done well are left alone', { skip: !pw && 'no browser here' }, async () => {
+  for (const r of await Promise.all([use(`${sense}?right`), use(`${sense}?right`, true), use(`${errand}?right`)])) assert.deepEqual([r.said, r.missed], [[], 0]);
 });
