@@ -6,15 +6,30 @@ permissions:
   contents: read
 concurrency: { group: 'ios-${{ github.ref }}', cancel-in-progress: true }
 jobs:
-  ios:
-    # GitHub is often short of one kind of Mac, so both are asked
-    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel] } }
-    runs-on: ${{ matrix.mac }}
-    timeout-minutes: 40
+  # Only the apps this push touched, or all of them when what they share has changed
+  which:
+    runs-on: ubuntu-latest
+    outputs: { apps: '${{ steps.a.outputs.apps }}' }
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes | grep iOS
-      - run: ios/shoot.sh "$RUNNER_TEMP/shots"
+        with: { fetch-depth: 2 }
+      - id: a
+        run: |
+          C=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || echo "$C" | grep -qE '^ios/(Kit/|shoot.sh)|^\.github'; then A=$(ls ios/Apps); else A=$(echo "$C" | sed -n 's#^ios/Apps/\([^/]*\)/.*#\1#p' | sort -u); fi
+          echo "apps=$(echo "$A" | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+  app:
+    needs: which
+    if: needs.which.outputs.apps != '[]'
+    strategy: { fail-fast: false, matrix: { app: '${{ fromJSON(needs.which.outputs.apps) }}' } }
+    # the Intel Macs start at once; the others are often all taken
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    name: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ios }
+      - run: ios/shoot.sh "$RUNNER_TEMP/shots" "${{ matrix.app }}"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'shots-${{ matrix.mac }}', path: '${{ runner.temp }}/shots', retention-days: 5 }
+        with: { name: 'shots-${{ matrix.app }}', path: '${{ runner.temp }}/shots', retention-days: 5 }

@@ -1,13 +1,13 @@
 import Foundation
 
 /// A place on the beach at a known height. Below that height of water it is dry.
-struct Mark: Identifiable, Hashable, Codable {
+nonisolated struct Mark: Identifiable, Hashable, Codable {
     var id: String { name }
     let name: String
     let height: Double
 }
 
-struct Beach: Identifiable, Hashable {
+nonisolated struct Beach: Identifiable, Hashable {
     let id: String
     let name: String
     let picture: String
