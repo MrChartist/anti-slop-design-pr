@@ -458,9 +458,88 @@ One in full: antislop use booking`;
   }
 });
 
-// skills/anti-slop-design-pro/scripts/lib/ask.mjs
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// skills/anti-slop-design-pro/scripts/lib/world.mjs
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+function tradesOf(text2, most = 3) {
+  const q2 = plain(text2), have2 = new Set(words(text2));
+  if (!q2) return [];
+  const exact = trades().find((t2) => t2.id === String(text2).trim().toLowerCase());
+  if (exact) return [exact];
+  const got = indexed().map((x) => {
+    let s = 0;
+    const part = (l, k2) => {
+      const u = [...new Set(l)];
+      if (!u.length) return 0;
+      const all3 = u.reduce((a, w2) => a + weight(w2), 0), hit = u.filter((w2) => have2.has(w2)).reduce((a, w2) => a + weight(w2), 0);
+      return hit === all3 ? k2 * (1 + Math.min(u.length, 3) * 0.35) * Math.max(0.45, weight(u[0])) : k2 * 0.3 * (hit / all3) * hit;
+    };
+    s += Math.max(part(x.name, 3), part(x.id, 3));
+    s += Math.max(0, ...x.phrases.map(([p, l]) => p.includes(" ") && ` ${q2} `.includes(` ${p} `) ? 3.6 : part(l, 2.6)));
+    if (x.sites.some((n) => n.length > 2 && ` ${q2} `.includes(` ${n} `))) s += 1.4 + (x.sites.slice(0, 3).some((n) => ` ${q2} `.includes(` ${n} `)) ? 0.5 : 0);
+    return [s, x.t];
+  }).filter(([s]) => s > 1.05).sort((a, b) => b[0] - a[0]);
+  return got.filter(([s]) => s > got[0][0] * 0.55).slice(0, most).map(([, t2]) => t2);
+}
+function trade(text2) {
+  const t2 = tradesOf(text2, 1)[0];
+  if (!t2) throw new Error(`No trade here sounds like "${text2}". Say it another way, or see them all: antislop sites`);
+  return t2;
+}
+function siteOf(name2) {
+  const q2 = plain(name2).replace(/ (?:com|in|co uk|org)$/, "");
+  for (const t2 of trades()) for (const s of t2.sites) if (plain(s.n) === q2 || plain(new URL(s.u).hostname.replace(/^www\./, "").split(".")[0]) === q2) return { ...s, trade: t2 };
+  return null;
+}
+function tradeText(t2, { land, short } = {}) {
+  const l = inOrder(t2, land).map((s) => `  ${s.n}${where(s.c)}  ${s.u}
+      look at: ${s.see}${s.shut ? " (opens for people, not for a machine: open it yourself)" : ""}`).join("\n");
+  if (short) return `Who the trade measures itself against (${t2.name.toLowerCase()}):
+${l}`;
+  return `${t2.name}
+
+The visitor asks: ${t2.asks.join(" ")}
+They all do this, so people expect it: ${t2.all}
+Only the best: ${t2.best}
+
+${l}
+
+Open at least three, one of them from outside the first two. Then: antislop like "${t2.sites[0].n}" --for layout
+Take how it works, never the name, logo, words or pictures. What they all share is expected; what they all look like is what to leave.`;
+}
+var HERE, FILE, kept, world, trades, plain, stem, words, STOP, index, indexed, rare, weight, lands, where, inOrder, tradesList;
+var init_world = __esm({
+  "skills/anti-slop-design-pro/scripts/lib/world.mjs"() {
+    HERE = dirname(fileURLToPath(import.meta.url));
+    FILE = [join(HERE, "../../assets/world.json"), join(HERE, "../skills/anti-slop-design-pro/assets/world.json")].find(existsSync);
+    world = () => kept ??= JSON.parse(readFileSync(FILE, "utf8"));
+    trades = () => world().groups.flatMap((g) => g.trades.map((t2) => ({ ...t2, group: g.name })));
+    plain = (t2) => String(t2).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f’'´]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    stem = (w2) => w2.length > 4 ? w2.replace(/ies$/, "y").replace(/(?:ing|ed)$/, "").replace(/([^s])s$/, "$1") : w2.length > 3 ? w2.replace(/([^s])s$/, "$1") : w2;
+    words = (t2) => plain(t2).split(" ").filter((w2) => w2 && !STOP.has(w2)).map(stem);
+    STOP = new Set("a an the of for and or to in on with my our your their his her where who that which people website websites site sites page pages app apps platform platforms web online create build make want need like any from by is are it be can new best company business brand home get find book buy sell service services world big small one old good use using customers users india indian".split(" "));
+    indexed = () => index ??= trades().map((t2) => ({ t: t2, name: words(t2.name), id: words(t2.id), phrases: t2.words.map((w2) => [plain(w2), words(w2)]), sites: t2.sites.map((s) => plain(s.n)) }));
+    weight = (w2) => {
+      if (!rare) {
+        rare = {};
+        for (const x of indexed()) for (const k2 of /* @__PURE__ */ new Set([...x.name, ...x.id, ...x.phrases.flatMap(([, p]) => p)])) rare[k2] = (rare[k2] || 0) + 1;
+      }
+      return 1 / Math.sqrt(rare[w2] || 1);
+    };
+    lands = new Intl.DisplayNames(["en"], { type: "region" });
+    where = (c) => c === "world" ? "" : ` (${lands.of(c)})`;
+    inOrder = (t2, land) => land ? [...t2.sites.slice(0, 2), ...t2.sites.slice(2).sort((a, b) => (b.c === land) - (a.c === land))] : t2.sites;
+    tradesList = () => `${world().groups.map((g) => `${g.name}
+${g.trades.map((t2) => `  ${t2.id.padEnd(22)} ${t2.sites.slice(0, 4).map((s) => s.n).join(", ")}`).join("\n")}`).join("\n\n")}
+
+${trades().length} trades, ${new Set(trades().flatMap((t2) => t2.sites.map((s) => s.u))).size} sites, looked at ${world().made}. One in full: antislop sites charting, or in your words: antislop sites "sell old phones". A country first: --in IN`;
+  }
+});
+
+// skills/anti-slop-design-pro/scripts/lib/ask.mjs
+import { existsSync as existsSync2, mkdirSync, readFileSync as readFileSync2, writeFileSync } from "node:fs";
+import { dirname as dirname2, join as join2 } from "node:path";
 function parseAnswers(text2) {
   const out = {};
   let key = null;
@@ -489,6 +568,17 @@ function tidy(raw) {
       notes2.push(`"${b.kind}" is not a kind this kit has notes on. It is kept as they said it.`);
       b.kindSaid = b.kind;
       b.kind = "other";
+    }
+  }
+  if (b.trade) {
+    const t2 = tradesOf(b.trade, 1)[0];
+    if (t2) {
+      if (t2.id !== b.trade) b.tradeSaid = b.trade;
+      b.trade = t2.id;
+    } else {
+      notes2.push(`"${b.trade}" is not a trade in the list of sites. It is kept as they said it.`);
+      b.tradeSaid = b.trade;
+      delete b.trade;
     }
   }
   if (b.love) {
@@ -521,8 +611,8 @@ function tidy(raw) {
 function saveBrief(raw, cwd = process.cwd()) {
   const { brief, notes: notes2 } = tidy(raw), all3 = { ...readBrief(cwd) || {}, ...brief, asked: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) };
   if (!Object.keys(brief).length) throw new Error(`Nothing to keep in that. Names: ${KEYS.join(", ")}.`);
-  mkdirSync(dirname(join(cwd, BRIEF)), { recursive: true });
-  writeFileSync(join(cwd, BRIEF), `${JSON.stringify(all3, null, 2)}
+  mkdirSync(dirname2(join2(cwd, BRIEF)), { recursive: true });
+  writeFileSync(join2(cwd, BRIEF), `${JSON.stringify(all3, null, 2)}
 `);
   return { brief: all3, notes: notes2 };
 }
@@ -542,6 +632,7 @@ function briefText(b) {
     `They told you (${BRIEF}); it wins over anything dealt below:`,
     b.what && `  what      ${b.what}`,
     kind && `  kind      ${kind}`,
+    (b.trade || b.tradeSaid) && `  trade     ${b.tradeSaid || b.trade}${b.trade ? `. Its measure: ${tradesOf(b.trade, 1)[0]?.sites.slice(0, 4).map((s) => s.n).join(", ")} (antislop sites ${b.trade})` : ""}`,
     b.who && `  who       ${b.who}`,
     ...l.flatMap((x) => [`  they love ${x.name.toLowerCase()}. ${x.do}`, `            not this: ${x.lazy}`]),
     b.love?.includes("surprise") && "  they love to be surprised: take the direction furthest from the usual",
@@ -578,6 +669,7 @@ var BRIEF, LOOKS, MOVES_LIKED, THEMES, HAVE, HUES, QUESTIONS, KEYS, LISTS, ALIAS
 var init_ask = __esm({
   "skills/anti-slop-design-pro/scripts/lib/ask.mjs"() {
     init_uses();
+    init_world();
     BRIEF = ".antislop/brief.json";
     LOOKS = [
       { id: "glass", name: "Glass", say: "you see what is behind, softly", re: /glass|frost|translucen|transparen|blur/, want: { makes: ["glass"], grounds: ["deep", "mid", "black-stage", "console"], shapes: ["smooth", "soft", "pill-and-plate"], tags: ["product", "photo"] }, do: "Something real behind every pane (a photograph, a map, the list that scrolls). Only what floats is glass: bars, sheets, controls.", lazy: "Grey panes with a white border on a purple glow." },
@@ -598,6 +690,7 @@ var init_ask = __esm({
     QUESTIONS = [
       { key: "what", need: true, ask: "What is it called, and what does it do, in one sentence?" },
       { key: "kind", need: true, ask: "What kind of website is it?", from: () => USES.filter((u) => !["listing", "checkout", "signup", "table", "settings", "done", "pricing"].includes(u.id)).map((u) => [u.id, u.name]).concat([["other", "Something else"]]) },
+      { key: "trade", ask: "What trade is it in? Then we can look at the best of that trade together.", eg: "charting platform, quick commerce, farm shop" },
       { key: "who", need: true, ask: "Who comes to it, and what is the one thing they come to do?" },
       { key: "love", need: true, ask: "Which looks do you love? Up to three.", from: () => LOOKS.map((l) => [l.id, `${l.name}: ${l.say}`]).concat([["surprise", "Surprise me"]]) },
       { key: "like", ask: "One to three sites or apps you like, and what you like in each: colours, letters, shapes, movement, layout or feel?", eg: "Apple for movement, YouTube for layout" },
@@ -610,7 +703,7 @@ var init_ask = __esm({
     ];
     KEYS = QUESTIONS.map((q2) => q2.key);
     LISTS = ["love", "have", "pages", "colours", "hate", "like"];
-    ALIAS = { site: "kind", type: "kind", name: "what", about: "what", for: "who", users: "who", looks: "love", look: "love", style: "love", sites: "like", likes: "like", references: "like", movement: "motion", color: "colours", colors: "colours", colour: "colours", never: "hate", avoid: "hate", page: "pages", material: "have", mode: "theme" };
+    ALIAS = { industry: "trade", business: "trade", site: "kind", type: "kind", name: "what", about: "what", for: "who", users: "who", looks: "love", look: "love", style: "love", sites: "like", likes: "like", references: "like", movement: "motion", color: "colours", colors: "colours", colour: "colours", never: "hate", avoid: "hate", page: "pages", material: "have", mode: "theme" };
     lookIds = (l) => [...new Set(l.flatMap((w2) => {
       const q2 = w2.toLowerCase().trim();
       if (/surprise|anything|you choose|no idea/.test(q2)) return ["surprise"];
@@ -623,7 +716,7 @@ var init_ask = __esm({
     };
     readBrief = (cwd = process.cwd()) => {
       try {
-        const b = JSON.parse(readFileSync(join(cwd, BRIEF), "utf8"));
+        const b = JSON.parse(readFileSync2(join2(cwd, BRIEF), "utf8"));
         return b && typeof b === "object" ? b : null;
       } catch {
         return null;
@@ -639,7 +732,11 @@ var init_ask = __esm({
     };
     low = (s) => s[0].toLowerCase() + s.slice(1);
     guess = (about) => {
-      const u = about && useOf(about);
+      const u = about && useOf(about), t2 = about && tradesOf(about, 1)[0];
+      if (t2) return `${u ? `It sounds like a ${u.name.toLowerCase()}, ` : "It sounds like it is "}in this trade: ${t2.name.toLowerCase()}. Say so and let them correct you.
+Offer as sites they might like: ${t2.sites.slice(0, 6).map((s) => s.n).join(", ")}. What to look at in each: antislop sites ${t2.id}
+
+`;
       return u ? `It sounds like this is a ${u.name.toLowerCase()}. Say so in question 2 and let them correct you.
 ${u.study.length ? `Offer for question 5: ${u.study.join(", ")}.
 ` : ""}
@@ -1166,7 +1263,7 @@ var init_grounds = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/designmd.mjs
-import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
+import { existsSync as existsSync3, readFileSync as readFileSync3 } from "node:fs";
 function yaml(text2, odd = []) {
   const root = {}, stack2 = [[-1, root]];
   for (const raw of text2.split(/\r?\n/)) {
@@ -1281,7 +1378,7 @@ function fromDesign(text2, from = "DESIGN.md") {
 }
 function designHere(file = "DESIGN.md") {
   try {
-    return existsSync2(file) && fromDesign(readFileSync2(file, "utf8"), file) ? file : void 0;
+    return existsSync3(file) && fromDesign(readFileSync3(file, "utf8"), file) ? file : void 0;
   } catch {
     return void 0;
   }
@@ -1304,7 +1401,7 @@ var init_designmd = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/houses.mjs
-import { existsSync as existsSync3, readFileSync as readFileSync3 } from "node:fs";
+import { existsSync as existsSync4, readFileSync as readFileSync4 } from "node:fs";
 function spring(k2, z, n = 22) {
   const w2 = Math.sqrt(k2), end = (z < 1 ? 5.4 / z : 7.2) / w2, wd = Math.sqrt(Math.max(0, 1 - z * z));
   const at4 = (s) => {
@@ -1324,9 +1421,9 @@ function houseIn(text2) {
 function house(id) {
   const q2 = String(id).toLowerCase().trim(), hit = HOUSES.find((h) => h.id === q2) || HOUSES.find((h) => new RegExp(`^(?:${h.aka})$`, "i").test(q2));
   if (hit) return hit;
-  for (const p of [String(id), `.antislop/houses/${q2}.json`]) if (/\.json$/.test(p) && existsSync3(p)) return JSON.parse(readFileSync3(p, "utf8"));
-  if (/\.md$/i.test(String(id)) && existsSync3(String(id))) {
-    const h = fromDesign(readFileSync3(String(id), "utf8"), String(id).split(/[\\/]/).pop());
+  for (const p of [String(id), `.antislop/houses/${q2}.json`]) if (/\.json$/.test(p) && existsSync4(p)) return JSON.parse(readFileSync4(p, "utf8"));
+  if (/\.md$/i.test(String(id)) && existsSync4(String(id))) {
+    const h = fromDesign(readFileSync4(String(id), "utf8"), String(id).split(/[\\/]/).pop());
     if (h) return h;
     throw new Error(`${id} names no colours, so there is nothing to wear.`);
   }
@@ -1610,7 +1707,7 @@ var init_houses = __esm({
 function says(text2, fact) {
   const have2 = new Set(figures(text2)), need = figures(fact);
   if (need.some((n) => !have2.has(n))) return false;
-  const body = wordsOf(text2).map(stem), want = wordsOf(fact).map(stem);
+  const body = wordsOf(text2).map(stem2), want = wordsOf(fact).map(stem2);
   if (!want.length) return need.length > 0;
   const hit = want.filter((w2) => body.some((b) => b.startsWith(w2) || w2.startsWith(b))).length;
   return hit / want.length >= (need.length ? 0.4 : 0.6);
@@ -1628,15 +1725,15 @@ function firstRead(m) {
   const seen = /* @__PURE__ */ new Set(), list2 = joined.filter((t2) => t2.y >= 0 && t2.y + Math.min(t2.h, t2.size) <= m.H && t2.x < m.W && t2.x + t2.w > 0 && clean(t2.t).length > 1 && !t2.code).map((t2) => ({ t: clean(t2.t), size: Math.round(t2.size), y: Math.round(t2.y), loud: t2.size * (t2.weight >= 600 ? 1.15 : 1) * (1 - 0.15 * (t2.y / m.H)) })).sort((a, b) => b.loud - a.loud).filter((t2) => !seen.has(t2.t) && seen.add(t2.t));
   return { all: m.texts.filter((t2) => t2.y >= 0 && t2.y < m.H).map((t2) => t2.t).join(" \n "), loud: list2.slice(0, 5).map(({ t: t2, size }) => ({ t: t2, size })), acts: (m.actions || []).filter((a) => a.fill && a.y >= 0 && a.y + a.h <= m.H && a.t).map((a) => clean(a.t)).filter((t2, i, all3) => all3.indexOf(t2) === i).slice(0, 3) };
 }
-function stranger(desk, phone, plain2) {
+function stranger(desk, phone, plain3) {
   const d = firstRead(desk), p = firstRead(phone), out = { desktop: { loud: d.loud, acts: d.acts }, phone: { loud: p.loud, acts: p.acts } };
-  if (!plain2) return out;
+  if (!plain3) return out;
   const later = (m, fact) => {
     const hit = m.texts.filter((t2) => t2.y >= m.H).sort((a, b) => a.y - b.y).find((t2) => says(t2.t, fact));
     if (hit) return `${(hit.y / m.H).toFixed(1).replace(".0", "")} screens down`;
     return says(m.texts.map((t2) => t2.t).join(" "), fact) ? "in pieces further down" : "nowhere on the page";
   };
-  out.facts = factsIn(plain2).map((fact) => ({ fact, desktop: says(d.all, fact) ? "yes" : later(desk, fact), phone: says(p.all, fact) ? "yes" : later(phone, fact) }));
+  out.facts = factsIn(plain3).map((fact) => ({ fact, desktop: says(d.all, fact) ? "yes" : later(desk, fact), phone: says(p.all, fact) ? "yes" : later(phone, fact) }));
   return out;
 }
 function strangerText(s) {
@@ -1650,16 +1747,16 @@ ${view("phone", s.phone)}${s.facts ? miss.length ? `
 ${miss.map((f3) => `    - ${f3.fact}: ${f3.desktop === "yes" ? "on desktop yes" : `desktop, ${f3.desktop}`}; ${f3.phone === "yes" ? "on phone yes" : `phone, ${f3.phone}`}`).join("\n")}` : `
   All ${s.facts.length} lines of your plain version are on the first screen, on both.` : ""}`;
 }
-var STOP, fold, NUM, figures, wordsOf, stem, factsIn, clean;
+var STOP2, fold, NUM, figures, wordsOf, stem2, factsIn, clean;
 var init_stranger = __esm({
   "skills/anti-slop-design-pro/scripts/lib/stranger.mjs"() {
-    STOP = new Set("about after also and any are but can does for from get has have her him his how into its just more most much need not off one only our out over she some than that the their them then there they this those too use very was way were what when where which who will with would you your".split(" "));
+    STOP2 = new Set("about after also and any are but can does for from get has have her him his how into its just more most much need not off one only our out over she some than that the their them then there they this those too use very was way were what when where which who will with would you your".split(" "));
     fold = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'");
     NUM = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", twenty: "20", thirty: "30" };
     figures = (s) => (fold(s).replace(/(\d)[,\u00a0\u202f ](?=\d{2,3}\b)/g, "$1").match(/\d+(?:[.:]\d+)?/g) || []).concat((fold(s).match(/[a-z]+/g) || []).map((w2) => NUM[w2]).filter(Boolean));
-    wordsOf = (s) => [...new Set((fold(s).match(/[\p{L}]{3,}/gu) || []).filter((w2) => !STOP.has(w2) && !NUM[w2]))];
-    stem = (w2) => w2.length > 5 ? w2.slice(0, Math.max(4, w2.length - 3)) : w2.replace(/s$/, "");
-    factsIn = (plain2) => plain2.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|#+)\s*/, "").trim()).filter((l) => l && figures(l).length + wordsOf(l).length);
+    wordsOf = (s) => [...new Set((fold(s).match(/[\p{L}]{3,}/gu) || []).filter((w2) => !STOP2.has(w2) && !NUM[w2]))];
+    stem2 = (w2) => w2.length > 5 ? w2.slice(0, Math.max(4, w2.length - 3)) : w2.replace(/s$/, "");
+    factsIn = (plain3) => plain3.split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)]|#+)\s*/, "").trim()).filter((l) => l && figures(l).length + wordsOf(l).length);
     clean = (t2) => t2.replace(/\s+/g, " ").trim();
   }
 });
@@ -1668,7 +1765,7 @@ var init_stranger = __esm({
 var R, RULES, RULE, FAMILY;
 var init_rules = __esm({
   "skills/anti-slop-design-pro/scripts/lib/rules.mjs"() {
-    R = (id, family2, weight, by, layer, tell, why, fix, earned, from) => ({ id, family: family2, weight, by, layer, tell, why, fix, earned, from });
+    R = (id, family2, weight2, by, layer, tell, why, fix, earned, from) => ({ id, family: family2, weight: weight2, by, layer, tell, why, fix, earned, from });
     RULES = [
       // ---- first wave: surface
       R("ai-gradient", "default", 3, "both", "surface", "A gradient running through indigo, violet or purple", "The best known signature of generated UI, inherited from Tailwind\u2019s demo colour.", "One flat colour with a reason. If the brand is about light or spectrum, use its real hues on one surface.", "the brand already owns violet, or the gradient encodes a value", ["design-anti-slop", "no-slop-design", "hallmark"]),
@@ -2002,14 +2099,14 @@ function cssRules(css) {
 function lintSource(src, name2 = "input.html", opts = {}) {
   const at4 = lineAt(src);
   const found = /* @__PURE__ */ new Map();
-  const hit = (id, index, sample) => {
+  const hit = (id, index2, sample) => {
     if (!RULE[id]) throw new Error(`unknown rule ${id}`);
     const f3 = found.get(id);
     const s = sample ? String(sample).replace(/\s+/g, " ").trim().slice(0, 90) : void 0;
     if (f3) {
       f3.count++;
       if (s && f3.samples.length < 3 && !f3.samples.includes(s)) f3.samples.push(s);
-    } else found.set(id, { id, line: at4(index), count: 1, samples: s ? [s] : [] });
+    } else found.set(id, { id, line: at4(index2), count: 1, samples: s ? [s] : [] });
   };
   if (/\.swift$/i.test(name2)) {
     lintSwift(src, hit);
@@ -2059,18 +2156,18 @@ function lintSource(src, name2 = "input.html", opts = {}) {
     if (/:hover/.test(r.sel) && /card|tile|feature|item|panel/i.test(r.sel) && /translate(?:Y|3d)?\([^)]*-\d|scale\(1\.\d/i.test(r.body)) hit("hover-lift", r.at, r.sel);
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /:focus\b(?!-visible)|:focus-visible/.test(r.sel) && !/box-shadow|border|background|outline-offset|text-decoration/i.test(r.body.replace(/outline\s*:\s*(?:none|0)[^;]*/i, ""))) {
       const base = r.sel.replace(/:not\(:focus-visible\)/g, "");
-      const stem2 = r.sel.split(/:focus/)[0].trim(), root = stem2.split(/\s/)[0];
-      const drawn = rules.some((q2) => q2 !== r && /:focus/.test(q2.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q2.body) && (q2.sel.startsWith(stem2) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q2.sel) || /:has\([^)]*:focus|:focus-within/.test(q2.sel) && q2.sel.split(/[\s:]/)[0] === root));
-      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem2) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
+      const stem3 = r.sel.split(/:focus/)[0].trim(), root = stem3.split(/\s/)[0];
+      const drawn = rules.some((q2) => q2 !== r && /:focus/.test(q2.sel) && /outline\s*:\s*(?!none|0\b)|box-shadow|border|background/.test(q2.body) && (q2.sel.startsWith(stem3) && /::|:focus(?:-visible)?\)?\s*[+~>\s]\s*[.\w]|:focus-visible/.test(q2.sel) || /:has\([^)]*:focus|:focus-within/.test(q2.sel) && q2.sel.split(/[\s:]/)[0] === root));
+      if (!drawn && !/(?:^|[\s>])(?:h[1-6]|main|section|article|\[tabindex=["']?-1["']?\])$/.test(stem3) && !/:not\(:focus-visible\)/.test(r.sel) && !(base !== r.sel)) hit("focus-removed", r.at, r.sel);
     }
     if (/outline\s*:\s*(?:none|0)\b/i.test(r.body) && /^\*|(?:^|,)\s*(?:a|button|input|select|textarea)\s*(?:,|$)/.test(r.sel) && !/:focus-visible|:focus(?:-within)?\s*(?:::|[+~>]|\s+[.\w])/.test(css)) hit("focus-removed", r.at, r.sel);
   }
   for (const m of css.matchAll(STOCK)) hit("stock-swatch", m.index, m[0]);
   if (/feTurbulence/i.test(markup)) hit("paper-grain", markup.search(/feTurbulence/i), "feTurbulence");
-  function faceCheck(stack2, i, where) {
+  function faceCheck(stack2, i, where2) {
     const first = stack2.replace(/^[^"'a-z-]*(?:\d[\w./%]*\s+)*/i, "").split(",")[0].replace(/["']|\s*!important/g, "").trim().toLowerCase().replace(/ variable$/, "");
-    if (REFLEX_FACES.includes(first)) hit("reflex-face", i, `${where}: ${first}`);
-    else if (WORN_FACES.includes(first)) hit("worn-face", i, `${where}: ${first}`);
+    if (REFLEX_FACES.includes(first)) hit("reflex-face", i, `${where2}: ${first}`);
+    else if (WORN_FACES.includes(first)) hit("worn-face", i, `${where2}: ${first}`);
   }
   const headed = rules.some((r) => /(?:^|[\s,])h1\b|display|headline/i.test(r.sel) && /font-family|(?:^|[;\s])font\s*:/i.test(r.body));
   if (!headed) {
@@ -2306,11 +2403,11 @@ __export(look_exports, {
   look: () => look
 });
 import { createRequire } from "node:module";
-import { pathToFileURL, fileURLToPath } from "node:url";
-import { existsSync as existsSync6, mkdirSync as mkdirSync3, readFileSync as readFileSync7 } from "node:fs";
-import { resolve as resolve2, join as join3 } from "node:path";
+import { pathToFileURL, fileURLToPath as fileURLToPath2 } from "node:url";
+import { existsSync as existsSync7, mkdirSync as mkdirSync3, readFileSync as readFileSync8 } from "node:fs";
+import { resolve as resolve2, join as join4 } from "node:path";
 async function findPlaywright() {
-  for (const base of [join3(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
+  for (const base of [join4(process.cwd(), "x.js"), import.meta.url, "/x.js"]) {
     for (const name2 of ["playwright", "playwright-core", "@playwright/test"]) {
       try {
         const p = createRequire(base)(name2);
@@ -2944,7 +3041,7 @@ function finish2() {
     const b = e.getBoundingClientRect();
     return b.width > 2 && b.height > 2 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
   };
-  const words = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+  const words2 = (e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
   const q2 = (e) => `\u201C${(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 36)}\u201D`;
   const cell = 20, cols = Math.ceil(W / cell), full = document.documentElement.scrollHeight, rows = Math.ceil(full / cell), grid = new Uint8Array(cols * rows);
   const mark = (r) => {
@@ -2953,11 +3050,11 @@ function finish2() {
   const tight = [], clash = [], jam = [], cut = [];
   for (const e of document.querySelectorAll("h1,h2,h3,p,span,b,strong,div,a")) {
     const s = getComputedStyle(e), size = parseFloat(s.fontSize);
-    if (size < 28 || e.closest("svg") || !words(e).length || !on(e)) continue;
+    if (size < 28 || e.closest("svg") || !words2(e).length || !on(e)) continue;
     const font = `${s.fontStyle} ${s.fontWeight} ${size}px ${s.fontFamily}`;
     cx.font = font;
     const g = [], r = document.createRange();
-    for (const n2 of words(e)) for (let i = 0; i < Math.min(n2.length, 160); i++) {
+    for (const n2 of words2(e)) for (let i = 0; i < Math.min(n2.length, 160); i++) {
       const ch = n2.data[i];
       if (!ch.trim()) continue;
       r.setStart(n2, i);
@@ -2998,7 +3095,7 @@ function finish2() {
     let under = e.parentElement;
     while (under && none(getComputedStyle(under).backgroundColor)) under = under.parentElement;
     const clear = none(s.backgroundColor) || s.backgroundColor === (under ? getComputedStyle(under).backgroundColor : "rgb(255, 255, 255)"), rim = ["Left", "Right"].filter((k2) => parseFloat(s[`border${k2}Width`]) > 0 && s[`border${k2}Style`] !== "none").length;
-    const own2 = words(e), rects = own2.flatMap((n) => {
+    const own2 = words2(e), rects = own2.flatMap((n) => {
       const r = document.createRange();
       r.selectNodeContents(n);
       return [...r.getClientRects()];
@@ -3132,7 +3229,7 @@ function finish2() {
   }
   if (hover.length) out.push(`shown only while the pointer is over it, so touch and keyboard never see it: ${say(hover)}. Show it always, or at least with :focus-within and @media (hover: none)`);
   if (ghost.length) out.push(`invisible, but the Tab key still lands on it: ${say(ghost)}. Use visibility: hidden or inert while it is closed`);
-  const torn = els.filter((e) => words(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words(e).map((n) => n.data).join("")));
+  const torn = els.filter((e) => words2(e).length && parseFloat(getComputedStyle(e).letterSpacing) > 0.2 && /[\u0600-\u06FF\u0750-\u077F\u0900-\u0DFF]{3}/.test(words2(e).map((n) => n.data).join("")));
   if (torn.length) out.push(`letter-spacing pulls a joined script apart: ${say(torn.map(q2))}. Set it to 0 for this language`);
   if (gap && gap[0] < 0.05 && full > H2 * 1.3) out.push(`almost nothing on the screen that starts ${gap[1]}px down (${Math.round(gap[0] * 100)}% used). If it is a pause, keep it; if content failed to appear or a heading is stranded, fix it`);
   return out;
@@ -3179,8 +3276,8 @@ async function blindFocus(page, max = 14) {
   await page.waitForTimeout(120);
   return bad;
 }
-async function look(target, { out, allow = {}, timeout = 3e4, plain: plain2, scheme } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync6(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
+async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, scheme } = {}) {
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync7(resolve2(target)) ? pathToFileURL(resolve2(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const crashes = /* @__PURE__ */ new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url2);
   const { chromium } = await findPlaywright();
@@ -3239,7 +3336,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain2, sch
     if (out) mkdirSync3(out, { recursive: true });
     const snap2 = async (page, name2, fullPage) => {
       if (out) {
-        const p = join3(resolve2(out), name2);
+        const p = join4(resolve2(out), name2);
         await page.screenshot({ path: p, fullPage, animations: "disabled" });
         shots.push(p);
       }
@@ -3290,9 +3387,9 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain2, sch
     const [m, ph, bare3] = await Promise.all([view("desktop", 1440, 900, {}), view("phone", 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(" | ")}`);
     const crash = crashes.size && mine ? [{ id: "script-crash", count: crashes.size, sample: [...crashes].slice(0, 2).join(" | ") }] : [];
-    const source = url2.startsWith("file:") ? lintSource(readFileSync7(fileURLToPath(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
+    const source = url2.startsWith("file:") ? lintSource(readFileSync8(fileURLToPath2(url2), "utf8"), "page.html").filter((f3) => RULE[f3.id].by === "static" || SOURCE_TOO.has(f3.id)).map(({ waived, note, ...f3 }) => ({ ...f3, view: "source" })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare3), ...source], { ...allow, ...said }).filter((f3) => RULE[f3.id]);
-    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain2), faults, shots };
+    return { url: url2, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain3), faults, shots };
   } finally {
     await browser.close();
   }
@@ -3332,7 +3429,7 @@ __export(adopt_exports, {
   quiet: () => quiet,
   roles: () => roles
 });
-import { existsSync as existsSync8 } from "node:fs";
+import { existsSync as existsSync9 } from "node:fs";
 import { resolve as resolve4 } from "node:path";
 import { pathToFileURL as pathToFileURL3 } from "node:url";
 function read() {
@@ -3439,7 +3536,7 @@ function roles(m) {
   return { tokens: t2, notes: notes2 };
 }
 async function adopt(target, { name: name2, timeout = 3e4 } = {}) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync9(resolve4(target)) ? pathToFileURL3(resolve4(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright(), browser = await chromium.launch();
   try {
@@ -3527,30 +3624,33 @@ var init_adopt = __esm({
 });
 
 // skills/anti-slop-design-pro/scripts/lib/askpage.mjs
-import { existsSync as existsSync12, readFileSync as readFileSync11 } from "node:fs";
+import { existsSync as existsSync13, readFileSync as readFileSync12 } from "node:fs";
 function askPage(brief) {
   const draw = DRAW(pic2("day"), pic2("night")), put = {
-    FONTS: readFileSync11(at2("fonts.css"), "utf8"),
+    FONTS: readFileSync12(at2("fonts.css"), "utf8"),
     KINDS: SITES.map((id) => chip("radio", "kind", id, USES.find((u) => u.id === id).name)).join("") + chip("radio", "kind", "other", "Something else"),
     LOOKS: [...LOOKS, { id: "surprise", name: "Surprise me", say: "show me something I would not have thought of" }].map((l) => card("checkbox", "love", l.id, `frame ${draw[l.id][0]}`, draw[l.id][1], l.name, cap(l.say))).join(""),
     MOTION: Object.entries(MOVES_LIKED).map(([k2, [n]], i) => card("radio", "motion", k2, `demo m${i + 1}`, "<i></i><i></i><i></i>", n)).join(""),
     THEMES: [["light", "a", "Light"], ["dark", "b", "Dark"], ["both", "c", "Both, following the device"]].map(([v, c, n]) => card("radio", "theme", v, `th ${c}`, "", n)).join(""),
+    WORLD: JSON.stringify(trades().map((t2) => [t2.name, t2.words, t2.sites.slice(0, 8).map((s) => s.n)])).replace(/</g, "\\u003c"),
+    TRADES: trades().map((t2) => `<option>${t2.name.replace(/&/g, "&amp;")}</option>`).join(""),
     LOVED: dots("colours"),
     HATED: dots("hate", true),
     SITES: [1, 2, 3].map((n) => `<div class="site"><input type="text" aria-label="Site or app ${n}" placeholder="${["Apple", "A site from your own trade", "Something quite different"][n - 1]}"><div class="chips">${["colour", "type", "shape", "motion", "layout", "feel"].map((p, i) => chip("checkbox", `site${n}`, p, ["Colours", "Letters", "Shapes", "Movement", "Layout", "The feel"][i])).join("")}</div></div>`).join(""),
     HAVE: [["photos", "Photographs"], ["product", "The product, or screens of it"], ["words", "The text"], ["data", "Prices, times, numbers"], ["logo", "A logo"], ["video", "Video"]].map(([v, n]) => chip("checkbox", "have", v, n)).join(""),
     HAD: JSON.stringify(brief || {}).replace(/</g, "\\u003c")
   };
-  return readFileSync11(at2("ask.html"), "utf8").replace(/\/\*([A-Z]+)\*\//g, (m, k2) => put[k2] ?? m);
+  return readFileSync12(at2("ask.html"), "utf8").replace(/\/\*([A-Z]+)\*\//g, (m, k2) => put[k2] ?? m);
 }
 var DIR3, at2, pic2, T2, P, B2, SITES, hut, DRAW, DOTS, TICK, card, chip, cap, dots, pageFonts;
 var init_askpage = __esm({
   "skills/anti-slop-design-pro/scripts/lib/askpage.mjs"() {
     init_ask();
+    init_world();
     init_uses();
-    DIR3 = ["../../assets/ask/", "../skills/anti-slop-design-pro/assets/ask/"].map((p) => new URL(p, import.meta.url)).find((d) => existsSync12(d));
+    DIR3 = ["../../assets/ask/", "../skills/anti-slop-design-pro/assets/ask/"].map((p) => new URL(p, import.meta.url)).find((d) => existsSync13(d));
     at2 = (f3) => new URL(f3, DIR3);
-    pic2 = (f3) => `data:image/webp;base64,${readFileSync11(at2(`${f3}.webp`)).toString("base64")}`;
+    pic2 = (f3) => `data:image/webp;base64,${readFileSync12(at2(`${f3}.webp`)).toString("base64")}`;
     T2 = "Two nights at the boathouse";
     P = "Friday to Sunday, \u20AC180";
     B2 = "Keep these dates";
@@ -3577,7 +3677,7 @@ var init_askpage = __esm({
     dots = (k2, never2) => DOTS.map(([n, c]) => `<label title="${cap(n)}"><input class="hide" type="checkbox" name="${k2}" value="${n}" aria-label="${never2 ? "Never " : ""}${n}"><span class="dot" style="background:${c}"></span></label>`).join("");
     pageFonts = () => {
       try {
-        return readFileSync11(at2("fonts.css"), "utf8").split("\n").filter((l) => /AskPage|SIL/.test(l)).join("\n");
+        return readFileSync12(at2("fonts.css"), "utf8").split("\n").filter((l) => /AskPage|SIL/.test(l)).join("\n");
       } catch {
         return "";
       }
@@ -3633,10 +3733,10 @@ var init_checkuppage = __esm({
 });
 
 // mcp/stdio.mjs
-import { existsSync as existsSync16, statSync as statSync3, readFileSync as readFileSync15, writeFileSync as writeFileSync8, mkdirSync as mkdirSync9, mkdtempSync, rmSync, realpathSync } from "node:fs";
+import { existsSync as existsSync17, statSync as statSync3, readFileSync as readFileSync16, writeFileSync as writeFileSync8, mkdirSync as mkdirSync9, mkdtempSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join as join9, resolve as resolve9 } from "node:path";
-import { fileURLToPath as fileURLToPath3, pathToFileURL as pathToFileURL7 } from "node:url";
+import { join as join10, resolve as resolve9 } from "node:path";
+import { fileURLToPath as fileURLToPath4, pathToFileURL as pathToFileURL7 } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs
 var __create = Object.create;
@@ -5944,11 +6044,11 @@ function capSize(inst, size) {
   };
 }
 var arraySize = (input) => Array.isArray(input) ? input.length : -1;
-function handleArrayResult(result, final, index) {
+function handleArrayResult(result, final, index2) {
   if (result.issues.length) {
-    final.issues.push(...prefixIssues(index, result.issues));
+    final.issues.push(...prefixIssues(index2, result.issues));
   }
-  final.value[index] = result.value;
+  final.value[index2] = result.value;
 }
 var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
   $ZodType.init(inst, def);
@@ -6490,14 +6590,14 @@ function mergeValues(a, b) {
       return { valid: false, mergeErrorPath: [] };
     }
     const newArray = [];
-    for (let index = 0; index < a.length; index++) {
-      const itemA = a[index];
-      const itemB = b[index];
+    for (let index2 = 0; index2 < a.length; index2++) {
+      const itemA = a[index2];
+      const itemB = b[index2];
       const sharedValue = mergeValues(itemA, itemB);
       if (!sharedValue.valid) {
         return {
           valid: false,
-          mergeErrorPath: [index, ...sharedValue.mergeErrorPath]
+          mergeErrorPath: [index2, ...sharedValue.mergeErrorPath]
         };
       }
       newArray.push(sharedValue.data);
@@ -6648,11 +6748,11 @@ function getTupleOptStart(items, key) {
   }
   return 0;
 }
-function handleTupleResult(result, final, index) {
+function handleTupleResult(result, final, index2) {
   if (result.issues.length) {
-    final.issues.push(...prefixIssues(index, result.issues));
+    final.issues.push(...prefixIssues(index2, result.issues));
   }
-  final.value[index] = result.value;
+  final.value[index2] = result.value;
 }
 function handleTupleResults(itemResults, final, items, input, optoutStart) {
   for (let i = 0; i < items.length; i++) {
@@ -16637,8 +16737,8 @@ var Protocol = class {
     };
     this._requestMiddleware.push(entry);
     return () => {
-      const index = this._requestMiddleware.indexOf(entry);
-      if (index !== -1) this._requestMiddleware.splice(index, 1);
+      const index2 = this._requestMiddleware.indexOf(entry);
+      if (index2 !== -1) this._requestMiddleware.splice(index2, 1);
     };
   }
   /**
@@ -16860,18 +16960,18 @@ var require_content_type = /* @__PURE__ */ __commonJSMin(((exports) => {
     if (!string3) throw new TypeError("argument string is required");
     var header = typeof string3 === "object" ? getcontenttype(string3) : string3;
     if (typeof header !== "string") throw new TypeError("argument string is required to be a string");
-    var index = header.indexOf(";");
-    var type = index !== -1 ? header.slice(0, index).trim() : header.trim();
+    var index2 = header.indexOf(";");
+    var type = index2 !== -1 ? header.slice(0, index2).trim() : header.trim();
     if (!TYPE_REGEXP.test(type)) throw new TypeError("invalid media type");
     var obj = new ContentType(type.toLowerCase());
-    if (index !== -1) {
+    if (index2 !== -1) {
       var key;
       var match2;
       var value;
-      PARAM_REGEXP.lastIndex = index;
+      PARAM_REGEXP.lastIndex = index2;
       while (match2 = PARAM_REGEXP.exec(header)) {
-        if (match2.index !== index) throw new TypeError("invalid parameter format");
-        index += match2[0].length;
+        if (match2.index !== index2) throw new TypeError("invalid parameter format");
+        index2 += match2[0].length;
         key = match2[1].toLowerCase();
         value = match2[2];
         if (value.charCodeAt(0) === 34) {
@@ -16880,7 +16980,7 @@ var require_content_type = /* @__PURE__ */ __commonJSMin(((exports) => {
         }
         obj.parameters[key] = value;
       }
-      if (index !== header.length) throw new TypeError("invalid parameter format");
+      if (index2 !== header.length) throw new TypeError("invalid parameter format");
     }
     return obj;
   }
@@ -17160,12 +17260,12 @@ var ReadBuffer = class {
         this._scanned = this._length;
         return null;
       }
-      const index = this._scanned + offset;
+      const index2 = this._scanned + offset;
       const bytes2 = this._buffer;
-      this._length -= index + 1;
+      this._length -= index2 + 1;
       this._scanned = 0;
-      this._buffer = this._length > 0 ? this._buffer.subarray(index + 1) : void 0;
-      const line2 = bytes2.toString("utf8", 0, index).replace(/\r$/, "");
+      this._buffer = this._length > 0 ? this._buffer.subarray(index2 + 1) : void 0;
+      const line2 = bytes2.toString("utf8", 0, index2).replace(/\r$/, "");
       try {
         return deserializeMessage(line2);
       } catch (error2) {
@@ -17203,7 +17303,7 @@ function validateToolName(name2) {
   if (name2.startsWith("-") || name2.endsWith("-")) warnings.push("Tool name starts or ends with a dash, which may cause parsing issues in some contexts");
   if (name2.startsWith(".") || name2.endsWith(".")) warnings.push("Tool name starts or ends with a dot, which may cause parsing issues in some contexts");
   if (!TOOL_NAME_REGEX.test(name2)) {
-    const invalidChars = [...name2].filter((char) => !/[A-Za-z0-9._-]/.test(char)).filter((char, index, arr) => arr.indexOf(char) === index);
+    const invalidChars = [...name2].filter((char) => !/[A-Za-z0-9._-]/.test(char)).filter((char, index2, arr) => arr.indexOf(char) === index2);
     warnings.push(`Tool name contains invalid characters: ${invalidChars.map((c) => `"${c}"`).join(", ")}`, "Allowed characters are: A-Z, a-z, 0-9, underscore (_), dash (-), and dot (.)");
     return {
       isValid: false,
@@ -17532,10 +17632,10 @@ function legacyAdvertisedCapabilities(server, capabilities) {
   const ids2 = modernOnly.get(server);
   if (ids2 === void 0 || capabilities.extensions === void 0) return capabilities;
   const { extensions, ...rest } = capabilities;
-  const kept2 = Object.fromEntries(Object.entries(extensions).filter(([id]) => !ids2.has(id)));
-  return Object.keys(kept2).length === 0 ? rest : {
+  const kept3 = Object.fromEntries(Object.entries(extensions).filter(([id]) => !ids2.has(id)));
+  return Object.keys(kept3).length === 0 ? rest : {
     ...rest,
-    extensions: kept2
+    extensions: kept3
   };
 }
 
@@ -25251,7 +25351,7 @@ var Server = class extends Protocol {
     };
   }
   _loggingLevels = /* @__PURE__ */ new Map();
-  LOG_LEVEL_SEVERITY = new Map(LoggingLevelSchema.options.map((level, index) => [level, index]));
+  LOG_LEVEL_SEVERITY = new Map(LoggingLevelSchema.options.map((level, index2) => [level, index2]));
   isMessageIgnored = (level, sessionId) => {
     const currentLevel = this._loggingLevels.get(sessionId);
     return currentLevel ? this.LOG_LEVEL_SEVERITY.get(level) < this.LOG_LEVEL_SEVERITY.get(currentLevel) : false;
@@ -27125,7 +27225,7 @@ function toError(value) {
 }
 
 // mcp/server.mjs
-import { readFileSync as readFileSync5 } from "node:fs";
+import { readFileSync as readFileSync6 } from "node:fs";
 
 // node_modules/@modelcontextprotocol/server/dist/index.mjs
 var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
@@ -27369,9 +27469,9 @@ var make = (id) => {
   return m;
 };
 var makeVars = (m, all3) => MAKE_VARS.filter((v) => all3 || m.set[v]).map((v) => `  --${v}: ${m.set[v] ?? "initial"};`).join("\n");
-var makeCss = (m, where = ":root") => `/* Buttons: ${m.name.toLowerCase()} */
-${where} {
-${makeVars(m, where !== ":root")}
+var makeCss = (m, where2 = ":root") => `/* Buttons: ${m.name.toLowerCase()} */
+${where2} {
+${makeVars(m, where2 !== ":root")}
 }`;
 var makesList = () => `${MAKES.map((m) => `${m.id.padEnd(9)} ${m.says}`).join("\n")}
 
@@ -28028,14 +28128,14 @@ Default drift ${v.drift.default}/${v.limit.default}, costume drift ${v.drift.cos
 }
 
 // skills/anti-slop-design-pro/scripts/lib/components.mjs
-import { existsSync as existsSync4, readFileSync as readFileSync4, readdirSync } from "node:fs";
-var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync4(u));
+import { existsSync as existsSync5, readFileSync as readFileSync5, readdirSync } from "node:fs";
+var DIR = ["../../assets/components/", "../skills/anti-slop-design-pro/assets/components/"].map((p) => new URL(p, import.meta.url)).find((u) => existsSync5(u));
 var FIELDS = ["id", "title", "use", "not", "motion", "keys", "picture", "scene"];
 var PICTURES = DIR && new URL("../pictures/", DIR);
 var all;
 function components() {
   return all ??= readdirSync(DIR).filter((f3) => f3.endsWith(".html")).sort().map((f3) => {
-    const src = readFileSync4(new URL(f3, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
+    const src = readFileSync5(new URL(f3, DIR), "utf8"), head = /^<!--\n([\s\S]*?)\n-->\n/.exec(src);
     if (!head) throw new Error(`${f3} has no header comment.`);
     const c = Object.fromEntries(FIELDS.map((k2) => [k2, (new RegExp(`^${k2}: (.+)$`, "m").exec(head[1]) || [])[1]]));
     return { ...c, src, html: src.slice(head[0].length) };
@@ -28262,6 +28362,7 @@ var stressText = (r) => r.map((c) => `${c.broken.length ? "BROKEN" : "holds "}  
           ${b}`).join("")}`).join("\n");
 
 // mcp/server.mjs
+init_world();
 init_uses();
 
 // skills/anti-slop-design-pro/scripts/lib/sheet.mjs
@@ -28269,7 +28370,7 @@ var STATES = [["Ready", ""], ["Under the pointer", "is-over"], ["Going down", "i
 var LEVELS = [["main", "Take \u20B9350", "Taking\u2026"], ["second", "Text Asha", "Sending\u2026"], ["quiet", "Print", "Printing\u2026"], ["destroy", "Delete", "Deleting\u2026"]];
 function sheet() {
   const css = component("buttons").html.match(/<style>([\s\S]*?)\/\* The situation \*\//)[1].trim();
-  const cell = ([level, word, busy], [name2, s]) => `<td><button class="c-btn ${level}${/^is-/.test(s) ? ` ${s}` : ""}" type="button"${s === "busy" ? ' aria-busy="true"' : s === "off" ? ' aria-disabled="true"' : ""}><span class="face">${s === "busy" ? busy : word}</span></button></td>`;
+  const cell = ([level, word, busy], [name2, s]) => `<td${s ? " inert" : ""}><button class="c-btn ${level}${/^is-/.test(s) ? ` ${s}` : ""}" type="button"${s === "busy" ? ' aria-busy="true"' : s === "off" ? ' aria-disabled="true"' : ""}><span class="face">${s === "busy" ? busy : word}</span></button></td>`;
   return `<style>
 ${css}
 .c-states{overflow-x:auto;padding:4px 4px 12px}
@@ -28424,6 +28525,8 @@ var GUIDES = {
   ux: ["references/ux.md", "UX: flows, forms, feedback, errors, navigation, trust, and a ten-minute test."],
   feedback: ["references/feedback.md", "What people mean by \u201Cmake it pop\u201D, \u201Ccleaner\u201D, \u201Cmore premium\u201D: what to change first and what not to."],
   uses: ["references/uses.md", "Twenty kinds of page and screen: the visitor\u2019s questions, what the first screen owes them, good solutions that differ, what goes wrong, with sources."],
+  charts: ["references/charts.md", "Charts: which form answers which question, how to draw it, what happens when people touch it."],
+  frameworks: ["references/frameworks.md", "Taking the parts and tokens into React, Next, Vue, Svelte, Astro, React Native and Flutter."],
   heroes: ["references/heroes.md", "First screens: fourteen ideas, what each needs, how it is built, how it fails, and the steps to make one nobody has."],
   buttons: ["references/buttons.md", "Buttons: what holds for all of them, with evidence, and eight things a button can be made of."],
   houses: ["references/houses.md", "Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe: what each is known for, its values, its lazy copy."],
@@ -28436,7 +28539,7 @@ var GUIDES = {
   improve: ["../anti-slop-improve/SKILL.md", "Keeping the kit ahead of the model that uses it: calibrate, change one thing, prove it blind."]
 };
 var cache = {};
-var guide = (k2) => cache[k2] ??= readFileSync5(new URL(GUIDES[k2][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
+var guide = (k2) => cache[k2] ??= readFileSync6(new URL(GUIDES[k2][0], SKILL), "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
 var text = (t2, structuredContent) => ({ content: [{ type: "text", text: t2 }], ...structuredContent ? { structuredContent } : {} });
 var ids = (l) => l.map((x) => x.id).join(", ");
 var Brief = {
@@ -28459,7 +28562,7 @@ var Brief = {
 };
 function createServer({ local = false, project: project2 } = {}) {
   const server = new McpServer({ name: "anti-slop-design-pro", version: "1.0.0" }, {
-    instructions: "Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
+    instructions: "Design direction and checks for anything a person will look at. For a new website, first ask (antislop_ask): what kind of site, for whom, which looks they love; when it is finished, last of all, antislop_checkup on the whole of it. Who to study in their trade: antislop_sites. Before designing, in every project: research who uses this, for what, and what five real examples of the same use do, with sources; keep it in .antislop/research.md and start later pages from it. No new design before that. Ask the person for one to three references (Apple, Google, YouTube, any site or picture) and which part of each they like; keep each with antislop_like. antislop_use says what each kind of page owes its visitor. New page: antislop_guide workflow, write three directions of your own out of physical things in the subject's world, then antislop_direct as a challenger, take working parts from antislop_component, build, then antislop_look (or antislop_lint when there is no browser). Existing page: start with the check. \u201CLike Apple\u201D or any company: antislop_house, then house in antislop_direct. Colours: as many as the subject needs, never one by default. The rules record old habits, not a limit. Three looks to avoid: the generated default, the cream-serif-terracotta costume that replaced it, and the poster of flat bright blocks with one wide heavy sans. The person's own wishes beat every rule here except the floor."
   });
   const readOnly = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
   server.registerTool("antislop_ask", {
@@ -28496,6 +28599,18 @@ function createServer({ local = false, project: project2 } = {}) {
     inputSchema: object({ kind: string2().max(200).optional().describe("An id such as booking, or a sentence about the page. Leave out for the list") }),
     annotations: readOnly
   }, async ({ kind }) => text(kind ? useText(use(kind)) : usesList()));
+  server.registerTool("antislop_sites", {
+    title: "Who to study in a trade",
+    description: "The leading sites of 330 trades across the world, with India and other regions, from charting (TradingView), brokers (Groww, Robinhood), quick commerce (Instamart, Blinkit) and phones (Apple, Samsung) to hospitals, farms and city halls: what to look at in each, what everybody in the trade does, what only the best do. Use before researching or designing anything for a business, and to offer the person sites they might like.",
+    inputSchema: object({ trade: string2().max(200).optional().describe("In any words: \u201Ccharting platform\u201D, \u201Csell old phones\u201D, or a sentence about the project. Leave out for the whole list"), country: string2().length(2).optional().describe("Two letters, such as IN: that country\u2019s sites come first") }),
+    annotations: readOnly
+  }, async ({ trade: q2, country }) => {
+    if (!q2) return text(tradesList());
+    const t2 = trade(q2), more = tradesOf(q2, 4).filter((x) => x.id !== t2.id);
+    return text(`${tradeText(t2, { land: country?.toUpperCase() })}${more.length ? `
+
+Close to it: ${more.map((x) => `${x.name} (${x.id})`).join(", ")}` : ""}`);
+  });
   server.registerTool("antislop_hero", {
     title: "First screens worth making",
     description: "Ideas for a first screen that is not the centred headline with two buttons: why each works, what it needs, how to build it, how it fails, and a working one to take apart. Use before drawing any landing page or hero. \u201Cnew\u201D gives the steps for making one nobody has.",
@@ -28573,13 +28688,13 @@ Fine if: ${r.earned}` : ""}`).join("\n\n"));
       description: "Opens a file or address in a real browser at desktop and phone size, measures it, and returns the report with screenshots. Finds what source cannot show: real contrast, sideways scroll, text touching the edge, repeated layouts, colours as painted. Look at the pictures before the report. Needs Playwright.",
       inputSchema: object({ target: string2().describe("File path or http(s) address, such as http://localhost:3000"), pictures: boolean2().default(true), plain: string2().max(4e3).optional().describe("The facts a stranger needs, one a line: what it is, for whom, what they get, the price, the action. The report then says which cannot be seen without scrolling") }),
       annotations: { readOnlyHint: true, openWorldHint: true }
-    }, async ({ target, pictures, plain: plain2 }) => project2.look(target, pictures, plain2));
+    }, async ({ target, pictures, plain: plain3 }) => project2.look(target, pictures, plain3));
     server.registerTool("antislop_keep", {
       title: "Keep what works",
       description: "For editing a page that already works. Call before the edit: it remembers every word, look and place, and presses each button to see what it does. Call again with after: true: it says what is broken now, and what changed that nobody asked for. Needs Playwright; buttons are pressed only on local pages, and nothing is sent.",
       inputSchema: object({ page: string2().max(400).describe("Address or path of the page"), after: boolean2().optional().describe("True after the edit"), asked: string2().max(200).optional().describe("CSS selector of the part that was meant to change; several with commas"), words: string2().max(400).optional().describe("Words that were meant to change wherever they are, such as an old price; several with |") }),
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
-    }, async ({ page, after, asked, words }) => text(await (after ? project2.kept(page, asked, words) : project2.keep(page))));
+    }, async ({ page, after, asked, words: words2 }) => text(await (after ? project2.kept(page, asked, words2) : project2.keep(page))));
     server.registerTool("antislop_match", {
       title: "Same product?",
       description: "Lists every colour, typeface and corner on a page that is not in the project\u2019s DESIGN.md, with where it is used and the nearest one that is. Use after adding a page to an existing product. Needs Playwright.",
@@ -28658,15 +28773,15 @@ Read antislop_guide chapter "improve" and follow it. Change one thing, prove it 
 // skills/anti-slop-design-pro/scripts/lib/project.mjs
 init_lint();
 init_rules();
-import { readFileSync as readFileSync6, writeFileSync as writeFileSync2, readdirSync as readdirSync2, statSync, existsSync as existsSync5, mkdirSync as mkdirSync2 } from "node:fs";
-import { join as join2, relative, resolve, dirname as dirname2 } from "node:path";
+import { readFileSync as readFileSync7, writeFileSync as writeFileSync2, readdirSync as readdirSync2, statSync, existsSync as existsSync6, mkdirSync as mkdirSync2 } from "node:fs";
+import { join as join3, relative, resolve, dirname as dirname3 } from "node:path";
 var SKIP = /* @__PURE__ */ new Set(["node_modules", ".git", "dist", "build", "out", "coverage", "vendor", ".next", ".nuxt", ".svelte-kit", ".astro", ".antislop", ".claude", ".agents", ".cursor", "anti-slop-design-pro"]);
 function readConfig(cwd = process.cwd()) {
-  const p = join2(cwd, "antislop.json");
-  if (!existsSync5(p)) return { allow: {}, ignore: [], limit: LIMIT };
+  const p = join3(cwd, "antislop.json");
+  if (!existsSync6(p)) return { allow: {}, ignore: [], limit: LIMIT };
   let c;
   try {
-    c = JSON.parse(readFileSync6(p, "utf8"));
+    c = JSON.parse(readFileSync7(p, "utf8"));
   } catch (e) {
     throw new Error(`antislop.json is not valid JSON: ${e.message}`);
   }
@@ -28679,8 +28794,8 @@ function collect(paths, ignore = []) {
     const st = statSync(p, { throwIfNoEntry: false });
     if (!st) throw new Error(`Nothing at ${p}`);
     if (st.isDirectory()) {
-      for (const n of readdirSync2(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join2(p, n).includes(i))) {
-        const q2 = join2(p, n);
+      for (const n of readdirSync2(p).sort()) if (!SKIP.has(n) && !ignore.some((i) => join3(p, n).includes(i))) {
+        const q2 = join3(p, n);
         if (statSync(q2).isDirectory() || EXT.test(n)) walk(q2);
       }
     } else out.push(p);
@@ -28689,16 +28804,16 @@ function collect(paths, ignore = []) {
   return out.filter((p) => !/\.(?:test|spec|stories)\.|\.min\./.test(p));
 }
 function lintFiles(files, config2 = readConfig()) {
-  const src = files.map((f3) => [f3, readFileSync6(f3, "utf8")]);
+  const src = files.map((f3) => [f3, readFileSync7(f3, "utf8")]);
   const every = src.map(([, s]) => s).join("\n");
   const answered = new Set([/prefers-reduced-motion|motion-(?:reduce|safe):|useReducedMotion/.test(every) && "no-reduced-motion", /:focus-visible\s*[,{]|focus-visible:(?:ring|outline)/.test(every) && "focus-removed"].filter(Boolean));
   const results = src.map(([file, s]) => ({ file: relative(process.cwd(), resolve(file)), findings: lintSource(s, file, { config: config2 }).filter((f3) => files.length === 1 || !answered.has(f3.id)) }));
   return { results, verdict: verdict(results.flatMap((r) => r.findings), config2.limit) };
 }
-var LOG = (cwd) => join2(cwd, ".antislop", "log.json");
+var LOG = (cwd) => join3(cwd, ".antislop", "log.json");
 function readLog(cwd = process.cwd()) {
   try {
-    const l = JSON.parse(readFileSync6(LOG(cwd), "utf8"));
+    const l = JSON.parse(readFileSync7(LOG(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
@@ -28709,7 +28824,7 @@ function addLog(entry, cwd = process.cwd()) {
   const e = { date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10), page: String(entry.page || "untitled") };
   for (const k2 of KEYS2) if (entry[k2] !== void 0 && entry[k2] !== "") e[k2] = k2 === "hue" ? Number(entry[k2]) : String(entry[k2]);
   const log = [e, ...readLog(cwd)].slice(0, 40);
-  mkdirSync2(dirname2(LOG(cwd)), { recursive: true });
+  mkdirSync2(dirname3(LOG(cwd)), { recursive: true });
   writeFileSync2(LOG(cwd), JSON.stringify(log, null, 2) + "\n");
   return e;
 }
@@ -28720,7 +28835,7 @@ init_look();
 // skills/anti-slop-design-pro/scripts/lib/stress.mjs
 init_look();
 import { pathToFileURL as pathToFileURL2 } from "node:url";
-import { existsSync as existsSync7 } from "node:fs";
+import { existsSync as existsSync8 } from "node:fs";
 import { resolve as resolve3 } from "node:path";
 function breakage() {
   const name2 = (e) => `${e.tagName.toLowerCase()}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""} \u201C${(e.textContent || "").trim().replace(/\s+/g, " ").slice(0, 32)}\u201D`;
@@ -28785,10 +28900,17 @@ function breakage() {
   if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name2).join("; ")}`);
   const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
   if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name2).join("; ")}`);
+  const pen = document.createElement("canvas").getContext("2d"), ink2 = (e, n, b) => {
+    const c = getComputedStyle(e), z = parseFloat(c.fontSize);
+    if (z < 30) return b;
+    pen.font = `${c.fontStyle} ${c.fontWeight} ${z}px ${c.fontFamily}`;
+    const m = pen.measureText(c.textTransform === "uppercase" ? n.data.toUpperCase() : n.data), up = Math.max(0, m.fontBoundingBoxAscent - m.actualBoundingBoxAscent), down = Math.max(0, m.fontBoundingBoxDescent - m.actualBoundingBoxDescent);
+    return up + down < b.height * 0.8 ? { left: b.left, right: b.right, top: b.top + up, bottom: b.bottom - down } : b;
+  };
   const rects = leaf.slice(0, 900).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => {
     const r = document.createRange();
     r.selectNodeContents(n);
-    return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, b)]);
+    return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, ink2(e, n, b))]);
   })).filter(([, r]) => r.width > 4 && r.height > 4);
   const over = [];
   for (let i = 0; i < rects.length && over.length < 6; i++) for (let j = i + 1; j < rects.length; j++) {
@@ -28831,7 +28953,7 @@ var CASES = [
   }]
 ];
 async function stress(target) {
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync7(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync8(resolve3(target)) ? pathToFileURL2(resolve3(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
   const { chromium } = await findPlaywright();
   const browser = await chromium.launch();
@@ -28867,7 +28989,7 @@ init_adopt();
 init_color();
 init_look();
 init_designmd();
-import { existsSync as existsSync9, readFileSync as readFileSync8 } from "node:fs";
+import { existsSync as existsSync10, readFileSync as readFileSync9 } from "node:fs";
 import { resolve as resolve5 } from "node:path";
 import { pathToFileURL as pathToFileURL4 } from "node:url";
 function worn() {
@@ -28892,10 +29014,10 @@ function worn() {
   return out;
 }
 async function match(target, file = "DESIGN.md") {
-  if (!existsSync9(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
-  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync9(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
+  if (!existsSync10(file)) throw new Error(`No ${file} here. Write one from the project's best page: antislop design-md <page>`);
+  const url2 = /^(?:https?|file):/.test(target) ? target : existsSync10(resolve5(target)) ? pathToFileURL4(resolve5(target)).href : null;
   if (!url2) throw new Error(`Nothing to open at ${target}`);
-  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync8(file, "utf8")), have2 = colours3.map(([k2, v]) => [k2, lch(v)]);
+  const { tokens: t2, colours: colours3, real } = parseDesign(readFileSync9(file, "utf8")), have2 = colours3.map(([k2, v]) => [k2, lch(v)]);
   if (!have2.length) throw new Error(`${file} names no colours.`);
   const faces = new Set(Object.values(t2.typography || {}).flatMap((v) => typeof v === "object" ? [v, ...Object.values(v)] : []).map((v) => real(v?.fontFamily)).filter(Boolean).map((f3) => String(f3).split(",")[0].replace(/["']/g, "").trim().toLowerCase())), corners2 = Object.values(t2.rounded || {}).map((v) => parseFloat(real(v))).filter(Number.isFinite);
   const { chromium } = await findPlaywright(), b = await chromium.launch();
@@ -28939,13 +29061,13 @@ init_designmd();
 
 // skills/anti-slop-design-pro/scripts/lib/keep.mjs
 init_look();
-import { existsSync as existsSync10, mkdirSync as mkdirSync4, readFileSync as readFileSync9, writeFileSync as writeFileSync3 } from "node:fs";
-import { join as join4, resolve as resolve6 } from "node:path";
+import { existsSync as existsSync11, mkdirSync as mkdirSync4, readFileSync as readFileSync10, writeFileSync as writeFileSync3 } from "node:fs";
+import { join as join5, resolve as resolve6 } from "node:path";
 import { pathToFileURL as pathToFileURL5 } from "node:url";
 var DIR2 = ".antislop/kept";
 var SIZES = [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }]];
 var LOCAL = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?:[:/]|$)/;
-var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync10(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
+var urlOf = (t2) => /^(?:https?|file):/.test(t2) ? t2 : existsSync11(resolve6(t2)) ? pathToFileURL5(resolve6(t2)).href : null;
 var slug = (t2) => t2.replace(/^\w+:\/+/, "").replace(/[?#].*$/, "").replace(/\.html?$/, "").split("/").filter(Boolean).slice(-2).join("-").replace(/[^\w-]+/g, "-").toLowerCase() || "page";
 function read2(asked) {
   const clean2 = (s) => (s || "").trim().replace(/\s+/g, " ").slice(0, 90), out = [], seen = {}, sections = /* @__PURE__ */ new Map();
@@ -28969,8 +29091,8 @@ function read2(asked) {
     if (e.closest("script,style,template,noscript") || !e.checkVisibility?.({ visibilityProperty: true })) continue;
     if (n > 2500) break;
     const control = e.matches(CONTROL), pic3 = !control && (e.matches("img,video,canvas,iframe") || e.tagName === "svg" && !e.parentElement.closest("svg") && e.matches("[role=img],[aria-label]"));
-    const words = !control && !pic3 && !e.closest("svg") && [...e.childNodes].some((k3) => k3.nodeType === 3 && k3.data.trim());
-    if (!control && !pic3 && !words) continue;
+    const words2 = !control && !pic3 && !e.closest("svg") && [...e.childNodes].some((k3) => k3.nodeType === 3 && k3.data.trim());
+    if (!control && !pic3 && !words2) continue;
     const kind = control ? "control" : pic3 ? "picture" : "words", text2 = control ? name2(e) : pic3 ? clean2(e.alt || e.getAttribute("aria-label") || (e.currentSrc || e.src || "").split("/").pop() || e.tagName) : clean2(e.innerText);
     if (!text2) continue;
     const s = home(e), a = s.getBoundingClientRect(), b = e.getBoundingClientRect(), c = getComputedStyle(e), k2 = `${kind}|${text2}`;
@@ -29048,10 +29170,10 @@ async function snap(target, { asked, when, shots }) {
   }
 }
 async function keep(target, { as, cwd = process.cwd() } = {}) {
-  const id = as || slug(target), dir = join4(cwd, DIR2);
+  const id = as || slug(target), dir = join5(cwd, DIR2);
   mkdirSync4(dir, { recursive: true });
-  const when = (/* @__PURE__ */ new Date()).toISOString(), pages = await snap(target, { when, shots: join4(dir, `${id}-before`) });
-  writeFileSync3(join4(dir, `${id}.json`), JSON.stringify({ id, target, when, pages }));
+  const when = (/* @__PURE__ */ new Date()).toISOString(), pages = await snap(target, { when, shots: join5(dir, `${id}-before`) });
+  writeFileSync3(join5(dir, `${id}.json`), JSON.stringify({ id, target, when, pages }));
   const d = pages.desktop.items;
   return { id, target, words: d.filter((x) => x.kind === "words").length, controls: d.filter((x) => x.kind === "control").length, pressed: d.filter((x) => x.answers !== void 0).length, dead: d.filter((x) => x.answers === false).map((x) => x.text), shots: SIZES.map(([s]) => `${DIR2}/${id}-before-${s}.png`) };
 }
@@ -29074,14 +29196,14 @@ function compare(before, after, wanted = []) {
     }
     const hers = (x) => wanted.some((w2) => x.text.toLowerCase().includes(w2));
     const areas = new Set(b.items.filter((x) => x.asked).map((x) => x.in)), ok2 = (x) => hers(x) || x.asked || areas.has(x.in) && !b.items.some((y) => y.in === x.in && !y.asked);
-    const add = (list2, where, text2, mine) => {
+    const add = (list2, where2, text2, mine) => {
       if (mine) {
-        meant.add(where);
+        meant.add(where2);
         return;
       }
-      const hit = list2.find((l) => l.text === text2 && l.where === where);
+      const hit = list2.find((l) => l.text === text2 && l.where === where2);
       if (hit) hit.sizes.add(size);
-      else list2.push({ where, text: text2, sizes: /* @__PURE__ */ new Set([size]) });
+      else list2.push({ where: where2, text: text2, sizes: /* @__PURE__ */ new Set([size]) });
     };
     for (const x of lost) add(x.kind === "control" ? broken : said, x.in, x.kind === "control" ? `\u201C${x.text}\u201D cannot be used any more: it is gone or hidden` : x.kind === "picture" ? `the picture \u201C${x.text}\u201D is gone` : `gone: \u201C${x.text}\u201D`, ok2(x));
     for (const x of left) add(said, x.in, `new ${x.kind === "words" ? "words" : x.kind}: \u201C${x.text}\u201D`, x.asked || hers(x));
@@ -29112,12 +29234,12 @@ function compare(before, after, wanted = []) {
     for (const t2 of b.threw) if (!a.threw.includes(t2)) add(broken, "script", `a new error: ${t2}`, false);
     if (b.wide > 1 && a.wide <= 1) add(broken, "page", `it now scrolls sideways by ${b.wide}px`, false);
   }
-  return { broken, said, looks: Object.values(looks).sort((x, y) => y.items.size - x.items.size), moved: Object.entries(moved).map(([where, m]) => ({ where, ...m })), meant: [...meant] };
+  return { broken, said, looks: Object.values(looks).sort((x, y) => y.items.size - x.items.size), moved: Object.entries(moved).map(([where2, m]) => ({ where: where2, ...m })), meant: [...meant] };
 }
-async function kept(target, { as, asked, words, cwd = process.cwd() } = {}) {
-  const id = as || slug(target), file = join4(cwd, DIR2, `${id}.json`);
-  if (!existsSync10(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
-  const was = JSON.parse(readFileSync9(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join4(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now, String(words || "").split("|").map((w2) => w2.trim().toLowerCase()).filter(Boolean));
+async function kept2(target, { as, asked, words: words2, cwd = process.cwd() } = {}) {
+  const id = as || slug(target), file = join5(cwd, DIR2, `${id}.json`);
+  if (!existsSync11(file)) throw new Error(`Nothing kept for "${id}". Run \`antislop keep ${target}\` before editing, not after.`);
+  const was = JSON.parse(readFileSync10(file, "utf8")), now = await snap(target, { asked, when: was.when, shots: join5(cwd, DIR2, `${id}-after`) }), r = compare(was.pages, now, String(words2 || "").split("|").map((w2) => w2.trim().toLowerCase()).filter(Boolean));
   return { id, asked: asked || null, ...r, clean: !(r.broken.length + r.said.length + r.looks.length + r.moved.length), shots: ["before", "after"].map((s) => `${DIR2}/${id}-${s}-desktop.png`) };
 }
 var only = (s) => s.size === 1 ? ` (${[...s][0]} only)` : "";
@@ -29147,15 +29269,16 @@ after  ${r.shots[1]}`;
 
 // skills/anti-slop-design-pro/scripts/lib/like.mjs
 init_houses();
+init_world();
 init_voices();
-import { copyFileSync, existsSync as existsSync11, mkdirSync as mkdirSync5, readFileSync as readFileSync10, writeFileSync as writeFileSync4 } from "node:fs";
-import { basename, dirname as dirname3, extname, join as join5, relative as relative2, resolve as resolve7 } from "node:path";
+import { copyFileSync, existsSync as existsSync12, mkdirSync as mkdirSync5, readFileSync as readFileSync11, writeFileSync as writeFileSync4 } from "node:fs";
+import { basename, dirname as dirname4, extname, join as join6, relative as relative2, resolve as resolve7 } from "node:path";
 var PARTS = { colour: "colours and their jobs", type: "typefaces and sizes", shape: "corners, lines and spacing", motion: "how things move and answer", layout: "how the first screen is arranged", feel: "the mood, the voice, the nerve" };
 var MEASURED = ["colour", "type", "shape", "motion"];
-var FILE = ".antislop/references.json";
+var FILE2 = ".antislop/references.json";
 var PICS = ".antislop/references";
 var DOORS = { youtube: "https://www.youtube.com/@YouTube/videos", spotify: "https://www.spotify.com", netflix: "https://www.netflix.com", airbnb: "https://www.airbnb.com", stripe: "https://stripe.com", linear: "https://linear.app", notion: "https://www.notion.com", figma: "https://www.figma.com", duolingo: "https://www.duolingo.com", vercel: "https://vercel.com", framer: "https://www.framer.com", nike: "https://www.nike.com", govuk: "https://www.gov.uk", "gov.uk": "https://www.gov.uk", apple: "https://www.apple.com", ios: "https://www.apple.com/ios/", macos: "https://www.apple.com/macos/", google: "https://about.google", microsoft: "https://www.microsoft.com", ibm: "https://www.ibm.com", github: "https://github.com", atlassian: "https://www.atlassian.com", adobe: "https://www.adobe.com" };
-var at = (cwd, f3 = FILE) => join5(cwd, f3);
+var at = (cwd, f3 = FILE2) => join6(cwd, f3);
 var PICTURE = /\.(?:png|jpe?g|webp)$/i;
 var known = (what) => {
   const q2 = what.toLowerCase().trim();
@@ -29163,14 +29286,14 @@ var known = (what) => {
 };
 var readLikes = (cwd = process.cwd()) => {
   try {
-    const l = JSON.parse(readFileSync10(at(cwd), "utf8"));
+    const l = JSON.parse(readFileSync11(at(cwd), "utf8"));
     return Array.isArray(l) ? l : [];
   } catch {
     return [];
   }
 };
 var save = (l, cwd) => {
-  mkdirSync5(dirname3(at(cwd)), { recursive: true });
+  mkdirSync5(dirname4(at(cwd)), { recursive: true });
   writeFileSync4(at(cwd), `${JSON.stringify(l, null, 2)}
 `);
 };
@@ -29182,10 +29305,12 @@ function partsIn(text2) {
 }
 function doorOf(what) {
   if (/^(?:https?|file):/.test(what)) return what;
-  if (existsSync11(resolve7(what))) return resolve7(what);
+  if (existsSync12(resolve7(what))) return resolve7(what);
   const q2 = what.toLowerCase().trim(), h = known(what), key = h?.id || q2.replace(/^www\./, "").replace(/\.com$/, "");
   if (DOORS[key]) return DOORS[key];
   if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q2)) return `https://${q2}`;
+  const s = siteOf(q2);
+  if (s) return s.u;
   throw new Error(`I do not know where to see "${what}". Give the address, or a picture of it.`);
 }
 async function photograph(url2, base, moves) {
@@ -29232,7 +29357,7 @@ async function addLike(what, { parts: parts2, why, cwd = process.cwd() } = {}) {
     if (h) e.system = h.id;
     else jobs.push(Promise.resolve().then(() => (init_adopt(), adopt_exports)).then(({ adopt: adopt2 }) => adopt2(door, { name: id })).then((g) => {
       const f3 = `.antislop/houses/${g.id}.json`;
-      mkdirSync5(dirname3(at(cwd, f3)), { recursive: true });
+      mkdirSync5(dirname4(at(cwd, f3)), { recursive: true });
       writeFileSync4(at(cwd, f3), `${JSON.stringify(g, null, 2)}
 `);
       e.system = f3;
@@ -29287,9 +29412,9 @@ init_ask();
 
 // skills/anti-slop-design-pro/scripts/lib/checkup.mjs
 init_look();
-import { existsSync as existsSync13, mkdirSync as mkdirSync6, readFileSync as readFileSync12, readdirSync as readdirSync3, statSync as statSync2, writeFileSync as writeFileSync5 } from "node:fs";
-import { dirname as dirname4, join as join6, relative as relative3, resolve as resolve8 } from "node:path";
-import { fileURLToPath as fileURLToPath2, pathToFileURL as pathToFileURL6 } from "node:url";
+import { existsSync as existsSync14, mkdirSync as mkdirSync6, readFileSync as readFileSync13, readdirSync as readdirSync3, statSync as statSync2, writeFileSync as writeFileSync5 } from "node:fs";
+import { dirname as dirname5, join as join7, relative as relative3, resolve as resolve8 } from "node:path";
+import { fileURLToPath as fileURLToPath3, pathToFileURL as pathToFileURL6 } from "node:url";
 init_rules();
 init_ask();
 init_uses();
@@ -29301,7 +29426,7 @@ function parts() {
   const clean2 = (t2) => String(t2 || "").replace(/\s+/g, " ").trim().slice(0, 60), shown = (e) => e.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) !== false && e.getBoundingClientRect().width > 0;
   const text2 = (e) => {
     const by = e.getAttribute("aria-labelledby");
-    return clean2(e.getAttribute("aria-label") || by && by.split(/\s+/).map((i2) => document.getElementById(i2)?.textContent).join(" ") || e.labels?.[0]?.innerText || e.innerText || e.alt || e.querySelector?.("img[alt]")?.alt || e.querySelector?.("[aria-label]")?.getAttribute("aria-label") || e.querySelector?.("svg title")?.textContent || e.title || /^(?:submit|button|reset)$/.test(e.type) && e.value || "");
+    return clean2(e.getAttribute("aria-label") || by && by.split(/\s+/).map((i2) => document.getElementById(i2)?.textContent).join(" ") || e.labels?.[0]?.innerText || e.innerText || e.alt || e.querySelector?.("img[alt]")?.alt || e.querySelector?.("[aria-label]")?.getAttribute("aria-label") || e.querySelector?.("svg title")?.textContent || e.checkVisibility?.({ contentVisibilityAuto: true }) === false && e.textContent || e.title || /^(?:submit|button|reset)$/.test(e.type) && e.value || "");
   };
   const kindOf = (e) => {
     const r = e.getAttribute("role") || "", t2 = e.tagName, ty = (e.type || "").toLowerCase();
@@ -29328,7 +29453,7 @@ function parts() {
     const b = e.getBoundingClientRect(), s = getComputedStyle(e), sig = `${kind}|${e.tagName}|${typeof e.className === "string" ? e.className.split(/\s+/).filter((c) => !/active|open|selected|current|\d/.test(c)).join(".") : ""}|${e.getAttribute("role") || ""}`;
     e.dataset.tried = i;
     seen[sig] = (seen[sig] || 0) + 1;
-    const vis = shown(e), o = { i: i++, kind, tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || "", type: (e.type || "").toLowerCase?.() || "", name: text2(e), sig, nth: seen[sig], shown: vis, off: Boolean(e.disabled) || e.ariaDisabled === "true", w: Math.round(b.width), h: Math.round(b.height), y: Math.round(b.top + scrollY), look: `${s.backgroundColor}|${s.borderTopLeftRadius}|${s.fontFamily.split(",")[0]}|${s.fontWeight}` };
+    const vis = shown(e), o = { i: i++, kind, tag: e.tagName.toLowerCase(), role: e.getAttribute("role") || "", type: (e.type || "").toLowerCase?.() || "", name: text2(e), sig, nth: seen[sig], shown: vis, off: Boolean(e.disabled) || e.ariaDisabled === "true" || Boolean(e.closest("[inert]")), w: Math.round(b.width), h: Math.round(b.height), y: Math.round(b.top + scrollY), look: `${s.backgroundColor}|${s.borderTopLeftRadius}|${s.fontFamily.split(",")[0]}|${s.fontWeight}` };
     if (kind === "link") {
       o.to = e.getAttribute("href");
       o.full = e.href;
@@ -29365,8 +29490,10 @@ function parts() {
   });
   const h = [...document.querySelectorAll("h1")].filter(shown).length, ids2 = {};
   for (const e of document.querySelectorAll("[id]")) ids2[e.id] = (ids2[e.id] || 0) + 1;
+  const bare3 = (t2) => String(t2 || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), other = [...document.querySelectorAll("a[href][aria-label],button[aria-label],[role=button][aria-label],[role=tab][aria-label]")].filter((e) => shown(e) && bare3(e.innerText).length > 2 && !bare3(e.getAttribute("aria-label")).includes(bare3(e.innerText))).map((e) => `\u201C${clean2(e.innerText).slice(0, 30)}\u201D is called \u201C${e.getAttribute("aria-label").slice(0, 40)}\u201D`);
+  const steps = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(shown).map((e) => [Number(e.tagName[1]), clean2(e.innerText)]), leap = steps.find(([n], j) => j && n > steps[j - 1][0] + 1);
   const drawn = [...document.querySelectorAll('svg,canvas,[style*="background-image"]')].filter((e) => shown(e) && e.getBoundingClientRect().width > 140 && e.getBoundingClientRect().height > 90).length;
-  return { list: out, mouse, drawn, title: document.title, lang: document.documentElement.lang, view: document.querySelector("meta[name=viewport]")?.content || "", about: document.querySelector("meta[name=description]")?.content || "", icon: Boolean(document.querySelector("link[rel~=icon]")), h1: h, twice: Object.entries(ids2).filter(([, n]) => n > 1).map(([k2]) => k2).slice(0, 6), words: document.body.innerText.slice(0, 6e4), ids: Object.keys(ids2).concat([...document.querySelectorAll("a[name]")].map((a) => a.name)), tels: document.querySelectorAll('a[href^="tel:"]').length, mails: document.querySelectorAll('a[href^="mailto:"]').length, ground: (() => {
+  return { list: out, mouse, drawn, other: other.slice(0, 3), others: other.length, leap: leap ? `h${leap[0]} \u201C${leap[1].slice(0, 40)}\u201D` : null, routes: Boolean(window.__routes || window.onhashchange || window.onpopstate), main: Boolean(document.querySelector("main,[role=main]")), title: document.title, lang: document.documentElement.lang, view: document.querySelector("meta[name=viewport]")?.content || "", about: document.querySelector("meta[name=description]")?.content || "", icon: Boolean(document.querySelector("link[rel~=icon]")), h1: h, twice: Object.entries(ids2).filter(([, n]) => n > 1).map(([k2]) => k2).slice(0, 6), words: document.body.innerText.slice(0, 6e4), ids: Object.keys(ids2).concat([...document.querySelectorAll("a[name]")].map((a) => a.name)), tels: document.querySelectorAll('a[href^="tel:"]').length, mails: document.querySelectorAll('a[href^="mailto:"]').length, ground: (() => {
     for (const e of [document.body, document.documentElement]) {
       const c = getComputedStyle(e).backgroundColor;
       if (!/, 0\)$/.test(c)) return c;
@@ -29398,6 +29525,11 @@ function watch() {
   addEventListener("load", () => setTimeout(() => {
     if (!learnt) noisy.clear();
   }, 120));
+  const listen = window.addEventListener;
+  window.addEventListener = function(t2, ...a) {
+    if (t2 === "hashchange" || t2 === "popstate") window.__routes = true;
+    return listen.call(this, t2, ...a);
+  };
   let left = 0;
   for (const [o, k2] of [[window, "open"], [window, "print"], [navigator.clipboard || {}, "writeText"], [navigator, "share"], [HTMLMediaElement.prototype, "play"], [HTMLAnchorElement.prototype, "click"]]) if (o[k2]) {
     const was2 = o[k2];
@@ -29474,7 +29606,9 @@ async function openPage(browser, url2, size, { scheme = "light", yours }) {
   if (r && r.status() >= 400) throw new Error(`${url2} answers ${r.status()}`);
   return { p, c, said, load, press: yours || LOCAL2.test(url2) };
 }
-async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
+async function usePage(browser, url2, size, { yours, shots, id, most = 90, seconds = 45 }) {
+  let until = Date.now() + seconds * 1e3, late = 0;
+  const spent = () => Date.now() > until && ++late;
   const { p, c, said, load, press: press2 } = await openPage(browser, url2, size, { yours }), wrong = [], tried = {}, ok2 = {};
   let n = 0;
   const phone = size === "phone";
@@ -29488,7 +29622,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
       scrollTo(0, 0);
       await new Promise((r) => setTimeout(r, 150));
     });
-    await p.screenshot({ path: join6(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70, fullPage: true, animations: "disabled" }).catch(() => p.screenshot({ path: join6(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70 }));
+    await p.screenshot({ path: join7(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70, fullPage: true, animations: "disabled" }).catch(() => p.screenshot({ path: join7(shots, `${id}-${size}.jpg`), type: "jpeg", quality: 70 }));
     let page = await p.evaluate(parts);
     const at4 = (x) => p.locator(`[data-tried="${x.i}"]`).first();
     const say = async (level, x, what, fix) => {
@@ -29506,7 +29640,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
         }).catch(() => null);
         if (box && box[2] > 1 && box[3] > 1) {
           const v = p.viewportSize(), m = 36, X = Math.max(0, box[0] - m), Y = Math.max(0, box[1] - m), clip = { x: X, y: Y, width: Math.max(8, Math.min(v.width - X, box[2] + 2 * m, 560)), height: Math.max(8, Math.min(v.height - Y, box[3] + 2 * m, 400)) };
-          if (await p.screenshot({ path: join6(shots, f3), type: "jpeg", quality: 80, clip }).then(() => 1, () => 0)) {
+          if (await p.screenshot({ path: join7(shots, f3), type: "jpeg", quality: 80, clip }).then(() => 1, () => 0)) {
             w2.shot = f3;
             n++;
           }
@@ -29523,7 +29657,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
         did("picture");
         if (x.bad) await say(1, x, "the picture does not load", `Put the file back, or correct its address: ${x.src.split("/").pop().slice(0, 60)}`);
         else if (x.alt === null && !x.hush) await say(2, x, "the picture has no description", 'Write what it shows in alt, or alt="" if it only decorates.');
-        else if (x.shown && x.nw && x.w > 160 && x.nw < x.w * 0.9 && !/svg/.test(x.src)) await say(2, x, `the picture is stretched: ${x.nw}px wide, shown at ${x.w}px`, "Use a larger file.");
+        else if (x.shown && x.nw && x.w > 160 && x.w < x.nw * 6 && x.nw < x.w * 0.9 && !/svg/.test(x.src)) await say(2, x, `the picture is stretched: ${x.nw}px wide, shown at ${x.w}px`, "Use a larger file.");
         else good("picture");
       }
       if (x.kind === "media") {
@@ -29574,6 +29708,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
         return w2 > 4 && h > 4 && Y < v.height ? p.screenshot({ clip: { x: X, y: Y, width: w2, height: h }, animations: "disabled" }).catch(() => null) : null;
       };
       for (const x of list2.filter((y) => y.nth <= 2)) {
+        if (Date.now() > until - seconds * 600) break;
         await at4(x).evaluate((e) => {
           e.scrollIntoView({ block: "center", behavior: "instant" });
           document.activeElement?.blur?.();
@@ -29628,6 +29763,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
         await p.evaluate(() => window.__try.links());
       };
       for (const x of list2.filter((y) => ["button", "menu", "choice", "slider"].includes(y.kind))) {
+        if (spent()) continue;
         if (!await at4(x).isVisible().catch(() => false)) {
           await fresh();
           if (!await at4(x).isVisible().catch(() => false)) continue;
@@ -29635,7 +29771,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
         did(x.kind);
         const was = await p.evaluate(() => ({ url: location.href, open: 0 })), openNow = () => p.locator(OPEN).evaluateAll((l) => l.filter((e) => e.checkVisibility()).length).catch(() => 0), before = await openNow();
         if (x.kind === "slider") {
-          const v = () => at4(x).evaluate((e) => e.value ?? e.getAttribute("aria-valuenow")), a = await v().catch(() => 0);
+          const v = () => at4(x).evaluate((e) => e.tagName === "INPUT" ? e.value : e.getAttribute("aria-valuenow")), a = await v().catch(() => 0);
           await at4(x).focus().catch(() => {
           });
           await p.keyboard.press("ArrowRight");
@@ -29759,8 +29895,8 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
         const r = await at4(x).evaluate((e) => {
           const f3 = [...e.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter((q2) => q2.checkVisibility()), b = e.querySelector("button:not([type=button]):not([type=reset]),input[type=submit]"), must = f3.filter((q2) => q2.required || q2.ariaRequired === "true");
           for (const q2 of must) if (!/checkbox|radio/.test(q2.type) && q2.tagName !== "SELECT") q2.value = "";
-          const words = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
-          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words, wasBad, search: f3.length === 1 };
+          const words2 = e.innerText.length, wasBad = e.querySelectorAll("[aria-invalid=true]").length;
+          return { fields: f3.length, must: must.length, button: Boolean(b), native: !e.noValidate && must.some((q2) => !q2.validity.valid), words: words2, wasBad, search: f3.length === 1 };
         }).catch(() => null);
         if (!r) continue;
         if (!r.button && r.fields > 1) {
@@ -29782,7 +29918,7 @@ async function usePage(browser, url2, size, { yours, shots, id, most = 90 }) {
     }
     for (const t2 of said.threw) await say(1, null, `a script fails: ${t2}`, "Open the console on this page and follow the first error.");
     for (const g of said.gone) await say(/favicon/.test(g) ? 3 : 1, null, `a file is not there: ${g}`, "Put it back or take the request out.");
-    return { size, page, wrong, tried, ok: ok2, skipped, pressed: press2, nav: nav[0] || null, controls: all3.length };
+    return { size, page, wrong, tried, ok: ok2, skipped: skipped + late, pressed: press2, nav: nav[0] || null, controls: all3.length };
   } finally {
     await c.close();
   }
@@ -29804,18 +29940,18 @@ var OWES = {
 };
 var SAID = { "script-crash": /script fails/, "sideways-scroll": /scrolls sideways/, "focus-removed": /keyboard is on it/, "missing-alt": /no description$/, "unlabelled-field": /no label|only label/, "unnamed-button": /nothing says what it does/, "fake-control": /only a mouse/, "page-basics": /no title|which language|viewport/ };
 var name = (url2) => url2.startsWith("file:") ? decodeURIComponent(url2.split("/").pop()) : new URL(url2).pathname || "/";
-var plain = (u) => u.split("#")[0].replace(/\/index\.html?$/, "/").replace(/(\w)\/$/, "$1");
+var plain2 = (u) => u.split("#")[0].replace(/\/index\.html?$/, "/").replace(/(\w)\/$/, "$1");
 function start(target) {
   if (/^(?:https?|file):/.test(target)) return [target];
   const f3 = resolve8(target);
-  if (!existsSync13(f3)) throw new Error(`Nothing to open at ${target}`);
+  if (!existsSync14(f3)) throw new Error(`Nothing to open at ${target}`);
   if (!statSync2(f3).isDirectory()) return [pathToFileURL6(f3).href];
   const all3 = readdirSync3(f3, { recursive: true }).map(String).filter((x) => /\.html?$/.test(x) && !/node_modules|(?:^|\/)\./.test(x)).sort((a, b) => a.split("/").length - b.split("/").length || Number(/index/.test(b)) - Number(/index/.test(a)));
   if (!all3.length) throw new Error(`No pages in ${target}. If it needs building, start it and give its address.`);
-  return all3.map((x) => pathToFileURL6(join6(f3, x)).href);
+  return all3.map((x) => pathToFileURL6(join7(f3, x)).href);
 }
 async function alive(url2) {
-  if (url2.startsWith("file:")) return existsSync13(fileURLToPath2(url2.split(/[?#]/)[0]));
+  if (url2.startsWith("file:")) return existsSync14(fileURLToPath3(url2.split(/[?#]/)[0]));
   for (const method of ["HEAD", "GET"]) {
     try {
       const r = await fetch(url2, { method, redirect: "follow", signal: AbortSignal.timeout(8e3), headers: { "user-agent": "on-purpose-design-kit/1.0" } });
@@ -29826,17 +29962,17 @@ async function alive(url2) {
   }
   return false;
 }
-async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, mine = false, outside = true, allow = {}, limits, brief = readBrief(), log = () => {
+async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, mine = false, seconds, outside = true, allow = {}, limits, brief = readBrief(), log = () => {
 } } = {}) {
-  const queue = start(target), seen = /* @__PURE__ */ new Set(), sites = [], left = [], shots = join6(resolve8(out), "pictures");
+  const queue = start(target), seen = /* @__PURE__ */ new Set(), sites = [], left = [], shots = join7(resolve8(out), "pictures");
   mkdirSync6(shots, { recursive: true });
-  const origin = queue[0].startsWith("file:") ? null : new URL(queue[0]).origin, base = queue[0].startsWith("file:") ? dirname4(fileURLToPath2(queue[0])) : null;
+  const origin = queue[0].startsWith("file:") ? null : new URL(queue[0]).origin, base = queue[0].startsWith("file:") ? dirname5(fileURLToPath3(queue[0])) : null;
   const { chromium } = await findPlaywright(), browser = await chromium.launch(), began = Date.now();
   try {
     while (queue.length) {
       const pair = [];
       while (queue.length && pair.length < 2) {
-        const url2 = queue.shift(), k2 = plain(url2);
+        const url2 = queue.shift(), k2 = plain2(url2);
         if (seen.has(k2)) continue;
         seen.add(k2);
         if (sites.length >= limit) {
@@ -29854,14 +29990,14 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       const { url: url2, id } = site;
       let sizes;
       try {
-        sizes = await Promise.all(Object.keys(SIZES2).map((s) => usePage(browser, url2, s, { yours: mine, shots, id })));
+        sizes = await Promise.all(Object.keys(SIZES2).map((s) => usePage(browser, url2, s, { yours: mine, shots, id, seconds })));
       } catch (e) {
         site.wrong = [{ level: 1, kind: "page", part: name(url2), what: `the page does not open: ${e.message.split("\n")[0].slice(0, 120)}`, fix: "Mend the page or the link to it.", sizes: ["desktop", "phone"] }];
         return;
       }
       const [d] = sizes, dark = await openPage(browser, url2, "desktop", { scheme: "dark" }).then(async ({ p, c }) => {
         const g2 = (await p.evaluate(parts)).ground, own2 = g2 !== d.page.ground;
-        if (own2) await p.screenshot({ path: join6(shots, `${id}-dark.jpg`), type: "jpeg", quality: 70 });
+        if (own2) await p.screenshot({ path: join7(shots, `${id}-dark.jpg`), type: "jpeg", quality: 70 });
         await c.close();
         return own2;
       }, () => false);
@@ -29869,8 +30005,8 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
       Object.assign(site, { sizes, dark, eyes, night, tough, v: verdict(eyes.findings, limits) });
       for (const l of d.page.list) if (l.kind === "link" && l.full && /^(?:https?|file):/.test(l.full)) {
         const f3 = l.full.split("#")[0];
-        const same = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath2(f3.split("?")[0]).startsWith(base);
-        if (same && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain(f3)) && (origin || existsSync13(fileURLToPath2(f3.split("?")[0])) && statSync2(fileURLToPath2(f3.split("?")[0])).isFile())) queue.push(f3);
+        const same = origin ? f3.startsWith(origin) : f3.startsWith("file:") && fileURLToPath3(f3.split("?")[0]).startsWith(base);
+        if (same && (!/\.\w{2,5}(?:\?|$)/.test(f3.split("/").pop()) || /\.(?:html?|php|aspx?)(?:\?|$)/.test(f3)) && !seen.has(plain2(f3)) && (origin || existsSync14(fileURLToPath3(f3.split("?")[0])) && statSync2(fileURLToPath3(f3.split("?")[0])).isFile())) queue.push(f3);
       }
     }
   } finally {
@@ -29884,7 +30020,7 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   }
   const wrongLinks = [], todo = [...links.entries()];
   let checked = 0;
-  const here = new Map(live.map((s) => [plain(s.url), s]));
+  const here = new Map(live.map((s) => [plain2(s.url), s]));
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let e; e = todo.shift(); ) {
       const [k2, uses] = e, [s, l] = uses[0], bad = (level, what, fix) => wrongLinks.push([s, { level, kind: "link", part: l.name, what, fix, more: uses.length - 1, sizes: ["desktop", "phone"] }]);
@@ -29896,11 +30032,11 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
         continue;
       }
       if (!/^(?:https?|file):/.test(l.full || "")) continue;
-      const aim = here.get(plain(k2));
+      const aim = here.get(plain2(k2));
       if (aim) {
         for (const [t3, m] of uses) {
           const h = decodeURIComponent((m.full.split("#")[1] || "").split(":~:")[0]);
-          if (h && h !== "top" && !h.startsWith("/") && !aim.sizes[0].page.ids.includes(h)) wrongLinks.push([t3, { level: 1, kind: "link", part: m.name, what: `it points to a place that is not on the page: #${h}`, fix: "Correct the name, or give the section that id.", sizes: ["desktop", "phone"] }]);
+          if (h && h !== "top" && !h.startsWith("/") && !aim.sizes[0].page.routes && !aim.sizes[0].page.ids.includes(h)) wrongLinks.push([t3, { level: 1, kind: "link", part: m.name, what: `it points to a place that is not on the page: #${h}`, fix: "Correct the name, or give the section that id.", sizes: ["desktop", "phone"] }]);
         }
         continue;
       }
@@ -29925,6 +30061,9 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     if (!p.about) add2(3, "there is no description for search and shared links", "Add a meta description of one or two plain sentences.");
     if (!p.icon) add2(3, "there is no icon for the tab", 'Add a link rel="icon".');
     if (!p.h1) add2(2, "there is no main heading", "One h1 that says what the page is.");
+    if (p.others) add2(2, `${p.others} control${p.others > 1 ? "s are" : " is"} read out as something else than what is written: ${p.other[0]}`, "Start the aria-label with the words people see, or drop it.");
+    if (!p.main) add2(3, "nothing marks where the content begins", "Put it in a main element, so a screen reader can jump there.");
+    if (p.leap) add2(3, `the headings skip a level at ${p.leap}`, "Go down one level at a time; size is a matter for CSS.");
     if (p.twice.length) add2(2, `the same id is used twice: ${p.twice.join(", ")}`, "Labels and links find only the first. Make each its own.");
     if (p.moving && brief?.motion === "still") add2(2, `${p.moving} things move without end, and they asked for almost no movement`, "Stop them.");
     for (const x of s.tough) for (const t3 of x.broken) {
@@ -29950,8 +30089,8 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
     for (const f3 of new Set((s.eyes.faults || []).map((q2) => q2.replace(/ \[(?:phone|desktop)\]$/, "")))) if (!/links? go(?:es)? nowhere|image did not load|script threw/.test(f3)) all3.push({ level: 2, kind: "finish", part: "", what: f3, fix: "Look at it, then fix it or know why it stays.", sizes: ["desktop", "phone"] });
     s.wrong = all3.sort((a, b) => a.level - b.level);
   }
-  const whole = [], add = (level, what, fix) => whole.push({ level, kind: "site", part: "", what, fix, sizes: ["desktop", "phone"] }), words = live.map((s) => `${s.sizes[0].page.title} ${s.sizes[0].page.words}`).join("\n");
-  const sum = { words, tels: 0, mails: 0, pictures: 0, kinds: {}, controls: [], search: false };
+  const whole = [], add = (level, what, fix) => whole.push({ level, kind: "site", part: "", what, fix, sizes: ["desktop", "phone"] }), words2 = live.map((s) => `${s.sizes[0].page.title} ${s.sizes[0].page.words}`).join("\n");
+  const sum = { words: words2, tels: 0, mails: 0, pictures: 0, kinds: {}, controls: [], search: false };
   for (const s of live) {
     const p = s.sizes[0].page;
     sum.tels += p.tels;
@@ -30019,10 +30158,10 @@ async function checkup(target, { out = ".antislop/checkup", pages: limit = 12, m
   t2.link = checked;
   g.link = checked - new Set(wrongLinks.map(([, w2]) => w2.part + w2.what)).size;
   const every = [...whole, ...sites.flatMap((s) => s.wrong.map((w2) => ({ ...w2, on: s.name })))], by = (l) => every.filter((w2) => w2.level === l).length, r = { target, when: (/* @__PURE__ */ new Date()).toISOString(), took: Math.round((Date.now() - began) / 1e3), brief, kind: kind?.name || null, asked, owes, whole, pages: sites.map((s) => ({ id: s.id, name: s.name, url: s.url, title: s.sizes[0]?.page.title || "", dark: Boolean(s.dark), drift: s.v?.drift, over: s.v?.over || [], tells: (s.eyes?.findings || []).filter((f3) => !f3.waived && RULE[f3.id].family !== "floor").map((f3) => RULE[f3.id].tell), wrong: s.wrong.map(({ same, key, rule, when, ...w2 }) => w2), skipped: s.sizes.reduce((n, z) => n + z.skipped, 0) })), parts: Object.keys(KINDS).filter((k2) => count[k2]).map((k2) => ({ kind: k2, name: KINDS[k2], found: count[k2], tried: t2[k2] || 0, ok: g[k2] || 0 })), none: Object.keys(KINDS).filter((k2) => !count[k2]), left, pressed: live.every((s) => s.sizes[0].pressed), must: by(1), should: by(2), could: by(3) };
-  writeFileSync5(join6(resolve8(out), "checkup.json"), JSON.stringify(r, null, 2));
+  writeFileSync5(join7(resolve8(out), "checkup.json"), JSON.stringify(r, null, 2));
   const { checkupPage: checkupPage2 } = await Promise.resolve().then(() => (init_checkuppage(), checkuppage_exports));
-  writeFileSync5(join6(resolve8(out), "index.html"), checkupPage2(r, LOOKS));
-  r.file = relative3(process.cwd(), join6(resolve8(out), "index.html"));
+  writeFileSync5(join7(resolve8(out), "index.html"), checkupPage2(r, LOOKS));
+  r.file = relative3(process.cwd(), join7(resolve8(out), "index.html"));
   return r;
 }
 function checkupText(r) {
@@ -30051,16 +30190,16 @@ Report with pictures: ${r.file}`
 }
 
 // skills/anti-slop-design-pro/scripts/lib/research.mjs
-import { existsSync as existsSync14, mkdirSync as mkdirSync7, readFileSync as readFileSync13, writeFileSync as writeFileSync6 } from "node:fs";
-import { dirname as dirname5, join as join7 } from "node:path";
+import { existsSync as existsSync15, mkdirSync as mkdirSync7, readFileSync as readFileSync14, writeFileSync as writeFileSync6 } from "node:fs";
+import { dirname as dirname6, join as join8 } from "node:path";
 var RESEARCH = ".antislop/research.md";
 var NEED = ["Users", "Uses", "Questions, in order", "What good ones do", "So we will"];
-var at3 = (cwd) => join7(cwd, RESEARCH);
+var at3 = (cwd) => join8(cwd, RESEARCH);
 function readResearch(cwd = process.cwd()) {
-  if (!existsSync14(at3(cwd))) return null;
+  if (!existsSync15(at3(cwd))) return null;
   const sections = {};
   let now = null;
-  for (const l of readFileSync13(at3(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+  for (const l of readFileSync14(at3(cwd), "utf8").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     const h = /^##\s+(.+?)\s*$/.exec(l);
     if (h) sections[now = h[1]] = [];
     else if (now && l.trim()) sections[now].push(l.trim().replace(/^[-*]\s+/, ""));
@@ -30081,8 +30220,8 @@ ${r.sections["So we will"]?.length ? `Decided: ${r.sections["So we will"].slice(
 }
 
 // skills/anti-slop-design-pro/scripts/lib/pictures.mjs
-import { mkdirSync as mkdirSync8, writeFileSync as writeFileSync7, readFileSync as readFileSync14, existsSync as existsSync15 } from "node:fs";
-import { join as join8 } from "node:path";
+import { mkdirSync as mkdirSync8, writeFileSync as writeFileSync7, readFileSync as readFileSync15, existsSync as existsSync16 } from "node:fs";
+import { join as join9 } from "node:path";
 var UA = { "user-agent": "on-purpose-design-kit/1.0" };
 var nap = (ms) => new Promise((r) => {
   setTimeout(r, ms);
@@ -30104,42 +30243,42 @@ var wiki = (url2, w2, has) => {
   return !m ? null : w2 >= has ? url2 : `${m[1]}/thumb/${m[2]}/${m[3]}/${w2}px-${m[3]}`;
 };
 var SOURCES = {
-  photos: { say: "photographs people gave away (StockSnap, Flickr, Wikimedia and others, through Openverse)", async find(words, n, o) {
-    const r = await get(`https://api.openverse.org/v1/images/?q=${q(words)}&license=${o.credit ? "cc0,pdm,by" : "cc0,pdm"}&page_size=${Math.min(20, n)}&page=${o.page || 1}${o.wide ? "&aspect_ratio=wide" : ""}${o.from ? `&source=${q(o.from)}` : ""}&size=large&mature=false`);
+  photos: { say: "photographs people gave away (StockSnap, Flickr, Wikimedia and others, through Openverse)", async find(words2, n, o) {
+    const r = await get(`https://api.openverse.org/v1/images/?q=${q(words2)}&license=${o.credit ? "cc0,pdm,by" : "cc0,pdm"}&page_size=${Math.min(20, n)}&page=${o.page || 1}${o.wide ? "&aspect_ratio=wide" : ""}${o.from ? `&source=${q(o.from)}` : ""}&size=large&mature=false`);
     return r.results.map((x) => ({ id: `photos:${x.id}`, title: x.title || "Untitled", by: x.creator || "unknown", licence: x.license === "by" ? `CC BY ${x.license_version}` : x.license === "cc0" ? "CC0" : "Public domain", page: x.foreign_landing_url, small: wiki(x.url, 330, x.width) || x.thumbnail, large: wiki(x.url, 1920, x.width) || x.url, w: x.width, h: x.height, from: x.source }));
   } },
-  commons: { say: "photographs on Wikimedia Commons marked CC0", async find(words, n, o) {
-    const r = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=${Math.min(40, n * 2)}&gsroffset=${((o.page || 1) - 1) * n * 2}&gsrsearch=${q(`${words} haswbstatement:P275=Q6938433 filetype:bitmap filew:>1800`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=330`);
-    const plain2 = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&\w+;/g, " ").replace(/\s+/g, " ").trim();
-    return Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index).map((x) => [x, x.imageinfo?.[0]]).filter(([, i]) => i && /CC0|public domain/i.test(i.extmetadata?.LicenseShortName?.value) && (!o.wide || i.width > i.height)).slice(0, n).map(([x, i]) => ({ id: `commons:${x.pageid}`, title: x.title.replace(/^File:|\.\w+$/g, ""), by: plain2(i.extmetadata.Artist?.value).slice(0, 80) || "unknown", licence: "CC0", page: `https://commons.wikimedia.org/w/index.php?curid=${x.pageid}`, small: i.thumburl, large: wiki(i.url, 1920, i.width) || i.url, w: i.width, h: i.height, from: "Wikimedia Commons" }));
+  commons: { say: "photographs on Wikimedia Commons marked CC0", async find(words2, n, o) {
+    const r = await get(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=${Math.min(40, n * 2)}&gsroffset=${((o.page || 1) - 1) * n * 2}&gsrsearch=${q(`${words2} haswbstatement:P275=Q6938433 filetype:bitmap filew:>1800`)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=330`);
+    const plain3 = (h) => String(h || "").replace(/<[^>]*>/g, " ").replace(/&\w+;/g, " ").replace(/\s+/g, " ").trim();
+    return Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index).map((x) => [x, x.imageinfo?.[0]]).filter(([, i]) => i && /CC0|public domain/i.test(i.extmetadata?.LicenseShortName?.value) && (!o.wide || i.width > i.height)).slice(0, n).map(([x, i]) => ({ id: `commons:${x.pageid}`, title: x.title.replace(/^File:|\.\w+$/g, ""), by: plain3(i.extmetadata.Artist?.value).slice(0, 80) || "unknown", licence: "CC0", page: `https://commons.wikimedia.org/w/index.php?curid=${x.pageid}`, small: i.thumburl, large: wiki(i.url, 1920, i.width) || i.url, w: i.width, h: i.height, from: "Wikimedia Commons" }));
   } },
-  met: { say: "The Met, New York: sculpture, armour, costume, prints", async find(words, n) {
-    const r = await get(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isPublicDomain=true&limit=${n * 2}&q=${q(words)}`), all3 = await Promise.all((r.objectIDs || []).slice(0, n * 2).map((id) => get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => null)));
+  met: { say: "The Met, New York: sculpture, armour, costume, prints", async find(words2, n) {
+    const r = await get(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&isPublicDomain=true&limit=${n * 2}&q=${q(words2)}`), all3 = await Promise.all((r.objectIDs || []).slice(0, n * 2).map((id) => get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).catch(() => null)));
     return all3.filter((x) => x?.isPublicDomain && x.primaryImage).slice(0, n).map((x) => ({ id: `met:${x.objectID}`, title: `${x.title}, ${x.objectDate}`, by: x.artistDisplayName || x.culture || "unknown maker", licence: "CC0", page: x.objectURL, small: x.primaryImageSmall, large: x.primaryImage, from: "The Metropolitan Museum of Art" }));
   } },
-  chicago: { say: "Art Institute of Chicago: paintings, prints, textiles", async find(words, n) {
-    const r = await get(`https://api.artic.edu/api/v1/artworks/search?q=${q(words)}&query[term][is_public_domain]=true&limit=${n}&fields=id,title,artist_title,date_display,image_id,thumbnail`);
+  chicago: { say: "Art Institute of Chicago: paintings, prints, textiles", async find(words2, n) {
+    const r = await get(`https://api.artic.edu/api/v1/artworks/search?q=${q(words2)}&query[term][is_public_domain]=true&limit=${n}&fields=id,title,artist_title,date_display,image_id,thumbnail`);
     return r.data.filter((x) => x.image_id).map((x) => ({ id: `chicago:${x.id}`, title: `${x.title}, ${x.date_display}`, by: x.artist_title || "unknown maker", licence: "CC0", page: `https://www.artic.edu/artworks/${x.id}`, small: `https://www.artic.edu/iiif/2/${x.image_id}/full/400,/0/default.jpg`, large: `https://www.artic.edu/iiif/2/${x.image_id}/full/1686,/0/default.jpg`, w: x.thumbnail?.width, h: x.thumbnail?.height, from: "Art Institute of Chicago" }));
   } },
-  cleveland: { say: "Cleveland Museum of Art: large, sharp files of everything", async find(words, n) {
-    const r = await get(`https://openaccess-api.clevelandart.org/api/artworks/?q=${q(words)}&cc0=1&has_image=1&limit=${n}`);
+  cleveland: { say: "Cleveland Museum of Art: large, sharp files of everything", async find(words2, n) {
+    const r = await get(`https://openaccess-api.clevelandart.org/api/artworks/?q=${q(words2)}&cc0=1&has_image=1&limit=${n}`);
     return r.data.map((x) => ({ id: `cleveland:${x.id}`, title: `${x.title}, ${x.creation_date}`, by: x.creators?.[0]?.description || x.culture?.[0] || "unknown maker", licence: "CC0", page: x.url, small: x.images?.web?.url, large: x.images?.print?.url || x.images?.web?.url, w: +x.images?.print?.width, h: +x.images?.print?.height, from: "The Cleveland Museum of Art" }));
   } },
-  nasa: { say: "NASA: planets, the Earth from above, people in suits", async find(words, n) {
-    const r = await get(`https://images-api.nasa.gov/search?media_type=image&page_size=${n}&q=${q(words)}`);
+  nasa: { say: "NASA: planets, the Earth from above, people in suits", async find(words2, n) {
+    const r = await get(`https://images-api.nasa.gov/search?media_type=image&page_size=${n}&q=${q(words2)}`);
     return r.collection.items.slice(0, n).map((x) => {
       const d = x.data[0], s = x.links?.find((l) => l.rel === "preview")?.href;
       return { id: `nasa:${d.nasa_id}`, title: d.title, by: d.photographer || d.secondary_creator || d.center || "NASA", licence: "Public domain (NASA; not for implying they endorse you)", page: `https://images.nasa.gov/details/${q(d.nasa_id)}`, small: s, large: s?.replace(/~(thumb|small|medium)/, "~large"), full: s?.replace(/~(thumb|small|medium)/, "~orig"), from: "NASA" };
     }).filter((x) => x.small);
   } }
 };
-async function findPictures(words, { from = "photos", n = 12, ...o } = {}) {
+async function findPictures(words2, { from = "photos", n = 12, ...o } = {}) {
   const names = from === "all" ? Object.keys(SOURCES) : from.split(","), bad = names.find((x) => !SOURCES[x]);
   if (bad) throw new Error(`No source called ${bad}. There are: ${Object.keys(SOURCES).join(", ")}, or all.`);
-  const got = await Promise.allSettled(names.map((s) => SOURCES[s].find(words, n, { ...o, from: o.site })));
+  const got = await Promise.allSettled(names.map((s) => SOURCES[s].find(words2, n, { ...o, from: o.site })));
   if (from === "photos" && !got[0].value?.length) {
     try {
-      const more = await SOURCES.commons.find(words, n, o);
+      const more = await SOURCES.commons.find(words2, n, o);
       if (more.length) return { found: more, failed: [] };
     } catch (e) {
       return { found: [], failed: [got[0].reason && `photos: ${got[0].reason.message}`, `commons: ${e.message}`].filter(Boolean) };
@@ -30149,7 +30288,7 @@ async function findPictures(words, { from = "photos", n = 12, ...o } = {}) {
 }
 var HOME = ".antislop/pictures";
 var slug2 = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "picture";
-var list = (f3) => existsSync15(f3) ? JSON.parse(readFileSync14(f3, "utf8")) : [];
+var list = (f3) => existsSync16(f3) ? JSON.parse(readFileSync15(f3, "utf8")) : [];
 var bytes = async (url2, max = 4e7) => {
   const r = await fetch(url2, { headers: UA, signal: AbortSignal.timeout(9e4) });
   if (!r.ok) throw new Error(`${new URL(url2).host} answered ${r.status}`);
@@ -30159,8 +30298,8 @@ var bytes = async (url2, max = 4e7) => {
   if (b.length > max) throw new Error(`That picture is ${Math.round(b.length / 1e6)} MB.`);
   return { b, ext: /png/.test(type) ? "png" : /webp/.test(type) ? "webp" : /tiff/.test(type) ? "tif" : "jpg" };
 };
-async function searchPictures(words, o = {}) {
-  const r = await findPictures(words, o), name2 = slug2(`${words}-${o.from || "photos"}`), dir = join8(HOME, name2);
+async function searchPictures(words2, o = {}) {
+  const r = await findPictures(words2, o), name2 = slug2(`${words2}-${o.from || "photos"}`), dir = join9(HOME, name2);
   mkdirSync8(dir, { recursive: true });
   const queue = r.found.map((x, i) => [x, i]);
   await Promise.all([1, 2, 3].map(async () => {
@@ -30169,18 +30308,18 @@ async function searchPictures(words, o = {}) {
       try {
         const { b, ext } = await bytes(x.small);
         x.file = `${i + 1}.${ext}`;
-        writeFileSync7(join8(dir, x.file), b);
+        writeFileSync7(join9(dir, x.file), b);
       } catch {
       }
     }
   }));
   const found = r.found.filter((x) => x.file), esc4 = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-  writeFileSync7(join8(dir, "found.json"), JSON.stringify(found, null, 1));
-  writeFileSync7(join8(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc4(words)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc4(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
+  writeFileSync7(join9(dir, "found.json"), JSON.stringify(found, null, 1));
+  writeFileSync7(join9(dir, "sheet.html"), `<!doctype html><meta charset="utf-8"><title>${esc4(words2)}</title><style>body{margin:12px;background:#777;font:600 13px/1.3 system-ui;color:#fff}main{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0}img{display:block;height:210px;max-width:420px;object-fit:cover}</style><main>${found.map((x, i) => `<figure><img src="${x.file}" alt=""><figcaption>${i + 1}. ${esc4(x.title.slice(0, 44))}</figcaption></figure>`).join("")}</main>`);
   return { dir, found, failed: r.failed };
 }
 async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
-  const sets = folder ? [folder] : existsSync15(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join8(HOME, d)) : [], all3 = sets.flatMap((d) => list(join8(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
+  const sets = folder ? [folder] : existsSync16(HOME) ? (await import("node:fs")).readdirSync(HOME).map((d) => join9(HOME, d)) : [], all3 = sets.flatMap((d) => list(join9(d, "found.json"))), x = all3.find((p) => p.id === which) || folder && all3[+which - 1];
   if (!x) throw new Error(`Nothing called ${which} in the last searches. Search first: antislop pictures "mountain lake"`);
   let got, why;
   for (const u of [x.large, x.full].filter(Boolean)) try {
@@ -30192,15 +30331,15 @@ async function takePicture(which, { as, to = "pictures", in: folder } = {}) {
   if (!got) throw new Error(`Could not fetch it (${why}). Its page: ${x.page}`);
   const name2 = `${slug2(as || x.title)}.${got.ext}`;
   mkdirSync8(to, { recursive: true });
-  writeFileSync7(join8(to, name2), got.b);
-  const f3 = join8(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name2);
+  writeFileSync7(join9(to, name2), got.b);
+  const f3 = join9(to, "credits.json"), credits = list(f3).filter((c) => c.file !== name2);
   credits.push({ file: name2, title: x.title, by: x.by, licence: x.licence, page: x.page, from: x.from });
   writeFileSync7(f3, `${JSON.stringify(credits, null, 2)}
 `);
-  return { ...x, file: join8(to, name2), size: got.b.length };
+  return { ...x, file: join9(to, name2), size: got.b.length };
 }
 async function cutPicture(file, { to } = {}) {
-  if (!existsSync15(file)) throw new Error(`No file at ${file}`);
+  if (!existsSync16(file)) throw new Error(`No file at ${file}`);
   const { spawnSync } = await import("node:child_process"), out = to || file.replace(/\.\w+$/, "-cut.png"), args = ["i", "-m", "birefnet-general-lite", file, out];
   if (file.startsWith("-") || out.startsWith("-")) throw new Error("A file name cannot start with a dash.");
   for (const [cmd, pre] of [["rembg", []], ["uvx", ["--from", "rembg[cpu,cli]", "rembg"]]]) {
@@ -30211,7 +30350,7 @@ async function cutPicture(file, { to } = {}) {
   }
   throw new Error('Cutting needs rembg (MIT), which is not here. Install it with: pip install "rembg[cpu,cli]"   The first cut also fetches its model, about 220 MB. A plain sky or a plain wall can be keyed out with an SVG mask instead.');
 }
-var picturesText = (r, words) => [r.found.length ? `${r.found.length} for \u201C${words}\u201D, all free to use. Look at them before choosing: ${join8(r.dir, "sheet.html")}` : `Nothing for \u201C${words}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
+var picturesText = (r, words2) => [r.found.length ? `${r.found.length} for \u201C${words2}\u201D, all free to use. Look at them before choosing: ${join9(r.dir, "sheet.html")}` : `Nothing for \u201C${words2}\u201D. Fewer, plainer words work better; or another collection: --from ${Object.keys(SOURCES).join(" | ")}`, "", ...r.found.map((x, i) => `${String(i + 1).padStart(3)}. ${x.title.slice(0, 70)}  ${x.w ? `${x.w}\xD7${x.h}  ` : ""}${x.licence.split(" (")[0]}, ${x.from}
      antislop pictures take ${x.id} --as <name>`), ...r.failed.length ? ["", ...r.failed.map((f3) => `Not answered: ${f3}${/429/.test(f3) ? " (too many questions in a minute; wait and ask again)" : ""}`)] : []].join("\n");
 
 // mcp/stdio.mjs
@@ -30233,8 +30372,8 @@ var project = {
     return [briefText(brief), ...notes2, left.length ? `Still to ask: ${left.map((q2) => q2.ask).join(" ")}` : "Kept. Next: research, then antislop_direct."].join("\n\n");
   },
   async checkup({ target, pages, mine }) {
-    const c = readConfig(), r = await checkup(target, { pages, mine, allow: c.allow, limits: c.limit }), dir = resolve9(".antislop/checkup/pictures"), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f3) => existsSync16(join9(dir, f3)) && statSync3(join9(dir, f3)).size < 9e5);
-    return { content: [...pics.slice(0, 4).map((f3) => ({ type: "image", data: readFileSync15(join9(dir, f3)).toString("base64"), mimeType: "image/jpeg" })), { type: "text", text: checkupText(r) }] };
+    const c = readConfig(), r = await checkup(target, { pages, mine, allow: c.allow, limits: c.limit }), dir = resolve9(".antislop/checkup/pictures"), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f3) => existsSync17(join10(dir, f3)) && statSync3(join10(dir, f3)).size < 9e5);
+    return { content: [...pics.slice(0, 4).map((f3) => ({ type: "image", data: readFileSync16(join10(dir, f3)).toString("base64"), mimeType: "image/jpeg" })), { type: "text", text: checkupText(r) }] };
   },
   researchBrief: () => researchBrief(readResearch()),
   readLog: () => readLog(),
@@ -30245,21 +30384,21 @@ var project = {
     if (!files.length) throw new Error("No interface files found there.");
     return lintText(lintFiles(files, c), files.length);
   },
-  async look(target, pictures, plain2) {
+  async look(target, pictures, plain3) {
     const c = readConfig();
-    const out = pictures ? mkdtempSync(join9(tmpdir(), "antislop-")) : void 0;
+    const out = pictures ? mkdtempSync(join10(tmpdir(), "antislop-")) : void 0;
     try {
-      const r = await look(target, { out, allow: c.allow, plain: plain2 });
+      const r = await look(target, { out, allow: c.allow, plain: plain3 });
       const v = verdict(r.findings, c.limit);
-      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync15(p).toString("base64"), mimeType: "image/png" }));
+      const pics = r.shots.filter((p) => /first-screen|phone-top/.test(p)).map((p) => ({ type: "image", data: readFileSync16(p).toString("base64"), mimeType: "image/png" }));
       return { content: [...pics, { type: "text", text: lookText({ ...r, shots: [] }, target, v) }] };
     } finally {
       if (out) rmSync(out, { recursive: true, force: true });
     }
   },
   keep: async (page) => keepText(await keep(page)).replace(/antislop kept (.*) --asked "(.*)"$/, "antislop_keep again with page $1, after: true, and asked: $2"),
-  kept: async (page, asked, words) => {
-    const r = await kept(page, { asked, words });
+  kept: async (page, asked, words2) => {
+    const r = await kept2(page, { asked, words: words2 });
     return keptText(r).replaceAll("--asked", "asked");
   },
   design: designHere,
@@ -30270,18 +30409,18 @@ var project = {
       const l = readLikes();
       return { content: [{ type: "text", text: l.length ? likeText(l) : askText(null) }] };
     }
-    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync15(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
+    const e = await addLike(what, { parts: take, why }), pics = e.shots.map((f3) => ({ type: "image", data: readFileSync16(f3).toString("base64"), mimeType: /\.jpe?g$/i.test(f3) ? "image/jpeg" : /\.webp$/i.test(f3) ? "image/webp" : "image/png" }));
     return { content: [...pics, { type: "text", text: [likeText([e]), ...e.notes].join("\n\n") }] };
   },
-  async pictures({ words, from, take, as, cut }) {
+  async pictures({ words: words2, from, take, as, cut }) {
     const say = (t2, pics = []) => ({ content: [...pics.map((d) => ({ type: "image", data: d, mimeType: "image/png" })), { type: "text", text: t2 }] });
     if (take) {
       const r2 = await takePicture(take, { as });
       return say(`Saved ${r2.file}, with its credit in credits.json beside it: \u201C${r2.title}\u201D, ${r2.by}, ${r2.licence}.`);
     }
     if (cut) return say(`Cut: ${await cutPicture(cut)}. Look at its edge over the colour it will stand on.`);
-    if (!words) return say("Give one to three plain words for what to find.");
-    const r = await searchPictures(words, { from });
+    if (!words2) return say("Give one to three plain words for what to find.");
+    const r = await searchPictures(words2, { from });
     let pic3 = [];
     if (r.found.length) try {
       const { chromium } = await findPlaywright(), b = await chromium.launch();
@@ -30294,7 +30433,7 @@ var project = {
       }
     } catch {
     }
-    return say(picturesText(r, words).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic3);
+    return say(picturesText(r, words2).replace(/antislop pictures take (\S+) --as <name>/g, "take: $1"), pic3);
   },
   async adopt(target, save2) {
     const h = await adopt(target, { name: save2 });
@@ -30329,7 +30468,7 @@ var start2 = () => {
   serveStdio(() => createServer({ local: true, project }));
   console.error("anti-slop-design-pro: MCP server on stdio");
 };
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath3(import.meta.url)) start2();
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath4(import.meta.url)) start2();
 export {
   start2 as start
 };

@@ -62,6 +62,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .sw{display:flex;flex-wrap:wrap;gap:12px}.sw label{position:relative;cursor:pointer}.sw .dot{display:block;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002,0 0 0 1px var(--line);transition:transform .25s var(--spring),box-shadow .12s}.sw label:hover .dot{transform:scale(1.07)}.sw :checked+.dot{box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--ink)}
 .never :checked+.dot::after{content:"";position:absolute;inset:7px;background:linear-gradient(45deg,transparent 46%,#fff 46% 54%,transparent 54%);filter:drop-shadow(0 0 1px #000)}
 .sw+input{margin-top:16px}h3{font-size:18px;margin:28px 0 12px;font-weight:620}
+#near{margin:0 0 28px}#near h3{margin-top:0}.chips button{padding:11px 18px;min-height:44px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;transition:background .12s,transform .25s var(--spring)}.chips button:hover{border-color:var(--ink)}.chips button:active{transform:scale(.96)}.chips button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--on);font-weight:600}
 .site{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:14px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.site .chips span{padding:9px 14px}
 .bar{position:fixed;inset:auto 0 0;padding:14px 24px calc(14px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:20}.bar>div{max-width:1132px;margin:auto;display:flex;align-items:center;gap:20px;justify-content:space-between}
 .bar p{margin:0;color:var(--soft)}.bar p strong{color:var(--ink);font-weight:620}
@@ -74,6 +75,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 
 <section><h2>What are you making?</h2>
 <label class="field">Its name, and what it does, in one sentence<input type="text" id="what" autocomplete="off"></label>
+<label class="field">What trade is it in?<input type="text" id="trade" list="trades" autocomplete="off" placeholder="Charting platform, quick commerce, bakery, hospital"></label><datalist id="trades">/*TRADES*/</datalist>
 <label class="field">Who comes to it, and what do they come to do?<input type="text" id="who" autocomplete="off"></label>
 <h3 id="kindname">What kind of website is it?</h3><div class="chips" role="radiogroup" aria-labelledby="kindname">/*KINDS*/</div></section>
 
@@ -85,7 +87,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 <h3>Colours you love, or must use</h3><div class="sw" data-k="colours">/*LOVED*/</div><input type="text" id="colours" aria-label="Other colours you love, in words or as a code" placeholder="In words, or a code such as #0B5D68">
 <h3>Colours you never want to see</h3><div class="sw never" data-k="hate">/*HATED*/</div><input type="text" id="hate" aria-label="Anything else you never want to see" placeholder="Anything else you cannot stand: pop-ups, stock photographs…"></section>
 
-<section><h2>Sites or apps you like</h2><p class="note">Any at all; they do not have to be in your trade. Then say what it is about each.</p>/*SITES*/</section>
+<section><h2>Sites or apps you like</h2><p class="note">Any at all; they do not have to be in your trade. Then say what it is about each.</p><div id="near" hidden><h3></h3><div class="chips"></div></div>/*SITES*/</section>
 
 <section><h2>What is there already</h2><div class="chips">/*HAVE*/</div><label class="field">Which pages should it have?<input type="text" id="pages" placeholder="Home, menu, booking, contact" autocomplete="off"></label></section>
 
@@ -94,14 +96,20 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 <div class="bar"><div><p id="left" aria-live="polite"></p><button class="send" type="button" id="send">Copy my answers</button></div></div>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],had=/*HAD*/;
-for(const k of['what','who','pages'])if(had[k])$('#'+k).value=[had[k]].flat().join(', ');
+const W=/*WORLD*/,flat=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+for(const k of['what','trade','who','pages'])if(had[k])$('#'+k).value=[had[k]].flat().join(', ');
 for(const k of['kind','love','motion','theme','have'])for(const v of[had[k]].flat())if(v){const e=$(`input[name=${k}][value="${v}"]`);if(e)e.checked=true}
 for(const k of['colours','hate'])if(had[k])$('#'+k).value=had[k].join(', ');
 const picks=n=>$$(`input[name=${n}]:checked`).map(e=>e.value),clean=s=>s.trim().replace(/\s*[;\n]+\s*/g,', ');
-function tell(){
+// The trade they typed, or the one their sentence sounds like: its best known sites are offered to tap.
+const tradeNow=()=>{const q=flat($('#trade').value),all=` ${q||flat($('#what').value)} `;if(all.trim().length<3)return;const same=W.find(t=>flat(t[0])===q);if(same)return same;let best,top=0;for(const t of W)for(const p of[t[0],...t[1]]){const f=flat(p),n=all.includes(` ${f} `)?f.length+4:q.length>2&&f.includes(q)?q.length:0;if(n>top){top=n;best=t}}return best};
+const names=()=>$$('.site input[type=text]');let shown;
+function near(){const t=tradeNow(),b=$('#near');if(t!==shown){shown=t;b.hidden=!t;if(t){$('h3',b).textContent='Well known in '+t[0].toLowerCase();$('.chips',b).replaceChildren(...t[2].map(n=>Object.assign(document.createElement('button'),{type:'button',textContent:n})))}}if(t)for(const c of $$('button',b))c.setAttribute('aria-pressed',names().some(i=>i.value.trim()===c.textContent))}
+$('#near').onclick=e=>{const c=e.target.closest('button');if(!c)return;const on=names().find(i=>i.value.trim()===c.textContent),to=on||names().find(i=>!i.value.trim())||names().at(-1);to.value=on?'':c.textContent;tell()};
+function tell(){near();
   const love=picks('love'),full=love.length>=3;for(const e of $$('input[name=love]')){e.disabled=full&&!e.checked;e.closest('.look').classList.toggle('off',e.disabled)}
   const like=$$('.site').map(s=>[clean($('input[type=text]',s).value),$$(':checked',s).map(e=>e.value)]).filter(([n])=>n).map(([n,p])=>n+(p.length?` for ${p.join(' and ')}`:''));
-  const a={what:clean($('#what').value),kind:picks('kind')[0],who:clean($('#who').value),love:love.join(', '),motion:picks('motion')[0],theme:picks('theme')[0],colours:[...picks('colours'),clean($('#colours').value)].filter(Boolean).join(', '),hate:[...picks('hate'),clean($('#hate').value)].filter(Boolean).join(', '),like:like.join(', '),pages:clean($('#pages').value),have:picks('have').join(', ')};
+  const a={what:clean($('#what').value),kind:picks('kind')[0],trade:clean($('#trade').value),who:clean($('#who').value),love:love.join(', '),motion:picks('motion')[0],theme:picks('theme')[0],colours:[...picks('colours'),clean($('#colours').value)].filter(Boolean).join(', '),hate:[...picks('hate'),clean($('#hate').value)].filter(Boolean).join(', '),like:like.join(', '),pages:clean($('#pages').value),have:picks('have').join(', ')};
   $('#line').value=Object.entries(a).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join(';\n');
   const need=[['what','what it does'],['who','who it is for'],['kind','the kind of website'],['love','a look you love']].filter(([k])=>!a[k]).map(([,n])=>n);
   $('#left').innerHTML=need.length?'Still open: <strong></strong>':'<strong></strong>';$('#left strong').textContent=need.length?(innerWidth<700&&need.length>1?`${need.length} answers`:need.join(', ')):'Everything needed is here.';

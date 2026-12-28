@@ -3,6 +3,8 @@ import { existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { trade, tradesOf, tradeText, tradesList, world, inOrder } from './lib/world.mjs';
+import { FORMS, tokensAs } from './lib/tokens.mjs';
 import { direct, tokensFile, MODES, MATERIALS } from './lib/direct.mjs';
 import { boardHtml } from './lib/board.mjs';
 import { RULES, RULE } from './lib/rules.mjs';
@@ -48,6 +50,8 @@ const HELP = `antislop <command>
                           that was meant to change (several with commas); --said "£12|£14" the words that were, wherever they are
   design-md <page|house>  write DESIGN.md, the open format other tools read. One already here settles the look for direct
   match <page> [file]     does the page use only the colours, typefaces and corners in DESIGN.md?
+  sites [trade]           who to study in your trade: leading sites of 330 trades, from charting to farm shops, each with what to
+                          look at. Say it your way: sites "sell old phones". --in IN puts one country's sites first
   use [kind]              what a kind of page owes its visitor, three good ways to do it, what goes wrong (booking, dashboard…)
   hero [name|new]         ideas for a first screen that is not the usual one: why each works, how it is built, what it
                           needs, how it fails. new: the steps to make one nobody has
@@ -59,6 +63,10 @@ const HELP = `antislop <command>
   like <name|url|picture> a reference: photographs it and reads its system; --for "colour, type, shape, motion, layout, feel"
                           says which part to take. Several can each lend one. No name shows them, or what to ask
   lint <paths…>           read source files; exits 1 if the floor or a drift limit fails
+                          --since origin/main (only what this change added)  --as github|sarif (notes beside the code)
+  tokens <form> <file>    your tokens as ${Object.keys(FORMS).join(', ')}; reads any CSS with values in :root
+  compare <a> <b> …       two to five versions side by side, live, desktop and phone, to choose from; name the present one
+                          with --now old.html  --out compare.html
   look <file|url>         open it in Chromium and measure it; --out dir saves screenshots;
                           --plain facts.txt says which of those facts a stranger cannot see without scrolling
   checkup <url|folder>    when the site is finished: every page, every component, really used at desktop and phone size (pointer,
@@ -79,7 +87,7 @@ const HELP = `antislop <command>
 
   --json works on direct, component, lint, look, stress, log and rules.`;
 
-const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages'];
+const FLAGS = ['mode', 'colours', 'material', 'tags', 'round', 'count', 'pin', 'board', 'content', 'css', 'out', 'parts', 'port', 'page', 'voice', 'ground', 'composition', 'move', 'motion', 'shape', 'make', 'hue', 'why', 'house', 'save', 'when', 'shot', 'plain', 'for', 'asked', 'as', 'from', 'said', 'pages', 'since', 'now', 'in'];
 const { values: o, positionals: [cmd, ...rest] } = parseArgs({
   allowPositionals: true, strict: false,
   options: Object.fromEntries(FLAGS.map((k) => [k, { type: 'string' }]).concat([['json', { type: 'boolean' }], ['briefs', { type: 'boolean' }], ['http', { type: 'boolean' }], ['mine', { type: 'boolean' }], ['no-outside', { type: 'boolean' }], ['help', { type: 'boolean', short: 'h' }]])),
@@ -91,20 +99,22 @@ const print = (x) => console.log(typeof x === 'string' ? x : JSON.stringify(x, n
 
 const pins = () => Object.fromEntries([...(o.colours ? [`colours=${o.colours}`] : []), ...csv(o.pin)].map((p) => { const [k, v] = p.split('='); return [k, ['hue', 'accent'].includes(k) ? Number(v) : v]; }));
 
+const studyText = (s) => { const t = tradesOf(s || '', 1)[0]; return t ? `In this trade everyone is held against ${t.sites.slice(0, 5).map((x) => x.n).join(', ')}. What to look at in each: antislop sites ${t.id}\n\n` : ''; };
 const commands = {
   async direct() {
     const b = readBrief(), said = rest.join(' '), subject = said || subjectOf(b), hueOf = (hex) => lch(hex).h;
     const r = direct({ subject, mode: o.mode ?? modeOf(b), material: o.material ? csv(o.material) : materialOf(b), wants: wantsOf(b, hueOf), tags: csv(o.tags), round: o.round && Number(o.round), count: o.count && Number(o.count), pins: pins(), house: o.house ?? designHere(), likes: worn(readLikes()) }, readLog(), readCalibration());
     if (o.css) { const d = r.directions[Number(o.css) - 1]; if (!d) throw new Error(`There is no direction ${o.css}.`); return print(tokensFile(d)); }
-    print(o.json ? r : (b ? `${briefText(b)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop ask\n\n') + researchBrief(readResearch()) + knownText(r.mode) + directText(r));
+    print(o.json ? r : (b ? `${briefText(b)}\n\n` : 'Nobody has asked yet what kind of website this is and which looks they love: antislop ask\n\n') + researchBrief(readResearch()) + knownText(r.mode) + studyText(subject) + directText(r));
     if (o.board) { mkdirSync(dirname(resolve(o.board)), { recursive: true }); writeFileSync(o.board, boardHtml(r, o.content ? JSON.parse(readFileSync(o.content, 'utf8')) : {})); console.error(`\nBoard: ${resolve(o.board)}`);
       if (o.shot) { const { findPlaywright } = await import('./lib/look.mjs'), b = await (await findPlaywright()).chromium.launch(); try { const p = await b.newPage({ viewport: { width: 1500, height: 1000 } }); await p.goto(pathToFileURL(resolve(o.board)).href, { waitUntil: 'networkidle' }); await p.waitForSelector('html[data-fitted]', { timeout: 6000 }).catch(() => {}); await p.screenshot({ path: o.shot, fullPage: true }); console.error(`Picture: ${resolve(o.shot)}`); } finally { await b.close(); } } }
   },
-  lint() {
+  async lint() {
     if (!rest.length) throw new Error('Name a file or folder to lint.');
     const config = readConfig(); const files = collect(rest, config.ignore); if (!files.length) throw new Error('No interface files found there (html, css, jsx, tsx, vue, svelte, astro, swift).');
-    const r = lintFiles(files, config);
-    print(o.json ? r : lintText(r, files.length));
+    let r = lintFiles(files, config); const { onlyNew, githubText, sarif } = await import('./lib/report.mjs');
+    if (o.since) r = onlyNew(r, o.since, config); if (o.as && !['github', 'sarif'].includes(o.as)) throw new Error('--as takes github or sarif.');
+    print(o.json ? r : o.as === 'sarif' ? sarif(r) : o.as === 'github' ? `${githubText(r)}\n${lintText(r, files.length)}` : `${o.since ? `Only what is new since ${o.since}.\n\n` : ''}${lintText(r, files.length)}`);
     process.exitCode = r.verdict.pass ? 0 : 1;
   },
   async look() {
@@ -122,6 +132,14 @@ const commands = {
     if (!rest[0]) throw new Error('Name the finished site: its address, such as http://localhost:3000, or its folder.');
     const { checkup, checkupText } = await import('./lib/checkup.mjs'), c = readConfig(), r = await checkup(rest[0], { out: o.out, pages: o.pages && Number(o.pages), mine: o.mine, outside: !o['no-outside'], allow: c.allow, limits: c.limit, log: (t) => o.json || console.error(t) });
     print(o.json ? r : checkupText(r)); process.exitCode = r.must ? 1 : 0;
+  },
+  tokens() {
+    if (rest.length < 2) throw new Error(`Say which form and which file: antislop tokens tailwind tokens.css\n${Object.entries(FORMS).map(([k, v]) => `  ${k.padEnd(9)} ${v}`).join('\n')}`);
+    const t = tokensAs(rest[0], readFileSync(rest[1], 'utf8')); if (o.out) { writeFileSync(o.out, t); print(`Wrote ${resolve(o.out)}`); } else print(t.trimEnd());
+  },
+  async compare() {
+    if (rest.length + (o.now ? 1 : 0) < 2) throw new Error('Name at least two pages: antislop compare a.html b.html --now old.html');
+    const { comparePage } = await import('./lib/compare.mjs'), at = resolve(o.out || '.antislop/compare.html'); mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, comparePage(rest, { now: o.now, from: dirname(at) })); print(`Wrote ${at}\nThe person opens it, looks, and pastes back what they chose.`);
   },
   house() { print(rest[0] ? (o.json ? house(rest[0]) : houseText(house(rest[0]))) : o.json ? HOUSES : `${HOUSES.map((h) => `${h.id.padEnd(10)} ${h.name}\n           ${h.says}`).join('\n')}\n\nOne in full: antislop house google. Any other site: antislop adopt https://…`); },
   async adopt() {
@@ -152,6 +170,10 @@ const commands = {
     if (existsSync(to)) return void print(`${to} is already here and was left alone. Give another name with --out, or merge this by hand:\n\n${text}`); writeFileSync(to, text); print(`Wrote ${to}. Its words are a start: add what only this project would say.`);
   },
   async match() { const r = await match(rest[0], rest[1]); print(o.json ? r : matchText(r)); if (r.strays.length) process.exitCode = 1; },
+  sites() {
+    if (!rest.length) return print(o.json ? world() : tradesList()); const q = rest.join(' '), first = trade(q), more = tradesOf(q, 4).filter((t) => t.id !== first.id), land = o.in?.toUpperCase();
+    print(o.json ? { ...first, sites: inOrder(first, land), near: more.map((t) => t.id) } : `${tradeText(first, { land })}${more.length ? `\n\nClose to it: ${more.map((t) => `${t.name} (${t.id})`).join(', ')}` : ''}`);
+  },
   use() { print(rest[0] ? (o.json ? use(rest.join(' ')) : useText(use(rest.join(' ')))) : o.json ? USES : usesList()); },
   hero() { const n = rest[0]; print(o.json ? (n && n !== 'new' ? hero(n) : HEROES) : !n ? heroesList() : n === 'new' ? makeText() : heroText(hero(n))); },
   buttons() { const n = rest[0]; print(n === 'sheet' ? sheet() : o.json ? (n ? make(n) : MAKES) : n ? buttonText(make(n)) : makesList()); },
@@ -175,9 +197,10 @@ const commands = {
     print(o.json ? { brief: readBrief(), missing: missing(readBrief()).map((q) => q.key) } : askQuestions(readBrief(), rest.join(' ')));
   },
   research() {
-    const kind = rest.length ? use(rest.join(' ')) : null;
+    const asked = rest.join(' '), kind = rest.length ? useOf(asked) || (tradesOf(asked, 1)[0] ? null : use(asked)) : null;
     const made = startResearch(readFileSync(new URL('../assets/research.md', import.meta.url), 'utf8')), r = readResearch();
-    print(o.json ? r : (kind ? `${useText(kind)}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
+    const brief = readBrief(), said = rest.join(' '), line = brief?.trade ? trade(brief.trade) : tradesOf(said || subjectOf(brief) || '', 1)[0];
+    print(o.json ? r : (kind ? `${useText(kind)}\n\n` : '') + (line ? `${tradeText(line, { short: true })}\nMore: antislop sites ${line.id}\n\n` : '') + (made ? `Started ${RESEARCH}. Fill it in.\n\n${researchText(null).split('\n\n').slice(1).join('\n\n')}` : researchText(r)) + (readLikes().length ? '' : `\n\n${askText(kind)}`));
   },
   lesson() {
     if (rest[0] === 'add') { addLesson(rest.slice(1).join(' '), { when: o.when, proof: o.why }); return print('Kept. It is shown before every deal in this project.'); }

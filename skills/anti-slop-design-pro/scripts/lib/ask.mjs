@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { USES, useOf } from './uses.mjs';
+import { tradesOf } from './world.mjs';
 
 export const BRIEF = '.antislop/brief.json';
 
@@ -29,6 +30,7 @@ const MODE = { dashboard: 'operate', table: 'operate', settings: 'operate', agen
 export const QUESTIONS = [
   { key: 'what', need: true, ask: 'What is it called, and what does it do, in one sentence?' },
   { key: 'kind', need: true, ask: 'What kind of website is it?', from: () => USES.filter((u) => !['listing', 'checkout', 'signup', 'table', 'settings', 'done', 'pricing'].includes(u.id)).map((u) => [u.id, u.name]).concat([['other', 'Something else']]) },
+  { key: 'trade', ask: 'What trade is it in? Then we can look at the best of that trade together.', eg: 'charting platform, quick commerce, farm shop' },
   { key: 'who', need: true, ask: 'Who comes to it, and what is the one thing they come to do?' },
   { key: 'love', need: true, ask: 'Which looks do you love? Up to three.', from: () => LOOKS.map((l) => [l.id, `${l.name}: ${l.say}`]).concat([['surprise', 'Surprise me']]) },
   { key: 'like', ask: 'One to three sites or apps you like, and what you like in each: colours, letters, shapes, movement, layout or feel?', eg: 'Apple for movement, YouTube for layout' },
@@ -40,7 +42,7 @@ export const QUESTIONS = [
   { key: 'have', ask: 'What do you already have?', from: () => Object.entries(HAVE) },
 ];
 const KEYS = QUESTIONS.map((q) => q.key), LISTS = ['love', 'have', 'pages', 'colours', 'hate', 'like'];
-const ALIAS = { site: 'kind', type: 'kind', name: 'what', about: 'what', for: 'who', users: 'who', looks: 'love', look: 'love', style: 'love', sites: 'like', likes: 'like', references: 'like', movement: 'motion', color: 'colours', colors: 'colours', colour: 'colours', never: 'hate', avoid: 'hate', page: 'pages', material: 'have', mode: 'theme' };
+const ALIAS = { industry: 'trade', business: 'trade', site: 'kind', type: 'kind', name: 'what', about: 'what', for: 'who', users: 'who', looks: 'love', look: 'love', style: 'love', sites: 'like', likes: 'like', references: 'like', movement: 'motion', color: 'colours', colors: 'colours', colour: 'colours', never: 'hate', avoid: 'hate', page: 'pages', material: 'have', mode: 'theme' };
 
 /** "glass; soft" → ids. Their own word for a look is understood when it is near one. */
 const lookIds = (l) => [...new Set(l.flatMap((w) => { const q = w.toLowerCase().trim(); if (/surprise|anything|you choose|no idea/.test(q)) return ['surprise']; const hit = LOOKS.find((x) => x.id === q || x.name.toLowerCase() === q) || LOOKS.find((x) => x.re.test(q)); return hit ? [hit.id] : []; }))].slice(0, 3);
@@ -61,6 +63,7 @@ export function tidy(raw) {
   const b = {}, notes = [];
   for (const [k, v] of Object.entries(raw)) { if (!KEYS.includes(k) || v === undefined || v === null || !String(v).trim()) continue; b[k] = LISTS.includes(k) ? [v].flat().flatMap((x) => String(x).split(/\s*[,;]\s*/)).map((x) => x.trim()).filter(Boolean) : String(v).trim(); }
   if (b.kind) { const u = USES.find((x) => x.id === b.kind.toLowerCase()) || useOf(b.kind) || USES.find((x) => x.name.toLowerCase().includes(b.kind.toLowerCase())); if (u) { if (u.id !== b.kind) b.kindSaid = b.kind; b.kind = u.id; } else { notes.push(`"${b.kind}" is not a kind this kit has notes on. It is kept as they said it.`); b.kindSaid = b.kind; b.kind = 'other'; } }
+  if (b.trade) { const t = tradesOf(b.trade, 1)[0]; if (t) { if (t.id !== b.trade) b.tradeSaid = b.trade; b.trade = t.id; } else { notes.push(`"${b.trade}" is not a trade in the list of sites. It is kept as they said it.`); b.tradeSaid = b.trade; delete b.trade; } }
   if (b.love) { const ids = lookIds(b.love), lost = b.love.filter((w) => !lookIds([w]).length); if (lost.length) { notes.push(`Not a look this kit knows: ${lost.join(', ')}. Kept in their words; ask what they mean by it, or for one site that has it.`); b.loveSaid = lost; } b.love = ids; }
   if (b.motion) { const m = near(MOVES_LIKED, b.motion) || (/no|none|little/.test(b.motion) ? 'still' : /much|lot|great|scroll/.test(b.motion) ? 'show' : null); if (m) b.motion = m; else { notes.push(`How much it moves was not clear from "${b.motion}".`); delete b.motion; } }
   if (b.theme) { const t = near(THEMES, b.theme); if (t) b.theme = t; else { notes.push(`Light, dark or both? "${b.theme}" does not say.`); delete b.theme; } }
@@ -92,12 +95,12 @@ const low = (s) => s[0].toLowerCase() + s.slice(1);
 /** A few lines above every deal. */
 export function briefText(b) {
   if (!b) return ''; const l = (b.love || []).map((id) => LOOKS.find((x) => x.id === id)).filter(Boolean), kind = USES.find((u) => u.id === b.kind)?.name || b.kindSaid;
-  return [`They told you (${BRIEF}); it wins over anything dealt below:`, b.what && `  what      ${b.what}`, kind && `  kind      ${kind}`, b.who && `  who       ${b.who}`,
+  return [`They told you (${BRIEF}); it wins over anything dealt below:`, b.what && `  what      ${b.what}`, kind && `  kind      ${kind}`, (b.trade || b.tradeSaid) && `  trade     ${b.tradeSaid || b.trade}${b.trade ? `. Its measure: ${tradesOf(b.trade, 1)[0]?.sites.slice(0, 4).map((s) => s.n).join(', ')} (antislop sites ${b.trade})` : ''}`, b.who && `  who       ${b.who}`,
     ...l.flatMap((x) => [`  they love ${x.name.toLowerCase()}. ${x.do}`, `            not this: ${x.lazy}`]), b.love?.includes('surprise') && '  they love to be surprised: take the direction furthest from the usual', b.loveSaid && `            and in their words: ${b.loveSaid.join(', ')}`,
     b.like && `  they like ${b.like.join('; ')}`, b.motion && `  movement  ${low(MOVES_LIKED[b.motion][0])}`, b.theme && `  theme     ${low(THEMES[b.theme])}`, b.colours && `  colours   ${b.colours.join(', ')}`, b.hate && `  never     ${b.hate.join(', ')}`, b.pages && `  pages     ${b.pages.join(', ')}`, b.have && `  they have ${b.have.map((h) => HAVE[h] || h).join(', ')}`].filter(Boolean).join('\n');
 }
 
-const guess = (about) => { const u = about && useOf(about); return u ? `It sounds like this is a ${u.name.toLowerCase()}. Say so in question 2 and let them correct you.\n${u.study.length ? `Offer for question 5: ${u.study.join(', ')}.\n` : ''}\n` : ''; };
+const guess = (about) => { const u = about && useOf(about), t = about && tradesOf(about, 1)[0]; if (t) return `${u ? `It sounds like a ${u.name.toLowerCase()}, ` : 'It sounds like it is '}in this trade: ${t.name.toLowerCase()}. Say so and let them correct you.\nOffer as sites they might like: ${t.sites.slice(0, 6).map((s) => s.n).join(', ')}. What to look at in each: antislop sites ${t.id}\n\n`; return u ? `It sounds like this is a ${u.name.toLowerCase()}. Say so in question 2 and let them correct you.\n${u.study.length ? `Offer for question 5: ${u.study.join(', ')}.\n` : ''}\n` : ''; };
 /** What to send them. One message, plain words, choices with letters. */
 export function askQuestions(b, about = '') {
   const left = QUESTIONS.filter((q) => !(b?.[q.key]?.length)), first = missing(b);

@@ -3,6 +3,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { HOUSES, house } from './houses.mjs';
+import { siteOf } from './world.mjs';
 import { VOICES } from './voices.mjs';
 
 export const PARTS = { colour: 'colours and their jobs', type: 'typefaces and sizes', shape: 'corners, lines and spacing', motion: 'how things move and answer', layout: 'how the first screen is arranged', feel: 'the mood, the voice, the nerve' };
@@ -27,6 +28,7 @@ export function doorOf(what) {
   if (/^(?:https?|file):/.test(what)) return what; if (existsSync(resolve(what))) return resolve(what);
   const q = what.toLowerCase().trim(), h = known(what), key = h?.id || q.replace(/^www\./, '').replace(/\.com$/, ''); if (DOORS[key]) return DOORS[key];
   if (/^[\w-]+(?:\.[\w-]+)+(?:\/\S*)?$/.test(q)) return `https://${q}`;
+  const s = siteOf(q); if (s) return s.u;
   throw new Error(`I do not know where to see "${what}". Give the address, or a picture of it.`);
 }
 

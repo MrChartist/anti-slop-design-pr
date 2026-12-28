@@ -17,7 +17,7 @@ picture: place-4.webp, or any wide landscape; it is mirrored so it never ends
 .c-window .glass::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(24 18 22/.62),rgb(24 18 22/.46) 34%,rgb(24 18 22/.1) 58%,#0000 70%)}
 /* The pane itself: a reflection of the lamp behind you, and the light on the rubber */
 .c-window .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,#0000 30%,rgb(255 255 255/.12) 38% 44%,#0000 45% 48%,rgb(255 255 255/.07) 49% 52%,#0000 53%);box-shadow:inset 0 3px 10px rgb(0 0 0/.6),inset 0 -1px 1px rgb(255 255 255/.4),inset 0 0 60px rgb(0 0 0/.34)}
-.c-window .words{position:absolute;inset:0;display:grid;justify-items:center;align-content:start;padding:clamp(54px,9cqi,120px) 24px 0;text-align:center}
+.c-window .words{background:radial-gradient(46% 40% at 50% 38%,rgb(10 16 22/.62),rgb(10 16 22/.4) 52%,transparent);position:absolute;inset:0;display:grid;justify-items:center;align-content:start;padding:clamp(54px,9cqi,120px) 24px 0;text-align:center}
 .c-window h1{margin:0;font:var(--display-weight) clamp(2.9rem,8.4cqi,7.4rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:11ch}
 .c-window p{margin:18px 0 0;max-width:38ch;font-size:var(--text-3);line-height:1.4;text-wrap:balance}
 .c-window .blind{position:absolute;inset:0 0 auto;height:100%;transform:translateY(calc(-100% + 34px + (100% - 34px)*var(--b)));background:repeating-linear-gradient(90deg,rgb(0 0 0/.12) 0 2px,rgb(255 255 255/.05) 3px 9px,#0000 10px 15px),linear-gradient(#c79a5b,#b48547);box-shadow:0 10px 24px rgb(0 0 0/.5);will-change:transform}

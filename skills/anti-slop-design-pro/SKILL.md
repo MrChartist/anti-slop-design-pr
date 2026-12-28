@@ -54,13 +54,14 @@ antislop ask --out ask.html                   the same as a page: one small scre
 antislop ask save "kind: local; who: …; love: glass, soft; motion: small; theme: light; colours: …; hate: …; pages: …; have: …"
 ```
 
-Show the page when you can; people know what they love when they see it, and rarely have the word for it. Leave out what the project or their message already says, and tell them what you took from it. `direct` then deals only inside what they love, never in what they hate, and `checkup` holds the finished site against it. What they love wins over your taste: make that look superbly, and avoid its lazy version, which `ask` names. Answered once, never asked again. Nobody there? Answer from what you know, mark it `(assumed)`, and say so at the end. A fix or one more page needs no questions.
+Show the page when you can; people know what they love when they see it, and rarely have the word for it. It asks for the trade too, and offers the best known sites of that trade to tap. Leave out what the project or their message already says, and tell them what you took from it. `direct` then deals only inside what they love, never in what they hate, and `checkup` holds the finished site against it. What they love wins over your taste: make that look superbly, and avoid its lazy version, which `ask` names. Answered once, never asked again. Nobody there? Answer from what you know, mark it `(assumed)`, and say so at the end. A fix or one more page needs no questions.
 
 ## 1. Research, then material
 
 **No design before you know who it is for, what they come to do, and what good looks like to the person asking.** This holds in every project.
 
 ```
+antislop sites "charting platform"  who to study in this trade (330 of them, the world and India), and what to look at in each
 antislop research booking        starts .antislop/research.md, or shows what an earlier page found, with what this kind of page needs
 antislop hero                                       first screens worth making; `hero new`: the steps to one nobody has
 antislop pictures "lighthouse"                       real pictures, free to use; then take, and cut
@@ -69,7 +70,7 @@ antislop like youtube --for "colour, layout"        photographs a reference and 
 
 1. *Users and uses.* From their answers, the project, its data and reviews. The most frequent use of the most important user is what the design serves.
 2. *References.* Each site they named goes into `antislop like`, with **which part** they like: colour, type, shape, motion, layout or feel. None in mind? Offer three from `antislop use <kind>`, and one from outside their trade. No one to ask? Choose them yourself and say which.
-3. *Look at five real ones* for the same use, references included. Open the pictures. What do all of them do? People expect that, so keep it. What does only the best do? What look do they share? Leave that.
+3. *Look at five real ones* for the same use, references included. `antislop sites` names them: the two everybody is held against, one from their own country, one small one with outstanding design. Still true? Search, if their trade moves fast. Open the pictures. What do all of them do? People expect that, so keep it. What does only the best do? What look do they share? Leave that.
 4. *So we will:* three to five decisions that follow.
 
 Every line says where it came from: a link, who told you, or `(assumed)`. Nothing invented. Match the effort: none for a fix, minutes for one more page in a known product, properly for anything new. A cheaper model or sub-agent can gather; you decide. No web? Say so at the end.
@@ -102,7 +103,7 @@ Colours: as many as the subject needs. Several kinds of thing want several; one 
 
 **References in the design.** `direct` uses them by itself: colours from one, motion from another. One leads, the others lend a part each. Take the idea behind the page (how it arranges, answers, stays quiet), never the logo, name, words, pictures or a page that could be mistaken for theirs. For Apple, iOS, macOS, Google, Microsoft, IBM, GitHub, Atlassian and Adobe, `antislop house apple` also gives the lazy copy everyone makes and what to do instead.
 
-If the person is there and the stakes are high, draw the choices (`--board board.html --shot board.png`) and let them pick. Otherwise choose, say why in a sentence, and build.
+If the person is there and the stakes are high, draw the choices (`--board board.html --shot board.png`) and let them pick. Already built two or three? `antislop compare a.html b.html --now old.html` puts them side by side, live, with what they have today. Otherwise choose, say why in a sentence, and build.
 
 ## 3. Build
 
@@ -110,7 +111,7 @@ If the person is there and the stakes are high, draw the choices (`--board board
 - **The picture is the idea.** Real photograph, real product, real data, or a drawing of the specific thing. No photograph? `antislop pictures` finds real ones that are free to use: look at twenty, choose with your eyes, `take` one, `cut` it out so words can pass behind. Real before drawn, always; no gradient, blob or drawn scene in place of a thing that exists. For software, show what it makes, large, with believable content. Label examples as examples.
 - **Form follows content.** A price list is a list, a comparison is a table, a place is a map. Result before process, thing before price.
 - **Invent the picture, not the control.** Choosing a day, paying, sorting, reading a table: the form people already know, with labels readable. `antislop component` lists working navbars, buttons, forms, tables, sheets and more with states, keyboard and motion done, in your tokens. Keep the behaviour, change the sample content, and fit them to your page rather than your page to them.
-- **Tokens.** `direct … --css <n>` prints them. No loose colours, sizes or spaces.
+- **Tokens.** `direct … --css <n>` prints them; `antislop tokens tailwind|shadcn|dtcg tokens.css` says the same to other tools. No loose colours, sizes or spaces. React, Vue, Svelte, React Native, Flutter: `references/frameworks.md`.
 - **Words are material.** Read `references/copy.md` before writing a headline.
 - **Motion is an answer**: did it hear me, where did this come from, what changed. Otherwise leave it still. `references/motion.md`.
 - **Compose the phone separately**, and build every state people will meet: hover, focus, pressed, loading, empty, error, long text, one item, a thousand.
@@ -142,6 +143,8 @@ antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
    Fix them all. Then do it again; the second pass finds as many.
 
 **Then the numbers.** Fix all of the floor and everything under *Unfinished*. The rest is two meters, *default* and *costume*; one tell proves nothing, but 7 on either or 10 together means the page has drifted into a look. Do not fix a tell by swapping it for its opposite: ask what it was for, and usually delete it. If it is right for this subject, say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`.
+
+**Then someone who did not make it.** You know what the page means, so you cannot see what it says. If you can start a sub-agent, give it the pictures and the brief and nothing of your reasoning, with the words in `references/critique.md`. Fix what a stranger did not understand and what looked unfinished. Keep what they said was better than expected.
 
 `antislop stress page.html` tries 320 to 1920px, long words and text at 200%. No browser? Run `lint`, say that nothing was seen rendered, and do not claim it looks good.
 
@@ -189,6 +192,8 @@ What you chose and the one reason, what the checkup tried and what it showed (pa
 - `references/ux.md` flows, errors, waiting, undo, choices, trust
 - `references/copy.md` headlines, buttons, proof, what gives generated copy away
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces
+- `references/charts.md` which form for which question, how to draw it, when people touch it
+- `references/frameworks.md` the parts and tokens in React, Next, Vue, Svelte, Astro, React Native, Flutter
 - `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`). Working SwiftUI for 106 native parts is in the repository under `ios/Apps/Parts`: look there before drawing one from nothing
 - `references/houses.md` nine company systems and their lazy copies
 - `references/critique.md` judging a page that already passes

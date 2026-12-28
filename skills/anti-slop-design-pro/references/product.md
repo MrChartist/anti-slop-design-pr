@@ -19,7 +19,7 @@ Ask what decision this screen serves, then put the thing that changes the decisi
 - A row of equal number cards means nobody ranked them. Rank them.
 - Every number needs its companion: a limit, yesterday, a target. Alone it is trivia.
 - Prefer one good table to six cards. Left-align words, right-align figures, header in the same alignment, row height by density (32 to 36px tight, 44 to 52px relaxed), sticky header and first column when it scrolls. Hover may add actions; it must not be the only way to reach them.
-- Charts: title states the finding, label lines directly, axis from zero for bars, one highlight colour against grey.
+- Charts: title states the finding, label lines directly, axis from zero for bars, one highlight colour against grey. All of it: `references/charts.md`.
 - Colour is for state. If everything is coloured, nothing is wrong.
 
 ## Forms

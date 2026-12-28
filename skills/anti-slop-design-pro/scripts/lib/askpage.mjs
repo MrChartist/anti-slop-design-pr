@@ -1,6 +1,7 @@
 // The questions as a page: the same small screen drawn in every look, to click on. It gives back one line of text; nothing is sent anywhere.
 import { existsSync, readFileSync } from 'node:fs';
 import { LOOKS, MOVES_LIKED } from './ask.mjs';
+import { trades } from './world.mjs';
 import { USES } from './uses.mjs';
 
 // Beside this file in the skill; one level elsewhere in the bundled server.
@@ -32,7 +33,7 @@ export function askPage(brief) {
     KINDS: SITES.map((id) => chip('radio', 'kind', id, USES.find((u) => u.id === id).name)).join('') + chip('radio', 'kind', 'other', 'Something else'),
     LOOKS: [...LOOKS, { id: 'surprise', name: 'Surprise me', say: 'show me something I would not have thought of' }].map((l) => card('checkbox', 'love', l.id, `frame ${draw[l.id][0]}`, draw[l.id][1], l.name, cap(l.say))).join(''),
     MOTION: Object.entries(MOVES_LIKED).map(([k, [n]], i) => card('radio', 'motion', k, `demo m${i + 1}`, '<i></i><i></i><i></i>', n)).join(''),
-    THEMES: [['light', 'a', 'Light'], ['dark', 'b', 'Dark'], ['both', 'c', 'Both, following the device']].map(([v, c, n]) => card('radio', 'theme', v, `th ${c}`, '', n)).join(''), LOVED: dots('colours'), HATED: dots('hate', true),
+    THEMES: [['light', 'a', 'Light'], ['dark', 'b', 'Dark'], ['both', 'c', 'Both, following the device']].map(([v, c, n]) => card('radio', 'theme', v, `th ${c}`, '', n)).join(''), WORLD: JSON.stringify(trades().map((t) => [t.name, t.words, t.sites.slice(0, 8).map((s) => s.n)])).replace(/</g, '\\u003c'), TRADES: trades().map((t) => `<option>${t.name.replace(/&/g, '&amp;')}</option>`).join(''), LOVED: dots('colours'), HATED: dots('hate', true),
     SITES: [1, 2, 3].map((n) => `<div class="site"><input type="text" aria-label="Site or app ${n}" placeholder="${['Apple', 'A site from your own trade', 'Something quite different'][n - 1]}"><div class="chips">${['colour', 'type', 'shape', 'motion', 'layout', 'feel'].map((p, i) => chip('checkbox', `site${n}`, p, ['Colours', 'Letters', 'Shapes', 'Movement', 'Layout', 'The feel'][i])).join('')}</div></div>`).join(''),
     HAVE: [['photos', 'Photographs'], ['product', 'The product, or screens of it'], ['words', 'The text'], ['data', 'Prices, times, numbers'], ['logo', 'A logo'], ['video', 'Video']].map(([v, n]) => chip('checkbox', 'have', v, n)).join(''), HAD: JSON.stringify(brief || {}).replace(/</g, '\\u003c') };
   return readFileSync(at('ask.html'), 'utf8').replace(/\/\*([A-Z]+)\*\//g, (m, k) => put[k] ?? m);

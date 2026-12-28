@@ -33,6 +33,6 @@ for (const s of document.querySelectorAll('.c-cut')) {
   const seat = s.querySelector('.seat'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let a = 0, v = 0, raf = 0, last;
   const step = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { const h = Math.min(.004, dt); v += (-96 * a - 3.4 * v) * h; a += v * h; } if (Math.abs(a) < .02 && Math.abs(v) < .2) a = v = 0; s.style.setProperty('--a', a.toFixed(3)); s.style.setProperty('--k', (Math.abs(a) * 2.2).toFixed(2)); raf = a || v ? requestAnimationFrame(step) : 0; };
   /* Pushed on the right it tips left, and the other way round; a second push adds to the first */
-  seat.addEventListener('click', (e) => { if (calm.matches) return; const r = seat.getBoundingClientRect(), side = e.detail ? (e.clientX - r.left) / r.width - .5 : .4; v += (side > 0 ? -1 : 1) * (40 + Math.abs(side) * 50); v = Math.max(-110, Math.min(110, v)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } });
+  seat.addEventListener('click', (e) => { if (calm.matches) { s.style.setProperty('--a', a = a ? 0 : -4); return; } /* no swing: it leans, and a second press sets it straight */ const r = seat.getBoundingClientRect(), side = e.detail ? (e.clientX - r.left) / r.width - .5 : .4; v += (side > 0 ? -1 : 1) * (40 + Math.abs(side) * 50); v = Math.max(-110, Math.min(110, v)); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } });
 }
 </script>

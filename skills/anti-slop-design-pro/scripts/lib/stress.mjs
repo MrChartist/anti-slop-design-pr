@@ -34,7 +34,9 @@ function breakage() {
   if (cut.length) out.push(`${cut.length} text cut off: ${cut.slice(0, 3).map(name).join('; ')}`);
   const spill = leaf.filter((e) => /^(?:BUTTON|A|TD|TH|LABEL)$/.test(e.tagName) && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).overflowX === 'visible' && e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0);
   if (spill.length) out.push(`${spill.length} text spills out of its box: ${spill.slice(0, 3).map(name).join('; ')}`);
-  const rects = leaf.slice(0, 900).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, b)]); })).filter(([, r]) => r.width > 4 && r.height > 4);
+  // Large letters sit in a much taller box than their ink. Two boxes may overlap by a line while the words are far apart, so measure the ink.
+  const pen = document.createElement('canvas').getContext('2d'), ink = (e, n, b) => { const c = getComputedStyle(e), z = parseFloat(c.fontSize); if (z < 30) return b; pen.font = `${c.fontStyle} ${c.fontWeight} ${z}px ${c.fontFamily}`; const m = pen.measureText(c.textTransform === 'uppercase' ? n.data.toUpperCase() : n.data), up = Math.max(0, m.fontBoundingBoxAscent - m.actualBoundingBoxAscent), down = Math.max(0, m.fontBoundingBoxDescent - m.actualBoundingBoxDescent); return up + down < b.height * 0.8 ? { left: b.left, right: b.right, top: b.top + up, bottom: b.bottom - down } : b; };
+  const rects = leaf.slice(0, 900).flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()].slice(0, 3).map((b) => [e, seen(e, ink(e, n, b))]); })).filter(([, r]) => r.width > 4 && r.height > 4);
   const over = [];
   for (let i = 0; i < rects.length && over.length < 6; i++) for (let j = i + 1; j < rects.length; j++) {
     const [a, p] = rects[i], [b, q] = rects[j]; if (a === b || a.contains(b) || b.contains(a)) continue;

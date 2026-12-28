@@ -6,7 +6,8 @@ const LEVELS = [['main', 'Take ₹350', 'Taking…'], ['second', 'Text Asha', 'S
 /** Every level in every state, in the tokens of the page it is put on. The buttons are the real ones: their styles come from the part itself. */
 export function sheet() {
   const css = component('buttons').html.match(/<style>([\s\S]*?)\/\* The situation \*\//)[1].trim();
-  const cell = ([level, word, busy], [name, s]) => `<td><button class="c-btn ${level}${/^is-/.test(s) ? ` ${s}` : ''}" type="button"${s === 'busy' ? ' aria-busy="true"' : s === 'off' ? ' aria-disabled="true"' : ''}><span class="face">${s === 'busy' ? busy : word}</span></button></td>`;
+  // Only the first column is alive; the others are pictures of a state, so nobody should land on them.
+  const cell = ([level, word, busy], [name, s]) => `<td${s ? ' inert' : ''}><button class="c-btn ${level}${/^is-/.test(s) ? ` ${s}` : ''}" type="button"${s === 'busy' ? ' aria-busy="true"' : s === 'off' ? ' aria-disabled="true"' : ''}><span class="face">${s === 'busy' ? busy : word}</span></button></td>`;
   return `<style>
 ${css}
 .c-states{overflow-x:auto;padding:4px 4px 12px}

@@ -154,7 +154,7 @@ $('#lore').append(...HOUSES.map((h) => { const b = el('button', { type: 'button'
 
 /* ---- parts wake as you come near */
 // A part is text until then. Its box already has a place on the page, so nothing jumps when it wakes.
-const carried = JSON.parse($('#carried').textContent), wake = new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) { wake.unobserve(x.target); const t = $('script[type="text/x-part"]', x.target); if (t) t.replaceWith(document.createRange().createContextualFragment(t.textContent.replaceAll('<\\', '<').replace(/carried:[\w-]+\.webp/g, (m) => carried[m]))); } }, { rootMargin: '1400px 0px' });
+const carried = JSON.parse($('#carried').textContent), wake = new IntersectionObserver((l) => { for (const x of l) if (x.isIntersecting) { wake.unobserve(x.target); const t = $('script[type="text/x-part"]', x.target); if (t) t.replaceWith(document.createRange().createContextualFragment(t.textContent.replaceAll('<~', '<').replace(/carried:[\w-]+\.webp/g, (m) => carried[m]))); } }, { rootMargin: '1400px 0px' });
 $$('.g-part').forEach((p) => wake.observe(p));
 
 /* ---- where am I */

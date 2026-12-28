@@ -23,7 +23,26 @@ Most advice pushes you from one into the next. This kit starts somewhere else: w
 
 **[ios/](ios/README.md)** has twelve iPhone apps and 106 native parts in SwiftUI, to open in Xcode or copy from.
 
+## How a website is made with it
+
+1. **It asks you.** What kind of site, which trade, who comes, and which looks you love: glass, soft touch, calm, loud, magazine, cinema. There is a page with every look drawn, to click on.
+2. **It shows you who to study.** 330 trades, each with the sites everybody in it is held against, in the world and in India, and what to look at in each: TradingView, Groww and Robinhood for charts and brokers, Instamart and Blinkit for ten-minute groceries, Apple and Samsung for phones.
+3. **It designs from your answers**, never in what you said you hate.
+4. **It checks the finished site.** Every page and every component, really used at desktop and phone size, with a picture of each fault.
+
 ## Try it
+
+```bash
+npx github:MrChartist/anti-slop-design-pr ask --out ask.html
+```
+
+```bash
+npx github:MrChartist/anti-slop-design-pr sites "charting platform"
+```
+
+```bash
+npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000
+```
 
 ```bash
 npx github:MrChartist/anti-slop-design-pr direct "A bicycle workshop in Pune where people book a repair slot" --material data,words --board board.html
@@ -47,6 +66,12 @@ claude plugin marketplace add MrChartist/anti-slop-design-pr
 claude plugin install anti-slop-design-pro@anti-slop
 ```
 
+**Any agent that reads skills** (Codex, Cursor, Gemini CLI, Copilot and others), through the open skills installer:
+
+```bash
+npx skills add MrChartist/anti-slop-design-pr
+```
+
 **Inside a project**, for any agent that reads `AGENTS.md`, skills or Cursor rules. Your existing `AGENTS.md` is kept and added to:
 
 ```bash
@@ -67,12 +92,14 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 
 | Step | Command | MCP tool | |
 |---|---|---|---|
+| Ask | `ask`, `ask --out ask.html` | `antislop_ask` | What kind of website, which trade, who comes, which looks they love, how much it moves. Asked once; `direct` deals only inside the answers and `checkup` holds the site to them |
+| Who to study | `sites "quick commerce"` | `antislop_sites` | 330 trades in every section of the UN’s list of industries. For each: six to nine sites and what to look at, what everybody does, what only the best do, the visitor’s first questions |
 | Research | `research` | in the workflow | A rule in every project that uses the kit: who uses this, for what, and what five real examples do, each line with its source, before any design. Kept in one file, so later pages start from it |
 | Keep what works | `keep page.html`, then `kept page.html --asked "#pricing"` | `antislop_keep` | Remembers a working page and what each button does. After the edit: what broke, and what changed that nobody asked for |
 | DESIGN.md | `design-md page.html` | `direct` reads it | The open format other tools use. One in your project settles the look; from any page, writes one so the next page matches. `match new.html` (`antislop_match`) lists what strayed |
 | Uses | `use booking` | `antislop_use` | Twenty kinds of page: the visitor's questions, what the first screen owes them, three good ways, what goes wrong, with sources |
 | References | `like youtube --for "colour, layout"` | `antislop_like` | Name Apple, Google, YouTube, any address or a picture, and which part you like. Several can each lend one: colours from one, motion from another |
-| Direct | `direct` | `antislop_direct` | Deals three directions far apart: 36 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
+| Direct | `direct` | `antislop_direct` | Deals three directions far apart: 37 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
 | Draw | `direct --board` | `antislop_board` | Draws them as real first screens with your words |
 | Company style | `house`, `adopt` | `antislop_house`, `antislop_adopt` | Nine company systems with colours, type, corners, motion, the lazy copy of each and what to do instead. `adopt` reads the theme of any other site. The grammar only, never logos, names or proprietary fonts |
 | First screens | `hero`, `hero new` | `antislop_hero` | Fourteen ideas that are not a centred headline with two buttons: why each works, what it needs, how it fails. Eleven are built and working, from real photographs, museum objects and one planet. `hero new` is the way to make one nobody has |
@@ -80,8 +107,11 @@ npx github:MrChartist/anti-slop-design-pr init --parts skill,agents,cursor,ci,co
 | Parts | `component` | `antislop_component` | 1006 working parts, from navbars and buttons to clocks and tables, together covering all 387 things on our list of what a website can need: [docs/COMPONENTS.md](docs/COMPONENTS.md). One file each, no dependencies, all states, keyboard and reduced motion, dressed by your tokens |
 | Look | `look` | `antislop_look` | Opens the page on desktop and phone, measures what is painted, names unfinished work (colliding lines, jammed text, cut-off controls), returns pictures |
 | Stress | `stress` | `antislop_stress` | 320 to 1920px, long words, text at 200% |
-| Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro, SwiftUI |
-| Learn | `rules` | `antislop_rules`, `antislop_guide` | 87 rules with why, fix, and when each is fine. Chapters on craft, motion, UX, copy, product and AI interfaces, Apple platforms, critique |
+| Full checkup | `checkup` | `antislop_checkup` | When the site is finished: points at, tabs to, presses and fills in every component of every page, follows the links, and writes a report with a picture of each fault, worst first |
+| Compare | `compare a.html b.html --now old.html` | | Two to five versions side by side, live, desktop and phone, to choose from |
+| Tokens | `tokens tailwind tokens.css` | | The same tokens for Tailwind 4, shadcn/ui, or as W3C design tokens for Figma plugins and Style Dictionary |
+| Lint | `lint` | `antislop_lint` | Reads source when there is no browser. HTML, CSS, JSX, TSX, Vue, Svelte, Astro, SwiftUI. `--since origin/main` reports only what a change added; `--as github` puts it beside the code, `--as sarif` in the security tab |
+| Learn | `rules` | `antislop_rules`, `antislop_guide` | 87 rules with why, fix, and when each is fine. Chapters on craft, motion, UX, copy, charts, product and AI interfaces, Apple platforms, React to Flutter, critique |
 | Remember | `log` | `antislop_log` | Your next page is not dealt what the last one used |
 | Improve | `calibrate`, `lesson` | prompt `improve` | Measures what your current model does by habit and steers away from that |
 

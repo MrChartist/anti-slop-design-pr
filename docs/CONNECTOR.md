@@ -1,6 +1,6 @@
 # Hosting the connector
 
-A connector is the MCP server at a public https address. The hosted form offers `antislop_direct`, `antislop_board`, `antislop_house`, `antislop_component`, `antislop_lint`, `antislop_rules` and `antislop_guide`. It cannot open pages or read files: those tools exist only in the local server, so there is nothing on the host to expose.
+A connector is the MCP server at a public https address. The hosted form offers `antislop_ask`, `antislop_sites`, `antislop_use`, `antislop_direct`, `antislop_board`, `antislop_hero`, `antislop_buttons`, `antislop_house`, `antislop_component`, `antislop_lint`, `antislop_rules` and `antislop_guide`. It cannot open pages or read files: those tools exist only in the local server, so there is nothing on the host to expose.
 
 ## Vercel
 

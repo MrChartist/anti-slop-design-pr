@@ -36,7 +36,16 @@ If it is loud and tiring, do the reverse: keep the loudest element, quiet its ne
 
 ## If a second reader is available
 
-Give them the screenshots and the brief, never your reasoning, and ask what is weakest. A reader who has heard the argument agrees with it. If you judge alone, say so when you report.
+A sub-agent, another model or a person. Give them the screenshots, the address and the brief, never your reasoning: a reader who has heard the argument agrees with it. Say nothing about what you are proud of or unsure of. Word for word:
+
+> You are seeing this page for the first time. Here is what was asked for, here are the pictures (first screen and whole page, desktop and phone) and here is the address. Open every picture, then use the page.
+> 1. From the first screen alone: what is this, who is it for, what do I do, what does it cost? Write what you do not know.
+> 2. The five things that make it look unfinished, each with where it is.
+> 3. What have you seen before on other pages like this?
+> 4. One thing that is better than you would expect. It must survive the repairs.
+> 5. Would you put it live for a paying client today? If not, what is the one reason?
+
+Take 1 and 2 as faults, not opinions, and fix them. For 3 decide yourself. Then look again with your own eyes: repairs made to please a reader flatten a page. One round; a second only if the answer to 5 was no. If you judge alone, say so when you report.
 
 ## Stop
 
