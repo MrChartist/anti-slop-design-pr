@@ -1,0 +1,58 @@
+<!--
+id: ctl-seg-water
+title: A drop of water that runs to what you choose
+use: two to five choices that lie on one line: dry to soaked, slow to fast, near to far
+not: choices with long names, or more than five
+motion: the front of the drop goes first and pulls the rest after it, about 500ms; drag it and it follows; water gathers on the leaves
+keys: ordinary radio buttons: arrows move the drop
+picture: pleated green leaves close up; the drops on them are drawn
+-->
+<style>
+.c-ctl-seg-water{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-seg-water .in{position:relative;height:27rem}
+.c-ctl-seg-water .in>img,.c-ctl-seg-water .beads{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-ctl-seg-water .in>img{filter:brightness(calc(.98 - var(--wet)*.2)) saturate(calc(.86 + var(--wet)*.4)) contrast(calc(1 + var(--wet)*.12));transition:filter .5s}
+.c-ctl-seg-water .in::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(rgb(0 0 0/.56),#0000 46% 60%,rgb(0 0 0/.4));pointer-events:none}
+/* A drop on a leaf: dark where the light goes in, bright where it comes out, one spark. */
+.c-ctl-seg-water .beads i{position:absolute;width:var(--s);height:var(--s);translate:-50% -50%;border-radius:50% 50% 48% 52%/56% 54% 46% 44%;background:radial-gradient(26% 20% at 34% 24%,#fff 40%,#0000),radial-gradient(70% 46% at 56% 92%,rgb(255 255 255/.62),#0000),linear-gradient(rgb(0 0 0/.34),rgb(255 255 255/.12));box-shadow:0 2px 3px rgb(0 0 0/.5),inset 0 1px 2px rgb(0 0 0/.36),inset 0 -1px 1px rgb(255 255 255/.5);scale:0;transition:scale .4s var(--ease-out) var(--d)}
+.c-ctl-seg-water .beads i.on{scale:1 1.08;transition:scale .5s var(--spring) var(--d)}
+.c-ctl-seg-water .say{position:absolute;z-index:2;left:clamp(22px,4cqi,44px);right:22px;top:clamp(20px,3.4cqi,36px)}
+.c-ctl-seg-water h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-seg-water p{margin:10px 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-ctl-seg-water .tray{position:absolute;z-index:2;box-sizing:border-box;left:50%;bottom:clamp(20px,4cqi,44px);display:grid;grid-template-columns:repeat(4,1fr);width:min(46rem,100% - 2*clamp(14px,4cqi,44px));height:clamp(76px,10cqi,100px);margin:0;padding:0;border:0;translate:-50% 0;border-radius:99px;background:linear-gradient(rgb(0 0 0/.26),rgb(255 255 255/.12));box-shadow:inset 0 3px 7px rgb(0 0 0/.5),inset 0 0 0 1px rgb(255 255 255/.26),inset 0 -2px 1px rgb(255 255 255/.5),0 1px 0 rgb(255 255 255/.3),0 18px 34px -8px rgb(0 0 0/.6);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-seg-water .tray::before{content:"";position:absolute;inset:0;border-radius:inherit;-webkit-backdrop-filter:blur(10px) brightness(.66) saturate(1.3);backdrop-filter:blur(10px) brightness(.66) saturate(1.3);z-index:-1}
+.c-ctl-seg-water .tray:has(:focus-visible){outline:3px solid #fff;outline-offset:5px}
+/* The drop holds its own copy of the leaves, larger and brighter, as water does. */
+.c-ctl-seg-water .lens{position:absolute;inset:0;pointer-events:none}
+.c-ctl-seg-water .lens img{position:absolute;inset:-30% 0;width:100%;height:160%;object-fit:cover;object-position:60% 34%;filter:brightness(.8) saturate(1.35) contrast(1.05)}
+.c-ctl-seg-water svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-ctl-seg-water label{position:relative;z-index:1;display:grid;place-items:center;font-weight:650;font-size:clamp(1rem,2cqi,1.25rem);letter-spacing:-.01em;text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 10px rgb(0 0 0/.4);cursor:pointer}
+.c-ctl-seg-water label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+@media (forced-colors:active){.c-ctl-seg-water label:has(:checked){outline:3px solid Highlight;outline-offset:-6px;border-radius:99px}}
+@media (prefers-reduced-motion:reduce){.c-ctl-seg-water *{transition:none!important}}
+</style>
+<section class="c-ctl-seg-water" aria-labelledby="ctl-seg-water-h"><div class="in">
+  <img src="pictures/green-2.webp" alt="Long pleated green leaves, close up"><div class="beads" aria-hidden="true"></div>
+  <div class="say"><h2 id="ctl-seg-water-h">Glasshouse two</h2><p role="status"></p></div>
+  <fieldset class="tray" aria-label="How much water tonight"><div class="lens"><img src="pictures/green-2.webp" alt=""></div><svg aria-hidden="true"><defs><linearGradient id="ctl-seg-water-g" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient><filter id="ctl-seg-water-b" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs><path class="p" fill="url(#ctl-seg-water-g)"/><path class="p" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><path class="hi" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-opacity=".9" filter="url(#ctl-seg-water-b)"/><path class="hi" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <label><input type="radio" name="ctl-seg-water" value="0">Dry</label><label><input type="radio" name="ctl-seg-water" value="1">Mist</label><label><input type="radio" name="ctl-seg-water" value="2" checked>Shower</label><label><input type="radio" name="ctl-seg-water" value="3">Soak</label></fieldset>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), SAY = ['No water tonight.', 'One minute of mist at eight.', 'Six minutes from above at eight.', 'Twenty minutes from above at eight.'], WET = [0, .34, .7, 1], f = (n) => n.toFixed(1);
+for (const s of document.querySelectorAll('.c-ctl-seg-water')) {
+  const $ = (q) => s.querySelector(q), tray = $('.tray'), keys = [...s.querySelectorAll('.tray input')], N = keys.length, beads = $('.beads'), lens = $('.lens'); let M = 9, W = 1, H = 1, a = 0, b = 1, va = 0, vb = 0, at = keys.findIndex((k) => k.checked), held = null, raf = 0, last = 0, ate = false;
+  // a and b are the two ends of the water. The end that leads is quick, the other is held back by the glass.
+  beads.innerHTML = Array.from({ length: 96 }, (_, i) => { const r = (k) => { const x = Math.sin((i + 1) * k) * 43758.545; return x - Math.floor(x); }, n = i < 34 ? 1 : i < 68 ? 2 : 3; return `<i data-n="${n}" style="left:${f(r(12.989) * 100)}%;top:${f(8 + r(78.233) * 90)}%;--s:${f(n === 1 ? 5 + r(3.7) * 6 : n === 2 ? 9 + r(3.7) * 14 : 14 + r(3.7) ** 2 * 30)}px;--d:${f(r(5.1) * .5)}s"></i>`; }).join('');
+  const ends = (i) => [i * W / N + M, (i + 1) * W / N - M], path = () => { const w = b - a, rest = W / N - 2 * M, st = clip((w - rest) / rest, 0, 1.6), h = (H - 2 * M) * (1 - st * .16), y = H / 2 - h / 2, z = H / 2 + h / 2, r = Math.min(h / 2, w / 2), pin = h * .17 * Math.min(1, st), m = (a + b) / 2; return [`M${f(a + r)} ${f(y)}C${f(m - w * .16)} ${f(y)} ${f(m - w * .12)} ${f(y + pin)} ${f(m)} ${f(y + pin)}S${f(m + w * .16)} ${f(y)} ${f(b - r)} ${f(y)}C${f(b - r * .3)} ${f(y)} ${f(b)} ${f(y + r * .55)} ${f(b)} ${f(H / 2)}S${f(b - r * .3)} ${f(z)} ${f(b - r)} ${f(z)}C${f(m + w * .16)} ${f(z)} ${f(m + w * .12)} ${f(z - pin)} ${f(m)} ${f(z - pin)}S${f(m - w * .16)} ${f(z)} ${f(a + r)} ${f(z)}C${f(a + r * .3)} ${f(z)} ${f(a)} ${f(z - r * .55)} ${f(a)} ${f(H / 2)}S${f(a + r * .3)} ${f(y)} ${f(a + r)} ${f(y)}z`, `M${f(a + r * .52)} ${f(y + r * .44)}Q${f(a + r * .72)} ${f(y + 9)} ${f(a + r * 1.15)} ${f(y + 8)}`]; };
+  const draw = () => { const [p, hi] = path(); lens.style.clipPath = `path("${p}")`; s.querySelectorAll('.p').forEach((e) => e.setAttribute('d', p)); s.querySelectorAll('.hi').forEach((e) => e.setAttribute('d', hi)); };
+  const goal = () => held?.on ? [held.x - W / N / 2 + M, held.x + W / N / 2 - M] : ends(at);
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; const [ta, tb] = goal(), right = ta + tb > a + b, ka = right ? 130 : 420, kb = right ? 420 : 130; for (; dt > 0; dt -= .004) { va += (ka * (ta - a) - 2 * Math.sqrt(ka) * .72 * va) * .004; a += va * .004; vb += (kb * (tb - b) - 2 * Math.sqrt(kb) * .72 * vb) * .004; b += vb * .004; } const lim = M * .4; a = clip(a, lim, W - lim - 40); b = clip(b, lim + 40, W - lim); draw(); raf = held?.on || Math.abs(ta - a) + Math.abs(tb - b) + Math.abs(va) + Math.abs(vb) > .3 ? requestAnimationFrame(step) : 0; if (!raf) { [a, b] = [ta, tb]; va = vb = 0; draw(); } };
+  const go = () => { if (calm.matches) { [a, b] = goal(); draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const pick = (i, tell) => { const was = at; at = i; keys[i].checked = true; $('p').textContent = SAY[i]; s.style.setProperty('--wet', WET[i]); for (const e of beads.children) e.classList.toggle('on', e.dataset.n <= i); if (tell && was !== i) keys[i].dispatchEvent(new Event('change', { bubbles: true })); go(); };
+  keys.forEach((k, i) => k.addEventListener('change', () => { if (at !== i) pick(i); }));
+  tray.addEventListener('pointerdown', (e) => { ate = false; if (e.button) return; const x = e.clientX - tray.getBoundingClientRect().left; if (x > a - 8 && x < b + 8) held = { from: e.clientX, off: x - (a + b) / 2, x: (a + b) / 2, id: e.pointerId, on: false }; });
+  tray.addEventListener('pointermove', (e) => { if (!held) return; if (!held.on && Math.abs(e.clientX - held.from) < 5) return; if (!held.on) { held.on = true; tray.setPointerCapture(held.id); } held.x = clip(e.clientX - tray.getBoundingClientRect().left - held.off, W / N / 2, W - W / N / 2); go(); });
+  const drop = () => { if (!held) return; const h = held; held = null; if (h.on) { ate = true; pick(clip(Math.floor(h.x / W * N), 0, N - 1), true); keys[at].focus({ preventScroll: true, focusVisible: false }); } }; tray.addEventListener('pointerup', drop); tray.addEventListener('pointercancel', drop); tray.addEventListener('click', (e) => { if (ate) { e.preventDefault(); ate = false; } }, true); tray.addEventListener('dragstart', (e) => e.preventDefault());
+  new ResizeObserver(() => { W = tray.clientWidth, M = W / N < 96 ? 3 : 9; H = tray.clientHeight; if (!raf) { [a, b] = ends(at); draw(); } }).observe(tray); W = tray.clientWidth, M = W / N < 96 ? 3 : 9; H = tray.clientHeight; [a, b] = ends(at); pick(at);
+}
+</script>

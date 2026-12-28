@@ -1,0 +1,56 @@
+<!--
+id: ctl-mood
+title: A lump of clay that feels how you feel
+use: asking how somebody is, at the end of a day, a visit or a lesson
+not: rating a product, or anything a doctor will read as a measurement
+motion: mouth, eyes, posture and colour follow the slider exactly; let go high and it gives a small hop
+keys: a slider: arrows a little, Page keys a lot; the word is read out
+scene: one lump of clay on a coloured ground, in soft light from above
+-->
+<style>
+.c-ctl-mood{--bg:var(--field);--clay:var(--accent);--ink2:oklch(from var(--clay) .24 .06 h);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink2);font-family:var(--font-body);background:radial-gradient(70% 80% at 30% 0,rgb(255 255 255/.5),#0000),linear-gradient(#0000 66%,oklch(from var(--bg) calc(l - .09) c h) 66.5%,var(--bg)),var(--bg)}
+.c-ctl-mood .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;height:28rem}
+.c-ctl-mood .who{position:relative;align-self:end;height:100%}
+.c-ctl-mood .who svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;aspect-ratio:480/448;translate:-50% 0;overflow:visible}
+.c-ctl-mood .ask{padding-right:clamp(22px,5cqi,60px)}
+.c-ctl-mood h2{margin:0 0 .3em;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-ctl-mood .word{display:block;font:var(--display-weight) clamp(2.9rem,8.2cqi,5.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
+.c-ctl-mood input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:72px;margin:clamp(14px,2.6cqi,28px) 0 0;background:none;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.c-ctl-mood input:active{cursor:grabbing}.c-ctl-mood input:focus{outline:none}.c-ctl-mood input:focus-visible{outline:3px solid var(--ink2);outline-offset:4px;border-radius:99px}
+.c-ctl-mood input::-webkit-slider-runnable-track{height:72px;border-radius:99px;background:oklch(from var(--clay) calc(l - .04) c h/.34);box-shadow:inset 0 2px 4px rgb(0 0 0/.24),inset 0 12px 18px -8px rgb(0 0 0/.24),0 1.5px 0 rgb(255 255 255/.55)}
+.c-ctl-mood input::-moz-range-track{height:72px;border-radius:99px;background:oklch(from var(--clay) calc(l - .04) c h/.34);box-shadow:inset 0 2px 4px rgb(0 0 0/.24),inset 0 12px 18px -8px rgb(0 0 0/.24),0 1.5px 0 rgb(255 255 255/.55)}
+.c-ctl-mood input::-webkit-slider-thumb{-webkit-appearance:none;width:72px;height:72px;border:7px solid #0000;border-radius:50%;background:radial-gradient(46% 30% at 44% 16%,rgb(255 255 255/.9),#0000),linear-gradient(oklch(from var(--clay) calc(l + .12) c h),var(--clay) 50%,oklch(from var(--clay) calc(l - .13) c h)) padding-box;background-clip:padding-box;filter:drop-shadow(0 5px 5px rgb(0 0 0/.34))}
+.c-ctl-mood input::-moz-range-thumb{box-sizing:border-box;width:72px;height:72px;border:7px solid #0000;border-radius:50%;background:radial-gradient(46% 30% at 44% 16%,rgb(255 255 255/.9),#0000),linear-gradient(oklch(from var(--clay) calc(l + .12) c h),var(--clay) 50%,oklch(from var(--clay) calc(l - .13) c h));background-clip:padding-box}
+.c-ctl-mood .eye{transform-box:fill-box;transform-origin:50% 50%;animation:c-ctl-mood-blink 6.5s infinite}
+@keyframes c-ctl-mood-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.06)}}
+@container (max-width:44rem){.c-ctl-mood .in{height:33rem;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.c-ctl-mood .ask{order:-1;padding:22px 22px 0}.c-ctl-mood .who{height:auto;align-self:stretch}.c-ctl-mood .word{font-size:3.5rem}}
+@media (forced-colors:active){.c-ctl-mood input{-webkit-appearance:auto;appearance:auto}}
+@media (prefers-reduced-motion:reduce){.c-ctl-mood *{animation:none!important}}
+</style>
+<section class="c-ctl-mood"><div class="in">
+  <div class="who"><svg viewBox="0 0 480 448" aria-hidden="true"><defs><radialGradient id="ctl-mood-c" cx=".42" cy=".1" r="1"><stop stop-color="oklch(from var(--clay) calc(l + .17) calc(c*.8) h)"/><stop offset=".4" stop-color="var(--clay)"/><stop offset=".82" stop-color="oklch(from var(--clay) calc(l - .15) calc(c*1.1) calc(h - 18))"/><stop offset="1" stop-color="oklch(from var(--clay) calc(l - .08) c calc(h - 10))"/></radialGradient><filter id="ctl-mood-s" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="13"/></filter><filter id="ctl-mood-n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .05" numOctaves="4" seed="9" result="n"/><feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#fff" result="d"><feDistantLight azimuth="265" elevation="58"/></feDiffuseLighting><feComposite in="d" in2="SourceGraphic" operator="in"/></filter><clipPath id="ctl-mood-m"><path class="mouth"/></clipPath></defs>
+    <ellipse class="floor" cx="250" cy="400" rx="176" ry="26" fill="oklch(from var(--clay) .25 .06 h)" fill-opacity=".62" filter="url(#ctl-mood-s)"/>
+    <g class="all"><path class="lump" fill="url(#ctl-mood-c)"/><path class="lump" filter="url(#ctl-mood-n)" style="mix-blend-mode:soft-light" opacity=".62"/>
+      <g class="face"><g class="cheeks" fill="oklch(from var(--clay) .66 .19 28)"><ellipse cx="-90" cy="40" rx="22" ry="19" filter="url(#ctl-mood-s)"/><ellipse cx="90" cy="40" rx="22" ry="19" filter="url(#ctl-mood-s)"/></g>
+        <g class="eyes"><g class="eye"><ellipse class="ball" cx="-58" rx="19" ry="24" fill="#000"/><circle class="gl" cx="-64" cy="-9" r="6.5" fill="#fff"/></g><g class="eye"><ellipse class="ball" cx="58" rx="19" ry="24" fill="#000"/><circle class="gl" cx="52" cy="-9" r="6.5" fill="#fff"/></g></g>
+        <path class="lid" fill="none" stroke="oklch(from var(--clay) calc(l - .2) c h)" stroke-width="13" stroke-linecap="round"/><path class="mouth" fill="oklch(from var(--clay) .2 .06 20)" stroke="oklch(from var(--clay) .2 .06 20)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><g clip-path="url(#ctl-mood-m)"><ellipse class="tongue" rx="44" ry="26" fill="oklch(from var(--clay) .67 .17 22)"/></g></g></g></svg></div>
+  <div class="ask"><h2 id="ctl-mood-h">How was today?</h2><output class="word"></output><input type="range" min="0" max="100" value="82" aria-labelledby="ctl-mood-h"></div>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), WORDS = ['Awful', 'Bad', 'Not great', 'All right', 'Good', 'Lovely', 'Wonderful'], clip = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (v, l) => { const p = clip(v, 0, 1) * (l.length - 1), i = Math.min(l.length - 2, Math.floor(p)); return l[i] + (l[i + 1] - l[i]) * (p - i); };
+for (const s of document.querySelectorAll('.c-ctl-mood')) {
+  const $ = (q) => s.querySelector(q), key = $('input'), word = $('.word'), lumps = s.querySelectorAll('.lump'), mouths = s.querySelectorAll('.mouth'); let v = key.value / 100, w = 0, to = v, hop = 0, vh = 0, raf = 0, last = 0;
+  const draw = () => { const m = (...l) => mix(v, l), up = clip(v, -.04, 1.06), rx = 178 - 34 * up - hop * .12, ry = 118 + 52 * up + hop * .16, cy = 404 - ry - hop, cx = 240, low = cy + ry, f = (n) => n.toFixed(1);
+    // the lump: heavy at the bottom, and at the worst it runs out at the sides
+    const sag = m(1.08, 1, .94), d = `M${f(cx - rx * sag)} ${f(low - ry * .42)}C${f(cx - rx * sag)} ${f(low - ry * 1.42)} ${f(cx - rx * .62)} ${f(low - ry * 2)} ${f(cx + 8)} ${f(low - ry * 2)}C${f(cx + rx * .7)} ${f(low - ry * 2)} ${f(cx + rx * sag)} ${f(low - ry * 1.34)} ${f(cx + rx * sag)} ${f(low - ry * .4)}C${f(cx + rx * sag)} ${f(low - 6)} ${f(cx + rx * .6)} ${f(low)} ${cx} ${f(low)}C${f(cx - rx * .6)} ${f(low)} ${f(cx - rx * sag)} ${f(low - 6)} ${f(cx - rx * sag)} ${f(low - ry * .42)}z`; for (const l of lumps) l.setAttribute('d', d);
+    $('.floor').setAttribute('rx', f(rx * 1.04 - hop * .5)); $('.floor').setAttribute('opacity', f(1 - clip(hop / 90, 0, .7))); $('.face').setAttribute('transform', `translate(${f(cx + (v - .5) * 26)} ${f(cy - ry * .16 + m(20, 6, 0))})`);
+    const W2 = m(44, 40, 38, 58, 82), c = m(24, 14, 0, -14, -20), top = m(-8, -4, 0, 10, 0), bot = m(6, -2, 1, 22, 66), y = 60, q = `M${f(-W2)} ${f(y + c)}Q0 ${f(y + top * 2 - c)} ${f(W2)} ${f(y + c)}Q${f(W2 * .84)} ${f(y + bot + Math.max(0, bot) * .12)} 0 ${f(y + bot)}Q${f(-W2 * .84)} ${f(y + bot + Math.max(0, bot) * .12)} ${f(-W2)} ${f(y + c)}z`; for (const p of mouths) p.setAttribute('d', q); $('.tongue').setAttribute('cy', f(y + bot + 6 + m(60, 60, 60, 4, 0)));
+    const look = (v - .5) * 9, tilt = m(15, 9, 2, 4, 5), arch = m(6, 6, 6, 12, 17), ly = m(-15, -19, -27, -37, -42); $('.eyes').setAttribute('transform', `translate(${f(look)} ${f(m(8, 3, 0))})`); s.querySelectorAll('.ball').forEach((e) => e.setAttribute('ry', f(m(15, 20, 23, 25, 25)))); $('.lid').setAttribute('d', `M${f(-88 + look)} ${f(ly + tilt)}Q${f(-60 + look)} ${f(ly - arch)} ${f(-34 + look)} ${f(ly - tilt)}M${f(88 + look)} ${f(ly + tilt)}Q${f(60 + look)} ${f(ly - arch)} ${f(34 + look)} ${f(ly - tilt)}`); $('.cheeks').setAttribute('opacity', f(m(0, 0, .2, .6, .85)));
+    s.style.setProperty('--clay', `oklch(from var(--accent) ${f(m(56, 62, 72, 77, 80))}% ${m(.055, .06, .085, .13, .155).toFixed(3)} ${f(m(275, 245, 170, 92, 58))})`); s.style.setProperty('--bg', `oklch(from var(--accent) ${f(m(76, 80, 87, 90, 91))}% ${m(.03, .035, .05, .085, .1).toFixed(3)} ${f(m(275, 240, 160, 98, 84))})`); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { w += (520 * (to - v) - 34 * w) * .004; v += w * .004; vh += (-900 - 3 * vh) * .004; hop += vh * .004; if (hop < 0) { hop = 0; vh = vh < -70 ? -vh * .36 : 0; } } draw(); raf = Math.abs(to - v) > .0005 || Math.abs(w) > .004 || hop > 0 ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (calm.matches) { v = to; w = hop = vh = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { const t = WORDS[Math.min(6, Math.floor(key.value / 100 * 7))]; word.textContent = t; key.setAttribute('aria-valuetext', t); };
+  key.addEventListener('input', () => { to = key.value / 100; tell(); go(); }); key.addEventListener('keydown', (e) => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 15, PageDown: -15 }[e.key]; if (by) { e.preventDefault(); key.value = +key.value + by; key.dispatchEvent(new Event('input', { bubbles: true })); } });
+  key.addEventListener('change', () => { if (to > .7 && !calm.matches) { vh = 130 + 170 * to; hop = .1; go(); } }); tell(); draw();
+}
+</script>

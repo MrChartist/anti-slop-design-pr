@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**544 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**560 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -99,6 +99,22 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | C9 | Light and dark switch |  | finished | `ctl-theme` |
 | C10 | Volume and brightness | thick phone-style bars | finished | `soft-set` |
 | C11 | Chips | choose, remove, add | finished | `status-chip` |
+| C12 | Lamp cord you draw down | off, lit, swings back | finished | `ctl-pull-cord` |
+| C13 | Brass bolt on a door | open, locked, half way | finished | `ctl-latch` |
+| C14 | Drop that lets go | plain, sweet, the neck stretches | finished | `ctl-rope-switch` |
+| C15 | Silver in a tilting tube | off, on | finished | `ctl-tilt-switch` |
+| C16 | Four faders on felt | rain, wind, sea, fire | finished | `ctl-fader-bank` |
+| C17 | Wheel sunk in the table | grams, runs on, sums follow | finished | `ctl-tuner` |
+| C18 | Soft stick, warm and bright | stays or springs back | finished | `ctl-joystick` |
+| C19 | Kitchen timer you wind | off, running, ringing | finished | `ctl-hourglass-time` |
+| C20 | Counting frame with beads | none to forty | finished | `ctl-beads` |
+| C21 | Stones piled one to five | five states, lean and sway | finished | `ctl-scale-stones` |
+| C22 | Face on a slider | seven words, awful to wonderful | finished | `ctl-mood` |
+| C23 | Price flags on a hill | two handles, true count | finished | `ctl-range-two` |
+| C24 | List ticked in ink | ticked, rubbed out, all done | finished | `ctl-ink-check` |
+| C25 | Water drop in a tray of choices | dry, mist, shower, soak | finished | `ctl-seg-water` |
+| C26 | Oak ring thermostat | wanted and now, heating, cooling | finished | `ctl-temp` |
+| C27 | Slats and stripes of sun | shut to full sun | finished | `ctl-blinds` |
 
 ## D. Navbars for the web
 

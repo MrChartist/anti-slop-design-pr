@@ -1,0 +1,74 @@
+<!--
+id: ctl-tilt-switch
+title: Tip the glass, the silver runs over, the lamp is on
+use: on and off where people should see why: a lamp, a circuit, a pump, a lesson about electricity
+not: small rows of settings
+motion: the glass tips with the hand; the silver runs on its own weight, knocks at the end and only then the lamp lights
+keys: Tab to the glass, Space tips it; it is a switch to a screen reader
+scene: a dark plaster wall, a glass tube on a brass fork, a lamp with a real thread in it
+-->
+<style>
+.c-ctl-tilt-switch{--on:0;--brass:linear-gradient(90deg,oklch(from var(--accent) .42 .075 64),oklch(from var(--accent) .94 .065 94) 26%,oklch(from var(--accent) .72 .11 80) 52%,oklch(from var(--accent) .34 .07 58));container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body);background:radial-gradient(90% 80% at 40% -10%,oklch(from var(--accent) .36 .03 165),oklch(from var(--accent) .2 .022 170) 72%)}
+.c-ctl-tilt-switch .wall{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.5;mix-blend-mode:soft-light}
+.c-ctl-tilt-switch .glow{position:absolute;inset:0;z-index:-1;opacity:var(--on);transition:opacity .16s;background:radial-gradient(30rem 26rem at var(--lx) var(--ly),oklch(from var(--accent) .88 .13 78/.95),oklch(from var(--accent) .7 .14 62/.55) 38%,oklch(from var(--accent) .5 .1 55/.16) 72%,#0000)}
+.c-ctl-tilt-switch::before{content:"";display:block;height:27rem}
+.c-ctl-tilt-switch>*{--lx:81%;--ly:38%}
+.c-ctl-tilt-switch h2{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-tilt-switch p{position:absolute;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);margin:0;font-weight:550;font-size:1.0625rem;line-height:1.4}
+.c-ctl-tilt-switch .wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;pointer-events:none}
+.c-ctl-tilt-switch .stand{position:absolute;left:38%;top:56%;translate:-50% 0;width:200px;height:200px;pointer-events:none}
+.c-ctl-tilt-switch .stand::before{content:"";position:absolute;left:92px;top:0;width:16px;height:300px;background:var(--brass);box-shadow:0 0 14px rgb(0 0 0/.4)}
+.c-ctl-tilt-switch .stand::after{content:"";position:absolute;left:78px;top:-22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 50%,oklch(from var(--accent) .3 .06 60) 0 5px,rgb(255 255 255/.5) 5.5px,#0000 7px),conic-gradient(from 20deg,oklch(from var(--accent) .93 .08 92),oklch(from var(--accent) .56 .1 72) 16%,oklch(from var(--accent) .95 .06 95) 34%,oklch(from var(--accent) .52 .1 70) 50%,oklch(from var(--accent) .9 .08 92) 68%,oklch(from var(--accent) .5 .1 68) 84%,oklch(from var(--accent) .93 .08 92));box-shadow:0 4px 8px rgb(0 0 0/.55)}
+.c-ctl-tilt-switch .tube{position:absolute;z-index:1;left:38%;top:56%;width:min(33rem,58cqi);height:88px;translate:-50% -50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-tilt-switch .tube:active{cursor:grabbing}
+.c-ctl-tilt-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-tilt-switch .glass{position:absolute;inset:0 18px;border-radius:44px;background:linear-gradient(rgb(255 255 255/.24),rgb(255 255 255/.05) 24%,rgb(0 0 0/.12) 62%,rgb(255 255 255/.16));box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34),inset 0 -10px 14px -8px rgb(255 255 255/.4),inset 0 10px 14px -8px rgb(255 255 255/.5),0 26px 30px -10px rgb(0 0 0/.55)}
+.c-ctl-tilt-switch :focus-visible~.glass{outline:3px solid #fff;outline-offset:8px}
+.c-ctl-tilt-switch .shine{position:absolute;left:52px;right:60px;top:11px;height:13px;border-radius:9px;background:linear-gradient(90deg,#0000,rgb(255 255 255/.85) 6%,rgb(255 255 255/.5) 40%,rgb(255 255 255/.12) 62%,rgb(255 255 255/.6) 90%,#0000);filter:blur(.6px)}
+.c-ctl-tilt-switch .cap{position:absolute;top:10px;bottom:10px;width:36px;border-radius:9px;background:linear-gradient(oklch(from var(--accent) .7 .1 78),oklch(from var(--accent) .97 .055 98) 16%,oklch(from var(--accent) .8 .11 86) 34%,oklch(from var(--accent) .5 .095 70) 66%,oklch(from var(--accent) .36 .07 60) 88%,oklch(from var(--accent) .6 .09 74));box-shadow:0 6px 10px rgb(0 0 0/.45)}
+.c-ctl-tilt-switch .cap.l{left:0}.c-ctl-tilt-switch .cap.r{right:0}
+.c-ctl-tilt-switch .pin{position:absolute;right:34px;width:44px;height:5px;border-radius:3px;background:linear-gradient(oklch(from var(--accent) .9 .09 60),oklch(from var(--accent) .5 .12 48))}
+.c-ctl-tilt-switch .pin.a{top:30px}.c-ctl-tilt-switch .pin.b{bottom:22px}
+/* The silver: a bright sky, a dark line where the ground begins, light coming back from below. */
+.c-ctl-tilt-switch .hg{position:absolute;left:26px;bottom:7px;width:86px;height:64px;border-radius:44px/36px 36px 32px 32px;background:radial-gradient(46% 26% at 40% 14%,#fff,#0000),radial-gradient(70% 34% at 50% 104%,oklch(from var(--accent) calc(.8 + var(--on)*.1) calc(.01 + var(--on)*.08) 75),#0000),linear-gradient(oklch(from var(--accent) .98 .004 240),oklch(from var(--accent) .86 .01 240) 34%,oklch(from var(--accent) .5 .014 230) 50%,oklch(from var(--accent) .2 .012 230) 57%,oklch(from var(--accent) .4 .014 220) 74%,oklch(from var(--accent) .74 .012 220));box-shadow:0 5px 8px -1px rgb(0 0 0/.5)}
+.c-ctl-tilt-switch .lamp{position:absolute;left:var(--lx);top:var(--ly);width:164px;height:240px;translate:-50% -88px;pointer-events:none;overflow:visible}
+.c-ctl-tilt-switch .thread{stroke:oklch(from var(--accent) .5 .08 50);transition:stroke .1s}
+.c-ctl-tilt-switch .halo{opacity:var(--on);transition:opacity .16s}
+.c-ctl-tilt-switch.lit .thread{stroke:oklch(from var(--accent) .99 .07 95)}
+@container (max-width:44rem){.c-ctl-tilt-switch::before{height:32rem}.c-ctl-tilt-switch>*{--lx:72%;--ly:26%}.c-ctl-tilt-switch .tube,.c-ctl-tilt-switch .stand{left:50%;top:70%}.c-ctl-tilt-switch .tube{width:calc(100cqi - 44px)}.c-ctl-tilt-switch .lamp{width:132px;height:194px;translate:-50% -72px}.c-ctl-tilt-switch h2{max-width:5ch}.c-ctl-tilt-switch p{max-width:16ch}.c-ctl-tilt-switch .stand::before{height:300px}}
+@media (forced-colors:active){.c-ctl-tilt-switch .hg{background:Highlight;forced-color-adjust:none}.c-ctl-tilt-switch .glass{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-tilt-switch *{transition:none!important}}
+</style>
+<section class="c-ctl-tilt-switch" aria-labelledby="ctl-tilt-switch-h">
+  <svg class="wall" aria-hidden="true"><filter id="ctl-tilt-switch-n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="5" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -1.2"/></filter><rect width="100%" height="100%" filter="url(#ctl-tilt-switch-n)"/></svg><div class="glow"></div>
+  <h2 id="ctl-tilt-switch-h">Hall lamp</h2>
+  <svg class="wires" aria-hidden="true"><g stroke="#000" stroke-opacity=".5" stroke-width="7"><path/><path/></g><g stroke="oklch(from var(--accent) .52 .14 32)" stroke-width="5"><path/></g><g stroke="oklch(from var(--accent) .74 .05 85)" stroke-width="5"><path/></g></svg>
+  <svg class="lamp" viewBox="0 0 164 240" aria-hidden="true"><defs><radialGradient id="ctl-tilt-switch-b" cx=".5" cy=".42"><stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".46"/></radialGradient><radialGradient id="ctl-tilt-switch-l" cx=".5" cy=".46"><stop stop-color="oklch(from var(--accent) .99 .06 96)"/><stop offset=".45" stop-color="oklch(from var(--accent) .93 .13 88)" stop-opacity=".8"/><stop offset="1" stop-color="oklch(from var(--accent) .8 .15 70)" stop-opacity=".2"/></radialGradient><linearGradient id="ctl-tilt-switch-m"><stop stop-color="oklch(from var(--accent) .4 .075 64)"/><stop offset=".28" stop-color="oklch(from var(--accent) .95 .065 94)"/><stop offset=".55" stop-color="oklch(from var(--accent) .7 .11 80)"/><stop offset="1" stop-color="oklch(from var(--accent) .32 .07 58)"/></linearGradient></defs>
+    <path class="halo" d="M82 6a76 76 0 0 1 76 76c0 38-32 52-40 82H46C38 134 6 120 6 82A76 76 0 0 1 82 6z" fill="url(#ctl-tilt-switch-l)"/>
+    <path d="M70 168V112L56 84M94 168V112l14-28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path class="thread" d="M56 84c3-12 9-12 10 0s7 12 8 0 7-12 8 0 7 12 8 0 7-12 8 0 7 12 10 0" fill="none" stroke-width="3" stroke-linecap="round"/>
+    <path d="M82 6a76 76 0 0 1 76 76c0 38-32 52-40 82H46C38 134 6 120 6 82A76 76 0 0 1 82 6z" fill="url(#ctl-tilt-switch-b)" stroke="#fff" stroke-opacity=".4"/><path d="M28 62c6-20 18-32 36-38" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/><path d="M134 104c-4 12-10 20-16 28" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 162h76v14a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6zM52 182h60v36a10 10 0 0 1-10 10H62a10 10 0 0 1-10-10z" fill="url(#ctl-tilt-switch-m)"/><path d="M52 192h60M52 201h60M52 210h60" stroke="#000" stroke-opacity=".36" stroke-width="2.5"/></svg>
+  <div class="stand"></div>
+  <label class="tube"><input type="checkbox" role="switch" aria-label="Hall lamp"><span class="glass"></span><span class="pin a"></span><span class="pin b"></span><span class="hg"></span><span class="shine"></span><span class="cap l"></span><span class="cap r"></span></label>
+  <p role="status">Off. Press the right end down.</p>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), TIP = 13;
+for (const s of document.querySelectorAll('.c-ctl-tilt-switch')) {
+  const $ = (q) => s.querySelector(q), tube = $('.tube'), key = $('input'), hg = $('.hg'), lamp = $('.lamp'), say = $('p'), wires = s.querySelectorAll('.wires path');
+  let a = -TIP, va = 0, to = -TIP, x = 0, vx = 0, W = 86, held = null, mine = false, raf = 0, last = 0, room = 300;
+  const draw = () => { const r = s.getBoundingClientRect(), k = r.width / s.offsetWidth || 1, cx = tube.offsetLeft, cy = tube.offsetTop, w = tube.offsetWidth / 2, q = a / 57.3, lx = lamp.getBoundingClientRect(), bx = (lx.left - r.left) / k + lx.width / k / 2, by = (lx.bottom - r.top) / k - 14, st = Math.min(34, Math.abs(vx) * .05);
+    tube.style.rotate = `${a.toFixed(2)}deg`; hg.style.width = `${(W + st).toFixed(1)}px`; hg.style.height = `${(64 - st * .42).toFixed(1)}px`; hg.style.transform = `translateX(${clip(x - st / 2, 0, room - st).toFixed(1)}px)`;
+    const p = (o, dy, bow) => { const ex = cx + w * Math.cos(q) - o * Math.sin(q), ey = cy + w * Math.sin(q) + o * Math.cos(q); return bx - ex > 90 ? `M${ex} ${ey}C${ex + 70} ${ey + bow + 60} ${bx + dy} ${by + 120 + bow} ${bx + dy} ${by}` : `M${ex} ${ey}C${ex + 26} ${ey - 20 - bow} ${bx + dy} ${ey - 40} ${bx + dy} ${by}`; }, one = p(-12, -9, 0), two = p(12, 9, 16); wires[0].setAttribute('d', one); wires[1].setAttribute('d', two); wires[2].setAttribute('d', one); wires[3].setAttribute('d', two);
+    const on = x > room - 26; if (on !== s.classList.contains('lit')) { s.classList.toggle('lit', on); s.style.setProperty('--on', +on); say.textContent = on ? 'On. The silver joins both pins.' : 'Off. Press the right end down.'; } };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { if (!held) { va += (240 * (to - a) - 20 * va) * .004; a += va * .004; } vx += (Math.sin(a / 57.3) * 4600 - 1.5 * vx) * .004; x += vx * .004; if (x < 0 || x > room) { x = clip(x, 0, room); vx *= -.3; if (Math.abs(vx) < 14) vx = 0; } } draw(); const quiet = !held && Math.abs(to - a) < .02 && Math.abs(va) < .1 && !vx; raf = quiet ? 0 : requestAnimationFrame(step); };
+  const go = () => { if (calm.matches) { if (!held) a = to; x = a > 0 ? room : 0; vx = va = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = (on) => { if (on !== key.checked) { key.checked = on; key.dispatchEvent(new Event('change', { bubbles: true })); } to = on ? TIP : -TIP; go(); };
+  const size = () => { room = tube.offsetWidth - 52 - W; x = to > 0 ? room : 0; if (!raf) draw(); };
+  tube.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); mine = true; tube.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); const r = s.getBoundingClientRect(); held = { x: e.clientX, y: e.clientY, a, side: e.clientX - r.left < tube.offsetLeft ? -1 : 1, arm: Math.max(70, Math.abs(e.clientX - r.left - tube.offsetLeft)), far: 0 }; });
+  tube.addEventListener('pointermove', (e) => { if (!held) return; const d = e.clientY - held.y, sx = e.clientX - held.x; held.far = Math.max(held.far, Math.hypot(d, sx)); if (held.far < 5) return; a = clip(held.a + (held.side * d / held.arm + sx / 420) * 57.3, -19, 19); go(); });
+  tube.addEventListener('pointerup', () => { if (!held) return; const h = held; held = null; if (h.far < 5) set(!key.checked); else set(a > 0); }); tube.addEventListener('pointercancel', () => { held = null; go(); });
+  tube.addEventListener('click', (e) => { if (mine && e.target !== key) e.preventDefault(); mine = false; }); key.addEventListener('click', () => { to = key.checked ? TIP : -TIP; go(); });
+  a = to = key.checked ? TIP : -TIP; size(); new ResizeObserver(size).observe(s);
+}
+</script>

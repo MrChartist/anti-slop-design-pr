@@ -1,0 +1,58 @@
+<!--
+id: ctl-scale-stones
+title: Stones put one on another, one to five
+use: asking how something was, when a row of stars feels like a form: a walk, a stay, a class
+not: showing the average of many people
+motion: a stone hops from the sand on to the pile in 420ms; the pile leans, sways, and is still again; the higher, the longer
+keys: five radio buttons: arrows add a stone or take one off
+picture: a wide pale beach at low water; the stones are drawn on it
+-->
+<style>
+.c-ctl-scale-stones{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:oklch(from var(--accent) .27 .03 250);font-family:var(--font-body);background:oklch(from var(--accent) .9 .02 80)}
+.c-ctl-scale-stones fieldset{position:relative;height:28rem;margin:0;padding:0;border:0;min-width:0}
+.c-ctl-scale-stones img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.c-ctl-scale-stones .sand{position:absolute;inset:62% 0 0;background:linear-gradient(#0000,oklch(from var(--accent) .84 .03 78/.72) 46%,oklch(from var(--accent) .74 .04 72/.86))}
+.c-ctl-scale-stones .say{position:absolute;z-index:1;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);width:min(24rem,44%)}
+.c-ctl-scale-stones h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ctl-scale-stones p{margin:12px 0 0;font-weight:600;font-size:clamp(1.0625rem,1.9cqi,1.25rem);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.c-ctl-scale-stones label{position:absolute;left:0;top:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
+.c-ctl-scale-stones label::after{content:"";position:absolute;inset:-6px -4px}
+.c-ctl-scale-stones label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ctl-scale-stones label svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-ctl-scale-stones .ring{fill:none;stroke:none;stroke-width:3}.c-ctl-scale-stones :focus-visible~svg .ring{stroke:currentColor}
+.c-ctl-scale-stones .shade{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.5),rgb(0 0 0/.18) 60%,#0000);pointer-events:none}
+@media (hover:hover){.c-ctl-scale-stones label:hover svg{filter:brightness(1.07)}}
+@container (max-width:44rem){.c-ctl-scale-stones fieldset{height:33rem}.c-ctl-scale-stones .say{width:auto;right:22px}}
+@media (forced-colors:active){.c-ctl-scale-stones label{border:2px solid ButtonText;border-radius:50%}.c-ctl-scale-stones label:has(:checked){border-color:Highlight}}
+</style>
+<section class="c-ctl-scale-stones"><fieldset aria-labelledby="ctl-scale-stones-h">
+  <img src="pictures/sea-2.webp" alt="A wide pale beach at low water, a few people far away"><div class="sand"></div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="ctl-scale-stones-n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 2.6 0 0 -1.2"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="ctl-scale-stones-b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></svg>
+  <div class="say"><h2 id="ctl-scale-stones-h">How was the walk?</h2><p role="status"></p></div>
+</fieldset></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), WORDS = ['', 'We turned round at the gate.', 'Wet, and longer than it said.', 'A good walk.', 'I would go again on Sunday.', 'The best day this year.'], NAMES = ['', 'One stone', 'Two stones', 'Three stones', 'Four stones', 'Five stones'];
+// width, height, outline, colour, a vein of quartz, how it sits off the middle, how it is turned
+const STONES = [
+  [208, 74, 'M6 44C2 26 30 7 74 3c50-5 104 1 124 22 14 16 6 35-26 42-44 9-110 9-144 1C13 64 8 54 6 44z', '.52 .018 245', 'M34 68C58 48 92 34 150 4', 0, 0],
+  [166, 64, 'M4 36C3 18 24 5 66 2c44-3 84 4 95 22 8 15-6 30-40 36-38 6-84 4-104-5C8 51 4 44 4 36z', '.72 .035 68', '', 5, 1.5],
+  [136, 60, 'M3 33C2 15 20 3 58 2c40-1 70 9 75 28 3 16-16 26-48 28C44 60 6 56 3 33z', '.4 .012 260', 'M18 50C44 32 84 22 128 22', -5, -2.5],
+  [106, 52, 'M3 29C2 12 18 2 46 2c34 0 55 10 57 27 1 14-16 21-44 21C24 50 4 46 3 29z', '.86 .014 85', '', 5, 3],
+  [76, 44, 'M2 25C1 11 12 2 34 2c25 0 39 9 40 23 0 11-12 17-32 17C16 42 3 39 2 25z', '.6 .075 42', 'M14 38C28 24 46 14 66 10', -2, -4]];
+for (const [n, s] of document.querySelectorAll('.c-ctl-scale-stones').entries()) {
+  const box = s.querySelector('fieldset'), say = s.querySelector('p'); let val = 3, W = 1, H = 1, k = 1, lean = 0, vl = 0, raf = 0, last = 0;
+  const all = STONES.map(([w, h, d, c, vein], i) => { const l = document.createElement('label'), sh = document.createElement('span'), g = `ctl-scale-stones-g${n}${i}`; sh.className = 'shade'; l.innerHTML = `<input type="radio" name="ctl-scale-stones-${n}" value="${i + 1}" aria-label="${NAMES[i + 1]}: ${WORDS[i + 1]}"${i + 1 === val ? ' checked' : ''}><svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><radialGradient id="${g}" cx=".44" cy=".02" r="1.05" gradientTransform="translate(0 .02) scale(1 .96)"><stop stop-color="oklch(from oklch(from var(--accent) ${c}) calc(l + .2) c h)"/><stop offset=".42" stop-color="oklch(from var(--accent) ${c})"/><stop offset=".86" stop-color="oklch(from oklch(from var(--accent) ${c}) calc(l*.5) c h)"/><stop offset="1" stop-color="oklch(from oklch(from var(--accent) ${c}) calc(l*.62) c h)"/></radialGradient><clipPath id="${g}c"><path d="${d}"/></clipPath></defs><path d="${d}" fill="url(#${g})"/><g clip-path="url(#${g}c)">${vein ? `<path d="${vein}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="${i ? 4 : 6}"/><path d="${vein}" transform="translate(7 5)" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>` : ''}<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" transform="translate(0 3)" filter="url(#ctl-scale-stones-b)"/></g><path d="${d}" filter="url(#ctl-scale-stones-n)" opacity=".34"/><path class="ring" d="${d}" transform="translate(${-w * .04} ${-h * .06}) scale(1.08 1.12)"/></svg>`; box.append(sh, l); return { l, sh, w, h, in: l.querySelector('input'), up: i < val, u: 1, from: null, x: 0, y: 0, r: 0 }; });
+  // Where a stone belongs: on the pile, or on the sand in front of it.
+  const place = (i) => { const o = all[i], mid = W < 700 ? W * .5 : W * .67, floor = H * (W < 700 ? .84 : .83); if (o.up) { let y = floor; for (let j = 0; j < i; j++) y -= all[j].h * k * .86; return [mid + STONES[i][5] * k, y, STONES[i][6]]; } const side = [-1, 1, -1, 1, -1][i], far = (W < 700 ? [118, 106, 118, 60, 26] : [200, 236, 178, 156, 262])[i]; return [mid + side * far * (W < 700 ? W / 358 : 1), floor + [18, 34, 40, 62, 66][i] * (W < 700 ? 1 : .72), side * 4]; };
+  const draw = () => all.forEach((o, i) => { const [tx, ty, tr] = place(i); let x = tx, y = ty, r = tr, hop = 0; if (o.u < 1) { const e = o.u * o.u * (3 - 2 * o.u); hop = Math.sin(Math.PI * o.u) * (o.up ? 70 : 46) * (1 + Math.abs(o.from[1] - ty) / 260); x = o.from[0] + (tx - o.from[0]) * e; y = o.from[1] + (ty - o.from[1]) * e - hop; r = o.from[2] + (tr - o.from[2]) * e + Math.sin(Math.PI * o.u) * (tx > o.from[0] ? 14 : -14); } else if (o.up) { x += lean * (i + .4) ** 1.5 * 2.1 * k; r += lean * (i + 1) * .5; } [o.x, o.y, o.r] = [x, y, r];
+    const w = o.w * k, h = o.h * k; o.l.style.width = `${w}px`; o.l.style.height = `${h}px`; o.l.style.transform = `translate(${(x - w / 2).toFixed(2)}px,${(y - h).toFixed(2)}px) rotate(${r.toFixed(2)}deg)`; o.l.style.zIndex = o.up ? 1 : 2; const ground = o.up && o.u === 1 ? (i ? 0 : 1) : 1, gy = o.up ? y : y + hop; o.sh.style.cssText = `width:${w * 1.18}px;height:${h * .5}px;opacity:${ground * (1 - Math.min(.8, hop / 120))};z-index:${o.up ? 0 : 1};transform:translate(${x - w * .57}px,${gy - h * .27}px)`; });
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000), live = false; last = t; for (const o of all) if (o.u < 1) { live = true; o.u = Math.min(1, o.u + dt / .42); if (o.u === 1 && o.up) vl += (all.indexOf(o) % 2 ? 1 : -1) * (9 + 5 * val); } const stiff = 150 / val, damp = 5.2 / Math.sqrt(val); for (; dt > 0; dt -= .004) { vl += (-stiff * lean - damp * vl) * .004; lean += vl * .004; } lean = Math.max(-3.4, Math.min(3.4, lean)); draw(); raf = live || Math.abs(lean) > .01 || Math.abs(vl) > .06 ? requestAnimationFrame(step) : (lean = vl = 0, draw(), 0); };
+  const go = () => { if (calm.matches) { for (const o of all) o.u = 1; lean = vl = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { say.textContent = `${NAMES[val]}. ${WORDS[val]}`; };
+  const set = (v) => { val = v; all.forEach((o, i) => { if (o.up !== i < v) { o.from = [o.x, o.y, o.r]; o.up = i < v; o.u = 0; } }); tell(); vl += 6; go(); };
+  box.addEventListener('change', (e) => set(+e.target.value));
+  // Brush past the pile and it feels it.
+  box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); if (e.pointerType === 'mouse' && e.movementX && Math.abs(e.clientX - r.left - all[0].x) < 60 && e.clientY - r.top < all[0].y) { vl += Math.max(-6, Math.min(6, e.movementX)) * .3; go(); } });
+  const size = () => { W = box.clientWidth; H = box.clientHeight; k = W < 700 ? Math.max(.72, W / 430) : 1.08; draw(); }; new ResizeObserver(size).observe(box); size(); tell();
+}
+</script>

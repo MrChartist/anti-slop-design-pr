@@ -1,0 +1,68 @@
+<!--
+id: ctl-temp
+title: An oak ring on the wall that sets how warm the room is
+use: a wanted value with a true one that comes after it: heat, humidity, water level, speed
+not: a value that is there as soon as it is set; a plain knob says enough
+motion: the ring turns with the hand 1:1 with a soft catch every half degree; the light of the room goes with it; the true value follows slowly by itself
+keys: a slider: arrows half a degree, Page keys two, Home and End
+picture: a white bedroom with a tall window; its light turns blue or amber. The page tells it what is measured with the event now
+-->
+<style>
+.c-ctl-temp{--k:.5;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;color:oklch(from var(--accent) .26 .02 60);font-family:var(--font-body)}
+.c-ctl-temp .in{position:relative;isolation:isolate;height:29rem}
+.c-ctl-temp img,.c-ctl-temp .cool,.c-ctl-temp .warm,.c-ctl-temp .wall{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.c-ctl-temp img{object-fit:cover;object-position:0 62%}
+.c-ctl-temp .wall{background:linear-gradient(90deg,#0000 34%,oklch(from var(--accent) .9 .006 90) 58%,oklch(from var(--accent) .84 .008 90))}
+.c-ctl-temp .cool,.c-ctl-temp .warm{mix-blend-mode:multiply;transition:opacity .2s}
+.c-ctl-temp .cool{background:linear-gradient(100deg,oklch(from var(--accent) .8 .085 245),oklch(from var(--accent) .72 .09 255));opacity:calc(1 - var(--k)*2)}
+.c-ctl-temp .warm{background:radial-gradient(90% 120% at 14% 40%,oklch(from var(--accent) .93 .1 84),oklch(from var(--accent) .8 .135 62) 90%);opacity:calc(var(--k)*2 - 1)}
+.c-ctl-temp .knob{position:absolute;right:clamp(28px,8cqi,100px);top:50%;width:21.5rem;aspect-ratio:1;translate:0 -50%;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-temp .knob:active{cursor:grabbing}
+.c-ctl-temp .knob:has(:focus-visible){outline:3px solid currentColor;outline-offset:8px}
+.c-ctl-temp input{position:absolute;inset:30%;width:40%;height:40%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-temp .cast{position:absolute;inset:2% -4% -10% 4%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.5) 70%,#0000);filter:blur(9px)}
+/* Turned oak: the grain goes round with the ring, the light does not. */
+.c-ctl-temp .oak{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:oklch(from var(--accent) .68 .095 66)}
+.c-ctl-temp .oak svg{position:absolute;inset:-4%;width:108%;height:108%}
+.c-ctl-temp .oak b{position:absolute;left:50%;top:3.4%;width:9px;height:34px;margin-left:-4.5px;border-radius:5px;background:linear-gradient(90deg,oklch(from var(--accent) .5 .08 66),oklch(from var(--accent) .97 .06 96) 40%,oklch(from var(--accent) .6 .1 74));box-shadow:0 1px 1px rgb(255 255 255/.5),0 -1px 2px rgb(0 0 0/.5)}
+.c-ctl-temp .round{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,#0000 71%,rgb(0 0 0/.5) 72%,rgb(0 0 0/.12) 76%,rgb(255 255 255/.2) 84%,#0000 90%,rgb(0 0 0/.4) 100%),linear-gradient(rgb(255 255 255/.5),#0000 36%,rgb(0 0 0/.34));box-shadow:inset 0 2px 1px rgb(255 255 255/.65),inset 0 -3px 5px rgb(0 0 0/.4)}
+.c-ctl-temp .face{position:absolute;inset:14.5%;border-radius:50%;display:grid;place-content:center;justify-items:center;background:radial-gradient(90% 70% at 50% 100%,#fff,#0000),linear-gradient(oklch(from var(--accent) .84 .008 85),oklch(from var(--accent) .97 .006 85) 50%);box-shadow:inset 0 9px 16px rgb(0 0 0/.34),inset 0 1px 3px rgb(0 0 0/.5),0 1px 1px rgb(255 255 255/.6)}
+.c-ctl-temp .face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-ctl-temp .want{font:var(--display-weight) 5.4rem/1 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:.2em}
+.c-ctl-temp .want small{font-size:.5em;vertical-align:.52em;letter-spacing:0}
+.c-ctl-temp .now{font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-ctl-temp .say{position:absolute;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);color:#fff}
+.c-ctl-temp .in::before{content:"";position:absolute;z-index:0;inset:36% 38% 0 0;background:radial-gradient(100% 100% at 0 100%,rgb(0 0 0/.72),rgb(0 0 0/.4) 45%,#0000);pointer-events:none}
+.c-ctl-temp h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-temp p{margin:8px 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+@container (max-width:46rem){.c-ctl-temp .in{height:36rem}.c-ctl-temp .knob{top:26px;translate:50% 0;right:50%;width:19.5rem}.c-ctl-temp .wall{background:linear-gradient(oklch(from var(--accent) .88 .006 90/.9) 44%,#0000 70%)}.c-ctl-temp img{object-position:22% 100%}.c-ctl-temp .want{font-size:4.8rem}.c-ctl-temp .in::before{inset:60% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.66))}}
+@media (forced-colors:active){.c-ctl-temp .oak{border:3px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-temp *{transition:none!important}}
+</style>
+<section class="c-ctl-temp" data-now="17.5" aria-labelledby="ctl-temp-h"><div class="in">
+  <img src="pictures/room-1.webp" alt="A white bedroom: a tall window with curtains, a standing lamp, an iron radiator and a made bed"><div class="wall"></div><div class="cool"></div><div class="warm"></div>
+  <div class="say"><h2 id="ctl-temp-h">Bedroom</h2><p role="status"></p></div>
+  <div class="knob"><span class="cast"></span><span class="oak"><svg aria-hidden="true"><filter id="ctl-temp-o" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .13" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .09  0 0 0 0 .02  2.4 0 0 0 -.95"/></filter><rect width="100%" height="100%" filter="url(#ctl-temp-o)"/></svg><b></b></span><span class="round"></span>
+    <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="marks" stroke="currentColor" stroke-linecap="round"></g><path class="gap" fill="none" stroke-width="5" stroke-linecap="round"/><circle class="dot" r="5" fill="currentColor" stroke="#fff" stroke-width="2"/></svg><span class="want" aria-hidden="true"></span><span class="now"></span></div>
+    <input type="range" name="wanted" min="10" max="28" step="0.5" value="21.5" aria-labelledby="ctl-temp-h"></div>
+</div></section>
+<script type="module">
+const MIN = 10, MAX = 28, SWEEP = 270, clip = (v, a, b) => Math.max(a, Math.min(b, v)), A = (t) => (t - MIN) / (MAX - MIN) * SWEEP - SWEEP / 2;
+for (const s of document.querySelectorAll('.c-ctl-temp')) {
+  const $ = (q) => s.querySelector(q), knob = $('.knob'), key = $('input'), oak = $('.oak'), say = $('p'); let v = +key.value, now = +s.dataset.now, held = null, timer = 0;
+  $('.marks').innerHTML = Array.from({ length: MAX - MIN + 1 }, (_, i) => `<path d="M100 8v${i % 2 ? 5 : 9}" stroke-width="${i % 2 ? 1.4 : 2.2}" stroke-opacity="${i % 2 ? .5 : .8}" transform="rotate(${A(MIN + i)} 100 100)"/>`).join('');
+  const P = (t, r) => { const a = (A(t) - 90) / 57.2958; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; };
+  const show = () => { const w = Math.round(v * 2) / 2, [a, b] = now < v ? [now, v] : [v, now], p = P(a, 80), q = P(b, 80), k = clip((w - 13) / 12, 0, 1), d = P(now, 80); oak.style.rotate = `${A(v)}deg`; $('.want').innerHTML = `${Math.floor(w)}<small>${w % 1 ? '.5' : ''}°</small>`; $('.now').textContent = `Now ${now.toFixed(1)}°`; s.style.setProperty('--k', k.toFixed(3)); key.value = w;
+    const gap = $('.gap'); gap.setAttribute('d', b - a < .06 ? '' : `M${p}A80 80 0 ${A(b) - A(a) > 180 ? 1 : 0} 1 ${q}`); gap.setAttribute('stroke', now < v ? 'oklch(from var(--accent) .68 .19 45)' : 'oklch(from var(--accent) .6 .13 245)'); $('.dot').setAttribute('cx', d[0]); $('.dot').setAttribute('cy', d[1]); key.setAttribute('aria-valuetext', `${w} degrees wanted, ${now.toFixed(1)} now`); };
+  const tell = () => { const g = v - now, t = Math.abs(g) < .06 ? 'As warm as you want it.' : g > 0 ? 'The radiator is on.' : 'The radiator is off, it cools by itself.'; if (say.textContent !== t) say.textContent = t; };
+  // Here the room answers quickly, so that it can be seen. In a house, stop this and send the measured value: s.dispatchEvent(new CustomEvent('now', { detail: 19.2 })).
+  const drift = () => { clearInterval(timer); timer = setInterval(() => { if (held || document.hidden) return; const g = Math.round(v * 2) / 2 - now; if (Math.abs(g) < .05) { clearInterval(timer); return tell(); } now = Math.round((now + Math.sign(g) * .1) * 10) / 10; show(); tell(); }, 1400); };
+  s.addEventListener('now', (e) => { clearInterval(timer); now = +e.detail; show(); tell(); });
+  const set = (n) => { v = clip(Math.round(n * 2) / 2, MIN, MAX); show(); tell(); drift(); }, angle = (e) => { const r = knob.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 57.2958; };
+  knob.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); knob.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { a: angle(e), raw: v }; });
+  // The catch: near a half degree the ring would rather be on it.
+  knob.addEventListener('pointermove', (e) => { if (!held) return; const a = angle(e); let d = a - held.a; d -= Math.round(d / 360) * 360; held.a = a; held.raw = clip(held.raw + d / SWEEP * (MAX - MIN), MIN - .6, MAX + .6); const n = Math.round(held.raw * 2) / 2, o = held.raw - n; v = clip(n + o * Math.min(1, Math.abs(o) * 4), MIN - .2, MAX + .2); show(); });
+  for (const n of ['pointerup', 'pointercancel']) knob.addEventListener(n, () => { if (!held) return; held = null; set(v); key.dispatchEvent(new Event('change', { bubbles: true })); });
+  key.addEventListener('input', () => set(+key.value)); key.addEventListener('keydown', (e) => { const by = { PageUp: 2, PageDown: -2 }[e.key]; if (by) { e.preventDefault(); set(v + by); } }); show(); tell(); drift();
+}
+</script>

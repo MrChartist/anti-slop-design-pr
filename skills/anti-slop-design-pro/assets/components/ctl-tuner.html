@@ -1,0 +1,66 @@
+<!--
+id: ctl-tuner
+title: A wheel sunk in the table, spun by the thumb
+use: a number out of a wide range that people nudge until it is right: grams, a weight, a height, a year
+not: a number people know by heart; let them type it
+motion: the wheel turns with the thumb 1:1, keeps its speed when let go and settles on the nearest mark
+keys: a slider: arrows one step, Page keys ten, Home and End
+picture: loaves and rolls on a floured table; the sums are the baker's own: water 70, salt 2 of each hundred of flour
+-->
+<style>
+.c-ctl-tuner{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .17 .012 60);color:#fff;font-family:var(--font-body)}
+.c-ctl-tuner .in{position:relative;display:flex;flex-direction:column;height:28rem}
+.c-ctl-tuner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.c-ctl-tuner .in::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.62),rgb(0 0 0/.12) 40% 66%,rgb(0 0 0/.6) 90%),linear-gradient(#0000 34%,rgb(0 0 0/.72) 64%)}
+.c-ctl-tuner .top{position:relative;z-index:2;flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:clamp(20px,3.4cqi,36px) clamp(22px,4cqi,44px) 0}
+.c-ctl-tuner h2{margin:0;max-width:8ch;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-tuner dl{margin:.4em 0 0;display:grid;grid-template-columns:auto auto;gap:4px 18px;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-ctl-tuner dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.c-ctl-tuner .big{position:relative;z-index:2;margin:0 0 12px;text-align:center;font:var(--display-weight) clamp(3rem,8cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-ctl-tuner .big small{font-size:.42em;letter-spacing:-.01em;margin-left:.16em}
+/* The slot in the table. The wheel is drawn, the light on it is not turned with it. */
+.c-ctl-tuner .slot{position:relative;z-index:2;height:148px;margin:0 clamp(14px,4cqi,44px) clamp(20px,3cqi,32px);border-radius:26px;overflow:hidden;background:#000;box-shadow:0 0 0 7px oklch(from var(--accent) .3 .02 62),0 0 0 8px rgb(255 255 255/.22),0 -2px 0 7px rgb(0 0 0/.6),0 2px 1px 8px rgb(255 255 255/.12),0 20px 30px 4px rgb(0 0 0/.5);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-tuner .slot:active{cursor:grabbing}
+.c-ctl-tuner canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-ctl-tuner .slot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgb(0 0 0/.94),rgb(0 0 0/.5) 13%,#0000 34%,rgb(255 255 255/.28) 46%,rgb(255 255 255/.28) 52%,#0000 66%,rgb(0 0 0/.5) 87%,rgb(0 0 0/.94));box-shadow:inset 0 12px 14px -4px rgb(0 0 0/.75),inset 0 -8px 12px -4px rgb(0 0 0/.6)}
+.c-ctl-tuner .line{position:absolute;z-index:1;left:50%;top:0;height:36%;width:4px;margin-left:-2px;border-radius:2px;background:linear-gradient(90deg,oklch(from var(--accent) .7 .2 32),oklch(from var(--accent) .52 .2 28));box-shadow:3px 0 5px rgb(0 0 0/.4)}
+.c-ctl-tuner input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-tuner .slot:has(:focus-visible){outline:3px solid #fff;outline-offset:12px}
+@container (max-width:34rem){.c-ctl-tuner .in{height:30rem}.c-ctl-tuner .slot{height:132px}.c-ctl-tuner .top{flex-direction:column;justify-content:flex-start;gap:8px}.c-ctl-tuner .in::before{background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.3) 40%,rgb(0 0 0/.72) 72%)}}
+</style>
+<section class="c-ctl-tuner" aria-labelledby="ctl-tuner-h"><div class="in">
+  <img src="pictures/food-2.webp" alt="Baguettes and rolls on a dark table dusted with flour">
+  <div class="top"><h2 id="ctl-tuner-h">Two loaves</h2><dl><dt>Water</dt><dd class="w"></dd><dt>Salt</dt><dd class="s"></dd></dl></div>
+  <div class="big" aria-hidden="true"><span></span><small>g flour</small></div>
+  <div class="slot"><canvas aria-hidden="true"></canvas><span class="line"></span><input type="range" name="flour" min="200" max="3000" step="10" value="1000" aria-label="Flour"></div>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), LOAF = 500, WORDS = ['No loaf', 'One loaf', 'Two loaves', 'Three loaves', 'Four loaves', 'Five loaves', 'Six loaves'];
+for (const s of document.querySelectorAll('.c-ctl-tuner')) {
+  const $ = (q) => s.querySelector(q), slot = $('.slot'), key = $('input'), cv = $('canvas'), c = cv.getContext('2d'), MIN = +key.min / 10, MAX = +key.max / 10, num = $('.big span'), kg = (g) => g >= 1000 ? `${(g / 1000).toFixed(2)} kg` : `${Math.round(g)} g`;
+  // v is counted in marks of ten grams; one mark is this much of a turn.
+  let v = key.value / 10, w = 0, to = v, held = null, raf = 0, last = 0, W = 1, H = 1, R = 1, was = null; const TURN = .062;
+  const probe = num.parentElement.appendChild(document.createElement('i')), tint = (x) => { probe.style.color = `oklch(from var(--accent) ${x})`; return getComputedStyle(probe).color; };
+  let IVORY, DEEP, INK;
+  const draw = () => { c.fillStyle = IVORY; c.fillRect(0, 0, W, H); const mid = W / 2; const a = Math.ceil(1.56 / TURN);
+    for (let n = Math.floor(v - a); n <= v + a; n++) { const q = (n - v) * TURN; if (Math.abs(q) > 1.56) continue; const x = mid + R * Math.sin(q), k = Math.cos(q), five = n % 5 === 0, ten = n % 10 === 0;
+      // the milled edge below: a lit side and a dark side to every tooth
+      const g = R * TURN * k; c.fillStyle = DEEP; c.fillRect(x - g * .5, H * .74, g * .5, H); c.fillStyle = '#fff'; c.fillRect(x, H * .74, Math.max(.4, g * .16), H);
+      if (n < MIN || n > MAX) continue; c.fillStyle = INK; const t = (ten ? 3 : 1.7) * k; c.globalAlpha = five ? 1 : .6; c.fillRect(x - t / 2, 0, t, H * (ten ? .24 : five ? .19 : .13)); c.globalAlpha = 1;
+      if (ten) { c.save(); c.translate(x, H * .52); c.scale(k, 1); c.fillText(n * 10, 0, 0); c.restore(); } }
+    c.fillStyle = 'rgb(0 0 0/.35)'; c.fillRect(0, H * .74 - 2, W, 2); };
+  const show = () => { const n = clip(Math.round(v), MIN, MAX); if (n === was) return; was = n; const g = n * 10; num.textContent = g.toLocaleString('en'); $('.w').textContent = kg(g * .7); $('.s').textContent = kg(g * .02); const l = Math.max(1, Math.round(g / LOAF)); $('h2').textContent = g < 350 ? 'A small loaf' : WORDS[l]; key.value = g; key.setAttribute('aria-valuetext', `${g} grams of flour: ${kg(g * .7)} water, ${kg(g * .02)} salt`); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0 && !held; dt -= .004) { w += (120 * (to - v) - 21.9 * w) * .004; v += w * .004; } draw(); show(); raf = !held && (Math.abs(to - v) > .004 || Math.abs(w) > .02) ? requestAnimationFrame(step) : 0; if (!raf && !held && v !== to) { v = to; w = 0; draw(); show(); key.dispatchEvent(new Event('change', { bubbles: true })); } };
+  const go = () => { if (calm.matches) { v = to; w = 0; draw(); show(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const at = (x) => Math.asin(clip((x - slot.getBoundingClientRect().left - W / 2) / R, -.98, .98)) / TURN;
+  slot.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); slot.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { a: at(e.clientX), v, t: e.timeStamp, x: e.clientX, far: 0 }; w = 0; });
+  slot.addEventListener('pointermove', (e) => { if (!held) return; const n = held.v + held.a - at(e.clientX), dt = Math.max(4, e.timeStamp - held.t) / 1000, m = n < MIN ? MIN - (MIN - n) * .3 : n > MAX ? MAX + (n - MAX) * .3 : n; held.far = Math.max(held.far, Math.abs(e.clientX - held.x)); w = w * .5 + (m - v) / dt * .5; held.t = e.timeStamp; v = m; draw(); show(); });
+  // Let go, it runs on: how far is worked out at once, so that it always comes to rest on a mark.
+  const drop = (e) => { if (!held) return; const h = held; held = null; if (h.far < 5) { to = clip(Math.round(v + h.a), MIN, MAX); w = 0; } else { if (e.timeStamp - h.t > 90) w = 0; to = clip(Math.round(v + clip(w, -900, 900) * .22), MIN, MAX); } go(); };
+  slot.addEventListener('pointerup', drop); slot.addEventListener('pointercancel', drop);
+  key.addEventListener('input', () => { to = key.value / 10; key.value = to * 10; go(); }); key.addEventListener('keydown', (e) => { const by = { PageUp: 10, PageDown: -10, ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, Home: -1e4, End: 1e4 }[e.key]; if (by) { e.preventDefault(); to = clip(Math.round(to) + by, MIN, MAX); go(); } });
+  slot.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); to = clip(Math.round(to + e.deltaX / 12), MIN, MAX); go(); }, { passive: false });
+  const size = () => { const d = Math.min(2, devicePixelRatio); W = slot.clientWidth; H = slot.clientHeight; R = W * .54; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); IVORY = tint('.93 .018 86'); DEEP = tint('.5 .03 70'); INK = tint('.24 .03 50'); const f = getComputedStyle($('h2')); c.font = `${f.fontWeight} ${H * .24}px ${f.fontFamily}`; c.textAlign = 'center'; c.textBaseline = 'middle'; draw(); show(); };
+  new ResizeObserver(size).observe(slot); size(); document.fonts?.ready.then(size);
+}
+</script>

@@ -1,0 +1,61 @@
+<!--
+id: ctl-blinds
+title: Slats you turn, and the sun comes in as stripes
+use: how much light, how much of something is let through: a blind, a filter, privacy
+not: only open or shut; that is a switch
+motion: slats and stripes turn with the slider at once; each slat a hair after the one above it
+keys: a slider: arrows two, Page keys ten, Home shut, End open
+picture: one wooden chair by a white wall; the stripes are the same picture, brighter, so the light lies on the real things
+-->
+<style>
+.c-ctl-blinds{--o:.5;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-blinds .in{position:relative;height:29rem}
+.c-ctl-blinds .room{position:absolute;inset:0}
+.c-ctl-blinds .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.c-ctl-blinds .dim{filter:brightness(calc(.3 + var(--o)*.16)) saturate(.8)}
+.c-ctl-blinds .room::after{content:"";position:absolute;inset:0;background:oklch(from var(--accent) .5 .06 258/.2);mix-blend-mode:multiply}
+.c-ctl-blinds .sun{position:absolute;inset:0;z-index:1;opacity:calc(min(1,var(--o)*5))}
+.c-ctl-blinds .sun img{filter:brightness(1.06) sepia(.34) saturate(1.35) contrast(1.04)}
+/* the window: the far side is the sky, the slats hang before it */
+.c-ctl-blinds .window{position:absolute;z-index:2;left:clamp(22px,5cqi,58px);top:clamp(20px,3cqi,32px);width:min(23rem,38cqi);height:15rem;border-radius:5px;background:linear-gradient(oklch(from var(--accent) .8 .09 240),oklch(from var(--accent) .95 .05 88) 78%,oklch(from var(--accent) .9 .07 80));box-shadow:0 0 0 11px oklch(from var(--accent) calc(.42 + var(--o)*.4) .008 80),0 0 0 12px rgb(0 0 0/.3),0 -1px 0 11.5px rgb(255 255 255/.3),0 26px 40px 4px rgb(0 0 0/.4);overflow:hidden;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-blinds .window::after{content:"";position:absolute;inset:0;box-shadow:inset 0 12px 16px -6px rgb(0 0 0/.55),inset 8px 0 12px -8px rgb(0 0 0/.5),inset -8px 0 12px -8px rgb(0 0 0/.5)}
+.c-ctl-blinds .slat{position:absolute;left:-2px;right:-2px;height:var(--h);translate:0 -50%;border-radius:2px;background:linear-gradient(rgb(255 255 255/calc(.5*var(--u))),#0000 40%,rgb(0 0 0/.28)),oklch(from var(--accent) calc(.5 + .4*var(--u)) .018 78);box-shadow:0 1px 1px rgb(0 0 0/.35);transition:height .16s ease-out var(--d),background-color .16s var(--d)}
+.c-ctl-blinds .held .slat{transition-duration:.05s}
+.c-ctl-blinds .cord{position:absolute;top:0;bottom:0;width:2px;background:rgb(255 255 255/.85);box-shadow:1px 0 1px rgb(0 0 0/.4)}
+.c-ctl-blinds .cord:nth-last-child(1){left:18%}.c-ctl-blinds .cord:nth-last-child(2){right:18%}
+/* the sill is the track */
+.c-ctl-blinds .sill{position:absolute;z-index:3;left:calc(clamp(22px,5cqi,58px) - 26px);top:calc(clamp(20px,3cqi,32px) + 15rem + 11px);width:calc(min(23rem,38cqi) + 52px);height:58px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-blinds .sill:active{cursor:grabbing}
+.c-ctl-blinds .sill::before{content:"";position:absolute;inset:0 0 12px;border-radius:5px;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.1) 8%,#0000 60%,rgb(0 0 0/.3) 64%,rgb(0 0 0/.16)),oklch(from var(--accent) calc(.5 + var(--o)*.36) .012 80);box-shadow:0 14px 20px -4px rgb(0 0 0/.6),0 2px 2px rgb(0 0 0/.4)}
+.c-ctl-blinds .sill::after{content:"";position:absolute;left:30px;right:30px;top:12px;height:8px;border-radius:9px;background:rgb(0 0 0/.42);box-shadow:inset 0 2px 2px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.4)}
+.c-ctl-blinds .bob{position:absolute;z-index:1;left:calc(8px + var(--v)*(100% - 60px));top:-7px;width:44px;height:44px;border-radius:50%;background:radial-gradient(44% 28% at 44% 16%,#fff,#0000),linear-gradient(oklch(from var(--accent) .83 .1 72),oklch(from var(--accent) .62 .115 58) 55%,oklch(from var(--accent) .4 .085 50));box-shadow:0 2px 3px rgb(0 0 0/.4),0 12px 14px -2px rgb(0 0 0/.6)}
+.c-ctl-blinds .sill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-blinds .sill:has(:focus-visible){outline:3px solid #fff;outline-offset:3px;border-radius:9px}
+.c-ctl-blinds .say{position:absolute;z-index:3;left:calc(clamp(22px,5cqi,58px) - 12px);bottom:clamp(18px,2.6cqi,28px);text-shadow:0 2px 14px rgb(0 0 0/.5)}
+.c-ctl-blinds h2{margin:0;font:var(--display-weight) clamp(2.3rem,5.4cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-blinds p{margin:8px 0 0;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+@container (max-width:44rem){.c-ctl-blinds .in{height:36rem}.c-ctl-blinds .window{width:min(15rem,58cqi);height:14rem;left:34px;top:34px}.c-ctl-blinds .sill{top:calc(34px + 14rem + 11px);left:12px;width:calc(min(15rem,58cqi) + 44px)}.c-ctl-blinds .say{left:22px}.c-ctl-blinds .in::after{content:"";position:absolute;z-index:2;inset:68% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.72));pointer-events:none}.c-ctl-blinds .room img{object-position:72% 100%}}
+@media (forced-colors:active){.c-ctl-blinds .bob{border:3px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-blinds *{transition:none!important}}
+</style>
+<section class="c-ctl-blinds" aria-labelledby="ctl-blinds-h"><div class="in">
+  <div class="room"><img class="dim" src="pictures/made-5.webp" alt="One wooden chair with a round back, alone by a white wall"><div class="sun"><img src="pictures/made-5.webp" alt=""></div></div>
+  <div class="window" aria-hidden="true"></div>
+  <div class="sill"><span class="bob"></span><input type="range" name="slats" min="0" max="100" value="58" aria-label="How far the slats are open"></div>
+  <div class="say"><h2 id="ctl-blinds-h"></h2><p role="status"></p></div>
+</div></section>
+<script type="module">
+const clip = (v, a, b) => Math.max(a, Math.min(b, v)), N = 13, WORDS = ['Shut', 'A crack of light', 'Half light', 'Afternoon', 'Full sun'];
+for (const s of document.querySelectorAll('.c-ctl-blinds')) {
+  const $ = (q) => s.querySelector(q), win = $('.window'), sill = $('.sill'), key = $('input'), sun = $('.sun'); let v = key.value / 100, held = null;
+  win.innerHTML = Array.from({ length: N }, (_, i) => `<i class="slat" style="top:${((i + .5) / N * 100).toFixed(2)}%;--d:${i * 9}ms"></i>`).join('') + '<i class="cord"></i><i class="cord"></i>'; const slats = win.querySelectorAll('.slat');
+  // A slat seen from the front is as high as the sine of its turn. What it does not cover lets the light by; the stripes are just that much.
+  const show = () => { const turn = (1 - v) * 90 / 57.2958, cover = Math.max(.07, Math.sin(turn) * 1.08), open = clip(1 - Math.sin(turn) * 1.02, 0, .92), w = Math.round(v * 100); for (const l of slats) { l.style.setProperty('--h', `${(win.clientHeight / N * cover).toFixed(2)}px`); l.style.setProperty('--u', (Math.cos(turn) * .8 + .1).toFixed(3)); }
+    const P = 100 / N, W = sun.clientWidth < 700, soft = 1.1, half = P * open / 2, c = P / 2, a = Math.max(0, c - half - soft / 2), b = Math.max(a, c - half + soft / 2), d = Math.min(P, c + half - soft / 2), e = Math.min(P, c + half + soft / 2), bars = `repeating-linear-gradient(${W ? 158 : 164}deg,#0000 0 ${a.toFixed(2)}%,#000 ${Math.min(b, c).toFixed(2)}% ${Math.max(d, c).toFixed(2)}%,#0000 ${e.toFixed(2)}% ${P.toFixed(2)}%)`, pool = W ? 'linear-gradient(105deg,#0000 24%,#000 40% 92%,#0000)' : 'linear-gradient(100deg,#0000 37%,#000 46% 84%,#0000 95%)';
+    sun.style.maskImage = sun.style.webkitMaskImage = open ? `${bars},${pool}` : 'linear-gradient(#0000,#0000)'; sun.style.maskComposite = 'intersect'; sun.style.webkitMaskComposite = 'source-in'; s.style.setProperty('--o', open.toFixed(3)); s.style.setProperty('--v', v.toFixed(4)); $('h2').textContent = WORDS[!w ? 0 : w < 34 ? 1 : w < 56 ? 2 : w < 86 ? 3 : 4]; const t = w ? `Slats ${w}% open` : 'No light gets in'; $('p').textContent = t; key.value = w; key.setAttribute('aria-valuetext', `${w} percent open`); };
+  const set = (n) => { v = clip(n, 0, 1); show(); }, end = () => { if (!held) return; held = null; win.classList.remove('held'); v = key.value / 100; key.dispatchEvent(new Event('change', { bubbles: true })); };
+  const take = (el, way) => { el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); win.classList.add('held'); if (el === sill) { const r = sill.getBoundingClientRect(), at = (e.clientX - r.left - 30) / (r.width - 60); if (Math.abs(at - v) * (r.width - 60) > 24) set(at); } held = { el, x: e.clientX, y: e.clientY, v }; }); el.addEventListener('pointermove', (e) => { if (held?.el === el) set(held.v + way(e, held)); }); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); };
+  take(sill, (e, h) => (e.clientX - h.x) / (sill.clientWidth - 60)); take(win, (e, h) => (h.y - e.clientY) / (win.clientHeight * .8));
+  key.addEventListener('input', () => set(key.value / 100)); key.addEventListener('keydown', (e) => { const by = { ArrowUp: 2, ArrowRight: 2, ArrowDown: -2, ArrowLeft: -2, PageUp: 10, PageDown: -10 }[e.key]; if (by) { e.preventDefault(); set((+key.value + by) / 100); } }); new ResizeObserver(show).observe(s); show();
+}
+</script>

@@ -84,6 +84,22 @@ Colour picker | swatches, wheel | *ctl-colour
 Light and dark switch | | *ctl-theme
 Volume and brightness | thick phone-style bars | *soft-set
 Chips | choose, remove, add | *status-chip
+Lamp cord you draw down | off, lit, swings back | *ctl-pull-cord
+Brass bolt on a door | open, locked, half way | *ctl-latch
+Drop that lets go | plain, sweet, the neck stretches | *ctl-rope-switch
+Silver in a tilting tube | off, on | *ctl-tilt-switch
+Four faders on felt | rain, wind, sea, fire | *ctl-fader-bank
+Wheel sunk in the table | grams, runs on, sums follow | *ctl-tuner
+Soft stick, warm and bright | stays or springs back | *ctl-joystick
+Kitchen timer you wind | off, running, ringing | *ctl-hourglass-time
+Counting frame with beads | none to forty | *ctl-beads
+Stones piled one to five | five states, lean and sway | *ctl-scale-stones
+Face on a slider | seven words, awful to wonderful | *ctl-mood
+Price flags on a hill | two handles, true count | *ctl-range-two
+List ticked in ink | ticked, rubbed out, all done | *ctl-ink-check
+Water drop in a tray of choices | dry, mist, shower, soak | *ctl-seg-water
+Oak ring thermostat | wanted and now, heating, cooling | *ctl-temp
+Slats and stripes of sun | shut to full sun | *ctl-blinds
 ## D. Navbars for the web | navbar | Navbar | It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.
 Simple bar | logo, links, one button | *nav-site
 Floating glass bar | | *nav-glass

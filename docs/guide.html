@@ -6233,6 +6233,922 @@ for (const s of document.querySelectorAll('.c-state')) {
   for (const t of ['scroll', 'resize']) addEventListener(t, () => menu.matches(':popover-open') && place(), { passive: true, capture: true });
 }
 <\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-pull-cord"><div class="g-note"><h3>A cord you draw down, and the room is lit</h3><p>For one lamp or one thing that is on or off, where the switch may be a moment of its own.</p><p><b>Not for</b> a list of settings; twelve cords in a row are a curtain.</p><p><b>Moves:</b> the cord follows the hand 1:1 and gets stiff; at the click the light comes on in 90ms; let go, it swings back on its own weight.</p><button type="button" class="g-take" data-take="antislop component ctl-pull-cord">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-pull-cord{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-pull-cord .room{position:absolute;left:0;width:100%;aspect-ratio:3/4;top:50%;translate:0 -53%}
+.c-ctl-pull-cord .room img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.c-ctl-pull-cord .off{filter:grayscale(.75) brightness(.3) contrast(.86)}
+/* moonlight, and two lamps that are out */
+.c-ctl-pull-cord .moon{position:absolute;inset:0;background:radial-gradient(14% 9% at 8.5% 52%,rgb(0 0 0/.34) 20%,#0000),radial-gradient(14% 9% at 86% 54.5%,rgb(0 0 0/.34) 20%,#0000),radial-gradient(30% 22% at 9% 47%,rgb(0 0 0/.5),#0000),radial-gradient(30% 22% at 88% 50%,rgb(0 0 0/.5),#0000),linear-gradient(115deg,oklch(from var(--accent) .5 .09 255/.3),oklch(from var(--accent) .3 .08 265/.42) 60%)}
+.c-ctl-pull-cord .lit{opacity:0;transition:opacity .34s ease-in}
+.c-ctl-pull-cord.on .lit{opacity:1;transition:opacity .09s ease-out}
+.c-ctl-pull-cord::after{content:"";position:absolute;inset:44% 0 0;z-index:0;background:linear-gradient(#0000,rgb(0 0 0/.72));pointer-events:none}
+.c-ctl-pull-cord .cord{position:absolute;z-index:2;left:74.5%;top:0;width:96px;height:100%;margin-left:-48px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-pull-cord .cord:active{cursor:grabbing}
+.c-ctl-pull-cord input{position:absolute;left:24px;top:190px;width:48px;height:64px;margin:0;opacity:0;pointer-events:none}
+.c-ctl-pull-cord svg{position:absolute;left:48px;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.c-ctl-pull-cord .ring{fill:none;stroke:none}.c-ctl-pull-cord :focus-visible~svg .ring{stroke:#fff;stroke-width:3}
+.c-ctl-pull-cord .shade{opacity:.25;transition:opacity .2s}.c-ctl-pull-cord.on .shade{opacity:0}
+.c-ctl-pull-cord .say{position:absolute;z-index:1;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);right:22px;pointer-events:none}
+.c-ctl-pull-cord h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-pull-cord p{margin:8px 0 0;font-weight:550;font-size:1.0625rem;line-height:1.4}
+@media (forced-colors:active){.c-ctl-pull-cord input{opacity:1;pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){.c-ctl-pull-cord *{transition:none!important}}
+</style>
+<section class="c-ctl-pull-cord" aria-labelledby="ctl-pull-cord-h">
+  <div class="room"><img class="off" src="../skills/anti-slop-design-pro/assets/pictures/room-3.webp" alt="A made bed in a timber cabin, a woven hanging above it and a lamp on either side"><div class="moon"></div><img class="lit" src="../skills/anti-slop-design-pro/assets/pictures/room-3.webp" alt=""></div>
+  <label class="cord"><input type="checkbox" role="switch" aria-label="Bedside lamps"><svg aria-hidden="true"><defs>
+    <linearGradient id="ctl-pull-cord-w"><stop stop-color="oklch(from var(--accent) .42 .09 48)"/><stop offset=".3" stop-color="oklch(from var(--accent) .82 .1 68)"/><stop offset=".55" stop-color="oklch(from var(--accent) .62 .12 56)"/><stop offset="1" stop-color="oklch(from var(--accent) .28 .07 42)"/></linearGradient>
+    <linearGradient id="ctl-pull-cord-b"><stop stop-color="oklch(from var(--accent) .5 .09 70)"/><stop offset=".32" stop-color="oklch(from var(--accent) .97 .06 96)"/><stop offset=".6" stop-color="oklch(from var(--accent) .7 .11 80)"/><stop offset="1" stop-color="oklch(from var(--accent) .36 .07 62)"/></linearGradient></defs>
+    <path class="c0" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="5"/><path class="c1" fill="none" stroke="oklch(from var(--accent) .9 .03 85)" stroke-width="3.4"/><path class="c2" fill="none" stroke="oklch(from var(--accent) .5 .05 65)" stroke-width="3.4" stroke-dasharray="1.6 3.4"/>
+    <g class="grip"><rect class="ring" x="-29" y="-12" width="58" height="92" rx="29"/><path d="M-6 0h12l2.5 9h-17z" fill="url(#ctl-pull-cord-b)"/><path d="M-8 9h16c3 11 13 20 13 34 0 15-9 24-21 24s-21-9-21-24c0-14 10-23 13-34z" fill="url(#ctl-pull-cord-w)"/><path d="M-19.5 34c6 3 33 3 39 0M-21 41c7 3.6 35 3.6 42 0" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.3"/><path d="M-10 20c-4 6-7 12-7 20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><path class="shade" d="M-8 0h16c3 20 13 29 13 43 0 15-9 24-21 24s-21-9-21-24c0-14 10-23 13-43z"/></g></svg></label>
+  <div class="say"><h2 id="ctl-pull-cord-h">Lights out</h2><p role="status">Draw the cord down.</p></div>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+for (const s of document.querySelectorAll('.c-ctl-pull-cord')) {
+  const $ = (q) => s.querySelector(q), cord = $('.cord'), key = $('input'), L = 184, CLICK = 46, lines = s.querySelectorAll('.c0,.c1,.c2'), grip = $('.grip');
+  let x = 0, y = 0, vx = 0, vy = 0, held = null, armed = true, mine = false, raf = 0, last = 0;
+  const say = () => { const on = key.checked; s.classList.toggle('on', on); $('h2').textContent = on ? 'Good evening' : 'Lights out'; $('p').textContent = on ? 'Both lamps are lit.' : 'Dark. Draw the cord down.'; };
+  const flip = () => { key.checked = !key.checked; say(); key.dispatchEvent(new Event('change', { bubbles: true })); };
+  // Between hand and ceiling the cord is straight; let go, it hangs in a bow behind its weight.
+  const draw = () => { const b = held ? 0 : Math.max(-26, Math.min(26, -vx * .03)) + Math.max(0, -y) * .5, d = `M0-4Q${x * .4 + b} ${(L + y) * .55} ${x} ${L + y}`; for (const l of lines) l.setAttribute('d', d); grip.setAttribute('transform', `translate(${x} ${L + y}) rotate(${Math.atan2(-x, L + y) * 57.3 + (held ? 0 : vx * .02)})`); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; if (!held) for (; dt > 0; dt -= .004) { vy += (-420 * y - 17 * vy) * .004; y += vy * .004; vx += (-46 * x - 1.7 * vx) * .004; x += vx * .004; } draw(); raf = held || Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) > .4 ? requestAnimationFrame(step) : (x = y = vx = vy = 0, draw(), 0); };
+  const go = () => { if (calm.matches && !held) { x = y = vx = vy = 0; draw(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tug = () => { if (calm.matches) return; y = CLICK; vx += 60; go(); };
+  cord.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); mine = true; cord.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { x: e.clientX - x, y: e.clientY - y, t: e.timeStamp, far: 0 }; armed = true; });
+  cord.addEventListener('pointermove', (e) => { if (!held) return; const px = x, py = y, dt = Math.max(4, e.timeStamp - held.t) / 1000; held.t = e.timeStamp; const dy = e.clientY - held.y; held.far = Math.max(held.far, Math.hypot(dy, e.clientX - held.x)); y = dy < 0 ? dy * .25 : dy < CLICK ? dy : CLICK + 34 * (1 - Math.exp((CLICK - dy) / 60)); x = Math.max(-90, Math.min(90, (e.clientX - held.x) * .8)); vx = (x - px) / dt * .5; vy = (y - py) / dt * .3; if (armed && y >= CLICK) { armed = false; flip(); } if (y < CLICK * .4) armed = true; if (!raf) draw(); });
+  const drop = () => { if (!held) return; const tap = held.far < 6; held = null; if (tap) { flip(); tug(); } go(); };
+  cord.addEventListener('pointerup', drop); cord.addEventListener('pointercancel', () => { held = null; go(); });
+  cord.addEventListener('click', (e) => { if (mine && e.target !== key) e.preventDefault(); mine = false; }); key.addEventListener('click', () => { say(); tug(); });
+  say(); $('p').textContent = 'Draw the cord down.'; draw();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-latch"><div class="g-note"><h3>A brass bolt that has to go all the way</h3><p>For locking and unlocking, or anything that should never happen by half: a door, a gate, a vault, a finished form.</p><p><b>Not for</b> small settings changed often.</p><p><b>Moves:</b> the bolt follows the hand and the door swings to as it goes; let go half way and a spring takes it back.</p><button type="button" class="g-take" data-take="antislop component ctl-latch">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-latch{--v:0;--brass:linear-gradient(oklch(from var(--accent) .7 .1 78),oklch(from var(--accent) .97 .055 98) 14%,oklch(from var(--accent) .82 .11 86) 30%,oklch(from var(--accent) .58 .1 72) 58%,oklch(from var(--accent) .4 .075 62) 80%,oklch(from var(--accent) .7 .1 78) 94%,oklch(from var(--accent) .46 .08 66));--wood:oklch(from var(--accent) .47 .085 238);--go:clamp(5.4rem,15cqi,10rem);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:27rem;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-latch>img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:30% 50%}
+.c-ctl-latch .room{position:absolute;inset:0;perspective:1500px;perspective-origin:60% 45%}
+.c-ctl-latch .door,.c-ctl-latch .jamb{position:absolute;top:0;bottom:0;background:linear-gradient(rgb(255 255 255/.13),#0000 40%,rgb(0 0 0/.3)),var(--wood)}
+.c-ctl-latch .door{left:0;top:-70px;bottom:-70px;width:76%;transform-origin:0 50%;box-shadow:inset -3px 0 2px rgb(255 255 255/.3),5px 0 0 oklch(from var(--wood) .3 .05 h)}
+.c-ctl-latch .door::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(25% - 5px),rgb(0 0 0/.42) calc(25% - 5px) calc(25% - 2px),rgb(255 255 255/.24) calc(25% - 2px) calc(25% - .5px),#0000 calc(25% - .5px) 25%)}
+.c-ctl-latch .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.55;mix-blend-mode:soft-light}
+.c-ctl-latch .dusk{position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.42),#0000 70%);opacity:calc(.3 + var(--v)*.7)}
+.c-ctl-latch .jamb{left:76.4%;right:0;box-shadow:inset 2px 0 1px rgb(255 255 255/.34),inset 16px 0 0 -13px rgb(0 0 0/.4),-14px 0 26px -4px rgb(0 0 0/.5);background-color:oklch(from var(--wood) calc(l + .06) c h)}
+/* the bolt lies on its plate, under two straps; the keep waits on the frame */
+.c-ctl-latch label{position:absolute;right:0;top:50%;width:calc(var(--go) + clamp(9.9rem,20cqi,14rem));height:132px;translate:0 -50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-latch label:active{cursor:grabbing}
+.c-ctl-latch input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.c-ctl-latch .plate{position:absolute;inset:22px 12px;border-radius:10px;background:linear-gradient(rgb(255 255 255/.34),#0000 9%,#0000 90%,rgb(0 0 0/.3)),repeating-linear-gradient(90deg,rgb(255 255 255/.05) 0 1px,rgb(0 0 0/.05) 1px 3px),oklch(from var(--accent) .66 .095 78);box-shadow:0 1px 0 rgb(255 255 255/.6) inset,0 2px 2px rgb(0 0 0/.5),0 12px 18px -4px rgb(0 0 0/.55)}
+.c-ctl-latch :focus-visible~.plate{outline:3px solid #fff;outline-offset:5px}
+.c-ctl-latch .plate::after{content:"";position:absolute;width:var(--go);height:0}
+.c-ctl-latch .plate i,.c-ctl-latch .keep i{position:absolute;width:13px;height:13px;border-radius:50%;background:linear-gradient(var(--a,24deg),#0000 44%,rgb(0 0 0/.72) 45% 56%,#0000 57%),radial-gradient(circle at 40% 25%,oklch(from var(--accent) .95 .06 94),oklch(from var(--accent) .56 .09 70) 80%);box-shadow:0 1px 1px rgb(0 0 0/.6)}
+.c-ctl-latch .plate i:nth-child(1){left:9px;top:7px}.c-ctl-latch .plate i:nth-child(2){left:9px;bottom:7px;--a:80deg}
+.c-ctl-latch .bolt{position:absolute;left:28px;right:calc(var(--go) - 48px);top:48px;height:36px;border-radius:6px 16px 16px 6px;background:var(--brass);box-shadow:0 7px 9px rgb(0 0 0/.5);transform:translateX(calc(var(--v)*var(--go)))}
+.c-ctl-latch .knob{position:absolute;left:28px;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 42% 22%,#fff,oklch(from var(--accent) .95 .07 95) 12%,oklch(from var(--accent) .78 .115 84) 38%,oklch(from var(--accent) .5 .095 68) 70%,oklch(from var(--accent) .34 .07 58) 92%,oklch(from var(--accent) .6 .09 74));box-shadow:0 2px 2px rgb(0 0 0/.4),0 16px 18px -2px rgb(0 0 0/.6);transition:scale .3s var(--spring)}
+.c-ctl-latch label:active .knob{scale:.96}
+.c-ctl-latch .strap{position:absolute;top:36px;width:30px;height:60px;border-radius:8px;background:linear-gradient(90deg,rgb(0 0 0/.34),#0000 24%,rgb(255 255 255/.3) 40%,#0000 60%,rgb(0 0 0/.4)),var(--brass);box-shadow:0 3px 4px rgb(0 0 0/.5)}
+.c-ctl-latch .s1{right:clamp(56px,10cqi,108px)}.c-ctl-latch .s2{right:18px}
+.c-ctl-latch .keep{position:absolute;left:14px;top:50%;width:clamp(54px,8.5cqi,88px);height:88px;translate:0 -50%;border-radius:10px;background:linear-gradient(rgb(255 255 255/.34),#0000 9%,#0000 90%,rgb(0 0 0/.3)),oklch(from var(--accent) .66 .095 78);box-shadow:0 1px 0 rgb(255 255 255/.6) inset,0 2px 2px rgb(0 0 0/.5),0 12px 18px -4px rgb(0 0 0/.55)}
+.c-ctl-latch .keep::before{content:"";position:absolute;left:-1px;top:24px;width:74%;height:40px;border-radius:0 18px 18px 0;background:linear-gradient(#000,rgb(0 0 0/.55));box-shadow:0 1px 0 rgb(255 255 255/.45)}
+.c-ctl-latch .keep i{right:7px;top:7px}.c-ctl-latch .keep i+i{top:auto;bottom:7px;--a:100deg}
+.c-ctl-latch .cover{position:absolute;left:calc(76.4% + 14px);width:clamp(34px,5cqi,52px);top:50%;height:60px;translate:0 -50%;border-radius:8px;background:linear-gradient(90deg,rgb(0 0 0/.3),#0000 30%,rgb(255 255 255/.24) 46%,#0000 66%,rgb(0 0 0/.36)),var(--brass);box-shadow:0 3px 5px rgb(0 0 0/.5);pointer-events:none}
+.c-ctl-latch .say{position:absolute;z-index:1;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);width:min(24rem,66%);pointer-events:none;text-shadow:0 1px 2px rgb(0 0 0/.4)}
+.c-ctl-latch h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-latch p{position:absolute;z-index:1;margin:0;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);width:62%;font-weight:550;font-size:1.0625rem;line-height:1.4;text-wrap:balance;text-shadow:0 1px 2px rgb(0 0 0/.5)}
+@media (forced-colors:active){.c-ctl-latch .bolt,.c-ctl-latch .keep{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-latch *{transition:none!important}}
+</style>
+<section class="c-ctl-latch" aria-labelledby="ctl-latch-h">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/place-24.webp" alt="A cove with bright green water between dark rocks">
+  <div class="room"><div class="jamb"><svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#ctl-latch-g)"/></svg><span class="keep"><i></i><i></i></span></div>
+    <div class="door"><svg class="grain" aria-hidden="true"><filter id="ctl-latch-g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".11 .004" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -.9"/></filter><rect width="100%" height="100%" filter="url(#ctl-latch-g)"/></svg><div class="dusk"></div>
+      <label><input type="checkbox" role="switch" aria-label="Bolt on the boat shed door"><span class="plate"><i></i><i></i></span><span class="bolt"><span class="knob"></span></span><span class="strap s1"></span><span class="strap s2"></span></label></div>
+    <span class="cover"></span></div>
+  <div class="say"><h2 id="ctl-latch-h">The boat shed</h2></div><p role="status">Open. Push the bolt all the way home.</p>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v));
+for (const s of document.querySelectorAll('.c-ctl-latch')) {
+  const $ = (q) => s.querySelector(q), grab = $('label'), key = $('input'), door = $('.door'), say = $('p');
+  let v = 0, w = 0, to = 0, held = null, mine = false, raf = 0, last = 0;
+  // The first part of the way shuts the door; only then can the bolt go in.
+  const draw = () => { const k = clip(v / .42, 0, 1), a = 23 * (1 - k * k * (3 - 2 * k)); s.style.setProperty('--v', v.toFixed(4)); door.style.transform = `rotateY(${a.toFixed(2)}deg)`; };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0 && !held; dt -= .004) { w += (260 * (to - v) - 19 * w) * .004; v += w * .004; if (v > 1 || v < 0) { v = clip(v, 0, 1); w *= -.32; } } draw(); raf = !held && (Math.abs(to - v) > .0008 || Math.abs(w) > .01) ? requestAnimationFrame(step) : 0; if (!raf && !held) { v = to; w = 0; draw(); } };
+  const go = () => { if (calm.matches) { v = to; w = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = (back) => { say.textContent = back ? (to ? 'Still locked. Draw it all the way back.' : 'Not locked. It has to go all the way.') : to ? 'Locked. The boats are safe.' : 'Open. The water is right there.'; };
+  const set = (on) => { to = +on; if (key.checked !== !!on) { key.checked = !!on; key.dispatchEvent(new Event('change', { bubbles: true })); } tell(); go(); };
+  grab.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); mine = true; grab.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { x: e.clientX, v, t: e.timeStamp, far: 0, way: parseFloat(getComputedStyle($('.plate'), '::after').width) || 100 }; });
+  grab.addEventListener('pointermove', (e) => { if (!held) return; const d = e.clientX - held.x, n = clip(held.v + d / held.way, -.03, 1.02), dt = Math.max(4, e.timeStamp - held.t) / 1000; held.far = Math.max(held.far, Math.abs(d)); w = (n - v) / dt * .6; held.t = e.timeStamp; v = n; draw(); });
+  grab.addEventListener('pointerup', () => { if (!held) return; const tap = held.far < 5; held = null; if (tap) return set(!to); const end = to ? v < .16 : v > .84; if (end) set(!to); else { tell(true); go(); } });
+  grab.addEventListener('pointercancel', () => { held = null; go(); });
+  grab.addEventListener('click', (e) => { if (mine && e.target !== key) e.preventDefault(); mine = false; }); key.addEventListener('click', () => { to = +key.checked; tell(); go(); });
+  to = v = +key.checked; draw();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-rope-switch"><div class="g-note"><h3>A drop of honey that has to let go of one side</h3><p>For one choice between two, where the change is worth a second: sweet or plain, summer or winter, ours or yours.</p><p><b>Not for</b> a settings page with many switches; the honey would take the eye each time.</p><p><b>Moves:</b> the drop follows the hand 1:1 and stays joined to where it was by a neck that thins and breaks; the other side reaches out and takes it.</p><button type="button" class="g-take" data-take="antislop component ctl-rope-switch">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-rope-switch{--v:0;--ink2:oklch(from var(--accent) .3 .07 55);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink2);font-family:var(--font-body);background:radial-gradient(80% 70% at 50% -10%,rgb(255 255 255/.7),#0000),color-mix(in oklab,oklch(from var(--accent) .85 .16 82) calc(var(--v)*100%),oklch(from var(--accent) .9 .025 175))}
+.c-ctl-rope-switch::before{content:"";display:block;height:25rem}
+.c-ctl-rope-switch .row{position:absolute;inset:0 clamp(18px,4cqi,44px);display:grid;grid-template-columns:1fr minmax(0,28rem) 1fr;align-items:center;gap:clamp(10px,2cqi,24px)}
+.c-ctl-rope-switch h2{margin:0;font:var(--display-weight) clamp(2.6rem,7.4cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);transition:opacity .3s}
+.c-ctl-rope-switch h2:last-of-type{text-align:right}
+.c-ctl-rope-switch .no{opacity:.62}
+.c-ctl-rope-switch label{position:relative;display:block;aspect-ratio:480/210;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-rope-switch label:active{cursor:grabbing}
+.c-ctl-rope-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-rope-switch .dish{position:absolute;inset:0;border-radius:999px;background:linear-gradient(oklch(from var(--accent) .9 .012 80),#fff 60%);box-shadow:inset 0 3px 5px rgb(0 0 0/.14),inset 0 16px 26px -10px rgb(0 0 0/.16),0 0 0 9px #fff,0 0 0 10px rgb(0 0 0/.05),0 26px 34px -6px rgb(0 0 0/.24),0 8px 8px -2px rgb(0 0 0/.12)}
+.c-ctl-rope-switch .dish::before,.c-ctl-rope-switch .dish::after{content:"";position:absolute;top:50%;width:31%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 50% 85%,#fff,oklch(from var(--accent) .87 .015 80));box-shadow:inset 0 6px 12px rgb(0 0 0/.18),0 2px 1px #fff}
+.c-ctl-rope-switch .dish::before{left:23%}.c-ctl-rope-switch .dish::after{left:77%}
+.c-ctl-rope-switch :focus-visible~.dish{outline:3px solid var(--ink2);outline-offset:14px}
+.c-ctl-rope-switch label svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-ctl-rope-switch p{position:absolute;left:0;right:0;bottom:clamp(20px,3.4cqi,34px);margin:0;padding:0 22px;text-align:center;font-weight:600;font-size:1.0625rem}
+@container (max-width:44rem){.c-ctl-rope-switch::before{content:"";display:block;height:25rem}
+.c-ctl-rope-switch .row{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;gap:30px 0;padding-bottom:26px}.c-ctl-rope-switch label{grid-area:2/1/3/3}.c-ctl-rope-switch h2{font-size:clamp(2.6rem,13cqi,4rem)}}
+@media (forced-colors:active){.c-ctl-rope-switch .dish{border:2px solid ButtonText}.c-ctl-rope-switch .body{fill:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ctl-rope-switch *{transition:none!important}}
+</style>
+<section class="c-ctl-rope-switch" aria-label="Tea, plain or with honey"><div class="row">
+  <h2>Plain</h2>
+  <label><input type="checkbox" role="switch" aria-label="Honey in the tea"><span class="dish"></span><svg viewBox="0 0 480 210" aria-hidden="true"><defs>
+    <linearGradient id="ctl-rope-switch-h" gradientUnits="userSpaceOnUse" x1="0" y1="38" x2="0" y2="172"><stop stop-color="oklch(from var(--accent) .74 .17 66)"/><stop offset=".5" stop-color="oklch(from var(--accent) .7 .18 62)"/><stop offset="1" stop-color="oklch(from var(--accent) .87 .17 86)"/></linearGradient>
+    <filter id="ctl-rope-switch-s" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="9"/></filter><filter id="ctl-rope-switch-i" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="ctl-rope-switch-c"><path class="p"/></clipPath></defs>
+    <path class="p" transform="translate(0 17)" fill="oklch(from var(--accent) .6 .17 60)" fill-opacity=".6" filter="url(#ctl-rope-switch-s)"/><path class="p body" fill="url(#ctl-rope-switch-h)"/>
+    <g clip-path="url(#ctl-rope-switch-c)"><path class="p" fill="none" stroke="oklch(from var(--accent) .5 .15 48)" stroke-width="13" filter="url(#ctl-rope-switch-i)" stroke-opacity=".75"/><path class="p" transform="translate(0 -7)" fill="none" stroke="oklch(from var(--accent) .96 .12 96)" stroke-width="7" filter="url(#ctl-rope-switch-i)" stroke-opacity=".8"/></g>
+    <path class="g1" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-opacity=".9"/><circle class="g2" r="4.5" fill="#fff" fill-opacity=".85"/></svg></label>
+  <h2>Sweet</h2></div>
+  <p role="status">Tea, as it comes.</p>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), A = 110, B = 370, Y = 105, R = 61, BREAK = 178, DEW = 11, clip = (v, a, b) => Math.max(a, Math.min(b, v)), f = (n) => n.toFixed(1);
+// Where the skin between two drops on one line leaves each of them, and how far it bends: null when they are too far apart.
+const skin = (p, q, far) => { const d = q.x - p.x; if (d > far) return null; const k = 1 - d / far, on = d < p.r + q.r, u1 = on ? Math.acos((p.r ** 2 + d * d - q.r ** 2) / (2 * p.r * d)) : 0, u2 = on ? Math.acos((q.r ** 2 + d * d - p.r ** 2) / (2 * q.r * d)) : 0, m = Math.acos(clip((p.r - q.r) / d, -1, 1)), s = .22 + .4 * k, a = u1 + (m - u1) * s, b = Math.PI - u2 - (Math.PI - u2 - m) * s, P = [p.x + p.r * Math.cos(a), p.r * Math.sin(a)], Q = [q.x + q.r * Math.cos(b), q.r * Math.sin(b)], h = Math.hypot(Q[0] - P[0], Q[1] - P[1]) * .42, low = 1.3 + 5 * k;
+  return { P, Q, I: [P[0] + h * Math.sin(a), Math.max(low, P[1] - h * Math.cos(a))], J: [Q[0] - h * Math.sin(b), Math.max(low, Q[1] + h * Math.cos(b))] }; };
+// One outline round everything that touches: over the top to the right, and back underneath.
+const outline = (drops, far) => { let l = drops.filter((p, i) => !drops.some((q, j) => i !== j && (q.r > p.r || q.r === p.r && j < i) && Math.abs(p.x - q.x) + p.r <= q.r + .6)).sort((p, q) => p.x - q.x), out = '', top, low, one; const A1 = (r, x, y) => `A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y)}`;
+  l.forEach((p, i) => { if (!top) { one = p; top = `M${f(p.x - p.r)} ${Y}`; low = ''; } const n = l[i + 1], k = n && skin(p, n, far(p, n)); if (k) { const { P, Q, I, J } = k; top += `${A1(p.r, P[0], Y - P[1])}C${f(I[0])} ${f(Y - I[1])} ${f(J[0])} ${f(Y - J[1])} ${f(Q[0])} ${f(Y - Q[1])}`; low = `${A1(n.r, Q[0], Y + Q[1])}C${f(J[0])} ${f(Y + J[1])} ${f(I[0])} ${f(Y + I[1])} ${f(P[0])} ${f(Y + P[1])}` + low; } else { out += `${top}${A1(p.r, p.x + p.r, Y)}${low}${A1(one.r, one.x - one.r, Y)}z`; top = null; } }); return out; };
+for (const s of document.querySelectorAll('.c-ctl-rope-switch')) {
+  const $ = (q) => s.querySelector(q), dish = $('label'), key = $('input'), paths = s.querySelectorAll('.p'), [plain, sweet] = s.querySelectorAll('h2'), say = $('p');
+  let x = A, vx = 0, tail = A, vt = 0, stuck = true, to = A, held = null, mine = false, raf = 0, last = 0;
+  const draw = () => { const d = Math.abs(x - tail), k = Math.min(1, d / BREAK), rh = R * (1 - .2 * k), rt = R * (1 - .72 * k ** .8), o = outline([{ x: A, r: DEW }, { x: B, r: DEW }, { x: tail, r: rt }, { x, r: rh }], (p, q) => p.r === DEW || q.r === DEW ? p.r + q.r + 46 : BREAK * 1.06);
+    for (const p of paths) p.setAttribute('d', o); const g = rh * .7; $('.g1').setAttribute('d', `M${f(x - g * .86)} ${f(Y - g * .34)}Q${f(x - g * .6)} ${f(Y - g * .92)} ${f(x + g * .1)} ${f(Y - g * .98)}`); $('.g2').setAttribute('cx', x + g * .5); $('.g2').setAttribute('cy', Y - g * .82); s.style.setProperty('--v', clip((x - A) / (B - A), 0, 1).toFixed(3)); };
+  const move = (dt) => { for (; dt > 0; dt -= .004) { if (!held) { vx += (210 * (to - x) - 17 * vx) * .004; x += vx * .004; } if (stuck && Math.abs(x - tail) > BREAK) stuck = false; if (!stuck) { vt += (340 * (x - tail) - 24 * vt) * .004; tail += vt * .004; if (Math.abs(tail - x) < 1 && Math.abs(x - (x < 240 ? A : B)) < 20) { stuck = true; tail = x < 240 ? A : B; vt = 0; } } } };
+  const step = (t) => { move(Math.min(.2, (t - last) / 1000)); last = t; draw(); if (held || Math.abs(to - x) > .1 || Math.abs(vx) > .5 || Math.abs(tail - x) > .3) raf = requestAnimationFrame(step); else { raf = 0; rest(); } };
+  const rest = () => { x = tail = to; vx = vt = 0; stuck = true; draw(); }, go = () => { if (calm.matches && !held) return rest(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { const on = key.checked; to = on ? B : A; plain.classList.toggle('no', on); sweet.classList.toggle('no', !on); say.textContent = on ? 'Tea, with a spoon of honey in it.' : 'Tea, as it comes.'; go(); };
+  const set = (on) => { if (on !== key.checked) { key.checked = on; key.dispatchEvent(new Event('change', { bubbles: true })); } tell(); };
+  dish.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); mine = true; dish.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { at: e.clientX, x, far: 0, t: e.timeStamp, k: 480 / dish.clientWidth }; });
+  dish.addEventListener('pointermove', (e) => { if (!held) return; const d = (e.clientX - held.at) * held.k, n = clip(held.x + d, A - 26, B + 26), dt = Math.max(4, e.timeStamp - held.t) / 1000; held.far = Math.max(held.far, Math.abs(d)); held.t = e.timeStamp; vx = (n - x) / dt * .7; x = n; go(); });
+  dish.addEventListener('pointerup', () => { if (!held) return; const tap = held.far < 5; held = null; set(tap ? !key.checked : x + clip(vx, -900, 900) * .12 > 240); }); dish.addEventListener('pointercancel', () => { held = null; go(); });
+  dish.addEventListener('click', (e) => { if (mine && e.target !== key) e.preventDefault(); mine = false; }); key.addEventListener('click', tell);
+  to = key.checked ? B : A; plain.classList.toggle('no', key.checked); sweet.classList.toggle('no', !key.checked); rest();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-tilt-switch"><div class="g-note"><h3>Tip the glass, the silver runs over, the lamp is on</h3><p>For on and off where people should see why: a lamp, a circuit, a pump, a lesson about electricity.</p><p><b>Not for</b> small rows of settings.</p><p><b>Moves:</b> the glass tips with the hand; the silver runs on its own weight, knocks at the end and only then the lamp lights.</p><button type="button" class="g-take" data-take="antislop component ctl-tilt-switch">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-tilt-switch{--on:0;--brass:linear-gradient(90deg,oklch(from var(--accent) .42 .075 64),oklch(from var(--accent) .94 .065 94) 26%,oklch(from var(--accent) .72 .11 80) 52%,oklch(from var(--accent) .34 .07 58));container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body);background:radial-gradient(90% 80% at 40% -10%,oklch(from var(--accent) .36 .03 165),oklch(from var(--accent) .2 .022 170) 72%)}
+.c-ctl-tilt-switch .wall{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.5;mix-blend-mode:soft-light}
+.c-ctl-tilt-switch .glow{position:absolute;inset:0;z-index:-1;opacity:var(--on);transition:opacity .16s;background:radial-gradient(30rem 26rem at var(--lx) var(--ly),oklch(from var(--accent) .88 .13 78/.95),oklch(from var(--accent) .7 .14 62/.55) 38%,oklch(from var(--accent) .5 .1 55/.16) 72%,#0000)}
+.c-ctl-tilt-switch::before{content:"";display:block;height:27rem}
+.c-ctl-tilt-switch>*{--lx:81%;--ly:38%}
+.c-ctl-tilt-switch h2{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-tilt-switch p{position:absolute;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);margin:0;font-weight:550;font-size:1.0625rem;line-height:1.4}
+.c-ctl-tilt-switch .wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;pointer-events:none}
+.c-ctl-tilt-switch .stand{position:absolute;left:38%;top:56%;translate:-50% 0;width:200px;height:200px;pointer-events:none}
+.c-ctl-tilt-switch .stand::before{content:"";position:absolute;left:92px;top:0;width:16px;height:300px;background:var(--brass);box-shadow:0 0 14px rgb(0 0 0/.4)}
+.c-ctl-tilt-switch .stand::after{content:"";position:absolute;left:78px;top:-22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 50%,oklch(from var(--accent) .3 .06 60) 0 5px,rgb(255 255 255/.5) 5.5px,#0000 7px),conic-gradient(from 20deg,oklch(from var(--accent) .93 .08 92),oklch(from var(--accent) .56 .1 72) 16%,oklch(from var(--accent) .95 .06 95) 34%,oklch(from var(--accent) .52 .1 70) 50%,oklch(from var(--accent) .9 .08 92) 68%,oklch(from var(--accent) .5 .1 68) 84%,oklch(from var(--accent) .93 .08 92));box-shadow:0 4px 8px rgb(0 0 0/.55)}
+.c-ctl-tilt-switch .tube{position:absolute;z-index:1;left:38%;top:56%;width:min(33rem,58cqi);height:88px;translate:-50% -50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-tilt-switch .tube:active{cursor:grabbing}
+.c-ctl-tilt-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-tilt-switch .glass{position:absolute;inset:0 18px;border-radius:44px;background:linear-gradient(rgb(255 255 255/.24),rgb(255 255 255/.05) 24%,rgb(0 0 0/.12) 62%,rgb(255 255 255/.16));box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.34),inset 0 -10px 14px -8px rgb(255 255 255/.4),inset 0 10px 14px -8px rgb(255 255 255/.5),0 26px 30px -10px rgb(0 0 0/.55)}
+.c-ctl-tilt-switch :focus-visible~.glass{outline:3px solid #fff;outline-offset:8px}
+.c-ctl-tilt-switch .shine{position:absolute;left:52px;right:60px;top:11px;height:13px;border-radius:9px;background:linear-gradient(90deg,#0000,rgb(255 255 255/.85) 6%,rgb(255 255 255/.5) 40%,rgb(255 255 255/.12) 62%,rgb(255 255 255/.6) 90%,#0000);filter:blur(.6px)}
+.c-ctl-tilt-switch .cap{position:absolute;top:10px;bottom:10px;width:36px;border-radius:9px;background:linear-gradient(oklch(from var(--accent) .7 .1 78),oklch(from var(--accent) .97 .055 98) 16%,oklch(from var(--accent) .8 .11 86) 34%,oklch(from var(--accent) .5 .095 70) 66%,oklch(from var(--accent) .36 .07 60) 88%,oklch(from var(--accent) .6 .09 74));box-shadow:0 6px 10px rgb(0 0 0/.45)}
+.c-ctl-tilt-switch .cap.l{left:0}.c-ctl-tilt-switch .cap.r{right:0}
+.c-ctl-tilt-switch .pin{position:absolute;right:34px;width:44px;height:5px;border-radius:3px;background:linear-gradient(oklch(from var(--accent) .9 .09 60),oklch(from var(--accent) .5 .12 48))}
+.c-ctl-tilt-switch .pin.a{top:30px}.c-ctl-tilt-switch .pin.b{bottom:22px}
+/* The silver: a bright sky, a dark line where the ground begins, light coming back from below. */
+.c-ctl-tilt-switch .hg{position:absolute;left:26px;bottom:7px;width:86px;height:64px;border-radius:44px/36px 36px 32px 32px;background:radial-gradient(46% 26% at 40% 14%,#fff,#0000),radial-gradient(70% 34% at 50% 104%,oklch(from var(--accent) calc(.8 + var(--on)*.1) calc(.01 + var(--on)*.08) 75),#0000),linear-gradient(oklch(from var(--accent) .98 .004 240),oklch(from var(--accent) .86 .01 240) 34%,oklch(from var(--accent) .5 .014 230) 50%,oklch(from var(--accent) .2 .012 230) 57%,oklch(from var(--accent) .4 .014 220) 74%,oklch(from var(--accent) .74 .012 220));box-shadow:0 5px 8px -1px rgb(0 0 0/.5)}
+.c-ctl-tilt-switch .lamp{position:absolute;left:var(--lx);top:var(--ly);width:164px;height:240px;translate:-50% -88px;pointer-events:none;overflow:visible}
+.c-ctl-tilt-switch .thread{stroke:oklch(from var(--accent) .5 .08 50);transition:stroke .1s}
+.c-ctl-tilt-switch .halo{opacity:var(--on);transition:opacity .16s}
+.c-ctl-tilt-switch.lit .thread{stroke:oklch(from var(--accent) .99 .07 95)}
+@container (max-width:44rem){.c-ctl-tilt-switch::before{height:32rem}.c-ctl-tilt-switch>*{--lx:72%;--ly:26%}.c-ctl-tilt-switch .tube,.c-ctl-tilt-switch .stand{left:50%;top:70%}.c-ctl-tilt-switch .tube{width:calc(100cqi - 44px)}.c-ctl-tilt-switch .lamp{width:132px;height:194px;translate:-50% -72px}.c-ctl-tilt-switch h2{max-width:5ch}.c-ctl-tilt-switch p{max-width:16ch}.c-ctl-tilt-switch .stand::before{height:300px}}
+@media (forced-colors:active){.c-ctl-tilt-switch .hg{background:Highlight;forced-color-adjust:none}.c-ctl-tilt-switch .glass{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-tilt-switch *{transition:none!important}}
+</style>
+<section class="c-ctl-tilt-switch" aria-labelledby="ctl-tilt-switch-h">
+  <svg class="wall" aria-hidden="true"><filter id="ctl-tilt-switch-n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="5" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -1.2"/></filter><rect width="100%" height="100%" filter="url(#ctl-tilt-switch-n)"/></svg><div class="glow"></div>
+  <h2 id="ctl-tilt-switch-h">Hall lamp</h2>
+  <svg class="wires" aria-hidden="true"><g stroke="#000" stroke-opacity=".5" stroke-width="7"><path/><path/></g><g stroke="oklch(from var(--accent) .52 .14 32)" stroke-width="5"><path/></g><g stroke="oklch(from var(--accent) .74 .05 85)" stroke-width="5"><path/></g></svg>
+  <svg class="lamp" viewBox="0 0 164 240" aria-hidden="true"><defs><radialGradient id="ctl-tilt-switch-b" cx=".5" cy=".42"><stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".46"/></radialGradient><radialGradient id="ctl-tilt-switch-l" cx=".5" cy=".46"><stop stop-color="oklch(from var(--accent) .99 .06 96)"/><stop offset=".45" stop-color="oklch(from var(--accent) .93 .13 88)" stop-opacity=".8"/><stop offset="1" stop-color="oklch(from var(--accent) .8 .15 70)" stop-opacity=".2"/></radialGradient><linearGradient id="ctl-tilt-switch-m"><stop stop-color="oklch(from var(--accent) .4 .075 64)"/><stop offset=".28" stop-color="oklch(from var(--accent) .95 .065 94)"/><stop offset=".55" stop-color="oklch(from var(--accent) .7 .11 80)"/><stop offset="1" stop-color="oklch(from var(--accent) .32 .07 58)"/></linearGradient></defs>
+    <path class="halo" d="M82 6a76 76 0 0 1 76 76c0 38-32 52-40 82H46C38 134 6 120 6 82A76 76 0 0 1 82 6z" fill="url(#ctl-tilt-switch-l)"/>
+    <path d="M70 168V112L56 84M94 168V112l14-28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path class="thread" d="M56 84c3-12 9-12 10 0s7 12 8 0 7-12 8 0 7 12 8 0 7-12 8 0 7 12 10 0" fill="none" stroke-width="3" stroke-linecap="round"/>
+    <path d="M82 6a76 76 0 0 1 76 76c0 38-32 52-40 82H46C38 134 6 120 6 82A76 76 0 0 1 82 6z" fill="url(#ctl-tilt-switch-b)" stroke="#fff" stroke-opacity=".4"/><path d="M28 62c6-20 18-32 36-38" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/><path d="M134 104c-4 12-10 20-16 28" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 162h76v14a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6zM52 182h60v36a10 10 0 0 1-10 10H62a10 10 0 0 1-10-10z" fill="url(#ctl-tilt-switch-m)"/><path d="M52 192h60M52 201h60M52 210h60" stroke="#000" stroke-opacity=".36" stroke-width="2.5"/></svg>
+  <div class="stand"></div>
+  <label class="tube"><input type="checkbox" role="switch" aria-label="Hall lamp"><span class="glass"></span><span class="pin a"></span><span class="pin b"></span><span class="hg"></span><span class="shine"></span><span class="cap l"></span><span class="cap r"></span></label>
+  <p role="status">Off. Press the right end down.</p>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), TIP = 13;
+for (const s of document.querySelectorAll('.c-ctl-tilt-switch')) {
+  const $ = (q) => s.querySelector(q), tube = $('.tube'), key = $('input'), hg = $('.hg'), lamp = $('.lamp'), say = $('p'), wires = s.querySelectorAll('.wires path');
+  let a = -TIP, va = 0, to = -TIP, x = 0, vx = 0, W = 86, held = null, mine = false, raf = 0, last = 0, room = 300;
+  const draw = () => { const r = s.getBoundingClientRect(), k = r.width / s.offsetWidth || 1, cx = tube.offsetLeft, cy = tube.offsetTop, w = tube.offsetWidth / 2, q = a / 57.3, lx = lamp.getBoundingClientRect(), bx = (lx.left - r.left) / k + lx.width / k / 2, by = (lx.bottom - r.top) / k - 14, st = Math.min(34, Math.abs(vx) * .05);
+    tube.style.rotate = `${a.toFixed(2)}deg`; hg.style.width = `${(W + st).toFixed(1)}px`; hg.style.height = `${(64 - st * .42).toFixed(1)}px`; hg.style.transform = `translateX(${clip(x - st / 2, 0, room - st).toFixed(1)}px)`;
+    const p = (o, dy, bow) => { const ex = cx + w * Math.cos(q) - o * Math.sin(q), ey = cy + w * Math.sin(q) + o * Math.cos(q); return bx - ex > 90 ? `M${ex} ${ey}C${ex + 70} ${ey + bow + 60} ${bx + dy} ${by + 120 + bow} ${bx + dy} ${by}` : `M${ex} ${ey}C${ex + 26} ${ey - 20 - bow} ${bx + dy} ${ey - 40} ${bx + dy} ${by}`; }, one = p(-12, -9, 0), two = p(12, 9, 16); wires[0].setAttribute('d', one); wires[1].setAttribute('d', two); wires[2].setAttribute('d', one); wires[3].setAttribute('d', two);
+    const on = x > room - 26; if (on !== s.classList.contains('lit')) { s.classList.toggle('lit', on); s.style.setProperty('--on', +on); say.textContent = on ? 'On. The silver joins both pins.' : 'Off. Press the right end down.'; } };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { if (!held) { va += (240 * (to - a) - 20 * va) * .004; a += va * .004; } vx += (Math.sin(a / 57.3) * 4600 - 1.5 * vx) * .004; x += vx * .004; if (x < 0 || x > room) { x = clip(x, 0, room); vx *= -.3; if (Math.abs(vx) < 14) vx = 0; } } draw(); const quiet = !held && Math.abs(to - a) < .02 && Math.abs(va) < .1 && !vx; raf = quiet ? 0 : requestAnimationFrame(step); };
+  const go = () => { if (calm.matches) { if (!held) a = to; x = a > 0 ? room : 0; vx = va = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = (on) => { if (on !== key.checked) { key.checked = on; key.dispatchEvent(new Event('change', { bubbles: true })); } to = on ? TIP : -TIP; go(); };
+  const size = () => { room = tube.offsetWidth - 52 - W; x = to > 0 ? room : 0; if (!raf) draw(); };
+  tube.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); mine = true; tube.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); const r = s.getBoundingClientRect(); held = { x: e.clientX, y: e.clientY, a, side: e.clientX - r.left < tube.offsetLeft ? -1 : 1, arm: Math.max(70, Math.abs(e.clientX - r.left - tube.offsetLeft)), far: 0 }; });
+  tube.addEventListener('pointermove', (e) => { if (!held) return; const d = e.clientY - held.y, sx = e.clientX - held.x; held.far = Math.max(held.far, Math.hypot(d, sx)); if (held.far < 5) return; a = clip(held.a + (held.side * d / held.arm + sx / 420) * 57.3, -19, 19); go(); });
+  tube.addEventListener('pointerup', () => { if (!held) return; const h = held; held = null; if (h.far < 5) set(!key.checked); else set(a > 0); }); tube.addEventListener('pointercancel', () => { held = null; go(); });
+  tube.addEventListener('click', (e) => { if (mine && e.target !== key) e.preventDefault(); mine = false; }); key.addEventListener('click', () => { to = key.checked ? TIP : -TIP; go(); });
+  a = to = key.checked ? TIP : -TIP; size(); new ResizeObserver(size).observe(s);
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-fader-bank"><div class="g-note"><h3>Four faders on felt that mix the weather</h3><p>For several levels that make one thing together: a sound mix, a light scene, a blend.</p><p><b>Not for</b> levels that have nothing to do with each other; give each its own row.</p><p><b>Moves:</b> each cap follows the finger 1:1 with a little weight; the weather in the picture is as strong as its fader, all the time.</p><button type="button" class="g-take" data-take="antislop component ctl-fader-bank">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-fader-bank{--felt:oklch(from var(--accent) .33 .085 18);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body);background:#000}
+.c-ctl-fader-bank .all{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29rem);height:28rem}
+.c-ctl-fader-bank .view{position:relative;overflow:hidden}
+.c-ctl-fader-bank .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.c-ctl-fader-bank canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-ctl-fader-bank .say{position:absolute;left:clamp(20px,3.6cqi,40px);right:16px;top:clamp(20px,3.2cqi,34px)}
+.c-ctl-fader-bank h2{margin:0;max-width:9ch;font:var(--display-weight) clamp(2rem,5.2cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 18px rgb(0 0 0/.4)}
+.c-ctl-fader-bank p{margin:10px 0 0;font-weight:550;font-size:1.0625rem;line-height:1.4;text-shadow:0 1px 8px rgb(0 0 0/.6)}
+.c-ctl-fader-bank .desk{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:28px clamp(10px,2cqi,24px) 22px;background:radial-gradient(90% 60% at 50% 0,rgb(255 255 255/.17),#0000),linear-gradient(#0000 60%,rgb(0 0 0/.3)),var(--felt);box-shadow:-1px 0 0 rgb(255 255 255/.16),-18px 0 34px -4px rgb(0 0 0/.6)}
+.c-ctl-fader-bank .felt{position:absolute;inset:0;width:100%;height:100%;opacity:.42;mix-blend-mode:overlay;pointer-events:none}
+.c-ctl-fader-bank .ch{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-fader-bank .ch:active{cursor:grabbing}
+.c-ctl-fader-bank output{font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-ctl-fader-bank .ch>span:last-child{font-weight:600;font-size:1.0625rem}
+.c-ctl-fader-bank .run{position:relative;width:100%}
+.c-ctl-fader-bank .run::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:12px;margin-left:-6px;border-radius:7px;background:linear-gradient(90deg,#000 40%,rgb(0 0 0/.8));box-shadow:0 0 0 5px oklch(from var(--felt) calc(l - .06) c h),0 1px 0 5.5px rgb(255 255 255/.14),0 -1px 0 5.5px rgb(0 0 0/.4)}
+.c-ctl-fader-bank .run::after{content:"";position:absolute;inset:26px 14%;background:repeating-linear-gradient(rgb(255 255 255/.5) 0 1.5px,#0000 1.5px calc((100% - 1.5px)/10));-webkit-mask:linear-gradient(90deg,#000 14%,#0000 14% 86%,#000 86%);mask:linear-gradient(90deg,#000 14%,#0000 14% 86%,#000 86%)}
+.c-ctl-fader-bank input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-fader-bank .cap{position:absolute;z-index:1;left:50%;top:0;width:min(66px,78%);height:52px;translate:-50% 0;border-radius:11px;transform:translateY(calc((1 - var(--l))*var(--h,0px)));background:linear-gradient(#0000 47%,rgb(0 0 0/.55) 47% 48.5%,var(--c) 48.5% 54%,rgb(255 255 255/.7) 54% 55.5%,#0000 55.5%),linear-gradient(oklch(from var(--accent) .97 .012 85),oklch(from var(--accent) .82 .02 80) 24%,oklch(from var(--accent) .9 .015 80) 42%,oklch(from var(--accent) .72 .02 75) 50%,oklch(from var(--accent) .93 .015 85) 58%,oklch(from var(--accent) .86 .02 80) 78%,oklch(from var(--accent) .6 .025 70));box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px rgb(0 0 0/.3),0 2px 3px rgb(0 0 0/.5),0 18px 16px -4px rgb(0 0 0/.6)}
+.c-ctl-fader-bank .ch:has(:focus-visible) .cap{outline:3px solid #fff;outline-offset:4px}
+.c-ctl-fader-bank .ch.held .cap{filter:brightness(1.06)}
+@container (max-width:46rem){.c-ctl-fader-bank .all{height:35rem;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 19rem}.c-ctl-fader-bank .desk{box-shadow:0 -1px 0 rgb(255 255 255/.16),0 -14px 30px rgb(0 0 0/.55)}}
+@media (forced-colors:active){.c-ctl-fader-bank .cap{border:3px solid ButtonText}}
+</style>
+<section class="c-ctl-fader-bank" aria-labelledby="ctl-fader-bank-h"><div class="all">
+  <div class="view"><img src="../skills/anti-slop-design-pro/assets/pictures/sky-3.webp" alt="A dark sky over a rocky headland, the sea breaking on it"><canvas aria-hidden="true"></canvas><div class="say"><h2 id="ctl-fader-bank-h">Weather to sleep by</h2><p>Heavy rain, a fire going.</p></div></div>
+  <div class="desk"><svg class="felt" aria-hidden="true"><filter id="ctl-fader-bank-f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8 .7" numOctaves="4" seed="5"/><feColorMatrix values="1.3 0 0 0 -.15  1.3 0 0 0 -.15  1.3 0 0 0 -.15  0 0 0 0 1"/></filter><rect width="100%" height="100%" filter="url(#ctl-fader-bank-f)"/></svg>
+    <label class="ch" style="--c:oklch(from var(--accent) .68 .13 235)"><output>70</output><span class="run"><input type="range" min="0" max="100" step="2" value="70" name="rain" aria-orientation="vertical" aria-label="Rain"><i class="cap"></i></span><span>Rain</span></label>
+    <label class="ch" style="--c:oklch(from var(--accent) .75 .1 165)"><output>34</output><span class="run"><input type="range" min="0" max="100" step="2" value="34" name="wind" aria-orientation="vertical" aria-label="Wind"><i class="cap"></i></span><span>Wind</span></label>
+    <label class="ch" style="--c:oklch(from var(--accent) .5 .12 265)"><output>46</output><span class="run"><input type="range" min="0" max="100" step="2" value="46" name="sea" aria-orientation="vertical" aria-label="Sea"><i class="cap"></i></span><span>Sea</span></label>
+    <label class="ch" style="--c:oklch(from var(--accent) .68 .19 45)"><output>58</output><span class="run"><input type="range" min="0" max="100" step="2" value="58" name="fire" aria-orientation="vertical" aria-label="Fire"><i class="cap"></i></span><span>Fire</span></label></div>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), CAP = 52;
+const HOW = { rain: ['a few drops', 'steady rain', 'heavy rain'], wind: ['a light wind', 'wind', 'a gale'], sea: ['a slow sea', 'the sea close by', 'a high sea'], fire: ['embers', 'a fire going', 'a big fire'] };
+for (const s of document.querySelectorAll('.c-ctl-fader-bank')) {
+  const cv = s.querySelector('canvas'), c = cv.getContext('2d'), say = s.querySelector('p'), keys = [...s.querySelectorAll('input')], lv = keys.map((k) => k.value / 100), probe = s.querySelector('h2').appendChild(document.createElement('i'));
+  const tint = (l, ch, h, a = 1) => { probe.style.color = `oklch(from var(--accent) ${l} ${ch} ${h}/${a})`; return getComputedStyle(probe).color; };
+  let W = 1, H = 1, T = 0, last = 0, raf = 0, seen = true, FIRE, SPARK, SEA;
+  const rnd = (n) => { const x = Math.sin(n * 127.1) * 43758.545; return x - Math.floor(x); }, drops = Array.from({ length: 190 }, (_, i) => [rnd(i), rnd(i + 500), .5 + rnd(i + 900) * .5]);
+  const paint = () => { if (!SEA) return; const [rain, wind, sea, fire] = lv; c.clearRect(0, 0, W, H);
+    // the swell: three long backs, one behind the other, higher as the fader goes up
+    for (let i = 0; i < 3; i++) { const base = H - 8 - (2 - i) * 20 * sea - 40 * sea, am = 3 + 24 * sea * (.55 + i * .3); c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 8; x += 8) { const q = x / W * (5.5 - i) * 2 + T * (.5 + i * .16 + sea * .4) + i * 2; c.lineTo(x, base + i * 13 - am * (Math.sin(q) * .6 + Math.sin(q * .53 + 1) * .4)); } c.lineTo(W, H); c.globalAlpha = clip(sea * 2.2, 0, 1) * (.5 + i * .12); c.fillStyle = SEA[i]; c.fill(); c.strokeStyle = '#fff'; for (const [w, a] of [[9, .05], [5, .07], [2, .12]]) { c.lineWidth = w * (.4 + sea); c.globalAlpha = a * clip(sea * 2, 0, 1); c.stroke(); } }
+    // the wind: long thin lines that lean the rain over
+    c.lineCap = 'round'; for (let i = 0; i < 16; i++) { const on = clip(wind * 16 - i, 0, 1); if (!on) continue; const len = 110 + wind * 260 * rnd(i + 40), x = ((rnd(i + 7) * 1.5 + T * (.1 + wind * .5) * (.6 + rnd(i) * .6)) % 1.5 - .25) * W, y = H * (.1 + rnd(i + 70) * .66); c.globalAlpha = on * .15; c.lineWidth = 1.1; c.strokeStyle = '#fff'; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + len * .3, y - 5, x + len * .7, y + 5, x + len, y); c.stroke(); }
+    const lean = .05 + wind * .62; c.lineWidth = 1.3; c.strokeStyle = '#fff'; for (const [i, d] of drops.entries()) { const on = clip(rain * drops.length - i, 0, 1); if (!on) break; const y = ((d[1] + T * (1.3 + d[2] * 1.1)) % 1.2 - .1) * H, x = ((d[0] * 1.5 + T * lean * 1.1) % 1.5 - .3) * W, l = 13 + d[2] * 20; c.globalAlpha = on * (.18 + d[2] * .34); c.beginPath(); c.moveTo(x, y); c.lineTo(x + l * lean, y + l); c.stroke(); }
+    // the fire is at our feet, out of the picture: its light, and what flies up
+    if (fire) { const fl = 1 + (Math.sin(T * 11) * .05 + Math.sin(T * 17.3) * .04) * (calm.matches ? 0 : 1), r = W * (.35 + fire * .75) * fl, g = c.createRadialGradient(W * .3, H * 1.08, 0, W * .3, H * 1.08, r); FIRE.forEach((k, i) => g.addColorStop(i / 2, k)); c.globalAlpha = clip(.25 + fire * .75, 0, 1); c.fillStyle = g; c.fillRect(0, 0, W, H); for (let i = 0; i < 26; i++) { const on = clip(fire * 26 - i, 0, 1), k = (rnd(i + 11) + T * (.14 + rnd(i) * .16)) % 1; if (!on) break; c.globalAlpha = on * (1 - k); c.fillStyle = SPARK; c.beginPath(); c.arc(W * (.3 + (rnd(i + 3) - .5) * .36) + Math.sin(k * 9 + i) * 12 + k * k * wind * W * .5, H * (1.02 - k * (.3 + fire * .55)), 1.2 + rnd(i + 21) * 1.6, 0, 7); c.fill(); } } c.globalAlpha = 1; };
+  const step = (t) => { T += Math.min(.1, Math.max(0, t - last) / 1000); last = t; paint(); raf = seen && !calm.matches ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (calm.matches || !seen) paint(); else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { const on = keys.map((k, i) => [+k.value, HOW[k.name][lv[i] > .62 ? 2 : lv[i] > .24 ? 1 : 0], i]).filter((x) => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 2).map((x) => x[1]).join(', '); say.textContent = on ? `${on[0].toUpperCase() + on.slice(1)}.` : 'Nothing at all.'; };
+  keys.forEach((k, i) => { const ch = k.closest('.ch'), run = ch.querySelector('.run'), out = ch.querySelector('output'); let held = null;
+    const show = () => { ch.style.setProperty('--l', lv[i]); out.value = k.value; k.setAttribute('aria-valuetext', `${k.value} percent`); tell(); if (!raf) go(); }, set = (v) => { const was = k.value; lv[i] = clip(v, 0, 1); k.value = lv[i] * 100; show(); if (was !== k.value) k.dispatchEvent(new Event('mix', { bubbles: true })); };
+    ch.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); ch.setPointerCapture(e.pointerId); k.focus({ preventScroll: true, focusVisible: false }); const r = run.getBoundingClientRect(), way = r.height - CAP, at = 1 - (e.clientY - r.top - CAP / 2) / way; ch.classList.add('held'); if (e.clientY > r.top - 4 && e.clientY < r.bottom + 4 && Math.abs(at - lv[i]) * way > CAP / 2) set(at); held = { y: e.clientY, v: lv[i], way }; });
+    ch.addEventListener('pointermove', (e) => { if (held) set(held.v - (e.clientY - held.y) / held.way); }); for (const n of ['pointerup', 'pointercancel']) ch.addEventListener(n, () => { if (held) { held = null; ch.classList.remove('held'); lv[i] = k.value / 100; show(); } });
+    ch.addEventListener('click', (e) => e.preventDefault()); k.addEventListener('input', () => { lv[i] = k.value / 100; show(); }); k.addEventListener('keydown', (e) => { const by = { PageUp: .1, PageDown: -.1 }[e.key]; if (by) { e.preventDefault(); set(k.value / 100 + by); } }); show(); });
+  const size = () => { const d = Math.min(2, devicePixelRatio), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); s.style.setProperty('--h', `${s.querySelector('.run').clientHeight - CAP}px`); SEA = [tint(.36, .035, 235), tint(.27, .035, 240), tint(.17, .03, 245)]; SPARK = tint(.9, .14, 82); FIRE = [tint(.86, .16, 74), tint(.6, .17, 48, .5), tint(.6, .17, 48, 0)]; go(); };
+  new ResizeObserver(size).observe(cv); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(s); size();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-tuner"><div class="g-note"><h3>A wheel sunk in the table, spun by the thumb</h3><p>For a number out of a wide range that people nudge until it is right: grams, a weight, a height, a year.</p><p><b>Not for</b> a number people know by heart; let them type it.</p><p><b>Moves:</b> the wheel turns with the thumb 1:1, keeps its speed when let go and settles on the nearest mark.</p><button type="button" class="g-take" data-take="antislop component ctl-tuner">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-tuner{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .17 .012 60);color:#fff;font-family:var(--font-body)}
+.c-ctl-tuner .in{position:relative;display:flex;flex-direction:column;height:28rem}
+.c-ctl-tuner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.c-ctl-tuner .in::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.62),rgb(0 0 0/.12) 40% 66%,rgb(0 0 0/.6) 90%),linear-gradient(#0000 34%,rgb(0 0 0/.72) 64%)}
+.c-ctl-tuner .top{position:relative;z-index:2;flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:clamp(20px,3.4cqi,36px) clamp(22px,4cqi,44px) 0}
+.c-ctl-tuner h2{margin:0;max-width:8ch;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-tuner dl{margin:.4em 0 0;display:grid;grid-template-columns:auto auto;gap:4px 18px;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-ctl-tuner dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.c-ctl-tuner .big{position:relative;z-index:2;margin:0 0 12px;text-align:center;font:var(--display-weight) clamp(3rem,8cqi,5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
+.c-ctl-tuner .big small{font-size:.42em;letter-spacing:-.01em;margin-left:.16em}
+/* The slot in the table. The wheel is drawn, the light on it is not turned with it. */
+.c-ctl-tuner .slot{position:relative;z-index:2;height:148px;margin:0 clamp(14px,4cqi,44px) clamp(20px,3cqi,32px);border-radius:26px;overflow:hidden;background:#000;box-shadow:0 0 0 7px oklch(from var(--accent) .3 .02 62),0 0 0 8px rgb(255 255 255/.22),0 -2px 0 7px rgb(0 0 0/.6),0 2px 1px 8px rgb(255 255 255/.12),0 20px 30px 4px rgb(0 0 0/.5);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-tuner .slot:active{cursor:grabbing}
+.c-ctl-tuner canvas{position:absolute;inset:0;width:100%;height:100%}
+.c-ctl-tuner .slot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgb(0 0 0/.94),rgb(0 0 0/.5) 13%,#0000 34%,rgb(255 255 255/.28) 46%,rgb(255 255 255/.28) 52%,#0000 66%,rgb(0 0 0/.5) 87%,rgb(0 0 0/.94));box-shadow:inset 0 12px 14px -4px rgb(0 0 0/.75),inset 0 -8px 12px -4px rgb(0 0 0/.6)}
+.c-ctl-tuner .line{position:absolute;z-index:1;left:50%;top:0;height:36%;width:4px;margin-left:-2px;border-radius:2px;background:linear-gradient(90deg,oklch(from var(--accent) .7 .2 32),oklch(from var(--accent) .52 .2 28));box-shadow:3px 0 5px rgb(0 0 0/.4)}
+.c-ctl-tuner input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-tuner .slot:has(:focus-visible){outline:3px solid #fff;outline-offset:12px}
+@container (max-width:34rem){.c-ctl-tuner .in{height:30rem}.c-ctl-tuner .slot{height:132px}.c-ctl-tuner .top{flex-direction:column;justify-content:flex-start;gap:8px}.c-ctl-tuner .in::before{background:linear-gradient(rgb(0 0 0/.6),rgb(0 0 0/.3) 40%,rgb(0 0 0/.72) 72%)}}
+</style>
+<section class="c-ctl-tuner" aria-labelledby="ctl-tuner-h"><div class="in">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/food-2.webp" alt="Baguettes and rolls on a dark table dusted with flour">
+  <div class="top"><h2 id="ctl-tuner-h">Two loaves</h2><dl><dt>Water</dt><dd class="w"></dd><dt>Salt</dt><dd class="s"></dd></dl></div>
+  <div class="big" aria-hidden="true"><span></span><small>g flour</small></div>
+  <div class="slot"><canvas aria-hidden="true"></canvas><span class="line"></span><input type="range" name="flour" min="200" max="3000" step="10" value="1000" aria-label="Flour"></div>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), LOAF = 500, WORDS = ['No loaf', 'One loaf', 'Two loaves', 'Three loaves', 'Four loaves', 'Five loaves', 'Six loaves'];
+for (const s of document.querySelectorAll('.c-ctl-tuner')) {
+  const $ = (q) => s.querySelector(q), slot = $('.slot'), key = $('input'), cv = $('canvas'), c = cv.getContext('2d'), MIN = +key.min / 10, MAX = +key.max / 10, num = $('.big span'), kg = (g) => g >= 1000 ? `${(g / 1000).toFixed(2)} kg` : `${Math.round(g)} g`;
+  // v is counted in marks of ten grams; one mark is this much of a turn.
+  let v = key.value / 10, w = 0, to = v, held = null, raf = 0, last = 0, W = 1, H = 1, R = 1, was = null; const TURN = .062;
+  const probe = num.parentElement.appendChild(document.createElement('i')), tint = (x) => { probe.style.color = `oklch(from var(--accent) ${x})`; return getComputedStyle(probe).color; };
+  let IVORY, DEEP, INK;
+  const draw = () => { c.fillStyle = IVORY; c.fillRect(0, 0, W, H); const mid = W / 2; const a = Math.ceil(1.56 / TURN);
+    for (let n = Math.floor(v - a); n <= v + a; n++) { const q = (n - v) * TURN; if (Math.abs(q) > 1.56) continue; const x = mid + R * Math.sin(q), k = Math.cos(q), five = n % 5 === 0, ten = n % 10 === 0;
+      // the milled edge below: a lit side and a dark side to every tooth
+      const g = R * TURN * k; c.fillStyle = DEEP; c.fillRect(x - g * .5, H * .74, g * .5, H); c.fillStyle = '#fff'; c.fillRect(x, H * .74, Math.max(.4, g * .16), H);
+      if (n < MIN || n > MAX) continue; c.fillStyle = INK; const t = (ten ? 3 : 1.7) * k; c.globalAlpha = five ? 1 : .6; c.fillRect(x - t / 2, 0, t, H * (ten ? .24 : five ? .19 : .13)); c.globalAlpha = 1;
+      if (ten) { c.save(); c.translate(x, H * .52); c.scale(k, 1); c.fillText(n * 10, 0, 0); c.restore(); } }
+    c.fillStyle = 'rgb(0 0 0/.35)'; c.fillRect(0, H * .74 - 2, W, 2); };
+  const show = () => { const n = clip(Math.round(v), MIN, MAX); if (n === was) return; was = n; const g = n * 10; num.textContent = g.toLocaleString('en'); $('.w').textContent = kg(g * .7); $('.s').textContent = kg(g * .02); const l = Math.max(1, Math.round(g / LOAF)); $('h2').textContent = g < 350 ? 'A small loaf' : WORDS[l]; key.value = g; key.setAttribute('aria-valuetext', `${g} grams of flour: ${kg(g * .7)} water, ${kg(g * .02)} salt`); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0 && !held; dt -= .004) { w += (120 * (to - v) - 21.9 * w) * .004; v += w * .004; } draw(); show(); raf = !held && (Math.abs(to - v) > .004 || Math.abs(w) > .02) ? requestAnimationFrame(step) : 0; if (!raf && !held && v !== to) { v = to; w = 0; draw(); show(); key.dispatchEvent(new Event('change', { bubbles: true })); } };
+  const go = () => { if (calm.matches) { v = to; w = 0; draw(); show(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const at = (x) => Math.asin(clip((x - slot.getBoundingClientRect().left - W / 2) / R, -.98, .98)) / TURN;
+  slot.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); slot.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { a: at(e.clientX), v, t: e.timeStamp, x: e.clientX, far: 0 }; w = 0; });
+  slot.addEventListener('pointermove', (e) => { if (!held) return; const n = held.v + held.a - at(e.clientX), dt = Math.max(4, e.timeStamp - held.t) / 1000, m = n < MIN ? MIN - (MIN - n) * .3 : n > MAX ? MAX + (n - MAX) * .3 : n; held.far = Math.max(held.far, Math.abs(e.clientX - held.x)); w = w * .5 + (m - v) / dt * .5; held.t = e.timeStamp; v = m; draw(); show(); });
+  // Let go, it runs on: how far is worked out at once, so that it always comes to rest on a mark.
+  const drop = (e) => { if (!held) return; const h = held; held = null; if (h.far < 5) { to = clip(Math.round(v + h.a), MIN, MAX); w = 0; } else { if (e.timeStamp - h.t > 90) w = 0; to = clip(Math.round(v + clip(w, -900, 900) * .22), MIN, MAX); } go(); };
+  slot.addEventListener('pointerup', drop); slot.addEventListener('pointercancel', drop);
+  key.addEventListener('input', () => { to = key.value / 10; key.value = to * 10; go(); }); key.addEventListener('keydown', (e) => { const by = { PageUp: 10, PageDown: -10, ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, Home: -1e4, End: 1e4 }[e.key]; if (by) { e.preventDefault(); to = clip(Math.round(to) + by, MIN, MAX); go(); } });
+  slot.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); to = clip(Math.round(to + e.deltaX / 12), MIN, MAX); go(); }, { passive: false });
+  const size = () => { const d = Math.min(2, devicePixelRatio); W = slot.clientWidth; H = slot.clientHeight; R = W * .54; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); IVORY = tint('.93 .018 86'); DEEP = tint('.5 .03 70'); INK = tint('.24 .03 50'); const f = getComputedStyle($('h2')); c.font = `${f.fontWeight} ${H * .24}px ${f.fontFamily}`; c.textAlign = 'center'; c.textBaseline = 'middle'; draw(); show(); };
+  new ResizeObserver(size).observe(slot); size(); document.fonts?.ready.then(size);
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-joystick"><div class="g-note"><h3>One soft stick for warm and bright together</h3><p>For two values people feel as one: warmth and brightness of a light, tone and volume, left and near on a camera.</p><p><b>Not for</b> two values that must be set exactly; give each its own slider.</p><p><b>Moves:</b> the rubber gives under the finger 1:1; it stays where it is left, or springs back and then only nudges.</p><button type="button" class="g-take" data-take="antislop component ctl-joystick">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-joystick{--w:.3;--b:.72;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-joystick .in{position:relative;height:28rem}
+.c-ctl-joystick .room,.c-ctl-joystick .room>*{position:absolute;inset:0;width:100%;height:100%}
+.c-ctl-joystick img{object-fit:cover;object-position:60% 74%;filter:brightness(calc(.16 + var(--b)*.94)) contrast(1.04)}
+.c-ctl-joystick .warm,.c-ctl-joystick .cool{mix-blend-mode:multiply}
+.c-ctl-joystick .warm{background:oklch(from var(--accent) .8 .135 66);opacity:calc(1 - var(--w)*2)}
+.c-ctl-joystick .cool{background:oklch(from var(--accent) .8 .085 248);opacity:calc(var(--w)*2 - 1)}
+.c-ctl-joystick .in::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(0 0 0/.5),#0000 46%);pointer-events:none}
+.c-ctl-joystick .say{position:absolute;z-index:1;left:calc(clamp(28px,5cqi,60px) + min(21rem,38cqi) + clamp(24px,5cqi,60px));bottom:clamp(20px,3.4cqi,36px);display:grid;justify-items:start;gap:10px}
+.c-ctl-joystick h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-shadow:0 2px 20px rgb(0 0 0/.4)}
+.c-ctl-joystick p{margin:0;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgb(0 0 0/.6)}
+.c-ctl-joystick .spring{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 18px 0 8px;margin-left:-6px;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-ctl-joystick .spring input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ctl-joystick .spring i{width:52px;height:32px;border-radius:min(var(--radius-control),99px);background:rgb(0 0 0/.42);box-shadow:inset 0 2px 4px rgb(0 0 0/.5),0 1px 0 rgb(255 255 255/.2)}
+.c-ctl-joystick .spring i::before{content:"";display:block;width:26px;height:26px;margin:3px;border-radius:min(var(--radius-control),99px);background:linear-gradient(#fff,rgb(255 255 255/.8));box-shadow:0 2px 4px rgb(0 0 0/.4);transition:translate .38s var(--spring)}
+.c-ctl-joystick .spring :checked~i{background:rgb(255 255 255/.5)}.c-ctl-joystick .spring :checked~i::before{translate:20px 0}
+.c-ctl-joystick .spring:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+/* the stick: a plate let into the wall, a rubber boot, a cap with a hollow for the finger */
+.c-ctl-joystick .base{position:absolute;z-index:1;left:clamp(28px,5cqi,60px);top:50%;width:min(21rem,38cqi);aspect-ratio:1;translate:0 -50%;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(circle at 50% 50%,#0000 57%,rgb(0 0 0/.3) 58% 59%,rgb(255 255 255/.24) 60%,#0000 62%),linear-gradient(160deg,oklch(from var(--accent) .5 .008 80),oklch(from var(--accent) .24 .008 80));box-shadow:inset 0 2px 1px rgb(255 255 255/.4),inset 0 -2px 3px rgb(0 0 0/.5),0 3px 4px rgb(0 0 0/.4),0 30px 44px -6px rgb(0 0 0/.6)}
+.c-ctl-joystick .base:active{cursor:grabbing}
+.c-ctl-joystick .base:has(:focus-visible){outline:3px solid #fff;outline-offset:6px}
+.c-ctl-joystick .base input{position:absolute;inset:20%;width:60%;height:60%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-joystick .pit{position:absolute;inset:14%;border-radius:50%;background:oklch(from var(--accent) .1 .005 80);box-shadow:inset 0 10px 20px #000}
+.c-ctl-joystick .boot i{position:absolute;left:50%;top:50%;width:var(--s);aspect-ratio:1;border-radius:50%;translate:calc(-50% + var(--x,0px)*var(--k)) calc(-50% + var(--y,0px)*var(--k));background:linear-gradient(oklch(from var(--accent) .4 .006 80),oklch(from var(--accent) .15 .005 80) 60%);box-shadow:inset 0 2px 2px rgb(255 255 255/.2),0 3px 5px rgb(0 0 0/.7)}
+.c-ctl-joystick .cap{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;border-radius:50%;translate:calc(-50% + var(--x,0px)) calc(-50% + var(--y,0px));background:radial-gradient(circle at 50% 118%,rgb(255 255 255/.16) 0,#0000 52%),radial-gradient(circle,oklch(from var(--accent) .25 .006 80) 0,oklch(from var(--accent) .33 .006 80) 56%,oklch(from var(--accent) .52 .007 80) 68%,oklch(from var(--accent) .34 .006 80) 78%,oklch(from var(--accent) .22 .005 80));box-shadow:inset 0 3px 3px rgb(255 255 255/.36),inset 0 -5px 8px rgb(0 0 0/.6),0 10px 14px rgb(0 0 0/.6),0 22px 26px rgb(0 0 0/.5);transition:scale .3s var(--spring)}
+.c-ctl-joystick .held .cap{scale:.97}
+.c-ctl-joystick .base b{position:absolute;font-weight:600;font-size:.9375rem;letter-spacing:-.01em;color:rgb(255 255 255/.92);text-shadow:0 1px 2px #000;pointer-events:none}
+.c-ctl-joystick b:nth-of-type(1){left:50%;top:3.4%;translate:-50% 0}.c-ctl-joystick b:nth-of-type(2){left:50%;bottom:3.4%;translate:-50% 0}.c-ctl-joystick b:nth-of-type(3){left:7%;top:50%;translate:-50% -50%;rotate:-90deg}.c-ctl-joystick b:nth-of-type(4){right:7%;top:50%;translate:50% -50%;rotate:90deg}
+@container (max-width:44rem){.c-ctl-joystick .in{height:36rem}.c-ctl-joystick .base{top:28px;translate:0;left:50%;margin-left:-9.5rem;width:19rem}.c-ctl-joystick .say{left:22px}}
+@media (forced-colors:active){.c-ctl-joystick .cap{border:3px solid ButtonText}.c-ctl-joystick .spring :checked~i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-ctl-joystick *{transition:none!important}}
+</style>
+<section class="c-ctl-joystick" aria-labelledby="ctl-joystick-h"><div class="in">
+  <div class="room"><img src="../skills/anti-slop-design-pro/assets/pictures/room-2.webp" alt="A wooden armchair with a leaf pattern cushion beside a white curtain"><div class="warm"></div><div class="cool"></div></div>
+  <div class="say"><h2 id="ctl-joystick-h">Late afternoon</h2><p role="status"></p><label class="spring"><input type="checkbox" role="switch"><i></i>Spring back</label></div>
+  <div class="base"><span class="pit"></span><span class="boot"></span><b>Bright</b><b>Dim</b><b>Warm</b><b>Cool</b><input type="range" min="0" max="100" value="26" name="cool" aria-label="Warm to cool"><input type="range" min="0" max="100" value="70" name="bright" aria-label="Dim to bright"><span class="cap"></span></div>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v));
+const NAMES = [['A candle', 'Late lamp', 'Moonlight'], ['Fireside', 'Rainy day', 'Blue hour'], ['Late afternoon', 'Midday', 'North light']];
+for (const s of document.querySelectorAll('.c-ctl-joystick')) {
+  const $ = (q) => s.querySelector(q), base = $('.base'), [kw, kb] = base.querySelectorAll('input'), back = $('.spring input'), say = $('p'); $('.boot').innerHTML = Array.from({ length: 7 }, (_, i) => `<i style="--k:${(i / 7).toFixed(2)};--s:${70 - i * 4.3}%"></i>`).join('');
+  let w = kw.value / 100, b = kb.value / 100, x = 0, y = 0, vx = 0, vy = 0, held = null, raf = 0, last = 0, reach = 60;
+  const home = () => back.checked ? [0, 0] : [(w * 2 - 1) * reach, (1 - b * 2) * reach].map((v, i, a) => v / Math.max(1, Math.hypot(...a) / reach));
+  const show = () => { kw.value = w * 100; kb.value = b * 100; const kelvin = Math.round((2200 + w * 4300) / 50) * 50, per = Math.round(b * 100); s.style.setProperty('--w', w.toFixed(3)); s.style.setProperty('--b', b.toFixed(3)); $('h2').textContent = NAMES[clip(Math.floor(b * 3), 0, 2)][clip(Math.floor(w * 3), 0, 2)]; say.textContent = `${kelvin.toLocaleString('en')} K, ${per}% bright`; kw.setAttribute('aria-valuetext', `${kelvin} kelvin`); kb.setAttribute('aria-valuetext', `${per} percent`); };
+  const put = () => { base.style.setProperty('--x', `${x.toFixed(1)}px`); base.style.setProperty('--y', `${y.toFixed(1)}px`); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; if (held && back.checked) { w = clip(w + x / reach * dt * .6, 0, 1); b = clip(b - y / reach * dt * .6, 0, 1); show(); } const [hx, hy] = home(); if (!held) for (; dt > 0; dt -= .004) { vx += (330 * (hx - x) - 17 * vx) * .004; vy += (330 * (hy - y) - 17 * vy) * .004; x += vx * .004; y += vy * .004; } put(); raf = held && back.checked || !held && Math.abs(hx - x) + Math.abs(hy - y) + Math.abs(vx) + Math.abs(vy) > .2 ? requestAnimationFrame(step) : 0; if (!raf && !held) { [x, y] = [hx, hy]; vx = vy = 0; put(); } };
+  const go = () => { if (calm.matches && !held) { [x, y] = home(); put(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  base.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); base.setPointerCapture(e.pointerId); (document.activeElement === kb ? kb : kw).focus({ preventScroll: true, focusVisible: false }); base.classList.add('held'); held = { x: e.clientX - x, y: e.clientY - y }; go(); });
+  base.addEventListener('pointermove', (e) => { if (!held) return; let nx = e.clientX - held.x, ny = e.clientY - held.y; const d = Math.hypot(nx, ny); if (d > reach) { nx *= reach / d; ny *= reach / d; } x = nx; y = ny; if (!back.checked) { w = clip((x / reach + 1) / 2, 0, 1); b = clip((1 - y / reach) / 2, 0, 1); show(); } put(); go(); });
+  for (const n of ['pointerup', 'pointercancel']) base.addEventListener(n, () => { if (!held) return; held = null; base.classList.remove('held'); vx = vy = 0; go(); kw.dispatchEvent(new Event('change', { bubbles: true })); });
+  const typed = () => { w = kw.value / 100; b = kb.value / 100; show(); go(); };
+  for (const k of [kw, kb]) { k.addEventListener('input', typed); k.addEventListener('keydown', (e) => { const by = { ArrowUp: 2, ArrowRight: 2, ArrowDown: -2, ArrowLeft: -2, PageUp: 10, PageDown: -10 }[e.key]; if (!by) return; e.preventDefault(); k.value = +k.value + by; typed(); }); }
+  back.addEventListener('change', go); const size = () => { reach = base.offsetWidth * .2; if (!held) { [x, y] = home(); put(); } }; new ResizeObserver(size).observe(base); show(); size();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-hourglass-time"><div class="g-note"><h3>A kitchen timer you wind with your hand</h3><p>For some minutes from now: cooking, a break, parking, a turn in a game.</p><p><b>Not for</b> a time of day, or a wait of hours.</p><p><b>Moves:</b> the dial turns with the hand 1:1 and starts to run when let go; at nought it shakes, because it has no sound.</p><button type="button" class="g-take" data-take="antislop component ctl-hourglass-time">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-hourglass-time{--tile:oklch(from var(--accent) .56 .075 168);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;font-family:var(--font-body);background:var(--tile)}
+.c-ctl-hourglass-time .in{position:relative;height:28rem;overflow:hidden}
+.c-ctl-hourglass-time .tiles{position:absolute;inset:0 0 3.6rem;background:linear-gradient(105deg,rgb(255 255 255/.2),#0000 40%,rgb(0 0 0/.3)),repeating-linear-gradient(90deg,#0000 0 87px,rgb(0 0 0/.34) 87px 89px,rgb(255 255 255/.3) 89px 90px),repeating-linear-gradient(#0000 0 87px,rgb(0 0 0/.34) 87px 89px,rgb(255 255 255/.36) 89px 90px),linear-gradient(168deg,rgb(255 255 255/.24),#0000 34%,rgb(0 0 0/.12)) 0 0/90px 90px,var(--tile)}
+.c-ctl-hourglass-time .shelf{position:absolute;inset:auto 0 0;height:3.6rem;background:linear-gradient(rgb(255 255 255/.5),#0000 4%,#0000 38%,rgb(0 0 0/.36) 42%,rgb(0 0 0/.14)),repeating-linear-gradient(90.6deg,rgb(0 0 0/.05) 0 2px,#0000 2px 9px,rgb(255 255 255/.05) 11px 14px,#0000 15px 23px),oklch(from var(--accent) .66 .09 62)}
+.c-ctl-hourglass-time .say{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);text-shadow:0 2px 10px rgb(0 0 0/.36)}
+.c-ctl-hourglass-time h2{margin:0;font:var(--display-weight) clamp(4.2rem,14cqi,9.5rem)/.86 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-ctl-hourglass-time p{margin:clamp(12px,2cqi,22px) 0 0;font-weight:600;font-size:clamp(1.0625rem,2.1cqi,1.375rem);line-height:1.3;letter-spacing:-.015em}
+.c-ctl-hourglass-time .timer{position:absolute;right:clamp(28px,8cqi,96px);bottom:1.7rem;width:21rem;aspect-ratio:1/1.08}
+.c-ctl-hourglass-time .timer::before{content:"";position:absolute;left:-6%;right:-10%;bottom:-3%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.62),#0000)}
+.c-ctl-hourglass-time .foot{position:absolute;bottom:0;width:20%;height:14%;background:linear-gradient(90deg,oklch(from var(--accent) .28 .11 26),oklch(from var(--accent) .55 .2 28) 40%,oklch(from var(--accent) .26 .1 26));border-radius:4px 4px 10px 10px}
+.c-ctl-hourglass-time .foot.l{left:16%;rotate:14deg}.c-ctl-hourglass-time .foot.r{right:16%;rotate:-14deg}
+.c-ctl-hourglass-time .case{position:absolute;inset:0 0 auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,oklch(from var(--accent) .3 .11 26) 69%,#0000 70.5%),radial-gradient(60% 30% at 42% 5%,rgb(255 255 255/.85),#0000),linear-gradient(oklch(from var(--accent) .68 .2 30),oklch(from var(--accent) .53 .205 28) 50%,oklch(from var(--accent) .34 .14 26));box-shadow:inset 0 2px 2px rgb(255 255 255/.6),inset 0 -8px 14px rgb(0 0 0/.36),16px 22px 34px rgb(0 0 0/.36)}
+.c-ctl-hourglass-time .dial{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-hourglass-time .dial:active{cursor:grabbing}
+.c-ctl-hourglass-time .dial:has(:focus-visible){outline:3px solid #fff;outline-offset:6px}
+.c-ctl-hourglass-time .dial input{position:absolute;inset:25%;width:50%;height:50%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-hourglass-time svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-ctl-hourglass-time text{font:600 15px var(--font-body);text-anchor:middle;fill:oklch(from var(--accent) .25 .02 60)}
+.c-ctl-hourglass-time .mark{position:absolute;left:50%;top:1.6%;width:14px;height:24px;margin-left:-7px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+/* What a bell would do to the air. */
+.c-ctl-hourglass-time .air{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0}
+.c-ctl-hourglass-time .rings .timer{animation:c-ctl-hourglass-time-shake .09s linear infinite alternate}
+.c-ctl-hourglass-time .rings .air{animation:c-ctl-hourglass-time-air .5s ease-out infinite}.c-ctl-hourglass-time .rings .air.b{animation-delay:.12s}
+@keyframes c-ctl-hourglass-time-shake{from{rotate:-2.6deg;translate:-3px 0}to{rotate:2.6deg;translate:3px -3px}}
+@keyframes c-ctl-hourglass-time-air{from{opacity:.95}to{opacity:0}}
+@container (max-width:46rem){.c-ctl-hourglass-time .in{height:34rem}.c-ctl-hourglass-time .timer{width:18.5rem;right:50%;margin-right:-9.25rem}}
+@media (forced-colors:active){.c-ctl-hourglass-time .case{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-hourglass-time *{animation:none!important}.c-ctl-hourglass-time .rings .air{opacity:.9}}
+</style>
+<section class="c-ctl-hourglass-time" data-minutes="8" aria-label="Kitchen timer"><div class="in">
+  <div class="tiles"></div><div class="shelf"></div>
+  <div class="say"><h2 role="timer" aria-live="off"></h2><p role="status"></p></div>
+  <div class="timer"><span class="foot l"></span><span class="foot r"></span><span class="case"></span>
+    <div class="dial"><input type="range" min="0" max="60" step="1" value="8" aria-label="Minutes"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="ctl-hourglass-time-f" cx=".5" cy=".2" r=".9"><stop stop-color="#fff"/><stop offset=".6" stop-color="oklch(from var(--accent) .945 .022 88)"/><stop offset="1" stop-color="oklch(from var(--accent) .8 .04 80)"/></radialGradient><linearGradient id="ctl-hourglass-time-k" x2="0" y2="1"><stop stop-color="oklch(from var(--accent) .7 .2 31)"/><stop offset="1" stop-color="oklch(from var(--accent) .42 .17 27)"/></linearGradient><filter id="ctl-hourglass-time-s" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <circle cx="150" cy="150" r="101" fill="url(#ctl-hourglass-time-f)"/><circle cx="150" cy="150" r="100.5" fill="none" stroke="#000" stroke-opacity=".34"/><g class="turn"></g>
+      <circle cx="150" cy="162" r="50" fill="#000" fill-opacity=".45" filter="url(#ctl-hourglass-time-s)"/><circle cx="150" cy="150" r="49" fill="url(#ctl-hourglass-time-k)"/><circle cx="150" cy="150" r="48" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1.5"/>
+      <g class="turn2"><rect x="135" y="98" width="30" height="104" rx="15" fill="#000" fill-opacity=".3" transform="translate(0 4)"/><rect x="135" y="97" width="30" height="104" rx="15" fill="oklch(from var(--accent) .6 .2 29)"/><rect x="137" y="99" width="11" height="100" rx="5.5" fill="#fff" fill-opacity=".26"/><rect x="148" y="103" width="4" height="22" rx="2" fill="#fff"/></g>
+      <path class="air" d="M-8 92a166 166 0 0 0-6 104M308 92a166 166 0 0 1 6 104"/><path class="air b" d="M-32 76a196 196 0 0 0-8 134M332 76a196 196 0 0 1 8 134"/></svg><span class="mark"></span></div></div>
+</div></section>
+<script type="module">
+// What takes about so long. The last one that is not longer than the time is named.
+const FOR = [[1, 'Just a minute'], [3, 'Tea'], [6, 'Eggs, soft'], [8, 'Eggs, not quite hard'], [10, 'Eggs, hard'], [11, 'Spaghetti'], [18, 'Rice'], [25, 'Potatoes'], [40, 'A cake'], [55, 'Bread']];
+const clip = (v, a, b) => Math.max(a, Math.min(b, v));
+for (const s of document.querySelectorAll('.c-ctl-hourglass-time')) {
+  const $ = (q) => s.querySelector(q), dial = $('.dial'), key = $('input'), big = $('h2'), say = $('p'), box = $('.in'), turn = $('.turn'), bar = $('.turn2');
+  // The numbers go round against the clock, so that winding with the clock brings the higher ones to the mark.
+  turn.innerHTML = Array.from({ length: 60 }, (_, i) => { const a = -i * 6; return `<path transform="rotate(${a} 150 150)" d="M150 52v${i % 5 ? 7 : 12}" stroke="#000" stroke-opacity="${i % 5 ? .5 : .85}" stroke-width="${i % 5 ? 1.2 : 2.4}"/>${i % 5 ? '' : `<text transform="rotate(${a} 150 150)" x="150" y="81">${i}</text>`}`; }).join('');
+  let left = 0, end = 0, tick = 0, held = null, stop = 0;
+  const show = () => { const m = left / 60000, t = Math.ceil(left / 1000 - .001), a = `rotate(${(m * 6).toFixed(2)} 150 150)`; turn.setAttribute('transform', a); bar.setAttribute('transform', a); big.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; key.value = Math.ceil(m - .001); key.setAttribute('aria-valuetext', `${Math.floor(t / 60)} minutes ${t % 60} seconds left`); };
+  const what = () => FOR.findLast(([m]) => m <= left / 60000 + .01)?.[1] ?? 'Hardly anything', quiet = () => { box.classList.remove('rings'); clearTimeout(stop); };
+  const run = () => { left = Math.max(0, end - Date.now()); show(); if (left) return; clearInterval(tick); tick = 0; box.classList.add('rings'); say.textContent = `${s.dataset.what || 'Time'}: ready now.`; s.dispatchEvent(new Event('ready', { bubbles: true })); stop = setTimeout(quiet, 9000); };
+  const start = () => { clearInterval(tick); tick = 0; if (left < 1) { left = 0; show(); say.textContent = 'Not running. Turn it to the right.'; return; } end = Date.now() + left; s.dataset.what = what(); say.textContent = `${s.dataset.what}. Running.`; tick = setInterval(run, 200); };
+  const wind = (m) => { quiet(); clearInterval(tick); tick = 0; left = clip(m, 0, 60) * 60000; show(); };
+  const angle = (e) => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 57.296; };
+  dial.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); dial.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); quiet(); held = { a: angle(e), m: left / 60000, moved: false }; });
+  dial.addEventListener('pointermove', (e) => { if (!held) return; const a = angle(e); let d = a - held.a; d -= Math.round(d / 360) * 360; held.a = a; if (!d) return; held.moved = true; held.m = clip(held.m + d / 6, -1, 61); wind(held.m); say.textContent = left ? `${what()}?` : 'Off'; });
+  for (const n of ['pointerup', 'pointercancel']) dial.addEventListener(n, () => { if (!held) return; const h = held; held = null; if (h.moved) { left = Math.round(left / 60000) * 60000; show(); start(); } });
+  const typed = (m) => { wind(m); start(); }; key.addEventListener('input', () => typed(+key.value)); key.addEventListener('keydown', (e) => { const now = Math.ceil(left / 60000 - .001), to = { ArrowUp: now + 1, ArrowRight: now + 1, ArrowDown: now - 1, ArrowLeft: now - 1, PageUp: now + 5, PageDown: now - 5, Home: 0, End: 60 }[e.key]; if (to !== undefined) { e.preventDefault(); typed(to); } });
+  left = (s.dataset.minutes || 0) * 60000; show(); start();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-beads"><div class="g-note"><h3>A counting frame that says how many</h3><p>For a small number that people count on their fingers: guests, chairs, days, portions.</p><p><b>Not for</b> numbers above forty, or ones people already know; a field is faster.</p><p><b>Moves:</b> a bead pushes the beads in front of it and nothing else; let go, they click up to the end.</p><button type="button" class="g-take" data-take="antislop component ctl-beads">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-beads{--ink2:oklch(from var(--accent) .27 .05 40);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink2);font-family:var(--font-body);background:linear-gradient(118deg,#0000 30%,rgb(255 255 255/.34) 30.5% 47%,#0000 47.5% 50%,rgb(255 255 255/.34) 50.5% 69%,#0000 69.5%),linear-gradient(170deg,oklch(from var(--accent) .87 .1 90),oklch(from var(--accent) .79 .125 82))}
+.c-ctl-beads .in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4cqi,48px);min-height:27rem;padding:clamp(22px,4cqi,44px)}
+.c-ctl-beads h2{margin:0;font:var(--display-weight) clamp(6rem,19cqi,13rem)/.8 var(--font-display);letter-spacing:-.06em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-ctl-beads p{margin:clamp(14px,2.4cqi,26px) 0 0;font-weight:600;font-size:clamp(1.0625rem,2.1cqi,1.375rem);line-height:1.3;letter-spacing:-.015em;text-wrap:balance;min-height:2.6em}
+.c-ctl-beads .frame{position:relative;padding:26px 30px;border-radius:22px;--oak:linear-gradient(oklch(from var(--accent) .8 .085 68),oklch(from var(--accent) .62 .1 56));background:repeating-linear-gradient(91deg,rgb(0 0 0/.035) 0 1px,#0000 1px 5px,rgb(255 255 255/.05) 6px 8px,#0000 9px 13px),var(--oak);box-shadow:inset 0 2px 1px rgb(255 255 255/.55),inset 0 -3px 3px rgb(0 0 0/.3),14px 30px 34px -6px oklch(from var(--accent) .3 .08 50/.5),3px 6px 6px rgb(0 0 0/.22)}
+.c-ctl-beads .bay{position:relative;border-radius:8px;background:linear-gradient(118deg,#0000 20%,rgb(255 255 255/.28) 21% 60%,#0000 61%),oklch(from var(--accent) .76 .115 82);box-shadow:inset 6px 16px 18px -4px oklch(from var(--accent) .32 .08 50/.6),inset 0 2px 2px rgb(0 0 0/.35),0 1.5px 0 rgb(255 255 255/.4)}
+.c-ctl-beads .row{position:relative;height:clamp(58px,8.4cqi,76px);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-beads .row::before{content:"";position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-4px;background:linear-gradient(#fff,oklch(from var(--accent) .76 .01 230) 30%,oklch(from var(--accent) .42 .015 230) 80%,oklch(from var(--accent) .6 .01 230));box-shadow:8px 15px 5px oklch(from var(--accent) .32 .08 50/.3)}
+.c-ctl-beads .row input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-beads .row:has(:focus-visible){outline:3px solid var(--ink2);outline-offset:-3px;border-radius:14px}
+.c-ctl-beads .bead{position:absolute;left:0;top:7%;width:calc(100%/13.5);height:86%;cursor:grab;border-radius:48%/46%;background:radial-gradient(38% 20% at 42% 17%,rgb(255 255 255/.95),#0000),radial-gradient(80% 30% at 50% 100%,oklch(from var(--p) calc(l + .13) c h/.8),#0000),linear-gradient(90deg,rgb(0 0 0/.2),#0000 24% 70%,rgb(0 0 0/.26)),linear-gradient(oklch(from var(--p) calc(l + .09) c h),var(--p) 42%,oklch(from var(--p) calc(l - .15) c h) 84%);box-shadow:7px 13px 9px -2px oklch(from var(--accent) .28 .08 50/.42),inset 0 0 0 .5px rgb(0 0 0/.2)}
+.c-ctl-beads .bead:active{cursor:grabbing}
+.c-ctl-beads .bead::before{content:"";position:absolute;inset:0 -5px}
+@container (max-width:44rem){.c-ctl-beads .in{grid-template-columns:minmax(0,1fr);align-content:space-between;gap:22px;min-height:31rem}.c-ctl-beads .top{display:flex;align-items:flex-end;gap:18px}.c-ctl-beads h2{font-size:8.5rem}.c-ctl-beads p{margin:0;padding-bottom:4px;min-height:0;flex:1}.c-ctl-beads .frame{padding:18px 16px;margin:0 -6px}.c-ctl-beads .row{height:62px}}
+@media (forced-colors:active){.c-ctl-beads .bead{border:2px solid ButtonText}}
+</style>
+<section class="c-ctl-beads" aria-label="How many come to supper"><div class="in">
+  <div class="top"><h2></h2><p role="status"></p></div>
+  <div class="frame"><div class="bay"></div></div>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), N = 10, START = [10, 10, 4, 0];
+for (const s of document.querySelectorAll('.c-ctl-beads')) {
+  const bay = s.querySelector('.bay'), total = s.querySelector('h2'), say = s.querySelector('p');
+  const rows = START.map((n, r) => { const row = document.createElement('div'); row.className = 'row'; row.innerHTML = `<input type="range" min="0" max="10" value="${n}" aria-label="Row ${r + 1}, ${['up to ten', 'the second ten', 'the third ten', 'the fourth ten'][r]}">` + Array.from({ length: N }, (_, i) => `<i class="bead" style="--p:oklch(from var(--accent) ${(i < 5) === (r % 2 === 0) ? '.6 .2 29' : '.93 .025 88'})"></i>`).join(''); bay.append(row); return { row, key: row.firstChild, beads: [...row.querySelectorAll('.bead')], x: [], v: Array(N).fill(0), n }; });
+  let W = 1, D = 1, raf = 0, last = 0, held = null;
+  // Counted beads lie on the left; the rest wait on the right.
+  const rest = (o, i) => i < o.n ? i * D : W - (N - i) * D, put = (o) => o.beads.forEach((b, i) => { b.style.transform = `translateX(${o.x[i].toFixed(1)}px)`; });
+  const tell = () => { const t = rows.reduce((a, o) => a + o.n, 0); total.textContent = t; const l = (t * .35).toFixed(1).replace('.0', ''); say.textContent = t ? `${t === 1 ? 'One comes' : 'come'} to supper. That is ${l} ${l === '1' ? 'litre' : 'litres'} of soup.` : 'Nobody yet. Push a bead to the left.'; for (const o of rows) { o.key.value = o.n; o.key.setAttribute('aria-valuetext', `${o.n} of ten, ${t} in all`); } };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000), live = false; last = t; for (const o of rows) { if (held?.o === o) { live = true; continue; } for (let k = dt; k > 0; k -= .004) for (let i = 0; i < N; i++) { o.v[i] += (420 * (rest(o, i) - o.x[i]) - 30 * o.v[i]) * .004; o.x[i] += o.v[i] * .004; }
+      // no bead goes through another: the one behind stops at the one in front
+      for (let i = 1; i < N; i++) if (o.x[i] < o.x[i - 1] + D) { if (i < o.n) o.x[i] = o.x[i - 1] + D; else o.x[i - 1] = Math.max(0, o.x[i] - D); } if (o.x.some((x, i) => Math.abs(x - rest(o, i)) > .15 || Math.abs(o.v[i]) > 1)) live = true; else o.x = o.x.map((_, i) => rest(o, i)); put(o); } raf = live ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (calm.matches) for (const o of rows) { if (held?.o !== o) { o.x = o.x.map((_, i) => rest(o, i)); put(o); } } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const set = (o, n) => { n = clip(n, 0, N); if (n === o.n) return go(); o.n = n; tell(); o.key.dispatchEvent(new Event('change', { bubbles: true })); go(); };
+  for (const o of rows) {
+    o.row.addEventListener('pointerdown', (e) => { if (e.button) return; const i = o.beads.indexOf(e.target.closest('.bead')); o.key.focus({ preventScroll: true, focusVisible: false }); e.preventDefault(); if (i < 0) return; o.row.setPointerCapture(e.pointerId); held = { o, i, at: e.clientX - o.x[i], from: e.clientX, far: 0, t: e.timeStamp, v: 0 }; });
+    o.row.addEventListener('pointermove', (e) => { if (held?.o !== o) return; const { i } = held, was = o.x[i]; held.far = Math.max(held.far, Math.abs(e.clientX - held.from)); if (held.far < 3) return; o.x[i] = clip(e.clientX - held.at, i * D, W - (N - i) * D); held.v = (o.x[i] - was) / Math.max(4, e.timeStamp - held.t) * 1000; held.t = e.timeStamp; for (let j = i - 1; j >= 0; j--) o.x[j] = Math.min(o.x[j], o.x[j + 1] - D); for (let j = i + 1; j < N; j++) o.x[j] = Math.max(o.x[j], o.x[j - 1] + D); put(o); });
+    const drop = () => { if (held?.o !== o) return; const h = held; held = null; o.v.fill(0); if (h.far < 5) return set(o, h.i < o.n ? h.i : h.i + 1); const gone = o.x[h.i] + h.v * .1, left = h.i * D, right = W - (N - h.i) * D; set(o, gone < left + (right - left) * (h.i < o.n ? .7 : .3) ? Math.max(h.i + 1, o.n) : Math.min(h.i, o.n)); };
+    o.row.addEventListener('pointerup', drop); o.row.addEventListener('pointercancel', () => { if (held?.o === o) { held = null; go(); } });
+    o.key.addEventListener('input', () => set(o, +o.key.value));
+  }
+  const size = () => { W = bay.clientWidth; D = W / 13.5; for (const o of rows) { o.x = Array.from({ length: N }, (_, i) => rest(o, i)); put(o); } }; new ResizeObserver(size).observe(bay); size(); tell();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-scale-stones"><div class="g-note"><h3>Stones put one on another, one to five</h3><p>For asking how something was, when a row of stars feels like a form: a walk, a stay, a class.</p><p><b>Not for</b> showing the average of many people.</p><p><b>Moves:</b> a stone hops from the sand on to the pile in 420ms; the pile leans, sways, and is still again; the higher, the longer.</p><button type="button" class="g-take" data-take="antislop component ctl-scale-stones">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-scale-stones{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:oklch(from var(--accent) .27 .03 250);font-family:var(--font-body);background:oklch(from var(--accent) .9 .02 80)}
+.c-ctl-scale-stones fieldset{position:relative;height:28rem;margin:0;padding:0;border:0;min-width:0}
+.c-ctl-scale-stones img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+.c-ctl-scale-stones .sand{position:absolute;inset:62% 0 0;background:linear-gradient(#0000,oklch(from var(--accent) .84 .03 78/.72) 46%,oklch(from var(--accent) .74 .04 72/.86))}
+.c-ctl-scale-stones .say{position:absolute;z-index:1;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);width:min(24rem,44%)}
+.c-ctl-scale-stones h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-ctl-scale-stones p{margin:12px 0 0;font-weight:600;font-size:clamp(1.0625rem,1.9cqi,1.25rem);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.c-ctl-scale-stones label{position:absolute;left:0;top:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
+.c-ctl-scale-stones label::after{content:"";position:absolute;inset:-6px -4px}
+.c-ctl-scale-stones label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ctl-scale-stones label svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-ctl-scale-stones .ring{fill:none;stroke:none;stroke-width:3}.c-ctl-scale-stones :focus-visible~svg .ring{stroke:currentColor}
+.c-ctl-scale-stones .shade{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.5),rgb(0 0 0/.18) 60%,#0000);pointer-events:none}
+@media (hover:hover){.c-ctl-scale-stones label:hover svg{filter:brightness(1.07)}}
+@container (max-width:44rem){.c-ctl-scale-stones fieldset{height:33rem}.c-ctl-scale-stones .say{width:auto;right:22px}}
+@media (forced-colors:active){.c-ctl-scale-stones label{border:2px solid ButtonText;border-radius:50%}.c-ctl-scale-stones label:has(:checked){border-color:Highlight}}
+</style>
+<section class="c-ctl-scale-stones"><fieldset aria-labelledby="ctl-scale-stones-h">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/sea-2.webp" alt="A wide pale beach at low water, a few people far away"><div class="sand"></div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="ctl-scale-stones-n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 2.6 0 0 -1.2"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="ctl-scale-stones-b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></svg>
+  <div class="say"><h2 id="ctl-scale-stones-h">How was the walk?</h2><p role="status"></p></div>
+</fieldset></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), WORDS = ['', 'We turned round at the gate.', 'Wet, and longer than it said.', 'A good walk.', 'I would go again on Sunday.', 'The best day this year.'], NAMES = ['', 'One stone', 'Two stones', 'Three stones', 'Four stones', 'Five stones'];
+// width, height, outline, colour, a vein of quartz, how it sits off the middle, how it is turned
+const STONES = [
+  [208, 74, 'M6 44C2 26 30 7 74 3c50-5 104 1 124 22 14 16 6 35-26 42-44 9-110 9-144 1C13 64 8 54 6 44z', '.52 .018 245', 'M34 68C58 48 92 34 150 4', 0, 0],
+  [166, 64, 'M4 36C3 18 24 5 66 2c44-3 84 4 95 22 8 15-6 30-40 36-38 6-84 4-104-5C8 51 4 44 4 36z', '.72 .035 68', '', 5, 1.5],
+  [136, 60, 'M3 33C2 15 20 3 58 2c40-1 70 9 75 28 3 16-16 26-48 28C44 60 6 56 3 33z', '.4 .012 260', 'M18 50C44 32 84 22 128 22', -5, -2.5],
+  [106, 52, 'M3 29C2 12 18 2 46 2c34 0 55 10 57 27 1 14-16 21-44 21C24 50 4 46 3 29z', '.86 .014 85', '', 5, 3],
+  [76, 44, 'M2 25C1 11 12 2 34 2c25 0 39 9 40 23 0 11-12 17-32 17C16 42 3 39 2 25z', '.6 .075 42', 'M14 38C28 24 46 14 66 10', -2, -4]];
+for (const [n, s] of document.querySelectorAll('.c-ctl-scale-stones').entries()) {
+  const box = s.querySelector('fieldset'), say = s.querySelector('p'); let val = 3, W = 1, H = 1, k = 1, lean = 0, vl = 0, raf = 0, last = 0;
+  const all = STONES.map(([w, h, d, c, vein], i) => { const l = document.createElement('label'), sh = document.createElement('span'), g = `ctl-scale-stones-g${n}${i}`; sh.className = 'shade'; l.innerHTML = `<input type="radio" name="ctl-scale-stones-${n}" value="${i + 1}" aria-label="${NAMES[i + 1]}: ${WORDS[i + 1]}"${i + 1 === val ? ' checked' : ''}><svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><radialGradient id="${g}" cx=".44" cy=".02" r="1.05" gradientTransform="translate(0 .02) scale(1 .96)"><stop stop-color="oklch(from oklch(from var(--accent) ${c}) calc(l + .2) c h)"/><stop offset=".42" stop-color="oklch(from var(--accent) ${c})"/><stop offset=".86" stop-color="oklch(from oklch(from var(--accent) ${c}) calc(l*.5) c h)"/><stop offset="1" stop-color="oklch(from oklch(from var(--accent) ${c}) calc(l*.62) c h)"/></radialGradient><clipPath id="${g}c"><path d="${d}"/></clipPath></defs><path d="${d}" fill="url(#${g})"/><g clip-path="url(#${g}c)">${vein ? `<path d="${vein}" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="${i ? 4 : 6}"/><path d="${vein}" transform="translate(7 5)" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>` : ''}<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" transform="translate(0 3)" filter="url(#ctl-scale-stones-b)"/></g><path d="${d}" filter="url(#ctl-scale-stones-n)" opacity=".34"/><path class="ring" d="${d}" transform="translate(${-w * .04} ${-h * .06}) scale(1.08 1.12)"/></svg>`; box.append(sh, l); return { l, sh, w, h, in: l.querySelector('input'), up: i < val, u: 1, from: null, x: 0, y: 0, r: 0 }; });
+  // Where a stone belongs: on the pile, or on the sand in front of it.
+  const place = (i) => { const o = all[i], mid = W < 700 ? W * .5 : W * .67, floor = H * (W < 700 ? .84 : .83); if (o.up) { let y = floor; for (let j = 0; j < i; j++) y -= all[j].h * k * .86; return [mid + STONES[i][5] * k, y, STONES[i][6]]; } const side = [-1, 1, -1, 1, -1][i], far = (W < 700 ? [118, 106, 118, 60, 26] : [200, 236, 178, 156, 262])[i]; return [mid + side * far * (W < 700 ? W / 358 : 1), floor + [18, 34, 40, 62, 66][i] * (W < 700 ? 1 : .72), side * 4]; };
+  const draw = () => all.forEach((o, i) => { const [tx, ty, tr] = place(i); let x = tx, y = ty, r = tr, hop = 0; if (o.u < 1) { const e = o.u * o.u * (3 - 2 * o.u); hop = Math.sin(Math.PI * o.u) * (o.up ? 70 : 46) * (1 + Math.abs(o.from[1] - ty) / 260); x = o.from[0] + (tx - o.from[0]) * e; y = o.from[1] + (ty - o.from[1]) * e - hop; r = o.from[2] + (tr - o.from[2]) * e + Math.sin(Math.PI * o.u) * (tx > o.from[0] ? 14 : -14); } else if (o.up) { x += lean * (i + .4) ** 1.5 * 2.1 * k; r += lean * (i + 1) * .5; } [o.x, o.y, o.r] = [x, y, r];
+    const w = o.w * k, h = o.h * k; o.l.style.width = `${w}px`; o.l.style.height = `${h}px`; o.l.style.transform = `translate(${(x - w / 2).toFixed(2)}px,${(y - h).toFixed(2)}px) rotate(${r.toFixed(2)}deg)`; o.l.style.zIndex = o.up ? 1 : 2; const ground = o.up && o.u === 1 ? (i ? 0 : 1) : 1, gy = o.up ? y : y + hop; o.sh.style.cssText = `width:${w * 1.18}px;height:${h * .5}px;opacity:${ground * (1 - Math.min(.8, hop / 120))};z-index:${o.up ? 0 : 1};transform:translate(${x - w * .57}px,${gy - h * .27}px)`; });
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000), live = false; last = t; for (const o of all) if (o.u < 1) { live = true; o.u = Math.min(1, o.u + dt / .42); if (o.u === 1 && o.up) vl += (all.indexOf(o) % 2 ? 1 : -1) * (9 + 5 * val); } const stiff = 150 / val, damp = 5.2 / Math.sqrt(val); for (; dt > 0; dt -= .004) { vl += (-stiff * lean - damp * vl) * .004; lean += vl * .004; } lean = Math.max(-3.4, Math.min(3.4, lean)); draw(); raf = live || Math.abs(lean) > .01 || Math.abs(vl) > .06 ? requestAnimationFrame(step) : (lean = vl = 0, draw(), 0); };
+  const go = () => { if (calm.matches) { for (const o of all) o.u = 1; lean = vl = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { say.textContent = `${NAMES[val]}. ${WORDS[val]}`; };
+  const set = (v) => { val = v; all.forEach((o, i) => { if (o.up !== i < v) { o.from = [o.x, o.y, o.r]; o.up = i < v; o.u = 0; } }); tell(); vl += 6; go(); };
+  box.addEventListener('change', (e) => set(+e.target.value));
+  // Brush past the pile and it feels it.
+  box.addEventListener('pointermove', (e) => { const r = box.getBoundingClientRect(); if (e.pointerType === 'mouse' && e.movementX && Math.abs(e.clientX - r.left - all[0].x) < 60 && e.clientY - r.top < all[0].y) { vl += Math.max(-6, Math.min(6, e.movementX)) * .3; go(); } });
+  const size = () => { W = box.clientWidth; H = box.clientHeight; k = W < 700 ? Math.max(.72, W / 430) : 1.08; draw(); }; new ResizeObserver(size).observe(box); size(); tell();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-mood"><div class="g-note"><h3>A lump of clay that feels how you feel</h3><p>For asking how somebody is, at the end of a day, a visit or a lesson.</p><p><b>Not for</b> rating a product, or anything a doctor will read as a measurement.</p><p><b>Moves:</b> mouth, eyes, posture and colour follow the slider exactly; let go high and it gives a small hop.</p><button type="button" class="g-take" data-take="antislop component ctl-mood">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-mood{--bg:var(--field);--clay:var(--accent);--ink2:oklch(from var(--clay) .24 .06 h);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--ink2);font-family:var(--font-body);background:radial-gradient(70% 80% at 30% 0,rgb(255 255 255/.5),#0000),linear-gradient(#0000 66%,oklch(from var(--bg) calc(l - .09) c h) 66.5%,var(--bg)),var(--bg)}
+.c-ctl-mood .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;height:28rem}
+.c-ctl-mood .who{position:relative;align-self:end;height:100%}
+.c-ctl-mood .who svg{position:absolute;left:50%;bottom:0;height:100%;width:auto;aspect-ratio:480/448;translate:-50% 0;overflow:visible}
+.c-ctl-mood .ask{padding-right:clamp(22px,5cqi,60px)}
+.c-ctl-mood h2{margin:0 0 .3em;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-ctl-mood .word{display:block;font:var(--display-weight) clamp(2.9rem,8.2cqi,5.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);white-space:nowrap}
+.c-ctl-mood input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:72px;margin:clamp(14px,2.6cqi,28px) 0 0;background:none;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.c-ctl-mood input:active{cursor:grabbing}.c-ctl-mood input:focus{outline:none}.c-ctl-mood input:focus-visible{outline:3px solid var(--ink2);outline-offset:4px;border-radius:99px}
+.c-ctl-mood input::-webkit-slider-runnable-track{height:72px;border-radius:99px;background:oklch(from var(--clay) calc(l - .04) c h/.34);box-shadow:inset 0 2px 4px rgb(0 0 0/.24),inset 0 12px 18px -8px rgb(0 0 0/.24),0 1.5px 0 rgb(255 255 255/.55)}
+.c-ctl-mood input::-moz-range-track{height:72px;border-radius:99px;background:oklch(from var(--clay) calc(l - .04) c h/.34);box-shadow:inset 0 2px 4px rgb(0 0 0/.24),inset 0 12px 18px -8px rgb(0 0 0/.24),0 1.5px 0 rgb(255 255 255/.55)}
+.c-ctl-mood input::-webkit-slider-thumb{-webkit-appearance:none;width:72px;height:72px;border:7px solid #0000;border-radius:50%;background:radial-gradient(46% 30% at 44% 16%,rgb(255 255 255/.9),#0000),linear-gradient(oklch(from var(--clay) calc(l + .12) c h),var(--clay) 50%,oklch(from var(--clay) calc(l - .13) c h)) padding-box;background-clip:padding-box;filter:drop-shadow(0 5px 5px rgb(0 0 0/.34))}
+.c-ctl-mood input::-moz-range-thumb{box-sizing:border-box;width:72px;height:72px;border:7px solid #0000;border-radius:50%;background:radial-gradient(46% 30% at 44% 16%,rgb(255 255 255/.9),#0000),linear-gradient(oklch(from var(--clay) calc(l + .12) c h),var(--clay) 50%,oklch(from var(--clay) calc(l - .13) c h));background-clip:padding-box}
+.c-ctl-mood .eye{transform-box:fill-box;transform-origin:50% 50%;animation:c-ctl-mood-blink 6.5s infinite}
+@keyframes c-ctl-mood-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.06)}}
+@container (max-width:44rem){.c-ctl-mood .in{height:33rem;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.c-ctl-mood .ask{order:-1;padding:22px 22px 0}.c-ctl-mood .who{height:auto;align-self:stretch}.c-ctl-mood .word{font-size:3.5rem}}
+@media (forced-colors:active){.c-ctl-mood input{-webkit-appearance:auto;appearance:auto}}
+@media (prefers-reduced-motion:reduce){.c-ctl-mood *{animation:none!important}}
+</style>
+<section class="c-ctl-mood"><div class="in">
+  <div class="who"><svg viewBox="0 0 480 448" aria-hidden="true"><defs><radialGradient id="ctl-mood-c" cx=".42" cy=".1" r="1"><stop stop-color="oklch(from var(--clay) calc(l + .17) calc(c*.8) h)"/><stop offset=".4" stop-color="var(--clay)"/><stop offset=".82" stop-color="oklch(from var(--clay) calc(l - .15) calc(c*1.1) calc(h - 18))"/><stop offset="1" stop-color="oklch(from var(--clay) calc(l - .08) c calc(h - 10))"/></radialGradient><filter id="ctl-mood-s" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="13"/></filter><filter id="ctl-mood-n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .05" numOctaves="4" seed="9" result="n"/><feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#fff" result="d"><feDistantLight azimuth="265" elevation="58"/></feDiffuseLighting><feComposite in="d" in2="SourceGraphic" operator="in"/></filter><clipPath id="ctl-mood-m"><path class="mouth"/></clipPath></defs>
+    <ellipse class="floor" cx="250" cy="400" rx="176" ry="26" fill="oklch(from var(--clay) .25 .06 h)" fill-opacity=".62" filter="url(#ctl-mood-s)"/>
+    <g class="all"><path class="lump" fill="url(#ctl-mood-c)"/><path class="lump" filter="url(#ctl-mood-n)" style="mix-blend-mode:soft-light" opacity=".62"/>
+      <g class="face"><g class="cheeks" fill="oklch(from var(--clay) .66 .19 28)"><ellipse cx="-90" cy="40" rx="22" ry="19" filter="url(#ctl-mood-s)"/><ellipse cx="90" cy="40" rx="22" ry="19" filter="url(#ctl-mood-s)"/></g>
+        <g class="eyes"><g class="eye"><ellipse class="ball" cx="-58" rx="19" ry="24" fill="#000"/><circle class="gl" cx="-64" cy="-9" r="6.5" fill="#fff"/></g><g class="eye"><ellipse class="ball" cx="58" rx="19" ry="24" fill="#000"/><circle class="gl" cx="52" cy="-9" r="6.5" fill="#fff"/></g></g>
+        <path class="lid" fill="none" stroke="oklch(from var(--clay) calc(l - .2) c h)" stroke-width="13" stroke-linecap="round"/><path class="mouth" fill="oklch(from var(--clay) .2 .06 20)" stroke="oklch(from var(--clay) .2 .06 20)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><g clip-path="url(#ctl-mood-m)"><ellipse class="tongue" rx="44" ry="26" fill="oklch(from var(--clay) .67 .17 22)"/></g></g></g></svg></div>
+  <div class="ask"><h2 id="ctl-mood-h">How was today?</h2><output class="word"></output><input type="range" min="0" max="100" value="82" aria-labelledby="ctl-mood-h"></div>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), WORDS = ['Awful', 'Bad', 'Not great', 'All right', 'Good', 'Lovely', 'Wonderful'], clip = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (v, l) => { const p = clip(v, 0, 1) * (l.length - 1), i = Math.min(l.length - 2, Math.floor(p)); return l[i] + (l[i + 1] - l[i]) * (p - i); };
+for (const s of document.querySelectorAll('.c-ctl-mood')) {
+  const $ = (q) => s.querySelector(q), key = $('input'), word = $('.word'), lumps = s.querySelectorAll('.lump'), mouths = s.querySelectorAll('.mouth'); let v = key.value / 100, w = 0, to = v, hop = 0, vh = 0, raf = 0, last = 0;
+  const draw = () => { const m = (...l) => mix(v, l), up = clip(v, -.04, 1.06), rx = 178 - 34 * up - hop * .12, ry = 118 + 52 * up + hop * .16, cy = 404 - ry - hop, cx = 240, low = cy + ry, f = (n) => n.toFixed(1);
+    // the lump: heavy at the bottom, and at the worst it runs out at the sides
+    const sag = m(1.08, 1, .94), d = `M${f(cx - rx * sag)} ${f(low - ry * .42)}C${f(cx - rx * sag)} ${f(low - ry * 1.42)} ${f(cx - rx * .62)} ${f(low - ry * 2)} ${f(cx + 8)} ${f(low - ry * 2)}C${f(cx + rx * .7)} ${f(low - ry * 2)} ${f(cx + rx * sag)} ${f(low - ry * 1.34)} ${f(cx + rx * sag)} ${f(low - ry * .4)}C${f(cx + rx * sag)} ${f(low - 6)} ${f(cx + rx * .6)} ${f(low)} ${cx} ${f(low)}C${f(cx - rx * .6)} ${f(low)} ${f(cx - rx * sag)} ${f(low - 6)} ${f(cx - rx * sag)} ${f(low - ry * .42)}z`; for (const l of lumps) l.setAttribute('d', d);
+    $('.floor').setAttribute('rx', f(rx * 1.04 - hop * .5)); $('.floor').setAttribute('opacity', f(1 - clip(hop / 90, 0, .7))); $('.face').setAttribute('transform', `translate(${f(cx + (v - .5) * 26)} ${f(cy - ry * .16 + m(20, 6, 0))})`);
+    const W2 = m(44, 40, 38, 58, 82), c = m(24, 14, 0, -14, -20), top = m(-8, -4, 0, 10, 0), bot = m(6, -2, 1, 22, 66), y = 60, q = `M${f(-W2)} ${f(y + c)}Q0 ${f(y + top * 2 - c)} ${f(W2)} ${f(y + c)}Q${f(W2 * .84)} ${f(y + bot + Math.max(0, bot) * .12)} 0 ${f(y + bot)}Q${f(-W2 * .84)} ${f(y + bot + Math.max(0, bot) * .12)} ${f(-W2)} ${f(y + c)}z`; for (const p of mouths) p.setAttribute('d', q); $('.tongue').setAttribute('cy', f(y + bot + 6 + m(60, 60, 60, 4, 0)));
+    const look = (v - .5) * 9, tilt = m(15, 9, 2, 4, 5), arch = m(6, 6, 6, 12, 17), ly = m(-15, -19, -27, -37, -42); $('.eyes').setAttribute('transform', `translate(${f(look)} ${f(m(8, 3, 0))})`); s.querySelectorAll('.ball').forEach((e) => e.setAttribute('ry', f(m(15, 20, 23, 25, 25)))); $('.lid').setAttribute('d', `M${f(-88 + look)} ${f(ly + tilt)}Q${f(-60 + look)} ${f(ly - arch)} ${f(-34 + look)} ${f(ly - tilt)}M${f(88 + look)} ${f(ly + tilt)}Q${f(60 + look)} ${f(ly - arch)} ${f(34 + look)} ${f(ly - tilt)}`); $('.cheeks').setAttribute('opacity', f(m(0, 0, .2, .6, .85)));
+    s.style.setProperty('--clay', `oklch(from var(--accent) ${f(m(56, 62, 72, 77, 80))}% ${m(.055, .06, .085, .13, .155).toFixed(3)} ${f(m(275, 245, 170, 92, 58))})`); s.style.setProperty('--bg', `oklch(from var(--accent) ${f(m(76, 80, 87, 90, 91))}% ${m(.03, .035, .05, .085, .1).toFixed(3)} ${f(m(275, 240, 160, 98, 84))})`); };
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; for (; dt > 0; dt -= .004) { w += (520 * (to - v) - 34 * w) * .004; v += w * .004; vh += (-900 - 3 * vh) * .004; hop += vh * .004; if (hop < 0) { hop = 0; vh = vh < -70 ? -vh * .36 : 0; } } draw(); raf = Math.abs(to - v) > .0005 || Math.abs(w) > .004 || hop > 0 ? requestAnimationFrame(step) : 0; };
+  const go = () => { if (calm.matches) { v = to; w = hop = vh = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const tell = () => { const t = WORDS[Math.min(6, Math.floor(key.value / 100 * 7))]; word.textContent = t; key.setAttribute('aria-valuetext', t); };
+  key.addEventListener('input', () => { to = key.value / 100; tell(); go(); }); key.addEventListener('keydown', (e) => { const by = { ArrowUp: 5, ArrowRight: 5, ArrowDown: -5, ArrowLeft: -5, PageUp: 15, PageDown: -15 }[e.key]; if (by) { e.preventDefault(); key.value = +key.value + by; key.dispatchEvent(new Event('input', { bubbles: true })); } });
+  key.addEventListener('change', () => { if (to > .7 && !calm.matches) { vh = 130 + 170 * to; hop = .1; go(); } }); tell(); draw();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-range-two"><div class="g-note"><h3>Two flags on a hill of cabins, and the lights between them</h3><p>For a range over things people look for: price, size, age, distance; with the true count of what is left.</p><p><b>Not for</b> fewer than about twenty things; show them all.</p><p><b>Moves:</b> the flags follow the hand 1:1; the windows between them light one by one as a flag goes by.</p><button type="button" class="g-take" data-take="antislop component ctl-range-two">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-range-two{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-range-two .in{position:relative;isolation:isolate;height:28rem;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-range-two img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-ctl-range-two .sky{z-index:-1;object-position:50% 40%;filter:brightness(.62) saturate(1.1)}
+.c-ctl-range-two .in::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(oklch(from var(--accent) .24 .07 275/.7),oklch(from var(--accent) .4 .09 300/.3) 48%,#0000 74%)}
+.c-ctl-range-two .hill,.c-ctl-range-two .land{position:absolute;inset:0}
+.c-ctl-range-two .hill img{object-position:50% 96%}
+.c-ctl-range-two .far img{filter:brightness(.44) saturate(.6)}.c-ctl-range-two .far .land::after,.c-ctl-range-two .near .land::after{content:"";position:absolute;inset:0}
+.c-ctl-range-two .far .land::after{background:oklch(from var(--accent) .22 .06 275/.5)}
+.c-ctl-range-two .near img{filter:brightness(.74) saturate(1.25) contrast(1.08)}.c-ctl-range-two .near .land::after{background:linear-gradient(oklch(from var(--accent) .8 .12 55/.3),#0000 74%)}
+.c-ctl-range-two svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c-ctl-range-two .edge{fill:none;stroke:oklch(from var(--accent) .88 .09 62);stroke-width:1.5;stroke-opacity:.6}
+.c-ctl-range-two .hut path{fill:oklch(from var(--accent) .13 .03 275)}.c-ctl-range-two .hut rect{fill:oklch(from var(--accent) .4 .04 275);transition:fill .3s}
+.c-ctl-range-two .hut circle{fill:oklch(from var(--accent) .84 .15 72);opacity:0;transition:opacity .3s}
+.c-ctl-range-two .hut.on rect{fill:oklch(from var(--accent) .93 .13 86);transition-duration:.08s}.c-ctl-range-two .hut.on circle{opacity:.3;transition-duration:.08s}
+.c-ctl-range-two .flag{position:absolute;top:0;left:0;width:0;height:100%;pointer-events:none}
+.c-ctl-range-two .flag::before{content:"";position:absolute;left:-1.5px;width:3px;top:var(--t,10rem);bottom:0;border-radius:2px;background:linear-gradient(90deg,#fff,rgb(255 255 255/.55));box-shadow:0 0 5px rgb(0 0 0/.5)}
+.c-ctl-range-two .flag b{position:absolute;top:var(--t,10rem);display:grid;place-items:center;min-width:4.6rem;height:46px;padding:0 12px;font-weight:650;font-size:1.0625rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:oklch(from var(--accent) .26 .06 275);background:linear-gradient(#fff,oklch(from var(--accent) .9 .025 70));box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px rgb(0 0 0/.16),0 3px 4px rgb(0 0 0/.3),0 12px 20px -4px rgb(0 0 0/.55);cursor:grab;pointer-events:auto;touch-action:none}
+.c-ctl-range-two .flag b::after{content:"";position:absolute;inset:-8px -6px}
+.c-ctl-range-two .flag b:active{cursor:grabbing}
+.c-ctl-range-two .lo b{right:-1.5px;border-radius:15px 4px 4px 15px}.c-ctl-range-two .hi b{left:-1.5px;border-radius:4px 15px 15px 4px}
+.c-ctl-range-two .flag input{position:absolute;left:-20px;top:var(--t,10rem);width:40px;height:44px;margin:0;opacity:0;pointer-events:none}
+.c-ctl-range-two .flag:has(:focus-visible) b{outline:3px solid #fff;outline-offset:3px}
+.c-ctl-range-two .say{position:absolute;left:clamp(22px,4cqi,44px);top:clamp(20px,3.4cqi,36px);pointer-events:none}
+.c-ctl-range-two h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-ctl-range-two p{margin:10px 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+@media (forced-colors:active){.c-ctl-range-two .flag b{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-range-two *{transition:none!important}}
+</style>
+<section class="c-ctl-range-two" aria-labelledby="ctl-range-two-h"><div class="in">
+  <img class="sky" src="../skills/anti-slop-design-pro/assets/pictures/sky-2.webp" alt="Soft evening clouds"><div class="hill far"><div class="land"><img src="../skills/anti-slop-design-pro/assets/pictures/place-23.webp" alt="A wooded hillside in autumn"></div></div><div class="hill near"><div class="land"><img src="../skills/anti-slop-design-pro/assets/pictures/place-23.webp" alt=""></div></div>
+  <svg aria-hidden="true"><path class="edge"/><g class="huts"></g></svg>
+  <div class="say"><h2 id="ctl-range-two-h"></h2><p role="status"></p></div>
+  <div class="flag lo"><input type="range" name="from" min="40" max="400" step="10" value="110" aria-label="From"><b></b></div>
+  <div class="flag hi"><input type="range" name="to" min="40" max="400" step="10" value="230" aria-label="Up to"><b></b></div>
+</div></section>
+<script type="module">
+// One number for each cabin, what a night costs. Put your own here; hill, lights and count are made from it.
+const PRICES = [48, 55, 62, 64, 71, 74, 76, 79, 83, 85, 88, 92, 94, 95, 97, 99, 103, 105, 108, 109, 112, 114, 115, 117, 118, 119, 122, 124, 125, 127, 128, 129, 132, 134, 135, 137, 138, 139, 142, 145, 147, 149, 153, 155, 158, 159, 163, 165, 168, 174, 177, 179, 184, 189, 195, 198, 205, 209, 214, 219, 224, 228, 235, 239, 245, 249, 255, 259, 264, 268, 273, 279, 285, 289, 298, 305, 312, 319, 329, 345, 358, 372, 389];
+const clip = (v, a, b) => Math.max(a, Math.min(b, v)), MIN = 40, MAX = 400, BIN = 20, GAP = 20, bins = Array.from({ length: (MAX - MIN) / BIN }, (_, i) => PRICES.filter((p) => p >= MIN + i * BIN && (p < MIN + (i + 1) * BIN)));
+for (const s of document.querySelectorAll('.c-ctl-range-two')) {
+  const $ = (q) => s.querySelector(q), box = $('.in'), [lo, hi] = s.querySelectorAll('.flag'), kl = lo.querySelector('input'), kh = hi.querySelector('input'), near = $('.near'), g = $('.huts'); let v = [+kl.value, +kh.value], W = 1, H = 1, pad = 60, held = null;
+  g.innerHTML = PRICES.map(() => '<g class="hut"><circle r="13"/><path d="M-7 7V-1L0-8 7-1V7z"/><rect x="-2.6" y="-1" width="5.2" height="5"/></g>').join(''); const huts = [...g.children], X = (p) => pad + (p - MIN) / (MAX - MIN) * (W - pad * 2), P = (x) => MIN + (x - pad) / (W - pad * 2) * (MAX - MIN);
+  const show = () => { const n = PRICES.map((p, i) => { const on = p >= v[0] && p <= v[1]; huts[i].classList.toggle('on', on); return on; }).filter(Boolean).length; [lo, hi].forEach((f, i) => { f.style.transform = `translateX(${X(v[i]).toFixed(1)}px)`; f.querySelector('b').textContent = `€${Math.round(v[i] / 10) * 10}`; f.style.zIndex = 1 + (held?.i === i); }); near.style.clipPath = `inset(0 ${(W - X(v[1])).toFixed(1)}px 0 ${X(v[0]).toFixed(1)}px)`; $('h2').textContent = n ? `${n} ${n === 1 ? 'cabin' : 'cabins'}` : 'No cabin'; $('p').textContent = `lit for the night, of ${PRICES.length} on the hill.`; };
+  const keys = () => { kl.value = v[0]; kh.value = v[1]; kl.setAttribute('aria-valuetext', `${kl.value} euros a night`); kh.setAttribute('aria-valuetext', `${kh.value} euros a night`); };
+  const set = (i, p, done) => { p = clip(p, i ? v[0] + GAP : MIN, i ? MAX : v[1] - GAP); if (done) p = Math.round(p / 10) * 10; v[i] = p; show(); if (done) { keys(); (i ? kh : kl).dispatchEvent(new Event('range', { bubbles: true })); } };
+  const draw = () => { W = box.clientWidth; H = box.clientHeight; pad = W < 600 ? 74 : 92; const floor = H - (W < 600 ? 34 : 38), top = Math.max(...bins.map((b) => b.length)), up = (H * (W < 600 ? .44 : .47)) / top, cw = (W - pad * 2) / bins.length, k = clip(cw / 34, .62, 1.15);
+    // the hill passes over the middle of every step of twenty euros at the height of its count
+    const pts = [[-20, floor + 14], [pad * .4, floor + 2], ...bins.map((b, i) => [pad + (i + .5) * cw, floor - 12 - b.length * up]), [W - pad * .4, floor], [W + 20, floor + 12]]; let d = `M${pts[0].join(' ')}`; for (let i = 0; i < pts.length - 1; i++) { const [a, b, c, e] = [pts[i - 1] || pts[i], pts[i], pts[i + 1], pts[i + 2] || pts[i + 1]]; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, ...c].map((n) => n.toFixed(1)).join(' ')}`; }
+    $('.edge').setAttribute('d', d); const shut = `${d}L${W + 20} ${H + 9}L-20 ${H + 9}z`; for (const m of s.querySelectorAll('.land')) m.style.clipPath = `path("${shut}")`; let n = 0; bins.forEach((b) => { const odd = b.map((p) => Math.sin(p * 91.7)), row = odd.map((o) => odd.filter((q) => q < o).length); b.forEach((p, j) => huts[n++].setAttribute('transform', `translate(${(X(p) + odd[j] * 3).toFixed(1)} ${(floor + 6 - row[j] * up + Math.sin(p * 7.3) * up * .22).toFixed(1)}) scale(${k.toFixed(2)})`)); });
+    box.style.setProperty('--t', `${H * (W < 600 ? .29 : .315)}px`); show(); };
+  [lo, hi].forEach((f, i) => { const b = f.querySelector('b'), k = f.querySelector('input'); b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); b.setPointerCapture(e.pointerId); k.focus({ preventScroll: true, focusVisible: false }); held = { i, off: e.clientX - X(v[i]) }; });
+    b.addEventListener('pointermove', (e) => { if (held?.i === i) set(i, P(e.clientX - held.off)); }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { if (held?.i === i) { held = null; set(i, v[i], true); } });
+    k.addEventListener('input', () => set(i, +k.value, true)); k.addEventListener('keydown', (e) => { const by = { PageUp: 50, PageDown: -50 }[e.key]; if (by) { e.preventDefault(); set(i, v[i] + by, true); } }); });
+  // A press on the hill itself fetches the nearer flag.
+  box.addEventListener('click', (e) => { if (e.target.closest('b')) return; const r = box.getBoundingClientRect(); if (e.clientY - r.top < H * .4) return; const p = P(e.clientX - r.left); set(+(Math.abs(p - v[1]) < Math.abs(p - v[0])), p, true); });
+  new ResizeObserver(draw).observe(box); draw(); keys();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-ink-check"><div class="g-note"><h3>A list you tick with a pen, and rub out again</h3><p>For a short list that somebody works through and enjoys being done with.</p><p><b>Not for</b> many boxes in a form, or a list that others change at the same time.</p><p><b>Moves:</b> the pen draws the tick, then the line through the words, 520ms together; rubbing back and forth takes the ink off with the hand.</p><button type="button" class="g-take" data-take="antislop component ctl-ink-check">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-ink-check{--pen:oklch(from var(--accent) .38 .16 262);--print:oklch(from var(--accent) .27 .02 60);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--print);font-family:var(--font-body);background:oklch(from var(--accent) .8 .04 70)}
+.c-ctl-ink-check>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.c-ctl-ink-check .in{position:relative;display:grid;justify-items:end;padding:clamp(22px,4cqi,40px) clamp(20px,9cqi,110px) 0}
+.c-ctl-ink-check fieldset{position:relative;box-sizing:border-box;width:min(29rem,100%);margin:0;padding:26px clamp(20px,3cqi,34px) 46px clamp(50px,7cqi,66px);border:0;min-width:0;rotate:1.3deg;transform-origin:50% 100%;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0000 clamp(38px,5.6cqi,52px),oklch(from var(--accent) .68 .13 22/.55) 0 calc(clamp(38px,5.6cqi,52px) + 1.5px),#0000 0),linear-gradient(100deg,rgb(255 255 255/.6),#0000 40%,rgb(0 0 0/.05)),oklch(from var(--accent) .965 .014 90);box-shadow:0 1px 0 #fff inset,0 1px 2px rgb(0 0 0/.22),0 10px 18px -4px rgb(0 0 0/.24),0 34px 54px -14px rgb(0 0 0/.42)}
+.c-ctl-ink-check fieldset::before{content:"";position:absolute;left:clamp(12px,1.9cqi,18px);top:0;bottom:0;width:15px;background:radial-gradient(circle at 50% 50%,oklch(from var(--accent) .7 .05 68) 5.5px,rgb(0 0 0/.3) 6.3px,#0000 7.3px) 0 20px/15px 128px repeat-y}
+.c-ctl-ink-check h2{margin:0;font:var(--display-weight) clamp(1.9rem,4.8cqi,2.75rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-ink-check p{margin:4px 0 12px;font-weight:550;font-size:1.0625rem;line-height:1.4;color:oklch(from var(--print) .43 .02 h)}
+.c-ctl-ink-check label{position:relative;display:flex;align-items:center;gap:16px;min-height:52px;border-top:1px solid oklch(from var(--accent) .7 .06 245/.5);font-weight:550;font-size:1.1875rem;letter-spacing:-.012em;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-ink-check label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ctl-ink-check label i{flex:none;width:25px;height:25px;border:1.6px solid var(--print);border-radius:4px}
+.c-ctl-ink-check label:has(:focus-visible){outline:3px solid var(--print);outline-offset:-2px;border-radius:8px}
+.c-ctl-ink-check svg{position:absolute;overflow:visible;pointer-events:none;fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round}
+.c-ctl-ink-check .ink{left:0;top:0;width:100%;height:100%;opacity:calc(1 - var(--rub,0)*.94);mix-blend-mode:multiply}
+.c-ctl-ink-check .ink path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .001s .2s}
+.c-ctl-ink-check .ink{transition:opacity .2s}
+.c-ctl-ink-check :checked~.ink path{stroke-dashoffset:0;transition:stroke-dashoffset .2s cubic-bezier(.5,0,.4,1)}
+.c-ctl-ink-check :checked~.ink .s{transition:stroke-dashoffset .34s .17s cubic-bezier(.4,0,.3,1)}
+.c-ctl-ink-check input:not(:checked)~.ink{opacity:0}.c-ctl-ink-check .rub .ink{transition:none}
+.c-ctl-ink-check .rubber{position:absolute;z-index:2;left:0;top:0;width:66px;height:38px;margin:-19px 0 0 -33px;opacity:0;scale:1.3;pointer-events:none;border-radius:9px;background:linear-gradient(90deg,oklch(from var(--accent) .74 .1 14) 58%,rgb(0 0 0/.2) 58% 60%,oklch(from var(--accent) .5 .1 250) 60%);box-shadow:inset 0 2px 2px rgb(255 255 255/.6),inset 0 -4px 5px rgb(0 0 0/.18),0 8px 10px rgb(0 0 0/.36);transition:opacity .12s,scale .2s var(--ease-out)}
+.c-ctl-ink-check .rubber.on{opacity:1;scale:1}
+.c-ctl-ink-check .crumb{position:absolute;z-index:1;width:7px;height:2.5px;border-radius:2px;background:oklch(from var(--accent) .56 .07 330);pointer-events:none}
+@container (max-width:44rem){.c-ctl-ink-check .in{padding:22px 16px 0}.c-ctl-ink-check label{font-size:1.125rem;min-height:56px}}
+@media (hover:hover){.c-ctl-ink-check label:hover i{background:oklch(from var(--pen) l c h/.1)}}
+@media (forced-colors:active){.c-ctl-ink-check .ink{stroke:Highlight;mix-blend-mode:normal}}
+@media (prefers-reduced-motion:reduce){.c-ctl-ink-check *{transition:none!important}}
+</style>
+<section class="c-ctl-ink-check"><img src="../skills/anti-slop-design-pro/assets/pictures/work-3.webp" alt="A pale wooden desk from above, a laptop and a phone at its left edge">
+  <div class="in"><fieldset aria-labelledby="ctl-ink-check-h"><h2 id="ctl-ink-check-h">Before the ferry</h2><p role="status"></p>
+    <label><input type="checkbox" checked><i></i><span>Passports, both</span></label><label><input type="checkbox" checked><i></i><span>Water the tomatoes</span></label><label><input type="checkbox"><i></i><span>Shut the skylight</span></label><label><input type="checkbox"><i></i><span>Spare key to number 9</span></label><label><input type="checkbox"><i></i><span>Something for seasickness</span></label>
+  <span class="rubber" aria-hidden="true"></span></fieldset></div>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), NUM = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+for (const s of document.querySelectorAll('.c-ctl-ink-check')) {
+  const sheet = s.querySelector('fieldset'), say = s.querySelector('p'), rows = [...s.querySelectorAll('label')], rubber = s.querySelector('.rubber'); let seed = 7; const r = (a) => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 - .5) * a; };
+  // A hand does not make the same mark twice: each tick and each line gets its own wobble, and the pen presses harder on the way down.
+  const ink = (row) => { row.querySelector('svg')?.remove(); const b = row.querySelector('i'), t = row.querySelector('span'), x = b.offsetLeft, y = b.offsetTop, w = t.offsetWidth, m = t.offsetTop + t.offsetHeight * .56, x0 = t.offsetLeft - 7, n = Math.max(3, Math.round(w / 46)); const a = [x + 4 + r(4), y + 13 + r(4)], k = [x + 11 + r(3), y + 23 + r(3)], z = [x + 33 + r(7), y - 8 + r(7)];
+    let d = `M${x0.toFixed(1)} ${(m + r(5)).toFixed(1)}`; for (let i = 1; i <= n; i++) d += `S${(x0 + (w + 16) * (i - .45) / n).toFixed(1)} ${(m + r(8)).toFixed(1)} ${(x0 + (w + 16) * i / n).toFixed(1)} ${(m + r(4)).toFixed(1)}`; const tick = `M${a}Q${a[0] + 5} ${a[1] + 4} ${k}Q${k[0] + 7} ${k[1] - 16} ${z}`;
+    row.insertAdjacentHTML('beforeend', `<svg class="ink" aria-hidden="true"><path pathLength="1" d="${tick}" stroke-width="3.2"/><path pathLength="1" d="M${a[0] + .8} ${a[1] + .6}L${k[0] + .6} ${k[1] - .8}" stroke-width="4.6"/><path class="s" pathLength="1" d="${d}" stroke-width="2.6"/></svg>`); };
+  const tell = () => { const n = rows.filter((x) => x.querySelector('input').checked).length; say.textContent = n === rows.length ? 'All done. Lock the door and go.' : n ? `${NUM[n]} of ${rows.length} done.` : 'Nothing done yet.'; };
+  for (const row of rows) { const key = row.querySelector('input'); let held = null, ate = false; ink(row);
+    key.addEventListener('change', () => { row.style.removeProperty('--rub'); if (key.checked && !row.dataset.new) ink(row); tell(); });
+    row.addEventListener('pointerdown', (e) => { ate = false; if (!e.button && key.checked) held = { x: e.clientX, way: 0, need: row.querySelector('span').offsetWidth * 2.2, id: e.pointerId, on: false }; });
+    row.addEventListener('pointermove', (e) => { if (!held) return; const d = Math.abs(e.clientX - held.x); if (!held.on && d < 9) return; if (!held.on) { held.on = true; row.setPointerCapture(held.id); row.classList.add('rub'); rubber.classList.add('on'); } const b = sheet.getBoundingClientRect(); held.way += d; held.x = e.clientX; const q = Math.min(1, held.way / held.need), px = e.clientX - b.left, py = e.clientY - b.top; row.style.setProperty('--rub', q.toFixed(3)); rubber.style.transform = `translate(${px}px,${py}px) rotate(-9deg)`;
+      if (!calm.matches && q < 1 && d > 5 && sheet.querySelectorAll('.crumb').length < 24) { const c = document.createElement('span'); c.className = 'crumb'; c.style.left = `${px}px`; c.style.top = `${py + 16}px`; sheet.append(c); c.animate([{ transform: `rotate(${r(180)}deg)` }, { transform: `translate(${r(60)}px,${16 + r(20)}px) rotate(${r(360)}deg)`, opacity: 1, offset: .5 }, { transform: `translate(${r(60)}px,${30 + r(20)}px) rotate(${r(360)}deg)`, opacity: 0 }], { duration: 900, easing: 'ease-out' }).onfinish = () => c.remove(); }
+      if (q === 1 && key.checked) { key.checked = false; key.dispatchEvent(new Event('change', { bubbles: true })); } });
+    // Rubbed half and let go: the ink comes back, because the thing is still done.
+    const drop = () => { if (!held) return; ate = held.on; held = null; row.classList.remove('rub'); rubber.classList.remove('on'); row.style.removeProperty('--rub'); }; row.addEventListener('pointerup', drop); row.addEventListener('pointercancel', drop); row.addEventListener('dragstart', (e) => e.preventDefault()); row.addEventListener('click', (e) => { if (ate) { e.preventDefault(); ate = false; } }); }
+  let w = 0; new ResizeObserver(() => { if (w !== sheet.clientWidth) { w = sheet.clientWidth; rows.forEach(ink); } }).observe(sheet); document.fonts?.ready.then(() => rows.forEach(ink)); tell();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-seg-water"><div class="g-note"><h3>A drop of water that runs to what you choose</h3><p>For two to five choices that lie on one line: dry to soaked, slow to fast, near to far.</p><p><b>Not for</b> choices with long names, or more than five.</p><p><b>Moves:</b> the front of the drop goes first and pulls the rest after it, about 500ms; drag it and it follows; water gathers on the leaves.</p><button type="button" class="g-take" data-take="antislop component ctl-seg-water">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-seg-water{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-seg-water .in{position:relative;height:27rem}
+.c-ctl-seg-water .in>img,.c-ctl-seg-water .beads{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-ctl-seg-water .in>img{filter:brightness(calc(.98 - var(--wet)*.2)) saturate(calc(.86 + var(--wet)*.4)) contrast(calc(1 + var(--wet)*.12));transition:filter .5s}
+.c-ctl-seg-water .in::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(rgb(0 0 0/.56),#0000 46% 60%,rgb(0 0 0/.4));pointer-events:none}
+/* A drop on a leaf: dark where the light goes in, bright where it comes out, one spark. */
+.c-ctl-seg-water .beads i{position:absolute;width:var(--s);height:var(--s);translate:-50% -50%;border-radius:50% 50% 48% 52%/56% 54% 46% 44%;background:radial-gradient(26% 20% at 34% 24%,#fff 40%,#0000),radial-gradient(70% 46% at 56% 92%,rgb(255 255 255/.62),#0000),linear-gradient(rgb(0 0 0/.34),rgb(255 255 255/.12));box-shadow:0 2px 3px rgb(0 0 0/.5),inset 0 1px 2px rgb(0 0 0/.36),inset 0 -1px 1px rgb(255 255 255/.5);scale:0;transition:scale .4s var(--ease-out) var(--d)}
+.c-ctl-seg-water .beads i.on{scale:1 1.08;transition:scale .5s var(--spring) var(--d)}
+.c-ctl-seg-water .say{position:absolute;z-index:2;left:clamp(22px,4cqi,44px);right:22px;top:clamp(20px,3.4cqi,36px)}
+.c-ctl-seg-water h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-seg-water p{margin:10px 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+.c-ctl-seg-water .tray{position:absolute;z-index:2;box-sizing:border-box;left:50%;bottom:clamp(20px,4cqi,44px);display:grid;grid-template-columns:repeat(4,1fr);width:min(46rem,100% - 2*clamp(14px,4cqi,44px));height:clamp(76px,10cqi,100px);margin:0;padding:0;border:0;translate:-50% 0;border-radius:99px;background:linear-gradient(rgb(0 0 0/.26),rgb(255 255 255/.12));box-shadow:inset 0 3px 7px rgb(0 0 0/.5),inset 0 0 0 1px rgb(255 255 255/.26),inset 0 -2px 1px rgb(255 255 255/.5),0 1px 0 rgb(255 255 255/.3),0 18px 34px -8px rgb(0 0 0/.6);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-seg-water .tray::before{content:"";position:absolute;inset:0;border-radius:inherit;-webkit-backdrop-filter:blur(10px) brightness(.66) saturate(1.3);backdrop-filter:blur(10px) brightness(.66) saturate(1.3);z-index:-1}
+.c-ctl-seg-water .tray:has(:focus-visible){outline:3px solid #fff;outline-offset:5px}
+/* The drop holds its own copy of the leaves, larger and brighter, as water does. */
+.c-ctl-seg-water .lens{position:absolute;inset:0;pointer-events:none}
+.c-ctl-seg-water .lens img{position:absolute;inset:-30% 0;width:100%;height:160%;object-fit:cover;object-position:60% 34%;filter:brightness(.8) saturate(1.35) contrast(1.05)}
+.c-ctl-seg-water svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.c-ctl-seg-water label{position:relative;z-index:1;display:grid;place-items:center;font-weight:650;font-size:clamp(1rem,2cqi,1.25rem);letter-spacing:-.01em;text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 10px rgb(0 0 0/.4);cursor:pointer}
+.c-ctl-seg-water label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+@media (forced-colors:active){.c-ctl-seg-water label:has(:checked){outline:3px solid Highlight;outline-offset:-6px;border-radius:99px}}
+@media (prefers-reduced-motion:reduce){.c-ctl-seg-water *{transition:none!important}}
+</style>
+<section class="c-ctl-seg-water" aria-labelledby="ctl-seg-water-h"><div class="in">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/green-2.webp" alt="Long pleated green leaves, close up"><div class="beads" aria-hidden="true"></div>
+  <div class="say"><h2 id="ctl-seg-water-h">Glasshouse two</h2><p role="status"></p></div>
+  <fieldset class="tray" aria-label="How much water tonight"><div class="lens"><img src="../skills/anti-slop-design-pro/assets/pictures/green-2.webp" alt=""></div><svg aria-hidden="true"><defs><linearGradient id="ctl-seg-water-g" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient><filter id="ctl-seg-water-b" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs><path class="p" fill="url(#ctl-seg-water-g)"/><path class="p" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><path class="hi" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-opacity=".9" filter="url(#ctl-seg-water-b)"/><path class="hi" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <label><input type="radio" name="ctl-seg-water" value="0">Dry</label><label><input type="radio" name="ctl-seg-water" value="1">Mist</label><label><input type="radio" name="ctl-seg-water" value="2" checked>Shower</label><label><input type="radio" name="ctl-seg-water" value="3">Soak</label></fieldset>
+</div></section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), clip = (v, a, b) => Math.max(a, Math.min(b, v)), SAY = ['No water tonight.', 'One minute of mist at eight.', 'Six minutes from above at eight.', 'Twenty minutes from above at eight.'], WET = [0, .34, .7, 1], f = (n) => n.toFixed(1);
+for (const s of document.querySelectorAll('.c-ctl-seg-water')) {
+  const $ = (q) => s.querySelector(q), tray = $('.tray'), keys = [...s.querySelectorAll('.tray input')], N = keys.length, beads = $('.beads'), lens = $('.lens'); let M = 9, W = 1, H = 1, a = 0, b = 1, va = 0, vb = 0, at = keys.findIndex((k) => k.checked), held = null, raf = 0, last = 0, ate = false;
+  // a and b are the two ends of the water. The end that leads is quick, the other is held back by the glass.
+  beads.innerHTML = Array.from({ length: 96 }, (_, i) => { const r = (k) => { const x = Math.sin((i + 1) * k) * 43758.545; return x - Math.floor(x); }, n = i < 34 ? 1 : i < 68 ? 2 : 3; return `<i data-n="${n}" style="left:${f(r(12.989) * 100)}%;top:${f(8 + r(78.233) * 90)}%;--s:${f(n === 1 ? 5 + r(3.7) * 6 : n === 2 ? 9 + r(3.7) * 14 : 14 + r(3.7) ** 2 * 30)}px;--d:${f(r(5.1) * .5)}s"></i>`; }).join('');
+  const ends = (i) => [i * W / N + M, (i + 1) * W / N - M], path = () => { const w = b - a, rest = W / N - 2 * M, st = clip((w - rest) / rest, 0, 1.6), h = (H - 2 * M) * (1 - st * .16), y = H / 2 - h / 2, z = H / 2 + h / 2, r = Math.min(h / 2, w / 2), pin = h * .17 * Math.min(1, st), m = (a + b) / 2; return [`M${f(a + r)} ${f(y)}C${f(m - w * .16)} ${f(y)} ${f(m - w * .12)} ${f(y + pin)} ${f(m)} ${f(y + pin)}S${f(m + w * .16)} ${f(y)} ${f(b - r)} ${f(y)}C${f(b - r * .3)} ${f(y)} ${f(b)} ${f(y + r * .55)} ${f(b)} ${f(H / 2)}S${f(b - r * .3)} ${f(z)} ${f(b - r)} ${f(z)}C${f(m + w * .16)} ${f(z)} ${f(m + w * .12)} ${f(z - pin)} ${f(m)} ${f(z - pin)}S${f(m - w * .16)} ${f(z)} ${f(a + r)} ${f(z)}C${f(a + r * .3)} ${f(z)} ${f(a)} ${f(z - r * .55)} ${f(a)} ${f(H / 2)}S${f(a + r * .3)} ${f(y)} ${f(a + r)} ${f(y)}z`, `M${f(a + r * .52)} ${f(y + r * .44)}Q${f(a + r * .72)} ${f(y + 9)} ${f(a + r * 1.15)} ${f(y + 8)}`]; };
+  const draw = () => { const [p, hi] = path(); lens.style.clipPath = `path("${p}")`; s.querySelectorAll('.p').forEach((e) => e.setAttribute('d', p)); s.querySelectorAll('.hi').forEach((e) => e.setAttribute('d', hi)); };
+  const goal = () => held?.on ? [held.x - W / N / 2 + M, held.x + W / N / 2 - M] : ends(at);
+  const step = (t) => { let dt = Math.min(.2, (t - last) / 1000); last = t; const [ta, tb] = goal(), right = ta + tb > a + b, ka = right ? 130 : 420, kb = right ? 420 : 130; for (; dt > 0; dt -= .004) { va += (ka * (ta - a) - 2 * Math.sqrt(ka) * .72 * va) * .004; a += va * .004; vb += (kb * (tb - b) - 2 * Math.sqrt(kb) * .72 * vb) * .004; b += vb * .004; } const lim = M * .4; a = clip(a, lim, W - lim - 40); b = clip(b, lim + 40, W - lim); draw(); raf = held?.on || Math.abs(ta - a) + Math.abs(tb - b) + Math.abs(va) + Math.abs(vb) > .3 ? requestAnimationFrame(step) : 0; if (!raf) { [a, b] = [ta, tb]; va = vb = 0; draw(); } };
+  const go = () => { if (calm.matches) { [a, b] = goal(); draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  const pick = (i, tell) => { const was = at; at = i; keys[i].checked = true; $('p').textContent = SAY[i]; s.style.setProperty('--wet', WET[i]); for (const e of beads.children) e.classList.toggle('on', e.dataset.n <= i); if (tell && was !== i) keys[i].dispatchEvent(new Event('change', { bubbles: true })); go(); };
+  keys.forEach((k, i) => k.addEventListener('change', () => { if (at !== i) pick(i); }));
+  tray.addEventListener('pointerdown', (e) => { ate = false; if (e.button) return; const x = e.clientX - tray.getBoundingClientRect().left; if (x > a - 8 && x < b + 8) held = { from: e.clientX, off: x - (a + b) / 2, x: (a + b) / 2, id: e.pointerId, on: false }; });
+  tray.addEventListener('pointermove', (e) => { if (!held) return; if (!held.on && Math.abs(e.clientX - held.from) < 5) return; if (!held.on) { held.on = true; tray.setPointerCapture(held.id); } held.x = clip(e.clientX - tray.getBoundingClientRect().left - held.off, W / N / 2, W - W / N / 2); go(); });
+  const drop = () => { if (!held) return; const h = held; held = null; if (h.on) { ate = true; pick(clip(Math.floor(h.x / W * N), 0, N - 1), true); keys[at].focus({ preventScroll: true, focusVisible: false }); } }; tray.addEventListener('pointerup', drop); tray.addEventListener('pointercancel', drop); tray.addEventListener('click', (e) => { if (ate) { e.preventDefault(); ate = false; } }, true); tray.addEventListener('dragstart', (e) => e.preventDefault());
+  new ResizeObserver(() => { W = tray.clientWidth, M = W / N < 96 ? 3 : 9; H = tray.clientHeight; if (!raf) { [a, b] = ends(at); draw(); } }).observe(tray); W = tray.clientWidth, M = W / N < 96 ? 3 : 9; H = tray.clientHeight; [a, b] = ends(at); pick(at);
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-temp"><div class="g-note"><h3>An oak ring on the wall that sets how warm the room is</h3><p>For a wanted value with a true one that comes after it: heat, humidity, water level, speed.</p><p><b>Not for</b> a value that is there as soon as it is set; a plain knob says enough.</p><p><b>Moves:</b> the ring turns with the hand 1:1 with a soft catch every half degree; the light of the room goes with it; the true value follows slowly by itself.</p><button type="button" class="g-take" data-take="antislop component ctl-temp">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-temp{--k:.5;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#fff;color:oklch(from var(--accent) .26 .02 60);font-family:var(--font-body)}
+.c-ctl-temp .in{position:relative;isolation:isolate;height:29rem}
+.c-ctl-temp img,.c-ctl-temp .cool,.c-ctl-temp .warm,.c-ctl-temp .wall{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.c-ctl-temp img{object-fit:cover;object-position:0 62%}
+.c-ctl-temp .wall{background:linear-gradient(90deg,#0000 34%,oklch(from var(--accent) .9 .006 90) 58%,oklch(from var(--accent) .84 .008 90))}
+.c-ctl-temp .cool,.c-ctl-temp .warm{mix-blend-mode:multiply;transition:opacity .2s}
+.c-ctl-temp .cool{background:linear-gradient(100deg,oklch(from var(--accent) .8 .085 245),oklch(from var(--accent) .72 .09 255));opacity:calc(1 - var(--k)*2)}
+.c-ctl-temp .warm{background:radial-gradient(90% 120% at 14% 40%,oklch(from var(--accent) .93 .1 84),oklch(from var(--accent) .8 .135 62) 90%);opacity:calc(var(--k)*2 - 1)}
+.c-ctl-temp .knob{position:absolute;right:clamp(28px,8cqi,100px);top:50%;width:21.5rem;aspect-ratio:1;translate:0 -50%;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-temp .knob:active{cursor:grabbing}
+.c-ctl-temp .knob:has(:focus-visible){outline:3px solid currentColor;outline-offset:8px}
+.c-ctl-temp input{position:absolute;inset:30%;width:40%;height:40%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-temp .cast{position:absolute;inset:2% -4% -10% 4%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.5) 70%,#0000);filter:blur(9px)}
+/* Turned oak: the grain goes round with the ring, the light does not. */
+.c-ctl-temp .oak{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:oklch(from var(--accent) .68 .095 66)}
+.c-ctl-temp .oak svg{position:absolute;inset:-4%;width:108%;height:108%}
+.c-ctl-temp .oak b{position:absolute;left:50%;top:3.4%;width:9px;height:34px;margin-left:-4.5px;border-radius:5px;background:linear-gradient(90deg,oklch(from var(--accent) .5 .08 66),oklch(from var(--accent) .97 .06 96) 40%,oklch(from var(--accent) .6 .1 74));box-shadow:0 1px 1px rgb(255 255 255/.5),0 -1px 2px rgb(0 0 0/.5)}
+.c-ctl-temp .round{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,#0000 71%,rgb(0 0 0/.5) 72%,rgb(0 0 0/.12) 76%,rgb(255 255 255/.2) 84%,#0000 90%,rgb(0 0 0/.4) 100%),linear-gradient(rgb(255 255 255/.5),#0000 36%,rgb(0 0 0/.34));box-shadow:inset 0 2px 1px rgb(255 255 255/.65),inset 0 -3px 5px rgb(0 0 0/.4)}
+.c-ctl-temp .face{position:absolute;inset:14.5%;border-radius:50%;display:grid;place-content:center;justify-items:center;background:radial-gradient(90% 70% at 50% 100%,#fff,#0000),linear-gradient(oklch(from var(--accent) .84 .008 85),oklch(from var(--accent) .97 .006 85) 50%);box-shadow:inset 0 9px 16px rgb(0 0 0/.34),inset 0 1px 3px rgb(0 0 0/.5),0 1px 1px rgb(255 255 255/.6)}
+.c-ctl-temp .face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-ctl-temp .want{font:var(--display-weight) 5.4rem/1 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin-left:.2em}
+.c-ctl-temp .want small{font-size:.5em;vertical-align:.52em;letter-spacing:0}
+.c-ctl-temp .now{font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+.c-ctl-temp .say{position:absolute;left:clamp(22px,4cqi,44px);bottom:clamp(20px,3.4cqi,36px);color:#fff}
+.c-ctl-temp .in::before{content:"";position:absolute;z-index:0;inset:36% 38% 0 0;background:radial-gradient(100% 100% at 0 100%,rgb(0 0 0/.72),rgb(0 0 0/.4) 45%,#0000);pointer-events:none}
+.c-ctl-temp h2{margin:0;font:var(--display-weight) clamp(2.3rem,6.4cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-temp p{margin:8px 0 0;font-weight:600;font-size:1.0625rem;line-height:1.4}
+@container (max-width:46rem){.c-ctl-temp .in{height:36rem}.c-ctl-temp .knob{top:26px;translate:50% 0;right:50%;width:19.5rem}.c-ctl-temp .wall{background:linear-gradient(oklch(from var(--accent) .88 .006 90/.9) 44%,#0000 70%)}.c-ctl-temp img{object-position:22% 100%}.c-ctl-temp .want{font-size:4.8rem}.c-ctl-temp .in::before{inset:60% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.66))}}
+@media (forced-colors:active){.c-ctl-temp .oak{border:3px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-temp *{transition:none!important}}
+</style>
+<section class="c-ctl-temp" data-now="17.5" aria-labelledby="ctl-temp-h"><div class="in">
+  <img src="../skills/anti-slop-design-pro/assets/pictures/room-1.webp" alt="A white bedroom: a tall window with curtains, a standing lamp, an iron radiator and a made bed"><div class="wall"></div><div class="cool"></div><div class="warm"></div>
+  <div class="say"><h2 id="ctl-temp-h">Bedroom</h2><p role="status"></p></div>
+  <div class="knob"><span class="cast"></span><span class="oak"><svg aria-hidden="true"><filter id="ctl-temp-o" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .13" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .09  0 0 0 0 .02  2.4 0 0 0 -.95"/></filter><rect width="100%" height="100%" filter="url(#ctl-temp-o)"/></svg><b></b></span><span class="round"></span>
+    <div class="face"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="marks" stroke="currentColor" stroke-linecap="round"></g><path class="gap" fill="none" stroke-width="5" stroke-linecap="round"/><circle class="dot" r="5" fill="currentColor" stroke="#fff" stroke-width="2"/></svg><span class="want" aria-hidden="true"></span><span class="now"></span></div>
+    <input type="range" name="wanted" min="10" max="28" step="0.5" value="21.5" aria-labelledby="ctl-temp-h"></div>
+</div></section>
+<script type="module">
+const MIN = 10, MAX = 28, SWEEP = 270, clip = (v, a, b) => Math.max(a, Math.min(b, v)), A = (t) => (t - MIN) / (MAX - MIN) * SWEEP - SWEEP / 2;
+for (const s of document.querySelectorAll('.c-ctl-temp')) {
+  const $ = (q) => s.querySelector(q), knob = $('.knob'), key = $('input'), oak = $('.oak'), say = $('p'); let v = +key.value, now = +s.dataset.now, held = null, timer = 0;
+  $('.marks').innerHTML = Array.from({ length: MAX - MIN + 1 }, (_, i) => `<path d="M100 8v${i % 2 ? 5 : 9}" stroke-width="${i % 2 ? 1.4 : 2.2}" stroke-opacity="${i % 2 ? .5 : .8}" transform="rotate(${A(MIN + i)} 100 100)"/>`).join('');
+  const P = (t, r) => { const a = (A(t) - 90) / 57.2958; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; };
+  const show = () => { const w = Math.round(v * 2) / 2, [a, b] = now < v ? [now, v] : [v, now], p = P(a, 80), q = P(b, 80), k = clip((w - 13) / 12, 0, 1), d = P(now, 80); oak.style.rotate = `${A(v)}deg`; $('.want').innerHTML = `${Math.floor(w)}<small>${w % 1 ? '.5' : ''}°</small>`; $('.now').textContent = `Now ${now.toFixed(1)}°`; s.style.setProperty('--k', k.toFixed(3)); key.value = w;
+    const gap = $('.gap'); gap.setAttribute('d', b - a < .06 ? '' : `M${p}A80 80 0 ${A(b) - A(a) > 180 ? 1 : 0} 1 ${q}`); gap.setAttribute('stroke', now < v ? 'oklch(from var(--accent) .68 .19 45)' : 'oklch(from var(--accent) .6 .13 245)'); $('.dot').setAttribute('cx', d[0]); $('.dot').setAttribute('cy', d[1]); key.setAttribute('aria-valuetext', `${w} degrees wanted, ${now.toFixed(1)} now`); };
+  const tell = () => { const g = v - now, t = Math.abs(g) < .06 ? 'As warm as you want it.' : g > 0 ? 'The radiator is on.' : 'The radiator is off, it cools by itself.'; if (say.textContent !== t) say.textContent = t; };
+  // Here the room answers quickly, so that it can be seen. In a house, stop this and send the measured value: s.dispatchEvent(new CustomEvent('now', { detail: 19.2 })).
+  const drift = () => { clearInterval(timer); timer = setInterval(() => { if (held || document.hidden) return; const g = Math.round(v * 2) / 2 - now; if (Math.abs(g) < .05) { clearInterval(timer); return tell(); } now = Math.round((now + Math.sign(g) * .1) * 10) / 10; show(); tell(); }, 1400); };
+  s.addEventListener('now', (e) => { clearInterval(timer); now = +e.detail; show(); tell(); });
+  const set = (n) => { v = clip(Math.round(n * 2) / 2, MIN, MAX); show(); tell(); drift(); }, angle = (e) => { const r = knob.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 57.2958; };
+  knob.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); knob.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); held = { a: angle(e), raw: v }; });
+  // The catch: near a half degree the ring would rather be on it.
+  knob.addEventListener('pointermove', (e) => { if (!held) return; const a = angle(e); let d = a - held.a; d -= Math.round(d / 360) * 360; held.a = a; held.raw = clip(held.raw + d / SWEEP * (MAX - MIN), MIN - .6, MAX + .6); const n = Math.round(held.raw * 2) / 2, o = held.raw - n; v = clip(n + o * Math.min(1, Math.abs(o) * 4), MIN - .2, MAX + .2); show(); });
+  for (const n of ['pointerup', 'pointercancel']) knob.addEventListener(n, () => { if (!held) return; held = null; set(v); key.dispatchEvent(new Event('change', { bubbles: true })); });
+  key.addEventListener('input', () => set(+key.value)); key.addEventListener('keydown', (e) => { const by = { PageUp: 2, PageDown: -2 }[e.key]; if (by) { e.preventDefault(); set(v + by); } }); show(); tell(); drift();
+}
+<\/script>
+</script></div></article>
+<article class="g-part" id="part-ctl-blinds"><div class="g-note"><h3>Slats you turn, and the sun comes in as stripes</h3><p>For how much light, how much of something is let through: a blind, a filter, privacy.</p><p><b>Not for</b> only open or shut; that is a switch.</p><p><b>Moves:</b> slats and stripes turn with the slider at once; each slat a hair after the one above it.</p><button type="button" class="g-take" data-take="antislop component ctl-blinds">Copy the command</button></div><div class="g-live">
+<script type="text/x-part"><style>
+.c-ctl-blinds{--o:.5;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-ctl-blinds .in{position:relative;height:29rem}
+.c-ctl-blinds .room{position:absolute;inset:0}
+.c-ctl-blinds .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.c-ctl-blinds .dim{filter:brightness(calc(.3 + var(--o)*.16)) saturate(.8)}
+.c-ctl-blinds .room::after{content:"";position:absolute;inset:0;background:oklch(from var(--accent) .5 .06 258/.2);mix-blend-mode:multiply}
+.c-ctl-blinds .sun{position:absolute;inset:0;z-index:1;opacity:calc(min(1,var(--o)*5))}
+.c-ctl-blinds .sun img{filter:brightness(1.06) sepia(.34) saturate(1.35) contrast(1.04)}
+/* the window: the far side is the sky, the slats hang before it */
+.c-ctl-blinds .window{position:absolute;z-index:2;left:clamp(22px,5cqi,58px);top:clamp(20px,3cqi,32px);width:min(23rem,38cqi);height:15rem;border-radius:5px;background:linear-gradient(oklch(from var(--accent) .8 .09 240),oklch(from var(--accent) .95 .05 88) 78%,oklch(from var(--accent) .9 .07 80));box-shadow:0 0 0 11px oklch(from var(--accent) calc(.42 + var(--o)*.4) .008 80),0 0 0 12px rgb(0 0 0/.3),0 -1px 0 11.5px rgb(255 255 255/.3),0 26px 40px 4px rgb(0 0 0/.4);overflow:hidden;cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-blinds .window::after{content:"";position:absolute;inset:0;box-shadow:inset 0 12px 16px -6px rgb(0 0 0/.55),inset 8px 0 12px -8px rgb(0 0 0/.5),inset -8px 0 12px -8px rgb(0 0 0/.5)}
+.c-ctl-blinds .slat{position:absolute;left:-2px;right:-2px;height:var(--h);translate:0 -50%;border-radius:2px;background:linear-gradient(rgb(255 255 255/calc(.5*var(--u))),#0000 40%,rgb(0 0 0/.28)),oklch(from var(--accent) calc(.5 + .4*var(--u)) .018 78);box-shadow:0 1px 1px rgb(0 0 0/.35);transition:height .16s ease-out var(--d),background-color .16s var(--d)}
+.c-ctl-blinds .held .slat{transition-duration:.05s}
+.c-ctl-blinds .cord{position:absolute;top:0;bottom:0;width:2px;background:rgb(255 255 255/.85);box-shadow:1px 0 1px rgb(0 0 0/.4)}
+.c-ctl-blinds .cord:nth-last-child(1){left:18%}.c-ctl-blinds .cord:nth-last-child(2){right:18%}
+/* the sill is the track */
+.c-ctl-blinds .sill{position:absolute;z-index:3;left:calc(clamp(22px,5cqi,58px) - 26px);top:calc(clamp(20px,3cqi,32px) + 15rem + 11px);width:calc(min(23rem,38cqi) + 52px);height:58px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-blinds .sill:active{cursor:grabbing}
+.c-ctl-blinds .sill::before{content:"";position:absolute;inset:0 0 12px;border-radius:5px;background:linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.1) 8%,#0000 60%,rgb(0 0 0/.3) 64%,rgb(0 0 0/.16)),oklch(from var(--accent) calc(.5 + var(--o)*.36) .012 80);box-shadow:0 14px 20px -4px rgb(0 0 0/.6),0 2px 2px rgb(0 0 0/.4)}
+.c-ctl-blinds .sill::after{content:"";position:absolute;left:30px;right:30px;top:12px;height:8px;border-radius:9px;background:rgb(0 0 0/.42);box-shadow:inset 0 2px 2px rgb(0 0 0/.4),0 1px 0 rgb(255 255 255/.4)}
+.c-ctl-blinds .bob{position:absolute;z-index:1;left:calc(8px + var(--v)*(100% - 60px));top:-7px;width:44px;height:44px;border-radius:50%;background:radial-gradient(44% 28% at 44% 16%,#fff,#0000),linear-gradient(oklch(from var(--accent) .83 .1 72),oklch(from var(--accent) .62 .115 58) 55%,oklch(from var(--accent) .4 .085 50));box-shadow:0 2px 3px rgb(0 0 0/.4),0 12px 14px -2px rgb(0 0 0/.6)}
+.c-ctl-blinds .sill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.c-ctl-blinds .sill:has(:focus-visible){outline:3px solid #fff;outline-offset:3px;border-radius:9px}
+.c-ctl-blinds .say{position:absolute;z-index:3;left:calc(clamp(22px,5cqi,58px) - 12px);bottom:clamp(18px,2.6cqi,28px);text-shadow:0 2px 14px rgb(0 0 0/.5)}
+.c-ctl-blinds h2{margin:0;font:var(--display-weight) clamp(2.3rem,5.4cqi,3.5rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-blinds p{margin:8px 0 0;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums}
+@container (max-width:44rem){.c-ctl-blinds .in{height:36rem}.c-ctl-blinds .window{width:min(15rem,58cqi);height:14rem;left:34px;top:34px}.c-ctl-blinds .sill{top:calc(34px + 14rem + 11px);left:12px;width:calc(min(15rem,58cqi) + 44px)}.c-ctl-blinds .say{left:22px}.c-ctl-blinds .in::after{content:"";position:absolute;z-index:2;inset:68% 0 0;background:linear-gradient(#0000,rgb(0 0 0/.72));pointer-events:none}.c-ctl-blinds .room img{object-position:72% 100%}}
+@media (forced-colors:active){.c-ctl-blinds .bob{border:3px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.c-ctl-blinds *{transition:none!important}}
+</style>
+<section class="c-ctl-blinds" aria-labelledby="ctl-blinds-h"><div class="in">
+  <div class="room"><img class="dim" src="../skills/anti-slop-design-pro/assets/pictures/made-5.webp" alt="One wooden chair with a round back, alone by a white wall"><div class="sun"><img src="../skills/anti-slop-design-pro/assets/pictures/made-5.webp" alt=""></div></div>
+  <div class="window" aria-hidden="true"></div>
+  <div class="sill"><span class="bob"></span><input type="range" name="slats" min="0" max="100" value="58" aria-label="How far the slats are open"></div>
+  <div class="say"><h2 id="ctl-blinds-h"></h2><p role="status"></p></div>
+</div></section>
+<script type="module">
+const clip = (v, a, b) => Math.max(a, Math.min(b, v)), N = 13, WORDS = ['Shut', 'A crack of light', 'Half light', 'Afternoon', 'Full sun'];
+for (const s of document.querySelectorAll('.c-ctl-blinds')) {
+  const $ = (q) => s.querySelector(q), win = $('.window'), sill = $('.sill'), key = $('input'), sun = $('.sun'); let v = key.value / 100, held = null;
+  win.innerHTML = Array.from({ length: N }, (_, i) => `<i class="slat" style="top:${((i + .5) / N * 100).toFixed(2)}%;--d:${i * 9}ms"></i>`).join('') + '<i class="cord"></i><i class="cord"></i>'; const slats = win.querySelectorAll('.slat');
+  // A slat seen from the front is as high as the sine of its turn. What it does not cover lets the light by; the stripes are just that much.
+  const show = () => { const turn = (1 - v) * 90 / 57.2958, cover = Math.max(.07, Math.sin(turn) * 1.08), open = clip(1 - Math.sin(turn) * 1.02, 0, .92), w = Math.round(v * 100); for (const l of slats) { l.style.setProperty('--h', `${(win.clientHeight / N * cover).toFixed(2)}px`); l.style.setProperty('--u', (Math.cos(turn) * .8 + .1).toFixed(3)); }
+    const P = 100 / N, W = sun.clientWidth < 700, soft = 1.1, half = P * open / 2, c = P / 2, a = Math.max(0, c - half - soft / 2), b = Math.max(a, c - half + soft / 2), d = Math.min(P, c + half - soft / 2), e = Math.min(P, c + half + soft / 2), bars = `repeating-linear-gradient(${W ? 158 : 164}deg,#0000 0 ${a.toFixed(2)}%,#000 ${Math.min(b, c).toFixed(2)}% ${Math.max(d, c).toFixed(2)}%,#0000 ${e.toFixed(2)}% ${P.toFixed(2)}%)`, pool = W ? 'linear-gradient(105deg,#0000 24%,#000 40% 92%,#0000)' : 'linear-gradient(100deg,#0000 37%,#000 46% 84%,#0000 95%)';
+    sun.style.maskImage = sun.style.webkitMaskImage = open ? `${bars},${pool}` : 'linear-gradient(#0000,#0000)'; sun.style.maskComposite = 'intersect'; sun.style.webkitMaskComposite = 'source-in'; s.style.setProperty('--o', open.toFixed(3)); s.style.setProperty('--v', v.toFixed(4)); $('h2').textContent = WORDS[!w ? 0 : w < 34 ? 1 : w < 56 ? 2 : w < 86 ? 3 : 4]; const t = w ? `Slats ${w}% open` : 'No light gets in'; $('p').textContent = t; key.value = w; key.setAttribute('aria-valuetext', `${w} percent open`); };
+  const set = (n) => { v = clip(n, 0, 1); show(); }, end = () => { if (!held) return; held = null; win.classList.remove('held'); v = key.value / 100; key.dispatchEvent(new Event('change', { bubbles: true })); };
+  const take = (el, way) => { el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.setPointerCapture(e.pointerId); key.focus({ preventScroll: true, focusVisible: false }); win.classList.add('held'); if (el === sill) { const r = sill.getBoundingClientRect(), at = (e.clientX - r.left - 30) / (r.width - 60); if (Math.abs(at - v) * (r.width - 60) > 24) set(at); } held = { el, x: e.clientX, y: e.clientY, v }; }); el.addEventListener('pointermove', (e) => { if (held?.el === el) set(held.v + way(e, held)); }); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); };
+  take(sill, (e, h) => (e.clientX - h.x) / (sill.clientWidth - 60)); take(win, (e, h) => (h.y - e.clientY) / (win.clientHeight * .8));
+  key.addEventListener('input', () => set(key.value / 100)); key.addEventListener('keydown', (e) => { const by = { ArrowUp: 2, ArrowRight: 2, ArrowDown: -2, ArrowLeft: -2, PageUp: 10, PageDown: -10 }[e.key]; if (by) { e.preventDefault(); set((+key.value + by) / 100); } }); new ResizeObserver(show).observe(s); show();
+}
+<\/script>
 </script></div></article></section>
 <section class="g-chapter" id="navbar"><header><h2>Navbars for the web</h2><p>It answers two questions, where am I and where can I go, and then gets out of the way. Few links, in words people would say.</p></header>
 <article class="g-part" id="part-nav-site"><div class="g-note"><h3>A top bar that lets people read</h3><p>For any website with four to eight pages.</p><p><b>Not for</b> a site with hundreds of pages; give it the big menu.</p><p><b>Moves:</b> moves with the page under the finger, one to one, and settles in 150ms when the scroll stops half way.</p><button type="button" class="g-take" data-take="antislop component nav-site">Copy the command</button></div><div class="g-live">

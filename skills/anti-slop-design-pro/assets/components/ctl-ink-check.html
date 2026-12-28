@@ -1,0 +1,61 @@
+<!--
+id: ctl-ink-check
+title: A list you tick with a pen, and rub out again
+use: a short list that somebody works through and enjoys being done with
+not: many boxes in a form, or a list that others change at the same time
+motion: the pen draws the tick, then the line through the words, 520ms together; rubbing back and forth takes the ink off with the hand
+keys: ordinary checkboxes: Space ticks and rubs out
+picture: a pale wooden desk from above; the sheet of paper lies on it
+-->
+<style>
+.c-ctl-ink-check{--pen:oklch(from var(--accent) .38 .16 262);--print:oklch(from var(--accent) .27 .02 60);container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--print);font-family:var(--font-body);background:oklch(from var(--accent) .8 .04 70)}
+.c-ctl-ink-check>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.c-ctl-ink-check .in{position:relative;display:grid;justify-items:end;padding:clamp(22px,4cqi,40px) clamp(20px,9cqi,110px) 0}
+.c-ctl-ink-check fieldset{position:relative;box-sizing:border-box;width:min(29rem,100%);margin:0;padding:26px clamp(20px,3cqi,34px) 46px clamp(50px,7cqi,66px);border:0;min-width:0;rotate:1.3deg;transform-origin:50% 100%;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#0000 clamp(38px,5.6cqi,52px),oklch(from var(--accent) .68 .13 22/.55) 0 calc(clamp(38px,5.6cqi,52px) + 1.5px),#0000 0),linear-gradient(100deg,rgb(255 255 255/.6),#0000 40%,rgb(0 0 0/.05)),oklch(from var(--accent) .965 .014 90);box-shadow:0 1px 0 #fff inset,0 1px 2px rgb(0 0 0/.22),0 10px 18px -4px rgb(0 0 0/.24),0 34px 54px -14px rgb(0 0 0/.42)}
+.c-ctl-ink-check fieldset::before{content:"";position:absolute;left:clamp(12px,1.9cqi,18px);top:0;bottom:0;width:15px;background:radial-gradient(circle at 50% 50%,oklch(from var(--accent) .7 .05 68) 5.5px,rgb(0 0 0/.3) 6.3px,#0000 7.3px) 0 20px/15px 128px repeat-y}
+.c-ctl-ink-check h2{margin:0;font:var(--display-weight) clamp(1.9rem,4.8cqi,2.75rem)/1.05 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch)}
+.c-ctl-ink-check p{margin:4px 0 12px;font-weight:550;font-size:1.0625rem;line-height:1.4;color:oklch(from var(--print) .43 .02 h)}
+.c-ctl-ink-check label{position:relative;display:flex;align-items:center;gap:16px;min-height:52px;border-top:1px solid oklch(from var(--accent) .7 .06 245/.5);font-weight:550;font-size:1.1875rem;letter-spacing:-.012em;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.c-ctl-ink-check label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.c-ctl-ink-check label i{flex:none;width:25px;height:25px;border:1.6px solid var(--print);border-radius:4px}
+.c-ctl-ink-check label:has(:focus-visible){outline:3px solid var(--print);outline-offset:-2px;border-radius:8px}
+.c-ctl-ink-check svg{position:absolute;overflow:visible;pointer-events:none;fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round}
+.c-ctl-ink-check .ink{left:0;top:0;width:100%;height:100%;opacity:calc(1 - var(--rub,0)*.94);mix-blend-mode:multiply}
+.c-ctl-ink-check .ink path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .001s .2s}
+.c-ctl-ink-check .ink{transition:opacity .2s}
+.c-ctl-ink-check :checked~.ink path{stroke-dashoffset:0;transition:stroke-dashoffset .2s cubic-bezier(.5,0,.4,1)}
+.c-ctl-ink-check :checked~.ink .s{transition:stroke-dashoffset .34s .17s cubic-bezier(.4,0,.3,1)}
+.c-ctl-ink-check input:not(:checked)~.ink{opacity:0}.c-ctl-ink-check .rub .ink{transition:none}
+.c-ctl-ink-check .rubber{position:absolute;z-index:2;left:0;top:0;width:66px;height:38px;margin:-19px 0 0 -33px;opacity:0;scale:1.3;pointer-events:none;border-radius:9px;background:linear-gradient(90deg,oklch(from var(--accent) .74 .1 14) 58%,rgb(0 0 0/.2) 58% 60%,oklch(from var(--accent) .5 .1 250) 60%);box-shadow:inset 0 2px 2px rgb(255 255 255/.6),inset 0 -4px 5px rgb(0 0 0/.18),0 8px 10px rgb(0 0 0/.36);transition:opacity .12s,scale .2s var(--ease-out)}
+.c-ctl-ink-check .rubber.on{opacity:1;scale:1}
+.c-ctl-ink-check .crumb{position:absolute;z-index:1;width:7px;height:2.5px;border-radius:2px;background:oklch(from var(--accent) .56 .07 330);pointer-events:none}
+@container (max-width:44rem){.c-ctl-ink-check .in{padding:22px 16px 0}.c-ctl-ink-check label{font-size:1.125rem;min-height:56px}}
+@media (hover:hover){.c-ctl-ink-check label:hover i{background:oklch(from var(--pen) l c h/.1)}}
+@media (forced-colors:active){.c-ctl-ink-check .ink{stroke:Highlight;mix-blend-mode:normal}}
+@media (prefers-reduced-motion:reduce){.c-ctl-ink-check *{transition:none!important}}
+</style>
+<section class="c-ctl-ink-check"><img src="pictures/work-3.webp" alt="A pale wooden desk from above, a laptop and a phone at its left edge">
+  <div class="in"><fieldset aria-labelledby="ctl-ink-check-h"><h2 id="ctl-ink-check-h">Before the ferry</h2><p role="status"></p>
+    <label><input type="checkbox" checked><i></i><span>Passports, both</span></label><label><input type="checkbox" checked><i></i><span>Water the tomatoes</span></label><label><input type="checkbox"><i></i><span>Shut the skylight</span></label><label><input type="checkbox"><i></i><span>Spare key to number 9</span></label><label><input type="checkbox"><i></i><span>Something for seasickness</span></label>
+  <span class="rubber" aria-hidden="true"></span></fieldset></div>
+</section>
+<script type="module">
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), NUM = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+for (const s of document.querySelectorAll('.c-ctl-ink-check')) {
+  const sheet = s.querySelector('fieldset'), say = s.querySelector('p'), rows = [...s.querySelectorAll('label')], rubber = s.querySelector('.rubber'); let seed = 7; const r = (a) => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 - .5) * a; };
+  // A hand does not make the same mark twice: each tick and each line gets its own wobble, and the pen presses harder on the way down.
+  const ink = (row) => { row.querySelector('svg')?.remove(); const b = row.querySelector('i'), t = row.querySelector('span'), x = b.offsetLeft, y = b.offsetTop, w = t.offsetWidth, m = t.offsetTop + t.offsetHeight * .56, x0 = t.offsetLeft - 7, n = Math.max(3, Math.round(w / 46)); const a = [x + 4 + r(4), y + 13 + r(4)], k = [x + 11 + r(3), y + 23 + r(3)], z = [x + 33 + r(7), y - 8 + r(7)];
+    let d = `M${x0.toFixed(1)} ${(m + r(5)).toFixed(1)}`; for (let i = 1; i <= n; i++) d += `S${(x0 + (w + 16) * (i - .45) / n).toFixed(1)} ${(m + r(8)).toFixed(1)} ${(x0 + (w + 16) * i / n).toFixed(1)} ${(m + r(4)).toFixed(1)}`; const tick = `M${a}Q${a[0] + 5} ${a[1] + 4} ${k}Q${k[0] + 7} ${k[1] - 16} ${z}`;
+    row.insertAdjacentHTML('beforeend', `<svg class="ink" aria-hidden="true"><path pathLength="1" d="${tick}" stroke-width="3.2"/><path pathLength="1" d="M${a[0] + .8} ${a[1] + .6}L${k[0] + .6} ${k[1] - .8}" stroke-width="4.6"/><path class="s" pathLength="1" d="${d}" stroke-width="2.6"/></svg>`); };
+  const tell = () => { const n = rows.filter((x) => x.querySelector('input').checked).length; say.textContent = n === rows.length ? 'All done. Lock the door and go.' : n ? `${NUM[n]} of ${rows.length} done.` : 'Nothing done yet.'; };
+  for (const row of rows) { const key = row.querySelector('input'); let held = null, ate = false; ink(row);
+    key.addEventListener('change', () => { row.style.removeProperty('--rub'); if (key.checked && !row.dataset.new) ink(row); tell(); });
+    row.addEventListener('pointerdown', (e) => { ate = false; if (!e.button && key.checked) held = { x: e.clientX, way: 0, need: row.querySelector('span').offsetWidth * 2.2, id: e.pointerId, on: false }; });
+    row.addEventListener('pointermove', (e) => { if (!held) return; const d = Math.abs(e.clientX - held.x); if (!held.on && d < 9) return; if (!held.on) { held.on = true; row.setPointerCapture(held.id); row.classList.add('rub'); rubber.classList.add('on'); } const b = sheet.getBoundingClientRect(); held.way += d; held.x = e.clientX; const q = Math.min(1, held.way / held.need), px = e.clientX - b.left, py = e.clientY - b.top; row.style.setProperty('--rub', q.toFixed(3)); rubber.style.transform = `translate(${px}px,${py}px) rotate(-9deg)`;
+      if (!calm.matches && q < 1 && d > 5 && sheet.querySelectorAll('.crumb').length < 24) { const c = document.createElement('span'); c.className = 'crumb'; c.style.left = `${px}px`; c.style.top = `${py + 16}px`; sheet.append(c); c.animate([{ transform: `rotate(${r(180)}deg)` }, { transform: `translate(${r(60)}px,${16 + r(20)}px) rotate(${r(360)}deg)`, opacity: 1, offset: .5 }, { transform: `translate(${r(60)}px,${30 + r(20)}px) rotate(${r(360)}deg)`, opacity: 0 }], { duration: 900, easing: 'ease-out' }).onfinish = () => c.remove(); }
+      if (q === 1 && key.checked) { key.checked = false; key.dispatchEvent(new Event('change', { bubbles: true })); } });
+    // Rubbed half and let go: the ink comes back, because the thing is still done.
+    const drop = () => { if (!held) return; ate = held.on; held = null; row.classList.remove('rub'); rubber.classList.remove('on'); row.style.removeProperty('--rub'); }; row.addEventListener('pointerup', drop); row.addEventListener('pointercancel', drop); row.addEventListener('dragstart', (e) => e.preventDefault()); row.addEventListener('click', (e) => { if (ate) { e.preventDefault(); ate = false; } }); }
+  let w = 0; new ResizeObserver(() => { if (w !== sheet.clientWidth) { w = sheet.clientWidth; rows.forEach(ink); } }).observe(sheet); document.fonts?.ready.then(() => rows.forEach(ink)); tell();
+}
+</script>
