@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**783 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**799 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -332,6 +332,13 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | AE13 | Film with letters across it | slow drift, play at full size | finished | `head-film` |
 | AE14 | Index as the header | the row you point at swells | finished | `head-index` |
 | AE15 | Stack of prints beside the title | swipe, press, arrows | finished | `head-stack` |
+| AE16 | Article with a strip of glass | time to read, listen, slim bar with progress | finished | `head-article-glass` |
+| AE17 | One photograph, work and face | cover folds, name goes into the bar | finished | `head-person` |
+| AE18 | Huge word behind a rolling product | four glass pills, drag, colour follows | finished | `head-category` |
+| AE19 | Title you go on typing in | count, narrower words, nothing found | finished | `head-search-results` |
+| AE20 | Date as large as the sky | true days to go, falling stars, slim bar | finished | `head-event` |
+| AE21 | Five photographs that make room | spread, gathered into the bar | finished | `head-collection` |
+| AE22 | Large title that goes into the bar | search slides out, melting edge, switches | finished | `head-settings` |
 
 ## I. Call-to-action parts
 
@@ -536,6 +543,15 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | N21 | Flowers through the words | growing, grown | finished | `foot-garden` |
 | N22 | Everything works, ninety days | pick a day, languages, light and dark | finished | `foot-status` |
 | N23 | Round window at the end | open now, next day we open | finished | `foot-goodbye` |
+| N24 | Evening that goes down as you scroll | good evening, good night, lamps on the bridge | finished | `foot-dusk` |
+| N25 | Name filled with a wood | a round hole follows the hand, whole picture | finished | `foot-giant-word` |
+| N26 | Dock whose tiles swell | six tiles, links rise out of them | finished | `foot-dock` |
+| N27 | Question that dims the room | asks, repeats your words, asks again | finished | `foot-last-question` |
+| N28 | Page that folds back like a sheet | flat, folding, footer under it | finished | `foot-shelf-lift` |
+| N29 | Large clock of the shop | open is yellow, shut is blue, seven days | finished | `foot-open-now` |
+| N30 | Phone with three live screens | tide, path, bag to tick, sample code | finished | `foot-get-app` |
+| N31 | Two colours with a soft seam | buyers, makers, even | finished | `foot-two-tone` |
+| N32 | One line that grows into a sheet | folded, open with eight links | finished | `foot-tiny` |
 
 ## O. Backgrounds
 

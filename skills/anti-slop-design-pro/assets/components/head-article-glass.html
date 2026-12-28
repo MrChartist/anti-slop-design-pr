@@ -1,0 +1,58 @@
+<!--
+id: head-article-glass
+title: An article under its picture, with one strip of glass that stays
+use: a long read that can also be heard: an essay, a guide, a chapter
+not: news in three sentences; there is nothing to measure or to listen to
+motion: the picture folds up with the scroll and the strip of glass rides its lower edge until it is the bar; the line in it is how far you have read; heard, the sentence being spoken is lit
+keys: Tab to Listen, Space starts and stops; the arrows scroll the article
+picture: painting.webp, Thomas Cole, Distant View of Niagara Falls, 1830
+-->
+<style>
+.c-head-article-glass{container-type:inline-size;position:relative;isolation:isolate;height:41rem;overflow:hidden;border-radius:var(--r-l);corner-shape:var(--corner);background:#f4ecdf;color:#2b1c12;font-family:var(--font-body)}
+.c-head-article-glass .run{--p:0;--r:0;--f:35rem;height:100%;overflow:hidden auto;scrollbar-width:none;scroll-padding-top:100px}.c-head-article-glass .run:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:var(--r-l);corner-shape:var(--corner)}
+.c-head-article-glass .top{position:sticky;top:0;z-index:2;height:0;color:#fff}
+/* --p folds the picture from its full height to the bar; the strip keeps its place at the foot of it. */
+.c-head-article-glass .pic{position:absolute;inset:0 0 auto;height:calc(var(--f) + (92px - var(--f))*var(--p));overflow:hidden;border-radius:0 0 calc(var(--r-l)*var(--p)*.6) calc(var(--r-l)*var(--p)*.6);corner-shape:var(--corner);box-shadow:0 18px 30px -18px rgb(43 20 8/calc(var(--p)*.7))}
+.c-head-article-glass .pic img{position:absolute;left:0;bottom:calc(var(--p)*-36px);width:100%;height:calc(var(--f)*1.12);object-fit:cover;object-position:50% 84%}
+.c-head-article-glass .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(20 12 14/.66),rgb(20 12 14/.2) 46%,#0000 62%,rgb(20 12 14/.34));opacity:calc(1 - var(--p)*.5)}
+.c-head-article-glass h2{position:absolute;z-index:1;left:clamp(20px,6cqi,64px);right:clamp(20px,6cqi,64px);top:clamp(26px,4cqi,44px);margin:0;text-align:center;font:var(--display-weight) clamp(3rem,9.6cqi,6.4rem)/.92 var(--font-display);letter-spacing:-.055em;font-stretch:var(--display-stretch);text-wrap:balance;opacity:calc(1 - var(--p)*2.6);translate:0 calc(var(--p)*-60px);pointer-events:none;text-shadow:0 2px 50px rgb(10 4 4/.5)}
+.c-head-article-glass .strip{position:absolute;z-index:2;left:50%;translate:-50% 0;top:calc(var(--f) - 96px + (12px - var(--f) + 96px)*var(--p));width:calc(100% - clamp(24px,6cqi,64px) + clamp(0px,3cqi,30px)*var(--p));height:calc(76px - 8px*var(--p));display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;box-sizing:border-box;padding:0 26px 0 9px;border-radius:99px;overflow:hidden;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink)}
+.c-head-article-glass .strip::after{content:"";position:absolute;left:36px;bottom:0;height:3px;border-radius:3px;width:calc(var(--r)*(100% - 72px));background:#fff;opacity:min(1,calc(var(--r)*40));pointer-events:none}
+.c-head-article-glass button{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:56px;padding:0 24px 0 20px;border-radius:99px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(#fff,#ffeedd);color:#2b1408;font-weight:600;font-size:1.0625rem;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 8px 16px -8px rgb(0 0 0/.7);transition:scale .35s var(--spring)}.c-head-article-glass button:active{scale:.95}.c-head-article-glass button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.c-head-article-glass button svg{width:20px;height:20px;fill:currentColor}.c-head-article-glass button svg path{transition:d .25s}
+.c-head-article-glass .mid{position:relative;display:grid;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;min-width:0}.c-head-article-glass .mid>*{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-head-article-glass .by{opacity:calc(1 - var(--p)*3)}.c-head-article-glass .small{font:var(--display-weight) 1.1875rem/1.3 var(--font-display);letter-spacing:-.03em;opacity:calc(var(--p)*4 - 3)}
+.c-head-article-glass .left{position:relative;font-weight:600;font-size:1.0625rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.c-head-article-glass article{padding:calc(var(--f) + clamp(34px,5cqi,56px)) clamp(22px,6cqi,64px) 60px;max-width:43rem;margin:auto;font-size:1.25rem;line-height:1.62;letter-spacing:-.006em}
+.c-head-article-glass article p{margin:0 0 1.1em;text-wrap:pretty}.c-head-article-glass article p:first-child{font:var(--display-weight) clamp(1.5rem,3.2cqi,1.9rem)/1.28 var(--font-display);letter-spacing:-.028em}
+.c-head-article-glass article span{border-radius:7px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .25s,box-shadow .25s}.c-head-article-glass article .now{background:#ffc78a;box-shadow:0 0 0 4px #ffc78a}
+@container (max-width:40rem){.c-head-article-glass h2{font-size:clamp(3rem,14.6cqi,6rem);text-align:left}.c-head-article-glass .strip{gap:12px;padding-right:20px}.c-head-article-glass button{padding:0 18px 0 16px;gap:9px}.c-head-article-glass .mid{visibility:hidden}.c-head-article-glass article{font-size:1.1875rem}}
+@media (forced-colors:active){.c-head-article-glass article .now{outline:2px solid Highlight}}
+@media (prefers-reduced-motion:reduce){.c-head-article-glass :is(button,article span,svg path){transition:none}}
+</style>
+<div class="c-head-article-glass"><div class="run" tabindex="0" role="region" aria-label="The article">
+  <header class="top"><div class="pic"><img src="pictures/painting.webp" alt="Painting: two small figures on a rock above a river, Niagara Falls far behind them, autumn trees and a storm on both sides"></div><h2>Two people and all that water</h2>
+    <div class="strip"><button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5z"/></svg><span class="what"></span></button><span class="mid"><span class="by">Thomas Cole, 1830</span><span class="small" aria-hidden="true">Two people and all that water</span></span><span class="left"></span></div></header>
+  <article><p>You see the falls first, and that is the painter being polite. He lets you have what you came for. Then he waits for you to find the rock.</p>
+    <p>It sits below the middle, a brown shelf over the river. On it are two people. One stands, in orange and red. One sits at the edge of the same light. Neither of them is bigger than your fingernail, and once you have found them you cannot go back to looking at a waterfall.</p>
+    <p>Look at how he sends you there. The storm comes in from the left and leans on the whole picture. The trees burn along both banks, reddest at the bottom left, where nothing else is happening. The river is the only pale road through all of it, and it runs from the falls to the foot of that rock.</p>
+    <p>Everything else is weather. The sky is opening on the right, or closing, he does not say. The spray goes up like smoke. You can hear none of it, and still the two of them seem to be keeping quiet.</p>
+    <p>The title says distant view, and it is one. He could have stood under the water and painted the noise. He went a long way back instead, until the falls were small enough to think about and the people were only just large enough to see.</p>
+    <p>That is the size he wanted them. Cover the rock with your thumb and the picture becomes a place. Take your thumb away and it is a moment, and somebody is in it.</p></article>
+</div><span role="status" style="position:absolute;opacity:0;pointer-events:none"></span></div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-head-article-glass')) {
+  const $ = (q) => s.querySelector(q), run = $('.run'), art = $('article'), play = $('button'), left = $('.left'), voice = window.speechSynthesis, count = (t) => t.trim().split(/\s+/).length, clock = (n) => `${n / 60 | 0}:${String(Math.round(n) % 60).padStart(2, '0')}`;
+  /* Every sentence is one piece: it is what is lit, and what is said. Two and a half words a second. */
+  for (const p of art.children) p.innerHTML = p.textContent.match(/[^.]+\.\s*/g).map((t) => `<span>${t.trim()}</span>`).join(' ');
+  const say = [...art.querySelectorAll('span')], len = say.map((e) => count(e.textContent) / 2.5 + .45), total = len.reduce((a, b) => a + b, 0), words = count(art.textContent); let at = 0, gone = 0, on = false, last = 0, timer = 0;
+  const rest = () => total - len.slice(0, at).reduce((a, b) => a + b, 0) - gone;
+  const show = () => { play.ariaPressed = String(on); play.ariaLabel = on ? 'Stop listening' : `Listen, ${clock(rest())}`; $('.what').textContent = on ? clock(Math.max(0, rest())) : rest() < total ? `Go on, ${clock(rest())}` : `Listen, ${clock(total)}`; $('svg path').setAttribute('d', on ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M7 4.5 19.5 12 7 19.5z'); say.forEach((e, i) => e.classList.toggle('now', on && i === at)); };
+  const speak = () => { if (!voice?.getVoices().length) return; voice.cancel(); const u = new SpeechSynthesisUtterance(say[at].textContent); u.lang = 'en'; u.rate = .95; const mine = at; u.onend = () => { if (on && at === mine) next(); }; voice.speak(u); };
+  const see = () => { const r = say[at].getBoundingClientRect(), S = run.getBoundingClientRect(); if (r.top < S.top + 110 || r.bottom > S.bottom - 60) run.scrollBy({ top: r.top - S.top - S.height * .4, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); };
+  const next = () => { gone = 0; if (++at >= say.length) { at = 0; stop(); $('[role=status]').textContent = 'That was all of it'; return; } show(); see(); speak(); };
+  const stop = () => { on = false; clearInterval(timer); voice?.cancel(); show(); };
+  play.onclick = () => { if (on) { stop(); return; } on = true; last = performance.now(); show(); see(); speak(); timer = setInterval(() => { if (!s.isConnected) return stop(); const now = performance.now(); gone += (now - last) / 1000; last = now; if (gone >= len[at]) { if (voice?.speaking) gone = len[at]; else return next(); } $('.what').textContent = clock(Math.max(0, rest())); }, 200); };
+  const draw = () => { const F = parseFloat(getComputedStyle(run).getPropertyValue('--f')) * 16, end = run.scrollHeight - run.clientHeight, y = run.scrollTop, p = Math.min(1, Math.max(0, y / (F - 92))), r = Math.min(1, Math.max(0, y / end)), m = Math.ceil(words / 220 * (1 - r)); run.style.setProperty('--p', p.toFixed(4)); run.style.setProperty('--r', r.toFixed(4)); left.textContent = r > .985 ? 'The end' : `${m} min ${y < 8 ? 'to read' : 'left'}`; };
+  run.addEventListener('scroll', draw, { passive: true }); new ResizeObserver(draw).observe(run); draw(); show();
+}
+</script>

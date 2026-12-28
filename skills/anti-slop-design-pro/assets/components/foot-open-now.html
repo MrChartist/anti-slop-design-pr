@@ -1,0 +1,67 @@
+<!--
+id: foot-open-now
+title: The time there, and whether the door is open
+use: a shop, a workshop or a practice with one door in one city, whose visitors may be somewhere else
+not: a chain with many doors, or a place that is only on the web
+motion: the figures roll to the minute, or to the hour a day opens, on a spring, one after the other; the whole field turns from day yellow to night blue when the door shuts
+keys: the seven days are buttons in a row; press the chosen one again for now
+scene: a sheet of colour that follows the opening hours, with a sketch of the streets
+-->
+<style>
+.c-foot-open-now{--f:#ffd23c;--f2:#ffe58c;--k:#1f1a10;--road:#fff4c9;--block:#f6bf1e;--water:#8fd0d8;container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l) var(--r-l) 0 0;corner-shape:var(--corner);background:var(--f);color:var(--k);font-family:var(--font-body);transition:background .6s,color .6s}
+.c-foot-open-now.shut{--f:#172448;--f2:#24366a;--k:#dfe8ff;--road:#33477f;--block:#1e2d59;--water:#0e1733}
+.c-foot-open-now .in{position:relative;height:clamp(37rem,60cqi,40rem);overflow:clip}
+.c-foot-open-now .map{position:absolute;right:0;top:0;width:44cqi;height:17.75rem;border-radius:0 0 0 var(--r-l);corner-shape:var(--corner);overflow:hidden;background:var(--block);transition:background .6s}
+.c-foot-open-now .map svg{position:absolute;inset:0;width:100%;height:100%}.c-foot-open-now .map path{fill:none;stroke:var(--road);stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}.c-foot-open-now .map .w{stroke:none;fill:var(--water);transition:fill .6s}
+.c-foot-open-now .map .way{stroke:var(--k);stroke-width:4;stroke-dasharray:.1 10}
+.c-foot-open-now .pin{position:absolute;left:56%;top:51%;translate:-50% calc(-100% - 8px);display:grid;gap:1px;padding:12px 18px 13px;border-radius:20px;corner-shape:var(--corner);background:var(--k);color:var(--f);font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 14px 24px -10px rgb(0 0 0/.5);transition:background .6s,color .6s}.c-foot-open-now .pin::after{content:"";position:absolute;left:50%;bottom:-7px;width:18px;height:18px;translate:-50% 0;rotate:45deg;border-radius:4px;background:inherit}.c-foot-open-now .pin small{font-size:.9375rem;font-weight:550;opacity:.86}
+.c-foot-open-now .say{position:absolute;left:clamp(20px,4.4cqi,48px);top:clamp(24px,3.8cqi,42px);width:min(46cqi,29rem)}
+.c-foot-open-now h2{margin:0;font:var(--display-weight) clamp(2.5rem,5.8cqi,3.9rem)/.98 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-foot-open-now .say p{margin:14px 0 0;font-weight:550;font-size:1.125rem}
+.c-foot-open-now .time,.c-foot-open-now .time *{pointer-events:none}.c-foot-open-now .days{display:flex;gap:4px;margin:22px 0 0 -4px}
+.c-foot-open-now button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-foot-open-now .days button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font-weight:650;font-size:1rem;transition:background .2s,color .2s,scale .3s var(--spring)}.c-foot-open-now .days button:active{scale:.9}.c-foot-open-now .days .none{opacity:.62}.c-foot-open-now .days .today{box-shadow:inset 0 0 0 2px currentColor}.c-foot-open-now .days [aria-pressed=true]{background:var(--k);color:var(--f);opacity:1}
+@media (hover:hover){.c-foot-open-now .days button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--k) 12%,#0000)}}
+/* The figures: a drum for each, the colon stands still. */
+.c-foot-open-now .time{position:absolute;left:clamp(12px,3.2cqi,34px);bottom:86px;display:flex;font:var(--display-weight) 28.5cqi/.8 var(--font-display);letter-spacing:-.05em;font-stretch:var(--display-stretch);font-variant-numeric:tabular-nums}
+.c-foot-open-now .drum{display:block;height:.8em;overflow-x:visible;overflow-y:clip}.c-foot-open-now .drum>span{display:block;transform:translateY(calc(var(--n,0)*-1em));transition:transform .62s var(--spring) calc(var(--i)*45ms)}.c-foot-open-now .drum i{display:block;height:1em;font-style:normal;line-height:.8}
+.c-foot-open-now .time b{font-weight:inherit;margin:0 -.02em;translate:0 -.035em}
+.c-foot-open-now .do{position:absolute;right:clamp(16px,3.6cqi,40px);bottom:94px;display:grid;gap:10px;width:min(22cqi,13rem)}
+.c-foot-open-now .do a{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:0 clamp(16px,2.2cqi,24px);border-radius:min(var(--radius-control),99px);text-decoration:none;white-space:nowrap;font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:-.03em;transition:scale .35s var(--spring)}.c-foot-open-now .do a:active{scale:.96}.c-foot-open-now .do svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-foot-open-now .call{background:var(--k);color:var(--f);box-shadow:inset 0 1px .5px rgb(255 255 255/.35),0 16px 24px -14px rgb(0 0 0/.6)}.c-foot-open-now .walk{background:var(--f2);color:var(--k);box-shadow:inset 0 1px 1px rgb(255 255 255/.55),0 1px 2px rgb(0 0 0/.14),0 14px 22px -14px rgb(0 0 0/.5)}.c-foot-open-now.shut .walk{box-shadow:inset 0 1px 1px rgb(255 255 255/.2),0 14px 22px -14px #000}
+.c-foot-open-now .foot{position:absolute;inset:auto clamp(20px,4.4cqi,48px) 12px;display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(16px,2.6cqi,30px);font-weight:600;border-top:1.5px solid color-mix(in srgb,var(--k) 22%,#0000);padding-top:6px}.c-foot-open-now .foot a{display:grid;align-items:center;min-height:46px;color:inherit;text-decoration:none}.c-foot-open-now .foot span{margin-left:auto;font-weight:550}
+@media (hover:hover){.c-foot-open-now .foot a:hover{text-decoration:underline;text-underline-offset:.3em}}.c-foot-open-now :is(a,button):focus-visible{outline:3px solid var(--k);outline-offset:3px}
+@container (max-width:42rem){.c-foot-open-now .in{height:53.5rem}.c-foot-open-now .map{width:100%;height:13.5rem;border-radius:0;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}.c-foot-open-now .pin{top:60%}.c-foot-open-now .say{top:14rem;width:auto;right:20px}.c-foot-open-now h2{font-size:clamp(2.6rem,12cqi,4.4rem)}.c-foot-open-now .days{justify-content:space-between;margin-right:-4px}.c-foot-open-now .time{font-size:37.5cqi;bottom:18.6rem;left:12px}.c-foot-open-now .do{inset:auto 16px 13.2rem;width:auto;grid-template-columns:1fr 1fr}.c-foot-open-now .foot{display:grid;grid-template-columns:1fr 1fr}.c-foot-open-now .foot span{margin:0;grid-column:1/-1;line-height:40px}}
+@container (min-width:28rem) and (max-width:42rem){.c-foot-open-now .in{height:58rem}}
+@media (forced-colors:active){.c-foot-open-now .days [aria-pressed=true]{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-foot-open-now,.c-foot-open-now *{transition:none!important}}
+</style>
+<footer class="c-foot-open-now" data-zone="Europe/Lisbon" aria-label="Foot of the page"><div class="in">
+  <div class="map" role="img" aria-label="Sketch of the streets: up from the river, second on the right"><svg viewBox="0 0 440 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="w" d="M0 262c80-18 150 10 240-6s140-22 200-6v70H0z"/><g stroke-width="15"><path d="M-10 236c90-16 160 10 250-6s130-18 210-6M58 236 40-10M150 240 162 120 148-10M246 230 246-10M340 226 366-10M-10 60 460 34M-10 150l470 12"/></g><g stroke-width="8"><path d="M44 104 158 96M250 98 352 94M98 238 100 152M200 236 198 154M294 228 296 160M156 60 162 120 246 110M410 222 420 40"/></g><path class="way" d="M150 226 158 157 246 159"/></svg>
+    <p class="pin" style="margin:0"><span>Rua da Vinha 9</span><small>four minutes up from the river</small></p></div>
+  <div class="say"><h2 role="status"></h2><p class="when"></p><div class="days" role="group" aria-label="The week"></div></div>
+  <div class="time" role="img"></div>
+  <div class="do"><a class="call" href="tel:01632960166">Call<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 4h3.3l1.6 4.2-2 1.5a11.5 11.5 0 0 0 6.2 6.2l1.5-2L20 15.5v3.3c0 .8-.6 1.3-1.4 1.2C10.7 19.2 4.8 13.3 4 5.4 3.9 4.6 4.4 4 5.2 4z"/></svg></a><a class="walk" href="#/way">Way there<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11a5 5 0 0 1 5-5h9M14.5 1.8 19 6l-4.5 4.2"/></svg></a></div>
+  <div class="foot"><a href="#/repairs">Repairs</a><a href="#/prices">Prices</a><a href="#/by-post">By post</a><a href="#/holidays">Days off</a><a href="#/privacy">Privacy</a><span></span></div>
+</div></footer>
+<script type="module">
+/* Minutes since midnight, Sunday first; null is a day off. */
+const HOURS = [null, [600, 1110], [600, 1110], [600, 1110], [600, 1200], [600, 1110], [570, 840]], NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+for (const s of document.querySelectorAll('.c-foot-open-now')) {
+  const $ = (q) => s.querySelector(q), time = $('.time'), week = $('.days'), h = $('h2'), when = $('.when'), at = (m) => `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`, span = (m) => (m < 60 ? `${m} min` : `${m / 60 | 0} h${m % 60 ? ` ${m % 60} min` : ''}`), put = (e, t) => { if (e.textContent !== t) e.textContent = t; }; let pick = -1;
+  time.innerHTML = [0, 1, 2, 3].map((i) => `${i === 2 ? '<b>:</b>' : ''}<span class="drum" style="--i:${i}"><span>${[...Array(10).keys()].map((n) => `<i>${n}</i>`).join('')}</span></span>`).join(''); const drums = [...s.querySelectorAll('.drum')];
+  week.innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `<button type="button" data-d="${d}" aria-pressed="false" aria-label="${NAMES[d]}, ${HOURS[d] ? HOURS[d].map(at).join(' to ') : 'shut'}"${HOURS[d] ? '' : ' class="none"'}>${['Su', 'M', 'Tu', 'W', 'Th', 'F', 'Sa'][d]}</button>`).join('');
+  $('.foot span').textContent = `Vinha Umbrellas © ${new Date().getFullYear()}`;
+  const roll = (m) => { const t = String(m / 60 | 0).padStart(2, '0') + String(m % 60).padStart(2, '0'); drums.forEach((e, i) => e.style.setProperty('--n', t[i])); time.ariaLabel = at(m); };
+  const draw = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: s.dataset.zone }).formatToParts(new Date()).map((x) => [x.type, x.value])), day = NAMES.indexOf(p.weekday), now = p.hour * 60 + +p.minute, t = HOURS[day], open = !!t && now >= t[0] && now < t[1];
+    for (const b of week.children) { const d = +b.dataset.d; b.classList.toggle('today', d === day); b.setAttribute('aria-pressed', d === pick); }
+    s.classList.toggle('shut', !(pick < 0 ? open : HOURS[pick]));
+    if (pick >= 0) { const o = HOURS[pick]; put(h, o ? `${NAMES[pick]} from ${at(o[0])} to ${at(o[1])}` : `${NAMES[pick]}, no`); put(when, o ? 'Press the day again for the time now' : 'The door stays shut. Ring, somebody may hear it.'); roll(o ? o[0] : now); return; }
+    let n = t && now < t[0] ? 0 : 1; while (!HOURS[(day + n) % 7]) n++; const next = HOURS[(day + n) % 7];
+    put(h, open ? `Open for another ${span(t[1] - now)}` : `Shut. Opens ${n === 0 ? `in ${span(t[0] - now)}` : n === 1 ? 'tomorrow' : NAMES[(day + n) % 7]}${n ? ` at ${at(next[0])}` : ''}`); put(when, `Lisbon, ${p.weekday} ${p.day} ${p.month}`); roll(now);
+  };
+  week.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pick = pick === +b.dataset.d ? -1 : +b.dataset.d; draw(); });
+  s.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); when.textContent = `Opening: ${a.textContent}`; } }); draw(); setInterval(() => s.isConnected && draw(), 5000);
+}
+</script>

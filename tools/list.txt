@@ -293,6 +293,13 @@ Dashboard that says it in words | today, week, month | *head-dash
 Film with letters across it | slow drift, play at full size | *head-film
 Index as the header | the row you point at swells | *head-index
 Stack of prints beside the title | swipe, press, arrows | *head-stack
+Article with a strip of glass | time to read, listen, slim bar with progress | *head-article-glass
+One photograph, work and face | cover folds, name goes into the bar | *head-person
+Huge word behind a rolling product | four glass pills, drag, colour follows | *head-category
+Title you go on typing in | count, narrower words, nothing found | *head-search-results
+Date as large as the sky | true days to go, falling stars, slim bar | *head-event
+Five photographs that make room | spread, gathered into the bar | *head-collection
+Large title that goes into the bar | search slides out, melting edge, switches | *head-settings
 
 ## I. Call-to-action parts | asks | Calls to action | One ask. The best ones let people do the thing right there: sit down, make it, tear it off, write back.
 Band with one button | | *ask-band
@@ -474,6 +481,15 @@ Index of a book | letters, nothing under a letter | *foot-index
 Flowers through the words | growing, grown | *foot-garden
 Everything works, ninety days | pick a day, languages, light and dark | *foot-status
 Round window at the end | open now, next day we open | *foot-goodbye
+Evening that goes down as you scroll | good evening, good night, lamps on the bridge | *foot-dusk
+Name filled with a wood | a round hole follows the hand, whole picture | *foot-giant-word
+Dock whose tiles swell | six tiles, links rise out of them | *foot-dock
+Question that dims the room | asks, repeats your words, asks again | *foot-last-question
+Page that folds back like a sheet | flat, folding, footer under it | *foot-shelf-lift
+Large clock of the shop | open is yellow, shut is blue, seven days | *foot-open-now
+Phone with three live screens | tide, path, bag to tick, sample code | *foot-get-app
+Two colours with a soft seam | buyers, makers, even | *foot-two-tone
+One line that grows into a sheet | folded, open with eight links | *foot-tiny
 ## O. Backgrounds | backgrounds | Backgrounds | A ground should come from what the page is about, and leave the words alone. One to a page.
 Real landscape | day, dusk, fog | *ground-land
 Soft gradient that moves | | *ground-silk
