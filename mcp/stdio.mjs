@@ -16,12 +16,17 @@ import { designHere } from '../skills/anti-slop-design-pro/scripts/lib/designmd.
 import { keep, kept, keepText, keptText } from '../skills/anti-slop-design-pro/scripts/lib/keep.mjs';
 import { readLikes, addLike, worn, likeText, askText } from '../skills/anti-slop-design-pro/scripts/lib/like.mjs';
 import { askPage } from '../skills/anti-slop-design-pro/scripts/lib/askpage.mjs';
-import { readBrief, saveBrief, parseAnswers, askQuestions, briefText, missing } from '../skills/anti-slop-design-pro/scripts/lib/ask.mjs';
+import { readBrief, saveBrief, parseAnswers, askQuestions, briefText, missing, subjectOf } from '../skills/anti-slop-design-pro/scripts/lib/ask.mjs';
 import * as live from '../skills/anti-slop-design-pro/scripts/lib/live.mjs';
 import { checkup, checkupText } from '../skills/anti-slop-design-pro/scripts/lib/checkup.mjs';
 import { readResearch, researchBrief } from '../skills/anti-slop-design-pro/scripts/lib/research.mjs';
 import { searchPictures, takePicture, cutPicture, picturesText } from '../skills/anti-slop-design-pro/scripts/lib/pictures.mjs';
+import { useOf } from '../skills/anti-slop-design-pro/scripts/lib/uses.mjs';
 import { houseText } from '../skills/anti-slop-design-pro/scripts/lib/houses.mjs';
+import { component, readPart } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
+import { fit, fitText, keepPart } from '../skills/anti-slop-design-pro/scripts/lib/fit.mjs';
+import { flowText, readFlow } from '../skills/anti-slop-design-pro/scripts/lib/flow.mjs';
+import { giveText, markPart, partsText, planText, readPlan, startPlan } from '../skills/anti-slop-design-pro/scripts/lib/plan.mjs';
 import { lintText, stressText, lookText } from '../skills/anti-slop-design-pro/scripts/lib/text.mjs';
 
 let running; // live mode, while this server runs
@@ -40,6 +45,16 @@ const project = {
   async checkup({ target, pages, mine, as }) {
     const c = readConfig(), r = await checkup(target, { pages, mine, as, allow: c.allow, limits: c.limit }), dir = resolve('.antislop/checkup/pictures'), pics = r.pages.slice(0, 3).flatMap((p) => [`${p.id}-desktop.jpg`, `${p.id}-phone.jpg`]).filter((f) => existsSync(join(dir, f)) && statSync(join(dir, f)).size < 900_000);
     return { content: [...pics.slice(0, 4).map((f) => ({ type: 'image', data: readFileSync(join(dir, f)).toString('base64'), mimeType: 'image/jpeg' })), { type: 'text', text: checkupText(r) }] };
+  },
+  async flow({ do: what = 'where', name, subject, pages }) {
+    const p = readPlan(), r = readResearch(), b = readBrief(), say = (t) => t.replaceAll('antislop flow', 'antislop_flow').replace(/antislop plan give ([\w/<>-]+)/g, 'antislop_flow with do: give, name: $1').replaceAll('antislop plan parts', 'antislop_flow with do: parts');
+    if (what === 'where') return say(flowText(readFlow()));
+    if (what === 'plan') { if (!p) { const s = subject || subjectOf(b); if (!s) throw new Error('Of what? Give a subject.'); startPlan(s, pages?.length ? pages : ['home'], useOf(s), process.cwd(), r); } return say(planText(readPlan(), r)); }
+    if (what === 'give') return giveText(p, name, { subject: p?.subject || subjectOf(b), brief: b ? briefText(b) : '' }); // for a worker with a shell: its commands stay as they are
+    if (what === 'try' || what === 'keep') { if (!name) throw new Error('Which file?'); const k = what === 'keep' ? await keepPart(name) : await fit(existsSync(name) ? readPart(readFileSync(name, 'utf8'), name) : component(name)); return `${fitText(k)}${what === 'keep' ? `\n  ${k.kept ? `kept: ${k.kept}` : 'not kept'}` : ''}`; }
+    if (!p) throw new Error('There is no outline yet: do: plan with a subject.');
+    if (what === 'ok') { if (!name) throw new Error('Which section?'); markPart(name); return say(planText(readPlan(), r)); }
+    return say(partsText(p));
   },
   researchBrief: () => researchBrief(readResearch()), readLog: () => readLog(), addLog: (e) => addLog(e),
   lint(paths) { const c = readConfig(); const files = collect(paths, c.ignore); if (!files.length) throw new Error('No interface files found there.'); return lintText(lintFiles(files, c), files.length); },

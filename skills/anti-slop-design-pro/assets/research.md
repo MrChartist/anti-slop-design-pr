@@ -21,7 +21,7 @@ Done once for the project, before any design, and added to as things are learned
 <!-- Tested findings about this kind of page or task: number and link. Leave empty rather than guess. -->
 
 ## So we will
-<!-- Three to five decisions that follow from the lines above. If a decision follows from nothing above, it is taste: say so. -->
+<!-- Three to seven decisions that follow from the lines above, each “…, because … (home/first)”: what, why, and the section where it will be seen. If one follows from nothing above, it is taste: say so. antislop flow follows each to its section. -->
 
 ## Not known
 <!-- What only the owner or a real user can answer. Ask for the most useful one. -->

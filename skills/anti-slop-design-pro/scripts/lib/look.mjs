@@ -460,6 +460,19 @@ function finish() {
   return out;
 }
 
+/** Runs in the page on a 4K screen (2560 by 1440 points, 1.5 dots each): what is soft there, and whether the room is used. */
+function crisp() {
+  const W = innerWidth, H = innerHeight, D = devicePixelRatio, out = [], on = (e) => { const b = e.getBoundingClientRect(); return b.width > 120 && b.height > 80 && b.right > 0 && b.left < W && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); };
+  const file = (u) => decodeURIComponent(String(u).split(/[?#]/)[0].split('/').pop()).slice(0, 40) || 'a picture', veiled = (e) => { for (let n = e; n && n !== document.body; n = n.parentElement) if (/blur\((?!0)/.test(getComputedStyle(n).filter)) return true; return false; };
+  const soft = [...document.images].filter((i) => on(i) && i.naturalWidth && !/\.svg(?:$|[?#])|^data:image\/svg/.test(i.currentSrc) && !veiled(i)).map((i) => { const b = i.getBoundingClientRect(), fit = getComputedStyle(i).objectFit, k = fit === 'cover' ? Math.max(b.width / i.naturalWidth, b.height / i.naturalHeight) : fit === 'contain' ? Math.min(b.width / i.naturalWidth, b.height / i.naturalHeight) : b.width / i.naturalWidth; return { n: /^data:/.test(i.currentSrc) ? i.alt.slice(0, 30) || 'a picture inside the page' : file(i.currentSrc), k: k * D, has: i.naturalWidth, need: Math.round(i.naturalWidth * k * D) }; }).filter((x) => x.k > 1.5).sort((a, b) => b.k - a.k);
+  if (soft.length) out.push(`soft on a 4K screen: ${soft.slice(0, 3).map((x) => `${x.n} has ${x.has} dots and is drawn over ${x.need}`).join('; ')}. Bring a larger file (srcset for phones) or show it smaller`);
+  const dull = [...document.querySelectorAll('canvas')].filter((c) => on(c) && !veiled(c)).map((c) => ({ n: c.id || c.className || 'canvas', k: (c.getBoundingClientRect().width * D) / Math.max(1, c.width) })).filter((x) => x.k > 1.45);
+  if (dull.length) out.push(`a drawing is blurred on a sharp screen: ${dull.slice(0, 2).map((x) => String(x.n).slice(0, 30)).join(', ')} has fewer dots than the screen. Size it by devicePixelRatio (up to 2)`);
+  let l = W, r = 0; for (const e of document.body.querySelectorAll('*')) { const b = e.getBoundingClientRect(); if (b.width < 4 || b.height < 4 || b.top > H || b.bottom < 0 || !(e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true)) continue; const s = getComputedStyle(e), has = [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || /^(?:img|svg|canvas|video|input|button)$/i.test(e.tagName) || s.backgroundImage !== 'none'; if (has) { l = Math.min(l, Math.max(0, b.left)); r = Math.max(r, Math.min(W, b.right)); } }
+  if (r > l && (r - l) / W < 0.42) out.push(`on a 4K screen the first view is a strip ${Math.round(((r - l) / W) * 100)}% wide in an empty room. Let the picture, or the type, grow with the screen`);
+  return out;
+}
+
 const SOURCE_TOO = new Set(['no-reduced-motion', 'focus-removed']);
 /** Runs in the page while reduced motion is on. Endless animations that still move something. */
 function moving() {
@@ -485,12 +498,11 @@ const notes = () => {
   const out = [], w = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT); while (w.nextNode()) out.push(w.currentNode.data);
   return [...out, ...[...document.querySelectorAll('style,script:not([src])')].map((e) => e.textContent)].filter((t) => t.includes('antislop-allow')).join('\n');
 };
-export async function look(target, { out, allow = {}, timeout = 30000, plain, scheme } = {}) {
+export async function look(target, { out, allow = {}, timeout = 30000, plain, scheme, browser: given } = {}) {
   const url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(target)) ? pathToFileURL(resolve(target)).href : null;
   if (!url) throw new Error(`Nothing to open at ${target}`);
   const crashes = new Set(), mine = /^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url);
-  const { chromium } = await findPlaywright();
-  const browser = await chromium.launch();
+  const browser = given || await (await findPlaywright()).chromium.launch();
   try {
     const open = async (width, height, extra = {}) => {
       const ctx = await browser.newContext({ viewport: { width, height }, bypassCSP: true, reducedMotion: extra.javaScriptEnabled === false ? 'no-preference' : 'reduce', ...(scheme && { colorScheme: scheme }), ...extra }); const page = await ctx.newPage(); page.setDefaultTimeout(timeout); await page.addInitScript(() => { try { window.__shift = 0; let quiet = false; addEventListener('scroll', () => { quiet = true; }, { once: true }); new PerformanceObserver((l) => { if (!quiet) for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { /* not this browser */ } }); page.on('pageerror', (e) => crashes.add(String(e.message || e).split('\n')[0].slice(0, 160)));
@@ -515,7 +527,8 @@ export async function look(target, { out, allow = {}, timeout = 30000, plain, sc
       const late = list.map((x) => ({ n: x.n, ms: halfDone(x) })).filter((x) => x.ms > 130).sort((a, b) => b.ms - a.ms); if (late.length) faults.push(`${late.length === 1 ? 'a control answers' : `${late.length} controls answer`} late: “${late[0].n}” is only half way after ${late[0].ms}ms. Aim for 70; start fast and land softly`);
       await ctx.close(); return r;
     };
-    const [m, ph, bare] = await Promise.all([view('desktop', 1440, 900, {}), view('phone', 390, 844, { hasTouch: true, isMobile: true }), atRest()]);
+    const wide = async () => { const { page, ctx } = await open(2560, 1440, { deviceScaleFactor: 1.5 }); await snap(page, '4k.png', false); const l = await page.evaluate(crisp).catch(() => []); await ctx.close(); return l; };
+    const [m, ph, bare, fourK] = await Promise.all([view('desktop', 1440, 900, {}), view('phone', 390, 844, { hasTouch: true, isMobile: true }), atRest(), wide()]); faults.push(...fourK);
     // On your own page a crash fails. On someone else's it may be this browser or the network, so it is only mentioned.
     if (crashes.size && !mine) faults.unshift(`a script threw while loading: ${[...crashes].slice(0, 2).join(' | ')}`);
     const crash = crashes.size && mine ? [{ id: 'script-crash', count: crashes.size, sample: [...crashes].slice(0, 2).join(' | ') }] : [];
@@ -523,5 +536,5 @@ export async function look(target, { out, allow = {}, timeout = 30000, plain, sc
     const source = url.startsWith('file:') ? lintSource(readFileSync(fileURLToPath(url), 'utf8'), 'page.html').filter((f) => RULE[f.id].by === 'static' || SOURCE_TOO.has(f.id)).map(({ waived, note, ...f }) => ({ ...f, view: 'source' })) : [];
     const findings = applyWaivers([...crash, ...judge(m, ph, bare), ...source], { ...allow, ...said }).filter((f) => RULE[f.id]);
     return { url, findings, fingerprint: fingerprint(m), boldness: boldness(m), stranger: stranger(m, ph, plain), faults, shots };
-  } finally { await browser.close(); }
+  } finally { if (!given) await browser.close(); }
 }

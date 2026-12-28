@@ -23,6 +23,20 @@ Test: cover the words. If the shapes left over are rectangles with a line round 
 
 Three of these done superbly make a page new. All eight done halfway make a demo.
 
+## Clean, the way a product page is clean
+
+The standing taste of this kit, for any subject, light or dark, one colour or six. Think of a new device photographed for its launch and seen on a 4K screen. Clean is not empty and not white: **everything left on the screen is finished.**
+
+- **One subject to a view,** large, whole, with air round it. If two things ask to be looked at first, one moves to the next view.
+- **It looks made.** Real material, one light from one side, a true edge, a soft shadow where it touches what it stands on. No outline round things to say where they end.
+- **The ground is quiet.** One even tone or one slow change of light. No grain, dots, stripes, grid lines, paper or noise laid over it to make it interesting.
+- **Few words, large, short.** A line a person could say. One typeface, two weights, sizes far apart. Tight tracking on the large, open lines on the small.
+- **Edges line up to the pixel,** corners inside corners share a centre, gaps come from one scale, optical centring for icons in circles.
+- **Sharp at 4K.** Pictures at least twice as many dots as they are shown wide, drawings as SVG or canvas sized by devicePixelRatio, no thin type under 15px. `antislop look` opens the page on a 4K screen, says what is soft and saves `4k.png`: look at it at full size.
+- **It grows with the room.** On 2560 the picture and the type get larger; a narrow strip in an empty field is a page for a laptop.
+
+Clean never copies a company: no logo, product, name or layout of theirs. And it is a manner, not one look: the idea still has to be this subject's own.
+
 ## New and professional
 
 Where money, health, work or law is at stake, new must also look like something people would trust with it. What separates an instrument from a toy:

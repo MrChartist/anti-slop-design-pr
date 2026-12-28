@@ -52,16 +52,16 @@ function breakage() {
 
 const LONG = 'Thiruvananthapuram-Kazhakkoottam';
 const CASES = [
-  ['320px phone', 320, 640], ['390px phone', 390, 844], ['768px tablet', 768, 1024], ['1024px laptop', 1024, 720], ['1920px desktop', 1920, 1080],
+  ['320px phone', 320, 640], ['390px phone', 390, 844], ['768px tablet', 768, 1024], ['1024px laptop', 1024, 720], ['1920px desktop', 1920, 1080], ['2560px, a 4K screen', 2560, 1440],
   ['long words, phone', 390, 844, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${/^(?:BUTTON|A)$/.test(e.tagName) && n.data.trim().length < 10 ? w.slice(0, 6) : w}`; } }],
   ['long words, desktop', 1440, 900, (w) => { for (const e of document.querySelectorAll('h1,h2,h3,button,a,td,th,label,li')) { const n = [...e.childNodes].filter((k) => k.nodeType === 3 && k.textContent.trim()).pop(); if (n && /\p{L}{4}/u.test(n.data)) n.textContent += ` ${/^(?:BUTTON|A)$/.test(e.tagName) && n.data.trim().length < 10 ? w.slice(0, 6) : w}`; } }],
   ['text at 200%', 1280, 900, () => { document.documentElement.style.fontSize = '200%'; }],
 ];
 
-export async function stress(target) {
+export async function stress(target, { browser: given } = {}) {
   const url = /^(?:https?|file):/.test(target) ? target : existsSync(resolve(target)) ? pathToFileURL(resolve(target)).href : null;
   if (!url) throw new Error(`Nothing to open at ${target}`);
-  const { chromium } = await findPlaywright(); const browser = await chromium.launch();
+  const browser = given || await (await findPlaywright()).chromium.launch();
   try {
     return await Promise.all(CASES.map(async ([name, width, height, change]) => {
       const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', bypassCSP: true }); const page = await ctx.newPage(); const threw = new Set(); if (/^file:|^https?:\/\/(?:localhost|127\.0\.0\.1)/.test(url)) page.on('pageerror', (e) => threw.add(`a script threw: ${e.message.split('\n')[0]}`));
@@ -71,5 +71,5 @@ export async function stress(target) {
       const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)).concat([...threw]); await ctx.close();
       return { name, broken: found };
     }));
-  } finally { await browser.close(); }
+  } finally { if (!given) await browser.close(); }
 }

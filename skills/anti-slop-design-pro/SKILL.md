@@ -31,12 +31,12 @@ Reading again costs more than writing: whatever is opened is carried through eve
 - One chapter at a time, when its step comes, never all of them. Never this page twice.
 - Ask for the few that fit: `component find "compare prices"`, `sites "bakery"`. Not whole lists.
 - Sections in small files of their own. Change lines; do not print a file to see what you just wrote.
-- Look at a page once at each size after a round of repairs, not after each repair. Several pictures on one sheet.
-- Long reading goes to a small model that brings back one page.
+- Look once at each size after a round of repairs, not after each.
+- Long reading goes to a small model.
 
 ## Which job is this
 
-- **Refine** ("polish", "fix the spacing"), or a vague wish (“make it pop”: `references/feedback.md`): `antislop keep <page>` before the first edit, `antislop kept <page> --asked "#pricing"` after. Change only what was asked, with the colours, type and components already there. What it lists as broken is put right; what nobody asked for is undone. More worth fixing? Say so, do not do it. Then step 6. No research, no plan.
+- **Refine** ("polish", "fix the spacing"), or a vague wish (“make it pop”: `references/feedback.md`): `antislop keep <page>` before the first edit, `antislop kept <page> --asked "#pricing"` after. Change only what was asked, with the colours, type and components already there. What it lists as broken is put right; what nobody asked for is undone. Then step 6. No research, no plan.
 - **Add to a product**: the research, a neighbouring screen, the tokens, `references/product.md`. Skip step 3.
 - **New or redesign**: every step.
 
@@ -48,10 +48,13 @@ And which mode. *Persuade*: one claim, one action; most room for boldness. *Oper
 
 Deciding needs the strongest model. Gathering, building from a clear outline and going through a list do not. If you can start workers, stay the chief: you hold the idea, they hold the long material. Every brief is ready; say to each only “run `antislop plan give <name>` and do what it says”.
 
+**`antislop flow` shows the whole way**, ask, collect, decide, idea, outline, parts, build, check, read, keep: where you are, what is missing before the next step, and which question of real people is answered in which section. Run it between steps.
+
 | Step | Who | Brief |
 |---|---|---|
-| Research | small models, four at once | `plan give research` |
+| Research | small models, five at once | `plan give research` |
 | Idea, tokens, outline, first screen | you, the strongest | |
+| Finding parts we have | a small model | `plan give parts` |
 | Building | a middle model for each page | `plan give home`, or one section: `plan give home/prices` |
 | Going through the finished site | a small model, after the tools | `plan give check` |
 | Seeing it for the first time | a strong model, once | `plan give read` |
@@ -67,11 +70,11 @@ antislop ask "a bakery that takes orders"     the open questions, with choices  
 antislop ask save "kind: local; who: …; love: glass, soft; motion: small; theme: light; colours: …; hate: …; pages: …; have: …"
 ```
 
-Leave out what they already said, and tell them what you took from it. What they love wins over your taste: make that look superbly. Never ask twice. Nobody there? Answer from what you know, mark it `(assumed)`, say so at the end. Sites they like go into `antislop like youtube --for "colour, layout"`.
+Leave out what they already said. What they love wins over your taste: make that look superbly. Never ask twice. Nobody there? Answer yourself, marked `(assumed)`. Sites they like go into `antislop like youtube --for "colour, layout"`.
 
 ## 2. Research
 
-**No design before you know who it is for, what they come to do, and what good looks like.** `antislop plan give research` splits it in four: users, sites, facts, pictures. The workers may read for a long time; each brings back at most thirty lines, each with its source. `antislop research` shows it all together. Open two or three sources yourself. Then you write three to five decisions under **So we will**, and `.antislop/plain.txt`: the first screen as five to ten facts, one a line, in the order a stranger needs them, with **the doubt** that makes this visitor close the page and the fact that answers it. The finished page must be at least as quick to understand as that list.
+**No design before you know who it is for, what they come to do, and what good looks like.** `antislop plan give research` splits it in five: users (in their own words), sites (three of the same size), flows (the main task done step by step on three of them), facts, pictures. Each brings back at most thirty lines with sources, and nothing the brief said already. `antislop research` shows it together. Open two or three sources yourself. Then write three to seven decisions under **So we will**, each “…, because … (home/first)”, and `.antislop/plain.txt`: the first screen as five to ten facts, one a line, in the order a stranger needs them, with **the doubt** that makes this visitor close the page and the fact that answers it. The finished page must be at least as quick to understand as that list.
 
 None for a fix, minutes for one more page, properly for anything new. Never invent proof, customers, quotes or statistics; mark the gap.
 
@@ -84,7 +87,7 @@ antislop direct "<what it is, who for, what they come to do>" --mode persuade --
 antislop direct … --css 1 > .antislop/tokens.css
 ```
 
-Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It has to serve the first use; carry the whole page, not the first screen; on a working screen sit on what they look at all day and leave the controls as people know them; **break if a competitor's name is put on it**; explain (“the bold part shows a stranger that ___”); be made of something; and not be what you would give any subject like this. Doubt between two: `references/idea.md`. As many colours as the subject needs, each meaning one thing everywhere. For Apple, Google, Microsoft and six more: `antislop house apple`. First screens: `antislop hero`. High stakes: `--board board.html` and let them choose.
+Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It has to serve the first use; carry the whole page, not the first screen; on a working screen sit on what they look at all day and leave the controls as people know them; **break if a competitor's name is put on it**; explain (“the bold part shows a stranger that ___”); be made of something; and not be what you would give any subject like this. In doubt: `references/idea.md`. As many colours as the subject needs, each meaning one thing everywhere. For Apple, Google, Microsoft and six more: `antislop house apple`. First screens: `antislop hero`. 
 
 ## 4. The outline
 
@@ -92,21 +95,21 @@ Take the best, or borrow its colours for yours (`--pin hue=…,voice=…`). It h
 antislop plan new "a bakery that takes orders" --pages home,order
 ```
 
-It starts `.antislop/outline.md`: **every section named by its place**, `home/first`, `home/prices`, `all/nav`. The name is also its file and the start of its class names. Above them `everyone:` (the picture that is taken), `idea:` and `must:` (what everybody must be able to do). Fill in for each: what it says, what people can do there, where the idea shows, the part to start from, its states. This is where the thinking goes; a builder should have nothing left to decide except how to do it superbly.
+It starts `.antislop/outline.md`: **every section named by its place**, `home/first`, `home/prices`, `all/nav`. The name is also its file. Above them `everyone:` (the picture that is taken), `idea:` and `must:` (what everybody must be able to do). Fill in for each: what it says, what people can do there, which questions it answers (`answers: Q1, M2`), where the idea shows, its part, its states. A builder should have nothing left to decide except how to do it superbly.
 
-- Every fact, price and action has one section, and is there at every size.
-- Each section shows another part of the same world. If you can afford one drawing, make the page shorter.
+- Every fact, price and action has one section, at every size. Each shows another part of the same world.
 - Form follows content: a price list is a list, a comparison a table, a place a map. Result before process.
 - Four good sections beat nine. `antislop use <kind>` says what this kind of page owes its visitor.
 
-`antislop plan` shows what is wrong with the outline, what is built and what comes next.
+**Then our library before your own hand:** `antislop plan parts` holds a thousand tested parts against every section. Take one as it is, change it, or `new, because …`. The picture of the idea is nearly always new; dates, forms, menus, dialogs, tables nearly never.
 
 ## 5. Build
 
 You build the first screen, or look at it hardest: the rest takes its tone from it.
 
+- **Clean as a product at its launch, sharp at 4K**, always: one subject to a view, real material in one light, quiet ground, few large words (`references/now.md`).
 - **The picture is the idea.** Real photograph, real product, real data, or a drawing of the specific thing, in that order. `antislop pictures "lighthouse"` finds free ones: `take`, then `cut` out so words can pass behind.
-- **Invent the picture, not the control.** Choosing a day, paying, sorting: the form people know. `component find`, then the part; keep its behaviour, change its content. `--as react|vue|svelte|solid|astro|element` in a framework.
+- **Invent the picture, not the control.** Choosing a day, paying, sorting: the form people know. `component slot-picker`: keep its behaviour, change its content. `--as react|vue|svelte|solid|astro|element` in a framework.
 - **No loose colours, sizes or spaces**: tokens only.
 - **Words are material**: `references/copy.md`. **Motion is an answer**, otherwise still: `references/motion.md`.
 - **Compose the phone separately**, and build every state: hover, focus, pressed, loading, empty, error, long text.
@@ -119,25 +122,27 @@ Plain HTML: `antislop plan join` puts the pages together from their sections.
 antislop look page.html --out .antislop/shots --plain .antislop/plain.txt
 ```
 
-**Eyes first**, with `references/look.md` beside you: what a stranger reads first, what the eye hits, then down the page for everything unfinished. Judges comparing pages blind chose the better finished one over the more original one. Mend all of it in one go, then look once more.
+**Eyes first**, with `references/look.md` beside you: what a stranger reads first, what the eye hits, then down the page for everything unfinished. Blind judges chose the better finished page over the more original one. Mend all of it in one go, then look once more.
 
-**Then the numbers.** `antislop fix <paths>` mends what has one right answer (`--write`). Two meters, *default* and *costume*: 7 on either or 10 together means the page has drifted into a look. Never fix a tell by swapping it for its opposite: ask what it was for, and usually delete it. Right for this subject? Say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`. `antislop stress page.html` tries every width, long words and large text.
+**Then the numbers.** `antislop fix <paths>` mends what has one right answer (`--write`). Two meters, *default* and *costume*: 7 on either or 10 together means the page has drifted into a look. Never fix a tell by swapping it for its opposite: ask what it was for, and usually delete it. Right for this subject? Say why beside it: `<!-- antislop-allow: eyebrow — these are dates the reader filters by -->`. `antislop stress` tries every width, long words, large text.
 
-No browser? Run `lint`, say that nothing was seen rendered, and do not claim it looks good. A clean report is not a good design.
+No browser? Run `lint`, and say so. A clean report is not a good design.
 
 ## 7. Checkup, then a stranger
 
-**When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes and reports faults with pictures. `plan give check` sends a small model through the report to tell the real ones from false alarms. Mend, run it again, stop when nothing is left. Then the things no machine can do, which it lists: do them, or say they were not done. More: `references/checkup.md`.
+**When the site is complete, use all of it once:** `antislop checkup <address or folder>` tries every component on every page at both sizes and reports faults with pictures. `plan give check` sends a small model through the report to tell the real ones from false alarms. Mend, run it again, stop when nothing is left. Then do what no machine can, which it lists. More: `references/checkup.md`.
 
-**Then one reader who did not make it**, a strong model with fresh eyes (`plan give read`). It ends by going down your outline: each promise kept, half, or not to be seen. Mend, then the same reader scores the repairs. Somebody new only when a mark was 7 or lower and its cause is gone; if it does not rise, the idea or the order is wrong, not the spacing. Keep what they said was better than expected.
+**Then one reader who did not make it**, a strong model with fresh eyes (`plan give read`). It ends by going down your outline: each promise kept, half, or not to be seen. Mend, then the same reader scores the repairs. Somebody new only when a mark was 7 or lower and its cause is gone; if it does not rise, the idea or the order is wrong, not the spacing.
 
 ## 8. Remember, hand over
 
-`antislop log add --page home --voice … --hue … --composition "own: …" --why "…"`, so the next deal avoids it. When the person corrects you: `antislop lesson add "…"`. New model, or pages that begin to look alike: the `anti-slop-improve` skill.
+`antislop log add --page home --voice … --hue … --composition "own: …" --why "…"`, so the next deal avoids it. When the person corrects you: `antislop lesson add "…"`.
 
-**While they look at it, let them point.** `antislop live <page or http://localhost:3000>` puts one key on their running page: they click a part and write what should change, or ask for three versions to flip through in place. `live next` waits for it and names the file, `live done 3 "…"` tells them on the page. Keep it running and go round.
+**Keep what turned out well.** A new section that others could use becomes a part: `antislop component try <file>`, then `component keep`. Next time it is found first.
 
-Hand over in a few lines: what you chose and the one reason, what the checkup showed, what is still open, what you need from them. No adjectives about your own work.
+**While they look at it, let them point.** `antislop live <page or http://localhost:3000>` puts one key on their running page: they click a part and write what should change, or ask for three versions to flip through in place. `live next` waits for it and names the file, `live done 3 "…"` tells them on the page.
+
+Hand over in a few lines: what you chose and the one reason, what the checkup showed, what is still open, what you need from them.
 
 ## Read when you need it
 

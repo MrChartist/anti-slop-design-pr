@@ -29,9 +29,10 @@ Most advice pushes you from one into the next. This kit starts somewhere else: w
 
 1. **It asks you.** What kind of site, which trade, who comes, and which looks you love: new and a step ahead, glass, soft touch, calm, loud, magazine, cinema. There is a page with every look drawn, to click on.
 2. **It shows you who to study.** 330 trades, each with the sites everybody in it is held against, in the world and in India, and what to look at in each: TradingView, Groww and Robinhood for charts and brokers, Instamart and Blinkit for ten-minute groceries, Apple and Samsung for phones.
-3. **It researches, then writes an outline.** Every section is named by its place, `home/first`, `home/prices`, `all/nav`, with what it says, what people can do there, its states, and what changes on a phone.
-4. **It designs from your answers**, never in what you said you hate, one named section at a time.
-5. **It checks the finished site.** Every page and every component, really used at desktop and phone size, with a picture of each fault.
+3. **It researches, decides, then writes an outline.** Five small helpers read side by side: what people of this kind say in their own words, three places of the same size, the main task done step by step there, the facts, the pictures. Every question they find gets a section that answers it, and `antislop flow` says which one has none. Every section is named by its place, `home/first`, `home/prices`, `all/nav`, with what it says, what people can do there, its states, and what changes on a phone.
+4. **It looks through its own 1,006 parts first.** Each section takes one as it is, changes one, or makes a new one and says why. A new one that turns out well is tried on every screen and joins your library.
+5. **It designs from your answers**, never in what you said you hate, one named section at a time.
+6. **It checks the finished site.** Every page and every component, really used at desktop and phone size, with a picture of each fault.
 
 Where your assistant has helpers of several sizes, small ones do the reading and the checks, a middle one builds the sections, and the strongest keeps the idea, the look and the first screen. `init` puts these four helpers into Claude Code, and the plugin brings them along:
 
@@ -140,6 +141,8 @@ Checked against each assistant's own documentation on 28 December 2026, and the 
 | DESIGN.md | `design-md page.html` | `direct` reads it | The open format other tools use. One in your project settles the look; from any page, writes one so the next page matches. `match new.html` (`antislop_match`) lists what strayed |
 | Uses | `use booking` | `antislop_use` | Twenty kinds of page: the visitor's questions, what the first screen owes them, three good ways, what goes wrong, with sources |
 | References | `like youtube --for "colour, layout"` | `antislop_like` | Name Apple, Google, YouTube, any address or a picture, and which part you like. Several can each lend one: colours from one, motion from another |
+| The whole way | `flow` | `antislop_flow` | Ten steps from the first wish to a finished site: where you are, what is missing before the next one, who does it |
+| Validate a part | `component try`, `component keep` | `antislop_flow` | Whether a part is whole, wears the tokens, holds from 320px to 4K in light and dark, and is not a copy of one we have |
 | Plan | `plan new "…"`, `plan give`, `plan join` | in the workflow | The outline with every section named, a short brief for each helper, and one page out of the finished sections |
 | Direct | `direct` | `antislop_direct` | Deals three directions far apart: 37 type voices, 10 grounds at any hue, one to five colours with contrast already solved, 18 first-screen compositions, 13 signature moves. Names the page your subject always gets |
 | Draw | `direct --board` | `antislop_board` | Draws them as real first screens with your words |

@@ -1,0 +1,33 @@
+name: parts
+# Every part of the library, tried again whenever a part or what tries it has changed. Sixteen machines, a few minutes.
+on:
+  push: { branches: [main, parts-check], paths: ['skills/anti-slop-design-pro/assets/components/**', 'skills/anti-slop-design-pro/assets/pictures/**', 'skills/anti-slop-design-pro/scripts/lib/fit.mjs', 'skills/anti-slop-design-pro/scripts/lib/look.mjs', 'skills/anti-slop-design-pro/scripts/lib/stress.mjs', 'test/parts/**', 'tools/check-parts.mjs', '.github/workflows/parts.yml'] }
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: 'parts-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tools/check-parts.mjs --share ${{ matrix.n }}/16 --out "$RUNNER_TEMP/found" --at 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'found-${{ matrix.n }}', path: "${{ runner.temp }}/found/*.j*", retention-days: 5 }
+  # Used like a person would, by keyboard alone, and shown late
+  use:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { how: ['parts', 'keys', 'late'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run test:${{ matrix.how }}
