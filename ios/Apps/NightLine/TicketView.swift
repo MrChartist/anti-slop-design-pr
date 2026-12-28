@@ -42,13 +42,25 @@ struct TicketView: View {
     }
 
     private var buy: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Text("One hour,\nany night bus").font(.system(.largeTitle).weight(.heavy).width(.condensed))
-            Stepper(value: $people, in: 1...6) { Text(people == 1 ? "One person" : "\(people) people").font(.title3) }.padding(.vertical, 6)
-            Button { asking = true } label: { Text("Buy for \((2.4 * Double(people)).formatted(.currency(code: "EUR")))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.extraLarge)
-            Text("The hour starts when you buy, so wait until you see the bus.").font(.subheadline).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .bottomLeading) {
+                Lights(s: 7)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("One hour").font(.system(.largeTitle).weight(.heavy).width(.condensed))
+                    Text("Any night bus, as many as you like").font(.body.weight(.medium))
+                }
+                .foregroundStyle(.white).padding(20)
+            }
+            .frame(minHeight: 230)
+            VStack(alignment: .leading, spacing: 18) {
+                Stepper(value: $people, in: 1...6) { Text(people == 1 ? "One person" : "\(people) people").font(.title3) }
+                Button { asking = true } label: { Text("Buy for \((2.4 * Double(people)).formatted(.currency(code: "EUR")))").monospacedDigit().contentTransition(.numericText()).frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.extraLarge)
+                Text("The hour starts when you buy, so wait until you see the bus.").font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(24).frame(maxWidth: .infinity, alignment: .leading).background(Color(.secondarySystemGroupedBackground))
         }
-        .padding(24).frame(maxWidth: .infinity, alignment: .leading)
+        .clipShape(TicketCut(at: 230, radius: 13)).shadow(color: .black.opacity(0.18), radius: 22, y: 12)
+        .padding(.horizontal, 20).padding(.top, 8)
         .confirmationDialog("This is a sample. No money moves.", isPresented: $asking, titleVisibility: .visible) { Button("Make the ticket") { withAnimation(calm ? nil : .smooth) { night.ticketUntil = currentTime() + 3600 } } }
         .sensoryFeedback(.success, trigger: night.ticketUntil)
     }

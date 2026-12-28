@@ -20,7 +20,7 @@ struct CookView: View {
             ZStack(alignment: .topLeading) {
                 Ground(kind: step.kind, run: run)
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(step.say).font(.system(size: big, weight: .semibold, design: .serif)).tracking(-1).lineSpacing(-4).fixedSize(horizontal: false, vertical: true)
+                    Text(step.say).font(.system(size: big, weight: .semibold, design: .serif)).tracking(-1).lineHeight(.multiple(factor: 0.94)).fixedSize(horizontal: false, vertical: true)
                     Text(step.more).font(.title3.weight(.medium)).fixedSize(horizontal: false, vertical: true)
                     if let run { Left(run: run).font(.system(size: big * 1.5, weight: .semibold)).tracking(-2).monospacedDigit().padding(.top, 8) }
                     Spacer(minLength: 0)

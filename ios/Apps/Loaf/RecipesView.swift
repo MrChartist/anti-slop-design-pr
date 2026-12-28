@@ -11,7 +11,7 @@ struct RecipesView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    ViewThatFits(in: .horizontal) { HStack(spacing: 12) { ask; time }; VStack(alignment: .leading) { ask; time } }.padding(.horizontal, 20)
+                    ViewThatFits(in: .horizontal) { HStack(spacing: 12) { ask; time }; VStack(alignment: .leading) { ask; time } }.padding(.horizontal, 16)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 320), spacing: 16)], spacing: 16) {
                         ForEach(Recipe.all) { recipe in NavigationLink(value: recipe) { card(recipe) }.buttonStyle(.plain).matchedTransitionSource(id: recipe.id, in: space) }
                     }
@@ -63,7 +63,7 @@ struct RecipeView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(recipe.name).font(.system(.largeTitle, design: .serif).weight(.semibold))
                     Text(recipe.about).font(.title3).foregroundStyle(.secondary)
-                    Text("\(spell(recipe.minutes)), \(recipe.hands) minutes of it with your hands.").padding(.top, 4)
+                    Text("\(spell(recipe.minutes).replacing(",", with: " and")) from start to table. Your hands are needed for \(recipe.hands) minutes.").padding(.top, 4)
                 }
                 .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4))
             } header: { Photo(recipe.picture).scaledToFill().frame(maxWidth: .infinity).frame(height: 360).clipped().listRowInsets(EdgeInsets()).padding(.horizontal, -20).accessibilityHidden(true) }
@@ -75,7 +75,7 @@ struct RecipeView: View {
             Section("What you will do") { ForEach(Array(recipe.steps.enumerated()), id: \.offset) { n, step in LabeledContent(step.say) { Text("\(kitchen.minutes(recipe, n)) min").monospacedDigit() } } }
         }
         .contentMargins(.top, 0, for: .scrollContent).ignoresSafeArea(edges: .top)
-        .toolbarTitleDisplayMode(.inline)
+        .toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
         .safeAreaBar(edge: .bottom) { Button { kitchen.step = 0; kitchen.cooking = recipe } label: { Text("Start cooking").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
         .sensoryFeedback(.success, trigger: added)
     }

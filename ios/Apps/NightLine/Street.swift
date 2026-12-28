@@ -17,9 +17,11 @@ struct Street: View {
     }
 
     private func near(_ distance: Double) -> Double { 1 / (1 + max(0, distance) * 0.55) }
+    /// The bus itself is drawn a little larger than it would be, so that ten minutes and five can be told apart.
+    private func size(_ minutes: Double) -> Double { 1 / (1 + max(0, minutes) * 0.24) }
 
     private func draw(_ space: inout GraphicsContext, _ size: CGSize, _ s: Double) {
-        let w = size.width, h = size.height, far = CGPoint(x: w * 0.60, y: h * 0.36)
+        let w = size.width, h = size.height, far = CGPoint(x: w * 0.60, y: h * 0.47)
         // sky, a little lighter over the end of the street
         space.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(Gradient(colors: [Color(red: 0.16, green: 0.30, blue: 0.27), .street]), center: far, startRadius: 0, endRadius: w * 0.9))
         // houses on both sides, some windows still lit
@@ -60,8 +62,8 @@ struct Street: View {
     }
 
     private func bus(_ space: inout GraphicsContext, _ size: CGSize, _ far: CGPoint, _ s: Double) {
-        let w = size.width, k = near(minutes), wide = w * 0.80 * k, tall = wide * 1.12, shake = minutes > 0.1 ? sin(s * 9) * 0.6 * k : 0
-        let foot = far.y + size.height * 0.50 * k, mid = far.x - w * 0.16 * k, box = CGRect(x: mid - wide / 2, y: foot - tall + shake, width: wide, height: tall)
+        let w = size.width, k = self.size(minutes), wide = w * 0.80 * k, tall = wide * 1.12, shake = minutes > 0.1 ? sin(s * 9) * 0.6 * k : 0
+        let foot = far.y + size.height * 0.46 * k, mid = far.x - w * 0.16 * k, box = CGRect(x: mid - wide / 2, y: foot - tall + shake, width: wide, height: tall)
         // light lying on the wet road
         for side in [-1.0, 1.0] {
             let x = mid + side * wide * 0.36, streak = CGRect(x: x - wide * 0.09, y: foot, width: wide * 0.18, height: size.height * 0.62 * k)

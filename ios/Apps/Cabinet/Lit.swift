@@ -10,7 +10,7 @@ struct Lit: View {
 
     var body: some View {
         let far = max(0.001, hypot(lamp.x, lamp.y)), x = lamp.x / far, y = lamp.y / far, side = min(1, 0.25 + far), front = 1 - side
-        let w = ["l": max(0, -x) * side + front * 0.42, "r": max(0, x) * side + front * 0.42, "t": max(0, -y) * side + front * 0.42 + 0.10, "b": max(0, y) * side + front * 0.30]
+        let w: [String: Double] = ["l": max(0, -x) * side + front * 0.42, "r": max(0, x) * side + front * 0.42, "t": max(0, -y) * side + front * 0.42 + 0.10, "b": max(0, y) * side + front * 0.30]
         ZStack {
             Photo("\(thing.id).webp")
                 .overlay { sum(w, "", 1.15).colorMultiply(Color(red: 1, green: 0.95, blue: 0.87)).blendMode(.multiply) }

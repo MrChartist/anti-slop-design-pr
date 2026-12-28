@@ -44,14 +44,14 @@ struct PlaceView: View {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("There by \((first.time + ride + Double(place.walk) * 60).formatted(date: .omitted, time: .shortened))").font(.system(size: big, weight: .heavy).width(.condensed)).tracking(-0.5).fixedSize(horizontal: false, vertical: true)
-                        Text("Take the \(line.id) at \(first.time.formatted(date: .omitted, time: .shortened)). Get off at the \(count.formatted(.number)). stop, \(place.stop).\(place.walk > 0 ? " Then \(place.walk) minutes on foot." : "")").font(.title3).monospacedDigit().fixedSize(horizontal: false, vertical: true)
+                        Text("Take the \(line.id) at \(first.time.formatted(date: .omitted, time: .shortened)). Get off at the \(["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth"][min(8, count)]) stop, \(place.stop).\(place.walk > 0 ? " Then \(place.walk) minutes on foot." : "")").font(.title3).monospacedDigit().fixedSize(horizontal: false, vertical: true)
                     }
                     .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 8, trailing: 4))
                 }
             }
             Section("If you miss it") { ForEach(next.dropFirst().prefix(4)) { d in LabeledContent("Leaves \(d.time.formatted(date: .omitted, time: .shortened))", value: "there \((d.time + ride + Double(place.walk) * 60).formatted(date: .omitted, time: .shortened))").monospacedDigit() } }
         }
-        .navigationTitle(place.name).toolbarTitleDisplayMode(.inline)
+        .navigationTitle(place.name).toolbarTitleDisplayMode(.inline).toolbarVisibility(.hidden, for: .tabBar)
         .safeAreaBar(edge: .bottom) { Button { night.board(line, to: place.stop) } label: { Text("I am on it").frame(maxWidth: .infinity) }.buttonStyle(.glassProminent).controlSize(.large).padding(.horizontal, 20).padding(.bottom, 8) }
     }
 }

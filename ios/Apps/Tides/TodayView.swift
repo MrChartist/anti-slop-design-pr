@@ -34,7 +34,7 @@ struct TodayView: View {
             if !store.signal {
                 Label("No signal. The tides still hold.", systemImage: "wifi.slash").font(.subheadline.weight(.medium)).padding(.horizontal, 14).padding(.vertical, 9).glassEffect(.clear.tint(.black.opacity(0.35)), in: .capsule)
             }
-            Text(headline(at, level)).font(.system(size: big, weight: .bold)).tracking(-0.8).lineSpacing(-2).fixedSize(horizontal: false, vertical: true)
+            Text(headline(at, level)).font(.system(size: big, weight: .bold)).tracking(-0.8).lineHeight(.multiple(factor: 0.94)).fixedSize(horizontal: false, vertical: true)
             Text(detail(at, level)).font(.body.weight(.medium)).monospacedDigit().contentTransition(.numericText()).fixedSize(horizontal: false, vertical: true)
             DayLine(beach: store.beach, day: at.startOfDay, at: at).frame(height: 72).padding(.top, 10)
             HStack {

@@ -23,3 +23,13 @@ All are CC0: free to use, change and ship. Credit is given because it is fair, n
 | Post | poppies | [Red poppies under morning sun](https://commons.wikimedia.org/w/index.php?curid=61647413) | corina ardeleanu |
 | Post | shore | [Sea Ocean](https://stocksnap.io/photo/sea-ocean-5TYFTD0XQT) | Shawnn Tan |
 | Post | bread | [Bread Baguette](https://stocksnap.io/photo/bread-baguette-9J9OUZYDZ3) | Krzysztof Puszczyński |
+| Hut | barn | [Cabin Hut](https://stocksnap.io/photo/cabin-hut-T7AVUVCYR0) | Ashley Knedler |
+| Hut | high | [Grass Highland](https://stocksnap.io/photo/grass-highland-U1J4M3TIVV) | Pietro De Grandi |
+| Hut | lake | [Lake Landscape](https://stocksnap.io/photo/lake-landscape-DJSCKYNAQM) | Tricia Gray |
+| Hut | wood | [Log Cabin](https://stocksnap.io/photo/log-cabin-T0BHAFEFFR) | Eneida Nieves |
+| Green | haworthia | [Plants Nature](https://stocksnap.io/photo/plants-nature-EV3FZHNKX6) | Kari Shea |
+| Green | rosette | [Succulent Plant](https://stocksnap.io/photo/succulent-plant-XFMN5AJSWD) | Matt Bango |
+| Green | fern | [Fern Plant](https://stocksnap.io/photo/fern-plant-FVHFSM6BTL) | Free Nature Stock |
+| Green | agave | [Aloe Plant](https://stocksnap.io/photo/aloe-plant-NKQWPR6KVP) | Matt Bango |
+| Green | cactus | [Cactus Plant](https://stocksnap.io/photo/cactus-plant-BQSH5CKMHU) | Beauty and Fashion |
+| Green | banana | [Banana Tree](https://stocksnap.io/photo/banana-tree-WO21V5NTPY) | Burst |

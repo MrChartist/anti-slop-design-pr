@@ -27,7 +27,7 @@ struct AddView: View {
                                 .buttonStyle(.bordered).buttonBorderShape(.capsule).tint(on ? f.colour : .secondary).accessibilityAddTraits(on ? .isSelected : [])
                         }
                     }
-                    PhotosPicker(selection: $picture, matching: .images) { Label(reading ? "Reading the receipt" : "Read it from a photograph of the receipt", systemImage: "doc.text.viewfinder") }.disabled(reading)
+                    PhotosPicker(reading ? "Reading the receipt" : "Read it from a photograph of the receipt", selection: $picture, matching: .images).disabled(reading)
                 }
                 .padding(.horizontal, 24).frame(maxWidth: .infinity, alignment: .leading)
             }

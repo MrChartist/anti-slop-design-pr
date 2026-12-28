@@ -22,7 +22,7 @@ struct NextView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .principal) { Text("Mill Street").font(.headline).foregroundStyle(.white) }
-                ToolbarItem(placement: .topBarTrailing) { Button("Settings", systemImage: "gearshape") { settings = true } }
+                ToolbarItem(placement: .topBarTrailing) { Button("Settings", systemImage: "gearshape") { settings = true }.tint(.white) }
             }
             .toolbarTitleDisplayMode(.inline)
             .sheet(isPresented: $settings) { SettingsView() }
@@ -32,17 +32,17 @@ struct NextView: View {
     private func head(_ d: Departure, _ gone: Departure?, _ now: Date) -> some View {
         let minutes = d.minutes(now), leave = minutes - Double(walk)
         return VStack(alignment: .leading, spacing: 0) {
-            Street(line: d.line, minutes: minutes).frame(height: 430)
+            Street(line: d.line, minutes: minutes).frame(height: 410)
             VStack(alignment: .leading, spacing: 8) {
                 if let gone { Text("The \(gone.planned.formatted(date: .omitted, time: .shortened)) \(gone.line.id) is cancelled.").font(.headline).foregroundStyle(Color(red: 1, green: 0.72, blue: 0.62)) }
-                Text(leave < 0.5 ? "Go now for\nthe \(d.line.id)" : "\(d.line.id) in\n\(Int(minutes)) minutes").font(.system(size: big, weight: .heavy).width(.condensed)).tracking(-0.5).lineSpacing(-6).contentTransition(.numericText()).fixedSize(horizontal: false, vertical: true)
+                Text(leave < 0.5 ? "Go now for\nthe \(d.line.id)" : "\(d.line.id) in\n\(Int(minutes)) minutes").font(.system(size: big, weight: .heavy).width(.condensed)).tracking(-0.5).lineHeight(.multiple(factor: 0.92)).contentTransition(.numericText()).fixedSize(horizontal: false, vertical: true)
                 Text(leave < 0.5 ? "It leaves at \(d.time.formatted(date: .omitted, time: .shortened)). You need \(walk) minutes to the stop." : "Leave in \(Int(leave)) \(Int(leave) == 1 ? "minute" : "minutes"). It is \(walk) to the stop.").font(.title3.weight(.medium)).monospacedDigit().fixedSize(horizontal: false, vertical: true)
                 Menu {
                     Section("Where do you get off?") { ForEach(d.line.stops.dropFirst(), id: \.self) { stop in Button(stop) { night.board(d.line, to: stop) } } }
                 } label: { Text("I am on it").font(.headline).frame(maxWidth: .infinity) }
                     .buttonStyle(.glassProminent).tint(Color(red: 0.98, green: 0.82, blue: 0.42)).foregroundStyle(Color.street).controlSize(.large).padding(.top, 10)
             }
-            .foregroundStyle(.white).padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 22)
+            .foregroundStyle(.white).padding(.horizontal, 20).padding(.top, -34).padding(.bottom, 22)
         }
         .environment(\.colorScheme, .dark)
     }
