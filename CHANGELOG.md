@@ -52,7 +52,11 @@ Newest first. The numbers are [releases](https://github.com/MrChartist/anti-slop
 
 **iPhone apps.** Twelve apps and 106 native parts in SwiftUI for iOS 26, in [ios/](ios/README.md).
 
-**Parts.** From 387 to 1,006, group by group.
+**Parts.** From 387 to 1,006, group by group, and then every one looked at again. 77 were taken out: drawn toys, ideas that another part does better, parts that did not hold. 929 stayed. `npm run test:fit` tries each on a phone, a desk and a 4K screen, light and dark, with long words and with large text.
+
+- Small grey words are readable on raised cards too, in every direction and every hue
+- 33 pictures in the kit are twice as large, so they stay sharp on a 4K screen
+- `component find` understands what people call things: login, faq, weather, delivery tracking
 
 ## 27 December 2026
 

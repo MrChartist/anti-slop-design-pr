@@ -62,6 +62,16 @@ The formulas in `clock-daylight` are the short ones NOAA prints for the time of 
 
 Colour, spacing, corner and motion values come from what the companies publish: Fluent (MIT), Carbon (Apache-2.0), Primer (MIT), Atlassian Design System tokens (Apache-2.0), Material (Apache-2.0), Spectrum (Apache-2.0), and Apple's documented system colours. Where the company's typeface is proprietary the kit names an open one instead. Not included: Shopify, whose licence forbids look-alikes, and GOV.UK, whose look tells people they are dealing with the government.
 
+### Studied at work: three kits building the same pages as we did
+
+We gave them our briefs, watched what came out, and read their own instructions afterwards. The ideas are theirs, the words and the code here are ours.
+
+| Source | Licence | What they do well | What we made of it |
+|---|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | A world of its own for each page, decided before anything is drawn, and a second reader who sends the work back | The `idea` step of `flow`, the reader's sheet, and one fresh pair of eyes before the end |
+| [frontend-design](https://github.com/anthropics/skills) | Its LICENSE.txt | One bold thing and quiet around it; short, so little is read and much is made | Briefs of one page for each worker instead of the whole kit |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | It knows the trade before it starts | `sites`: 330 trades with real sites to study, and never one style for a whole trade |
+
 ## Research, pictures and screens
 
 - **What each page is for** (`references/uses.md`): published studies by Nielsen Norman Group and Baymard Institute, linked where each is used, and a read of about 200 shipped screens found through Mobbin. No text or screens were copied.

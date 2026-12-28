@@ -4,7 +4,7 @@
 
 **Isto foi escolhido, ou só aconteceu?**
 
-Essa é a pergunta por trás de cada página. O que é feito com IA fica parecido porque ninguém decidiu. O On Purpose dá ao seu agente de código uma direção, 1.006 partes que funcionam e uma conferência. Use como skill, servidor MCP, conector ou kit dentro do seu projeto.
+Essa é a pergunta por trás de cada página. O que é feito com IA fica parecido porque ninguém decidiu. O On Purpose dá ao seu agente de código uma direção, 929 partes que funcionam e uma conferência. Use como skill, servidor MCP, conector ou kit dentro do seu projeto.
 
 ![On Purpose](../img/parts.webp)
 

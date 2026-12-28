@@ -4,7 +4,7 @@
 
 **Wurde das gewählt, oder ist es einfach passiert?**
 
-Das ist die Frage hinter jeder Seite. Von KI Gemachtes sieht gleich aus, weil niemand entschieden hat. On Purpose gibt deinem Coding-Agenten eine Richtung, 1.006 funktionierende Teile und eine Prüfung. Als Skill, MCP-Server, Connector oder Baukasten im eigenen Projekt.
+Das ist die Frage hinter jeder Seite. Von KI Gemachtes sieht gleich aus, weil niemand entschieden hat. On Purpose gibt deinem Coding-Agenten eine Richtung, 929 funktionierende Teile und eine Prüfung. Als Skill, MCP-Server, Connector oder Baukasten im eigenen Projekt.
 
 ![On Purpose](../img/parts.webp)
 

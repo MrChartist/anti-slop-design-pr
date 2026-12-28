@@ -4,7 +4,7 @@
 
 **È stato scelto, o è semplicemente successo?**
 
-È la domanda dietro ogni pagina. Ciò che fa l’IA si somiglia perché nessuno ha deciso. On Purpose dà al tuo agente di programmazione una direzione, 1.006 parti che funzionano e un controllo. Si usa come skill, server MCP, connettore o kit dentro il progetto.
+È la domanda dietro ogni pagina. Ciò che fa l’IA si somiglia perché nessuno ha deciso. On Purpose dà al tuo agente di programmazione una direzione, 929 parti che funzionano e un controllo. Si usa come skill, server MCP, connettore o kit dentro il progetto.
 
 ![On Purpose](../img/parts.webp)
 

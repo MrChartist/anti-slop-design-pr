@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { components } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
+import { components, find } from '../skills/anti-slop-design-pro/scripts/lib/components.mjs';
 
 const css = (h) => [...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const gather = (re, from) => { const own = {}; for (const c of components()) for (const [, n] of from(c).matchAll(re)) (own[n] ??= new Set()).add(c.id); return Object.entries(own).filter(([, s]) => s.size > 1).map(([n, s]) => `${n}: ${[...s].join(', ')}`); };
@@ -35,4 +35,9 @@ test('every picture in the guide is really there', () => {
   assert.deepEqual(page.match(/["'(]pictures\/[\w-]+\.webp/g) || [], []);
   const paths = new Set(page.match(/\.\.\/skills\/[\w/-]+\.webp/g)); assert.ok(paths.size > 30);
   for (const p of paths) assert.ok(existsSync(new URL(p, new URL('../docs/', import.meta.url))), p);
+});
+
+test('a part is found by the word people use for it', () => {
+  const first = (w) => find(w, 6).map((c) => c.id.split('-')[0]);
+  for (const [say, kind] of [['login', 'acc'], ['navigation bar with glass', 'nav'], ['weather', 'card'], ['faq', 'sec'], ['delivery tracking', 'shop'], ['stock chart', 'dat'], ['hero for a hotel', 'hero'], ['upload a photo', 'drop']]) assert.ok(first(say).includes(kind), `${say}: ${first(say)}`);
 });

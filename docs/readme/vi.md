@@ -4,7 +4,7 @@
 
 **Cái này được chọn, hay chỉ tự nhiên thành ra vậy?**
 
-Đó là câu hỏi đằng sau mỗi trang. Những gì AI làm trông giống nhau vì không ai quyết định cả. On Purpose cho trợ lý lập trình của bạn một hướng đi, 1.006 thành phần hoạt động được và một bước kiểm tra. Dùng như skill, máy chủ MCP, trình kết nối hoặc bộ công cụ ngay trong dự án.
+Đó là câu hỏi đằng sau mỗi trang. Những gì AI làm trông giống nhau vì không ai quyết định cả. On Purpose cho trợ lý lập trình của bạn một hướng đi, 929 thành phần hoạt động được và một bước kiểm tra. Dùng như skill, máy chủ MCP, trình kết nối hoặc bộ công cụ ngay trong dự án.
 
 ![On Purpose](../img/parts.webp)
 

@@ -124,7 +124,7 @@ From reading files and readmes, so something may have escaped us.
 
 - `ask` shows one screen drawn in every look, to press; the answers bind every later step, and the finished site is held against them.
 - `checkup` uses a whole finished site as a visitor would, walks a booking to its last step, does the sums again, and reports with pictures. (taste-skill also tabs through a page, sends its forms and crops a picture of each fault, one page at a time.)
-- 1,006 parts with no dependencies, each opened, pressed and tabbed through in a browser before it was let in, and each to be had for React, Vue, Svelte, Solid, Astro or as a custom element. (taste-skill has 339 finished sections and some hundred smaller pieces, as plain HTML.)
+- 929 parts with no dependencies, each opened, pressed and tabbed through in a browser before it was let in, and each to be had for React, Vue, Svelte, Solid, Astro or as a custom element. (taste-skill has 339 finished sections and some hundred smaller pieces, as plain HTML.)
 - 330 trades with the sites worth studying in each, from the whole world and from India.
 - Native iPhone apps and parts, photographed on a simulated iPhone.
 - Two meters: one for the look of a machine, one for the costume put on to hide it.

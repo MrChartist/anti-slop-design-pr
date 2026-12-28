@@ -4,7 +4,7 @@
 
 **Est-ce un choix, ou est-ce arrivé tout seul ?**
 
-C’est la question derrière chaque page. Ce que produit l’IA se ressemble parce que personne n’a décidé. On Purpose donne à votre agent de code une direction, 1 006 éléments qui fonctionnent et un contrôle. À utiliser comme skill, serveur MCP, connecteur ou kit dans votre projet.
+C’est la question derrière chaque page. Ce que produit l’IA se ressemble parce que personne n’a décidé. On Purpose donne à votre agent de code une direction, 929 éléments qui fonctionnent et un contrôle. À utiliser comme skill, serveur MCP, connecteur ou kit dans votre projet.
 
 ![On Purpose](../img/parts.webp)
 

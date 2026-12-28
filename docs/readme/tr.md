@@ -4,7 +4,7 @@
 
 **Bu seçildi mi, yoksa öylece mi oldu?**
 
-Her sayfanın arkasındaki soru bu. Yapay zekâyla yapılanlar birbirine benziyor, çünkü kimse karar vermedi. On Purpose, kod asistanınıza bir yön, çalışan 1.006 parça ve bir denetim verir. Skill, MCP sunucusu, bağlayıcı ya da projenizin içinde bir kit olarak kullanılır.
+Her sayfanın arkasındaki soru bu. Yapay zekâyla yapılanlar birbirine benziyor, çünkü kimse karar vermedi. On Purpose, kod asistanınıza bir yön, çalışan 929 parça ve bir denetim verir. Skill, MCP sunucusu, bağlayıcı ya da projenizin içinde bir kit olarak kullanılır.
 
 ![On Purpose](../img/parts.webp)
 

@@ -4,7 +4,7 @@
 
 **Ini dipilih, atau terjadi begitu saja?**
 
-Itulah pertanyaan di balik setiap halaman. Buatan AI tampak serupa karena tidak ada yang memutuskan. On Purpose memberi agen koding Anda arah, 1.006 bagian yang berfungsi, dan pemeriksaan. Pakai sebagai skill, server MCP, konektor, atau kit di dalam proyek Anda.
+Itulah pertanyaan di balik setiap halaman. Buatan AI tampak serupa karena tidak ada yang memutuskan. On Purpose memberi agen koding Anda arah, 929 bagian yang berfungsi, dan pemeriksaan. Pakai sebagai skill, server MCP, konektor, atau kit di dalam proyek Anda.
 
 ![On Purpose](../img/parts.webp)
 
