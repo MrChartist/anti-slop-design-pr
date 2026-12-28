@@ -1,0 +1,56 @@
+<!--
+id: nav-stage
+title: A slim bar that wipes the whole first screen
+use: a few rooms, films, looks or places, each with one strong wide photograph
+not: a page with much to read on its first screen, or more than five places
+motion: the edge between two photographs is tied to the hand: move along the bar and it crosses the page with you, from the side you came from; let go and it runs to rest on a spring
+keys: Tab goes along the places and wipes them in, Enter stays there
+picture: your own, wide, one for each place, with room for one word low down
+-->
+<style>
+.c-nav-stage{container-type:inline-size;position:relative;isolation:isolate;height:41rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;font-family:var(--font-body)}
+.c-nav-stage .leaf{position:absolute;inset:0;overflow:hidden;color:#fff}.c-nav-stage .leaf:not(.show){visibility:hidden}
+.c-nav-stage .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.c-nav-stage .leaf::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,rgb(0 0 0/.5))}
+.c-nav-stage .leaf.day{color:oklch(from var(--ink) .2 .01 h)}.c-nav-stage .leaf.day::after{background:linear-gradient(#0000 45%,rgb(255 255 255/.72))}
+/* One word, one size, one place: at the edge it is cut into the next word. */
+.c-nav-stage .leaf b{position:absolute;z-index:1;left:0;right:0;bottom:clamp(74px,8.6cqi,92px);text-align:center;font:var(--display-weight) 37cqi/.8 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch)}
+.c-nav-stage .leaf p{position:absolute;z-index:1;left:20px;right:20px;bottom:26px;margin:0;text-align:center;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}
+.c-nav-stage .seam{position:absolute;z-index:2;inset:0 auto 0 0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.2),0 0 34px 6px rgb(0 0 0/.34);opacity:0;transition:opacity .2s}
+.c-nav-stage nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;height:64px;background:var(--frost);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);box-shadow:0 .5px 0 color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.c-nav-stage .name{display:grid;align-items:center;padding:0 clamp(20px,3cqi,32px);font:var(--display-weight) 1.25rem/1 var(--font-display);letter-spacing:-.03em;white-space:nowrap}
+.c-nav-stage ul{position:relative;flex:1;display:flex;margin:0;padding:0;list-style:none}.c-nav-stage li{flex:1;display:grid}
+.c-nav-stage a{display:grid;place-items:center;color:inherit;text-decoration:none;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}.c-nav-stage a:focus-visible{outline:3px solid var(--accent);outline-offset:-5px;border-radius:12px}
+.c-nav-stage ul::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(100%/var(--n,4));background:var(--ink);translate:calc(var(--at,0)*100%) 0;transform:scaleX(.72);border-radius:4px 4px 0 0}
+@container (max-width:38rem){.c-nav-stage .name{position:absolute;top:22px;left:0;right:0;justify-content:center;color:inherit}.c-nav-stage nav{inset:auto 0 0;height:76px}.c-nav-stage nav .name{display:none}.c-nav-stage ul::after{bottom:auto;top:0;border-radius:0 0 4px 4px}.c-nav-stage .leaf b{bottom:156px}.c-nav-stage .leaf p{bottom:102px;font-size:1rem;text-wrap:balance}}
+@media (forced-colors:active){.c-nav-stage ul::after{background:Highlight}}
+@media (prefers-reduced-motion:reduce){.c-nav-stage .seam{transition:none}}
+</style>
+<div class="c-nav-stage">
+  <div class="view">
+    <div class="leaf day show"><img src="pictures/room-1.webp" alt="A white bedroom with tall curtains, a lamp and an iron bed"><b>Rest</b><p>The front room, second floor. The curtains really do close.</p></div>
+    <div class="leaf day"><img src="pictures/room-4.webp" alt="A white kitchen with the sink under a wide bay window"><b>Cook</b><p>Two ovens, one good knife, and the sink has the view.</p></div>
+    <div class="leaf"><img src="pictures/room-5.webp" alt="A bench in a dark wooden shelter, open to the sea and the evening sky"><b>Look</b><p>The boat house. No light switch, because there is no light.</p></div>
+    <div class="leaf"><img src="pictures/room-6.webp" alt="A desk with two screens at corner windows above a city in low sun"><b>Work</b><p>Nineteenth floor, by the day. The sun leaves at five and so do most.</p></div>
+  </div>
+  <div class="seam" aria-hidden="true"></div>
+  <nav aria-label="Main"><span class="name">Rooms to borrow</span><ul><li><a href="#/rest" aria-current="page">Rest</a></li><li><a href="#/cook">Cook</a></li><li><a href="#/look">Look</a></li><li><a href="#/work">Work</a></li></ul></nav>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</div>
+<script type="module">
+for (const s of document.querySelectorAll('.c-nav-stage')) {
+  const $ = (q) => s.querySelector(q), leaves = [...s.querySelectorAll('.leaf')], links = [...s.querySelectorAll('a')], list = $('ul'), seam = $('.seam'), calm = matchMedia('(prefers-reduced-motion:reduce)'), N = links.length; let at = 0, to = 0, x = 0, v = 0, raf = 0, last = 0, hand = false, moved = false, x0 = 0;
+  /* x runs from 0 to N-1. Between two places the page is cut at the same share of its width. */
+  const draw = () => { const p = Math.max(0, Math.min(N - 1, x)), i = Math.min(N - 2, Math.floor(p)), t = p - i; leaves.forEach((l, n) => { const on = (n === i && t < .9995) || (n === i + 1 && t > .0005); l.classList.toggle('show', on); l.style.clipPath = n === i ? `inset(0 0 0 ${t * 100}%)` : `inset(0 ${(1 - t) * 100}% 0 0)`; }); seam.style.left = `${t * 100}%`; seam.style.opacity = t > .004 && t < .996 ? 1 : 0; list.style.setProperty('--at', p.toFixed(4)); };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; const [k, c] = hand ? [420, 40] : [120, 21]; for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((to - x) * k - v * c) * h; x += v * h; } const rest = Math.abs(to - x) < .0008 && Math.abs(v) < .01; if (rest) { x = to; v = 0; } draw(); raf = rest || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const run = (p) => { to = p; if (calm.matches) { x = Math.round(p); v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  /* In the middle of a name its photograph is whole; near the border between two names the cut follows the hand. */
+  const under = (e) => { const r = list.getBoundingClientRect(), q = Math.max(0, Math.min(N - .001, (e.clientX - r.left) / r.width * N)), i = Math.floor(q), f = q - i, d = .24; return Math.max(0, Math.min(N - 1, f < d ? i - .5 * (1 - f / d) : f > 1 - d ? i + .5 * (1 - (1 - f) / d) : i)); };
+  const stay = (i) => { if (i !== at) $('[role=status]').textContent = `${links[i].textContent}. ${leaves[i].querySelector('p').textContent}`; at = i; links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); hand = false; run(i); };
+  list.addEventListener('pointerdown', (e) => { moved = false; x0 = e.clientX; hand = true; if (e.pointerType !== 'mouse') list.setPointerCapture(e.pointerId); });
+  list.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && !hand) return; if (Math.abs(e.clientX - x0) > 6) moved = true; if (e.pointerType !== 'mouse' && !moved) return; hand = true; run(under(e)); });
+  list.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse' && moved) stay(Math.round(under(e))); }); list.addEventListener('pointercancel', () => { hand = false; run(at); });
+  list.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hand = false; run(at); } });
+  links.forEach((a, i) => { a.draggable = false; a.onclick = (e) => { e.preventDefault(); if (e.detail && moved && !matchMedia('(hover:hover)').matches) return; stay(i); }; a.onfocus = () => { if (a.matches(':focus-visible')) run(i); }; a.onblur = () => { if (!hand) run(at); }; });
+  list.style.setProperty('--n', N); draw();
+}
+</script>

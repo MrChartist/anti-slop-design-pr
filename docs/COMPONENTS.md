@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**725 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**739 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -160,6 +160,20 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | D38 | Path of switchers | search, tick, nothing found | finished | `nav-crumbs` |
 | D39 | Tray of drawing tools | hand, pen, note, shape, colour, zoom | finished | `nav-tools` |
 | D40 | Bar that is also the bag | shut, open with total, empty | finished | `nav-bag` |
+| D41 | Drop of water as the marker | runs, stretches, snaps, dragged | finished | `nav-drop` |
+| D42 | Four words that fill with pictures | words, then the bar | finished | `nav-picture-words` |
+| D43 | Slim bar that wipes the screen | the cut follows the hand | finished | `nav-stage` |
+| D44 | Type or say what you want | shut, results with preview, done | finished | `nav-command` |
+| D45 | Glass bar that takes the colour below | ink cut at the edge, thick, thin | finished | `nav-tint` |
+| D46 | Greeting that changes language | six languages, bar mirrored for Arabic | finished | `nav-hello` |
+| D47 | Two halves with the bar as seam | middle, stay open, eat open | finished | `nav-two-doors` |
+| D48 | Pages as tall columns | five, one open; rows on a phone | finished | `nav-columns` |
+| D49 | Pull back to see every page | in a page, all pages, travelling | finished | `nav-overview` |
+| D50 | Product bar that slides in | four glazes, chapters, in the bag | finished | `nav-buy-bar` |
+| D51 | Checkout that is the bar | bag, address, pay, done | finished | `nav-steps` |
+| D52 | Beads for either thumb | right, left, reordered by use | finished | `nav-either-hand` |
+| D53 | The week as the bar | today, other days, light and hours | finished | `nav-week` |
+| D54 | Line of words that swells | rest, under the hand, chosen | finished | `nav-whisper` |
 
 ## E. Navbars for the phone
 

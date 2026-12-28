@@ -1,0 +1,74 @@
+<!--
+id: nav-two-doors
+title: Two halves, and the bar is the seam between them
+use: a place that is two places: rooms and a restaurant, a shop and a workshop, for him and for the dog
+not: more than two things, or two things most people want at once
+motion: the seam runs on a spring to the side you did not choose and opens into that half's menu; dragged it follows one to one and falls to the nearest rest
+keys: Tab goes to each door, Enter opens it, Escape puts the seam back in the middle; on the seam the arrows move it
+picture: your own, one for each half, and one for each page behind it
+-->
+<style>
+.c-nav-two-doors{--b:92px;--g:18px;container-type:inline-size;position:relative;isolation:isolate;height:42rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:#000;color:#fff;font-family:var(--font-body)}
+.c-nav-two-doors .half{position:absolute;inset:0;overflow:hidden}
+.c-nav-two-doors .half .pic{position:absolute;inset:0;transform:translate(var(--ox,0px),var(--oy,0px))}.c-nav-two-doors .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.c-nav-two-doors .pic .on{opacity:1}.c-nav-two-doors .half::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.12),rgb(0 0 0/.18) 45%,rgb(0 0 0/.6));pointer-events:none}
+/* The door is the whole half; its word stands in the middle of what is left of it. */
+.c-nav-two-doors .door{position:absolute;z-index:1;border:0;padding:0;background:none;color:#fff;display:grid;place-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;font:var(--display-weight) clamp(5rem,19cqi,12.5rem)/.9 var(--font-display);letter-spacing:-.065em;font-stretch:var(--display-stretch)}
+.c-nav-two-doors .door span{display:block;width:max-content;transform:scale(var(--k,1));text-shadow:0 4px 50px rgb(0 0 0/.35)}.c-nav-two-doors .door:focus-visible{outline:none}.c-nav-two-doors .door:focus-visible span{outline:4px solid #fff;outline-offset:6px;border-radius:24px}
+.c-nav-two-doors .told{position:absolute;z-index:1;display:grid;gap:12px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.c-nav-two-doors .told.on{opacity:1;visibility:visible;transition:opacity .4s .22s,visibility .2s}
+.c-nav-two-doors :is(h2,.told p){margin:0}.c-nav-two-doors h2{max-width:12ch;font:var(--display-weight) clamp(2.5rem,7.6cqi,5rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-nav-two-doors .told p{max-width:27rem;font-weight:500;font-size:1.125rem;line-height:1.45}
+.c-nav-two-doors .seam{position:absolute;z-index:3;overflow:hidden;border-radius:46px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+.c-nav-two-doors .grip{position:absolute;display:grid;place-items:center;padding:0;border:0;border-radius:99px;background:rgb(255 255 255/.95);color:#000;box-shadow:inset 0 1px 0 #fff,0 12px 22px -10px rgb(0 0 0/.7);width:64px;height:64px;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}.c-nav-two-doors .grip:active{cursor:grabbing}.c-nav-two-doors .grip svg{width:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-nav-two-doors :is(.grip,.menu a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c-nav-two-doors .name{position:absolute;inset:34px 0 auto;margin:auto;writing-mode:vertical-rl;line-height:92px;font:var(--display-weight) 1.5rem/92px var(--font-display);letter-spacing:-.03em;white-space:nowrap}.c-nav-two-doors .name+.name{inset:auto 0 34px;font:600 1rem/92px var(--font-body);letter-spacing:-.01em}
+.c-nav-two-doors .menu{position:absolute;display:grid;gap:4px;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}.c-nav-two-doors .menu.on{opacity:1;visibility:visible;transition:opacity .3s .2s,visibility 0s}
+.c-nav-two-doors .menu a{display:grid;align-items:center;min-height:56px;padding:0 20px;border-radius:99px;color:#fff;text-decoration:none;font:var(--display-weight) 1.3125rem/1.1 var(--font-display);letter-spacing:-.03em;white-space:nowrap}.c-nav-two-doors .menu [aria-current]{background:rgb(255 255 255/.94);color:#000}
+@media (hover:hover){.c-nav-two-doors .menu a:not([aria-current]):hover{background:rgb(255 255 255/.16)}}
+@container (max-width:36rem){.c-nav-two-doors .name{writing-mode:horizontal-tb;inset:0 auto 0 26px;font-size:1.25rem;line-height:84px}.c-nav-two-doors .name+.name{inset:0 26px 0 auto;font-size:.9375rem;line-height:84px}.c-nav-two-doors.in .half::after{background:linear-gradient(rgb(0 0 0/.12),rgb(0 0 0/.66) 60%,rgb(0 0 0/.72))}.c-nav-two-doors .seam{border-radius:38px}.c-nav-two-doors .grip{width:56px;height:56px}.c-nav-two-doors .menu{grid-template-columns:repeat(3,1fr);gap:2px}.c-nav-two-doors .menu a{justify-items:center;text-align:center;padding:0 4px;min-height:52px;font-size:1.0625rem;white-space:normal}.c-nav-two-doors .grip svg{rotate:90deg}.c-nav-two-doors .door{font-size:31cqi}}
+@media (forced-colors:active){.c-nav-two-doors .menu [aria-current]{background:Highlight;color:HighlightText}}
+@media (prefers-reduced-motion:reduce){.c-nav-two-doors :is(.pic img,.told,.menu){transition:none!important}}
+</style>
+<div class="c-nav-two-doors">
+  <div class="half h1"><div class="pic"></div></div><div class="half h2"><div class="pic"></div></div>
+  <button class="door w1" type="button" aria-expanded="false"><span>Stay</span></button><button class="door w2" type="button" aria-expanded="false"><span>Eat</span></button>
+  <div class="told"><h2></h2><p></p></div>
+  <nav class="seam" aria-label="Main">
+    <span class="name">Ferry End</span><span class="name">Open all winter</span>
+    <div class="menu m1"></div><div class="menu m2"></div>
+    <button class="grip" type="button" role="slider" aria-label="The seam" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></button>
+  </nav>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</div>
+<script type="module">
+const DOORS = [
+  [['Rooms', 'pictures/room-3.webp', 'Six rooms, all wood', 'Lamps you can read by and a door that shuts like a car. From €118, with breakfast.'], ['The attic', 'pictures/room-1.webp', 'One bed, two windows', 'For one person who wants to be left alone. €84, up forty-one stairs.'], ['A month', 'pictures/room-2.webp', 'Bring the good chair', 'Or use ours. Thirty nights, laundry on Mondays, €1,650.']],
+  [['Supper', 'pictures/food-4.webp', 'Whatever came in today', 'Five things on the card, gone when they are gone. Six until ten, not on Mondays.'], ['Lunch', 'pictures/food-6.webp', 'Soup, bread, and that is it', 'Noon until three. €9.50, and the second bowl is on us.'], ['Coffee', 'pictures/food-1.webp', 'From seven, at the bar', 'You do not need to sleep here to sit here.']],
+];
+for (const s of document.querySelectorAll('.c-nav-two-doors')) {
+  const $ = (q) => s.querySelector(q), $$ = (q) => [...s.querySelectorAll(q)], seam = $('.seam'), grip = $('.grip'), halves = $$('.half'), doors = $$('.door'), menus = $$('.menu'), told = $('.told'), calm = matchMedia('(prefers-reduced-motion:reduce)'); const pick = [0, 0];
+  let at = 1, x = null, v = 0, raf = 0, last = 0, held = null, W = 0, H = 0, tall = false;
+  DOORS.forEach((d, k) => { halves[k].firstChild.innerHTML = d.map(([, p], i) => `<img src="${p}" alt="" class="${i ? '' : 'on'}">`).join(''); menus[k].innerHTML = d.map(([n]) => `<a href="#/${n.toLowerCase().replace(' ', '-')}">${n}</a>`).join(''); });
+  /* at: 0 the left (or upper) half is shut and the seam lies there, 1 the middle, 2 the other side. Everything is laid out from one number, the middle of the seam. */
+  const L = () => (tall ? H : W), size = () => (tall ? [84, 148] : [92, 236]), rest = (n) => { const [, big] = size(), side = tall ? 88 : Math.min(150, W * .16); return n === 1 ? L() / 2 : n === 0 ? side + big / 2 : L() - side - big / 2; };
+  const put = (e, a, b, c, d) => { Object.assign(e.style, tall ? { top: `${a}px`, height: `${b}px`, left: `${c}px`, width: `${d}px` } : { left: `${a}px`, width: `${b}px`, top: `${c}px`, height: `${d}px` }); };
+  const draw = () => {
+    const l = L(), across = tall ? W : H, far = Math.min(1, Math.abs(x - l / 2) / Math.abs(rest(2) - l / 2)), [thin, big] = size(), b = thin + (big - thin) * far ** 1.5, g = tall ? 12 : 18, o = tall ? '--oy' : '--ox', c = `${x}px`;
+    halves[0].style.clipPath = tall ? `inset(0 0 ${l - x}px)` : `inset(0 ${l - x}px 0 0)`; halves[1].style.clipPath = tall ? `inset(${c} 0 0)` : `inset(0 0 0 ${c})`; halves[0].style.setProperty(o, `${(x - l) / 2}px`); halves[1].style.setProperty(o, `${x / 2}px`);
+    put(seam, x - b / 2, b, g, across - g * 2); const spans = [[0, x - b / 2], [x + b / 2, l - x - b / 2]]; doors.forEach((d, k) => { const [a, w] = spans[k]; put(d, a, Math.max(0, w), 0, across); const word = d.firstElementChild, room = Math.min(1, tall ? w / (word.offsetHeight * 1.9) : w * .72 / word.offsetWidth), big = w > l / 2; d.style.setProperty('--k', room.toFixed(3)); d.style.opacity = big ? Math.max(0, 1 - far * 2.4) : 1; }); for (const e of s.querySelectorAll('.name')) e.style.opacity = Math.max(0, 1 - far * 3);
+    const m = tall ? { left: `${(across - g * 2) / 2 - 28}px`, top: `${b - 70 - (b - 84) * .04}px` } : { left: `${b / 2 - 32}px`, top: `${(across - g * 2) / 2 - 32 + ((across - g * 2) / 2 - 46) * far}px` }; Object.assign(grip.style, m);
+    for (const e of menus) Object.assign(e.style, tall ? { left: '10px', right: '10px', top: '12px' } : { left: '14px', right: '14px', top: '16px' });
+    const [a, w] = spans[at === 0 ? 1 : 0]; if (at !== 1) Object.assign(told.style, tall ? { left: '22px', right: '22px', top: `${at === 0 ? H - 250 : rest(2) - big / 2 - 210}px`, bottom: '' } : { left: `${at === 0 ? rest(0) + big / 2 + 40 : 40}px`, right: '', top: '', bottom: '42px', width: `${w - 72}px` });
+  };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; const to = held ? held.to : rest(at), [k, c] = held ? [900, 55] : [130, 19]; for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((to - x) * k - v * c) * h; x += v * h; } const still = Math.abs(to - x) < .2 && Math.abs(v) < 3; if (still) { x = to; v = 0; } draw(); raf = still || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const wake = () => { if (calm.matches) { x = held ? held.to : rest(at); v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const page = (k, i) => { pick[k] = i; const [n, , h, t] = DOORS[k][i]; [...halves[k].firstChild.children].forEach((e, q) => e.classList.toggle('on', q === i)); [...menus[k].children].forEach((e, q) => (q === i ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'))); $('h2').textContent = h; $('.told p').textContent = t; $('[role=status]').textContent = `${n}. ${h}`; };
+  const go = (n) => { at = n; const k = n === 2 ? 0 : 1; if (n !== 1) page(k, pick[k]); else $('[role=status]').textContent = 'Stay or eat'; told.classList.toggle('on', n !== 1); s.classList.toggle('in', n !== 1); menus.forEach((m, q) => m.classList.toggle('on', n !== 1 && q === k)); doors.forEach((d, q) => { d.setAttribute('aria-expanded', n !== 1 && q === k); d.inert = n !== 1 && q === k; }); grip.setAttribute('aria-valuenow', n); grip.setAttribute('aria-valuetext', ['Eat is open', 'Both doors', 'Stay is open'][n]); wake(); };
+  doors.forEach((d, k) => { d.onclick = () => { const key = d.matches(':focus-visible'); go(k ? 0 : 2); if (key) menus[k].querySelector('[aria-current]').focus({ preventScroll: true }); }; }); menus.forEach((m, k) => [...m.children].forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); page(k, i); }; }));
+  const pos = (e) => (tall ? e.clientY : e.clientX); let moved = 0;
+  grip.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); grip.focus({ preventScroll: true }); grip.setPointerCapture(e.pointerId); held = { by: x - pos(e), to: x, from: pos(e) }; moved = 0; });
+  grip.addEventListener('pointermove', (e) => { if (!held) return; moved = Math.max(moved, Math.abs(pos(e) - held.from)); if (moved < 4) return; held.to = Math.max(rest(0), Math.min(rest(2), pos(e) + held.by)); wake(); });
+  for (const n of ['pointerup', 'pointercancel']) grip.addEventListener(n, () => { if (!held) return; const p = held.to + v * .1; held = null; if (moved < 4) return go(at === 1 ? 2 : 1); go([0, 1, 2].reduce((a, b) => (Math.abs(rest(b) - p) < Math.abs(rest(a) - p) ? b : a))); });
+  grip.addEventListener('keydown', (e) => { const n = { ArrowLeft: at - 1, ArrowUp: at - 1, ArrowRight: at + 1, ArrowDown: at + 1, Home: 0, End: 2, Enter: at === 1 ? 2 : 1, ' ': at === 1 ? 2 : 1 }[e.key]; if (n === undefined) return; e.preventDefault(); go(Math.max(0, Math.min(2, n))); });
+  s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && at !== 1) { const k = at === 2 ? 0 : 1; go(1); doors[k].focus({ preventScroll: true }); } });
+  const fit = () => { W = s.clientWidth; H = s.clientHeight; tall = W <= 576; for (const e of [seam, ...doors]) e.removeAttribute('style'); if (!raf) x = rest(at); draw(); }; new ResizeObserver(fit).observe(s); fit();
+}
+</script>

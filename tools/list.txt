@@ -141,6 +141,20 @@ Chapters that fill with ink | outline, part read, read | *nav-chapters
 Path of switchers | search, tick, nothing found | *nav-crumbs
 Tray of drawing tools | hand, pen, note, shape, colour, zoom | *nav-tools
 Bar that is also the bag | shut, open with total, empty | *nav-bag
+Drop of water as the marker | runs, stretches, snaps, dragged | *nav-drop
+Four words that fill with pictures | words, then the bar | *nav-picture-words
+Slim bar that wipes the screen | the cut follows the hand | *nav-stage
+Type or say what you want | shut, results with preview, done | *nav-command
+Glass bar that takes the colour below | ink cut at the edge, thick, thin | *nav-tint
+Greeting that changes language | six languages, bar mirrored for Arabic | *nav-hello
+Two halves with the bar as seam | middle, stay open, eat open | *nav-two-doors
+Pages as tall columns | five, one open; rows on a phone | *nav-columns
+Pull back to see every page | in a page, all pages, travelling | *nav-overview
+Product bar that slides in | four glazes, chapters, in the bag | *nav-buy-bar
+Checkout that is the bar | bag, address, pay, done | *nav-steps
+Beads for either thumb | right, left, reordered by use | *nav-either-hand
+The week as the bar | today, other days, light and hours | *nav-week
+Line of words that swells | rest, under the hand, chosen | *nav-whisper
 ## E. Navbars for the phone | phonebar | Phone bars | Within reach of a thumb, and clear of the edge the phone keeps for itself. Five places at most.
 Tab bar | five places | *nav-thumb
 Glass tab bar | floats, shrinks on scroll | *nav-tabglass

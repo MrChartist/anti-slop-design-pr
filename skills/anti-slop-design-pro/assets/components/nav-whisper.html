@@ -1,0 +1,54 @@
+<!--
+id: nav-whisper
+title: One line of small words that swells under the hand
+use: a page that is one great picture: a camp, a film, a house, a painter, with four to six places
+not: a shop or a tool, or anywhere the menu has to be found in a hurry
+motion: the words grow and make room as the pointer comes near, tied to it one to one; on a phone the finger slides along them and letting go chooses
+keys: Tab goes along the words and each swells in its turn, Enter opens it
+picture: your own, wide and calm at its foot, one for each place
+-->
+<style>
+.c-nav-whisper{--i:oklch(from var(--accent) .27 .05 45);container-type:inline-size;position:relative;isolation:isolate;height:41rem;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);background:oklch(from var(--accent) .84 .04 50);color:var(--i);font-family:var(--font-body);transition:color .4s;user-select:none;-webkit-user-select:none}.c-nav-whisper.night{--i:#fff}
+.c-nav-whisper .view img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.c-nav-whisper .view .on{opacity:1}
+.c-nav-whisper .view::after{content:"";position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(#0000,oklch(from var(--accent) .87 .045 55/.9) 74%);transition:opacity .4s}.c-nav-whisper.night .view::after{opacity:0}.c-nav-whisper .view::before{content:"";position:absolute;inset:40% 0 0;z-index:-1;background:linear-gradient(#0000,rgb(0 0 0/.72));opacity:0;transition:opacity .4s}.c-nav-whisper.night .view::before{opacity:1}
+.c-nav-whisper .say{position:absolute;inset:auto 24px 142px;margin:0 auto;max-width:22ch;text-align:center;font:var(--display-weight) clamp(1.75rem,4.2cqi,2.75rem)/1.08 var(--font-display);letter-spacing:-.04em;font-stretch:var(--display-stretch);text-wrap:balance}
+/* The words are placed by the script; without it they are a plain line. */
+.c-nav-whisper nav{position:absolute;inset:auto 0 0;height:128px;display:flex;justify-content:center;gap:26px;touch-action:pan-y;cursor:pointer}
+.c-nav-whisper a{position:absolute;left:0;bottom:22px;display:block;color:inherit;text-decoration:none;white-space:nowrap;font:600 1.0625rem/1.2 var(--font-display);letter-spacing:-.025em;transform-origin:0 100%;-webkit-tap-highlight-color:transparent;will-change:transform}.c-nav-whisper a::before{content:"";position:absolute;inset:-14px -11px -12px}
+.c-nav-whisper a:focus-visible{outline:none}.c-nav-whisper a:focus-visible span{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+.c-nav-whisper a[aria-current]::after{content:"";position:absolute;left:50%;bottom:-5px;width:6px;height:6px;margin-left:-3px;border-radius:6px;scale:var(--q,1);background:currentColor}
+@container (max-width:36rem){.c-nav-whisper .say{bottom:128px}.c-nav-whisper a{font-size:1rem}.c-nav-whisper a::before{inset:-16px -8px -12px}}
+@media (prefers-reduced-motion:reduce){.c-nav-whisper,.c-nav-whisper .view img,.c-nav-whisper .view::after,.c-nav-whisper .view::before{transition:none}}
+</style>
+<div class="c-nav-whisper">
+  <div class="view"></div><p class="say"></p>
+  <nav aria-label="Main"></nav>
+  <span role="status" style="position:absolute;opacity:0;pointer-events:none"></span>
+</div>
+<script type="module">
+const PLACES = [['Walk', 'pictures/place-6.webp', 'A person walking up a dune under a pale sky', 'Up before the sun, back before it minds.', 0], ['Dunes', 'pictures/place-2.webp', 'Dunes with deep shadows and one small walker', 'They were somewhere else last week.', 1], ['Sleep', 'pictures/sky-4.webp', 'The Milky Way over bare trees', 'The tent has a roof you can roll away.', 1], ['Stone', 'pictures/place-22.webp', 'A red butte standing alone on a plain', 'An hour’s ride, and lunch in its shade.', 1], ['The road', 'pictures/place-27.webp', 'A straight road running into far mountains', 'Fill up in town. There is nothing after it.', 1]];
+for (const s of document.querySelectorAll('.c-nav-whisper')) {
+  const $ = (q) => s.querySelector(q), nav = $('nav'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0, seen = 0, W = 0, base = [], own = [], raf = 0, last = 0, px = 0, amp = 0, to = [0, 0], hand = false, moved = false, down = null;
+  $('.view').innerHTML = PLACES.map(([, p, a]) => `<img src="${p}" alt="${a}">`).join(''); nav.innerHTML = PLACES.map(([n]) => `<a href="#/${n.toLowerCase().replace(' ', '-')}" draggable="false"><span>${n}</span></a>`).join(''); const words = [...nav.children], grow = words.map(() => 1), want = (i) => (i === at ? (W < 576 ? 1.45 : 2.1) : 1), set = () => { words.forEach((_, i) => { grow[i] = want(i); }); };
+  /* Each word grows by how near the hand is to where it stands at rest; then the line is laid out again and held so that the word under the hand stays under it. */
+  const place = () => { for (const [i, v] of grow.entries()) own[i].r = own[i].w * v; const sum = own.reduce((a, b) => a + b.r, 0), g = Math.min(W < 576 ? 30 : 46, (W - 28 - sum) / Math.max(1, own.length - 1)); let x = (W - sum - g * (own.length - 1)) / 2; base = own.map((b) => { const o = { w: b.r, m: x + b.r / 2 }; x += b.r + g; return o; }); base.gap = g; };
+  const draw = () => {
+    place();   const phone = W < 576, big = (phone ? 1.5 : 2.6) * amp, reach = phone ? 62 : 128, k = base.map((b, i) => 1 + big / grow[i] ** .8 * Math.exp(-(((px - b.m) / reach) ** 2))), gap = (i) => base.gap * (1 + (k[i] + (k[i + 1] ?? 1) - 2) * .34); let x = 0; const from = base.map((b, i) => { const a = x; x += b.w * k[i] + gap(i); return a; });
+    let held = 0; base.forEach((b, i) => { const l = b.m - b.w / 2 - base.gap / 2, r = b.m + b.w / 2 + base.gap / 2; if (px >= l || !i) held = from[i] - base.gap / 2 + (px - l) / (r - l) * (b.w * k[i] + base.gap); }); const room = x - gap(base.length - 1), rest = (W - room) / 2, free = px - held, at0 = rest + (free - rest) * Math.min(1, amp * 1.1), shift = room > W - 24 ? at0 : Math.max(12, Math.min(W - 12 - room, at0));
+    words.forEach((a, i) => { a.style.transform = `translateX(${(from[i] + shift).toFixed(2)}px) scale(${(k[i] * grow[i]).toFixed(3)})`; a.style.setProperty('--q', 1 / (k[i] * grow[i])); });
+  };
+  const tick = (now) => { let dt = Math.min(.2, (now - last) / 1000); last = now; for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); grow.forEach((v, i) => { grow[i] += (want(i) - v) * Math.min(1, h * 11); }); px += (to[0] - px) * Math.min(1, h * (hand ? 26 : 11)); amp += (to[1] - amp) * Math.min(1, h * 12); } const still = Math.abs(to[0] - px) < .1 && Math.abs(to[1] - amp) < .002 && grow.every((v, i) => Math.abs(want(i) - v) < .004); if (still) { [px, amp] = to; set(); } draw(); raf = still || !s.isConnected ? 0 : requestAnimationFrame(tick); };
+  const lean = (x, a) => { to = [x, a]; if (calm.matches) { [px, amp] = to; set(); draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const near = (x) => base.reduce((m, b, i) => (Math.abs(b.m - x) - b.w / 2 < Math.abs(base[m].m - x) - base[m].w / 2 ? i : m), 0), tell = (i) => { if (i === seen && $('.say').textContent) return; seen = i; $('.say').textContent = PLACES[i][3]; if (!calm.matches) $('.say').animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'ease-out' }); };
+  const rest = () => { hand = false; tell(at); lean(px, 0); };
+  const go = (i) => { at = i; words.forEach((a, n) => { n === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); $('.view').children[n].classList.toggle('on', n === i); }); s.classList.toggle('night', !!PLACES[i][4]); tell(i); };
+  const say = (i) => { $('[role=status]').textContent = `${PLACES[i][0]}. ${PLACES[i][3]}`; }, X = (e) => e.clientX - nav.getBoundingClientRect().left;
+  nav.addEventListener('pointerdown', (e) => { if (e.button) return; moved = false; down = e.clientX; if (e.pointerType !== 'mouse') { nav.setPointerCapture(e.pointerId); hand = true; const x = X(e); tell(near(x)); lean(x, 1); } });
+  nav.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && down === null) return; if (down !== null && Math.abs(e.clientX - down) > 5) moved = true; hand = true; const x = X(e); tell(near(x)); lean(x, 1); });
+  nav.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); }); nav.addEventListener('pointercancel', () => { down = null; rest(); });
+  nav.addEventListener('pointerup', (e) => { if (down === null) return; down = null; const i = near(X(e)); go(i); say(i); if (e.pointerType !== 'mouse') rest(); });
+  words.forEach((a, i) => { a.onclick = (e) => { e.preventDefault(); if (!e.detail) { go(i); say(i); } }; a.onfocus = () => { if (a.matches(':focus-visible')) { tell(i); lean(base[i].m, 1); } }; a.onblur = () => { if (!hand) rest(); }; });
+  const fit = () => { W = nav.clientWidth; own = words.map((a) => ({ w: a.offsetWidth })); if (!raf) { set(); amp = 0; to = [px, 0]; draw(); } };
+  fit(); go(0); new ResizeObserver(fit).observe(s); document.fonts?.ready.then(fit);
+}
+</script>
