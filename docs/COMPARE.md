@@ -49,9 +49,9 @@ Ours lost the landing page to frontend-design, narrowly, and was first on the ot
 | Kit | What it has that we lacked | Now |
 |---|---|---|
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 194 kinds of product, each with a style and colours | We list 330 trades with real sites to study in each. Every address was tried; the ones that would not open for a machine say so. We do not hand out a style for a trade: that is how a trade comes to look the same |
-| | Guidance for 23 stacks | React, Vue, Svelte, React Native and Flutter in `references/frameworks.md`. **They cover more** |
+| | Guidance for 23 stacks | React, Next, Vue, Svelte, Astro, Angular, Solid, server templates, WordPress, React Native, Flutter and Compose in `references/frameworks.md`, SwiftUI in `references/apple.md`. **They still name a few more** |
 | | A table of which chart for which data | `references/charts.md` |
-| | A readme in 13 languages | **Still behind** |
+| | A readme in 13 languages | A start page in eight, and the whole guide in English. **They have more** |
 | [Impeccable](https://github.com/pbakaus/impeccable) | Findings as SARIF and as notes on the changed line | `lint --as sarif`, `--as github`, `--since main` |
 | | A check after each edit in seven tools | Claude Code and Codex. **Still behind** |
 | | Picking a part in the running app and trying versions of it | **Not here** |

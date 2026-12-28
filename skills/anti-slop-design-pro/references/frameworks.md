@@ -1,4 +1,4 @@
-# In React, Vue, Svelte, Next, React Native, Flutter
+# In React, Vue, Svelte, Angular, server templates, React Native, Flutter, Compose
 
 The parts and tokens here are plain HTML, CSS and JavaScript, so they can go anywhere. Port the behaviour, in the project's own habits: read a neighbouring component first and match how it names, styles and tests. If the project has its own dialog, menu or select, keep theirs and take only the look.
 
@@ -36,6 +36,19 @@ The parts and tokens here are plain HTML, CSS and JavaScript, so they can go any
 - Svelte: `use:` actions or attachments carry the part's script almost unchanged, and give you the place to stop it. `transition:` respects nothing by itself: check `prefers-reduced-motion`.
 - Astro: the part drops in as it is. Its script runs once; after a view transition listen for `astro:page-load`.
 
+## Angular, Solid, Lit
+
+- Angular: styles are scoped already, so drop the `.c-x` prefix but keep it on `@keyframes`. Start the part's script in `afterNextRender`, stop it with `DestroyRef`. Frame-by-frame work runs outside change detection.
+- Solid: the component runs once, so the part's script ports nearly line for line into `onMount`, with `onCleanup` for the rest.
+- Lit and other custom elements: tokens reach through the shadow root, page styles do not. `aria-controls` and `for` cannot point across it: keep both ends inside.
+
+## Pages drawn on a server: Rails, Laravel, Django, Phoenix, WordPress
+
+- The part goes in as a partial: markup in the template, its style and script once per page however often it appears.
+- With Turbo, Livewire, HTMX or LiveView the page is replaced without loading again. Start the part when its piece arrives (`turbo:load`, `htmx:load`, a hook's `mounted`) and stop it when it goes, or every visit adds another clock.
+- A form has to work as a plain form first: the server answers with the page, the mistakes beside their fields and what was typed still there. The part's script then makes that quicker.
+- WordPress: colours, sizes and fonts go in `theme.json`, so the person editing gets the same choices. Style the blocks they will really use, long titles and missing pictures included.
+
 ## React Native and Expo
 
 There is no CSS. Bring the numbers: colours, sizes, radii, springs.
@@ -53,6 +66,12 @@ There is no CSS. Bring the numbers: colours, sizes, radii, springs.
 - `AnimatedContainer` and friends for small changes, a controller with a `SpringSimulation` for anything a finger throws. `MediaQuery.disableAnimationsOf(context)`.
 - `BackdropFilter` inside `ClipRRect`, few and small. `Semantics` labels on anything drawn by hand.
 - `SafeArea`, `TextScaler` respected, 48dp targets.
+
+## Jetpack Compose
+
+- Your own `ColorScheme`, `Typography` and `Shapes` in `MaterialTheme`. Decide about dynamic colour on purpose: the phone's wallpaper then picks the brand's colour.
+- `animate*AsState` with `spring()`; read moving values in `graphicsLayer {}` or `drawBehind {}`, so only the drawing repeats and not the whole tree.
+- `sp` for all text, 48dp targets, `contentDescription` on pictures that say something and `null` on those that do not. `WindowInsets` on every edge, and the predictive back gesture tried.
 
 ## Then check it as people get it
 

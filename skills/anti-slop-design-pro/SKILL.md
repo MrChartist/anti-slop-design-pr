@@ -111,7 +111,7 @@ If the person is there and the stakes are high, draw the choices (`--board board
 - **The picture is the idea.** Real photograph, real product, real data, or a drawing of the specific thing. No photograph? `antislop pictures` finds real ones that are free to use: look at twenty, choose with your eyes, `take` one, `cut` it out so words can pass behind. Real before drawn, always; no gradient, blob or drawn scene in place of a thing that exists. For software, show what it makes, large, with believable content. Label examples as examples.
 - **Form follows content.** A price list is a list, a comparison is a table, a place is a map. Result before process, thing before price.
 - **Invent the picture, not the control.** Choosing a day, paying, sorting, reading a table: the form people already know, with labels readable. `antislop component` lists working navbars, buttons, forms, tables, sheets and more with states, keyboard and motion done, in your tokens. Keep the behaviour, change the sample content, and fit them to your page rather than your page to them.
-- **Tokens.** `direct … --css <n>` prints them; `antislop tokens tailwind|shadcn|dtcg tokens.css` says the same to other tools. No loose colours, sizes or spaces. React, Vue, Svelte, React Native, Flutter: `references/frameworks.md`.
+- **Tokens.** `direct … --css <n>` prints them; `antislop tokens tailwind|shadcn|dtcg tokens.css` says the same to other tools. No loose colours, sizes or spaces. React, Vue, Svelte, Angular, Rails, WordPress, React Native, Flutter, Compose: `references/frameworks.md`.
 - **Words are material.** Read `references/copy.md` before writing a headline.
 - **Motion is an answer**: did it hear me, where did this come from, what changed. Otherwise leave it still. `references/motion.md`.
 - **Compose the phone separately**, and build every state people will meet: hover, focus, pressed, loading, empty, error, long text, one item, a thousand.
@@ -196,7 +196,7 @@ What you chose and the one reason, what the checkup tried and what it showed (pa
 - `references/copy.md` headlines, buttons, proof, what gives generated copy away
 - `references/product.md` apps, forms, tables, dashboards, AI and agent interfaces
 - `references/charts.md` which form for which question, how to draw it, when people touch it
-- `references/frameworks.md` the parts and tokens in React, Next, Vue, Svelte, Astro, React Native, Flutter
+- `references/frameworks.md` the parts and tokens in React, Next, Vue, Svelte, Astro, Angular, Solid, server templates, WordPress, React Native, Flutter, Compose
 - `references/apple.md` iOS, macOS, SwiftUI (`lint` reads `.swift`). Working SwiftUI for 106 native parts is in the repository under `ios/Apps/Parts`: look there before drawing one from nothing
 - `references/houses.md` nine company systems and their lazy copies
 - `references/critique.md` judging a page that already passes

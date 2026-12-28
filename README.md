@@ -1,5 +1,7 @@
 # On Purpose
 
+[हिन्दी](docs/readme/hi.md) · [Español](docs/readme/es.md) · [Português](docs/readme/pt-BR.md) · [Français](docs/readme/fr.md) · [Deutsch](docs/readme/de.md) · [简体中文](docs/readme/zh-CN.md) · [日本語](docs/readme/ja.md)
+
 **Was this chosen, or did it just happen?** That is the question behind every page here, and the only cure for work that looks generated.
 
 *Formerly Anti-slop design pro. Commands, the plugin and the repository keep the old name, so nothing you installed breaks.*

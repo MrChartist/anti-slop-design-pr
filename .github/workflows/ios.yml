@@ -12,10 +12,12 @@ jobs:
     outputs: { loads: '${{ steps.a.outputs.loads }}' }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 2 }
+        with: { fetch-depth: 60 }
       - id: a
         run: |
-          C=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+          # back to the last commit that was looked at: those marked [skip ci] were not
+          B=HEAD~1; while git log -1 --format=%s $B 2>/dev/null | grep -qF '[skip ci]'; do B=$B~1; done
+          C=$(git diff --name-only $B HEAD 2>/dev/null || true)
           if [ "${{ github.event_name }}" = workflow_dispatch ] || echo "$C" | grep -qE '^ios/(Kit/|shoot.sh)|^\.github'; then A=$(ls ios/Apps); else A=$(echo "$C" | sed -n 's#^ios/\(Apps\|Shared\|Widgets\)/\([^/]*\)/.*#\2#p' | sort -u); fi
           echo "loads=$(echo "$A" | python3 tools/ios-share.py ${{ github.ref == 'refs/heads/ios-check' && 4 || 8 }})" >> "$GITHUB_OUTPUT"
   pictures:

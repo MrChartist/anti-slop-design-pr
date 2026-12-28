@@ -1,0 +1,48 @@
+# On Purpose
+
+[English](../../README.md) · [हिन्दी](hi.md) · [Español](es.md) · [Português](pt-BR.md) · [Français](fr.md) · [Deutsch](de.md) · [简体中文](zh-CN.md) · [日本語](ja.md)
+
+**Wurde das gewählt, oder ist es einfach passiert?**
+
+Das ist die Frage hinter jeder Seite. Von KI Gemachtes sieht gleich aus, weil niemand entschieden hat. On Purpose gibt deinem Coding-Agenten eine Richtung, 1.006 funktionierende Teile und eine Prüfung. Als Skill, MCP-Server, Connector oder Baukasten im eigenen Projekt.
+
+![On Purpose](../img/parts.webp)
+
+## So entsteht damit eine Website
+
+1. **Es fragt dich zuerst.** Welche Art Website, welche Branche, wer kommt, und welche Looks du magst.
+2. **Es zeigt, von wem man lernt.** 330 Branchen, jede mit ihren maßgeblichen Websites, weltweit und aus Indien.
+3. **Es gestaltet aus deinen Antworten**, nie mit dem, was du nicht leiden kannst.
+4. **Es prüft die fertige Website.** Jede Seite und jedes Bauteil, am Computer und am Telefon.
+
+## Ausprobieren
+
+```bash
+npx github:MrChartist/anti-slop-design-pr ask --out ask.html
+```
+
+```bash
+npx github:MrChartist/anti-slop-design-pr sites "charting platform"
+```
+
+```bash
+npx github:MrChartist/anti-slop-design-pr checkup http://localhost:3000
+```
+
+## Installieren
+
+```bash
+claude plugin marketplace add MrChartist/anti-slop-design-pr
+```
+
+```bash
+claude plugin install anti-slop-design-pro@anti-slop
+```
+
+```bash
+npx skills add MrChartist/anti-slop-design-pr
+```
+
+[Die ganze Dokumentation, auf Englisch](../../README.md)
+
+*Von einer KI übersetzt. Korrekturen sind willkommen.*
