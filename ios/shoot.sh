@@ -41,6 +41,7 @@ xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" >/dev/null; echo "phone rea
 look() { local a=0 b; sleep 3; for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do xcrun simctl io "$U" screenshot --type=png "$1" </dev/null >/dev/null 2>&1; b=$(stat -f %z "$1" 2>/dev/null || echo 0); [ "$b" -gt 90000 ] && [ $((b*100)) -gt $((a*95)) ] && [ $((b*100)) -lt $((a*105)) ] && break; a=$b; sleep 1.5; done; [ "$b" -gt 90000 ] || echo "PALE $(basename "$1") $b"; }
 for X in $UNITS; do A=${X%%:*}; PART=1/1; [[ $X == *:* ]] && PART=${X#*:}; [ -e "$SAID/$A.bad" ] && continue; ID=$(defaults read "$B/$A.app/Info" CFBundleIdentifier); xcrun simctl install "$U" "$B/$A.app" || { echo "NOT INSTALLED $A"; BAD=1; continue; }
   NOW=$(python3 -c "import json;print(json.load(open('Apps/$A/app.json')).get('now','2026-12-28T09:41:00Z'))"); xcrun simctl status_bar "$U" override --time "$(echo "${NOW:11:5}" | sed 's/^0//')"
+  xcrun simctl launch "$U" "$ID" </dev/null >/dev/null; sleep 8 # the first start of an app is slow, and the first picture would show the home screen
   python3 -c "
 import json
 s=json.load(open('Apps/$A/app.json')).get('shots',['start']);i,n=map(int,'$PART'.split('/'));print('\n'.join(s[len(s)*(i-1)//n:len(s)*i//n]))" | while read -r S; do # id[:dark][:big][:away], away: another app is opened on top, to see the Dynamic Island
