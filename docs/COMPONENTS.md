@@ -1,6 +1,6 @@
 # Every part of a website or an app
 
-**687 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
+**705 parts in 31 groups.** All of them work and wear the same finish. Each has a number, so "do B5" is enough.
 
 The new finish: glass over real pictures, soft touch, one light, big smooth corners, quiet type. `antislop component <id>` prints a part that is made; all of them, working, are in `docs/guide.html`. The lines are in `tools/list.txt`.
 
@@ -513,6 +513,16 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | O14 | Water and reflection |  | finished | `ground-water` |
 | O15 | Film loop |  | finished | `ground-loop` |
 | O16 | Light that follows the pointer |  | finished | `ground-near` |
+| O17 | Rock pool with running light | moving; touch sends a ring; pause button | finished | `ground-tidepool` |
+| O18 | Late sun through a blind | hour slider; rod turns the slats | finished | `ground-venetian` |
+| O19 | Wheat field cut for words | wind; parts under the hand; pause button | finished | `ground-wheat` |
+| O20 | Marbled paper with a comb | comb, new ink, keep the sheet | finished | `ground-marble-ink` |
+| O21 | Rain on a night window | misted, wiped clear; pause button | finished | `ground-rain-pane` |
+| O22 | Paper theatre with four seasons | spring, summer, autumn, winter; pause button | finished | `ground-paper-stage` |
+| O23 | Terrazzo floor without an end | walk over it, numbered floors | finished | `ground-terrazzo` |
+| O24 | White cliffs cut from card | light by the hour, path on or off | finished | `ground-chalk-cliffs` |
+| O25 | Velvet curtain on a cord | drawn to any height; pause button | finished | `ground-drapery` |
+| O26 | Tiled wall that turns | moons, waves, leaves, or by hand | finished | `ground-tiles-turn` |
 
 ## P. Fillers
 
@@ -531,6 +541,14 @@ The new finish: glass over real pictures, soft touch, one light, big smooth corn
 | P11 | Picture placeholder | when there is no picture yet | finished | `fill-picture` |
 | P12 | Face placeholder | initials, shape | finished | `fill-face` |
 | P13 | Divider and ornament |  | finished | `fill-rule` |
+| P14 | Dough rising in a bowl | rising, resting, nothing moving, risen | finished | `wait-dough` |
+| P15 | Photograph coming up in red light | coming up, taken out, complete, white light | finished | `wait-print-tray` |
+| P16 | Scarf knitted row by row | running, put down, dropped stitch, done | finished | `wait-knit` |
+| P17 | Sand glass you turn again | asking, nobody answered, answer, taken | finished | `wait-sand-timer` |
+| P18 | Nest with one blank egg | empty, first egg coloured, more eggs, unknown bird | finished | `empty-nest` |
+| P19 | Coat hooks with name plates | none, some, all taken | finished | `empty-hooks` |
+| P20 | Fishing net pulled up empty | empty, caught after dropping a filter | finished | `empty-search-net` |
+| P21 | Moving boxes with room labels | ready, coming on a date, write to me | finished | `wait-moving-house` |
 
 ## Q. Filters and search
 

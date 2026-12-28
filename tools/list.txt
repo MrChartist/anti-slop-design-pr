@@ -447,6 +447,16 @@ Letters | | *ground-letters
 Water and reflection | | *ground-water
 Film loop | | *ground-loop
 Light that follows the pointer | | *ground-near
+Rock pool with running light | moving; touch sends a ring; pause button | *ground-tidepool
+Late sun through a blind | hour slider; rod turns the slats | *ground-venetian
+Wheat field cut for words | wind; parts under the hand; pause button | *ground-wheat
+Marbled paper with a comb | comb, new ink, keep the sheet | *ground-marble-ink
+Rain on a night window | misted, wiped clear; pause button | *ground-rain-pane
+Paper theatre with four seasons | spring, summer, autumn, winter; pause button | *ground-paper-stage
+Terrazzo floor without an end | walk over it, numbered floors | *ground-terrazzo
+White cliffs cut from card | light by the hour, path on or off | *ground-chalk-cliffs
+Velvet curtain on a cord | drawn to any height; pause button | *ground-drapery
+Tiled wall that turns | moons, waves, leaves, or by hand | *ground-tiles-turn
 ## P. Fillers | waiting | Fillers | Nobody minds waiting as much as not knowing. Show the thing that is coming, say how long in round numbers, and offer the next step when it goes wrong.
 Loading placeholder | text, picture, card, table | *loading
 Picture that is nearly there | | *wait-picture
@@ -461,6 +471,14 @@ Pull to refresh | | *wait-pull
 Picture placeholder | when there is no picture yet | *fill-picture
 Face placeholder | initials, shape | *fill-face
 Divider and ornament | | *fill-rule
+Dough rising in a bowl | rising, resting, nothing moving, risen | *wait-dough
+Photograph coming up in red light | coming up, taken out, complete, white light | *wait-print-tray
+Scarf knitted row by row | running, put down, dropped stitch, done | *wait-knit
+Sand glass you turn again | asking, nobody answered, answer, taken | *wait-sand-timer
+Nest with one blank egg | empty, first egg coloured, more eggs, unknown bird | *empty-nest
+Coat hooks with name plates | none, some, all taken | *empty-hooks
+Fishing net pulled up empty | empty, caught after dropping a filter | *empty-search-net
+Moving boxes with room labels | ready, coming on a date, write to me | *wait-moving-house
 ## Q. Filters and search | filters | Filters | A filter is a question. Ask it in words people use, say how many are behind each answer, and never leave them with nothing and no way back.
 Search box | small, large, with voice | *find-box
 Search answers as you type | | *find-live
