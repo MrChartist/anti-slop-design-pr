@@ -35,7 +35,7 @@ keys: type to narrow, arrows, Page Up and Page Down to move, Enter or Tab to tak
 .c-one li.was span::after{content:" (chosen)";font-weight:400}
 .c-one .got{grid-row:1;grid-column:1;align-self:start;margin:clamp(16px,4cqi,40px) clamp(18px,4.4cqi,44px);display:grid;gap:.5rem;justify-self:start;max-width:calc(100% - 2*clamp(14px,4cqi,32px));box-sizing:border-box}
 .c-one .got b{margin-left:-.055em;font:var(--display-weight) clamp(5rem,21cqi,12rem)/.84 var(--font-display);font-stretch:var(--display-stretch);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums}
-.c-one .got span{font-size:var(--text-3);line-height:1.4;font-weight:550;max-width:24ch;text-wrap:balance}
+.c-one .got span{position:relative;isolation:isolate;justify-self:start;font-size:var(--text-3);line-height:1.4;font-weight:550;max-width:24ch;text-wrap:balance}.c-one .got span::before{content:"";position:absolute;z-index:-1;inset:-1.2em -3em;background:radial-gradient(closest-side,rgb(18 8 30/.6),rgb(18 8 30/.46) 60%,#0000);pointer-events:none}
 .c-one .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .c-one input[type=hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.c-one :is([popover],.side svg,>img){transition:none}}

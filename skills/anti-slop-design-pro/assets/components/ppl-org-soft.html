@@ -65,6 +65,9 @@ for (const s of document.querySelectorAll('.c-ppl-org-soft')) {
   let from, moved = false; el.forEach((b, i) => { b.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY, P[i].x, P[i].y]; moved = false; b.setPointerCapture(e.pointerId); }); b.addEventListener('pointermove', (e) => { if (!b.hasPointerCapture(e.pointerId)) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (!moved && Math.hypot(dx, dy) < 6) return; moved = true; grab = P[i]; grab.x = from[2] + dx; grab.y = from[3] + dy; grab.vx = grab.vy = 0; go(); }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => { grab = null; go(); }); b.onclick = (e) => { if (moved && e.detail) { moved = false; return; } pick(i); }; });
   s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hub >= 0) pick(hub); });
   const show = (l) => { round.ariaPressed = String(!l); list.ariaPressed = String(l); st.hidden = l; say.hidden = l; li.hidden = !l; }; round.onclick = () => show(false); list.onclick = () => show(true);
+  /* A heading that runs past its two lines (long words, another language) pushes the discs and the list down, so it never lies on them. */
+  const top = s.querySelector('.top'), h = s.querySelector('h2'), sw = round.parentElement;
+  new ResizeObserver(() => { const tall = h.offsetHeight - parseFloat(getComputedStyle(h).lineHeight) * 2 - 4, wide = sw.offsetHeight - 68, more = Math.ceil(getComputedStyle(top).flexDirection === 'column' ? Math.max(0, tall) + Math.max(0, wide) : Math.max(0, tall, wide)); st.style.marginTop = li.style.marginTop = more ? `${more}px` : ''; }).observe(top);
   new ResizeObserver(() => { if (!st.clientWidth) return; const first = !W; W = st.clientWidth; H = st.clientHeight; want(); if (first) { P.forEach((p) => { p.x = p.tx; p.y = p.ty; p.r = p.tr; }); for (let i = 0; i < 260; i++) step(.008); draw(); } go(); }).observe(st); hub = 0; pick(0);
 }
 </script>

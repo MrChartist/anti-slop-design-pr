@@ -15,6 +15,7 @@ picture: one for each card; for words on it, one that is quiet at the bottom
 .c-card-picture h3{margin:0;font:var(--display-weight) clamp(1.75rem,3.1cqi,2.75rem)/1.02 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}.c-card-picture p{margin:0;font-weight:500;font-size:clamp(1.0625rem,1.6cqi,1.3rem);line-height:1.45;text-wrap:balance}
 .c-card-picture a.all{color:inherit;text-decoration:none}.c-card-picture a.all::after{content:"";position:absolute;inset:0;border-radius:var(--r-l);corner-shape:var(--corner)}.c-card-picture a.all:focus-visible{outline:0}.c-card-picture a.all:focus-visible::after{outline:3px solid var(--ink);outline-offset:4px}
 @media (hover:hover){.c-card-picture li:hover .pic img{scale:1.04}}
+.c-card-picture li{grid-template-columns:minmax(0,1fr)}.c-card-picture .w{min-width:0}.c-card-picture h3{min-width:0;overflow-wrap:anywhere}
 /* on */
 .c-card-picture .on{color:#fff}.c-card-picture .on>*{grid-area:1/1}.c-card-picture .on .w{z-index:1;align-self:end;display:grid;gap:6px;padding:26px;text-shadow:0 1px 18px rgb(0 0 0/.5)}.c-card-picture .on .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 44%,rgb(0 0 0/.68))}
 /* under */

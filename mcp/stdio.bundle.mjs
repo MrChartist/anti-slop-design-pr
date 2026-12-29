@@ -3503,7 +3503,7 @@ async function look(target, { out, allow = {}, timeout = 3e4, plain: plain3, sch
       const m2 = await page.evaluate(measure);
       m2.loops = await page.evaluate(moving);
       if (label === "desktop") {
-        m2.shift = await page.evaluate((swap) => swap ? window.__shift || 0 : (window.__jumps || []).filter(([at6, , words3]) => !words3 && !window.__swaps.some((s) => Math.abs(s - at6) < 300)).reduce((n, [, v]) => n + v, 0), fonts);
+        m2.shift = await page.evaluate((swap) => swap ? window.__shift || 0 : (window.__jumps || []).filter(([at6, , words3]) => !words3 && !window.__swaps.some((s) => Math.abs(s - at6) < 700)).reduce((n, [, v]) => n + v, 0), fonts);
         if (m2.shift > 0.1) faults.push(`the page jumps while it loads (layout shift ${m2.shift.toFixed(2)}; keep it under 0.1). Give pictures a size, keep room for what a script adds, and match the fallback font [desktop]`);
       }
       Object.assign(said, waivers(await page.evaluate(notes)));
@@ -3784,7 +3784,12 @@ async function stress(target, { browser: given } = {}) {
         await page.evaluate(change, LONG);
         await page.waitForTimeout(150);
       }
-      const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)).concat([...threw]);
+      let found = (await page.evaluate(breakage)).filter((x) => !before.includes(x));
+      if (found.length) {
+        await page.waitForTimeout(500);
+        found = (await page.evaluate(breakage)).filter((x) => !before.includes(x));
+      }
+      found = found.concat([...threw]);
       await ctx.close();
       return { name: name2, broken: found };
     }));

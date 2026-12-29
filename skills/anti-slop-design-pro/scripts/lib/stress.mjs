@@ -74,7 +74,10 @@ export async function stress(target, { browser: given } = {}) {
       await page.goto(url, { waitUntil: 'load' }); await page.evaluate(() => document.fonts?.ready.then(() => 0)); await page.addStyleTag({ content: '*{content-visibility:visible!important}' }).catch(() => {}); await page.waitForTimeout(500);
       const before = change ? await page.evaluate(breakage) : [];
       if (change) { await page.evaluate(change, LONG); await page.waitForTimeout(150); }
-      const found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)).concat([...threw]); await ctx.close();
+      let found = (await page.evaluate(breakage)).filter((x) => !before.includes(x));
+      // Seen while the page was still moving to its new size? Only what is there at a second look counts.
+      if (found.length) { await page.waitForTimeout(500); found = (await page.evaluate(breakage)).filter((x) => !before.includes(x)); }
+      found = found.concat([...threw]); await ctx.close();
       return { name, broken: found };
     }));
   } finally { if (!given) await browser.close(); }

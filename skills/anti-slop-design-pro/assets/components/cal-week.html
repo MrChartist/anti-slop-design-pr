@@ -17,7 +17,7 @@ picture: work-2.webp
 .c-cal-week .go{display:flex;gap:8px}.c-cal-week button{min-width:44px;height:44px;padding:0 14px;display:grid;place-items:center;border:0;border-radius:min(var(--radius-control),99px);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:var(--glass-ink);font:inherit;font-weight:600;cursor:pointer;transition:scale .35s var(--spring)}.c-cal-week button:active{scale:.94}.c-cal-week button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .c-cal-week button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .c-cal-week .top,.c-cal-week .body{display:grid;grid-template-columns:3rem repeat(var(--n,7),minmax(0,1fr))}
-.c-cal-week .top{padding-bottom:12px;text-align:center;font-size:var(--text-1);font-weight:600;color:var(--muted)}.c-cal-week .top b{display:grid;place-items:center;width:38px;height:38px;margin:2px auto 0;border-radius:50%;font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-cal-week .top{padding-bottom:12px;text-align:center;font-size:var(--text-1);font-weight:600;color:var(--muted)}.c-cal-week .top b{display:grid;place-items:center;width:2.375rem;height:2.375rem;margin:2px auto 0;border-radius:50%;font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .c-cal-week .top [aria-current=date] b{background:var(--hot);color:var(--hot-ink);box-shadow:var(--hot-edge)}
 .c-cal-week .body{position:relative;height:calc(var(--h)*12 + 16px);padding-top:8px}
 .c-cal-week .hours span{display:block;height:var(--h);translate:0 -.7em;font-size:.8125rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -25,7 +25,7 @@ picture: work-2.webp
 .c-cal-week .col.today{background-color:color-mix(in oklab,var(--accent) 6%,#0000);border-radius:14px}
 .c-cal-week .ev{position:absolute;z-index:1;box-sizing:border-box;left:calc(var(--l)*100% + 2px);width:calc(var(--w)*100% - 4px);top:calc(var(--s)*var(--h)/60 + 1px);height:calc(var(--d)*var(--h)/60 - 2px);overflow:hidden;padding:6px 6px 6px 12px;border-radius:14px;corner-shape:var(--corner);background:linear-gradient(color-mix(in oklab,var(--k) 14%,var(--surface)),color-mix(in oklab,var(--k) 26%,var(--surface)));box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 .5px color-mix(in oklab,var(--k) 40%,#0000),0 6px 12px -8px rgb(0 0 0/.35);font-size:.9375rem;line-height:1.25;font-weight:600;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s,scale .35s var(--spring)}
 .c-cal-week .ev::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:3px;border-radius:9px;background:var(--k)}
-.c-cal-week .ev b{display:block;font-weight:600;overflow-wrap:anywhere}.c-cal-week .ev small{display:block;margin-top:1px;font-size:.8125rem;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}.c-cal-week .ev.brief small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-cal-week .ev.short{padding-block:2px}.c-cal-week .ev.short small{display:none}
+.c-cal-week .ev b{display:block;font-weight:600;overflow-wrap:anywhere;hyphens:auto}.c-cal-week .ev.lean small span,.c-cal-week .ev.bare small{display:none!important}.c-cal-week .ev small{display:block;margin-top:1px;font-size:.8125rem;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}.c-cal-week .ev.brief small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-cal-week .ev.short{padding-block:2px}.c-cal-week .ev.short small{display:none}
 .c-cal-week .ev i{position:absolute;inset:auto 0 0;height:min(18px,45%);cursor:ns-resize}.c-cal-week .ev i::after{content:"";position:absolute;left:50%;bottom:4px;width:26px;height:4px;translate:-50% 0;border-radius:9px;background:color-mix(in oklab,var(--k) 70%,var(--ink));opacity:.45}
 @media (pointer:coarse){.c-cal-week .ev i{height:min(26px,45%)}}
 .c-cal-week .ev.held{z-index:5;cursor:grabbing;scale:1.04;box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 0 1.5px var(--k),0 18px 30px -10px rgb(0 0 0/.45)}
@@ -34,7 +34,7 @@ picture: work-2.webp
 .c-cal-week .line{position:absolute;left:0;right:0;top:calc(var(--now)*var(--h)/60);height:2px;margin-top:-1px;background:var(--wrong);pointer-events:none}.c-cal-week .line::before{content:"";position:absolute;z-index:3;left:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--wrong);box-shadow:0 0 0 3px var(--surface),0 3px 6px rgb(0 0 0/.25)}
 .c-cal-week .gone{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @container (min-width:46rem){.c-cal-week .body{--h:2.4rem}.c-cal-week header{min-height:8.6rem}.c-cal-week .ev.brief small{display:none}.c-cal-week .ev.brief{padding-top:8px}@container (max-width:62rem){.c-cal-week .ev.brief{padding-block:2px;font-size:.875rem;line-height:1.12}}.c-cal-week .ev.brief i::after{opacity:0}.c-cal-week .ev.brief:is(:hover,:focus) i::after{opacity:.45}}@container (min-width:84rem){.c-cal-week .body{--h:3.4rem}.c-cal-week header{min-height:12rem}}
-@container (max-width:34rem){.c-cal-week .ev small span,.c-cal-week .ev.brief small{display:none}.c-cal-week .top,.c-cal-week .body{grid-template-columns:2.6rem repeat(var(--n,3),minmax(0,1fr))}}
+@container (max-width:34rem){.c-cal-week .ev b{font-size:.875rem;letter-spacing:-.015em}.c-cal-week .ev small span,.c-cal-week .ev.brief small{display:none}.c-cal-week .top,.c-cal-week .body{grid-template-columns:2.6rem repeat(var(--n,3),minmax(0,1fr))}}
 @container (min-width:34.01rem) and (max-width:46rem){.c-cal-week .ev{padding-left:9px;padding-right:2px;border-radius:10px;font-size:.8125rem;line-height:1.3}}
 @media (forced-colors:active){.c-cal-week .ev{border:1px solid CanvasText}.c-cal-week .line{background:Highlight}}
 @media (prefers-reduced-motion:reduce){.c-cal-week .ev,.c-cal-week button{transition:none}}
@@ -67,13 +67,15 @@ for (const r of document.querySelectorAll('.c-cal-week')) {
   };
   const style = (el, e) => { el.style.cssText = `--s:${e.s};--d:${e.d};--l:${e.lane / e.of};--w:${1 / e.of};--k:var(--color-${e.c},var(--accent))`; el.classList.toggle('short', e.d < 60); el.classList.toggle('brief', e.d <= 60); el.querySelector('small').innerHTML = `${clock(e.s)} <span>${e.who}</span>`; };
   const now = () => { r.querySelector('.line')?.remove(); const d = new Date(), i = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12) - dayAt(0)) / 86400000), m = d.getHours() * 60 + d.getMinutes() - FIRST * 60; if (i >= 0 && i < count && m >= 0 && m <= SPAN) { const l = document.createElement('div'); l.className = 'line'; l.style.setProperty('--now', m); body.children[i + 1].append(l); } };
+  // What does not fit whole is left out: first who comes, then the hour (it can be read off the side)
+  const tidy = () => { const all = [...body.querySelectorAll('.ev')], over = (e) => e.scrollHeight > e.clientHeight + 1; for (const e of all) e.classList.remove('lean', 'bare'); for (const c of ['lean', 'bare']) for (const e of all.filter(over)) e.classList.add(c); };
   const draw = () => {
     const a = dayAt(0), z = dayAt(count - 1); r.style.setProperty('--n', count);
     r.querySelector('h2').textContent = a.getMonth() === z.getMonth() ? `${a.getDate()} to ${z.getDate()} ${fmt(z, { month: 'long' })}` : `${a.getDate()} ${fmt(a, { month: 'short' })} to ${z.getDate()} ${fmt(z, { month: 'short' })}`;
     top.innerHTML = '<span></span>' + Array.from({ length: count }, (_, i) => { const d = dayAt(i); return `<span${+d === +today ? ' aria-current="date"' : ''}>${fmt(d, { weekday: 'short' })}<b>${d.getDate()}</b></span>`; }).join('');
     body.innerHTML = `<div class="hours" aria-hidden="true">${Array.from({ length: 12 }, (_, h) => `<span>${two(h + FIRST)}:00</span>`).join('')}</div>${Array.from({ length: count }, (_, i) => `<div class="col${+dayAt(i) === +today ? ' today' : ''}"></div>`).join('')}`;
     for (let i = 0; i < count; i++) for (const e of lanes(i)) { const el = document.createElement('div'); el.className = 'ev'; el.tabIndex = 0; el.role = 'button'; el.dataset.id = e.id; el.innerHTML = `<b>${e.what}</b><small></small><i aria-hidden="true"></i>`; el.ariaLabel = says(e, dayAt(i)); el.ariaRoleDescription = 'booking you can move'; style(el, e); body.children[i + 1].append(el); }
-    now();
+    now(); tidy();
   };
   const find = (id) => week(Math.floor(+id.split('.')[0])).find((e) => e.id === id), owner = (id) => +id.split('.')[0];
   // Moving into another week takes the booking to that week's list.
@@ -101,7 +103,7 @@ for (const r of document.querySelectorAll('.c-cal-week')) {
     settle(e, true);
   });
   r.querySelector('.go').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const by = +b.dataset.by; page = by ? page + by * count : home(); draw(); said.textContent = r.querySelector('h2').textContent; });
-  const fit = () => { const k = all.clientWidth < 544 ? 3 : 7; if (k === count && body.children.length) return; count = k; page = home(); draw(); };
+  const fit = () => { const em = parseFloat(getComputedStyle(document.documentElement).fontSize), k = all.clientWidth < em * (em > 20 ? 46 : 34) ? 3 : 7; if (k === count && body.children.length) return tidy(); count = k; page = home(); draw(); };
   fit(); new ResizeObserver(fit).observe(all);
   const tick = () => { now(); setTimeout(tick, 60000 - Date.now() % 60000 + 20); }; tick();
 }
