@@ -8,6 +8,7 @@ What is done, what comes next, and what only the owner of the repository can pre
 - [ ] **Publish release 1.1.0.** Releases, Draft a new release, tag `v1.1.0` on `main`, text from [CHANGELOG.md](../CHANGELOG.md). A workflow then adds the double-click install for Claude Desktop and the registry entry by itself.
 - [ ] **Say what it is on GitHub.** The gear beside “About”: description “929 working UI parts and a design kit for AI coding agents: skill, MCP server, connector”, the website’s address, topics `design-system`, `ui-components`, `mcp-server`, `agent-skills`, `claude-code`, `cursor`, `anti-slop`.
 - [ ] **Give the connector an address.** [Import it into Vercel](CONNECTOR.md#vercel). The guide and the connector then stand at one address.
+- [ ] **Take the name on npm.** `on-purpose` was free on 29 December 2026. With an npm account: `npm login`, then the package under that name. Everybody could then type `npx on-purpose init`.
 - [ ] **Enter it in the MCP registry**, after the release: [two commands](CONNECTOR.md#in-the-mcp-registry).
 - [ ] **Tell Google.** In Search Console add the website’s address and hand in `sitemap.xml`.
 - [ ] **Open the iPhone apps in Xcode** and try them on a real iPhone ([ios/](../ios/README.md)).
@@ -24,6 +25,7 @@ What is done, what comes next, and what only the owner of the repository can pre
 ## Done
 
 - [x] 929 working parts, each opened, pressed and tabbed through, dressed by your colours, in seven frameworks
+- [x] A README with the parts filmed in use, and every line it tells you to type typed on Windows before it goes out
 - [x] The guide: every part on one wall, a search that knows what a part does, a page for each of 31 kinds
 - [x] Twelve iPhone apps and 106 native parts in SwiftUI, built and photographed on a simulated iPhone
 - [x] Asked first, 330 trades to study, eleven steps from the wish to the finished site
