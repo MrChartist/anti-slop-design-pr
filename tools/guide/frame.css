@@ -104,9 +104,10 @@ dialog{border:0;color:var(--ink)}dialog::backdrop{background:color-mix(in oklab,
 @media (max-width:62rem){
   .library{grid-template-columns:minmax(0,1fr)}.where{z-index:6;top:66px;overflow:auto hidden;max-height:none;margin-inline:calc(-1*var(--side));padding:6px var(--side);position:sticky;background:linear-gradient(var(--ground) 72%,transparent)}.where>ul,.where ul ul{display:flex;gap:4px;width:max-content}.where b,.where i{display:none}.where a{padding:.55rem 1rem;background:color-mix(in oklab,var(--ink) 7%,var(--ground));white-space:nowrap}
   .stage[open]{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.s-note{max-height:34dvh;gap:.7rem}.s-note .turn{order:-1;margin:0}}
+@media (min-width:46.001rem) and (max-width:60rem){.say{grid-template-columns:minmax(0,1fr);gap:1.25rem;justify-items:start}}
 @media (max-width:46rem){
   body{--side:18px}.bar{left:10px;right:10px;translate:0;justify-content:flex-end}.bar .mark{margin-right:auto}
-  .say{grid-template-columns:minmax(0,1fr);padding-top:4px}.top{padding-top:78px;grid-template-rows:auto minmax(50svh,1fr)}h1{font-size:clamp(3.3rem,17.500vw,6rem);white-space:normal}
+  .say{grid-template-columns:minmax(0,1fr);padding-top:4px}.top{padding-top:72px;grid-template-rows:auto minmax(290px,1fr)}h1{font-size:clamp(3rem,15.5vw,6rem);white-space:normal}
   .dock{left:10px;right:10px;translate:0;flex-direction:column;align-items:stretch;border-radius:30px;gap:4px}.dock input{width:100%;flex:1;min-width:0}.dock .by button{flex:1}
   .race{flex-direction:column;align-items:flex-start;gap:26px}.race button{flex:none;width:calc(var(--m)*11.1%);max-width:100%}.race b{font-size:2rem}
   .sums thead{display:none}.sums table,.sums tbody,.sums tr{display:block}.sums tr{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:1rem 0}.sums tbody th{grid-column:1/-1;width:auto;padding:0 0 .5rem;font-weight:600}.sums tbody td{padding:.7rem .85rem;border-radius:12px!important;display:grid;grid-template-columns:auto 1fr;align-items:baseline}.sums tbody td::after{content:attr(data-k);grid-column:1/-1;font-size:.875rem;color:var(--muted);font-weight:450}
@@ -114,6 +115,7 @@ dialog{border:0;color:var(--ink)}dialog::backdrop{background:color-mix(in oklab,
   .say p{min-height:4.3em}.rail{--w:43vw;gap:12px;grid-template-columns:min(calc(2*var(--w) + 12px),100%)}.shelf>header{grid-template-columns:minmax(0,1fr) auto}.shelf header p{grid-column:1/-1}.rail li:first-child a{height:auto}.rail li:first-child img{height:auto}.shelf .turn{grid-row:1;align-self:center}.shelf [data-roll]{display:none}.open .rail{grid-template-columns:1fr 1fr}
   .phones li{width:62vw}.lookbook{grid-template-columns:1fr 1fr;gap:10px}.leaf{aspect-ratio:1;padding:.9rem}.leaf .word{padding-right:.55em;font-size:clamp(1.25rem,6.4vw,1.7rem)}.leaf .shapes{margin:0 -.9rem -.9rem}
   .stage{padding:8px}.stage[open]{gap:8px}.s-bar .by button{padding-inline:.8rem}#s-kind{display:none}.s-bar .by{margin-right:auto}.finder form{padding-left:16px}.f-out{padding-inline:16px}}
+@media (max-width:23rem){.bar .wearing{padding-inline:.8rem;font-size:0;gap:0}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 @media (prefers-reduced-transparency:reduce){.bar,.dock,.sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}.lens-name{background:#111;-webkit-backdrop-filter:none;backdrop-filter:none}}
 .bar .mark{display:flex;align-items:center;gap:.5rem}.logo{width:22px;height:22px;flex:none;stroke:none}

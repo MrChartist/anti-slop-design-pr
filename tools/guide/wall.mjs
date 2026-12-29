@@ -30,7 +30,7 @@ export function mountWall({ canvas, label, sheet, across, size: [tw, th], items,
   function draw(now) {
     raf = 0; if (!seen) return; const dt = Math.min(40, now - last || 16); last = now; let busy = false;
     // Nobody here yet: the lens wanders by itself for a while, then rests in place.
-    const since = now - idle, alone = !lens.held && !want; if (alone && !calm() && since < 26000) { const s = since / 1000; lens.tx = W * (.5 + .34 * Math.sin(s * .27 + .5)); lens.ty = H * (.5 + .2 * Math.sin(s * .41)); lens.M = W < 700 ? 7 : 6.6; busy = true; }
+    const since = now - idle, alone = !lens.held && !want; if (alone && !calm() && since < 26000) { const s = since / 1000; lens.tx = W * (.5 + .34 * Math.sin(s * .27 + .5)); { const free = W < 700 ? H - 140 : H; lens.ty = free * (.5 + .2 * Math.sin(s * .41)); } lens.M = W < 700 ? 7 : 6.6; busy = true; }
     const near = calm() ? 1 : 1 - Math.exp(-dt / 55), slow = calm() ? 1 : 1 - Math.exp(-dt / 120);
     lens.x += (lens.tx - lens.x) * near; lens.y += (lens.ty - lens.y) * near; lens.m += (lens.M - lens.m) * slow; if (Math.abs(lens.tx - lens.x) + Math.abs(lens.ty - lens.y) > .2 || Math.abs(lens.M - lens.m) > .01) busy = true;
     x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); const front = []; let mid = null, best = 1e9, moving = !small;
@@ -58,7 +58,9 @@ export function mountWall({ canvas, label, sheet, across, size: [tw, th], items,
     if (w > 90) { x.shadowColor = `rgb(8 14 30/${Math.min(.34, w / 900)})`; x.shadowBlur = w * .16 * D; x.shadowOffsetY = w * .05 * D; x.fillStyle = `rgb(${items[t.i].c.join(' ')})`; cut(x, X, Y, w, h, r); x.fill(); x.shadowColor = '#0000'; }
     cut(x, X, Y, w, h, r); x.clip(); const want = w / h, src = p || small, [ax, ay, aw, ah] = p ? [0, 0, p.naturalWidth, p.naturalHeight] : [sx, sy, tw, th]; if (src) { const k = Math.min(aw, ah * want), l = Math.min(ah, aw / want); x.drawImage(src, ax + (aw - k) / 2, ay + (ah - l) / 2, k, l, X, Y, w, h); } x.restore(); x.globalAlpha = 1;
   }
-  let told = null; function name(t) { const on = t && t.r && t.a > .6; label.hidden = !on; if (!on) { told = null; return; } if (told !== t.i) { told = t.i; label.firstElementChild.textContent = items[t.i].t; label.lastElementChild.textContent = items[t.i].k; } const [X, Y, w, h] = t.r, L = label.offsetWidth; label.style.translate = `${Math.round(Math.max(8, Math.min(W - L - 8, X + w / 2 - L / 2)))}px ${Math.round(Math.min(H - (want ? W < 700 ? 190 : 130 : 60), Y + h + 8))}px`; canvas.dataset.at = items[t.i].id; }
+  // The name never slips under the search dock, however many lines it takes.
+  const dock = document.querySelector('.dock'), floor = () => dock ? Math.min(H, H - (canvas.getBoundingClientRect().bottom - dock.getBoundingClientRect().top)) : H;
+  let told = null; function name(t) { const on = t && t.r && t.a > .6; label.hidden = !on; if (!on) { told = null; return; } if (told !== t.i) { told = t.i; label.firstElementChild.textContent = items[t.i].t; label.lastElementChild.textContent = items[t.i].k; } const [X, Y, w, h] = t.r, L = label.offsetWidth; label.style.translate = `${Math.round(Math.max(8, Math.min(W - L - 8, X + w / 2 - L / 2)))}px ${Math.round(Math.min(floor() - label.offsetHeight - 8, Y + h + 8))}px`; canvas.dataset.at = items[t.i].id; }
   const wake = () => { if (!raf && seen) raf = requestAnimationFrame(draw); };
   const hit = (X, Y) => { let got = null, s = -1; for (const t of tiles) if (t.r && t.a > .5) { const [a, b, w, h] = t.r; if (X >= a && X <= a + w && Y >= b && Y <= b + h && w > s) { s = w; got = t; } } return got; };
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
