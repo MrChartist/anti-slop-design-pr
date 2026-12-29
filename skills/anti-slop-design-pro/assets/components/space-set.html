@@ -5,12 +5,12 @@ use: showing how a layout gives way: what stacks, what grows, what keeps its siz
 not: as a screenshot frame; the thing inside has to be the real page
 motion: the edge follows the hand; let go near a real screen size and it settles there on a spring
 keys: Tab to the handle, arrows change the width by 20, Home and End go to phone and laptop; G shows the columns
-picture: your own page inside
+picture: your own page inside; one sharp photograph makes the change of width easy to see
 -->
 <style>
 .c-space-set{container-type:inline-size;padding:clamp(12px,3cqi,32px);border-radius:var(--r-l);corner-shape:var(--corner);background:var(--well);color:var(--ink);font-family:var(--font-body)}
 .c-space-set .top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
-.c-space-set output{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.c-space-set output{font-size:1.125rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .c-space-set button{all:unset;box-sizing:border-box;min-height:44px;padding:0 18px;border-radius:min(var(--radius-control),99px);background:var(--soft);box-shadow:var(--soft-edge);font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none;transition:scale .35s var(--spring)}
 .c-space-set button:active{scale:.96}.c-space-set button[aria-pressed=true]{box-shadow:var(--soft-down);background:var(--well)}
 .c-space-set :is(button,.grip):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -22,9 +22,9 @@ picture: your own page inside
 .c-space-set.loose .grip{transition:left .46s var(--spring)}
 .c-space-set .in{display:grid;gap:14px;padding:14px;height:100%;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}
 .c-space-set .in img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner)}
-.c-space-set h3{margin:0;font:var(--display-weight) clamp(1.75rem,8cqi,3.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
-.c-space-set .in p{margin:10px 0 0;color:var(--muted);max-width:38ch}
-.c-space-set ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.c-space-set li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--r-s);corner-shape:var(--corner);background:var(--well);font-weight:500}.c-space-set li:nth-child(3){display:none}
+.c-space-set h3{margin:0;font:var(--display-weight) clamp(2rem,8cqi,4.25rem)/1 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance}
+.c-space-set .in p{margin:14px 0 0;max-width:26ch;font-size:clamp(1rem,2.2cqi,1.3125rem);line-height:1.4;font-weight:500;color:color-mix(in srgb,var(--ink) 82%,var(--plate));text-wrap:pretty}
+.c-space-set ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}.c-space-set li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 20px;border-radius:min(var(--radius-control),99px);font-size:1.0625rem;font-weight:500;font-variant-numeric:tabular-nums}.c-space-set li:first-child{min-height:58px;color:var(--on-primary);background:var(--primary);font-weight:600}.c-space-set li:nth-child(3){display:none}
 @container (min-width:34rem){.c-space-set .in{grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px}.c-space-set .in img{grid-column:1/-1}.c-space-set li:nth-child(3){display:flex}}
 @container (min-width:52rem){.c-space-set .in{grid-template:minmax(0,1fr) auto/minmax(0,7fr) minmax(0,5fr);gap:24px 32px;padding:24px}.c-space-set .in img{grid-area:1/1/3/2}.c-space-set .words{align-self:end}}
 .c-space-set .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:14px;padding:0 14px;pointer-events:none;opacity:0;transition:opacity .2s}.c-space-set .cols i{background:color-mix(in srgb,var(--accent) 16%,#0000);box-shadow:inset .5px 0 0 var(--accent),inset -.5px 0 0 var(--accent)}.c-space-set .cols.on{opacity:1}
@@ -32,7 +32,7 @@ picture: your own page inside
 </style>
 <section class="c-space-set" aria-label="One page at three widths">
   <div class="top"><output></output><button type="button" aria-pressed="false">Show the columns</button></div>
-  <div class="room"><div class="page"><div class="in"><img src="pictures/place-1.webp" alt="A red canoe on a jetty in morning mist"><div class="words"><h3>A canoe for the morning</h3><p>Two seats, two paddles, and the lake to yourselves until ten.</p></div><ul><li><span>Two hours</span><b>₹900</b></li><li><span>All morning</span><b>₹1,500</b></li><li><span>With a guide</span><b>₹2,400</b></li></ul></div><div class="cols" aria-hidden="true"></div></div>
+  <div class="room"><div class="page"><div class="in"><img src="pictures/place-24.webp" alt="A cove of green water between cliffs, the open sea beyond"><div class="words"><h3>A cove for the morning</h3><p>Two masks, two pairs of fins, and the water to yourselves until ten.</p></div><ul><li><span>All morning</span><b>₹1,500</b></li><li><span>Two hours</span><b>₹900</b></li><li><span>With a guide</span><b>₹2,400</b></li></ul></div><div class="cols" aria-hidden="true"></div></div>
   <div class="grip" role="slider" tabindex="0" aria-label="Width of the page" aria-orientation="horizontal"></div></div>
 </section>
 <script type="module" async>

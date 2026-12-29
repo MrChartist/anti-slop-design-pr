@@ -25,11 +25,11 @@ picture: sea-3.webp, a jetty in the evening; the letter, the island and the peop
 .c-page-letter{--k:oklch(from var(--accent) .27 .07 225);--fs:1.3125rem;overflow:hidden;height:46rem;border-radius:var(--r-l);corner-shape:var(--corner);color:var(--k);background:oklch(from var(--accent) .955 .025 215)}
 .c-page-letter .sc{position:absolute;inset:0;overflow:hidden auto;scroll-behavior:smooth;scrollbar-width:none;--p:clamp(20px,5cqi,60px)}
 .c-page-letter .sc:focus-visible{outline-offset:-6px;border-radius:inherit}
-.c-page-letter .hi{position:relative;height:27rem;overflow:hidden;color:#fff;isolation:isolate;padding:0 var(--p) clamp(28px,4cqi,46px);display:grid;align-content:end}
-.c-page-letter .hi img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:60% 60%;will-change:transform}
+.c-page-letter .hi{position:relative;height:clamp(26rem,43cqi,29rem);overflow:hidden;color:#fff;isolation:isolate;padding:0 var(--p) clamp(28px,4cqi,46px);display:grid;align-content:end}
+.c-page-letter .hi img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:60% 72%;will-change:transform}
 .c-page-letter .hi::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 16%,oklch(from var(--accent) .24 .07 240/.62) 62%,oklch(from var(--accent) .24 .07 240/.86))}
 .c-page-letter h2{font-size:clamp(4.2rem,16cqi,11.4rem);line-height:.82;margin-left:-.04em}
-.c-page-letter .hi p{font-size:1.1875rem;font-weight:600;margin-bottom:18px}
+.c-page-letter .hi p{font-size:1.375rem;font-weight:600;margin-bottom:18px}
 .c-page-letter .tx{display:grid;grid-template-columns:minmax(0,34rem) clamp(11rem,22cqi,15rem);justify-content:center;gap:0 clamp(28px,5cqi,64px);padding:clamp(30px,3.6cqi,48px) var(--p) 0}
 .c-page-letter .tx>p{grid-column:1;font-size:var(--fs);line-height:1.62;letter-spacing:-.005em;margin-bottom:1.15em;font-weight:450;text-wrap:pretty}
 .c-page-letter .tx>.one{font-size:calc(var(--fs)*1.7);line-height:1.24;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
@@ -38,7 +38,7 @@ picture: sea-3.webp, a jetty in the evening; the letter, the island and the peop
 .c-page-letter .tx span.on{background:oklch(from var(--accent) .9 .085 200);box-shadow:0 0 0 .22em oklch(from var(--accent) .9 .085 200)}
 .c-page-letter .tx aside{grid-column:2;font-size:1.0625rem;line-height:1.42;height:0;overflow:visible;transition:opacity .4s}
 .c-page-letter .tx aside b{display:block;font-size:1.25rem;font-weight:650;line-height:1.2;margin-bottom:5px}
-.c-page-letter .tx aside div{border-top:3px solid var(--k);padding-top:10px}
+.c-page-letter .tx aside div{padding-top:.4rem}
 .c-page-letter .tx sup{font-size:.62em;font-weight:700;line-height:0;margin-left:.12em}
 .c-page-letter .tx>.by{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);font-size:clamp(3rem,9cqi,5.4rem);line-height:1;font-weight:var(--display-weight);margin:.1em 0 0}
 .c-page-letter .re{margin:clamp(60px,9cqi,110px) var(--p) 0;padding:clamp(28px,5cqi,56px);border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:radial-gradient(40cqi 22rem at 90% 0,oklch(from var(--accent) .6 .13 215),#0000),oklch(from var(--accent) .37 .1 232);display:grid;gap:18px}
@@ -50,7 +50,8 @@ picture: sea-3.webp, a jetty in the evening; the letter, the island and the peop
 .c-page-letter .ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;padding:26px var(--p) 8.4rem}
 .c-page-letter .ft p{max-width:32em}
 .c-page-letter .ft button{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
-.c-page-letter .bar{position:absolute;z-index:2;left:50%;translate:-50%;bottom:clamp(12px,2cqi,20px);display:flex;align-items:center;gap:6px 14px;padding:8px 14px 8px 8px;border-radius:min(var(--radius-control),44px);color:#000;background:linear-gradient(rgb(255 255 255/.74),rgb(255 255 255/.46));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 2px 1px rgb(255 255 255/.95),0 24px 44px -18px oklch(from var(--accent) .2 .08 230/.75),0 2px 8px oklch(from var(--accent) .2 .08 230/.16);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.c-page-letter::after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:9rem;pointer-events:none;background:linear-gradient(oklch(from var(--accent) .955 .025 215/0),oklch(from var(--accent) .955 .025 215/.94) 62%)}
+.c-page-letter .bar{position:absolute;z-index:2;left:50%;translate:-50%;bottom:clamp(12px,2cqi,20px);display:flex;align-items:center;gap:6px 14px;padding:8px 14px 8px 8px;border-radius:min(var(--radius-control),44px);color:#000;background:linear-gradient(rgb(255 255 255/.94),rgb(255 255 255/.84));box-shadow:inset 0 0 0 .5px rgb(255 255 255/.8),inset 0 2px 1px rgb(255 255 255/.95),0 24px 44px -18px oklch(from var(--accent) .2 .08 230/.75),0 2px 8px oklch(from var(--accent) .2 .08 230/.16);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
 .c-page-letter .pl{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
 .c-page-letter .pl svg{grid-area:1/1}
 .c-page-letter .pl .rg{width:64px;rotate:-90deg;fill:none;stroke-width:5;stroke-linecap:round}

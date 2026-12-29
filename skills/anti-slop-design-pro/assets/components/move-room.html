@@ -5,31 +5,31 @@ use: a plan, a queue, a basket, a list of tasks: things people add, drop and put
 not: a list that sorts itself while someone is reading it
 motion: every row knows where it was and springs to where it is now; the rows slide past each other, and one that is moved again on its way keeps its speed
 keys: the grip is a button: up and down arrows move the row, or drag it; plus and minus move it over the line. Focus stays with the row
-picture: green-3.webp behind, a small one for each stop
+picture: place-12.webp behind, a small one for each stop
 -->
 <style>
-.c-mroom{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);background:#8fb6d8;color:#0c1a26}.c-mroom .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(18px,3cqi,36px);padding:clamp(14px,2.4cqi,26px)}
-.c-mroom>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:22% 50%}.c-mroom::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(226 240 252/.72),rgb(226 240 252/.62) 58%,#0000 78%)}
-.c-mroom .say{padding:clamp(8px,1.4cqi,14px)}.c-mroom h2{margin:0;font:var(--display-weight) clamp(2.7rem,7cqi,5.2rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:8ch}.c-mroom .sum{margin:18px 0 0;font-size:var(--text-3);font-weight:600;font-variant-numeric:tabular-nums}
+.c-mroom{container-type:inline-size;position:relative;isolation:isolate;overflow:clip;border-radius:var(--r-l);corner-shape:var(--corner);font-family:var(--font-body);background:#2c6f8c;color:#fff}.c-mroom .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(18px,3cqi,36px);padding:clamp(14px,2.4cqi,26px)}
+.c-mroom>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.c-mroom::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,rgb(4 34 52/.62),rgb(4 34 52/.3) 40%,#0000 62%)}
+.c-mroom .say{padding:clamp(8px,1.4cqi,14px)}.c-mroom h2{margin:0;font:var(--display-weight) clamp(2.9rem,8cqi,7.4rem)/.96 var(--font-display);letter-spacing:var(--display-tracking);font-stretch:var(--display-stretch);text-wrap:balance;max-width:8ch}.c-mroom .sum{margin:18px 0 0;text-shadow:0 1px 14px rgb(0 0 0/.4);font-size:var(--text-3);font-weight:600;font-variant-numeric:tabular-nums}
 .c-mroom ol{position:relative;list-style:none;margin:0;padding:8px;border-radius:calc(var(--r-l) - 8px);corner-shape:var(--corner);color:var(--ink);background:var(--frost);box-shadow:var(--frost-edge);-webkit-backdrop-filter:var(--frost-blur);backdrop-filter:var(--frost-blur);background:linear-gradient(oklch(from var(--surface) l c h/.55),oklch(from var(--surface) l c h/.55)),var(--frost)}
 .c-mroom li{position:relative;box-sizing:border-box;display:grid;grid-template-columns:44px 58px minmax(0,1fr) 48px;gap:12px;align-items:center;height:76px;padding:0 6px 0 2px;border-radius:var(--r-m);corner-shape:var(--corner)}
 .c-mroom li::before{content:"";position:absolute;inset:3px 0;z-index:-1;border-radius:inherit;corner-shape:inherit;background:var(--plate);box-shadow:var(--plate-edge),0 22px 34px -14px rgb(0 0 0/.5);opacity:0;transition:opacity .2s}.c-mroom li.up{z-index:3}.c-mroom li.up::before{opacity:1}
-.c-mroom li img{width:58px;height:58px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);transition:opacity .25s,filter .25s}.c-mroom li b{display:block;font-weight:600;font-size:1.0625rem;letter-spacing:-.01em}.c-mroom li span{color:var(--ink);opacity:.86;font-weight:500;font-size:.9375rem}
-.c-mroom .cut{display:flex;align-items:end;height:54px;padding:0 12px 8px;font-weight:600;font-size:.9375rem}.c-mroom .cut~li:not(.up) img{filter:grayscale(1);opacity:.75}
+.c-mroom li img{width:58px;height:58px;object-fit:cover;border-radius:var(--r-s);corner-shape:var(--corner);transition:opacity .25s,filter .25s}.c-mroom li b{display:block;font-weight:600;font-size:1.1875rem;letter-spacing:-.015em}.c-mroom li span{color:var(--ink);opacity:.86;font-weight:500;font-size:1rem}
+.c-mroom .cut{display:flex;align-items:end;height:54px;padding:0 12px 8px;font-weight:600;font-size:1rem}.c-mroom .cut~li:not(.up) img{filter:grayscale(1);opacity:.75}
 .c-mroom li button{all:unset;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .35s var(--spring)}.c-mroom .grip{cursor:grab;touch-action:none}.c-mroom .up .grip{cursor:grabbing}.c-mroom .swap{background:var(--soft);box-shadow:var(--soft-edge)}.c-mroom .swap:active{scale:.9;box-shadow:var(--soft-down)}.c-mroom button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 .c-mroom svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.c-mroom .swap path+path{transform-origin:12px 12px;transition:transform .3s var(--ease-out)}.c-mroom li:not(.cut~li) .swap path+path{transform:rotate(90deg)}.c-mroom .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @container (max-width:44rem){.c-mroom .in{grid-template-columns:minmax(0,1fr);gap:0;padding:10px}.c-mroom .say{padding:14px 12px 22px}.c-mroom li{grid-template-columns:44px 52px minmax(0,1fr) 46px;gap:10px}.c-mroom li img{width:52px;height:52px}}
 @media (prefers-reduced-motion:reduce){.c-mroom *,.c-mroom *::before{transition:none!important}}
 </style>
-<section class="c-mroom" aria-label="Plan for Saturday"><img src="pictures/green-3.webp" alt="A dirt track through a green field, a lone tree in the mist">
+<section class="c-mroom" aria-label="Plan for Saturday"><img src="pictures/place-12.webp" alt="A long curved beach under green cliffs, seen from high above, with a stone arch standing in the sea">
   <div class="in"><div class="say"><h2>The slow way to the sea</h2><p class="sum"></p></div>
   <ol aria-label="Stops, in order">
     <li data-m="40"><button type="button" class="grip"></button><img src="pictures/food-5.webp" alt=""><div><b>Breakfast</b><span>40 min</span></div><button type="button" class="swap"></button></li>
     <li data-m="90"><button type="button" class="grip"></button><img src="pictures/sea-3.webp" alt=""><div><b>Swim off the jetty</b><span>1 h 30</span></div><button type="button" class="swap"></button></li>
     <li data-m="45"><button type="button" class="grip"></button><img src="pictures/work-4.webp" alt=""><div><b>Market</b><span>45 min</span></div><button type="button" class="swap"></button></li>
-    <li data-m="30"><button type="button" class="grip"></button><img src="pictures/room-5.webp" alt=""><div><b>The hut with the bench</b><span>30 min</span></div><button type="button" class="swap"></button></li>
+    <li data-m="30"><button type="button" class="grip"></button><img src="pictures/room-5.webp" alt=""><div><b>The hut and its bench</b><span>30 min</span></div><button type="button" class="swap"></button></li>
     <li class="cut">If there is time</li>
-    <li data-m="60"><button type="button" class="grip"></button><img src="pictures/thing-4.webp" alt=""><div><b>Village museum</b><span>1 h</span></div><button type="button" class="swap"></button></li>
+    <li data-m="60"><button type="button" class="grip"></button><img src="pictures/helmet.webp" alt=""><div><b>Village museum</b><span>1 h</span></div><button type="button" class="swap"></button></li>
   </ol></div><p class="live" role="status"></p>
 </section>
 <script type="module" async>

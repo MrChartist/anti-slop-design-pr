@@ -18,7 +18,7 @@ picture: sky-4, city-1, city-2, city-4, food-1; nothing is cropped
 .c-story figure button{display:block;width:100%;aspect-ratio:var(--r);padding:0;border:0;border-radius:var(--r-m);corner-shape:var(--corner);background:var(--well);box-shadow:0 0 0 .5px rgb(0 0 0/.14),0 24px 44px -26px rgb(0 0 0/.6);cursor:zoom-in;transition:scale .45s var(--spring)}
 .c-story figure button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.c-story figure button:active{scale:.985}
 @media (hover:hover){.c-story figure button:hover{scale:1.012}}
-.c-story figcaption{margin:14px 6px 0;max-width:34ch;font-weight:500;line-height:1.42;color:var(--muted);text-wrap:pretty}.c-story figcaption b{display:block;font:var(--display-weight) 1.5rem/1.2 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;color:var(--ink)}
+.c-story figcaption{margin:14px 6px 0;max-width:32ch;font-weight:500;font-size:clamp(1.0625rem,1.85cqi,1.3125rem);line-height:1.4;color:color-mix(in oklab,var(--ink) 84%,var(--surface));text-wrap:pretty}.c-story figcaption b{display:block;margin-bottom:.15em;font:var(--display-weight) clamp(1.5rem,2.9cqi,2.1rem)/1.15 var(--font-display);letter-spacing:var(--display-tracking);font-variant-numeric:tabular-nums;color:var(--ink)}
 @container (max-width:40rem){.c-story .page{gap:32px}.c-story .row{display:contents}}
 .c-story dialog{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden}
 .c-story dialog::backdrop{background:none}

@@ -1,26 +1,27 @@
 <!--
 id: btn-dots
-title: The words break into the dots of a line, and come back as the result
-use: work of a few seconds whose end can be measured: developing, sorting, packing, checking
+title: The words break into stars, count, and come back as the number
+use: work of a few seconds whose end can be measured: counting, sorting, reading a picture, checking
 not: work with no known end, or anything under half a second
 motion: every grain of the words flies to its place in a line, 600ms; the line fills as the work really gets on; at the end the grains form the answer
 keys: Enter starts, Enter stops half way; the percentage is read out as a progress bar
-picture: the thing the work is about, from above, with room beside it for what comes out
+picture: the thing the work is about, whole; what the work finds is marked in it as it is found
 -->
 <style>
 .c-btn-dots{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;height:28rem;border-radius:var(--r-l);corner-shape:var(--corner);color:#fff;background:#000;font-family:var(--font-body)}
-.c-btn-dots>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;scale:1.5;transform-origin:48% 82%;object-position:48% 40%}
-.c-btn-dots::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 46% 34%,#0000,rgb(0 0 0/.5)),linear-gradient(#0000 50%,rgb(0 0 0/.62))}
+.c-btn-dots>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:brightness(1.24) contrast(1.06) saturate(1.12)}
+.c-btn-dots::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(0 0 0/.18),#0000 30%,#0000 62%,rgb(0 0 0/.55))}
 .c-btn-dots h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.c-btn-dots .out{position:absolute;inset:0;pointer-events:none}
-.c-btn-dots .out img{position:absolute;box-sizing:border-box;left:50%;top:1.6rem;width:clamp(6.25rem,17cqi,11rem);aspect-ratio:1/1.08;object-fit:cover;border:solid #fff;border-width:8px 8px 26px;border-radius:2px;box-shadow:0 1px 2px rgb(0 0 0/.5),0 18px 26px -8px rgb(0 0 0/.8);translate:-50% 1rem;scale:.3;opacity:0;transition:translate .5s var(--spring),rotate .5s var(--spring),scale .5s var(--spring),opacity .2s;transition-delay:calc(var(--n)*70ms)}
-.c-btn-dots.done .out img{opacity:1;scale:1;translate:calc(-50% + var(--x)*30cqi) var(--y);rotate:var(--r)}
+.c-btn-dots .out{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.c-btn-dots .out g{opacity:0;scale:.2;transform-box:fill-box;transform-origin:50% 50%;transition:opacity .3s,scale .6s var(--spring)}
+.c-btn-dots .out g.on{opacity:1;scale:1}
+.c-btn-dots .sky{position:absolute;left:clamp(20px,3.6cqi,44px);top:clamp(20px,3.4cqi,40px);margin:0;min-height:0!important;font:var(--display-weight) clamp(2.25rem,6.4cqi,4.75rem)/1 var(--font-display);letter-spacing:var(--display-tracking);text-shadow:0 2px 30px rgb(0 0 0/.4)}
 .c-btn-dots .foot{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:12px;padding:0 16px clamp(16px,2.6cqi,26px);text-align:center}
 .c-btn-dots button{all:unset;box-sizing:border-box;position:relative;width:min(44rem,100%);height:124px;display:grid;place-items:center;border-radius:min(var(--radius-control),34px);corner-shape:var(--corner);background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .38s var(--spring)}
 .c-btn-dots button span{font:var(--display-weight) clamp(2.125rem,5.6cqi,3.25rem)/1 var(--font-display);letter-spacing:-.035em;white-space:nowrap}
 .c-btn-dots canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .c-btn-dots .work span{visibility:hidden}
-.c-btn-dots p{text-wrap:balance;position:relative;margin:0;min-height:1.5em;font-weight:500;font-variant-numeric:tabular-nums}
+.c-btn-dots p{text-wrap:balance;position:relative;margin:0;min-height:1.5em;font-weight:600;font-size:1.0625rem;text-shadow:0 1px 10px rgb(0 0 0/.7);font-variant-numeric:tabular-nums}
 .c-btn-dots button:active{scale:.98}
 .c-btn-dots button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .c-btn-dots .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -28,14 +29,17 @@ picture: the thing the work is about, from above, with room beside it for what c
 @media (forced-colors:active){.c-btn-dots button{border:2px solid ButtonText}}
 @media (prefers-reduced-motion:reduce){.c-btn-dots *{transition:none!important}}
 </style>
-<section class="c-btn-dots" aria-labelledby="btn-dots-h"><h2 id="btn-dots-h">The film in this camera</h2>
-  <img src="pictures/made-2.webp" alt="A small black camera with its strap on dark red boards, from above">
-  <div class="out" aria-hidden="true"><img src="pictures/place-17.webp" alt="" style="--n:0;--x:-1.02;--y:2.4rem;--r:-9deg"><img src="pictures/green-4.webp" alt="" style="--n:2;--x:.96;--y:1.8rem;--r:7deg"><img src="pictures/city-4.webp" alt="" style="--n:1;--x:-.46;--y:.6rem;--r:3deg"></div>
-  <div class="foot"><button type="button"><canvas aria-hidden="true"></canvas><span>Develop the film</span></button><div class="sr" role="progressbar" aria-label="Developing" aria-valuemin="0" aria-valuemax="100" hidden></div><p role="status">24 pictures. It takes a few seconds.</p></div>
+<section class="c-btn-dots" aria-labelledby="btn-dots-h"><h2 id="btn-dots-h">The stars in this picture</h2>
+  <img src="pictures/sky-4.webp" alt="The Milky Way over bare trees, a warm light on the horizon">
+  <svg class="out" viewBox="0 0 1920 1280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><radialGradient id="btn-dots-g"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".16" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#bcd2ff" stop-opacity=".22"/><stop offset="1" stop-color="#bcd2ff" stop-opacity="0"/></radialGradient></svg>
+  <p class="sky" aria-hidden="true">Look up</p>
+  <div class="foot"><button type="button"><canvas aria-hidden="true"></canvas><span>Count the stars</span></button><div class="sr" role="progressbar" aria-label="Counting" aria-valuemin="0" aria-valuemax="100" hidden></div><p role="status">Every one in this picture. A few seconds.</p></div>
 </section>
 <script type="module" async>
 for (const s of document.querySelectorAll('.c-btn-dots')) {
-  const $ = (q) => s.querySelector(q), b = $('button'), word = b.querySelector('span'), c = $('canvas'), x = c.getContext('2d'), bar = $('.sr'), say = $('p'), calm = matchMedia('(prefers-reduced-motion:reduce)'), ALL = 24, DOTS = 24; let is = 'ready', part = 0, grains = [], raf = 0, timer, w, h, d;
+  const $ = (q) => s.querySelector(q), b = $('button'), word = b.querySelector('span'), c = $('canvas'), x = c.getContext('2d'), bar = $('.sr'), say = $('[role=status]'), out = $('.out'), calm = matchMedia('(prefers-reduced-motion:reduce)'), ALL = 5600, STEPS = 24, DOTS = 24; let is = 'ready', part = 0, grains = [], raf = 0, timer, w, h, d;
+  // The brightest stars of this very picture, where they stand in it. Your own work marks what it has found.
+  const STARS = [[615,96],[387,36],[751,181],[903,230],[1092,213],[815,67],[1452,53],[716,410],[478,135],[1597,148],[1340,192],[1780,73],[556,379],[1207,319],[952,409],[1244,31],[449,454],[612,220],[359,293],[832,365],[187,195],[726,531],[174,84],[783,635],[1602,291],[1844,201],[1373,338],[935,651],[1243,540],[1205,197],[492,694],[1575,436],[1256,658],[1772,374],[1076,461],[1706,587],[1387,690],[1110,645],[334,157],[1474,585],[1798,679],[863,503],[1595,615]].sort(() => Math.random() - .5), NS = 'http://www.w3.org/2000/svg', found = STARS.map(([X, Y], i) => { const g = document.createElementNS(NS, 'g'), q = 26 + (i * 7 % 5) * 9; g.innerHTML = `<circle cx="${X}" cy="${Y}" r="${q}" fill="url(#btn-dots-g)"/><path fill="#fff" d="M${X} ${Y - q}Q${X + 1.5} ${Y - 1.5} ${X + q} ${Y}Q${X + 1.5} ${Y + 1.5} ${X} ${Y + q}Q${X - 1.5} ${Y + 1.5} ${X - q} ${Y}Q${X - 1.5} ${Y - 1.5} ${X} ${Y - q}Z"/>`; out.append(g); return g; });
   const fit = () => { d = Math.min(2, devicePixelRatio || 1); w = b.offsetWidth; h = b.offsetHeight; if (c.width !== w * d || c.height !== h * d) { c.width = w * d; c.height = h * d; } };
   // Where every grain of a word lies: the word is drawn once, unseen, and read back.
   const grain = (text) => { fit(); const o = document.createElement('canvas'), q = o.getContext('2d', { willReadFrequently: true }), f = getComputedStyle(word), got = []; o.width = w; o.height = h; q.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; if ('letterSpacing' in q) q.letterSpacing = f.letterSpacing; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(text, w / 2, h / 2 + 2); const p = q.getImageData(0, 0, w, h).data; for (let Y = 0; Y < h; Y += 2) for (let X = 0; X < w; X += 2) if (p[(Y * w + X) * 4 + 3] > 120) got.push([X, Y]); return got; };
@@ -46,12 +50,12 @@ for (const s of document.querySelectorAll('.c-btn-dots')) {
   const run = (then) => { cancelAnimationFrame(raf); const t0 = performance.now(); const step = (t) => { const busy = draw(t); if (busy || is === 'work') raf = requestAnimationFrame(step); if (!busy && then) { const f = then; then = null; f(); } }; for (const g of grains) g.at = t0; if (calm.matches) { draw(t0 + 5000); if (then) then(); } else raf = requestAnimationFrame(step); };
   const away = () => { const l = grain(word.textContent), n = l.length; grains = l.map((p) => ({ from: p, fx: (Math.random() - .5) * 60, fy: (Math.random() - .5) * 70 })); grains.sort((a, z) => a.from[0] - z.from[0]).forEach((g, i) => { const k = Math.min(DOTS - 1, Math.floor(i / n * DOTS)); g.dot = [k + 1, i % 3]; g.to = line(k); g.wait = k * 9; }); b.classList.add('work'); run(); };
   const back = (text, done) => { word.textContent = text; const l = grain(text).sort((a, z) => a[0] - z[0]), old = grains.map((g) => [g.x, g.y]); grains = l.map((p, i) => ({ from: old[Math.floor(i / l.length * old.length)] || line(0), to: p, wait: i / l.length * 200, fx: (Math.random() - .5) * 40, fy: (Math.random() - .5) * 60 })); run(() => { b.classList.remove('work'); x.clearRect(0, 0, w, h); done?.(); }); };
-  const put = (n) => { part = n / ALL; bar.ariaValueNow = String(Math.round(part * 100)); say.textContent = `${n} of ${ALL} pictures`; if (calm.matches) draw(performance.now() + 5000); };
+  const put = (n) => { part = n / STEPS; bar.ariaValueNow = String(Math.round(part * 100)); say.textContent = `${Math.round(ALL * part / 10 * (n < STEPS ? .97 : 1)) * 10} so far`.replace(/(\d)(?=\d{3} )/, '$1,'); found.forEach((g, i) => g.classList.toggle('on', i < part * found.length)); if (calm.matches) draw(performance.now() + 5000); };
   b.onclick = () => {
-    if (is === 'ready') { is = 'work'; s.classList.remove('done'); bar.hidden = false; b.setAttribute('aria-label', 'Developing. Press to stop'); let n = 0; put(0); away();
+    if (is === 'ready') { is = 'work'; s.classList.remove('done'); bar.hidden = false; b.setAttribute('aria-label', 'Counting. Press to stop'); let n = 0; put(0); away();
       // Your own work reports here: call put(n) with what is really finished.
-      const next = () => { put(++n); if (n < ALL) timer = setTimeout(next, 60 + Math.random() * 170); else timer = setTimeout(() => { is = 'done'; bar.hidden = true; b.removeAttribute('aria-label'); say.textContent = 'All 24 came out. Press to put them away.'; s.classList.add('done'); back('24 pictures'); s.dispatchEvent(new CustomEvent('developed', { bubbles: true })); }, 260); }; timer = setTimeout(next, 700); }
-    else { const half = is === 'work'; clearTimeout(timer); is = 'ready'; bar.hidden = true; b.removeAttribute('aria-label'); s.classList.remove('done'); say.textContent = half ? `Stopped at ${Math.round(part * 100)} per cent. The film is safe.` : '24 pictures. It takes a few seconds.'; if (half) back('Develop the film'); else word.textContent = 'Develop the film'; }
+      const next = () => { put(++n); if (n < STEPS) timer = setTimeout(next, 60 + Math.random() * 170); else timer = setTimeout(() => { is = 'done'; bar.hidden = true; b.removeAttribute('aria-label'); say.textContent = 'Give or take a few. Press to look again.'; s.classList.add('done'); back('5,600 stars'); s.dispatchEvent(new CustomEvent('counted', { bubbles: true })); }, 260); }; timer = setTimeout(next, 700); }
+    else { const half = is === 'work'; clearTimeout(timer); is = 'ready'; bar.hidden = true; b.removeAttribute('aria-label'); s.classList.remove('done'); say.textContent = half ? `Stopped at ${Math.round(part * 100)} per cent. They will still be there.` : 'Every one in this picture. A few seconds.'; found.forEach((g) => g.classList.remove('on')); if (half) back('Count the stars'); else word.textContent = 'Count the stars'; }
   };
   new ResizeObserver(fit).observe(b);
 }
