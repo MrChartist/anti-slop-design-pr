@@ -1,5 +1,6 @@
 // What the README tells somebody to type on their own computer, typed: node test/pc.mjs   (GitHub runs it on Windows, a Mac and Linux)
-// The folder has a space in its name, as many do. Set ON_PURPOSE_FROM to install from somewhere else than this clone.
+// The folder has a space in its name, as many do. Set ON_PURPOSE_FROM (for npx) and ON_PURPOSE_TAR (for -g) to install from GitHub instead of this clone.
+// `npm install -g github:…` leaves a link to a folder npm throws away, so the README gives the archive's address.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -13,7 +14,7 @@ const want = (r, code, ...res) => (code !== null && r.status !== code ? `ended w
 
 const from = process.env.ON_PURPOSE_FROM || '';
 if (from) await step(`npx ${from} init`, () => want(run(proj, 'npx', '-y', from, 'init'), 0, /Ready\. Start your assistant/));
-await step('npm install -g', () => { let what = from; if (!what) { const p = run(here, 'npm', 'pack', '--silent', '--pack-destination', root); if (p.status) return p.all; what = join(root, readdirSync(root).find((f) => f.endsWith('.tgz'))); } return want(run(root, 'npm', 'install', '-g', what), 0); });
+await step('npm install -g', () => { let what = process.env.ON_PURPOSE_TAR; if (!what) { const p = run(here, 'npm', 'pack', '--silent', '--pack-destination', root); if (p.status) return p.all; what = join(root, readdirSync(root).find((f) => f.endsWith('.tgz'))); } return want(run(root, 'npm', 'install', '-g', what), 0); });
 await step('on-purpose --version', () => want(run(proj, 'on-purpose', '--version'), 0, /^\d+\.\d+\.\d+/));
 await step('on-purpose init', () => want(run(proj, 'on-purpose', 'init'), 0, /Ready\. Start your assistant/) || ['AGENTS.md', '.claude/skills/anti-slop-design-pro/SKILL.md'].filter((f) => !existsSync(join(proj, f))).join(', '));
 await step('on-purpose ask --out ask.html', () => want(run(proj, 'on-purpose', 'ask', '--out', 'ask.html'), 0) || (existsSync(join(proj, 'ask.html')) ? '' : 'no ask.html'));

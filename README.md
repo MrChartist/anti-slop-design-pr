@@ -78,7 +78,7 @@ Now open <http://127.0.0.1:8787>. That is the whole guide, on your machine, and 
 **Have the command everywhere.** Then try it on a site of yours:
 
 ```bash
-npm install -g github:MrChartist/anti-slop-design-pr
+npm install -g https://github.com/MrChartist/anti-slop-design-pr/archive/refs/heads/main.tar.gz
 ```
 
 ```bash
