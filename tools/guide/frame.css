@@ -111,3 +111,5 @@ dialog{border:0;color:var(--ink)}dialog::backdrop{background:color-mix(in oklab,
 @media (prefers-reduced-transparency:reduce){.bar,.dock,.sheet{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}.lens-name{background:#111;-webkit-backdrop-filter:none;backdrop-filter:none}}
 .bar .mark{display:flex;align-items:center;gap:.5rem}.logo{width:22px;height:22px;flex:none;stroke:none}
 .signed{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between}.signed p{max-width:62ch}.maker{display:flex;align-items:center;gap:.75rem;text-decoration:none!important;font-weight:600;min-height:44px}.maker svg{width:38px;height:38px;fill:currentColor;stroke:none}
+/* A title that is given the focus so it is read out is no control: it takes no ring. */
+:is(h1,h2,h3)[tabindex="-1"]:focus-visible{outline:0}

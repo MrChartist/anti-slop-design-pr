@@ -9,9 +9,9 @@ picture: syndics.webp, six faces in one painting
 -->
 <style>
 @property --group-r{syntax:"<percentage>";inherits:true;initial-value:120%}@property --group-x{syntax:"<percentage>";inherits:true;initial-value:50%}@property --group-y{syntax:"<percentage>";inherits:true;initial-value:45%}@property --group-d{syntax:"<number>";inherits:true;initial-value:0}
-.c-group{container-type:inline-size;color:#fff;font-family:var(--font-body)}
+.c-group{align-content:space-between;grid-template-columns:minmax(0,1fr);container-type:inline-size;color:#fff;font-family:var(--font-body)}
 .c-group .w{position:relative;isolation:isolate;display:grid;background:#120b06;border-radius:var(--r-l);corner-shape:var(--corner);overflow:hidden}
-.c-group .see{position:relative;overflow:clip;aspect-ratio:9/5;background:#000;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.c-group .see{position:relative;overflow:clip;aspect-ratio:9/5;align-self:start;width:100%;background:#000;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
 .c-group .in{position:absolute;inset:0;transform-origin:0 0;--group-x:50%;--group-y:45%;transition:--group-r .38s var(--ease-move),--group-x .38s var(--ease-move),--group-y .38s var(--ease-move),--group-d .38s linear,transform .5s var(--ease-move)}
 .c-group .in img{display:block;width:100%;height:100%}
 .c-group .in::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--group-x) var(--group-y),#0000 var(--group-r),#000 calc(var(--group-r)*2));opacity:calc(var(--group-d)*.8);pointer-events:none}
